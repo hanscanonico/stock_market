@@ -1,0 +1,8 @@
+# Two strategies people hesitate between. The first part is the page's address: never rename it.
+# Names are in arena.compare.pairs, in config/locales/arena_compare.*.yml.
+rsi-vs-macd: [rsi_30_70, macd_crossover]
+breakout-vs-buy-the-dip: [breakout, dip_in_uptrend]
+golden-cross-vs-200-day-average: [golden_cross, 200_day_average]
+golden-cross-vs-ema-crossover: [golden_cross, ema_9_21]
+macd-vs-ema-crossover: [macd_crossover, ema_9_21]
+2-day-rsi-vs-14-day-rsi: [rsi_2, rsi_30_70]

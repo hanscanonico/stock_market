@@ -15,5 +15,13 @@ module Arena
         "take-profit" => ExitLimitPage.build(:take_profit),
         "indicator-settings" => IndicatorSettingsPage.build }.compact
     end
+
+    # The last day behind each address, with the pairs of strategies: they are drawn from the buy-and-hold study.
+    def self.last_dates
+      dates = pages.transform_values(&:data_through)
+      return dates unless dates.key?("buy-and-hold")
+
+      dates.merge(StrategyPair::ALL.to_h { |pair| ["compare/#{pair.slug}", dates["buy-and-hold"]] })
+    end
   end
 end

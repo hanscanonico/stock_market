@@ -50,4 +50,7 @@
     </div>
     <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary" %>
   </section>
+
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.compare.others") %></h2>
+  <ul class="arena-rulebook"><%= render "arena/strategy_pairs/links", pairs: @page.pairs %></ul>
 </div>

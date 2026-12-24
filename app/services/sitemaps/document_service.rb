@@ -171,9 +171,8 @@ module Sitemaps
     end
 
     def add_arena_studies(builder)
-      Arena::Studies.pages.each do |path, page|
-        add_localized_urls(builder, "/alpha-arena/#{path}", priority: "0.7", changefreq: "weekly",
-                                                            lastmod: page.data_through)
+      Arena::Studies.last_dates.each do |path, date|
+        add_localized_urls(builder, "/alpha-arena/#{path}", priority: "0.7", changefreq: "weekly", lastmod: date)
       end
     end
 

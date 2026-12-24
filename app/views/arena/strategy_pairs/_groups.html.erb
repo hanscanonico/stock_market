@@ -1,0 +1,21 @@
+<%# locals: (page:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.compare.groups.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.single.holding") %></th>
+        <th scope="col" class="text-right"><%= t("arena.buy_and_hold.groups.stocks") %></th>
+        <% page.templates.each do |template| %><th scope="col" class="text-right"><%= template.name %></th><% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.groups.each do |group| %>
+        <tr>
+          <th scope="row"><%= t("arena.buy_and_hold.groups.#{group.name}") %></th>
+          <td class="font-mono text-right"><%= arena_count(group.stocks) %></td>
+          <% group.shares.each do |share| %><td class="font-mono text-right"><%= arena_share(share) %></td><% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
