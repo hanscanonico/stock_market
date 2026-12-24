@@ -6,8 +6,11 @@ RSpec.describe Screeners::ReadyScreenPage do
   let(:screen) { Screeners::ReadyScreen.find("oversold-stocks") }
 
   def page_with(count, limit: nil)
-    matches = { "oversold-stocks" => Array.new(count) { |i| "match #{i}" } }
-    result = Screeners::ReadyScreensService::Result.new(session_date: Date.new(2026, 12, 18), matches: matches)
+    found = create_list(:stock, count).map do |stock|
+      Screeners::ReadyScreensService::Match.new(symbol: stock.symbol, name: stock.name, value: 25.0)
+    end
+    result = Screeners::ReadyScreensService::Result.new(session_date: Date.new(2026, 12, 18),
+                                                        matches: { "oversold-stocks" => found })
     described_class.build(screen: screen, result: result, limit: limit)
   end
 

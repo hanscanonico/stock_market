@@ -29,10 +29,10 @@ fr:
       description: "Scannez tous les actifs selon des conditions d'indicateurs."
     oversold:
       title: "Actions survendues : RSI sous 30"
-      description: "Les actions américaines dont le RSI à 14 jours est sous 30 à la dernière clôture, du plus bas au plus haut, avec cours et variation. Gratuit, mis à jour après chaque séance."
+      description: "Les actions américaines dont le RSI à 14 jours est sous 30 à la dernière clôture, du plus bas au plus haut, avec cours actuel et variation. Gratuit, nouvelle liste après chaque séance."
     overbought:
       title: "Actions surachetées : RSI au-dessus de 70"
-      description: "Les actions américaines dont le RSI à 14 jours dépasse 70 à la dernière clôture, du plus haut au plus bas, avec cours et variation. Gratuit, mis à jour après chaque séance."
+      description: "Les actions américaines dont le RSI à 14 jours dépasse 70 à la dernière clôture, du plus haut au plus bas, avec cours actuel et variation. Gratuit, nouvelle liste après chaque séance."
     movers:
       title: "Palmarès des actions américaines : hausses et baisses"
       description: "Les plus fortes hausses et baisses des actions américaines à la dernière clôture, et les nouveaux plus hauts et plus bas sur 52 semaines."

@@ -43,6 +43,17 @@ RSpec.describe "Screens at current prices" do
       expect(response.body).to include("US stocks at the close of Dec 22, 2026. Prices follow the markets while they are open.")
     end
 
+    it "counts only the matches it can still show", :aggregate_failures do
+      gone = Screeners::ReadyScreensService::Match.new(symbol: "GONE", name: "Gone Inc.", value: 12.0)
+      result = Screeners::ReadyScreensService.call
+      matches = result.matches.merge("oversold-stocks" => [gone, *result.matches["oversold-stocks"]])
+      allow(Screeners::ReadyScreensService).to receive(:call).and_return(result.with(matches: matches))
+      get "/screeners/oversold-stocks"
+
+      expect(rows.map(&:first)).to eq(["DOWN"])
+      expect(response.body).to include("1 stock closed with a 14-day RSI below 30.")
+    end
+
     it "keeps the closes with the feature switched off", :aggregate_failures do
       Flipper.disable(:live_quotes)
       get "/fr/screeners/oversold-stocks"

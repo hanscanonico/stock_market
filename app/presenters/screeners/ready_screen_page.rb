@@ -26,7 +26,7 @@ module Screeners
     # [[match, its newest price]]
     def priced_matches(list)
       prices = list.prices.index_by { |live| live.asset.symbol }
-      matches.filter_map { |match| [match, prices[match.symbol]] if prices.key?(match.symbol) }
+      matches.map { |match| [match, prices.fetch(match.symbol)] }
     end
 
     def list = @list ||= self.class.price_list(matches)
@@ -40,6 +40,12 @@ module Screeners
 
     private
 
-    def all_matches = @result.matches.fetch(screen.slug, [])
+    # The matches are kept until the next sync, and an asset can go in the meantime.
+    def all_matches
+      @all_matches ||= @result.matches.fetch(screen.slug, []).then do |found|
+        existing = Asset.where(symbol: found.map(&:symbol)).pluck(:symbol)
+        found.select { |match| existing.include?(match.symbol) }
+      end
+    end
   end
 end

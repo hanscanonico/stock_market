@@ -29,7 +29,7 @@
           </tr>
         </thead>
         <tbody>
-          <% results.zip(list.prices).each do |match, live| %>
+          <% screener.priced_results(results, list).each do |match, live| %>
             <tr class="asset-table-row">
               <td class="asset-table-symbol">
                 <%= link_to match[:asset].symbol, instrument_path(symbol: match[:asset].symbol),

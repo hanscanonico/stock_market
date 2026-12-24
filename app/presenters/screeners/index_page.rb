@@ -40,6 +40,9 @@ module Screeners
     # One for all the previews, so the page asks for their prices together.
     def ready_list = @ready_list ||= ReadyScreenPage.price_list(ready_screens.flat_map(&:matches))
 
+    # [[result, its newest price]]
+    def priced_results(results, list) = results.zip(list.prices)
+
     # A list ranked by price keeps the closes it is ranked by.
     def price_list(results) = LiveQuotes::PriceList.new(results.pluck(:asset), live: sort != "current_price")
 
