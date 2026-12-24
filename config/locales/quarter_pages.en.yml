@@ -8,7 +8,9 @@ en:
     markets:
       seo_title: "Market Performance in %{quarter}: Stocks, Sectors, Bonds, Gold"
       seo_description: "How US stocks, the 11 S&P 500 sectors, bonds, gold, oil, bitcoin, Treasury yields and the dollar moved in %{quarter}, from quarter end to quarter end."
+      seo_description_so_far: "How US stocks, the 11 S&P 500 sectors, bonds, gold, oil, bitcoin, Treasury yields and the dollar have moved since the end of %{before}."
       title: "How markets did in %{quarter}"
+      title_so_far: "How markets have done in %{quarter} so far"
     stocks:
       seo_title: "The 20 Best and Worst Performing US Stocks of %{quarter}"
       seo_description: "The US stocks we follow that rose and fell the most in %{quarter}, dividends included, how many rose, and how they compare with the S&P 500."

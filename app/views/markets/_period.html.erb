@@ -3,6 +3,6 @@
   <p class="mt-2" id="market_headlines"><%= market_headlines(page.headlines) %></p>
 <% end %>
 
-<%= tag.div(class: "market-groups mt-6", **live_year_attributes(page)) do %>
+<%= tag.div(class: "market-groups mt-6", **live_period_attributes(page)) do %>
   <%= render partial: "markets/group", collection: page.groups, as: :group, locals: { page: page } %>
 <% end %>

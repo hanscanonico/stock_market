@@ -5,16 +5,32 @@ module Markets
   class PeriodPage
     HEADLINES = { stocks: "^SP500TR", bonds: "AGG", gold: "GC=F", bitcoin: "BTC-USD" }.freeze
 
+    # The page of "2026", of "2026" and "12", or of "2026" and "q4".
+    def self.at(year, part = nil)
+      return YearPage.build(year: year.to_i) unless part
+      return MonthPage.build(month: Date.new(year.to_i, part.to_i)) unless part.start_with?("q")
+
+      QuarterPage.build(quarter: Date.new(year.to_i, (part.delete_prefix("q").to_i * 3) - 2))
+    end
+
+    # What `at` takes after the year: nothing for the year itself.
+    def part = nil
+
     def months = PeriodService.months.select { |month| month.year == year }
     def quarters = @quarters ||= PeriodService.quarters
+    def finished? = PeriodService.finished?(period)
 
     def groups = now ? now.groups : closes
 
     # Decimals of a change: over one day, most are too small for one.
     def precision = 1
 
-    # The current prices, for a year under way.
-    def now = nil
+    # The current prices, for a period under way.
+    def now
+      return @now if defined?(@now)
+
+      @now = (PricesNow.new(groups: closes, period: period) if LiveQuotes::Board.enabled? && !finished?)
+    end
 
     # The dates most groups share: crypto trades every day, so it can stand a day apart.
     def dates

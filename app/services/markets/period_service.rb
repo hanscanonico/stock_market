@@ -34,10 +34,11 @@ module Markets
       latest_year ? (FIRST_YEAR..latest_year).to_a : []
     end
 
-    def self.finished?(year) = year <= Assets::UsSession.new.last_finished_year.to_i
+    # The last ones can be under way, like the last year.
+    def self.months = Assets::UsSession.new.begun_months(since: Date.new(FIRST_YEAR))
+    def self.quarters = Assets::UsSession.new.begun_quarters(since: Date.new(FIRST_YEAR))
 
-    def self.months = Assets::UsSession.new.finished_months(since: Date.new(FIRST_YEAR))
-    def self.quarters = Assets::UsSession.new.finished_quarters(since: Date.new(FIRST_YEAR))
+    def self.finished?(dates) = Assets::UsSession.new.last_finished_month&.>=(dates.end.beginning_of_month)
 
     def initialize(dates:)
       @dates = dates
@@ -83,10 +84,12 @@ module Markets
       @first_closes ||= newest_closes((@dates.begin - HOLIDAY_DAYS)...@dates.begin)
     end
 
+    # The night after a period's first session, a market not imported yet still has its close from before.
     def last_closes
       @last_closes ||= begin
         last_day = [@dates.end, Date.current].min
-        newest_closes([@dates.begin, last_day - Asset::STALE_AFTER_DAYS].max..last_day)
+        oldest = last_day - Asset::STALE_AFTER_DAYS
+        newest_closes((@dates.end.future? ? oldest : [@dates.begin, oldest].max)..last_day)
       end
     end
 

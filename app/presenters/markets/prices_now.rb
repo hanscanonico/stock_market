@@ -1,14 +1,14 @@
 # frozen_string_literal: true
 
 module Markets
-  # Carries the markets of a year under way from their last closes to the current prices.
+  # Carries the markets of a year, a quarter or a month under way from their last closes to the current prices.
   class PricesNow
     def initialize(groups:, period:)
       @closes = groups
       symbols = groups.flat_map(&:rows).map(&:symbol)
       assets = Asset.where(symbol: symbols).index_by(&:symbol)
       @list = LiveQuotes::PriceList.new(assets.values_at(*symbols).compact, extended_hours: false)
-      # A coin already trades in the next year while this one waits for its last closes.
+      # A coin already trades in the next period while this one waits for its last closes.
       newer = @list.prices.select { |live| live.ahead_of_closes? && period.cover?(live.date) }
       @prices = newer.index_by { |live| live.asset.symbol }
     end

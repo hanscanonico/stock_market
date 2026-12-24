@@ -6,11 +6,13 @@ en:
       title: "Market Performance %{period}: Stocks, Bonds, Gold, Bitcoin"
       description: "How US stocks, the 11 S&P 500 sectors, bonds, gold, oil, bitcoin, Treasury yields and the dollar moved in %{year}, from the last close of %{before}."
       month_description: "How US stocks, the 11 S&P 500 sectors, bonds, gold, oil, bitcoin, Treasury yields and the dollar moved in %{month}, from month end to month end."
+      month_so_far_description: "How US stocks, the 11 S&P 500 sectors, bonds, gold, oil, bitcoin, Treasury yields and the dollar have moved since the end of %{before}."
     llms_txt:
       title: "How markets have done this year"
       description: "What US stocks and their 11 sectors, bonds, commodities, crypto, Treasury yields and the dollar have done this year, and in each year, quarter and month since 2019."
     title: "How markets did in %{period}"
     title_so_far: "How markets have done in %{period} so far"
+    month_so_far: "How markets have done in %{period} so far"
     back: "← Markets in %{year}"
     summary: "The S&P 500 returned %{stocks} with dividends, US bonds %{bonds}, gold %{gold} and bitcoin %{bitcoin}."
     dates: "From the close of %{first} to the close of %{last}."

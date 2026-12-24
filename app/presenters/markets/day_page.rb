@@ -35,8 +35,10 @@ module Markets
     def previous = @previous ||= trading_days.before(day)
     def following = @following ||= trading_days.after(day)
 
+    # A day has its page once its closes are in.
+    def now = nil
+
     def month = (day.beginning_of_month if PeriodService.months.include?(day.beginning_of_month))
-    def running_year = (year if month.nil? && PeriodService.years.include?(year))
 
     # nil before 2025: companies bought or delisted since are missing from our list.
     def stock_moves

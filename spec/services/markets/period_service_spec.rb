@@ -56,7 +56,7 @@ RSpec.describe Markets::PeriodService do
     expect(groups).not_to have_key(:commodities)
   end
 
-  it "leaves out what has not traded yet in a year that just began" do
+  it "keeps at its last close what has not traded yet in a year that just began" do
     travel_to(Time.utc(2027, 1, 5, 4))
     seed(:etf, "XLE", "2026-12-31" => 100.0, "2027-01-04" => 102.0)
     seed(:etf, "XLK", "2026-12-31" => 100.0)
@@ -64,7 +64,15 @@ RSpec.describe Markets::PeriodService do
 
     changes = described_class.call(dates: Date.new(2027).all_year).to_h { |group| [group.key, group.rows.to_h { |row| [row.symbol, row.change.round(2)] }] }
 
-    expect(changes).to eq(sectors: { "XLE" => 2.0 })
+    expect(changes).to eq(commodities: { "GC=F" => 0.0 }, sectors: { "XLE" => 2.0, "XLK" => 0.0 })
+  end
+
+  it "leaves out of a past day what did not trade on it" do
+    seed(:etf, "XLE", "2026-12-18" => 100.0, "2026-12-21" => 102.0)
+    seed(:etf, "XLK", "2026-12-18" => 100.0)
+    day = Date.new(2026, 12, 21)
+
+    expect(described_class.call(dates: day..day).sole.rows.map(&:symbol)).to eq(["XLE"])
   end
 
   it "leaves out what starts from another day than the rest of its group" do
@@ -118,11 +126,28 @@ RSpec.describe Markets::PeriodService do
   end
 
   describe ".months" do
-    it "lists the finished months since January 2019", :aggregate_failures do
+    it "lists the months since January 2019, up to the one under way", :aggregate_failures do
       expect(described_class.months).to eq([])
 
       create(:stock, symbol: "KO", current_price: 80, current_price_date: Date.new(2019, 3, 28))
-      expect(described_class.months).to eq([Date.new(2019, 1), Date.new(2019, 2)])
+      expect(described_class.months).to eq([Date.new(2019, 1), Date.new(2019, 2), Date.new(2019, 3)])
+      expect(described_class.quarters).to eq([Date.new(2019, 1)])
+    end
+  end
+
+  describe ".finished?" do
+    def finished?(month) = described_class.finished?(month.all_month)
+
+    it "waits for the closes of the last session", :aggregate_failures do
+      expect(finished?(Date.new(2019, 2))).to be_falsey
+
+      stock = create(:stock, symbol: "KO", current_price: 80, current_price_date: Date.new(2019, 3, 28))
+      expect([Date.new(2019, 2), Date.new(2019, 3)].map { finished?(it) }).to eq([true, false])
+      expect(described_class.finished?(Date.new(2019, 1).all_quarter)).to be(false)
+
+      stock.update!(current_price_date: Date.new(2019, 3, 29))
+      expect(finished?(Date.new(2019, 3))).to be(true)
+      expect(described_class.finished?(Date.new(2019, 1).all_quarter)).to be(true)
     end
   end
 

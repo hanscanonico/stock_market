@@ -61,8 +61,21 @@ RSpec.describe "How markets did in a month" do
     expect(page).to have_no_link(text: "Best and worst performing stocks")
   end
 
-  it "sends the running month to the page of the running year" do
-    visit "/markets/2026/12"
+  it "has the running month up to its last closes", :aggregate_failures do
+    visit "/markets/2026"
+    click_link "December"
+
+    expect(page).to have_title(/\AMarket Performance December 2026/)
+    expect(page).to have_css("h1", text: "How markets have done in December 2026 so far")
+    expect(page).to have_css("meta[name=description][content$='have moved since the end of November 2026.']", visible: :hidden)
+    expect(page).to have_text("From the close of Nov 30, 2026 to the close of Dec 21, 2026.")
+    expect(page).to have_text("The S&P 500 returned +4.0% with dividends, US bonds −0.4%, gold −3.3% and bitcoin +2.4%.")
+    expect(page).to have_no_link(text: "Best and worst performing stocks of")
+  end
+
+  it "sends a month without a session yet to the page of the running year" do
+    travel_to(Time.utc(2027, 1, 1, 9))
+    visit "/markets/2027/01"
 
     expect(page).to have_current_path("/markets/2026")
   end
