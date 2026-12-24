@@ -2,19 +2,56 @@
 
 require "rails_helper"
 
-RSpec.describe "Static page titles" do
+RSpec.describe "Page titles" do
   {
     ["/about", "en"] => "About | VantageLedger",
     ["/privacy", "en"] => "Privacy policy | VantageLedger",
     ["/support", "en"] => "Support | VantageLedger",
     ["/fr/support", "fr"] => "Support | VantageLedger",
     ["/about", "fr"] => "À propos | VantageLedger",
-    ["/privacy", "fr"] => "Politique de confidentialité | VantageLedger"
+    ["/privacy", "fr"] => "Politique de confidentialité | VantageLedger",
+    ["/users/sign_in", "en"] => "Sign in | VantageLedger",
+    ["/users/sign_in", "fr"] => "Connexion | VantageLedger",
+    ["/users/sign_up", "en"] => "Create an account | VantageLedger",
+    ["/users/password/new", "fr"] => "Réinitialiser le mot de passe | VantageLedger",
+    ["/users/password/edit?reset_password_token=abc", "en"] => "Set New Password | VantageLedger",
+    ["/users/confirmation/new", "en"] => "Resend Confirmation | VantageLedger",
+    ["/users/unlock/new", "en"] => "Resend Unlock Instructions | VantageLedger"
   }.each do |(path, language), title|
     it "names the brand once on #{path} in #{language}" do
       get path, headers: { "Accept-Language" => language }
 
       expect(response.body).to include("<title>#{title}</title>")
     end
+  end
+
+  it "keeps the title of a form that is sent back with an error", :aggregate_failures do
+    post user_registration_path, params: { user: { email: "" }, form_stamp: SignupBotTrap.stamp(now: 1.minute.ago) }
+
+    expect(response).to have_http_status(:unprocessable_content)
+    expect(response.body).to include("<title>Create an account | VantageLedger</title>")
+  end
+
+  context "with a member" do
+    before { sign_in create(:user) }
+
+    {
+      "/users/edit" => "Account Settings",
+      "/subscription/success" => "Your Pro plan",
+      "/subscription/cancel" => "Checkout cancelled"
+    }.each do |path, title|
+      it "names #{path}" do
+        get path
+
+        expect(response.body).to include("<title>#{title} | VantageLedger</title>")
+      end
+    end
+  end
+
+  it "has every page set its own" do
+    pages = Rails.root.glob("app/views/**/[^_]*.html.erb").reject { |view| view.to_s.match?(%r{/views/(layouts/|pwa/|searches/|.*mailer)}) }
+    untitled = pages.reject { |view| view.read.match?(/set_seo|page_title|content_for :title/) }
+
+    expect(untitled.map { |view| view.relative_path_from(Rails.root).to_s }).to be_empty
   end
 end

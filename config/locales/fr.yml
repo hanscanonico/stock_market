@@ -192,10 +192,12 @@ fr:
           arena_check: "Vos backtests relancés avec d'autres nombres, pour voir si le résultat tient"
           backtests: "%{count} backtests de stratégies par jour"
     success:
+      title: "Votre abonnement Pro"
       pending: "Votre paiement est en cours de traitement. Les fonctionnalités Pro seront disponibles sous peu."
       confirmed: "Bienvenue dans Pro ! Toutes les fonctionnalités sont maintenant débloquées."
       back: "Aller à l'application"
     cancel:
+      title: "Paiement annulé"
       message: "Paiement annulé. Vous pouvez passer à Pro à tout moment."
 
   categories:
