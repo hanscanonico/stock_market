@@ -8,11 +8,14 @@ module Markets
     def months = PeriodService.months.select { |month| month.year == year }
     def quarters = @quarters ||= PeriodService.quarters
 
-    def groups = @groups ||= PeriodService.call(dates: period)
+    def groups = now ? now.groups : closes
+
+    # The current prices, for a year under way.
+    def now = nil
 
     # The dates most groups share: crypto trades every day, so it can stand a day apart.
     def dates
-      @dates ||= groups.map(&:dates).tally.max_by { |_dates, count| count }.first
+      @dates ||= closes.map(&:dates).tally.max_by { |_dates, count| count }.first
     end
 
     # nil unless every headline has a figure, so the sentence is never half empty.
@@ -21,5 +24,13 @@ module Markets
       figures = HEADLINES.transform_values { |symbol| changes[symbol] }
       figures if figures.values.all?
     end
+
+    # What a refresh can replace.
+    def known_groups = groups.select { |group| now.known?(group.rows.map(&:symbol)) }
+    def known_headlines = (headlines if now.known?(HEADLINES.values))
+
+    private
+
+    def closes = @closes ||= PeriodService.call(dates: period)
   end
 end

@@ -73,6 +73,14 @@ module LiveQuotes
       @change = quoted? ? @quote.change(points: asset.rate?).round(2) : asset.daily_change
     end
 
+    # A change up to the last close, carried on to the current price.
+    def carry(change)
+      return change unless ahead_of_closes?
+      return change + (price - asset.current_price).to_f if asset.rate?
+
+      (((1 + (change / 100.0)) * (price / asset.current_price)) - 1).to_f * 100
+    end
+
     # Only if our closes miss no day since. Those of currencies and futures end at other hours than the source's day.
     def largest_since
       return @largest_since if defined?(@largest_since)
