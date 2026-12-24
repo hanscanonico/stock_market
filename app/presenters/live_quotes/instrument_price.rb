@@ -112,8 +112,12 @@ module LiveQuotes
       hours if hours&.at && hours.at > @quote.at
     end
 
-    # For lists, which don't date it: on another day the date of the close says more.
-    def extended_today = (extended if extended && [extended.at, @now].map { it.in_time_zone(zone).to_date }.uniq.one?)
+    # For lists, which don't date it: on another day, or if newer ones have come since, the date of the close says more.
+    def extended_today
+      return if extended.nil? || @quote.extended_outdated?(@now)
+
+      extended if [extended.at, @now].map { it.in_time_zone(zone).to_date }.uniq.one?
+    end
 
     def extended_change = (((extended.price / (extended.base || @quote.price)) - 1) * 100).round(2)
 
