@@ -12,6 +12,8 @@ module Arena
     end
 
     def call
+      return unless priced_throughout?
+
       rows = RuleTemplate.all.map { |template| measure(template) }
       StockResult.transaction do
         StockResult.where(example_symbol: @symbol).delete_all
@@ -20,6 +22,9 @@ module Arena
     end
 
     private
+
+    # Without it, holding the stock can't be measured.
+    def priced_throughout? = Benchmark.series(@days.to_a, symbol: @symbol).any?
 
     def measure(template)
       run = replay(template.config.merge("symbols" => [@symbol]), starts_on: @days.first, ends_on: @days.last)

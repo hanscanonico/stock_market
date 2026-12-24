@@ -29,6 +29,14 @@ RSpec.describe Arena::StockResult do
     expect(described_class.stocks.pluck(:symbol)).to eq(["KO"])
   end
 
+  it "leaves out a company bought for cash, and one whose quotes outlive its prices", :aggregate_failures do
+    add_stock("KO")
+    add_stock("MKTX")
+    add_stock("GONE", last: newest - 8).update_columns(current_price_date: newest)
+
+    expect(described_class.stocks.pluck(:symbol)).to eq(["KO"])
+  end
+
   it "renews a stock after a week, and one that lacks a strategy", :aggregate_failures do
     %w[KO PEP MCD].each { |symbol| add_stock(symbol) }
     store("KO", created_at: 5.days.ago)

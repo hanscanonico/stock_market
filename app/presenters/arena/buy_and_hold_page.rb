@@ -18,24 +18,39 @@ module Arena
     Group = Data.define(:name, :stocks, :beat_pct)
     Row = Data.define(:template, :beat_pct, :fell_less_pct, :median, :average, :lost_pct, :invested_pct)
     Holding = Data.define(:median, :average, :lost_pct)
+    WithInterest = Data.define(:rate, :beat_pct, :idlest, :median)
+
+    CASH_RATE_SYMBOL = "^IRX" # 13-week Treasury bills, quoted in percent a year
+
+    COUNTS_SQL = [
+      "COUNT(*)", "COUNT(DISTINCT example_symbol)", "COUNT(*) FILTER (WHERE ROUND(final_value) > ROUND(holding_value))"
+    ].map { |sql| Arel.sql(sql) }.freeze
 
     # Nil until most of the stocks are tested.
     def self.build
-      results = StockResult.tests
-      new(results) if results.any?
+      page = new(StockResult.tests)
+      page if page.total.positive?
     end
 
     def initialize(results)
       @results = results
     end
 
-    def total = tests.size
-    def stocks = held.size
+    # The pages that only quote the answer never load the tests.
+    def total = counts[0]
+    def stocks = counts[1]
+    def beat_pct = counts[2] * 100.0 / total
     def strategies = RuleTemplate.all.size
-    def beat_pct = share(tests, &:beat?)
+    def starts_on = period.first
+    def data_through = period.last
+
     def fell_less_pct = share(tests, &:fell_less?)
-    def starts_on = @starts_on ||= @results.minimum(:starts_on)
-    def data_through = @data_through ||= @results.maximum(:data_through)
+
+    # Of the tests with a smaller worst drop, those that paid for it with a smaller final amount.
+    def calm_cost_pct
+      calmer = tests.select(&:fell_less?)
+      share(calmer) { |test| test.final_value.round < test.holding_value.round } if calmer.any?
+    end
 
     # The stocks that no strategy made more than holding.
     def unbeaten = tests.group_by(&:symbol).values.count { |own| own.none?(&:beat?) }
@@ -63,7 +78,34 @@ module Arena
 
     def top_stocks = (stocks * TOP_PCT / 100.0).ceil
 
+    # An estimate: the money out of the market earns the period's average short-term rate. Nil without that rate.
+    def with_interest
+      return unless cash_rate
+
+      idlest = rows.min_by(&:invested_pct)
+      idle = tests.select { |test| test.key == idlest.template.key }
+      WithInterest.new(rate: cash_rate, beat_pct: share(tests) { |test| earned(test).round > test.holding_value.round },
+                       idlest: idlest, median: Median.of(idle.map { |test| earned(test) }))
+    end
+
     private
+
+    def counts = @counts ||= @results.pick(*COUNTS_SQL) || [0, 0, 0]
+
+    # The newest test's: during the weekly renewal, the others may cover days a week older.
+    def period = @period ||= @results.order(data_through: :desc).pick(:starts_on, :data_through)
+
+    def cash_rate
+      return @cash_rate if defined?(@cash_rate)
+
+      rates = Assets::Value.joins(:asset).where(assets: { symbol: CASH_RATE_SYMBOL })
+      @cash_rate = rates.where(date: starts_on..data_through).average(:close)&.to_f
+    end
+
+    def earned(test)
+      idle_years = (data_through - starts_on).to_i / 365.25 * (100 - test.invested_pct.to_f) / 100
+      test.final_value.to_f * ((1 + (cash_rate / 100))**idle_years)
+    end
 
     def tests
       @tests ||= @results.pluck(:example_key, :example_symbol, :final_value, :max_drawdown_pct, :days_invested_pct,

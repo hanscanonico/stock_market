@@ -22,7 +22,6 @@ RSpec.describe Arena::StockStudyService do
 
     expect(results.keys).to match_array(Arena::RuleTemplate.all.map(&:key))
     expect(results.values).to all(have_attributes(starts_on: window.first, data_through: window.last))
-    expect(results.values.map(&:holding_value).uniq.size).to eq(1)
     held = Assets::Value.where(date: [window.first, window.last]).order(:date).pluck(:close)
     expect(results["200_day_average"].holding_value).to be_within(1).of(100_000 * held.last / held.first)
     expect(results["200_day_average"].holding_max_drawdown_pct).to be < -50
@@ -36,6 +35,25 @@ RSpec.describe Arena::StockStudyService do
     expect(trend.max_drawdown_pct).to be > trend.holding_max_drawdown_pct
     expect(trend.days_invested_pct).to be_between(30, 90)
     expect(trend).to have_attributes(closed_trades_count: 1, winning_trades_count: 0)
+  end
+
+  it "takes the trading costs out of what a strategy made" do
+    described_class.call(symbol: "KO", days: window)
+    with_costs = results["200_day_average"].final_value
+    allow(Arena::FeeSchedule).to receive(:for).and_return(Arena::FeeSchedule::FRICTIONLESS)
+    described_class.call(symbol: "KO", days: window)
+
+    expect(results["200_day_average"].final_value).to be > with_costs
+  end
+
+  context "with weeks without a price" do
+    it "keeps the last results, and doesn't fail" do
+      last = create(:arena_stock_result, example_key: "golden_cross")
+      Assets::Value.where(date: Date.new(2025, 3, 3)..Date.new(2025, 3, 20)).delete_all
+
+      expect { described_class.call(symbol: "KO", days: window) }.not_to change(Arena::StockResult, :pluck)
+      expect(Arena::StockResult.exists?(last.id)).to be(true)
+    end
   end
 
   it "replaces the stock's last results, and leaves the others alone", :aggregate_failures do

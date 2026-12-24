@@ -22,9 +22,11 @@ module Arena
     def self.stocks(days = window)
       return Asset.none if days.nil?
 
-      old_enough = Assets::Value.where("asset_values.asset_id = assets.id").where(date: ..(days.first - WARM_UP))
-      UniverseService.assets.by_type("stock").where(old_enough.arel.exists)
-                     .where(currency: "USD", current_price_date: (days.last - Quotes::MAX_STALENESS_DAYS)..)
+      bars = Assets::Value.where("asset_values.asset_id = assets.id")
+      UniverseService.assets.by_type("stock").where(currency: "USD")
+                     .where.not(symbol: AssetTakeover.symbols_closed_by(days.last))
+                     .where(bars.where(date: ..(days.first - WARM_UP)).arel.exists)
+                     .where(bars.where(date: (days.last - Quotes::MAX_STALENESS_DAYS)..).arel.exists)
     end
 
     def self.due_symbols = stocks.order(:id).pluck(:symbol) - complete(renewed)
@@ -38,9 +40,15 @@ module Arena
     # Nothing until most of today's stocks have their results.
     def self.tests
       tested = complete
-      return none if tested.empty? || tested.size < stocks.count * ENOUGH_SHARE
+      return none if tested.empty? || tested.size < stocks_count * ENOUGH_SHARE
 
       where(example_key: strategies, example_symbol: tested)
+    end
+
+    # Every Arena page that lists the studies asks for it.
+    def self.stocks_count
+      days = window
+      Rails.cache.fetch("arena/stock_results/stocks/#{days&.last}", expires_in: 1.day) { stocks(days).count }
     end
 
     # In the order of the ready-made strategies.

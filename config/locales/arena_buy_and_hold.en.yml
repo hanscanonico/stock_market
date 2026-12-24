@@ -9,7 +9,7 @@ en:
         stocks: "Stocks"
         beat: "Tests where a strategy made more"
         lost: "Lost money"
-        gained: "Less than doubled the money"
+        gained: "Gained, but didn't double"
         doubled: "Made 2 to 4 times the money"
         soared: "Made 4 times the money or more"
         note: "Nobody knows in advance which line a stock will end up on."
@@ -29,11 +29,13 @@ en:
         unbeaten: "On %{unbeaten} of the %{stocks} stocks, none of the %{strategies} strategies made more than holding."
       calmer:
         heading: "What a strategy did better"
-        body: "It softened the falls. The worst drop was smaller than with simply holding in %{share} of the tests. The price of that calm was usually a smaller final amount."
+        body: "It softened the falls. The worst drop was smaller than with simply holding in %{share} of the tests. In %{paid} of those, the price of that calm was a smaller final amount."
       method:
         same: "Each test starts with %{stake} on a single stock and trades at the daily close, at a cost of %{cost} an order. Holding buys on the first day and pays nothing."
-        missing: "Only stocks that still trade today are tested. Companies that went bankrupt or were bought are missing. The strategies did best on the stocks that fell, so without the bankrupt ones this list is a little too kind to holding."
-        interest: "The money waiting in cash earns nothing. With interest, the strategies that are often out of the market would have ended a little higher."
+        missing: "Only stocks that still trade today are tested, and most of those we follow are large companies that did well. Companies that went bankrupt or were bought are missing. This makes holding look better than it was."
+        crypto: "“Crypto trend” was written for cryptocurrencies. It follows the same rules here."
+        interest: "The money waiting in cash earns nothing. With interest, the strategies that are often out of the market would have ended higher."
+        interest_estimate: "The money waiting in cash earns nothing. Short-term US rates averaged %{rate} a year over the period. With that interest, the strategies would have made more than holding in about %{beat} of the tests instead of %{now}. “%{strategy}”, the strategy that waits the most, would typically have ended near %{median} instead of %{without}."
         taxes: "Taxes are left out. Selling often can mean paying them sooner."
       offer:
         heading: "Which stock do you have in mind?"

@@ -28,13 +28,17 @@
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.buy_and_hold.why.heading") %></h2>
     <% arena_buy_and_hold_reasons(@page).each do |reason| %><p><%= reason %></p><% end %>
 
-    <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.buy_and_hold.calmer.heading") %></h2>
-    <p><%= t("arena.buy_and_hold.calmer.body", share: arena_share(@page.fell_less_pct)) %></p>
+    <% if (calm = arena_buy_and_hold_calm(@page)) %>
+      <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.buy_and_hold.calmer.heading") %></h2>
+      <p><%= calm %></p>
+    <% end %>
 
     <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
     <ul class="arena-rulebook">
-      <% %w[same missing interest taxes].each do |point| %>
-        <li><%= t("arena.buy_and_hold.method.#{point}", stake: arena_money(Arena::Backtest::STAKE), cost: arena_charged("stock")) %></li>
+      <li><%= t("arena.buy_and_hold.method.same", stake: arena_money(Arena::Backtest::STAKE), cost: arena_charged("stock")) %></li>
+      <li><%= arena_buy_and_hold_interest(@page) %></li>
+      <% %w[missing crypto taxes].each do |point| %>
+        <li><%= t("arena.buy_and_hold.method.#{point}") %></li>
       <% end %>
     </ul>
   </div>

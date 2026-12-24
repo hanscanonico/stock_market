@@ -40,7 +40,7 @@ RSpec.describe "Arena strategies next to buy and hold" do
   it "splits the tests by what holding the stock did" do
     get arena_buy_and_hold_path
 
-    expect(table_rows(0)).to eq([["Lost money", "1", "50%"], ["Less than doubled the money", "1", "50%"],
+    expect(table_rows(0)).to eq([["Lost money", "1", "50%"], ["Gained, but didn't double", "1", "50%"],
                                  ["Made 2 to 4 times the money", "1", "0%"], ["Made 4 times the money or more", "1", "0%"]])
   end
 
@@ -61,7 +61,24 @@ RSpec.describe "Arena strategies next to buy and hold" do
       a_string_including("The best 1 of the 4 brought 89% of what holding all of them made."),
       a_string_including("75% of them ended the period higher."),
       "On 2 of the 4 stocks, none of the 2 strategies made more than holding.",
-      a_string_including("smaller than with simply holding in 50% of the tests.")
+      a_string_including("in 50% of the tests. In 50% of those, the price of that calm was a smaller final amount.")
+    )
+  end
+
+  it "estimates what interest on the waiting cash would have changed", :aggregate_failures do
+    Arena::StockResult.where(example_key: "breakout").update_all(days_invested_pct: 0)
+    get arena_buy_and_hold_path
+    expect(response.body).to include("the strategies that are often out of the market would have ended higher.")
+
+    bills = create(:interest_rate, symbol: "^IRX")
+    { "2017-01-03" => 1, "2026-01-05" => 5 }.each do |date, rate|
+      create(:stock_value, asset: bills, date: date, open: rate, high: rate, low: rate, close: rate)
+    end
+    get arena_buy_and_hold_path
+    expect(response.parsed_body.css("li").map { |item| item.text.squish }).to include(
+      "The money waiting in cash earns nothing. Short-term US rates averaged 3.0% a year over the period. With that " \
+      "interest, the strategies would have made more than holding in about 50% of the tests instead of 25%. “Breakout”, " \
+      "the strategy that waits the most, would typically have ended near $161,000 instead of $120,000."
     )
   end
 
