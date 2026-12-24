@@ -42,6 +42,14 @@ RSpec.describe Arena::FinishedRound do
       expect(described_class.find("week", ends_on)).to be_closed_late
     end
 
+    it "gives a round a week to close before calling it late", :aggregate_failures do
+      settle(rank: 1, closes: ends_on + 7)
+      settle(rank: 1, ends: ends_on - 7, closes: ends_on + 1)
+
+      expect(described_class.find("week", ends_on)).not_to be_closed_late
+      expect(described_class.find("week", ends_on - 7)).to be_closed_late
+    end
+
     it "knows the days it went without a turn, but not those that made it close late", :aggregate_failures do
       round = settle(rank: 1, starts: ends_on - 30)
       [30, 29, 10, 9, 0].each { |day| create(:arena_snapshot, round: round, date: ends_on - day) }
