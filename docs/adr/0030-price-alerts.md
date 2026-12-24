@@ -22,6 +22,13 @@ while an alert waits.
   one, at worst with a second email. Going on waiting means setting a new alert.
 - **The email gives the price's own time.** The source sends some prices 10 to 15 minutes late, such as the VIX and
   US rates. A price made before the alert was set doesn't count.
+- **A price touched between two checks counts**, by the day's high or low that comes with each current price. The email
+  gives that high or low, and the price it was back at. A session that opens after the alert was set counts whole. In the
+  one under way, a high from before the alert says nothing, so its range only counts once a check has seen it short of
+  the alert's price (`range_short_on`), at a price made since the alert.
+- **Only for shares, ETFs, indexes and coins**, whose range covers the session. The source starts the range of a currency
+  over at 22:00 UTC, and that of a future the evening before. In the first 10 minutes of a session it could still be the
+  last one's, so it waits; a high doesn't go away.
 - **The daily close stands in** while the source gives no current price, if it is newer than the price the alert was
   set beside. The close of the same session counts only for an alert set during it.
 - **A split moves the price to the new scale**, once for each split after the day the price was typed. On the day of
@@ -34,7 +41,10 @@ while an alert waits.
 
 ## Consequences
 
-- A price touched only between two checks is missed. The pages and the form say so.
+- A currency's, a commodity's or a rate's price touched only between two checks is missed. The pages say so.
+- A price touched and left between the alert and the first check after it is missed, and that day's high or low then says
+  nothing more. The current price still does.
+- A wrong high or low in the source's data sets an alert off.
 - Indicator alerts are checked on daily closes, and during the session on request (ADR 0032). The alerts page gives
   the value that a close at the current price would give, for indicators that need nothing else (`price_alone`).
 - With the `live_quotes` switch off, price alerts follow daily closes, whatever the texts say.

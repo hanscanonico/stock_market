@@ -73,6 +73,96 @@ RSpec.describe PriceAlerts::CheckService do
     expect(described_class.call).to be_empty
   end
 
+  describe "a price touched between two checks" do
+    let(:morning) { Time.utc(2026, 12, 23, 14, 30) }
+
+    def session(price, low: 99.0, high: 101.0, opens_at: morning, **)
+      live_quote("AAPL", price: price, low: low, high: high, opens_at: opens_at, closes_at: opens_at + 6.5.hours, **)
+    end
+
+    def set_beside(price, quote, asset: apple)
+      publish(quote)
+      build(:price_alert, asset: asset, price: price, scale_on: nil)
+        .tap { |alert| alert.arm(LiveQuotes::InstrumentPrice.build(asset: asset)) }.tap(&:save!)
+    end
+
+    def check(quote, after: 5.minutes)
+      travel(after)
+      source_gives(quote.with(at: quote.at + after, fetched_at: Time.current))
+      described_class.call
+    end
+
+    it "counts by the day's high or low, and the price since is kept", :aggregate_failures do
+      rise, fall = [102, 98].map { |price| set_beside(price, session(100.0)) }
+
+      expect(check(session(100.5, high: 101.9))).to be_empty
+      expect(check(session(100.5, high: 102.3))).to eq([rise])
+      expect(rise.reload).to have_attributes(reached_price: 102.3, price_at_check: 100.5, reached_on: tuesday + 1, active: false)
+      expect(check(session(99.0, low: 98, high: 102.3))).to eq([fall])
+      expect(fall.reload).to have_attributes(reached_price: 98, price_at_check: 99)
+    end
+
+    it "is told as the current price while it still holds" do
+      alert = set_beside(102, session(100.0))
+      check(session(102.1, high: 102.3))
+
+      expect(alert.reload).to have_attributes(reached_price: 102.1, price_at_check: nil)
+    end
+
+    it "doesn't count that day if the day had been there before the alert, but does the next one", :aggregate_failures do
+      alert = set_beside(102, session(100.0, high: 103.0))
+      expect(check(session(100.5, high: 104.0))).to be_empty
+
+      travel_to(morning + 1.day + 9.minutes)
+      expect(check(session(100.5, high: 103.0, opens_at: morning + 1.day), after: 0.minutes)).to be_empty
+      expect(check(session(100.5, high: 103.0, opens_at: morning + 1.day), after: 1.minute)).to eq([alert])
+    end
+
+    it "counts from the opening on for an alert set before it" do
+      travel_to(morning - 1.hour)
+      alert = set_beside(102, session(100.0, at: morning - 17.5.hours, opens_at: morning - 1.day))
+      travel_to(morning + 1.hour)
+
+      expect(check(session(100.5, high: 102.3))).to eq([alert])
+    end
+
+    it "counts from the first check on for an alert set in the first minutes", :aggregate_failures do
+      travel_to(morning + 5.minutes)
+      alert = set_beside(102, session(100.0))
+
+      expect(check(session(100.5, high: 101.9))).to be_empty
+      expect(check(session(100.5, high: 102.3))).to eq([alert])
+    end
+
+    it "doesn't count until a check made since the alert has seen the day short of it", :aggregate_failures do
+      alert = set_beside(102, session(100.0))
+      delayed = session(100.5, high: 101.9, at: 15.minutes.ago)
+
+      expect(check(delayed)).to be_empty
+      expect(check(session(100.5, high: 102.3))).to be_empty
+      expect(check(session(100.5, high: 102.4))).to be_empty
+      expect(alert.reload).to be_active
+    end
+
+    it "forgets what it saw once the alert is switched on again", :aggregate_failures do
+      alert = set_beside(102, session(100.0))
+      check(session(100.5, high: 101.9))
+      alert.reload.arm(LiveQuotes::InstrumentPrice.build(asset: apple))
+      alert.save!
+
+      expect(check(session(100.5, high: 102.3))).to be_empty
+    end
+
+    it "can be missed for a currency, whose low and high the source starts over at another hour" do
+      euro = create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD")
+      seed_asset_values(euro, [tuesday - 1, tuesday]) { { close: 100 } }
+      euro.refresh_price_cache!
+      set_beside(102, session(100.0).with(symbol: "EURUSD=X"), asset: euro)
+
+      expect([101.9, 102.3].flat_map { |high| check(session(100.5, high: high).with(symbol: "EURUSD=X")) }).to be_empty
+    end
+  end
+
   context "without current prices" do
     before { LiveQuotes::Board.pause(15.minutes) }
 

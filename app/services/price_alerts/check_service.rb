@@ -33,6 +33,7 @@ module PriceAlerts
     end
 
     def claim(alert, live)
+      alert.follow_range!(live)
       alert.claim!(live)
     rescue StandardError => e
       Rails.logger.error("PriceAlerts::CheckService: PriceAlert##{alert.id} failed: #{e.message}")

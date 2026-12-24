@@ -22,9 +22,8 @@ class PriceAlert < ApplicationRecord
 
   # +live+ is the asset's LiveQuotes::InstrumentPrice. A price above it waits for a rise, one below for a fall.
   def arm(live)
-    from = live&.price
-    direction = (price > from ? "rise" : "fall") if price && from && price != from
-    assign_attributes(active: true, armed_at: Time.current, direction: direction, closes_from: next_close_on(live))
+    self.direction = direction_from(live&.price)
+    assign_attributes(active: true, armed_at: Time.current, closes_from: next_close_on(live), range_short_on: nil)
     self.scale_on ||= live&.date
   end
 
@@ -33,7 +32,7 @@ class PriceAlert < ApplicationRecord
   def reached_by?(live)
     return false unless live.price && since_armed?(live)
 
-    rise? ? live.price >= price : live.price <= price
+    beyond?(live.price) || (range_after_alert?(live) && touched_in?(live))
   end
 
   # Read again under the row lock, so overlapping runs can't claim it twice.
@@ -44,6 +43,13 @@ class PriceAlert < ApplicationRecord
       active? && reached_by?(live) &&
         update_columns(active: false, **reached_attributes(live), updated_at: Time.current)
     end
+  end
+
+  # Notes that the session under way as the alert was set hadn't been at the price by a check made since.
+  def follow_range!(live)
+    return unless range_to_follow?(live)
+
+    with_lock { update_columns(range_short_on: live.date) if range_to_follow?(live) }
   end
 
   # Read again under the row lock, so overlapping runs divide the price once.
@@ -57,10 +63,27 @@ class PriceAlert < ApplicationRecord
 
   def starting? = active? && (new_record? || active_changed?)
 
+  def direction_from(current)
+    (price > current ? "rise" : "fall") if price && current && price != current
+  end
+
   def reached_attributes(live)
     moment = live.quoted? ? { reached_at: live.local_time, reached_zone: live.zone } : {}
-    { reached_price: live.price, reached_on: live.date, **moment }
+    still = beyond?(live.price)
+    { reached_price: still ? live.price : farthest_in(live), price_at_check: (live.price unless still),
+      reached_on: live.date, **moment }
   end
+
+  def beyond?(value) = rise? ? value >= price : value <= price
+
+  def range_after_alert?(live) = live.opened_after?(armed_at) || range_short_on == live.date
+
+  def range_to_follow?(live)
+    active? && live.low_and_high && since_armed?(live) && !range_after_alert?(live) && !touched_in?(live)
+  end
+
+  def touched_in?(live) = farthest_in(live).present? && beyond?(farthest_in(live))
+  def farthest_in(live) = rise? ? live.low_and_high&.last : live.low_and_high&.first
 
   # Neither a price from before the alert, nor one on another scale on the day of a split.
   def since_armed?(live)

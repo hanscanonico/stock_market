@@ -44,7 +44,7 @@ fr:
     email_title: "Ce que dit l'e-mail"
     how_title: "Comment fonctionnent les alertes"
     how:
-      price: "Une alerte de prix est vérifiée toutes les cinq minutes. L'e-mail donne l'heure du prix, car certains nous parviennent avec 15 minutes de retard. L'alerte se déclenche une fois, et un prix atteint seulement entre deux vérifications peut nous échapper."
+      price: "Une alerte de prix est vérifiée toutes les cinq minutes. L'e-mail donne l'heure du prix, car certains nous parviennent avec 15 minutes de retard. L'alerte se déclenche une fois. Un prix atteint seulement entre deux vérifications compte aussi pour les actions, les ETF, les indices et la crypto. Pour les autres actifs, il peut nous échapper."
       daily: "Une alerte sur indicateur est vérifiée sur les cours de clôture, dès que chaque clôture est connue. L'e-mail part le lendemain, avant l'ouverture de Wall Street. Si vous le demandez dans le formulaire, une alerte sur le RSI, le MACD ou une moyenne mobile est aussi vérifiée pendant la séance, toutes les cinq minutes."
       once: "Une alerte sur indicateur peut s'arrêter après son premier e-mail ou se répéter. Dans ce cas, vous choisissez combien de temps elle reste silencieuse entre deux e-mails, de 24 heures à 30 jours."
       assets: "Vous pouvez en créer une sur tous les instruments que nous suivons : actions, ETF, indices, cryptos, devises, matières premières et taux d'intérêt."

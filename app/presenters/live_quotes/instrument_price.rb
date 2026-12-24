@@ -97,6 +97,16 @@ module LiveQuotes
       ([@quote.low, @quote.high, *day_chart&.prices].minmax if quoted? && @quote.low&.positive? && @quote.high)
     end
 
+    # Those of the session, once they can't be the last one's any more. The source starts those of currencies, futures
+    # and rates at other hours.
+    def low_and_high
+      return unless ahead_of_closes? && asset.day_is_session? && @quote.at >= @quote.opens_at + Quote::RANGE_LATE_BY
+
+      [@quote.low, @quote.high] if @quote.low&.positive? && @quote.high
+    end
+
+    def opened_after?(time) = quoted? && @quote.opens_at > time
+
     # That of a coin covers 24 hours, and that of a future one contract.
     def volume = (@quote.volume if ahead_of_closes? && asset.traded_by_ticker? && @quote.volume.to_i.positive?)
 
@@ -156,7 +166,7 @@ module LiveQuotes
     end
 
     def day_compared?
-      return false unless asset.traded_on_an_exchange? || asset.category == "crypto"
+      return false unless asset.day_is_session?
 
       quoted? ? day_in_progress.present? : date.present? && date >= Asset.stale_cutoff
     end

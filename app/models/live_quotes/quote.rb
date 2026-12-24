@@ -65,6 +65,7 @@ module LiveQuotes
   Quote::LIVE_WITHIN = 2.minutes
   Quote::LONGEST_DELAY = 30.minutes
   Quote::SLOWEST_START = 45.minutes
+  Quote::RANGE_LATE_BY = 10.minutes
   Quote::FRESH_FOR = 10.seconds
   Quote::DRAWN_FOR = 5.minutes
   Quote::EXTENDED_FRESH_FOR = 50.seconds

@@ -68,14 +68,14 @@ RSpec.describe "Price alerts", :js do
   end
 
   it "keep one that went off, with its price, and fit a 320 px phone in French", :aggregate_failures do
-    create(:price_alert, user: user, asset: apple, price: 344, active: false, reached_price: 344.2,
+    create(:price_alert, user: user, asset: apple, price: 344, active: false, reached_price: 344.2, price_at_check: 343.5,
                          reached_on: Date.new(2026, 12, 23), reached_at: Time.utc(2026, 12, 23, 16), reached_zone: "America/New_York")
     create(:price_alert, user: user, asset: apple, price: 350)
     user.update!(locale: "fr")
     emulate_width(320)
     visit indicator_alerts_path
 
-    expect(rows.last).to have_text("En hausse à")
+    expect(rows.last).to have_text(/En hausse à .*344.20, le plus haut du jour, vu le 23 décembre 2026, .*343.50/)
     expect(rows.last).to have_no_button("Réactiver")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
 

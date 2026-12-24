@@ -1252,7 +1252,9 @@ CREATE TABLE public.price_alerts (
     reached_zone character varying,
     notified_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    range_short_on date,
+    price_at_check numeric(20,8)
 );
 
 
@@ -3001,6 +3003,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224190000'),
 ('20261224170000'),
 ('20261224143000'),
 ('20261224133000'),

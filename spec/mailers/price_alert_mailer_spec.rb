@@ -39,6 +39,23 @@ RSpec.describe PriceAlertMailer do
     end
   end
 
+  context "with a price touched between two checks" do
+    let(:alerts) { [reached(symbol: "AAPL", name: "Apple Inc.", price_at_check: 349.1)] }
+
+    it "says that it is the day's high, and what the price was since" do
+      expect(bodies).to all(include("Rose to $351.20, the day's high, seen on Dec 23, 2026, 10:35 AM in New York, with the price back at $349.10"))
+    end
+
+    context "with a fall, in French" do
+      let(:locale) { "fr" }
+      let(:alerts) { [reached(symbol: "AAPL", name: "Apple Inc.", direction: "fall", price_at_check: 353)] }
+
+      it "says the same of the day's low" do
+        expect(bodies).to all(include("En baisse à $351.20, le plus bas du jour, vu le 23 décembre 2026, 10:35 à New York, le prix étant revenu à $353.00"))
+      end
+    end
+  end
+
   context "with several, in French" do
     let(:locale) { "fr" }
     let(:alerts) { %w[A B C D].map { |symbol| reached(symbol: symbol, name: "#{symbol} Inc.") } }

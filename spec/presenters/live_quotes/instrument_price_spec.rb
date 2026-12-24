@@ -63,6 +63,27 @@ RSpec.describe LiveQuotes::InstrumentPrice do
     end
   end
 
+  describe "#low_and_high" do
+    def low_and_high(category, opened: 10.minutes.ago, **)
+      asset = create(category, current_price: 100, current_price_date: Date.yesterday)
+      described_class.new(asset: asset, quote: live_quote(asset.symbol, low: 99.0, high: 111.0, opens_at: opened, **)).low_and_high
+    end
+
+    before { travel_to(Time.utc(2026, 12, 23, 17)) }
+
+    it "is the session's, of assets whose own day it is", :aggregate_failures do
+      %i[stock etf index crypto].each { |category| expect(low_and_high(category)).to eq([99, 111]) }
+      %i[foreign_exchange commodity interest_rate].each { |category| expect(low_and_high(category)).to be_nil }
+    end
+
+    it "is left out in the first ten minutes, on the day of a split and without both", :aggregate_failures do
+      expect(low_and_high(:stock, opened: 599.seconds.ago)).to be_nil
+      expect(low_and_high(:stock, previous_close: 25.0)).to be_nil
+      expect(low_and_high(:stock, low: 0.0)).to be_nil
+      expect(low_and_high(:stock, high: nil)).to be_nil
+    end
+  end
+
   describe "#day_in_progress" do
     def day_in_progress(asset, at:, last_close:, previous_close: 100.0, zone: "America/New_York")
       travel_to(at)

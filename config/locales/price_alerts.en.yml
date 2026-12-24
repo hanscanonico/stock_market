@@ -1,7 +1,7 @@
 en:
   price_alerts:
     heading: "Prices to reach"
-    how: "We look at the price every five minutes and email you once it is reached. A price reached only between two looks can be missed."
+    how: "We look at the price every five minutes and email you once it is reached. A price reached only between two looks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
     reached: "Reached"
     new:
       title: "New price alert"
@@ -17,6 +17,9 @@ en:
       rise: "Rose to %{price}"
       fall: "Fell to %{price}"
     at_the_close: "at the close of %{date}"
+    touched:
+      rise: "the day's high, seen on %{time}, with the price back at %{price}"
+      fall: "the day's low, seen on %{time}, with the price back at %{price}"
     flash:
       rise: "Alert on. We'll email you when %{name} rises to %{price}."
       fall: "Alert on. We'll email you when %{name} falls to %{price}."
