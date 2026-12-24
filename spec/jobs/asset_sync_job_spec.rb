@@ -213,9 +213,6 @@ RSpec.describe AssetSyncJob do
       let(:job) { described_class.new(symbol, name, category) }
 
       before do
-        # sentry-rails wraps perform_now in its ActiveJob integration, which calls into a real
-        # client that isn't configured in test — stub it so only our app-level capture runs.
-        allow(job).to receive(:already_supported_by_sentry_integration?).and_return(true)
         allow(Sentry).to receive(:initialized?).and_return(true)
         allow(Sentry).to receive(:capture_exception)
         price_source.fail_with(symbol, PriceSources::FetchError.new("network blip"))

@@ -9,7 +9,6 @@ RSpec.describe MarketDataQualityCheckJob do
   let(:yesterday) { Date.current - 1 }
 
   before do
-    skip_sentry_job_wrapper(described_class)
     allow(Sentry).to receive(:initialized?).and_return(true)
     allow(Sentry).to receive(:capture_message)
   end

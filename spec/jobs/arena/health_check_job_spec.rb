@@ -8,7 +8,6 @@ RSpec.describe Arena::HealthCheckJob do
   before do
     stock = create(:stock)
     [today - 1, today].each { |date| create(:stock_value, asset: stock, date: date, base_price: 100) } # the job's clock
-    skip_sentry_job_wrapper(described_class, Arena::DailyJob)
     allow(Sentry).to receive(:initialized?).and_return(true)
     allow(Sentry).to receive(:capture_message)
   end

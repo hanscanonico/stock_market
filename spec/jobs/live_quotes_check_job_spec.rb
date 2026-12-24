@@ -11,7 +11,6 @@ RSpec.describe LiveQuotesCheckJob do
 
   before do
     travel_to(Time.utc(2026, 12, 23, 18))
-    skip_sentry_job_wrapper(described_class, RefreshLiveQuotesJob)
     allow(Sentry).to receive_messages(initialized?: true, capture_message: nil)
     allow(PriceSources::YahooQuotesService).to receive(:call) { |symbols:, **| symbols.map { |symbol| quote(symbol) } }
   end
