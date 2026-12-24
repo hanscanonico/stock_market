@@ -59,7 +59,8 @@
             <li><button type="button" class="footer-link footer-link-button" data-action="cookie-consent#reopen"><%= t("cookie_consent.settings") %></button></li>
             <% if localized_route? %>
               <li><%= link_to t("footer.alternate_locale"), alternate_locale_path,
-                              hreflang: alternate_locale, lang: alternate_locale, class: "footer-link" %></li>
+                              hreflang: alternate_locale, lang: alternate_locale, class: "footer-link",
+                              data: alternate_locale_data %></li>
             <% end %>
           </ul>
         </div>
