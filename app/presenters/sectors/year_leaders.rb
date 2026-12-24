@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Sectors
-  # The best and the worst sector of each finished year, and what each did in the year after.
   class YearLeaders
     # Changes are rounded as shown, so that a reader who counts the rows finds the same numbers.
     Sector = Data.define(:symbol, :change, :next_change, :next_benchmark, :next_best) do
