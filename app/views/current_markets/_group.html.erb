@@ -1,0 +1,27 @@
+<section id="<%= group.key %>">
+  <h2 class="text-lg font-semibold"><%= t("current_markets.groups.#{group.key}.title") %></h2>
+  <p class="text-muted text-sm mt-1 mb-3"><%= t("current_markets.groups.#{group.key}.note") %></p>
+  <div class="assets-table-container stock-list">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("assets.index.table.name") %></th>
+          <th scope="col"><%= t("assets.index.table.price") %></th>
+          <th scope="col"><%= t("markets.change") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% group.prices.each do |live| %>
+          <tr class="asset-table-row">
+            <td class="asset-table-name">
+              <%= link_to current_market_name(live.asset), instrument_path(live.asset.symbol), class: "row-link" %>
+              <span class="market-symbol"><%= live.asset.symbol %></span>
+            </td>
+            <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
+            <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</section>

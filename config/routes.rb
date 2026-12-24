@@ -81,6 +81,7 @@ Rails.application.routes.draw do
                               constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     resources :movers, only: :index
     resource :stock_alerts, path: "stock-alerts", only: :show
+    resources :current_markets, path: "markets-today", only: :index
     resources :markets, only: %i[index show], param: :year, constraints: { year: /\d{4}/ } do
       resources :months, path: "", only: :show, param: :month, controller: "market_months",
                          constraints: { month: /0[1-9]|1[0-2]/ }

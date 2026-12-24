@@ -1,0 +1,43 @@
+en:
+  current_markets:
+    nav: "Markets today"
+    seo:
+      title: "Markets Today: US Indexes, Sectors, World, Gold, Oil"
+      description: "US indexes, the 11 S&P 500 sectors, London, Paris and Tokyo, Treasury yields, gold, oil, currencies and bitcoin on one page, with the day's change."
+    llms_txt:
+      title: "Markets today"
+      description: "Where US indexes, the 11 S&P 500 sectors, seven foreign indexes, Treasury yields, commodities, currencies and crypto stand now, with the day's change."
+    title: "Markets today"
+    changes: "Each change is since the previous close."
+    all: "All the markets today"
+    groups:
+      us_indexes:
+        title: "US indexes"
+        note: "The VIX measures the swings investors expect in the S&P 500. It mostly rises when stocks fall."
+      sectors:
+        title: "S&P 500 sectors"
+        note: "Each line is a fund that holds one sector. The best of the day came first when the page opened."
+      world:
+        title: "Indexes outside the US"
+        note: "Each in its own currency and at its city's hours, so their sessions can be a day apart."
+      yields:
+        title: "Treasury yields"
+        note: "The change is in percentage points. Bond prices fall as yields rise."
+      commodities:
+        title: "Commodities"
+        note: "Prices of futures contracts, in dollars."
+      currencies:
+        title: "The dollar"
+        note: "A rise in the euro or the pound is a fall of the dollar against it."
+      crypto:
+        title: "Crypto"
+        note: "Prices in dollars. These markets never close."
+    names:
+      "^VIX": "VIX, expected volatility"
+      "^FTSE": "FTSE 100, London"
+      "^GDAXI": "DAX, Frankfurt"
+      "^FCHI": "CAC 40, Paris"
+      "^STOXX50E": "Euro Stoxx 50, euro area"
+      "^N225": "Nikkei 225, Tokyo"
+      "^HSI": "Hang Seng, Hong Kong"
+      "^GSPTSE": "S&P/TSX, Toronto"

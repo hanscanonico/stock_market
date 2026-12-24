@@ -1,0 +1,43 @@
+fr:
+  current_markets:
+    nav: "Marchés du jour"
+    seo:
+      title: "Marchés du jour : indices, secteurs, or, pétrole, devises"
+      description: "Indices américains, 11 secteurs du S&P 500, CAC 40, Londres, Tokyo, taux américains, or, pétrole, devises et bitcoin sur une page, avec la variation du jour."
+    llms_txt:
+      title: "Marchés du jour"
+      description: "Où en sont les indices américains, les 11 secteurs du S&P 500, sept indices étrangers, les taux américains, les matières premières, les devises et les cryptomonnaies, avec la variation du jour."
+    title: "Les marchés du jour"
+    changes: "Chaque variation est calculée depuis la clôture précédente."
+    all: "Tous les marchés du jour"
+    groups:
+      us_indexes:
+        title: "Indices américains"
+        note: "Le VIX mesure les variations que les investisseurs attendent du S&P 500. Il monte le plus souvent quand les actions baissent."
+      sectors:
+        title: "Secteurs du S&P 500"
+        note: "Chaque ligne est un fonds américain investi dans un seul secteur. Le meilleur du jour était en tête à l'ouverture de la page."
+      world:
+        title: "Indices hors des États-Unis"
+        note: "Chacun dans sa monnaie et aux heures de sa ville : leurs séances peuvent avoir un jour d'écart."
+      yields:
+        title: "Taux des emprunts d'État américains"
+        note: "La variation est en points de pourcentage. Le prix des obligations baisse lorsque les taux montent."
+      commodities:
+        title: "Matières premières"
+        note: "Prix des contrats à terme, en dollars."
+      currencies:
+        title: "Le dollar"
+        note: "Une hausse de l'euro ou de la livre est une baisse du dollar face à cette monnaie."
+      crypto:
+        title: "Cryptomonnaies"
+        note: "Prix en dollars. Ces marchés ne ferment jamais."
+    names:
+      "^VIX": "VIX, volatilité attendue"
+      "^FTSE": "FTSE 100, Londres"
+      "^GDAXI": "DAX, Francfort"
+      "^FCHI": "CAC 40, Paris"
+      "^STOXX50E": "Euro Stoxx 50, zone euro"
+      "^N225": "Nikkei 225, Tokyo"
+      "^HSI": "Hang Seng, Hong Kong"
+      "^GSPTSE": "S&P/TSX, Toronto"

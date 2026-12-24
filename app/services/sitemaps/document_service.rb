@@ -80,6 +80,8 @@ module Sitemaps
     end
 
     def add_markets(builder)
+      add_localized_urls(builder, "/markets-today", priority: "0.8", changefreq: "daily",
+                                                    lastmod: newest_bar_dates.values.compact.max)
       months = Markets::PeriodService.months.group_by(&:year)
       quarters = Markets::PeriodService.quarters.group_by(&:year)
       Markets::PeriodService.years.each do |year|

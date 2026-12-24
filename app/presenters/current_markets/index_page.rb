@@ -1,0 +1,40 @@
+# frozen_string_literal: true
+
+module CurrentMarkets
+  # Where the main markets stand: current prices while they are open, the last closes otherwise.
+  class IndexPage
+    # At most LiveQuotes::PriceList::MOST symbols, or the last ones would keep their daily close.
+    GROUPS = {
+      us_indexes: %w[^GSPC ^DJI ^IXIC ^RUT ^VIX],
+      sectors: %w[XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY],
+      world: %w[^FTSE ^GDAXI ^FCHI ^STOXX50E ^N225 ^HSI ^GSPTSE],
+      yields: %w[^IRX ^FVX ^TNX ^TYX],
+      commodities: %w[GC=F SI=F HG=F CL=F NG=F],
+      currencies: %w[EURUSD=X GBPUSD=X USDJPY=X],
+      crypto: %w[BTC-USD ETH-USD]
+    }.freeze
+
+    Group = Data.define(:key, :prices)
+
+    def self.build = new
+
+    # A single list, so that an open page asks for all its prices at once.
+    def list = @list ||= LiveQuotes::PriceList.new(assets.values_at(*GROUPS.values.flatten).compact)
+
+    def groups
+      by_symbol = list.prices.index_by { |live| live.asset.symbol }
+      GROUPS.filter_map do |key, symbols|
+        prices = by_symbol.values_at(*symbols).compact
+        Group.new(key: key, prices: key == :sectors ? ranked(prices) : prices) if prices.any?
+      end
+    end
+
+    private
+
+    def assets
+      Asset.where(symbol: GROUPS.values.flatten).where.not(current_price_date: nil).index_by(&:symbol)
+    end
+
+    def ranked(prices) = prices.partition(&:change).then { |known, others| known.sort_by { -it.change } + others }
+  end
+end

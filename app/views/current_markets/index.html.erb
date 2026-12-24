@@ -1,0 +1,19 @@
+<% set_seo(title: t("current_markets.seo.title"), description: t("current_markets.seo.description"), canonical: current_markets_path) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("current_markets.title") %></h1>
+  <% if @page.groups.any? %>
+    <p class="text-muted text-sm mt-1"><%= list_price_note(@page.list) %> <%= t("current_markets.changes") %></p>
+
+    <%= tag.div(class: "market-groups mt-6", **live_list_attributes(@page.list)) do %>
+      <%= render partial: "group", collection: @page.groups, as: :group %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+
+  <p class="flex flex-wrap gap-4 mt-2">
+    <%= link_to t("nav.movers"), movers_path %>
+    <%= link_to t("nav.markets"), markets_path %>
+  </p>
+</div>

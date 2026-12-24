@@ -1,0 +1,38 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Markets today", :js do
+  include_context "with live quotes"
+
+  before do
+    %w[^GSPC ^N225 ^GSPTSE].each { |symbol| create(:index, symbol: symbol, currency: "USD", current_price: 60_196.63, daily_change_percent: -10.42, current_price_date: 2.days.ago.to_date) }
+    create(:etf, symbol: "XLC", currency: "USD", current_price: 116.62, daily_change_percent: 1.21, current_price_date: 2.days.ago.to_date)
+    create(:crypto, symbol: "BTC-USD", currency: "USD", current_price: 104_321.25, daily_change_percent: 1.5, current_price_date: 2.days.ago.to_date)
+  end
+
+  after { clear_emulated_width }
+
+  it "opens from the home page and follows the prices", :aggregate_failures do
+    visit root_path
+    click_link "All the markets today"
+    expect(page).to have_css("h1", text: "Markets today")
+    expect(page).to have_css("#us_indexes", text: "60,196.63")
+
+    publish(live_quote("^GSPC", price: 7_364.28, previous_close: 7_318.07))
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page).to have_css("#us_indexes tr", text: "7,364.28\nLive").and have_css("#us_indexes .positive", text: "+0.63%")
+    expect(page).to have_css("#crypto tr", text: "$104,321.25\nClose")
+  end
+
+  %w[/markets-today /fr/markets-today].each do |path|
+    it "fits a 320 px phone at #{path}", :aggregate_failures do
+      emulate_width(320)
+      visit path
+
+      expect(page).to have_css(".market-groups tbody tr", count: 5)
+      expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+      expect(page.evaluate_script("[...document.querySelectorAll('.market-groups .assets-table-container')].every(box => box.scrollWidth <= box.clientWidth)")).to be(true)
+    end
+  end
+end

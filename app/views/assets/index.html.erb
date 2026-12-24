@@ -15,6 +15,7 @@
     <%= tag.div(class: "container", **live_quotes_attributes("live_markets", live_markets_path)) do %>
       <%= render "live_quotes/markets", markets: @markets %>
     <% end %>
+    <div class="container pb-3 text-sm"><%= link_to t("current_markets.all"), current_markets_path %></div>
   </section>
 <% end %>
 
