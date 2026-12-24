@@ -34,6 +34,10 @@ DAX:
   name: CAC 40 Index
   name_fr: CAC 40
   currency: EUR
+"^FTSE":
+  name: FTSE 100
+  aka: Footsie, UK 100
+  currency: GBP
 "^GDAXI":
   name: DAX Performance Index
   name_fr: DAX 40
@@ -41,6 +45,11 @@ DAX:
 "^GSPC":
   name: S&P 500
   currency: USD
+"^GSPTSE":
+  name: S&P/TSX Composite Index
+  name_fr: S&P/TSX
+  aka: Toronto Stock Exchange
+  currency: CAD
 "^HSI":
   name: Hang Seng Index
   name_fr: Hang Seng
@@ -58,6 +67,10 @@ DAX:
 "^MXX":
   name: IPC Mexico
   currency: MXN
+"^N225":
+  name: Nikkei 225
+  aka: Japan 225
+  currency: JPY
 "^NDX":
   name: NASDAQ 100
   currency: USD
@@ -78,6 +91,10 @@ DAX:
   name: Straits Times Index
   name_fr: Straits Times
   currency: SGD
+"^STOXX50E":
+  name: Euro Stoxx 50
+  aka: Eurostoxx 50
+  currency: EUR
 "^TRAN":
   name: Dow Jones Transportation Average
   currency: USD
