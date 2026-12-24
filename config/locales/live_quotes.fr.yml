@@ -30,6 +30,7 @@ fr:
       at_low: "Actuellement au plus bas ou en dessous, %{percent} sous le plus haut."
       between: "Actuellement %{percent} sous le plus haut."
     chart_periods: "Période du graphique"
+    read: "Heure et cours sur le graphique"
     day_in_progress: "%{date}, journée en cours"
     extended:
       before: "Avant l'ouverture"
@@ -40,11 +41,13 @@ fr:
     futures_note: "Les contrats à terme (futures) sur cet indice s'échangent presque jour et nuit. Leur évolution depuis sa clôture donne une idée de son ouverture."
     day:
       name: "1 jour"
+      moment: "%H:%M"
       range: "Entre %{low} et %{high} sur la séance"
       previous: "Clôture précédente"
       label: "Cours depuis l'ouverture : de %{first} (à %{start}) à %{last}"
     week:
       name: "5 jours"
+      moment: "%-d %b, %H:%M"
       previous: "Premier cours affiché"
       label: "Cours sur cinq jours de cotation : de %{first} (le %{start}) à %{last}"
       change: "%{change} sur 5 jours"

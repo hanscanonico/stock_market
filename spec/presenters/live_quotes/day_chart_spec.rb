@@ -21,6 +21,13 @@ RSpec.describe LiveQuotes::DayChart do
     expect([drawn.starts_at, drawn.ends_at].map(&:to_s)).to eq(["2026-12-23 09:30:00 -0500", "2026-12-23 16:00:00 -0500"])
   end
 
+  it "places each price in the box, with its time at the exchange" do
+    drawn = chart([100.0, 110.0, 90.0], at: opening + 3.25.hours, previous_close: 100.0)
+
+    expect(drawn.readings.map { |across, down, at, price| [across.round(1), down, at.strftime("%H:%M"), price] })
+      .to eq([[0.0, 50.0, "09:30", 100.0], [1.3, 0.0, "09:35", 110.0], [2.6, 100.0, "09:40", 90.0], [50.0, 25.0, "12:45", 105.0]])
+  end
+
   it "keeps the first price, the low and the high of every half-hour and the current price for a small chart", :aggregate_failures do
     drawn = chart([103.0, 104.0, 90.0, 105.0, 120.0, 110.0, 111.0, 113.0, 109.0, 112.0], price: 111.5)
 

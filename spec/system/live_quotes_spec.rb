@@ -140,6 +140,72 @@ RSpec.describe "Live quotes", :js do
     expect(page).to have_css(".day-chart-caption", text: "Previous close")
   end
 
+  describe "the chart of the day" do
+    let(:points) { day }
+
+    before do
+      publish(live_quote("AAPL", price: 102.5, points: points))
+      visit instrument_path("AAPL")
+      expect_caption("Previous close")
+    end
+
+    def expect_caption(text) = expect(page).to(have_css(".day-chart-caption", text: text))
+    def reading(point) = "#{Time.zone.at(point.first).in_time_zone('America/New_York').strftime('%-I:%M %p')} · $#{format('%.2f', point.last)}"
+
+    # The box covers the hour before now and the one after.
+    def across(point) = 0.5 - ((Time.current.to_i - point.first) / 2.hours.to_f)
+
+    def move_to(point)
+      box = find(".day-chart-box").native
+      page.driver.browser.action.move_to(box, ((across(point) - 0.5) * box.size.width).round, 0).perform
+    end
+
+    def touch(event, target = ".day-chart-box", at: points.second)
+      page.execute_script(<<~JS, target, event, across(at))
+        const [target, event, across] = arguments, box = document.querySelector(".day-chart-box").getBoundingClientRect()
+        document.querySelector(target).dispatchEvent(new PointerEvent(event, { bubbles: true, pointerType: "touch", clientX: box.left + box.width * across }))
+      JS
+    end
+
+    it "gives the time and the price under the pointer, through a refresh too", :aggregate_failures do
+      move_to(points.second)
+      expect_caption(reading(points.second))
+      expect(page).to have_css(".day-chart-mark").and have_no_css(".day-chart-key")
+
+      publish(live_quote("AAPL", price: 107.0, points: points))
+      come_back_to_the_page
+      expect(page).to have_css(".asset-price", text: "$107.00")
+      expect_caption(reading(points.second))
+
+      find("h1").hover
+      expect_caption("Previous close")
+      expect(page).to have_no_css(".day-chart-mark")
+    end
+
+    it "gives those of a finger until it touches something else", :aggregate_failures do
+      touch("pointerdown")
+      touch("pointerleave")
+      expect_caption(reading(points.second))
+      expect(find(".day-chart-box").style("touch-action")).to eq("touch-action" => "pan-y")
+
+      touch("pointerdown", "h1")
+      expect_caption("Previous close")
+    end
+
+    it "is read with the arrow keys, and aloud", :aggregate_failures do
+      move_to(points.second)
+      find("h1").hover
+      find_button("5 days").send_keys(:tab)
+      expect_caption("$102.50")
+      page.driver.browser.action.send_keys(:arrow_left).perform
+      expect_caption(reading(points.last))
+      expect(page).to have_css(".day-chart-slider[aria-label='Time and price on the chart'][aria-valuetext='#{reading(points.last)}']", visible: :all)
+
+      page.driver.browser.action.send_keys(:tab).perform
+      expect_caption("Previous close")
+    end
+  end
+
   describe "the markets above the home page" do
     before do
       %w[^GSPC ^IXIC ^DJI ^FCHI].each do |symbol|
