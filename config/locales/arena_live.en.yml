@@ -1,0 +1,7 @@
+en:
+  arena:
+    valued:
+      now: "Prices of %{time}"
+      close: "Closing prices of %{date}"
+      follows: "Returns and values follow current prices, some of them 15 minutes late. Agents trade once a day, at daily closes."
+      daily: "Figures are updated once a day."

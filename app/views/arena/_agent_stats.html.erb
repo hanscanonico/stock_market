@@ -1,0 +1,18 @@
+<%# locals: (agent_page:) %>
+<div class="arena-stats">
+  <%= render "arena/stat", label: t("arena.agent.current_round"), value: arena_pct(agent_page.current_return),
+                           tone: arena_return_class(agent_page.current_return),
+                           note: t("arena.agent.since", date: l(agent_page.round.started_on, format: :session)) %>
+  <%= render "arena/stat", label: t("arena.benchmark.name"), value: arena_pct(agent_page.benchmark_return),
+                           tone: arena_return_class(agent_page.benchmark_return), note: t("arena.agent.same_days") %>
+  <%= render "arena/stat", label: t("arena.table.edge"), value: arena_points(agent_page.edge),
+                           tone: arena_return_class(agent_page.edge), note: arena_beaten_note(agent_page) %>
+  <%= render "arena/stat", label: t("arena.agent.portfolio_value"), value: arena_money(agent_page.current_value),
+                           note: t("arena.agent.cash_and_costs", cash: arena_money(agent_page.round.cash_balance),
+                                                                 costs: arena_money(agent_page.round.fees_paid)) %>
+  <%= render "arena/stat", label: t("arena.agent.max_drawdown"), value: arena_pct(agent_page.max_drawdown),
+                           note: t("arena.agent.all_rounds") %>
+</div>
+<% if agent_page.valued_on %>
+  <p class="arena-stats-date text-xs text-muted"><%= arena_valued_on(agent_page) %>. <%= arena_prices_note(agent_page) %></p>
+<% end %>

@@ -32,3 +32,6 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0024](0024-holdings-follow-the-bars.md) | An Arena holding follows the stored bars | Accepted |
 | [0025](0025-exit-limits.md) | A user's rules can sell at a loss or a gain, and wait before buying back | Accepted |
 | [0026](0026-live-quotes.md) | Live quotes are for display, and fetched only for a page somebody looks at | Accepted |
+| [0027](0027-one-click-unsubscribe.md) | Recurring emails stop without signing in | Accepted |
+| [0028](0028-random-dates.md) | A test on one asset is compared with its own trades on random dates | Accepted |
+| [0029](0029-arena-current-values.md) | The Arena shows current values, and trades and scores on daily closes | Accepted |

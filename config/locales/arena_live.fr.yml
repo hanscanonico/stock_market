@@ -1,0 +1,7 @@
+fr:
+  arena:
+    valued:
+      now: "Prix du %{time}"
+      close: "Clôtures du %{date}"
+      follows: "Les performances et les valeurs suivent les prix actuels, dont certains ont 15 minutes de retard. Les agents achètent et vendent une fois par jour, aux clôtures quotidiennes."
+      daily: "Les chiffres sont mis à jour une fois par jour."

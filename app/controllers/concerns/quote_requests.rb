@@ -26,4 +26,9 @@ module QuoteRequests
   def ask_for_movers(today)
     LiveQuotes::MoversBoard.ask if today.stale?
   end
+
+  def answer_until(seconds)
+    response.headers["X-Next-Update"] = seconds.to_s
+    response.headers["X-Robots-Tag"] = "noindex"
+  end
 end

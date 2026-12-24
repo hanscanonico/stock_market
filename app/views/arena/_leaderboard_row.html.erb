@@ -1,4 +1,4 @@
-<tr class="asset-table-row">
+<tr class="asset-table-row" id="<%= dom_id(row[:agent], :standing) %>">
   <td class="font-mono"><%= row[:rank] %></td>
   <td class="font-semibold">
     <%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug), data: { turbo_frame: "_top" } %>

@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "The Arena at current prices", :js do
+  include_context "with live quotes"
+  include_context "with a board under way"
+
+  before { driven_by(:selenium_chrome_headless) }
+
+  def order = page.all("#live_arena tbody tr").map { |row| row.text[/Bold|Steady|S&P 500/] }
+
+  it "draws the leaderboard again in its new order, and keeps the reader's place in it", :aggregate_failures do
+    visit alpha_arena_path
+    expect(page).to have_css("#live_arena td", text: "+4.00%")
+    expect(order).to eq(["Steady", "S&P 500", "Bold"])
+    page.execute_script("document.querySelector('#live_arena a[href$=\"/bold\"]').focus()")
+
+    publish_board
+    expect(page).to have_css("#live_arena td", text: "+20.00%").and have_text("Prices of Dec 23")
+    expect(order).to eq(["Bold", "S&P 500", "Steady"])
+    expect(page.evaluate_script("document.activeElement.textContent")).to eq("Bold")
+  end
+
+  it "follows another length of round once it is chosen", :aggregate_failures do
+    create(:arena_round, agent: create(:arena_agent, horizon: "month", name: "Monthly"), started_on: monday, ends_on: monday + 9)
+      .then { |round| value_round(round, on: tuesday) }
+    visit alpha_arena_path
+    click_link "1 Month"
+    expect(page).to have_css("#live_arena[data-live-quotes-url-value$='horizon=month']").and have_text("Monthly")
+
+    publish_board
+    expect(page).to have_text("Prices of Dec 23").and have_text("Monthly")
+  end
+
+  it "moves an agent's figures and holdings together", :aggregate_failures do
+    visit alpha_arena_agent_path("bold")
+    expect(page).to have_css(".arena-stat-value", text: "+1.00%")
+
+    publish_board
+    expect(page).to have_css(".arena-stat-value", text: "+20.00%").and have_css("#live_agent_positions td", text: "$20,000.00")
+  end
+end

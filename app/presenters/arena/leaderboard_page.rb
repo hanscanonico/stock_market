@@ -76,7 +76,7 @@ module Arena
     def benchmark_row
       return @benchmark_row if defined?(@benchmark_row)
 
-      return_pct = benchmark&.live_return_pct(from: board_start, to: valued_on)
+      return_pct = benchmark_return if benchmark
       @benchmark_row = return_pct && BenchmarkRow.new(since: board_start, return_pct: return_pct)
     end
 
@@ -105,9 +105,12 @@ module Arena
       @ai_chart = AiChart.build(horizon: selected_horizon, on: valued_on)
     end
 
+    # The day of the last turn, whose closes the charts end at.
     def valued_on
-      @valued_on ||= places.each_value.map(&:on).max
+      @valued_on ||= standings_at_the_close.each_value.map(&:on).max
     end
+
+    def live = @live ||= LiveStandings.new(open_rounds.values)
 
     private
 
@@ -153,7 +156,17 @@ module Arena
 
     # { round_id => standing }
     def places
-      @places ||= Standing.of(open_rounds.values)
+      @places ||= standings_at_the_close.merge(live.standings.slice(*standings_at_the_close.keys))
+    end
+
+    def standings_at_the_close
+      @standings_at_the_close ||= Standing.of(open_rounds.values)
+    end
+
+    def benchmark_return
+      return benchmark.return_to(live.benchmark_price, from: board_start) if live.known?
+
+      benchmark.live_return_pct(from: board_start, to: valued_on)
     end
 
     def row_for(agent)

@@ -18,9 +18,9 @@ many requests could get the server refused.
 
 ## Decision
 
-- **Display only.** A `LiveQuotes::Quote` lives in `Rails.cache` and is never stored as a bar. The Arena,
-  the alerts, the screeners and the statistics still work on daily closes. An instrument page is the exception:
-  its returns and its place in the yearly range follow the price above them. They stay on the last close in
+- **Display only.** A `LiveQuotes::Quote` lives in `Rails.cache` and is never stored as a bar. The alerts,
+  the screeners and the statistics still work on daily closes, and so do the Arena's trades and results (ADR 0029
+  shows its open rounds at current prices). An instrument page is the exception: its returns and its place in the yearly range follow the price above them. They stay on the last close in
   another currency, for want of a current rate, and on the day of a split, which our closes only learn at night:
   a share whose previous close differs by more than 15% from our last one is taken to have split.
 - **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The

@@ -42,7 +42,9 @@ Rails.application.routes.draw do
                                    only: %i[new create destroy]
   end
   namespace :arena, path: "alpha-arena" do
-    resources :agents, only: %i[index new create update destroy]
+    resources :agents, only: %i[index new create update destroy] do
+      get :live, on: :collection, to: "live_standings#mine", defaults: { format: :turbo_stream }
+    end
     resources :backtests, only: %i[index show], param: :token do
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
       resource :settings_check, only: :create
@@ -77,6 +79,8 @@ Rails.application.routes.draw do
     get "live-prices", to: "live_quotes#list", as: :live_prices, defaults: { format: :turbo_stream }
     get "live-current-markets", to: "live_quotes#current_markets", as: :live_current_markets, defaults: { format: :turbo_stream }
     get "live-movers", to: "live_quotes#movers", as: :live_movers, defaults: { format: :turbo_stream }
+    get "live-arena", to: "arena/live_standings#board", as: :live_arena, defaults: { format: :turbo_stream }
+    get "live-arena/:slug", to: "arena/live_standings#show", as: :live_arena_agent, defaults: { format: :turbo_stream }
     resources :articles, only: %i[index show], param: :slug
     resources :investment_simulations, only: :index do
       get :asset_options, on: :collection

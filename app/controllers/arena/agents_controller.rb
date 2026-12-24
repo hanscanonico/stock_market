@@ -2,11 +2,14 @@
 
 module Arena
   class AgentsController < ApplicationController
+    include QuoteRequests
+
     before_action :authenticate_user!
     before_action :require_agent_creation, only: %i[new create]
 
     def index
       @page = Arena::MyAgentsPage.build(user: current_user)
+      ask_as_the_page_opens { ask_for_list(@page.live) }
     end
 
     def new

@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Arena
-  # A round's open positions, in the shares and at the entry prices that today's stored closes give them.
+  # The open positions of some rounds, in the shares and at the entry prices that today's stored closes give them.
   # See docs/adr/0024-holdings-follow-the-bars.md.
   class HoldingsService
     include Callable
@@ -18,13 +18,13 @@ module Arena
       )
     SQL
 
-    def initialize(round:)
-      @round = round
+    def initialize(round: nil, rounds: [round])
+      @rounds = rounds
     end
 
     # Oldest first: cash rounds per trade, so the order they are sold in counts.
     def call
-      positions = @round.positions.status_open.includes(:asset).order(:id).to_a
+      positions = Position.status_open.where(round: @rounds).includes(:asset).order(:id).to_a
       closes = closes_bought_at(positions.select { |position| follows_the_bars?(position) })
       positions.each { |position| position.restate(closes.fetch(position.id)) if closes.key?(position.id) }
     end
