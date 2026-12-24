@@ -46,6 +46,32 @@ RSpec.describe "Navbar Dropdown", :js do
     end
   end
 
+  describe "closing the menu with Escape" do
+    def press(key) = page.driver.browser.action.send_keys(key).perform
+
+    before do
+      visit root_path
+      find(".navbar-dropdown-trigger").click
+    end
+
+    it "gives the focus back to the button from a link of the menu", :aggregate_failures do
+      2.times { press(:tab) }
+      expect(page).to have_css(".navbar-dropdown-item:focus", text: I18n.t("nav.account"))
+
+      press(:escape)
+      expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
+      expect(page).to have_css(".navbar-dropdown-trigger:focus")
+    end
+
+    it "leaves the focus where it is outside the menu", :aggregate_failures do
+      page.execute_script("document.querySelector('.navbar a').focus()")
+      press(:escape)
+
+      expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
+      expect(page).to have_css(".navbar a:focus")
+    end
+  end
+
   # Turbo copies the page as the answer arrives, before its turbo:before-cache event.
   describe "coming back to a page filtered with the menu open" do
     it "shows the menu closed", :aggregate_failures do

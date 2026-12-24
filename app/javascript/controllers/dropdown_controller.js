@@ -40,8 +40,10 @@ export default class extends Controller {
   }
 
   keydown(event) {
-    if (event.key === "Escape") {
-      this.close()
-    }
+    if (event.key !== "Escape") return
+
+    const focusInside = this.element.contains(document.activeElement)
+    this.close()
+    if (focusInside) this.element.querySelector("[data-action]").focus()
   }
 }
