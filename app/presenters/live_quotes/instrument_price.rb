@@ -90,7 +90,7 @@ module LiveQuotes
     # For lists, which don't date it: on another day the date of the close says more.
     def extended_today = (extended if extended && [extended.at, @now].map { it.in_time_zone(zone).to_date }.uniq.one?)
 
-    def extended_change = (((extended.price / @quote.price) - 1) * 100).round(2)
+    def extended_change = (((extended.price / (extended.base || @quote.price)) - 1) * 100).round(2)
 
     def stale? = @quote.nil? || @quote.stale?(@now) || (@extended_hours && @quote.extended_stale?(@now))
     def undrawn? = @quote.nil? || @quote.undrawn?(@now)

@@ -65,6 +65,14 @@ RSpec.describe LiveQuotes::Board do
       expect(kept).to eq(newer)
     end
 
+    it "keeps the price at the close that futures are compared with" do
+      tomorrow = extended_hours.closes_at + 1.day
+      publish(live_quote("^GSPC", extended: extended_hours(:futures, price: 7450.0, base: 7440.0, at: 2.minutes.ago, closes_at: tomorrow)))
+      publish(live_quote("^GSPC", extended: extended_hours(:futures, price: 7520.0, base: 7500.0, at: 1.minute.ago)))
+
+      expect(described_class.read(%w[^GSPC])["^GSPC"].extended).to have_attributes(price: 7520.0, base: 7500.0)
+    end
+
     it "stays until the first one of the next day, whose hours are already known" do
       hours = { opens_at: after_hours.opens_at + 1.day, closes_at: after_hours.closes_at + 1.day }
       publish(live_quote("AAPL", extended: extended_hours.with(**hours)))

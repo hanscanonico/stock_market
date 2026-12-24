@@ -186,6 +186,31 @@ RSpec.describe "Live quotes" do
     end
   end
 
+  describe "the futures of an index" do
+    let(:closing) { Time.utc(2026, 12, 23, 21) }
+
+    before do
+      create(:index, symbol: "^GSPC", name: "S&P 500", currency: "USD", current_price: 7300, current_price_date: Date.new(2026, 12, 22))
+      travel_to closing + 16.hours
+      publish(live_quote("^GSPC", price: 7378.44, previous_close: 7318.07, at: closing + 31.minutes,
+                                  opens_at: closing + 17.5.hours, closes_at: closing + 21.hours,
+                                  extended: extended_hours(:futures, price: 7458.6, base: 7440.0, at: 10.minutes.ago, closes_at: 1.day.from_now)))
+    end
+
+    it "stand below its close, with their change since and what they are", :aggregate_failures do
+      expect(ask("/instruments/%5EGSPC/live-quote"))
+        .to include("Futures +0.25% from the close · Dec 24, 2026, 7:50 AM in New York", "hints at where it may open")
+      expect(next_update).to eq(60)
+      expect(ask("/fr/instruments/%5EGSPC/live-quote"))
+        .to include("Contrats à terme +0.25% depuis la clôture · 24 décembre 2026, 07:50 à New York", "une idée de son ouverture")
+    end
+
+    it "are a change alone in lists and above the home page", :aggregate_failures do
+      expect(ask("/live-prices?symbols=%5EGSPC")).to include("7,378.44 Futures +0.25% ▲ +0.82%")
+      expect(ask("/live-markets")).to include("S&P 500 7,378.44 +0.82% Futures +0.25%")
+    end
+  end
+
   it "speaks French at the French address" do
     publish(live_quote("AAPL", price: 97.0))
 

@@ -32,6 +32,7 @@ module LiveQuotesHelper
   # In the width of a third of a phone.
   def market_status(live)
     return t("live_quotes.status.#{live.status}") if live.moving?
+    return "#{t('live_quotes.futures')} #{signed_change(live.extended_change)}" if live.extended_today&.futures?
 
     t("live_quotes.status.daily", date: l(live.date, format: t("live_quotes.short_date")))
   end
