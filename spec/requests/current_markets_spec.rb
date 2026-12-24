@@ -22,8 +22,15 @@ RSpec.describe "Markets today" do
   def rows(group) = cells(html.css("##{group} tbody tr"))
   def cells(rows) = rows.map { |row| row.css("td").map { it.text.squish } }
 
+  def refresh = get("/live-current-markets", headers: { "Accept" => "text/vnd.turbo-stream.html" })
+
+  def refreshed_groups
+    refresh
+    html.css("turbo-stream").pluck("target")
+  end
+
   def refreshed(group)
-    get "/live-current-markets", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    refresh
     cells(Nokogiri::HTML5.fragment("<table>#{html.at_css("turbo-stream[target=#{group}_rows] template").inner_html}</table>").css("tr"))
   end
 
@@ -58,6 +65,21 @@ RSpec.describe "Markets today" do
     expect(refreshed("sectors")).to eq([["Energy XLE", "$103.00 Live", "▲ +3.00%"], ["Utilities XLU", "$100.40 Live", "▲ +0.40%"],
                                         ["Technology XLK", "$97.00 Live", "▼ -3.00%"]])
     expect(response.headers).to include("X-Next-Update" => "1", "X-Robots-Tag" => "noindex")
+  end
+
+  it "leaves the rows of a group as they are while one of its prices is on its way", :aggregate_failures do
+    publish(live_quote("XLK", price: 97.0), live_quote("XLU", price: 100.4), live_quote("BTC-USD", price: 104.0))
+    expect(refreshed_groups).to eq(%w[crypto_rows])
+    expect(response.headers).to include("X-Next-Update" => "1")
+
+    publish(live_quote("XLE", price: 103.0))
+    expect(refreshed_groups).to include("sectors_rows")
+
+    travel 1.hour
+    expect(refreshed_groups).to be_empty
+
+    LiveQuotes::Board.pause(15.minutes)
+    expect(refreshed_groups).to include("sectors_rows", "crypto_rows")
   end
 
   it "keeps the usual order of the other groups, whatever the day" do

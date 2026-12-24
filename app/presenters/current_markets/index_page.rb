@@ -29,6 +29,12 @@ module CurrentMarkets
       end
     end
 
+    # A group with a price on its way is left out, so that the page keeps the rows it shows until it comes.
+    def known_groups
+      known = list.known_prices
+      groups.select { |group| (group.prices - known).empty? }
+    end
+
     private
 
     def assets
