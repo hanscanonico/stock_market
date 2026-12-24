@@ -56,6 +56,16 @@ RSpec.describe "Price alerts", :js do
     expect(rows.sole).to have_text("Rose to $345.50").and have_no_button("Resume")
   end
 
+  it "take the price away with the asset a category leaves out", :aggregate_failures do
+    create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
+    visit new_price_alert_path(asset_id: apple.id)
+    expect(page).to have_css(".ts-control .item", text: "Apple Inc.").and have_css("#price_alert_asset", text: "$345.50")
+
+    click_button "Crypto"
+    expect(page).to have_css(".ts-control .item", text: I18n.t("alerts.form.choose_asset"))
+    expect(page).to have_no_css("#price_alert_asset", text: "$345.50")
+  end
+
   it "keep one that went off, with its price, and fit a 320 px phone in French", :aggregate_failures do
     create(:price_alert, user: user, asset: apple, price: 344, active: false, reached_price: 344.2,
                          reached_on: Date.new(2026, 12, 23), reached_at: Time.utc(2026, 12, 23, 16), reached_zone: "America/New_York")

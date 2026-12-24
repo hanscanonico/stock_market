@@ -33,6 +33,21 @@ export default class extends Controller {
     this.selectFrameTarget.src = url.toString()
   }
 
+  rememberChoices() {
+    this.choices = this.selects.map((select) => select.value)
+  }
+
+  // A new list can leave the chosen asset out, and the browser says nothing of a choice that goes with its select.
+  announceLostChoices() {
+    this.selects.forEach((select, index) => {
+      if (this.choices && select.value !== this.choices[index]) select.dispatchEvent(new Event("change", { bubbles: true }))
+    })
+  }
+
+  get selects() {
+    return [...this.mainSelectTargets, ...this.comparisonSelectTargets]
+  }
+
   comparisonChanged() {
     if (!this.hasCurrencySelectTarget) return
 
