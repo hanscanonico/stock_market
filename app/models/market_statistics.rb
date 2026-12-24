@@ -13,6 +13,7 @@ module MarketStatistics
       "/us-stocks-in-euros" => "currency_returns"
     },
     returns: {
+      "/markets-today" => "current_markets",
       "/markets" => "markets",
       "/index-statistics" => "statistics",
       "/holding-periods" => "holding_periods",

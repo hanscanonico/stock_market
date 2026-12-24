@@ -10,6 +10,7 @@
           <p class="footer-heading" id="footer-markets"><%= t("footer.groups.markets") %></p>
           <ul class="footer-list" aria-labelledby="footer-markets">
             <li><%= link_to t("nav.assets"), instruments_path, class: "footer-link" %></li>
+            <li><%= link_to t("current_markets.nav"), current_markets_path, class: "footer-link" %></li>
             <li><%= link_to t("nav.movers"), movers_path, class: "footer-link" %></li>
             <li><%= link_to t("nav.performers"), performers_path, class: "footer-link" %></li>
             <li><%= link_to t("volatilities.nav"), volatilities_path, class: "footer-link" %></li>

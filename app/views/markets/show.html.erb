@@ -11,6 +11,9 @@
   <p class="flex flex-wrap gap-4 mt-2">
     <% @page.other_years.each do |year| %><%= link_to year, market_path(year) %><% end %>
   </p>
-  <p class="mt-4"><%= link_to t("performers.see_all"), performers_path %></p>
+  <p class="flex flex-wrap gap-4 mt-4">
+    <%= link_to t("performers.see_all"), performers_path %>
+    <%= link_to t("current_markets.all"), current_markets_path %>
+  </p>
   <p class="text-muted text-sm mt-6"><%= t("markets.past") %></p>
 </div>

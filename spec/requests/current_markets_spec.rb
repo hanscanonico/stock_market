@@ -1,0 +1,119 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Markets today" do
+  include ActiveJob::TestHelper
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  let(:symbols) { %w[^GSPC XLE XLK XLU ^FTSE ^TNX GC=F EURUSD=X BTC-USD] }
+
+  before do
+    travel_to Time.utc(2026, 12, 23, 20, 15)
+    { index: %w[^GSPC ^FTSE], etf: %w[XLK XLU XLE], interest_rate: %w[^TNX], commodity: %w[GC=F],
+      foreign_exchange: %w[EURUSD=X], crypto: %w[BTC-USD] }.each do |type, all|
+      all.each { |symbol| create(type, symbol: symbol, currency: "USD", current_price: 100, daily_change_percent: 1.5, current_price_date: Date.new(2026, 12, 22)) }
+    end
+  end
+
+  def html = response.parsed_body
+  def rows(group) = html.css("##{group} tbody tr").map { |row| row.css("td").map { it.text.squish } }
+
+  it "gives each market its current price, or its last close with its date", :aggregate_failures do
+    publish(live_quote("^GSPC", price: 102.5), live_quote("GC=F", price: 97.0, at: 10.minutes.ago),
+            live_quote("^TNX", price: 5.02, previous_close: 5.01))
+    get "/markets-today"
+
+    expect(html.css("main h2").map(&:text)).to eq(["US indexes", "S&P 500 sectors", "Indexes outside the US", "Treasury yields", "Commodities", "The dollar", "Crypto"])
+    expect(rows("us_indexes")).to eq([["S&P 500 ^GSPC", "102.50 Live", "▲ +2.50%"]])
+    expect(rows("world")).to eq([["FTSE 100, London ^FTSE", "100.00 Close Dec 22, 2026", "▲ +1.50%"]])
+    expect(rows("commodities")).to eq([["Gold GC=F", "$97.00 Delayed", "▼ -3.00%"]])
+    expect(rows("yields")).to eq([["10 years ^TNX", "5.02% Live", "▲ +0.01 pt"]])
+    expect(html.text).to include("Prices follow the markets while they are open.")
+  end
+
+  it "puts the best sector of the day first, and one without a change last" do
+    Asset.find_by!(symbol: "XLK").update!(daily_change_percent: nil)
+    Asset.find_by!(symbol: "XLU").update!(daily_change_percent: -0.8)
+    publish(live_quote("XLE", price: 103.0))
+    get "/markets-today"
+
+    expect(rows("sectors").map(&:first)).to eq(["Energy XLE", "Utilities XLU", "Technology XLK"])
+  end
+
+  it "keeps the usual order of the other groups, whatever the day" do
+    create(:index, symbol: "^DJI", currency: "USD", current_price: 100, daily_change_percent: 9, current_price_date: Date.new(2026, 12, 22))
+    get "/markets-today"
+
+    expect(rows("us_indexes").map(&:first)).to eq(["S&P 500 ^GSPC", "Dow Jones ^DJI"])
+  end
+
+  it "follows all of them with one address, which updates cells of the page", :aggregate_failures do
+    publish(live_quote("^GSPC", price: 102.5), live_quote("BTC-USD", price: 104.0))
+    get "/markets-today"
+    address = html.at_css("#live_list")["data-live-quotes-url-value"]
+    ids = html.css("[id]").pluck("id")
+    get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+    expect(Rack::Utils.parse_query(URI(address).query)["symbols"].split(",")).to match_array(symbols)
+    expect(html.css("turbo-stream").pluck("target")).to be_present.and all(be_in(ids))
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols - %w[^GSPC BTC-USD]), day: false).once
+  end
+
+  it "speaks French", :aggregate_failures do
+    get "/fr/markets-today"
+
+    expect(html.at_css("h1").text).to eq("Les marchés du jour")
+    expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100.00 Clôture 22 décembre 2026", "▲ +1.50%"]])
+  end
+
+  it "shows daily closes with the switch off", :aggregate_failures do
+    Flipper.disable(:live_quotes)
+    get "/markets-today"
+
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$100.00 Close Dec 22, 2026", "▲ +1.50%"]])
+    expect(html.at_css("#live_list")).to be_nil
+    expect(html.text).to include("Prices are daily closes")
+  end
+
+  it "leaves out a market without a price, and its group", :aggregate_failures do
+    Asset.where(symbol: "GC=F").update_all(current_price_date: nil)
+    get "/markets-today"
+
+    expect(html.at_css("#commodities")).to be_nil
+    expect(html.at_css("#crypto")).to be_present
+  end
+
+  it "says so if it has no price at all" do
+    Asset.update_all(current_price_date: nil)
+    get "/markets-today"
+
+    expect(html.at_css("main").text.squish).to include(I18n.t("movers.no_prices"))
+  end
+
+  it "is reached from the home page and the footer", :aggregate_failures do
+    get "/fr"
+
+    expect(html.at_css(".market-strip a[href='/fr/markets-today']").text).to eq("Tous les marchés du jour")
+    expect(html.at_css("footer a[href='/fr/markets-today']").text).to eq("Marchés du jour")
+  end
+
+  describe "its markets" do
+    let(:listed) { CurrentMarkets::IndexPage::GROUPS.values.flatten }
+
+    it "all fit in one list and are followed by the site", :aggregate_failures do
+      expect(listed.size).to be <= LiveQuotes::PriceList::MOST
+      expect(Asset.all_defined_symbols.pluck(:symbol)).to include(*listed)
+    end
+
+    %i[en fr].each do |locale|
+      it "all have a name in #{locale}" do
+        names = I18n.t("markets.names", locale: locale).merge(I18n.t("current_markets.names", locale: locale))
+
+        expect(names.values_at(*listed.map(&:to_sym))).to all(be_present)
+      end
+    end
+  end
+end

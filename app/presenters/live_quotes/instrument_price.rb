@@ -51,7 +51,9 @@ module LiveQuotes
     end
 
     # The source starts a currency's low and high over at 22:00 UTC, two hours before the end of its session.
-    def day_range = ([@quote.low, @quote.high, *day_chart&.prices].minmax if quoted? && @quote.low && @quote.high)
+    def day_range
+      ([@quote.low, @quote.high, *day_chart&.prices].minmax if quoted? && @quote.low&.positive? && @quote.high)
+    end
 
     def stale? = @quote.nil? || @quote.stale?(@now)
     def undrawn? = @quote.nil? || @quote.undrawn?(@now)

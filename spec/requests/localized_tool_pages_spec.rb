@@ -17,6 +17,7 @@ RSpec.describe "French tool and support pages" do
   {
     "/screeners" => "/fr/screeners",
     "/movers" => "/fr/movers",
+    "/markets-today" => "/fr/markets-today",
     "/stock-splits" => "/fr/stock-splits",
     "/cac-40-stocks" => "/fr/cac-40-stocks",
     "/largest-etfs" => "/fr/largest-etfs",

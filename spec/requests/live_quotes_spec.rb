@@ -50,6 +50,12 @@ RSpec.describe "Live quotes" do
       expect(ranges).to eq(["Day's range: $100.50 to $102.60", "Day's range: $99.50 to $102.50"])
     end
 
+    it "comes without the day's range if the source gives a low of zero" do
+      publish(live_quote("AAPL", price: 102.5, points: points, low: 0.0, high: 103.0))
+
+      expect(ask).not_to include("Day's range")
+    end
+
     it "speaks French", :aggregate_failures do
       publish(live_quote("AAPL", price: 97.0, points: points, low: 96.5, high: 103.0))
 
