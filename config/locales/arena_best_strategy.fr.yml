@@ -25,7 +25,7 @@ fr:
       winners:
         heading: "La meilleure stratégie sur chaque actif"
         best: "Meilleure stratégie"
-        note: "Le rendement annuel de la meilleure stratégie et de la simple conservation de l'actif. En vert et en gras\_: la stratégie a rapporté plus."
+        note: "Le rendement par an de la meilleure stratégie et de la simple conservation de l'actif. En vert et en gras\_: la stratégie a rapporté plus."
       why:
         heading: "Pourquoi elles finissent dans cet ordre"
         trend: "Une stratégie qui suit la tendance achète tard et vend tard, mais elle reste investie pendant que le prix monte. La plupart de ces actifs ont beaucoup monté sur la période\_: c'est donc le temps passé sur le marché qui a le plus compté."
@@ -41,4 +41,4 @@ fr:
       seo_title: "Meilleure stratégie de trading\_: %{strategies} stratégies classées sur %{assets} actifs"
       llms_txt:
         title: "Quelle est la meilleure stratégie de trading\_?"
-        description: "Des stratégies de trading connues, classées sur les mêmes actifs et les mêmes années\_: place moyenne, rendement annuel, temps investi, transactions gagnantes et plus forte baisse, à côté de la simple conservation, et la meilleure stratégie sur chaque actif."
+        description: "Des stratégies de trading connues, classées sur les mêmes actifs et les mêmes années\_: place moyenne, rendement annuel, temps investi, taux de réussite et plus forte baisse, à côté de la simple conservation, et la meilleure stratégie sur chaque actif."

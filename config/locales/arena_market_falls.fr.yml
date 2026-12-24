@@ -8,9 +8,9 @@ fr:
         heading: "Chaque stratégie dans les chutes de %{at_least} ou plus"
         table: "Résultats par stratégie"
         change: "Variation pendant la chute"
-        less: "Perd moins que conserver"
+        less: "Perd moins qu'en conservant"
         back: "Variation une fois le sommet retrouvé"
-        ahead: "Fait mieux que conserver"
+        ahead: "Fait mieux qu'en conservant"
         note: "Un cas, c'est une stratégie dans une chute. Les variations sont des médianes, les valeurs du milieu, comptées depuis le jour du sommet. Une stratégie en avance sur la conservation quand le prix retrouve ce sommet a fait mieux sur l'ensemble de la chute et de la remontée."
       one_by_one:
         heading: "Les chutes de %{at_least} ou plus du S&P 500"
