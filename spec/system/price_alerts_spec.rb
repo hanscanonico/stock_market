@@ -41,6 +41,7 @@ RSpec.describe "Price alerts", :js do
 
     within("#price-alerts") { click_button "Pause" }
     expect(page).to have_css("#price-alerts .badge", text: "PAUSED")
+    expect(rows.sole).to have_button("Resume").and have_no_button("Pause")
     within("#price-alerts") { accept_confirm { click_button "Delete" } }
     expect(page).to have_no_css("#price-alerts .alert-row")
   end

@@ -122,7 +122,7 @@ RSpec.describe "Saved Screeners", :js do
       expect(page).to have_no_css(".badge-warning", text: /#{I18n.t('saved_screeners.daily_email_badge')}/i)
 
       click_button I18n.t("saved_screeners.actions.pause")
-      expect(page).to have_css(".badge-info")
+      expect(page).to have_css(".badge-info", text: /#{I18n.t('saved_screeners.status.paused')}/i)
 
       accept_confirm do
         click_button I18n.t("saved_screeners.actions.delete")
