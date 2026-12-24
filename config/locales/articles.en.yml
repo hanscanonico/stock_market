@@ -252,7 +252,9 @@ en:
         last_extreme: "Last day beyond 30 or 70"
         oversold: "Below 30"
         overbought: "Above 70"
+        now: "Now %{value}"
         caption_html: "RSI over 14 sessions, at the last close of each market: %{date} at the latest."
+        live_caption_html: "RSI over 14 sessions, at the last close of each market: %{date} at the latest. “Now” is its RSI at the current price, as if the day ended there."
       rsi_signals:
         table: "%{name}: first closes with an RSI below 30"
         date: "First close below 30"

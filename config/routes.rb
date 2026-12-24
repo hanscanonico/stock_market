@@ -88,6 +88,7 @@ Rails.application.routes.draw do
     get "live-indexes/:study", to: "live_quotes#index_study", as: :live_index_study, defaults: { format: :turbo_stream },
                                constraints: { study: /averages|daily_moves|extremes/ }
     get "live-snapshot", to: "live_quotes#snapshot", as: :live_snapshot, defaults: { format: :turbo_stream }
+    get "live-snapshot/rsi", to: "live_quotes#rsi", as: :live_rsi, defaults: { format: :turbo_stream }
     get "live-markets/:year", to: "live_quotes#year_markets", as: :live_year_markets, constraints: { year: /\d{4}/ },
                               defaults: { format: :turbo_stream }
     get "live-current-markets", to: "live_quotes#current_markets", as: :live_current_markets, defaults: { format: :turbo_stream }

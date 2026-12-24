@@ -79,6 +79,12 @@ class LiveQuotesController < ApplicationController
     answer_with(@list)
   end
 
+  # The table of the RSI guide.
+  def rsi
+    @states = Articles::RsiStates.build(symbols: params.expect(:symbols).split(",").first(LiveQuotes::IndexesNow::MOST))
+    answer_with(@states.list)
+  end
+
   def current_markets
     @page = CurrentMarkets::IndexPage.build
     answer_with(@page.list)
