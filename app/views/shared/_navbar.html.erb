@@ -1,5 +1,5 @@
 <nav class="navbar" data-controller="nav-menu" data-nav-menu-open-class="navbar--open"
-     data-action="keydown.esc@document->nav-menu#dismiss click@document->nav-menu#closeOutside turbo:before-cache@document->nav-menu#close">
+     data-action="keydown.esc@document->nav-menu#dismiss click@document->nav-menu#closeOutside turbo:before-cache@document->nav-menu#close pagehide@window->nav-menu#close">
   <div class="navbar-container container flex items-center flex-between">
     <div class="flex items-center">
       <%= link_to root_path, class: "navbar-logo wordmark" do %>
@@ -32,7 +32,7 @@
       </div>
       <div class="navbar-auth flex items-center gap-3">
         <% if user_signed_in? %>
-          <div class="navbar-dropdown" data-controller="dropdown" data-action="turbo:before-cache@document->dropdown#close">
+          <div class="navbar-dropdown" data-controller="dropdown" data-action="turbo:before-cache@document->dropdown#close pagehide@window->dropdown#close">
             <button class="navbar-dropdown-trigger" data-action="click->dropdown#toggle" aria-expanded="false" aria-label="<%= t("nav.profile") %>">
               <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <circle cx="12" cy="8" r="4" />
