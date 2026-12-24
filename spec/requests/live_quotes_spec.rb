@@ -252,6 +252,10 @@ RSpec.describe "Live quotes" do
 
       expect(ask("/fr/instruments/%5EFCHI/live-quote")).to include("La prochaine séance normale ouvre le lundi 28 décembre à 09:00.")
       expect(ask("/instruments/MC.PA/live-quote")).to include("The next regular session opens on Monday, December 28 at 9:00 AM in Paris.")
+
+      travel_to Time.utc(2026, 12, 31, 9)
+      publish(live_quote("MC.PA", zone: "Europe/Paris"))
+      expect(ask("/instruments/MC.PA/live-quote")).to include("Paris closes early today, at 2:05 PM.")
     end
 
     it "covers the US indexes, and no market with other hours or holidays" do

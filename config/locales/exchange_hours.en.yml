@@ -5,7 +5,7 @@ en:
     opens: "The next regular session opens on %{date} at %{time}."
     opens_in: "The next regular session in %{city} opens on %{date} at %{time}."
     closes_early: "It ends early, at %{clock}."
-    closes_early_today: "%{city} closes early today, at %{time}."
+    closes_early_today: "%{city} closes early today, at %{clock}."
     cities:
       new_york: "New York"
       paris: "Paris"
