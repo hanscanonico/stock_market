@@ -2,8 +2,7 @@
 
 module ArenaStockPicksHelper
   def arena_stock_picks_lead(page)
-    sentences = [arena_counted("arena.stock_picks.lead", page.holdings.size, date: arena_date(page.held_on),
-                                                                             agents: page.agents_count)]
+    sentences = [arena_counted("arena.stock_picks.lead", page.holdings.size, date: arena_date(page.held_on))]
     leaders = page.leaders
     if leaders.any?
       names = leaders.map { |holding| arena_asset_name(holding.asset) }.to_sentence
@@ -24,12 +23,12 @@ module ArenaStockPicksHelper
   end
 
   # "NET (3) · SHOP": the number of agents, when there are several.
-  def arena_traded_assets(counts)
-    return t("arena.stock_picks.trades.none") if counts.blank?
+  def arena_traded_assets(agents_by_asset)
+    return t("arena.stock_picks.trades.none") if agents_by_asset.empty?
 
-    safe_join(counts.map do |asset, count|
+    safe_join(agents_by_asset.map do |asset, agents|
       link = link_to(asset.symbol, instrument_path(symbol: asset.symbol), class: "font-mono")
-      tag.span(count > 1 ? safe_join([link, " (#{count})"]) : link, class: "nowrap")
+      tag.span(agents.many? ? safe_join([link, " (#{agents.size})"]) : link, class: "nowrap")
     end, " · ")
   end
 end

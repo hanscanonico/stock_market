@@ -15,9 +15,9 @@ RSpec.describe "Arena stock picks page" do
 
   before do
     travel_to Time.utc(2026, 11, 5, 11)
-    close(spy, 0 => 100, 2 => 101)
+    close(spy, 0 => 100, 1 => 100, 2 => 101)
     close(rising, 0 => 50, 2 => 55)
-    close(falling, 0 => 50, 2 => 40)
+    close(falling, 0 => 50, 1 => 44, 2 => 40)
   end
 
   def claude(model, horizon)
@@ -54,7 +54,7 @@ RSpec.describe "Arena stock picks page" do
     before do
       buy(opus, rising)
       buy(haiku, rising, on: monday + 2)
-      buy(haiku, falling)
+      buy(haiku, falling, on: monday + 1)
       create(:arena_position, round: round_of(opus), asset: falling, entry_date: monday, exit_date: monday + 2, status: "closed")
       create(:arena_trade, round: round_of(opus), asset: falling, side: "sell", executed_on: monday + 2)
       decide(opus, on: monday, PANW: "an older reason")
@@ -65,7 +65,7 @@ RSpec.describe "Arena stock picks page" do
     it "opens with the most widely held, and says how the purchases have done", :aggregate_failures do
       get "/alpha-arena/stock-picks"
 
-      lead = "On Nov 4, 2026, the 2 Claude agents of the Alpha Arena held 2 different instruments, bought with fake " \
+      lead = "On Nov 4, 2026, the Claude agents of the Alpha Arena held 2 different instruments, bought with fake " \
              "money. The most widely held was Palo Alto Networks (PANW), by 2 agents."
       expect(text(".arena-lead")).to eq(lead)
       expect(html.at("meta[name=description]")["content"]).to eq(lead)
@@ -77,7 +77,7 @@ RSpec.describe "Arena stock picks page" do
       get "/alpha-arena/stock-picks"
 
       expect(rows).to eq([["PANW Palo Alto Networks", "2 of 2 Haiku, Opus", "+10.00%", "+1.00%"],
-                          ["NET Cloudflare", "1 of 2 Haiku", "-20.00%", "+1.00%"]])
+                          ["NET Cloudflare", "1 of 2 Haiku", "-9.09%", "+1.00%"]])
     end
 
     it "lists the last day's trades and the best ranked reason of the newest day", :aggregate_failures do
@@ -88,6 +88,21 @@ RSpec.describe "Arena stock picks page" do
       expect(notes).to eq(["Palo Alto Networks (PANW) Claude Haiku (1 Month), Nov 4, 2026 ranked first"])
     end
 
+    it "gives no reason from an answer that failed, or that came before the day's trades" do
+      create(:arena_decision, agent: opus, as_of: monday + 3, picks: opus.decisions.last.picks)
+      haiku.decisions.last.update!(status: "failed")
+      get "/alpha-arena/stock-picks"
+
+      expect(html.at(".asset-claude-quotes").text.squish).to include("Claude Opus (1 Week), Nov 4, 2026 ranked second")
+    end
+
+    it "leaves out an agent that no longer plays" do
+      buy(create(:arena_agent, strategy_key: "claude_sonnet", active: false), create(:stock, symbol: "PEP"))
+      get "/alpha-arena/stock-picks"
+
+      expect(rows.map(&:first)).to eq(["PANW Palo Alto Networks", "NET Cloudflare"])
+    end
+
     it "is translated", :aggregate_failures do
       get "/fr/alpha-arena/stock-picks"
 
@@ -96,12 +111,32 @@ RSpec.describe "Arena stock picks page" do
       expect(rows.first).to eq(["PANW Palo Alto Networks", "2 sur 2 Haiku, Opus", "+10,00 %", "+1,00 %"])
     end
 
-    it "is in the sitemap and linked from the Arena and Claude's record", :aggregate_failures do
+    it "is in the sitemap and linked from Claude's record", :aggregate_failures do
       get "/sitemap.xml"
       expect(response.body).to include("https://vantage-ledger.com/fr/alpha-arena/stock-picks")
 
       get "/alpha-arena/claude"
-      expect(html.at("footer a[href='/alpha-arena/stock-picks']")).to be_present
+      expect(html.css("a[href='/alpha-arena/stock-picks']").map(&:text)).to eq(["AI stock picks: what Claude holds, and why", "AI stock picks"])
+    end
+  end
+
+  context "with a round that ended on the last day of trades" do
+    let(:kept) { create(:stock, symbol: "KO") }
+
+    before do
+      ended = round_of(opus)
+      [rising, falling, kept].each { |asset| buy(opus, asset) }
+      ended.update!(status: "settled")
+      opened = create(:arena_round, agent: opus, started_on: monday + 2, ends_on: monday + 9)
+      create(:arena_snapshot, round: opened, date: monday + 2)
+      opus.reload
+      [kept, create(:stock, symbol: "PEP")].each { |asset| buy(opus, asset, on: monday + 2) }
+    end
+
+    it "tells what the agent dropped, and leaves out what it bought again" do
+      get "/alpha-arena/stock-picks"
+
+      expect(html.css(".arena-traded dd").map { |cell| cell.text.squish }).to eq(["PEP", "NET · PANW"])
     end
   end
 
@@ -113,6 +148,14 @@ RSpec.describe "Arena stock picks page" do
       expect(text(".arena-lead")).to end_with(
         "The most widely held were Palo Alto Networks (PANW) and Cloudflare (NET), each by 2 agents."
       )
+    end
+
+    it "names none of more than three" do
+      assets = [rising, falling, create(:stock), create(:stock)]
+      [opus, haiku].product(assets).each { |agent, asset| buy(agent, asset) }
+      get "/alpha-arena/stock-picks"
+
+      expect(text(".arena-lead")).to end_with("held 4 different instruments, bought with fake money.")
     end
 
     it "names none that a single agent holds" do

@@ -30,6 +30,17 @@ RSpec.describe Arena::PurchaseOutcomesService do
                                                benchmark: 4, since: monday)
     end
 
+    it "can leave out what was sold", :aggregate_failures do
+      close(stock, 0 => 50, 2 => 60, 3 => 55)
+      buy(stock)
+      buy(stock, sold: 2)
+      buy(spy, sold: 2)
+
+      expect(outcomes.to_h { |row| [row.asset_id, row.change] }).to eq(stock.id => 15, spy.id => 4)
+      held = described_class.call(round_ids: [round.id], still_held: true)
+      expect(held.sole).to have_attributes(asset_id: stock.id, bought: 1, change: 10)
+    end
+
     it "measures an open position to the newest close" do
       close(stock, 0 => 50, 3 => 55)
       buy(stock)

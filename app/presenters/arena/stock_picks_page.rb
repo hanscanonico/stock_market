@@ -53,17 +53,10 @@ module Arena
       @traded_on ||= trades.maximum(:executed_on)
     end
 
-    # { "buy" => { asset => how many agents bought it } }, for the last day that they traded.
-    def last_trades
-      @last_trades ||= begin
-        counts = trades.where(executed_on: traded_on).group(:side, :asset_id)
-                       .distinct.count("arena_rounds.arena_agent_id")
-        assets = Asset.where(id: counts.keys.map(&:last)).index_by(&:id)
-        counts.sort_by { |(_, id), count| [-count, assets.fetch(id).symbol] }
-              .group_by { |(side, _), _| side }
-              .transform_values { |rows| rows.to_h { |(_, id), count| [assets.fetch(id), count] } }
-      end
-    end
+    # { asset => the agents that bought it } on the last day of trades. Holdings are compared, not trades: a round that
+    # ends sells nothing, and the next one buys again what its agent keeps.
+    def bought = @bought ||= by_asset(holders(positions) - holders(positions_before))
+    def sold = @sold ||= by_asset(holders(positions_before) - holders(positions))
 
     # Everything that Claude ever bought here, beside the purchases made at random.
     def record = @record ||= ClaudePage.build
@@ -85,9 +78,9 @@ module Arena
       index && Note.new(agent: agent, on: decision.as_of, rank: index + 1, reason: decision.picks[index]["reason"])
     end
 
-    # { agent id => its newest decision }
+    # { agent id => its newest decision }, without those of a day whose trades are still to come.
     def decisions
-      @decisions ||= Decision.status_succeeded.where(agent: agents, as_of: RECENT_DAYS.days.ago.to_date..)
+      @decisions ||= Decision.status_succeeded.where(agent: agents, as_of: (held_on - RECENT_DAYS)..held_on)
                              .select("DISTINCT ON (arena_agent_id) id, arena_agent_id, as_of, picks")
                              .order(:arena_agent_id, as_of: :desc).index_by(&:arena_agent_id)
     end
@@ -96,7 +89,27 @@ module Arena
       @rows ||= PurchaseOutcomesService.call(round_ids: open_rounds.ids, still_held: true).index_by(&:asset_id)
     end
 
-    def positions = Position.status_open.where(round: open_rounds).includes(:asset, round: :agent)
+    def positions
+      @positions ||= Position.status_open.where(round: open_rounds).includes(:asset, round: :agent).to_a
+    end
+
+    # What was held as the last day of trades began, by the rounds that it ended too: each round alive on a day has its
+    # snapshot, and a settled one keeps its positions open.
+    def positions_before
+      @positions_before ||= begin
+        alive = Snapshot.where(date: traded_on).select(:arena_round_id)
+        Position.where(round: Round.where(agent: agents, id: alive), entry_date: ...traded_on,
+                       exit_date: [nil, traded_on..]).includes(:asset, round: :agent).to_a
+      end
+    end
+
+    def holders(held) = held.map { |position| [position.asset, position.round.agent] }.uniq
+
+    # The assets that the most agents traded first.
+    def by_asset(pairs)
+      pairs.group_by(&:first).transform_values { |traded| traded.map(&:last) }
+           .sort_by { |asset, traders| [-traders.size, asset.symbol] }.to_h
+    end
 
     def trades = Trade.joins(:round).where(arena_rounds: { arena_agent_id: agents.map(&:id) })
 

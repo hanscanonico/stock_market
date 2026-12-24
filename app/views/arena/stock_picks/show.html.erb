@@ -49,14 +49,14 @@
     </div>
   </section>
 
-  <% if @page.last_trades.any? %>
+  <% if @page.traded_on %>
     <section class="mb-6">
       <h2 class="text-lg font-semibold mb-3"><%= t("arena.stock_picks.trades.title", date: arena_date(@page.traded_on)) %></h2>
       <dl class="arena-traded">
-        <% Arena::Trade::SIDES.each do |side| %>
-          <dt><%= t("arena.stock_picks.trades.#{side}") %></dt>
-          <dd><%= arena_traded_assets(@page.last_trades[side]) %></dd>
-        <% end %>
+        <dt><%= t("arena.stock_picks.trades.bought") %></dt>
+        <dd><%= arena_traded_assets(@page.bought) %></dd>
+        <dt><%= t("arena.stock_picks.trades.sold") %></dt>
+        <dd><%= arena_traded_assets(@page.sold) %></dd>
       </dl>
       <p class="text-xs text-muted"><%= t("arena.stock_picks.trades.note") %></p>
     </section>
