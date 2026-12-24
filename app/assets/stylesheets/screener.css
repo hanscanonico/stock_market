@@ -22,6 +22,10 @@
   min-width: 0;
 }
 
+.screener-new-matches {
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-4));
+}
+
 .screener-results .sort-link--active {
   color: var(--accent);
   font-weight: var(--font-weight-semibold);

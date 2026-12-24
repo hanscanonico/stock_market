@@ -72,7 +72,12 @@ many requests could get the server refused.
 - **The screens still find their matches on the last close.** Under each value they show what the indicator becomes
   at the current price, and say when the match no longer is one. A crossing counts as the level it led to. Only
   indicators that need nothing but a price have such a value. A stock that starts to match during the session isn't
-  there: finding it takes the price of every stock.
+  among a member's results: finding it takes the price of every stock.
+- **The ready-made screens add the stocks that come to match during the session**, among the 100 whose RSI was nearest
+  to the threshold at the close. Over the 60 sessions before this decision, they held 91 to 94% of the stocks that
+  crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other
+  lists keep their requests, and for those it shows as often as for any list. Ten are asked for alone until they show
+  that the session has started, and none once its last prices are in. `Screeners::NewMatches` reads them.
 - **An instrument page draws the current session.** Its request asks for prices every 5 minutes instead of
   one a day, and the same answer gives both the price and the line. The points are fetched again once they
   are 5 minutes old, and the line always ends at the current price. The session's line stays beside its

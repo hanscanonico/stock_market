@@ -2,6 +2,8 @@
 
 module Screeners
   class ReadyScreenPage
+    Row = Data.define(:symbol, :name, :value, :live)
+
     delegate :key, :criteria_params, to: :screen
     delegate :session_date, to: :@result
 
@@ -23,15 +25,22 @@ module Screeners
 
     def cut_short? = total > matches.size
 
-    # [[match, its newest price]]
-    def priced_matches(list)
+    def rows(list = self.list)
       prices = list.prices.index_by { |live| live.asset.symbol }
-      matches.map { |match| [match, prices.fetch(match.symbol)] }
+      matches.map { |match| Row.new(**match.to_h, live: prices.fetch(match.symbol)) }
     end
 
     def list = @list ||= self.class.price_list(matches)
 
     def values_now = @values_now ||= ValuesNow.build(criteria: screen.criteria, list: list)
+
+    def new_matches = @new_matches ||= NewMatches.build(screen: screen, symbols: @result.near.fetch(screen.slug, []))
+
+    # Those whose prices the page shows first, which its note describes.
+    def noted_list = list.symbols.any? ? list : new_matches
+
+    def stale_symbols = list.stale_symbols | new_matches.stale_symbols
+    def next_update = [list.next_update, new_matches.next_update].compact.min
 
     def self.price_list(matches)
       symbols = matches.map(&:symbol)

@@ -28,16 +28,18 @@ module Assets
       us_stocks.where(current_price_date: date).where(current_price: MIN_PRICE..)
     end
 
-    # { condition => [[stock, value]] } for the stocks each condition holds for, in one pass over their bars.
+    # { condition => [[stock, value]] } for the stocks each condition holds for.
     def matches(conditions)
+      answers(conditions).transform_values do |found|
+        found.filter_map { |stock, answer| [stock, answer.value] if answer.holds? }
+      end
+    end
+
+    # { condition => [[stock, answer]] } for every stock, in one pass over their bars.
+    def answers(conditions)
       candidates = stocks.to_a
       answers = Indicators::ConditionEvaluationService.answers(conditions.product(candidates))
-      conditions.index_with do |condition|
-        candidates.filter_map do |stock|
-          answer = answers.fetch([condition, stock])
-          [stock, answer.value] if answer.holds?
-        end
-      end
+      conditions.index_with { |condition| candidates.map { |stock| [stock, answers.fetch([condition, stock])] } }
     end
 
     def us_stocks

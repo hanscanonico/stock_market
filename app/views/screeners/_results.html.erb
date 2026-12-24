@@ -16,7 +16,7 @@
     <%= render "save_form", screener: screener %>
 
     <p class="text-muted text-sm mt-3 mb-3"><%= screen_results_note(results, list, values_now) %></p>
-    <%= tag.div(class: "assets-table-container instrument-list", **live_screen_attributes(list, **screener.live_params)) do %>
+    <%= tag.div(class: "assets-table-container instrument-list", **live_screen_attributes(list, screener.live_params)) do %>
       <table class="assets-table">
         <thead>
           <tr>

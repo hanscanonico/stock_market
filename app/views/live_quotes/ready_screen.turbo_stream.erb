@@ -1,0 +1,3 @@
+<%= render template: "live_quotes/screen" %>
+<%= turbo_stream.update "new_matches_link", new_matches_link(@page.new_matches), method: :morph %>
+<%= turbo_stream.update "new_matches", method: :morph, partial: "ready_screens/new_matches", locals: { page: @page } %>

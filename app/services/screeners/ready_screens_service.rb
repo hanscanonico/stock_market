@@ -6,12 +6,18 @@ module Screeners
     include Callable
     include CachedUntilStockSync
 
+    # Those that can come to match in a day: nine crossings in ten start from the 100 nearest RSIs.
+    NEAR = 100
+
     Match = Data.define(:symbol, :name, :value)
-    Result = Data.define(:session_date, :matches)
+    # +matches+ is { slug => [Match] } and +near+ { slug => [symbol] }, the nearest to the threshold first.
+    Result = Data.define(:session_date, :matches, :near) do
+      def initialize(near: {}, **) = super
+    end
 
     def call
-      cache_until_stock_sync("ready_screen_matches", ReadyScreen::ALL) do
-        Result.new(session_date: session.date, matches: session.date ? matches : {})
+      cache_until_stock_sync("ready_screens", ReadyScreen::ALL) do
+        session.date ? result : Result.new(session_date: nil, matches: {})
       end
     end
 
@@ -21,16 +27,25 @@ module Screeners
       @session ||= Assets::UsSession.new
     end
 
-    # { slug => [Match] }
-    def matches
+    def result
       criteria = ReadyScreen::ALL.index_with(&:criteria)
-      held = session.matches(criteria.values)
-
-      criteria.to_h do |screen, condition|
-        [screen.slug, screen.sort(held.fetch(condition).map { |stock, value| match(stock, value) })]
+      answers = session.answers(criteria.values)
+      matches = {}
+      near = {}
+      criteria.each do |screen, condition|
+        held, others = answers.fetch(condition).partition { |_, answer| answer.holds? }
+        matches[screen.slug] = screen.sort(held.map { |stock, answer| match(stock, answer) })
+        near[screen.slug] = nearest(screen, others)
       end
+      Result.new(session_date: session.date, matches: matches, near: near)
     end
 
-    def match(stock, value) = Match.new(symbol: stock.symbol, name: stock.processed_name, value: value)
+    def nearest(screen, others)
+      others.select { |_, answer| answer.value }
+            .min_by(NEAR) { |stock, answer| [(answer.value - screen.threshold).abs, stock.symbol] }
+            .map { |stock, _| stock.symbol }
+    end
+
+    def match(stock, answer) = Match.new(symbol: stock.symbol, name: stock.processed_name, value: answer.value)
   end
 end

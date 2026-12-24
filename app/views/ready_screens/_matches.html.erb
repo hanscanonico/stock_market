@@ -10,16 +10,16 @@
       </tr>
     </thead>
     <tbody>
-      <% page.priced_matches(list).each do |match, live| %>
+      <% rows.each do |row| %>
         <tr class="asset-table-row">
           <td class="asset-table-symbol">
-            <%= link_to match.symbol, instrument_path(match.symbol), class: "row-link" %>
-            <span class="asset-table-phone-details"><span class="asset-table-name"><%= match.name %></span></span>
+            <%= link_to row.symbol, instrument_path(row.symbol), class: "row-link" %>
+            <span class="asset-table-phone-details"><span class="asset-table-name"><%= row.name %></span></span>
           </td>
-          <td class="asset-table-name"><%= match.name %></td>
-          <td class="font-mono text-sm"><%= number_with_precision(match.value, precision: page.screen.precision_for(match.value)) %> <%= screen_value_now_tag(live.asset, values_now) if values_now %></td>
-          <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
-          <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
+          <td class="asset-table-name"><%= row.name %></td>
+          <td class="font-mono text-sm"><%= number_with_precision(row.value, precision: screen.precision_for(row.value)) %> <%= screen_value_now_tag(row.live.asset, values_now) if values_now %></td>
+          <td class="asset-table-price" id="<%= dom_id(row.live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: row.live %></td>
+          <td class="asset-table-change" id="<%= dom_id(row.live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: row.live %></td>
         </tr>
       <% end %>
     </tbody>
