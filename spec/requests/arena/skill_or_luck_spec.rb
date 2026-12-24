@@ -27,7 +27,7 @@ RSpec.describe "Arena tests against random dates" do
       get "/alpha-arena/skill-or-luck"
 
       answer = "Of 20 tests on a single asset, 1 did better than 95% of the same trades made on random dates. Luck alone would " \
-               "give about 1. So, taken together, nothing shows that these strategies pick better days than chance."
+               "give about 1. So, taken together, the tests don't show that these strategies pick better days than chance."
       expect(text(".arena-lead")).to eq(answer)
       expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
       expect(text("title")).to start_with("Skill or Luck? 20 Backtests Against Random Dates")
@@ -58,8 +58,11 @@ RSpec.describe "Arena tests against random dates" do
     it "speaks French", :aggregate_failures do
       get "/fr/alpha-arena/skill-or-luck"
 
-      expect(text(".arena-lead")).to end_with("La chance seule en donnerait environ 1. Dans l'ensemble, rien ne montre donc que ces " \
-                                              "stratégies choisissent mieux leurs jours que le hasard.")
+      expect(text(".arena-lead"))
+        .to eq("Sur 20 tests portant sur un seul actif, 1 a fait mieux que 95 % des mêmes achats et ventes à des dates tirées au " \
+               "hasard. La chance seule en donnerait environ 1. Dans l'ensemble, les tests ne montrent donc pas que ces " \
+               "stratégies choisissent mieux leurs jours que le hasard.")
+      expect(response.body).to include("5 de ses 5 tests ont fait mieux")
       expect(text("h1")).to eq("Les stratégies de trading choisissent-elles mieux leurs jours que le hasard ?")
     end
 
@@ -71,17 +74,31 @@ RSpec.describe "Arena tests against random dates" do
     end
   end
 
-  context "with far more rare tests than luck gives" do
-    before { store([*Array.new(16, 40), 96, 97, 98, 99]) }
+  context "with rare tests on one asset" do
+    before { store([96, 10, 20, 30, 40, 98, 10, 20, 30, 40, 97, 10, 20, 30, 40, 10, 10, 20, 30, 40]) }
 
-    it "says so, and warns that several on one asset aren't separate proofs", :aggregate_failures do
+    it "lists them from the rarest, and warns that they aren't separate proofs", :aggregate_failures do
       get "/alpha-arena/skill-or-luck"
-      expect(text(".arena-lead")).to end_with("That's more than luck alone would explain.")
+
+      expect(rows("The tests that did better than 95% of random dates").pluck(1)).to eq(%w[98% 97% 96%])
+      expect(response.body).to include("3 of these 3 tests are on one asset: S&amp;P 500 (SPY).")
+    end
+
+    it "leaves out the warning for two" do
+      Arena::Backtest.where(example_symbol: "SPY", example_key: "breakout").update!(random_beaten_pct: 10)
+      get "/alpha-arena/skill-or-luck"
+
       expect(response.body).not_to include("separate proofs")
+    end
+  end
 
-      Arena::Backtest.where(example_symbol: "GLD").update!(random_beaten_pct: 98)
+  context "with two strategies on the same typical share" do
+    before { store([*Array.new(5, 70.4), *Array.new(5, 70.1), *Array.new(10, 30)]) }
+
+    it "says of neither that it comes first" do
       get "/alpha-arena/skill-or-luck"
-      expect(response.body).to include("4 of these 7 tests are on one asset: Gold (GLD).")
+
+      expect(response.body).not_to include("comes first")
     end
   end
 

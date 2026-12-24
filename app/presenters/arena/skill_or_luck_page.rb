@@ -13,6 +13,7 @@ module Arena
       def ahead = tests.count { |test| test.random_beaten_pct >= 50 }
       def rare = tests.count { |test| test.random_dates.verdict == :rare }
       def typical_pct = Median.of(tests.map(&:random_beaten_pct))
+      def beyond_luck = rare - (total * BY_LUCK)
     end
 
     def self.build(singles = SingleAssetResults.build)
@@ -35,8 +36,12 @@ module Arena
       @rare ||= tests.select { |test| test.random_dates.verdict == :rare }.sort_by { |test| -test.random_beaten_pct }
     end
 
-    # Two standard errors above what luck gives, as if no two tests shared their price moves.
-    def beyond_luck? = rare.size > by_luck + (2 * Math.sqrt(by_luck * (1 - BY_LUCK)))
+    # Two standard errors above what luck gives, counting together the tests that share a strategy or an asset:
+    # they hold on many of the same days, so they are lucky together.
+    def beyond_luck?
+      each_test = tests.map { |test| Group.new(subject: test, tests: [test]) }
+      rare.size - by_luck > 2 * [each_test, by_strategy, by_asset].map { |groups| spread(groups) }.max
+    end
 
     # The asset with the most rare tests; nil without several on one.
     def busiest_asset
@@ -49,9 +54,17 @@ module Arena
       @by_strategy ||= groups(templates) { |template| tests.select { |test| test.example_key == template.key } }
     end
 
-    def by_asset = groups(symbols) { |symbol| tests.select { |test| test.example_symbol == symbol } }
+    def by_asset = @by_asset ||= groups(symbols) { |symbol| tests.select { |test| test.example_symbol == symbol } }
+
+    # The strategy that comes first alone, by the share the page shows.
+    def leader
+      first, second = by_strategy
+      first if second && second.typical_pct.floor < first.typical_pct.floor
+    end
 
     private
+
+    def spread(groups) = Math.sqrt(groups.sum { |group| group.beyond_luck**2 })
 
     def groups(subjects)
       all = subjects.map { |subject| Group.new(subject: subject, tests: yield(subject)) }

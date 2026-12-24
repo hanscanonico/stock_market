@@ -9,7 +9,7 @@
     <h1 class="arena-title"><%= whole_words(headline) %></h1>
     <p class="arena-lead"><%= arena_skill_or_luck_answer(@page) %></p>
     <p class="text-muted">
-      <%= t("arena.skill_or_luck.scope", strategies: @page.templates.size, assets: @page.symbols.size,
+      <%= t("arena.skill_or_luck.scope", strategies: @page.by_strategy.size, assets: @page.by_asset.size,
                                          from: arena_date(@page.starts_on), to: arena_date(@page.data_through),
                                          draws: arena_count(Arena::RandomDatesService::DRAWS)) %>
     </p>
@@ -29,7 +29,7 @@
   <%= render "groups", groups: @page.by_strategy, label: t("arena.skill_or_luck.by_strategy"), first: t("arena.examples.table.strategy") do |template| %>
     <%= link_to template.name, arena_example_path(template.slug) %>
   <% end %>
-  <p><%= arena_first_by_dates(@page.by_strategy) %></p>
+  <% if @page.leader %><p><%= arena_first_by_dates(@page.leader, strategies: @page.by_strategy.size) %></p><% end %>
   <p class="text-sm text-muted mb-6"><%= t("arena.skill_or_luck.groups.note") %></p>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.skill_or_luck.by_asset") %></h2>

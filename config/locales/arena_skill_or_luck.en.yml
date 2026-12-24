@@ -4,8 +4,8 @@ en:
       headline: "Do trading strategies pick better days than chance?"
       seo_title: "Skill or Luck? %{total} Backtests Against Random Dates"
       tally: "Of %{total} tests on a single asset, %{rare} did better than 95% of the same trades made on random dates. Luck alone would give about %{by_luck}."
-      within: "So, taken together, nothing shows that these strategies pick better days than chance."
-      beyond: "That's more than luck alone would explain."
+      within: "So, taken together, the tests don't show that these strategies pick better days than chance."
+      beyond: "That's clearly more than luck alone usually gives."
       scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, from %{from} to %{to}. Each test's trades were moved to random dates %{draws} times: as many trades, held as long, with the same costs."
       rare:
         heading: "The tests that did better than 95% of random dates"
@@ -19,11 +19,11 @@ en:
         typical: "Typical share of random dates beaten"
         ahead: "Better than half of them"
         rare: "Better than 95%"
-        first: "“%{strategy}” comes first: its typical share is %{share}, and %{ahead} of its %{total} tests did better than half of the random dates. But with %{count} strategies compared, one always comes first, so that alone proves nothing."
+        first: "“%{strategy}” comes first: its typical share is %{share}, and %{ahead} of its %{total} tests did better than half of the random dates. But with %{strategies} strategies compared, one always comes first, so that alone proves nothing."
         note: "With luck alone, the typical share would be about 50%, half of the tests would do better than half of the random dates, and one in twenty better than 95% of them. The typical share is a median, the middle value."
       every_test:
         heading: "Every test against random dates"
-        legend: "The share of random dates that did worse than the strategy. In bold green: 95% or more. A dash means fewer than %{count} closed trades."
+        legend: "The share of random dates that did worse than the strategy. In bold green: 95% or more. A dash means no comparison, for example with fewer than %{count} closed trades."
         rare: "%{result}, which chance rarely reaches"
       why:
         heading: "How to read these figures"
@@ -32,7 +32,7 @@ en:
         holding: "Picking good days isn't the same as beating the asset. A strategy spends part of its time in cash, so it can do better than random dates and still end behind simply holding."
       method:
         dates: "The trades are put in a random order, at random places in the same period, with at least one day in cash between two of them. A position still open on the last day counts as a trade that lasts until then."
-        together: "The tests aren't independent: strategies overlap, and so do the price moves of many assets. The real number of lucky tests can stray further from one in twenty than if they were."
+        together: "The tests aren't independent: strategies overlap, and so do the price moves of many assets. The real number of lucky tests can stray further from one in twenty than if they were. The answer at the top allows for that."
       offer:
         heading: "Were your rules lucky?"
         body: "Write your buy and sell rules and choose one asset: the result says how your trades compare with random dates."
