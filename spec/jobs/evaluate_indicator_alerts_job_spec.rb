@@ -310,7 +310,6 @@ RSpec.describe EvaluateIndicatorAlertsJob do
 
     before do
       create_values(asset)
-      skip_sentry_job_wrapper(described_class, EmailDeliveryJob, PushAlertsJob)
       allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
       allow(Indicators::ConditionEvaluationService).to receive(:answers).and_wrap_original do |original, pairs|
         loaded = pairs.map(&:first).find { |alert| alert == bad_alert }

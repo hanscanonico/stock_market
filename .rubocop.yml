@@ -252,10 +252,6 @@ Capybara/RSpec/NegationMatcherAfterVisit:
 Capybara/RSpec/SpecificMatcher:
   Enabled: false
 
-RSpec/AnyInstance:
-  Exclude:
-    - "spec/support/sentry_job_wrapper.rb"
-
 # Contract specs build their examples from load-time tables.
 RSpec/LeakyLocalVariable:
   Enabled: false

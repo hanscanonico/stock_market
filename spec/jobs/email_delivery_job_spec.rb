@@ -9,7 +9,6 @@ RSpec.describe EmailDeliveryJob do
   let(:alert) { create(:indicator_alert, user: user) }
 
   before do
-    skip_sentry_job_wrapper(described_class)
     alert
     ActionMailer::Base.deliveries.clear
   end

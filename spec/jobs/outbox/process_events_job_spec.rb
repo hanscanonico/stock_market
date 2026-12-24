@@ -58,7 +58,6 @@ RSpec.describe Outbox::ProcessEventsJob do
   it "reports a failing event to Sentry" do
     event = create(:outbox_event, asset: asset)
     error = StandardError.new("boom")
-    skip_sentry_job_wrapper(described_class)
     allow(Sentry).to receive(:initialized?).and_return(true)
     allow(Sentry).to receive(:capture_exception)
     allow(Indicators::SnapshotProjectionService).to receive(:call).and_raise(error)
