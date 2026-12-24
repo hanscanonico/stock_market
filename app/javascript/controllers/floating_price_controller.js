@@ -6,8 +6,8 @@ const SIZE = { width: 340, height: 310 }
 export default class extends Controller {
   static targets = ["button", "price"]
 
-  connect() {
-    this.buttonTarget.hidden = !window.documentPictureInPicture
+  buttonTargetConnected(button) {
+    button.hidden = !window.documentPictureInPicture
   }
 
   disconnect() {
