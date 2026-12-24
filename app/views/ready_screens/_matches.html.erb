@@ -17,7 +17,7 @@
             <span class="asset-table-phone-details"><span class="asset-table-name"><%= match.name %></span></span>
           </td>
           <td class="asset-table-name"><%= match.name %></td>
-          <td class="font-mono text-sm"><%= number_with_precision(match.value, precision: page.screen.precision_for(match.value)) %></td>
+          <td class="font-mono text-sm"><%= number_with_precision(match.value, precision: page.screen.precision_for(match.value)) %> <%= screen_value_now_tag(live.asset, values_now) if values_now %></td>
           <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
           <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
         </tr>

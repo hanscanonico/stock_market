@@ -1176,7 +1176,7 @@ en:
         value: "Value"
         price: "Price"
         change: "Change"
-      at_the_close: "Matches and values are those of the last close."
+      at_the_close: "Matches and values are those of the daily closes, up to %{date}."
       empty: "No assets matched the criteria."
       invalid: "Please fix the form errors before scanning."
 

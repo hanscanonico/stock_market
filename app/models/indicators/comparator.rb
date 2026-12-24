@@ -28,6 +28,9 @@ module Indicators
     # The day a level starts to hold.
     def self.crossing(name) = CROSSING.fetch(name, name)
 
+    # What goes on holding after a crossing, which lasts a day.
+    def self.level(name) = CROSSING.key(name) || name
+
     def self.names
       registry.keys
     end

@@ -3,6 +3,7 @@
 class LiveQuotesController < ApplicationController
   include QuoteRequests
   include OpenPageRequests
+  include ScreenerTracking
 
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
   before_action :members_only, only: :alerts
@@ -33,6 +34,14 @@ class LiveQuotesController < ApplicationController
     answer_with(@list)
   end
 
+  # The matches of a screen, with what its indicator becomes at those prices.
+  def screen
+    @list = asked_list(extended_hours: true)
+    criteria = asked_criteria
+    @values_now = Screeners::ValuesNow.build(criteria: criteria, list: @list) if criteria
+    answer_with(@list)
+  end
+
   def indexes
     @now = LiveQuotes::IndexesNow.new(params.expect(:symbols).split(",").first(LiveQuotes::IndexesNow::MOST))
     answer_with(@now)
@@ -60,6 +69,16 @@ class LiveQuotesController < ApplicationController
   def asked_list(extended_hours:)
     symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
     LiveQuotes::PriceList.new(Asset.where(symbol: symbols), extended_hours: extended_hours)
+  end
+
+  # Ready-made screens are for everyone, any other for the members who have run it.
+  def asked_criteria
+    return Screeners::ReadyScreen.find(params.expect(:screen))&.criteria if params.key?(:screen)
+    return unless user_signed_in?
+
+    screener = Screeners::IndexPage.build(params: params.permit(*Screeners::IndexPage::CRITERIA),
+                                          ability: current_ability, user: current_user)
+    screener.criteria if screener.criteria.valid? && screener_scan_counted?(screener.scan_fingerprint)
   end
 
   def answer_with(list)

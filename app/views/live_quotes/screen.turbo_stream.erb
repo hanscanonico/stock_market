@@ -1,0 +1,5 @@
+<%= render template: "live_quotes/list" %>
+<%# Emptied without a condition we can read, once the session has ended for instance. %>
+<% @list.known_prices.each do |live| %>
+  <%= turbo_stream.update dom_id(live.asset, :value_now), screen_value_now(@values_now&.for(live.asset)) %>
+<% end %>

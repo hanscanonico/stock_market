@@ -41,7 +41,7 @@
       <%= saved_screener.active? ? t("saved_screeners.actions.pause") : t("saved_screeners.actions.resume") %>
     <% end %>
 
-    <%= link_to t("saved_screeners.actions.run_now"), screeners_path(saved_screener_run_params(saved_screener)),
+    <%= link_to t("saved_screeners.actions.run_now"), saved_screener_run_path(saved_screener),
                 class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
 
     <%= button_to saved_screener_path(saved_screener), method: :delete, class: "btn btn-outline btn-sm btn-danger",

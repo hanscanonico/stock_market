@@ -4,6 +4,8 @@ module Screeners
   class IndexPage
     SORT_OPTIONS = %w[symbol name current_price value].freeze
     PREVIEW_ROWS = 5
+    CRITERIA = [:category, :indicator_kind, :period, :output, :comparator, :threshold,
+                :compare_kind, :compare_period, :compare_output, { params: {} }].freeze
 
     delegate :session_date, to: :ready_result
 
@@ -45,6 +47,11 @@ module Screeners
 
     # A list ranked by price keeps the closes it is ranked by.
     def price_list(results) = LiveQuotes::PriceList.new(results.pluck(:asset), live: sort != "current_price")
+
+    def values_now(list) = ValuesNow.build(criteria: criteria, list: list)
+
+    # What a page of matches asks for its refreshes with.
+    def live_params = @params.to_h.symbolize_keys.except(:sort, :saved_screener_id).compact_blank
 
     def submitted?
       @params[:indicator_kind].present?

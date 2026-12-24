@@ -33,14 +33,34 @@ RSpec.describe "Screens at current prices" do
 
   def followed = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")
 
+  def update(url)
+    get url, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    return {} if response.body.empty?
+
+    response.parsed_body.css("turbo-stream").to_h do |stream|
+      [(stream["target"] || stream["targets"])[/(live|value)_[a-z]+/], stream.at_css("template").text.squish]
+    end
+  end
+
   describe "a ready-made screen" do
     it "shows the price of the moment beside the RSI of the last close", :aggregate_failures do
       publish(live_quote("DOWN", price: 63.05, previous_close: 61.0))
       get "/screeners/oversold-stocks"
 
-      expect(rows).to eq([["DOWN", "DOWN Inc.", "0.00", "$63.05 Live", "▲ +3.36%"]])
-      expect(followed).to eq("/live-prices?symbols=DOWN")
-      expect(response.body).to include("US stocks at the close of Dec 22, 2026. Prices follow the markets while they are open.")
+      expect(rows).to eq([["DOWN", "DOWN Inc.", "0.00 Now 13.62", "$63.05 Live", "▲ +3.36%"]])
+      expect(followed).to eq("/live-screen?screen=oversold-stocks&symbols=DOWN")
+      expect(response.body).to include("US stocks at the close of Dec 22, 2026. Prices follow the markets while they are open.",
+                                       "During the session, the line under each RSI gives it at the current price.")
+    end
+
+    it "says of a match that it no longer is one, as the price moves", :aggregate_failures do
+      get "/fr/screeners/oversold-stocks"
+      expect(rows.sole[2]).to eq("0.00")
+
+      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0))
+      expect(update(followed)).to include("live_price" => "$67.00 En direct",
+                                          "value_now" => "Actuel 31.58, hors critère")
+      expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     end
 
     it "counts only the matches it can still show", :aggregate_failures do
@@ -58,8 +78,9 @@ RSpec.describe "Screens at current prices" do
       Flipper.disable(:live_quotes)
       get "/fr/screeners/oversold-stocks"
 
-      expect(rows.sole.last(2)).to eq(["$61.00 Clôture 22 décembre 2026", "▼ -1.61%"])
+      expect(rows.sole.last(3)).to eq(["0.00", "$61.00 Clôture 22 décembre 2026", "▼ -1.61%"])
       expect(followed).to be_nil
+      expect(response.body).not_to include("Pendant la séance")
       expect(response.body).to include("Actions américaines à la clôture du 22 décembre 2026.")
     end
   end
@@ -73,22 +94,75 @@ RSpec.describe "Screens at current prices" do
   end
 
   describe "a member's scan" do
-    before { login_as(create(:user), scope: :user) }
+    let(:user) { create(:user) }
+
+    before { login_as(user, scope: :user) }
 
     it "shows the price and the change of the moment", :aggregate_failures do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0, at: 10.minutes.ago))
       get "/screeners", params: oversold
 
-      expect(rows).to eq([["DOWN", "DOWN Inc.", "Stocks", "0.0", "$60.39 Delayed", "▼ -1.00%"]])
-      expect(followed).to eq("/live-prices?symbols=DOWN")
-      expect(response.body).to include("Matches and values are those of the last close.")
+      expect(rows).to eq([["DOWN", "DOWN Inc.", "Stocks", "0.0 Now 0.00", "$60.39 Delayed", "▼ -1.00%"]])
+      expect(response.body).to include("Matches are those of the daily closes, up to Dec 22, 2026. During the session, the line under")
+    end
+
+    it "refreshes the values of the condition asked for", :aggregate_failures do
+      get "/screeners", params: { **oversold, category: "stock", sort: "name" }
+      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0))
+      address = followed
+
+      expect(address).to start_with("/live-screen?category=stock&comparator=is_below").and end_with("&symbols=DOWN&threshold=30")
+      expect(update(address)).to include("value_now" => "Now 31.58, no longer a match")
+
+      logout(:user)
+      expect(update(address)).to eq("live_price" => "$67.00 Live", "live_change" => "▲ +9.84%", "value_now" => "")
+    end
+
+    it "takes a crossing of the last close as its level", :aggregate_failures do
+      criteria = ScreenerCriteria.new(oversold.merge(comparator: "crosses_below"))
+      ScreenerUsage.record!(user, Screeners::Fingerprint.for(condition: criteria, category: "stock"))
+      address = live_screen_path(**oversold, comparator: "crosses_below", category: "stock", symbols: "DOWN")
+
+      publish(live_quote("DOWN", price: 60.0, previous_close: 61.0))
+      expect(update(address)).to include("value_now" => "Now 0.00")
+      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0))
+      expect(update(address)).to include("value_now" => "Now 31.58, no longer a match")
+    end
+
+    it "keeps to the closes for an indicator that needs more than a price", :aggregate_failures do
+      publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
+      get "/screeners", params: { indicator_kind: "atr", period: 14, output: "value", comparator: "is_above", threshold: 0, category: "stock" }
+
+      expect(response.body).to include("Matches and values are those of the daily closes, up to Dec 22, 2026.")
+      expect(rows.pluck(3)).to all(match(/\A[\d.]+\z/))
+      expect(update(followed).keys).to eq(%w[live_price live_change value_now])
+    end
+
+    it "only gives the values of a scan already run", :aggregate_failures do
+      publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
+      get "/screeners", params: { **oversold, category: "stock" }
+      expect(update(followed)["value_now"]).to eq("Now 0.00")
+
+      expect(update(live_screen_path(**oversold, threshold: 31, symbols: "DOWN"))["value_now"]).to eq("")
+      expect(update(live_screen_path(**oversold, period: 0, symbols: "DOWN"))["value_now"]).to eq("")
+      expect(ScreenerUsage.count).to eq(1)
+
+      user.update!(plan: :pro)
+      expect(update(live_screen_path(**oversold, threshold: 31, symbols: "DOWN"))["value_now"]).to eq("Now 0.00")
+    end
+
+    it "keeps the settings of an indicator in the address it refreshes" do
+      supertrend = { indicator_kind: "supertrend", output: "value", comparator: "is_above", threshold: 0 }
+      get "/screeners", params: { **supertrend, category: "stock", params: { atr_period: 5, multiplier: 2 } }
+
+      expect(Rack::Utils.parse_nested_query(URI(followed).query)["params"]).to eq("atr_period" => "5", "multiplier" => "2")
     end
 
     it "keeps the closes once ranked by price", :aggregate_failures do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
       get "/screeners", params: { **oversold, sort: "current_price" }
 
-      expect(rows.sole[4]).to eq("$61.00 Close Dec 22, 2026")
+      expect(rows.sole[3..4]).to eq(["0.0", "$61.00 Close Dec 22, 2026"])
       expect(followed).to be_nil
     end
   end
