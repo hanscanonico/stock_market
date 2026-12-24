@@ -5,8 +5,8 @@ require "rails_helper"
 RSpec.describe "Arena strategies against each other" do
   # By stock: what RSI left, what MACD left, then what holding left.
   let(:results) do
-    { "KO" => [90_000, 60_000, 80_000], "PEP" => [150_000, 100_000, 160_000], "MCD" => [100_000.4, 100_000, 300_000],
-      "NVDA" => [50_000, 500_000, 4_000_000], "PG" => [120_000, 80_000, 130_000] }
+    { "KO" => [90_000, 60_000, 80_000], "PEP" => [150_000, 125_000, 160_000], "MCD" => [100_000.4, 100_000, 300_000],
+      "NVDA" => [50_000, 500_000, 4_000_000], "PG" => [120_000, 85_000, 130_000] }
   end
   let(:path) { "/alpha-arena/compare/rsi-vs-macd" }
 
@@ -33,20 +33,21 @@ RSpec.describe "Arena strategies against each other" do
 
     expect(lead).to eq("On 5 US stocks over ten years, “RSI 30 to 70” made more than “MACD crossover” on 60% of them. " \
                        "Simply holding made more than both on 80%.")
-    expect(response.parsed_body.at_css("h1").text).to eq("RSI vs MACD: which strategy made more?")
+    expect(response.parsed_body.at_css("h1").text).to eq("RSI vs MACD: which strategy works better?")
     expect(response.parsed_body.at_css("title").text).to start_with("RSI vs MACD, Tested on 5 US Stocks")
     expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(lead)
     expect(response.body).not_to include('content="noindex')
   end
 
-  it "names the second one first if it did better, and none if they are level", :aggregate_failures do
+  it "names the second one first if it did better, and no winner of a close finish", :aggregate_failures do
     Arena::StockResult.where(example_key: "macd_crossover").update_all(final_value: 110_000)
     get path
     expect(lead).to start_with("On 5 US stocks over ten years, “MACD crossover” made more than “RSI 30 to 70” on 60% of them.")
 
     Arena::StockResult.where(example_symbol: "MCD").update_all(final_value: 100_000)
     get path
-    expect(lead).to include("“RSI 30 to 70” and “MACD crossover” finished level: each made more than the other on about 40% of them.")
+    expect(lead).to include("“RSI 30 to 70” and “MACD crossover” finished almost level: the first made more on 40% of them, " \
+                            "and the second on 40%.")
   end
 
   it "sets them side by side with holding" do
@@ -54,10 +55,10 @@ RSpec.describe "Arena strategies against each other" do
 
     expect(rows(tables[0])).to eq(
       [["Typical final amount", "$100,000", "$100,000", "$160,000"],
-       ["Average final amount", "$102,000", "$168,000", "$934,000"],
+       ["Average final amount", "$102,000", "$174,000", "$934,000"],
        ["Stocks where it made more than holding", "20%", "0%", "—"], ["Stocks where it lost money", "40%", "40%", "20%"],
        ["Typical worst drop from a high", "-20.00%", "-20.00%", "-30.00%"], ["Typical time invested", "60%", "60%", "100%"],
-       ["Typical number of trades closed", "4", "40", "—"], ["Trades closed at a gain", "75%", "25%", "—"]]
+       ["Typical number of trades closed", "4", "40", "—"], ["Share of all its trades closed at a gain", "75%", "25%", "—"]]
     )
   end
 
@@ -67,8 +68,22 @@ RSpec.describe "Arena strategies against each other" do
     expect(rows(tables[1])).to eq([["Lost money", "1", "100%", "0%"], ["Gained, but didn't double", "2", "100%", "0%"],
                                    ["Made 2 to 4 times the money", "1", "0%", "0%"],
                                    ["Made 4 times the money or more", "1", "0%", "100%"]])
-    expect(rows(tables[2]).map(&:first)).to eq(["KO Inc.", "PEP Inc.", "PG Inc."])
+    expect(rows(tables[2])).to eq([["KO Inc.", "$90,000", "$60,000"], ["PG Inc.", "$120,000", "$85,000"],
+                                   ["PEP Inc.", "$150,000", "$125,000"]])
     expect(rows(tables[3])).to eq([["NVDA Inc.", "$50,000", "$500,000"]])
+  end
+
+  it "stops at five stocks in a list, the widest gaps first", :aggregate_failures do
+    6.times do |index|
+      create(:stock, symbol: "T#{index}", name: "Test #{index}")
+      { "rsi_30_70" => 200_000 + index, "macd_crossover" => 50_000 }.each do |key, value|
+        create(:arena_stock_result, example_key: key, example_symbol: "T#{index}", final_value: value)
+      end
+    end
+    get path
+
+    expect(rows(tables[2]).map(&:first)).to eq(["Test 5", "Test 4", "Test 3", "Test 2", "Test 1"])
+    expect(response.parsed_body.text).to include("from Dec 21, 2016 to Dec 21, 2026")
   end
 
   it "gives the rules of both, and leads to the other comparisons", :aggregate_failures do
@@ -111,7 +126,10 @@ RSpec.describe "Arena strategies against each other" do
         get page
         expect(response.parsed_body.css("a").pluck("href")).to include(path)
       end
-      expect(Sitemaps::DocumentService.call).to include("<loc>https://vantage-ledger.com/fr#{path}</loc>")
+      entries = Nokogiri::XML(Sitemaps::DocumentService.call).remove_namespaces!.css("url")
+      dates = entries.to_h { |entry| [entry.at_css("loc").text, entry.at_css("lastmod")&.text] }
+      expect(dates).to include("https://vantage-ledger.com#{path}" => "2026-12-21",
+                               "https://vantage-ledger.com/fr#{path}" => "2026-12-21")
 
       Arena::StockResult.delete_all
       expect(Sitemaps::DocumentService.call(fresh: true)).not_to include(path)

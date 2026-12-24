@@ -4,6 +4,7 @@ module Arena
   # Two ready-made strategies on every US stock of the weekly study: which one made more, and where.
   class StrategyPairPage
     SHOWN = 5
+    LEVEL_GAP = 5 # points: a closer finish can turn around from one week's tests to the next
     # How each line of the table reads, in ArenaCompareHelper.
     METRICS = { median: :money, average: :money, beat_pct: :share, lost_pct: :share, drop: :drop,
                 invested_pct: :share, closed_trades: :count, win_rate_pct: :share }.freeze
@@ -44,7 +45,7 @@ module Arena
 
     # The share of the stocks on which each strategy made more than the other.
     def shares = @shares ||= shares_of(duels)
-    def level? = shares.map(&:round).uniq.one?
+    def level? = shares.max - shares.min < LEVEL_GAP
     def leader = shares.index(shares.max)
     def holding_ahead_pct = duels.count(&:holding_ahead?) * 100.0 / stocks
 
@@ -65,7 +66,14 @@ module Arena
     end
 
     # For each strategy, the stocks where it made the most times what the other one did.
-    def widest = [0, 1].map { |side| named(won_by(side).sort_by { |duel| [-duel.gap, duel.symbol] }.first(SHOWN)) }
+    def widest
+      names = StrategyOnStocks.names(duels.map(&:symbol))
+      [0, 1].map do |side|
+        won = duels.select { |duel| duel.winner == side && names.key?(duel.symbol) }
+        won.sort_by { |duel| [-duel.gap, duel.symbol] }.first(SHOWN)
+           .map { |duel| Stock.new(symbol: duel.symbol, name: names[duel.symbol], values: duel.made) }
+      end
+    end
 
     private
 
@@ -75,14 +83,6 @@ module Arena
       @duels ||= @results.flatten.group_by(&:example_symbol).map do |symbol, (first, second)|
         Duel.new(symbol: symbol, first: first, second: second)
       end
-    end
-
-    def won_by(side) = duels.select { |duel| duel.winner == side }
-
-    def named(duels)
-      names = StrategyOnStocks.names(duels.map(&:symbol))
-      duels.select { |duel| names.key?(duel.symbol) }
-           .map { |duel| Stock.new(symbol: duel.symbol, name: names[duel.symbol], values: duel.made) }
     end
 
     def shares_of(duels) = [0, 1].map { |side| duels.count { |duel| duel.winner == side } * 100.0 / duels.size }

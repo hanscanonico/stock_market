@@ -49,16 +49,16 @@ module Arena
     private
 
     def ranked
-      @ranked ||= @results.sort_by { |result| [-result.final_value / result.holding_value, result.example_symbol] }
+      @ranked ||= @results.select { |result| names.key?(result.example_symbol) }
+                          .sort_by { |result| [-result.final_value / result.holding_value, result.example_symbol] }
     end
 
-    def named(results)
-      names = self.class.names(results.map(&:example_symbol))
-      results.filter_map do |result|
-        symbol = result.example_symbol
-        next unless names.key?(symbol)
+    def names = @names ||= self.class.names(@results.map(&:example_symbol))
 
-        Stock.new(symbol: symbol, name: names[symbol], value: result.final_value, holding_value: result.holding_value)
+    def named(results)
+      results.map do |result|
+        Stock.new(symbol: result.example_symbol, name: names[result.example_symbol], value: result.final_value,
+                  holding_value: result.holding_value)
       end
     end
 

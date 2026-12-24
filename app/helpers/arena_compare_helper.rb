@@ -7,7 +7,7 @@ module ArenaCompareHelper
     shares = page.shares.sort.reverse.map { |share| arena_share(share) }
     t(page.level? ? "level" : "ahead", scope: "arena.compare.answer", stocks: arena_count(page.stocks),
                                        leader: names.first, other: names.last, share: shares.first,
-                                       holding: arena_share(page.holding_ahead_pct))
+                                       less: shares.last, holding: arena_share(page.holding_ahead_pct))
   end
 
   def arena_compare_value(value, unit)

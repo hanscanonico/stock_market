@@ -1,11 +1,11 @@
 fr:
   arena:
     compare:
-      headline: "%{pair}\_: quelle stratégie a rapporté le plus\_?"
-      seo_title: "%{pair}\_: le test sur %{stocks} actions"
+      headline: "%{pair}\_: quelle stratégie marche le mieux\_?"
+      seo_title: "%{pair}\_: le test sur %{stocks} actions américaines"
       answer:
-        ahead: "Sur %{stocks} actions américaines en dix ans, «\_%{leader}\_» a rapporté plus que «\_%{other}\_» pour %{share} d'entre elles. La simple conservation a rapporté plus que les deux pour %{holding}."
-        level: "Sur %{stocks} actions américaines en dix ans, «\_%{leader}\_» et «\_%{other}\_» font jeu égal\_: chacune a rapporté plus que l'autre pour environ %{share} d'entre elles. La simple conservation a rapporté plus que les deux pour %{holding}."
+        ahead: "Sur %{stocks} actions américaines en dix ans, «\_%{leader}\_» a rapporté plus que «\_%{other}\_» sur %{share} d'entre elles. La simple conservation a rapporté plus que les deux sur %{holding} de ces actions."
+        level: "Sur %{stocks} actions américaines en dix ans, «\_%{leader}\_» et «\_%{other}\_» ont presque fait jeu égal\_: la première a rapporté plus sur %{share} d'entre elles, et la seconde sur %{less}. La simple conservation a rapporté plus que les deux sur %{holding} de ces actions."
       metrics:
         heading: "Côte à côte"
         measure: "Sur les mêmes actions"
@@ -16,7 +16,7 @@ fr:
         drop: "Plus forte baisse typique depuis un sommet"
         invested_pct: "Temps investi typique"
         closed_trades: "Nombre typique de transactions clôturées"
-        win_rate_pct: "Transactions clôturées avec un gain"
+        win_rate_pct: "Part de toutes ses transactions clôturées avec un gain"
         note: "Ce que sont devenus %{stake} sur chaque action, frais compris. Typique veut dire que la moitié des actions ont fini plus haut, et l'autre moitié plus bas. La moyenne est ce que seraient devenus %{stake} répartis à parts égales entre toutes les actions."
       groups:
         heading: "Selon ce que l'action est devenue"
@@ -32,4 +32,4 @@ fr:
         golden-cross-vs-200-day-average: "Croix dorée ou moyenne à 200 jours"
         golden-cross-vs-ema-crossover: "Croix dorée ou croisement des EMA"
         macd-vs-ema-crossover: "MACD ou croisement des EMA"
-        2-day-rsi-vs-14-day-rsi: "RSI à 2 jours ou RSI à 14 jours"
+        2-day-rsi-vs-14-day-rsi: "RSI à 2 jours ou RSI de 30 à 70"

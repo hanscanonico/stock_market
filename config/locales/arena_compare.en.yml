@@ -1,11 +1,11 @@
 en:
   arena:
     compare:
-      headline: "%{pair}: which strategy made more?"
+      headline: "%{pair}: which strategy works better?"
       seo_title: "%{pair}, Tested on %{stocks} US Stocks"
       answer:
         ahead: "On %{stocks} US stocks over ten years, “%{leader}” made more than “%{other}” on %{share} of them. Simply holding made more than both on %{holding}."
-        level: "On %{stocks} US stocks over ten years, “%{leader}” and “%{other}” finished level: each made more than the other on about %{share} of them. Simply holding made more than both on %{holding}."
+        level: "On %{stocks} US stocks over ten years, “%{leader}” and “%{other}” finished almost level: the first made more on %{share} of them, and the second on %{less}. Simply holding made more than both on %{holding}."
       metrics:
         heading: "Side by side"
         measure: "On the same stocks"
@@ -16,7 +16,7 @@ en:
         drop: "Typical worst drop from a high"
         invested_pct: "Typical time invested"
         closed_trades: "Typical number of trades closed"
-        win_rate_pct: "Trades closed at a gain"
+        win_rate_pct: "Share of all its trades closed at a gain"
         note: "What %{stake} became on each stock, trading costs included. Typical means that half of the stocks ended higher and half lower. The average is what %{stake} split equally between all the stocks would have become."
       groups:
         heading: "By what the stock did"
@@ -32,4 +32,4 @@ en:
         golden-cross-vs-200-day-average: "Golden cross vs 200-day average"
         golden-cross-vs-ema-crossover: "Golden cross vs EMA crossover"
         macd-vs-ema-crossover: "MACD vs EMA crossover"
-        2-day-rsi-vs-14-day-rsi: "2-day RSI vs 14-day RSI"
+        2-day-rsi-vs-14-day-rsi: "2-day RSI vs RSI 30 to 70"
