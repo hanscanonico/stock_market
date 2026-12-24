@@ -1,0 +1,24 @@
+<% if @show.converted? %>
+  <p class="returns-note">
+    <%= t("assets.show.converted_returns", currency: @show.price_currency, date: l(@show.returns_strip.first[:until], format: :session)) %>
+  </p>
+<% end %>
+<nav class="returns-strip" aria-label="<%= t("assets.show.chart_ranges") %>">
+  <% @show.returns_strip.each do |cell| %>
+    <% if cell[:available] %>
+      <%= link_to chart_range_path(@show.asset, cell[:key]),
+                  id: @show.return_id(cell), class: "returns-cell", rel: "nofollow",
+                  aria: { current: ("true" if @show.current_range?(cell[:key])) } do %>
+        <%= render "assets/return", cell: cell, points: @show.asset.rate? %>
+      <% end %>
+    <% else %>
+      <span class="returns-cell"><%= render "assets/return", cell: cell, points: @show.asset.rate? %></span>
+    <% end %>
+  <% end %>
+  <%= link_to chart_range_path(@show.asset, Assets::ChartRange::ALL),
+              id: "return_all", class: "returns-cell", rel: "nofollow",
+              aria: { current: ("true" if @show.current_range?(Assets::ChartRange::ALL)) } do %>
+    <span class="returns-label"><%= t("shared.quick_select.all") %></span>
+    <span class="returns-since"><%= t("assets.show.since_year", year: @show.first_year) %></span>
+  <% end %>
+</nav>

@@ -118,7 +118,7 @@ RSpec.describe "Mobile navbar", :js do
     before { emulate_phone(390) }
 
     it "comes back with the menu closed" do
-      visit instrument_path(create(:stock).symbol)
+      visit instrument_path(create(:stock_value).asset.symbol)
       wait_for_turbo do
         page.execute_script(<<~JS)
           document.querySelector(".date-filter-form [type=submit]").click()

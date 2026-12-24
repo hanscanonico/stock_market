@@ -24,9 +24,9 @@ RSpec.describe "Instrument page bars" do
     count
   end
 
-  it "builds only the first and last bars of the window" do
+  it "builds only the first and last bars of the window", :aggregate_failures do
     expect(bars_built_by("/instruments/AAPL")).to eq(2)
-    expect(response.parsed_body.at_css(".asset-hero-caption").text.squish).to end_with("40")
+    expect(response.parsed_body.at_css(".stats-grid").text).to include("$101.00", "$140.00")
   end
 
   it "builds no more for a currency it cannot be shown in" do

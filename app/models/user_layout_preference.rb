@@ -3,7 +3,7 @@
 class UserLayoutPreference < ApplicationRecord
   # Canonical set and default order of the reorderable blocks on the asset show
   # view. The source of truth for which block keys exist.
-  DEFAULT_BLOCK_ORDER = %w[returns filter chart comparison stats].freeze
+  DEFAULT_BLOCK_ORDER = %w[chart comparison stats].freeze
 
   belongs_to :user
 

@@ -115,12 +115,12 @@ RSpec.describe "Indicator pane reorder", :js do
     eventually(eq("rsi" => 0, "macd" => 1)) { saved_positions }
     expect(x_ranges).to all(eq([100, 180]))
 
-    drag_block(from: "stats", to: "filter")
+    drag_block(from: "stats", to: "chart")
     eventually(be_present) { user.reload.layout_preference }
     drag_block(from: "chart", to: "chart")
     expect(x_ranges).to all(eq([100, 180]))
 
-    drag_block(from: "chart", to: "filter")
+    drag_block(from: "chart", to: "stats")
     eventually(all(eq(full_range))) { x_ranges }
   end
 

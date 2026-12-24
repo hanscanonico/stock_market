@@ -7,7 +7,7 @@ module Assets
 
     STRIP_ANCHORS = ReturnsStripService::WINDOWS.to_h { |window| window.values_at(:label, :anchor) }.freeze
     PERIODS = { year_to_date: STRIP_ANCHORS.fetch("YTD"), year: STRIP_ANCHORS.fetch("1Y"),
-                five_years: STRIP_ANCHORS.fetch("5Y"), ten_years: ->(today) { today - 3652 } }.freeze
+                five_years: STRIP_ANCHORS.fetch("5Y"), ten_years: STRIP_ANCHORS.fetch("10Y") }.freeze
     MAX_START_AGE = PerformersService::MAX_START_AGE
 
     Row = Data.define(:symbol, :name, :price, :currency, :returns)

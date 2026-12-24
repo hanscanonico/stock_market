@@ -25,6 +25,11 @@ RSpec.describe "Instrument comparison select", :js do
     JS
   end
 
+  def visit_with_settings_open
+    visit instrument_path(symbol: stock.symbol)
+    open_chart_settings
+  end
+
   def open_select = find(".ts-control").click
 
   def focus_select
@@ -43,7 +48,7 @@ RSpec.describe "Instrument comparison select", :js do
   end
 
   it "fetches the options once, on focus, and searches them", :aggregate_failures do
-    visit instrument_path(symbol: stock.symbol)
+    visit_with_settings_open
 
     expect(page).to have_css(".ts-wrapper")
     expect(options_requests).to eq(0)
@@ -63,7 +68,7 @@ RSpec.describe "Instrument comparison select", :js do
   end
 
   it "compares against the option picked from the loaded list", :aggregate_failures do
-    visit instrument_path(symbol: stock.symbol)
+    visit_with_settings_open
 
     open_select
     find(".ts-dropdown .option", text: "Microsoft Corp.").click
@@ -91,7 +96,7 @@ RSpec.describe "Instrument comparison select", :js do
     end
 
     it "goes back to the instrument's own currency once the comparison is cleared" do
-      visit instrument_path(symbol: stock.symbol)
+      visit_with_settings_open
       choose_and_clear_a_comparison
 
       expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "$ USD")
@@ -172,7 +177,7 @@ RSpec.describe "Instrument comparison select", :js do
   end
 
   it "fetches the list again on the next focus after a failed load", :aggregate_failures do
-    visit instrument_path(symbol: stock.symbol)
+    visit_with_settings_open
     page.driver.browser.execute_cdp("Network.enable")
     page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: ["*asset_options*"])
 
@@ -188,7 +193,7 @@ RSpec.describe "Instrument comparison select", :js do
   end
 
   it "fetches the options on keyboard focus" do
-    visit instrument_path(symbol: stock.symbol)
+    visit_with_settings_open
     expect(page).to have_css(".ts-wrapper")
 
     focus_select
@@ -197,14 +202,14 @@ RSpec.describe "Instrument comparison select", :js do
   end
 
   it "narrows an opened list with the category pills", :aggregate_failures do
-    visit instrument_path(symbol: stock.symbol)
+    visit_with_settings_open
 
     open_select
     expect(page).to have_css(".ts-dropdown .option", text: "Microsoft Corp.")
     find("h1").click
 
     click_button "Crypto"
-    expect(page).to have_css("select.compare-select option", text: "Bitcoin", visible: :all)
+    expect(page).to have_css("select[name=compare_with] option", text: "Bitcoin", visible: :all)
     open_select
     expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
     expect(page).to have_no_css(".ts-dropdown .option", text: "Microsoft Corp.")

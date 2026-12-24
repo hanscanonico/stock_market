@@ -39,6 +39,7 @@ RSpec.describe "Asset pickers on a page Back returns to", :js do
 
   it "keeps an instrument picked from the list loaded on focus" do
     visit instrument_path("AAPL")
+    open_chart_settings
     pick("Microsoft Corp.", from: "compare_with")
     leave_and_come_back
 

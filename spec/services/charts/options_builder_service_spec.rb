@@ -28,7 +28,7 @@ RSpec.describe Charts::OptionsBuilderService do
     it "zooms and pans along the dates, unless told not to", :aggregate_failures do
       zoom = build[:plugins][:zoom]
 
-      expect(zoom[:zoom]).to include(wheel: { enabled: true, speed: 0.1 }, pinch: { enabled: true }, mode: "x")
+      expect(zoom[:zoom]).to include(wheel: { enabled: true, speed: 0.1, modifierKey: "ctrl" }, pinch: { enabled: true }, mode: "x")
       expect(zoom).to include(pan: { enabled: true, mode: "x", threshold: 5 }, limits: { x: { min: "original", max: "original" } })
       expect(build(enable_zoom: false)[:plugins]).not_to have_key(:zoom)
     end

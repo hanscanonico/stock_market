@@ -16,11 +16,8 @@ RSpec.describe "Instrument page on a phone", :js do
     login_as(user, scope: :user)
   end
 
-  # Selenium reuses one browser across examples, so the viewport and a dismissed banner must not leak.
-  after do
-    page.execute_script("localStorage.clear()")
-    clear_emulated_width
-  end
+  # Selenium reuses one browser across examples, so the viewport must not leak.
+  after { clear_emulated_width }
 
   def fits_in_chart_container?(selector)
     page.evaluate_script(<<~JS)
@@ -65,18 +62,6 @@ RSpec.describe "Instrument page on a phone", :js do
         expect(page).to have_css(".returns-value", text: "+")
         expect(horizontally_overflowing).to eq([])
         expect(page_scroll_width).to eq(0)
-      end
-
-      it "shows the banner text beside its dismiss button until it is dismissed", :aggregate_failures do
-        visit instrument_path(symbol: stock.symbol)
-
-        text = find(".seo-banner-subtitle")
-        dismiss = find(".seo-banner-dismiss")
-        expect(dismiss.rect.y).to eq(text.rect.y)
-        expect(dismiss.rect.x).to be >= text.rect.x + text.rect.width
-
-        dismiss.click
-        expect(page).to have_no_css(".seo-banner")
       end
     end
   end

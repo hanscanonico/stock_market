@@ -18,9 +18,7 @@ RSpec.describe "Returns and yearly range beside a live price" do
   end
 
   # The content of a stream's template is out of reach of a plain search.
-  def returns
-    page.css(".returns-cell").to_h { |cell| cell.text.split.then { |label, *value| [label, value.join(" ")] } }
-  end
+  def returns = page.css(".returns-label").to_h { |label| [label.text, label.next_element.text] }
 
   def page = Nokogiri::HTML5.fragment(response.body.gsub(%r{</?template>}, ""))
   def range = response.body[/52-week closing range[^<]*?high\./m].squish.sub(/.*\$120\.00\. /, "")
@@ -41,7 +39,7 @@ RSpec.describe "Returns and yearly range beside a live price" do
       expect(returns).to include("1W" => "+12.50%", "1M" => "-10.00%", "YTD" => "-25.00%", "3Y" => "—")
       expect(range).to eq("Now 25.00% below the high.")
     end
-    expect(response.body).to include('method="morph"', 'target="live_returns"')
+    expect(response.body).to include('action="update" target="live_return_1w"')
   end
 
   it "come with the last point of the chart, on the page and in its refreshes", :aggregate_failures do
@@ -143,7 +141,7 @@ RSpec.describe "Returns and yearly range beside a live price" do
     open_page("/instruments/AAPL?display_currency=EUR")
 
     expect(returns).to include("1W" => "+25.00%")
-    expect(page.at_css("#live_returns")).to be_nil
+    expect(page.at_css("[id^=live_return]")).to be_nil
     expect(page.text).to include("Returns in EUR, up to the close of Dec 22, 2026.")
   end
 

@@ -18,14 +18,6 @@ en:
     investment_simulation:
       title: "Investment Simulation"
       description: "Simulate dollar-cost averaging on stocks, crypto, and more."
-    asset_intro:
-      stock: "%{name} (%{symbol}) — current price, historical chart, and key statistics for this stock."
-      crypto: "%{name} (%{symbol}) — current price, historical chart, and performance data for this cryptocurrency."
-      index: "%{name} (%{symbol}) — track this market index with historical data and performance charts."
-      foreign_exchange: "%{name} (%{symbol}) — current exchange rate, historical chart, and statistics for this currency pair."
-      commodity: "%{name} (%{symbol}) — current price, historical chart, and market data for this commodity."
-      interest_rate: "%{name} (%{symbol}) — current rate, historical trend, and chart for this interest rate."
-      etf: "%{name} (%{symbol}) — current price, historical performance, and data for this ETF."
     simulation_intro: "Simulate a dollar-cost averaging (DCA) strategy on any asset. Enter your monthly amount and period to see projected growth based on real historical data."
     alerts:
       description: "Get an email when an asset reaches your price, or when an indicator such as RSI, MACD or a moving average meets your condition."
@@ -233,7 +225,6 @@ en:
       related:
         title: "Related instruments"
       symbol_label: "Symbol:"
-      data_points: "Data Points:"
       price_chart: "Price Chart"
       reorder_block: "Drag to reorder"
       sma:
@@ -443,7 +434,6 @@ en:
         compare_with: "Compare with:"
         none: "None"
         apply: "Apply"
-        quick_select: "Quick Select:"
         display_currency: "Display in:"
         native_currencies: "— (native currencies)"
       no_chart:
@@ -454,6 +444,11 @@ en:
       delta_meta_session: "on %{date}"
       price_meta: "Daily close, %{date} · may be delayed"
       converted_returns: "Returns in %{currency}, up to the close of %{date}."
+      chart_ranges: "Period of the chart"
+      since_year: "since %{year}"
+      chart_settings:
+        title: "Compare or choose dates"
+        with_currency: "Compare, choose dates or change currency"
       year_range:
         closes: "52-week closing range: %{low} to %{high}."
         adjusted_closes: "52-week closing range, adjusted for dividends and splits: %{low} to %{high}."

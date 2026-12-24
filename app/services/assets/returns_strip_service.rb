@@ -10,11 +10,13 @@ module Assets
       { label: "1W",  anchor: ->(today) { today - 7 } },
       { label: "1M",  anchor: ->(today) { today - 30 } },
       { label: "3M",  anchor: ->(today) { today - 91 } },
+      { label: "6M",  anchor: ->(today) { today - 182 } },
       # Not January 1, a day that crypto trades: a year counts from the last close of the one before.
       { label: "YTD", anchor: ->(today) { today.prev_year.end_of_year } },
       { label: "1Y",  anchor: ->(today) { today - 365 } },
       { label: "3Y",  anchor: ->(today) { today - 1095 } },
-      { label: "5Y",  anchor: ->(today) { today - 1826 } }
+      { label: "5Y",  anchor: ->(today) { today - 1826 } },
+      { label: "10Y", anchor: ->(today) { today - 3652 } }
     ].freeze
 
     # In the first days of January the newest session is still last year's, and so is the year to date.
@@ -70,20 +72,20 @@ module Assets
 
     def build_cell(window, history, latest)
       start = self.class.start_of(window, today: @today, session: latest.first)
-      anchor_close = close_with_a_later_bar(history, start)
+      from, first_close = bar_with_a_later_one(history, start)
 
-      cell = { label: window[:label], until: latest.first }
-      return { **cell, value: nil, available: false } if anchor_close.nil?
+      cell = { key: window[:label].downcase, label: window[:label], until: latest.first }
+      return { **cell, value: nil, available: false } if from.nil?
 
-      change = ((latest.last - anchor_close) / anchor_close.to_f) * 100
-      { **cell, year: self.class.finished_year(window, today: @today, session: latest.first),
-                value: change, difference: latest.last - anchor_close, available: true }
+      change = ((latest.last - first_close) / first_close.to_f) * 100
+      { **cell, from: from, year: self.class.finished_year(window, today: @today, session: latest.first),
+                value: change, difference: latest.last - first_close, available: true }
     end
 
     # Nil on the last bar: its return would be a false 0% for an asset that stopped trading.
-    def close_with_a_later_bar(history, target)
+    def bar_with_a_later_one(history, target)
       next_index = history.bsearch_index { |(date, _close)| date > target }
-      history[next_index - 1].last if next_index&.positive?
+      history[next_index - 1] if next_index&.positive?
     end
   end
 end

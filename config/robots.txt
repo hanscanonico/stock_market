@@ -52,6 +52,8 @@ Disallow: /instruments/asset_options
 Disallow: /fr/instruments/asset_options
 Disallow: /investment_simulations/asset_options
 Disallow: /fr/investment_simulations/asset_options
+Disallow: /*?range=
+Disallow: /*&range=
 Disallow: /*?start_date=
 Disallow: /*&start_date=
 Disallow: /*?end_date=

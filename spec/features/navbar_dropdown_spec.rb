@@ -75,7 +75,7 @@ RSpec.describe "Navbar Dropdown", :js do
   # Turbo copies the page as the answer arrives, before its turbo:before-cache event.
   describe "coming back to a page filtered with the menu open" do
     it "shows the menu closed", :aggregate_failures do
-      visit instrument_path(create(:stock).symbol)
+      visit instrument_path(create(:stock_value).asset.symbol)
       wait_for_turbo do
         page.execute_script(<<~JS)
           document.querySelector(".date-filter-form [type=submit]").click()

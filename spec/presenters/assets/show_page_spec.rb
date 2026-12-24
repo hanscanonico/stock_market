@@ -26,16 +26,12 @@ RSpec.describe Assets::ShowPage do
       expect(build.asset_values.map(&:date)).to eq([value1, value2, value3].map(&:date).sort)
     end
 
-    it "exposes data_points_count" do
-      expect(build.data_points_count).to eq(3)
-    end
-
     it "counts the bars and those with a volume in one query" do
       presenter = build
       queries = []
       record = ->(*, payload) { queries << payload[:sql] if payload[:sql].include?('FROM "asset_values"') }
       ActiveSupport::Notifications.subscribed(record, "sql.active_record") do
-        2.times { [presenter.data_points_count, presenter.volume?] }
+        2.times { [presenter.why_no_chart, presenter.volume?] }
       end
 
       expect(queries).to contain_exactly(start_with("SELECT COUNT(*), COUNT(*) FILTER"))

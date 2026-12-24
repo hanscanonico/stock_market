@@ -12,6 +12,7 @@ RSpec.describe "The keyboard focus after a form is sent", :js do
 
   it "stays on Apply, then on the date where Enter is pressed", :aggregate_failures do
     visit instrument_path("AAPL")
+    open_chart_settings
     fill_in "start_date", with: 30.days.ago.to_date
     wait_for_turbo { find_button("Apply").send_keys(:enter) }
     expect(page).to have_css("#apply-period:focus")
@@ -34,7 +35,7 @@ RSpec.describe "The keyboard focus after a form is sent", :js do
 
   # Safari gives a button no focus on a click, as here.
   it "does not go back to a date left for a click on Apply", :aggregate_failures do
-    visit instrument_path("AAPL")
+    visit instrument_path("AAPL", start_date: 40.days.ago.to_date)
     hold_the_next_answer
     find_field("start_date").send_keys(:enter)
     wait_for_turbo { page.execute_script("document.activeElement.blur(); document.getElementById('apply-period').click()") }
@@ -47,7 +48,7 @@ RSpec.describe "The keyboard focus after a form is sent", :js do
     user = create(:user)
     user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => {} }])
     login_as(user, scope: :user)
-    visit instrument_path("AAPL")
+    visit instrument_path("AAPL", start_date: 40.days.ago.to_date)
     expect(page).to have_css("turbo-frame#indicator_rsi[complete]")
     hold_the_next_answer
     find_button("Apply").send_keys(:enter)

@@ -2,7 +2,7 @@ fr:
   seo:
     compare:
       title: "Comparer deux actions ou ETF américains"
-      description: "Deux actions ou ETF américains côte à côte : cours actuel, rendement total d'une semaine à cinq ans, écart au plus haut sur 52 semaines et progression depuis le même jour."
+      description: "Deux actions ou ETF américains côte à côte : cours actuel, rendement total d'une semaine à dix ans, écart au plus haut sur 52 semaines et progression depuis le même jour."
   compare:
     nav: "Comparer"
     index:
@@ -17,7 +17,7 @@ fr:
       popular: "Comparaisons populaires"
     show:
       seo_title: "%{first} vs %{second} : rendements et graphique comparés"
-      seo_description: "%{first_name} (%{first}) et %{second_name} (%{second}) côte à côte : rendement total d'une semaine à cinq ans, dividendes compris, écart au plus haut sur 52 semaines et progression depuis le même jour."
+      seo_description: "%{first_name} (%{first}) et %{second_name} (%{second}) côte à côte : rendement total d'une semaine à dix ans, dividendes compris, écart au plus haut sur 52 semaines et progression depuis le même jour."
       title: "%{first} vs %{second}"
       dek: "%{first_name} et %{second_name}, sur les mêmes jours."
       back: "← Toutes les comparaisons"
@@ -29,7 +29,7 @@ fr:
       table: "%{first} et %{second} : cours actuel, et rendements jusqu'à la clôture du %{date}"
       year_high: "Sous le plus haut sur 52 semaines"
       at_high: "À son plus haut"
-      method: "Chaque période part de la dernière séance commune aux deux, à sa date de début ou juste avant, et va jusqu'à la clôture ci-dessus. Les cours sont ajustés des divisions et des dividendes : chaque rendement inclut les dividendes réinvestis. Trois et cinq ans sont des rendements totaux, pas des moyennes annuelles."
+      method: "Chaque période part de la dernière séance commune aux deux, à sa date de début ou juste avant, et va jusqu'à la clôture ci-dessus. Les cours sont ajustés des divisions et des dividendes : chaque rendement inclut les dividendes réinvestis. Au-delà d'un an, ce sont des rendements totaux, pas des moyennes annuelles."
       chart_heading: "Progression depuis le %{date}"
       past: "Ces chiffres décrivent le passé. Ils ne sont pas une prévision, et cette page ne dit pas lequel choisir."
       other: "Comparer deux autres actions ou ETF"
@@ -46,11 +46,13 @@ fr:
       1W: "1 semaine"
       1M: "1 mois"
       3M: "3 mois"
+      6M: "6 mois"
       YTD: "Depuis le 1er janvier"
       finished_year: "Depuis le début de %{year}"
       1Y: "1 an"
       3Y: "3 ans"
       5Y: "5 ans"
+      10Y: "10 ans"
     notes:
       ends: "Les rendements des deux s'arrêtent au %{date}, dernière séance commune aux deux."
       stale: "Le %{date}, dernière séance commune aux deux, remonte à plus de dix jours : chaque période se compte à partir de ce jour."

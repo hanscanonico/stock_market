@@ -13,14 +13,6 @@ fr:
     investment_simulation:
       title: "Simulation d'investissement"
       description: "Simulez l'investissement programmé sur les actions, crypto et plus encore."
-    asset_intro:
-      stock: "%{name} (%{symbol}) — prix actuel, graphique historique et statistiques clés pour cette action."
-      crypto: "%{name} (%{symbol}) — prix actuel, graphique historique et données de performance pour cette cryptomonnaie."
-      index: "%{name} (%{symbol}) — suivez cet indice boursier avec l'historique des cours et les graphiques de performance."
-      foreign_exchange: "%{name} (%{symbol}) — taux de change actuel, graphique historique et statistiques pour cette paire de devises."
-      commodity: "%{name} (%{symbol}) — prix actuel, graphique historique et données de marché pour cette matière première."
-      interest_rate: "%{name} (%{symbol}) — taux actuel, historique et graphique d'évolution pour ce taux d'intérêt."
-      etf: "%{name} (%{symbol}) — prix actuel, performance historique et données pour cet ETF."
     simulation_intro: "Simulez une stratégie d'investissement programmé (DCA) sur n'importe quel actif. Saisissez votre montant mensuel et la période souhaitée pour visualiser la croissance potentielle sur la base de données historiques réelles."
     alerts:
       description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile remplit votre condition."
@@ -273,7 +265,6 @@ fr:
       related:
         title: "Instruments associés"
       symbol_label: "Symbole :"
-      data_points: "Points de données :"
       price_chart: "Graphique des prix"
       reorder_block: "Glisser pour réordonner"
       sma:
@@ -483,7 +474,6 @@ fr:
         compare_with: "Comparer avec :"
         none: "Aucun"
         apply: "Appliquer"
-        quick_select: "Sélection rapide :"
         display_currency: "Afficher en :"
         native_currencies: "— (devises natives)"
       no_chart:
@@ -494,6 +484,11 @@ fr:
       delta_meta_session: "le %{date}"
       price_meta: "Clôture du %{date} · possiblement différée"
       converted_returns: "Performances en %{currency}, jusqu'à la clôture du %{date}."
+      chart_ranges: "Période du graphique"
+      since_year: "depuis %{year}"
+      chart_settings:
+        title: "Comparer ou choisir des dates"
+        with_currency: "Comparer, choisir des dates ou changer de devise"
       year_range:
         closes: "Clôtures sur 52 semaines : de %{low} à %{high}."
         adjusted_closes: "Clôtures sur 52 semaines, ajustées des dividendes et des divisions d'actions : de %{low} à %{high}."

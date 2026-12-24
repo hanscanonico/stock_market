@@ -123,6 +123,7 @@ RSpec.describe "Dark mode", :js do
     login_as(user, scope: :user)
     visit instrument_path("AAPL")
     click_on "Dark mode"
+    open_chart_settings
 
     expect(page).to have_css(".ts-control").and have_css(".indicator-color-dot")
     expect(style_of("canvas", "filter")).to eq("invert(1) hue-rotate(180deg)")

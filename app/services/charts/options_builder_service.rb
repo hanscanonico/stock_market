@@ -98,12 +98,14 @@ module Charts
       }
     end
 
+    # The wheel alone scrolls the page. A pinch on a trackpad comes as a turn of the wheel with Ctrl.
     def zoom_options
       {
         zoom: {
           wheel: {
             enabled: true,
-            speed: 0.1
+            speed: 0.1,
+            modifierKey: "ctrl"
           },
           pinch: {
             enabled: true

@@ -36,7 +36,7 @@ RSpec.describe "The unit of each kind of instrument" do
     visit "/instruments/%5ETNX"
 
     expect(hero).to include("5.01%", "▲ +0.03 pt", "4.00% to 5.31%", "0.30 pt below the high")
-    expect(returns.last).to eq("+1.01 pt")
+    expect(returns.last(2)).to eq(["+1.01 pt", "—"])
     expect(page).to have_css(".returns-value.positive", text: "+1.01")
     expect(statistics).to eq(["4.00%", "5.01%", "+1.01 pt"])
     expect([chart_title, axis]).to eq(["^TNX Rate Chart", "Rate (%)"])
@@ -84,9 +84,9 @@ RSpec.describe "The unit of each kind of instrument" do
 
     visit "/fr/instruments/%5ETNX"
     expect([chart_title, axis]).to eq(["Taux ^TNX", "Taux (%)"])
-    expect(find("h5.chart-title").text).to eq("Graphique du taux")
+    expect(find("h2.chart-title").text).to eq("Graphique du taux")
     visit "/fr/instruments/USDJPY=X"
-    expect(find("h5.chart-title").text).to eq("Graphique des prix")
+    expect(find("h2.chart-title").text).to eq("Graphique des prix")
     expect([chart_title, axis]).to eq(["Cours de USDJPY=X", "Cours (¥)"])
     expect(statistics.third).to eq("¥0.35")
   end
@@ -117,9 +117,11 @@ RSpec.describe "The unit of each kind of instrument" do
     login_as(create(:user, :pro), scope: :user)
 
     visit "/instruments/%5EGSPC"
+    open_chart_settings
     expect(page).to have_field("display_currency")
     visit "/instruments/%5ETNX"
-    expect(page).to have_no_field("display_currency")
+    open_chart_settings
+    expect(page).to have_field("start_date").and have_no_field("display_currency")
   end
 
   it "uses the same units in the screener's results" do
