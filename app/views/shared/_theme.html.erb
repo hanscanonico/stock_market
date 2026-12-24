@@ -1,0 +1,6 @@
+<%# In the page rather than in a file, so that a reader of the dark version never sees the light one first. %>
+<script nonce="<%= content_security_policy_nonce %>">
+  try {
+    if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"
+  } catch {}
+</script>
