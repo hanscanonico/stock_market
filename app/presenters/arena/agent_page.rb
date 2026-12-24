@@ -10,21 +10,24 @@ module Arena
 
     # Public agents are visible to everyone; private agents only to their owner. +paginate+ is the controller's
     # pagy, returning [pagy, records].
-    def self.build(slug:, viewer: nil, paginate: FIRST_PAGE)
+    def self.build(slug:, viewer: nil, paginate: FIRST_PAGE, at_current_prices: false)
       agent = Arena::Agent.active
                           .where("arena_agents.public = TRUE OR arena_agents.user_id = ?", viewer&.id)
                           .find_by!(slug: slug)
-      new(agent: agent, paginate: paginate)
+      new(agent: agent, paginate: paginate, at_current_prices: at_current_prices)
     end
 
-    def initialize(agent:, paginate: FIRST_PAGE)
+    # Emails and the feed keep the closes of the last turn: they are read long after they were written.
+    def initialize(agent:, paginate: FIRST_PAGE, at_current_prices: false)
       @agent = agent
       @round = agent.current_round
-      @standing = Standing.of([@round])[@round.id] if @round
+      @last_turn = Standing.of([@round])[@round.id] if @round
+      @live = LiveStandings.new(at_current_prices && @last_turn ? [@round] : [])
+      @standing = @live.standings.fetch(@round&.id, @last_turn)
       @paginate = paginate
     end
 
-    attr_reader :agent, :round
+    attr_reader :agent, :round, :live
 
     # An agent's name is the same on every horizon, so a page title needs both.
     def title
@@ -41,7 +44,7 @@ module Arena
       Arena::StrategyRegistry.settings_for(@agent.strategy_key, @agent.config)
     end
 
-    def valued_on = @standing&.on
+    def valued_on = @last_turn&.on
     def current_value = @standing&.value
     def current_return = @standing&.return_pct
 
@@ -108,7 +111,7 @@ module Arena
       end
     end
 
-    def positions_restated? = holdings.any?(&:shares_changed?)
+    def positions_restated? = marks.any? { |mark| mark.position.shares_changed? }
 
     def transactions
       paginated_transactions.last
@@ -144,11 +147,13 @@ module Arena
     private
 
     def marks
-      @marks ||= Arena::Valuation.new(market: Arena::StoredMarket.new, on: valued_on)
-                                 .marks(holdings)
+      @marks ||= if @live.known?
+                   @standing.marks
+                 else
+                   Arena::Valuation.new(market: Arena::StoredMarket.new, on: valued_on)
+                                   .marks(HoldingsService.call(round: @round))
+                 end
     end
-
-    def holdings = @holdings ||= HoldingsService.call(round: @round)
 
     def equity
       @equity ||= EquityCurve.by_agent([@agent.id]).fetch(@agent.id, [])

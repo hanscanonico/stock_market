@@ -41,9 +41,4 @@ class LiveQuotesController < ApplicationController
     ask_for_list(list)
     answer_until(list.next_update)
   end
-
-  def answer_until(seconds)
-    response.headers["X-Next-Update"] = seconds.to_s
-    response.headers["X-Robots-Tag"] = "noindex"
-  end
 end

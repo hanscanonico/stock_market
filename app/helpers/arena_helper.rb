@@ -20,6 +20,14 @@ module ArenaHelper
     t("arena.agent.track_record.rank_of", rank: round.rank, count: cohort_sizes[round.ends_on])
   end
 
+  def arena_valued_on(page)
+    return t("arena.valued.now", time: live_quote_time(page.live.newest_at)) if page.live.known?
+
+    t("arena.valued.close", date: arena_date(page.valued_on)) if page.valued_on
+  end
+
+  def arena_prices_note = LiveQuotes::Board.enabled? ? t("arena.valued.follows") : t("arena.valued.daily")
+
   def arena_beaten_note(agent_page)
     return if agent_page.settled_count.zero?
 

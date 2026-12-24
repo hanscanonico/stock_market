@@ -49,7 +49,7 @@ RSpec.describe "Arena agent page" do
     ["/alpha-arena?horizon=month", "/alpha-arena/#{agent.slug}"].each do |path|
       get path
 
-      expect(html.text).to include("+10.00%", "+2.00%", "+8.00 pts", "These are from the closes of Dec 21, 2026.")
+      expect(html.text).to include("+10.00%", "+2.00%", "+8.00 pts", "Closing prices of Dec 21, 2026")
       expect(html.text).not_to include("+50.00%")
     end
   end

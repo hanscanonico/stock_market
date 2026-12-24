@@ -1,0 +1,2 @@
+<%= turbo_stream.update "live_agent", method: :morph, partial: "arena/agent_stats", locals: { agent_page: @agent_page } %>
+<%= turbo_stream.update "live_agent_positions", method: :morph, partial: "arena/agent_positions", locals: { agent_page: @agent_page } %>

@@ -1,0 +1,42 @@
+<%# locals: (leaderboard:) %>
+<p class="text-xs text-muted text-right mb-1"><%= arena_valued_on(leaderboard) %></p>
+<div class="assets-table-container arena-compact">
+  <table class="assets-table">
+    <thead>
+      <tr>
+        <th><%= t("arena.table.rank") %></th>
+        <th><%= t("arena.table.agent") %></th>
+        <th class="text-right"><%= t("arena.table.return") %></th>
+        <th class="text-right"><%= t("arena.table.edge") %></th>
+        <% if leaderboard.finished_rounds? %>
+          <th class="text-right"><%= t("arena.table.beaten") %></th>
+          <% if leaderboard.averages? %>
+            <th class="text-right hidden-mobile"><%= t("arena.table.avg_return") %></th>
+          <% end %>
+          <th class="text-right hidden-mobile"><%= t("arena.table.wins") %></th>
+        <% end %>
+        <th class="text-right hidden-mobile"><%= t("arena.table.fees") %></th>
+        <th class="text-right hidden-mobile"><%= t("arena.table.trades") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% leaderboard.standings.each do |row| %>
+        <% if row == leaderboard.benchmark_row %>
+          <%= render "arena/benchmark_row", row: row, leaderboard: leaderboard %>
+        <% else %>
+          <%= render "arena/leaderboard_row", row: row, leaderboard: leaderboard %>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<div class="arena-notes text-xs text-muted mt-4">
+  <p><%= arena_prices_note %></p>
+  <p><%= t("arena.benchmark.note") %></p>
+  <p><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
+  <p><%= t("arena.record.whole_rounds") %></p>
+  <% if leaderboard.averages? %>
+    <p class="hidden-mobile"><%= t("arena.min_sample", count: leaderboard.min_settled_rounds) %></p>
+  <% end %>
+  <p><%= t("arena.reference") %></p>
+</div>

@@ -1,0 +1,131 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Arena at current prices" do
+  include ActiveJob::TestHelper
+
+  include_context "with live quotes"
+  include_context "with a board under way"
+
+  def ask(path) = get(path, headers: { "Accept" => "text/vnd.turbo-stream.html" })
+  def texts(css) = response.parsed_body.css(css).map { |node| node.text.squish }
+  def board = texts("tbody tr").map { |row| row[/\A(?:\d )?(?:Bold|Steady|S&P 500)/] }
+  def next_update = response.headers["X-Next-Update"].to_i
+
+  describe "the leaderboard" do
+    it "ranks the agents by their last turn until the prices come, then by them", :aggregate_failures do
+      get "/alpha-arena"
+      expect(board).to eq(["1 Steady", "S&P 500", "2 Bold"])
+      expect(response.body).to include("Closing prices of Dec 22, 2026", "Returns and values follow current prices")
+      expect(response.parsed_body.at_css("#live_arena")["data-live-quotes-url-value"]).to eq("/live-arena?horizon=week")
+
+      publish_board
+      ask("/live-arena?horizon=week")
+      expect(board).to eq(["1 Bold", "S&P 500", "2 Steady"])
+      expect(texts("tbody td:nth-child(3)")).to eq(["+20.00%", "+1.00%", "-1.00%"])
+      expect(response.body).to include("Prices of Dec 23, 2026, 12:00 PM in New York")
+      expect(next_update).to eq(60)
+    end
+
+    it "opens at current prices if they are at hand, in French too", :aggregate_failures do
+      publish_board
+      get "/fr/alpha-arena"
+
+      expect(board).to eq(["1 Bold", "S&P 500", "2 Steady"])
+      expect(response.body).to include("Prix du 23 décembre 2026, 12:00 à New York")
+      expect(response.parsed_body.at_css("#live_arena")["data-live-quotes-url-value"]).to eq("/fr/live-arena?horizon=week")
+    end
+
+    it "changes nothing on the page while prices are on their way, and asks for them", :aggregate_failures do
+      ask("/live-arena?horizon=week")
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to be_empty
+      expect(next_update).to eq(1)
+      expect(enqueued_jobs.map { |job| job["arguments"].first.sort }).to eq([%w[BOLD SPY STDY]])
+    end
+
+    it "goes back to the last turn once no price can come" do
+      LiveQuotes::Board.pause(15.minutes)
+      ask("/live-arena?horizon=week")
+
+      expect(board).to eq(["1 Steady", "S&P 500", "2 Bold"])
+    end
+  end
+
+  describe "an agent's page" do
+    it "values its holdings, its round and the index at the same moment", :aggregate_failures do
+      publish_board
+      ask("/live-arena/bold")
+
+      expect(texts(".arena-stat-value").first(4)).to eq(["+20.00%", "+1.00%", "+19.00 pts", "$120,000"])
+      expect(texts("tbody td").last(2)).to eq(["$120.00", "$20,000.00"])
+      expect(response.parsed_body.css("turbo-stream").pluck("target")).to eq(%w[live_agent live_agent_positions])
+    end
+
+    it "shows the last turn while no price is at hand", :aggregate_failures do
+      get "/alpha-arena/bold"
+
+      expect(texts(".arena-stat-value").first(4)).to eq(["+1.00%", "+2.00%", "-1.00 pts", "$101,000"])
+      expect(texts(".arena-stats-date").sole).to start_with("Closing prices of Dec 22, 2026. Returns and values follow")
+    end
+
+    it "keeps a private agent to its owner", :aggregate_failures do
+      agent = create(:arena_agent, :private_agent, slug: "secret")
+      create(:arena_round, agent: agent, ends_on: nil)
+      ask("/live-arena/secret")
+      expect(response).to have_http_status(:not_found)
+
+      login_as(agent.user, scope: :user)
+      ask("/live-arena/secret")
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "has nothing to follow before its first round" do
+      create(:arena_agent, slug: "waiting")
+      ask("/live-arena/waiting")
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
+  describe "a member's agents" do
+    let(:owner) { create(:user, :pro) }
+
+    it "follow the prices, beside one that hasn't started", :aggregate_failures do
+      bold.agent.update!(user: owner, public: false, horizon: "continuous")
+      create(:arena_agent, :private_agent, user: owner, name: "Waiting")
+      login_as(owner, scope: :user)
+      publish_board
+      ask("/alpha-arena/agents/live")
+
+      expect(texts("tbody tr").find { |row| row.start_with?("Bold") }).to include("+20.00% $120,000.00")
+      expect(texts("tbody tr").find { |row| row.start_with?("Waiting") }).to include("Starts on the next daily turn")
+      expect(response.body).to include("Prices of Dec 23, 2026")
+    end
+
+    it "are asked for by their owner only" do
+      ask("/alpha-arena/agents/live")
+
+      expect(response).not_to have_http_status(:ok)
+    end
+  end
+
+  it "keeps the feed at the closes" do
+    publish_board
+    get "/alpha-arena/feed.atom"
+
+    expect(response.body).not_to include("20.00%")
+  end
+
+  it "is off with the switch", :aggregate_failures do
+    Flipper.disable(:live_quotes)
+    ask("/live-arena?horizon=week")
+    expect(response).to have_http_status(:not_found)
+
+    get "/alpha-arena"
+    expect(response.body).not_to include("live-arena")
+    expect(texts(".arena-notes p").first).to eq("Figures are updated once a day.")
+  end
+end

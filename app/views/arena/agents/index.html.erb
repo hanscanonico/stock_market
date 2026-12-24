@@ -20,22 +20,8 @@
   <% if @page.rows.empty? %>
     <p class="text-muted"><%= t("arena.agents.index.empty") %></p>
   <% else %>
-    <div class="assets-table-container arena-compact">
-      <table class="assets-table">
-        <thead>
-          <tr>
-            <th><%= t("arena.table.agent") %></th>
-            <th><%= t("arena.agents.index.visibility_public") %>/<%= t("arena.agents.index.visibility_private") %></th>
-            <th class="text-right"><%= t("arena.table.return") %></th>
-            <th class="text-right"><%= t("arena.table.portfolio_value") %></th>
-            <th><%= t("arena.agents.index.emails") %></th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          <%= render partial: "arena/agents/agent_row", collection: @page.rows, as: :row %>
-        </tbody>
-      </table>
-    </div>
+    <%= tag.div(**live_quotes_attributes("live_agents", live_arena_agents_path)) do %>
+      <%= render "arena/agents/standings", page: @page %>
+    <% end %>
   <% end %>
 </div>

@@ -31,13 +31,18 @@ module Arena
 
     def rows
       @rows ||= begin
-        rounds = agents.index_with(&:current_round)
-        standings = Standing.of(rounds.values.compact)
+        standings = last_turns.merge(live.standings.slice(*last_turns.keys))
         rounds.map { |agent, round| row_for(agent, standings[round&.id]) }
       end
     end
 
+    def live = @live ||= LiveStandings.new(rounds.values.compact)
+    def valued_on = last_turns.each_value.map(&:on).max
+
     private
+
+    def rounds = @rounds ||= agents.index_with(&:current_round)
+    def last_turns = @last_turns ||= Standing.of(rounds.values.compact)
 
     def row_for(agent, standing)
       {

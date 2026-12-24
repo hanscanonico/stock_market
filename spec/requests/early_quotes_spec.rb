@@ -12,6 +12,9 @@ RSpec.describe "Prices asked for as a page opens" do
   before do
     %w[AAPL MSFT].each { |symbol| seed_closes(create(:stock, symbol: symbol), from: 3.weeks.ago.to_date, to: 3.days.ago.to_date) }
     create(:index, symbol: "^GSPC", current_price: 6000, current_price_date: 3.days.ago.to_date)
+    round = create(:arena_round, agent: create(:arena_agent, horizon: "week", slug: "rider"))
+    create(:arena_position, round: round, asset: Asset.find_by!(symbol: "AAPL"))
+    value_round(round)
   end
 
   # [job, symbols asked for, whether the chart of the day is needed too]
@@ -28,7 +31,9 @@ RSpec.describe "Prices asked for as a page opens" do
     "/instruments?category=stock" => [["RefreshLiveQuotesJob", %w[AAPL MSFT], false]],
     "/compare/aapl-vs-msft" => [["RefreshLiveQuotesJob", %w[AAPL MSFT], false]],
     "/markets-today" => [["RefreshLiveQuotesJob", %w[^GSPC], false]],
-    "/movers" => [["RefreshMarketMoversJob", [], nil]]
+    "/movers" => [["RefreshMarketMoversJob", [], nil]],
+    "/alpha-arena" => [["RefreshLiveQuotesJob", %w[AAPL], false]],
+    "/alpha-arena/rider" => [["RefreshLiveQuotesJob", %w[AAPL], false]]
   }.each do |path, jobs|
     it "asks for those of #{path} if a browser opens it, and only then", :aggregate_failures do
       get path

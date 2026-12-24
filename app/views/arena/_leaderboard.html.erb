@@ -36,46 +36,7 @@
     <p class="text-muted"><%= t("arena.empty") %></p>
   </div>
 <% else %>
-  <div class="assets-table-container arena-compact">
-    <table class="assets-table">
-      <thead>
-        <tr>
-          <th><%= t("arena.table.rank") %></th>
-          <th><%= t("arena.table.agent") %></th>
-          <th class="text-right"><%= t("arena.table.return") %></th>
-          <th class="text-right"><%= t("arena.table.edge") %></th>
-          <% if leaderboard.finished_rounds? %>
-            <th class="text-right"><%= t("arena.table.beaten") %></th>
-            <% if leaderboard.averages? %>
-              <th class="text-right hidden-mobile"><%= t("arena.table.avg_return") %></th>
-            <% end %>
-            <th class="text-right hidden-mobile"><%= t("arena.table.wins") %></th>
-          <% end %>
-          <th class="text-right hidden-mobile"><%= t("arena.table.fees") %></th>
-          <th class="text-right hidden-mobile"><%= t("arena.table.trades") %></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% leaderboard.standings.each do |row| %>
-          <% if row == leaderboard.benchmark_row %>
-            <%= render "arena/benchmark_row", row: row, leaderboard: leaderboard %>
-          <% else %>
-            <%= render "arena/leaderboard_row", row: row, leaderboard: leaderboard %>
-          <% end %>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
-  <div class="arena-notes text-xs text-muted mt-4">
-    <% if leaderboard.valued_on %>
-      <p><%= t("arena.valued_on", date: arena_date(leaderboard.valued_on)) %></p>
-    <% end %>
-    <p><%= t("arena.benchmark.note") %></p>
-    <p><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
-    <p><%= t("arena.record.whole_rounds") %></p>
-    <% if leaderboard.averages? %>
-      <p class="hidden-mobile"><%= t("arena.min_sample", count: leaderboard.min_settled_rounds) %></p>
-    <% end %>
-    <p><%= t("arena.reference") %></p>
-  </div>
+  <%= tag.div(**live_quotes_attributes("live_arena", live_arena_path(horizon: leaderboard.selected_horizon))) do %>
+    <%= render "arena/standings", leaderboard: leaderboard %>
+  <% end %>
 <% end %>
