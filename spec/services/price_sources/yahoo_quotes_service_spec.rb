@@ -194,7 +194,10 @@ RSpec.describe PriceSources::YahooQuotesService do
     end
   end
 
-  it "refuses more symbols than one request takes" do
+  it "takes twenty symbols in one request, and refuses more", :aggregate_failures do
+    answer("T" => meta)
+
+    expect(quotes(*("A".."T")).map(&:symbol)).to eq(%w[T])
     expect { quotes(*("A".."U")) }.to raise_error(ArgumentError, /21 symbols/)
   end
 end
