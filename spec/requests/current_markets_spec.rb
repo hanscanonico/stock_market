@@ -43,6 +43,13 @@ RSpec.describe "Markets today" do
     expect(rows("sectors").map(&:first)).to eq(["Energy XLE", "Utilities XLU", "Technology XLK"])
   end
 
+  it "keeps the usual order of the other groups, whatever the day" do
+    create(:index, symbol: "^DJI", currency: "USD", current_price: 100, daily_change_percent: 9, current_price_date: Date.new(2026, 12, 22))
+    get "/markets-today"
+
+    expect(rows("us_indexes").map(&:first)).to eq(["S&P 500 ^GSPC", "Dow Jones ^DJI"])
+  end
+
   it "follows all of them with one address, which updates cells of the page", :aggregate_failures do
     publish(live_quote("^GSPC", price: 102.5), live_quote("BTC-USD", price: 104.0))
     get "/markets-today"
