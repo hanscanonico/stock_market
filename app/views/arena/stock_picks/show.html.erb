@@ -1,0 +1,93 @@
+<% set_seo(title: t("arena.stock_picks.seo.title"), description: arena_stock_picks_lead(@page), canonical: arena_stock_picks_url) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.stock_picks.headline")) %>
+
+<div class="container mt-6">
+  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <header class="arena-header mb-6">
+    <h1 class="arena-title"><%= t("arena.stock_picks.headline") %></h1>
+    <p class="arena-lead"><%= arena_stock_picks_lead(@page) %></p>
+    <p>
+      <%= arena_stock_picks_record(@page.record) %>
+      <%= link_to t("arena.stock_picks.record.more"), arena_claude_path %>
+    </p>
+    <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
+  </header>
+
+  <section class="mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.stock_picks.holdings.title") %></h2>
+    <div class="assets-table-container arena-purchases">
+      <table class="assets-table arena-singles">
+        <thead>
+          <tr>
+            <th><%= t("arena.claude.purchases.instrument") %></th>
+            <th class="text-right"><%= t("arena.stock_picks.holdings.held_by") %></th>
+            <th class="text-right"><%= t("arena.stock_picks.holdings.change") %></th>
+            <th class="text-right"><%= t("arena.claude.purchases.benchmark") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @page.holdings.each do |holding| %>
+            <tr>
+              <th scope="row">
+                <%= link_to holding.asset.symbol, instrument_path(symbol: holding.asset.symbol), class: "font-mono" %>
+                <span class="arena-horizon-links"><%= holding.asset.processed_name %></span>
+              </th>
+              <td class="text-right">
+                <span class="font-mono nowrap"><%= t("arena.table.beaten_of", beaten: holding.held_by, count: @page.agents_count) %></span>
+                <span class="arena-horizon-links text-muted"><%= holding.models.join(", ") %></span>
+              </td>
+              <td class="font-mono text-right nowrap <%= arena_return_class(holding.change) %>"><%= arena_pct(holding.change) %></td>
+              <td class="font-mono text-right nowrap"><%= arena_pct(holding.benchmark) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <p class="text-sm mt-4 mb-2"><%= t("arena.stock_picks.holdings.sold") %></p>
+    <div class="arena-notes text-xs text-muted">
+      <p><%= t("arena.stock_picks.holdings.note") %></p>
+    </div>
+  </section>
+
+  <% if @page.last_trades.any? %>
+    <section class="mb-6">
+      <h2 class="text-lg font-semibold mb-3"><%= t("arena.stock_picks.trades.title", date: arena_date(@page.traded_on)) %></h2>
+      <dl class="arena-traded">
+        <% Arena::Trade::SIDES.each do |side| %>
+          <dt><%= t("arena.stock_picks.trades.#{side}") %></dt>
+          <dd><%= arena_traded_assets(@page.last_trades[side]) %></dd>
+        <% end %>
+      </dl>
+      <p class="text-xs text-muted"><%= t("arena.stock_picks.trades.note") %></p>
+    </section>
+  <% end %>
+
+  <% if @page.noted.any? %>
+    <section class="mb-6">
+      <h2 class="text-lg font-semibold mb-1"><%= t("arena.stock_picks.notes.title") %></h2>
+      <p class="text-sm text-muted mb-3"><%= t("arena.stock_picks.notes.lead") %></p>
+      <ul class="asset-claude-quotes">
+        <% @page.noted.each do |holding| %>
+          <li>
+            <h3 class="text-base font-semibold m-0">
+              <%= link_to arena_asset_name(holding.asset), instrument_path(symbol: holding.asset.symbol) %>
+            </h3>
+            <p class="text-xs text-muted mb-2">
+              <%= link_to holding.note.agent.name, alpha_arena_agent_path(holding.note.agent.slug) %>
+              (<%= t("arena.horizons.#{holding.note.agent.horizon}") %>), <%= arena_date(holding.note.on) %>
+            </p>
+            <p class="text-sm m-0" lang="en"><%= holding.note.reason %></p>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+  <% end %>
+
+  <section class="arena-notes mb-6">
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.stock_picks.how.title") %></h2>
+    <p><%= t("arena.stock_picks.how.body") %></p>
+    <p><%= t("arena.stock_picks.how.advice") %></p>
+  </section>
+
+  <%= render "arena/offer" %>
+</div>

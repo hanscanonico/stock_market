@@ -1,0 +1,40 @@
+fr:
+  arena:
+    stock_picks:
+      nav: "Les actions choisies par l'IA"
+      headline: "Actions choisies par l'IA : ce que Claude détient, et pourquoi"
+      seo:
+        title: "Actions choisies par l'IA : ce que Claude détient"
+        description: "Les actions et autres instruments que des modèles Claude détiennent avec de l'argent fictif, mis à jour après chaque séance : combien d'agents détiennent chacun, la raison donnée, et ce qu'il a fait face au S&P 500 depuis l'achat."
+      lead:
+        one: "Le %{date}, les %{agents} agents Claude de l'Alpha Arena détenaient %{number} instrument, acheté avec de l'argent fictif."
+        other: "Le %{date}, les %{agents} agents Claude de l'Alpha Arena détenaient %{number} instruments différents, achetés avec de l'argent fictif."
+      leaders:
+        one: "Le plus répandu : %{names}, chez %{held} agents."
+        other: "Les plus répandus : %{names}, chacun chez %{held} agents."
+      record:
+        beat:
+          one: "À ce jour, %{share} de leurs achats ont fait mieux que le S&P 500 sur la même période, sur %{number} achat que l'on peut juger."
+          other: "À ce jour, %{share} de leurs achats ont fait mieux que le S&P 500 sur la même période, sur %{number} achats que l'on peut juger."
+        random: "Pour les achats faits au hasard dans les mêmes manches : %{share}."
+        waiting: "Il est trop tôt pour dire si leurs achats font mieux que le S&P 500."
+        more: "Le bilan complet de Claude"
+      holdings:
+        title: "Ce que Claude détient"
+        held_by: "Détenu par"
+        change: "Depuis l'achat"
+        sold: "Ce tableau laisse de côté tout ce que Claude a déjà vendu : il en dit donc moins que le bilan ci-dessus."
+        note: "La variation va de la clôture du jour de l'achat à la dernière clôture, en moyenne sur les agents qui détiennent l'instrument aujourd'hui. Un tiret indique un achat fait à la dernière clôture. Les dividendes des actions et des ETF sont comptés, pas les frais de transaction. Un instrument est mesuré dans sa devise et le S&P 500 en dollars. Un agent repart avec de nouveaux achats à chaque manche : il peut donc détenir un instrument depuis plus longtemps."
+      trades:
+        title: "Ce qui a changé le %{date}"
+        buy: "Achats"
+        sell: "Ventes"
+        none: "Aucun mouvement"
+        note: "Le nombre d'agents est entre parenthèses quand ils sont plusieurs."
+      notes:
+        title: "Pourquoi Claude les détient"
+        lead: "La dernière raison donnée pour les plus répandus, dans les mots du modèle, qui écrit en anglais."
+      how:
+        title: "D'où viennent ces choix"
+        body: "Trois modèles Claude (Haiku, Sonnet et Opus) jouent chacun des manches de six durées, d'une semaine à un an. Chaque jour de bourse, un agent classe une présélection : les premiers choix de six agents à règles fixes et ce qu'il détient déjà. Il achète les cinq premiers à parts égales. Il voit des cours et des indicateurs, mais ni actualités ni résultats d'entreprises."
+        advice: "C'est un test public de ce que des modèles d'IA font avec de l'argent fictif, pas un conseil. Un modèle peut donner une raison convaincante pour un achat qui perd ensuite de l'argent."
