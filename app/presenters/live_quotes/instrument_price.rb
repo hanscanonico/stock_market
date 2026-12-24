@@ -74,7 +74,7 @@ module LiveQuotes
     def day_chart
       return @day_chart if defined?(@day_chart)
 
-      @day_chart = (drawable(DayChart.new(@quote, change: change || 0)) if same_session?)
+      @day_chart = (drawable(DayChart.new(charted_quote, change: change || 0)) if same_session?)
     end
 
     def week_chart = (drawable(WeekChart.new(@quote, @week, points: asset.rate?)) if @quote && @week)
@@ -122,6 +122,13 @@ module LiveQuotes
     end
 
     private
+
+    # Once the close is stored, the change is that of closes adjusted for dividends, unlike the source's previous one.
+    def charted_quote
+      return @quote if change.nil? || !asset.traded_by_ticker?
+
+      @quote.with(previous_close: @quote.price / (1 + (change / 100.0)))
+    end
 
     def day_compared?
       return false unless asset.traded_on_an_exchange? || asset.category == "crypto"
