@@ -39,7 +39,7 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def asset_options
-    @filtered_assets = Asset.in_category(params[:category]).in_name_order
+    @filtered_assets = Asset.still_quoted.in_category(params[:category]).in_name_order
     @selected_id = params[:selected].presence
     @form = params[:form] == "price_alert" ? "price_alert" : "indicator_alert"
     render partial: "asset_select", layout: false

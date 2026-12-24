@@ -26,6 +26,9 @@ while an alert waits.
   set beside. The close of the same session counts only for an alert set during it.
 - **A split moves the price to the new scale**, once for each split after the day the price was typed. On the day of
   the split, before our closes know of it, nothing goes off.
+- **No alert on a symbol that is no longer quoted**, as after a takeover. It would wait forever, so `Retirable` keeps it
+  out of the lists and the forms refuse it. An alert set before says so. An outage retires nothing: the symbol must
+  have left `config/symbols/` too, or its takeover be recorded there (ADR 0016).
 - **Both kinds of alert share one limit** on the free plan, one unsubscribe link and one page.
 
 ## Consequences

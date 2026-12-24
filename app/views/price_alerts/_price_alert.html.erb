@@ -4,6 +4,7 @@
     <span class="text-muted text-sm"><%= price_alert.asset.processed_name %></span>
     <%= render "indicator_alerts/price", indicator_alert: price_alert, live: list.price_of(price_alert.asset) %>
     <span class="alert-condition text-sm"><%= price_alert_condition(price_alert) %></span>
+    <%= render "indicator_alerts/retired", asset: price_alert.asset %>
     <% if price_alert.reached? %>
       <span class="text-muted text-sm"><%= price_alert_outcome(price_alert) %>, <%= price_alert_moment(price_alert) %></span>
     <% end %>

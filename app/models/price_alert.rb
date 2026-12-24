@@ -2,6 +2,8 @@
 
 # A price a user waits for. It goes off once (ADR 0030).
 class PriceAlert < ApplicationRecord
+  include QuotedAssetAlert
+
   belongs_to :user
   belongs_to :asset
 
@@ -14,6 +16,7 @@ class PriceAlert < ApplicationRecord
 
   validates :price, numericality: { greater_than: 0 }
   validate :price_fits_column
+  validate :asset_still_quoted, if: :starting?
   validate :somewhere_to_go, if: :starting?
   validate :below_alert_quota, if: :starting?
 

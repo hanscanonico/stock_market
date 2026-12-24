@@ -24,6 +24,8 @@ module QuoteRequests
   end
 
   def ask_for_instrument(live)
+    return if live.asset.retired?
+
     LiveQuotes::Board.ask_for([live.asset.symbol], day: true) if live.stale? || live.undrawn?
   end
 

@@ -1,0 +1,16 @@
+en:
+  retired_symbols:
+    notice: "The symbol %{symbol} is no longer quoted. Its last price is from %{date}."
+    takeover: "%{name} was bought for %{price} a share in cash. The deal closed on %{date}, and the symbol %{symbol} is no longer quoted."
+    alert: "No longer quoted, so this alert can't go off."
+  activerecord:
+    errors:
+      models:
+        price_alert:
+          attributes:
+            base:
+              no_longer_quoted: "The symbol %{symbol} is no longer quoted, so an alert on it could never go off."
+        indicator_alert:
+          attributes:
+            base:
+              no_longer_quoted: "The symbol %{symbol} is no longer quoted, so an alert on it could never go off."

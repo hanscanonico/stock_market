@@ -3,6 +3,7 @@
 class IndicatorAlert < ApplicationRecord
   include Indicators::AlertConditionValidations
   include Indicators::AlertCondition
+  include QuotedAssetAlert
 
   COMPARATORS = Indicators::Comparator.names.freeze
 
@@ -13,6 +14,7 @@ class IndicatorAlert < ApplicationRecord
 
   scope :active, -> { where(active: true) }
 
+  validate :asset_still_quoted, on: :create
   validate :below_alert_quota, on: :create
   validate :readable_during_session, if: :during_session?
 

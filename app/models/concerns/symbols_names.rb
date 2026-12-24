@@ -30,6 +30,8 @@ module SymbolsNames
       }
     end
 
+    def tracked_symbol?(symbol) = names_data_for_symbol(symbol).present?
+
     def translated_name(symbol)
       names_data_for_symbol(symbol)&.dig(:"name_#{I18n.locale}")
     end
