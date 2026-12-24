@@ -981,6 +981,8 @@ en:
       sell: "Sell"
       price: "Price"
       cash_impact: "Cash impact"
+      quantity_at_price: "%{quantity} at %{price}"
+      trade_line: "%{side} %{quantity} at %{price}"
       decisions:
         title: "Decision log"
         subtitle: "Before each trading turn the model ranks a shortlist of the house analysts' picks plus its holdings."

@@ -317,9 +317,23 @@
 }
 
 @media (max-width: 480px) {
-  .arena-purchases .assets-table th,
-  .arena-purchases .assets-table td {
+  .arena-compact .assets-table th,
+  .arena-compact .assets-table td {
     padding-inline: var(--space-2);
+  }
+
+  .arena-compact .assets-table th {
+    letter-spacing: normal;
+  }
+
+  .arena-period {
+    min-width: 6.5rem;
+  }
+}
+
+@media (max-width: 389px) {
+  .arena-compact .assets-table :is(th, td) {
+    padding-inline: var(--space-1);
   }
 }
 

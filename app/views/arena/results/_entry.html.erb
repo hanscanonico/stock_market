@@ -6,8 +6,8 @@
     <%= render "arena/results/joined", joined_on: entry.started_on if round.joined_late?(entry) %>
   </td>
   <td class="font-mono text-right <%= arena_return_class(entry.return_pct) %>"><%= arena_pct(entry.return_pct) %></td>
-  <td class="font-mono text-right"><%= arena_pct(entry.benchmark_return_pct) %></td>
+  <td class="font-mono text-right hidden-mobile"><%= arena_pct(entry.benchmark_return_pct) %></td>
   <td class="font-mono text-right nowrap <%= arena_return_class(entry.edge_pct) %>"><%= arena_points(entry.edge_pct) %></td>
-  <td class="font-mono text-right"><%= arena_money(entry.fees_paid) %></td>
-  <td class="font-mono text-right"><%= arena_count(entry.trades_count) %></td>
+  <td class="font-mono text-right hidden-mobile"><%= arena_money(entry.fees_paid) %></td>
+  <td class="font-mono text-right hidden-mobile"><%= arena_count(entry.trades_count) %></td>
 </tr>

@@ -60,15 +60,15 @@
     <% if @agent_page.positions.empty? %>
       <p class="text-muted"><%= t("arena.agent.no_positions") %></p>
     <% else %>
-      <div class="assets-table-container">
+      <div class="assets-table-container arena-compact">
         <table class="assets-table">
           <thead>
             <tr>
               <th><%= t("assets.index.table.symbol") %></th>
-              <th><%= t("assets.index.table.name") %></th>
-              <th class="text-right"><%= t("arena.agent.quantity") %></th>
-              <th class="text-right"><%= t("arena.agent.entry_price") %></th>
-              <th class="text-right"><%= t("arena.agent.fees") %></th>
+              <th class="hidden-mobile"><%= t("assets.index.table.name") %></th>
+              <th class="text-right hidden-mobile"><%= t("arena.agent.quantity") %></th>
+              <th class="text-right hidden-mobile"><%= t("arena.agent.entry_price") %></th>
+              <th class="text-right hidden-mobile"><%= t("arena.agent.fees") %></th>
               <th class="text-right"><%= t("arena.agent.current_price") %></th>
               <th class="text-right"><%= t("arena.agent.unrealized_pnl") %></th>
             </tr>
@@ -78,11 +78,18 @@
               <tr class="asset-table-row">
                 <td class="font-mono font-semibold">
                   <%= link_to row[:asset].symbol, instrument_path(symbol: row[:asset].symbol) %>
+                  <span class="hidden-desktop block text-xs font-sans font-normal">
+                    <%= row[:asset].processed_name %>
+                    <span class="block text-muted">
+                      <%= t("arena.agent.quantity_at_price", quantity: arena_quantity(row[:shares]),
+                                                             price: arena_price(row[:position].entry_price, row[:asset].currency_or_usd)) %>
+                    </span>
+                  </span>
                 </td>
-                <td class="text-sm"><%= row[:asset].processed_name %></td>
-                <td class="font-mono text-sm text-right"><%= arena_quantity(row[:shares]) %></td>
-                <td class="font-mono text-sm text-right"><%= arena_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
-                <td class="font-mono text-sm text-right"><%= arena_money(row[:entry_fee], precision: 2) %></td>
+                <td class="text-sm hidden-mobile"><%= row[:asset].processed_name %></td>
+                <td class="font-mono text-sm text-right hidden-mobile"><%= arena_quantity(row[:shares]) %></td>
+                <td class="font-mono text-sm text-right hidden-mobile"><%= arena_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
+                <td class="font-mono text-sm text-right hidden-mobile"><%= arena_money(row[:entry_fee], precision: 2) %></td>
                 <td class="font-mono text-sm text-right">
                   <%= arena_price(row[:current_price], row[:asset].currency_or_usd) %>
                   <% if row[:price_note] %>
@@ -108,34 +115,38 @@
       <% if @agent_page.transactions.empty? %>
         <p class="text-muted"><%= t("arena.agent.no_transactions") %></p>
       <% else %>
-        <div class="assets-table-container">
+        <div class="assets-table-container arena-compact">
           <table class="assets-table">
             <thead>
               <tr>
                 <th><%= t("arena.agent.date") %></th>
-                <th><%= t("arena.agent.side") %></th>
+                <th class="hidden-mobile"><%= t("arena.agent.side") %></th>
                 <th><%= t("assets.index.table.symbol") %></th>
-                <th class="text-right"><%= t("arena.agent.quantity") %></th>
-                <th class="text-right"><%= t("arena.agent.price") %></th>
-                <th class="text-right"><%= t("arena.agent.fees") %></th>
+                <th class="text-right hidden-mobile"><%= t("arena.agent.quantity") %></th>
+                <th class="text-right hidden-mobile"><%= t("arena.agent.price") %></th>
+                <th class="text-right hidden-mobile"><%= t("arena.agent.fees") %></th>
                 <th class="text-right"><%= t("arena.agent.cash_impact") %></th>
               </tr>
             </thead>
             <tbody>
               <% @agent_page.transactions.each do |trade| %>
                 <tr class="asset-table-row">
-                  <td class="font-mono text-sm nowrap"><%= l(trade.executed_on, format: :session) %></td>
-                  <td>
+                  <td class="font-mono text-sm"><%= l(trade.executed_on, format: :session) %></td>
+                  <td class="hidden-mobile">
                     <span class="badge <%= trade.side_buy? ? "badge-success" : "badge-error" %>">
                       <%= t("arena.agent.#{trade.side}") %>
                     </span>
                   </td>
                   <td class="font-mono font-semibold">
                     <%= link_to trade.asset.symbol, instrument_path(symbol: trade.asset.symbol) %>
+                    <span class="hidden-desktop block text-xs text-muted font-sans font-normal">
+                      <%= t("arena.agent.trade_line", side: t("arena.agent.#{trade.side}"), quantity: arena_quantity(trade.shares),
+                                                      price: arena_price(trade.price, trade.asset.currency_or_usd)) %>
+                    </span>
                   </td>
-                  <td class="font-mono text-sm text-right"><%= arena_quantity(trade.shares) %></td>
-                  <td class="font-mono text-sm text-right"><%= arena_price(trade.price, trade.asset.currency_or_usd) %></td>
-                  <td class="font-mono text-sm text-right"><%= arena_money(trade.fee, precision: 2) %></td>
+                  <td class="font-mono text-sm text-right hidden-mobile"><%= arena_quantity(trade.shares) %></td>
+                  <td class="font-mono text-sm text-right hidden-mobile"><%= arena_price(trade.price, trade.asset.currency_or_usd) %></td>
+                  <td class="font-mono text-sm text-right hidden-mobile"><%= arena_money(trade.fee, precision: 2) %></td>
                   <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>">
                     <%= arena_money(trade.cash_delta, precision: 2) %>
                   </td>

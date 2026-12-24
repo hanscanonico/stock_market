@@ -36,7 +36,7 @@
     <p class="text-muted"><%= t("arena.empty") %></p>
   </div>
 <% else %>
-  <div class="assets-table-container">
+  <div class="assets-table-container arena-compact">
     <table class="assets-table">
       <thead>
         <tr>
@@ -47,12 +47,12 @@
           <% if leaderboard.finished_rounds? %>
             <th class="text-right"><%= t("arena.table.beaten") %></th>
             <% if leaderboard.averages? %>
-              <th class="text-right"><%= t("arena.table.avg_return") %></th>
+              <th class="text-right hidden-mobile"><%= t("arena.table.avg_return") %></th>
             <% end %>
-            <th class="text-right"><%= t("arena.table.wins") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.table.wins") %></th>
           <% end %>
-          <th class="text-right"><%= t("arena.table.fees") %></th>
-          <th class="text-right"><%= t("arena.table.trades") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.table.fees") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.table.trades") %></th>
         </tr>
       </thead>
       <tbody>

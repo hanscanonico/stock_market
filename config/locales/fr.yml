@@ -1166,6 +1166,8 @@ fr:
       sell: "Vente"
       price: "Prix"
       cash_impact: "Impact trésorerie"
+      quantity_at_price: "%{quantity} à %{price}"
+      trade_line: "%{side} de %{quantity} à %{price}"
       decisions:
         title: "Journal des décisions"
         subtitle: "Avant chaque tour de trading, le modèle classe une présélection des choix des analystes maison et de ses positions. Il écrit en anglais."
