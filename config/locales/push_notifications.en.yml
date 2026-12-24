@@ -10,6 +10,7 @@ en:
     turned_on: "Notifications are on. The first one is on its way."
     turned_off: "Notifications are off on this device. You still get the emails."
     price: "%{price} on %{time}"
+    can_change: "Prices can still change before the close."
     first:
       title: "Notifications are on"
       body: "Your alerts will arrive here too."

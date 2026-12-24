@@ -26,7 +26,16 @@ RSpec.describe "Notifications on a device" do
     post push_subscription_path, params: { push_subscription: keys }, headers: { "Referer" => watchlist_url }
     expect(response).to redirect_to(watchlist_url)
 
-    delete push_subscription_path, params: { endpoint: keys[:endpoint] }
+    post push_subscription_path, params: { push_subscription: { endpoint: "https://localhost/" } }, headers: { "Referer" => watchlist_url }
+    expect(response).to redirect_to(watchlist_url)
+
+    delete push_subscription_path, params: { endpoint: keys[:endpoint] }, headers: { "Referer" => watchlist_url }
+    expect(response).to redirect_to(watchlist_url)
+  end
+
+  it "go back to the alerts from any other site" do
+    post push_subscription_path, params: { push_subscription: keys }, headers: { "Referer" => "https://example.org/watchlist" }
+
     expect(response).to redirect_to(indicator_alerts_path)
   end
 

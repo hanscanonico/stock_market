@@ -9,6 +9,7 @@ RSpec.describe Arena::PushUpcomingTradesJob do
   include_context "with signals of the day"
 
   let(:user) { create(:user, :pro) }
+  let(:caution) { "Prices can still change before the close. These tests use fake money. This isn't advice to buy or sell." }
 
   before do
     travel_to(Time.utc(2026, 12, 23, 20, 33))
@@ -29,9 +30,8 @@ RSpec.describe Arena::PushUpcomingTradesJob do
 
   it "tells the trade to come at its price, and that the money is fake" do
     expect(notifications).to eq([{ title: "“RSI 30 to 70” is about to sell the S&P 500 (SPY)",
-                                   body: "$120.00 on Dec 23, 2026, 3:33 PM in New York\n" \
-                                         "These tests use fake money. This isn't advice to buy or sell.",
-                                   path: "/alpha-arena/examples/rsi-30-70/spy" }])
+                                   body: "$120.00 on Dec 23, 2026, 3:33 PM in New York\n#{caution}",
+                                   path: "/alpha-arena/examples/rsi-30-70/spy", before: Time.utc(2026, 12, 23, 21) }])
   end
 
   it "sums up several, and opens the page that lists them" do
@@ -39,7 +39,29 @@ RSpec.describe Arena::PushUpcomingTradesJob do
 
     expect(notifications).to eq([{ title: "2 strategies you follow are about to trade", path: "/indicator_alerts",
                                    body: "“RSI 30 to 70” is about to sell the S&P 500 (SPY)\n" \
-                                         "“Breakout” is about to buy the S&P 500 (SPY)" }])
+                                         "“Breakout” is about to buy the S&P 500 (SPY)\n#{caution}",
+                                   before: Time.utc(2026, 12, 23, 21) }])
+  end
+
+  it "tells a trade once, however late its email is", :aggregate_failures do
+    Arena::UpcomingTradeEmailsJob.perform_now
+    travel_to(Time.utc(2026, 12, 23, 20, 48))
+    price_of("SPY", 121.0, closes_at: Time.utc(2026, 12, 23, 21))
+    Arena::UpcomingTradeEmailsJob.perform_now
+    expect(enqueued_jobs.count { |job| job["job_class"] == "EmailDeliveryJob" }).to eq(2)
+
+    perform_enqueued_jobs(only: described_class)
+    expect(enqueued_jobs.count { |job| job["job_class"] == "PushNotificationJob" }).to eq(1)
+  end
+
+  it "names three at most" do
+    %w[golden_cross rsi_2].each { |key| store(key, "SPY") }
+    %w[breakout golden_cross rsi_2].each { |key| create(:arena_follow, user: user, example_key: key) }
+    trades = user.arena_follows.map { |follow| { follow_id: follow.id, price: 120.0, at: Time.current, closes_at: 27.minutes.from_now } }
+    described_class.perform_now(user, trades)
+
+    message = ActiveJob::Arguments.deserialize(enqueued_jobs.sole["arguments"]).last
+    expect(message).to include(title: "4 strategies you follow are about to trade", body: have_attributes(lines: have_attributes(size: 4)))
   end
 
   it "says nothing once the close has passed" do

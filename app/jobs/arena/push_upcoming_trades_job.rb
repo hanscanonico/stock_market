@@ -6,10 +6,13 @@ module Arena
 
     private
 
-    # +trades+ are those of FollowMailer.upcoming, which may have left first: its mark on a follow doesn't count here.
+    # +trades+ are those of FollowMailer.upcoming. An email that is late is queued again with this job, so a follow
+    # keeps a mark of its own here.
     def message(user, trades)
       prices = trades.select { |trade| trade[:closes_at].future? }.index_by { |trade| trade[:follow_id] }
-      AlertNotification.of_upcoming_trades(user.arena_follows.where(id: prices.keys).current, prices)
+      follows = user.arena_follows.where(id: prices.keys).current
+      untold = follows.select { |follow| follow.claim_notification!(prices[follow.id][:at].to_date) }
+      AlertNotification.of_upcoming_trades(untold, prices)
     end
   end
 end

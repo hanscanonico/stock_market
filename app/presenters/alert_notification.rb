@@ -32,21 +32,26 @@ class AlertNotification
         body: moves.one? ? price(moves.first, moves.first[:asset]) : listed(symbols, changes) }
     end
 
-    # +prices+ as { follow id => { price:, at: } }.
+    # +prices+ as { follow id => { price:, at:, closes_at: } }. After the first close, this is no longer news.
     def of_upcoming_trades(follows, prices)
       return if follows.empty?
-      return of_upcoming_trade(follows.first, prices) if follows.one?
 
-      { title: I18n.t("arena.follow_mailer.upcoming.subject", count: follows.size), path: routes.indicator_alerts_path,
-        body: follows.first(LINES).map(&:announcement).join("\n") }
+      trades = prices.values_at(*follows.map(&:id))
+      news = follows.one? ? of_upcoming_trade(follows.first, trades.first) : list_of_trades(follows)
+      caution = [I18n.t("push_notifications.can_change"), I18n.t("arena.follow_mailer.footer.hypothetical")].join(" ")
+      { **news, body: "#{news[:body]}\n#{caution}", before: trades.pluck(:closes_at).min }
     end
 
     private
 
-    def of_upcoming_trade(follow, prices)
-      seen_at = price(prices[follow.id], Asset.find_by_symbol(follow.example.symbol))
-      { title: follow.announcement, body: "#{seen_at}\n#{I18n.t('arena.follow_mailer.footer.hypothetical')}",
+    def of_upcoming_trade(follow, trade)
+      { title: follow.announcement, body: helpers.arena_announced_price(trade, follow.example.symbol),
         path: routes.arena_example_path(**follow.example.path_params, **LocalizedPath.url_options) }
+    end
+
+    def list_of_trades(follows)
+      { title: I18n.t("arena.follow_mailer.upcoming.subject", count: follows.size), path: routes.indicator_alerts_path,
+        body: follows.first(LINES).map(&:announcement).join("\n") }
     end
 
     def price(news, asset)

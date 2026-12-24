@@ -36,6 +36,11 @@ module Arena
 
     def announced!(day) = update_columns(announced_on: day, updated_at: Time.current)
 
+    # Nil after the first job to ask on that day.
+    def claim_notification!(day)
+      with_lock { update_columns(notified_on: day, updated_at: Time.current) if notified_on != day }
+    end
+
     # What the newest run of the test has to tell, once: :moved, :called_off, or nil.
     def claim_news!
       with_lock do

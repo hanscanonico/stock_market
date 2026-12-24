@@ -10,6 +10,7 @@ fr:
     turned_on: "Notifications activées. La première est en route."
     turned_off: "Notifications désactivées sur cet appareil. Vous recevez toujours les e-mails."
     price: "%{price} le %{time}"
+    can_change: "Les prix peuvent encore changer avant la clôture."
     first:
       title: "Notifications activées"
       body: "Vos alertes arriveront aussi ici."
