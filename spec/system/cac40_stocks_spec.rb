@@ -87,5 +87,24 @@ RSpec.describe "CAC 40 stocks" do
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
       expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.group-returns'))")).to eq(0)
     end
+
+    context "with the current prices" do
+      include_context "with live quotes"
+
+      it "keeps each price clear of the name, its date included", :aggregate_failures do
+        Asset.find_by!(symbol: "RNO.PA").update!(name: "Compagnie de Saint-Gobain S.A.")
+        publish(live_quote("OR.PA", price: 108.34, previous_close: 120.0, zone: "Europe/Paris"))
+        emulate_width(320)
+        visit "/fr/cac-40-stocks"
+
+        expect(page).to have_css("tbody .asset-table-price", text: "Clôture 18 décembre 2026", minimum: 2)
+        expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.group-returns'))")).to eq(0)
+        gaps = page.evaluate_script(<<~JS)
+          [...document.querySelectorAll(".group-returns tbody tr")].map((row) =>
+            row.querySelector(".asset-table-price").getBoundingClientRect().left - row.querySelector(".asset-table-name").getBoundingClientRect().right)
+        JS
+        expect(gaps).to all(be >= 0)
+      end
+    end
   end
 end

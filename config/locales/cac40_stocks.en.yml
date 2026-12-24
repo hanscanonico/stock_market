@@ -8,6 +8,7 @@ en:
       title: "Returns of the CAC 40 stocks"
       description: "The 40 stocks of France's CAC 40 and their return since the start of the year and over 1, 5 and 10 years, dividends included, and in each month, quarter and year since 2025."
     title: "CAC 40 stocks in %{year}, and over 1, 5 and 10 years"
+    order: "The stocks stay in the order of the close of %{date}."
     risen:
       one: "%{count} of %{total} stocks has risen"
       other: "%{count} of %{total} stocks have risen"

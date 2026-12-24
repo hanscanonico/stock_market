@@ -24,16 +24,21 @@ module GroupReturns
     def missing_count = symbols.size - member_rows.size
     def label(row) = row.name
 
-    # Best first over the chosen period, then the assets without a price at its start.
-    def rows
-      member_rows.sort_by { |row| [row.returns[period] ? 0 : 1, -(row.returns[period] || 0), row.name] }
-    end
+    # The current prices, for a page that follows them.
+    def now = nil
+
+    def rows = ranked(member_rows)
 
     def compared = changes.size
 
     def median = Median.of(changes)
 
     private
+
+    # Best first over the chosen period, then the assets without a price at its start.
+    def ranked(rows)
+      rows.sort_by { |row| [row.returns[period] ? 0 : 1, -(row.returns[period] || 0), row.name] }
+    end
 
     def symbols = members::SYMBOLS
     def changes = @changes ||= member_rows.filter_map { |row| row.returns[period] }

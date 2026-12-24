@@ -1,0 +1,16 @@
+<%# locals: (row:, page:) %>
+<tr class="asset-table-row" id="<%= group_row_id(row) %>">
+  <td class="asset-table-name"><%= link_to page.label(row), instrument_path(row.symbol), class: "row-link" %></td>
+  <td class="asset-table-price">
+    <%= article_money(row.price, row.currency, precision: 2) %>
+    <% if (live = page.now&.price_of(row.symbol)) %>
+      <span class="text-xs <%= change_direction(live.change) %>"><%= article_percent(live.change, precision: 2) %></span>
+      <%= render "live_quotes/price_state", live: live %>
+    <% elsif page.now %>
+      <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(page.session_date, format: :session)) %></span>
+    <% end %>
+  </td>
+  <% row.returns.each do |period, change| %>
+    <td class="asset-table-change"><%= group_return(change, period) %></td>
+  <% end %>
+</tr>

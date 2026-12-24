@@ -9,6 +9,8 @@ module GroupReturnsHelper
     tag.span(article_percent(change, precision: precision), class: group_return_class(change.round(precision)))
   end
 
+  def group_row_id(row) = "#{row.symbol.parameterize(separator: '_')}_row"
+
   def group_percent(change, period) = article_percent(change, precision: group_precision(period))
 
   def group_period_header(period, page)

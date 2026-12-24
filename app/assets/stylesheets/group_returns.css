@@ -10,7 +10,13 @@
   content: " ▼";
 }
 
-@media (max-width: 640px) {
+@media (min-width: 769px) {
+  .group-returns .asset-table-price {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 768px) {
   .group-returns .assets-table tr {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -36,7 +42,10 @@
     justify-self: end;
     padding: var(--space-2) var(--space-2) 0 0;
     font-size: var(--font-size-xs);
-    white-space: nowrap;
+  }
+
+  .group-returns .asset-table-row:has(.asset-table-price-date) > :is(.asset-table-name, .asset-table-price) {
+    grid-column: span 2;
   }
 
   .group-returns .assets-table th:is(.asset-table-name, .asset-table-price) {
