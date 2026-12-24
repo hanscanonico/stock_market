@@ -1,5 +1,5 @@
 <% if live.moving? %>
-  <span class="asset-table-price-date live-quote-status is-<%= live.status %>"><%= t("live_quotes.status.#{live.status}") %></span>
+  <span class="asset-table-price-date live-quote-status is-<%= shown_status(live.status) %>"><%= t("live_quotes.status.#{shown_status(live.status)}") %></span>
 <% elsif (extended = live.extended_today) %>
   <span class="asset-table-price-date">
     <%= extended.futures? ? t("live_quotes.futures") : "#{t("live_quotes.extended.#{extended.session}")} #{instrument_price(live.asset, extended.price)}" %>

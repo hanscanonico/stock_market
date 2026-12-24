@@ -1,0 +1,6 @@
+<% if LiveQuotes::Board.enabled? %>
+  <%= tag.button prices_paused? ? t("live_quotes.resume") : t("live_quotes.pause"),
+                 type: "button", class: "live-pause",
+                 data: { controller: "live-pause", action: "live-pause#toggle live-pause:change@window->live-pause#show storage@window->live-pause#show",
+                         live_pause_pause_value: t("live_quotes.pause"), live_pause_resume_value: t("live_quotes.resume") } %>
+<% end %>

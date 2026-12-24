@@ -5,8 +5,9 @@
     <% if live.quoted? %>
       <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
       <p class="asset-price-meta">
-        <span class="live-quote-status is-<%= live.status %>"><%= t("live_quotes.status.#{live.status}") %></span>
+        <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= t("live_quotes.status.#{shown_status(live.status)}") %></span>
         · <%= live_quote_time(live.local_time) %>
+        <%= render "live_quotes/pause" %>
       </p>
       <%= render "live_quotes/change", asset: asset, change: live.change, since: t("live_quotes.since") %>
       <%= render "live_quotes/largest_since", live: live if live.largest_since %>

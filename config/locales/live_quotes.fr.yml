@@ -3,8 +3,11 @@ fr:
     status:
       live: "En direct"
       delayed: "Différé"
+      paused: "En pause"
       closed: "Marché fermé"
       daily: "Clôture %{date}"
+    pause: "Arrêter l'actualisation"
+    resume: "Reprendre l'actualisation"
     short_date: "%-d %b"
     tab:
       live: "%{price} %{change} %{name}"

@@ -3,8 +3,11 @@ en:
     status:
       live: "Live"
       delayed: "Delayed"
+      paused: "Paused"
       closed: "Market closed"
       daily: "Close %{date}"
+    pause: "Pause updates"
+    resume: "Resume updates"
     short_date: "%b %-d"
     tab:
       live: "%{price} %{change} %{name}"

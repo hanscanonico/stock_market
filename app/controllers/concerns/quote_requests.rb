@@ -31,7 +31,9 @@ module QuoteRequests
     LiveQuotes::MoversBoard.ask if today.stale?
   end
 
+  # A paused page asks no more, once it has its prices.
   def answer_until(seconds)
+    seconds = 0 if helpers.prices_paused? && seconds > LiveQuotes::InstrumentPrice::WHEN_AWAITED
     response.headers["X-Next-Update"] = seconds.to_s
     response.headers["X-Robots-Tag"] = "noindex"
   end

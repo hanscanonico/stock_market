@@ -122,6 +122,9 @@ many requests could get the server refused.
   daily closes. They have their own address: guides write numbers in each language's way, lists don't.
 - **A page left open doesn't keep its member signed in.** Its requests don't count as activity, and once the session
   has ended they get no redirect: Devise would send the member to their address after signing in again.
+- **A reader can pause the prices**, as WCAG 2.2.2 asks of anything that updates by itself. The choice stays in the
+  browser and goes with each request: the server answers once, says "Paused" where it would say "Live", and asks
+  the page to stop. Pages without a button beside their prices have one in the footer.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
 
 ## Consequences

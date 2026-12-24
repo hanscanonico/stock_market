@@ -70,6 +70,19 @@
   cursor: pointer;
 }
 
+/* Shown on the pages that follow prices without a button beside them, once these are there. */
+body:has([data-controller~="live-quotes"]):not(:has(main .live-pause)) .footer-live-pause {
+  display: list-item;
+  color: var(--ink-on-dark-muted);
+  font-size: var(--font-size-sm);
+}
+
+.footer-live-pause .live-pause {
+  margin: 0;
+  text-align: start;
+  text-decoration: none;
+}
+
 .footer-link:hover {
   color: var(--ink-inverse);
   text-decoration: none;
