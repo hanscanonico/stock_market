@@ -61,8 +61,12 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_no_field(choice)
       expect(page).to have_text("needs the whole day")
 
+      select I18n.t("assets.show.cci.title"), from: "indicator_alert[indicator_kind]"
+      expect(page).to have_field(choice).and have_text("only for stocks, ETFs, indices and crypto")
+
       select I18n.t("assets.show.rsi.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_no_text("needs the whole day")
+      expect(page).to have_no_text("only for stocks, ETFs, indices and crypto")
       check choice
       select I18n.t("alerts.comparators.crosses_below"), from: "indicator_alert[comparator]"
       fill_in "indicator_alert[threshold]", with: "30"

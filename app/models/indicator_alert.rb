@@ -69,7 +69,7 @@ class IndicatorAlert < ApplicationRecord
   def readable_during_session
     return errors.add(:base, :needs_the_whole_day) unless reads_days_in_progress?
 
-    errors.add(:base, :needs_the_range) if needs_range? && asset && !asset.day_is_session?
+    errors.add(:base, :needs_the_range) if asset && !readable_in_session_of?(asset)
   end
 
   def below_alert_quota

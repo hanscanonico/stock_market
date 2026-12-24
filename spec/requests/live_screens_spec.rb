@@ -223,7 +223,19 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 60.0, previous_close: 61.0, low: 59.0, high: 95.0))
       get "/screeners", params: { indicator_kind: "williams_r", period: 14, output: "value", comparator: "is_below", threshold: -80, category: "stock" }
 
-      expect(update(followed)["value_now"]).to match(/\ANow -\d/)
+      expect(update(followed)["value_now"]).to eq("Now -97.83")
+    end
+
+    it "promises no such value to assets without a day's high and low", :aggregate_failures do
+      euro = create(:foreign_exchange, symbol: "EURUSD=X")
+      seed_asset_values(euro, Array.new(40) { |i| session_date - (39 - i) }) { |_date, i| { close: 1.4 - (i * 0.01), low: 1.0, high: 1.5 } }
+      notes = %w[williams_r rsi].map do |kind|
+        get "/screeners", params: { indicator_kind: kind, period: 14, output: "value", comparator: "is_below", threshold: 40, category: "foreign_exchange" }
+        response.parsed_body.at_css(".screener-results").text.squish
+      end
+
+      expect(notes.first).to include("Matches and values are those of the daily closes")
+      expect(notes.last).to include("the line under each value gives it at the current price")
     end
 
     it "only gives the values of a scan already run", :aggregate_failures do

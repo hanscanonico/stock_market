@@ -377,7 +377,6 @@ vwap:
   group: volume
 keltner_channels:
   abbr: KC
-  day_so_far: range
   calculator: Indicators::KeltnerChannelsCalculatorService
   outputs:
     middle: alerts.metrics.band_middle

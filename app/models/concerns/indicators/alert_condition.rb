@@ -24,6 +24,7 @@ module Indicators
     # Whether it can tell where it stands before a day ends, and whether +bar+ holds what that takes.
     def reads_days_in_progress? = indicator_specs.all?(&:reads_days_in_progress?)
     def needs_range? = indicator_specs.any?(&:needs_range?)
+    def readable_in_session_of?(asset) = reads_days_in_progress? && (!needs_range? || asset.day_is_session?)
     def readable_from?(bar) = indicator_specs.all? { |spec| spec.readable_from?(bar) }
 
     def condition_met?(curr_left:, curr_right:, prev_left: nil, prev_right: nil)

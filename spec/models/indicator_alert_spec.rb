@@ -41,7 +41,7 @@ RSpec.describe IndicatorAlert do
   end
 
   describe "the check during the session" do
-    let(:whole_day) { "This indicator needs the whole day, for its volume or the size of its moves, so it can't be checked during the session." }
+    let(:whole_day) { "This indicator needs the whole day, so it can't be checked during the session." }
 
     def on(category, **) = build(:indicator_alert, asset: build(category), during_session: true, **)
 

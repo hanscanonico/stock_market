@@ -108,7 +108,7 @@ RSpec.describe "Indicator registry contract" do
   end
 
   # They follow the size of the day's range, always too small before the close (ADR 0032).
-  measures_of_the_range = %i[atr mass_index chaikin_volatility elder_ray]
+  measures_of_the_range = %i[atr mass_index chaikin_volatility elder_ray keltner_channels]
 
   IndicatorConfig::REGISTRY.each_value do |config|
     it "says what #{config.kind} needs to read a day in progress" do
