@@ -6,5 +6,8 @@
 
   <body style="font-family: Arial, Helvetica, sans-serif; line-height: 1.5;">
     <%= yield %>
+    <% if @stop_url %>
+      <p style="margin-top: 24px; font-size: 14px;"><%= link_to t("recurring_emails.stop"), @stop_url %></p>
+    <% end %>
   </body>
 </html>

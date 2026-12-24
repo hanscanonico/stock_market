@@ -7,6 +7,6 @@ class SavedScreenerMailer < ApplicationMailer
     @user = user
     @results = results
     total = results.sum { |entry| entry[:matches].size }
-    mail(to: user.email, subject: t("saved_screener_mailer.new_matches.subject", count: total))
+    recurring_mail("saved_screeners", user, subject: t("saved_screener_mailer.new_matches.subject", count: total))
   end
 end

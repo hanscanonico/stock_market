@@ -46,7 +46,7 @@ RSpec.describe Arena::ClaudeMailer do
     expect(email.subject).to eq("Claude bought NET and CC=F")
     expect(parts).to all(include("on Nov 5, 2026, with fake money", "Cloudflare (NET), 2 agents", "Coca-Cola (KO), 2 agents", "Cocoa (CC=F), 1 agent",
                                  "A <strong> trend.", "It is too early to say", "It isn't advice"))
-    expect([html, parts.last]).to all(include("/alpha-arena/stock-picks", "/indicator_alerts#claude-emails"))
+    expect([html, parts.last]).to all(include("/alpha-arena/stock-picks", "/unsubscribe/claude_trades/"))
   end
 
   it "leaves out a reason given on another day", :aggregate_failures do

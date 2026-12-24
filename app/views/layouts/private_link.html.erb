@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="<%= I18n.locale %>">
+  <head>
+    <title><%= content_for(:title) || SeoHelper::SITE_NAME %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <%= yield :head %>
+    <link rel="icon" href="<%= SeoHelper::LOGO_PATH %>" type="image/png">
+    <%= stylesheet_link_tag :app %>
+  </head>
+  <body class="site-body">
+    <nav class="navbar">
+      <div class="navbar-container container flex items-center">
+        <%= link_to root_path, class: "navbar-logo wordmark" do %>
+          <span class="navbar-logo-text">Vantage<span class="wordmark-accent">Ledger</span></span>
+        <% end %>
+      </div>
+    </nav>
+    <main class="site-main"><%= yield %></main>
+  </body>
+</html>

@@ -9,7 +9,7 @@ module Arena
       @email = ClaudeEmail.build
       return unless user.claude_emails? && @email&.traded_on == traded_on
 
-      mail(to: user.email, subject: @email.subject)
+      recurring_mail("claude_trades", user, subject: @email.subject)
     end
   end
 end

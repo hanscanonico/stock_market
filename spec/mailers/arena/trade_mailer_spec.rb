@@ -47,7 +47,7 @@ RSpec.describe Arena::TradeMailer do
 
     expect([mail.html_part, mail.text_part].map { |part| part.body.decoded })
       .to all(include("NVDA", "$20,000", "$103,000", "+3.00%", "+1.00%", "/alpha-arena/dip-buyer", "/alpha-arena/agents",
-                      "fake money"))
+                      "fake money", "/unsubscribe/arena_trades/"))
   end
 
   it "is in French for a French account, figures included", :aggregate_failures do

@@ -5,6 +5,6 @@ class IndicatorAlertMailer < ApplicationMailer
 
   def triggered(user, alerts)
     @email = IndicatorAlerts::FiredEmail.build(alerts: alerts)
-    mail(to: user.email, subject: ApplicationController.helpers.alert_email_subject(@email))
+    recurring_mail("indicator_alerts", user, subject: ApplicationController.helpers.alert_email_subject(@email))
   end
 end
