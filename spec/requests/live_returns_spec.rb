@@ -110,6 +110,17 @@ RSpec.describe "Returns and yearly range beside a live price" do
     expect(page.text).to include("Returns in EUR, up to the close of Dec 22, 2026.")
   end
 
+  it "date the converted ones from their own last close", :aggregate_failures do
+    euro = create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD")
+    seed_asset_values(euro, (Date.new(2025, 12, 15)..Date.new(2026, 12, 22)).to_a) { { close: 1.25 } }
+
+    [nil, Date.new(2026, 12, 23)].each do |cached|
+      apple.update!(current_price_date: cached)
+      open_page("/instruments/AAPL?display_currency=EUR")
+      expect(page.text).to include("Returns in EUR, up to the close of Dec 22, 2026.")
+    end
+  end
+
   it "speak French" do
     publish(live_quote("AAPL", price: 90.0))
     open_page("/fr/instruments/AAPL")

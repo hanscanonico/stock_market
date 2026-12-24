@@ -1,6 +1,6 @@
 <% if @show.converted? %>
   <p class="asset-price-meta mt-5">
-    <%= t("assets.show.converted_returns", currency: @show.price_currency, date: l(@show.asset.current_price_date, format: :session)) %>
+    <%= t("assets.show.converted_returns", currency: @show.price_currency, date: l(@show.returns_strip.first[:until], format: :session)) %>
   </p>
 <% end %>
 <%= tag.div(class: "returns-strip", id: ("live_returns" unless @show.converted?), style: "--cols: #{@show.returns_strip.size};") do %>

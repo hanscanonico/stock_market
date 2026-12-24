@@ -72,11 +72,12 @@ module Assets
       start = self.class.start_of(window, today: @today, session: latest.first)
       anchor_close = close_with_a_later_bar(history, start)
 
-      return { label: window[:label], value: nil, available: false } if anchor_close.nil?
+      cell = { label: window[:label], until: latest.first }
+      return { **cell, value: nil, available: false } if anchor_close.nil?
 
       change = ((latest.last - anchor_close) / anchor_close.to_f) * 100
-      { label: window[:label], year: self.class.finished_year(window, today: @today, session: latest.first),
-        value: change, difference: latest.last - anchor_close, available: true }
+      { **cell, year: self.class.finished_year(window, today: @today, session: latest.first),
+                value: change, difference: latest.last - anchor_close, available: true }
     end
 
     # Nil on the last bar: its return would be a false 0% for an asset that stopped trading.
