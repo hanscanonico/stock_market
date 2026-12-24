@@ -83,6 +83,16 @@ RSpec.describe "A simulation at the current price" do
     expect(differences).not_to include("Différence de valeur")
   end
 
+  it "ends at the current price, then follows it, with today as its end", :aggregate_failures do
+    publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
+    simulate(end_date: "2026-12-23")
+    expect(page_figures("simulation_figures", "simulation_final_price"))
+      .to eq(["Total Invested $300.00 Final Value $550.00 Gain / Loss +$250.00 Return +83.33%", "$220.00 Live"])
+
+    publish(live_quote("AAPL", price: 100.0, previous_close: 200.0, at: 1.second.from_now))
+    expect(update(followed)["simulation_final_price"]).to eq("$100.00 Live")
+  end
+
   it "keeps the close of an earlier end", :aggregate_failures do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate(end_date: "2026-12-22")
