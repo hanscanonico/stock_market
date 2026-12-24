@@ -118,6 +118,11 @@ module Arena
       TradeRecord.new(**slice(*TradeRecord.members).symbolize_keys) if closed_trades_count
     end
 
+    # Nil unless it's a run on one asset with enough trades.
+    def random_dates
+      RandomDates.new(**slice(*RandomDates.members).symbolize_keys) if random_beaten_pct
+    end
+
     # The final amount, in percent of what holding left.
     def share_of_holding_pct
       benchmark_return_pct && ((100 + total_return_pct) * 100 / (100 + benchmark_return_pct))

@@ -1,0 +1,15 @@
+<%# locals: (dates:) %>
+<section class="arena-panel" id="luck">
+  <h2 class="arena-panel-title"><%= t("arena.random_dates.heading") %></h2>
+  <p>
+    <%# Rounded down: 99.9% must not read as every case. %>
+    <%= t("arena.random_dates.line", draws: arena_count(Arena::RandomDatesService::DRAWS),
+                                     share: arena_share(dates.random_beaten_pct.floor)) %>
+    <%= t(dates.verdict, scope: "arena.random_dates.verdict") %>
+  </p>
+  <p>
+    <%= t("arena.random_dates.range", median: arena_money(dates.random_median_value),
+                                      low: arena_money(dates.random_low_value), high: arena_money(dates.random_high_value)) %>
+  </p>
+  <p class="text-sm text-muted m-0"><%= t("arena.random_dates.note") %></p>
+</section>

@@ -15,6 +15,7 @@ module Arena
         @backtest.rounds.delete_all
         BacktestRound.insert_all!(round_rows) if @run.rounds.any?
         @backtest.update!(summary.merge(status: "succeeded", finished_at: Time.current))
+        @backtest.update!(RandomDatesService.call(@backtest)&.to_h || RandomDates.members.index_with(nil))
       end
     end
 

@@ -1,0 +1,12 @@
+en:
+  arena:
+    random_dates:
+      heading: "Skill or luck?"
+      line: "We moved these trades to random dates %{draws} times: as many trades, held as long, with the same costs. The strategy's own dates did better in %{share} of cases."
+      verdict:
+        rare: "Chance rarely does that well. But when many strategies are tested, a few get there by luck alone."
+        common: "That isn't enough to rule out chance: the test doesn't show that the rules pick good days."
+        behind: "Random dates usually did at least as well: nothing here shows that the rules pick good days."
+        poor: "Nearly all the random dates did better: here, the rules picked bad days."
+      range: "The middle random result was %{median}, and nine in ten fell between %{low} and %{high}."
+      note: "The random dates hold the asset for as many days as the strategy did, so this only compares the choice of days. The top of the page says whether the strategy beat holding the asset all along."

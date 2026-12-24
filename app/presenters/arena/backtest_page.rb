@@ -27,7 +27,8 @@ module Arena
 
     delegate :status_succeeded?, :finished?, :starts_on, :ends_on, :data_through, :final_value, :total_return_pct,
              :rounds_count, :best_round_pct, :worst_round_pct, :fees_paid, :strategy_label, :frictionless?,
-             :benchmark_symbol, :benchmark_return_pct, :settings, :rulebook, :continuous?, :trade_record, to: :@backtest
+             :benchmark_symbol, :benchmark_return_pct, :settings, :rulebook, :continuous?, :trade_record,
+             :random_dates, to: :@backtest
 
     # { buy: params, sell: params } for the alert form, on a test of one asset.
     def alerts
