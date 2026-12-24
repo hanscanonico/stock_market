@@ -1,0 +1,26 @@
+en:
+  market_days:
+    title: "How markets did on %{date}"
+    date: "%A, %B %-d, %Y"
+    others: "Other sessions"
+    seo:
+      title: "Stock Market on %{date}: What the S&P 500 and Others Did"
+      description: "%{summary} What US stocks, sectors, bonds, commodities and bitcoin did on %{date}, where we have their prices."
+    closes:
+      sp500:
+        rise: "The S&P 500 rose %{change} to %{level} points."
+        flat: "The S&P 500 closed unchanged, at %{level} points."
+        fall: "The S&P 500 fell %{change} to %{level} points."
+      cac40:
+        rise: "In Paris, the CAC 40 rose %{change} to %{level} points."
+        flat: "In Paris, the CAC 40 closed unchanged, at %{level} points."
+        fall: "In Paris, the CAC 40 fell %{change} to %{level} points."
+    rises: "Stocks that rose the most"
+    falls: "Stocks that fell the most"
+    method:
+      one: "Covers the US-listed stocks we follow (%{count} that day), not the whole market. Only shares with $%{millions} million or more traded that day and the day before count. Prices are adjusted for splits and dividends."
+      other: "Covers the US-listed stocks we follow (%{count} that day), not the whole market. Only shares with $%{millions} million or more traded that day and the day before count. Prices are adjusted for splits and dividends."
+    form:
+      label: "How did markets do on another day?"
+      submit: "Show the day"
+      note: "From %{first}. A day without trading in New York opens the last session before it."

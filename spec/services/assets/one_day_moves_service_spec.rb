@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Assets::OneDayMovesService do
-  subject(:result) { described_class.call(year: 2026) }
+  subject(:result) { described_class.call(dates: Date.new(2026).all_year) }
 
   let(:sessions) { [Date.new(2025, 12, 30), Date.new(2025, 12, 31), Date.new(2026, 1, 2), Date.new(2026, 1, 5), Date.new(2026, 1, 6), Date.new(2026, 1, 7)] }
 
@@ -38,7 +38,7 @@ RSpec.describe Assets::OneDayMovesService do
   it "leaves out the moves and the stocks of other years", :aggregate_failures do
     stock_closing("AAA", 100.0, 50.0, 50.0, 50.0, 50.0, 50.0)
     stock_closing("OLD", 10.0, 10.0, dates: sessions.first(2))
-    before = described_class.call(year: 2025)
+    before = described_class.call(dates: Date.new(2025).all_year)
 
     expect(result).to have_attributes(falls: [], compared: 3)
     expect(moves(before.falls)).to eq([["AAA", "2025-12-31", -50.0, 0.0]])
@@ -90,7 +90,7 @@ RSpec.describe Assets::OneDayMovesService do
     allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     create(:asset_sync_run, :completed, category: "stock", finished_at: 1.day.ago)
     stock_closing("AAA", 100.0, 80.0, 60.0, 60.0, 60.0, 60.0)
-    falls = ->(year) { described_class.call(year: year).falls.map(&:change_percent) }
+    falls = ->(year) { described_class.call(dates: Date.new(year).all_year).falls.map(&:change_percent) }
 
     expect([2025, 2026, 2025].map(&falls)).to eq([[-20.0], [-25.0], [-20.0]])
   end
@@ -104,7 +104,7 @@ RSpec.describe Assets::OneDayMovesService do
   it "lists as many moves as asked" do
     stock_closing("AAA", 100.0, 100.0, 70.0, 49.0, 30.0, 20.0)
 
-    expect(moves(described_class.call(year: 2026, limit: 2).falls).map(&:second)).to eq(%w[2026-01-06 2026-01-07])
+    expect(moves(described_class.call(dates: Date.new(2026).all_year, limit: 2).falls).map(&:second)).to eq(%w[2026-01-06 2026-01-07])
   end
 
   context "without any price" do
@@ -113,7 +113,7 @@ RSpec.describe Assets::OneDayMovesService do
     it "has nothing to say" do
       Asset.update_all(current_price_date: nil)
 
-      expect(described_class.call(year: 2026)).to be_nil
+      expect(described_class.call(dates: Date.new(2026).all_year)).to be_nil
     end
   end
 end

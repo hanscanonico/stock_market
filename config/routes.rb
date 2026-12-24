@@ -108,6 +108,9 @@ Rails.application.routes.draw do
     resources :movers, only: :index
     resource :stock_alerts, path: "stock-alerts", only: :show
     resources :current_markets, path: "markets-today", only: :index
+    get "markets/day", to: "market_days#index", as: :market_day_search
+    resources :market_days, path: "markets/:year/:month", only: :show, param: :day,
+                            constraints: { year: /\d{4}/, month: /0[1-9]|1[0-2]/, day: /0[1-9]|[12]\d|3[01]/ }
     resources :markets, only: %i[index show], param: :year, constraints: { year: /\d{4}/ } do
       resources :months, path: "", only: :show, param: :month, controller: "market_months",
                          constraints: { month: /0[1-9]|1[0-2]/ }

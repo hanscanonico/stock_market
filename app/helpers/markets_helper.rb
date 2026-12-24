@@ -39,11 +39,11 @@ module MarketsHelper
   end
 
   # A rise in yields is good news for savers and bad news for bondholders, so it takes no colour.
-  def market_change(group, row)
+  def market_change(group, row, precision: 1)
     yields = group.key == :yields
-    shown = row.change.round(yields ? 2 : 1)
+    shown = row.change.round(yields ? 2 : precision)
     arrow, colour = { -1 => %w[▼ negative], 1 => %w[▲ positive] }[shown <=> 0]
-    figure = yields ? market_points(row.change, shown) : article_percent(row.change)
+    figure = yields ? market_points(row.change, shown) : article_percent(row.change, precision: precision)
     tag.span([arrow, figure].compact.join(" "), class: (colour unless yields))
   end
 

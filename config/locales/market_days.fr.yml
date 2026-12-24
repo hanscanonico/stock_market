@@ -1,0 +1,26 @@
+fr:
+  market_days:
+    title: "Les marchés le %{date}"
+    date: "%A %-d %B %Y"
+    others: "Autres séances"
+    seo:
+      title: "La bourse le %{date} : S&P 500 et autres marchés"
+      description: "%{summary} L'évolution des actions américaines, des secteurs, des obligations, des matières premières et du bitcoin le %{date}, quand nous avons leurs prix."
+    closes:
+      sp500:
+        rise: "Le S&P 500 a gagné %{change}, à %{level} points."
+        flat: "Le S&P 500 a terminé inchangé, à %{level} points."
+        fall: "Le S&P 500 a perdu %{change}, à %{level} points."
+      cac40:
+        rise: "À Paris, le CAC 40 a gagné %{change}, à %{level} points."
+        flat: "À Paris, le CAC 40 a terminé inchangé, à %{level} points."
+        fall: "À Paris, le CAC 40 a perdu %{change}, à %{level} points."
+    rises: "Plus fortes hausses parmi les actions"
+    falls: "Plus fortes baisses parmi les actions"
+    method:
+      one: "Parmi les actions cotées aux États-Unis que nous suivons (%{count} ce jour-là), et non tout le marché. Seules comptent celles dont au moins %{millions} millions de dollars ont été échangés ce jour-là et la veille. Prix ajustés des divisions d'actions et des dividendes."
+      other: "Parmi les actions cotées aux États-Unis que nous suivons (%{count} ce jour-là), et non tout le marché. Seules comptent celles dont au moins %{millions} millions de dollars ont été échangés ce jour-là et la veille. Prix ajustés des divisions d'actions et des dividendes."
+    form:
+      label: "Et un autre jour ?"
+      submit: "Afficher ce jour"
+      note: "À partir du %{first}. Un jour sans séance à New York mène à la dernière séance qui le précède."

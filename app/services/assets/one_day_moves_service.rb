@@ -37,13 +37,14 @@ module Assets
         AND ROUND(ABS(close / close_before - 1)::numeric * 100, 1) >= :min_percent
     SQL
 
-    def initialize(year:, limit: 20)
-      @year = year
+    def initialize(dates:, limit: 20, min_percent: MIN_PERCENT)
+      @dates = dates
       @limit = limit
+      @min_percent = min_percent
     end
 
     def call
-      cache_until_stock_sync("one_day_moves", @year, @limit) { result if session.date }
+      cache_until_stock_sync("one_day_moves", @dates.begin, @dates.end, @limit, @min_percent) { result if session.date }
     end
 
     private
@@ -58,12 +59,12 @@ module Assets
 
     def rows
       @rows ||= Value.connection.select_all(
-        Value.sanitize_sql([SQL, { asset_ids: stocks.keys, from: dates.begin - HOLIDAY_DAYS, first: dates.begin,
-                                   to: dates.end, min_traded: MIN_TRADED, min_percent: MIN_PERCENT }])
+        Value.sanitize_sql([SQL, { asset_ids: stocks.keys, from: @dates.begin - HOLIDAY_DAYS, first: @dates.begin,
+                                   to: @dates.end, min_traded: MIN_TRADED, min_percent: @min_percent }])
       ).to_a
     end
 
-    def compared = Value.where(asset_id: stocks.keys, date: dates).distinct.count(:asset_id)
+    def compared = Value.where(asset_id: stocks.keys, date: @dates).distinct.count(:asset_id)
     def large(rows) = rows.count { |row| row.fetch("change").abs.round(1) >= LARGE_PERCENT }
     def moves(rows) = rows.first(@limit).map { |row| move(row) }
 
@@ -86,6 +87,5 @@ module Assets
 
     def stocks = @stocks ||= session.us_stocks.index_by(&:id)
     def session = @session ||= UsSession.new
-    def dates = Date.new(@year).all_year
   end
 end

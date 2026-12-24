@@ -13,7 +13,7 @@
     <tbody>
       <% market.sessions.each do |session| %>
         <tr>
-          <th scope="row"><%= l(session.date, format: t("bear_markets.date")) %></th>
+          <th scope="row"><%= session_day(market, session) %></th>
           <td>
             <span class="<%= article_change_class(session.change, precision: 2) %>"><%= article_gap(session.change, precision: 2) %></span>
             <span class="period-table-note"><%= session_close(market, session.close) %></span>

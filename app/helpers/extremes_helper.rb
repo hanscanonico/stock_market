@@ -1,7 +1,10 @@
 # frozen_string_literal: true
 
 module ExtremesHelper
-  def extreme_date(move, unit) = l(move.date, format: t("extremes.dates.#{unit}"))
+  def extreme_date(move, unit, symbol)
+    date = l(move.date, format: t("extremes.dates.#{unit}"))
+    unit == :day && symbol == Markets::TradingDays::INDEX ? link_to(date, market_day_address(move.date)) : date
+  end
 
   def extreme_past_year_text(index)
     moves = { worst: index.worst_day, best: index.best_day }

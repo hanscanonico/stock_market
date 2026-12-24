@@ -6,4 +6,4 @@
 <% if index.rebounds %>
   <p class="mt-2"><%= t("extremes.rebounds", count: index.rebounds) %></p>
 <% end %>
-<%= render partial: "table", collection: index.periods.to_a, as: :period, locals: { name: index.name } %>
+<%= render partial: "table", collection: index.periods.to_a, as: :period, locals: { name: index.name, symbol: index.symbol } %>

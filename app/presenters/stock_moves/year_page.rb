@@ -36,7 +36,7 @@ module StockMoves
     private
 
     def result
-      @result ||= Assets::OneDayMovesService.call(year: year)
+      @result ||= Assets::OneDayMovesService.call(dates: Date.new(year).all_year)
     end
   end
 end

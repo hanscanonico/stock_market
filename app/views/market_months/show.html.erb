@@ -11,5 +11,6 @@
     <p><%= link_to t("performers.month_link", month: month_and_year(@page.month)), performer_month_address(@page.month) %></p>
   <% end %>
   <%= render "shared/months", months: @page.months, current: @page.month, address: method(:market_month_address), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:market_quarter_address) %>
+  <%= render "market_days/form" %>
   <p class="text-muted text-sm mt-6"><%= t("markets.past") %></p>
 </div>

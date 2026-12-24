@@ -18,7 +18,7 @@
         </tr>
       </thead>
       <tbody id="<%= group.key %>_rows">
-        <%= render partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: page.now } %>
+        <%= render partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: page.now, precision: page.precision } %>
       </tbody>
     </table>
   </div>
