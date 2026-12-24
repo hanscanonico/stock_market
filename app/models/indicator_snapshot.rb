@@ -7,7 +7,6 @@ class IndicatorSnapshot < ApplicationRecord
 
   validates :date, :kind, :output, :spec_key, presence: true
 
-  scope :for_spec, ->(spec_key) { where(spec_key: spec_key) }
   scope :on_or_before, ->(date) { where(date: ..date).order(date: :desc) }
 
   # Upserts rather than creates: snapshots are a rebuildable projection with no

@@ -4,8 +4,7 @@ import { Controller } from "@hotwired/stimulus"
 const fold = (text) => text.normalize("NFD").replace(/[\p{M}'’]/gu, "").toLowerCase()
 
 export default class extends Controller {
-  static targets = ["dialog", "search", "list", "row", "group", "addBtn"]
-  static values = { symbol: String }
+  static targets = ["dialog", "search", "row", "group", "addBtn"]
 
   // Forward can show a copy of the page with the dialog open but not modal, and showModal() refuses an open dialog.
   connect() {

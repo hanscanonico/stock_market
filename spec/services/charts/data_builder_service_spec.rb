@@ -44,6 +44,12 @@ RSpec.describe Charts::DataBuilderService do
         end
       end
 
+      it "colors a line of one day, or of none, emerald", :aggregate_failures do
+        [asset_values.first(1), []].each do |few|
+          expect(described_class.call(asset: stock, asset_values: few)[:datasets].sole).to include(borderColor: "rgb(14, 92, 58)", backgroundColor: "rgba(14, 92, 58, 0.18)")
+        end
+      end
+
       context "with a downward trend" do
         let(:asset_values) do
           [
@@ -84,6 +90,14 @@ RSpec.describe Charts::DataBuilderService do
         expect(result[:datasets].length).to eq(2)
         expect(result[:datasets].first[:label]).to eq("Apple Inc.")
         expect(result[:datasets].second[:label]).to eq("Microsoft Corp.")
+      end
+
+      it "draws the instrument in emerald and the other in slate, both falling" do
+        falls = [100.0, 90.0].map.with_index { |close, day| build(:stock_value, asset: stock, date: Date.new(2026, 1, 5) + day, close: close) }
+        result = described_class.call(asset: stock, asset_values: falls, comparison_asset: comparison_stock, comparison_asset_values: falls)
+
+        expect(result[:datasets].map { |line| line.values_at(:borderColor, :backgroundColor) })
+          .to eq([["rgb(14, 92, 58)", "rgba(14, 92, 58, 0.18)"], ["rgb(44, 82, 130)", "rgba(44, 82, 130, 0.18)"]])
       end
 
       it "gives a fall that rounds to zero as a plain zero" do

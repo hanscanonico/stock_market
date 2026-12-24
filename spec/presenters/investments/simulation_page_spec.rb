@@ -3,12 +3,7 @@
 require "rails_helper"
 
 RSpec.describe Investments::SimulationPage do
-  let(:pro_ability) { Ability.new(create(:user, :pro)) }
-  let(:free_ability) { Ability.new(create(:user)) }
-
-  def build_page(ability: pro_ability, **params)
-    described_class.build(params: ActionController::Parameters.new(params), ability: ability)
-  end
+  def build_page(**params) = described_class.build(params: ActionController::Parameters.new(params))
 
   describe "parsed inputs" do
     it "coerces amount to a float and defaults frequency to monthly" do
@@ -45,14 +40,8 @@ RSpec.describe Investments::SimulationPage do
   end
 
   describe "#comparison_asset_symbol" do
-    it "exposes the comparison symbol for a pro user" do
-      page = build_page(ability: pro_ability, comparison_asset_symbol: "MSFT")
-      expect(page.comparison_asset_symbol).to eq("MSFT")
-    end
-
-    it "exposes the comparison symbol for a free user" do
-      page = build_page(ability: free_ability, comparison_asset_symbol: "MSFT")
-      expect(page.comparison_asset_symbol).to eq("MSFT")
+    it "exposes the comparison symbol" do
+      expect(build_page(comparison_asset_symbol: "MSFT").comparison_asset_symbol).to eq("MSFT")
     end
   end
 

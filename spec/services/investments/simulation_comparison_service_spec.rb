@@ -146,7 +146,7 @@ RSpec.describe Investments::SimulationComparisonService do
         expect(chart_data[:labels].size).to eq(3)
         expect(chart_data[:datasets].last).to include(
           label: "Microsoft Corp. Portfolio Value", data: [100.0, nil, 120.0],
-          borderColor: Charts::OptionsBuilderService.dataset_colors(:comparison)[:border]
+          borderColor: Charts::OptionsBuilderService::SLATE
         )
       end
     end

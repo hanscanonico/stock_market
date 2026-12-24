@@ -25,7 +25,7 @@ class InvestmentSimulationsController < ApplicationController
   private
 
   def set_sim
-    @sim = Investments::SimulationPage.build(params: index_params, ability: current_ability)
+    @sim = Investments::SimulationPage.build(params: index_params)
   end
 
   def check_simulation_authorization

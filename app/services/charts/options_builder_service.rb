@@ -4,14 +4,11 @@ module Charts
   class OptionsBuilderService
     include Callable
 
-    # Shared by Stimulus and DataBuilderService. Comparisons use slate: terracotta would read as "loss".
-    EMERALD         = "rgb(14, 92, 58)"
-    EMERALD_FILL    = "rgba(14, 92, 58, 0.18)"
-    TERRACOTTA      = "rgb(169, 50, 38)"
-    TERRACOTTA_FILL = "rgba(169, 50, 38, 0.18)"
-    SLATE           = "rgb(44, 82, 130)"
-    SLATE_FILL      = "rgba(44, 82, 130, 0.18)"
-    FILL_OPACITY    = 0.18
+    # Comparisons use slate: terracotta would read as "loss".
+    EMERALD      = "rgb(14, 92, 58)"
+    TERRACOTTA   = "rgb(169, 50, 38)"
+    SLATE        = "rgb(44, 82, 130)"
+    FILL_OPACITY = 0.18
 
     def initialize(title:, y_axis_label:, number_format:, begin_at_zero: false, enable_zoom: true)
       @title = title
@@ -125,25 +122,6 @@ module Charts
           x: { min: "original", max: "original" }
         }
       }
-    end
-
-    class << self
-      def dataset_colors(type)
-        case type
-        when :comparison
-          { border: SLATE, background: SLATE_FILL }
-        else # :main or default
-          { border: EMERALD, background: EMERALD_FILL }
-        end
-      end
-
-      def trend_colors(positive)
-        if positive
-          { border: EMERALD, background: EMERALD_FILL }
-        else
-          { border: TERRACOTTA, background: TERRACOTTA_FILL }
-        end
-      end
     end
   end
 end

@@ -5,13 +5,12 @@ module Investments
   class SimulationPage
     DEFAULT_FREQUENCY = "monthly"
 
-    def self.build(params:, ability:)
-      new(params: params, ability: ability)
+    def self.build(params:)
+      new(params: params)
     end
 
-    def initialize(params:, ability:)
+    def initialize(params:)
       @params = params
-      @ability = ability
     end
 
     def amount
@@ -40,15 +39,6 @@ module Investments
 
     def comparison_asset_symbol
       SymbolsNames::Successors.current(@params[:comparison_asset_symbol].presence)
-    end
-
-    def quick_select_base_params
-      {
-        asset_symbol: asset_symbol,
-        comparison_asset_symbol: comparison_asset_symbol,
-        amount: amount,
-        frequency: frequency
-      }.compact
     end
 
     def performing_simulation?
