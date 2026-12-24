@@ -4,9 +4,13 @@
 class EmailDeliveryJob < ActionMailer::MailDeliveryJob
   queue_as :notifications
 
-  # An address or a sender refused for good (Net::SMTPFatalError) stays a failed job.
-  PASSING_ERRORS = [Net::SMTPServerBusy, Net::OpenTimeout, Net::ReadTimeout, OpenSSL::SSL::SSLError, SocketError,
-                    IOError, SystemCallError].freeze
+  # A 4xx answer comes under several classes, by the command it answers. A 5xx is for good: it stays a failed job.
+  module RefusedForNow
+    def self.===(error) = error.is_a?(Net::SMTPError) && error.response&.status.to_s.start_with?("4")
+  end
+
+  PASSING_ERRORS = [RefusedForNow, Net::SMTPServerBusy, Timeout::Error, OpenSSL::SSL::SSLError, SocketError, IOError,
+                    SystemCallError].freeze
   MAX_ATTEMPTS = 8
 
   retry_on(*PASSING_ERRORS, wait: :polynomially_longer, attempts: MAX_ATTEMPTS)

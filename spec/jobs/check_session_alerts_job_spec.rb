@@ -34,7 +34,7 @@ RSpec.describe CheckSessionAlertsJob do
     price = { asset_id: asset.id, price: 120.0, at: Time.current.in_time_zone("America/New_York") }
 
     expect { 2.times { described_class.perform_now } }
-      .to have_enqueued_mail(IndicatorAlertMailer, :triggered).with(user, match_array(alerts), [price]).once
+      .to have_enqueued_mail(IndicatorAlertMailer, :triggered).with(user, match_array(alerts.map(&:id)), [price]).once
     expect(alerts.map { |alert| alert.reload.last_triggered_bar_on }).to all(eq(today))
     expect(alerts.first.last_value).to eq(101)
     expect(waiting.reload.last_triggered_at).to be_nil

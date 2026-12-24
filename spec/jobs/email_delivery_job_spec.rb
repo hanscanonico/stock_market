@@ -14,7 +14,7 @@ RSpec.describe EmailDeliveryJob do
     ActionMailer::Base.deliveries.clear
   end
 
-  def queue_email = IndicatorAlertMailer.triggered(user, [alert]).deliver_later
+  def queue_email = IndicatorAlertMailer.triggered(user, [alert.id]).deliver_later
 
   def failure_of_sending
     perform_enqueued_jobs { queue_email }
@@ -32,6 +32,16 @@ RSpec.describe EmailDeliveryJob do
     expect(ActionMailer::Base.deliveries.map(&:to)).to eq([[user.email]])
     expect(attempts.size).to eq(4)
     expect(keys(attempts).uniq.sole).to be_present
+  end
+
+  it "knows a refusal for now by its answer, whatever the class", :aggregate_failures do
+    later = Net::SMTP::Response.parse("454 4.7.0 Temporary authentication failure")
+    never = Net::SMTP::Response.parse("535 5.7.8 Authentication failed")
+    attempts = mail_server_answers(Net::SMTPAuthenticationError.new(later), Net::SMTPUnknownError.new(later),
+                                   Net::WriteTimeout.new, Net::SMTPAuthenticationError.new(never), nil)
+
+    expect(failure_of_sending).to be_a(Net::SMTPAuthenticationError)
+    expect(attempts.size).to eq(4)
   end
 
   it "gives each email a key of its own" do
