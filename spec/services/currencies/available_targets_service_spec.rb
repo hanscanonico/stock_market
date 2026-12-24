@@ -28,7 +28,7 @@ RSpec.describe Currencies::AvailableTargetsService do
 
       it "includes the target currency" do
         result = described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: asset_values }]
+          sources: [{ currency: "USD", dates: asset_values.map(&:date) }]
         )
         expect(result).to include("EUR")
       end
@@ -44,7 +44,7 @@ RSpec.describe Currencies::AvailableTargetsService do
 
       it "includes the target currency" do
         result = described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: asset_values }]
+          sources: [{ currency: "USD", dates: asset_values.map(&:date) }]
         )
         expect(result).to include("EUR")
       end
@@ -61,7 +61,7 @@ RSpec.describe Currencies::AvailableTargetsService do
         fx_value(asset: eur_fx, date: 1.day.ago.to_date)
 
         result = described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: long_values }]
+          sources: [{ currency: "USD", dates: long_values.map(&:date) }]
         )
         expect(result).not_to include("EUR")
       end
@@ -78,7 +78,7 @@ RSpec.describe Currencies::AvailableTargetsService do
         fx_value(asset: eur_fx, date: 2.days.ago.to_date)
 
         result = described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: long_values }]
+          sources: [{ currency: "USD", dates: long_values.map(&:date) }]
         )
         expect(result).not_to include("EUR")
       end
@@ -95,7 +95,7 @@ RSpec.describe Currencies::AvailableTargetsService do
         fx_value(asset: eur_fx, date: 20.days.ago.to_date)
 
         result = described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: long_values }]
+          sources: [{ currency: "USD", dates: long_values.map(&:date) }]
         )
         expect(result).not_to include("EUR")
       end
@@ -108,7 +108,7 @@ RSpec.describe Currencies::AvailableTargetsService do
         values = bars.map { |day| create(:stock_value, asset: stock, date: first_day + day) }
 
         described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: values }]
+          sources: [{ currency: "USD", dates: values.map(&:date) }]
         ).include?("EUR")
       end
 
@@ -136,7 +136,7 @@ RSpec.describe Currencies::AvailableTargetsService do
     context "when no FX pair exists for the target" do
       it "excludes the target currency" do
         result = described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: asset_values }]
+          sources: [{ currency: "USD", dates: asset_values.map(&:date) }]
         )
         expect(result).not_to include("EUR")
       end
@@ -159,8 +159,8 @@ RSpec.describe Currencies::AvailableTargetsService do
       it "returns only currencies that cover all sources" do
         result = described_class.with_coverage(
           sources: [
-            { currency: "USD", asset_values: asset_values },
-            { currency: "EUR", asset_values: eur_values }
+            { currency: "USD", dates: asset_values.map(&:date) },
+            { currency: "EUR", dates: eur_values.map(&:date) }
           ]
         )
         # USD can reach EUR (via EURUSD) and GBP (via GBPUSD)
@@ -170,12 +170,12 @@ RSpec.describe Currencies::AvailableTargetsService do
       end
     end
 
-    context "when asset_values is empty" do
+    context "without any price" do
       it "includes the target since coverage is vacuously true" do
         eur_fx
         empty_values = stock.asset_values.by_date_range(1.year.from_now.to_date, 2.years.from_now.to_date)
         result = described_class.with_coverage(
-          sources: [{ currency: "USD", asset_values: empty_values }]
+          sources: [{ currency: "USD", dates: empty_values.map(&:date) }]
         )
         expect(result).to include("EUR")
       end
@@ -189,7 +189,7 @@ RSpec.describe Currencies::AvailableTargetsService do
 
     it "always includes the source currency itself" do
       result = described_class.with_coverage(
-        sources: [{ currency: "USD", asset_values: asset_values }]
+        sources: [{ currency: "USD", dates: asset_values.map(&:date) }]
       )
       expect(result).to include("USD")
     end
@@ -210,7 +210,7 @@ RSpec.describe Currencies::AvailableTargetsService do
           end
         end
         begin
-          described_class.with_coverage(sources: [{ currency: "USD", asset_values: asset_values }])
+          described_class.with_coverage(sources: [{ currency: "USD", dates: asset_values.map(&:date) }])
         ensure
           ActiveSupport::Notifications.unsubscribe(subscriber)
         end
@@ -222,7 +222,7 @@ RSpec.describe Currencies::AvailableTargetsService do
       fx_value(asset: eur_fx, date: 5.days.ago.to_date)
       fx_value(asset: eur_fx, date: 1.day.ago.to_date)
       result = described_class.with_coverage(
-        sources: [{ currency: "USD", asset_values: asset_values }]
+        sources: [{ currency: "USD", dates: asset_values.map(&:date) }]
       )
       expect(result).to eq(result.sort)
     end

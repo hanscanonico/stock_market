@@ -2,15 +2,15 @@
 
 module Currencies
   class AvailableTargetsService
-    # Each source is { currency:, asset_values: } over the chart range; a target must cover all of them.
+    # Each source is { currency:, dates: }, the days with a price; a target must cover all of them.
     def self.with_coverage(sources:)
       reduce_sources(sources) do |source|
-        asset_dates = source[:asset_values].map(&:date).sort
+        dates = source[:dates].sort
         pairs_by_target = Assets::ForeignExchange.pairs_by_counterpart(source[:currency])
         targets = ([source[:currency]] + pairs_by_target.keys).compact.uniq.sort
-        next targets if asset_dates.empty?
+        next targets if dates.empty?
 
-        covering_ids = covering_pair_ids(pairs_by_target.values.map { |pair| pair.asset.id }, asset_dates)
+        covering_ids = covering_pair_ids(pairs_by_target.values.map { |pair| pair.asset.id }, dates)
         targets.select do |target|
           target == source[:currency] || covering_ids.include?(pairs_by_target[target].asset.id)
         end
