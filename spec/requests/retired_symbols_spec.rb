@@ -31,16 +31,24 @@ RSpec.describe "Symbols that are no longer quoted" do
                              "and the symbol AES is no longer quoted."
       )
       expect(page_of("/fr/instruments/AES")).to have_css(
-        ".asset-fate", text: "The AES Corporation : rachat conclu le 2 décembre 2026, à $15.00 par action en espèces. " \
+        ".asset-fate", text: "The AES Corporation : rachat finalisé le 2 décembre 2026, à $15.00 par action en espèces. " \
                              "Le symbole AES n'est plus coté.", normalize_ws: true
       )
     end
 
-    it "gives the day of the last price of the others" do
+    it "gives the day of the last price of the others", :aggregate_failures do
       stopped("AVB", "AvalonBay Communities Inc.", on: "2026-08-24")
 
       expect(page_of("/instruments/AVB"))
         .to have_css(".asset-fate", text: "The symbol AVB is no longer quoted. Its last price is from Aug 24, 2026.")
+      expect(page_of("/fr/instruments/AVB"))
+        .to have_css(".asset-fate", text: "Le symbole AVB n'est plus coté. Son dernier prix date du 24 août 2026.")
+    end
+
+    it "asks for no week either" do
+      stopped("AVB", "AvalonBay Communities Inc.", on: "2026-08-24")
+
+      expect { get "/instruments/AVB/live-quote", params: { period: "week" } }.not_to have_enqueued_job
     end
 
     it "keeps no room for a chart of the day" do
@@ -94,12 +102,51 @@ RSpec.describe "Symbols that are no longer quoted" do
       expect(build(:indicator_alert, user: user, asset: asset).tap(&:valid?).errors.full_messages).to eq([refusal])
     end
 
-    it "says on an alert set before that it can't go off any more" do
-      alert = build(:indicator_alert, user: user, asset: asset)
-      alert.save!(validate: false)
+    context "with an alert set before" do
+      let!(:indicator_alert) { build(:indicator_alert, user: user, asset: asset).tap { it.save!(validate: false) } }
+      let!(:price_alert) { build(:price_alert, user: user, asset: asset, price: 20).tap { it.save!(validate: false) } }
+      let(:row) { "No longer quoted, so this alert can't go off." }
 
-      expect(page_of(indicator_alerts_path))
-        .to have_css("#indicator_alert_#{alert.id}", text: "No longer quoted, so this alert can't go off.")
+      it "says that it can't go off any more", :aggregate_failures do
+        page = page_of(indicator_alerts_path)
+
+        expect(page).to have_css("#indicator_alert_#{indicator_alert.id}", text: row)
+        expect(page).to have_css("#price_alert_#{price_alert.id}", text: row)
+      end
+
+      it "doesn't say so of one that went off" do
+        price_alert.update_columns(active: false, reached_on: "2026-08-20", reached_price: 21)
+
+        expect(page_of(indicator_alerts_path)).to have_no_css("#price_alert_#{price_alert.id}", text: row)
+      end
+
+      it "doesn't switch it on again", :aggregate_failures do
+        indicator_alert.update_columns(active: false)
+        patch toggle_indicator_alert_path(indicator_alert)
+
+        expect(indicator_alert.reload).not_to be_active
+        expect(flash[:alert]).to eq(refusal)
+      end
+
+      it "leaves the only alert of the free plan for another symbol" do
+        user.update!(plan: :free)
+
+        expect(Entitlement.alert_quota_left?(user)).to be(true)
+      end
+
+      it "asks for no price on its behalf" do
+        allow(RefreshLiveQuotesJob).to receive(:perform_now)
+        PriceAlerts::CheckService.call
+
+        expect(RefreshLiveQuotesJob).not_to have_received(:perform_now)
+      end
+    end
+
+    it "leads from a form filled in with the symbol back to its page", :aggregate_failures do
+      [new_price_alert_path(asset_id: asset.id), new_indicator_alert_path(asset_id: asset.id)].each do |form|
+        expect(get(form)).to redirect_to("/instruments/AVB")
+        expect(flash[:alert]).to eq(refusal)
+      end
     end
   end
 end

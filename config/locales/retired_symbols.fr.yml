@@ -1,8 +1,8 @@
 fr:
   retired_symbols:
     notice: "Le symbole %{symbol} n'est plus coté. Son dernier prix date du %{date}."
-    takeover: "%{name} : rachat conclu le %{date}, à %{price} par action en espèces. Le symbole %{symbol} n'est plus coté."
-    alert: "N'est plus coté : cette alerte ne peut plus se déclencher."
+    takeover: "%{name} : rachat finalisé le %{date}, à %{price} par action en espèces. Le symbole %{symbol} n'est plus coté."
+    alert: "Ce symbole n'est plus coté : cette alerte ne peut plus se déclencher."
   activerecord:
     errors:
       models:

@@ -105,8 +105,14 @@ module LiveQuotes
 
     def extended_change = (((extended.price / (extended.base || @quote.price)) - 1) * 100).round(2)
 
-    def stale? = @quote.nil? || @quote.stale?(@now) || (@extended_hours && @quote.extended_stale?(@now))
-    def undrawn? = @quote.nil? || @quote.undrawn?(@now)
+    # Never for a symbol that is no longer quoted, so that no page asks for it.
+    def stale?
+      return false if asset.retired?
+
+      @quote.nil? || @quote.stale?(@now) || (@extended_hours && @quote.extended_stale?(@now))
+    end
+
+    def undrawn? = !asset.retired? && (@quote.nil? || @quote.undrawn?(@now))
     def week_awaited? = period == :week && WeekBoard.awaited?(asset.symbol)
 
     # An empty chart explains itself once the source has answered.

@@ -26,6 +26,12 @@ class IndicatorAlert < ApplicationRecord
     Time.current < cooldown_ends_at
   end
 
+  def refusal_to_resume
+    asset_still_quoted
+    below_alert_quota
+    errors.full_messages.to_sentence.presence
+  end
+
   # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated
   # the alert, or it already fired on this evaluated bar, so callers notify only once.
   def claim_trigger!(answer)

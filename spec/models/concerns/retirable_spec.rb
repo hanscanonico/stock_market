@@ -25,9 +25,10 @@ RSpec.describe Retirable do
     end
   end
 
-  it "keeps a company until the day its takeover closes" do
+  it "keeps a company until the day its takeover closes", :aggregate_failures do
     travel_to(Time.utc(2026, 12, 17, 18))
 
     expect(last_priced("MKTX", "2026-12-16")).not_to be_retired
+    expect(Asset.retired).to be_empty
   end
 end

@@ -10,7 +10,7 @@ class LiveQuotesController < ApplicationController
 
   def show
     asset = Asset.find_by!(symbol: params.expect(:symbol))
-    LiveQuotes::WeekBoard.ask(asset.symbol) if params[:period] == "week"
+    LiveQuotes::WeekBoard.ask(asset.symbol) if params[:period] == "week" && !asset.retired?
     @live = LiveQuotes::InstrumentPrice.build(asset: asset, period: params[:period] == "week" ? :week : :day)
     ask_for_instrument(@live)
     answer_until(@live.next_update)

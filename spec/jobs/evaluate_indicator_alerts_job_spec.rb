@@ -51,7 +51,9 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     end
   end
 
-  describe "an instrument whose prices stopped" do
+  describe "an instrument without new prices, as in an outage" do
+    let(:asset) { create(:stock, symbol: "AAPL") }
+
     it "doesn't fire on a last bar older than 10 days, and keeps the alert for the next one", :aggregate_failures do
       create_values(asset, last_day: Date.current - 11)
       alert = triggering_alert(repeat: false)

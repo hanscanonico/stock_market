@@ -122,6 +122,8 @@ module Assets
       @guides ||= Article.mentioning(asset.symbol).first(GUIDES_SHOWN)
     end
 
+    def alertable? = !asset.retired?
+
     def testable?
       return @testable if defined?(@testable)
 

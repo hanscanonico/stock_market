@@ -10,7 +10,7 @@ module LiveQuotes
 
     def initialize(assets)
       @assets = assets
-      @symbols = assets.map(&:symbol)
+      @symbols = assets.reject(&:retired?).map(&:symbol)
     end
 
     def call
