@@ -41,4 +41,15 @@ RSpec.describe ArenaHelper do
         .to eq(["text-success", "text-error", "", ""])
     end
   end
+
+  describe "#whole_words" do
+    it "keeps each hyphenated word on one line, and escapes the rest" do
+      expect(helper.whole_words("L'IA peut-elle battre le S&P ? Gagne-t-elle ?"))
+        .to eq('L&#39;IA <span class="nowrap">peut-elle</span> battre le S&amp;P ? <span class="nowrap">Gagne-t-elle</span> ?')
+    end
+
+    it "leaves a title without a hyphen as it is" do
+      expect(helper.whole_words("Can a strategy beat the S&P 500?")).to eq("Can a strategy beat the S&amp;P 500?")
+    end
+  end
 end

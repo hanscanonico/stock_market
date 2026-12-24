@@ -9,7 +9,7 @@
   <div class="pricing-grid">
     <div class="pricing-card">
       <h2 class="pricing-plan-name"><%= t("subscriptions.new.free.name") %></h2>
-      <div class="pricing-price">$0<span><%= t("subscriptions.new.per_month") %></span></div>
+      <div class="pricing-price"><%= arena_money(0) %><span><%= t("subscriptions.new.per_month") %></span></div>
       <ul class="pricing-features">
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.instruments", count: @instrument_count) %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.indicators", count: @indicator_count) %></li>
@@ -32,7 +32,7 @@
 
     <div class="pricing-card pricing-card-pro">
       <h2 class="pricing-plan-name"><%= t("subscriptions.new.pro.name") %></h2>
-      <div class="pricing-price">$9<span><%= t("subscriptions.new.per_month") %></span></div>
+      <div class="pricing-price"><%= arena_money(9) %><span><%= t("subscriptions.new.per_month") %></span></div>
       <p class="text-muted text-sm"><%= t("subscriptions.new.pro.tagline") %></p>
       <ul class="pricing-features">
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.alerts") %></li>

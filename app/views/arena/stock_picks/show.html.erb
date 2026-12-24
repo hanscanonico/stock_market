@@ -4,7 +4,7 @@
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= t("arena.stock_picks.headline") %></h1>
+    <h1 class="arena-title"><%= whole_words(t("arena.stock_picks.headline")) %></h1>
     <p class="arena-lead"><%= arena_stock_picks_lead(@page) %></p>
     <p>
       <%= arena_stock_picks_record(@page.record) %>

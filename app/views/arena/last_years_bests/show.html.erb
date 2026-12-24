@@ -6,7 +6,7 @@
 <div class="container mt-6">
   <p class="text-sm mb-2"><%= link_to t("arena.examples.back"), arena_examples_path %></p>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= headline %></h1>
+    <h1 class="arena-title"><%= whole_words(headline) %></h1>
     <p class="arena-lead"><%= arena_last_years_best_answer(@page) %></p>
     <p><%= t("arena.last_years_best.beat", beat: @page.beat, total: @page.total, last_third: @page.last_third) %></p>
     <p class="text-muted">
