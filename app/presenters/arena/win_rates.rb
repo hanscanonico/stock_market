@@ -6,7 +6,10 @@ module Arena
     SYMBOL = "SPY"
     LIMITS = [0, 35, 50, 70, 100].freeze # in percent; a rate on a limit belongs below it
     # +kept+ and +invested+ are medians: the final amount in percent of what holding left, and the days invested.
-    Band = Data.define(:from, :to, :total, :won, :kept, :invested)
+    Band = Data.define(:from, :to, :total, :won, :lost, :kept, :invested) do
+      def beat_pct = won * 100.0 / total
+      def lost_pct = lost * 100.0 / total
+    end
 
     # +results+ are stored tests on a single asset.
     def initialize(results)
@@ -48,7 +51,8 @@ module Arena
     def tally(results) = { total: results.size, won: results.count(&:beat_holding?) }
 
     def band(from, to, results)
-      Band.new(from: from, to: to, **tally(results), kept: Median.of(results.filter_map(&:share_of_holding_pct)),
+      Band.new(from: from, to: to, **tally(results), lost: results.count(&:lost?),
+               kept: Median.of(results.filter_map(&:share_of_holding_pct)),
                invested: Median.of(results.filter_map { |result| result.trade_record.days_invested_pct }))
     end
   end

@@ -1,0 +1,13 @@
+<%# locals: (rates:) %>
+<h2 class="text-lg font-semibold mb-3"><%= t("arena.buy_and_hold.strategy.heading", stocks: arena_count(rates.stocks)) %></h2>
+<p class="text-muted mb-3">
+  <%= t("arena.buy_and_hold.scope", from: arena_date(rates.starts_on), to: arena_date(rates.data_through)) %>
+</p>
+<p class="mb-3"><%= arena_win_rate_bands_answer(rates.bands) %> <%= arena_win_rate_losses(rates) %></p>
+<%= render "stock_bands", bands: rates.bands %>
+<p class="text-sm text-muted mb-6"><%= t("arena.win_rate.bands.note") %></p>
+
+<h2 class="text-lg font-semibold mb-3"><%= t("arena.buy_and_hold.strategies.heading") %></h2>
+<%= render "strategies", rates: rates %>
+<p class="text-sm text-muted mb-3"><%= t("arena.win_rate.on_stocks.note", stake: arena_money(Arena::Backtest::STAKE)) %></p>
+<p class="text-sm mb-6"><%= link_to t("arena.studies.download"), arena_study_file_path("buy-and-hold") %></p>

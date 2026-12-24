@@ -22,8 +22,42 @@ module ArenaWinRatesHelper
   end
 
   def arena_win_rate_answer(page)
+    return arena_win_rate_stocks_answer(page.on_stocks) if page.on_stocks
+
     often, seldom = page.rates.tallies
     "#{t('arena.win_rate.often', **often)} #{t('arena.win_rate.seldom', **seldom)}"
+  end
+
+  def arena_win_rate_scope(page)
+    return arena_win_rate_assets(page) unless page.on_stocks
+
+    t("arena.win_rate.on_stocks.scope", strategies: page.templates.size, assets: page.symbols.size,
+                                        stocks: arena_count(page.on_stocks.stocks))
+  end
+
+  def arena_win_rate_assets(page)
+    t("arena.win_rate.scope", strategies: page.templates.size, assets: page.symbols.size,
+                              from: arena_date(page.starts_on), to: arena_date(page.data_through))
+  end
+
+  def arena_win_rate_stocks_answer(rates)
+    t("arena.win_rate.on_stocks.answer", stocks: arena_count(rates.stocks), often: arena_share(rates.often.beat_pct),
+                                         seldom: arena_share(rates.seldom.beat_pct))
+  end
+
+  def arena_win_rate_drops(page)
+    t(page.on_stocks ? "arena.win_rate.on_stocks.drops" : "arena.win_rate.why.drops",
+      calmer: arena_count(page.widest.calmer), total: arena_count(page.widest.total))
+  end
+
+  def arena_win_rate_left_out(page)
+    t(page.on_stocks ? "arena.win_rate.on_stocks.closed" : "arena.win_rate.method.closed",
+      count: Arena::Backtest::MIN_CLOSED_TRADES)
+  end
+
+  def arena_win_rate_losses(rates)
+    t("arena.win_rate.on_stocks.lost", often: arena_share(rates.often.lost_pct),
+                                       seldom: arena_share(rates.seldom.lost_pct))
   end
 
   # What the strategy that wins least often makes and loses on a trade.

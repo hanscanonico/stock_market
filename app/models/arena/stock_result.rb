@@ -59,5 +59,15 @@ module Arena
     # Both compared as shown.
     def beat_holding? = became > holding_value.round
     def fell_less? = max_drawdown_pct.round(1) > holding_max_drawdown_pct.round(1)
+    def lost? = became < Backtest::STAKE
+
+    # The final amount, in percent of what holding left.
+    def share_of_holding_pct = final_value * 100 / holding_value
+
+    # Without the average win and loss, which the study doesn't keep.
+    def trade_record
+      @trade_record ||= TradeRecord.new(closed_trades_count:, winning_trades_count:, days_invested_pct:,
+                                        average_win_pct: nil, average_loss_pct: nil)
+    end
   end
 end

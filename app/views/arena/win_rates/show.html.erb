@@ -1,6 +1,6 @@
 <% rates = @page.rates %>
 <% headline = t("arena.win_rate.headline") %>
-<% set_seo(title: t("arena.win_rate.seo.title", total: rates.total), description: arena_win_rate_answer(@page),
+<% set_seo(title: t("arena.win_rate.seo.title", total: arena_count(@page.widest.total)), description: arena_win_rate_answer(@page),
            canonical: arena_win_rate_url, noindex: false) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
@@ -9,24 +9,26 @@
   <header class="arena-header mb-6">
     <h1 class="arena-title"><%= headline %></h1>
     <p class="arena-lead"><%= arena_win_rate_answer(@page) %></p>
-    <p class="text-muted">
-      <%= t("arena.win_rate.scope", strategies: @page.templates.size, assets: @page.symbols.size,
-                                    from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
-    </p>
+    <p class="text-muted"><%= arena_win_rate_scope(@page) %></p>
     <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
     <%= render "shared/share_button" %>
   </header>
 
-  <h2 class="text-lg font-semibold mb-3"><%= t("arena.win_rate.bands.heading") %></h2>
-  <% if (answer = arena_win_rate_bands_answer(rates.bands)) %><p class="mb-3"><%= answer %></p><% end %>
-  <%= render "bands", bands: rates.bands %>
-  <p class="text-sm text-muted mb-6"><%= t("arena.win_rate.bands.note") %></p>
+  <% if @page.on_stocks %>
+    <%= render "on_stocks", rates: @page.on_stocks %>
+  <% else %>
+    <h2 class="text-lg font-semibold mb-3"><%= t("arena.win_rate.bands.heading") %></h2>
+    <% if (answer = arena_win_rate_bands_answer(rates.bands)) %><p class="mb-3"><%= answer %></p><% end %>
+    <%= render "bands", bands: rates.bands %>
+    <p class="text-sm text-muted mb-6"><%= t("arena.win_rate.bands.note") %></p>
+  <% end %>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.win_rate.one_asset.heading") %></h2>
   <% if (extremes = arena_win_rate_extremes(rates)) %><p class="mb-3"><%= extremes %></p><% end %>
   <%= render "one_asset", rows: rates.rows, holding: @page.holding %>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.win_rate.every_test.heading") %></h2>
+  <% if @page.on_stocks %><p class="text-sm text-muted mb-3"><%= arena_win_rate_assets(@page) %></p><% end %>
   <p class="text-sm text-muted mb-3"><%= t("arena.win_rate.every_test.legend", count: Arena::Backtest::MIN_CLOSED_TRADES) %></p>
   <%= render "every_test", page: @page %>
   <p class="text-sm mb-6"><%= link_to t("arena.studies.download"), arena_study_file_path("single-asset") %></p>
@@ -36,12 +38,13 @@
     <p><%= t("arena.win_rate.why.size") %> <%= arena_win_rate_sizes(rates) %></p>
     <p><%= t("arena.win_rate.why.break_even") %></p>
     <p><%= t("arena.win_rate.why.cash") %></p>
-    <p><%= t("arena.win_rate.why.drops", calmer: rates.calmer, total: rates.total) %></p>
+    <p><%= arena_win_rate_drops(@page) %></p>
 
     <h2 class="text-lg font-semibold mt-6 mb-3"><%= t("arena.stop_loss.method.heading") %></h2>
     <ul class="arena-rulebook">
       <li><%= t("arena.win_rate.method.won", stake: arena_money(Arena::Backtest::STAKE)) %></li>
-      <li><%= t("arena.win_rate.method.closed", count: Arena::Backtest::MIN_CLOSED_TRADES) %></li>
+      <li><%= arena_win_rate_left_out(@page) %></li>
+      <% if @page.on_stocks %><li><%= t("arena.buy_and_hold.method.missing") %></li><% end %>
       <li><%= t("arena.stop_loss.method.limits") %></li>
     </ul>
   </div>

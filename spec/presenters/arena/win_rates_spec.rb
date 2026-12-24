@@ -59,7 +59,7 @@ RSpec.describe Arena::WinRates do
       store(key, winning_trades_count: won, total_return_pct: made, benchmark_return_pct: 5, days_invested_pct: won * 10)
     end
 
-    expect(rates.bands.map { |band| band.to_h.values }).to eq([[0, 35, 1, 1, 200, 30], [35, 50, 2, 0, 75, 50],
-                                                               [70, 100, 1, 0, 100, 100]])
+    expect(rates.bands.map { |band| band.to_h.values }).to eq([[0, 35, 1, 1, 0, 200, 30], [35, 50, 2, 0, 1, 75, 50],
+                                                               [70, 100, 1, 0, 0, 100, 100]])
   end
 end
