@@ -1,0 +1,31 @@
+.floating-price-button[hidden] {
+  display: none;
+}
+
+.floating-price {
+  margin: 0;
+  padding: var(--space-4);
+  background: var(--paper);
+}
+
+.floating-price .asset-hero {
+  margin: 0;
+}
+
+.floating-price .asset-name {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.floating-price .asset-price {
+  font-size: 32px;
+}
+
+.floating-price .price-and-chart {
+  grid-template-columns: 1fr;
+}
+
+.floating-price .asset-price-meta:not(:has(.live-quote-status), .extended-hours),
+.floating-price :is(.asset-tags, .asset-delta-meta, .asset-hero-caption, .chart-periods, .day-chart-slider, .day-chart-mark, .day-chart-caption) {
+  display: none;
+}

@@ -45,6 +45,8 @@ many requests could get the server refused.
   served with. A script that hides its name isn't told apart: the limits below cover it.
 - **A hidden tab doesn't ask**, except an instrument page whose price moves: its tab shows the price instead
   of the title, fetched once a minute for an hour.
+- **The floating window of an instrument page counts as the page on screen**: it shows a copy of the price above other
+  programs, so the page behind it keeps its usual pace until the window or the page is closed.
 - **On instrument pages, in the lists, beside alerts, on comparison pages, above the history of the indexes, in
   simulations that run up to today, and in the strip of main markets above the home page.** The strip's six markets take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and

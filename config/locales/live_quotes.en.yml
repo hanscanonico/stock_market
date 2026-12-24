@@ -1,5 +1,8 @@
 en:
   live_quotes:
+    floating:
+      open: "Floating window"
+      title: "Keep this price in a small window above your other programs"
     status:
       live: "Live"
       delayed: "Delayed"

@@ -19,13 +19,14 @@
            key: "asset_seo_banner_dismissed",
            text: t("seo.asset_intro.#{@show.asset.category}", name: @show.asset.processed_name, symbol: @show.asset.symbol) %>
 
-<div class="asset-detail container">
+<div class="asset-detail container" data-controller="floating-price">
 
   <div class="asset-topbar">
     <%= link_to t("assets.show.back"), instruments_path, class: "asset-breadcrumb" %>
     <div class="asset-topbar-actions">
       <%= render "shared/watchlist_toggle", asset: @show.asset %>
       <%= render "shared/share_button" %>
+      <%= floating_price_button %>
       <% if @show.testable? %>
         <%= link_to t("assets.show.test_strategy"), new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
       <% end %>
@@ -41,7 +42,7 @@
     <p class="alert alert-warning asset-fate"><%= @show.fate_notice %></p>
   <% end %>
 
-  <div class="asset-hero">
+  <div class="asset-hero" data-floating-price-target="price">
     <div class="asset-tags">
       <span class="asset-tag-sym"><%= @show.asset.symbol %></span>
       <span class="asset-tag-dot"></span>

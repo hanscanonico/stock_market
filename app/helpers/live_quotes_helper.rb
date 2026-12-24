@@ -60,6 +60,8 @@ module LiveQuotesHelper
     t("live_quotes.largest.#{move}", since: since.change ? largest_day(since) : first_month(since))
   end
 
+  def floating_price_button = (render "live_quotes/floating_button" if LiveQuotes::Board.enabled?)
+
   # For the title of the page's tab, while another one is on screen.
   def tab_price(live)
     return unless live.moving? && live.change

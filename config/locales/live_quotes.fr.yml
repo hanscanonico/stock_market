@@ -1,5 +1,8 @@
 fr:
   live_quotes:
+    floating:
+      open: "Fenêtre flottante"
+      title: "Garder ce cours dans une petite fenêtre, au-dessus de vos autres programmes"
     status:
       live: "En direct"
       delayed: "Différé"

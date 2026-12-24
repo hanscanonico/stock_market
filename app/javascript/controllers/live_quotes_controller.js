@@ -24,7 +24,7 @@ export default class extends Controller {
 
   resume() {
     clearTimeout(this.timer)
-    if (document.hidden) {
+    if (this.outOfSight) {
       this.leftAt = Date.now()
       this.askAgainIn(OUT_OF_SIGHT)
     } else {
@@ -40,17 +40,22 @@ export default class extends Controller {
 
   async update() {
     if (document.documentElement.hasAttribute("data-turbo-preview")) return
-    if (document.hidden && !this.followed) return
+    if (this.outOfSight && !this.followed) return
 
     const seconds = await this.ask()
     if (!this.element.isConnected || !seconds) return
 
-    this.askAgainIn(document.hidden && seconds > AWAITED ? Math.max(seconds, OUT_OF_SIGHT) : seconds)
+    this.askAgainIn(this.outOfSight && seconds > AWAITED ? Math.max(seconds, OUT_OF_SIGHT) : seconds)
   }
 
   askAgainIn(seconds) {
     clearTimeout(this.timer)
     this.timer = setTimeout(() => this.update(), seconds * 1000)
+  }
+
+  // The floating window shows the prices of a page that isn't on screen itself.
+  get outOfSight() {
+    return document.hidden && !window.documentPictureInPicture?.window
   }
 
   get followed() {

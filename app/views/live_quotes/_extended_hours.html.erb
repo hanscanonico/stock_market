@@ -1,5 +1,5 @@
 <% if (extended = live.extended) %>
-  <p class="asset-price-meta">
+  <p class="asset-price-meta extended-hours">
     <%= t("live_quotes.extended.#{extended.session}") %>
     <%= tag.span instrument_price(live.asset, extended.price), class: "extended-hours-price" unless extended.futures? %>
     <%= t("live_quotes.extended.change", change: signed_change(live.extended_change)) %>
