@@ -51,6 +51,26 @@ RSpec.describe Indicators::CmfCalculatorService do
       end
     end
 
+    context "with bars that can be followed on paper" do
+      # Money flow multipliers of 0.5, -1 and 1, then a day without a range: 0.
+      let(:values) do
+        build_values([{ high: 104, low: 100, close: 103, volume: 100 }, { high: 104, low: 100, close: 100, volume: 300 },
+                      { high: 104, low: 100, close: 104, volume: 200 }, { high: 104, low: 104, close: 104, volume: 400 }])
+      end
+
+      it "divides the money flow of the last days by their volume" do
+        expect(described_class.call(asset_values: values, period: 2)).to eq(value: [nil, -0.625, -0.2, 200 / 600.0])
+        expect(described_class.call(asset_values: values.last(2), period: 2, warmup_values: values.first(2)))
+          .to eq(value: [-0.2, 200 / 600.0])
+      end
+
+      it "is zero over days without volume" do
+        still = build_values([{ high: 104, low: 100, close: 103, volume: 0 }] * 2)
+
+        expect(described_class.call(asset_values: still, period: 2)).to eq(value: [nil, 0.0])
+      end
+    end
+
     context "extreme cases" do
       context "with close at the high (all buying pressure)" do
         it "returns close to 1.0" do
