@@ -27,6 +27,18 @@ module LiveQuotesHelper
     t("live_quotes.status.daily", date: l(live.date, format: t("live_quotes.short_date")))
   end
 
+  # For the title of the page's tab, while another one is on screen.
+  def tab_price(live)
+    return unless live.moving? && live.change
+
+    asset = live.asset
+    text = t("live_quotes.tab.#{live.status}", price: instrument_price(asset, live.price),
+                                               change: signed_change(live.change, points: asset.rate?),
+                                               name: asset.traded_by_ticker? ? asset.symbol : asset.processed_name)
+    tag.span(hidden: true, data: { controller: "tab-price", tab_price_text_value: text, live_quotes_target: "tabPrice",
+                                   action: "visibilitychange@document->tab-price#swap" })
+  end
+
   def market_name(asset) = t("live_quotes.markets.#{asset.symbol.gsub(/\W/, '').downcase}")
 
   def live_quote_time(local_time)

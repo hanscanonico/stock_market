@@ -2,9 +2,14 @@ import { Controller } from "@hotwired/stimulus"
 import { Turbo } from "@hotwired/turbo-rails"
 
 const AFTER_AN_ERROR = 60
+const AWAITED = 2
+const OUT_OF_SIGHT = 60
+const FOLLOWED_FOR = 60 * 60 * 1000
 
-// Asks for the current price while the page is on screen. The server says when to ask again.
+// Asks for the current price while the page is on screen. The server says when to ask again. A price shown in the
+// tab's title is followed out of sight too, once a minute for an hour.
 export default class extends Controller {
+  static targets = ["tabPrice"]
   static values = { url: String }
 
   connect() {
@@ -17,17 +22,31 @@ export default class extends Controller {
 
   resume() {
     clearTimeout(this.timer)
-    this.update()
+    if (document.hidden) {
+      this.leftAt = Date.now()
+      this.askAgainIn(OUT_OF_SIGHT)
+    } else {
+      this.update()
+    }
   }
 
   async update() {
-    if (document.hidden || document.documentElement.hasAttribute("data-turbo-preview")) return
+    if (document.documentElement.hasAttribute("data-turbo-preview")) return
+    if (document.hidden && !this.followed) return
 
     const seconds = await this.ask()
-    if (this.element.isConnected && seconds > 0) {
-      clearTimeout(this.timer)
-      this.timer = setTimeout(() => this.update(), seconds * 1000)
-    }
+    if (!this.element.isConnected || !seconds) return
+
+    this.askAgainIn(document.hidden && seconds > AWAITED ? Math.max(seconds, OUT_OF_SIGHT) : seconds)
+  }
+
+  askAgainIn(seconds) {
+    clearTimeout(this.timer)
+    this.timer = setTimeout(() => this.update(), seconds * 1000)
+  }
+
+  get followed() {
+    return this.hasTabPriceTarget && Date.now() - this.leftAt < FOLLOWED_FOR
   }
 
   async ask() {
