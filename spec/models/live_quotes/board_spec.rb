@@ -144,6 +144,18 @@ RSpec.describe LiveQuotes::Board do
       expect(kept).to be_empty
     end
 
+    it "is kept as long if it comes again before the opening, with the hours of the next session", :aggregate_failures do
+      travel_to(closed_at + 1.hour)
+      publish(closed("AAPL"))
+      travel_to(closed_at + 12.5.hours)
+      2.times { publish(closed("AAPL", opens_at: closed_at + 17.5.hours, closes_at: closed_at + 24.hours)) }
+
+      travel_to(closed_at + 14.9.hours)
+      expect(kept).to eq(%w[AAPL])
+      travel_to(closed_at + 15.1.hours)
+      expect(kept).to be_empty
+    end
+
     it "is kept half an hour if it is asked for once the 15 hours are over" do
       travel_to(closed_at + 16.hours)
       publish(closed("AAPL"))

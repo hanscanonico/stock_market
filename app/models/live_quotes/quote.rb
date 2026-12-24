@@ -49,6 +49,13 @@ module LiveQuotes
     # The last price of the session, which asking again can't change.
     def settled? = fetched_at > closes_at + Quote::LONGEST_DELAY
 
+    # Nil while the price can change. Before an opening, the source gives the last one with the coming session's hours.
+    def closed_at
+      return closes_at if settled?
+
+      at if fetched_at < opens_at
+    end
+
     # Too early for a line, all the more so on a delayed exchange.
     def just_opened?(now) = now.between?(opens_at, opens_at + Quote::SLOWEST_START)
 

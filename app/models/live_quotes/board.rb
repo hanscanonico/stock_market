@@ -67,7 +67,7 @@ module LiveQuotes
       private
 
       def kept_until(quote, now)
-        [now + KEPT_FOR, (quote.closes_at + CLOSING_PRICE_KEPT_FOR if quote.settled?)].compact.max
+        [now + KEPT_FOR, quote.closed_at&.+(CLOSING_PRICE_KEPT_FOR)].compact.max
       end
 
       # A symbol the source left out isn't asked for again at once.

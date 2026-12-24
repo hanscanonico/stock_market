@@ -112,7 +112,7 @@ module LiveQuotes
       hours if hours&.at && hours.at > @quote.at
     end
 
-    # For lists, which don't date it: on another day, or if newer ones have come since, the date of the close says more.
+    # For lists, which don't date it: on another day, or once it may have moved, the date of the close says more.
     def extended_today
       return if extended.nil? || @quote.extended_outdated?(@now)
 
