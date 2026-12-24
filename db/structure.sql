@@ -1510,7 +1510,8 @@ CREATE TABLE public.users (
     signup_medium character varying,
     signup_campaign character varying,
     signup_landing_path character varying,
-    locale character varying
+    locale character varying,
+    claude_emails_through date
 );
 
 
@@ -2904,6 +2905,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224040000'),
 ('20261224000000'),
 ('20261223230000'),
 ('20261223220000'),

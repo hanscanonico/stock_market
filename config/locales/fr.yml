@@ -183,6 +183,7 @@ fr:
           arena_follows:
             one: "Un email à chaque achat ou vente d'une stratégie testée, pour %{count} stratégie"
             other: "Un email à chaque achat ou vente d'une stratégie testée, pour %{count} stratégies"
+          claude_emails: "Un email quand Claude achète ou vend dans l'Alpha Arena"
           backtests:
             one: "%{count} backtest de stratégie par jour"
             other: "%{count} backtests de stratégies par jour"

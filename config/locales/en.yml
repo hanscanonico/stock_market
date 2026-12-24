@@ -145,6 +145,7 @@ en:
           arena_follows:
             one: "An email each time a tested strategy buys or sells, for %{count} strategy"
             other: "An email each time a tested strategy buys or sells, for %{count} strategies"
+          claude_emails: "An email when Claude buys or sells in the Alpha Arena"
           backtests:
             one: "%{count} strategy backtest per day"
             other: "%{count} strategy backtests per day"

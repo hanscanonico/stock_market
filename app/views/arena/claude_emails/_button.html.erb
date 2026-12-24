@@ -1,0 +1,10 @@
+<%# locals: () %>
+<% if current_user&.claude_emails? %>
+  <span class="text-sm"><%= t("arena.claude_emails.following") %></span>
+  <%= button_to t("arena.claude_emails.stop"), arena_claude_emails_path, method: :delete, class: "btn btn-outline btn-sm" %>
+<% elsif user_signed_in? %>
+  <%= button_to t("arena.claude_emails.start"), arena_claude_emails_path, class: "btn btn-primary btn-sm arena-follow" %>
+<% else %>
+  <%# A form, as crawlers don't send them. %>
+  <%= button_to t("arena.claude_emails.start"), new_arena_claude_emails_path, method: :get, class: "btn btn-primary btn-sm arena-follow" %>
+<% end %>

@@ -1,0 +1,24 @@
+en:
+  arena:
+    claude_emails:
+      heading: "What Claude buys and sells"
+      start: "Email me when Claude buys or sells"
+      following: "We email you when Claude buys or sells."
+      stop: "Stop these emails"
+      started: "Done. We'll email you around 12:00 UTC on the days that Claude buys or sells."
+      stopped: "You won't get these emails anymore."
+      signup: "Create a free account to get these emails. You'll come back to this page to switch them on."
+    claude_mailer:
+      moves:
+        bought: "Claude bought %{assets}"
+        sold: "Claude sold %{assets}"
+        more:
+          one: "%{assets} and %{count} more"
+          other: "%{assets} and %{count} more"
+        intro: "What the Claude agents of the Alpha Arena did on %{date}, with fake money:"
+        reasons: "Under each one, the reason that one of its buyers gave."
+        agents:
+          one: "%{count} agent"
+          other: "%{count} agents"
+        see: "See everything that Claude holds"
+        hypothetical: "This is a public test with fake money. It isn't advice to buy or sell."

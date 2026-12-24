@@ -58,6 +58,11 @@ module Arena
     def bought = @bought ||= by_asset(holders(positions) - holders(positions_before))
     def sold = @sold ||= by_asset(holders(positions_before) - holders(positions))
 
+    def reason_that_day(asset, agents)
+      given = note(asset, agents)
+      given.reason if given&.on == traded_on
+    end
+
     # Everything that Claude ever bought here, beside the purchases made at random.
     def record = @record ||= ClaudePage.build
 

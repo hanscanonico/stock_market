@@ -16,4 +16,9 @@
   <% end %>
 
   <%= render "arena/follows/list", follows: @follows %>
+
+  <section class="mt-8" id="claude-emails">
+    <h2 class="text-xl font-semibold mb-3"><%= link_to t("arena.claude_emails.heading"), arena_stock_picks_path %></h2>
+    <div class="flex flex-wrap items-center gap-2"><%= render "arena/claude_emails/button" %></div>
+  </section>
 </div>

@@ -20,6 +20,7 @@
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.saved_screeners", count: @free_saved_screener_limit) %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.arena", count: @free_agent_limit) %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.arena_follows", count: @free_follow_limit) %></li>
+        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.claude_emails") %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.backtests", count: @free_backtest_limit) %></li>
       </ul>
       <% if user_signed_in? %>
