@@ -21,7 +21,7 @@ RSpec.describe "The page about stock alerts" do
       within("footer") { click_link "Stock alerts" }
 
       expect(page).to have_current_path("/stock-alerts")
-      expect(page).to have_css("nav.navbar a[href='/stock-alerts'][aria-current=page]", text: "Alerts")
+      expect(page).to have_css(".navbar a[href='/stock-alerts'][aria-current=page]", text: "Alerts")
       expect(page).to have_text("at the close of Dec 18, 2026")
       expect(example("RSI falls below 30")).to have_text("1 stock met it:").and have_link("DROP", href: "/instruments/DROP")
       expect(example("RSI rises above 70")).to have_text("No stock we follow met it.")
@@ -81,7 +81,7 @@ RSpec.describe "The page about stock alerts" do
   it "sends a signed-in user to the alert form", :aggregate_failures do
     login_as create(:user), scope: :user
     visit "/stock-alerts"
-    expect(page).to have_css("nav.navbar a[href='/indicator_alerts']", text: "Alerts")
+    expect(page).to have_css(".navbar a[href='/indicator_alerts']", text: "Alerts")
     within("main") { click_link "New indicator alert", match: :first }
 
     expect(page).to have_current_path(new_indicator_alert_path)

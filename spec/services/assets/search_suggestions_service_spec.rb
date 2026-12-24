@@ -27,6 +27,10 @@ RSpec.describe Assets::SearchSuggestionsService do
     expect(["euro/dollar", "dollar euro", "eur/usd"].map { |query| symbols(query) }).to all(eq(%w[EURUSD=X]))
   end
 
+  it "leaves out the words for a price or a share", :aggregate_failures do
+    expect(["apple stock", "price of apple", "action apple", "cours de bourse d'apple"].map { |query| symbols(query) }).to all(eq(%w[AAPL]))
+  end
+
   it "shows what the same search finds in every category, however short" do
     expect(%w[nvi KO].map { |query| symbols(query) }).to eq([%w[NVDA], %w[KO]])
   end

@@ -1,5 +1,6 @@
 import { Controller } from "@hotwired/stimulus"
 
+// The menus of the bar, one open at a time. Each button names its own in aria-controls.
 export default class extends Controller {
   static targets = ["toggle"]
   static classes = ["open"]
@@ -8,31 +9,39 @@ export default class extends Controller {
     this.close()
   }
 
-  get isOpen() {
-    return this.element.classList.contains(this.openClass)
-  }
-
-  toggle() {
-    this.setOpen(!this.isOpen)
+  toggle({ currentTarget }) {
+    const open = currentTarget !== this.openToggle
+    this.close()
+    this.setOpen(currentTarget, open)
   }
 
   close() {
-    this.setOpen(false)
+    this.toggleTargets.forEach((toggle) => this.setOpen(toggle, false))
   }
 
   dismiss() {
-    if (!this.isOpen) return
+    const toggle = this.openToggle
+    if (!toggle) return
 
     this.close()
-    this.toggleTarget.focus()
+    toggle.focus()
   }
 
-  closeOutside(event) {
-    if (!this.element.contains(event.target)) this.close()
+  closeOutside({ target }) {
+    const toggle = this.openToggle
+    if (toggle && ![toggle, this.menuOf(toggle)].some((part) => part.contains(target))) this.close()
   }
 
-  setOpen(open) {
-    this.element.classList.toggle(this.openClass, open)
-    this.toggleTarget.setAttribute("aria-expanded", String(open))
+  get openToggle() {
+    return this.toggleTargets.find((toggle) => toggle.getAttribute("aria-expanded") === "true")
+  }
+
+  menuOf(toggle) {
+    return document.getElementById(toggle.getAttribute("aria-controls"))
+  }
+
+  setOpen(toggle, open) {
+    toggle.setAttribute("aria-expanded", String(open))
+    this.menuOf(toggle).classList.toggle(this.openClass, open)
   }
 }

@@ -13,8 +13,6 @@
 <%= breadcrumb_json_ld({ SeoHelper::SITE_NAME => root_url, t("nav.assets") => instruments_url },
                        "#{@show.asset.processed_name} (#{@show.asset.symbol})") %>
 
-<%= render "shared/masthead" %>
-
 <%= render "shared/seo_banner",
            key: "asset_seo_banner_dismissed",
            text: t("seo.asset_intro.#{@show.asset.category}", name: @show.asset.processed_name, symbol: @show.asset.symbol) %>

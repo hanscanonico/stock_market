@@ -153,7 +153,7 @@ RSpec.describe SymbolsNames do
 
     it "defines IndexNames::NAMES" do
       expect(SymbolsNames::IndexNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::IndexNames::NAMES["^GSPC"]).to eq({ name: "S&P 500", currency: "USD" })
+      expect(SymbolsNames::IndexNames::NAMES["^GSPC"]).to eq({ name: "S&P 500", aka: "SP500", currency: "USD" })
     end
 
     it "defines CryptoNames::NAMES" do

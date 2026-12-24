@@ -1,0 +1,21 @@
+<div class="navbar-search" data-controller="quick-search" data-quick-search-url-value="<%= search_path %>"
+     data-action="click@document->quick-search#closeOutside focusin@document->quick-search#closeOutside turbo:before-cache@document->quick-search#clear pagehide@window->quick-search#clear">
+  <button type="button" class="navbar-toggle"
+          aria-controls="navbar-search" aria-expanded="false" aria-label="<%= t("quick_search.open") %>"
+          data-nav-menu-target="toggle" data-action="nav-menu#toggle quick-search#focus">
+    <%= render "shared/search_icon", size: 22 %>
+  </button>
+  <%= form_with url: search_path, method: :get, id: "navbar-search", class: "navbar-search-form", html: { role: "search" },
+                data: { action: "submit->quick-search#close" } do |f| %>
+    <%= render "shared/search_icon", size: 18 %>
+    <%= f.text_field :q, id: "navbar-search-field", class: "form-input navbar-search-field", placeholder: t("quick_search.placeholder"),
+                         autocomplete: "off", autocapitalize: "off", autocorrect: "off", spellcheck: false, enterkeyhint: "search", role: "combobox",
+                         aria: { label: t("quick_search.label"), autocomplete: "list", expanded: false, controls: "quick-search-options" },
+                         data: { quick_search_target: "field",
+                                 action: "input->quick-search#type focus->quick-search#suggest keydown.down->quick-search#next:prevent " \
+                                         "keydown.up->quick-search#previous:prevent keydown.enter->quick-search#follow keydown.esc->quick-search#dismiss" } %>
+    <%= turbo_frame_tag "quick_search", target: "_top", hidden: true, class: "quick-search",
+                                        data: { quick_search_target: "suggestions", turbo_prefetch: false, action: "click->quick-search#close" } %>
+    <p class="navbar-search-status" role="status" data-quick-search-target="status"></p>
+  <% end %>
+</div>

@@ -1,35 +1,11 @@
-<nav class="navbar" data-controller="nav-menu" data-nav-menu-open-class="navbar--open"
+<div class="navbar" data-controller="nav-menu" data-nav-menu-open-class="is-open"
      data-action="keydown.esc@document->nav-menu#dismiss click@document->nav-menu#closeOutside turbo:before-cache@document->nav-menu#close pagehide@window->nav-menu#close">
-  <div class="navbar-container container flex items-center flex-between">
-    <div class="flex items-center">
+  <header class="navbar-bar">
+    <div class="navbar-container container">
       <%= link_to root_path, class: "navbar-logo wordmark" do %>
         <span class="navbar-logo-text">Vantage<span class="wordmark-accent">Ledger</span></span>
       <% end %>
-    </div>
-    <div class="navbar-menu flex items-center gap-6">
-      <button type="button" class="navbar-toggle"
-              aria-controls="navbar-links" aria-expanded="false" aria-label="<%= t("nav.menu") %>"
-              data-nav-menu-target="toggle" data-action="nav-menu#toggle">
-        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-          <line x1="4" y1="7" x2="20" y2="7" />
-          <line x1="4" y1="12" x2="20" y2="12" />
-          <line x1="4" y1="17" x2="20" y2="17" />
-        </svg>
-      </button>
-      <div class="navbar-nav flex items-center gap-2" id="navbar-links">
-        <%= nav_link_to t("nav.assets"), instruments_path, active: request.path == instruments_path || request.path == root_path %>
-        <%= nav_link_to t("market_statistics.nav"), market_statistics_path, active: statistics_section? %>
-        <%= nav_link_to t("nav.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
-        <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>
-        <%= nav_link_to t("nav.alerts"), alerts_nav_path, active: request.path.start_with?(alerts_nav_path), data: { turbo_prefetch: false } %>
-        <%= nav_link_to t("nav.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
-        <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.include?("/alpha-arena") %>
-        <% if user_signed_in? %>
-          <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
-        <% else %>
-          <%= nav_link_to t("nav.pricing"), new_subscription_path, active: request.path == new_subscription_path %>
-        <% end %>
-      </div>
+      <%= render "shared/navbar_search" %>
       <div class="navbar-auth flex items-center gap-3">
         <% if user_signed_in? %>
           <div class="navbar-dropdown" data-controller="dropdown" data-action="turbo:before-cache@document->dropdown#close pagehide@window->dropdown#close">
@@ -50,7 +26,7 @@
                 <% end %>
               </div>
               <% unless current_user.pro? %>
-                <div class="px-4 pb-2">
+                <div class="px-4 pt-3 pb-1">
                   <%= paywall_link_to class: "btn btn-upgrade btn-sm", data: { turbo_frame: "_top" } do %>
                     ✦ <%= t("nav.upgrade") %>
                   <% end %>
@@ -70,6 +46,32 @@
           <%= link_to t("nav.sign_up"), new_user_registration_path, class: "btn btn-primary btn-sm" %>
         <% end %>
       </div>
+      <button type="button" class="navbar-toggle"
+              aria-controls="navbar-links" aria-expanded="false" aria-label="<%= t("nav.menu") %>"
+              data-nav-menu-target="toggle" data-action="nav-menu#toggle">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
     </div>
-  </div>
-</nav>
+  </header>
+  <nav class="navbar-nav" id="navbar-links" aria-label="<%= t("nav.menu") %>">
+    <div class="navbar-links container">
+      <%= nav_link_to t("nav.assets"), instruments_path, active: request.path == instruments_path || request.path == root_path %>
+      <%= nav_link_to t("market_statistics.nav"), market_statistics_path, active: statistics_section? %>
+      <%= nav_link_to t("nav.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
+      <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>
+      <%= nav_link_to t("nav.alerts"), alerts_nav_path, active: request.path.start_with?(alerts_nav_path), data: { turbo_prefetch: false } %>
+      <%= nav_link_to t("nav.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
+      <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.include?("/alpha-arena") %>
+      <% if user_signed_in? %>
+        <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
+      <% else %>
+        <%= nav_link_to t("nav.pricing"), new_subscription_path, active: request.path == new_subscription_path %>
+        <%= link_to t("nav.sign_in"), new_user_session_path, class: "navbar-link navbar-link-on-phones" %>
+      <% end %>
+    </div>
+  </nav>
+</div>

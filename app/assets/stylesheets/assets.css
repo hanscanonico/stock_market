@@ -1,39 +1,3 @@
-.masthead {
-  background: var(--paper-soft);
-  border-bottom: var(--border-width-3) double var(--ink);
-}
-
-.masthead-inner {
-  display: flex;
-  align-items: center;
-  gap: var(--space-4);
-  padding: var(--space-5) var(--space-4);
-}
-
-.masthead-meta {
-  flex: 1;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.masthead-meta-right {
-  text-align: right;
-}
-
-.masthead-wordmark .wordmark {
-  font-size: var(--font-size-sm);
-  letter-spacing: -0.005em;
-  text-transform: none;
-  color: var(--ink);
-}
-
-@media (max-width: 768px) {
-  .masthead-wordmark { display: none; }
-}
-
 .asset-dashboard {
   padding-block: var(--space-5);
   font-family: var(--font-sans);

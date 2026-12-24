@@ -1,0 +1,25 @@
+<%= turbo_frame_tag "quick_search" do %>
+  <div data-quick-search-target="answer" data-status="<%= quick_search_status(@search) %>">
+    <% if @search.guessed? %>
+      <p class="quick-search-note"><%= t("not_found.suggestions") %></p>
+    <% end %>
+    <% if @search.assets.any? %>
+      <div id="quick-search-options" role="listbox" aria-label="<%= t("quick_search.suggestions") %>">
+        <% @search.assets.each do |asset| %>
+          <%= quick_search_option instrument_path(asset.symbol), id: dom_id(asset, :suggested) do %>
+            <span class="quick-search-name truncate"><%= asset.processed_name %></span>
+            <span class="quick-search-category"><%= t("quick_search.categories.#{asset.category}") %></span>
+            <span class="quick-search-symbol"><%= asset.symbol %></span>
+          <% end %>
+        <% end %>
+        <% if @search.more? %>
+          <%= quick_search_option instruments_path(search: @search.query), id: "suggested_all", html_class: "quick-search-all" do %>
+            <%= t("quick_search.all", count: @search.count, query: @search.query) %>
+          <% end %>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="quick-search-note"><%= t("quick_search.none", query: @search.query) %></p>
+    <% end %>
+  </div>
+<% end %>

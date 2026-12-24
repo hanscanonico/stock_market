@@ -10,6 +10,8 @@ Disallow: /up
 Disallow: /watchlist
 Disallow: /alpha-arena/backtests/new?
 Disallow: /fr/alpha-arena/backtests/new?
+Disallow: /search
+Disallow: /fr/search
 Disallow: /*?search=
 Disallow: /*&search=
 Disallow: /*?items=

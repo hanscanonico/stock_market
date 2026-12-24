@@ -8,8 +8,6 @@
   <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: @listing_canonical) %>
 <% end %>
 
-<%= render "shared/masthead", market: t("homepage.market_status", default: nil) %>
-
 <% if @markets&.any? %>
   <section class="market-strip" aria-label="<%= t("live_quotes.markets.title") %>">
     <%= tag.div(class: "container", **live_quotes_attributes("live_markets", live_markets_path)) do %>

@@ -1,0 +1,104 @@
+import { Controller } from "@hotwired/stimulus"
+
+const TYPING_PAUSE = 150
+
+// The focus stays in the field, whose aria-activedescendant names the suggestion that Enter opens.
+export default class extends Controller {
+  static targets = ["field", "suggestions", "answer", "option", "status"]
+  static values = { url: String }
+
+  disconnect() {
+    clearTimeout(this.timer)
+  }
+
+  focus() {
+    this.fieldTarget.focus()
+  }
+
+  type() {
+    // The suggestions on screen answer an earlier text.
+    this.highlight(null)
+    clearTimeout(this.timer)
+    this.timer = setTimeout(() => this.suggest(), TYPING_PAUSE)
+  }
+
+  suggest() {
+    clearTimeout(this.timer)
+    this.timer = null
+    const q = this.fieldTarget.value.trim()
+    if (!q) return this.close()
+
+    this.suggestionsTarget.src = `${this.urlValue}?${new URLSearchParams({ q })}`
+  }
+
+  answerTargetConnected(answer) {
+    this.statusTarget.textContent = answer.dataset.status
+    this.suggestionsTarget.hidden = false
+    this.fieldTarget.setAttribute("aria-expanded", String(this.hasOptionTarget))
+    if (!this.timer) this.highlight(this.optionTargets[0])
+  }
+
+  next() {
+    if (this.suggestionsTarget.hidden) return this.suggest()
+
+    this.move(1)
+  }
+
+  previous() {
+    this.move(-1)
+  }
+
+  follow(event) {
+    if (!this.highlighted) return
+
+    event.preventDefault()
+    this.highlighted.click()
+  }
+
+  dismiss(event) {
+    // On a phone, the same key would also close the field.
+    if (!this.suggestionsTarget.hidden) event.stopPropagation()
+    this.close()
+  }
+
+  closeOutside({ target }) {
+    if (!this.element.contains(target)) this.close()
+  }
+
+  close() {
+    clearTimeout(this.timer)
+    this.timer = null
+    // Turbo drops a request still under way.
+    this.suggestionsTarget.removeAttribute("src")
+    this.suggestionsTarget.hidden = true
+    this.fieldTarget.setAttribute("aria-expanded", "false")
+    this.statusTarget.textContent = ""
+    this.highlight(null)
+  }
+
+  clear() {
+    this.fieldTarget.value = ""
+    this.close()
+    // Back would open the list again as its answer connects.
+    this.suggestionsTarget.replaceChildren()
+  }
+
+  get highlighted() {
+    return this.optionTargets.find((option) => option.getAttribute("aria-selected") === "true")
+  }
+
+  move(step) {
+    const options = this.suggestionsTarget.hidden ? [] : this.optionTargets
+    const start = options.indexOf(this.highlighted)
+    const index = start < 0 && step < 0 ? options.length - 1 : (start + step + options.length) % options.length
+    if (options[index]) this.highlight(options[index])
+  }
+
+  highlight(option) {
+    this.optionTargets.forEach((other) => other.setAttribute("aria-selected", String(other === option)))
+    if (!option) return this.fieldTarget.removeAttribute("aria-activedescendant")
+
+    this.fieldTarget.setAttribute("aria-activedescendant", option.id)
+    option.scrollIntoView({ block: "nearest" })
+  }
+}

@@ -35,12 +35,12 @@ RSpec.describe "Links to a section of the same page", :js do
   end
 
   it "moves within a guide without loading it again, and Back returns to the contents", :aggregate_failures do
-    open_at("/articles/what-is-an-etf", 200)
+    open_at("/articles/what-is-an-etf", 300)
     follow(all(".article-toc-list a")[2])
     expect(page).to have_css("body[data-kept=yes]")
 
     page.go_back
-    wait_for_scroll_to(200)
+    wait_for_scroll_to(300)
     expect(page).to have_current_path(%r{/articles/what-is-an-etf\z}, url: true)
   end
 
