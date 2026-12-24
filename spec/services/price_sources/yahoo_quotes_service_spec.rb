@@ -35,6 +35,43 @@ RSpec.describe PriceSources::YahooQuotesService do
     expect(quote.closes_at).to eq(Time.utc(2026, 12, 23, 21))
   end
 
+  describe "the previous close" do
+    let(:stale) do
+      { "regularMarketPrice" => 7378.44, "chartPreviousClose" => 7349.16, "regularMarketChangePercent" => 0.825,
+        "fulldayPrice" => 7378.44, "fulldayChange" => 60.37, "fulldayChangePercent" => 0.825 }
+    end
+    let(:closed_share) { { "regularMarketPrice" => 342.43, "chartPreviousClose" => 341.54, "regularMarketChangePercent" => 0.261 } }
+
+    def previous_close(**fields)
+      answer("AAPL" => meta.merge(fields.stringify_keys))
+      quotes("AAPL").sole.previous_close
+    end
+
+    it "is that of the last session for an index whose chart starts from an older one" do
+      expect(previous_close(**stale)).to be_within(0.0001).of(7318.07)
+    end
+
+    it "is in pounds for a share quoted in pence" do
+      expect(previous_close(**stale, currency: "GBp")).to be_within(0.0001).of(73.1807)
+    end
+
+    it "is the chart's while a share trades after hours" do
+      expect(previous_close(**closed_share, fulldayPrice: 343.69, fulldayChange: 1.26, fulldayChangePercent: 0.368)).to eq(341.54)
+    end
+
+    it "is the chart's while a share trades after hours at its closing price" do
+      expect(previous_close(**closed_share, fulldayPrice: 342.43, fulldayChange: 0.0, fulldayChangePercent: 0.0)).to eq(341.54)
+    end
+
+    it "is the chart's for a coin, whose day change covers 24 hours" do
+      expect(previous_close(**stale, exchangeTimezoneName: "UTC")).to eq(7349.16)
+    end
+
+    it "is the chart's without a change of the day" do
+      expect(previous_close(**stale, fulldayPrice: nil, fulldayChange: nil, fulldayChangePercent: nil)).to eq(7349.16)
+    end
+  end
+
   it "asks for all the symbols at once, and gives up quickly" do
     answer("AAPL" => meta, "^GSPC" => meta)
     quotes("^GSPC", "AAPL")

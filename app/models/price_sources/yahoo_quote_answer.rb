@@ -26,7 +26,20 @@ module PriceSources
     private
 
     def prices
-      { price: in_units(@meta[:regularMarketPrice]), previous_close: in_units(@meta[:chartPreviousClose]) }
+      { price: in_units(@meta[:regularMarketPrice]), previous_close: in_units(previous_close) }
+    end
+
+    # For many indexes the chart's previous close is two sessions old. A coin's day change covers 24 hours instead.
+    def previous_close
+      return @meta[:chartPreviousClose] if coin? || !session_change?
+
+      @meta[:fulldayPrice] - @meta[:fulldayChange]
+    end
+
+    # Outside the session these fields follow a share's extended hours, at times at the very price of the close.
+    def session_change?
+      @meta[:fulldayChange].present? && @meta[:fulldayPrice] == @meta[:regularMarketPrice] &&
+        @meta[:fulldayChangePercent] == @meta[:regularMarketChangePercent]
     end
 
     # A price stamped ahead of our clock would hold off every later one.
