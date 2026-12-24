@@ -162,6 +162,34 @@ RSpec.describe PriceSources::YahooQuotesService do
         expect(quote.extended).to have_attributes(price: 343.1, session: :before)
       end
 
+      context "with the current price alone, before the opening" do
+        let(:morning) { { "start" => 1_798_102_800, "end" => 1_798_122_600 } }
+
+        before { day["meta"]["currentTradingPeriod"]["pre"] = morning }
+
+        def before_the_opening(current, at: morning["start"] + 3.hours)
+          travel_to Time.zone.at(at)
+          day["meta"]["fulldayPrice"] = current
+          quote_after([closed + 7200, 342.6499939]).extended
+        end
+
+        it "give it, as of now" do
+          expect(before_the_opening(343.63)).to have_attributes(price: 343.63, at: Time.utc(2026, 12, 24, 12), session: :before)
+        end
+
+        it "give the last evening's trade until the morning's first one", :aggregate_failures do
+          [342.25, 342.65, nil].each do |repeated|
+            expect(before_the_opening(repeated)).to have_attributes(price: 342.6499939, at: Time.zone.at(closed + 7200), session: :after)
+          end
+        end
+
+        it "leave out the prices of the night and of the session", :aggregate_failures do
+          [morning["start"] - 1, morning["end"]].each do |at|
+            expect(before_the_opening(343.63, at: at)).to have_attributes(price: 342.6499939, session: :after)
+          end
+        end
+      end
+
       it "are asked for with the day, and not for a list", :aggregate_failures do
         expect(quote_after.extended).to be_present
         expect(http).to have_received(:get).with(anything, hash_including(params: hash_including(includePrePost: true)))

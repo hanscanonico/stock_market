@@ -69,7 +69,8 @@ many requests could get the server refused.
   daily close until the next session.
 - **US stocks and ETFs show their last trade outside the session**, with its time and its change from the
   close, below the closing price. It comes in the request for the session's prices, which an open page then
-  makes once a minute instead of every 10. The chart, the day's range and every other figure leave it out.
+  makes once a minute instead of every 10. Before the opening the source gives the current price without its
+  trades, so the time shown is the one we asked at. The chart, the day's range and every other figure leave it out.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
 
 ## Consequences
