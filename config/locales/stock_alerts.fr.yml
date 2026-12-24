@@ -4,10 +4,10 @@ fr:
   stock_alerts:
     seo:
       title: "Alertes bourse par e-mail : RSI, MACD, bandes de Bollinger"
-      description: "Recevez un e-mail quand une action atteint votre prix, ou quand son RSI franchit 30 ou 70. Prix vérifiés toutes les cinq minutes, %{count} indicateurs après chaque clôture. Une alerte est gratuite."
+      description: "Alertes par e-mail sur le prix d'une action ou son RSI, vérifiés toutes les cinq minutes en séance, et sur %{count} indicateurs après chaque clôture. Une alerte est gratuite."
     llms_txt:
       title: "Alertes bourse par e-mail"
-      description: "Alertes par e-mail sur un prix à atteindre, vérifié toutes les cinq minutes, et sur des indicateurs techniques comme le RSI, le MACD et les bandes de Bollinger, vérifiés après chaque clôture, avec les actions américaines qui remplissaient quatre conditions classiques à la dernière clôture."
+      description: "Alertes par e-mail sur un prix à atteindre, vérifié toutes les cinq minutes, et sur des indicateurs techniques comme le RSI, le MACD et les bandes de Bollinger, vérifiés après chaque clôture et, pour certains, en séance, avec les actions américaines qui remplissaient quatre conditions classiques à la dernière clôture."
     title: "Alertes bourse par e-mail"
     intro: "Choisissez une action et un prix, par exemple 200\_$, ou une condition sur un indicateur technique, par exemple le RSI qui passe sous 30. Nous vous envoyons un e-mail quand elle est remplie. Plus besoin d'ouvrir le graphique."
     create_price: "Créer une alerte de prix"

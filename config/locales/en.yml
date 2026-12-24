@@ -34,10 +34,10 @@ en:
       description: "Find the US stocks, ETFs and coins whose RSI, MACD or moving averages meet your condition. The oversold and overbought stocks need no account."
     oversold:
       title: "Oversold Stocks: RSI Below 30"
-      description: "US stocks with a 14-day RSI below 30 at the last close, lowest first, with current price and daily change. Free, with a new list after every session."
+      description: "US stocks whose 14-day RSI was below 30 at the last close, at current prices, and those that fall below it during the session. Free, no account needed."
     overbought:
       title: "Overbought Stocks: RSI Above 70"
-      description: "US stocks with a 14-day RSI above 70 at the last close, highest first, with current price and daily change. Free, with a new list after every session."
+      description: "US stocks whose 14-day RSI was above 70 at the last close, at current prices, and those that rise above it during the session. Free, no account needed."
     movers:
       title: "Stock Market Movers: Top Gainers and Losers"
       description: "The biggest gains and losses among US stocks at the last close, plus new 52-week highs and lows. Updated after every session."

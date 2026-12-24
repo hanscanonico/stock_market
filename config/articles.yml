@@ -173,7 +173,7 @@ how-to-read-stock-charts:
   category: technical_analysis
   slugs: { en: how-to-read-stock-charts, fr: lire-un-graphique-boursier }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-24
   related: [technical-analysis-for-beginners, moving-averages-sma-vs-ema, volume-indicators-obv-mfi-cmf]
   instruments: [AAPL, MSFT, "^GSPC"]
 
@@ -318,7 +318,7 @@ forex-for-beginners:
   category: macro
   slugs: { en: forex-for-beginners, fr: forex-debutant }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-24
   related: [interest-rates-and-the-stock-market, technical-analysis-for-beginners, how-to-read-stock-charts]
   instruments: [EURUSD=X, GBPUSD=X, USDJPY=X, USDCHF=X, AUDJPY=X]
 
