@@ -51,7 +51,7 @@ fr:
           other: "%{count} des %{total} versions ont fait mieux."
         note: "Le pourcentage compare chaque version à l'original. Ces versions sont relancées une fois par semaine : le montant de l'original peut donc différer un peu de celui du haut de la page."
       llms_txt:
-        title: "Les réglages habituels du RSI et des moyennes mobiles sont-ils les meilleurs ?"
-        description: "Des stratégies connues, relancées sur dix ans de vrais cours quotidiens en changeant un seul nombre de 10 % ou 20 %, comme les jours d'une moyenne ou les seuils du RSI : combien de fois il a laissé plus d'argent que le nombre habituel. Tous les résultats en fichier CSV."
+        title: "Les réglages habituels du RSI et des moyennes mobiles sont-ils les meilleurs\_?"
+        description: "Des stratégies connues, relancées sur dix ans de vrais cours quotidiens en baissant ou en augmentant un seul nombre de 10\_% ou de 20\_%, comme les jours d'une moyenne ou les seuils du RSI\_: combien de fois le nouveau nombre a laissé plus d'argent que l'habituel. Tous les résultats en fichier CSV."
       seo:
         title: "Quels réglages pour le RSI et les moyennes mobiles ? %{total} tests"
