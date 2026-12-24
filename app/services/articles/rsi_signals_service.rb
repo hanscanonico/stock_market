@@ -11,11 +11,22 @@ module Articles
     # Sessions, the horizons of the guide's own study.
     HORIZONS = [20, 60].freeze
 
-    Bar = Data.define(:date, :close)
+    # Wilder's average keeps a trace of every close: past this many, far less than the guide shows.
+    REMEMBERED = 400
+
+    Bar = Data.define(:close)
     Signal = Data.define(:date, :close, :changes)
     Extreme = Data.define(:date, :oversold)
-    Result = Data.define(:as_of, :series, :value, :last_extreme, :signals) do
+    Result = Data.define(:as_of, :series, :value, :last_extreme, :signals, :last_closes) do
       def since(year) = signals.select { |signal| signal.date.year >= year }
+
+      # That of the next session if it closed at +price+.
+      def value_after(price) = RsiSignalsService.values([*last_closes, price]).last
+    end
+
+    def self.values(closes)
+      bars = closes.map { |close| Bar.new(close) }
+      Indicators::RsiCalculatorService.call(asset_values: bars, period: PERIOD).fetch(:value)
     end
 
     def initialize(symbol:)
@@ -24,23 +35,20 @@ module Articles
 
     def call
       asset = find_assets([@symbol]).first
-      cached("rsi_signals", [asset]) { compute(asset) } if asset
+      cached("rsi_signals_and_closes", [asset]) { compute(asset) } if asset
     end
 
     private
 
     def compute(asset)
       bars = closes_since_last_hole(asset)
-      values = rsi(bars)
+      closes = bars.map(&:last)
+      values = self.class.values(closes)
       return if values.last.nil?
 
       Result.new(as_of: bars.last.first, series: series_for(asset), value: values.last,
-                 last_extreme: last_extreme(bars, values), signals: signals(bars, values))
-    end
-
-    def rsi(bars)
-      asset_values = bars.map { |bar| Bar.new(*bar) }
-      Indicators::RsiCalculatorService.call(asset_values: asset_values, period: PERIOD).fetch(:value)
+                 last_extreme: last_extreme(bars, values), signals: signals(bars, values),
+                 last_closes: closes.last(REMEMBERED))
     end
 
     def last_extreme(bars, values)

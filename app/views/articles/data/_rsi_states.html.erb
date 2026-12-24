@@ -1,4 +1,4 @@
-<figure class="article-data">
+<%= tag.figure class: "article-data", **live_rsi_attributes(result) do %>
   <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.rsi_states.table") %>">
     <table class="article-table">
       <thead>
@@ -9,10 +9,14 @@
         </tr>
       </thead>
       <tbody>
-        <% result.each do |market| %>
+        <% result.markets.each do |market| %>
+          <% asset = result.asset_of(market) %>
           <tr>
             <th scope="row"><%= link_to_instrument market.series.symbol, market.series.name %></th>
-            <td><span class="article-figure"><%= article_number(market.value, precision: 1) %></span></td>
+            <td>
+              <span class="article-figure"><%= article_number(market.value, precision: 1) %></span>
+              <span class="article-figure-sub" id="<%= dom_id(asset, :rsi_now) %>"><%= article_rsi_now(result.value_now(asset)) %></span>
+            </td>
             <td>
               <% if market.last_extreme %>
                 <%= t("articles.data.rsi_states.#{market.last_extreme.oversold ? 'oversold' : 'overbought'}") %>
@@ -27,6 +31,6 @@
     </table>
   </div>
   <figcaption class="article-data-caption">
-    <%= t("articles.data.rsi_states.caption_html", date: article_date(result.map(&:as_of).max)) %>
+    <%= t("articles.data.rsi_states.#{LiveQuotes::Board.enabled? ? 'live_caption_html' : 'caption_html'}", date: article_date(result.last_date)) %>
   </figcaption>
-</figure>
+<% end %>

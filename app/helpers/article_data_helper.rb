@@ -133,11 +133,6 @@ module ArticleDataHelper
     article_cross_outcomes("stochastic", Articles::StochasticCrossesService, symbols)
   end
 
-  def article_rsi_states(*symbols)
-    states = symbols.filter_map { |symbol| Articles::RsiSignalsService.call(symbol: symbol) }
-    article_data_block("rsi_states", states.presence)
-  end
-
   def article_rsi_signals(symbol, since:)
     result = Articles::RsiSignalsService.call(symbol: symbol)
     article_data_block("rsi_signals", (result if result&.since(since).present?), year: since)

@@ -288,7 +288,7 @@ RSpec.describe "Live prices in lists" do
 
     it "stops for assets we don't have", :aggregate_failures do
       expect(updates("/live-prices?symbols=NOPE")).to be_empty
-      expect(response.headers["X-Next-Update"]).to eq("")
+      expect(response.headers["X-Next-Update"]).to eq("0")
       expect(RefreshLiveQuotesJob).not_to have_been_enqueued
     end
 

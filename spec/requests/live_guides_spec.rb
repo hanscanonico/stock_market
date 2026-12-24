@@ -100,4 +100,80 @@ RSpec.describe "The latest figures in the guides" do
 
     expect(ask("/live-snapshot?symbols=AAPL").values).to eq(["$343.50 Close Dec 23"])
   end
+
+  describe "the guide to the RSI" do
+    before { ["^GSPC", "S&P 500", "BTC-USD", "Bitcoin"].each_slice(2) { |symbol, name| follow_daily(symbol, name) } }
+
+    def table = response.parsed_body.at_css("#live_rsi")
+
+    # A fall, then up one, down one, for an RSI near 50 at the last close.
+    def follow_daily(symbol, name)
+      days = 0.step.lazy.map { |back| Date.new(2026, 12, 22) - back }.select(&:on_weekday?).first(200).reverse
+      asset = create(symbol == "BTC-USD" ? :crypto : :index, symbol: symbol, name: name)
+      seed_asset_values(asset, days) { |_date, i| { close: 100 + [60 - (i * 0.6), 0].max + (i % 2) } }
+      asset.refresh_price_cache!
+    end
+
+    def values = table.css("tbody tr").map { |row| row.at_css("td").text.squish }
+
+    it "gives the RSI of the moment under that of the last close", :aggregate_failures do
+      publish(live_quote("^GSPC", price: 96.0, previous_close: 101.0))
+      get "/articles/rsi-indicator"
+
+      expect(values).to match([/\A51\.8 Now 3\d\.\d\z/, "51.8"])
+      expect(table["data-live-quotes-url-value"]).to eq("/live-snapshot/rsi?symbols=%5EGSPC%2CBTC-USD")
+      expect(table.at_css("figcaption").text.squish).to end_with("“Now” is its RSI at the current price, as if the day ended there.")
+    end
+
+    { "after a long history" => nil, "after a hole in it" => Date.new(2026, 10, 1) }.each do |history, hole|
+      it "agrees with the table of the day after, #{history}", :aggregate_failures do
+        index = Asset.find_by!(symbol: "^GSPC")
+        index.asset_values.where(date: (hole - 45)..hole).delete_all if hole
+        publish(live_quote("^GSPC", price: 96.0, previous_close: 101.0))
+        now = Articles::RsiStates.build(symbols: ["^GSPC"]).value_now(index)
+
+        seed_asset_values(index, [Date.new(2026, 12, 23)]) { { close: 96.0 } }
+        index.refresh_price_cache!
+        index.update!(last_synced_at: Time.current)
+        expect(now).to be_within(1e-9).of(Articles::RsiSignalsService.call(symbol: "^GSPC").value)
+      end
+    end
+
+    it "asks for the prices that lack, and keeps the value shown until they come", :aggregate_failures do
+      publish(live_quote("^GSPC", price: 96.0, previous_close: 101.0))
+      answers = ask("/live-snapshot/rsi?symbols=%5EGSPC,BTC-USD")
+
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["BTC-USD"], day: false).once
+      get "/articles/rsi-indicator"
+      expect(answers.keys.sole).to eq(table.at_css("tbody tr .article-figure-sub[id]")["id"])
+    end
+
+    it "answers a paused page about markets we don't have" do
+      get "/live-snapshot/rsi?symbols=NOPE", headers: { "Accept" => "text/vnd.turbo-stream.html", "X-Prices-Paused" => "1" }
+      expect(response.headers["X-Next-Update"]).to eq("0")
+    end
+
+    it "refreshes it in the format of the guide", :aggregate_failures do
+      publish(live_quote("^GSPC", price: 96.0, previous_close: 101.0), live_quote("BTC-USD", price: 101.0, previous_close: 101.0, zone: "UTC"))
+      answers = ask("/fr/live-snapshot/rsi?symbols=%5EGSPC,BTC-USD")
+
+      expect(answers.keys).to match_array(Asset.all.map { |asset| "rsi_now_asset_#{asset.id}" })
+      expect(answers.values).to include(/\AMaintenant 3\d,\d\z/)
+      expect(response.headers["X-Next-Update"]).to eq("30")
+    end
+
+    it "explains it in French" do
+      get "/fr/articles/indicateur-rsi"
+      expect(table.at_css("figcaption").text.squish).to end_with("« Maintenant » donne le RSI au prix actuel, comme si la journée s'arrêtait là.")
+    end
+
+    it "keeps to the last closes while the switch is off", :aggregate_failures do
+      Flipper.disable(:live_quotes)
+      get "/articles/rsi-indicator"
+
+      expect(table).to be_nil
+      captions = response.parsed_body.css("figcaption").map { |caption| caption.text.squish }
+      expect(captions).to include("RSI over 14 sessions, at the last close of each market: December 22, 2026 at the latest.")
+    end
+  end
 end
