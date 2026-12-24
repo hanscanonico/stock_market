@@ -55,8 +55,8 @@ RSpec.describe "IndicatorAlerts" do
 
     def seed(asset, step: 1) = seed_asset_values(asset, dates) { |_date, i| { close: 100 + (i * step) } }
 
-    def lines
-      Capybara.string(response.body).all(".alert-row").map { |row| row.all("span.text-muted.text-sm").last.text.squish }
+    def lines(now: false)
+      response.parsed_body.css(".alert-row").map { |row| row.at_css("[id*=values_now]").then { now ? it : it.previous_element }.text.squish }
     end
 
     it "shows the value for each asset on its last stored day, and links to the asset", :aggregate_failures do
@@ -102,8 +102,10 @@ RSpec.describe "IndicatorAlerts" do
         expect(prices.map { |price| price.text.squish }).to eq(["$131.58 Live", "▲ +2.00%"] * 2)
         expect(prices.pluck("id").uniq.size).to eq(4)
         expect(response.body).to include("Checked on daily closes, not during the session.",
-                                         'data-live-quotes-url-value="/live-prices?extended_hours=false&amp;symbols=AAPL"')
+                                         'data-live-quotes-url-value="/live-alerts?alerts=')
         expect(lines).to all(eq("On Dec 21, 2026: SMA (20) at 119.5"))
+        # The average of the last 19 closes and of the price.
+        expect(lines(now: true)).to all(eq("At the current price: SMA (20) at 120.579"))
       end
     end
 

@@ -15,6 +15,7 @@ class IndicatorAlertsController < ApplicationController
     @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
     @price_alerts = current_user.price_alerts.includes(:asset).newest_first
     @list = LiveQuotes::PriceList.new([*@price_alerts, *@indicator_alerts].map(&:asset).uniq, extended_hours: false)
+    @values_now = IndicatorAlerts::ValuesNow.build(alerts: @indicator_alerts, list: @list)
     @follows = current_user.arena_follows.current
     ask_as_the_page_opens { ask_for_list(@list) }
   end

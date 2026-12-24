@@ -5,6 +5,7 @@
     <%= render "indicator_alerts/price", indicator_alert: indicator_alert, live: list.price_of(indicator_alert.asset) %>
     <span class="alert-condition text-sm"><%= alert_condition_summary(indicator_alert) %></span>
     <span class="text-muted text-sm"><%= alert_current_values(current_values.for(indicator_alert)) %></span>
+    <span class="text-muted text-sm" id="<%= alert_live_id(indicator_alert, :values_now) %>"><%= alert_values_now(values_now.for(indicator_alert)) %></span>
   </div>
 
   <%= render "indicator_alerts/actions", indicator_alert: indicator_alert %>

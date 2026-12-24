@@ -31,6 +31,7 @@ while an alert waits.
 ## Consequences
 
 - A price touched only between two checks is missed. The pages and the form say so.
-- Indicator alerts stay on daily closes: their values are defined on them (ADR 0006).
+- Indicator alerts stay on daily closes: their values are defined on them (ADR 0006). The alerts page also gives the
+  value that a close at the current price would give, for indicators that need nothing else (`price_alone`).
 - With the `live_quotes` switch off, price alerts follow daily closes, whatever the texts say.
 - A split that the source leaves out of its bars sets the alert off wrongly.

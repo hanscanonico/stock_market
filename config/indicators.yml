@@ -2,6 +2,7 @@
 sma:
   abbr: SMA
   calculator: Indicators::SmaCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -19,6 +20,7 @@ sma:
 ema:
   abbr: EMA
   calculator: Indicators::EmaCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -37,6 +39,7 @@ ema:
 rsi:
   abbr: RSI
   calculator: Indicators::RsiCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -68,6 +71,7 @@ rsi:
 macd:
   abbr: MACD
   calculator: Indicators::MacdCalculatorService
+  price_alone: true
   outputs:
     macd: alerts.metrics.macd_line
     signal: alerts.metrics.signal
@@ -97,6 +101,7 @@ macd:
 bollinger_bands:
   abbr: BB
   calculator: Indicators::BollingerBandsCalculatorService
+  price_alone: true
   outputs:
     middle: alerts.metrics.band_middle
     upper: alerts.metrics.band_upper
@@ -428,6 +433,7 @@ aroon:
 stochastic_rsi:
   abbr: StochRSI
   calculator: Indicators::StochasticRsiCalculatorService
+  price_alone: true
   outputs:
     k: alerts.metrics.stoch_k
     d: alerts.metrics.stoch_d
@@ -530,6 +536,7 @@ cmf:
 roc:
   abbr: ROC
   calculator: Indicators::RocCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -563,6 +570,7 @@ awesome_oscillator:
 wma:
   abbr: WMA
   calculator: Indicators::WmaCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -580,6 +588,7 @@ wma:
 hma:
   abbr: HMA
   calculator: Indicators::HmaCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -598,6 +607,7 @@ hma:
 dema:
   abbr: DEMA
   calculator: Indicators::DemaCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -616,6 +626,7 @@ dema:
 tema:
   abbr: TEMA
   calculator: Indicators::TemaCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -634,6 +645,7 @@ tema:
 trix:
   abbr: TRIX
   calculator: Indicators::TrixCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -653,6 +665,7 @@ trix:
 ppo:
   abbr: PPO
   calculator: Indicators::PpoCalculatorService
+  price_alone: true
   outputs:
     ppo: alerts.metrics.ppo_line
     signal: alerts.metrics.signal
@@ -682,6 +695,7 @@ ppo:
 dpo:
   abbr: DPO
   calculator: Indicators::DpoCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -702,6 +716,7 @@ dpo:
 tsi:
   abbr: TSI
   calculator: Indicators::TsiCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   datasets:
@@ -838,6 +853,7 @@ klinger:
 standard_deviation:
   abbr: StdDev
   calculator: Indicators::StandardDeviationCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -869,6 +885,7 @@ chaikin_volatility:
 coppock_curve:
   abbr: Coppock
   calculator: Indicators::CoppockCurveCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   datasets:
@@ -896,6 +913,7 @@ heikin_ashi:
 pivot_points:
   abbr: PP
   calculator: Indicators::PivotPointsCalculatorService
+  price_alone: true
   outputs:
     p: alerts.metrics.pivot
     r1: alerts.metrics.r1
@@ -939,6 +957,7 @@ pivot_points:
 kama:
   abbr: KAMA
   calculator: Indicators::KamaCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:
@@ -957,6 +976,7 @@ kama:
 chande_momentum_oscillator:
   abbr: CMO
   calculator: Indicators::ChandeMomentumOscillatorCalculatorService
+  price_alone: true
   outputs:
     value: alerts.metrics.value
   periods:

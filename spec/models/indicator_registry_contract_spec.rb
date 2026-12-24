@@ -97,6 +97,24 @@ RSpec.describe "Indicator registry contract" do
     end
   end
 
+  last_values = ->(config, rows) { config.compute(asset_values: rows, period: periods_for.call(config).first).transform_values(&:last) }
+
+  # What stands for a day still in progress is its price, with nothing else (IndicatorAlerts::ValuesNow).
+  as_a_price_alone = lambda do |config, bars|
+    price = bar.new(date: bars.last.date, close: bars.last.close)
+    last_values.call(config, [*bars[..-2], price]) == last_values.call(config, bars)
+  rescue NoMethodError, TypeError, ArgumentError
+    false
+  end
+
+  IndicatorConfig::REGISTRY.each_value do |config|
+    it "says whether #{config.kind} can read a day in progress from its price" do
+      days = histories.flat_map { |bars| (0..4).map { |back| bars[..-(back + 1)].last(400) } }
+
+      expect(config.price_alone?).to be(days.all? { |bars| as_a_price_alone.call(config, bars) })
+    end
+  end
+
   it "gives a palette only to indicators with periods" do
     expect(IndicatorConfig::REGISTRY.values.select(&:period_free?).select { |c| c.palette.any? }).to be_empty
   end

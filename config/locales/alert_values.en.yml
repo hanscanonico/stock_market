@@ -4,6 +4,7 @@ en:
     new: "New indicator alert"
     checked: "Checked on daily closes, not during the session."
     line: "On %{date}: %{sides}"
+    now: "At the current price: %{sides}"
     side: "%{name} at %{value}"
     missing: "%{name} has no value yet"
     no_prices: "No prices yet"

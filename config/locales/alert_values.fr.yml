@@ -4,6 +4,7 @@ fr:
     new: "Nouvelle alerte sur indicateur"
     checked: "Vérifiées sur les clôtures quotidiennes, pas pendant la séance."
     line: "Au %{date}\_: %{sides}"
+    now: "Au prix actuel\_: %{sides}"
     side: "%{name} à %{value}"
     missing: "%{name} n'a pas encore de valeur"
     no_prices: "Pas encore de cours"

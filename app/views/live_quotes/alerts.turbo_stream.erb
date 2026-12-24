@@ -1,0 +1,4 @@
+<%= render template: "live_quotes/list" %>
+<% @alerts.each do |alert| %>
+  <%= turbo_stream.update alert_live_id(alert, :values_now), alert_values_now(@values_now.for(alert)) %>
+<% end %>
