@@ -2,6 +2,6 @@
 <p class="asset-price-meta">
   <%= t("assets.show.year_range.#{year_range_closes_key(live.asset)}",
         low: instrument_price(live.asset, range.low), high: instrument_price(live.asset, range.high)) %>
-  <%= t("#{live.ahead_of_closes? ? "live_quotes" : "assets.show"}.year_range.#{range.position}",
+  <%= t("#{live.ahead_of_closes? ? 'live_quotes' : 'assets.show'}.year_range.#{range.position}",
         percent: year_range_gap(live.asset, range)) %>
 </p>
