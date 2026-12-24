@@ -25,7 +25,7 @@ en:
     none_rose: "No stock rose over this period."
     none_fell: "No stock fell over this period."
     see_all: "See the best and worst performers of the year"
-    method: "Covers the US-listed stocks we follow that trade at $1 or more, not the whole market. A stock that started trading after a period began is left out of it. Each change runs from the last close on or before the first day of the period to the close above, adjusted for splits and dividends, so it includes dividends reinvested."
+    method: "Covers the US-listed stocks we follow that trade at $1 or more, not the whole market. A stock that started trading after a period began is left out of it. Many stocks are followed because they are large or heavily traded today, which favors those that rose. Each change runs from the last close on or before the first day of the period to the close above, adjusted for splits and dividends, so it includes dividends reinvested."
     period_page:
       seo_title: "The 20 Best and Worst Performing US Stocks of %{period}"
       seo_description: "The US stocks we follow that rose and fell the most in %{period}, dividends included, how many rose, and how they compare with the S&P 500."
@@ -37,5 +37,5 @@ en:
       benchmark: "The S&P 500 returned %{change}."
       since: "Since"
       since_note: "Since: the change from the close of %{from} to the close of %{to}. A dash means that the stock has stopped trading, or has no price for that day."
-      method: "Covers the US-listed stocks we follow today that closed %{period} at $1 or more, not the whole market. A stock that started or stopped trading during that time, or that has no price for one of the sessions, is left out. Prices are adjusted for splits and dividends, so each change includes dividends reinvested."
+      method: "Covers the US-listed stocks we follow today that closed %{period} at $1 or more, not the whole market. A stock that started or stopped trading during that time, or that has no price for one of the sessions, is left out. Many stocks are followed because they are large or heavily traded today, which favors those that rose. Prices are adjusted for splits and dividends, so each change includes dividends reinvested."
     past: "These rankings describe the past. They are not a forecast."
