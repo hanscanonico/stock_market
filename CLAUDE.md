@@ -13,7 +13,7 @@
 ## Standards & Conventions
 - **Ruby Version**: 4.0.10
 - **Rails Version**: 8.0+
-- **Database**: PostgreSQL
+- **Database**: PostgreSQL. The schema is in `db/structure.sql`; there is no `db/schema.rb`
 - **Views**: Hotwire (Turbo/Stimulus). Avoid custom JS unless necessary.
 - **CSS**: Native CSS with utility-first design system (see CSS Architecture below)
 - **Pagination**: Use `Pagy` - `@pagy, @records = pagy(scope)`
