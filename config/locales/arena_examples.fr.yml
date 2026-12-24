@@ -42,7 +42,7 @@ fr:
         asset: "Actif"
         holding: "Simple conservation"
         holding_drop: "Plus forte baisse en conservant"
-        holding_drop_beside: "actif\_: %{drop}"
+        holding_drop_beside: "conservé\_: %{drop}"
       assets:
         spy: { label: "S&P 500 (SPY)", in_text: "le S&P 500 (SPY)" }
         qqq: { label: "Nasdaq-100 (QQQ)", in_text: "le Nasdaq-100 (QQQ)" }

@@ -42,7 +42,7 @@ en:
         asset: "Asset"
         holding: "Simply holding"
         holding_drop: "Holding's worst drop"
-        holding_drop_beside: "asset: %{drop}"
+        holding_drop_beside: "holding: %{drop}"
       assets:
         spy: { label: "S&P 500 (SPY)", in_text: "the S&P 500 (SPY)" }
         qqq: { label: "Nasdaq-100 (QQQ)", in_text: "the Nasdaq-100 (QQQ)" }

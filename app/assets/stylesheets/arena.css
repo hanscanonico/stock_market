@@ -326,10 +326,6 @@
     letter-spacing: normal;
   }
 
-  .arena-compact .arena-singles tbody th {
-    font-size: var(--font-size-xs);
-  }
-
   .arena-period {
     min-width: 6.5rem;
   }

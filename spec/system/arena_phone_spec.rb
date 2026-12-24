@@ -32,6 +32,26 @@ RSpec.describe "Alpha Arena on a phone", :js do
     end
   end
 
+  def record_stop_losses
+    allow(Arena::ExitLimitResult).to receive(:examples).and_return([Arena::Example.find("golden_cross", "SPY")])
+    [nil, 5, 10, 20].each { |percent| create(:arena_exit_limit_result, stop_loss: percent) }
+  end
+
+  it "keeps the headers of the tests in step with their rows on a phone and on a wide screen" do
+    record_tests
+    record_stop_losses
+    counts = [390, 1024].map do |width|
+      emulate_width(width)
+      [arena_examples_path, arena_example_path("golden-cross"), arena_asset_strategies_path("spy"), arena_stop_loss_path].map do |path|
+        visit path
+        columns_shown
+      end
+    end
+
+    expect(counts).to eq([[[[4], [4]], [[4], [4]], [[3], [3]], [[6], [2]]],
+                          [[[7], [4]], [[4], [5]], [[6], [3]], [[7], [2]]]])
+  end
+
   {
     nil => { gain: "$37,832.16", paid: /1,419.5931 at \$466.61/, trade: /Buy 1,419.5931 at \$466.61/ },
     "fr" => { gain: /37.832,16.\$/, paid: /1.419,5931 à 466,61.\$/, trade: /Achat de 1.419,5931 à 466,61.\$/ }
@@ -90,7 +110,7 @@ RSpec.describe "Alpha Arena on a phone", :js do
       expect(columns_shown.first).to eq([4])
 
       visit arena_example_path("golden-cross", locale: locale)
-      expect(page).to have_css(".arena-singles td", text: locale ? /-20,00.%\s*actif.: -30,00.%/ : /-20.00%\s*asset: -30.00%/)
+      expect(page).to have_css(".arena-singles td", text: locale ? /-20,00.%\s*conservé.: -30,00.%/ : /-20.00%\s*holding: -30.00%/)
       expect(cut_off).to all(eq(0))
       expect(columns_shown).to all(eq([4]))
 
