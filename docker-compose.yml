@@ -1,7 +1,14 @@
+# The host is shared: equal limits keep the site out of swap, and a negative score has the kernel kill others first.
+x-live-site: &live-site
+  restart: unless-stopped
+  mem_limit: 4g
+  memswap_limit: 4g
+  oom_score_adj: -500
+
 services:
   db:
+    <<: *live-site
     image: postgres:17
-    restart: unless-stopped
     environment:
       POSTGRES_USER: vantageledger
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
@@ -19,8 +26,8 @@ services:
       retries: 10
 
   app:
+    <<: *live-site
     build: .
-    restart: unless-stopped
     command: ["./bin/rails", "server"]
     environment:
       RAILS_ENV: production
@@ -49,8 +56,10 @@ services:
       start_period: 40s
 
   cloudflared:
+    <<: *live-site
     image: cloudflare/cloudflared:latest
-    restart: unless-stopped
+    mem_limit: 256m
+    memswap_limit: 256m
     command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:-}
     depends_on:
       app:
