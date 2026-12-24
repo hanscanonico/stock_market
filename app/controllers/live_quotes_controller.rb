@@ -36,7 +36,7 @@ class LiveQuotesController < ApplicationController
 
   # Without an answer the page keeps its figures and stops asking.
   def simulation
-    @simulation = Investments::LiveSimulation.from(params.expect(:holdings))
+    @simulation = Investments::LiveSimulation.verified(params.expect(:holdings))
     @simulation ? answer_with(@simulation.live_prices) : head(:no_content)
   end
 

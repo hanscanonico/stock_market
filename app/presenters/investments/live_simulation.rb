@@ -16,7 +16,7 @@ module Investments
     end
 
     # Nil once a newer close is stored: a split may have changed what a share is.
-    def self.from(signed)
+    def self.verified(signed)
       holdings = verifier.verified(signed)&.map { |values| Holding.new(*values) }
       new(holdings).then { |simulation| simulation if simulation.up_to_date? } if holdings
     end
