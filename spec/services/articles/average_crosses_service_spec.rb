@@ -47,6 +47,13 @@ RSpec.describe Articles::AverageCrossesService do
       expect(result.as_of).to eq(sessions.last)
     end
 
+    it "says what the gap would be after one more close" do
+      known = described_class.call(symbol: "^GSPC")
+      seed([sessions.last.next_weekday], [500])
+
+      expect(known.gap_at(500.0)).to be_within(1e-6).of(described_class.call(symbol: "^GSPC").gap)
+    end
+
     it "keeps the crosses of a year and the years after it", :aggregate_failures do
       expect(result.since(sessions[310].year).map(&:date)).to eq([sessions[310]])
       expect(result.since(sessions[210].year).size).to eq(2)

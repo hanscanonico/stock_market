@@ -12,6 +12,11 @@ fr:
     state:
       golden_html: "<strong>Le dernier croisement est un golden cross, le %{cross}.</strong> Le %{date}, la moyenne à 50 jours dépassait de %{gap} la moyenne à 200 jours."
       death_html: "<strong>Le dernier croisement est un death cross, le %{cross}.</strong> Le %{date}, la moyenne à 50 jours était inférieure de %{gap} à la moyenne à 200 jours."
+    now:
+      golden_so_far: "Au cours actuel, la moyenne à 50 jours passe au-dessus de la moyenne à 200 jours\_: un golden cross si la séance se termine là."
+      death_so_far: "Au cours actuel, la moyenne à 50 jours passe en dessous de la moyenne à 200 jours\_: un death cross si la séance se termine là."
+      golden: "Golden cross le %{date}\_: au dernier cours de la séance, la moyenne à 50 jours est passée au-dessus de la moyenne à 200 jours. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
+      death: "Death cross le %{date}\_: au dernier cours de la séance, la moyenne à 50 jours est passée en dessous de la moyenne à 200 jours. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
     small_gap: "moins de 0,1\_%"
     count: "Golden cross depuis %{year}\_: %{golden}. Death cross\_: %{death}."
     year_after: "Environ un an après un death cross, l'indice était plus haut dans %{death} cas sur %{deaths}. Après un golden cross, il l'était dans %{golden} cas sur %{goldens}, et après n'importe quel jour, dans %{usual} des cas."

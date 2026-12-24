@@ -14,9 +14,14 @@ module Articles
     Cross = Data.define(:date, :golden, :close, :changes)
     # What followed over one horizon: the median change, and how many times the asset was higher.
     Outcome = Data.define(:change, :rises, :total)
-    # +gap+ is how far the fast average stands from the slow one at the last close, in percent.
-    # +outcomes+ has one per horizon after a :golden cross, a :death cross and :any day since +first_date+.
-    Result = Data.define(:first_date, :as_of, :series, :gap, :crosses, :outcomes) do
+    # +gap+ is how far the fast average stands from the slow one, in percent, and +kept+ the sums of the closes that
+    # stay in each at the next close. +outcomes+ has one per horizon after a :golden cross, a :death cross and :any day.
+    Result = Data.define(:first_date, :as_of, :series, :gap, :kept, :crosses, :outcomes) do
+      def gap_at(next_close)
+        fast, slow = [FAST, SLOW].zip(kept).map { |length, sum| (sum + next_close) / length }
+        (((fast / slow) - 1) * 100).round(9)
+      end
+
       def last_cross = crosses.last
       def since(year) = crosses.select { |cross| cross.date.year >= year }
     end
@@ -34,14 +39,16 @@ module Articles
 
     def compute(asset)
       bars = closes_since_last_hole(asset)
-      gaps = gaps(bars.map(&:last))
+      closes = bars.map(&:last)
+      gaps = gaps(closes)
       crosses = gaps.each_cons(2).with_index(SLOW).filter_map do |(before, after), session|
         cross(bars, session, golden: after.positive?) if before.positive? != after.positive?
       end
       return if crosses.empty?
 
       Result.new(first_date: bars[SLOW - 1].first, as_of: bars.last.first, series: series_for(asset), gap: gaps.last,
-                 crosses: crosses, outcomes: outcomes(crosses, bars.drop(SLOW - 1).map(&:last)))
+                 kept: [FAST, SLOW].map { |length| closes.last(length - 1).sum },
+                 crosses: crosses, outcomes: outcomes(crosses, closes.drop(SLOW - 1)))
     end
 
     def outcomes(crosses, closes)

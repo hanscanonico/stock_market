@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 module IndexesNowHelper
-  def live_indexes_attributes(now)
+  def live_indexes_attributes(now, url: nil)
     return {} if now.symbols.empty?
 
-    live_quotes_attributes("live_indexes", live_indexes_path(symbols: now.symbols.join(",")))
+    live_quotes_attributes("live_indexes", url || live_indexes_path(symbols: now.symbols.join(",")))
   end
 
   # Written as the history below it, in each language's own format.

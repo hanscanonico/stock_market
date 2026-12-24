@@ -19,6 +19,7 @@ module LiveQuotes
     delegate :symbols, :stale_symbols, :next_update, to: :@list
 
     def level_of(symbol) = levels(@list.prices.select { |live| live.asset.symbol == symbol }).first
+    def known_level_of(symbol) = known_levels.find { |level| level.asset.symbol == symbol }
     def known_levels = levels(@list.known_prices)
 
     private

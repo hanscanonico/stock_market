@@ -85,6 +85,7 @@ Rails.application.routes.draw do
     get "live-screen/:slug", to: "live_quotes#ready_screen", as: :live_ready_screen, defaults: { format: :turbo_stream },
                              constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
+    get "live-indexes/averages", to: "live_quotes#average_crosses", as: :live_average_crosses, defaults: { format: :turbo_stream }
     get "live-snapshot", to: "live_quotes#snapshot", as: :live_snapshot, defaults: { format: :turbo_stream }
     get "live-markets/:year", to: "live_quotes#year_markets", as: :live_year_markets, constraints: { year: /\d{4}/ },
                               defaults: { format: :turbo_stream }

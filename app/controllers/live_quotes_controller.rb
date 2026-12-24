@@ -63,6 +63,12 @@ class LiveQuotesController < ApplicationController
     answer_with(@now)
   end
 
+  def average_crosses
+    @page = AverageCrosses::IndexPage.build
+    @now = LiveQuotes::IndexesNow.new(@page.indexes.map(&:symbol))
+    answer_with(@now)
+  end
+
   # The table of a guide, in the guide's own number format.
   def snapshot
     @list = asked_list(extended_hours: false)
