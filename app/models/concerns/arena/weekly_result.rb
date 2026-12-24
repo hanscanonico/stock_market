@@ -15,6 +15,9 @@ module Arena
         newest ? where(data_through: (newest - MAX_LAG)..) : none
       end
 
+      # The newest test's: during the weekly renewal, the others may cover days a week older.
+      def period = order(data_through: :desc).pick(:starts_on, :data_through)
+
       def renewed = where(created_at: RENEW_AFTER.ago..)
 
       def file_columns = self::FILE_COLUMNS

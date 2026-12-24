@@ -1,0 +1,32 @@
+<%# locals: (rates:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.buy_and_hold.strategies.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trade_record.won") %></th>
+        <% %w[beat lost median].each do |column| %>
+          <th scope="col" class="text-right"><%= t("arena.buy_and_hold.strategies.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <tr class="arena-benchmark-row">
+        <th scope="row"><%= t("arena.examples.single.holding") %></th>
+        <td class="font-mono text-right">—</td>
+        <td class="font-mono text-right">—</td>
+        <td class="font-mono text-right"><%= arena_share(rates.holding[:lost_pct]) %></td>
+        <td class="font-mono text-right"><%= arena_money(rates.holding[:median]) %></td>
+      </tr>
+      <% rates.strategies.each do |template, results| %>
+        <tr>
+          <th scope="row"><%= link_to template.name, arena_example_path(template.slug) %></th>
+          <td class="font-mono text-right"><%= arena_share(results.win_rate_pct) %></td>
+          <td class="font-mono text-right"><%= arena_share(results.beat_pct) %></td>
+          <td class="font-mono text-right"><%= arena_share(results.lost_pct) %></td>
+          <td class="font-mono text-right"><%= arena_money(results.median) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

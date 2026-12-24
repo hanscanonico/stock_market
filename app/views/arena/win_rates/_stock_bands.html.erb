@@ -1,0 +1,27 @@
+<%# locals: (bands:) %>
+<div class="assets-table-container mb-3" role="region" tabindex="0" aria-label="<%= t("arena.win_rate.bands.heading") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.trade_record.won") %></th>
+        <th scope="col" class="text-right"><%= t("arena.win_rate.bands.kept") %></th>
+        <th scope="col" class="text-right"><%= t("arena.buy_and_hold.strategies.beat") %></th>
+        <th scope="col" class="text-right"><%= t("arena.buy_and_hold.strategies.lost") %></th>
+        <th scope="col" class="text-right"><%= t("arena.trade_record.invested") %></th>
+        <th scope="col" class="text-right"><%= t("arena.win_rate.bands.tests") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% bands.each do |band| %>
+        <tr>
+          <th scope="row"><%= arena_win_rate_band(band) %></th>
+          <td class="font-mono text-right"><%= arena_share(band.kept) %></td>
+          <td class="font-mono text-right"><%= arena_share(band.beat_pct) %></td>
+          <td class="font-mono text-right"><%= arena_share(band.lost_pct) %></td>
+          <td class="font-mono text-right"><%= arena_share(band.invested) %></td>
+          <td class="font-mono text-right"><%= arena_count(band.total) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

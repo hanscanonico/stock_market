@@ -93,8 +93,7 @@ module Arena
 
     def counts = @counts ||= @results.pick(*COUNTS_SQL) || [0, 0, 0]
 
-    # The newest test's: during the weekly renewal, the others may cover days a week older.
-    def period = @period ||= @results.order(data_through: :desc).pick(:starts_on, :data_through)
+    def period = @period ||= @results.period
 
     def cash_rate
       return @cash_rate if defined?(@cash_rate)

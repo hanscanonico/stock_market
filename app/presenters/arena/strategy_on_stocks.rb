@@ -23,7 +23,7 @@ module Arena
     def total = @results.size
     def beat_pct = share(&:beat_holding?)
     def fell_less_pct = share(&:fell_less?)
-    def lost_pct = share { |result| result.became < Backtest::STAKE }
+    def lost_pct = share(&:lost?)
     def median = median_of(:final_value)
     def average = average_of(:final_value)
     def drop = median_of(:max_drawdown_pct)

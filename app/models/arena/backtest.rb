@@ -107,6 +107,8 @@ module Arena
       benchmark_max_drawdown_pct.present? && max_drawdown_pct > benchmark_max_drawdown_pct
     end
 
+    def lost? = total_return_pct.negative?
+
     def benchmark_value
       benchmark_return_pct && (STAKE * (1 + (benchmark_return_pct / 100)))
     end

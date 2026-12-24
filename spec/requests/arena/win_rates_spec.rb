@@ -73,6 +73,69 @@ RSpec.describe "Arena win rates" do
     end
   end
 
+  context "with every US stock tested" do
+    # By stock: what holding left, then what each strategy left, with its winning and closed trades.
+    let(:results) do
+      { "KO" => [200_000, [210_000, 9, 10], [90_000, 1, 10]], "PEP" => [100_000, [99_999.4, 8, 10], [150_000, 3, 10]],
+        "MCD" => [80_000, [80_000.3, 6, 10], [80_000, 5, 10]], "PG" => [300_000, [120_000, 4, 4], [330_000, 2, 5]] }
+    end
+
+    before do
+      templates = %w[rsi_30_70 200_day_average].map { |key| Arena::RuleTemplate.find(key) }
+      allow(Arena::RuleTemplate).to receive(:all).and_return(templates)
+      store("rsi_30_70", "SPY", 9)
+      store("rsi_30_70", "QQQ", 8)
+      store("200_day_average", "SPY", 3)
+      store("200_day_average", "QQQ", 5)
+      results.each do |symbol, (holding, *own)|
+        create(:stock, symbol: symbol)
+        templates.zip(own) do |template, (value, won, closed)|
+          create(:arena_stock_result, example_key: template.key, example_symbol: symbol, holding_value: holding,
+                                      final_value: value, winning_trades_count: won, closed_trades_count: closed)
+        end
+      end
+      allow(Arena::StockResult).to receive(:stocks).and_return(Asset.where(symbol: results.keys))
+    end
+
+    it "opens with the stocks, compared to the dollar, without the tests that closed too few trades", :aggregate_failures do
+      get arena_win_rate_path
+
+      expect(text(".arena-lead")).to eq("On 4 US stocks, strategies that won more than half of their trades made more than simply " \
+                                        "holding the stock in 33% of the tests. The others did in 50%.")
+      expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(text(".arena-lead"))
+      expect(response.parsed_body.at_css("title").text).to start_with("High Win Rate, More Profit? 7 Backtests Compared")
+      expect(response.body).to include("67% of the tests that won more than half of their trades lost money, against 50% of the others.")
+      expect(text(".arena-notes")).to include("in 7 of these 7 tests").and include("bankrupt or were bought are missing")
+    end
+
+    it "sets the results beside the win rates, by group and by strategy", :aggregate_failures do
+      get arena_win_rate_path
+
+      expect(rows("Results by win rate"))
+        .to eq([["35% or less", "98%", "50%", "50%", "60%", "2"], ["Over 35% to 50%", "105%", "50%", "50%", "60%", "2"],
+                ["Over 50% to 70%", "100%", "0%", "100%", "60%", "1"], ["Over 70%", "102%", "50%", "50%", "60%", "2"]])
+      expect(rows("Strategy by strategy"))
+        .to eq([["Simply holding", "—", "—", "25%", "$150,000"], ["RSI 30 to 70", "79%", "25%", "50%", "$110,000"],
+                ["200-day average", "31%", "50%", "50%", "$120,000"]])
+    end
+
+    it "answers the same on the Arena's front page, without loading the tests" do
+      allow(Arena::StrategyOnStocks).to receive(:new).and_call_original
+      get alpha_arena_path
+
+      expect(response.body).to include("made more than simply holding the stock in 33% of the tests")
+      expect(Arena::StrategyOnStocks).not_to have_received(:new)
+    end
+
+    it "is translated", :aggregate_failures do
+      get "/fr/alpha-arena/win-rate"
+
+      expect(text(".arena-lead")).to eq("Sur 4 actions américaines, les stratégies qui gagnent plus d'une transaction sur deux " \
+                                        "rapportent plus que la simple conservation dans 33 % des tests. Les autres, dans 50 %.")
+      expect(text("[aria-label='Les résultats selon le taux de réussite']")).to include("Ont perdu de l'argent")
+    end
+  end
+
   it "sends visitors to the tests until there is enough to compare", :aggregate_failures do
     store("rsi_30_70", "SPY", 9)
     store("200_day_average", "SPY", 3)
