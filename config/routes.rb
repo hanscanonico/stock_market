@@ -87,6 +87,8 @@ Rails.application.routes.draw do
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
     get "live-indexes/:study", to: "live_quotes#index_study", as: :live_index_study, defaults: { format: :turbo_stream },
                                constraints: { study: /averages|daily_moves|extremes/ }
+    get "live-record-days/:symbol", to: "live_quotes#record_days", as: :live_record_days, defaults: { format: :turbo_stream },
+                                    constraints: { symbol: /[A-Z.]+/ }
     get "live-snapshot", to: "live_quotes#snapshot", as: :live_snapshot, defaults: { format: :turbo_stream }
     get "live-snapshot/rsi", to: "live_quotes#rsi", as: :live_rsi, defaults: { format: :turbo_stream }
     get "live-markets/:year(/:part)", to: "live_quotes#period_markets", as: :live_period_markets,

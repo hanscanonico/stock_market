@@ -2,7 +2,7 @@
 
 module RecordDaysHelper
   def record_day_values(page)
-    { name: page.name, symbol: page.symbol, market: page.market, year: page.first_date.year }
+    { name: page.name, symbol: page.symbol, market: page.market_name, year: page.first_date.year }
   end
 
   def record_day_summary(page)
@@ -15,9 +15,9 @@ module RecordDaysHelper
   def record_day_market_text(page)
     count = page.falls_with_market
     total = page.worst.size
-    return t("record_days.with_market_always", count: total, market: page.market) if count == total
+    return t("record_days.with_market_always", count: total, market: page.market_name) if count == total
 
-    t("record_days.with_market", count: count, total: total, market: page.market)
+    t("record_days.with_market", count: count, total: total, market: page.market_name)
   end
 
   # Only New York's sessions have a page.

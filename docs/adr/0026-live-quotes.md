@@ -45,7 +45,7 @@ many requests could get the server refused.
   served with. A script that hides its name isn't told apart: the limits below cover it.
 - **A hidden tab doesn't ask**, except an instrument page whose price moves: its tab shows the price instead
   of the title, fetched once a minute for an hour.
-- **On instrument pages, in the lists, beside alerts, on comparison pages, above the history of the indexes, in
+- **On instrument pages, in the lists, beside alerts, on comparison pages, above the history of the indexes and of well-known stocks, in
   simulations that run up to today, and in the strip of main markets above the home page.** The strip's six markets take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
 - **French instrument pages give a dollar price in euros too**, at the rate they name: the current one of
   `EURUSD=X`, asked for once a minute at most and shared by every page, or that of its last daily price.

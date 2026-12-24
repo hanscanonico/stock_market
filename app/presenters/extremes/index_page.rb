@@ -13,15 +13,8 @@ module Extremes
       def worst_day = result.past_year.worst.first
       def best_day = result.past_year.best.first
 
-      # The place that the day in progress takes in the list of days if it ends at its current price: [:worst, 4].
-      def rank_now(live)
-        change = live.change_in_progress
-        return if change.nil? || change.zero?
-
-        side = change.negative? ? :worst : :best
-        rank = periods[:day].public_send(side).count { |day| day.change.abs >= change.abs } + 1
-        [side, rank] if rank <= Assets::ExtremesService::KEPT
-      end
+      # The place that the day in progress takes in the list of days if it ends at its current price.
+      def rank_now(live) = periods[:day].rank_of(live.change_in_progress)
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)

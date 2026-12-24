@@ -1,0 +1,4 @@
+<%# locals: (page:, index:, now:) %>
+<% if (level = now.known_level_of(index.symbol)) %>
+  <%= turbo_stream.update dom_id(level.asset, :study_now), partial: study_now_partial(page), locals: { index: index, live: level.live } %>
+<% end %>
