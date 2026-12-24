@@ -25,6 +25,8 @@ RSpec.describe "Returns and yearly range beside a live price" do
   def page = Nokogiri::HTML5.fragment(response.body.gsub(%r{</?template>}, ""))
   def range = response.body[/52-week closing range[^<]*?high\./m].squish.sub(/.*\$120\.00\. /, "")
 
+  def chart_point = page.at_css("#live_chart_point").attributes.transform_values(&:value).except("id", "hidden")
+
   def open_page(path = "/instruments/AAPL") = get(path)
 
   def refresh(symbol = "AAPL")
@@ -40,6 +42,41 @@ RSpec.describe "Returns and yearly range beside a live price" do
       expect(range).to eq("Now 25.00% below the high.")
     end
     expect(response.body).to include('method="morph"', 'target="live_returns"')
+  end
+
+  it "come with the last point of the chart, on the page and in its refreshes", :aggregate_failures do
+    %w[/instruments/AAPL /instruments/AAPL?start_date=2026-12-01&end_date=2026-12-23].each do |path|
+      open_page(path)
+      expect(chart_point).to eq("data-stock-chart-target" => "livePoint")
+    end
+
+    publish(live_quote("AAPL", price: 90.5, previous_close: 100.0))
+    %i[open_page refresh].each do |ask|
+      send(ask)
+      expect(chart_point).to include("data-date" => "2026-12-23", "data-price" => "90.5", "data-name" => "2026-12-23, day in progress")
+    end
+    expect(response.body).to include('action="replace" target="live_chart_point"')
+
+    publish(live_quote("AAPL", price: 90.5, opens_at: 5.hours.ago, closes_at: 1.hour.ago))
+    refresh
+    expect(chart_point).to include("data-price" => "90.5", "data-name" => "2026-12-23")
+
+    publish(live_quote("AAPL", price: 51.0, previous_close: 50.0, at: 1.second.from_now))
+    refresh
+    expect(chart_point).to eq("data-stock-chart-target" => "livePoint")
+  end
+
+  it "leave the chart alone in a comparison, another currency or a period already over", :aggregate_failures do
+    [create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD"), create(:stock, symbol: "MSFT", currency: "USD")].each do |asset|
+      seed_asset_values(asset, (Date.new(2025, 12, 15)..Date.new(2026, 12, 22)).to_a) { { close: 1.25 } }
+    end
+    publish(live_quote("AAPL", price: 90.5))
+
+    %w[compare_with=MSFT display_currency=EUR end_date=2026-12-22].each do |choice|
+      open_page("/instruments/AAPL?#{choice}")
+      expect(page.at_css("#asset_content, .chart-body")).to be_present
+      expect(page.at_css("#live_chart_point")).to be_nil
+    end
   end
 
   it "stay on the last close without a price, or once that session is stored", :aggregate_failures do

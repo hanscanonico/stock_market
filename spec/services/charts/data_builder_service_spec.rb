@@ -44,6 +44,12 @@ RSpec.describe Charts::DataBuilderService do
         end
       end
 
+      it "gives the colors of a rise and of a fall, for a live price that goes on from these closes" do
+        expect(described_class.call(asset: stock, asset_values: asset_values)[:datasets].sole[:trends])
+          .to eq(rising: { borderColor: "rgb(14, 92, 58)", backgroundColor: "rgba(14, 92, 58, 0.18)" },
+                 falling: { borderColor: "rgb(169, 50, 38)", backgroundColor: "rgba(169, 50, 38, 0.18)" })
+      end
+
       it "colors a line of one day, or of none, emerald", :aggregate_failures do
         [asset_values.first(1), []].each do |few|
           expect(described_class.call(asset: stock, asset_values: few)[:datasets].sole).to include(borderColor: "rgb(14, 92, 58)", backgroundColor: "rgba(14, 92, 58, 0.18)")

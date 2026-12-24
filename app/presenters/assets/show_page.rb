@@ -81,6 +81,11 @@ module Assets
 
     def converted? = price_currency != asset.currency
 
+    # A comparison would need both prices of the same moment, and a conversion a current exchange rate.
+    def charted_price
+      live_price unless comparison_asset || converted? || end_date&.past?
+    end
+
     # There is no current exchange rate to convert the current price with.
     def returns_strip
       return live_price.returns_strip unless converted?

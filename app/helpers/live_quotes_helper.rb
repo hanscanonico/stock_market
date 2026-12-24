@@ -15,6 +15,14 @@ module LiveQuotesHelper
     live_quotes_attributes("live_list", url)
   end
 
+  # The name tells it from a close under the pointer.
+  def live_chart_point(live)
+    return {} unless live.ahead_of_closes?
+
+    date = live.date.iso8601
+    { date: date, price: live.price, name: live.moving? ? t("live_quotes.day_in_progress", date: date) : date }
+  end
+
   def list_price_note(list)
     followed = LiveQuotes::Board.enabled? && list.symbols.any?
     followed ? t("live_quotes.list_note") : t("assets.index.price_note")

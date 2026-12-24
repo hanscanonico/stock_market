@@ -1,4 +1,5 @@
 <%= turbo_stream.update "live_quote", partial: "live_quotes/price", locals: { live: @live } %>
+<%= turbo_stream.replace "live_chart_point", partial: "live_quotes/chart_point", locals: { live: @live } %>
 <% if @live.returns_strip %>
   <%= turbo_stream.update "live_returns", method: :morph, partial: "assets/returns_cells",
                                           locals: { cells: @live.returns_strip, points: @live.asset.rate? } %>

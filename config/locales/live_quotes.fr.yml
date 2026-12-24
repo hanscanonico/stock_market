@@ -23,12 +23,13 @@ fr:
     time: "%{date}, %{time} %{place}"
     place: "à %{city}"
     since: "depuis la clôture précédente"
-    daily: "Le grand graphique, les statistiques et les indicateurs ci-dessous reposent sur les clôtures quotidiennes. La dernière est de %{price}, le %{date}."
+    daily: "Les statistiques et les indicateurs ci-dessous reposent sur les clôtures quotidiennes. La dernière est de %{price}, le %{date}."
     year_range:
       at_high: "Actuellement au plus haut ou au-dessus."
       at_low: "Actuellement au plus bas ou en dessous, %{percent} sous le plus haut."
       between: "Actuellement %{percent} sous le plus haut."
     chart_periods: "Période du graphique"
+    day_in_progress: "%{date}, journée en cours"
     extended:
       before: "Avant l'ouverture"
       after: "Après la clôture"
