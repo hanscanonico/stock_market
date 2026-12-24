@@ -178,6 +178,20 @@ RSpec.describe Arena::LeaderboardPage do
       end
     end
 
+    it "places the S&P 500 above an agent level with it" do
+      open_round("Ahead", value: 103_000)
+      open_round("Level", value: 102_000)
+
+      expect(names(described_class.build(params: {}))).to eq(["Ahead", "S&P 500", "Level"])
+    end
+
+    it "places the S&P 500 above an agent still waiting for its first turn" do
+      open_round("Ahead", value: 103_000)
+      create(:arena_agent, horizon: "week", name: "Waiting")
+
+      expect(names(described_class.build(params: {}))).to eq(["Ahead", "S&P 500", "Waiting"])
+    end
+
     it "ranks an agent that joined late by its gap to the S&P 500 since its own first day" do
       open_round("Early", value: 103_000)
       open_round("Late", value: 100_000, started_on: today - 1)
