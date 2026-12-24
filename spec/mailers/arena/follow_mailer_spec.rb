@@ -21,7 +21,8 @@ RSpec.describe Arena::FollowMailer do
   end
 
   it "announces a trade with the price that decides it, and that it can still change", :aggregate_failures do
-    trade = { follow_id: follow.id, price: 612.5, at: Time.utc(2026, 12, 23, 20, 33).in_time_zone("America/New_York") }
+    trade = { follow_id: follow.id, price: 612.5, at: Time.utc(2026, 12, 23, 20, 33).in_time_zone("America/New_York"),
+              closes_at: 27.minutes.from_now }
     email = described_class.upcoming(user, [trade])
 
     expect(email.subject).to eq("“Golden cross” is about to buy the Nasdaq-100 (QQQ)")
@@ -43,7 +44,8 @@ RSpec.describe Arena::FollowMailer do
 
   it "writes them in French", :aggregate_failures do
     user.update!(locale: "fr")
-    trade = { follow_id: follow.id, price: 612.5, at: Time.utc(2026, 12, 23, 20, 33).in_time_zone("America/New_York") }
+    trade = { follow_id: follow.id, price: 612.5, at: Time.utc(2026, 12, 23, 20, 33).in_time_zone("America/New_York"),
+              closes_at: 27.minutes.from_now }
 
     email = described_class.upcoming(user, [trade])
     expect(email.subject).to include("est sur le point d'acheter")

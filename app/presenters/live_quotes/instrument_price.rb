@@ -16,7 +16,7 @@ module LiveQuotes
 
     attr_reader :asset, :period
 
-    delegate :local_time, :zone, to: :@quote
+    delegate :local_time, :zone, :closes_at, to: :@quote
 
     # +period+ is that of the chart, :day or :week.
     def self.build(asset:, period: :day)

@@ -98,6 +98,31 @@ RSpec.describe Arena::UpcomingTradeEmailsJob do
     expect(deliver).to be_empty
   end
 
+  context "with emails that wait in the queue" do
+    before do
+      create(:arena_follow, user: user, example_key: "breakout")
+      described_class.perform_now
+      ActionMailer::Base.deliveries.clear
+    end
+
+    it "sends one, though both runs queued theirs" do
+      travel_to(Time.utc(2026, 12, 23, 20, 48))
+      price_of("SPY", 120.0, closes_at: Time.utc(2026, 12, 23, 21))
+      described_class.perform_now
+      perform_enqueued_jobs
+
+      expect(ActionMailer::Base.deliveries.size).to eq(1)
+    end
+
+    it "sends none once the close is past, and leaves the trade to the email of 12:00 UTC", :aggregate_failures do
+      travel_to(Time.utc(2026, 12, 23, 21, 1))
+      perform_enqueued_jobs
+
+      expect(ActionMailer::Base.deliveries).to be_empty
+      expect(user.arena_follows.sole.announced_on).to be_nil
+    end
+  end
+
   it "sends nothing with current prices switched off" do
     create(:arena_follow, user: user, example_key: "breakout")
     Flipper.disable(:live_quotes)

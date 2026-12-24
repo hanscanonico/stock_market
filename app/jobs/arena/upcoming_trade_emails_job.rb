@@ -27,7 +27,7 @@ module Arena
       live = trades[follow.values_at(:example_key, :example_symbol)]
       return unless live && follow.unannounced?(live.date, after: live.asset.current_price_date)
 
-      { follow_id: follow.id, price: live.price, at: live.local_time }
+      { follow_id: follow.id, price: live.price, at: live.local_time, closes_at: live.closes_at }
     end
   end
 end

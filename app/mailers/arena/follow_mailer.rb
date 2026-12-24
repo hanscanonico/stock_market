@@ -10,10 +10,14 @@ module Arena
     def moves(user, follow_ids) = about(user, follow_ids, &:news)
     def called_off(user, follow_ids) = about(user, follow_ids, &:cancellation)
 
-    # +trades+ as { follow_id:, price:, at: }, at the prices that announced them.
+    # +trades+ as { follow_id:, price:, at:, closes_at: }, at the prices that announced them. While this waited in
+    # the queue, the close may have passed, or another email told the trade.
     def upcoming(user, trades)
-      @prices = trades.index_by { |trade| trade[:follow_id] }
-      about(user, @prices.keys, &:announcement)
+      @prices = trades.select { |trade| trade[:closes_at].future? }.index_by { |trade| trade[:follow_id] }
+      untold = user.arena_follows.where(id: @prices.keys).reject do |follow|
+        follow.announced_on == @prices[follow.id][:at].to_date
+      end
+      about(user, untold.map(&:id), &:announcement)
     end
 
     private
