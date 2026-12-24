@@ -27,7 +27,7 @@ RSpec.describe "Best and worst periods of an index" do
       expect(first("h2").text).to eq("CAC 40")
       expect(rows("CAC 40\u00a0: pires et meilleures séances")).to eq(["1 | −20,0 % 30 nov. 2026 | +10,0 % 1er déc. 2026"])
       expect(rows("CAC 40\u00a0: pires et meilleurs mois")).to eq(["1 | −20,0 % novembre 2026 | —"])
-      expect(page).to have_text("sa pire séance est celle du 30 novembre 2026 (−20,0 %)")
+      expect(page).to have_text("sa plus forte baisse en un jour est celle du 30 novembre 2026 (−20,0 %)")
     end
 
     it "opens on the S&P 500 in English, from the day it held 500 stocks", :aggregate_failures do

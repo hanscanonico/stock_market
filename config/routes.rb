@@ -88,7 +88,7 @@ Rails.application.routes.draw do
     get "live-indexes/:study", to: "live_quotes#index_study", as: :live_index_study, defaults: { format: :turbo_stream },
                                constraints: { study: /averages|daily_moves|extremes/ }
     get "live-record-days/:symbol", to: "live_quotes#record_days", as: :live_record_days, defaults: { format: :turbo_stream },
-                                    constraints: { symbol: /[A-Z.]+/ }
+                                    constraints: { symbol: /[A-Z.-]+/ }
     get "live-snapshot", to: "live_quotes#snapshot", as: :live_snapshot, defaults: { format: :turbo_stream }
     get "live-snapshot/rsi", to: "live_quotes#rsi", as: :live_rsi, defaults: { format: :turbo_stream }
     get "live-markets/:year(/:part)", to: "live_quotes#period_markets", as: :live_period_markets,
@@ -151,7 +151,7 @@ Rails.application.routes.draw do
     resources :milestones, path: "market-milestones", only: :index
     resources :latest_sessions, path: "latest-sessions", only: :index
     resources :extremes, path: "best-and-worst-days", only: :index
-    resources :record_days, path: "best-and-worst-days", only: :show, param: :symbol, constraints: { symbol: /[A-Z.]+/ }
+    resources :record_days, path: "best-and-worst-days", only: :show, param: :symbol, constraints: { symbol: /[A-Z.-]+/ }
     resources :streaks, path: "winning-and-losing-streaks", only: :index
     resources :daily_moves, path: "big-daily-moves", only: :index
     resources :calendar_months, path: "returns-by-month", only: :index

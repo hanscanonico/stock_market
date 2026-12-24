@@ -29,7 +29,7 @@ module Extremes
     end
 
     def last_date = indexes.map(&:last_date).max
-    def stocks = RecordDays::Stock::ALL
+    def record_days = RecordDays.all
 
     private
 

@@ -1,39 +1,49 @@
 fr:
   record_days:
     back: "← Pires et meilleures séances des indices"
-    title: "Action %{name} : ses plus fortes baisses et hausses en une séance"
-    seo:
-      title: "Action %{name} : plus fortes baisses et hausses en un jour"
-      description: "Les pires et les meilleures séances de l'action %{name} (%{symbol}) depuis %{year}, ce qu'a fait le %{market} chaque fois, et le parcours de l'action dans le mois suivant."
-    summary: "Sa pire séance : le %{worst_date} (%{worst}). Sa meilleure : le %{best_date} (%{best})."
+    stock:
+      title: "Action %{name} : ses plus fortes baisses et hausses en une séance"
+      seo:
+        title: "Action %{name} : plus fortes baisses et hausses en un jour"
+        description: "Les pires et les meilleures séances de l'action %{name} (%{symbol}) depuis %{year}, ce qu'a fait le %{market} chaque fois, et le parcours de l'action dans le mois suivant."
+      reading:
+        closes: "Une séance va d'une clôture à la suivante : les mouvements en cours de journée ne comptent pas. Les cours sont ajustés des divisions d'actions et des dividendes."
+        after: "Le mois suivant donne l'évolution de l'action sur les %{month} séances qui ont suivi cette clôture. Un tiret indique qu'elles ne sont pas encore toutes passées. Ces entreprises ont été choisies parce qu'elles sont connues aujourd'hui : celles qui ne se sont jamais remises d'une telle baisse n'y figurent pas."
+        first: "Le premier jour de cotation ne compte pas, car aucune clôture ne le précède. Il faut une hausse plus forte que la baisse pour l'effacer : après −20 %, une action retrouve son niveau à +25 %."
+    coin:
+      title: "%{name} : ses plus fortes baisses et hausses en un jour"
+      seo:
+        title: "%{name} : plus fortes baisses et hausses en un jour"
+        description: "%{name} (%{symbol}) : ses 10 plus fortes baisses et hausses en un jour depuis %{year}, ce qu'a fait le %{market} chaque fois, et le mois qui a suivi."
+      reading:
+        closes: "Un jour va de minuit à minuit, heure UTC : les mouvements entre les deux ne comptent pas. La colonne %{market} va d'une clôture de New York à la suivante, et un tiret indique que la Bourse y était fermée ce jour-là."
+        after: "Le mois suivant donne l'évolution sur les %{month} jours qui ont suivi. Un tiret indique qu'ils ne sont pas encore tous passés. Cette crypto figure ici parce qu'elle est connue aujourd'hui : celles qui ne se sont jamais remises d'une telle baisse n'y sont pas."
+        first: "Nos cours commencent le %{from} : les mouvements de ses premières années manquent. Il faut une hausse plus forte que la baisse pour l'effacer : après −20 %, un cours retrouve son niveau à +25 %."
+    summary: "Sa plus forte baisse : le %{worst_date} (%{worst}). Sa plus forte hausse : le %{best_date} (%{best})."
     with_market_always:
       one: "Le %{market} a baissé aussi ce jour-là."
-      other: "Le %{market} a baissé aussi lors de chacune des %{count} pires séances ci-dessous."
+      other: "Le %{market} a baissé aussi lors de chacune des %{count} baisses ci-dessous."
     with_market:
-      zero: "Le %{market} n'a baissé lors d'aucune des %{total} pires séances ci-dessous."
-      one: "Le %{market} a baissé aussi lors d'une des %{total} pires séances ci-dessous."
-      other: "Le %{market} a baissé aussi lors de %{count} des %{total} pires séances ci-dessous."
+      zero: "Le %{market} n'a baissé lors d'aucune des %{total} baisses ci-dessous."
+      one: "Le %{market} a baissé aussi lors d'une des %{total} baisses ci-dessous."
+      other: "Le %{market} a baissé aussi lors de %{count} des %{total} baisses ci-dessous."
     instrument: "%{name} (%{symbol}) : cours et graphique"
     today_so_far:
-      worst: "Cette variation se classerait n°\_%{rank} parmi les 10 pires séances de l'action depuis %{year}."
-      best: "Cette variation se classerait n°\_%{rank} parmi les 10 meilleures séances de l'action depuis %{year}."
+      worst: "Cette variation se classerait n°\_%{rank} parmi ses 10 plus fortes baisses en un jour depuis %{year}."
+      best: "Cette variation se classerait n°\_%{rank} parmi ses 10 plus fortes hausses en un jour depuis %{year}."
     today:
-      worst: "Cette variation se classe n°\_%{rank} parmi les 10 pires séances de l'action depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
-      best: "Cette variation se classe n°\_%{rank} parmi les 10 meilleures séances de l'action depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
-    about: "Ses 10 pires et ses 10 meilleures séances, ce qu'a fait le %{market} chaque fois, et le mois qui a suivi."
+      worst: "Cette variation se classe n°\_%{rank} parmi ses 10 plus fortes baisses en un jour depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
+      best: "Cette variation se classe n°\_%{rank} parmi ses 10 plus fortes hausses en un jour depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
+    about: "Ses 10 plus fortes baisses et ses 10 plus fortes hausses en un jour, ce qu'a fait le %{market} chaque fois, et le mois qui a suivi."
     tables:
       worst:
-        one: "Sa pire séance"
-        other: "Ses %{count} pires séances"
+        one: "Sa plus forte baisse"
+        other: "Ses %{count} plus fortes baisses"
       best:
-        one: "Sa meilleure séance"
-        other: "Ses %{count} meilleures séances"
+        one: "Sa plus forte hausse"
+        other: "Ses %{count} plus fortes hausses"
     columns:
-      day: "Séance"
+      day: "Jour"
       after: "Mois suivant"
-    reading:
-      closes: "Une séance va d'une clôture à la suivante : les mouvements en cours de journée ne comptent pas. Les cours sont ajustés des divisions d'actions et des dividendes."
-      after: "Le mois suivant donne l'évolution de l'action sur les %{sessions} séances qui ont suivi cette clôture. Un tiret indique qu'elles ne sont pas encore toutes passées. Ces entreprises ont été choisies parce qu'elles sont connues aujourd'hui : celles qui ne se sont jamais remises d'une telle baisse n'y figurent pas."
-      first: "Le premier jour de cotation ne compte pas, car aucune clôture ne le précède. Il faut une hausse plus forte que la baisse pour l'effacer : après −20 %, une action retrouve son niveau à +25 %."
-    others: "Les mêmes tableaux pour d'autres actions"
-    from_indexes: "Les mêmes tableaux pour des actions connues"
+    others: "Les mêmes tableaux pour d'autres actions et cryptos"
+    from_indexes: "Les mêmes tableaux pour des actions et des cryptos connues"

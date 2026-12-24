@@ -17,7 +17,7 @@ RSpec.describe "The largest moves of a stock at its current price" do
     changes = ([5, -5] * 10) + Array.new(280, 0)
     days = 0.step.lazy.map { |back| Date.new(2026, 12, 22) - back }.select(&:on_weekday?).first(changes.size).reverse
     changes[days.index(Date.new(2026, 3, 10))] = -20
-    { "TSLA" => :stock, "^GSPC" => :index }.each do |symbol, type|
+    { "TSLA" => :stock, "^GSPC" => :index, "BTC-USD" => :crypto }.each do |symbol, type|
       close = 100.0
       closes = changes.map { |change| close *= 1 + (change / 100.0) }
       asset = create(type, symbol: symbol, currency: "USD")
@@ -26,7 +26,7 @@ RSpec.describe "The largest moves of a stock at its current price" do
     end
   end
 
-  def move(percent, **) = publish(live_quote("TSLA", price: last * (1 + (percent / 100.0)), previous_close: last, **))
+  def move(percent, symbol: "TSLA", **) = publish(live_quote(symbol, price: last * (1 + (percent / 100.0)), previous_close: last, **))
 
   def now(path = "/live-record-days/TSLA")
     get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -45,23 +45,29 @@ RSpec.describe "The largest moves of a stock at its current price" do
 
   it "says where the day would stand among the worst or the best", :aggregate_failures do
     move(-12)
-    expect(now).to end_with("This change would rank number 2 among the stock's 10 worst days since 2025.")
+    expect(now).to end_with("This change would rank number 2 among its 10 worst days since 2025.")
     expect(response.body).to include(ERB::Util.h("$#{format('%.2f', last * 0.88)}"))
     expect(response.headers["X-Next-Update"]).to eq("30")
 
     travel 1.second
     move(6)
-    expect(now).to end_with("This change would rank number 1 among the stock's 10 best days since 2025.")
+    expect(now).to end_with("This change would rank number 1 among its 10 best days since 2025.")
   end
 
   it "says it of the session that is over, until the tables have it", :aggregate_failures do
     move(-12, opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 16))
-    expect(now).to end_with("This change ranks number 2 among the stock's 10 worst days since 2025. " \
+    expect(now).to end_with("This change ranks number 2 among its 10 worst days since 2025. " \
                             "The tables below will include it once the close is in, overnight.")
 
     seed_asset_values(tesla, [Date.new(2026, 12, 23)]) { { close: last * 0.88 } }
     tesla.refresh_price_cache!
     expect(now).to eq("Its largest one-day fall since Mar 10, 2026 (−20.00%).")
+  end
+
+  it "ranks the day of a coin too" do
+    move(-12, symbol: "BTC-USD", zone: "UTC")
+
+    expect(now("/live-record-days/BTC-USD")).to end_with("This change would rank number 2 among its 10 worst days since 2025.")
   end
 
   it "says nothing on a calmer day" do
@@ -75,7 +81,7 @@ RSpec.describe "The largest moves of a stock at its current price" do
     get "/fr/best-and-worst-days/TSLA"
 
     expect(response.parsed_body.at_css("[id^=study_now_]").text.squish)
-      .to match(/Cette variation se classerait n°\s2 parmi les 10 pires séances de l'action depuis 2025\.\z/)
+      .to match(/Cette variation se classerait n°\s2 parmi ses 10 plus fortes baisses en un jour depuis 2025\.\z/)
   end
 
   it "knows no other stock" do

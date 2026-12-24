@@ -5,6 +5,9 @@ module RecordDaysHelper
     { name: page.name, symbol: page.symbol, market: page.market_name, year: page.first_date.year }
   end
 
+  # What differs between a stock and a coin.
+  def record_day_text(asset, key, **) = t("record_days.#{asset.kind}.#{key}", name: asset.name, **)
+
   def record_day_summary(page)
     worst = page.worst.first
     best = page.best.first
@@ -20,9 +23,8 @@ module RecordDaysHelper
     t("record_days.with_market", count: count, total: total, market: page.market_name)
   end
 
-  # Only New York's sessions have a page.
   def record_day_date(page, day)
     date = l(day.date, format: t("extremes.dates.day"))
-    page.new_york? ? link_to(date, market_day_address(day.date)) : date
+    page.new_york_session?(day) ? link_to(date, market_day_address(day.date)) : date
   end
 end
