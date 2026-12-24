@@ -476,6 +476,54 @@ button.category-pill {
   color: var(--ink-faint);
 }
 
+.day-chart-box {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.day-chart-box:has(:focus-visible) {
+  outline: var(--border-width-2) solid var(--accent);
+  outline-offset: var(--space-1);
+}
+
+/* For the keyboard: the pointer reads the box itself. */
+.day-chart-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.day-chart-mark {
+  position: absolute;
+  inset-block: 0;
+  border-left: var(--border-width-1) solid var(--ink-muted);
+  pointer-events: none;
+}
+
+.day-chart-mark::after {
+  content: "";
+  position: absolute;
+  top: var(--down);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-4px, -50%);
+}
+
+.day-chart-reading {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.day-chart:not(.is-read) :is(.day-chart-mark, .day-chart-reading),
+.day-chart.is-read .day-chart-caption > :not(.day-chart-reading) {
+  display: none;
+}
+
 .day-chart-key::before {
   content: "";
   display: inline-block;

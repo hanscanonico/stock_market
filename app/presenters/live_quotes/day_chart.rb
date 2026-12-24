@@ -35,6 +35,11 @@ module LiveQuotes
       through([points.first, *extremes, points.last].uniq)
     end
 
+    # Of each price: % across the box, % down, time and itself.
+    def readings
+      points.map { |at, price| [across(at) * 100 / WIDTH, height_of(price) * 100 / HEIGHT, at_exchange(at), price] }
+    end
+
     def previous_close_height = height_of(previous_close)
     def first_price = prices.first
     def falling? = price < previous_close

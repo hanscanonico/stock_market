@@ -60,6 +60,8 @@ many requests could get the server refused.
 - **Five days on request.** The chart of an instrument page can show five days of trading, a price every 15
   minutes. One request brings one asset's, asked only by a page whose reader chose it, and
   `LiveQuotes::WeekBoard` asks for it again after 15 minutes at the earliest.
+- **The day and five-day charts are read point by point**, with the pointer, a finger or the arrow keys. The server
+  sends each point's place and its text; a hidden range input gives the keyboard and screen readers the same reading.
 - **The main markets show their day as a small line**, on the home page and on /markets-today. The day's prices come in
   the same request as the current ones, for 20 symbols too, so they are asked for every 5 minutes at no request more.
   The line keeps the low and the high of every half-hour, and shows once it covers 10 minutes: a rule on the number of

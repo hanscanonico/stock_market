@@ -24,6 +24,13 @@ module LiveQuotesHelper
     { date: date, price: live.price, name: live.moving? ? t("live_quotes.day_in_progress", date: date) : date }
   end
 
+  def chart_readings(asset, chart)
+    chart.readings.map do |across, down, at, price|
+      [across.round(1), down.round(1),
+       "#{l(at, format: t("live_quotes.#{chart.period}.moment"))} · #{instrument_price(asset, price)}"]
+    end
+  end
+
   def list_price_note(list)
     return t("assets.index.price_note") unless LiveQuotes::Board.enabled? && list.symbols.any?
 

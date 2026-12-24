@@ -30,6 +30,7 @@ en:
       at_low: "Now at or below the low, %{percent} below the high."
       between: "Now %{percent} below the high."
     chart_periods: "Period of the chart"
+    read: "Time and price on the chart"
     day_in_progress: "%{date}, day in progress"
     extended:
       before: "Pre-market"
@@ -40,11 +41,13 @@ en:
     futures_note: "Futures on this index trade almost around the clock. Their change since its close hints at where it may open."
     day:
       name: "1 day"
+      moment: "%-I:%M %p"
       range: "Day's range: %{low} to %{high}"
       previous: "Previous close"
       label: "Price since the opening: from %{first} at %{start} to %{last}"
     week:
       name: "5 days"
+      moment: "%b %-d, %-I:%M %p"
       previous: "First price shown"
       label: "Price over five days of trading: from %{first} on %{start} to %{last}"
       change: "%{change} over 5 days"
