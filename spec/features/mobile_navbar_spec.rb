@@ -127,6 +127,31 @@ RSpec.describe "Mobile navbar", :js do
     end
   end
 
+  context "with a page the browser kept whole, left with both menus open" do
+    before do
+      login_as(create(:user, confirmed_at: Time.current), scope: :user)
+      emulate_phone(390)
+      visit root_path
+      visit instruments_path
+      page.execute_script("window.kept = true")
+      menu_toggle.click
+      find_link(I18n.t("nav.screener"))
+      find(".navbar-dropdown-trigger").click
+      find_link(I18n.t("nav.account"))
+    end
+
+    it "comes back with them closed", :aggregate_failures do
+      page.go_back
+      expect(page).to have_current_path(root_path)
+      page.go_forward
+      expect(page).to have_current_path(instruments_path)
+
+      expect(page.evaluate_script("window.kept")).to be(true)
+      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page).to have_no_link(I18n.t("nav.account"))
+    end
+  end
+
   context "with a signed-in user on a phone" do
     before do
       login_as(create(:user, confirmed_at: Time.current), scope: :user)
