@@ -28,6 +28,10 @@
   display: none;
 }
 
+.alert-form .form-checkbox {
+  flex-shrink: 0;
+}
+
 .alert-condition {
   color: var(--ink-secondary);
 }

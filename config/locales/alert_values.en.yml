@@ -2,9 +2,28 @@ en:
   alert_values:
     heading: "Indicator alerts"
     new: "New indicator alert"
-    checked: "Checked on daily closes, not during the session."
+    checked: "Checked on daily closes. Those that say so are also checked during the session, every five minutes."
     line: "On %{date}: %{sides}"
     now: "At the current price: %{sides}"
     side: "%{name} at %{value}"
     missing: "%{name} has no value yet"
     no_prices: "No prices yet"
+    session:
+      choice: "Also check during the session, every five minutes"
+      hint: "At the current price, as if the day ended there. The day can still close on the other side."
+      closes_only: "This indicator needs the day's high, low or volume, so the alert is checked once the day has closed."
+      asked: "Also checked during the session"
+      line: "At %{price} (%{time}): %{sides}"
+  indicator_alert_mailer:
+    triggered:
+      in_session: "The day wasn't over yet. At the close, the indicator can end up on the other side."
+  activerecord:
+    attributes:
+      indicator_alert:
+        during_session: "Check during the session"
+    errors:
+      models:
+        indicator_alert:
+          attributes:
+            base:
+              needs_more_than_a_price: "This indicator needs the day's high, low or volume, so it can't be checked during the session."

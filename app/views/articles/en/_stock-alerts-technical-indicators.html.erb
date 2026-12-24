@@ -140,12 +140,12 @@
 
 <ul>
   <li><strong>Email delivery.</strong> When the condition is met, you get an email.</li>
-  <li><strong>Checked on each daily close.</strong> Indicator alerts are evaluated on end-of-day data, not during the trading session. A crossing means the latest close is on the other side of the reference from the previous close.</li>
+  <li><strong>Checked on each daily close, and during the session if you ask.</strong> By default an indicator alert waits for the day to end. For indicators that need only a price, such as the RSI, the MACD or a moving average, the form also offers a check every five minutes during the session, as if the day ended at the current price. A crossing means the latest close is on the other side of the reference from the previous close.</li>
   <li><strong>One-off or repeating.</strong> An indicator alert can fire once, or repeat after a cooldown you set in hours.</li>
   <li><strong>Plans.</strong> The free plan includes 1 active alert, on a price or an indicator; Pro has no limit. You can pause and resume alerts at any time.</li>
 </ul>
 
-<p>Because their checks run on daily closes, indicator alerts suit swing traders and long-term investors who want to know about a change in trend within a day, not traders who need to react within minutes.</p>
+<p>Checked on daily closes, indicator alerts suit swing traders and long-term investors who want to know about a change in trend within a day. The check during the session tells you sooner, but less surely: an RSI at 29 at noon can end the day at 31, and the alert will have gone off all the same.</p>
 
 <p class="article-cta"><%= link_to "Create a free account to set your first alert", new_user_registration_path, class: "btn btn-primary" %></p>
 
@@ -158,13 +158,13 @@
 <h2 id="faq">FAQ</h2>
 
 <h3>How do I get an alert when a stock crosses its 200-day moving average?</h3>
-<p>Create an alert on that stock with SMA, period 200, set to cross below "Price (close)" for a move above the average, or cross above it for a move below. It is checked on each daily close.</p>
+<p>Create an alert on that stock with SMA, period 200, set to cross below "Price (close)" for a move above the average, or cross above it for a move below. It is checked on each daily close, and during the session too if you tick that box.</p>
 
 <h3>What is the best RSI level for alerts?</h3>
 <p>The standard levels are 30 for oversold and 70 for overbought, on a 14-day RSI. Use "crosses below 30" or "crosses above 70" so the alert fires when the reading enters the zone rather than every day it stays there.</p>
 
 <h3>Are indicator alerts real-time?</h3>
-<p>On VantageLedger, no. Indicator alerts are checked on each daily close and arrive by email, which suits daily-chart signals like moving-average crosses. Price alerts are checked every five minutes during the session, and some prices reach us 15 minutes late.</p>
+<p>On VantageLedger, not quite. Indicator alerts are checked on each daily close and arrive by email, which suits daily-chart signals like moving-average crosses. On request, those that need only a price are also checked every five minutes during the session, like price alerts. Some prices reach us 15 minutes late.</p>
 
 <h3>How many alerts should I set?</h3>
 <p>Few enough that you read every one. A handful of crossing alerts on assets you actually follow is more useful than dozens you ignore.</p>

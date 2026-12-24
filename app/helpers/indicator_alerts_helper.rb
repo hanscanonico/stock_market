@@ -54,7 +54,16 @@ module IndicatorAlertsHelper
 
   # Of a price that is not a close yet. Nothing for an alert that needs more than a price.
   def alert_values_now(line)
-    t("alert_values.now", sides: line.sides.map { |side| alert_side(side) }.join(", ")) if line
+    t("alert_values.now", sides: sides_beside_the_price(line)) if line
+  end
+
+  # The day an alert went off, or the price if that was during the session.
+  def fired_alert_values(item)
+    return alert_current_values(item.values) if item.price.nil?
+
+    t("alert_values.session.line", price: instrument_price(item.asset, item.price[:price]),
+                                   time: live_quote_time(item.price[:at]),
+                                   sides: sides_beside_the_price(item.values))
   end
 
   # Only a condition we could save: the address of the form can hold anything.
@@ -98,7 +107,8 @@ module IndicatorAlertsHelper
     registry = alertable_configs.to_h do |config|
       outputs = config.alert_outputs.map { |key, i18n_key| [t(i18n_key), key] }
       [config.kind.to_s, { periods: config.selectable_periods, outputs: outputs,
-                           default_period: config.default_period, max_period: config.workable_periods&.max }]
+                           default_period: config.default_period, max_period: config.workable_periods&.max,
+                           price_alone: config.price_alone? }]
     end
     registry.to_json
   end
@@ -111,6 +121,10 @@ module IndicatorAlertsHelper
   # Only where an indicator draws several lines.
   def alert_output_name(config, output)
     t(config.outputs[output.to_s]) if config.outputs.size > 1 && config.outputs.key?(output.to_s)
+  end
+
+  def sides_beside_the_price(line)
+    line.sides.reject { |side| side.kind == "price" }.map { |side| alert_side(side) }.join(", ")
   end
 
   def alert_side(side)

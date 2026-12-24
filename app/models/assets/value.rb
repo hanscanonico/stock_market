@@ -41,6 +41,9 @@ module Assets
 
     def self.bars = pluck(*Bar.members).map { |row| Bar.new(*row) }
 
+    # A day still in progress, as if it ended at +price+.
+    def self.bar_ending_at(price, on:) = Bar.new(date: on, close: type_for_attribute(:close).cast(price))
+
     # Only the columns indicators and the Arena read, and no records: a screen can read 750,000 bars.
     TrailingBar = Struct.new(:id, :asset_id, :date, :open, :high, :low, :close, :volume)
     TRAILING_SQL = <<~SQL.squish

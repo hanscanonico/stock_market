@@ -2,9 +2,28 @@ fr:
   alert_values:
     heading: "Alertes sur indicateur"
     new: "Nouvelle alerte sur indicateur"
-    checked: "Vérifiées sur les clôtures quotidiennes, pas pendant la séance."
+    checked: "Vérifiées sur les clôtures quotidiennes. Celles qui l'indiquent le sont aussi pendant la séance, toutes les cinq minutes."
     line: "Au %{date}\_: %{sides}"
     now: "Au prix actuel\_: %{sides}"
     side: "%{name} à %{value}"
     missing: "%{name} n'a pas encore de valeur"
     no_prices: "Pas encore de cours"
+    session:
+      choice: "Vérifier aussi pendant la séance, toutes les cinq minutes"
+      hint: "Au prix actuel, comme si la journée s'arrêtait là. Elle peut encore clôturer de l'autre côté."
+      closes_only: "Cet indicateur a besoin du plus haut, du plus bas ou du volume du jour\_: l'alerte est vérifiée une fois la journée terminée."
+      asked: "Vérifiée aussi pendant la séance"
+      line: "À %{price} (%{time})\_: %{sides}"
+  indicator_alert_mailer:
+    triggered:
+      in_session: "La journée n'était pas terminée. À la clôture, l'indicateur peut repasser de l'autre côté."
+  activerecord:
+    attributes:
+      indicator_alert:
+        during_session: "Vérifier pendant la séance"
+    errors:
+      models:
+        indicator_alert:
+          attributes:
+            base:
+              needs_more_than_a_price: "Cet indicateur a besoin du plus haut, du plus bas ou du volume du jour\_: il ne peut pas être vérifié pendant la séance."

@@ -40,6 +40,26 @@ RSpec.describe IndicatorAlertMailer do
     expect(text).to include("/instruments/AAPL\n")
   end
 
+  context "with an alert that went off during the session" do
+    let(:price) { { asset_id: apple.id, price: 1240.5, at: Time.utc(2026, 12, 22, 17, 4).in_time_zone("America/New_York") } }
+    let(:mail) { described_class.triggered(user, alerts, [price]) }
+
+    it "gives the price, its time and the value it made, and says that the day goes on", :aggregate_failures do
+      [html, text.squish].each do |body|
+        expect(body).to include("At $1,240.50 (Dec 22, 2026, 12:04 PM in New York): SMA (3) at 1,180.17", "The day wasn't over yet.")
+        expect(body).not_to include("On Dec 22, 2026")
+      end
+    end
+
+    context "with a reader in French" do
+      let(:locale) { "fr" }
+
+      it "is written in French" do
+        expect(html).to include("(22 décembre 2026, 12:04 à New York)", "La journée n'était pas terminée.")
+      end
+    end
+  end
+
   context "with an alert set to go off once" do
     let(:alerts) { [price_alert(apple, repeat: false, active: false)] }
 

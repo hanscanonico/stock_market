@@ -6,6 +6,7 @@ export default class extends Controller {
     "rightTypeRadio", "thresholdField", "seriesField",
     "compareKindSelect", "comparePeriodField", "comparePeriodInput",
     "compareOutputField", "compareOutputSelect",
+    "sessionField", "closesOnly",
     "registry"
   ]
 
@@ -27,6 +28,7 @@ export default class extends Controller {
     this.savedPeriodValue = ""
     this.savedOutputValue = ""
     this.#syncKind()
+    this.#syncSession()
   }
 
   compareKindChanged() {
@@ -109,6 +111,17 @@ export default class extends Controller {
       : this.compareKindSelectTarget.value ? "series" : "threshold"
     this.#showSide(this.thresholdFieldTarget, active === "threshold")
     if (this.hasSeriesFieldTarget) this.#showSide(this.seriesFieldTarget, active === "series")
+    this.#syncSession()
+  }
+
+  // The check during the session is offered to indicators that can do with a price.
+  #syncSession() {
+    if (!this.hasSessionFieldTarget) return
+
+    const sides = [this.kindSelectTarget, this.compareKindSelectTarget].filter(select => select.value && !select.disabled)
+    const offered = sides.every(({ value }) => value === "price" || this.#registry()[value].price_alone)
+    this.#showSide(this.sessionFieldTarget, offered)
+    this.closesOnlyTarget.hidden = offered
   }
 
   // Disabled as well as hidden, so the side not chosen is not submitted but keeps what was typed.

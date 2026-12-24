@@ -73,6 +73,8 @@ class Asset < ApplicationRecord
   def rate? = category == "interest_rate"
   def traded_by_ticker? = %w[stock etf].include?(category)
 
+  def traded_on_an_exchange? = traded_by_ticker? || category == "index"
+
   # A rate moves in points: from 4.98% to 5.01% is +0.03 point, not +0.6%.
   def daily_change
     return daily_change_percent unless rate?

@@ -1,0 +1,106 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe CheckSessionAlertsJob do
+  include ActiveJob::TestHelper
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  let(:today) { Date.new(2026, 12, 23) }
+  let(:user) { create(:user, :pro) }
+  let(:asset) { create(:stock, symbol: "AAPL", currency: "USD") }
+
+  # A Wednesday at noon in New York, after 30 closes at 100.
+  before do
+    travel_to(Time.utc(2026, 12, 23, 17))
+    seed_asset_values(asset, Array.new(30) { |i| today - 30 + i }) { { close: 100 } }
+    allow(RefreshLiveQuotesJob).to receive(:perform_now)
+  end
+
+  # The average of 19 closes at 100 and of a price above it stays below that price.
+  def crossing(**)
+    create(:indicator_alert, user: user, asset: asset, indicator_kind: "sma", period: 20, comparator: "crosses_above",
+                             threshold: 100.5, during_session: true, **)
+  end
+
+  def quoted_at(price, **) = publish(live_quote("AAPL", price: price, previous_close: 100.0, **))
+
+  it "sends one email a user once an indicator crosses at the current price", :aggregate_failures do
+    alerts = [crossing, crossing(threshold: 100.8)]
+    waiting = crossing(threshold: 101.5)
+    quoted_at(120.0)
+    price = { asset_id: asset.id, price: 120.0, at: Time.current.in_time_zone("America/New_York") }
+
+    expect { 2.times { described_class.perform_now } }
+      .to have_enqueued_mail(IndicatorAlertMailer, :triggered).with(user, match_array(alerts), [price]).once
+    expect(alerts.map { |alert| alert.reload.last_triggered_bar_on }).to all(eq(today))
+    expect(alerts.first.last_value).to eq(101)
+    expect(waiting.reload.last_triggered_at).to be_nil
+  end
+
+  it "leaves the close of the same day nothing to add" do
+    crossing(cooldown_hours: 1)
+    quoted_at(120.0)
+    described_class.perform_now
+    seed_asset_values(asset, [today]) { { close: 121 } }
+    asset.refresh_price_cache!
+    travel_to(Time.utc(2026, 12, 25, 7))
+
+    expect { EvaluateIndicatorAlertsJob.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+  end
+
+  context "with a market open around the clock" do
+    let(:coin) { create(:crypto, symbol: "BTC-USD", currency: "USD") }
+
+    before { seed_asset_values(coin, Array.new(30) { |i| today - 30 + i }) { { close: 100 } } }
+
+    def check(time, close: nil)
+      travel_to(time)
+      seed_asset_values(coin, [time.to_date - 1]) { { close: close } } if close
+      coin.refresh_price_cache!
+      publish(live_quote("BTC-USD", price: 120.0, previous_close: 100.0, zone: "UTC",
+                                    opens_at: time.beginning_of_day, closes_at: time.end_of_day))
+      described_class.perform_now
+    end
+
+    it "leaves the cooldown its hours across midnight", :aggregate_failures do
+      alert = crossing(asset: coin, comparator: "is_above")
+      expect { check(Time.utc(2026, 12, 23, 23, 54)) }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+      expect { check(Time.utc(2026, 12, 24, 4, 19), close: 120) }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      expect { check(Time.utc(2026, 12, 24, 23, 54)) }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+      expect(alert.reload.last_triggered_bar_on).to eq(Date.new(2026, 12, 24))
+    end
+
+    it "waits for the close of the day before", :aggregate_failures do
+      alert = crossing(asset: coin, comparator: "is_above")
+      expect { check(Time.utc(2026, 12, 24, 0, 4)) }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      expect(alert.reload.last_triggered_at).to be_nil
+      expect { check(Time.utc(2026, 12, 24, 4, 19), close: 100) }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+    end
+  end
+
+  it "leaves the others to the daily closes", :aggregate_failures do
+    crossing(during_session: false)
+    crossing(active: false)
+    crossing(last_triggered_at: 1.hour.ago)
+    quoted_at(120.0)
+
+    expect { described_class.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+  end
+
+  it "waits for a price made while the market is open" do
+    crossing
+    quoted_at(120.0, opens_at: 5.hours.ago, closes_at: 1.hour.ago, at: 61.minutes.ago)
+
+    expect { described_class.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+  end
+
+  it "asks for no price without an alert to check" do
+    crossing(during_session: false)
+    described_class.perform_now
+
+    expect(RefreshLiveQuotesJob).not_to have_received(:perform_now)
+  end
+end

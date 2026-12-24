@@ -40,6 +40,21 @@ RSpec.describe IndicatorAlert do
     end
   end
 
+  describe "the check during the session" do
+    let(:needs_more) { "This indicator needs the day's high, low or volume, so it can't be checked during the session." }
+
+    it "takes indicators that need a price alone, on both sides", :aggregate_failures do
+      expect(build(:indicator_alert, during_session: true)).to be_valid
+      expect(build(:indicator_alert, :series_comparison, during_session: true)).to be_valid
+
+      [build(:indicator_alert, indicator_kind: "atr", during_session: true),
+       build(:indicator_alert, :series_comparison, compare_kind: "atr", compare_period: 14, during_session: true)].each do |alert|
+        expect(alert).not_to be_valid
+        expect(alert.errors[:base]).to eq([needs_more])
+      end
+    end
+  end
+
   describe "output validation" do
     it "rejects invalid output for the kind" do
       alert = described_class.new(valid_attrs.merge(output: "bogus"))
@@ -117,6 +132,15 @@ RSpec.describe IndicatorAlert do
 
       it "holds for the rest of the day it fired on" do
         expect(cooldown_at(Time.zone.local(2026, 12, 14, 23, 59, 59), cooldown_hours: 24)).to be(true)
+      end
+    end
+
+    context "with checks during the session" do
+      it "counts the hours", :aggregate_failures do
+        alert = described_class.new(cooldown_hours: 24, last_triggered_at: Time.zone.local(2026, 12, 14, 23, 54), during_session: true)
+
+        travel_to(Time.zone.local(2026, 12, 15, 23, 49)) { expect(alert).to be_in_cooldown }
+        travel_to(Time.zone.local(2026, 12, 15, 23, 54)) { expect(alert).not_to be_in_cooldown }
       end
     end
 

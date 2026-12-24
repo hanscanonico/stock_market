@@ -51,6 +51,39 @@ RSpec.describe "Indicator Alerts", :js do
     end
   end
 
+  describe "the check during the session" do
+    let(:choice) { "Also check during the session, every five minutes" }
+
+    it "is offered while the condition needs a price alone, and shows in the list", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+      expect(page).to have_css(".ts-control", text: "AAPL")
+      select I18n.t("assets.show.atr.title"), from: "indicator_alert[indicator_kind]"
+      expect(page).to have_no_field(choice)
+      expect(page).to have_text("needs the day's high, low or volume")
+
+      select I18n.t("assets.show.rsi.title"), from: "indicator_alert[indicator_kind]"
+      expect(page).to have_no_text("needs the day's high, low or volume")
+      check choice
+      select I18n.t("alerts.comparators.crosses_below"), from: "indicator_alert[comparator]"
+      fill_in "indicator_alert[threshold]", with: "30"
+      click_button I18n.t("alerts.form.save")
+
+      expect(page).to have_css(".alert-row", text: "Also checked during the session")
+      expect(IndicatorAlert.last).to be_during_session
+    end
+
+    it "is withdrawn by a comparison with an indicator that needs more", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+      select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
+      choose I18n.t("alerts.form.another_series")
+      select I18n.t("assets.show.vwap.title"), from: "indicator_alert[compare_kind]"
+      expect(page).to have_no_field(choice)
+
+      choose I18n.t("alerts.form.fixed_value")
+      expect(page).to have_field(choice)
+    end
+  end
+
   describe "saving an empty form" do
     it "asks once for each missing choice, in the order of the form" do
       visit new_indicator_alert_path(asset_id: stock.id)

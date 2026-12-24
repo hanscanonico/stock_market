@@ -14,13 +14,14 @@ class IndicatorAlert < ApplicationRecord
   scope :active, -> { where(active: true) }
 
   validate :below_alert_quota, on: :create
+  validate :readable_during_session, if: :during_session?
 
   validates :cooldown_hours, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 720 }
 
   def in_cooldown?
     return false unless last_triggered_at
 
-    Date.current < cooldown_ends_on
+    Time.current < cooldown_ends_at
   end
 
   # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated
@@ -45,14 +46,20 @@ class IndicatorAlert < ApplicationRecord
     value if self.class.fits_numeric_column?(:last_value, value)
   end
 
-  # Closes come once a day, so the cooldown counts whole days, rounded up, from the firing date;
+  # Closes come once a day, so their cooldown counts whole days, rounded up, from the firing date;
   # counted to the second, a run starting a little earlier in the day than the last would skip a day.
-  def cooldown_ends_on
-    last_triggered_at.to_date + cooldown_hours.fdiv(24).ceil
+  def cooldown_ends_at
+    return last_triggered_at + cooldown_hours.hours if during_session?
+
+    (last_triggered_at.to_date + cooldown_hours.fdiv(24).ceil).in_time_zone
   end
 
   def fired_on?(bar_date)
     last_triggered_bar_on.present? && last_triggered_bar_on >= bar_date
+  end
+
+  def readable_during_session
+    errors.add(:base, :needs_more_than_a_price) unless price_alone?
   end
 
   def below_alert_quota

@@ -1104,7 +1104,8 @@ CREATE TABLE public.indicator_alerts (
     cooldown_hours integer DEFAULT 24 NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
-    last_triggered_bar_on date
+    last_triggered_bar_on date,
+    during_session boolean DEFAULT false NOT NULL
 );
 
 
@@ -2999,6 +3000,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224143000'),
 ('20261224133000'),
 ('20261224110000'),
 ('20261224070001'),

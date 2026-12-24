@@ -7,12 +7,12 @@ module Indicators
     # A crossing reads the bar before the evaluated one.
     MIN_ROWS = 2
 
-    # +as_of+ reads the bars a past day could see.
-    def self.answers(condition_asset_pairs, as_of: nil)
-      new(condition_asset_pairs, as_of: as_of) { |bars, condition| bars.answer(condition) }.call
+    # +as_of+ reads the bars a past day could see. +newest+ holds a day still in progress for some assets,
+    # { asset id => bar }, read after the bars of the days before it.
+    def self.answers(condition_asset_pairs, as_of: nil, newest: {})
+      new(condition_asset_pairs, as_of: as_of, newest: newest) { |bars, condition| bars.answer(condition) }.call
     end
 
-    # +newest+ holds a day still in progress for some assets, { asset id => bar }, read after their stored ones.
     def self.readings(spec_asset_pairs, as_of: nil, newest: {})
       new(spec_asset_pairs, as_of: as_of, newest: newest) { |bars, spec| bars.reading(spec) }.call
     end
@@ -47,8 +47,12 @@ module Indicators
     private
 
     def answer_all(asset, asset_pairs, rows, results)
-      bars = Bars.new(asset, rows + [@newest[asset.id]].compact)
+      bars = Bars.new(asset, with_newest(rows, @newest[asset.id]))
       asset_pairs.each { |pair| results[pair] = @ask.call(bars, pair.first) }
+    end
+
+    def with_newest(rows, bar)
+      bar ? rows.take_while { |row| row.date < bar.date } << bar : rows
     end
 
     def rows_for(asset_pairs)

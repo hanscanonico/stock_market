@@ -1,4 +1,4 @@
-<%= form_with model: indicator_alert, data: {
+<%= form_with model: indicator_alert, class: "alert-form", data: {
       controller: "indicator-alert",
       indicator_alert_saved_period_value: indicator_alert.period,
       indicator_alert_saved_output_value: indicator_alert.output,
@@ -27,6 +27,15 @@
                threshold: indicator_alert.threshold,
                compare_kind: indicator_alert.compare_kind
              } %>
+
+  <div class="mb-4" data-indicator-alert-target="sessionField">
+    <label class="flex items-center gap-2">
+      <%= f.check_box :during_session, class: "form-checkbox", aria: { describedby: "during_session_hint" } %>
+      <%= t("alert_values.session.choice") %>
+    </label>
+    <p id="during_session_hint" class="text-muted text-sm mt-1"><%= t("alert_values.session.hint") %></p>
+  </div>
+  <p class="text-muted text-sm mb-4" data-indicator-alert-target="closesOnly" hidden><%= t("alert_values.session.closes_only") %></p>
 
   <div class="mb-4">
     <label class="flex items-center gap-2">
