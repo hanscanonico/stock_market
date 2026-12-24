@@ -4,17 +4,20 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = ["fallback"]
 
-  // Turbo disables a pressed submit button until the answer comes, so the body has the focus by then.
   remember() {
     const focused = document.activeElement
-    if (focused !== document.body) this.focused = this.element.contains(focused) ? focused : null
+    this.focused = this.element.contains(focused) ? focused : null
   }
 
   // Not on turbo:frame-render: it comes some 100 ms later, when the visitor may already be typing elsewhere.
-  keep({ detail }) {
+  keep({ target, detail }) {
+    // The frames inside this one send the event through it.
+    if (target !== this.element) return
+
     const { render } = detail
     detail.render = (...frames) => {
-      this.remember()
+      // Turbo disables a pressed submit button until the answer comes, so the body has the focus by then.
+      if (document.activeElement !== document.body) this.remember()
       render(...frames)
       this.restore()
     }
@@ -25,9 +28,10 @@ export default class extends Controller {
 
     const element = document.getElementById(this.focused.id) ?? this.fallbackTargets[0]
     element?.focus({ preventScroll: true })
-    if (element?.type === "text") {
+    if (["text", "number"].includes(element?.type)) {
+      // Only a new value sends the caret to the end, and a number has no selection to set.
+      element.value = ""
       element.value = this.focused.value
-      element.setSelectionRange(element.value.length, element.value.length)
     }
     this.focused = null
   }

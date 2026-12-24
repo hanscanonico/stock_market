@@ -28,7 +28,7 @@
         </div>
       <% end %>
       <%= hidden_field_tag :comparison_mode, "1" if @show.comparison_asset %>
-      <%= f.submit t("assets.show.date_filter.apply"), class: "btn btn-primary" %>
+      <%= f.submit t("assets.show.date_filter.apply"), id: "apply-period", class: "btn btn-primary" %>
       </div>
     </div>
     <div class="quick-filters flex items-center flex-wrap gap-3">

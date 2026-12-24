@@ -52,7 +52,7 @@
         <%= f.button t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg", disabled: true %>
       </div>
     <% else %>
-      <%= f.button t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg", data: { turbo_submits_with: t("investment_simulations.form.calculating") } %>
+      <%= f.button t("investment_simulations.form.calculate"), id: "calculate", class: "btn btn-primary btn-lg", data: { turbo_submits_with: t("investment_simulations.form.calculating") } %>
     <% end %>
   <% end %>
 </div>

@@ -10,7 +10,10 @@
 
 <div class="investment-simulation-page container">
   <h1><%= t("investment_simulations.title") %></h1>
-  <%= turbo_frame_tag "simulation_results", data: { turbo_action: "advance" } do %>
+  <%= turbo_frame_tag "simulation_results", data: {
+        turbo_action: "advance", controller: "keep-focus",
+        action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#keep"
+      } do %>
     <%= render "form" %>
     <% if @sim.result %>
       <%= render "results" %>
