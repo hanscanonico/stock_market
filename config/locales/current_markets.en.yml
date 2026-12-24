@@ -9,23 +9,6 @@ en:
       description: "Where US indexes, the 11 S&P 500 sectors, seven foreign indexes, Treasury yields, commodities, currencies and crypto stand now, with the day's change."
     title: "Markets today"
     changes: "Each change is since the previous close, the dashed line of the small charts."
-    new_york:
-      day: "%A, %B %-d"
-      closed: "New York is closed on %{date}, for %{holiday}."
-      opens: "The next regular session in New York opens on %{date} at %{time}."
-      closes_early: "It ends early, at %{time}."
-      closes_early_today: "New York closes early today, at %{time}."
-      holidays:
-        new_year: "New Year's Day"
-        martin_luther_king: "Martin Luther King Jr. Day"
-        presidents: "Presidents' Day"
-        good_friday: "Good Friday"
-        memorial: "Memorial Day"
-        juneteenth: "Juneteenth"
-        independence: "Independence Day"
-        labor: "Labor Day"
-        thanksgiving: "Thanksgiving"
-        christmas: "Christmas"
     all: "All the markets today"
     home_screen: "Want these prices one tap away? Add this site to your home screen, from the share or options menu of your browser. Its icon opens this page."
     groups:

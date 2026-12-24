@@ -119,6 +119,8 @@ module LiveQuotes
       extended if [extended.at, @now].map { it.in_time_zone(zone).to_date }.uniq.one?
     end
 
+    def exchange_session = ExchangeSession.exchange_of(asset, @quote&.zone)&.current_or_next(@now)
+
     def extended_change = (((extended.price / (extended.base || @quote.price)) - 1) * 100).round(2)
 
     # Never for a symbol that is no longer quoted, so that no page asks for it.

@@ -40,7 +40,7 @@ en:
       description: "US stocks whose 14-day RSI was above 70 at the last close, at current prices, and those that rise above it during the session. Free, no account needed."
     movers:
       title: "Stock Market Movers: Top Gainers and Losers"
-      description: "The biggest gains and losses among US stocks at the last close, plus new 52-week highs and lows. Updated after every session."
+      description: "The day's biggest gains, biggest losses and most traded stocks across the US market, updated during the session, plus new 52-week highs and lows."
     saved_screeners:
       description: "Manage your saved screens and daily new-match emails."
     pricing:

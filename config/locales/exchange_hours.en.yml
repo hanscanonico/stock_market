@@ -1,0 +1,26 @@
+en:
+  exchange_hours:
+    day: "%A, %B %-d"
+    closed: "%{city} is closed on %{date}, for %{holiday}."
+    opens: "The next regular session opens on %{date} at %{time}."
+    opens_in: "The next regular session in %{city} opens on %{date} at %{time}."
+    closes_early: "It ends early, at %{clock}."
+    closes_early_today: "%{city} closes early today, at %{clock}."
+    cities:
+      new_york: "New York"
+      paris: "Paris"
+    clocks:
+      new_york: "%{time}"
+      paris: "%{time} in Paris"
+    holidays:
+      new_year: "New Year's Day"
+      martin_luther_king: "Martin Luther King Jr. Day"
+      presidents: "Presidents' Day"
+      good_friday: "Good Friday"
+      easter_monday: "Easter Monday"
+      memorial: "Memorial Day"
+      juneteenth: "Juneteenth"
+      independence: "Independence Day"
+      labor: "Labor Day"
+      thanksgiving: "Thanksgiving"
+      christmas: "Christmas"

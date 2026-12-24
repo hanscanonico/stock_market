@@ -35,7 +35,7 @@ fr:
       description: "Les actions américaines dont le RSI à 14 jours dépassait 70 à la dernière clôture, au cours actuel, et celles qui passent au-dessus en séance. Gratuit, sans compte."
     movers:
       title: "Palmarès des actions américaines : hausses et baisses"
-      description: "Les plus fortes hausses et baisses des actions américaines à la dernière clôture, et les nouveaux plus hauts et plus bas sur 52 semaines."
+      description: "Les plus fortes hausses et baisses du jour et les actions américaines les plus échangées, suivies en séance, et les nouveaux plus hauts et plus bas sur 52 semaines."
     saved_screeners:
       description: "Gérez vos screeners enregistrés et vos e-mails quotidiens de nouveaux résultats."
     pricing:

@@ -4,7 +4,7 @@
   <h1 class="text-2xl font-bold"><%= t("current_markets.title") %></h1>
   <% if @page.groups.any? %>
     <p class="text-muted text-sm mt-1"><%= list_price_note(@page.list) %> <%= t("current_markets.changes") %></p>
-    <p id="new_york_hours" class="text-sm mt-1"><%= new_york_hours(@page.new_york) %></p>
+    <div id="exchange_hours"><%= render partial: "hours", collection: @page.exchange_sessions, as: :session %></div>
 
     <%= tag.div(class: "market-groups mt-6", **live_list_attributes(@page.list, url: live_current_markets_path)) do %>
       <%= render partial: "group", collection: @page.groups, as: :group %>

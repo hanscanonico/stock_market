@@ -9,3 +9,6 @@
     <p class="asset-price-meta"><%= t("live_quotes.futures_note") %></p>
   <% end %>
 <% end %>
+<% if (hours = next_session_hours(live.exchange_session)).present? %>
+  <p class="asset-price-meta"><%= hours %></p>
+<% end %>

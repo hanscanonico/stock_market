@@ -1,0 +1,26 @@
+fr:
+  exchange_hours:
+    day: "%A %-d %B"
+    closed: "La Bourse de %{city} est fermée le %{date} pour %{holiday}."
+    opens: "La prochaine séance normale ouvre le %{date} à %{time}."
+    opens_in: "La prochaine séance normale à %{city} ouvre le %{date} à %{time}."
+    closes_early: "Elle se termine plus tôt, à %{clock}."
+    closes_early_today: "La Bourse de %{city} ferme plus tôt aujourd'hui, à %{time}."
+    cities:
+      new_york: "New York"
+      paris: "Paris"
+    clocks:
+      new_york: "%{time}, heure de Paris"
+      paris: "%{time}"
+    holidays:
+      new_year: "le jour de l'An"
+      martin_luther_king: "le Martin Luther King Day"
+      presidents: "le Presidents' Day"
+      good_friday: "le Vendredi saint"
+      easter_monday: "le lundi de Pâques"
+      memorial: "le Memorial Day"
+      juneteenth: "le Juneteenth"
+      independence: "la fête nationale américaine"
+      labor: "le Labor Day"
+      thanksgiving: "Thanksgiving"
+      christmas: "Noël"

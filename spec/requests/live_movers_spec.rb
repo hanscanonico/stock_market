@@ -24,6 +24,16 @@ RSpec.describe "The market's movers of the day" do
     get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
   end
 
+  it "announces the next session until it starts, even without movers of the day", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 26, 15)
+    get "/movers"
+    expect(texts("#live_movers p").first).to eq("The next regular session in New York opens on Monday, December 28 at 9:30 AM.")
+
+    travel_to Time.utc(2026, 12, 28, 16)
+    get "/movers"
+    expect(page.at_css("#live_movers").text).not_to include("regular session")
+  end
+
   context "with a session that isn't stored yet" do
     before do
       publish_movers(gainers: [market_mover("SA", price: 24.65, change_percent: 14.5446)], losers: [market_mover("WIX", change_percent: -6.739)],
