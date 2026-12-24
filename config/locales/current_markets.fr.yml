@@ -10,6 +10,7 @@ fr:
     title: "Les marchés du jour"
     changes: "Chaque variation est calculée depuis la clôture précédente, la ligne en pointillés des petites courbes."
     all: "Tous les marchés du jour"
+    home_screen: "Pour garder ces prix sous la main, ajoutez ce site à votre écran d'accueil, depuis le menu de partage ou d'options du navigateur. Son icône ouvre cette page."
     groups:
       us_indexes:
         title: "Indices américains"
