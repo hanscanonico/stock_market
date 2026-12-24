@@ -13,6 +13,12 @@ module ArenaResultsHelper
     t("arena.results.period", from: arena_date(from, format: format), to: arena_date(to))
   end
 
+  def arena_backtest_window(backtest) = arena_dates(backtest.starts_on, backtest.ends_on).upcase_first
+
+  def arena_backtest_status(backtest)
+    tag.span(t("arena.backtests.statuses.#{backtest.display_status}"), class: "badge")
+  end
+
   # French writes the first of a month "1er".
   def arena_date(date, format: :session)
     l(date, format: format).sub(/\A1 /, "1er ")

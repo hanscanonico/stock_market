@@ -28,12 +28,22 @@ RSpec.describe "Arena backtest round" do
     end
   end
 
-  it "dates a round that was still open to the last day of its test" do
-    backtest.rounds.create!(position: 2, started_on: Date.new(2025, 3, 10), status: "open", starting_cash: 100_000,
-                            fees_paid: 0, trades_count: 0, trades: [])
+  it "dates a round that was still open to the last day of its test, with or without a planned end", :aggregate_failures do
+    [Date.new(2025, 4, 6), nil].each.with_index(2) do |planned_end, position|
+      backtest.rounds.create!(position: position, started_on: Date.new(2025, 3, 24), ends_on: planned_end, status: "open",
+                              starting_cash: 100_000, fees_paid: 0, trades_count: 0, trades: [])
 
-    get arena_backtest_round_path(backtest, 2)
+      get arena_backtest_round_path(backtest, position)
 
-    expect(texts("h1 + p")).to eq(["Mar 10 to Mar 28, 2025 Open"])
+      expect(texts("h1 + p")).to eq(["Mar 24 to Mar 28, 2025 Open"])
+    end
+  end
+
+  it "writes the first of a month as French does" do
+    backtest.rounds.first.update!(trades: [trade.merge("executed_on" => "2025-04-01")])
+
+    get arena_backtest_round_path(backtest, 1), headers: { "Accept-Language" => "fr" }
+
+    expect(texts("tbody td").first).to eq("1er avril 2025")
   end
 end

@@ -52,7 +52,7 @@
         <tbody>
           <% @page.trades.each do |trade| %>
             <tr class="asset-table-row">
-              <td class="font-mono text-sm"><%= l(trade.executed_on, format: :session) %></td>
+              <td class="font-mono text-sm"><%= arena_date(trade.executed_on) %></td>
               <td class="font-mono font-semibold">
                 <%= link_to trade.symbol, instrument_path(symbol: trade.symbol) %>
                 <span class="hidden-desktop block text-xs text-muted font-sans font-normal">

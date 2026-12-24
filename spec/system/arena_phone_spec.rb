@@ -133,8 +133,8 @@ RSpec.describe "Alpha Arena on a phone", :js do
         trade = { "executed_on" => "2025-03-04", "side" => "buy", "symbol" => "NVDA", "shares" => "41818.3444", "price" => "2.3901",
                   "fee" => "49.98", "cash_delta" => "-100000.0" }
         create(:arena_backtest, user: user, status: "running")
-        backtest.rounds.create!(position: 1, started_on: Date.new(2025, 3, 3), status: "open", starting_cash: 100_000,
-                                final_value: 258_651.77, return_pct: 158.65, fees_paid: 1437.32, trades_count: 1, trades: [trade])
+        backtest.rounds.create!(position: 1, started_on: Date.new(2025, 3, 3), ends_on: Date.new(2025, 5, 31), status: "open",
+                                starting_cash: 100_000, final_value: 258_651.77, return_pct: 158.65, fees_paid: 1437.32, trades_count: 1, trades: [trade])
         login_as user, scope: :user
         emulate_width(360)
       end
@@ -154,6 +154,12 @@ RSpec.describe "Alpha Arena on a phone", :js do
         expect(page).to have_css("td", text: locale ? /NVDA\s*Achat de 41.818,3444 à 2,3901/ : /NVDA\s*Buy 41,818.3444 at 2.3901/)
         expect(cut_off).to eq([0])
         expect(columns_shown).to eq([[3]])
+      end
+
+      it "keeps their headers in step with their rows on a phone and on a wide screen" do
+        paths = [arena_backtests_path, arena_backtest_path(backtest, anchor: "rounds"), arena_backtest_round_path(backtest, 1)]
+
+        expect(columns_by_width(paths).map { |tables| tables.map(&:last) }).to eq([[[3], [4], [3]], [[7], [5], [7]]])
       end
     end
 
