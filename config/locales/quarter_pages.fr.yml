@@ -8,7 +8,9 @@ fr:
     markets:
       seo_title: "Les marchés au %{quarter} : actions, secteurs, or, bitcoin"
       seo_description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar au %{quarter}."
+      seo_description_so_far: "L'évolution depuis la fin du %{before} des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar."
       title: "Les marchés au %{quarter}"
+      title_so_far: "Les marchés au %{quarter}, à ce jour"
     stocks:
       seo_title: "Les 20 meilleures actions américaines au %{quarter}, et les 20 pires"
       seo_description: "Les actions américaines qui ont le plus monté et le plus baissé au %{quarter}, dividendes compris, et la comparaison avec le S&P 500."

@@ -5,8 +5,6 @@
 <div class="container mt-6">
   <% if @page.month %>
     <%= link_to t("markets.back", year: month_and_year(@page.month)), market_month_address(@page.month), class: "asset-breadcrumb" %>
-  <% elsif @page.running_year %>
-    <%= link_to t("markets.back", year: @page.running_year), market_path(@page.running_year), class: "asset-breadcrumb" %>
   <% end %>
   <h1 class="text-2xl font-bold mt-4"><%= t("market_days.title", date: market_day_in_words(@page.day)) %></h1>
   <p class="text-muted text-sm mt-1"><%= market_page_dates(@page) %></p>

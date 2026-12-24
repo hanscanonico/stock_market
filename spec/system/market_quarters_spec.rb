@@ -32,7 +32,6 @@ RSpec.describe "How markets did in a quarter" do
     expect(page).to have_text("The S&P 500 returned +2.3% with dividends, US bonds −1.4%, gold +3.7% and bitcoin +42.7%.")
     within("#yields") { expect(page).to have_css("tr", text: /10 years\s+\^TNX\s+4\.62%\s+▲ \+0\.20 pts/) }
     expect(page).to have_css("[aria-current=page]", text: "Q3 2026", count: 1)
-    expect(page).to have_no_text("Q4 2026")
 
     click_link "Best and worst performing stocks of Q3 2026"
     expect(page).to have_current_path("/best-performing-stocks/2026/q3")
@@ -63,8 +62,20 @@ RSpec.describe "How markets did in a quarter" do
     expect(page).to have_no_link(text: "Best and worst performing stocks")
   end
 
-  it "sends the running quarter to the page of the running year" do
-    visit "/markets/2026/q4"
+  it "has the running quarter up to its last closes", :aggregate_failures do
+    visit "/markets/2026/q3"
+    click_link "Q4 2026"
+
+    expect(page).to have_css("h1", text: "How markets have done in Q4 2026 so far")
+    expect(page).to have_css("meta[name=description][content$='have moved since the end of Q3 2026.']", visible: :hidden)
+    expect(page).to have_text("From the close of Sep 30, 2026 to the close of Dec 21, 2026.")
+    expect(page).to have_text("The S&P 500 returned −4.0% with dividends, US bonds +1.9%")
+    expect(page).to have_no_link(text: "Best and worst performing stocks of")
+  end
+
+  it "sends a quarter without a session yet to the page of the running year" do
+    travel_to(Time.utc(2027, 1, 1, 9))
+    visit "/markets/2027/q1"
 
     expect(page).to have_current_path("/markets/2026")
   end

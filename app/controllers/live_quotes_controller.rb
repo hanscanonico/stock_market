@@ -92,8 +92,8 @@ class LiveQuotesController < ApplicationController
   end
 
   # Without an answer the page keeps its figures and stops asking.
-  def year_markets
-    @page = Markets::YearPage.build(year: params.expect(:year).to_i)
+  def period_markets
+    @page = Markets::PeriodPage.at(params.expect(:year), params[:part])
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 

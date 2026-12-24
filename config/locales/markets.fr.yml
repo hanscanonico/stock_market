@@ -6,11 +6,13 @@ fr:
       title: "Performance des marchés en %{period} : actions, or, bitcoin"
       description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar en %{year}, depuis la dernière clôture de %{before}."
       month_description: "L'évolution des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar en %{month}."
+      month_so_far_description: "L'évolution depuis fin %{before} des actions américaines, des 11 secteurs du S&P 500, des obligations, de l'or, du pétrole, du bitcoin et du dollar."
     llms_txt:
       title: "Les marchés depuis le début de l'année"
       description: "L'évolution cette année des actions américaines et de leurs 11 secteurs, des obligations, des matières premières, des cryptomonnaies, des taux américains et du dollar, et celle de chaque année, trimestre et mois depuis 2019."
     title: "Les marchés en %{period}"
     title_so_far: "Les marchés depuis le début de %{period}"
+    month_so_far: "Les marchés en %{period}, à ce jour"
     back: "← Les marchés en %{year}"
     summary: "Performance du S&P 500, dividendes compris : %{stocks}. Obligations américaines : %{bonds}. Or : %{gold}. Bitcoin : %{bitcoin}."
     dates: "De la clôture du %{first} à celle du %{last}."

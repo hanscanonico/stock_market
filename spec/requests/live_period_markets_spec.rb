@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "The markets of the year at current prices" do
+RSpec.describe "The markets of the period under way at current prices" do
   include ActiveJob::TestHelper
   include ActiveSupport::Testing::TimeHelpers
 
@@ -29,8 +29,8 @@ RSpec.describe "The markets of the year at current prices" do
   def cells(rows) = rows.map { |row| row.css("td").map { it.text.squish } }
   def rows(group) = cells(html.css("##{group} tbody tr"))
 
-  def refresh(year = 2026)
-    get "/live-markets/#{year}", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+  def refresh(period = 2026)
+    get "/live-markets/#{period}", headers: { "Accept" => "text/vnd.turbo-stream.html" }
   end
 
   def refreshed = html.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").inner_html] }
@@ -123,7 +123,7 @@ RSpec.describe "The markets of the year at current prices" do
     Asset.where(symbol: symbols).find_each { |asset| seed_asset_values(asset, [Date.new(2024, 12, 31)]) { { close: 90 } } }
     get "/markets/2025"
     expect(html.at_css("main").text).to include("to the close of Dec 31, 2025.")
-    expect(html.at_css("#live_year")).to be_nil
+    expect(html.at_css("#live_period")).to be_nil
     refresh(2025)
     expect(response).to have_http_status(:no_content)
   end
@@ -133,7 +133,82 @@ RSpec.describe "The markets of the year at current prices" do
     get "/markets/2026"
 
     expect(html.at_css("main").text).to include("to the close of Dec 22, 2026.")
-    expect(html.at_css("#live_year")).to be_nil
+    expect(html.at_css("#live_period")).to be_nil
+  end
+
+  it "carries the month and the quarter on from the closes they began at", :aggregate_failures do
+    seed_asset_values(Asset.find_by!(symbol: "XLK"), [Date.new(2026, 9, 30), Date.new(2026, 11, 30)]) { |_date, i| { close: [160, 200][i] } }
+    publish(live_quote("XLK", price: 220.0, previous_close: 240.0))
+
+    { "12" => ["Nov 30, 2026", "▲ +10.0%"], "q4" => ["Sep 30, 2026", "▲ +37.5%"] }.each do |part, (first, change)|
+      get "/markets/2026/#{part}"
+      expect(html.at_css("main").text.squish).to include("From the close of #{first}. Prices follow the markets while they are open.")
+      expect(html.at_css("#live_period")["data-live-quotes-url-value"]).to eq("/live-markets/2026/#{part}")
+      expect(rows("sectors")).to eq([["Technology XLK", "$220.00 Live", change]])
+
+      refresh("2026/#{part}")
+      expect(refreshed_rows("sectors")).to eq([["Technology XLK", "$220.00 Live", change]])
+    end
+  end
+
+  it "opens a month whole the night after its first session, before every market is imported", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 2, 4)
+    Asset.find_by!(symbol: "KO").update!(current_price_date: Date.new(2026, 12, 1))
+    Assets::Value.where(date: Date.new(2026, 12, 22)).update_all(date: Date.new(2026, 11, 30))
+    Asset.where(symbol: symbols).find_each(&:refresh_price_cache!)
+    seed_asset_values(Asset.find_by!(symbol: "^SP500TR"), [Date.new(2026, 12, 1)]) { { close: 111.1 } }
+    publish(live_quote("XLK", price: 244.8, previous_close: 240.0, at: Time.utc(2026, 12, 1, 21), opens_at: Time.utc(2026, 12, 1, 14, 30), closes_at: Time.utc(2026, 12, 1, 21)))
+    get "/markets/2026/12"
+
+    expect(html.css("section h2").size).to eq(6)
+    expect(rows("us_stocks").sole.last).to eq("▲ +1.0%")
+    expect(rows("sectors")).to eq([["Technology XLK", "$244.80 Close Dec 1, 2026", "▲ +2.0%"], ["Energy XLE", "$55.00 Close Nov 30, 2026", "0.0%"]])
+    expect(html.at_css("#market_headlines").text).to include("gold 0.0%")
+  end
+
+  it "leaves out the price a market has in the next month", :aggregate_failures do
+    seed_asset_values(Asset.find_by!(symbol: "BTC-USD"), [Date.new(2026, 10, 31), Date.new(2026, 11, 30)]) { |_date, i| { close: [50_000, 45_000][i] } }
+    Asset.find_by!(symbol: "KO").update!(current_price_date: Date.new(2026, 11, 27))
+    travel_to Time.utc(2026, 12, 1, 1)
+    Assets::Value.where(date: Date.new(2026, 12, 1)..).delete_all
+    Asset.where(symbol: symbols).find_each(&:refresh_price_cache!)
+    publish(live_quote("BTC-USD", price: 60_000.0, previous_close: 45_000.0, zone: "UTC", opens_at: Time.utc(2026, 12, 1), closes_at: Time.utc(2026, 12, 2)))
+    get "/markets/2026/11"
+
+    expect(html.at_css("#live_period")).to be_present
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$45,000.00 Close Nov 30, 2026", "▼ −10.0%"]])
+  end
+
+  it "asks for the prices of a month and a quarter as a browser opens them", :aggregate_failures do
+    seed_asset_values(Asset.find_by!(symbol: "XLK"), [Date.new(2026, 9, 30), Date.new(2026, 11, 30)]) { { close: 200 } }
+
+    %w[12 q4].each do |part|
+      clear_enqueued_jobs
+      Rails.cache.clear
+      get "/markets/2026/#{part}", headers: { "Sec-Fetch-Dest" => "document" }
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["XLK"], day: false).once
+    end
+  end
+
+  it "keeps a finished month and quarter on their closes", :aggregate_failures do
+    Asset.where(symbol: symbols).find_each { |asset| seed_asset_values(asset, [Date.new(2026, 6, 30), Date.new(2026, 8, 31), Date.new(2026, 9, 30)]) { { close: 90 } } }
+
+    %w[09 q3].each do |part|
+      get "/markets/2026/#{part}"
+      expect(html.at_css("main").text).to include("to the close of Sep 30, 2026.")
+      expect(html.at_css("#live_period")).to be_nil
+      refresh("2026/#{part}")
+      expect(response).to have_http_status(:no_content)
+    end
+  end
+
+  it "reads the month in French", :aggregate_failures do
+    seed_asset_values(Asset.find_by!(symbol: "AGG"), [Date.new(2026, 11, 30)]) { { close: 100 } }
+    publish(live_quote("AGG", price: 107.0))
+    get "/fr/markets/2026/12"
+
+    expect(html.at_css("h1").text).to eq("Les marchés en décembre 2026, à ce jour")
+    expect(rows("bonds").sole.last).to match(/\A▲ \+7,0\s%\z/)
   end
 
   it "reads in French" do

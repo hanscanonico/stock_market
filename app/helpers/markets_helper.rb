@@ -25,8 +25,8 @@ module MarketsHelper
 
   def market_headlines(figures) = t("markets.summary", **figures.transform_values { |change| article_percent(change) })
 
-  def live_year_attributes(page)
-    page.now ? live_quotes_attributes("live_year", live_year_markets_path(page.year)) : {}
+  def live_period_attributes(page)
+    page.now ? live_quotes_attributes("live_period", live_period_markets_path(page.year, page.part)) : {}
   end
 
   def market_level(group, row)
