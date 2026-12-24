@@ -30,6 +30,11 @@ RSpec.describe CheckPriceAlertsJob do
       .to have_enqueued_mail(PriceAlertMailer, :reached).with(users.first, [late.id]).once
   end
 
+  it "waits for the run before it, or both would announce the same alerts" do
+    expect(described_class.concurrency_limit).to eq(1)
+    expect(described_class.new.concurrency_key).to eq("CheckPriceAlertsJob/price_alerts")
+  end
+
   it "sends nothing about an alert that still waits or was announced" do
     create(:price_alert, user: users.first)
     reached(users.last, notified_at: Time.current)
