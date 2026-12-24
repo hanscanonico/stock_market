@@ -1,6 +1,6 @@
 <% set_seo(title: t("bear_markets.seo.title"), description: t("bear_markets.seo.description"), canonical: bear_markets_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
   <h1 class="text-2xl font-bold"><%= t("bear_markets.title") %></h1>
   <p class="mt-4"><%= t("bear_markets.intro") %></p>
   <% if @page.indexes.any? %>
@@ -23,4 +23,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

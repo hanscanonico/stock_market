@@ -1,0 +1,5 @@
+<% if live.moving? %>
+  <span class="asset-table-price-date live-quote-status is-<%= live.status %>"><%= t("live_quotes.status.#{live.status}") %></span>
+<% elsif live.date %>
+  <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(live.date, format: :session)) %></span>
+<% end %>

@@ -1,9 +1,14 @@
 <% set_seo(title: t("statistics.seo.title"), description: t("statistics.seo.description"), canonical: statistics_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
   <h1 class="text-2xl font-bold"><%= t("statistics.title") %></h1>
   <p class="mt-4"><%= t("statistics.intro") %></p>
   <% if @page.indexes.any? %>
+    <% @page.indexes.each do |index| %>
+      <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+      <%= render "live_quotes/index_now", index: index, now: @now %>
+    <% end %>
+
     <%= render layout: "table", locals: { key: "now", indexes: @page.indexes } do %>
       <tbody>
         <%= statistics_line("record_gap", record_highs_path, @page.indexes) { |index| record_gap_cell(index.records) } %>
@@ -55,4 +60,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

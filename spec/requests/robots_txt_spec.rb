@@ -30,7 +30,7 @@ RSpec.describe "robots.txt" do
     expect(response.body.scan(/^Disallow: (.+)$/).flatten)
       .to include(live_quote_instrument_path("*"), live_quote_instrument_path("*", locale: :fr),
                   live_markets_path, live_markets_path(locale: :fr), live_prices_path, live_prices_path(locale: :fr),
-                  live_movers_path, live_movers_path(locale: :fr),
+                  live_movers_path, live_movers_path(locale: :fr), live_indexes_path, live_indexes_path(locale: :fr),
                   live_current_markets_path, live_current_markets_path(locale: :fr))
   end
 

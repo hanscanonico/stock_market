@@ -1,6 +1,6 @@
 <% set_seo(title: t("streaks.seo.title"), description: t("streaks.seo.description"), canonical: streaks_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
   <h1 class="text-2xl font-bold"><%= t("streaks.title") %></h1>
   <p class="mt-4"><%= t("streaks.intro") %></p>
   <% if @page.indexes.any? %>
@@ -22,4 +22,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

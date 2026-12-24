@@ -1,0 +1,3 @@
+<% @now.known_levels.each do |level| %>
+  <%= turbo_stream.update dom_id(level.asset, :index_now), method: :morph, partial: "live_quotes/index_level", locals: { level: level } %>
+<% end %>

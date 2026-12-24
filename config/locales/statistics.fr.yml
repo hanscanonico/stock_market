@@ -8,7 +8,7 @@ fr:
       title: "Le CAC 40 et le S&P 500 en chiffres"
       description: "Où en est chaque indice (écart avec son record, série en cours, variation de l'année, volatilité) et les grands chiffres de son histoire, avec des liens vers le détail."
     title: "Le CAC 40 et le S&P 500 en chiffres"
-    intro: "Où en est chaque indice à sa dernière clôture, et les chiffres de son histoire pour le situer. Tout est recalculé après chaque séance."
+    intro: "Où en est chaque indice en ce moment, et les chiffres de son histoire pour le situer. Les tableaux sont recalculés après chaque séance."
     tables:
       now: "Où ils en sont"
       history: "Dans leur histoire"
