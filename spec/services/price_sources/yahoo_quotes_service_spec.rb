@@ -167,9 +167,9 @@ RSpec.describe PriceSources::YahooQuotesService do
 
         before { day["meta"]["currentTradingPeriod"]["pre"] = morning }
 
-        def before_the_opening(current, at: morning["start"] + 3.hours)
+        def before_the_opening(current, change: 0.403, at: morning["start"] + 3.hours)
           travel_to Time.zone.at(at)
-          day["meta"]["fulldayPrice"] = current
+          day["meta"].merge!("fulldayPrice" => current, "fulldayChangePercent" => change)
           quote_after([closed + 7200, 342.6499939]).extended
         end
 
@@ -178,9 +178,13 @@ RSpec.describe PriceSources::YahooQuotesService do
         end
 
         it "give the last evening's trade until the morning's first one", :aggregate_failures do
-          [342.25, 342.65, nil].each do |repeated|
-            expect(before_the_opening(repeated)).to have_attributes(price: 342.6499939, at: Time.zone.at(closed + 7200), session: :after)
+          [[342.65, 0.0], [343.8, 0.0], [342.25, 0.0], [342.25, -999_999.0], [nil, nil]].each do |current, change|
+            expect(before_the_opening(current, change: change)).to have_attributes(price: 342.6499939, at: Time.zone.at(closed + 7200), session: :after)
           end
+        end
+
+        it "give a morning's trade at the evening's price" do
+          expect(before_the_opening(342.65, change: 0.117)).to have_attributes(price: 342.65, session: :before)
         end
 
         it "leave out the prices of the night and of the session", :aggregate_failures do
