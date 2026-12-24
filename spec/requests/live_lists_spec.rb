@@ -170,6 +170,15 @@ RSpec.describe "Live prices in lists" do
         expect(response.headers["X-Next-Update"]).to eq("60")
       end
 
+      it "has no direction either at the price of the close" do
+        travel 1.second
+        publish(live_quote("AAPL", price: 102.5, at: closing, opens_at: closing - 6.5.hours, closes_at: closing,
+                                   extended: extended_hours(:after, price: 102.5, at: 1.minute.ago)))
+        updates("/live-prices?symbols=AAPL")
+
+        expect(response.body).to include('<span class="unchanged">0.00%</span>')
+      end
+
       it "leaves again for the close's date on another day, which the line doesn't tell" do
         travel_to Time.utc(2026, 12, 24, 5, 1)
         publish(live_quote("AAPL", price: 102.5, at: closing, opens_at: closing - 6.5.hours, closes_at: closing,
