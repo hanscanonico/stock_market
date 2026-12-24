@@ -7,6 +7,7 @@ RSpec.describe "Emails about a watchlist's big moves" do
 
   before { sign_in user }
 
+  def notifications = response.parsed_body.at_css("[data-controller=push-notifications]")
   def chosen = response.parsed_body.at_css("select[name=percent] option[selected]")&.text
 
   it "are off until the user chooses a size", :aggregate_failures do
@@ -15,12 +16,14 @@ RSpec.describe "Emails about a watchlist's big moves" do
     expect(response.parsed_body.css("select[name=percent] option").map(&:text))
       .to eq(["No email", "3% or more in a day", "5% or more in a day", "10% or more in a day"])
     expect(chosen).to be_nil
+    expect(notifications).to be_nil
 
     patch watchlist_emails_path, params: { percent: 5 }
     expect(response).to redirect_to(watchlist_path)
     follow_redirect!
     expect(response.body).to include("We&#39;ll email you when an asset on your watchlist moves 5% or more in a day.")
     expect(chosen).to eq("5% or more in a day")
+    expect(notifications.text).to include("big moves on your watchlist")
   end
 
   it "stop with the empty choice, or one that isn't on offer", :aggregate_failures do

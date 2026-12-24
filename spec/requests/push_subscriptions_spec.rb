@@ -13,13 +13,30 @@ RSpec.describe "Notifications on a device" do
 
   it "are turned on, with a first one to show it", :aggregate_failures do
     expect { turn_on }.to have_enqueued_job(PushNotificationJob)
-      .with(PushSubscription, { title: "Notifications are on", body: "Your price and indicator alerts will arrive here too.", path: "/indicator_alerts" })
+      .with(PushSubscription, { title: "Notifications are on", body: "Your alerts will arrive here too.", path: "/indicator_alerts" })
     expect(user.push_subscriptions.sole).to have_attributes(**keys)
 
     device = alerts_page.at_css("[data-controller=push-notifications]")
     expect(device["data-push-notifications-endpoints-value"]).to eq([keys[:endpoint]].to_json)
     expect(device["data-push-notifications-key-value"]).to eq(PushKeys.public_key)
     expect(response.body).to include("Notifications are on. The first one is on its way.")
+  end
+
+  it "go back to the page they were turned on from", :aggregate_failures do
+    post push_subscription_path, params: { push_subscription: keys }, headers: { "Referer" => watchlist_url }
+    expect(response).to redirect_to(watchlist_url)
+
+    post push_subscription_path, params: { push_subscription: { endpoint: "https://localhost/" } }, headers: { "Referer" => watchlist_url }
+    expect(response).to redirect_to(watchlist_url)
+
+    delete push_subscription_path, params: { endpoint: keys[:endpoint] }, headers: { "Referer" => watchlist_url }
+    expect(response).to redirect_to(watchlist_url)
+  end
+
+  it "go back to the alerts from any other site" do
+    post push_subscription_path, params: { push_subscription: keys }, headers: { "Referer" => "https://example.org/watchlist" }
+
+    expect(response).to redirect_to(indicator_alerts_path)
   end
 
   it "are offered again on a device turned on with a former key of ours" do

@@ -30,6 +30,7 @@ RSpec.describe CheckWatchlistMovesJob do
       .to have_enqueued_mail(WatchlistMailer, :moves)
       .with(users.first, [told(stocks.first, 107.5, 7.5), told(stocks.last, 90.0, -10.0)]).once
       .and have_enqueued_mail(WatchlistMailer, :moves).with(users.last, [told(stocks.last, 90.0, -10.0)]).once
+      .and have_enqueued_job(PushWatchlistMovesJob).with(users.last, [told(stocks.last, 90.0, -10.0)]).once
     expect(mine.map { |item| item.reload.moved_on }).to all(eq(today))
   end
 end

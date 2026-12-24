@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe PushSubscription do
+  include ActiveSupport::Testing::TimeHelpers
+
   def refusal(error, answer) = error.new(instance_double(answer, body: ""), "fcm.googleapis.com")
 
   it "accepts the push services of the browsers alone", :aggregate_failures do
@@ -49,6 +51,16 @@ RSpec.describe PushSubscription do
       expect(request.to_hash).to include("content-encoding" => ["aes128gcm"], "ttl" => ["43200"], "urgency" => ["high"])
       expect(request.body).not_to include("KO")
     end
+  end
+
+  it "asks the push service to drop a message once it is worthless", :aggregate_failures do
+    freeze_time
+    allow(WebPush).to receive(:payload_send)
+    device = create(:push_subscription)
+    device.deliver(title: "SPY", before: 12.minutes.from_now)
+    device.deliver(title: "SPY", before: 1.second.ago)
+
+    expect(WebPush).to have_received(:payload_send).once.with(hash_including(ttl: 720, message: { title: "SPY" }.to_json))
   end
 
   it "forgets a device that is gone, and no other", :aggregate_failures do

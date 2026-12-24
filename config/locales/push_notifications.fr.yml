@@ -1,14 +1,16 @@
 fr:
   push_notifications:
-    is_off: "Recevez aussi vos alertes de prix et d'indicateurs en notification sur cet appareil."
+    is_off: "Recevez aussi vos alertes en notification sur cet appareil\_: prix, indicateurs, fortes variations de vos favoris et stratégies sur le point de passer un ordre."
     turn_on: "Activer les notifications"
-    is_on: "Vos alertes de prix et d'indicateurs arrivent aussi en notification sur cet appareil."
+    is_on: "Vos alertes arrivent aussi en notification sur cet appareil."
     turn_off: "Désactiver"
     blocked: "Votre navigateur bloque nos notifications. Pour recevoir aussi vos alertes sur cet appareil, autorisez-les dans ses réglages pour ce site."
     unsupported: "Ce navigateur ne peut pas afficher nos notifications. Sur iPhone ou iPad, ajoutez le site à l'écran d'accueil, puis ouvrez-le depuis cet écran."
     failed: "Les notifications n'ont pas pu être activées. Si votre navigateur vous le demande, autorisez-les, puis réessayez."
     turned_on: "Notifications activées. La première est en route."
     turned_off: "Notifications désactivées sur cet appareil. Vous recevez toujours les e-mails."
+    price: "%{price} le %{time}"
+    can_change: "Les prix peuvent encore changer avant la clôture."
     first:
       title: "Notifications activées"
-      body: "Vos alertes de prix et d'indicateurs arriveront aussi ici."
+      body: "Vos alertes arriveront aussi ici."

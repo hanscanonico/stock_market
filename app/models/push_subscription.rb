@@ -24,10 +24,13 @@ class PushSubscription < ApplicationRecord
 
   after_create :forget_the_oldest
 
-  # +message+ is a hash with a title, a body and the path it opens.
+  # +message+ is a hash with a title, a body, the path it opens, and +before+ if it is worthless after that time.
   def deliver(message)
-    WebPush.payload_send(endpoint: endpoint, p256dh: p256dh, auth: auth, message: message.to_json,
-                         vapid: PushKeys.vapid, ttl: KEPT_FOR.to_i, urgency: "high", **TIMEOUTS)
+    kept_for = [KEPT_FOR, (message[:before] - Time.current if message[:before])].compact.min.to_i
+    return unless kept_for.positive?
+
+    WebPush.payload_send(endpoint: endpoint, p256dh: p256dh, auth: auth, message: message.except(:before).to_json,
+                         vapid: PushKeys.vapid, ttl: kept_for, urgency: "high", **TIMEOUTS)
   rescue WebPush::ExpiredSubscription, WebPush::InvalidSubscription
     destroy!
   end

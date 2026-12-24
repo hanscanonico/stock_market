@@ -10,12 +10,13 @@ class CheckWatchlistMovesJob < ApplicationJob
 
   private
 
-  # Marked afterwards: a run that dies in between sends the email twice rather than never.
+  # Marked afterwards: a run that dies in between tells the moves twice rather than never.
   def announce(user, moves)
     told = moves.map do |item, live|
       { asset_id: item.asset_id, price: live.price, change: live.change, at: live.local_time }
     end
     WatchlistMailer.moves(user, told).deliver_later
+    PushWatchlistMovesJob.perform_later(user, told)
     moves.each { |item, live| item.update_columns(moved_on: live.date, updated_at: Time.current) }
   end
 end

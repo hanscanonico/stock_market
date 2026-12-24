@@ -9,7 +9,10 @@
   </div>
 
   <% if @watchlist_items.any? %>
-    <div class="mb-4"><%= render "watchlists/move_emails" %></div>
+    <div class="mb-4">
+      <%= render "watchlists/move_emails" %>
+      <%= render "push_subscriptions/device" if current_user.watchlist_move_percent %>
+    </div>
     <p class="text-muted text-sm mb-3"><%= list_price_note(@list) %> <%= t("current_markets.changes") if LiveQuotes::Board.enabled? %> <%= render "live_quotes/pause" %></p>
     <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
       <table class="assets-table">
