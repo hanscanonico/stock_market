@@ -3,9 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "An index at its current price", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   include_context "with live quotes"
 
-  before { driven_by(:selenium_chrome_headless) }
+  before do
+    driven_by(:selenium_chrome_headless)
+    travel_to(Time.utc(2026, 12, 23, 17))
+  end
 
   it "moves above its history while the page is open", :aggregate_failures do
     dates = Array.new(20) { |i| Date.current - 1 - (i * 25) }.reverse

@@ -7,6 +7,13 @@ module IndexesNowHelper
     live_quotes_attributes("live_indexes", live_indexes_path(symbols: now.symbols.join(",")))
   end
 
+  # Written as the history below it, in each language's own format.
+  def index_price(live)
+    return article_number(live.price) if live.asset.category == "index"
+
+    article_money(live.price, live.asset.currency_or_usd, precision: 2)
+  end
+
   def from_record_text(level)
     gap = level.from_record
     side = { -1 => "below", 0 => "level", 1 => "above" }.fetch(gap <=> 0)

@@ -25,7 +25,7 @@ class LiveQuotesController < ApplicationController
   end
 
   def indexes
-    @now = LiveQuotes::IndexesNow.new(params.expect(:symbols).split(","))
+    @now = LiveQuotes::IndexesNow.new(params.expect(:symbols).split(",").first(LiveQuotes::IndexesNow::MOST))
     answer_with(@now)
   end
 

@@ -32,7 +32,7 @@ RSpec.describe "Where the indexes stand now" do
     it "shows them on /#{page}, and asks for their prices", :aggregate_failures do
       get "/#{page}", headers: { "Sec-Fetch-Dest" => "document" }
 
-      expect(levels.first).to eq("11,400.00 Close Dec 22, 2026 ▼ -5.00% 5.0% below the record close of Dec 21, 2026")
+      expect(levels.first).to eq("11,400.00 Close Dec 22, 2026 ▼ −5.00% 5.0% below the record close of Dec 21, 2026")
       expect(followed).to start_with("/live-indexes?symbols=").and include("%5EGSPC", "%5EFCHI")
       expect(enqueued_jobs.sole["arguments"].first).to contain_exactly("^GSPC", "^FCHI")
     end
@@ -50,8 +50,8 @@ RSpec.describe "Where the indexes stand now" do
     publish(live_quote("^GSPC", price: 12_000.0, previous_close: 11_400.0), live_quote("^FCHI", price: 11_880.0, previous_close: 11_400.0))
     get "/fr/record-highs"
 
-    expect(levels).to match([/1,0\s% sous la clôture record du 21 décembre 2026\z/,
-                             /Au niveau de la clôture record du 21 décembre 2026\z/])
+    expect(levels).to match([/\A11\s880,00 En direct ▲ \+4,21\s% 1,0\s% sous la clôture record du 21 décembre 2026\z/,
+                             /\A12\s000,00 En direct ▲ \+5,26\s% Au niveau de la clôture record du 21 décembre 2026\z/])
   end
 
   it "leaves the page as it is until the prices come" do
@@ -59,11 +59,24 @@ RSpec.describe "Where the indexes stand now" do
     expect(response.headers["X-Next-Update"]).to eq("1")
   end
 
-  it "answers for a few symbols at most, and none we don't have", :aggregate_failures do
-    symbols = Array.new(6) { |i| create(:stock, symbol: "S#{i}").tap { |asset| seed_asset_values(asset, [record_day]) }.symbol }
+  it "says that a price which reads like the record is at the record" do
+    publish(live_quote("^GSPC", price: 12_000.0003, previous_close: 11_400.0))
+
+    expect(ask("^GSPC")).to eq(["12,000.00 Live ▲ +5.26% At the record close of Dec 21, 2026"])
+  end
+
+  it "writes a coin's price in its currency" do
+    seed_asset_values(create(:crypto, symbol: "BTC-USD", currency: "USD"), [record_day]) { { close: 50_000 } }
+    publish(live_quote("BTC-USD", price: 49_000.5, previous_close: 50_000.0, zone: "UTC"))
+
+    expect(ask("BTC-USD")).to eq(["$49,000.50 Live ▼ −2.00% 2.0% below the record close of Dec 21, 2026"])
+  end
+
+  it "answers for ten symbols at most, and none we don't have", :aggregate_failures do
+    symbols = Array.new(12) { |i| create(:stock, symbol: "S#{i}").tap { |asset| seed_asset_values(asset, [record_day]) }.symbol }
     publish(*symbols.map { |symbol| live_quote(symbol, price: 101.0, previous_close: 100.0) })
 
-    expect(ask(symbols.join(",")).size).to eq(4)
+    expect(ask(symbols.join(",")).size).to eq(10)
     expect(ask("NOPE")).to be_empty
   end
 

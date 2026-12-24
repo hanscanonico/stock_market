@@ -1,3 +1,7 @@
-<span class="asset-table-price"><%= render "live_quotes/row_price", live: level.live %></span>
-<span class="asset-table-change"><%= render "live_quotes/row_change", live: level.live %></span>
+<span class="asset-table-price"><%= index_price(level.live) %> <%= render "live_quotes/price_state", live: level.live %></span>
+<% if (change = level.live.change) %>
+  <span class="asset-table-change">
+    <span class="<%= change.negative? ? "negative" : "positive" %>"><%= change.negative? ? "▼" : "▲" %> <%= article_percent(change, precision: 2) %></span>
+  </span>
+<% end %>
 <span class="text-muted"><%= from_record_text(level) %></span>

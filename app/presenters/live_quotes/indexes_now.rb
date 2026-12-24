@@ -3,17 +3,17 @@
 module LiveQuotes
   # Where some indexes stand now, above their history on daily closes.
   class IndexesNow
-    MOST = 4
+    MOST = 10
 
     Level = Data.define(:live, :record) do
       delegate :asset, to: :live
 
-      # In %, negative below the record.
-      def from_record = ((live.price.to_f / record.close) - 1) * 100
+      # In %, negative below the record. Rounded as shown, so that a price equal to it isn't a hair away.
+      def from_record = ((live.price.to_f.round(2) / record.close.round(2)) - 1) * 100
     end
 
     def initialize(symbols)
-      @list = PriceList.new(Asset.where(symbol: symbols.first(MOST)))
+      @list = PriceList.new(Asset.where(symbol: symbols).to_a)
     end
 
     delegate :symbols, :stale_symbols, :next_update, to: :@list
