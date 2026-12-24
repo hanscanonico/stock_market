@@ -6,6 +6,7 @@ class AssetsController < ApplicationController
   include ChartPreferenceLoading
   include LayoutPreferenceLoading
   include UrlPathEncoding
+  include QuoteRequests
 
   before_action :redirect_encoded_symbol, only: %i[show indicator chart]
 
@@ -38,12 +39,14 @@ class AssetsController < ApplicationController
     @list = LiveQuotes::PriceList.new(@assets, live: @list_order.sort.nil?)
     @suggestions = @assets.any? ? [] : Assets::SearchSuggestionsService.call(query: @search_query)
     @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
+    ask_for_listed_prices
   end
 
   def show
     # A copy kept by the browser would bring back the settings a member has since changed.
     no_store if user_signed_in?
     @show = Assets::ShowPage.build(window: chart_window)
+    ask_as_the_page_opens { ask_for_instrument(@show.live_price) }
     @active_indicator_entries = build_active_indicator_entries(@show.asset)
     @pane_configs = build_pane_configs(@active_indicator_entries)
     @block_order = build_block_order
@@ -70,6 +73,10 @@ class AssetsController < ApplicationController
     @markets = LiveQuotes::Markets.build
     @show_home_hero = !user_signed_in?
     @claude = Arena::ClaudePage.build if @show_home_hero
+  end
+
+  def ask_for_listed_prices
+    ask_as_the_page_opens { ask_for_list(*[@markets, @list].compact) }
   end
 
   def unfiltered_home?

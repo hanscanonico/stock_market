@@ -71,7 +71,7 @@ RSpec.describe "The market's movers of the day" do
       travel 11.seconds
       poll
       expect(response.body).to include("today-gainers")
-      expect(response.headers["X-Next-Update"]).to eq("2")
+      expect(response.headers["X-Next-Update"]).to eq("1")
       expect(RefreshMarketMoversJob).to have_been_enqueued.once
     end
 
@@ -88,7 +88,7 @@ RSpec.describe "The market's movers of the day" do
     poll
 
     expect(response.body).not_to include("today-gainers")
-    expect(response.headers["X-Next-Update"]).to eq("2")
+    expect(response.headers["X-Next-Update"]).to eq("1")
   end
 
   context "with an answer that holds no movers" do
@@ -116,7 +116,7 @@ RSpec.describe "The market's movers of the day" do
       travel_to time
       clear_enqueued_jobs
       poll
-      expect(response.headers["X-Next-Update"]).to eq(enqueued_jobs.any? ? "2" : "300")
+      expect(response.headers["X-Next-Update"]).to eq(enqueued_jobs.any? ? "1" : "300")
       enqueued_jobs.any?
     end
 

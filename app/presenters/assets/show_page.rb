@@ -31,7 +31,7 @@ module Assets
 
     def convertible? = !asset.rate? && available_currencies.size > 1
 
-    def live_price = LiveQuotes::InstrumentPrice.build(asset: asset)
+    def live_price = @live_price ||= LiveQuotes::InstrumentPrice.build(asset: asset)
 
     def year_range
       return @year_range if defined?(@year_range)

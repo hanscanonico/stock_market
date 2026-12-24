@@ -1,0 +1,29 @@
+# frozen_string_literal: true
+
+# Pages ask for current prices once their scripts run. Asking as a browser opens the page has them ready by then.
+module QuoteRequests
+  private
+
+  # The page does without if the queue is down.
+  def ask_as_the_page_opens
+    yield if LiveQuotes::Board.enabled? && opened_by_a_browser?
+  rescue StandardError => e
+    Sentry.capture_exception(e)
+  end
+
+  # Crawlers don't send the first header, and would use up the requests (ADR 0026). The second one marks a page
+  # loaded in case somebody opens it.
+  def opened_by_a_browser?
+    request.headers["Sec-Fetch-Dest"] == "document" && request.headers["Sec-Purpose"].blank?
+  end
+
+  def ask_for_list(*lists) = LiveQuotes::Board.ask_for(lists.flat_map(&:stale_symbols).uniq)
+
+  def ask_for_instrument(live)
+    LiveQuotes::Board.ask_for([live.asset.symbol], day: true) if live.stale? || live.undrawn?
+  end
+
+  def ask_for_movers(today)
+    LiveQuotes::MoversBoard.ask if today.stale?
+  end
+end

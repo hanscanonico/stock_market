@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { Turbo } from "@hotwired/turbo-rails"
 
 const AFTER_AN_ERROR = 60
-const AWAITED = 2
+const AWAITED = 1
 const OUT_OF_SIGHT = 60
 const FOLLOWED_FOR = 60 * 60 * 1000
 

@@ -1,13 +1,15 @@
 # frozen_string_literal: true
 
 class LiveQuotesController < ApplicationController
+  include QuoteRequests
+
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
 
   def show
     asset = Asset.find_by!(symbol: params.expect(:symbol))
     LiveQuotes::WeekBoard.ask(asset.symbol) if params[:period] == "week"
     @live = LiveQuotes::InstrumentPrice.build(asset: asset, period: params[:period] == "week" ? :week : :day)
-    LiveQuotes::Board.ask_for([asset.symbol], day: true) if @live.stale? || @live.undrawn?
+    ask_for_instrument(@live)
     answer_until(@live.next_update)
   end
 
@@ -24,14 +26,14 @@ class LiveQuotesController < ApplicationController
 
   def movers
     @today = Movers::IndexPage.build.today
-    LiveQuotes::MoversBoard.ask if @today.stale?
+    ask_for_movers(@today)
     answer_until(@today.next_update)
   end
 
   private
 
   def answer_with(list)
-    LiveQuotes::Board.ask_for(list.stale_symbols)
+    ask_for_list(list)
     answer_until(list.next_update)
   end
 

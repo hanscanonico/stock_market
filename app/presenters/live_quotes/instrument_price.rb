@@ -3,8 +3,8 @@
 module LiveQuotes
   # The newest price of an asset, live or its last daily close, and when a page should ask for it again.
   class InstrumentPrice
-    # Seconds. A quote just asked for is ready within two.
-    WHEN_AWAITED = 2
+    # Seconds. Four quotes in five are there one second after they were asked for.
+    WHEN_AWAITED = 1
     WHILE_TRADING = 15
     WITHOUT_A_QUOTE = 60
     WHEN_CLOSED = 300

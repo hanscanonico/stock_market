@@ -84,7 +84,7 @@ RSpec.describe "Live prices in lists" do
       expect(updates("/fr/live-prices?symbols=AAPL,TSLA"))
         .to eq("live_price_asset_#{apple.id}" => "$102.50 En direct", "live_change_asset_#{apple.id}" => "▲ +2.50%")
       expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["TSLA"], day: false).once
-      expect(response.headers).to include("X-Next-Update" => "2", "X-Robots-Tag" => "noindex")
+      expect(response.headers).to include("X-Next-Update" => "1", "X-Robots-Tag" => "noindex")
     end
 
     it "gives the last known price while a newer one is fetched", :aggregate_failures do
@@ -105,7 +105,7 @@ RSpec.describe "Live prices in lists" do
 
       travel 1.hour
       expect(updates("/live-prices?symbols=AAPL")).to be_empty
-      expect(response.headers["X-Next-Update"]).to eq("2")
+      expect(response.headers["X-Next-Update"]).to eq("1")
     end
 
     {
@@ -133,7 +133,7 @@ RSpec.describe "Live prices in lists" do
       allow(RefreshLiveQuotesJob).to receive(:perform_later) { publish(live_quote("AAPL"), live_quote("TSLA")) }
 
       expect(updates("/live-prices?symbols=AAPL,TSLA")).to be_empty
-      expect(response.headers["X-Next-Update"]).to eq("2")
+      expect(response.headers["X-Next-Update"]).to eq("1")
     end
 
     it "updates every asset that has a price" do
