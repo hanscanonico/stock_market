@@ -50,7 +50,7 @@
     </div>
     <div class="detail-row flex flex-between items-center gap-3">
       <span class="detail-label font-semibold"><%= t("investment_simulations.results.final_price") %></span>
-      <span class="detail-value font-semibold" id="simulation_final_price">
+      <span class="detail-value font-semibold text-right" id="simulation_final_price">
         <%= render "final_price", asset: @sim.asset, price: @sim.result[:final_price], live: @sim.live_price %>
       </span>
     </div>
