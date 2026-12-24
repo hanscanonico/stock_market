@@ -72,7 +72,8 @@ RSpec.describe "Locale" do
 
     it "has no locale buttons in the navbar" do
       visit root_path
-      expect(page).to have_no_css(".navbar-locale")
+      expect(page).to have_no_button("EN")
+      expect(page).to have_no_button("FR")
     end
 
     it "switches locale to French", :aggregate_failures do

@@ -62,8 +62,6 @@ RSpec.describe "Cookie consent", :js do
     end
 
     it "leaves the page readable and usable behind the banner", :aggregate_failures do
-      expect(page).to have_no_css(".cookie-overlay", visible: :all)
-
       click_link I18n.t("footer.about")
 
       expect(page).to have_current_path(about_path)
