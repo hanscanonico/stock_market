@@ -1558,7 +1558,8 @@ CREATE TABLE public.users (
     signup_campaign character varying,
     signup_landing_path character varying,
     locale character varying,
-    claude_emails_through date
+    claude_emails_through date,
+    watchlist_move_percent integer
 );
 
 
@@ -1590,7 +1591,8 @@ CREATE TABLE public.watchlist_items (
     user_id bigint NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
-    asset_id bigint NOT NULL
+    asset_id bigint NOT NULL,
+    moved_on date
 );
 
 
@@ -2997,6 +2999,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224133000'),
 ('20261224110000'),
 ('20261224070001'),
 ('20261224070000'),

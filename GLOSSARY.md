@@ -13,6 +13,7 @@
 - **Evaluated bar**: the asset's latest stored bar, the one a condition is tested on. Both sides are read on it, and a crossing compares it with the stored bar just before it. Each series is computed from its own warmup-sized history ending there, so every caller gets the same value for the same series on the same bar.
 - **Can't tell**: a condition's answer when a side has no value on the evaluated bar (or on the bar before, for a crossing), or when evaluating the asset failed. It is neither "holds" nor "doesn't hold".
 - **Price alert**: a price a user waits for on one asset, above the current one (a rise) or below it (a fall). It is checked every five minutes against the current price, and goes off once. See ADR-0030.
+- **Big move**: a change since the last close, up or down, of at least the percentage a user chose for their whole watchlist. It is emailed once a session for each asset. See ADR-0031.
 - **Cooldown**: how long a user sets an alert to stay quiet after it fires, counted in whole days from the date it fired and rounded up, because closes come once a day: 24 h lets it fire again from the next day's first run, 25 h to 48 h two days later. Even 1 h keeps an alert that fired at 07:00 quiet at the 10:50 run of that day. An alert also never fires twice for the same evaluated bar, whatever the cooldown.
 
 ## Market data

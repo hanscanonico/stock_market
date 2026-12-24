@@ -167,7 +167,7 @@ fr:
             one: "%{count} indicateur technique"
             other: "%{count} indicateurs techniques"
           simulations: "Simulations d'investissement illimitées"
-          watchlist: "Liste de suivi personnelle"
+          watchlist: "Liste de favoris, avec un e-mail sur ses fortes variations"
           alerts:
             one: "%{count} alerte active, sur un prix ou un indicateur"
             other: "%{count} alertes actives, sur un prix ou un indicateur"

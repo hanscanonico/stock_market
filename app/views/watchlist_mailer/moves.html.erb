@@ -1,0 +1,16 @@
+<p><%= t("watchlist_mailer.moves.intro", count: @moves.size) %></p>
+
+<ul style="padding-left: 20px;">
+  <% @moves.each do |move| %>
+    <li style="margin-bottom: 16px;">
+      <strong><%= link_to "#{move[:asset].processed_name} (#{move[:asset].symbol})", instrument_url(move[:asset].symbol) %></strong><br>
+      <%= watchlist_move_line(move) %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= t("watchlist_mailer.moves.asked", percent: @percent) %></p>
+
+<p style="margin-top: 24px;">
+  <%= link_to t("watchlist_mailer.moves.manage_link"), watchlist_url %>
+</p>

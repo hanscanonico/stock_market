@@ -30,6 +30,11 @@
   <% end %>
   <%= render "shared/pager", pagy: @pagy, id: "alerts-nav" if @indicator_alerts.any? %>
 
+  <section class="mt-8" id="watchlist-emails">
+    <h2 class="text-xl font-semibold mb-3"><%= link_to t("watchlist.moves.heading"), watchlist_path %></h2>
+    <%= render "watchlists/move_emails" %>
+  </section>
+
   <%= render "arena/follows/list", follows: @follows %>
 
   <section class="mt-8" id="claude-emails">

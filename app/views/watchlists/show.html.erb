@@ -9,6 +9,7 @@
   </div>
 
   <% if @watchlist_items.any? %>
+    <div class="mb-4"><%= render "watchlists/move_emails" %></div>
     <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
       <table class="assets-table">
         <%= render "assets/asset_table_header" %>

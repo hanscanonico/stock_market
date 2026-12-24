@@ -65,6 +65,10 @@ production:
   check_price_alerts:
     class: CheckPriceAlertsJob
     schedule: "*/5 * * * *"
+  # Two minutes after the price alerts: both draw on the same limit of requests a minute.
+  check_watchlist_moves:
+    class: CheckWatchlistMovesJob
+    schedule: "2-57/5 * * * *"
   evaluate_saved_screeners:
     class: EvaluateSavedScreenersJob
     schedule: "55 10 * * *"

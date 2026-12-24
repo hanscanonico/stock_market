@@ -12,4 +12,6 @@ RecurringEmail = Data.define(:kind, :user) do
   def token = user.signed_id(purpose: self.class.purpose(kind))
 end
 
-RecurringEmail::KINDS = %w[indicator_alerts saved_screeners arena_follows arena_trades claude_trades].freeze
+RecurringEmail::KINDS = %w[
+  indicator_alerts saved_screeners arena_follows arena_trades claude_trades watchlist_moves
+].freeze
