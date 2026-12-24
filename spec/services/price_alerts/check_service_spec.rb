@@ -43,6 +43,13 @@ RSpec.describe PriceAlerts::CheckService do
     expect(described_class.call).to eq([fall])
   end
 
+  it "returns an alert on a fall to exactly its price" do
+    fall = alert_on(apple, 90)
+    source_gives(live_quote("AAPL", price: 90.0))
+
+    expect(described_class.call).to eq([fall])
+  end
+
   it "asks for each asset once, and only for prices that are too old", :aggregate_failures do
     [110, 120].each { |price| alert_on(apple, price) }
     alert_on(share("MSFT"), 110)
