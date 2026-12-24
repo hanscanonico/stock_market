@@ -87,6 +87,48 @@ RSpec.describe "Live prices in lists" do
       expect(response.headers).to include("X-Next-Update" => "2", "X-Robots-Tag" => "noindex")
     end
 
+    it "gives the last known price while a newer one is fetched", :aggregate_failures do
+      publish(live_quote("AAPL", price: 102.5))
+      travel 1.minute
+
+      expect(updates("/live-prices?symbols=AAPL").values).to eq(["$102.50 Live", "▲ +2.50%"])
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"], day: false)
+    end
+
+    it "goes back to the daily close once it covers the session", :aggregate_failures do
+      apple = Asset.find_by_symbol("AAPL")
+      publish(live_quote("AAPL", price: 102.5))
+      apple.update!(current_price: 104.5, current_price_date: Date.new(2026, 12, 23), daily_change_percent: 4.5)
+
+      expect(updates("/live-prices?symbols=AAPL"))
+        .to eq("live_price_asset_#{apple.id}" => "$104.50 Close Dec 23, 2026", "live_change_asset_#{apple.id}" => "▲ +4.50%")
+
+      travel 1.hour
+      expect(updates("/live-prices?symbols=AAPL")).to be_empty
+      expect(response.headers["X-Next-Update"]).to eq("2")
+    end
+
+    {
+      "while requests are paused" => -> { LiveQuotes::Board.pause(15.minutes) },
+      "and the source gives no price any more" => -> { publish(asked: %w[AAPL]) }
+    }.each do |moment, without_a_price|
+      it "goes back to the daily close once its quote is forgotten #{moment}" do
+        publish(live_quote("AAPL", price: 102.5))
+        travel 1.hour
+        instance_exec(&without_a_price)
+
+        expect(updates("/live-prices?symbols=AAPL").values).to eq(["$100.00 Close Dec 22, 2026", "▲ +1.50%"])
+      end
+    end
+
+    it "waits for the prices on their way to redraw the rows that have none", :aggregate_failures do
+      publish(asked: %w[AAPL])
+      expect(updates("/live-prices?symbols=AAPL,TSLA")).to be_empty
+
+      publish(live_quote("TSLA"))
+      expect(updates("/live-prices?symbols=AAPL,TSLA").values).to contain_exactly("$100.00 Close Dec 22, 2026", "▲ +1.50%", "$110.00 Live", "▲ +10.00%")
+    end
+
     it "is asked for again at once if prices came during the request", :aggregate_failures do
       allow(RefreshLiveQuotesJob).to receive(:perform_later) { publish(live_quote("AAPL"), live_quote("TSLA")) }
 
