@@ -126,11 +126,14 @@ module Assets
     end
 
     def currency_sources
-      sources = [{ currency: asset.currency, dates: @asset_values.pluck(:date) }]
+      sources = [{ currency: asset.currency, dates: dates_of(@asset_values) }]
       return sources if comparison_asset.nil? || comparison_asset.rate?
 
-      sources << { currency: comparison_asset.currency, dates: @comparison_asset_values.pluck(:date) }
+      sources << { currency: comparison_asset.currency, dates: dates_of(@comparison_asset_values) }
     end
+
+    # A comparison reads every bar of both assets, so their dates need no query of their own.
+    def dates_of(bars) = comparison_asset ? bars.map(&:date) : bars.pluck(:date)
 
     # Empty without a rate, which the next sync may bring: never cache that for a full TTL.
     def converted_window(owner, values)

@@ -30,18 +30,15 @@ RSpec.describe Assets::ShowPage do
       expect(build.data_points_count).to eq(3)
     end
 
-    it "exposes data_points_count without issuing a count query" do
+    it "counts the bars and those with a volume in one query" do
       presenter = build
-      counts = []
-      subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") do |*, payload|
-        counts << payload[:sql] if payload[:sql].include?('SELECT COUNT(*) FROM "asset_values"')
+      queries = []
+      record = ->(*, payload) { queries << payload[:sql] if payload[:sql].include?('FROM "asset_values"') }
+      ActiveSupport::Notifications.subscribed(record, "sql.active_record") do
+        2.times { [presenter.data_points_count, presenter.volume?] }
       end
-      begin
-        presenter.data_points_count
-      ensure
-        ActiveSupport::Notifications.unsubscribe(subscriber)
-      end
-      expect(counts).to be_empty
+
+      expect(queries).to contain_exactly(start_with("SELECT COUNT(*), COUNT(*) FILTER"))
     end
 
     it "offers no comparison choices without an active comparison" do
