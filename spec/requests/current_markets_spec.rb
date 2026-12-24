@@ -36,6 +36,7 @@ RSpec.describe "Markets today" do
 
   it "puts the best sector of the day first, and one without a change last" do
     Asset.find_by!(symbol: "XLK").update!(daily_change_percent: nil)
+    Asset.find_by!(symbol: "XLU").update!(daily_change_percent: -0.8)
     publish(live_quote("XLE", price: 103.0))
     get "/markets-today"
 
