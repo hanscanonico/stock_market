@@ -68,6 +68,12 @@ RSpec.describe Arena::StockResult do
     expect(described_class.tests.distinct.pluck(:example_symbol)).to match_array(%w[KO PEP MCD])
   end
 
+  it "fell less with a worst drop smaller by a hundredth of a percent, as the pages show it" do
+    results = [-30.03, -30.04, -30.05].map { |drop| build(:arena_stock_result, max_drawdown_pct: drop, holding_max_drawdown_pct: -30.04) }
+
+    expect(results.map(&:fell_less?)).to eq([true, false, false])
+  end
+
   it "has nothing to test without prices", :aggregate_failures do
     allow(Arena::UniverseService).to receive(:newest_price_date).and_return(nil)
 

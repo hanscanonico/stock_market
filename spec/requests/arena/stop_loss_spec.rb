@@ -39,6 +39,15 @@ RSpec.describe "Arena stop-loss tests" do
     expect(response.body).not_to include('content="noindex')
   end
 
+  it "counts a worst drop smaller or larger by a hundredth of a percent" do
+    { "SPY" => -29.99, "AAPL" => -30.01 }.each do |symbol, drop|
+      Arena::ExitLimitResult.where(example_key: "golden_cross", example_symbol: symbol, stop_loss: 20).update_all(max_drawdown_pct: drop)
+    end
+    get arena_stop_loss_path
+
+    expect(table_rows(0).last).to eq(["20%", "0", "3", "0", "1", "1", "—"])
+  end
+
   it "shows each test with and without the 10% one, and a gap where none is stored", :aggregate_failures do
     get arena_stop_loss_path
 
