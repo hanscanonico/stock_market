@@ -1,6 +1,7 @@
 # 0012 — Nightly sync schedule and the morning catch-up
 
-- Status: Accepted; the Arena moved after the catch-up on 2026-12-22, alerts run again after it since 2026-12-24
+- Status: Accepted; the Arena moved after the catch-up on 2026-12-22, alerts run again after it and saved
+  screeners moved after it on 2026-12-24
 - Date: 2026-11-21
 
 ## Context
@@ -15,7 +16,7 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 ## Decision
 
 - **Each category starts after Yahoo has its previous session, in winter and summer time**, on its own
-  minute, and all finish before saved screeners (06:45 UTC) and alerts (07:00), which keep their times.
+  minute, and all finish before the first evaluation of alerts (07:00 UTC).
   A stock run takes about 2.5 minutes, the others seconds.
 
   | Category | UTC (was) |
@@ -40,10 +41,13 @@ ETFs later: a few are still two sessions back at 05:00 UTC.
 
 ## Consequences
 
-- The 06:45–07:00 consumers read the previous session of the assets the nightly run brought. In three weeks
-  of December 2026, the catch-up brought nearly every crypto close and one stock or ETF close in eight.
+- The 07:00 alerts read the previous session of the assets the nightly run brought. In three weeks of
+  December 2026, the catch-up brought nearly every crypto close and one stock or ETF close in eight.
 - **Alerts are evaluated again at 10:50 UTC**, for those. An alert fires once per bar, so the second run
-  repeats nothing. Saved screeners run once a day and read these closes the next morning.
+  repeats nothing.
+- **Saved screeners run at 10:55 UTC, after the catch-up** (they ran at 06:45). A screen reads only the newest
+  bar, so a crossing on a late close was missed when the next close came in time. They keep one run, hence
+  one email a day.
 - **The Arena runs at 10:45 UTC, after the catch-up** (since 2026-12-22; it ran at 06:00). Yahoo publishes
   the previous day's crypto closes after the nightly run, so the 06:00 run traded crypto a day late.
 - **The Arena's health check, at 11:15, runs the day again when an active agent has no value for it.** The run

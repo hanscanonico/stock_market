@@ -30,7 +30,7 @@ class SavedScreener < ApplicationRecord
   private
 
   # Clamped, not rejected, so a free user's save still succeeds. Downgraded users keep notify: true;
-  # the nightly job re-checks the plan at send time.
+  # the daily job re-checks the plan at send time.
   def clamp_notify_to_plan
     self.notify = false if notify? && user && !Entitlement.notify_saved_screener?(user)
   end

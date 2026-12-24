@@ -71,7 +71,7 @@ RSpec.describe "SavedScreeners" do
     context "with a pro user" do
       before { sign_in pro_user }
 
-      it "creates the screen with the nightly email enabled" do
+      it "creates the screen with the daily email enabled" do
         expect { post saved_screeners_path, params: valid_params }
           .to change(SavedScreener, :count).by(1)
 
@@ -84,7 +84,7 @@ RSpec.describe "SavedScreeners" do
     context "with a free user" do
       before { sign_in free_user }
 
-      it "creates the screen with the nightly email clamped off" do
+      it "creates the screen with the daily email clamped off" do
         post saved_screeners_path, params: valid_params
 
         expect(SavedScreener.last.notify).to be false

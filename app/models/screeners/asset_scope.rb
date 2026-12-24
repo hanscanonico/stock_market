@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Screeners
-  # Shared by Screeners::IndexPage and the nightly saved-screener run so one fingerprint always
+  # Shared by Screeners::IndexPage and the daily saved-screener run so one fingerprint always
   # describes one scan.
   module AssetScope
     WATCHLIST = "watchlist"

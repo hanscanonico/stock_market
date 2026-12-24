@@ -1396,8 +1396,8 @@ fr:
       name_placeholder: "Nommez ce screener"
       save: "Enregistrer ce screener"
       rename: "Renommer"
-      saved_hint: "Ce screener est enregistré et relancé chaque nuit. Renommez-le ou supprimez-le ici."
-      free_hint: "Les screeners enregistrés sont relancés chaque nuit. Passez à Pro pour recevoir les nouveaux résultats par e-mail."
+      saved_hint: "Ce screener est enregistré et relancé chaque jour. Renommez-le ou supprimez-le ici."
+      free_hint: "Les screeners enregistrés sont relancés chaque jour. Passez à Pro pour recevoir les nouveaux résultats par e-mail."
       quota_reached: "Vous avez atteint la limite de %{limit} screeners enregistrés. Supprimez-en un pour en enregistrer un autre."
     daily_email_badge: "E-mail quotidien"
     notify_pro_gate: "Recevoir les nouveaux résultats par e-mail — Pro"
@@ -1414,7 +1414,7 @@ fr:
       delete: "Supprimer"
       confirm_delete: "Supprimer ce screener enregistré ?"
     flash:
-      created: "Screener enregistré. Il sera relancé chaque nuit."
+      created: "Screener enregistré. Il sera relancé chaque jour."
       renamed: "Screener enregistré renommé."
       deleted: "Screener enregistré supprimé."
 
@@ -1524,7 +1524,7 @@ fr:
       subject:
         one: "1 nouveau résultat sur vos screeners enregistrés"
         other: "%{count} nouveaux résultats sur vos screeners enregistrés"
-      intro: "Le scan de cette nuit a trouvé de nouveaux résultats sur vos screeners enregistrés\_:"
+      intro: "Le scan du jour a trouvé de nouveaux résultats sur vos screeners enregistrés\_:"
       section_title:
         one: "%{count} nouveau résultat sur «\_%{name}\_»"
         other: "%{count} nouveaux résultats sur «\_%{name}\_»"

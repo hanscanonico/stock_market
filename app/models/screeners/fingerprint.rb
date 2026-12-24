@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Screeners
-  # Shared by the Screeners::IndexPage results cache and the nightly run, which groups identical
+  # Shared by the Screeners::IndexPage results cache and the daily run, which groups identical
   # screens across users. A watchlist is one user's, so its screens never leave that user.
   module Fingerprint
     def self.for(condition:, category:, user: nil)
