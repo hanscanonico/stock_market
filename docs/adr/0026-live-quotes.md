@@ -77,6 +77,11 @@ many requests could get the server refused.
 - **Lists show it too**, on the day of the trade, in place of the date of the close. A list's request holds the
   current price without its trades at any hour, so it costs none more. Pages about alerts and the simulator
   leave it out: their figures only follow the session.
+- **The S&P 500, Nasdaq 100, Dow Jones and Russell 2000 show the change of their futures** while New York is
+  closed. One request holds all four, once a minute at most and among those of the lists. The change starts from the
+  futures' price as the index closed: the source's own starts from the last settlement, and still counts the session
+  just after it. The source moves to the next contract around the Monday before each quarter's third Friday, a jump
+  of about 1% that isn't a move, so `LiveQuotes::IndexFutures` leaves them out from the Thursday before to that day.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
 
 ## Consequences

@@ -20,6 +20,16 @@ RSpec.describe RefreshLiveQuotesJob do
     expect(shown("AAPL", "MSFT")).to eq(%w[AAPL MSFT])
   end
 
+  it "stores the futures of an index beside its quote" do
+    travel_to Time.utc(2026, 11, 24, 23)
+    futures = extended_hours(:futures, price: 7458.6, base: 7440.0, at: 1.minute.ago)
+    allow(source).to receive(:call).and_return([live_quote("^GSPC", at: 3.hours.ago, opens_at: 9.hours.ago, closes_at: 3.hours.ago)])
+    allow(PriceSources::YahooIndexFuturesService).to receive(:call).and_return({ "^GSPC" => futures })
+    described_class.perform_now(%w[^GSPC])
+
+    expect(LiveQuotes::Board.read(%w[^GSPC])["^GSPC"].extended).to eq(futures)
+  end
+
   it "asks for the day's prices for a page that draws them" do
     described_class.perform_now(%w[AAPL], day: true)
 

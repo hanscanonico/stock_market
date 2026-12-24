@@ -33,7 +33,10 @@ fr:
     extended:
       before: "Avant l'ouverture"
       after: "Après la clôture"
+      futures: "Contrats à terme"
       change: "%{change} depuis la clôture"
+    futures: "Futures"
+    futures_note: "Les contrats à terme (futures) sur cet indice s'échangent presque jour et nuit. Leur évolution depuis sa clôture donne une idée de son ouverture."
     day:
       name: "1 jour"
       range: "Entre %{low} et %{high} sur la séance"

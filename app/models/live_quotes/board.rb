@@ -81,7 +81,7 @@ module LiveQuotes
         Rails.cache.increment("live_quotes/#{counter}/#{minute}", 1, expires_in: 2.minutes).to_i.between?(1, most)
       end
 
-      def key(symbol) = "live_quotes/v3/#{symbol}"
+      def key(symbol) = "live_quotes/v4/#{symbol}"
       def asked_key(symbol) = "live_quotes/asked/#{symbol}"
     end
   end

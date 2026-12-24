@@ -33,7 +33,10 @@ en:
     extended:
       before: "Pre-market"
       after: "After hours"
+      futures: "Futures"
       change: "%{change} from the close"
+    futures: "Futures"
+    futures_note: "Futures on this index trade almost around the clock. Their change since its close hints at where it may open."
     day:
       name: "1 day"
       range: "Day's range: %{low} to %{high}"

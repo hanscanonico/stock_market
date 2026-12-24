@@ -21,7 +21,8 @@ class RefreshLiveQuotesJob < ApplicationJob
     symbols.each_slice(PriceSources::YahooQuotesService::MAX_SYMBOLS) do |slice|
       break if LiveQuotes::Board.paused? || !LiveQuotes::Board.request_allowed?(list: symbols.many?)
 
-      LiveQuotes::Board.write(PriceSources::YahooQuotesService.call(symbols: slice, day: day), asked: slice)
+      quotes = PriceSources::YahooQuotesService.call(symbols: slice, day: day)
+      LiveQuotes::Board.write(LiveQuotes::IndexFutures.beside(quotes), asked: slice)
     end
   end
 end

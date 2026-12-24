@@ -1,8 +1,11 @@
 <% if (extended = live.extended) %>
   <p class="asset-price-meta">
     <%= t("live_quotes.extended.#{extended.session}") %>
-    <span class="extended-hours-price"><%= instrument_price(live.asset, extended.price) %></span>
+    <%= tag.span instrument_price(live.asset, extended.price), class: "extended-hours-price" unless extended.futures? %>
     <%= t("live_quotes.extended.change", change: signed_change(live.extended_change)) %>
     · <%= live_quote_time(extended.at.in_time_zone(live.zone)) %>
   </p>
+  <% if extended.futures? %>
+    <p class="asset-price-meta"><%= t("live_quotes.futures_note") %></p>
+  <% end %>
 <% end %>
