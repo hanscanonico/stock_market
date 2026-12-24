@@ -4,6 +4,14 @@ module PriceSources
   # What the source says of one symbol's current session, turned into our units and times.
   class YahooQuoteAnswer
     NEW_YORK = ActiveSupport::TimeZone["America/New_York"]
+    # [month, day] of the sessions that end early each year, and when. The source gives them their usual end, but knows
+    # those of London and New York.
+    EVES = [[12, 24], [12, 31]].freeze
+    EARLY_CLOSES = {
+      "Europe/Paris" => [EVES, 14.hours + 5.minutes], "Europe/Amsterdam" => [EVES, 14.hours + 5.minutes],
+      "Europe/Brussels" => [EVES, 14.hours + 5.minutes], "Europe/Madrid" => [EVES, 14.hours],
+      "Europe/Berlin" => [[[12, 30]], 14.hours]
+    }.freeze
 
     def initialize(answer, day: false)
       @answer = answer
@@ -61,7 +69,15 @@ module PriceSources
     # Coins, currencies and futures have sessions said to end at 23:59.
     def closing(opening, ending)
       ending += 60 if ending % 3600 == 59 * 60
-      coin? ? ending : [ending, week_end(opening)].min
+      coin? ? ending : [ending, week_end(opening), early_close(opening)].compact.min
+    end
+
+    def early_close(opening)
+      days, time = EARLY_CLOSES[@meta[:exchangeTimezoneName]]
+      return unless days
+
+      midnight = ActiveSupport::TimeZone[@meta[:exchangeTimezoneName]].at(opening).midnight
+      (midnight + time).to_i if days.include?([midnight.month, midnight.day])
     end
 
     # On Fridays futures stop by 5 p.m. in New York, and the source's last currency prices come before 5:30.
