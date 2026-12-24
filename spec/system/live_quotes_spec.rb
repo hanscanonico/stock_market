@@ -67,6 +67,16 @@ RSpec.describe "Live quotes", :js do
 
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
     end
+
+    it "says why the chart is empty after the opening, in the chart's own room, at #{path}", :aggregate_failures do
+      emulate_width(320)
+      visit path
+      kept = page.evaluate_script("document.querySelector('.day-chart.is-expected').offsetHeight")
+
+      publish(live_quote("AAPL", opens_at: 5.minutes.ago))
+      expect(page).to have_css(".day-chart.is-expected", text: /\S/)
+      expect(page.evaluate_script("document.querySelector('.day-chart.is-expected').offsetHeight")).to eq(kept)
+    end
   end
 
   it "keeps the place of the day's chart until it comes", :aggregate_failures do

@@ -69,7 +69,7 @@ RSpec.describe "Live quotes" do
       ask
 
       expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["AAPL"], day: true).once
-      expect(response.parsed_body.at_css(".day-chart.is-expected")).to be_present
+      expect(response.parsed_body.at_css(".day-chart.is-expected").text).to be_empty
       expect(next_update).to eq(1)
     end
 
@@ -91,6 +91,15 @@ RSpec.describe "Live quotes" do
       Asset.find_by_symbol("AAPL").update!(current_price_date: evening.to_date + 1)
       ask
       expect(response.parsed_body.at_css(".day-chart")).to be_nil
+    end
+
+    it "says after the opening that the line needs a few minutes, at each of its updates", :aggregate_failures do
+      [6.minutes, 1.minute].each do |drawn_for|
+        publish(live_quote("AAPL", points: points.first(1), opens_at: 10.minutes.ago, drawn_at: drawn_for.ago))
+
+        expect(ask).to include("The day's line starts after a few minutes of trading.")
+        expect(ask("/fr/instruments/AAPL/live-quote")).to include("La courbe du jour commence après quelques minutes de cotation.")
+      end
     end
 
     it "has its place kept after the opening, until there are prices enough" do

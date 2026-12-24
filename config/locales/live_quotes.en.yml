@@ -53,6 +53,7 @@ en:
       range: "Day's range: %{low} to %{high}"
       previous: "Previous close"
       label: "Price since the opening: from %{first} at %{start} to %{last}"
+      missing: "The day's line starts after a few minutes of trading."
     week:
       name: "5 days"
       moment: "%b %-d, %-I:%M %p"

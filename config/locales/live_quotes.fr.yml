@@ -53,6 +53,7 @@ fr:
       range: "Entre %{low} et %{high} sur la séance"
       previous: "Clôture précédente"
       label: "Cours depuis l'ouverture : de %{first} (à %{start}) à %{last}"
+      missing: "La courbe du jour commence après quelques minutes de cotation."
     week:
       name: "5 jours"
       moment: "%-d %b, %H:%M"

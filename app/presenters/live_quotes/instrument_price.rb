@@ -107,7 +107,9 @@ module LiveQuotes
     def stale? = @quote.nil? || @quote.stale?(@now) || (@extended_hours && @quote.extended_stale?(@now))
     def undrawn? = @quote.nil? || @quote.undrawn?(@now)
     def week_awaited? = period == :week && WeekBoard.awaited?(asset.symbol)
-    def week_missing? = period == :week && chart.nil? && !week_awaited?
+
+    # An empty chart explains itself once the source has answered.
+    def chart_missing? = chart.nil? && (period == :week ? !week_awaited? : @quote&.drawn_at.present?)
 
     # A quote that came since this one was read is awaited too.
     def next_update = (stale? || undrawn? || week_awaited?) && Board.expected?(asset.symbol) ? WHEN_AWAITED : pace

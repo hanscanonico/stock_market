@@ -40,7 +40,7 @@
       <% if live.chart %>
         <%= render "live_quotes/day_chart", asset: asset, chart: live.chart %>
       <% else %>
-        <div class="day-chart is-expected"><%= t("live_quotes.week.missing") if live.week_missing? %></div>
+        <div class="day-chart is-expected text-muted text-sm"><%= t("live_quotes.#{live.period}.missing") if live.chart_missing? %></div>
       <% end %>
     </div>
   <% end %>
