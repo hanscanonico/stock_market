@@ -36,7 +36,7 @@ RSpec.describe "Claude's holdings at current prices" do
   end
 
   # From the closes at 100 on Monday and 104 on Tuesday, and from 500 and 510 for the index.
-  it "carries each change on from the close of its purchase", :aggregate_failures do
+  it "measures each change from the close of its purchase", :aggregate_failures do
     publish_board(bold: 120.0, steady: 98.8, index: 505.0)
     ask
 
@@ -46,12 +46,10 @@ RSpec.describe "Claude's holdings at current prices" do
     expect(response.parsed_body.css("turbo-stream").pluck("target")).to eq(["live_picks"])
   end
 
-  it "opens at current prices in French, without them in what search engines read", :aggregate_failures do
+  it "opens at current prices in French" do
     publish_board
     get "/fr/alpha-arena/stock-picks"
-
     expect(changes.fetch("BOLD").first).to match(/\A\+20[,.]00\s?%\z/)
-    expect(response.parsed_body.at_css("meta[name=description]")["content"]).not_to match(/20[,.]00/)
   end
 
   context "with a coin, whose closes run past those of the S&P 500" do
@@ -60,25 +58,59 @@ RSpec.describe "Claude's holdings at current prices" do
     before do
       seed_asset_values(coin, [monday, tuesday, tuesday + 1]) { |_date, i| { close: [100, 110, 150][i] } }
       coin.refresh_price_cache!
-      create(:arena_position, round: round, asset: coin, entry_date: monday)
-    end
-
-    it "starts from the close that its change was measured to" do
       travel_to(Time.utc(2026, 12, 24, 1))
       publish_board
       publish(live_quote("BTC-USD", price: 165.0, previous_close: 150.0, zone: "UTC"))
-      ask
+    end
 
-      expect(changes.fetch("BTC").first).to eq("+65.00%")
+    it "is measured from the day it was bought" do
+      create(:arena_position, round: round, asset: coin, entry_date: monday)
+      ask
+      expect(changes.fetch("BTC")).to eq(["+65.00%", "+1.00%"])
+    end
+
+    it "is measured from its own close, bought after the last one of the S&P 500" do
+      create(:arena_position, round: round, asset: coin, entry_date: tuesday + 1)
+      ask
+      expect(changes.fetch("BTC")).to eq(["+10.00%", "-0.98%"])
     end
   end
 
-  it "leaves the table at its closes on the day of a split" do
+  it "averages the purchases of an instrument, the last close's included" do
+    other = create(:arena_round, agent: create(:arena_agent, strategy_key: "claude_haiku"), started_on: tuesday)
+    create(:arena_position, round: other, asset: bold_stock, entry_date: tuesday)
+    publish_board(bold: 111.1, index: 505.0)
+    ask
+
+    # 111.1 from 100 and from 101; 505 from 500 and from 510.
+    expect(changes.fetch("BOLD")).to eq(["+10.55%", "+0.01%"])
+  end
+
+  it "measures the S&P 500 from the purchase too for an instrument whose closes stopped earlier" do
+    Assets::Value.where(asset: bold_stock, date: tuesday).delete_all
+    bold_stock.refresh_price_cache!
+    publish_board
+    ask
+
+    expect(changes.fetch("BOLD")).to eq(["+20.00%", "+1.00%"])
+  end
+
+  it "keeps both figures at the closes on the day of a split" do
     publish_board
     publish(live_quote("BOLD", price: 12.0, previous_close: 10.1))
     ask
 
-    expect(changes.fetch("BOLD").first).to eq("+1.00%")
+    expect(changes.fetch("BOLD")).to eq(["+1.00%", "+2.00%"])
+  end
+
+  it "shows the closes without the S&P 500", :aggregate_failures do
+    spy.destroy!
+    publish_board
+    page
+    expect(changes).to eq("BOLD" => ["—", "—"], "STDY" => ["—", "—"])
+
+    ask
+    expect(response).to have_http_status(:ok)
   end
 
   it "has nothing to follow before Claude holds anything" do

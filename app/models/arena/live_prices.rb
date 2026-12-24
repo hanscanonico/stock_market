@@ -42,6 +42,12 @@ module Arena
       live.ahead_of_closes? ? live.price : live.asset.current_price
     end
 
+    # A share can also close, in our data, before the S&P 500 does.
+    def moved?(asset_id)
+      live = prices.fetch(asset_id)
+      live.ahead_of_closes? || live.asset.current_price_date.to_date > benchmark.current_price_date
+    end
+
     def newest_at = prices.each_value.reject(&:without_quote?).map(&:local_time).max.in_time_zone(ZONE)
 
     def stale_symbols

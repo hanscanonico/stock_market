@@ -1,10 +1,19 @@
 # frozen_string_literal: true
 
 module Arena
-  # Carries what PurchaseOutcomesService measured on to the newest prices, for display only. See ADR 0029.
+  # What purchases still held in open rounds have done up to the newest prices, for display only. See ADR 0029.
   class LivePurchases
-    def initialize(assets)
-      @assets = assets
+    # Averages over the purchases of an asset, in %.
+    Changes = Data.define(:change, :benchmark)
+
+    # The mean of newest / paid is newest times the mean of 1 / paid.
+    PAID = <<~SQL.squish
+      SELECT asset_id, AVG(1 / paid), AVG(1 / index_paid) FROM changes
+      WHERE exit_date IS NULL AND index_paid IS NOT NULL GROUP BY asset_id
+    SQL
+
+    def initialize(rounds:, assets:)
+      @rounds = rounds
       @prices = LivePrices.new { assets }
     end
 
@@ -12,28 +21,22 @@ module Arena
 
     def last_close_on = @prices.benchmark&.current_price_date
 
-    # A purchase made at the last close has no change yet, and starts from there.
-    def carry_on(row)
-      return row unless known? && closes.key?(row.asset_id)
+    # Nil for an asset without a price newer than the closes: the index must not go on alone.
+    def changes(asset)
+      return unless known? && inverses.key?(asset.id) && @prices.moved?(asset.id)
 
-      row = row.with(change: 0, benchmark: 0) if row.measured.zero? && closes[row.asset_id].first == last_close_on
-      return row if row.change.nil?
-
-      row.with(change: moved(row.change, row.asset_id), benchmark: moved(row.benchmark, @prices.benchmark.id))
+      share, index = inverses.fetch(asset.id)
+      Changes.new(change: since_paid(asset.id, share), benchmark: since_paid(@prices.benchmark.id, index))
     end
 
     private
 
-    def moved(change, asset_id)
-      ((1 + (change.to_d / 100)) * @prices.newest(asset_id).to_d / closes.fetch(asset_id).last * 100) - 100
-    end
+    def since_paid(asset_id, inverse) = (@prices.newest(asset_id).to_d * inverse * 100) - 100
 
-    # { asset id => [date, close] } where the measure stopped: a coin's own closes run past those of the S&P 500.
-    def closes
-      @closes ||= Assets::Value.where(asset_id: [*@assets.map(&:id), @prices.benchmark.id], date: ..last_close_on)
-                               .where("close > 0").order(:asset_id, date: :desc)
-                               .pluck(Arel.sql("DISTINCT ON (asset_id) asset_id, date, close"))
-                               .to_h { |asset_id, date, close| [asset_id, [date, close]] }
+    # { asset id => the mean of 1 / its close and of 1 / that of the S&P 500 at each purchase }
+    def inverses
+      @inverses ||= PurchaseChanges.new(round_ids: @rounds.map(&:id)).rows(PAID)
+                                   .to_h { |asset_id, *means| [asset_id, means] }
     end
   end
 end

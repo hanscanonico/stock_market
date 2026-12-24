@@ -40,4 +40,16 @@ RSpec.describe "The Arena at current prices", :js do
     publish_board
     expect(page).to have_css(".arena-stat-value", text: "+20.00%").and have_css("#live_agent_positions td", text: "$20,000.00")
   end
+
+  it "moves what Claude holds, and sorts it again", :aggregate_failures do
+    claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "week", name: "Claude Opus")
+    round = create(:arena_round, agent: claude, started_on: monday, ends_on: monday + 6)
+    [bold_stock, steady_stock].each { |asset| create(:arena_position, round: round, asset: asset, entry_date: monday) }
+    create(:arena_snapshot, round: round, date: tuesday)
+    visit "/alpha-arena/stock-picks"
+    expect(page).to have_css("#live_picks tbody tr:first-child", text: "STDY").and have_css("#live_picks td", text: "+4.00%")
+
+    publish_board
+    expect(page).to have_css("#live_picks tbody tr:first-child", text: "BOLD").and have_css("#live_picks td", text: "+20.00%")
+  end
 end

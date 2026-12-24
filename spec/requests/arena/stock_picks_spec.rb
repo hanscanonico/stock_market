@@ -159,7 +159,7 @@ RSpec.describe "Arena stock picks page" do
       get "/alpha-arena/stock-picks"
 
       expect(text(".arena-lead")).to end_with(
-        "The most widely held were Palo Alto Networks (PANW) and Cloudflare (NET), each by 2 agents."
+        "The most widely held were Cloudflare (NET) and Palo Alto Networks (PANW), each by 2 agents."
       )
     end
 
