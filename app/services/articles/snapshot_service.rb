@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
 module Articles
-  # Latest close per series with its value a year earlier and its 52-week closing range.
+  # Per series, the close a year before the latest one and the 52-week closing range.
   class SnapshotService
     include Callable
     include ArticleDataQueries
 
-    Row = Data.define(:series, :date, :close, :year_ago, :low, :high)
+    Row = Data.define(:series, :date, :year_ago, :low, :high)
     Result = Data.define(:as_of, :rows)
 
     def initialize(symbols:)
@@ -17,7 +17,7 @@ module Articles
       assets = find_assets(@symbols)
       return if assets.empty?
 
-      cached("snapshot", assets, @symbols) { compute(assets) }
+      cached("snapshot_ranges", assets, @symbols) { compute(assets) }
     end
 
     private
@@ -28,13 +28,13 @@ module Articles
     end
 
     def row(asset)
-      date, close = latest_close(asset)
+      date, = latest_close(asset)
       return unless date
 
       low, high = asset.asset_values.where(date: date.years_ago(1)..date)
                        .pick(Arel.sql("MIN(close)"), Arel.sql("MAX(close)"))
-      Row.new(series: series_for(asset), date: date, close: close,
-              year_ago: close_near(asset, date.years_ago(1))&.last, low: low.to_f, high: high.to_f)
+      Row.new(series: series_for(asset), date: date, year_ago: close_near(asset, date.years_ago(1))&.last,
+              low: low.to_f, high: high.to_f)
     end
   end
 end

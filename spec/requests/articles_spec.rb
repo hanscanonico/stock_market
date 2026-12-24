@@ -91,11 +91,12 @@ RSpec.describe "Articles" do
         seed_asset_values(pair, days) { |_, i| { close: closes[i] } }
       end
 
-      { "/articles/forex-for-beginners" => ["1.0681 1.0481 1.0481 – 1.0681", "160.35 160.33 160.33 – 160.35"],
-        "/fr/articles/forex-debutant" => ["1,0681 1,0481 1,0481 – 1,0681", "160,35 160,33 160,33 – 160,35"] }.each do |path, levels|
+      { "/articles/forex-for-beginners" => ["1.0681 Close Jun 1 1.0481 1.0481 – 1.0681", "160.35 Close Jun 1 160.33 160.33 – 160.35"],
+        "/fr/articles/forex-debutant" => ["1,0681 Clôture 1er juin 1,0481 1,0481 – 1,0681", "160,35 Clôture 1er juin 160,33 160,33 – 160,35"] }.each do |path, levels|
         get path
 
-        expect(response.parsed_body.css(".article-data tbody tr").map { |row| row.css("td").map(&:text).join(" ") }).to eq(levels)
+        rows = response.parsed_body.css(".article-data tbody tr")
+        expect(rows.map { |row| row.css("td").map { |cell| cell.text.squish }.join(" ") }).to eq(levels)
       end
     end
 

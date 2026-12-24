@@ -60,6 +60,8 @@ many requests could get the server refused.
 - **Five days on request.** The chart of an instrument page can show five days of trading, a price every 15
   minutes. One request brings one asset's, asked only by a page whose reader chose it, and
   `LiveQuotes::WeekBoard` asks for it again after 15 minutes at the earliest.
+- **The guides' tables of latest figures follow the session** and nothing outside it, because the figures beside them are
+  daily closes. They have their own address: guides write numbers in each language's way, lists don't.
 - **The movers page adds the whole market's movers** from the opening until the nightly sync has stored the
   session. They come from the source's ready rankings, three requests at most once a minute, and most of
   the companies have no page here. `LiveQuotes::MoversBoard` keeps them.

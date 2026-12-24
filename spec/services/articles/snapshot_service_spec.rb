@@ -16,10 +16,10 @@ RSpec.describe Articles::SnapshotService do
     seed_asset_values(yield10, closes.keys) { |date| { close: closes.fetch(date) } }
   end
 
-  it "reports the latest close, the close a year earlier and the 52-week closing range" do
+  it "reports the close a year before the latest one and the 52-week closing range" do
     row = described_class.call(symbols: ["^TNX"]).rows.first
 
-    expect([row.date, row.close, row.year_ago, row.low, row.high]).to eq([Date.new(2026, 10, 23), 4.99, 3.9, 4.0, 5.3])
+    expect([row.date, row.year_ago, row.low, row.high]).to eq([Date.new(2026, 10, 23), 3.9, 4.0, 5.3])
   end
 
   it "dates the snapshot by its newest close" do

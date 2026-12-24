@@ -406,6 +406,12 @@
   color: var(--ink-faint);
 }
 
+/* On one line and as wide as a close's date, so that nothing moves once the price is live. */
+.article-table .asset-table-price-date {
+  min-width: 7.5em;
+  white-space: nowrap;
+}
+
 .article-figure-missing {
   color: var(--ink-faint);
 }

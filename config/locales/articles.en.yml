@@ -200,10 +200,11 @@ en:
         caption_html: "%{name} declines of %{threshold}% or more from a record close, on daily closes through %{date}. Recovery is the first close back at the prior peak. Periods with gaps in our history are skipped."
       snapshot:
         instrument: "Instrument"
-        latest: "Latest close"
+        latest: "Latest"
         year_ago: "1 year earlier"
         range: "52-week range"
         caption_html: "Daily closes as of %{date}."
+        live_caption_html: "The latest figures follow the markets while they are open. The others are daily closes as of %{date}."
       average_crosses:
         table: "%{name}: golden and death crosses"
         cross: "Cross"
