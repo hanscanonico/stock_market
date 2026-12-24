@@ -5,6 +5,7 @@ module InstrumentPricesHelper
   PAIR_PRECISION = 4
   # Units too small for four decimals: their pip is the second one.
   SMALL_UNIT_PRECISION = { "JPY" => 2, "KRW" => 2 }.freeze
+  DIRECTIONS = { 1 => "positive", 0 => "unchanged", -1 => "negative" }.freeze
 
   def instrument_price(asset, value, currency: asset.currency)
     return "—" if value.nil?
@@ -29,8 +30,12 @@ module InstrumentPricesHelper
   end
 
   # A change that rounds to zero has no direction.
-  def change_direction(change)
-    { 1 => "positive", 0 => "unchanged", -1 => "negative" }.fetch(change.round(2) <=> 0)
+  def change_direction(change) = DIRECTIONS.fetch(change.round(2) <=> 0)
+
+  # Each kind of instrument has its own number of decimals: a change written with zeros alone has no direction.
+  def price_change_dd(asset, change, currency:)
+    written = instrument_price_change(asset, change, currency: currency)
+    tag.dd(written, class: DIRECTIONS.fetch(written.match?(/[1-9]/) ? change <=> 0 : 0))
   end
 
   def change_arrow(change) = { "positive" => "▲", "negative" => "▼" }[change_direction(change)]

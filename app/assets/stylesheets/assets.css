@@ -627,8 +627,6 @@ button.category-pill {
   font-variant-numeric: tabular-nums;
 }
 
-.returns-value.pos { color: var(--positive); }
-.returns-value.neg { color: var(--negative); }
 .returns-value-unavailable { color: var(--ink-disabled); font-weight: var(--font-weight-normal); }
 
 @media (max-width: 768px) {

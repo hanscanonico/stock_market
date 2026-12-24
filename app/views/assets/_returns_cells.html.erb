@@ -3,7 +3,7 @@
     <div class="returns-label"><%= returns_label(cell) %></div>
     <% if cell[:available] %>
       <% change = return_change(cell, points: points) %>
-      <div class="returns-value <%= change.negative? ? "neg" : "pos" %>">
+      <div class="returns-value <%= change_direction(change) %>">
         <%= signed_change(change, points: points) %>
       </div>
     <% else %>

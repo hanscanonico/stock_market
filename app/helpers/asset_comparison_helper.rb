@@ -1,15 +1,7 @@
 # frozen_string_literal: true
 
 module AssetComparisonHelper
-  def comparison_value_class(value)
-    value >= 0 ? "positive" : "negative"
-  end
-
-  # Rounded first, so that a fall too small to show has neither a minus sign nor the colour of a fall.
-  def comparison_card_change(value)
-    change = value.round(2)
-    tag.span("#{format('%+.2f', change.zero? ? 0 : change)}%", class: comparison_value_class(change))
-  end
+  def comparison_card_change(value) = tag.span(signed_change(value), class: change_direction(value))
 
   def comparison_period_text(period)
     t("assets.show.comparison.period", from: l(period[:from], format: :session), to: l(period[:to], format: :session))

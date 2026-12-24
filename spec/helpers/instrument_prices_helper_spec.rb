@@ -34,6 +34,26 @@ RSpec.describe InstrumentPricesHelper do
       .to eq([["unchanged", nil], ["unchanged", nil], ["positive", "▲"], ["negative", "▼"]])
   end
 
+  def direction(asset, change, currency: asset.currency)
+    helper.price_change_dd(asset, BigDecimal(change), currency: currency)[/class="(\w+)"/, 1]
+  end
+
+  it "gives a change the direction of what is written", :aggregate_failures do
+    expect(helper.price_change_dd(asset(:stock, "USD"), BigDecimal("-0.0004"), currency: "USD")).to eq('<dd class="negative">-$0.0004</dd>')
+    expect(%w[12.5 0.0001 0.00004].map { direction(asset(:stock, "USD"), it) }).to eq(%w[positive positive unchanged])
+    expect(%w[0.004 -0.004 0].map { direction(asset(:foreign_exchange, "USD"), it) }).to eq(%w[positive negative unchanged])
+  end
+
+  it "gives none to a change written 0.00 for its kind of instrument", :aggregate_failures do
+    changes = %w[0.005 0.004 -0.004 -0.005]
+    directions = %w[positive unchanged unchanged negative]
+
+    expect(changes.map { direction(asset(:interest_rate, "USD"), it) }).to eq(directions)
+    expect(changes.map { direction(asset(:index, "EUR"), it) }).to eq(directions)
+    expect(changes.map { direction(asset(:foreign_exchange, "JPY"), it) }).to eq(directions)
+    expect(direction(asset(:index, "EUR"), "0.004", currency: "USD")).to eq("positive")
+  end
+
   it "signs a percentage and keeps its decimals, zero counting as a rise" do
     changes = ["1.5", "-0.55", "0", "-0.03"].map { |change| BigDecimal(change) }
 

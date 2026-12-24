@@ -48,11 +48,11 @@ RSpec.describe "Asset Comparison" do
 
       visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
 
-      expect(find(".stat-item", text: "% Change:")).to have_text("% Change: 0.00%", normalize_ws: true)
+      expect(find(".stat-item", text: "% Change:")).to have_css("dd.unchanged", text: "0.00%")
       within("#comparison_card") do
         figures = all(".comparison-item, .comparison-stat-item").map { |item| item.text.squish }
-        expect(figures).to eq(["Apple Inc. +0.00%", "Microsoft Corp. +0.00%", "Performance Difference: +0.00%"])
-        expect(page).to have_no_css(".negative")
+        expect(figures).to eq(["Apple Inc. 0.00%", "Microsoft Corp. 0.00%", "Performance Difference: 0.00%"])
+        expect(page).to have_no_css(".negative, .positive")
       end
     end
 
