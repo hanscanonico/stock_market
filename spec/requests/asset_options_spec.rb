@@ -6,6 +6,12 @@ RSpec.describe "Asset options selects" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple") }
   let!(:crypto) { create(:crypto, symbol: "BTC", name: "Bitcoin") }
 
+  # Created last, and first only by the name shown.
+  def create_first_by_name = create(:stock, symbol: "ZZZ", name: "Zebra Ltd", custom_name: "Aardvark Holdings")
+
+  def select_box(id) = Capybara.string(response.body).find("select##{id}")
+  def options(id) = select_box(id).all("option").map(&:text).compact_blank
+
   describe "GET /instruments/asset_options" do
     it "lists every asset for the \"all\" category" do
       get asset_options_instruments_path(category: "all")
@@ -27,6 +33,14 @@ RSpec.describe "Asset options selects" do
       expect(response.body).not_to include("AAPL")
     end
 
+    it "keeps the chosen comparison and lists the names in order", :aggregate_failures do
+      create_first_by_name
+      get asset_options_instruments_path(category: "all", comparison_selected: "BTC")
+
+      expect(select_box("compare_with").find("option[selected]").text).to eq("Bitcoin")
+      expect(options("compare_with")).to eq(["None", "Aardvark Holdings", "Apple", "Bitcoin"])
+    end
+
     it "ignores a value sent as a list or a hash", :aggregate_failures do
       [["AAPL"], { a: "AAPL" }].each do |value|
         get asset_options_instruments_path(category: value, exclude: value, comparison_selected: value)
@@ -39,13 +53,12 @@ RSpec.describe "Asset options selects" do
   end
 
   describe "GET /instruments/asset_options.json" do
-    before { create(:stock, symbol: "ZZZ", name: "Aardvark Ltd", custom_name: "Zebra Holdings") }
-
     it "returns value and text pairs in the order of the names shown, without the excluded symbol" do
+      create_first_by_name
       get asset_options_instruments_path(format: :json, exclude: "AAPL")
 
       expect(response.parsed_body).to eq(
-        [{ "value" => "BTC", "text" => "Bitcoin" }, { "value" => "ZZZ", "text" => "Zebra Holdings" }]
+        [{ "value" => "ZZZ", "text" => "Aardvark Holdings" }, { "value" => "BTC", "text" => "Bitcoin" }]
       )
     end
   end
@@ -123,6 +136,14 @@ RSpec.describe "Asset options selects" do
       expect(response.body).to include("BTC")
       expect(response.body).not_to include("AAPL")
     end
+
+    it "keeps the chosen instrument and lists the names in order", :aggregate_failures do
+      create_first_by_name
+      get asset_options_indicator_alerts_path(category: "all", selected: crypto.id)
+
+      expect(select_box("indicator_alert_asset_id").find("option[selected]").text).to eq("BTC — Bitcoin")
+      expect(options("indicator_alert_asset_id")).to eq(["Choose an asset", "ZZZ — Aardvark Holdings", "AAPL — Apple", "BTC — Bitcoin"])
+    end
   end
 
   describe "GET /investment_simulations/asset_options" do
@@ -137,6 +158,15 @@ RSpec.describe "Asset options selects" do
 
       expect(response.body).to include("BTC")
       expect(response.body).not_to include("AAPL")
+    end
+
+    it "keeps both chosen instruments and lists the names in order", :aggregate_failures do
+      create_first_by_name
+      get asset_options_investment_simulations_path(category: "all", selected: "AAPL", comparison_selected: "BTC")
+
+      expect(select_box("asset_symbol").find("option[selected]").text).to eq("Apple")
+      expect(select_box("comparison_asset_symbol").find("option[selected]").text).to eq("Bitcoin")
+      expect(options("asset_symbol")).to eq(["Choose an asset...", "Aardvark Holdings", "Apple", "Bitcoin"])
     end
   end
 end

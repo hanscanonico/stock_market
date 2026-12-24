@@ -90,13 +90,14 @@ RSpec.describe "Asset Show Category Filter", :js do
 
   describe "selection preserved or reset when category changes" do
     it "preserves the selection within the new category, resets it once filtered out", :aggregate_failures do
+      create(:stock, symbol: "NVDA", name: "Nvidia Corp.")
       visit_stock_show
 
       find(".ts-control").click
       find(".ts-dropdown .option", text: "Microsoft Corp.").click
 
       click_button "Stocks"
-      expect(page).to have_css("select.compare-select option", text: "Microsoft Corp.")
+      expect(page).to have_css("select.compare-select option", text: "Nvidia Corp.")
       expect(page).to have_no_css("select.compare-select option", text: "Bitcoin")
       expect(find("select.compare-select").value).to eq("MSFT")
 
