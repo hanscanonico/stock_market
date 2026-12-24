@@ -26,25 +26,16 @@ module Indicators
     end
 
     def compute_cmf(values)
-      cmf = Array.new(values.size)
-      values.each_with_index do |_, bar_idx|
-        next if bar_idx < @period - 1
+      volumes = values.map { |bar| bar.volume.to_f }
+      flows   = values.zip(volumes).map { |bar, volume| money_flow_multiplier(bar) * volume }
 
-        cmf[bar_idx] = cmf_at(values[(bar_idx - @period + 1)..bar_idx])
-      end
-      cmf
-    end
+      Array.new(values.size) do |last|
+        next if last < @period - 1
 
-    def cmf_at(window)
-      sum_vol = 0.0
-      sum_mfv = 0.0
-      window.each do |bar|
-        vol     = bar.volume.to_f
-        mfm     = money_flow_multiplier(bar)
-        sum_mfv += mfm * vol
-        sum_vol += vol
+        window = (last - @period + 1)..last
+        volume = volumes[window].sum
+        volume.zero? ? 0.0 : flows[window].sum / volume
       end
-      sum_vol.zero? ? 0.0 : sum_mfv / sum_vol
     end
 
     def money_flow_multiplier(bar)
