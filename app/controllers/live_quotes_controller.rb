@@ -24,6 +24,11 @@ class LiveQuotesController < ApplicationController
     answer_with(@list)
   end
 
+  def current_markets
+    @page = CurrentMarkets::IndexPage.build
+    answer_with(@page.list)
+  end
+
   def movers
     @today = Movers::IndexPage.build.today
     ask_for_movers(@today)

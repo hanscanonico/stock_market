@@ -22,6 +22,8 @@ Disallow: /instruments/*/live-quote
 Disallow: /fr/instruments/*/live-quote
 Disallow: /live-markets
 Disallow: /fr/live-markets
+Disallow: /live-current-markets
+Disallow: /fr/live-current-markets
 Disallow: /live-prices
 Disallow: /fr/live-prices
 Disallow: /live-movers

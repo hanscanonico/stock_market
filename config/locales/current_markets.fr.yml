@@ -16,7 +16,7 @@ fr:
         note: "Le VIX mesure les variations que les investisseurs attendent du S&P 500. Il monte le plus souvent quand les actions baissent."
       sectors:
         title: "Secteurs du S&P 500"
-        note: "Chaque ligne est un fonds américain investi dans un seul secteur. Le meilleur du jour était en tête à l'ouverture de la page."
+        note: "Chaque ligne est un fonds américain investi dans un seul secteur. Le meilleur du jour vient en tête."
       world:
         title: "Indices hors des États-Unis"
         note: "Chacun dans sa monnaie et aux heures de sa ville : leurs séances peuvent avoir un jour d'écart."

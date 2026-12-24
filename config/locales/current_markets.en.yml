@@ -16,7 +16,7 @@ en:
         note: "The VIX measures the swings investors expect in the S&P 500. It mostly rises when stocks fall."
       sectors:
         title: "S&P 500 sectors"
-        note: "Each line is a fund that holds one sector. The best of the day came first when the page opened."
+        note: "Each line is a fund that holds one sector. The best of the day comes first."
       world:
         title: "Indexes outside the US"
         note: "Each in its own currency and at its city's hours, so their sessions can be a day apart."

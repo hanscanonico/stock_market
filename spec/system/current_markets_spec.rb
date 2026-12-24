@@ -25,6 +25,18 @@ RSpec.describe "Markets today", :js do
     expect(page).to have_css("#crypto tr", text: "$104,321.25\nClose")
   end
 
+  it "puts the sectors in the day's order as the prices come, without losing the reader's place", :aggregate_failures do
+    create(:etf, symbol: "XLE", currency: "USD", current_price: 95, daily_change_percent: -0.4, current_price_date: 2.days.ago.to_date)
+    visit "/markets-today"
+    expect(page).to have_css("#sectors tbody tr:first-child", text: "XLC")
+    page.execute_script("document.querySelector('#sectors a[href$=XLE]').focus()")
+
+    publish(live_quote("XLE", price: 103.0), live_quote("XLC", price: 98.0))
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page).to have_css("#sectors tbody tr:first-child", text: /XLE.*\+3\.00%/m).and have_css("#sectors tbody tr:last-child", text: /XLC.*-2\.00%/m)
+    expect(page.evaluate_script("document.activeElement.getAttribute('href')")).to eq("/instruments/XLE")
+  end
+
   %w[/markets-today /fr/markets-today].each do |path|
     it "fits a 320 px phone at #{path}", :aggregate_failures do
       emulate_width(320)
