@@ -16,6 +16,6 @@ RSpec.describe "The link that stops an email" do
 
     expect(page).to have_text("Done. You won't get these emails anymore.")
     expect(alert.reload).not_to be_active
-    expect(page).to have_link("Switch them on again", href: "/indicator_alerts")
+    expect(page).to have_link("Back to your alerts", href: "/indicator_alerts")
   end
 end

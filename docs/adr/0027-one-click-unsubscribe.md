@@ -16,12 +16,14 @@ bulk mail to carry a one-click unsubscribe (RFC 8058), and a reader who can't fi
 - **The token is a Rails signed id with a purpose for each kind** (`RecurringEmail`). It stops that kind of email for
   that user and opens nothing else. It never expires, since an old email must still work.
 - **Opening the link only asks.** Mail filters open links, so only a `POST` stops the emails. The `POST` checks no
-  CSRF token and no browser version: a mail service sends it, with no session.
+  CSRF token: a mail service sends it, with no session. The page works in any browser.
+- **The address stays between the reader and the app.** The page has its own layout, without the analytics scripts, and
+  sends no referrer to the next page.
 - **Stopping keeps what the user made.** Alerts are paused, saved screens and agents lose only their emails. A followed
   strategy is nothing but its emails, so it is removed, as its own button does.
 
 ## Consequences
 
 - A new recurring email needs a kind in `RecurringEmail::KINDS`, a branch in `RecurringEmails::StopService`, a page to
-  switch it on again in `UnsubscriptionsHelper` and its texts in `config/locales/recurring_emails.*.yml`.
+  go back to in `UnsubscriptionsHelper` and its texts in `config/locales/recurring_emails.*.yml`.
 - Changing `secret_key_base` breaks the links of the emails already sent.

@@ -21,11 +21,12 @@ RSpec.describe "Stopping an email from the email" do
     expect(theirs.reload).to be_active
   end
 
-  it "keeps the saved screens, without their emails" do
-    screener = create(:saved_screener, :notifying, user: user)
+  it "keeps the saved screens, without their emails", :aggregate_failures do
+    mine, theirs = [user, other].map { |owner| create(:saved_screener, :notifying, user: owner) }
     one_click("saved_screeners")
 
-    expect(screener.reload).to have_attributes(notify: false, active: true)
+    expect(mine.reload).to have_attributes(notify: false, active: true)
+    expect(theirs.reload).to be_notify
   end
 
   it "stops following every strategy" do
@@ -37,11 +38,12 @@ RSpec.describe "Stopping an email from the email" do
     expect(Arena::Follow.all).to eq([theirs])
   end
 
-  it "keeps the agents trading, without their emails" do
-    agent = create(:arena_agent, :private_agent, user: user)
+  it "keeps the agents trading, without their emails", :aggregate_failures do
+    mine, theirs = [user, other].map { |owner| create(:arena_agent, :private_agent, user: owner) }
     one_click("arena_trades")
 
-    expect(agent.reload).to have_attributes(email_trades: false, active: true)
+    expect(mine.reload).to have_attributes(email_trades: false, active: true)
+    expect(theirs.reload).to be_email_trades
   end
 
   it "stops the emails about Claude and nothing else", :aggregate_failures do
@@ -61,10 +63,12 @@ RSpec.describe "Stopping an email from the email" do
       ActionController::Base.allow_forgery_protection = false
     end
 
-    it "answers a mail service, whatever browser it claims to be" do
-      post path("claude_trades"), headers: { "User-Agent" => "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0" }
+    it "answers mail services and readers, whatever their browser", :aggregate_failures do
+      %i[get post].each do |verb|
+        public_send(verb, path("claude_trades"), headers: { "User-Agent" => "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0" })
 
-      expect(response).to have_http_status(:ok)
+        expect(response).to have_http_status(:ok), verb
+      end
     end
   end
 
@@ -75,6 +79,23 @@ RSpec.describe "Stopping an email from the email" do
     expect(response.parsed_body.at("h1").text).to eq("Stop the emails about what Claude buys and sells?")
     expect(response.parsed_body.at("meta[name=robots]")["content"]).to include("noindex")
     expect(user.reload.claude_emails_through).to be_present
+  end
+
+  it "gives its address to no analytics tool and no next page", :aggregate_failures do
+    get path("claude_trades")
+
+    expect(response.parsed_body.css("script, meta[name^=posthog], meta[name^=sentry]")).to be_empty
+    expect(response.parsed_body.at("meta[name=referrer]")["content"]).to eq("no-referrer")
+  end
+
+  it "leads back to what the emails were about" do
+    links = RecurringEmail::KINDS.map do |kind|
+      one_click(kind)
+      response.parsed_body.at("main a")["href"]
+    end
+
+    expect(links).to eq([indicator_alerts_path, saved_screeners_path, arena_examples_path, arena_agents_path,
+                         arena_stock_picks_path])
   end
 
   it "speaks the language of the account", :aggregate_failures do

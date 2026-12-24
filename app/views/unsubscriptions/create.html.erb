@@ -2,5 +2,5 @@
 
 <div class="container-narrow mt-6">
   <h1 class="text-2xl font-semibold mb-3"><%= t("recurring_emails.stopped") %></h1>
-  <p><%= link_to t("recurring_emails.again"), recurring_email_settings_path(@email.kind) %></p>
+  <p><%= link_to t("recurring_emails.#{@email.kind}.again"), recurring_email_page_path(@email.kind) %></p>
 </div>

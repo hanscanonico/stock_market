@@ -1,5 +1,5 @@
 <%= yield %>
 <% if @stop_url %>
 
-<%= t("recurring_emails.stop") %><%= t("arena.colon") %><%= @stop_url %>
+<%= t("recurring_emails.stop_at", url: @stop_url) %>
 <% end %>

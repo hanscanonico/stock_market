@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# A kind of email that a user gets again and again. Its token stops it without signing in, and does nothing else.
+# Its token stops this kind of email without signing in, and opens nothing else (ADR 0027).
 RecurringEmail = Data.define(:kind, :user) do
   def self.find(kind, token)
     user = User.find_signed(token, purpose: purpose(kind)) if self::KINDS.include?(kind)
