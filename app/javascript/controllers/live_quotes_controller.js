@@ -32,6 +32,12 @@ export default class extends Controller {
     }
   }
 
+  // A button of the page chooses what the next answers show.
+  follow({ params }) {
+    this.urlValue = params.url
+    this.resume()
+  }
+
   async update() {
     if (document.documentElement.hasAttribute("data-turbo-preview")) return
     if (document.hidden && !this.followed) return
@@ -53,7 +59,9 @@ export default class extends Controller {
 
   async ask() {
     try {
-      const response = await fetch(this.urlValue, { headers: { Accept: "text/vnd.turbo-stream.html" } })
+      const url = this.urlValue
+      const response = await fetch(url, { headers: { Accept: "text/vnd.turbo-stream.html" } })
+      if (url !== this.urlValue) return
       if (!response.ok) return AFTER_AN_ERROR
 
       if (this.element.isConnected) Turbo.renderStreamMessage(await response.text())

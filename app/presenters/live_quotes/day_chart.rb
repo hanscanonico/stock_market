@@ -13,6 +13,10 @@ module LiveQuotes
       @quote = quote
     end
 
+    def period = :day
+    def edges = :clock
+    def day_starts = []
+
     # Points left from an earlier session say nothing of this price.
     def drawable?
       prices.size > FEWEST_POINTS && at_exchange(@quote.drawn_until).to_date == @quote.local_time.to_date

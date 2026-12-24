@@ -22,5 +22,7 @@ RSpec.shared_context "with live quotes" do
                                  trading: trading, fetched_at: Time.current)
   end
 
+  def live_week(symbol, points) = LiveQuotes::Week.new(symbol: symbol, points: points, fetched_at: Time.current)
+
   def publish(*quotes, asked: quotes.map(&:symbol)) = LiveQuotes::Board.write(quotes, asked: asked)
 end

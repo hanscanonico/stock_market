@@ -9,15 +9,20 @@ module LiveQuotes
     WITHOUT_A_QUOTE = 60
     WHEN_CLOSED = 300
 
-    attr_reader :asset
+    attr_reader :asset, :period
 
     delegate :local_time, :zone, to: :@quote
 
-    def self.build(asset:) = new(asset: asset, quote: Board.read([asset.symbol])[asset.symbol])
+    # +period+ is that of the chart, :day or :week.
+    def self.build(asset:, period: :day)
+      new(asset: asset, quote: Board.read([asset.symbol])[asset.symbol], period: period)
+    end
 
-    def initialize(asset:, quote:)
+    def initialize(asset:, quote:, period: :day)
       @asset = asset
       @quote = quote
+      @period = period
+      @week = WeekBoard.read(asset.symbol) if period == :week
       @now = Time.current
     end
 
@@ -43,9 +48,13 @@ module LiveQuotes
       @day_chart = (DayChart.new(@quote).then { |chart| chart if chart.drawable? } if same_session?)
     end
 
+    def week_chart = (WeekChart.new(@quote, @week).then { |chart| chart if chart.drawable? } if @quote && @week)
+    def chart = @chart ||= period == :week ? week_chart : day_chart
+
     # Room is kept for a chart on its way, so that it doesn't push the page down.
     def chart_expected?
-      return false if day_chart
+      return false if chart
+      return true if period == :week
 
       @quote&.drawn_at.nil? ? Board.expected?(asset.symbol) : @quote.just_opened?(@now)
     end
@@ -57,9 +66,11 @@ module LiveQuotes
 
     def stale? = @quote.nil? || @quote.stale?(@now)
     def undrawn? = @quote.nil? || @quote.undrawn?(@now)
+    def week_awaited? = period == :week && WeekBoard.awaited?(asset.symbol)
+    def week_missing? = period == :week && chart.nil? && !week_awaited?
 
     # A quote that came since this one was read is awaited too.
-    def next_update = (stale? || undrawn?) && Board.expected?(asset.symbol) ? WHEN_AWAITED : pace
+    def next_update = (stale? || undrawn? || week_awaited?) && Board.expected?(asset.symbol) ? WHEN_AWAITED : pace
 
     def pace
       return WITHOUT_A_QUOTE if @quote.nil?

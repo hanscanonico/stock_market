@@ -24,10 +24,18 @@ fr:
     place: "à %{city}"
     since: "depuis la clôture précédente"
     daily: "Les chiffres ci-dessous reposent sur les clôtures quotidiennes. La dernière est de %{price}, le %{date}."
+    chart_periods: "Période du graphique"
     day:
+      name: "1 jour"
       range: "Entre %{low} et %{high} sur la séance"
       previous: "Clôture précédente"
-      label: "Cours depuis l'ouverture : de %{first} (à %{time}) à %{last}"
+      label: "Cours depuis l'ouverture : de %{first} (à %{start}) à %{last}"
+    week:
+      name: "5 jours"
+      previous: "Premier cours affiché"
+      label: "Cours sur cinq jours de cotation : de %{first} (le %{start}) à %{last}"
+      change: "%{change} sur 5 jours"
+      missing: "Les cours sur cinq jours ne sont pas disponibles pour le moment."
     cities:
       new_york: "New York"
       london: "Londres"

@@ -21,6 +21,8 @@ module PriceSources
                             **prices, **times)
     end
 
+    def week(symbol) = LiveQuotes::Week.new(symbol: symbol, points: trades, fetched_at: @now)
+
     private
 
     def prices
@@ -48,9 +50,9 @@ module PriceSources
     def coin? = @meta[:exchangeTimezoneName] == "UTC"
 
     # The single point of an answer without the day is the current price.
-    def points
-      return unless @day
+    def points = (trades if @day)
 
+    def trades
       closes = @answer.dig(:indicators, :quote, 0, :close).to_a
       @answer[:timestamp].to_a.zip(closes).filter_map { |at, close| [at, in_units(close)] if close }
     end
