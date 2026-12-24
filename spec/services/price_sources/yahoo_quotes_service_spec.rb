@@ -271,6 +271,13 @@ RSpec.describe PriceSources::YahooQuotesService do
     "a currency on a Monday" => ["Europe/London", "2026-12-21 00:00", "2026-12-21 23:59", Time.utc(2026, 12, 22)],
     "a coin on a Friday" => ["UTC", "2026-12-18 00:00", "2026-12-18 23:59", Time.utc(2026, 12, 19)],
     "a coin on a Saturday" => ["UTC", "2026-12-19 00:00", "2026-12-19 23:59", Time.utc(2026, 12, 20)],
+    "a share in Paris on Christmas Eve" => ["Europe/Paris", "2026-12-24 09:00", "2026-12-24 17:30", Time.utc(2026, 12, 24, 13, 5)],
+    "a share in Paris the day before" => ["Europe/Paris", "2026-12-23 09:00", "2026-12-23 17:30", Time.utc(2026, 12, 23, 16, 30)],
+    "a share in Amsterdam on New Year's Eve" =>
+      ["Europe/Amsterdam", "2026-12-31 09:00", "2026-12-31 17:30", Time.utc(2026, 12, 31, 13, 5)],
+    "an index in Brussels on Christmas Eve" => ["Europe/Brussels", "2026-12-24 09:00", "2026-12-24 17:40", Time.utc(2026, 12, 24, 13, 5)],
+    "an index in Madrid on New Year's Eve" => ["Europe/Madrid", "2026-12-31 09:00", "2026-12-31 17:30", Time.utc(2026, 12, 31, 13)],
+    "a share in Frankfurt on December 30" => ["Europe/Berlin", "2026-12-30 09:00", "2026-12-30 17:30", Time.utc(2026, 12, 30, 13)],
     "a share on a Friday" => ["America/New_York", "2026-12-18 09:30", "2026-12-18 16:00", Time.utc(2026, 12, 18, 21)]
   }.each do |instrument, (zone, opening, ending, closing)|
     it "knows the end of the session for #{instrument}" do
@@ -289,6 +296,18 @@ RSpec.describe PriceSources::YahooQuotesService do
 
     expect(quotes("GC=F").sole).to have_attributes(opens_at: Time.utc(2026, 12, 24, 5), closes_at: Time.utc(2026, 12, 25, 5))
     expect(quotes("GC=F").sole.status(Time.current)).to eq(:delayed)
+  end
+
+  it "says that Paris has closed after its short session", :aggregate_failures do
+    paris = ActiveSupport::TimeZone["Europe/Paris"]
+    hours = { "start" => paris.local(2026, 12, 24, 9).to_i, "end" => paris.local(2026, 12, 24, 17, 30).to_i }
+    travel_to paris.local(2026, 12, 24, 15)
+    answer("^FCHI" => meta.merge("exchangeTimezoneName" => "Europe/Paris", "regularMarketTime" => paris.local(2026, 12, 24, 14, 16).to_i,
+                                 "currentTradingPeriod" => { "regular" => hours }))
+
+    quote = quotes("^FCHI").sole
+    expect(quote.status(Time.current)).to eq(:closed)
+    expect(quote).not_to be_trading(Time.current)
   end
 
   describe "a Friday evening" do

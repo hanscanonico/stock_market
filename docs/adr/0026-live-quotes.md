@@ -51,8 +51,9 @@ many requests could get the server refused.
 - **The page says how old a price is.** It shows the time of the price, in the city of its exchange, and
   "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". The source says that
   futures and currencies trade until midnight on Fridays too: `PriceSources::YahooQuoteAnswer` ends their
-  week at 5:30 p.m. in New York. The last daily close stays below, since the figures under it use it. Once the
-  nightly sync has stored the session, the daily close takes over again.
+  week at 5:30 p.m. in New York. It also knows the short sessions of Paris, Amsterdam, Brussels, Madrid and
+  Frankfurt at the end of December, which the source gives their usual end. The last daily close stays below,
+  since the figures under it use it. Once the nightly sync has stored the session, the daily close takes over again.
 - **A price never goes back in time.** The source answers from several caches, each up to 5 minutes old, so
   a later answer can hold an older price. The newest one is kept, and is forgotten half an hour after the
   last request for it.
