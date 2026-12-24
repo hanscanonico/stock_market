@@ -15,6 +15,7 @@ RSpec.describe "Market statistics" do
       expect(page).to have_current_path("/market-statistics")
       expect(page).to have_title(/\AStock Market Statistics: Returns, Records and Falls/)
       expect(sections.keys).to eq(["Rankings of stocks and funds", "Returns", "Months, days and seasons", "Central banks, elections and other events", "Falls", "Records, trends and daily moves"])
+      expect(sections["Returns"].first).to eq("Markets today")
       expect(sections["Falls"]).to eq(["Bear markets", "Corrections", "Worst fall of each year", "When stocks fall"])
       expect(sections.values.sum(&:size)).to eq(MarketStatistics::PAGES.size)
       expect(page).to have_text("#{MarketStatistics::PAGES.size} pages of figures")
