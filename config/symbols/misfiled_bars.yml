@@ -12,6 +12,13 @@ AAVE-USD: { through: 2020-10-02 }
 NVR: { through: 1993-09-30 }
 # Never traded, and at a tenth of the next day's price.
 HUBB: { through: 1994-10-28 }
+# At a 36th of the next day's price.
+SU: { through: 1993-11-30 }
+# Seldom traded, and at under a third of the next price: the shell that Cheniere took over in 1996.
+LNG: { through: 1996-08-06 }
+# Hardly traded, at 1.95 and 1.29 times the bars on either side.
+ING: { from: 1995-09-27, through: 1995-09-27 }
+UBS: { from: 2014-11-26, through: 2014-11-26 }
 # Before the merger that created Stellantis, at half of the next day's price.
 STLAP.PA: { through: 2021-01-15 }
 # About a hundred times the bars on either side.

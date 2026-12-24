@@ -11,6 +11,12 @@ RSpec.describe Assets::Stock do
     end
   end
 
+  # Many got there by rising, which a test over past years couldn't know: see docs/adr/0022-funds-traded-by-name.md.
+  it "keeps stocks added for being popular today out of the agents' own picks", :aggregate_failures do
+    expect(Asset.symbols_traded_by_name_only).to include("ANT", "SPCX", "ASML", "RKLB")
+    expect(Asset.symbols_traded_by_name_only).not_to include("AAPL", "BRK-B")
+  end
+
   describe "via the Asset model" do
     describe "scopes" do
       describe ".search" do

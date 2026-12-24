@@ -198,6 +198,12 @@ RSpec.describe SymbolsNames do
       expect(us_symbols.grep(/\./)).to be_empty
     end
 
+    it "knows companies by the name people use" do
+      brands = SymbolsNames::StockNames::NAMES.values_at("SPCX", "SNAP", "GSK").pluck(:aka)
+
+      expect(brands).to eq(%w[SpaceX Snapchat GlaxoSmithKline])
+    end
+
     it "names each share class", :aggregate_failures do
       names = SymbolsNames::StockNames::NAMES.transform_values { |attrs| attrs[:name] }
 

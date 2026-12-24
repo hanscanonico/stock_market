@@ -1,4 +1,4 @@
-# 0022 — Some funds trade in the Arena only by name
+# 0022 — Some funds and stocks trade in the Arena only by name
 
 - Status: Accepted
 - Date: 2026-12-23
@@ -22,8 +22,12 @@ shortlist. An agent or a test that names the symbol can still trade it.
 It is meant for cash funds, short-term bond funds and leveraged or inverse funds. SHY stays in the pool:
 removing it would change running rounds.
 
+It is also meant for stocks added because they are among the largest or most traded today. Many got there by
+rising, so a test over past years that ranks every stock would pick them with that hindsight. Members of an
+index such as the S&P 500 join the pool.
+
 ## Consequences
 
-- Adding such a fund to the site needs the flag, or the next daily run can buy it.
+- Adding such a fund or stock to the site needs the flag, or the next daily run can buy it.
 - Its page still offers to test a strategy on it.
 - Flagging a symbol that agents hold makes them sell it at their next run.
