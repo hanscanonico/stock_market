@@ -6,15 +6,21 @@ en:
       title: "%{name} Stock: Biggest One-Day Drops and Gains Since %{year}"
       description: "The worst and best days of %{name} stock (%{symbol}) since %{year}, what the %{market} did each time, and what the stock did over the month that followed."
     summary: "Its worst day was %{worst_date} (%{worst}) and its best was %{best_date} (%{best})."
-    with_market_always: "The %{market} fell too on each of its %{total} worst days."
+    with_market_always:
+      one: "The %{market} fell too that day."
+      other: "The %{market} fell too on each of its %{count} worst days."
     with_market:
       zero: "The %{market} fell on none of its %{total} worst days."
       one: "The %{market} fell too on one of its %{total} worst days."
       other: "The %{market} fell too on %{count} of its %{total} worst days."
     instrument: "%{name} (%{symbol}): price and chart"
     tables:
-      worst: "Its %{count} worst days"
-      best: "Its %{count} best days"
+      worst:
+        one: "Its worst day"
+        other: "Its %{count} worst days"
+      best:
+        one: "Its best day"
+        other: "Its %{count} best days"
     columns:
       day: "Day"
       after: "Month after"

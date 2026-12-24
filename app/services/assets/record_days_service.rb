@@ -6,10 +6,15 @@ module Assets
     include Callable
     include ArticleDataQueries
 
+    KEPT = 10
     SESSIONS_AFTER = 21
+    # Rounded far below what a close can show, so that an exact 1.25% isn't lost to binary fractions.
+    CHANGE = Arel.sql("ROUND(((close / close_before - 1) * 100)::numeric, 9)")
+    CHANGE_AFTER = Arel.sql("ROUND(((close_later / close - 1) * 100)::numeric, 9)")
 
     Day = Data.define(:date, :change, :market_change, :change_after)
-    Result = Data.define(:first_date, :last_date, :past_year, :worst, :best)
+    # +worst_day+ and +best_day+ are those of the past 12 months.
+    Result = Data.define(:first_date, :last_date, :worst, :best, :worst_day, :best_day)
 
     def initialize(symbol:, market:, from: nil)
       @symbol = symbol
@@ -25,33 +30,37 @@ module Assets
     private
 
     def compute(stock, market)
-      found = ExtremesService.call(symbol: stock.symbol, from: @from)
-      return unless found
+      first, last = closes(stock).pick(Arel.sql("MIN(date)"), Arel.sql("MAX(date)"))
+      return unless first
 
-      @bars = closes_between(stock, found.first_date, found.last_date)
-      @positions = @bars.each_with_index.to_h { |(date, _), position| [date, position] }
-      @market_changes = daily_changes(market, found)
-      days = found.periods.fetch(:day)
-      Result.new(first_date: found.first_date, last_date: found.last_date, past_year: found.past_year,
-                 worst: days.worst.map { |move| day(move) }, best: days.best.map { |move| day(move) })
+      falls = moves(stock).where("close < close_before").order(CHANGE, :date)
+      rises = moves(stock).where("close > close_before").order(CHANGE.desc, :date)
+      Result.new(first_date: first, last_date: last, worst: days(falls, market), best: days(rises, market),
+                 worst_day: newest(falls, last), best_day: newest(rises, last))
     end
 
-    def daily_changes(asset, found)
-      closes_between(asset, found.first_date, found.last_date).each_cons(2).to_h do |(_, before), (date, close)|
-        [date, change(before, close)]
+    def closes(asset) = asset.asset_values.where(date: @from..).reorder(nil)
+
+    # The database reads up to 60 years of closes ten times faster than Ruby.
+    def moves(asset)
+      bars = closes(asset).select(
+        "date", "close::float8 AS close", "LAG(close::float8) OVER (ORDER BY date) AS close_before",
+        "LEAD(close::float8, #{SESSIONS_AFTER}) OVER (ORDER BY date) AS close_later"
+      )
+      Value.unscoped.from(bars, :asset_values).where("close_before > 0")
+    end
+
+    def days(ranked, market)
+      found = ranked.limit(KEPT).pluck(:date, CHANGE, CHANGE_AFTER)
+      market_changes = moves(market).where(date: found.map(&:first)).pluck(:date, CHANGE).to_h
+      found.map do |date, change, change_after|
+        Day.new(date: date, change: change, market_change: market_changes[date], change_after: change_after)
       end
     end
 
-    def day(move)
-      Day.new(date: move.date, change: move.change, market_change: @market_changes[move.date],
-              change_after: change_after(@positions.fetch(move.date)))
+    def newest(ranked, last)
+      date, change = ranked.where(date: ((last << 12) + 1)..).pick(:date, CHANGE)
+      ExtremesService::Move.new(date: date, change: change) if date
     end
-
-    def change_after(position)
-      later = @bars[position + SESSIONS_AFTER]
-      change(@bars[position].last, later.last) if later
-    end
-
-    def change(first, last) = PriceChange.new(first_price: first, last_price: last).percent_change
   end
 end

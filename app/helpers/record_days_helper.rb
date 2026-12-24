@@ -15,7 +15,7 @@ module RecordDaysHelper
   def record_day_market_text(page)
     count = page.falls_with_market
     total = page.worst.size
-    return t("record_days.with_market_always", total: total, market: page.market) if count == total
+    return t("record_days.with_market_always", count: total, market: page.market) if count == total
 
     t("record_days.with_market", count: count, total: total, market: page.market)
   end

@@ -10,9 +10,10 @@ module RecordDays
   end
 
   # Before these dates, prices adjusted for splits are a few cents, too coarse for a change in tenths of a percent.
+  # Those of BNP Paribas have jumps in the 1990s that no trading explains.
   Stock::PRECISE_FROM = {
-    "BA" => Date.new(1980, 1, 2), "DIS" => Date.new(1980, 1, 2), "NFLX" => Date.new(2003, 4, 1),
-    "UNH" => Date.new(1990, 1, 2)
+    "BA" => Date.new(1980, 1, 2), "BNP.PA" => Date.new(2000, 1, 3), "DIS" => Date.new(1980, 1, 2),
+    "NFLX" => Date.new(2003, 4, 1), "UNH" => Date.new(1990, 1, 2)
   }.freeze
 
   Stock::ALL = {

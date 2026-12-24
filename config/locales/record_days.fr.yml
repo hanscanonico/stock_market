@@ -6,15 +6,21 @@ fr:
       title: "Action %{name} : plus fortes baisses et hausses en un jour"
       description: "Les pires et les meilleures séances de l'action %{name} (%{symbol}) depuis %{year}, ce qu'a fait le %{market} chaque fois, et le parcours de l'action dans le mois suivant."
     summary: "Sa pire séance : le %{worst_date} (%{worst}). Sa meilleure : le %{best_date} (%{best})."
-    with_market_always: "Le %{market} a baissé aussi lors de chacune de ses %{total} pires séances."
+    with_market_always:
+      one: "Le %{market} a baissé aussi ce jour-là."
+      other: "Le %{market} a baissé aussi lors de chacune de ses %{count} pires séances."
     with_market:
       zero: "Le %{market} n'a baissé lors d'aucune de ses %{total} pires séances."
       one: "Le %{market} a baissé aussi lors d'une de ses %{total} pires séances."
       other: "Le %{market} a baissé aussi lors de %{count} de ses %{total} pires séances."
     instrument: "%{name} (%{symbol}) : cours et graphique"
     tables:
-      worst: "Ses %{count} pires séances"
-      best: "Ses %{count} meilleures séances"
+      worst:
+        one: "Sa pire séance"
+        other: "Ses %{count} pires séances"
+      best:
+        one: "Sa meilleure séance"
+        other: "Ses %{count} meilleures séances"
     columns:
       day: "Séance"
       after: "Mois suivant"

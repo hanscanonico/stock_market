@@ -7,7 +7,7 @@
     <%= render partial: "index", collection: @page.indexes, as: :index %>
 
     <h2 class="text-lg font-semibold mt-6"><%= t("record_days.from_indexes") %></h2>
-    <%= render "record_days/stocks", stocks: RecordDays::Stock::ALL %>
+    <%= render "record_days/stocks", stocks: @page.stocks %>
 
     <h2 class="text-lg font-semibold mt-6"><%= t("extremes.reading.title") %></h2>
     <% %w[closes unfinished sp500 cac40].each do |note| %>
