@@ -7,9 +7,8 @@
   <h1 class="text-3xl font-bold mt-4"><%= t("compare.show.title", **@page.heading_values) %></h1>
   <p class="text-secondary mt-2"><%= t("compare.show.dek", **@page.seo_values) %></p>
 
-  <div class="article-table-wrap mt-6">
-    <table class="article-table compare-table">
-      <caption class="text-sm text-muted text-left p-3"><%= t("compare.show.caption", date: l(@page.end_date, format: :session)) %></caption>
+  <%= tag.div(class: "article-table-wrap mt-6", **live_list_attributes(@page.price_list)) do %>
+    <table class="article-table compare-table" aria-label="<%= t("compare.show.table", **@page.heading_values, date: l(@page.end_date, format: :session)) %>">
       <thead>
         <tr>
           <th scope="col"><%= t("compare.show.figure") %></th>
@@ -19,6 +18,23 @@
         </tr>
       </thead>
       <tbody>
+        <tr>
+          <th scope="row"><%= t("compare.show.price") %></th>
+          <% @page.price_list.prices.each do |live| %>
+            <td id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
+          <% end %>
+        </tr>
+        <tr>
+          <th scope="row"><%= t("compare.show.since") %></th>
+          <% @page.price_list.prices.each do |live| %>
+            <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
+          <% end %>
+        </tr>
+      </tbody>
+      <tbody>
+        <tr>
+          <th scope="rowgroup" colspan="3" class="text-muted"><%= t("compare.show.at_close", date: l(@page.end_date, format: :session)) %></th>
+        </tr>
         <tr>
           <th scope="row"><%= t("compare.show.close") %></th>
           <% @page.sides.each do |side| %>
@@ -41,7 +57,7 @@
         </tr>
       </tbody>
     </table>
-  </div>
+  <% end %>
 
   <div class="text-sm text-muted mt-4 leading-relaxed">
     <p><%= t("compare.show.method") %></p>

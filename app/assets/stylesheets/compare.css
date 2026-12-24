@@ -11,6 +11,10 @@
   text-align: right;
 }
 
+.compare-table tbody:not(:last-child) tr:last-child > * {
+  border-bottom: var(--border-width-1) solid var(--table-border-color);
+}
+
 .compare-table .article-figure {
   white-space: nowrap;
 }
@@ -19,5 +23,9 @@
   .compare-table th,
   .compare-table td {
     padding-inline: var(--space-2);
+  }
+
+  .compare-table .asset-table-change span {
+    padding-inline: var(--space-1);
   }
 }

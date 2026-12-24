@@ -21,6 +21,7 @@ module Comparisons
       @figures = FiguresService.call(assets: assets) or raise ActiveRecord::RecordNotFound
     end
 
+    def price_list = @price_list ||= LiveQuotes::PriceList.new(assets)
     def heading_values = { first: pair.first, second: pair.second }
 
     def seo_values
