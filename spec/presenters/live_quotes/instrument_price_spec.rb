@@ -32,6 +32,37 @@ RSpec.describe LiveQuotes::InstrumentPrice do
     end
   end
 
+  describe "#volume_share" do
+    before { travel_to Time.utc(2026, 12, 23, 17) }
+
+    def volume_share(asset, sessions: 50, last_close: Date.new(2026, 12, 22), **)
+      seed_asset_values(asset, Array.new(sessions) { |i| last_close - i }) { |_date, i| { close: 100, volume: i.even? ? 1_000 : 3_000 } }
+      asset.refresh_price_cache!
+      described_class.new(asset: asset, quote: live_quote(asset.symbol, price: 102.0, volume: 500, **)).volume_share
+    end
+
+    it "compares the volume so far with a whole day of the last fifty" do
+      expect(volume_share(create(:stock))).to eq(25.0)
+    end
+
+    it "is only given for shares and funds", :aggregate_failures do
+      expect(volume_share(create(:etf))).to eq(25.0)
+      expect(volume_share(create(:crypto))).to be_nil
+      expect(volume_share(create(:index))).to be_nil
+    end
+
+    it "needs a volume, fifty sessions, and a day we haven't stored yet", :aggregate_failures do
+      expect(volume_share(create(:stock), volume: 0)).to be_nil
+      expect(volume_share(create(:stock), volume: nil)).to be_nil
+      expect(volume_share(create(:stock), sessions: 49)).to be_nil
+      expect(volume_share(create(:stock), last_close: Date.new(2026, 12, 23))).to be_nil
+    end
+
+    it "is left out on the day of a split, whose volumes count other shares" do
+      expect(volume_share(create(:stock), previous_close: 25.0)).to be_nil
+    end
+  end
+
   describe "#day_in_progress" do
     def day_in_progress(asset, at:, last_close:, previous_close: 100.0, zone: "America/New_York")
       travel_to(at)

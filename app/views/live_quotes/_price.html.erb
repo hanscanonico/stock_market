@@ -15,6 +15,9 @@
         <% low, high = live.day_range.map { |price| instrument_price(asset, price) } %>
         <p class="asset-price-meta"><%= t("live_quotes.day.range", low: low, high: high) %></p>
       <% end %>
+      <% if live.volume_share %>
+        <p class="asset-price-meta"><%= day_volume(live) %></p>
+      <% end %>
       <% if asset.current_price_date %>
         <p class="asset-price-meta">
           <%= t("live_quotes.daily", date: l(asset.current_price_date, format: :session), price: instrument_price(asset, asset.current_price)) %>

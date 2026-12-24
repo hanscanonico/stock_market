@@ -35,6 +35,12 @@ RSpec.describe PriceSources::YahooQuotesService do
     expect(quote.closes_at).to eq(Time.utc(2026, 12, 23, 21))
   end
 
+  it "reads the volume so far, which some instruments don't have", :aggregate_failures do
+    answer("AAPL" => meta.merge("regularMarketVolume" => 24_380_300), "EURUSD=X" => meta)
+
+    expect(quotes("AAPL", "EURUSD=X").map(&:volume)).to eq([24_380_300, nil])
+  end
+
   describe "the previous close" do
     let(:stale) do
       { "regularMarketPrice" => 7378.44, "chartPreviousClose" => 7349.16, "regularMarketChangePercent" => 0.825,
