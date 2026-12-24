@@ -26,6 +26,14 @@ function amountLabel({ chart, dataset, datasetIndex, parsed }) {
   return `${dataset.label}: ${new Intl.NumberFormat(chart.options.locale, options).format(parsed.y)}`
 }
 
+// Chart.js writes three decimals at most, so a small value reads 0 or -0. Returning nothing leaves the label to it.
+export function indicatorLabel({ chart, dataset, parsed: { y } }) {
+  if (Math.abs(y) >= 1) return
+
+  const figure = new Intl.NumberFormat(chart.options.locale, { maximumSignificantDigits: 4 }).format(y || 0)
+  return `${dataset.label}: ${figure}`
+}
+
 // The format of a money axis has the decimals of the tooltip; the marks need those that tell them apart.
 function axisLabel(value, index, ticks) {
   const { format } = this.options.ticks

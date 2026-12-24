@@ -1,5 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
-import { loadChartJs } from "chart_js_loader"
+import { indicatorLabel, loadChartJs } from "chart_js_loader"
 
 // Settings come from the indicator's `pane` entry in config/indicators.yml; fed by indicator_controller.js events.
 export default class extends Controller {
@@ -122,7 +122,9 @@ export default class extends Controller {
         plugins: {
           legend: { display: false },
           tooltip: {
-            filter: (item) => !item.dataset.label?.startsWith("_ref")
+            // A bar is hovered even where it has no value, as in the warmup, and Chart.js would write 0.
+            filter: (item) => !item.dataset.label?.startsWith("_ref") && item.parsed.y !== null,
+            callbacks: { label: indicatorLabel }
           },
           zoom: {
             pan: { enabled: false },

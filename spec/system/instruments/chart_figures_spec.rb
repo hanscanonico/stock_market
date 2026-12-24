@@ -22,7 +22,7 @@ RSpec.describe "The figures of the charts", :js do
         if (!chart?.data.labels.length) return null
         chart.tooltip.setActiveElements([{ datasetIndex: 0, index: #{day} }], { x: 0, y: 0 })
         chart.update()
-        return { tooltip: chart.tooltip.body[0].lines[0], ticks: chart.scales.y.ticks.map((tick) => tick.label) }
+        return { tooltip: chart.tooltip.body[0]?.lines[0], ticks: chart.scales.y.ticks.map((tick) => tick.label) }
       })()
     JS
   end
@@ -85,5 +85,53 @@ RSpec.describe "The figures of the charts", :js do
 
     expect(page).to have_css(".atr-pane:not([hidden]) canvas")
     eventually(include("ticks" => include("1,500"))) { figures(".atr-pane canvas") }
+  end
+
+  describe "in the tooltip of a pane" do
+    let(:values) { [0.0012337, -0.0007185, -0.0002, -0.0, 0.99996, 0, 1234.5678, -12.34567] }
+
+    def tooltips(data, locale = nil, line: "Histogram")
+      page.evaluate_script(<<~JS)
+        (() => {
+          const chart = window.Chart?.getChart(document.querySelector(".macd-pane canvas"))
+          if (!chart?.data.labels.length) return null
+          const datasetIndex = chart.data.datasets.findIndex((dataset) => dataset.label === "#{line}")
+          #{"chart.options.locale = '#{locale}'" if locale}
+          return #{data.to_json}.map((value) => {
+            const dataset = chart.data.datasets[datasetIndex]
+            dataset.data = [value, ...dataset.data.slice(1)]
+            chart.update()
+            chart.tooltip.setActiveElements([{ datasetIndex, index: 0 }], { x: 0, y: 0 })
+            chart.update()
+            return chart.tooltip.body[0]?.lines[0] ?? null
+          })
+        })()
+      JS
+    end
+
+    before do
+      seed_asset_values(create(:crypto, symbol: "DOGE-USD", currency: "USD"), (Date.new(2025, 9, 1)..Date.new(2026, 1, 30)).to_a) do |_date, day|
+        { close: 0.1 + (0.001 * Math.sin(day)) }
+      end
+      visit instrument_path("DOGE-USD", macd_periods: [26])
+    end
+
+    it "keep four significant digits of a value under one, and write the others as before" do
+      expect(page).to have_css(".macd-pane:not([hidden]) canvas")
+      eventually(eq(["Histogram: 0.001234", "Histogram: -0.0007185", "Histogram: -0.0002", "Histogram: 0", "Histogram: 1", "Histogram: 0",
+                     "Histogram: 1,234.568", "Histogram: -12.346"])) { tooltips(values) }
+    end
+
+    it "use the separators of the chart's language" do
+      expect(page).to have_css(".macd-pane:not([hidden]) canvas")
+      eventually(eq(["Histogram: 0,001234", "Histogram: -0,0007185", "Histogram: -0,0002", "Histogram: 0", "Histogram: 1", "Histogram: 0",
+                     "Histogram: 1\u202f234,568", "Histogram: -12,346"])) { tooltips(values, "fr-FR") }
+    end
+
+    it "say nothing of a bar that has no value, nor of the zero line", :aggregate_failures do
+      expect(page).to have_css(".macd-pane:not([hidden]) canvas")
+      eventually(eq(["Histogram: 0.5", nil])) { tooltips([0.5, nil]) }
+      expect(tooltips([0], line: "_ref0")).to eq([nil])
+    end
   end
 end
