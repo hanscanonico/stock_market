@@ -21,7 +21,8 @@ many requests could get the server refused.
 - **Display only.** A `LiveQuotes::Quote` lives in `Rails.cache` and is never stored as a bar. The Arena,
   the alerts, the screeners and the statistics still work on daily closes. An instrument page is the exception:
   its returns and its place in the yearly range follow the price above them. They stay on the last close in
-  another currency, for want of a current rate, and on the day of a split, which our closes only learn at night.
+  another currency, for want of a current rate, and on the day of a split, which our closes only learn at night:
+  a share whose previous close differs by more than 15% from our last one is taken to have split.
 - **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
   10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,

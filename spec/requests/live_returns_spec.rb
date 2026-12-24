@@ -81,6 +81,16 @@ RSpec.describe "Returns and yearly range beside a live price" do
     expect(returns).to be_empty
   end
 
+  it "follow a coin that moved a lot since the last close we have", :aggregate_failures do
+    coin = create(:crypto, symbol: "SOL-USD", name: "Solana", currency: "USD")
+    seed_asset_values(coin, [Date.new(2026, 12, 14), Date.new(2026, 12, 21)]) { |_date, i| { close: [80.0, 100.0][i] } }
+    coin.refresh_price_cache!
+    publish(live_quote("SOL-USD", price: 60.0, previous_close: 70.0))
+    open_page("/instruments/SOL-USD")
+
+    expect(returns).to include("1W" => "-25.00%")
+  end
+
   it "say so once the price leaves the range", :aggregate_failures do
     { 121.0 => "Now at or above the high.", 55.0 => "Now at or below the low, 54.17% below the high." }.each do |price, words|
       publish(live_quote("AAPL", price: price))
@@ -97,6 +107,7 @@ RSpec.describe "Returns and yearly range beside a live price" do
 
     expect(returns).to include("1W" => "+25.00%")
     expect(page.at_css("#live_returns")).to be_nil
+    expect(page.text).to include("Returns in EUR, up to the close of Dec 22, 2026.")
   end
 
   it "speak French" do

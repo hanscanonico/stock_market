@@ -491,6 +491,7 @@ fr:
         show_all: "Afficher tous les prix"
       delta_meta_session: "le %{date}"
       price_meta: "Clôture du %{date} · possiblement différée"
+      converted_returns: "Performances en %{currency}, jusqu'à la clôture du %{date}."
       year_range:
         closes: "Clôtures sur 52 semaines : de %{low} à %{high}."
         adjusted_closes: "Clôtures sur 52 semaines, ajustées des dividendes et des divisions d'actions : de %{low} à %{high}."
