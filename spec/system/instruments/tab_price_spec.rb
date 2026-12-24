@@ -90,6 +90,7 @@ RSpec.describe "The price in the tab of an instrument page", :js do
     publish(live_quote("AAPL", price: 102.5))
     put_page(hidden: true)
     expect(questions_within(2)).to be_between(1, 3)
+    expect(page.title).to eq("$102.50 +2.50% AAPL")
 
     page.execute_script("const now = Date.now; Date.now = () => now() + 3_600_000")
     sleep 0.7

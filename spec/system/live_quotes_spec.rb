@@ -101,6 +101,21 @@ RSpec.describe "Live quotes", :js do
     expect(page).to have_css(".chart-period[aria-pressed=true]", text: "5 days", wait: 0)
   end
 
+  it "takes a click that a refresh comes in the middle of", :aggregate_failures do
+    publish(live_quote("AAPL", price: 102.5, points: day))
+    visit instrument_path("AAPL")
+    expect(page).to have_css(".chart-period[aria-pressed=true]", text: "1 day")
+    mouse = page.driver.browser.action
+    mouse.move_to(find_button("5 days").native).click_and_hold.perform
+
+    travel(1.second)
+    publish(live_quote("AAPL", price: 107.0, points: day))
+    come_back_to_the_page
+    expect(page).to have_css(".asset-price", text: "$107.00")
+    mouse.release.perform
+    expect(page).to have_css(".chart-period[aria-pressed=true]", text: "5 days")
+  end
+
   it "shows five days of prices once asked, and goes on with them", :aggregate_failures do
     points = Array.new(40) { |i| [((40 - i) * 3).hours.ago.to_i, 100.0 + i] }
     publish(live_quote("AAPL", price: 102.5, points: day))
