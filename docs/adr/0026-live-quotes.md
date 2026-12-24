@@ -73,6 +73,9 @@ many requests could get the server refused.
   close, below the closing price. It comes in the request for the session's prices, which an open page then
   makes once a minute instead of every 10. Before the opening the source gives the current price without its
   trades, so the time shown is the one we asked at. The chart, the day's range and every other figure leave it out.
+- **Lists show it too**, on the day of the trade, in place of the date of the close. A list's request holds the
+  current price without its trades at any hour, so it costs none more. Pages about alerts and the simulator
+  leave it out: their figures only follow the session.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
 
 ## Consequences

@@ -18,13 +18,15 @@ module LiveQuotes
 
     # +period+ is that of the chart, :day or :week.
     def self.build(asset:, period: :day)
-      new(asset: asset, quote: Board.read([asset.symbol])[asset.symbol], period: period)
+      new(asset: asset, quote: Board.read([asset.symbol])[asset.symbol], period: period, extended_hours: true)
     end
 
-    def initialize(asset:, quote:, period: :day)
+    # Only a page that shows the price outside the session needs it every minute: +extended_hours+.
+    def initialize(asset:, quote:, period: :day, extended_hours: false)
       @asset = asset
       @quote = quote
       @period = period
+      @extended_hours = extended_hours
       @week = WeekBoard.read(asset.symbol) if period == :week
       @now = Time.current
     end
@@ -81,13 +83,16 @@ module LiveQuotes
 
     # The last trade before the opening or after the close, if the session hasn't had a price since.
     def extended
-      hours = @quote.extended if same_session?
+      hours = @quote.extended if @extended_hours && same_session?
       hours if hours&.at && hours.at > @quote.at
     end
 
+    # For lists, which don't date it: on another day the date of the close says more.
+    def extended_today = (extended if extended && [extended.at, @now].map { it.in_time_zone(zone).to_date }.uniq.one?)
+
     def extended_change = (((extended.price / @quote.price) - 1) * 100).round(2)
 
-    def stale? = @quote.nil? || @quote.stale?(@now)
+    def stale? = @quote.nil? || @quote.stale?(@now) || (@extended_hours && @quote.extended_stale?(@now))
     def undrawn? = @quote.nil? || @quote.undrawn?(@now)
     def week_awaited? = period == :week && WeekBoard.awaited?(asset.symbol)
     def week_missing? = period == :week && chart.nil? && !week_awaited?
@@ -99,7 +104,7 @@ module LiveQuotes
       return WITHOUT_A_QUOTE if @quote.nil?
       return WHILE_TRADING if @quote.trading?(@now)
 
-      until_the_opening.clamp(..(@quote.extended_trading?(@now) ? WHILE_EXTENDED : WHEN_CLOSED))
+      until_the_opening.clamp(..(@extended_hours && @quote.extended_trading?(@now) ? WHILE_EXTENDED : WHEN_CLOSED))
     end
 
     private

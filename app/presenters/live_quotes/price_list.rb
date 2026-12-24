@@ -7,12 +7,16 @@ module LiveQuotes
     # Seconds. A list costs the source up to two requests.
     WHILE_TRADING = 30
 
-    attr_reader :prices, :symbols
+    attr_reader :prices, :symbols, :extended_hours
 
-    def initialize(assets, live: true)
+    # Without +extended_hours+, for figures that only follow the session.
+    def initialize(assets, live: true, extended_hours: true)
       @symbols = live ? assets.first(MOST).map(&:symbol) : []
+      @extended_hours = extended_hours
       quotes = Board.read(symbols)
-      @prices = assets.map { |asset| InstrumentPrice.new(asset: asset, quote: quotes[asset.symbol]) }
+      @prices = assets.map do |asset|
+        InstrumentPrice.new(asset: asset, quote: quotes[asset.symbol], extended_hours: extended_hours)
+      end
     end
 
     delegate :any?, to: :prices

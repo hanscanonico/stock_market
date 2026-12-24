@@ -56,6 +56,15 @@ RSpec.describe LiveQuotes::Board do
       expect(kept).to eq(after_hours)
     end
 
+    it "keeps its time after a list's answer with the same price, dated by its request", :aggregate_failures do
+      publish(live_quote("AAPL", extended: extended_hours(:after, price: 111.0004, at: Time.current)))
+      expect(kept.at).to eq(after_hours.at)
+
+      newer = extended_hours(:after, price: 111.01, at: 1.second.from_now)
+      publish(live_quote("AAPL", extended: newer))
+      expect(kept).to eq(newer)
+    end
+
     it "stays until the first one of the next day, whose hours are already known" do
       hours = { opens_at: after_hours.opens_at + 1.day, closes_at: after_hours.closes_at + 1.day }
       publish(live_quote("AAPL", extended: extended_hours.with(**hours)))

@@ -73,7 +73,8 @@ module Investments
 
     # Those of a simulation that runs up to today. An earlier end keeps its close.
     def live_prices
-      @live_prices ||= LiveQuotes::PriceList.new(runs_to_today? ? [asset, comparison_asset].compact.uniq : [])
+      assets = runs_to_today? ? [asset, comparison_asset].compact.uniq : []
+      @live_prices ||= LiveQuotes::PriceList.new(assets, extended_hours: false)
     end
 
     def holdings

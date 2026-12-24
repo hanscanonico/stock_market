@@ -189,6 +189,19 @@ RSpec.describe "Live quotes", :js do
     expect(page).to have_css(".asset-table-row", text: "$200.00\nClose")
   end
 
+  it "shows the last trade outside the session in a list, on a 320 px phone too", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 24, 13)
+    emulate_width(320)
+    visit instruments_path
+    expect(page).to have_css(".asset-table-row", text: "$100.00")
+
+    publish(live_quote("AAPL", price: 102.5, at: 16.hours.ago, opens_at: 90.minutes.from_now, closes_at: 5.hours.from_now,
+                               extended: extended_hours(:before, price: 103.0, at: 1.minute.ago, closes_at: 12.hours.from_now)))
+    come_back_to_the_page
+    expect(page).to have_css(".asset-table-price", text: "$102.50").and have_css(".asset-table-price-date", text: "Pre-market $103.00 +0.49%")
+    expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+  end
+
   context "with the market's movers of the day" do
     let(:weekday) { Time.current.on_weekday? ? Time.current : Time.current.prev_weekday }
 

@@ -9,10 +9,11 @@ module LiveQuotesHelper
                       action: "visibilitychange@document->live-quotes#resume" } }
   end
 
-  def live_list_attributes(list, url: live_prices_path(symbols: list.symbols.join(",")))
+  def live_list_attributes(list, url: nil)
     return {} if list.symbols.empty?
 
-    live_quotes_attributes("live_list", url)
+    options = { symbols: list.symbols.join(","), extended_hours: (false unless list.extended_hours) }.compact
+    live_quotes_attributes("live_list", url || live_prices_path(options))
   end
 
   # The name tells it from a close under the pointer.

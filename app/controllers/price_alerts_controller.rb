@@ -56,7 +56,7 @@ class PriceAlertsController < ApplicationController
   # Two requests at once must not both fit under the free plan's limit.
   def save = current_user.with_lock { @price_alert.save }
 
-  def chosen_asset = LiveQuotes::PriceList.new([@price_alert.asset].compact)
+  def chosen_asset = LiveQuotes::PriceList.new([@price_alert.asset].compact, extended_hours: false)
 
   def find_alert(alerts)
     @price_alert = alerts.find(params.expect(:id))

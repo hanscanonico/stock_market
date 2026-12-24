@@ -44,10 +44,18 @@ module PriceSources
 
     # A price stamped ahead of our clock would hold off every later one.
     def times
-      opening, ending = (@meta.dig(:currentTradingPeriod, :regular) || {}).values_at(:start, :end)
+      opening, ending = session_bounds
       ending = closing(opening, ending) if opening && ending
       { at: @meta[:regularMarketTime]&.clamp(..@now.to_i),
         opens_at: opening, closes_at: ending }.transform_values { it && Time.zone.at(it) }
+    end
+
+    # On New York's short days the source gives futures the session of shares, between the hours they do trade.
+    def session_bounds
+      before, session, after = @meta[:currentTradingPeriod]&.values_at(:pre, :regular, :post)
+      return [before[:start], after[:end]] if before && after && @meta[:instrumentType] == "FUTURE"
+
+      session&.values_at(:start, :end)
     end
 
     # Coins, currencies and futures have sessions said to end at 23:59.
@@ -70,34 +78,40 @@ module PriceSources
       @trades ||= @answer[:timestamp].to_a.zip(closes).filter_map { |at, close| [at, in_units(close)] if close }
     end
 
+    # US stocks and funds alone.
     def extended
-      return unless @day && extended_periods.any?
+      return unless @meta[:hasPrePostMarketData] && today.values.all?
 
-      opening, closing = @meta[:currentTradingPeriod].values_at(:pre, :post)
-      hours = LiveQuotes::ExtendedHours.new(opens_at: Time.zone.at(opening[:start]),
-                                            closes_at: Time.zone.at(closing[:end]))
-      return hours.with(at: @now, price: morning_price, session: :before) if morning_price
+      LiveQuotes::ExtendedHours.new(opens_at: Time.zone.at(today[:before][:start]),
+                                    closes_at: Time.zone.at(today[:after][:end]), **last_extended_trade)
+    end
 
-      at, price = trades.last
+    # A trade of the day's points has a time, and the current price has none.
+    def last_extended_trade
+      at, price = trades.last if @day
       session = at && extended_session(at)
-      session ? hours.with(at: Time.zone.at(at), price: price, session: session) : hours
+      if trading_in && trading_in != session
+        { at: @now, price: in_units(@meta[:fulldayPrice]), session: trading_in }
+      else
+        session ? { at: Time.zone.at(at), price: price, session: session } : {}
+      end
     end
 
-    # Before the opening the current price comes without its trades or their time. Its change stays at zero until the
-    # morning's first trade, even beside a price of the evening.
-    def morning_price
-      morning = @meta[:currentTradingPeriod][:pre]
-      return unless (morning[:start]...morning[:end]).cover?(@now.to_i)
+    # Outside the session, the change of the current price stays at zero until a first trade, even beside an odd price.
+    def trading_in
+      return if @meta[:fulldayChangePercent].to_f.zero? || @meta[:fulldayPrice] == @meta[:regularMarketPrice]
 
-      traded = !@meta[:fulldayChangePercent].to_f.zero? && @meta[:fulldayPrice] != @meta[:regularMarketPrice]
-      in_units(@meta[:fulldayPrice]) if traded
+      today.find { |_, period| during?(period, @now.to_i) }&.first
     end
+
+    def today = { before: @meta.dig(:currentTradingPeriod, :pre), after: @meta.dig(:currentTradingPeriod, :post) }
+    def during?(period, at) = (period[:start]...period[:end]).cover?(at)
 
     def extended_session(at)
-      extended_periods.find { |_, periods| periods.any? { |period| (period[:start]...period[:end]).cover?(at) } }&.first
+      extended_periods.find { |_, periods| periods.any? { |period| during?(period, at) } }&.first
     end
 
-    # Only for symbols that trade outside the session; the periods of others come as a plain list.
+    # Those of the day's points. Symbols that only trade in the session have a plain list.
     def extended_periods
       periods = @meta[:tradingPeriods]
       return {} unless periods.is_a?(Hash)

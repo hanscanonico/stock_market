@@ -30,7 +30,7 @@ module Investments
     def initialize(holdings)
       @holdings = holdings
       @assets = Asset.where(symbol: holdings.map(&:symbol)).index_by(&:symbol).values_at(*holdings.map(&:symbol))
-      @live_prices = LiveQuotes::PriceList.new(@assets.compact.uniq)
+      @live_prices = LiveQuotes::PriceList.new(@assets.compact.uniq, extended_hours: false)
     end
 
     def still_held?

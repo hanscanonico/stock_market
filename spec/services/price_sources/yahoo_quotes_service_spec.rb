@@ -125,7 +125,7 @@ RSpec.describe PriceSources::YahooQuotesService do
       before do
         periods = { "currentTradingPeriod" => meta["currentTradingPeriod"].merge("pre" => pre, "post" => post),
                     "tradingPeriods" => { "pre" => [[pre]], "post" => [[post]] } }
-        day["meta"] = day["meta"].merge("regularMarketTime" => closed, **periods)
+        day["meta"] = day["meta"].merge("hasPrePostMarketData" => true, "regularMarketTime" => closed, **periods)
         travel_to Time.zone.at(closed + 3.hours)
       end
 
@@ -183,6 +183,12 @@ RSpec.describe PriceSources::YahooQuotesService do
           end
         end
 
+        it "give a fall, and a price whose change is unknown", :aggregate_failures do
+          [-0.155, -999_999.0].each do |change|
+            expect(before_the_opening(341.72, change: change)).to have_attributes(price: 341.72, session: :before)
+          end
+        end
+
         it "give a morning's trade at the evening's price" do
           expect(before_the_opening(342.65, change: 0.117)).to have_attributes(price: 342.65, session: :before)
         end
@@ -194,10 +200,36 @@ RSpec.describe PriceSources::YahooQuotesService do
         end
       end
 
-      it "are asked for with the day, and not for a list", :aggregate_failures do
-        expect(quote_after.extended).to be_present
+      it "are asked for with the day" do
+        quote_after
         expect(http).to have_received(:get).with(anything, hash_including(params: hash_including(includePrePost: true)))
-        expect(quotes("AAPL").sole.extended).to be_nil
+      end
+
+      describe "in a list's answer, which has no trades" do
+        def listed(at, change: 0.117, **fields)
+          travel_to at
+          day["meta"].merge!("fulldayPrice" => 342.65, "fulldayChangePercent" => change, **fields.stringify_keys)
+          answer("AAPL" => day["meta"])
+          quotes("AAPL").sole.extended
+        end
+
+        it "give the current price as of now, in the evening and in the morning", :aggregate_failures do
+          evening = Time.utc(2026, 12, 23, 23)
+          morning = Time.utc(2026, 12, 23, 12)
+
+          expect(listed(evening)).to have_attributes(price: 342.65, at: evening, session: :after, closes_at: Time.utc(2026, 12, 24, 1))
+          expect(listed(morning)).to have_attributes(price: 342.65, at: morning, session: :before, opens_at: Time.utc(2026, 12, 23, 9))
+        end
+
+        it "give the hours alone without a trade, in the session and at night", :aggregate_failures do
+          [[Time.utc(2026, 12, 23, 23), 0.0], [Time.utc(2026, 12, 23, 16), 0.117], [Time.utc(2026, 12, 24, 2), 0.117]].each do |at, change|
+            expect(listed(at, change: change)).to have_attributes(price: nil, at: nil, session: nil, closes_at: Time.utc(2026, 12, 24, 1))
+          end
+        end
+
+        it "are nothing for a symbol that only trades in the session" do
+          expect(listed(Time.utc(2026, 12, 23, 23), hasPrePostMarketData: false)).to be_nil
+        end
       end
     end
 
@@ -247,6 +279,16 @@ RSpec.describe PriceSources::YahooQuotesService do
 
       expect(quotes("GC=F").sole.closes_at).to eq(closing)
     end
+  end
+
+  it "keeps gold open all day while New York's shares have a short one", :aggregate_failures do
+    hours = { "pre" => [5, 14.5], "regular" => [14.5, 18], "post" => [18, 28 + (59 / 60.0)] }
+    periods = hours.transform_values { |ends| %w[start end].zip(ends.map { (Time.utc(2026, 12, 24) + it.hours).to_i }).to_h }
+    travel_to Time.utc(2026, 12, 24, 13)
+    answer("GC=F" => meta.merge("instrumentType" => "FUTURE", "regularMarketTime" => 5.minutes.ago.to_i, "currentTradingPeriod" => periods))
+
+    expect(quotes("GC=F").sole).to have_attributes(opens_at: Time.utc(2026, 12, 24, 5), closes_at: Time.utc(2026, 12, 25, 5))
+    expect(quotes("GC=F").sole.status(Time.current)).to eq(:delayed)
   end
 
   describe "a Friday evening" do
