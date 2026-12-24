@@ -22,6 +22,10 @@ document.addEventListener("turbo:frame-render", ({ target }) => {
   if (target.dataset.turboAction === "advance") Turbo.cache.exemptPageFromCache()
 })
 
+// A frame's answer has no stylesheet in its head: once a frame has changed the address, Turbo takes the page for one it
+// must reload, and leaves every later page at the scroll position of the one before.
+document.addEventListener("turbo:load", () => { Turbo.session.view.forceReloaded = false })
+
 const dsn = document.querySelector('meta[name="sentry-dsn"]')?.content
 const env = document.querySelector('meta[name="sentry-environment"]')?.content
 if (dsn && env === "production") {
