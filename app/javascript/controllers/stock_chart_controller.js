@@ -1,8 +1,12 @@
 import { Controller } from "@hotwired/stimulus"
 import { loadChartJs } from "chart_js_loader"
 
+// Redrawing a century of daily closes keeps a phone busy for a third of a second.
+const LONG_HISTORY = 5000
+const REST_BETWEEN_REDRAWS = 60 * 1000
+
 export default class extends Controller {
-  static targets = ["canvas", "status"]
+  static targets = ["canvas", "status", "livePoint"]
   static values = {
     data: Object,
     url: String,
@@ -14,6 +18,7 @@ export default class extends Controller {
 
   #overlays = new Map()
   #dataRequest = null
+  #redrawnAt = -Infinity
 
   async connect() {
     this.#showStatus(this.loadingMessageValue)
@@ -40,6 +45,7 @@ export default class extends Controller {
     }
     if (request.signal.aborted || !this.element.isConnected) return
     this.createChart(data)
+    this.#endWithLivePoint()
     this.#drawOverlays()
     if (this.hasStatusTarget) this.statusTarget.hidden = true
     window.dispatchEvent(new CustomEvent("price-chart:ready"))
@@ -92,6 +98,36 @@ export default class extends Controller {
       data,
       options: options
     })
+  }
+
+  livePointTargetConnected() {
+    if (!this.chart || this.#resting) return
+    const days = this.chart.data.labels.length
+    if (!this.#endWithLivePoint()) return
+
+    this.#redrawnAt = performance.now()
+    this.chart.update()
+    if (this.chart.data.labels.length > days) window.dispatchEvent(new CustomEvent("price-chart:ready"))
+  }
+
+  get #resting() {
+    return this.chart.data.labels.length > LONG_HISTORY && performance.now() - this.#redrawnAt < REST_BETWEEN_REDRAWS
+  }
+
+  // The daily closes stop at the last session stored: the price of the moment comes after them.
+  #endWithLivePoint() {
+    if (!this.hasLivePointTarget) return false
+    const { date, price } = this.livePointTarget.dataset
+    const { labels, datasets } = this.chart.data
+    const closes = datasets.find(dataset => !dataset.overlay)
+    const drawn = labels.at(-1) === date
+    if (!price || labels.at(-1) > date || (drawn && closes.data.at(-1) === price)) return false
+
+    if (!drawn) labels.push(date)
+    closes.data[labels.length - 1] = price
+    const { rising, falling } = closes.trends
+    Object.assign(closes, Number(price) < Number(closes.data[0]) ? falling : rising)
+    return true
   }
 
   changeType(event) {

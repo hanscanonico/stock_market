@@ -49,6 +49,9 @@ module LiveQuotes
       @year_range = Assets::YearRange.for(asset, price: (price if ahead_of_closes?))
     end
 
+    # What the chart of daily closes ends with.
+    def chart_point = ahead_of_closes? ? { date: date.iso8601, price: price } : {}
+
     def ahead_of_closes? = quoted? && asset.current_price.present? && !split_today?
 
     def change

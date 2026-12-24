@@ -26,7 +26,7 @@ RSpec.describe "Live quotes" do
     publish(live_quote("AAPL", price: 102.5))
 
     expect(ask).to eq("$102.50 Live · Dec 23, 2026, 3:15 PM in New York ▲ +2.50% since the previous close " \
-                      "The main chart, the statistics and the indicators below use daily closes. The latest is $100.00, on Dec 22, 2026.")
+                      "The statistics and the indicators below use daily closes. The latest is $100.00, on Dec 22, 2026.")
     expect(next_update).to eq(15)
   end
 

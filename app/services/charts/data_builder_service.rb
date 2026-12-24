@@ -40,9 +40,14 @@ module Charts
       labels = @asset_values.map { |v| v.date.strftime("%Y-%m-%d") }
       prices = @asset_values.map(&:close)
 
-      datasets = [build_dataset(label: @asset.processed_name, data: prices, border_color: trend_color(prices))]
+      closes = build_dataset(label: @asset.processed_name, data: prices, border_color: trend_color(prices))
 
-      { labels: labels, datasets: datasets }
+      { labels: labels, datasets: [closes.merge(trends: trends)] }
+    end
+
+    # The live price that goes on from these closes can turn a rise into a fall.
+    def trends
+      { rising: line_colors(OptionsBuilderService::EMERALD), falling: line_colors(OptionsBuilderService::TERRACOTTA) }
     end
 
     def trend_color(prices)

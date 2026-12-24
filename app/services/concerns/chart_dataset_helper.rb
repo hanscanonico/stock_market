@@ -5,8 +5,7 @@ module ChartDatasetHelper
     {
       label: label,
       data: data,
-      borderColor: border_color,
-      backgroundColor: fill_color(border_color),
+      **line_colors(border_color),
       tension: 0.1,
       fill: false
     }
@@ -14,7 +13,8 @@ module ChartDatasetHelper
 
   private
 
-  def fill_color(border_color)
-    border_color.sub("rgb(", "rgba(").sub(")", ", #{Charts::OptionsBuilderService::FILL_OPACITY})")
+  def line_colors(color)
+    fill = color.sub("rgb(", "rgba(").sub(")", ", #{Charts::OptionsBuilderService::FILL_OPACITY})")
+    { borderColor: color, backgroundColor: fill }
   end
 end

@@ -23,7 +23,7 @@ en:
     time: "%{date}, %{time} %{place}"
     place: "in %{city}"
     since: "since the previous close"
-    daily: "The main chart, the statistics and the indicators below use daily closes. The latest is %{price}, on %{date}."
+    daily: "The statistics and the indicators below use daily closes. The latest is %{price}, on %{date}."
     year_range:
       at_high: "Now at or above the high."
       at_low: "Now at or below the low, %{percent} below the high."
