@@ -131,6 +131,25 @@ RSpec.describe "Price alerts" do
     expect([price, indicator].map { |alert| alert.reload.active }).to eq([false, false])
   end
 
+  describe "the button on an instrument's page" do
+    def button = response.parsed_body.at_css(".asset-topbar-actions a[href*='alert'], .asset-topbar-actions a[href*='pricing']")
+
+    it "opens the form for that instrument, for a visitor too", :aggregate_failures do
+      [-> {}, -> { logout(:user) }].each do |leave|
+        leave.call
+        get instrument_path(symbol: "AAPL")
+        expect(button.text).to eq("Add Alert")
+        expect(button["href"]).to eq(new_price_alert_path(asset_id: apple.id))
+      end
+    end
+
+    it "leads to the plans once the free alert is used" do
+      set("350")
+      get instrument_path(symbol: "AAPL")
+      expect(button["href"]).to start_with(new_subscription_path)
+    end
+  end
+
   it "sends a visitor to sign up, and back to the form they filled in", :aggregate_failures do
     logout(:user)
     get new_price_alert_path(asset_id: apple.id, price: "350", other: "x")
