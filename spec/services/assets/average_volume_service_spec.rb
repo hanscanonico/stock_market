@@ -15,6 +15,12 @@ RSpec.describe Assets::AverageVolumeService do
     expect(described_class.call(asset: stock)).to eq(2_000)
   end
 
+  it "leaves out the days without a trade" do
+    seed_volumes(*[2_000] * 50, 0, 0)
+
+    expect(described_class.call(asset: stock)).to eq(2_000)
+  end
+
   it "waits for fifty sessions" do
     seed_volumes(*[1_000] * 49)
 

@@ -87,8 +87,9 @@ module LiveQuotesHelper
   end
 
   def day_volume(live)
-    t("live_quotes.day.#{live.moving? ? 'volume_so_far' : 'volume'}",
-      shares: short_volume(live.volume), share: number_to_percentage(live.volume_share, precision: 0))
+    share = number_to_percentage(live.volume_share, precision: 0)
+    share = t("live_quotes.day.under_one_percent") if live.volume_share < 1
+    t("live_quotes.day.#{live.moving? ? 'volume_so_far' : 'volume'}", shares: short_volume(live.volume), share: share)
   end
 
   def daily_change_date(asset)
