@@ -1,0 +1,72 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "The keyboard focus after a form is sent", :js do
+  let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+
+  before do
+    driven_by(:selenium_chrome_headless)
+    seed_asset_values(stock, (1..60).map { |i| i.days.ago.to_date }) { { close: 100.0 } }
+  end
+
+  it "stays on Apply, then on the date where Enter is pressed", :aggregate_failures do
+    visit instrument_path("AAPL")
+    fill_in "start_date", with: 30.days.ago.to_date
+    wait_for_turbo { find_button("Apply").send_keys(:enter) }
+    expect(page).to have_css("#apply-period:focus")
+
+    wait_for_turbo { find_field("end_date").send_keys(:enter) }
+    expect(page).to have_field("end_date", focused: true)
+  end
+
+  it "stays on Calculate, then on the amount", :aggregate_failures do
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: 30.days.ago.to_date, end_date: 2.days.ago.to_date)
+    wait_for_turbo { find_button("Calculate").send_keys(:enter) }
+    expect(page).to have_css("#calculate:focus")
+
+    fill_in "amount", with: "250"
+    wait_for_turbo { find_field("amount").send_keys(:enter) }
+    expect(page).to have_field("amount", with: "250", focused: true)
+    page.active_element.send_keys("0")
+    expect(page).to have_field("amount", with: "2500")
+  end
+
+  # Safari gives a button no focus on a click, as here.
+  it "does not go back to a date left for a click on Apply", :aggregate_failures do
+    visit instrument_path("AAPL")
+    hold_the_next_answer
+    find_field("start_date").send_keys(:enter)
+    wait_for_turbo { page.execute_script("document.activeElement.blur(); document.getElementById('apply-period').click()") }
+
+    expect(page).to have_button("Apply")
+    expect(page.evaluate_script("document.activeElement === document.body")).to be(true)
+  end
+
+  it "stays on Apply if an indicator arrives before the answer" do
+    user = create(:user)
+    user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => {} }])
+    login_as(user, scope: :user)
+    visit instrument_path("AAPL")
+    expect(page).to have_css("turbo-frame#indicator_rsi[complete]")
+    hold_the_next_answer
+    find_button("Apply").send_keys(:enter)
+    page.evaluate_async_script(<<~JS)
+      const frame = document.getElementById("indicator_rsi"), done = arguments[0]
+      frame.addEventListener("turbo:frame-render", () => done(), { once: true })
+      frame.reload()
+    JS
+    wait_for_turbo { page.execute_script("answer()") }
+
+    expect(page).to have_css("#apply-period:focus")
+  end
+
+  def hold_the_next_answer
+    page.execute_script(<<~JS)
+      addEventListener("turbo:before-fetch-request", (event) => {
+        event.preventDefault()
+        window.answer = event.detail.resume
+      }, { once: true })
+    JS
+  end
+end
