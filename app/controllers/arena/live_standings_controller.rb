@@ -8,7 +8,7 @@ module Arena
     before_action { head :not_found unless LiveQuotes::Board.enabled? }
     before_action :authenticate_user!, only: :mine
 
-    def index
+    def board
       @leaderboard = LeaderboardPage.build(params: params.permit(:horizon))
       answer_with(@leaderboard.live)
     end
