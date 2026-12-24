@@ -8,6 +8,7 @@ fr:
       title: "Performances des actions du CAC 40"
       description: "Les 40 actions du CAC 40 et leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris, et pour chaque mois, chaque trimestre et chaque année depuis 2025."
     title: "Les actions du CAC 40 en %{year}, et sur 1, 5 et 10 ans"
+    order: "Les actions restent dans l'ordre de la clôture du %{date}."
     risen:
       zero: "aucune des %{total} actions n'a monté"
       one: "%{count} action sur %{total} a monté"

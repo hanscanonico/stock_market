@@ -10,15 +10,7 @@
       </tr>
     </thead>
     <tbody>
-      <% page.rows.each do |row| %>
-        <tr class="asset-table-row">
-          <td class="asset-table-name"><%= link_to page.label(row), instrument_path(row.symbol), class: "row-link" %></td>
-          <td class="asset-table-price"><%= article_money(row.price, row.currency, precision: 2) %></td>
-          <% row.returns.each do |period, change| %>
-            <td class="asset-table-change"><%= group_return(change, period) %></td>
-          <% end %>
-        </tr>
-      <% end %>
+      <%= render partial: "group_returns/row", collection: page.rows, as: :row, locals: { page: page } %>
     </tbody>
   </table>
 </div>

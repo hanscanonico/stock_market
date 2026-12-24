@@ -92,6 +92,7 @@ Rails.application.routes.draw do
     get "live-markets/:year(/:part)", to: "live_quotes#period_markets", as: :live_period_markets,
                                       constraints: { year: /\d{4}/, part: /0[1-9]|1[0-2]|q[1-4]/ },
                                       defaults: { format: :turbo_stream }
+    get "live-markets/cac-40-stocks", to: "live_quotes#cac40_stocks", as: :live_cac40_stocks, defaults: { format: :turbo_stream }
     get "live-current-markets", to: "live_quotes#current_markets", as: :live_current_markets, defaults: { format: :turbo_stream }
     get "live-simulation", to: "live_quotes#simulation", as: :live_simulation, defaults: { format: :turbo_stream }
     get "live-movers", to: "live_quotes#movers", as: :live_movers, defaults: { format: :turbo_stream }

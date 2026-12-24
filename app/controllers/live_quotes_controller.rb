@@ -97,6 +97,11 @@ class LiveQuotesController < ApplicationController
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 
+  def cac40_stocks
+    @page = Cac40Stocks::IndexPage.build(period: params[:period])
+    @page.now ? answer_with(@page.now) : head(:no_content)
+  end
+
   def simulation
     @simulation = Investments::LiveSimulation.build(params.expect(:holdings))
     @simulation ? answer_with(@simulation.live_prices) : head(:no_content)
