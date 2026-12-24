@@ -54,6 +54,15 @@ RSpec.describe "Arena strategies next to buy and hold" do
     )
   end
 
+  it "counts a worst drop smaller by a hundredth of a percent, and no equal one" do
+    { "golden_cross" => -30, "breakout" => -29.99 }.each do |key, drop|
+      Arena::StockResult.where(example_key: key).update_all(max_drawdown_pct: drop)
+    end
+    get arena_buy_and_hold_path
+
+    expect(table_rows(1).pluck(5)).to eq(["—", "0%", "100%"])
+  end
+
   it "explains it with the period's own figures" do
     get arena_buy_and_hold_path
 

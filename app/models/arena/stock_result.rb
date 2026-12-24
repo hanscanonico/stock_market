@@ -58,7 +58,7 @@ module Arena
 
     # Both compared as shown.
     def beat_holding? = became > holding_value.round
-    def fell_less? = max_drawdown_pct.round(1) > holding_max_drawdown_pct.round(1)
+    def fell_less? = max_drawdown_pct > holding_max_drawdown_pct
     def lost? = became < Backtest::STAKE
 
     # The final amount, in percent of what holding left.

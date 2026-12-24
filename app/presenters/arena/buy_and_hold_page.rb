@@ -10,7 +10,7 @@ module Arena
     Test = Data.define(:key, :symbol, :final_value, :drop, :invested_pct, :holding_value, :holding_drop) do
       # Both compared as shown.
       def beat? = final_value.round > holding_value.round
-      def fell_less? = drop.round(1) > holding_drop.round(1)
+      def fell_less? = drop > holding_drop
       def lost? = final_value.round < Backtest::STAKE
       def times_held = holding_value.round / Backtest::STAKE.to_f
     end

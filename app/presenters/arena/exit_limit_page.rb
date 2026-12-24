@@ -16,7 +16,7 @@ module Arena
 
       private
 
-      def drop_change = limited.max_drawdown_pct.round(1) - plain.max_drawdown_pct.round(1)
+      def drop_change = limited.max_drawdown_pct - plain.max_drawdown_pct
     end
 
     Level = Data.define(:percent, :pairs) do
