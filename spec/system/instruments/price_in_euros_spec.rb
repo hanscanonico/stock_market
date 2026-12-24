@@ -25,11 +25,23 @@ RSpec.describe "The price of a dollar instrument in euros" do
     expect(page).to have_css(".asset-price", text: "$214.06").and have_no_css(".asset-price-local")
   end
 
-  it "takes the current price and the current rate" do
+  it "takes the current price and the current rate, with or without a daily one" do
+    Asset.find_by!(symbol: "EURUSD=X").update!(current_price: nil, current_price_date: nil)
     publish(live_quote(apple.symbol, price: 210.0, previous_close: 214.0), rate(1.05))
     visit "/fr/instruments/AAPL"
 
     expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.0500")
+  end
+
+  it "keeps Friday's last rate for the weekend, once the daily price of that day is stored" do
+    travel_to(Time.utc(2026, 12, 19, 12))
+    apple.update!(current_price_date: Date.new(2026, 12, 18))
+    Asset.find_by!(symbol: "EURUSD=X").update!(current_price: 1.0733, current_price_date: Date.new(2026, 12, 18))
+    friday = Time.utc(2026, 12, 18, 21, 59)
+    publish(rate(1.0703, at: friday, opens_at: friday.beginning_of_day, closes_at: friday))
+    visit "/fr/instruments/AAPL"
+
+    expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.0703")
   end
 
   it "is given for a coin and for gold, and not for what isn't in dollars or in money", :aggregate_failures do
