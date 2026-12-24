@@ -18,7 +18,7 @@ module CurrentMarkets
 
     def self.build = new
 
-    # A single list, so that an open page asks for all its prices at once.
+    # A single list, so that all its prices are asked for at once.
     def list = @list ||= LiveQuotes::PriceList.new(assets.values_at(*GROUPS.values.flatten).compact)
 
     def groups
@@ -35,6 +35,9 @@ module CurrentMarkets
       Asset.where(symbol: GROUPS.values.flatten).where.not(current_price_date: nil).index_by(&:symbol)
     end
 
-    def ranked(prices) = prices.partition(&:change).then { |known, others| known.sort_by { -it.change } + others }
+    def ranked(prices)
+      known, others = prices.partition(&:change)
+      known.sort_by { [-it.change, it.asset.symbol] } + others
+    end
   end
 end

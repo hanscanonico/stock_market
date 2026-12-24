@@ -9,10 +9,10 @@ module LiveQuotesHelper
                       action: "visibilitychange@document->live-quotes#resume" } }
   end
 
-  def live_list_attributes(list)
+  def live_list_attributes(list, url: live_prices_path(symbols: list.symbols.join(",")))
     return {} if list.symbols.empty?
 
-    live_quotes_attributes("live_list", live_prices_path(symbols: list.symbols.join(",")))
+    live_quotes_attributes("live_list", url)
   end
 
   def list_price_note(list)

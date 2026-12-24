@@ -1,0 +1,8 @@
+<tr class="asset-table-row" id="<%= dom_id(live.asset) %>">
+  <td class="asset-table-name">
+    <%= link_to current_market_name(live.asset), instrument_path(live.asset.symbol), class: "row-link" %>
+    <span class="market-symbol"><%= live.asset.symbol %></span>
+  </td>
+  <td class="asset-table-price"><%= render "live_quotes/row_price", live: live %></td>
+  <td class="asset-table-change"><%= render "live_quotes/row_change", live: live %></td>
+</tr>

@@ -10,17 +10,8 @@
           <th scope="col"><%= t("markets.change") %></th>
         </tr>
       </thead>
-      <tbody>
-        <% group.prices.each do |live| %>
-          <tr class="asset-table-row">
-            <td class="asset-table-name">
-              <%= link_to current_market_name(live.asset), instrument_path(live.asset.symbol), class: "row-link" %>
-              <span class="market-symbol"><%= live.asset.symbol %></span>
-            </td>
-            <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
-            <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
-          </tr>
-        <% end %>
+      <tbody id="<%= group.key %>_rows">
+        <%= render partial: "current_markets/row", collection: group.prices, as: :live %>
       </tbody>
     </table>
   </div>
