@@ -1,5 +1,7 @@
 import { Controller } from "@hotwired/stimulus"
 
+const KEY = "theme"
+
 // shared/_theme.html.erb reads the choice again before each page is painted.
 export default class extends Controller {
   static values = { dark: String, light: String }
@@ -9,11 +11,26 @@ export default class extends Controller {
   }
 
   toggle() {
-    if (this.#dark) delete this.#root.dataset.theme
-    else this.#root.dataset.theme = "dark"
+    this.#paint(!this.#dark)
+    this.#keep()
+  }
+
+  // The choice made in another tab, or since the browser put this page aside.
+  follow({ key }) {
+    if (key && key !== KEY) return
+
+    try {
+      this.#paint(localStorage.getItem(KEY) === "dark")
+    } catch {
+      // Without storage there is nothing to follow.
+    }
+  }
+
+  #paint(dark) {
+    if (dark) this.#root.dataset.theme = "dark"
+    else delete this.#root.dataset.theme
 
     this.#show()
-    this.#keep()
   }
 
   #show() {
@@ -22,8 +39,8 @@ export default class extends Controller {
 
   #keep() {
     try {
-      if (this.#dark) localStorage.setItem("theme", "dark")
-      else localStorage.removeItem("theme")
+      if (this.#dark) localStorage.setItem(KEY, "dark")
+      else localStorage.removeItem(KEY)
     } catch {
       // A browser that refuses its storage keeps the choice until the next full load.
     }

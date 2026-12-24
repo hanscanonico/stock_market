@@ -60,7 +60,9 @@
             <li>
               <%= tag.button t("footer.dark_mode"),
                              type: "button", class: "footer-link footer-link-button",
-                             data: { controller: "dark-mode", action: "dark-mode#toggle",
+                             data: { controller: "dark-mode",
+                                     action: "dark-mode#toggle storage@window->dark-mode#follow " \
+                                             "pageshow@window->dark-mode#follow",
                                      dark_mode_dark_value: t("footer.dark_mode"),
                                      dark_mode_light_value: t("footer.light_mode") } %>
             </li>
