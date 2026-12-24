@@ -29,7 +29,7 @@ RSpec.describe "Comparisons" do
     it "answers in French" do
       get "/fr/compare/nvda-vs-amd"
 
-      expect(html.at_css("title").text).to eq("NVDA vs AMD : rendements et graphique comparés | VantageLedger")
+      expect(html.at_css("title").text).to eq("NVDA vs AMD\u00a0: rendements et graphique comparés | VantageLedger")
     end
 
     it "puts a header on every row and column", :aggregate_failures do

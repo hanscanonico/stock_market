@@ -34,7 +34,7 @@ RSpec.describe "llms.txt" do
 
     expect(response.body).to include(
       "- [#{article.title(:en)}](#{site}/articles/rsi-indicator): #{article.description(:en)}",
-      "- [#{article.title(:fr)}](#{site}/fr/articles/indicateur-rsi): #{article.description(:fr)}"
+      "- [#{article.title(:fr).squish}](#{site}/fr/articles/indicateur-rsi): #{article.description(:fr).squish}"
     )
   end
 

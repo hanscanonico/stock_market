@@ -25,7 +25,7 @@ RSpec.describe "Returns by weekday" do
 
       expect(page).to have_current_path("/fr/returns-by-weekday")
       expect(first("h2").text).to eq("CAC 40")
-      expect(rows("CAC 40 : variation moyenne et part de hausses par jour de la semaine")).to eq(
+      expect(rows("CAC 40\u00a0: variation moyenne et part de hausses par jour de la semaine")).to eq(
         ["Lundi | −2,00 % 0 % | −2,00 % 0 % | −2,00 % 0 %",
          "Mardi | 0,00 % 0 % | 0,00 % 0 % | 0,00 % 0 %",
          "Mercredi | +2,00 % 100 % | +2,00 % 100 % | +2,00 % 100 %",

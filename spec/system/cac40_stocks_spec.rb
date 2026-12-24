@@ -57,7 +57,7 @@ RSpec.describe "CAC 40 stocks" do
       visit "/fr/cac-40-stocks"
 
       expect(page).to have_css("tbody tr", text: /L'Oréal S\.A\.\s+120,00.€\s+\+20,0.%/)
-      expect(page).to have_link("L'histoire du CAC 40 : rendements, krachs et poids des dividendes", href: "/fr/articles/performance-cac-40-historique")
+      expect(page).to have_link("L'histoire du CAC 40\u00a0: rendements, krachs et poids des dividendes", href: "/fr/articles/performance-cac-40-historique")
       expect(page).to have_link("Renault S.A.", href: "/fr/instruments/RNO.PA")
     end
 

@@ -47,7 +47,7 @@ RSpec.describe "CAC 40 stocks of a finished quarter" do
   it "reads in French", :aggregate_failures do
     visit "/fr/cac-40-stocks/2026/q3"
 
-    expect(page).to have_title(/\APalmarès du CAC 40 au 3e trimestre 2026 : meilleures et pires actions/)
+    expect(page).to have_title(/\APalmarès du CAC 40 au 3e trimestre 2026\u00a0: meilleures et pires actions/)
     expect(page).to have_css("h1", text: "Les actions du CAC 40 au 3e trimestre 2026", exact_text: true)
     expect(page).to have_css("th", text: "T3 2026", exact_text: true)
     expect(page).to have_link("T1 2025", href: "/fr/cac-40-stocks/2025/q1")

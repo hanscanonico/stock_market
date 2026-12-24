@@ -39,7 +39,7 @@ RSpec.describe "Largest ETFs of a finished quarter" do
   it "reads in French", :aggregate_failures do
     visit "/fr/largest-etfs/2026/q3"
 
-    expect(page).to have_title(/\AMeilleurs et pires ETF au 3e trimestre 2026 : les 100 plus grands/)
+    expect(page).to have_title(/\AMeilleurs et pires ETF au 3e trimestre 2026\u00a0: les 100 plus grands/)
     expect(page).to have_css("h1", text: "Les 100 plus grands ETF américains au 3e trimestre 2026", exact_text: true)
     expect(page).to have_css("th", text: "T3 2026", exact_text: true)
   end

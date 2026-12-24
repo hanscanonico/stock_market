@@ -39,7 +39,7 @@ RSpec.describe "Largest ETFs of a finished year" do
   it "reads in French", :aggregate_failures do
     visit "/fr/largest-etfs/2025"
 
-    expect(page).to have_title(/\AMeilleurs et pires ETF en 2025 : les 100 plus grands/)
+    expect(page).to have_title(/\AMeilleurs et pires ETF en 2025\u00a0: les 100 plus grands/)
     expect(page).to have_css("h1", text: "Les 100 plus grands ETF américains en 2025", exact_text: true)
     expect(page).to have_link("Janvier", href: "/fr/largest-etfs/2025/01")
   end

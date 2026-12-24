@@ -9,7 +9,7 @@
   <header class="articles-index-header">
     <p class="eyebrow"><%= t("articles.index.eyebrow", count: @page.article_count) %></p>
     <h1 class="articles-index-title"><%= t("articles.index.heading") %></h1>
-    <p class="articles-index-intro"><%= FrenchSpacing.keep(t("articles.index.intro")) %></p>
+    <p class="articles-index-intro"><%= t("articles.index.intro") %></p>
     <nav class="articles-topics" aria-label="<%= t("articles.index.topics") %>">
       <% @page.sections.each do |section| %>
         <%= link_to section.name, "##{section.category.dasherize}", class: "articles-topic", data: { turbo: false } %>
@@ -20,14 +20,14 @@
   <% @page.sections.each do |section| %>
     <section id="<%= section.category.dasherize %>" class="articles-section">
       <h2 class="articles-section-title"><%= section.name %></h2>
-      <p class="articles-section-description"><%= FrenchSpacing.keep(section.description) %></p>
+      <p class="articles-section-description"><%= section.description %></p>
       <div class="articles-grid">
         <% section.articles.each do |article| %>
           <article class="article-card">
             <h3 class="article-card-title">
               <%= link_to_article article.id, class: "article-card-link" %>
             </h3>
-            <p class="article-card-description"><%= FrenchSpacing.keep(article.description) %></p>
+            <p class="article-card-description"><%= article.description %></p>
             <p class="article-card-meta">
               <%= article_date(article.updated_on) %>
               <span aria-hidden="true">·</span>

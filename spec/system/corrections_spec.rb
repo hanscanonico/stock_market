@@ -54,7 +54,7 @@ RSpec.describe "Corrections" do
       expect(state("CAC 40")).to eq("Aucune baisse de 10 % n'est en cours. Le 31 mai 2001, l'indice était à −9,5 % de sa plus haute clôture depuis la dernière.")
       expect(state("S&P 500")).to eq("Aucune baisse de 10 % n'est en cours. Le 31 mars 2001, l'indice était à sa plus haute clôture depuis la dernière.")
       expect(summary("CAC 40").size).to eq(1)
-      expect(rows("CAC 40 : chaque baisse de 10 %")).to eq(["28 févr. 2001 sommet : 31 janv. 2001 | −15,0 % 28 févr. 2001 | 2 mois 31 mars 2001"])
+      expect(rows("CAC 40\u00a0: chaque baisse de 10\u00a0%")).to eq(["28 févr. 2001 sommet : 31 janv. 2001 | −15,0 % 28 févr. 2001 | 2 mois 31 mars 2001"])
     end
 
     it "never puts the index at 0.0% from its high" do

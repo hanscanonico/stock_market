@@ -45,7 +45,7 @@ RSpec.describe "Largest ETFs of a finished month" do
   it "reads in French, without the index while its prices are missing", :aggregate_failures do
     visit "/fr/largest-etfs/2026/11"
 
-    expect(page).to have_title(/\AMeilleurs et pires ETF en novembre 2026 : les 100 plus grands/)
+    expect(page).to have_title(/\AMeilleurs et pires ETF en novembre 2026\u00a0: les 100 plus grands/)
     expect(page).to have_css("h1", text: "Les 100 plus grands ETF américains en novembre 2026")
     expect(page).to have_text("Performance médiane des fonds : −3,0 %.").and have_no_text("ont battu")
     expect(page).to have_link(href: "/fr/articles/qu-est-ce-qu-un-etf")

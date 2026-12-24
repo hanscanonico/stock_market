@@ -47,7 +47,7 @@ RSpec.describe "CAC 40 stocks of a finished month" do
     seed_asset_values(create(:index, symbol: "^FCHI"), sessions) { { close: 8000.0 } }
     visit "/fr/cac-40-stocks/2026/11"
 
-    expect(page).to have_title(/\APalmarès du CAC 40 en novembre 2026 : meilleures et pires actions/)
+    expect(page).to have_title(/\APalmarès du CAC 40 en novembre 2026\u00a0: meilleures et pires actions/)
     expect(page).to have_css("h1", text: "Les actions du CAC 40 en novembre 2026")
     expect(page).to have_text("1 action sur 3 a monté.").and have_text("Ce sont les membres actuels de l'indice")
     expect(page).to have_no_text(/indice lui-même|un fonds qui le suit/)

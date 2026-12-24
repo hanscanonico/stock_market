@@ -52,7 +52,7 @@ RSpec.describe "Clock changes" do
       seed_paris
       visit "/fr/clock-changes"
 
-      expect(page).to have_title(/\AChangement d'heure 2027 et Bourse : horaires et CAC 40/)
+      expect(page).to have_title(/\AChangement d'heure 2027 et Bourse\u00a0: horaires et CAC 40/)
       expect(page).to have_text("Depuis 2025, la variation moyenne du CAC 40 lors de la première séance a été de +3,00 % après le passage à l'heure d'été et de 0,00 % après le passage à l'heure d'hiver, contre")
       expect(page).to have_css("link[rel=canonical][href$='/fr/clock-changes']", visible: :all)
       expect(table_rows(0).first).to eq("Du 14 mars au 27 mars 2027 14:30 à 21:00 04:00 à 12:30")

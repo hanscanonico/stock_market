@@ -45,7 +45,7 @@ RSpec.describe "January effect" do
       end
       visit "/fr/january-effect"
 
-      expect(page).to have_title(/\AEffet janvier : petites et grandes valeurs depuis 1988/)
+      expect(page).to have_title(/\AEffet janvier\u00a0: petites et grandes valeurs depuis 1988/)
       expect(page).to have_text("Janvier 2027, jusqu'à la clôture du 14 janvier 2027 : +1,0 % pour le Russell 2000, −1,0 % pour le S&P 500.")
       expect(page).to have_text("les petites entreprises ont fait mieux lors de 3 mois de janvier sur 3")
       expect(page.html).to include("fiscale\u00a0: les investisseurs")
