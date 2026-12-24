@@ -30,15 +30,11 @@ module Arena
     def announcement = headline(held ? "would_sell" : "would_buy")
     def cancellation = headline("called_off")
 
-    # True once for each close, so two runs can't both announce its trade (ADR 0032). A follow that hasn't had the
-    # news of the last close, +after+, may hold the other position: it waits for the next email.
-    def announce!(day, after:)
-      with_lock do
-        next false if announced_on == day || seen_through != after
+    # Whether the trade of this close is still to be announced (ADR 0032). A follow that hasn't had the news of the
+    # last close, +after+, may hold the other position: it waits for the next email.
+    def unannounced?(day, after:) = announced_on != day && seen_through == after
 
-        update_columns(announced_on: day, updated_at: Time.current)
-      end
-    end
+    def announced!(day) = update_columns(announced_on: day, updated_at: Time.current)
 
     # What the newest run of the test has to tell, once: :moved, :called_off, or nil.
     def claim_news!

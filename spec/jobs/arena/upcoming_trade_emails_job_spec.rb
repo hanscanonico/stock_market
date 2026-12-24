@@ -17,8 +17,17 @@ RSpec.describe Arena::UpcomingTradeEmailsJob do
 
   def deliver
     ActionMailer::Base.deliveries.clear
-    perform_enqueued_jobs { described_class.perform_now }
+    described_class.perform_now
+    perform_enqueued_jobs
     ActionMailer::Base.deliveries
+  end
+
+  def without_mail_server
+    server = ActionMailer::Base.delivery_methods[:test]
+    ActionMailer::Base.add_delivery_method(:test, Class.new(server) { def deliver!(_mail) = raise(Net::ReadTimeout) })
+    yield
+  ensure
+    ActionMailer::Base.add_delivery_method(:test, server)
   end
 
   it "sends each user one email with the trades to come, once a day", :aggregate_failures do
@@ -68,13 +77,19 @@ RSpec.describe Arena::UpcomingTradeEmailsJob do
       expect(sell_and_tell).to be_empty
     end
 
-    it "tells it at 12:00 UTC if the announcement couldn't be queued", :aggregate_failures do
-      allow(ActionMailer::MailDeliveryJob).to receive(:new).and_raise("no queue")
-      expect(deliver).to be_empty
-      allow(ActionMailer::MailDeliveryJob).to receive(:new).and_call_original
+    it "tells it at 12:00 UTC if the announcement couldn't be sent", :aggregate_failures do
+      without_mail_server { expect { deliver }.to raise_error(Net::ReadTimeout) }
 
       expect(sell_and_tell).to eq(["“RSI 30 to 70” sold the S&P 500 (SPY)"])
     end
+  end
+
+  it "tries again at the next run an email that couldn't be sent", :aggregate_failures do
+    create(:arena_follow, user: user, example_key: "breakout")
+    without_mail_server { expect { deliver }.to raise_error(Net::ReadTimeout) }
+
+    expect(deliver.map(&:subject)).to eq(["“Breakout” is about to buy the S&P 500 (SPY)"])
+    expect(deliver).to be_empty
   end
 
   it "says nothing to a user who hasn't had the news of the last close" do

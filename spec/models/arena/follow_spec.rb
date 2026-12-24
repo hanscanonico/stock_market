@@ -66,16 +66,15 @@ RSpec.describe Arena::Follow do
     let!(:test) { store(sides: { "2025-04-01" => "buy" }) }
     let(:follow) { create(:arena_follow, user: user) }
 
-    before { follow.announce!(Date.new(2025, 4, 29), after: Date.new(2025, 4, 28)) }
+    before { follow.announced!(Date.new(2025, 4, 29)) }
 
     it "announces a close once, and the next one only after the news of the first", :aggregate_failures do
-      expect(follow.announce!(Date.new(2025, 4, 29), after: Date.new(2025, 4, 28))).to be(false)
-      expect(follow.announce!(Date.new(2025, 4, 30), after: Date.new(2025, 4, 29))).to be(false)
-      expect(follow.reload.announced_on).to eq(Date.new(2025, 4, 29))
+      expect(follow).not_to be_unannounced(Date.new(2025, 4, 29), after: Date.new(2025, 4, 28))
+      expect(follow).not_to be_unannounced(Date.new(2025, 4, 30), after: Date.new(2025, 4, 29))
 
       trade(test, "2025-04-29", "sell")
       follow.claim_news!
-      expect(follow.announce!(Date.new(2025, 4, 30), after: Date.new(2025, 4, 29))).to be(true)
+      expect(follow).to be_unannounced(Date.new(2025, 4, 30), after: Date.new(2025, 4, 29))
     end
 
     it "doesn't tell again a trade made at that close", :aggregate_failures do

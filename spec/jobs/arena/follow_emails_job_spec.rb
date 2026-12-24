@@ -49,7 +49,7 @@ RSpec.describe Arena::FollowEmailsJob do
   it "says so in an email of its own if an announced trade didn't come", :aggregate_failures do
     follow(user, "golden_cross")
     follow(user, "breakout", held: true)
-    user.arena_follows.find_by(example_key: "breakout").announce!(Date.new(2025, 4, 30), after: Date.new(2025, 4, 29))
+    user.arena_follows.find_by(example_key: "breakout").announced!(Date.new(2025, 4, 30))
     Arena::Backtest.find_by(example_key: "breakout").rounds.first.update!(trades: [{ "executed_on" => "2025-04-01", "side" => "buy" }])
 
     expect(deliver.map(&:subject)).to contain_exactly("“Golden cross” bought the S&P 500 (SPY)",

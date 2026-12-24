@@ -32,8 +32,9 @@ alerts page shows it (ADR 0030).
   close and only runs the next morning, so an email about the trade comes too late to do the same.
   `Arena::UpcomingTradeEmailsJob` runs 27 and 12 minutes before every hour, since the markets of the tested assets
   close on the hour, and asks `Arena::SignalsNow` (ADR 0026) about those that close within half an hour. The price can
-  still change until then, and the email says so. `arena_follows.announced_on` keeps the day, and the email of
-  12:00 UTC (ADR 0021) then leaves out the trades already told, and says which ones didn't come. A follow that hasn't
+  still change until then, and the email says so. `arena_follows.announced_on` keeps the day once
+  the email has left, so the second run tries again one that failed. The email of 12:00 UTC (ADR 0021) then leaves
+  out the trades already told, and says which ones didn't come. A follow that hasn't
   had the news of the last close announces nothing, as it may hold the other position. Supertrend and Ichimoku need
   the day's high and low, so their trades are only told at 12:00 UTC.
 
