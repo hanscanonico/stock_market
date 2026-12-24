@@ -1,16 +1,16 @@
 <div class="difference-item flex flex-between items-center">
   <span class="difference-label"><%= t("investment_simulations.results.return_difference") %></span>
-  <span class="difference-value <%= return_difference_class(result, result[:comparison]) %>">
-    <%= formatted_return_difference(result, result[:comparison]) %>
+  <span class="difference-value <%= return_difference_class(sim.result, sim.result[:comparison]) %>">
+    <%= formatted_return_difference(sim.result, sim.result[:comparison]) %>
   </span>
 </div>
-<% if currency %>
+<% if sim.two_currencies? %>
+  <p class="text-sm text-muted m-0"><%= t("investment_simulations.results.two_currencies") %></p>
+<% else %>
   <div class="difference-item flex flex-between items-center">
     <span class="difference-label"><%= t("investment_simulations.results.value_difference") %></span>
-    <span class="difference-value <%= value_difference_class(result, result[:comparison]) %>">
-      <%= formatted_value_difference(result, result[:comparison], currency) %>
+    <span class="difference-value <%= value_difference_class(sim.result, sim.result[:comparison]) %>">
+      <%= formatted_value_difference(sim.result, sim.result[:comparison], sim.asset.currency) %>
     </span>
   </div>
-<% else %>
-  <p class="text-sm text-muted m-0"><%= t("investment_simulations.results.two_currencies") %></p>
 <% end %>

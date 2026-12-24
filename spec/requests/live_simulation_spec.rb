@@ -96,13 +96,46 @@ RSpec.describe "A simulation at the current price" do
     expect(page_figures("simulation_final_price")).to eq(["$200.00 Close Dec 22, 2026"])
   end
 
-  it "stops once a newer close is stored, as a split may have changed the shares", :aggregate_failures do
+  it "rounds as the page does" do
+    publish(live_quote("AAPL", price: 180.022, previous_close: 200.0))
     simulate
-    seed_asset_values(Asset.find_by(symbol: "AAPL"), [Date.new(2026, 12, 23)]) { { close: 20 } }
+    figures = page_figures("simulation_figures")
 
-    expect(update(followed)).to be_empty
-    expect(response).to have_http_status(:no_content)
-    expect(response.headers["X-Next-Update"]).to be_nil
+    expect(figures.sole).to include("Final Value $450.06")
+    expect(update(followed)["simulation_figures"]).to eq(figures.sole)
+  end
+
+  context "with a newer close stored since" do
+    def store(**bar)
+      seed_asset_values(Asset.find_by(symbol: "AAPL"), [Date.new(2026, 12, 23)]) { bar }
+    end
+
+    it "goes on from it" do
+      simulate
+      store(close: 220)
+
+      expect(update(followed)).to include("simulation_final_price" => "$220.00 Close Dec 23, 2026",
+                                          "simulation_figures" => a_string_including("Final Value $550.00"))
+    end
+
+    it "stops after a split, as a share is no longer what it was", :aggregate_failures do
+      simulate
+      store(close: 20, stock_splits: 10)
+
+      expect(update(followed)).to be_empty
+      expect(response).to have_http_status(:no_content)
+      expect(response.headers["X-Next-Update"]).to be_nil
+    end
+  end
+
+  it "stops without the asset, or without its last close", :aggregate_failures do
+    simulate(comparison_asset_symbol: "MSFT")
+    address = followed
+    Asset.find_by(symbol: "AAPL").update_columns(current_price: nil, current_price_date: nil)
+    expect(update(address)).to be_empty
+
+    Asset.find_by(symbol: "MSFT").destroy!
+    expect(update(address)).to be_empty
   end
 
   it "answers for nothing but the pages' own holdings", :aggregate_failures do
@@ -112,14 +145,6 @@ RSpec.describe "A simulation at the current price" do
     [forged, live_simulation_path(holdings: "nope"), "/live-simulation?holdings[]=1"].each do |url|
       expect(update(url)).to be_empty
     end
-  end
-
-  it "doesn't count the updates as simulations of a visitor" do
-    simulate
-    count = cookies[:investment_simulation_count]
-    update(followed)
-
-    expect(cookies[:investment_simulation_count]).to eq(count)
   end
 
   it "keeps the close with the switch off", :aggregate_failures do

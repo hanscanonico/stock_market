@@ -3,48 +3,57 @@
 module Investments
   # The figures of a simulation at the current prices, from what it holds: nothing is simulated again.
   class LiveSimulation
-    Holding = Data.define(:symbol, :invested, :shares, :closes_until)
+    include SimulationFigures
+
+    Holding = Data.define(:symbol, :invested, :shares, :closes_until) do
+      def position_at(price) = Position.new(invested: invested.to_d, shares: shares.to_d, price: price)
+
+      def split_since?(asset)
+        asset.current_price_date > Date.iso8601(closes_until) &&
+          asset.asset_values.splits.exists?(date: Date.iso8601(closes_until).next_day..)
+      end
+    end
 
     def self.verifier = Rails.application.message_verifier("live_simulation")
 
-    # +results+ are pairs of an asset and its result.
+    # +results+ are pairs of an asset and its result. As floats, the numbers could round a cent away from the page's.
     def self.sign(results)
       verifier.generate(results.map do |asset, result|
         position = result[:position]
-        [asset.symbol, position.invested.to_f, position.shares.to_f, asset.current_price_date&.iso8601]
+        [asset.symbol, position.invested.to_s, position.shares.to_s, asset.current_price_date&.iso8601]
       end)
     end
 
-    # Nil once a newer close is stored: a split may have changed what a share is.
-    def self.verified(signed)
+    # Nil once a share is no longer what it was.
+    def self.build(signed)
       holdings = verifier.verified(signed)&.map { |values| Holding.new(*values) }
-      new(holdings).then { |simulation| simulation if simulation.up_to_date? } if holdings
+      new(holdings).then { |simulation| simulation if simulation.still_held? } if holdings
     end
 
     attr_reader :live_prices
 
     def initialize(holdings)
       @holdings = holdings
-      found = Asset.where(symbol: holdings.map(&:symbol)).index_by(&:symbol)
-      @assets = found.values_at(*holdings.map(&:symbol)).compact
-      @live_prices = LiveQuotes::PriceList.new(@assets.uniq)
+      @assets = Asset.where(symbol: holdings.map(&:symbol)).index_by(&:symbol).values_at(*holdings.map(&:symbol))
+      @live_prices = LiveQuotes::PriceList.new(@assets.compact.uniq)
     end
 
-    def up_to_date? = @assets.map { |asset| asset.current_price_date&.iso8601 } == @holdings.map(&:closes_until)
+    def still_held?
+      @holdings.zip(@assets).all? do |holding, asset|
+        asset&.current_price_date && holding.closes_until && !holding.split_since?(asset)
+      end
+    end
 
     def asset = @assets.first
     def comparison_asset = @assets.second
-    def two_currencies? = asset.currency_or_usd != comparison_asset.currency_or_usd
-    def live_price = live_prices.price_of(asset)
-    def result = figures(0).merge(comparison: (figures(1) if comparison_asset))
+    def result = @result ||= figures(0).merge(comparison: (figures(1) if comparison_asset))
 
     private
 
     def figures(index)
-      holding = @holdings[index]
       live = live_prices.price_of(@assets[index])
       price = live.ahead_of_closes? ? live.price : live.asset.current_price
-      { final_price: price, **Position.new(invested: holding.invested, shares: holding.shares, price: price).figures }
+      { final_price: price, **@holdings[index].position_at(price).figures }
     end
   end
 end

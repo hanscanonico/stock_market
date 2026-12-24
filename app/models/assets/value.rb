@@ -21,6 +21,7 @@ module Assets
     scope :chronological, -> { order(date: :asc) }
     scope :on_or_before, ->(date) { where(date: ..date) }
     scope :before, ->(date) { where(date: ...date) }
+    scope :splits, -> { where.not(stock_splits: [0, 1]) }
     scope :by_date_range, lambda { |start_date, end_date|
       scope = all
       scope = scope.where(date: start_date..) if start_date

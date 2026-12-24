@@ -3,6 +3,8 @@
 module Investments
   # Rate limiting and guest tracking are side effects and stay in the controller.
   class SimulationPage
+    include SimulationFigures
+
     DEFAULT_FREQUENCY = "monthly"
 
     def self.build(params:)
@@ -74,8 +76,6 @@ module Investments
       @live_prices ||= LiveQuotes::PriceList.new(runs_to_today? ? [asset, comparison_asset].compact.uniq : [])
     end
 
-    def live_price = live_prices.price_of(asset)
-
     def holdings
       LiveSimulation.sign([[asset, result], ([comparison_asset, result[:comparison]] if compared?)].compact)
     end
@@ -95,10 +95,6 @@ module Investments
         enable_zoom: false
       )
     end
-
-    def compared? = result[:comparison].present?
-
-    def two_currencies? = compared? && asset.currency_or_usd != comparison_asset.currency_or_usd
 
     def futures?
       [asset, (comparison_asset if compared?)].compact.any? { |shown| shown.category == "commodity" }

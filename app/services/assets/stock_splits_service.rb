@@ -47,7 +47,7 @@ module Assets
 
     def split_bars(asset_ids)
       Value.where(asset_id: asset_ids, date: session.date.prev_year(YEARS - 1).beginning_of_year..session.date)
-           .where.not(stock_splits: [0, 1]).pluck(:asset_id, :date, :stock_splits, :close, CLOSE_BEFORE_SQL)
+           .splits.pluck(:asset_id, :date, :stock_splits, :close, CLOSE_BEFORE_SQL)
     end
 
     def event(stock, date, split, closes)
