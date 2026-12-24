@@ -7,7 +7,7 @@ module LiveQuotes
     # Seconds. A list costs the source up to two requests.
     WHILE_TRADING = 30
 
-    attr_reader :prices, :symbols, :extended_hours
+    attr_reader :prices, :symbols, :extended_hours, :drawn
 
     # Without +extended_hours+, for figures that only follow the session. With +drawn+, for rows that show their day.
     def initialize(assets, live: true, extended_hours: true, drawn: false)

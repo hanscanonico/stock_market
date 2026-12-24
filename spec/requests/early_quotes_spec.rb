@@ -90,7 +90,7 @@ RSpec.describe "Prices asked for as a page opens" do
     login_as(user, scope: :user)
     get "/watchlist", headers: opening
 
-    expect(asked).to eq([["RefreshLiveQuotesJob", %w[MSFT], false]])
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[MSFT], true]])
   end
 
   it "asks for the main markets even if the home page's list doesn't show them" do

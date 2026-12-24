@@ -12,9 +12,18 @@ module LiveQuotesHelper
   def live_list_attributes(list, url: nil)
     return {} if list.symbols.empty?
 
-    options = { symbols: list.symbols.join(","), extended_hours: (false unless list.extended_hours) }.compact
-    live_quotes_attributes("live_list", url || live_prices_path(options))
+    live_quotes_attributes("live_list", url || live_prices_path(price_list_options(list)))
   end
+
+  def price_list_options(list)
+    options = { symbols: list.symbols.join(",") }
+    options[:extended_hours] = false unless list.extended_hours
+    options[:drawn] = true if list.drawn
+    options
+  end
+
+  # With +drawn+, the day's small line beside the change.
+  def live_change_partial(drawn) = drawn ? "live_quotes/day_change" : "live_quotes/row_change"
 
   # The name tells it from a close under the pointer.
   def live_chart_point(live)

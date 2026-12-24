@@ -4,10 +4,5 @@
     <span class="market-symbol"><%= live.asset.symbol %></span>
   </td>
   <td class="asset-table-price"><%= render "live_quotes/row_price", live: live %></td>
-  <td class="asset-table-change">
-    <div class="market-day">
-      <%= render "live_quotes/row_change", live: live %>
-      <%= render "live_quotes/day_line", chart: live.day_chart %>
-    </div>
-  </td>
+  <td class="asset-table-change"><%= render "live_quotes/day_change", live: live %></td>
 </tr>

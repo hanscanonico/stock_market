@@ -22,7 +22,7 @@ class LiveQuotesController < ApplicationController
   end
 
   def list
-    @list = asked_list(extended_hours: params[:extended_hours] != "false")
+    @list = asked_list(extended_hours: params[:extended_hours] != "false", drawn: params[:drawn] == "true")
     answer_with(@list)
   end
 
@@ -85,9 +85,9 @@ class LiveQuotesController < ApplicationController
 
   private
 
-  def asked_list(extended_hours:)
+  def asked_list(**)
     symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
-    LiveQuotes::PriceList.new(Asset.where(symbol: symbols), extended_hours: extended_hours)
+    LiveQuotes::PriceList.new(Asset.where(symbol: symbols), **)
   end
 
   # Only for a member who has run this scan.
