@@ -29,16 +29,18 @@
       <% if @show.testable? %>
         <%= link_to t("assets.show.test_strategy"), new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
       <% end %>
-      <% if !user_signed_in? || can?(:create_indicator_alert, :asset) %>
-        <%= link_to t("alerts.actions.add_alert"), new_price_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
-      <% else %>
-        <%= paywall_link_to t("alerts.actions.upgrade_for_alerts"), class: "btn btn-outline btn-sm" %>
+      <% if @show.alertable? %>
+        <% if !user_signed_in? || can?(:create_indicator_alert, :asset) %>
+          <%= link_to t("alerts.actions.add_alert"), new_price_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
+        <% else %>
+          <%= paywall_link_to t("alerts.actions.upgrade_for_alerts"), class: "btn btn-outline btn-sm" %>
+        <% end %>
       <% end %>
     </div>
   </div>
 
-  <% if @show.fate_notice %>
-    <p class="alert alert-warning asset-fate"><%= @show.fate_notice %></p>
+  <% if (notice = instrument_notice(@show)) %>
+    <p class="alert alert-warning asset-fate"><%= notice %></p>
   <% end %>
 
   <div class="asset-hero">
@@ -54,7 +56,7 @@
 
     <h1 class="asset-name"><%= @show.asset.processed_name %></h1>
 
-    <%= tag.div(**live_quotes_attributes("live_quote", live_quote_instrument_path(@show.asset.symbol))) do %>
+    <%= tag.div(**instrument_quotes_attributes(@show.asset)) do %>
       <%= render "live_quotes/price", live: @show.live_price %>
     <% end %>
 

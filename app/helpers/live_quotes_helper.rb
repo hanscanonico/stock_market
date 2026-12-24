@@ -9,6 +9,10 @@ module LiveQuotesHelper
                       action: "visibilitychange@document->live-quotes#resume" } }
   end
 
+  def instrument_quotes_attributes(asset)
+    asset.retired? ? {} : live_quotes_attributes("live_quote", live_quote_instrument_path(asset.symbol))
+  end
+
   def live_list_attributes(list, url: nil)
     return {} if list.symbols.empty?
 

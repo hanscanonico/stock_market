@@ -3,6 +3,7 @@
 class Asset < ApplicationRecord
   include SymbolsNames
   include Assets::Searchable
+  include Retirable
 
   CATEGORIES = %w[stock crypto index foreign_exchange commodity interest_rate etf].freeze
   STALE_AFTER_DAYS = 10

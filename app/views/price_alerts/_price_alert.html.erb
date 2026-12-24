@@ -6,6 +6,8 @@
     <span class="alert-condition text-sm"><%= price_alert_condition(price_alert) %></span>
     <% if price_alert.reached? %>
       <span class="text-muted text-sm"><%= price_alert_outcome(price_alert) %>, <%= price_alert_moment(price_alert) %></span>
+    <% else %>
+      <%= render "indicator_alerts/retired", asset: price_alert.asset %>
     <% end %>
   </div>
 

@@ -3,6 +3,7 @@
 class IndicatorAlert < ApplicationRecord
   include Indicators::AlertConditionValidations
   include Indicators::AlertCondition
+  include QuotedAssetAlert
 
   COMPARATORS = Indicators::Comparator.names.freeze
 
@@ -13,6 +14,7 @@ class IndicatorAlert < ApplicationRecord
 
   scope :active, -> { where(active: true) }
 
+  validate :asset_still_quoted, on: :create
   validate :below_alert_quota, on: :create
   validate :readable_during_session, if: :during_session?
 
@@ -22,6 +24,12 @@ class IndicatorAlert < ApplicationRecord
     return false unless last_triggered_at
 
     Time.current < cooldown_ends_at
+  end
+
+  def refusal_to_resume
+    asset_still_quoted
+    below_alert_quota
+    errors.full_messages.to_sentence.presence
   end
 
   # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated

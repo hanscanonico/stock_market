@@ -72,7 +72,7 @@ module Arena
 
     def fetched_lately?(symbol) = quotes[symbol]&.fetched_at&.after?(FRESH_FOR.ago)
 
-    def missing = prices.each_value.select(&:without_quote?).map { |live| live.asset.symbol }
+    def missing = prices.each_value.select(&:quote_awaited?).map { |live| live.asset.symbol }
 
     # { asset id => its newest price }
     def prices

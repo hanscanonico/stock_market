@@ -2,11 +2,13 @@
 
 class IndicatorAlertsController < ApplicationController
   include QuoteRequests
+  include RetiredAssets
 
   MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
 
   before_action :authenticate_user!, except: %i[index new]
   before_action :show_what_alerts_do, only: :index, unless: :user_signed_in?
+  before_action :leave_retired_asset, only: :new
   before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
   before_action :set_alert, only: %i[destroy toggle]
 
@@ -39,7 +41,7 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def asset_options
-    @filtered_assets = Asset.in_category(params[:category]).in_name_order
+    @filtered_assets = Asset.still_quoted.in_category(params[:category]).in_name_order
     @selected_id = params[:selected].presence
     @form = params[:form] == "price_alert" ? "price_alert" : "indicator_alert"
     render partial: "asset_select", layout: false
@@ -56,8 +58,8 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def toggle
-    switched = current_user.with_lock { switch }
-    return redirect_to(indicator_alerts_path, alert: limit_reached, status: :see_other) unless switched
+    refusal = current_user.with_lock { switch }
+    return redirect_to(indicator_alerts_path, alert: refusal, status: :see_other) if refusal
 
     respond_to do |format|
       format.turbo_stream
@@ -67,16 +69,14 @@ class IndicatorAlertsController < ApplicationController
 
   private
 
-  # update_columns: a toggle must not be blocked by condition validations (e.g. a removed period).
+  # The reason it stays off, or nil. update_columns: a toggle must not be blocked by condition validations (e.g. a
+  # removed period).
   def switch
-    return false unless @indicator_alert.active? || Entitlement.alert_quota_left?(current_user)
+    refusal = @indicator_alert.refusal_to_resume unless @indicator_alert.active?
+    return refusal if refusal
 
     @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
-  end
-
-  def limit_reached
-    @indicator_alert.errors.add(:base, :alert_quota_exceeded, limit: Entitlement.active_alert_limit(current_user))
-    @indicator_alert.errors.full_messages.to_sentence
+    nil
   end
 
   def show_what_alerts_do = redirect_to(stock_alerts_path)

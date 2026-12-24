@@ -34,7 +34,7 @@ module Arena
     def alerts
       return {} unless status_succeeded? && rulebook&.symbols&.one?
 
-      asset_id = Asset.where(symbol: rulebook.symbols).pick(:id)
+      asset_id = Asset.still_quoted.where(symbol: rulebook.symbols).pick(:id)
       asset_id ? rulebook.alerts.transform_values { |condition| condition.merge("asset_id" => asset_id) } : {}
     end
 

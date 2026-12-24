@@ -37,7 +37,8 @@ module Entitlement
   end
 
   def alert_quota_left?(user)
-    within_limit?(active_alert_limit(user), user.indicator_alerts.active.count + user.price_alerts.active.count)
+    able_to_go_off = [user.indicator_alerts, user.price_alerts].map { it.active.where(asset: Asset.still_quoted) }
+    within_limit?(active_alert_limit(user), able_to_go_off.sum(&:count))
   end
 
   def saved_screener_quota_left?(user)
