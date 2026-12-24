@@ -29,6 +29,7 @@ fr:
       at_low: "Actuellement au plus bas ou en dessous, %{percent} sous le plus haut."
       between: "Actuellement %{percent} sous le plus haut."
     chart_periods: "Période du graphique"
+    day_in_progress: "%{date}, journée en cours"
     extended:
       before: "Avant l'ouverture"
       after: "Après la clôture"

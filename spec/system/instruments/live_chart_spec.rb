@@ -35,6 +35,16 @@ RSpec.describe "The chart of daily closes and the live price", :js do
     JS
   end
 
+  def name_under_the_pointer(day)
+    page.evaluate_script(<<~JS)
+      (() => {
+        const { tooltip } = window.Chart.getChart(document.querySelector(".chart-body canvas"))
+        tooltip.setActiveElements([{ datasetIndex: 0, index: #{day} }], { x: 0, y: 0 })
+        return tooltip.title
+      })()
+    JS
+  end
+
   def expect_chart(canvas = ".chart-body canvas", **figures)
     Selenium::WebDriver::Wait.new(timeout: 5).until { figures.stringify_keys <= chart(canvas).to_h }
   rescue Selenium::WebDriver::Error::TimeoutError
@@ -48,6 +58,7 @@ RSpec.describe "The chart of daily closes and the live price", :js do
     publish(live_quote("AAPL", price: 104.5))
     refresh
     expect_chart(days: %w[2026-12-22 2026-12-23], price: 104.5, shown: 53, color: "rgb(14, 92, 58)")
+    expect([51, 52].map { |day| name_under_the_pointer(day) }).to eq([["2026-12-22"], ["2026-12-23, day in progress"]])
 
     travel(1.second)
     publish(live_quote("AAPL", price: 97.25))

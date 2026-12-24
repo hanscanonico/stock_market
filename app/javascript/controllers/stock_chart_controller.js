@@ -93,6 +93,10 @@ export default class extends Controller {
       options.plugins.zoom.pan = { ...options.plugins.zoom.pan, onPanComplete: ({ chart }) => dispatch(chart) }
     }
 
+    if (this.hasLivePointTarget) {
+      options.plugins.tooltip = { ...options.plugins.tooltip, callbacks: { title: ([point]) => this.#dayName(point?.label) } }
+    }
+
     this.chart = new window.Chart(ctx, {
       type: this.typeValue || 'line',
       data,
@@ -128,6 +132,11 @@ export default class extends Controller {
     const { rising, falling } = closes.trends
     Object.assign(closes, Number(price) < Number(closes.data[0]) ? falling : rising)
     return true
+  }
+
+  #dayName(day) {
+    const { date, name } = this.livePointTarget.dataset
+    return day === date ? name : day
   }
 
   changeType(event) {
