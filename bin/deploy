@@ -26,6 +26,8 @@ echo "Waiting for app to become healthy..."
 for i in $(seq 1 30); do
   if curl -fsS http://127.0.0.1:8080/up >/dev/null 2>&1; then
     echo "Deployed and healthy."
+    # Docker's own clean-up doesn't trim this host's build cache, which grows with every deploy.
+    timeout 5m docker builder prune --force --filter until=72h 2>/dev/null | tail -1 || true
     exit 0
   fi
   sleep 2
