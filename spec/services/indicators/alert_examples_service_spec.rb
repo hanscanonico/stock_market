@@ -34,8 +34,8 @@ RSpec.describe Indicators::AlertExamplesService do
     expect(symbols(:rsi_oversold)).to eq(%w[DROP])
   end
 
-  it "leaves out stocks missing from the session" do
-    %w[DROP FELL].each { |symbol| stock_ending_with(symbol, -15.0) }
+  it "lists the stocks from A to Z, without those missing from the session" do
+    %w[FELL DROP].each { |symbol| stock_ending_with(symbol, -15.0) }
     stock_ending_with("HALTED", -15.0, last_date: session_date - 3)
 
     expect(symbols(:rsi_oversold)).to eq(%w[DROP FELL])

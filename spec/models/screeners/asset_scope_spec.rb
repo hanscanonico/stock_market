@@ -21,6 +21,13 @@ RSpec.describe Screeners::AssetScope do
     expect(described_class.for("all")).not_to include(retired)
   end
 
+  it "leaves out an asset with a single bar" do
+    listed_today = create(:stock)
+    create(:stock_value, asset: listed_today, date: Date.current)
+
+    expect(described_class.for("all")).not_to include(listed_today)
+  end
+
   describe "a watchlist" do
     let(:user) { create(:user) }
     let(:watched) { asset_with_bars_until(Date.current) }

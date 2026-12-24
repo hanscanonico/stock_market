@@ -67,6 +67,16 @@ RSpec.describe Indicators::ConditionEvaluationService do
       end
     end
 
+    context "with an indicator that loses its value once the price stops moving" do
+      before { seed_closes([*wavy_closes(30), *Array.new(20, 100)]) }
+
+      it "can't tell, rather than answer with the last value it had" do
+        answer = answer_for(condition(indicator_kind: "cci", period: 20, comparator: "is_above", threshold: -1000))
+
+        expect(answer).to have_attributes(cant_tell?: true, bar_date: latest_date, value: nil)
+      end
+    end
+
     context "with a single stored bar and a crossing condition" do
       before { seed_closes([75]) }
 
