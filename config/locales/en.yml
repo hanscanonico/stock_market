@@ -8,7 +8,7 @@ en:
     default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
     homepage:
       title: "Email alerts and screens for US stocks"
-      description: "Get an email when a US stock reaches your price, or meets a condition on its RSI, MACD or moving averages. Indicators and screens use daily closing prices."
+      description: "Get an email when a US stock reaches your price, or meets a condition on its RSI, MACD or moving averages, on daily closing prices or during the session."
     instruments:
       title: "Financial Instruments"
       description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open."
@@ -30,8 +30,8 @@ en:
     alerts:
       description: "Get an email when an asset reaches your price, or when an indicator such as RSI, MACD or a moving average meets your condition."
     screener:
-      title: "Asset Screener"
-      description: "Scan all assets for indicator conditions."
+      title: "Stock Screener by Technical Indicator"
+      description: "Find the US stocks, ETFs and coins whose RSI, MACD or moving averages meet your condition. The oversold and overbought stocks need no account."
     oversold:
       title: "Oversold Stocks: RSI Below 30"
       description: "US stocks with a 14-day RSI below 30 at the last close, lowest first, with current price and daily change. Free, with a new list after every session."
@@ -711,7 +711,7 @@ en:
   homepage:
     hero:
       headline: "Get an email when a US stock meets your conditions"
-      subtitle: "Set a price to reach, which we check every five minutes, or a condition such as the RSI falling below 30, which we check after every market close. The screener finds the stocks that already meet one."
+      subtitle: "Set a price to reach, which we check every five minutes, or a condition such as the RSI falling below 30, which we check after every market close, and during the session if you ask. The screener finds the stocks that already meet one."
       cta: "Create a free account"
       no_account: "No account needed"
       claude: "Trading fake money, its models beat the index in %{beaten} of %{finished} rounds."
@@ -1152,8 +1152,8 @@ en:
       flash:
         reopened: "You already ran this backtest on the same prices, so here it is."
   screener:
-    title: "Asset Screener"
-    subtitle: "Scan all assets for indicator conditions."
+    title: "Stock screener"
+    subtitle: "Find the stocks, ETFs, coins and other assets that meet a condition on a technical indicator, such as an RSI below 30."
     scans_remaining:
       one: "%{count} free scan left today"
       other: "%{count} free scans left today"
@@ -1241,7 +1241,7 @@ en:
     signup_link: "Sign up for free"
     alerts_signup: "Create a free account to set up alerts."
     alert_waiting: "Create a free account to save this alert. It will be waiting for you."
-    screener_signup: "Create a free account to use the Asset Screener."
+    screener_signup: "Create a free account to choose the condition and the assets yourself."
     screener_limit: "You've used your %{limit} free scans for today."
     saved_screener_limit: "You've saved your free screen."
     saved_screener_notify: "Daily new-match emails are a Pro feature."
