@@ -51,11 +51,12 @@ module Arena
 
         quoted = opening ? universe : quoted_on(universe, market: market, on: on)
         states = market.signals(quoted, rulebook.rules, on: on)
-        matches = quoted.select { |asset| rulebook.buy.all? { |rule| states[[rule, asset]] == :holds } }
+        matches = quoted.select { |asset| rulebook.buys? { |rule| states[[rule, asset]] } }
+        sold = quoted.select { |asset| rulebook.sells? { |rule| states[[rule, asset]] } }
+        ended = quoted.select { |asset| rulebook.buy_ended? { |rule| states[[rule, asset]] } }
         @verdict = Verdict.new(market: market, on: on, opening: opening,
                                matches: by_strength(matches, market: market, on: on),
-                               sell_ids: quoted.select { |asset| sell?(asset, states) }.to_set(&:id),
-                               ended_ids: quoted.select { |asset| buy_ended?(asset, states) }.to_set(&:id))
+                               sell_ids: sold.to_set(&:id), ended_ids: ended.to_set(&:id))
       end
 
       # The Arena's days include crypto weekends, when a stock sold on Friday would be bought back at Friday's close.
@@ -63,17 +64,6 @@ module Arena
       def quoted_on(universe, market:, on:)
         windows = market.windows(universe, on: on, rows: 1)
         universe.select { |asset| windows.fetch(asset).last&.date == on }
-      end
-
-      # An answer the data can't give never sells.
-      def sell?(asset, states)
-        return rulebook.sell.any? { |rule| states[[rule, asset]] == :holds } unless rulebook.sells_by_default?
-
-        buy_ended?(asset, states)
-      end
-
-      def buy_ended?(asset, states)
-        rulebook.buy.any? { |rule| states[[rule, asset]] == :does_not_hold }
       end
 
       def by_strength(assets, market:, on:)

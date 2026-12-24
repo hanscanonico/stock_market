@@ -70,6 +70,12 @@ module Arena
       sell.empty? && take_profit.nil? && !trails?
     end
 
+    # The block gives the state of a rule: :holds, :does_not_hold, or :cant_tell when the data can't say, which never
+    # trades.
+    def buys? = buy.all? { |rule| yield(rule) == :holds }
+    def sells?(&) = sells_by_default? ? buy_ended?(&) : sell.any? { |rule| yield(rule) == :holds }
+    def buy_ended? = buy.any? { |rule| yield(rule) == :does_not_hold }
+
     def limits
       LIMITS.keys.index_with { |limit| public_send(limit) }.compact
     end
@@ -85,6 +91,9 @@ module Arena
     def rules
       @rules ||= buy + sell
     end
+
+    # Whether a price is all it takes to read the rules.
+    def price_alone? = rules.all?(&:price_alone?)
 
     def rows_needed
       rules.flat_map(&:indicator_specs).map { |spec| Indicators::ConditionEvaluationService.window_for(spec) }.max || 0
