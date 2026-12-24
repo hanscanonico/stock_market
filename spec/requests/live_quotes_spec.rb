@@ -156,6 +156,16 @@ RSpec.describe "Live quotes" do
       expect(ask).not_to include("Pre-market")
     end
 
+    it "doesn't make the page late for the opening" do
+      travel_to closing + 17.5.hours - 45.seconds
+      hours = { opens_at: closing + 12.hours, closes_at: closing + 1.day }
+      publish(live_quote("AAPL", at: closing, opens_at: closing + 17.5.hours, closes_at: closing + 21.hours,
+                                 extended: extended_hours.with(**hours)))
+
+      ask
+      expect(next_update).to eq(45)
+    end
+
     it "is absent while there is none, and the page still comes back for the first one", :aggregate_failures do
       publish_closed
 

@@ -59,6 +59,7 @@ RSpec.describe LiveQuotes::Board do
     it "stays until the first one of the next day, whose hours are already known" do
       hours = { opens_at: after_hours.opens_at + 1.day, closes_at: after_hours.closes_at + 1.day }
       publish(live_quote("AAPL", extended: extended_hours.with(**hours)))
+      publish(live_quote("AAPL", extended: after_hours))
 
       expect(kept).to eq(after_hours.with(**hours))
     end

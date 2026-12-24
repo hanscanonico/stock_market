@@ -99,7 +99,7 @@ module LiveQuotes
       return WITHOUT_A_QUOTE if @quote.nil?
       return WHILE_TRADING if @quote.trading?(@now)
 
-      @quote.extended_trading?(@now) ? WHILE_EXTENDED : until_the_opening
+      until_the_opening.clamp(..(@quote.extended_trading?(@now) ? WHILE_EXTENDED : WHEN_CLOSED))
     end
 
     private
