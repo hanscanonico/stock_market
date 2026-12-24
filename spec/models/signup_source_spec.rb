@@ -40,6 +40,7 @@ RSpec.describe SignupSource do
       expect(visit_source(referrer: "https://vantage-ledger.com/")).to be_nil
       expect(visit_source(referrer: nil)).to be_nil
       expect(visit_source(referrer: "not a url")).to be_nil
+      expect(visit_source(referrer: "mailto:foo")).to be_nil
     end
 
     it "returns nothing for a utm_source that is blank or not a string", :aggregate_failures do

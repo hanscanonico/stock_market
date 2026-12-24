@@ -85,7 +85,7 @@ class SavedScreenersController < ApplicationController
     @toggle_attributes ||= begin
       attrs = toggle_params.to_h.to_h do |key, value|
         [key.to_sym, SavedScreener.type_for_attribute(key).cast(value)]
-      end
+      end.compact
       attrs[:notify] = false if attrs[:notify] && cannot?(:notify_saved_screener, :asset)
       attrs
     end

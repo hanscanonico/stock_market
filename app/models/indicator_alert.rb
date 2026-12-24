@@ -18,6 +18,7 @@ class IndicatorAlert < ApplicationRecord
   validate :below_alert_quota, on: :create
   validate :readable_during_session, if: :during_session?
 
+  validates :repeat, :during_session, inclusion: { in: [true, false] }
   validates :cooldown_hours, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 720 }
 
   def in_cooldown?

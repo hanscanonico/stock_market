@@ -34,7 +34,7 @@ class SignupSource < Data.define(:source, :medium, :campaign, :landing_path)
 
   def self.referrer_host(referrer)
     URI.parse(referrer.to_s).host
-  rescue URI::InvalidURIError
+  rescue URI::Error
     nil
   end
 

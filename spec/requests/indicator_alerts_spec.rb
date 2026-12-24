@@ -204,6 +204,19 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "GET /indicator_alerts/new with a period too large to store" do
+    it "does not say the alert is filled in" do
+      sign_in user
+      macd = { indicator_kind: "macd", output: "macd", comparator: "is_above", threshold: "1" }
+
+      get new_indicator_alert_path(macd)
+      expect(response.body).to include("Filled in for you")
+
+      get new_indicator_alert_path(macd.merge(period: 2**31))
+      expect(response.body).not_to include("Filled in for you")
+    end
+  end
+
   describe "POST /indicator_alerts with an invalid alert" do
     let(:invalid_params) do
       { indicator_alert: { asset_id: create(:stock).id, indicator_kind: "rsi", period: 14, output: "value",
@@ -250,6 +263,46 @@ RSpec.describe "IndicatorAlerts" do
     end
 
     before { sign_in user }
+
+    context "with a period too large to store on indicators that take none" do
+      let(:too_large) { 2**31 }
+
+      it "names the period, on both sides of the condition", :aggregate_failures do
+        post_alert(indicator_kind: "macd", output: "macd", period: too_large)
+        expect(error_messages).to eq(["Period is invalid"])
+
+        post_alert(threshold: "", compare_kind: "price", compare_period: -too_large - 1)
+        expect(error_messages).to eq(["Comparison period is invalid"])
+      end
+
+      it "saves the largest one that fits" do
+        post_alert(indicator_kind: "macd", output: "macd", period: too_large - 1)
+
+        expect(IndicatorAlert.last.period).to eq(too_large - 1)
+      end
+    end
+
+    context "with a period too large to store on an indicator that takes one" do
+      it "only says what the indicator accepts", :aggregate_failures do
+        post_alert(period: 2**31)
+
+        expect(error_messages.size).to eq(1)
+        expect(error_messages.first).to start_with("Period must be a whole number between")
+      end
+    end
+
+    context "with a checkbox sent blank" do
+      it "names it in English and in French, saving nothing", :aggregate_failures do
+        expect { post_alert(repeat: "") }.not_to change(IndicatorAlert, :count)
+        expect(error_messages).to eq(["Repeat is not included in the list"])
+
+        expect { post_alert(during_session: "", headers: french) }.not_to change(IndicatorAlert, :count)
+        expect(error_messages).to eq(["Vérifier pendant la séance ne fait pas partie des choix proposés"])
+
+        post_alert(repeat: "", headers: french)
+        expect(error_messages).to eq(["Répéter ne fait pas partie des choix proposés"])
+      end
+    end
 
     context "without an asset" do
       it "says so in English and in French", :aggregate_failures do

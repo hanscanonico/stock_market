@@ -16,6 +16,7 @@ module Indicators
       validate :compare_kind_is_alertable
       validate :compare_output_valid_for_kind
       validate :compare_period_valid_for_kind
+      validate :periods_fit_their_columns
       validate :exactly_one_right_branch
       validates :threshold, numericality: true, allow_nil: true
       validate :threshold_fits_column if self < ApplicationRecord
@@ -87,6 +88,17 @@ module Indicators
       return if periods.cover?(public_send(attribute))
 
       errors.add(attribute, :period_out_of_range, min: periods.min, max: periods.max)
+    end
+
+    # Only an indicator that takes a period has its range checked, but one sent for another, or for the price, is
+    # stored all the same.
+    def periods_fit_their_columns
+      %i[period compare_period].each do |attribute|
+        next if errors.include?(attribute)
+        next if self.class.type_for_attribute(attribute).serializable?(public_send(attribute))
+
+        errors.add(attribute, :invalid)
+      end
     end
 
     def threshold_fits_column
