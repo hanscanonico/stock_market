@@ -24,6 +24,14 @@ en:
     time: "%{date}, %{time} %{place}"
     place: "in %{city}"
     since: "since the previous close"
+    largest:
+      fall_so_far: "If the day ended here, it would be its largest one-day fall since %{since}."
+      rise_so_far: "If the day ended here, it would be its largest one-day rise since %{since}."
+      fall: "Its largest one-day fall since %{since}."
+      rise: "Its largest one-day rise since %{since}."
+      day: "%{date} (%{change})"
+      start: "our data starts, in %{month}"
+      month: "%B %Y"
     daily: "The statistics and the indicators below use daily closes. The latest is %{price}, on %{date}."
     year_range:
       at_high: "Now at or above the high."

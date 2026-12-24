@@ -64,6 +64,13 @@ module LiveQuotes
       @change = quoted? ? @quote.change(points: asset.rate?).round(2) : asset.daily_change
     end
 
+    # Only if our closes miss no day since. Those of currencies and futures end at other hours than the source's day.
+    def largest_since
+      return @largest_since if defined?(@largest_since)
+
+      @largest_since = (Assets::LargestMoveSinceService.call(asset: asset, change: change, on: date) if day_compared?)
+    end
+
     def day_chart
       return @day_chart if defined?(@day_chart)
 
@@ -113,6 +120,12 @@ module LiveQuotes
     end
 
     private
+
+    def day_compared?
+      return false unless asset.traded_on_an_exchange? || asset.category == "crypto"
+
+      quoted? ? day_in_progress.present? : date.present? && date >= Asset.stale_cutoff
+    end
 
     def split_today?
       asset.traded_by_ticker? && !SAME_SCALE.cover?(@quote.previous_close / asset.current_price)
