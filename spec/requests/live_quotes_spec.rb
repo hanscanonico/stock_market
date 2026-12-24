@@ -223,6 +223,41 @@ RSpec.describe "Live quotes" do
     end
   end
 
+  describe "the next session in New York" do
+    let(:evening) { Time.utc(2026, 12, 24, 19, 30) }
+    let(:reopening) { "The next regular session opens on Monday, December 28 at 9:30 AM." }
+
+    def publish_closed(symbol, **) = publish(live_quote(symbol, at: 90.minutes.ago, closes_at: 90.minutes.ago, **))
+
+    it "is announced once a share's session is over, also after its close is stored", :aggregate_failures do
+      publish_closed("AAPL")
+      expect(ask).to include(reopening)
+      expect(ask("/fr/instruments/AAPL/live-quote")).to include("La prochaine séance normale ouvre le lundi 28 décembre à 15:30, heure de Paris.")
+
+      apple.update!(current_price_date: Date.new(2026, 12, 24))
+      expect(ask).to include("Daily close, Dec 24, 2026").and include(reopening)
+    end
+
+    it "stays out of a usual session" do
+      travel_to Time.utc(2026, 12, 28, 16)
+      publish(live_quote("AAPL"))
+
+      expect(ask).not_to include("regular session")
+    end
+
+    it "covers the main US indexes, and no market with other hours or holidays", :aggregate_failures do
+      { "^GSPC" => :index, "^VIX" => :index, "^TNX" => :interest_rate, "GC=F" => :commodity }.each do |symbol, type|
+        create(type, symbol: symbol, currency: "USD")
+        publish_closed(symbol)
+      end
+      create(:stock, symbol: "HSBA.L", currency: "GBP")
+      publish_closed("HSBA.L", zone: "Europe/London")
+
+      announced = %w[^GSPC ^VIX ^TNX GC=F HSBA.L].select { |symbol| ask("/instruments/#{CGI.escape(symbol)}/live-quote").include?("regular session") }
+      expect(announced).to eq(%w[^GSPC])
+    end
+  end
+
   describe "the futures of an index" do
     let(:closing) { Time.utc(2026, 12, 23, 21) }
 

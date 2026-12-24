@@ -67,17 +67,17 @@ RSpec.describe "Markets today" do
     end
 
     it "says after a close which day it opens again, past a holiday", :aggregate_failures do
-      expect(hours_at("2026-12-24 13:30")).to eq("New York is closed on Friday, December 25, for Christmas. The next regular session in New York opens on Monday, December 28 at 9:30 AM.")
+      expect(hours_at("2026-12-24 13:30")).to eq("New York is closed on Friday, December 25, for Christmas. The next regular session opens on Monday, December 28 at 9:30 AM.")
       expect(hours_at("2026-12-28 16:30")).to eq("The next regular session in New York opens on Tuesday, December 29 at 9:30 AM.")
     end
 
     it "gives French readers the time in Paris, also between the clock changes of the two cities", :aggregate_failures do
-      expect(hours_at("2026-12-24 13:30", "/fr/markets-today")).to eq("La Bourse de New York est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale à New York ouvre le lundi 28 décembre à 15:30, heure de Paris.")
+      expect(hours_at("2026-12-24 13:30", "/fr/markets-today")).to eq("La Bourse de New York est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale ouvre le lundi 28 décembre à 15:30, heure de Paris.")
       expect(hours_at("2027-03-15 08:00", "/fr/markets-today")).to eq("La prochaine séance normale à New York ouvre le lundi 15 mars à 14:30, heure de Paris.")
     end
 
     it "says before a short day that it ends early", :aggregate_failures do
-      expect(hours_at("2027-11-25 18:00")).to eq("New York is closed on Thursday, November 25, for Thanksgiving. The next regular session in New York opens on Friday, November 26 at 9:30 AM. It ends early, at 1:00 PM.")
+      expect(hours_at("2027-11-25 18:00")).to eq("New York is closed on Thursday, November 25, for Thanksgiving. The next regular session opens on Friday, November 26 at 9:30 AM. It ends early, at 1:00 PM.")
       expect(hours_at("2027-11-26 08:00", "/fr/markets-today")).to eq("La prochaine séance normale à New York ouvre le vendredi 26 novembre à 15:30, heure de Paris. Elle se termine plus tôt, à 19:00.")
     end
 
@@ -94,7 +94,7 @@ RSpec.describe "Markets today" do
 
     it "names every holiday in both languages", :aggregate_failures do
       NewYorkSession::HOLIDAYS.values.uniq.product(%i[en fr]).each do |name, locale|
-        expect(I18n.exists?("current_markets.new_york.holidays.#{name}", locale)).to be(true), "#{name} in #{locale}"
+        expect(I18n.exists?("new_york_hours.holidays.#{name}", locale)).to be(true), "#{name} in #{locale}"
       end
     end
   end

@@ -119,6 +119,13 @@ module LiveQuotes
       extended if [extended.at, @now].map { it.in_time_zone(zone).to_date }.uniq.one?
     end
 
+    # The other markets have holidays that we don't know, and rates and futures have other hours.
+    def new_york
+      return unless zone_of_new_york? && (asset.traded_by_ticker? || IndexFutures::INDEXES.include?(asset.symbol))
+
+      NewYorkSession.current_or_next(@now)
+    end
+
     def extended_change = (((extended.price / (extended.base || @quote.price)) - 1) * 100).round(2)
 
     # Never for a symbol that is no longer quoted, so that no page asks for it.
@@ -145,6 +152,8 @@ module LiveQuotes
     end
 
     private
+
+    def zone_of_new_york? = @quote&.zone == NewYorkSession::ZONE.tzinfo.name
 
     # Once the close is stored, the change is that of closes adjusted for dividends, unlike the source's previous one.
     def charted_quote
