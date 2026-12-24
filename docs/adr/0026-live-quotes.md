@@ -32,6 +32,9 @@ many requests could get the server refused.
 - **The day's change is measured from the last session's close.** The source's `chartPreviousClose` is two sessions
   old for about one index in three, the S&P 500 included. Its `fulldayPrice` less `fulldayChange` is exact, as
   long as both describe the session: for shares they follow the extended hours, and for coins the last 24 hours.
+- **A move of 1% or more is compared with the asset's own past**: "its largest one-day fall since" a date, if that date is
+  a month old or more. Over a month of sessions that was 4% of the instruments on most days, and over a quarter on the
+  two days when the whole market moved. It waits until the close of the day before is stored, or it would skip that day.
 - **A browser that opens a page has its prices asked for at once**, before the page's scripts run: most visits
   are the first in half an hour, and find no quote. Browsers send `Sec-Fetch-Dest: document` for a page.
   The page then asks again every second until they are there. If this first request fails, the page is served

@@ -24,6 +24,14 @@ fr:
     time: "%{date}, %{time} %{place}"
     place: "à %{city}"
     since: "depuis la clôture précédente"
+    largest:
+      fall_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte baisse en un jour depuis le %{since}."
+      rise_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte hausse en un jour depuis le %{since}."
+      fall: "Sa plus forte baisse en un jour depuis le %{since}."
+      rise: "Sa plus forte hausse en un jour depuis le %{since}."
+      day: "%{date} (%{change})"
+      start: "début de nos données, en %{month}"
+      month: "%B %Y"
     daily: "Les statistiques et les indicateurs ci-dessous reposent sur les clôtures quotidiennes. La dernière est de %{price}, le %{date}."
     year_range:
       at_high: "Actuellement au plus haut ou au-dessus."
