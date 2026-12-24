@@ -25,15 +25,17 @@ end
 
 Capybara.javascript_driver = :selenium_chrome_headless
 
-# Capybara 3.40 resets sessions by clearing storage for origin "*", which Chrome 158 rejects as
-# an invalid URL; the app under test only ever runs on Capybara's own server origin.
-module ChromeStorageResetOrigin
+# Capybara 3.40 resets a session by clearing the storage of the origin "*", which Chrome 158 refuses. It also keeps
+# service workers, whose update check, a second or more after a page, reaches the server during the next examples.
+module ChromeStorageReset
   def execute_cdp(cmd, **args)
-    args = args.merge(origin: "http://#{Capybara.server_host}:#{Capybara.server_port}") if args[:origin] == "*"
-    super
+    return super unless args[:origin] == "*"
+
+    super(cmd, **args, origin: "http://#{Capybara.server_host}:#{Capybara.server_port}",
+                       storageTypes: "#{args[:storageTypes]},service_workers")
   end
 end
-Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageResetOrigin)
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageReset)
 
 # Chart panes render after a round-trip plus a Chartkick draw; 5s avoids per-call `wait:` overrides.
 Capybara.default_max_wait_time = 5
