@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { fullDate } from "chart_calendar"
 import { loadChartJs } from "chart_js_loader"
 
 // Redrawing a century of daily closes keeps a phone busy for a third of a second.
@@ -6,7 +7,7 @@ const LONG_HISTORY = 5000
 const REST_BETWEEN_REDRAWS = 60 * 1000
 
 export default class extends Controller {
-  static targets = ["canvas", "status", "livePoint"]
+  static targets = ["canvas", "status", "livePoint", "reset"]
   static values = {
     data: Object,
     url: String,
@@ -81,27 +82,24 @@ export default class extends Controller {
   }
 
   createChart(data) {
-    const ctx = this.canvasTarget.getContext('2d')
-    const options = this.optionsValue || {}
+    const options = this.optionsValue
 
     if (options.plugins?.zoom) {
-      const dispatch = (chart) => {
-        const { min, max } = chart.scales.x
-        window.dispatchEvent(new CustomEvent("price-chart:zoom", { detail: { min, max } }))
-      }
-      options.plugins.zoom.zoom = { ...options.plugins.zoom.zoom, onZoomComplete: ({ chart }) => dispatch(chart) }
-      options.plugins.zoom.pan = { ...options.plugins.zoom.pan, onPanComplete: ({ chart }) => dispatch(chart) }
+      const { zoom, pan } = options.plugins.zoom
+      zoom.onZoomComplete = pan.onPanComplete = () => this.#announceZoom()
     }
 
     if (this.hasLivePointTarget) {
-      options.plugins.tooltip = { ...options.plugins.tooltip, callbacks: { title: ([point]) => this.#dayName(point?.label) } }
+      options.plugins.tooltip = { callbacks: { title: ([point]) => point && this.#dayName(point.label) } }
     }
 
-    this.chart = new window.Chart(ctx, {
-      type: this.typeValue || 'line',
-      data,
-      options: options
-    })
+    this.chart = new window.Chart(this.canvasTarget, { type: this.typeValue || "line", data, options })
+  }
+
+  #announceZoom() {
+    const { min, max } = this.chart.scales.x
+    if (this.hasResetTarget) this.resetTarget.hidden = !this.chart.isZoomedOrPanned()
+    window.dispatchEvent(new CustomEvent("price-chart:zoom", { detail: { min, max } }))
   }
 
   livePointTargetConnected() {
@@ -135,8 +133,8 @@ export default class extends Controller {
   }
 
   #dayName(day) {
-    const { date, name } = this.livePointTarget.dataset
-    return day === date ? name : day
+    const { date, note } = this.livePointTarget.dataset
+    return day === date && note ? `${fullDate(day)}, ${note}` : fullDate(day)
   }
 
   changeType(event) {
@@ -171,10 +169,12 @@ export default class extends Controller {
   }
 
   resetZoom() {
-    if (this.chart) {
-      this.chart.resetZoom()
-      window.dispatchEvent(new CustomEvent("price-chart:zoom-reset"))
-    }
+    if (!this.chart) return
+
+    // The button is about to go, and the keyboard's place on the page would go with it.
+    if (document.activeElement === this.resetTarget) this.element.querySelector("[data-chart-type].active").focus()
+    this.chart.resetZoom()
+    window.dispatchEvent(new CustomEvent("price-chart:zoom-reset"))
   }
 
   disconnect() {

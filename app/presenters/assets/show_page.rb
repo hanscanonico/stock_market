@@ -7,7 +7,8 @@ module Assets
     SEO_DESCRIPTION_LENGTH = 155
     GUIDES_SHOWN = 4
     VOLUME_SHARE = 0.02
-    OWN_AXES = { "interest_rate" => "rate_axis", "index" => "index_axis" }.freeze
+    DAYS_IN_PAGE = 400
+    OWN_UNITS = { "interest_rate" => "rate", "index" => "index" }.freeze
     ELIDING_INITIAL = /\A[aeiouhàâäéèêëîïôöùûü]/i # French "de" → "d'" before a vowel or mute h
 
     attr_reader :range
@@ -42,9 +43,7 @@ module Assets
     end
 
     def chart_options
-      @chart_options ||= Charts::OptionsBuilderService.call(
-        title: chart_title, y_axis_label: y_axis_label, number_format: number_format
-      )
+      @chart_options ||= Charts::OptionsBuilderService.call(number_format: number_format)
     end
 
     def why_no_chart
@@ -57,6 +56,9 @@ module Assets
     end
 
     def ever_priced? = priced_between.any?
+
+    # Thousands of days would hold the page back.
+    def chart_in_page? = @window.bar_count <= DAYS_IN_PAGE
 
     def comparison_stats
       return unless comparison_asset && converted_comparison_values.present?
@@ -188,7 +190,10 @@ module Assets
     def settings_title = I18n.t("assets.show.chart_settings.#{convertible? ? 'with_currency' : 'title'}")
     def first_year = priced_between.first.year
 
-    def chart_heading = I18n.t(asset.rate? ? "instrument_prices.chart.rate_heading" : "assets.show.price_chart")
+    def chart_heading = chart_name(:heading)
+
+    # Names the chart by itself, for a visitor who hears the page.
+    def chart_label = chart_name(:label)
 
     private
 
@@ -201,27 +206,22 @@ module Assets
       @priced_between ||= asset.asset_values.pick("MIN(date)", "MAX(date)").compact
     end
 
-    def chart_title
-      title = I18n.t("instrument_prices.chart.#{asset.rate? ? 'rate_title' : 'title'}", symbol: asset.symbol)
-      compared? ? "#{title} vs #{comparison_asset.symbol}" : title
+    def chart_name(part)
+      return I18n.t("instrument_prices.chart.#{own_unit || 'price'}.#{part}", symbol: asset.symbol) unless compared?
+
+      I18n.t("instrument_prices.chart.#{comparing_rates? ? 'rates_compared' : 'compared'}",
+             first: asset.symbol, second: comparison_asset.symbol)
     end
 
     # Without a price of the other asset in the period, the chart draws this one alone.
     def compared? = comparison_asset && comparison_asset_values.present?
 
     # Converted into another currency, an index is an amount of money again.
-    def own_axis = (OWN_AXES[asset.category] if price_currency == asset.currency)
-
-    def y_axis_label
-      return I18n.t("instrument_prices.chart.#{comparing_rates? ? 'rate_axis' : 'comparison_axis'}") if compared?
-
-      unit = ApplicationHelper::CURRENCY_UNITS.fetch(price_currency, price_currency)
-      I18n.t("instrument_prices.chart.#{own_axis || 'price_axis'}", unit: unit)
-    end
+    def own_unit = (OWN_UNITS[asset.category] if price_currency == asset.currency)
 
     def number_format
       return Charts::NumberFormat::PERCENT if compared? || asset.rate?
-      return Charts::NumberFormat::PLAIN if own_axis
+      return Charts::NumberFormat::PLAIN if own_unit
 
       Charts::NumberFormat.money(price_currency || "USD", decimals: price_decimals)
     end

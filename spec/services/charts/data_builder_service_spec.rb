@@ -51,12 +51,12 @@ RSpec.describe Charts::DataBuilderService do
       end
 
       it "circles each day of a short period, and draws a longer one as a plain line" do
-        radii = [40, 41].map do |days|
+        radii = [10, 11].map do |days|
           values = Array.new(days) { |day| build_stubbed(:stock_value, asset: stock, date: Date.new(2026, 1, 1) + day, close: 100) }
           described_class.call(asset: stock, asset_values: values)[:datasets].sole[:pointRadius]
         end
 
-        expect(radii).to eq([nil, 0])
+        expect(radii).to eq([3, nil])
       end
 
       it "colors a line of one day, or of none, emerald", :aggregate_failures do

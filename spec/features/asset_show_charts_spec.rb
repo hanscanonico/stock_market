@@ -16,11 +16,11 @@ RSpec.describe "Asset Show Charts", :js do
   it "renders the price chart, type toggles and hidden panes", :aggregate_failures do
     expect(page).to have_css("[data-controller~='stock-chart'] canvas[data-stock-chart-target='canvas']")
     container = find("[data-controller~='stock-chart']")
-    expect(container["data-stock-chart-url-value"]).to eq(chart_instrument_path(stock.symbol))
+    expect(JSON.parse(container["data-stock-chart-data-value"])["labels"].size).to eq(60)
 
     expect(page).to have_button(I18n.t("shared.chart.line"))
     expect(page).to have_button(I18n.t("shared.chart.bar"))
-    expect(page).to have_button(I18n.t("shared.chart.reset_zoom"))
+    expect(page).to have_no_button(I18n.t("shared.chart.reset_zoom"))
 
     expect(page).to have_css(".macd-pane[hidden]", visible: :hidden)
     expect(page).to have_css(".rsi-pane[hidden]", visible: :hidden)

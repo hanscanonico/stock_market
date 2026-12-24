@@ -11,7 +11,7 @@ RSpec.describe "The wheel turned over a price chart", :js do
   end
 
   def chart = find(".chart-body canvas")
-  def days_in_view = page.evaluate_script("((x) => x.max - x.min + 1)(#{PriceChartDatasets::CHART_JS}.scales.x)")
+  def days_in_view = read_price_chart("chart.scales.x.max - chart.scales.x.min + 1")
   def position = page.evaluate_script("Math.round(scrollY)")
   def pointer = page.driver.browser.action
   def on_chart = Selenium::WebDriver::WheelActions::ScrollOrigin.element(chart.native)
@@ -30,5 +30,37 @@ RSpec.describe "The wheel turned over a price chart", :js do
 
     eventually(be < 60) { days_in_view }
     expect(position).to eq(start)
+  end
+
+  it "offers the way back to the whole period, once zoomed in only", :aggregate_failures do
+    expect(page).to have_no_button("Reset Zoom")
+    pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
+
+    click_button "Reset Zoom"
+    eventually(eq(60)) { days_in_view }
+    expect(page).to have_no_button("Reset Zoom")
+  end
+
+  context "with the narrowest screen, in French" do
+    before { emulate_width(320) }
+    after { clear_emulated_width }
+
+    it "keeps the way back inside the card" do
+      visit instrument_path("AAPL", locale: :fr)
+      page.scroll_to(chart, align: :center)
+      price_chart_id
+      pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
+
+      edges = [find_button("Annuler le zoom"), find(".chart-container")].map { |element| element.evaluate_script("this.getBoundingClientRect().right") }
+      expect(edges.first).to be < edges.last
+    end
+  end
+
+  it "keeps the keyboard beside the chart once the zoom is reset", :aggregate_failures do
+    pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
+    find_button("Reset Zoom").send_keys(:enter)
+
+    eventually(eq(60)) { days_in_view }
+    expect(page.evaluate_script("document.activeElement.textContent")).to eq("Line")
   end
 end

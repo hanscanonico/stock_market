@@ -272,6 +272,15 @@
   margin-top: var(--space-8);
 }
 
+.simulation-chart-card .chart-container {
+  --chart-inset: 0;
+
+  border: 0;
+  margin: 0;
+}
+
+.simulation-chart-card .chart-body { padding-block: 0; }
+
 .simulation-chart-card h2 {
   color: var(--ink);
   margin-bottom: var(--space-6);

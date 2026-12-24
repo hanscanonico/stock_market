@@ -101,6 +101,7 @@ RSpec.describe "The figures of the charts", :js do
             const dataset = chart.data.datasets[datasetIndex]
             dataset.data = [value, ...dataset.data.slice(1)]
             chart.update()
+            chart.tooltip.setActiveElements([], { x: 0, y: 0 })
             chart.tooltip.setActiveElements([{ datasetIndex, index: 0 }], { x: 0, y: 0 })
             chart.update()
             return chart.tooltip.body[0]?.lines[0] ?? null

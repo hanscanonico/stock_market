@@ -163,8 +163,8 @@ module Investments
       {
         labels: chart_data[:labels],
         datasets: [
-          series(:cumulative_invested, chart_data[:cumulative_invested], "rgb(75, 192, 192)"),
-          series(:portfolio_value, chart_data[:portfolio_values], "rgb(46, 204, 113)")
+          series(:cumulative_invested, chart_data[:cumulative_invested], Charts::OptionsBuilderService::INK_MUTED),
+          series(:portfolio_value, chart_data[:portfolio_values], Charts::OptionsBuilderService::EMERALD)
         ]
       }
     end

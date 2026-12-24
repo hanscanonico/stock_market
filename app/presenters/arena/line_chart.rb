@@ -4,7 +4,7 @@ module Arena
   # Chart.js payloads for the Arena's line charts. A colour belongs to an entity, whatever its rank;
   # the set is checked for colour-blind separation on --paper-soft.
   module LineChart
-    BENCHMARK_COLOR = "#5A5752" # --ink-muted
+    BENCHMARK_COLOR = Charts::OptionsBuilderService::INK_MUTED
     EVEN_SPLIT_COLOR = "#C27A12"
     AGENT_COLOR = Charts::OptionsBuilderService::EMERALD
     WINNER_COLOR = "#0A0A0A" # --ink: no other hue stays apart from all of the set
@@ -23,16 +23,15 @@ module Arena
       STRATEGY_COLORS.fetch(strategy_key, AGENT_COLOR)
     end
 
-    # The axis gives each label the same width, so days without a value have to keep their place.
+    # The axis gives each day the same width, so days without a value have to keep their place.
     def every_day(dates) = (dates.min..dates.max).to_a
 
     def payload(dates, lines)
-      { labels: dates.map { |date| I18n.l(date, format: :chart) }, datasets: lines }
+      { labels: dates.map(&:iso8601), datasets: lines }
     end
 
     def line(label, points, color: AGENT_COLOR)
-      { label: label, data: points, borderColor: color, backgroundColor: color, borderWidth: 2, pointRadius: 0,
-        pointHoverRadius: 4, spanGaps: true }
+      { label: label, data: points, borderColor: color, spanGaps: true }
     end
 
     def winner(agent, points)
@@ -48,11 +47,7 @@ module Arena
     end
 
     def options(format, y_axis: {})
-      { responsive: true, maintainAspectRatio: false, locale: LOCALES.fetch(I18n.locale),
-        interaction: { mode: "index", intersect: false },
-        scales: { x: { grid: { display: false }, ticks: { maxTicksLimit: 8, maxRotation: 0, autoSkipPadding: 16 } },
-                  y: { ticks: { format: format, maxTicksLimit: 6 } }.merge(y_axis) },
-        plugins: { legend: { position: "bottom", labels: { usePointStyle: true, pointStyle: "line" } } } }
+      { locale: LOCALES.fetch(I18n.locale), scales: { y: { ticks: { format: format } }.merge(y_axis) } }
     end
   end
 end

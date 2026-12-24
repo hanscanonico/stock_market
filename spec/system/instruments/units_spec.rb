@@ -27,9 +27,8 @@ RSpec.describe "The unit of each kind of instrument" do
   def hero = find(".asset-hero").text.squish
   def returns = all(".returns-value").map { |value| value.text.squish }
   def statistics = all(".stat-list").last.all("dd").map { |value| value.text.squish }
-  def chart = JSON.parse(find("[data-stock-chart-options-value]", visible: :all)["data-stock-chart-options-value"])
-  def axis = chart.dig("scales", "y", "title", "text")
-  def chart_title = chart.dig("plugins", "title", "text")
+  def chart_heading = find("h2.chart-title").text
+  def chart_label = find(".chart-body canvas")["aria-label"]
 
   it "shows an interest rate in percent and its changes in points", :aggregate_failures do
     seed(:interest_rate, "^TNX", "USD", base: 4, high: 5.31, before_last: 4.98, last: 5.01)
@@ -39,7 +38,7 @@ RSpec.describe "The unit of each kind of instrument" do
     expect(returns.last(2)).to eq(["+1.01 pt", "—"])
     expect(page).to have_css(".returns-value.positive", text: "+1.01")
     expect(statistics).to eq(["4.00%", "5.01%", "+1.01 pt"])
-    expect([chart_title, axis]).to eq(["^TNX Rate Chart", "Rate (%)"])
+    expect([chart_heading, chart_label]).to eq(["Rate Chart", "^TNX Rate Chart"])
     expect(find(".asset-hero")).to have_no_text("$")
   end
 
@@ -75,7 +74,7 @@ RSpec.describe "The unit of each kind of instrument" do
 
     expect(hero).to include("$1.0681", "▲ +0.11%", "$1.0669 to $1.2018", "11.12% below the high")
     expect(statistics).to eq(["$1.1965", "$1.0681", "-$0.1284", "-10.73%"])
-    expect(axis).to eq("Price ($)")
+    expect(chart_heading).to eq("Price Chart")
   end
 
   it "names the chart of a rate and of a pair in French", :aggregate_failures do
@@ -83,21 +82,19 @@ RSpec.describe "The unit of each kind of instrument" do
     seed(:foreign_exchange, "USDJPY=X", "JPY", base: 160, high: 163, before_last: 160.2, last: 160.35)
 
     visit "/fr/instruments/%5ETNX"
-    expect([chart_title, axis]).to eq(["Taux ^TNX", "Taux (%)"])
-    expect(find("h2.chart-title").text).to eq("Graphique du taux")
+    expect([chart_heading, chart_label]).to eq(["Graphique du taux", "Taux ^TNX"])
     visit "/fr/instruments/USDJPY=X"
-    expect(find("h2.chart-title").text).to eq("Graphique des prix")
-    expect([chart_title, axis]).to eq(["Cours de USDJPY=X", "Cours (¥)"])
+    expect([chart_heading, chart_label]).to eq(["Graphique des prix", "USDJPY=X, graphique des prix"])
     expect(statistics.third).to eq("¥0.35")
   end
 
-  it "counts a converted index in money, on its axis too", :aggregate_failures do
+  it "counts a converted index in money, over its chart too", :aggregate_failures do
     seed(:foreign_exchange, "EURUSD=X", "USD", base: 1.25, high: 1.25, before_last: 1.25, last: 1.25)
     seed(:index, "^GSPC", "USD", base: 5000, high: 6000, before_last: 5900, last: 5950)
     login_as(create(:user, :pro), scope: :user)
     visit "/instruments/%5EGSPC?display_currency=EUR"
 
-    expect(axis).to eq("Price (€)")
+    expect(chart_heading).to eq("Price Chart")
     expect(statistics.first(3)).to eq(["€4,000.00", "€4,760.00", "€760.00"])
   end
 
@@ -107,7 +104,7 @@ RSpec.describe "The unit of each kind of instrument" do
 
     expect(hero).to include("8,221.56", "▲ +0.82%", "8,000.00 à 8,726.03")
     expect(find(".asset-hero")).to have_no_text("€")
-    expect(axis).to eq("Points")
+    expect(chart_heading).to eq("Niveau de l'indice, en points")
   end
 
   it "offers to convert an index, but not a rate", :aggregate_failures do

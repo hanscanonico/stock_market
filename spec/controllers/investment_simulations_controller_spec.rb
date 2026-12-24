@@ -85,7 +85,6 @@ RSpec.describe InvestmentSimulationsController do
         }
 
         expect(assigns(:sim).chart_options).to be_present
-        expect(assigns(:sim).chart_options[:plugins][:title][:text]).to include("Investment Growth")
       end
     end
 
@@ -126,7 +125,7 @@ RSpec.describe InvestmentSimulationsController do
         expect(result[:comparison][:total_invested]).to be_positive
       end
 
-      it "includes comparison in chart title" do
+      it "names both assets for a visitor who can't see the chart" do
         get :index, params: {
           asset_symbol: main_stock.symbol,
           comparison_asset_symbol: comparison_stock.symbol,
@@ -134,10 +133,7 @@ RSpec.describe InvestmentSimulationsController do
           start_date: 2.months.ago.to_date.to_s
         }
 
-        chart_options = assigns(:sim).chart_options
-        title = chart_options[:plugins][:title][:text]
-        expect(title).to include("Main Stock")
-        expect(title).to include("Comparison Stock")
+        expect(assigns(:sim).chart_label).to include("Main Stock").and include("Comparison Stock")
       end
     end
 

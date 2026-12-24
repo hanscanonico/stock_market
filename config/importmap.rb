@@ -4,6 +4,9 @@
 
 pin "application"
 pin "chart_js_loader"
+pin "chart_style"
+pin "chart_calendar"
+pin "chart_figures"
 pin "@hotwired/turbo-rails", to: "turbo.min.js"
 pin "@hotwired/stimulus", to: "stimulus.min.js"
 pin "@hotwired/stimulus-loading", to: "stimulus-loading.js"

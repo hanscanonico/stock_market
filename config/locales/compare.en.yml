@@ -39,9 +39,6 @@ en:
       label: "Changes from %{start} to %{finish}, in percent"
       read: "Time and changes on the chart"
       missing: "The day's lines start after a few minutes of trading."
-    chart:
-      title: "%{first} vs %{second}"
-      axis: "Growth (%)"
     windows:
       1W: "1 week"
       1M: "1 month"

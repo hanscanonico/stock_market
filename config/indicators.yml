@@ -222,7 +222,7 @@ parabolic_sar:
     value: alerts.metrics.value
   datasets:
   - color: rgb(255, 159, 64)
-    style: { borderWidth: 0, pointRadius: 2, pointHoverRadius: 4, showLine: false, tension: 0 }
+    style: { borderWidth: 2, pointRadius: 1, showLine: false }
   warmup_extra: 130
   paned: false
   group: trend

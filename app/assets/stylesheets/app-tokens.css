@@ -8,7 +8,7 @@
   --navbar-links-height:   44px;
   --header-height:         var(--navbar-height); /* the bar and, on wide screens, the row of links that scrolls away */
   --indicator-pane-height: 120px;
-  --price-chart-height:    400px;
+  --price-chart-height:    clamp(300px, 80vw, 400px);
 }
 
 @media (min-width: 769px) {

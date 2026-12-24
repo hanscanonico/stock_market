@@ -3,7 +3,6 @@ en:
     formats:
       long: "%B %-d, %Y"
       session: "%b %-d, %Y"
-      chart: "%b %-d, %Y"
   seo:
     default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
     homepage:
@@ -225,7 +224,6 @@ en:
       related:
         title: "Related instruments"
       symbol_label: "Symbol:"
-      price_chart: "Price Chart"
       reorder_block: "Drag to reorder"
       sma:
         title: "Moving Averages (SMA)"
@@ -530,7 +528,7 @@ en:
       no_data: "No price data available for this asset during the selected period."
     chart:
       title: "Investment Growth Over Time"
-      amount_axis: "Amount (%{unit})"
+      unit: "%{name} in %{unit}"
       cumulative_invested: "Cumulative Invested"
       portfolio_value: "Portfolio Value"
       comparison_portfolio_value: "%{name} Portfolio Value"
@@ -794,7 +792,6 @@ en:
       line: "Line"
       bar: "Bar"
       reset_zoom: "Reset Zoom"
-      price_chart: "Price Chart"
       loading: "Loading chart…"
       load_failed: "The chart could not be loaded. Reload the page to try again."
     amount:

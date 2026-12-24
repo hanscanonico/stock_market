@@ -161,7 +161,7 @@ RSpec.describe Investments::SimulationComparisonService do
         datasets = described_class.call(main_result: main_result, comparison_asset: comparison_stock, amount: amount,
                                         start_date: start_date, end_date: end_date, frequency: frequency)[:chart_data][:datasets]
 
-        expect(datasets.pluck(:pointRadius)).to eq([0, 0, nil])
+        expect(datasets.pluck(:pointRadius)).to eq([nil, nil, 3])
       end
     end
 

@@ -25,15 +25,12 @@ RSpec.describe "Indicator pane settings", :js do
       (() => {
         const chart = window.Chart.getChart(document.querySelector(".#{pane}-pane canvas"))
         const y = chart.config.options.scales.y
-        const gridAt = (value) => y.grid.color({ tick: { value } })
         return {
           type: chart.config.type,
           yMin: y.min ?? null,
           yMax: y.max ?? null,
           maxTicksLimit: y.ticks.maxTicksLimit ?? null,
-          referenceLines: chart.data.datasets.map((d) => d.label).filter((l) => l?.startsWith("_ref")),
-          gridAtZero: typeof y.grid.color === "function" ? gridAt(0) : y.grid.color,
-          gridAtSeventy: typeof y.grid.color === "function" ? gridAt(70) : y.grid.color
+          referenceLines: chart.data.datasets.map((d) => d.label).filter((l) => l?.startsWith("_ref"))
         }
       })()
     JS
@@ -48,23 +45,20 @@ RSpec.describe "Indicator pane settings", :js do
 
   it "draws a config-less pane as an unbounded line with no reference lines" do
     expect(rendered_pane("atr", atr_periods: [14])).to include(
-      "type" => "line", "yMin" => nil, "yMax" => nil, "maxTicksLimit" => 4,
-      "referenceLines" => [], "gridAtZero" => "rgba(0,0,0,0.05)"
+      "type" => "line", "yMin" => nil, "yMax" => nil, "maxTicksLimit" => 7, "referenceLines" => []
     )
     expect(marks_of("atr").size).to be > 1
   end
 
   it "draws a band pane with its y range and band lines" do
     expect(rendered_pane("rsi", rsi_periods: [14])).to include(
-      "type" => "line", "yMin" => 0, "yMax" => 100,
-      "referenceLines" => %w[_ref70 _ref30], "gridAtSeventy" => "rgba(150,150,150,0.4)"
+      "type" => "line", "yMin" => 0, "yMax" => 100, "referenceLines" => %w[_ref70 _ref30]
     )
   end
 
   it "draws a bar pane with its zero line" do
     expect(rendered_pane("ppo", ppo_periods: [26])).to include(
-      "type" => "bar", "yMin" => nil, "yMax" => nil, "referenceLines" => %w[_ref0],
-      "gridAtZero" => "rgba(100,100,100,0.4)"
+      "type" => "bar", "yMin" => nil, "yMax" => nil, "referenceLines" => %w[_ref0]
     )
   end
 
@@ -79,6 +73,15 @@ RSpec.describe "Indicator pane settings", :js do
     panes.each do |config|
       expect(marks_of(config.kind)).to eq(config.pane.fetch("yTickValues")), "#{config.kind} shows other marks"
     end
+  end
+
+  it "writes the large marks of a pane in short, in place of cutting them" do
+    seed_asset_values(create(:stock, symbol: "MSFT"), (1..60).map { |day| day.days.ago.to_date }) do |_date, day|
+      { close: 200.0 - day, volume: 40_000_000 }
+    end
+    visit instrument_path(symbol: "MSFT", obv_enabled: 1)
+
+    expect(marks_of("obv")).to eq(%w[0 500M 1B 1.5B 2B])
   end
 
   it "labels only the marks within reach on a pane whose range follows the data" do

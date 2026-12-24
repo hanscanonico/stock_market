@@ -9,6 +9,7 @@ RSpec.describe "Instrument price chart loading", :js do
   let(:dates) { (25.weeks.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) }.last(60) }
 
   before do
+    stub_const("Assets::ShowPage::DAYS_IN_PAGE", 0)
     driven_by(:selenium_chrome_headless)
     seed_asset_values(stock, dates) do |_date, i|
       { close: 150.0 + (i % 10), open: 149.0, high: 155.0 + (i % 10), low: 145.0 + (i % 10) }
