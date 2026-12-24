@@ -12,8 +12,10 @@ RSpec.describe "Pictures of shared links" do
     it "gives #{path} the picture #{card}, at the size it announces" do
       get path
 
-      expect([meta("og:image"), meta("twitter:image")]).to all(eq("https://vantage-ledger.com/share/#{card}.png"))
-      size = Rails.public_path.join("share/#{card}.png").binread(8, 16).unpack("N2")
+      picture = Rails.public_path.join("share/#{card}.png").binread
+      address = "https://vantage-ledger.com/share/#{card}.png?v=#{Digest::SHA256.hexdigest(picture).first(8)}"
+      expect([meta("og:image"), meta("twitter:image")]).to all(eq(address))
+      size = picture.byteslice(16, 8).unpack("N2")
       expect([meta("og:image:width"), meta("og:image:height")].map(&:to_i)).to eq(size)
       expect(meta("og:image:alt")).to be_present
     end
