@@ -26,6 +26,8 @@ Disallow: /live-current-markets
 Disallow: /fr/live-current-markets
 Disallow: /live-prices
 Disallow: /fr/live-prices
+Disallow: /live-indexes
+Disallow: /fr/live-indexes
 Disallow: /live-movers
 Disallow: /fr/live-movers
 Disallow: /live-arena

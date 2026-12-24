@@ -1,4 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<%= render "live_quotes/index_now", index: index, now: @now %>
 <% if index.current_units.any? %>
   <p class="mt-2"><%= t("streaks.now", date: l(index.last_date, format: :session)) %></p>
   <ul class="mt-2">

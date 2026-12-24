@@ -24,6 +24,11 @@ class LiveQuotesController < ApplicationController
     answer_with(@list)
   end
 
+  def indexes
+    @now = LiveQuotes::IndexesNow.new(params.expect(:symbols).split(","))
+    answer_with(@now)
+  end
+
   def current_markets
     @page = CurrentMarkets::IndexPage.build
     answer_with(@page.list)

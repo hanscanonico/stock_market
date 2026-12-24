@@ -1,4 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to market.name, instrument_path(market.symbol) %></h2>
+<%= render "live_quotes/index_now", index: market, now: @now %>
 <p class="mt-2"><%= latest_session_text(market) %> <%= session_record_text(market) %></p>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("latest_sessions.table", name: market.name) %>">
   <table class="period-table period-table-compact">

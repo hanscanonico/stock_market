@@ -8,7 +8,7 @@ en:
       title: "The S&P 500 and the CAC 40 in figures"
       description: "Where each index stands (distance from its record, current run, change this year, volatility) and the main figures of its history, with links to the detail."
     title: "The S&P 500 and the CAC 40 in figures"
-    intro: "Where each index stands at its last close, and the figures of its history to set it against. Everything is worked out again after each session."
+    intro: "Where each index stands now, and the figures of its history to set it against. The tables are worked out again after each session."
     tables:
       now: "Where they stand"
       history: "In their history"

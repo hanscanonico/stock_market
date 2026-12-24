@@ -16,7 +16,7 @@ RSpec.describe "Worst fall of each year" do
     within("[aria-label='#{caption}']") { all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") } }
   end
 
-  def summaries = all("h2 + ul").map { |list| list.all("li").map { |item| item.text.squish } }
+  def summaries = all("h2 + div + ul").map { |list| list.all("li").map { |item| item.text.squish } }
 
   context "without JavaScript" do
     before { driven_by(:rack_test) }

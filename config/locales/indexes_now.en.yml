@@ -1,0 +1,5 @@
+en:
+  indexes_now:
+    below: "%{gap} below the record close of %{date}"
+    above: "%{gap} above the record close of %{date}"
+    level: "At the record close of %{date}"

@@ -1,6 +1,6 @@
 <% set_seo(title: t("latest_sessions.seo.title"), description: t("latest_sessions.seo.description"), canonical: latest_sessions_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
   <h1 class="text-2xl font-bold"><%= t("latest_sessions.title") %></h1>
   <p class="mt-4"><%= t("latest_sessions.intro") %></p>
   <% if @page.markets.any? %>
@@ -20,4 +20,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

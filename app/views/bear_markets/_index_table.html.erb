@@ -1,4 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<%= render "live_quotes/index_now", index: index, now: @now %>
 <p class="text-muted text-sm mt-1">
   <%= t("bear_markets.closes", from: l(index.first_date, format: "%B %Y"), to: l(index.last_date, format: :session)) %>
 </p>
