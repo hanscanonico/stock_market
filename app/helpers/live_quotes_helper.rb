@@ -86,6 +86,12 @@ module LiveQuotesHelper
     number_to_human(shares, units: :"live_quotes.movers.volume_units", format: t("live_quotes.movers.volume_format"))
   end
 
+  def day_volume(live)
+    share = number_to_percentage(live.volume_share, precision: 0)
+    share = t("live_quotes.day.under_one_percent") if live.volume_share < 1
+    t("live_quotes.day.#{live.moving? ? 'volume_so_far' : 'volume'}", shares: short_volume(live.volume), share: share)
+  end
+
   def daily_change_date(asset)
     t("assets.show.delta_meta_session", date: l(asset.current_price_date, format: :session)) if asset.current_price_date
   end

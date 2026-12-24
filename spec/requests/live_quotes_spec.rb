@@ -30,6 +30,26 @@ RSpec.describe "Live quotes" do
     expect(next_update).to eq(15)
   end
 
+  it "compares the volume of the day with an average one, during the session and after it", :aggregate_failures do
+    seed_asset_values(apple, Array.new(50) { |i| Date.new(2026, 12, 22) - i }) { { close: 100, volume: 43_932_138 } }
+    apple.refresh_price_cache!
+    publish(live_quote("AAPL", price: 102.5, volume: 12_740_320))
+    expect(ask).to include("Volume so far: 12.7M, 29% of an average full day")
+    expect(ask("/fr/instruments/AAPL/live-quote")).to match(/Volume depuis l'ouverture : 12[.,]7\sM, 29% d'une journée moyenne complète/)
+
+    publish(live_quote("AAPL", price: 102.5, volume: 12_740_320, closes_at: 40.minutes.ago))
+    expect(ask).to include("Volume: 12.7M, 29% of an average day")
+  end
+
+  it "says a volume too small for a whole percent is under 1%", :aggregate_failures do
+    seed_asset_values(apple, Array.new(50) { |i| Date.new(2026, 12, 22) - i }) { { close: 100, volume: 43_932_138 } }
+    apple.refresh_price_cache!
+    publish(live_quote("AAPL", price: 102.5, volume: 200_000))
+
+    expect(ask).to include("Volume so far: 200K, under 1% of an average full day")
+    expect(ask("/fr/instruments/AAPL/live-quote")).to include("moins de 1% d'une journée moyenne complète")
+  end
+
   describe "the day's chart" do
     let(:points) { [100.5, 101.0, 102.0].each_with_index.map { |price, i| [(evening - (30 - (i * 5)).minutes).to_i, price] } }
 

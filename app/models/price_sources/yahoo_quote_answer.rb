@@ -26,7 +26,8 @@ module PriceSources
 
       LiveQuotes::Quote.new(symbol: symbol, zone: zone.name, fetched_at: @now, points: points, extended: extended,
                             drawn_at: (@now if @day), low: in_units(@meta[:regularMarketDayLow]),
-                            high: in_units(@meta[:regularMarketDayHigh]), **prices, **times)
+                            high: in_units(@meta[:regularMarketDayHigh]), volume: @meta[:regularMarketVolume],
+                            **prices, **times)
     end
 
     def week(symbol) = LiveQuotes::Week.new(symbol: symbol, points: trades, fetched_at: @now)

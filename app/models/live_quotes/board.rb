@@ -84,7 +84,7 @@ module LiveQuotes
 
       def counter_key(counter) = "live_quotes/#{counter}/#{Time.current.to_i / 60}"
 
-      def key(symbol) = "live_quotes/v4/#{symbol}"
+      def key(symbol) = "live_quotes/v5/#{symbol}"
       def asked_key(symbol) = "live_quotes/asked/#{symbol}"
     end
   end

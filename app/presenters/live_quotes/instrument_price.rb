@@ -94,6 +94,15 @@ module LiveQuotes
       ([@quote.low, @quote.high, *day_chart&.prices].minmax if quoted? && @quote.low&.positive? && @quote.high)
     end
 
+    # That of a coin covers 24 hours, and that of a future one contract.
+    def volume = (@quote.volume if ahead_of_closes? && asset.traded_by_ticker? && @quote.volume.to_i.positive?)
+
+    def volume_share
+      return unless volume && (average = Assets::AverageVolumeService.call(asset: asset))&.positive?
+
+      volume * 100.0 / average
+    end
+
     # The last trade before the opening or after the close, if the session hasn't had a price since.
     def extended
       hours = @quote.extended if @extended_hours && same_session?

@@ -3,9 +3,9 @@
 module LiveQuotes
   # An asset's price as its source last gave it, and the session it belongs to. +zone+ is the exchange's own.
   # +points+ are the session's prices, [seconds, price], as fetched at +drawn_at+, or nil if nobody asked for them.
-  Quote = Data.define(:symbol, :price, :previous_close, :low, :high, :points, :drawn_at,
+  Quote = Data.define(:symbol, :price, :previous_close, :low, :high, :volume, :points, :drawn_at,
                       :at, :zone, :opens_at, :closes_at, :extended, :fetched_at) do
-    def initialize(low: nil, high: nil, points: nil, drawn_at: nil, extended: nil, **) = super
+    def initialize(low: nil, high: nil, volume: nil, points: nil, drawn_at: nil, extended: nil, **) = super
 
     def drawn_until = points&.last&.first.to_i
 
