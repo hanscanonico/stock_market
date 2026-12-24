@@ -50,13 +50,23 @@
   color: var(--info);
 }
 
-/* The chart, its title and its caption; the sentence above it takes two lines on a phone. */
+/* The title above the sentence, the chart and its caption below: nothing moves once they come. */
 .pair-chart-room {
-  min-height: 270px;
+  padding-block: 32px 180px;
 }
 
-@media (min-width: 640px) {
+/* Takes as many lines as it will above the chart. */
+.pair-chart-awaited {
+  visibility: hidden;
+}
+
+/* What the reader of the chart says takes two lines here. */
+@media (max-width: 360px) {
+  .pair-chart .day-chart-caption {
+    min-height: 36px;
+  }
+
   .pair-chart-room {
-    min-height: 249px;
+    padding-bottom: 198px;
   }
 }

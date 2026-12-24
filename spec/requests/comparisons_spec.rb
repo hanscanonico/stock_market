@@ -170,7 +170,7 @@ RSpec.describe "Comparisons" do
       it "are asked for, and the page keeps what it shows until they come", :aggregate_failures do
         get "/compare/jpm-vs-msft", headers: { "Sec-Fetch-Dest" => "document" }
         expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("JPM", "MSFT"), day: true)
-        expect(html.at_css(".pair-chart-room").text).to be_empty
+        expect(html.at_css(".pair-chart-room [aria-hidden=true]")["class"]).to include("pair-chart-awaited")
 
         ask("JPM,MSFT")
         expect(response.headers["X-Next-Update"]).to eq("1")

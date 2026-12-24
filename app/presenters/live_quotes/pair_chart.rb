@@ -54,7 +54,7 @@ module LiveQuotes
     # Nil before the first trade of the day.
     def change_at(course, moment) = course.rfind { |at, _| at <= moment }&.last&.round(2)
 
-    # Side by side when the lines end close to each other.
+    # One above the other when the lines end close together.
     def label_heights
       first, second = ends = changes.map { |course| height_of(course.last.last) }
       return ends if (first - second).abs >= LABEL_HEIGHT

@@ -37,5 +37,11 @@
     </figcaption>
   <% end %>
 <% elsif chart.expected? %>
-  <div class="pair-chart-room mt-6 text-sm text-muted"><%= t("compare.day.missing") if chart.missing? %></div>
+  <div class="pair-chart-room mt-6">
+    <% if chart.missing? %>
+      <p class="text-sm text-muted"><%= t("compare.day.missing") %></p>
+    <% else %>
+      <p class="pair-chart-awaited text-sm" aria-hidden="true"><%= t("compare.day.scale") %></p>
+    <% end %>
+  </div>
 <% end %>

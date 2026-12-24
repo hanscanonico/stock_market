@@ -73,13 +73,16 @@ RSpec.describe "Comparing two stocks" do
         Asset.update_all(current_price_date: Date.new(2026, 12, 22))
         emulate_width(320)
         visit comparison_path("nvda-vs-amd")
-        expect(page).to have_css(".pair-chart-room")
+        expect(page).to have_css(".pair-chart-room").and have_no_text("Change of each since")
+        room = height_of("#pair_chart")
 
         publish_session(nvda: 102.5, amd: 97.25)
         expect(page).to have_css("h2", text: "Session of Dec 23, 2026")
         expect(find(".pair-chart-names").text.squish).to eq("NVDA +2.50% AMD -2.75%")
+        expect(height_of("#pair_chart")).to be_within(1).of(room)
         find(".pair-chart .day-chart-slider", visible: :all).send_keys(:left)
         expect(page).to have_css(".pair-chart .day-chart-reading", text: "11:50 AM · NVDA +1.00% · AMD -1.00%")
+        expect(height_of("#pair_chart")).to be_within(1).of(room)
         expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
 
         travel(1.second)
@@ -87,6 +90,8 @@ RSpec.describe "Comparing two stocks" do
         page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
         expect(page).to have_css(".pair-chart-names", text: "+3.00%")
       end
+
+      def height_of(selector) = page.evaluate_script("document.querySelector('#{selector}').offsetHeight")
 
       def publish_session(prices)
         times = [30, 20, 10].map { |minutes| minutes.minutes.ago.to_i }
