@@ -122,6 +122,16 @@ RSpec.describe Indicators::ScreenerScanService do
       expect(near).to eq([wild.symbol])
     end
 
+    it "are measured over several days, and only those their indicator covers", :aggregate_failures do
+      jumpy = asset(:stock, [90.0, 98.0, 90.0, 98.0, 98.5])
+      wild = asset(:stock, [80.0, 90.0, 80.0, 90.0, 80.0])
+      expect(near).to eq([jumpy.symbol, wild.symbol])
+
+      steady = asset(:stock, Array.new(40) { |i| 90.0 + (3 * (i % 4)) })
+      just_covered = asset(:stock, Array.new(15) { |i| 90.0 + (i % 3) })
+      expect(near(indicator_kind: "sma", period: 14)).to eq([steady.symbol, just_covered.symbol])
+    end
+
     it "leave out the assets whose high and low an indicator needs but the source can't give", :aggregate_failures do
       closes = Array.new(40) { |i| 90.0 + (i % 3) }
       stock = asset(:stock, closes)

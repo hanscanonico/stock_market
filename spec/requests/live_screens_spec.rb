@@ -278,6 +278,26 @@ RSpec.describe "Screens at current prices" do
       expect(response.body).not_to include("new_matches")
     end
 
+    it "asks for the prices of those near the condition without any match", :aggregate_failures do
+      undecided_stock("LATE")
+      get "/screeners", params: { **oversold, comparator: "is_above", threshold: 60, category: "stock" }
+      Asset.find_by_symbol("UP").destroy!
+      address = followed.sub("symbols=UP", "symbols=")
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+      expect(enqueued_jobs.sole["arguments"].first).to eq(%w[LATE])
+      expect(response.headers["X-Next-Update"]).to eq("3")
+    end
+
+    it "reads no more of them from an address than a scan gives", :aggregate_failures do
+      stub_const("Indicators::ScreenerScanService::NEAR", 1)
+      undecided_stock("LATE")
+      get "/screeners", params: { **oversold, category: "stock" }
+      get "#{followed}&near=LATE,UP", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+      expect(enqueued_jobs.last["arguments"].first).to eq(%w[DOWN LATE])
+    end
+
     it "keeps the closes once ranked by price", :aggregate_failures do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
       get "/screeners", params: { **oversold, sort: "current_price" }

@@ -38,7 +38,7 @@ module Screeners
     def started? = started.any?
 
     def stale_symbols
-      asked = due | unsettled(rows.map(&:live).select(&:stale?)) | (probes - started.flatten).select(&:stale?)
+      asked = due | unsettled(followed.select(&:stale?)) | (probes - started.flatten).select(&:stale?)
       asked.map { |live| live.asset.symbol }
     end
 
@@ -57,6 +57,9 @@ module Screeners
     def markets = @markets ||= prices.group_by { |live| [live.asset.assetable_type, live.asset.currency] }.values
     def started = @started ||= markets.select { |market| market.first(PROBES).any?(&:day_in_progress) }
     def probes = markets.flat_map { |market| market.first(PROBES) }
+
+    # One request at most, as a rise of the whole market can bring many matches. The others wait for their group's turn.
+    def followed = rows.first(GROUP).map(&:live)
 
     def row(live)
       ReadyScreenPage::Row.new(symbol: live.asset.symbol, name: live.asset.processed_name,

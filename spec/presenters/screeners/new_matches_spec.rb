@@ -80,6 +80,16 @@ RSpec.describe Screeners::NewMatches do
     expect(new_matches.stale_symbols).to eq(%w[MID])
   end
 
+  it "leaves the matches past one request to their group's turn", :aggregate_failures do
+    stub_const("#{described_class}::GROUP", 2)
+    travel_to(Time.utc(2026, 12, 23, 17, 2, 10))
+    symbols.each_with_index { |symbol, i| quote(symbol, fall: 15 + i) }
+
+    travel_to(30.seconds.from_now)
+    expect(new_matches.rows.map(&:symbol)).to eq(%w[LAST FAR MID NEAR])
+    expect(new_matches.stale_symbols).to eq(%w[LAST FAR])
+  end
+
   it "looks at each market on its own", :aggregate_failures do
     stub_const("#{described_class}::PROBES", 1)
     create(:crypto, symbol: "COIN", currency: "USD", current_price: 100, current_price_date: Date.new(2026, 12, 22))

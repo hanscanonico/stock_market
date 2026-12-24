@@ -101,11 +101,14 @@ many requests could get the server refused.
   crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other
   lists keep their requests, and for those it shows as often as for any list. Ten are asked for alone until they show
   that the session has started, and none once its last prices are in. `Screeners::NewMatches` reads them.
-- **A member's scan does the same for any condition**, among the 100 assets nearest to it. The distance is counted in
-  the asset's own usual daily moves of the last few days, so it suits any indicator and any price. Over 59 sessions
-  and 16 conditions on US stocks, the 100 nearest held 86 to 100% of the next day's new matches for 12 of them, and 65
-  to 76% for the four that jump the most (Bollinger bands, CCI, ROC). A crossing leaves out what was past the line
-  already. A list can mix markets, so each kind of asset in each currency shows for itself that its session has started.
+- **A member's scan does the same for any indicator that can read a day in progress** (ADR 0032), among the 100 assets
+  nearest to its condition. An open page follows the first 20 new matches as closely as a list, one more request at
+  most, and the others every five minutes: when the whole market rises, dozens can come to match. The distance is
+  counted in the asset's own usual daily moves of the last few days, so it suits any indicator and any price. Over 59
+  sessions and 16 conditions on US stocks, the 100 nearest held 86 to 100% of the next day's new matches for 12 of them,
+  and 65 to 76% for the four that jump the most (Bollinger bands, CCI, ROC). A crossing leaves out what was past the
+  line already. A list can mix markets, so each kind of asset in each currency shows for itself that its session has
+  started.
 - **An instrument page draws the current session.** Its request asks for prices every 5 minutes instead of
   one a day, and the same answer gives both the price and the line. The points are fetched again once they
   are 5 minutes old, and the line always ends at the current price. The session's line stays beside its
