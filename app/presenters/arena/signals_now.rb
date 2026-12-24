@@ -6,7 +6,20 @@ module Arena
   class SignalsNow
     delegate :symbols, :stale_symbols, :next_update, to: :@list
 
-    # +positions+ are those of a SignalsPage: the tests on an asset all ran up to the same day.
+    # +closed_on+ is the day of a stored close, nil for the price of a day in progress.
+    Answer = Data.define(:doing, :asset, :price, :closed_on)
+
+    # Nil with current prices switched off.
+    def self.build(positions) = (new(positions) if LiveQuotes::Board.enabled?)
+
+    # Nil for a list of assets, and for rules that wait for the close. +test+ is read with its last trade.
+    def self.for_test(test)
+      return unless test.example_symbol && Rulebook.build(test.template.config).price_alone?
+
+      build([SignalsPage::Position.new(result: test, stance: Stance.after(test.last_trade))])
+    end
+
+    # +positions+ are SignalsPage::Position: the tests on an asset all ran up to the same day.
     def initialize(positions)
       @positions = positions
       @ran_through = positions.to_h { |position| [position.example_symbol, position.result.data_through] }
@@ -27,6 +40,18 @@ module Arena
     def waiting
       @positions.reject { |position| rulebook(position).price_alone? || checked.include?(position) }
                 .map { |position| template(position) }.uniq
+    end
+
+    # What the first of the tests would do; nil without a new price.
+    def answer
+      position = checked.first
+      return unless position
+
+      asset = asset_of(position)
+      doing = position.held ? %w[sell keep] : %w[buy wait]
+      Answer.new(doing: trades.include?(position) ? doing.first : doing.last, asset: asset,
+                 price: days[asset]&.close || asset.current_price,
+                 closed_on: (asset.current_price_date unless days.key?(asset)))
     end
 
     private

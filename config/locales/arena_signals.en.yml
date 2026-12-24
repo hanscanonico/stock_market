@@ -15,12 +15,23 @@ en:
       not_advice: "These are tests, not advice to buy or sell."
       now:
         heading: "At the newest prices"
-        tally:
-          none: "Since the last update, %{total} tests have a new price. None of them would buy or sell at that price."
+        checked:
+          one: "Since the last update, %{count} test has a new price."
+          other: "Since the last update, %{count} tests have a new price."
+        trades:
+          none: "None would buy or sell at that price."
           some:
-            one: "Since the last update, %{total} tests have a new price. At that price, %{count} would buy or sell."
-            other: "Since the last update, %{total} tests have a new price. At that price, %{count} would buy or sell."
-        no_price: "There is no new price to check yet."
+            one: "At that price, %{count} would buy or sell."
+            other: "At that price, %{count} would buy or sell."
+        at:
+          price: "At the newer price of %{price}"
+          close: "At the close of %{date}, %{price}"
+        test:
+          buy: "%{at}, it would buy."
+          sell: "%{at}, it would sell."
+          keep: "%{at}, it would stay invested."
+          wait: "%{at}, it would stay in cash."
+        no_price: "There is nothing new to check yet."
         would_buy: "Would buy"
         would_sell: "Would sell"
         nothing: "None"

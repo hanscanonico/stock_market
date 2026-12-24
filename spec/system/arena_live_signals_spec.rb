@@ -22,4 +22,14 @@ RSpec.describe "The signals of an open page", :js do
     expect(find_by_id("live_signals")).to have_link("Cassure").and have_text("2 achèteraient ou vendraient")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
   end
+
+  it "follow the price on the page of a test" do
+    price_of("SPY", 101.0)
+    visit "/alpha-arena/examples/breakout/spy"
+    expect(page).to have_text("At the newer price of $101.00, it would stay in cash.")
+
+    price_of("SPY", 120.0)
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page).to have_text("At the newer price of $120.00, it would buy.")
+  end
 end

@@ -1,0 +1,7 @@
+<%# locals: (now:, url:) %>
+<section class="mb-6">
+  <h2 class="text-lg font-semibold mb-3"><%= t("arena.signals.now.heading") %></h2>
+  <%= tag.div(**live_quotes_attributes("live_signals", url)) do %>
+    <%= render "arena/signals/now", now: now %>
+  <% end %>
+</section>

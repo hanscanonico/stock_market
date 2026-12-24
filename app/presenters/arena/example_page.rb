@@ -9,7 +9,7 @@ module Arena
     delegate :pitch, :slug, to: :template
 
     def self.build(slug:, asset: nil, viewer: nil)
-      example = Example.all.detect { |candidate| candidate.path_params == { slug: slug, asset: asset } }
+      example = Example.find_by_path(slug: slug, asset: asset)
       stored = example&.result
       raise ActiveRecord::RecordNotFound unless stored
 
@@ -35,6 +35,9 @@ module Arena
 
     # Only for a single asset: a list can hold several at once.
     def stance = symbol && Stance.after(result.backtest.last_trade)
+
+    # What it would do at the newest price; nil if that can't be said.
+    def now = @now ||= SignalsNow.for_test(result.backtest)
 
     # The visitor's own, if they get the emails.
     def follow = @viewer&.arena_follows&.find_by(example.key)

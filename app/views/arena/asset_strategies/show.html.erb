@@ -17,6 +17,8 @@
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.asset_strategies.ranking") %></h2>
   <%= render "ranking", rows: @page.rows %>
 
+  <%= render "arena/signals/follow", now: @page.now, url: live_asset_signals_path(@page.symbol.downcase) if @page.now %>
+
   <section class="arena-panel">
     <h2 class="arena-panel-title"><%= t("arena.backtests.show.equity") %></h2>
     <p class="text-sm text-muted m-0"><%= arena_asset_chart_note(@page) %></p>

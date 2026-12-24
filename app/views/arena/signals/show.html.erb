@@ -13,14 +13,7 @@
     <%= render "shared/share_button" %>
   </header>
 
-  <% if @page.now %>
-    <section class="mb-6">
-      <h2 class="text-lg font-semibold mb-3"><%= t("arena.signals.now.heading") %></h2>
-      <%= tag.div(**live_quotes_attributes("live_signals", live_signals_path)) do %>
-        <%= render "now", now: @page.now %>
-      <% end %>
-    </section>
-  <% end %>
+  <%= render "follow", now: @page.now, url: live_signals_path if @page.now %>
 
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.signals.positions.heading") %></h2>
   <%= render "positions", page: @page %>
