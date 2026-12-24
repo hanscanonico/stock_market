@@ -3,7 +3,13 @@
 require "rails_helper"
 
 RSpec.describe "The unit of each kind of instrument" do
-  before { driven_by(:rack_test) }
+  include ActiveSupport::Testing::TimeHelpers
+
+  # Fixed: on the second weekday of January, `seed`'s high would be the close the year to date starts from.
+  before do
+    driven_by(:rack_test)
+    travel_to Time.utc(2026, 12, 22, 12)
+  end
 
   # A year of flat closes, then a high, and the last two sessions.
   def seed(factory, symbol, currency, base:, high:, before_last:, last:)
