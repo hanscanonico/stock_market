@@ -43,6 +43,9 @@ module LiveQuotes
     # Delayed exchanges send their last prices after the close.
     def trading?(now) = now.between?(opens_at, closes_at + Quote::LONGEST_DELAY)
 
+    # The last price of the session, which asking again can't change.
+    def settled? = fetched_at > closes_at + Quote::LONGEST_DELAY
+
     # Too early for a line, all the more so on a delayed exchange.
     def just_opened?(now) = now.between?(opens_at, opens_at + Quote::SLOWEST_START)
 

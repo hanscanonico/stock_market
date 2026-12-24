@@ -79,6 +79,8 @@ Rails.application.routes.draw do
     get "live-prices", to: "live_quotes#list", as: :live_prices, defaults: { format: :turbo_stream }
     get "live-alerts", to: "live_quotes#alerts", as: :live_alerts, defaults: { format: :turbo_stream }
     get "live-screen", to: "live_quotes#screen", as: :live_screen, defaults: { format: :turbo_stream }
+    get "live-screen/:slug", to: "live_quotes#ready_screen", as: :live_ready_screen, defaults: { format: :turbo_stream },
+                             constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
     get "live-snapshot", to: "live_quotes#snapshot", as: :live_snapshot, defaults: { format: :turbo_stream }
     get "live-current-markets", to: "live_quotes#current_markets", as: :live_current_markets, defaults: { format: :turbo_stream }

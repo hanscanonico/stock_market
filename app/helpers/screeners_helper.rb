@@ -14,14 +14,22 @@ module ScreenersHelper
      (t("screen_values.rsi_note") if values_now&.followed?)].compact.join(" ")
   end
 
+  def new_matches_link(new_matches)
+    return if new_matches.rows.empty?
+
+    link_to t("new_matches.link", count: new_matches.rows.size), "#new_matches", data: { turbo: false }
+  end
+
+  def no_new_matches(new_matches) = t(new_matches.started? ? "new_matches.none" : "new_matches.closed")
+
   def screen_results_note(results, list, values_now)
     note = values_now.followed? ? "screen_values.note" : "screener.results.at_the_close"
     [list_price_note(list), t(note, date: l(results.pluck(:bar_date).max, format: :session))].join(" ")
   end
 
-  # The address that refreshes the matches of a screen: +asked+ is its slug or its criteria.
-  def live_screen_attributes(list, **asked)
-    live_list_attributes(list, url: path_with_criteria(live_screen_path, { symbols: list.symbols.join(","), **asked }))
+  def live_screen_attributes(list, criteria)
+    asked = { symbols: list.symbols.join(","), **criteria }
+    live_list_attributes(list, url: path_with_criteria(live_screen_path, asked))
   end
 
   # The route helpers would take an indicator's own settings, under :params, for parameters of the address.

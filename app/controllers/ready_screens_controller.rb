@@ -5,6 +5,6 @@ class ReadyScreensController < ApplicationController
 
   def show
     @page = Screeners::ReadyScreenPage.build(screen: Screeners::ReadyScreen.find(params.expect(:slug)))
-    ask_as_the_page_opens { ask_for_list(@page.list) }
+    ask_as_the_page_opens { ask_for_list(@page) }
   end
 end

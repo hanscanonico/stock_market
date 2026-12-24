@@ -1,0 +1,13 @@
+fr:
+  new_matches:
+    title: "Nouvelles depuis la dernière clôture"
+    link:
+      one: "Voir celle qui s'y ajoute depuis"
+      other: "Voir les %{count} qui s'y ajoutent depuis"
+    none: "Aucune pour le moment."
+    closed: "Affichées pendant l'ouverture de New York, et jusqu'à l'arrivée de ses clôtures."
+    oversold: "Les actions dont le RSI à 14 jours est sous 30 au prix actuel, mais ne l'était pas à la dernière clôture."
+    overbought: "Les actions dont le RSI à 14 jours dépasse 70 au prix actuel, mais pas à la dernière clôture."
+    watched:
+      one: "Pendant la séance, nous regardons toutes les cinq minutes l'action dont le RSI en était le plus proche."
+      other: "Pendant la séance, nous les cherchons toutes les cinq minutes parmi les %{count} actions dont le RSI en était le plus proche."

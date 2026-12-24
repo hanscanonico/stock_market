@@ -27,6 +27,14 @@ RSpec.describe Screeners::ReadyScreensService do
     expect(symbols("overbought-stocks")).to eq(%w[RISE9 RISE5])
   end
 
+  it "names the stocks that could come to match, the nearest to the threshold first", :aggregate_failures do
+    { "FALL9" => 9, "FALL4" => 4, "FALL3" => 3, "CALM" => 2 }.each { |symbol, against| stock_drifting(symbol, step: -1.0, against: against) }
+
+    expect(described_class.call.near).to eq("oversold-stocks" => %w[FALL3 CALM], "overbought-stocks" => %w[CALM FALL3 FALL4 FALL9])
+    stub_const("Screeners::ReadyScreensService::NEAR", 1)
+    expect(described_class.call.near).to eq("oversold-stocks" => %w[FALL3], "overbought-stocks" => %w[CALM])
+  end
+
   it "gives the value the chart's indicator has over a longer history" do
     dates = Array.new(300) { |i| session_date - (299 - i) }
     stock = create(:stock, symbol: "TURNED")

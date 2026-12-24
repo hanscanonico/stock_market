@@ -35,6 +35,24 @@ RSpec.describe "The matches of a screen at the current price", :js do
     expect(match).to have_text("Now 31.58, no longer a match")
   end
 
+  it "are joined by the stocks that come to match, on a 320 px phone in French", :aggregate_failures do
+    late = create(:stock, symbol: "LATE", name: "Late Inc.", currency: "USD")
+    close = 175.0
+    seed_asset_values(late, Array.new(40) { |i| Date.new(2026, 12, 22) - 39 + i }) { |_date, i| { close: close += (i % 4).zero? ? 2.5 : -1.0 } }
+    late.refresh_price_cache!
+    emulate_width(320)
+    visit "/fr/screeners/oversold-stocks"
+    expect(find_by_id("new_matches")).to have_text("Affichées pendant l'ouverture de New York").and have_no_text("LATE")
+
+    publish(live_quote("LATE", price: late.current_price - 15, previous_close: late.current_price))
+    price_moves_to(63.05)
+    expect(find_by_id("new_matches")).to have_css(".asset-table-row", text: "LATE")
+    expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
+    click_link "Voir celle qui s'y ajoute depuis"
+    expect(page).to have_css("#new_matches:target")
+    expect(page.evaluate_script("document.querySelector('#new_matches h2').getBoundingClientRect().top")).to be > 61
+  end
+
   it "follow the price in a member's scan, on a 320 px phone in French", :aggregate_failures do
     emulate_width(320)
     login_as(create(:user, locale: "fr"), scope: :user)

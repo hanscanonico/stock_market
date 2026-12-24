@@ -34,7 +34,14 @@ class LiveQuotesController < ApplicationController
     answer_with(@list)
   end
 
-  # The matches of a screen, with what its indicator becomes at those prices.
+  def ready_screen
+    @page = Screeners::ReadyScreenPage.build(screen: Screeners::ReadyScreen.find(params.expect(:slug)))
+    @list = @page.list
+    @values_now = @page.values_now
+    answer_with(@page)
+  end
+
+  # The matches of a member's scan, with what its indicator becomes at those prices.
   def screen
     @list = asked_list(extended_hours: true)
     criteria = asked_criteria
@@ -77,9 +84,8 @@ class LiveQuotesController < ApplicationController
     LiveQuotes::PriceList.new(Asset.where(symbol: symbols), extended_hours: extended_hours)
   end
 
-  # Ready-made screens are for everyone, any other for the members who have run it.
+  # Only for a member who has run this scan.
   def asked_criteria
-    return Screeners::ReadyScreen.find(params.expect(:screen))&.criteria if params.key?(:screen)
     return unless user_signed_in?
 
     screener = Screeners::IndexPage.build(params: params.permit(*Screeners::IndexPage::CRITERIA),

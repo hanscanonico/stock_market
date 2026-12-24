@@ -16,6 +16,15 @@ RSpec.describe "Screens at current prices" do
     { "DOWN" => -1.0, "UP" => 1.0 }.each { |symbol, step| drifting_stock(symbol, step) }
   end
 
+  # An RSI near 45: from 169, a fall of 15 brings it below 30.
+  def undecided_stock(symbol)
+    stock = create(:stock, symbol: symbol, name: "#{symbol} Inc.", currency: "USD")
+    close = 175.0
+    seed_asset_values(stock, Array.new(40) { |i| session_date - (39 - i) }) { |_date, i| { close: close += (i % 4).zero? ? 2.5 : -1.0 } }
+    stock.refresh_price_cache!
+    stock
+  end
+
   # From 100, by +step+ a day: a year's low at 61 or high at 139.
   def drifting_stock(symbol, step)
     stock = create(:stock, symbol: symbol, name: "#{symbol} Inc.", currency: "USD")
@@ -33,6 +42,10 @@ RSpec.describe "Screens at current prices" do
 
   def followed = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")
 
+  def new_matches
+    (response.parsed_body.at_css("#new_matches") || response.parsed_body.at_css("[target=new_matches] template")).text.squish
+  end
+
   def update(url)
     get url, headers: { "Accept" => "text/vnd.turbo-stream.html" }
     return {} if response.body.empty?
@@ -48,7 +61,7 @@ RSpec.describe "Screens at current prices" do
       get "/screeners/oversold-stocks"
 
       expect(rows).to eq([["DOWN", "DOWN Inc.", "0.00 Now 13.62", "$63.05 Live", "▲ +3.36%"]])
-      expect(followed).to eq("/live-screen?screen=oversold-stocks&symbols=DOWN")
+      expect(followed).to eq("/live-screen/oversold-stocks")
       expect(response.body).to include("US stocks at the close of Dec 22, 2026. Prices follow the markets while they are open.",
                                        "During the session, the line under each RSI gives it at the current price.")
     end
@@ -57,10 +70,42 @@ RSpec.describe "Screens at current prices" do
       get "/fr/screeners/oversold-stocks"
       expect(rows.sole[2]).to eq("0.00")
 
-      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0))
+      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0), live_quote("UP", price: 139.0, previous_close: 139.0))
       expect(update(followed)).to include("live_price" => "$67.00 En direct",
                                           "value_now" => "Actuel 31.58, hors critère")
       expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+    end
+
+    it "adds the stocks that come to match during the session", :aggregate_failures do
+      last_close = undecided_stock("LATE").current_price
+      get "/screeners/oversold-stocks"
+      address = followed
+      expect(new_matches).to include("among the 2 stocks whose RSI was closest", "Shown while New York is open")
+      expect(response.body).not_to include("new ones since then", "new one since then")
+
+      publish(live_quote("LATE", price: last_close, previous_close: last_close))
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(new_matches).to include("None at the moment.")
+
+      publish(live_quote("LATE", price: last_close - 15, previous_close: last_close))
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(new_matches).to match(/LATE Inc\. 2\d\.\d\d \$#{last_close - 15}0 Live ▼/)
+      expect(response.parsed_body.at_css("[target=new_matches_link] template").text.squish).to eq("See the new one since then")
+    end
+
+    it "follows the stocks near the threshold without any match", :aggregate_failures do
+      Asset.find_by_symbol("DOWN").destroy!
+      get "/fr/screeners/oversold-stocks", headers: { "Sec-Fetch-Dest" => "document" }
+
+      expect(response.body).to include("Nouvelles depuis la dernière clôture", "Les prix suivent les marchés pendant leur ouverture.")
+      expect(followed).to eq("/fr/live-screen/oversold-stocks")
+      expect(enqueued_jobs.sole["arguments"].first).to eq(%w[UP])
+    end
+
+    it "has no address for another screen" do
+      get "/live-screen/nothing"
+
+      expect(response).to have_http_status(:not_found)
     end
 
     it "counts only the matches it can still show", :aggregate_failures do

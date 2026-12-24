@@ -1,0 +1,13 @@
+en:
+  new_matches:
+    title: "New since the last close"
+    link:
+      one: "See the new one since then"
+      other: "See the %{count} new ones since then"
+    none: "None at the moment."
+    closed: "Shown while New York is open, and until its closes are in."
+    oversold: "Stocks whose 14-day RSI is below 30 at the current price but wasn't at the last close."
+    overbought: "Stocks whose 14-day RSI is above 70 at the current price but wasn't at the last close."
+    watched:
+      one: "During the session, we check every five minutes the stock whose RSI was closest."
+      other: "During the session, we look for them every five minutes among the %{count} stocks whose RSI was closest."
