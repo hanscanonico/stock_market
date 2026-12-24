@@ -57,6 +57,13 @@
             <li><%= link_to t("footer.support"), support_path, class: "footer-link" %></li>
             <li><%= link_to t("footer.privacy"), privacy_path, class: "footer-link" %></li>
             <li><button type="button" class="footer-link footer-link-button" data-action="cookie-consent#reopen"><%= t("cookie_consent.settings") %></button></li>
+            <li>
+              <%= tag.button t("footer.dark_mode"),
+                             type: "button", class: "footer-link footer-link-button",
+                             data: { controller: "dark-mode", action: "dark-mode#toggle",
+                                     dark_mode_dark_value: t("footer.dark_mode"),
+                                     dark_mode_light_value: t("footer.light_mode") } %>
+            </li>
             <li class="footer-live-pause" hidden><%= render "live_quotes/pause" %></li>
             <% if localized_route? %>
               <li><%= link_to t("footer.alternate_locale"), alternate_locale_path,

@@ -762,6 +762,8 @@ en:
     privacy: "Privacy"
     alternate_locale: "Version française"
     nav: "Site links"
+    dark_mode: "Dark mode"
+    light_mode: "Light mode"
     groups:
       markets: "Markets"
       history: "Statistics"

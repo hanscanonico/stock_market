@@ -141,6 +141,8 @@
   padding: var(--space-2) var(--space-3);
   border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-sm);
+  background: var(--input-bg);
+  color: var(--ink);
   font-size: var(--font-size-sm);
   font-family: inherit;
   transition: all var(--transition-slow);
