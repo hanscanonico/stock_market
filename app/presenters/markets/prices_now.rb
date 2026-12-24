@@ -9,13 +9,20 @@ module Markets
       assets = Asset.where(symbol: symbols).index_by(&:symbol)
       @list = LiveQuotes::PriceList.new(assets.values_at(*symbols).compact, extended_hours: false)
       # A coin already trades in the next year while this one waits for its last closes.
-      @prices = @list.prices.select { |live| period.cover?(live.date) }.index_by { |live| live.asset.symbol }
+      newer = @list.prices.select { |live| live.ahead_of_closes? && period.cover?(live.date) }
+      @prices = newer.index_by { |live| live.asset.symbol }
     end
 
     delegate :stale_symbols, :next_update, to: :@list
 
+    # Nil for a market that stays on its last close.
     def price_of(symbol) = @prices[symbol]
-    def groups = @groups ||= @closes.map { |group| group.with(rows: ranked(group.key, group.rows.map { carried(it) })) }
+
+    def groups
+      @groups ||= @closes.map do |group|
+        group.with(rows: ranked(group.key, group.rows.map { |row| carried(row, group.key) }))
+      end
+    end
 
     # With a price on its way for one of them, the page keeps the figures it shows until it comes.
     def known?(symbols) = (symbols & @list.symbols).difference(known_symbols).empty?
@@ -24,9 +31,12 @@ module Markets
 
     def known_symbols = @known_symbols ||= @list.known_prices.map { |live| live.asset.symbol }
 
-    def carried(row)
-      live = price_of(row.symbol)
-      live&.price ? row.with(close: live.price.to_f, change: live.carry(row.change)) : row
+    # From the row's own close: a currency's newest stored price can be a lone weekend quote, which the year leaves out.
+    def carried(row, key)
+      return row unless (price = price_of(row.symbol)&.price&.to_f)
+      return row.with(close: price, change: row.change + price - row.close) if key == :yields
+
+      row.with(close: price, change: ((100 + row.change) * price / row.close) - 100)
     end
 
     def ranked(key, rows) = key == :yields ? rows : rows.sort_by { |row| -row.change }

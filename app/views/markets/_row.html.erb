@@ -7,7 +7,11 @@
   <% if now || !group.funds? %>
     <td class="asset-table-price">
       <%= market_level(group, row) %>
-      <% if (live = now&.price_of(row.symbol)) %><%= render "live_quotes/price_state", live: live %><% end %>
+      <% if (live = now&.price_of(row.symbol)) %>
+        <%= render "live_quotes/price_state", live: live %>
+      <% elsif now %>
+        <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(row.last_date, format: :session)) %></span>
+      <% end %>
     </td>
   <% end %>
   <td class="asset-table-change">

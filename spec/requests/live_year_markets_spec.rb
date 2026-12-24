@@ -75,7 +75,40 @@ RSpec.describe "The markets of the year at current prices" do
     publish(live_quote("XLK", price: 122.0, previous_close: 120.0))
     get "/markets/2026"
 
-    expect(rows("sectors").first).to eq(["Technology XLK", "$122.00 Live", "▲ +20.0%"])
+    expect(rows("sectors").first).to eq(["Technology XLK", "$240.00 Close Dec 22, 2026", "▲ +20.0%"])
+  end
+
+  it "counts a currency from the close the year ends at, not from a lone weekend quote", :aggregate_failures do
+    euro = create(:foreign_exchange, symbol: "EURUSD=X")
+    closes = { Date.new(2025, 12, 31) => 1.0, Date.new(2026, 12, 18) => 1.1, Date.new(2026, 12, 19) => 1.12 }
+    seed_asset_values(euro, closes.keys) { |date, _i| { close: closes[date] } }
+    euro.refresh_price_cache!
+    get "/markets/2026"
+    expect(rows("currencies").sole.drop(1)).to eq(["1.1000 Close Dec 18, 2026", "▲ +10.0%"])
+
+    publish(live_quote("EURUSD=X", price: 1.12, previous_close: 1.12))
+    get "/markets/2026"
+    expect(rows("currencies").sole.drop(1)).to eq(["1.1200 Live", "▲ +12.0%"])
+  end
+
+  it "asks for the prices as a browser opens the page, and seldom once the markets are closed", :aggregate_failures do
+    get "/markets/2026", headers: { "Sec-Fetch-Dest" => "document" }
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols), day: false).once
+
+    session = { at: Time.utc(2026, 12, 23, 21), opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 21) }
+    evening = extended_hours(:after, price: 118.0, at: Time.utc(2026, 12, 23, 22, 59))
+    travel_to Time.utc(2026, 12, 23, 23)
+    publish(*symbols.map { |symbol| live_quote(symbol, price: 117.0, extended: evening, **session) })
+    refresh
+    expect(response.headers["X-Next-Update"]).to eq("300")
+    expect(refreshed_rows("bonds").sole[1]).to eq("$117.00 Close Dec 23, 2026")
+  end
+
+  it "names the start of a group that began on another day" do
+    Assets::Value.where(asset: Asset.find_by!(symbol: "BTC-USD"), date: Date.new(2025, 12, 31)).update_all(date: Date.new(2025, 12, 30))
+    get "/markets/2026"
+
+    expect(html.at_css("#crypto p").text.squish).to start_with("From the close of Dec 30, 2025.")
   end
 
   it "leaves out the price a coin has in the next year", :aggregate_failures do
@@ -83,7 +116,7 @@ RSpec.describe "The markets of the year at current prices" do
     publish(live_quote("BTC-USD", price: 96_000.0, zone: "UTC", opens_at: Time.utc(2027), closes_at: Time.utc(2027, 1, 2)))
     get "/markets/2026"
 
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$48,000.00", "▼ −40.0%"]])
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$48,000.00 Close Dec 22, 2026", "▼ −40.0%"]])
   end
 
   it "keeps a finished year on its closes, and stops an open page", :aggregate_failures do
