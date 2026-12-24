@@ -7,7 +7,8 @@ Rails.application.configure do
 
   config.public_file_server.headers = { "cache-control" => "public, max-age=3600" }
 
-  config.consider_all_requests_local = true
+  # Answer errors as production does: Rails' debug page takes over ten times longer to build than ours.
+  config.consider_all_requests_local = false
   config.cache_store = :null_store
 
   config.action_dispatch.show_exceptions = :rescuable
