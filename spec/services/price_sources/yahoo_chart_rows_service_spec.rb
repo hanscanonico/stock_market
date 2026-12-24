@@ -169,6 +169,20 @@ RSpec.describe PriceSources::YahooChartRowsService do
           expect(rows_without_close([friday]).sole).to include(open: nil, close: nil, volume: 1000)
         end
 
+        it "takes a last price up to 2% outside the day's range, above or below", :aggregate_failures do
+          { 356.9 => 356.9, 357.1 => nil, 333.3 => 333.3, 333.1 => nil }.each do |last_price, close|
+            meta["regularMarketPrice"] = last_price
+            row = rows_without_close([friday]) do |answer|
+              answer["indicators"]["quote"][0].merge!("low" => [340.0], "high" => [350.0])
+            end.sole
+            expect(row[:close]).to eq(close)
+          end
+        end
+
+        it "never replaces a close the source sent" do
+          expect(described_class.call(chart([friday]), now: saturday).sole[:close]).to eq(345.0)
+        end
+
         it "stays without a close if the last price is from another session" do
           meta["regularMarketTime"] = Time.utc(2026, 11, 5, 21).to_i
           expect(rows_without_close([friday]).sole).to include(open: nil, close: nil, volume: 1000)
