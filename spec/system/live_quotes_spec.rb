@@ -64,6 +64,49 @@ RSpec.describe "Live quotes", :js do
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
   end
 
+  def day = [[20.minutes.ago.to_i, 101.0], [10.minutes.ago.to_i, 104.0], [5.minutes.ago.to_i, 103.0]]
+
+  it "leaves aside an answer about the day that comes after the choice of five days", :aggregate_failures do
+    publish(live_quote("AAPL", price: 102.5, points: day))
+    LiveQuotes::WeekBoard.write(live_week("AAPL", Array.new(40) { |i| [((40 - i) * 3).hours.ago.to_i, 100.0 + i] }))
+    visit instrument_path("AAPL")
+    expect(page).to have_css(".asset-price", text: "$102.50")
+    page.execute_script(<<~JS)
+      const ask = window.fetch
+      window.fetch = (url, ...rest) => url.includes("period") ? ask(url, ...rest) : ask(url, ...rest).then(answer => new Promise(give => setTimeout(() => { window.late = true; give(answer) }, 1000)))
+    JS
+    come_back_to_the_page
+    click_button "5 days"
+    expect(page).to have_css(".day-chart-caption", text: "First price shown")
+
+    sleep 1.2
+    expect(page.evaluate_script("window.late")).to be(true)
+    expect(page).to have_css(".chart-period[aria-pressed=true]", text: "5 days", wait: 0)
+  end
+
+  it "shows five days of prices once asked, and goes on with them", :aggregate_failures do
+    points = Array.new(40) { |i| [((40 - i) * 3).hours.ago.to_i, 100.0 + i] }
+    publish(live_quote("AAPL", price: 102.5, points: day))
+    emulate_width(320)
+    visit instrument_path("AAPL")
+    expect(page).to have_css(".chart-period[aria-pressed=true]", text: "1 day")
+    height = page.evaluate_script("document.querySelector('.price-and-chart').offsetHeight")
+
+    click_button "5 days"
+    expect(page).to have_css(".chart-period[aria-pressed=true]", text: "5 days").and have_css(".day-chart.is-expected")
+    LiveQuotes::WeekBoard.write(live_week("AAPL", points))
+    expect(page).to have_css(".day-chart-caption", text: "First price shown")
+    expect(page.evaluate_script("document.querySelector('.price-and-chart').offsetHeight")).to be_within(1).of(height)
+    expect(page.evaluate_script("document.activeElement.innerText")).to eq("5 days")
+    expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
+
+    publish(live_quote("AAPL", price: 107.0))
+    come_back_to_the_page
+    expect(page).to have_css(".asset-price", text: "$107.00").and have_css(".day-chart-caption", text: "First price shown")
+    click_button "1 day"
+    expect(page).to have_css(".day-chart-caption", text: "Previous close")
+  end
+
   describe "the markets above the home page" do
     before do
       %w[^GSPC ^IXIC ^DJI ^FCHI].each do |symbol|

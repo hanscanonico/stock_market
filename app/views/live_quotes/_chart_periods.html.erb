@@ -1,0 +1,16 @@
+<div class="chart-periods">
+  <div role="group" aria-label="<%= t("live_quotes.chart_periods") %>">
+    <% %i[day week].each do |period| %>
+      <% path = live_quote_instrument_path(live.asset.symbol, period: (period if period == :week)) %>
+      <%= tag.button t("live_quotes.#{period}.name"), type: "button", id: "chart_#{period}", class: "chart-period",
+                                                      aria: { pressed: live.period == period },
+                                                      data: { action: "live-quotes#follow", live_quotes_url_param: path } %>
+    <% end %>
+  </div>
+  <% if live.period == :week && live.chart %>
+    <% change = live.chart.change(points: live.asset.rate?) %>
+    <span class="<%= change.negative? ? "negative" : "positive" %>">
+      <%= t("live_quotes.week.change", change: signed_change(change, points: live.asset.rate?)) %>
+    </span>
+  <% end %>
+</div>

@@ -4,8 +4,10 @@ class LiveQuotesController < ApplicationController
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
 
   def show
-    @live = LiveQuotes::InstrumentPrice.build(asset: Asset.find_by!(symbol: params.expect(:symbol)))
-    LiveQuotes::Board.ask_for([@live.asset.symbol], day: true) if @live.stale? || @live.undrawn?
+    asset = Asset.find_by!(symbol: params.expect(:symbol))
+    LiveQuotes::WeekBoard.ask(asset.symbol) if params[:period] == "week"
+    @live = LiveQuotes::InstrumentPrice.build(asset: asset, period: params[:period] == "week" ? :week : :day)
+    LiveQuotes::Board.ask_for([asset.symbol], day: true) if @live.stale? || @live.undrawn?
     answer_until(@live.next_update)
   end
 

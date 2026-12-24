@@ -24,10 +24,18 @@ en:
     place: "in %{city}"
     since: "since the previous close"
     daily: "The figures below use daily closes. The latest is %{price}, on %{date}."
+    chart_periods: "Period of the chart"
     day:
+      name: "1 day"
       range: "Day's range: %{low} to %{high}"
       previous: "Previous close"
-      label: "Price since the opening: from %{first} at %{time} to %{last}"
+      label: "Price since the opening: from %{first} at %{start} to %{last}"
+    week:
+      name: "5 days"
+      previous: "First price shown"
+      label: "Price over five days of trading: from %{first} on %{start} to %{last}"
+      change: "%{change} over 5 days"
+      missing: "Prices over five days aren't available right now."
     cities:
       new_york: "New York"
       london: "London"

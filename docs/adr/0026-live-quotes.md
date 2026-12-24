@@ -41,6 +41,9 @@ many requests could get the server refused.
 - **A price never goes back in time.** The source answers from several caches, each up to 5 minutes old, so
   a later answer can hold an older price. The newest one is kept, and is forgotten half an hour after the
   last request for it.
+- **Five days on request.** The chart of an instrument page can show five days of trading, a price every 15
+  minutes. One request brings one asset's, asked only by a page whose reader chose it, and
+  `LiveQuotes::WeekBoard` asks for it again after 15 minutes at the earliest.
 - **The movers page adds the whole market's movers** from the opening until the nightly sync has stored the
   session. They come from the source's ready rankings, three requests at most once a minute, and most of
   the companies have no page here. `LiveQuotes::MoversBoard` keeps them.

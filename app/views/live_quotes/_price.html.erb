@@ -30,9 +30,14 @@
       <% end %>
     <% end %>
   </div>
-  <% if (chart = live.day_chart) %>
-    <%= render "live_quotes/day_chart", asset: asset, chart: chart %>
-  <% elsif live.chart_expected? %>
-    <div class="day-chart is-expected"></div>
+  <% if live.chart || live.chart_expected? %>
+    <div>
+      <%= render "live_quotes/chart_periods", live: live %>
+      <% if live.chart %>
+        <%= render "live_quotes/day_chart", asset: asset, chart: live.chart %>
+      <% else %>
+        <div class="day-chart is-expected"><%= t("live_quotes.week.missing") if live.week_missing? %></div>
+      <% end %>
+    </div>
   <% end %>
 </div>

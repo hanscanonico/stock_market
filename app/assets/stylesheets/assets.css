@@ -376,6 +376,36 @@ button.category-pill {
   gap: var(--space-4) var(--space-8);
 }
 
+.chart-periods {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 480px;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-xs);
+}
+
+.chart-period {
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-bottom: var(--border-width-2) solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+}
+
+.chart-period:hover {
+  color: var(--ink);
+}
+
+.chart-period[aria-pressed="true"] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: var(--font-weight-medium);
+}
+
 .day-chart {
   max-width: 480px;
   margin: 0;
@@ -405,6 +435,12 @@ button.category-pill {
 
 .day-chart.is-negative .day-chart-line {
   stroke: var(--negative);
+}
+
+.day-chart-day {
+  stroke: var(--line);
+  stroke-width: var(--border-width-1);
+  vector-effect: non-scaling-stroke;
 }
 
 .day-chart-previous {

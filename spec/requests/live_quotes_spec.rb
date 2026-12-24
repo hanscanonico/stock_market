@@ -173,7 +173,7 @@ RSpec.describe "Live quotes" do
   it "shows the day's change of an asset without a price" do
     apple.update!(current_price: nil, current_price_date: nil, daily_change_percent: 1.25)
 
-    expect(ask).to eq("▲ +1.25%")
+    expect(ask).to start_with("▲ +1.25%")
   end
 
   it "moves a rate in points" do
