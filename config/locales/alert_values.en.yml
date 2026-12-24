@@ -1,5 +1,6 @@
 en:
   alert_values:
+    checked: "Alerts are checked on daily closes, not during the session."
     line: "On %{date}: %{sides}"
     side: "%{name} at %{value}"
     missing: "%{name} has no value yet"

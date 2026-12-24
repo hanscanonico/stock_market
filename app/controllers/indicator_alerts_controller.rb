@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 class IndicatorAlertsController < ApplicationController
+  include QuoteRequests
+
   MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
 
   before_action :authenticate_user!, except: %i[index new]
@@ -11,8 +13,9 @@ class IndicatorAlertsController < ApplicationController
   def index
     @pagy, @indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
     @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
-    @alertable_configs = alertable_configs
+    @list = LiveQuotes::PriceList.new(@indicator_alerts.map(&:asset).uniq)
     @follows = current_user.arena_follows.current
+    ask_as_the_page_opens { ask_for_list(@list) }
   end
 
   def new
@@ -54,7 +57,10 @@ class IndicatorAlertsController < ApplicationController
     @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
 
     respond_to do |format|
-      format.turbo_stream { @current_values = IndicatorAlerts::CurrentValues.build(alerts: [@indicator_alert]) }
+      format.turbo_stream do
+        @current_values = IndicatorAlerts::CurrentValues.build(alerts: [@indicator_alert])
+        @list = LiveQuotes::PriceList.new([@indicator_alert.asset])
+      end
       format.html { redirect_to indicator_alerts_path }
     end
   end

@@ -1,4 +1,5 @@
+<%# By the end of the id: an asset with several alerts is on the page once for each. %>
 <% @list.known_prices.each do |live| %>
-  <%= turbo_stream.update dom_id(live.asset, :live_price), method: :morph, partial: "live_quotes/row_price", locals: { live: live } %>
-  <%= turbo_stream.update dom_id(live.asset, :live_change), method: :morph, partial: "live_quotes/row_change", locals: { live: live } %>
+  <%= turbo_stream.action_all :update, "[id$=#{dom_id(live.asset, :live_price)}]", method: :morph, partial: "live_quotes/row_price", locals: { live: live } %>
+  <%= turbo_stream.action_all :update, "[id$=#{dom_id(live.asset, :live_change)}]", method: :morph, partial: "live_quotes/row_change", locals: { live: live } %>
 <% end %>

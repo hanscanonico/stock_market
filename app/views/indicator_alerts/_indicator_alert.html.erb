@@ -2,6 +2,7 @@
   <div class="alert-row-left">
     <%= link_to indicator_alert.asset.symbol, instrument_path(indicator_alert.asset), class: "font-semibold" %>
     <span class="text-muted text-sm"><%= indicator_alert.asset.processed_name %></span>
+    <%= render "indicator_alerts/price", indicator_alert: indicator_alert, live: list.price_of(indicator_alert.asset) %>
     <span class="alert-condition text-sm"><%= alert_condition_summary(indicator_alert) %></span>
     <span class="text-muted text-sm"><%= alert_current_values(current_values.for(indicator_alert)) %></span>
   </div>

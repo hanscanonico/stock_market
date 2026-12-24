@@ -1,0 +1,4 @@
+<span class="flex flex-wrap items-center gap-3">
+  <span class="asset-table-price" id="<%= alert_live_id(indicator_alert, :live_price) %>"><%= render "live_quotes/row_price", live: live %></span>
+  <span class="asset-table-change" id="<%= alert_live_id(indicator_alert, :live_change) %>"><%= render "live_quotes/row_change", live: live %></span>
+</span>

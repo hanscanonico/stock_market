@@ -17,6 +17,8 @@ module LiveQuotes
 
     delegate :any?, to: :prices
 
+    def price_of(asset) = prices.find { |price| price.asset == asset }
+
     def stale_symbols = followed.select(&:stale?).map { |price| price.asset.symbol }
 
     # While a quote is on its way, rows without one are left out: the page keeps what it shows until it comes.

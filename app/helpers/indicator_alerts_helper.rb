@@ -14,6 +14,9 @@ module IndicatorAlertsHelper
     "#{left} #{t("alerts.comparators.#{comparator}")} #{right}"
   end
 
+  # Ends as the refresh of a list looks for it, and stays the alert's own.
+  def alert_live_id(alert, figure) = "#{dom_id(alert)}_#{dom_id(alert.asset, figure)}"
+
   def alert_left_label(alert)
     alert_series_label(alert.indicator_kind, alert.period, alert.output)
   end
