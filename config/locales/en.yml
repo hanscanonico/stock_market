@@ -1178,11 +1178,14 @@ en:
         category: "Category"
         value: "Value"
         price: "Price"
+        change: "Change"
+      at_the_close: "Matches and values are those of the last close."
       empty: "No assets matched the criteria."
       invalid: "Please fix the form errors before scanning."
 
   ready_screens:
     back: "← Screener"
+    session: "US stocks at the close of %{date}."
     value: "RSI (14)"
     see_all: "See all %{count}"
     guide: "How the RSI works"

@@ -6,12 +6,14 @@
   <h1 class="text-2xl font-bold mt-4"><%= t("ready_screens.#{@page.key}.title") %></h1>
 
   <% if @page.session_date %>
-    <p class="text-muted text-sm mt-1"><%= t("movers.session", date: l(@page.session_date, format: :session)) %></p>
+    <p class="text-muted text-sm mt-1"><%= ready_screens_note(@page.session_date, @page.list) %></p>
     <% if @page.matches.empty? %>
       <p class="mt-4"><%= t("ready_screens.#{@page.key}.none") %></p>
     <% else %>
       <p class="mt-4 mb-3"><%= t("ready_screens.#{@page.key}.count", count: @page.total) %></p>
-      <%= render "matches", page: @page %>
+      <%= tag.div(**live_list_attributes(@page.list)) do %>
+        <%= render "matches", page: @page, list: @page.list %>
+      <% end %>
     <% end %>
     <%= render "method" %>
   <% else %>

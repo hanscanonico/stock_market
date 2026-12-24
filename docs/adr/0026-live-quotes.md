@@ -57,7 +57,8 @@ many requests could get the server refused.
   session. They come from the source's ready rankings, three requests at most once a minute, and most of
   the companies have no page here. `LiveQuotes::MoversBoard` keeps them.
 - **Lists follow their first 40 assets**, every 30 seconds, for two requests at most. A list ranked by the
-  day's change keeps the daily closes it is ranked by.
+  day's change or by price keeps the daily closes it is ranked by. The screens are such lists: the matches and
+  the indicator's values stay those of the last close, with the current price beside them.
 - **An instrument page draws the current session.** Its request asks for prices every 5 minutes instead of
   one a day, and the same answer gives both the price and the line. The points are fetched again once they
   are 5 minutes old, and the line always ends at the current price. The session's line stays beside its

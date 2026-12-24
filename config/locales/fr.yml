@@ -1364,11 +1364,14 @@ fr:
         category: "Catégorie"
         value: "Valeur"
         price: "Prix"
+        change: "Variation"
+      at_the_close: "Les résultats et les valeurs sont ceux de la dernière clôture."
       empty: "Aucun actif ne correspond aux critères."
       invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."
 
   ready_screens:
     back: "← Screener"
+    session: "Actions américaines à la clôture du %{date}."
     value: "RSI (14)"
     see_all: "Voir les %{count}"
     guide: "Comprendre le RSI"

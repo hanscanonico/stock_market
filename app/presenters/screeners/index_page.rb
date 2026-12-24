@@ -32,8 +32,16 @@ module Screeners
     end
 
     def ready_screens
-      ReadyScreen::ALL.map { |screen| ReadyScreenPage.build(screen: screen, result: ready_result, limit: PREVIEW_ROWS) }
+      @ready_screens ||= ReadyScreen::ALL.map do |screen|
+        ReadyScreenPage.build(screen: screen, result: ready_result, limit: PREVIEW_ROWS)
+      end
     end
+
+    # One for all the previews, so the page asks for their prices together.
+    def ready_list = @ready_list ||= ReadyScreenPage.price_list(ready_screens.flat_map(&:matches))
+
+    # A list ranked by price keeps the closes it is ranked by.
+    def price_list(results) = LiveQuotes::PriceList.new(results.pluck(:asset), live: sort != "current_price")
 
     def submitted?
       @params[:indicator_kind].present?

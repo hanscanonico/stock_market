@@ -183,7 +183,7 @@ RSpec.describe "Screeners" do
       end
     end
 
-    def symbols = response.parsed_body.css(".asset-table-symbol").map { |cell| cell.text.strip }
+    def symbols = response.parsed_body.css(".asset-table-symbol .row-link").map(&:text)
     def active_header = response.parsed_body.css(".sort-link--active").map(&:text)
 
     it "sorts from the first page again, keeping the scan and the rows per page", :aggregate_failures do
@@ -287,7 +287,8 @@ RSpec.describe "Screeners" do
     end
 
     it "never shows a listed RSI as sitting on the threshold", :aggregate_failures do
-      match = Screeners::ReadyScreensService::Match.new(symbol: "V", name: "Visa Inc.", value: 70.0012, price: 300, change_percent: 0.1)
+      create(:stock, symbol: "V")
+      match = Screeners::ReadyScreensService::Match.new(symbol: "V", name: "Visa Inc.", value: 70.0012)
       result = Screeners::ReadyScreensService::Result.new(session_date: Date.new(2026, 12, 18),
                                                           matches: { "overbought-stocks" => [match] })
       allow(Screeners::ReadyScreensService).to receive(:call).and_return(result)

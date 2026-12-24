@@ -23,6 +23,19 @@ module Screeners
 
     def cut_short? = total > matches.size
 
+    # [[match, its newest price]]
+    def priced_matches(list)
+      prices = list.prices.index_by { |live| live.asset.symbol }
+      matches.filter_map { |match| [match, prices[match.symbol]] if prices.key?(match.symbol) }
+    end
+
+    def list = @list ||= self.class.price_list(matches)
+
+    def self.price_list(matches)
+      symbols = matches.map(&:symbol)
+      LiveQuotes::PriceList.new(Asset.where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact)
+    end
+
     def other_screens = ReadyScreen::ALL - [screen]
 
     private
