@@ -82,6 +82,20 @@ RSpec.describe Arena::ExampleBacktestService do
     expect(whole_list).to be_due
   end
 
+  context "with years of prices" do
+    let(:days) { (Date.new(2021, 3, 1)..Date.new(2025, 4, 30)).to_a }
+
+    it "compares the trades it has just stored with random dates", :aggregate_failures do
+      on_bitcoin = Arena::Example.find("crypto_trend", "BTC-USD")
+      2.times { described_class.call(example: on_bitcoin) }
+
+      stored = Arena::Backtest.asset_examples.sole
+      expect(stored.closed_trades_count).to be >= 5
+      expect(stored.random_low_value).to be < stored.random_high_value
+      expect(stored.random_dates).to eq(Arena::RandomDatesService.call(stored))
+    end
+  end
+
   it "stores the same rules on one asset next to the whole list", :aggregate_failures do
     on_bitcoin = Arena::Example.find("crypto_trend", "BTC-USD")
     described_class.call(example: whole_list)
@@ -93,7 +107,6 @@ RSpec.describe Arena::ExampleBacktestService do
     expect(trades.pluck("symbol")).to all(eq("BTC-USD"))
     expect(on_bitcoin.result.trade_record).to have_attributes(closed_trades_count: trades.pluck("side").count("sell"),
                                                               days_invested_pct: be_between(1, 99))
-    expect(on_bitcoin.result.random_dates).to eq(Arena::RandomDatesService.call(on_bitcoin.result))
     expect(on_bitcoin.result.max_drawdown_pct).to eq(Arena::BacktestPage.for_example(on_bitcoin.result).max_drawdown)
     expect(example.config).not_to include("symbols")
   end

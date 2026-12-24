@@ -13,19 +13,23 @@ module Arena
       @random = Random.new(backtest.id) # the same dates each time
     end
 
-    # Nil for a run in rounds, on several assets or on one without a price at the start, with too few trades, or whose
-    # trades leave no day to move them to.
+    # Nil for a run in rounds, on several assets or on one without a price at the start, and with too few trades.
+    # Also when they leave no day to move them to, or make the same on any date.
     def call
       return unless @backtest.trade_record&.enough? && @backtest.universe_symbols.one? && @backtest.benchmark.any?
       return unless spare_days.positive?
 
-      draws = Array.new(DRAWS) { gain(moved) }.sort
-      low, median, high = draws.values_at(DRAWS / 20, DRAWS / 2, DRAWS * 19 / 20).map { |draw| value(draw) }
-      RandomDates.new(random_beaten_pct: draws.count { |draw| own_gain - draw > TIE } * 100.0 / DRAWS,
-                      random_low_value: low, random_median_value: median, random_high_value: high)
+      gains = Array.new(DRAWS) { gain(moved) }.sort
+      compare(gains) if gains.last - gains.first > TIE
     end
 
     private
+
+    def compare(gains)
+      low, median, high = gains.values_at(DRAWS / 20, DRAWS / 2, DRAWS * 19 / 20).map { |gain| value(gain) }
+      RandomDates.new(random_beaten_pct: gains.count { |gain| own_gain - gain > TIE } * 100.0 / DRAWS,
+                      random_low_value: low, random_median_value: median, random_high_value: high)
+    end
 
     # The first and last day of each holding, counted from the first day of the run.
     def spans
@@ -48,15 +52,17 @@ module Arena
 
     def gain(spans) = spans.sum { |from, to| logs[to] - logs[from] }
 
+    # Each at its own place among the days left without them: two never touch, and every layout is as likely.
     def moved
-      waits = Array.new(lengths.size) { @random.rand(0..spare_days) }.sort
-      elapsed = 0
-      lengths.shuffle(random: @random).zip(waits).map do |length, waited|
-        from = waited + elapsed
-        elapsed += length + 1
+      held = 0
+      lengths.shuffle(random: @random).zip(places.sample(lengths.size, random: @random).sort).map do |length, place|
+        from = place + held
+        held += length
         [from, from + length]
       end
     end
+
+    def places = @places ||= (0...(spare_days + lengths.size)).to_a
 
     # Every trade costs the same share of what it moves, whatever its date: only the gains differ.
     def value(gain) = (@backtest.final_value * Math.exp(gain - own_gain)).round(2)

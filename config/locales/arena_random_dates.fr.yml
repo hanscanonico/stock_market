@@ -7,6 +7,6 @@ fr:
         rare: "Le hasard fait rarement aussi bien. Mais quand on teste beaucoup de stratégies, quelques-unes y arrivent par pure chance."
         common: "Cela ne suffit pas à écarter le hasard\u00a0: ce test ne montre pas que les règles choisissent les bons jours."
         behind: "Le plus souvent, des dates tirées au hasard ont fait au moins aussi bien\u00a0: rien ne montre ici que les règles choisissent les bons jours."
-        poor: "Presque toutes les dates tirées au hasard ont fait mieux\u00a0: ici, les règles ont choisi de mauvais jours."
+        poor: "Presque toutes les dates tirées au hasard ont fait au moins aussi bien\u00a0: ici, les règles ont choisi de mauvais jours."
       range: "Le résultat du milieu parmi ces tirages est de %{median}, et neuf sur dix se situent entre %{low} et %{high}."
       note: "Les dates tirées au hasard gardent l'actif autant de jours que la stratégie\u00a0: seul le choix des jours est comparé. Le haut de la page dit si la stratégie a fait mieux que garder l'actif tout du long."

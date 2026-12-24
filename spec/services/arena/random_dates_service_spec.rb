@@ -32,12 +32,10 @@ RSpec.describe Arena::RandomDatesService do
     expect(compare(holdings, moves: falls)).to have_attributes(random_beaten_pct: be < 1, verdict: :poor)
   end
 
-  it "beats none of the dates that made the same, and gives them the same final value, costs included", :aggregate_failures do
-    steady = (1..59).index_with(1.01)
-    result = compare(holdings, moves: steady, final_value: 115_000)
+  it "scales the final value by the gains, so the costs stay in it" do
+    result = compare(holdings, moves: { 50 => 2 }, final_value: 115_000)
 
-    expect(result.random_beaten_pct).to eq(0)
-    expect(result.to_h.except(:random_beaten_pct).values).to all(be_within(1).of(115_000))
+    expect(result).to have_attributes(random_median_value: 115_000, random_high_value: 230_000)
   end
 
   # The price doubles once. Five holdings of three days cover that day in about one draw in four.
@@ -52,6 +50,13 @@ RSpec.describe Arena::RandomDatesService do
         .to have_attributes(random_beaten_pct: be_within(5).of(75), random_low_value: 100_000, random_median_value: 100_000,
                             random_high_value: 200_000)
     end
+  end
+
+  # Held 40 days of 59, then a day at a time: in that order, every date catches the rise of day 15.
+  it "puts the trades in another order too" do
+    long_first = [[0, 40], [42, 43], [45, 46], [48, 49], [51, 52]]
+
+    expect(compare(long_first, moves: { 15 => 2 })).to have_attributes(random_beaten_pct: be > 1)
   end
 
   it "counts a position still open until the last day" do
@@ -81,6 +86,10 @@ RSpec.describe Arena::RandomDatesService do
 
     it "leaves out an asset without a price on the first day" do
       expect(described_class.call(test_of(holdings).tap { |test| test.benchmark = [] })).to be_nil
+    end
+
+    it "leaves out an asset on which every date makes the same" do
+      expect(compare(holdings, moves: (1..59).index_with(1.01))).to be_nil
     end
 
     it "leaves out trades that fill the whole period" do
