@@ -105,7 +105,7 @@ module LiveQuotes
       [@quote.low, @quote.high] if @quote.low&.positive? && @quote.high
     end
 
-    def seen_lately? = @quote.present? && @quote.fetched_at > @now - Quote::CLOSED_FRESH_FOR
+    def opened_after?(time) = quoted? && @quote.opens_at > time
 
     # That of a coin covers 24 hours, and that of a future one contract.
     def volume = (@quote.volume if ahead_of_closes? && asset.traded_by_ticker? && @quote.volume.to_i.positive?)

@@ -23,8 +23,7 @@ class PriceAlert < ApplicationRecord
   # +live+ is the asset's LiveQuotes::InstrumentPrice. A price above it waits for a rise, one below for a fall.
   def arm(live)
     self.direction = direction_from(live&.price)
-    assign_attributes(active: true, armed_at: Time.current,
-                      closes_from: next_close_on(live), range_from: next_range_on(live))
+    assign_attributes(active: true, armed_at: Time.current, closes_from: next_close_on(live), range_short_on: nil)
     self.scale_on ||= live&.date
   end
 
@@ -33,7 +32,7 @@ class PriceAlert < ApplicationRecord
   def reached_by?(live)
     return false unless live.price && since_armed?(live)
 
-    beyond?(live.price) || (live.date >= range_from && touched_in?(live))
+    beyond?(live.price) || (range_after_alert?(live) && touched_in?(live))
   end
 
   # Read again under the row lock, so overlapping runs can't claim it twice.
@@ -44,6 +43,13 @@ class PriceAlert < ApplicationRecord
       active? && reached_by?(live) &&
         update_columns(active: false, **reached_attributes(live), updated_at: Time.current)
     end
+  end
+
+  # Notes that the session under way as the alert was set hadn't been at the price by a check made since.
+  def follow_range!(live)
+    return unless range_to_follow?(live)
+
+    with_lock { update_columns(range_short_on: live.date) if range_to_follow?(live) }
   end
 
   # Read again under the row lock, so overlapping runs divide the price once.
@@ -70,7 +76,12 @@ class PriceAlert < ApplicationRecord
 
   def beyond?(value) = rise? ? value >= price : value <= price
 
-  # Between two checks, or since then.
+  def range_after_alert?(live) = live.opened_after?(armed_at) || range_short_on == live.date
+
+  def range_to_follow?(live)
+    active? && live.low_and_high && since_armed?(live) && !range_after_alert?(live) && !touched_in?(live)
+  end
+
   def touched_in?(live) = farthest_in(live).present? && beyond?(farthest_in(live))
   def farthest_in(live) = rise? ? live.low_and_high&.last : live.low_and_high&.first
 
@@ -86,14 +97,6 @@ class PriceAlert < ApplicationRecord
     return if live&.date.nil?
 
     live.moving? ? live.date : live.date + 1
-  end
-
-  # The first session whose low and high are news: not one that had already been at the price, nor one nobody looked at.
-  def next_range_on(live)
-    return if live&.date.nil? || direction.nil?
-    return Date.tomorrow unless live.seen_lately?
-
-    live.moving? && live.low_and_high && !touched_in?(live) ? live.date : live.date + 1
   end
 
   def price_fits_column

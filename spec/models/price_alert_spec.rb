@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe PriceAlert do
   def price_now(current)
-    instance_double(LiveQuotes::InstrumentPrice, price: current, date: Date.current, moving?: true, seen_lately?: true, low_and_high: nil)
+    instance_double(LiveQuotes::InstrumentPrice, price: current, date: Date.current, moving?: true)
   end
 
   def armed(price, from:) = build(:price_alert, price: price).tap { |alert| alert.arm(price_now(from)) }
