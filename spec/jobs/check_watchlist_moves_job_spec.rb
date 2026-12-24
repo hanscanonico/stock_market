@@ -33,4 +33,9 @@ RSpec.describe CheckWatchlistMovesJob do
       .and have_enqueued_job(PushWatchlistMovesJob).with(users.last, [told(stocks.last, 90.0, -10.0)]).once
     expect(mine.map { |item| item.reload.moved_on }).to all(eq(today))
   end
+
+  it "waits for the run before it, or both would send the same moves" do
+    expect(described_class.concurrency_limit).to eq(1)
+    expect(described_class.new.concurrency_key).to eq("CheckWatchlistMovesJob/watchlist_moves")
+  end
 end
