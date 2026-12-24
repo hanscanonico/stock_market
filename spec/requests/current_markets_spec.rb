@@ -26,7 +26,7 @@ RSpec.describe "Markets today" do
 
   def refreshed_groups
     refresh
-    html.css("turbo-stream").pluck("target") - %w[new_york_hours]
+    html.css("turbo-stream").pluck("target") - %w[exchange_hours]
   end
 
   def refreshed(group)
@@ -57,8 +57,8 @@ RSpec.describe "Markets today" do
     expect(html.at_css("#yields .day-chart-line")["class"]).to eq("day-chart-line is-unchanged")
   end
 
-  describe "the hours of New York" do
-    def hours = html.at_css("#new_york_hours").text.squish
+  describe "the hours of the exchanges" do
+    def hours = html.at_css("#exchange_hours").text.squish
 
     def hours_at(time, path = "/markets-today")
       travel_to ActiveSupport::TimeZone["America/New_York"].parse(time)
@@ -71,14 +71,18 @@ RSpec.describe "Markets today" do
       expect(hours_at("2026-12-28 16:30")).to eq("The next regular session in New York opens on Tuesday, December 29 at 9:30 AM.")
     end
 
-    it "gives French readers the time in Paris, also between the clock changes of the two cities", :aggregate_failures do
-      expect(hours_at("2026-12-24 13:30", "/fr/markets-today")).to eq("La Bourse de New York est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale ouvre le lundi 28 décembre à 15:30, heure de Paris.")
+    it "gives French readers the hours of Paris, then those of New York in their time", :aggregate_failures do
+      expect(hours_at("2026-12-24 13:30", "/fr/markets-today"))
+        .to eq("La Bourse de Paris est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale ouvre le lundi 28 décembre à 09:00. " \
+               "La Bourse de New York est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale ouvre le lundi 28 décembre à 15:30, heure de Paris.")
       expect(hours_at("2027-03-15 08:00", "/fr/markets-today")).to eq("La prochaine séance normale à New York ouvre le lundi 15 mars à 14:30, heure de Paris.")
+      expect(hours_at("2026-12-28 12:00", "/fr/markets-today")).to eq("La prochaine séance normale à Paris ouvre le mardi 29 décembre à 09:00.")
     end
 
     it "says before a short day that it ends early", :aggregate_failures do
       expect(hours_at("2027-11-25 18:00")).to eq("New York is closed on Thursday, November 25, for Thanksgiving. The next regular session opens on Friday, November 26 at 9:30 AM. It ends early, at 1:00 PM.")
       expect(hours_at("2027-11-26 08:00", "/fr/markets-today")).to eq("La prochaine séance normale à New York ouvre le vendredi 26 novembre à 15:30, heure de Paris. Elle se termine plus tôt, à 19:00.")
+      expect(hours_at("2026-12-31 05:00", "/fr/markets-today")).to start_with("La Bourse de Paris ferme plus tôt aujourd'hui, à 14:05.")
     end
 
     it "says nothing during a usual session, and that a short day ends early", :aggregate_failures do
@@ -89,12 +93,12 @@ RSpec.describe "Markets today" do
     it "follows the clock with the prices" do
       travel_to Time.utc(2026, 12, 28, 21, 5)
       refresh
-      expect(html.at_css("turbo-stream[target=new_york_hours] template").inner_html).to include("opens on Tuesday, December 29 at 9:30 AM")
+      expect(html.at_css("turbo-stream[target=exchange_hours] template").inner_html).to include("opens on Tuesday, December 29 at 9:30 AM")
     end
 
     it "names every holiday in both languages", :aggregate_failures do
-      NewYorkSession::HOLIDAYS.values.uniq.product(%i[en fr]).each do |name, locale|
-        expect(I18n.exists?("new_york_hours.holidays.#{name}", locale)).to be(true), "#{name} in #{locale}"
+      [NewYorkSession, ParisSession].flat_map { |exchange| exchange::HOLIDAYS.values }.uniq.product(%i[en fr]).each do |name, locale|
+        expect(I18n.exists?("exchange_hours.holidays.#{name}", locale)).to be(true), "#{name} in #{locale}"
       end
     end
   end

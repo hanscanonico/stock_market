@@ -1,4 +1,4 @@
-<% if (hours = new_york_hours(today.new_york)).present? %>
+<% if (hours = exchange_hours(today.new_york)).present? %>
   <p class="text-sm mt-1"><%= hours %></p>
 <% end %>
 <% if today.shown? %>

@@ -245,6 +245,15 @@ RSpec.describe "Live quotes" do
       expect(ask).not_to include("regular session")
     end
 
+    it "is that of Paris for the CAC 40 and its shares", :aggregate_failures do
+      create(:index, symbol: "^FCHI", currency: "EUR")
+      create(:stock, symbol: "MC.PA", currency: "EUR")
+      %w[^FCHI MC.PA].each { |symbol| publish_closed(symbol, zone: "Europe/Paris") }
+
+      expect(ask("/fr/instruments/%5EFCHI/live-quote")).to include("La prochaine séance normale ouvre le lundi 28 décembre à 09:00.")
+      expect(ask("/instruments/MC.PA/live-quote")).to include("The next regular session opens on Monday, December 28 at 9:00 AM in Paris.")
+    end
+
     it "covers the main US indexes, and no market with other hours or holidays", :aggregate_failures do
       { "^GSPC" => :index, "^VIX" => :index, "^TNX" => :interest_rate, "GC=F" => :commodity }.each do |symbol, type|
         create(type, symbol: symbol, currency: "USD")

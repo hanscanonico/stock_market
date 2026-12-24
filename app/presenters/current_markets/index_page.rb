@@ -16,12 +16,19 @@ module CurrentMarkets
 
     Group = Data.define(:key, :prices)
 
-    def self.build = new
+    # A French reader looks at Paris first.
+    EXCHANGES = { en: [NewYorkSession], fr: [ParisSession, NewYorkSession] }.freeze
+
+    def self.build(locale: I18n.locale) = new(locale: locale)
+
+    def initialize(locale:)
+      @locale = locale
+    end
 
     # A single list, so that all its prices are asked for at once.
     def list = @list ||= LiveQuotes::PriceList.new(assets.values_at(*GROUPS.values.flatten).compact, drawn: true)
 
-    def new_york = @new_york ||= NewYorkSession.current_or_next
+    def exchange_sessions = @exchange_sessions ||= EXCHANGES.fetch(@locale).filter_map(&:current_or_next)
 
     def groups
       by_symbol = list.prices.index_by { |live| live.asset.symbol }
