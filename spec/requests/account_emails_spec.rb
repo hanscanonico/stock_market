@@ -48,6 +48,33 @@ RSpec.describe "The emails of an account" do
     expect([queued, logs.string].join).not_to include(token)
   end
 
+  it "leave before the other emails that wait" do
+    expect(AccountEmailJob.new.priority).to be < EmailDeliveryJob.new.priority.to_i
+  end
+
+  it "hold the newest link alone, for a visitor who asked twice while they couldn't leave", :aggregate_failures do
+    user = create(:user, locked_at: Time.current)
+    2.times { user.send_reset_password_instructions }
+    2.times { user.send_unlock_instructions }
+    perform_enqueued_jobs
+
+    expect(deliveries.size).to eq(2)
+    reset, unlock = deliveries.map { |email| Rack::Utils.parse_query(URI(link_of(email)).query).values.last }
+    expect(User.with_reset_password_token(reset)).to eq(user)
+    get user_unlock_path(unlock_token: unlock)
+    expect(user.reload).not_to be_access_locked
+  end
+
+  it "are sent again to someone who asks for another confirmation" do
+    user = create(:user, confirmed_at: nil)
+    perform_enqueued_jobs
+    post user_confirmation_path, params: { user: { email: user.email } }
+    perform_enqueued_jobs
+    get link_of(deliveries.last)
+
+    expect(user.reload).to be_confirmed
+  end
+
   it "go to the new address once an account changes it" do
     user = create(:user)
     user.update!(email: "newer@example.com")

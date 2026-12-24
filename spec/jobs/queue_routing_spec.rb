@@ -7,11 +7,12 @@ require "rails_helper"
 RSpec.describe "Job queue routing" do
   lanes = {
     "default" => [FunnelEventJob],
-    "critical" => [AccountEmailJob, StripeWebhookJob, Arena::OpenAgentRoundJob, QueueLagWatchdogJob],
+    "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob, QueueLagWatchdogJob],
     "arena" => [Arena::DailyJob],
     "imports" => [DailyAssetUpdateJob, CatchUpAssetUpdateJob, AssetSyncJob],
     "notifications" => [EvaluateIndicatorAlertsJob, Arena::TradeEmailsJob, Arena::FollowEmailsJob,
-                        Arena::ClaudeEmailsJob, EmailDeliveryJob, PushAlertsJob, PushNotificationJob],
+                        Arena::ClaudeEmailsJob, EmailDeliveryJob, AccountEmailJob, PushAlertsJob,
+                        PushNotificationJob],
     "maintenance" => [DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob, EvaluateSavedScreenersJob,
                       MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob,
                       Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob],
