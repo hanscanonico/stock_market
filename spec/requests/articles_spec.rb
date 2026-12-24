@@ -162,8 +162,6 @@ RSpec.describe "Articles" do
     end
 
     context "with an unknown slug" do
-      include_context "with the error pages visitors see"
-
       it "says that the page doesn't exist", :aggregate_failures do
         get "/articles/unknown-article"
 

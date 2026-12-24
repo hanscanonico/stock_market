@@ -3,8 +3,6 @@
 require "rails_helper"
 
 RSpec.describe "A null byte in a request" do
-  include_context "with the error pages visitors see"
-
   it "is a bad request in a query, however deep", :aggregate_failures do
     ["/instruments?search=%00", "/fr/instruments?search=a%00", "/instruments/asset_options?exclude=%00",
      "/instruments?a[][b]=%00", "/instruments?a%00=1", "/users/confirmation?confirmation_token=%00"].each do |path|

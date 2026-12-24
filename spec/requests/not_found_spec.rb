@@ -3,8 +3,6 @@
 require "rails_helper"
 
 RSpec.describe "A wrong address" do
-  include_context "with the error pages visitors see"
-
   def html = response.parsed_body
 
   it "answers with the site's own page, kept out of search engines", :aggregate_failures do

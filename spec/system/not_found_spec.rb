@@ -3,8 +3,6 @@
 require "rails_helper"
 
 RSpec.describe "The page for a wrong address", :js do
-  include_context "with the error pages visitors see"
-
   before do
     driven_by(:selenium_chrome_headless)
     accept_cookie_consent
