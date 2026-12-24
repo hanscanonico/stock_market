@@ -35,6 +35,11 @@ module Assets
         .pluck(Arel.sql("DISTINCT ON (asset_id) asset_id"), :close).to_h
     end
 
+    # What charts and indicators read of a day. An index has over 20,000: records take 1.6 times as long to read.
+    Bar = Struct.new(:date, :open, :high, :low, :close, :volume)
+
+    def self.bars = pluck(*Bar.members).map { |row| Bar.new(*row) }
+
     # Only the columns indicators and the Arena read, and no records: a screen can read 750,000 bars.
     TrailingBar = Struct.new(:id, :asset_id, :date, :open, :high, :low, :close, :volume)
     TRAILING_SQL = <<~SQL.squish

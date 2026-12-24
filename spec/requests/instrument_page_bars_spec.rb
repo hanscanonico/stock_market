@@ -5,9 +5,11 @@ require "rails_helper"
 RSpec.describe "Instrument page bars" do
   let(:asset) { create(:stock, symbol: "AAPL", currency: "USD") }
 
-  before do
+  before { insert_bars(asset, rise: 1) }
+
+  def insert_bars(asset, rise:)
     rows = (1..40).map do |i|
-      { asset_id: asset.id, date: Date.new(2026, 1, 1) + i, open: 100, high: 110, low: 90, close: 100 + i,
+      { asset_id: asset.id, date: Date.new(2026, 1, 1) + i, open: 100, high: 200, low: 90, close: 100 + (rise * i),
         volume: 1_000, created_at: Time.current, updated_at: Time.current }
     end
     Assets::Value.insert_all(rows)
@@ -29,6 +31,18 @@ RSpec.describe "Instrument page bars" do
 
   it "builds no more for a currency it cannot be shown in" do
     expect(bars_built_by("/instruments/AAPL?display_currency=EUR")).to eq(2)
+  end
+
+  it "builds none to compare two instruments", :aggregate_failures do
+    insert_bars(create(:stock, symbol: "MSFT", currency: "USD"), rise: 2)
+
+    expect(bars_built_by("/instruments/AAPL?compare_with=MSFT")).to eq(0)
+    expect(response.parsed_body.at_css(".comparison-card").text).to include("38.61%", "76.47%")
+  end
+
+  it "builds none for an indicator over the whole history", :aggregate_failures do
+    expect(bars_built_by("/instruments/AAPL/indicators/sma?sma_periods[]=20")).to eq(0)
+    expect(response.body).to include("130.5")
   end
 
   it "shows the bar of a one-day window, which has no change to report" do

@@ -23,7 +23,7 @@ RSpec.describe Assets::ShowPage do
     end
 
     it "exposes asset_values" do
-      expect(build.asset_values).to contain_exactly(value1, value2, value3)
+      expect(build.asset_values.map(&:date)).to eq([value1, value2, value3].map(&:date).sort)
     end
 
     it "exposes data_points_count" do
@@ -207,7 +207,7 @@ RSpec.describe Assets::ShowPage do
   describe "date filtering" do
     it "filters asset_values by start_date and end_date" do
       presenter = build(start_date: 2.days.ago.to_date.to_s, end_date: Date.current.to_s)
-      expect(presenter.asset_values).to contain_exactly(value2, value3)
+      expect(presenter.asset_values.map(&:date)).to eq([value2, value3].map(&:date).sort)
     end
 
     it "exposes start_date and end_date" do

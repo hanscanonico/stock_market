@@ -19,14 +19,14 @@ module Assets
       @asset = Asset.find_by_symbol!(CGI.unescape(params[:symbol].to_s))
       @start_date = parse_date(params[:start_date])
       @end_date = parse_date(params[:end_date])
-      @asset_values = asset.asset_values.by_date_range(start_date, end_date)
+      @stored = asset.asset_values.by_date_range(start_date, end_date)
       resolve_comparison
       @display_currency = resolve_display_currency
     end
 
-    def asset_values = @asset_values.load
+    def asset_values = @asset_values ||= @stored.bars
 
-    def comparison_asset_values = @comparison_asset_values&.load
+    def comparison_asset_values = @comparison_asset_values ||= @stored_comparison&.bars
 
     # Counted by the database: a long history has over 20,000 bars, and the page shows two of them.
     def bar_count = bar_counts.first
@@ -34,7 +34,8 @@ module Assets
 
     def first_and_last_bars
       @first_and_last_bars ||= begin
-        bars = target_currency(asset) == asset.currency ? @asset_values : converted_asset_values
+        read_anyway = comparison_asset || target_currency(asset) != asset.currency
+        bars = read_anyway ? converted_asset_values : @stored
         [bars.first, bars.last].compact.uniq
       end
     end
@@ -59,9 +60,9 @@ module Assets
 
     def chart_data
       @chart_data ||= Charts::DataBuilderService.call(
-        asset: asset, asset_values: closes(asset, @asset_values) { converted_asset_values },
+        asset: asset, asset_values: closes(asset, @stored) { converted_asset_values },
         comparison_asset: comparison_asset,
-        comparison_asset_values: closes(comparison_asset, @comparison_asset_values) { converted_comparison_values }
+        comparison_asset_values: closes(comparison_asset, @stored_comparison) { converted_comparison_values }
       )
     end
 
@@ -104,7 +105,7 @@ module Assets
       return if compare_with_symbol.blank?
 
       @comparison_asset = Asset.find_by_symbol(compare_with_symbol)
-      @comparison_asset_values = comparison_asset&.asset_values&.by_date_range(start_date, end_date)
+      @stored_comparison = comparison_asset&.asset_values&.by_date_range(start_date, end_date)
     end
 
     def resolve_display_currency
@@ -120,20 +121,19 @@ module Assets
     end
 
     def bar_counts
-      @bar_counts ||= @asset_values.unscope(:order).pick(
+      @bar_counts ||= @stored.unscope(:order).pick(
         Arel.sql("COUNT(*)"), Arel.sql("COUNT(*) FILTER (WHERE volume > 0)")
       )
     end
 
     def currency_sources
-      sources = [{ currency: asset.currency, dates: dates_of(@asset_values) }]
+      # A comparison reads every bar of both assets, so their dates need no query of their own.
+      dates = comparison_asset ? asset_values.map(&:date) : @stored.pluck(:date)
+      sources = [{ currency: asset.currency, dates: dates }]
       return sources if comparison_asset.nil? || comparison_asset.rate?
 
-      sources << { currency: comparison_asset.currency, dates: dates_of(@comparison_asset_values) }
+      sources << { currency: comparison_asset.currency, dates: comparison_asset_values.map(&:date) }
     end
-
-    # A comparison reads every bar of both assets, so their dates need no query of their own.
-    def dates_of(bars) = comparison_asset ? bars.map(&:date) : bars.pluck(:date)
 
     # Empty without a rate, which the next sync may bring: never cache that for a full TTL.
     def converted_window(owner, values)

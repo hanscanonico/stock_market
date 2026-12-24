@@ -183,7 +183,7 @@ RSpec.describe Assets::ChartWindow do
         window = load(compare_with: "MSFT")
         window.available_currencies
 
-        expect(count_queries { [window.asset_values, window.comparison_asset_values] }).to eq(0)
+        expect(count_queries { [window.asset_values, window.comparison_asset_values, window.first_and_last_bars] }).to eq(0)
       end
 
       it "is checked for a request in another currency" do
