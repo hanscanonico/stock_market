@@ -112,6 +112,49 @@ RSpec.describe Assets::MoversService do
     end
   end
 
+  context "with a stock that has no price on the session before" do
+    before do
+      stock_with("AAA", [100.0, 101.0, 102.0])
+      stock_with("BBB", [100.0, 101.0, 100.0])
+      stock_with("FLAT", [100.0, 100.0, 100.0])
+    end
+
+    # Its change covers two sessions, and can hide a split.
+    def stock_missing_a_session(symbol, close)
+      stock_with(symbol, [100.0], last_date: session - 2).tap do |stock|
+        create(:stock_value, asset: stock, date: session - 360, close: 100.0)
+        create(:stock_value, asset: stock, date: session, close: close)
+      end
+    end
+
+    it "leaves it out of every list", :aggregate_failures do
+      stock_missing_a_session("RISEN", 150.0)
+      stock_missing_a_session("FALLEN", 50.0)
+
+      expect(symbols(:gainers)).to eq(%w[AAA])
+      expect(symbols(:losers)).to eq(%w[BBB])
+      expect(symbols(:highs) + symbols(:lows)).to be_empty
+      expect(described_class.call.rankings[:gainers].total).to eq(1)
+    end
+  end
+
+  it "takes the session before from most stocks, whatever another stock or other assets were priced on" do
+    %w[AAA BBB].each do |symbol|
+      stock = stock_with(symbol, [100.0], last_date: session - 3)
+      create(:stock_value, asset: stock, date: session, close: 101.0)
+    end
+    stock_with("STRAY", [100.0, 150.0])
+    create_list(:crypto, 3).each { |crypto| create(:stock_value, asset: crypto, date: session - 1) }
+
+    expect(symbols(:gainers)).to eq(%w[AAA BBB])
+  end
+
+  it "finds the session before a long closure" do
+    stock_with("AAA", [100.0], last_date: session - 5).tap { |stock| create(:stock_value, asset: stock, date: session, close: 101.0) }
+
+    expect(symbols(:gainers)).to eq(%w[AAA])
+  end
+
   it "lists closes above or below every other close of the past year" do
     year_old_stock("HIGH", 90.0, 100.0, 101.0)
     year_old_stock("TIED", 101.0, 100.0, 101.0)

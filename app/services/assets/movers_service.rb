@@ -15,7 +15,7 @@ module Assets
     end
 
     def call
-      cache_until_stock_sync("movers", @limit) do
+      cache_until_stock_sync("one_session_movers", @limit) do
         Result.new(session_date: session_date, rankings: session_date ? rankings : {})
       end
     end
@@ -49,7 +49,20 @@ module Assets
     end
 
     def stocks_in_session
-      @stocks_in_session ||= session.stocks.where.not(daily_change_percent: nil).to_a
+      @stocks_in_session ||= begin
+        stocks = session.stocks.where.not(daily_change_percent: nil).to_a
+        ids = ids_without_gap(stocks)
+        stocks.select { |stock| ids.include?(stock.id) }
+      end
+    end
+
+    # The change of a stock that missed the session before covers several, and the gap can hide a split.
+    def ids_without_gap(stocks)
+      dates = Value.where(asset_id: stocks.map(&:id))
+                   .where(date: (session_date - PeriodRanking::HOLIDAY_DAYS)...session_date)
+                   .group(:asset_id).maximum(:date)
+      session_before = dates.values.tally.max_by(&:last)&.first
+      dates.select { |_id, date| date == session_before }.keys.to_set
     end
 
     def new_high?(stock) = stock.current_price > past_year_range(stock).last
