@@ -44,6 +44,12 @@ RSpec.describe Arena::EquityCurve do
       expect(described_class.annual_return_pct([[Date.new(2024, 1, 1), 100_000.0], [Date.new(2026, 1, 1), 121_000.0]])).to eq(9.99)
     end
 
+    it "gives the same from the decimals of the database" do
+      points = [[Date.new(2024, 1, 1), 100_000.to_d], [Date.new(2026, 1, 1), BigDecimal("121000.004")]]
+
+      expect(described_class.annual_return_pct(points)).to be_a(Float).and eq(9.99)
+    end
+
     it "is unknown under a year, for a single point and once everything is lost" do
       aggregate_failures do
         expect(described_class.annual_return_pct([[monday, 100_000.0], [monday + 364, 121_000.0]])).to be_nil
