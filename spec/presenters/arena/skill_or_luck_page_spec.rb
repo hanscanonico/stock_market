@@ -21,15 +21,15 @@ RSpec.describe Arena::SkillOrLuckPage do
     spread = page { |row, column| [0, 1].include?((row + column) % 5) }
 
     expect(spread.rare.size).to eq(10)
-    expect(spread).to be_beyond_luck
+    expect(spread.verdict).to eq(:beyond)
   end
 
-  it "sees no more than luck in as many on two assets, or on two strategies", :aggregate_failures do
-    expect(page { |_, column| column < 2 }).not_to be_beyond_luck
-    expect(page { |row, _| row < 2 }).not_to be_beyond_luck
+  it "counts as linked as many on two assets, or on two strategies", :aggregate_failures do
+    expect(page { |_, column| column < 2 }.verdict).to eq(:linked)
+    expect(page { |row, _| row < 2 }.verdict).to eq(:linked)
   end
 
   it "sees no more than luck in a few" do
-    expect(page { |row, column| row == column }).not_to be_beyond_luck
+    expect(page { |row, column| row == column }.verdict).to eq(:within)
   end
 end

@@ -4,10 +4,13 @@ fr:
       headline: "Les stratégies de trading choisissent-elles mieux leurs jours que le hasard\u00a0?"
       seo_title: "Talent ou chance\u00a0? %{total} tests face à des dates au hasard"
       tally:
+        zero: "Sur %{total} tests portant sur un seul actif, aucun n'a fait mieux que 95\u00a0% des mêmes achats et ventes à des dates tirées au hasard. La chance seule en donnerait environ %{by_luck}."
         one: "Sur %{total} tests portant sur un seul actif, %{rare} a fait mieux que 95\u00a0% des mêmes achats et ventes à des dates tirées au hasard. La chance seule en donnerait environ %{by_luck}."
         other: "Sur %{total} tests portant sur un seul actif, %{rare} ont fait mieux que 95\u00a0% des mêmes achats et ventes à des dates tirées au hasard. La chance seule en donnerait environ %{by_luck}."
-      within: "Dans l'ensemble, les tests ne montrent donc pas que ces stratégies choisissent mieux leurs jours que le hasard."
-      beyond: "C'est nettement plus que ce que la chance seule donne d'habitude."
+      verdict:
+        within: "Dans l'ensemble, les tests ne montrent pas que ces stratégies choisissent mieux leurs jours que le hasard."
+        linked: "C'est plus que d'habitude, mais beaucoup d'entre eux partagent un actif ou une stratégie, et la chance les touche alors ensemble. Les tests ne montrent donc pas que ces stratégies choisissent mieux leurs jours que le hasard."
+        beyond: "C'est nettement plus que ce que la chance seule donne d'habitude."
       scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}. Les achats et les ventes de chaque test ont été rejoués %{draws} fois à des dates tirées au hasard\u00a0: autant de positions, gardées aussi longtemps, avec les mêmes frais."
       rare:
         heading: "Les tests qui ont fait mieux que 95\u00a0% des dates au hasard"
@@ -22,6 +25,7 @@ fr:
         ahead: "Mieux que la moitié d'entre elles"
         rare: "Mieux que 95\u00a0%"
         first:
+          zero: "La stratégie «\u00a0%{strategy}\u00a0» arrive en tête\u00a0: sa part typique est de %{share}, et aucun de ses %{total} tests n'a fait mieux que la moitié des dates au hasard. Mais parmi %{strategies} stratégies, il y en a toujours une en tête\u00a0: cela seul ne prouve rien."
           one: "La stratégie «\u00a0%{strategy}\u00a0» arrive en tête\u00a0: sa part typique est de %{share}, et %{ahead} de ses %{total} tests a fait mieux que la moitié des dates au hasard. Mais parmi %{strategies} stratégies, il y en a toujours une en tête\u00a0: cela seul ne prouve rien."
           other: "La stratégie «\u00a0%{strategy}\u00a0» arrive en tête\u00a0: sa part typique est de %{share}, et %{ahead} de ses %{total} tests ont fait mieux que la moitié des dates au hasard. Mais parmi %{strategies} stratégies, il y en a toujours une en tête\u00a0: cela seul ne prouve rien."
         note: "Avec la chance seule, la part typique serait d'environ 50\u00a0%, la moitié des tests ferait mieux que la moitié des dates au hasard, et un sur vingt mieux que 95\u00a0% d'entre elles. La part typique est une médiane, la valeur du milieu."

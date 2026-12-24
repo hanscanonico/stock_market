@@ -4,8 +4,10 @@ en:
       headline: "Do trading strategies pick better days than chance?"
       seo_title: "Skill or Luck? %{total} Backtests Against Random Dates"
       tally: "Of %{total} tests on a single asset, %{rare} did better than 95% of the same trades made on random dates. Luck alone would give about %{by_luck}."
-      within: "So, taken together, the tests don't show that these strategies pick better days than chance."
-      beyond: "That's clearly more than luck alone usually gives."
+      verdict:
+        within: "Taken together, the tests don't show that these strategies pick better days than chance."
+        linked: "That's more than usual, but many of them share an asset or a strategy, and those get lucky together. So the tests don't show that these strategies pick better days than chance."
+        beyond: "That's clearly more than luck alone usually gives."
       scope: "%{strategies} well-known strategies on %{assets} assets, one at a time, from %{from} to %{to}. Each test's trades were moved to random dates %{draws} times: as many trades, held as long, with the same costs."
       rare:
         heading: "The tests that did better than 95% of random dates"

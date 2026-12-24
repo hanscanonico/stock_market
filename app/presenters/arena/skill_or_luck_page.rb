@@ -36,11 +36,12 @@ module Arena
       @rare ||= tests.select { |test| test.random_dates.verdict == :rare }.sort_by { |test| -test.random_beaten_pct }
     end
 
-    # Two standard errors above what luck gives, counting together the tests that share a strategy or an asset:
-    # they hold on many of the same days, so they are lucky together.
-    def beyond_luck?
-      each_test = tests.map { |test| Group.new(subject: test, tests: [test]) }
-      rare.size - by_luck > 2 * [each_test, by_strategy, by_asset].map { |groups| spread(groups) }.max
+    # :beyond luck, :within it, or :linked when it is beyond only by counting as separate the tests that share
+    # a strategy or an asset: they hold on many of the same days, so they are lucky together.
+    def verdict
+      return :within unless clear_of_luck?(tests.map { |test| Group.new(subject: test, tests: [test]) })
+
+      [by_strategy, by_asset].all? { |groups| clear_of_luck?(groups) } ? :beyond : :linked
     end
 
     # The asset with the most rare tests; nil without several on one.
@@ -64,7 +65,10 @@ module Arena
 
     private
 
-    def spread(groups) = Math.sqrt(groups.sum { |group| group.beyond_luck**2 })
+    # By two standard errors, each group counting as one draw.
+    def clear_of_luck?(groups)
+      rare.size - by_luck > 2 * Math.sqrt(groups.sum { |group| group.beyond_luck**2 })
+    end
 
     def groups(subjects)
       all = subjects.map { |subject| Group.new(subject: subject, tests: yield(subject)) }

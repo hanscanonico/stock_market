@@ -27,7 +27,7 @@ RSpec.describe "Arena tests against random dates" do
       get "/alpha-arena/skill-or-luck"
 
       answer = "Of 20 tests on a single asset, 1 did better than 95% of the same trades made on random dates. Luck alone would " \
-               "give about 1. So, taken together, the tests don't show that these strategies pick better days than chance."
+               "give about 1. Taken together, the tests don't show that these strategies pick better days than chance."
       expect(text(".arena-lead")).to eq(answer)
       expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
       expect(text("title")).to start_with("Skill or Luck? 20 Backtests Against Random Dates")
@@ -60,7 +60,7 @@ RSpec.describe "Arena tests against random dates" do
 
       expect(text(".arena-lead"))
         .to eq("Sur 20 tests portant sur un seul actif, 1 a fait mieux que 95 % des mêmes achats et ventes à des dates tirées au " \
-               "hasard. La chance seule en donnerait environ 1. Dans l'ensemble, les tests ne montrent donc pas que ces " \
+               "hasard. La chance seule en donnerait environ 1. Dans l'ensemble, les tests ne montrent pas que ces " \
                "stratégies choisissent mieux leurs jours que le hasard.")
       expect(response.body).to include("5 de ses 5 tests ont fait mieux")
       expect(text("h1")).to eq("Les stratégies de trading choisissent-elles mieux leurs jours que le hasard ?")
@@ -89,6 +89,33 @@ RSpec.describe "Arena tests against random dates" do
       get "/alpha-arena/skill-or-luck"
 
       expect(response.body).not_to include("separate proofs")
+    end
+  end
+
+  context "with far more rare tests than luck gives, all on two assets" do
+    before { store([96, 97, 10, 20, 30] * 4) }
+
+    it "says why that proves nothing", :aggregate_failures do
+      get "/alpha-arena/skill-or-luck"
+      expect(text(".arena-lead")).to include("8 did better than 95%").and include("many of them share an asset or a strategy")
+
+      get "/fr/alpha-arena/skill-or-luck"
+      expect(text(".arena-lead")).to include("8 ont fait mieux que 95 %").and include("beaucoup d'entre eux partagent un actif")
+    end
+  end
+
+  context "without a rare test" do
+    before { store([60, 10, 41, 42, 40, *Array.new(15, 10)]) }
+
+    it "agrees its French verbs", :aggregate_failures do
+      get "/fr/alpha-arena/skill-or-luck"
+
+      expect(text(".arena-lead")).to include("aucun n'a fait mieux que 95 %")
+      expect(response.body).to include("et 1 de ses 5 tests a fait mieux que la moitié")
+
+      Arena::Backtest.where(random_beaten_pct: 60).update!(random_beaten_pct: 45)
+      get "/fr/alpha-arena/skill-or-luck"
+      expect(response.parsed_body.text).to include("et aucun de ses 5 tests n'a fait mieux que la moitié")
     end
   end
 

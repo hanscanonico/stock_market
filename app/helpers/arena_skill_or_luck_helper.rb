@@ -8,7 +8,7 @@ module ArenaSkillOrLuckHelper
     rare = page.rare.size
     tally = t("arena.skill_or_luck.tally", count: rare, rare: arena_count(rare), total: arena_count(page.total),
                                            by_luck: arena_count(page.by_luck.round))
-    "#{tally} #{t(page.beyond_luck? ? 'beyond' : 'within', scope: 'arena.skill_or_luck')}"
+    "#{tally} #{t(page.verdict, scope: 'arena.skill_or_luck.verdict')}"
   end
 
   def arena_first_by_dates(leader, strategies:)
