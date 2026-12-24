@@ -57,6 +57,16 @@ RSpec.describe "Arena::SettingsChecks" do
     expect(section.text.squish).to include("RSI, seuil de vente 90", "avec 99 (+9,09 %)")
   end
 
+  it "explains no dash in a check where every change stayed within range", :aggregate_failures do
+    sell = backtest.config["sell"].map { |rule| rule.merge("threshold" => 70) }
+    backtest.update!(config: backtest.config.merge("sell" => sell))
+    create(:arena_settings_check, :succeeded, backtest: backtest)
+    get arena_backtest_path(backtest)
+
+    expect(section.text.squish).to include("of the 12 versions did better", "with 84 (+18.18%)")
+    expect(section.text).not_to include("A dash means")
+  end
+
   it "shows visitors nothing before there is a result, and no offer on a test without numbers", :aggregate_failures do
     get arena_backtest_path(backtest)
     expect(section).to be_nil
