@@ -7,6 +7,7 @@ class CreatePushSubscriptions < ActiveRecord::Migration[8.1]
       t.string :endpoint, null: false, index: { unique: true }
       t.string :p256dh, null: false
       t.string :auth, null: false
+      t.string :server_key, null: false
 
       t.timestamps
     end

@@ -31,6 +31,13 @@ RSpec.describe PushAlertsJob do
       .to eq(title: "AAPL: Rose to $350.50", body: "At the close of Dec 23, 2026", path: "/instruments/AAPL")
   end
 
+  it "leaves alone a device turned on with a former key of ours" do
+    devices.first.update!(server_key: "former")
+    described_class.perform_now(user, [reached.id], kind: "price")
+
+    expect(messages.map(&:first)).to eq([devices.last])
+  end
+
   it "speaks the language of the account" do
     user.update!(locale: "fr")
     described_class.perform_now(user, [reached.id], kind: "price")

@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 
 // Turns notifications on or off for the browser that shows the page, and says which of the two it is.
 export default class extends Controller {
-  static targets = ["state", "failure", "field", "subscribe", "endpoint", "unsubscribe"]
+  static targets = ["state", "turnOn", "failure", "field", "subscribe", "endpoint", "unsubscribe"]
   static values = { worker: String, key: String, endpoints: Array }
 
   async connect() {
@@ -28,21 +28,30 @@ export default class extends Controller {
   }
 
   // The permission comes first: Safari only asks right after the click.
-  async turnOn({ currentTarget: button }) {
-    button.disabled = true
+  async turnOn() {
+    this.turnOnTarget.disabled = true
     this.failureTarget.hidden = true
     try {
-      if (await Notification.requestPermission() !== "granted") return await this.refresh()
+      if (await Notification.requestPermission() !== "granted") throw new Error("Not allowed")
 
       const { endpoint, keys } = (await this.subscribe()).toJSON()
       const values = { endpoint, ...keys }
       this.fieldTargets.forEach((field) => { field.value = values[field.dataset.name] })
       this.subscribeTarget.requestSubmit()
     } catch {
-      this.failureTarget.hidden = false
-    } finally {
-      button.disabled = false
+      await this.failed()
     }
+  }
+
+  // The answer replaces the page, unless it is an error.
+  async answered({ detail: { success } }) {
+    if (!success) await this.failed()
+  }
+
+  async failed() {
+    this.failureTarget.hidden = false
+    this.turnOnTarget.disabled = false
+    await this.refresh()
   }
 
   // One left by another account, or made with a former key, would be refused.
@@ -55,8 +64,10 @@ export default class extends Controller {
 
   async turnOff() {
     const subscription = await this.subscription()
+    if (!subscription) return this.refresh()
+
     this.endpointTarget.value = subscription.endpoint
-    await subscription.unsubscribe()
+    await subscription.unsubscribe().catch(() => false)
     this.unsubscribeTarget.requestSubmit()
   }
 }

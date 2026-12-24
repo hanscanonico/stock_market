@@ -38,6 +38,11 @@ module Rack
       req.ip if req.posts_to?("/consent_choices")
     end
 
+    # Each one sends a first notification.
+    throttle("push_subscriptions/ip", limit: 10, period: 1.hour) do |req|
+      req.ip if req.posts_to?("/push_subscription")
+    end
+
     # Server-side backstop to the client-controlled cookie limit; the params mirror
     # Investments::SimulationPage#performing_simulation?.
     throttle("simulations/ip", limit: 10, period: 1.minute) do |req|

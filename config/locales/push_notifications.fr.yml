@@ -5,8 +5,8 @@ fr:
     is_on: "Vos alertes de prix et d'indicateurs arrivent aussi en notification sur cet appareil."
     turn_off: "Désactiver"
     blocked: "Votre navigateur bloque nos notifications. Pour recevoir aussi vos alertes sur cet appareil, autorisez-les dans ses réglages pour ce site."
-    unsupported: "Ce navigateur ne peut pas afficher nos notifications. Sur iPhone ou iPad, ajoutez le site à l'écran d'accueil et ouvrez-le de là."
-    failed: "Les notifications n'ont pas pu être activées. Veuillez réessayer."
+    unsupported: "Ce navigateur ne peut pas afficher nos notifications. Sur iPhone ou iPad, ajoutez le site à l'écran d'accueil, puis ouvrez-le depuis cet écran."
+    failed: "Les notifications n'ont pas pu être activées. Si votre navigateur vous le demande, autorisez-les, puis réessayez."
     turned_on: "Notifications activées. La première est en route."
     turned_off: "Notifications désactivées sur cet appareil. Vous recevez toujours les e-mails."
     first:

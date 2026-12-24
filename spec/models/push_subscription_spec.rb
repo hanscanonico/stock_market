@@ -7,12 +7,12 @@ RSpec.describe PushSubscription do
 
   it "accepts the push services of the browsers alone", :aggregate_failures do
     ["https://fcm.googleapis.com/fcm/send/a:b", "https://jmt17.google.com/fcm/send/a", "https://web.push.apple.com/a",
-     "https://updates.push.services.mozilla.com/wpush/v2/a", "https://wns2-par02p.notify.windows.com/w/?token=a"].each do |endpoint|
+     "https://api.eu.push.apple.com/a", "https://updates.push.services.mozilla.com/wpush/v2/a", "https://wns2-par02p.notify.windows.com/w/?token=a"].each do |endpoint|
       expect(build(:push_subscription, endpoint: endpoint)).to be_valid
     end
     ["http://fcm.googleapis.com/a", "https://localhost/a", "https://fcm.googleapis.com:8080/a", "https://10.0.0.1/a",
      "https://me@fcm.googleapis.com/a", "https://fcm.googleapis.com.example.org/a", "https://evilnotify.windows.com/a",
-     "ftp://web.push.apple.com/a", "not an address", "", nil].each do |endpoint|
+     "ftp://web.push.apple.com/a", "https://evilpush.apple.com/a", "https://fcm.googleapis.com/a b", "https://fcm.googleapis.com/%zz", "not an address", "", nil].each do |endpoint|
       expect(build(:push_subscription, endpoint: endpoint)).not_to be_valid
     end
   end
@@ -20,6 +20,11 @@ RSpec.describe PushSubscription do
   it "refuses keys no browser makes", :aggregate_failures do
     expect(build(:push_subscription, p256dh: "short")).not_to be_valid
     expect(build(:push_subscription, auth: "#{'a' * 22}\nmore")).not_to be_valid
+  end
+
+  it "refuses keys that look right but would make every notification fail", :aggregate_failures do
+    expect(build(:push_subscription, p256dh: "B#{'A' * 86}")).not_to be_valid
+    expect(build(:push_subscription, auth: "#{'A' * 21}B")).not_to be_valid
   end
 
   it "forgets a user's oldest devices", :aggregate_failures do

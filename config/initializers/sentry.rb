@@ -15,6 +15,15 @@ if ENV["SENTRY_DSN"].present?
 
     config.release = ENV["GIT_COMMIT_SHA"].presence
 
+    # The address of a request to a push service is a device's own (ADR 0033).
+    config.before_breadcrumb = lambda do |breadcrumb, _hint|
+      breadcrumb unless breadcrumb.data[:url].to_s.match?(PushSubscription::ADDRESS)
+    end
+    config.before_send_transaction = lambda do |transaction, _hint|
+      transaction.spans.reject! { |span| span.dig(:data, "url").to_s.match?(PushSubscription::ADDRESS) }
+      transaction
+    end
+
     config.excluded_exceptions += %w[
       ActionController::RoutingError
       ActiveRecord::RecordNotFound

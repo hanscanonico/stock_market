@@ -5,7 +5,7 @@ class PushAlertsJob < ApplicationJob
   queue_as :notifications
 
   def perform(user, alert_ids, kind:, prices: [])
-    devices = user.push_subscriptions.to_a
+    devices = user.push_subscriptions.reachable.to_a
     return if devices.empty?
 
     message = I18n.with_locale(user.locale) { message(user, alert_ids, kind, prices) }

@@ -6,7 +6,7 @@ en:
     turn_off: "Turn off"
     blocked: "Your browser blocks our notifications. To get your alerts on this device too, allow them in its settings for this site."
     unsupported: "This browser can't show our notifications. On an iPhone or iPad, add the site to your home screen and open it from there."
-    failed: "Notifications couldn't be turned on. Please try again."
+    failed: "Notifications couldn't be turned on. If your browser asks, allow them, then try again."
     turned_on: "Notifications are on. The first one is on its way."
     turned_off: "Notifications are off on this device. You still get the emails."
     first:

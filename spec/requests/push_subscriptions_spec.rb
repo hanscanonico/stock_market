@@ -22,6 +22,12 @@ RSpec.describe "Notifications on a device" do
     expect(response.body).to include("Notifications are on. The first one is on its way.")
   end
 
+  it "are offered again on a device turned on with a former key of ours" do
+    create(:push_subscription, user: user, server_key: "former")
+
+    expect(alerts_page.at_css("[data-controller=push-notifications]")["data-push-notifications-endpoints-value"]).to eq("[]")
+  end
+
   it "leave no address nor key in the logs" do
     filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
     shown = filter.filter(push_subscription: keys, endpoint: keys[:endpoint], author: "kept")

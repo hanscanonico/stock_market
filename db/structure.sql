@@ -1287,6 +1287,7 @@ CREATE TABLE public.push_subscriptions (
     endpoint character varying NOT NULL,
     p256dh character varying NOT NULL,
     auth character varying NOT NULL,
+    server_key character varying NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );
