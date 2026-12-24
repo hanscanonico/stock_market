@@ -6,6 +6,9 @@ en:
       closed: "Market closed"
       daily: "Close %{date}"
     short_date: "%b %-d"
+    tab:
+      live: "%{price} %{change} %{name}"
+      delayed: "%{price} %{change} %{name} (delayed)"
     markets:
       title: "Main markets"
       gspc: "S&P 500"
