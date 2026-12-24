@@ -1,0 +1,59 @@
+<% set_seo(title: t("sectors.seo.title", year: @page.year), description: t("sectors.seo.description", year: @page.year), canonical: sectors_path) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("sectors.title", year: @page.year) %></h1>
+  <% if @page.rows.any? %>
+    <p class="text-muted text-sm mt-1"><%= t("group_returns.session", date: l(@page.session_date, format: :session)) %></p>
+    <p class="mt-2"><%= link_to t("sectors.today"), current_markets_path(anchor: "sectors") %></p>
+    <% if @page.benchmark && @page.compared.positive? %>
+      <p class="mt-4">
+        <%= t("sectors.summary.#{@page.period}", year: @page.year,
+                                                 ahead: t("sectors.ahead", count: @page.ahead, total: @page.compared),
+                                                 benchmark: group_percent(@page.benchmark, @page.period)) %>
+      </p>
+    <% end %>
+
+    <%= render "group_returns/table", page: @page %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+
+  <% if @page.history_any? %>
+    <h2 class="text-xl font-semibold mt-6"><%= t("sectors.history.title") %></h2>
+    <p class="mt-2"><%= sectors_history_text(@page.history) %></p>
+    <div class="period-table-container sector-years mt-4" role="region" tabindex="0" aria-label="<%= t("sectors.history.title") %>">
+      <table class="period-table period-table-compact">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("sectors.history.columns.year") %></th>
+            <% %w[best worst].each do |column| %>
+              <th scope="col"><%= t("sectors.history.columns.#{column}") %> <span class="period-table-note"><%= t("sectors.history.columns.after") %></span></th>
+            <% end %>
+            <th scope="col"><%= t("sectors.history.columns.benchmark") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @page.history.years.each do |year| %>
+            <tr>
+              <th scope="row"><%= link_to_if @page.market_years.include?(year.year), year.year, market_path(year.year) %></th>
+              <%= render partial: "sectors/leader", collection: [year.best, year.worst], as: :sector %>
+              <td><%= coloured_return(year.benchmark) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+
+  <h2 class="text-xl font-semibold mt-6"><%= t("sectors.reading.title") %></h2>
+  <% %w[method history chance].each do |note| %>
+    <p class="mt-2"><%= t("sectors.reading.#{note}") %></p>
+  <% end %>
+  <ul class="mt-4">
+    <li class="mt-1"><%= link_to t("largest_etfs.nav"), largest_etfs_path %></li>
+    <li class="mt-1"><%= link_to t("nav.markets"), markets_path %></li>
+    <li class="mt-1"><%= link_to_article "what-is-an-etf" %></li>
+    <li class="mt-1"><%= link_to_article "asset-allocation-diversification" %></li>
+  </ul>
+  <p class="text-muted text-sm mt-4"><%= t("performers.past") %></p>
+</div>

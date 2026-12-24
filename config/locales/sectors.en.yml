@@ -1,0 +1,40 @@
+en:
+  sectors:
+    nav: "S&P 500 sectors"
+    seo:
+      title: "S&P 500 Sectors in %{year}: Returns by Sector and Year"
+      description: "The 11 sectors of the S&P 500 ranked by return in %{year} and over 1, 5 and 10 years, dividends included, and the best and worst sector of each year since 1999."
+    llms_txt:
+      title: "Returns of the S&P 500's sectors"
+      description: "The 11 sectors of the S&P 500, their return since the start of the year and over 1, 5 and 10 years, dividends included, the best and worst sector of each year since 1999, and how both did the year after."
+    title: "S&P 500 sectors in %{year}, and over 1, 5 and 10 years"
+    today: "Their moves today"
+    longer: "Their returns over 1, 5 and 10 years"
+    ahead:
+      zero: "none of the %{total} sectors has beaten the S&P 500"
+      one: "%{count} of %{total} sectors has beaten the S&P 500"
+      other: "%{count} of %{total} sectors have beaten the S&P 500"
+    summary:
+      year_to_date: "Since the start of %{year}, %{ahead}, whose return is %{benchmark}."
+      year: "Over the past year, %{ahead}, whose return is %{benchmark}."
+      five_years: "Over the past five years, %{ahead}, whose return is %{benchmark}."
+      ten_years: "Over the past ten years, %{ahead}, whose return is %{benchmark}."
+    history:
+      title: "The best and worst sector of each year"
+      answer: "The best sector of a year beat the S&P 500 the year after %{best} times out of %{total}, and the worst sector %{worst} times out of %{total}, for the years %{first} to %{last}. %{again}"
+      again:
+        zero: "The best sector never came first again."
+        one: "The best sector came first again once."
+        other: "The best sector came first again %{count} times."
+      after: "then %{change}"
+      columns:
+        year: "Year"
+        best: "Best"
+        worst: "Worst"
+        after: "then the year after"
+        benchmark: "S&P 500"
+    reading:
+      title: "Reading these tables"
+      method: "Each sector is one of the eleven Select Sector SPDR funds, which share out the companies of the S&P 500. Dividends are included, for the funds and for the index, before taxes. A fund's own fees are already in its price. The 5- and 10-year figures are totals, not yearly rates. A dash means that the fund is younger than the period."
+      history: "The funds start in December 1998 with nine sectors. Real estate joins them in 2016 and communication services in 2019. That last sector took Alphabet and Meta from technology, and Disney and Netflix from consumer discretionary."
+      chance: "With so few years, these counts can't tell what comes next."

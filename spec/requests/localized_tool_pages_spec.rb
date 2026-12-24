@@ -21,6 +21,7 @@ RSpec.describe "French tool and support pages" do
     "/stock-splits" => "/fr/stock-splits",
     "/cac-40-stocks" => "/fr/cac-40-stocks",
     "/largest-etfs" => "/fr/largest-etfs",
+    "/sp-500-sectors" => "/fr/sp-500-sectors",
     "/most-volatile-stocks" => "/fr/most-volatile-stocks",
     "/us-stocks-in-euros" => "/fr/us-stocks-in-euros",
     "/biggest-stock-moves" => "/fr/biggest-stock-moves",

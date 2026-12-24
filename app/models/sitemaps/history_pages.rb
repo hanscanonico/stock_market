@@ -5,6 +5,7 @@ module Sitemaps
   module HistoryPages
     BY_PATH = {
       "/index-statistics" => [Statistics::IndexPage, "daily"],
+      "/sp-500-sectors" => [Sectors::IndexPage, "daily"],
       "/holding-periods" => [HoldingPeriods::IndexPage, "monthly"],
       "/monthly-investing-results" => [MonthlyPlans::IndexPage, "daily"],
       "/monthly-investing-day" => [PurchaseDays::IndexPage, "monthly"],

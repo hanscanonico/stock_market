@@ -1,0 +1,31 @@
+.sector-years {
+  max-width: 48rem;
+}
+
+.sector-years td {
+  vertical-align: top;
+}
+
+.sector-years thead th {
+  white-space: normal;
+}
+
+.sector-years .period-table-note {
+  font-family: var(--font-sans);
+}
+
+.sector-name {
+  display: block;
+  font-family: var(--font-sans);
+  white-space: normal;
+}
+
+@media (max-width: 480px) {
+  .sector-years td {
+    padding-left: var(--space-1);
+  }
+
+  .sector-years :is(th, td):is(:first-child, :last-child) {
+    padding-right: 0;
+  }
+}
