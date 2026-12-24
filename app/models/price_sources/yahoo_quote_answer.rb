@@ -83,14 +83,14 @@ module PriceSources
       session ? hours.with(at: Time.zone.at(at), price: price, session: session) : hours
     end
 
-    # Before the opening the current price comes without its trades or their time. Until the morning's first trade it
-    # repeats the close or the last evening's price.
+    # Before the opening the current price comes without its trades or their time. Its change stays at zero until the
+    # morning's first trade, even beside a price of the evening.
     def morning_price
       morning = @meta[:currentTradingPeriod][:pre]
       return unless (morning[:start]...morning[:end]).cover?(@now.to_i)
 
-      price = in_units(@meta[:fulldayPrice])
-      price if price && [prices[:price], trades.last&.last].compact.none? { |known| (known - price).abs < 0.001 }
+      traded = !@meta[:fulldayChangePercent].to_f.zero? && @meta[:fulldayPrice] != @meta[:regularMarketPrice]
+      in_units(@meta[:fulldayPrice]) if traded
     end
 
     def extended_session(at)
