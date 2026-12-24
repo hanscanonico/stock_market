@@ -406,6 +406,11 @@
   color: var(--ink-faint);
 }
 
+/* Beside a figure and its label, a second line costs no height. */
+.article-table tbody .article-name-wraps {
+  white-space: normal;
+}
+
 /* On one line and as wide as a close's date, so that nothing moves once the price is live. */
 .article-figure-state {
   min-width: 7.5em;

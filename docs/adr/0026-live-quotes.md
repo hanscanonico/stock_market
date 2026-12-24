@@ -60,8 +60,6 @@ many requests could get the server refused.
 - **Five days on request.** The chart of an instrument page can show five days of trading, a price every 15
   minutes. One request brings one asset's, asked only by a page whose reader chose it, and
   `LiveQuotes::WeekBoard` asks for it again after 15 minutes at the earliest.
-- **The guides' tables of latest figures follow the session** and nothing outside it, because the figures beside them are
-  daily closes. They have their own address: guides write numbers in each language's way, lists don't.
 - **The movers page adds the whole market's movers** from the opening until the nightly sync has stored the
   session. They come from the source's ready rankings, three requests at most once a minute, and most of
   the companies have no page here. `LiveQuotes::MoversBoard` keeps them.
@@ -84,6 +82,8 @@ many requests could get the server refused.
   futures' price as the index closed: the source's own starts from the last settlement, and still counts the session
   just after it. The source moves to the next contract around the Monday before each quarter's third Friday, a jump
   of about 1% that isn't a move, so `LiveQuotes::IndexFutures` leaves them out from the Thursday before to that day.
+- **The guides' tables of latest figures follow the session** and nothing outside it, because the figures beside them are
+  daily closes. They have their own address: guides write numbers in each language's way, lists don't.
 - **A page left open doesn't keep its member signed in.** Its requests don't count as activity, and once the session
   has ended they get no redirect: Devise would send the member to their address after signing in again.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).

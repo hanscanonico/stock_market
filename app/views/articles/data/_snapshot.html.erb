@@ -14,7 +14,7 @@
           <% live = latest.fetch(row.series.symbol) %>
           <% unit = article_unit(live.asset) %>
           <tr>
-            <th scope="row"><%= link_to_instrument row.series.symbol, row.series.name %></th>
+            <th scope="row" class="article-name-wraps"><%= link_to_instrument row.series.symbol, row.series.name %></th>
             <td id="<%= dom_id(live.asset, :live_snapshot) %>"><%= render "articles/data/snapshot_latest", live: live %></td>
             <td><%= article_level(row.year_ago, row.series, unit) %></td>
             <td><%= article_level(row.low, row.series, unit) %> – <%= article_level(row.high, row.series, unit) %></td>

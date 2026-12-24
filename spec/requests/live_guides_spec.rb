@@ -81,6 +81,16 @@ RSpec.describe "The latest figures in the guides" do
       .to contain_exactly("5.03% Live", "161.86 Live", "1.0710 Live", "$343.50 Live")
   end
 
+  it "leaves the futures of an index out while New York is closed" do
+    follow(:index, "^GSPC", "S&P 500", 7377.5)
+    closing = Time.utc(2026, 12, 23, 21)
+    travel_to(closing + 2.hours)
+    publish(live_quote("^GSPC", price: 7395.0, at: closing, opens_at: closing - 6.5.hours, closes_at: closing,
+                                extended: extended_hours(:futures, price: 7430.0, at: 1.minute.ago)))
+
+    expect(ask("/live-snapshot?symbols=%5EGSPC").values).to eq(["7,395.00 Close Dec 23"])
+  end
+
   it "stays with the close outside trading hours, as the figures beside it" do
     follow(:stock, "AAPL", "Apple Inc.", 340.0)
     closing = Time.utc(2026, 12, 23, 21)
