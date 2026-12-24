@@ -110,6 +110,61 @@ RSpec.describe LiveQuotes::Board do
     travel(31.minutes) { expect(described_class.read(%w[AAPL])).to be_empty }
   end
 
+  describe "a closing price" do
+    let(:closed_at) { Time.utc(2026, 12, 23, 21) }
+
+    def closed(symbol, **) = live_quote(symbol, at: closed_at, opens_at: closed_at - 6.5.hours, closes_at: closed_at, **)
+    def kept = described_class.read(%w[AAPL MC.PA MSFT]).keys
+
+    it "is kept until 15 hours after the close, whenever it was fetched", :aggregate_failures do
+      travel_to(closed_at + 1.hour)
+      publish(closed("AAPL"))
+
+      travel_to(closed_at + 14.9.hours)
+      expect(kept).to eq(%w[AAPL])
+      travel_to(closed_at + 15.1.hours)
+      expect(kept).to be_empty
+    end
+
+    it "goes by each exchange's own close", :aggregate_failures do
+      travel_to(closed_at + 1.hour)
+      publish(closed("AAPL"), closed("MC.PA", closes_at: closed_at - 4.5.hours), closed("MSFT", closes_at: closed_at + 1.hour))
+
+      travel_to(closed_at + 1.6.hours)
+      expect(kept).to eq(%w[AAPL MC.PA])
+      travel_to(closed_at + 11.hours)
+      expect(kept).to eq(%w[AAPL])
+    end
+
+    it "isn't kept as such while a delayed exchange can still send a later one" do
+      travel_to(closed_at + 20.minutes)
+      publish(closed("AAPL"))
+      travel_to(closed_at + 1.hour)
+
+      expect(kept).to be_empty
+    end
+
+    it "is kept as long if it comes again before the opening, with the hours of the next session", :aggregate_failures do
+      travel_to(closed_at + 1.hour)
+      publish(closed("AAPL"))
+      travel_to(closed_at + 12.5.hours)
+      2.times { publish(closed("AAPL", opens_at: closed_at + 17.5.hours, closes_at: closed_at + 24.hours)) }
+
+      travel_to(closed_at + 14.9.hours)
+      expect(kept).to eq(%w[AAPL])
+      travel_to(closed_at + 15.1.hours)
+      expect(kept).to be_empty
+    end
+
+    it "is kept half an hour if it is asked for once the 15 hours are over" do
+      travel_to(closed_at + 16.hours)
+      publish(closed("AAPL"))
+      travel(29.minutes)
+
+      expect(kept).to eq(%w[AAPL])
+    end
+  end
+
   describe ".ask_for" do
     it "asks once for a symbol that several people look at" do
       described_class.ask_for(%w[AAPL MSFT])

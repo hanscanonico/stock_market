@@ -5,6 +5,8 @@ module LiveQuotes
   class Board
     FEATURE = :live_quotes
     KEPT_FOR = 30.minutes
+    # Until the morning's catch-up has stored it, and less than the 15.5 hours before Paris and London open again.
+    CLOSING_PRICE_KEPT_FOR = 15.hours
     ASKED_FOR = 10.seconds
     UNKNOWN_FOR = 5.minutes
     REQUESTS_PER_MINUTE = 30
@@ -25,7 +27,9 @@ module LiveQuotes
       def write(quotes, asked:)
         kept = read(quotes.map(&:symbol))
         newest = quotes.to_h { |quote| [key(quote.symbol), quote.after(kept[quote.symbol])] }
-        Rails.cache.write_multi(newest, expires_in: KEPT_FOR)
+        now = Time.current
+        newest.group_by { |_, quote| kept_until(quote, now) }
+              .each { |time, entries| Rails.cache.write_multi(entries.to_h, expires_at: time) }
         settle(quotes.map(&:symbol), asked)
       end
 
@@ -61,6 +65,10 @@ module LiveQuotes
       def full?(requests: 2) = Rails.cache.read(counter_key("requests")).to_i + requests > REQUESTS_PER_MINUTE
 
       private
+
+      def kept_until(quote, now)
+        [now + KEPT_FOR, quote.closed_at&.+(CLOSING_PRICE_KEPT_FOR)].compact.max
+      end
 
       # A symbol the source left out isn't asked for again at once.
       def settle(answered, asked)

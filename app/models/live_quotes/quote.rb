@@ -27,6 +27,9 @@ module LiveQuotes
     def extended_trading?(now) = extended.present? && extended.trading?(now) && !now.between?(opens_at, closes_at)
     def extended_stale?(now) = extended_trading?(now) && fetched_at < now - Quote::EXTENDED_FRESH_FOR
 
+    # Fetched too long ago, while that trading went on.
+    def extended_outdated?(now) = extended.trading?(fetched_at) && fetched_at < now - Board::KEPT_FOR
+
     def local_time = at.in_time_zone(zone)
 
     # Rates move in points, everything else in percent.
@@ -45,6 +48,13 @@ module LiveQuotes
 
     # The last price of the session, which asking again can't change.
     def settled? = fetched_at > closes_at + Quote::LONGEST_DELAY
+
+    # Nil while the price can change. Before an opening, the source gives the last one with the coming session's hours.
+    def closed_at
+      return closes_at if settled?
+
+      at if fetched_at < opens_at
+    end
 
     # Too early for a line, all the more so on a delayed exchange.
     def just_opened?(now) = now.between?(opens_at, opens_at + Quote::SLOWEST_START)

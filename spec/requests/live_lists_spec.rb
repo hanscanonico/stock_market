@@ -224,6 +224,24 @@ RSpec.describe "Live prices in lists" do
         expect(updates("/live-prices?symbols=AAPL").values.first).to eq("$102.50 Close Dec 23, 2026")
       end
 
+      it "leaves half an hour later, as it may have moved, and the closing price stays", :aggregate_failures do
+        travel 29.minutes
+        expect(updates("/live-prices?symbols=AAPL").values.first).to include("After hours $101.50")
+
+        travel 2.minutes
+        get "/"
+        expect(rows.first).to eq(["AAPL", "$102.50 Close Dec 23, 2026", "▲ +2.50%"])
+      end
+
+      it "stays if it was the last one of the evening" do
+        travel_to extended_hours.closes_at + 1.minute
+        publish(live_quote("AAPL", price: 102.5, at: closing, opens_at: closing - 6.5.hours, closes_at: closing,
+                                   extended: extended_hours(:after, price: 101.0, at: 2.minutes.ago)))
+        travel 3.hours
+
+        expect(updates("/live-prices?symbols=AAPL").values.first).to eq("$102.50 After hours $101.00 -1.46%")
+      end
+
       it "is asked for again after a minute", :aggregate_failures do
         travel 51.seconds
         updates("/live-prices?symbols=AAPL")
