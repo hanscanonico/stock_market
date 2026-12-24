@@ -88,6 +88,9 @@ module Arena
 
       attr_reader :trading_days
 
+      # A day on which any asset has a bar: every such day is visited, whatever the agent trades.
+      def self.trading_days(dates) = Assets::Value.where(date: dates).distinct.order(:date)
+
       def initialize(agent:, starts_on:, ends_on:)
         @keep_rows = [KEEP_ROWS, agent.strategy.window_rows].max
         @columns = [:asset_id, :date, *agent.strategy.bar_columns]
@@ -95,7 +98,7 @@ module Arena
         @series = @candidates.to_h { |asset| [asset.id, Series.new] }
         @ends_on = ends_on
         @peaks = {}.compare_by_identity
-        @trading_days = Assets::Value.where(date: starts_on..ends_on).distinct.order(:date).pluck(:date)
+        @trading_days = self.class.trading_days(starts_on..ends_on).pluck(:date)
         @fx = FxRates.new(@candidates.map(&:currency_or_usd).uniq, ends_on: ends_on)
         append(history_before(starts_on))
         @loaded_through = starts_on - 1

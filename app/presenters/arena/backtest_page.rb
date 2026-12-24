@@ -69,6 +69,12 @@ module Arena
       rounds_count.to_i >= LeaderboardPage::MIN_SETTLED_ROUNDS
     end
 
+    def settled_rounds_count = @settled_rounds_count ||= @backtest.rounds.status_settled.count
+
+    # The figures leave out a first round that the start date cut. Results stored by earlier versions count it.
+    def round_left_out? = settled_rounds_count > rounds_count.to_i
+    def left_out?(round) = round.position == 1 && round_left_out?
+
     def min_rounds_for_averages
       LeaderboardPage::MIN_SETTLED_ROUNDS
     end

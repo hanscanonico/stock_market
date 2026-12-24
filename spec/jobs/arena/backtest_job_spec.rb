@@ -30,6 +30,74 @@ RSpec.describe Arena::BacktestJob do
     expect(backtest.trade_record).to be_nil
   end
 
+  context "with a start in the middle of a week" do
+    let(:backtest) { create(:arena_backtest, starts_on: Date.new(2025, 3, 5)) }
+
+    it "keeps the cut first round in the table but leaves it out of the rounds counted" do
+      described_class.perform_now(backtest)
+      backtest.reload
+
+      expect(backtest.rounds.map(&:started_on)).to eq([Date.new(2025, 3, 5), Date.new(2025, 3, 10),
+                                                       Date.new(2025, 3, 17), Date.new(2025, 3, 24)])
+      counted = backtest.rounds.select { |round| round.status == "settled" }.drop(1).map(&:return_pct)
+      expect(backtest).to have_attributes(rounds_count: 2, winning_rounds_count: counted.count(&:positive?),
+                                          best_round_pct: counted.max, worst_round_pct: counted.min,
+                                          average_round_pct: counted.sum / 2)
+    end
+  end
+
+  context "with a start the day after a Monday on which nothing had a price" do
+    let(:backtest) { create(:arena_backtest, starts_on: Date.new(2025, 3, 11)) }
+
+    it "counts the first round as a full one" do
+      Assets::Value.where(date: Date.new(2025, 3, 10)).delete_all
+
+      described_class.perform_now(backtest)
+
+      expect(backtest.reload).to have_attributes(rounds_count: 2)
+      expect(backtest.rounds.first.started_on).to eq(Date.new(2025, 3, 11))
+    end
+  end
+
+  { "a month" => ["month", "2025-02-10", 0], "two weeks" => ["two_weeks", "2025-03-03", 1] }.each do |length, (horizon, monday, full_rounds)|
+    context "with a start on a Monday inside a block of #{length}" do
+      let(:backtest) { create(:arena_backtest, horizon: horizon, starts_on: Date.iso8601(monday)) }
+
+      it "leaves the cut first round out of the rounds counted" do
+        described_class.perform_now(backtest)
+
+        expect(backtest.reload.rounds.count(&:status_settled?)).to eq(full_rounds + 1)
+        expect(backtest).to have_attributes(rounds_count: full_rounds)
+      end
+    end
+  end
+
+  context "with a single settled round, cut by the start" do
+    let(:backtest) { create(:arena_backtest, starts_on: Date.new(2025, 3, 19), ends_on: Date.new(2025, 3, 26)) }
+
+    it "counts no round and has no best, worst or average" do
+      described_class.perform_now(backtest)
+      backtest.reload
+
+      expect(backtest.rounds.map(&:status)).to eq(%w[settled open])
+      expect(backtest).to have_attributes(rounds_count: 0, winning_rounds_count: 0, best_round_pct: nil,
+                                          worst_round_pct: nil, average_round_pct: nil, total_return_pct: be_present)
+    end
+  end
+
+  context "with data that ends before the first round settles" do
+    let(:backtest) do
+      create(:arena_backtest, starts_on: Date.new(2025, 3, 24), ends_on: Date.new(2025, 3, 31),
+                              data_through: Date.new(2025, 3, 28))
+    end
+
+    it "counts no round" do
+      described_class.perform_now(backtest)
+
+      expect(backtest.reload).to have_attributes(status: "succeeded", rounds_count: 0, average_round_pct: nil)
+    end
+  end
+
   it "values an equal split of the strategy's list over the same window" do
     described_class.perform_now(backtest)
     backtest.reload
