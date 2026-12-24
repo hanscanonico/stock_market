@@ -42,7 +42,7 @@ fr:
       title: "Tarifs : plans Gratuit et Pro"
       description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : plus d'agents Alpha Arena, un e-mail à chacune de leurs transactions, plus de backtests, alertes et scans illimités."
     share_cards:
-      site: "Les marchés, après chaque clôture : graphiques, screener, backtests et alertes e-mail"
+      site: "Les marchés, au cours du jour : alertes e-mail, graphiques, screener et backtests"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
     alpha_arena:
       title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
@@ -161,8 +161,8 @@ fr:
         name: "Gratuit"
         features:
           instruments:
-            one: "Historique complet des prix sur %{count} instrument"
-            other: "Historique complet des prix sur %{count} instruments"
+            one: "Prix actuel et historique complet de %{count} instrument"
+            other: "Prix actuels et historique complet de %{count} instruments"
           indicators:
             one: "%{count} indicateur technique"
             other: "%{count} indicateurs techniques"
