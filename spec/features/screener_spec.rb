@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Asset Screener", :js do
+RSpec.describe "Stock screener", :js do
   let(:pro_user) { create(:user, :pro) }
   let(:free_user) { create(:user) }
   let!(:stock_a) { create(:stock) }

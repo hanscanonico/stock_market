@@ -3,7 +3,7 @@ fr:
     default_description: "Suivez les actions, ETF, crypto, forex, matières premières et taux d'intérêt. Simulez vos stratégies d'investissement avec VantageLedger."
     homepage:
       title: "Alertes e-mail et screener pour les marchés financiers"
-      description: "Recevez un e-mail quand une action atteint votre prix, ou remplit une condition sur son RSI, son MACD ou ses moyennes mobiles. Indicateurs et screener utilisent les cours de clôture quotidiens."
+      description: "Recevez un e-mail quand une action atteint votre prix, ou remplit une condition sur son RSI ou son MACD, aux cours de clôture quotidiens ou pendant la séance."
     instruments:
       title: "Instruments financiers"
       description: "Parcourez actions, ETF, crypto, indices, forex, matières premières et taux d'intérêt, avec les prix actuels pendant l'ouverture des marchés."
@@ -25,8 +25,8 @@ fr:
     alerts:
       description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile remplit votre condition."
     screener:
-      title: "Screener d'actifs"
-      description: "Scannez tous les actifs selon des conditions d'indicateurs."
+      title: "Screener d'actions par indicateur technique"
+      description: "Trouvez les actions, ETF et cryptos dont le RSI, le MACD ou les moyennes mobiles remplissent votre condition. Actions survendues et surachetées sans compte."
     oversold:
       title: "Actions survendues : RSI sous 30"
       description: "Les actions américaines dont le RSI à 14 jours est sous 30 à la dernière clôture, du plus bas au plus haut, avec cours actuel et variation. Gratuit, nouvelle liste après chaque séance."
@@ -750,7 +750,7 @@ fr:
   homepage:
     hero:
       headline: "Recevez un e-mail quand une action remplit vos conditions"
-      subtitle: "Choisissez un prix à atteindre, que nous vérifions toutes les cinq minutes, ou une condition, par exemple le RSI qui passe sous 30, que nous vérifions après chaque clôture. Le screener trouve les actions qui la remplissent déjà."
+      subtitle: "Choisissez un prix à atteindre, que nous vérifions toutes les cinq minutes, ou une condition, par exemple le RSI qui passe sous 30, que nous vérifions après chaque clôture, et pendant la séance si vous le demandez. Le screener trouve les actions qui la remplissent déjà."
       cta: "Créer un compte gratuit"
       no_account: "Sans inscription"
       claude: "Avec de l'argent fictif, ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
@@ -868,7 +868,7 @@ fr:
     arena_settings_check: "La vérification des nombres de vos règles est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes."
     alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
-    screener_signup: "Créez un compte gratuit pour utiliser le Screener d'actifs."
+    screener_signup: "Créez un compte gratuit pour choisir vous-même la condition et les actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
     saved_screener_limit: "Vous avez enregistré votre screener gratuit."
     saved_screener_notify: "L'e-mail quotidien des nouveaux résultats est une fonctionnalité Pro."
@@ -1338,8 +1338,8 @@ fr:
       flash:
         reopened: "Vous avez déjà lancé ce backtest sur les mêmes prix : le voici."
   screener:
-    title: "Screener d'actifs"
-    subtitle: "Scannez tous les actifs selon des conditions d'indicateurs."
+    title: "Screener d'actions"
+    subtitle: "Trouvez les actions, ETF, cryptos et autres actifs qui remplissent une condition sur un indicateur technique, comme un RSI sous 30."
     scans_remaining:
       one: "%{count} scan gratuit restant aujourd'hui"
       other: "%{count} scans gratuits restants aujourd'hui"
