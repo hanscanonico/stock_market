@@ -118,6 +118,25 @@ RSpec.describe Arena::Follow do
     expect(follow.reload).not_to be_held
   end
 
+  it "doesn't call news a trade that a renewal moved onto the last day seen", :aggregate_failures do
+    test = store(sides: { "2025-04-01" => "buy" })
+    follow = create(:arena_follow, user: user)
+    trade(test, "2025-04-28", "sell")
+    test.update!(data_through: "2025-04-29")
+
+    expect(follow.claim_news!).to be_nil
+    expect(follow.reload).to have_attributes(held: false, seen_through: Date.new(2025, 4, 29))
+  end
+
+  it "tells that an announced first purchase didn't happen" do
+    test = store
+    follow = create(:arena_follow, user: user)
+    follow.announced!(Date.new(2025, 4, 29))
+    test.update!(data_through: "2025-04-29")
+
+    expect(follow.claim_news!).to eq(:called_off)
+  end
+
   it "waits while the test has no result, and skips a strategy the code no longer has", :aggregate_failures do
     test = store(sides: { "2025-04-01" => "buy" })
     follow = create(:arena_follow, user: user)
