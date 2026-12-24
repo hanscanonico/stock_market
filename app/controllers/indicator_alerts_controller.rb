@@ -109,7 +109,7 @@ class IndicatorAlertsController < ApplicationController
         :asset_id, :indicator_kind, :period, :output,
         :comparator, :threshold,
         :compare_kind, :compare_period, :compare_output,
-        :repeat, :cooldown_hours,
+        :repeat, :cooldown_hours, :during_session,
         { params: {} }
       ]
     )

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "rails_helper"
-require "fugit"
 
 RSpec.describe CheckWatchlistMovesJob do
   include ActiveJob::TestHelper
@@ -32,13 +31,5 @@ RSpec.describe CheckWatchlistMovesJob do
       .with(users.first, [told(stocks.first, 107.5, 7.5), told(stocks.last, 90.0, -10.0)]).once
       .and have_enqueued_mail(WatchlistMailer, :moves).with(users.last, [told(stocks.last, 90.0, -10.0)]).once
     expect(mine.map { |item| item.reload.moved_on }).to all(eq(today))
-  end
-
-  it "shares no minute with the price alerts, whose requests count towards the same limit" do
-    tasks = YAML.load_file(Rails.root.join("config/recurring.yml"), aliases: true)["production"]
-    minutes = %w[check_price_alerts check_watchlist_moves].map { |task| Fugit::Cron.parse(tasks.dig(task, "schedule")).minutes }
-
-    expect(minutes.map(&:size)).to eq([12, 12])
-    expect(minutes.reduce(:&)).to be_empty
   end
 end

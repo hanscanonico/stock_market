@@ -3,11 +3,15 @@
 <% @email.items.each do |item| %>
 - <%= item.asset.processed_name %> (<%= item.asset.symbol %>)
   <%= alert_condition_summary(item.alert) %>
-  <%= alert_current_values(item.values) %>
+  <%= fired_alert_values(item) %>
 <% if item.finished? %>
   <%= t("indicator_alert_mailer.triggered.paused") %>
 <% end %>
   <%= instrument_url(item.asset.symbol) %>
+
+<% end %>
+<% if @email.in_session? %>
+<%= t("indicator_alert_mailer.triggered.in_session") %>
 
 <% end %>
 <%= t("indicator_alert_mailer.triggered.manage_link") %><%= t("arena.colon") %><%= indicator_alerts_url %>

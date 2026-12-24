@@ -37,3 +37,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0029](0029-arena-current-values.md) | The Arena shows current values, and trades and scores on daily closes | Accepted |
 | [0030](0030-price-alerts.md) | Price alerts are checked every five minutes and go off once | Accepted |
 | [0031](0031-watchlist-moves.md) | Big moves on a watchlist are emailed once a day | Accepted |
+| [0032](0032-alerts-during-the-session.md) | An indicator alert can also be checked during the session | Accepted |

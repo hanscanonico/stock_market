@@ -40,6 +40,21 @@ RSpec.describe IndicatorAlert do
     end
   end
 
+  describe "the check during the session" do
+    let(:needs_more) { "This indicator needs the day's high, low or volume, so it can't be checked during the session." }
+
+    it "takes indicators that need a price alone, on both sides", :aggregate_failures do
+      expect(build(:indicator_alert, during_session: true)).to be_valid
+      expect(build(:indicator_alert, :series_comparison, during_session: true)).to be_valid
+
+      [build(:indicator_alert, indicator_kind: "atr", during_session: true),
+       build(:indicator_alert, :series_comparison, compare_kind: "atr", compare_period: 14, during_session: true)].each do |alert|
+        expect(alert).not_to be_valid
+        expect(alert.errors[:base]).to eq([needs_more])
+      end
+    end
+  end
+
   describe "output validation" do
     it "rejects invalid output for the kind" do
       alert = described_class.new(valid_attrs.merge(output: "bogus"))

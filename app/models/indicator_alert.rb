@@ -14,6 +14,7 @@ class IndicatorAlert < ApplicationRecord
   scope :active, -> { where(active: true) }
 
   validate :below_alert_quota, on: :create
+  validate :readable_during_session, if: :during_session?
 
   validates :cooldown_hours, numericality: { only_integer: true, greater_than: 0, less_than_or_equal_to: 720 }
 
@@ -53,6 +54,10 @@ class IndicatorAlert < ApplicationRecord
 
   def fired_on?(bar_date)
     last_triggered_bar_on.present? && last_triggered_bar_on >= bar_date
+  end
+
+  def readable_during_session
+    errors.add(:base, :needs_more_than_a_price) unless price_alone?
   end
 
   def below_alert_quota

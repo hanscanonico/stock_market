@@ -36,6 +36,14 @@ RSpec.describe "A member's alerts at the current price" do
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
   end
 
+  it "leave the price out of a comparison with it" do
+    alert.update!(threshold: nil, compare_kind: "price", compare_output: "value")
+    get indicator_alerts_path
+    publish(live_quote("AAPL", price: 120.0))
+
+    expect(update(followed).values).to include("At the current price: SMA (20) at 101")
+  end
+
   it "stay in the language of the page", :aggregate_failures do
     get indicator_alerts_path, headers: { "Accept-Language" => "fr" }
     publish(live_quote("AAPL", price: 120.5))

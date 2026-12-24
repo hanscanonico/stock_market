@@ -21,6 +21,9 @@ module Indicators
       [IndicatorSpec.left(self), IndicatorSpec.compare(self)].compact
     end
 
+    # Whether a current price is enough to tell where it stands before the day ends.
+    def price_alone? = indicator_specs.all?(&:price_alone?)
+
     def condition_met?(curr_left:, curr_right:, prev_left: nil, prev_right: nil)
       Comparator.fetch(comparator).met?(curr_left: curr_left, curr_right: curr_right,
                                         prev_left: prev_left, prev_right: prev_right)

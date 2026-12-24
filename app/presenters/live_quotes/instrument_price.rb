@@ -53,6 +53,9 @@ module LiveQuotes
 
     def ahead_of_closes? = quoted? && asset.current_price.present? && !split_today?
 
+    # Today's bar if it ended at the current price, or nil once that price is a stored close.
+    def day_in_progress = (Assets::Value.bar_ending_at(price, on: date) if ahead_of_closes?)
+
     def change
       return @change if defined?(@change)
 

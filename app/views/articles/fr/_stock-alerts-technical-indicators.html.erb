@@ -140,12 +140,12 @@
 
 <ul>
   <li><strong>Par e-mail.</strong> Quand la condition est remplie, vous recevez un e-mail.</li>
-  <li><strong>Une vérification à chaque clôture quotidienne.</strong> Les alertes sur indicateur sont évaluées sur les données de fin de journée, pas pendant la séance. Un croisement signifie que la dernière clôture est de l'autre côté de la référence par rapport à la clôture précédente.</li>
+  <li><strong>Une vérification à chaque clôture quotidienne, et pendant la séance si vous le demandez.</strong> Par défaut, une alerte sur indicateur attend la fin de la journée. Pour les indicateurs qui n'ont besoin que d'un prix, comme le RSI, le MACD ou une moyenne mobile, le formulaire propose aussi une vérification toutes les cinq minutes pendant la séance, comme si la journée s'arrêtait au prix actuel. Un croisement signifie que la dernière clôture est de l'autre côté de la référence par rapport à la clôture précédente.</li>
   <li><strong>Ponctuelle ou répétée.</strong> Une alerte sur indicateur peut se déclencher une seule fois, ou se répéter après un délai que vous fixez en heures.</li>
   <li><strong>Offres.</strong> L'offre gratuite comprend 1 alerte active, sur un prix ou un indicateur ; l'offre Pro n'a pas de limite. Vous pouvez mettre une alerte en pause et la réactiver à tout moment.</li>
 </ul>
 
-<p>Comme leurs vérifications se font sur les clôtures quotidiennes, les alertes sur indicateur conviennent aux investisseurs de moyen et long terme qui veulent apprendre un changement de tendance dans la journée, pas aux traders qui doivent réagir en quelques minutes.</p>
+<p>Vérifiées sur les clôtures quotidiennes, les alertes sur indicateur conviennent aux investisseurs de moyen et long terme qui veulent apprendre un changement de tendance dans la journée. La vérification pendant la séance prévient plus tôt, mais moins sûrement : un RSI à 29 à midi peut finir la journée à 31, et l'alerte se sera quand même déclenchée.</p>
 
 <p class="article-cta"><%= link_to "Créer un compte gratuit pour votre première alerte", new_user_registration_path, class: "btn btn-primary" %></p>
 
@@ -158,13 +158,13 @@
 <h2 id="faq">FAQ</h2>
 
 <h3>Comment être alerté quand une action franchit sa moyenne mobile à 200 jours ?</h3>
-<p>Créez une alerte sur cette action avec la SMA de période 200, réglée sur « passe en dessous de » Prix (clôture) pour un passage du cours au-dessus de la moyenne, ou « passe au-dessus de » pour un passage en dessous. Elle est vérifiée à chaque clôture quotidienne.</p>
+<p>Créez une alerte sur cette action avec la SMA de période 200, réglée sur « passe en dessous de » Prix (clôture) pour un passage du cours au-dessus de la moyenne, ou « passe au-dessus de » pour un passage en dessous. Elle est vérifiée à chaque clôture quotidienne, et aussi pendant la séance si vous cochez cette case.</p>
 
 <h3>Quel niveau de RSI choisir pour une alerte ?</h3>
 <p>Les seuils classiques sont 30 pour la survente et 70 pour le surachat, sur un RSI à 14 jours. Choisissez « passe en dessous de 30 » ou « passe au-dessus de 70 » pour être prévenu à l'entrée dans la zone plutôt que chaque jour où le RSI y reste.</p>
 
 <h3>Les alertes sur indicateurs sont-elles en temps réel ?</h3>
-<p>Sur VantageLedger, non. Elles sont vérifiées à chaque clôture quotidienne et arrivent par e-mail, ce qui convient aux signaux de graphiques quotidiens comme les croisements de moyennes mobiles. Les alertes de prix sont vérifiées toutes les cinq minutes pendant la séance, et certains prix nous parviennent avec 15 minutes de retard.</p>
+<p>Sur VantageLedger, pas tout à fait. Elles sont vérifiées à chaque clôture quotidienne et arrivent par e-mail, ce qui convient aux signaux de graphiques quotidiens comme les croisements de moyennes mobiles. À la demande, celles qui n'ont besoin que d'un prix sont aussi vérifiées toutes les cinq minutes pendant la séance, comme les alertes de prix. Certains prix nous parviennent avec 15 minutes de retard.</p>
 
 <h3>Combien d'alertes faut-il créer ?</h3>
 <p>Assez peu pour toutes les lire. Quelques alertes de croisement sur des titres que vous suivez vraiment valent mieux que des dizaines que vous ignorez.</p>

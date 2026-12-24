@@ -92,7 +92,7 @@ RSpec.describe "IndicatorAlerts" do
     context "with live prices" do
       include_context "with live quotes"
 
-      it "shows the price of the moment in each alert, and says closes are what is checked", :aggregate_failures do
+      it "shows the price of the moment in each alert, and says what is checked", :aggregate_failures do
         seed(asset)
         create_list(:indicator_alert, 2, user: user, asset: asset, indicator_kind: "sma", period: 20, threshold: 200)
         publish(live_quote("AAPL", price: 131.58, previous_close: 129.0))
@@ -101,7 +101,7 @@ RSpec.describe "IndicatorAlerts" do
         prices = response.parsed_body.css(".alert-row .asset-table-price, .alert-row .asset-table-change")
         expect(prices.map { |price| price.text.squish }).to eq(["$131.58 Live", "▲ +2.00%"] * 2)
         expect(prices.pluck("id").uniq.size).to eq(4)
-        expect(response.body).to include("Checked on daily closes, not during the session.",
+        expect(response.body).to include("Checked on daily closes. Those that say so are also checked during the session",
                                          'data-live-quotes-url-value="/live-alerts?alerts=')
         expect(lines).to all(eq("On Dec 21, 2026: SMA (20) at 119.5"))
         # The average of the last 19 closes and of the price.
