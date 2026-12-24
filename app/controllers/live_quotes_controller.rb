@@ -41,6 +41,12 @@ class LiveQuotesController < ApplicationController
     answer_with(@page)
   end
 
+  # The first matches of both, on the screener's front page.
+  def ready_screens
+    @previews = Screeners::ReadyPreviews.build
+    answer_with(@previews)
+  end
+
   # The matches of a member's scan, with what its indicator becomes at those prices.
   def screen
     @list = asked_list(extended_hours: true)

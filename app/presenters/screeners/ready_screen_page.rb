@@ -25,12 +25,17 @@ module Screeners
 
     def cut_short? = total > matches.size
 
-    def rows(list = self.list)
+    def rows
       prices = list.prices.index_by { |live| live.asset.symbol }
       matches.map { |match| Row.new(**match.to_h, live: prices.fetch(match.symbol)) }
     end
 
-    def list = @list ||= self.class.price_list(matches)
+    def list
+      @list ||= begin
+        symbols = matches.map(&:symbol)
+        LiveQuotes::PriceList.new(Asset.where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact)
+      end
+    end
 
     def values_now = @values_now ||= ValuesNow.build(criteria: screen.criteria, list: list)
 
@@ -41,11 +46,6 @@ module Screeners
 
     def stale_symbols = list.stale_symbols | new_matches.stale_symbols
     def next_update = [list.next_update, new_matches.next_update].compact.min
-
-    def self.price_list(matches)
-      symbols = matches.map(&:symbol)
-      LiveQuotes::PriceList.new(Asset.where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact)
-    end
 
     def other_screens = ReadyScreen::ALL - [screen]
 

@@ -35,6 +35,14 @@ RSpec.describe "The matches of a screen at the current price", :js do
     expect(match).to have_text("Now 31.58, no longer a match")
   end
 
+  it "follow the price on the screener's front page, without an account", :aggregate_failures do
+    visit "/screeners"
+    expect(match).to have_text("0.00").and have_text("$61.00").and have_no_text("Now")
+
+    price_moves_to(67.0)
+    expect(match).to have_text("Now 31.58, no longer a match").and have_text("$67.00")
+  end
+
   it "are joined by the stocks that come to match, on a 320 px phone in French", :aggregate_failures do
     late = create(:stock, symbol: "LATE", name: "Late Inc.", currency: "USD")
     close = 175.0

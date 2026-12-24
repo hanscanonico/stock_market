@@ -30,6 +30,8 @@ Disallow: /live-alerts
 Disallow: /fr/live-alerts
 Disallow: /live-screen
 Disallow: /fr/live-screen
+Disallow: /live-screens
+Disallow: /fr/live-screens
 Disallow: /live-indexes
 Disallow: /fr/live-indexes
 Disallow: /live-snapshot

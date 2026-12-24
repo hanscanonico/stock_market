@@ -3,11 +3,8 @@
 module Screeners
   class IndexPage
     SORT_OPTIONS = %w[symbol name current_price value].freeze
-    PREVIEW_ROWS = 5
     CRITERIA = [:category, :indicator_kind, :period, :output, :comparator, :threshold,
                 :compare_kind, :compare_period, :compare_output, { params: {} }].freeze
-
-    delegate :session_date, to: :ready_result
 
     def self.build(params:, ability:, user: nil)
       new(params: params, ability: ability, user: user)
@@ -32,15 +29,6 @@ module Screeners
     def accessible?
       @ability.can?(:use_screener, :asset)
     end
-
-    def ready_screens
-      @ready_screens ||= ReadyScreen::ALL.map do |screen|
-        ReadyScreenPage.build(screen: screen, result: ready_result, limit: PREVIEW_ROWS)
-      end
-    end
-
-    # One for all the previews, so the page asks for their prices together.
-    def ready_list = @ready_list ||= ReadyScreenPage.price_list(ready_screens.flat_map(&:matches))
 
     # [[result, its newest price]]
     def priced_results(results, list) = results.zip(list.prices)
@@ -90,10 +78,6 @@ module Screeners
     end
 
     private
-
-    def ready_result
-      @ready_result ||= ReadyScreensService.call
-    end
 
     def compute_matches
       return [] unless submitted? && accessible? && criteria.valid?
