@@ -1,11 +1,11 @@
 <%# locals: (page:, heading:) %>
-<div class="assets-table-container" role="region" tabindex="0" aria-label="<%= heading %>">
+<div class="assets-table-container arena-compact" role="region" tabindex="0" aria-label="<%= heading %>">
   <table class="assets-table arena-singles">
     <thead>
       <tr>
         <th scope="col"><%= t("arena.stop_loss.levels.#{page.kind}") %></th>
         <% %w[more same less fell_less fell_more median].each do |column| %>
-          <th scope="col" class="text-right"><%= t("arena.stop_loss.levels.#{column}") %></th>
+          <th scope="col" class="<%= class_names("text-right", "hidden-mobile": column == "same") %>"><%= t("arena.stop_loss.levels.#{column}") %></th>
         <% end %>
       </tr>
     </thead>
@@ -13,7 +13,9 @@
       <% page.levels.each do |level| %>
         <tr>
           <th scope="row"><%= t("arena.stop_loss.levels.pct", level: level.percent) %></th>
-          <% [level.more, level.same, level.less, level.fell_less, level.fell_more].each do |count| %>
+          <td class="font-mono text-right"><%= level.more %></td>
+          <td class="font-mono text-right hidden-mobile"><%= level.same %></td>
+          <% [level.less, level.fell_less, level.fell_more].each do |count| %>
             <td class="font-mono text-right"><%= count %></td>
           <% end %>
           <td class="font-mono text-right"><%= arena_pct(level.median_change_pct) %></td>

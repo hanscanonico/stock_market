@@ -1,7 +1,7 @@
 <%# locals: (singles:, template:) %>
 <h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.single.heading") %></h2>
 <p class="mb-3"><%= singles.tally %> <%= singles.holding_tally %></p>
-<div class="assets-table-container mb-6">
+<div class="assets-table-container arena-compact mb-6">
   <table class="assets-table arena-singles">
     <thead>
       <tr>
@@ -9,7 +9,7 @@
         <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
         <th scope="col" class="text-right"><%= t("arena.examples.table.held") %></th>
         <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
-        <th scope="col" class="text-right"><%= t("arena.examples.single.holding_drop") %></th>
+        <th scope="col" class="text-right hidden-mobile"><%= t("arena.examples.single.holding_drop") %></th>
       </tr>
     </thead>
     <tbody>
@@ -22,8 +22,11 @@
           </th>
           <td class="font-mono text-right"><%= arena_single_result(result) %></td>
           <td class="font-mono text-right"><%= arena_money(result.benchmark_value) %></td>
-          <td class="font-mono text-right"><%= arena_pct(result.max_drawdown_pct) %></td>
-          <td class="font-mono text-right"><%= arena_pct(result.benchmark_max_drawdown_pct) %></td>
+          <td class="font-mono text-right">
+            <%= arena_pct(result.max_drawdown_pct) %>
+            <span class="hidden-desktop block font-sans text-xs text-muted"><%= t("arena.examples.single.holding_drop_beside", drop: arena_pct(result.benchmark_max_drawdown_pct)) %></span>
+          </td>
+          <td class="font-mono text-right hidden-mobile"><%= arena_pct(result.benchmark_max_drawdown_pct) %></td>
         </tr>
       <% end %>
     </tbody>

@@ -1,14 +1,14 @@
 <%# locals: (rows:) %>
-<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.asset_strategies.ranking") %>">
+<div class="assets-table-container arena-compact mb-6" role="region" tabindex="0" aria-label="<%= t("arena.asset_strategies.ranking") %>">
   <table class="assets-table arena-singles">
     <thead>
       <tr>
         <th scope="col"><%= t("arena.examples.table.strategy") %></th>
         <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
-        <th scope="col" class="text-right"><%= t("arena.backtests.summary.per_year") %></th>
+        <th scope="col" class="text-right hidden-mobile"><%= t("arena.backtests.summary.per_year") %></th>
         <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
-        <th scope="col" class="text-right"><%= t("arena.trade_record.won") %></th>
-        <th scope="col" class="text-right"><%= t("arena.trade_record.invested") %></th>
+        <th scope="col" class="text-right hidden-mobile"><%= t("arena.trade_record.won") %></th>
+        <th scope="col" class="text-right hidden-mobile"><%= t("arena.trade_record.invested") %></th>
       </tr>
     </thead>
     <tbody>
@@ -19,10 +19,10 @@
             <% if row.stance %><span class="block text-xs text-muted font-normal"><%= arena_stance(row.stance) %></span><% end %>
           </th>
           <td class="font-mono text-right"><%= arena_money(row.value) %></td>
-          <td class="font-mono text-right"><%= arena_pct(row.annual_return_pct) %></td>
+          <td class="font-mono text-right hidden-mobile"><%= arena_pct(row.annual_return_pct) %></td>
           <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
-          <td class="font-mono text-right nowrap"><%= arena_row_win_rate(row) %></td>
-          <td class="font-mono text-right"><%= arena_share(row.invested_pct) || "—" %></td>
+          <td class="font-mono text-right nowrap hidden-mobile"><%= arena_row_win_rate(row) %></td>
+          <td class="font-mono text-right hidden-mobile"><%= arena_share(row.invested_pct) || "—" %></td>
         <% end %>
       <% end %>
     </tbody>

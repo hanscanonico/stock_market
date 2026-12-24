@@ -12,17 +12,17 @@
   </header>
 
   <% if @page.examples.any? %>
-    <div class="assets-table-container">
+    <div class="assets-table-container arena-compact">
       <table class="assets-table">
         <thead>
           <tr>
             <th><%= t("arena.examples.table.strategy") %></th>
             <th class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
             <th class="text-right"><%= t("arena.examples.table.held") %></th>
-            <th class="text-right"><%= t("arena.examples.table.even_split") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.examples.table.even_split") %></th>
             <th class="text-right"><%= t("arena.agent.max_drawdown") %></th>
-            <th class="text-right"><%= t("arena.table.trades") %></th>
-            <th class="text-right"><%= t("arena.examples.table.since") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.table.trades") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.examples.table.since") %></th>
           </tr>
         </thead>
         <tbody>
@@ -32,6 +32,7 @@
     </div>
     <div class="arena-notes text-xs text-muted mt-4 mb-6">
       <p><%= t("arena.examples.note") %></p>
+      <p class="hidden-mobile"><%= t("arena.examples.even_split_note") %></p>
       <p><%= t("arena.backtests.hypothetical") %></p>
     </div>
   <% end %>

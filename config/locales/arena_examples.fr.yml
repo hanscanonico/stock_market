@@ -10,7 +10,8 @@ fr:
         other: "%{count} sur %{total} ont fait mieux que simplement conserver."
       all_won: "Les %{total} ont fait mieux que simplement conserver."
       none_yet: "Les premiers résultats arrivent bientôt."
-      note: "Les stratégies sur actions et sur fonds sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. « Parts égales » répartit la mise sur tous les actifs que la stratégie pouvait acheter, de nouveau chaque année. Ces résultats sont renouvelés chaque semaine."
+      note: "Les stratégies sur actions et sur fonds sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. Ces résultats sont renouvelés chaque semaine."
+      even_split_note: "« Parts égales » répartit la mise sur tous les actifs que la stratégie pouvait acheter, de nouveau chaque année."
       title: "%{name} : la stratégie à l'épreuve"
       back: "← Toutes les stratégies testées"
       all: "Toutes les stratégies testées"
@@ -41,6 +42,7 @@ fr:
         asset: "Actif"
         holding: "Simple conservation"
         holding_drop: "Plus forte baisse en conservant"
+        holding_drop_beside: "conservé\_: %{drop}"
       assets:
         spy: { label: "S&P 500 (SPY)", in_text: "le S&P 500 (SPY)" }
         qqq: { label: "Nasdaq-100 (QQQ)", in_text: "le Nasdaq-100 (QQQ)" }
