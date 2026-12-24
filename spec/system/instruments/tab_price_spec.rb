@@ -17,8 +17,19 @@ RSpec.describe "The price in the tab of an instrument page", :js do
   end
 
   # Timers of a minute and more can't be waited for.
-  def hasten_timers
-    page.execute_script("const wait = window.setTimeout; window.setTimeout = (run, ms) => wait(run, ms / 100)")
+  def quick_timers = "const wait = window.setTimeout; window.setTimeout = (run, ms) => wait(run, ms / 100)"
+  def hasten_timers = page.execute_script(quick_timers)
+
+  def open_in_the_background
+    browser = page.driver.browser
+    script = browser.execute_cdp("Page.addScriptToEvaluateOnNewDocument", source: <<~JS)
+      Object.defineProperty(document, "hidden", { value: true, configurable: true });
+      { #{quick_timers} }
+    JS
+    visit instrument_path("AAPL")
+    yield
+  ensure
+    browser.execute_cdp("Page.removeScriptToEvaluateOnNewDocument", **script)
   end
 
   def count_questions
@@ -52,6 +63,16 @@ RSpec.describe "The price in the tab of an instrument page", :js do
     expect(page.title).to eq(usual)
   end
 
+  it "follows the market on a page opened in the background", :aggregate_failures do
+    publish(live_quote("AAPL", price: 102.5))
+    open_in_the_background do
+      expect(page).to have_title("$102.50 +2.50% AAPL", exact: true)
+
+      publish(live_quote("AAPL", price: 97.25))
+      expect(page).to have_title("$97.25 -2.75% AAPL", exact: true)
+    end
+  end
+
   it "gives way to the title once nothing refreshes it", :aggregate_failures do
     open_page(live_quote("AAPL", price: 102.5))
     page.execute_script("window.fetch = () => Promise.reject()")
@@ -66,6 +87,7 @@ RSpec.describe "The price in the tab of an instrument page", :js do
     open_page(live_quote("AAPL", price: 102.5))
     count_questions
     hasten_timers
+    publish(live_quote("AAPL", price: 102.5))
     put_page(hidden: true)
     expect(questions_within(2)).to be_between(1, 3)
 

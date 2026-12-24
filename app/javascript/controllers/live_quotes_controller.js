@@ -12,7 +12,9 @@ export default class extends Controller {
   static targets = ["tabPrice"]
   static values = { url: String }
 
+  // A page can also open out of sight, in another tab.
   connect() {
+    this.leftAt = Date.now()
     this.update()
   }
 
