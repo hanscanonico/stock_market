@@ -14,7 +14,7 @@ Rails.application.routes.draw do
 
   get "alpha-arena/claude/purchases.csv", to: "arena/claude_purchases#index", as: :arena_claude_purchases
   get "alpha-arena/:study.csv", to: "arena/study_files#show", as: :arena_study_file,
-                                study: /stop-loss|take-profit|indicator-settings|single-asset/
+                                study: /buy-and-hold|stop-loss|take-profit|indicator-settings|single-asset/
 
   resources :saved_screeners, only: %i[index create update destroy]
   # Before the backtests, whose :token would take "new".
@@ -25,6 +25,7 @@ Rails.application.routes.draw do
     get "alpha-arena/examples",       to: "arena/examples#index", as: :arena_examples
     get "alpha-arena/stop-loss",      to: "arena/stop_losses#show", as: :arena_stop_loss
     get "alpha-arena/take-profit",    to: "arena/take_profits#show", as: :arena_take_profit
+    get "alpha-arena/buy-and-hold",   to: "arena/buy_and_holds#show", as: :arena_buy_and_hold
     get "alpha-arena/indicator-settings", to: "arena/indicator_settings#show", as: :arena_indicator_settings
     get "alpha-arena/win-rate",       to: "arena/win_rates#show", as: :arena_win_rate
     get "alpha-arena/signals",        to: "arena/signals#show", as: :arena_signals

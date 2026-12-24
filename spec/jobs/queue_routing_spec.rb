@@ -16,7 +16,7 @@ RSpec.describe "Job queue routing" do
                       Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob],
     "quotes" => [RefreshLiveQuotesJob, RefreshMarketMoversJob],
     "backtests" => [Arena::BacktestJob, Arena::ExampleBacktestJob, Arena::ExitLimitStudyJob, Arena::SettingsStudyJob,
-                    Arena::SettingsCheckJob]
+                    Arena::StockStudyJob, Arena::SettingsCheckJob]
   }
 
   lanes.each do |queue, jobs|

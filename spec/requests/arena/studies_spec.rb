@@ -22,6 +22,7 @@ RSpec.describe "Arena studies on the front page" do
       end
       create(:arena_setting_result, :with_moves, example_key: key, example_symbol: symbol, moved: moved)
     end
+    Arena::StockResult.strategies.each { |key| create(:arena_stock_result, example_key: key) }
   end
 
   def cards
@@ -31,6 +32,7 @@ RSpec.describe "Arena studies on the front page" do
   before do
     travel_to(Time.utc(2026, 1, 2, 12))
     examples = tests.map { |test| Arena::Example.find(*test) }
+    allow(Arena::StockResult).to receive(:stocks).and_return([:one])
     [Arena::ExitLimitResult, Arena::SettingResult].each { |study| allow(study).to receive(:examples).and_return(examples) }
   end
 
@@ -41,7 +43,7 @@ RSpec.describe "Arena studies on the front page" do
 
       answers = cards
       expect(answers.keys).to eq(Arena::Studies.pages.keys.map { |study| "#{language}/alpha-arena/#{study}" })
-      expect(answers.size).to eq(9)
+      expect(answers.size).to eq(10)
       answers.each do |path, answer|
         get path
         expect(response.parsed_body.at_css(".arena-lead").text.squish).to eq(answer)

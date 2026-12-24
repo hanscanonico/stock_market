@@ -518,6 +518,46 @@ ALTER SEQUENCE public.arena_snapshots_id_seq OWNED BY public.arena_snapshots.id;
 
 
 --
+-- Name: arena_stock_results; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_stock_results (
+    id bigint NOT NULL,
+    example_key character varying NOT NULL,
+    example_symbol character varying NOT NULL,
+    starts_on date NOT NULL,
+    data_through date NOT NULL,
+    final_value numeric NOT NULL,
+    max_drawdown_pct numeric NOT NULL,
+    days_invested_pct numeric NOT NULL,
+    closed_trades_count integer NOT NULL,
+    winning_trades_count integer NOT NULL,
+    holding_value numeric NOT NULL,
+    holding_max_drawdown_pct numeric NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_stock_results_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_stock_results_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_stock_results_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_stock_results_id_seq OWNED BY public.arena_stock_results.id;
+
+
+--
 -- Name: arena_trades; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1610,6 +1650,13 @@ ALTER TABLE ONLY public.arena_snapshots ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: arena_stock_results id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_stock_results ALTER COLUMN id SET DEFAULT nextval('public.arena_stock_results_id_seq'::regclass);
+
+
+--
 -- Name: arena_trades id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1907,6 +1954,14 @@ ALTER TABLE ONLY public.arena_settings_checks
 
 ALTER TABLE ONLY public.arena_snapshots
     ADD CONSTRAINT arena_snapshots_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_stock_results arena_stock_results_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_stock_results
+    ADD CONSTRAINT arena_stock_results_pkey PRIMARY KEY (id);
 
 
 --
@@ -2293,6 +2348,13 @@ CREATE UNIQUE INDEX index_arena_settings_checks_on_arena_backtest_id ON public.a
 --
 
 CREATE UNIQUE INDEX index_arena_snapshots_on_arena_round_id_and_date ON public.arena_snapshots USING btree (arena_round_id, date);
+
+
+--
+-- Name: index_arena_stock_results_on_example_symbol_and_example_key; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_stock_results_on_example_symbol_and_example_key ON public.arena_stock_results USING btree (example_symbol, example_key);
 
 
 --
@@ -2842,6 +2904,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224000000'),
 ('20261223230000'),
 ('20261223220000'),
 ('20261223203000'),

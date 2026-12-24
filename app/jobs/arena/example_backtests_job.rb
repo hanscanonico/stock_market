@@ -10,6 +10,7 @@ module Arena
       ActiveJob.perform_all_later(due.map { |example| ExampleBacktestJob.new(*example.key.values) })
       ActiveJob.perform_all_later(ExitLimitResult.due_examples.map { |test| ExitLimitStudyJob.new(*test.key.values) })
       ActiveJob.perform_all_later(SettingResult.due_examples.map { |test| SettingsStudyJob.new(*test.key.values) })
+      ActiveJob.perform_all_later(StockResult.due_symbols.map { |symbol| StockStudyJob.new(symbol) })
     end
   end
 end

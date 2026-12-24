@@ -17,6 +17,15 @@ en:
           - "Average win and average loss, in percent"
           - "Share of days invested, in percent"
           - "Worst drop from a high, in percent"
+      buy-and-hold:
+        name: "Trading strategies backtested on every US stock with eleven years of prices"
+        description: "What %{stake} became over ten years in well-known trading strategies, each on one US stock at a time, next to simply holding the stock. Each line also gives the closed trades and how many won, the share of days invested and the worst drop. Trading fees are included. Renewed every week."
+        variables:
+          - "Final amount, in US dollars"
+          - "Final amount from simply holding the stock, in US dollars"
+          - "Closed trades and winning trades"
+          - "Share of days invested, in percent"
+          - "Worst drop from a high, in percent"
       stop-loss:
         name: "Trading strategies backtested with and without a stop-loss"
         description: "What %{stake} became over ten years in well-known trading strategies, each on one asset at a time (%{symbols}): without a stop, with a stop-loss of 5, 10 and 20%, and with a trailing stop of 5, 10 and 20%. Trading fees are included. Renewed every week."

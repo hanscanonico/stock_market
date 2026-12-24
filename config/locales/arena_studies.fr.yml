@@ -17,6 +17,15 @@ fr:
           - "Gain moyen et perte moyenne, en pourcentage"
           - "Part de jours investis, en pourcentage"
           - "Plus forte baisse depuis un sommet, en pourcentage"
+      buy-and-hold:
+        name: "Stratégies de trading testées sur chaque action américaine qui a onze ans de cours"
+        description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur une action américaine à la fois, à côté de la simple conservation de l'action. Chaque ligne donne aussi les positions revendues et celles qui ont gagné, la part de jours investis et la plus forte baisse. Frais de transaction compris. Renouvelé chaque semaine."
+        variables:
+          - "Montant final, en dollars américains"
+          - "Montant final de la simple conservation, en dollars américains"
+          - "Positions revendues et positions gagnantes"
+          - "Part de jours investis, en pourcentage"
+          - "Plus forte baisse depuis un sommet, en pourcentage"
       stop-loss:
         name: "Stratégies de trading testées avec et sans stop-loss"
         description: "Ce que sont devenus %{stake} en dix ans dans des stratégies de trading connues, sur un actif à la fois (%{symbols}) : sans stop, avec un stop-loss à 5, 10 et 20 %, et avec un stop suiveur à 5, 10 et 20 %. Frais de transaction compris. Renouvelé chaque semaine."

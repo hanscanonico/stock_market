@@ -1234,7 +1234,7 @@ fr:
         limit: "Vous faites déjà tourner %{count} agents, le maximum du plan Pro. Supprimez-en un pour faire de la place."
     backtests:
       back: "← Mes backtests"
-      hypothetical: "Backtest hypothétique : aucune transaction réelle. Il n'utilise que les actifs encore cotés aujourd'hui et des prix ajustés des divisions d'actions et des dividendes. Les entreprises disparues manquent, ce qui embellit les résultats passés. Les performances passées ne préjugent pas des performances futures."
+      hypothetical: "Backtest hypothétique\_: aucune transaction réelle. Il n'utilise que les actifs encore cotés aujourd'hui et des prix ajustés des divisions d'actions et des dividendes. Les entreprises disparues manquent, ce qui embellit les résultats passés. Les performances passées ne préjugent pas des performances futures."
       new:
         title: "Tester une stratégie sur le passé"
         intro: "Découvrez ce que seraient devenus 100 000\_$. Votre stratégie négocie jour après jour sur de vrais prix passés, paie les frais de l'Arena et ne voit jamais un prix postérieur au jour où elle négocie."
