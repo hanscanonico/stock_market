@@ -158,6 +158,15 @@ RSpec.describe "Comparisons" do
         expect(response.parsed_body.css(".day-line")).to be_empty
       end
 
+      it "show a dash for a share that hasn't traded yet" do
+        late = live_quote("AMD", price: 102.5, points: [20, 15, 10].map { |minutes| [minutes.minutes.ago.to_i, 100.0] })
+        publish(late, quote("NVDA", 97.0))
+        ask
+
+        readings = JSON.parse(response.parsed_body.at_css(".pair-chart")["data-chart-reading-points-value"])
+        expect(readings.first.last).to eq("2:45 PM · NVDA 0.00% · AMD —")
+      end
+
       it "are asked for, and the page keeps what it shows until they come", :aggregate_failures do
         get "/compare/jpm-vs-msft", headers: { "Sec-Fetch-Dest" => "document" }
         expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("JPM", "MSFT"), day: true)

@@ -55,7 +55,7 @@ module LiveQuotesHelper
   end
 
   def pair_changes(chart, changes)
-    chart.lines.zip(changes).map { |line, change| "#{line.symbol} #{signed_change(change)}" }
+    chart.lines.zip(changes).map { |line, change| "#{line.symbol} #{change ? signed_change(change) : '—'}" }
   end
 
   def list_price_note(list)

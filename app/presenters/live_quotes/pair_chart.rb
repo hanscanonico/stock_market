@@ -51,10 +51,8 @@ module LiveQuotes
 
     def changes = @changes ||= @charts.map(&:changes)
 
-    def change_at(course, moment)
-      known = course.rfind { |at, _| at <= moment } || course.first
-      known.last.round(2)
-    end
+    # Nil before the first trade of the day.
+    def change_at(course, moment) = course.rfind { |at, _| at <= moment }&.last&.round(2)
 
     # Side by side when the lines end close to each other.
     def label_heights

@@ -43,6 +43,19 @@ RSpec.describe LiveQuotes::PairChart do
     expect(chart.lines.first.points).to end_with(" 150.0,37.5")
   end
 
+  it "keeps the previous close in the box of two shares that rose" do
+    chart = pair(live("NVDA", 101.0, 103.0, 102.0, price: 104.0), live("AMD", 102.0, 102.0, 102.0, price: 103.0))
+
+    expect(chart.previous_close_height).to eq(100.0)
+  end
+
+  it "gives no change to a share that hasn't traded yet" do
+    late = live("AMD", 99.0, 98.0, 98.0, price: 97.0, from: opening + 5.minutes)
+    chart = pair(live("NVDA", 101.0, 103.0, 102.0, price: 104.0), late)
+
+    expect(chart.readings.first(2).map(&:last)).to eq([[1.0, nil], [3.0, -1.0]])
+  end
+
   describe "the names at the end of the lines" do
     def heights(first, second) = pair(live("NVDA", 104.0, 100.0, 100.0, price: first), live("AMD", 100.0, 100.0, 100.0, price: second)).lines.map(&:label_height)
 
