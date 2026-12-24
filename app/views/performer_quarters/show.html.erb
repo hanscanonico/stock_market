@@ -1,11 +1,11 @@
-<% set_seo(title: t("quarter_pages.stocks.seo_title", quarter: quarter_in_words(@page.quarter)),
-           description: t("quarter_pages.stocks.seo_description", quarter: quarter_in_words(@page.quarter)),
-           canonical: performer_quarter_address(@page.quarter)) %>
+<% set_seo(title: t("quarter_pages.stocks.seo_title", quarter: quarter_in_words(@page.first_day)),
+           description: t("quarter_pages.stocks.seo_description", quarter: quarter_in_words(@page.first_day)),
+           canonical: performer_quarter_address(@page.first_day)) %>
 
 <div class="container mt-6">
   <%= link_to t("performers.period_page.back"), performers_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= t("quarter_pages.stocks.title", quarter: quarter_in_words(@page.quarter)) %></h1>
-  <%= render "performers/period", page: @page, period: quarter_and_year(@page.quarter), column: quarter_and_year(@page.quarter) %>
-  <p class="mt-4"><%= link_to t("quarter_pages.markets.title", quarter: quarter_in_words(@page.quarter)), market_quarter_address(@page.quarter) %></p>
-  <%= render "shared/months", months: @page.months, current: nil, address: method(:performer_month_address), quarters: @page.quarters, current_quarter: @page.quarter, quarter_address: method(:performer_quarter_address) %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("quarter_pages.stocks.title", quarter: quarter_in_words(@page.first_day)) %></h1>
+  <%= render "performers/period", page: @page, period: quarter_and_year(@page.first_day), column: quarter_and_year(@page.first_day) %>
+  <p class="mt-4"><%= link_to t("quarter_pages.markets.title", quarter: quarter_in_words(@page.first_day)), market_quarter_address(@page.first_day) %></p>
+  <%= render "shared/months", months: @page.months, current: nil, address: method(:performer_month_address), quarters: @page.quarters, current_quarter: @page.first_day, quarter_address: method(:performer_quarter_address) %>
 </div>

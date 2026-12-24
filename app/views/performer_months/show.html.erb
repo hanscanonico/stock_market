@@ -1,11 +1,11 @@
-<% set_seo(title: t("performers.period_page.seo_title", period: month_and_year(@page.month)),
-           description: t("performers.period_page.seo_description", period: month_and_year(@page.month)),
-           canonical: performer_month_address(@page.month)) %>
+<% set_seo(title: t("performers.period_page.seo_title", period: month_and_year(@page.first_day)),
+           description: t("performers.period_page.seo_description", period: month_and_year(@page.first_day)),
+           canonical: performer_month_address(@page.first_day)) %>
 
 <div class="container mt-6">
   <%= link_to t("performers.period_page.back"), performers_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= t("performers.title", period: month_and_year(@page.month)) %></h1>
-  <%= render "performers/period", page: @page, period: month_and_year(@page.month), column: l(@page.month, format: "%b %Y") %>
-  <p class="mt-4"><%= link_to t("markets.title", period: month_and_year(@page.month)), market_month_address(@page.month) %></p>
-  <%= render "shared/months", months: @page.months, current: @page.month, address: method(:performer_month_address), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:performer_quarter_address) %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("performers.title", period: month_and_year(@page.first_day)) %></h1>
+  <%= render "performers/period", page: @page, period: month_and_year(@page.first_day), column: l(@page.first_day, format: "%b %Y") %>
+  <p class="mt-4"><%= link_to t("markets.title", period: month_and_year(@page.first_day)), market_month_address(@page.first_day) %></p>
+  <%= render "shared/months", months: @page.months, current: @page.first_day, address: method(:performer_month_address), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:performer_quarter_address) %>
 </div>

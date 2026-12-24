@@ -7,8 +7,8 @@ class PerformersController < ApplicationController
 
   def show
     year = params[:year].to_i
-    return redirect_to performers_path if Performers::YearPage.unfinished?(year)
+    return redirect_to performers_path if Performers::PeriodPage.unfinished_year?(year)
 
-    @page = Performers::YearPage.build(year: year)
+    @page = Performers::PeriodPage.for_year(year)
   end
 end

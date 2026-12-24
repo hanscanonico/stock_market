@@ -5,8 +5,8 @@ class PerformerQuartersController < ApplicationController
 
   def show
     quarter = quarter_from(params[:performer_year], params[:quarter])
-    return redirect_to performers_path if Performers::QuarterPage.unfinished?(quarter)
+    return redirect_to performers_path if Performers::PeriodPage.unfinished_quarter?(quarter)
 
-    @page = Performers::QuarterPage.build(quarter: quarter)
+    @page = Performers::PeriodPage.for_quarter(quarter)
   end
 end

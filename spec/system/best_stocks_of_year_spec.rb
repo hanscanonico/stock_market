@@ -66,9 +66,18 @@ RSpec.describe "Best and worst stocks of a finished year" do
     visit "/best-performing-stocks/2026"
     expect(page).to have_css("h1", text: "Best and worst performing US stocks of 2026")
     expect(page).to have_text("3 stocks compared")
+    expect(page).to have_no_text("Since")
+  end
+
+  it "has no page for a finished year without the closes it starts from" do
+    Assets::Value.where(date: dates.first).delete_all
+    visit "/best-performing-stocks/2025"
+
+    expect(page).to have_http_status(:not_found)
   end
 
   it "has no page for the years before and the years to come", :aggregate_failures do
+    seed_asset_values(Asset.find_by!(symbol: "KO"), [Date.new(2023, 12, 29)]) { { close: 90.0 } }
     [2024, 2027].each do |year|
       visit "/best-performing-stocks/#{year}"
 
