@@ -14,6 +14,7 @@ en:
     back: "← Markets in %{year}"
     summary: "The S&P 500 returned %{stocks} with dividends, US bonds %{bonds}, gold %{gold} and bitcoin %{bitcoin}."
     dates: "From the close of %{first} to the close of %{last}."
+    since: "From the close of %{first}."
     level: "Close"
     change: "Change"
     points: "%{value} pts"

@@ -96,6 +96,9 @@ many requests could get the server refused.
   and Ichimoku also read the day's high and low so far. Between the morning import and the tests' own run, around
   11:05 UTC, the page reads the close they are about to use. The page of an asset and the page of a test say the same
   for theirs.
+- **The year under way counts up to the current prices** on `/markets/<year>`: the change since January up to the last
+  close, carried on by the change since. A fund reads too low by its dividend on the day its shares start to trade
+  without it, until the night, when its closes are adjusted. A price dated in the next year is left out, and finished years keep to closes.
 - **The ready-made screens add the stocks that come to match during the session**, among the 100 whose RSI was nearest
   to the threshold at the close. Over the 60 sessions before this decision, they held 91 to 94% of the stocks that
   crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other

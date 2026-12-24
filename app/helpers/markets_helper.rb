@@ -10,6 +10,25 @@ module MarketsHelper
     t("markets.dates", **dates.transform_values { |date| l(date, format: :session) })
   end
 
+  # Beside a price that follows its market, each line gives its own date.
+  def market_page_dates(page)
+    return market_dates(page.dates) unless page.now
+
+    [market_start(page.dates), t("live_quotes.session_list_note")].join(" ")
+  end
+
+  def market_group_dates(group, page)
+    return (market_dates(group.dates) if group.dates != page.dates) unless page.now
+
+    market_start(group.dates) if group.first_date != page.dates[:first]
+  end
+
+  def market_headlines(figures) = t("markets.summary", **figures.transform_values { |change| article_percent(change) })
+
+  def live_year_attributes(page)
+    page.now ? live_quotes_attributes("live_year", live_year_markets_path(page.year)) : {}
+  end
+
   def market_level(group, row)
     case group.key
     when :us_stocks then article_number(row.close)
@@ -29,6 +48,8 @@ module MarketsHelper
   end
 
   private
+
+  def market_start(dates) = t("markets.since", first: l(dates[:first], format: :session))
 
   def market_points(change, shown)
     sign = shown.negative? ? ArticlesHelper::MINUS : "+"

@@ -14,6 +14,7 @@ fr:
     back: "← Les marchés en %{year}"
     summary: "Performance du S&P 500, dividendes compris : %{stocks}. Obligations américaines : %{bonds}. Or : %{gold}. Bitcoin : %{bitcoin}."
     dates: "De la clôture du %{first} à celle du %{last}."
+    since: "Depuis la clôture du %{first}."
     level: "Clôture"
     change: "Évolution"
     points: "%{value} pt"

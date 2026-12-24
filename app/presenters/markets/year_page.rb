@@ -19,10 +19,16 @@ module Markets
     def initialize(year:)
       super()
       @year = year
-      raise ActiveRecord::RecordNotFound if years.exclude?(year) || groups.empty?
+      raise ActiveRecord::RecordNotFound if years.exclude?(year) || closes.empty?
     end
 
     def finished? = PeriodService.finished?(year)
+
+    def now
+      return @now if defined?(@now)
+
+      @now = (PricesNow.new(groups: closes, period: period) if LiveQuotes::Board.enabled? && !finished?)
+    end
 
     def title_key = finished? ? "markets.title" : "markets.title_so_far"
 
