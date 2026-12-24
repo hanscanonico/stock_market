@@ -191,6 +191,10 @@ CREATE TABLE public.arena_backtests (
     average_win_pct numeric,
     average_loss_pct numeric,
     days_invested_pct numeric,
+    random_beaten_pct numeric,
+    random_low_value numeric,
+    random_median_value numeric,
+    random_high_value numeric,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -2905,6 +2909,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224070001'),
+('20261224070000'),
 ('20261224040000'),
 ('20261224000000'),
 ('20261223230000'),

@@ -54,13 +54,14 @@ RSpec.describe Arena::ExampleBacktestService do
   it "keeps no record of the trades a new run no longer has", :aggregate_failures do
     described_class.call(example: whole_list)
     stored = example
+    stored.update!(random_beaten_pct: 97)
     expect(stored.trade_record).to be_any
 
     split = instance_double(Arena::Replay::EvenSplit, points: [], size: 0)
     empty = Arena::Replay::Run.new(rounds: [], skips: {}, data_through: days.last, even_split: split, late_starts: [])
     Arena::BacktestRecordingService.call(backtest: stored, run: empty)
 
-    expect(stored.reload.trade_record).to be_nil
+    expect(stored.reload).to have_attributes(trade_record: nil, random_dates: nil)
   end
 
   it "says which strategy can't run, and why" do
@@ -79,6 +80,20 @@ RSpec.describe Arena::ExampleBacktestService do
 
     example.update!(finished_at: 7.days.ago + 5.minutes)
     expect(whole_list).to be_due
+  end
+
+  context "with years of prices" do
+    let(:days) { (Date.new(2021, 3, 1)..Date.new(2025, 4, 30)).to_a }
+
+    it "compares the trades it has just stored with random dates", :aggregate_failures do
+      on_bitcoin = Arena::Example.find("crypto_trend", "BTC-USD")
+      2.times { described_class.call(example: on_bitcoin) }
+
+      stored = Arena::Backtest.asset_examples.sole
+      expect(stored.closed_trades_count).to be >= 5
+      expect(stored.random_low_value).to be < stored.random_high_value
+      expect(stored.random_dates).to eq(Arena::RandomDatesService.call(stored))
+    end
   end
 
   it "stores the same rules on one asset next to the whole list", :aggregate_failures do

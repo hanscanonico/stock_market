@@ -90,6 +90,15 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(page).to have_css("h1", text: "Breakout")
   end
 
+  it "says whether a test on one asset did better than the same trades on random dates", :aggregate_failures do
+    config = Arena::StrategyRegistry.config_for("custom_rules", Arena::Example.find("golden_cross", "SPY").config)
+    visit arena_backtest_path(create(:arena_backtest, :own_rules, :often_right, user: user, config: config, random_beaten_pct: 96,
+                                                                                random_low_value: 90_000, random_median_value: 101_000,
+                                                                                random_high_value: 111_000))
+
+    expect(page).to have_css("h2", text: "Skill or luck?").and have_text("did better in 96% of cases. Chance rarely does that well.")
+  end
+
   it "tests a strategy on the assets picked, starting from one asset's page", :aggregate_failures do
     open_browser
     visit instrument_path("S1")

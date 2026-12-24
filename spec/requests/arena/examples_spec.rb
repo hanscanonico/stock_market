@@ -55,6 +55,41 @@ RSpec.describe "Arena::Examples" do
     expect(response.parsed_body.css(".arena-singles tbody td:nth-child(2)").map(&:text)).to eq(["—", "$105,000"])
   end
 
+  describe "the same trades on random dates" do
+    def section(path = "", **result)
+      create(:arena_backtest, :example, :often_right, example_key: "breakout", example_symbol: "SPY", **result)
+      get "#{path}/alpha-arena/examples/breakout/spy"
+      response.parsed_body.css("#luck p").map { |paragraph| paragraph.text.squish.gsub(/[[:space:]]/, " ") }
+    end
+
+    let(:random) { { random_beaten_pct: 62.7, random_low_value: 81_234, random_median_value: 105_678, random_high_value: 140_000 } }
+
+    it "says how many did worse, rounded down, and what they ended with", :aggregate_failures do
+      line, range = section(**random)
+
+      expect(line).to end_with("The strategy's own dates did better in 62% of cases. That isn't enough to rule out chance: " \
+                               "the test doesn't show that the rules pick good days.")
+      expect(range).to eq("The middle random result was $105,678, and nine in ten fell between $81,234 and $140,000.")
+    end
+
+    it "never rounds up to every case" do
+      expect(section(**random, random_beaten_pct: 99.9).first)
+        .to end_with("in 99% of cases. Chance rarely does that well. But when many strategies are tested, a few get there by luck alone.")
+    end
+
+    it "speaks French", :aggregate_failures do
+      line, range = section("/fr", **random, random_beaten_pct: 3)
+
+      expect(line).to start_with("Nous avons rejoué ces achats et ces ventes 1 000 fois")
+        .and end_with("ici, les règles ont choisi de mauvais jours.")
+      expect(range).to start_with("Le résultat du milieu parmi ces tirages est de 105 678 $")
+    end
+
+    it "is left out without a comparison" do
+      expect(section).to be_empty
+    end
+  end
+
   it "reads the asset from the address only" do
     get "/alpha-arena/examples/golden-cross?asset=btc-usd"
 
