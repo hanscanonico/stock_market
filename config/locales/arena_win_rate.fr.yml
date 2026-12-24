@@ -14,7 +14,7 @@ fr:
         highest: "Plus de %{from}"
         tests: "Tests"
         beat: "Mieux que conserver"
-        kept: "Montant final / conservation"
+        kept: "Montant final / actif conservé"
         note: "Le montant final et le temps investi sont des médianes, la valeur du milieu de chaque groupe. Un montant final de 50 % signifie que la stratégie finit avec la moitié de ce que donnait la simple conservation."
       on_stocks:
         answer: "Sur %{stocks} actions américaines, les stratégies rapportent plus que la simple conservation dans %{often} des tests où elles gagnent plus d'une transaction sur deux, et dans %{seldom} des autres."

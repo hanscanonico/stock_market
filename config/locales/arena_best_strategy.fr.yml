@@ -11,17 +11,17 @@ fr:
       ranking:
         heading: "Le classement"
         place: "Place moyenne"
-        top: "Dans les %{count} premières"
-        annual: "Rendement annuel"
-        beat: "Mieux que la conservation"
-        note: "Le rendement annuel est la médiane, la valeur du milieu parmi les actifs, après frais de transaction."
+        top: "Dans le top %{count}"
+        annual: "Par an"
+        beat: "Mieux que conserver"
+        note: "Le rendement par an est la médiane, la valeur du milieu parmi les actifs, après frais de transaction."
       habits:
         heading: "Ce qui distingue les meilleures"
         answer: "Les %{count} premières étaient investies %{first} du temps. Pour les %{count} dernières, c'était %{last}."
         invested: "Temps investi"
-        won: "Transactions gagnantes"
+        won: "Taux de réussite"
         drop: "Plus forte baisse"
-        note: "Ces chiffres sont des médianes parmi les actifs, dans l'ordre du classement. Les transactions gagnantes laissent de côté les tests qui ont revendu moins de %{count} positions."
+        note: "Ces chiffres sont des médianes parmi les actifs, dans l'ordre du classement. Le taux de réussite laisse de côté les tests qui ont revendu moins de %{count} positions."
       winners:
         heading: "La meilleure stratégie sur chaque actif"
         best: "Meilleure stratégie"

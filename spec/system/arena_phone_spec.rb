@@ -26,6 +26,16 @@ RSpec.describe "Alpha Arena on a phone", :js do
     JS
   end
 
+  def columns_by_width(paths)
+    [390, 1024].map do |width|
+      emulate_width(width)
+      paths.map do |path|
+        visit path
+        columns_shown
+      end
+    end
+  end
+
   def record_tests
     [nil, "SPY", "BTC-USD"].product(%w[golden_cross breakout]) do |symbol, key|
       create(:arena_backtest, :example, example_key: key, example_symbol: symbol)
@@ -40,16 +50,20 @@ RSpec.describe "Alpha Arena on a phone", :js do
   it "keeps the headers of the tests in step with their rows on a phone and on a wide screen" do
     record_tests
     record_stop_losses
-    counts = [390, 1024].map do |width|
-      emulate_width(width)
-      [arena_examples_path, arena_example_path("golden-cross"), arena_asset_strategies_path("spy"), arena_stop_loss_path].map do |path|
-        visit path
-        columns_shown
-      end
+    paths = [arena_examples_path, arena_example_path("golden-cross"), arena_asset_strategies_path("spy"), arena_stop_loss_path]
+
+    expect(columns_by_width(paths)).to eq([[[[4], [4]], [[4], [4]], [[3], [3]], [[6], [2]]],
+                                           [[[7], [4]], [[4], [5]], [[6], [3]], [[7], [2]]]])
+  end
+
+  it "leaves the time invested out of the win rates on one asset on a phone", :aggregate_failures do
+    { "rsi_30_70" => 9, "200_day_average" => 3 }.to_a.product(%w[SPY QQQ]) do |(key, won), symbol|
+      create(:arena_backtest, :example, :often_right, example_key: key, example_symbol: symbol, winning_trades_count: won)
     end
 
-    expect(counts).to eq([[[[4], [4]], [[4], [4]], [[3], [3]], [[6], [2]]],
-                          [[[7], [4]], [[4], [5]], [[6], [3]], [[7], [2]]]])
+    expect(columns_by_width([arena_win_rate_path])).to eq([[[[5], [5], [3]]], [[[5], [6], [3]]]])
+    emulate_width(390)
+    expect(cut_off).to all(eq(0))
   end
 
   {

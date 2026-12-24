@@ -1,5 +1,5 @@
 <%# locals: (rows:, holding:) %>
-<div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= t("arena.win_rate.one_asset.heading") %>">
+<div class="assets-table-container arena-compact mb-6" role="region" tabindex="0" aria-label="<%= t("arena.win_rate.one_asset.heading") %>">
   <table class="assets-table arena-singles">
     <thead>
       <tr>
@@ -7,7 +7,7 @@
         <th scope="col" class="text-right"><%= t("arena.trade_record.won") %></th>
         <th scope="col" class="text-right"><%= t("arena.trade_record.average_win") %></th>
         <th scope="col" class="text-right"><%= t("arena.trade_record.average_loss") %></th>
-        <th scope="col" class="text-right"><%= t("arena.trade_record.invested") %></th>
+        <th scope="col" class="text-right hidden-mobile"><%= t("arena.trade_record.invested") %></th>
         <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
       </tr>
     </thead>
@@ -15,7 +15,7 @@
       <tr class="arena-benchmark-row">
         <th scope="row"><%= t("arena.examples.single.holding") %></th>
         <% 3.times do %><td class="font-mono text-right">—</td><% end %>
-        <td class="font-mono text-right"><%= arena_share(100) %></td>
+        <td class="font-mono text-right hidden-mobile"><%= arena_share(100) %></td>
         <td class="font-mono text-right"><%= arena_money(holding) %></td>
       </tr>
       <% rows.each do |result| %>
@@ -28,7 +28,7 @@
           <td class="font-mono text-right"><%= arena_share(record.win_rate_pct) %></td>
           <td class="font-mono text-right"><%= arena_pct(record.average_win_pct) %></td>
           <td class="font-mono text-right"><%= arena_pct(record.average_loss_pct) %></td>
-          <td class="font-mono text-right"><%= arena_share(record.days_invested_pct) %></td>
+          <td class="font-mono text-right hidden-mobile"><%= arena_share(record.days_invested_pct) %></td>
           <td class="font-mono text-right"><%= arena_single_result(result) %></td>
         </tr>
       <% end %>

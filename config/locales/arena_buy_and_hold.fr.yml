@@ -15,7 +15,7 @@ fr:
         note: "Personne ne sait à l'avance sur quelle ligne une action finira."
       strategies:
         heading: "Stratégie par stratégie"
-        beat: "Mieux que la conservation"
+        beat: "Mieux que conserver"
         median: "Montant final typique"
         average: "Montant final moyen"
         lost: "Ont perdu de l'argent"
