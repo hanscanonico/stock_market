@@ -31,9 +31,10 @@ RSpec.describe LiveQuotes::Board do
 
   it "keeps the day's prices after a newer quote for a list", :aggregate_failures do
     points = [[5.minutes.ago.to_i, 101.0]]
-    publish(live_quote("AAPL", at: 1.minute.ago, points: points, drawn_at: 1.minute.ago.round))
+    drawn_at = 1.minute.ago
+    publish(live_quote("AAPL", at: 1.minute.ago, points: points, drawn_at: drawn_at))
     publish(live_quote("AAPL", price: 103.0, points: nil, drawn_at: nil))
-    expect(described_class.read(%w[AAPL])["AAPL"]).to have_attributes(price: 103.0, points: points, drawn_at: 1.minute.ago.round)
+    expect(described_class.read(%w[AAPL])["AAPL"]).to have_attributes(price: 103.0, points: points, drawn_at: drawn_at)
 
     publish(live_quote("AAPL", points: [*points, [1.minute.ago.to_i, 102.0]]))
     publish(live_quote("AAPL", points: points))
