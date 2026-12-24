@@ -37,7 +37,7 @@ RSpec.describe "Markets today", :js do
     expect(page.evaluate_script("document.activeElement.getAttribute('href')")).to eq("/instruments/XLE")
   end
 
-  [["/", ".market-strip", 320], ["/", ".market-strip", 1280], ["/markets-today", "#us_indexes", 320], ["/markets-today", "#us_indexes", 1280]].each do |path, box, width|
+  [["/", ".market-strip", 320], ["/", ".market-strip", 520], ["/", ".market-strip", 1280], ["/markets-today", "#us_indexes", 320], ["/markets-today", "#us_indexes", 1280]].each do |path, box, width|
     it "draws the day of a market at #{path} and #{width} px without moving the page", :aggregate_failures do
       emulate_width(width)
       visit path
@@ -48,6 +48,7 @@ RSpec.describe "Markets today", :js do
       publish(live_quote("^GSPC", price: 60_196.63, previous_close: 60_000.0, points: points))
       page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
       expect(page).to have_css("#{box} .day-chart-line.is-positive", count: 1)
+      expect(find("#{box} .day-line:has(.day-chart-line)").native.size.width).to be_between(70, 160)
       expect(page.evaluate_script("document.querySelector('#{box}').offsetHeight")).to eq(height)
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(width)
     end

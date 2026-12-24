@@ -56,12 +56,12 @@ RSpec.describe "Live markets" do
     def lines = response.parsed_body.css(".market-strip-item").map { |item| item.at_css(".day-line polyline") }
     def day(*prices) = prices.each_with_index.map { |price, i| [(55 - (i * 5)).minutes.ago.to_i, price] }
 
-    it "is beside each market whose prices are known, a price every fifteen minutes", :aggregate_failures do
-      publish(live_quote("^GSPC", price: 102.0, points: day(*[101.0] * 9)), live_quote("^IXIC", price: 98.0, points: day(*[99.0] * 9)))
+    it "is beside each market whose prices are known, with the low and the high of every half-hour", :aggregate_failures do
+      publish(live_quote("^GSPC", price: 102.0, points: day(100.5, 101, 101.2, 99.0, 101, 101, 101, 103.0, 101)), live_quote("^IXIC", price: 98.0, points: day(*[99.0] * 9)))
       strip
 
       expect(lines.map { |line| line && line["class"].split.last }).to eq(["is-positive", "is-negative", nil, nil, nil, nil])
-      expect(lines.first["points"].split.size).to eq(4)
+      expect(lines.first["points"].split.map { it.split(",").last }).to eq(%w[62.5 45.0 100.0 50.0 0.0 25.0])
     end
 
     it "is asked for again after five minutes, with the prices", :aggregate_failures do

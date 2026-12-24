@@ -79,11 +79,7 @@
   }
 }
 
-@media (max-width: 480px) {
-  .market-strip-list {
-    column-gap: var(--space-2);
-  }
-
+@media (max-width: 640px) {
   .market-strip-item {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -93,6 +89,12 @@
     max-width: none;
     height: 20px;
     margin-block: var(--space-1);
+  }
+}
+
+@media (max-width: 480px) {
+  .market-strip-list {
+    column-gap: var(--space-2);
   }
 
   .market-strip-price {
