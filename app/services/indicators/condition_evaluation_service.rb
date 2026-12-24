@@ -12,8 +12,8 @@ module Indicators
       new(condition_asset_pairs, as_of: as_of) { |bars, condition| bars.answer(condition) }.call
     end
 
-    def self.readings(spec_asset_pairs)
-      new(spec_asset_pairs) { |bars, spec| bars.reading(spec) }.call
+    def self.readings(spec_asset_pairs, as_of: nil)
+      new(spec_asset_pairs, as_of: as_of) { |bars, spec| bars.reading(spec) }.call
     end
 
     def self.window_for(spec)

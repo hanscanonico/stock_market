@@ -3,50 +3,79 @@
 require "rails_helper"
 
 RSpec.describe IndicatorAlertMailer do
-  let(:user)  { create(:user, email: "trader@example.com") }
-  let(:asset) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
-  let(:alert) { create(:indicator_alert, user: user, asset: asset) }
+  let(:locale) { "en" }
+  let(:user) { create(:user, :pro, email: "trader@example.com", locale: locale) }
+  let(:apple) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+  let(:fired_on) { Date.new(2026, 12, 22) }
+  let(:alerts) { [price_alert(apple)] }
+  let(:mail) { described_class.triggered(user, alerts) }
+  let(:html) { Nokogiri::HTML(mail.html_part.decoded).text.squish }
+  let(:text) { mail.text_part.decoded }
 
-  let(:triggered_alerts) { [{ alert: alert, value: 72.4 }] }
-  let(:mail) { described_class.triggered(user, triggered_alerts) }
+  def price_alert(asset, **)
+    create(:indicator_alert, user: user, asset: asset, indicator_kind: "sma", period: 3, output: "value",
+                             comparator: "is_below", threshold: 2000.5, last_triggered_bar_on: fired_on, **)
+  end
 
-  it "sends to the user's email" do
+  # The day after the alert went off closes far higher.
+  before do
+    [1100, 1200, 1234.5, 9000].each.with_index(-2) do |close, day|
+      create(:stock_value, asset: apple, date: fired_on + day, open: close, high: close, low: close, close: close)
+    end
+  end
+
+  it "says in its subject which asset did what", :aggregate_failures do
     expect(mail.to).to eq(["trader@example.com"])
+    expect(mail.subject).to eq("AAPL: SMA (3) is below 2,000.5")
   end
 
-  it "sets a subject with the alert count" do
-    expect(mail.subject).to include("1")
+  it "gives the close and the values of the day that set it off, with a link", :aggregate_failures do
+    [html, text.squish].each do |body|
+      expect(body).to include("One of your alerts went off:", "Apple Inc. (AAPL)", "SMA (3) is below 2,000.5",
+                              "On Dec 22, 2026: Price (close) at 1,234.5, SMA (3) at 1,178.17")
+      expect(body).not_to include("9,000")
+      expect(body).not_to include("paused")
+    end
+    expect(mail.html_part.decoded).to include('/instruments/AAPL"')
+    expect(text).to include("/instruments/AAPL\n")
   end
 
-  describe "HTML body" do
-    subject(:html) { mail.html_part.body.decoded }
+  context "with an alert set to go off once" do
+    let(:alerts) { [price_alert(apple, repeat: false, active: false)] }
 
-    it "renders without error" do
-      expect { html }.not_to raise_error
-    end
-
-    it "includes the asset symbol" do
-      expect(html).to include("AAPL")
-    end
-
-    it "includes the condition summary" do
-      expect(html).to include("RSI")
-    end
-
-    it "names the triggered value" do
-      expect(html).to include("RSI (14): 72.4")
+    it "says that it is now paused" do
+      expect([html, text]).to all(include("This alert was set to go off once. It is now paused."))
     end
   end
 
-  describe "text body" do
-    subject(:text) { mail.text_part.body.decoded }
+  context "with several alerts" do
+    let(:others) { %w[KO PEP MCD].map { |symbol| create(:stock, symbol: symbol) } }
 
-    it "renders without error" do
-      expect { text }.not_to raise_error
+    it "counts them and names each asset once", :aggregate_failures do
+      two = described_class.triggered(user, [price_alert(apple), price_alert(apple, period: 2), price_alert(others.first)])
+      expect(two.subject).to eq("3 alerts went off: AAPL, KO")
+
+      four = described_class.triggered(user, [apple, *others].map { |asset| price_alert(asset) })
+      expect(four.subject).to eq("4 alerts went off: AAPL, KO, PEP…")
+      expect(four.text_part.decoded).to include("4 of your alerts went off:", "(MCD)", "No prices yet")
     end
+  end
 
-    it "includes the asset symbol" do
-      expect(text).to include("AAPL")
+  context "with a condition that already names the price" do
+    let(:alerts) { [price_alert(apple, threshold: nil, compare_kind: "price", compare_output: "value")] }
+
+    it "gives the price once, first" do
+      expect(html).to include("Price (close) is above SMA (3) On Dec 22, 2026: Price (close) at 1,234.5, SMA (3) at 1,178.17")
+    end
+  end
+
+  context "with an account in French" do
+    let(:locale) { "fr" }
+
+    it "writes the numbers the French way too", :aggregate_failures do
+      expect(mail.subject).to eq("AAPL\u00a0: SMA (3) est en dessous de 2\u202f000,5")
+      expect(html).to include("Au 22 décembre 2026 : Prix (clôture) à 1 234,5, SMA (3) à 1 178,17")
+      expect(mail.html_part.decoded).to include("/fr/instruments/AAPL")
     end
   end
 end

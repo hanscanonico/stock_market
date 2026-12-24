@@ -1,4 +1,3 @@
-<h2><%= t("saved_screener_mailer.new_matches.greeting", name: @user.email) %></h2>
 <p><%= t("saved_screener_mailer.new_matches.intro") %></p>
 
 <% @results.each do |entry| %>
@@ -19,7 +18,7 @@
           <td style="padding: 8px; border-bottom: 1px solid #eee;">
             <%= link_to "#{match[:asset].symbol} — #{match[:asset].processed_name}", instrument_url(symbol: match[:asset].symbol) %>
           </td>
-          <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= match[:value]&.round(4) %></td>
+          <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;"><%= alert_number(match[:value]) %></td>
         </tr>
       <% end %>
     </tbody>

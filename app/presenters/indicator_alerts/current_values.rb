@@ -5,22 +5,33 @@ module IndicatorAlerts
   class CurrentValues
     Side = Data.define(:kind, :period, :output, :value)
     Line = Data.define(:bar_date, :sides)
+    PRICE = Indicators::IndicatorSpec.new(kind: "price", period: nil, params: {}, output: "value")
 
-    def self.build(alerts:) = new(alerts)
+    # +with_price+ adds the close to the conditions that leave it out.
+    def self.build(alerts:, as_of: nil, with_price: false) = new(alerts, as_of: as_of, with_price: with_price)
 
-    def initialize(alerts)
-      pairs = alerts.flat_map { |alert| alert.indicator_specs.map { |spec| [spec, alert.asset] } }
-      @readings = Indicators::ConditionEvaluationService.readings(pairs)
+    def initialize(alerts, as_of:, with_price:)
+      @with_price = with_price
+      pairs = alerts.flat_map { |alert| specs_for(alert).map { |spec| [spec, alert.asset] } }
+      @readings = Indicators::ConditionEvaluationService.readings(pairs, as_of: as_of)
     end
 
     # The price comes first, as it does in the condition.
     def for(alert)
-      specs = alert.indicator_specs.sort_by.with_index { |spec, i| [spec.kind == "price" ? 0 : 1, i] }
+      specs = specs_for(alert)
       readings = specs.map { |spec| @readings.fetch([spec, alert.asset]) }
       sides = specs.zip(readings).map do |spec, reading|
         Side.new(kind: spec.kind, period: spec.period, output: spec.output, value: reading.value)
       end
       Line.new(bar_date: readings.first.bar_date, sides: sides)
+    end
+
+    private
+
+    def specs_for(alert)
+      prices, others = alert.indicator_specs.partition { |spec| spec.kind == PRICE.kind }
+      prices = [PRICE] if prices.empty? && @with_price
+      prices + others
     end
   end
 end

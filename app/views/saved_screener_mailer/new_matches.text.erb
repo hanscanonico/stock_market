@@ -1,5 +1,3 @@
-<%= t("saved_screener_mailer.new_matches.greeting", name: @user.email) %>
-
 <%= t("saved_screener_mailer.new_matches.intro") %>
 
 <% @results.each do |entry| %>
@@ -10,4 +8,4 @@
 <% end %>
 <% end %>
 
-<%= t("saved_screener_mailer.new_matches.manage_link") %>: <%= saved_screeners_url %>
+<%= t("saved_screener_mailer.new_matches.manage_link") %><%= t("arena.colon") %><%= saved_screeners_url %>

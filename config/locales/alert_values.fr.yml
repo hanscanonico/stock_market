@@ -1,6 +1,6 @@
 fr:
   alert_values:
-    line: "Au %{date} : %{sides}"
+    line: "Au %{date}\_: %{sides}"
     side: "%{name} à %{value}"
     missing: "%{name} n'a pas encore de valeur"
     no_prices: "Pas encore de cours"

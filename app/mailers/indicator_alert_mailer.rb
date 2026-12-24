@@ -3,9 +3,8 @@
 class IndicatorAlertMailer < ApplicationMailer
   helper :indicator_alerts
 
-  def triggered(user, triggered_alerts)
-    @user = user
-    @triggered_alerts = triggered_alerts
-    mail(to: user.email, subject: t("indicator_alert_mailer.triggered.subject", count: triggered_alerts.size))
+  def triggered(user, alerts)
+    @email = IndicatorAlerts::FiredEmail.build(alerts: alerts)
+    mail(to: user.email, subject: ApplicationController.helpers.alert_email_subject(@email))
   end
 end

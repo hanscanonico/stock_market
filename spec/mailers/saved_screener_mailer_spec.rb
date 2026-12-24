@@ -42,6 +42,15 @@ RSpec.describe SavedScreenerMailer do
     end
   end
 
+  context "with an account in French" do
+    let(:user) { create(:user, :pro, locale: "fr") }
+
+    it "writes the values the French way", :aggregate_failures do
+      expect(mail.html_part.decoded).to include(">27,4<")
+      expect(mail.text_part.decoded).to include("RSI (14)\u00a0: 27,4")
+    end
+  end
+
   describe "text body" do
     subject(:text) { mail.text_part.body.decoded }
 
