@@ -1,4 +1,4 @@
-import "@hotwired/turbo-rails"
+import { Turbo } from "@hotwired/turbo-rails"
 import "controllers"
 
 // Turbo focuses the first autofocus element of a page it restores, long after a stream put it there.
@@ -14,6 +14,12 @@ document.addEventListener("turbo:frame-missing", (event) => {
   event.preventDefault()
   // Not the response itself: a frame's answer comes without the layout.
   visit(response.url)
+})
+
+// Turbo files its copy of a page under the address of the last page it drew in full. What a frame shows at later
+// addresses would replace the first page's copy, and come back with Back.
+document.addEventListener("turbo:frame-render", ({ target }) => {
+  if (target.dataset.turboAction === "advance") Turbo.cache.exemptPageFromCache()
 })
 
 const dsn = document.querySelector('meta[name="sentry-dsn"]')?.content
