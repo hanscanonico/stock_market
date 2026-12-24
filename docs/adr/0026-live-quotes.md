@@ -52,8 +52,8 @@ many requests could get the server refused.
   them at most. A symbol left out of an answer is no failure: it is left alone for five
   minutes, no longer, as one incomplete answer looks the same as a symbol the source doesn't know.
 - **A source that stops answering is reported.** Pages then go back to the closes and alerts wait, without an error.
-  `LiveQuotesCheckJob` asks for bitcoin and one US fund every 15 minutes, and warns through Sentry once their last
-  prices, kept for 30 minutes, are gone, or stopped during the session.
+  `LiveQuotesCheckJob` asks for bitcoin and one US fund every 15 minutes, except during an import, and warns through
+  Sentry after half an hour without an answer, or with prices that stopped during the session.
 - **A lane of its own, `quotes`, first in the bulk pool.** A quote is worth nothing after a few seconds, so
   it can't wait behind an import, and a job over 30 seconds old does nothing. At its limit it holds a bulk
   thread for a few seconds a minute.

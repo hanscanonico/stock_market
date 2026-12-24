@@ -49,10 +49,9 @@ module LiveQuotes
       def pause(duration) = Rails.cache.write("live_quotes/paused", true, expires_in: duration)
 
       # The imports, and the Arena's trades after them, need the same source more than the pages do.
-      def paused?
-        Rails.cache.exist?("live_quotes/paused") ||
-          AssetSyncRun.status_running.exists?(created_at: IMPORT_WINDOW.ago..)
-      end
+      def paused? = Rails.cache.exist?("live_quotes/paused") || importing?
+
+      def importing? = AssetSyncRun.status_running.exists?(created_at: IMPORT_WINDOW.ago..)
 
       def request_allowed?(list: false)
         (!list || within?(LIST_REQUESTS_PER_MINUTE, "list_requests")) && within?(REQUESTS_PER_MINUTE, "requests")

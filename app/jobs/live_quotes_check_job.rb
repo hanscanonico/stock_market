@@ -8,27 +8,38 @@ class LiveQuotesCheckJob < ApplicationJob
 
   # Bitcoin trades around the clock, and this fund stands for the shares.
   SYMBOLS = %w[BTC-USD SPY].freeze
+  # A refusal pauses all requests for 15 minutes, and often ends there.
+  TOLERATED = 30.minutes
   # Longer than the delay of any exchange.
   OLD_AFTER = 45.minutes
+  SILENT_SINCE = "live_quotes/silent_since"
 
-  # A quote is kept for 30 minutes and this runs every 15, so a short refusal or an import leaves the last one.
+  # Requests stop during an import, so there is nothing to learn then.
   def perform
-    return unless LiveQuotes::Board.enabled?
+    return if !LiveQuotes::Board.enabled? || LiveQuotes::Board.importing?
 
-    LiveQuotes::NewestPricesService.call(Asset.where(symbol: SYMBOLS).to_a)
-    quotes = LiveQuotes::Board.read(SYMBOLS)
-    missing = SYMBOLS.reject { |symbol| quotes[symbol] && !stopped?(quotes[symbol]) }
-    return if missing.empty?
+    silent = SYMBOLS.reject { |symbol| answers?(symbol) }
+    return Rails.cache.delete(SILENT_SINCE) if silent.empty?
 
-    last = quotes.transform_values { |quote| quote.at.iso8601 }
-    alert("no current price for #{missing.join(', ')}", extra: { last: last })
+    since = Rails.cache.fetch(SILENT_SINCE, expires_in: 1.day) { Time.current }
+    return if since > TOLERATED.ago
+
+    alert("the source gives no current prices", extra: { symbols: silent.join(", "), since: since.iso8601 })
   end
 
   private
 
-  # Prices all from before the opening: a holiday, for which the source may still give hours.
+  # Asked one by one, as the lists of prices can use up the requests that lists share.
+  def answers?(symbol)
+    asked_at = Time.current
+    RefreshLiveQuotesJob.perform_now([symbol])
+    quote = LiveQuotes::Board.read([symbol])[symbol]
+    quote.present? && quote.fetched_at >= asked_at && !stopped?(quote)
+  end
+
+  # A share's prices all from before the opening are no failure: the source may give hours for a holiday.
   def stopped?(quote)
     now = Time.current
-    quote.trading?(now) && quote.at >= quote.opens_at && quote.at < now - OLD_AFTER
+    quote.trading?(now) && quote.at < now - OLD_AFTER && (quote.at >= quote.opens_at || quote.zone == "UTC")
   end
 end
