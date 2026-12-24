@@ -1,0 +1,86 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Back after a part of the page changed the address", :js do
+  let(:days) { (0..60).map { |day| Date.new(2024, 3, 1) + day } }
+
+  before do
+    driven_by(:selenium_chrome_headless)
+    [create(:stock, symbol: "AAPL"), create(:etf, symbol: "SPY"), create(:crypto, symbol: "BTC-USD")].each do |asset|
+      seed_asset_values(asset, days) { |_date, i| { close: 100.0 + i } }
+    end
+  end
+
+  def choose_category(category)
+    wait_for_turbo { find("a[href$='category=#{category}']", match: :first).click }
+  end
+
+  def go_back = wait_for_turbo { page.go_back }
+
+  def symbols = all(".asset-table-symbol").map(&:text)
+
+  it "shows the whole list again after two categories", :aggregate_failures do
+    visit instruments_path
+    choose_category("crypto")
+    choose_category("etf")
+
+    go_back
+    expect(page).to have_current_path(instruments_path(category: "crypto"))
+    expect(symbols).to contain_exactly(a_string_including("BTC-USD"))
+    go_back
+    expect(page).to have_current_path(instruments_path)
+    expect(symbols.size).to eq(3)
+  end
+
+  it "shows the whole list again after a category and one of its instruments", :aggregate_failures do
+    visit instruments_path
+    choose_category("crypto")
+    wait_for_turbo { click_link "BTC-USD" }
+
+    go_back
+    expect(symbols).to contain_exactly(a_string_including("BTC-USD"))
+    go_back
+    expect(symbols.size).to eq(3)
+  end
+
+  it "brings a page back as it was left after an indicator drew itself", :aggregate_failures do
+    user = create(:user)
+    user.chart_preferences.create!(asset: Asset.find_by_symbol("AAPL"), enabled_indicators: [{ kind: "sma", position: 0, params: { periods: [20] } }])
+    login_as(user, scope: :user)
+    visit instrument_path("AAPL")
+    expect(page).to have_css("#indicator_sma .indicator-chip")
+    page.execute_script("document.querySelector('h1').dataset.left = ''")
+    wait_for_turbo { within(".footer-nav") { click_link I18n.t("footer.support") } }
+
+    go_back
+    expect(page).to have_css("h1[data-left]")
+  end
+
+  it "charts each period at its own address", :aggregate_failures do
+    visit instrument_path("AAPL")
+    %w[2024-03-10 2024-03-20].each do |date|
+      page.execute_script("document.querySelector('[name=start_date]').value = '#{date}'")
+      wait_for_turbo { click_button I18n.t("assets.show.date_filter.apply") }
+    end
+
+    go_back
+    expect(page).to have_css("[data-stock-chart-url-value*='start_date=2024-03-10']")
+    go_back
+    expect(page).to have_css("[data-stock-chart-url-value]")
+    expect(page).to have_no_css("[data-stock-chart-url-value*='start_date=2024']")
+  end
+
+  it "shows the results of each amount at its own address" do
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
+    [250, 700].each do |amount|
+      fill_in "amount", with: amount
+      wait_for_turbo { click_button "Calculate" }
+    end
+
+    ["$500", "$200"].each do |invested|
+      go_back
+      expect(page).to have_css(".simulation-results-card", text: invested)
+    end
+  end
+end
