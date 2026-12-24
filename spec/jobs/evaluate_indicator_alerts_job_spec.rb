@@ -72,6 +72,33 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     end
   end
 
+  describe "the second run of the day, after the catch-up" do
+    let(:late_owner) { create(:user, :pro) }
+    let(:late_asset) { create(:crypto) }
+
+    before do
+      travel_to(Time.zone.local(2026, 12, 14, 7))
+      create_values(asset)
+      create_values(late_asset, last_day: Date.yesterday - 1)
+      triggering_alert
+      # The average of the last 5 closes is 77 until the late one makes it 80.
+      triggering_alert(user: late_owner, asset: late_asset, indicator_kind: "sma", period: 5, threshold: 79)
+      described_class.perform_now
+      travel_to(Time.zone.local(2026, 12, 14, 10, 50))
+    end
+
+    it "emails about the close that came late, and not again about the others", :aggregate_failures do
+      expect(ActionMailer::MailDeliveryJob).to have_been_enqueued.once
+      create(:stock_value, asset: late_asset, date: Date.yesterday, close: 90.0, open: 89.5, high: 91.0, low: 89.0)
+
+      expect { described_class.perform_now }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once.with(late_owner, anything)
+    end
+
+    it "emails nobody if no close came" do
+      expect { described_class.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+    end
+  end
+
   describe "daily runs that start at different times of day" do
     def fire_then_run_again(first_run:, next_run:, cooldown_hours:)
       travel_to(first_run)

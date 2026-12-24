@@ -7,7 +7,7 @@ en:
       description: "Get an email when a stock's RSI crosses 30 or 70, or when MACD crosses its signal line. %{count} indicators, checked every day after the close. One alert is free."
     llms_txt:
       title: "Stock alerts by email"
-      description: "Email alerts on technical indicators such as RSI, MACD and Bollinger Bands, checked once a day after the close, with the US stocks that met four classic alerts at the last close."
+      description: "Email alerts on technical indicators such as RSI, MACD and Bollinger Bands, checked after each daily close, with the US stocks that met four classic alerts at the last close."
     title: "Stock alerts by email"
     intro: "Pick a stock and a condition on a technical indicator, such as the RSI falling below 30. We check it every day after the close and email you when it is met, so you don't have to open the chart."
     create: "Create an alert"
@@ -41,7 +41,7 @@ en:
     email_title: "What the email says"
     how_title: "How alerts work"
     how:
-      daily: "Alerts are checked once a day, on daily closing prices. The email leaves early the next morning, New York time. A move during the day doesn't set one off."
+      daily: "Alerts are checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. A move during the day doesn't set one off."
       once: "An alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
       assets: "You can set one on any instrument we follow: stocks, ETFs, indices, crypto, currencies, commodities and interest rates."
       limits: "An alert watches an indicator, not a fixed price such as $200. It tells you that a condition was met, not what the price will do next."

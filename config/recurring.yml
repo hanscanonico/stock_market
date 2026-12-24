@@ -62,6 +62,9 @@ production:
   evaluate_indicator_alerts:
     class: EvaluateIndicatorAlertsJob
     schedule: "0 7 * * *"
+  evaluate_indicator_alerts_after_catch_up:
+    class: EvaluateIndicatorAlertsJob
+    schedule: "50 10 * * *"
   alpha_arena_daily:
     class: Arena::DailyJob
     schedule: "45 10 * * *"

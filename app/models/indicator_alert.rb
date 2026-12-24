@@ -45,7 +45,7 @@ class IndicatorAlert < ApplicationRecord
     value if self.class.fits_numeric_column?(:last_value, value)
   end
 
-  # Evaluation runs once a day, so the cooldown counts whole days, rounded up, from the firing date;
+  # Closes come once a day, so the cooldown counts whole days, rounded up, from the firing date;
   # counted to the second, a run starting a little earlier in the day than the last would skip a day.
   def cooldown_ends_on
     last_triggered_at.to_date + cooldown_hours.fdiv(24).ceil
