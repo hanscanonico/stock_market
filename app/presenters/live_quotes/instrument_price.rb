@@ -41,6 +41,7 @@ module LiveQuotes
     def price = quoted? ? @quote.price : asset.current_price
     def status = quoted? ? @quote.status(@now) : :daily
     def moving? = %i[live delayed].include?(status)
+    def closes_within?(time) = moving? && @quote.closes_at.between?(@now, @now + time)
     def date = quoted? ? local_time.to_date : asset.current_price_date
 
     def returns_strip

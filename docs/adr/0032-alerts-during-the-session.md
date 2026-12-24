@@ -28,6 +28,15 @@ alerts page shows it (ADR 0030).
   that of the others counts days: coins are quoted around the clock, so two days can be ten minutes apart.
 - **The email gives the price, its time and the value**, and says that the day wasn't over.
 
+- **A followed strategy's trade is announced before the close it would be made at.** The test trades at the day's
+  close and only runs the next morning, so an email about the trade comes too late to do the same.
+  `Arena::UpcomingTradeEmailsJob` runs 27 and 12 minutes before every hour, since the markets of the tested assets
+  close on the hour, and asks `Arena::SignalsNow` (ADR 0026) about those that close within half an hour. The price can
+  still change until then, and the email says so. `arena_follows.announced_on` keeps the day, and the email of
+  12:00 UTC (ADR 0021) then leaves out the trades already told, and says which ones didn't come. A follow that hasn't
+  had the news of the last close announces nothing, as it may hold the other position. Supertrend and Ichimoku need
+  the day's high and low, so their trades are only told at 12:00 UTC.
+
 ## Consequences
 
 - A condition met only between two checks, or undone by the close, is missed or announced: that is the user's choice.

@@ -1,0 +1,12 @@
+<p><%= t(".intro", count: @follows.size) %></p>
+
+<ul style="padding-left: 20px;">
+  <% @follows.each do |follow| %>
+    <li style="margin-bottom: 8px;">
+      <%= link_to follow.cancellation, arena_example_url(**follow.example.path_params) %>,
+      <%= arena_stance(follow.stance) %>
+    </li>
+  <% end %>
+</ul>
+
+<%= render "arena/follow_mailer/footer" %>

@@ -3,5 +3,4 @@
 - <%= follow.news %>, <%= arena_stance(follow.stance) %><%= t("arena.colon") %><%= arena_example_url(**follow.example.path_params) %>
 <% end %>
 
-<%= t("arena.follow_mailer.moves.hypothetical") %>
-<%= t("arena.follow_mailer.moves.manage_link") %><%= t("arena.colon") %><%= indicator_alerts_url(anchor: "follows") %>
+<%= render "arena/follow_mailer/footer" %>

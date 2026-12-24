@@ -309,7 +309,8 @@ CREATE TABLE public.arena_follows (
     held boolean DEFAULT false NOT NULL,
     seen_through date NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    announced_on date
 );
 
 
@@ -3000,6 +3001,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261224170000'),
 ('20261224143000'),
 ('20261224133000'),
 ('20261224110000'),
