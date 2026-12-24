@@ -1,0 +1,34 @@
+<%# locals: (stocks:, name:) %>
+<h2 class="text-lg font-semibold mb-3"><%= t("arena.buy_and_hold.strategy.heading", stocks: arena_count(stocks.total)) %></h2>
+<p class="mb-3"><%= arena_strategy_on_stocks(stocks, name) %></p>
+<p class="mb-3"><%= t("arena.buy_and_hold.strategy.difference") %></p>
+<div class="grid grid-2 gap-4 mb-3">
+  <% { best: stocks.best, worst: stocks.worst }.each do |list, rows| %>
+    <% next if rows.empty? %>
+    <div class="assets-table-container">
+      <table class="assets-table arena-singles">
+        <caption class="text-left font-semibold p-3"><%= t("arena.buy_and_hold.strategy.#{list}") %></caption>
+        <thead>
+          <tr>
+            <th scope="col"><%= t("arena.buy_and_hold.strategy.stock") %></th>
+            <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+            <th scope="col" class="text-right"><%= t("arena.examples.single.holding") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% rows.each do |stock| %>
+            <tr>
+              <th scope="row"><%= link_to stock.name, instrument_path(stock.symbol) %></th>
+              <td class="font-mono text-right"><%= arena_money(stock.value) %></td>
+              <td class="font-mono text-right"><%= arena_money(stock.holding_value) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+  <% end %>
+</div>
+<p class="text-sm text-muted mb-6">
+  <%= t("arena.buy_and_hold.strategy.note") %>
+  <%= link_to t("arena.buy_and_hold.strategy.all"), arena_buy_and_hold_path %>
+</p>

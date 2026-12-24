@@ -37,6 +37,15 @@ en:
         interest: "The money waiting in cash earns nothing. With interest, the strategies that are often out of the market would have ended higher."
         interest_estimate: "The money waiting in cash earns nothing. Short-term US rates averaged %{rate} a year over the period. With that interest, the strategies would have made more than holding in about %{beat} of the tests instead of %{now}. “%{strategy}”, the strategy that waits the most, would typically have ended near %{median} instead of %{without}."
         taxes: "Taxes are left out. Selling often can mean paying them sooner."
+      strategy:
+        heading: "On %{stocks} US stocks, one at a time"
+        answer: "Over ten years, “%{name}” made more than simply holding on %{beat} of these stocks. It typically turned %{stake} into %{median}, against %{holding} for holding. Its worst drop was smaller on %{calmer} of them."
+        difference: "In the test above, the strategy could move its money from one asset to another. Here it has a single stock, and the money waits in cash between two trades."
+        best: "Where it helped the most"
+        worst: "Where it cost the most"
+        stock: "Stock"
+        note: "Both lists compare the two final amounts. Nobody knew in advance on which list a stock would end up."
+        all: "See every strategy next to buy and hold"
       offer:
         heading: "Which stock do you have in mind?"
         body: "Choose it, pick one of these strategies or write your own rules, and see what they would have made next to simply holding."

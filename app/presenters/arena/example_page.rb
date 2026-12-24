@@ -54,6 +54,13 @@ module Arena
       @singles ||= SingleAssetResults.build(templates: [template])
     end
 
+    # The same rules on every US stock, on the strategy's own page; nil until the study has run.
+    def stocks
+      return @stocks if defined?(@stocks)
+
+      @stocks = (StrategyOnStocks.build(template) unless symbol)
+    end
+
     # The same test with one of its numbers moved; nil for a list, or until it has been run.
     def settings = @settings ||= SettingTest.of(example)
 
