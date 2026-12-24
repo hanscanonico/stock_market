@@ -8,9 +8,14 @@ module SeoHelper
   LOGO_PATH = "/icon.png?v=2" # browsers keep public files for a year: raise v to change it
   LOGO_URL = "#{SITE_URL}#{LOGO_PATH}".freeze
 
-  # public/share/<card>-<locale>.png, 1200 by 630. Browsers keep public files for a year: rename a card to change it.
+  # Caches keep a public file for a year by its address: a card redrawn needs another one.
+  SHARE_CARD_PATHS = Rails.public_path.glob("share/*.png").to_h do |file|
+    [file.basename(".png").to_s, "/share/#{file.basename}?v=#{Digest::SHA256.file(file).hexdigest.first(8)}"]
+  end.freeze
+
+  # Each card is 1200 by 630, with a picture for each locale.
   def self.share_card_url(card)
-    "#{SITE_URL}/share/#{card}-#{I18n.locale}.png"
+    "#{SITE_URL}#{SHARE_CARD_PATHS.fetch("#{card}-#{I18n.locale}")}"
   end
 
   # +alternates+ ({ hreflang => url }) is for pages whose twins differ by more than the /fr prefix, such as
