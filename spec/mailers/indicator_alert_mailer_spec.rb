@@ -63,6 +63,9 @@ RSpec.describe IndicatorAlertMailer do
       two = described_class.triggered(user, [price_alert(apple), price_alert(apple, period: 2), price_alert(others.first)])
       expect(two.subject).to eq("3 alerts went off: AAPL, KO")
 
+      three = described_class.triggered(user, [apple, apple, *others.first(2)].map { |asset| price_alert(asset) })
+      expect(three.subject).to eq("4 alerts went off: AAPL, KO, PEP")
+
       four = described_class.triggered(user, [apple, *others].map { |asset| price_alert(asset) })
       expect(four.subject).to eq("4 alerts went off: AAPL, KO, PEP…")
       expect(four.text_part.decoded).to include("4 of your alerts went off:", "(MCD)", "No prices yet")
