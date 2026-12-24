@@ -24,6 +24,10 @@
   overflow-wrap: anywhere;
 }
 
+.alert-row-left > :empty {
+  display: none;
+}
+
 .alert-condition {
   color: var(--ink-secondary);
 }

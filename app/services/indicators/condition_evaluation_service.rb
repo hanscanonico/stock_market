@@ -12,8 +12,9 @@ module Indicators
       new(condition_asset_pairs, as_of: as_of) { |bars, condition| bars.answer(condition) }.call
     end
 
-    def self.readings(spec_asset_pairs, as_of: nil)
-      new(spec_asset_pairs, as_of: as_of) { |bars, spec| bars.reading(spec) }.call
+    # +newest+ holds a day still in progress for some assets, { asset id => bar }, read after their stored ones.
+    def self.readings(spec_asset_pairs, as_of: nil, newest: {})
+      new(spec_asset_pairs, as_of: as_of, newest: newest) { |bars, spec| bars.reading(spec) }.call
     end
 
     def self.window_for(spec)
@@ -24,9 +25,10 @@ module Indicators
       condition.indicator_specs.map { |spec| window_for(spec) }.max
     end
 
-    def initialize(pairs, as_of: nil, &ask)
+    def initialize(pairs, as_of: nil, newest: {}, &ask)
       @pairs = pairs.to_a
       @as_of = as_of
+      @newest = newest
       @ask = ask
     end
 
@@ -45,7 +47,7 @@ module Indicators
     private
 
     def answer_all(asset, asset_pairs, rows, results)
-      bars = Bars.new(asset, rows)
+      bars = Bars.new(asset, rows + [@newest[asset.id]].compact)
       asset_pairs.each { |pair| results[pair] = @ask.call(bars, pair.first) }
     end
 

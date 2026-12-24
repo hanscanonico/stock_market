@@ -39,6 +39,10 @@ module Indicators
       IndicatorConfig::REGISTRY[@kind.to_sym]&.rows_needed(period: @period, params: @params) || 0
     end
 
+    def price_alone?
+      @kind == "price" || (IndicatorConfig::REGISTRY[@kind.to_sym]&.price_alone? || false)
+    end
+
     def indicator_specs
       [self]
     end

@@ -116,10 +116,11 @@ RSpec.describe "Arena at current prices" do
       expect(response.body).to include("Prices of Dec 23, 2026")
     end
 
-    it "are asked for by their owner only" do
-      ask("/alpha-arena/agents/live")
+    it "are asked for by their owner only, whom signing in doesn't send to that address", :aggregate_failures do
+      ask(live_arena_agents_path)
 
-      expect(response).not_to have_http_status(:ok)
+      expect(response).to have_http_status(:no_content)
+      expect(session["user_return_to"]).to be_nil
     end
   end
 

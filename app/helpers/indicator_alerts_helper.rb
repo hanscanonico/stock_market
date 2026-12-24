@@ -14,6 +14,13 @@ module IndicatorAlertsHelper
     "#{left} #{t("alerts.comparators.#{comparator}")} #{right}"
   end
 
+  def live_alerts_attributes(alerts, list)
+    return live_list_attributes(list) if alerts.empty?
+
+    options = { symbols: list.symbols.join(","), alerts: alerts.map(&:id).join(",") }
+    live_list_attributes(list, url: live_alerts_path(options))
+  end
+
   # Ends as the refresh of a list looks for it, and stays the alert's own.
   def alert_live_id(alert, figure) = "#{dom_id(alert)}_#{dom_id(alert.asset, figure)}"
 
@@ -43,6 +50,11 @@ module IndicatorAlertsHelper
 
     sides = line.sides.map { |side| alert_side(side) }
     t("alert_values.line", date: l(line.bar_date, format: :session), sides: sides.join(", "))
+  end
+
+  # Of a price that is not a close yet. Nothing for an alert that needs more than a price.
+  def alert_values_now(line)
+    t("alert_values.now", sides: line.sides.map { |side| alert_side(side) }.join(", ")) if line
   end
 
   # Only a condition we could save: the address of the form can hold anything.

@@ -7,13 +7,15 @@ module IndicatorAlerts
     Line = Data.define(:bar_date, :sides)
     PRICE = Indicators::IndicatorSpec.new(kind: "price", period: nil, params: {}, output: "value")
 
-    # +with_price+ adds the close to the conditions that leave it out.
-    def self.build(alerts:, as_of: nil, with_price: false) = new(alerts, as_of: as_of, with_price: with_price)
+    # +with_price+ adds the close to the conditions that leave it out. +newest+ is that of ConditionEvaluationService.
+    def self.build(alerts:, as_of: nil, with_price: false, newest: {})
+      new(alerts, as_of: as_of, with_price: with_price, newest: newest)
+    end
 
-    def initialize(alerts, as_of:, with_price:)
+    def initialize(alerts, as_of:, with_price:, newest:)
       @with_price = with_price
       pairs = alerts.flat_map { |alert| specs_for(alert).map { |spec| [spec, alert.asset] } }
-      @readings = Indicators::ConditionEvaluationService.readings(pairs, as_of: as_of)
+      @readings = Indicators::ConditionEvaluationService.readings(pairs, as_of: as_of, newest: newest)
     end
 
     # The price comes first, as it does in the condition.

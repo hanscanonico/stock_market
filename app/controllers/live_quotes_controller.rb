@@ -2,8 +2,10 @@
 
 class LiveQuotesController < ApplicationController
   include QuoteRequests
+  include OpenPageRequests
 
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
+  before_action :members_only, only: :alerts
 
   def show
     asset = Asset.find_by!(symbol: params.expect(:symbol))
@@ -19,8 +21,15 @@ class LiveQuotesController < ApplicationController
   end
 
   def list
-    symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
-    @list = LiveQuotes::PriceList.new(Asset.where(symbol: symbols), extended_hours: params[:extended_hours] != "false")
+    @list = asked_list(extended_hours: params[:extended_hours] != "false")
+    answer_with(@list)
+  end
+
+  # The list above a member's alerts, with what their indicators become at those prices.
+  def alerts
+    @list = asked_list(extended_hours: false)
+    @alerts = current_user.indicator_alerts.includes(:asset).where(id: params.expect(:alerts).split(","))
+    @values_now = IndicatorAlerts::ValuesNow.build(alerts: @alerts, list: @list)
     answer_with(@list)
   end
 
@@ -47,6 +56,11 @@ class LiveQuotesController < ApplicationController
   end
 
   private
+
+  def asked_list(extended_hours:)
+    symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
+    LiveQuotes::PriceList.new(Asset.where(symbol: symbols), extended_hours: extended_hours)
+  end
 
   def answer_with(list)
     ask_for_list(list)
