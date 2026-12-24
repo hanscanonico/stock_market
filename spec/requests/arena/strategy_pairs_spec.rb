@@ -62,6 +62,14 @@ RSpec.describe "Arena strategies against each other" do
     )
   end
 
+  it "rounds up a typical number of trades halfway between two" do
+    Arena::StockResult.where(example_symbol: "PG").delete_all
+    Arena::StockResult.where(example_key: "rsi_30_70", example_symbol: %w[KO PEP]).update_all(closed_trades_count: 3)
+    get path
+
+    expect(rows(tables[0])).to include(["Typical number of trades closed", "4", "40", "—"])
+  end
+
   it "splits the stocks by what holding them did, and lists the widest gaps", :aggregate_failures do
     get path
 
