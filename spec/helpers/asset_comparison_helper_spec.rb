@@ -3,29 +3,15 @@
 require "rails_helper"
 
 RSpec.describe AssetComparisonHelper do
-  describe "#comparison_value_class" do
-    it "returns positive for positive values" do
-      expect(helper.comparison_value_class(10.5)).to eq("positive")
-    end
-
-    it "returns negative for negative values" do
-      expect(helper.comparison_value_class(-5.3)).to eq("negative")
-    end
-
-    it "returns positive for zero" do
-      expect(helper.comparison_value_class(0)).to eq("positive")
-    end
-  end
-
   describe "#comparison_card_change" do
-    it "signs a change and colours it by its sign, zero counting as a rise", :aggregate_failures do
+    it "signs a change and colours it by its sign, but not zero", :aggregate_failures do
       expect(helper.comparison_card_change(10.5)).to eq('<span class="positive">+10.50%</span>')
       expect(helper.comparison_card_change(-5.3)).to eq('<span class="negative">-5.30%</span>')
-      expect(helper.comparison_card_change(0)).to eq('<span class="positive">+0.00%</span>')
+      expect(helper.comparison_card_change(0)).to eq('<span class="unchanged">0.00%</span>')
     end
 
     it "treats a fall too small to show as zero", :aggregate_failures do
-      expect(helper.comparison_card_change(BigDecimal("-0.004"))).to eq('<span class="positive">+0.00%</span>')
+      expect(helper.comparison_card_change(BigDecimal("-0.004"))).to eq('<span class="unchanged">0.00%</span>')
       expect(helper.comparison_card_change(BigDecimal("-0.006"))).to eq('<span class="negative">-0.01%</span>')
     end
 

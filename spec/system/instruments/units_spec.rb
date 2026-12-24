@@ -37,6 +37,7 @@ RSpec.describe "The unit of each kind of instrument" do
 
     expect(hero).to include("5.01%", "▲ +0.03 pt", "4.00% to 5.31%", "0.30 pt below the high")
     expect(returns.last).to eq("+1.01 pt")
+    expect(page).to have_css(".returns-value.positive", text: "+1.01")
     expect(statistics).to eq(["4.00%", "5.01%", "+1.01 pt"])
     expect([chart_title, axis]).to eq(["^TNX Rate Chart", "Rate (%)"])
     expect(find(".asset-hero")).to have_no_text("$")
@@ -47,8 +48,17 @@ RSpec.describe "The unit of each kind of instrument" do
     visit "/instruments/%5ETNX"
 
     expect(find(".asset-delta.is-unchanged")).to have_text("0.00 pt", exact: false).and have_no_text("▲")
-    expect(returns.last).to eq("0.00 pt")
-    expect(page).to have_no_css(".returns-value.neg")
+    expect(all(".returns-value.unchanged").last.text.squish).to eq("0.00 pt")
+    expect(find("dd.unchanged").text.squish).to eq("0.00 pt")
+    expect(page).to have_no_css(".returns-value.positive, .returns-value.negative, dd.positive, dd.negative")
+  end
+
+  it "colours a fall of less than a cent, as a pair shows it", :aggregate_failures do
+    seed(:foreign_exchange, "EURUSD=X", "USD", base: 1.0681, high: 1.07, before_last: 1.07, last: 1.0641)
+    visit "/instruments/EURUSD=X"
+
+    expect(all("dd.negative").map(&:text)).to eq(["-$0.0040", "-0.37%"])
+    expect(page).to have_css(".returns-value.negative", text: "-0.37%")
   end
 
   it "keeps the currency of the statistics in a comparison" do
@@ -88,7 +98,7 @@ RSpec.describe "The unit of each kind of instrument" do
     visit "/instruments/%5EGSPC?display_currency=EUR"
 
     expect(axis).to eq("Price (€)")
-    expect(statistics.first(2)).to eq(["€4,000.00", "€4,760.00"])
+    expect(statistics.first(3)).to eq(["€4,000.00", "€4,760.00", "€760.00"])
   end
 
   it "shows an index in points, in French too", :aggregate_failures do
