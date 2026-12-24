@@ -341,6 +341,14 @@ RSpec.describe "IndicatorAlerts" do
       expect(response).to redirect_to(indicator_alerts_path)
       expect(alert.reload).not_to be_active
     end
+
+    it "answers with the badge and the buttons only, so the price beside them keeps following", :aggregate_failures do
+      alert = create(:indicator_alert, user: user)
+      patch toggle_indicator_alert_path(alert), as: :turbo_stream
+
+      expect(response.parsed_body.css("turbo-stream").pluck("target")).to eq(["actions_indicator_alert_#{alert.id}"])
+      expect(response.body).to include("Paused")
+    end
   end
 
   describe "DELETE /indicator_alerts/:id" do

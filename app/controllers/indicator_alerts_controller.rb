@@ -57,10 +57,7 @@ class IndicatorAlertsController < ApplicationController
     @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
 
     respond_to do |format|
-      format.turbo_stream do
-        @current_values = IndicatorAlerts::CurrentValues.build(alerts: [@indicator_alert])
-        @list = LiveQuotes::PriceList.new([@indicator_alert.asset])
-      end
+      format.turbo_stream
       format.html { redirect_to indicator_alerts_path }
     end
   end

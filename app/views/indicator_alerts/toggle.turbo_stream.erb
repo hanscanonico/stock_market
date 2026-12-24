@@ -1,3 +1,3 @@
-<%= turbo_stream.replace @indicator_alert do %>
-  <%= render @indicator_alert, current_values: @current_values, list: @list, autofocus: true %>
+<%= turbo_stream.replace dom_id(@indicator_alert, :actions) do %>
+  <%= render "actions", indicator_alert: @indicator_alert, autofocus: true %>
 <% end %>

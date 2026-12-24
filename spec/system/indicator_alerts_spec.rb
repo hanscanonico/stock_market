@@ -412,6 +412,7 @@ RSpec.describe "Indicator Alerts", :js do
 
         accept_confirm { find_button("Delete").send_keys(:enter) }
         expect(page).to have_css("p:focus", text: I18n.t("alerts.index.empty"))
+        expect(page).to have_no_text("Prices are daily closes")
         expect(page).to have_no_text("Alert deleted.")
       end
 
