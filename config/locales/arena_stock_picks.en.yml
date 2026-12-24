@@ -1,0 +1,40 @@
+en:
+  arena:
+    stock_picks:
+      nav: "AI stock picks"
+      headline: "AI stock picks: what Claude holds, and why"
+      seo:
+        title: "AI Stock Picks: What Claude Holds Now, and Why"
+        description: "The stocks and other instruments that Claude models hold with fake money, updated after each session: how many agents hold each one, the reason they gave, and how it has done against the S&P 500 since they bought it."
+      lead:
+        one: "On %{date}, the Claude agents of the Alpha Arena held %{number} instrument, bought with fake money."
+        other: "On %{date}, the Claude agents of the Alpha Arena held %{number} different instruments, bought with fake money."
+      leaders:
+        one: "The most widely held was %{names}, by %{held} agents."
+        other: "The most widely held were %{names}, each by %{held} agents."
+      record:
+        beat:
+          one: "So far, %{share} of their purchases did better than the S&P 500 over the same days, out of %{number} that can be judged."
+          other: "So far, %{share} of their purchases did better than the S&P 500 over the same days, out of %{number} that can be judged."
+        random: "Purchases made at random in the same rounds: %{share}."
+        waiting: "It is too early to say whether their purchases do better than the S&P 500."
+        more: "Claude's full record"
+      holdings:
+        title: "What Claude holds"
+        held_by: "Held by"
+        change: "Since bought"
+        sold: "This table leaves out everything Claude has already sold, so it says less than the record above."
+        note: "The change runs from the close on the day of the purchase to the latest close, averaged over the agents that hold the instrument now. The average leaves out a purchase without a later close, and a dash means that every purchase was made at the latest close. Dividends from stocks and ETFs are included, and trading costs are not. An instrument is measured in its own currency and the S&P 500 in dollars. An agent starts again with new purchases at each round, so it may have held an instrument for longer."
+      trades:
+        title: "What changed on %{date}"
+        bought: "Bought"
+        sold: "Sold"
+        none: "Nothing"
+        note: "The number of agents is in brackets when there are several. What an agent keeps from one round to the next is left out."
+      notes:
+        title: "Why Claude holds them"
+        lead: "The latest reason given for the most widely held, in the model's own words."
+      how:
+        title: "Where these picks come from"
+        body: "Three Claude models (Haiku, Sonnet and Opus) each play rounds of six lengths, from one week to one year. On each trading day, an agent ranks a shortlist: the top picks of six rule-based agents and what it already holds. It holds five at most, bought in equal parts. In rounds of two weeks or more, it keeps one that slips a few places in its ranking, to save on fees. It sees prices and indicators, and no news or company results."
+        advice: "This is a public test of what AI models do with fake money, and not advice. A model can write a convincing reason for a purchase that then loses money."

@@ -20,6 +20,7 @@ module LlmsTxt
       "/investment_simulations" => "seo.investment_simulation",
       "/alpha-arena" => "seo.alpha_arena",
       "/alpha-arena/claude" => "arena.claude.seo",
+      "/alpha-arena/stock-picks" => "arena.stock_picks.seo",
       "/alpha-arena/results" => "arena.results.seo",
       "/alpha-arena/examples" => "arena.examples.seo",
       "/alpha-arena/buy-and-hold" => "arena.buy_and_hold.llms_txt",

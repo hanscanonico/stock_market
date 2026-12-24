@@ -132,6 +132,7 @@ module Sitemaps
                                                   lastmod: change_dates.values.max)
       add_localized_urls(builder, "/alpha-arena/claude", priority: "0.8", changefreq: "daily",
                                                          lastmod: change_dates.values.max)
+      add_stock_picks(builder)
       add_localized_urls(builder, "/alpha-arena/results", priority: "0.7", changefreq: "weekly",
                                                           lastmod: Arena::Snapshot.last_settlement_date)
       add_arena_rounds(builder)
@@ -142,6 +143,11 @@ module Sitemaps
         add_localized_urls(builder, "/alpha-arena/#{slug}", priority: "0.6", changefreq: "daily",
                                                             lastmod: change_dates[id])
       end
+    end
+
+    def add_stock_picks(builder)
+      day = Arena::StockPicksPage.build&.held_on
+      add_localized_urls(builder, "/alpha-arena/stock-picks", priority: "0.8", changefreq: "daily", lastmod: day) if day
     end
 
     def add_arena_rounds(builder)
