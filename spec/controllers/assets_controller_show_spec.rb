@@ -23,7 +23,7 @@ RSpec.describe AssetsController do
 
     it "assigns stock values without date filter" do
       get :show, params: { symbol: stock.symbol }
-      expect(assigns(:show).asset_values).to contain_exactly(stock_value1, stock_value2, stock_value3)
+      expect(assigns(:show).asset_values.map(&:close)).to eq([150.0, 151.0, 152.0])
     end
 
     it "filters stock values by date range" do
@@ -33,7 +33,7 @@ RSpec.describe AssetsController do
         end_date: Date.current.to_s
       }
 
-      expect(assigns(:show).asset_values).to contain_exactly(stock_value2, stock_value3)
+      expect(assigns(:show).asset_values.map(&:close)).to eq([151.0, 152.0])
     end
 
     context "without comparison stock" do
@@ -122,8 +122,8 @@ RSpec.describe AssetsController do
 
       it "filters comparison stock values by date range" do
         comparison_asset.asset_values.destroy_all
-        comparison_value_old = create(:stock_value, asset: comparison_asset, date: 5.days.ago, close: 298.0)
-        comparison_value_recent = create(:stock_value, asset: comparison_asset, date: 1.day.ago, close: 302.0)
+        create(:stock_value, asset: comparison_asset, date: 5.days.ago, close: 298.0)
+        create(:stock_value, asset: comparison_asset, date: 1.day.ago, close: 302.0)
 
         get :show, params: {
           symbol: stock.symbol,
@@ -132,8 +132,7 @@ RSpec.describe AssetsController do
           end_date: Date.current.to_s
         }
 
-        expect(assigns(:show).comparison_asset_values).to contain_exactly(comparison_value_recent)
-        expect(assigns(:show).comparison_asset_values).not_to include(comparison_value_old)
+        expect(assigns(:show).comparison_asset_values.map(&:close)).to eq([302.0])
       end
 
       context "when comparison stock ID is invalid" do
