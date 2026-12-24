@@ -107,7 +107,7 @@ RSpec.describe Arena::LiveStandings do
   end
 
   it "leaves a board with too many instruments at its last turn", :aggregate_failures do
-    stub_const("#{described_class}::MOST", 2)
+    stub_const("Arena::LivePrices::MOST", 2)
     expect(live).to have_attributes(known?: false, awaited?: false, stale_symbols: [], next_update: 300)
 
     publish_board

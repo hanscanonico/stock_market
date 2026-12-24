@@ -30,6 +30,8 @@ Disallow: /live-movers
 Disallow: /fr/live-movers
 Disallow: /live-arena
 Disallow: /fr/live-arena
+Disallow: /live-stock-picks
+Disallow: /fr/live-stock-picks
 Disallow: /instruments/asset_options
 Disallow: /fr/instruments/asset_options
 Disallow: /investment_simulations/asset_options

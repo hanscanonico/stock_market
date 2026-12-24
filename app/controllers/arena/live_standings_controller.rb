@@ -25,6 +25,13 @@ module Arena
       answer_with(@page.live)
     end
 
+    def picks
+      @page = StockPicksPage.build
+      return head(:not_found) if @page.nil?
+
+      answer_with(@page.live)
+    end
+
     private
 
     def answer_with(live)

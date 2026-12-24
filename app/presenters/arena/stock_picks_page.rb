@@ -7,11 +7,8 @@ module Arena
     LEADERS = 3
     RECENT_DAYS = 14
 
-    # +row+ is a PurchaseOutcomesService::Row over the open positions only.
-    Holding = Data.define(:asset, :agents, :row, :note) do
+    Holding = Data.define(:asset, :agents, :change, :benchmark, :note) do
       def held_by = agents.size
-      def change = row&.change
-      def benchmark = row&.benchmark
 
       def models
         (StrategyRegistry.claude_keys & agents.map(&:strategy_key)).map do |key|
@@ -34,16 +31,23 @@ module Arena
                              .sort_by { |held| [-held.held_by, -(held.change || -Float::INFINITY), held.asset.symbol] }
     end
 
+    # How the prices of the moment change the table.
+    def live
+      @live ||= LivePurchases.new(rounds: open_rounds, assets: positions.map(&:asset).uniq)
+    end
+
+    def valued_on = live.last_close_on
+
     def held_on
       @held_on ||= Snapshot.where(round: open_rounds).maximum(:date)
     end
 
     def agents_count = agents.size
 
-    # Those tied for the most widely held; none when that says nothing.
+    # Those tied for the most widely held; none when that says nothing. By symbol, as a search engine reads them.
     def leaders
       most = holdings.first.held_by
-      tied = holdings.take_while { |holding| holding.held_by == most }
+      tied = holdings.take_while { |holding| holding.held_by == most }.sort_by { |holding| holding.asset.symbol }
       most > 1 && tied.size <= LEADERS ? tied : []
     end
 
@@ -69,7 +73,9 @@ module Arena
     private
 
     def holding(asset, holders)
-      Holding.new(asset: asset, agents: holders, row: rows[asset.id], note: note(asset, holders))
+      done = live.changes(asset) || at_the_close[asset.id]
+      Holding.new(asset: asset, agents: holders, change: done&.change, benchmark: done&.benchmark,
+                  note: note(asset, holders))
     end
 
     # The newest reason of an agent that holds it, and the best ranked of that day.
@@ -90,8 +96,9 @@ module Arena
                              .order(:arena_agent_id, as_of: :desc).index_by(&:arena_agent_id)
     end
 
-    def rows
-      @rows ||= PurchaseOutcomesService.call(round_ids: open_rounds.ids, still_held: true).index_by(&:asset_id)
+    def at_the_close
+      @at_the_close ||= PurchaseOutcomesService.call(round_ids: open_rounds.map(&:id), still_held: true)
+                                               .index_by(&:asset_id)
     end
 
     def positions
@@ -119,7 +126,7 @@ module Arena
 
     def trades = Trade.joins(:round).where(arena_rounds: { arena_agent_id: agents.map(&:id) })
 
-    def open_rounds = Round.status_open.where(agent: agents)
+    def open_rounds = @open_rounds ||= Round.status_open.where(agent: agents)
 
     def agents
       @agents ||= Agent.listed.active.where(user_id: nil, strategy_key: StrategyRegistry.claude_keys).to_a

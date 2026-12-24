@@ -29,6 +29,9 @@ whichever are there would mix two days. And a figure shown next to the index mus
 - **Once a minute, whoever looks.** A price under 45 seconds old isn't asked for again. All open rounds hold about 75
   instruments together, which is four requests, out of the 20 a minute that lists may use. A board of more than 100
   instruments stays at its last turn.
+- **Claude's holdings too.** The table on `/alpha-arena/stock-picks` measures each purchase from its close to the current
+  price, and the S&P 500 between the same two moments (`Arena::LivePurchases`). An instrument without a newer price keeps
+  both figures at the closes. The records of finished rounds stay on closes.
 - **Search engines read the closes.** The description of an agent's page gives the figures of the last turn.
 
 ## Consequences

@@ -19,6 +19,7 @@ module Arena
         WHERE rounds.id IN (:round_ids) AND (:asset_id IS NULL OR positions.asset_id = :asset_id)
       ), changes AS (
         SELECT purchases.*, before.date AS measured_from, after.date AS measured_to,
+               before.close AS paid, index_before.close AS index_paid,
                (after.close / before.close - 1) * 100 AS change,
                (index_after.close / index_before.close - 1) * 100 AS benchmark
         FROM purchases
