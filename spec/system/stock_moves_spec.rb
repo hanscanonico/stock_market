@@ -49,7 +49,7 @@ RSpec.describe "Biggest one-day stock moves" do
 
     expect(page).to have_title(/\APlus fortes hausses et baisses en un jour en 2026, actions US/)
     expect(page).to have_css("h1", text: "Les plus fortes variations d'actions américaines en un jour en 2026", exact_text: true)
-    expect(page.html).to include("en 2026\u00a0: 1. Hausses de 20 % ou plus\u00a0: 2.")
+    expect(page.html).to include("en 2026\u00a0: 1. Hausses de 20\u00a0% ou plus\u00a0: 2.")
     expect(rows("Plus fortes hausses").first).to eq("Moderna, Inc. MRNA · 19 août +177,0 % −7,5 %")
   end
 

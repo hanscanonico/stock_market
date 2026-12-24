@@ -37,7 +37,7 @@ RSpec.describe "Market dates" do
     it "speaks French, with the French file", :aggregate_failures do
       visit "/fr/market-dates"
 
-      expect(page).to have_title(/\ACalendrier 2027 : réunions Fed, BCE et quatre sorcières/)
+      expect(page).to have_title(/\ACalendrier 2027\u00a0: réunions Fed, BCE et quatre sorcières/)
       expect(page).to have_text("Décision de la Fed, le 27 janvier 2027, à 20:00 à Paris et 14:00 à New York : c'est la prochaine date.")
       expect(all("thead th").map(&:text)).to eq(["Date", "Paris", "New York"])
       expect(table_rows.second).to eq("27 janv. Décision de la Fed 20:00 14:00")

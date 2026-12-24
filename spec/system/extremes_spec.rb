@@ -25,8 +25,8 @@ RSpec.describe "Best and worst periods of an index" do
 
       expect(page).to have_current_path("/fr/best-and-worst-days")
       expect(first("h2").text).to eq("CAC 40")
-      expect(rows("CAC 40 : pires et meilleures séances")).to eq(["1 | −20,0 % 30 nov. 2026 | +10,0 % 1er déc. 2026"])
-      expect(rows("CAC 40 : pires et meilleurs mois")).to eq(["1 | −20,0 % novembre 2026 | —"])
+      expect(rows("CAC 40\u00a0: pires et meilleures séances")).to eq(["1 | −20,0 % 30 nov. 2026 | +10,0 % 1er déc. 2026"])
+      expect(rows("CAC 40\u00a0: pires et meilleurs mois")).to eq(["1 | −20,0 % novembre 2026 | —"])
       expect(page).to have_text("sa pire séance est celle du 30 novembre 2026 (−20,0 %)")
     end
 

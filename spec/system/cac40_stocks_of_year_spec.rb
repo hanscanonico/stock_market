@@ -45,7 +45,7 @@ RSpec.describe "CAC 40 stocks of a finished year" do
   it "reads in French", :aggregate_failures do
     visit "/fr/cac-40-stocks/2025"
 
-    expect(page).to have_title(/\APalmarès du CAC 40 en 2025 : meilleures et pires actions/)
+    expect(page).to have_title(/\APalmarès du CAC 40 en 2025\u00a0: meilleures et pires actions/)
     expect(page).to have_css("h1", text: "Les actions du CAC 40 en 2025", exact_text: true)
     expect(page).to have_link("Société Générale S.A.", href: "/fr/instruments/GLE.PA")
     expect(page).to have_link("Janvier", href: "/fr/cac-40-stocks/2025/01")

@@ -47,7 +47,7 @@ RSpec.describe "S&P 500 on Fed decision days" do
       seed_prices(Date.new(2026, 12, 11))
       visit "/fr/fed-decision-days"
 
-      expect(page).to have_title(/\AS&P 500 et décisions de la Fed : chaque réunion depuis 2015/)
+      expect(page).to have_title(/\AS&P 500 et décisions de la Fed\u00a0: chaque réunion depuis 2015/)
       expect(page).to have_text("La prochaine décision est attendue le 27 janvier 2027.")
       expect(table_rows(1).first(2)).to eq(["2026", "9 déc. Relevé à 4,00–4,25 % +2,00 % — −0,07"])
       expect(page.html).to include("autre\u00a0: elle compte")

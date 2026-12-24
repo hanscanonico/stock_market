@@ -56,8 +56,8 @@ RSpec.describe "Worst fall of each year" do
       expect(all("h2").first(2).map(&:text)).to eq(["CAC 40", "S&P 500"])
       expect(summaries).to eq([["En 2026, au 4 mars 2026, l'indice n'a encore jamais clôturé plus bas qu'avant. Depuis fin 2025 : +5,0 %."],
                                ["En 2026, au 4 mars 2026, la plus forte baisse est de −10,0 %, du 31 décembre 2025 au 2 janvier. Depuis fin 2025 : −10,0 %."]])
-      expect(rows("CAC 40 : plus forte baisse et variation de chaque année")).to eq(["2026 | 0,0 % | +5,0 %"])
-      expect(rows("S&P 500 : plus forte baisse et variation de chaque année")).to eq(["2026 | −10,0 % 31 déc. 2025 – 2 janv. | −10,0 %"])
+      expect(rows("CAC 40\u00a0: plus forte baisse et variation de chaque année")).to eq(["2026 | 0,0 % | +5,0 %"])
+      expect(rows("S&P 500\u00a0: plus forte baisse et variation de chaque année")).to eq(["2026 | −10,0 % 31 déc. 2025 – 2 janv. | −10,0 %"])
     end
   end
 

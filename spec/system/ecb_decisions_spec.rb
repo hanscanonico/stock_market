@@ -45,7 +45,7 @@ RSpec.describe "CAC 40 on ECB decision days" do
     it "reads in French", :aggregate_failures do
       visit "/fr/ecb-decision-days"
 
-      expect(page).to have_title(/\ACAC 40 et décisions de la BCE : chaque réunion depuis 2015/)
+      expect(page).to have_title(/\ACAC 40 et décisions de la BCE\u00a0: chaque réunion depuis 2015/)
       expect(page).to have_text("Le CAC 40 a monté lors de 50 % des 2 jours de décision depuis 2026, contre 3 % de toutes les séances.")
       expect(table_rows(1)[1]).to eq("17 déc. Relevé à 2,75 % +1,00 % +3,00 %")
       expect(page.html).to include("autre\u00a0: elle compte")

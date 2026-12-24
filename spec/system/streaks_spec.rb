@@ -34,7 +34,7 @@ RSpec.describe "Winning and losing streaks" do
          "1 semaine de hausse, close le 4 décembre 2026 (+1,1 %).",
          "2 mois de baisse d'affilée, jusqu'en novembre 2026 (−13,6 %). La plus longue depuis 2026."]
       )
-      expect(rows("CAC 40 : plus longues séries de mois")).to eq(["1 | 1 +10,0 % septembre 2026 | 2 −13,6 % novembre 2026"])
+      expect(rows("CAC 40\u00a0: plus longues séries de mois")).to eq(["1 | 1 +10,0 % septembre 2026 | 2 −13,6 % novembre 2026"])
     end
 
     it "opens on the S&P 500 in English, from the day it held 500 stocks", :aggregate_failures do
