@@ -215,6 +215,7 @@ RSpec.describe Arena::Rulebook do
 
         expect(names + pitches).to all(be_present)
         expect(pitches.uniq).to eq(pitches)
+        expect(names.uniq).to eq(names) unless key == "supertrend" # the same word in French
       end
     end
   end

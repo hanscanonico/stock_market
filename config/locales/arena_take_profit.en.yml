@@ -14,7 +14,7 @@ en:
         heading: "Why selling a winner early often costs money"
         rises: "A few long rises make most of the money. A profit target ends all of them at about the same gain, while the losses stay as large as before."
         out: "After a sale at the target, these tests wait for a new buy signal and miss the rest of the rise. In our tests of December 2026, golden cross bought bitcoin at the end of 2016. With a 20% target, it sold less than two weeks later. Without one, it held until March 2018 and sold at more than seven times the price paid."
-        often: "It hardly makes a strategy win more often. In our 144 tests of December 2026, 43.6% of the trades closed at a gain with a 20% target, against 43.1% without one."
+        often: "It hardly makes a strategy win more often. In our first 144 tests, in December 2026, 43.6% of the trades closed at a gain with a 20% target, against 43.1% without one."
         calmer: "What a target can do is make the ride calmer, because the money is in cash more often. At %{level}%, the worst drop was smaller in %{fell_less} of the %{total} tests."
       method:
         same: "Both versions of a test start with %{stake}, trade the same asset over the same prices and pay the same fees per trade. The strategy keeps its own exit: only the profit target differs."

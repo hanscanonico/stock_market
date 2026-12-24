@@ -1,4 +1,6 @@
 ---
+# A new entry hides the pages of Arena::StockResult until most US stocks have a result for it: deploy it just before
+# the 11:00 UTC run.
 dip_in_uptrend:
   guide: rsi-indicator
   category: stock
