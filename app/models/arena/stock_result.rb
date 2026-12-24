@@ -56,7 +56,8 @@ module Arena
 
     def self.strategies = RuleTemplate.all.map(&:key)
 
-    # Compared to the dollar, as shown.
+    # Both compared as shown.
     def beat_holding? = became > holding_value.round
+    def fell_less? = max_drawdown_pct.round(1) > holding_max_drawdown_pct.round(1)
   end
 end

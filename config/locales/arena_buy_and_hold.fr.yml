@@ -37,6 +37,15 @@ fr:
         interest: "L'argent qui attend en liquidités ne rapporte rien. Avec des intérêts, les stratégies souvent hors du marché auraient fini plus haut."
         interest_estimate: "L'argent qui attend en liquidités ne rapporte rien. Les taux courts américains ont été en moyenne de %{rate} par an sur la période. Avec ces intérêts, les stratégies auraient rapporté plus que la conservation dans environ %{beat} des tests, au lieu de %{now}. La stratégie qui attend le plus, «\_%{strategy}\_», aurait typiquement fini près de %{median} au lieu de %{without}."
         taxes: "Les impôts ne sont pas comptés. Vendre souvent peut obliger à les payer plus tôt."
+      strategy:
+        heading: "Sur %{stocks} actions américaines, une à la fois"
+        answer: "En dix ans, «\_%{name}\_» a rapporté plus que la simple conservation sur %{beat} de ces actions. La stratégie a typiquement transformé %{stake} en %{median}, contre %{holding} pour la conservation. Sa baisse maximale a été plus faible sur %{calmer} d'entre elles."
+        difference: "Dans le test ci-dessus, la stratégie pouvait déplacer son argent d'un actif à l'autre. Ici, elle n'a qu'une seule action, et l'argent attend en liquidités entre deux transactions."
+        best: "Là où elle a le plus aidé"
+        worst: "Là où elle a le plus coûté"
+        stock: "Action"
+        note: "Les deux listes comparent les deux montants finaux. Personne ne savait à l'avance sur quelle liste une action finirait."
+        all: "Voir toutes les stratégies face au buy and hold"
       offer:
         heading: "À quelle action pensez-vous\_?"
         body: "Choisissez-la, prenez l'une de ces stratégies ou écrivez vos propres règles, et voyez ce qu'elles auraient rapporté à côté de la simple conservation."

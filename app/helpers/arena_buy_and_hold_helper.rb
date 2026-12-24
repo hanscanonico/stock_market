@@ -30,4 +30,11 @@ module ArenaBuyAndHoldHelper
       strategy: cash.idlest.template.name, median: arena_money(cash.median.round(-3)),
       without: arena_money(cash.idlest.median.round(-3)))
   end
+
+  def arena_strategy_on_stocks(stocks, name)
+    t("arena.buy_and_hold.strategy.answer",
+      name: name, beat: arena_share(stocks.beat_pct), calmer: arena_share(stocks.fell_less_pct),
+      stake: arena_money(Arena::Backtest::STAKE), median: arena_money(stocks.median),
+      holding: arena_money(stocks.holding_median))
+  end
 end
