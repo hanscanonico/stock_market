@@ -29,4 +29,38 @@ RSpec.describe "Indicator settings a member changes", :js do
     expect(page).to have_css(".indicator-chip:has(:checked)", text: "SMA 20")
     expect(page).to have_css(".indicator-chip:has(:checked)", text: "SMA 50")
   end
+
+  # Chrome keeps a page in memory, settings included, unless a request is still running as one leaves it.
+  it "are still there after leaving at once, then coming back with the browser's buttons", :aggregate_failures do
+    visit instruments_path
+    visit instrument_path("AAPL")
+    fill_in "ichimoku_params[tenkan]", with: "12\t"
+    page.go_back
+    expect(page).to have_css("h1", text: "Assets")
+    page.server.wait_for_pending_requests
+    page.go_forward
+
+    expect(page).to have_css("#indicator_ichimoku[src*='tenkan%5D=12']")
+    expect(page).to have_field("ichimoku_params[tenkan]", with: "12")
+  end
+
+  context "with a session that ended while the page was open" do
+    around do |example|
+      ActionController::Base.allow_forgery_protection = true
+      example.run
+    ensure
+      ActionController::Base.allow_forgery_protection = false
+    end
+
+    it "are drawn all the same", :aggregate_failures do
+      visit instrument_path("AAPL")
+      expect(page).to have_field("ichimoku_params[tenkan]", with: "9")
+      logout(:user)
+      page.driver.browser.manage.delete_all_cookies
+      fill_in "ichimoku_params[tenkan]", with: "12\t"
+
+      expect(page).to have_css("#indicator_ichimoku[src*='tenkan%5D=12']")
+      expect(page).to have_field("ichimoku_params[tenkan]", with: "12")
+    end
+  end
 end

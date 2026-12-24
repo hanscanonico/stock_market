@@ -1,9 +1,13 @@
 # frozen_string_literal: true
 
 class UserChartPreferencesController < ApplicationController
-  # Reorder and param changes only persist through a saved preference, so they are signed-in only;
-  # keep in sync with the guest-hidden drag handle in shared/_indicator_pane.
-  before_action :authenticate_user!, only: %i[update_params reorder]
+  # A page can outlive its session: its forms then work as a guest's do, instead of raising. First, so that
+  # nothing has read the session yet.
+  protect_from_forgery with: :null_session, prepend: true
+
+  # An order only persists through a saved preference; keep in sync with the guest-hidden drag handle in
+  # shared/_indicator_pane.
+  before_action :authenticate_user!, only: :reorder
   before_action :load_asset
   before_action :load_or_create_preference
   before_action :load_config, only: %i[update_params remove_indicator]
@@ -35,7 +39,7 @@ class UserChartPreferencesController < ApplicationController
   # The form that sends them sits in the indicator's frame, which is then drawn from its own address.
   def update_params
     settings = submitted_settings
-    save_settings(settings)
+    save_settings(settings) if user_signed_in?
     redirect_to helpers.indicator_frame_src(@asset, @config, settings), status: :see_other
   end
 
