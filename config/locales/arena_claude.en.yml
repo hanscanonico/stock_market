@@ -44,6 +44,18 @@ en:
         change: "Average change"
         benchmark: "S&P 500, same days"
         note: "Each change runs from the close on the day of the purchase to the close on the day of the sale, at the end of the round or at the latest session. The average leaves out purchases without a later close. Dividends from stocks and ETFs are included, and trading costs are not. An instrument is measured in its own currency and the S&P 500 in dollars. The models often buy the same instrument on the same day, so these aren't independent results. Past changes don't say what a price will do next."
+      agreement:
+        title: "Do the models do better when they agree?"
+        summary: "When a Claude model bought an instrument and all %{count} models held it that evening, it went on to do better than the S&P 500 in %{together} of cases. When no other model held it, the share was %{alone}."
+        chance: "So far, agreeing makes no difference that chance couldn't explain."
+        held_by: "Held that evening by"
+        some:
+          one: "1 model"
+          other: "%{count} models"
+        all: "All %{count} models"
+        cases: "Cases"
+        beat: "Beat the S&P 500"
+        note: "A case is one instrument bought on one day. It counts once, at the average of that day's purchases, even when it was bought in several rounds. A model that already held it counts as agreeing. A model whose places were all taken may have wanted it too, but doesn't count as agreeing. The models choose from almost the same shortlist, so they often hold the same things. Cases from nearby days overlap, so they aren't independent results."
       dataset:
         name: "Purchases by Claude AI models in the Alpha Arena"
         description: "Every purchase that Claude models have made with fake money since %{date}: the model, the instrument, the day, the reason the model gave, and the change in price afterwards beside the S&P 500 over the same days. Updated every trading day."

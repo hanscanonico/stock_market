@@ -85,6 +85,8 @@
     </section>
   <% end %>
 
+  <%= render "arena/claude/agreement", agreement: @page.agreement if @page.agreement.comparable? %>
+
   <% if @page.deciders.any? %>
     <section id="decisions" class="mb-6">
       <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.decisions.title") %></h2>

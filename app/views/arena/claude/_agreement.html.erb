@@ -1,0 +1,32 @@
+<%# locals: (agreement:) %>
+<section id="agreement" class="mb-6">
+  <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.agreement.title") %></h2>
+  <p class="mb-3"><%= arena_agreement_summary(agreement) %></p>
+  <div class="assets-table-container arena-purchases">
+    <table class="assets-table arena-singles">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("arena.claude.agreement.held_by") %></th>
+          <th scope="col" class="text-right"><%= t("arena.claude.agreement.cases") %></th>
+          <th scope="col" class="text-right"><%= t("arena.claude.agreement.beat") %></th>
+          <th scope="col" class="text-right"><%= t("arena.claude.purchases.change") %></th>
+          <th scope="col" class="text-right"><%= t("arena.claude.purchases.benchmark") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% agreement.rows.each do |row| %>
+          <tr>
+            <th scope="row"><%= arena_agreement_label(agreement, row) %></th>
+            <td class="font-mono text-right nowrap"><%= arena_count(row.cases) %></td>
+            <td class="font-mono text-right nowrap"><%= arena_share(row.beat_pct) %></td>
+            <td class="font-mono text-right nowrap <%= arena_return_class(row.change) %>"><%= arena_pct(row.change) %></td>
+            <td class="font-mono text-right nowrap"><%= arena_pct(row.benchmark) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="arena-notes text-xs text-muted mt-4">
+    <p><%= t("arena.claude.agreement.note") %></p>
+  </div>
+</section>
