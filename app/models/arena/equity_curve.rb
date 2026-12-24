@@ -40,7 +40,8 @@ module Arena
       days = (points.last.first - points.first.first).to_i
       return if days < 365 || !points.last.last.positive?
 
-      ((((points.last.last / stake.to_f)**(365.25 / days)) - 1) * 100).to_f.round(2)
+      # In floats: raising a decimal to such a power is slow, and the Arena's pages do it hundreds of times.
+      ((((points.last.last.to_f / stake)**(365.25 / days)) - 1) * 100).round(2)
     end
 
     # { year => return }, each year measured from the last value of the year before.
