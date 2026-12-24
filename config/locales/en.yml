@@ -892,6 +892,12 @@ en:
       ema_9_21:
         name: "9/21 EMA crossover"
         pitch: "Stocks whose 9-day exponential average is above their 21-day one."
+      supertrend:
+        name: "Supertrend"
+        pitch: "Stocks closing above their Supertrend line, sold once they close below it."
+      ichimoku_cloud:
+        name: "Ichimoku cloud"
+        pitch: "Stocks closing above their Ichimoku cloud, sold once they fall back into it."
       macd_crossover:
         name: "MACD crossover"
         pitch: "Stocks whose MACD line crosses above its signal line, sold once it falls back below."

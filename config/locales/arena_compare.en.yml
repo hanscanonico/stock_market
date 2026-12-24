@@ -33,3 +33,5 @@ en:
         golden-cross-vs-ema-crossover: "Golden cross vs EMA crossover"
         macd-vs-ema-crossover: "MACD vs EMA crossover"
         2-day-rsi-vs-14-day-rsi: "2-day RSI vs RSI 30 to 70"
+        supertrend-vs-macd: "Supertrend vs MACD"
+        supertrend-vs-ichimoku-cloud: "Supertrend vs Ichimoku cloud"
