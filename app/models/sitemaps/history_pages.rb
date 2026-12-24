@@ -40,7 +40,10 @@ module Sitemaps
 
     class << self
       # { path => what the sitemap says of it }
-      def entries(newest_bar_dates) = histories.merge(record_days(newest_bar_dates))
+      def entries(newest_bar_dates)
+        histories.merge(of_assets("best-and-worst-days", RecordDays.all, newest_bar_dates),
+                        of_assets("drawdowns", Drawdowns::ShowPage.stocks, newest_bar_dates))
+      end
 
       private
 
@@ -50,10 +53,10 @@ module Sitemaps
         end
       end
 
-      def record_days(newest_bar_dates)
-        dates = newest_bar_dates.slice(*RecordDays.all.map(&:symbol)).compact
+      def of_assets(path, assets, newest_bar_dates)
+        dates = newest_bar_dates.slice(*assets.map(&:symbol)).compact
         dates.to_h do |symbol, date|
-          ["/best-and-worst-days/#{symbol}", { priority: "0.7", changefreq: "weekly", lastmod: date }]
+          ["/#{path}/#{symbol}", { priority: "0.7", changefreq: "weekly", lastmod: date }]
         end
       end
     end

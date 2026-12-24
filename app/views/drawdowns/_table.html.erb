@@ -1,0 +1,28 @@
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("drawdowns.table", name: page.name) %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("drawdowns.columns.record") %></th>
+        <th scope="col"><span class="whitespace-normal"><%= t("corrections.columns.low") %></span></th>
+        <th scope="col"><%= page.market_name %></th>
+        <th scope="col"><span class="whitespace-normal"><%= t("drawdowns.columns.back") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.falls.each do |fall| %>
+        <tr>
+          <th scope="row"><%= l(fall.peak_date, format: t("extremes.dates.day")) %></th>
+          <td><%= article_percent(fall.depth) %> <span class="period-table-note whitespace-normal"><%= l(fall.trough_date, format: t("extremes.dates.day")) %></span></td>
+          <td><%= article_percent(page.market_change(fall)) %></td>
+          <td>
+            <% if fall.recovered? %>
+              <%= correction_duration(page.days_to_record(fall)) %> <span class="period-table-note whitespace-normal"><%= l(fall.recovery_date, format: t("extremes.dates.day")) %></span>
+            <% else %>
+              <%= t("corrections.not_yet") %>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

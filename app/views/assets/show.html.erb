@@ -105,6 +105,12 @@
             <p class="article-related-description"><%= t("record_days.about", market: asset.market_name) %></p>
           </li>
         <% end %>
+        <% if (stock = @show.drawdowns) %>
+          <li class="article-related-item">
+            <%= link_to t("drawdowns.title", name: stock.name), drawdown_path(stock.symbol), class: "article-related-link" %>
+            <p class="article-related-description"><%= t("drawdowns.about") %></p>
+          </li>
+        <% end %>
         <% @show.guides.each do |article| %>
           <li class="article-related-item">
             <%= link_to_article article.id, class: "article-related-link" %>

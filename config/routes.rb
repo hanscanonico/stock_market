@@ -152,6 +152,7 @@ Rails.application.routes.draw do
     resources :latest_sessions, path: "latest-sessions", only: :index
     resources :extremes, path: "best-and-worst-days", only: :index
     resources :record_days, path: "best-and-worst-days", only: :show, param: :symbol, constraints: { symbol: /[A-Z.-]+/ }
+    resources :drawdowns, only: :show, param: :symbol, constraints: { symbol: /[A-Z.-]+/ }
     resources :streaks, path: "winning-and-losing-streaks", only: :index
     resources :daily_moves, path: "big-daily-moves", only: :index
     resources :calendar_months, path: "returns-by-month", only: :index

@@ -22,6 +22,7 @@ module RecordDays
 
     # Those of its own kind first.
     def others = RecordDays.all.partition { |other| other.kind == kind }.flatten - [asset]
+    def drawdowns? = Drawdowns::ShowPage.find(symbol).present?
 
     # Those that have a page of their own.
     def new_york_session?(day) = asset.market == Markets::TradingDays::INDEX && day.market_change.present?

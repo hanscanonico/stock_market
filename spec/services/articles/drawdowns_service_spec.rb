@@ -43,6 +43,28 @@ RSpec.describe Articles::DrawdownsService do
     expect(episodes(threshold: 30).size).to eq(1)
   end
 
+  context "with a fall that starts at the first close" do
+    let(:closes) { { Date.new(2020, 1, 2) => 100.0, Date.new(2020, 1, 3) => 60.0, Date.new(2020, 1, 6) => 110.0, Date.new(2020, 1, 7) => 88.0 } }
+
+    def peaks(**) = described_class.call(symbol: "^TEST", since: nil, threshold: 10, **).episodes.map { |episode| episode.peak_date.day }
+
+    it "leaves it out, since a higher close may have come before" do
+      expect(peaks).to eq([6])
+    end
+
+    it "keeps it on request" do
+      expect(peaks(from_first_close: true)).to eq([2, 6])
+    end
+
+    it "keeps apart what it cached for the two", :aggregate_failures do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      index.update!(last_synced_at: Time.current)
+
+      expect(peaks).to eq([6])
+      expect(peaks(from_first_close: true)).to eq([2, 6])
+    end
+  end
+
   context "with a cached result" do
     before do
       allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)

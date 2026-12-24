@@ -1,0 +1,29 @@
+fr:
+  drawdowns:
+    back: "← Corrections des indices"
+    title: "Action %{name} : chaque chute de 30 %, et le temps pour remonter"
+    seo:
+      title: "Action %{name} : ses chutes de 30 % et le temps pour remonter"
+      description: "Chaque fois que l'action %{name} (%{symbol}) a clôturé 30 % ou plus sous un record depuis %{year} : l'ampleur de la chute, ce qu'a fait le %{market}, et le temps pour remonter."
+    count:
+      one: "Depuis %{year}, l'action %{name} a clôturé une fois 30 % ou plus sous son record."
+      other: "Depuis %{year}, l'action %{name} est tombée %{count} fois à une clôture 30 % ou plus sous son record."
+    under_way: "La dernière de ces chutes n'est pas terminée : sa clôture la plus basse jusqu'ici, le %{low}, était %{depth} sous le record du %{record}."
+    recovery:
+      one: "Celle qui est terminée a mis %{quickest} à s'effacer."
+      other: "Sur les %{count} qui sont terminées, la plus rapide a mis %{quickest} à s'effacer, et la plus lente %{slowest}."
+    uncounted: "Une chute n'est pas comptée, car elle a peut-être commencé avant nos cours : depuis leur première clôture, le %{from}, l'action a perdu jusqu'à %{depth} et n'est revenue à ce prix que le %{back}."
+    table: "%{name} : chaque chute de 30 % depuis un record"
+    columns:
+      record: "Record"
+      back: "Retour au record"
+    reading:
+      fall: "Une chute va d'une clôture record à la première clôture au moins aussi haute. Une action qui perd 30 %, remonte à mi-chemin puis retombe a donc connu ici une seule chute, pas deux."
+      closes: "Seules les clôtures comptent. Les cours sont ajustés des divisions d'actions et des dividendes : une action qui en verse retrouve donc son record un peu plus tôt ici que sur un graphique sans dividendes. La colonne %{market} va d'une clôture à l'autre, du record au plus bas, sans dividendes."
+      listed: "Nos cours commencent à son premier jour de cotation, le %{from}."
+      start: "Cette page commence le %{from}, car les cours d'avant ce jour manquent ou ne sont pas assez précis. Une chute déjà en cours ce jour-là n'est pas comptée. Un record est la plus haute clôture parmi tous les cours que nous avons."
+      airbus: "Cette page commence le %{from}. Nous avons des cours depuis le %{prices}, mais l'action était alors sous son niveau de fin 2000, que nous n'avons pas : impossible de dire quelles clôtures étaient des records avant qu'elle ne le dépasse. Un record est la plus haute clôture parmi tous les cours que nous avons."
+      survivors: "Ces entreprises ont été choisies parce qu'elles sont connues aujourd'hui. Beaucoup d'actions tombées aussi bas ne sont jamais remontées : ces retours au record ne disent donc rien de la prochaine chute."
+    others: "Le même tableau pour d'autres actions"
+    about: "Chaque fois qu'elle a clôturé 30 % ou plus sous un record : l'ampleur de la chute, et le temps pour remonter."
+    from_indexes: "Les chutes de 30 % d'actions connues"
