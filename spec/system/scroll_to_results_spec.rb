@@ -32,6 +32,21 @@ RSpec.describe "Scrolling to results", :js do
     JS
   end
 
+  # Read once the page has kept still for a quarter of a second.
+  def scroll_position
+    page.evaluate_async_script(<<~JS)
+      const done = arguments[0]
+      let last = -1, still = 0
+      const timer = setInterval(() => {
+        still = window.scrollY === last ? still + 1 : 0
+        last = window.scrollY
+        if (still < 5) return
+        clearInterval(timer)
+        done(last)
+      }, 50)
+    JS
+  end
+
   it "stops with the title of a comparison below the navbar" do
     visit instrument_path(symbol: stock.symbol, compare_with: other_stock.symbol)
 
@@ -45,5 +60,45 @@ RSpec.describe "Scrolling to results", :js do
 
     expect(page).to have_css(".simulation-results-card")
     expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+  end
+
+  context "with a guide's link to a simulation" do
+    before do
+      bitcoin = create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
+      seed_asset_values(bitcoin, [Date.new(2020, 5, 11), Date.new(2024, 4, 15)]) { { close: 100.0 } }
+      visit article_path("bitcoin-halving")
+      click_link "Simulate monthly Bitcoin purchases"
+    end
+
+    it "stops with the heading of the simulation below the navbar" do
+      expect(page).to have_css(".simulation-results-card")
+      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+    end
+
+    it "comes back to the place the visitor left, from Turbo's copy of the page or from the server", :aggregate_failures do
+      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+
+      ["", "Turbo.cache.clear()"].each do |script|
+        page.execute_script("window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })")
+        left_at = scroll_position
+        wait_for_turbo { within(".footer-nav") { click_link I18n.t("footer.support") } }
+        page.execute_script(script)
+        wait_for_turbo { page.go_back }
+
+        expect(page).to have_css(".simulation-results-card")
+        expect(scroll_position).to be_within(1).of(left_at)
+      end
+    end
+
+    it "scrolls to a new calculation after coming back" do
+      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+      wait_for_turbo { within(".footer-nav") { click_link I18n.t("footer.support") } }
+      wait_for_turbo { page.go_back }
+      fill_in "amount", with: "250"
+      wait_for_turbo { click_button "Calculate" }
+
+      expect(page).to have_current_path(/amount=250/)
+      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+    end
   end
 end
