@@ -45,6 +45,17 @@ RSpec.describe "Price alerts", :js do
     expect(page).to have_no_css("#price-alerts .alert-row")
   end
 
+  it "show that one went off, if it did before a click on Pause", :aggregate_failures do
+    alert = create(:price_alert, user: user, asset: apple, price: 345, armed_at: 1.hour.ago)
+    visit indicator_alerts_path
+    expect(page).to have_css("#price-alerts .badge", text: "ACTIVE")
+    expect(alert.claim!(LiveQuotes::InstrumentPrice.build(asset: apple))).to be_truthy
+    within("#price-alerts") { click_button "Pause" }
+
+    expect(page).to have_css("#price-alerts .badge", text: "REACHED")
+    expect(rows.sole).to have_text("Rose to $345.50").and have_no_button("Resume")
+  end
+
   it "keep one that went off, with its price, and fit a 320 px phone in French", :aggregate_failures do
     create(:price_alert, user: user, asset: apple, price: 344, active: false, reached_price: 344.2,
                          reached_on: Date.new(2026, 12, 23), reached_at: Time.utc(2026, 12, 23, 16), reached_zone: "America/New_York")

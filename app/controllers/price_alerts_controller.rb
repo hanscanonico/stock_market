@@ -6,8 +6,7 @@ class PriceAlertsController < ApplicationController
 
   before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
   before_action :authenticate_user!
-  before_action(only: :destroy) { find_alert(current_user.price_alerts) }
-  before_action(only: :toggle) { find_alert(current_user.price_alerts.waiting) }
+  before_action :find_alert, only: %i[destroy toggle]
 
   def new
     @price_alert = PriceAlert.new(params.permit(:asset_id, :price))
@@ -34,7 +33,9 @@ class PriceAlertsController < ApplicationController
   end
 
   def toggle
-    if @price_alert.active?
+    if @price_alert.reached?
+      redirect_to indicator_alerts_path, status: :see_other
+    elsif @price_alert.active?
       @price_alert.update_columns(active: false, updated_at: Time.current)
       redirect_to indicator_alerts_path, notice: t("price_alerts.flash.paused"), status: :see_other
     else
@@ -58,8 +59,8 @@ class PriceAlertsController < ApplicationController
 
   def chosen_asset = LiveQuotes::PriceList.new([@price_alert.asset].compact)
 
-  def find_alert(alerts)
-    @price_alert = alerts.find(params.expect(:id))
+  def find_alert
+    @price_alert = current_user.price_alerts.find(params.expect(:id))
   end
 
   def newest_price
