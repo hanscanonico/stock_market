@@ -48,6 +48,16 @@ RSpec.describe "A simulation at the current price" do
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
   end
 
+  it "leaves out the price outside the session, which the value doesn't use", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 23)
+    publish(live_quote("AAPL", price: 220.0, previous_close: 200.0, at: 2.hours.ago, opens_at: 8.hours.ago, closes_at: 2.hours.ago,
+                               extended: extended_hours(:after, price: 230.0, at: 1.minute.ago)))
+    simulate
+
+    expect(page_figures("simulation_final_price")).to eq(["$220.00 Close Dec 23, 2026"])
+    expect(update(followed)["simulation_final_price"]).to eq("$220.00 Close Dec 23, 2026")
+  end
+
   it "asks for the prices as a browser opens the page" do
     simulate(comparison_asset_symbol: "MSFT", headers: { "Sec-Fetch-Dest" => "document" })
 

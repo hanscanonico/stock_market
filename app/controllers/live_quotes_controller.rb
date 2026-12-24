@@ -20,7 +20,7 @@ class LiveQuotesController < ApplicationController
 
   def list
     symbols = params.expect(:symbols).split(",").first(LiveQuotes::PriceList::MOST)
-    @list = LiveQuotes::PriceList.new(Asset.where(symbol: symbols))
+    @list = LiveQuotes::PriceList.new(Asset.where(symbol: symbols), extended_hours: params[:extended_hours] != "false")
     answer_with(@list)
   end
 

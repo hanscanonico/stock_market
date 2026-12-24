@@ -47,6 +47,17 @@ RSpec.describe LiveQuotes::Quote do
       expect(after).to be_stale(closing + 1.hour + 11.minutes)
     end
 
+    it "comes after 50 seconds outside the session, for a page that shows the price there", :aggregate_failures do
+      evening = closing + 1.hour
+      quote = quote(at: closing, extended: extended_hours, fetched_at: evening)
+
+      expect(quote).not_to be_extended_stale(evening + 50.seconds)
+      expect(quote).to be_extended_stale(evening + 51.seconds)
+      expect(quote.with(fetched_at: closing + 4.hours)).not_to be_extended_stale(closing + 4.hours + 51.seconds)
+      expect(quote.with(fetched_at: closing - 1.hour)).not_to be_extended_stale(closing - 1.hour + 51.seconds)
+      expect(quote.with(extended: nil)).not_to be_extended_stale(evening + 51.seconds)
+    end
+
     it "comes at the opening for a price read just before" do
       expect(quote(at: opening - 17.hours, fetched_at: opening - 1.minute)).to be_stale(opening)
     end
@@ -59,16 +70,6 @@ RSpec.describe LiveQuotes::Quote do
       expect(drawn(4.minutes.ago)).not_to be_undrawn(Time.current)
       expect(drawn(6.minutes.ago)).to be_undrawn(Time.current)
       expect(drawn(nil)).to be_undrawn(Time.current)
-    end
-
-    it "comes sooner while the asset trades outside its session", :aggregate_failures do
-      evening = closing + 1.hour
-      quote = quote(at: closing, extended: extended_hours, drawn_at: evening)
-
-      expect(quote).not_to be_undrawn(evening + 50.seconds)
-      expect(quote).to be_undrawn(evening + 51.seconds)
-      expect(quote.with(drawn_at: closing + 4.hours)).not_to be_undrawn(closing + 4.hours + 51.seconds)
-      expect(quote.with(drawn_at: closing - 1.hour)).not_to be_undrawn(closing - 1.hour + 51.seconds)
     end
 
     it "never comes for a session that is over" do

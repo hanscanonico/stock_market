@@ -43,6 +43,16 @@ RSpec.describe "Price alerts" do
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([["AAPL"]])
     end
 
+    it "leaves out the price outside the session, which an alert doesn't look at", :aggregate_failures do
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(live_quote("AAPL", price: 341.0, at: 2.hours.ago, opens_at: 8.hours.ago, closes_at: 2.hours.ago,
+                                 extended: extended_hours(:after, price: 351.0, at: 1.minute.ago)))
+      get new_price_alert_path(asset_id: apple.id)
+
+      expect(page_text).to include("$341.00 Close Dec 23, 2026")
+      expect(page_text).not_to include("$351.00")
+    end
+
     {
       "" => "Price must be a number", "abc" => "Price must be a number", "-3" => "Price must be above zero",
       "341" => "Choose a price above or below the current one."

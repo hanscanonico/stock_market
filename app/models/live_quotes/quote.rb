@@ -9,8 +9,8 @@ module LiveQuotes
 
     def drawn_until = points&.last&.first.to_i
 
-    # The source answers from several caches, so a later answer can hold an older price. One asked for a list has
-    # neither points nor a price outside the session, and those already known stay.
+    # The source answers from several caches, so a later answer can hold an older price. One asked for a list has no
+    # points, and those already known stay.
     def after(kept)
       known = [self, kept].compact
       known.max_by(&:at).with(
@@ -21,13 +21,11 @@ module LiveQuotes
     end
 
     def undrawn?(now)
-      return true if drawn_at.nil?
-      return drawn_at < now - Quote::EXTENDED_FRESH_FOR if extended_trading?(now)
-
-      trading?(now) && drawn_at < now - Quote::DRAWN_FOR
+      drawn_at.nil? || (trading?(now) && drawn_at < now - Quote::DRAWN_FOR)
     end
 
     def extended_trading?(now) = extended.present? && extended.trading?(now) && !now.between?(opens_at, closes_at)
+    def extended_stale?(now) = extended_trading?(now) && fetched_at < now - Quote::EXTENDED_FRESH_FOR
 
     def local_time = at.in_time_zone(zone)
 

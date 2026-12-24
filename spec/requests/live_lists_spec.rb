@@ -153,6 +153,45 @@ RSpec.describe "Live prices in lists" do
       expect(response.headers["X-Next-Update"]).to eq("30")
     end
 
+    describe "a trade outside the session" do
+      let(:closing) { Time.utc(2026, 12, 23, 21) }
+
+      before do
+        travel_to closing + 2.hours
+        publish(live_quote("AAPL", price: 102.5, at: closing, opens_at: closing - 6.5.hours, closes_at: closing,
+                                   extended: extended_hours(:after, price: 101.5, at: 1.minute.ago)))
+      end
+
+      it "takes the place of the close's date, and leaves the day's change alone", :aggregate_failures do
+        expect(updates("/live-prices?symbols=AAPL").values).to eq(["$102.50 After hours $101.50 -0.98%", "▲ +2.50%"])
+        expect(updates("/fr/live-prices?symbols=AAPL").values.first).to eq("$102.50 Après la clôture $101.50 -0.98%")
+        expect(response.headers["X-Next-Update"]).to eq("60")
+      end
+
+      it "leaves again for the close's date on another day, which the line doesn't tell" do
+        travel_to Time.utc(2026, 12, 24, 5, 1)
+        publish(live_quote("AAPL", price: 102.5, at: closing, opens_at: closing - 6.5.hours, closes_at: closing,
+                                   extended: extended_hours(:after, price: 101.5, at: 5.hours.ago)))
+
+        expect(updates("/live-prices?symbols=AAPL").values.first).to eq("$102.50 Close Dec 23, 2026")
+      end
+
+      it "is asked for again after a minute", :aggregate_failures do
+        travel 51.seconds
+        updates("/live-prices?symbols=AAPL")
+
+        expect(RefreshLiveQuotesJob).to have_been_enqueued.with(%w[AAPL], day: false)
+      end
+
+      it "stays out of a list that only follows the session, which waits longer", :aggregate_failures do
+        travel 51.seconds
+
+        expect(updates("/live-prices?symbols=AAPL&extended_hours=false").values.first).to eq("$102.50 Close Dec 23, 2026")
+        expect(RefreshLiveQuotesJob).not_to have_been_enqueued
+        expect(response.headers["X-Next-Update"]).to eq("300")
+      end
+    end
+
     it "doesn't hurry for a symbol the source doesn't know", :aggregate_failures do
       publish(live_quote("AAPL"), asked: %w[AAPL TSLA])
       updates("/live-prices?symbols=AAPL,TSLA")
