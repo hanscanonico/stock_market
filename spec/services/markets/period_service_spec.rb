@@ -40,6 +40,13 @@ RSpec.describe Markets::PeriodService do
     expect(described_class.call(dates: Date.new(2025).all_year).sole.rows.sole).to have_attributes(change: be_within(0.001).of(64.37), close: 164.37)
   end
 
+  it "starts a month that follows a long weekend from the close before it" do
+    seed(:index, "^GSPC", "2024-03-28" => 100.0, "2024-04-01" => 99.0, "2024-04-30" => 96.0)
+
+    month = described_class.call(dates: Date.new(2024, 4).all_month).sole
+    expect(month).to have_attributes(first_date: Date.new(2024, 3, 28), rows: [have_attributes(change: be_within(0.001).of(-4))])
+  end
+
   it "leaves out what has no close at either end of the year", :aggregate_failures do
     seed(:crypto, "BTC-USD", "2025-12-31" => 100.0, "2026-12-20" => 53.0)
     seed(:crypto, "ETH-USD", "2026-01-05" => 100.0, "2026-12-20" => 53.0)
