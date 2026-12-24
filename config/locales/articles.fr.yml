@@ -442,7 +442,7 @@ fr:
       stock-screener-guide:
         title: "Utiliser un screener d'actions : le guide"
         headline: "Comment utiliser un screener d'actions : trouver les titres survendus ou en tendance"
-        description: "Guide pratique des screeners : quels critères utiliser, exemples de filtres pour actions survendues ou en tendance, et comment les relancer chaque nuit."
+        description: "Guide pratique des screeners : quels critères utiliser, exemples de filtres pour actions survendues ou en tendance, et comment les relancer chaque jour."
       stock-alerts-technical-indicators:
         title: "Alertes bourse sur indicateurs techniques"
         headline: "Alertes boursières sur indicateurs techniques : être prévenu quand un signal se déclenche"

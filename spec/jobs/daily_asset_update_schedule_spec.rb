@@ -43,19 +43,17 @@ RSpec.describe "Daily asset update schedule" do
       Fugit::Cron.parse(options[:schedule]).next_time(Time.utc(2026, 11, 21)).to_utc_time
     end
 
-    let(:morning_consumers) { schedule.values_at(:evaluate_saved_screeners, :evaluate_indicator_alerts) }
-
     it "starts each category on its own minute" do
       starts = entries.each_value.map { |options| start_of(options) }
 
       expect(starts.uniq.size).to eq(entries.size)
     end
 
-    it "waits for Yahoo's previous session and finishes before the morning consumers" do
-      first_consumer = morning_consumers.map { |options| start_of(options) }.min
+    it "waits for Yahoo's previous session and finishes before the morning jobs read it" do
+      first_reader = schedule.values_at(:market_data_quality_check, :evaluate_indicator_alerts).map { |options| start_of(options) }.min
 
       entries.each do |key, options|
-        expect(start_of(options)).to be_between(Time.utc(2026, 11, 21, 3), first_consumer - 30.minutes), key.to_s
+        expect(start_of(options)).to be_between(Time.utc(2026, 11, 21, 3), first_reader - 30.minutes), key.to_s
       end
     end
 
@@ -77,6 +75,14 @@ RSpec.describe "Daily asset update schedule" do
 
       expect(again[:class]).to eq("EvaluateIndicatorAlertsJob")
       expect(start_of(again)).to be_between(start_of(catch_up) + 15.minutes, Time.utc(2026, 11, 21, 13))
+    end
+
+    it "runs the saved screens, once a day, after the catch-up has brought the last closes" do
+      catch_up = start_of(schedule.fetch(:catch_up_asset_update))
+      screens = schedule.values.select { |options| options[:class] == "EvaluateSavedScreenersJob" }
+
+      expect(screens.map { |options| start_of(options) })
+        .to contain_exactly(be_between(catch_up + 15.minutes, Time.utc(2026, 11, 21, 13)))
     end
 
     it "runs the Arena once the catch-up has brought the last closes, then checks it" do
