@@ -23,7 +23,7 @@
     <%= render "arena/results/record", record: @results.record if @results.record.any? %>
 
     <h2 class="text-lg font-semibold mb-3"><%= t("arena.results.rounds") %></h2>
-    <div class="assets-table-container">
+    <div class="assets-table-container arena-compact">
       <table class="assets-table">
         <thead>
           <tr>
@@ -31,7 +31,7 @@
             <th><%= t("arena.results.table.winner") %></th>
             <th class="text-right"><%= t("arena.agent.track_record.return") %></th>
             <th class="text-right"><%= t("arena.benchmark.name") %></th>
-            <th class="text-right"><%= t("arena.table.beaten") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.table.beaten") %></th>
           </tr>
         </thead>
         <tbody>

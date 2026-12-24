@@ -1,13 +1,13 @@
 <section id="track-record" class="mt-6">
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.agent.track_record.title") %></h2>
-  <div class="assets-table-container">
+  <div class="assets-table-container arena-compact">
     <table class="assets-table">
       <thead>
         <tr>
           <th><%= t("arena.agent.track_record.round") %></th>
           <th class="text-right"><%= t("arena.agent.track_record.rank") %></th>
           <th class="text-right"><%= t("arena.agent.track_record.return") %></th>
-          <th class="text-right"><%= t("arena.benchmark.name") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.benchmark.name") %></th>
           <th class="text-right"><%= t("arena.table.edge") %></th>
         </tr>
       </thead>
@@ -20,9 +20,9 @@
                 <span class="block text-xs text-muted"><%= t("arena.record.partial") %></span>
               <% end %>
             </td>
-            <td class="font-mono text-right"><%= arena_rank(round, agent_page.cohort_sizes) %></td>
+            <td class="font-mono text-right nowrap"><%= arena_rank(round, agent_page.cohort_sizes) %></td>
             <td class="font-mono text-right <%= arena_return_class(round.return_pct) %>"><%= arena_pct(round.return_pct) %></td>
-            <td class="font-mono text-right"><%= arena_pct(round.benchmark_return_pct) %></td>
+            <td class="font-mono text-right hidden-mobile"><%= arena_pct(round.benchmark_return_pct) %></td>
             <td class="font-mono text-right <%= arena_return_class(round.edge_pct) %>"><%= arena_points(round.edge_pct) %></td>
           </tr>
         <% end %>

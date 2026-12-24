@@ -1,0 +1,78 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Alpha Arena on a phone", :js do
+  before { driven_by(:selenium_chrome_headless) }
+
+  after { clear_emulated_width }
+
+  let(:agent) { create(:arena_agent, horizon: "week", name: "Breakout Hunter", slug: "breakout-hunter-week") }
+  let(:spy) { create(:etf, symbol: "SPY") }
+  let(:stock) { create(:stock, symbol: "PANW", name: "Palo Alto Networks Inc.", currency: "USD") }
+
+  # How far each table's content runs past its frame, in pixels.
+  def cut_off
+    page.evaluate_script(
+      "[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)"
+    )
+  end
+
+  # The columns that the header and each row take up on screen, once per table.
+  def columns_shown
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll(".assets-table")].map((table) => [...new Set([...table.rows].map((row) =>
+        [...row.cells].filter((cell) => cell.checkVisibility()).reduce((sum, cell) => sum + cell.colSpan, 0)))])
+    JS
+  end
+
+  {
+    nil => { gain: "$37,832.16", paid: /1,419.5931 at \$466.61/, trade: /Buy 1,419.5931 at \$466.61/ },
+    "fr" => { gain: /37.832,16.\$/, paid: /1.419,5931 à 466,61.\$/, trade: /Achat de 1.419,5931 à 466,61.\$/ }
+  }.each do |locale, texts|
+    context "with an agent that holds a stock and trades (#{locale || 'en'})" do
+      let(:gain) { texts[:gain] }
+      let(:paid) { texts[:paid] }
+      let(:trade) { texts[:trade] }
+
+      before do
+        create(:stock_value, asset: stock, date: Date.current, base_price: 493.26)
+        5.times { |week| create(:arena_round, :on_record, agent: agent, rank: 1, return_pct: -11.98, day: Date.current - 10 - (week * 7)) }
+        [Date.current - 10, Date.current].each { |day| create(:stock_value, asset: spy, date: day, base_price: 681.92) }
+        round = create(:arena_round, agent: agent, cash_balance: 0)
+        create(:arena_position, round: round, asset: stock, shares: 1419.5931, entry_price: 466.61)
+        create(:arena_trade, round: round, asset: stock, shares: 1419.5931, price: 466.61, cash_delta: -662_396.34)
+        value_round(round)
+      end
+
+      it "shows the gain, the price paid and the amount of each trade without scrolling sideways", :aggregate_failures do
+        emulate_width(360)
+        visit alpha_arena_agent_path("breakout-hunter-week", locale: locale)
+
+        expect(page).to have_css("td", text: gain)
+        expect(page).to have_css("td", text: /PANW\s*Palo Alto Networks Inc.\s*#{paid}/)
+        expect(page).to have_css("#transactions td", text: /PANW\s*#{trade}/)
+        expect(cut_off).to eq([0, 0, 0])
+        expect(columns_shown).to eq([[3], [3], [4]])
+      end
+
+      it "fits the leaderboard and the finished rounds", :aggregate_failures do
+        emulate_width(360)
+        visit alpha_arena_path(locale: locale)
+        expect(page).to have_css(".arena-benchmark-row")
+        expect(cut_off).to eq([0])
+        expect(columns_shown).to eq([[5]])
+
+        visit arena_results_path(horizon: "week", locale: locale)
+        expect(page).to have_css("td", text: "Breakout Hunter")
+        expect(cut_off).to all(eq(0))
+        expect(columns_shown).to all(eq([4]))
+
+        click_link href: %r{/results/week/}, match: :first
+        expect(page).to have_css("h1", text: /20\d\d/)
+        expect(cut_off).to eq([0])
+        expect(columns_shown).to eq([[4]])
+      end
+    end
+  end
+end

@@ -22,17 +22,17 @@
     </section>
   <% end %>
 
-  <div class="assets-table-container">
+  <div class="assets-table-container arena-compact">
     <table class="assets-table">
       <thead>
         <tr>
           <th><%= t("arena.table.rank") %></th>
           <th><%= t("arena.table.agent") %></th>
           <th class="text-right"><%= t("arena.agent.track_record.return") %></th>
-          <th class="text-right"><%= t("arena.benchmark.name") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.benchmark.name") %></th>
           <th class="text-right"><%= t("arena.table.edge") %></th>
-          <th class="text-right"><%= t("arena.table.fees") %></th>
-          <th class="text-right"><%= t("arena.table.trades") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.table.fees") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.table.trades") %></th>
         </tr>
       </thead>
       <tbody>
