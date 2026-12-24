@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # Buy-and-hold of a reference asset in USD: no fees, the last close carried over days without a bar.
-  # See docs/adr/0019-arena-benchmark.md.
+  # Buy-and-hold of a reference asset in USD at the closes Arena::Quotes values it at, no fees, the last close
+  # carried over days without a bar. See docs/adr/0019-arena-benchmark.md.
   class Benchmark
     SYMBOL = "SPY"
     BY_CATEGORY = { "commodity" => "GC=F", "crypto" => "BTC-USD" }.freeze
@@ -35,9 +35,8 @@ module Arena
     end
 
     def initialize(from:, to:, symbol: SYMBOL)
-      bars = Assets::Value.joins(:asset).where(assets: { symbol: symbol }, date: (from - CARRY_DAYS)..to)
-                          .where("close > 0").order(:date).pluck(:date, :close, "assets.currency")
-      @closes = in_usd(bars, currency: bars.first&.last.presence || "USD", to: to)
+      @asset = Asset.find_by(symbol: symbol)
+      @closes = @asset ? in_usd(valued(from: from - CARRY_DAYS, to: to), to: to) : []
     end
 
     def return_pct(from:, to:)
@@ -62,11 +61,29 @@ module Arena
 
     private
 
-    def in_usd(bars, currency:, to:)
-      return bars.map { |date, close, _currency| [date, close] } if currency == "USD"
+    # Quotes judges a close by the two bars before it, so they are read too.
+    def valued(from:, to:)
+      [nil, nil, *bars(from: from, to: to)].each_cons(3).filter_map do |before, prior, (date, close, volume)|
+        point = ExecutionPricesService::PricePoint.new(close:, date:, volume:, prev_close: prior&.second,
+                                                       prev_date: prior&.first, prev_volume: prior&.third,
+                                                       prev_prev_close: before&.second)
+        [date, Quotes.valued_close(@asset, point).first] if date >= from
+      end
+    end
+
+    def bars(from:, to:)
+      values = @asset.asset_values.where("close > 0")
+      before = values.where(date: ...from).order(date: :desc).limit(2).select(:date)
+      values.where(date: ..to).where("date >= COALESCE((SELECT MIN(date) FROM (#{before.to_sql}) earlier), ?)", from)
+            .order(:date).pluck(:date, :close, :volume)
+    end
+
+    def in_usd(closes, to:)
+      currency = @asset.currency_or_usd
+      return closes if currency == "USD"
 
       fx = Replay::FxRates.new([currency], ends_on: to)
-      bars.filter_map do |date, close, _currency|
+      closes.filter_map do |date, close|
         rate = fx.rates([currency], on: date)[currency]
         [date, close * rate.to_d] if rate
       end

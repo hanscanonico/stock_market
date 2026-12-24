@@ -24,6 +24,11 @@ closes are adjusted for dividends, so it includes them.
   Ranking by the day a round started left a late joiner alone in its group, where it won by default.
 - `arena_rounds.benchmark_return_pct` stores the figure at settlement. A dividend rewrites every
   earlier adjusted close (ADR-0009), so recomputing it later would let a published record move.
+- Each day is valued at the close `Arena::Quotes` values it at (ADR 0015), through `Quotes.valued_close`
+  (since 2026-12-24): a share's move with nothing traded and an implausible jump fall back to the close
+  before, judged in the asset's own currency, so a test on one asset and its holding line read one close.
+  A recorded cash takeover (ADR 0016) is paid out to the strategy only: this line keeps the last close.
+  A bar with a zero close is skipped here, where `Quotes` has no price for it.
 - Backtests keep gold and bitcoin for the commodity and crypto strategies, through
   `StrategyRegistry`. The leaderboard uses SPY for all of them, so one line fits the whole table.
 
