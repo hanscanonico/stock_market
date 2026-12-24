@@ -9,10 +9,11 @@ module LiveQuotes
 
     attr_reader :prices, :symbols, :extended_hours
 
-    # Without +extended_hours+, for figures that only follow the session.
-    def initialize(assets, live: true, extended_hours: true)
+    # Without +extended_hours+, for figures that only follow the session. With +drawn+, for rows that show their day.
+    def initialize(assets, live: true, extended_hours: true, drawn: false)
       @symbols = live ? assets.first(MOST).map(&:symbol) : []
       @extended_hours = extended_hours
+      @drawn = drawn
       quotes = Board.read(symbols)
       @prices = assets.map do |asset|
         InstrumentPrice.new(asset: asset, quote: quotes[asset.symbol], extended_hours: extended_hours)
@@ -23,7 +24,8 @@ module LiveQuotes
 
     def price_of(asset) = prices.find { |price| price.asset == asset }
 
-    def stale_symbols = followed.select(&:stale?).map { |price| price.asset.symbol }
+    def stale_symbols = followed.select { it.stale? || (@drawn && it.undrawn?) }.map { it.asset.symbol }
+    def undrawn? = @drawn && followed.any?(&:undrawn?)
 
     # While a quote is on its way, rows without one are left out: the page keeps what it shows until it comes.
     def known_prices

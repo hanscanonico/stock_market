@@ -11,7 +11,7 @@ module LiveQuotes
     def self.build
       symbols = SYMBOLS.fetch(I18n.locale)
       assets = Asset.where(symbol: symbols).where.not(current_price_date: nil).index_by(&:symbol)
-      new(assets.values_at(*symbols).compact)
+      new(assets.values_at(*symbols).compact, drawn: true)
     end
 
     private

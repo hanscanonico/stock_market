@@ -37,6 +37,22 @@ RSpec.describe "Markets today", :js do
     expect(page.evaluate_script("document.activeElement.getAttribute('href')")).to eq("/instruments/XLE")
   end
 
+  [["/", ".market-strip", 320], ["/", ".market-strip", 1280], ["/markets-today", "#us_indexes", 320], ["/markets-today", "#us_indexes", 1280]].each do |path, box, width|
+    it "draws the day of a market at #{path} and #{width} px without moving the page", :aggregate_failures do
+      emulate_width(width)
+      visit path
+      expect(page).to have_css("#{box} .day-line", minimum: 1, visible: :all).and have_no_css(".day-chart-line", visible: :all)
+      height = page.evaluate_script("document.querySelector('#{box}').offsetHeight")
+
+      points = Array.new(10) { |i| [(55 - (i * 5)).minutes.ago.to_i, 60_100.0 + i] }
+      publish(live_quote("^GSPC", price: 60_196.63, previous_close: 60_000.0, points: points))
+      page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+      expect(page).to have_css("#{box} .day-chart-line.is-positive", count: 1)
+      expect(page.evaluate_script("document.querySelector('#{box}').offsetHeight")).to eq(height)
+      expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(width)
+    end
+  end
+
   %w[/markets-today /fr/markets-today].each do |path|
     it "fits a 320 px phone at #{path}", :aggregate_failures do
       emulate_width(320)

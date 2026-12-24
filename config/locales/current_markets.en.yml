@@ -8,7 +8,7 @@ en:
       title: "Markets today"
       description: "Where US indexes, the 11 S&P 500 sectors, seven foreign indexes, Treasury yields, commodities, currencies and crypto stand now, with the day's change."
     title: "Markets today"
-    changes: "Each change is since the previous close."
+    changes: "Each change is since the previous close, the dashed line beside it."
     all: "All the markets today"
     groups:
       us_indexes:

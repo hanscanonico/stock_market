@@ -6,6 +6,8 @@ module LiveQuotes
     WIDTH = 300
     HEIGHT = 100
     FEWEST_POINTS = 3
+    # Small charts have room for one price in three, every 15 minutes.
+    SKETCHED = 3
 
     delegate :previous_close, :price, to: :@quote
 
@@ -23,7 +25,8 @@ module LiveQuotes
     end
 
     def prices = points.map(&:last)
-    def line = points.map { |at, price| "#{across(at)},#{height_of(price)}" }.join(" ")
+    def line = through(points)
+    def sketch = through(points.each_slice(SKETCHED).map(&:last))
     def previous_close_height = height_of(previous_close)
     def first_price = prices.first
     def falling? = price < previous_close
@@ -32,6 +35,7 @@ module LiveQuotes
 
     private
 
+    def through(points) = points.map { |at, price| "#{across(at)},#{height_of(price)}" }.join(" ")
     def at_exchange(seconds) = Time.zone.at(seconds).in_time_zone(@quote.zone)
 
     def points

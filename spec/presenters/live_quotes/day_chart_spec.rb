@@ -21,6 +21,13 @@ RSpec.describe LiveQuotes::DayChart do
     expect([drawn.starts_at, drawn.ends_at].map(&:to_s)).to eq(["2026-12-23 09:30:00 -0500", "2026-12-23 16:00:00 -0500"])
   end
 
+  it "keeps one price in three for a small chart, and the current one", :aggregate_failures do
+    drawn = chart(Array.new(8) { |i| 100.0 + i }, price: 110.0)
+
+    expect(drawn.sketch.split).to eq(drawn.line.split.values_at(2, 5, 8))
+    expect(chart(([100.0] * 6) + [104.0], price: 110.0).sketch.split.last).to eq("26.9,0.0")
+  end
+
   it "keeps the previous close in the box" do
     expect(chart([101.0, 103.0, 102.0], price: 105.0, previous_close: 110.0)).to have_attributes(previous_close_height: 0.0)
   end

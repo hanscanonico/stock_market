@@ -435,10 +435,22 @@ button.category-pill {
   vector-effect: non-scaling-stroke;
 }
 
+.day-line {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.day-line .day-chart-line {
+  stroke-width: var(--border-width-1);
+}
+
+.day-chart-line.is-positive,
 .day-chart.is-positive .day-chart-line {
   stroke: var(--positive);
 }
 
+.day-chart-line.is-negative,
 .day-chart.is-negative .day-chart-line {
   stroke: var(--negative);
 }

@@ -19,7 +19,7 @@ module CurrentMarkets
     def self.build = new
 
     # A single list, so that all its prices are asked for at once.
-    def list = @list ||= LiveQuotes::PriceList.new(assets.values_at(*GROUPS.values.flatten).compact)
+    def list = @list ||= LiveQuotes::PriceList.new(assets.values_at(*GROUPS.values.flatten).compact, drawn: true)
 
     def groups
       by_symbol = list.prices.index_by { |live| live.asset.symbol }
