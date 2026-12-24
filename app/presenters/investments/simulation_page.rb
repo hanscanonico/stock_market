@@ -3,6 +3,8 @@
 module Investments
   # Rate limiting and guest tracking are side effects and stay in the controller.
   class SimulationPage
+    include SimulationFigures
+
     DEFAULT_FREQUENCY = "monthly"
 
     def self.build(params:)
@@ -69,6 +71,15 @@ module Investments
       @result = asset && !unbuyable_asset ? run_simulation : nil
     end
 
+    # Those of a simulation that runs up to today. An earlier end keeps its close.
+    def live_prices
+      @live_prices ||= LiveQuotes::PriceList.new(runs_to_today? ? [asset, comparison_asset].compact.uniq : [])
+    end
+
+    def holdings
+      LiveSimulation.sign([[asset, result], ([comparison_asset, result[:comparison]] if compared?)].compact)
+    end
+
     def chart_data
       result&.dig(:chart_data)
     end
@@ -84,10 +95,6 @@ module Investments
         enable_zoom: false
       )
     end
-
-    def compared? = result[:comparison].present?
-
-    def two_currencies? = compared? && asset.currency_or_usd != comparison_asset.currency_or_usd
 
     def futures?
       [asset, (comparison_asset if compared?)].compact.any? { |shown| shown.category == "commodity" }
@@ -111,17 +118,26 @@ module Investments
 
     def run_simulation
       main_result = Investments::SimulationCalculatorService.call(
-        asset: asset, amount: amount, start_date: start_date, end_date: end_date, frequency: frequency
+        asset: asset, amount: amount, start_date: start_date, end_date: end_date, frequency: frequency,
+        current_price: current_price_of(asset)
       )
 
       if comparison_asset && main_result
         Investments::SimulationComparisonService.call(
           main_result: main_result, comparison_asset: comparison_asset,
-          amount: amount, start_date: start_date, end_date: end_date, frequency: frequency
+          amount: amount, start_date: start_date, end_date: end_date, frequency: frequency,
+          current_price: current_price_of(comparison_asset)
         )
       else
         main_result
       end
+    end
+
+    def runs_to_today? = end_date.nil? || end_date == Date.current
+
+    def current_price_of(shown)
+      live = live_prices.price_of(shown)
+      live.price if live&.ahead_of_closes?
     end
 
     def currency_units

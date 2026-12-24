@@ -31,7 +31,7 @@ module PriceAlerts
 
     # { asset id => [[asset id, date, ratio]] }
     def splits_since(date, asset_ids)
-      Assets::Value.where(asset_id: asset_ids, date: date..).where.not(stock_splits: [0, 1])
+      Assets::Value.splits.where(asset_id: asset_ids, date: date..)
                    .order(:date).pluck(:asset_id, :date, :stock_splits).group_by(&:first)
     end
 

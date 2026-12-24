@@ -46,6 +46,12 @@ module InvestmentSimulationHelper
     simulation_value_class(value_difference(main_result, comparison_result))
   end
 
+  def live_simulation_attributes(sim)
+    return {} if sim.live_prices.symbols.empty?
+
+    live_quotes_attributes("live_simulation", live_simulation_path(holdings: sim.holdings))
+  end
+
   def simulation_limit_notice_class(limit_reached)
     limit_reached ? "simulation-limit-notice limit-reached" : "simulation-limit-notice"
   end

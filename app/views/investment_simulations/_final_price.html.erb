@@ -1,0 +1,5 @@
+<% if sim.final_live_price %>
+  <%= render "live_quotes/row_price", live: sim.final_live_price %>
+<% else %>
+  <%= instrument_price(sim.asset, sim.result[:final_price]) %>
+<% end %>

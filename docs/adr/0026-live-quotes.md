@@ -39,8 +39,8 @@ many requests could get the server refused.
   told apart: the limits below cover it.
 - **A hidden tab doesn't ask**, except an instrument page whose price moves: its tab shows the price instead
   of the title, fetched once a minute for an hour.
-- **On instrument pages, in the lists, beside alerts, on comparison pages, and in the strip of main markets above the home
-  page.** The strip's six markets take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
+- **On instrument pages, in the lists, beside alerts, on comparison pages, above the history of the indexes, in
+  simulations that run up to today, and in the strip of main markets above the home page.** The strip's six markets take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and
   for 15 minutes once the source refuses us. There are never more than 30 a minute, and lists take 20 of
   them at most. A symbol left out of an answer is no failure: it is left alone for five

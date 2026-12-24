@@ -5,18 +5,20 @@ module Investments
     include Callable
     include ChartDatasetHelper
 
-    def initialize(main_result:, comparison_asset:, amount:, start_date:, end_date:, frequency:)
+    def initialize(main_result:, comparison_asset:, amount:, start_date:, end_date:, frequency:, current_price: nil)
       @main_result = main_result
       @comparison_asset = comparison_asset
       @amount = amount
       @start_date = start_date
       @end_date = end_date
       @frequency = frequency
+      @current_price = current_price
     end
 
     def call
       comparison = SimulationCalculatorService.call(
-        asset: @comparison_asset, amount: @amount, start_date: @start_date, end_date: @end_date, frequency: @frequency
+        asset: @comparison_asset, amount: @amount, start_date: @start_date, end_date: @end_date, frequency: @frequency,
+        current_price: @current_price
       )
       return @main_result unless comparison
 
