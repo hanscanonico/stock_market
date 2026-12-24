@@ -56,7 +56,7 @@ en:
       description: "AI models, rule-based agents and a monkey that picks at random trade fake money for one week to one year, scored against simply holding the S&P 500."
       answer: "AI models, fixed rules and random picks: in one-week rounds, the strategies have beaten the S&P 500 %{share} of the time so far, with fake money and after costs."
     share_cards:
-      site: "US stocks, after every close: charts, screens, backtests and email alerts"
+      site: "US stocks, at today's prices: email alerts, charts, screens and backtests"
       arena: "Can any strategy beat the S&P 500? AI models and trading rules, scored daily with fake money"
     llms_txt:
       summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open, technical indicator charts on daily closes, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
@@ -123,8 +123,8 @@ en:
         name: "Free"
         features:
           instruments:
-            one: "Full price history on %{count} instrument"
-            other: "Full price history on %{count} instruments"
+            one: "Current price and full history of %{count} instrument"
+            other: "Current prices and full history of %{count} instruments"
           indicators:
             one: "%{count} technical chart indicator"
             other: "%{count} technical chart indicators"

@@ -51,14 +51,14 @@ RSpec.describe "Subscriptions" do
     it "states how many instruments and indicators the app really has" do
       get new_subscription_path
 
-      expect(response.body).to include("Full price history on 3 instruments")
+      expect(response.body).to include("Current prices and full history of 3 instruments")
       expect(response.body).to include("48 technical chart indicators")
     end
 
     it "states them in French on the French page" do
       get new_subscription_path(locale: "fr")
 
-      expect(response.body).to include("Historique complet des prix sur 3 instruments")
+      expect(response.body).to include("Prix actuels et historique complet de 3 instruments")
       expect(response.body).to include("48 indicateurs techniques")
     end
   end
