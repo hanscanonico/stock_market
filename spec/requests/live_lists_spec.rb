@@ -80,6 +80,43 @@ RSpec.describe "Live prices in lists" do
     expect(followed_symbols).to eq(%w[TSLA AAPL])
   end
 
+  it "draws the day of each watched asset, on the page and at each update", :aggregate_failures do
+    user = create(:user)
+    %w[TSLA AAPL].each { |symbol| create(:watchlist_item, user: user, asset: Asset.find_by_symbol(symbol)) }
+    publish(live_quote("AAPL", price: 102.5, points: [30, 20, 10].map { |ago| [ago.minutes.ago.to_i, 100 + ago] }))
+    login_as(user, scope: :user)
+    get "/watchlist"
+
+    expect(response.parsed_body.css(".asset-table-row").map { |row| row.css(".day-line polyline").size }).to eq([0, 1])
+    expect(main_text).to include("Prices follow the markets while they are open.", "the dashed line of the small charts")
+    address = response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"]
+
+    get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    expect(response.body.scan("<polyline").size).to eq(1)
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["TSLA"], day: true)
+  end
+
+  it "leaves the day out of the other lists, on the page and at each update", :aggregate_failures do
+    publish(live_quote("AAPL", price: 102.5, points: [30, 20, 10].map { |ago| [ago.minutes.ago.to_i, 100 + ago] }))
+    get "/instruments"
+    expect(response.parsed_body.css(".asset-table-row .market-day")).to be_empty
+
+    get response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"], headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    expect(response.body).to include("$102.50")
+    expect(response.body).not_to include("market-day")
+  end
+
+  it "speaks of no small chart in a watchlist of daily closes", :aggregate_failures do
+    Flipper.disable(:live_quotes)
+    user = create(:user)
+    create(:watchlist_item, user: user, asset: Asset.find_by_symbol("AAPL"))
+    login_as(user, scope: :user)
+    get "/watchlist"
+
+    expect(main_text).to include("Prices are daily closes")
+    expect(main_text).not_to include("small charts")
+  end
+
   describe "the answer to a list" do
     it "updates the price and the change of the assets that have one", :aggregate_failures do
       apple = Asset.find_by_symbol("AAPL")

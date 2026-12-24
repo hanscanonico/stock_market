@@ -32,7 +32,7 @@
 
 .market-day {
   display: grid;
-  grid-template-columns: 5.5rem auto;
+  grid-template-columns: 6.5rem auto;
   align-items: center;
   justify-content: start;
   justify-items: start;
@@ -50,6 +50,17 @@
   }
 
   .market-day .day-line {
+    height: 18px;
+  }
+}
+
+/* The names and the categories of a list leave no room beside the change. */
+@media (max-width: 1024px) {
+  .instrument-list .market-day {
+    grid-template-columns: auto;
+  }
+
+  .instrument-list .day-line {
     height: 18px;
   }
 }

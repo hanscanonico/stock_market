@@ -17,5 +17,5 @@
     </span>
   </td>
   <td class="asset-table-price" id="<%= dom_id(asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
-  <td class="asset-table-change" id="<%= dom_id(asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
+  <td class="asset-table-change" id="<%= dom_id(asset, :live_change) %>"><%= render live_change_partial(local_assigns[:drawn]), live: live %></td>
 </tr>
