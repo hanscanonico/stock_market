@@ -23,7 +23,7 @@ module StatisticsHelper
     return statistic_cell(t("statistics.unchanged")) if run.nil?
 
     count = t("statistics.#{run.rising? ? 'rises' : 'falls'}", count: run.length)
-    statistic_cell(count) { article_percent(run.change) }
+    statistic_cell(count) { article_gap(run.change) }
   end
 
   def year_to_date_cell(index) = change_cell(index.year_to_date) { index.last_date.year }
@@ -51,7 +51,7 @@ module StatisticsHelper
 
   def statistic_date(date, period) = l(date, format: t("statistics.dates.#{period}"))
 
-  def change_cell(change, &) = statistic_cell(change && article_percent(change), change: change, &)
+  def change_cell(change, &) = statistic_cell(change && article_gap(change), change: change, &)
 
   # The block gives the note under the figure, which a missing figure goes without.
   def statistic_cell(figure, change: nil)

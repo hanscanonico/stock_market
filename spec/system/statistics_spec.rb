@@ -88,6 +88,20 @@ RSpec.describe "Key figures of the indexes" do
     end
   end
 
+  context "after a fall too small for one decimal" do
+    before { driven_by(:rack_test) }
+
+    it "gives it the decimals it needs" do
+      days = (Date.new(2025, 12, 1)..Date.new(2026, 12, 2)).select(&:on_weekday?)
+      last_closes = { days[-2] => 6978.6, days[-1] => 6978.3 }
+      index = create(:index, symbol: "^GSPC", current_price: 6978.3, current_price_date: days.last)
+      seed_asset_values(index, days) { |date, _i| { open: 6900, close: last_closes.fetch(date, 6900) } }
+      visit "/index-statistics"
+
+      expect(rows("Where they stand")).to include("From the record close | −0.004% Dec 1, 2026", "Run in progress, in days | 1 fall −0.004%")
+    end
+  end
+
   context "after a close without any change" do
     before { driven_by(:rack_test) }
 

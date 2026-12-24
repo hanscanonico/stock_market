@@ -14,7 +14,7 @@
         <tr>
           <th scope="row"><%= l(session.date, format: t("bear_markets.date")) %></th>
           <td>
-            <span class="<%= article_change_class(session.change, precision: 2) %>"><%= article_percent(session.change, precision: 2) %></span>
+            <span class="<%= article_change_class(session.change, precision: 2) %>"><%= article_gap(session.change, precision: 2) %></span>
             <span class="period-table-note"><%= session_close(market, session.close) %></span>
           </td>
           <td>
