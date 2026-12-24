@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Google sign-in" do
+  include ActiveJob::TestHelper
+
   before do
     driven_by(:rack_test)
     mock_google_auth
@@ -91,7 +93,8 @@ RSpec.describe "Google sign-in" do
 
     it "emails a link to choose a password and keeps Google connected until it is used", :aggregate_failures do
       visit edit_user_registration_path
-      expect { click_button "Switch to a password" }.to change(ActionMailer::Base.deliveries, :count).by(1)
+      expect { perform_enqueued_jobs { click_button "Switch to a password" } }
+        .to change(ActionMailer::Base.deliveries, :count).by(1)
 
       expect(page).to have_text("We emailed you a link to choose a password.")
       expect(user.reload).to be_google_connected

@@ -30,6 +30,11 @@ class User < ApplicationRecord
   has_many :arena_follows, class_name: "Arena::Follow", dependent: :destroy
   has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
 
+  # Devise sends them during the request: a mail server that didn't answer made a signup an error page.
+  def send_devise_notification(notification, *)
+    devise_mailer.public_send(notification, self, *).deliver_later
+  end
+
   def ordered_block_keys
     layout_preference&.ordered_keys || UserLayoutPreference::DEFAULT_BLOCK_ORDER
   end

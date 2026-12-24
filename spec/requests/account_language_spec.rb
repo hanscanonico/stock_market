@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Language of an account" do
+  include ActiveJob::TestHelper
+
   let(:french) { { "Accept-Language" => "fr-FR,fr;q=0.9" } }
   let(:english) { { "Accept-Language" => "en-US" } }
 
@@ -20,6 +22,7 @@ RSpec.describe "Language of an account" do
     post user_registration_path, params: { user: fields, form_stamp: SignupBotTrap.stamp(now: 1.minute.ago) }, headers: french
 
     expect(User.last.locale).to eq("fr")
+    perform_enqueued_jobs
     expect(ActionMailer::Base.deliveries.last.subject).to eq("Confirmez votre adresse e-mail")
   end
 
