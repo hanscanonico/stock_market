@@ -35,6 +35,19 @@ module ArenaClaudeHelper
     sentences.join(" ")
   end
 
+  def arena_agreement_summary(agreement)
+    sentences = [t("arena.claude.agreement.summary", count: agreement.models,
+                                                     together: arena_share(agreement.together.beat_pct),
+                                                     alone: arena_share(agreement.alone.beat_pct))]
+    sentences << t("arena.claude.agreement.chance") if agreement.within_chance?
+    sentences.join(" ")
+  end
+
+  def arena_agreement_label(agreement, row)
+    key = row == agreement.together ? "all" : "some"
+    t("arena.claude.agreement.#{key}", count: row.models)
+  end
+
   def arena_claude_dataset(page)
     since = page.purchases.since
     dataset_json_ld(name: t("arena.claude.dataset.name"), url: arena_claude_url, file_url: arena_claude_purchases_url,

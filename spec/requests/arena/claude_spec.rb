@@ -135,4 +135,57 @@ RSpec.describe "Arena Claude page" do
   it "keeps its address from an agent of the same name" do
     expect(create(:arena_agent, name: "Claude", slug: nil).slug).to eq("claude-agent")
   end
+
+  context "with enough cases bought by one model and by all of them" do
+    let(:first_day) { Date.new(2026, 9, 1) }
+
+    before do
+      spy = create(:etf, symbol: "SPY")
+      shared, alone = %w[PANW NET].map { |symbol| create(:stock, symbol: symbol) }
+      (0..20).each do |day|
+        close(spy, day, 100)
+        close(shared, day, 50 + day)
+        close(alone, day, 50 - day)
+      end
+      rounds = Arena::StrategyRegistry.claude_keys.map do |key|
+        create(:arena_round, agent: create(:arena_agent, strategy_key: key, horizon: "month"))
+      end
+      20.times do |day|
+        rounds.each { |round| buy(shared, day, round) }
+        buy(alone, day, rounds.first)
+      end
+    end
+
+    def close(asset, day, price)
+      create(:stock_value, asset: asset, date: first_day + day, base_price: price)
+    end
+
+    def buy(asset, day, round)
+      create(:arena_position, round: round, asset: asset, entry_date: first_day + day, entry_price: 1)
+    end
+
+    def rows = html.css("#agreement tbody tr").map { |row| row.text.squish }
+
+    it "compares them", :aggregate_failures do
+      get "/alpha-arena/claude"
+      expect(html.at("#agreement p").text).to eq(
+        "When all 3 models bought the same instrument on the same day, it went on to do better than the S&P 500 in 100% " \
+        "of cases. When only one model bought it, the share was 0%."
+      )
+      expect(rows).to match([start_with("1 model 20 0% -"), start_with("All 3 models 20 100% +")])
+    end
+
+    it "compares them in French", :aggregate_failures do
+      get "/fr/alpha-arena/claude"
+      expect(html.at("#agreement h2").text).to eq("Les modèles font-ils mieux quand ils sont d'accord\u00a0?")
+      expect(rows).to match([start_with("1 modèle 20"), start_with("Les 3 modèles 20")])
+    end
+
+    it "stays silent with fewer" do
+      Arena::Position.where(entry_date: first_day).delete_all
+
+      get "/alpha-arena/claude"
+      expect(html.at("#agreement")).to be_nil
+    end
+  end
 end

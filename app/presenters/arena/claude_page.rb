@@ -53,6 +53,11 @@ module Arena
       end
     end
 
+    def agreement
+      @agreement ||= PurchaseAgreement.new(PurchaseAgreementService.call(round_ids: round_ids),
+                                           models: StrategyRegistry.claude_keys.size)
+    end
+
     # The assets bought most often as [asset, row] pairs, with every one that ties for the last place.
     def favourites
       @favourites ||= begin

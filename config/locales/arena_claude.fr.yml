@@ -44,6 +44,18 @@ fr:
         change: "Variation moyenne"
         benchmark: "S&P 500, mêmes jours"
         note: "Chaque variation va de la clôture du jour de l'achat à celle du jour de la vente, de la fin de la manche ou de la dernière séance. La moyenne laisse de côté les achats sans clôture ultérieure. Les dividendes des actions et des ETF sont comptés, pas les frais de transaction. Un instrument est mesuré dans sa devise et le S&P 500 en dollars. Les modèles achètent souvent le même instrument le même jour : ce ne sont pas des résultats indépendants. Les variations passées ne disent pas ce qu'un cours fera ensuite."
+      agreement:
+        title: "Les modèles font-ils mieux quand ils sont d'accord ?"
+        summary: "Quand les %{count} modèles ont acheté le même instrument le même jour, il a ensuite fait mieux que le S&P 500 dans %{together} des cas. Quand un seul modèle l'a acheté, cette part est de %{alone}."
+        chance: "Pour l'instant, leur accord ne change rien que le hasard ne puisse expliquer."
+        bought_by: "Acheté par"
+        some:
+          one: "1 modèle"
+          other: "%{count} modèles"
+        all: "Les %{count} modèles"
+        cases: "Cas"
+        beat: "Mieux que le S&P 500"
+        note: "Un cas est un instrument acheté un jour donné. Il compte une seule fois, à la moyenne de ses achats, même si un modèle l'a acheté dans plusieurs manches. Les modèles choisissent dans une présélection presque identique : ils sont donc souvent d'accord. Les cas de jours proches se chevauchent : ce ne sont pas des résultats indépendants."
       dataset:
         name: "Achats des modèles d'IA Claude dans l'Alpha Arena"
         description: "Tous les achats que des modèles Claude ont faits avec de l'argent fictif depuis le %{date} : le modèle, l'instrument, le jour, la raison donnée par le modèle, et la variation du cours ensuite, à côté de celle du S&P 500 sur la même période. Mis à jour chaque jour de bourse."
