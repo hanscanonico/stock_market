@@ -24,6 +24,8 @@ module LiveQuotes
     # Once the nightly sync has stored the session, the daily close says as much.
     def quoted? = @quote.present? && (asset.current_price_date.nil? || local_time.to_date > asset.current_price_date)
 
+    def without_quote? = @quote.nil?
+
     def price = quoted? ? @quote.price : asset.current_price
     def status = quoted? ? @quote.status(@now) : :daily
     def moving? = %i[live delayed].include?(status)
