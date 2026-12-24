@@ -113,7 +113,7 @@ RSpec.describe "SavedScreeners" do
 
   describe "a screen on two lines of one indicator" do
     let(:lines) { { indicator_kind: "macd", period: 26, output: "signal", comparator: "is_below", threshold: nil, compare_kind: "macd", compare_period: 26, compare_output: "macd" } }
-    let(:dates) { Array.new(200) { |i| Date.new(2026, 12, 21) - 199 + i } }
+    let(:dates) { Array.new(200) { |i| Date.current - 199 + i } }
 
     before do
       sign_in pro_user
