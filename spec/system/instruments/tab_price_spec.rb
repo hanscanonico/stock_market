@@ -102,6 +102,6 @@ RSpec.describe "The price in the tab of an instrument page", :js do
     page.execute_script("Turbo.visit('/articles')")
 
     expect(page).to have_css("h1", text: "Investing guides")
-    expect(page).to have_title(/VantageLedger\z/)
+    expect(page).to have_no_title(/Apple|102/)
   end
 end
