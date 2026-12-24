@@ -30,7 +30,7 @@
           <tr>
             <th scope="row"><%= t("arena.backtests.index.window") %></th>
             <% sides.each do |side| %>
-              <td class="font-mono text-right"><%= l(side.starts_on) %> → <%= l(side.last_day) %></td>
+              <td class="text-right"><%= arena_dates(side.starts_on, side.last_day).upcase_first %></td>
             <% end %>
           </tr>
         <% end %>

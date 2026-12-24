@@ -6,9 +6,11 @@ module ArenaResultsHelper
   end
 
   # The days actually played: a round closes at the first price after its last day.
-  def arena_period(round)
-    from = round.started_on.year == round.closed_on.year ? t("arena.results.day") : :session
-    t("arena.results.period", from: arena_date(round.started_on, format: from), to: arena_date(round.closed_on))
+  def arena_period(round) = arena_dates(round.started_on, round.closed_on)
+
+  def arena_dates(from, to)
+    format = from.year == to.year ? t("arena.results.day") : :session
+    t("arena.results.period", from: arena_date(from, format: format), to: arena_date(to))
   end
 
   # French writes the first of a month "1er".

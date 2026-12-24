@@ -183,6 +183,14 @@
   width: 5.5rem;
 }
 
+/* iPhones zoom in on a field whose text is smaller than this. */
+@media (max-width: 768px) {
+  .arena-rule .form-select,
+  .arena-rule .form-input {
+    font-size: var(--font-size-base);
+  }
+}
+
 /* As wide as its chosen option, so only a long name takes the room. */
 @supports (field-sizing: content) {
   .arena-rule .form-select {

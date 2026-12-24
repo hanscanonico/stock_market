@@ -14,31 +14,47 @@
         <thead>
           <tr>
             <th><%= t("arena.backtests.index.strategy") %></th>
-            <th><%= t("arena.backtests.index.horizon") %></th>
-            <th><%= t("arena.backtests.index.window") %></th>
+            <th class="hidden-mobile"><%= t("arena.backtests.index.horizon") %></th>
+            <th class="hidden-mobile"><%= t("arena.backtests.index.window") %></th>
             <th class="text-right"><%= t("arena.backtests.index.final_value") %></th>
-            <th class="text-right"><%= t("arena.backtests.rounds.return") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.backtests.rounds.return") %></th>
             <th class="text-right"><%= t("arena.backtests.index.benchmark") %></th>
-            <th><%= t("arena.backtests.index.status") %></th>
+            <th class="hidden-mobile"><%= t("arena.backtests.index.status") %></th>
           </tr>
         </thead>
         <tbody>
           <% @backtests.each do |backtest| %>
+            <% period = arena_dates(backtest.starts_on, backtest.ends_on).upcase_first %>
+            <% status = tag.span(t("arena.backtests.statuses.#{backtest.display_status}"), class: "badge") %>
             <tr class="asset-table-row">
               <td class="arena-backtest-name">
                 <%= link_to backtest.strategy_label, arena_backtest_path(backtest) %>
                 <% if (rulebook = backtest.rulebook) %>
                   <span class="block text-xs text-muted"><%= arena_rulebook_universe(rulebook) %>. <%= arena_buy_sentence(rulebook) %></span>
                 <% end %>
+                <span class="hidden-desktop block text-xs text-muted mt-1">
+                  <%= period %>
+                  <% unless backtest.continuous? %>
+                    <span class="block"><%= t("arena.backtests.index.horizon") %><%= t("arena.colon") %><%= t("arena.horizons.#{backtest.horizon}") %></span>
+                  <% end %>
+                  <%= status unless backtest.status_succeeded? %>
+                </span>
               </td>
-              <td><%= t("arena.horizons.#{backtest.horizon}") %></td>
-              <td class="font-mono text-sm"><%= l(backtest.starts_on) %> → <%= l(backtest.ends_on) %></td>
-              <td class="font-mono text-sm text-right"><%= arena_money(backtest.final_value) %></td>
-              <td class="font-mono text-sm text-right <%= arena_return_class(backtest.total_return_pct&.to_f) %>">
+              <td class="hidden-mobile"><%= t("arena.horizons.#{backtest.horizon}") %></td>
+              <td class="hidden-mobile text-sm"><%= period %></td>
+              <td class="font-mono text-sm text-right">
+                <%= arena_money(backtest.final_value) %>
+                <% if backtest.total_return_pct %>
+                  <span class="hidden-desktop block text-xs <%= arena_return_class(backtest.total_return_pct.to_f) %>">
+                    <%= arena_pct(backtest.total_return_pct) %>
+                  </span>
+                <% end %>
+              </td>
+              <td class="font-mono text-sm text-right hidden-mobile <%= arena_return_class(backtest.total_return_pct&.to_f) %>">
                 <%= arena_pct(backtest.total_return_pct) %>
               </td>
               <td class="font-mono text-sm text-right"><%= arena_pct(backtest.benchmark_return_pct) %></td>
-              <td><span class="badge"><%= t("arena.backtests.statuses.#{backtest.display_status}") %></span></td>
+              <td class="hidden-mobile"><%= status %></td>
             </tr>
           <% end %>
         </tbody>

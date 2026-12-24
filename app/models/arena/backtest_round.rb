@@ -8,6 +8,9 @@ module Arena
 
     enum :status, Round::STATUSES.index_with { |status| status }, prefix: true
 
+    # An open round is valued at the last day of its test.
+    def closed_on = ends_on || backtest.data_through
+
     def to_param
       position.to_s
     end

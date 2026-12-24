@@ -1126,8 +1126,6 @@ fr:
     agent:
       backtest: "Tester cet agent sur le passé"
       back: "← Retour au classement"
-      started: "Démarré le"
-      ends: "Fin le"
       starting_cash: "Capital de départ"
       current_round: "Manche en cours"
       since: "Depuis le %{date}"

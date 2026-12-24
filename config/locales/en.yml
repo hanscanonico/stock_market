@@ -942,8 +942,6 @@ en:
     agent:
       backtest: "Backtest this agent"
       back: "← Back to leaderboard"
-      started: "Started"
-      ends: "Ends"
       starting_cash: "Starting cash"
       current_round: "Current round"
       since: "Since %{date}"

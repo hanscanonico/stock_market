@@ -370,7 +370,7 @@ RSpec.describe "Arena::Backtests" do
           .and include("The table stops on that day")
         expect(table).to eq([["", "Before", "This test"],
                              ["Settings", "—", "Sells at the first close 10% or more below the price paid"],
-                             ["Window", "2025-03-03 → 2025-03-28", "2025-03-03 → 2025-04-30"],
+                             ["Window", "Mar 3 to Mar 28, 2025", "Mar 3 to Apr 30, 2025"],
                              ["$100,000 became", "$112,000", "$90,000"],
                              ["Worst drop from a high", "0.00%", "-20.00%"]])
       end
@@ -387,7 +387,7 @@ RSpec.describe "Arena::Backtests" do
         get arena_backtest_path(backtest)
 
         expect(response.body).to include("The two tests cover different dates")
-        expect(table).to include(["Window", "2025-02-03 → 2025-03-28", "2025-03-03 → 2025-04-30"])
+        expect(table).to include(["Window", "Feb 3 to Mar 28, 2025", "Mar 3 to Apr 30, 2025"])
       end
 
       it "points to the returns per year between long tests that began on different days" do

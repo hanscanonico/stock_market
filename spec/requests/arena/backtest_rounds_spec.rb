@@ -23,8 +23,17 @@ RSpec.describe "Arena backtest round" do
     it "shows its figures and trades (#{language})", :aggregate_failures do
       get arena_backtest_round_path(backtest, 1), headers: { "Accept-Language" => language }
 
-      expect(texts(".card .font-mono")).to eq(summary)
+      expect(texts(".arena-stat-value")).to eq(summary)
       expect(texts("tbody td").last(4)).to eq(row)
     end
+  end
+
+  it "dates a round that was still open to the last day of its test" do
+    backtest.rounds.create!(position: 2, started_on: Date.new(2025, 3, 10), status: "open", starting_cash: 100_000,
+                            fees_paid: 0, trades_count: 0, trades: [])
+
+    get arena_backtest_round_path(backtest, 2)
+
+    expect(texts("h1 + p")).to eq(["Mar 10 to Mar 28, 2025 Open"])
   end
 end
