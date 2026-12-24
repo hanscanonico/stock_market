@@ -161,6 +161,9 @@ RSpec.describe "Stock screener", :js do
       it "disables the scan button and shows zero scans remaining", :aggregate_failures do
         expect(page).to have_button(I18n.t("screener.form.scan"), disabled: true)
         expect(page).to have_text(I18n.t("screener.scans_remaining", count: 0))
+
+        visit screeners_path(locale: :fr)
+        expect(page).to have_text("Aucun scan gratuit restant aujourd'hui")
       end
     end
   end

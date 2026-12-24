@@ -47,12 +47,12 @@ RSpec.describe "Days of 1%, 2% or more" do
     end
 
     it "opens from the list of statistics on the CAC 40 in French, without an average before a full year", :aggregate_failures do
-      seed("^FCHI", 2025 => full_year(1.5), 2026 => [2.5])
+      seed("^FCHI", 2025 => full_year(1.5), 2026 => [1.5])
       visit "/fr/market-statistics"
       within("main") { click_link "Séances de 1\u00A0%, 2\u00A0% ou plus" }
 
       expect(all("h2").first(2).map(&:text)).to eq(["CAC 40", "S&P 500"])
-      expect(summaries.first).to eq(["1 % ou plus en 2026, au 2 janvier 2026 : 1 séance.", "2 % ou plus en 2026, au 2 janvier 2026 : 1 séance."])
+      expect(summaries.first).to eq(["1 % ou plus en 2026, au 2 janvier 2026 : 1 séance.", "2 % ou plus en 2026, au 2 janvier 2026 : aucune séance."])
       expect(rows("CAC 40\u00a0: fréquence de ces séances").last).to eq("5 % ou plus | 0 | 0 | —")
       expect(rows("S&P 500\u00a0: fréquence de ces séances").last).to eq("5 % ou plus | 0 | 1 | 1 sur 1 001")
       expect(page).to have_link(href: "/fr/biggest-stock-moves", count: 2)

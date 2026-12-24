@@ -9,6 +9,7 @@ fr:
       description: "Les 100 plus grands ETF américains, leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris, combien battent le S&P 500, et la même chose pour chaque mois, chaque trimestre et chaque année depuis 2025."
     title: "Les 100 plus grands ETF américains en %{year}, et sur 1, 5 et 10 ans"
     ahead:
+      zero: "aucun des %{total} fonds n'a battu le S&P 500"
       one: "%{count} fonds sur %{total} a battu le S&P 500"
       other: "%{count} fonds sur %{total} ont battu le S&P 500"
     summary:

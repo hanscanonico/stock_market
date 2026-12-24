@@ -6,6 +6,7 @@ fr:
     title: "Les 100 plus grands ETF américains en %{period}"
     back: "← Les plus grands ETF aujourd'hui"
     ahead:
+      zero: "Aucun des %{total} fonds n'a battu le S&P 500, dont la performance a été de %{benchmark}."
       one: "%{count} fonds sur %{total} a battu le S&P 500, dont la performance a été de %{benchmark}."
       other: "%{count} fonds sur %{total} ont battu le S&P 500, dont la performance a été de %{benchmark}."
     median: "Performance médiane des fonds\u00a0: %{median}."

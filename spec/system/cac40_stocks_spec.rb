@@ -61,6 +61,13 @@ RSpec.describe "CAC 40 stocks" do
       expect(page).to have_link("Renault S.A.", href: "/fr/instruments/RNO.PA")
     end
 
+    it "says in words that no stock has risen, in French" do
+      Asset.find_by!(symbol: "OR.PA").asset_values.order(:date).last.update!(close: 90)
+      visit "/fr/cac-40-stocks"
+
+      expect(page).to have_text("Depuis le début de 2026, aucune des 3 actions n'a monté.")
+    end
+
     it "ranks by the year for a period it doesn't know" do
       visit cac40_stocks_path(period: "forever")
 

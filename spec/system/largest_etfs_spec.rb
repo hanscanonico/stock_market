@@ -75,6 +75,13 @@ RSpec.describe "Largest ETFs" do
       expect(page).to have_text("Les particuliers européens ne peuvent en général pas acheter ces fonds américains")
     end
 
+    it "says in words that no fund is ahead, in French" do
+      Asset.find_by!(symbol: "^SP500TR").asset_values.order(:date).last.update!(close: 500)
+      visit "/fr/largest-etfs"
+
+      expect(page).to have_text("Depuis le début de 2026, aucun des 4 fonds n'a battu le S&P 500, dont la performance est de")
+    end
+
     it "keeps its table if the index has no price", :aggregate_failures do
       Asset.find_by!(symbol: "^SP500TR").update!(current_price_date: nil)
       visit largest_etfs_path

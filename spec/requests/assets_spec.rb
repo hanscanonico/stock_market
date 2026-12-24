@@ -141,5 +141,11 @@ RSpec.describe "Assets" do
         )
       )
     end
+
+    it "writes the count in the singular once a French search finds nothing" do
+      get "/fr/instruments?search=qwerty"
+
+      expect(response.parsed_body.at_css(".search-results-header p").text).to eq('0 actif trouvé correspondant à "qwerty"')
+    end
   end
 end

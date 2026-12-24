@@ -6,6 +6,7 @@ fr:
     title: "Les actions du CAC 40 en %{period}"
     back: "← Les actions du CAC 40 aujourd'hui"
     summary:
+      zero: "Aucune des %{total} actions n'a monté. Performance médiane\u00a0: %{median}."
       one: "%{count} action sur %{total} a monté. Performance médiane\u00a0: %{median}."
       other: "%{count} actions sur %{total} ont monté. Performance médiane\u00a0: %{median}."
     index: "L'indice lui-même\u00a0: %{change}. Un fonds qui le suit, dividendes compris\u00a0: %{fund}."
