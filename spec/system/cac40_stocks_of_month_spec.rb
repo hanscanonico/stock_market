@@ -54,6 +54,9 @@ RSpec.describe "CAC 40 stocks of a finished month" do
     expect(page.html).to include("Performance médiane\u00a0:", "Depuis\u00a0:")
     expect(page).to have_link("Octobre", href: "/fr/cac-40-stocks/2026/10")
     expect(page).to have_link("Sanofi S.A.", href: "/fr/instruments/SAN.PA")
+
+    visit "/fr/cac-40-stocks/2025/01"
+    expect(page).to have_text("Aucune des 3 actions n'a monté. Performance médiane")
   end
 
   it "says nothing of the days since, while the month's last session is the newest", :aggregate_failures do

@@ -55,6 +55,13 @@ RSpec.describe "Largest ETFs of a finished month" do
     expect(page).to have_link("← Les plus grands ETF aujourd'hui", href: "/fr/largest-etfs")
   end
 
+  it "says in words that no fund beat the index, in French" do
+    fund_closing("^SP500TR", "S&P 500 with dividends reinvested", 90.0, 90.0, 95.0, 100.0, 96.96, 99.0, type: :index)
+    visit "/fr/largest-etfs/2025/01"
+
+    expect(page).to have_text("Aucun des 3 fonds n'a battu le S&P 500, dont la performance a été de")
+  end
+
   it "says nothing of funds left out on a month that has them all" do
     stub_const("LargestUsEtfs::SYMBOLS", %w[VOO XLK TLT])
     visit "/largest-etfs/2026/11"

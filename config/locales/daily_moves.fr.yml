@@ -11,9 +11,11 @@ fr:
     intro: "Le nombre de séances que chaque indice a finies en hausse ou en baisse d'au moins 1 %, 2 % ou 3 %, année par année, et la fréquence de ces séances. Ce nombre change beaucoup d'une année à l'autre. Tout est recompté après chaque séance."
     size: "%{size} % ou plus"
     now_html:
+      zero: "%{size} en %{year}, au %{date} : <strong>aucune séance</strong>. Une année moyenne en compte %{usual}."
       one: "%{size} en %{year}, au %{date} : <strong>1 séance</strong>. Une année moyenne en compte %{usual}."
       other: "%{size} en %{year}, au %{date} : <strong>%{count} séances</strong>. Une année moyenne en compte %{usual}."
     now_alone_html:
+      zero: "%{size} en %{year}, au %{date} : <strong>aucune séance</strong>."
       one: "%{size} en %{year}, au %{date} : <strong>1 séance</strong>."
       other: "%{size} en %{year}, au %{date} : <strong>%{count} séances</strong>."
     records: "Le plus de séances de %{size} en une année : %{most}, en %{most_year}. Le moins : %{fewest}, la dernière fois en %{fewest_year}."

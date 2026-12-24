@@ -247,6 +247,7 @@ fr:
         clear: "Effacer"
         submit: "Rechercher"
         results:
+          zero: "%{count} actif trouvé correspondant à \"%{query}\""
           one: "%{count} actif trouvé correspondant à \"%{query}\""
           other: "%{count} actifs trouvés correspondant à \"%{query}\""
         show_all: "Afficher tous les actifs"
@@ -1343,6 +1344,7 @@ fr:
     title: "Screener d'actions"
     subtitle: "Trouvez les actions, ETF, cryptos et autres actifs qui remplissent une condition sur un indicateur technique, comme un RSI sous 30."
     scans_remaining:
+      zero: "Aucun scan gratuit restant aujourd'hui"
       one: "%{count} scan gratuit restant aujourd'hui"
       other: "%{count} scans gratuits restants aujourd'hui"
     form:
