@@ -21,7 +21,8 @@ class EvaluateIndicatorAlertsJob < ApplicationJob
   end
 
   def answers
-    alerts = IndicatorAlert.active.includes(:user, :asset).reject(&:in_cooldown?)
+    alerts = IndicatorAlert.active.where(asset: Asset.recently_priced)
+                           .includes(:user, :asset).reject(&:in_cooldown?)
     Indicators::ConditionEvaluationService.answers(alerts.map { |alert| [alert, alert.asset] })
   end
 end

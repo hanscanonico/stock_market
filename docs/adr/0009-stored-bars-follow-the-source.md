@@ -78,5 +78,6 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
   truer; saved screeners may report matches the corrected bars create, once;
   the Arena ledger keeps its own trade prices, and no open position straddles a
   split.
-- Retired symbols stop syncing but keep their pages. Screeners skip assets with
-  no bar for 10 days, and the asset page dates the daily change by its session.
+- Retired symbols stop syncing but keep their pages. Screeners and alerts skip
+  assets with no bar for 10 days, and the asset page dates the daily change by
+  its session.
