@@ -1,0 +1,6 @@
+<%# locals: (sector:) %>
+<td>
+  <span class="sector-name"><%= Sectors::IndexPage.name_of(sector.symbol) %></span>
+  <%= coloured_return(sector.change) %>
+  <span class="period-table-note"><%= t("sectors.history.after", change: article_percent(sector.next_change)) if sector.followed? %></span>
+</td>

@@ -21,7 +21,7 @@ module GroupReturns
 
     def year = (session_date || Date.current).year
     def checked_on = members::CHECKED_ON
-    def missing_count = members::SYMBOLS.size - member_rows.size
+    def missing_count = symbols.size - member_rows.size
     def label(row) = row.name
 
     # Best first over the chosen period, then the assets without a price at its start.
@@ -35,11 +35,12 @@ module GroupReturns
 
     private
 
+    def symbols = members::SYMBOLS
     def changes = @changes ||= member_rows.filter_map { |row| row.returns[period] }
     def member_rows = result.rows
 
     def result
-      @result ||= Assets::GroupReturnsService.call(symbols: members::SYMBOLS)
+      @result ||= Assets::GroupReturnsService.call(symbols: symbols)
     end
   end
 end

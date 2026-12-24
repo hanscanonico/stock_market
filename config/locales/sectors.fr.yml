@@ -1,0 +1,40 @@
+fr:
+  sectors:
+    nav: "Secteurs du S&P 500"
+    seo:
+      title: "Secteurs du S&P 500 en %{year} : performances par année"
+      description: "Les 11 secteurs du S&P 500 classés par performance en %{year}, sur 1, 5 et 10 ans, et le meilleur et le pire secteur de chaque année depuis 1999."
+    llms_txt:
+      title: "Performances des secteurs du S&P 500"
+      description: "Les 11 secteurs du S&P 500, leur performance depuis le début de l'année, sur 1 an, 5 ans et 10 ans, dividendes compris, le meilleur et le pire secteur de chaque année depuis 1999, et ce que les deux ont fait l'année suivante."
+    title: "Les secteurs du S&P 500 en %{year}, et sur 1, 5 et 10 ans"
+    today: "Leurs variations du jour"
+    longer: "Leurs performances sur 1, 5 et 10 ans"
+    ahead:
+      zero: "aucun des %{total} secteurs n'a battu le S&P 500"
+      one: "%{count} secteur sur %{total} a battu le S&P 500"
+      other: "%{count} secteurs sur %{total} ont battu le S&P 500"
+    summary:
+      year_to_date: "Depuis le début de %{year}, %{ahead}, dont la performance est de %{benchmark}."
+      year: "En un an, %{ahead}, dont la performance est de %{benchmark}."
+      five_years: "En cinq ans, %{ahead}, dont la performance est de %{benchmark}."
+      ten_years: "En dix ans, %{ahead}, dont la performance est de %{benchmark}."
+    history:
+      title: "Le meilleur et le pire secteur de chaque année"
+      answer: "De %{first} à %{last}, le meilleur secteur d'une année a battu le S&P 500 l'année suivante %{best} fois sur %{total}, et le pire %{worst} fois sur %{total}. %{again}"
+      again:
+        zero: "Le meilleur secteur n'est jamais resté premier."
+        one: "Le meilleur secteur est resté premier une fois."
+        other: "Le meilleur secteur est resté premier %{count} fois."
+      after: "puis %{change}"
+      columns:
+        year: "Année"
+        best: "Meilleur"
+        worst: "Pire"
+        after: "puis l'année suivante"
+        benchmark: "S&P 500"
+    reading:
+      title: "Bien lire ces tableaux"
+      method: "Chaque secteur est l'un des onze fonds Select Sector SPDR, qui se partagent les entreprises du S&P 500. Les dividendes sont compris, pour les fonds comme pour l'indice, avant impôts. Les frais propres à chaque fonds sont déjà dans son cours. Les chiffres sur 5 et 10 ans sont cumulés, pas annuels. Un tiret signifie que le fonds est plus récent que la période. Les particuliers européens ne peuvent en général pas acheter ces fonds américains : notre guide des ETF explique pourquoi."
+      history: "Les neuf premiers fonds datent de décembre 1998. Celui de l'immobilier a suivi en octobre 2015 et celui des services de communication en juin 2018 : leurs premières années pleines sont 2016 et 2019. Ce dernier secteur a pris Alphabet et Meta à la technologie, Disney et Netflix à la consommation discrétionnaire."
+      chance: "Avec si peu d'années, ces décomptes ne disent rien de la suite."
