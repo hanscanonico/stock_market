@@ -37,6 +37,11 @@ RSpec.describe Articles::AverageCrossesService do
       expect(result.outcomes[:any].map { |outcome| [outcome.rises, outcome.total] }).to eq([[75, 138], [0, 75], [0, 0]])
     end
 
+    # 63 sessions on: 20% at best, 58.3% down at worst and 20.2% down on average.
+    it "gives the median change of any day" do
+      expect(result.outcomes[:any].map(&:change)).to match([be_within(0.001).of(9.091), be_within(0.001).of(-50), nil])
+    end
+
     it "gives the gap between the two averages at the last close", :aggregate_failures do
       expect(result.gap).to be_within(0.001).of(-34.146)
       expect(result.as_of).to eq(sessions.last)
