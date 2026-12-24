@@ -8,6 +8,7 @@ module StockAlerts
       def total = matches.size
       def shown = matches.first(SYMBOLS_SHOWN)
       def hidden_count = total - shown.size
+      def screen = Screeners::ReadyScreen::ALL.find { |ready| key == :"rsi_#{ready.key}" }
     end
 
     def self.build

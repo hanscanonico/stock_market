@@ -13,4 +13,7 @@
       <% end %>
     </p>
   <% end %>
+  <% if example.screen %>
+    <p class="text-sm mt-2"><%= link_to t("stock_alerts.now.#{example.screen.key}"), ready_screen_path(example.screen) %></p>
+  <% end %>
 </li>

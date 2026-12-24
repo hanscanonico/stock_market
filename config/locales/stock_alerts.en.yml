@@ -25,6 +25,9 @@ en:
     more: "and %{count} more"
     guide: "How to read it"
     set: "Set this alert on an asset you follow"
+    now:
+      oversold: "See the US stocks that closed below 30, at current prices"
+      overbought: "See the US stocks that closed above 70, at current prices"
     examples:
       rsi_oversold:
         title: "RSI falls below 30"

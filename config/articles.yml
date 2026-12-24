@@ -197,7 +197,7 @@ macd-indicator:
   category: technical_analysis
   slugs: { en: macd-indicator, fr: indicateur-macd }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-24
   related: [moving-averages-sma-vs-ema, rsi-indicator, golden-cross-death-cross, stock-screener-guide]
   instruments: [MSFT, AAPL, "^GSPC"]
 

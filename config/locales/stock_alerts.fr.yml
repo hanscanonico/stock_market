@@ -25,6 +25,9 @@ fr:
     more: "et %{count} de plus"
     guide: "Comment le lire"
     set: "Créer cette alerte sur un actif que vous suivez"
+    now:
+      oversold: "Voir les actions américaines qui ont clôturé sous 30, aux prix actuels"
+      overbought: "Voir les actions américaines qui ont clôturé au-dessus de 70, aux prix actuels"
     examples:
       rsi_oversold:
         title: "Le RSI passe sous 30"

@@ -187,11 +187,13 @@
 
 <p>Every instrument page has a free chart with full daily price history. Add the RSI from the indicator picker and it appears in its own pane with the 70 and 30 lines drawn. It opens on 14 sessions; to see it on 9, 21 or 25, tick that period and untick 14. Try it on the <%= link_to_instrument "^GSPC", "S&P 500" %> around April 2025 and you will see the index's RSI drop into the low 20s during the tariff sell-off, then jump back above 45 in a single session.</p>
 
-<p>To find oversold assets across the whole database instead of checking one chart at a time, use the screener: set the condition to "RSI 14 is below 30" and it returns every asset that matches on the latest close. It needs a free account. The <%= link_to_article "stock-screener-guide" %> walks through more examples.</p>
+<p>Two lists save you from checking one chart at a time, and need no account: the US stocks we follow that closed with an RSI <%= link_to "below 30", ready_screen_path("oversold-stocks") %> and <%= link_to "above 70", ready_screen_path("overbought-stocks") %>. During the session, they give the RSI at the current price and add stocks that have crossed the level since the close.</p>
 
-<p class="article-cta"><%= link_to "Scan for RSI below 30", screeners_path, class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to "See the oversold stocks", ready_screen_path("oversold-stocks"), class: "btn btn-primary" %></p>
 
-<p>If you follow one asset, an indicator alert emails you when its RSI crosses a level you choose, for example when bitcoin's RSI crosses below 30. Alerts are checked on each daily close. See <%= link_to_article "stock-alerts-technical-indicators" %> for setup ideas, or create one from the <%= link_to_alerts "indicator alerts page" %>. In the fake-money <%= link_to "Alpha Arena", alpha_arena_path %>, one of the rule-based house agents, Mean Reverter, buys RSI-oversold names, so you can watch the idea traded in public.</p>
+<p>For another level, another period or other assets, use the <%= link_to "screener", screeners_path %>: set the condition, such as "RSI 9 is below 20", and it returns every asset that matches on the latest close. It needs a free account. The <%= link_to_article "stock-screener-guide" %> walks through more examples.</p>
+
+<p>If you follow one asset, an indicator alert emails you when its RSI crosses a level you choose, for example when bitcoin's RSI crosses below 30. Alerts are checked on each daily close, and during the session if you ask. See <%= link_to_article "stock-alerts-technical-indicators" %> for setup ideas, or create one from the <%= link_to_alerts "indicator alerts page" %>. In the fake-money <%= link_to "Alpha Arena", alpha_arena_path %>, one of the rule-based house agents, Mean Reverter, buys RSI-oversold names, so you can watch the idea traded in public.</p>
 
 <h2 id="faq">FAQ</h2>
 

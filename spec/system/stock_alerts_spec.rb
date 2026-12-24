@@ -39,6 +39,14 @@ RSpec.describe "The page about stock alerts" do
       expect(page).to have_css("h1", text: "Alertes bourse par e-mail")
       expect(example("Le RSI passe sous 30")).to have_text("1 action la remplissait").and have_link("DROP", href: "/fr/instruments/DROP")
     end
+
+    it "leads to the lists of stocks past each level of the RSI", :aggregate_failures do
+      visit "/stock-alerts"
+      expect(page).to have_link("See the US stocks that closed above 70, at current prices", href: "/screeners/overbought-stocks")
+
+      click_link "See the US stocks that closed below 30, at current prices"
+      expect(page).to have_css("h1", text: "Oversold stocks: RSI below 30").and have_link("DROP")
+    end
   end
 
   context "with more stocks than fit" do
