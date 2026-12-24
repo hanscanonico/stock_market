@@ -8,9 +8,9 @@ RSpec.describe LiveQuotes::DayChart do
   let(:opening) { Time.utc(2026, 12, 23, 14, 30) }
   let(:closing) { opening + 6.5.hours }
 
-  def chart(prices, at: opening + (prices.size * 5).minutes, price: 105.0, from: opening, in_points: false, **)
+  def chart(prices, at: opening + (prices.size * 5).minutes, price: 105.0, from: opening, **)
     points = prices.each_with_index.map { |close, i| [(from + (i * 5).minutes).to_i, close] }
-    described_class.new(live_quote("AAPL", price: price, at: at, points: points, opens_at: opening, closes_at: closing, **), points: in_points)
+    described_class.new(live_quote("AAPL", price: price, at: at, points: points, opens_at: opening, closes_at: closing, **))
   end
 
   it "draws the prices over the whole session, and ends at the current one", :aggregate_failures do
@@ -38,12 +38,6 @@ RSpec.describe LiveQuotes::DayChart do
 
   it "keeps the previous close in the box" do
     expect(chart([101.0, 103.0, 102.0], price: 105.0, previous_close: 110.0)).to have_attributes(previous_close_height: 0.0)
-  end
-
-  it "changes as the figure beside it, in points for a rate", :aggregate_failures do
-    expect(chart([4.5] * 3, price: 4.41, previous_close: 4.5).change).to eq(-2.0)
-    expect(chart([4.5] * 3, price: 4.41, previous_close: 4.5, in_points: true).change).to eq(-0.09)
-    expect(chart([5.0] * 3, price: 5.004, previous_close: 5.0, in_points: true).change).to eq(0)
   end
 
   it "keeps a calm day in the middle of its box, and fills it from a move of 0.4%", :aggregate_failures do

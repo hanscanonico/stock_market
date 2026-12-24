@@ -74,7 +74,7 @@ module LiveQuotes
     def day_chart
       return @day_chart if defined?(@day_chart)
 
-      @day_chart = (drawable(DayChart.new(@quote, points: asset.rate?)) if same_session?)
+      @day_chart = (drawable(DayChart.new(@quote, change: change || 0)) if same_session?)
     end
 
     def week_chart = (drawable(WeekChart.new(@quote, @week, points: asset.rate?)) if @quote && @week)

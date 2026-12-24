@@ -12,11 +12,14 @@ module LiveQuotes
     # Small charts have room for the low and the high of every half-hour.
     SKETCHED = 6
 
+    attr_reader :change
+
     delegate :previous_close, :price, to: :@quote
 
-    def initialize(quote, points: false)
+    # +change+ is the one written beside the chart: once the close is stored, no longer the quote's own.
+    def initialize(quote, change: 0)
       @quote = quote
-      @in_points = points
+      @change = change
     end
 
     def period = :day
@@ -45,7 +48,6 @@ module LiveQuotes
 
     def previous_close_height = height_of(previous_close)
     def first_price = prices.first
-    def change = (@in_points ? price - previous_close : ((price / previous_close) - 1) * 100).round(2)
     def starts_at = at_exchange(span.begin)
     def ends_at = at_exchange(span.end)
 
