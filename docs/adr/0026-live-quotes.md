@@ -68,8 +68,8 @@ many requests could get the server refused.
   are 5 minutes old, and the line always ends at the current price. The session's line stays beside its
   daily close until the next session.
 - **US stocks and ETFs show their last trade outside the session**, with its time and its change from the
-  close, below the closing price. It comes with the session's prices, for no more requests, and is asked
-  for once a minute. The chart, the day's range and every other figure leave it out.
+  close, below the closing price. It comes in the request for the session's prices, which an open page then
+  makes once a minute instead of every 10. The chart, the day's range and every other figure leave it out.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
 
 ## Consequences
