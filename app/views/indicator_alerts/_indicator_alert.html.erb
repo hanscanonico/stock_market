@@ -2,27 +2,10 @@
   <div class="alert-row-left">
     <%= link_to indicator_alert.asset.symbol, instrument_path(indicator_alert.asset), class: "font-semibold" %>
     <span class="text-muted text-sm"><%= indicator_alert.asset.processed_name %></span>
+    <%= render "indicator_alerts/price", indicator_alert: indicator_alert, live: list.price_of(indicator_alert.asset) %>
     <span class="alert-condition text-sm"><%= alert_condition_summary(indicator_alert) %></span>
     <span class="text-muted text-sm"><%= alert_current_values(current_values.for(indicator_alert)) %></span>
   </div>
 
-  <div class="alert-row-right flex items-center gap-3">
-    <% if indicator_alert.last_triggered_at %>
-      <span class="text-xs text-muted"><%= t("alerts.last_triggered", time: time_ago_in_words(indicator_alert.last_triggered_at)) %></span>
-    <% end %>
-
-    <span class="badge <%= indicator_alert.active? ? "badge-success" : "badge-info" %>">
-      <%= indicator_alert.active? ? t("alerts.status.active") : t("alerts.status.paused") %>
-    </span>
-
-    <%= button_to toggle_indicator_alert_path(indicator_alert), method: :patch, class: "btn btn-outline btn-sm",
-                                                                autofocus: local_assigns[:autofocus], data: { turbo_stream: "" } do %>
-      <%= indicator_alert.active? ? t("alerts.actions.pause") : t("alerts.actions.resume") %>
-    <% end %>
-
-    <%= button_to indicator_alert_path(indicator_alert), method: :delete, class: "btn btn-outline btn-sm btn-danger",
-                                                         data: { turbo_confirm: t("alerts.actions.confirm_delete"), turbo_stream: "" } do %>
-      <%= t("alerts.actions.delete") %>
-    <% end %>
-  </div>
+  <%= render "indicator_alerts/actions", indicator_alert: indicator_alert %>
 </div>

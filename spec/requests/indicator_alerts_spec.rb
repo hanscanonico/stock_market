@@ -89,6 +89,24 @@ RSpec.describe "IndicatorAlerts" do
       expect(lines).to eq(["On Dec 21, 2026: SMA (20) has no value yet", "No prices yet"])
     end
 
+    context "with live prices" do
+      include_context "with live quotes"
+
+      it "shows the price of the moment in each alert, and says closes are what is checked", :aggregate_failures do
+        seed(asset)
+        create_list(:indicator_alert, 2, user: user, asset: asset, indicator_kind: "sma", period: 20, threshold: 200)
+        publish(live_quote("AAPL", price: 131.58, previous_close: 129.0))
+        get indicator_alerts_path, headers: { "Sec-Fetch-Dest" => "document" }
+
+        prices = response.parsed_body.css(".alert-row .asset-table-price, .alert-row .asset-table-change")
+        expect(prices.map { |price| price.text.squish }).to eq(["$131.58 Live", "▲ +2.00%"] * 2)
+        expect(prices.pluck("id").uniq.size).to eq(4)
+        expect(response.body).to include("Alerts are checked on daily closes, not during the session.",
+                                         'data-live-quotes-url-value="/live-prices?symbols=AAPL"')
+        expect(lines).to all(eq("On Dec 21, 2026: SMA (20) at 119.5"))
+      end
+    end
+
     it "reads the prices of every alert at once" do
       seed(asset)
       create(:indicator_alert, user: user, asset: asset)
@@ -322,6 +340,14 @@ RSpec.describe "IndicatorAlerts" do
 
       expect(response).to redirect_to(indicator_alerts_path)
       expect(alert.reload).not_to be_active
+    end
+
+    it "answers with the badge and the buttons only, so the price beside them keeps following", :aggregate_failures do
+      alert = create(:indicator_alert, user: user)
+      patch toggle_indicator_alert_path(alert), as: :turbo_stream
+
+      expect(response.parsed_body.css("turbo-stream").pluck("target")).to eq(["actions_indicator_alert_#{alert.id}"])
+      expect(response.body).to include("Paused")
     end
   end
 

@@ -10,7 +10,10 @@
     <p class="text-muted"><%= t("alerts.index.empty") %></p>
   <% else %>
     <div id="indicator_alerts">
-      <%= render @indicator_alerts, current_values: @current_values %>
+      <p class="text-muted text-sm"><%= t("alert_values.checked") %> <%= list_price_note(@list) %></p>
+      <%= tag.div(**live_list_attributes(@list)) do %>
+        <%= render @indicator_alerts, current_values: @current_values, list: @list %>
+      <% end %>
     </div>
     <%= render "shared/pager", pagy: @pagy, id: "alerts-nav" %>
   <% end %>

@@ -23,7 +23,9 @@ RSpec.describe "Live prices in lists" do
 
   def updates(path)
     get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
-    response.parsed_body.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").inner_html.gsub(/<[^>]+>/, " ").squish] }
+    response.parsed_body.css("turbo-stream").to_h do |stream|
+      [stream["targets"][/\A\[id\$=(.+)\]\z/, 1], stream.at_css("template").inner_html.gsub(/<[^>]+>/, " ").squish]
+    end
   end
 
   def followed_symbols
