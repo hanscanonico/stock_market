@@ -19,8 +19,8 @@ class ScreenersController < ApplicationController
   private
 
   def show_ready_screens
-    @list = @screener.ready_list
-    ask_as_the_page_opens { ask_for_list(@list) }
+    @previews = Screeners::ReadyPreviews.build
+    ask_as_the_page_opens { ask_for_list(@previews) }
   end
 
   def show_results

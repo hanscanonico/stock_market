@@ -35,6 +35,7 @@ RSpec.describe "robots.txt" do
                   live_simulation_path, live_simulation_path(locale: :fr),
                   live_alerts_path, live_alerts_path(locale: :fr),
                   live_screen_path, live_screen_path(locale: :fr),
+                  live_ready_screens_path, live_ready_screens_path(locale: :fr),
                   live_current_markets_path, live_current_markets_path(locale: :fr))
   end
 

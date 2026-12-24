@@ -130,12 +130,48 @@ RSpec.describe "Screens at current prices" do
     end
   end
 
-  it "follows both ready-made screens of the screener's front page together", :aggregate_failures do
-    get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
+  describe "the screener's front page" do
+    it "asks for the prices of both ready-made screens together", :aggregate_failures do
+      get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
 
-    expect(rows.map(&:first)).to eq(%w[DOWN UP])
-    expect(followed).to eq("/live-prices?symbols=DOWN%2CUP")
-    expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN UP]])
+      expect(rows.map(&:first)).to eq(%w[DOWN UP])
+      expect(followed).to eq("/live-screens")
+      expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN UP]])
+    end
+
+    it "shows each RSI at the current price, by its own screen's threshold", :aggregate_failures do
+      publish(live_quote("DOWN", price: 63.05, previous_close: 61.0), live_quote("UP", price: 133.0, previous_close: 139.0))
+      get "/screeners"
+
+      expect(rows.pluck(2)).to match(["0.00 Now 13.62", /\A100\.00 Now \d\d\.\d\d, no longer a match\z/])
+      expect(response.body).to include("During the session, the line under each RSI gives it at the current price.")
+    end
+
+    it "refreshes the prices and the RSI of both", :aggregate_failures do
+      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0), live_quote("UP", price: 140.0, previous_close: 139.0))
+      get "/fr/live-screens", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      texts = response.parsed_body.css("turbo-stream").map { |stream| stream.at_css("template").text.squish }
+
+      expect(texts).to include("$67.00 En direct", "Actuel 31.58, hors critère", "$140.00 En direct", "Actuel 100.00")
+      expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+    end
+
+    it "keeps the closes with the feature switched off", :aggregate_failures do
+      Flipper.disable(:live_quotes)
+      get "/screeners"
+
+      expect(rows.pluck(2)).to eq(["0.00", "100.00"])
+      expect(followed).to be_nil
+      expect(response.body).not_to include("During the session")
+    end
+
+    it "asks for nothing without a match", :aggregate_failures do
+      Asset.where(symbol: %w[DOWN UP]).destroy_all
+      get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
+
+      expect(followed).to be_nil
+      expect(enqueued_jobs).to be_empty
+    end
   end
 
   describe "a member's scan" do
