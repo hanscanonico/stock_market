@@ -14,10 +14,10 @@ module ScreenersHelper
      (t("screen_values.rsi_note") if values_now&.followed?)].compact.join(" ")
   end
 
-  def new_matches_link(new_matches)
+  def new_matches_link(new_matches, text: "new_matches.link")
     return if new_matches.rows.empty?
 
-    link_to t("new_matches.link", count: new_matches.rows.size), "#new_matches", data: { turbo: false }
+    link_to t(text, count: new_matches.rows.size), "#new_matches", data: { turbo: false }
   end
 
   def no_new_matches(new_matches) = t(new_matches.started? ? "new_matches.none" : "new_matches.closed")

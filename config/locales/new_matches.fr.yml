@@ -13,6 +13,9 @@ fr:
       other: "Pendant la séance, nous les cherchons toutes les cinq minutes parmi les %{count} actions dont le RSI en était le plus proche."
     scan:
       title: "Nouveaux depuis la dernière clôture"
+      link:
+        one: "Voir celui qui s'y ajoute depuis"
+        other: "Voir les %{count} qui s'y ajoutent depuis"
       body: "Les actifs qui remplissent votre condition au prix actuel, mais pas à la dernière clôture."
       watched:
         one: "Pendant la séance, nous regardons toutes les cinq minutes celui qui en était le plus proche."

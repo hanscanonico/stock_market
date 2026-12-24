@@ -16,7 +16,10 @@
 
       <%= render "save_form", screener: screener %>
 
-      <p class="text-muted text-sm mt-3 mb-3"><%= screen_results_note(results, scan.list, scan.values_now) %></p>
+      <p class="text-muted text-sm mt-3 mb-3">
+        <%= screen_results_note(results, scan.list, scan.values_now) %>
+        <span id="new_matches_link"><%= new_matches_link(scan.new_matches, text: "new_matches.scan.link") %></span>
+      </p>
       <div class="assets-table-container instrument-list">
         <table class="assets-table">
           <thead>

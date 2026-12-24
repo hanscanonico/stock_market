@@ -72,14 +72,16 @@ RSpec.describe "The matches of a screen at the current price", :js do
     emulate_width(320)
     login_as(create(:user, locale: "fr"), scope: :user)
     visit screeners_path(locale: :fr, category: "stock", indicator_kind: "rsi", period: 14, output: "value",
-                         comparator: "crosses_below", threshold: 30)
-    expect(page).to have_text("Aucun actif")
+                         comparator: "is_below", threshold: 30)
+    expect(match).to have_text("$61.00")
     expect(find_by_id("new_matches")).to have_text("Affichés pendant l'ouverture de leurs marchés").and have_no_text("LATE")
 
     publish(live_quote("LATE", price: late.current_price - 15, previous_close: late.current_price))
     price_moves_to(63.05)
     expect(find_by_id("new_matches")).to have_css(".asset-table-row", text: "LATE")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
+    click_link "Voir celui qui s'y ajoute depuis"
+    expect(page).to have_css("#new_matches:target").and have_css(".asset-table-row", text: "DOWN")
   end
 
   it "follow the price in a member's scan, on a 320 px phone in French", :aggregate_failures do

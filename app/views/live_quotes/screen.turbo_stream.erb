@@ -1,4 +1,5 @@
 <%= render "live_quotes/screen_rows", list: @list, values_now: @values_now %>
 <% if @scan && @scan.new_matches.symbols.any? %>
+  <%= turbo_stream.update "new_matches_link", new_matches_link(@scan.new_matches, text: "new_matches.scan.link"), method: :morph %>
   <%= turbo_stream.update "new_matches", method: :morph, partial: "screeners/new_matches", locals: { new_matches: @scan.new_matches } %>
 <% end %>
