@@ -3,9 +3,12 @@
 require "rails_helper"
 
 RSpec.describe "Markets today", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   include_context "with live quotes"
 
   before do
+    travel_to(Time.utc(2026, 12, 23, 17))
     %w[^GSPC ^N225 ^GSPTSE].each { |symbol| create(:index, symbol: symbol, currency: "USD", current_price: 60_196.63, daily_change_percent: -10.42, current_price_date: 2.days.ago.to_date) }
     create(:etf, symbol: "XLC", currency: "USD", current_price: 116.62, daily_change_percent: 1.21, current_price_date: 2.days.ago.to_date)
     create(:crypto, symbol: "BTC-USD", currency: "USD", current_price: 104_321.25, daily_change_percent: 1.5, current_price_date: 2.days.ago.to_date)
