@@ -346,6 +346,15 @@
   text-transform: none;
 }
 
+.assets-table.arena-matrix th,
+.assets-table.arena-matrix td {
+  padding-inline: var(--space-2);
+}
+
+.assets-table.arena-matrix td {
+  font-size: var(--font-size-xs);
+}
+
 .arena-horizon-links {
   display: block;
   font-size: var(--font-size-xs);
