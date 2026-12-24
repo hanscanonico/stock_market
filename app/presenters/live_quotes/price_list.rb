@@ -29,7 +29,7 @@ module LiveQuotes
 
     # While a quote is on its way, rows without one are left out: the page keeps what it shows until it comes.
     def known_prices
-      awaited, known = followed.partition(&:without_quote?)
+      awaited, known = followed.partition(&:quote_awaited?)
       Board.expected?(*awaited.map { |price| price.asset.symbol }) ? known : followed
     end
 

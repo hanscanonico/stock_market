@@ -34,6 +34,16 @@ RSpec.describe Arena::LiveStandings do
     expect(returns).to eq(bold.id => 20.0, steady.id => 4.0)
   end
 
+  it "doesn't wait for a holding that is no longer quoted", :aggregate_failures do
+    deal = AssetTakeover.new(symbol: "STDY", closed_on: tuesday, cash_per_share: 104)
+    stub_const("AssetTakeover::REGISTRY", { "STDY" => deal })
+    publish(live_quote("SPY", price: 505.0, previous_close: 510.0), live_quote("BOLD", price: 120.0, previous_close: 101.0))
+
+    expect(live).to have_attributes(known?: true, awaited?: false, stale_symbols: [])
+    expect(live.next_update).to be >= 60
+    expect(returns).to eq(bold.id => 20.0, steady.id => 4.0)
+  end
+
   it "doesn't mix current prices and closes while the source is left alone", :aggregate_failures do
     publish(live_quote("SPY", price: 505.0, previous_close: 510.0))
     LiveQuotes::Board.pause(1.minute)

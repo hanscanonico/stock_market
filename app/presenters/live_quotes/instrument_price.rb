@@ -38,6 +38,9 @@ module LiveQuotes
 
     def without_quote? = @quote.nil?
 
+    # A symbol that is no longer quoted is never asked for, so nothing would end the wait.
+    def quote_awaited? = without_quote? && !asset.retired?
+
     def price = quoted? ? @quote.price : asset.current_price
     def status = quoted? ? @quote.status(@now) : :daily
     def moving? = %i[live delayed].include?(status)
