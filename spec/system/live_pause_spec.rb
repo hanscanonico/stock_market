@@ -116,6 +116,8 @@ RSpec.describe "Pausing live prices", :js do
     visit instruments_path(search: "a")
     from_another_tab('localStorage.setItem("live_prices", "paused")')
     within("footer") { expect(page).to have_button("Resume updates") }
+    page.refresh
+    within("footer") { expect(page).to have_button("Resume updates").and have_no_button("Pause updates") }
   end
 
   describe "the place of its button" do
@@ -138,6 +140,18 @@ RSpec.describe "Pausing live prices", :js do
       visit instrument_path("AAPL")
       expect(page).to have_text("Pre-market $101.00")
       expect_one_in("main")
+    end
+
+    it "is beside the prices of the pages made of them", :aggregate_failures do
+      user = create(:user)
+      create(:watchlist_item, user: user, asset: Asset.find_by!(symbol: "AAPL"))
+      create(:index, symbol: "^GSPC", current_price: 100, current_price_date: Date.new(2026, 12, 22))
+      login_as(user, scope: :user)
+
+      [root_path, current_markets_path, watchlist_path].each do |path|
+        visit path
+        expect_one_in("main")
+      end
     end
 
     it "is the footer on the other pages that follow prices, and nowhere without them", :aggregate_failures do

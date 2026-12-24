@@ -31,6 +31,17 @@ RSpec.describe "Prices paused by their reader" do
     expect(next_update).to eq("0")
   end
 
+  it "are no longer called live in the strip of markets, the guides and the movers either", :aggregate_failures do
+    create(:index, symbol: "^GSPC", current_price: 100, current_price_date: Date.new(2026, 12, 22))
+    publish(live_quote("^GSPC", price: 102.5), live_quote("AAPL", price: 102.5))
+    LiveQuotes::MoversBoard.write(market_movers(gainers: [market_mover("AAPL")]))
+
+    ["/live-markets", "/live-snapshot?symbols=AAPL", "/live-movers"].each do |path|
+      expect(ask(path)).to include("Paused"), path
+      expect(response.parsed_body.css(".live-quote-status").map { |status| status["class"][/is-\w+/] }).to eq(["is-paused"]), path
+    end
+  end
+
   it "are waited for" do
     ask("/instruments/AAPL/live-quote")
 
