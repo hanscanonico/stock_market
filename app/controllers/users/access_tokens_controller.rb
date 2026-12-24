@@ -16,7 +16,7 @@ module Users
         redirect_to users_access_tokens_path, status: :see_other
       else
         @page = assistants_page(token: token)
-        render :index, status: :unprocessable_content
+        render :index, status: :unprocessable_content, formats: :html
       end
     end
 

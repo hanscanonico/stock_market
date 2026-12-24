@@ -60,6 +60,16 @@ RSpec.describe "A wrong address" do
     end
   end
 
+  it "answers the same page to an address ending in .turbo_stream", :aggregate_failures do
+    allow(Sentry).to receive(:capture_exception)
+
+    get "/fr/nope.turbo_stream"
+
+    expect(response).to have_http_status(:not_found)
+    expect(html.at_css("html")["lang"]).to eq("fr")
+    expect(Sentry).not_to have_received(:capture_exception)
+  end
+
   it "names the symbol and the assets it may have meant", :aggregate_failures do
     create(:stock, symbol: "AAPL", name: "Apple Inc.")
 

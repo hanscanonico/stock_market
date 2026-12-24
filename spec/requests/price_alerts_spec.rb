@@ -22,6 +22,13 @@ RSpec.describe "Price alerts" do
   def page_text = response.parsed_body.at_css("main").text.squish
 
   describe "setting one" do
+    it "answers a refused price in HTML, whatever format is asked for", :aggregate_failures do
+      post price_alerts_path, params: { price_alert: { asset_id: apple.id, price: "" } }, headers: { "Accept" => "application/json" }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.media_type).to eq("text/html")
+    end
+
     it "waits for a rise from the current price, not from the last close", :aggregate_failures do
       publish(live_quote("AAPL", price: 352.0, previous_close: 341.0))
       set("350")
