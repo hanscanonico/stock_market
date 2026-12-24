@@ -30,8 +30,8 @@ module Rack
       req.ip if req.posts_to?("/users")
     end
 
-    throttle("password_resets/ip", limit: 5, period: 1.minute) do |req|
-      req.ip if req.posts_to?("/users/password")
+    throttle("account_emails/ip", limit: 5, period: 1.minute) do |req|
+      req.ip if %w[/users/password /users/confirmation /users/unlock].any? { |page| req.posts_to?(page) }
     end
 
     throttle("consent_choices/ip", limit: 10, period: 1.minute) do |req|

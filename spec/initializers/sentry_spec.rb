@@ -78,6 +78,10 @@ RSpec.describe "config/initializers/sentry.rb" do
     end
   end
 
+  it "sends no argument of a job, such as the link of an account's email" do
+    expect(Sentry.configuration.data_collection.queues).to be(false)
+  end
+
   it "keeps Sentry off Rails.error, which repeats request errors the middleware already sent" do
     expect(Sentry.configuration.rails.register_error_subscriber).to be(false)
   end
