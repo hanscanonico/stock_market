@@ -1,6 +1,10 @@
-<%# In the page rather than in a file, so that a reader of the dark version never sees the light one first. %>
+<%# In the page rather than in a file, so that a reader of the dark version never sees the light one first.
+    A contrast theme of the system decides alone: it replaces every colour but those of the drawings. %>
 <script nonce="<%= content_security_policy_nonce %>">
   try {
-    if (localStorage.getItem("theme") === "dark") document.documentElement.dataset.theme = "dark"
+    const dark = matchMedia("(forced-colors: active)").matches
+      ? matchMedia("(prefers-color-scheme: dark)").matches
+      : localStorage.getItem("theme") === "dark"
+    if (dark) document.documentElement.dataset.theme = "dark"
   } catch {}
 </script>
