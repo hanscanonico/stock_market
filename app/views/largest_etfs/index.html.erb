@@ -9,7 +9,7 @@
     <% @page.years.each do |year| %>
       <p class="mt-2"><%= link_to t("largest_etf_periods.title", period: year), largest_etf_year_path(year) %></p>
     <% end %>
-    <% if @page.benchmark && @page.compared.positive? %>
+    <% if @page.summary? %>
       <p class="mt-4">
         <%= t("largest_etfs.summary.#{@page.period}", year: @page.year,
                                                       ahead: t("largest_etfs.ahead", count: @page.ahead, total: @page.compared),

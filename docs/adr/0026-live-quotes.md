@@ -104,9 +104,12 @@ many requests could get the server refused.
   without it, until the night, when its closes are adjusted. A price dated after
   the period is left out, and finished ones keep to closes. Each gets its page after its first session, until when its
   address leads to the year.
-- **`/cac-40-stocks` carries its returns on to the current prices, in the order of the last close.** Prices come after
-  the page, and a new order would move the rows under a reader's eyes. From January 1 to the first closes of the year,
-  it stays on the closes: its first column is that of the year that ended.
+- **`/cac-40-stocks` and `/sp-500-sectors` carry their returns on to the current prices, in the order of the last
+  close.** Prices come after the page, and a new order would move the rows under a reader's eyes. From January 1 to
+  the first closes of the year, they stay on the closes: their first column is that of the year that ended.
+  Sectors are compared with their index only at prices of the same day. On the day a dividend comes off a price, a
+  return lacks it until the close, as only closes are adjusted: both pages say so. `/largest-etfs` stays on closes, as
+  its 100 funds would take five requests.
 - **The ready-made screens add the stocks that come to match during the session**, among the 100 whose RSI was nearest
   to the threshold at the close. Over the 60 sessions before this decision, they held 91 to 94% of the stocks that
   crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other

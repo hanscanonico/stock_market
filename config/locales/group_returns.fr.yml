@@ -1,6 +1,8 @@
 fr:
   group_returns:
     session: "À la clôture du %{date}. Les cours peuvent être différés."
+    order: "L'ordre est celui de la clôture du %{date}."
+    ex_dividend: "Le jour où un dividende est détaché d'un cours, les performances ne le comptent qu'une fois la clôture du jour enregistrée."
     periods:
       year_to_date: "%{year}"
       year: "1 an"

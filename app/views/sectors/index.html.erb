@@ -3,17 +3,15 @@
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("sectors.title", year: @page.year) %></h1>
   <% if @page.rows.any? %>
-    <p class="text-muted text-sm mt-1"><%= t("group_returns.session", date: l(@page.session_date, format: :session)) %></p>
+    <p class="text-muted text-sm mt-1"><%= group_prices_note(@page) %></p>
     <p class="mt-2"><%= link_to t("sectors.today"), current_markets_path(anchor: "sectors") %></p>
-    <% if @page.benchmark && @page.compared.positive? %>
-      <p class="mt-4">
-        <%= t("sectors.summary.#{@page.period}", year: @page.year,
-                                                 ahead: t("sectors.ahead", count: @page.ahead, total: @page.compared),
-                                                 benchmark: group_percent(@page.benchmark, @page.period)) %>
-      </p>
+    <% if @page.summary? %>
+      <p class="mt-4" id="group_summary"><%= render @page.summary, page: @page %></p>
     <% end %>
 
-    <%= render "group_returns/table", page: @page %>
+    <%= tag.div(**live_group_attributes(@page)) do %>
+      <%= render "group_returns/table", page: @page %>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
@@ -48,6 +46,9 @@
   <h2 class="text-xl font-semibold mt-6"><%= t("sectors.reading.title") %></h2>
   <% %w[method history chance].each do |note| %>
     <p class="mt-2"><%= t("sectors.reading.#{note}") %></p>
+  <% end %>
+  <% if @page.now %>
+    <p class="mt-2"><%= t("group_returns.ex_dividend") %></p>
   <% end %>
   <ul class="mt-4">
     <li class="mt-1"><%= link_to t("largest_etfs.nav"), largest_etfs_path %></li>
