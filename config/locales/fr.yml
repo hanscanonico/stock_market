@@ -1499,7 +1499,6 @@ fr:
         current_password: "Mot de passe actuel"
         email: "E-mail"
         password: "Mot de passe"
-        password_confirmation: "Confirmation du mot de passe"
         remember_me: "Rester connecté"
       indicator_alert:
         cooldown_hours: "Le temps entre deux alertes"

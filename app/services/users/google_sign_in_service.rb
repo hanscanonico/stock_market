@@ -52,7 +52,7 @@ module Users
     # An account signs in with Google or with a password, never both: the old password stops working.
     def become_google_account(user)
       password = Devise.friendly_token(32)
-      user.update!(google_uid: @uid, password:, password_confirmation: password)
+      user.update!(google_uid: @uid, password:)
     end
 
     def sign_up

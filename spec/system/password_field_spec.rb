@@ -10,7 +10,6 @@ RSpec.describe "A password being typed", :js do
     fill_in "Password", with: "Walnut-42"
   end
 
-  def field = find_by_id("user_password")
   def size_of(id) = page.evaluate_script("(({ offsetWidth, offsetHeight }) => [offsetWidth, offsetHeight])(document.getElementById('#{id}'))")
 
   it "is shown and hidden again by the button beside it, which says so", :aggregate_failures do
@@ -18,12 +17,12 @@ RSpec.describe "A password being typed", :js do
     expect(size.last).to eq(size_of("user_email").last)
 
     click_button "Show"
-    expect(field).to have_attributes(value: "Walnut-42").and(satisfy { |shown| shown[:type] == "text" })
+    expect(page).to have_field("Password", with: "Walnut-42", type: "text")
     expect(page).to have_css(".password-field button", exact_text: "Hide password", normalize_ws: true).and have_css("[role=status]", text: "Your password is visible")
     expect(size_of("user_password")).to eq(size)
 
     click_button "Hide"
-    expect(field[:type]).to eq("password")
+    expect(page).to have_field("Password", type: "password")
     expect(page).to have_css(".password-field button", exact_text: "Show password", normalize_ws: true).and have_css("[role=status]", text: "Your password is hidden")
   end
 

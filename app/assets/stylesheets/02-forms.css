@@ -249,26 +249,15 @@
   border-radius: var(--input-border-radius) 0 0 var(--input-border-radius);
 }
 
-.input-group .form-input:last-child {
+.input-group .form-input:last-child,
+.input-group > .btn {
   border-radius: 0 var(--input-border-radius) var(--input-border-radius) 0;
 }
 
 .input-group > .btn {
   border-color: var(--input-border-color);
   border-left: 0;
-  border-radius: 0 var(--input-border-radius) var(--input-border-radius) 0;
 }
-
-/* One word over the other: the field keeps its width. */
-.password-field > .btn { display: grid; }
-
-.password-field :is(.to-show, .to-hide) { grid-area: 1 / 1; }
-
-.password-field > [type="password"] + .btn .to-hide,
-.password-field > [type="text"] + .btn .to-show { visibility: hidden; }
-
-/* Edge's own button to show a password. */
-.password-field ::-ms-reveal { display: none; }
 
 .input-group-addon {
   display: flex;
