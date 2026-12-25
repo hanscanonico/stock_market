@@ -2,7 +2,7 @@
 <tr class="asset-table-row" id="<%= group_row_id(row) %>">
   <td class="asset-table-name"><%= link_to page.label(row), instrument_path(row.symbol), class: "row-link" %></td>
   <td class="asset-table-price">
-    <%= article_money(row.price, row.currency, precision: 2) %>
+    <%= listed_price(page.now&.price_of(row.symbol), article_money(row.price, row.currency, precision: 2)) %>
     <% if (change = page.now&.day_change(row.symbol)) %>
       <span class="text-xs <%= change_direction(change) %>"><%= article_percent(change, precision: 2) %></span>
     <% end %>

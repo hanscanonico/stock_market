@@ -3,7 +3,7 @@
     <li>
       <%= link_to instrument_path(live.asset.symbol), class: "market-strip-item" do %>
         <span class="market-strip-name"><%= market_name(live.asset) %></span>
-        <span class="market-strip-price"><%= instrument_price(live.asset, live.price) %></span>
+        <%= live_price(live, class: "market-strip-price") %>
         <%= render "live_quotes/day_line", chart: live.day_chart %>
         <span class="market-strip-state">
           <% if live.change %>

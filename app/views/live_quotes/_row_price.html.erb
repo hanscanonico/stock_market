@@ -1,5 +1,5 @@
 <% if live.price %>
-  <%= instrument_price(live.asset, live.price) %>
+  <%= live_price(live) %>
   <%= render "live_quotes/price_state", live: live %>
 <% else %>
   <span class="text-muted">—</span>

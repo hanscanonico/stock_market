@@ -4,7 +4,7 @@
     <% if extended.futures? %>
       <%= t("live_quotes.extended.change", change: signed_change(live.extended_change)) %>
     <% else %>
-      <span class="extended-hours-price"><%= instrument_price(live.asset, extended.price) %></span>
+      <%= live_price(live, extended.price, class: "extended-hours-price") %>
       (<span class="<%= change_direction(live.extended_change) %>"><%= signed_change(live.extended_change) %></span>)
     <% end %>
     · <%= live_quote_clock(extended.at.in_time_zone(live.zone), told: live.date) %>

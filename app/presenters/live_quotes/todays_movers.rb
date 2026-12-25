@@ -6,7 +6,7 @@ module LiveQuotes
     # Seconds
     WHILE_TRADING = 60
 
-    delegate :lists, :local_time, to: :@movers
+    delegate :lists, :local_time, :fetched_at, to: :@movers
 
     def initialize(last_session:)
       @last_session = last_session

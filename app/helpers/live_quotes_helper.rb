@@ -88,6 +88,16 @@ module LiveQuotesHelper
     listed_close(live.date)
   end
 
+  # An open page colours a price that changes. It needs to know whose it is, as rows can change places, and its age.
+  def price_data(symbol, price, fetched_at) = { price: price, price_of: symbol, price_at: fetched_at&.to_i }
+
+  def live_price(live, price = live.price, text: instrument_price(live.asset, price), **)
+    tag.span(text, data: price_data(live.asset.symbol, price, live.fetched_at), **)
+  end
+
+  # +text+ as it is for a price that stays on its last close: +live+ is nil.
+  def listed_price(live, text) = live ? live_price(live, text: text) : text
+
   # The year is only worth its room if it isn't this one.
   def listed_close(date)
     format = date.year == Date.current.year ? t("live_quotes.short_date") : t("live_quotes.short_date_and_year")

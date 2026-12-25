@@ -2,7 +2,7 @@
 <% index.prices.each do |live| %>
   <%= link_to current_markets_path, class: "navbar-index-link" do %>
     <span class="navbar-index-name"><%= market_name(live.asset) %></span>
-    <%= tag.span instrument_price(live.asset, live.price), class: "navbar-index-price", title: header_index_close(live) %>
+    <%= live_price(live, class: "navbar-index-price", title: header_index_close(live)) %>
     <% if live.change %>
       <span class="navbar-index-change <%= change_direction(live.change) %>"><%= signed_change(live.change) %></span>
     <% end %>
