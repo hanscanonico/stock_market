@@ -689,12 +689,12 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   max-width: max-content;
 }
 
-@media (hover: hover) {
-  .chart-zoom .with-fingers { display: none; }
+@media (pointer: coarse) {
+  .chart-zoom .with-a-mouse { display: none; }
 }
 
-@media (hover: none) {
-  .chart-zoom .with-a-mouse { display: none; }
+@media not (pointer: coarse) {
+  .chart-zoom .with-fingers { display: none; }
 }
 
 .chart-caption {
