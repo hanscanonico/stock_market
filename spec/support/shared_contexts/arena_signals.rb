@@ -14,8 +14,8 @@ RSpec.shared_context "with signals of the day" do
     store("rsi_30_70", "SPY", { "2026-12-01" => "buy" })
   end
 
-  def steady_stock(symbol)
-    stock = create(:stock, symbol: symbol, currency: "USD")
+  def steady_stock(symbol, type: :stock)
+    stock = create(type, symbol: symbol, currency: "USD")
     seed_asset_values(stock, Array.new(60) { |i| last_close - 59 + i }) { |_date, i| { close: 100.0 + ((-1.0)**i) } }
     stock.refresh_price_cache!
   end

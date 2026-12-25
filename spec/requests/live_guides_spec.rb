@@ -139,6 +139,18 @@ RSpec.describe "The latest figures in the guides" do
       end
     end
 
+    it "counts the day before of a coin whose close isn't stored yet" do
+      coin = Asset.find_by!(symbol: "BTC-USD")
+      travel_to(Time.utc(2026, 12, 24, 4))
+      publish(live_quote("BTC-USD", price: 96.0, previous_close: 103.0, zone: "UTC"))
+      now = Articles::RsiStates.build(symbols: ["BTC-USD"]).value_now(coin)
+
+      seed_asset_values(coin, [Date.new(2026, 12, 23), Date.new(2026, 12, 24)]) { |_date, i| { close: [103.0, 96.0][i] } }
+      coin.refresh_price_cache!
+      coin.update!(last_synced_at: Time.current)
+      expect(now).to be_within(1e-9).of(Articles::RsiSignalsService.call(symbol: "BTC-USD").value)
+    end
+
     it "asks for the prices that lack, and keeps the value shown until they come", :aggregate_failures do
       publish(live_quote("^GSPC", price: 96.0, previous_close: 101.0))
       answers = ask("/live-snapshot/rsi?symbols=%5EGSPC,BTC-USD")

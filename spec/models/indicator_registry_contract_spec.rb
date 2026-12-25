@@ -120,6 +120,22 @@ RSpec.describe "Indicator registry contract" do
     end
   end
 
+  # A coin's day before is known by its close alone for ten hours (ADR 0032).
+  IndicatorConfig::REGISTRY.each_value.select { |config| config.day_so_far == "price" }.each do |config|
+    it "reads #{config.kind} after a day known by its close alone only if it is the same" do
+      same = histories.all? do |bars|
+        before = bar.new(date: bars[-2].date, close: bars[-2].close)
+        last_values.call(config, [*bars[..-3], before, bars.last]) == last_values.call(config, bars)
+      rescue NoMethodError, TypeError, ArgumentError
+        false
+      end
+      day = Assets::Value.bar_ending_at(100, on: Date.new(2026, 12, 24), close_before: 99)
+
+      expect(config.readable_from?(day)).to eq(same)
+      expect(config.readable_from?(Assets::Value.bar_ending_at(100, on: Date.new(2026, 12, 24)))).to be(true)
+    end
+  end
+
   it "gives a palette only to indicators with periods" do
     expect(IndicatorConfig::REGISTRY.values.select(&:period_free?).select { |c| c.palette.any? }).to be_empty
   end

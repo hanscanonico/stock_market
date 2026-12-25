@@ -96,8 +96,8 @@ many requests could get the server refused.
   of each ready-made strategy with the current price as the day's close. Over the 250 sessions before this decision,
   given each day's close, it found 1,471 of the 1,474 trades the tests made, and 3 that they didn't. Supertrend
   and Ichimoku also read the day's high and low so far. Between the morning import and the tests' own run, around
-  11:05 UTC, the page reads the close they are about to use. The page of an asset and the page of a test say the same
-  for theirs.
+  11:05 UTC, the page reads the close they are about to use: for a coin, the one its quote gives until it is stored
+  (ADR 0032). The page of an asset and the page of a test say the same for theirs.
 - **The year, the quarter and the month under way count up to the current prices** on `/markets/<year>`,
   `/markets/<year>/q4` and `/markets/<year>/12`: the change since they began up to the last
   close, carried on by the change since. A fund reads too low by its dividend on the day its shares start to trade

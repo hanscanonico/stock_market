@@ -18,7 +18,7 @@ IndicatorConfig = Struct.new(
   :lagging_outputs,
   :warmup_periods,
   :default_period,
-  :day_so_far,
+  :day_so_far, :day_before,
   keyword_init: true
 ) do
   def warmup_extra(resolved_params)
@@ -69,7 +69,14 @@ IndicatorConfig = Struct.new(
   def reads_days_in_progress? = self[:day_so_far].present?
 
   def needs_range? = self[:day_so_far] == "range"
-  def readable_from?(bar) = reads_days_in_progress? && (!needs_range? || [bar.high, bar.low].all?)
+
+  # A coin's day before can be known by its close alone, which leaves out those that read its high and low
+  # (day_before: range).
+  def readable_from?(bar)
+    return false unless reads_days_in_progress?
+
+    needs_range? ? [bar.high, bar.low].all? : bar.day_before.nil? || self[:day_before].nil?
+  end
 
   def full_window?
     self[:full_window] || false
@@ -137,7 +144,7 @@ class << IndicatorConfig
   end
 
   VERBATIM_KEYS = %w[
-    abbr fixed_period full_window warmup_periods default_period periods paned pane day_so_far
+    abbr fixed_period full_window warmup_periods default_period periods paned pane day_so_far day_before
   ].freeze
 
   def build_config(kind, attrs)

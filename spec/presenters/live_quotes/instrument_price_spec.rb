@@ -127,7 +127,39 @@ RSpec.describe LiveQuotes::InstrumentPrice do
 
     it "takes a coin's weekend into account", :aggregate_failures do
       expect(day_in_progress(create(:crypto), at: monday, last_close: friday, zone: "UTC")).to be_nil
-      expect(day_in_progress(create(:crypto), at: monday, last_close: Date.new(2026, 12, 13), zone: "UTC")).to be_present
+      expect(day_in_progress(create(:crypto), at: monday, last_close: Date.new(2026, 12, 13), zone: "UTC").day_before).to be_nil
+    end
+
+    context "with the close of the day before not stored yet" do
+      let(:saturday) { { last_close: Date.new(2026, 12, 12), previous_close: 101.123456, zone: "UTC", low: 99.0, high: 111.0 } }
+
+      it "adds a coin's from its quote, without a high and low", :aggregate_failures do
+        sunday, today = day_in_progress(create(:crypto), at: monday, **saturday).days
+
+        expect(sunday).to eq(Assets::Value::Bar.new(date: Date.new(2026, 12, 13), close: BigDecimal("101.1235")))
+        expect(today).to have_attributes(date: Date.new(2026, 12, 14), close: BigDecimal("104.1235"), low: nil, high: nil)
+      end
+
+      it "waits for the source to start the day over, and leaves the other assets to their closes", :aggregate_failures do
+        expect(day_in_progress(create(:crypto), at: monday, **saturday, opens_at: monday - 599.seconds)).to be_nil
+        %i[foreign_exchange commodity stock].each do |category|
+          expect(day_in_progress(create(category), at: monday + 2.days, last_close: Date.new(2026, 12, 14), previous_close: 101.0)).to be_nil
+        end
+      end
+
+      it "compares the day with no record, as that of the day before is unknown", :aggregate_failures do
+        travel_to(monday)
+        coin = create(:crypto)
+        seed_asset_values(coin, (Date.new(2025, 6, 1)..saturday[:last_close]).to_a) { |_date, i| { close: 100 + (i % 2) } }
+        live = lambda do
+          coin.refresh_price_cache!
+          described_class.new(asset: coin, quote: live_quote(coin.symbol, zone: "UTC"))
+        end
+
+        expect(live.call).to have_attributes(day_in_progress: be_present, change_in_progress: nil, largest_since: nil)
+        seed_asset_values(coin, [Date.new(2026, 12, 13)]) { { close: 100 } }
+        expect(live.call).to have_attributes(change_in_progress: be_within(0.001).of(10), largest_since: be_present)
+      end
     end
   end
 end

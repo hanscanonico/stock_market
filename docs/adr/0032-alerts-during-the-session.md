@@ -24,9 +24,13 @@ alerts page shows it (ADR 0030).
   usual day's change and the last two by 0.3.
 - **The current price stands for today's close**, after the stored closes. A crossing compares it with the last close.
   That takes the close of the day before, which the nightly sync brings: until then nothing is checked, nor shown on
-  the alerts page. Coins wait from midnight to 04:15 UTC. After a holiday, shares and indexes count as complete if
-  the source's previous close is the last one stored; currencies, futures and rates, whose previous closes differ
-  from the stored ones, wait for the next day.
+  the alerts page. After a holiday, shares and indexes count as complete if the source's previous close is the last
+  one stored; currencies, futures and rates, whose previous closes differ from the stored ones, wait for the next day.
+- **A coin's day before comes from its quote until its close is stored.** At midnight UTC the source empties the bar of
+  the finished day and only fills it hours later: in December 2026 the catch-up of 10:30 UTC brought it every day, the
+  import of 04:15 never. Its quote gives that close as the previous one, within 0.01% of the bar on December 23. It is
+  read from ten minutes past midnight and never stored (ADR 0009). The quote says nothing of that day's high and low,
+  so the indicators that need them wait for the bar, as do pivot points, which read those of the day before.
 - **`CheckSessionAlertsJob` runs every five minutes**, in turn with the price alerts and the watchlists, and reads
   prices as they do, at most five requests a run. Only a price made while the market is open counts.
 - **An alert goes off once a day at most.** The day's date is claimed as it is for a close, so the check of the next

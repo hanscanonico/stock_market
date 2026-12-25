@@ -57,7 +57,7 @@ module Indicators
     end
 
     def with_newest(rows, bar)
-      bar ? rows.take_while { |row| row.date < bar.date } << bar : rows
+      bar ? rows.take_while { |row| row.date < bar.days.first.date }.concat(bar.days) : rows
     end
 
     def rows_for(asset_pairs)
