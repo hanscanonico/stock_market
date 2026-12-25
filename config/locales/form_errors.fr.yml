@@ -1,24 +1,17 @@
 fr:
-  activemodel:
-    attributes:
-      screener_criteria:
-        period: "Période"
-        compare_period: "Période de comparaison"
   activerecord:
     attributes:
       indicator_alert:
         asset: "Actif"
-        period: "Période"
-        compare_period: "Période de comparaison"
-      saved_screener:
-        period: "Période"
-        compare_period: "Période de comparaison"
     errors:
       messages:
         record_invalid: "La vérification a échoué : %{errors}"
         restrict_dependent_destroy:
           has_one: "Suppression impossible : %{record} en dépend"
           has_many: "Suppression impossible : %{record} en dépendent"
+  attributes:
+    compare_period: "Période de comparaison"
+    period: "Période"
   errors:
     format: "%{attribute} %{message}"
     messages:
