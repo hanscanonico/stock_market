@@ -40,16 +40,35 @@ RSpec.describe "Instrument price chart loading", :js do
     JS
   end
 
+  def run_first_on_each_page(source)
+    injected_script_ids << page.driver.browser.execute_cdp("Page.addScriptToEvaluateOnNewDocument", source:)["identifier"]
+  end
+
   def delay_chart_data(milliseconds)
-    injected_script_ids << page.driver.browser.execute_cdp(
-      "Page.addScriptToEvaluateOnNewDocument",
-      source: <<~JS
-        const fetchNow = window.fetch.bind(window)
-        window.fetch = (input, init) => String(input).endsWith("/chart")
-          ? new Promise((resolve) => setTimeout(resolve, #{milliseconds})).then(() => fetchNow(input, init))
-          : fetchNow(input, init)
-      JS
-    )["identifier"]
+    run_first_on_each_page(<<~JS)
+      const fetchNow = window.fetch.bind(window)
+      window.fetch = (input, init) => String(input).endsWith("/chart")
+        ? new Promise((resolve) => setTimeout(resolve, #{milliseconds})).then(() => fetchNow(input, init))
+        : fetchNow(input, init)
+    JS
+  end
+
+  def start_the_chart_after_an_indicator
+    run_first_on_each_page(<<~JS)
+      let stimulus
+      Object.defineProperty(window, "Stimulus", { get: () => stimulus, set: (application) => {
+        stimulus = application
+        const register = application.register.bind(application)
+        application.register = (name, controller) => {
+          if (name !== "stock-chart") return register(name, controller)
+          const waiting = setInterval(() => {
+            if (!application.router.contexts.some(({ identifier }) => identifier === "indicator")) return
+            clearInterval(waiting)
+            register(name, controller)
+          }, 10)
+        }
+      } })
+    JS
   end
 
   it "shows a loading status until the series arrives, then draws it", :aggregate_failures do
@@ -69,6 +88,17 @@ RSpec.describe "Instrument price chart loading", :js do
       expect(page).to have_css(".rsi-pane:not([hidden]) canvas", wait: 10)
       expect(pane_labels("rsi")).to eq(60)
       expect(price_chart["datasets"]).to include("Apple Inc.", a_string_starting_with("SMA"))
+    end
+  end
+
+  context "with an indicator that starts before the chart" do
+    it "draws its line, and the ones chosen next", :aggregate_failures do
+      start_the_chart_after_an_indicator
+      visit instrument_path(symbol: stock.symbol, sma_periods: [20])
+      expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20")
+
+      find(".indicator-chip", text: "SMA 50").click
+      expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "SMA 50")
     end
   end
 
