@@ -96,7 +96,8 @@ RSpec.describe "A wrong address" do
   it "answers old browsers and the www address in place", :aggregate_failures do
     allow(Rails.env).to receive(:production?).and_return(true)
 
-    get "http://www.vantage-ledger.com/nope", headers: { "User-Agent" => "Mozilla/5.0 Chrome/90.0.4430.93 Safari/537.36" }
+    old_chrome = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/90.0.4430.93 Safari/537.36"
+    get "http://www.vantage-ledger.com/nope", headers: { "User-Agent" => old_chrome }
 
     expect(response).to have_http_status(:not_found)
     expect(html.at_css("h1").text).to eq("This page doesn't exist")
