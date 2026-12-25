@@ -104,9 +104,9 @@
 .btn-ghost:active { background: var(--paper-sunken); }
 
 .btn-upgrade {
-  background: var(--premium);
+  background: var(--premium-strong);
   color: var(--paper);
-  border-color: var(--premium);
+  border-color: var(--premium-strong);
   border-radius: 100px;
   letter-spacing: 0.01em;
   font-size: var(--font-size-sm);
@@ -114,8 +114,7 @@
   padding: var(--space-2) var(--space-5);
   min-height: 32px;
 }
-.btn-upgrade:hover  { background: var(--premium-strong); border-color: var(--premium-strong); }
-.btn-upgrade:active { background: var(--premium-pressed); }
+.btn-upgrade:is(:hover, :active) { background: var(--premium-pressed); border-color: var(--premium-pressed); }
 
 .btn-sm {
   padding: var(--space-2) var(--space-4);

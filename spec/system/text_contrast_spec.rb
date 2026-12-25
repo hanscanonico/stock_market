@@ -52,19 +52,53 @@ RSpec.describe "Text contrast", :js do
     end
   end
 
+  def point_at(selector)
+    button = find(selector, match: :first)
+    resting = button.style("background-color")
+    button.hover
+    expect(page).to have_no_css(selector, style: resting)
+    button.execute_script("this.getAnimations().forEach((transition) => transition.finish())")
+    button
+  end
+
   it "keeps the words of a button readable under the pointer", :aggregate_failures do
     visit root_path
 
     %w[a.btn-primary a.btn-accent].each do |selector|
-      button = find(selector, match: :first)
-      resting = button.style("background-color")
-      button.hover
-      expect(page).to have_no_css(selector, style: resting)
-      button.execute_script("this.getAnimations().forEach((transition) => transition.finish())")
+      button = point_at(selector)
 
       expect(contrast_of(selector)).to be >= ColorContrast::AA_TEXT, selector
       expect(button).to match_style("text-decoration-line" => "none")
     end
+  end
+
+  it "keeps the way to Pro readable in the account menu, under the pointer too", :aggregate_failures do
+    login_as(create(:user), scope: :user)
+    visit root_path
+    find(".navbar-dropdown-trigger").click
+
+    expect(page).to have_css(".btn-upgrade")
+    expect(contrast_of(".btn-upgrade")).to be >= ColorContrast::AA_TEXT
+    point_at(".btn-upgrade")
+    expect(contrast_of(".btn-upgrade")).to be >= ColorContrast::AA_TEXT
+  end
+
+  def show_sample(classes, form: "")
+    page.execute_script(<<~JS, form, classes)
+      document.querySelector("#sample")?.parentElement.remove()
+      document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="${arguments[0]}"><p id="sample" class="${arguments[1]}">Warning</p></div>`)
+    JS
+  end
+
+  it "keeps every notice on amber readable", :aggregate_failures do
+    visit root_path
+
+    ["alert alert-warning", "form-notice form-notice-warning", "text-warning", "toast toast-warning"].each do |classes|
+      show_sample(classes)
+      expect(contrast_of("#sample")).to be >= ColorContrast::AA_TEXT, classes
+    end
+    show_sample("form-notice", form: "auth-form")
+    expect(contrast_of("#sample")).to be >= ColorContrast::AA_TEXT, "the sign-in page's"
   end
 
   # Browsers differ here: Chrome's own hint color passes, and Safari's doesn't.
