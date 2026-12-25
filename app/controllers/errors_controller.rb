@@ -16,7 +16,12 @@ class ErrorsController < ApplicationController
 
   def requested_path = request.original_fullpath.split("?").first
 
-  def request_locale = LocalizedPath.locale(requested_path)
+  # Read from the address, not from its route: one that a constraint refused leaves no :locale in path_parameters.
+  def request_locale
+    return super if request.route_uri_pattern && !LocalizedPath.route?(request)
+
+    LocalizedPath.locale(requested_path)
+  end
 
   # A wrong address is a 404 in every browser, not the 406 that old ones get elsewhere.
   def allow_browser(**) = nil
