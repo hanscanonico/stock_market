@@ -25,8 +25,10 @@ RSpec.describe "A simulation at the current price" do
     get investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2026-10-01", locale: locale, **params), headers: headers
   end
 
-  def texts(root, ids) = ids.map { |id| root.at_css("##{id}").text.squish }
-  def page_figures(*ids) = texts(response.parsed_body, ids)
+  def on_the_page
+    %w[simulation_outcome simulation_figures].index_with { |id| response.parsed_body.at_css("##{id}").text.squish }
+  end
+
   def followed = response.parsed_body.at_css("#live_simulation")&.[]("data-live-quotes-url-value")
 
   def update(url)
@@ -36,16 +38,28 @@ RSpec.describe "A simulation at the current price" do
     response.parsed_body.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").text.squish] }
   end
 
-  it "ends at the current price, then follows it", :aggregate_failures do
+  def worth(value, gain, price)
+    { "simulation_outcome" => "$100 a month in AAPL since October 2026 would be worth #{value} today. #{gain} on $300 invested",
+      "simulation_figures" => "Purchases 3 Quantity held 2.5 Average price paid $120.00 Price today #{price}" }
+  end
+
+  [nil, "2026-12-23"].each do |end_date|
+    it "ends at the current price, then follows it, #{end_date ? 'with today as its end' : 'without an end'}", :aggregate_failures do
+      publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
+      simulate(end_date: end_date)
+      expect(on_the_page).to eq(worth("$550", "+$250 (+83.3%)", "$220.00 Live"))
+
+      publish(live_quote("AAPL", price: 100.0, previous_close: 200.0, at: 1.second.from_now))
+      expect(update(followed)).to eq(worth("$250", "−$50 (−16.7%)", "$100.00 Live"))
+      expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+    end
+  end
+
+  it "marks its price for the colour of a change" do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate
-    expect(page_figures("simulation_figures", "simulation_final_price"))
-      .to eq(["Total Invested $300.00 Final Value $550.00 Gain / Loss +$250.00 Return +83.33%", "$220.00 Live"])
 
-    publish(live_quote("AAPL", price: 100.0, previous_close: 200.0, at: 1.second.from_now))
-    expect(update(followed)).to eq("simulation_figures" => "Total Invested $300.00 Final Value $250.00 Gain / Loss -$50.00 Return -16.67%",
-                                   "simulation_final_price" => "$100.00 Live")
-    expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+    expect(response.parsed_body.at_css("#simulation_figures [data-price]").text).to eq("$220.00")
   end
 
   it "leaves out the price outside the session, which the value doesn't use", :aggregate_failures do
@@ -54,8 +68,8 @@ RSpec.describe "A simulation at the current price" do
                                extended: extended_hours(:after, price: 230.0, at: 1.minute.ago)))
     simulate
 
-    expect(page_figures("simulation_final_price")).to eq(["$220.00 Close Dec 23"])
-    expect(update(followed)["simulation_final_price"]).to eq("$220.00 Close Dec 23")
+    expect(on_the_page["simulation_figures"]).to end_with("$220.00 Close Dec 23")
+    expect(update(followed)["simulation_figures"]).to end_with("$220.00 Close Dec 23")
   end
 
   it "asks for the prices as a browser opens the page" do
@@ -64,65 +78,55 @@ RSpec.describe "A simulation at the current price" do
     expect(enqueued_jobs.sole["arguments"].first).to contain_exactly("AAPL", "MSFT")
   end
 
-  it "follows both assets of a comparison and what sets them apart", :aggregate_failures do
+  it "follows both assets of a comparison, the better one first", :aggregate_failures do
     simulate(comparison_asset_symbol: "MSFT")
-    expect(page_figures("simulation_differences")).to eq(["Return Difference: +0.00% Value Difference: +$0.00"])
+    publish(live_quote("AAPL", price: 210.0, previous_close: 200.0), live_quote("MSFT", price: 220.0, previous_close: 200.0))
+    updated = update(followed)
 
-    publish(live_quote("AAPL", price: 220.0, previous_close: 200.0), live_quote("MSFT", price: 210.0, previous_close: 200.0))
-    expect(update(followed)).to include("simulation_comparison_figures" => "Total Invested $300.00 Final Value $525.00 Gain / Loss +$225.00 Return +75.00%",
-                                        "simulation_differences" => "Return Difference: +8.33% Value Difference: +$25.00")
+    expect(updated["simulation_outcome"])
+      .to eq("$100 a month since October 2026 would have returned 83.3% in MSFT and 75.0% in AAPL.")
+    expect(updated["simulation_figures"])
+      .to start_with("Figure AAPLMSFT Invested $300$300 Worth today $525$550 Gain or loss +$225+$250 Return +75.0%+83.3%")
+      .and end_with("Price today $210.00 Live $220.00 Live")
   end
 
-  it "keeps saying why two currencies have no difference in value", :aggregate_failures do
-    Asset.find_by(symbol: "MSFT").update!(currency: "EUR")
-    simulate(locale: :fr, comparison_asset_symbol: "MSFT")
-    publish(live_quote("AAPL", price: 220.0, previous_close: 200.0), live_quote("MSFT", price: 210.0, previous_close: 200.0))
-
-    differences = update(followed)["simulation_differences"]
-    expect(differences).to include("devises")
-    expect(differences).not_to include("Différence de valeur")
-  end
-
-  it "ends at the current price, then follows it, with today as its end", :aggregate_failures do
+  it "keeps the language and the frequency of the page", :aggregate_failures do
+    simulate(locale: :fr, frequency: "yearly")
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
-    simulate(end_date: "2026-12-23")
-    expect(page_figures("simulation_figures", "simulation_final_price"))
-      .to eq(["Total Invested $300.00 Final Value $550.00 Gain / Loss +$250.00 Return +83.33%", "$220.00 Live"])
 
-    publish(live_quote("AAPL", price: 100.0, previous_close: 200.0, at: 1.second.from_now))
-    expect(update(followed)["simulation_final_price"]).to eq("$100.00 Live")
+    outcome = update(followed)["simulation_outcome"].tr("\u00a0\u202f", " ")
+    expect(outcome).to include("100 $ par an").and include("220 $").and include("+120 $ (+120,0 %)")
   end
 
   it "keeps the close of an earlier end", :aggregate_failures do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate(end_date: "2026-12-22")
 
-    expect(page_figures("simulation_final_price")).to eq(["$200.00"])
+    expect(on_the_page["simulation_figures"]).to end_with("Price on December 22, 2026 $200.00")
     expect(followed).to be_nil
   end
 
   it "keeps the last close on the day of a split, for the price as for the value", :aggregate_failures do
     publish(live_quote("AAPL", price: 22.0, previous_close: 20.0))
     simulate
-    figures = ["Total Invested $300.00 Final Value $500.00 Gain / Loss +$200.00 Return +66.67%", "$200.00"]
 
-    expect(page_figures("simulation_figures", "simulation_final_price")).to eq(figures)
-    expect(update(followed).values).to eq(figures)
+    expect(on_the_page).to eq(worth("$500", "+$200 (+66.7%)", "$200.00"))
+    expect(update(followed)).to eq(worth("$500", "+$200 (+66.7%)", "$200.00"))
   end
 
   it "stays at the last close without a quote, and says which day it is" do
     simulate
 
-    expect(page_figures("simulation_final_price")).to eq(["$200.00 Close Dec 22"])
+    expect(on_the_page).to eq(worth("$500", "+$200 (+66.7%)", "$200.00 Close Dec 22"))
   end
 
-  it "rounds as the page does" do
+  it "rounds as the page does", :aggregate_failures do
     publish(live_quote("AAPL", price: 180.022, previous_close: 200.0))
     simulate
-    figures = page_figures("simulation_figures")
+    page = on_the_page
 
-    expect(figures.sole).to include("Final Value $450.06")
-    expect(update(followed)["simulation_figures"]).to eq(figures.sole)
+    expect(page["simulation_outcome"]).to include("would be worth $450.06 today")
+    expect(update(followed)).to eq(page)
   end
 
   context "with a newer close stored since" do
@@ -134,8 +138,7 @@ RSpec.describe "A simulation at the current price" do
       simulate
       store(close: 220)
 
-      expect(update(followed)).to include("simulation_final_price" => "$220.00 Close Dec 23",
-                                          "simulation_figures" => a_string_including("Final Value $550.00"))
+      expect(update(followed)).to eq(worth("$550", "+$250 (+83.3%)", "$220.00 Close Dec 23"))
     end
 
     it "stops after a split, as a share is no longer what it was", :aggregate_failures do
@@ -178,7 +181,7 @@ RSpec.describe "A simulation at the current price" do
     Flipper.disable(:live_quotes)
     simulate
 
-    expect(page_figures("simulation_final_price")).to eq(["$200.00 Close Dec 22"])
+    expect(on_the_page["simulation_figures"]).to end_with("$200.00 Close Dec 22")
     expect(followed).to be_nil
   end
 end

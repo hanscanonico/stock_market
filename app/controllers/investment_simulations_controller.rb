@@ -7,29 +7,25 @@ class InvestmentSimulationsController < ApplicationController
   MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
 
   before_action :set_sim, only: :index
-  before_action :check_simulation_authorization, only: :index, if: -> { @sim.performing_simulation? }
+  before_action :check_simulation_authorization, only: :index, if: -> { @sim.asked? }
 
+  # For both pickers of the form, which ask for them once opened.
   def asset_options
-    assets = Asset.buyable.in_category(params[:category]).in_name_order
-
-    render partial: "asset_selects", layout: false, locals: {
-      assets: assets,
-      asset_symbol: params[:selected],
-      comparison_asset_symbol: params[:comparison_selected]
-    }
+    expires_in 1.hour
+    render json: helpers.asset_picker_json(Asset.buyable.in_search_order)
   end
 
   def index
-    return if @sim.result.blank?
+    return unless @sim.result
 
-    increment_simulation_count unless user_signed_in?
+    increment_simulation_count if @sim.asked? && !user_signed_in?
     ask_as_the_page_opens { ask_for_list(@sim.live_prices) }
   end
 
   private
 
   def set_sim
-    @sim = Investments::SimulationPage.build(params: index_params)
+    @sim = Investments::SimulationPage.build(params: params)
   end
 
   def check_simulation_authorization
@@ -42,11 +38,7 @@ class InvestmentSimulationsController < ApplicationController
   end
 
   def return_here_after_sign_in
-    asked_for = investment_simulations_path(index_params)
+    asked_for = investment_simulations_path(@sim.asked)
     store_location_for(:user, asked_for.size <= MAX_RETURN_PATH ? asked_for : investment_simulations_path)
-  end
-
-  def index_params
-    params.permit(:amount, :start_date, :end_date, :frequency, :asset_symbol, :comparison_asset_symbol)
   end
 end

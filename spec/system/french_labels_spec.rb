@@ -22,8 +22,7 @@ RSpec.describe "Labels in the language of the page" do
       expect(texts(".returns-label")).to eq(["1 sem.", "1 mois", "3 mois", "6 mois", "1er janv.", "1 an", "3 ans", "5 ans", "10 ans", "Tout"])
 
       visit "/fr/investment_simulations"
-      expect(texts(".quick-btn")).to eq(["1 mois", "3 mois", "6 mois", "1 an", "2 ans", "5 ans", "10 ans", "20 ans", "30 ans",
-                                         "Depuis le 1er janv.", "Tout"])
+      expect(texts(".simulation-periods button")).to eq(["1 an", "5 ans", "10 ans", "20 ans"])
     end
 
     it "keeps the short periods in English", :aggregate_failures do
@@ -32,7 +31,7 @@ RSpec.describe "Labels in the language of the page" do
       expect(texts(".returns-label")).to eq(%w[1W 1M 3M 6M YTD 1Y 3Y 5Y 10Y All])
 
       visit "/investment_simulations"
-      expect(texts(".quick-btn")).to eq(%w[1M 3M 6M 1Y 2Y 5Y 10Y 20Y 30Y YTD All])
+      expect(texts(".simulation-periods button")).to eq(%w[1Y 5Y 10Y 20Y])
     end
   end
 

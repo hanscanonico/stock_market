@@ -100,10 +100,10 @@ RSpec.describe InvestmentSimulationsController do
         end
       end
 
-      context "when just viewing without simulation" do
-        it "does not increment count" do
-          get :index
-
+      it "counts neither the example that the page opens on nor what can't be simulated", :aggregate_failures do
+        stock.update!(symbol: "SPY")
+        [{}, { asset_symbol: "SPY", amount: "0" }].each do |params|
+          get :index, params: params
           expect(cookies[:investment_simulation_count]).to be_nil
         end
       end

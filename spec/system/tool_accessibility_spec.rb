@@ -21,7 +21,7 @@ RSpec.describe "Accessibility of the tool pages", :js do
   it "names both selects behind the simulator's pickers", :aggregate_failures do
     visit investment_simulations_path
 
-    expect(native_select_name("asset_symbol")).to eq(I18n.t("investment_simulations.form.select_asset"))
+    expect(native_select_name("asset_symbol")).to eq(I18n.t("investment_simulations.form.asset"))
     expect(native_select_name("comparison_asset_symbol")).to eq(I18n.t("investment_simulations.form.compare_with"))
   end
 
@@ -43,7 +43,7 @@ RSpec.describe "Accessibility of the tool pages", :js do
     page.go_back
 
     expect(page).to have_current_path(investment_simulations_path)
-    expect(native_select_name("asset_symbol")).to eq(I18n.t("investment_simulations.form.select_asset"))
+    expect(native_select_name("asset_symbol")).to eq(I18n.t("investment_simulations.form.asset"))
   end
 
   it "names the alert form's select after a category pill replaces it" do

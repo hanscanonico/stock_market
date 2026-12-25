@@ -15,9 +15,8 @@ en:
       title: "%{name} (%{symbol}) - Price & Chart"
       description: "%{name} (%{symbol}) price chart, historical data, and statistics."
     investment_simulation:
-      title: "Investment Simulation"
-      description: "Simulate dollar-cost averaging on stocks, crypto, and more."
-    simulation_intro: "Simulate a dollar-cost averaging (DCA) strategy on any asset. Enter your monthly amount and period to see projected growth based on real historical data."
+      title: "Dollar-Cost Averaging Calculator: Stocks, ETFs and Crypto"
+      description: "What would $200 a month in a stock, an ETF or Bitcoin have returned? Work it out from past closing prices, dividends reinvested, and compare two assets."
     alerts:
       description: "Get an email when an asset reaches your price, or when an indicator such as RSI, MACD or a moving average meets your condition."
     screener:
@@ -463,66 +462,6 @@ en:
         caveat: "Hypothetical results on past prices, which don't predict future returns."
         every_stock: "See how the same strategies did on every US stock"
 
-  investment_simulations:
-    title: "Investment Simulation"
-    form:
-      heading: "Simulate Your Investment"
-      select_asset: "Select Asset:"
-      choose_asset: "Choose an asset..."
-      compare_with: "Compare with (optional):"
-      none: "None"
-      amount: "Investment Amount:"
-      frequency: "Frequency:"
-      monthly: "Monthly"
-      yearly: "Yearly"
-      start_date: "Start Date:"
-      end_date: "End Date (optional):"
-      quick_select: "Quick Select:"
-      calculate: "Calculate"
-      calculating: "Calculating..."
-      limit_reached: "You've reached your daily limit of %{limit} simulations."
-      sign_up_link: "Sign up"
-      sign_up_suffix: "for an account to continue using investment simulations."
-      sign_up_prompt: "Sign up for an account to continue using investment simulations."
-      sign_up_cta: "Sign up for unlimited →"
-      remaining:
-        one: "%{count} simulation remaining today."
-        other: "%{count} simulations remaining today."
-    errors:
-      rate: "%{symbol} is the yield of the %{name}: a rate, not a price, so there's nothing to simulate. Funds that hold Treasury bonds, such as SHY or TLT, can be simulated."
-      not_buyable: "%{name} (%{symbol}) isn't a price anyone can buy at, so there's nothing to simulate. Please choose another asset."
-      no_amount: "Please select an investment amount."
-      no_start_date: "Please enter a start date."
-      start_after_end: "Start date must be before end date."
-      start_in_future: "Start date can't be in the future."
-      no_data: "No price data available for this asset during the selected period."
-    chart:
-      title: "Investment Growth Over Time"
-      unit: "%{name} in %{unit}"
-      cumulative_invested: "Cumulative Invested"
-      portfolio_value: "Portfolio Value"
-      comparison_portfolio_value: "%{name} Portfolio Value"
-    results:
-      heading: "Simulation Results"
-      from_to: "From %{start} to %{end}"
-      comparison_heading: "Comparison Stock Results"
-      performance_difference: "Performance Difference"
-      return_difference: "Return Difference:"
-      value_difference: "Value Difference:"
-      two_currencies: "These two results are in different currencies. Each return is in its asset's own currency and leaves out exchange-rate changes."
-      futures: "Commodity prices here are those of futures contracts, which expire. To stay invested, a holder replaces each contract with the next one, at another price, and can end up with more or less than this result, sometimes by a lot."
-      frequency: "Investment Frequency:"
-      investment_count: "Number of Investments:"
-      total_shares: "Total Shares:"
-      average_price: "Average Purchase Price:"
-      final_price: "Final Price:"
-      chart_heading: "Investment Growth Chart"
-      cards:
-        total_invested: "Total Invested"
-        final_value: "Final Value"
-        gain_loss: "Gain / Loss"
-        return: "Return"
-
   admin:
     assets:
       index:
@@ -770,13 +709,8 @@ en:
       reset_zoom: "Reset Zoom"
       loading: "Loading chart…"
       load_failed: "The chart could not be loaded. Reload the page to try again."
-    amount:
-      custom: "Custom:"
-      enter_amount: "Enter amount"
     quick_select:
-      ytd: "YTD"
       all: "All"
-      label: "Quick Select:"
 
   arena:
     title: "Alpha Arena"

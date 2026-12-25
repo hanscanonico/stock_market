@@ -92,7 +92,7 @@ RSpec.describe "Back after a part of the page changed the address", :js do
 
     ["$500", "$200"].each do |invested|
       go_back
-      expect(page).to have_css(".simulation-results-card", text: invested)
+      expect(page).to have_css(".simulation-gain", text: "on #{invested} invested")
     end
   end
 end

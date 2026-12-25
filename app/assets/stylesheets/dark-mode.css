@@ -87,12 +87,6 @@
     color: var(--ink);
   }
 
-  /* The browser's own white and black in the light version, and its grey in the dark one. */
-  :root[data-theme="dark"] .custom-amount-input {
-    background: var(--input-bg);
-    color: var(--ink);
-  }
-
   /* Charts are drawn in fixed colours: turned over with their hues kept, like the dots that name their lines. */
   :root[data-theme="dark"] :is(canvas, .indicator-color-dot) {
     filter: invert(1) hue-rotate(180deg);

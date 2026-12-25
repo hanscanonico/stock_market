@@ -1,0 +1,3 @@
+<%# locals: (side:) %>
+<%= listed_price(side.live, simulation_price(side.asset, side.result[:final_price])) %>
+<%= render "live_quotes/price_state", live: side.live if side.live %>

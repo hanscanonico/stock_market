@@ -108,7 +108,7 @@ RSpec.describe "SEO Meta Tags" do
     it "renders meta tags" do
       visit investment_simulations_path
 
-      expect(page).to have_title(/Investment Simulation/)
+      expect(page).to have_title(/Dollar-Cost Averaging Calculator/)
       expect(page).to have_css('meta[name="description"]', visible: :all)
       expect(page).to have_css('link[rel="canonical"]', visible: :all)
     end

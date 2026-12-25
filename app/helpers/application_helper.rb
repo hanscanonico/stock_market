@@ -42,40 +42,12 @@ module ApplicationHelper
     number_to_currency(value, unit: currency_unit(currency), precision: precision, **)
   end
 
-  QUICK_SELECT_OPTIONS = [
-    { label: "1M", period: 1.month },
-    { label: "3M", period: 3.months },
-    { label: "6M", period: 6.months },
-    { label: "1Y", period: 1.year },
-    { label: "2Y", period: 2.years },
-    { label: "5Y", period: 5.years },
-    { label: "10Y", period: 10.years },
-    { label: "20Y", period: 20.years },
-    { label: "30Y", period: 30.years }
-  ].freeze
-
-  QUICK_SELECT_AMOUNTS = [100, 200, 500, 1000].freeze
-
-  def amount_quick_select(current_amount: nil, currency: "USD")
-    render "shared/amount_quick_select",
-           current_amount: current_amount,
-           quick_select_amounts: QUICK_SELECT_AMOUNTS,
-           currency: currency
-  end
-
   def date_input_field(form:, field_name:, label_text:, value: nil)
     render "shared/date_input",
            form: form,
            field_name: field_name,
            label_text: label_text,
            field_value: value
-  end
-
-  def quick_select_buttons(max_period: nil)
-    buttons = period_buttons(max_period)
-    buttons << ytd_button
-    buttons << all_button unless max_period
-    safe_join(buttons, " ")
   end
 
   def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {}, turbo_frame: nil)
@@ -104,40 +76,5 @@ module ApplicationHelper
                         })
       end
     end
-  end
-
-  private
-
-  def period_buttons(max_period)
-    today = Date.current.iso8601
-    options = filtered_options(max_period)
-    options.map do |option|
-      quick_btn(t("periods.#{option[:label]}"),
-                start_date: option[:period].ago.to_date.iso8601,
-                end_date: today)
-    end
-  end
-
-  def filtered_options(max_period)
-    return QUICK_SELECT_OPTIONS unless max_period
-
-    QUICK_SELECT_OPTIONS.select { |o| o[:period] <= max_period }
-  end
-
-  def ytd_button
-    today = Date.current.iso8601
-    quick_btn(t("shared.quick_select.ytd"),
-              start_date: Date.current.beginning_of_year.iso8601,
-              end_date: today)
-  end
-
-  def all_button
-    quick_btn(t("shared.quick_select.all"), start_date: "", end_date: "")
-  end
-
-  def quick_btn(label, start_date:, end_date:)
-    content_tag(:button, label, type: "button", class: "quick-btn",
-                                data: { action: "quick-select#select",
-                                        start_date: start_date, end_date: end_date })
   end
 end

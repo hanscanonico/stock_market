@@ -4,174 +4,185 @@ module Investments
   # Rate limiting and guest tracking are side effects and stay in the controller.
   class SimulationPage
     include SimulationFigures
+    include CachedRead
 
-    DEFAULT_FREQUENCY = "monthly"
+    PARAMS = %i[asset_symbol comparison_asset_symbol amount frequency start_date end_date].freeze
+    FREQUENCIES = %w[monthly yearly].freeze
+    MOST = 1_000_000_000
+
+    # What the page opens on. Each of these also stands in for a parameter that an address leaves out.
+    EXAMPLE = { asset_symbol: "SPY", amount: "200", frequency: "monthly" }.freeze
+    EXAMPLE_LENGTH = 10.years
 
     def self.build(params:)
       new(params: params)
     end
 
+    attr_reader :asked
+
     def initialize(params:)
-      @params = params
+      @asked = params.permit(*PARAMS).to_h.symbolize_keys
+      @params = EXAMPLE.merge(@asked)
     end
 
+    # The example is no simulation of the visitor's: it counts in no limit.
+    def asked? = @asked.any?
+
+    def typed_amount = @params[:amount]
+
+    # Nil unless it is one that can be simulated.
     def amount
-      @amount ||= @params[:amount].presence&.to_f
+      typed = Float(typed_amount, exception: false)
+      typed if typed&.positive? && typed <= MOST
     end
 
+    def frequency = FREQUENCIES.include?(@params[:frequency]) ? @params[:frequency] : EXAMPLE[:frequency]
+
+    # Nil for a date left blank in the form, which is an error.
     def start_date
       return @start_date if defined?(@start_date)
 
-      @start_date = parse_date(@params[:start_date])
+      @start_date = @params.key?(:start_date) ? parse_date(@params[:start_date]) : end_date - EXAMPLE_LENGTH
     end
 
     def end_date
-      return @end_date if defined?(@end_date)
-
-      @end_date = parse_date(@params[:end_date])&.then { |date| [date, Date.current].min }
+      @end_date ||= [parse_date(@params[:end_date]) || Date.current, Date.current].min
     end
 
-    def frequency
-      @frequency ||= @params[:frequency].presence || DEFAULT_FREQUENCY
-    end
-
-    def asset_symbol
-      SymbolsNames::Successors.current(@params[:asset_symbol])
-    end
-
-    def comparison_asset_symbol
-      SymbolsNames::Successors.current(@params[:comparison_asset_symbol].presence)
-    end
-
-    def performing_simulation?
-      asset_symbol.present? && amount.present? && start_date.present?
-    end
-
-    def categories = Asset::CATEGORIES - %w[interest_rate]
-
-    def assets
-      @assets ||= Asset.buyable.in_name_order
-    end
+    def ended_on = (end_date unless end_date == Date.current)
 
     def asset
       return @asset if defined?(@asset)
 
-      @asset = asset_symbol.present? ? Asset.find_by_symbol(asset_symbol) : nil
+      @asset = find_asset(:asset_symbol)
     end
 
     def comparison_asset
       return @comparison_asset if defined?(@comparison_asset)
 
-      @comparison_asset = comparison_asset_symbol.present? ? Asset.find_by_symbol(comparison_asset_symbol) : nil
+      @comparison_asset = find_asset(:comparison_asset_symbol).then { |other| other unless other == asset }
     end
 
     def result
       return @result if defined?(@result)
 
-      @result = asset && !unbuyable_asset ? run_simulation : nil
+      @result = if asset && !unbuyable_asset
+                  asked? ? simulate : example
+                end
+    end
+
+    def error
+      return if result || !asked?
+
+      asset_error || (:no_amount unless amount) || period_error || :no_data
+    end
+
+    def unbuyable_asset
+      return @unbuyable_asset if defined?(@unbuyable_asset)
+
+      @unbuyable_asset = [asset, comparison_asset].compact.find { |chosen| Asset.buyable.exclude?(chosen) }
     end
 
     # Those of a simulation that runs up to today. An earlier end keeps its close.
     def live_prices
-      assets = runs_to_today? ? [asset, comparison_asset].compact.uniq : []
-      @live_prices ||= LiveQuotes::PriceList.new(assets, extended_hours: false)
+      @live_prices ||= LiveQuotes::PriceList.new(ended_on ? [] : [asset, comparison_asset].compact,
+                                                 extended_hours: false)
     end
 
-    def holdings
-      LiveSimulation.sign([[asset, result], ([comparison_asset, result[:comparison]] if compared?)].compact)
-    end
+    def chart_data = result[:chart_data]
 
-    def chart_data
-      result&.dig(:chart_data)
-    end
+    # A weekend alone buys at the close before it, and has no day to draw.
+    def drawn? = chart_data[:labels].any?
 
     def chart_options
-      return nil unless chart_data
-
-      @chart_options ||= Charts::OptionsBuilderService.call(
-        number_format: two_currencies? ? Charts::NumberFormat::PLAIN : Charts::NumberFormat.money(asset.currency_or_usd),
-        begin_at_zero: true,
-        enable_zoom: false
-      )
+      options = Charts::OptionsBuilderService.call(number_format: chart_format, begin_at_zero: true, enable_zoom: false)
+      options.merge(locale: Charts::NumberFormat::LOCALES.fetch(I18n.locale))
     end
 
     def chart_label
-      label = I18n.t("investment_simulations.chart.title")
-      compared? ? "#{label} - #{asset.processed_name} vs #{comparison_asset.processed_name}" : label
+      I18n.t("investment_simulations.chart.label", names: sides.map { it.asset.common_name }.to_sentence)
     end
 
     # The axis has no unit for two currencies.
     def chart_units
       return unless two_currencies?
 
-      units = [asset, comparison_asset].map do |shown|
-        I18n.t("investment_simulations.chart.unit",
-               name: shown.processed_name, unit: ApplicationController.helpers.currency_unit(shown.currency_or_usd))
+      units = sides.map do |side|
+        unit = ApplicationController.helpers.currency_unit(side.asset.currency_or_usd)
+        I18n.t("investment_simulations.chart.unit", name: side.asset.common_name, unit: unit)
       end
       units.join(", ")
     end
 
-    def futures?
-      [asset, (comparison_asset if compared?)].compact.any? { |shown| shown.category == "commodity" }
-    end
+    # Chosen to compare with, but without a price in the period.
+    def left_out = (comparison_asset unless compared?)
 
-    def unbuyable_asset
-      [asset, comparison_asset].compact.find { |chosen| assets.exclude?(chosen) }
-    end
+    # Unknown, or the first asset again.
+    def second_refused? = @params[:comparison_asset_symbol].present? && comparison_asset.nil?
 
-    def comparison_starts_apart?
-      result[:comparison][:start_date] != result[:start_date]
-    end
-
-    def simulation_error
-      return nil unless asset && result.nil?
-
-      simulation_error_reason
-    end
+    def futures? = sides.any? { |side| side.asset.category == "commodity" }
 
     private
 
-    def run_simulation
-      main_result = Investments::SimulationCalculatorService.call(
-        asset: asset, amount: amount, start_date: start_date, end_date: end_date, frequency: frequency,
-        current_price: current_price_of(asset)
-      )
+    def asset_error
+      return :no_asset unless asset
+      return unless unbuyable_asset
 
-      if comparison_asset && main_result
-        Investments::SimulationComparisonService.call(
-          main_result: main_result, comparison_asset: comparison_asset,
-          amount: amount, start_date: start_date, end_date: end_date, frequency: frequency,
-          current_price: current_price_of(comparison_asset)
-        )
-      else
-        main_result
-      end
+      unbuyable_asset.rate? ? :rate : :not_buyable
     end
 
-    def runs_to_today? = end_date.nil? || end_date == Date.current
+    def period_error
+      return :no_start_date unless start_date
+      return :start_in_future if start_date.future?
+
+      :start_after_end if start_date > end_date
+    end
+
+    # The same for everybody until new prices are stored, except for the current price.
+    def example
+      closes = cache_read("simulation_example", asset.cache_fingerprint, end_date, I18n.locale) { calculate(asset) }
+      price = current_price_of(asset)
+      return closes unless closes && price
+
+      position = closes[:position].with(price: price)
+      closes.merge(position: position, **position.figures)
+    end
+
+    def simulate
+      main_result = calculate(asset, current_price: current_price_of(asset))
+      return main_result unless main_result && comparison_asset
+
+      SimulationComparisonService.call(main_result: main_result, comparison_asset: comparison_asset, **terms,
+                                       current_price: current_price_of(comparison_asset))
+    end
+
+    def calculate(simulated, current_price: nil)
+      SimulationCalculatorService.call(asset: simulated, **terms, current_price: current_price)
+    end
+
+    def terms = { amount: amount, start_date: start_date, end_date: end_date, frequency: frequency }
 
     def current_price_of(shown)
       live = live_prices.price_of(shown)
       live.price if live&.ahead_of_closes?
     end
 
-    def simulation_error_reason
-      return unbuyable_reason if unbuyable_asset
-      return :no_amount unless amount.present? && amount.positive?
-      return :no_start_date if start_date.blank?
-      return :start_in_future if start_date.future?
-      return :start_after_end if end_date && start_date > end_date
+    def chart_format
+      return Charts::NumberFormat::PLAIN if two_currencies?
 
-      :no_data
+      decimals = result[:final_value] < WHOLE_FROM ? 2 : 0
+      Charts::NumberFormat.money(asset.currency_or_usd, decimals: decimals..decimals)
+                          .merge(currencyDisplay: "narrowSymbol")
     end
 
-    def unbuyable_reason = unbuyable_asset.category == "interest_rate" ? :rate : :not_buyable
+    def find_asset(param)
+      symbol = @params[param].presence
+      Asset.find_by_symbol(SymbolsNames::Successors.current(symbol)) if symbol
+    end
 
     def parse_date(value)
-      return nil if value.blank?
-
-      Date.parse(value)
-    rescue ArgumentError, TypeError
+      Date.parse(value) if value.present?
+    rescue ArgumentError
       nil
     end
   end

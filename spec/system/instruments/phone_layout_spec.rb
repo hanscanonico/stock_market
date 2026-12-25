@@ -41,10 +41,6 @@ RSpec.describe "Instrument page on a phone", :js do
     JS
   end
 
-  def page_scroll_width
-    page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
-  end
-
   [390, 360].each do |width|
     context "with a #{width} px wide screen" do
       before { emulate_width(width) }
@@ -63,7 +59,7 @@ RSpec.describe "Instrument page on a phone", :js do
 
         expect(page).to have_css(".returns-value", text: "+")
         expect(horizontally_overflowing).to eq([])
-        expect(page_scroll_width).to eq(0)
+        expect(page_overflow).to eq(0)
       end
     end
   end
@@ -75,7 +71,7 @@ RSpec.describe "Instrument page on a phone", :js do
       visit instrument_path(symbol: "BTC-USD")
 
       expect(page).to have_css(".asset-price", text: "R$167,388.00")
-      expect(page_scroll_width).to eq(0)
+      expect(page_overflow).to eq(0)
     end
   end
 
@@ -108,7 +104,7 @@ RSpec.describe "Instrument page on a phone", :js do
         expect(page).to have_css("#return_10y .returns-value", count: 2)
         expect(room_beside_the_figures).to be >= 1
         expect(horizontally_overflowing).to eq([])
-        expect(page_scroll_width).to eq(0)
+        expect(page_overflow).to eq(0)
       end
     end
   end

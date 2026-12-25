@@ -1,58 +1,53 @@
-<div class="simulation-form-card"
-     data-controller="asset-category-filter"
-     data-asset-category-filter-options-url-value="<%= asset_options_investment_simulations_path %>">
-  <h2><%= t("investment_simulations.form.heading") %></h2>
-  <%= form_with url: investment_simulations_path, method: :get, class: "simulation-form", data: { controller: "quick-select" } do |f| %>
-    <%= render "shared/category_filter_pills", categories: @sim.categories %>
-    <%= render "asset_selects",
-               assets: @sim.assets,
-               asset_symbol: @sim.asset_symbol,
-               comparison_asset_symbol: @sim.comparison_asset_symbol %>
-    <div class="form-row flex flex-wrap gap-6">
-      <div class="form-group">
-        <%= f.label :amount, t("investment_simulations.form.amount"), class: "form-label" %>
-        <%= amount_quick_select(current_amount: @sim.amount, currency: @sim.asset&.currency_or_usd || "USD") %>
-      </div>
-      <div class="form-group">
-        <%= f.label :frequency, t("investment_simulations.form.frequency"), class: "form-label" %>
-        <%= f.select :frequency, [[t("investment_simulations.form.monthly"), "monthly"], [t("investment_simulations.form.yearly"), "yearly"]],
-                     { selected: @sim.frequency },
-                     { class: "form-select" } %>
-      </div>
-    </div>
-    <div class="form-row flex flex-wrap gap-6">
-      <%= date_input_field form: f, field_name: :start_date, label_text: t("investment_simulations.form.start_date"), value: @sim.start_date %>
-      <%= date_input_field form: f, field_name: :end_date, label_text: t("investment_simulations.form.end_date"), value: @sim.end_date %>
-    </div>
-    <div class="quick-filters">
-      <span class="quick-filter-label text-sm font-semibold"><%= t("shared.quick_select.label") %></span>
-      <%= quick_select_buttons(max_period: Entitlement.simulation_quick_select_span(current_user)) %>
-    </div>
-    <% unless user_signed_in? %>
-      <div class="<%= simulation_limit_notice_class(simulation_limit_reached?) %>">
-        <% if simulation_limit_reached? %>
-          <p><%= t("investment_simulations.form.limit_reached", limit: Entitlement::GUEST_DAILY_SIMULATIONS) %></p>
-          <p><%= link_to t("investment_simulations.form.sign_up_link"), new_user_registration_path %> <%= t("investment_simulations.form.sign_up_suffix") %></p>
-        <% else %>
-          <p>
-            <%= t("investment_simulations.form.remaining", count: remaining_simulations) %>
-            <%= link_to t("investment_simulations.form.sign_up_cta"), new_user_registration_path %>
-          </p>
-        <% end %>
-      </div>
-    <% end %>
-    <% if @sim.simulation_error %>
-      <div class="alert alert-error mt-4">
-        <%= t("investment_simulations.errors.#{@sim.simulation_error}",
-              name: @sim.unbuyable_asset&.processed_name, symbol: @sim.unbuyable_asset&.symbol) %>
-      </div>
-    <% end %>
-    <% if simulation_limit_reached? %>
-      <div class="simulate-btn-wrapper" title="<%= t("investment_simulations.form.sign_up_prompt") %>">
-        <%= f.button t("investment_simulations.form.calculate"), class: "btn btn-primary btn-lg", disabled: true %>
-      </div>
-    <% else %>
-      <%= f.button t("investment_simulations.form.calculate"), id: "calculate", class: "btn btn-primary btn-lg", data: { turbo_submits_with: t("investment_simulations.form.calculating") } %>
-    <% end %>
+<%= form_with url: investment_simulations_path, method: :get, class: "panel simulation-form",
+              html: { aria: { label: t("investment_simulations.form.label") } },
+              data: { controller: "quick-select" } do |f| %>
+  <% picker = asset_picker_data(tom_select_options_url_value: asset_options_investment_simulations_path(format: :json)) %>
+  <div class="form-group is-wide">
+    <%= f.label :asset_symbol, t("investment_simulations.form.asset"), class: "form-label" %>
+    <%= f.select :asset_symbol, asset_picker_options([@sim.asset].compact),
+                 { selected: @sim.asset&.symbol, include_blank: (t("investment_simulations.form.choose_asset") unless @sim.asset) },
+                 { class: "form-select", required: @sim.asset.nil?, data: picker } %>
+  </div>
+  <div class="form-group is-wide">
+    <%= f.label :comparison_asset_symbol, t("investment_simulations.form.compare_with"), class: "form-label" %>
+    <%= f.select :comparison_asset_symbol, asset_picker_options([@sim.comparison_asset].compact),
+                 { selected: @sim.comparison_asset&.symbol, include_blank: t("investment_simulations.form.none") },
+                 { class: "form-select", data: picker } %>
+  </div>
+  <div class="form-group">
+    <%= f.label :amount, t("investment_simulations.form.amount"), class: "form-label" %>
+    <%= f.number_field :amount, value: @sim.typed_amount, class: "form-input", required: true,
+                                min: 0.01, max: Investments::SimulationPage::MOST, step: "any" %>
+  </div>
+  <div class="form-group">
+    <%= f.label :frequency, t("investment_simulations.form.frequency"), class: "form-label" %>
+    <%= f.select :frequency,
+                 Investments::SimulationPage::FREQUENCIES.map { |frequency| [t("investment_simulations.form.#{frequency}"), frequency] },
+                 { selected: @sim.frequency }, { class: "form-select" } %>
+  </div>
+  <div class="form-group">
+    <%= f.label :start_date, t("investment_simulations.form.start_date"), class: "form-label" %>
+    <%= f.date_field :start_date, value: @sim.start_date, max: Date.current, class: "form-input", required: true %>
+  </div>
+  <div class="form-group">
+    <%= f.label :end_date, t("investment_simulations.form.end_date"), class: "form-label" %>
+    <%= f.date_field :end_date, value: @sim.end_date, max: Date.current, class: "form-input" %>
+  </div>
+  <div class="simulation-periods is-wide" role="group" aria-label="<%= t("investment_simulations.form.periods") %>">
+    <%= simulation_period_buttons %>
+  </div>
+  <%= f.button t("investment_simulations.form.calculate"), id: "calculate", name: nil, class: "btn btn-primary is-wide",
+                                                           disabled: simulation_limit_reached?,
+                                                           data: { turbo_submits_with: t("investment_simulations.form.calculating") } %>
+  <% unless user_signed_in? %>
+    <p class="panel-note is-wide">
+      <% if simulation_limit_reached? %>
+        <%= t("investment_simulations.form.limit_reached", limit: Entitlement::GUEST_DAILY_SIMULATIONS) %>
+      <% else %>
+        <%= t("investment_simulations.form.remaining", count: remaining_simulations) %>
+      <% end %>
+      <%= link_to t("investment_simulations.form.sign_up"), new_user_registration_path,
+                  data: { turbo_frame: "_top", keep_focus_target: "fallback" } %>
+    </p>
   <% end %>
-</div>
+<% end %>

@@ -12,8 +12,7 @@ module ChartDatasetHelper
 
   def circles(days) = days > FEW_DAYS ? {} : { pointRadius: 3 }
 
-  def line_colors(color)
-    fill = color.sub("rgb(", "rgba(").sub(")", ", #{Charts::OptionsBuilderService::FILL_OPACITY})")
-    { borderColor: color, backgroundColor: fill }
-  end
+  def line_colors(color) = { borderColor: color, backgroundColor: tint(color) }
+
+  def tint(color) = color.sub("rgb(", "rgba(").sub(")", ", #{Charts::OptionsBuilderService::FILL_OPACITY})")
 end

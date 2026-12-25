@@ -18,42 +18,6 @@
 
 .date-inputs .form-select { min-width: max-content; }
 
-.quick-filters {
-  padding-top: var(--space-4);
-  border-top: var(--border-width-1) solid var(--paper-sunken);
-}
-
-.quick-filter-label {
-  color: var(--color-gray-600);
-  margin-right: var(--space-2);
-}
-
-.quick-btn {
-  padding: var(--space-2) var(--space-4);
-  background: transparent;
-  color: var(--accent);
-  text-decoration: none;
-  border: var(--border-width-2) solid var(--accent);
-  border-radius: var(--radius-default);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  transition: all var(--transition-slow);
-  white-space: nowrap;
-}
-
-.quick-btn:hover {
-  background: var(--accent);
-  color: var(--paper);
-  text-decoration: none;
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-sm);
-}
-
-.quick-btn:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
 @media (max-width: 768px) {
   .date-filter-form { padding-inline: var(--space-4); }
 
@@ -62,8 +26,4 @@
   .date-inputs > .form-group { flex: 1 1 130px; }
 
   .date-inputs > .btn { flex-basis: 100%; }
-
-  .quick-filters {
-    justify-content: center;
-  }
 }

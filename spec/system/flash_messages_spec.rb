@@ -69,7 +69,7 @@ RSpec.describe "Flash messages" do
       seed_asset_values(create(:stock, symbol: "AAPL"), [Date.new(2024, 3, 1), Date.new(2024, 4, 15)]) { { close: 100.0 } }
       visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
       sign_in_with(user.password)
-      expect(page).to have_css(".simulation-results-card")
+      expect(page).to have_css(".simulation-outcome")
 
       fill_in "amount", with: "250"
       wait_for_turbo { click_button "Calculate" }

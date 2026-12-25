@@ -7,6 +7,8 @@ module PhoneViewport
     )
   end
 
+  def page_overflow = page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
   def price_plot_height
     page.document.synchronize do
       height = page.evaluate_script(

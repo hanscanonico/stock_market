@@ -80,29 +80,30 @@ RSpec.describe "Scrolling to results", :js do
     end
   end
 
-  it "stops with the heading of a simulation below the navbar" do
-    visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2024-03-01",
-                                      end_date: "2024-04-15")
+  it "stays at the top of a wide page, where a simulation is beside its form" do
+    visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
 
-    expect(page).to have_css(".simulation-results-card")
-    expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+    expect(page).to have_css(".simulation-outcome")
+    expect(scroll_position).to eq(0)
   end
 
-  context "with a guide's link to a simulation" do
+  context "with a guide's link to a simulation, on a phone" do
     before do
+      emulate_width(390)
       bitcoin = create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
       seed_asset_values(bitcoin, [Date.new(2020, 5, 11), Date.new(2024, 4, 15)]) { { close: 100.0 } }
       visit article_path("bitcoin-halving")
-      click_link "Simulate monthly Bitcoin purchases"
+      wait_for_turbo { click_link "Simulate monthly Bitcoin purchases" }
     end
 
-    it "stops with the heading of the simulation below the navbar" do
-      expect(page).to have_css(".simulation-results-card")
-      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+    after { clear_emulated_width }
+
+    it "stops with the result below the navbar" do
+      expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
     end
 
     it "comes back to the place the visitor left, from Turbo's copy of the page or from the server", :aggregate_failures do
-      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+      expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
 
       ["", "Turbo.cache.clear()"].each do |script|
         page.execute_script("window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })")
@@ -111,20 +112,21 @@ RSpec.describe "Scrolling to results", :js do
         page.execute_script(script)
         wait_for_turbo { page.go_back }
 
-        expect(page).to have_css(".simulation-results-card")
+        expect(page).to have_css(".simulation-outcome")
         expect(scroll_position).to be_within(1).of(left_at)
       end
     end
 
     it "scrolls to a new calculation after coming back" do
-      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+      expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
       wait_for_turbo { within(".footer-nav") { click_link I18n.t("footer.support") } }
       wait_for_turbo { page.go_back }
       fill_in "amount", with: "250"
+      page.execute_script("window.scrollTo({ top: 0, behavior: 'instant' })")
       wait_for_turbo { click_button "Calculate" }
 
       expect(page).to have_current_path(/amount=250/)
-      expect(space_under_the_navbar(".simulation-results-card")).to be_between(0, 40)
+      expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
     end
   end
 end

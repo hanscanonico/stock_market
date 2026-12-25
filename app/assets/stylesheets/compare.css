@@ -29,3 +29,7 @@
     padding-inline: var(--space-1);
   }
 }
+
+@media (max-width: 21.25em) {
+  .compare-table :is(th, td) { padding-inline: var(--space-1); }
+}
