@@ -16,7 +16,7 @@
         <h2 class="contents-title"><%= section.name %></h2>
         <%= tag.p(section.description, class: "contents-lead") if section.description %>
       </div>
-      <ul class="contents-list">
+      <ul class="contents-list" role="list">
         <% section.entries.each do |entry| %>
           <li class="contents-entry">
             <%= link_to entry.name, entry.path, class: "contents-link" %>

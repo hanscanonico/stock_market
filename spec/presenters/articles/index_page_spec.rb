@@ -5,7 +5,9 @@ require "rails_helper"
 RSpec.describe Articles::IndexPage do
   subject(:page) { described_class.build }
 
-  it "lists the topics in editorial order" do
+  it "lists the topics in editorial order, whatever the order of the articles" do
+    allow(Article).to receive(:all).and_return(Article.all.reverse)
+
     expect(page.sections.map(&:id)).to eq(Article::CATEGORIES.map(&:dasherize))
   end
 

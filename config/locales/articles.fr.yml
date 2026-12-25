@@ -4,7 +4,7 @@ fr:
       title: "Guides d'investissement et données de marché"
       heading: "Guides d'investissement et données de marché"
       description: "Des guides gratuits et chiffrés pour investir : actions, ETF, DCA, indicateurs techniques, crypto et taux, avec des données issues des cours quotidiens."
-      intro: "%{count} guides clairs pour investir et analyser les marchés. Leurs tableaux sont calculés à partir des cours de clôture et mis à jour avec les nouveaux."
+      intro: "%{count} guides clairs pour investir et analyser les marchés. Leurs tableaux sont calculés à partir des cours de clôture et mis à jour à chaque nouvelle clôture."
       minutes: "%{count} min"
       topics: "Thèmes"
     show:
