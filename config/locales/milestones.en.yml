@@ -9,7 +9,12 @@ en:
       description: "The first close above each round level, the time since the level before, the last close below it, and how far the next level is."
     title: "Round-number milestones: the first close above, and the last close below"
     intro: "When the S&P 500, the Nasdaq 100, Bitcoin and the CAC 40 first closed above each round number, how long it took them from the one before, and the last time they closed below it."
-    next_html: "On %{date}, it closed at <strong>%{close}</strong>. It has never closed above %{level}, which is %{gap} higher."
+    next:
+      price_html: "It has never closed above <strong>%{level}</strong>, %{gap} higher than the current price."
+      close_html: "It has never closed above <strong>%{level}</strong>, %{gap} higher than its close of %{date}."
+    passed:
+      price_html: "It is above <strong>%{level}</strong> at the current price, and has never closed that high."
+      close_html: "It closed above <strong>%{level}</strong> on %{date}, for the first time."
     table: "%{name}: first close above each level, and last close below"
     columns:
       level: "Level"
@@ -22,7 +27,6 @@ en:
       one: "1 day"
       other: "%{count} days"
     never: "Never since"
-    below_now: "Below it now"
     reading:
       title: "How to read these tables"
       closes: "Only closes count, so the press may give an earlier date. The S&P 500 went above 7,000 during the session of January 28, 2026, but it first closed above it on April 15. The time under each date runs from the first close above the level before."

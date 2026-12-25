@@ -2,16 +2,17 @@
 
 module Corrections
   class IndexPage
+    STUDY = "corrections"
     BEAR_MARKET = -20
     # The CAC 40's first close here, and a date when the S&P 500 wasn't in a fall of 10%.
     CAC40_SINCE = Date.new(1990, 3, 1)
     SP500_SINCE = Date.new(1950, 1, 1)
 
     Index = Data.define(:name, :symbol, :result) do
-      delegate :first_date, :last_date, :below, :usual_rise_share, to: :result
+      delegate :first_date, :last_date, :usual_rise_share, to: :result
 
       def corrections = result.corrections.reverse
-      def last = result.corrections.last
+      def standing(live) = Standing.new(result, live)
       def finished = result.corrections.select(&:over)
       def bear_markets = finished.select { |fall| fall.depth <= BEAR_MARKET }
       def shorter_falls = finished - bear_markets

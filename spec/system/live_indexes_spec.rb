@@ -20,6 +20,6 @@ RSpec.describe "An index at its current price", :js do
 
     publish(live_quote("^GSPC", price: 202.0, previous_close: 119.0))
     expect(page).to have_css("[id^=index_now_]", text: "1.0% above the record close").and have_css("[id^=index_now_]", text: "202.00")
-    expect(page).to have_text("Its latest close, 119.00")
+    expect(page).to have_text("Highest close: 200.00, on")
   end
 end

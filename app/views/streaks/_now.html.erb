@@ -1,0 +1,8 @@
+<%# locals: (index:, live:) %>
+<% if (run = index.day_run(live)) %>
+  <p class="mt-2">
+    <%= day_run_as_of(run, live) %>
+    <strong><%= current_streak_text(:day, run) %></strong>
+    <%= previous_streak_text(index, :day, run) %>
+  </p>
+<% end %>

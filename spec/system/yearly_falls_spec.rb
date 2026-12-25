@@ -16,7 +16,8 @@ RSpec.describe "Worst fall of each year" do
     within("[aria-label='#{caption}']") { all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") } }
   end
 
-  def summaries = all("h2 + div + ul").map { |list| list.all("li").map { |item| item.text.squish } }
+  def changes = all("[id^=study_now_]").map { |now| now.text.squish }
+  def summaries = all("h2 ~ ul:has(+ [aria-label])").map { |list| list.all("li").map { |item| item.text.squish } }
 
   context "without JavaScript" do
     before { driven_by(:rack_test) }
@@ -28,12 +29,14 @@ RSpec.describe "Worst fall of each year" do
       click_link "Worst fall of each year", match: :first
 
       expect(page).to have_current_path("/intra-year-declines")
-      expect(summaries).to eq([["In 2026, up to Mar 4, 2026, the worst fall is −25.0%, from Dec 31, 2025 to Jan 5. Since the end of 2025: −20.0%.",
+      expect(summaries).to eq([["In 2026, up to Mar 4, 2026, the worst fall is −25.0%, from Dec 31, 2025 to Jan 5.",
                                 "The index fell 10% or more within 2 of 4 full years, and 1 of those years still ended higher.",
                                 "The worst fall reached 7.5% or more in half of the full years. The average is 9.0%.",
                                 "The calmest full year was 2024 (−1.0%) and the hardest 2023 (−20.0%)."]])
+      expect(changes).to eq(["Since the end of 2025: −20.0%, at the close of Mar 4, 2026."])
+      expect(page).to have_text("* Up to the close of Mar 4, 2026.")
       expect(rows("S&P 500: worst fall and change of each year")).to eq(
-        ["2026 | −25.0% Dec 31, 2025 – Jan 5 | −20.0%", "2025 | −5.0% Dec 31, 2024 – Jan 3 | +10.0%", "2024 | −1.0% Dec 29, 2023 – Jan 2 | +9.1%",
+        ["2026* | −25.0% Dec 31, 2025 – Jan 5 | −20.0%", "2025 | −5.0% Dec 31, 2024 – Jan 3 | +10.0%", "2024 | −1.0% Dec 29, 2023 – Jan 2 | +9.1%",
          "2023 | −20.0% Dec 30, 2022 – Jan 3 | 0.0%", "2022 | −10.0% Dec 31, 2021 – Jan 4 | +10.0%"]
       )
       expect(all("tbody tr").map { |row| row.all("td").last[:class] }).to eq(["article-down", "article-up", "article-up", "", "article-up"])
@@ -44,7 +47,7 @@ RSpec.describe "Worst fall of each year" do
       visit "/intra-year-declines"
 
       expect(summaries.first.first).to start_with("In 2026, up to Mar 4, 2026, the worst fall is −0.01%, from Jan 2 to Jan 5.")
-      expect(rows("S&P 500: worst fall and change of each year").first).to eq("2026 | −0.01% Jan 2 – Jan 5 | +11.0%")
+      expect(rows("S&P 500: worst fall and change of each year").first).to eq("2026* | −0.01% Jan 2 – Jan 5 | +11.0%")
     end
 
     it "opens from the list of statistics on the CAC 40 in French, for a year without any fall yet", :aggregate_failures do
@@ -54,10 +57,11 @@ RSpec.describe "Worst fall of each year" do
       within("main") { click_link "Plus forte baisse de chaque année" }
 
       expect(all("h2").first(2).map(&:text)).to eq(["CAC 40", "S&P 500"])
-      expect(summaries).to eq([["En 2026, au 4 mars 2026, l'indice n'a encore jamais clôturé plus bas qu'avant. Depuis fin 2025 : +5,0 %."],
-                               ["En 2026, au 4 mars 2026, la plus forte baisse est de −10,0 %, du 31 décembre 2025 au 2 janvier. Depuis fin 2025 : −10,0 %."]])
-      expect(rows("CAC 40\u00a0: plus forte baisse et variation de chaque année")).to eq(["2026 | 0,0 % | +5,0 %"])
-      expect(rows("S&P 500\u00a0: plus forte baisse et variation de chaque année")).to eq(["2026 | −10,0 % 31 déc. 2025 – 2 janv. | −10,0 %"])
+      expect(summaries).to eq([["En 2026, au 4 mars 2026, l'indice n'a encore jamais clôturé plus bas qu'avant."],
+                               ["En 2026, au 4 mars 2026, la plus forte baisse est de −10,0 %, du 31 décembre 2025 au 2 janvier."]])
+      expect(changes).to eq(["Depuis fin 2025 : +5,0 %, à la clôture du 4 mars 2026.", "Depuis fin 2025 : −10,0 %, à la clôture du 4 mars 2026."])
+      expect(rows("CAC 40\u00a0: plus forte baisse et variation de chaque année")).to eq(["2026* | 0,0 % | +5,0 %"])
+      expect(rows("S&P 500\u00a0: plus forte baisse et variation de chaque année")).to eq(["2026* | −10,0 % 31 déc. 2025 – 2 janv. | −10,0 %"])
     end
   end
 
@@ -69,7 +73,7 @@ RSpec.describe "Worst fall of each year" do
       seed("^GSPC", last: Date.new(1959, 1, 9), **closes)
       visit "/intra-year-declines"
 
-      expect(all("tbody th").map(&:text)).to eq(%w[1959 1958])
+      expect(all("tbody th").map(&:text)).to eq(%w[1959* 1958])
     end
   end
 

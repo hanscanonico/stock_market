@@ -1,9 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
-<%= render "live_quotes/index_now", index: index, now: @now %>
-<p class="mt-2">
-  <strong><%= t("record_highs.latest", close: article_number(index.record_close), date: l(index.record_on, format: :session)) %></strong>
-  <%= record_gap_text(index) %>
-</p>
+<%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <p class="mt-2"><%= record_count_text(index) %></p>
 <% if index.longest_wait %>
   <p class="mt-2">

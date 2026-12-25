@@ -1,15 +1,18 @@
 # frozen_string_literal: true
 
 module CorrectionsHelper
-  def correction_state_text(index)
-    last = index.last
-    state = if !last.over then "under_way"
-            elsif index.below.zero? then "at_high"
-            else "over"
-            end
-    dates = { high: last.high_on, entered: last.entered_on, low: last.low_on, date: index.last_date }
-    t("corrections.state.#{state}_html", **dates.transform_values { |date| l(date, format: :session) },
-                                         depth: article_percent(last.depth), below: article_gap(index.below))
+  def correction_state_text(standing)
+    lowest = standing.lowest
+    dates = { high: standing.high.date, entered: standing.entered_on, low: lowest[:date], date: standing.date }
+    t("corrections.state.#{standing.state}_html", **dates.transform_values { |date| l(date, format: :session) },
+                                                  depth: article_percent(lowest[:depth]))
+  end
+
+  def correction_now_text(standing)
+    change = standing.change
+    dates = { high: standing.high.date, date: standing.date }.transform_values { |date| l(date, format: :session) }
+    t("corrections.now.#{correction_now_key(standing)}", **so_far_texts(standing), **dates,
+                                                         change: article_gap(change, signed: change.negative?))
   end
 
   def correction_count_text(index)
@@ -38,5 +41,14 @@ module CorrectionsHelper
 
     years = (days / 365.25).round(1)
     t("corrections.years", years: article_number(years, precision: (years % 1).zero? ? 0 : 1))
+  end
+
+  private
+
+  def correction_now_key(standing)
+    return "since_high_html" if standing.change.negative?
+    return "highest" unless standing.moving?
+
+    standing.change.zero? ? "level" : "above"
   end
 end

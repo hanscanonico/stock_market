@@ -2,10 +2,11 @@
 
 module Milestones
   class IndexPage
+    STUDY = "milestones"
     Row = Data.define(:level, :reached_on, :days, :last_below_on)
 
     Market = Data.define(:name, :symbol, :currency, :step, :result) do
-      delegate :last_date, :last_close, :milestones, to: :result
+      delegate :last_date, :milestones, to: :result
 
       # Highest first, each with the days since the level before.
       def rows
@@ -14,9 +15,14 @@ module Milestones
         end.reverse
       end
 
-      def below?(row) = row.last_below_on == last_date
-      def next_level = milestones.last.level + step
-      def gap = ((next_level / last_close) - 1) * 100
+      # Above every close, that of the day before the price included: a coin's is stored ten hours late.
+      def next_level(live)
+        day_before = live.key_figures.previous_close.to_f if live.quoted?
+        (([milestones.last.level, day_before].compact.max / step).floor + 1) * step
+      end
+
+      # In %, negative once the price is above the next level.
+      def gap(live) = ((next_level(live) / live.price.to_f) - 1) * 100
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)
@@ -26,11 +32,11 @@ module Milestones
     end
 
     # A reader finds the index of their own market first.
-    def markets
-      @markets ||= (@locale == :fr ? [cac40, *others] : [*others, cac40]).select(&:result)
+    def indexes
+      @indexes ||= (@locale == :fr ? [cac40, *others] : [*others, cac40]).select(&:result)
     end
 
-    def last_date = markets.map(&:last_date).max
+    def last_date = indexes.map(&:last_date).max
 
     private
 

@@ -2,12 +2,19 @@
 
 module YearlyFalls
   class IndexPage
+    STUDY = "yearly_falls"
     CORRECTION = 10
 
     Index = Data.define(:name, :symbol, :result) do
       delegate :last_date, to: :result
 
       def this_year = result.years.fetch(last_date.year)
+
+      def so_far(live)
+        LiveQuotes::IndexYear.new(symbol: symbol, year: last_date.year, change: this_year.change, last_date: last_date)
+                             .newest(live)
+      end
+
       # The history starts during its first year.
       def recent_years = result.years.except(result.first_date.year).sort.reverse
       def full_years = recent_years.to_h.except(last_date.year)

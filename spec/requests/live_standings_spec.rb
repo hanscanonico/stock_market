@@ -1,0 +1,248 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Runs, falls and round numbers at the current prices" do
+  include ActiveJob::TestHelper
+  include ActiveSupport::Testing::TimeHelpers
+
+  include_context "with live quotes"
+
+  before { travel_to(Time.utc(2026, 12, 23, 17)) }
+
+  # One close a session, up to December 22.
+  def seed(*closes, symbol: "^GSPC", name: "S&P 500")
+    days = NewYorkSession.trading_days(Date.new(2025, 1, 2)..Date.new(2026, 12, 22)).last(closes.size)
+    seed_asset_values(create(:index, symbol: symbol, name: name), days) { |_day, i| { open: closes[i], close: closes[i] } }
+    Asset.find_by!(symbol: symbol).refresh_price_cache!
+  end
+
+  def quote(price, before, symbol: "^GSPC", **) = publish(live_quote(symbol, price: price, previous_close: before, **))
+  def session_over = { at: Time.utc(2026, 12, 23, 16), closes_at: Time.utc(2026, 12, 23, 16) }
+
+  def refreshed(study, **)
+    get live_index_study_path(study, **), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    streams = response.parsed_body.css("turbo-stream").select { |stream| stream["target"].start_with?("study_now_") }
+    streams.map { |stream| stream.at_css("template").text.squish }.sole
+  end
+
+  { "winning-and-losing-streaks" => "streaks", "stock-market-corrections" => "corrections", "market-milestones" => "milestones",
+    "intra-year-declines" => "yearly_falls", "record-highs" => "record_highs" }.each do |page, study|
+    it "asks for the price on /#{page}, and follows its own figures", :aggregate_failures do
+      seed(*Array.new(280, 900), 1000, 850, 1000, 990)
+      get "/#{page}", headers: { "Sec-Fetch-Dest" => "document" }
+
+      expect(response.parsed_body.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/#{study}")
+      expect(response.parsed_body.at_css("[id^=study_now_]").text).to match(/Dec 1[78], 2026|Dec 22, 2026/)
+      expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])
+    end
+  end
+
+  describe "the run of days" do
+    it "goes on with the session under way, up to the last run as long", :aggregate_failures do
+      seed(100, 101, 102, 103, 100, 101, 102)
+      quote(105.06, 102.0)
+
+      expect(refreshed("streaks")).to eq("At the current price: 3 rising days in a row, up to Dec 23, 2026 (+5.1%). " \
+                                         "The last run at least as long: 3 days, ended on Dec 17, 2026.")
+    end
+
+    it "starts again in the other direction", :aggregate_failures do
+      seed(100, 101, 102)
+      quote(99.96, 102.0)
+
+      expect(refreshed("streaks")).to eq("At the current price: 1 falling day, on Dec 23, 2026 (−2.0%).")
+    end
+
+    it "starts after an unchanged close" do
+      seed(100, 101, 101)
+      quote(102.01, 101.0)
+
+      expect(refreshed("streaks")).to eq("At the current price: 1 rising day, on Dec 23, 2026 (+1.0%).")
+    end
+
+    it "stays at the last close while the price is unchanged" do
+      seed(100, 101, 102)
+      quote(102.0, 102.0)
+
+      expect(refreshed("streaks")).to start_with("At the close of Dec 22, 2026: 2 rising days in a row, up to Dec 22, 2026 (+2.0%).")
+    end
+
+    it "ends with a session that leaves the index unchanged" do
+      seed(100, 101, 102)
+      quote(102.0, 102.0, **session_over)
+
+      expect(refreshed("streaks")).to be_blank
+    end
+
+    it "is dated once the session is over", :aggregate_failures do
+      seed(100, 101, 102)
+      quote(103.02, 102.0, **session_over)
+
+      expect(refreshed("streaks")).to start_with("At the close of Dec 23, 2026: 3 rising days in a row, up to Dec 23, 2026 (+3.0%).")
+      expect(refreshed("streaks", locale: :fr)).to start_with("À la clôture du 23 décembre 2026 : 3 séances de hausse d'affilée")
+    end
+
+    it "stays at the last close while the one before today's price is missing" do
+      seed(100, 101, 102)
+      quote(110.0, 108.0)
+      Asset.find_by!(symbol: "^GSPC").update!(current_price_date: Date.new(2026, 12, 21))
+
+      expect(refreshed("streaks")).to start_with("At the close of Dec 22, 2026")
+    end
+
+    it "waits for the page's own figures to have the last close" do
+      seed(100, 101, 102)
+      allow(Assets::StreaksService).to receive(:call).and_wrap_original do |original, **options|
+        original.call(**options)&.with(last_date: Date.new(2026, 12, 21))
+      end
+      quote(103.02, 102.0)
+
+      expect(refreshed("streaks")).to include("2 rising days in a row")
+    end
+  end
+
+  describe "the falls of 10%" do
+    let(:none) { "No fall of 10% is under way." }
+
+    it "says where the price stands, and that a close there would start one", :aggregate_failures do
+      seed(100, 80, 100, 95)
+      quote(92.0, 95.0)
+      expect(refreshed("corrections")).to eq("#{none} Since its high of Dec 21, 2026: −8.0%, at the current price.")
+
+      quote(90.0, 95.0)
+      expect(refreshed("corrections")).to eq("#{none} Since its high of Dec 21, 2026: −10.0%, at the current price. " \
+                                             "A close at this price would start a new fall of 10%.")
+    end
+
+    it "says that a close at the high would end the fall, and not one just below", :aggregate_failures do
+      seed(100, 88, 95)
+      quote(99.0, 95.0)
+      expect(refreshed("corrections")).to end_with("Since its high of Dec 18, 2026: −1.0%, at the current price.")
+
+      quote(100.0, 95.0)
+      expect(refreshed("corrections")).to end_with("A close at this price would end the fall.")
+    end
+
+    it "says the same 20% above the lowest close", :aggregate_failures do
+      seed(100, 50, 59)
+      quote(59.9, 59.0)
+      expect(refreshed("corrections")).to end_with("Since its high of Dec 18, 2026: −40.1%, at the current price.")
+
+      quote(60.0, 59.0)
+      expect(refreshed("corrections")).to end_with("−40.0%, at the current price. A close at this price would end the fall.")
+    end
+
+    it "takes a session that is over for a close, in both languages", :aggregate_failures do
+      seed(100, 80, 100, 95)
+      quote(89.0, 95.0, **session_over)
+
+      expect(refreshed("corrections")).to eq("A new fall of 10% has begun. On Dec 23, 2026, the index closed 10% or more below its high of " \
+                                             "Dec 21, 2026 for the first time. Since its high of Dec 21, 2026: −11.0%, at the close of Dec 23, 2026.")
+      expect(refreshed("corrections", locale: :fr)).to start_with("Une nouvelle baisse de 10 % a commencé. Le 23 décembre 2026, l'indice a clôturé")
+    end
+
+    it "ends the fall with a session that is over", :aggregate_failures do
+      seed(100, 88, 95)
+      quote(100.0, 95.0, **session_over)
+
+      expect(refreshed("corrections")).to eq("The latest fall of 10% is over, with the close of Dec 23, 2026. " \
+                                             "Its close of Dec 23, 2026 is the highest since the last of these falls.")
+    end
+
+    it "counts a new lowest close once the session is over, and not before", :aggregate_failures do
+      seed(100, 88, 89)
+      quote(85.0, 89.0)
+      expect(refreshed("corrections")).to include("Its lowest close, on Dec 21, 2026, was −12.0%")
+
+      publish(live_quote("^GSPC", price: 85.0, previous_close: 89.0, **session_over, at: Time.utc(2026, 12, 23, 17, 1)))
+      expect(refreshed("corrections")).to include("Its lowest close, on Dec 23, 2026, was −15.0%")
+    end
+
+    it "speaks of the price at or above the high, not of a close to come", :aggregate_failures do
+      seed(100, 80, 100, 110)
+      quote(110.0, 110.0)
+      expect(refreshed("corrections")).to eq("#{none} At the current price, the index is back at its high of Dec 22, 2026.")
+
+      quote(111.1, 110.0)
+      expect(refreshed("corrections")).to eq("#{none} At the current price, the index is 1.0% above its high of Dec 22, 2026.")
+    end
+
+    it "finds the price at the high or the threshold to the cent", :aggregate_failures do
+      seed(5000.004, 4200.003, 4256.0)
+      quote(4999.99, 4256.0)
+      expect(refreshed("corrections")).to include("−0.0002%, at the current price.")
+
+      quote(5000.0, 4256.0)
+      expect(refreshed("corrections")).to end_with("At the current price, the index is back at its high of Dec 18, 2026. " \
+                                                   "A close at this price would end the fall.")
+    end
+  end
+
+  describe "the next round number" do
+    it "is as far as the current price is from it" do
+      seed(900, 1000, 1900)
+      quote(1950.0, 1900.0)
+
+      expect(refreshed("milestones")).to eq("It has never closed above 2,000 points, 2.6% higher than the current price.")
+    end
+
+    it "can be behind the price before any close is" do
+      seed(900, 1000, 1900)
+      quote(2010.0, 1900.0)
+
+      expect(refreshed("milestones")).to eq("It is above 2,000 points at the current price, and has never closed that high.")
+    end
+
+    it "is passed by the last price of a session that is over", :aggregate_failures do
+      seed(900, 1000, 1900)
+      quote(2010.0, 1900.0, **session_over)
+
+      expect(refreshed("milestones")).to eq("It closed above 2,000 points on Dec 23, 2026, for the first time.")
+      expect(refreshed("milestones", locale: :fr)).to eq("Il a clôturé au-dessus de 2 000 points le 23 décembre 2026, pour la première fois.")
+    end
+  end
+
+  describe "Bitcoin's next round number" do
+    it "counts the close of the day before, stored ten hours late", :aggregate_failures do
+      travel_to(Time.utc(2026, 12, 23, 5))
+      crypto = create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
+      seed_asset_values(crypto, [Date.new(2026, 12, 20), Date.new(2026, 12, 21)]) { |_day, i| { close: [9_000, 19_000][i] } }
+      crypto.refresh_price_cache!
+      publish(live_quote("BTC-USD", price: 19_900.0, previous_close: 20_500.0, at: Time.utc(2026, 12, 23, 4, 59),
+                                    opens_at: Time.utc(2026, 12, 23), closes_at: Time.utc(2026, 12, 23, 23, 59)))
+
+      expect(refreshed("milestones")).to eq("It has never closed above $30,000, 50.8% higher than the current price.")
+    end
+  end
+
+  describe "the highest close" do
+    it "is the one of a session that ended above it, and not of one under way", :aggregate_failures do
+      seed(*Array.new(280, 900), 1000, 990)
+      quote(1010.0, 990.0)
+      expect(refreshed("record_highs")).to eq("Highest close: 1,000.00, on Dec 21, 2026.")
+
+      publish(live_quote("^GSPC", price: 1010.0, previous_close: 990.0, **session_over, at: Time.utc(2026, 12, 23, 17, 1)))
+      expect(refreshed("record_highs")).to eq("Highest close: 1,010.00, on Dec 23, 2026.")
+    end
+  end
+
+  describe "the change of the year" do
+    it "goes on to the current price" do
+      seed(*([100] * 260), 120)
+      quote(126.0, 120.0)
+
+      expect(refreshed("yearly_falls")).to eq("Since the end of 2025: +26.0%, at the current price.")
+    end
+
+    it "is that of the next year from its first session on", :aggregate_failures do
+      travel_to(Time.utc(2027, 1, 4, 17))
+      seed(*([100] * 260), 120)
+      get "/intra-year-declines"
+      expect(response.parsed_body.at_css("[id^=study_now_]").text.squish).to eq("Since the end of 2025: +20.0%, at the close of Dec 22, 2026.")
+
+      quote(126.0, 120.0)
+      expect(refreshed("yearly_falls")).to eq("Since the end of 2026: +5.0%, at the current price.")
+    end
+  end
+end

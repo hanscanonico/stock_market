@@ -26,7 +26,7 @@ RSpec.describe "Record highs" do
       within("footer") { click_link "Record highs" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
-      expect(page).to have_text("Highest close: 110.00, on Jan 31, 2002. Its latest close, 99.00 on Feb 28, 2003, is 10.0% below.")
+      expect(page).to have_text("Highest close: 110.00, on Jan 31, 2002.")
       expect(page).to have_text("It has not closed at a record in 2003. Total since 2002: 1, or 7% of all sessions.")
       expect(page).to have_no_text("One year after a record")
       expect(rows.first(4)).to eq(["6 months | 0% | 13% | −18.2% | −1.0%", "1 year | 0% | 50% | −18.2% | −4.1%", "3 years | — | — | — | —", "5 years | — | — | — | —"])
@@ -37,15 +37,8 @@ RSpec.describe "Record highs" do
       visit "/fr/record-highs"
 
       expect(names).to eq(["CAC 40", "S&P 500"])
-      expect(page).to have_text("Plus haut historique en clôture : 220,00 points, le 28 février 2003. C'est aussi sa dernière clôture.")
+      expect(page).to have_text("Plus haut historique en clôture : 220,00 points, le 28 février 2003.")
       expect(page).to have_text("Sa plus longue attente entre deux records a duré du 31 janvier 2002 au 28 février 2003.")
-    end
-
-    it "never puts the last close 0.0% below the record" do
-      seed_asset_values(Asset.find_by(symbol: "^GSPC"), [Date.new(2003, 3, 31)]) { { open: 109.99, close: 109.99 } }
-      visit "/record-highs"
-
-      expect(page).to have_text("Highest close: 110.00, on Jan 31, 2002. Its latest close, 109.99 on Mar 31, 2003, is 0.01% below.")
     end
 
     it "opens from the guide on market timing" do

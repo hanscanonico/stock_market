@@ -1,13 +1,6 @@
 # frozen_string_literal: true
 
 module RecordHighsHelper
-  def record_gap_text(index)
-    return t("record_highs.at_record") if index.at_record?
-
-    t("record_highs.below", close: article_number(index.last_close), date: l(index.last_date, format: :session),
-                            gap: article_gap(-index.below_record, signed: false))
-  end
-
   def record_count_text(index)
     year = index.last_date.year
     t("record_highs.count", count: index.records_in(year), year: year, total: article_number(index.total, precision: 0),

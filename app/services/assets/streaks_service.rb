@@ -13,9 +13,14 @@ module Assets
     Streak = Data.define(:direction, :length, :last_date, :change) do
       def rising? = direction.positive?
     end
-    # +previous+ is the latest earlier run in the direction of the current one that lasted at least as long.
-    Unit = Data.define(:current, :previous, :rises, :falls) do
+    # +earlier+ holds the runs before the current one that lasted longer than every later one in their direction.
+    Unit = Data.define(:current, :earlier, :rises, :falls) do
       def ranks = Array.new([rises.size, falls.size].max) { |index| [rises[index], falls[index]] }
+
+      # The latest that lasted at least as long as +streak+.
+      def before(streak)
+        earlier.find { |run| run.direction == streak.direction && run.length >= streak.length }
+      end
     end
     Result = Data.define(:first_date, :last_date, :units)
 
@@ -51,13 +56,15 @@ module Assets
     def summarize(streaks)
       current = streaks.last unless streaks.empty? || streaks.last.direction.zero?
       rises, falls = [1, -1].map { |direction| longest(streaks.select { |streak| streak.direction == direction }) }
-      Unit.new(current: current, previous: (previous(streaks, current) if current), rises: rises, falls: falls)
+      Unit.new(current: current, earlier: earlier(current ? streaks[...-1] : streaks), rises: rises, falls: falls)
     end
 
     def longest(streaks) = streaks.max_by(KEPT) { |streak| [streak.length, streak.last_date] }
 
-    def previous(streaks, current)
-      streaks[...-1].rfind { |streak| streak.direction == current.direction && streak.length >= current.length }
+    def earlier(streaks)
+      streaks.reverse.group_by(&:direction).values.flat_map do |runs|
+        runs.each_with_object([]) { |run, kept| kept << run if kept.empty? || run.length > kept.last.length }
+      end
     end
   end
 end

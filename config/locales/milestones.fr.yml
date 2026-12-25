@@ -9,7 +9,12 @@ fr:
       description: "Première clôture au-dessus de chaque seuil rond, temps écoulé depuis le seuil précédent, dernière clôture en dessous et distance du prochain seuil."
     title: "Les seuils franchis par le CAC 40, le S&P 500, le Nasdaq 100 et le bitcoin"
     intro: "Quand chaque marché a clôturé pour la première fois au-dessus de chaque chiffre rond, combien de temps il a mis depuis le précédent, et la dernière fois qu'il a clôturé en dessous."
-    next_html: "Le %{date}, il a clôturé à <strong>%{close}</strong>. Il n'a jamais clôturé au-dessus de %{level}, soit %{gap} plus haut."
+    next:
+      price_html: "Il n'a jamais clôturé au-dessus de <strong>%{level}</strong>, soit %{gap} de plus que le cours actuel."
+      close_html: "Il n'a jamais clôturé au-dessus de <strong>%{level}</strong>, soit %{gap} de plus que sa clôture du %{date}."
+    passed:
+      price_html: "Il est au-dessus de <strong>%{level}</strong> au cours actuel, et n'a jamais clôturé si haut."
+      close_html: "Il a clôturé au-dessus de <strong>%{level}</strong> le %{date}, pour la première fois."
     table: "%{name} : première clôture au-dessus de chaque seuil, et dernière clôture en dessous"
     columns:
       level: "Seuil"
@@ -22,7 +27,6 @@ fr:
       one: "1 jour"
       other: "%{count} jours"
     never: "Jamais depuis"
-    below_now: "En dessous aujourd'hui"
     reading:
       title: "Bien lire ces tableaux"
       closes: "Seules les clôtures comptent, la presse peut donc donner une date plus ancienne. Le S&P 500 a dépassé 7 000 points pendant la séance du 28 janvier 2026, mais n'a clôturé au-dessus que le 15 avril. La durée sous chaque date part de la première clôture au-dessus du seuil précédent."

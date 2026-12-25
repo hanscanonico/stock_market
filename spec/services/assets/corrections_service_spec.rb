@@ -40,21 +40,21 @@ RSpec.describe Assets::CorrectionsService do
     seed(month(1), 100, 80, 94)
 
     expect(result.corrections.sole).to have_attributes(over: false, back_on: nil, year_after: nil)
-    expect(result.below).to be_within(0.001).of(-6)
+    expect(result).to have_attributes(high: have_attributes(date: month(1), close: 100), last_close: 94, turn_at: 96)
   end
 
   it "sets the last close against the highest one since the last fall", :aggregate_failures do
     seed(month(1), 100, 50, 60, 80, 76)
 
     expect(result.corrections.sole.over).to be(true)
-    expect(result.below).to be_within(0.001).of(-5)
+    expect(result).to have_attributes(high: have_attributes(date: month(4), close: 80), last_close: 76, turn_at: 72)
   end
 
   it "forgets the highs before the last fall", :aggregate_failures do
     seed(month(1), 100, 80, 120, 90, 110, 104.5)
 
     expect(result.corrections.size).to eq(2)
-    expect(result.below).to be_within(0.001).of(-5)
+    expect(result.high.close).to eq(110)
   end
 
   it "compares the year after the first close 10% down with the year after any day", :aggregate_failures do

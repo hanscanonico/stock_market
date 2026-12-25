@@ -1,6 +1,6 @@
 <% set_seo(title: t("corrections.seo.title"), description: t("corrections.seo.description"), canonical: corrections_path) %>
 
-<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("corrections.title") %></h1>
   <p class="mt-4"><%= t("corrections.intro") %></p>
   <% if @page.indexes.any? %>

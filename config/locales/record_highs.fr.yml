@@ -10,8 +10,6 @@ fr:
     title: "Les records du CAC 40 et du S&P 500, et ce qui a suivi"
     intro: "La plus haute clôture de chaque indice, la fréquence de ses records, et son niveau quelque temps après. « N'importe quel jour » donne les mêmes chiffres pour tous les jours, record ou non."
     latest: "Plus haut historique en clôture : %{close} points, le %{date}."
-    at_record: "C'est aussi sa dernière clôture."
-    below: "Sa dernière clôture, %{close} points le %{date}, est inférieure de %{gap}."
     count:
       zero: "Il n'a battu aucun record de clôture en %{year}, et %{total} depuis %{from}, soit %{share} des séances."
       one: "Il a battu un seul record de clôture en %{year}, et %{total} depuis %{from}, soit %{share} des séances."
