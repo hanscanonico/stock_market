@@ -6,12 +6,18 @@ document.addEventListener("turbo:before-cache", () => {
   document.querySelectorAll("[autofocus]").forEach((element) => element.removeAttribute("autofocus"))
 })
 
-// A frame redirected to another page, such as sign-in, would only say "Content missing". An error stays in its frame.
+const AFTER_AN_ERROR = 60 * 1000
+
+// A frame redirected to another page, such as sign-in, would only say "Content missing". An error stays in its frame,
+// but in one that is kept from page to page: it stays empty, and asks again later.
 document.addEventListener("turbo:frame-missing", (event) => {
-  const { response, visit } = event.detail
-  if (!response.redirected) return
+  const { target, detail: { response, visit } } = event
+  const kept = target.hasAttribute("data-turbo-permanent")
+  if (!response.redirected && !kept) return
 
   event.preventDefault()
+  if (kept) return setTimeout(() => target.reload(), AFTER_AN_ERROR)
+
   // Not the response itself: a frame's answer comes without the layout.
   visit(response.url)
 })

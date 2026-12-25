@@ -127,6 +127,19 @@ module LiveQuotesHelper
                                    action: "visibilitychange@document->tab-price#swap" })
   end
 
+  # Kept from page to page, so not one for both languages: each has its own index.
+  def header_index_id = "header_index_#{I18n.locale}"
+
+  def header_index_shown?
+    opened_on_it = [root_path, instruments_path, current_markets_path, instrument_path(LiveQuotes::HeaderIndex.symbol)]
+    LiveQuotes::Board.enabled? && opened_on_it.exclude?(request.path)
+  end
+
+  # Shown beside the price during a session only, when it would pass for one of the day.
+  def header_index_close(live)
+    listed_close(live.date) unless live.moving? || live.extended_today&.futures?
+  end
+
   def market_name(asset) = t("live_quotes.markets.#{asset.symbol.gsub(/\W/, '').downcase}")
 
   def live_quote_time(local_time)

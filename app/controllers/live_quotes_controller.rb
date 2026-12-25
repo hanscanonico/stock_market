@@ -26,6 +26,16 @@ class LiveQuotesController < ApplicationController
     answer_until(@live.converted&.awaited? ? LiveQuotes::InstrumentPrice::WHEN_AWAITED : @live.next_update)
   end
 
+  # First the frame that the header loads where it has room, then its refreshes.
+  def header
+    @index = LiveQuotes::HeaderIndex.build
+    answer_with(@index)
+    respond_to do |format|
+      format.html { render partial: "header_frame", locals: { index: @index }, layout: false }
+      format.turbo_stream
+    end
+  end
+
   def markets
     @markets = LiveQuotes::Markets.build
     answer_with(@markets)

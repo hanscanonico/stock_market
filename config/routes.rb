@@ -77,6 +77,7 @@ Rails.application.routes.draw do
       get "live-quote", to: "live_quotes#show", as: :live_quote, on: :member, defaults: { format: :turbo_stream }
     end
     get "manifest.webmanifest", to: "web_manifests#show", as: :web_manifest, format: false
+    get "live-header", to: "live_quotes#header", as: :live_header
     get "live-markets", to: "live_quotes#markets", as: :live_markets, defaults: { format: :turbo_stream }
     get "live-prices", to: "live_quotes#list", as: :live_prices, defaults: { format: :turbo_stream }
     get "live-alerts", to: "live_quotes#alerts", as: :live_alerts, defaults: { format: :turbo_stream }

@@ -115,6 +115,10 @@ many requests could get the server refused.
   without it, until the night, when its closes are adjusted. A price dated after
   the period is left out, and finished ones keep to closes. Each gets its page after its first session, until when its
   address leads to the year.
+- **The header shows one index on the pages that don't open on its price**, the S&P 500 in English and the CAC 40 in
+  French. It is on most pages, so all of them together ask the source for it about once a minute. It is a lazy Turbo
+  Frame: a page asks for it only where it has room for it, from 1100 px, so a phone makes no request. The date of a
+  close is in its title and in hidden text, and in sight during a session, when it would pass for a price of the day.
 - **`/cac-40-stocks` and `/sp-500-sectors` carry their returns on to the current prices, in the order of the last
   close.** Prices come after the page, and a new order would move the rows under a reader's eyes. From January 1 to
   the first closes of the year, they stay on the closes: their first column is that of the year that ended.

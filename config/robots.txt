@@ -46,6 +46,8 @@ Disallow: /live-simulation
 Disallow: /fr/live-simulation
 Disallow: /live-movers
 Disallow: /fr/live-movers
+Disallow: /live-header
+Disallow: /fr/live-header
 Disallow: /live-arena
 Disallow: /fr/live-arena
 Disallow: /live-signals
