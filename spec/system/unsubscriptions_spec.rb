@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "The link that stops an email" do
   let(:user) { create(:user) }
-  let(:alert) { create(:indicator_alert, user: user, asset: create(:stock, symbol: "AAPL")) }
+  let(:alert) { create(:indicator_alert, :gone_off, user: user, asset: create(:stock, symbol: "AAPL")) }
 
   before { driven_by(:rack_test) }
 

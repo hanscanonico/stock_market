@@ -6,7 +6,7 @@ RSpec.describe ApplicationMailer do
   let(:asset) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
 
   def emails_to(user)
-    alert = create(:indicator_alert, user:, asset:)
+    alert = create(:indicator_alert, :gone_off, user:, asset:)
     screener = create(:saved_screener, :notifying, user:)
     [IndicatorAlertMailer.triggered(user, [alert]),
      SavedScreenerMailer.new_matches(user, [{ screener:, matches: [{ asset:, value: 27.4 }] }]),
