@@ -27,9 +27,8 @@ fr:
     time: "%{date}, %{time} %{place}"
     place: "à %{city}"
     today: "aujourd'hui"
-    in_euros:
+    converted:
       price: "soit %{price}"
-      rate: "(€1 = %{rate})"
     largest:
       fall_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte baisse en un jour depuis le %{since}."
       rise_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte hausse en un jour depuis le %{since}."

@@ -4,7 +4,7 @@
   <div>
     <% if live.price %>
       <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
-      <%= render "live_quotes/euro_price", euros: live.in_euros if euros_shown? && live.in_euros %>
+      <%= render "live_quotes/converted_price", converted: live.converted if live.converted %>
     <% end %>
     <% if live.change %>
       <%= render "live_quotes/change", live: live %>

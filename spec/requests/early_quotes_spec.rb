@@ -26,7 +26,7 @@ RSpec.describe "Prices asked for as a page opens" do
     end
   end
 
-  it "asks for the rate of the euro too on a French page alone", :aggregate_failures do
+  it "asks for the rate of the euro too for a price in dollars on a French page alone", :aggregate_failures do
     create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD", current_price: 1.07, current_price_date: 1.day.ago.to_date)
     Asset.where(symbol: %w[AAPL MSFT]).find_each { |asset| asset.update!(currency: "USD") }
     get "/instruments/MSFT", headers: opening
@@ -46,6 +46,25 @@ RSpec.describe "Prices asked for as a page opens" do
     publish(live_quote("EURUSD=X", price: 1.08))
     get "/fr/instruments/AAPL/live-quote"
     expect(response.headers["X-Next-Update"]).to eq("15")
+  end
+
+  it "asks for the rate of the euro too for a price in euros on an English page alone", :aggregate_failures do
+    create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD", current_price: 1.07, current_price_date: 1.day.ago.to_date)
+    create(:stock, symbol: "MC.PA", currency: "EUR", current_price: 370, current_price_date: 1.day.ago.to_date)
+    get "/fr/instruments/MC.PA", headers: opening
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[MC.PA], true]])
+
+    clear_enqueued_jobs
+    get "/instruments/MC.PA", headers: opening
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[EURUSD=X], false]])
+  end
+
+  it "asks for the rate of the pound for a fund in pounds" do
+    create(:foreign_exchange, symbol: "GBPUSD=X", base_currency: "GBP", currency: "USD", current_price: 1.28, current_price_date: 1.day.ago.to_date)
+    create(:etf, symbol: "EQQQ.L", currency: "GBP", current_price: 530, current_price_date: 1.day.ago.to_date)
+    get "/instruments/EQQQ.L", headers: opening
+
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[EQQQ.L], true], ["RefreshLiveQuotesJob", %w[GBPUSD=X], false]])
   end
 
   it "asks for the rate of the euro once a minute, and doesn't wait for one that the source leaves out", :aggregate_failures do
