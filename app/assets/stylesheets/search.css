@@ -10,7 +10,7 @@
   flex: 1;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .search-input-group {
     flex-direction: column;
   }

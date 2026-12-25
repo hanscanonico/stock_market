@@ -32,6 +32,7 @@
 
 .simulation-periods {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -72,7 +73,7 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
-@media (min-width: 37.5em) and (max-width: 59.9375em) {
+@media (min-width: 37.5em) and (width < 60em) {
   .simulation-form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .simulation-form > .form-group.is-wide { grid-column: span 2; }
 }
@@ -85,7 +86,7 @@
   }
 }
 
-@media (max-width: 37.4375em) {
+@media (width < 37.5em) {
   .simulation-result { --price-chart-height: 300px; }
   .simulation-result .key-figures-list { grid-template-columns: repeat(2, 1fr); }
   .simulation-outcome { font-size: var(--font-size-2xl); }

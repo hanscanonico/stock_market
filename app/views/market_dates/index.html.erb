@@ -12,7 +12,7 @@
     <%= link_to t("market_dates.calendar.follow"), market_date_file_url(protocol: "webcal"), class: "btn btn-primary" %>
     <%= link_to t("market_dates.calendar.download"), market_date_file_path, class: "btn btn-secondary", data: { turbo: false } %>
   </div>
-  <p class="mt-4"><%= t("market_dates.calendar.google") %> <span class="code inline-block mt-2"><%= market_date_file_url %></span></p>
+  <p class="mt-4"><%= t("market_dates.calendar.google") %> <span class="code inline-block mt-2 break-all"><%= market_date_file_url %></span></p>
 
   <% if @page.events.any? %>
     <h2 class="text-lg font-semibold mt-6"><%= t("market_dates.list") %></h2>

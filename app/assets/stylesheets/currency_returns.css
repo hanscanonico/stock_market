@@ -7,7 +7,7 @@
   color: var(--ink-faint);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .group-returns.currency-returns .assets-table tr {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }

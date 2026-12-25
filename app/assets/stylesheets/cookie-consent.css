@@ -43,7 +43,7 @@
   background: var(--paper-warm);
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .cookie-banner {
     flex-direction: column;
     text-align: center;

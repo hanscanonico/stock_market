@@ -22,7 +22,7 @@ body {
   white-space: nowrap;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .visually-hidden-mobile {
     position: absolute;
     width: 1px;

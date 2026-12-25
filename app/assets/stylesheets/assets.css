@@ -7,7 +7,7 @@
   color: var(--ink);
   margin-bottom: var(--space-6);
   font-family: var(--font-display);
-  font-size: 44px;
+  font-size: 2.75rem;
   font-weight: var(--font-weight-normal);
   letter-spacing: var(--letter-spacing-display);
   line-height: 1.05;
@@ -266,7 +266,7 @@ button.category-pill {
 
 .asset-name {
   font-family: var(--font-display);
-  font-size: 36px;
+  font-size: var(--font-size-4xl);
   font-weight: var(--font-weight-normal);
   letter-spacing: var(--letter-spacing-display);
   line-height: var(--line-height-tight);
@@ -276,7 +276,7 @@ button.category-pill {
 
 .asset-price {
   font-family: var(--font-mono);
-  font-size: min(56px, 13vw);
+  font-size: min(3.5rem, 13vw);
   font-weight: var(--font-weight-medium);
   letter-spacing: -0.025em;
   line-height: 1;
@@ -501,7 +501,7 @@ button.category-pill {
   vertical-align: middle;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48em) {
   .price-and-chart {
     grid-template-columns: minmax(340px, 1fr) minmax(0, 480px);
   }
@@ -625,7 +625,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   font-size: var(--font-size-tight);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .returns-strip {
     grid-auto-flow: row;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -885,7 +885,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   background: var(--paper-sunken);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .asset-dashboard,
   .asset-detail {
     padding: var(--space-4);
@@ -898,7 +898,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   .chart-container { --chart-inset: var(--space-4); }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .returns-cell { padding-inline: 0; }
 
   .returns-value { font-size: var(--font-size-xs); }
@@ -986,7 +986,14 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   color: var(--ink-faint);
 }
 
-@media (max-width: 340px) {
+@media (max-width: 19em) {
+  .returns-strip {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 21.25em) {
   .returns-pair .returns-value {
     gap: calc(var(--space-1) / 2);
     font-size: var(--font-size-micro);

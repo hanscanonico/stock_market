@@ -97,7 +97,7 @@ body:has([data-controller~="live-quotes"]):not(:has(main .live-pause)) .footer-l
   text-align: right;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .footer-inner { flex-direction: column; }
 
   .footer-nav {

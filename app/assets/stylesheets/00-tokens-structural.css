@@ -84,8 +84,8 @@
 
   --container-max-width:    1300px;
   --container-max-width-lg: 1600px;
-  --navbar-height:          72px;
-  --navbar-height-mobile:   60px;
+  --navbar-height:          4.5rem;
+  --navbar-height-mobile:   3.75rem;
 
   --btn-padding-x:    var(--space-5);
   --btn-padding-y:    var(--space-3);
@@ -128,7 +128,7 @@
   --toast-max-width:      500px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   :root {
     --navbar-height: var(--navbar-height-mobile);
     --card-padding:  var(--space-5);
@@ -137,7 +137,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   :root {
     --card-padding: var(--space-4);
   }

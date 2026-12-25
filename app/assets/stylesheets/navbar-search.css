@@ -1,5 +1,5 @@
 .navbar-search {
-  --search-field-height: 40px;
+  --search-field-height: 2.5rem;
 
   position: relative;
   flex: 1;
@@ -87,9 +87,9 @@
   font-size: var(--font-size-sm);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .navbar-search {
-    --search-field-height: 44px;
+    --search-field-height: 2.75rem;
 
     position: static;
     flex: none;

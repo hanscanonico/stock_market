@@ -6,7 +6,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .stock-list .assets-table :is(th, td) {
     padding-inline: var(--space-2) 0;
   }
@@ -17,7 +17,7 @@
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 21.25em) {
   .stock-list-two-changes .assets-table th {
     font-size: var(--font-size-2xs);
   }

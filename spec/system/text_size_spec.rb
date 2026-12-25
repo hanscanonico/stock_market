@@ -1,0 +1,118 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "A larger text size chosen in the browser", :js do
+  let(:asset) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
+  let(:phones) { [390, 360] }
+
+  before do
+    seed_asset_values(asset, (60.days.ago.to_date..Date.yesterday).to_a) { |_, i| { close: 100 + i } }
+    accept_cookie_consent
+    choose_text_size(24)
+  end
+
+  # Selenium reuses one browser across examples, so neither the size nor the viewport must leak.
+  after do
+    choose_text_size(16)
+    clear_emulated_width
+  end
+
+  def choose_text_size(pixels)
+    page.driver.browser.execute_cdp("Page.setFontSizes", fontSizes: { standard: pixels })
+  end
+
+  def sideways_overflow = evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
+
+  def text_size(element) = element.evaluate_script("parseFloat(getComputedStyle(this).fontSize)")
+
+  it "enlarges the text of the page", :aggregate_failures do
+    visit instrument_path("AAPL")
+
+    expect(text_size(find("body"))).to eq(24)
+    expect(text_size(find("h1"))).to eq(54)
+  end
+
+  it "folds the header into its menu where the links have no room left", :aggregate_failures do
+    emulate_width(1100)
+    visit instrument_path("AAPL")
+
+    expect(page).to have_css("button[aria-label='Menu']")
+    expect(page).to have_no_link("Screener")
+    expect(sideways_overflow).to eq(0)
+  end
+
+  it "gives the header the height of its larger text" do
+    emulate_width(390)
+    visit "/articles"
+
+    expect(find("header.navbar-bar").rect.height).to be_within(1).of(90)
+  end
+
+  it "shows one of a label's two lengths, wherever the layout folds", :aggregate_failures do
+    choose_text_size(20)
+    visit instrument_path("AAPL")
+
+    { 960 => %w[hidden-desktop hidden-mobile], 961 => %w[hidden-mobile hidden-desktop] }.each do |width, (shown, hidden)|
+      emulate_width(width)
+      expect(page).to have_css("main .#{shown}"), "#{shown} at #{width}"
+      expect(page).to have_no_css("main .#{hidden}"), "#{hidden} at #{width}"
+    end
+  end
+
+  %w[/ /fr /market-dates /fr/pricing /articles /support /fr/investment_simulations /users/password/new].each do |path|
+    it "keeps #{path} as wide as a phone", :aggregate_failures do
+      phones.each do |width|
+        emulate_width(width)
+        visit path
+
+        expect(sideways_overflow).to eq(0), "#{sideways_overflow} pixels too wide at #{width}"
+      end
+    end
+  end
+
+  # The cells whose text sticks out over the next one.
+  def overlaps(cells)
+    evaluate_script(<<~JS)
+      (() => {
+        const edges = [...document.querySelectorAll("#{cells}")].map((cell) => {
+          const range = document.createRange()
+          range.selectNodeContents(cell)
+          return [cell.getBoundingClientRect(), range.getBoundingClientRect()]
+        })
+        return edges.filter(([cell, text]) => text.right > cell.right + 1 || text.left < cell.left - 1).length
+      })()
+    JS
+  end
+
+  it "keeps each market of the home page off its neighbour", :aggregate_failures do
+    { "^GSPC" => "S&P 500", "^IXIC" => "Nasdaq", "^DJI" => "Dow Jones" }.each do |symbol, name|
+      seed_asset_values(create(:index, symbol:, name:), [2.days.ago.to_date, Date.yesterday]) { { close: 25_187.15 } }
+    end
+    emulate_width(360)
+    visit root_path
+
+    expect(page).to have_css(".market-strip-item", minimum: 3)
+    expect(overlaps(".market-strip-item > span")).to eq(0)
+  end
+
+  it "keeps each period's return off its neighbour", :aggregate_failures do
+    weeks = (6.years.ago.to_date..Date.yesterday).step(7)
+    seed_asset_values(create(:stock, symbol: "MSFT", name: "Microsoft"), weeks.to_a) { |_, i| { close: 10 + (i * 5) } }
+    emulate_width(360)
+    visit instrument_path("MSFT")
+
+    expect(page).to have_css(".returns-value", minimum: 6)
+    expect(overlaps(".returns-cell")).to eq(0)
+  end
+
+  it "keeps a member's header and the Arena's strategies as wide as a phone", :aggregate_failures do
+    login_as(create(:user, :pro), scope: :user)
+    emulate_width(360)
+
+    [watchlist_path, new_arena_backtest_path].each do |path|
+      visit path
+      expect(sideways_overflow).to eq(0), "#{path} is #{sideways_overflow} pixels too wide"
+    end
+  end
+end
