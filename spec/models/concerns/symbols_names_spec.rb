@@ -170,7 +170,18 @@ RSpec.describe SymbolsNames do
 
     it "defines CommodityNames::NAMES" do
       expect(SymbolsNames::CommodityNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::CommodityNames::NAMES["GC=F"]).to eq({ name: "Gold", name_fr: "Or", currency: "USD" })
+      expect(SymbolsNames::CommodityNames::NAMES["GC=F"]).to eq({ name: "Gold", name_fr: "Or", currency: "USD", unit: "troy_ounce" })
+    end
+
+    it "says what the price of each commodity is for, in both languages", :aggregate_failures do
+      units = SymbolsNames::CommodityNames::NAMES.group_by { |_, attributes| attributes[:unit] }.transform_values { it.map(&:first) }
+
+      expect(units).to match("troy_ounce" => match_array(%w[GC=F SI=F PL=F PA=F]), "barrel" => %w[CL=F], "gallon" => %w[RB=F],
+                             "million_btu" => %w[NG=F], "metric_ton" => %w[CC=F], "soybean_bushel" => %w[ZS=F],
+                             "pound" => match_array(%w[HG=F KC=F SB=F CT=F LE=F GF=F HE=F]))
+      I18n.available_locales.each do |locale|
+        expect(I18n.t("live_quotes.price_per", locale: locale).keys.map(&:to_s)).to match_array(units.keys), locale.to_s
+      end
     end
 
     it "defines InterestRateNames::NAMES" do

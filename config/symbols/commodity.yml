@@ -3,62 +3,78 @@ CC=F:
   name: Cocoa
   name_fr: Cacao
   currency: USD
+  unit: metric_ton
 CL=F:
   name: Crude Oil (WTI)
   name_fr: Pétrole brut WTI
   currency: USD
+  unit: barrel
 CT=F:
   name: Cotton
   name_fr: Coton
   currency: USD
+  unit: pound
 GF=F:
   name: Feeder Cattle
   name_fr: Bovins d'engraissement
   currency: USD
+  unit: pound
 HE=F:
   name: Lean Hogs
   name_fr: Porc maigre
   currency: USD
+  unit: pound
 HG=F:
   name: Copper
   name_fr: Cuivre
   currency: USD
+  unit: pound
 KC=F:
   name: Coffee
   name_fr: Café
   currency: USD
+  unit: pound
 LE=F:
   name: Live Cattle
   name_fr: Bovins vivants
   currency: USD
+  unit: pound
 NG=F:
   name: Natural Gas
   name_fr: Gaz naturel
   currency: USD
+  unit: million_btu
 RB=F:
   name: RBOB Gasoline
   name_fr: Essence RBOB
   currency: USD
+  unit: gallon
 SB=F:
   name: Sugar
   name_fr: Sucre
   currency: USD
+  unit: pound
 SI=F:
   name: Silver
   name_fr: Argent
   currency: USD
+  unit: troy_ounce
 GC=F:
   name: Gold
   name_fr: Or
   currency: USD
+  unit: troy_ounce
 PA=F:
   name: Palladium
   currency: USD
+  unit: troy_ounce
 PL=F:
   name: Platinum
   name_fr: Platine
   currency: USD
+  unit: troy_ounce
 ZS=F:
   name: Soybeans
   name_fr: Soja
   currency: USD
+  unit: soybean_bushel

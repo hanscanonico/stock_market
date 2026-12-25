@@ -30,6 +30,14 @@ en:
     today: "today"
     converted:
       price: "or %{price}"
+    price_per:
+      barrel: "Futures price per barrel"
+      soybean_bushel: "Futures price per bushel"
+      gallon: "Futures price per gallon"
+      metric_ton: "Futures price per metric ton"
+      million_btu: "Futures price per million BTU"
+      pound: "Futures price per pound"
+      troy_ounce: "Futures price per troy ounce (31.1 g)"
     largest:
       fall_so_far: "If the day ended here, it would be its largest one-day fall since %{since}."
       rise_so_far: "If the day ended here, it would be its largest one-day rise since %{since}."
