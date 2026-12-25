@@ -94,6 +94,16 @@ RSpec.describe Articles::CalendarReturnsService do
       expect(described_class.call(symbol: "^TEST", from_year: 2024).rows.map(&:year)).to eq([2024, 2025])
     end
 
+    it "keeps apart the currencies" do
+      euro = create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD")
+      seed_asset_values(euro, closes.keys) { |_date, i| { close: i.even? ? 1.0 : 2.0 } }
+      euro.refresh_price_cache!
+      euro.update!(last_synced_at: Time.current)
+
+      changes = [nil, "EUR"].map { |currency| described_class.call(symbol: "^TEST", currency: currency).rows.map(&:change) }
+      expect(changes.first).not_to eq(changes.last)
+    end
+
     it "takes a corrected official close into account at once" do
       described_class.call(symbol: "^TEST")
       stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2024, 12, 31) => 200.0 })

@@ -43,6 +43,7 @@ module Sitemaps
       def entries(newest_bar_dates)
         histories.merge(asset_groups("/stocks", StockGroup, newest_bar_dates),
                         asset_groups("/etfs", EtfGroup, newest_bar_dates),
+                        currency_years(newest_bar_dates),
                         of_assets("best-and-worst-days", RecordDays.all, newest_bar_dates),
                         of_assets("drawdowns", Drawdowns::ShowPage.stocks, newest_bar_dates))
       end
@@ -61,6 +62,13 @@ module Sitemaps
         end.compact
         { path => dates.values.max, **dates }.transform_values do |date|
           { priority: "0.8", changefreq: "daily", lastmod: date }
+        end
+      end
+
+      def currency_years(newest_bar_dates)
+        CurrencyYears::Page::CURRENCIES.keys.to_h do |currency|
+          ["/sp-500-in-#{currency}", { priority: "0.8", changefreq: "daily",
+                                       lastmod: newest_bar_dates[CurrencyYears::Page::INDEX] }]
         end
       end
 

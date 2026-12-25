@@ -39,6 +39,13 @@ RSpec.describe "US stocks in a currency" do
       expect(page).to have_text("At the last close, one US dollar was worth €1.0000.")
     end
 
+    it "leads to the S&P 500 year by year in that currency" do
+      visit "/fr/us-stocks-in-canadian-dollars"
+      click_link "Le S&P 500 en dollars canadiens, année par année"
+
+      expect(page).to have_current_path("/fr/sp-500-in-canadian-dollars")
+    end
+
     it "leads to each stock in that currency, out of the reach of search engines" do
       visit "/us-stocks-in-canadian-dollars"
 
