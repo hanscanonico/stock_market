@@ -13,12 +13,17 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
   # Reading the browser's log also empties it.
   def frame_errors = page.driver.browser.logs.get(:browser).map(&:message).grep(/did not contain the expected/)
 
+  # The chart's request would otherwise meet the ended session before the star does. A style also hides the
+  # status for a moment while it loads.
+  def wait_for_chart = expect(page).to have_css(".chart-status[hidden]", visible: :hidden)
+
   it "opens the sign-in page for a member whose session no longer signs them in, and Back returns to the instrument", :aggregate_failures do
     login_as(create(:user), scope: :user)
     visit support_path
     visit instrument_path("AAPL")
     expect(page).to have_css(".watchlist-toggle")
     page.execute_script("window.sameDocument = true")
+    wait_for_chart
     logout(:user)
     frame_errors
     find(".watchlist-toggle").click
@@ -35,8 +40,7 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
   it "tells a member back after hours away that the session has expired", :aggregate_failures do
     login_as(create(:user), scope: :user)
     visit instrument_path("AAPL")
-    # The chart's request, if it came after the three hours, would meet the expired session before the star does.
-    expect(page).to have_css(".chart-status", visible: :hidden)
+    wait_for_chart
     travel 3.hours
     find(".watchlist-toggle").click
 
