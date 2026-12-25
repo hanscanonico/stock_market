@@ -87,7 +87,8 @@ class IndicatorAlertsController < ApplicationController
 
   def fill_in_form
     @alertable_configs = IndicatorConfig::REGISTRY.values
-    @preview = IndicatorAlerts::Preview.build(@indicator_alert, saved: alert_named(:id))
+    saved = alert_named(:id) if @indicator_alert.persisted?
+    @preview = IndicatorAlerts::Preview.build(@indicator_alert, saved: saved)
   end
 
   def alert_named(param) = current_user.indicator_alerts.find_by(id: params[param].to_s)
