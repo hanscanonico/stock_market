@@ -55,11 +55,11 @@ RSpec.describe "US stocks in a currency at current prices" do
     expect(html.at_css("main").text).to include("At the last close, one US dollar was worth €0.8000.", I18n.t("group_returns.ex_dividend"))
   end
 
-  it "marks a converted price with the one in dollars, so that the exchange rate alone colours nothing" do
+  it "marks a converted price with the one in dollars too, so that the exchange rate alone colours nothing" do
     publish(live_quote("EURUSD=X", price: 1.2), new_york("NVDA", 120.0))
     get "/us-stocks-in-euros"
 
-    expect(html.css("#currency_rows [data-price]").map { it.to_h.values_at("data-price-of", "data-price") }).to eq([["NVDA", "120.0"]])
+    expect(html.css("#currency_rows [data-price]").map { it.to_h.values_at("data-price-of", "data-price", "data-price-converted") }).to eq([%w[NVDA 120.0 100.0]])
   end
 
   it "reads a pair that is quoted the other way round" do

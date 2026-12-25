@@ -127,6 +127,8 @@ many requests could get the server refused.
   (`live_price`, `price_change_controller.js`). Only the price: a whole table of changes would light up. The one it
   replaces must have been fetched two minutes before at most: a last close, or the prices of a tab left out of sight,
   would all change at once, by a move that nobody saw happen.
+  On `/us-stocks-in-<currency>`, a price is coloured as its stock moves in dollars, so that an exchange rate alone
+  colours nothing, but not when the rate took it the other way.
 - **`/cac-40-stocks` and `/sp-500-sectors` carry their returns on to the current prices, in the order of the last
   close.** Prices come after the page, and a new order would move the rows under a reader's eyes. From January 1 to
   the first closes of the year, they stay on the closes: their first column is that of the year that ended.
