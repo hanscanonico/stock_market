@@ -25,4 +25,5 @@
 
 .stock-alert-indicators dd {
   margin: 0;
+  overflow-wrap: break-word;
 }

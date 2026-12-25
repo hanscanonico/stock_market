@@ -5,8 +5,8 @@ body {
   padding: 0;
 }
 
-/* Words, not prices: half a number reads as another one. */
-:is(h1, h2, h3, p, dd) { overflow-wrap: break-word; }
+/* Not on the body: half a price reads as another price. */
+:is(h1, h2, h3, p) { overflow-wrap: break-word; }
 
 /* Safari's own hint color is 2.3 to 1 on white. */
 ::placeholder {
