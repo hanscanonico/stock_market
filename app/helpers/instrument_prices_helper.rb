@@ -51,7 +51,7 @@ module InstrumentPricesHelper
 
   # A fall that rounds to zero stays a negative zero, which prints as "-0.0".
   def signed_percent(change)
-    "#{'+' if change >= 0}#{change.zero? ? change.abs : change}%"
+    "#{'+' if change.positive?}#{change.zero? ? change.abs : change}%"
   end
 
   def year_range_gap(asset, range)
