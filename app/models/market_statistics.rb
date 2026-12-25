@@ -10,6 +10,7 @@ module MarketStatistics
       "/biggest-stock-moves" => "stock_moves",
       "/largest-etfs" => "largest_etfs",
       "/sp-500-sectors" => "sectors",
+      "/stocks" => "stock_groups",
       "/cac-40-stocks" => "cac40_stocks",
       "/us-stocks-in-euros" => "currency_returns"
     },

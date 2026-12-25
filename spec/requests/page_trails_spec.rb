@@ -28,6 +28,7 @@ RSpec.describe "Trail of the pages that sit below another one" do
     "/drawdowns/AAPL" => "/stock-market-corrections",
     "/best-and-worst-days/AAPL" => "/best-and-worst-days",
     "/compare/aapl-vs-msft" => "/compare",
+    "/stocks/magnificent-seven" => "/stocks",
     "/cac-40-stocks/2025" => "/cac-40-stocks",
     "/cac-40-stocks/2025/11" => "/cac-40-stocks",
     "/cac-40-stocks/2025/q3" => "/cac-40-stocks",

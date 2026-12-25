@@ -1,0 +1,81 @@
+en:
+  stock_groups:
+    nav: "US stocks by industry"
+    back: "← US stocks by industry"
+    title: "US stocks by industry and theme"
+    intro: "Which industries are doing well, by the median return of their stocks: half of the stocks of a group did better, half did worse."
+    group: "Group"
+    method: "The returns include dividends, before taxes. Those over 5 and 10 years are totals, not yearly rates. A dash means that fewer than %{count} stocks of the group were listed at the start. Each group holds the companies of today, which leaves out those that failed on the way."
+    groups_ahead:
+      zero: "the median stock of none of these %{total} groups has beaten the S&P 500"
+      one: "the median stock of %{count} of these %{total} groups has beaten the S&P 500"
+      other: "the median stocks of %{count} of these %{total} groups have beaten the S&P 500"
+    llms_txt:
+      title: "US stocks by industry and theme"
+      description: "Which US industries are doing well: 14 groups, from semiconductors and banks to space and crypto, ranked by the median return of their stocks, with the current prices of each stock."
+    leaders:
+      one: "%{symbols} and %{count} more"
+      other: "%{symbols} and %{count} more"
+    seo:
+      title: "US Stocks by Industry: Chips, Banks, Space, Crypto and More"
+      description: "US industries ranked by the median return of their stocks, from semiconductors and banks to space and crypto, with the stocks of each and their prices today."
+    show:
+      title: "%{name} today"
+      seo:
+        title: "%{name}: prices today and returns in %{year}"
+        description: "%{leaders}: price today, change of the day, and returns in %{year} and over 1, 5 and 10 years, beside the S&P 500."
+      method: "We pick by hand, among the stocks we follow, those whose main business is in this group (checked on %{date}): the list isn't complete. The returns include dividends, before taxes. Those over 5 and 10 years are totals, not yearly rates. A dash means that the stock was listed later."
+      others: "Other groups"
+    ahead:
+      zero: "none of these %{total} stocks has beaten the S&P 500"
+      one: "%{count} of these %{total} stocks has beaten the S&P 500"
+      other: "%{count} of these %{total} stocks have beaten the S&P 500"
+    summary:
+      year_to_date: "Since the start of %{year}, %{ahead}, which has returned %{benchmark}."
+      year: "Over the past year, %{ahead}, which has returned %{benchmark}."
+      five_years: "Over the past five years, %{ahead}, which has returned %{benchmark}."
+      ten_years: "Over the past ten years, %{ahead}, which has returned %{benchmark}."
+    median: "Their median return is %{median}."
+    groups:
+      magnificent_seven:
+        name: "Magnificent Seven stocks"
+        members: "The seven US technology companies that carried much of the S&P 500's rise in 2023, the year they got this name."
+      semiconductors:
+        name: "Semiconductor stocks"
+        members: "Companies that design chips, make them, or build the machines that make them."
+      banks:
+        name: "US bank stocks"
+        members: "US banks, from the largest to regional ones."
+      oil_and_gas:
+        name: "Oil and gas stocks"
+        members: "Companies that produce oil and gas, refine it, or serve those that do."
+      pharmaceuticals:
+        name: "Pharmaceutical stocks"
+        members: "Companies that develop and sell medicines and vaccines, large drugmakers and biotechnology companies alike."
+      aerospace_and_defense:
+        name: "Aerospace and defense stocks"
+        members: "Companies that build aircraft, engines, ships, weapons and their electronics. Many sell to airlines as well as to armies."
+      space:
+        name: "Space stocks"
+        members: "Companies that launch rockets, or run satellites for images, television, phones and the internet."
+      cybersecurity:
+        name: "Cybersecurity stocks"
+        members: "Companies that sell protection for networks, computers, data and identities."
+      crypto:
+        name: "Crypto stocks"
+        members: "Companies that run an exchange or a stablecoin, hold coins as their main asset, or mine bitcoin. Several miners are turning part of their data centers over to artificial intelligence."
+      gold_and_silver_miners:
+        name: "Gold and silver mining stocks"
+        members: "Companies that mine gold and silver, or buy a share of what others mine."
+      airlines_and_cruise_lines:
+        name: "Airline and cruise line stocks"
+        members: "Large US airlines, and the owners of the Carnival, Royal Caribbean and Norwegian cruise ships."
+      carmakers:
+        name: "Carmaker stocks"
+        members: "Car companies from the United States, Japan, Italy and China whose shares trade in New York."
+      restaurants:
+        name: "Restaurant stocks"
+        members: "Chains of restaurants and coffee shops, run by the company or by franchisees."
+      chinese_companies:
+        name: "Chinese stocks listed in the US"
+        members: "Companies whose business is in China and whose shares trade in New York, in dollars."

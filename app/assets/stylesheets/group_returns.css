@@ -47,11 +47,21 @@
     grid-column: span 2;
   }
 
+  .group-returns .assets-table tr:not(:has(.asset-table-price)) .asset-table-name {
+    grid-column: span 4;
+  }
+
   .group-returns .assets-table th:is(.asset-table-name, .asset-table-price) {
     display: none;
   }
 
   .group-returns .asset-table-change :is(.positive, .negative) {
     padding-inline: var(--space-1);
+  }
+}
+
+@media (max-width: 340px) {
+  .group-returns .asset-table-change :is(.positive, .negative) {
+    font-size: var(--font-size-2xs);
   }
 }

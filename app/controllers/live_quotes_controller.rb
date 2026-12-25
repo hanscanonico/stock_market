@@ -129,7 +129,7 @@ class LiveQuotesController < ApplicationController
   end
 
   def group_returns
-    @page = GROUPS.fetch(params.expect(:group)).build(period: params[:period])
+    @page = group_page(params.expect(:group))
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 
@@ -151,6 +151,13 @@ class LiveQuotesController < ApplicationController
     price_alerts = current_user.price_alerts.includes(:asset).where(asset: assets)
     @waiting = price_alerts.waiting
     @gone_off = price_alerts.gone_off.where(updated_at: 1.day.ago..)
+  end
+
+  def group_page(name)
+    period = params[:period]
+    return GROUPS[name].build(period: period) if GROUPS.key?(name)
+
+    StockGroups::ShowPage.build(stock_group: StockGroup.find(name), period: period)
   end
 
   def listed(name, most) = params[name].to_s.split(",").first(most)

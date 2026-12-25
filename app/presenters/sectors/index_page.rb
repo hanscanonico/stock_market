@@ -2,7 +2,7 @@
 
 module Sectors
   class IndexPage < GroupReturns::BenchmarkedPage
-    include GroupReturns::CurrentPrices
+    include GroupReturns::ComparedNow
 
     GROUP = "sp-500-sectors"
     SYMBOLS = Markets::PeriodService::GROUPS.fetch(:sectors)
@@ -16,15 +16,10 @@ module Sectors
     def market_years = @market_years ||= Markets::PeriodService.years
     def summary = "sectors/summary"
 
-    # Funds at today's prices can't be compared with an index at yesterday's: the sentence then stays on the closes.
-    def compared_at_close? = now.present? && !now.same_day?
-    def summary_known? = super && now.same_day?
-
     def history = @history ||= YearLeaders.new(symbols: SYMBOLS, benchmark: BENCHMARK)
 
     private
 
     def symbols = SYMBOLS
-    def compared_rows = compared_at_close? ? result.rows : super
   end
 end

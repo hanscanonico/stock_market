@@ -3,6 +3,8 @@
 module GroupReturns
   # For a page whose returns carry on from the last closes to the current prices. It names its GROUP in their address.
   module CurrentPrices
+    def group = self.class::GROUP
+
     # Nil from January 1 to the first closes of the year: the returns stay as the last one ended.
     def now
       return @now if defined?(@now)

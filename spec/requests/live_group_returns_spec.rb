@@ -52,7 +52,7 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("RNO.PA", price: 180.0))
     get "/cac-40-stocks"
 
-    expect(table.first).to eq(["L'Oréal S.A.", "€120.00 Close Dec 22", "+20.0%", "+33.3%", "+50%", "—"])
+    expect(table.first).to eq(["L'Oréal S.A.", "€120.00 +20.00% Close Dec 22", "+20.0%", "+33.3%", "+50%", "—"])
   end
 
   it "refreshes the rows and their summary", :aggregate_failures do
@@ -124,7 +124,65 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("OR.PA", price: 61.0, previous_close: 60.0))
     get "/cac-40-stocks"
 
-    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 Close Dec 22", "+20.0%"])
+    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 +20.00% Close Dec 22", "+20.0%"])
+  end
+
+  it "keeps the change of a later close out of a row that is at the one before" do
+    stock = Asset.find_by!(symbol: "OR.PA")
+    now = GroupReturns::PricesNow.new(rows: [instance_double(Assets::GroupReturnsService::Row, symbol: "OR.PA")], session_date: Date.new(2026, 12, 23))
+    expect(stock.current_price_date).to eq(Date.new(2026, 12, 22))
+    expect(now.day_change("OR.PA")).to be_nil
+  end
+
+  describe "the stocks of an industry" do
+    before do
+      { "NVDA" => [:stock, 100], "MU" => [:stock, 80], "JPM" => [:stock, 60], "^SP500TR" => [:index, 100] }.each do |symbol, (type, start)|
+        seed(symbol, symbol, { Date.new(2025, 12, 31) => start }, type: type, currency: "USD")
+      end
+    end
+
+    def new_york(symbol, price) = live_quote(symbol, price: price, previous_close: 120.0)
+
+    it "carries them and the index to the current prices, and refreshes them", :aggregate_failures do
+      publish(new_york("NVDA", 132.0), new_york("MU", 108.0), new_york("^SP500TR", 126.0))
+      get "/stocks/semiconductors"
+
+      expect(table).to eq([["MU", "$108.00 −10.00% Live", "+35.0%", "—", "—", "—"], ["NVDA", "$132.00 +10.00% Live", "+32.0%", "—", "—", "—"]])
+      expect(html.at_css("#group_summary").text.squish)
+        .to eq("Since the start of 2026, 2 of these 2 stocks have beaten the S&P 500, which has returned +26.0%. Their median return is +33.5%.")
+      expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/live-markets/semiconductors?period=year_to_date")
+
+      travel 1.second
+      publish(new_york("NVDA", 126.0))
+      refresh("/fr/live-markets/semiconductors")
+      expect(refreshed.keys).to eq(%w[group_summary mu_row nvda_row])
+      expect(refreshed["group_summary"].squish).to match(/\ADepuis le début de 2026, 1 de ces 2 actions a battu le S&amp;P 500/)
+      expect(refreshed_row("nvda_row").second).to match(/\A126,00.\$ \+5,00.% En direct\z/)
+    end
+
+    it "refreshes the period on screen" do
+      { "NVDA" => 60, "MU" => 100, "^SP500TR" => 80 }.each do |symbol, close|
+        seed_asset_values(Asset.find_by!(symbol: symbol), [Date.new(2021, 12, 16)]) { { close: close } }
+      end
+      publish(new_york("NVDA", 132.0), new_york("MU", 108.0), new_york("^SP500TR", 126.0))
+      refresh("/live-markets/semiconductors?period=five_years")
+
+      expect(refreshed["group_summary"].squish)
+        .to start_with("Over the past five years, 1 of these 2 stocks has beaten the S&amp;P 500, which has returned +58%.")
+    end
+
+    it "asks for the stocks of the group and the index as a browser opens the page" do
+      get "/stocks/semiconductors", headers: { "Sec-Fetch-Dest" => "document" }
+
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("NVDA", "MU", "^SP500TR"), day: false).once
+    end
+
+    it "knows no other group", :aggregate_failures do
+      refresh("/live-markets/tulips")
+      expect(response).to have_http_status(:not_found)
+      get "/stocks/tulips"
+      expect(response).to have_http_status(:not_found)
+    end
   end
 
   describe "the S&P 500 sectors" do
