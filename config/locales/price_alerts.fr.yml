@@ -24,6 +24,7 @@ fr:
     condition:
       rise: "monte à %{price}"
       fall: "descend à %{price}"
+    distance: "(encore %{change})"
     outcome:
       rise: "En hausse à %{price}"
       fall: "En baisse à %{price}"

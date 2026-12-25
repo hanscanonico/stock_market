@@ -24,6 +24,7 @@ en:
     condition:
       rise: "rises to %{price}"
       fall: "falls to %{price}"
+    distance: "(%{change} to go)"
     outcome:
       rise: "Rose to %{price}"
       fall: "Fell to %{price}"

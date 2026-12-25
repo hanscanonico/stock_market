@@ -2,3 +2,6 @@
 <% @alerts.each do |alert| %>
   <%= turbo_stream.update alert_live_id(alert, :values_now), alert_values_now(@values_now.for(alert)) %>
 <% end %>
+<% @price_alerts.each do |alert| %>
+  <%= turbo_stream.update alert_live_id(alert, :distance), price_alert_distance(alert, @list.price_of(alert.asset)) %>
+<% end %>

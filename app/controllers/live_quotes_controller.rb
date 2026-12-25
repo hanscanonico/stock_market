@@ -41,8 +41,10 @@ class LiveQuotesController < ApplicationController
   # The list above a member's alerts, with what their indicators become at those prices.
   def alerts
     @list = asked_list(extended_hours: false)
-    @alerts = current_user.indicator_alerts.includes(:asset).where(id: params.expect(:alerts).split(","))
+    known = @list.known_prices.map(&:asset)
+    @alerts = current_user.indicator_alerts.includes(:asset).where(id: params[:alerts].to_s.split(","), asset: known)
     @values_now = IndicatorAlerts::ValuesNow.build(alerts: @alerts, list: @list)
+    @price_alerts = current_user.price_alerts.waiting.includes(:asset).where(asset: known)
     answer_with(@list)
   end
 

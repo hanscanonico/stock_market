@@ -13,6 +13,16 @@ module PriceAlertsHelper
     t("price_alerts.condition.#{alert.direction}", price: price_alert_price(alert))
   end
 
+  # Nothing once the price has gone past it, which the next check announces.
+  def price_alert_distance(alert, live)
+    return if live.price.nil?
+
+    points = alert.asset.rate?
+    change = points ? alert.price - live.price : ((alert.price / live.price) - 1) * 100
+    ahead = alert.rise? ? change.positive? : change.negative?
+    t("price_alerts.distance", change: signed_change(change, points: points)) if ahead
+  end
+
   def price_alert_status(alert)
     return t("price_alerts.reached") if alert.reached?
 

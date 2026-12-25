@@ -3,7 +3,12 @@
     <%= link_to price_alert.asset.symbol, instrument_path(price_alert.asset), class: "font-semibold" %>
     <span class="text-muted text-sm"><%= price_alert.asset.processed_name %></span>
     <%= render "indicator_alerts/price", indicator_alert: price_alert, live: list.price_of(price_alert.asset) %>
-    <span class="alert-condition text-sm"><%= price_alert_condition(price_alert) %></span>
+    <span class="alert-condition text-sm">
+      <%= price_alert_condition(price_alert) %>
+      <% unless price_alert.reached? %>
+        <span id="<%= alert_live_id(price_alert, :distance) %>"><%= price_alert_distance(price_alert, list.price_of(price_alert.asset)) %></span>
+      <% end %>
+    </span>
     <% if price_alert.reached? %>
       <span class="text-muted text-sm"><%= price_alert_outcome(price_alert) %>, <%= price_alert_moment(price_alert) %></span>
     <% else %>
