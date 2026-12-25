@@ -6,6 +6,7 @@
   <% if item_id %>
     <%= button_to watchlist_item_path(item_id),
                   method: :delete,
+                  params: { symbol: asset.symbol },
                   class: "watchlist-toggle active",
                   title: t("watchlist.remove"),
                   aria: { label: t("watchlist.remove") },

@@ -8,6 +8,13 @@ class WatchlistItem < ApplicationRecord
 
   scope :with_move_emails, -> { joins(:user).where.not(users: { watchlist_move_percent: nil }) }
 
+  # A row already there fails the validation; one inserted concurrently trips the unique index.
+  def self.watch(asset)
+    create_or_find_by!(asset: asset)
+  rescue ActiveRecord::RecordInvalid
+    find_by(asset: asset) || raise
+  end
+
   # +moves+ as { asset_id:, price:, change:, at: }, each with its asset. None once the user has stopped the emails, nor
   # of an asset taken off the list since.
   def self.moves_to_tell(user, moves)

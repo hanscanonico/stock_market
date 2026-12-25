@@ -31,4 +31,28 @@ RSpec.describe WatchlistItem do
       end
     end
   end
+
+  describe ".watch" do
+    let(:user) { create(:user) }
+    let(:stock) { create(:stock) }
+
+    context "with the same item inserted after the validation and before the insert" do
+      before do
+        create(:watchlist_item, user: user, asset: stock)
+        uniqueness = described_class.validators_on(:asset_id).grep(ActiveRecord::Validations::UniquenessValidator).sole
+        allow(uniqueness).to receive(:validate_each)
+      end
+
+      it "returns the inserted item as found", :aggregate_failures do
+        item = user.watchlist_items.watch(stock)
+
+        expect(item).to eq(user.watchlist_items.sole)
+        expect(item.previously_new_record?).to be(false)
+      end
+    end
+
+    it "raises the validation error of an invalid item" do
+      expect { user.watchlist_items.watch(nil) }.to raise_error(ActiveRecord::RecordInvalid, /Asset must exist/)
+    end
+  end
 end

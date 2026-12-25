@@ -27,6 +27,16 @@ RSpec.describe "Another member's records" do
     delete watchlist_item_path(star)
 
     expect(response).to have_http_status(:not_found)
+    delete watchlist_item_path(star), params: { symbol: star.asset.symbol }
+    expect(WatchlistItem.exists?(star.id)).to be(true)
+  end
+
+  it "leaves their star on an asset whose own star is removed", :aggregate_failures do
+    star = create(:watchlist_item)
+    mine = create(:watchlist_item, user: user, asset: star.asset)
+    delete watchlist_item_path(mine)
+
+    expect(WatchlistItem.exists?(mine.id)).to be(false)
     expect(WatchlistItem.exists?(star.id)).to be(true)
   end
 

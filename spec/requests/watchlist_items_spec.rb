@@ -34,4 +34,61 @@ RSpec.describe "Watchlist items" do
     expect(star.at_css(".active")).to be_nil
     expect(star.at_css("form")["action"]).to eq(watchlist_items_path)
   end
+
+  describe "from a page opened before another tab changed the star" do
+    let(:microsoft) { Asset.find_by_symbol("MSFT") }
+    let(:mine) { WatchlistItem.where(user: user) }
+
+    def star_of_the_list
+      get instruments_path(search: "MSFT")
+      response.parsed_body.at_css(".asset-table-row turbo-frame form")
+    end
+
+    def press(form, **)
+      post(form["action"], params: form.css("input").to_h { |input| [input["name"], input["value"]] }, **)
+    end
+
+    it "fills the star again, for the item already there", :aggregate_failures do
+      empty = star_of_the_list
+      item = create(:watchlist_item, user: user, asset: microsoft)
+      press(empty, as: :turbo_stream)
+
+      expect(star.at_css("form:has(.active)")["action"]).to eq(watchlist_item_path(item))
+      expect(mine.sole).to eq(item)
+    end
+
+    it "empties the star again, whether the item is gone or was given anew", :aggregate_failures do
+      create(:watchlist_item, user: user, asset: microsoft)
+      filled = star_of_the_list
+      [-> {}, -> { create(:watchlist_item, user: user, asset: microsoft) }].each do |since|
+        mine.destroy_all
+        since.call
+        press(filled, as: :turbo_stream)
+
+        expect(star.at_css("form:has(.watchlist-toggle:not(.active))")["action"]).to eq(watchlist_items_path)
+        expect(mine).to be_empty
+      end
+    end
+
+    it "goes back to the page without Turbo", :aggregate_failures do
+      empty = star_of_the_list
+      press(empty)
+      filled = star_of_the_list
+      press(empty, headers: { "Referer" => watchlist_url })
+      expect(response).to redirect_to(watchlist_url)
+
+      2.times { press(filled, headers: { "Referer" => watchlist_url }) }
+      expect(response).to redirect_to(watchlist_url)
+    end
+  end
+
+  it "answers 404 to an asset that isn't one", :aggregate_failures do
+    [{ symbol: { x: "AAPL" } }, { symbol: ["AAPL"] }, { symbol: "" }, { symbol: "NOPE" }, {}].each do |params|
+      post watchlist_items_path, params: params
+      expect(response).to have_http_status(:not_found), params.inspect
+
+      delete watchlist_item_path(0), params: params
+      expect(response).to have_http_status(:not_found), params.inspect
+    end
+  end
 end
