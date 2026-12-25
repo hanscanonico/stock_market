@@ -8,8 +8,7 @@ RSpec.describe "Locale" do
   describe "guest user" do
     it "has no locale buttons in the navbar" do
       visit root_path
-      expect(page).to have_no_button("EN")
-      expect(page).to have_no_button("FR")
+      expect(page).to have_no_button("Passer en français")
     end
 
     it "uses browser Accept-Language header" do
@@ -63,35 +62,33 @@ RSpec.describe "Locale" do
 
     before { login_as(user, scope: :user) }
 
-    it "shows locale buttons on account settings page" do
+    it "says on the account page which language is in use, and offers the other one" do
       visit edit_user_registration_path
-      expect(page).to have_button("EN")
-      expect(page).to have_button("FR")
+      expect(page).to have_text("The site and your emails are in English.").and have_css("button[lang=fr]", text: "Passer en français")
     end
 
     it "has no locale buttons in the navbar" do
       visit root_path
-      expect(page).to have_no_button("EN")
-      expect(page).to have_no_button("FR")
+      expect(page).to have_no_button("Passer en français")
     end
 
     it "switches locale to French", :aggregate_failures do
       visit edit_user_registration_path
-      click_button "FR"
-      expect(page).to have_text(I18n.t("account.locale.title", locale: :fr))
+      click_button "Passer en français"
+      expect(page).to have_text("Le site et vos e-mails sont en français.").and have_button("Switch to English")
       expect(page).to have_css("label", text: "Mot de passe actuel")
     end
 
     it "persists locale across pages after switching" do
       visit edit_user_registration_path
-      click_button "FR"
+      click_button "Passer en français"
       visit about_path
       expect(page).to have_text(I18n.t("nav.assets", locale: :fr))
     end
 
     it "links public pages to their French URLs after switching" do
       visit edit_user_registration_path
-      click_button "FR"
+      click_button "Passer en français"
       visit about_path
       click_link I18n.t("nav.assets", locale: :fr), match: :first
       expect(page).to have_current_path(%r{\A/fr(/|\z)})

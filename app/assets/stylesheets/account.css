@@ -1,0 +1,26 @@
+.account-section {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 28rem);
+  gap: var(--space-3) var(--space-8);
+  align-items: baseline;
+  max-width: 50rem;
+  padding: var(--space-6) 0;
+  border-top: var(--border-width-1) solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.account-section-title {
+  margin: 0;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+}
+
+.account-section-body > p {
+  margin: 0 0 var(--space-4);
+  color: var(--ink-secondary);
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 48em) {
+  .account-section { grid-template-columns: minmax(0, 1fr); }
+}

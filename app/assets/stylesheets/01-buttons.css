@@ -95,6 +95,13 @@
 .btn-danger:hover  { background: var(--negative-strong); border-color: var(--negative-strong); }
 .btn-danger:active { background: var(--negative-pressed); }
 
+.btn-outline.btn-danger {
+  background: transparent;
+  color: var(--negative);
+  border-color: var(--line-strong);
+}
+.btn-outline.btn-danger:is(:hover, :active) { background: var(--negative-tint); border-color: var(--negative); }
+
 .btn-ghost {
   background: transparent;
   color: var(--ink);

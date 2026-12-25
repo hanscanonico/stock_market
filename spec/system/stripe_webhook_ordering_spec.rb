@@ -56,7 +56,7 @@ RSpec.describe "Stripe webhook ordering" do
   # The billing section sits below the fold.
   def visit_billing_section
     visit edit_user_registration_path
-    scroll_to(find("h3", text: I18n.t("devise.registrations.edit.subscription"), match: :first), align: :center)
+    scroll_to(find("h2", text: I18n.t("devise.registrations.edit.subscription"), match: :first), align: :center)
   end
 
   # The plan badge only renders inside the opened account dropdown.
