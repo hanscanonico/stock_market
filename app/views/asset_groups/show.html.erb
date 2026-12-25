@@ -1,0 +1,34 @@
+<% set_seo(title: t("#{@page.scope}.show.seo.title", name: @page.name, year: @page.year),
+           description: t("#{@page.scope}.show.seo.description", leaders: group_leaders(@page.symbols), year: @page.year),
+           canonical: polymorphic_path(@page.asset_group)) %>
+
+<div class="container mt-6">
+  <%= heading_under t("#{@page.scope}.back"), polymorphic_path(@page.asset_group.class), t("#{@page.scope}.show.title", name: @page.name) %>
+  <p class="mt-2"><%= @page.members %></p>
+  <% if @page.rows.any? %>
+    <% if @page.summary? %>
+      <p class="mt-4" id="group_summary"><%= render @page.summary, page: @page %></p>
+    <% end %>
+    <p class="text-muted text-sm mt-4"><%= group_prices_note(@page) %></p>
+
+    <%= tag.div(**live_group_attributes(@page)) do %>
+      <%= render "group_returns/table", page: @page %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+
+  <p class="text-muted text-sm mt-6">
+    <%= t("#{@page.scope}.show.method", date: l(@page.checked_on, format: :session)) %>
+    <%= t("group_returns.ex_dividend") if @page.now %>
+    <%= t("performers.past") %>
+  </p>
+
+  <h2 class="text-xl font-semibold mt-6"><%= t("#{@page.scope}.show.others") %></h2>
+  <ul class="mt-4">
+    <% @page.others.each do |group| %>
+      <li class="mt-1"><%= link_to group.name, group %></li>
+    <% end %>
+    <%= render "related" %>
+  </ul>
+</div>

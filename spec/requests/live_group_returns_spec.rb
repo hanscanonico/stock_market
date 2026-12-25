@@ -186,6 +186,22 @@ RSpec.describe "The returns of a group at current prices" do
     end
   end
 
+  describe "the ETFs of a type" do
+    it "carries them on, with their symbols beside their names", :aggregate_failures do
+      { "SCHD" => [:etf, 80], "VYM" => [:etf, 100], "^SP500TR" => [:index, 100] }.each do |symbol, (type, start)|
+        seed(symbol, "Fund #{symbol}", { Date.new(2025, 12, 31) => start }, type: type, currency: "USD")
+      end
+      publish(*%w[SCHD VYM ^SP500TR].map { |symbol| live_quote(symbol, price: 132.0, previous_close: 120.0) })
+      get "/etfs/dividend", headers: { "Sec-Fetch-Dest" => "document" }
+
+      expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/live-markets/dividend?period=year_to_date")
+      refresh("/fr/live-markets/dividend")
+      expect(refreshed.keys).to eq(%w[group_summary schd_row vym_row])
+      expect(refreshed["group_summary"].squish).to match(/\ADepuis le début de 2026, 1 de ces 2 fonds a battu le S&amp;P 500/)
+      expect(refreshed_row("schd_row").first).to eq("Fund SCHD (SCHD)")
+    end
+  end
+
   describe "the S&P 500 sectors" do
     # Up 20% and 50% this year at the last close, beside an index up 20%.
     before do

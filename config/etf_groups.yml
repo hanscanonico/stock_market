@@ -1,0 +1,14 @@
+# US-listed funds of each type, largest first. At least five in each, without those that multiply a day's move.
+checked_on: 2026-12-25
+groups:
+  us-market: [VOO, IVV, SPY, VTI, SPYM, RSP, ITOT, SCHX, DFAC, VV, IWB, QUAL, DIA, SCHB, DYNF, FNDX, MGC]
+  growth: [QQQ, VUG, IWF, QQQM, IVW, SCHG, SPYG, VONG, IUSG, MGK, VOOG]
+  value: [VTV, IWD, IVE, SPYV, VBR, AVUV, IUSV]
+  dividend: [SCHD, VIG, VYM, JEPI, DGRO, JEPQ, CGDV, DVY]
+  small-and-mid-caps: [IJH, VO, IJR, VB, IWM, IWR, VBR, VXF, AVUV]
+  international: [VEA, IEFA, VXUS, IEMG, VWO, VT, EFA, SCHF, VEU, IXUS, SPDW, IDEV, ACWI, EFV, VGK, EEM]
+  technology: [VGT, XLK, SMH, SOXX, ARKK, ARKW, ARKF, ARKG]
+  bonds: [BND, AGG, SGOV, BNDX, VCIT, BIL, VTEB, MUB, TLT, IUSB, BSV, VCSH, IEF, VGIT, JPST, GOVT, VGSH, JAAA, LQD, MBB,
+          FBND, BIV, USHY, SHY, HYG]
+  treasuries: [SGOV, BIL, TLT, IEF, VGIT, GOVT, VGSH, SHY]
+  gold-and-commodities: [GLD, IAU, IBIT, GLDM, SLV, USO]

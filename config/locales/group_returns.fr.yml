@@ -1,5 +1,8 @@
 fr:
   group_returns:
+    leaders:
+      one: "%{symbols} et %{count} autre"
+      other: "%{symbols} et %{count} autres"
     session: "À la clôture du %{date}. Les cours peuvent être différés."
     order: "L'ordre est celui de la clôture du %{date}."
     ex_dividend: "Le jour où un dividende est détaché d'un cours, les performances ne le comptent qu'une fois la clôture du jour enregistrée."

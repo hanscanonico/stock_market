@@ -13,9 +13,6 @@ fr:
     llms_txt:
       title: "Actions américaines par secteur d'activité et par thème"
       description: "Quels secteurs américains se portent bien : des groupes d'actions, des semi-conducteurs et des banques au spatial et aux cryptomonnaies, classés par performance médiane de leurs actions, avec le cours actuel de chacune."
-    leaders:
-      one: "%{symbols} et %{count} autre"
-      other: "%{symbols} et %{count} autres"
     seo:
       title: "Actions américaines par secteur : IA, puces, banques, spatial, crypto"
       description: "Les secteurs américains classés par performance médiane de leurs actions, des semi-conducteurs au spatial, avec les actions de chacun et leur cours du jour."

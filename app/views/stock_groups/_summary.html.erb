@@ -1,4 +1,0 @@
-<%# locals: (page:) %>
-<%= t("stock_groups.summary.#{page.period}", year: page.year, ahead: t("stock_groups.ahead", count: page.ahead, total: page.compared), benchmark: group_percent(page.benchmark, page.period)) %>
-<%= t("stock_groups.median", median: group_percent(page.median, page.period)) %>
-<% if page.compared_at_close? %><%= t("sectors.compared_at_close", date: l(page.session_date, format: :session)) %><% end %>

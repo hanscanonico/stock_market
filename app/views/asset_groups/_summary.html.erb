@@ -1,0 +1,4 @@
+<%# locals: (page:) %>
+<%= t("#{page.scope}.summary.#{page.period}", year: page.year, ahead: t("#{page.scope}.ahead", count: page.ahead, total: page.compared), benchmark: group_percent(page.benchmark, page.period)) %>
+<%= t("#{page.scope}.median", median: group_percent(page.median, page.period)) %>
+<% if page.compared_at_close? %><%= t("sectors.compared_at_close", date: l(page.session_date, format: :session)) %><% end %>

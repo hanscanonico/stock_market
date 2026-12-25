@@ -1,8 +1,8 @@
 <%# locals: (row:) %>
 <tr class="asset-table-row">
   <td class="asset-table-name">
-    <%= link_to row.name, stock_group_path(row.group), class: "row-link" %>
-    <span class="block text-muted text-xs"><%= stock_group_leaders(row.group.symbols) %></span>
+    <%= link_to row.name, row.group, class: "row-link" %>
+    <span class="block text-muted text-xs"><%= group_leaders(row.group.symbols) %></span>
   </td>
   <% row.returns.each do |period, change| %>
     <td class="asset-table-change"><%= group_return(change, period) %></td>

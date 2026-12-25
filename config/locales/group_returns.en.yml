@@ -1,5 +1,8 @@
 en:
   group_returns:
+    leaders:
+      one: "%{symbols} and %{count} more"
+      other: "%{symbols} and %{count} more"
     session: "At the close of %{date}. Prices may be delayed."
     order: "The order is that of the close of %{date}."
     ex_dividend: "On the day a dividend comes off a price, the returns count it only once that day's close is in."

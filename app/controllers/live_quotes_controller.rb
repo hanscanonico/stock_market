@@ -174,7 +174,7 @@ class LiveQuotesController < ApplicationController
     period = params[:period]
     return GROUPS[name].build(period: period) if GROUPS.key?(name)
 
-    StockGroups::ShowPage.build(stock_group: StockGroup.find(name), period: period)
+    AssetGroups::ShowPage.build(asset_group: StockGroup[name] || EtfGroup.find(name), period: period)
   end
 
   def listed(name, most) = params[name].to_s.split(",").first(most)

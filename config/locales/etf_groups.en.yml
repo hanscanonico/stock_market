@@ -1,0 +1,66 @@
+en:
+  etf_groups:
+    nav: "US ETFs by type"
+    back: "← US ETFs by type"
+    title: "US ETFs by type"
+    intro: "How dividend, growth, bond, gold and other funds are doing, by the median return of each type: half of its funds did better, half did worse."
+    group: "Type"
+    method: "The returns include dividends, before taxes, and a fund's own fees are already in its price. Those over 5 and 10 years are totals, not yearly rates. A dash means that fewer than %{count} funds of the type existed at the start. Risks differ widely from one type to another."
+    groups_ahead:
+      zero: "in none of these %{total} types has the median fund beaten the S&P 500"
+      one: "in %{count} of these %{total} types, the median fund has beaten the S&P 500"
+      other: "in %{count} of these %{total} types, the median fund has beaten the S&P 500"
+    llms_txt:
+      title: "US ETFs by type"
+      description: "US-listed ETFs by type, from dividend, growth and value to bonds, Treasuries, international stocks and gold: the current price of each fund and its return this year and over 1, 5 and 10 years, dividends included."
+    seo:
+      title: "US ETFs by Type: Dividend, Growth, Bond, Gold and More"
+      description: "Dividend, growth, value, international, bond and gold ETFs ranked by their returns this year and over 1, 5 and 10 years, dividends included, with their prices."
+    show:
+      title: "%{name} today"
+      seo:
+        title: "%{name}: prices today and returns in %{year}"
+        description: "%{leaders}: price today, change of the day, and returns in %{year} and over 1, 5 and 10 years with dividends, beside the S&P 500."
+      method: "We pick by hand, among the US-listed funds we follow, those of this type (checked on %{date}): the list isn't complete. The returns include dividends, before taxes, and a fund's own fees are already in its price. Those over 5 and 10 years are totals, not yearly rates. A dash means that the fund is younger."
+      others: "Other types"
+    ahead:
+      zero: "none of these %{total} funds has beaten the S&P 500"
+      one: "%{count} of these %{total} funds has beaten the S&P 500"
+      other: "%{count} of these %{total} funds have beaten the S&P 500"
+    summary:
+      year_to_date: "Since the start of %{year}, %{ahead}, which has returned %{benchmark}."
+      year: "Over the past year, %{ahead}, which has returned %{benchmark}."
+      five_years: "Over the past five years, %{ahead}, which has returned %{benchmark}."
+      ten_years: "Over the past ten years, %{ahead}, which has returned %{benchmark}."
+    median: "Their median return is %{median}."
+    groups:
+      us_market:
+        name: "US stock market ETFs"
+        members: "Funds that hold the whole US stock market or its large companies: the S&P 500, the Dow Jones, the Russell 1000 and others."
+      growth:
+        name: "Growth ETFs"
+        members: "Funds that hold the US companies whose sales and profits grow the fastest. The Nasdaq-100 funds, QQQ and QQQM, are here too: they have no such rule, but hold many of the same companies."
+      value:
+        name: "Value ETFs"
+        members: "Funds that hold the US companies whose shares are cheap for what they earn or own."
+      dividend:
+        name: "Dividend ETFs"
+        members: "Funds that pick companies for the dividends they pay or raise. JEPI and JEPQ, which sell options on their index, pay out what that brings in."
+      small_and_mid_caps:
+        name: "Small-cap and mid-cap ETFs"
+        members: "Funds that hold small and medium-sized US companies."
+      international:
+        name: "International stock ETFs"
+        members: "Funds that hold companies from outside the United States, in developed countries, emerging ones or both. VT and ACWI cover the whole world, the United States included."
+      technology:
+        name: "Technology ETFs"
+        members: "Funds that hold technology and semiconductor companies, and ARK's funds on innovation, financial technology and genetics."
+      bonds:
+        name: "Bond ETFs"
+        members: "Funds that hold debt: bonds of the US government, of companies, of cities and states or of other countries, or packages of mortgages or company loans."
+      treasuries:
+        name: "Treasury ETFs"
+        members: "Funds that hold only debt of the US government, from bills of a few months, SGOV and BIL, to bonds of more than 20 years, TLT."
+      gold_and_commodities:
+        name: "Gold, commodity and bitcoin ETFs"
+        members: "Funds that follow the price of gold, silver, oil or bitcoin. They hold no company and pay no dividend."
