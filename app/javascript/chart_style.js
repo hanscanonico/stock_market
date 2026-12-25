@@ -19,8 +19,6 @@ const thinnerOnceDense = ({ chart: { data, scales, width } }) => {
 }
 
 const dates = {
-  // Without it, bars that replace a line are cut in half at both ends.
-  offset: ({ chart }) => chart.config.type === "bar",
   afterBuildTicks(scale) {
     const { ctx, chart } = scale
     ctx.font = `600 12px ${chart.options.font.family}`
@@ -76,14 +74,17 @@ const marksOfLines = (generateLabels) => (chart) => generateLabels(chart).map((l
 
 const pointedDay = {
   id: "pointedDay",
-  beforeDatasetsDraw({ ctx, chartArea: { top, bottom }, tooltip }) {
+  defaults: { across: (_chart, { element }) => element.x },
+  beforeDatasetsDraw(chart, _args, { across }) {
+    const { ctx, chartArea: { top, bottom }, tooltip } = chart
     const [point] = tooltip?.getActiveElements() ?? []
     if (!point) return
 
+    const x = across(chart, point)
     ctx.save()
     ctx.beginPath()
-    ctx.moveTo(point.element.x, top)
-    ctx.lineTo(point.element.x, bottom)
+    ctx.moveTo(x, top)
+    ctx.lineTo(x, bottom)
     ctx.lineWidth = 1
     ctx.strokeStyle = INK_MUTED
     ctx.stroke()

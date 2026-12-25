@@ -110,7 +110,7 @@ class AssetsController < ApplicationController
 
   def show_params
     enabled = IndicatorConfig::REGISTRY.values.select(&:period_free?).map { |c| "#{c.kind}_enabled" }
-    params.permit(:symbol, :kind, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode,
+    params.permit(:symbol, :kind, :candles, :start_date, :end_date, :compare_with, :display_currency, :comparison_mode,
                   *enabled, **indicator_field_permits)
   end
 

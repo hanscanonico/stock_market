@@ -23,7 +23,7 @@
   <li><strong>Candlestick chart</strong>: the same four prices, drawn as a thick body between open and close and thin wicks to the high and low. The body is colored (usually green or hollow when the close is above the open, red or filled when it is below), so the session's direction jumps out.</li>
 </ul>
 
-<p>Candlesticks are the default on most trading platforms because they make the battle inside each session visible. Line charts are better for the big picture. VantageLedger's instrument charts plot the daily close as a line or as columns, and list the latest session's open, high, low, close and volume next to the chart. A smaller chart above it draws the day, or the last five days.</p>
+<p>Candlesticks are the default on most trading platforms because they make the battle inside each session visible. Line charts are better for the big picture. VantageLedger's instrument charts plot the daily close as a line, or candles that cover a day, a week, a month or more, whichever fits the period on screen. The latest session's open, high, low, close and volume are next to the chart. A smaller chart above it draws the day, or the last five days.</p>
 
 <h2>Anatomy of a candlestick, with a real example</h2>
 
@@ -125,7 +125,7 @@
 
 <%= article_trailing_returns "^GSPC", years: [1, 5, 10, 20, 30, 50] %>
 
-<p>Rule of thumb: use a log scale for any chart covering more than a few years, or whenever the price has multiplied several times; use a linear scale for short windows where the difference is negligible. VantageLedger's chart uses a linear scale, so over long periods compare percentage changes, as in the table above, rather than the height of the moves. Also note that its S&amp;P 500 history before 1970 records only the daily close, with no open, high or low, so no candlestick chart of those decades is possible.</p>
+<p>Rule of thumb: use a log scale for any chart covering more than a few years, or whenever the price has multiplied several times; use a linear scale for short windows where the difference is negligible. VantageLedger's chart uses a linear scale, so over long periods compare percentage changes, as in the table above, rather than the height of the moves. Also note that its S&amp;P 500 history before 1962 records only the daily close, with no open, high or low, so the candles of those decades are made of closes alone.</p>
 
 <h2>Adjusted vs. unadjusted prices: splits and dividends</h2>
 

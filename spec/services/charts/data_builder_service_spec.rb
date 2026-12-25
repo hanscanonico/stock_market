@@ -44,6 +44,12 @@ RSpec.describe Charts::DataBuilderService do
         end
       end
 
+      it "gives candles that hold the open and the close of their day, whatever its range says" do
+        odd = build(:stock_value, asset: stock, date: Date.new(2026, 1, 5), open: 10, high: 11, low: 10.5, close: 12)
+
+        expect(described_class.call(asset: stock, asset_values: [odd], candles: true)[:datasets].sole[:candles]).to eq([[10.0, 10.0, 12.0]])
+      end
+
       it "gives the colors of a rise and of a fall, for a live price that goes on from these closes" do
         expect(described_class.call(asset: stock, asset_values: asset_values)[:datasets].sole[:trends])
           .to eq(rising: { borderColor: "rgb(14, 92, 58)", backgroundColor: "rgba(14, 92, 58, 0.18)" },

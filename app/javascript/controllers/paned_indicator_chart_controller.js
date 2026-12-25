@@ -62,9 +62,12 @@ export default class extends Controller {
     return element && this.application.getControllerForElementAndIdentifier(element, "stock-chart")?.chart
   }
 
+  #rightOfStockChart() {
+    const { chartArea, width } = this.#stockChart() ?? {}
+    return chartArea ? Math.max(0, width - chartArea.right) : 4
+  }
+
   #createChart(labels, datasets) {
-    const stock = this.#stockChart()
-    const rightPad = stock?.chartArea ? Math.max(0, stock.width - stock.chartArea.right) : 4
     const { type = "line", yMin, yMax, yTickValues } = this.settingsValue
     const placesMarks = yTickValues && [yMin, yMax].every(Number.isFinite)
 
@@ -73,7 +76,7 @@ export default class extends Controller {
       type,
       data: { labels, datasets },
       options: {
-        layout: { padding: { right: rightPad } },
+        layout: { padding: () => ({ right: this.#rightOfStockChart() }) },
         plugins: {
           legend: { display: false },
           tooltip: {

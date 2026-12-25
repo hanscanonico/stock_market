@@ -101,7 +101,7 @@ RSpec.describe "A contrast theme of the system", :js do
     end
     expect(style(find(".returns-cell[aria-current] .returns-label"), "color")).to eq(system_color("HighlightText"))
     expect(style(find(".returns-cell[aria-current] .returns-value"), "color")).to eq(system_color("HighlightText"))
-    expect(style(find("button.btn-outline", text: "Bar"), "backgroundColor")).not_to eq(system_color("Highlight"))
+    expect(style(find("button.btn-outline", text: "Candles"), "backgroundColor")).not_to eq(system_color("Highlight"))
   end
 
   it "marks every kind of chosen option, and shows the focus on it", :aggregate_failures do

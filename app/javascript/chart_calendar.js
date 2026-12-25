@@ -1,12 +1,12 @@
 // The dates of a chart, whose labels are ISO days.
 
-const DAY = 24 * 60 * 60 * 1000
+export const DAY = 24 * 60 * 60 * 1000
 const MOST_MARKS = 14
 const GAP = 8
 
-const year = (day) => Number(day.slice(0, 4))
-const month = (day) => year(day) * 12 + Number(day.slice(5, 7)) - 1
-const week = (day) => Math.floor((Date.parse(day) / DAY + 3) / 7) // day 0 was a Thursday
+export const year = (day) => Number(day.slice(0, 4))
+export const month = (day) => year(day) * 12 + Number(day.slice(5, 7)) - 1
+export const week = (day) => Math.floor((Date.parse(day) / DAY + 3) / 7) // day 0 was a Thursday
 
 // The ways to cut a calendar: how many days a part lasts, and the pixels that each of its marks needs.
 const PARTS = [
@@ -25,7 +25,7 @@ const PARTS = [
 ]
 
 // The first session of each part in view, for the shortest parts whose marks don't touch.
-export function calendarMarks(days, { min, max, width, options }, widthOf) {
+export function calendarMarks(days, { min, max, width }, widthOf) {
   const span = (Date.parse(days[max]) - Date.parse(days[min])) / DAY
   const part = PARTS.find(({ days: length, room, longest = Infinity }) => (
     span <= longest && Math.min(span / length, max - min) * Math.max(room, width / MOST_MARKS) <= width
@@ -44,10 +44,14 @@ export function calendarMarks(days, { min, max, width, options }, widthOf) {
     previous = current
   }
   if (part.named !== onlyYear) tellYear(marks, days)
-  return apart(marks, width / (max - min + (options.offset ? 1 : 0)), widthOf)
+  return apart(marks, width / (max - min), widthOf)
 }
 
 export const fullDate = (day) => written(day, { weekday: "short", day: "numeric", month: "short", year: "numeric" })
+
+export const fullDates = (first, last) => (
+  first === last ? fullDate(first) : written(first, { dateStyle: "medium" }, last)
+)
 
 // Whether the first day opens a year depends on sessions the chart doesn't have: January 3 can, December 20 can't.
 function dayBefore(day, part) {
@@ -89,8 +93,9 @@ function apart(marks, pixelsPerDay, widthOf) {
   return kept
 }
 
-function written(day, options) {
+function written(day, options, last) {
   const { lang } = document.documentElement
-  const text = new Intl.DateTimeFormat(lang, { ...options, timeZone: "UTC" }).format(Date.parse(day))
-  return lang === "fr" ? text.replace(/\b1 /, "1er ") : text // as in french_dates.rb
+  const format = new Intl.DateTimeFormat(lang, { ...options, timeZone: "UTC" })
+  const text = last ? format.formatRange(Date.parse(day), Date.parse(last)) : format.format(Date.parse(day))
+  return lang === "fr" ? text.replace(/\b1(?=[ –])/g, "1er") : text // as in french_dates.rb
 }

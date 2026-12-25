@@ -88,17 +88,4 @@ RSpec.describe "The look of a price chart", :js do
     open_chart("/instruments/AAPL", range: "all")
     expect(read_price_chart("chart.scales.y.min")).to eq(0)
   end
-
-  it "draws the bars of the first and last days whole", :aggregate_failures do
-    open_chart("/instruments/AAPL", range: "1m")
-    click_button "Bar"
-
-    expect(price_chart_types).to eq(["bar"])
-    eventually(eq([true, true])) do
-      read_price_chart(<<~JS)
-        [0, -1].map((day) => chart.getDatasetMeta(0).data.at(day))
-          .map(({ x, width }) => x - width / 2 >= chart.chartArea.left && x + width / 2 <= chart.chartArea.right)
-      JS
-    end
-  end
 end

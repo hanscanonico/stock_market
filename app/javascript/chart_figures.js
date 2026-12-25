@@ -1,14 +1,19 @@
 // A nonzero amount under one unit in size takes the most decimals of its format, or those of four significant digits,
-// else the least, as in SmallNumber. Without an answer here, Chart.js writes its own line.
-export function amountLabel({ chart, dataset, datasetIndex, parsed }) {
-  const { format } = chart.getDatasetMeta(datasetIndex).yScale.options.ticks
-  if (!(format?.minimumFractionDigits < format?.maximumFractionDigits)) return
+// else the least, as in SmallNumber.
+export function amount(value, scale) {
+  const { format } = scale.options.ticks
+  if (!(format?.minimumFractionDigits < format?.maximumFractionDigits)) return scale.getLabelForValue(value)
 
-  const underOne = parsed.y !== 0 && Math.abs(parsed.y) < 1
+  const underOne = value !== 0 && Math.abs(value) < 1
   const least = underOne ? format.maximumFractionDigits : format.minimumFractionDigits
-  const most = underOne ? Math.min(8, Math.max(least, 3 - Math.floor(Math.log10(Math.abs(parsed.y))))) : least
+  const most = underOne ? Math.min(8, Math.max(least, 3 - Math.floor(Math.log10(Math.abs(value))))) : least
   const options = { ...format, minimumFractionDigits: least, maximumFractionDigits: most }
-  return `${dataset.label}: ${new Intl.NumberFormat(chart.options.locale, options).format(parsed.y)}`
+  return new Intl.NumberFormat(scale.chart.options.locale, options).format(value)
+}
+
+// Returning nothing leaves the line to Chart.js.
+export function amountLabel({ chart, dataset, datasetIndex, parsed }) {
+  if (dataset.label) return `${dataset.label}: ${amount(parsed.y, chart.getDatasetMeta(datasetIndex).yScale)}`
 }
 
 // Chart.js writes three decimals at most, so a small value reads 0 or -0. Returning nothing leaves the label to it.
