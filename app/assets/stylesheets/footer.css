@@ -29,7 +29,6 @@
 .footer-tagline {
   color: var(--ink-on-dark-muted);
   font-family: var(--font-display);
-  font-style: italic;
   font-size: var(--font-size-sm);
   margin: 0;
 }
