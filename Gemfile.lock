@@ -79,7 +79,7 @@ GEM
       public_suffix (>= 2.0.2, < 7.0)
     anonymous_loader (0.1.5)
       version_gem (~> 1.1, >= 1.1.17)
-    anthropic (2.23.0)
+    anthropic (2.24.0)
       base64 (~> 0.1)
       connection_pool (>= 2, < 4)
       opentelemetry-api (>= 1.2.4, < 2)
@@ -125,7 +125,7 @@ GEM
     database_consistency (3.1.4)
       activerecord (>= 3.2)
     date (3.6.0)
-    debug (1.13.2)
+    debug (1.13.3)
       irb (~> 1.17)
       reline (>= 0.3.8)
     devise (5.0.4)
@@ -322,7 +322,7 @@ GEM
     opentelemetry-api (1.12.0)
       logger
     orm_adapter (0.5.0)
-    pagy (43.8.11)
+    pagy (43.8.12)
       json
       uri
       yaml
@@ -427,7 +427,7 @@ GEM
     regexp_parser (2.13.4)
     reline (0.8.0)
       io-console (~> 0.9)
-    resend (1.24.0)
+    resend (1.24.1)
       base64
       httparty (>= 0.22.0)
     responders (3.2.0)
