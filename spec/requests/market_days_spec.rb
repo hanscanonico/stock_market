@@ -83,4 +83,42 @@ RSpec.describe "Pages of the days markets traded" do
     expect(response.body).not_to include("noindex")
     expect(response.body).to include("See the day&#39;s changes: US stocks.")
   end
+
+  it "rounds the index's move as the table does, on a day it ends halfway between two hundredths", :aggregate_failures do
+    seed_asset_values(Asset.find_by!(symbol: "^GSPC"), [Date.new(1958, 9, 2), Date.new(1958, 9, 3)]) { |_day, i| { close: [48, 48.18][i] } }
+    get "/markets/1958/09/03"
+
+    expect(response.body).to include("The S&amp;P 500 rose 0.38% to 48.18 points.")
+    expect(response.parsed_body.css("table td").map { |cell| cell.text.squish }).to include(a_string_including("+0.38%"))
+  end
+
+  context "with the CAC 40" do
+    before do
+      paris = %w[2015-04-29 2015-04-30 2015-05-04 2015-12-29 2015-12-30 2016-01-04].map { |date| Date.iso8601(date) }
+      seed_asset_values(Asset.find_by!(symbol: "^GSPC"), [*paris, Date.new(2015, 5, 1), Date.new(2015, 12, 31)])
+      seed_asset_values(create(:index, symbol: "^FCHI"), paris) do |date, _|
+        { close: { 4 => 5046.49, 5 => 5081.97, 12 => 4677.14, 1 => 4522.45 }.fetch(date.month) }
+      end
+    end
+
+    it "moves Paris from the official close of a year that the source lacks", :aggregate_failures do
+      get "/markets/2015/12/31"
+      expect(response.body).to include("In Paris, the CAC 40 fell 0.86% to 4,637.06 points.")
+
+      get "/markets/2016/01/04"
+      expect(response.body).to include("In Paris, the CAC 40 fell 2.47% to 4,522.45 points.")
+      expect(response.body).not_to include("That is since")
+
+      get "/fr/markets/2016/01/04"
+      expect(response.parsed_body.at_css("#market_headlines").text.squish).to include("À Paris, le CAC 40 a perdu 2,47 %, à 4 522,45 points.")
+    end
+
+    it "names the close Paris moved from after a day it was closed and New York traded", :aggregate_failures do
+      get "/markets/2015/05/01"
+      expect(response.body).not_to include("In Paris")
+
+      get "/markets/2015/05/04"
+      expect(response.body).to include("In Paris, the CAC 40 rose 0.70% to 5,081.97 points. That is since its close of Apr 30, 2015.")
+    end
+  end
 end

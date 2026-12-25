@@ -50,8 +50,7 @@ module ArticleDataQueries
                   .to_h { |date, close| [date, close.to_f] }
     return [] if closes.empty?
 
-    official = OfficialYearEnds.closes(asset.symbol).select { |date, _| date.between?(*closes.keys.minmax) }
-    closes.merge(official).sort
+    OfficialYearEnds.complete(asset.symbol, closes, Range.new(*closes.keys.minmax)).sort
   end
 
   # A change measured across missing sessions would pass for a single move.

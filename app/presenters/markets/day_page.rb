@@ -54,14 +54,18 @@ module Markets
     def left_out = BondHolidays.include?(day) ? %i[currencies yields] : %i[currencies]
 
     def close_of(index, symbol)
-      bars = Assets::Value.where(asset_id: Asset.where(symbol: symbol).select(:id))
-                          .where(date: (day - PeriodService::HOLIDAY_DAYS)..day)
-                          .reorder(date: :desc).limit(2).pluck(:date, :close)
+      bars = last_two_closes(symbol, (day - PeriodService::HOLIDAY_DAYS)..day)
       return unless bars.size == 2 && bars.first.first == day
 
       (_, last), (since, before) = bars
       Close.new(index: index, level: last, since: (since if previous && since != previous),
                 change: PriceChange.new(first_price: before, last_price: last).percent_change)
+    end
+
+    def last_two_closes(symbol, dates)
+      stored = Assets::Value.where(asset_id: Asset.where(symbol: symbol).select(:id), date: dates)
+                            .pluck(:date, :close).to_h
+      OfficialYearEnds.complete(symbol, stored, dates).sort.last(2).reverse
     end
   end
 end
