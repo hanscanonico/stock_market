@@ -43,6 +43,13 @@ RSpec.describe "Price alerts" do
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([["AAPL"]])
     end
 
+    it "fills in the price of its address, with every decimal and no zero added", :aggregate_failures do
+      { "350" => "350", "0.00004567" => "0.00004567" }.each do |given, shown|
+        get new_price_alert_path(asset_id: apple.id, price: given)
+        expect(response.parsed_body.at_css("#price_alert_price")["value"]).to eq(shown)
+      end
+    end
+
     it "suggests levels in the decimals of the price, and confirms the one chosen", :aggregate_failures do
       publish(live_quote("AAPL", price: 0.9996, previous_close: 0.99))
       get new_price_alert_path(asset_id: apple.id)

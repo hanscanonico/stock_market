@@ -9,9 +9,8 @@ RSpec.describe PriceAlertMailer do
   let(:bodies) { [Nokogiri::HTML(mail.html_part.decoded).text, mail.text_part.decoded].map(&:squish) }
   let(:alerts) { [reached(symbol: "AAPL", name: "Apple Inc.")] }
 
-  def reached(symbol:, name:, **)
-    create(:price_alert, user: user, asset: create(:stock, symbol: symbol, name: name, currency: "USD"), price: 350,
-                         active: false, reached_price: 351.2, reached_on: Date.new(2026, 12, 23),
+  def reached(symbol: nil, name: nil, asset: create(:stock, symbol: symbol, name: name, currency: "USD"), **)
+    create(:price_alert, user: user, asset: asset, price: 350, active: false, reached_price: 351.2, reached_on: Date.new(2026, 12, 23),
                          reached_at: Time.utc(2026, 12, 23, 15, 35), reached_zone: "America/New_York", **)
   end
 
@@ -63,6 +62,17 @@ RSpec.describe PriceAlertMailer do
       it "says the same of the day's low" do
         expect(bodies).to all(include("En baisse à $351.20, le plus bas du jour, vu le 23 décembre 2026, 10:35 à New York, le prix étant revenu à $353.00"))
       end
+    end
+  end
+
+  context "with two of the same asset among three" do
+    let(:alerts) do
+      three = %w[A B C].map { |symbol| reached(symbol: symbol, name: "#{symbol} Inc.") }
+      [three.first, reached(asset: three.first.asset, price: 351), *three.drop(1)]
+    end
+
+    it "names each asset once, and no more to come" do
+      expect(mail.subject).to eq("4 prices reached: A, B, C")
     end
   end
 

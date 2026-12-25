@@ -38,6 +38,14 @@ RSpec.describe WatchlistMailer do
     expect { described_class.moves(user, listed).deliver_now }.not_to(change { ActionMailer::Base.deliveries.size })
   end
 
+  context "with three" do
+    let(:moves) { %w[A B C].map { |symbol| move(symbol, "#{symbol} Inc.") } }
+
+    it "names them all, and no more to come" do
+      expect(mail.subject).to eq("3 big moves on your watchlist: A, B, C")
+    end
+  end
+
   context "with several, in French" do
     let(:locale) { "fr" }
     let(:moves) { %w[A B C D].map { |symbol| move(symbol, "#{symbol} Inc.", change: -5.0) } }
