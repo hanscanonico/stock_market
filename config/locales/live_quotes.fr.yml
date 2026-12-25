@@ -30,6 +30,14 @@ fr:
     today: "aujourd'hui"
     converted:
       price: "soit %{price}"
+    price_per:
+      barrel: "Prix du contrat à terme, par baril (159 litres)"
+      bushel: "Prix du contrat à terme, par boisseau (27,2 kg)"
+      gallon: "Prix du contrat à terme, par gallon (3,79 litres)"
+      metric_ton: "Prix du contrat à terme, par tonne"
+      million_btu: "Prix du contrat à terme, par million de BTU"
+      pound: "Prix du contrat à terme, par livre (454 g)"
+      troy_ounce: "Prix du contrat à terme, par once troy (31,1 g)"
     largest:
       fall_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte baisse en un jour depuis le %{since}."
       rise_so_far: "Si la journée s'arrêtait là, ce serait sa plus forte hausse en un jour depuis le %{since}."

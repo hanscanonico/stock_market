@@ -52,6 +52,9 @@ class Asset < ApplicationRecord
     custom_name.presence || self.class.translated_name(symbol) || name
   end
 
+  # What one price of a commodity is for.
+  def unit = SymbolsNames::CommodityNames::NAMES.dig(symbol, :unit)
+
   def name_sort_key = self.class.fold_name(processed_name)
 
   def currency_or_usd
