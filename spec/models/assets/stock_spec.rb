@@ -41,8 +41,14 @@ RSpec.describe Assets::Stock do
           expect(%w[MC.PA mc-pa].map { |query| Asset.search(query) }).to all(contain_exactly(lvmh))
         end
 
+        it "finds a company by the longer names it goes by" do
+          lvmh = create(:stock, symbol: "MC.PA", name: SymbolsNames::StockNames::NAMES.dig("MC.PA", :name))
+
+          expect(["LVMH", "Louis Vuitton", "moet"].map { |query| Asset.search(query) }).to all(contain_exactly(lvmh))
+        end
+
         it "ignores accents and apostrophes on either side", :aggregate_failures do
-          loreal = create(:stock, symbol: "OR.PA", name: "L'Oréal S.A.")
+          loreal = create(:stock, symbol: "OR.PA", name: "L'Oréal")
           mcdonalds = create(:stock, symbol: "MCD", name: "McDonald's Corporation")
 
           expect(["loreal", "l'oreal", "L’ORÉAL"].map { |query| Asset.search(query) }).to all(contain_exactly(loreal))

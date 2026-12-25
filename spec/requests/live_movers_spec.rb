@@ -47,7 +47,7 @@ RSpec.describe "The market's movers of the day" do
       expect(texts("#today-gainers tbody tr")).to eq(["SA SA Inc. $24.65 +14.54%"])
       expect(texts("#today-losers tbody tr")).to eq(["WIX WIX Inc. $10.00 -6.74%"])
       expect(texts("#today-most-traded tbody tr")).to eq(["NVDA NVDA Inc. $140.81 197M shares +4.36%"])
-      expect(texts("#gainers tbody tr").sole).to include("NVDA").and include("+1.0%")
+      expect(texts("#gainers tbody tr").sole).to include("NVDA").and include("+1.00%")
     end
 
     it "gives no colour to a change that rounds to zero" do

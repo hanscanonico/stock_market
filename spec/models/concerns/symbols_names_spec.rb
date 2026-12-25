@@ -230,18 +230,24 @@ RSpec.describe SymbolsNames do
         "LOW" => "Lowe's Companies Inc.",
         "MCD" => "McDonald's Corporation",
         "MCO" => "Moody's Corporation",
-        "OR.PA" => "L'Oréal S.A.",
+        "OR.PA" => "L'Oréal",
         "ORLY" => "O'Reilly Automotive Inc."
       )
     end
 
-    it "has no name cut down to a single word outside the known one-word companies" do
+    it "has no US name cut down to a single word outside the known one-word companies" do
       single_word_names = %w[ConocoPhillips KeyCorp TransUnion]
       cut = SymbolsNames::StockNames::NAMES.filter_map do |symbol, attrs|
-        symbol unless attrs[:name].include?(" ") || single_word_names.include?(attrs[:name])
+        symbol if Asset.us_ticker?(symbol) && attrs[:name].exclude?(" ") && single_word_names.exclude?(attrs[:name])
       end
 
       expect(cut).to be_empty
+    end
+
+    it "names the European companies as people do, without their legal form" do
+      european = SymbolsNames::StockNames::NAMES.reject { |symbol, _attrs| Asset.us_ticker?(symbol) }
+
+      expect(european.values.pluck(:name).grep(/ (S\.?A\.?|S\.?E\.?|N\.?V\.?|AG|plc)\z/i)).to be_empty
     end
   end
 end

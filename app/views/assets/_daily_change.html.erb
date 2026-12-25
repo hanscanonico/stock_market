@@ -1,3 +1,5 @@
-<span class="<%= change_direction(change) %>">
-  <%= change_arrow(change) %> <%= signed_percent(change) %>
+<%# locals: (change:, precision: 2) %>
+<% shown = change.round(precision) %>
+<span class="<%= change_direction(shown) %>">
+  <%= change_arrow(shown) %> <%= signed_change(shown, precision: precision) %>
 </span>

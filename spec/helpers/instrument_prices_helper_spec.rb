@@ -22,7 +22,7 @@ RSpec.describe InstrumentPricesHelper do
       expect(helper.instrument_price(asset(:interest_rate, "USD"), 5.014)).to eq("5,01\u00A0%")
       expect(move(asset(:stock, "USD"), -1234.5, -3.24, 345.67)).to eq("-3,24\u00A0$ (-1\u202F234,50\u00A0%)")
       expect(helper.signed_change(0.02, points: true)).to eq("+0,02 pt")
-      expect(helper.signed_percent(BigDecimal("8.7"))).to eq("+8,7\u00A0%")
+      expect(helper.signed_change(BigDecimal("8.7"), precision: 1)).to eq("+8,7\u00A0%")
     end
   end
 
@@ -74,10 +74,10 @@ RSpec.describe InstrumentPricesHelper do
       .to eq([["unchanged", nil], ["unchanged", nil], ["positive", "▲"], ["negative", "▼"]])
   end
 
-  it "signs a percentage and keeps its decimals, with no sign on zero", :aggregate_failures do
-    changes = ["1.5", "-0.55", "0", "-0.03"].map { |change| BigDecimal(change) }
+  it "gives all the changes of a column the same decimals, with no sign on zero", :aggregate_failures do
+    changes = ["10", "-3.8", "0", "-0.03"].map { |change| BigDecimal(change) }
 
-    expect(changes.map { |change| helper.signed_percent(change) }).to eq(%w[+1.5% -0.55% 0.0% -0.03%])
-    expect(helper.signed_percent(changes.last.round(1))).to eq("0.0%")
+    expect(changes.map { |change| helper.signed_change(change) }).to eq(%w[+10.00% -3.80% 0.00% -0.03%])
+    expect(changes.map { |change| helper.signed_change(change, precision: 1) }).to eq(%w[+10.0% -3.8% 0.0% 0.0%])
   end
 end
