@@ -13,6 +13,13 @@ RSpec.describe Subscriptions::PricingPage do
     expect(rows["notify_saved_screener"]).to have_attributes(free: false, pro: true)
   end
 
+  it "has a line for each rule, in both languages" do
+    names = page.groups.values.flatten.map(&:name)
+    missing = names.product(I18n.available_locales).reject { |name, locale| I18n.exists?("subscriptions.new.rules.#{name}", locale) }
+
+    expect(missing).to be_empty
+  end
+
   it "leaves out no rule on which the plans differ" do
     free = build(:user)
     pro = build(:user, plan: :pro)

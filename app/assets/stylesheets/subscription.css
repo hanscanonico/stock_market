@@ -28,13 +28,11 @@
 }
 
 /* Each plan stands over its column of the table, which takes the same width and the same tint. */
-.pricing-plan {
-  padding: var(--space-4);
-  border-top: var(--border-width-2) solid transparent;
-}
+.pricing-plan { padding: calc(var(--space-4) + var(--border-width-2)) var(--space-4) var(--space-4); }
 
 .pricing-plan-pro {
-  border-color: var(--accent);
+  padding-top: var(--space-4);
+  border-top: var(--border-width-2) solid var(--accent);
   background: var(--accent-soft);
 }
 
@@ -163,4 +161,30 @@
   .pricing-plan > :nth-child(n + 3) { grid-column: 1 / -1; }
 
   .pricing-plan-pro { padding-inline: var(--space-4); }
+}
+
+/* A phone with its text enlarged: the name of a rule stands above its two values. */
+@media (max-width: 18em) {
+  .pricing-plan,
+  .pricing-table,
+  .pricing-table :is(thead, tbody) { display: block; }
+
+  .pricing-plan .btn { white-space: normal; }
+
+  .pricing-table { background: none; }
+
+  .pricing-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pricing-table tbody tr > :first-child { grid-column: 1 / -1; }
+
+  .pricing-table thead td { display: none; }
+
+  .pricing-table [scope="row"] ~ td { border-top: 0; }
+
+  .pricing-table tr > :nth-child(2) { padding-left: 0; }
+
+  .pricing-table tr > :last-child:not(:first-child) { background: var(--accent-soft); }
 }

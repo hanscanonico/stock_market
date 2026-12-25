@@ -169,7 +169,7 @@ fr:
       create_account: "Créer un compte gratuit"
       current_plan: "Votre plan actuel"
       subscribe: "S'abonner à Pro"
-      cancel_anytime: "Annulable à tout moment depuis la page de votre compte"
+      billing: "Facturé chaque mois, géré depuis la page de votre compte"
       compare: "Ce que comprend chaque plan"
       no_limit: "Illimité"
       included: "Inclus"
@@ -187,9 +187,9 @@ fr:
         arena_agent_limit: "Agents qui suivent vos règles"
         publish_arena_agent: "Vos agents au classement public"
         email_arena_trades: "Un e-mail à chaque transaction de vos agents"
-        daily_backtest_limit: "Backtests par jour"
-        arena_follow_limit: "Stratégies testées suivies par e-mail"
-        check_arena_settings: "Vos backtests vérifiés avec d'autres nombres"
+        daily_backtest_limit: "Backtests en 24 heures"
+        arena_follow_limit: "Stratégies suivies par e-mail, à chaque achat ou vente"
+        check_arena_settings: "Votre backtest relancé avec d'autres réglages, pour voir si le résultat tient"
       both:
         title: "Dans les deux plans"
         instruments:

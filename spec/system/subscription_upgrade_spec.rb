@@ -30,9 +30,10 @@ RSpec.describe "Subscription upgrade" do
                  "Strategy backtests" => "/alpha-arena/backtests/new")
       end
 
-      it "shows the subscribe button" do
+      it "leaves the site for the payment without Turbo, which can't follow a form there" do
         visit new_subscription_path
-        expect(page).to have_button(I18n.t("subscriptions.new.subscribe"))
+
+        expect(find_button("Subscribe to Pro").ancestor("form")["data-turbo"]).to eq("false")
       end
 
       it "shows upgrade link in navbar" do
@@ -56,6 +57,7 @@ RSpec.describe "Subscription upgrade" do
         visit new_subscription_path(locale: "fr")
 
         expect(page).to have_css("thead", text: "Gratuit Pro", normalize_ws: true)
+        expect(find("thead th:last-child span").evaluate_script("this.offsetWidth")).to be > 1
         expect(page_overflow).to eq(0)
         expect(cut_cells).to eq(0)
       end

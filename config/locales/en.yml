@@ -130,7 +130,7 @@ en:
       create_account: "Create a free account"
       current_plan: "Your current plan"
       subscribe: "Subscribe to Pro"
-      cancel_anytime: "Cancel anytime from your account page"
+      billing: "Billed monthly, managed from your account page"
       compare: "What each plan includes"
       no_limit: "No limit"
       included: "Included"
@@ -148,9 +148,9 @@ en:
         arena_agent_limit: "Agents that trade by your rules"
         publish_arena_agent: "Your agents on the public leaderboard"
         email_arena_trades: "An email each time your agents trade"
-        daily_backtest_limit: "Backtests a day"
-        arena_follow_limit: "Tested strategies you follow by email"
-        check_arena_settings: "Your backtests checked with other numbers"
+        daily_backtest_limit: "Backtests in 24 hours"
+        arena_follow_limit: "Strategies that email you when they buy or sell"
+        check_arena_settings: "Your backtest run again with other settings, to see if the result holds"
       both:
         title: "In both plans"
         instruments:

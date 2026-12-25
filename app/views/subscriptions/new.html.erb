@@ -23,7 +23,7 @@
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
-      <p class="pricing-plan-note"><%= t("subscriptions.new.cancel_anytime") %></p>
+      <p class="pricing-plan-note"><%= t("subscriptions.new.billing") %></p>
     </section>
   </div>
 
