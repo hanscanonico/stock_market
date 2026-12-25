@@ -124,6 +124,8 @@ td.asset-table-year > span {
     min-width: 3rem;
   }
 
+  .instrument-name > .truncate { -webkit-line-clamp: 4; }
+
   .instrument-list :is(.asset-table-price, .screen-value) {
     white-space: normal;
   }

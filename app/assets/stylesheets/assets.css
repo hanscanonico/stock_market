@@ -577,7 +577,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 /* "+9,15 %": the space of this typeface is as wide as a digit. */
-:lang(fr) :is(.asset-price, .returns-value, .asset-table-change) { word-spacing: -0.4ch; }
+:lang(fr) :is(.asset-price, .returns-value, td.asset-table-change) { word-spacing: -0.4ch; }
 
 .returns-value-unavailable { color: var(--ink-disabled); font-weight: var(--font-weight-normal); }
 
