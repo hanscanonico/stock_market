@@ -3,7 +3,7 @@
 module AlertLinksHelper
   # A visitor finds the form filled in after signing up. A member without an alert left is shown what Pro adds.
   def alert_link(text, path, **)
-    return link_to(text, path, rel: "nofollow", data: { turbo_prefetch: false }, **) if alert_left?
+    return link_to(text, path, rel: "nofollow", data: { turbo_prefetch: false }, **) if alert_access == :open
 
     paywall_link_to(safe_join([text, tag.span(t("gates.badge_pro"), class: "badge badge-warning")], " "), **)
   end
@@ -31,5 +31,9 @@ module AlertLinksHelper
   private
 
   def alert_asset(symbol) = { asset_id: symbol && Asset.where(symbol: symbol).pick(:id) }.compact
-  def alert_left? = !user_signed_in? || Entitlement.alert_quota_left?(current_user)
+
+  # Counted once for all the links of a page.
+  def alert_access
+    @alert_access ||= !user_signed_in? || Entitlement.alert_quota_left?(current_user) ? :open : :pro
+  end
 end

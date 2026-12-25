@@ -17,7 +17,7 @@
 
 <p>Toute alerte a les mêmes composants : un <strong>actif</strong>, une <strong>série</strong> à surveiller (un indicateur comme le RSI à 14 jours), une <strong>condition</strong> (passe au-dessus, passe en dessous, est au-dessus, est en dessous) et une <strong>référence</strong>, soit un nombre fixe comme 30, soit une autre série comme la moyenne mobile à 200 jours ou le cours de clôture. Quand la condition devient vraie, vous êtes prévenu.</p>
 
-<p>Écrite en toutes lettres, une alerte se lit comme une phrase : « Préviens-moi quand le RSI(14) d'<%= link_to_instrument "AAPL", "Apple" %> passe sous 30. » Si vous savez écrire la phrase, vous savez régler l'alerte.</p>
+<p>Écrite en toutes lettres, une alerte se lit comme une phrase : « Préviens-moi quand le RSI(14) d'<%= link_to_instrument "AAPL", "Apple" %> passe sous 30. » Si vous savez écrire la phrase, vous savez <%= ready_alert_link "régler l'alerte", :rsi_oversold, on: "AAPL" %>.</p>
 
 <h2>Alerte de prix ou alerte sur indicateur ?</h2>
 
@@ -65,7 +65,7 @@
         <td>SMA(200)</td>
       </tr>
       <tr>
-        <th scope="row"><%= ready_alert_link "Croix de la mort", :death_cross %></th>
+        <th scope="row"><%= ready_alert_link "Death cross", :death_cross %></th>
         <td>SMA(50)</td>
         <td>passe en dessous de</td>
         <td>SMA(200)</td>
@@ -94,11 +94,11 @@
 
 <h3>Le cours qui franchit la moyenne mobile à 200 jours</h3>
 
-<p>La moyenne mobile simple à 200 jours est la ligne de tendance de long terme la plus suivie. Une alerte dans chaque sens sur un indice comme le <%= link_to_instrument "^GSPC", "S&P 500" %> vous signale quand la tendance de fond du marché américain est peut-être en train de changer, souvent le seul signal auquel un investisseur de long terme accorde de l'importance. Attendez-vous à des fausses alertes quand le cours oscille autour de la ligne.</p>
+<p>La moyenne mobile simple à 200 jours est la ligne de tendance de long terme la plus suivie. Une alerte dans chaque sens sur un indice comme le <%= link_to_instrument "^GSPC", "S&P 500" %>, <%= ready_alert_link "au-dessus de la ligne", :above_200_day_average, on: "^GSPC" %> et <%= ready_alert_link "en dessous", :below_200_day_average, on: "^GSPC" %>, vous signale quand la tendance de fond du marché américain est peut-être en train de changer, souvent le seul signal auquel un investisseur de long terme accorde de l'importance. Attendez-vous à des fausses alertes quand le cours oscille autour de la ligne.</p>
 
-<h3>Golden cross et croix de la mort</h3>
+<h3>Golden cross et death cross</h3>
 
-<p>Quand la SMA 50 passe au-dessus de la SMA 200, c'est un <strong>golden cross</strong> (croix dorée) ; l'inverse est une <strong>croix de la mort</strong> (death cross). Ces deux signaux sont lents : ils se déclenchent rarement et confirment un changement de tendance bien après son début. Le guide <%= link_to_article "golden-cross-death-cross" %> mesure ce retard en pratique.</p>
+<p>Quand la SMA 50 passe au-dessus de la SMA 200, c'est un <strong>golden cross</strong> (croix dorée) ; l'inverse est un <strong>death cross</strong> (croix de la mort). Ces deux signaux sont lents : ils se déclenchent rarement et confirment un changement de tendance bien après son début. Le guide <%= link_to_article "golden-cross-death-cross" %> mesure ce retard en pratique.</p>
 
 <h3>Le MACD qui croise sa ligne de signal</h3>
 
@@ -147,7 +147,7 @@
 
 <p>Vérifiées sur les clôtures quotidiennes, les alertes sur indicateur conviennent aux investisseurs de moyen et long terme qui veulent apprendre un changement de tendance dans la journée. La vérification pendant la séance prévient plus tôt, mais moins sûrement : un RSI à 29 à midi peut finir la journée à 31, et l'alerte se sera quand même déclenchée.</p>
 
-<p class="article-cta"><%= link_to "Créer un compte gratuit pour votre première alerte", new_user_registration_path, class: "btn btn-primary" %></p>
+<p class="article-cta"><%= alert_link "Créer votre première alerte", new_price_alert_path, class: "btn btn-primary" %></p>
 
 <h2>Utiliser les alertes sans surtrader</h2>
 

@@ -165,7 +165,7 @@ technical-analysis-for-beginners:
   category: technical_analysis
   slugs: { en: technical-analysis-for-beginners, fr: analyse-technique-debutant }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-25
   related: [how-to-read-stock-charts, best-technical-indicators, moving-averages-sma-vs-ema, rsi-indicator, average-true-range-atr]
   instruments: [AAPL, "^GSPC", BTC-USD]
 
