@@ -42,6 +42,8 @@ module Arena
       live.ahead_of_closes? ? live.price : live.asset.current_price
     end
 
+    def fetched_at(asset_id) = prices.fetch(asset_id).price_fetched_at
+
     # A share can also close, in our data, before the S&P 500 does.
     def moved?(asset_id)
       live = prices.fetch(asset_id)

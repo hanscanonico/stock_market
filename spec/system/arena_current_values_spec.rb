@@ -41,6 +41,19 @@ RSpec.describe "The Arena at current prices", :js do
     expect(page).to have_css(".arena-stat-value", text: "+20.00%").and have_css("#live_agent_positions td", text: "$20,000.00")
   end
 
+  it "colours the price of a holding that has just moved", :aggregate_failures do
+    publish_board
+    visit alpha_arena_agent_path("bold")
+    page.execute_script("Element.prototype.animate = function (frames) { window.tint = [this.dataset.priceOf, frames[0].color] }")
+
+    travel 1.minute
+    publish_board(bold: 119)
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+
+    expect(page).to have_css("#live_agent_positions [data-price]", text: "$119.00")
+    expect(page.evaluate_script("window.tint")).to eq(["BOLD", "var(--negative)"])
+  end
+
   it "moves what Claude holds, and sorts it again", :aggregate_failures do
     claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "week", name: "Claude Opus")
     round = create(:arena_round, agent: claude, started_on: monday, ends_on: monday + 6)

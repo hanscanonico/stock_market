@@ -33,7 +33,8 @@
             <td class="font-mono text-sm text-right hidden-mobile"><%= arena_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
             <td class="font-mono text-sm text-right hidden-mobile"><%= arena_money(row[:entry_fee], precision: 2) %></td>
             <td class="font-mono text-sm text-right">
-              <%= arena_price(row[:current_price], row[:asset].currency_or_usd) %>
+              <%= tag.span arena_price(row[:current_price], row[:asset].currency_or_usd),
+                           data: price_data(row[:asset].symbol, row[:current_price], row[:priced_at]) %>
               <% if row[:price_note] %>
                 <div class="text-xs text-muted font-normal"><%= row[:price_note] %></div>
               <% end %>
