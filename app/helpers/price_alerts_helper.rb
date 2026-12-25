@@ -13,6 +13,16 @@ module PriceAlertsHelper
     t("price_alerts.condition.#{alert.direction}", price: price_alert_price(alert))
   end
 
+  def price_alert_waiting_for(alert, live)
+    [price_alert_condition(alert), price_alert_distance(alert.asset, alert.change_to_go(live))].compact.join(" ")
+  end
+
+  def price_alert_distance(asset, change)
+    return if change.nil? || change.round(2).zero?
+
+    t("price_alerts.distance", change: signed_change(change, points: asset.rate?))
+  end
+
   def price_alert_status(alert)
     return t("price_alerts.reached") if alert.reached?
 

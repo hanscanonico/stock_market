@@ -2,3 +2,9 @@
 <% @alerts.each do |alert| %>
   <%= turbo_stream.update alert_live_id(alert, :values_now), alert_values_now(@values_now.for(alert)) %>
 <% end %>
+<% @waiting.each do |alert| %>
+  <%= turbo_stream.update alert_live_id(alert, :condition), price_alert_waiting_for(alert, @list.price_of(alert.asset)) %>
+<% end %>
+<% @gone_off.each do |alert| %>
+  <%= turbo_stream.replace_all "##{dom_id(alert)}[data-waiting=true]", partial: "price_alerts/price_alert", locals: { price_alert: alert, list: @list } %>
+<% end %>

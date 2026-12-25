@@ -14,11 +14,10 @@ module IndicatorAlertsHelper
     "#{left} #{t("alerts.comparators.#{comparator}")} #{right}"
   end
 
+  # All the price alerts are on the page, so only the indicator alerts of its page are named.
   def live_alerts_attributes(alerts, list)
-    return live_list_attributes(list) if alerts.empty?
-
-    options = { symbols: list.symbols.join(","), alerts: alerts.map(&:id).join(",") }
-    live_list_attributes(list, url: live_alerts_path(options))
+    options = { symbols: list.symbols.join(","), alerts: alerts.map(&:id).join(",").presence }
+    live_list_attributes(list, url: live_alerts_path(options.compact))
   end
 
   def alert_fields_beside_the_condition
