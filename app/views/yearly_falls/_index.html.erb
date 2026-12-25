@@ -1,5 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
-<%= render "live_quotes/index_now", index: index, now: @now %>
+<%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <ul class="mt-2">
   <li class="mt-1"><%= this_year_fall_text(index) %></li>
   <% if index.full_years.any? %>
@@ -21,7 +21,7 @@
       <tbody>
         <% index.recent_years.each do |number, year| %>
           <tr>
-            <th scope="row"><%= number %></th>
+            <th scope="row"><%= yearly_fall_label(index, number) %></th>
             <td><%= article_gap(year.fall) %> <span class="period-table-note whitespace-normal"><%= fall_days(year) %></span></td>
             <td class="<%= article_change_class(year.change) %>"><%= article_percent(year.change) %></td>
           </tr>
@@ -29,4 +29,5 @@
       </tbody>
     </table>
   </div>
+  <p class="text-muted text-sm mt-2"><%= t("quarters.asterisk", date: l(index.last_date, format: :session)) %></p>
 <% end %>

@@ -10,8 +10,6 @@ en:
     title: "Record highs of the S&P 500 and the CAC 40, and what came next"
     intro: "The highest close of each index, how often it sets a new record, and where it stood later. “After any day” gives the same figures for every day, record or not."
     latest: "Highest close: %{close}, on %{date}."
-    at_record: "This is also its latest close."
-    below: "Its latest close, %{close} on %{date}, is %{gap} below."
     count:
       zero: "It has not closed at a record in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
       one: "It closed at a record once in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."

@@ -8,8 +8,18 @@ module StreaksHelper
       count: streak.length, date: written_streak_date(streak, unit), change: article_gap(streak.change))
   end
 
-  def previous_streak_text(unit, streak, first_date:)
-    return t("streaks.previous.none", year: first_date.year) unless streak
+  def day_run_as_of(run, live)
+    return t("streaks.at_price") if live.moving? && run.last_date == live.date
+
+    t("streaks.now", date: l(run.last_date, format: :session))
+  end
+
+  # Nil for a run of one.
+  def previous_streak_text(index, unit, current)
+    return if current.length == 1
+
+    streak = index.units.fetch(unit).before(current)
+    return t("streaks.previous.none", year: index.first_date.year) unless streak
 
     t("streaks.previous.#{unit}", length: streak.length, date: written_streak_date(streak, unit))
   end

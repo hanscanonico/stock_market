@@ -1,0 +1,9 @@
+<%# locals: (index:, live:) %>
+<% standing = index.standing(live) %>
+<p class="mt-2"><%= correction_state_text(standing) %></p>
+<p class="mt-2">
+  <%= correction_now_text(standing) %>
+  <% if standing.next_turn %>
+    <strong><%= t("corrections.now.#{standing.next_turn}") %></strong>
+  <% end %>
+</p>

@@ -10,6 +10,7 @@ en:
     title: "The longest winning and losing streaks of the S&P 500 and the CAC 40"
     intro: "How many days, weeks and months in a row each index has risen or fallen: the run it is on now, then its longest ones. Everything is worked out again after each session."
     now: "At the close of %{date}:"
+    at_price: "At the current price:"
     current:
       day:
         rises:

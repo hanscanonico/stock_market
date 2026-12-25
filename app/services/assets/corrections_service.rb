@@ -13,8 +13,10 @@ module Assets
     Correction = Data.define(:high_on, :entered_on, :low_on, :depth, :over, :back_on, :year_after) do
       def days_to_high = back_on && (back_on - high_on).to_i
     end
-    # +below+ sets the last close against the high of the fall under way, or else the highest close since the last fall.
-    Result = Data.define(:first_date, :last_date, :corrections, :below, :usual_rise_share)
+    High = Data.define(:date, :close)
+    # +high+ is that of the fall under way, or else the highest close since the last fall. A close at +turn_at+ would
+    # end that fall, or start a new one.
+    Result = Data.define(:first_date, :last_date, :last_close, :corrections, :high, :turn_at, :usual_rise_share)
 
     # +since+ must fall outside a fall of 10%, or the first one found starts from too low a high.
     def initialize(symbol:, since:)
@@ -34,8 +36,14 @@ module Assets
       found = @dates ? falls(to: ENTRY) : []
       return if found.empty?
 
-      Result.new(first_date: @dates.first, last_date: @dates.last, corrections: found.map { |fall| correction(fall) },
-                 below: change(last_high(found.last), @closes.size - 1), usual_rise_share: usual_rise_share)
+      high = last_high(found.last)
+      Result.new(first_date: @dates.first, last_date: @dates.last, last_close: @closes.last,
+                 corrections: found.map { |fall| correction(fall) }, usual_rise_share: usual_rise_share,
+                 high: High.new(date: @dates[high], close: @closes[high]), turn_at: turn_at(found.last, @closes[high]))
+    end
+
+    def turn_at(fall, high)
+      fall.over ? high * ENTRY : [@closes[fall.low] * REBOUND, high].min
     end
 
     def correction(fall)

@@ -27,8 +27,7 @@ RSpec.describe "Where the indexes stand now" do
     response.parsed_body.css("turbo-stream").map { |stream| stream.at_css("template").text.squish }
   end
 
-  %w[record-highs market-milestones bear-markets stock-market-corrections index-statistics latest-sessions intra-year-declines
-     winning-and-losing-streaks].each do |page|
+  %w[bear-markets index-statistics latest-sessions].each do |page|
     it "shows them on /#{page}, and asks for their prices", :aggregate_failures do
       get "/#{page}", headers: { "Sec-Fetch-Dest" => "document" }
 

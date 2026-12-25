@@ -50,7 +50,8 @@ many requests could get the server refused.
 - **A period under way follows the price in its sentence, not in its tables**: the president in office, the half-year,
   the quarter, the month and its turn, the year-end rally, January and its first sessions, the months before an
   election, and the year of the presidential term and of the last Super Bowl. The tables compare it with finished
-  periods, and stay on dated closes.
+  periods, and stay on dated closes. The same goes for the run of rising or falling days, the fall of 10% under way, the next
+  round number and the year beside its worst fall: their pages say what a close at the price would change.
 - **French instrument pages give a dollar price in euros too**, at the rate they name: the current one of
   `EURUSD=X`, asked for once a minute at most and shared by every page, or that of its last daily price.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and

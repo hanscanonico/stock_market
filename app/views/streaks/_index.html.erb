@@ -1,14 +1,11 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
-<%= render "live_quotes/index_now", index: index, now: @now %>
-<% if index.current_units.any? %>
-  <p class="mt-2"><%= t("streaks.now", date: l(index.last_date, format: :session)) %></p>
+<%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
+<% if index.finished_units.any? %>
   <ul class="mt-2">
-    <% index.current_units.each do |unit, streaks| %>
+    <% index.finished_units.each do |unit, streaks| %>
       <li class="mt-1">
         <strong><%= current_streak_text(unit, streaks.current) %></strong>
-        <% if streaks.current.length > 1 %>
-          <%= previous_streak_text(unit, streaks.previous, first_date: index.first_date) %>
-        <% end %>
+        <%= previous_streak_text(index, unit, streaks.current) %>
       </li>
     <% end %>
   </ul>

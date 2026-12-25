@@ -17,7 +17,7 @@ RSpec.describe Assets::MilestonesService do
     seed(900, 1_000, 999.5, 1_500, 2_100, 1_900, 3_050, 2_999, 2_100)
 
     expect(milestones).to eq([[1_000, 2, 3], [2_000, 5, 6], [3_000, 7, 9]])
-    expect(result).to have_attributes(last_date: Date.new(2024, 1, 9), last_close: 2_100)
+    expect(result).to have_attributes(last_date: Date.new(2024, 1, 9))
   end
 
   it "dates two levels passed at once on the same day, and has no close below a level that held" do

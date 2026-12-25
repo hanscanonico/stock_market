@@ -1,6 +1,6 @@
 <% set_seo(title: t("yearly_falls.seo.title"), description: t("yearly_falls.seo.description"), canonical: yearly_falls_path) %>
 
-<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("yearly_falls.title") %></h1>
   <p class="mt-4"><%= t("yearly_falls.intro") %></p>
   <% if @page.indexes.any? %>

@@ -10,6 +10,7 @@ fr:
     title: "Les plus longues séries de hausses et de baisses du CAC 40 et du S&P 500"
     intro: "Combien de séances, de semaines et de mois d'affilée chaque indice a monté ou baissé : la série en cours, puis les plus longues. Tout est recalculé après chaque séance."
     now: "À la clôture du %{date} :"
+    at_price: "Au cours actuel :"
     current:
       day:
         rises:

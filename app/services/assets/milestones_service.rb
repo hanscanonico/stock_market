@@ -7,7 +7,7 @@ module Assets
     include ArticleDataQueries
 
     Milestone = Data.define(:level, :reached_on, :last_below_on)
-    Result = Data.define(:last_date, :last_close, :milestones)
+    Result = Data.define(:last_date, :milestones)
 
     # +from+ is the lowest level, and +step+ the gap between two of them.
     def initialize(symbol:, from:, step:)
@@ -27,10 +27,9 @@ module Assets
       @bars = closes_since_last_hole(asset)
       return if @bars.empty?
 
-      last_date, last_close = @bars.last
       highest = @bars.map(&:last).max.floor
       milestones = (@from..highest).step(@step).filter_map { |level| milestone(level) }
-      Result.new(last_date: last_date, last_close: last_close, milestones: milestones) if milestones.any?
+      Result.new(last_date: @bars.last.first, milestones: milestones) if milestones.any?
     end
 
     # Nil when the first close we have is already above the level: it may have been reached before.

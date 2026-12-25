@@ -12,7 +12,7 @@ RSpec.describe "Winning and losing streaks" do
     within("[aria-label='#{caption}']") { all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") } }
   end
 
-  def runs = all("li strong").map { |run| run.find(:xpath, "..").text.squish }
+  def runs = all("[id^=study_now_] strong, li strong").map { |run| run.find(:xpath, "..").text.squish }
 
   context "without JavaScript" do
     before do
@@ -29,7 +29,7 @@ RSpec.describe "Winning and losing streaks" do
       expect(page).to have_current_path("/fr/winning-and-losing-streaks")
       expect(first("h2").text).to eq("CAC 40")
       expect(runs.first(3)).to eq(
-        ["2 séances de hausse d'affilée, jusqu'au 7 décembre 2026 (+2,2 %). " \
+        ["À la clôture du 7 décembre 2026 : 2 séances de hausse d'affilée, jusqu'au 7 décembre 2026 (+2,2 %). " \
          "La dernière série au moins aussi longue : 3 séances, terminée le 2 décembre 2026.",
          "1 semaine de hausse, close le 4 décembre 2026 (+1,1 %).",
          "2 mois de baisse d'affilée, jusqu'en novembre 2026 (−13,6 %). La plus longue depuis 2026."]
@@ -42,7 +42,7 @@ RSpec.describe "Winning and losing streaks" do
       click_link "Winning and losing streaks", match: :first
 
       expect(first("h2").text).to eq("S&P 500")
-      expect(runs.first).to eq("2 falling days in a row, up to Mar 6, 1957 (−10.0%). The longest since 1957.")
+      expect(runs.first).to eq("At the close of Mar 6, 1957: 2 falling days in a row, up to Mar 6, 1957 (−10.0%). The longest since 1957.")
       expect(rows("S&P 500: longest runs of days")).to eq(["1 | — | 2 −10.0% Mar 6, 1957"])
     end
   end
@@ -53,8 +53,8 @@ RSpec.describe "Winning and losing streaks" do
     it "gives it the decimals it needs, in both languages", :aggregate_failures do
       seed("^GSPC", "2026-12-01" => 6978.6, "2026-12-02" => 6978.3)
 
-      { "/winning-and-losing-streaks" => "1 falling day, on Dec 2, 2026 (−0.004%).",
-        "/fr/winning-and-losing-streaks" => "1 séance de baisse, le 2 décembre 2026 (−0,004 %)." }.each do |path, run|
+      { "/winning-and-losing-streaks" => "At the close of Dec 2, 2026: 1 falling day, on Dec 2, 2026 (−0.004%).",
+        "/fr/winning-and-losing-streaks" => "À la clôture du 2 décembre 2026 : 1 séance de baisse, le 2 décembre 2026 (−0,004 %)." }.each do |path, run|
         visit path
         expect(runs.first).to start_with(run)
       end

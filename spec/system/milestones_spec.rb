@@ -25,11 +25,11 @@ RSpec.describe "Round-number milestones" do
       within("main") { click_link "Round-number milestones" }
 
       expect(names).to eq(["S&P 500", "Nasdaq 100", "Bitcoin", "CAC 40"])
-      expect(page).to have_text("On Apr 22, 2024, it closed at 2,100 points. It has never closed above 3,000 points, which is 42.9% higher.")
-      expect(page).to have_text("On Mar 4, 2024, it closed at $12,500. It has never closed above $30,000, which is 140.0% higher.")
+      expect(page).to have_text("It has never closed above 3,000 points, 42.9% higher than its close of Apr 22, 2024.")
+      expect(page).to have_text("It has never closed above $30,000, 140.0% higher than its close of Mar 4, 2024.")
       expect(tables).to eq([["2,000 | Apr 1, 2024 after 2 months | Never since", "1,000 | Jan 22, 2024 | Feb 12, 2024"],
                             ["5,000 | Jan 22, 2024 | Never since"],
-                            ["$20,000 | Feb 12, 2024 after 21 days | Below it now", "$10,000 | Jan 22, 2024 | Never since"],
+                            ["$20,000 | Feb 12, 2024 after 21 days | Mar 4, 2024", "$10,000 | Jan 22, 2024 | Never since"],
                             ["3,000 | Jan 22, 2024 | Feb 12, 2024"]])
     end
 
@@ -37,15 +37,15 @@ RSpec.describe "Round-number milestones" do
       seed_asset_values(Asset.find_by(symbol: "^NDX"), [Date.new(2024, 2, 12)]) { { close: 9_998 } }
       visit "/market-milestones"
 
-      expect(page).to have_text("which is 0.02% higher.")
+      expect(page).to have_text("0.02% higher than its close")
     end
 
     it "puts the CAC 40 first in French", :aggregate_failures do
       visit "/fr/market-milestones"
 
       expect(names).to eq(["CAC 40", "S&P 500", "Nasdaq 100", "Bitcoin"])
-      expect(page).to have_text("Le 4 mars 2024, il a clôturé à 3 200 points. Il n'a jamais clôturé au-dessus de 4 000 points, soit 25,0 % plus haut.", normalize_ws: true)
-      expect(tables.last.first).to eq("20 000 $ | 12 févr. 2024 après 21 jours | En dessous aujourd'hui")
+      expect(page).to have_text("Il n'a jamais clôturé au-dessus de 4 000 points, soit 25,0 % de plus que sa clôture du 4 mars 2024.", normalize_ws: true)
+      expect(tables.last.first).to eq("20 000 $ | 12 févr. 2024 après 21 jours | 4 mars 2024")
     end
 
     it "explains itself before the first prices arrive" do

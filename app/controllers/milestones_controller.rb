@@ -5,6 +5,6 @@ class MilestonesController < ApplicationController
 
   def index
     @page = Milestones::IndexPage.build
-    follow(@page.markets)
+    follow(@page.indexes)
   end
 end

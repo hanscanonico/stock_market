@@ -26,14 +26,23 @@ RSpec.describe Assets::StreaksService do
     seed_days(100, 110, 121, 130, 120, 121, 122, 110, 105, 111, 112)
 
     expect(summary(unit(:day).current)).to eq([1, 2, "2026-01-15", 6.7])
-    expect(summary(unit(:day).previous)).to eq([1, 2, "2026-01-09", 1.7])
+    expect(summary(unit(:day).before(unit(:day).current))).to eq([1, 2, "2026-01-09", 1.7])
+  end
+
+  it "finds the last one as long as the run would be a day later", :aggregate_failures do
+    seed_days(100, 110, 121, 130, 120, 121, 122, 110, 105, 111, 112)
+    current = unit(:day).current
+
+    expect(summary(unit(:day).before(current.with(length: 3)))).to eq([1, 3, "2026-01-06", 30.0])
+    expect(unit(:day).before(current.with(length: 4))).to be_nil
+    expect(summary(unit(:day).before(current.with(direction: -1, length: 1)))).to eq([-1, 2, "2026-01-13", -13.9])
   end
 
   it "has no earlier run to give for the longest of the history", :aggregate_failures do
     seed_days(100, 110, 100, 99, 98)
 
     expect(summary(unit(:day).current)).to eq([-1, 3, "2026-01-07", -10.9])
-    expect(unit(:day).previous).to be_nil
+    expect(unit(:day).before(unit(:day).current)).to be_nil
   end
 
   it "ends a run at an unchanged close", :aggregate_failures do

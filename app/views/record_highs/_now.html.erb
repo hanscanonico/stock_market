@@ -1,0 +1,5 @@
+<%# locals: (index:, live:) %>
+<% record = index.latest_record(live) %>
+<p class="mt-2">
+  <strong><%= t("record_highs.latest", close: article_number(record.close), date: l(record.date, format: :session)) %></strong>
+</p>

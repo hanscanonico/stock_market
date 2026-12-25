@@ -14,7 +14,7 @@ RSpec.describe "Corrections" do
   end
 
   def section(name) = find("h2", text: name)
-  def state(name) = section(name).first("~ p").text
+  def state(name) = section(name).first("~ [id^=study_now_]").text.squish
   def summary(name) = section(name).first("~ ul").all("li").map(&:text)
 
   context "without JavaScript" do
@@ -28,8 +28,9 @@ RSpec.describe "Corrections" do
       expect(page).to have_current_path("/stock-market-corrections")
       expect(state("S&P 500")).to eq(
         "The latest fall of 10% isn't over. On Aug 31, 2003, the index closed 10% or more below its high of Jul 31, 2003 for the first time. " \
-        "Its lowest close, on Aug 31, 2003, was −12.0% from that high. On Sep 30, 2003 it stood at −6.0%. " \
-        "The fall will be over when the index is back at that high, or 20% above its lowest close."
+        "Its lowest close, on Aug 31, 2003, was −12.0% from that high. " \
+        "The fall will be over when the index is back at that high, or 20% above its lowest close. " \
+        "Since its high of Jul 31, 2003: −6.0%, at the close of Sep 30, 2003."
       )
       expect(summary("S&P 500")).to eq(
         ["Since 2001, the index has fallen 10% or more 3 times, about once every 11 months. Of the 2 falls that are over, 1 reached 20%.",
@@ -51,8 +52,8 @@ RSpec.describe "Corrections" do
 
       expect(page).to have_current_path("/fr/stock-market-corrections")
       expect(all("h2 a").map(&:text)).to eq(["CAC 40", "S&P 500"])
-      expect(state("CAC 40")).to eq("Aucune baisse de 10 % n'est en cours. Le 31 mai 2001, l'indice était à −9,5 % de sa plus haute clôture depuis la dernière.")
-      expect(state("S&P 500")).to eq("Aucune baisse de 10 % n'est en cours. Le 31 mars 2001, l'indice était à sa plus haute clôture depuis la dernière.")
+      expect(state("CAC 40")).to eq("Aucune baisse de 10 % n'est en cours. Depuis son sommet du 30 avril 2001 : −9,5 %, à la clôture du 31 mai 2001.")
+      expect(state("S&P 500")).to eq("Aucune baisse de 10 % n'est en cours. Sa clôture du 31 mars 2001 est la plus haute depuis la dernière de ces baisses.")
       expect(summary("CAC 40").size).to eq(1)
       expect(rows("CAC 40\u00a0: chaque baisse de 10\u00a0%")).to eq(["28 févr. 2001 sommet : 31 janv. 2001 | −15,0 % 28 févr. 2001 | 2 mois 31 mars 2001"])
     end
@@ -61,7 +62,7 @@ RSpec.describe "Corrections" do
       seed("^GSPC", 100, 85, 100, 110, 109.97)
       visit "/stock-market-corrections"
 
-      expect(state("S&P 500")).to end_with("On May 31, 2001, the index stood at −0.03% from its highest close since the last one.")
+      expect(state("S&P 500")).to end_with("Since its high of Apr 30, 2001: −0.03%, at the close of May 31, 2001.")
     end
 
     it "explains itself before the first prices arrive" do
