@@ -1,6 +1,6 @@
 .compare-chooser .form-group {
   flex: 1 1 0;
-  min-width: calc(var(--space-24) * 2);
+  min-width: min(100%, calc(var(--space-24) * 2));
 }
 
 .compare-table tbody th {

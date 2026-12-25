@@ -60,14 +60,6 @@ body {
   }
 }
 
-@media (max-width: 14.5em) {
-  :is(h1, h2, h3) {
-    -webkit-hyphens: auto;
-    hyphens: auto;
-    hyphenate-limit-chars: 10 4 4;
-  }
-}
-
 /* A long button on a phone with its text enlarged. */
 @media (max-width: 18em) {
   .btn {

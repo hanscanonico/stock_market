@@ -196,6 +196,10 @@
   min-width: 0;
 }
 
+@media (max-width: 14.5em) {
+  .arena-rule-target { flex-wrap: wrap; }
+}
+
 .arena-period {
   min-width: 8.5rem;
 }

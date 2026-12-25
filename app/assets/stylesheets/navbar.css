@@ -331,4 +331,6 @@
   }
 
   .navbar-logo { font-size: var(--font-size-sm); }
+
+  .navbar-dropdown-trigger { padding-inline: var(--space-2); }
 }

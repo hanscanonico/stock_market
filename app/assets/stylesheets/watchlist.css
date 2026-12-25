@@ -30,4 +30,5 @@
 
 .watchlist-moves-select {
   width: auto;
+  max-width: 100%;
 }

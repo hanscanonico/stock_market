@@ -98,10 +98,6 @@ button.category-pill {
   color: var(--paper);
 }
 
-@media (max-width: 18em) {
-  .category-pill { white-space: normal; }
-}
-
 .assets-table-container {
   overflow-x: auto;
   background: var(--paper-soft);

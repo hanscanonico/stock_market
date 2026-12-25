@@ -14,10 +14,7 @@
 
 .comparison-inputs > .category-pills { margin-bottom: 0; }
 
-.date-inputs > .form-group {
-  flex: 0 1 180px;
-  min-width: 0;
-}
+.date-inputs > .form-group { flex: 0 1 180px; }
 
 .date-inputs .form-select { min-width: max-content; }
 
@@ -29,4 +26,8 @@
   .date-inputs > .form-group { flex: 1 1 130px; }
 
   .date-inputs > .btn { flex-basis: 100%; }
+}
+
+@media (max-width: 14.5em) {
+  .date-inputs > .form-group { flex-basis: 100%; }
 }
