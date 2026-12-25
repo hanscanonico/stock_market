@@ -242,7 +242,7 @@ RSpec.describe EvaluateSavedScreenersJob do
 
     before do
       create_values(asset)
-      allow(Sentry).to receive_messages(initialized?: true, capture_exception: nil)
+      allow(Sentry).to receive_messages(initialized?: true, capture_exception: :event)
       allow(IndicatorConfig::REGISTRY.fetch(:sma)).to receive(:rows_needed).and_raise(NoMethodError)
     end
 
@@ -259,11 +259,12 @@ RSpec.describe EvaluateSavedScreenersJob do
       expect(bad.matches).to contain_exactly(kept_match)
     end
 
-    it "reports the error once" do
+    it "reports the error once", :aggregate_failures do
       described_class.perform_now
 
       error = kind_of(Indicators::ScreenerScanService::UnreadableCriteriaError)
-      expect(Sentry).to have_received(:capture_exception).with(error, extra: { saved_screener_ids: [bad.id] }).once
+      expect(Sentry).to have_received(:capture_exception).once
+      expect(Sentry).to have_received(:capture_exception).with(error, extra: { saved_screener_ids: [bad.id] })
     end
   end
 
