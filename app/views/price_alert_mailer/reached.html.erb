@@ -5,7 +5,8 @@
     <li style="margin-bottom: 16px;">
       <strong><%= link_to "#{alert.asset.processed_name} (#{alert.asset.symbol})", instrument_url(alert.asset.symbol) %></strong><br>
       <%= price_alert_outcome(alert) %>, <%= price_alert_moment(alert) %><br>
-      <span style="color: #5A5752; font-size: 14px;"><%= t("price_alert_mailer.reached.asked", price: price_alert_price(alert)) %></span>
+      <span style="color: #5A5752; font-size: 14px;"><%= t("price_alert_mailer.reached.asked", price: price_alert_price(alert)) %></span><br>
+      <%= link_to t("price_alerts.another"), new_price_alert_url(asset_id: alert.asset_id, member: true) %>
     </li>
   <% end %>
 </ul>

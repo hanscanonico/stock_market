@@ -5,6 +5,7 @@
   <%= price_alert_outcome(alert) %>, <%= price_alert_moment(alert) %>
   <%= t("price_alert_mailer.reached.asked", price: price_alert_price(alert)) %>
   <%= instrument_url(alert.asset.symbol) %>
+  <%= t("price_alerts.another") %><%= t("arena.colon") %><%= new_price_alert_url(asset_id: alert.asset_id, member: true) %>
 
 <% end %>
 <%= t("price_alert_mailer.reached.once") %>

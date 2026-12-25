@@ -144,6 +144,16 @@ RSpec.describe "Price alerts" do
       expect(alert.reload).not_to be_active
     end
 
+    it "offers the next alert on the asset, only once one has gone off", :aggregate_failures do
+      next_alert = "#price_alert_#{alert.id} a[href='#{new_price_alert_path(asset_id: apple.id)}']"
+      get indicator_alerts_path
+      expect(response.parsed_body.at_css(next_alert)).to be_nil
+
+      alert.update_columns(active: false, reached_on: Date.current, reached_price: 350)
+      get indicator_alerts_path
+      expect(response.parsed_body.at_css(next_alert).text).to eq("Wait for another price")
+    end
+
     { "paused" => ->(alert) { patch toggle_price_alert_path(alert) },
       "deleted" => ->(alert) { delete price_alert_path(alert) } }.each do |done, request|
       it "refuses that somebody else's is #{done}", :aggregate_failures do
@@ -201,6 +211,16 @@ RSpec.describe "Price alerts" do
       get instrument_path(symbol: "AAPL")
       expect(button["href"]).to start_with(new_subscription_path)
     end
+  end
+
+  it "asks a member who comes from an email to sign in, and goes on to the form", :aggregate_failures do
+    logout(:user)
+    path = new_price_alert_path(asset_id: apple.id, member: true)
+    get path
+    expect(response).to redirect_to(new_user_session_path)
+
+    post user_session_path, params: { user: { email: user.email, password: user.password } }
+    expect(response).to redirect_to(path)
   end
 
   it "sends a visitor to sign up, and back to the form they filled in", :aggregate_failures do

@@ -25,6 +25,15 @@ RSpec.describe PriceAlertMailer do
     expect(mail.html_part.decoded).to include('/instruments/AAPL"')
   end
 
+  it "leads to the next alert on each asset", :aggregate_failures do
+    asset_id = alerts.first.asset_id
+    link = Nokogiri::HTML(mail.html_part.decoded).at_css("li a[href*=price_alerts]")
+
+    expect(link.text).to eq("Wait for another price")
+    expect(link["href"]).to end_with("/price_alerts/new?asset_id=#{asset_id}&member=true")
+    expect(mail.text_part.decoded).to include("Wait for another price: #{link['href']}")
+  end
+
   it "leaves out an alert deleted since, and isn't sent without any", :aggregate_failures do
     gone = reached(symbol: "MSFT", name: "Microsoft").tap(&:destroy!)
     expect(described_class.reached(user, [gone.id, alerts.first.id]).subject).to eq("AAPL: Rose to $351.20")

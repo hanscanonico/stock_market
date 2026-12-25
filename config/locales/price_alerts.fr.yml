@@ -3,6 +3,7 @@ fr:
     heading: "Prix à atteindre"
     how: "Nous regardons le prix toutes les cinq minutes et vous écrivons dès qu'il est atteint. Un prix atteint seulement entre deux passages compte aussi pour les actions, les ETF, les indices et la crypto. Pour les autres actifs, il peut nous échapper."
     reached: "Atteint"
+    another: "Attendre un autre prix"
     new:
       title: "Nouvelle alerte de prix"
       lead: "Indiquez un prix au-dessus de celui du jour pour être prévenu d'une hausse, ou en dessous pour une baisse. L'alerte se déclenche une fois."
