@@ -10,8 +10,13 @@ module AverageCrosses
       def finished? = death.present? && golden.present?
     end
 
+    # How far the 50-day average stands from the 200-day one, in %, at the current price or at a close.
+    Gap = Data.define(:size, :date, :moving) do
+      alias_method :moving?, :moving
+    end
+
     Index = Data.define(:name, :symbol, :result) do
-      delegate :first_date, :as_of, :gap, :last_cross, :outcomes, to: :result
+      delegate :first_date, :as_of, :last_cross, :outcomes, to: :result
 
       # Newest first.
       def spells
@@ -24,11 +29,15 @@ module AverageCrosses
       def finished = spells.select(&:finished?)
       def deepest = finished.min_by(&:change)
 
-      # The cross that a day in progress makes if it ends at its current price.
-      def cross_now(live)
-        return unless live&.day_in_progress
+      def gap_now(live)
+        return Gap.new(size: result.gap, date: as_of, moving: false) unless live.day_in_progress
 
-        golden = result.gap_at(live.price.to_f).positive?
+        Gap.new(size: result.gap_at(live.price.to_f), date: live.date, moving: live.moving?)
+      end
+
+      # The cross that a day in progress makes if it ends at its current price.
+      def cross_now(gap)
+        golden = gap.size.positive?
         (golden ? :golden : :death) if golden != result.gap.positive?
       end
 

@@ -3,12 +3,12 @@ fr:
     nav: "Chiffres clés des indices"
     seo:
       title: "CAC 40 : statistiques, record, série en cours et historique"
-      description: "Le CAC 40 en chiffres, recalculés après chaque séance : écart avec son record, série en cours, volatilité, pires et meilleures séances, marchés baissiers. Avec le S&P 500."
+      description: "Le CAC 40 en chiffres, avec son cours actuel : écart avec son record, série en cours, variation de l'année, volatilité, pires et meilleures séances, marchés baissiers. Avec le S&P 500."
     llms_txt:
       title: "Le CAC 40 et le S&P 500 en chiffres"
-      description: "Où en est chaque indice (écart avec son record, série en cours, variation de l'année, volatilité) et les grands chiffres de son histoire, avec des liens vers le détail."
+      description: "Où en est chaque indice (écart avec son record, série en cours, variation de l'année) et les grands chiffres de son histoire, avec des liens vers le détail."
     title: "Le CAC 40 et le S&P 500 en chiffres"
-    intro: "Où en est chaque indice en ce moment, et les chiffres de son histoire pour le situer. Les tableaux sont recalculés après chaque séance."
+    intro: "Où en est chaque indice en ce moment, et les chiffres de son histoire pour le situer. Le premier tableau suit le cours actuel, le second est recalculé après chaque séance."
     tables:
       now: "Où ils en sont"
       history: "Dans leur histoire"

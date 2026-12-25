@@ -10,9 +10,11 @@ fr:
     title: "Tous les golden cross et death cross du CAC 40 et du S&P 500"
     intro: "Un golden cross (croix dorée) est le jour où la moyenne à 50 jours d'un indice passe au-dessus de sa moyenne à 200 jours. Un death cross (croix de la mort) est le jour où elle passe en dessous. Voici tous ceux du CAC 40, du S&P 500 et du Nasdaq 100, et ce que l'indice a fait ensuite. Mis à jour après chaque séance."
     state:
-      golden_html: "<strong>Le dernier croisement est un golden cross, le %{cross}.</strong> Le %{date}, la moyenne à 50 jours dépassait de %{gap} la moyenne à 200 jours."
-      death_html: "<strong>Le dernier croisement est un death cross, le %{cross}.</strong> Le %{date}, la moyenne à 50 jours était inférieure de %{gap} à la moyenne à 200 jours."
+      golden_html: "<strong>Le dernier croisement est un golden cross, le %{cross}.</strong>"
+      death_html: "<strong>Le dernier croisement est un death cross, le %{cross}.</strong>"
     now:
+      above: "La moyenne à 50 jours dépasse de %{gap} la moyenne à 200 jours, %{as_of}."
+      below: "La moyenne à 50 jours est inférieure de %{gap} à la moyenne à 200 jours, %{as_of}."
       golden_so_far: "Au cours actuel, la moyenne à 50 jours passe au-dessus de la moyenne à 200 jours\_: un golden cross si la séance se termine là."
       death_so_far: "Au cours actuel, la moyenne à 50 jours passe en dessous de la moyenne à 200 jours\_: un death cross si la séance se termine là."
       golden: "Golden cross le %{date}\_: au dernier cours de la séance, la moyenne à 50 jours est passée au-dessus de la moyenne à 200 jours. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."

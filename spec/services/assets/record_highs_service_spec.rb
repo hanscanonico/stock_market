@@ -15,7 +15,7 @@ RSpec.describe Assets::RecordHighsService do
 
     expect([result.counted_from, result.total, result.sessions]).to eq([Date.new(2002, 1, 2), 2, 6])
     expect([result.record_on, result.record_close]).to eq([Date.new(2002, 5, 2), 103.0])
-    expect([result.last_date, result.last_close]).to eq([Date.new(2002, 6, 2), 102.0])
+    expect(result.last_date).to eq(Date.new(2002, 6, 2))
   end
 
   it "counts records by year and finds the longest wait between two of them", :aggregate_failures do

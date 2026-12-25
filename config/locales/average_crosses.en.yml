@@ -10,9 +10,11 @@ en:
     title: "Every golden cross and death cross of the S&P 500 since 1928"
     intro: "A golden cross is the day an index's 50-day average rises above its 200-day average. A death cross is the day it falls below. Here is every one for the S&P 500, the Nasdaq 100 and the CAC 40, and what the index did next. Updated after each session."
     state:
-      golden_html: "<strong>The last cross was a golden cross, on %{cross}.</strong> On %{date}, the 50-day average was %{gap} above the 200-day average."
-      death_html: "<strong>The last cross was a death cross, on %{cross}.</strong> On %{date}, the 50-day average was %{gap} below the 200-day average."
+      golden_html: "<strong>The last cross was a golden cross, on %{cross}.</strong>"
+      death_html: "<strong>The last cross was a death cross, on %{cross}.</strong>"
     now:
+      above: "The 50-day average is %{gap} above the 200-day average, %{as_of}."
+      below: "The 50-day average is %{gap} below the 200-day average, %{as_of}."
       golden_so_far: "At the current price, the 50-day average rises above the 200-day average: a golden cross if the session ends there."
       death_so_far: "At the current price, the 50-day average falls below the 200-day average: a death cross if the session ends there."
       golden: "Golden cross on %{date}: at that session's last price, the 50-day average rose above the 200-day average. The tables below will count it once the close is in, overnight."

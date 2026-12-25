@@ -227,6 +227,75 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
     end
   end
 
+  describe "the key figures" do
+    def figures(date = "Dec 23, 2026", **)
+      get live_statistics_path(**), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      table = response.parsed_body.at_css("turbo-stream[target=statistics_now] template")
+      expect(table.at_css("thead").text.squish).to end_with(date)
+      table.css("tbody tr").map { |row| row.css("td").map { |cell| cell.text.squish }.join(" | ") }
+    end
+
+    it "asks for the prices on /index-statistics, and shows the last closes", :aggregate_failures do
+      seed(*([100] * 260), 90, 120)
+      get "/index-statistics", headers: { "Sec-Fetch-Dest" => "document" }
+
+      expect(response.parsed_body.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-statistics")
+      expect(response.parsed_body.css("#statistics_now td").map { |cell| cell.text.squish }).to eq(["0.0% Dec 22, 2026", "1 rise +33.3%", "+20.0% 2026"])
+    end
+
+    it "stands at the current prices, on either side of the record", :aggregate_failures do
+      seed(*([100] * 260), 90, 120)
+      quote(114.0, 120.0)
+      expect(figures).to eq(["−5.0% Dec 22, 2026", "1 fall −5.0%", "+14.0% 2026"])
+      expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+
+      quote(126.0, 120.0)
+      expect(figures).to eq(["+5.0% Dec 22, 2026", "2 rises +40.0%", "+26.0% 2026"])
+      expect(figures("23 déc. 2026", locale: :fr).second).to eq("2 hausses +40,0 %")
+    end
+
+    it "refreshes the lines of the current prices too" do
+      seed(*([100] * 260), 90, 120)
+      quote(126.0, 120.0)
+      figures
+
+      expect(response.parsed_body.at_css("turbo-stream[target^=index_now_] template").text.squish).to start_with("126.00 Live")
+    end
+
+    it "dates a run that a missing close has stopped", :aggregate_failures do
+      travel_to(Time.utc(2026, 12, 24, 17))
+      seed(*([100] * 260), 90, 120)
+      quote(126.0, 125.0)
+      expect(figures("Dec 24, 2026")).to eq(["+5.0% Dec 22, 2026", "1 rise +33.3% Dec 22, 2026", "+26.0% 2026"])
+    end
+
+    it "opens the new year with its first session" do
+      travel_to(Time.utc(2027, 1, 4, 17))
+      seed(*([100] * 260), 90, 120)
+      quote(126.0, 120.0)
+
+      expect(figures("Jan 4, 2027").third).to eq("+5.0% 2027")
+    end
+
+    it "keeps an index without a quote at its last close, under its own date", :aggregate_failures do
+      seed(*([10_000] * 260), 9_000, 12_000, symbol: "^FCHI", name: "CAC 40")
+      seed(*([100] * 260), 90, 120)
+      publish(live_quote("^GSPC", price: 126.0, previous_close: 120.0), asked: %w[^GSPC ^FCHI])
+
+      expect(figures("CAC 40 Dec 22, 2026")).to eq(["+5.0% Dec 22, 2026 | 0.0% Dec 22, 2026", "2 rises +40.0% | 1 rise +33.3%",
+                                                    "+26.0% 2026 | +20.0% 2026"])
+    end
+
+    it "leaves the table as it is while a quote is on its way", :aggregate_failures do
+      seed(*([100] * 260), 90, 120)
+      allow(LiveQuotes::Board).to receive(:expected?).and_return(true)
+      get live_statistics_path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.body).not_to include("statistics_now")
+    end
+  end
+
   describe "the change of the year" do
     it "goes on to the current price" do
       seed(*([100] * 260), 120)

@@ -48,7 +48,7 @@ RSpec.describe "Golden and death crosses" do
       seed("^GSPC", ([100] * 210) + [102])
       visit "/golden-death-crosses"
 
-      expect(state("S&P 500")).to end_with("the 50-day average was less than 0.1% above the 200-day average.")
+      expect(section("S&P 500").first("~ [id^=study_now_]")).to have_text("The 50-day average is less than 0.1% above the 200-day average, at the close of")
     end
 
     it "explains itself before the first prices arrive" do

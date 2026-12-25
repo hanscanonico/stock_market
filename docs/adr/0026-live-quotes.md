@@ -52,6 +52,8 @@ many requests could get the server refused.
   election, and the year of the presidential term and of the last Super Bowl. The tables compare it with finished
   periods, and stay on dated closes. The same goes for the run of rising or falling days, the fall of 10% under way, the next
   round number and the year beside its worst fall: their pages say what a close at the price would change.
+- **One table follows the price**: the first of the key figures of the indexes, which puts the record, the run of days
+  and the year side by side.
 - **French instrument pages give a dollar price in euros too**, at the rate they name: the current one of
   `EURUSD=X`, asked for once a minute at most and shared by every page, or that of its last daily price.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and

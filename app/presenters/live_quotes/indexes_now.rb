@@ -21,6 +21,7 @@ module LiveQuotes
     def level_of(symbol) = levels(@list.prices.select { |live| live.asset.symbol == symbol }).first
     def known_level_of(symbol) = known_levels.find { |level| level.asset.symbol == symbol }
     def known_levels = levels(@list.known_prices)
+    def all_known? = @list.known_prices.size == symbols.size
 
     private
 

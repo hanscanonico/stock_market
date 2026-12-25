@@ -20,10 +20,12 @@ module IndexesNowHelper
   def study_now_partial(page) = "#{page.class.module_parent_name.underscore}/now"
 
   # For the sentence of a page about a period under way.
-  def so_far_texts(so_far)
-    date = l(so_far.date, format: :session)
-    as_of = so_far.moving? ? t("indexes_now.as_of.price") : t("indexes_now.as_of.close", date: date)
-    { change: article_percent(so_far.change), as_of: as_of }
+  def so_far_texts(so_far) = { change: article_percent(so_far.change), as_of: as_of_text(so_far) }
+
+  def as_of_text(figure)
+    return t("indexes_now.as_of.price") if figure.moving?
+
+    t("indexes_now.as_of.close", date: l(figure.date, format: :session))
   end
 
   def index_year_text(index_year, so_far)

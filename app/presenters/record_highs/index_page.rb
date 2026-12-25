@@ -6,8 +6,7 @@ module RecordHighs
     YEARS_SHOWN = 10
 
     Index = Data.define(:name, :symbol, :result) do
-      delegate :counted_from, :last_date, :last_close, :record_on, :record_close, :total, :longest_wait, :horizons,
-               to: :result
+      delegate :counted_from, :last_date, :record_on, :record_close, :total, :longest_wait, :horizons, to: :result
 
       # A session that ended above the record sets a new one before its close is stored.
       def latest_record(live)
@@ -17,7 +16,6 @@ module RecordHighs
         record.with(date: live.date, close: live.price.to_f)
       end
 
-      def below_record = ((last_close / record_close) - 1) * 100
       def share = total * 100.0 / result.sessions
       def five_years_known? = horizons.fetch(60).after_record.total.positive?
 

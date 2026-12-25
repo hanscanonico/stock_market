@@ -3,12 +3,12 @@ en:
     nav: "Key figures of the indexes"
     seo:
       title: "S&P 500 Statistics: Record, Current Streak and History"
-      description: "The S&P 500 in figures, worked out again after each session: distance from its record, current streak, volatility, worst and best days, bear markets. With the CAC 40."
+      description: "The S&P 500 in figures, with its current price: distance from its record, current streak, change this year, volatility, worst and best days, bear markets. With the CAC 40."
     llms_txt:
       title: "The S&P 500 and the CAC 40 in figures"
-      description: "Where each index stands (distance from its record, current run, change this year, volatility) and the main figures of its history, with links to the detail."
+      description: "Where each index stands (distance from its record, current run, change this year) and the main figures of its history, with links to the detail."
     title: "The S&P 500 and the CAC 40 in figures"
-    intro: "Where each index stands now, and the figures of its history to set it against. The tables are worked out again after each session."
+    intro: "Where each index stands now, and the figures of its history to set it against. The first table follows the current price, and the second is worked out again after each session."
     tables:
       now: "Where they stand"
       history: "In their history"

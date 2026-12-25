@@ -1,4 +1,7 @@
 <%# locals: (index:, live:) %>
-<% if (cross = index.cross_now(live)) %>
-  <p class="mt-2"><strong><%= cross_now_text(cross, live) %></strong></p>
+<% gap = index.gap_now(live) %>
+<% if (cross = index.cross_now(gap)) %>
+  <p class="mt-2"><strong><%= cross_now_text(cross, gap) %></strong></p>
+<% else %>
+  <p class="mt-2"><%= cross_gap_now_text(gap) %></p>
 <% end %>

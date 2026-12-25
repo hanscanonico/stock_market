@@ -1,0 +1,4 @@
+<%= render template: "live_quotes/indexes" %>
+<% if @now.all_known? %>
+  <%= turbo_stream.update "statistics_now", method: :morph, partial: "statistics/now", locals: { standings: @standings.at(@now) } %>
+<% end %>
