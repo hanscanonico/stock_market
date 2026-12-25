@@ -58,9 +58,16 @@ RSpec.describe PushSubscription do
     allow(WebPush).to receive(:payload_send)
     device = create(:push_subscription)
     device.deliver(title: "SPY", before: 12.minutes.from_now)
-    device.deliver(title: "SPY", before: 1.second.ago)
 
-    expect(WebPush).to have_received(:payload_send).once.with(hash_including(ttl: 720, message: { title: "SPY" }.to_json))
+    expect(WebPush).to have_received(:payload_send).with(hash_including(ttl: 720, message: { title: "SPY" }.to_json))
+  end
+
+  it "sends nothing once the message is worthless" do
+    freeze_time
+    allow(WebPush).to receive(:payload_send)
+    [Time.current, 1.second.ago].each { |past| create(:push_subscription).deliver(title: "SPY", before: past) }
+
+    expect(WebPush).not_to have_received(:payload_send)
   end
 
   it "forgets a device that is gone, and no other", :aggregate_failures do

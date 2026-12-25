@@ -11,6 +11,9 @@ RSpec.describe "Notifications on a device" do
   def turn_on(**changes) = post(push_subscription_path, params: { push_subscription: keys.merge(changes) })
   def alerts_page = get(indicator_alerts_path) && response.parsed_body
 
+  # The page always holds the same sentence, hidden, for the script to show.
+  def refusal = alerts_page.at_css(".alert-error")&.text
+
   it "are turned on, with a first one to show it", :aggregate_failures do
     expect { turn_on }.to have_enqueued_job(PushNotificationJob)
       .with(PushSubscription, { title: "Notifications are on", body: "Your alerts will arrive here too.", path: "/indicator_alerts" })
@@ -54,8 +57,16 @@ RSpec.describe "Notifications on a device" do
 
   it "are refused to an address that isn't a push service's", :aggregate_failures do
     expect { turn_on(endpoint: "https://localhost/") }.not_to have_enqueued_job
-    expect(alerts_page.text).to include("Notifications couldn't be turned on.")
+    expect(refusal).to start_with("Notifications couldn't be turned on.")
     expect(PushSubscription.count).to eq(0)
+  end
+
+  it "are refused at an address that another account holds", :aggregate_failures do
+    theirs = create(:push_subscription, **keys)
+
+    expect { turn_on }.not_to have_enqueued_job
+    expect(refusal).to start_with("Notifications couldn't be turned on.")
+    expect(PushSubscription.all).to eq([theirs])
   end
 
   it "are turned off for one device of the user's", :aggregate_failures do

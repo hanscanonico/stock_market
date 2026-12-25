@@ -53,6 +53,7 @@ RSpec.describe "The search of the header" do
 
     get "/search?q=qwerty", headers: { "Turbo-Frame" => "quick_search" }
     expect(response.body).to include("Nothing matches “qwerty”")
+    expect(response.body).not_to include("Did you mean")
     expect(response.parsed_body.css("[role=listbox]")).to be_empty
   end
 
