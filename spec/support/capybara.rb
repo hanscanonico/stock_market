@@ -39,6 +39,23 @@ module ChromeStorageReset
 end
 Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageReset)
 
+# A page is served before its scripts run: until then, a button that they drive does nothing.
+module VisitUntilControllersConnect
+  CONNECTED = <<~JS
+    !document.querySelector("script[type=importmap]") || [...document.querySelectorAll("[data-controller]")].every((element) =>
+      element.dataset.controller.trim().split(/\\s+/).every((name) =>
+        window.Stimulus?.getControllerForElementAndIdentifier(element, name)))
+  JS
+
+  # Gives up in silence, for the pages whose scripts an example holds back.
+  def visit(path)
+    super
+    deadline = Process.clock_gettime(Process::CLOCK_MONOTONIC) + Capybara.default_max_wait_time
+    sleep 0.01 until evaluate_script(CONNECTED) || Process.clock_gettime(Process::CLOCK_MONOTONIC) > deadline
+  end
+end
+Capybara::Selenium::Driver.prepend(VisitUntilControllersConnect)
+
 # Chart panes render after a round-trip plus a Chartkick draw; 5s avoids per-call `wait:` overrides.
 Capybara.default_max_wait_time = 5
 
