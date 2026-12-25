@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "A wrong address" do
+  include ActiveSupport::Testing::TimeHelpers
+
   def html = response.parsed_body
 
   it "answers with the site's own page, kept out of search engines", :aggregate_failures do
@@ -98,6 +100,40 @@ RSpec.describe "A wrong address" do
 
     expect(response).to have_http_status(:not_found)
     expect(html.at_css("h1").text).to eq("This page doesn't exist")
+  end
+
+  context "with a member who accepted cookies" do
+    let(:user) { create(:user) }
+
+    before do
+      cookies[:cookie_consent] = "accepted"
+      post user_session_path, params: { user: { email: user.email, password: user.password } }
+    end
+
+    def expect_the_page_of_a_visitor
+      get "/nope"
+
+      expect(response).to have_http_status(:not_found)
+      expect(html.at_css("h1")&.text).to eq("This page doesn't exist")
+      expect(html.at_css(".navbar a[href='/users/sign_in']")).to be_present
+    end
+
+    it "keeps the menu of one who is signed in", :aggregate_failures do
+      get "/nope"
+
+      expect(response).to have_http_status(:not_found)
+      expect(html.at_css(".navbar a[href='/watchlist']")).to be_present
+    end
+
+    it "answers as to a visitor after hours away", :aggregate_failures do
+      travel_to(Devise.timeout_in.from_now + 1.minute) { expect_the_page_of_a_visitor }
+    end
+
+    it "answers as to a visitor once the account is locked", :aggregate_failures do
+      user.lock_access!(send_instructions: false)
+
+      expect_the_page_of_a_visitor
+    end
   end
 
   it "leaves scripts to the static answer", :aggregate_failures do

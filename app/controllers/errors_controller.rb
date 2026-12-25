@@ -23,6 +23,12 @@ class ErrorsController < ApplicationController
     LocalizedPath.locale(requested_path)
   end
 
+  # Devise throws for a session that timed out or a locked account, and Warden isn't there any more to catch it.
+  def current_user
+    catch(:warden) { return super }
+    nil
+  end
+
   # A wrong address is a 404 in every browser, not the 406 that old ones get elsewhere.
   def allow_browser(**) = nil
 end
