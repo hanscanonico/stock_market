@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Articles" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:site) { "https://vantage-ledger.com" }
 
   def json_ld
@@ -85,6 +87,7 @@ RSpec.describe "Articles" do
     end
 
     it "writes the pairs of the forex guide down to the pip, in both languages", :aggregate_failures do
+      travel_to(Time.utc(2026, 6, 2, 12))
       days = [Date.new(2025, 6, 1), Date.new(2026, 6, 1)]
       { "EURUSD=X" => ["USD", [1.0481, 1.0681]], "USDJPY=X" => ["JPY", [160.33, 160.35]] }.each do |symbol, (currency, closes)|
         pair = create(:foreign_exchange, symbol: symbol, currency: currency)
