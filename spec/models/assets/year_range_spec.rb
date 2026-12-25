@@ -27,6 +27,12 @@ RSpec.describe Assets::YearRange do
       .to have_attributes(low: 72, position: :at_low, percent_below_high: 20)
   end
 
+  it "says that a newer price has passed one of its ends" do
+    range_for(360 => 90.0, 100 => 80.0, 0 => 85.0)
+
+    expect([90.01, 79.99].map { |price| described_class.for(stock, price: price).position }).to eq(%i[above_high below_low])
+  end
+
   it "waits for a year of closes" do
     expect(range_for(100 => 90.0, 0 => 100.0)).to be_nil
   end

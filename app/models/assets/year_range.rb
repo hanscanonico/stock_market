@@ -10,7 +10,7 @@ module Assets
     # Closes keep four decimals, so below a cent the percentage is mostly rounding.
     MIN_CLOSE = 0.01
 
-    attr_reader :low, :high
+    attr_reader :low, :high, :close
 
     def self.for(asset, price: nil)
       last_date = asset.current_price_date
@@ -30,13 +30,16 @@ module Assets
       @close = close
     end
 
+    # A newer price can pass both ends, which are closes.
     def position
-      return :at_high if @close >= high
+      return :above_high if close > high
+      return :below_low if close < low
+      return :at_high if close == high
 
-      @close <= low ? :at_low : :between
+      close == low ? :at_low : :between
     end
 
-    def below_high = high - @close
+    def below_high = high - close
     def percent_below_high = below_high / high * 100
   end
 end

@@ -29,12 +29,12 @@ RSpec.describe "Instrument page on a phone", :js do
     JS
   end
 
-  # Elements that clip or spill their content sideways; intentional scrollers are left out.
+  # Elements that clip or spill their content sideways, except those that scroll or are for screen readers.
   def horizontally_overflowing
     page.evaluate_script(<<~JS)
       [...document.querySelectorAll(".site-main *")]
         .filter((el) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1)
-        .filter((el) => !el.closest(".category-pills, .assets-table-container"))
+        .filter((el) => !el.closest(".category-pills, .assets-table-container, .visually-hidden"))
         .map((el) => el.className || el.tagName)
     JS
   end
@@ -80,13 +80,12 @@ RSpec.describe "Instrument page on a phone", :js do
   context "with a 390 px wide screen" do
     before { emulate_width(390) }
 
-    it "puts each stat label on the same row as its value" do
+    it "puts the previous close beside the opening, and the day's range on a row of its own", :aggregate_failures do
       visit instrument_path(symbol: stock.symbol)
 
-      label = find("dt", text: I18n.t("assets.show.stats.open"))
-      value = label.find(:xpath, "following-sibling::dd")
-
-      expect(value.rect.y).to eq(label.rect.y)
+      previous_close, open, range = ["Previous close", "Open", "Day's range"].map { |label| find(".key-figure", text: label).rect }
+      expect(open).to have_attributes(y: previous_close.y, width: be_within(1).of(previous_close.width))
+      expect(range.width).to be_within(1).of(2 * open.width)
     end
   end
 end

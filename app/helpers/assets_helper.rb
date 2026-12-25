@@ -21,6 +21,9 @@ module AssetsHelper
     instrument_path(asset.symbol, params: kept.merge("range" => range))
   end
 
+  # What the line goes from and to: a chart says nothing to those who can't see it.
+  def chart_caption(show) = "#{charted_closes(show)} #{t("assets.show.caption.#{closes_key(show.asset)}")}"
+
   def chart_source(show)
     return { chart_data: show.chart_data } if show.chart_in_page?
 
@@ -44,6 +47,25 @@ module AssetsHelper
   end
 
   private
+
+  # The strip has the change of its own periods, up to the current price.
+  def charted_closes(show)
+    first, last = show.first_and_last_bars.values_at(0, -1)
+    ends = { first: charted_close(show, first), first_date: l(first.date, format: :session),
+             last: charted_close(show, last), last_date: l(last.date, format: :session) }
+    return t("assets.show.caption.one_close", **ends) if first == last
+    return t("assets.show.caption.from_to", **ends) unless show.change_untold?
+
+    t("assets.show.caption.from_to_change", **ends, change: period_move(show))
+  end
+
+  def charted_close(show, bar) = instrument_price(show.asset, bar.close, currency: show.price_currency)
+
+  def period_move(show)
+    stats = show.price_stats
+    price_move(show.asset, stats[show.asset.rate? ? :price_change : :percent_change],
+               amount: stats[:price_change], price: stats[:last_price], currency: show.price_currency)
+  end
 
   def indicator_src_params(config, saved_params)
     kind = config.kind.to_s

@@ -1,1 +1,3 @@
-<%= tag.span id: "live_chart_point", hidden: true, data: { stock_chart_target: "livePoint", **live_chart_point(live) } %>
+<%# locals: (live:) %>
+<%= tag.span t("live_quotes.chart_point"), id: "live_chart_point", hidden: !live.ahead_of_closes?,
+                                           data: { stock_chart_target: "livePoint", **live_chart_point(live) } %>

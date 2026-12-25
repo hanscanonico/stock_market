@@ -107,19 +107,39 @@ module LiveQuotesHelper
                           place: live_quote_place(local_time.time_zone.tzinfo.name))
   end
 
+  # The day goes without saying today, and beside a price of the same day (+told+).
+  def live_quote_clock(local_time, told: nil)
+    today = Time.current.in_time_zone(local_time.time_zone).to_date
+    return live_quote_time(local_time) unless [today, told].include?(local_time.to_date)
+
+    "#{l(local_time, format: t('live_quotes.clock'))} #{live_quote_place(local_time.time_zone.tzinfo.name)}"
+  end
+
   # 196,558,036 shares are "197M", or "197 M" in French.
   def short_volume(shares)
     number_to_human(shares, units: :"live_quotes.movers.volume_units", format: t("live_quotes.movers.volume_format"))
   end
 
-  def day_volume(live)
-    share = number_to_percentage(live.volume_share, precision: 0)
-    share = t("live_quotes.day.under_one_percent") if live.volume_share < 1
-    t("live_quotes.day.#{live.moving? ? 'volume_so_far' : 'volume'}", shares: short_volume(live.volume), share: share)
+  def figures_date(figures)
+    date = l(figures.date, format: :session)
+    figures.moving? ? t("live_quotes.figures.so_far", date: date) : date
   end
 
-  def daily_change_date(asset)
-    t("assets.show.delta_meta_session", date: l(asset.current_price_date, format: :session)) if asset.current_price_date
+  def volume_note(figures)
+    return if (share = figures.volume_share).nil?
+
+    t("live_quotes.figures.volume_share", share: share < 1 ? "<1%" : number_to_percentage(share, precision: 0))
+  end
+
+  def year_range_note(asset, range)
+    t("live_quotes.figures.year_range_note.#{range.position}", percent: year_range_gap(asset, range))
+  end
+
+  # Where a price stands between a low and a high, from 0 to 1.
+  def range_mark(low, high, price)
+    return 0.5 if high <= low
+
+    ((price - low) / (high - low)).to_f.clamp(0, 1).round(3)
   end
 
   private

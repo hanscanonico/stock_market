@@ -21,7 +21,7 @@ RSpec.describe "The search box of the header", :js do
   # What the field tells a screen reader about the open list.
   def announced
     { expanded: field["aria-expanded"], option: field["aria-activedescendant"],
-      status: find(".navbar-search-status", visible: :all).text(:all) }
+      status: find("[data-quick-search-target=status]", visible: :all).text(:all) }
   end
 
   context "with a mouse" do

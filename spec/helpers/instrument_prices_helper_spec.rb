@@ -20,11 +20,25 @@ RSpec.describe InstrumentPricesHelper do
     expect(helper.instrument_price(asset(:index, "EUR"), 8781.45, currency: "USD")).to eq("$8,781.45")
   end
 
-  it "writes the change of a rate in points, and of a pair in its currency", :aggregate_failures do
-    expect(helper.instrument_price_change(asset(:interest_rate, "USD"), 0.95)).to eq("+0.95 pt")
-    expect(helper.instrument_price_change(asset(:interest_rate, "USD"), -0.054)).to eq("-0.05 pt")
-    expect(helper.instrument_price_change(asset(:foreign_exchange, "USD"), -0.1284)).to eq("-$0.1284")
-    expect(helper.instrument_price_change(asset(:foreign_exchange, "JPY"), 0.351)).to eq("¥0.35")
+  def move(instrument, change, amount, price, currency: instrument.currency)
+    helper.price_move(instrument, change, amount: amount, price: price, currency: currency)
+  end
+
+  it "writes a move in the instrument's own unit, then in percent", :aggregate_failures do
+    expect(move(asset(:stock, "USD"), 0.95, 3.24, 345.67)).to eq("+$3.24 (+0.95%)")
+    expect(move(asset(:foreign_exchange, "USD"), -1.19, -0.0128, 1.0681)).to eq("-$0.0128 (-1.19%)")
+    expect(move(asset(:foreign_exchange, "JPY"), 0.22, 0.351, 161.69)).to eq("+¥0.35 (+0.22%)")
+    expect(move(asset(:index, "EUR"), -0.61, -50.1, 8221.56)).to eq("-50.10 (-0.61%)")
+    expect(move(asset(:index, "EUR"), -0.61, -50.1, 8221.56, currency: "USD")).to eq("-$50.10 (-0.61%)")
+    expect(move(asset(:interest_rate, "USD"), -0.054, -0.054, 5.03)).to eq("-0.05 pt")
+  end
+
+  it "gives a move the decimals of its price, and no sign to none", :aggregate_failures do
+    expect(move(asset(:stock, "USD"), 0.15, 0.45, 300.0)).to eq("+$0.45 (+0.15%)")
+    expect(move(asset(:crypto, "USD"), 2.58, 0.0012, 0.0477)).to eq("+$0.0012 (+2.58%)")
+    expect(move(asset(:stock, "USD"), 0.0, 0.0, 76.01)).to eq("$0.00 (0.00%)")
+    expect(move(asset(:stock, "USD"), 1.25, nil, nil)).to eq("+1.25%")
+    expect(move(asset(:stock, "USD"), 352_624.49, 345.57, 345.67)).to eq("+$345.57 (+352,624.49%)")
   end
 
   it "leaves the sign out of a change too small to show", :aggregate_failures do
@@ -32,26 +46,6 @@ RSpec.describe InstrumentPricesHelper do
     expect(helper.signed_change(0.004)).to eq("0.00%")
     expect([0.004, -0.004, 0.005, -0.005].map { [helper.change_direction(it), helper.change_arrow(it)] })
       .to eq([["unchanged", nil], ["unchanged", nil], ["positive", "▲"], ["negative", "▼"]])
-  end
-
-  def direction(asset, change, currency: asset.currency)
-    helper.price_change_dd(asset, BigDecimal(change), currency: currency)[/class="(\w+)"/, 1]
-  end
-
-  it "gives a change the direction of what is written", :aggregate_failures do
-    expect(helper.price_change_dd(asset(:stock, "USD"), BigDecimal("-0.0004"), currency: "USD")).to eq('<dd class="negative">-$0.0004</dd>')
-    expect(%w[12.5 0.0001 0.00004].map { direction(asset(:stock, "USD"), it) }).to eq(%w[positive positive unchanged])
-    expect(%w[0.004 -0.004 0].map { direction(asset(:foreign_exchange, "USD"), it) }).to eq(%w[positive negative unchanged])
-  end
-
-  it "gives none to a change written 0.00 for its kind of instrument", :aggregate_failures do
-    changes = %w[0.005 0.004 -0.004 -0.005]
-    directions = %w[positive unchanged unchanged negative]
-
-    expect(changes.map { direction(asset(:interest_rate, "USD"), it) }).to eq(directions)
-    expect(changes.map { direction(asset(:index, "EUR"), it) }).to eq(directions)
-    expect(changes.map { direction(asset(:foreign_exchange, "JPY"), it) }).to eq(directions)
-    expect(direction(asset(:index, "EUR"), "0.004", currency: "USD")).to eq("positive")
   end
 
   it "signs a percentage and keeps its decimals, zero counting as a rise" do

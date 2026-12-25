@@ -1,0 +1,73 @@
+/* The figures of an instrument's last session. Its cells fill the rows they wrap onto, parted by hairlines. */
+.key-figures { overflow: hidden; }
+
+.key-figures-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--border-width-1);
+  margin: 0;
+  background: var(--line);
+}
+
+.key-figure {
+  flex: 1 1 116px;
+  padding: var(--space-4) var(--space-5);
+  background: var(--paper-soft);
+}
+
+.key-figure.is-wide { flex-basis: 280px; }
+
+/* Where one of the two ranges would be alone on its row. */
+@media (min-width: 841px) and (max-width: 1163px) {
+  .key-figure { flex-basis: 26%; }
+  .key-figure.is-wide { flex-basis: 40%; }
+}
+
+.key-figure dt {
+  margin-bottom: var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+}
+
+.key-figure dd {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  font-variant-numeric: tabular-nums;
+}
+
+.key-figure .key-figure-note {
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-normal);
+}
+
+.price-range {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.price-range-track {
+  position: relative;
+  flex: 1;
+  height: var(--border-width-2);
+  background: var(--line-strong);
+}
+
+.price-range-track::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc((100% - var(--space-2)) * var(--at));
+  width: var(--space-2);
+  height: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--ink);
+  transform: translateY(-50%);
+}

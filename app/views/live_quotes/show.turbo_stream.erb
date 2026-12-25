@@ -1,4 +1,6 @@
 <%= turbo_stream.update "live_quote", method: :morph, partial: "live_quotes/price", locals: { live: @live } %>
+<%= turbo_stream.update "live_figures", method: :morph, partial: "live_quotes/key_figures",
+                                        locals: { figures: @live.key_figures } %>
 <%= turbo_stream.replace "live_chart_point", partial: "live_quotes/chart_point", locals: { live: @live } %>
 <%# Not the links around them, which carry the page's own period and settings. %>
 <% @live.returns_strip&.each do |cell| %>

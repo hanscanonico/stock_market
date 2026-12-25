@@ -5,15 +5,16 @@ module ExchangeHoursHelper
   def exchange_hours(session)
     return if session.nil?
 
-    [exchange_holiday(session), next_session_hours(session, named: session.holiday.nil?)].compact_blank.join(" ")
+    opening = session.holiday ? :opens : :opens_in
+    [exchange_holiday(session), next_session_hours(session, opening: opening)].compact_blank.join(" ")
   end
 
-  # The city is left out unless +named+, for places that already say it.
-  def next_session_hours(session, named: false)
+  # In few words, for a place that already says which exchange.
+  def next_session_hours(session, opening: :next)
     return if session.nil?
 
     closing = session.open? ? :closes_early_today : :closes_early
-    [(session_time(session, named ? :opens_in : :opens, session.opens_at) unless session.open?),
+    [(session_time(session, opening, session.opens_at) unless session.open?),
      (session_time(session, closing, session.closes_at) if session.early_close?)].compact.join(" ")
   end
 

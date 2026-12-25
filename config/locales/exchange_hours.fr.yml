@@ -2,6 +2,7 @@ fr:
   exchange_hours:
     day: "%A %-d %B"
     closed: "La Bourse de %{city} est fermée le %{date} pour %{holiday}."
+    next: "Prochaine séance : %{date} à %{time}."
     opens: "La prochaine séance normale ouvre le %{date} à %{time}."
     opens_in: "La prochaine séance normale à %{city} ouvre le %{date} à %{time}."
     closes_early: "Elle se termine plus tôt, à %{clock}."

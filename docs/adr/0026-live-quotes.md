@@ -22,9 +22,9 @@ many requests could get the server refused.
   the screeners and the statistics still work on daily closes, and so do the Arena's trades and results (ADR 0029
   shows its open rounds at current prices). An instrument page is the exception: its returns, its place in the
   yearly range and the last point of its chart follow the price above them. The chart leaves that point out of a
-  comparison and of a period already over. All three stay on the last close in
-  another currency, for want of a current rate, and on the day of a split, which our closes only learn at night:
-  a share whose previous close differs by more than 15% from our last one is taken to have split.
+  comparison and of a period already over. In another currency the returns and the chart stay on the last close, for
+  want of a current rate. They also do on the day of a split, which our closes only learn at night, and the yearly
+  range is left out: a share whose previous close differs by more than 15% from our last one is taken to have split.
 - **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
   10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,
@@ -63,9 +63,9 @@ many requests could get the server refused.
   "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". The source says that
   futures and currencies trade until midnight on Fridays too: `PriceSources::YahooQuoteAnswer` ends their
   week at 5:30 p.m. in New York. It also knows the short sessions of Paris, Amsterdam, Brussels, Madrid,
-  Frankfurt and Toronto at the end of December, which the source gives their usual end. The last daily close
-  stays below, since the figures under it use it. Once the nightly sync has stored the session, the daily
-  close takes over again.
+  Frankfurt and Toronto at the end of December, which the source gives their usual end. Once the nightly sync has
+  stored the session, the daily close takes over again. The key figures below the chart are those of the same
+  session as the price, and the chart's caption says that its last point is the current price.
 - **A price never goes back in time.** The source answers from several caches, each up to 5 minutes old, so
   a later answer can hold an older price. The newest one is kept, and is forgotten half an hour after the
   last request for it.

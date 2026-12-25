@@ -414,20 +414,12 @@ en:
         title: "Elder Ray Index"
         summary: "Bull and bear power relative to an EMA for market strength."
         period_label: "Elder Ray %{period}"
-      stats:
-        latest_data: "Latest Data"
-        price_statistics: "Price Statistics"
-        date: "Date:"
-        open: "Open:"
-        high: "High:"
-        low: "Low:"
-        close: "Close:"
-        volume: "Volume:"
-        first_price: "First Price:"
-        last_price: "Last Price:"
-        change: "Change:"
-        percent_change: "% Change:"
-        need_data: "Need at least 2 data points for statistics"
+      caption:
+        from_to: "From %{first} on %{first_date} to %{last} on %{last_date}."
+        from_to_change: "From %{first} on %{first_date} to %{last} on %{last_date}: %{change}."
+        one_close: "%{last} on %{last_date}, the only close of this period."
+        closes: "Daily closes."
+        adjusted_closes: "Daily closes, adjusted for dividends and splits."
       date_filter:
         start_date: "Start Date:"
         end_date: "End Date:"
@@ -441,7 +433,6 @@ en:
         reversed: "The start date is after the end date, so there is nothing to draw."
         never_priced: "We have no price for %{name} yet."
         show_all: "Show all prices"
-      delta_meta_session: "on %{date}"
       price_meta: "Daily close, %{date} · may be delayed"
       converted_returns: "Returns in %{currency}, up to the close of %{date}."
       chart_ranges: "Period of the chart"
@@ -449,12 +440,6 @@ en:
       chart_settings:
         title: "Compare or choose dates"
         with_currency: "Compare, choose dates or change currency"
-      year_range:
-        closes: "52-week closing range: %{low} to %{high}."
-        adjusted_closes: "52-week closing range, adjusted for dividends and splits: %{low} to %{high}."
-        at_high: "The last close is the highest."
-        at_low: "The last close is the lowest, %{percent} below the high."
-        between: "The last close is %{percent} below the high."
       test_strategy: "Test a strategy"
       claude_picks:
         title: "What Claude last wrote about %{name}"

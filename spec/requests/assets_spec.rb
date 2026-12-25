@@ -47,26 +47,14 @@ RSpec.describe "Assets" do
       end
     end
 
-    it "dates the daily change by its session" do
-      get "/instruments/EA"
-
-      expect(response.body).to include("on Aug 10, 2026")
-    end
-
     it "marks a rise and a fall with their own arrow, sign and colour", :aggregate_failures do
-      { { close: 209.7 } => ["is-positive", "▲ +4.85%"], { close: 190.3 } => ["is-negative", "▼ -4.85%"] }.each do |bar, shown|
+      { { close: 209.7 } => ["positive", "▲ +$9.70 (+4.85%)"], { close: 190.3 } => ["negative", "▼ -$9.70 (-4.85%)"] }.each do |bar, shown|
         asset.asset_values.last.update!(bar)
         get "/instruments/EA"
 
-        delta = response.parsed_body.at_css(".asset-delta")
-        expect([delta["class"].split.last, delta.at_css(".asset-delta-pill").text.squish]).to eq(shown)
+        change = response.parsed_body.at_css(".asset-delta span")
+        expect([change["class"].split.last, change.text.squish]).to eq(shown)
       end
-    end
-
-    it "dates it in French on the French page" do
-      get "/fr/instruments/EA"
-
-      expect(response.body).to include("le 10 août 2026")
     end
 
     it "labels the price as a delayed daily close with its date" do

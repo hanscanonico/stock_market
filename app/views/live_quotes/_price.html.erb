@@ -2,43 +2,16 @@
 <%= tab_price(live) %>
 <div class="price-and-chart">
   <div>
-    <% if live.quoted? %>
+    <% if live.price %>
       <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
       <%= render "live_quotes/euro_price", euros: live.in_euros if euros_shown? && live.in_euros %>
-      <p class="asset-price-meta">
-        <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= t("live_quotes.status.#{shown_status(live.status)}") %></span>
-        · <%= live_quote_time(live.local_time) %>
-        <%= render "live_quotes/pause" %>
-      </p>
-      <%= render "live_quotes/change", asset: asset, change: live.change, since: t("live_quotes.since") %>
-      <%= render "live_quotes/largest_since", live: live if live.largest_since %>
-      <%= render "live_quotes/extended_hours", live: live %>
-      <% if live.day_range %>
-        <% low, high = live.day_range.map { |price| instrument_price(asset, price) } %>
-        <p class="asset-price-meta"><%= t("live_quotes.day.range", low: low, high: high) %></p>
-      <% end %>
-      <% if live.volume_share %>
-        <p class="asset-price-meta"><%= day_volume(live) %></p>
-      <% end %>
-      <% if asset.current_price_date %>
-        <p class="asset-price-meta">
-          <%= t("live_quotes.daily", date: l(asset.current_price_date, format: :session), price: instrument_price(asset, asset.current_price)) %>
-        </p>
-      <% end %>
-    <% else %>
-      <% if asset.current_price %>
-        <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
-        <%= render "live_quotes/euro_price", euros: live.in_euros if euros_shown? && live.in_euros %>
-        <% if asset.current_price_date %>
-          <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(asset.current_price_date, format: :session)) %></p>
-        <% end %>
-      <% end %>
-      <% if live.change %>
-        <%= render "live_quotes/change", asset: asset, change: live.change, since: daily_change_date(asset) %>
-        <%= render "live_quotes/largest_since", live: live if live.largest_since %>
-      <% end %>
-      <%= render "live_quotes/extended_hours", live: live %>
     <% end %>
+    <% if live.change %>
+      <%= render "live_quotes/change", live: live %>
+      <%= render "live_quotes/largest_since", live: live if live.largest_since %>
+    <% end %>
+    <%= render "live_quotes/price_date", live: live %>
+    <%= render "live_quotes/extended_hours", live: live %>
   </div>
   <% if live.chart || live.chart_expected? %>
     <div>
@@ -51,4 +24,3 @@
     </div>
   <% end %>
 </div>
-<%= render "live_quotes/year_range", live: live if live.year_range %>

@@ -18,7 +18,7 @@ RSpec.describe "Plan-gated asset features" do
       create(:stock_value, asset: stock, date: 40.years.ago.to_date, close: 1.0, open: 1.0, high: 1.0, low: 1.0)
       visit instrument_path(symbol: stock.symbol, range: "all")
 
-      expect(page).to have_text("First Price: $1.00")
+      expect(page).to have_css("#chart_caption", text: "From $1.00")
     end
   end
 

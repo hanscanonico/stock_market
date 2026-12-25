@@ -31,7 +31,7 @@ RSpec.describe "Instrument page bars" do
 
   it "builds only the first and last bars of the window", :aggregate_failures do
     expect(bars_built_by("/instruments/AAPL")).to eq(2)
-    expect(response.parsed_body.at_css(".stats-grid").text).to include("$101.00", "$140.00")
+    expect(response.parsed_body.at_css("#chart_caption").text).to include("$101.00", "$140.00")
   end
 
   it "builds no more for a currency it cannot be shown in" do
@@ -50,11 +50,10 @@ RSpec.describe "Instrument page bars" do
     expect(response.body).to include("130.5")
   end
 
-  it "shows the bar of a one-day window, which has no change to report" do
+  it "shows the close of a one-day window, which has no change to report" do
     get "/instruments/AAPL?start_date=2026-01-05&end_date=2026-01-05"
 
-    latest, statistics = response.parsed_body.css(".stats-grid .stat-body").map { it.text.squish }
-    expect(latest).to include("$104.00")
-    expect(statistics).to eq(I18n.t("assets.show.stats.need_data"))
+    expect(response.parsed_body.at_css("#chart_caption").text.squish)
+      .to eq("$104.00 on Jan 5, 2026, the only close of this period. Daily closes, adjusted for dividends and splits.")
   end
 end

@@ -18,7 +18,7 @@ module Assets
       new(window: window, range: range)
     end
 
-    def_delegators :@window, :asset, :asset_values, :start_date, :end_date,
+    def_delegators :@window, :asset, :asset_values, :first_and_last_bars, :start_date, :end_date,
                    :compare_with_symbol, :comparison_asset, :comparison_asset_values,
                    :display_currency, :available_currencies,
                    :converted_asset_values, :converted_comparison_values, :chart_data, :chart_params
@@ -68,6 +68,9 @@ module Assets
       )
     end
 
+    # Without a price of the other asset in the period, the chart draws this one alone.
+    def compared? = comparison_asset && comparison_asset_values.present?
+
     def comparing_rates? = asset.rate? && comparison_asset&.rate?
 
     def rate_comparison
@@ -76,11 +79,12 @@ module Assets
       )
     end
 
-    def latest_bar = @window.first_and_last_bars.last
-
     def price_stats
-      @price_stats ||= Assets::Value.price_stats(@window.first_and_last_bars)
+      @price_stats ||= Assets::Value.price_stats(first_and_last_bars)
     end
+
+    # The strip of returns gives that of its own periods, except for the whole history.
+    def change_untold? = range.nil? || range.key == ChartRange::ALL
 
     # Not "any": rates have a few stray volumes in 2005, and some indexes had real ones until their source stopped.
     def volume? = @window.traded_bar_count > @window.bar_count * VOLUME_SHARE
@@ -214,9 +218,6 @@ module Assets
       I18n.t("instrument_prices.chart.#{comparing_rates? ? 'rates_compared' : 'compared'}",
              first: asset.symbol, second: comparison_asset.symbol)
     end
-
-    # Without a price of the other asset in the period, the chart draws this one alone.
-    def compared? = comparison_asset && comparison_asset_values.present?
 
     # Converted into another currency, an index is an amount of money again.
     def own_unit = (OWN_UNITS[asset.category] if price_currency == asset.currency)

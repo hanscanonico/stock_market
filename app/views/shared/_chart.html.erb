@@ -2,7 +2,7 @@
 <% pane_symbol = local_assigns[:pane_symbol] %>
 <% sortable = pane_symbol && user_signed_in? %>
 <%= chart_library_preload_tags %>
-<div class="chart-container"
+<div class="panel chart-container"
      data-controller="stock-chart<%= " pane-sort" if sortable %>"
      <% if sortable %>
      data-pane-sort-reorder-url-value="<%= chart_preference_reorder_instrument_path(pane_symbol) %>"
@@ -17,14 +17,12 @@
      data-stock-chart-type-value="line"
      data-stock-chart-options-value="<%= chart_options.to_json %>">
   <% if local_assigns.fetch(:show_type_buttons, false) %>
-    <div class="chart-header">
-      <div class="flex flex-between items-center flex-wrap gap-4">
-        <h2 class="chart-title"><%= title %></h2>
-        <div class="btn-group-spaced">
-          <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line"><%= t("shared.chart.line") %></button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar"><%= t("shared.chart.bar") %></button>
-          <button type="button" class="btn btn-outline-secondary btn-sm" hidden data-stock-chart-target="reset" data-action="click->stock-chart#resetZoom"><%= t("shared.chart.reset_zoom") %></button>
-        </div>
+    <div class="panel-header">
+      <h2 class="panel-title"><%= title %></h2>
+      <div class="btn-group-spaced">
+        <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line"><%= t("shared.chart.line") %></button>
+        <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar"><%= t("shared.chart.bar") %></button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" hidden data-stock-chart-target="reset" data-action="click->stock-chart#resetZoom"><%= t("shared.chart.reset_zoom") %></button>
       </div>
     </div>
   <% end %>
@@ -32,9 +30,12 @@
   <div class="chart-body">
     <%= tag.p chart_url && t("shared.chart.loading"), class: "chart-status", role: "status", hidden: !chart_url,
                                                       data: { stock_chart_target: "status" } %>
-    <canvas data-stock-chart-target="canvas" role="img" aria-label="<%= chart_label %>"></canvas>
-    <%= render "live_quotes/chart_point", live: local_assigns[:live] if local_assigns[:live] %>
+    <%= tag.canvas role: "img", aria: { label: chart_label, describedby: ("chart_caption" if local_assigns[:caption]) },
+                   data: { stock_chart_target: "canvas" } %>
   </div>
+  <% if local_assigns[:caption] %>
+    <p id="chart_caption" class="chart-caption"><%= caption %></p>
+  <% end %>
   <% local_assigns.fetch(:pane_configs, []).each do |config| %>
     <%= render "shared/indicator_pane", config: config, symbol: pane_symbol %>
   <% end %>

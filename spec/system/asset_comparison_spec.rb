@@ -48,7 +48,6 @@ RSpec.describe "Asset Comparison" do
 
       visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
 
-      expect(find(".stat-item", text: "% Change:")).to have_css("dd.unchanged", text: "0.00%")
       within("#comparison_card") do
         figures = all(".comparison-item, .comparison-stat-item").map { |item| item.text.squish }
         expect(figures).to eq(["Apple Inc. 0.00%", "Microsoft Corp. 0.00%", "Performance Difference: 0.00%"])
@@ -56,13 +55,12 @@ RSpec.describe "Asset Comparison" do
       end
     end
 
-    it "rounds a half up in the statistics as on the card", :aggregate_failures do
+    it "rounds a half up" do
       Assets::Value.find_by!(asset: stock, date: 3.days.ago.to_date).update!(close: 200.0, high: 200.0)
       Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 202.01, high: 203.0)
 
       visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
 
-      expect(find(".stat-item", text: "% Change:")).to have_text("% Change: 1.01%", normalize_ws: true)
       expect(find_by_id("comparison_card")).to have_text("Apple Inc. +1.01%", normalize_ws: true)
     end
 
@@ -124,7 +122,7 @@ RSpec.describe "Asset Comparison" do
 
     it "draws both at their own level, on an axis in percent", :aggregate_failures do
       visit instrument_path(symbol: "^TNX", compare_with: "^IRX")
-      expect(page).to have_css(".chart-title", text: "^TNX vs ^IRX, rates in %")
+      expect(page).to have_css(".panel-title", text: "^TNX vs ^IRX, rates in %")
 
       expect(drawn_against("^IRX")).to eq([[1.63, 3.91, 5.01], [0.05, 5.23, 4.33]])
     end
@@ -133,7 +131,7 @@ RSpec.describe "Asset Comparison" do
       seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
       visit instrument_path(symbol: "KO", compare_with: "^TNX")
 
-      expect(page).to have_css(".chart-title", text: "change in %")
+      expect(page).to have_css(".panel-title", text: "change in %")
       expect(card_lines.last).to start_with("Performance Difference:")
       expect(drawn_against("^TNX", main: "KO")).to eq([[0, 50, 100], [0, 139.88, 207.36]])
     end
@@ -142,7 +140,7 @@ RSpec.describe "Asset Comparison" do
       seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
       visit instrument_path(symbol: "^TNX", compare_with: "KO")
 
-      expect(page).to have_css(".chart-title", text: "change in %")
+      expect(page).to have_css(".panel-title", text: "change in %")
       expect(card_lines.last).to start_with("Performance Difference:")
       expect(drawn_against("KO")).to eq([[0, 139.88, 207.36], [0, 50, 100]])
     end

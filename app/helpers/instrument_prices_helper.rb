@@ -7,36 +7,40 @@ module InstrumentPricesHelper
   SMALL_UNIT_PRECISION = { "JPY" => 2, "KRW" => 2 }.freeze
   DIRECTIONS = { 1 => "positive", 0 => "unchanged", -1 => "negative" }.freeze
 
-  def instrument_price(asset, value, currency: asset.currency)
+  # +scale+ sets the decimals in place of the value.
+  def instrument_price(asset, value, currency: asset.currency, scale: value)
     return "—" if value.nil?
     return pair_price(value, currency) if asset.category == "foreign_exchange"
-    return format_asset_price(value, currency) unless currency == asset.currency
+    return format_asset_price(value, currency, scale: scale) unless currency == asset.currency
 
     case asset.category
     when "interest_rate" then number_to_percentage(value, precision: 2)
     when "index" then number_with_precision(value, precision: 2, delimiter: ",")
-    else format_asset_price(value, currency)
+    else format_asset_price(value, currency, scale: scale)
     end
   end
 
-  def instrument_price_change(asset, value, currency: asset.currency)
-    asset.rate? ? signed_change(value, points: true) : instrument_price(asset, value, currency: currency)
+  # "+$3.25 (+0.95%)". The change of a rate is in points already, which say it all.
+  def price_move(asset, change, amount:, price:, currency: asset.currency)
+    written = signed_change(change, points: asset.rate?)
+    return written if asset.rate? || amount.nil?
+
+    # With the decimals of the price it moved, unless it would round to nothing: 45 cents on a $300 share are $0.45.
+    moved = instrument_price(asset, amount, currency: currency, scale: [price, amount * 100].min_by(&:abs))
+    "#{'+' if amount.positive?}#{moved} (#{written})"
   end
+
+  # Dividends and splits lower the past closes of a share: its lowest isn't the one that other sites give.
+  def closes_key(asset) = asset.traded_by_ticker? ? "adjusted_closes" : "closes"
 
   def signed_change(change, points: false)
     change = change.round(2)
-    written = change.zero? ? "0.00" : format("%+.2f", change)
+    written = change.zero? ? "0.00" : number_with_delimiter(format("%+.2f", change), delimiter: ",", separator: ".")
     points ? t("instrument_prices.points", value: written) : "#{written}%"
   end
 
   # A change that rounds to zero has no direction.
   def change_direction(change) = DIRECTIONS.fetch(change.round(2) <=> 0)
-
-  # Each kind of instrument has its own number of decimals: a change written with zeros alone has no direction.
-  def price_change_dd(asset, change, currency:)
-    written = instrument_price_change(asset, change, currency: currency)
-    tag.dd(written, class: DIRECTIONS.fetch(written.match?(/[1-9]/) ? change <=> 0 : 0))
-  end
 
   def change_arrow(change) = { "positive" => "▲", "negative" => "▼" }[change_direction(change)]
 
@@ -49,8 +53,6 @@ module InstrumentPricesHelper
   def signed_percent(change)
     "#{'+' if change >= 0}#{change.zero? ? change.abs : change}%"
   end
-
-  def year_range_closes_key(asset) = asset.traded_by_ticker? ? :adjusted_closes : :closes
 
   def year_range_gap(asset, range)
     return t("instrument_prices.points", value: format("%.2f", range.below_high)) if asset.rate?

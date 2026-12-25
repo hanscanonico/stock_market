@@ -1,0 +1,6 @@
+<%# locals: (asset:, ends:, price:) %>
+<div class="price-range">
+  <span><%= instrument_price(asset, ends.first) %></span>
+  <span class="price-range-track" style="--at: <%= range_mark(*ends, price) %>"><span class="visually-hidden"><%= t("live_quotes.figures.to") %></span></span>
+  <span><%= instrument_price(asset, ends.last) %></span>
+</div>
