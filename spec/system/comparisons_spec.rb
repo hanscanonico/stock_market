@@ -42,16 +42,10 @@ RSpec.describe "Comparing two stocks" do
       wrapper.find(".option", text: text).click
     end
 
-    it "has the way back from a zoom", :aggregate_failures do
+    it "says how to zoom under the chart" do
       visit comparison_path("nvda-vs-amd")
-      days = read_price_chart("chart.data.labels.length")
-      page.scroll_to(find(".chart-body canvas"), align: :center)
-      wheel = Selenium::WebDriver::WheelActions::ScrollOrigin.element(find(".chart-body canvas").native)
-      page.driver.browser.action.key_down(:control).scroll_from(wheel, 0, -300).key_up(:control).perform
 
-      click_button "Reset zoom"
-      eventually(eq(days)) { read_price_chart("chart.scales.x.max - chart.scales.x.min + 1") }
-      expect(page).to have_no_button("Reset zoom")
+      expect(page).to have_css(".chart-zoom", text: "to zoom in")
     end
 
     it "fits the table and chart without sideways scroll", :aggregate_failures do

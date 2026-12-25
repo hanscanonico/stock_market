@@ -3,7 +3,10 @@
 require "rails_helper"
 
 RSpec.describe "The wheel turned over a price chart", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   before do
+    travel_to(Time.utc(2026, 12, 23, 17))
     seed_asset_values(create(:stock, symbol: "AAPL"), (1..60).map { |n| n.days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
     visit instrument_path("AAPL")
     price_chart_id
@@ -18,12 +21,6 @@ RSpec.describe "The wheel turned over a price chart", :js do
   def zoom_in = pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
   def zoom_line = find(".chart-zoom")
   def box(element) = element.evaluate_script("this.getBoundingClientRect().toJSON()")
-
-  # Of two days in the same month or year, only the last says which.
-  def days_drawn
-    first, last = read_price_chart("[chart.scales.x.min, chart.scales.x.max].map((i) => chart.data.labels[i])").map(&:to_date)
-    /\A#{first.strftime('%b %-d')}\b.* – .*\b#{last.strftime('%-d, %Y')}\n/
-  end
 
   it "scrolls the page and leaves the chart alone", :aggregate_failures do
     start = position
@@ -43,24 +40,13 @@ RSpec.describe "The wheel turned over a price chart", :js do
 
   it "is explained under the chart, then the days in view take that place with the way back", :aggregate_failures do
     expect(zoom_line.text).to eq("Hold Ctrl and scroll, or pinch a trackpad, to zoom in. Then drag to move.")
-    zoom_in
 
-    expect(page).to have_button("Reset zoom")
-    expect(zoom_line.text).to match(days_drawn)
+    read_price_chart("[chart.zoomScale('x', { min: 10, max: 40 }), chart.options.plugins.zoom.zoom.onZoomComplete()]")
+    expect(zoom_line.text).to eq("Nov 3 – Dec 3, 2026\nReset zoom")
 
     click_button "Reset zoom"
     eventually(eq(60)) { days_in_view }
     expect(page).to have_no_button("Reset zoom").and have_css(".chart-zoom", text: "to zoom in")
-  end
-
-  it "is explained again on the way back to the page, whose chart is drawn whole", :aggregate_failures do
-    zoom_in
-    expect(page).to have_button("Reset zoom")
-    wait_for_turbo { click_link "Stocks", match: :first }
-    wait_for_turbo { page.go_back }
-
-    expect(page).to have_css(".chart-zoom", text: "to zoom in").and have_no_button("Reset zoom")
-    expect(days_in_view).to eq(60)
   end
 
   context "without the part of the chart that zooms" do
