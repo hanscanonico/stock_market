@@ -23,7 +23,7 @@ RSpec.describe "Prices paused by their reader" do
   it "come once, and are no longer called live", :aggregate_failures do
     publish(live_quote("AAPL", price: 102.5))
 
-    expect(ask("/instruments/AAPL/live-quote")).to start_with("$102.50 Paused · Dec 23, 2026, 3:15 PM in New York Resume updates")
+    expect(ask("/instruments/AAPL/live-quote")).to start_with("$102.50 ▲ +$2.50 (+2.50%) today Paused · 3:15 PM in New York Resume updates")
     expect(next_update).to eq("0")
     expect(response.body).not_to include("tab-price")
 

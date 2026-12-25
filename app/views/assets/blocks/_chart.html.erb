@@ -1,7 +1,7 @@
 <% ranges = render("chart_ranges") if @show.returns? %>
 <% settings = render("chart_settings") if @show.ever_priced? %>
 <% if @show.why_no_chart %>
-  <div class="chart-container">
+  <div class="panel chart-container">
     <%= ranges %>
     <p class="chart-missing">
       <%= @show.why_no_chart %>
@@ -13,7 +13,8 @@
   </div>
 <% else %>
   <%= render "shared/chart",
-             chart_options: @show.chart_options, chart_label: @show.chart_label, live: @show.charted_price,
+             chart_options: @show.chart_options, chart_label: @show.chart_label,
+             caption: (render("chart_caption") unless @show.compared?),
              show_type_buttons: true, title: @show.chart_heading, ranges: ranges,
              extra_controls: safe_join([(render("indicators") if @show.comparison_asset.blank?), settings]),
              pane_symbol: @show.asset.symbol, pane_configs: @pane_configs, **chart_source(@show) %>

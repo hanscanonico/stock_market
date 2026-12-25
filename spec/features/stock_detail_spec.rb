@@ -30,20 +30,17 @@ RSpec.describe "Stock Detail View" do
       expect(page).to have_css("[data-controller='stock-chart']")
     end
 
-    def figures(card) = find(".stat-card", text: card).all(".stat-item").map { |item| item.text.squish }
-
-    it "displays the newest bar in the latest data card" do
+    it "displays the figures of the newest bar" do
       visit instrument_path(stock)
 
-      expect(figures("Latest Data")).to eq(["Date: #{stock_value3.date.iso8601}", "Open: $107.00", "High: $115.00",
-                                            "Low: $105.00", "Close: $112.00", "Volume: 1,234,567"])
+      expect(all(".key-figure").map { |figure| figure.text.squish })
+        .to eq(["Previous close $107.00", "Open $107.00", "Volume 1.23M", "Day's range $105.00 to $115.00"])
     end
 
-    it "displays the change over the whole period in the price statistics card" do
+    it "displays the change over the whole period under the chart" do
       visit instrument_path(stock)
 
-      expect(figures("Price Statistics"))
-        .to eq(["First Price: $102.00", "Last Price: $112.00", "Change: $10.00", "% Change: 9.80%"])
+      expect(find_by_id("chart_caption")).to have_text("to $112.00").and have_text(": +$10.00 (+9.80%).")
     end
   end
 
@@ -60,7 +57,7 @@ RSpec.describe "Stock Detail View" do
     it "filters data by date range" do
       visit instrument_path(stock, start_date: 2.days.ago.to_date, end_date: 1.day.ago.to_date)
 
-      expect(page).to have_text("First Price: $107.00")
+      expect(page).to have_css("#chart_caption", text: "From $107.00")
     end
   end
 

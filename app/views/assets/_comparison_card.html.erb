@@ -1,10 +1,10 @@
-<% if @show.comparison_asset && @show.comparison_asset_values.present? && @show.comparison_stats %>
-  <div id="comparison_card" class="stat-card comparison-card" data-controller="scroll-into-view">
-    <div class="stat-header">
-      <h2 class="stat-title"><%= t("assets.show.comparison.title", main: @show.asset.symbol, comparison: @show.comparison_asset.symbol) %></h2>
-      <p class="text-muted text-sm"><%= comparison_period_text(@show.comparison_stats[:period]) %></p>
+<% if @show.compared? && @show.comparison_stats %>
+  <div id="comparison_card" class="panel comparison-card" data-controller="scroll-into-view">
+    <div class="panel-header">
+      <h2 class="panel-title"><%= t("assets.show.comparison.title", main: @show.asset.symbol, comparison: @show.comparison_asset.symbol) %></h2>
+      <p class="panel-note"><%= comparison_period_text(@show.comparison_stats[:period]) %></p>
     </div>
-    <div class="stat-body">
+    <div class="comparison-body">
       <%= render @show.comparing_rates? ? "rate_comparison" : "performance_comparison" %>
     </div>
   </div>

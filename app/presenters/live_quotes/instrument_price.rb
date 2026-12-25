@@ -44,6 +44,7 @@ module LiveQuotes
     def price = quoted? ? @quote.price : asset.current_price
     def status = quoted? ? @quote.status(@now) : :daily
     def moving? = %i[live delayed].include?(status)
+    def today? = @quote.present? && date == @now.in_time_zone(zone).to_date
     def closes_within?(time) = moving? && @quote.closes_at.between?(@now, @now + time)
     def date = quoted? ? local_time.to_date : asset.current_price_date
 
@@ -89,6 +90,9 @@ module LiveQuotes
       @change = quoted? ? @quote.change(points: asset.rate?).round(2) : asset.daily_change
     end
 
+    def change_amount = (price - key_figures.previous_close if price && key_figures.previous_close)
+    def key_figures = @key_figures ||= KeyFigures.new(self, quote: (@quote if quoted?))
+
     # Only if our closes miss no day since. Those of currencies and futures end at other hours than the source's day.
     def largest_since
       return @largest_since if defined?(@largest_since)
@@ -113,11 +117,6 @@ module LiveQuotes
       @quote&.drawn_at.nil? ? Board.expected?(asset.symbol) : @quote.just_opened?(@now)
     end
 
-    # The source starts a currency's low and high over at 22:00 UTC, two hours before the end of its session.
-    def day_range
-      ([@quote.low, @quote.high, *day_chart&.prices].minmax if quoted? && @quote.low&.positive? && @quote.high)
-    end
-
     # Those of the session, once they can't be the last one's any more. The source starts those of currencies, futures
     # and rates at other hours.
     def low_and_high
@@ -127,15 +126,6 @@ module LiveQuotes
     end
 
     def opened_after?(time) = quoted? && @quote.opens_at > time
-
-    # That of a coin covers 24 hours, and that of a future one contract.
-    def volume = (@quote.volume if ahead_of_closes? && asset.traded_by_ticker? && @quote.volume.to_i.positive?)
-
-    def volume_share
-      return unless volume && (average = Assets::AverageVolumeService.call(asset: asset))&.positive?
-
-      volume * 100.0 / average
-    end
 
     # The last trade before the opening or after the close, if the session hasn't had a price since.
     def extended

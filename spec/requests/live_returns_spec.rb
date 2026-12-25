@@ -21,7 +21,7 @@ RSpec.describe "Returns and yearly range beside a live price" do
   def returns = page.css(".returns-label").to_h { |label| [label.text, label.next_element.text] }
 
   def page = Nokogiri::HTML5.fragment(response.body.gsub(%r{</?template>}, ""))
-  def range = response.body[/52-week closing range[^<]*?high\./m].squish.sub(/.*\$120\.00\. /, "")
+  def range = page.css(".key-figure.is-wide").last.at_css(".key-figure-note").text
 
   def chart_point = page.at_css("#live_chart_point").attributes.transform_values(&:value).except("id", "hidden")
 
@@ -37,7 +37,7 @@ RSpec.describe "Returns and yearly range beside a live price" do
     %i[open_page refresh].each do |ask|
       send(ask)
       expect(returns).to include("1W" => "+12.50%", "1M" => "-10.00%", "YTD" => "-25.00%", "3Y" => "—")
-      expect(range).to eq("Now 25.00% below the high.")
+      expect(range).to eq("25.00% below the high")
     end
     expect(response.body).to include('action="update" target="live_return_1w"')
   end
@@ -46,12 +46,14 @@ RSpec.describe "Returns and yearly range beside a live price" do
     %w[/instruments/AAPL /instruments/AAPL?start_date=2026-12-01&end_date=2026-12-23].each do |path|
       open_page(path)
       expect(chart_point).to eq("data-stock-chart-target" => "livePoint")
+      expect(page.at_css("#chart_caption [hidden]").text).to start_with("The last point is the current price")
     end
 
     publish(live_quote("AAPL", price: 90.5, previous_close: 100.0))
     %i[open_page refresh].each do |ask|
       send(ask)
       expect(chart_point).to include("data-date" => "2026-12-23", "data-price" => "90.5", "data-note" => "day in progress")
+      expect(page.at_css("#live_chart_point")["hidden"]).to be_nil
     end
     expect(response.body).to include('action="replace" target="live_chart_point"')
 
@@ -80,20 +82,20 @@ RSpec.describe "Returns and yearly range beside a live price" do
   it "stay on the last close without a price, or once that session is stored", :aggregate_failures do
     open_page
     expect(returns).to include("1W" => "+25.00%", "YTD" => "-16.67%")
-    expect(range).to eq("The last close is 16.67% below the high.")
+    expect(range).to eq("16.67% below the high")
 
     publish(live_quote("AAPL", price: 90.0, at: 1.day.ago))
     open_page
     expect(returns).to include("1W" => "+25.00%")
-    expect(range).to eq("The last close is 16.67% below the high.")
+    expect(range).to eq("16.67% below the high")
   end
 
-  it "stay on the last close on the day of a split, which our closes don't know yet", :aggregate_failures do
+  it "stay on the last close on the day of a split, which our closes don't know yet, without a range", :aggregate_failures do
     publish(live_quote("AAPL", price: 51.0, previous_close: 50.0))
     open_page
 
     expect(returns).to include("1W" => "+25.00%")
-    expect(range).to eq("The last close is 16.67% below the high.")
+    expect(page.at_css(".key-figures").text).not_to include("52-week range")
   end
 
   it "count a rate in points", :aggregate_failures do
@@ -127,7 +129,7 @@ RSpec.describe "Returns and yearly range beside a live price" do
   end
 
   it "say so once the price leaves the range", :aggregate_failures do
-    { 121.0 => "Now at or above the high.", 55.0 => "Now at or below the low, 54.17% below the high." }.each do |price, words|
+    { 121.0 => "Above the high", 120.0 => "At the high", 55.0 => "Under the low, 54.17% below the high" }.each do |price, words|
       publish(live_quote("AAPL", price: price))
       open_page
       expect(range).to eq(words)
@@ -160,6 +162,6 @@ RSpec.describe "Returns and yearly range beside a live price" do
     publish(live_quote("AAPL", price: 90.0))
     open_page("/fr/instruments/AAPL")
 
-    expect(response.body).to include("Actuellement 25.00% sous le plus haut.")
+    expect(range).to eq("25.00% sous le plus haut")
   end
 end

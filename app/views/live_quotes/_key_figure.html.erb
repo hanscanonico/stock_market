@@ -1,0 +1,8 @@
+<%# locals: (name:, value:, note: nil, wide: false) %>
+<div class="<%= class_names("key-figure", "is-wide": wide) %>">
+  <dt><%= t("live_quotes.figures.#{name}") %></dt>
+  <dd><%= value %></dd>
+  <% if note %>
+    <dd class="key-figure-note"><%= note %></dd>
+  <% end %>
+</div>

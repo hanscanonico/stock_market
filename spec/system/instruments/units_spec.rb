@@ -26,54 +26,57 @@ RSpec.describe "The unit of each kind of instrument" do
 
   def hero = find(".asset-hero").text.squish
   def returns = all(".returns-value").map { |value| value.text.squish }
-  def statistics = all(".stat-list").last.all("dd").map { |value| value.text.squish }
-  def chart_heading = find("h2.chart-title").text
+  def figures = find(".key-figures").text.squish
+  def caption = find_by_id("chart_caption").text.squish
+  def chart_heading = find(".chart-container .panel-title").text
   def chart_label = find(".chart-body canvas")["aria-label"]
 
   it "shows an interest rate in percent and its changes in points", :aggregate_failures do
     seed(:interest_rate, "^TNX", "USD", base: 4, high: 5.31, before_last: 4.98, last: 5.01)
     visit "/instruments/%5ETNX"
 
-    expect(hero).to include("5.01%", "▲ +0.03 pt", "4.00% to 5.31%", "0.30 pt below the high")
+    expect(hero).to include("5.01%", "▲ +0.03 pt")
+    expect(figures).to include("Previous close 4.98%", "4.00% to 5.31%", "0.30 pt below the high")
     expect(returns.last(2)).to eq(["+1.01 pt", "—"])
     expect(page).to have_css(".returns-value.positive", text: "+1.01")
-    expect(statistics).to eq(["4.00%", "5.01%", "+1.01 pt"])
+    expect(caption).to eq("From 4.00% on Dec 22, 2025 to 5.01% on Dec 22, 2026. Daily closes.")
     expect([chart_heading, chart_label]).to eq(["Rate Chart", "^TNX Rate Chart"])
-    expect(find(".asset-hero")).to have_no_text("$")
+    expect([hero, figures].join).not_to include("$")
   end
 
   it "calls a rate that barely moved unchanged, without the colour of a fall", :aggregate_failures do
     seed(:interest_rate, "^TNX", "USD", base: 4.988, high: 4.99, before_last: 4.988, last: 4.985)
     visit "/instruments/%5ETNX"
 
-    expect(find(".asset-delta.is-unchanged")).to have_text("0.00 pt", exact: false).and have_no_text("▲")
+    expect(find(".asset-delta .unchanged")).to have_text("0.00 pt", exact: false).and have_no_text("▲")
     expect(all(".returns-value.unchanged").last.text.squish).to eq("0.00 pt")
-    expect(find("dd.unchanged").text.squish).to eq("0.00 pt")
-    expect(page).to have_no_css(".returns-value.positive, .returns-value.negative, dd.positive, dd.negative")
+    expect(page).to have_no_css(".returns-value.positive, .returns-value.negative")
   end
 
   it "colours a fall of less than a cent, as a pair shows it", :aggregate_failures do
     seed(:foreign_exchange, "EURUSD=X", "USD", base: 1.0681, high: 1.07, before_last: 1.07, last: 1.0641)
     visit "/instruments/EURUSD=X"
 
-    expect(all("dd.negative").map(&:text)).to eq(["-$0.0040", "-0.37%"])
+    expect(find(".asset-delta .negative").text.squish).to eq("▼ -$0.0059 (-0.55%)")
     expect(page).to have_css(".returns-value.negative", text: "-0.37%")
   end
 
-  it "keeps the currency of the statistics in a comparison" do
+  it "keeps the currency of the key figures in a comparison, which has no caption", :aggregate_failures do
     seed(:foreign_exchange, "EURUSD=X", "USD", base: 1.1965, high: 1.2018, before_last: 1.0669, last: 1.0681)
     seed(:interest_rate, "^TNX", "USD", base: 4, high: 5.31, before_last: 4.98, last: 5.01)
     visit "/instruments/EURUSD=X?compare_with=%5ETNX"
 
-    expect(statistics.first(3)).to eq(["$1.1965", "$1.0681", "-$0.1284"])
+    expect(figures).to include("Previous close $1.0669", "$1.0669 to $1.2018")
+    expect(page).to have_no_css("#chart_caption")
   end
 
   it "shows a currency pair with four decimals", :aggregate_failures do
     seed(:foreign_exchange, "EURUSD=X", "USD", base: 1.1965, high: 1.2018, before_last: 1.0669, last: 1.0681)
     visit "/instruments/EURUSD=X"
 
-    expect(hero).to include("$1.0681", "▲ +0.11%", "$1.0669 to $1.2018", "11.12% below the high")
-    expect(statistics).to eq(["$1.1965", "$1.0681", "-$0.1284", "-10.73%"])
+    expect(hero).to include("$1.0681", "▲ +$0.0012 (+0.11%)")
+    expect(figures).to include("$1.0669 to $1.2018", "11.12% below the high")
+    expect(caption).to start_with("From $1.1965 on Dec 22, 2025 to $1.0681 on Dec 22, 2026.")
     expect(chart_heading).to eq("Price Chart")
   end
 
@@ -85,7 +88,7 @@ RSpec.describe "The unit of each kind of instrument" do
     expect([chart_heading, chart_label]).to eq(["Graphique du taux", "Taux ^TNX"])
     visit "/fr/instruments/USDJPY=X"
     expect([chart_heading, chart_label]).to eq(["Graphique des prix", "USDJPY=X, graphique des prix"])
-    expect(statistics.third).to eq("¥0.35")
+    expect(caption).to eq("De ¥160.00 le 22 décembre 2025 à ¥160.35 le 22 décembre 2026. Clôtures quotidiennes.")
   end
 
   it "counts a converted index in money, over its chart too", :aggregate_failures do
@@ -95,15 +98,16 @@ RSpec.describe "The unit of each kind of instrument" do
     visit "/instruments/%5EGSPC?display_currency=EUR"
 
     expect(chart_heading).to eq("Price Chart")
-    expect(statistics.first(3)).to eq(["€4,000.00", "€4,760.00", "€760.00"])
+    expect(caption).to start_with("From €4,000.00 on Dec 22, 2025 to €4,760.00 on Dec 22, 2026.")
   end
 
   it "shows an index in points, in French too", :aggregate_failures do
     seed(:index, "^FCHI", "EUR", base: 8000, high: 8726.03, before_last: 8154.8, last: 8221.56)
     visit "/fr/instruments/%5EFCHI"
 
-    expect(hero).to include("8,221.56", "▲ +0.82%", "8,000.00 à 8,726.03")
-    expect(find(".asset-hero")).to have_no_text("€")
+    expect(hero).to include("8,221.56", "▲ +66.76 (+0.82%)")
+    expect(figures).to include("8,000.00 à 8,726.03")
+    expect([hero, figures].join).not_to include("€")
     expect(chart_heading).to eq("Niveau de l'indice, en points")
   end
 

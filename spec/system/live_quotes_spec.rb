@@ -28,30 +28,33 @@ RSpec.describe "Live quotes", :js do
     travel(1.second)
     publish(live_quote("AAPL", price: 97.25))
     come_back_to_the_page
-    expect(page).to have_css(".asset-price", text: "$97.25").and have_css(".is-negative", text: "▼ -2.75%")
+    expect(page).to have_css(".asset-price", text: "$97.25").and have_css(".asset-delta .negative", text: "▼ -$2.75 (-2.75%)")
   end
 
   it "names the next session of New York once this one is over" do
     publish(live_quote("AAPL"))
     visit instrument_path("AAPL")
-    expect(page).to have_css(".live-quote-status", text: "Live").and have_no_text("regular session")
+    expect(page).to have_css(".live-quote-status", text: "Live").and have_no_text("Next session")
 
     travel_to(Time.utc(2026, 12, 24, 18, 1))
     publish(live_quote("AAPL", at: 1.minute.ago, closes_at: 1.minute.ago))
     come_back_to_the_page
-    expect(page).to have_text("The next regular session opens on Monday, December 28 at 9:30 AM.")
+    expect(page).to have_text("Next session: Monday, December 28 at 9:30 AM.")
   end
 
-  it "moves the returns and the place in the yearly range with the price", :aggregate_failures do
+  it "moves the returns and the key figures with the price", :aggregate_failures do
     apple = Asset.find_by!(symbol: "AAPL")
     seed_asset_values(apple, [360, 200, 8, 1].map { |age| Date.current - age }) { |_date, i| { close: [60.0, 125.0, 80.0, 100.0][i] } }
     apple.refresh_price_cache!
     visit instrument_path("AAPL")
-    expect(page).to have_css(".returns-cell", text: /1W\s+\+25\.00%/i).and have_text("The last close is 20.00% below the high.")
+    expect(page).to have_css(".returns-cell", text: /1W\s+\+25\.00%/i).and have_css(".key-figures", text: "20.00% below the high")
+    expect(page).to have_css(".key-figures", text: "Dec 22, 2026").and have_no_text("The last point is the current price")
 
-    publish(live_quote("AAPL", price: 75.0))
+    publish(live_quote("AAPL", price: 75.0, low: 74.0, high: 101.5))
     come_back_to_the_page
-    expect(page).to have_css(".returns-cell", text: /1W\s+-6\.25%/i).and have_text("Now 40.00% below the high.")
+    expect(page).to have_css(".returns-cell", text: /1W\s+-6\.25%/i).and have_css(".key-figures", text: "40.00% below the high")
+    expect(page).to have_css(".key-figures", text: "Dec 23, 2026, so far").and have_css(".key-figure", text: "$74.00")
+    expect(page).to have_text("The last point is the current price")
   end
 
   it "stops asking once the page is left", :aggregate_failures do

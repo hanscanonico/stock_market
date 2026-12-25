@@ -5,7 +5,7 @@ require "rails_helper"
 # A browser drops a declaration whose variable is not defined, without a warning.
 RSpec.describe "CSS variables" do
   # Set by the views or by a library rather than by a stylesheet.
-  let(:set_elsewhere) { %w[--dot-color] }
+  let(:set_elsewhere) { %w[--dot-color --at] }
 
   let(:stylesheets) do
     files = Rails.root.glob("app/assets/stylesheets/**/*.css").reject { |file| file.basename.to_s.include?(".min.") }

@@ -74,7 +74,7 @@ RSpec.describe "Instrument comparison select", :js do
     find(".ts-dropdown .option", text: "Microsoft Corp.").click
     click_button "Apply"
 
-    expect(page).to have_text("COMPARISON: AAPL VS MSFT")
+    expect(page).to have_text("Comparison: AAPL vs MSFT")
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
   end
 

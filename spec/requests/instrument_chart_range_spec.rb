@@ -16,7 +16,7 @@ RSpec.describe "Period of an instrument's chart" do
   def first_day = JSON.parse(page.at_css("[data-stock-chart-data-value]")["data-stock-chart-data-value"])["labels"].first
   def current = page.css(".returns-strip [aria-current] .returns-label").map(&:text)
   def range_link(label) = page.css("a.returns-cell").find { |cell| cell.at_css(".returns-label").text == label }
-  def statistics = page.css(".stats-grid .stat-body").last.text.squish
+  def caption = page.at_css("#chart_caption").text.squish
   def settings = page.at_css("details.chart-settings")
   def chosen(name) = settings.at_css("[name=#{name}]")&.[]("value")
 
@@ -32,7 +32,7 @@ RSpec.describe "Period of an instrument's chart" do
       expect(current).to eq(["1Y"])
       expect(range_link("1Y").text.squish).to eq("1Y +25.00%")
       expect(first_day).to eq("2025-12-23")
-      expect(statistics).to include("First Price: $80.00", "% Change: 25.00%")
+      expect(caption).to start_with("From $80.00 on Dec 23, 2025 to $100.00 on Dec 22, 2026. Daily closes")
     end
 
     it "opens on the period of the address, for the chart and its indicators", :aggregate_failures do
@@ -40,7 +40,7 @@ RSpec.describe "Period of an instrument's chart" do
 
       expect(current).to eq(["10Y"])
       expect(first_day).to eq("2016-12-22")
-      expect(statistics).to include("% Change: 400.00%")
+      expect(caption).to start_with("From $20.00 on Dec 22, 2016 to $100.00 on Dec 22, 2026. Daily closes")
       expect(range_link("10Y").at_css(".returns-value").text).to eq("+400.0%")
       expect(page.css(".indicator-picker-row input[name=start_date]").pluck("value").uniq).to eq(["2016-12-22"])
     end
@@ -51,7 +51,7 @@ RSpec.describe "Period of an instrument's chart" do
       expect(current).to eq(["All"])
       expect(range_link("All").text.squish).to eq("All since 2014")
       expect(first_day).to eq("2014-12-22")
-      expect(statistics).to include("First Price: $10.00")
+      expect(caption).to start_with("From $10.00 on Dec 22, 2014 to $100.00 on Dec 22, 2026: +$90.00 (+900.00%). Daily closes")
     end
 
     it "keeps the visitor's other choices from one period to the next, but not their dates", :aggregate_failures do
@@ -67,6 +67,7 @@ RSpec.describe "Period of an instrument's chart" do
 
       expect(current).to be_empty
       expect(first_day).to eq("2025-12-31")
+      expect(caption).to start_with("From $90.00 on Dec 31, 2025 to $100.00 on Dec 22, 2026: +$10.00 (+11.11%). Daily closes")
       expect(settings["open"]).to be_present
       expect([chosen("start_date"), chosen("range")]).to eq(["2025-12-31", nil])
     end
@@ -110,7 +111,7 @@ RSpec.describe "Period of an instrument's chart" do
     it "shows all its prices, not an empty year" do
       open_page
 
-      expect([current, statistics]).to match([["All"], include("Last Price: $95.00")])
+      expect([current, caption]).to match([["All"], start_with("From $80.00 on Dec 22, 2020 to $95.00 on Dec 20, 2024: +$15.00")])
     end
   end
 

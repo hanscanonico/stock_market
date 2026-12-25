@@ -1,0 +1,25 @@
+<%# locals: (figures:) %>
+<% return unless figures.any? %>
+<% asset = figures.asset %>
+<section class="panel key-figures" aria-labelledby="key_figures_title">
+  <div class="panel-header">
+    <h2 id="key_figures_title" class="panel-title"><%= t("live_quotes.figures.title") %></h2>
+    <p class="panel-note"><%= figures_date(figures) %></p>
+  </div>
+  <dl class="key-figures-list">
+    <% { previous_close: figures.previous_close, open: figures.open }.compact.each do |name, price| %>
+      <%= render "live_quotes/key_figure", name: name, value: instrument_price(asset, price) %>
+    <% end %>
+    <% if figures.volume %>
+      <%= render "live_quotes/key_figure", name: :volume, value: short_volume(figures.volume), note: volume_note(figures) %>
+    <% end %>
+    <% if figures.day_range %>
+      <%= render "live_quotes/key_figure", name: :day_range, wide: true,
+                                           value: render("live_quotes/price_range", asset: asset, ends: figures.day_range, price: figures.price) %>
+    <% end %>
+    <% if (year = figures.year_range) %>
+      <%= render "live_quotes/key_figure", name: "year_range.#{closes_key(asset)}", wide: true, note: year_range_note(asset, year),
+                                           value: render("live_quotes/price_range", asset: asset, ends: [year.low, year.high], price: year.close) %>
+    <% end %>
+  </dl>
+</section>

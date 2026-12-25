@@ -16,6 +16,6 @@
                                          "keydown.up->quick-search#previous:prevent keydown.enter->quick-search#follow keydown.esc->quick-search#dismiss" } %>
     <%= turbo_frame_tag "quick_search", target: "_top", hidden: true, class: "quick-search",
                                         data: { quick_search_target: "suggestions", turbo_prefetch: false, action: "click->quick-search#close" } %>
-    <p class="navbar-search-status" role="status" data-quick-search-target="status"></p>
+    <p class="visually-hidden" role="status" data-quick-search-target="status"></p>
   <% end %>
 </div>

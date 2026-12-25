@@ -22,41 +22,27 @@ RSpec.describe "Live quotes" do
 
   def next_update = response.headers["X-Next-Update"].to_i
 
-  it "shows the live price beside the daily close", :aggregate_failures do
+  it "shows the live price, its change and its time before anything else", :aggregate_failures do
     publish(live_quote("AAPL", price: 102.5))
 
-    expect(ask).to eq("$102.50 Live · Dec 23, 2026, 3:15 PM in New York Pause updates ▲ +2.50% since the previous close " \
-                      "The statistics and the indicators below use daily closes. The latest is $100.00, on Dec 22, 2026.")
+    expect(ask).to start_with("$102.50 ▲ +$2.50 (+2.50%) today Live · 3:15 PM in New York Pause updates Key figures")
     expect(next_update).to eq(15)
   end
 
-  it "compares the volume of the day with an average one, during the session and after it", :aggregate_failures do
-    seed_asset_values(apple, Array.new(50) { |i| Date.new(2026, 12, 22) - i }) { { close: 100, volume: 43_932_138 } }
-    apple.refresh_price_cache!
-    publish(live_quote("AAPL", price: 102.5, volume: 12_740_320))
-    expect(ask).to include("Volume so far: 12.7M, 29% of an average full day")
-    expect(ask("/fr/instruments/AAPL/live-quote")).to match(/Volume depuis l'ouverture : 12[.,]7\sM, 29% d'une journée moyenne complète/)
+  it "dates a price that isn't of today" do
+    publish(live_quote("AAPL", price: 102.5, at: 1.day.ago, opens_at: 30.hours.ago, closes_at: 23.hours.ago))
+    apple.update!(current_price_date: Date.new(2026, 12, 21))
 
-    publish(live_quote("AAPL", price: 102.5, volume: 12_740_320, closes_at: 40.minutes.ago))
-    expect(ask).to include("Volume: 12.7M, 29% of an average day")
-  end
-
-  it "says a volume too small for a whole percent is under 1%", :aggregate_failures do
-    seed_asset_values(apple, Array.new(50) { |i| Date.new(2026, 12, 22) - i }) { { close: 100, volume: 43_932_138 } }
-    apple.refresh_price_cache!
-    publish(live_quote("AAPL", price: 102.5, volume: 200_000))
-
-    expect(ask).to include("Volume so far: 200K, under 1% of an average full day")
-    expect(ask("/fr/instruments/AAPL/live-quote")).to include("moins de 1% d'une journée moyenne complète")
+    expect(ask).to start_with("$102.50 ▲ +$2.50 (+2.50%) Market closed · Dec 22, 2026, 3:15 PM in New York")
   end
 
   describe "the day's chart" do
     let(:points) { [100.5, 101.0, 102.0].each_with_index.map { |price, i| [(evening - (30 - (i * 5)).minutes).to_i, price] } }
 
-    it "is drawn once there are prices for it, with the day's range", :aggregate_failures do
-      publish(live_quote("AAPL", price: 102.5, points: points, low: 99.5, high: 103.0))
+    it "is drawn once there are prices for it", :aggregate_failures do
+      publish(live_quote("AAPL", price: 102.5, points: points))
 
-      expect(ask).to include("Day's range: $99.50 to $103.00", "2:15 PM Previous close 4:15 PM")
+      expect(ask).to include("2:15 PM Previous close 4:15 PM")
       expect(response.parsed_body.at_css(".day-chart.is-positive svg")["aria-label"])
         .to eq("Price since the opening: from $100.50 at 2:15 PM to $102.50")
     end
@@ -64,10 +50,10 @@ RSpec.describe "Live quotes" do
     it "lies within the day's range, even if the source started that over since" do
       ranges = [[102.4, 102.6], [99.5, 101.0]].map do |low, high|
         publish(live_quote("AAPL", price: 102.5, points: points, low: low, high: high))
-        ask[/Day's range: \S+ to \S+/]
+        ask[/Day's range \S+ to \S+/]
       end
 
-      expect(ranges).to eq(["Day's range: $100.50 to $102.60", "Day's range: $99.50 to $102.50"])
+      expect(ranges).to eq(["Day's range $100.50 to $102.60", "Day's range $99.50 to $102.50"])
     end
 
     it "comes without the day's range if the source gives a low of zero" do
@@ -77,9 +63,9 @@ RSpec.describe "Live quotes" do
     end
 
     it "speaks French", :aggregate_failures do
-      publish(live_quote("AAPL", price: 97.0, points: points, low: 96.5, high: 103.0))
+      publish(live_quote("AAPL", price: 97.0, points: points))
 
-      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Entre $96.50 et $103.00 sur la séance", "14:15 Clôture précédente 16:15")
+      expect(ask("/fr/instruments/AAPL/live-quote")).to include("14:15 Clôture précédente 16:15")
       expect(response.parsed_body.at_css(".day-chart.is-negative svg")["aria-label"])
         .to eq("Cours depuis l'ouverture\u00a0: de $100.50 (à 14:15) à $97.00")
     end
@@ -103,10 +89,9 @@ RSpec.describe "Live quotes" do
 
     it "stays beside the daily close of its session, and leaves with the next one", :aggregate_failures do
       Asset.find_by_symbol("AAPL").update!(current_price: 102.6, current_price_date: evening.to_date)
-      publish(live_quote("AAPL", price: 102.5, points: points, low: 99.5, high: 103.0))
+      publish(live_quote("AAPL", price: 102.5, points: points))
       expect(ask).to include("$102.60 Daily close, Dec 23, 2026")
       expect(response.parsed_body.at_css(".day-chart svg")).to be_present
-      expect(response.body).not_to include("Day's range")
 
       Asset.find_by_symbol("AAPL").update!(current_price_date: evening.to_date + 1)
       ask
@@ -163,24 +148,23 @@ RSpec.describe "Live quotes" do
     it "stands below the closing price, with its change since and its time", :aggregate_failures do
       publish_closed(session: :after, price: 100.45, at: closing + 90.minutes)
 
-      expect(ask).to include("$100.00 Market closed · Dec 23, 2026, 4:00 PM in New York")
-      expect(ask).to include("since the previous close After hours $100.45 +0.45% from the close · Dec 23, 2026, 5:30 PM in New York")
+      expect(ask).to include("today Market closed · 4:00 PM in New York Pause updates After hours $100.45 (+0.45%) · 5:30 PM in New York")
       expect(next_update).to eq(60)
     end
 
     it "speaks French", :aggregate_failures do
       publish_closed(session: :after, price: 99.5, at: closing + 90.minutes)
       expect(ask("/fr/instruments/AAPL/live-quote"))
-        .to include("Après la clôture $99.50 -0.50% depuis la clôture · 23 décembre 2026, 17:30 à New York")
+        .to include("Après la clôture $99.50 (-0.50%) · 17:30 à New York")
 
       publish_closed(session: :before, price: 101.0, at: closing + 13.hours)
-      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Avant l'ouverture $101.00 +1.00%")
+      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Avant l'ouverture $101.00 (+1.00%)")
     end
 
     it "stays beside the daily close of its session, and leaves with the next one", :aggregate_failures do
       publish_closed(session: :after, price: 100.45, at: closing + 90.minutes)
-      apple.update!(current_price_date: Date.new(2026, 12, 23))
-      expect(ask).to include("Daily close, Dec 23, 2026", "After hours $100.45")
+      apple.update!(current_price_date: Date.new(2026, 12, 23), daily_change_percent: 2.04)
+      expect(ask).to start_with("$100.00 ▲ +2.04% today Daily close, Dec 23, 2026").and include("After hours $100.45")
 
       apple.update!(current_price_date: Date.new(2026, 12, 24))
       expect(ask).not_to include("After hours")
@@ -193,8 +177,8 @@ RSpec.describe "Live quotes" do
                                  opens_at: closing + 17.5.hours, closes_at: closing + 21.hours,
                                  extended: extended_hours(:before, price: 101.0, at: closing + 13.hours - 1.minute)))
 
-      expect(ask).to start_with("$100.00 Daily close, Dec 23, 2026")
-      expect(ask).to include("+2.04% on Dec 23, 2026", "Pre-market $101.00 +1.00% from the close · Dec 24, 2026, 4:59 AM in New York")
+      expect(ask).to start_with("$100.00 ▲ +2.04% Daily close, Dec 23, 2026")
+      expect(ask).to include("Pre-market $101.00 (+1.00%) · 4:59 AM in New York")
       expect(response.parsed_body.at_css(".day-chart")).to be_nil
     end
 
@@ -225,14 +209,14 @@ RSpec.describe "Live quotes" do
 
   describe "the next session" do
     let(:evening) { Time.utc(2026, 12, 24, 19, 30) }
-    let(:reopening) { "The next regular session opens on Monday, December 28 at 9:30 AM." }
+    let(:reopening) { "Next session: Monday, December 28 at 9:30 AM." }
 
     def publish_closed(symbol, **) = publish(live_quote(symbol, at: 90.minutes.ago, closes_at: 90.minutes.ago, **))
 
     it "is announced once a share's session is over, also after its close is stored", :aggregate_failures do
       publish_closed("AAPL")
       expect(ask).to include(reopening)
-      expect(ask("/fr/instruments/AAPL/live-quote")).to include("La prochaine séance normale ouvre le lundi 28 décembre à 15:30, heure de Paris.")
+      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Prochaine séance : lundi 28 décembre à 15:30, heure de Paris.")
 
       apple.update!(current_price_date: Date.new(2026, 12, 24))
       expect(ask).to include("Daily close, Dec 24, 2026").and include(reopening)
@@ -242,7 +226,7 @@ RSpec.describe "Live quotes" do
       travel_to Time.utc(2026, 12, 28, 16)
       publish(live_quote("AAPL"))
 
-      expect(ask).not_to include("regular session")
+      expect(ask).not_to include("Next session")
     end
 
     it "is that of Paris for the CAC 40 and its shares", :aggregate_failures do
@@ -250,8 +234,8 @@ RSpec.describe "Live quotes" do
       create(:stock, symbol: "MC.PA", currency: "EUR")
       %w[^FCHI MC.PA].each { |symbol| publish_closed(symbol, zone: "Europe/Paris") }
 
-      expect(ask("/fr/instruments/%5EFCHI/live-quote")).to include("La prochaine séance normale ouvre le lundi 28 décembre à 09:00.")
-      expect(ask("/instruments/MC.PA/live-quote")).to include("The next regular session opens on Monday, December 28 at 9:00 AM in Paris.")
+      expect(ask("/fr/instruments/%5EFCHI/live-quote")).to include("Prochaine séance : lundi 28 décembre à 09:00.")
+      expect(ask("/instruments/MC.PA/live-quote")).to include("Next session: Monday, December 28 at 9:00 AM in Paris.")
 
       travel_to Time.utc(2026, 12, 31, 9)
       publish(live_quote("MC.PA", zone: "Europe/Paris"))
@@ -266,7 +250,7 @@ RSpec.describe "Live quotes" do
         publish_closed(symbol, zone: zone || "America/New_York")
       end
 
-      announced = markets.map(&:first).select { |symbol| ask("/instruments/#{CGI.escape(symbol)}/live-quote").include?("regular session") }
+      announced = markets.map(&:first).select { |symbol| ask("/instruments/#{CGI.escape(symbol)}/live-quote").include?("Next session") }
       expect(announced).to eq(%w[^GSPC ^IXIC])
     end
 
@@ -274,7 +258,7 @@ RSpec.describe "Live quotes" do
       publish_closed("AAPL")
       allow(AssetTakeover).to receive(:closed).with("AAPL", on: Date.current).and_return(instance_double(AssetTakeover))
 
-      expect(ask).not_to include("regular session")
+      expect(ask).not_to include("Next session")
     end
   end
 
@@ -291,10 +275,10 @@ RSpec.describe "Live quotes" do
 
     it "stand below its close, with their change since and what they are", :aggregate_failures do
       expect(ask("/instruments/%5EGSPC/live-quote"))
-        .to include("Futures +0.25% from the close · Dec 24, 2026, 7:50 AM in New York", "hints at where it may open")
+        .to include("Futures +0.25% from the close · 7:50 AM in New York", "hint at where the index may open")
       expect(next_update).to eq(60)
       expect(ask("/fr/instruments/%5EGSPC/live-quote"))
-        .to include("Contrats à terme +0.25% depuis la clôture · 24 décembre 2026, 07:50 à New York", "une idée de son ouverture")
+        .to include("Contrats à terme +0.25% depuis la clôture · 07:50 à New York", "une idée de l'ouverture de l'indice")
     end
 
     it "are a change alone in lists and above the home page", :aggregate_failures do
@@ -307,7 +291,7 @@ RSpec.describe "Live quotes" do
     publish(live_quote("AAPL", price: 97.0))
 
     expect(ask("/fr/instruments/AAPL/live-quote"))
-      .to include("En direct · 23 décembre 2026, 15:15 à New York Arrêter l'actualisation ▼ -3.00% depuis la clôture précédente")
+      .to start_with("$97.00 ▼ -$3.00 (-3.00%) aujourd'hui En direct · 15:15 à New York Arrêter l'actualisation")
   end
 
   it "asks for a missing quote, shows the daily close meanwhile and comes back soon", :aggregate_failures do
@@ -320,7 +304,7 @@ RSpec.describe "Live quotes" do
     publish(live_quote("AAPL"))
     travel(11.seconds)
 
-    expect(ask).to include("$110.00 Live")
+    expect(ask).to match(/\A\$110\.00 .* today Live/)
     expect(next_update).to eq(1)
     expect(RefreshLiveQuotesJob).to have_been_enqueued.once
   end
@@ -335,7 +319,7 @@ RSpec.describe "Live quotes" do
   it "shows the closing price until then, and waits longer", :aggregate_failures do
     publish(live_quote("AAPL", opens_at: 8.hours.ago, closes_at: 1.hour.ago, at: 1.hour.ago))
 
-    expect(ask).to include("$110.00 Market closed · Dec 23, 2026, 2:15 PM in New York")
+    expect(ask).to match(/\A\$110\.00 .* today Market closed · 2:15 PM in New York/)
     expect(next_update).to eq(300)
   end
 
@@ -370,7 +354,7 @@ RSpec.describe "Live quotes" do
     create(:interest_rate, symbol: "^TNX", current_price: 4.5, current_price_date: Date.new(2026, 12, 22))
     publish(live_quote("^TNX", price: 4.25, previous_close: 4.5))
 
-    expect(ask("/instruments/%5ETNX/live-quote")).to include("4.25% Live", "▼ -0.25 pt since")
+    expect(ask("/instruments/%5ETNX/live-quote")).to start_with("4.25% ▼ -0.25 pt today Live")
   end
 
   it "names a city without a translation, and UTC" do
@@ -398,7 +382,7 @@ RSpec.describe "Live quotes" do
       publish(live_quote("AAPL"))
       get "/instruments/AAPL"
 
-      expect(response.parsed_body.at_css("#live_quote").text.squish).to start_with("$110.00 Live")
+      expect(response.parsed_body.at_css("#live_quote").text.squish).to match(/\A\$110\.00 .* today Live/)
     end
 
     it "never asks for one itself" do

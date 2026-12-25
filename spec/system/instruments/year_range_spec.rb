@@ -13,27 +13,28 @@ RSpec.describe "52-week range on an instrument page" do
     end
   end
 
+  def year_range = find(".key-figure", text: "52").text.squish
+
   context "with a year of closes" do
     before { seed_closes(360 => 60.0, 200 => 80.0, 100 => 40.0, 1 => 50.0) }
 
-    it "says where the last close stands between the year's low and high" do
+    it "says where the last close stands between the year's low and high", :aggregate_failures do
       visit instrument_path("NKE")
 
-      expect(page).to have_text("52-week closing range, adjusted for dividends and splits: $40.00 to $80.00. " \
-                                "The last close is 37.50% below the high.")
+      expect(year_range).to eq("52-week range (adjusted closes) $40.00 to $80.00 37.50% below the high")
+      expect(find(".key-figure:last-child .price-range-track")["style"]).to eq("--at: 0.25")
     end
 
     it "keeps the range whatever dates the chart shows" do
       visit instrument_path("NKE", start_date: Date.current - 10, end_date: Date.current)
 
-      expect(page).to have_text("52-week closing range, adjusted for dividends and splits: $40.00 to $80.00.")
+      expect(year_range).to include("$40.00 to $80.00")
     end
 
     it "reads in French" do
       visit "/fr/instruments/NKE"
 
-      expect(page).to have_text("Clôtures sur 52 semaines, ajustées des dividendes et des divisions d'actions : de $40.00 à $80.00. " \
-                                "La dernière est 37.50% sous le plus haut.")
+      expect(year_range).to eq("Fourchette sur 52 semaines (clôtures ajustées) $40.00 à $80.00 37.50% sous le plus haut")
     end
   end
 
@@ -42,7 +43,7 @@ RSpec.describe "52-week range on an instrument page" do
     seed_asset_values(index, [Date.current - 360, Date.current - 1]) { |_date, i| { close: [5000.0, 6000.0][i] } }
     visit instrument_path("^GSPC")
 
-    expect(page).to have_text("52-week closing range: 5,000.00 to 6,000.00. The last close is the highest.")
+    expect(year_range).to eq("52-week range (closes) 5,000.00 to 6,000.00 At the high")
   end
 
   it "stays silent for a stock with less than a year of closes" do

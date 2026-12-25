@@ -1,8 +1,9 @@
-<div class="asset-delta is-<%= change_direction(change) %>">
-  <span class="asset-delta-pill">
-    <%= change_arrow(change) %> <%= signed_change(change, points: asset.rate?) %>
+<%# locals: (live:) %>
+<p class="asset-delta">
+  <span class="text-lg <%= change_direction(live.change) %>">
+    <%= change_arrow(live.change) %> <%= price_move(live.asset, live.change, amount: live.change_amount, price: live.price) %>
   </span>
-  <% if since %>
-    <span class="asset-delta-meta"><%= since %></span>
+  <% if live.today? %>
+    <span class="asset-delta-meta"><%= t("live_quotes.today") %></span>
   <% end %>
-</div>
+</p>

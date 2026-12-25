@@ -454,20 +454,12 @@ fr:
         title: "Indice Elder Ray"
         summary: "Puissance haussière et baissière relative à une MME pour la force du marché."
         period_label: "Elder Ray %{period}"
-      stats:
-        latest_data: "Dernières données"
-        price_statistics: "Statistiques de prix"
-        date: "Date :"
-        open: "Ouverture :"
-        high: "Haut :"
-        low: "Bas :"
-        close: "Clôture :"
-        volume: "Volume :"
-        first_price: "Premier prix :"
-        last_price: "Dernier prix :"
-        change: "Variation :"
-        percent_change: "% Variation :"
-        need_data: "Il faut au moins 2 points de données pour les statistiques"
+      caption:
+        from_to: "De %{first} le %{first_date} à %{last} le %{last_date}."
+        from_to_change: "De %{first} le %{first_date} à %{last} le %{last_date} : %{change}."
+        one_close: "%{last} le %{last_date}, seule clôture de cette période."
+        closes: "Clôtures quotidiennes."
+        adjusted_closes: "Clôtures quotidiennes, ajustées des dividendes et des divisions d'actions."
       date_filter:
         start_date: "Date de début :"
         end_date: "Date de fin :"
@@ -481,7 +473,6 @@ fr:
         reversed: "La date de début est après la date de fin : il n'y a rien à tracer."
         never_priced: "Nous n'avons pas encore de prix pour %{name}."
         show_all: "Afficher tous les prix"
-      delta_meta_session: "le %{date}"
       price_meta: "Clôture du %{date} · possiblement différée"
       converted_returns: "Performances en %{currency}, jusqu'à la clôture du %{date}."
       chart_ranges: "Période du graphique"
@@ -489,12 +480,6 @@ fr:
       chart_settings:
         title: "Comparer ou choisir des dates"
         with_currency: "Comparer, choisir des dates ou changer de devise"
-      year_range:
-        closes: "Clôtures sur 52 semaines : de %{low} à %{high}."
-        adjusted_closes: "Clôtures sur 52 semaines, ajustées des dividendes et des divisions d'actions : de %{low} à %{high}."
-        at_high: "La dernière est la plus haute."
-        at_low: "La dernière est la plus basse, %{percent} sous le plus haut."
-        between: "La dernière est %{percent} sous le plus haut."
       test_strategy: "Tester une stratégie"
       claude_picks:
         title: "Les dernières notes de Claude sur %{name}"
