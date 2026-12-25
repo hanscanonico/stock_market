@@ -27,8 +27,8 @@ alerts page shows it (ADR 0030).
   the alerts page. After a holiday, shares and indexes count as complete if the source's previous close is the last
   one stored; currencies, futures and rates, whose previous closes differ from the stored ones, wait for the next day.
 - **A coin's day before comes from its quote until its close is stored.** At midnight UTC the source empties the bar of
-  the finished day and only fills it hours later: in December 2026 the catch-up of 10:30 UTC brought it every day, the
-  import of 04:15 never. Its quote gives that close as the previous one, within 0.01% of the bar on December 23. It is
+  the finished day and only fills it hours later, a little after 07:00 on December 25, 2026: the catch-up of 10:30 UTC
+  brings it, the import of 04:15 never. Its quote gives that close as the previous one, within 0.01% of the bar on December 23. It is
   read from ten minutes past midnight and never stored (ADR 0009). The quote says nothing of that day's high and low,
   so the indicators that need them wait for the bar, as do pivot points, which read those of the day before.
 - **`CheckSessionAlertsJob` runs every five minutes**, in turn with the price alerts and the watchlists, and reads
