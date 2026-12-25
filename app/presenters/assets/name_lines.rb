@@ -2,9 +2,9 @@
 
 module Assets
   module NameLines
-    # NVDA over NVIDIA Corporation, but LVMH over MC.PA: what people call it comes first.
+    # As Asset#common_name, for the rows of a ranking of stocks or of US funds.
     def name_lines(row)
-      row.symbol.include?(".") ? { name: row.name, detail: row.symbol } : { name: row.symbol, detail: row.name }
+      Asset.us_ticker?(row.symbol) ? { name: row.symbol, detail: row.name } : { name: row.name, detail: row.symbol }
     end
   end
 end

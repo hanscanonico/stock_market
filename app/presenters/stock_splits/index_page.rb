@@ -18,6 +18,7 @@ module StockSplits
     end
 
     def ratio(split) = I18n.t("stock_splits.ratio", new: split.new_shares, old: split.old_shares)
+    def reverse_note(split) = (I18n.t("stock_splits.reverse") if split.reverse?)
 
     private
 

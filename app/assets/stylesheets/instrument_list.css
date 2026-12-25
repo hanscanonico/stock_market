@@ -5,12 +5,12 @@
   max-width: 0;
 }
 
-/* Two or three figures leave the name the rest, and stay close to it. */
+/* One to three figures leave the name the rest, and stay close to it. */
 .instrument-list-narrow {
   max-width: 45rem;
 }
 
-:is(.instrument-list-narrow, .movers-lists, .movers-today, .market-groups) .instrument-name {
+.instrument-list-narrow .instrument-name {
   width: 100%;
 }
 
@@ -104,10 +104,6 @@ td.asset-table-year > span {
     min-width: 4.75rem;
   }
 
-  .assets-table tbody .instrument-name {
-    padding-block: var(--space-2);
-  }
-
   .instrument-name .truncate {
     display: -webkit-box;
     -webkit-box-orient: vertical;
@@ -124,14 +120,14 @@ td.asset-table-year > span {
   }
 
   .instrument-list .assets-table :is(th, td) {
-    padding-inline: var(--space-2) 0;
+    padding: var(--space-2) 0 var(--space-2) var(--space-2);
   }
 
   .instrument-list .assets-table :is(.asset-table-change, th:last-child, td:last-child) {
     padding-inline-end: var(--space-2);
   }
 
-  :is(.instrument-list-narrow, .movers-lists) .assets-table .asset-table-return {
+  .instrument-list-narrow .assets-table .asset-table-return {
     padding-inline-start: var(--space-3);
   }
 

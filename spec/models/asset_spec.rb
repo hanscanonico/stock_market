@@ -165,6 +165,21 @@ RSpec.describe Asset do
     end
   end
 
+  describe "#common_name" do
+    {
+      [:stock, "NVDA", "NVIDIA Corporation"] => "NVDA", [:stock, "BRK-B", "Berkshire Hathaway"] => "BRK-B",
+      [:etf, "VWCE.DE", "Vanguard FTSE All-World"] => "VWCE.DE", [:stock, "MC.PA", "LVMH"] => "LVMH",
+      [:crypto, "BTC-USD", "Bitcoin"] => "Bitcoin", [:index, "^GSPC", "S&P 500"] => "S&P 500"
+    }.each do |(type, symbol, name), common_name|
+      it "calls #{symbol} #{common_name}, and keeps the other name for a second line", :aggregate_failures do
+        asset = build(type, symbol: symbol, name: name)
+
+        expect(asset.common_name).to eq(common_name)
+        expect([asset.common_name, asset.other_name]).to contain_exactly(symbol, asset.processed_name)
+      end
+    end
+  end
+
   describe "#currency_or_usd" do
     it "returns the asset's own currency" do
       expect(build(:asset, currency: "EUR").currency_or_usd).to eq("EUR")

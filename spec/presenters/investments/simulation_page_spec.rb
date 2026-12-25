@@ -167,17 +167,17 @@ RSpec.describe Investments::SimulationPage do
       formats = [page_for(french), page_for(french, american)].map { |page| page.chart_options.dig(:scales, :y, :ticks, :format) }
       expect(formats).to match([include(style: "currency", currency: "EUR", symbol: "€"), {}])
 
-      expect(page_for(french, american).chart_units).to eq("MC.PA in €, AAPL in $")
-      expect(I18n.with_locale(:fr) { page_for(french, american).chart_units }).to eq("MC.PA en €, AAPL en $")
+      expect(page_for(french, american).chart_units).to eq("LVMH in €, AAPL in $")
+      expect(I18n.with_locale(:fr) { page_for(french, american).chart_units }).to eq("LVMH en €, AAPL en $")
       expect(page_for(american).chart_units).to be_nil
     end
 
     it "names the assets drawn to those who can't see the chart, in the language of the page", :aggregate_failures do
       expect(page_for(french, american).chart_label)
-        .to eq("Value over time of what was invested in MC.PA and AAPL, beside the money invested")
+        .to eq("Value over time of what was invested in LVMH and AAPL, beside the money invested")
       expect(page_for(american, unpriced).chart_label)
         .to eq("Value over time of what was invested in AAPL, beside the money invested")
-      expect(I18n.with_locale(:fr) { page_for(french, american).chart_label }).to include("MC.PA et AAPL")
+      expect(I18n.with_locale(:fr) { page_for(french, american).chart_label }).to include("LVMH et AAPL")
     end
   end
 

@@ -10,12 +10,18 @@
   content: " ▼";
 }
 
-/* The name and the price share a line, above the returns, which take two columns each. */
+/* The name and the price share a line, and the returns the next one, however many they are. */
 @media (max-width: 48em) {
   .group-returns .assets-table tr {
-    display: grid;
-    grid-template-columns: repeat(var(--group-columns, 8), minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     border-bottom: var(--border-width-1) solid var(--table-border-color);
+  }
+
+  .group-returns .assets-table tr::before {
+    flex-basis: 100%;
+    order: 1;
+    content: "";
   }
 
   .group-returns .assets-table :is(th, td) {
@@ -23,27 +29,24 @@
   }
 
   .group-returns .assets-table .instrument-name {
-    grid-column: 1 / -4;
-    width: auto;
+    flex: 1;
+    min-width: 0;
     max-width: none;
     padding-bottom: 0;
   }
 
   .group-returns .assets-table .asset-table-price {
-    grid-column: -4 / -1;
+    max-width: 45%;
     padding-bottom: 0;
     padding-inline-end: var(--space-2);
     font-size: var(--font-size-xs);
     white-space: normal;
   }
 
-  .group-returns .assets-table tr:not(:has(.asset-table-price)) .instrument-name {
-    grid-column: 1 / -1;
-  }
-
   .group-returns .assets-table .asset-table-return {
-    grid-column: span 2;
-    grid-row: 2;
+    flex: 1;
+    order: 2;
+    min-width: 0;
   }
 
   .group-returns .assets-table thead :is(.instrument-name, .asset-table-price) {

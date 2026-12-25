@@ -61,9 +61,10 @@ class Asset < ApplicationRecord
 
   def name_sort_key = self.class.fold_name(processed_name)
 
-  # NVDA and NVIDIA Corporation, but Bitcoin and BTC-USD: what people call it comes first.
-  def common_name = traded_by_ticker? ? symbol : processed_name
-  def other_name = traded_by_ticker? ? processed_name : symbol
+  # NVDA and NVIDIA Corporation, but LVMH and MC.PA, Bitcoin and BTC-USD: what people call it comes first.
+  def common_name = known_by_ticker? ? symbol : processed_name
+  def other_name = known_by_ticker? ? processed_name : symbol
+  def known_by_ticker? = category == "etf" || (category == "stock" && self.class.us_ticker?(symbol))
 
   def currency_or_usd
     currency.presence || "USD"
@@ -113,6 +114,9 @@ class Asset < ApplicationRecord
     def stale_cutoff
       Date.current - STALE_AFTER_DAYS
     end
+
+    # Yahoo adds a suffix to the codes of the other exchanges, and writes BRK.B as BRK-B.
+    def us_ticker?(symbol) = symbol.exclude?(".")
 
     # From the calendar alone: a market holiday makes a few assets look behind, at one request each.
     def last_session_date(category, on: Date.current)

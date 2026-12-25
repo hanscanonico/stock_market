@@ -35,10 +35,10 @@ RSpec.describe InvestmentSimulationHelper do
     end
 
     it "gives the better return first, and one amount for each currency", :aggregate_failures do
-      other = trade(create(:stock, symbol: "MC.PA", currency: "EUR"), 100.0, 100.0, 300.0)
+      other = trade(create(:stock, symbol: "MC.PA", name: "LVMH", currency: "EUR"), 100.0, 100.0, 300.0)
 
       expect(text(helper.simulation_outcome(simulate(stock, other))))
-        .to eq("€100 or $100 a month from January 2026 to March 2026 would have returned 200.0% in MC.PA and 50.0% in AAPL.")
+        .to eq("€100 or $100 a month from January 2026 to March 2026 would have returned 200.0% in LVMH and 50.0% in AAPL.")
     end
 
     it "is written in French the French way", :aggregate_failures do

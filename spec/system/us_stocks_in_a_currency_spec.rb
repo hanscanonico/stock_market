@@ -111,13 +111,15 @@ RSpec.describe "US stocks in a currency" do
       emulate_width(320)
       visit "/us-stocks-in-euros"
 
-      expect(page).to have_css(".currency-returns tbody tr:first-child .asset-table-price", text: "€63.00")
-      expect(page.evaluate_script(<<~JS)).to eq([true, true])
+      expect(page).to have_css(".group-returns tbody tr:first-child .asset-table-price", text: "€63.00")
+      expect(page.evaluate_script(<<~JS)).to eq([true, true, true])
         (() => {
-          const box = selector => [...document.querySelectorAll(`.currency-returns ${selector}`)].map(cell => cell.getBoundingClientRect())
+          const box = selector => [...document.querySelectorAll(`.group-returns ${selector}`)].map(cell => cell.getBoundingClientRect())
           const [name, price] = box("tbody tr:first-child :is(.instrument-name, .asset-table-price)")
           const periods = box("thead .asset-table-return").map(cell => cell.left)
-          return [price.top < name.bottom, JSON.stringify(periods) === JSON.stringify(box("tbody tr:first-child .asset-table-return").map(cell => cell.left))]
+          const returns = box("tbody tr:first-child .asset-table-return")
+          return [price.top < name.bottom, Math.round(returns.at(-1).right) === Math.round(price.right),
+            JSON.stringify(periods) === JSON.stringify(returns.map(cell => cell.left))]
         })()
       JS
     ensure
@@ -125,12 +127,22 @@ RSpec.describe "US stocks in a currency" do
     end
   end
 
+  it "keeps the spaces of the returns in dollars in French, where those of the figures above are narrowed", :js do
+    visit "/fr/us-stocks-in-euros"
+
+    expect(page.evaluate_script(<<~JS)).to eq([true, "0px"])
+      [".asset-table-return", ".asset-table-return .asset-table-price-date"]
+        .map(cell => getComputedStyle(document.querySelector(`tbody ${cell}`)).wordSpacing)
+        .map((space, index) => index === 0 ? parseFloat(space) < 0 : space)
+    JS
+  end
+
   it "fits a 320 px phone, price and three periods in view", :aggregate_failures, :js do
     emulate_width(320)
     visit "/us-stocks-in-canadian-dollars"
 
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
-    expect(page.evaluate_script("Math.max(...[...document.querySelectorAll('.currency-returns td')].map(cell => cell.getBoundingClientRect().right))")).to be <= 304
+    expect(page.evaluate_script("Math.max(...[...document.querySelectorAll('.group-returns td')].map(cell => cell.getBoundingClientRect().right))")).to be <= 304
   ensure
     clear_emulated_width
   end

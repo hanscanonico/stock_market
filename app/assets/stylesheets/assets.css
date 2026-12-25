@@ -168,12 +168,9 @@ button.category-pill {
   font-weight: var(--font-weight-semibold);
 }
 
-.instrument-name a:hover {
-  text-decoration: none;
-  color: var(--accent);
-}
+.instrument-name a:hover { color: var(--accent); }
 
-.instrument-name a.row-link::after {
+.instrument-name a::after {
   content: "";
   position: absolute;
   inset: 0;
