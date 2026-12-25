@@ -58,6 +58,12 @@ RSpec.describe "Crawl path to instruments" do
     expect(links_on_page).to include("/instruments?category=stock&page=2")
   end
 
+  it "numbers the title of the pages after the first" do
+    get "/fr/instruments", params: { category: "stock", page: 2 }
+
+    expect(response.parsed_body.at_css("title").text).to eq("Cours des actions, page 2 | VantageLedger")
+  end
+
   it "keeps a page size the visitor chose on pager links" do
     get "/", params: { items: 25 }
 

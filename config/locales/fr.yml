@@ -232,6 +232,16 @@ fr:
   assets:
     index:
       most_traded: "Les actions, ETF et cryptos les plus échangés"
+      headings:
+        all: "Actifs"
+        stock: "Cours des actions"
+        index: "Indices boursiers"
+        crypto: "Cours des cryptomonnaies"
+        foreign_exchange: "Taux de change"
+        commodity: "Cours des matières premières"
+        interest_rate: "Taux d'intérêt"
+        etf: "Cours des ETF"
+      numbered: "%{title}, page %{number}"
       results:
         zero: "Aucun résultat pour « %{query} »"
         one: "%{count} résultat pour « %{query} »"

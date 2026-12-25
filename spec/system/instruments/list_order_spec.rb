@@ -116,20 +116,20 @@ RSpec.describe "The order of the instrument list" do
 
       expect(page).to have_css("tbody tr:first-child", text: "FUND").and have_no_css(".home-hero")
       expect(page).to have_current_path("/instruments?sort=rises")
-      expect(page).to have_title(I18n.t("seo.instruments.title"))
+      expect(page).to have_title("Assets | VantageLedger")
     end
 
-    it "keeps the order, the address and the title from one category to another and back", :aggregate_failures do
+    it "keeps the order from one category to another and back, under the title and the address of each", :aggregate_failures do
       visit "/instruments"
       wait_for_turbo { click_link "Biggest gains" }
-      expect(page).to have_css("th[aria-sort='descending']").and have_title(I18n.t("seo.instruments.title"))
+      expect(page).to have_css("th[aria-sort='descending']").and have_title("Assets | VantageLedger")
 
       wait_for_turbo { click_link "Stocks" }
-      expect(page).to have_css("tbody tr:first-child", text: "CCC")
+      expect(page).to have_css("tbody tr:first-child", text: "CCC").and have_title("Stock prices | VantageLedger")
       expect(page).to have_current_path("/instruments?category=stock&sort=rises")
 
       page.go_back
-      expect(page).to have_css("tbody tr:first-child", text: "FUND")
+      expect(page).to have_css("tbody tr:first-child", text: "FUND").and have_title("Assets | VantageLedger")
       expect(page).to have_current_path("/instruments?sort=rises")
     end
 

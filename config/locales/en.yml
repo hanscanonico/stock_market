@@ -193,6 +193,16 @@ en:
   assets:
     index:
       most_traded: "The most traded stocks, ETFs and crypto"
+      headings:
+        all: "Assets"
+        stock: "Stock prices"
+        index: "Stock market indices"
+        crypto: "Crypto prices"
+        foreign_exchange: "Exchange rates"
+        commodity: "Commodity prices"
+        interest_rate: "Interest rates"
+        etf: "ETF prices"
+      numbered: "%{title}, page %{number}"
       results:
         zero: "No results for “%{query}”"
         one: "%{count} result for “%{query}”"

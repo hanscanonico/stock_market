@@ -8,8 +8,21 @@ module AssetListHelper
   def list_seo(page)
     name = page.home? ? "homepage" : "instruments"
     number = page.pagy.page if page.plain? && page.pagy.page > 1
-    { title: t("seo.#{name}.title"), description: t("seo.#{name}.description"), canonical: root_url(page: number),
+    { title: list_title(page), description: t("seo.#{name}.description"), canonical: root_url(page: number),
       noindex: page.query.present? || page.order.sort.present? }
+  end
+
+  def list_title(page)
+    return t("seo.homepage.title") if page.home?
+    return list_heading(page) if page.pagy.page == 1
+
+    t("assets.index.numbered", title: list_heading(page), number: page.pagy.page)
+  end
+
+  def list_heading(page)
+    return t("assets.index.results", count: page.pagy.count, query: page.query) if page.query
+
+    t("assets.index.headings.#{page.category}")
   end
 
   def list_path(page, **changes)
