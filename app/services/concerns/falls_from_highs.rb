@@ -1,14 +1,27 @@
 # frozen_string_literal: true
 
-# Falls of a series of @closes below its highest close since the last fall. A fall is over 20% above its lowest close,
-# or back at its high.
+# Falls of an index below its highest close since the last fall, from @closes on @dates. A fall is over 20% above its
+# lowest close, or back at its high.
 module FallsFromHighs
   REBOUND = 1.2
 
   # Positions in @closes. +over+ is nil while the fall is under way.
   Fall = Data.define(:high, :entry, :low, :over)
+  High = Data.define(:date, :close)
+
+  # The highest close that makes a fall: +share+ is 0.9 for one of 10%. 1205.88.ceil(2) is 1205.89 in floats.
+  def self.entry_level(high, share) = (high * share).round(6).to_d.floor(2).to_f
+
+  # The lowest close that ends it.
+  def self.exit_level(high, low) = [(low * REBOUND).round(6).to_d.ceil(2).to_f, high].min
 
   private
+
+  # Indexes are quoted in whole cents, and the source's closes are a few ten-thousandths off.
+  def read(bars)
+    @dates, closes = bars.transpose
+    @closes = closes&.map { |close| close.to_f.round(2) }
+  end
 
   # +to+ is the share of the high at which a fall counts: 0.9 for a fall of 10%.
   def falls(to:)
@@ -23,11 +36,17 @@ module FallsFromHighs
     found
   end
 
+  # That of the fall under way, or else the highest close since the last one.
+  def last_high(fall)
+    high = fall.over ? (fall.over...@closes.size).max_by { |index| @closes[index] } : fall.high
+    High.new(date: @dates[high], close: @closes[high])
+  end
+
   def fall_after(start, share)
     high = start
     entry = (start...@closes.size).find do |index|
       high = index if @closes[index] > @closes[high]
-      @closes[index] <= @closes[high] * share
+      @closes[index] <= FallsFromHighs.entry_level(@closes[high], share)
     end
     follow(high, entry) if entry
   end
@@ -36,7 +55,7 @@ module FallsFromHighs
     low = entry
     over = (entry...@closes.size).find do |index|
       low = index if @closes[index] < @closes[low]
-      @closes[index] >= [@closes[low] * REBOUND, @closes[high]].min
+      @closes[index] >= FallsFromHighs.exit_level(@closes[high], @closes[low])
     end
     Fall.new(high: high, entry: entry, low: low, over: over)
   end

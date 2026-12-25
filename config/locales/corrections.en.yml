@@ -10,10 +10,10 @@ en:
     title: "Stock market corrections: every fall of 10%, and how long it lasted"
     intro: "Every time the S&P 500 or the CAC 40 closed 10% below a high: how far it fell, how often that became a fall of 20%, and how long the index took to get back. Everything is counted again after each session."
     state:
-      under_way_html: "<strong>The latest fall of 10% isn't over.</strong> On %{entered}, the index closed 10% or more below its high of %{high} for the first time. Its lowest close, on %{low}, was %{depth} from that high. The fall will be over when the index is back at that high, or 20% above its lowest close."
-      over_html: "<strong>No fall of 10% is under way.</strong>"
-      started_html: "<strong>A new fall of 10% has begun.</strong> On %{date}, the index closed 10% or more below its high of %{high} for the first time."
-      ended_html: "<strong>The latest fall of 10% is over</strong>, with the close of %{date}."
+      under_way_html: "<strong>The latest fall of 10% isn't over.</strong> On %{entered}, the index closed 10% or more below its high of %{high} for the first time. Its lowest close, on %{low}, was %{depth} from that high. The fall will be over with a close of %{turn} or more: back at that high, or 20% above its lowest close."
+      over_html: "<strong>No fall of 10% is under way.</strong> A new one would start with a close of %{turn} or less."
+      started_html: "<strong>A new fall of 10% has begun.</strong> On %{date}, the index closed 10% or more below its high of %{high} for the first time. The fall will be over with a close of %{turn} or more."
+      ended_html: "<strong>The latest fall of 10% is over</strong>, with the close of %{date}. A new one would start with a close of %{turn} or less."
     now:
       since_high_html: "Since its high of %{high}: <strong>%{change}</strong>, %{as_of}."
       level: "At the current price, the index is back at its high of %{high}."

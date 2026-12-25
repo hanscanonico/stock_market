@@ -5,8 +5,9 @@ class LiveQuotesController < ApplicationController
   include OpenPageRequests
   include ScreenerTracking
 
-  INDEX_STUDIES = [AverageCrosses::IndexPage, CalendarMonths::IndexPage, Corrections::IndexPage, DailyMoves::IndexPage,
-                   Elections::IndexPage, Extremes::IndexPage, HalfYears::IndexPage, JanuaryBarometers::IndexPage,
+  INDEX_STUDIES = [AverageCrosses::IndexPage, BearMarkets::IndexPage, CalendarMonths::IndexPage,
+                   Corrections::IndexPage, DailyMoves::IndexPage, Elections::IndexPage,
+                   Extremes::IndexPage, HalfYears::IndexPage, JanuaryBarometers::IndexPage,
                    JanuaryEffects::IndexPage, Milestones::IndexPage, MonthTurns::IndexPage,
                    PresidentialCycles::IndexPage, Presidents::IndexPage, Quarters::IndexPage,
                    RecordHighs::IndexPage, Streaks::IndexPage, SuperBowls::IndexPage, YearlyFalls::IndexPage]

@@ -42,7 +42,6 @@ fr:
       change: "Entre les deux"
     legend: "Sous chaque date, la variation environ un an après le croisement. Un tiret\_: ce jour n'est pas encore arrivé, ou précède nos premiers cours."
     year_later: "1 an\_: %{change}"
-    alert: "Recevoir un e-mail au prochain croisement"
     reading:
       title: "Bien lire ces tableaux"
       definition: "Les deux moyennes sont des moyennes simples, des 50 et des 200 dernières clôtures. Un croisement est daté de la première clôture qui fait passer la moyenne à 50 jours de l'autre côté de la moyenne à 200 jours."

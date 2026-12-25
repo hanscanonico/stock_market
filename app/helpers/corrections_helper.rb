@@ -1,13 +1,6 @@
 # frozen_string_literal: true
 
 module CorrectionsHelper
-  def correction_state_text(standing)
-    lowest = standing.lowest
-    dates = { high: standing.high.date, entered: standing.entered_on, low: lowest[:date], date: standing.date }
-    t("corrections.state.#{standing.state}_html", **dates.transform_values { |date| l(date, format: :session) },
-                                                  depth: article_percent(lowest[:depth]))
-  end
-
   def correction_now_text(standing)
     change = standing.change
     dates = { high: standing.high.date, date: standing.date }.transform_values { |date| l(date, format: :session) }

@@ -1,0 +1,5 @@
+fr:
+  alert_links:
+    level: "Recevoir une alerte à %{price}"
+    golden_cross: "Recevoir une alerte au prochain golden cross"
+    death_cross: "Recevoir une alerte au prochain death cross"

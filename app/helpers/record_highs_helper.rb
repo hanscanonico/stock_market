@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 module RecordHighsHelper
+  def record_alert(record, live)
+    return unless live.price.to_f.round(2) < record.close.round(2)
+
+    level_alert(live.asset, record.close, article_number(record.close))
+  end
+
   def record_count_text(index)
     year = index.last_date.year
     t("record_highs.count", count: index.records_in(year), year: year, total: article_number(index.total, precision: 0),

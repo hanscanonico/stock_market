@@ -13,7 +13,9 @@ module Assets
 
     BearMarket = Data.define(:entered_on, :low_on, :depth, :over, :changes)
     Horizon = Data.define(:rises, :total, :usual_rise_share)
-    Result = Data.define(:first_date, :last_date, :bear_markets, :horizons)
+    Result = Data.define(:first_date, :last_date, :last_close, :bear_markets, :high, :horizons) do
+      def last_fall = bear_markets.last
+    end
 
     # +since+ must fall outside a bear market, or the first one found starts from too low a high.
     def initialize(symbol:, since:)
@@ -29,12 +31,13 @@ module Assets
     private
 
     def compute(asset)
-      @dates, @closes = closes_since_last_hole(asset, from: @since).transpose
-      found = @dates ? falls(to: ENTRY).map { |fall| bear_market(fall) } : []
-      return if found.empty?
+      read(closes_since_last_hole(asset, from: @since))
+      falls = @dates ? falls(to: ENTRY) : []
+      return if falls.empty?
 
-      Result.new(first_date: @dates.first, last_date: @dates.last, bear_markets: found,
-                 horizons: MONTHS_AFTER.index_with { |months| horizon(found, months) })
+      found = falls.map { |fall| bear_market(fall) }
+      Result.new(first_date: @dates.first, last_date: @dates.last, last_close: @closes.last, bear_markets: found,
+                 high: last_high(falls.last), horizons: MONTHS_AFTER.index_with { |months| horizon(found, months) })
     end
 
     def bear_market(fall)

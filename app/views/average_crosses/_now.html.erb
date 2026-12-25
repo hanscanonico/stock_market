@@ -5,3 +5,4 @@
 <% else %>
   <p class="mt-2"><%= cross_gap_now_text(gap) %></p>
 <% end %>
+<%= cross_alert(live.asset, index.next_cross(gap)) %>
