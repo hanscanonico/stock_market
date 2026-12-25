@@ -102,7 +102,6 @@
 }
 .btn-outline.btn-danger:is(:hover, :active) { background: var(--negative-tint); border-color: var(--negative); }
 
-/* A button that reads like the text or the links around it. */
 .btn-bare {
   padding: 0;
   background: none;

@@ -116,6 +116,13 @@ RSpec.describe "A contrast theme of the system", :js do
     end
   end
 
+  it "gives a button that reads like a link the colour of the links beside it" do
+    choose_contrast("dark")
+    visit about_path
+
+    expect(style(find_button("Cookie settings"), "color")).to eq(system_color("LinkText")).and eq(style(find_link("Privacy", exact: true), "color"))
+  end
+
   it "leaves the highlight out of a printed page" do
     choose_contrast("light", media: "print")
     visit instrument_path("AAPL")

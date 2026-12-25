@@ -55,6 +55,16 @@ RSpec.describe "The emails of an account" do
     expect([queued, logs.string].join).not_to include(token)
   end
 
+  it "go to the account's own address, not to the one that a refused change left in the form", :aggregate_failures do
+    sign_in create(:user, email: "me@example.com")
+    patch user_registration_path, params: { user: { email: "other@example.com", current_password: "wrong" } }
+    expect(response.parsed_body.at_css("#user_email")["value"]).to eq("other@example.com")
+
+    post user_password_path, params: { user: { email: response.parsed_body.at_css("#forgotten_password [name='user[email]']")["value"] } }
+    perform_enqueued_jobs
+    expect(deliveries.sole.to).to eq(["me@example.com"])
+  end
+
   it "leave before the other emails that wait" do
     expect(AccountEmailJob.new.priority).to be < EmailDeliveryJob.new.priority.to_i
   end
