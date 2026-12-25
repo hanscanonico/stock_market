@@ -25,7 +25,7 @@ module InstrumentPricesHelper
     return pair_precision(asset.currency) if asset.category == "foreign_exchange"
     return 2 if asset.rate? || asset.category == "index" || value.abs >= 1
 
-    ApplicationHelper::SUB_DOLLAR_PRECISION
+    sub_dollar_decimals(value)
   end
 
   # "+$3.25 (+0.95%)". The change of a rate is in points already, which say it all.
@@ -33,11 +33,12 @@ module InstrumentPricesHelper
     written = signed_change(change, points: asset.rate?)
     return written if asset.rate? || amount.nil?
 
-    # With the decimals of the price it moved, unless it would round to nothing: 45 cents on a $300 share are $0.45.
-    moved = instrument_price(asset, amount, currency: currency, scale: [price, amount * 100].min_by(&:abs))
+    # With the decimals of the price it moved, or four for less than a cent.
+    under_a_cent = amount.nonzero? && amount.abs < 0.01
+    moved = instrument_price(asset, amount, currency: currency, scale: under_a_cent ? [price.abs, 0.1].min : price)
     return "#{'+' if amount.positive?}#{moved} (#{written})" if moved.match?(/[1-9]/)
 
-    # Four decimals can't hold the move of a coin under a cent.
+    # The decimals of a penny stock can't hold a move in its average price.
     change_direction(change) == "unchanged" ? "#{moved} (#{written})" : written
   end
 

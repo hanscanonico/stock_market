@@ -7,11 +7,11 @@ module Assets
     DECIMALS = 4
     SMALL_PRICE_DIGITS = 6
 
+    def self.round(price) = price.round(price.abs < 1 ? SMALL_PRICE_DIGITS - price.exponent : DECIMALS)
+
     def cast(value)
       price = super
-      return price unless price&.finite?
-
-      price.round(price.abs < 1 ? SMALL_PRICE_DIGITS - price.exponent : DECIMALS)
+      price&.finite? ? self.class.round(price) : price
     end
 
     # Rounded when it was written: a screen reads hundreds of thousands of them.

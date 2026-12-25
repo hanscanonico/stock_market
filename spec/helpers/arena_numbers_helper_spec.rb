@@ -61,4 +61,10 @@ RSpec.describe ArenaNumbersHelper do
       expect(french { helper.arena_quantity(BigDecimal("143827.05914")) }).to eq("143 827,0591")
     end
   end
+
+  it "writes a price without its currency, with four digits for one under a cent", :aggregate_failures do
+    expect(%w[1234.5 341.5438 0.34 0.00315733].map { |price| helper.arena_bare_price(BigDecimal(price)) })
+      .to eq(%w[1,234.5 341.5438 0.34 0.003157])
+    expect(french { helper.arena_bare_price(BigDecimal("0.00315733")) }).to eq("0,003157")
+  end
 end

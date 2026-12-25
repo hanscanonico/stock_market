@@ -8,8 +8,16 @@ RSpec.describe ApplicationHelper do
       expect(helper.format_asset_price(BigDecimal("3.81"), "USD")).to eq("$3.81")
     end
 
-    it "shows a penny stock's stored four decimals" do
+    it "shows four decimals under a dollar", :aggregate_failures do
       expect(helper.format_asset_price(BigDecimal("0.0001"), "USD")).to eq("$0.0001")
+      expect(helper.format_asset_price(BigDecimal("0.321573"), "USD")).to eq("$0.3216")
+      expect(helper.format_asset_price(0.05, "USD")).to eq("$0.0500")
+    end
+
+    it "shows four digits of a price that four decimals would cut short", :aggregate_failures do
+      expect(helper.format_asset_price(BigDecimal("0.0502303"), "USD")).to eq("$0.05023")
+      expect(helper.format_asset_price(0.003157325, "EUR")).to eq("€0.003157")
+      expect(helper.format_asset_price(-0.00001234, "USD")).to eq("-$0.00001234")
     end
 
     it "keeps a zero at two decimals" do
