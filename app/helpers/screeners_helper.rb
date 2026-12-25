@@ -6,7 +6,13 @@ module ScreenersHelper
     link_to label,
             screeners_path(request.query_parameters.compact_blank.merge("sort" => sort_key).except("page")),
             class: "sort-link #{'sort-link--active' if is_active}",
-            data: { turbo_frame: "screener_results" }
+            aria: { current: is_active || nil },
+            data: { turbo_frame: "screener_results",
+                    action: "turbo:click->chosen-order#choose", chosen_order_sort_param: sort_key }
+  end
+
+  def sorted_heading(screener, *sort_keys, **, &)
+    tag.th(scope: "col", aria: { sort: ("ascending" if sort_keys.include?(screener.sort)) }, **, &)
   end
 
   def ready_screens_note(session_date, list, values_now: nil)

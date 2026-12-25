@@ -30,7 +30,7 @@
     <%= f.select :sort,
                  Screeners::IndexPage::SORT_OPTIONS.map { |s| [t("screener.form.sort_options.#{s}"), s] },
                  { selected: screener.sort },
-                 class: "form-select" %>
+                 class: "form-select", data: { chosen_order_target: "menu" } %>
   </div>
 
   <%= f.submit t("screener.form.scan"), class: "btn btn-primary is-wide", disabled: screener_scans_remaining == 0 %>
