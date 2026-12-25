@@ -29,11 +29,12 @@ RSpec.describe "Asset AI descriptions" do
       end
     end
 
-    it "uses the description as the meta description" do
+    it "gives the description to search engines as that of the company" do
       visit instrument_path(stock.symbol)
 
-      expect(page).to have_css('meta[name="description"][content^="Apple designs phones and computers."]',
-                               visible: :all)
+      product = all('script[type="application/ld+json"]', visible: :all).map { |tag| JSON.parse(tag.text(:all)) }
+                                                                        .find { |data| data["@type"] == "FinancialProduct" }
+      expect(product["description"]).to start_with("Apple designs phones and computers.")
     end
 
     it "shows the French description on the French URL" do
@@ -86,10 +87,6 @@ RSpec.describe "Asset AI descriptions" do
       visit instrument_path(stock.symbol)
 
       expect(page).to have_no_css(".asset-about")
-      expect(page).to have_css(
-        %(meta[name="description"][content="#{I18n.t('seo.asset.description', name: 'Apple Inc.', symbol: 'AAPL')}"]),
-        visible: :all
-      )
     end
   end
 end

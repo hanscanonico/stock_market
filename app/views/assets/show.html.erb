@@ -1,6 +1,6 @@
 <% set_seo(
-     title: t("seo.asset.title", name: @show.asset.processed_name, symbol: @show.asset.symbol),
-     description: @show.seo_description,
+     title: @show.search_texts.title,
+     description: @show.search_texts.description,
      canonical: instrument_url(@show.asset.symbol)
    ) %>
 <%= json_ld({
@@ -8,7 +8,7 @@
       "@type" => "FinancialProduct",
       "name" => @show.asset.processed_name,
       "url" => instrument_url(@show.asset.symbol),
-      "description" => @show.seo_description
+      "description" => @show.short_about
     }) %>
 <%= breadcrumb_json_ld({ SeoHelper::SITE_NAME => root_url, t("nav.assets") => instruments_url },
                        "#{@show.asset.processed_name} (#{@show.asset.symbol})") %>

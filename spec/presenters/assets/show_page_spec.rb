@@ -316,9 +316,8 @@ RSpec.describe Assets::ShowPage do
         expect(build.about_paragraphs).to be_empty
       end
 
-      it "falls back to the generic SEO description" do
-        expect(build.seo_description)
-          .to eq(I18n.t("seo.asset.description", name: "Apple Inc.", symbol: "AAPL"))
+      it "says what the page shows instead" do
+        expect(build.short_about).to eq(build.search_texts.description)
       end
     end
 
@@ -339,14 +338,14 @@ RSpec.describe Assets::ShowPage do
         expect(build.about_paragraphs).to eq([english_body.split("\n\n").first.strip, "Its price follows demand."])
       end
 
-      it "uses a word-boundary excerpt of it as the SEO description" do
-        seo = build.seo_description
+      it "shortens it at the end of a word" do
+        short = build.short_about
 
-        expect(seo.length).to be <= described_class::SEO_DESCRIPTION_LENGTH
-        expect(seo).to start_with("Apple designs consumer electronics")
-        expect(seo).to end_with("...")
-        expect(seo).not_to include("\n")
-        expect(english_body.squish).to include(seo.delete_suffix("..."))
+        expect(short.length).to be <= described_class::SHORT_ABOUT
+        expect(short).to start_with("Apple designs consumer electronics")
+        expect(short).to end_with("...")
+        expect(short).not_to include("\n")
+        expect(english_body.squish).to include(short.delete_suffix("..."))
       end
     end
   end

@@ -34,6 +34,6 @@ RSpec.describe "Names of commodities in French" do
     visit "/instruments/GC=F"
 
     expect(page).to have_css("h1", exact_text: "Gold GC=F")
-    expect(page).to have_title(/\AGold \(GC=F\)/)
+    expect(page).to have_title(/\AGold Price Today and Chart \(GC=F\)/)
   end
 end

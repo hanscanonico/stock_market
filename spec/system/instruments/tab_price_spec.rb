@@ -7,7 +7,7 @@ RSpec.describe "The price in the tab of an instrument page", :js do
 
   before { create(:stock, symbol: "AAPL", name: "Apple", currency: "USD", current_price: 100, current_price_date: 2.days.ago.to_date) }
 
-  let(:usual) { "Apple (AAPL) - Price & Chart | VantageLedger" }
+  let(:usual) { "Apple (AAPL) | VantageLedger" }
 
   def put_page(hidden:)
     page.execute_script(<<~JS, hidden)

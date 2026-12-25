@@ -12,8 +12,26 @@ en:
       title: "Financial Instruments"
       description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open."
     asset:
-      title: "%{name} (%{symbol}) - Price & Chart"
-      description: "%{name} (%{symbol}) price chart, historical data, and statistics."
+      title:
+        stock: "%{name} (%{symbol}) Stock Price Today and Chart"
+        etf: "%{symbol} Price Today and Chart: %{name}"
+        index: "%{name} (%{symbol}) Today: Level, Chart and Returns"
+        crypto: "%{name} (%{symbol}) Price Today and Chart"
+        commodity: "%{name} Price Today and Chart (%{symbol})"
+        foreign_exchange: "%{symbol} Exchange Rate Today and Chart: %{name}"
+        interest_rate: "%{name} Yield Today (%{symbol}) and Chart"
+        retired: "%{name} (%{symbol}): Price History and Chart"
+        unpriced: "%{name} (%{symbol})"
+      description:
+        stock: "%{name} stock price today, with its change and 52-week range. Chart and returns since %{year}, and a free email alert at your price."
+        etf: "%{symbol} price today, with its change and 52-week range. Chart and returns of the fund since %{year}, and a free email alert at your price."
+        index: "%{name} today: its level, change and 52-week range. Chart and returns since %{year}, and a free email alert at the level you choose."
+        crypto: "%{name} price today in US dollars, with its change and 52-week range. Chart and returns since %{year}, and a free email alert at your price."
+        commodity: "%{name} price today, with its change and 52-week range. Chart and returns since %{year}, and a free email alert at your price."
+        foreign_exchange: "%{symbol} exchange rate today, with its change and 52-week range. Chart and returns since %{year}, and a free email alert at your rate."
+        interest_rate: "%{name} yield today, with its change in points and 52-week range. Chart since %{year}, and a free email alert at the level you choose."
+        retired: "%{name} (%{symbol}) no longer trades. Its price history since %{year}, with its chart and returns."
+        unpriced: "%{name} (%{symbol}): prices are on their way."
     investment_simulation:
       title: "Dollar-Cost Averaging Calculator: Stocks, ETFs and Crypto"
       description: "What would $200 a month in a stock, an ETF or Bitcoin have returned? Work it out from past closing prices, dividends reinvested, and compare two assets."
