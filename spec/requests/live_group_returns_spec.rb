@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "The CAC 40 stocks at current prices" do
+RSpec.describe "The returns of a group at current prices" do
   include ActiveJob::TestHelper
   include ActiveSupport::Testing::TimeHelpers
 
@@ -10,15 +10,15 @@ RSpec.describe "The CAC 40 stocks at current prices" do
 
   before do
     travel_to Time.utc(2026, 12, 23, 15)
-    seed("OR.PA", "L'Oréal S.A.", Date.new(2021, 12, 16) => 80, Date.new(2025, 12, 23) => 90, Date.new(2025, 12, 31) => 100)
-    seed("RNO.PA", "Renault S.A.", Date.new(2025, 12, 31) => 160)
+    seed("OR.PA", "L'Oréal S.A.", { Date.new(2021, 12, 16) => 80, Date.new(2025, 12, 23) => 90, Date.new(2025, 12, 31) => 100 })
+    seed("RNO.PA", "Renault S.A.", { Date.new(2025, 12, 31) => 160 })
   end
 
-  def seed(symbol, name, closes)
-    stock = create(:stock, symbol: symbol, name: name, currency: "EUR")
+  def seed(symbol, name, closes, type: :stock, currency: "EUR")
+    asset = create(type, symbol: symbol, name: name, currency: currency)
     closes = closes.merge(Date.new(2026, 12, 22) => 120)
-    seed_asset_values(stock, closes.keys) { |date, _i| { close: closes.fetch(date) } }
-    stock.refresh_price_cache!
+    seed_asset_values(asset, closes.keys) { |date, _i| { close: closes.fetch(date) } }
+    asset.refresh_price_cache!
   end
 
   def paris(symbol, **attributes)
@@ -43,7 +43,7 @@ RSpec.describe "The CAC 40 stocks at current prices" do
     expect(table).to eq([["L'Oréal S.A.", "€60.00 −50.00% Live", "−40.0%", "−33.3%", "−25%", "—"],
                          ["Renault S.A.", "€180.00 +50.00% Live", "+12.5%", "—", "—", "—"]])
     expect(html.at_css("main").text.squish).to include(
-      "Prices follow the markets while they are open. The others are daily closes, with their date. The stocks stay in the order of the close of Dec 22, 2026.",
+      "Prices follow the markets while they are open. The others are daily closes, with their date. The order is that of the close of Dec 22, 2026.",
       "Since the start of 2026, 1 of 2 stocks has risen. Median return: −13.8%."
     )
   end
@@ -59,8 +59,8 @@ RSpec.describe "The CAC 40 stocks at current prices" do
     publish(paris("OR.PA", price: 126.0), paris("RNO.PA", price: 180.0))
     refresh
 
-    expect(refreshed.keys).to eq(%w[cac40_summary or_pa_row rno_pa_row])
-    expect(refreshed["cac40_summary"].squish).to eq("Since the start of 2026, 2 of 2 stocks have risen. Median return: +19.3%.")
+    expect(refreshed.keys).to eq(%w[group_summary or_pa_row rno_pa_row])
+    expect(refreshed["group_summary"].squish).to eq("Since the start of 2026, 2 of 2 stocks have risen. Median return: +19.3%.")
     expect(refreshed_row("or_pa_row")).to eq(["L'Oréal S.A.", "€126.00 +5.00% Live", "+26.0%", "+40.0%", "+58%", "—"])
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued
@@ -78,11 +78,11 @@ RSpec.describe "The CAC 40 stocks at current prices" do
     get "/fr/cac-40-stocks?period=five_years", headers: { "Sec-Fetch-Dest" => "document" }
 
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("OR.PA", "RNO.PA"), day: false).once
-    expect(html.at_css("#live_cac40")["data-live-quotes-url-value"]).to eq("/fr/live-markets/cac-40-stocks?period=five_years")
+    expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/cac-40-stocks?period=five_years")
 
     publish(paris("OR.PA", price: 126.0), paris("RNO.PA", price: 180.0))
     refresh("/fr/live-markets/cac-40-stocks?period=five_years")
-    expect(refreshed["cac40_summary"]).to match(/En cinq ans, l'unique action a monté|En cinq ans, 1 action sur 1 a monté/)
+    expect(refreshed["group_summary"]).to match(/En cinq ans, l'unique action a monté|En cinq ans, 1 action sur 1 a monté/)
   end
 
   it "keeps the returns of a finished year through the first session of the next", :aggregate_failures do
@@ -105,7 +105,7 @@ RSpec.describe "The CAC 40 stocks at current prices" do
     get "/cac-40-stocks"
 
     expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€126.00 +5.00% Close Dec 23, 2026", "+26.0%"])
-    expect(html.at_css("main").text).to include("in the order of the close of Dec 22, 2026.")
+    expect(html.at_css("main").text).to include("The order is that of the close of Dec 22, 2026.")
   end
 
   it "keeps the newest close of a stock whose session the others don't have yet", :aggregate_failures do
@@ -125,6 +125,78 @@ RSpec.describe "The CAC 40 stocks at current prices" do
     get "/cac-40-stocks"
 
     expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 Close Dec 22, 2026", "+20.0%"])
+  end
+
+  describe "the S&P 500 sectors" do
+    # Up 20% and 50% this year at the last close, beside an index up 20%.
+    before do
+      { "XLK" => [:etf, 100], "XLE" => [:etf, 80], "^SP500TR" => [:index, 100] }.each do |symbol, (type, start)|
+        seed(symbol, symbol, { Date.new(2025, 12, 31) => start }, type: type, currency: "USD")
+      end
+    end
+
+    def new_york(symbol, price) = live_quote(symbol, price: price, previous_close: 120.0)
+
+    it "carries the funds and the index they are compared with", :aggregate_failures do
+      publish(new_york("XLK", 132.0), new_york("XLE", 108.0), new_york("^SP500TR", 126.0))
+      get "/sp-500-sectors"
+
+      expect(table).to eq([["Energy (XLE)", "$108.00 −10.00% Live", "+35.0%", "—", "—", "—"],
+                           ["Technology (XLK)", "$132.00 +10.00% Live", "+32.0%", "—", "—", "—"]])
+      expect(html.at_css("main").text.squish).to include(
+        "The order is that of the close of Dec 22, 2026.",
+        "Since the start of 2026, 2 of 2 sectors have beaten the S&P 500, which has returned +26.0%."
+      )
+    end
+
+    it "asks for the index too, and keeps the sentence until it is in", :aggregate_failures do
+      publish(new_york("XLK", 132.0), new_york("XLE", 108.0))
+      get "/fr/sp-500-sectors?period=year", headers: { "Sec-Fetch-Dest" => "document" }
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["^SP500TR"], day: false).once
+      expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/sp-500-sectors?period=year")
+
+      refresh("/live-markets/sp-500-sectors")
+      expect(refreshed.keys).to eq(%w[xle_row xlk_row])
+      publish(new_york("^SP500TR", 144.0))
+      refresh("/live-markets/sp-500-sectors")
+      expect(refreshed["group_summary"].squish)
+        .to eq("Since the start of 2026, none of the 2 sectors has beaten the S&amp;P 500, which has returned +44.0%.")
+    end
+  end
+
+  context "with the sectors and their index at the prices of two days" do
+    before do
+      { "XLK" => 100, "XLE" => 80, "^SP500TR" => 96 }.each do |symbol, start|
+        seed(symbol, symbol, { Date.new(2025, 12, 31) => start }, type: symbol.start_with?("^") ? :index : :etf, currency: "USD")
+      end
+      publish(live_quote("XLK", price: 132.0, previous_close: 120.0), live_quote("XLE", price: 108.0, previous_close: 120.0),
+              asked: %w[XLK XLE ^SP500TR])
+    end
+
+    let(:at_the_close) do
+      "Since the start of 2026, 1 of 2 sectors has beaten the S&P 500, which has returned +25.0%. " \
+        "These figures are those of the close of Dec 22, 2026."
+    end
+
+    it "compares them at the last closes, and says so", :aggregate_failures do
+      get "/sp-500-sectors"
+      expect(table.map(&:third)).to eq(%w[+35.0% +32.0%])
+      expect(html.at_css("#group_summary").text.squish).to eq(at_the_close)
+
+      refresh("/live-markets/sp-500-sectors")
+      expect(refreshed.keys).to eq(%w[xle_row xlk_row])
+    end
+
+    it "refreshes the rows without a return of the index for the period", :aggregate_failures do
+      Asset.find_by!(symbol: "^SP500TR").asset_values.where(date: ..Date.new(2025, 12, 31)).delete_all
+      publish(live_quote("^SP500TR", price: 132.0, previous_close: 120.0))
+      get "/sp-500-sectors"
+      expect(html.at_css("#group_summary")).to be_nil
+
+      refresh("/live-markets/sp-500-sectors")
+      expect(response).to have_http_status(:ok)
+      expect(refreshed.keys).to eq(%w[xle_row xlk_row])
+    end
   end
 
   context "with the current prices switched off" do

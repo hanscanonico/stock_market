@@ -14,6 +14,7 @@ fr:
       zero: "aucun des %{total} secteurs n'a battu le S&P 500"
       one: "%{count} secteur sur %{total} a battu le S&P 500"
       other: "%{count} secteurs sur %{total} ont battu le S&P 500"
+    compared_at_close: "Ces chiffres sont ceux de la clôture du %{date}."
     summary:
       year_to_date: "Depuis le début de %{year}, %{ahead}, dont la performance est de %{benchmark}."
       year: "En un an, %{ahead}, dont la performance est de %{benchmark}."

@@ -7,6 +7,7 @@ class LiveQuotesController < ApplicationController
 
   INDEX_STUDIES = [AverageCrosses::IndexPage, DailyMoves::IndexPage, Extremes::IndexPage]
                   .index_by { |page| page::STUDY }.freeze
+  GROUPS = [Cac40Stocks::IndexPage, Sectors::IndexPage].index_by { |page| page::GROUP }.freeze
 
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
   before_action :members_only, only: :alerts
@@ -104,8 +105,8 @@ class LiveQuotesController < ApplicationController
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 
-  def cac40_stocks
-    @page = Cac40Stocks::IndexPage.build(period: params[:period])
+  def group_returns
+    @page = GROUPS.fetch(params.expect(:group)).build(period: params[:period])
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 

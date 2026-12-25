@@ -31,6 +31,9 @@ module GroupReturns
 
     def compared = changes.size
 
+    # Whether the sentence above the table has something to say.
+    def summary? = compared.positive?
+
     def median = Median.of(changes)
 
     private
@@ -42,7 +45,8 @@ module GroupReturns
 
     def symbols = members::SYMBOLS
     def changes = @changes ||= member_rows.filter_map { |row| row.returns[period] }
-    def member_rows = result.rows
+    def member_rows = priced_rows
+    def priced_rows = result.rows
 
     def result
       @result ||= Assets::GroupReturnsService.call(symbols: symbols)

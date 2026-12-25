@@ -15,6 +15,9 @@ module GroupReturns
     # Nil for an asset that stays on its last close.
     def price_of(symbol) = @prices[symbol]
 
+    # Whether the newest prices are all of one day, or all stay on the last closes.
+    def same_day? = @list.symbols.map { |symbol| price_of(symbol)&.date }.uniq.size < 2
+
     def carried(row)
       return row unless (price = price_of(row.symbol)&.price&.to_f)
 

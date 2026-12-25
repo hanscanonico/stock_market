@@ -5,19 +5,19 @@
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("cac40_stocks.title", year: @page.year) %></h1>
   <% if @page.session_date %>
-    <p class="text-muted text-sm mt-1"><%= cac40_prices_note(@page) %></p>
+    <p class="text-muted text-sm mt-1"><%= group_prices_note(@page) %></p>
     <% @page.years.each do |year| %>
       <p class="mt-2"><%= link_to t("cac40_periods.title", period: year), cac40_year_path(year) %></p>
     <% end %>
-    <% if @page.compared.positive? %>
-      <p class="mt-4" id="cac40_summary"><%= render "cac40_stocks/summary", page: @page %></p>
+    <% if @page.summary? %>
+      <p class="mt-4" id="group_summary"><%= render @page.summary, page: @page %></p>
     <% end %>
 
-    <%= tag.div(**live_cac40_attributes(@page)) do %>
+    <%= tag.div(**live_group_attributes(@page)) do %>
       <%= render "group_returns/table", page: @page %>
     <% end %>
 
-    <p class="text-muted text-sm mt-6"><%= t("cac40_stocks.method") %></p>
+    <p class="text-muted text-sm mt-6"><%= t("cac40_stocks.method") %> <%= t("group_returns.ex_dividend") if @page.now %></p>
     <p class="text-muted text-sm mt-2">
       <%= t("cac40_stocks.members", date: l(@page.checked_on, format: :session)) %>
       <% if @page.missing_count.positive? %><%= t("cac40_stocks.missing", count: @page.missing_count) %><% end %>
