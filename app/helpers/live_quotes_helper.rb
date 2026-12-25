@@ -104,10 +104,10 @@ module LiveQuotesHelper
   # +text+ as it is for a price that stays on its last close: +live+ is nil.
   def listed_price(live, text, **) = live ? live_price(live, text: text, **) : text
 
-  # The year is only worth its room if it isn't this one.
+  # The year takes room, and the last closes of December do without it in January.
   def listed_close(date)
-    format = date.year == Date.current.year ? t("live_quotes.short_date") : t("live_quotes.short_date_and_year")
-    t("live_quotes.status.daily", date: l(date, format: format))
+    recent = date.year == Date.current.year || date > Date.current << 6
+    t("live_quotes.status.daily", date: l(date, format: t("live_quotes.short_date#{'_and_year' unless recent}")))
   end
 
   def extended_session(extended) = t("live_quotes.listed_session.#{extended.session}")

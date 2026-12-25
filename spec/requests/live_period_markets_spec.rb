@@ -116,7 +116,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(live_quote("BTC-USD", price: 96_000.0, zone: "UTC", opens_at: Time.utc(2027), closes_at: Time.utc(2027, 1, 2)))
     get "/markets/2026"
 
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$48,000.00 Close Dec 22, 2026", "▼ −40.0%"]])
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$48,000.00 Close Dec 22", "▼ −40.0%"]])
   end
 
   it "keeps a finished year on its closes, and stops an open page", :aggregate_failures do

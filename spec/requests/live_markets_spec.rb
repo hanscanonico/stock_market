@@ -50,12 +50,12 @@ RSpec.describe "Live markets" do
     expect(strip("/fr/live-markets").first(2)).to eq(["CAC 40 101.00 +1.00% En direct", "S&P 500 100.00 +1.50% Clôture 22 déc."])
   end
 
-  it "gives the year of last year's closes, like the list below it", :aggregate_failures do
+  it "leaves the year out of the last closes of December, like the list below it", :aggregate_failures do
     travel_to Time.utc(2027, 1, 2, 12)
     get "/"
 
-    expect(response.parsed_body.at_css(".market-strip-item").text.squish).to end_with("Close Dec 22, 2026")
-    expect(response.parsed_body.at_css("tbody .asset-table-price-date").text.squish).to eq("Close Dec 22, 2026")
+    expect(response.parsed_body.at_css(".market-strip-item").text.squish).to end_with("Close Dec 22")
+    expect(response.parsed_body.at_css("tbody .asset-table-price-date").text.squish).to eq("Close Dec 22")
   end
 
   it "asks for all the prices it lacks at once, and comes back soon", :aggregate_failures do
