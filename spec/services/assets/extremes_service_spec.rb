@@ -32,13 +32,14 @@ RSpec.describe Assets::ExtremesService do
     expect(weeks.best).to be_empty
   end
 
-  it "ranks a month and a year once a later close shows they are over", :aggregate_failures do
-    month_ends = (0..13).map { |months| (Date.new(2023, 12, 1) >> months).end_of_month }
-    seed(month_ends.index_with(100).merge(Date.new(2024, 11, 30) => 150, Date.new(2024, 12, 31) => 120, Date.new(2025, 1, 31) => 60))
-    periods = result.periods
+  it "ranks a month and a year from their last session on", :aggregate_failures do
+    month_ends = (0..12).map { |months| (Date.new(2023, 12, 1) >> months).end_of_month }
+    seed(month_ends.index_with(100).merge(Date.new(2024, 11, 30) => 150, Date.new(2024, 12, 31) => 120, Date.new(2025, 1, 30) => 60))
+    expect(moves(result.periods.fetch(:year).best)).to eq([["2024-12-31", 20.0]])
+    expect(moves(result.periods.fetch(:month).worst)).to eq([["2024-12-31", -20.0]])
 
-    expect(moves(periods.fetch(:year).best)).to eq([["2024-12-31", 20.0]])
-    expect(moves(periods.fetch(:month).worst)).to eq([["2024-12-31", -20.0]])
+    seed_asset_values(Asset.find_by!(symbol: "^GSPC"), [Date.new(2025, 1, 31)]) { { open: 60, close: 60 } }
+    expect(moves(result.periods.fetch(:month).worst)).to eq([["2025-01-31", -50.0], ["2024-12-31", -20.0]])
   end
 
   it "measures a year from the official close of a last session that the price source lacks" do

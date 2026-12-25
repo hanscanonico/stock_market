@@ -5,9 +5,10 @@ module HalfYearsHelper
     [half_year_summers_text(index), half_year_recent_text(index)].compact
   end
 
-  def half_year_so_far_text(index, so_far)
-    t("half_years.current_html", from: l(index.current.last_month << 5, format: "%B %Y"),
-                                 to: l(index.current.last_month, format: "%B %Y"), **so_far_texts(so_far))
+  def half_year_so_far_text(so_far)
+    last_month = Assets::HalfYearsService.last_month_of_half(so_far.date)
+    t("half_years.current_html", from: l(last_month << 5, format: "%B %Y"), to: l(last_month, format: "%B %Y"),
+                                 **so_far_texts(so_far))
   end
 
   def half_year_all_year_text(index)

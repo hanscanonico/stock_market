@@ -12,7 +12,7 @@ RSpec.describe Assets::CalendarMonthsService do
   it "sums up each month of the calendar, over all years and the last twenty", :aggregate_failures do
     # Every January loses 10% for the first two years, then gains 10%; every other month is flat.
     path = (1..22).reduce([100.0]) { |bars, year| bars + ([bars.last * (year < 3 ? 0.9 : 1.1)] * 12) }
-    closes(month_ends(Date.new(2000, 12, 1), *path, path.last))
+    closes(month_ends(Date.new(2000, 12, 1), *path))
     january = result.months[1]
 
     expect(january.all_years.to_h).to match(total: 22, rise_share: be_within(0.01).of(90.91), average: be_within(0.01).of(8.18))
@@ -28,7 +28,7 @@ RSpec.describe Assets::CalendarMonthsService do
   end
 
   it "leaves out the month still under way, and one whose last sessions are missing", :aggregate_failures do
-    bars = month_ends(Date.new(2020, 1, 1), *([100.0] * 15))
+    bars = month_ends(Date.new(2020, 1, 1), *([100.0] * 14)).merge(Date.new(2021, 3, 30) => 100.0)
     bars.delete(Date.new(2020, 6, 30))
     closes(bars.merge(Date.new(2020, 6, 20) => 100.0, Date.new(2020, 7, 15) => 100.0))
 
@@ -61,7 +61,7 @@ RSpec.describe Assets::CalendarMonthsService do
 
   it "has no result without an asset or without a year of finished months", :aggregate_failures do
     expect(result).to be_nil
-    closes(month_ends(Date.new(2020, 1, 1), *([100.0] * 13)))
+    closes(month_ends(Date.new(2020, 1, 1), *([100.0] * 12)))
     expect(result).to be_nil
   end
 

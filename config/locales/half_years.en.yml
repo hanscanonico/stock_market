@@ -31,6 +31,6 @@ en:
       cac40: "French companies pay most of their dividends from April to July. Dividends aren't counted here, and an index falls by the amount paid, so the CAC 40 did better from May to October for someone who received them than this table says."
     reading:
       title: "How to read these tables"
-      halves: "May to October runs from the last close of April to the last close of October, and November to April from there to the last close of April. The half under way joins the counts once the next one has begun."
+      halves: "May to October runs from the last close of April to the last close of October, and November to April from there to the last close of April. The half under way joins the counts once it is over."
       amounts: "The amounts are for money invested in only one half of each year. They leave out dividends, interest earned while out of the index, fees and taxes."
       tendency: "The weaker average from May to October is a past tendency, not a rule. Many of the years from May to October ended higher, and some of the worst falls came between November and April."

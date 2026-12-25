@@ -26,6 +26,7 @@ module Assets
       bars = closes_since_last_hole(asset)
       return if bars.empty?
 
+      @month_ends = month_ends(bars)
       @closes = quarter_closes(bars)
       Result.new(last_date: bars.last.first, quarters: quarters, years: years) if quarters.any?
     end
@@ -33,7 +34,7 @@ module Assets
     # By the last month of each quarter.
     def quarter_closes(bars)
       date, close = bars.last
-      finished = month_ends(bars).select { |month, _| (month.month % 3).zero? }
+      finished = @month_ends.select { |month, _| (month.month % 3).zero? }
       finished.merge(date.end_of_quarter.beginning_of_month => close)
     end
 
@@ -43,7 +44,7 @@ module Assets
         next unless before
 
         Quarter.new(year: month.year, number: month.month / 3, change: change_percent(before, close),
-                    complete: month != current_month)
+                    complete: @month_ends.key?(month))
       end
     end
 

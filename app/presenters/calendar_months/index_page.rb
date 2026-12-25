@@ -11,7 +11,7 @@ module CalendarMonths
       def average(month) = averages.fetch(month)
       def rally_in(year) = result.rallies[year]
       def rally_over(years) = ChangeSummary.of(result.rallies.values_at(*years).compact)
-      def month_so_far(live) = LiveQuotes::PeriodSoFar.month_of(result.month_under_way, live)
+      def month_so_far(live) = LiveQuotes::PeriodSoFar.newest_of(result.month_under_way, live)
       def rally_so_far(live) = LiveQuotes::PeriodSoFar.of(result.rally_under_way, live)
 
       private

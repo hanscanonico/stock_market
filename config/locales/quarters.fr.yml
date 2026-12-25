@@ -38,5 +38,5 @@ fr:
       cac40: "Nos clôtures du CAC 40 commencent en mars 1990 : le tableau démarre donc au deuxième trimestre de cette année-là."
     reading:
       title: "Bien lire ces tableaux"
-      changes: "Un trimestre va de la dernière clôture du trimestre précédent à sa propre dernière clôture, et une année part de la dernière clôture de l'année d'avant. Le dernier trimestre entre dans les moyennes une fois le suivant commencé."
+      changes: "Un trimestre va de la dernière clôture du trimestre précédent à sa propre dernière clôture, et une année part de la dernière clôture de l'année d'avant. Le trimestre en cours entre dans les moyennes une fois terminé."
       tendency: "Ce sont des tendances, pas une prévision : un trimestre souvent en hausse peut aussi connaître de très fortes baisses."

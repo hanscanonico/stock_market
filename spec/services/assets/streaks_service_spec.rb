@@ -53,11 +53,22 @@ RSpec.describe Assets::StreaksService do
     expect(unit(:day).current).to be_nil
   end
 
-  it "counts a month once a later close shows that it is over", :aggregate_failures do
-    seed_months(100, 110, 120, 90, 200)
-
+  it "counts a month from its last session on, a Friday here", :aggregate_failures do
+    seed_months(100, 110, 120, 90)
     expect(summaries(unit(:month).rises)).to eq([[1, 2, "2025-03-31", 20.0]])
     expect(summary(unit(:month).current)).to eq([-1, 1, "2025-04-30", -25.0])
+
+    asset = Asset.find_by!(symbol: "^GSPC")
+    [Date.new(2025, 5, 29), Date.new(2025, 5, 30)].zip(%w[2025-04-30 2025-05-30]).each do |day, last_month_end|
+      seed_asset_values(asset, [day]) { { open: 45, close: 45 } }
+      expect(unit(:month).current.last_date.iso8601).to eq(last_month_end)
+    end
+  end
+
+  it "counts a week cut short by a holiday from its last session on" do
+    seed([18, 21, 22, 23, 24].zip([100, 101, 102, 103, 110]).to_h { |day, close| [Date.new(2026, 12, day), close] })
+
+    expect(summary(unit(:week).current)).to eq([1, 1, "2026-12-24", 10.0])
   end
 
   it "counts a week from one last close to the next" do

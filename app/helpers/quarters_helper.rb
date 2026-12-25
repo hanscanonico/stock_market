@@ -11,8 +11,8 @@ module QuartersHelper
     facts
   end
 
-  def quarter_so_far_text(index, so_far)
-    t("quarters.latest_html", name: quarter_name(index.latest), **so_far_texts(so_far))
+  def quarter_so_far_text(so_far)
+    t("quarters.latest_html", name: quarter_and_year(so_far.date), **so_far_texts(so_far))
   end
 
   # The asterisk is explained under the table.

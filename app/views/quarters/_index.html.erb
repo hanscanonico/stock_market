@@ -54,5 +54,7 @@
     </tbody>
   </table>
 </div>
-<p class="text-muted text-sm mt-2"><%= t("quarters.asterisk", date: l(index.last_date, format: :session)) %></p>
+<% if index.unfinished? %>
+  <p class="text-muted text-sm mt-2"><%= t("quarters.asterisk", date: l(index.last_date, format: :session)) %></p>
+<% end %>
 <p class="mt-2"><%= t("quarters.notes.#{index.key}") %></p>

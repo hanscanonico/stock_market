@@ -34,6 +34,12 @@ RSpec.describe Assets::QuartersService do
     end
   end
 
+  it "completes a quarter with its last session" do
+    seed("2023-12-29" => 100, "2024-01-15" => 100, "2024-02-15" => 100, "2024-03-15" => 105, "2024-03-29" => 110)
+
+    expect(quarters).to eq([[2024, 1, 10, true]])
+  end
+
   it "leaves out a quarter whose last days are missing, and the one after it" do
     seed("2023-12-29" => 100, "2024-01-31" => 100, "2024-02-29" => 100, "2024-03-20" => 100, "2024-04-10" => 100, "2024-05-10" => 100,
          "2024-06-10" => 100, "2024-06-28" => 100, "2024-07-26" => 105)

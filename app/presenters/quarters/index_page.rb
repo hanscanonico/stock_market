@@ -21,13 +21,7 @@ module Quarters
     Index = Data.define(:key, :name, :symbol, :since, :result) do
       delegate :last_date, to: :result
 
-      def latest = quarters.reject(&:complete).last
-
-      def so_far(live)
-        return unless latest
-
-        LiveQuotes::PeriodSoFar.new(change: latest.change, as_of: last_date, last_day: latest.last_day, live: live)
-      end
+      def so_far(live) = LiveQuotes::PeriodSoFar.newest_of(latest, live)
 
       def complete = quarters.select(&:complete)
       def rise_share = ChangeSummary.of(complete.map(&:change)).rise_share
@@ -38,12 +32,25 @@ module Quarters
         by_year = quarters.group_by(&:year)
         result.years.slice(*by_year.keys).sort.reverse.map do |year, change|
           Year.new(number: year, quarters: by_year.fetch(year).index_by(&:number).values_at(*NUMBERS),
-                   change: change, complete: year < last_date.year)
+                   change: change, complete: year < last_date.year || fourth_complete?(by_year.fetch(year)))
         end
       end
 
+      def unfinished? = !years.all?(&:complete)
+
       private
 
+      # That of the last close.
+      def latest
+        last_day = last_date.end_of_quarter
+        quarter = quarters.find { |candidate| candidate.last_day == last_day }
+        return unless quarter
+
+        PeriodUnderWay.new(first_day: last_day.beginning_of_quarter, last_day: last_day, change: quarter.change,
+                           as_of: last_date)
+      end
+
+      def fourth_complete?(quarters) = quarters.any? { |quarter| quarter.number == 4 && quarter.complete }
       def quarters = result.quarters.select { |quarter| quarter.year >= since }
     end
 
