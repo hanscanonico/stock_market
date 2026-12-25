@@ -2,67 +2,58 @@
 
 require "rails_helper"
 
-RSpec.describe "Investment simulation chart on a phone", :js do
-  let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+RSpec.describe "The investment simulator on a phone", :js do
   let(:dates) { (2.years.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) } }
 
   before do
     driven_by(:selenium_chrome_headless)
-    seed_asset_values(stock, dates) { |_date, i| { open: 100.0 + i, close: 100.0 + i } }
-  end
-
-  # Selenium reuses one browser across examples, so the viewport and a dismissed banner must not leak.
-  after do
-    page.execute_script("localStorage.clear()")
-    clear_emulated_width
-  end
-
-  def chart_fits_its_card?
-    page.evaluate_script(<<~JS)
-      (() => {
-        const container = document.querySelector(".chart-container").getBoundingClientRect()
-        const body = document.querySelector(".chart-body").getBoundingClientRect()
-        return body.height > 0 && body.bottom <= container.bottom
-      })()
-    JS
-  end
-
-  it "keeps each figure of the French details apart from its label, inside the card", :aggregate_failures do
-    emulate_width(320)
-    visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: 1.year.ago.to_date.to_s, locale: :fr)
-
-    rows = page.evaluate_script(<<~JS)
-      [...document.querySelectorAll(".detail-row")].map((row) => {
-        const [label, value] = [...row.children].map((part) => part.getBoundingClientRect())
-        return { gap: value.left - label.right, overflow: row.scrollWidth - row.clientWidth }
-      })
-    JS
-    expect(rows.size).to eq(5)
-    expect(rows).to all(include("gap" => be > 8, "overflow" => be <= 0))
-  end
-
-  [390, 360].each do |width|
-    context "with a #{width} px wide screen" do
-      before { emulate_width(width) }
-
-      it "shows the banner text beside its dismiss button until it is dismissed", :aggregate_failures do
-        visit investment_simulations_path
-
-        text = find(".seo-banner-subtitle")
-        dismiss = find(".seo-banner-dismiss")
-        expect(dismiss.rect.y).to eq(text.rect.y)
-        expect(dismiss.rect.x).to be >= text.rect.x + text.rect.width
-
-        dismiss.click
-        expect(page).to have_no_css(".seo-banner")
-      end
-
-      it "shows the whole growth chart inside its card, readable", :aggregate_failures do
-        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: 1.year.ago.to_date.to_s)
-
-        expect(price_plot_height).to be >= 200
-        expect(chart_fits_its_card?).to be(true)
-      end
+    accept_cookie_consent
+    { create(:stock, symbol: "BRK-B", name: "Berkshire Hathaway Inc. Class B") => 500.0,
+      create(:crypto, symbol: "BTC-USD", name: "Bitcoin") => 100_000.0 }.each do |asset, price|
+      seed_asset_values(asset, dates) { |_date, i| { close: price + i } }
     end
+  end
+
+  after { clear_emulated_width }
+
+  def simulate(**params)
+    visit investment_simulations_path(asset_symbol: "BRK-B", amount: 9_000, start_date: 1.year.ago.to_date.to_s, **params)
+    expect(page).to have_css(".simulation-outcome")
+  end
+
+  [{}, { comparison_asset_symbol: "BTC-USD" }].each do |compared|
+    it "keeps #{compared.any? ? 'both assets' : 'the figures'} of a French result inside a small screen", :aggregate_failures do
+      emulate_width(320)
+      simulate(locale: :fr, **compared)
+
+      expect(page_overflow).to eq(0)
+      figures = page.evaluate_script(<<~JS)
+        [...document.querySelectorAll(".key-figure, .compare-table tr")].map((row) => {
+          const boxes = [...row.children].map((part) => part.getBoundingClientRect())
+          return { fits: boxes.every((box) => box.right <= innerWidth), cut: row.scrollWidth - row.clientWidth }
+        })
+      JS
+      expect(figures.size).to be >= 4
+      expect(figures).to all(eq("fits" => true, "cut" => 0))
+    end
+  end
+
+  it "shows the whole growth chart inside its card, readable", :aggregate_failures do
+    emulate_width(360)
+    simulate
+
+    expect(price_plot_height).to be >= 200
+    expect(find(".chart-body").rect.then { |body| body.y + body.height })
+      .to be <= find(".chart-container").rect.then { |card| card.y + card.height }
+  end
+
+  it "asks for a date and an amount in fields that an iPhone doesn't zoom in on" do
+    emulate_width(390)
+    visit investment_simulations_path
+
+    sizes = page.evaluate_script(<<~JS)
+      [...document.querySelectorAll(".simulation-form :is(input, .ts-control)")].map((field) => parseFloat(getComputedStyle(field).fontSize))
+    JS
+    expect(sizes).to all(be >= 16)
   end
 end

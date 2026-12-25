@@ -134,7 +134,7 @@ RSpec.describe "Instrument page front-end dependencies", :js do
       visit investment_simulations_path(asset_symbol: index.symbol, amount: 100, frequency: "monthly",
                                         start_date: 50.days.ago.to_date, end_date: Date.current)
 
-      expect(page).to have_css(".simulation-chart-card .chart-status.is-error",
+      expect(page).to have_css(".simulation-result .chart-status.is-error",
                                text: I18n.t("shared.chart.load_failed"), wait: 10)
     end
   end

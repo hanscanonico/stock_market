@@ -1,0 +1,23 @@
+<% if @sim.error %>
+  <p class="alert alert-error m-0" role="alert"><%= simulation_error(@sim) %></p>
+<% elsif @sim.result %>
+  <%= tag.div(**live_simulation_attributes(@sim)) do %>
+    <div id="simulation_outcome" data-announcer-target="news"><%= render "outcome", sim: @sim %></div>
+    <% if @sim.left_out %>
+      <p class="alert alert-info"><%= t("investment_simulations.notes.left_out", name: @sim.left_out.common_name) %></p>
+    <% elsif @sim.second_refused? %>
+      <p class="alert alert-info"><%= t("investment_simulations.notes.second_refused") %></p>
+    <% end %>
+    <% if @sim.drawn? %>
+      <%= render "shared/chart", chart_data: @sim.chart_data, chart_options: @sim.chart_options, chart_label: @sim.chart_label,
+                                 caption: @sim.chart_units %>
+    <% end %>
+    <div id="simulation_figures"><%= render "figures", sim: @sim %></div>
+    <% if @sim.two_currencies? %>
+      <p class="text-sm text-muted"><%= t("investment_simulations.notes.two_currencies") %></p>
+    <% end %>
+    <% if @sim.futures? %>
+      <p class="text-sm text-muted"><%= t("investment_simulations.notes.futures") %></p>
+    <% end %>
+  <% end %>
+<% end %>

@@ -43,13 +43,10 @@ module Rack
       req.ip if req.posts_to?("/push_subscription")
     end
 
-    # Server-side backstop to the client-controlled cookie limit; the params mirror
-    # Investments::SimulationPage#performing_simulation?.
+    # Server-side backstop to the client-controlled cookie limit, for what Investments::SimulationPage#asked? tells.
     throttle("simulations/ip", limit: 10, period: 1.minute) do |req|
-      if req.reads?("/investment_simulations") &&
-         req.params.values_at("asset_symbol", "amount", "start_date").all?(&:present?)
-        req.ip
-      end
+      req.ip if req.reads?("/investment_simulations") &&
+                Investments::SimulationPage::PARAMS.any? { |param| req.params.key?(param.to_s) }
     end
 
     # A year of an indicator is worked out for each period typed.

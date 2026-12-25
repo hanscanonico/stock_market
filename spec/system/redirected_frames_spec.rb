@@ -50,7 +50,7 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
 
   it "opens the sign-in page for a visitor whose day's simulations ran out while the page was open", :aggregate_failures do
     visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
-    expect(page).to have_css(".simulation-results-card")
+    expect(page).to have_css(".simulation-outcome")
     stub_const("Entitlement::GUEST_DAILY_SIMULATIONS", 0)
     click_button "Calculate"
 

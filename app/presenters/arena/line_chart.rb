@@ -15,8 +15,6 @@ module Arena
     MONEY = { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }.freeze
     PERCENT = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }.freeze
 
-    LOCALES = { en: "en-US", fr: "fr-FR" }.freeze
-
     module_function
 
     def color_for(strategy_key)
@@ -47,7 +45,7 @@ module Arena
     end
 
     def options(format, y_axis: {})
-      { locale: LOCALES.fetch(I18n.locale), scales: { y: { ticks: { format: format } }.merge(y_axis) } }
+      { locale: Charts::NumberFormat::LOCALES.fetch(I18n.locale), scales: { y: { ticks: { format: format } }.merge(y_axis) } }
     end
   end
 end

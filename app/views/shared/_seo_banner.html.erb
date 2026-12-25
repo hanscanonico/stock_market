@@ -1,9 +1,0 @@
-<%# key: the localStorage key that remembers the dismissal, unique per banner %>
-<section class="seo-banner" data-controller="dismissible" data-dismissible-key-value="<%= key %>">
-  <div class="container">
-    <div class="seo-banner-text">
-      <p class="seo-banner-subtitle"><%= text %></p>
-    </div>
-    <button class="seo-banner-dismiss" data-action="dismissible#dismiss" aria-label="<%= t("common.dismiss") %>">&#x2715;</button>
-  </div>
-</section>

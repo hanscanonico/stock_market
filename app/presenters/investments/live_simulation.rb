@@ -5,32 +5,42 @@ module Investments
   class LiveSimulation
     include SimulationFigures
 
-    Holding = Data.define(:symbol, :invested, :shares, :splits) do
-      def position_at(price) = Position.new(invested: invested.to_d, shares: shares.to_d, price: price)
+    Holding = Data.define(:symbol, :invested, :shares, :purchases, :started_on, :splits) do
+      def figures_at(price)
+        { **Position.new(invested: invested.to_d, shares: shares.to_d, price: price).figures,
+          investment_count: purchases, start_date: Date.iso8601(started_on) }
+      end
     end
 
-    def self.verifier = Rails.application.message_verifier("live_simulation")
+    def self.verifier = Rails.application.message_verifier("simulation_holdings")
 
-    # +results+ are pairs of an asset and its result. As floats, the numbers could round a cent away from the page's.
-    def self.sign(results)
-      verifier.generate(results.map do |asset, result|
-        position = result[:position]
-        [asset.symbol, position.invested.to_s, position.shares.to_s, asset.asset_values.splits.count]
-      end)
+    # As floats, the numbers could round a cent away from the page's.
+    def self.sign(page)
+      holdings = page.sides.map do |side|
+        position, purchases, started_on = side.result.values_at(:position, :investment_count, :start_date)
+        [side.asset.symbol, position.invested.to_s, position.shares.to_s, purchases, started_on.iso8601,
+         side.asset.asset_values.splits.count]
+      end
+      verifier.generate([page.amount.to_s, page.frequency, holdings])
     end
 
     # Nil once a split is stored, whatever its day: a share is no longer what it was.
     def self.build(signed)
-      holdings = verifier.verified(signed)&.map { |values| Holding.new(*values) }
-      new(holdings).then { |simulation| simulation if simulation.still_held? } if holdings
+      amount, frequency, holdings = verifier.verified(signed)
+      return unless holdings
+
+      simulation = new(amount: amount.to_d, frequency: frequency, holdings: holdings.map { Holding.new(*it) })
+      simulation if simulation.still_held?
     end
 
-    attr_reader :live_prices
+    attr_reader :amount, :frequency, :live_prices
 
-    def initialize(holdings)
+    def initialize(amount:, frequency:, holdings:)
+      @amount = amount
+      @frequency = frequency
       @holdings = holdings
       @assets = Asset.where(symbol: holdings.map(&:symbol)).index_by(&:symbol).values_at(*holdings.map(&:symbol))
-      @live_prices = LiveQuotes::PriceList.new(@assets.compact.uniq, extended_hours: false)
+      @live_prices = LiveQuotes::PriceList.new(@assets.compact, extended_hours: false)
     end
 
     def still_held?
@@ -38,6 +48,9 @@ module Investments
         asset&.current_price && asset.asset_values.splits.count == holding.splits
       end
     end
+
+    # Only those that run up to today are followed.
+    def ended_on = nil
 
     def asset = @assets.first
     def comparison_asset = @assets.second
@@ -47,8 +60,7 @@ module Investments
 
     def figures(index)
       live = live_prices.price_of(@assets[index])
-      price = live.ahead_of_closes? ? live.price : live.asset.current_price
-      { final_price: price, **@holdings[index].position_at(price).figures }
+      @holdings[index].figures_at(live.ahead_of_closes? ? live.price : live.asset.current_price)
     end
   end
 end

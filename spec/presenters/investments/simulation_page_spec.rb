@@ -3,216 +3,190 @@
 require "rails_helper"
 
 RSpec.describe Investments::SimulationPage do
+  include ActiveSupport::Testing::TimeHelpers
+
   def build_page(**params) = described_class.build(params: ActionController::Parameters.new(params))
 
-  describe "parsed inputs" do
-    it "coerces amount to a float and defaults frequency to monthly" do
-      page = build_page(amount: "150.5")
+  describe "the example that the page opens on" do
+    let(:spy) { create(:etf, symbol: "SPY") }
 
-      expect(page.amount).to eq(150.5)
-      expect(page.frequency).to eq("monthly")
+    before do
+      travel_to Time.utc(2026, 12, 23, 17)
+      seed_asset_values(spy, Array.new(4) { |i| Date.new(2026, 9, 22) >> i }) { |_date, i| { close: i == 3 ? 200.0 : 100.0 } }
     end
 
-    it "passes through a provided frequency" do
+    it "puts $200 a month in SPY over ten years, and is no simulation of the visitor's", :aggregate_failures do
+      page = build_page
+
+      expect(page).to have_attributes(asked?: false, error: nil, asset: spy, comparison_asset: nil, amount: 200.0,
+                                      frequency: "monthly", start_date: Date.new(2016, 12, 23), ended_on: nil)
+      expect(page.result).to include(investment_count: 3, total_invested: 600.0, final_value: 1_200.0)
+    end
+
+    it "stands in for what an address leaves out" do
+      page = build_page(amount: "100")
+
+      expect(page).to have_attributes(asked?: true, error: nil, asset: spy, start_date: Date.new(2016, 12, 23))
+      expect(page.result).to include(total_invested: 300.0)
+    end
+
+    it "is worked out once, then follows the current price", :aggregate_failures do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      Flipper.enable(:live_quotes)
+      allow(Investments::SimulationCalculatorService).to receive(:call).and_call_original
+      spy.update!(last_synced_at: Time.current)
+      expect(build_page.result).to include(final_value: 1_200.0)
+
+      quote = LiveQuotes::Quote.new(symbol: "SPY", price: 150.0, previous_close: 200.0, at: Time.current, zone: "America/New_York",
+                                    opens_at: 1.hour.ago, closes_at: 1.hour.from_now, fetched_at: Time.current, points: [], drawn_at: Time.current)
+      LiveQuotes::Board.write([quote], asked: ["SPY"])
+      expect(build_page.result).to include(final_value: 900.0, gain_loss_percent: 50.0, final_price: 150.0)
+      expect(Investments::SimulationCalculatorService).to have_received(:call).once
+    end
+
+    it "is worked out again for another language and another day", :aggregate_failures do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      spy.update!(last_synced_at: Time.current)
+      english, french = %i[en fr].map { |locale| I18n.with_locale(locale) { build_page.chart_data[:datasets].first[:label] } }
+      expect([english, french]).to eq(["Money invested", "Argent investi"])
+
+      expect { travel_to Time.utc(2026, 12, 24, 1) }
+        .to change { build_page.result[:start_date] }.from(Date.new(2026, 9, 23)).to(Date.new(2026, 9, 24))
+    end
+
+    it "leaves the page without a result, and without an error, if SPY isn't stored", :aggregate_failures do
+      spy.update!(symbol: "OTHER")
+
+      expect(build_page).to have_attributes(asset: nil, result: nil, error: nil)
+    end
+  end
+
+  describe "what is typed" do
+    it "gives an amount above zero that can be written, or none", :aggregate_failures do
+      expect(build_page(amount: "150.5").amount).to eq(150.5)
+      expect(["", "0", "-5", "abc", "1e400", "1000000001"].map { |typed| build_page(amount: typed).amount }).to all(be_nil)
+    end
+
+    it "buys every month unless it is every year", :aggregate_failures do
       expect(build_page(frequency: "yearly").frequency).to eq("yearly")
+      expect(build_page(frequency: "weekly").frequency).to eq("monthly")
     end
 
-    it "parses valid dates and returns nil for blank or invalid ones" do
+    it "gives a date, or none for one that can't be read", :aggregate_failures do
       expect(build_page(start_date: "2025-01-01").start_date).to eq(Date.new(2025, 1, 1))
-      expect(build_page(end_date: "2025-12-31").end_date).to eq(Date.new(2025, 12, 31))
-      expect(build_page(start_date: "not-a-date").start_date).to be_nil
-      expect(build_page(start_date: "").start_date).to be_nil
+      expect(["", "not-a-date"].map { |typed| build_page(start_date: typed).start_date }).to all(be_nil)
     end
 
     it "ends at the latest today", :aggregate_failures do
-      expect(build_page(end_date: Date.tomorrow.to_s).end_date).to eq(Date.current)
-      expect(build_page(end_date: Date.current.to_s).end_date).to eq(Date.current)
-      expect(build_page(end_date: Date.yesterday.to_s).end_date).to eq(Date.yesterday)
+      expect(build_page(end_date: Date.tomorrow.to_s)).to have_attributes(end_date: Date.current, ended_on: nil)
+      expect(build_page(end_date: "")).to have_attributes(end_date: Date.current, ended_on: nil)
+      expect(build_page(end_date: Date.yesterday.to_s)).to have_attributes(end_date: Date.yesterday, ended_on: Date.yesterday)
+    end
+
+    it "compares an asset with another one only" do
+      create(:stock, symbol: "AAPL")
+
+      expect(build_page(asset_symbol: "AAPL", comparison_asset_symbol: "AAPL").comparison_asset).to be_nil
     end
   end
 
-  describe "#performing_simulation?" do
-    it "is true only for a present symbol, amount, and start_date together" do
-      expect(build_page(asset_symbol: "AAPL", amount: "100", start_date: "2025-01-01").performing_simulation?).to be true
-      expect(build_page(asset_symbol: "AAPL", amount: "100").performing_simulation?).to be false
-      expect(build_page.performing_simulation?).to be false
-    end
-  end
-
-  describe "#comparison_asset_symbol" do
-    it "exposes the comparison symbol" do
-      expect(build_page(comparison_asset_symbol: "MSFT").comparison_asset_symbol).to eq("MSFT")
-    end
-  end
-
-  describe "assets nobody can buy" do
-    let(:stock) { create(:stock, symbol: "AAPL") }
-    let(:plan) { { amount: "100", start_date: "2026-01-01" } }
-
-    before { [stock, create(:interest_rate, symbol: "^TNX"), create(:index, symbol: "^VIX"), create(:index, symbol: "^GSPC")].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 1, 2)) } }
-
-    it "are left out of the lists", :aggregate_failures do
-      expect(build_page.assets.map(&:symbol)).to contain_exactly("AAPL", "^GSPC")
-      expect(build_page.categories).to eq(%w[stock crypto index foreign_exchange commodity etf])
-    end
-
-    it "give an error in place of a result, on either side", :aggregate_failures do
-      rate = build_page(**plan, asset_symbol: "^TNX", comparison_asset_symbol: "AAPL")
-      volatility = build_page(**plan, asset_symbol: "AAPL", comparison_asset_symbol: "^VIX")
-
-      expect([rate.result, rate.simulation_error, rate.unbuyable_asset.symbol]).to eq([nil, :rate, "^TNX"])
-      expect([volatility.result, volatility.simulation_error, volatility.unbuyable_asset.symbol]).to eq([nil, :not_buyable, "^VIX"])
-      expect(build_page(**plan, asset_symbol: "AAPL", comparison_asset_symbol: "^GSPC").simulation_error).to be_nil
-    end
-  end
-
-  describe "the unit of the amounts" do
-    let(:french) { create(:stock, symbol: "MC.PA", name: "Louis Vuitton", currency: "EUR") }
-    let(:american) { create(:stock, symbol: "AAPL", name: "Apple", currency: "USD") }
-
-    before { [french, american].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 1, 2)) } }
-
-    def page_for(asset, compared_with = nil)
-      build_page(asset_symbol: asset.symbol, comparison_asset_symbol: compared_with&.symbol, amount: "100", start_date: "2026-01-01")
-    end
-
-    it "comes with every figure, unless there are two", :aggregate_failures do
-      formats = [page_for(french), page_for(french, american)].map { |page| page.chart_options.dig(:scales, :y, :ticks, :format) }
-
-      expect(formats).to match([include(style: "currency", currency: "EUR"), {}])
-    end
-
-    it "is told for each asset if there are two", :aggregate_failures do
-      expect(page_for(french, american).chart_units).to eq("Louis Vuitton in €, Apple in $")
-      expect(I18n.with_locale(:fr) { page_for(french, american).chart_units }).to eq("Louis Vuitton en €, Apple en $")
-      expect(page_for(american).chart_units).to be_nil
-      expect(page_for(american, create(:stock, symbol: "NEW", currency: "EUR")).chart_units).to be_nil
-    end
-
-    it "goes with a chart that names the assets drawn, in the language of the page", :aggregate_failures do
-      expect(page_for(french, american).chart_label).to eq("Investment Growth Over Time - Louis Vuitton vs Apple")
-      expect(page_for(american, create(:stock, symbol: "NEW")).chart_label).to eq("Investment Growth Over Time")
-      expect(I18n.with_locale(:fr) { page_for(french, american).chart_label }).to eq("Évolution de l'investissement - Louis Vuitton vs Apple")
-    end
-  end
-
-  describe "#simulation_error" do
+  describe "#error" do
     let(:stock) { create(:stock, symbol: "ERR") }
 
-    it "is nil for a page with no asset selected" do
-      expect(build_page(amount: "100").simulation_error).to be_nil
+    before { create(:stock_value, asset: stock, date: Date.new(2026, 1, 2), close: 100.0) }
+
+    def error_of(**params) = build_page(asset_symbol: stock.symbol, amount: "100", start_date: "2026-01-01", **params).error
+
+    it "is nil for a simulation that has a result" do
+      expect(error_of).to be_nil
     end
 
-    it "is :no_amount for a missing or non-positive amount" do
-      expect(build_page(asset_symbol: stock.symbol, start_date: "2025-01-01").simulation_error).to eq(:no_amount)
-      expect(build_page(asset_symbol: stock.symbol, amount: "0", start_date: "2025-01-01").simulation_error)
-        .to eq(:no_amount)
+    it "says what is missing or wrong in the form", :aggregate_failures do
+      expect(error_of(asset_symbol: "")).to eq(:no_asset)
+      expect(error_of(asset_symbol: "NOPE")).to eq(:no_asset)
+      expect(error_of(amount: "0")).to eq(:no_amount)
+      expect(error_of(start_date: "")).to eq(:no_start_date)
+      expect(error_of(end_date: "2025-12-31")).to eq(:start_after_end)
     end
 
-    it "is :no_start_date for a missing start date" do
-      expect(build_page(asset_symbol: stock.symbol, amount: "100").simulation_error).to eq(:no_start_date)
+    it "tells a period that has yet to begin from one in the wrong order", :aggregate_failures do
+      expect(error_of(start_date: Date.tomorrow.to_s, end_date: 1.year.from_now.to_date.to_s)).to eq(:start_in_future)
+      expect(error_of(start_date: Date.tomorrow.to_s, end_date: "")).to eq(:start_in_future)
     end
 
-    it "is :start_after_end for a start date after the end date" do
-      page = build_page(asset_symbol: stock.symbol, amount: "100",
-                        start_date: 1.month.ago.to_date.to_s, end_date: 2.months.ago.to_date.to_s)
-      expect(page.simulation_error).to eq(:start_after_end)
+    it "is a lack of prices if none is stored in the period, a single day included", :aggregate_failures do
+      expect(error_of(start_date: "2024-01-01", end_date: "2024-06-01")).to eq(:no_data)
+      stock.asset_values.delete_all
+      expect(error_of(start_date: Date.current.to_s, end_date: Date.current.to_s)).to eq(:no_data)
     end
 
-    it "is :no_data, not a wrong order, for a single day" do
-      page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: Date.current.to_s, end_date: Date.current.to_s)
-      expect(page.simulation_error).to eq(:no_data)
-    end
+    it "gives the reason why an asset can't be simulated, on either side", :aggregate_failures do
+      rate = create(:interest_rate, symbol: "^TNX")
+      volatility = create(:index, symbol: "^VIX")
 
-    it "is :start_in_future for a period that has yet to begin, with or without an end", :aggregate_failures do
-      create(:stock_value, asset: stock, date: Date.yesterday, close: 100.0)
-      [1.year.from_now.to_date.to_s, ""].each do |end_date|
-        page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: Date.tomorrow.to_s, end_date: end_date)
-        expect(page.simulation_error).to eq(:start_in_future)
-      end
-    end
-
-    it "is :no_data for an asset with no price history in the range" do
-      page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: 1.month.ago.to_date.to_s)
-      expect(page.simulation_error).to eq(:no_data)
-    end
-
-    context "with price history only after the period" do
-      before { create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0) }
-
-      it "is :no_data" do
-        page = build_page(asset_symbol: stock.symbol, amount: "100", start_date: "2023-01-01", end_date: "2023-06-01")
-        expect(page.simulation_error).to eq(:no_data)
-      end
+      expect(build_page(asset_symbol: "^TNX", comparison_asset_symbol: "ERR"))
+        .to have_attributes(result: nil, error: :rate, unbuyable_asset: rate)
+      expect(build_page(asset_symbol: "ERR", comparison_asset_symbol: "^VIX"))
+        .to have_attributes(result: nil, error: :not_buyable, unbuyable_asset: volatility)
+      expect(error_of(comparison_asset_symbol: create(:index, symbol: "^GSPC").symbol)).to be_nil
     end
   end
 
-  describe "a comparison asset with no price in the period" do
-    subject(:page) do
-      build_page(asset_symbol: stock.symbol, comparison_asset_symbol: comparison.symbol, amount: "100",
-                 start_date: "2024-03-01", end_date: "2024-04-15")
-    end
-
-    let(:stock) { create(:stock, symbol: "MAIN") }
-    let(:comparison) { create(:stock, symbol: "LATE") }
+  describe "a comparison" do
+    let(:french) { create(:stock, symbol: "MC.PA", name: "LVMH", currency: "EUR") }
+    let(:american) { create(:stock, symbol: "AAPL", name: "Apple", currency: "USD") }
+    let(:unpriced) { create(:stock, symbol: "NEW") }
 
     before do
-      create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
-      create(:stock_value, asset: stock, date: Date.new(2024, 4, 15), close: 110.0)
-      create(:stock_value, asset: comparison, date: Date.new(2024, 6, 3), close: 50.0)
+      seed_asset_values(french, [Date.new(2026, 1, 2), Date.new(2026, 2, 2)]) { |_date, i| { close: 100.0 + (50 * i) } }
+      seed_asset_values(american, [Date.new(2026, 1, 2), Date.new(2026, 2, 2)]) { |_date, i| { close: 100.0 + (100 * i) } }
     end
 
-    it "shows the main simulation alone" do
-      expect(page.simulation_error).to be_nil
-      expect(page.result).to include(investment_count: 2, total_invested: 200.0)
-      expect(page.result).not_to have_key(:comparison)
+    def page_for(asset, compared_with = nil)
+      build_page(asset_symbol: asset.symbol, comparison_asset_symbol: compared_with&.symbol, amount: "100",
+                 start_date: "2026-01-02", end_date: "2026-02-02")
+    end
+
+    it "keeps both sides in the order asked for, and ranks them by return", :aggregate_failures do
+      page = page_for(french, american)
+
+      expect(page.sides.map(&:asset)).to eq([french, american])
+      expect(page.ranked_sides.map(&:asset)).to eq([american, french])
+      expect(page).to have_attributes(compared?: true, left_out: nil, starts_apart?: false)
+    end
+
+    it "leaves out an asset without a price in the period, and names it", :aggregate_failures do
+      page = page_for(american, unpriced)
+
+      expect(page).to have_attributes(compared?: false, left_out: unpriced, error: nil)
+      expect(page.sides.map(&:asset)).to eq([american])
       expect(page.chart_data[:datasets].size).to eq(2)
     end
+
+    it "has one unit on the chart's axis, unless there are two currencies", :aggregate_failures do
+      formats = [page_for(french), page_for(french, american)].map { |page| page.chart_options.dig(:scales, :y, :ticks, :format) }
+      expect(formats).to match([include(style: "currency", currency: "EUR", currencyDisplay: "narrowSymbol"), {}])
+
+      expect(page_for(french, american).chart_units).to eq("MC.PA in €, AAPL in $")
+      expect(I18n.with_locale(:fr) { page_for(french, american).chart_units }).to eq("MC.PA en €, AAPL en $")
+      expect(page_for(american).chart_units).to be_nil
+    end
+
+    it "names the assets drawn to those who can't see the chart, in the language of the page", :aggregate_failures do
+      expect(page_for(french, american).chart_label)
+        .to eq("Value over time of what was invested in MC.PA and AAPL, beside the money invested")
+      expect(page_for(american, unpriced).chart_label)
+        .to eq("Value over time of what was invested in AAPL, beside the money invested")
+      expect(I18n.with_locale(:fr) { page_for(french, american).chart_label }).to include("MC.PA et AAPL")
+    end
   end
 
-  describe "symbols the price source has renamed" do
-    subject(:page) do
-      build_page(asset_symbol: "BK", comparison_asset_symbol: "MMC", amount: "100", start_date: 2.months.ago.to_date.to_s)
-    end
+  it "simulates the assets that renamed symbols became", :aggregate_failures do
+    renamed = %w[BNY MRSH].map { |symbol| create(:stock, symbol: symbol) }
+    renamed.each { |stock| seed_asset_values(stock, [Date.new(2026, 1, 2), Date.new(2026, 2, 2)]) { { close: 100.0 } } }
+    page = build_page(asset_symbol: "BK", comparison_asset_symbol: "MMC", start_date: "2026-01-02")
 
-    before do
-      [create(:stock, symbol: "BNY"), create(:stock, symbol: "MRSH")].each do |stock|
-        create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
-        create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
-      end
-    end
-
-    it "simulates the assets they became", :aggregate_failures do
-      expect(page).to have_attributes(asset_symbol: "BNY", comparison_asset_symbol: "MRSH")
-      expect(page.result).to include(:comparison)
-    end
-  end
-
-  describe "a successful simulation" do
-    subject(:page) do
-      build_page(asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s)
-    end
-
-    let(:stock) { create(:stock, symbol: "WIN") }
-
-    before do
-      create(:stock_value, asset: stock, date: 2.months.ago, close: 100.0)
-      create(:stock_value, asset: stock, date: 1.month.ago, close: 110.0)
-    end
-
-    it "computes a result, chart data, and chart options with no error" do
-      expect(page.result).to be_present
-      expect(page.simulation_error).to be_nil
-      expect(page.chart_data[:labels]).to be_an(Array)
-      expect(page.chart_options).to be_present
-    end
-
-    it "runs the simulation only once across repeated reads (memoized)" do
-      allow(Investments::SimulationCalculatorService).to receive(:call).and_call_original
-
-      3.times { page.result }
-
-      expect(Investments::SimulationCalculatorService).to have_received(:call).once
-    end
+    expect(page).to have_attributes(asset: renamed.first, comparison_asset: renamed.second)
+    expect(page.result).to include(:comparison)
   end
 end

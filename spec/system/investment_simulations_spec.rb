@@ -5,445 +5,275 @@ require "rails_helper"
 RSpec.describe "Investment Simulations" do
   include ActiveSupport::Testing::TimeHelpers
 
+  let(:apple) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
+
   before do
     driven_by(:rack_test)
-    create(:stock)
+    travel_to Time.utc(2026, 12, 23, 17)
   end
 
-  describe "simulation limit notice for guests" do
-    context "when below the daily limit" do
-      it "shows remaining count and a sign-up CTA link" do
-        visit investment_simulations_path
+  # Three closes at 100 and one at 200, a month apart.
+  def trade(asset)
+    seed_asset_values(asset, Array.new(4) { |i| Date.new(2026, 9, 22) >> i }) { |_date, i| { close: i == 3 ? 200.0 : 100.0 } }
+  end
 
-        expect(page).to have_text(
-          I18n.t("investment_simulations.form.remaining", count: Entitlement::GUEST_DAILY_SIMULATIONS)
-        )
-        expect(page).to have_link(
-          I18n.t("investment_simulations.form.sign_up_cta"),
-          href: new_user_registration_path
-        )
-      end
+  def simulate(asset, **params)
+    visit investment_simulations_path(asset_symbol: asset.symbol, amount: 100, start_date: "2026-09-22", **params)
+  end
+
+  def table_rows
+    all(".compare-table tbody tr").to_h { |row| [row.find("th").text, row.all("td").map(&:text)] }
+  end
+
+  def already_run(count)
+    cookie = { count: count, date: Date.current.to_s }.to_json
+    page.driver.browser.set_cookie("#{SimulationTracking::COOKIE_NAME}=#{CGI.escape(cookie)}")
+  end
+
+  describe "opening the page" do
+    it "shows a worked example in a form ready to be changed", :aggregate_failures do
+      trade(create(:etf, symbol: "SPY", name: "S&P 500 ETF"))
+      visit investment_simulations_path
+
+      expect(page).to have_css("h2", text: "$200 a month in SPY since September 2026 would be worth $1,200 today.")
+      expect(page).to have_text("+$600 (+100.0%) on $600 invested").and have_link("SPY", href: instrument_path(symbol: "SPY"))
+      expect(page).to have_text("5 simulations left today.")
+      expect(page).to have_field("Amount", with: "200").and have_field("From", with: "2016-12-23")
+
+      fill_in "Amount", with: 100
+      click_button "Calculate"
+      expect(page).to have_css("h2", text: "$100 a month in SPY since September 2026 would be worth $600 today.")
+      expect(page).to have_text("4 simulations left today.")
     end
 
-    context "when the daily limit is reached" do
-      before do
-        cookie_val = { count: Entitlement::GUEST_DAILY_SIMULATIONS, date: Date.current.to_s }.to_json
-        page.driver.browser.set_cookie(
-          "investment_simulation_count=#{CGI.escape(cookie_val)}"
-        )
-      end
+    it "shows the form alone without prices for the example", :aggregate_failures do
+      visit investment_simulations_path
 
-      it "shows the limit-reached message with a sign-up link" do
-        visit investment_simulations_path
-
-        expect(page).to have_text(
-          I18n.t("investment_simulations.form.limit_reached", limit: Entitlement::GUEST_DAILY_SIMULATIONS)
-        )
-        expect(page).to have_link(
-          I18n.t("investment_simulations.form.sign_up_link"),
-          href: new_user_registration_path
-        )
-      end
-
-      context "with a visitor who signs in from the French simulator" do
-        let(:stock) { create(:stock, name: "Kept Corp") }
-
-        before do
-          create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
-          create(:stock_value, asset: stock, date: Date.new(2024, 4, 1), close: 110.0)
-        end
-
-        def ask_and_sign_in(amount:)
-          user = create(:user)
-          visit investment_simulations_path(asset_symbol: stock.symbol, amount: amount, start_date: "2024-03-01",
-                                            end_date: "2024-04-01", frequency: "monthly", locale: :fr)
-          fill_in "user_email", with: user.email
-          fill_in "user_password", with: user.password
-          find(".auth-form [type=submit]").click
-        end
-
-        it "runs the simulation asked for", :aggregate_failures do
-          ask_and_sign_in(amount: 200)
-
-          expect(page).to have_current_path(%r{\A/fr/investment_simulations\?})
-          expect(page).to have_text("Entre mars 2024 et avril 2024")
-        end
-
-        it "opens the empty French simulator if the address was too long to keep" do
-          ask_and_sign_in(amount: "200#{' ' * 1500}")
-
-          expect(page).to have_current_path("/fr/investment_simulations")
-        end
-      end
-
-      it "disables the Calculate button" do
-        visit investment_simulations_path
-
-        expect(page).to have_button(
-          I18n.t("investment_simulations.form.calculate"), disabled: true
-        )
-      end
-
-      it "does not show the remaining count CTA" do
-        visit investment_simulations_path
-
-        expect(page).to have_no_link(I18n.t("investment_simulations.form.sign_up_cta"))
-      end
+      expect(page).to have_select("Asset", with_options: ["Choose an asset"]).and have_button("Calculate")
+      expect(page).to have_no_css(".simulation-outcome").and have_no_css(".alert-error")
     end
   end
 
-  describe "error messages" do
-    let(:stock) { create(:stock) }
+  describe "the result of one asset" do
+    before { trade(apple) }
 
-    context "when asset is selected but no amount is chosen" do
-      it "shows a no_amount error message" do
-        visit investment_simulations_path(asset_symbol: stock.symbol, start_date: 1.month.ago.to_date.to_s)
+    it "is a sentence, then the figures behind it", :aggregate_failures do
+      simulate(apple, end_date: "2026-12-22")
 
-        expect(page).to have_css(".alert-error")
-        expect(page).to have_text(I18n.t("investment_simulations.errors.no_amount"))
-      end
+      expect(page).to have_css("h2", text: "$100 a month in AAPL from September 2026 would have been worth $600 on December 22, 2026.")
+      expect(page).to have_text("+$300 (+100.0%) on $300 invested")
+      figures = all(".key-figure").to_h { |figure| [figure.find("dt").text, figure.find("dd").text] }
+      expect(figures).to eq("Purchases" => "3", "Quantity held" => "3", "Average price paid" => "$100.00",
+                            "Price on December 22, 2026" => "$200.00")
     end
 
-    context "when start date is missing" do
-      it "shows a no_start_date error message" do
-        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100)
+    it "is written the French way on the French page", :aggregate_failures do
+      simulate(apple, end_date: "2026-12-22", locale: :fr)
 
-        expect(page).to have_css(".alert-error")
-        expect(page).to have_text(I18n.t("investment_simulations.errors.no_start_date"))
-      end
-    end
-
-    context "when start date is after end date" do
-      it "shows a start_after_end error message" do
-        visit investment_simulations_path(
-          asset_symbol: stock.symbol,
-          amount: 100,
-          start_date: 1.month.ago.to_date.to_s,
-          end_date: 2.months.ago.to_date.to_s
-        )
-
-        expect(page).to have_css(".alert-error")
-        expect(page).to have_text(I18n.t("investment_simulations.errors.start_after_end"))
-      end
-    end
-
-    context "with a period that has yet to begin" do
-      it "says that the start can't be in the future, in both languages", :aggregate_failures do
-        { "/investment_simulations" => "Start date can't be in the future.",
-          "/fr/investment_simulations" => "La date de début ne peut pas être dans le futur." }.each do |path, message|
-          visit "#{path}?#{{ asset_symbol: stock.symbol, amount: 100, start_date: 1.month.from_now.to_date, end_date: 1.year.from_now.to_date }.to_query}"
-
-          expect(page).to have_css(".alert-error", text: message)
-        end
-      end
-    end
-
-    context "when asset has no price data" do
-      it "shows a no_data error message" do
-        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: 1.month.ago.to_date.to_s)
-
-        expect(page).to have_css(".alert-error")
-        expect(page).to have_text(I18n.t("investment_simulations.errors.no_data"))
-      end
-    end
-
-    context "on fresh page load" do
-      it "shows no error message" do
-        visit investment_simulations_path
-
-        expect(page).to have_no_css(".alert-error")
-      end
-    end
-  end
-
-  describe "a comparison asset with no price in the period" do
-    let(:stock) { create(:stock, name: "Main Corp") }
-    let(:comparison) { create(:stock, name: "Late Listing Corp") }
-
-    before do
-      create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 100.0)
-      create(:stock_value, asset: stock, date: Date.new(2024, 4, 15), close: 110.0)
-      create(:stock_value, asset: comparison, date: Date.new(2024, 6, 3), close: 50.0)
-    end
-
-    it "shows the main results without a comparison section" do
-      visit investment_simulations_path(asset_symbol: stock.symbol, comparison_asset_symbol: comparison.symbol,
-                                        amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
-
-      expect(page).to have_css(".simulation-results-card", text: "Main Corp")
-      expect(page).to have_no_text(I18n.t("investment_simulations.results.comparison_heading"))
-      expect(page).to have_no_css(".alert-error")
-    end
-  end
-
-  describe "the period of the results" do
-    let(:stock) { create(:stock) }
-
-    before do
-      create(:stock_value, asset: stock, date: Date.new(2020, 4, 1), close: 100.0)
-      create(:stock_value, asset: stock, date: Date.new(2020, 8, 3), close: 120.0)
-    end
-
-    { nil => "From April 2020 to August 2020", :fr => "Entre avril 2020 et août 2020" }.each do |locale, period|
-      it "names its months in the language of the page [#{locale || :en}]" do
-        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2020-04-01",
-                                          end_date: "2020-08-03", locale: locale)
-
-        expect(page).to have_css(".simulation-period", text: period)
-      end
-    end
-
-    it "starts at the first purchase that had a price" do
-      visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2019-01-01",
-                                        end_date: "2020-08-03")
-
-      expect(page).to have_css(".simulation-period", text: "From April 2020 to August 2020", count: 1)
+      expect(page).to have_css("h2", text: "600 $").and have_css("dd", text: "200,00 $", normalize_ws: true)
+      expect(page).to have_text("+300 $ (+100,0 %)", normalize_ws: true)
     end
 
     it "buys nothing after today", :aggregate_failures do
-      travel_to Date.new(2020, 8, 5)
-      visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, start_date: "2020-04-01",
-                                        end_date: "2030-12-31")
+      simulate(apple, end_date: "2030-12-31")
 
-      expect(page).to have_css(".simulation-period", text: "From April 2020 to August 2020")
-      expect(page).to have_css(".result-card", text: /TOTAL INVESTED\s*\$500.00/i)
-      expect(page).to have_field("end_date", with: "2020-08-05")
+      expect(page).to have_css("h2", text: "would be worth").and have_text("on $400 invested")
+      expect(page).to have_field("To", with: "2026-12-23")
     end
 
-    context "with a comparison" do
-      let(:periods) { page.all(".simulation-period").map(&:text) }
+    it "buys every year for the next simulation too, and every month for a frequency nobody offers", :aggregate_failures do
+      simulate(apple, frequency: "yearly")
+      expect(page).to have_css("h2", text: "$100 a year in AAPL").and have_text("on $100 invested")
+      fill_in "Amount", with: 250
+      click_button "Calculate"
+      expect(page).to have_css("h2", text: "$250 a year in AAPL")
 
-      def compare_with(other)
-        visit investment_simulations_path(asset_symbol: stock.symbol, comparison_asset_symbol: other.symbol, amount: 100,
-                                          start_date: "2020-04-01", end_date: "2020-08-03")
-      end
-
-      it "gives the other asset its own period if it has prices from later on" do
-        later = create(:stock)
-        create(:stock_value, asset: later, date: Date.new(2020, 6, 1), close: 50.0)
-        compare_with(later)
-
-        expect(periods).to eq(["From April 2020 to August 2020", "From June 2020 to August 2020"])
-      end
-
-      it "gives one period for two assets bought from the same day" do
-        other = create(:stock)
-        create(:stock_value, asset: other, date: Date.new(2020, 4, 1), close: 50.0)
-        compare_with(other)
-
-        expect(periods).to eq(["From April 2020 to August 2020"])
-      end
-    end
-  end
-
-  describe "the figures of two assets" do
-    let(:winner) { stock_going_from_100_to(150) }
-    let(:loser) { stock_going_from_100_to(80) }
-
-    def stock_going_from_100_to(close)
-      create(:stock, currency: "USD").tap do |asset|
-        seed_asset_values(asset, [Date.new(2026, 1, 2), Date.new(2026, 1, 30)]) { |_, i| { close: i.zero? ? 100.0 : close } }
-      end
+      simulate(apple, frequency: "weekly")
+      expect(page).to have_select("How often", selected: "Every month", options: ["Every month", "Every year"])
     end
 
-    def compare(main, other)
-      visit investment_simulations_path(asset_symbol: main.symbol, comparison_asset_symbol: other.symbol, amount: 1000,
-                                        start_date: "2026-01-02", end_date: "2026-01-30")
+    it "has no chart for a period without a trading day, which buys at the close before it", :aggregate_failures do
+      simulate(apple, start_date: "2026-10-24", end_date: "2026-10-25")
+
+      expect(page).to have_css("h2", text: "$100 a month in AAPL from October 2026 would have been worth $100 on October 25, 2026.")
+      expect(page).to have_no_css("canvas")
+      simulate(apple, start_date: "2026-10-22", end_date: "2026-10-25")
+      expect(page).to have_css("canvas")
     end
 
-    def shown(selector) = page.all(selector).map(&:text)
+    it "gives a loss too small for the return to show, and a return of zero" do
+      asset = create(:stock)
+      seed_asset_values(asset, [Date.new(2026, 10, 1), Date.new(2026, 10, 20)]) { |_date, i| { close: [100.0, 99.996][i] } }
+      simulate(asset, amount: 999, start_date: "2026-10-01", end_date: "2026-10-20")
 
-    it "are each asset's own, then what the first one made more than the second", :aggregate_failures do
-      compare(winner, loser)
-
-      expect(shown(".result-value")).to eq(["$1,000.00", "$1,500.00", "+$500.00", "+50.00%", "$1,000.00", "$800.00", "-$200.00", "-20.00%"])
-      expect(shown(".difference-value.positive")).to eq(["+70.00%", "+$700.00"])
-    end
-
-    it "give a negative difference for a first asset that did worse" do
-      compare(loser, winner)
-
-      expect(shown(".difference-value.negative")).to eq(["-70.00%", "-$700.00"])
+      expect(page).to have_text("−$0.04 (0.0%) on $999 invested")
     end
   end
 
-  describe "two assets in different currencies" do
-    let(:french) { create(:stock, symbol: "MC.PA", currency: "EUR") }
-    let(:american) { create(:stock, symbol: "AAPL", currency: "USD") }
+  describe "the comparison of two assets" do
+    let(:other) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
 
-    before { [french, american].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 1, 2), close: 50) } }
+    before { [apple, other].each { |asset| trade(asset) } }
 
-    def compare(main, other, **)
-      visit investment_simulations_path(asset_symbol: main.symbol, comparison_asset_symbol: other.symbol, amount: 100, start_date: "2026-01-01", **)
+    it "gives the better one first in the sentence, and both in the order asked for under it", :aggregate_failures do
+      other.asset_values.find_by(date: Date.new(2026, 12, 22)).update!(close: 300)
+      other.refresh_price_cache!
+      simulate(apple, comparison_asset_symbol: "MSFT")
+
+      expect(page).to have_css("h2", text: "$100 a month since September 2026 would have returned 150.0% in MSFT and 75.0% in AAPL.")
+      expect(all(".compare-table thead th").map(&:text)).to eq(%w[Figure AAPL MSFT])
+      expect(table_rows).to include("Invested" => ["$400", "$400"], "Worth today" => ["$700", "$1,000"],
+                                    "Gain or loss" => ["+$300", "+$600"])
     end
 
-    it "gives no difference in value, and says why in the language of the page", :aggregate_failures do
-      compare(french, american)
-      expect(page).to have_text("Return Difference:").and have_text("These two results are in different currencies.").and have_no_text("Value Difference:")
+    it "warns of two currencies, in the language of the page", :aggregate_failures do
+      other.update!(currency: "EUR")
+      simulate(apple, comparison_asset_symbol: "MSFT")
+      expect(page).to have_css("h2", text: "$100 or €100 a month").and have_text("These two results are in different currencies.")
 
-      compare(french, american, locale: :fr)
-      expect(page).to have_text("Différence de rendement").and have_text("Chaque rendement est dans la devise de l'actif, sans les variations de change.").and have_no_text("Différence de valeur")
+      simulate(apple, comparison_asset_symbol: "MSFT", locale: :fr)
+      expect(page).to have_text("Chaque rendement est dans la devise de l'actif, sans les variations de change.")
     end
 
-    it "keeps the difference in value of two assets in one currency", :aggregate_failures do
-      other = create(:stock, symbol: "MSFT", currency: "USD")
-      create(:stock_value, asset: other, date: Date.new(2026, 1, 2), close: 50)
-      compare(american, other)
+    it "says how to compare if the second one is the first again, or unknown", :aggregate_failures do
+      %w[AAPL NOPE].each do |symbol|
+        simulate(apple, comparison_asset_symbol: symbol)
+        expect(page).to have_css("h2", text: "$100 a month in AAPL")
+        expect(page).to have_css(".alert-info", text: "To compare, choose a second asset from the list, different from the first.")
+      end
+      simulate(apple, comparison_asset_symbol: "")
+      expect(page).to have_no_css(".alert-info")
+    end
 
-      expect(page).to have_text("Value Difference:").and have_no_text("different currencies")
+    it "says that the second one has no price in the period, beside the result of the first", :aggregate_failures do
+      other.asset_values.delete_all
+      simulate(apple, comparison_asset_symbol: "MSFT")
+
+      expect(page).to have_css("h2", text: "$100 a month in AAPL")
+      expect(page).to have_css(".alert-info", text: "We have no prices of MSFT in this period, so there's nothing to compare with.")
+    end
+  end
+
+  describe "what is wrong in the form" do
+    before { trade(apple) }
+
+    it "is said in place of the result", :aggregate_failures do
+      { { amount: "0" } => "Enter an amount above zero, up to 1,000,000,000.",
+        { amount: "1e400" } => "Enter an amount above zero",
+        { start_date: "" } => "Enter a start date.",
+        { end_date: "2026-09-01" } => "The start date must be before the end date.",
+        { start_date: "2027-01-01" } => "The start date can't be in the future.",
+        { asset_symbol: "NOPE" } => "Choose an asset from the list.",
+        { start_date: "2020-01-01", end_date: "2020-06-01" } => "We have no prices for this asset in this period." }.each do |params, message|
+        simulate(apple, **params)
+        expect(page).to have_css(".alert-error", text: message).and have_no_css(".simulation-outcome")
+      end
+    end
+
+    it "is said in French on the French page" do
+      simulate(apple, start_date: "2027-01-01", locale: :fr)
+
+      expect(page).to have_css(".alert-error", text: "La date de début ne peut pas être dans le futur.")
+    end
+
+    it "keeps the form as it was sent" do
+      simulate(apple, amount: "0", frequency: "yearly")
+
+      expect(page).to have_field("Amount", with: "0").and have_select("How often", selected: "Every year")
+    end
+
+    it "says why an asset can't be simulated, in the language of the page", :aggregate_failures do
+      rate = create(:interest_rate, symbol: "^TNX", name: "US 10 Year Treasury")
+      create(:index, symbol: "^VIX", name: "CBOE Volatility Index")
+
+      simulate(rate)
+      expect(page).to have_css(".alert-error", text: "^TNX is the yield of the US 10 Year Treasury: a rate, not a price")
+      simulate(rate, locale: :fr)
+      expect(page).to have_css(".alert-error", text: "^TNX (Taux américain à 10 ans) est un taux, pas un prix")
+      visit investment_simulations_path(asset_symbol: "^VIX")
+      expect(page).to have_css(".alert-error", text: "CBOE Volatility Index (^VIX) isn't a price anyone can buy at")
     end
   end
 
   describe "a commodity" do
     let(:gold) { create(:commodity, symbol: "GC=F", name: "Gold") }
-    let(:stock) { create(:stock, symbol: "AAPL") }
     let(:contracts) { "Commodity prices here are those of futures contracts, which expire." }
 
-    before { [gold, stock].each { |asset| seed_asset_values(asset, [Date.new(2026, 1, 2), Date.new(2026, 2, 2)]) { { close: 100.0 } } } }
-
-    def simulate(asset, **) = visit(investment_simulations_path(asset_symbol: asset.symbol, amount: 100, start_date: "2026-01-01", end_date: "2026-02-28", **))
+    before { [gold, apple].each { |asset| trade(asset) } }
 
     it "comes with a note on what its holders really earn, on either side of a comparison", :aggregate_failures do
       simulate(gold)
       expect(page).to have_text("#{contracts} To stay invested, a holder replaces each contract with the next one, at another price, " \
                                 "and can end up with more or less than this result, sometimes by a lot.")
-      simulate(stock, comparison_asset_symbol: gold.symbol)
+      simulate(apple, comparison_asset_symbol: "GC=F")
       expect(page).to have_text(contracts, count: 1)
       simulate(gold, locale: :fr)
-      expect(page).to have_text("Les cours des matières premières affichés ici sont ceux de contrats à terme, qui arrivent à échéance. " \
-                                "Pour rester investi, un détenteur remplace chaque contrat par le suivant, à un autre prix, " \
-                                "et peut obtenir plus ou moins que ce résultat, parfois de beaucoup.")
+      expect(page).to have_text("Les cours des matières premières affichés ici sont ceux de contrats à terme, qui arrivent à échéance.")
     end
 
-    it "keeps each French colon beside its label, on narrow screens too", :aggregate_failures do
-      simulate(stock, comparison_asset_symbol: gold.symbol, locale: :fr)
+    it "leaves the other results without one, its own absence of prices included", :aggregate_failures do
+      simulate(apple)
+      expect(page).to have_css(".simulation-outcome").and have_no_text(contracts)
 
-      labels = page.all(".difference-label, .detail-label").map { |label| label.native.text }
-      expect(labels.size).to eq(7)
-      expect(labels).to all(end_with("\u00a0:"))
-    end
-
-    it "leaves the other results without one", :aggregate_failures do
-      simulate(stock)
-
-      expect(page).to have_css(".simulation-results-card")
-      expect(page).to have_no_text(contracts)
-    end
-
-    context "without a price in the period" do
-      it "has no note beside the asset simulated alone", :aggregate_failures do
-        gold.asset_values.delete_all
-        simulate(stock, comparison_asset_symbol: gold.symbol)
-
-        expect(page).to have_css(".simulation-results-card")
-        expect(page).to have_no_text(contracts)
-      end
+      gold.asset_values.delete_all
+      simulate(apple, comparison_asset_symbol: "GC=F")
+      expect(page).to have_css(".simulation-outcome").and have_no_text(contracts)
     end
   end
 
-  describe "an asset nobody can buy" do
-    let(:rate) { create(:interest_rate, symbol: "^TNX", name: "US 10 Year Treasury") }
+  describe "the simulations of the day" do
+    before { trade(apple) }
 
-    before { create(:stock_value, asset: rate, date: Date.new(2026, 1, 2), close: 42) }
+    it "are counted for a guest, down to a button that can't be pressed", :aggregate_failures do
+      already_run(3)
+      simulate(apple)
+      expect(page).to have_text("1 simulation left today.")
+      expect(page).to have_link("Sign up to run as many as you like", href: new_user_registration_path)
 
-    it "is not offered, and an address naming it says why", :aggregate_failures do
-      visit investment_simulations_path(asset_symbol: rate.symbol, amount: 100, start_date: "2026-01-01")
-
-      expect(page).to have_css(".alert-error", text: "^TNX is the yield of the US 10 Year Treasury: a rate, not a price")
-      expect(page).to have_no_css(".simulation-results-card").and have_no_css("option[value='^TNX']", visible: :all)
-      expect(page).to have_css("[data-category='index']").and have_no_css("[data-category='interest_rate']")
+      simulate(apple)
+      expect(page).to have_css(".simulation-outcome").and have_text("You've run your 5 simulations of the day.")
+      expect(page).to have_button("Calculate", disabled: true)
     end
 
-    it "gets the reason that fits it, in the language of the page", :aggregate_failures do
-      create(:index, symbol: "^VIX", name: "CBOE Volatility Index")
-      visit investment_simulations_path(asset_symbol: "^VIX", amount: 100, start_date: "2026-01-01")
-      expect(page).to have_css(".alert-error", text: "CBOE Volatility Index (^VIX) isn't a price anyone can buy at")
-
-      visit investment_simulations_path(asset_symbol: rate.symbol, amount: 100, start_date: "2026-01-01", locale: :fr)
-      expect(page).to have_css(".alert-error", text: "^TNX (Taux américain à 10 ans) est un taux, pas un prix")
-    end
-
-    it "is not offered in the list of a category either" do
-      visit asset_options_investment_simulations_path(category: "interest_rate")
-
-      expect(page).to have_no_css("option[value='^TNX']", visible: :all)
-    end
-  end
-
-  describe "a loss too small for the return to show" do
-    it "gives the loss, and a return of zero", :aggregate_failures do
-      asset = create(:stock)
-      create(:stock_value, asset: asset, date: Date.new(2024, 3, 1), close: 100.0)
-      create(:stock_value, asset: asset, date: Date.new(2024, 3, 20), close: 99.996)
-
-      visit investment_simulations_path(asset_symbol: asset.symbol, amount: 1000, frequency: "monthly",
-                                        start_date: "2024-03-01", end_date: "2024-03-20")
-
-      expect(page).to have_css(".result-card", text: "Gain / Loss -$0.0400", normalize_ws: true)
-      expect(page).to have_css(".result-card", text: "Return +0.00%", normalize_ws: true)
-    end
-  end
-
-  describe "the average and last prices" do
-    def prices_of(asset, first:, last:)
-      { Date.new(2024, 3, 1) => first, Date.new(2024, 4, 1) => last }.each do |date, price|
-        create(:stock_value, asset: asset, date: date, open: price, high: price, low: price, close: price)
-      end
-      visit investment_simulations_path(asset_symbol: asset.symbol, amount: 100, start_date: "2024-03-01",
-                                        end_date: "2024-04-02", frequency: "monthly")
-      all(".detail-row").last(2).map { |row| row.find(".detail-value").text }
-    end
-
-    it "are written in the unit of the instrument", :aggregate_failures do
-      expect(prices_of(create(:foreign_exchange, currency: "USD"), first: 1.0831, last: 1.0712))
-        .to eq(["$1.0771", "$1.0712"])
-      expect(prices_of(create(:index, currency: "EUR"), first: 8000, last: 8221.56)).to eq(["8,109.27", "8,221.56"])
-      expect(prices_of(create(:stock, currency: "EUR"), first: 100, last: 110)).to eq(["€104.76", "€110.00"])
-    end
-  end
-
-  describe "the frequency of a run" do
-    let(:stock) { create(:stock) }
-    let(:frequency_label) { I18n.t("investment_simulations.form.frequency") }
-
-    before do
-      create(:stock_value, asset: stock, date: Date.new(2022, 3, 1), close: 100.0)
-      create(:stock_value, asset: stock, date: Date.new(2024, 3, 1), close: 120.0)
-    end
-
-    it "stays Yearly for the next run after a yearly run" do
-      visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, frequency: "yearly",
-                                        start_date: "2022-03-01", end_date: "2024-03-01")
-
-      expect(page).to have_select(frequency_label, selected: I18n.t("investment_simulations.form.yearly"))
-
-      fill_in "amount", with: 250
-      click_button I18n.t("investment_simulations.form.calculate")
-
-      total_invested = I18n.t("investment_simulations.results.cards.total_invested")
-      # Yearly buys in March 2022 and 2023; monthly would invest 24 × 250.
-      expect(page).to have_css(".result-card", text: "#{total_invested} $500.00", normalize_ws: true)
-    end
-
-    context "with a frequency the form does not offer" do
-      it "still renders the form" do
-        visit investment_simulations_path(asset_symbol: stock.symbol, amount: 100, frequency: "weekly",
-                                          start_date: "2022-03-01", end_date: "2024-03-01")
-
-        expect(page).to have_select(frequency_label, options: [I18n.t("investment_simulations.form.monthly"),
-                                                               I18n.t("investment_simulations.form.yearly")])
-      end
-    end
-  end
-
-  describe "simulation limit notice for signed-in users" do
-    it "does not show any limit notice" do
-      user = create(:user, confirmed_at: Time.current)
-      login_as(user, scope: :user)
-
+    it "leave the page's own example to be read once they are used up", :aggregate_failures do
+      trade(create(:etf, symbol: "SPY"))
+      already_run(5)
       visit investment_simulations_path
 
-      expect(page).to have_no_css(".simulation-limit-notice")
+      expect(page).to have_css(".simulation-outcome").and have_button("Calculate", disabled: true)
+    end
+
+    it "have no limit for a signed-in user", :aggregate_failures do
+      login_as(create(:user), scope: :user)
+      already_run(5)
+      simulate(apple)
+
+      expect(page).to have_css(".simulation-outcome").and have_button("Calculate")
+      expect(page).to have_no_text(/simulations? left|Sign up/)
+    end
+
+    context "with a guest who signs in to run one more" do
+      def ask_and_sign_in(amount:)
+        user = create(:user)
+        already_run(5)
+        simulate(apple, amount: amount, locale: :fr)
+        fill_in "user_email", with: user.email
+        fill_in "user_password", with: user.password
+        find(".auth-form [type=submit]").click
+      end
+
+      it "runs the one asked for", :aggregate_failures do
+        ask_and_sign_in(amount: 150)
+
+        expect(page).to have_current_path(%r{\A/fr/investment_simulations\?})
+        expect(page).to have_field("amount", with: "150").and have_css(".simulation-outcome", text: "AAPL")
+      end
+
+      it "opens the French simulator if the address was too long to keep" do
+        ask_and_sign_in(amount: "150#{' ' * 1500}")
+
+        expect(page).to have_current_path("/fr/investment_simulations")
+      end
     end
   end
 end

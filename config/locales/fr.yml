@@ -11,9 +11,8 @@ fr:
       title: "%{name} (%{symbol}) - Prix et graphique"
       description: "%{name} (%{symbol}) graphique des prix, données historiques et statistiques."
     investment_simulation:
-      title: "Simulation d'investissement"
-      description: "Simulez l'investissement programmé sur les actions, crypto et plus encore."
-    simulation_intro: "Simulez une stratégie d'investissement programmé (DCA) sur n'importe quel actif. Saisissez votre montant mensuel et la période souhaitée pour visualiser la croissance potentielle sur la base de données historiques réelles."
+      title: "Simulateur d'investissement programmé (DCA) : actions, ETF, crypto"
+      description: "Combien auraient rapporté 200 € par mois investis en actions, en ETF ou en Bitcoin ? Calculez-le à partir des cours passés, dividendes réinvestis, et comparez deux actifs."
     alerts:
       description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile remplit votre condition."
     screener:
@@ -502,67 +501,6 @@ fr:
         caveat: "Résultats hypothétiques sur des prix passés, qui ne préjugent pas des performances futures."
         every_stock: "Voir les résultats des mêmes stratégies sur toutes les actions américaines"
 
-  investment_simulations:
-    title: "Simulation d'investissement"
-    form:
-      heading: "Simulez votre investissement"
-      select_asset: "Sélectionner un actif :"
-      choose_asset: "Choisir un actif..."
-      compare_with: "Comparer avec (optionnel) :"
-      none: "Aucun"
-      amount: "Montant d'investissement :"
-      frequency: "Fréquence :"
-      monthly: "Mensuel"
-      yearly: "Annuel"
-      start_date: "Date de début :"
-      end_date: "Date de fin (optionnelle) :"
-      quick_select: "Sélection rapide :"
-      calculate: "Calculer"
-      calculating: "Calcul en cours..."
-      limit_reached: "Vous avez atteint votre limite quotidienne de %{limit} simulations."
-      sign_up_link: "Inscrivez-vous"
-      sign_up_suffix: "pour continuer à utiliser les simulations d'investissement."
-      sign_up_prompt: "Inscrivez-vous pour continuer à utiliser les simulations d'investissement."
-      sign_up_cta: "Inscription pour illimité →"
-      remaining:
-        zero: "Aucune simulation restante aujourd'hui."
-        one: "%{count} simulation restante aujourd'hui."
-        other: "%{count} simulations restantes aujourd'hui."
-    errors:
-      rate: "%{symbol} (%{name}) est un taux, pas un prix : il n'y a rien à simuler. Les fonds d'obligations du Trésor américain, comme SHY ou TLT, peuvent être simulés."
-      not_buyable: "%{name} (%{symbol}) n'est pas un prix auquel on peut acheter : il n'y a rien à simuler. Choisissez un autre actif."
-      no_amount: "Veuillez sélectionner un montant d'investissement."
-      no_start_date: "Veuillez saisir une date de début."
-      start_after_end: "La date de début doit être antérieure à la date de fin."
-      start_in_future: "La date de début ne peut pas être dans le futur."
-      no_data: "Aucune donnée de prix disponible pour cet actif sur la période sélectionnée."
-    chart:
-      title: "Évolution de l'investissement"
-      unit: "%{name} en %{unit}"
-      cumulative_invested: "Montant investi cumulé"
-      portfolio_value: "Valeur du portefeuille"
-      comparison_portfolio_value: "Valeur du portefeuille %{name}"
-    results:
-      heading: "Résultats de la simulation"
-      from_to: "Entre %{start} et %{end}"
-      comparison_heading: "Résultats de l'actif de comparaison"
-      performance_difference: "Différence de performance"
-      return_difference: "Différence de rendement :"
-      value_difference: "Différence de valeur :"
-      two_currencies: "Ces deux résultats sont dans des devises différentes. Chaque rendement est dans la devise de l'actif, sans les variations de change."
-      futures: "Les cours des matières premières affichés ici sont ceux de contrats à terme, qui arrivent à échéance. Pour rester investi, un détenteur remplace chaque contrat par le suivant, à un autre prix, et peut obtenir plus ou moins que ce résultat, parfois de beaucoup."
-      frequency: "Fréquence :"
-      investment_count: "Nombre d'investissements :"
-      total_shares: "Total des parts :"
-      average_price: "Prix d'achat moyen :"
-      final_price: "Prix final :"
-      chart_heading: "Graphique de croissance"
-      cards:
-        total_invested: "Total investi"
-        final_value: "Valeur finale"
-        gain_loss: "Gain / Perte"
-        return: "Rendement"
-
   admin:
     assets:
       index:
@@ -814,13 +752,8 @@ fr:
       reset_zoom: "Annuler le zoom"
       loading: "Chargement du graphique…"
       load_failed: "Le graphique n'a pas pu être chargé. Rechargez la page pour réessayer."
-    amount:
-      custom: "Autre :"
-      enter_amount: "Votre montant"
     quick_select:
-      ytd: "Depuis le 1er janv."
       all: "Tout"
-      label: "Sélection rapide :"
 
   gates:
     badge_pro: "Pro"

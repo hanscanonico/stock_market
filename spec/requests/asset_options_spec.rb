@@ -83,11 +83,10 @@ RSpec.describe "Asset options selects" do
       expect(response.parsed_body).to eq([{ "value" => "BTC", "text" => "Bitcoin (BTC)" }])
     end
 
-    it "answers GET /fr/investment_simulations/asset_options" do
-      get "/fr/investment_simulations/asset_options", params: { category: "crypto" }
+    it "answers GET /fr/investment_simulations/asset_options.json" do
+      get "/fr/investment_simulations/asset_options.json"
 
-      expect(response).to have_http_status(:ok)
-      expect(response.body).to include("BTC")
+      expect(response.parsed_body.pluck("value")).to contain_exactly("AAPL", "BTC")
     end
   end
 
@@ -152,27 +151,11 @@ RSpec.describe "Asset options selects" do
     end
   end
 
-  describe "GET /investment_simulations/asset_options" do
-    it "lists every asset for the \"all\" category" do
-      get asset_options_investment_simulations_path(category: "all")
+  it "leaves out of the simulator's list what nobody can buy, and lists the most traded first" do
+    create_most_traded
+    create(:interest_rate, symbol: "^TNX")
+    get asset_options_investment_simulations_path(format: :json)
 
-      expect(response.body).to include("AAPL").and include("BTC")
-    end
-
-    it "restricts the list to the requested category" do
-      get asset_options_investment_simulations_path(category: "crypto")
-
-      expect(response.body).to include("BTC")
-      expect(response.body).not_to include("AAPL")
-    end
-
-    it "keeps both chosen instruments and lists the names in order", :aggregate_failures do
-      create(:stock, symbol: "ZZZ", name: "Zebra Ltd", custom_name: "Aardvark Holdings")
-      get asset_options_investment_simulations_path(category: "all", selected: "AAPL", comparison_selected: "BTC")
-
-      expect(select_box("asset_symbol").find("option[selected]").text).to eq("Apple")
-      expect(select_box("comparison_asset_symbol").find("option[selected]").text).to eq("Bitcoin")
-      expect(options("asset_symbol")).to eq(["Choose an asset...", "Aardvark Holdings", "Apple", "Bitcoin"])
-    end
+    expect(response.parsed_body.pluck("value")).to eq(%w[ZZZ AAPL BTC])
   end
 end

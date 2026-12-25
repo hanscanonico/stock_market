@@ -7,7 +7,7 @@
     <%= t("categories.all") %>
   </button>
 
-  <% local_assigns.fetch(:categories, Asset::CATEGORIES).each do |category| %>
+  <% Asset::CATEGORIES.each do |category| %>
     <button type="button"
             class="category-pill"
             data-category="<%= category %>"

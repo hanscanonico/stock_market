@@ -1,21 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  select(event) {
-    event.preventDefault()
-
-    const button = event.currentTarget
-    const startDate = button.dataset.startDate
-    const endDate = button.dataset.endDate
-
-    const startDateInput = this.element.querySelector('input[name="start_date"]')
-    const endDateInput = this.element.querySelector('input[name="end_date"]')
-
-    if (startDateInput) {
-      startDateInput.value = startDate || ""
-    }
-    if (endDateInput) {
-      endDateInput.value = endDate || ""
-    }
+  select({ params: { startDate, endDate } }) {
+    this.element.elements.start_date.value = startDate
+    this.element.elements.end_date.value = endDate
   }
 }

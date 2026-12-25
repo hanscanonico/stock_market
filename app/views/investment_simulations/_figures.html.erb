@@ -1,0 +1,32 @@
+<%# locals: (sim:) %>
+<% if sim.compared? %>
+  <div class="article-table-wrap mb-6">
+    <table class="article-table compare-table" aria-label="<%= t("investment_simulations.figures.table") %>">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("compare.show.figure") %></th>
+          <% sim.sides.each do |side| %><th scope="col"><%= side.asset.common_name %></th><% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% simulation_rows(sim).each do |title, figures| %>
+          <tr>
+            <th scope="row"><%= title %></th>
+            <% figures.each do |figure| %><td><%= figure %></td><% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+<% else %>
+  <div class="panel key-figures">
+    <dl class="key-figures-list">
+      <% simulation_rows(sim).each do |title, (figure)| %>
+        <div class="key-figure">
+          <dt><%= title %></dt>
+          <dd><%= figure %></dd>
+        </div>
+      <% end %>
+    </dl>
+  </div>
+<% end %>

@@ -88,10 +88,7 @@ RSpec.describe Investments::SimulationComparisonService do
         ).call
 
         chart_data = result[:chart_data]
-        expect(chart_data[:datasets].length).to eq(3) # Cumulative Invested + Portfolio Value + Comparison Portfolio Value
-        comparison_dataset = chart_data[:datasets].find { |d| d[:label].include?("Microsoft") }
-        expect(comparison_dataset).to be_present
-        expect(comparison_dataset[:label]).to eq("Microsoft Corp. Portfolio Value")
+        expect(chart_data[:datasets].pluck(:label)).to eq(["Money invested", main_stock.symbol, comparison_stock.symbol])
       end
 
       it "preserves main result data" do
@@ -145,7 +142,7 @@ RSpec.describe Investments::SimulationComparisonService do
 
         expect(chart_data[:labels].size).to eq(3)
         expect(chart_data[:datasets].last).to include(
-          label: "Microsoft Corp. Portfolio Value", data: [100.0, nil, 120.0], spanGaps: true,
+          label: "MSFT", data: [100.0, nil, 120.0], spanGaps: true,
           borderColor: Charts::OptionsBuilderService::SLATE
         )
       end
@@ -162,28 +159,6 @@ RSpec.describe Investments::SimulationComparisonService do
                                         start_date: start_date, end_date: end_date, frequency: frequency)[:chart_data][:datasets]
 
         expect(datasets.pluck(:pointRadius)).to eq([nil, nil, 3])
-      end
-    end
-
-    context "with the French locale" do
-      around { |example| I18n.with_locale(:fr) { example.run } }
-
-      let!(:main_stock_value) { create(:stock_value, asset: main_stock, date: start_date, close: 100.0) }
-      let!(:comparison_stock_value) { create(:stock_value, asset: comparison_stock, date: start_date, close: 200.0) }
-
-      it "labels the comparison series in French and fills it" do
-        result = described_class.new(
-          main_result: main_result,
-          comparison_asset: comparison_stock,
-          amount: amount,
-          start_date: start_date,
-          end_date: end_date,
-          frequency: frequency
-        ).call
-
-        comparison_dataset = result[:chart_data][:datasets].last
-        expect(comparison_dataset[:label]).to eq("Valeur du portefeuille Microsoft Corp.")
-        expect(comparison_dataset[:data].compact).not_to be_empty
       end
     end
   end

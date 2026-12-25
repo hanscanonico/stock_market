@@ -26,7 +26,8 @@ export default class extends Controller {
   restore() {
     if (!this.focused) return
 
-    const element = document.getElementById(this.focused.id) ?? this.fallbackTargets[0]
+    const same = document.getElementById(this.focused.id)
+    const element = same && !same.disabled ? same : this.fallbackTargets[0]
     element?.focus({ preventScroll: true })
     if (["text", "number"].includes(element?.type)) {
       // Only a new value sends the caret to the end, and a number has no selection to set.

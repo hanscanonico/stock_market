@@ -6,6 +6,9 @@ module Charts
     PERCENT = { style: "unit", unit: "percent" }.freeze
     PLAIN = {}.freeze
 
+    # For the charts of the pages that write numbers in the way of their language.
+    LOCALES = { en: "en-US", fr: "fr-FR" }.freeze
+
     def self.money(currency, decimals: 2..2)
       { style: "currency", currency: currency,
         minimumFractionDigits: decimals.min, maximumFractionDigits: decimals.max }

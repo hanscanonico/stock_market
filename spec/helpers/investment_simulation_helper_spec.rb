@@ -3,95 +3,92 @@
 require "rails_helper"
 
 RSpec.describe InvestmentSimulationHelper do
-  describe "#simulation_value_class" do
-    it "returns positive for positive values" do
-      expect(helper.simulation_value_class(100)).to eq("positive")
-    end
-
-    it "returns negative for negative values" do
-      expect(helper.simulation_value_class(-50)).to eq("negative")
-    end
-
-    it "returns positive for zero" do
-      expect(helper.simulation_value_class(0)).to eq("positive")
-    end
+  def page_of(**params)
+    Investments::SimulationPage.build(params: ActionController::Parameters.new(params))
   end
 
-  describe "#formatted_gain_loss" do
-    it "formats positive gain with plus sign" do
-      expect(helper.formatted_gain_loss(1234.56)).to eq("+$1,234.56")
-    end
+  def text(html) = Nokogiri::HTML.fragment(html).text.tr("\u00a0\u202f", " ").squish
 
-    it "formats negative loss without extra sign" do
-      expect(helper.formatted_gain_loss(-500.00)).to eq("-$500.00")
-    end
-
-    it "formats zero with plus sign" do
-      expect(helper.formatted_gain_loss(0)).to eq("+$0.00")
-    end
+  def simulate(asset, compared_with = nil, **params)
+    page_of(asset_symbol: asset.symbol, comparison_asset_symbol: compared_with&.symbol, amount: "100",
+            start_date: "2026-01-02", end_date: "2026-03-02", **params)
   end
 
-  describe "#formatted_return_percent" do
-    it "formats positive return with plus sign" do
-      expect(helper.formatted_return_percent(25.5)).to eq("+25.50%")
-    end
-
-    it "formats negative return without extra sign" do
-      expect(helper.formatted_return_percent(-10.25)).to eq("-10.25%")
-    end
-
-    it "writes a loss rounded to zero as zero" do
-      expect(helper.formatted_return_percent(-0.004.round(2))).to eq("+0.00%")
-    end
+  def trade(asset, *closes)
+    seed_asset_values(asset, Array.new(closes.size) { |i| Date.new(2026, 1, 2) >> i }) { |_date, i| { close: closes[i] } }
+    asset
   end
 
-  describe "#return_difference" do
-    let(:main_result) { { gain_loss_percent: 25.0 } }
-    let(:comparison_result) { { gain_loss_percent: 15.0 } }
+  let(:stock) { trade(create(:stock, symbol: "AAPL", currency: "USD"), 100.0, 200.0, 200.0) }
 
-    it "calculates return difference" do
-      expect(helper.return_difference(main_result, comparison_result)).to eq(10.0)
-    end
-  end
-
-  describe "#value_difference" do
-    let(:main_result) { { final_value: 10_000.0 } }
-    let(:comparison_result) { { final_value: 8000.0 } }
-
-    it "calculates value difference" do
-      expect(helper.value_difference(main_result, comparison_result)).to eq(2000.0)
-    end
-  end
-
-  describe "#return_difference_class" do
-    context "when main outperforms comparison" do
-      it "returns positive" do
-        main = { gain_loss_percent: 20.0 }
-        comparison = { gain_loss_percent: 10.0 }
-        expect(helper.return_difference_class(main, comparison)).to eq("positive")
-      end
+  describe "the sentence above the chart" do
+    it "says what was put in, from which month, and what it would have been worth", :aggregate_failures do
+      expect(text(helper.simulation_outcome(simulate(stock))))
+        .to eq("$100 a month in AAPL from January 2026 would have been worth $300 on March 2, 2026.")
+      expect(text(helper.simulation_gain(simulate(stock).sides.first))).to eq("+$100 (+50.0%) on $200 invested")
+      expect(text(helper.simulation_outcome(simulate(stock, frequency: "yearly", end_date: ""))))
+        .to eq("$100 a year in AAPL since January 2026 would be worth $200 today.")
     end
 
-    context "when comparison outperforms main" do
-      it "returns negative" do
-        main = { gain_loss_percent: 5.0 }
-        comparison = { gain_loss_percent: 15.0 }
-        expect(helper.return_difference_class(main, comparison)).to eq("negative")
+    it "gives the better return first, and one amount for each currency", :aggregate_failures do
+      other = trade(create(:stock, symbol: "MC.PA", currency: "EUR"), 100.0, 100.0, 300.0)
+
+      expect(text(helper.simulation_outcome(simulate(stock, other))))
+        .to eq("€100 or $100 a month from January 2026 to March 2026 would have returned 200.0% in MC.PA and 50.0% in AAPL.")
+    end
+
+    it "is written in French the French way", :aggregate_failures do
+      other = trade(create(:stock, symbol: "MSFT", currency: "USD"), 100.0, 100.0, 50.0)
+      I18n.with_locale(:fr) do
+        expect(text(helper.simulation_outcome(simulate(stock))))
+          .to eq("Avec 100 $ par mois sur AAPL dès janvier 2026, vous auriez eu 300 $ le 2 mars 2026.")
+        expect(text(helper.simulation_outcome(simulate(stock, end_date: "")))).to match(/\AAvec 100 \$ par mois .+, vous auriez .+ aujourd'hui\.\z/)
+        expect(text(helper.simulation_outcome(simulate(stock, other))))
+          .to eq("Avec 100 $ par mois entre janvier 2026 et mars 2026, le rendement aurait été de 50,0 % sur AAPL et de −50,0 % sur MSFT.")
+        expect(text(helper.simulation_gain(simulate(stock).sides.first))).to eq("+100 $ (+50,0 %) pour 200 $ investis")
       end
     end
   end
 
-  describe "#simulation_limit_notice_class" do
-    context "when limit is reached" do
-      it "returns class with limit-reached" do
-        expect(helper.simulation_limit_notice_class(true)).to eq("simulation-limit-notice limit-reached")
-      end
+  describe "#simulation_rows" do
+    it "leaves the outcome of one asset to the sentence above, and repeats it beside another", :aggregate_failures do
+      expect(helper.simulation_rows(simulate(stock)).map(&:first))
+        .to eq(["Purchases", "Quantity held", "Average price paid", "Price on March 2, 2026"])
+
+      other = trade(create(:stock, symbol: "MSFT"), 50.0, 50.0, 40.0)
+      rows = helper.simulation_rows(simulate(stock, other)).to_h { |title, figures| [title, figures.map { text(it) }] }
+      expect(rows).to include("Invested" => ["$200", "$200"], "Worth on March 2, 2026" => ["$300", "$160"],
+                              "Gain or loss" => ["+$100", "−$40"], "Return" => ["+50.0%", "−20.0%"])
+      expect(rows).not_to have_key("First purchase")
     end
 
-    context "when limit is not reached" do
-      it "returns base class" do
-        expect(helper.simulation_limit_notice_class(false)).to eq("simulation-limit-notice")
-      end
+    it "gives a single purchase the price it was made at" do
+      asset = trade(create(:stock), 494.985)
+      rows = helper.simulation_rows(simulate(asset, amount: "200", end_date: "2026-01-02")).to_h
+
+      expect(rows.values_at("Average price paid", "Price on January 2, 2026").flatten.map { text(it) }).to eq(["$494.99"] * 2)
     end
+
+    it "gives the first purchase of each if one began later" do
+      late = create(:stock, symbol: "LATE")
+      seed_asset_values(late, [Date.new(2026, 2, 2), Date.new(2026, 3, 2)]) { { close: 10.0 } }
+
+      expect(helper.simulation_rows(simulate(stock, late)).first).to eq(["First purchase", ["January 2026", "February 2026"]])
+    end
+  end
+
+  describe "#simulation_price" do
+    it "is written in the unit and the decimals of the instrument", :aggregate_failures do
+      expect(helper.simulation_price(build_stubbed(:foreign_exchange, currency: "USD"), 1.0771)).to eq("$1.0771")
+      expect(helper.simulation_price(build_stubbed(:index, currency: "EUR"), 8109.27)).to eq("8,109.27")
+      expect(helper.simulation_price(build_stubbed(:stock, currency: "EUR"), 104.761)).to eq("€104.76")
+    end
+  end
+
+  it "offers the same four periods to everybody, each with its dates" do
+    buttons = Nokogiri::HTML.fragment(helper.simulation_period_buttons).css("button")
+
+    expect(buttons.map(&:text)).to eq(%w[1Y 5Y 10Y 20Y])
+    expect(buttons.last["data-quick-select-start-date-param"]).to eq(20.years.ago.to_date.iso8601)
   end
 end

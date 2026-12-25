@@ -70,8 +70,8 @@ RSpec.describe Investments::SimulationCalculatorService do
     context "with the French locale" do
       around { |example| I18n.with_locale(:fr) { example.run } }
 
-      it "labels both series in French" do
-        expect(result[:chart_data][:datasets].pluck(:label)).to eq(["Montant investi cumulé", "Valeur du portefeuille"])
+      it "names the money invested in French, and the other series after its asset" do
+        expect(result[:chart_data][:datasets].pluck(:label)).to eq(["Argent investi", stock.symbol])
       end
     end
   end

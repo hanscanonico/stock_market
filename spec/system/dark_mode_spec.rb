@@ -94,12 +94,11 @@ RSpec.describe "Dark mode", :js do
 
   it "reaches the fields of the simulator and leaves its light ones alone", :aggregate_failures do
     visit investment_simulations_path
-    expect(style_of(".custom-amount-input", "backgroundColor")).to eq("rgb(255, 255, 255)")
+    expect(style_of("#amount", "backgroundColor")).to eq("rgb(255, 254, 250)")
     click_on "Dark mode"
 
     # Waits for the end of its transition.
-    expect(page).to have_css(".custom-amount-input", style: { "background-color" => "rgba(29, 27, 23, 1)",
-                                                              "color" => "rgba(242, 239, 232, 1)" })
+    expect(page).to have_css("#amount", style: { "background-color" => "rgba(29, 27, 23, 1)", "color" => "rgba(242, 239, 232, 1)" })
   end
 
   it "reaches the arrows of the menus and an asset picked in a list", :aggregate_failures do

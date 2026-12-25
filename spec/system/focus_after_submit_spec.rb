@@ -33,6 +33,13 @@ RSpec.describe "The keyboard focus after a form is sent", :js do
     expect(page).to have_field("amount", with: "2500")
   end
 
+  it "goes from Calculate to the way on after a guest's last simulation of the day" do
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: 30.days.ago.to_date)
+    4.times { wait_for_turbo { find_button("Calculate").send_keys(:enter) } }
+
+    expect(page).to have_link("Sign up to run as many as you like", focused: true)
+  end
+
   # Safari gives a button no focus on a click, as here.
   it "does not go back to a date left for a click on Apply", :aggregate_failures do
     visit instrument_path("AAPL", start_date: 40.days.ago.to_date)

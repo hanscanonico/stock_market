@@ -33,16 +33,14 @@ module Investments
 
       values = compared[:datasets].find { |dataset| dataset[:key] == :portfolio_value }[:data]
       aligned_values = compared[:labels].zip(values).to_h.values_at(*main[:labels])
-      { labels: main[:labels], datasets: [*main[:datasets], comparison_series(aligned_values)] }
+      # The two gaps would cover each other.
+      main_series = main[:datasets].map { |dataset| dataset.except(:fill) }
+      { labels: main[:labels], datasets: [*main_series, comparison_series(aligned_values)] }
     end
 
     def comparison_series(data)
-      name = @comparison_asset.processed_name
-      build_dataset(
-        label: I18n.t("investment_simulations.chart.comparison_portfolio_value", name: name),
-        data: data,
-        border_color: Charts::OptionsBuilderService::SLATE
-      ).merge(spanGaps: true)
+      build_dataset(label: @comparison_asset.common_name, data: data, border_color: Charts::OptionsBuilderService::SLATE)
+        .merge(spanGaps: true)
     end
   end
 end

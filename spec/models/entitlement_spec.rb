@@ -58,16 +58,6 @@ RSpec.describe Entitlement do
     end
   end
 
-  describe ".simulation_quick_select_span" do
-    it "offers a guest shortcuts up to one year" do
-      expect(described_class.simulation_quick_select_span(nil)).to eq(1.year)
-    end
-
-    it "offers a signed-in user every shortcut" do
-      expect(described_class.simulation_quick_select_span(free_user)).to be_nil
-    end
-  end
-
   describe ".within_limit?" do
     it "is true below the limit" do
       expect(described_class.within_limit?(5, 4)).to be(true)

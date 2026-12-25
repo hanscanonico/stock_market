@@ -1,8 +1,2 @@
-<%= turbo_stream.update "simulation_figures", method: :morph, partial: "investment_simulations/result_cards",
-                        locals: { result: @simulation.result, currency: @simulation.asset.currency } %>
-<%= turbo_stream.update "simulation_final_price", method: :morph, partial: "investment_simulations/final_price", locals: { sim: @simulation } %>
-<% if @simulation.compared? %>
-  <%= turbo_stream.update "simulation_comparison_figures", method: :morph, partial: "investment_simulations/result_cards",
-                          locals: { result: @simulation.result[:comparison], currency: @simulation.comparison_asset.currency_or_usd } %>
-  <%= turbo_stream.update "simulation_differences", method: :morph, partial: "investment_simulations/differences", locals: { sim: @simulation } %>
-<% end %>
+<%= turbo_stream.update "simulation_outcome", method: :morph, partial: "investment_simulations/outcome", locals: { sim: @simulation } %>
+<%= turbo_stream.update "simulation_figures", method: :morph, partial: "investment_simulations/figures", locals: { sim: @simulation } %>

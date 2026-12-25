@@ -23,9 +23,6 @@ module Investments
       {
         **position.figures,
         position: position,
-        total_shares: total_shares,
-        average_price: average_price,
-        final_price: final_price,
         start_date: purchases.first.date,
         end_date: @end_date,
         frequency: @frequency,
@@ -87,10 +84,6 @@ module Investments
       @shares_held ||= purchases.inject(0.0) { |held, purchase| held + purchase.shares }
     end
 
-    def total_shares
-      @total_shares ||= shares_held.round(6)
-    end
-
     def asset_values_by_date
       @asset_values_by_date ||= @asset.asset_values
                                       .on_or_before(@end_date)
@@ -118,10 +111,6 @@ module Investments
       @position ||= Position.new(invested: total_invested, shares: shares_held, price: final_price)
     end
 
-    def average_price
-      @average_price ||= total_invested / shares_held
-    end
-
     def chart_data
       @chart_data ||= calculate_chart_data
     end
@@ -147,7 +136,7 @@ module Investments
         settled = settle(pending, through: bar.equal?(asset_values.last) ? @end_date : bar.date)
         invested += @amount * settled.size
         settled.each { |purchase| shares += purchase.shares }
-        [bar.date.strftime("%Y-%m-%d"), invested.round(2), (shares * bar.close).round(2)]
+        [bar.date.strftime("%Y-%m-%d"), invested.round(2), (shares * bar.close).round(2).to_f]
       end
       labels, cumulative_invested, portfolio_values = points.transpose
 
@@ -163,15 +152,18 @@ module Investments
       {
         labels: chart_data[:labels],
         datasets: [
-          series(:cumulative_invested, chart_data[:cumulative_invested], Charts::OptionsBuilderService::INK_MUTED),
-          series(:portfolio_value, chart_data[:portfolio_values], Charts::OptionsBuilderService::EMERALD)
+          build_dataset(label: I18n.t("investment_simulations.chart.invested"), data: chart_data[:cumulative_invested],
+                        border_color: Charts::OptionsBuilderService::INK_MUTED).merge(key: :cumulative_invested),
+          build_dataset(label: @asset.common_name, data: chart_data[:portfolio_values],
+                        border_color: Charts::OptionsBuilderService::EMERALD).merge(key: :portfolio_value, fill: gap)
         ]
       }
     end
 
-    def series(key, data, border_color)
-      label = I18n.t(key, scope: "investment_simulations.chart")
-      build_dataset(label: label, data: data, border_color: border_color).merge(key: key)
+    # Between the two lines: what the money made, or lost.
+    def gap
+      { target: 0, above: tint(Charts::OptionsBuilderService::EMERALD),
+        below: tint(Charts::OptionsBuilderService::TERRACOTTA) }
     end
   end
 end

@@ -12,7 +12,6 @@ module Entitlement
   FREE_DAILY_BACKTESTS = 3
   PRO_DAILY_BACKTESTS = 20
   GUEST_DAILY_SIMULATIONS = 5
-  GUEST_SIMULATION_QUICK_SELECT_SPAN = 1.year
 
   module_function
 
@@ -30,10 +29,6 @@ module Entitlement
 
   def daily_simulation_limit(user)
     user ? nil : GUEST_DAILY_SIMULATIONS
-  end
-
-  def simulation_quick_select_span(user)
-    user ? nil : GUEST_SIMULATION_QUICK_SELECT_SPAN
   end
 
   def alert_quota_left?(user)

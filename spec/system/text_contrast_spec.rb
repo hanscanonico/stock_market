@@ -54,7 +54,7 @@ RSpec.describe "Text contrast", :js do
 
   # Browsers differ here: Chrome's own hint color passes, and Safari's doesn't.
   it "leaves no hint in the browser's own color", :aggregate_failures do
-    { investment_simulations_path => ".custom-amount-input",
+    { investment_simulations_path => "#asset_symbol-ts-control",
       instrument_path(symbol: stock.symbol) => ".indicator-picker-search-input" }.each do |path, field|
       visit path
 

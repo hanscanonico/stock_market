@@ -1,0 +1,5 @@
+<%# locals: (sim:) %>
+<h2 class="simulation-outcome"><%= simulation_outcome(sim) %></h2>
+<% unless sim.compared? %>
+  <p class="simulation-gain"><%= simulation_gain(sim.sides.first) %></p>
+<% end %>

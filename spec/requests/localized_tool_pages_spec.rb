@@ -95,29 +95,4 @@ RSpec.describe "French tool and support pages" do
       end
     end
   end
-
-  describe "the simulator's asset selects" do
-    before { create(:stock, symbol: "AAPL", name: "Apple") }
-
-    def asset_select_label(page_path, browser_locale)
-      get page_path, headers: { "Accept-Language" => browser_locale }
-      options_url = html.at_css("[data-asset-category-filter-options-url-value]")["data-asset-category-filter-options-url-value"]
-      get options_url, params: { category: "all" }, headers: { "Accept-Language" => browser_locale }
-      Nokogiri::HTML5.fragment(response.body).at_css("label[for='asset_symbol']").text
-    end
-
-    context "with an English page in a French browser" do
-      it "comes back in English" do
-        expect(asset_select_label("/investment_simulations", "fr"))
-          .to eq(I18n.t("investment_simulations.form.select_asset", locale: :en))
-      end
-    end
-
-    context "with a French page in an English browser" do
-      it "comes back in French" do
-        expect(asset_select_label("/fr/investment_simulations", "en"))
-          .to eq(I18n.t("investment_simulations.form.select_asset", locale: :fr))
-      end
-    end
-  end
 end

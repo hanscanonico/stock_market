@@ -15,15 +15,29 @@ RSpec.describe "A simulation while the price moves", :js do
 
   it "follows it from the form's answer on", :aggregate_failures do
     visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2026-09-22")
-    expect(page).to have_css("#simulation_figures", text: "$400.00")
+    expect(page).to have_css("#simulation_outcome", text: "would be worth $400 today.")
 
     fill_in "amount", with: 200
     click_button "Calculate"
-    expect(page).to have_css("#simulation_figures", text: "$800.00")
+    expect(page).to have_css("#simulation_outcome", text: "would be worth $800 today.")
 
     publish(live_quote("AAPL", price: 150.0))
-    expect(page).to have_css("#simulation_figures", text: "$1,200.00")
-    expect(page).to have_css("#simulation_final_price", text: "$150.00")
-    expect(page).to have_css("#simulation_figures .result-card.positive", count: 2)
+    expect(page).to have_css("#simulation_outcome", text: "would be worth $1,200 today.")
+    expect(page).to have_css("#simulation_outcome .positive", count: 2)
+    expect(page).to have_css("#simulation_figures", text: "$150.00")
+  end
+
+  it "is read out by a screen reader with each answer of the form, not with each price", :aggregate_failures do
+    read_out = "[role=status][data-announcer-target]"
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2026-09-22")
+    expect(page).to have_css("#live_simulation").and have_css(read_out, exact_text: "", visible: :all)
+
+    fill_in "amount", with: 200
+    click_button "Calculate"
+    expect(page).to have_css(read_out, text: "would be worth $800 today. $0 (0.0%) on $800 invested", visible: :all)
+
+    publish(live_quote("AAPL", price: 150.0))
+    expect(page).to have_css("#simulation_outcome", text: "would be worth $1,200 today.")
+    expect(page).to have_no_css(read_out, text: "$1,200", visible: :all)
   end
 end
