@@ -187,6 +187,15 @@ RSpec.describe "Funnel events" do
       expect(consenting_user.reload.activated_at).to be_nil
     end
 
+    it "does not report starring an asset already on the watchlist", :aggregate_failures do
+      create(:watchlist_item, user: consenting_user, asset: asset)
+
+      post watchlist_items_path, params: { symbol: asset.symbol }
+
+      expect(response).to have_http_status(:redirect)
+      expect(funnel_events).to be_empty
+    end
+
     it "does not report a user who activated before tracking began" do
       consenting_user.update!(activated_at: 1.month.ago)
 
