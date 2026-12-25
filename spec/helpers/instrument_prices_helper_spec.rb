@@ -41,6 +41,17 @@ RSpec.describe InstrumentPricesHelper do
     expect(move(asset(:stock, "USD"), 352_624.49, 345.57, 345.67)).to eq("+$345.57 (+352,624.49%)")
   end
 
+  it "gives the percentage alone for a move too small for the decimals of a coin under a cent", :aggregate_failures do
+    expect(move(asset(:crypto, "USD"), 0.49, 0.000015, 0.0031)).to eq("+0.49%")
+    expect(move(asset(:crypto, "USD"), -0.49, -0.000015, 0.0031)).to eq("-0.49%")
+    expect(move(asset(:crypto, "USD"), 2.5, 0.0001, 0.004)).to eq("+$0.0001 (+2.50%)")
+  end
+
+  it "gives no sign to a move that reads as zero", :aggregate_failures do
+    expect(move(asset(:foreign_exchange, "USD"), 0.004, 0.00004, 1.0681)).to eq("$0.0000 (0.00%)")
+    expect(move(asset(:index, "EUR"), -0.0001, -0.004, 8221.56)).to eq("0.00 (0.00%)")
+  end
+
   it "leaves the sign out of a change too small to show", :aggregate_failures do
     expect(helper.signed_change(-0.003, points: true)).to eq("0.00 pt")
     expect(helper.signed_change(0.004)).to eq("0.00%")

@@ -27,7 +27,10 @@ module InstrumentPricesHelper
 
     # With the decimals of the price it moved, unless it would round to nothing: 45 cents on a $300 share are $0.45.
     moved = instrument_price(asset, amount, currency: currency, scale: [price, amount * 100].min_by(&:abs))
-    "#{'+' if amount.positive?}#{moved} (#{written})"
+    return "#{'+' if amount.positive?}#{moved} (#{written})" if moved.match?(/[1-9]/)
+
+    # Four decimals can't hold the move of a coin under a cent.
+    change_direction(change) == "unchanged" ? "#{moved} (#{written})" : written
   end
 
   # Dividends and splits lower the past closes of a share: its lowest isn't the one that other sites give.
