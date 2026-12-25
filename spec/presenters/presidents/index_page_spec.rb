@@ -12,7 +12,7 @@ RSpec.describe Presidents::IndexPage do
                                             change: change, yearly: nil, fall: 0, same_day: change)
     end
     result = Assets::PresidenciesService::Result.new(last_date: Date.new(2025, 2, 19), terms: terms, unfinished: terms.last, days: days)
-    described_class::Index.new(key: :sp500, name: "S&P 500", symbol: "^GSPC", result: result)
+    described_class::Index.new(scope: "presidents", key: :sp500, name: "S&P 500", symbol: "^GSPC", result: result)
   end
 
   before { travel_to(Date.new(2029, 1, 19)) }

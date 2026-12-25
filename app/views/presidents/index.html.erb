@@ -13,6 +13,7 @@
     <ul class="mt-4">
       <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
       <li class="mt-1"><%= link_to t("elections.nav"), elections_path %></li>
+      <li class="mt-1"><%= link_to t("fed_chairs.nav"), fed_chairs_path %></li>
       <li class="mt-1"><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
       <% %w[sp-500-historical-returns cac-40-historical-returns].each do |slug| %>
         <li class="mt-1"><%= link_to_article slug %></li>

@@ -4,7 +4,7 @@ module PresidentsHelper
   def president_facts(index)
     facts = []
     facts << president_same_day_text(index) if index.compared?
-    facts << t("presidents.rises", rises: index.rises, count: index.completed.size) if index.completed.many?
+    facts << t("#{index.scope}.rises", rises: index.rises, count: index.completed.size) if index.completed.many?
     facts << president_pace_text(index) if index.worst_and_best.uniq.many?
     facts
   end
@@ -25,7 +25,7 @@ module PresidentsHelper
   private
 
   def president_same_day_text(index)
-    t("presidents.same_day", days: index.days, ahead: index.ahead, count: index.compared.size)
+    t("#{index.scope}.same_day", days: index.days, ahead: index.ahead, count: index.compared.size)
   end
 
   def president_pace_text(index)
