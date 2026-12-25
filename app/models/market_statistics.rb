@@ -7,6 +7,7 @@ module MarketStatistics
       "/movers" => "movers",
       "/best-performing-stocks" => "performers",
       "/most-volatile-stocks" => "volatilities",
+      "/stocks-up-every-year" => "yearly_runs",
       "/biggest-stock-moves" => "stock_moves",
       "/largest-etfs" => "largest_etfs",
       "/etfs" => "etf_groups",

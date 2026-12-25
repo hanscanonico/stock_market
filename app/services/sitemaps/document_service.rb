@@ -66,16 +66,11 @@ module Sitemaps
         add_localized_urls(builder, "/best-performing-stocks/#{period}", priority: "0.7", changefreq: "daily",
                                                                          lastmod: lastmod)
       end
-      add_localized_urls(builder, "/cac-40-stocks", priority: "0.8", changefreq: "daily",
-                                                    lastmod: Cac40Stocks::IndexPage.build.session_date)
+      Rankings.last_dates.each do |path, date|
+        add_localized_urls(builder, path, priority: "0.8", changefreq: "daily", lastmod: date)
+      end
       add_group_periods(builder, "/cac-40-stocks", Cac40Stocks::PeriodPage)
-      add_localized_urls(builder, "/largest-etfs", priority: "0.8", changefreq: "daily",
-                                                   lastmod: LargestEtfs::IndexPage.build.session_date)
       add_group_periods(builder, "/largest-etfs", LargestEtfs::PeriodPage)
-      add_localized_urls(builder, "/most-volatile-stocks", priority: "0.8", changefreq: "daily",
-                                                           lastmod: Volatilities::IndexPage.build.last_date)
-      add_localized_urls(builder, "/biggest-stock-moves", priority: "0.8", changefreq: "daily",
-                                                          lastmod: StockMoves::YearPage.running.session_date)
       add_periods(builder, "/biggest-stock-moves", years: StockMoves::YearPage.finished_years)
     end
 

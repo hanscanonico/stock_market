@@ -1,0 +1,19 @@
+<%# locals: (page:) %>
+<% if page.now %>
+  <p class="text-muted text-sm mt-4"><%= t("live_quotes.session_list_note") %> <%= t("group_returns.ex_dividend") %></p>
+<% end %>
+<% page.groups.each do |group| %>
+  <section class="mt-6" id="<%= group.key %>">
+    <h2 class="text-xl font-semibold"><%= t("yearly_runs.groups.#{group.key}") %></h2>
+    <p class="mt-2">
+      <%= t("yearly_runs.found", count: group.span.risen, compared: group.span.compared, years: group.from, last_year: group.result.last_year) %>
+      <%= t("yearly_runs.longest", count: group.longest) if group.rows.any? && group.longest > group.from %>
+    </p>
+    <% unless page.now %>
+      <p class="text-muted text-sm mt-1"><%= t("group_returns.session", date: l(group.result.date, format: :session)) %></p>
+    <% end %>
+    <% if group.rows.any? %>
+      <%= render "yearly_runs/table", group: group, page: page %>
+    <% end %>
+  </section>
+<% end %>
