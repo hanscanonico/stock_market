@@ -42,10 +42,30 @@ RSpec.describe Indicators::AlertConditionValidations do
         expect(messages(model, :en, **both)).to eq(["The comparison takes a number or an indicator, not both"])
         expect(messages(model, :fr, **both)).to eq(["La comparaison prend un nombre ou un indicateur, pas les deux"])
       end
+
+      it "refuse a name that #{model.name} doesn't know", :aggregate_failures do
+        indicators = { indicator_kind: "nope", output: "value", comparator: "is_above", compare_kind: "nope" }
+        lines = { indicator_kind: "macd", output: "nope", comparator: "is_above", compare_kind: "macd", compare_output: "nope" }
+
+        expect(messages(model, :en, **indicators))
+          .to eq(["Indicator is not one of the choices on offer", "Comparison indicator is not one of the choices on offer"])
+        expect(messages(model, :fr, **indicators))
+          .to eq(["Indicateur ne fait pas partie des choix proposés", "Indicateur de comparaison ne fait pas partie des choix proposés"])
+        expect(messages(model, :en, **lines))
+          .to eq(["Line is not one of the lines of this indicator", "Comparison line is not one of the lines of this indicator"])
+        expect(messages(model, :fr, **lines))
+          .to eq(["Ligne n'est pas une ligne de cet indicateur", "Ligne de comparaison n'est pas une ligne de cet indicateur"])
+      end
     end
 
     it "ask once for the metric of an indicator that has several" do
       expect(messages(ScreenerCriteria, :en, indicator_kind: "macd", comparator: "is_above", threshold: 0)).to eq(["Line can't be blank"])
+    end
+
+    it "say in French which line and which value they need", :aggregate_failures do
+      expect(messages(IndicatorAlert, :fr, indicator_kind: "macd", comparator: "is_above", threshold: 0)).to eq(["Ligne doit être remplie"])
+      expect(messages(IndicatorAlert, :fr, indicator_kind: "rsi", period: 14, comparator: "is_above", threshold: 10**12))
+        .to eq(["Valeur doit être un nombre compris entre -999\u00a0999\u00a0999\u00a0999 et\u00a0999\u00a0999\u00a0999\u00a0999"])
     end
   end
 
