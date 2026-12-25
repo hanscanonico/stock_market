@@ -91,15 +91,22 @@ RSpec.describe "Pausing live prices", :js do
     expect(page).to have_css(".live-quote-status", exact_text: "Live")
     page.execute_script(<<~JS)
       const ask = window.fetch
-      window.fetch = (url, options) => ask(url, options).then((answer) => options.headers["X-Prices-Paused"]
-        ? answer : new Promise((give) => setTimeout(() => { window.late = true; give(answer) }, 700)))
+      window.fetch = async (url, options) => {
+        const answer = await ask(url, options)
+        if (options.headers["X-Prices-Paused"]) return answer
+
+        return new Promise((give) => {
+          window.letItCome = () => give(answer)
+          document.documentElement.dataset.held = ""
+        })
+      }
     JS
     come_back_to_the_page
+    expect(page).to have_css("html[data-held]")
     within("main") { click_on "Pause updates" }
     expect(page).to have_css(".live-quote-status", exact_text: "Paused")
 
-    sleep 1
-    expect(page.evaluate_script("window.late")).to be(true)
+    page.evaluate_async_script("window.letItCome(); setTimeout(arguments[0], 300)")
     expect(page).to have_css(".live-quote-status", exact_text: "Paused", wait: 0)
   end
 
