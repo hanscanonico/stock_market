@@ -48,7 +48,8 @@ many requests could get the server refused.
 - **On instrument pages, in the lists, beside alerts, on comparison pages, above the history of the indexes and of well-known stocks, in
   simulations that run up to today, and in the strip of main markets above the home page.** The strip's six markets take one request, whoever looks. Gold, coins and currencies keep it moving while stock markets are closed.
 - **A period under way follows the price in its sentence, not in its tables**: the president in office, the half-year,
-  the quarter and the year of the presidential term. The tables compare it with finished periods, and stay on dated closes.
+  the quarter, the month, the year-end rally, the first sessions of January and the year of the presidential term. The tables compare it with
+  finished periods, and stay on dated closes.
 - **French instrument pages give a dollar price in euros too**, at the rate they name: the current one of
   `EURUSD=X`, asked for once a minute at most and shared by every page, or that of its last daily price.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and

@@ -1,6 +1,6 @@
 <% set_seo(title: t("calendar_months.seo.title"), description: t("calendar_months.seo.description"), canonical: calendar_months_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("calendar_months.title") %></h1>
   <p class="mt-4"><%= t("calendar_months.intro") %></p>
   <% if @page.indexes.any? %>
@@ -27,4 +27,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

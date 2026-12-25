@@ -13,4 +13,13 @@ module FinishedMonths
     complete = last_bars.select { |month, (date, _)| month.end_of_month - date <= MONTH_END_DAYS }
     complete.to_h { |month, (_, close)| [month, close] }
   end
+
+  # The newest month, up to its last close.
+  def month_under_way(bars)
+    date, close = bars.last
+    month = date.all_month
+    return unless (before = month_ends(bars)[month.first << 1])
+
+    PeriodUnderWay.new(first_day: month.first, last_day: month.last, change: ((close / before) - 1) * 100, as_of: date)
+  end
 end

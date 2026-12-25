@@ -13,10 +13,9 @@ en:
       year: "%{year}: %{signs}."
       first_sessions:
         known: "%{change} over the first five sessions"
-        pending: "the first five sessions are not over yet"
       january:
         known: "%{change} in January"
-        pending: "the figure for January comes with the first close of February"
+    start_so_far_html: "<strong>First five sessions of %{year}, from %{from} to %{to}: %{change}</strong>, %{as_of}."
     closes: "Closes up to %{date}."
     answer: "After a January that rose, the %{name} rose from February to December in %{up} of years. After a January that fell, in %{down}. Over all years: %{any}."
     record_table: "%{name}: what followed the start of the year"

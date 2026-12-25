@@ -9,6 +9,7 @@ en:
       description: "Share of years up and average change for each month, for November to April and for May to October, over all years and the last 20. The year-end rally of the last ten winters."
     title: "The stock market month by month: S&P 500 and CAC 40"
     intro: "How often each index rose in each month of the year, and by how much on average. The last two rows show the two halves of the year. The year-end rally has its own table."
+    month_so_far_html: "<strong>%{month}: %{change}</strong>, %{as_of}."
     extremes: "Highest average: %{best} (%{best_average}). Lowest: %{worst} (%{worst_average})."
     period: "Finished months from %{from} to %{to}."
     table: "%{name}: changes by month"
@@ -23,6 +24,7 @@ en:
       may_to_october: "May to October"
     rallies:
       title: "The year-end rally, winter by winter"
+      so_far_html: "<strong>Year-end rally, from %{from} to %{to}: %{change}</strong>, %{as_of}."
       definition: "Also called the Santa Claus rally: the change over the last five sessions of December and the first two of January."
       turn: "Winter"
       rises: "Winters up"

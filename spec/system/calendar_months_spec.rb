@@ -30,6 +30,7 @@ RSpec.describe "Returns by month" do
 
       expect(names).to eq(["S&P 500", "CAC 40"])
       expect(page).to have_text("Highest average: April (+10.0%). Lowest: September (−5.0%).")
+      expect(page).to have_text("February 2021: 0.0%, at the close of Feb 5, 2021.", count: 2)
       expect(page).to have_text("Finished months from February 2020 to January 2021.")
       expect(rows.values_at(0, 3, 8, 12, 13)).to eq(["January | 100% | 100% | +2.0% | +2.0%", "April | 100% | 100% | +10.0% | +10.0%",
                                                      "September | 0% | 0% | −5.0% | −5.0%", "November to April | — | — | — | —",

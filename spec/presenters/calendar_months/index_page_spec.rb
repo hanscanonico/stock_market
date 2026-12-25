@@ -7,8 +7,9 @@ RSpec.describe CalendarMonths::IndexPage do
 
   before do
     winters = (2010..2020).index_with { |year| year == 2010 ? 50.0 : 1.0 }
-    { "^GSPC" => winters.except(2010), "^FCHI" => winters.except(2020) }.each do |symbol, rallies|
-      result = instance_double(Assets::CalendarMonthsService::Result, rallies: rallies)
+    { "^GSPC" => winters.except(2010), "^FCHI" => winters.except(2020) }.each_with_index do |(symbol, rallies), i|
+      result = instance_double(Assets::CalendarMonthsService::Result, rallies: rallies, last_date: Date.new(2021, 2, 11 + i),
+                                                                      last_month: Date.new(2021, 1, 1))
       allow(Assets::CalendarMonthsService).to receive(:call).with(symbol: symbol).and_return(result)
     end
   end
@@ -19,5 +20,9 @@ RSpec.describe CalendarMonths::IndexPage do
     expect(page.rally_years).to eq(2020.downto(2011).to_a)
     expect(cac40.rally_in(2020)).to be_nil
     expect(cac40.rally_over(page.rally_years)).to have_attributes(total: 9, average: 1.0)
+  end
+
+  it "is dated by its newest close, not by its last finished month" do
+    expect(page.last_date).to eq(Date.new(2021, 2, 12))
   end
 end

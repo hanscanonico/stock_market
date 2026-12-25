@@ -2,6 +2,7 @@
 
 module CalendarMonths
   class IndexPage
+    STUDY = "calendar_months"
     Index = Data.define(:name, :symbol, :result) do
       delegate :first_month, :last_month, :months, :halves, to: :result
 
@@ -10,6 +11,8 @@ module CalendarMonths
       def average(month) = averages.fetch(month)
       def rally_in(year) = result.rallies[year]
       def rally_over(years) = ChangeSummary.of(result.rallies.values_at(*years).compact)
+      def month_so_far(live) = LiveQuotes::PeriodSoFar.month_of(result.month_under_way, live)
+      def rally_so_far(live) = LiveQuotes::PeriodSoFar.of(result.rally_under_way, live)
 
       private
 
@@ -27,7 +30,7 @@ module CalendarMonths
       @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
-    def last_date = indexes.map(&:last_month).max&.end_of_month
+    def last_date = indexes.map { |index| index.result.last_date }.max
 
     def rally_years
       indexes.flat_map { |index| index.result.rallies.keys }.uniq.max(Assets::CalendarMonthsService::WINTERS)

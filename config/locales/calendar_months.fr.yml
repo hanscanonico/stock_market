@@ -9,6 +9,7 @@ fr:
       description: "Part des années en hausse et variation moyenne pour chaque mois, de novembre à avril et de mai à octobre, sur toutes les années et les 20 dernières. Le rallye de fin d'année des dix derniers hivers."
     title: "La Bourse mois par mois : CAC 40 et S&P 500"
     intro: "Combien de fois chaque indice a monté selon le mois de l'année, et de combien en moyenne. Les deux dernières lignes donnent les deux moitiés de l'année. Le rallye de fin d'année a son propre tableau."
+    month_so_far_html: "<strong>%{month} : %{change}</strong>, %{as_of}."
     extremes: "Moyenne la plus haute : %{best} (%{best_average}). La plus basse : %{worst} (%{worst_average})."
     period: "Mois terminés depuis %{from}, jusqu'en %{to}."
     table: "%{name} : variations par mois"
@@ -23,6 +24,7 @@ fr:
       may_to_october: "Mai à octobre"
     rallies:
       title: "Le rallye de fin d'année, hiver par hiver"
+      so_far_html: "<strong>Rallye de fin d'année, du %{from} au %{to} : %{change}</strong>, %{as_of}."
       definition: "Aussi appelé rallye du père Noël : la variation sur les cinq dernières séances de décembre et les deux premières de janvier."
       turn: "Hiver"
       rises: "Hivers en hausse"
