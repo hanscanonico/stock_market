@@ -59,4 +59,30 @@ RSpec.describe "UserLayoutPreferences" do
       end
     end
   end
+
+  describe "the blocks of an instrument page" do
+    let(:asset) { create(:stock) }
+
+    def blocks
+      get instrument_path(symbol: asset.symbol)
+      response.parsed_body.css(".asset-block").pluck("data-block-key")
+    end
+
+    it "keep their usual order for a visitor" do
+      expect(blocks).to eq(%w[chart stats])
+    end
+
+    it "keep it for a member who hasn't moved one" do
+      sign_in user
+
+      expect(blocks).to eq(%w[chart stats])
+    end
+
+    it "follow the order a member saved, without a block removed since" do
+      user.build_layout_preference(block_order: %w[returns stats chart]).save!(validate: false)
+      sign_in user
+
+      expect(blocks).to eq(%w[stats chart])
+    end
+  end
 end

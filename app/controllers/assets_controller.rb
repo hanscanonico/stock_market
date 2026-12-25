@@ -4,7 +4,6 @@ class AssetsController < ApplicationController
   include WatchlistLookup
   include IndicatorLoading
   include ChartPreferenceLoading
-  include LayoutPreferenceLoading
   include UrlPathEncoding
   include QuoteRequests
 
@@ -37,7 +36,7 @@ class AssetsController < ApplicationController
     @show = Assets::ShowPage.build(window: chart_window, range: params[:range] || Assets::ChartRange::DEFAULT)
     ask_as_the_page_opens { ask_for_instrument(@show.live_price) }
     @panes, @overlays = build_active_indicator_entries(@show.asset).partition { |entry| entry[:config].paned? }
-    @block_order = build_block_order
+    @block_order = UserLayoutPreference.order_for(current_user)
   end
 
   def indicator

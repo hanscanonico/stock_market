@@ -9,6 +9,8 @@ class UserLayoutPreference < ApplicationRecord
 
   validate :block_order_format
 
+  def self.order_for(user) = user&.layout_preference&.ordered_keys || DEFAULT_BLOCK_ORDER
+
   # Keeps old rows valid as the block set evolves: unknown keys drop, new ones append.
   def ordered_keys = (Array(block_order) & DEFAULT_BLOCK_ORDER) | DEFAULT_BLOCK_ORDER
 
