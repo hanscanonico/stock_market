@@ -58,7 +58,9 @@ module LiveQuotes
     end
 
     def returns_strip
-      @returns_strip ||= Assets::ReturnsStripService.call(asset: asset, newest: ([date, price] if ahead_of_closes?))
+      @returns_strip ||= Assets::ReturnsStripService.call(
+        asset: asset, newest: ([date, price] if ahead_of_closes?), close_before: close_before
+      )
     end
 
     def year_range

@@ -30,10 +30,13 @@ module Assets
       session.year if window[:label] == "YTD" && session.year < today.year
     end
 
-    # +newest+ is the date and price of a session whose close isn't stored yet.
-    def initialize(asset:, source_currency: nil, target_currency: nil, newest: nil, today: Date.current)
+    # +newest+ is the date and price of a session whose close isn't stored yet, +close_before+ that of the day before
+    # if it isn't either.
+    def initialize(asset:, source_currency: nil, target_currency: nil, newest: nil, close_before: nil,
+                   today: Date.current)
       @asset = asset
       @newest = newest
+      @close_before = close_before
       @source_currency = source_currency || asset.currency
       @target_currency = target_currency || @source_currency
       @today = today
@@ -43,12 +46,18 @@ module Assets
       history = ordered_history
       return nil if history.empty?
 
-      history << @newest if @newest && @newest.first > history.last.first
+      last_stored = history.last.first
+      history.concat(unstored.select { |date, _close| date > last_stored })
       latest = history.last
       WINDOWS.map { |window| build_cell(window, history, latest) }
     end
 
     private
+
+    def unstored
+      day_before = [@newest.first.yesterday, @close_before] if @close_before
+      [day_before, @newest].compact
+    end
 
     def ordered_history
       @ordered_history ||= if @source_currency == @target_currency
