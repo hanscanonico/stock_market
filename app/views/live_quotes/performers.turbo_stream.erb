@@ -1,0 +1,3 @@
+<% if @page.now.complete? %>
+  <%= turbo_stream.update "live_performers", method: :morph, partial: "performers/rankings", locals: { page: @page } %>
+<% end %>

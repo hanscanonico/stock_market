@@ -12,7 +12,7 @@ class LiveQuotesController < ApplicationController
                    PresidentialCycles::IndexPage, Presidents::IndexPage, Quarters::IndexPage,
                    RecordHighs::IndexPage, Streaks::IndexPage, SuperBowls::IndexPage, YearlyFalls::IndexPage]
                   .index_by { |page| page::STUDY }.freeze
-  GROUPS = [Cac40Stocks::IndexPage, Sectors::IndexPage].index_by { |page| page::GROUP }.freeze
+  GROUPS = [Cac40Stocks::IndexPage, Sectors::IndexPage, LargestEtfs::IndexPage].index_by { |page| page::GROUP }.freeze
 
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
   before_action :members_only, only: %i[alerts alert_preview]
@@ -132,6 +132,11 @@ class LiveQuotesController < ApplicationController
 
   def group_returns
     @page = group_page(params.expect(:group))
+    @page.now ? answer_with(@page.now) : head(:no_content)
+  end
+
+  def performers
+    @page = Performers::IndexPage.build
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 

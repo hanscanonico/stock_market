@@ -119,8 +119,10 @@ many requests could get the server refused.
   close.** Prices come after the page, and a new order would move the rows under a reader's eyes. From January 1 to
   the first closes of the year, they stay on the closes: their first column is that of the year that ended.
   Sectors are compared with their index only at prices of the same day. On the day a dividend comes off a price, a
-  return lacks it until the close, as only closes are adjusted: both pages say so. `/largest-etfs` stays on closes, as
-  its 100 funds would take five requests.
+  return lacks it until the close, as only closes are adjusted: both pages say so. `/largest-etfs` follows its
+  first 40 funds, like any list, and keeps its sentence on the closes: all 100 would take five requests.
+- **`/best-performing-stocks` does the same for the stocks that lead or trail at the last closes**, first those of the
+  year so far. The other 700 aren't asked for, so a stock that overtakes them today joins the list after the night.
 - **The ready-made screens add the stocks that come to match during the session**, among the 100 whose RSI was nearest
   to the threshold at the close. Over the 60 sessions before this decision, they held 91 to 94% of the stocks that
   crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other

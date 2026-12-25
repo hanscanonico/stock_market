@@ -1,0 +1,6 @@
+<%# locals: (page:) %>
+<%= t("largest_etfs.summary.#{page.period}", year: page.year,
+                                             ahead: t("largest_etfs.ahead", count: page.ahead, total: page.compared),
+                                             benchmark: group_percent(page.benchmark, page.period),
+                                             median: group_percent(page.median, page.period)) %>
+<% if page.compared_at_close? %><%= t("sectors.compared_at_close", date: l(page.session_date, format: :session)) %><% end %>

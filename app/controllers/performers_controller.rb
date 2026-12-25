@@ -1,8 +1,11 @@
 # frozen_string_literal: true
 
 class PerformersController < ApplicationController
+  include QuoteRequests
+
   def index
     @page = Performers::IndexPage.build
+    ask_as_the_page_opens { ask_for_list(@page.now) if @page.now }
   end
 
   def show

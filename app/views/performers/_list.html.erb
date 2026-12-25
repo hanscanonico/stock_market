@@ -14,7 +14,7 @@
           </tr>
         </thead>
         <tbody>
-          <%= render partial: "movers/mover", collection: movers, as: :mover %>
+          <%= render partial: "performers/mover", collection: movers, as: :mover, locals: { page: page } %>
         </tbody>
       </table>
     </div>
