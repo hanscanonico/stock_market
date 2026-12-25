@@ -9,6 +9,7 @@ class AssetsController < ApplicationController
   include QuoteRequests
 
   before_action :redirect_encoded_symbol, only: %i[show indicator chart]
+  rescue_from ActiveRecord::RecordNotFound, with: :redirect_other_spelling
 
   def asset_options
     asked = params.permit(:category, :exclude, :comparison_selected)
@@ -86,13 +87,23 @@ class AssetsController < ApplicationController
   # /instruments/CL%3DF → /instruments/CL=F, and a retired symbol to its successor. Puma leaves PATH_INFO
   # percent-encoded, so request.path still shows the raw symbol segment (also for nested paths like indicators).
   def redirect_encoded_symbol
-    canonical_symbol = encode_path_segment(SymbolsNames::Successors.current(params[:symbol]))
+    redirect_to_symbol(SymbolsNames::Successors.current(params[:symbol]))
+  end
+
+  def redirect_other_spelling(not_found)
+    asset = Asset.spelled_otherwise(params[:symbol]) or raise not_found
+    redirect_to_symbol(asset.symbol)
+  end
+
+  def redirect_to_symbol(symbol)
+    canonical_symbol = encode_path_segment(symbol)
     parts = LocalizedPath.for(request.path, :en).split("/", 4) # ["", "instruments", SYMBOL, "rest"] or shorter
     return if parts[2] == canonical_symbol
 
     # Rebuilt from segments, not String#sub — a symbol may contain regex metacharacters.
     parts[2] = canonical_symbol
-    corrected_path = LocalizedPath.for(parts.join("/"), I18n.locale)
+    # I18n.locale is English again by the time an unknown symbol is rescued.
+    corrected_path = LocalizedPath.for(parts.join("/"), LocalizedPath.locale(request.path))
     target = request.query_string.present? ? "#{corrected_path}?#{request.query_string}" : corrected_path
     # Rails' redirect validation normalises %5E→^ then rejects it. Not an open redirect: the target is
     # built only from request.path segments.
