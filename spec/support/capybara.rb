@@ -31,6 +31,8 @@ module ChromeStorageReset
   def execute_cdp(cmd, **args)
     return super unless args[:origin] == "*"
 
+    # Also ends the pages kept alive for Back. Must come first: a late answer to them would bring the cookies back.
+    super("Network.clearBrowserCache")
     super(cmd, **args, origin: "http://#{Capybara.server_host}:#{Capybara.server_port}",
                        storageTypes: "#{args[:storageTypes]},service_workers")
   end
