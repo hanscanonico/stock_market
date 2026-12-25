@@ -106,7 +106,7 @@ RSpec.describe "The market's movers of the day" do
     allow(RefreshMarketMoversJob).to receive(:perform_later) { publish_movers(gainers: [market_mover("SA")]) }
     poll
 
-    expect(response.body).not_to include("today-gainers")
+    expect(response.body).to include("awaited-mover")
     expect(response.headers["X-Next-Update"]).to eq("1")
   end
 
@@ -147,6 +147,13 @@ RSpec.describe "The market's movers of the day" do
       expect(asked_at?(Time.utc(2026, 12, 24, 14, 30))).to be(true)
     end
 
+    it "asks for nothing on a holiday", :aggregate_failures do
+      seed_asset_values(Asset.find_by_symbol("NVDA"), [Date.new(2026, 12, 24)]) { { close: 106.0 } }
+
+      expect(asked_at?(Time.utc(2026, 12, 25, 15))).to be(false)
+      expect(asked_at?(Time.utc(2026, 12, 28, 14, 30))).to be(true)
+    end
+
     it "asks on a weekend only for a Friday that isn't stored", :aggregate_failures do
       expect(asked_at?(Time.utc(2027, 1, 9, 15))).to be(true)
 
@@ -181,7 +188,8 @@ RSpec.describe "The market's movers of the day" do
   describe "the room kept for them" do
     def expected?
       get "/movers"
-      page.at_css(".movers-expected").present?
+      texts("#live_movers section h3") == ["Biggest gains", "Biggest losses", "Most traded"] &&
+        page.css("#live_movers [aria-hidden='true'] .awaited-mover").size == 30
     end
 
     it "is there once the session has opened", :aggregate_failures do

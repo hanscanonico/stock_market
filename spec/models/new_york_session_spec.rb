@@ -33,6 +33,11 @@ RSpec.describe NewYorkSession do
     expect(session.open?(new_york("2026-12-28 16:00"))).to be(false)
   end
 
+  it "finds the last trading day across a holiday and a weekend", :aggregate_failures do
+    expect(described_class.last_trading_day(Date.new(2026, 12, 24))).to eq(Date.new(2026, 12, 24))
+    expect(described_class.last_trading_day(Date.new(2026, 12, 27))).to eq(Date.new(2026, 12, 24))
+  end
+
   it "knows nothing past the published calendar", :aggregate_failures do
     expect(session_at("2028-12-29 15:00").date).to eq(Date.new(2028, 12, 29))
     expect(session_at("2028-12-29 16:00")).to be_nil

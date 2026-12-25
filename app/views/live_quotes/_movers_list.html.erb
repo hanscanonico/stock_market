@@ -3,7 +3,7 @@
   <% if movers.empty? %>
     <p class="text-muted text-sm"><%= t("live_quotes.movers.lists.#{key}.none") %></p>
   <% else %>
-    <div class="assets-table-container instrument-list instrument-list-narrow">
+    <%= tag.div class: "assets-table-container instrument-list instrument-list-narrow", aria: { hidden: (true if today.expected?) } do %>
       <table class="assets-table">
         <thead>
           <tr>
@@ -14,19 +14,27 @@
         </thead>
         <tbody>
           <% movers.each do |mover| %>
-            <tr class="asset-table-row">
-              <%= render "shared/instrument_name", **name_lines(mover), href: (instrument_path(mover.symbol) if today.page?(mover)) %>
-              <td class="asset-table-price">
-                <%= tag.span format_asset_price(mover.price, "USD"), data: price_data(mover.symbol, mover.price, today.fetched_at) %>
-                <% if key == :most_traded %>
-                  <span class="asset-table-price-date"><%= t("live_quotes.movers.volume", shares: short_volume(mover.volume)) %></span>
-                <% end %>
-              </td>
-              <td class="asset-table-change"><span class="<%= change_direction(mover.change_percent) %>"><%= signed_change(mover.change_percent) %></span></td>
-            </tr>
+            <% if mover %>
+              <tr class="asset-table-row">
+                <%= render "shared/instrument_name", **name_lines(mover), href: (instrument_path(mover.symbol) if today.page?(mover)) %>
+                <td class="asset-table-price">
+                  <%= tag.span format_asset_price(mover.price, "USD"), data: price_data(mover.symbol, mover.price, today.fetched_at) %>
+                  <% if key == :most_traded %>
+                    <span class="asset-table-price-date"><%= t("live_quotes.movers.volume", shares: short_volume(mover.volume)) %></span>
+                  <% end %>
+                </td>
+                <td class="asset-table-change"><span class="<%= change_direction(mover.change_percent) %>"><%= signed_change(mover.change_percent) %></span></td>
+              </tr>
+            <% else %>
+              <tr class="asset-table-row awaited-mover">
+                <%= render "shared/instrument_name", name: "\u00a0", detail: "\u00a0", href: nil %>
+                <td class="asset-table-price"><span>&nbsp;</span></td>
+                <td class="asset-table-change"><span>&nbsp;</span></td>
+              </tr>
+            <% end %>
           <% end %>
         </tbody>
       </table>
-    </div>
+    <% end %>
   <% end %>
 </section>

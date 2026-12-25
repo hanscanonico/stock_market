@@ -311,11 +311,11 @@ RSpec.describe "Live quotes", :js do
 
   context "with the market's movers of the day" do
     let(:weekday) { Time.current.on_weekday? ? Time.current : Time.current.prev_weekday }
-
-    before do
-      movers = Array.new(10) { |i| market_mover("MOVR#{i}", name: "Global Movers Holding Corporation #{i}", price: 1234.56, volume: 196_558_036, at: weekday) }
-      LiveQuotes::MoversBoard.write(market_movers(gainers: movers, losers: movers, most_traded: movers))
+    let(:movers) do
+      Array.new(10) { |i| market_mover("MOVR#{i}", name: "Global Movers Holding Corporation #{i}", price: 1234.56, volume: 196_558_036, at: weekday) }
     end
+
+    before { LiveQuotes::MoversBoard.write(market_movers(gainers: movers, losers: movers, most_traded: movers)) }
 
     %w[/movers /fr/movers].each do |path|
       it "fits them on a 320 px phone at #{path}", :aggregate_failures do
@@ -331,6 +331,26 @@ RSpec.describe "Live quotes", :js do
       ensure
         clear_emulated_width
       end
+    end
+
+    it "keeps their room until they come, on a computer, a tablet and a phone", :aggregate_failures do
+      companies = movers.map { it.with(name: "Mover Bros. International Holdings, Inc.") }
+      lists_height = "document.querySelector('.movers-today').offsetHeight"
+
+      [1400, 800, 390, 360].each do |width|
+        Rails.cache.delete(LiveQuotes::MoversBoard::KEY)
+        emulate_width(width)
+        visit movers_path
+        expect(page).to have_css(".awaited-mover", count: 30).and have_text("Looking up the movers…")
+        height = page.evaluate_script(lists_height)
+
+        LiveQuotes::MoversBoard.write(market_movers(gainers: companies, losers: companies, most_traded: companies))
+        expect(page).to have_no_css(".awaited-mover").and have_css("#today-gainers tbody tr", text: "Mover Bros.", count: 10)
+        expect(page).to have_no_css(".movers-today [aria-hidden=true]")
+        expect(page.evaluate_script(lists_height)).to be_within(1).of(height), "at #{width} pixels"
+      end
+    ensure
+      clear_emulated_width
     end
 
     it "follows them" do

@@ -14,9 +14,22 @@
   margin-top: var(--space-6);
 }
 
-/* The room of three lists of ten companies. */
-.movers-expected {
-  min-height: 830px;
+/* A bar for each of the words to come. */
+.awaited-mover span {
+  display: block;
+  width: 3.75rem;
+  background: linear-gradient(var(--paper) 0 0) center / 100% 0.75em no-repeat;
+}
+
+.awaited-mover td span { margin-inline-start: auto; }
+
+.awaited-mover .text-xs { width: 8rem; }
+
+/* A second line would push down what follows, each time the companies change. */
+@media (min-width: 22.5em) and (max-width: 40em) {
+  .movers-today .instrument-name .truncate {
+    -webkit-line-clamp: 1;
+  }
 }
 
 .movers-today .asset-table-row:not(:has(.row-link)) {
@@ -32,9 +45,5 @@
   .movers-lists,
   .movers-today {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .movers-expected {
-    min-height: 2200px;
   }
 }
