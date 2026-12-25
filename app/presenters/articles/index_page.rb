@@ -2,25 +2,19 @@
 
 module Articles
   class IndexPage
-    Section = Data.define(:category, :name, :description, :articles)
-
     def self.build
       new
     end
 
     def sections
-      @sections ||= Article::CATEGORIES.filter_map do |category|
-        articles = Article.in_category(category)
-        next if articles.empty?
-
-        Section.new(category: category, name: I18n.t("articles.categories.#{category}.name"),
-                    description: I18n.t("articles.categories.#{category}.description"), articles: articles)
+      @sections ||= by_category.map do |category, articles|
+        Contents::Section.new(id: category.dasherize, name: I18n.t("articles.categories.#{category}.name"),
+                              description: I18n.t("articles.categories.#{category}.description"),
+                              entries: articles.map { |article| entry(article) })
       end
     end
 
-    def article_count
-      sections.sum { |section| section.articles.size }
-    end
+    def article_count = Article.all.size
 
     def collection_schema
       {
@@ -36,8 +30,17 @@ module Articles
 
     private
 
+    def by_category
+      Article.all.group_by(&:category).slice(*Article::CATEGORIES)
+    end
+
+    def entry(article)
+      Contents::Entry.new(name: article.title, path: article.path, description: article.description,
+                          length: I18n.t("articles.index.minutes", count: article.reading_minutes))
+    end
+
     def list_items
-      sections.flat_map(&:articles).each_with_index.map do |article, index|
+      by_category.values.flatten.each_with_index.map do |article, index|
         { "@type" => "ListItem", "position" => index + 1, "url" => article.url, "name" => article.title }
       end
     end

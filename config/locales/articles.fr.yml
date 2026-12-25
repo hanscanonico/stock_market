@@ -4,8 +4,8 @@ fr:
       title: "Guides d'investissement et données de marché"
       heading: "Guides d'investissement et données de marché"
       description: "Des guides gratuits et chiffrés pour investir : actions, ETF, DCA, indicateurs techniques, crypto et taux, avec des données issues des cours quotidiens."
-      intro: "Des guides clairs pour investir et analyser les marchés. Les tableaux qu'ils contiennent sont calculés à partir de l'historique de cours quotidiens de VantageLedger et se mettent à jour à chaque nouvelle clôture : les chiffres ne vieillissent pas."
-      eyebrow: "%{count} guides"
+      intro: "%{count} guides clairs pour investir et analyser les marchés. Leurs tableaux sont calculés à partir des cours de clôture et mis à jour avec les nouveaux."
+      minutes: "%{count} min"
       topics: "Thèmes"
     show:
       back: "← Retour aux articles"

@@ -68,5 +68,5 @@ module MarketStatistics
   PAGES = GROUPS.values.reduce(:merge).freeze
 
   def self.name_of(scope) = I18n.t("#{scope}.nav", default: :"nav.#{scope}")
-  def self.description_of(scope) = I18n.t("#{scope}.llms_txt.description", default: :"seo.#{scope}.description")
+  def self.description_of(scope) = I18n.t("market_statistics.pages.#{scope}")
 end

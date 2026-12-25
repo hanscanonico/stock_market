@@ -3,10 +3,9 @@
   padding-bottom: var(--space-16);
 }
 
-.articles-index-header {
-  max-width: 46rem;
-  margin-bottom: var(--space-10);
-}
+.articles-index-header { margin-bottom: var(--space-10); }
+
+.articles-index-header > :not(nav) { max-width: 46rem; }
 
 .articles-index-title {
   font-family: var(--font-display);
@@ -47,87 +46,107 @@
   border-color: var(--ink-faint);
 }
 
-.articles-section {
+.contents-section {
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  column-gap: var(--space-12);
+  margin-top: var(--space-10);
+  padding-top: var(--space-2);
   border-top: var(--border-width-2) solid var(--line-rule);
-  padding-top: var(--space-6);
-  margin-top: var(--space-12);
 }
 
-.articles-section-title {
+.contents-theme {
+  position: sticky;
+  top: calc(var(--navbar-height) + var(--space-4));
+  align-self: start;
+  padding-top: var(--space-3);
+}
+
+.contents-title {
+  margin: 0;
   font-family: var(--font-display);
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-medium);
-  color: var(--ink);
-}
-
-.articles-section-description {
-  color: var(--ink-muted);
-  margin: var(--space-1) 0 var(--space-6);
-}
-
-.articles-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-  gap: var(--space-5);
-}
-
-.article-card {
-  position: relative;
-  background: var(--paper-soft);
-  border: var(--border-width-1) solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  box-shadow: var(--shadow-soft);
-  transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
-}
-
-.article-card:hover {
-  box-shadow: var(--shadow-md);
-  border-color: var(--ink-faint);
-}
-
-.article-card-title {
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-snug);
 }
 
-.article-card-link {
+.contents-lead {
+  margin: var(--space-2) 0 0;
+  color: var(--ink-muted);
+}
+
+.contents-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--space-10);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contents-entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-1) var(--space-4);
+  align-content: start;
+  align-items: baseline;
+  padding: var(--space-3) 0;
+}
+
+.contents-entry:nth-child(n + 3) { border-top: var(--border-width-1) solid var(--line); }
+
+.contents-link {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-snug);
   color: var(--ink);
   text-decoration: none;
 }
 
-/* Stretches the title link over the whole card so the card is one click target. */
-.article-card-link::after {
+.contents-link:hover { color: var(--accent); }
+
+/* The whole entry follows the link, and wears its ring. */
+.contents-link::after {
   content: "";
   position: absolute;
   inset: 0;
 }
 
-.article-card-link:focus-visible {
-  outline: none;
-}
+.contents-link:focus-visible { outline: none; }
 
-.article-card:focus-within {
-  outline: var(--border-width-2) solid var(--accent);
-  outline-offset: var(--space-1);
-}
+.contents-link:focus-visible::after { outline: var(--border-width-2) solid var(--accent); }
 
-.article-card-description {
-  color: var(--ink-muted);
+.contents-length {
   font-size: var(--font-size-sm);
-  line-height: var(--line-height-relaxed);
-  flex: 1;
+  color: var(--ink-muted);
+  white-space: nowrap;
 }
 
-.article-card-meta {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  color: var(--ink-faint);
+.contents-description {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-normal);
+  color: var(--ink-muted);
+}
+
+@media (max-width: 64em) {
+  .contents-section { display: block; }
+
+  .contents-theme {
+    position: static;
+    padding-block: var(--space-2) var(--space-3);
+  }
+}
+
+@media (max-width: 48em) {
+  .articles-index-intro { font-size: var(--font-size-base); }
+
+  .contents-list { grid-template-columns: minmax(0, 1fr); }
+
+  .contents-entry:nth-child(2) { border-top: var(--border-width-1) solid var(--line); }
 }
 
 .article-breadcrumb {

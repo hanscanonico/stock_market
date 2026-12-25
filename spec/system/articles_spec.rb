@@ -17,14 +17,22 @@ RSpec.describe "Articles" do
   end
 
   describe "article index" do
-    it "groups the articles by topic with a jump link to each topic" do
+    it "groups the articles by topic with a jump link to each topic", :aggregate_failures do
       visit articles_path
 
-      expect(page).to have_css("h2.articles-section-title", text: "Technical analysis")
+      expect(page).to have_text("#{Article.all.size} plain-English guides")
+      expect(page).to have_css("h2", text: "Technical analysis")
       expect(page).to have_link("Technical analysis", href: "#technical-analysis")
     end
 
-    it "links each card title to its article" do
+    it "says of each guide what it is about and how long it takes" do
+      visit "/fr/articles"
+
+      expect(find("li", text: "mode d'emploi complet"))
+        .to have_text("#{Article.find('rsi-indicator').reading_minutes(:fr)} min").and have_text("Calcul du RSI, sens du surachat")
+    end
+
+    it "links each title to its article" do
       visit articles_path
       click_link "RSI Indicator: How to Use the Relative Strength Index"
 

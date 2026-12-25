@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Market statistics" do
-  def sections = all("main section").to_h { |section| [section.find("h2").text, section.all("h3 a").map(&:text)] }
+  def sections = all("main section").to_h { |section| [section.find("h2").text, section.all("li a").map(&:text)] }
 
   context "without JavaScript" do
     before { driven_by(:rack_test) }
@@ -27,8 +27,8 @@ RSpec.describe "Market statistics" do
       within("footer") { click_link "Toutes les statistiques" }
 
       expect(page).to have_current_path("/fr/market-statistics")
-      expect(page).to have_text("Dates et plus bas de chaque baisse d'au moins 20 %")
-      expect(all("main h3 a").pluck(:href)).to all(start_with("/fr/"))
+      expect(page).to have_text("Chaque baisse de 20 % ou plus, et ce qui a suivi.")
+      expect(all("main li a").pluck(:href)).to all(start_with("/fr/"))
       within("main") { click_link "Marchés baissiers" }
       expect(page).to have_current_path("/fr/bear-markets")
     end
@@ -56,6 +56,17 @@ RSpec.describe "Market statistics" do
       end
       within("main") { click_link "Falls" }
       expect(page.evaluate_script("document.querySelector('#falls').getBoundingClientRect().top")).to be_between(0, 200)
+    end
+
+    it "opens a page from anywhere on its entry" do
+      emulate_width(320)
+      visit "/market-statistics"
+
+      touched = find("#falls li:first-child p").evaluate_script(<<~JS)
+        (({ left, top, width, height }) => document.elementFromPoint(left + width / 2, top + height / 2).getAttribute("href"))(
+          (this.scrollIntoView({ block: "center", behavior: "instant" }), this.getBoundingClientRect()))
+      JS
+      expect(touched).to eq("/bear-markets")
     end
   end
 end

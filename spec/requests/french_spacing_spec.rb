@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "French spacing" do
   {
-    "/fr/articles" => %w[.articles-index-intro .articles-section-description .article-card-link .article-card-description],
+    "/fr/articles" => %w[.articles-index-intro .contents-lead .contents-link .contents-description],
     "/fr/articles/qu-est-ce-qu-un-etf" => %w[.article-title .article-dek .article-related-link .article-related-description],
     "/fr/instruments/%5EGSPC" => %w[.article-related-link .article-related-description]
   }.each do |path, places|
