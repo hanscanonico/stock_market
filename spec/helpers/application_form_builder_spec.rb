@@ -45,6 +45,12 @@ RSpec.describe ApplicationFormBuilder do
     expect(form.find(".password-field + p#user_password_error").text).to eq("Password is too short (minimum 6 characters)")
   end
 
+  it "names the password that a button shows, and keeps the data given to its field" do
+    form = fields_of(User.new) { |f| f.password_field(:current_password, data: { kept: "yes" }) }
+
+    expect(form).to have_css("input[data-kept=yes][data-password-field-target=field] + button", text: "current password")
+  end
+
   it "draws the fields of a form without a record" do
     expect(helper.form_with(url: "/", builder: described_class) { |f| f.email_field(:email) + f.select(:sort, ["name"]) })
       .to include('type="email"', "<option").and(satisfy { |html| html.exclude?("form-error") })

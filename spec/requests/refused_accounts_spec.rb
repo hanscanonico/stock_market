@@ -25,6 +25,7 @@ RSpec.describe "Refused account forms" do
       expect(response).to have_http_status(:unprocessable_content)
       expect(reasons).to eq("user_email" => "This email is already taken",
                             "user_password" => "Password is too short (minimum 6 characters)")
+      expect(main.at_css("#user_password")["aria-describedby"]).to eq("user_password_error user_password_hint")
       expect(cursor).to eq(["user_email"])
       expect(box).to be_nil
       expect(keeps_its_place?).to be(true)
@@ -60,6 +61,33 @@ RSpec.describe "Refused account forms" do
 
       expect(cursor).to eq(["user_email"])
       expect(keeps_its_place?).to be(false)
+    end
+  end
+
+  describe "a page opened while the password was still asked for twice" do
+    let(:user) { create(:user, email: "me@example.com") }
+    let(:different) { { password: "new-password-1", password_confirmation: "new-password-2" } }
+
+    def sign_up(**passwords)
+      post user_registration_path, params: { user: { email: "new@example.com", **passwords }, form_stamp: SignupBotTrap.stamp(now: 1.minute.ago) }
+    end
+
+    it "is refused at the field if the two differ", :aggregate_failures do
+      sign_up(**different)
+      expect(reasons).to eq("user_password" => "Passwords don't match")
+      expect(cursor).to eq(["user_password"])
+
+      put user_password_path, params: { user: { reset_password_token: user.send_reset_password_instructions, **different } }
+      expect(reasons).to eq("user_password" => "Passwords don't match")
+
+      sign_in user
+      patch user_registration_path, params: { user: { email: user.email, current_password: "password123", **different } }
+      expect(reasons).to eq("user_password" => "Passwords don't match")
+      expect(user.reload.valid_password?("password123")).to be(true)
+    end
+
+    it "is accepted if they are the same" do
+      expect { sign_up(password: "new-password-1", password_confirmation: "new-password-1") }.to change(User, :count).by(1)
     end
   end
 

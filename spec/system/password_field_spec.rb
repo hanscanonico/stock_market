@@ -10,6 +10,8 @@ RSpec.describe "A password being typed", :js do
     fill_in "Password", with: "Walnut-42"
   end
 
+  after { clear_emulated_width }
+
   def size_of(id) = page.evaluate_script("(({ offsetWidth, offsetHeight }) => [offsetWidth, offsetHeight])(document.getElementById('#{id}'))")
 
   it "is shown and hidden again by the button beside it, which says so", :aggregate_failures do
@@ -43,6 +45,20 @@ RSpec.describe "A password being typed", :js do
     page.go_back
 
     expect(page).to have_field("Password", with: "", type: "password")
+  end
+
+  it "is hidden on a page left for another site, which the browser keeps as it was" do
+    click_button "Show"
+    page.execute_script("dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))")
+
+    expect(page).to have_field("Password", with: "Walnut-42", type: "password")
+  end
+
+  it "keeps the whole width of a small phone if the text is twice as large" do
+    emulate_width(320)
+    page.execute_script("document.documentElement.style.fontSize = '200%'")
+
+    expect(size_of("user_password").first).to eq(page.evaluate_script("document.querySelector('.password-field').offsetWidth"))
   end
 
   it "stays there to be completed, if it is too short" do

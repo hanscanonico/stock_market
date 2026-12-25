@@ -726,6 +726,7 @@ en:
       show: "Show"
       hide: "Hide"
       password: "password"
+      current_password: "current password"
       shown: "Your password is visible"
       hidden: "Your password is hidden"
     share_button:

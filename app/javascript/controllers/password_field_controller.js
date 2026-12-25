@@ -10,7 +10,7 @@ export default class extends Controller {
     this.statusTarget.textContent = shown ? this.shownValue : this.hiddenValue
   }
 
-  // Browsers remember what is sent from a text field, and Turbo empties only password fields in its copy of the page.
+  // Browsers remember what is sent from a text field, and a page found again with Back would still show it.
   hide() {
     this.fieldTarget.type = "password"
     this.statusTarget.textContent = ""

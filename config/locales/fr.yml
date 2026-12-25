@@ -769,6 +769,7 @@ fr:
       show: "Afficher"
       hide: "Masquer"
       password: "le mot de passe"
+      current_password: "le mot de passe actuel"
       shown: "Votre mot de passe est affiché"
       hidden: "Votre mot de passe est masqué"
     share_button:
