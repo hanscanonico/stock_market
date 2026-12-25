@@ -30,16 +30,7 @@
     </div>
 
     <%= form_with(model: @asset, url: admin_instrument_path(@asset), method: :patch, local: true, class: "admin-form") do |form| %>
-      <% if @asset.errors.any? %>
-        <div class="error-messages">
-          <h4><%= t("admin.assets.edit.errors", count: @asset.errors.count) %></h4>
-          <ul>
-            <% @asset.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
+      <%= render "shared/form_errors", record: @asset, fields: %i[custom_name] %>
 
       <div class="form-group">
         <%= form.label :custom_name, t("admin.assets.edit.custom_name_label"), class: "form-label" %>

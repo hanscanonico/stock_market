@@ -1,5 +1,5 @@
 <%# locals: (price_alert:, list:) %>
-<%= render "shared/form_errors", record: price_alert %>
+<%= render "shared/form_errors", record: price_alert, fields: %i[asset price] %>
 
 <%= form_with model: price_alert, class: "panel alert-form",
               data: { controller: "chosen-asset", chosen_asset_url_value: new_price_alert_path, action: "change->chosen-asset#show" } do |f| %>

@@ -232,7 +232,7 @@ RSpec.describe "Screeners" do
     end
 
     def error_messages
-      response.parsed_body.css(".alert-error li").map { |li| li.text.strip }
+      response.parsed_body.css("[role=alert] p, [role=alert] li, .form-error").map { it.text.strip }
     end
 
     before { sign_in free_user }

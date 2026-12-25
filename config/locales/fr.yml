@@ -559,9 +559,6 @@ fr:
         update_button: "Mettre à jour"
         cancel_button: "Annuler"
         back: "← Retour à la liste"
-        errors:
-          one: "%{count} erreur a empêché la sauvegarde de cet actif :"
-          other: "%{count} erreurs ont empêché la sauvegarde de cet actif :"
       actions:
         edit: "Modifier"
         sync: "Synchroniser"
@@ -1530,6 +1527,7 @@ fr:
             horizon:
               inclusion: "ne fait pas partie des choix proposés"
         user:
+          format: "%{message}"
           attributes:
             email:
               blank: "L'e-mail ne peut pas être vide"
@@ -1542,12 +1540,27 @@ fr:
               too_long: "Le mot de passe est trop long (maximum %{count} caractères)"
             password_confirmation:
               confirmation: "Les mots de passe ne correspondent pas"
+            current_password:
+              blank: "Entrez votre mot de passe actuel pour enregistrer vos changements"
+              invalid: "Ce n'est pas votre mot de passe actuel"
+            confirmation_token:
+              blank: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."
+              invalid: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."
+            reset_password_token:
+              blank: "Ce lien n'est plus valable. Demandez-en un nouveau."
+              invalid: "Ce lien n'est plus valable. Demandez-en un nouveau."
+            unlock_token:
+              blank: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."
+              invalid: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."
         assets/value:
           attributes:
             date:
               future: "ne peut pas être dans le futur"
         indicator_alert:
           attributes:
+            asset:
+              format: "%{message}"
+              required: "Choisissez un actif"
             indicator_kind:
               not_alertable: "ne fait pas partie des choix proposés"
             output:
@@ -1566,7 +1579,7 @@ fr:
             base:
               ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
               missing_right_branch: "La comparaison demande un nombre ou un indicateur"
-              alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
+              alert_quota_exceeded: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause, supprimez-la ou passez à Pro."
         saved_screener:
           attributes:
             indicator_kind:
@@ -1587,13 +1600,15 @@ fr:
             base:
               ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
               missing_right_branch: "La comparaison demande un nombre ou un indicateur"
-              saved_screener_quota_exceeded: "votre plan autorise au maximum %{limit} screener(s) enregistré(s). Passez à Pro pour en enregistrer davantage."
+              saved_screener_quota_exceeded:
+                one: "L'offre gratuite comprend un screener enregistré, et le vôtre est utilisé. Supprimez-le ou passez à Pro pour en enregistrer davantage."
+                other: "Vous avez %{count} screeners enregistrés, le maximum pour un compte. Supprimez-en un pour en enregistrer un autre."
         arena/agent:
           attributes:
             base:
               agent_limit_reached:
-                one: "votre plan fait tourner %{count} agent."
-                other: "votre plan fait tourner %{count} agents."
+                one: "Votre plan fait tourner %{count} agent."
+                other: "Votre plan fait tourner %{count} agents."
               public_needs_pro: "Les agents publics sont une fonctionnalité Pro. Rendez celui-ci privé."
               public_without_costs: "Un agent public doit payer des frais. Décochez « Sans frais » ou rendez-le privé."
             horizon:

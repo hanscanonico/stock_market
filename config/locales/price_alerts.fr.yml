@@ -64,11 +64,14 @@ fr:
     errors:
       models:
         price_alert:
+          format: "%{message}"
           attributes:
+            asset:
+              required: "Choisissez un actif"
             price:
-              not_a_number: "doit être un nombre, écrit avec un point pour les décimales (par exemple 1.5)"
-              greater_than: "doit être supérieur à zéro"
-              invalid: "est trop grand"
-            base:
+              not_a_number: "Écrivez le prix comme un nombre, avec un point pour les décimales (par exemple 1.5)"
+              greater_than: "Choisissez un prix supérieur à zéro"
+              invalid: "Ce prix est trop grand"
               already_there: "Choisissez un prix au-dessus ou en dessous du prix actuel. Un actif qui n'a pas encore de prix ne peut pas avoir d'alerte."
-              alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
+            base:
+              alert_quota_exceeded: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause, supprimez-la ou passez à Pro."

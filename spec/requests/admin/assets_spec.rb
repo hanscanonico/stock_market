@@ -28,7 +28,7 @@ RSpec.describe "Admin::Assets" do
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(response.media_type).to eq("text/html")
-        expect(response.parsed_body.at_css(".error-messages")).to be_present
+        expect(response.parsed_body.at_css(".admin-form [role=alert]").text.strip).to eq("Name can't be blank")
         expect(asset.reload.custom_name).to be_nil
       end
     end

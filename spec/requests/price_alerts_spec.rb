@@ -103,14 +103,15 @@ RSpec.describe "Price alerts" do
     end
 
     {
-      "" => "Price must be a number", "abc" => "Price must be a number", "-3" => "Price must be above zero",
+      "" => "Write the price as a number", "abc" => "Write the price as a number", "-3" => "Choose a price above zero",
       "341" => "Choose a price above or below the current one."
     }.each do |typed, message|
       it "says what is wrong with #{typed.inspect}", :aggregate_failures do
         set(typed)
 
         expect(response).to have_http_status(:unprocessable_content)
-        expect(page_text).to include(message)
+        expect(response.parsed_body.at_css("#price_alert_price_error").text).to start_with(message)
+        expect(response.parsed_body.at_css("[role=alert]")).to be_nil
         expect(PriceAlert.count).to eq(0)
       end
     end
@@ -119,14 +120,14 @@ RSpec.describe "Price alerts" do
       set("350", asset: nil)
 
       expect(response).to have_http_status(:unprocessable_content)
-      expect(page_text).to include("Asset must exist")
+      expect(response.parsed_body.at_css("#price_alert_asset_id_error").text).to eq("Choose an asset")
     end
 
     it "keeps to the free plan's one alert, of either kind", :aggregate_failures do
       create(:indicator_alert, user: user)
       set("350")
 
-      expect(page_text).to include("free plan allows only 1 active alert(s)")
+      expect(response.parsed_body.at_css("[role=alert]").text.strip).to start_with("The free plan has one active alert")
       expect(PriceAlert.count).to eq(0)
     end
   end
@@ -264,7 +265,7 @@ RSpec.describe "Price alerts" do
 
     it "says it once on a form that is refused" do
       set("360")
-      expect(page_text).to include("free plan allows only 1 active alert(s)").and(satisfy { |text| text.exclude?("yours is in use") })
+      expect(page_text.scan("yours is in use").size).to eq(1)
     end
 
     { "paused" => ->(alert) { patch toggle_price_alert_path(alert) },
@@ -288,7 +289,7 @@ RSpec.describe "Price alerts" do
       patch toggle_indicator_alert_path(paused), as: :turbo_stream
 
       expect(response).to redirect_to(indicator_alerts_path)
-      expect(flash[:alert]).to start_with("free plan allows only 1 active alert(s)")
+      expect(flash[:alert]).to start_with("The free plan has one active alert, and yours is in use.")
       expect(paused.reload).not_to be_active
     end
 

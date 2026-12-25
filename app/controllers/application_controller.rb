@@ -11,6 +11,8 @@ class ApplicationController < ActionController::Base
   # The "&amp;" of a link, as a robot that doesn't decode HTML sends it: part of the name of the next parameter.
   ESCAPED_AMPERSANDS = /(?<=[?&])(?:amp(?:;|%3B))+/i
 
+  default_form_builder ApplicationFormBuilder
+
   rescue_from Pagy::RangeError, with: :redirect_to_first_page
 
   prepend_before_action :refuse_null_bytes

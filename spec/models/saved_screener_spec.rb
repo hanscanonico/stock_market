@@ -54,7 +54,7 @@ RSpec.describe SavedScreener do
         screener = build(:saved_screener, user: user)
 
         expect(screener).not_to be_valid
-        expect(screener.errors[:base].to_s).to include("#{Entitlement::FREE_SAVED_SCREENERS} saved screen")
+        expect(screener.errors[:base].sole).to start_with("The free plan has one saved screen, and yours is in use.")
       end
     end
 
@@ -68,7 +68,10 @@ RSpec.describe SavedScreener do
 
       it "blocks the screen beyond the pro limit" do
         create_list(:saved_screener, Entitlement::PRO_SAVED_SCREENERS, user: user)
-        expect(build(:saved_screener, user: user)).not_to be_valid
+        screener = build(:saved_screener, user: user)
+
+        expect(screener).not_to be_valid
+        expect(screener.errors[:base].sole).to eq("You have 10 saved screens, as many as an account can have. Delete one to save another.")
       end
     end
 

@@ -97,6 +97,6 @@ class IndicatorAlert < ApplicationRecord
   def below_alert_quota
     return if user.nil? || Entitlement.alert_quota_left?(user)
 
-    errors.add(:base, :alert_quota_exceeded, limit: Entitlement.active_alert_limit(user))
+    errors.add(:base, :alert_quota_exceeded)
   end
 end

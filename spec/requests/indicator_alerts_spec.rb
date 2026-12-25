@@ -239,7 +239,7 @@ RSpec.describe "IndicatorAlerts" do
           expect(response).to have_http_status(:unprocessable_content)
           expect(response.media_type).to eq("text/html")
           expect(response.parsed_body.at_css("body.site-body nav")).to be_present
-          expect(response.parsed_body.at_css(".alert-error").text).to include(blank_comparator)
+          expect(response.parsed_body.at_css("#indicator_alert_comparator_error").text).to eq(blank_comparator)
         end
       end
     end
@@ -258,7 +258,7 @@ RSpec.describe "IndicatorAlerts" do
     end
 
     def error_messages
-      response.parsed_body.css(".alert-error li").map { |li| li.text.strip }
+      response.parsed_body.css("[role=alert] p, [role=alert] li, .form-error").map { it.text.strip }
     end
 
     def threshold_field_value
@@ -310,10 +310,10 @@ RSpec.describe "IndicatorAlerts" do
     context "without an asset" do
       it "says so in English and in French", :aggregate_failures do
         post_alert(asset_id: "")
-        expect(error_messages).to eq(["Asset must exist"])
+        expect(error_messages).to eq(["Choose an asset"])
 
         post_alert(asset_id: "", headers: french)
-        expect(error_messages).to eq(["Actif est obligatoire"])
+        expect(error_messages).to eq(["Choisissez un actif"])
       end
     end
 
@@ -429,7 +429,7 @@ RSpec.describe "IndicatorAlerts" do
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(main.at_css("h1").text).to eq("Change the alert on Apple Inc.")
-      expect(main.at_css(".alert-error").text).to include("Condition can't be blank")
+      expect(main.at_css("#indicator_alert_comparator + .form-error").text).to eq("Condition can't be blank")
       expect(main.at_css("[name='indicator_alert[compare_kind]'] [selected]")["value"]).to eq("price")
       expect(alert.reload.indicator_kind).to eq("rsi")
     end

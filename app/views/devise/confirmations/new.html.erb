@@ -4,8 +4,8 @@
     <h1 class="auth-title"><%= t("devise.confirmations.new.title") %></h1>
     <p class="auth-subtitle"><%= t("devise.confirmations.new.subtitle") %></p>
 
+    <%= render "shared/form_errors", record: resource, fields: %i[email] %>
     <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
-      <%= render "devise/shared/error_messages", resource: resource %>
 
       <div class="form-group">
         <%= f.label :email, class: "form-label" %>
