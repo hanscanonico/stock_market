@@ -159,21 +159,24 @@ button.category-pill {
   z-index: 1;
 }
 
-.asset-table-symbol a {
+:is(.asset-table-symbol, .instrument-name) a {
   color: var(--ink);
   text-decoration: none;
   font-weight: var(--font-weight-semibold);
+}
+
+.asset-table-symbol a {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   letter-spacing: 0.04em;
 }
 
-.asset-table-symbol a:hover {
+:is(.asset-table-symbol, .instrument-name) a:hover {
   text-decoration: none;
   color: var(--accent);
 }
 
-:is(.asset-table-symbol, .asset-table-name) a.row-link::after {
+:is(.asset-table-symbol, .asset-table-name, .instrument-name) a.row-link::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -186,13 +189,7 @@ button.category-pill {
   font-size: var(--font-size-base);
 }
 
-.asset-table-price {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
-  font-variant-numeric: tabular-nums;
-}
-
-.asset-table-change {
+:is(.asset-table-price, .asset-table-change, .asset-table-year, .asset-table-money, .screen-value) {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;

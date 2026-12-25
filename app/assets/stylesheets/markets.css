@@ -54,17 +54,6 @@
   }
 }
 
-/* The names and the categories of a list leave no room beside the change. */
-@media (max-width: 1024px) {
-  .instrument-list .market-day {
-    grid-template-columns: auto;
-  }
-
-  .instrument-list .day-line {
-    height: 18px;
-  }
-}
-
 /* For a phone's browser, and not for the page opened from its home screen. */
 .home-screen-hint {
   display: none;

@@ -131,11 +131,10 @@ RSpec.describe "Stock screener", :js do
       end
     end
 
-    it "shows the display name and a category-coloured badge", :aggregate_failures do
+    it "shows the display name", :aggregate_failures do
       within "#screener_results" do
         expect(page).to have_text("Renamed EUR Co")
         expect(page).to have_no_text("Original EUR Co")
-        expect(page).to have_css("td .badge.badge-stock")
       end
     end
   end

@@ -21,17 +21,7 @@ RSpec.describe "Instruments list on a phone", :js do
     seed_asset_values(asset, [Date.new(2026, 12, 17), Date.new(2026, 12, 18)]) { |_date, i| { close: [before, close][i] } }
   end
 
-  def broken_words
-    page.evaluate_script(<<~JS)
-      [...document.querySelectorAll("td.asset-table-name")].flatMap((cell) =>
-        [...cell.firstChild.data.matchAll(/\\S+/g)].filter((word) => {
-          const range = document.createRange();
-          range.setStart(cell.firstChild, word.index);
-          range.setEnd(cell.firstChild, word.index + word[0].length);
-          return range.getClientRects().length > 1;
-        }).map((word) => word[0]))
-    JS
-  end
+  def row_heights = page.evaluate_script("[...document.querySelectorAll('.asset-table-row')].map(row => row.offsetHeight)")
 
   # The arrow is a little higher than the figure, on the same line.
   def broken_changes
@@ -46,12 +36,12 @@ RSpec.describe "Instruments list on a phone", :js do
   end
 
   %w[/instruments /fr/instruments].each do |path|
-    it "shows the price, the day's change and the category without scrolling on #{path}", :aggregate_failures do
+    it "shows the name, the price and the day's change without scrolling on #{path}", :aggregate_failures do
       visit path
 
       expect(page).to have_css("tr", text: "CRL").and have_css(".asset-table-change .positive", text: "+23.46%")
-      expect(page).to have_css(".asset-table-symbol", text: /\ASUI20947-USD\nSui\nCrypto\z/)
-      expect(page).to have_no_css(".badge").and have_no_css(".asset-table-watchlist")
+      expect(page).to have_css(".instrument-name", text: /\ASui\nSUI20947-USD\z/)
+      expect(page).to have_no_css(".asset-table-year, .asset-table-money, .asset-table-watchlist")
       expect(hidden_width).to eq(0)
     end
   end
@@ -81,12 +71,14 @@ RSpec.describe "Instruments list on a phone", :js do
     end
   end
 
-  it "keeps every word of a name whole on a phone held sideways", :aggregate_failures do
-    emulate_width(667)
-    visit "/fr/instruments"
+  it "gives every row the same height, however long its name", :aggregate_failures do
+    [320, 667, 1000].each do |width|
+      emulate_width(width)
+      visit "/fr/instruments"
 
-    expect(page).to have_css("td.asset-table-name", text: "Sui")
-    expect(broken_words).to be_empty
+      expect(page).to have_css(".asset-table-row", count: 4)
+      expect(row_heights.uniq.size).to eq(1)
+    end
   end
 
   it "keeps every change on one line on a phone held sideways, in the list and the watchlist", :aggregate_failures do
@@ -103,11 +95,14 @@ RSpec.describe "Instruments list on a phone", :js do
     end
   end
 
-  it "keeps the category in a column of its own on a wide screen", :aggregate_failures do
-    clear_emulated_width
+  it "adds the past year on a tablet, and the money traded on a wider screen", :aggregate_failures do
+    emulate_width(800)
     visit instruments_path
+    expect(page).to have_css("th", text: "1 year").and have_no_css("th", text: "Money traded")
+    expect(hidden_width).to eq(0)
 
-    expect(page).to have_css("td.asset-table-name", text: "Sui").and have_css(".badge-crypto", text: "CRYPTO")
-    expect(page).to have_no_css(".asset-table-phone-details")
+    emulate_width(1000)
+    expect(page).to have_css("th", text: "1 year").and have_css("th", text: "Money traded")
+    expect(hidden_width).to eq(0)
   end
 end

@@ -22,8 +22,14 @@ module Assets
     # The title and the introduction of the home page don't fit another list, so its links open /instruments whole.
     def frame = home? ? "_top" : "assets_content"
 
+    def money_traded
+      return @money_traded if defined?(@money_traded)
+
+      @money_traded = Asset.where(id: assets).money_traded.presence
+    end
+
     # Ranked by the change of the last close, so the rows show that one.
-    def list = @list ||= LiveQuotes::PriceList.new(assets, live: !order.by_change?)
+    def list = @list ||= LiveQuotes::PriceList.new(assets, live: !order.by_change?, yearly: true)
 
     def suggestions = @suggestions ||= assets.any? ? [] : SearchSuggestionsService.call(query: query)
   end

@@ -23,6 +23,12 @@ module Screeners
       Now.new(value: answer.value, digits: digits_of(answer.value), holds: answer.holds?) if answer&.value
     end
 
+    # Enough that a value never reads as sitting on the threshold: 29.996, not 30.00.
+    def digits_of(value)
+      usual = value.zero? || value.abs >= 1 ? 2 : 4
+      (usual..8).find { |digits| value.round(digits) != @criteria.threshold } || usual
+    end
+
     private
 
     def days_in_progress(list)
@@ -37,12 +43,6 @@ module Screeners
         Indicators::ConditionEvaluationService.answers(pairs, newest: @days.transform_keys(&:id))
                                               .transform_keys { |_condition, asset| asset.id }
       end
-    end
-
-    # Enough that a value never reads as sitting on the threshold: 29.996, not 30.00.
-    def digits_of(value)
-      usual = value.zero? || value.abs >= 1 ? 2 : 4
-      (usual..8).find { |digits| value.round(digits) != @criteria.threshold } || usual
     end
   end
 end

@@ -13,6 +13,7 @@ RSpec.describe "Names for screen readers" do
 
   it "leaves no column of the instruments table without a header" do
     create(:stock, symbol: "AAPL")
+    login_as(create(:user), scope: :user)
 
     get "/instruments"
 

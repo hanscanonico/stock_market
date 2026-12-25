@@ -34,7 +34,9 @@ module ScreenersHelper
 
   # The value of the last close, and under it the one at the current price.
   def match_value(match, values_now)
-    safe_join([match[:value]&.round(4), screen_value_now_tag(match[:asset], values_now)], " ")
+    value = match[:value]
+    closing = number_with_precision(value, precision: values_now.digits_of(value)) if value
+    safe_join([closing, screen_value_now_tag(match[:asset], values_now)], " ")
   end
 
   def screen_value(now) = number_with_precision(now.value, precision: now.digits)
@@ -50,6 +52,8 @@ module ScreenersHelper
   def screen_value_now(now)
     return if now.nil?
 
-    t(now.holds ? "screen_values.now" : "screen_values.no_longer", value: screen_value(now))
+    value = screen_value(now)
+    value = t("screen_values.no_longer", value: value) unless now.holds
+    safe_join([tag.span("#{t('screen_values.now')} ", class: "visually-hidden-mobile"), value])
   end
 end

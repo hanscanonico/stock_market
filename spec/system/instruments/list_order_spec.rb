@@ -13,7 +13,7 @@ RSpec.describe "The order of the instrument list" do
                  daily_change_percent: change)
   end
 
-  def symbols = all(".asset-table-symbol .row-link").map(&:text)
+  def symbols = all(".instrument-name .row-link").map { |link| link[:href].split("/").last }
   def current_order = all(".list-orders [aria-current]").pluck(:id)
 
   context "without JavaScript" do
@@ -25,16 +25,16 @@ RSpec.describe "The order of the instrument list" do
 
       click_link "Biggest gains"
       expect(symbols).to eq(%w[CCC AAA BBB])
-      expect(page).to have_css("th[aria-sort='descending']", text: "Daily change")
+      expect(page).to have_css("th[aria-sort='descending']", text: "1 day")
 
       click_link "Biggest losses"
       expect(symbols).to eq(%w[BBB AAA CCC])
-      expect(page).to have_css("th[aria-sort='ascending']", text: "Daily change")
+      expect(page).to have_css("th[aria-sort='ascending']", text: "1 day")
       expect(current_order).to eq(["list-order-falls"])
 
       click_link "A to Z"
       expect(symbols).to eq(%w[AAA BBB CCC])
-      expect(page).to have_no_css("th[aria-sort]")
+      expect(page).to have_css("th[aria-sort='ascending']", text: "Name", count: 1).and have_css("th[aria-sort]", count: 1)
     end
 
     it "puts last what didn't move in the latest session: older prices, unknown changes and stocks under a dollar", :aggregate_failures do
@@ -75,7 +75,7 @@ RSpec.describe "The order of the instrument list" do
         end
       end
       visit "/instruments?category=interest_rate&sort=rises"
-      expect(all(".asset-table-change").map { |cell| cell.text.squish }).to eq(["▲ +0.05 pt", "▲ +0.03 pt", "▼ -0.01 pt"])
+      expect(all("td.asset-table-change").map { |cell| cell.text.squish }).to eq(["▲ +0.05 pt", "▲ +0.03 pt", "▼ -0.01 pt"])
 
       visit "/instruments?sort=rises"
       expect(symbols).to eq(%w[FUND CCC AAA LONG SHORT FALLING BBB])
@@ -92,7 +92,7 @@ RSpec.describe "The order of the instrument list" do
       expect(symbols.last).to eq("FUND")
       expect(page).to have_css(".pagy-items-form input[name='sort'][value='falls']", visible: :all)
       click_link "ETFs"
-      expect(page).to have_css("h1", text: /1 résultat pour «.name.»/).and have_css("th[aria-sort='ascending']", text: "Variation du jour")
+      expect(page).to have_css("h1", text: /1 résultat pour «.name.»/).and have_css("th[aria-sort='ascending']", text: "1 jour")
 
       click_link "Afficher tous les actifs"
       expect(page).to have_css("h1", text: "Actifs").and have_css("#list-order-default[aria-current]", text: "Les plus échangés")

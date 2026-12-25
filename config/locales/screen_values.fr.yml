@@ -1,6 +1,6 @@
 fr:
   screen_values:
-    now: "Actuel %{value}"
-    no_longer: "Actuel %{value}, hors critère"
+    now: "Actuel"
+    no_longer: "%{value}, hors critère"
     note: "Les résultats sont ceux des clôtures quotidiennes, jusqu'au %{date}. Pendant la séance, la ligne sous chaque valeur la donne au prix actuel."
     rsi_note: "Pendant la séance, la ligne sous chaque RSI le donne au prix actuel."

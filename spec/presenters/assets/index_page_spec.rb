@@ -42,11 +42,20 @@ RSpec.describe Assets::IndexPage do
     end
   end
 
+  it "counts the money traded on the day of the last close, where volumes add up to money", :aggregate_failures do
+    priced(:stock, "KO", close: 60, volume: 1_000)
+    priced(:crypto, "BTC-USD", close: 50_000, volume: 200_000)
+    priced(:index, "^GSPC", close: 7_000, volume: 9_000_000)
+
+    expect(page.money_traded.transform_keys { |id| Asset.find(id).symbol }).to eq("KO" => 60_000, "BTC-USD" => 200_000)
+    expect(page(category: "index").money_traded).to be_nil
+  end
+
   it "keeps the order asked for in a search", :aggregate_failures do
     priced(:stock, "AGLD", "Golden Age")
     priced(:stock, "GOLD", "Barrick Gold")
 
     expect(symbols(search: "gold")).to eq(%w[GOLD AGLD])
-    expect(symbols(search: "gold", sort: "symbol")).to eq(%w[AGLD GOLD])
+    expect(symbols(search: "gold", sort: "name")).to eq(%w[AGLD GOLD])
   end
 end

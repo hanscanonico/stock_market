@@ -45,6 +45,6 @@ RSpec.describe "The watchlist during the day", :js do
     badge, line = [".market-day > span", ".day-line"].map { |css| page.evaluate_script("document.querySelector('#{css}').getBoundingClientRect().toJSON()") }
     expect(find(".market-day > span").text).to eq("▼ -0.13 pt")
     expect(badge["height"]).to be < 30
-    expect(badge["right"]).to be < line["left"]
+    expect(line["right"]).to be < badge["left"]
   end
 end

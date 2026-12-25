@@ -34,10 +34,7 @@ RSpec.describe "Screens at current prices" do
   end
 
   def rows
-    response.parsed_body.css("tbody tr").map do |row|
-      row.css(".asset-table-phone-details").remove
-      row.css("td").map { |cell| cell.text.squish }
-    end
+    response.parsed_body.css("tbody tr").map { |row| row.css("td").map { |cell| cell.text.squish } }
   end
 
   def followed = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")
@@ -60,7 +57,7 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 63.05, previous_close: 61.0))
       get "/screeners/oversold-stocks"
 
-      expect(rows).to eq([["DOWN", "DOWN Inc.", "0.00 Now 13.62", "$63.05 Live", "▲ +3.36%"]])
+      expect(rows).to eq([["DOWN DOWN Inc.", "0.00 Now 13.62", "$63.05 Live", "▲ +3.36%"]])
       expect(followed).to eq("/live-screen/oversold-stocks")
       expect(response.body).to include("US stocks at the close of Dec 22, 2026. Prices follow the markets while they are open.",
                                        "During the session, the line under each RSI gives it at the current price.")
@@ -68,7 +65,7 @@ RSpec.describe "Screens at current prices" do
 
     it "says of a match that it no longer is one, as the price moves", :aggregate_failures do
       get "/fr/screeners/oversold-stocks"
-      expect(rows.sole[2]).to eq("0.00")
+      expect(rows.sole.second).to eq("0.00")
 
       publish(live_quote("DOWN", price: 67.0, previous_close: 61.0), live_quote("UP", price: 139.0, previous_close: 139.0))
       expect(update(followed)).to include("live_price" => "$67.00 En direct",
@@ -115,7 +112,7 @@ RSpec.describe "Screens at current prices" do
       allow(Screeners::ReadyScreensService).to receive(:call).and_return(result.with(matches: matches))
       get "/screeners/oversold-stocks"
 
-      expect(rows.map(&:first)).to eq(["DOWN"])
+      expect(rows.map(&:first)).to eq(["DOWN DOWN Inc."])
       expect(response.body).to include("1 stock closed with a 14-day RSI below 30.")
     end
 
@@ -134,7 +131,7 @@ RSpec.describe "Screens at current prices" do
     it "asks for the prices of both ready-made screens together", :aggregate_failures do
       get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
 
-      expect(rows.map(&:first)).to eq(%w[DOWN UP])
+      expect(rows.map(&:first)).to eq(["DOWN DOWN Inc.", "UP UP Inc."])
       expect(followed).to eq("/live-screens")
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN UP]])
     end
@@ -143,7 +140,7 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 63.05, previous_close: 61.0), live_quote("UP", price: 133.0, previous_close: 139.0))
       get "/screeners"
 
-      expect(rows.pluck(2)).to match(["0.00 Now 13.62", /\A100\.00 Now \d\d\.\d\d, no longer a match\z/])
+      expect(rows.map(&:second)).to match(["0.00 Now 13.62", /\A100\.00 Now \d\d\.\d\d, no longer a match\z/])
       expect(response.body).to include("During the session, the line under each RSI gives it at the current price.")
     end
 
@@ -160,7 +157,7 @@ RSpec.describe "Screens at current prices" do
       Flipper.disable(:live_quotes)
       get "/screeners"
 
-      expect(rows.pluck(2)).to eq(["0.00", "100.00"])
+      expect(rows.map(&:second)).to eq(["0.00", "100.00"])
       expect(followed).to be_nil
       expect(response.body).not_to include("During the session")
     end
@@ -183,7 +180,7 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0, at: 10.minutes.ago))
       get "/screeners", params: oversold
 
-      expect(rows).to eq([["DOWN", "DOWN Inc.", "Stocks", "0.0 Now 0.00", "$60.39 Delayed", "▼ -1.00%"]])
+      expect(rows).to eq([["DOWN DOWN Inc.", "0.00 Now 0.00", "$60.39 Delayed", "▼ -1.00%"]])
       expect(response.body).to include("Matches are those of the daily closes, up to Dec 22, 2026. During the session, the line under")
     end
 
@@ -215,7 +212,7 @@ RSpec.describe "Screens at current prices" do
       get "/screeners", params: { indicator_kind: "mfi", period: 14, output: "value", comparator: "is_below", threshold: 50, category: "stock" }
 
       expect(response.body).to include("Matches and values are those of the daily closes, up to Dec 22, 2026.")
-      expect(rows.pluck(3)).to eq(["0.0"])
+      expect(rows.map(&:second)).to eq(["0.00"])
       expect(update(followed).keys).to eq(%w[live_price live_change value_now])
     end
 
@@ -272,7 +269,7 @@ RSpec.describe "Screens at current prices" do
 
       publish(live_quote("LATE", price: last_close + 15, previous_close: last_close))
       get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
-      expect(new_matches).to match(/LATE LATE Inc\. .*Stocks 6\d\.\d\d \$#{last_close + 15}0 Live ▲/)
+      expect(new_matches).to match(/LATE LATE Inc\. 6\d\.\d\d \$#{last_close + 15}0 Live ▲/)
 
       get address.sub("threshold=", "threshold=1"), headers: { "Accept" => "text/vnd.turbo-stream.html" }
       expect(response.body).not_to include("new_matches")
@@ -302,7 +299,7 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
       get "/screeners", params: { **oversold, sort: "current_price" }
 
-      expect(rows.sole[3..4]).to eq(["0.0", "$61.00 Close Dec 22"])
+      expect(rows.sole[1..2]).to eq(["0.00", "$61.00 Close Dec 22"])
       expect(followed).to be_nil
     end
   end

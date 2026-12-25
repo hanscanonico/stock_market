@@ -33,7 +33,7 @@ class LiveQuotesController < ApplicationController
 
   def list
     @list = asked_list(extended_hours: params[:extended_hours] != "false", drawn: params[:drawn] == "true",
-                       compared: params[:compared] == "true")
+                       yearly: params[:yearly] == "true", compared: params[:compared] == "true")
     @levels_shown = params[:levels] == "true"
     answer_with(@list)
   end

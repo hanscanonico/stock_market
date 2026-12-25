@@ -71,6 +71,9 @@ module LiveQuotes
 
     def ahead_of_closes? = quoted? && asset.current_price.present? && !split_today?
 
+    # Its date and price, on the scale of our closes.
+    def newest_close = ahead_of_closes? ? [date, price] : [asset.current_price_date, asset.current_price]
+
     # Today's bar if it ended at the current price. Nil during the night, until the close of the day before is known.
     def day_in_progress
       return unless next_after_closes? || close_before

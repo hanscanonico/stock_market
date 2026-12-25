@@ -71,18 +71,10 @@ module LiveQuotes
 
     def across(at) = ((at - span.begin) * WIDTH / (span.end - span.begin).to_f).clamp(0, WIDTH).round(1)
 
-    def height_of(price)
-      return HEIGHT / 2 if heights.begin == heights.end
+    def height_of(price) = scale.height_of(price)
 
-      ((heights.end - price) * HEIGHT / (heights.end - heights.begin)).round(1)
-    end
-
-    def heights
-      @heights ||= begin
-        low, high = [*prices, previous_close].minmax
-        room = [((previous_close.abs * LEAST_RANGE) - (high - low)) / 2, 0].max
-        (low - room)..(high + room)
-      end
+    def scale
+      @scale ||= Charts::Scale.new([*prices, previous_close], least: previous_close.abs * LEAST_RANGE, height: HEIGHT)
     end
   end
 end

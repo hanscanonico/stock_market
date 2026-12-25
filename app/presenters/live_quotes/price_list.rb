@@ -7,14 +7,15 @@ module LiveQuotes
     # Seconds. A list costs the source up to two requests.
     WHILE_TRADING = 30
 
-    attr_reader :prices, :symbols, :extended_hours, :drawn, :compared
+    attr_reader :prices, :symbols, :extended_hours, :drawn, :compared, :yearly
 
-    # Without +extended_hours+, for figures that only follow the session. With +drawn+, for rows that show their day,
-    # and with +compared+ for a chart of the day of both.
-    def initialize(assets, live: true, extended_hours: true, drawn: false, compared: false)
+    # Without +extended_hours+, for figures that only follow the session. With +drawn+ for rows that show their day,
+    # +yearly+ for those that show their year, and +compared+ for a chart of the day of both.
+    def initialize(assets, live: true, extended_hours: true, drawn: false, yearly: false, compared: false)
       @symbols = live ? assets.first(MOST).map(&:symbol) : []
       @extended_hours = extended_hours
       @drawn = drawn
+      @yearly = yearly
       @compared = compared
       quotes = Board.read(symbols)
       @prices = assets.map do |asset|
@@ -23,6 +24,8 @@ module LiveQuotes
     end
 
     delegate :any?, to: :prices
+
+    def year_chart(price) = (year_charts.of(price) if yearly)
 
     def pair_chart = (@pair_chart ||= PairChart.new(prices) if compared && prices.size == 2)
 
@@ -45,6 +48,7 @@ module LiveQuotes
 
     private
 
+    def year_charts = @year_charts ||= YearCharts.new(prices.map(&:asset))
     def day_followed? = drawn || compared
     def fastest = WHILE_TRADING
     def followed = prices.first(symbols.size)

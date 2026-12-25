@@ -13,13 +13,13 @@
       <%= render "watchlists/move_emails" %>
       <%= render "push_subscriptions/device" if current_user.watchlist_move_percent %>
     </div>
-    <p class="text-muted text-sm mb-3"><%= list_price_note(@list) %> <%= t("current_markets.changes") if LiveQuotes::Board.enabled? %> <%= render "live_quotes/pause" %></p>
+    <p class="text-muted text-sm mb-3"><%= list_price_note(@list) %> <%= t("assets.index.small_charts") %> <%= render "live_quotes/pause" %></p>
     <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
       <table class="assets-table">
         <%= render "assets/asset_table_header" %>
         <tbody>
           <% @watchlist_items.zip(@list.prices) do |item, live| %>
-            <%= render "assets/asset_row", live: live, item_id: item.id, drawn: @list.drawn %>
+            <%= render "assets/asset_row", live: live, list: @list, item_id: item.id %>
           <% end %>
         </tbody>
       </table>

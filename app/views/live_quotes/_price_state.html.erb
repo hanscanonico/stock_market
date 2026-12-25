@@ -3,7 +3,8 @@
   <span class="asset-table-price-date live-quote-status is-<%= shown_status(live.status) %>"><%= t("live_quotes.status.#{shown_status(live.status)}") %></span>
 <% elsif live.extended_today %>
   <span class="asset-table-price-date">
-    <%= extended_price_text(live, localized: localized) %>
+    <%= extended_session(live.extended_today) %>
+    <% unless live.extended_today.futures? %><span class="extended-price"><%= extended_price(live, localized: localized) %></span><% end %>
     <span class="<%= change_direction(live.extended_change) %>"><%= extended_change_text(live, localized: localized) %></span>
   </span>
 <% elsif live.date %>

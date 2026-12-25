@@ -14,12 +14,7 @@ RSpec.describe "Stocks Index" do
 
       visit instruments_path
 
-      expect(page).to have_css(".assets-table")
-      expect(page).to have_css("th", text: "Symbol")
-      expect(page).to have_css("th", text: "Name")
-      expect(page).to have_css("th", text: "Category")
-      expect(page).to have_css("th", text: "Price")
-      expect(page).to have_css("th", text: "Daily change")
+      expect(all(".assets-table th").map(&:text)).to eq(["Name", "Price", "1 day", "1 year", "Money traded"])
     end
 
     it "displays stock data in table rows" do
@@ -30,7 +25,6 @@ RSpec.describe "Stocks Index" do
 
       expect(page).to have_link("AAPL", href: instrument_path(stock))
       expect(page).to have_text("Apple Inc.")
-      expect(page).to have_css(".badge-stock", text: "Stocks")
     end
 
     it "displays price and daily change" do
@@ -61,9 +55,29 @@ RSpec.describe "Stocks Index" do
         visit instruments_path
 
         within "tr", text: "AAPL" do
-          expect(page).to have_css(".text-muted", text: "—", count: 2) # Price and change placeholders
+          expect(page).to have_css(".text-muted", text: "—", count: 4) # price, day, year and money
         end
       end
+    end
+  end
+
+  describe "the money traded" do
+    before do
+      seed_asset_values(create(:stock, symbol: "KO", currency: "USD"), [Date.current]) { { close: 60, volume: 25_000_000 } }
+      seed_asset_values(create(:stock, symbol: "MC.PA", currency: "EUR"), [Date.current]) { { close: 500, volume: 0 } }
+      seed_asset_values(create(:index, symbol: "^GSPC"), [Date.current]) { { close: 7_000, volume: 9_000_000 } }
+    end
+
+    def money(symbol) = page.find(:xpath, "//tr[contains(., '#{symbol}')]/td[@class='asset-table-money']").text
+
+    it "is in the currency of each asset, short, and left out of an index", :aggregate_failures do
+      visit instruments_path
+      expect([money("KO"), money("MC.PA"), money("^GSPC")]).to eq(["$1.5B", "—", "—"])
+      visit "/fr/instruments"
+      expect(money("KO")).to eq("$1.5 Md")
+
+      visit instruments_path(category: "index")
+      expect(page).to have_css(".asset-table-row", text: "^GSPC").and have_no_css(".asset-table-money")
     end
   end
 

@@ -27,5 +27,10 @@ module Assets
         joins(LAST_BARS).reorder(still_traded.desc.nulls_last, Arel.sql(money))
       }
     end
+
+    class_methods do
+      # Of those MEASURED: { id => money of the day of the last close }, each in its own currency.
+      def money_traded = by_type(MEASURED).joins(LAST_BARS).pluck(:id, Arel.sql(MONEY_TRADED)).to_h
+    end
   end
 end
