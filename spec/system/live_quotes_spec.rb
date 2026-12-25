@@ -114,7 +114,9 @@ RSpec.describe "Live quotes", :js do
     expect(page).to have_css(".asset-price", text: "$102.50")
     page.execute_script(<<~JS)
       const ask = window.fetch
-      window.fetch = (url, ...rest) => url.includes("period") ? ask(url, ...rest) : ask(url, ...rest).then(answer => new Promise(give => setTimeout(() => { window.late = true; give(answer) }, 1000)))
+      const late = (answer) => new Promise(give => setTimeout(() => { window.late = true; give(answer) }, 1000))
+      // Without its signal, a request can't be cancelled.
+      window.fetch = (url, options) => url.includes("period") ? ask(url, options) : ask(url, { headers: options.headers }).then(late)
     JS
     come_back_to_the_page
     click_button "5 days"

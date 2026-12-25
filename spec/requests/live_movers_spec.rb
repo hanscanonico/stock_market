@@ -198,7 +198,7 @@ RSpec.describe "The market's movers of the day" do
       travel 2.minutes
       Flipper.disable(:live_quotes)
       expect(expected?).to be(false)
-      expect(page.at_css("[data-controller='live-quotes']")).to be_nil
+      expect(page.at_css("[data-controller~='live-quotes']")).to be_nil
     end
   end
 end

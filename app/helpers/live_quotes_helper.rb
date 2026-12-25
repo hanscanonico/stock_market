@@ -1,16 +1,6 @@
 # frozen_string_literal: true
 
 module LiveQuotesHelper
-  LIVE_QUOTES_RESUMED_BY = %w[visibilitychange@document live-pause:change@window storage@window].freeze
-
-  # A stream replaces what is in this element and never the element, so its controller goes on.
-  def live_quotes_attributes(id, url, **data)
-    return {} unless LiveQuotes::Board.enabled?
-
-    { id: id, data: { controller: "live-quotes", live_quotes_url_value: url, **data,
-                      action: LIVE_QUOTES_RESUMED_BY.map { |event| "#{event}->live-quotes#resume" }.join(" ") } }
-  end
-
   def instrument_quotes_attributes(asset, currency: nil)
     return {} if asset.retired?
 

@@ -178,6 +178,9 @@ many requests could get the server refused.
 - **A reader can pause the prices**, as WCAG 2.2.2 asks of anything that updates by itself. The choice stays in the
   browser and goes with each request: the server answers once, says "Paused" where it would say "Live", and asks
   the page to stop. Pages without a button beside their prices have one in the footer.
+- **A page that gets no more answers says so.** Without a network, or after two failed requests in a row, "Live" and
+  "Delayed" become "Not updating" until the next answer. One failure alone is usually a deploy: the page asks again
+  after ten seconds. Only the newest request counts, so an older answer can't bring "Live" back.
 - **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
 
 ## Consequences
