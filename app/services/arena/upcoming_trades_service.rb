@@ -18,12 +18,13 @@ module Arena
 
     private
 
-    # { symbol => InstrumentPrice }
+    # { symbol => InstrumentPrice }. With the close of the day before still missing, a test would trade at that one.
     def closing_soon
       @closing_soon ||= begin
         assets = Asset.where(symbol: Follow.distinct.select(:example_symbol)).to_a
         prices = assets.any? ? LiveQuotes::NewestPricesService.call(assets).values : []
-        prices.select { |live| live.closes_within?(SOON) }.index_by { |live| live.asset.symbol }
+        soon = prices.select { |live| live.closes_within?(SOON) && live.close_before.nil? }
+        soon.index_by { |live| live.asset.symbol }
       end
     end
 

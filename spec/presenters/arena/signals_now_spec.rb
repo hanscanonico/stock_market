@@ -98,6 +98,26 @@ RSpec.describe Arena::SignalsNow do
     end
   end
 
+  context "with a coin whose last close isn't stored yet" do
+    before do
+      steady_stock("BTC-USD", type: :crypto)
+      Arena::Backtest.where(example_symbol: "SPY").destroy_all
+      %w[breakout supertrend].each { |key| store(key, "BTC-USD") }
+      travel_to(Time.utc(2026, 12, 24, 4))
+    end
+
+    def answer_at(price, close_before:)
+      publish(live_quote("BTC-USD", price: price, previous_close: close_before, zone: "UTC", low: 90.0, high: 130.0))
+      now.answer
+    end
+
+    it "answers for that close, at which the tests trade next, and not for the newer price", :aggregate_failures do
+      expect(answer_at(80.0, close_before: 120.0)).to have_attributes(doing: "buy", price: 120, closed_on: Date.new(2026, 12, 23))
+      expect(answer_at(120.0, close_before: 101.0)).to have_attributes(doing: "wait", price: 101)
+      expect(now.waiting.map(&:key)).to eq(%w[supertrend])
+    end
+  end
+
   it "is awaited until each asset has a quote or can't have one", :aggregate_failures do
     expect(now).to be_awaited
     expect(now.stale_symbols).to eq(%w[SPY])

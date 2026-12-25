@@ -2,11 +2,11 @@
 
 module Arena
   # What the tests of the signals page would do at the prices that came since their last run (ADR 0026): the next
-  # close once it is stored, and until then the current price as that close.
+  # close once it is known, and until then the current price as that close.
   class SignalsNow
     delegate :symbols, :stale_symbols, :next_update, to: :@list
 
-    # +closed_on+ is the day of a stored close, nil for the price of a day in progress.
+    # +closed_on+ is the day of a close, nil for the price of a day in progress.
     Answer = Data.define(:doing, :asset, :price, :closed_on)
 
     # Nil with current prices switched off.
@@ -50,8 +50,7 @@ module Arena
       asset = asset_of(position)
       doing = position.held ? %w[sell keep] : %w[buy wait]
       Answer.new(doing: trades.include?(position) ? doing.first : doing.last, asset: asset,
-                 price: days[asset]&.close || asset.current_price,
-                 closed_on: (asset.current_price_date unless days.key?(asset)))
+                 price: days[asset]&.close || asset.current_price, closed_on: closed_on(asset))
     end
 
     private
@@ -72,11 +71,15 @@ module Arena
       end
     end
 
-    # { asset => the bar of its day in progress }
-    def days
-      @days ||= @list.prices.select { |live| live.asset.current_price_date == @ran_through[live.asset.symbol] }
-                     .to_h { |live| [live.asset, live.day_in_progress] }.compact
+    # { asset => the bar of its next close }: that of the day in progress, or of the day before if it isn't stored yet.
+    def days = @days ||= in_progress.transform_values { |bar| bar.days.first }
+
+    def in_progress
+      @in_progress ||= @list.prices.select { |live| live.asset.current_price_date == @ran_through[live.asset.symbol] }
+                            .to_h { |live| [live.asset, live.day_in_progress] }.compact
     end
+
+    def closed_on(asset) = in_progress.key?(asset) ? in_progress[asset].day_before&.date : asset.current_price_date
 
     def trades?(position)
       state = ->(rule) { answers[[rule, asset_of(position)]].state }

@@ -56,6 +56,16 @@ RSpec.describe Arena::UpcomingTradesService do
     expect(trades.values.sole.date).to eq(Date.new(2026, 12, 23))
   end
 
+  it "leaves out a coin whose close of the day before is still missing" do
+    steady_stock("BTC-USD", type: :crypto)
+    store("breakout", "BTC-USD")
+    create(:arena_follow, example_key: "breakout", example_symbol: "BTC-USD")
+    travel_to(Time.utc(2026, 12, 24, 23, 33))
+    publish(live_quote("BTC-USD", price: 80.0, previous_close: 120.0, zone: "UTC", closes_at: Time.utc(2026, 12, 25)))
+
+    expect(described_class.call).to be_empty
+  end
+
   it "leaves out a test that hasn't run on the last close" do
     Arena::Backtest.find_by(example_key: "breakout").update!(data_through: last_close - 1)
     quote(120.0)

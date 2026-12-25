@@ -65,16 +65,23 @@ module LiveQuotes
 
     def ahead_of_closes? = quoted? && asset.current_price.present? && !split_today?
 
-    # Today's bar if it ended at the current price. Nil until the day before is stored, during the night.
+    # Today's bar if it ended at the current price. Nil during the night, until the close of the day before is known.
     def day_in_progress
-      return unless ahead_of_closes? && day_before_stored?
+      return unless next_after_closes? || close_before
 
       low, high = low_and_high
-      Assets::Value.bar_ending_at(price, on: date, low: low, high: high)
+      Assets::Value.bar_ending_at(price, on: date, low: low, high: high, close_before: close_before)
+    end
+
+    # That of a coin's day before, which the source leaves out of its daily closes for ten hours. Nil once stored.
+    def close_before
+      return unless asset.category == "crypto" && ahead_of_closes? && asset.current_price_date.to_date == date - 2
+
+      @quote.previous_close if day_settled?
     end
 
     # Unrounded, as our tables count the day once its close is stored.
-    def change_in_progress = (@quote.change if day_in_progress)
+    def change_in_progress = (@quote.change if next_after_closes?)
 
     def change
       return @change if defined?(@change)
@@ -114,7 +121,7 @@ module LiveQuotes
     # Those of the session, once they can't be the last one's any more. The source starts those of currencies, futures
     # and rates at other hours.
     def low_and_high
-      return unless ahead_of_closes? && asset.day_is_session? && @quote.at >= @quote.opens_at + Quote::RANGE_LATE_BY
+      return unless ahead_of_closes? && asset.day_is_session? && day_settled?
 
       [@quote.low, @quote.high] if @quote.low&.positive? && @quote.high
     end
@@ -182,8 +189,13 @@ module LiveQuotes
     def day_compared?
       return false unless asset.day_is_session?
 
-      quoted? ? day_in_progress.present? : date.present? && date >= Asset.stale_cutoff
+      quoted? ? next_after_closes? : date.present? && date >= Asset.stale_cutoff
     end
+
+    def next_after_closes? = ahead_of_closes? && day_before_stored?
+
+    # Whether the source has started its figures of the day over.
+    def day_settled? = @quote.at >= @quote.opens_at + Quote::RANGE_LATE_BY
 
     def drawable(chart) = (chart if chart.drawable?)
 

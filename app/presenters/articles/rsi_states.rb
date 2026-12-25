@@ -20,7 +20,7 @@ module Articles
     def value_now(asset)
       day = @list.price_of(asset)&.day_in_progress
       market = markets.find { |known| known.series.symbol == asset.symbol } if day
-      market&.value_after(day.close.to_f)
+      market&.value_after(*day.days.map { it.close.to_f })
     end
   end
 end

@@ -20,8 +20,8 @@ module Articles
     Result = Data.define(:as_of, :series, :value, :last_extreme, :signals, :last_closes) do
       def since(year) = signals.select { |signal| signal.date.year >= year }
 
-      # That of the next session if it closed at +price+.
-      def value_after(price) = RsiSignalsService.values([*last_closes, price]).last
+      # That of the last of the next sessions if they closed at +prices+.
+      def value_after(*prices) = RsiSignalsService.values([*last_closes, *prices]).last
     end
 
     def self.values(closes)

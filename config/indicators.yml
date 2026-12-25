@@ -927,6 +927,7 @@ pivot_points:
   abbr: PP
   calculator: Indicators::PivotPointsCalculatorService
   day_so_far: price
+  day_before: range
   outputs:
     p: alerts.metrics.pivot
     r1: alerts.metrics.r1

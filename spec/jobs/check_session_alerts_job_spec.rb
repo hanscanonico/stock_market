@@ -70,12 +70,12 @@ RSpec.describe CheckSessionAlertsJob do
 
     before { seed_asset_values(coin, Array.new(30) { |i| today - 30 + i }) { { close: 100 } } }
 
-    def check(time, close: nil)
+    def check(time, close: nil, **)
       travel_to(time)
       seed_asset_values(coin, [time.to_date - 1]) { { close: close } } if close
       coin.refresh_price_cache!
       publish(live_quote("BTC-USD", price: 120.0, previous_close: 100.0, zone: "UTC",
-                                    opens_at: time.beginning_of_day, closes_at: time.end_of_day))
+                                    opens_at: time.beginning_of_day, closes_at: time.end_of_day, **))
       described_class.perform_now
     end
 
@@ -87,11 +87,24 @@ RSpec.describe CheckSessionAlertsJob do
       expect(alert.reload.last_triggered_bar_on).to eq(Date.new(2026, 12, 24))
     end
 
-    it "waits for the close of the day before", :aggregate_failures do
+    it "takes the close of the day before from the quote until it is stored", :aggregate_failures do
       alert = crossing(asset: coin, comparator: "is_above")
-      expect { check(Time.utc(2026, 12, 24, 0, 4)) }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
-      expect(alert.reload.last_triggered_at).to be_nil
-      expect { check(Time.utc(2026, 12, 24, 4, 19), close: 100) }.to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+      expect { check(Time.utc(2026, 12, 24, 0, 9)) }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      price = { asset_id: coin.id, price: 120.0, at: Time.utc(2026, 12, 24, 0, 10).in_time_zone("UTC"), close_before: 110.0 }
+      expect { check(Time.utc(2026, 12, 24, 0, 10), previous_close: 110.0) }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered).with(user, [alert.id], [price])
+      # 18 closes at 100, one at 110 and the price of 120.
+      expect(alert.reload).to have_attributes(last_value: 101.5, last_triggered_bar_on: Date.new(2026, 12, 24))
+      email = IndicatorAlertMailer.triggered(user, [alert.id], [price])
+      expect(email.text_part.decoded).to include("101.5")
+    end
+
+    it "leaves a high and low out until those of the day before are stored", :aggregate_failures do
+      alert = crossing(asset: coin, indicator_kind: "donchian_channels", output: "upper", threshold: 124)
+      expect { check(Time.utc(2026, 12, 24, 4), low: 99.0, high: 125.0) }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+      expect { check(Time.utc(2026, 12, 24, 10, 34), close: 100, low: 99.0, high: 125.0) }
+        .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+      expect(alert.reload.last_value).to eq(125)
     end
   end
 

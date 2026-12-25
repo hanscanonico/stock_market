@@ -37,14 +37,25 @@ module Assets
     end
 
     # What charts and indicators read of a day. An index has over 20,000: records take 1.6 times as long to read.
-    Bar = Struct.new(:date, :open, :high, :low, :close, :volume)
+    BAR_COLUMNS = %i[date open high low close volume].freeze
+    # +day_before+ is a bar of its own under a day in progress, as long as its close isn't stored.
+    Bar = Struct.new(*BAR_COLUMNS, :day_before) do
+      def days = [day_before, self].compact
+    end
 
-    def self.bars = pluck(*Bar.members).map { |row| Bar.new(*row) }
+    def self.bars = pluck(*BAR_COLUMNS).map { |row| Bar.new(*row) }
 
     # A day still in progress, as if it ended at +price+. The source can send a price before the high or low it makes.
-    def self.bar_ending_at(price, on:, low: nil, high: nil)
-      close, low, high = [price, low, high].map { |value| type_for_attribute(:close).cast(value) }
-      Bar.new(date: on, close: close, low: (low if high)&.clamp(..close), high: (high if low)&.clamp(close..))
+    # After a day known by its close alone, +close_before+, no indicator can read a high and low.
+    def self.bar_ending_at(price, on:, low: nil, high: nil, close_before: nil)
+      close, low, high, close_before = [price, low, high, close_before].map { type_for_attribute(:close).cast(it) }
+      bar = Bar.new(date: on, close: close)
+      if close_before
+        bar.day_before = Bar.new(date: on.yesterday, close: close_before)
+      elsif low && high
+        bar.low, bar.high = [low, high, close].minmax
+      end
+      bar
     end
 
     # Only the columns indicators and the Arena read, and no records: a screen can read 750,000 bars.

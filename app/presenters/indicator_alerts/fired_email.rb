@@ -42,7 +42,7 @@ module IndicatorAlerts
 
     def days_in_progress
       @prices.transform_values do |price|
-        Assets::Value.bar_ending_at(price[:price], on: price[:at].to_date, **price.slice(:low, :high))
+        Assets::Value.bar_ending_at(price[:price], on: price[:at].to_date, **price.slice(:low, :high, :close_before))
       end
     end
   end
