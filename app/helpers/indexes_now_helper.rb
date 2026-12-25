@@ -8,10 +8,10 @@ module IndexesNowHelper
   end
 
   # Written as the history below it, in each language's own format.
-  def index_price(live)
-    return article_number(live.price) if live.asset.category == "index"
+  def index_price(live, price = live.price)
+    return article_number(price) if live.asset.category == "index"
 
-    article_money(live.price, live.asset.currency_or_usd, precision: 2)
+    article_money(price, live.asset.currency_or_usd, precision: 2)
   end
 
   def index_largest_since(live) = largest_since(live) { |change| article_percent(change, precision: 2) }

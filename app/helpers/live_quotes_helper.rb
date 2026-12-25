@@ -79,6 +79,20 @@ module LiveQuotesHelper
     t("live_quotes.status.daily", date: l(live.date, format: t("live_quotes.short_date")))
   end
 
+  # +localized+ for the pages that write their figures the way of the reader's language, unlike the lists.
+  def extended_price_text(live, localized:)
+    extended = live.extended_today
+    return t("live_quotes.futures") if extended.futures?
+
+    price = localized ? index_price(live, extended.price) : instrument_price(live.asset, extended.price)
+    "#{t("live_quotes.extended.#{extended.session}")} #{price}"
+  end
+
+  def extended_change_text(live, localized:)
+    change = live.extended_change
+    localized ? article_percent(change, precision: 2) : signed_change(change)
+  end
+
   # The block writes the change of the last day as large, if not in the instruments' own format.
   def largest_since(live, &)
     since = live.largest_since
