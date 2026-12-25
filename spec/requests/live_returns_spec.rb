@@ -128,6 +128,38 @@ RSpec.describe "Returns and yearly range beside a live price" do
     expect(returns).to include("1W" => "-25.00%")
   end
 
+  context "with a coin on January 1, before its close of the day before is stored" do
+    before do
+      travel_to(Time.utc(2027, 1, 1, 1))
+      coin = create(:crypto, symbol: "SOL-USD", name: "Solana", currency: "USD")
+      closes = { "2025-12-31" => 50.0, "2026-12-25" => 80.0, "2026-12-29" => 90.0, "2026-12-30" => 100.0 }
+      seed_asset_values(coin, closes.keys.map(&:to_date)) { |_date, i| { close: closes.values[i] } }
+      coin.refresh_price_cache!
+    end
+
+    def publish_coin(at: Time.utc(2027, 1, 1, 0, 59))
+      publish(live_quote("SOL-USD", price: 126.0, previous_close: 120.0, at: at, zone: "UTC",
+                                    opens_at: Time.utc(2027, 1, 1), closes_at: Time.utc(2027, 1, 1, 23, 59)))
+    end
+
+    it "count the year from that close, and the week from its own", :aggregate_failures do
+      publish_coin
+
+      [-> { open_page("/instruments/SOL-USD") }, -> { refresh("SOL-USD") }].each do |ask|
+        ask.call
+        expect(returns).to include("1W" => "+57.50%", "YTD" => "+5.00%")
+      end
+    end
+
+    it "open the chart of the year on the last stored close", :aggregate_failures do
+      publish_coin
+      open_page("/instruments/SOL-USD?range=ytd")
+
+      expect(page.at_css("[aria-current] .returns-label").text).to eq("YTD")
+      expect(page.at_css("#chart_caption").text.squish).to start_with("$100.00 on Dec 30, 2026")
+    end
+  end
+
   it "say so once the price leaves the range", :aggregate_failures do
     { 121.0 => "Above the high", 120.0 => "At the high", 55.0 => "Under the low, 54.17% below the high" }.each do |price, words|
       publish(live_quote("AAPL", price: price))

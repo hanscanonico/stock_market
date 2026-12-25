@@ -204,7 +204,10 @@ module Assets
 
     def open_on(range)
       @range = ChartRange.new(range, returns: compared_returns || newest_price.returns_strip)
-      @window = @window.starting(@range.start_date) if @range.start_date
+      return unless @range.start_date
+
+      # On January 1, a coin's year counts from a close that isn't stored yet: its chart would be empty.
+      @window = @window.starting([@range.start_date, asset.current_price_date].compact.min)
     end
 
     def compared_returns(**)

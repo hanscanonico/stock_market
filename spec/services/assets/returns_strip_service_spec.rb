@@ -68,6 +68,14 @@ RSpec.describe Assets::ReturnsStripService do
         expect([value_of("1W", newest: [today, 120.0]), value_of("5Y", newest: [today, 120.0])]).to eq([50.0, 140.0])
       end
 
+      it "counts from the close of the day before it, unless a stored one covers that day", :aggregate_failures do
+        new_year = Date.new(2027, 1, 1)
+        [["2026-12-30", 25.0], ["2026-12-31", 50.0]].each do |last_stored, year_to_date|
+          seed_asset_values(asset, [last_stored.to_date]) { { close: 100.0 } }
+          expect(value_of("YTD", newest: [new_year, 150.0], close_before: 120.0, today: new_year)).to eq(year_to_date)
+        end
+      end
+
       it "leaves aside one that isn't newer" do
         expect(value_of("1W", newest: [today - 1, 120.0])).to eq(25.0)
       end
