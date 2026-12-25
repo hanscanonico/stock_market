@@ -3,9 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "Instrument page bars" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:asset) { create(:stock, symbol: "AAPL", currency: "USD") }
 
-  before { insert_bars(asset, rise: 1) }
+  before do
+    travel_to(Date.new(2026, 12, 24))
+    insert_bars(asset, rise: 1)
+  end
 
   def insert_bars(asset, rise:)
     rows = (1..40).map do |i|

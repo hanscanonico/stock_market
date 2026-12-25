@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "IndicatorAlerts" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:user) { create(:user, :pro) }
 
   describe "GET /indicator_alerts" do
@@ -110,6 +112,7 @@ RSpec.describe "IndicatorAlerts" do
     end
 
     it "reads the prices of every alert at once" do
+      travel_to(Date.new(2026, 12, 22))
       seed(asset)
       create(:indicator_alert, user: user, asset: asset)
       get indicator_alerts_path
