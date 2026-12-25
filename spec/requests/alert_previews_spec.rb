@@ -128,13 +128,20 @@ RSpec.describe "The preview of an indicator alert" do
   it "counts nothing for an asset whose prices are old, which no alert looks at" do
     travel_to(Time.utc(2027, 3, 1, 17))
     expect(preview(comparator: "is_below")).to end_with("On Dec 22, 2026: SMA (2) at 90")
+    expect(preview(comparator: "")).to end_with("On Dec 22, 2026: SMA (2) at 90")
   end
 
-  it "shows what there is of a condition still being filled in", :aggregate_failures do
-    expect(preview(comparator: "", threshold: "")).to end_with("On Dec 22, 2026: SMA (2) at 90")
-    expect(preview(asset_id: "")).to eq("")
+  it "shows what there is of a condition still being filled in, and says that a choice is missing", :aggregate_failures do
+    unfinished = "Complete the condition to see how often it came true at past closes."
+    expect(preview(comparator: "", threshold: "")).to end_with("On Dec 22, 2026: SMA (2) at 90 #{unfinished}")
+    expect(preview(threshold: "")).to end_with("On Dec 22, 2026: SMA (2) at 90 #{unfinished}")
+    expect(preview(indicator_kind: "")).to eq("Apple Inc. $90.00 Close Dec 22 0.00% #{unfinished}")
+    expect(preview(asset_id: "")).to eq("Choose an asset to see where it stands.")
+  end
+
+  it "doesn't ask for more of a choice that the form refuses", :aggregate_failures do
     expect(preview(threshold: "1e400")).to end_with("SMA (2) at 90")
-    [{ period: 99_999 }, { indicator_kind: "" }, { indicator_kind: "nothing", comparator: "sideways" }].each do |refused|
+    [{ period: 99_999 }, { indicator_kind: "nothing", comparator: "sideways" }].each do |refused|
       expect(preview(**refused)).to eq("Apple Inc. $90.00 Close Dec 22 0.00%")
     end
   end
@@ -144,7 +151,7 @@ RSpec.describe "The preview of an indicator alert" do
     expect(text).to include("SMA (2) at 90", "At the closes of the past year")
 
     get new_indicator_alert_path
-    expect(text).to eq("")
+    expect(text).to eq("Choose an asset to see where it stands.")
   end
 
   it "stays in a form that is refused" do
