@@ -49,7 +49,7 @@ RSpec.describe "CAC 40 stocks" do
       click_link "5 years"
 
       expect(page).to have_css("th[aria-sort=descending]", text: "5 years", count: 1).and have_css("th[aria-sort]", count: 1)
-      expect(page).to have_text("In five years, 2 of 2 stocks have risen. Median return: +95.0%.")
+      expect(page).to have_text("In five years, 2 of 2 stocks have risen. Median return: +95%.")
       expect(table_rows.map { |row| row[/^\S+/] }).to eq(%w[Renault L'Oréal Stellantis])
     end
 

@@ -1,2 +1,2 @@
 <%# locals: (page:) %>
-<%= t("cac40_stocks.summary.#{page.period}", year: page.year, risen: t("cac40_stocks.risen", count: page.risen, total: page.compared), median: article_percent(page.median)) %>
+<%= t("cac40_stocks.summary.#{page.period}", year: page.year, risen: t("cac40_stocks.risen", count: page.risen, total: page.compared), median: group_percent(page.median, page.period)) %>
