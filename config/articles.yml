@@ -334,7 +334,7 @@ stock-alerts-technical-indicators:
   category: tools
   slugs: { en: stock-alerts-technical-indicators, fr: alertes-bourse-indicateurs-techniques }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [stock-screener-guide, rsi-indicator, macd-indicator, golden-cross-death-cross, bollinger-bands]
   instruments: [AAPL, NVDA, "^GSPC"]
 

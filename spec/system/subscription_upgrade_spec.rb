@@ -21,6 +21,7 @@ RSpec.describe "Subscription upgrade" do
       it "lists the free plan limits" do
         visit new_subscription_path
         expect(page).to have_text(I18n.t("subscriptions.new.free.features.alerts", count: Entitlement::FREE_ACTIVE_ALERTS))
+        expect(page).to have_text(I18n.t("subscriptions.new.free.features.notifications"))
         expect(page).to have_text(I18n.t("subscriptions.new.free.features.screener", count: Entitlement::FREE_DAILY_SCREENER_SCANS))
       end
 
