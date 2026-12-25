@@ -54,6 +54,56 @@ RSpec.describe "Arena at current prices" do
     end
   end
 
+  describe "the Claude page" do
+    before do
+      bold.agent.update!(strategy_key: "claude_opus")
+      steady.agent.update!(strategy_key: "random_monkey")
+    end
+
+    def standing = texts("#live_claude p, template p").first
+    def rows = response.parsed_body.css("#live_claude tbody tr, template tbody tr").map { |row| row.css("th, td").map { it.text.squish } }
+
+    it "shows the round under way at the last turn until the prices come, then at them", :aggregate_failures do
+      get "/alpha-arena/claude", headers: { "Sec-Fetch-Dest" => "document" }
+      expect(standing).to eq("In the round that began on Dec 21, 2026 (1 Week), none of the 1 Claude models is ahead of the S&P 500.")
+      expect(rows).to eq([["Steady", "+4.00%", "+2.00 pts"], ["S&P 500 (SPY)", "+2.00%", ""], ["Bold", "+1.00%", "-1.00 pts"]])
+      expect(response.parsed_body.at_css("#live_claude")["data-live-quotes-url-value"]).to eq("/live-arena/claude")
+      expect(enqueued_jobs.map { |job| job["arguments"].first.sort }).to eq([%w[BOLD SPY STDY]])
+
+      publish_board
+      ask("/live-arena/claude")
+      expect(rows).to eq([["Bold", "+20.00%", "+19.00 pts"], ["S&P 500 (SPY)", "+1.00%", ""], ["Steady", "-1.00%", "-2.00 pts"]])
+      expect(standing).to end_with("1 of the 1 Claude models is ahead of the S&P 500.")
+      expect(response.body).to include("Prices of Dec 23, 2026, 12:00 PM in New York")
+      expect(next_update).to eq(60)
+    end
+
+    it "leaves out the other strategies, the members' agents and the other rounds", :aggregate_failures do
+      board_round("Rules", bold_stock).agent.update!(strategy_key: "momentum_5d")
+      board_round("Mine", bold_stock).agent.update!(strategy_key: "random_monkey", user: create(:user, :pro))
+      board_round("Longer", bold_stock).agent.update!(strategy_key: "claude_sonnet", horizon: "month")
+      get "/fr/alpha-arena/claude"
+
+      expect(rows.map(&:first)).to eq(["Steady", "S&P 500 (SPY)", "Bold"])
+      expect(response.parsed_body.at_css("#round-under-way a[href*='horizon']")["href"]).to eq("/fr/alpha-arena?horizon=week")
+      expect(standing).to start_with("Dans la manche commencée le 21 décembre 2026 (1 semaine), aucun des")
+    end
+
+    it "counts no model as ahead by a gap that reads as zero" do
+      publish_board(bold: 101.004, steady: 99.0, index: 505.0)
+      get "/alpha-arena/claude"
+
+      expect([standing, rows.first.last]).to match([/none of the 1/, "0.00 pts"])
+    end
+
+    it "says nothing of a round without a Claude model" do
+      bold.agent.update!(strategy_key: "momentum_5d")
+      get "/alpha-arena/claude"
+
+      expect(response.parsed_body.at_css("#round-under-way")).to be_nil
+    end
+  end
+
   describe "an agent's page" do
     it "values its holdings, its round and the index at the same moment", :aggregate_failures do
       publish_board

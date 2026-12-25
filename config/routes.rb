@@ -102,6 +102,7 @@ Rails.application.routes.draw do
     get "live-simulation", to: "live_quotes#simulation", as: :live_simulation, defaults: { format: :turbo_stream }
     get "live-movers", to: "live_quotes#movers", as: :live_movers, defaults: { format: :turbo_stream }
     get "live-arena", to: "arena/live_standings#board", as: :live_arena, defaults: { format: :turbo_stream }
+    get "live-arena/claude", to: "arena/live_standings#claude", as: :live_arena_claude, defaults: { format: :turbo_stream }
     get "live-arena/:slug", to: "arena/live_standings#show", as: :live_arena_agent, defaults: { format: :turbo_stream }
     get "live-signals", to: "arena/live_standings#signals", as: :live_signals, defaults: { format: :turbo_stream }
     get "live-signals/:asset", to: "arena/live_standings#asset_signals", as: :live_asset_signals, defaults: { format: :turbo_stream }

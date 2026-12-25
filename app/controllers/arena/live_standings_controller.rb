@@ -14,6 +14,11 @@ module Arena
       answer_with(@leaderboard.live)
     end
 
+    def claude
+      @standings = ClaudeStandings.build
+      answer_with(@standings.live)
+    end
+
     def show
       @agent_page = AgentPage.build(slug: params.expect(:slug), viewer: current_user, at_current_prices: true)
       return head(:not_found) if @agent_page.round.nil?

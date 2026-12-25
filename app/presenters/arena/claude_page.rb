@@ -24,6 +24,7 @@ module Arena
     end
 
     def finished? = claude.finished.positive?
+    def running = @running ||= ClaudeStandings.build
 
     delegate :since, to: :claude
 
