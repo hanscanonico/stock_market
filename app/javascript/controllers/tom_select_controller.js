@@ -1,6 +1,4 @@
 import { Controller } from "@hotwired/stimulus"
-// The UMD bundle self-registers window.TomSelect and exports no default.
-import "tom-select"
 
 // In step with Assets::SearchNames.plain.
 const plain = (text) =>
@@ -26,8 +24,18 @@ function closeness(query) {
 export default class extends Controller {
   static values = { optionsUrl: String, maxItems: Number, removeLabel: String, noneFound: String }
 
-  connect() {
+  async connect() {
     this.clearStoredCopy()
+    // The UMD bundle self-registers window.TomSelect and exports no default.
+    await import("tom-select")
+    if (this.tomSelect || !this.element.isConnected) return
+
+    const focused = document.activeElement === this.element
+    this.start()
+    if (focused) this.tomSelect.focus()
+  }
+
+  start() {
     this.tomSelect = new window.TomSelect(this.element, {
       create: false,
       allowEmptyOption: true,
@@ -51,6 +59,7 @@ export default class extends Controller {
     this.optionsRequest = null
     const chosen = Array.from(this.element.selectedOptions)
     this.tomSelect?.destroy()
+    this.tomSelect = null
     this.choose(chosen)
   }
 

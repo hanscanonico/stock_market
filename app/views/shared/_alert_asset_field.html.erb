@@ -1,5 +1,6 @@
 <%# locals: (f:, asset:) %>
 <div class="form-group is-wide">
+  <%= picker_library_preload_tag %>
   <%= f.label :asset_id, t("alerts.form.asset"), class: "form-label" %>
   <%= f.select :asset_id, asset_picker_options([asset].compact, value: :id),
                { selected: asset&.id, include_blank: (t("alerts.form.choose_asset") unless asset) },
