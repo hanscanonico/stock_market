@@ -23,6 +23,7 @@
 - **Fetch failure**: a transient failure to reach a source (`PriceSources::FetchError`), retried by the sync jobs.
 - **Finished session**: a trading day whose session has closed. A sync stores only these; a bar still trading waits for the next sync. See ADR-0009.
 - **Revision**: a re-read bar whose close no longer matches the stored one. Splits and dividends revise every earlier bar, so a revision makes the sync replace the asset's full history. See ADR-0009.
+- **Peer**: an instrument of the same category whose daily changes had a correlation of at least 0.5 with those of another over the past year (`AssetPeer`). See ADR-0034.
 - **Successor**: the symbol Yahoo quotes an instrument under once its old symbol stops working, listed in `config/symbols/successors.yml`.
 
 ## Arena

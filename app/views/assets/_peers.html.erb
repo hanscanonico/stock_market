@@ -1,0 +1,6 @@
+<%# locals: (asset:, peers:) %>
+<section class="asset-related" aria-labelledby="asset-related-title">
+  <h2 id="asset-related-title" class="asset-about-title"><%= peers_title(asset) %></h2>
+  <p class="text-sm text-secondary mb-4"><%= peers_note(asset, peers) %></p>
+  <%= render "shared/instrument_links", assets: peers.map(&:peer) %>
+</section>

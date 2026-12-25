@@ -30,6 +30,7 @@ class Asset < ApplicationRecord
           class_name: "Assets::Value", dependent: false, inverse_of: :asset
   has_many :asset_descriptions, dependent: :destroy
   has_many :price_alerts, dependent: :destroy
+  has_many :asset_peers, dependent: :delete_all
 
   validates :symbol, presence: true, uniqueness: true
   validates :name, presence: true

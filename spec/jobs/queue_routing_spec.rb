@@ -15,7 +15,7 @@ RSpec.describe "Job queue routing" do
                         PushNotificationJob, PushWatchlistMovesJob, Arena::PushUpcomingTradesJob],
     "maintenance" => [DatabasePrewarmJob, Arena::HealthCheckJob, Outbox::ProcessEventsJob, EvaluateSavedScreenersJob,
                       MarketDataFreshnessCheckJob, MarketDataQualityCheckJob, Maintenance::RetentionJob,
-                      Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob],
+                      Arena::ExampleBacktestsJob, SearchEngines::AnnouncePagesJob, AssetPeersRefreshJob],
     "quotes" => [RefreshLiveQuotesJob, RefreshMarketMoversJob, RefreshWeekPricesJob, CheckPriceAlertsJob,
                  CheckWatchlistMovesJob, CheckSessionAlertsJob, Arena::UpcomingTradeEmailsJob,
                  LiveQuotesCheckJob],

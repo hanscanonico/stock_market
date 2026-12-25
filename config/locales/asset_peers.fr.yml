@@ -1,0 +1,12 @@
+fr:
+  asset_peers:
+    title: "Ce qui évolue comme %{symbol}"
+    title_without_ticker: "Ce qui évolue de la même façon"
+    this_one: "celui-ci"
+    range: "%{lowest} à %{highest}"
+    period:
+      year: "Sur un an"
+      less: "Sur un an, ou depuis la cotation du plus récent des deux"
+    note:
+      one: "%{period}, c'est le seul instrument du même type dont les variations quotidiennes ont été proches de celles de %{name} : une corrélation de %{correlation}, où 1 veut dire toujours ensemble et 0 aucun lien."
+      other: "%{period}, ce sont les instruments du même type dont les variations quotidiennes ont été les plus proches de celles de %{name} : une corrélation de %{correlation}, où 1 veut dire toujours ensemble et 0 aucun lien."
