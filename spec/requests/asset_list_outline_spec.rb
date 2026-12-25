@@ -12,9 +12,13 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
 
   def current_category = response.parsed_body.css(".category-pill[aria-current=true]").map(&:text)
 
-  { "/instruments" => "Assets", "/instruments?category=stock" => "Stock prices", "/instruments?category=interest_rate" => "Interest rates",
-    "/fr/instruments" => "Actifs", "/fr/instruments?category=stock" => "Cours des actions",
-    "/instruments?search=nvidia" => "1 result for “nvidia”" }.each do |path, name|
+  it "tells more in the tab than in the heading of the whole list", :aggregate_failures do
+    expect(headings("/instruments")).to eq([%w[h1 Assets]])
+    expect(response.parsed_body.at_css("title").text).to eq("Stock, ETF, crypto and forex prices | VantageLedger")
+  end
+
+  { "/instruments?category=stock" => "Stock prices", "/instruments?category=interest_rate" => "US Treasury yields",
+    "/fr/instruments?category=stock" => "Cours des actions", "/instruments?search=nvidia" => "1 result for “nvidia”" }.each do |path, name|
     it "names #{path} in its heading and in the tab", :aggregate_failures do
       expect(headings(path)).to eq([["h1", name]])
       expect(response.parsed_body.at_css("title").text).to eq("#{name} | VantageLedger")

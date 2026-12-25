@@ -5,7 +5,7 @@ fr:
       title: "Alertes e-mail et screener pour les marchés financiers"
       description: "Recevez un e-mail quand une action atteint votre prix, ou remplit une condition sur son RSI ou son MACD, aux cours de clôture quotidiens ou pendant la séance."
     instruments:
-      title: "Instruments financiers"
+      title: "Cours des actions, ETF, cryptomonnaies et devises"
       description: "Parcourez actions, ETF, crypto, indices, forex, matières premières et taux d'intérêt, avec les prix actuels pendant l'ouverture des marchés."
     asset:
       title:
@@ -239,7 +239,7 @@ fr:
         crypto: "Cours des cryptomonnaies"
         foreign_exchange: "Taux de change"
         commodity: "Cours des matières premières"
-        interest_rate: "Taux d'intérêt"
+        interest_rate: "Taux d'intérêt américains"
         etf: "Cours des ETF"
       numbered: "%{title}, page %{number}"
       results:

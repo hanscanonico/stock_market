@@ -14,9 +14,11 @@ module AssetListHelper
 
   def list_title(page)
     return t("seo.homepage.title") if page.home?
-    return list_heading(page) if page.pagy.page == 1
 
-    t("assets.index.numbered", title: list_heading(page), number: page.pagy.page)
+    title = page.query || page.category != "all" ? list_heading(page) : t("seo.instruments.title")
+    return title if page.pagy.page == 1
+
+    t("assets.index.numbered", title: title, number: page.pagy.page)
   end
 
   def list_heading(page)
