@@ -17,7 +17,9 @@
         <%= render "form", screener: @screener %>
       </div>
 
-      <%= turbo_frame_tag "screener_results" do %>
+      <%= turbo_frame_tag "screener_results", data: {
+            controller: "keep-focus", action: "turbo:before-frame-render->keep-focus#keep"
+          } do %>
         <% if screener_scans_remaining %>
           <p class="text-sm text-muted mb-3">
             <%= t("screener.scans_remaining", count: screener_scans_remaining) %>

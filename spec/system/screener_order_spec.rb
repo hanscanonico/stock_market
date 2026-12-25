@@ -36,4 +36,13 @@ RSpec.describe "The order of a screener's matches", :js do
 
     expect(page).to have_select("Sort by", selected: "Symbol")
   end
+
+  it "leaves the keyboard on the heading pressed, or on the first one after a change of page", :aggregate_failures do
+    visit "#{current_url}&items=2"
+    find_link("Price").send_keys(:enter)
+    expect(page).to have_css("a#screener-order-current_price[aria-current=true]:focus")
+
+    find_link("2", exact: true).send_keys(:enter)
+    expect(page).to have_css("#screener_results tbody tr", count: 1).and have_css("a#screener-order-symbol:focus")
+  end
 end
