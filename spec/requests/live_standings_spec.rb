@@ -397,6 +397,15 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
                                                     "+26.0% 2026 | +20.0% 2026"])
     end
 
+    it "leaves the table as it is until the last quote has come", :aggregate_failures do
+      seed(*([10_000] * 260), 9_000, 12_000, symbol: "^FCHI", name: "CAC 40")
+      seed(*([100] * 260), 90, 120)
+      quote(126.0, 120.0)
+      get live_statistics_path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+      expect(response.parsed_body.css("turbo-stream").pluck("target")).to all(start_with("index_now_")).and(be_present)
+    end
+
     it "leaves the table as it is while a quote is on its way", :aggregate_failures do
       seed(*([100] * 260), 90, 120)
       allow(LiveQuotes::Board).to receive(:expected?).and_return(true)

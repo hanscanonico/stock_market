@@ -36,6 +36,16 @@ RSpec.describe Assets::CalendarMonthsService do
     expect([6, 7, 3].map { |month| result.months[month].all_years.total }).to eq([0, 0, 1])
   end
 
+  it "takes a last session up to four days before the end of its month", :aggregate_failures do
+    bars = month_ends(Date.new(2020, 1, 1), *([100.0] * 15)).except(Date.new(2020, 4, 30)).merge(Date.new(2020, 5, 15) => 100.0)
+
+    [[26, 1], [25, 0]].each do |day, total|
+      asset.asset_values.delete_all
+      closes(bars.merge(Date.new(2020, 4, day) => 100.0))
+      expect(result.months[4].all_years.total).to eq(total)
+    end
+  end
+
   it "takes the official close of a last session that the price source lacks" do
     stub_const("OfficialYearEnds::CLOSES", "^TEST" => { Date.new(2020, 12, 31) => 125.0 })
     closes(month_ends(Date.new(2019, 12, 1), *([100.0] * 15)).except(Date.new(2020, 12, 31)).merge(Date.new(2020, 12, 30) => 100.0))
