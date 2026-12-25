@@ -17,13 +17,16 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
     expect(headings("/fr/instruments?category=stock")).to eq([%w[h1 Actifs]])
   end
 
-  it "goes on in order for a search that finds nothing" do
-    expect(headings("/instruments?search=nvidea")).to eq([%w[h1 Assets], ["h2", "No assets found"], ["h3", "Did you mean"]])
+  it "says what a search finds, and offers a close name for one that finds nothing", :aggregate_failures do
+    expect(headings("/instruments?search=nvidia")).to eq([["h1", "1 result for “nvidia”"]])
+    expect(headings("/instruments?search=nvidea")).to eq([["h1", "No results for “nvidea”"], ["h2", "Did you mean"]])
+    expect(headings("/fr/instruments?search=qwerty")).to eq([["h1", "Aucun résultat pour « qwerty »"]])
   end
 
   it "leaves the title of the home page to its introduction, which members don't see", :aggregate_failures do
     expect(headings("/").count { |level, _| level == "h1" }).to eq(1)
     expect(headings("/").first.last).to start_with("Get an email")
+    expect(headings("/")).to include(["h2", "The most traded stocks, ETFs and crypto"])
 
     login_as(create(:user), scope: :user)
     expect(headings("/")).to include(%w[h1 Assets])
@@ -45,10 +48,10 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
     end
   end
 
-  it "names the search field, which keeps its name once filled in", :aggregate_failures do
-    ["/instruments?search=nvidia", "/fr/instruments?search=nvidia"].zip(["Search for an asset by symbol or name", "Rechercher un actif par symbole ou nom"]) do |path, name|
+  it "keeps the search in the field of the header, which keeps its name", :aggregate_failures do
+    ["/instruments?search=nvidia", "/fr/instruments?search=nvidia"].zip(["Search by name or symbol", "Rechercher par nom ou symbole"]) do |path, name|
       get path
-      expect(response.parsed_body.at_css("input#search")["aria-label"]).to eq(name)
+      expect(response.parsed_body.at_css("#navbar-search-field").to_h).to include("value" => "nvidia", "aria-label" => name)
     end
   end
 end

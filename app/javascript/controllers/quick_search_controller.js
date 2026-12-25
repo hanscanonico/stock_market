@@ -7,6 +7,11 @@ export default class extends Controller {
   static targets = ["field", "suggestions", "answer", "option", "status"]
   static values = { url: String }
 
+  // The page that Back returns to can hold a list left open.
+  connect() {
+    this.close()
+  }
+
   disconnect() {
     clearTimeout(this.timer)
   }
@@ -76,11 +81,14 @@ export default class extends Controller {
     this.highlight(null)
   }
 
+  // Turbo also caches the page for a frame that changes the address, and this field then stays on screen.
+  leave() {
+    if (Turbo.navigator.currentVisit?.willRender) this.clear()
+  }
+
   clear() {
-    this.fieldTarget.value = ""
+    this.fieldTarget.value = this.fieldTarget.defaultValue
     this.close()
-    // Back would open the list again as its answer connects.
-    this.suggestionsTarget.replaceChildren()
   }
 
   get highlighted() {

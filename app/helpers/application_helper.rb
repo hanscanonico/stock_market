@@ -79,17 +79,15 @@ module ApplicationHelper
   end
 
   def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {}, turbo_frame: nil)
-    return "" unless pagy.options[:available_limits]
+    limits = pagy.options[:available_limits]
+    return "" if limits.nil? || (pagy.pages == 1 && pagy.count <= limits.min)
 
     current_limit = pagy.limit
     # The address can ask for a size of its own: listed too, so the menu shows the one in use.
-    available_limits = pagy.options[:available_limits] | [current_limit]
+    available_limits = limits | [current_limit]
     current_params = request.query_parameters.merge(extra_params).except(:page, :items)
 
-    form_data = {}
-    form_data[:turbo_frame] = turbo_frame if turbo_frame
-
-    form_with url: request.path, method: :get, class: "pagy-items-form", data: form_data do |f|
+    form_with url: request.path, method: :get, class: "pagy-items-form", data: { turbo_frame: turbo_frame } do |f|
       hidden_fields = current_params.map do |key, value|
         f.hidden_field key, value: value
       end

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Sorting the instrument list by daily change" do
+RSpec.describe "The order of the instrument list" do
   before do
     { "AAA" => 1.5, "BBB" => -4, "CCC" => 7 }.each { |symbol, change| priced(:stock, symbol, change) }
     priced(:etf, "FUND", 9)
@@ -13,26 +13,28 @@ RSpec.describe "Sorting the instrument list by daily change" do
                  daily_change_percent: change)
   end
 
-  def click_sort(title) = click_link(title)
   def symbols = all(".asset-table-symbol .row-link").map(&:text)
+  def current_order = all(".list-orders [aria-current]").pluck(:id)
 
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 
-    it "shows the largest rises first, then the largest falls, within the category", :aggregate_failures do
+    it "goes from the most traded to the biggest gains, the biggest losses and the alphabet, within a category", :aggregate_failures do
       visit "/instruments?category=stock"
-      expect(symbols).to eq(%w[AAA BBB CCC])
+      expect(page).to have_text("Ranked by the money traded on the last full day.").and have_css("#list-order-default[aria-current]", text: "Most traded")
 
-      click_sort "Daily change, largest rises first"
+      click_link "Biggest gains"
       expect(symbols).to eq(%w[CCC AAA BBB])
       expect(page).to have_css("th[aria-sort='descending']", text: "Daily change")
 
-      click_sort "Daily change, largest falls first"
+      click_link "Biggest losses"
       expect(symbols).to eq(%w[BBB AAA CCC])
       expect(page).to have_css("th[aria-sort='ascending']", text: "Daily change")
+      expect(current_order).to eq(["list-order-falls"])
 
-      click_sort "Symbol, alphabetical order"
+      click_link "A to Z"
       expect(symbols).to eq(%w[AAA BBB CCC])
+      expect(page).to have_no_css("th[aria-sort]")
     end
 
     it "puts last what didn't move in the latest session: older prices, unknown changes and stocks under a dollar", :aggregate_failures do
@@ -81,30 +83,20 @@ RSpec.describe "Sorting the instrument list by daily change" do
       expect(symbols).to eq(%w[BBB FALLING SHORT LONG AAA CCC FUND])
     end
 
-    it "keeps the order on the ways out of a search", :aggregate_failures do
-      ["Clear", "Show all assets"].each do |way_out|
-        visit "/instruments?category=stock&sort=rises&search=AAA"
-        click_link way_out
-        expect(symbols).to eq(%w[CCC AAA BBB])
-      end
-      visit "/instruments?category=stock&sort=rises&search=zzzz"
-      within(".empty-state") { click_link "Show all assets" }
-      expect(symbols).to eq(%w[FUND CCC AAA BBB])
-    end
-
-    it "keeps the order in the other categories, the next page and a search", :aggregate_failures do
+    it "keeps the order in the other categories, the next page and a search, until the way out of it", :aggregate_failures do
       26.times { |index| priced(:stock, format("S%02d", index), -5 - index) }
-      visit "/fr/instruments?sort=falls"
+      visit "/fr/instruments?sort=falls&search=name"
       expect(symbols.first).to eq("S25")
 
       click_link "2"
       expect(symbols.last).to eq("FUND")
       expect(page).to have_css(".pagy-items-form input[name='sort'][value='falls']", visible: :all)
       click_link "ETFs"
-      expect(page).to have_css("th[aria-sort='ascending']", text: "Variation du jour")
-      fill_in "search", with: "name"
-      click_button "Rechercher"
-      expect(page).to have_css("th[aria-sort='ascending']")
+      expect(page).to have_css("h1", text: /1 résultat pour «.name.»/).and have_css("th[aria-sort='ascending']", text: "Variation du jour")
+
+      click_link "Afficher tous les actifs"
+      expect(page).to have_css("h1", text: "Actifs").and have_css("#list-order-default[aria-current]", text: "Les plus échangés")
+      expect(page).to have_current_path("/fr/instruments")
     end
 
     it "keeps sorted lists out of search engines and ignores an unknown order", :aggregate_failures do
@@ -112,70 +104,49 @@ RSpec.describe "Sorting the instrument list by daily change" do
       expect(page).to have_css("meta[name='robots'][content*='noindex']", visible: :all)
 
       visit "/instruments?sort=price"
-      expect(symbols).to eq(%w[AAA BBB CCC FUND])
+      expect(current_order).to eq(["list-order-default"])
       expect(page).to have_no_css("meta[name='robots'][content*='noindex']", visible: :all)
     end
   end
 
   context "with JavaScript", :js do
-    def search_for(text)
-      fill_in "search", with: text
-      click_button "Search"
-      expect(page).to have_css(".search-results-header", text: text)
-    end
-
     it "opens the sorted list from the home page, under its own title", :aggregate_failures do
       visit "/"
-      click_sort "Daily change, largest rises first"
+      click_link "Biggest gains"
 
       expect(page).to have_css("tbody tr:first-child", text: "FUND").and have_no_css(".home-hero")
-      expect(page).to have_current_path("/instruments?category=all&sort=rises")
+      expect(page).to have_current_path("/instruments?sort=rises")
       expect(page).to have_title(I18n.t("seo.instruments.title"))
     end
 
-    it "keeps the order and the address through a category, a search and the way back", :aggregate_failures do
-      visit "/instruments?sort=rises"
-      click_link "Stocks"
+    it "keeps the order, the address and the title from one category to another and back", :aggregate_failures do
+      visit "/instruments"
+      wait_for_turbo { click_link "Biggest gains" }
+      expect(page).to have_css("th[aria-sort='descending']").and have_title(I18n.t("seo.instruments.title"))
+
+      wait_for_turbo { click_link "Stocks" }
       expect(page).to have_css("tbody tr:first-child", text: "CCC")
       expect(page).to have_current_path("/instruments?category=stock&sort=rises")
 
-      search_for "name"
-      expect(page).to have_css("tbody tr", count: 3).and have_css("tbody tr:first-child", text: "CCC")
-      expect(page).to have_current_path("/instruments?category=stock&sort=rises&search=name")
-
       page.go_back
-      expect(page).to have_current_path("/instruments?category=stock&sort=rises")
+      expect(page).to have_css("tbody tr:first-child", text: "FUND")
+      expect(page).to have_current_path("/instruments?sort=rises")
     end
 
-    it "keeps one title from the first page of the list to a sorted search", :aggregate_failures do
+    it "leaves the keyboard focus where it was, or on the first order after a change of page", :aggregate_failures do
+      26.times { |index| priced(:stock, format("S%02d", index), -5) }
       visit "/instruments"
-      expect(page).to have_title(I18n.t("seo.instruments.title"))
 
-      click_sort "Daily change, largest rises first"
-      expect(page).to have_css("th[aria-sort='descending']")
-      expect(page).to have_title(I18n.t("seo.instruments.title"))
-    end
-
-    it "leaves the keyboard focus where it was", :aggregate_failures do
-      visit "/instruments"
-      fill_in("search", with: "name").send_keys(:enter)
-      expect(page).to have_css(".search-results-header").and have_field("search", with: "name", focused: true)
-      page.active_element.send_keys("s")
-      expect(page).to have_field("search", with: "names")
-
-      { "Daily change, largest rises first" => "sort-by-change", "Symbol, alphabetical order" => "sort-by-change" }.each do |title, focused|
-        find_link(title).send_keys(:enter)
-        expect(page).to have_no_link(title)
-        expect(page).to have_css("##{focused}:focus")
-      end
-      fill_in("search", with: "FUND")
-      find_button("Search").send_keys(:enter)
-      expect(page).to have_css("tbody tr", count: 1).and have_css("#search-submit:focus")
+      find_link("Biggest gains").send_keys(:enter)
+      expect(page).to have_css("th[aria-sort='descending']").and have_css("#list-order-rises:focus")
       find_link("ETFs").send_keys(:enter)
       expect(page).to have_css("#category-pill-etf.category-pill-active:focus")
+      find_link("All").send_keys(:enter)
+      find_link("2").send_keys(:enter)
+      expect(page).to have_css("tbody tr", count: 5).and have_css("#list-order-default:focus")
     end
 
-    it "keeps the search typed while the new list loads", :aggregate_failures do
+    it "leaves the focus in the search box of the header while a new list comes", :aggregate_failures do
       visit "/instruments"
       execute_script(<<~JS)
         addEventListener("turbo:before-fetch-request", (event) => {
@@ -183,32 +154,11 @@ RSpec.describe "Sorting the instrument list by daily change" do
           window.answer = event.detail.resume
         }, { once: true })
       JS
-      find_link("Daily change, largest rises first").send_keys(:enter)
-      fill_in "search", with: "fun"
+      find_link("Biggest gains").send_keys(:enter)
+      find_field("q").send_keys("fun")
       execute_script("answer()")
-      expect(page).to have_css("th[aria-sort='descending']").and have_field("search", with: "fun", focused: true)
 
-      page.active_element.send_keys("d", :enter)
-      expect(page).to have_css(".search-results-header", text: "fund")
-    end
-
-    it "leaves the focus in the search field once the new list shows", :aggregate_failures do
-      visit "/instruments"
-      execute_script(<<~JS)
-        const field = () => document.getElementById("search")
-        addEventListener("turbo:frame-render", () => field().focus(), { capture: true, once: true })
-      JS
-      click_sort "Daily change, largest rises first"
-      expect(page).to have_css("th[aria-sort='descending']").and have_field("search", focused: true)
-    end
-
-    it "searches in alphabetical order once the order is taken off", :aggregate_failures do
-      visit "/instruments?sort=rises"
-      click_sort "Symbol, alphabetical order"
-      expect(page).to have_css("tbody tr:first-child", text: "AAA")
-
-      search_for "name"
-      expect(page).to have_css("tbody tr:first-child", text: "AAA").and have_css("th[aria-sort='none']")
+      expect(page).to have_css("th[aria-sort='descending']").and have_field("q", with: "fun", focused: true)
     end
   end
 end

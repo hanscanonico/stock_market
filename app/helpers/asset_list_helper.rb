@@ -1,27 +1,43 @@
 # frozen_string_literal: true
 
 module AssetListHelper
-  SORT_MARKS = { "rises" => "↓", "falls" => "↑" }.freeze
   ARIA_SORTS = { "rises" => "descending", "falls" => "ascending" }.freeze
 
-  def symbol_sort_header(order, path, turbo_frame)
-    column = t("assets.index.table.symbol")
-    return tag.th(column, scope: "col") unless order.sort
-
-    tag.th(sort_link(column, path, id: "sort-by-symbol", title: t("assets.index.sort.symbol", column: column),
-                                   data: { turbo_frame: turbo_frame }), scope: "col")
+  # Categories, orders and searches are other ways into the same list, whose pages have an address each.
+  def list_seo(page)
+    name = page.home? ? "homepage" : "instruments"
+    number = page.pagy.page if page.plain? && page.pagy.page > 1
+    { title: t("seo.#{name}.title"), description: t("seo.#{name}.description"), canonical: root_url(page: number),
+      noindex: page.query.present? || page.order.sort.present? }
   end
 
-  def change_sort_header(order, path, turbo_frame)
-    column = t("assets.index.table.daily_change")
-    mark = tag.span(SORT_MARKS.fetch(order.sort, "↕"), aria: { hidden: true })
-    link = sort_link(safe_join([column, mark], "\u00A0"), path,
-                     id: "sort-by-change", title: t("assets.index.sort.#{order.next_sort}", column: column),
-                     data: { turbo_frame: turbo_frame, keep_focus_target: "fallback" })
-    tag.th(link, scope: "col", aria: { sort: ARIA_SORTS.fetch(order.sort, "none") })
+  def list_path(page, **changes)
+    asked = { search: page.query, category: page.category, sort: page.order.sort, **changes }
+    instruments_path(asked.reject { |name, value| name == :category && value == "all" })
   end
 
-  private
+  # The +sort+ nil is the order that comes without asking for one.
+  def list_order_link(page, sort)
+    name = sort || page.order.default
+    text = phone_label(t("assets.index.order.#{name}"), t("assets.index.order_short.#{name}"))
+    link_to text, list_path(page, sort: sort),
+            id: "list-order-#{sort || 'default'}", class: "tab-link", rel: ("nofollow" if sort),
+            aria: { current: ("true" if page.order.sort == sort) },
+            data: { turbo_frame: page.frame, keep_focus_target: ("fallback" unless sort) }
+  end
 
-  def sort_link(text, path, **) = link_to(text, path, class: "sort-link", rel: "nofollow", **)
+  def aria_sort(order) = ARIA_SORTS[order&.sort]
+
+  def list_order_note(order)
+    return t("assets.index.order_note.by_change") if order.by_change?
+
+    t("assets.index.order_note.most_traded") if order.name == "most_traded"
+  end
+
+  def empty_list_text(page)
+    return t("assets.index.empty.search") if page.query
+    return t("assets.index.empty.data") if page.category == "all"
+
+    t("assets.index.empty.category", category: category_display_name(page.category))
+  end
 end

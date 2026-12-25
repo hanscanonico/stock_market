@@ -2,6 +2,7 @@
 
 class Asset < ApplicationRecord
   include SymbolsNames
+  include Assets::MostTraded
   include Assets::Searchable
   include Retirable
 

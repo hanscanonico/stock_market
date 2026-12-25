@@ -214,36 +214,45 @@ fr:
 
   assets:
     index:
+      most_traded: "Les actions, ETF et cryptos les plus échangés"
+      results:
+        zero: "Aucun résultat pour « %{query} »"
+        one: "%{count} résultat pour « %{query} »"
+        other: "%{count} résultats pour « %{query} »"
+      show_all: "Afficher tous les actifs"
       price_note: "Les prix sont des clôtures quotidiennes, possiblement différées."
-      sort:
-        symbol: "%{column}, ordre alphabétique"
-        rises: "%{column}, plus fortes hausses d'abord"
-        falls: "%{column}, plus fortes baisses d'abord"
-        note: "Les actions sous 1 $, les actifs sans cours à la dernière séance et les variations inconnues sont en dernier."
+      order:
+        label: "Ordre de la liste"
+        most_traded: "Les plus échangés"
+        main: "Les principaux d'abord"
+        closest: "Les plus proches"
+        rises: "Plus fortes hausses"
+        falls: "Plus fortes baisses"
+        symbol: "De A à Z"
+      order_short:
+        most_traded: "Plus échangés"
+        main: "Principaux"
+        closest: "Plus proches"
+        rises: "Hausses"
+        falls: "Baisses"
+        symbol: "A à Z"
+      order_note:
+        most_traded: "Classement selon les montants échangés pendant la dernière journée complète."
+        by_change: "Les actions sous 1 $, les actifs sans cours à la dernière séance et les variations inconnues sont en dernier."
       table:
         symbol: "Symbole"
         name: "Nom"
         category: "Catégorie"
         price: "Prix"
         daily_change: "Variation du jour"
-      empty_state:
-        no_results: "Aucun actif trouvé"
+      empty:
         suggestions: "Vous cherchiez peut-être"
-        no_match_search_category: "Aucun actif ne correspond à votre recherche \"%{query}\" dans %{category}"
-        no_match_search: "Aucun actif ne correspond à votre recherche \"%{query}\""
-        no_match_category: "Aucun actif dans la catégorie %{category}"
-        show_all: "Afficher tous les actifs"
-        no_data: "Vous devez d'abord importer des données d'actifs."
+        search: "Vérifiez l'orthographe, ou essayez un symbole comme AAPL."
+        category: "Aucun actif dans la catégorie %{category}"
+        data: "Vous devez d'abord importer des données d'actifs."
       search:
-        label: "Rechercher un actif par symbole ou nom"
         placeholder: "Rechercher par symbole ou nom..."
-        clear: "Effacer"
         submit: "Rechercher"
-        results:
-          zero: "%{count} actif trouvé correspondant à \"%{query}\""
-          one: "%{count} actif trouvé correspondant à \"%{query}\""
-          other: "%{count} actifs trouvés correspondant à \"%{query}\""
-        show_all: "Afficher tous les actifs"
     show:
       fate:
         bankrupt: "%{name} a fait faillite en %{year}. Ses actions s'échangent encore hors cote."

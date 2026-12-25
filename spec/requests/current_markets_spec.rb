@@ -195,7 +195,7 @@ RSpec.describe "Markets today" do
   end
 
   describe "its markets" do
-    let(:listed) { CurrentMarkets::IndexPage::GROUPS.values.flatten }
+    let(:listed) { MainMarkets::SYMBOLS }
 
     it "all fit in one list and are followed by the site", :aggregate_failures do
       expect(listed.size).to be <= LiveQuotes::PriceList::MOST

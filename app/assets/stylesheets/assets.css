@@ -23,8 +23,36 @@
   margin-bottom: var(--space-6);
 }
 
-.asset-dashboard-head h1 {
+.asset-dashboard-head :is(h1, h2) {
   margin-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
+.asset-dashboard-head h2 {
+  font-size: var(--font-size-3xl);
+}
+
+.list-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.list-controls > .category-pills {
+  margin-bottom: 0;
+}
+
+.list-orders {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(var(--space-3), 4vw, var(--space-5));
+}
+
+.list-orders .tab-link {
+  padding-block: var(--space-2);
 }
 
 .category-pills {
@@ -32,8 +60,6 @@
   gap: var(--space-2);
   margin-bottom: var(--space-5);
   flex-wrap: wrap;
-  overflow-x: auto;
-  padding-bottom: var(--space-1);
 }
 
 .category-pill {
@@ -190,6 +216,10 @@ button.category-pill {
   color: var(--color-gray-600);
   margin: var(--space-2) 0;
   font-size: var(--font-size-base);
+}
+
+.empty-state .instrument-link-list {
+  justify-content: center;
 }
 
 .asset-detail {
@@ -909,13 +939,8 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
     padding: var(--space-4);
   }
 
-  .category-pills {
-    overflow-x: scroll;
-    scrollbar-width: thin;
-  }
-
-  .assets-table-container {
-    overflow-x: scroll;
+  .category-pill {
+    padding-inline: var(--space-3);
   }
 
   .chart-container { --chart-inset: var(--space-4); }
@@ -945,6 +970,10 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 
   .asset-dashboard h1 {
     font-size: var(--font-size-3xl);
+  }
+
+  .asset-dashboard-head h2 {
+    font-size: var(--font-size-2xl);
   }
 
   .assets-table th,

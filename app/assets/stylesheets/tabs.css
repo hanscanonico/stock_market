@@ -1,0 +1,16 @@
+.tab-link {
+  border-bottom: var(--border-width-2) solid transparent;
+  color: var(--ink-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.tab-link:hover {
+  color: var(--ink);
+}
+
+.tab-link[aria-current] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
