@@ -25,8 +25,8 @@
     <%= t("articles.data.dca_scenarios.caption_html",
           amount: article_money(result.amount, result.series.currency),
           name: link_to_instrument(result.series.symbol, result.series.name), date: article_date(result.as_of)) %>
-    <%= link_to t("articles.data.dca_scenarios.simulate"),
-                article_simulation_path(result.series.symbol, amount: result.amount, start_date: result.rows.first.start_date),
-                class: "article-data-link", rel: "nofollow" %>
+    <%= link_to_simulation t("articles.data.dca_scenarios.simulate"), result.series.symbol,
+                           amount: result.amount, start_date: result.rows.first.start_date,
+                           class: "article-data-link", rel: "nofollow" %>
   </figcaption>
 </figure>

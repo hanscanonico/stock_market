@@ -117,7 +117,7 @@
 
 <p>Le simulateur rejoue un investissement mensuel sur n'importe quel actif entre deux dates : vous pouvez voir comment un plan démarré un mois donné se serait comporté. Essayez une date juste avant un krach puis une date juste après, et comparez avec l'évolution de l'indice sur sa page. Pour comprendre plus largement pourquoi attendre le bon moment paie rarement, lisez <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
 
-<p class="article-cta"><%= link_to "Simuler un achat mensuel depuis septembre 2008", article_simulation_path("^SP500TR", amount: 1000, start_date: "2008-09-01"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Simuler un achat mensuel depuis septembre 2008", "^SP500TR", amount: 1000, start_date: "2008-09-01", class: "btn btn-primary" %></p>
 
 <p>Pour un investisseur français, le support le plus simple est un ETF S&amp;P 500 ou MSCI World éligible au PEA ou logé dans une assurance-vie ; l'ETF américain <%= link_to_instrument "VOO", "VOO" %>, souvent cité comme référence, n'est en général pas accessible aux particuliers européens. L'indice de prix <%= link_to_instrument "^GSPC", "^GSPC" %> donnerait des performances absolues plus faibles que notre test, puisqu'il ignore les dividendes.</p>
 

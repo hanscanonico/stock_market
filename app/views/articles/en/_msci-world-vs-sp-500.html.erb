@@ -105,7 +105,7 @@
 
 <p>New to these products? Start with <%= link_to_article "what-is-an-etf" %> and <%= link_to_article "how-to-invest-in-stocks" %>.</p>
 
-<p class="article-cta"><%= link_to "Compare an S&P 500 fund with a global fund", article_simulation_path("VOO", amount: 200, start_date: "2011-01-01", compare_with: "ACWI"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Compare an S&P 500 fund with a global fund", "VOO", amount: 200, start_date: "2011-01-01", compare_with: "ACWI", class: "btn btn-primary" %></p>
 
 <h2>How to decide: a framework, not a prediction</h2>
 

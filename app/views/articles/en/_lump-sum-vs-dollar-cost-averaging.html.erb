@@ -117,7 +117,7 @@
 
 <p>The simulator replays monthly investing on any asset between two dates, so you can see how a plan starting in a given month would have played out. Try a start date just before a crash and one just after, then compare the result with the index's return over the same period on its instrument page. For a broader look at why waiting for the right moment rarely pays, read <%= link_to_article "time-in-the-market-vs-timing-the-market" %>.</p>
 
-<p class="article-cta"><%= link_to "Simulate monthly investing from September 2008", article_simulation_path("^SP500TR", amount: 1000, start_date: "2008-09-01"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Simulate monthly investing from September 2008", "^SP500TR", amount: 1000, start_date: "2008-09-01", class: "btn btn-primary" %></p>
 
 <p>To put the sum to work at once, a broad fund such as <%= link_to_instrument "VOO", "Vanguard S&P 500 ETF (VOO)" %> or a total-market fund is the simplest vehicle; most brokers also let you schedule the installments of a DCA plan into the same fund. The price-only index, <%= link_to_instrument "^GSPC", "^GSPC" %>, would give lower absolute returns than our test because it ignores dividends.</p>
 
