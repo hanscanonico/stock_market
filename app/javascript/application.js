@@ -1,6 +1,9 @@
 import { Turbo } from "@hotwired/turbo-rails"
 import "controllers"
 
+// Turbo refuses a second press until the answer comes. A disabled button would lose the keyboard's focus.
+Turbo.config.forms.submitter = "aria-disabled"
+
 // Turbo focuses the first autofocus element of a page it restores, long after a stream put it there.
 document.addEventListener("turbo:before-cache", () => {
   document.querySelectorAll("[autofocus]").forEach((element) => element.removeAttribute("autofocus"))

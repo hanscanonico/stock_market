@@ -13,7 +13,7 @@
 
   <%= turbo_frame_tag "simulation_results", class: "simulator", data: {
         turbo_action: "advance", controller: "keep-focus",
-        action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#keep"
+        action: "turbo:before-frame-render->keep-focus#keep"
       } do %>
     <%= render "form" %>
     <%= tag.section class: "simulation-result", data: { controller: ("scroll-into-view" if @sim.asked?) } do %>

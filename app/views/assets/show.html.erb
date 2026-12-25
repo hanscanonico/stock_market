@@ -56,7 +56,7 @@
 
   <%= turbo_frame_tag "asset_content", data: {
         turbo_action: "advance", controller: "keep-focus",
-        action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#keep"
+        action: "turbo:before-frame-render->keep-focus#keep"
       } do %>
     <%= chosen_currency_tag(@show.chosen_currency) %>
     <div class="asset-blocks"

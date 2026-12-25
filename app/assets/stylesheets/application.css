@@ -10,6 +10,13 @@ body {
   color: var(--ink-faint);
 }
 
+/* A form's button until the answer comes, like .btn:disabled in 01-buttons.css. */
+.btn[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 /* Leaves room for the bar above what the keyboard reaches. Not for what is in the bar: the page would jump. */
 :focus-visible:not(.navbar-bar *) { scroll-margin-top: calc(var(--navbar-height) + var(--space-4)); }
 
