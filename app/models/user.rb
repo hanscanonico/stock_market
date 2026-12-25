@@ -35,10 +35,6 @@ class User < ApplicationRecord
     devise_mailer.public_send(notification, self, *).deliver_later
   end
 
-  def ordered_block_keys
-    layout_preference&.ordered_keys || UserLayoutPreference::DEFAULT_BLOCK_ORDER
-  end
-
   def chart_preference_for(asset)
     chart_preferences.where(asset_id: [asset.id, nil])
                      .order(Arel.sql("asset_id NULLS LAST"))
