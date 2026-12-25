@@ -30,6 +30,14 @@ RSpec.describe "The look of a price chart", :js do
     expect(name_under_the_pointer("2026-12-01")).to eq("Tue, Dec 1, 2026")
   end
 
+  it "names a new year under its first mark, even after its first session", :aggregate_failures do
+    open_chart("/instruments/AAPL", start_date: "2025-12-20", end_date: "2026-01-20")
+    expect(marks).to eq(["Dec 22", "Dec 29", "Jan 5 2026", "Jan 12", "Jan 19"])
+
+    open_chart("/instruments/AAPL", start_date: "2025-10-20", end_date: "2026-02-13")
+    expect(marks).to eq(["Oct 20", "Nov 3", "Nov 17", "Dec 1", "Dec 15", "Dec 29", "Jan 12 2026", "Jan 26", "Feb 9"])
+  end
+
   it "writes its dates in French on a French page", :aggregate_failures do
     open_chart("/fr/instruments/AAPL", range: "6m")
 
