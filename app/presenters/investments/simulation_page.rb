@@ -171,7 +171,6 @@ module Investments
 
       decimals = result[:final_value] < WHOLE_FROM ? 2 : 0
       Charts::NumberFormat.money(asset.currency_or_usd, decimals: decimals..decimals)
-                          .merge(currencyDisplay: "narrowSymbol")
     end
 
     def find_asset(param)

@@ -35,6 +35,15 @@ RSpec.describe "Figures on the French pages", :js do
     expect(read_price_chart("chart.scales.y.ticks.map((tick) => tick.label)")).to all(match(/\A\d+\u202F000\u00A0\$\z/))
   end
 
+  it "names a currency on the chart as in the text" do
+    priced(create(:foreign_exchange, symbol: "EURCAD=X", currency: "CAD"), [3, 2, 1].map { it.days.ago.to_date }, [1.61, 1.63, 1.62])
+    visit instrument_path("EURCAD=X", locale: :fr)
+
+    expect(find(".asset-price")).to have_text("1,6200 C$")
+    price_chart_id
+    expect(read_price_chart("chart.scales.y.ticks.map((tick) => tick.label)")).to all(end_with("\u00A0C$"))
+  end
+
   it "follows the language chosen without loading the chart's script again", :aggregate_failures do
     visit "/instruments/BTC-USD"
     price_chart_id

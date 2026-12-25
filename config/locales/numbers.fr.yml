@@ -10,3 +10,7 @@ fr:
     percentage:
       format:
         format: "%n\u00a0%"
+    # The English one: production falls back to it, tests do not.
+    precision:
+      format:
+        delimiter: ""

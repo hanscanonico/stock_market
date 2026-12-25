@@ -6,12 +6,10 @@ module Charts
     PERCENT = { style: "unit", unit: "percent" }.freeze
     PLAIN = {}.freeze
 
-    # In French, the browser would write "$US", "£GB" and "JPY".
-    SHORT_UNITS = %w[USD GBP JPY].freeze
-
+    # chart_figures.js writes +symbol+, the unit of the prices on the page, where a French browser would write "$US".
     def self.money(currency, decimals: 2..2)
-      { style: "currency", currency: currency, currencyDisplay: ("narrowSymbol" if SHORT_UNITS.include?(currency)),
-        minimumFractionDigits: decimals.min, maximumFractionDigits: decimals.max }.compact
+      { style: "currency", currency: currency, symbol: ApplicationHelper::CURRENCY_UNITS.fetch(currency, currency),
+        minimumFractionDigits: decimals.min, maximumFractionDigits: decimals.max }
     end
   end
 end

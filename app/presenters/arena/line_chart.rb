@@ -12,7 +12,7 @@ module Arena
       "claude_opus" => "#0F7A4D", "claude_sonnet" => "#3572C6", "claude_haiku" => "#C27A12",
       "random_monkey" => "#9A4FA8"
     }.freeze
-    MONEY = { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 }.freeze
+    MONEY = Charts::NumberFormat.money("USD", decimals: 0..0).freeze
     PERCENT = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }.freeze
 
     module_function

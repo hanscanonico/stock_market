@@ -165,7 +165,7 @@ RSpec.describe Investments::SimulationPage do
 
     it "has one unit on the chart's axis, unless there are two currencies", :aggregate_failures do
       formats = [page_for(french), page_for(french, american)].map { |page| page.chart_options.dig(:scales, :y, :ticks, :format) }
-      expect(formats).to match([include(style: "currency", currency: "EUR", currencyDisplay: "narrowSymbol"), {}])
+      expect(formats).to match([include(style: "currency", currency: "EUR", symbol: "€"), {}])
 
       expect(page_for(french, american).chart_units).to eq("MC.PA in €, AAPL in $")
       expect(I18n.with_locale(:fr) { page_for(french, american).chart_units }).to eq("MC.PA en €, AAPL en $")
