@@ -3,7 +3,7 @@
   <% if movers.empty? %>
     <p class="text-muted text-sm"><%= t("live_quotes.movers.lists.#{key}.none") %></p>
   <% else %>
-    <%= tag.div class: "assets-table-container instrument-list instrument-list-narrow", aria: { hidden: (true if movers.none?) } do %>
+    <%= tag.div class: "assets-table-container instrument-list instrument-list-narrow", aria: { hidden: (true if today.expected?) } do %>
       <table class="assets-table">
         <thead>
           <tr>

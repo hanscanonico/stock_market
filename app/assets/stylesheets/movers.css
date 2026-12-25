@@ -25,6 +25,13 @@
 
 .awaited-mover .text-xs { width: 8rem; }
 
+/* A second line would push down what follows, each time the companies change. */
+@media (min-width: 22.5em) and (max-width: 40em) {
+  .movers-today .instrument-name .truncate {
+    -webkit-line-clamp: 1;
+  }
+}
+
 .movers-today .asset-table-row:not(:has(.row-link)) {
   background: none;
   cursor: auto;

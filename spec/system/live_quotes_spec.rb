@@ -334,18 +334,19 @@ RSpec.describe "Live quotes", :js do
     end
 
     it "keeps their room until they come, on a computer, a tablet and a phone", :aggregate_failures do
-      companies = movers.map { it.with(name: "Mover Holdings") }
+      companies = movers.map { it.with(name: "Mover Bros. International Holdings, Inc.") }
       lists_height = "document.querySelector('.movers-today').offsetHeight"
 
-      [1400, 800, 390].each do |width|
+      [1400, 800, 390, 360].each do |width|
         Rails.cache.delete(LiveQuotes::MoversBoard::KEY)
         emulate_width(width)
         visit movers_path
-        expect(page).to have_css(".awaited-mover", count: 30)
+        expect(page).to have_css(".awaited-mover", count: 30).and have_text("Looking up the movers…")
         height = page.evaluate_script(lists_height)
 
         LiveQuotes::MoversBoard.write(market_movers(gainers: companies, losers: companies, most_traded: companies))
-        expect(page).to have_no_css(".awaited-mover").and have_css("#today-gainers tbody tr", text: "Mover Holdings", count: 10)
+        expect(page).to have_no_css(".awaited-mover").and have_css("#today-gainers tbody tr", text: "Mover Bros.", count: 10)
+        expect(page).to have_no_css(".movers-today [aria-hidden=true]")
         expect(page.evaluate_script(lists_height)).to be_within(1).of(height), "at #{width} pixels"
       end
     ensure
