@@ -87,6 +87,14 @@ RSpec.describe Asset do
     end
   end
 
+  describe ".spelled_otherwise" do
+    it "finds nothing for a symbol written as we hold it, or the page would redirect to itself" do
+      create(:stock, symbol: "AAPL")
+
+      expect(described_class.spelled_otherwise("AAPL")).to be_nil
+    end
+  end
+
   describe ".find_by_symbol!" do
     let!(:stock) { create(:stock, symbol: "TSLA") }
 

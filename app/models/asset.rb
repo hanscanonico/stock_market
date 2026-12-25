@@ -129,6 +129,14 @@ class Asset < ApplicationRecord
       find_by(symbol: sym) unless sym.to_s.include?("\0")
     end
 
+    # "aapl", "BRK.B", "VIX" or "EURUSD" for AAPL, BRK-B, ^VIX and EURUSD=X. Coins need their -USD: many share
+    # their letters with a stock, such as COMP or LINK.
+    def spelled_otherwise(sym)
+      symbol = sym.to_s.upcase(:ascii)
+      spellings = [symbol, symbol.tr(".", "-"), "^#{symbol}", "#{symbol}=X"].uniq - [sym]
+      spellings.lazy.filter_map { |spelling| find_by_symbol(SymbolsNames::Successors.current(spelling)) }.first
+    end
+
     def in_symbol_order(symbols)
       where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact
     end

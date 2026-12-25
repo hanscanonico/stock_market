@@ -68,6 +68,51 @@ RSpec.describe "Instrument URL canonicalization" do
     end
   end
 
+  context "with a symbol we hold under another spelling" do
+    before do
+      %w[AAPL BRK-B BNY MC.PA].each { |symbol| create(:stock, symbol: symbol) }
+      create(:foreign_exchange, symbol: "EURUSD=X")
+      create(:crypto, symbol: "BTC-USD")
+    end
+
+    {
+      "aapl" => "AAPL", "Aapl" => "AAPL", "brk.b" => "BRK-B", "BRK.B" => "BRK-B", "mc.pa" => "MC.PA", "bk" => "BNY",
+      "GSPC" => "%5EGSPC", "gspc" => "%5EGSPC", "eurusd" => "EURUSD=X", "cl=f" => "CL=F", "btc-usd" => "BTC-USD"
+    }.each do |typed, symbol|
+      it "redirects #{typed} to #{symbol}", :aggregate_failures do
+        get "/instruments/#{typed}"
+
+        expect(response).to have_http_status(:moved_permanently)
+        expect(response.location).to eq("http://www.example.com/instruments/#{symbol}")
+      end
+    end
+
+    it "keeps the locale, the rest of the path and the query string" do
+      get "/fr/instruments/brk.b/indicators/rsi?start_date=2024-01-01"
+
+      expect(response.location).to end_with("/fr/instruments/BRK-B/indicators/rsi?start_date=2024-01-01")
+    end
+
+    it "redirects the address of the chart too" do
+      get "/instruments/aapl/chart"
+
+      expect(response.location).to end_with("/instruments/AAPL/chart")
+    end
+
+    it "leaves letters outside the alphabet of symbols as they are" do
+      create(:stock, symbol: "IBM")
+      get "/instruments/%C4%B1bm"
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "doesn't guess the coin of a few letters, which can be a stock's as well" do
+      get "/instruments/BTC"
+
+      expect(response).to have_http_status(:not_found)
+    end
+  end
+
   ["%C3%A9t%C3%A9", "%00", "AAPL%00"].each do |symbol|
     context "with the unknown symbol #{symbol}" do
       it "answers with the page for wrong addresses, without a redirect" do
