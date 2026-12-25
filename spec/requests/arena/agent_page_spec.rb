@@ -35,6 +35,19 @@ RSpec.describe "Arena agent page" do
     end
   end
 
+  it "names the version of the model that played each finished round" do
+    claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "week")
+    { Date.new(2026, 12, 14) => "claude-opus-5-5", Date.new(2026, 12, 21) => "claude-opus-5-6" }.each do |monday, model|
+      create(:arena_round, agent: claude, horizon: "week", status: "settled", started_on: monday, ends_on: monday + 6,
+                           return_pct: 1, benchmark_return_pct: 0)
+      create(:arena_decision, agent: claude, as_of: monday, model: model)
+    end
+    get "/alpha-arena/#{claude.slug}"
+
+    expect(html.css("#track-record tbody td:first-child").map { |cell| cell.text.squish.tr("\u00a0", " ") })
+      .to eq(["Dec 21, 2026 Claude Opus 5.6", "Dec 14, 2026 Claude Opus 5.5"])
+  end
+
   it "stands where the leaderboard puts it, while the next day's closes arrive", :aggregate_failures do
     day = Date.new(2026, 12, 21)
     held = create(:stock, symbol: "HELD", currency: "USD")

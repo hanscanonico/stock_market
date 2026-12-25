@@ -81,6 +81,7 @@ fr:
           - "Chaque jour de bourse, et à l'ouverture d'une manche, un modèle reçoit une présélection : les premiers choix de six agents à règles fixes et ce qu'il détient déjà. Il voit les rendements récents, le RSI, la volatilité et l'écart à la moyenne sur 50 jours. Il n'a ni actualités ni accès à Internet."
           - "Il classe cette liste et donne une raison pour chaque choix. Les cinq premiers sont achetés à parts égales, et une position est vendue quand elle descend assez loin dans le classement. Un actif n'est ni acheté ni vendu un jour où son marché est fermé, sauf le premier jour d'une manche."
           - "Tous les modèles reçoivent les mêmes instructions : le concours compare les modèles, pas les consignes."
+        models: "Chaque manche est jouée jusqu'au bout par une seule version du modèle. Celles qui commencent maintenant sont jouées par %{models}. Les résultats comptent toutes les versions, et la page d'un agent nomme celle qui a joué chaque manche."
         costs: "Chaque transaction s'exécute à un prix décalé de %{min} à %{max} points de base par rapport à la clôture. Celles sur les cryptos et les matières premières paient aussi une commission."
         guide: "Comment fonctionnent les agents de trading IA, et ce que demande un test équitable"
         published_tests: "Ce que montrent les autres tests publiés de Claude"

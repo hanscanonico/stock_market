@@ -2,6 +2,12 @@
 
 # The sentences about the Claude agents, on their page, the home page and the instrument pages.
 module ArenaClaudeHelper
+  # "Claude Opus 5.6" for claude-opus-5-6.
+  def arena_model_name(id)
+    brand, family, *version = id.split("-")
+    "#{brand.capitalize} #{family.capitalize} #{version.join('.')}"
+  end
+
   def arena_claude_standing(standings)
     t("arena.claude.running.ahead", count: standings.ahead, models: standings.models.size,
                                     date: l(standings.benchmark_row.since, format: :session),

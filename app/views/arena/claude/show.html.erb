@@ -124,6 +124,7 @@
       <% t("arena.claude.how.points").each do |point| %>
         <li><%= point %></li>
       <% end %>
+      <li><%= t("arena.claude.how.models", models: @page.models.map { |id| arena_model_name(id) }.to_sentence) %></li>
       <li><%= t("arena.claude.how.costs", min: @page.slippage_range_bps.first, max: @page.slippage_range_bps.last) %></li>
     </ul>
     <p class="text-sm">

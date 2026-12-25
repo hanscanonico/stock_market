@@ -55,7 +55,7 @@ RSpec.describe Arena::ClaudeDecisionService do
       decision = described_class.call(agent: agent, as_of: as_of, client: client)
 
       expect(decision).to be_persisted
-      expect(decision).to have_attributes(status: "succeeded", model: "claude-opus-5-5", as_of: as_of,
+      expect(decision).to have_attributes(status: "succeeded", model: "claude-opus-5-6", as_of: as_of,
                                           rationale: "Owning the two strongest trends.",
                                           input_tokens: 1500, output_tokens: 250)
       expect(decision.picks).to eq([
@@ -67,8 +67,16 @@ RSpec.describe Arena::ClaudeDecisionService do
     it "asks the agent's model for schema-constrained JSON" do
       described_class.call(agent: agent, as_of: as_of, client: client)
 
-      expect(sent.sole).to include(model: "claude-opus-5-5")
+      expect(sent.sole).to include(model: "claude-opus-5-6")
       expect(sent.sole.dig(:output_config, :format_, :type)).to eq(:json_schema)
+    end
+
+    it "reads the last text, the one that follows the schema" do
+      message = reply({ picks: [{ symbol: "LEAD", reason: "Trend." }], rationale: "Trend." })
+      message.content.unshift(Anthropic::Models::TextBlock.new(text: "Here is my ranking.", citations: nil))
+      allow(messages_api).to receive(:create).and_return(message)
+
+      expect(described_class.call(agent: agent, as_of: as_of, client: client).picks.pluck("symbol")).to eq(["LEAD"])
     end
 
     it "stores only data dated on or before as_of in the input payload" do
@@ -144,7 +152,7 @@ RSpec.describe Arena::ClaudeDecisionService do
       expect(decision.input_payload["candidates"]).to be_present
       expect(Sentry).to have_received(:capture_exception)
         .with(instance_of(JSON::ParserError),
-              extra: hash_including(agent_slug: agent.slug, model: "claude-opus-5-5"))
+              extra: hash_including(agent_slug: agent.slug, model: "claude-opus-5-6"))
     end
 
     it "records a reply off the schema as failed" do
@@ -162,7 +170,7 @@ RSpec.describe Arena::ClaudeDecisionService do
       expect(decision).to have_attributes(status: "failed", input_tokens: nil,
                                           error_message: include("APIConnectionError"))
       expect(Sentry).to have_received(:capture_exception)
-        .with(error, extra: hash_including(agent_slug: agent.slug, model: "claude-opus-5-5",
+        .with(error, extra: hash_including(agent_slug: agent.slug, model: "claude-opus-5-6",
                                            error_class: "Anthropic::Errors::APIConnectionError"))
     end
 
@@ -203,6 +211,69 @@ RSpec.describe Arena::ClaudeDecisionService do
     end
   end
 
+  context "with a reply that broke the schema" do
+    let(:whole) { reply({ picks: [{ symbol: "LEAD", reason: "Trend." }], rationale: "Trend." }) }
+    let(:broken) { reply('{"picks": [', stop_reason: "schema_enforcement_failed") }
+
+    def decision = described_class.call(agent: agent, as_of: as_of, client: client)
+
+    it "asks once more, and counts the tokens of both", :aggregate_failures do
+      allow(messages_api).to receive(:create).and_return(broken, whole)
+
+      expect(decision).to have_attributes(status: "succeeded", input_tokens: 3000, output_tokens: 500)
+      expect(messages_api).to have_received(:create).twice
+    end
+
+    it "keeps the tokens of the first one if the second can't be sent" do
+      replies = [broken]
+      allow(messages_api).to receive(:create) { replies.shift || raise(api_status_error(529, "overloaded_error", "overloaded")) }
+
+      expect(decision).to have_attributes(status: "failed", input_tokens: 1500, output_tokens: 250)
+    end
+
+    it "gives up after the second one", :aggregate_failures do
+      allow(messages_api).to receive(:create).and_return(broken)
+
+      expect(decision).to have_attributes(status: "failed", error_message: include("schema_enforcement_failed"))
+      expect(messages_api).to have_received(:create).twice
+    end
+  end
+
+  context "with a round opened by an earlier model" do
+    let(:as_of) { Date.new(2026, 12, 23) }
+    let(:monday) { Date.new(2026, 12, 21) }
+
+    before { stub_reply({ picks: [{ symbol: "LEAD", reason: "Trend." }], rationale: "Trend." }) }
+
+    def model_asked
+      recorded = described_class.call(agent: agent, as_of: as_of, client: client).model
+      sent.sole[:model].tap { |model| expect(recorded).to eq(model) }
+    end
+
+    def open_round(started_on) = create(:arena_round, agent: agent, started_on: started_on, ends_on: started_on.end_of_week)
+
+    it "asks that model until the round ends" do
+      open_round(monday)
+      create(:arena_decision, agent: agent, as_of: monday, model: "claude-opus-5-5")
+
+      expect(model_asked).to eq("claude-opus-5-5")
+    end
+
+    it "asks the current model for the next round" do
+      open_round(monday - 7)
+      create(:arena_decision, agent: agent, as_of: monday - 7, model: "claude-opus-5-5")
+
+      expect(model_asked).to eq("claude-opus-5-6")
+    end
+
+    it "leaves a model that never answered" do
+      open_round(monday)
+      create(:arena_decision, agent: agent, as_of: monday, model: "claude-opus-4-1", status: "failed")
+
+      expect(model_asked).to eq("claude-opus-5-6")
+    end
+  end
+
   context "with a decision already recorded for the day" do
     it "returns it without calling the API again" do
       stub_reply({ picks: [{ symbol: "LEAD", reason: "Trend." }], rationale: "Trend." })
@@ -223,7 +294,7 @@ RSpec.describe Arena::ClaudeDecisionService do
       described_class.call(agent: agent, as_of: as_of, client: client)
       described_class.call(agent: haiku, as_of: as_of, client: client)
 
-      expect(sent.pluck(:model)).to eq(%w[claude-opus-5-5 claude-haiku-5-5])
+      expect(sent.pluck(:model)).to eq(%w[claude-opus-5-6 claude-haiku-5-5])
       expect(sent.map { |params| params.except(:model) }.uniq.size).to eq(1)
     end
   end

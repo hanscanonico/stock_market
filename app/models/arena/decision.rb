@@ -15,6 +15,13 @@ module Arena
 
     scope :newest_first, -> { order(as_of: :desc, id: :desc) }
 
+    # { round => the model that opened it }, for rounds of one agent. A model that never answered opened nothing, so
+    # that one which can't be reached doesn't keep a round.
+    def self.models_of(rounds)
+      answers = status_succeeded.order(:as_of).pluck(:as_of, :model)
+      rounds.index_with { |round| answers.find { |as_of, _| round.days.cover?(as_of) }&.last }.compact
+    end
+
     def pick_asset_ids
       picks.pluck("asset_id")
     end

@@ -314,7 +314,7 @@ RSpec.describe "Alpha Arena" do
         expect(page).to have_text(I18n.t("arena.agent.decisions.title"))
         expect(page).to have_link("NVDA", href: instrument_path(symbol: "NVDA"))
         expect(page).to have_text("Leads its peers.")
-        expect(page).to have_text("claude-opus-5-5")
+        expect(page).to have_text("Claude Opus 5.5")
         expect(page.text.index("Chasing semiconductor strength.")).to be < page.text.index("Older call.")
       end
     end

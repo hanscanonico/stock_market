@@ -1,7 +1,7 @@
 <article class="card">
   <div class="flex flex-between flex-wrap gap-2 mb-2">
     <h3 class="font-mono text-base font-semibold m-0"><%= title %></h3>
-    <span class="text-xs text-muted font-mono"><%= decision.model %></span>
+    <span class="text-xs text-muted"><%= arena_model_name(decision.model) %></span>
   </div>
 
   <% if decision.status_succeeded? %>

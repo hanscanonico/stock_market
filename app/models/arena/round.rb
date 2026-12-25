@@ -52,6 +52,8 @@ module Arena
         starting_cash: STARTING_CASH, cash_balance: STARTING_CASH, status: "open" }
     end
 
+    def days = started_on..ends_on
+
     def return_pct_at(value)
       return nil if value.nil? || starting_cash.to_d.zero?
 
