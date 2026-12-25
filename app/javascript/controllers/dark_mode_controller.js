@@ -1,6 +1,8 @@
 import { Controller } from "@hotwired/stimulus"
 
 const KEY = "theme"
+const CONTRAST_THEME = matchMedia("(forced-colors: active)")
+const DARK_SYSTEM = matchMedia("(prefers-color-scheme: dark)")
 
 // shared/_theme.html.erb reads the choice again before each page is painted.
 export default class extends Controller {
@@ -8,6 +10,14 @@ export default class extends Controller {
 
   connect() {
     this.#show()
+    this.system = new AbortController()
+    for (const query of [CONTRAST_THEME, DARK_SYSTEM]) {
+      query.addEventListener("change", (event) => this.follow(event), { signal: this.system.signal })
+    }
+  }
+
+  disconnect() {
+    this.system.abort()
   }
 
   toggle() {
@@ -15,12 +25,12 @@ export default class extends Controller {
     this.#keep()
   }
 
-  // The choice made in another tab, or since the browser put this page aside.
+  // The choice made in another tab, by the system, or since the browser put this page aside.
   follow({ key }) {
     if (key && key !== KEY) return
 
     try {
-      this.#paint(localStorage.getItem(KEY) === "dark")
+      this.#paint(CONTRAST_THEME.matches ? DARK_SYSTEM.matches : localStorage.getItem(KEY) === "dark")
     } catch {
       // Without storage there is nothing to follow.
     }

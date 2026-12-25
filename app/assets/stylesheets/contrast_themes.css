@@ -1,0 +1,60 @@
+/* A contrast theme of the system replaces the colours and drops the shadows: what only these told apart is drawn again.
+ * ":root" puts these rules above those of the files loaded later. */
+@media screen and (forced-colors: active) {
+  :root :is(
+    .btn-outline.active,
+    .category-pill-active,
+    .chart-period[aria-pressed="true"],
+    .returns-cell[aria-current],
+    .tab-link[aria-current],
+    .pagy a[aria-current="page"],
+    .arena-template[aria-current],
+    .quick-search-option[aria-selected="true"],
+    .ts-wrapper .ts-dropdown .option.active,
+    .indicator-chip :checked + .indicator-chip-face
+  ) {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+    outline-color: HighlightText;
+    outline-offset: calc(-2 * var(--border-width-2));
+  }
+
+  :root :is(.returns-cell[aria-current], .arena-template[aria-current], .quick-search-option[aria-selected="true"]) * {
+    color: inherit;
+  }
+
+  /* Its darker border is all that a field has to show the focus. */
+  :root :is(.form-input:focus, .form-select:focus, .form-textarea:focus, .ts-wrapper.focus .ts-control) {
+    outline: var(--border-width-2) solid Highlight;
+  }
+
+  /* Still a disc and a ring. */
+  :root .compared-mark::before {
+    forced-color-adjust: none;
+    border-color: currentColor;
+    background: currentColor;
+    color: CanvasText;
+  }
+
+  :root .compared-mark + .compared-mark::before { background: none; }
+
+  :root .returns-cell[aria-current] .compared-mark::before { color: HighlightText; }
+
+  :root .navbar-links .navbar-link.active { border-color: Highlight; }
+
+  :root .navbar-link.active::after {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  :root .price-range-track {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+
+  :root .price-range-track::after { background: Highlight; }
+
+  :root [data-controller="dark-mode"] { display: none; }
+}
