@@ -61,7 +61,7 @@ RSpec.describe "Labels in the language of the page" do
       expect(texts("main label")).to eq(["E-mail", "Mot de passe", "Rester connecté"])
 
       visit new_user_registration_path
-      expect(texts("main .form-group label")).to eq(["E-mail", "Mot de passe", "Confirmation du mot de passe"])
+      expect(texts("main .form-group label")).to eq(["E-mail", "Mot de passe"])
     end
   end
 

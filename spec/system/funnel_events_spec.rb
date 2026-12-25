@@ -66,7 +66,7 @@ RSpec.describe "Funnel events", :js do
 
   def sign_up(email, before_submit: nil)
     visit new_user_registration_path
-    fill_in_fields(user_email: email, user_password: "password123", user_password_confirmation: "password123")
+    fill_in_fields(user_email: email, user_password: "password123")
     before_submit&.call
     click_button I18n.t("devise.registrations.new.sign_up_button")
     expect(page).to have_no_current_path(new_user_registration_path)

@@ -38,6 +38,19 @@ RSpec.describe ApplicationFormBuilder do
       .to eq(fields_of(PriceAlert.new, &fields).native.at_css("form").inner_html)
   end
 
+  it "draws a password with a button to show it, and the reason under both", :aggregate_failures do
+    form = fields_of(User.new(password: "abc").tap(&:validate)) { |f| f.password_field(:password, class: "form-input") }
+
+    expect(form).to have_css(".password-field > input.form-input.is-invalid[type=password][spellcheck=false][autocapitalize=none] + button[type=button]")
+    expect(form.find(".password-field + p#user_password_error").text).to eq("Password is too short (minimum 6 characters)")
+  end
+
+  it "names the password that a button shows, and keeps the data given to its field" do
+    form = fields_of(User.new) { |f| f.password_field(:current_password, data: { kept: "yes" }) }
+
+    expect(form).to have_css("input[data-kept=yes][data-password-field-target=field] + button", text: "current password")
+  end
+
   it "draws the fields of a form without a record" do
     expect(helper.form_with(url: "/", builder: described_class) { |f| f.email_field(:email) + f.select(:sort, ["name"]) })
       .to include('type="email"', "<option").and(satisfy { |html| html.exclude?("form-error") })

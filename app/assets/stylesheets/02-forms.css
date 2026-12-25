@@ -241,6 +241,7 @@
 
 .input-group .form-input {
   flex: 1;
+  min-width: 0;
   border-radius: 0;
 }
 
@@ -248,8 +249,14 @@
   border-radius: var(--input-border-radius) 0 0 var(--input-border-radius);
 }
 
-.input-group .form-input:last-child {
+.input-group .form-input:last-child,
+.input-group > .btn {
   border-radius: 0 var(--input-border-radius) var(--input-border-radius) 0;
+}
+
+.input-group > .btn {
+  border-color: var(--input-border-color);
+  border-left: 0;
 }
 
 .input-group-addon {

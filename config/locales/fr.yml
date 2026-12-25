@@ -765,6 +765,13 @@ fr:
     asset_picker:
       placeholder: "Nom ou symbole"
       none_found: "Aucun résultat"
+    password_field:
+      show: "Afficher"
+      hide: "Masquer"
+      password: "le mot de passe"
+      current_password: "le mot de passe actuel"
+      shown: "Votre mot de passe est affiché"
+      hidden: "Votre mot de passe est masqué"
     share_button:
       label: "Partager"
       copied: "Copié !"
@@ -884,18 +891,13 @@ fr:
         sign_up_button: "S'inscrire"
         have_account: "Vous avez déjà un compte ?"
         sign_in: "Se connecter"
-        password_hint: "(%{length} caractères minimum)"
-        password_placeholder: "Créer un mot de passe"
-        password_confirmation_placeholder: "Confirmer votre mot de passe"
         spam_notice: "Vérifiez votre dossier spam si vous ne recevez pas l'e-mail de confirmation dans les prochaines minutes."
       edit:
         title: "Paramètres du compte"
         subtitle: "Gérez les détails de votre compte"
         change_password: "Changer le mot de passe"
         change_password_hint: "Laisser vide si vous ne souhaitez pas le changer"
-        new_password: "Nouveau mot de passe"
-        confirm_new_password: "Confirmer le nouveau mot de passe"
-        current_password_hint: "(requis pour sauvegarder les modifications)"
+        current_password_hint: "Nécessaire pour sauvegarder les modifications"
         save_button: "Sauvegarder"
         back: "← Retour à l'accueil"
         pending_confirmation: "En attente de confirmation pour :"
@@ -917,11 +919,8 @@ fr:
       edit:
         title: "Nouveau mot de passe"
         subtitle: "Choisissez un nouveau mot de passe"
-        new_password: "Nouveau mot de passe"
-        confirm_new_password: "Confirmer le nouveau mot de passe"
         submit: "Changer mon mot de passe"
         back: "← Retour à la connexion"
-        password_hint: "(%{length} caractères minimum)"
     confirmations:
       new:
         title: "Renvoyer la confirmation"
@@ -935,12 +934,10 @@ fr:
         submit: "Renvoyer les instructions de déverrouillage"
         back: "← Retour à la connexion"
     shared:
+      new_password: "Nouveau mot de passe"
+      password_hint: "Au moins %{length} caractères"
       placeholders:
         email: "vous@exemple.com"
-        password: "Votre mot de passe"
-        new_password: "Nouveau mot de passe"
-        confirm_new_password: "Confirmez le nouveau mot de passe"
-        current_password: "Votre mot de passe actuel"
 
   arena:
     title: "Alpha Arena"
@@ -1503,7 +1500,6 @@ fr:
         current_password: "Mot de passe actuel"
         email: "E-mail"
         password: "Mot de passe"
-        password_confirmation: "Confirmation du mot de passe"
         remember_me: "Rester connecté"
       indicator_alert:
         cooldown_hours: "Le temps entre deux alertes"

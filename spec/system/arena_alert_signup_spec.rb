@@ -24,7 +24,6 @@ RSpec.describe "A stranger setting an alert from a tested strategy" do
 
     expect(page).to have_text("It will be waiting for you.")
     fill_in_credentials
-    fill_in "user_password_confirmation", with: password
     perform_enqueued_jobs { click_button I18n.t("devise.registrations.new.sign_up_button") }
 
     link = Capybara.string(ActionMailer::Base.deliveries.last.body.decoded).find("a[href*='confirmation_token']")[:href]

@@ -1,9 +1,19 @@
 # frozen_string_literal: true
 
 class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
-  %i[text_field email_field password_field number_field].each do |field|
+  # Once shown, a password must neither be corrected nor sent to a spelling service.
+  LEFT_AS_TYPED = { autocapitalize: "none", autocorrect: "off", spellcheck: false }.freeze
+
+  %i[text_field email_field number_field].each do |field|
     define_method(field) do |attribute, options = {}|
       with_reasons(attribute, options) { |marked| super(attribute, marked) }
+    end
+  end
+
+  def password_field(attribute, options = {})
+    options = { **LEFT_AS_TYPED, **options, data: { **options.fetch(:data, {}), password_field_target: "field" } }
+    with_reasons(attribute, options) do |marked|
+      @template.render("shared/password_field", input: super(attribute, marked), attribute: attribute)
     end
   end
 
@@ -32,9 +42,9 @@ class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
     @template.safe_join([yield(marked(options, id)), @template.tag.p(text, id: id, class: "form-error")])
   end
 
-  # An asset left out is an error on "asset", for a field named "asset_id".
+  # An asset left out is an error on "asset", for a field named "asset_id". A confirmation has no field of its own.
   def errors_on(attribute)
-    names = [attribute.to_s, attribute.to_s.delete_suffix("_id")]
+    names = [attribute.to_s, attribute.to_s.delete_suffix("_id"), "#{attribute}_confirmation"]
     errors.select { |error| names.include?(error.attribute.to_s) }
   end
 

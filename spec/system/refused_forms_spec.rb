@@ -19,9 +19,10 @@ RSpec.describe "A refused form", :js do
   it "takes the reader to the field to correct, far down the page", :aggregate_failures do
     visit edit_user_registration_path
     expect(page).to have_css("#user_email:focus")
+    fill_in "Current password", with: "wrong"
     click_button "Save changes"
 
-    expect(page).to have_css("#user_current_password[aria-invalid=true]:focus + .form-error", text: "Enter your current password")
+    expect(page).to have_css("#user_current_password[aria-invalid=true]:focus").and have_css(".password-field + .form-error", text: "This isn't your current password")
     expect(place_of("#user_current_password")["top"]).to be > place_of(".navbar")["bottom"]
     expect(place_of("#user_current_password_error")["bottom"]).to be < window_height
   end
