@@ -30,7 +30,7 @@ RSpec.describe "Where the indexes stand now" do
   it "shows them on /latest-sessions, and asks for their prices", :aggregate_failures do
     get "/latest-sessions", headers: { "Sec-Fetch-Dest" => "document" }
 
-    expect(levels.first).to eq("11,400.00 Close Dec 22, 2026 ▼ −5.00% 5.0% below the record close of Dec 21, 2026")
+    expect(levels.first).to eq("11,400.00 Close Dec 22 ▼ −5.00% 5.0% below the record close of Dec 21, 2026")
     expect(followed).to start_with("/live-indexes?symbols=").and include("%5EGSPC", "%5EFCHI")
     expect(enqueued_jobs.sole["arguments"].first).to contain_exactly("^GSPC", "^FCHI")
   end
@@ -113,7 +113,7 @@ RSpec.describe "Where the indexes stand now" do
   it "stays at the closes with the switch off", :aggregate_failures do
     Flipper.disable(:live_quotes)
     get "/record-highs"
-    expect(levels.first).to start_with("11,400.00 Close Dec 22, 2026")
+    expect(levels.first).to start_with("11,400.00 Close Dec 22")
     expect(followed).to be_nil
 
     ask

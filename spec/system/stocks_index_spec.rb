@@ -19,7 +19,7 @@ RSpec.describe "Stocks Index" do
       expect(page).to have_css("th", text: "Name")
       expect(page).to have_css("th", text: "Category")
       expect(page).to have_css("th", text: "Price")
-      expect(page).to have_css("th", text: "Daily Change")
+      expect(page).to have_css("th", text: "Daily change")
     end
 
     it "displays stock data in table rows" do

@@ -23,13 +23,13 @@ RSpec.describe "Sorting the instrument list by daily change" do
       visit "/instruments?category=stock"
       expect(symbols).to eq(%w[AAA BBB CCC])
 
-      click_sort "Daily Change, largest rises first"
+      click_sort "Daily change, largest rises first"
       expect(symbols).to eq(%w[CCC AAA BBB])
-      expect(page).to have_css("th[aria-sort='descending']", text: "Daily Change")
+      expect(page).to have_css("th[aria-sort='descending']", text: "Daily change")
 
-      click_sort "Daily Change, largest falls first"
+      click_sort "Daily change, largest falls first"
       expect(symbols).to eq(%w[BBB AAA CCC])
-      expect(page).to have_css("th[aria-sort='ascending']", text: "Daily Change")
+      expect(page).to have_css("th[aria-sort='ascending']", text: "Daily change")
 
       click_sort "Symbol, alphabetical order"
       expect(symbols).to eq(%w[AAA BBB CCC])
@@ -126,7 +126,7 @@ RSpec.describe "Sorting the instrument list by daily change" do
 
     it "opens the sorted list from the home page, under its own title", :aggregate_failures do
       visit "/"
-      click_sort "Daily Change, largest rises first"
+      click_sort "Daily change, largest rises first"
 
       expect(page).to have_css("tbody tr:first-child", text: "FUND").and have_no_css(".home-hero")
       expect(page).to have_current_path("/instruments?category=all&sort=rises")
@@ -151,7 +151,7 @@ RSpec.describe "Sorting the instrument list by daily change" do
       visit "/instruments"
       expect(page).to have_title(I18n.t("seo.instruments.title"))
 
-      click_sort "Daily Change, largest rises first"
+      click_sort "Daily change, largest rises first"
       expect(page).to have_css("th[aria-sort='descending']")
       expect(page).to have_title(I18n.t("seo.instruments.title"))
     end
@@ -163,7 +163,7 @@ RSpec.describe "Sorting the instrument list by daily change" do
       page.active_element.send_keys("s")
       expect(page).to have_field("search", with: "names")
 
-      { "Daily Change, largest rises first" => "sort-by-change", "Symbol, alphabetical order" => "sort-by-change" }.each do |title, focused|
+      { "Daily change, largest rises first" => "sort-by-change", "Symbol, alphabetical order" => "sort-by-change" }.each do |title, focused|
         find_link(title).send_keys(:enter)
         expect(page).to have_no_link(title)
         expect(page).to have_css("##{focused}:focus")
@@ -183,7 +183,7 @@ RSpec.describe "Sorting the instrument list by daily change" do
           window.answer = event.detail.resume
         }, { once: true })
       JS
-      find_link("Daily Change, largest rises first").send_keys(:enter)
+      find_link("Daily change, largest rises first").send_keys(:enter)
       fill_in "search", with: "fun"
       execute_script("answer()")
       expect(page).to have_css("th[aria-sort='descending']").and have_field("search", with: "fun", focused: true)
@@ -198,7 +198,7 @@ RSpec.describe "Sorting the instrument list by daily change" do
         const field = () => document.getElementById("search")
         addEventListener("turbo:frame-render", () => field().focus(), { capture: true, once: true })
       JS
-      click_sort "Daily Change, largest rises first"
+      click_sort "Daily change, largest rises first"
       expect(page).to have_css("th[aria-sort='descending']").and have_field("search", focused: true)
     end
 

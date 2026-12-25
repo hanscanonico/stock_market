@@ -41,7 +41,7 @@ RSpec.describe "Markets today" do
 
     expect(html.css("main h2").map(&:text)).to eq(["US indexes", "S&P 500 sectors", "Indexes outside the US", "Treasury yields", "Commodities", "The dollar", "Crypto"])
     expect(rows("us_indexes")).to eq([["S&P 500 ^GSPC", "102.50 Live", "▲ +2.50%"]])
-    expect(rows("world")).to eq([["FTSE 100, London ^FTSE", "100.00 Close Dec 22, 2026", "▲ +1.50%"]])
+    expect(rows("world")).to eq([["FTSE 100, London ^FTSE", "100.00 Close Dec 22", "▲ +1.50%"]])
     expect(rows("commodities")).to eq([["Gold GC=F", "$97.00 Delayed", "▼ -3.00%"]])
     expect(rows("yields")).to eq([["10 years ^TNX", "5.02% Live", "▲ +0.01 pt"]])
     expect(html.text).to include("Prices follow the markets while they are open.")
@@ -160,14 +160,14 @@ RSpec.describe "Markets today" do
     get "/fr/markets-today"
 
     expect(html.at_css("h1").text).to eq("Les marchés du jour")
-    expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100.00 Clôture 22 décembre 2026", "▲ +1.50%"]])
+    expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100.00 Clôture 22 déc.", "▲ +1.50%"]])
   end
 
   it "shows daily closes with the switch off", :aggregate_failures do
     Flipper.disable(:live_quotes)
     get "/markets-today"
 
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$100.00 Close Dec 22, 2026", "▲ +1.50%"]])
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$100.00 Close Dec 22", "▲ +1.50%"]])
     expect(html.at_css("#live_list")).to be_nil
     expect(html.text).to include("Prices are daily closes")
   end

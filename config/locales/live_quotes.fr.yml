@@ -8,7 +8,8 @@ fr:
       daily: "Clôture %{date}"
     pause: "Arrêter l'actualisation"
     resume: "Reprendre l'actualisation"
-    short_date: "%-d %b"
+    short_date: "%-d %b"
+    short_date_and_year: "%-d %b %Y"
     tab:
       live: "%{price} %{change} %{name}"
       delayed: "%{price} %{change} %{name} (différé)"

@@ -10,7 +10,7 @@
       <% if (live = now&.price_of(row.symbol)) %>
         <%= render "live_quotes/price_state", live: live %>
       <% elsif now %>
-        <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(row.last_date, format: :session)) %></span>
+        <span class="asset-table-price-date"><%= listed_close(row.last_date) %></span>
       <% end %>
     </td>
   <% end %>

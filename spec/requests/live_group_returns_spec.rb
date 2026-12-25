@@ -52,7 +52,7 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("RNO.PA", price: 180.0))
     get "/cac-40-stocks"
 
-    expect(table.first).to eq(["L'Oréal S.A.", "€120.00 Close Dec 22, 2026", "+20.0%", "+33.3%", "+50%", "—"])
+    expect(table.first).to eq(["L'Oréal S.A.", "€120.00 Close Dec 22", "+20.0%", "+33.3%", "+50%", "—"])
   end
 
   it "refreshes the rows and their summary", :aggregate_failures do
@@ -104,7 +104,7 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("OR.PA", price: 126.0, at: Time.utc(2026, 12, 23, 16, 35)))
     get "/cac-40-stocks"
 
-    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€126.00 +5.00% Close Dec 23, 2026", "+26.0%"])
+    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€126.00 +5.00% Close Dec 23", "+26.0%"])
     expect(html.at_css("main").text).to include("The order is that of the close of Dec 22, 2026.")
   end
 
@@ -116,15 +116,15 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("OR.PA", price: 126.0, at: Time.utc(2026, 12, 23, 16, 35)), paris("RNO.PA", price: 114.0, at: Time.utc(2026, 12, 23, 16, 35)))
     get "/cac-40-stocks"
 
-    expect(table.map { |row| row.first(3) }).to eq([["L'Oréal S.A.", "€126.00 +5.00% Close Dec 23, 2026", "+26.0%"],
-                                                    ["Renault S.A.", "€114.00 −5.00% Close Dec 23, 2026", "−28.8%"]])
+    expect(table.map { |row| row.first(3) }).to eq([["L'Oréal S.A.", "€126.00 +5.00% Close Dec 23", "+26.0%"],
+                                                    ["Renault S.A.", "€114.00 −5.00% Close Dec 23", "−28.8%"]])
   end
 
   it "waits for the closes to follow a split before it counts the day" do
     publish(paris("OR.PA", price: 61.0, previous_close: 60.0))
     get "/cac-40-stocks"
 
-    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 Close Dec 22, 2026", "+20.0%"])
+    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 Close Dec 22", "+20.0%"])
   end
 
   describe "the S&P 500 sectors" do

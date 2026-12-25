@@ -37,7 +37,7 @@ RSpec.describe "The largest moves of a stock at its current price" do
     get "/best-and-worst-days/TSLA", headers: { "Sec-Fetch-Dest" => "document" }
 
     page = response.parsed_body
-    expect(page.at_css("[id^=index_now_]").text.squish).to include("$#{format('%.2f', last)} Close Dec 22, 2026")
+    expect(page.at_css("[id^=index_now_]").text.squish).to include("$#{format('%.2f', last)} Close Dec 22")
     expect(page.at_css("[id^=study_now_]").text).to be_blank
     expect(page.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-record-days/TSLA")
     expect(enqueued_jobs.sole["arguments"].first).to eq(["TSLA"])

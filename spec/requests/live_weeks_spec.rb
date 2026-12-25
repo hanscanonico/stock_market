@@ -42,7 +42,7 @@ RSpec.describe "Five days of prices" do
     expect(html.css(".day-chart-day").pluck("x1")).to eq(["180.0"])
     expect(html.at_css(".day-chart-caption").text.squish).to eq("Dec 22 First price shown Dec 23")
     expect(html.at_css(".chart-periods .positive").text.squish).to eq("+2.50% over 5 days")
-    expect(html.at_css("svg")["aria-label"]).to eq("Price over five days of trading: from $100.00 on Dec 22 to $102.50")
+    expect(html.at_css("svg")["aria-label"]).to eq("Price over five days of trading: from $100.00 on Dec\u00A022 to $102.50")
     expect(response.headers["X-Next-Update"]).to eq("15")
   end
 

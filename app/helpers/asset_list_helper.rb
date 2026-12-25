@@ -14,8 +14,8 @@ module AssetListHelper
 
   def change_sort_header(order, path, turbo_frame)
     column = t("assets.index.table.daily_change")
-    mark = tag.span(SORT_MARKS.fetch(order.sort, "↕"), class: "sort-mark", aria: { hidden: true })
-    link = sort_link(safe_join([column, mark], " "), path,
+    mark = tag.span(SORT_MARKS.fetch(order.sort, "↕"), aria: { hidden: true })
+    link = sort_link(safe_join([column, mark], "\u00A0"), path,
                      id: "sort-by-change", title: t("assets.index.sort.#{order.next_sort}", column: column),
                      data: { turbo_frame: turbo_frame, keep_focus_target: "fallback" })
     tag.th(link, scope: "col", aria: { sort: ARIA_SORTS.fetch(order.sort, "none") })

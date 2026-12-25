@@ -7,7 +7,7 @@
       <span class="text-xs <%= change_direction(live.change) %>"><%= article_percent(live.change, precision: 2) %></span>
       <%= render "live_quotes/price_state", live: live %>
     <% elsif page.now %>
-      <span class="asset-table-price-date"><%= t("assets.index.price_close", date: l(page.session_date, format: :session)) %></span>
+      <span class="asset-table-price-date"><%= listed_close(page.session_date) %></span>
     <% end %>
   </td>
   <% row.returns.each do |period, change| %>

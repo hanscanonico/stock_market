@@ -44,7 +44,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     expect(rows("sectors")).to eq([["Energy XLE", "$56.00 Live", "▲ +12.0%"], ["Technology XLK", "$204.00 Live", "▲ +2.0%"]])
     expect(rows("yields")).to eq([["10 years ^TNX", "4.96% Live", "▲ +0.80 pts"]])
     expect(rows("commodities")).to eq([["Gold GC=F", "$3,630.00 Delayed", "▲ +21.0%"]])
-    expect(rows("bonds")).to eq([["All investment-grade bonds AGG", "$106.00 Close Dec 22, 2026", "▲ +6.0%"]])
+    expect(rows("bonds")).to eq([["All investment-grade bonds AGG", "$106.00 Close Dec 22", "▲ +6.0%"]])
     expect(html.at_css("main").text.squish).to include(
       "From the close of Dec 31, 2025. Prices follow the markets while they are open. The others are daily closes, with their date.",
       "The S&P 500 returned +10.0% with dividends, US bonds +6.0%, gold +21.0% and bitcoin −40.0%."
@@ -75,7 +75,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(live_quote("XLK", price: 122.0, previous_close: 120.0))
     get "/markets/2026"
 
-    expect(rows("sectors").first).to eq(["Technology XLK", "$240.00 Close Dec 22, 2026", "▲ +20.0%"])
+    expect(rows("sectors").first).to eq(["Technology XLK", "$240.00 Close Dec 22", "▲ +20.0%"])
   end
 
   it "counts a currency from the close the year ends at, not from a lone weekend quote", :aggregate_failures do
@@ -84,7 +84,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     seed_asset_values(euro, closes.keys) { |date, _i| { close: closes[date] } }
     euro.refresh_price_cache!
     get "/markets/2026"
-    expect(rows("currencies").sole.drop(1)).to eq(["1.1000 Close Dec 18, 2026", "▲ +10.0%"])
+    expect(rows("currencies").sole.drop(1)).to eq(["1.1000 Close Dec 18", "▲ +10.0%"])
 
     publish(live_quote("EURUSD=X", price: 1.12, previous_close: 1.12))
     get "/markets/2026"
@@ -101,7 +101,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(*symbols.map { |symbol| live_quote(symbol, price: 117.0, extended: evening, **session) })
     refresh
     expect(response.headers["X-Next-Update"]).to eq("300")
-    expect(refreshed_rows("bonds").sole[1]).to eq("$117.00 Close Dec 23, 2026")
+    expect(refreshed_rows("bonds").sole[1]).to eq("$117.00 Close Dec 23")
   end
 
   it "names the start of a group that began on another day" do
@@ -162,7 +162,7 @@ RSpec.describe "The markets of the period under way at current prices" do
 
     expect(html.css("section h2").size).to eq(6)
     expect(rows("us_stocks").sole.last).to eq("▲ +1.0%")
-    expect(rows("sectors")).to eq([["Technology XLK", "$244.80 Close Dec 1, 2026", "▲ +2.0%"], ["Energy XLE", "$55.00 Close Nov 30, 2026", "0.0%"]])
+    expect(rows("sectors")).to eq([["Technology XLK", "$244.80 Close Dec 1", "▲ +2.0%"], ["Energy XLE", "$55.00 Close Nov 30", "0.0%"]])
     expect(html.at_css("#market_headlines").text).to include("gold 0.0%")
   end
 
@@ -176,7 +176,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     get "/markets/2026/11"
 
     expect(html.at_css("#live_period")).to be_present
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$45,000.00 Close Nov 30, 2026", "▼ −10.0%"]])
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$45,000.00 Close Nov 30", "▼ −10.0%"]])
   end
 
   it "asks for the prices of a month and a quarter as a browser opens them", :aggregate_failures do

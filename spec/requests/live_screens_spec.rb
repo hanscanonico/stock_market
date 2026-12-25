@@ -123,7 +123,7 @@ RSpec.describe "Screens at current prices" do
       Flipper.disable(:live_quotes)
       get "/fr/screeners/oversold-stocks"
 
-      expect(rows.sole.last(3)).to eq(["0.00", "$61.00 Clôture 22 décembre 2026", "▼ -1.61%"])
+      expect(rows.sole.last(3)).to eq(["0.00", "$61.00 Clôture 22 déc.", "▼ -1.61%"])
       expect(followed).to be_nil
       expect(response.body).not_to include("Pendant la séance")
       expect(response.body).to include("Actions américaines à la clôture du 22 décembre 2026.")
@@ -302,7 +302,7 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
       get "/screeners", params: { **oversold, sort: "current_price" }
 
-      expect(rows.sole[3..4]).to eq(["0.0", "$61.00 Close Dec 22, 2026"])
+      expect(rows.sole[3..4]).to eq(["0.0", "$61.00 Close Dec 22"])
       expect(followed).to be_nil
     end
   end

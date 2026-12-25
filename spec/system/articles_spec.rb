@@ -426,11 +426,11 @@ RSpec.describe "Articles" do
       seed_asset_values(create(:stock, symbol: "AAPL", name: "Apple"), [friday]) { { close: 50 } }
 
       visit article_path("technical-analysis-for-beginners")
-      expect(rows(find("figure.article-data"))).to match([start_with("Apple | $50.00 Close Jul 11 | "), start_with("Bitcoin | $80.00 Close Jul 13 | ")])
+      expect(rows(find("figure.article-data"))).to match([start_with("Apple | $50.00 Close Jul 11, 2025 | "), start_with("Bitcoin | $80.00 Close Jul 13, 2025 | ")])
       expect(page).to have_text("Daily closes as of July 13, 2025.")
 
       visit "/fr/articles/analyse-technique-debutant"
-      expect(rows(find("figure.article-data")).first).to start_with("Apple | 50,00 $ Clôture 11 juil. | ")
+      expect(rows(find("figure.article-data")).first).to start_with("Apple | 50,00 $ Clôture 11 juil. 2025 | ")
     end
   end
 
