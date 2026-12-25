@@ -11,6 +11,7 @@ module Maintenance
     end
 
     def call
+      PushSubscription.delete_all
       connection = ActiveRecord::Base.connection
       digest = connection.quote(Devise::Encryptor.digest(User, DEV_PASSWORD))
       result = connection.execute(<<~SQL.squish)
@@ -25,6 +26,7 @@ module Maintenance
             locked_at = NULL,
             failed_attempts = 0,
             unconfirmed_email = NULL,
+            google_uid = NULL,
             email = CASE WHEN role = 'admin' THEN email ELSE 'user-' || id || '@example.com' END
       SQL
       result.cmd_tuples

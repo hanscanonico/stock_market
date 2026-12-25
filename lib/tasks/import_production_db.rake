@@ -56,8 +56,9 @@ namespace :db do
       SQL
 
       sanitized_count = Maintenance::SanitizeImportedUsersService.call
-      puts "  #{sanitized_count} users sanitized: Stripe IDs and Devise tokens cleared, non-admin emails anonymized,"
-      puts "  all passwords set to \"#{Maintenance::SanitizeImportedUsersService::DEV_PASSWORD}\" (plans kept as-is)"
+      puts "  #{sanitized_count} users sanitized: Stripe and Google IDs, Devise tokens and devices to notify cleared,"
+      puts "  non-admin emails anonymized, all passwords set to " \
+           "\"#{Maintenance::SanitizeImportedUsersService::DEV_PASSWORD}\" (plans kept as-is)"
 
       puts "\n✅ Production database imported successfully into #{db_config.database}"
     rescue Maintenance::DumpProductionDatabaseService::DumpFailed => e
