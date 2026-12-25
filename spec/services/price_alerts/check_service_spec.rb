@@ -192,6 +192,20 @@ RSpec.describe PriceAlerts::CheckService do
       expect(alerts.map { |alert| alert.reload.price }).to eq([9, 12])
     end
 
+    it "reaches a price typed before it, even with a newer alert on a market that never closes", :aggregate_failures do
+      travel_to(Time.utc(2026, 12, 24, 2))
+      bitcoin = create(:crypto, symbol: "BTC-USD", currency: "USD")
+      newer = build(:price_alert, asset: bitcoin, price: 120, scale_on: nil)
+      newer.arm(LiveQuotes::InstrumentPrice.new(asset: bitcoin, quote: live_quote("BTC-USD", price: 100.0, zone: "UTC")))
+      newer.save!
+      seed_asset_values(apple, [tuesday + 1]) { { close: 10.1, stock_splits: 10 } }
+      apple.refresh_price_cache!
+      described_class.call
+
+      expect(newer.scale_on).to eq(tuesday + 2)
+      expect(alerts.map { |alert| alert.reload.price }).to eq([9, 12])
+    end
+
     it "leaves alone a price typed beside the new ones" do
       alert = alert_on(apple, 12, scale_on: tuesday + 1)
       seed_asset_values(apple, [tuesday + 1]) { { close: 10.1, stock_splits: 10 } }
