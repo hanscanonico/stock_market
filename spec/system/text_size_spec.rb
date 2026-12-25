@@ -74,23 +74,26 @@ RSpec.describe "A larger text size chosen in the browser", :js do
   context "with a text twice as large" do
     before { choose_text_size(32) }
 
-    # What a part of the page with its own edges hides doesn't widen the page.
-    def off_screen(elements)
-      evaluate_script("[...document.querySelectorAll('#{elements}')].filter((element) => element.getBoundingClientRect().right > innerWidth).length")
+    # The page itself, controls past its edge, and buttons that cut their text.
+    def misfits
+      evaluate_script(<<~JS)
+        (() => {
+          const { scrollWidth, clientWidth } = document.documentElement
+          const names = [...document.querySelectorAll(".navbar-toggle, .date-inputs input, .btn")]
+            .filter((control) => control.getBoundingClientRect().right > clientWidth || control.scrollWidth > control.clientWidth)
+            .map((control) => control.className)
+          return scrollWidth > clientWidth ? [`${scrollWidth - clientWidth} pixels`, ...names] : names
+        })()
+      JS
     end
 
-    def cut_buttons = evaluate_script("[...document.querySelectorAll('.btn')].filter((button) => button.scrollWidth > button.clientWidth).length")
+    it "keeps every page, its menu and its buttons on a phone's screen", :aggregate_failures do
+      paths = %w[/ /fr /instruments/AAPL /stock-alerts /about /articles /fr/pricing /users/sign_up]
 
-    %w[/ /fr /instruments/AAPL /stock-alerts /about /articles /fr/pricing /users/sign_up].each do |path|
-      it "keeps #{path} and the menu on a phone's screen", :aggregate_failures do
-        phones.each do |width|
-          emulate_width(width)
-          visit path
-
-          expect(sideways_overflow).to eq(0), "#{sideways_overflow} pixels too wide at #{width}"
-          expect(off_screen(".navbar-toggle, .date-inputs input")).to eq(0), "a control is off the screen at #{width}"
-          expect(cut_buttons).to eq(0), "a button is cut at #{width}"
-        end
+      phones.product(paths).each do |width, path|
+        emulate_width(width)
+        visit path
+        expect([width, path, misfits]).to eq([width, path, []])
       end
     end
 
