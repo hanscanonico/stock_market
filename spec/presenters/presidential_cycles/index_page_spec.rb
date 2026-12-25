@@ -29,7 +29,7 @@ RSpec.describe PresidentialCycles::IndexPage do
     expect(page.lines.map { |line| line.recent_terms.total }).to eq([10, 10, 10, 10])
     expect(page.any_year.all_terms.total).to eq(97)
     expect(page.any_year.recent_terms).to have_attributes(total: 40, rise_share: 50.0, average: 2.5)
-    expect(page.change_so_far).to eq(-1.0)
+    expect(page.indexes.sole.change).to eq(-1.0)
   end
 
   it "names the year of the term with the highest average of each period", :aggregate_failures do

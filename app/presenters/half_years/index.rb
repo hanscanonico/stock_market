@@ -5,6 +5,13 @@ module HalfYears
     delegate :last_date, to: :result
 
     def current = result.halves.reject(&:complete).last
+
+    def so_far(live)
+      return unless current
+
+      LiveQuotes::PeriodSoFar.new(change: current.change, last_day: current.last_month.end_of_month, live: live)
+    end
+
     def summers = side(:may_to_october)
     def winters = side(:november_to_april)
     def started = complete.first.last_month << 6

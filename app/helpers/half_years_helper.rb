@@ -2,7 +2,12 @@
 
 module HalfYearsHelper
   def half_year_facts(index)
-    [half_year_current_text(index), half_year_summers_text(index), half_year_recent_text(index)].compact
+    [half_year_summers_text(index), half_year_recent_text(index)].compact
+  end
+
+  def half_year_so_far_text(index, so_far)
+    t("half_years.current_html", from: l(index.current.last_month << 5, format: "%B %Y"),
+                                 to: l(index.current.last_month, format: "%B %Y"), **so_far_texts(so_far))
   end
 
   def half_year_all_year_text(index)
@@ -19,15 +24,6 @@ module HalfYearsHelper
   end
 
   private
-
-  def half_year_current_text(index)
-    half = index.current
-    return if half.nil?
-
-    first_month = half.last_month << 5
-    t("half_years.current_html", from: l(first_month, format: "%B %Y"), to: l(half.last_month, format: "%B %Y"),
-                                 date: l(index.last_date, format: :session), change: article_percent(half.change))
-  end
 
   def half_year_summers_text(index)
     summers = index.summers

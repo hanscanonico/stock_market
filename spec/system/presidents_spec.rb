@@ -38,7 +38,7 @@ RSpec.describe "Stocks by president" do
       expect(page).to have_text("The index ended higher in 2 of the 3 completed presidencies.")
       expect(page).to have_text("Best change per year: Donald Trump (+10.7%). Worst: Joe Biden (−2.6%).")
       expect(page).to have_text("The index has held 500 stocks", count: 1).and have_text("Our CAC 40 closes start", count: 1)
-      expect(tables.first).to eq(["Donald Trump since 2025 | +40.0 | +19.7 | 0.0 | +40.0", "Joe Biden 2021–2025 | −10.0 | −2.6 | −20.0 | −20.0",
+      expect(tables.first).to eq(["Donald Trump since 2025, up to Dec 1, 2026 | +40.0 | +19.7 | 0.0 | +40.0", "Joe Biden 2021–2025 | −10.0 | −2.6 | −20.0 | −20.0",
                                   "Donald Trump 2017–2021 | +50.0 | +10.7 | −10.0 | −10.0", "Barack Obama 2009–2017 | +80.0 | +7.6 | 0.0 | +50.0"])
     end
 
@@ -49,7 +49,7 @@ RSpec.describe "Stocks by president" do
       expect(page).to have_current_path("/fr/stocks-by-president")
       expect(names).to eq(["CAC 40", "S&P 500"])
       expect(page).to have_text("Emmanuel Macron, en fonction depuis le 14 mai 2017 : +50,0 %, à la clôture du 1er décembre 2026.", normalize_ws: true)
-      expect(tables.first).to match([a_string_starting_with("Emmanuel Macron depuis 2017 | +50,0 | +4,3 |"),
+      expect(tables.first).to match([a_string_starting_with("Emmanuel Macron depuis 2017, jusqu'au 1er déc. 2026 | +50,0 | +4,3 |"),
                                      a_string_starting_with("François Hollande 2012–2017 | +60,0 | +9,9 |"),
                                      a_string_starting_with("Nicolas Sarkozy 2007–2012 | −50,0 | −12,9 |")])
     end

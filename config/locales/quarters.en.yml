@@ -8,7 +8,7 @@ en:
       title: "Quarterly returns of the S&P 500 and the CAC 40"
       description: "The S&P 500 since 1950 and the CAC 40 since 1990, quarter by quarter: how often each quarter of the year rises, its average, its best and its worst, and the latest one up to the last close."
     title: "Quarterly returns of the S&P 500 and the CAC 40"
-    intro: "What each index did in every quarter, year by year, and which quarter of the year has been the strongest. The latest quarter is worked out again after each session."
+    intro: "What each index did in every quarter, year by year, and which quarter of the year has been the strongest."
     name: "Q%{number} %{year}"
     short_name: "Q%{number}"
     ordinals:
@@ -16,7 +16,7 @@ en:
       q2: "second"
       q3: "third"
       q4: "fourth"
-    latest_html: "<strong>%{name}, up to the close of %{date}: %{change}</strong>"
+    latest_html: "<strong>%{name}: %{change}</strong>, %{as_of}."
     rises: "Since %{year}, the index has risen in %{share} of complete quarters."
     averages: "The %{highest} quarter has the highest average (%{high}), and the %{lowest} the lowest (%{low})."
     extremes: "Best quarter: %{best} (%{best_change}). Worst: %{worst} (%{worst_change})."

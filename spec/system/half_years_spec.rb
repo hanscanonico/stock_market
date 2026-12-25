@@ -31,7 +31,7 @@ RSpec.describe "Sell in May" do
       within("main") { click_link "Sell in May" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
-      expect(page).to have_text("From November 2024 to April 2025, up to the close of Jan 15, 2025: +4.0%")
+      expect(page).to have_text("From November 2024 to April 2025: +4.0% so far, at the close of Jan 15, 2025.")
       expect(page).to have_text("would have missed a rise in 1 of 2 years, and avoided a fall in 1.", count: 2)
       expect(tables.first).to eq(["May to October | 1 of 2 | +2.5% | $10,450", "November to April | 2 of 2 | +15.0% | $13,200"])
       expect(tables.second).to eq(["2024 | +10.0% | +4.0%*", "2023 | −5.0% | +20.0%", "2022 | — | +10.0%"])
@@ -56,7 +56,7 @@ RSpec.describe "Sell in May" do
 
       expect(page).to have_current_path("/fr/sell-in-may")
       expect(names).to eq(["CAC 40", "S&P 500"])
-      expect(page).to have_text("De novembre 2024 à avril 2025, jusqu'à la clôture du 15 janvier 2025 : −4,0 %", normalize_ws: true)
+      expect(page).to have_text("De novembre 2024 à avril 2025 : −4,0 % pour l'instant, à la clôture du 15 janvier 2025.", normalize_ws: true)
       expect(tables.first.first).to eq("Mai à octobre | 1 sur 2 | −2,5 % | 9 450 €")
     end
 

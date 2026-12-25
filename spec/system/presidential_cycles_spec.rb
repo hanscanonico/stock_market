@@ -25,8 +25,8 @@ RSpec.describe "Presidential cycle" do
       visit "/market-statistics"
       within("main") { click_link "Presidential cycle" }
 
-      expect(page).to have_text("2026 is the second year of the term that began in 2025, and 2027 will be a third year. " \
-                                "The S&P 500 is at +5.0% for 2026, on closes up to Dec 21, 2026.")
+      expect(page).to have_text("2026 is the second year of the term that began in 2025, and 2027 will be a third year.")
+      expect(page).to have_text("The S&P 500 is at +5.0% for 2026, at the close of Dec 21, 2026.")
       expect(page).to have_text("Highest average since 1929: the third year (+20.0%). Over the last 10 full terms: the third year (+20.0%).")
       expect(rows).to eq(["1st year, after the election | 100% | 100% | +10.0% | +10.0%",
                           "2nd year, midterm elections | 0% | 0% | −10.0% | −10.0%",

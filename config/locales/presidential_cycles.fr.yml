@@ -10,7 +10,7 @@ fr:
     title: "Le cycle présidentiel américain : le S&P 500 par année de mandat"
     intro: "Un mandat présidentiel américain couvre quatre années civiles, et une théorie connue veut que la Bourse monte le plus la troisième. Voici ce qu'a fait le S&P 500 chacune de ces années."
     now: "%{year} est la %{position} année du mandat commencé en %{start}, et %{next_year} sera une %{next_position} année."
-    so_far: "Le S&P 500 affiche %{change} en %{year}, clôtures jusqu'au %{date}."
+    so_far: "Le S&P 500 affiche %{change} en %{year}, %{as_of}."
     extremes: "Moyenne la plus haute depuis 1929 : la %{all} année (%{all_average}). Sur les %{count} derniers mandats complets : la %{recent} année (%{recent_average})."
     ordinals:
       "1": "première"

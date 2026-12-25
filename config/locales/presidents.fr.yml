@@ -9,7 +9,7 @@ fr:
       description: "CAC 40 sous chaque président français depuis 1995 et S&P 500 sous chaque président américain depuis 1929 : variation totale, variation par an, pire baisse, et niveau après autant de jours que le président en exercice."
     title: "La Bourse sous chaque président"
     intro: "Ce qu'a fait le CAC 40 sous chaque président français depuis 1995, et le S&P 500 sous chaque président américain depuis 1929, à partir de la dernière clôture avant leur arrivée au pouvoir."
-    current_html: "<strong>%{name}, en fonction depuis le %{from} : %{change}</strong>, à la clôture du %{date}."
+    current_html: "<strong>%{name}, en fonction depuis le %{from} : %{change}</strong>, %{as_of}."
     same_day: "Après %{days} jours de mandat, l'indice avait fait mieux dans %{ahead} des %{count} présidences précédentes qui ont duré aussi longtemps."
     rises: "L'indice était plus haut à la fin de %{rises} des %{count} présidences achevées."
     pace: "Meilleure variation par an : %{best} (%{best_change}). La pire : %{worst} (%{worst_change})."

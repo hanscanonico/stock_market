@@ -1,6 +1,6 @@
 <% set_seo(title: t("half_years.seo.title"), description: t("half_years.seo.description"), canonical: half_years_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("half_years.title") %></h1>
   <p class="mt-4"><%= t("half_years.intro") %></p>
   <% if @page.indexes.any? %>
@@ -20,4 +20,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("half_years.empty") %></p>
   <% end %>
-</div>
+<% end %>

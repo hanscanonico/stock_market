@@ -9,7 +9,7 @@ en:
       description: "S&P 500 under each US president since 1929 and CAC 40 under each French president since 1995: total change, change per year, deepest fall, and where each stood after as many days in office as the current one."
     title: "The stock market under each president"
     intro: "What the S&P 500 did under each US president since 1929, and the CAC 40 under each French president since 1995, from the last close before they took office."
-    current_html: "<strong>%{name}, in office since %{from}: %{change}</strong>, at the close of %{date}."
+    current_html: "<strong>%{name}, in office since %{from}: %{change}</strong>, %{as_of}."
     same_day: "After %{days} days in office, the index had done better in %{ahead} of the %{count} earlier presidencies that lasted as long."
     rises: "The index ended higher in %{rises} of the %{count} completed presidencies."
     pace: "Best change per year: %{best} (%{best_change}). Worst: %{worst} (%{worst_change})."

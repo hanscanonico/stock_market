@@ -31,7 +31,7 @@ RSpec.describe "Returns by quarter" do
       within("main") { click_link "Returns by quarter" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
-      expect(page).to have_text("Q1 2025, up to the close of Jan 15, 2025: +4.0%")
+      expect(page).to have_text("Q1 2025: +4.0%, at the close of Jan 15, 2025.")
       expect(page).to have_text("Since 2023, the index has risen in 63% of complete quarters. " \
                                 "The fourth quarter has the highest average (+14.0%), and the first the lowest (0.0%).")
       expect(page).to have_text("Best quarter: Q4 2023 (+20.0%). Worst: Q1 2024 (−10.0%).")
@@ -49,7 +49,7 @@ RSpec.describe "Returns by quarter" do
 
       expect(page).to have_current_path("/fr/returns-by-quarter")
       expect(names).to eq(["CAC 40", "S&P 500"])
-      expect(page).to have_text("T1 2025, jusqu'à la clôture du 15 janvier 2025 : −4,0 %", normalize_ws: true)
+      expect(page).to have_text("T1 2025 : −4,0 %, à la clôture du 15 janvier 2025.", normalize_ws: true)
       expect(tables.second.first).to eq("2025 | −4,0* | — | — | — | −4,0*")
     end
 

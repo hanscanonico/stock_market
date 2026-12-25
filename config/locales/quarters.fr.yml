@@ -8,7 +8,7 @@ fr:
       title: "Le CAC 40 et le S&P 500 trimestre par trimestre"
       description: "Le CAC 40 depuis 1990 et le S&P 500 depuis 1950, trimestre par trimestre\u00a0: combien de fois chacun a monté, sa moyenne, son meilleur et son pire résultat, et le plus récent jusqu'à la dernière clôture."
     title: "Le CAC 40 et le S&P 500 trimestre par trimestre"
-    intro: "La variation de chaque indice à chaque trimestre, année par année, et le trimestre de l'année qui lui a le mieux réussi. Le dernier trimestre est recalculé après chaque séance."
+    intro: "La variation de chaque indice à chaque trimestre, année par année, et le trimestre de l'année qui lui a le mieux réussi."
     name: "T%{number} %{year}"
     short_name: "T%{number}"
     ordinals:
@@ -16,7 +16,7 @@ fr:
       q2: "deuxième"
       q3: "troisième"
       q4: "quatrième"
-    latest_html: "<strong>%{name}, jusqu'à la clôture du %{date} : %{change}</strong>"
+    latest_html: "<strong>%{name} : %{change}</strong>, %{as_of}."
     rises: "Depuis %{year}, l'indice a progressé lors de %{share} des trimestres complets."
     averages: "Le %{highest} trimestre a la moyenne la plus haute (%{high}), et le %{lowest} la plus basse (%{low})."
     extremes: "Meilleur trimestre : %{best} (%{best_change}). Pire : %{worst} (%{worst_change})."

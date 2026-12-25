@@ -2,6 +2,7 @@
 
 module Presidents
   class IndexPage
+    STUDY = "presidents"
     # Below this many presidents who stayed as long, the comparison says nothing.
     MIN_COMPARED = 3
     MIN_DAYS = 30
@@ -15,6 +16,11 @@ module Presidents
 
       # Prices can stop before a term ends: only today's date says who is in office.
       def current = (unfinished if unfinished && Date.current < unfinished.to)
+
+      def so_far(live)
+        LiveQuotes::PeriodSoFar.new(change: current.change, last_day: current.to - 1, live: live) if current
+      end
+
       def rises = completed.count { |term| term.change.positive? }
       def worst_and_best = completed.select(&:yearly).minmax_by(&:yearly)
       def compared = current && days >= MIN_DAYS ? completed.filter_map(&:same_day) : []
