@@ -137,6 +137,8 @@ many requests could get the server refused.
   year so far. The other 700 aren't asked for, so a stock that overtakes them today joins the list after the night.
 - **`/us-stocks-in-<currency>` follows the exchange rate and its first 39 stocks**, 40 assets together. A stock at its
   current price is converted at the current rate, and one that stays on its close at the rate of that day.
+- **`/sp-500-in-<currency>` carries only its running year on.** The source doesn't quote the index with dividends during
+  a session, so that year follows `^GSPC` from the last close: a dividend paid that day comes in with the close.
 - **The ready-made screens add the stocks that come to match during the session**, among the 100 whose RSI was nearest
   to the threshold at the close. Over the 60 sessions before this decision, they held 91 to 94% of the stocks that
   crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other

@@ -98,6 +98,7 @@ Rails.application.routes.draw do
                                       constraints: { year: /\d{4}/, part: /0[1-9]|1[0-2]|q[1-4]/ },
                                       defaults: { format: :turbo_stream }
     get "live-markets/best-performing-stocks", to: "live_quotes#performers", as: :live_performers, defaults: { format: :turbo_stream }
+    get "live-markets/sp-500-in-:currency", to: "live_quotes#currency_years", as: :live_currency_years, defaults: { format: :turbo_stream }
     get "live-markets/us-stocks-in-:currency", to: "live_quotes#currency_returns", as: :live_currency_returns, defaults: { format: :turbo_stream }
     get "live-markets/:group", to: "live_quotes#group_returns", as: :live_group_returns, defaults: { format: :turbo_stream },
                                constraints: { group: /[a-z][a-z0-9-]+/ }
@@ -147,6 +148,7 @@ Rails.application.routes.draw do
     resources :largest_etf_quarters, path: "largest-etfs/:year", only: :show, param: :quarter,
                                      constraints: { year: /\d{4}/, quarter: /q[1-4]/ }
     get "us-stocks-in-:currency", to: "currency_returns#index", as: :currency_returns
+    get "sp-500-in-:currency", to: "currency_years#index", as: :currency_years
     resources :market_statistics, path: "market-statistics", only: :index
     resources :statistics, path: "index-statistics", only: :index
     resources :holding_periods, path: "holding-periods", only: :index

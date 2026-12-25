@@ -1,0 +1,23 @@
+fr:
+  currency_years:
+    nav: "S&P 500 en euros et autres devises"
+    seo:
+      title: "S&P 500 %{in} : performances par année"
+      description: "La performance du S&P 500 %{in} pour chaque année civile, dividendes compris, à côté de sa performance en dollars américains et de l'effet du taux de change."
+    llms_txt:
+      title: "S&P 500 par année en euros, livres et autres devises"
+      description: "La performance du S&P 500 pour chaque année civile en euros, livres sterling, dollars canadiens, dollars australiens, francs suisses ou roupies, dividendes compris, à côté de la performance en dollars américains et de la variation du dollar lui-même."
+    title: "Le S&P 500 %{in}, année par année"
+    this_year: "Depuis le début de %{year}, la performance du S&P 500 est de %{converted} %{in}, et de %{dollars} en dollars américains."
+    rate_now: "Un dollar américain vaut %{rate}."
+    average: "De %{from} à %{to}, elle a été en moyenne de %{converted} par an %{in}, et de %{dollars} en dollars américains, dividendes compris."
+    effect: "Le dollar américain a monté %{against} sur %{raised} de ces %{count} années, ce qui a ajouté à la performance, et baissé sur %{lowered}, ce qui en a retiré."
+    widest_gap: "L'écart le plus large date de %{year} : %{converted} %{in}, contre %{dollars} en dollars américains."
+    columns:
+      dollars: "En dollars US"
+      exchange: "Dollar US"
+    reading:
+      dividends: "Les dividendes sont comptés comme réinvestis, hors frais, impôts et coût de change du courtier. La dernière colonne est la variation du dollar américain lui-même."
+      rate: "Chaque clôture est convertie à un taux du même jour, relevé à une autre heure que la clôture de New York. Une année peut donc s'écarter d'environ un point du chiffre d'un fonds, ou de l'indice officiel dans cette devise."
+      hedge: "Un fonds couvert contre le risque de change se rapproche de la colonne en dollars américains : il laisse de côté l'essentiel de l'effet du taux de change, en bien comme en mal."
+    stocks: "Les actions américaines %{in}"

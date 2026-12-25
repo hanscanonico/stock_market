@@ -14,7 +14,7 @@ module ArticleDataHelper
   end
 
   def article_euro_returns(symbol)
-    article_data_block("euro_returns", Articles::EuroReturnsService.call(symbol: symbol))
+    article_data_block("euro_returns", Articles::CurrencyYearsService.call(symbol: symbol, currency: "EUR"))
   end
 
   def article_dca_scenarios(symbol, amount:, start_dates:)

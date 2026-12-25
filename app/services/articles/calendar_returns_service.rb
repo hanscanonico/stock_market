@@ -29,19 +29,22 @@ module Articles
       end
     end
 
-    # +divided_by+ names the exchange rate that restates the closes in another currency.
-    def initialize(symbol:, from_year: nil, divided_by: nil)
+    # +currency+ restates the closes in another one.
+    def initialize(symbol:, from_year: nil, currency: nil)
       @symbol = symbol
       @from_year = from_year
-      @divided_by = divided_by
+      @currency = currency
     end
 
     def call
-      symbols = [@symbol, @divided_by].compact
-      assets = find_assets(symbols)
-      return unless assets.size == symbols.size
+      asset, = find_assets([@symbol])
+      return unless asset
 
-      cached("calendar_returns", assets, *symbols, @from_year) { compute(*assets) }
+      pair, @inverted = Assets::ForeignExchange.pair_between(from: asset.currency, to: @currency) if @currency
+      return if @currency && pair.nil?
+
+      assets = [asset, pair&.asset].compact
+      cached("calendar_returns", assets, @symbol, @currency, @from_year) { compute(*assets) }
     end
 
     private
@@ -62,8 +65,8 @@ module Articles
 
     def converted(closes, rate)
       closes.filter_map do |date, close|
-        quoted_on, dollars = close_near(rate, date)
-        [quoted_on, close / dollars] if dollars
+        quoted_on, quoted = close_near(rate, date)
+        [quoted_on, @inverted ? close / quoted : close * quoted] if quoted
       end
     end
 

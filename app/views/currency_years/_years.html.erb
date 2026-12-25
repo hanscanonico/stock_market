@@ -1,0 +1,32 @@
+<%# locals: (page:, inside:) %>
+<% gap = page.widest_gap %>
+<p class="mt-4">
+  <%= t("currency_years.average", from: page.years.last.year, to: page.years.first.year, in: inside,
+                                  converted: article_percent(page.average(:converted)), dollars: article_percent(page.average(:dollars))) %>
+  <%= t("currency_years.effect", against: t("currency_returns.against.#{page.currency}"), count: page.years.size,
+                                 raised: page.raised_by_dollar, lowered: page.lowered_by_dollar) %>
+  <%= t("currency_years.widest_gap", year: gap.year, in: inside,
+                                     converted: article_percent(gap.converted), dollars: article_percent(gap.dollars)) %>
+</p>
+<div class="article-table-wrap mt-4">
+  <table class="article-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("articles.data.euro_returns.year") %></th>
+        <th scope="col"><%= inside.upcase_first %></th>
+        <th scope="col"><%= t("currency_years.columns.dollars") %></th>
+        <th scope="col"><%= t("currency_years.columns.exchange") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.years.each do |year| %>
+        <tr>
+          <th scope="row"><%= year.year %></th>
+          <% [year.converted, year.dollars, year.exchange].each do |change| %>
+            <td><span class="article-figure <%= article_change_class(change) %>"><%= article_percent(change) %></span></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

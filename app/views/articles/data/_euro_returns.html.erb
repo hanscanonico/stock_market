@@ -3,7 +3,7 @@
     <p class="article-data-summary">
       <%= t("articles.data.euro_returns.summary",
             years: result.full_years.size, from: result.full_years.first.year, to: result.full_years.last.year,
-            dollars: article_percent(result.average(:dollars)), euros: article_percent(result.average(:euros))) %>
+            dollars: article_percent(result.average(:dollars)), euros: article_percent(result.average(:converted))) %>
     </p>
   <% end %>
   <div class="article-table-wrap">
@@ -19,7 +19,7 @@
         <% result.rows.reverse_each do |row| %>
           <tr>
             <th scope="row"><%= article_year_label(row) %></th>
-            <% [row.dollars, row.euros].each do |change| %>
+            <% [row.dollars, row.converted].each do |change| %>
               <td><span class="article-figure <%= article_change_class(change) %>"><%= article_percent(change) %></span></td>
             <% end %>
           </tr>

@@ -19,6 +19,7 @@ module MarketStatistics
       "/markets-today" => "current_markets",
       "/markets" => "markets",
       "/index-statistics" => "statistics",
+      "/sp-500-in-euros" => "currency_years",
       "/holding-periods" => "holding_periods",
       "/monthly-investing-results" => "monthly_plans",
       "/monthly-investing-day" => "purchase_days",

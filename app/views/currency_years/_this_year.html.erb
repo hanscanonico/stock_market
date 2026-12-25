@@ -1,0 +1,17 @@
+<%# locals: (page:) %>
+<% if (change = page.this_year) %>
+  <p class="mt-4">
+    <%= t("currency_years.this_year", year: page.session_date.year, in: t("currency_returns.in.#{page.currency}"),
+                                      converted: article_percent(change.converted), dollars: article_percent(change.dollars)) %>
+  </p>
+  <% if page.live %>
+    <p class="text-muted text-sm mt-1">
+      <%= render "live_quotes/price_state", live: page.live %>
+      <% if page.current_rate %>
+        <%= t("currency_years.rate_now", rate: article_money(page.current_rate, page.code, precision: 4)) %>
+      <% end %>
+    </p>
+  <% else %>
+    <p class="text-muted text-sm mt-1"><%= t("group_returns.session", date: l(page.session_date, format: :session)) %></p>
+  <% end %>
+<% end %>

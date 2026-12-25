@@ -1,0 +1,23 @@
+en:
+  currency_years:
+    nav: "S&P 500 in your currency"
+    seo:
+      title: "S&P 500 Returns %{in}, by Year"
+      description: "The return of the S&P 500 %{in} for each calendar year, dividends included, beside its return in US dollars and what the exchange rate did."
+    llms_txt:
+      title: "S&P 500 by year in euros, pounds and other currencies"
+      description: "The return of the S&P 500 for each calendar year in euros, pounds, Canadian dollars, Australian dollars, Swiss francs or rupees, dividends included, beside the return in US dollars and the dollar's own change."
+    title: "The S&P 500 %{in}, year by year"
+    this_year: "Since the start of %{year}, the S&P 500 has returned %{converted} %{in}, and %{dollars} in US dollars."
+    rate_now: "One US dollar is worth %{rate}."
+    average: "From %{from} to %{to}, it returned %{converted} a year on average %{in}, and %{dollars} in US dollars, dividends included."
+    effect: "The US dollar rose %{against} in %{raised} of these %{count} years, which added to the return, and fell in %{lowered}, which took from it."
+    widest_gap: "The widest gap was in %{year}: %{converted} %{in}, against %{dollars} in US dollars."
+    columns:
+      dollars: "In US dollars"
+      exchange: "US dollar"
+    reading:
+      dividends: "Dividends are counted as reinvested, before fees, taxes and what a broker charges to change money. The last column is the change of the US dollar itself."
+      rate: "Each close is converted at a rate of the same day, taken at another hour than the close in New York. A year can therefore differ by about a point from the figure of a fund, or of the official index in that currency."
+      hedge: "A fund hedged against the US dollar comes closer to the column in US dollars: it leaves out most of what the exchange rate does, for better or worse."
+    stocks: "US stocks %{in}"

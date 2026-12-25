@@ -1,0 +1,3 @@
+<% if @page.now.complete? %>
+  <%= turbo_stream.update "live_currency_year", method: :morph, partial: "currency_years/this_year", locals: { page: @page } %>
+<% end %>
