@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Instruments list on a phone", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:user) { create(:user) }
 
   before do
@@ -68,6 +70,18 @@ RSpec.describe "Instruments list on a phone", :js do
         expect(page).to have_css(".watchlist-toggle.active", count: 4).and have_css(".asset-table-change .positive", count: 3)
         expect(hidden_width).to eq(0)
       end
+    end
+  end
+
+  it "fits in January too, with the closes of December", :aggregate_failures do
+    travel_to(Time.utc(2027, 1, 1, 12))
+    Asset.find_each { |asset| create(:watchlist_item, user: user, asset: asset) }
+    login_as(user, scope: :user)
+
+    %w[/instruments /fr/instruments /watchlist].each do |path|
+      visit path
+      expect(page).to have_css(".watchlist-toggle.active", count: 4)
+      expect(hidden_width).to eq(0)
     end
   end
 

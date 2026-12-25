@@ -8,15 +8,19 @@ RSpec.describe LiveQuotesHelper do
   include_context "with live quotes"
 
   describe "#listed_close" do
-    it "gives the year of a close only if it isn't this one", :aggregate_failures do
-      travel_to(Time.utc(2027, 1, 1, 12))
+    before { travel_to(Time.utc(2027, 1, 1, 12)) }
 
-      expect(helper.listed_close(Date.new(2026, 12, 31))).to eq("Close Dec\u00A031,\u00A02026")
+    it "leaves the year out of this year's closes and of those of the last six months", :aggregate_failures do
       expect(helper.listed_close(Date.new(2027, 1, 1))).to eq("Close Jan\u00A01")
-      I18n.with_locale(:fr) do
-        expect(helper.listed_close(Date.new(2026, 12, 31))).to eq("Clôture 31\u00A0déc.\u00A02026")
-        expect(helper.listed_close(Date.new(2027, 1, 1))).to eq("Clôture 1er\u00A0janv.")
-      end
+      expect(helper.listed_close(Date.new(2026, 12, 31))).to eq("Close Dec\u00A031")
+      expect(helper.listed_close(Date.new(2026, 7, 2))).to eq("Close Jul\u00A02")
+      travel_to(Time.utc(2027, 12, 31, 12))
+      expect(helper.listed_close(Date.new(2027, 1, 4))).to eq("Close Jan\u00A04")
+    end
+
+    it "gives the year of older ones", :aggregate_failures do
+      expect(helper.listed_close(Date.new(2026, 7, 1))).to eq("Close Jul\u00A01,\u00A02026")
+      I18n.with_locale(:fr) { expect(helper.listed_close(Date.new(2025, 12, 31))).to eq("Clôture 31\u00A0déc.\u00A02025") }
     end
   end
 

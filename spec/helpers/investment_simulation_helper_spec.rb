@@ -3,6 +3,10 @@
 require "rails_helper"
 
 RSpec.describe InvestmentSimulationHelper do
+  include ActiveSupport::Testing::TimeHelpers
+
+  before { travel_to(Time.utc(2026, 3, 3, 12)) }
+
   def page_of(**params)
     Investments::SimulationPage.build(params: ActionController::Parameters.new(params))
   end
