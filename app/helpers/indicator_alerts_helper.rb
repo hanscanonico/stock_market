@@ -46,10 +46,12 @@ module IndicatorAlertsHelper
                                                   condition: alert_condition_summary(first.alert))
   end
 
-  def alert_number(value, **)
-    number_with_precision(value, precision: 4, strip_insignificant_zeros: true,
+  # With as many digits as the price beside it.
+  def alert_number(value, significant: false)
+    precision = value.nil? || significant ? 4 : SmallNumber.decimals(value)
+    number_with_precision(value, precision: precision, significant: significant, strip_insignificant_zeros: true,
                                  separator: t("articles.data.format.separator"),
-                                 delimiter: t("articles.data.format.delimiter"), **)
+                                 delimiter: t("articles.data.format.delimiter"))
   end
 
   def alert_current_values(line)

@@ -244,7 +244,7 @@ module Assets
     end
 
     def price_decimals
-      return 2..ApplicationHelper::SUB_DOLLAR_PRECISION unless asset.category == "foreign_exchange"
+      return 2..SmallNumber::DECIMALS unless asset.category == "foreign_exchange"
 
       digits = InstrumentPricesHelper::SMALL_UNIT_PRECISION.fetch(price_currency, InstrumentPricesHelper::PAIR_PRECISION)
       digits..digits

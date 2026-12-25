@@ -16,8 +16,8 @@ RSpec.describe Screeners::ValuesNow do
     asset.refresh_price_cache!
   end
 
-  def value_now(price, **condition)
-    publish(live_quote("AAPL", price: price, previous_close: 100.0))
+  def value_now(price, previous_close: 100.0, **condition)
+    publish(live_quote("AAPL", price: price, previous_close: previous_close))
     criteria = ScreenerCriteria.new(indicator_kind: "sma", period: 5, output: "value", **condition)
     described_class.build(criteria: criteria, list: LiveQuotes::PriceList.new([asset.reload])).for(asset)
   end
@@ -28,6 +28,14 @@ RSpec.describe Screeners::ValuesNow do
     expect(value_now(100.01, comparator: "is_below", threshold: 100)).to have_attributes(digits: 3, holds: false)
     expect(value_now(99.99, comparator: "is_below", threshold: 100)).to have_attributes(digits: 3, holds: true)
     expect(value_now(110.0, comparator: "is_below", threshold: 100)).to have_attributes(value: 102.0, digits: 2, holds: false)
+  end
+
+  it "gives four digits of a value under ten cents, without needless zeros", :aggregate_failures do
+    seed(Array.new(30, 0.0032))
+    values = [0.0033, 0.0032].map { |price| value_now(price, previous_close: 0.0032, comparator: "is_below", threshold: 1) }
+
+    expect(values.map(&:value)).to match([be_within(1e-9).of(0.00322), be_within(1e-9).of(0.0032)])
+    expect(values.map(&:digits)).to eq([5, 4])
   end
 
   it "compares with the price of the moment", :aggregate_failures do

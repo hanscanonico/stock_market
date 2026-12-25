@@ -40,6 +40,16 @@ RSpec.describe Currencies::ConverterService do
         )
       end
 
+      it "keeps six digits of a price under a cent" do
+        coin = create(:crypto, currency: "USD")
+        create(:stock_value, asset: coin, date: 3.days.ago.to_date, open: 0.0012, high: 0.0016, low: 0.0010, close: 0.0014)
+
+        converted = described_class.call(asset_values: coin.asset_values, source_currency: "USD", target_currency: "EUR").sole
+
+        expect(converted.to_h.slice(:open, :high, :low, :close).transform_values(&:to_f))
+          .to eq(open: 0.00109091, high: 0.00145455, low: 0.000909091, close: 0.00127273)
+      end
+
       it "also converts open, high, low" do
         result = described_class.call(
           asset_values: asset_values, source_currency: "USD", target_currency: "EUR"

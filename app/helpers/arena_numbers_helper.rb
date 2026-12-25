@@ -39,10 +39,13 @@ module ArenaNumbersHelper
   # A sentence that agrees with +count+ and writes it out as %{number}.
   def arena_counted(key, count, **) = t(key, count: count, number: arena_count(count), **)
 
-  # Shares, native prices and the numbers of a rule, without needless zeros.
+  # Shares and the numbers of a rule, without needless zeros.
   def arena_quantity(value, precision: 4)
     arena_decimal(value, precision, strip_insignificant_zeros: true)
   end
+
+  # In a table without currencies.
+  def arena_bare_price(value) = arena_quantity(value, precision: SmallNumber.decimals(value))
 
   # An average place, such as "2.6".
   def arena_place(value) = arena_decimal(value, 1)

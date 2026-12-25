@@ -3,6 +3,12 @@
 require "rails_helper"
 
 RSpec.describe IndicatorAlertsHelper do
+  it "gives a value under ten cents the digits of the price beside it", :aggregate_failures do
+    expect([0.00315733, -0.0000123456, 0.0502, 0.0, 29.99612, 1234.5].map { |value| helper.alert_number(value) })
+      .to eq(%w[0.003157 -0.00001235 0.0502 0 29.9961 1,234.5])
+    expect(helper.alert_number(nil)).to be_nil
+  end
+
   describe "#alert_condition_summary" do
     def summary(**fields) = helper.alert_condition_summary(ScreenerCriteria.new(**fields.reverse_merge(output: "value")))
 

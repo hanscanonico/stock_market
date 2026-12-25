@@ -5,6 +5,7 @@ module Currencies
     include Callable
 
     FORWARD_FILL_WINDOW = 14
+    PRICES = %i[open high low close].freeze
 
     ConvertedValue = Struct.new(:date, :open, :high, :low, :close, :volume, keyword_init: true)
 
@@ -51,11 +52,8 @@ module Currencies
           dropped += 1
           next
         end
-        ConvertedValue.new(
-          date: v.date, open: (v.open * factor).round(4),
-          high: (v.high * factor).round(4), low: (v.low * factor).round(4),
-          close: (v.close * factor).round(4), volume: v.volume
-        )
+        prices = PRICES.index_with { |price| Assets::PriceType.round(v.public_send(price) * factor) }
+        ConvertedValue.new(date: v.date, volume: v.volume, **prices)
       end
       if dropped.positive?
         Rails.logger.warn(

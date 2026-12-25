@@ -33,12 +33,10 @@ module ApplicationHelper
     CURRENCY_UNITS.fetch(currency_code.to_s.upcase, currency_code.to_s)
   end
 
-  SUB_DOLLAR_PRECISION = 4 # the scale asset_values stores, so a $0.0001 penny stock does not read as $0.00
-
   def format_asset_price(value, currency, precision: 2, scale: value, **)
     return "—" if value.nil?
 
-    precision = SUB_DOLLAR_PRECISION if scale.nonzero? && scale.abs < 1
+    precision = SmallNumber.decimals(value, scale: scale) if scale.nonzero? && scale.abs < 1
     number_to_currency(value, unit: currency_unit(currency), precision: precision, **)
   end
 
