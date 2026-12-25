@@ -48,10 +48,10 @@ module LiveQuotes
     def closes_within?(time) = moving? && @quote.closes_at.between?(@now, @now + time)
     def date = quoted? ? local_time.to_date : asset.current_price_date
 
-    def in_euros
-      return @in_euros if defined?(@in_euros)
+    def converted
+      return @converted if defined?(@converted)
 
-      @in_euros = EuroPrice.for(self)
+      @converted = ConvertedPrice.for(self)
     end
 
     def returns_strip

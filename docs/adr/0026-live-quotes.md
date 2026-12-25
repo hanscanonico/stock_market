@@ -54,8 +54,8 @@ many requests could get the server refused.
   round number and the year beside its worst fall: their pages say what a close at the price would change.
 - **One table follows the price**: the first of the key figures of the indexes, which puts the record, the run of days
   and the year side by side.
-- **French instrument pages give a dollar price in euros too**, at the rate they name: the current one of
-  `EURUSD=X`, asked for once a minute at most and shared by every page, or that of its last daily price.
+- **Instrument pages convert the price** into dollars in English and into euros in French, at the rate they name: the
+  current one of the pair, asked for once a minute at most and shared by every page, or that of its last daily price.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and
   for 15 minutes once the source refuses us. There are never more than 30 a minute, and lists take 20 of
   them at most. A symbol left out of an answer is no failure: it is left alone for five

@@ -25,7 +25,7 @@ module QuoteRequests
 
   def ask_for_instrument(live)
     LiveQuotes::Board.ask_for([live.asset.symbol], day: true) if live.stale? || live.undrawn?
-    LiveQuotes::Board.ask_for([LiveQuotes::EuroPrice::PAIR]) if helpers.euros_shown? && live.in_euros&.stale?
+    LiveQuotes::Board.ask_for([live.converted.symbol]) if live.converted&.stale?
   end
 
   def ask_for_movers(today)

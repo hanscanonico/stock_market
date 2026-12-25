@@ -21,8 +21,7 @@ class LiveQuotesController < ApplicationController
     LiveQuotes::WeekBoard.ask(asset.symbol) if params[:period] == "week" && !asset.retired?
     @live = LiveQuotes::InstrumentPrice.build(asset: asset, period: params[:period] == "week" ? :week : :day)
     ask_for_instrument(@live)
-    awaited = helpers.euros_shown? && @live.in_euros&.awaited?
-    answer_until(awaited ? LiveQuotes::InstrumentPrice::WHEN_AWAITED : @live.next_update)
+    answer_until(@live.converted&.awaited? ? LiveQuotes::InstrumentPrice::WHEN_AWAITED : @live.next_update)
   end
 
   def markets

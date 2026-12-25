@@ -1,0 +1,4 @@
+<p class="asset-price-meta">
+  <span class="asset-price-local"><%= t("live_quotes.converted.price", price: format_asset_price(converted.amount, converted.currency)) %></span>
+  <span class="asset-price-rate">(<%= currency_unit(converted.base_currency) %>1 = <%= pair_price(converted.rate, converted.quote_currency) %>)</span>
+</p>

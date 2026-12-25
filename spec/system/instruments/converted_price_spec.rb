@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "The price of a dollar instrument in euros" do
+RSpec.describe "The price of an instrument in the currency of its reader" do
   include ActiveSupport::Testing::TimeHelpers
 
   include_context "with live quotes"
@@ -17,12 +17,33 @@ RSpec.describe "The price of a dollar instrument in euros" do
 
   def rate(price, **) = live_quote("EURUSD=X", price: price, previous_close: 1.07, zone: "UTC", **)
 
-  it "stands under the last close on French pages alone, at the rate it names", :aggregate_failures do
+  it "stands under a last close in dollars on French pages alone, at the rate it names", :aggregate_failures do
     visit "/fr/instruments/#{apple.symbol}"
     expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", exact_text: "(€1 = $1.0703)")
 
     visit "/instruments/AAPL"
     expect(page).to have_css(".asset-price", text: "$214.06").and have_no_css(".asset-price-local")
+  end
+
+  it "is in dollars on English pages, for shares in euros and funds in pounds", :aggregate_failures do
+    create(:foreign_exchange, symbol: "GBPUSD=X", base_currency: "GBP", currency: "USD", current_price: 1.25, current_price_date: Date.new(2026, 12, 22))
+    create(:stock, symbol: "MC.PA", currency: "EUR", current_price: 100, current_price_date: Date.new(2026, 12, 22))
+    create(:etf, symbol: "EQQQ.L", currency: "GBP", current_price: 400, current_price_date: Date.new(2026, 12, 22))
+
+    visit "/instruments/MC.PA"
+    expect(page).to have_css(".asset-price", text: "€100.00")
+    expect(page).to have_css(".asset-price-local", exact_text: "or $107.03").and have_css(".asset-price-rate", exact_text: "(€1 = $1.0703)")
+
+    visit "/instruments/EQQQ.L"
+    expect(page).to have_css(".asset-price-local", exact_text: "or $500.00").and have_css(".asset-price-rate", exact_text: "(£1 = $1.2500)")
+  end
+
+  it "is in euros on French pages for funds in pounds, at the rate of that pair", :aggregate_failures do
+    create(:foreign_exchange, symbol: "EURGBP=X", quote_currency: "GBP", currency: "GBP", current_price: 0.8, current_price_date: Date.new(2026, 12, 22))
+    create(:etf, symbol: "EQQQ.L", currency: "GBP", current_price: 400, current_price_date: Date.new(2026, 12, 22))
+
+    visit "/fr/instruments/EQQQ.L"
+    expect(page).to have_css(".asset-price-local", exact_text: "soit €500.00").and have_css(".asset-price-rate", exact_text: "(€1 = £0.8000)")
   end
 
   it "takes the current price and the current rate, with or without a daily one" do
@@ -51,7 +72,7 @@ RSpec.describe "The price of a dollar instrument in euros" do
       expect(page).to have_css(".asset-price-local", exact_text: "soit €100,000.00"), symbol
     end
 
-    { "MC.PA" => [:stock, "EUR"], "^GSPC" => [:index, "USD"], "^TNX" => [:interest_rate, "USD"], "GBPUSD=X" => [:foreign_exchange, "USD"] }.each do |symbol, (type, currency)|
+    { "MC.PA" => [:stock, "EUR"], "NPN.JO" => [:stock, "ZAR"], "^GSPC" => [:index, "USD"], "^TNX" => [:interest_rate, "USD"], "GBPUSD=X" => [:foreign_exchange, "USD"] }.each do |symbol, (type, currency)|
       create(type, symbol: symbol, currency: currency, current_price: 5, current_price_date: Date.new(2026, 12, 22))
       visit "/fr/instruments/#{CGI.escape(symbol)}"
       expect(page).to have_css(".asset-price")
