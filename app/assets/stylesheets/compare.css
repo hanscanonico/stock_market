@@ -19,7 +19,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .compare-table th,
   .compare-table td {
     padding-inline: var(--space-2);

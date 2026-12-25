@@ -8,7 +8,7 @@
   padding-bottom: var(--space-8);
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64em) {
   .market-groups {
     columns: 1;
   }
@@ -44,7 +44,7 @@
   height: 28px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .market-day {
     grid-template-columns: auto;
   }

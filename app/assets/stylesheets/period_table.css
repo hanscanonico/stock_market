@@ -38,7 +38,7 @@
   white-space: normal;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .period-table-compact :is(th, td) {
     padding-inline: var(--space-1);
   }

@@ -82,13 +82,13 @@
   text-wrap: balance;
 }
 
-@media (max-width: 1200px) {
+@media (max-width: 75em) {
   .home-hero-entries {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64em) {
   .home-hero-promise {
     gap: var(--space-8);
   }
@@ -98,13 +98,13 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .home-hero-promise {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .home-hero {
     padding: var(--space-8) 0 var(--space-4);
   }

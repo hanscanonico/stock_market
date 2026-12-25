@@ -53,7 +53,7 @@
   white-space: nowrap;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64em) {
   .movers-lists,
   .movers-today {
     grid-template-columns: minmax(0, 1fr);

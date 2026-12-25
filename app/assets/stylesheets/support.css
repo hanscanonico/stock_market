@@ -65,7 +65,7 @@
   padding: var(--space-3) var(--space-8);
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .support-card {
     padding: var(--space-8) var(--space-6);
   }
@@ -73,5 +73,16 @@
   .support-email-btn {
     font-size: var(--font-size-sm);
     padding-inline: var(--space-4);
+  }
+}
+
+@media (max-width: 19em) {
+  .support-page { padding-inline: var(--space-2); }
+
+  .support-card { padding-inline: var(--space-3); }
+
+  .support-email-btn {
+    padding-inline: var(--space-2);
+    white-space: normal;
   }
 }

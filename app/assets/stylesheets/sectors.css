@@ -20,7 +20,7 @@
   white-space: normal;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .sector-years td {
     padding-left: var(--space-1);
   }

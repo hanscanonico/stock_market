@@ -155,7 +155,7 @@
   overflow: hidden;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .auth-page {
     padding: var(--space-5) var(--space-4);
   }
@@ -167,4 +167,8 @@
   .auth-title {
     font-size: var(--font-size-2xl);
   }
+}
+
+@media (max-width: 19em) {
+  .auth-card { padding-inline: var(--space-4); }
 }

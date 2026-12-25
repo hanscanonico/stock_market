@@ -18,7 +18,7 @@
 
 .date-inputs .form-select { min-width: max-content; }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .date-filter-form { padding-inline: var(--space-4); }
 
   .comparison-inputs > .form-group { flex-basis: 100%; }

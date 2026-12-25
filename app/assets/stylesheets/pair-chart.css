@@ -61,7 +61,7 @@
 }
 
 /* What the reader of the chart says takes two lines here. */
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
   .pair-chart .day-chart-caption {
     min-height: 36px;
   }

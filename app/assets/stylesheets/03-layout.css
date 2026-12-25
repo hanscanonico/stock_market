@@ -232,11 +232,11 @@ html {
 .inline-block { display: inline-block; }
 .inline { display: inline; }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .hidden-mobile { display: none; }
 }
 
-@media (min-width: 769px) {
+@media (width > 48em) {
   .hidden-desktop { display: none; }
 }
 
@@ -250,7 +250,7 @@ html {
 .h-full { height: 100%; }
 .min-h-screen { min-height: 100vh; }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .grid-2,
   .grid-3,
   .grid-4 {
@@ -258,7 +258,7 @@ html {
   }
 }
 
-@media (min-width: 769px) and (max-width: 1024px) {
+@media (width > 48em) and (max-width: 64em) {
   .grid-3,
   .grid-4 {
     grid-template-columns: repeat(2, 1fr);

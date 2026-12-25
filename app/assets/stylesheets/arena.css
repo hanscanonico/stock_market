@@ -149,7 +149,7 @@
   margin-top: var(--space-3);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .arena-rule + .arena-rule {
     padding-top: var(--space-3);
     border-top: var(--border-width-1) solid var(--line);
@@ -170,7 +170,7 @@
 }
 
 /* iPhones zoom in on a field whose text is smaller than this. */
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .arena-rule .form-select,
   .arena-rule .form-input {
     font-size: var(--font-size-base);
@@ -249,10 +249,14 @@
   text-decoration: none;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .arena-templates {
     grid-template-columns: repeat(2, 1fr);
   }
+}
+
+@media (max-width: 19em) {
+  .arena-templates { grid-template-columns: 1fr; }
 }
 
 .arena-template:hover,
@@ -296,7 +300,7 @@
   text-wrap: balance;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .arena-title {
     font-size: var(--font-size-3xl);
   }
@@ -310,7 +314,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .arena-compact .assets-table :is(th, td) {
     padding-inline: var(--space-1);
   }

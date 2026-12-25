@@ -45,7 +45,7 @@
   color: var(--ink);
   font-family: var(--font-display);
   font-weight: var(--font-weight-semibold);
-  font-size: 22px;
+  font-size: 1.375rem;
   letter-spacing: var(--letter-spacing-tight);
   line-height: 1;
   background: none;
@@ -107,7 +107,7 @@
   margin-inline-start: auto;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 68.75em) {
   .navbar-index { display: block; }
 }
 
@@ -255,7 +255,7 @@
   background-color: var(--paper-warm);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .navbar-container { gap: var(--space-2); }
 
   .navbar-logo { font-size: var(--font-size-xl); }
@@ -297,7 +297,7 @@
 }
 
 /* The bar of a phone has no room for "Connexion": it moves to the menu. */
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .navbar-container { padding: 0 var(--space-3); }
 
   .navbar-logo { font-size: var(--font-size-lg); }
@@ -311,9 +311,15 @@
   }
 }
 
-@media (max-width: 359px) {
+@media (width < 22.5em) {
   .navbar-container {
     padding: 0 var(--space-2);
     gap: var(--space-1);
   }
+}
+
+/* Large text on a phone leaves no room for "Sign up": the menu leads to the sign-in page, which offers it. */
+@media (max-width: 19em) {
+  .navbar-auth .btn-primary,
+  .navbar-dropdown-caret { display: none; }
 }

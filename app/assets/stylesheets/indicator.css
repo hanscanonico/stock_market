@@ -88,7 +88,7 @@
 
 .is-chartless .indicator-plot { display: none; }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .indicator-name { flex: 1; }
 
   .indicator-settings {

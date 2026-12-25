@@ -5,15 +5,15 @@
   --category-index:     #5B21B6;
   --category-commodity: #9C7A29;
 
-  --navbar-links-height:   44px;
+  --navbar-links-height:   2.75rem;
   --header-height:         var(--navbar-height); /* the bar and, on wide screens, the row of links that scrolls away */
   --indicator-pane-height: 120px;
   --price-chart-height:    clamp(300px, 80vw, 400px);
 }
 
-@media (min-width: 769px) {
+@media (width > 48em) {
   :root {
-    --navbar-height: 64px;
+    --navbar-height: 4rem;
     --header-height: calc(var(--navbar-height) + var(--navbar-links-height));
   }
 }

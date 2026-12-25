@@ -73,13 +73,13 @@
   display: none;
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 64em) {
   .market-strip-list {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 40em) {
   .market-strip-item {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -92,7 +92,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .market-strip-list {
     column-gap: var(--space-2);
   }
@@ -103,5 +103,11 @@
 
   .market-strip-change {
     display: block;
+  }
+}
+
+@media (max-width: 19em) {
+  .market-strip-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -176,7 +176,7 @@
   border-color: var(--info-strong);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .pagination-container,
   .admin-panel .pagination {
     gap: var(--space-4);
@@ -197,7 +197,7 @@
   }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .pagy a,
   .admin-panel .pagy a {
     min-width: 32px;

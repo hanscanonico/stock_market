@@ -10,13 +10,13 @@
   content: " ▼";
 }
 
-@media (min-width: 769px) {
+@media (width > 48em) {
   .group-returns .asset-table-price {
     white-space: nowrap;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .group-returns .assets-table tr {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -60,7 +60,7 @@
   }
 }
 
-@media (max-width: 340px) {
+@media (max-width: 21.25em) {
   .group-returns .asset-table-change :is(.positive, .negative) {
     font-size: var(--font-size-2xs);
   }

@@ -3,7 +3,7 @@
 
 .share-button.is-copied .share-button-done { display: inline; }
 
-@media (max-width: 768px) {
+@media (max-width: 48em) {
   .share-button.is-icon-on-phone {
     padding-inline: var(--space-2);
     border-color: transparent;
