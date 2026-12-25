@@ -14,7 +14,7 @@
   <% if google_sign_in_enabled? && !resource.google_connected? %>
     <%= render layout: "devise/registrations/section", locals: { title: t("account.google.title") } do %>
       <p><%= t("account.google.not_connected") %></p>
-      <%= render "devise/shared/google_button", label: t("account.google.connect"), size: "btn-sm" %>
+      <%= render "devise/shared/google_button", label: t("account.google.connect"), extra_class: "btn-sm" %>
     <% end %>
   <% end %>
 

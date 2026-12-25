@@ -24,16 +24,13 @@ RSpec.describe "Saved screens and alerts on a phone", :js do
 
   %i[free pro].product(%i[en fr]).each do |plan, locale|
     it "keeps every row of a #{plan} user on a 360 px screen in #{locale}", :aggregate_failures do
-      sign_in_with_rows(create(:user, plan: plan))
-      visit edit_user_registration_path
-      click_button locale.to_s.upcase
-      expect(page).to have_css("html[lang='#{locale}']")
+      sign_in_with_rows(create(:user, plan: plan, locale: locale))
       emulate_width(360)
 
       [saved_screeners_path, indicator_alerts_path].each do |path|
         visit path
 
-        expect(page).to have_css(".alert-row-right .btn-danger")
+        expect(page).to have_css("html[lang=#{locale}] .alert-row-right .btn-danger")
         expect(past_the_edge).to be_empty
       end
     end

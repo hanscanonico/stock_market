@@ -5,7 +5,7 @@
   </div>
 
   <% if resource.pending_reconfirmation? %>
-    <p class="form-notice"><%= t("devise.registrations.edit.pending_confirmation", email: resource.unconfirmed_email) %></p>
+    <p class="form-notice form-notice-warning"><%= t("devise.registrations.edit.pending_confirmation", email: resource.unconfirmed_email) %></p>
   <% end %>
 
   <%= render "devise/shared/new_password", f: f, hint: t("devise.registrations.edit.new_password_hint", length: @minimum_password_length) %>
@@ -15,7 +15,7 @@
     <span id="<%= f.field_id(:current_password, :hint) %>" class="form-hint"><%= t("devise.registrations.edit.current_password_hint") %></span>
     <%= f.password_field :current_password, required: true, autocomplete: "current-password", class: "form-input",
                                             aria: { describedby: f.field_id(:current_password, :hint) } %>
-    <button type="submit" form="forgotten_password" class="auth-link"><%= t("devise.registrations.edit.forgot_password") %></button>
+    <button type="submit" form="forgotten_password" class="auth-link btn-bare"><%= t("devise.registrations.edit.forgot_password") %></button>
   </div>
 
   <div class="form-actions">

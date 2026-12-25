@@ -9,10 +9,10 @@
       <%= f.email_field :email, autocomplete: "username", readonly: true, hidden: true %>
 
       <% if resource.google_connected? %>
-        <p class="form-notice"><%= t("devise.passwords.edit.replaces_google") %></p>
+        <p class="form-notice form-notice-warning"><%= t("devise.passwords.edit.replaces_google") %></p>
       <% end %>
       <% if other_account %>
-        <p class="form-notice"><%= t("devise.passwords.edit.replaces_session", current: other_account.email, email: resource.email) %></p>
+        <p class="form-notice form-notice-warning"><%= t("devise.passwords.edit.replaces_session", current: other_account.email, email: resource.email) %></p>
       <% end %>
 
       <%= render "devise/shared/new_password", f: f, required: true, autofocus: true %>

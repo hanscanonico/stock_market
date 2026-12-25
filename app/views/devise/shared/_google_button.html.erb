@@ -1,5 +1,5 @@
-<%# locals: (label:, size: "btn-block") %>
-<%= button_to user_google_oauth2_omniauth_authorize_path, class: ["btn btn-outline auth-google-button", size], data: { turbo: false } do %>
+<%# locals: (label:, extra_class: "btn-block") %>
+<%= button_to user_google_oauth2_omniauth_authorize_path, class: ["btn btn-outline auth-google-button", extra_class], data: { turbo: false } do %>
   <%= image_tag "google-g.svg", alt: "", width: 18, height: 18 %>
   <span><%= label %></span>
 <% end %>

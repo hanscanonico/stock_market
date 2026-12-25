@@ -44,13 +44,6 @@
   gap: var(--space-5);
 }
 
-.auth-form .form-notice {
-  margin: 0;
-  background: var(--premium-tint);
-  border-color: var(--premium);
-  color: var(--premium-strong);
-}
-
 .auth-form .form-actions {
   margin-top: var(--space-2);
 }
@@ -96,14 +89,9 @@
   transition: color var(--transition-slow);
 }
 
-button.auth-link {
+.form-group > .auth-link {
   align-self: flex-start;
-  padding: var(--space-1) 0;
-  background: none;
-  border: 0;
-  font-family: inherit;
-  text-align: start;
-  cursor: pointer;
+  padding-block: var(--space-1);
 }
 
 .auth-link:hover {
