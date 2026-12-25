@@ -15,16 +15,17 @@ module LiveQuotes
       following && following.date > period.last_day ? following : of(period, live)
     end
 
-    # Until February has a close, that of January is still the last one here.
+    # Nil once the month is over: the tables have it from its last close on.
     def self.january_of(period, live)
-      so_far = period&.first_day&.month == 1 ? of(period, live) : newest_of(period, live)
-      so_far if so_far&.date&.month == 1
+      so_far = newest_of(period, live)
+      so_far if so_far&.date&.month == 1 && !so_far.over?
     end
 
     # +change+, in %, is that of the close of +as_of+, and +last_day+ the last that the period counts.
     def initialize(change:, as_of:, last_day:, live:)
       @change = change
       @as_of = as_of
+      @last_day = last_day
       @live = live
       @counted = live.ahead_of_closes? && live.date <= last_day && live.asset.current_price_date == as_of
     end
@@ -32,5 +33,6 @@ module LiveQuotes
     def change = @counted ? ((100 + @change) * @live.price.to_f / @live.asset.current_price) - 100 : @change
     def moving? = @counted && @live.moving?
     def date = @counted ? @live.date : @as_of
+    def over? = !@counted && ExchangeSession.last_close?(@as_of, @last_day)
   end
 end

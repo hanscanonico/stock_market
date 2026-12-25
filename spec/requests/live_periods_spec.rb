@@ -109,12 +109,11 @@ RSpec.describe "Periods under way at the current prices" do
     end
 
     it "gives January alone from the sixth session to its first figure in the table", :aggregate_failures do
-      NewYorkSession.trading_days(Date.new(2027, 1, 4)..Date.new(2027, 1, 29)).each { |day| store_close(day, 132) }
-      travel_to(Time.utc(2027, 2, 1, 17))
-      quote(140.0)
+      NewYorkSession.trading_days(Date.new(2027, 1, 4)..Date.new(2027, 1, 28)).each { |day| store_close(day, 132) }
+      travel_to(Time.utc(2027, 1, 30, 2))
 
-      expect(shown("/january-barometer")).to eq("January 2027: +10.0%, at the close of Jan 29, 2027.")
-      store_close(Date.new(2027, 2, 1), 140)
+      expect(shown("/january-barometer")).to eq("January 2027: +10.0%, at the close of Jan 28, 2027.")
+      store_close(Date.new(2027, 1, 29), 132)
       expect(shown("/january-barometer")).to be_empty
       expect(response.body).to include("2027: +10.0% over the first five sessions, +10.0% in January.")
     end
