@@ -32,27 +32,21 @@ module Assets
     private
 
     def matches = @matches ||= @query.empty? ? {} : found.group_by { |asset| closeness(asset) }.sort.to_h
-    def found = @among.search(@query).most_traded_first.order(:symbol)
+    def found = @among.search(@query).in_search_order
 
     def guesses = @guesses ||= SearchSuggestionsService.call(query: @query)
 
+    # In step with closeness() in tom_select_controller.js, which ranks the assets of a form's list.
     def closeness(asset)
-      names = names_of(asset)
+      names = search_names.of(asset)
       return EXACT if names.include?(typed)
       return FROM_THE_START if names.any? { |name| name.start_with?(typed) }
 
       names.any? { |name| name.include?(" #{typed}") } ? FROM_A_WORD : ANYWHERE
     end
 
-    def names_of(asset)
-      [asset.symbol, asset.processed_name, asset.name, *nicknames[asset.symbol]&.split(", ")].map { |name| plain(name) }
-    end
+    def search_names = @search_names ||= SearchNames.new
 
-    def typed = @typed ||= plain(@query)
-
-    def nicknames = @nicknames ||= Asset.nicknames
-
-    # "^GSPC" is typed gspc, and "BRK-B" brk.b.
-    def plain(name) = Asset.fold_name(name).tr("-", ".").delete_prefix("^")
+    def typed = @typed ||= SearchNames.plain(@query)
   end
 end

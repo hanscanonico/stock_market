@@ -34,7 +34,7 @@ RSpec.describe "Comparison links on an instrument page" do
     expect(page).to have_css("h2", exact_text: "Comparer ZTS")
     click_link "Comparer avec une autre action ou un autre ETF"
     expect(page).to have_current_path("/fr/compare?first=ZTS")
-    expect(page).to have_select("first", selected: "ZTS — Zoetis Inc.")
+    expect(page).to have_select("first", selected: "ZTS (Zoetis Inc.)")
   end
 
   it "leads to the ranking of the stock's group, and the ranking back to the stock", :aggregate_failures do

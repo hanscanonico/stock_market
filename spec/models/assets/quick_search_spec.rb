@@ -35,6 +35,20 @@ RSpec.describe Assets::QuickSearch do
       expect(I18n.with_locale(:fr) { [symbols("gold"), symbols("or").first] }).to eq([%w[GC=F GS], "GC=F"])
     end
 
+    it "knows a share class by either spelling, and a company by the name everybody uses" do
+      list(:stock, "BRK-B", "Berkshire Hathaway Inc. Class B")
+      list(:stock, "META", "Meta Platforms Inc.")
+
+      expect(%w[brk.b BRK-B facebook].map { answer(it) }).to eq(%w[BRK-B BRK-B META])
+    end
+
+    it "knows two currencies by the way they are quoted" do
+      list(:foreign_exchange, "EURUSD=X", "Euro vs US Dollar")
+      list(:foreign_exchange, "EURCAD=X", "Euro vs Canadian Dollar")
+
+      expect(%w[EUR/USD eurusd].map { answer(it) }).to eq(%w[EURUSD=X EURUSD=X])
+    end
+
     it "orders names as close as each other by the money traded" do
       list(:stock, "AWK", "American Water Works Company Inc.", close: 130, volume: 1_000)
       list(:stock, "AXP", "American Express Company", close: 380, volume: 900)

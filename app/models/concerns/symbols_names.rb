@@ -40,9 +40,9 @@ module SymbolsNames
       all_symbols_by_category.values.flatten.index_with { |symbol| translated_name(symbol) }.compact
     end
 
-    # What people call a company listed under another name.
+    # What people call a company listed under another name, or two currencies: "EUR/USD".
     def nicknames
-      all_symbols_by_category.values.flatten.index_with { |symbol| names_data_for_symbol(symbol)[:aka] }.compact
+      all_symbols_by_category.values.flatten.index_with { |symbol| nickname(names_data_for_symbol(symbol)) }.compact
     end
 
     def fate_for(symbol)
@@ -70,6 +70,10 @@ module SymbolsNames
     end
 
     private
+
+    def nickname(names)
+      names[:aka] || names.values_at(:base_currency, :quote_currency).compact.join("/").presence
+    end
 
     def category_from_names_lookup(symbol)
       names_lookup_table.find { |_cat, names| names.key?(symbol) }&.first

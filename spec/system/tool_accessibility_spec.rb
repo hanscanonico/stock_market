@@ -31,7 +31,7 @@ RSpec.describe "Accessibility of the tool pages", :js do
     click_button "Crypto"
 
     expect(page).to have_select("compare_with", visible: :all,
-                                                options: [I18n.t("assets.show.date_filter.none"), "Bitcoin"])
+                                                options: [I18n.t("assets.show.date_filter.none"), "Bitcoin (BTC)"])
     expect(native_select_name("compare_with")).to eq(I18n.t("assets.show.date_filter.compare_with"))
   end
 
@@ -52,7 +52,7 @@ RSpec.describe "Accessibility of the tool pages", :js do
     click_button "Crypto"
 
     expect(page).to have_select("indicator_alert[asset_id]", visible: :all,
-                                                             options: [I18n.t("alerts.form.choose_asset"), "BTC — Bitcoin"])
+                                                             options: [I18n.t("alerts.form.choose_asset"), "Bitcoin (BTC)"])
     expect(native_select_name("indicator_alert_asset_id")).to eq(I18n.t("alerts.form.asset"))
   end
 

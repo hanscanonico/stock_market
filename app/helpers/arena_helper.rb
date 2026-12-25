@@ -58,10 +58,6 @@ module ArenaHelper
       Arena::Rulebook::CATEGORIES.map { |category| [category_display_name(category), category] }
   end
 
-  def arena_asset_options(assets)
-    assets.map { |asset| [arena_asset_name(asset), asset.symbol] }
-  end
-
   def arena_asset_name(asset) = "#{asset.processed_name} (#{asset.symbol})"
 
   def arena_ranking_options

@@ -29,6 +29,8 @@ module Assets
     end
 
     class_methods do
+      def in_search_order = most_traded_first.order(:symbol)
+
       # Of those MEASURED: { id => money of the day of the last close }, each in its own currency.
       def money_traded = by_type(MEASURED).joins(LAST_BARS).pluck(:id, Arel.sql(MONEY_TRADED)).to_h
     end

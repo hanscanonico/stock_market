@@ -13,12 +13,12 @@ class AssetsController < ApplicationController
 
   def asset_options
     asked = params.permit(:category, :exclude, :comparison_selected)
-    @filtered_assets = Asset.in_category(asked[:category]).excluding_symbol(asked[:exclude]).in_name_order
+    @filtered_assets = Asset.in_category(asked[:category]).excluding_symbol(asked[:exclude]).in_search_order
     @selected_symbol = asked[:comparison_selected]
 
     respond_to do |format|
       format.html { render partial: "comparison_select", layout: false }
-      format.json { render json: @filtered_assets.map { |asset| { value: asset.symbol, text: asset.processed_name } } }
+      format.json { render json: helpers.asset_picker_json(@filtered_assets) }
     end
   end
 

@@ -129,8 +129,13 @@ RSpec.describe "Dark mode", :js do
     expect(style_of("canvas", "filter")).to eq("invert(1) hue-rotate(180deg)")
     expect(style_of(".indicator-color-dot", "filter")).to eq("invert(1) hue-rotate(180deg)")
     expect(style_of(".site-footer", "backgroundColor")).to eq("rgb(13, 12, 10)")
-    expect(style_of(".ts-control", "backgroundColor")).to eq("rgb(29, 27, 23)")
+    # Waits for the end of its transition.
+    expect(page).to have_css(".ts-control", style: { "background-color" => "rgba(29, 27, 23, 1)" })
     expect(style_of(".ts-control input", "color")).to eq("rgb(242, 239, 232)")
+    page.execute_script("document.getElementById('compare_with-ts-control').focus()")
+    find_by_id("compare_with-ts-control").send_keys(:escape)
+    expect(page).to have_css(".ts-wrapper.focus:not(.dropdown-active)")
+    expect(style_of(".ts-control", "backgroundColor")).to eq("rgb(29, 27, 23)")
   end
 
   it "leaves the printed page light" do

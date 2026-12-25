@@ -35,8 +35,6 @@ module Comparisons
                    .map { |pair| [pair, pair.symbols.map { |symbol| names.fetch(symbol) }] }
     end
 
-    def asset_options
-      Pair.assets.order(:symbol).map { |asset| ["#{asset.symbol} — #{asset.processed_name}", asset.symbol] }
-    end
+    def assets = Pair.assets.in_search_order
   end
 end
