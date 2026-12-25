@@ -3,7 +3,11 @@ import { Controller } from "@hotwired/stimulus"
 // Shows in a frame what the form amounts to so far.
 export default class extends Controller {
   static targets = ["frame"]
-  static values = { url: String, delay: { type: Number, default: 300 } }
+  static values = { url: String, leftOut: Array, delay: { type: Number, default: 300 } }
+
+  connect() {
+    this.shown = this.#address()
+  }
 
   disconnect() {
     clearTimeout(this.timeout)
@@ -15,8 +19,16 @@ export default class extends Controller {
   }
 
   #show() {
+    const address = this.#address()
+    if (address === this.shown) return
+
+    this.shown = address
+    this.frameTarget.src = address
+  }
+
+  #address() {
     const fields = new FormData(this.element)
-    fields.delete("authenticity_token")
-    this.frameTarget.src = `${this.urlValue}?${new URLSearchParams(fields)}`
+    this.leftOutValue.forEach((name) => fields.delete(name))
+    return `${this.urlValue}?${new URLSearchParams(fields)}`
   }
 }

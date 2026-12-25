@@ -6,7 +6,7 @@ class IndicatorAlertsController < ApplicationController
 
   MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController
 
-  before_action :authenticate_user!, except: %i[index new]
+  before_action :authenticate_user!, except: %i[index new preview]
   before_action :show_what_alerts_do, only: :index, unless: :user_signed_in?
   before_action :leave_retired_asset, only: :new
   before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
@@ -28,9 +28,12 @@ class IndicatorAlertsController < ApplicationController
     @preview = IndicatorAlerts::Preview.build(@indicator_alert)
   end
 
-  # Of the form as it is being filled in.
+  # Of the form as it is being filled in. One left open keeps its figures once the session has ended.
   def preview
-    @preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params))
+    return head(:no_content) unless user_signed_in?
+
+    preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params))
+    render partial: "preview", locals: { preview: preview }, layout: false
   end
 
   def create

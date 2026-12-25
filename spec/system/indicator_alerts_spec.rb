@@ -69,6 +69,11 @@ RSpec.describe "Indicator Alerts", :js do
       fill_in "indicator_alert[threshold]", with: "91"
       expect(page).to have_css("#alert_preview", text: "At the closes of the past year, this condition came true once, on Dec 13, 2026.")
 
+      frame_address = find_by_id("alert_preview")["src"]
+      fill_in "indicator_alert[cooldown_hours]", with: "48"
+      sleep 0.5
+      expect(find_by_id("alert_preview")["src"]).to eq(frame_address)
+
       choose I18n.t("alerts.form.another_series")
       expect(page).to have_no_css("#alert_preview", text: "came true")
       expect(page).to have_css("#alert_preview", text: "SMA (20) at 92")

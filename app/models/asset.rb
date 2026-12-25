@@ -53,6 +53,8 @@ class Asset < ApplicationRecord
     custom_name.presence || self.class.translated_name(symbol) || name
   end
 
+  def recently_priced? = current_price_date.present? && current_price_date >= self.class.stale_cutoff
+
   # What one price of a commodity is for.
   def unit = SymbolsNames::CommodityNames::NAMES.dig(symbol, :unit)
 

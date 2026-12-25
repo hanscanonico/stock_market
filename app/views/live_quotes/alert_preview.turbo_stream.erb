@@ -1,2 +1,5 @@
 <%= render template: "live_quotes/list" %>
-<%= turbo_stream.update "alert_preview_now", alert_values_now(@preview.values_now) %>
+<% if @list.known_prices.any? %>
+  <%= turbo_stream.update "alert_preview_now", alert_values_now(@preview.values_now) %>
+  <%= turbo_stream.update "alert_preview_state", alert_preview_state(@preview) %>
+<% end %>
