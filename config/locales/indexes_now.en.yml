@@ -3,3 +3,6 @@ en:
     below: "%{gap} below the record close of %{date}"
     above: "%{gap} above the record close of %{date}"
     level: "At the record close of %{date}"
+    as_of:
+      price: "at the current price"
+      close: "at the close of %{date}"

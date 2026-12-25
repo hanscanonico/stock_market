@@ -1,17 +1,13 @@
 <% set_seo(title: t("presidential_cycles.seo.title"), description: t("presidential_cycles.seo.description"), canonical: presidential_cycles_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("presidential_cycles.title") %></h1>
   <p class="mt-4"><%= t("presidential_cycles.intro") %></p>
   <% if @page.last_date %>
-    <p class="mt-4">
-      <strong><%= presidential_cycle_now_text(@page) %></strong>
-      <% if @page.change_so_far %>
-        <%= t("presidential_cycles.so_far", year: @page.year, change: article_percent(@page.change_so_far), date: l(@page.last_date, format: :session)) %>
-      <% end %>
-    </p>
+    <p class="mt-4"><strong><%= presidential_cycle_now_text(@page) %></strong></p>
 
     <h2 class="text-lg font-semibold mt-6"><%= t("presidential_cycles.record") %></h2>
+    <%= render partial: "live_quotes/index_study", collection: @page.indexes, as: :index, locals: { page: @page, now: @now } %>
     <p class="mt-2"><%= presidential_cycle_extremes_text(@page) %></p>
     <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("presidential_cycles.record") %>">
       <table class="period-table">
@@ -71,4 +67,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

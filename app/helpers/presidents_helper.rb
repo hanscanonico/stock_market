@@ -3,29 +3,26 @@
 module PresidentsHelper
   def president_facts(index)
     facts = []
-    facts << president_current_text(index) if index.current
     facts << president_same_day_text(index) if index.compared?
     facts << t("presidents.rises", rises: index.rises, count: index.completed.size) if index.completed.many?
     facts << president_pace_text(index) if index.worst_and_best.uniq.many?
     facts
   end
 
-  def president_years(index, term)
-    return t("presidents.since", year: term.from.year) if term == index.current
+  def president_so_far_text(index, so_far)
+    t("presidents.current_html", name: index.current.name, from: l(index.current.from, format: :session),
+                                 **so_far_texts(so_far))
+  end
 
+  def president_years(index, term)
     years = "#{term.from.year}–#{term.to.year}"
     return years unless term == index.unfinished
 
+    years = t("presidents.since", year: term.from.year) if term == index.current
     t("presidents.up_to", years: years, date: l(index.last_date, format: t("bear_markets.date")))
   end
 
   private
-
-  def president_current_text(index)
-    t("presidents.current_html", name: index.current.name, change: article_percent(index.current.change),
-                                 from: l(index.current.from, format: :session),
-                                 date: l(index.last_date, format: :session))
-  end
 
   def president_same_day_text(index)
     t("presidents.same_day", days: index.days, ahead: index.ahead, count: index.compared.size)

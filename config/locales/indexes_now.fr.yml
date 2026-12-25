@@ -3,3 +3,6 @@ fr:
     below: "%{gap} sous la clôture record du %{date}"
     above: "%{gap} au-dessus de la clôture record du %{date}"
     level: "Au niveau de la clôture record du %{date}"
+    as_of:
+      price: "au cours actuel"
+      close: "à la clôture du %{date}"

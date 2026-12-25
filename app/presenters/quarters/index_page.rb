@@ -2,6 +2,7 @@
 
 module Quarters
   class IndexPage
+    STUDY = "quarters"
     NUMBERS = 1..4
 
     Season = Data.define(:number, :quarters) do
@@ -21,6 +22,13 @@ module Quarters
       delegate :last_date, to: :result
 
       def latest = quarters.reject(&:complete).last
+
+      def so_far(live)
+        return unless latest
+
+        LiveQuotes::PeriodSoFar.new(change: latest.change, as_of: last_date, last_day: latest.last_day, live: live)
+      end
+
       def complete = quarters.select(&:complete)
       def rise_share = ChangeSummary.of(complete.map(&:change)).rise_share
       def seasons = complete.group_by(&:number).sort.map { |number, all| Season.new(number: number, quarters: all) }

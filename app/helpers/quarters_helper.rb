@@ -5,11 +5,14 @@ module QuartersHelper
 
   def quarter_facts(index)
     facts = []
-    facts << quarter_latest_text(index) if index.latest
     facts << quarter_rises_text(index) if index.complete.any?
     facts << quarter_averages_text(index) if index.seasons.many?
     facts << quarter_extremes_text(index) if index.complete.many?
     facts
+  end
+
+  def quarter_so_far_text(index, so_far)
+    t("quarters.latest_html", name: quarter_name(index.latest), **so_far_texts(so_far))
   end
 
   # The asterisk is explained under the table.
@@ -19,11 +22,6 @@ module QuartersHelper
   end
 
   private
-
-  def quarter_latest_text(index)
-    t("quarters.latest_html", name: quarter_name(index.latest), change: article_percent(index.latest.change),
-                              date: l(index.last_date, format: :session))
-  end
 
   def quarter_rises_text(index)
     t("quarters.rises", year: index.complete.first.year, share: whole_percent(index.rise_share))

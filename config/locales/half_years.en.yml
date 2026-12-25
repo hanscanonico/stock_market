@@ -9,7 +9,7 @@ en:
       description: "What the S&P 500 (since 1928) and the CAC 40 (since 1990) did from May to October and from November to April in every year, how often each half rose, its average, and what $10,000 became in only one of them."
     title: "Sell in May? Stocks from May to October, year by year"
     intro: "“Sell in May and go away” is an old saying: sell in May, and come back in the autumn. Here is what each index did from May to October and from November to April, every year."
-    current_html: "<strong>From %{from} to %{to}, up to the close of %{date}: %{change}</strong>"
+    current_html: "<strong>From %{from} to %{to}: %{change}</strong>, %{as_of}."
     out: "Staying out from May to October would have missed a rise in %{rises} of %{total} years, and avoided a fall in %{falls}."
     recent: "Over the last %{count} years, the index rose %{summers} times from May to October, and %{winters} times from November to April."
     halves_table: "%{name}: the two halves of the year"

@@ -5,7 +5,8 @@ class LiveQuotesController < ApplicationController
   include OpenPageRequests
   include ScreenerTracking
 
-  INDEX_STUDIES = [AverageCrosses::IndexPage, DailyMoves::IndexPage, Extremes::IndexPage]
+  INDEX_STUDIES = [AverageCrosses::IndexPage, DailyMoves::IndexPage, Extremes::IndexPage, HalfYears::IndexPage,
+                   PresidentialCycles::IndexPage, Presidents::IndexPage, Quarters::IndexPage]
                   .index_by { |page| page::STUDY }.freeze
   GROUPS = [Cac40Stocks::IndexPage, Sectors::IndexPage].index_by { |page| page::GROUP }.freeze
 

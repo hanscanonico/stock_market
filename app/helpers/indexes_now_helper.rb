@@ -19,6 +19,13 @@ module IndexesNowHelper
   # The statistics of a page as its indexes stand now.
   def study_now_partial(page) = "#{page.class.module_parent_name.underscore}/now"
 
+  # For the sentence of a page about a period under way.
+  def so_far_texts(so_far)
+    date = l(so_far.date, format: :session)
+    as_of = so_far.moving? ? t("indexes_now.as_of.price") : t("indexes_now.as_of.close", date: date)
+    { change: article_percent(so_far.change), as_of: as_of }
+  end
+
   def from_record_text(level)
     gap = level.from_record
     side = { -1 => "below", 0 => "level", 1 => "above" }.fetch(gap <=> 0)

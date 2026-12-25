@@ -6,7 +6,9 @@ module Assets
     include ArticleDataQueries
     include FinishedMonths
 
-    Quarter = Data.define(:year, :number, :change, :complete)
+    Quarter = Data.define(:year, :number, :change, :complete) do
+      def last_day = Date.new(year, number * 3).end_of_month
+    end
     Result = Data.define(:last_date, :quarters, :years)
 
     def initialize(symbol:)

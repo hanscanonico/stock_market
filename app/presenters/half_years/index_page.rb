@@ -2,6 +2,7 @@
 
 module HalfYears
   class IndexPage
+    STUDY = "half_years"
     AMOUNT = 10_000
     RECENT_YEARS = Assets::CalendarMonthsService::RECENT_YEARS
 
