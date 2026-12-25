@@ -56,8 +56,9 @@ many requests could get the server refused.
   last record, the close that would start or end a fall of 10% or 20%, the next cross of the averages.
 - **One table follows the price**: the first of the key figures of the indexes, which puts the record, the run of days
   and the year side by side.
-- **Instrument pages convert the price** into dollars in English and into euros in French, at the rate they name: the
-  current one of the pair, asked for once a minute at most and shared by every page, or that of its last daily price.
+- **Instrument pages convert the price** into the currency chosen in the settings of the chart, otherwise into dollars in
+  English and into euros in French, at the rate they name: the current one of the pair, asked for once a minute at most
+  and shared by every page, or that of its last daily price.
 - **The import comes first.** Live requests stop while a bulk sync runs, for one minute after a failure and
   for 15 minutes once the source refuses us. There are never more than 30 a minute, and lists take 20 of
   them at most. A symbol left out of an answer is no failure: it is left alone for five

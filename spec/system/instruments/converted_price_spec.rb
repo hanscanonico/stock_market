@@ -93,6 +93,66 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
     end
   end
 
+  context "with a currency chosen in the settings of the chart" do
+    before do
+      create(:foreign_exchange, symbol: "GBPUSD=X", base_currency: "GBP", currency: "USD", current_price: 1.25, current_price_date: Date.new(2026, 12, 22))
+      [apple, *Asset.where(symbol: %w[EURUSD=X GBPUSD=X])].each do |asset|
+        seed_asset_values(asset, (Date.new(2026, 12, 14)..Date.new(2026, 12, 22)).select(&:on_weekday?)) { { close: asset.current_price.to_f } }
+      end
+    end
+
+    def converted(price, rate) = have_css(".asset-price-local", exact_text: price).and(have_css(".asset-price-rate", exact_text: rate))
+
+    # A request that shouldn't leave has had the time to.
+    def live_addresses
+      page.evaluate_async_script(<<~JS)
+        const done = arguments[0]
+        setTimeout(() => done(performance.getEntriesByType("resource").map((entry) => entry.name).filter((name) => name.includes("/live-quote"))), 300)
+      JS
+    end
+
+    it "is in that currency, in both languages", :aggregate_failures do
+      visit "/instruments/AAPL?display_currency=GBP"
+      expect(page).to converted("or £171.25", "(£1 = $1.2500)")
+
+      visit "/fr/instruments/AAPL?display_currency=GBP"
+      expect(page).to converted("soit £171.25", "(£1 = $1.2500)")
+    end
+
+    it "stays in that of the language if the one chosen is the instrument's own or unknown", :aggregate_failures do
+      %w[USD XXX].each do |currency|
+        visit "/fr/instruments/AAPL?display_currency=#{currency}"
+        expect(page).to converted("soit €200.00", "(€1 = $1.0703)"), currency
+      end
+    end
+
+    it "follows a change of the settings, and keeps it with the next prices", :aggregate_failures, :js do
+      driven_by(:selenium_chrome_headless)
+      accept_cookie_consent
+      publish(live_quote("AAPL", price: 214.0, previous_close: 210.0), rate(1.07), live_quote("GBPUSD=X", price: 1.25, previous_close: 1.24, zone: "UTC"))
+      visit "/instruments/AAPL"
+      expect(page).to have_css(".asset-price", text: "$214.00").and have_no_css(".asset-price-local")
+
+      open_chart_settings
+      select "£ GBP", from: :display_currency
+      find_by_id("apply-period").click
+      expect(page).to converted("or £171.20", "(£1 = $1.2500)")
+
+      travel 1.second
+      publish(live_quote("AAPL", price: 220.0, previous_close: 210.0))
+      page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+      expect(page).to converted("or £176.00", "(£1 = $1.2500)")
+
+      select "$ USD", from: :display_currency
+      find_by_id("apply-period").click
+      expect(page).to have_no_css(".asset-price-local").and have_css(".asset-price", text: "$220.00")
+
+      visit "/instruments/AAPL?display_currency=GBP"
+      expect(page).to converted("or £176.00", "(£1 = $1.2500)")
+      expect(live_addresses).to contain_exactly(end_with("/instruments/AAPL/live-quote?currency=GBP"))
+    end
+  end
+
   context "with a phone", :js do
     before do
       driven_by(:selenium_chrome_headless)

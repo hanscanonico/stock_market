@@ -39,6 +39,12 @@ RSpec.describe "US stocks in a currency" do
       expect(page).to have_text("At the last close, one US dollar was worth €1.0000.")
     end
 
+    it "leads to each stock in that currency, out of the reach of search engines" do
+      visit "/us-stocks-in-canadian-dollars"
+
+      expect(page).to have_css("a.row-link[rel=nofollow][href='/instruments/NVDA?display_currency=CAD']", text: "NVIDIA Corporation")
+    end
+
     it "counts the stocks whose gain a weaker dollar took away", :aggregate_failures do
       visit "/us-stocks-in-canadian-dollars"
 
@@ -67,7 +73,7 @@ RSpec.describe "US stocks in a currency" do
       expect(page).to have_css("h1", text: /Les actions américaines en euros.: leurs performances en 2026/)
       expect(page).to have_text(/le dollar américain a gagné 25,0.% face à l'euro/)
       expect(page).to have_text("L'une d'entre elles a reculé en dollars américains, mais progressé en euros.")
-      expect(page).to have_link("Livres sterling", href: "/fr/us-stocks-in-pounds").and have_link("NVIDIA Corporation", href: "/fr/instruments/NVDA")
+      expect(page).to have_link("Livres sterling", href: "/fr/us-stocks-in-pounds").and have_link("NVIDIA Corporation", href: "/fr/instruments/NVDA?display_currency=EUR")
     end
 
     it "says so of a dollar that hardly moved, and counts nothing then" do

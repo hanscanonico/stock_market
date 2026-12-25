@@ -18,17 +18,19 @@ module LiveQuotes
 
     delegate :local_time, :zone, :closes_at, to: :@quote
 
-    # +period+ is that of the chart, :day or :week.
-    def self.build(asset:, period: :day)
-      new(asset: asset, quote: Board.read([asset.symbol])[asset.symbol], period: period, extended_hours: true)
+    # +period+ is that of the chart, :day or :week, and +currency+ the one its reader chose, if any.
+    def self.build(asset:, period: :day, currency: nil)
+      new(asset: asset, quote: Board.read([asset.symbol])[asset.symbol], period: period, extended_hours: true,
+          currency: currency)
     end
 
     # Only a page that shows the price outside the session needs it every minute: +extended_hours+.
-    def initialize(asset:, quote:, period: :day, extended_hours: false)
+    def initialize(asset:, quote:, period: :day, extended_hours: false, currency: nil)
       @asset = asset
       @quote = quote
       @period = period
       @extended_hours = extended_hours
+      @currency = currency
       @week = WeekBoard.read(asset.symbol) if period == :week
       @now = Time.current
     end
@@ -51,7 +53,7 @@ module LiveQuotes
     def converted
       return @converted if defined?(@converted)
 
-      @converted = ConvertedPrice.for(self)
+      @converted = ConvertedPrice.for(self, chosen: @currency)
     end
 
     def returns_strip

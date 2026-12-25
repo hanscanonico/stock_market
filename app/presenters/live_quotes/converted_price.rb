@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module LiveQuotes
-  # A price in the currency its reader most likely pays in, at the current rate or, without one, at that of the last
-  # daily price.
+  # A price in the currency its reader chose or most likely pays in, at the current rate or, without one, at that of the
+  # last daily price.
   class ConvertedPrice
     CURRENCY = { en: "USD", fr: "EUR" }.freeze
     IN_MONEY = %w[stock etf crypto commodity].freeze
@@ -11,10 +11,11 @@ module LiveQuotes
 
     attr_reader :currency
 
-    # nil if the price is in that currency already or isn't money, or if either is too old to go with the other.
-    def self.for(live, currency: CURRENCY.fetch(I18n.locale))
+    # nil if the price is in those currencies already or isn't money, or if either is too old to go with the other.
+    def self.for(live, chosen: nil)
       asset = live.asset
-      return if asset.currency == currency || IN_MONEY.exclude?(asset.category) || !recent?(live.price, live.date)
+      currency = currency_for(asset, chosen)
+      return if currency.nil? || IN_MONEY.exclude?(asset.category) || !recent?(live.price, live.date)
 
       pair, inverted = Assets::ForeignExchange.pair_between(from: asset.currency, to: currency)
       return if pair.nil?
@@ -25,8 +26,12 @@ module LiveQuotes
       new(price: live.price, currency: currency, pair: pair, inverted: inverted, quote: quote)
     end
 
+    def self.currency_for(asset, chosen)
+      [chosen, CURRENCY.fetch(I18n.locale)].compact.find { it != asset.currency }
+    end
+
     def self.recent?(price, date) = price.to_f.positive? && date.present? && date >= Asset.stale_cutoff
-    private_class_method :recent?
+    private_class_method :currency_for, :recent?
 
     def initialize(price:, currency:, pair:, inverted:, quote:)
       @price = price

@@ -4,15 +4,26 @@ module LiveQuotesHelper
   LIVE_QUOTES_RESUMED_BY = %w[visibilitychange@document live-pause:change@window storage@window].freeze
 
   # A stream replaces what is in this element and never the element, so its controller goes on.
-  def live_quotes_attributes(id, url)
+  def live_quotes_attributes(id, url, **data)
     return {} unless LiveQuotes::Board.enabled?
 
-    { id: id, data: { controller: "live-quotes", live_quotes_url_value: url,
+    { id: id, data: { controller: "live-quotes", live_quotes_url_value: url, **data,
                       action: LIVE_QUOTES_RESUMED_BY.map { |event| "#{event}->live-quotes#resume" }.join(" ") } }
   end
 
-  def instrument_quotes_attributes(asset)
-    asset.retired? ? {} : live_quotes_attributes("live_quote", live_quote_instrument_path(asset.symbol))
+  def instrument_quotes_attributes(asset, currency: nil)
+    return {} if asset.retired?
+
+    live_quotes_attributes("live_quote", live_quote_instrument_path(asset.symbol),
+                           live_quotes_currency_value: currency.to_s)
+  end
+
+  # In the frame of the chart's settings, for the price above it.
+  def chosen_currency_tag(code)
+    return unless LiveQuotes::Board.enabled?
+
+    tag.div(hidden: true, data: { controller: "chosen-currency", chosen_currency_code_value: code.to_s,
+                                  chosen_currency_live_quotes_outlet: "#live_quote" })
   end
 
   def live_list_attributes(list, url: nil)

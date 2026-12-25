@@ -35,7 +35,7 @@ module Assets
 
     def convertible? = !asset.rate? && available_currencies.size > 1
 
-    def live_price = @live_price ||= LiveQuotes::InstrumentPrice.build(asset: asset)
+    def live_price = @live_price ||= LiveQuotes::InstrumentPrice.build(asset: asset, currency: chosen_currency)
 
     def currency_options
       options = available_currencies.map { |c| ["#{ApplicationHelper::CURRENCY_UNITS.fetch(c, c)} #{c}", c] }
@@ -82,6 +82,7 @@ module Assets
     def volume? = @window.traded_bar_count > @window.bar_count * VOLUME_SHARE
 
     def converted? = price_currency != asset.currency
+    def chosen_currency = (price_currency if converted?)
 
     # Two assets may never have had a price on the same day: the returns are then those of this one.
     def returns_compared? = comparison_asset && shared_sessions.dates.any?
