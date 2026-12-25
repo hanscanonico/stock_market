@@ -5,6 +5,11 @@ module Indicators
     include Callable
     include ChartDatasetHelper
 
+    FILES = %w[config/indicators.yml app/models/indicator_{config,dataset}.rb app/services/{concerns,indicators}/*.rb]
+            .flat_map { |files| Rails.root.glob(files).sort }.freeze
+    # For the key of a cached chart: a deploy that changes how indicators are drawn draws them again.
+    CODE = Digest::SHA256.hexdigest(FILES.map(&:read).join).freeze
+
     LINE_STYLE = { type: "line", borderWidth: 1.5, pointRadius: 0 }.freeze
 
     def initialize(config:, asset_values:, warmup_values: [], periods: nil, params: {})

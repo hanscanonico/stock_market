@@ -132,6 +132,21 @@ RSpec.describe Indicators::ChartDatasetsService do
       .with(hash_including(params: { atr_period: 14, multiplier: 3.0 }))
   end
 
+  it "names every file whose methods draw an indicator, so a cached chart follows them" do
+    year = bars(Array.new(300) { |day| 100 + (10 * Math.sin(day / 7.0)) })
+    used = Set.new
+    trace = TracePoint.new(:call) { |call| used << call.path if call.path.start_with?(Rails.root.join("app").to_s) }
+
+    trace.enable do
+      IndicatorConfig::REGISTRY.each_value do |config|
+        described_class.call(config: config, asset_values: year, periods: config.periods&.first(1))
+      end
+    end
+
+    expect(used.size).to be > IndicatorConfig::REGISTRY.size
+    expect([*used, Rails.root.join("config/indicators.yml").to_s] - described_class::FILES.map(&:to_s)).to be_empty
+  end
+
   it "returns no datasets for no periods" do
     expect(render(:sma, [1, 2, 3], periods: [])).to eq([])
   end

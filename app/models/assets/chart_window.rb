@@ -80,8 +80,8 @@ module Assets
     def indicator_datasets(config, periods:, resolved_params:)
       return [] if periods&.empty? || comparison_asset
 
-      cache_read("indicator/datasets", asset.cache_fingerprint, config.kind, start_date, end_date,
-                 target_currency(asset), Array(periods).sort, resolved_params) do
+      cache_read("indicator/datasets", asset.cache_fingerprint, Indicators::ChartDatasetsService::CODE, config.kind,
+                 start_date, end_date, target_currency(asset), Array(periods).sort, resolved_params) do
         Indicators::ChartDatasetsService.call(
           config: config, asset_values: converted_asset_values, periods: periods, params: resolved_params,
           warmup_values: warmup_values(config, periods: periods, resolved_params: resolved_params)
