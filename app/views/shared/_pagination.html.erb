@@ -1,7 +1,8 @@
-<% sizes = pagy_items_per_page_select(pagy, item_name: item_name, extra_params: extra_params, turbo_frame: turbo_frame) %>
+<% section = local_assigns[:section] %>
+<% sizes = pagy_items_per_page_select(pagy, item_name: item_name, extra_params: extra_params, turbo_frame: turbo_frame, section: section) %>
 <% if pagy.pages > 1 || sizes.present? %>
   <div class="<%= local_assigns.fetch(:container_class, "pagination-container") %>">
-    <%== pagy.series_nav(id: "pagy-nav") if pagy.pages > 1 %>
+    <%== pager_nav(pagy, id: "pagy-nav", section: section) if pagy.pages > 1 %>
     <%= sizes %>
   </div>
 <% end %>

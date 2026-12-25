@@ -51,7 +51,6 @@
   border-top: var(--border-width-2) solid var(--line-rule);
   padding-top: var(--space-6);
   margin-top: var(--space-12);
-  scroll-margin-top: calc(var(--navbar-height) + var(--space-4));
 }
 
 .articles-section-title {

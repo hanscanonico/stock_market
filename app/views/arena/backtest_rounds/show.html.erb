@@ -32,7 +32,7 @@
     <%= render "arena/stat", label: t("arena.table.fees"), value: arena_money(round.fees_paid, precision: 2) %>
   </div>
 
-  <h2 class="text-lg font-semibold mb-3"><%= t("arena.agent.transactions") %></h2>
+  <h2 id="trades" class="text-lg font-semibold mb-3"><%= t("arena.agent.transactions") %></h2>
   <% if @page.trades.empty? %>
     <p class="text-muted"><%= t("arena.agent.no_transactions") %></p>
   <% else %>
@@ -70,6 +70,6 @@
         </tbody>
       </table>
     </div>
-    <%= render "shared/pager", pagy: @page.trades_pagy, id: "trades-nav" %>
+    <%= render "shared/pager", pagy: @page.trades_pagy, id: "trades-nav", section: "trades" %>
   <% end %>
 </div>
