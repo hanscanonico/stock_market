@@ -675,6 +675,40 @@ ALTER SEQUENCE public.asset_descriptions_id_seq OWNED BY public.asset_descriptio
 
 
 --
+-- Name: asset_peers; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.asset_peers (
+    id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    peer_id bigint NOT NULL,
+    correlation double precision NOT NULL,
+    since date NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: asset_peers_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.asset_peers_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: asset_peers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.asset_peers_id_seq OWNED BY public.asset_peers.id;
+
+
+--
 -- Name: asset_sync_attempts; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1768,6 +1802,13 @@ ALTER TABLE ONLY public.asset_descriptions ALTER COLUMN id SET DEFAULT nextval('
 
 
 --
+-- Name: asset_peers id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_peers ALTER COLUMN id SET DEFAULT nextval('public.asset_peers_id_seq'::regclass);
+
+
+--
 -- Name: asset_sync_attempts id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2090,6 +2131,14 @@ ALTER TABLE ONLY public.asset_description_batches
 
 ALTER TABLE ONLY public.asset_descriptions
     ADD CONSTRAINT asset_descriptions_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: asset_peers asset_peers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_peers
+    ADD CONSTRAINT asset_peers_pkey PRIMARY KEY (id);
 
 
 --
@@ -2513,6 +2562,20 @@ CREATE UNIQUE INDEX index_asset_descriptions_on_asset_id_and_locale ON public.as
 
 
 --
+-- Name: index_asset_peers_on_asset_id_and_peer_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_asset_peers_on_asset_id_and_peer_id ON public.asset_peers USING btree (asset_id, peer_id);
+
+
+--
+-- Name: index_asset_peers_on_peer_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_asset_peers_on_peer_id ON public.asset_peers USING btree (peer_id);
+
+
+--
 -- Name: index_asset_sync_attempts_on_asset_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -2814,6 +2877,14 @@ CREATE UNIQUE INDEX index_watchlist_items_on_user_id_and_asset_id ON public.watc
 
 
 --
+-- Name: asset_peers fk_rails_05cb6ce696; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_peers
+    ADD CONSTRAINT fk_rails_05cb6ce696 FOREIGN KEY (asset_id) REFERENCES public.assets(id) ON DELETE CASCADE;
+
+
+--
 -- Name: watchlist_items fk_rails_077cf8f283; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2923,6 +2994,14 @@ ALTER TABLE ONLY public.asset_sync_attempts
 
 ALTER TABLE ONLY public.arena_positions
     ADD CONSTRAINT fk_rails_5a984efe78 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
+-- Name: asset_peers fk_rails_5e03c867fb; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.asset_peers
+    ADD CONSTRAINT fk_rails_5e03c867fb FOREIGN KEY (peer_id) REFERENCES public.assets(id) ON DELETE CASCADE;
 
 
 --
@@ -3076,6 +3155,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261225040000'),
 ('20261224220000'),
 ('20261224210000'),
 ('20261224190000'),

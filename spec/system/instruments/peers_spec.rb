@@ -1,0 +1,61 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Instruments that move like another" do
+  let(:jpm) { create(:stock, symbol: "JPM", name: "JPMorgan Chase & Co.") }
+
+  before do
+    driven_by(:rack_test)
+    create(:stock, symbol: "KC", name: "Kingsoft Cloud")
+  end
+
+  def peer(asset, symbol, name, correlation, type: :stock, since: 1.year.ago.to_date)
+    AssetPeer.create!(asset: asset, peer: create(type, symbol: symbol, name: name), correlation: correlation, since: since)
+  end
+
+  it "are listed closest first, with how close they are, in place of the neighbours in the alphabet", :aggregate_failures do
+    peer(jpm, "WFC", "Wells Fargo & Company", 0.762, since: 1.year.ago.to_date + 1.week)
+    peer(jpm, "BAC", "Bank of America Corporation", 0.794)
+
+    visit "/instruments/JPM"
+    within("section", text: "What moves like JPM") do
+      expect(all("a").pluck(:href)).to eq(%w[/instruments/BAC /instruments/WFC])
+      expect(page).to have_text("these had the daily changes closest to those of JPM over the past year: a correlation of 0.76 to 0.79, where 1 means always in step")
+    end
+    expect(page).to have_no_text("Related instruments").and(have_no_text("Kingsoft Cloud"))
+  end
+
+  it "are said in French, and as the only one if there is one", :aggregate_failures do
+    peer(create(:commodity, symbol: "GC=F", name: "Gold"), "SI=F", "Silver", 0.831, type: :commodity)
+
+    visit "/fr/instruments/GC=F"
+    within("section", text: "Ce qui évolue de la même façon") do
+      expect(page).to have_link("Argent", href: "/fr/instruments/SI=F")
+      expect(page).to have_text(/c'est le seul instrument du même type dont les variations quotidiennes ont été proches.: une corrélation de 0,83, où 1/)
+    end
+  end
+
+  it "say so if one of them was listed during the year", :aggregate_failures do
+    peer(jpm, "BAC", "Bank of America Corporation", 0.794)
+    peer(jpm, "NEWB", "New Bank", 0.6, since: 1.year.ago.to_date + 8.days)
+
+    visit "/instruments/JPM"
+    expect(page).to have_text("closest to those of JPM over the past year, or since they were listed: a correlation of 0.60 to 0.79")
+    visit "/fr/instruments/JPM"
+    expect(page).to have_text("Sur un an, ou depuis leur cotation, ce sont les instruments du même type")
+  end
+
+  it "are named after an instrument without a ticker by its name" do
+    peer(create(:index, symbol: "^GSPC", name: "S&P 500"), "^DJI", "Dow Jones", 0.86, type: :index)
+
+    visit "/instruments/%5EGSPC"
+    expect(page).to have_css("h2", exact_text: "What moves like S&P 500").and(have_text("it alone had daily changes close to those of S&P 500"))
+  end
+
+  it "leave the page its related instruments if there are none" do
+    visit instrument_path(jpm.symbol)
+
+    expect(page).to have_css("h2", text: "Related instruments").and(have_link("Kingsoft Cloud")).and(have_no_text("What moves like"))
+  end
+end
