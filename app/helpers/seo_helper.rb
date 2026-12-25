@@ -55,6 +55,14 @@ module SeoHelper
             "distribution" => [{ "@type" => "DataDownload", "encodingFormat" => "text/csv", "contentUrl" => file_url }])
   end
 
+  # Search engines get the trail that the link and the heading show.
+  def heading_under(back, path, title, size: "text-2xl")
+    parents = { SITE_NAME => root_path, back.delete_prefix("← ") => path }
+    parents.transform_values! { |parent| URI.join(SITE_URL, parent) }
+    safe_join([breadcrumb_json_ld(parents, title), link_to(back, path, class: "asset-breadcrumb"),
+               tag.h1(title, class: [size, "font-bold mt-4"])], "\n")
+  end
+
   # The page's parents as { name => url }, then its own name.
   def breadcrumb_json_ld(parents, current)
     items = [*parents.map { |name, url| { "name" => name, "item" => url } }, { "name" => current }]

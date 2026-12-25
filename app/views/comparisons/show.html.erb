@@ -3,8 +3,7 @@
            canonical: comparison_path(@page.pair), noindex: !@page.popular?) %>
 
 <div class="container-narrow mt-6 mb-6">
-  <%= link_to t("compare.show.back"), comparisons_path, class: "asset-breadcrumb" %>
-  <h1 class="text-3xl font-bold mt-4"><%= @page.title %></h1>
+  <%= heading_under t("compare.show.back"), comparisons_path, @page.title, size: "text-3xl" %>
   <p class="text-secondary mt-2"><%= t("compare.show.dek", **@page.seo_values) %></p>
 
   <%= tag.div(class: "article-table-wrap mt-6", **live_list_attributes(@page.price_list)) do %>

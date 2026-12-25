@@ -196,4 +196,22 @@ RSpec.describe SeoHelper do
       expect(result).to include('"name":"Test"')
     end
   end
+
+  describe "#heading_under" do
+    subject(:heading) { Nokogiri::HTML5.fragment(helper.heading_under("← Markets in 2025", "/markets/2025", "The S&P 500 in May", size: "text-3xl")) }
+
+    let(:trail) { JSON.parse(heading.at_css("script").text)["itemListElement"] }
+
+    it "writes the link to the page above, then the title", :aggregate_failures do
+      expect(heading.at_css("a.asset-breadcrumb")["href"]).to eq("/markets/2025")
+      expect(heading.at_css("a.asset-breadcrumb + h1.text-3xl").text).to eq("The S&P 500 in May")
+    end
+
+    it "gives search engines the same trail, without the arrow" do
+      expect(trail.map { |step| step.values_at("position", "name", "item") }).to eq(
+        [[1, "VantageLedger", "https://vantage-ledger.com/"], [2, "Markets in 2025", "https://vantage-ledger.com/markets/2025"],
+         [3, "The S&P 500 in May", nil]]
+      )
+    end
+  end
 end

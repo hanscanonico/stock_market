@@ -3,8 +3,7 @@
            canonical: performer_path(@page.year)) %>
 
 <div class="container mt-6">
-  <%= link_to t("performers.period_page.back"), performers_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= t("performers.title", period: @page.year) %></h1>
+  <%= heading_under t("performers.period_page.back"), performers_path, t("performers.title", period: @page.year) %>
   <%= render "period", page: @page, period: @page.year, column: @page.year %>
   <%= render "shared/months", months: @page.months_of_the_year, current: nil, address: method(:performer_month_address), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:performer_quarter_address) %>
 </div>
