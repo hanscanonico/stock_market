@@ -68,14 +68,10 @@ module LiveQuotes
       ((at - starts_at.to_i) * WIDTH / (ends_at - starts_at)).clamp(0, WIDTH).round(1)
     end
 
-    def height_of(change) = ((heights.end - change) * HEIGHT / (heights.end - heights.begin)).round(1)
+    def height_of(change) = scale.height_of(change)
 
-    def heights
-      @heights ||= begin
-        low, high = [0, *changes.flatten(1).map(&:last)].minmax
-        room = [(LEAST_RANGE - (high - low)) / 2, 0].max
-        (low - room)..(high + room)
-      end
+    def scale
+      @scale ||= Charts::Scale.new([0, *changes.flatten(1).map(&:last)], least: LEAST_RANGE, height: HEIGHT)
     end
   end
 end

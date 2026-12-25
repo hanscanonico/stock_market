@@ -1,0 +1,5 @@
+<%# locals: (asset:) %>
+<td class="instrument-name">
+  <%= link_to asset.common_name, instrument_path(asset.symbol), class: "row-link block truncate", data: { turbo_frame: "_top" } %>
+  <span class="block truncate text-xs text-muted"><%= asset.other_name %></span>
+</td>

@@ -3,7 +3,7 @@
 module Assets
   class ListOrder
     DIRECTIONS = { "rises" => :desc, "falls" => :asc }.freeze
-    CHOICES = [nil, *DIRECTIONS.keys, "symbol"].freeze
+    CHOICES = [nil, *DIRECTIONS.keys, "name"].freeze
     # The date most assets of a category share, because a few are always ahead or behind.
     SESSIONS = <<~SQL.squish
       LEFT JOIN (
@@ -46,7 +46,7 @@ module Assets
       found = listed.search(@query)
       return by_change(found) if by_change?
 
-      sort ? found.reorder(:symbol) : main_ones_first(found)
+      sort ? found.sort_by { |asset| Asset.fold_name(asset.common_name) } : main_ones_first(found)
     end
 
     private

@@ -1,0 +1,6 @@
+<%# locals: (year:) %>
+<% if year %>
+  <span class="<%= change_direction(year.change) %>"><%= written_return(year.change, points: year.in_points?) %></span>
+<% else %>
+  <span class="text-muted">—</span>
+<% end %>

@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module AssetListHelper
-  ARIA_SORTS = { "rises" => "descending", "falls" => "ascending" }.freeze
+  # The column that each order follows, and which way.
+  ARIA_SORTS = { "rises" => %w[day descending], "falls" => %w[day ascending], "name" => %w[name ascending] }.freeze
 
   # Categories, orders and searches are other ways into the same list, whose pages have an address each.
   def list_seo(page)
@@ -26,7 +27,10 @@ module AssetListHelper
             data: { turbo_frame: page.frame, keep_focus_target: ("fallback" unless sort) }
   end
 
-  def aria_sort(order) = ARIA_SORTS[order&.sort]
+  def sortable_header(column, order, **)
+    sorted, direction = ARIA_SORTS[order&.sort]
+    tag.th(t("assets.index.table.#{column}"), scope: "col", aria: { sort: (direction if sorted == column) }, **)
+  end
 
   def list_order_note(order)
     return t("assets.index.order_note.by_change") if order.by_change?

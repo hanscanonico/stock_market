@@ -303,7 +303,7 @@ RSpec.describe "Live quotes", :js do
     publish(live_quote("AAPL", price: 102.5, at: 16.hours.ago, opens_at: 90.minutes.from_now, closes_at: 5.hours.from_now,
                                extended: extended_hours(:before, price: 103.0, at: 1.minute.ago, closes_at: 12.hours.from_now)))
     come_back_to_the_page
-    expect(page).to have_css(".asset-table-price", text: "$102.50").and have_css(".asset-table-price-date", text: "Pre-market $103.00 +0.49%")
+    expect(page).to have_css(".asset-table-price", text: "$102.50").and have_css(".asset-table-price-date", text: "Pre-market +0.49%")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
   end
 

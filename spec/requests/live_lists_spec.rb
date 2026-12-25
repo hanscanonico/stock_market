@@ -17,14 +17,14 @@ RSpec.describe "Live prices in lists" do
 
   def rows
     response.parsed_body.css(".asset-table-row").map do |row|
-      [row.at_css(".asset-table-symbol .row-link").text, *row.css(".asset-table-price, .asset-table-change").map { it.text.squish }]
+      [row.at_css(".instrument-name .row-link").text, *row.css(".asset-table-price, .asset-table-change").map { it.text.squish }]
     end
   end
 
   def updates(path)
     get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
     response.parsed_body.css("turbo-stream").to_h do |stream|
-      [stream["targets"][/\A\[id\$=(.+)\]\z/, 1], stream.at_css("template").inner_html.gsub(/<[^>]+>/, " ").squish]
+      [stream["target"] || stream["targets"][/\A\[id\$=(.+)\]\z/, 1], stream.at_css("template").inner_html.gsub(/<[^>]+>/, " ").squish]
     end
   end
 
@@ -48,6 +48,17 @@ RSpec.describe "Live prices in lists" do
                           ["NVDA", "$101.00 Close Dec 23", "▲ +1.00%"], ["TSLA", "$100.00 Close Dec 22", "▲ +1.50%"]])
       expect(followed_symbols).to eq(%w[AAPL MSFT NVDA TSLA])
       expect(response.body).to include("Prices follow the markets while they are open.")
+    end
+
+    it "carries the return of the past year on to the price of the moment", :aggregate_failures do
+      apple = Asset.find_by_symbol("AAPL")
+      seed_asset_values(apple, [Date.new(2025, 12, 23), Date.new(2026, 12, 22)]) { |_date, i| { close: [50, 100][i] } }
+      get "/instruments"
+      expect(response.parsed_body.at_css("#live_year_asset_#{apple.id}").text.squish).to eq("+105.0%")
+      expect(response.parsed_body.css(".asset-table-year .day-chart-line").size).to eq(1)
+
+      publish(live_quote("AAPL", price: 101.0))
+      expect(updates(response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"])).to include("live_year_asset_#{apple.id}" => "+102.0%")
     end
 
     it "keeps daily closes once ranked by their change", :aggregate_failures do
@@ -88,7 +99,7 @@ RSpec.describe "Live prices in lists" do
     get "/watchlist"
 
     expect(response.parsed_body.css(".asset-table-row").map { |row| row.css(".day-line polyline").size }).to eq([0, 1])
-    expect(main_text).to include("Prices follow the markets while they are open.", "the dashed line of the small charts")
+    expect(main_text).to include("Prices follow the markets while they are open.", "In the small charts, the dashed line is the price each change starts from.")
     address = response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"]
 
     get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -106,15 +117,17 @@ RSpec.describe "Live prices in lists" do
     expect(response.body).not_to include("market-day")
   end
 
-  it "speaks of no small chart in a watchlist of daily closes", :aggregate_failures do
+  it "draws the past year alone in a watchlist of daily closes", :aggregate_failures do
     Flipper.disable(:live_quotes)
     user = create(:user)
-    create(:watchlist_item, user: user, asset: Asset.find_by_symbol("AAPL"))
+    apple = Asset.find_by_symbol("AAPL")
+    seed_asset_values(apple, [Date.new(2025, 12, 23), Date.new(2026, 12, 22)]) { |_date, i| { close: [50, 100][i] } }
+    create(:watchlist_item, user: user, asset: apple)
     login_as(user, scope: :user)
     get "/watchlist"
 
-    expect(main_text).to include("Prices are daily closes")
-    expect(main_text).not_to include("small charts")
+    expect(main_text).to include("Prices are daily closes", "+100.0%")
+    expect(response.parsed_body.css(".day-chart-line").map { it.ancestors("td").first["class"] }).to eq(["asset-table-year"])
   end
 
   describe "the answer to a list" do
@@ -203,7 +216,7 @@ RSpec.describe "Live prices in lists" do
 
       it "takes the place of the close's date, and leaves the day's change alone", :aggregate_failures do
         expect(updates("/live-prices?symbols=AAPL").values).to eq(["$102.50 After hours $101.50 -0.98%", "▲ +2.50%"])
-        expect(updates("/fr/live-prices?symbols=AAPL").values.first).to eq("$102.50 Après la clôture $101.50 -0.98%")
+        expect(updates("/fr/live-prices?symbols=AAPL").values.first).to eq("$102.50 Hors séance $101.50 -0.98%")
         expect(response.headers["X-Next-Update"]).to eq("60")
       end
 

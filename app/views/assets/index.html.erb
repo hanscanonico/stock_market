@@ -49,13 +49,17 @@
     <% if @page.assets.any? %>
       <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@page.list)) do %>
         <table class="assets-table">
-          <%= render "assets/asset_table_header", order: @page.order %>
+          <%= render "assets/asset_table_header", order: @page.order, money_traded: @page.money_traded %>
           <tbody>
-            <%= render partial: "asset_row", collection: @page.list.prices, as: :live %>
+            <%= render partial: "asset_row", collection: @page.list.prices, as: :live,
+                       locals: { list: @page.list, money_traded: @page.money_traded } %>
           </tbody>
         </table>
       <% end %>
-      <p class="assets-table-note"><%= list_order_note(@page.order) %> <%= list_price_note(@page.list) %></p>
+      <p class="assets-table-note">
+        <%= list_order_note(@page.order) %> <%= list_price_note(@page.list) %>
+        <span class="small-charts-note"><%= t("assets.index.small_charts") %></span>
+      </p>
     <% else %>
       <div class="empty-state text-center">
         <% if @page.suggestions.any? %>

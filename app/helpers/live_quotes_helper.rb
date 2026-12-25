@@ -36,6 +36,7 @@ module LiveQuotesHelper
     options = { symbols: list.symbols.join(",") }
     options[:extended_hours] = false unless list.extended_hours
     options[:drawn] = true if list.drawn
+    options[:yearly] = true if list.yearly
     options[:compared] = true if list.compared
     options
   end
@@ -93,13 +94,12 @@ module LiveQuotesHelper
     t("live_quotes.status.daily", date: l(date, format: format))
   end
 
-  # +localized+ for the pages that write their figures the way of the reader's language, unlike the lists.
-  def extended_price_text(live, localized:)
-    extended = live.extended_today
-    return t("live_quotes.futures") if extended.futures?
+  def extended_session(extended) = t("live_quotes.listed_session.#{extended.session}")
 
-    price = localized ? index_price(live, extended.price) : instrument_price(live.asset, extended.price)
-    "#{t("live_quotes.extended.#{extended.session}")} #{price}"
+  # +localized+ for the pages that write their figures the way of the reader's language, unlike the lists.
+  def extended_price(live, localized:)
+    price = live.extended_today.price
+    localized ? index_price(live, price) : instrument_price(live.asset, price)
   end
 
   def extended_change_text(live, localized:)
@@ -121,7 +121,7 @@ module LiveQuotesHelper
     asset = live.asset
     text = t("live_quotes.tab.#{live.status}", price: instrument_price(asset, live.price),
                                                change: signed_change(live.change, points: asset.rate?),
-                                               name: asset.traded_by_ticker? ? asset.symbol : asset.processed_name)
+                                               name: asset.common_name)
     tag.span(hidden: true, data: { controller: "tab-price", tab_price_text_value: text, live_quotes_target: "tabPrice",
                                    tab_price_refreshed_at_value: Time.current.to_f,
                                    action: "visibilitychange@document->tab-price#swap" })
@@ -144,8 +144,16 @@ module LiveQuotesHelper
   end
 
   # 196,558,036 shares are "197M", or "197 M" in French.
-  def short_volume(shares)
-    number_to_human(shares, units: :"live_quotes.movers.volume_units", format: t("live_quotes.movers.volume_format"))
+  def short_volume(shares, **)
+    format = t("live_quotes.movers.volume_format")
+    number_to_human(shares, units: :"live_quotes.movers.volume_units", format: format, **)
+  end
+
+  # "$38.1B", with the point of the other figures of a list in French too.
+  def short_money(amount, currency)
+    return tag.span("—", class: "text-muted") unless amount&.positive?
+
+    "#{currency_unit(currency)}#{short_volume(amount, separator: '.')}"
   end
 
   def figures_date(figures)

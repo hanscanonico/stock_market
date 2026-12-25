@@ -9,7 +9,7 @@ RSpec.describe "Names of commodities in French" do
     create(:stock, symbol: "ABT", name: "Abbott Laboratories Corporation")
   end
 
-  def symbols = all("td.asset-table-symbol").map { |cell| cell.text.split.first }
+  def symbols = all(".instrument-name .row-link").map { |link| link[:href].split("/").last }
 
   it "finds gold by its French name and calls it so on its page", :aggregate_failures do
     visit "/fr/instruments?search=or"

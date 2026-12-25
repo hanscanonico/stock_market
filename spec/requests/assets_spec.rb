@@ -87,7 +87,7 @@ RSpec.describe "Assets" do
         page = response.parsed_body
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10")
         expect(page.at_css(".assets-table-note").text.squish)
-          .to eq("Ranked by the money traded on the last full day. Prices are daily closes and may be delayed.")
+          .to start_with("Ranked by the money traded on the last full day. Prices are daily closes and may be delayed. ")
       end
 
       it "says so in French on the French page" do
@@ -96,8 +96,8 @@ RSpec.describe "Assets" do
         page = response.parsed_body
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août")
         expect(page.at_css(".assets-table-note").text.squish)
-          .to eq("Classement selon les montants échangés pendant la dernière journée complète. " \
-                 "Les prix sont des clôtures quotidiennes, possiblement différées.")
+          .to start_with("Classement selon les montants échangés pendant la dernière journée complète. " \
+                         "Les prix sont des clôtures quotidiennes, possiblement différées. ")
       end
     end
 

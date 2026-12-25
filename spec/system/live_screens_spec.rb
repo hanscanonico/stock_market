@@ -44,6 +44,17 @@ RSpec.describe "The matches of a screen at the current price", :js do
     expect(match).to have_text("Now 31.58, no longer a match")
   end
 
+  { 320 => "/screeners/oversold-stocks", 360 => "/fr/screeners/oversold-stocks" }.each do |width, path|
+    it "leave nothing of the table off a #{width} px phone on #{path}" do
+      emulate_width(width)
+      visit path
+      price_moves_to(67.0)
+
+      expect(match).to have_text(/31\.58, (no longer a match|hors critère)/)
+      expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.assets-table-container'))")).to eq(0)
+    end
+  end
+
   it "follow the price on the screener's front page, without an account", :aggregate_failures do
     visit "/screeners"
     expect(match).to have_text("0.00").and have_text("$61.00").and have_no_text("Now")
@@ -92,7 +103,7 @@ RSpec.describe "The matches of a screen at the current price", :js do
     expect(match).to have_text("$61.00")
 
     price_moves_to(67.0)
-    expect(match).to have_text("Actuel 31.58, hors critère").and have_text("$67.00")
+    expect(match).to have_text("31.58, hors critère").and have_text("$67.00")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
   end
 end

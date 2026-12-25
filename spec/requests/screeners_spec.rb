@@ -183,7 +183,7 @@ RSpec.describe "Screeners" do
       end
     end
 
-    def symbols = response.parsed_body.css(".asset-table-symbol .row-link").map(&:text)
+    def symbols = response.parsed_body.css(".instrument-name .row-link").map(&:text)
     def active_header = response.parsed_body.css(".sort-link--active").map(&:text)
 
     it "sorts from the first page again, keeping the scan and the rows per page", :aggregate_failures do
@@ -295,7 +295,7 @@ RSpec.describe "Screeners" do
 
       [screeners_path, "/screeners/overbought-stocks", "/fr/screeners/overbought-stocks"].each do |path|
         get path
-        expect(response.body).to include(">70.001 <")
+        expect(response.parsed_body.at_css("td.screen-value").text.squish).to eq("70.001")
       end
     end
 

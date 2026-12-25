@@ -36,7 +36,7 @@ class Asset < ApplicationRecord
   validates :symbol, presence: true, uniqueness: true
   validates :name, presence: true
 
-  scope :by_type, ->(t) { where(assetable_type: "Assets::#{t.to_s.classify}") }
+  scope :by_type, ->(types) { where(assetable_type: Array(types).map { "Assets::#{it.to_s.classify}" }) }
   scope :in_category, ->(category) { category.present? && category.to_s != "all" ? by_type(category) : all }
   scope :excluding_symbol, ->(symbol) { symbol.present? ? where.not(symbol: symbol) : all }
   # The values of the others are measures: a yield or a volatility is not a price to buy at.
@@ -60,6 +60,10 @@ class Asset < ApplicationRecord
   def unit = SymbolsNames::CommodityNames::NAMES.dig(symbol, :unit)
 
   def name_sort_key = self.class.fold_name(processed_name)
+
+  # NVDA and NVIDIA Corporation, but Bitcoin and BTC-USD: what people call it comes first.
+  def common_name = traded_by_ticker? ? symbol : processed_name
+  def other_name = traded_by_ticker? ? processed_name : symbol
 
   def currency_or_usd
     currency.presence || "USD"

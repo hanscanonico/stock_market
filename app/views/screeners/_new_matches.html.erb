@@ -5,25 +5,9 @@
   <%= t("new_matches.scan.watched", count: new_matches.symbols.size) %>
 </p>
 <% if new_matches.rows.any? %>
-  <div class="assets-table-container instrument-list">
-    <table class="assets-table">
-      <thead>
-        <tr>
-          <th scope="col"><%= t("screener.results.table.symbol") %></th>
-          <th scope="col" class="asset-table-name-header"><%= t("screener.results.table.name") %></th>
-          <th scope="col" class="asset-table-category"><%= t("screener.results.table.category") %></th>
-          <th scope="col"><%= t("screener.results.table.value") %></th>
-          <th scope="col"><%= t("screener.results.table.price") %></th>
-          <th scope="col"><%= t("screener.results.table.change") %></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% new_matches.rows.each do |row| %>
-          <%= render "screeners/match_row", live: row.live, value: screen_value(new_matches.values_now.for(row.live.asset)) %>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
+  <%= render "screeners/matches", rows: new_matches.rows, value_label: t("screener.results.table.value") do |row| %>
+    <%= screen_value(new_matches.values_now.for(row.live.asset)) %>
+  <% end %>
 <% else %>
   <p><%= t(new_matches.started? ? "new_matches.scan.none" : "new_matches.scan.closed") %></p>
 <% end %>

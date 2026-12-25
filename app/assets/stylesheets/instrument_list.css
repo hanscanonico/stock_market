@@ -1,0 +1,127 @@
+/* On one line, so that every row is as high. */
+.instrument-name {
+  width: 36%;
+  min-width: 5.5rem;
+  max-width: 0;
+}
+
+.instrument-list :is(.asset-table-price, .asset-table-change, .asset-table-year, .asset-table-money, .screen-value) {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.asset-table-year .day-line {
+  display: inline-block;
+  width: 160px;
+  height: 32px;
+  margin-inline-end: var(--space-3);
+  vertical-align: middle;
+}
+
+.asset-table-year :is(.positive, .negative, .unchanged) {
+  font-weight: var(--font-weight-medium);
+}
+
+/* As wide as "+228.25%", so that the lines stand one above the other. */
+td.asset-table-year > span {
+  display: inline-block;
+  min-width: 4.5rem;
+}
+
+.instrument-list .market-day {
+  grid-template-columns: auto 6.5rem;
+  justify-content: end;
+  justify-items: end;
+}
+
+.instrument-list .market-day .day-line {
+  order: -1;
+}
+
+/* The figures leave the name all the room they don't need. */
+@media (max-width: 1100px) {
+  .instrument-name {
+    width: 100%;
+  }
+
+  .asset-table-year .day-line {
+    width: 96px;
+  }
+}
+
+@media (max-width: 900px) {
+  .asset-table-money,
+  .asset-table-year .day-line,
+  .small-charts-note {
+    display: none;
+  }
+}
+
+/* The arrow stands for the word that .visually-hidden-mobile hides. The smallest phones have no room for it. */
+@media (min-width: 360px) and (max-width: 768px) {
+  .screen-value .asset-table-price-date:not(:empty)::before {
+    content: "→\a0";
+    content: "→\a0" / "";
+  }
+}
+
+@media (max-width: 767px) {
+  .asset-table-year {
+    display: none;
+  }
+
+  .instrument-list .market-day {
+    grid-template-columns: auto;
+  }
+
+  .instrument-list .market-day .day-line {
+    order: 0;
+    height: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .instrument-name {
+    min-width: 4.75rem;
+  }
+
+  .instrument-list .extended-price {
+    display: none;
+  }
+
+  .screen-value .asset-table-price-date {
+    white-space: normal;
+  }
+
+  .instrument-list .assets-table :is(th, td) {
+    padding-inline: var(--space-2) 0;
+  }
+
+  .instrument-list .assets-table .asset-table-change {
+    padding-inline-end: var(--space-2);
+  }
+
+  .instrument-list .asset-table-change span {
+    padding-inline: var(--space-1);
+  }
+
+  .instrument-list .assets-table :is(.asset-table-watchlist, .asset-table-watchlist-header) {
+    width: auto;
+    padding-inline: 0;
+  }
+}
+
+/* The name of a session takes a line of its own. */
+@media (max-width: 359px) {
+  .instrument-name {
+    min-width: 3rem;
+  }
+
+  .instrument-list .asset-table-price {
+    min-width: 5.5rem;
+  }
+
+  .instrument-list :is(.asset-table-price, .screen-value) {
+    white-space: normal;
+  }
+}

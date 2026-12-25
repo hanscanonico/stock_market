@@ -97,7 +97,7 @@ RSpec.describe "Where the indexes stand now" do
       get "/fr/live-indexes?symbols=AAPL,%5EGSPC", headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
       expect(response.parsed_body.css("turbo-stream").map { |stream| stream.at_css("template").text.squish })
-        .to contain_exactly(match(/\A1\s100,00\s\$ Après la clôture 1\s094,50\s\$ −0,50\s% ▲ \+10,00\s%/),
+        .to contain_exactly(match(/\A1\s100,00\s\$ Hors séance 1\s094,50\s\$ −0,50\s% ▲ \+10,00\s%/),
                             match(/\A11\s400,00 Futures \+0,25\s% 0,00\s%/))
     end
   end

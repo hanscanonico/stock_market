@@ -18,7 +18,7 @@ RSpec.describe "Back after a part of the page changed the address", :js do
 
   def go_back = wait_for_turbo { page.go_back }
 
-  def symbols = all(".asset-table-symbol").map(&:text)
+  def symbols = all(".instrument-name").map(&:text)
 
   it "shows the whole list again after two categories", :aggregate_failures do
     visit instruments_path
@@ -36,7 +36,7 @@ RSpec.describe "Back after a part of the page changed the address", :js do
   it "shows the whole list again after a category and one of its instruments", :aggregate_failures do
     visit instruments_path
     choose_category("crypto")
-    wait_for_turbo { click_link "BTC-USD" }
+    wait_for_turbo { find(".instrument-name .row-link").click }
 
     go_back
     expect(symbols).to contain_exactly(a_string_including("BTC-USD"))
