@@ -115,6 +115,8 @@
 @media (max-width: 14.5em) {
   .market-strip-item,
   .market-strip-price { font-size: var(--font-size-2xs); }
+
+  .market-strip .live-quote-status { white-space: normal; }
 }
 
 @media (max-width: 10.5em) {
