@@ -111,9 +111,6 @@
   .navbar-index { display: block; }
 }
 
-/* What Turbo writes if the site doesn't answer, as while it is deployed. */
-.navbar-index .turbo-frame-error { display: none; }
-
 .navbar-index-link {
   display: flex;
   align-items: baseline;

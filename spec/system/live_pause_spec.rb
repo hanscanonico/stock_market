@@ -26,11 +26,11 @@ RSpec.describe "Pausing live prices", :js do
     come_back_to_the_page
   end
 
-  # A request that shouldn't leave has had the time to.
+  # A request that shouldn't leave has had the time to. The header has its own.
   def live_requests
     page.evaluate_async_script(<<~JS)
       const done = arguments[0]
-      setTimeout(() => done(performance.getEntriesByType("resource").filter((entry) => entry.name.includes("/live-")).length), 300)
+      setTimeout(() => done(performance.getEntriesByType("resource").filter((entry) => entry.name.includes("/live-quote")).length), 300)
     JS
   end
 

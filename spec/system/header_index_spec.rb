@@ -40,20 +40,32 @@ RSpec.describe "The index in the header", :js do
     expect(page).to have_no_css(".navbar-index")
   end
 
-  it "stays empty if the site can't answer", :aggregate_failures do
-    allow(LiveQuotes::HeaderIndex).to receive(:build).and_raise(ActiveRecord::RecordNotFound)
-    visit articles_path
+  it "stays empty if the site can't answer, and asks again later", :aggregate_failures do
+    failures = [true]
+    allow(LiveQuotes::HeaderIndex).to receive(:build).and_wrap_original do |build|
+      failures.pop ? raise(ActiveRecord::RecordNotFound) : build.call
+    end
+    visit current_markets_path
+    page.execute_script(<<~JS)
+      const later = window.setTimeout
+      window.setTimeout = (run, wait) => wait === 60000 ? (window.askAgain = run) : later(run, wait)
+    JS
+    within("#navbar-links") { click_link "Statistics" }
+    expect(page).to have_css(".navbar-index[complete]", visible: :all)
+    expect(find(".navbar-index", visible: :all).text(:all)).to eq("")
 
-    expect(page).to have_css(".navbar-index .turbo-frame-error", visible: :hidden)
-    expect(find_by_id("navbar-links")).to have_no_text("Content missing")
+    page.execute_script("window.askAgain()")
+    expect(page).to have_css(".navbar-index-price", text: "102.00")
   end
 
-  it "asks for nothing on a phone, where it has no room", :aggregate_failures do
-    emulate_width(390)
-    visit articles_path
+  [390, 1000].each do |width|
+    it "asks for nothing at #{width} px, where it has no room", :aggregate_failures do
+      emulate_width(width)
+      visit articles_path
 
-    expect(page).to have_css("h1").and have_css("footer .live-pause", visible: :hidden)
-    expect(page).to have_css("turbo-frame.navbar-index:not([complete])", visible: :hidden)
-    expect(page).to have_no_css(".navbar-index-link", visible: :all, wait: 1)
+      expect(page).to have_css("h1").and have_css("footer .live-pause", visible: :hidden)
+      expect(page).to have_css("turbo-frame.navbar-index:not([complete])", visible: :hidden)
+      expect(page).to have_no_css(".navbar-index-link", visible: :all, wait: 1)
+    end
   end
 end

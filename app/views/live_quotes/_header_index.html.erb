@@ -6,8 +6,8 @@
     <% if live.change %>
       <span class="navbar-index-change <%= change_direction(live.change) %>"><%= signed_change(live.change) %></span>
     <% end %>
-    <% if header_index_close(live) %>
-      <span class="visually-hidden"><%= header_index_close(live) %></span>
+    <% if (close = header_index_close(live)) %>
+      <%= tag.span close, class: index.session_open? ? "text-muted" : "visually-hidden" %>
     <% else %>
       <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= market_status(live) %></span>
     <% end %>

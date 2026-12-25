@@ -135,7 +135,7 @@ module LiveQuotesHelper
     LiveQuotes::Board.enabled? && opened_on_it.exclude?(request.path)
   end
 
-  # Left unwritten beside the price, where it would be one more label on every page at night.
+  # Shown beside the price during a session only, when it would pass for one of the day.
   def header_index_close(live)
     listed_close(live.date) unless live.moving? || live.extended_today&.futures?
   end

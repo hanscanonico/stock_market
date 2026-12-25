@@ -46,7 +46,7 @@ RSpec.describe "The index in the header" do
 
     expect(html.at_css("turbo-frame#header_index_en a")["href"]).to eq("/markets-today")
     expect(html.at_css("a").text.squish).to eq("S&P 500 101.00 +1.00% Close Dec 22 Markets today")
-    expect(html.at_css(".visually-hidden").text.squish).to eq("Close Dec 22")
+    expect(html.at_css(".navbar-index-price")["title"].squish).to eq("Close Dec 22")
     expect(html.at_css("#live_header")["data-live-quotes-url-value"]).to eq("/live-header")
     expect(html.at_css("title")).to be_nil
     expect(response.headers["X-Robots-Tag"]).to eq("noindex")
@@ -62,6 +62,35 @@ RSpec.describe "The index in the header" do
     expect(stream.text.squish).to eq("CAC 40 99.99 -1.00% En direct Marchés du jour")
     expect(response.headers["X-Next-Update"]).to eq("60")
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued
+  end
+
+  it "dates a close in sight during a session only", :aggregate_failures do
+    refresh("/live-header")
+    expect(html.at_css(".text-muted").text.squish).to eq("Close Dec 22")
+
+    travel_to Time.utc(2026, 12, 23, 3)
+    refresh("/live-header")
+    expect(html.at_css(".text-muted")).to be_nil
+    expect(html.at_css(".visually-hidden").text.squish).to eq("Close Dec 22")
+  end
+
+  it "asks the source once a minute for all its readers", :aggregate_failures do
+    publish(live_quote("^GSPC", price: 102.0, previous_close: 101.0))
+    travel 45.seconds
+    refresh("/live-header")
+    expect(RefreshLiveQuotesJob).not_to have_been_enqueued
+
+    travel 10.seconds
+    refresh("/live-header")
+    expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["^GSPC"], day: false).once
+  end
+
+  it "holds nothing to refresh without the index", :aggregate_failures do
+    Asset.find_by!(symbol: "^GSPC").update!(current_price_date: nil)
+    get "/live-header"
+
+    expect(html.at_css("turbo-frame#header_index_en").children.text.strip).to eq("")
+    expect(html.at_css("#live_header")).to be_nil
   end
 
   it "says that its prices are paused" do

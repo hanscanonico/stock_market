@@ -159,6 +159,8 @@ module LiveQuotes
       @quote.nil? || @quote.stale?(@now) || (@extended_hours && @quote.extended_stale?(@now))
     end
 
+    def fetched_within?(time) = @quote.present? && @quote.fetched_at > @now - time
+
     def undrawn? = !asset.retired? && (@quote.nil? || @quote.undrawn?(@now))
     def week_awaited? = period == :week && WeekBoard.awaited?(asset.symbol)
 

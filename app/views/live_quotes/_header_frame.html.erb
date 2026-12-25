@@ -1,4 +1,4 @@
 <%# locals: (index:) %>
 <%= turbo_frame_tag header_index_id do %>
-  <%= tag.div(**live_quotes_attributes("live_header", live_header_path)) { render "live_quotes/header_index", index: index } %>
+  <%= tag.div(**live_quotes_attributes("live_header", live_header_path)) { render "live_quotes/header_index", index: index } if index.any? %>
 <% end %>
