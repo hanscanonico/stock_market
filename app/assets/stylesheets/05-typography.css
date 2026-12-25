@@ -127,7 +127,8 @@ a {
   text-decoration: none;
   transition: color var(--transition-default);
 }
-a:hover {
+/* A button keeps its own colours. In ":where" it leaves this rule as weak as "a:hover". */
+a:hover:not(:where(.btn)) {
   color: var(--accent-hover);
   text-decoration: underline;
   text-underline-offset: 2px;
