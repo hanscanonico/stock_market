@@ -25,6 +25,13 @@ RSpec.describe "Instruments list on a phone", :js do
 
   def row_heights = page.evaluate_script("[...document.querySelectorAll('.asset-table-row')].map(row => row.offsetHeight)")
 
+  def cut_names
+    page.evaluate_script(<<~JS)
+      [...document.querySelectorAll(".instrument-name .row-link")].filter((name) =>
+        name.scrollWidth > name.clientWidth || name.scrollHeight > name.clientHeight).map((name) => name.innerText)
+    JS
+  end
+
   # The arrow is a little higher than the figure, on the same line.
   def broken_changes
     page.evaluate_script(<<~JS)
@@ -85,8 +92,23 @@ RSpec.describe "Instruments list on a phone", :js do
     end
   end
 
-  it "gives every row the same height, however long its name", :aggregate_failures do
-    [320, 667, 1000].each do |width|
+  it "writes in full, on the smallest screen, the names that start with the same words", :aggregate_failures do
+    names = { interest_rate: { "^IRX" => "Taux américain à 3 mois", "^FVX" => "Taux américain à 5 ans" },
+              foreign_exchange: { "AUDCAD=X" => "Dollar australien / dollar canadien", "AUDJPY=X" => "Dollar australien / yen japonais" } }
+    emulate_width(320)
+
+    names.each do |category, assets|
+      assets.each_key { |symbol| priced(create(category, symbol: symbol), 0.93, 0.94) }
+      visit "/fr/instruments?category=#{category}"
+
+      expect(all(".instrument-name .row-link").map(&:text)).to match_array(assets.values)
+      expect(cut_names).to be_empty
+      expect(hidden_width).to eq(0)
+    end
+  end
+
+  it "gives every row the same height on a wider screen, however long its name", :aggregate_failures do
+    [667, 1000].each do |width|
       emulate_width(width)
       visit "/fr/instruments"
 

@@ -1,4 +1,4 @@
-/* On one line, so that every row is as high. */
+/* On one line, so that every row is as high, but on phones, where it would cut half of the names. */
 .instrument-name {
   width: 36%;
   min-width: 5.5rem;
@@ -85,6 +85,14 @@ td.asset-table-year > span {
     min-width: 4.75rem;
   }
 
+  .instrument-name > .truncate {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
   .instrument-list .extended-price {
     display: none;
   }
@@ -115,6 +123,10 @@ td.asset-table-year > span {
 @media (width < 22.5em) {
   .instrument-name {
     min-width: 3rem;
+  }
+
+  .instrument-name > .row-link {
+    -webkit-line-clamp: 3;
   }
 
   .instrument-list .asset-table-price {
