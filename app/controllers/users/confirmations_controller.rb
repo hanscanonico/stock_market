@@ -15,7 +15,7 @@ module Users
 
     # Confirming a changed address also saves confirmed_at, but only that path changes the email.
     def first_confirmation?(user)
-      user.errors.empty? && !user.saved_change_to_email?
+      user.saved_change_to_confirmed_at? && !user.saved_change_to_email?
     end
   end
 end

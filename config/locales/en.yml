@@ -1302,7 +1302,9 @@ en:
         back: "← Back to sign in"
       edit:
         title: "Set New Password"
-        subtitle: "Choose a new password for your account"
+        subtitle: "Choose a new password for %{email}"
+        replaces_google: "This account signs in with Google. Once you choose a password, you will sign in with it instead."
+        replaces_session: "You are signed in as %{current}. Once you choose a password, you will be signed in as %{email} instead."
         submit: "Change my password"
         back: "← Back to sign in"
     confirmations:
@@ -1539,14 +1541,15 @@ en:
               blank: "Enter your current password to save your changes"
               invalid: "This isn't your current password"
             confirmation_token:
-              blank: "This link is no longer valid. Enter your email to get a new one."
+              blank: "This link is not complete. Open it again from the email, or enter your email to get a new one."
               invalid: "This link is no longer valid. Enter your email to get a new one."
             reset_password_token:
-              blank: "This link is no longer valid. Ask for a new one."
-              invalid: "This link is no longer valid. Ask for a new one."
+              blank: "This link is not complete. Open it again from the email, or enter your email to get a new one."
+              expired: "This link has expired: it works for a few hours only. Ask for a new one below."
+              invalid: "This link is no longer valid: only the latest one works, and only once. Enter your email to get a new one."
             unlock_token:
-              blank: "This link is no longer valid. Enter your email to get a new one."
-              invalid: "This link is no longer valid. Enter your email to get a new one."
+              blank: "This link is not complete. Open it again from the email, or enter your email to get a new one."
+              invalid: "This link is no longer valid. If you opened it before, your account is unlocked and you can sign in. Otherwise, enter your email to get a new one."
         assets/value:
           attributes:
             date:

@@ -27,6 +27,13 @@ RSpec.describe "The emails of an account" do
     expect(User.sole).to be_confirmed
   end
 
+  it "confirm a changed address, which the page names" do
+    sign_in create(:user)
+    patch user_registration_path, params: { user: { email: "new@example.com", current_password: "password123" } }
+
+    expect(flash[:notice]).to eq("Your changes are saved. To switch to new@example.com, open the link we sent to it.")
+  end
+
   it "are written in the language of the page they were asked from" do
     sign_up("Accept-Language" => "fr-FR")
     I18n.with_locale(:en) { perform_enqueued_jobs }

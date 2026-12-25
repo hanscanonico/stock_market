@@ -2,10 +2,18 @@
 <div class="auth-page">
   <div class="auth-card">
     <h1 class="auth-title"><%= t("devise.passwords.edit.title") %></h1>
-    <p class="auth-subtitle"><%= t("devise.passwords.edit.subtitle") %></p>
+    <p class="auth-subtitle"><%= t("devise.passwords.edit.subtitle", email: resource.email) %></p>
 
     <%= form_with_errors(model: resource, scope: resource_name, url: password_path(resource_name), method: :put, class: "auth-form") do |f| %>
       <%= f.hidden_field :reset_password_token %>
+      <%= f.email_field :email, autocomplete: "username", readonly: true, hidden: true %>
+
+      <% if resource.google_connected? %>
+        <p class="form-notice"><%= t("devise.passwords.edit.replaces_google") %></p>
+      <% end %>
+      <% if other_account %>
+        <p class="form-notice"><%= t("devise.passwords.edit.replaces_session", current: other_account.email, email: resource.email) %></p>
+      <% end %>
 
       <%= render "devise/shared/new_password", f: f, required: true, autofocus: true %>
 

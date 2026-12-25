@@ -26,8 +26,7 @@ RSpec.describe "A stranger setting an alert from a tested strategy" do
     fill_in_credentials
     perform_enqueued_jobs { click_button I18n.t("devise.registrations.new.sign_up_button") }
 
-    link = Capybara.string(ActionMailer::Base.deliveries.last.body.decoded).find("a[href*='confirmation_token']")[:href]
-    visit URI(link).request_uri
+    visit_link_of_last_email
     fill_in_credentials
     click_button I18n.t("devise.sessions.new.sign_in_button")
 

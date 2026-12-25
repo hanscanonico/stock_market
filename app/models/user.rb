@@ -35,6 +35,9 @@ class User < ApplicationRecord
     devise_mailer.public_send(notification, self, *).deliver_later
   end
 
+  # Mail scanners open the link of an email before its reader, who then gets the same answer as the first time.
+  def confirm(*) = (confirmed? && !pending_reconfirmation?) || super
+
   def chart_preference_for(asset)
     chart_preferences.where(asset_id: [asset.id, nil])
                      .order(Arel.sql("asset_id NULLS LAST"))

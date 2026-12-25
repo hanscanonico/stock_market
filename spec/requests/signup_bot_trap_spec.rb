@@ -5,7 +5,8 @@ require "rails_helper"
 RSpec.describe "Signup bot trap" do
   include ActiveSupport::Testing::TimeHelpers
 
-  let(:user_params) { { email: "new@example.com", password: "password123" } }
+  let(:user_params) { { email: "New@example.com", password: "password123" } }
+  let(:answer) { "We sent a link to new@example.com. Open it to activate your account. If you don't see the email, check your spam folder." }
 
   before do
     freeze_time
@@ -17,8 +18,17 @@ RSpec.describe "Signup bot trap" do
   end
 
   context "with a form filled at human speed" do
-    it "creates the account" do
+    it "creates the account and says where the link was sent", :aggregate_failures do
       stamp = SignupBotTrap.stamp(now: 5.seconds.ago)
+
+      expect { sign_up(form_stamp: stamp) }.to change(User, :count).by(1)
+      expect(response).to redirect_to(root_path).and have_http_status(:see_other)
+      expect(flash[:notice]).to eq(answer)
+    end
+
+    it "creates the account from a page left open for days" do
+      stamp = SignupBotTrap.stamp
+      travel 5.days
 
       expect { sign_up(form_stamp: stamp) }.to change(User, :count).by(1)
     end
@@ -27,8 +37,8 @@ RSpec.describe "Signup bot trap" do
   shared_examples "a dropped signup" do
     it "creates no account and answers like a real signup", :aggregate_failures do
       expect { sign_up(**trap_params) }.not_to change(User, :count)
-      expect(response).to redirect_to(root_path)
-      expect(flash[:notice]).to eq(I18n.t("devise.registrations.signed_up_but_unconfirmed"))
+      expect(response).to redirect_to(root_path).and have_http_status(:see_other)
+      expect(flash[:notice]).to eq(answer)
       expect(ActionMailer::Base.deliveries).to be_empty
     end
   end
