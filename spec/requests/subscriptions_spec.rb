@@ -25,6 +25,15 @@ RSpec.describe "Subscriptions" do
         end
       end
 
+      it "tells search engines the price of the page", :aggregate_failures do
+        { "/pricing" => "Pro for $9 a month", "/fr/pricing" => "Pro pour 9 $ par mois" }.each do |path, price|
+          get path
+
+          expect(price).to include(Subscriptions::PricingPage::PRO_MONTHLY_PRICE.to_s)
+          expect(response.parsed_body.at_css("meta[name=description]")["content"].tr("\u00a0", " ")).to include(price)
+        end
+      end
+
       it "names no current plan" do
         get new_subscription_path
 

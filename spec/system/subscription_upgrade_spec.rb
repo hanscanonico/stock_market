@@ -11,37 +11,55 @@ RSpec.describe "Subscription upgrade" do
 
       before { login_as(user, scope: :user) }
 
-      it "renders the pricing page" do
+      def plans(rule) = find("tr", text: rule).all("td").map(&:text)
+
+      it "puts the two plans side by side, rule by rule", :aggregate_failures do
         visit new_subscription_path
-        expect(page).to have_text(I18n.t("subscriptions.new.title"))
-        expect(page).to have_text(I18n.t("subscriptions.new.free.name"))
-        expect(page).to have_text(I18n.t("subscriptions.new.pro.name"))
+
+        expect(plans("Active alerts, on a price or an indicator")).to eq(["1", "No limit"])
+        expect(plans("Saved screens")).to eq(%w[1 10])
+        expect(plans("An email each time your agents trade")).to eq(["–Not included", "✓Included"])
+        expect(page).to have_text("Your current plan").and have_text("In both plans")
       end
 
-      it "lists the free plan limits" do
+      it "leads from each group of rules to the page it speaks of" do
         visit new_subscription_path
-        expect(page).to have_text(I18n.t("subscriptions.new.free.features.alerts", count: Entitlement::FREE_ACTIVE_ALERTS))
-        expect(page).to have_text(I18n.t("subscriptions.new.free.features.notifications"))
-        expect(page).to have_text(I18n.t("subscriptions.new.free.features.screener", count: Entitlement::FREE_DAILY_SCREENER_SCANS))
+
+        expect(all("table a").to_h { |link| [link.text, link[:href]] })
+          .to eq("Alerts" => "/stock-alerts", "Screener" => "/screeners", "Alpha Arena, with fake money" => "/alpha-arena",
+                 "Strategy backtests" => "/alpha-arena/backtests/new")
       end
 
-      it "lists the gated Pro features" do
+      it "leaves the site for the payment without Turbo, which can't follow a form there" do
         visit new_subscription_path
-        expect(page).to have_text(I18n.t("subscriptions.new.pro.tagline"))
-        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.alerts"))
-        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.screener"))
-        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.arena", count: Entitlement::PRO_ARENA_AGENTS))
-        expect(page).to have_text(I18n.t("subscriptions.new.pro.features.arena_emails"))
-      end
 
-      it "shows the subscribe button" do
-        visit new_subscription_path
-        expect(page).to have_button(I18n.t("subscriptions.new.subscribe"))
+        expect(find_button("Subscribe to Pro").ancestor("form")["data-turbo"]).to eq("false")
       end
 
       it "shows upgrade link in navbar" do
         visit root_path
         expect(page).to have_link(I18n.t("nav.upgrade"), href: new_subscription_path, visible: :all)
+      end
+    end
+
+    context "with a visitor on a small phone, in French" do
+      before do
+        driven_by(:selenium_chrome_headless)
+        accept_cookie_consent
+        emulate_width(320)
+      end
+
+      after { clear_emulated_width }
+
+      def cut_cells = page.evaluate_script("[...document.querySelectorAll('table :is(th, td)')].filter((cell) => cell.scrollWidth > cell.clientWidth).length")
+
+      it "keeps the plans beside their rules", :aggregate_failures do
+        visit new_subscription_path(locale: "fr")
+
+        expect(page).to have_css("thead", text: "Gratuit Pro", normalize_ws: true)
+        expect(find("thead th:last-child span").evaluate_script("this.offsetWidth")).to be > 1
+        expect(page_overflow).to eq(0)
+        expect(cut_cells).to eq(0)
       end
     end
 

@@ -11,17 +11,7 @@ class SubscriptionsController < ApplicationController
     return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user&.pro?
 
     track_paywall_view
-    @instrument_count = Asset.still_quoted.count
-    @indicator_count = IndicatorConfig::REGISTRY.size
-    @free_alert_limit = Entitlement::FREE_ACTIVE_ALERTS
-    @free_screener_limit = Entitlement::FREE_DAILY_SCREENER_SCANS
-    @free_saved_screener_limit = Entitlement::FREE_SAVED_SCREENERS
-    @pro_saved_screener_limit = Entitlement::PRO_SAVED_SCREENERS
-    @free_agent_limit = Entitlement::FREE_ARENA_AGENTS
-    @pro_agent_limit = Entitlement::PRO_ARENA_AGENTS
-    @free_follow_limit = Entitlement::FREE_ARENA_FOLLOWS
-    @free_backtest_limit = Entitlement::FREE_DAILY_BACKTESTS
-    @pro_backtest_limit = Entitlement::PRO_DAILY_BACKTESTS
+    @page = Subscriptions::PricingPage.build
   end
 
   def create

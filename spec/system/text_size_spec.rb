@@ -106,6 +106,17 @@ RSpec.describe "A larger text size chosen in the browser", :js do
     expect(overlaps(".returns-cell")).to eq(0)
   end
 
+  it "keeps each rule of the plans off its values, twice as large too", :aggregate_failures do
+    [20, 24, 32].product(phones).each do |size, width|
+      choose_text_size(size)
+      emulate_width(width)
+      visit "/fr/pricing"
+
+      expect(page).to have_css(".pricing-table", text: "Alertes actives")
+      expect(overlaps(".pricing-table :is(th, td):not(:empty, :has(.visually-hidden))")).to eq(0), "at #{width} with a text of #{size}"
+    end
+  end
+
   it "keeps a member's header and the Arena's strategies as wide as a phone", :aggregate_failures do
     login_as(create(:user, :pro), scope: :user)
     emulate_width(360)

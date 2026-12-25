@@ -124,53 +124,45 @@ en:
     new:
       title: "Choose your plan"
       subtitle: "Start free. Go Pro when you want more agents, alerts and backtests."
-      current_plan: "Current plan"
-      subscribe: "Subscribe to Pro →"
-      create_account: "Create a free account"
+      free: "Free"
+      pro: "Pro"
       per_month: "/month"
-      free:
-        name: "Free"
-        features:
-          instruments:
-            one: "Current price and full history of %{number} instrument"
-            other: "Current prices and full history of %{number} instruments"
-          indicators:
-            one: "%{count} technical chart indicator"
-            other: "%{count} technical chart indicators"
-          simulations: "Unlimited investment simulations"
-          watchlist: "Personal watchlist, with an email about its big moves"
-          alerts:
-            one: "%{count} active alert, on a price or an indicator"
-            other: "%{count} active alerts, on a price or an indicator"
-          notifications: "Alerts by email, and as notifications on your phone and computer"
-          screener:
-            one: "%{count} free screener scan per day"
-            other: "%{count} free screener scans per day"
-          saved_screeners:
-            one: "%{count} saved screen"
-            other: "%{count} saved screens"
-          arena:
-            one: "%{count} private Alpha Arena agent trading fake money by your rules"
-            other: "%{count} private Alpha Arena agents trading fake money by your rules"
-          arena_follows:
-            one: "An email each time a tested strategy buys or sells, for %{count} strategy"
-            other: "An email each time a tested strategy buys or sells, for %{count} strategies"
-          claude_emails: "An email when Claude buys or sells in the Alpha Arena"
-          backtests:
-            one: "%{count} strategy backtest per day"
-            other: "%{count} strategy backtests per day"
-      pro:
-        name: "Pro"
-        tagline: "Everything in Free, plus:"
-        features:
-          alerts: "Unlimited price and indicator alerts"
-          screener: "Unlimited screener scans"
-          saved_screeners: "%{count} saved screens with daily new-match emails"
-          arena: "%{count} Alpha Arena agents, private or on the public leaderboard"
-          arena_emails: "An email each time one of your agents trades"
-          arena_follows: "An email each time a tested strategy buys or sells, for as many as you like"
-          arena_check: "Your backtests run again with other numbers, to see if the result holds up"
-          backtests: "%{count} strategy backtests per day"
+      create_account: "Create a free account"
+      current_plan: "Your current plan"
+      subscribe: "Subscribe to Pro"
+      billing: "Billed monthly, managed from your account page"
+      compare: "What each plan includes"
+      no_limit: "No limit"
+      included: "Included"
+      not_included: "Not included"
+      groups:
+        alerts: "Alerts"
+        screener: "Screener"
+        arena: "Alpha Arena, with fake money"
+        backtests: "Strategy backtests"
+      rules:
+        active_alert_limit: "Active alerts, on a price or an indicator"
+        daily_screener_scan_limit: "Scans a day"
+        saved_screener_limit: "Saved screens"
+        notify_saved_screener: "Daily email of a saved screen's new matches"
+        arena_agent_limit: "Agents that trade by your rules"
+        publish_arena_agent: "Your agents on the public leaderboard"
+        email_arena_trades: "An email each time your agents trade"
+        daily_backtest_limit: "Backtests in 24 hours"
+        arena_follow_limit: "Strategies that email you when they buy or sell"
+        check_arena_settings: "Your backtest run again with other settings, to see if the result holds"
+      both:
+        title: "In both plans"
+        instruments:
+          one: "Current price and full history of %{number} instrument"
+          other: "Current prices and full history of %{number} instruments"
+        indicators:
+          one: "%{count} technical chart indicator"
+          other: "%{count} technical chart indicators"
+        simulations: "Unlimited investment simulations"
+        watchlist: "Personal watchlist, with an email about its big moves"
+        notifications: "Alerts by email, and as notifications on your phone and computer"
+        claude_emails: "An email when Claude buys or sells in the Alpha Arena"
     success:
       title: "Your Pro plan"
       pending: "Your payment is being processed. Pro features will be available shortly."

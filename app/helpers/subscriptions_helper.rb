@@ -8,4 +8,27 @@ module SubscriptionsHelper
 
     link_to(name, new_subscription_path, options)
   end
+
+  PLAN_RULE_PAGES = {
+    alerts: :stock_alerts_path, screener: :screeners_path, arena: :alpha_arena_path, backtests: :new_arena_backtest_path
+  }.freeze
+
+  def plan_rules_link(group)
+    link_to t("subscriptions.new.groups.#{group}"), public_send(PLAN_RULE_PAGES.fetch(group))
+  end
+
+  def plan_value(value)
+    case value
+    when nil then t("subscriptions.new.no_limit")
+    when Integer then arena_count(value)
+    when true then plan_mark("✓", t("subscriptions.new.included"), "pricing-yes")
+    else plan_mark("–", t("subscriptions.new.not_included"), "text-muted")
+    end
+  end
+
+  private
+
+  def plan_mark(mark, meaning, css)
+    safe_join([tag.span(mark, class: css, aria: { hidden: true }), tag.span(meaning, class: "visually-hidden")])
+  end
 end

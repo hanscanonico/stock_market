@@ -163,53 +163,45 @@ fr:
     new:
       title: "Choisissez votre plan"
       subtitle: "Commencez gratuitement. Passez à Pro pour plus d'agents, d'alertes et de backtests."
-      current_plan: "Plan actuel"
-      subscribe: "S'abonner à Pro →"
-      create_account: "Créer un compte gratuit"
+      free: "Gratuit"
+      pro: "Pro"
       per_month: "/mois"
-      free:
-        name: "Gratuit"
-        features:
-          instruments:
-            one: "Prix actuel et historique complet de %{number} instrument"
-            other: "Prix actuels et historique complet de %{number} instruments"
-          indicators:
-            one: "%{count} indicateur technique"
-            other: "%{count} indicateurs techniques"
-          simulations: "Simulations d'investissement illimitées"
-          watchlist: "Liste de favoris, avec un e-mail sur ses fortes variations"
-          alerts:
-            one: "%{count} alerte active, sur un prix ou un indicateur"
-            other: "%{count} alertes actives, sur un prix ou un indicateur"
-          notifications: "Alertes par e-mail, et en notification sur téléphone et ordinateur"
-          screener:
-            one: "%{count} scan gratuit du Screener par jour"
-            other: "%{count} scans gratuits du Screener par jour"
-          saved_screeners:
-            one: "%{count} screener enregistré"
-            other: "%{count} screeners enregistrés"
-          arena:
-            one: "%{count} agent Alpha Arena privé qui suit vos règles avec de l'argent fictif"
-            other: "%{count} agents Alpha Arena privés qui suivent vos règles avec de l'argent fictif"
-          arena_follows:
-            one: "Un e-mail à chaque achat ou vente d'une stratégie testée, pour %{count} stratégie"
-            other: "Un e-mail à chaque achat ou vente d'une stratégie testée, pour %{count} stratégies"
-          claude_emails: "Un e-mail quand Claude achète ou vend dans l'Alpha Arena"
-          backtests:
-            one: "%{count} backtest de stratégie par jour"
-            other: "%{count} backtests de stratégies par jour"
-      pro:
-        name: "Pro"
-        tagline: "Tout le plan Gratuit, plus :"
-        features:
-          alerts: "Alertes de prix et sur indicateur illimitées"
-          screener: "Scans du Screener illimités"
-          saved_screeners: "%{count} screeners enregistrés, avec un e-mail quotidien des nouveaux résultats"
-          arena: "%{count} agents Alpha Arena, privés ou au classement public"
-          arena_emails: "Un e-mail à chaque transaction de vos agents"
-          arena_follows: "Un e-mail à chaque achat ou vente d'une stratégie testée, pour autant de stratégies que vous voulez"
-          arena_check: "Vos backtests relancés avec d'autres nombres, pour voir si le résultat tient"
-          backtests: "%{count} backtests de stratégies par jour"
+      create_account: "Créer un compte gratuit"
+      current_plan: "Votre plan actuel"
+      subscribe: "S'abonner à Pro"
+      billing: "Facturé chaque mois, géré depuis la page de votre compte"
+      compare: "Ce que comprend chaque plan"
+      no_limit: "Illimité"
+      included: "Inclus"
+      not_included: "Non inclus"
+      groups:
+        alerts: "Alertes"
+        screener: "Screener"
+        arena: "Alpha Arena, avec de l'argent fictif"
+        backtests: "Backtests de stratégies"
+      rules:
+        active_alert_limit: "Alertes actives, sur un prix ou un indicateur"
+        daily_screener_scan_limit: "Scans par jour"
+        saved_screener_limit: "Screeners enregistrés"
+        notify_saved_screener: "E-mail quotidien des nouveaux résultats d'un screener"
+        arena_agent_limit: "Agents qui suivent vos règles"
+        publish_arena_agent: "Vos agents au classement public"
+        email_arena_trades: "Un e-mail à chaque transaction de vos agents"
+        daily_backtest_limit: "Backtests en 24 heures"
+        arena_follow_limit: "Stratégies suivies par e-mail, à chaque achat ou vente"
+        check_arena_settings: "Votre backtest relancé avec d'autres réglages, pour voir si le résultat tient"
+      both:
+        title: "Dans les deux plans"
+        instruments:
+          one: "Prix actuel et historique complet de %{number} instrument"
+          other: "Prix actuels et historique complet de %{number} instruments"
+        indicators:
+          one: "%{count} indicateur technique"
+          other: "%{count} indicateurs techniques"
+        simulations: "Simulations d'investissement illimitées"
+        watchlist: "Liste de favoris, avec un e-mail sur ses fortes variations"
+        notifications: "Alertes par e-mail, et en notification sur téléphone et ordinateur"
+        claude_emails: "Un e-mail quand Claude achète ou vend dans l'Alpha Arena"
     success:
       title: "Votre abonnement Pro"
       pending: "Votre paiement est en cours de traitement. Les fonctionnalités Pro seront disponibles sous peu."

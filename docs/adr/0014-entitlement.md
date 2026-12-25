@@ -36,6 +36,9 @@ places, and each quota in two (STO-20).
   asks it, an ability and a row in the `ability_spec` matrix. A direct `user.pro?` is fine for showing the
   plan itself (navbar badge, billing page) or for choosing an upsell, but not for deciding what a user
   may do.
+- A rule on which the plans differ is also a line of the pricing page: it gets a place in
+  `Subscriptions::PricingPage::RULES` and a `subscriptions.new.rules.<name>` text in each language.
+  `pricing_page_spec` fails until it has them.
 - The daily screener scan allowance has no ability: `ScreenerTracking` reads its limit from `Entitlement`
   and counts the day's `ScreenerUsage` itself, because a scan already run that day does not count again.
 - Downgraded users keep `notify: true` on their saved screens. The daily job asks
