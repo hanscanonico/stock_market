@@ -674,13 +674,20 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 
 .chart-zoom > p {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: 0 var(--space-3);
   min-height: inherit;
   margin: 0;
 }
 
 .chart-zoom > p[hidden] { display: none; }
+
+/* The dates fold on two lines before the button goes under them. */
+.chart-zoom .days-in-view {
+  flex: 1 1 7em;
+  max-width: max-content;
+}
 
 @media (hover: hover) {
   .chart-zoom .with-fingers { display: none; }

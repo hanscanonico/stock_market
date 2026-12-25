@@ -739,8 +739,8 @@ en:
         year: "a year"
         decade: "a decade"
       zoom:
-        with_a_mouse: "Hold Ctrl and scroll, or pinch a trackpad, to zoom in. Then drag to move."
-        with_fingers: "Pinch to zoom in, then drag to move."
+        with_a_mouse: "Hold Ctrl and scroll to zoom in, then drag the chart sideways."
+        with_fingers: "Pinch to zoom in, then drag the chart sideways."
         reset: "Reset zoom"
       loading: "Loading chart…"
       load_failed: "The chart could not be loaded. Reload the page to try again."

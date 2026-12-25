@@ -147,12 +147,12 @@ export default class extends Controller {
     window.dispatchEvent(new CustomEvent("price-chart:zoom", { detail: { min, max } }))
   }
 
-  // Without its plugin, a chart can't zoom.
+  // A chart can't zoom without its plugin, nor over a single day.
   #sayZoom() {
     if (!this.hasZoomTarget) return
 
     const zoomed = this.chart?.isZoomedOrPanned?.()
-    this.howToZoomTarget.hidden = zoomed !== false
+    this.howToZoomTarget.hidden = zoomed !== false || this.chart.data.labels.length < 2
     this.zoomedInTarget.hidden = !zoomed
     if (!zoomed) return
 

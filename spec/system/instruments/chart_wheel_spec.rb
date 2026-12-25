@@ -30,7 +30,7 @@ RSpec.describe "The wheel turned over a price chart", :js do
     expect(days_in_view).to eq(60)
   end
 
-  it "zooms with Ctrl held down, which is also how a pinch on a trackpad comes", :aggregate_failures do
+  it "zooms with Ctrl held down, which is also how most browsers send a pinch on a trackpad", :aggregate_failures do
     start = position
     zoom_in
 
@@ -39,7 +39,7 @@ RSpec.describe "The wheel turned over a price chart", :js do
   end
 
   it "is explained under the chart, then the days in view take that place with the way back", :aggregate_failures do
-    expect(zoom_line.text).to eq("Hold Ctrl and scroll, or pinch a trackpad, to zoom in. Then drag to move.")
+    expect(zoom_line.text).to eq("Hold Ctrl and scroll to zoom in, then drag the chart sideways.")
 
     read_price_chart("[chart.zoomScale('x', { min: 10, max: 40 }), chart.options.plugins.zoom.zoom.onZoomComplete()]")
     expect(zoom_line.text).to eq("Nov 3 – Dec 3, 2026\nReset zoom")
@@ -47,6 +47,13 @@ RSpec.describe "The wheel turned over a price chart", :js do
     click_button "Reset zoom"
     eventually(eq(60)) { days_in_view }
     expect(page).to have_no_button("Reset zoom").and have_css(".chart-zoom", text: "to zoom in")
+  end
+
+  it "is not promised over a single day" do
+    visit instrument_path("AAPL", start_date: "2026-12-22", end_date: "2026-12-22")
+    price_chart_id
+
+    expect(zoom_line.text).to eq("")
   end
 
   context "without the part of the chart that zooms" do
@@ -59,6 +66,7 @@ RSpec.describe "The wheel turned over a price chart", :js do
     after { page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: []) }
 
     it "is not promised under it", :aggregate_failures do
+      price_chart_id
       expect(days_in_view).to eq(60)
       expect(zoom_line.text).to eq("")
     end
@@ -79,11 +87,11 @@ RSpec.describe "The wheel turned over a price chart", :js do
       visit instrument_path("AAPL", locale: :fr)
       page.scroll_to(chart, align: :center)
       price_chart_id
-      expect(zoom_line.text).to eq("Pincez pour zoomer, puis faites glisser.")
+      expect(zoom_line.text).to eq("Pincez pour zoomer, puis faites glisser le graphique.")
 
       places = [box(chart)["top"], box(zoom_line)["height"]]
       zoom_in
-      expect(page).to have_button("Dézoomer")
+      expect(page).to have_button("Annuler le zoom")
       expect([box(chart)["top"], box(zoom_line)["height"]]).to eq(places)
       expect(page_overflow).to eq(0)
     end
