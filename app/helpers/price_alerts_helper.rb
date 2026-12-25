@@ -22,6 +22,19 @@ module PriceAlertsHelper
     number_with_precision(alert.price, precision: 8, strip_insignificant_zeros: true, separator: ".", delimiter: "")
   end
 
+  def price_alert_levels(live)
+    return [] if live.price.nil?
+
+    PriceAlerts::Levels.new(live, decimals: price_decimals(live.asset, live.price)).all
+  end
+
+  def price_alert_level_link(live, level)
+    text = t("price_alerts.levels.text", name: price_alert_level_name(live.asset, level),
+                                         price: instrument_price(live.asset, level.price, scale: live.price))
+    link_to text, new_price_alert_path(asset_id: live.asset.id, price: level.price),
+            class: "btn btn-outline btn-sm", data: { turbo_frame: "price_alert_price_field" }
+  end
+
   def price_alert_outcome(alert)
     t("price_alerts.outcome.#{alert.direction}", price: instrument_price(alert.asset, alert.reached_price))
   end
@@ -41,5 +54,14 @@ module PriceAlertsHelper
     listed = "#{symbols.first(SYMBOLS_IN_SUBJECT).join(', ')}#{'…' if symbols.size > SYMBOLS_IN_SUBJECT}"
     t("price_alert_mailer.reached.subject", count: alerts.size, symbols: listed,
                                             outcome: price_alert_outcome(alerts.first))
+  end
+
+  private
+
+  def price_alert_level_name(asset, level)
+    return t("price_alerts.levels.#{level.kind}") unless level.kind == :step
+    return signed_change(level.step, points: true) if asset.rate?
+
+    number_to_percentage(level.step, precision: 0, format: level.step.positive? ? "+%n%" : "%n%")
   end
 end

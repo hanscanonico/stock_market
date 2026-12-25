@@ -13,14 +13,15 @@
 
   <%= turbo_frame_tag "price_alert_asset", data: { chosen_asset_target: "frame" } do %>
     <%= render partial: "asset_price", collection: list.prices, as: :live, locals: { list: list } %>
+    <div id="price_alert_levels"><%= render partial: "levels", collection: list.prices, as: :live %></div>
   <% end %>
 
-  <div class="mb-6">
+  <%= turbo_frame_tag "price_alert_price_field", class: "block mb-6" do %>
     <%= f.label :price, t("price_alerts.form.price"), class: "form-label" %>
-    <%= f.number_field :price, step: "any", min: 0, required: true, inputmode: "decimal", class: "form-input",
+    <%= f.number_field :price, step: "any", min: 0, required: true, inputmode: "decimal", class: "form-input", autofocus: turbo_frame_request?,
                                value: price_alert_typed_price(price_alert), aria: { describedby: "price_alert_price_hint" } %>
     <p id="price_alert_price_hint" class="text-muted text-sm mt-1"><%= t("price_alerts.form.hint") %></p>
-  </div>
+  <% end %>
 
   <div class="flex gap-3">
     <%= f.submit t("alerts.form.save"), class: "btn btn-primary" %>

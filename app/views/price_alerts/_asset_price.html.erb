@@ -1,4 +1,4 @@
-<%= tag.div(class: "flex flex-wrap items-center gap-3 text-sm mb-4", **live_list_attributes(list)) do %>
+<%= tag.div(class: "flex flex-wrap items-center gap-3 text-sm mb-4", **live_list_attributes(list, url: live_prices_path(price_list_options(list).merge(levels: true)))) do %>
   <span><%= live.asset.processed_name %></span>
   <span class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></span>
   <span class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></span>

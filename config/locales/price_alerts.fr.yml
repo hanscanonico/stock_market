@@ -10,6 +10,12 @@ fr:
     form:
       price: "Prix à atteindre"
       hint: "Dans la devise de l'actif, avec un point pour les décimales."
+    levels:
+      title: "Remplir avec un niveau\_:"
+      text: "%{name}\_: %{price}"
+      record: "Clôture record"
+      year_high: "Plus haut sur un an"
+      year_low: "Plus bas sur un an"
     condition:
       rise: "monte à %{price}"
       fall: "descend à %{price}"

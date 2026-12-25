@@ -46,6 +46,19 @@ RSpec.describe "Price alerts", :js do
     expect(page).to have_no_css("#price-alerts .alert-row")
   end
 
+  it "suggest levels around the price, which fill in the field without leaving the form", :aggregate_failures do
+    visit new_price_alert_path(asset_id: apple.id)
+    expect(page).to have_css("#price_alert_asset a", count: 4).and have_link("+5%: $362.78")
+    publish(live_quote("AAPL", price: 346.2, previous_close: 341.0))
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    click_link "+5%: $363.51"
+
+    expect(page).to have_field("Price to reach", with: "363.51", focused: true)
+    expect(page).to have_link("-10%: $311.58")
+    click_button I18n.t("alerts.form.save")
+    expect(page).to have_text("We'll email you when Apple Inc. rises to $363.51.")
+  end
+
   it "show that one went off, if it did before a click on Pause", :aggregate_failures do
     alert = create(:price_alert, user: user, asset: apple, price: 345, armed_at: 1.hour.ago)
     visit indicator_alerts_path

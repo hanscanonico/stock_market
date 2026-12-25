@@ -2,3 +2,8 @@
 <% if (chart = @list.pair_chart) && !chart.awaited? %>
   <%= turbo_stream.update "pair_chart", method: :morph, partial: "live_quotes/pair_chart", locals: { chart: chart } %>
 <% end %>
+<% if @levels_shown %>
+  <% @list.known_prices.first(1).each do |live| %>
+    <%= turbo_stream.update "price_alert_levels", method: :morph, partial: "price_alerts/levels", locals: { live: live } %>
+  <% end %>
+<% end %>
