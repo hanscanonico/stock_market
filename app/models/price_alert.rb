@@ -144,12 +144,12 @@ class PriceAlert < ApplicationRecord
   end
 
   def somewhere_to_go
-    errors.add(:base, :already_there) if price&.positive? && [direction, scale_on].any?(&:nil?)
+    errors.add(:price, :already_there) if price&.positive? && [direction, scale_on].any?(&:nil?)
   end
 
   def below_alert_quota
     return if user.nil? || Entitlement.alert_quota_left?(user)
 
-    errors.add(:base, :alert_quota_exceeded, limit: Entitlement.active_alert_limit(user))
+    errors.add(:base, :alert_quota_exceeded, count: Entitlement.active_alert_limit(user))
   end
 end

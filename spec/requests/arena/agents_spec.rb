@@ -53,7 +53,7 @@ RSpec.describe "Arena::Agents" do
     context "as a pro user" do
       before { sign_in pro }
 
-      def errors_shown = response.parsed_body.css(".alert-error li").map(&:text)
+      def errors_shown = response.parsed_body.css("[role=alert] p").map(&:text)
 
       it "creates a private continuous agent and redirects to its page" do
         expect { post arena_agents_path, params: private_params }

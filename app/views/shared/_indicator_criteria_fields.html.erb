@@ -5,7 +5,7 @@
   <%= f.select :indicator_kind,
                alert_indicator_options(configs),
                { include_blank: t("alerts.form.select_indicator"), selected: selected[:indicator_kind] },
-               class: "form-select",
+               class: "form-select", required: true,
                data: { action: "change->indicator-alert#kindChanged", indicator_alert_target: "kindSelect" } %>
 </div>
 
@@ -26,7 +26,7 @@
   <%= f.select :comparator,
                alert_comparator_options,
                { include_blank: t("alerts.form.select_comparator"), selected: selected[:comparator] },
-               class: "form-select" %>
+               class: "form-select", required: true %>
 </div>
 
 <div class="form-fields is-wide">
@@ -40,7 +40,7 @@
   </div>
   <div class="form-group" data-indicator-alert-target="thresholdField" <%= "hidden" if selected[:compare_kind].present? %>>
     <%= f.label :threshold, t("alerts.form.threshold_value"), class: "form-label" %>
-    <%= f.number_field :threshold, step: "any", class: "form-input",
+    <%= f.number_field :threshold, step: "any", required: true, class: "form-input",
                                    value: (typed_number(selected[:threshold]) unless f.object&.errors&.of_kind?(:threshold, :not_a_number)),
                                    placeholder: t("alerts.form.threshold_placeholder"),
                                    data: { indicator_alert_target: "thresholdInput" } %>

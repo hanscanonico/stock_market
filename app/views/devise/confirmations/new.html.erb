@@ -4,8 +4,7 @@
     <h1 class="auth-title"><%= t("devise.confirmations.new.title") %></h1>
     <p class="auth-subtitle"><%= t("devise.confirmations.new.subtitle") %></p>
 
-    <%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
-      <%= render "devise/shared/error_messages", resource: resource %>
+    <%= form_with_errors(model: resource, scope: resource_name, url: confirmation_path(resource_name), method: :post, class: "auth-form") do |f| %>
 
       <div class="form-group">
         <%= f.label :email, class: "form-label" %>

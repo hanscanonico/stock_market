@@ -25,8 +25,8 @@ RSpec.describe PriceAlert do
   end
 
   {
-    nil => "Price must be a number", 0 => "Price must be above zero", -5 => "Price must be above zero",
-    10**12 => "Price is too large"
+    nil => "Write the price as a number", 0 => "Choose a price above zero", -5 => "Choose a price above zero",
+    10**12 => "This price is too large"
   }.each do |price, message|
     it "refuses #{price.inspect}" do
       expect(armed(price, from: 100).tap(&:valid?).errors.full_messages.sole).to start_with(message)

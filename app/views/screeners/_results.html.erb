@@ -1,5 +1,5 @@
 <% if screener.criteria.errors.any? %>
-  <%= render "shared/form_errors", record: screener.criteria %>
+  <%= render "shared/form_errors", messages: screener.criteria.errors.full_messages %>
 <% else %>
   <%= tag.div(class: "screener-results mt-6", **live_scan_attributes(scan, screener.live_params)) do %>
     <% if results.any? %>

@@ -520,9 +520,6 @@ en:
         update_button: "Update Asset"
         cancel_button: "Cancel"
         back: "← Back to Symbol List"
-        errors:
-          one: "%{count} error prohibited this asset from being saved:"
-          other: "%{count} errors prohibited this asset from being saved:"
       actions:
         edit: "Edit"
         sync: "Sync"
@@ -1532,6 +1529,9 @@ en:
               inclusion: "is not one of the choices on offer"
         indicator_alert:
           attributes:
+            asset:
+              format: "%{message}"
+              required: "Choose an asset"
             indicator_kind:
               not_alertable: "is not one of the choices on offer"
             output:
@@ -1550,7 +1550,6 @@ en:
             base:
               ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
               missing_right_branch: "The comparison needs a number or an indicator"
-              alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
         saved_screener:
           attributes:
             indicator_kind:
@@ -1571,19 +1570,22 @@ en:
             base:
               ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
               missing_right_branch: "The comparison needs a number or an indicator"
-              saved_screener_quota_exceeded: "your plan allows at most %{limit} saved screen(s). Upgrade to Pro to save more."
+              saved_screener_quota_exceeded:
+                one: "The free plan has one saved screen, and yours is in use. Delete it, or upgrade to Pro to save more."
+                other: "You have %{count} saved screens, as many as an account can have. Delete one to save another."
         arena/agent:
           attributes:
             base:
               agent_limit_reached:
-                one: "your plan runs %{count} live agent."
-                other: "your plan runs %{count} live agents."
+                one: "Your plan runs %{count} live agent."
+                other: "Your plan runs %{count} live agents."
               public_needs_pro: "Public agents are a Pro feature. Make this one private."
               public_without_costs: "A public agent has to pay trading costs. Untick \"Frictionless\" or make it private."
             horizon:
               invalid: "is not valid for this visibility"
               inclusion: "is not one of the choices on offer"
         user:
+          format: "%{message}"
           attributes:
             email:
               blank: "Email can't be blank"
@@ -1596,6 +1598,18 @@ en:
               too_long: "Password is too long (maximum %{count} characters)"
             password_confirmation:
               confirmation: "Passwords don't match"
+            current_password:
+              blank: "Enter your current password to save your changes"
+              invalid: "This isn't your current password"
+            confirmation_token:
+              blank: "This link is no longer valid. Enter your email to get a new one."
+              invalid: "This link is no longer valid. Enter your email to get a new one."
+            reset_password_token:
+              blank: "This link is no longer valid. Ask for a new one."
+              invalid: "This link is no longer valid. Ask for a new one."
+            unlock_token:
+              blank: "This link is no longer valid. Enter your email to get a new one."
+              invalid: "This link is no longer valid. Enter your email to get a new one."
         assets/value:
           attributes:
             date:
@@ -1603,4 +1617,7 @@ en:
 
   errors:
     messages:
+      alert_quota_exceeded:
+        one: "The free plan has one active alert, and yours is in use. Pause or delete it, or upgrade to Pro."
+        other: "The free plan has %{count} active alerts, and yours are in use. Pause or delete one, or upgrade to Pro."
       period_out_of_range: "must be a whole number between %{min} and %{max} for this indicator"

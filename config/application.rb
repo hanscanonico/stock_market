@@ -20,6 +20,10 @@ module StockMarket
 
     config.exceptions_app = ->(env) { ErrorPages.call(env) }
 
+    # ApplicationFormBuilder marks the fields that are refused. Rails would wrap them, and their labels, in a div.
+    config.action_view.field_error_proc = ->(field, _) { field }
+    config.active_model.i18n_customize_full_message = true
+
     config.action_mailer.deliver_later_queue_name = :notifications
 
     # A human needs a few seconds to fill email + two passwords; scripted signups post instantly.

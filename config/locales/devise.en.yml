@@ -71,11 +71,8 @@ en:
       unlocked: "Your account has been unlocked successfully. Please sign in to continue."
   errors:
     messages:
-      already_confirmed: "was already confirmed, please try signing in"
-      confirmation_period_expired: "needs to be confirmed within %{period}, please request a new one"
-      expired: "has expired, please request a new one"
+      already_confirmed: "This email is already confirmed. You can sign in."
+      confirmation_period_expired: "This email had to be confirmed within %{period}. Ask for a new link."
+      expired: "This link is no longer valid. Ask for a new one."
       not_found: "not found"
-      not_locked: "was not locked"
-      not_saved:
-        one: "1 error prohibited this %{resource} from being saved:"
-        other: "%{count} errors prohibited this %{resource} from being saved:"
+      not_locked: "This account isn't locked. You can sign in."

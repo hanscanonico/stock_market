@@ -90,6 +90,30 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
     end
 
+    it "saves an alert that goes off once, whatever was left in the hours it hides", :aggregate_failures do
+      ["", "999"].each do |left|
+        visit new_indicator_alert_path(asset_id: stock.id)
+        select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
+        select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+        fill_in "indicator_alert[threshold]", with: "91"
+        fill_in "indicator_alert[cooldown_hours]", with: left
+        uncheck "indicator_alert[repeat]"
+        click_button I18n.t("alerts.form.save")
+
+        expect(page).to have_current_path(indicator_alerts_path)
+        expect(IndicatorAlert.sole).to have_attributes(repeat: false, cooldown_hours: 24)
+        IndicatorAlert.destroy_all
+      end
+    end
+
+    it "gives the hours back with the repeat", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+      uncheck "indicator_alert[repeat]"
+      expect(page).to have_no_field("indicator_alert[cooldown_hours]")
+      check "indicator_alert[repeat]"
+      expect(page).to have_field("indicator_alert[cooldown_hours]", with: "24", disabled: false)
+    end
+
     it "doesn't move the button of a phone as its lines come", :aggregate_failures do
       seed_closes_of(create(:index, symbol: "^GSPC", name: "S&P 500"))
       emulate_width(390)
@@ -178,7 +202,7 @@ RSpec.describe "Indicator Alerts", :js do
   end
 
   describe "saving a form emptied of its choices" do
-    it "asks once for each missing one, in the order of the form", :aggregate_failures do
+    it "asks for each missing one before anything is sent, starting with the first", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
       expect(page).to have_field("Value", with: "30")
       select I18n.t("alerts.form.select_indicator"), from: "Indicator"
@@ -186,16 +210,13 @@ RSpec.describe "Indicator Alerts", :js do
       select I18n.t("alerts.form.select_comparator"), from: "Condition"
       click_button I18n.t("alerts.form.save")
 
-      expect(page).to have_css(".alert-error li", count: 3)
-      expect(page.all(".alert-error li").map(&:text))
-        .to eq(["Indicator can't be blank", "Condition can't be blank", "The comparison needs a number or an indicator"])
+      expect(page.all(".alert-form :is(select, input):invalid").pluck(:id))
+        .to eq(%w[indicator_alert_indicator_kind indicator_alert_comparator indicator_alert_threshold])
+      expect(page.evaluate_script("document.activeElement.id")).to eq("indicator_alert_indicator_kind")
     end
   end
 
   describe "saving after failed saves" do
-    let(:missing_operand) { I18n.t("activerecord.errors.models.indicator_alert.attributes.base.missing_right_branch") }
-    let(:blank_comparator) { "#{I18n.t('activerecord.attributes.indicator_alert.comparator')} #{I18n.t('errors.messages.blank')}" }
-
     it "shows only the latest errors each time, then creates the alert", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
 
@@ -203,22 +224,22 @@ RSpec.describe "Indicator Alerts", :js do
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
       fill_in "indicator_alert[period]", with: "50"
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+      fill_in "indicator_alert[threshold]", with: "2000000000000"
       click_button I18n.t("alerts.form.save")
 
-      expect(page).to have_css(".alert-error", text: missing_operand)
-      expect(page).to have_css(".ts-control", text: "AAPL")
+      expect(page).to have_css("#indicator_alert_threshold[aria-invalid=true]:focus + .form-error", text: "Value must be a number between")
+      expect(page).to have_css(".ts-control", text: "AAPL").and have_no_css(".alert-error")
 
-      select I18n.t("alerts.form.select_comparator"), from: "indicator_alert[comparator]"
+      other_alert = create(:indicator_alert, user: user)
       fill_in "indicator_alert[threshold]", with: "100.5"
       click_button I18n.t("alerts.form.save")
 
-      expect(page).to have_css(".alert-error", text: blank_comparator)
-      expect(page).to have_no_css(".alert-error", text: missing_operand)
+      expect(page).to have_css(".alert-error", text: "The free plan has one active alert").and have_no_css(".form-error")
       expect(page).to have_css(".ts-control", text: "AAPL")
       expect(page).to have_field("indicator_alert[period]", with: "50")
       expect(page).to have_field("indicator_alert[threshold]", with: "100.5")
 
-      select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+      other_alert.destroy!
       click_button I18n.t("alerts.form.save")
 
       expect(page).to have_current_path(indicator_alerts_path)
@@ -271,10 +292,10 @@ RSpec.describe "Indicator Alerts", :js do
 
     context "with a failed save" do
       it "shows the indicator to compare with again", :aggregate_failures do
+        create(:indicator_alert, user: user)
         visit new_indicator_alert_path(asset_id: stock.id)
 
         select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-        select I18n.t("alerts.form.select_comparator"), from: "indicator_alert[comparator]"
         select adx, from: "indicator_alert[compare_kind]"
         fill_in "indicator_alert[compare_period]", with: "21"
         select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
@@ -308,7 +329,7 @@ RSpec.describe "Indicator Alerts", :js do
       pick_adx_minus_di
       select "A number", from: "Compared with"
       click_button I18n.t("alerts.form.save")
-      expect(page).to have_css(".alert-error", text: "The comparison needs a number or an indicator")
+      expect(page).to have_css("#indicator_alert_threshold:invalid:focus")
       expect(IndicatorAlert.count).to eq(0)
 
       fill_in "Value", with: "25"
@@ -482,7 +503,7 @@ RSpec.describe "Indicator Alerts", :js do
 
       click_button I18n.t("alerts.form.save")
 
-      expect(page).to have_text(I18n.t("activerecord.errors.models.indicator_alert.attributes.base.alert_quota_exceeded", limit: Entitlement::FREE_ACTIVE_ALERTS))
+      expect(page).to have_css("[role=alert]", text: "The free plan has one active alert, and yours is in use.")
     end
   end
 end

@@ -29,18 +29,7 @@
       </dl>
     </div>
 
-    <%= form_with(model: @asset, url: admin_instrument_path(@asset), method: :patch, local: true, class: "admin-form") do |form| %>
-      <% if @asset.errors.any? %>
-        <div class="error-messages">
-          <h4><%= t("admin.assets.edit.errors", count: @asset.errors.count) %></h4>
-          <ul>
-            <% @asset.errors.full_messages.each do |message| %>
-              <li><%= message %></li>
-            <% end %>
-          </ul>
-        </div>
-      <% end %>
-
+    <%= form_with_errors(model: @asset, url: admin_instrument_path(@asset), method: :patch, local: true, class: "admin-form") do |form| %>
       <div class="form-group">
         <%= form.label :custom_name, t("admin.assets.edit.custom_name_label"), class: "form-label" %>
         <%= form.text_field :custom_name, placeholder: t("admin.assets.edit.custom_name_placeholder"), class: "form-input" %>

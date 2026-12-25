@@ -1,4 +1,4 @@
-<%= render "shared/form_errors", record: form.agent %>
+<%= render "shared/form_errors", messages: form.agent.errors.full_messages %>
 
 <%= form_with url: arena_agents_path, method: :post,
               data: { controller: "arena-agent-form" } do |f| %>

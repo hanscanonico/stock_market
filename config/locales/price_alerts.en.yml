@@ -64,11 +64,12 @@ en:
     errors:
       models:
         price_alert:
+          format: "%{message}"
           attributes:
+            asset:
+              required: "Choose an asset"
             price:
-              not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
-              greater_than: "must be above zero"
-              invalid: "is too large"
-            base:
+              not_a_number: "Write the price as a number, with a point for decimals (for example 1.5)"
+              greater_than: "Choose a price above zero"
+              invalid: "This price is too large"
               already_there: "Choose a price above or below the current one. If this asset has no price yet, it can't have an alert."
-              alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."

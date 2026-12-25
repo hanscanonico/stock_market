@@ -80,7 +80,7 @@ RSpec.describe Arena::Agent do
       extra = build(:arena_agent, :private_agent, user: user)
 
       expect(extra).not_to be_valid
-      expect(extra.errors[:base]).to eq(["your plan runs 1 live agent."])
+      expect(extra.errors[:base]).to eq(["Your plan runs 1 live agent."])
     end
   end
 

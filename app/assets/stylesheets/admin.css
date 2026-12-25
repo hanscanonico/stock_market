@@ -146,25 +146,6 @@
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-.admin-form .error-messages {
-  padding: var(--space-4);
-  margin-bottom: var(--space-6);
-  background-color: var(--negative-tint);
-  border: var(--border-width-1) solid var(--negative-tint);
-  border-radius: var(--radius-sm);
-  color: var(--negative-strong);
-}
-
-.admin-form .error-messages h4 {
-  margin-bottom: var(--space-2);
-  font-size: var(--font-size-base);
-}
-
-.admin-form .error-messages ul {
-  margin: 0;
-  padding-left: var(--space-6);
-}
-
 .admin-form .form-actions {
   margin-top: var(--space-8);
 }

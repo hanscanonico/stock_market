@@ -1,8 +1,6 @@
 <%# locals: (price_alert:, list:) %>
-<%= render "shared/form_errors", record: price_alert %>
-
-<%= form_with model: price_alert, class: "panel alert-form",
-              data: { controller: "chosen-asset", chosen_asset_url_value: new_price_alert_path, action: "change->chosen-asset#show" } do |f| %>
+<%= form_with_errors model: price_alert, class: "panel alert-form",
+                     data: { controller: "chosen-asset", chosen_asset_url_value: new_price_alert_path, action: "change->chosen-asset#show" } do |f| %>
   <div class="alert-form-part form-fields">
     <%= render "shared/alert_asset_field", f: f, asset: price_alert.asset if price_alert.new_record? %>
     <%= turbo_frame_tag "price_alert_price_field", class: "form-group is-wide" do %>

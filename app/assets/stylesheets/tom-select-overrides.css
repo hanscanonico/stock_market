@@ -67,6 +67,10 @@ body .ts-wrapper.single.dropdown-active .ts-control {
   border-color: var(--ink-faint);
 }
 
+.ts-wrapper.is-invalid:not(.focus) .ts-control {
+  border-color: var(--negative);
+}
+
 .ts-wrapper.focus .ts-control {
   border-color: var(--input-border-color-focus);
   box-shadow: 0 0 0 3px var(--accent-soft);

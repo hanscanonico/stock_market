@@ -106,7 +106,7 @@ RSpec.describe "Arena::Backtests" do
     end
 
     context "with a round length the list does not hold, signed out" do
-      def errors_shown = response.parsed_body.css(".alert-error li").map(&:text)
+      def errors_shown = response.parsed_body.css("[role=alert] p").map(&:text)
 
       it "re-renders the form with one error and the strategy kept" do
         post arena_backtests_path, params: written.merge(horizon: "fortnight")
