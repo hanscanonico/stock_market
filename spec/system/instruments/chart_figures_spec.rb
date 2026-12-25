@@ -3,10 +3,13 @@
 require "rails_helper"
 
 RSpec.describe "The figures of the charts", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let(:dates) { (Date.new(2026, 1, 5)..Date.new(2026, 1, 30)).to_a }
 
   before do
+    travel_to(Date.new(2026, 12, 24))
     driven_by(:selenium_chrome_headless)
     page.driver.browser.execute_cdp("Emulation.setLocaleOverride", locale: "fr-FR")
     seed_asset_values(stock, dates) { |_date, day| { close: 1338.143 + (day * 10) } }
