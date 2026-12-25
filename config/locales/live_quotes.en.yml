@@ -117,7 +117,7 @@ en:
     movers:
       title: "The latest session, across the US market"
       scope: "US-listed companies worth over about $2 billion. The biggest gains and losses are among shares at $5 or more. An underlined symbol has its page here."
-      expected: "Looking up today's movers…"
+      expected: "Looking up the movers…"
       company: "Company"
       volume: "%{shares} shares"
       volume_format: "%n%u"

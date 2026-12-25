@@ -5,7 +5,9 @@ module LiveQuotes
   class TodaysMovers
     # Seconds
     WHILE_TRADING = 60
-    AWAITED_LISTS = { gainers: nil, losers: nil, most_traded: nil }.freeze
+    SOURCE = PriceSources::YahooMarketMoversService
+    # Each company is nil until its list comes.
+    AWAITED_LISTS = SOURCE::RANKINGS.transform_values { Array.new(SOURCE::SHOWN) }.freeze
 
     delegate :local_time, :fetched_at, to: :@movers
 
@@ -17,7 +19,6 @@ module LiveQuotes
 
     def shown? = @movers.present? && @movers.any? && newer?(local_time.to_date)
 
-    # The outline of movers on their way keeps their room, so that they don't push the page down.
     def expected? = @movers.nil? && wanted? && Board.enabled? && !Board.paused?
 
     def lists = @movers ? @movers.lists : AWAITED_LISTS
@@ -49,9 +50,7 @@ module LiveQuotes
 
     # The day of the last opening.
     def latest_session
-      day = (@now.in_time_zone(MarketMovers::ZONE) - MarketMovers::OPENING).to_date
-      day -= 1 until NewYorkSession.trading_day?(day)
-      day
+      NewYorkSession.last_trading_day((@now.in_time_zone(MarketMovers::ZONE) - MarketMovers::OPENING).to_date)
     end
   end
 end

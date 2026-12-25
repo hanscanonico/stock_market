@@ -333,21 +333,23 @@ RSpec.describe "Live quotes", :js do
       end
     end
 
-    [1400, 800, 390].each do |width|
-      it "keeps their room at #{width} px until they come", :aggregate_failures do
+    it "keeps their room until they come, on a computer, a tablet and a phone", :aggregate_failures do
+      companies = movers.map { it.with(name: "Mover Holdings") }
+      lists_height = "document.querySelector('.movers-today').offsetHeight"
+
+      [1400, 800, 390].each do |width|
         Rails.cache.delete(LiveQuotes::MoversBoard::KEY)
         emulate_width(width)
         visit movers_path
-        expect(page).to have_css(".movers-outline", count: 3)
-        height = page.evaluate_script("live_movers.offsetHeight")
+        expect(page).to have_css(".awaited-mover", count: 30)
+        height = page.evaluate_script(lists_height)
 
-        companies = movers.map { it.with(name: "Mover Holdings") }
         LiveQuotes::MoversBoard.write(market_movers(gainers: companies, losers: companies, most_traded: companies))
-        expect(page).to have_css("#today-gainers tbody tr", count: 10).and have_no_css(".movers-outline")
-        expect(page.evaluate_script("live_movers.offsetHeight")).to be_within(30).of(height)
-      ensure
-        clear_emulated_width
+        expect(page).to have_no_css(".awaited-mover").and have_css("#today-gainers tbody tr", text: "Mover Holdings", count: 10)
+        expect(page.evaluate_script(lists_height)).to be_within(1).of(height), "at #{width} pixels"
       end
+    ensure
+      clear_emulated_width
     end
 
     it "follows them" do

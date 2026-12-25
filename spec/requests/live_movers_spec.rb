@@ -106,7 +106,7 @@ RSpec.describe "The market's movers of the day" do
     allow(RefreshMarketMoversJob).to receive(:perform_later) { publish_movers(gainers: [market_mover("SA")]) }
     poll
 
-    expect(response.body).to include("movers-outline")
+    expect(response.body).to include("awaited-mover")
     expect(response.headers["X-Next-Update"]).to eq("1")
   end
 
@@ -188,7 +188,8 @@ RSpec.describe "The market's movers of the day" do
   describe "the room kept for them" do
     def expected?
       get "/movers"
-      texts("#live_movers section h3") == ["Biggest gains", "Biggest losses", "Most traded"] && page.css(".movers-outline").size == 3
+      texts("#live_movers section h3") == ["Biggest gains", "Biggest losses", "Most traded"] &&
+        page.css("#live_movers [aria-hidden='true'] .awaited-mover").size == 30
     end
 
     it "is there once the session has opened", :aggregate_failures do

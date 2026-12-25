@@ -32,6 +32,12 @@ class ExchangeSession
     # True of a weekday past the known calendar.
     def trading_day?(day) = day.on_weekday? && !self::HOLIDAYS.key?(day)
 
+    # +day+ itself or one before it.
+    def last_trading_day(day)
+      day -= 1 until trading_day?(day)
+      day
+    end
+
     private
 
     def by_date(names) = names.flat_map { |name, dates| days(dates).map { |date| [date, name] } }.to_h.freeze

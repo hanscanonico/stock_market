@@ -14,22 +14,16 @@
   margin-top: var(--space-6);
 }
 
-/* Ten companies on their way: the header and the rows of .instrument-list, with bars for words. */
-.movers-outline {
-  --head: calc(2 * var(--space-2) + var(--line-height-normal) * var(--font-size-xs) + var(--border-width-1));
-  --row-space: var(--space-3);
-  --row: calc(2 * var(--row-space) + var(--line-height-normal) * (var(--font-size-sm) + var(--font-size-xs)) + var(--border-width-1));
-  --bar: var(--paper);
-  height: calc(var(--head) + 10 * var(--row) - var(--border-width-1));
-  background:
-    linear-gradient(var(--paper-warm) calc(100% - var(--border-width-1)), var(--ink) 0) 0 0 / 100% var(--head) no-repeat,
-    linear-gradient(transparent 27%, var(--bar) 27% 43%, transparent 43%) left var(--space-4) top var(--head) / 3rem var(--row) repeat-y,
-    linear-gradient(transparent 60%, var(--bar) 60% 73%, transparent 73%) left var(--space-4) top var(--head) / 8rem var(--row) repeat-y,
-    linear-gradient(transparent 40%, var(--bar) 40% 57%, transparent 57%) right 6.5rem top var(--head) / 3.5rem var(--row) repeat-y,
-    linear-gradient(transparent 32%, var(--bar) 32% 68%, transparent 68%) right var(--space-4) top var(--head) / 4rem var(--row) repeat-y,
-    linear-gradient(transparent calc(100% - var(--border-width-1)), var(--line) 0) 0 var(--head) / 100% var(--row) repeat-y,
-    var(--paper-soft);
+/* A bar for each of the words to come. */
+.awaited-mover span {
+  display: block;
+  width: 3.75rem;
+  background: linear-gradient(var(--paper) 0 0) center / 100% 0.75em no-repeat;
 }
+
+.awaited-mover td span { margin-inline-start: auto; }
+
+.awaited-mover .text-xs { width: 8rem; }
 
 .movers-today .asset-table-row:not(:has(.row-link)) {
   background: none;
@@ -45,8 +39,4 @@
   .movers-today {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-@media (max-width: 40em) {
-  .movers-outline { --row-space: var(--space-2); }
 }
