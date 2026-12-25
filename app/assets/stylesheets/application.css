@@ -10,6 +10,8 @@ body {
   color: var(--ink-faint);
 }
 
+[data-controller~="scroll-into-view"] { scroll-margin-top: calc(var(--navbar-height) + var(--space-4)); }
+
 .visually-hidden {
   position: absolute;
   width: 1px;

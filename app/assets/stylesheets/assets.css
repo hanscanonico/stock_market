@@ -547,12 +547,52 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 
 .returns-value-unavailable { color: var(--ink-disabled); font-weight: var(--font-weight-normal); }
 
+.returns-pair {
+  display: grid;
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.returns-pair .returns-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+/* A disc and a ring, in the colours of their lines in Charts::OptionsBuilderService, which look the same in grey. */
+.compared-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.compared-mark::before {
+  content: "";
+  box-sizing: border-box;
+  flex: none;
+  width: var(--space-2);
+  height: var(--space-2);
+  border: var(--border-width-2) solid var(--accent);
+  border-radius: var(--radius-full);
+  background: var(--accent);
+}
+
+.compared-mark + .compared-mark::before {
+  border-color: var(--info);
+  background: none;
+}
+
 .returns-since {
   color: var(--ink);
   font-size: var(--font-size-tight);
 }
 
 .returns-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
   margin: 0;
   padding: var(--space-3) var(--space-5);
   border-bottom: var(--border-width-1) solid var(--line);
@@ -568,6 +608,15 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 .chart-container { --chart-inset: var(--space-6); }
+
+.chart-actions {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.chart-actions .btn-group-spaced { margin-left: auto; }
 
 .chart-body {
   position: relative;
@@ -779,73 +828,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   white-space: nowrap;
 }
 
-.comparison-card { scroll-margin-top: calc(var(--navbar-height) + var(--space-4)); }
-
-.comparison-body { padding: var(--space-5); }
-
-.comparison-row {
-  margin-bottom: var(--space-5);
-}
-
-.comparison-item {
-  text-align: center;
-  padding: var(--space-4);
-  background: var(--paper-soft);
-  border-radius: var(--radius-default);
-  border: var(--border-width-1) solid var(--line);
-}
-
-.comparison-label {
-  font-size: var(--font-size-sm);
-  color: var(--color-gray-700);
-  margin-bottom: var(--space-2);
-}
-
-.comparison-value {
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
-}
-
-.comparison-stats {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
-  margin-bottom: var(--space-5);
-}
-
-.comparison-stat-item {
-  padding: var(--space-3);
-  background: var(--paper-soft);
-  border-radius: var(--radius-default);
-  border: var(--border-width-1) solid var(--line);
-}
-
-.comparison-stat-label {
-  font-size: var(--font-size-sm);
-  color: var(--color-gray-600);
-  font-weight: var(--font-weight-medium);
-}
-
-.comparison-stat-value {
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-}
-
-.comparison-winner {
-  text-align: center;
-  padding: var(--space-4);
-  background: var(--positive-tint);
-  border: var(--border-width-2) solid var(--positive-strong);
-  border-radius: var(--radius-default);
-  color: var(--ink);
-  font-size: var(--font-size-base);
-  margin-top: var(--space-4);
-}
-
-.comparison-winner strong {
-  color: var(--positive-strong);
-}
-
 .seo-banner {
   background: var(--paper-soft);
   border-bottom: var(--border-width-3) double var(--ink);
@@ -938,17 +920,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
     overflow-x: scroll;
   }
 
-  .comparison-row {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
-  }
-
-  .comparison-stat-item {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--space-2);
-  }
-
   .chart-container { --chart-inset: var(--space-4); }
 }
 
@@ -966,6 +937,11 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   .returns-cell { padding-inline: 0; }
 
   .returns-value { font-size: var(--font-size-xs); }
+
+  .returns-pair .returns-value {
+    gap: var(--space-1);
+    font-size: var(--font-size-2xs);
+  }
 
   .returns-since { font-size: var(--font-size-2xs); }
 
@@ -1039,4 +1015,11 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   margin: 0;
   font-size: var(--font-size-xs);
   color: var(--ink-faint);
+}
+
+@media (max-width: 340px) {
+  .returns-pair .returns-value {
+    gap: calc(var(--space-1) / 2);
+    font-size: var(--font-size-micro);
+  }
 }

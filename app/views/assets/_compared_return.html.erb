@@ -1,0 +1,9 @@
+<span class="returns-label"><%= returns_label(cell) %></span>
+<span class="returns-pair">
+  <% @show.compared_assets.zip(cell[:changes]) do |asset, change| %>
+    <span class="returns-value compared-mark <%= change_direction(change) %>">
+      <span class="visually-hidden"><%= asset.symbol %></span>
+      <span><%= compared_return(change, points: points) %></span>
+    </span>
+  <% end %>
+</span>

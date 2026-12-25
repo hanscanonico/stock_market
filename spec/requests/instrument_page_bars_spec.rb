@@ -42,7 +42,7 @@ RSpec.describe "Instrument page bars" do
     insert_bars(create(:stock, symbol: "MSFT", currency: "USD"), rise: 2)
 
     expect(bars_built_by("/instruments/AAPL?compare_with=MSFT")).to eq(0)
-    expect(response.parsed_body.at_css(".comparison-card").text).to include("38.61%", "76.47%")
+    expect(response.parsed_body.at_css("#chart_caption").text).to include("+76.47% against +38.61%")
   end
 
   it "builds none for an indicator over the whole history", :aggregate_failures do

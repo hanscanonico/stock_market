@@ -13,27 +13,27 @@ RSpec.describe UserLayoutPreference do
     end
 
     it "keeps the saved order for known keys" do
-      preference = user.build_layout_preference(block_order: %w[stats chart comparison])
+      preference = user.build_layout_preference(block_order: %w[stats chart])
 
-      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
+      expect(preference.ordered_keys).to eq(%w[stats chart])
     end
 
     it "appends new canonical keys missing from the saved order at the end" do
       preference = user.build_layout_preference(block_order: %w[stats])
 
-      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
+      expect(preference.ordered_keys).to eq(%w[stats chart])
     end
 
     it "drops the blocks that no longer exist from the saved order" do
-      preference = user.build_layout_preference(block_order: %w[returns stats filter chart comparison])
+      preference = user.build_layout_preference(block_order: %w[returns stats filter comparison chart])
 
-      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
+      expect(preference.ordered_keys).to eq(%w[stats chart])
     end
 
     it "deduplicates repeated keys" do
       preference = user.build_layout_preference(block_order: %w[stats stats chart])
 
-      expect(preference.ordered_keys).to eq(%w[stats chart comparison])
+      expect(preference.ordered_keys).to eq(%w[stats chart])
     end
   end
 

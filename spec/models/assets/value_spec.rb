@@ -197,7 +197,8 @@ RSpec.describe Assets::Value do
 
       it "returns correct stats hash" do
         result = described_class.price_stats(stock.asset_values.order(:date))
-        expect(result).to eq({ first_price: 100.0, last_price: 110.0, price_change: 10.0, percent_change: 10.0 })
+        expect(result).to eq(first_price: 100.0, last_price: 110.0, price_change: 10.0, percent_change: 10.0,
+                             points: 10.0)
       end
     end
 
@@ -247,7 +248,8 @@ RSpec.describe Assets::Value do
 
       it "returns correct stats for duck-typed values" do
         result = described_class.price_stats(values)
-        expect(result).to eq({ first_price: 100.0, last_price: 120.0, price_change: 20.0, percent_change: 20.0 })
+        expect(result).to eq(first_price: 100.0, last_price: 120.0, price_change: 20.0, percent_change: 20.0,
+                             points: 20.0)
       end
     end
   end

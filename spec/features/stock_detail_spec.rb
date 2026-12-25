@@ -101,11 +101,6 @@ RSpec.describe "Stock Detail View" do
   end
 
   describe "stock comparison" do
-    let(:comparison_stock) { create(:stock, name: "Microsoft Corp.", symbol: "MSFT") }
-    let!(:comparison_value1) { create(:stock_value, asset: comparison_stock, date: 3.days.ago, open: 200.0, high: 210.0, low: 190.0, close: 205.0) }
-    let!(:comparison_value2) { create(:stock_value, asset: comparison_stock, date: 2.days.ago, open: 205.0, high: 220.0, low: 200.0, close: 215.0) }
-    let!(:comparison_value3) { create(:stock_value, asset: comparison_stock, date: 1.day.ago, open: 215.0, high: 230.0, low: 210.0, close: 225.0) }
-
     before { login_as(free_user, scope: :user) }
 
     it "displays comparison dropdown" do
@@ -113,23 +108,6 @@ RSpec.describe "Stock Detail View" do
       open_chart_settings
 
       expect(page).to have_field("compare_with")
-    end
-
-    context "when comparing stocks" do
-      it "displays comparison stats" do
-        visit instrument_path(stock, compare_with: comparison_stock.symbol)
-
-        expect(page).to have_text("Comparison:")
-        expect(page).to have_text("AAPL")
-        expect(page).to have_text("MSFT")
-      end
-    end
-
-    it "displays performance difference" do
-      visit instrument_path(stock, compare_with: comparison_stock.symbol)
-
-      expect(page).to have_text("Performance Difference:")
-      expect(page).to have_no_text("Current Price Difference:")
     end
   end
 end

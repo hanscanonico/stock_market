@@ -7,6 +7,11 @@ export default class extends Controller {
     if (Turbo.navigator.currentVisit?.action === "restore") return
 
     // Turbo scrolls a page opened by a link to its top right after connect.
-    requestAnimationFrame(() => this.element.scrollIntoView({ behavior: "smooth", block: "start" }))
+    requestAnimationFrame(() => {
+      const { top } = this.element.getBoundingClientRect()
+      const underTheBar = parseFloat(getComputedStyle(this.element).scrollMarginTop)
+      const inSight = top >= underTheBar && top < window.innerHeight / 2
+      if (!inSight) this.element.scrollIntoView({ behavior: "smooth", block: "start" })
+    })
   }
 }

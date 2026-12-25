@@ -1,7 +1,7 @@
 <% chart_url = local_assigns[:chart_url] %>
 <%= chart_library_preload_tags %>
 <div class="panel chart-container"
-     data-controller="stock-chart"
+     data-controller="<%= token_list("stock-chart", "scroll-into-view": local_assigns[:scrolled_to]) %>"
      <% if chart_url %>
      data-stock-chart-url-value="<%= chart_url %>"
      data-stock-chart-loading-message-value="<%= t("shared.chart.loading") %>"
@@ -14,10 +14,13 @@
   <% if local_assigns.fetch(:show_type_buttons, false) %>
     <div class="panel-header">
       <h2 class="panel-title"><%= title %></h2>
-      <div class="btn-group-spaced">
-        <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line"><%= t("shared.chart.line") %></button>
-        <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar"><%= t("shared.chart.bar") %></button>
-        <button type="button" class="btn btn-outline-secondary btn-sm" hidden data-stock-chart-target="reset" data-action="click->stock-chart#resetZoom"><%= t("shared.chart.reset_zoom") %></button>
+      <div class="chart-actions">
+        <%= local_assigns[:header_link] %>
+        <div class="btn-group-spaced">
+          <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line"><%= t("shared.chart.line") %></button>
+          <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar"><%= t("shared.chart.bar") %></button>
+          <button type="button" class="btn btn-outline-secondary btn-sm" hidden data-stock-chart-target="reset" data-action="click->stock-chart#resetZoom"><%= t("shared.chart.reset_zoom") %></button>
+        </div>
       </div>
     </div>
   <% end %>

@@ -38,7 +38,7 @@ RSpec.describe "Instrument comparison select", :js do
 
   def type_in_select(*keys) = find_by_id("compare_with-ts-control").send_keys(*keys)
 
-  # A comparison page scrolls itself to its results, which can move an option from under a click.
+  # A comparison page scrolls itself to its chart, which can move an option from under a click.
   def clear_with_the_keyboard
     focus_select
     expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
@@ -74,7 +74,7 @@ RSpec.describe "Instrument comparison select", :js do
     find(".ts-dropdown .option", text: "Microsoft Corp.").click
     click_button "Apply"
 
-    expect(page).to have_text("Comparison: AAPL vs MSFT")
+    expect(page).to have_css(".panel-title", text: "AAPL vs MSFT")
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
   end
 
@@ -170,7 +170,7 @@ RSpec.describe "Instrument comparison select", :js do
 
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
 
-    # A comparison page scrolls itself to its results, which can move the control from under a click.
+    # A comparison page scrolls itself to its chart, which can move the control from under a click.
     focus_select
     expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")

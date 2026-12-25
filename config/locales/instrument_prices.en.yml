@@ -13,6 +13,3 @@ en:
         label: "%{symbol} Level, in Points"
       compared: "%{first} vs %{second}, change in %"
       rates_compared: "%{first} vs %{second}, rates in %"
-    comparison:
-      gap: "Gap: %{main} − %{comparison}"
-      since: "%{change} since %{date}"

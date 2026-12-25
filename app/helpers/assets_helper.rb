@@ -6,23 +6,28 @@ module AssetsHelper
   end
 
   def returns_label(cell) = cell[:year] || t("periods.#{cell[:label]}")
-  def return_change(cell, points:) = cell[points ? :difference : :value].round(2)
+  def return_change(cell, points:) = cell[points ? :difference : :value]
 
   # Four figures at most: a phone has no room for "+228.25%", and ten years of a stock can come to +25,000%.
   def written_return(change, points:)
-    return signed_change(change, points: points) if points || change < 100
+    return signed_change(change, points: points) if points || change.round(2) < 100
 
     "+#{number_with_precision(change, precision: change < 1000 ? 1 : 0, delimiter: ',')}%"
   end
 
-  # Whatever else the visitor chose stays: a comparison, a currency, indicators.
   def chart_range_path(asset, range)
-    kept = request.query_parameters.except("start_date", "end_date", "commit").compact_blank
-    instrument_path(asset.symbol, params: kept.merge("range" => range))
+    instrument_path(asset.symbol, params: kept_params("start_date", "end_date").merge("range" => range))
   end
 
-  # What the line goes from and to: a chart says nothing to those who can't see it.
-  def chart_caption(show) = "#{charted_closes(show)} #{t("assets.show.caption.#{closes_key(show.asset)}")}"
+  # Whatever else the visitor chose stays: a comparison, a currency, indicators.
+  def kept_params(*dropped) = request.query_parameters.except(*dropped, "commit").compact_blank
+
+  # What the lines go from and to: a chart says nothing to those who can't see it.
+  def chart_caption(show)
+    closes = show.compared? ? compared_closes(show) : charted_closes(show)
+    kind = closes_key(show.charted_assets.find(&:traded_by_ticker?) || show.asset)
+    [closes, t("assets.show.caption.#{kind}")].compact.join(" ")
+  end
 
   def chart_source(show)
     return { chart_data: show.chart_data } if show.chart_in_page?
@@ -90,7 +95,7 @@ module AssetsHelper
 
   def period_move(show)
     stats = show.price_stats
-    price_move(show.asset, stats[show.asset.rate? ? :price_change : :percent_change],
+    price_move(show.asset, stats[show.asset.rate? ? :points : :percent_change],
                amount: stats[:price_change], price: stats[:last_price], currency: show.price_currency)
   end
 

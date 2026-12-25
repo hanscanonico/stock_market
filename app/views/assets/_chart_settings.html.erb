@@ -1,4 +1,4 @@
 <%= tag.details class: "chart-settings", open: @show.settings_in_use? do %>
-  <summary><%= @show.settings_title %></summary>
+  <%= tag.summary @show.settings_title, data: { keep_focus_target: "fallback" } %>
   <%= render "asset_show_form" %>
 <% end %>

@@ -25,14 +25,14 @@ RSpec.describe Assets::ChartWindow do
       expect(load.converted_asset_values).to be_present
     end
 
-    it "reads each asset's bars in one query however often they are asked for" do
+    it "reads each asset's bars in one query however often they are asked for, after one for a day they share" do
       other = create(:stock, symbol: "MSFT")
       create(:stock_value, asset: other, date: 1.day.ago)
       window = load(compare_with: other.symbol)
 
       expect(count_queries do
         [window.asset_values, window.comparison_asset_values].each { |bars| [bars.size, bars.first, bars.any?] }
-      end).to eq(2)
+      end).to eq(3)
     end
   end
 
@@ -55,6 +55,14 @@ RSpec.describe Assets::ChartWindow do
 
       expect(window.comparison_asset).to eq(renamed)
       expect(window.compare_with_symbol).to eq("BNY")
+    end
+
+    it "draws the asset alone without a day of the period that both have a price for", :aggregate_failures do
+      create(:stock_value, asset: other, date: 9.days.ago)
+      window = load(compare_with: other.symbol)
+
+      expect(window.comparison_asset_values).to be_empty
+      expect(window.chart_data[:datasets].pluck(:label)).to eq(["Apple Inc."])
     end
   end
 

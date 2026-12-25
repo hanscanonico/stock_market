@@ -22,8 +22,8 @@ many requests could get the server refused.
   the screeners and the statistics still work on daily closes, and so do the Arena's trades and results (ADR 0029
   shows its open rounds at current prices). An instrument page is the exception: its returns, its place in the
   yearly range and the last point of its chart follow the price above them. The chart leaves that point out of a
-  comparison and of a period already over. In another currency the returns and the chart stay on the last close, for
-  want of a current rate. They also do on the day of a split, which our closes only learn at night, and the yearly
+  comparison and of a period already over. The returns of a comparison stop at the last close both assets share, as its
+  chart does. In another currency the returns and the chart stay on the last close, for want of a current rate. They also do on the day of a split, which our closes only learn at night, and the yearly
   range is left out: a share whose previous close differs by more than 15% from our last one is taken to have split.
 - **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over

@@ -22,8 +22,13 @@ RSpec.describe "Period of an instrument's chart" do
 
   context "with twelve years of prices" do
     before do
-      seed("2014-12-22" => 10.0, "2016-12-22" => 20.0, "2023-12-22" => 50.0, "2025-12-23" => 80.0, "2025-12-31" => 90.0,
-           "2026-12-15" => 95.0, "2026-12-22" => 100.0)
+      seed("2014-12-22" => 10.0, "2016-12-22" => 20.0, "2023-12-22" => 50.0, "2023-12-26" => 51.0, "2025-12-23" => 80.0,
+           "2025-12-31" => 90.0, "2026-12-15" => 95.0, "2026-12-22" => 100.0)
+    end
+
+    def seed_microsoft
+      days = %w[2023-12-22 2023-12-26 2026-12-22].map(&:to_date)
+      seed_asset_values(create(:stock, symbol: "MSFT", currency: "USD"), days)
     end
 
     it "opens on a year, from the close its return counts from", :aggregate_failures do
@@ -55,7 +60,7 @@ RSpec.describe "Period of an instrument's chart" do
     end
 
     it "keeps the visitor's other choices from one period to the next, but not their dates", :aggregate_failures do
-      seed_asset_values(create(:stock, symbol: "MSFT", currency: "USD"), [Date.new(2026, 12, 15), Date.new(2026, 12, 22)])
+      seed_microsoft
       open_page(compare_with: "MSFT", start_date: "2026-12-01", end_date: "", commit: "Apply")
 
       expect(range_link("3Y")["href"]).to eq("/instruments/AAPL?compare_with=MSFT&range=3y")
@@ -85,7 +90,7 @@ RSpec.describe "Period of an instrument's chart" do
       expect(settings["open"]).to be_nil
       expect([chosen("range"), chosen("start_date")]).to eq(["3y", nil])
 
-      seed_asset_values(create(:stock, symbol: "MSFT", currency: "USD"), [Date.new(2026, 12, 15), Date.new(2026, 12, 22)])
+      seed_microsoft
       open_page(range: "3y", compare_with: "MSFT")
       expect(current).to eq(["3Y"])
       expect(settings["open"]).to be_present

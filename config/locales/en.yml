@@ -387,6 +387,10 @@ en:
         from_to: "From %{first} on %{first_date} to %{last} on %{last_date}."
         from_to_change: "From %{first} on %{first_date} to %{last} on %{last_date}: %{change}."
         one_close: "%{last} on %{last_date}, the only close of this period."
+        outperformed: "From %{from} to %{to}, %{winner} outperformed %{loser} by %{points} percentage points: %{winner_change} against %{loser_change}."
+        same_change: "From %{from} to %{to}, %{winner} and %{loser} both changed by %{winner_change}."
+        changes: "From %{from} to %{to}, %{first} changed by %{first_change} and %{second} by %{second_change}."
+        rates: "From %{from} to %{to}, %{first} went from %{first_start} to %{first_end} and %{second} from %{second_start} to %{second_end}. The gap between them went from %{gap_start} to %{gap_end}."
         closes: "Daily closes."
         adjusted_closes: "Daily closes, adjusted for dividends and splits."
       date_filter:
@@ -404,7 +408,10 @@ en:
         show_all: "Show all prices"
       price_meta: "Daily close, %{date} · may be delayed"
       converted_returns: "Returns in %{currency}, up to the close of %{date}."
+      shared_returns: "As of %{date}, the last close they share."
+      shared_returns_converted: "In %{currency}, as of %{date}, the last close they share."
       chart_ranges: "Period of the chart"
+      stop_comparing: "Stop comparing with %{symbol}"
       since_year: "since %{year}"
       chart_settings:
         title: "Compare or choose dates"
@@ -443,12 +450,6 @@ en:
           other: "%{count} other strategies are left out until their next test, because their last one covers other days."
         caveat: "Hypothetical results on past prices, which don't predict future returns."
         every_stock: "See how the same strategies did on every US stock"
-      comparison:
-        title: "Comparison: %{main} vs %{comparison}"
-        period: "From %{from} to %{to}"
-        performance_difference: "Performance Difference:"
-        winner: "%{winner} outperformed %{loser} by %{points} percentage points"
-        price_difference: "Current Price Difference:"
 
   investment_simulations:
     title: "Investment Simulation"

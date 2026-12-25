@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Instrument page on a phone", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let(:user) { create(:user, confirmed_at: Time.current) }
   let(:dates) { (66.months.ago.to_date..Time.zone.today).select { |d| d.wday.between?(1, 5) } }
@@ -74,6 +76,40 @@ RSpec.describe "Instrument page on a phone", :js do
 
       expect(page).to have_css(".asset-price", text: "R$167,388.00")
       expect(page_scroll_width).to eq(0)
+    end
+  end
+
+  context "with two instruments compared" do
+    before do
+      travel_to(Date.new(2026, 12, 24))
+      { "^TNX" => [15.32, 5.03], "^IRX" => [0.04, 14.33], "UP" => [1.2, 64.7], "DOWN" => [64.7, 1.2] }.each do |symbol, closes|
+        asset = create(symbol.start_with?("^") ? :interest_rate : :stock, symbol: symbol)
+        seed_asset_values(asset, ten_years) { |_, i| { close: closes[i] } }
+      end
+    end
+
+    let(:ten_years) { [Date.new(2016, 12, 24), Date.new(2026, 12, 23)] }
+
+    def room_beside_the_figures
+      page.evaluate_script(<<~JS)
+        (() => {
+          const cell = document.querySelector("#return_10y").getBoundingClientRect()
+          const pair = document.querySelector("#return_10y .returns-pair").getBoundingClientRect()
+          return Math.min(pair.left - cell.left, cell.right - pair.right)
+        })()
+      JS
+    end
+
+    it "keeps both returns of a period in its cell", :aggregate_failures do
+      [390, 320].product([%w[^TNX ^IRX], %w[UP DOWN]]).each do |width, (symbol, other)|
+        emulate_width(width)
+        visit instrument_path(symbol: symbol, compare_with: other)
+
+        expect(page).to have_css("#return_10y .returns-value", count: 2)
+        expect(room_beside_the_figures).to be >= 1
+        expect(horizontally_overflowing).to eq([])
+        expect(page_scroll_width).to eq(0)
+      end
     end
   end
 

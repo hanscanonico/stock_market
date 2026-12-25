@@ -80,7 +80,7 @@ RSpec.describe "Guides that lead to alerts and charts" do
         expect(button[:rel]).to be_nil
         button.click
 
-        expect(page).to have_css("#comparison_card", text: "^TNX vs ^IRX")
+        expect(page).to have_css(".panel-title", text: /\^TNX (vs|et) \^IRX/)
         expect(page).to have_field("start_date", with: "2000-01-01")
       end
     end

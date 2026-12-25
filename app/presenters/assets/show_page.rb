@@ -60,23 +60,15 @@ module Assets
     # Thousands of days would hold the page back.
     def chart_in_page? = @window.bar_count <= DAYS_IN_PAGE
 
-    def comparison_stats
-      return unless comparison_asset && converted_comparison_values.present?
-
-      @comparison_stats ||= Assets::ComparisonStatsService.call(
-        main_asset_values: converted_asset_values, comparison_asset_values: converted_comparison_values
-      )
-    end
-
-    # Without a price of the other asset in the period, the chart draws this one alone.
+    # Without a day of the period that both have a price for, the chart draws this one alone.
     def compared? = comparison_asset && comparison_asset_values.present?
 
+    def compared_assets = [asset, comparison_asset]
+    def charted_assets = compared? ? compared_assets : [asset]
     def comparing_rates? = asset.rate? && comparison_asset&.rate?
 
-    def rate_comparison
-      @rate_comparison ||= Assets::RateComparison.new(
-        main_values: asset_values, comparison_values: comparison_asset_values
-      )
+    def shared_period
+      Comparisons::SharedPeriod.between(converted_asset_values, converted_comparison_values) if compared?
     end
 
     def price_stats
@@ -91,25 +83,29 @@ module Assets
 
     def converted? = price_currency != asset.currency
 
+    # Two assets may never have had a price on the same day: the returns are then those of this one.
+    def returns_compared? = comparison_asset && shared_sessions.dates.any?
+
+    # Said over the returns, unless each is in its asset's own.
+    def returns_currency = returns_compared? ? display_currency : (price_currency if converted?)
+
     # A comparison would need both prices of the same moment, and a conversion a current exchange rate.
-    def charted_price
-      live_price unless comparison_asset || converted? || end_date&.past?
-    end
+    def live? = !(returns_compared? || converted?)
+    def charted_price = (live_price if live? && !end_date&.past?)
 
-    # There is no current exchange rate to convert the current price with.
     def returns_strip
-      return live_price.returns_strip unless converted?
-
-      @returns_strip ||= Assets::ReturnsStripService.call(
-        asset: asset, source_currency: asset.currency, target_currency: price_currency
-      )
+      @returns_strip ||= if live?
+                           live_price.returns_strip
+                         else
+                           compared_returns(currency: display_currency) || converted_returns
+                         end
     end
 
     # A stock that stopped trading long ago has none left to show.
     def returns? = Array(returns_strip).pluck(:available).any?
 
-    # A converted return stays out of reach of the live updates, which have no exchange rate for it.
-    def return_id(cell) = "#{'live_' unless converted?}return_#{cell[:key]}"
+    # The live updates redraw the cells whose id starts with live_.
+    def return_id(cell) = "#{'live_' if live?}return_#{cell[:key]}"
     def current_range?(key) = range&.key == key
 
     def about_text
@@ -185,16 +181,13 @@ module Assets
       I18n.t("seo.asset.description", name: asset.processed_name, symbol: asset.symbol)
     end
 
-    # Lets the view skip an empty draggable wrapper.
-    def block_visible?(key) = key != "comparison" || comparison_stats.present?
-
     def indicator_params = chart_params.slice(:start_date, :end_date, :display_currency)
 
     # Those of a period stay out of the form, which would take them for the visitor's own.
     def chosen_dates = [@asked.start_date, @asked.end_date]
     def settings_in_use? = @asked.dates_asked? || comparison_asset.present? || converted?
     def settings_title = I18n.t("assets.show.chart_settings.#{convertible? ? 'with_currency' : 'title'}")
-    def first_year = priced_between.first.year
+    def first_year = ((shared_sessions.first_date if comparison_asset) || priced_between.first).year
 
     def chart_heading = chart_name(:heading)
 
@@ -204,8 +197,18 @@ module Assets
     private
 
     def open_on(range)
-      @range = ChartRange.new(range, returns: live_price.returns_strip)
+      @range = ChartRange.new(range, returns: compared_returns || live_price.returns_strip)
       @window = @window.starting(@range.start_date) if @range.start_date
+    end
+
+    def compared_returns(**)
+      shared_sessions.returns_strip(points: comparing_rates?, **) if returns_compared?
+    end
+
+    def shared_sessions = @shared_sessions ||= Comparisons::SharedSessions.new(compared_assets)
+
+    def converted_returns
+      Assets::ReturnsStripService.call(asset: asset, source_currency: asset.currency, target_currency: price_currency)
     end
 
     def priced_between

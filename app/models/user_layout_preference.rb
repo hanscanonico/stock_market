@@ -3,17 +3,14 @@
 class UserLayoutPreference < ApplicationRecord
   # Canonical set and default order of the reorderable blocks on the asset show
   # view. The source of truth for which block keys exist.
-  DEFAULT_BLOCK_ORDER = %w[chart comparison stats].freeze
+  DEFAULT_BLOCK_ORDER = %w[chart stats].freeze
 
   belongs_to :user
 
   validate :block_order_format
 
   # Keeps old rows valid as the block set evolves: unknown keys drop, new ones append.
-  def ordered_keys
-    saved = Array(block_order).select { |k| DEFAULT_BLOCK_ORDER.include?(k) }.uniq
-    saved + (DEFAULT_BLOCK_ORDER - saved)
-  end
+  def ordered_keys = (Array(block_order) & DEFAULT_BLOCK_ORDER) | DEFAULT_BLOCK_ORDER
 
   private
 
