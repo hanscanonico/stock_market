@@ -1,12 +1,4 @@
-<% if form.agent.errors.any? %>
-  <div class="alert alert-error mb-4">
-    <ul class="m-0">
-      <% form.agent.errors.full_messages.each do |msg| %>
-        <li><%= msg %></li>
-      <% end %>
-    </ul>
-  </div>
-<% end %>
+<%= render "shared/form_errors", record: form.agent %>
 
 <%= form_with url: arena_agents_path, method: :post,
               data: { controller: "arena-agent-form" } do |f| %>

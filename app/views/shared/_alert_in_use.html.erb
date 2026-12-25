@@ -2,6 +2,6 @@
 <% if alert.errors.empty? && !alert_left? %>
   <div class="mb-4">
     <%= render "shared/gate_notice", type: :upgrade,
-                                     message: t("gates.alert_in_use_html", alerts: link_to(t("alerts.index.title"), indicator_alerts_path)) %>
+                                     message: t("gates.alert_in_use_html", alerts: link_to(t("alerts.index.title"), indicator_alerts_path, class: "underline")) %>
   </div>
 <% end %>

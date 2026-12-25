@@ -1,8 +1,10 @@
 # frozen_string_literal: true
 
 module IndicatorAlerts
-  # What the alert being filled in amounts to on the asset chosen: where it stands, and how often its condition held.
+  # What the alert being filled in amounts to on the asset chosen, or on EXAMPLE until then: where it stands, and how
+  # often its condition held.
   class Preview
+    EXAMPLE = "^GSPC"
     SERIES = %i[indicator_kind output period compare_kind compare_output compare_period].freeze
 
     attr_reader :list, :alert, :saved
@@ -15,9 +17,20 @@ module IndicatorAlerts
     def initialize(alert, saved)
       @saved = saved
       @condition = ScreenerCriteria.new(alert.attributes.slice(*ScreenerCriteria.attribute_names))
-      @complete = @condition.valid? && IndicatorAlert.fits_numeric_column?(:threshold, @condition.threshold || 0)
-      @alert = IndicatorAlert.new(@condition.attributes.merge(asset: alert.asset))
-      @list = LiveQuotes::PriceList.new([alert.asset].compact, extended_hours: false)
+      @saveable = @condition.valid? && threshold_fits?
+      @example = alert.asset.nil?
+      @alert = IndicatorAlert.new(@condition.attributes.merge(asset: alert.asset || Asset.find_by(symbol: EXAMPLE)))
+      @list = LiveQuotes::PriceList.new([@alert.asset].compact, extended_hours: false)
+    end
+
+    def example? = @example
+
+    # The address of the form can hold anything.
+    def saveable? = @saveable
+
+    # What its refreshes ask for. The example isn't the reader's choice.
+    def asked
+      alert.condition.merge(asset_id: (alert.asset_id unless example?), alert_id: saved&.id).compact_blank
     end
 
     def live = list.prices.first
@@ -41,9 +54,17 @@ module IndicatorAlerts
       @past_year ||= PastYearService.call(condition: condition, asset: alert.asset)
     end
 
+    def chart
+      return unless priced?
+
+      specs, threshold = readable? ? [alert.indicator_specs, number] : [[], nil]
+      chart = ConditionChart.new(asset: alert.asset, specs: specs, threshold: threshold, met_on: past_year&.dates.to_a)
+      chart if chart.drawable?
+    end
+
     # Such an alert would go off at once. A crossing of the last close may have been checked already.
     def holds_already?
-      return false unless checked? && (day || !crosses?)
+      return false unless checked? && !example? && (day || !crosses?)
 
       pair = [alert, alert.asset]
       answer = Indicators::ConditionEvaluationService.answers([pair], newest: { alert.asset_id => day }.compact)[pair]
@@ -59,12 +80,19 @@ module IndicatorAlerts
       saved.present? && (!saved.active? || (saved.condition == alert.condition && !saved.due?(bar_date)))
     end
 
+    def threshold_fits? = IndicatorAlert.fits_numeric_column?(:threshold, condition.threshold || 0)
+
+    def number
+      condition.threshold if condition.compare_kind.blank? && condition.errors.exclude?(:threshold) && threshold_fits?
+    end
+
     def readable?
       live && condition.indicator_kind.present? && condition.errors.attribute_names.none? { SERIES.include?(it) }
     end
 
     # Alerts leave out an asset whose prices are old.
-    def checked? = @complete && live.present? && alert.asset.recently_priced?
+    def priced? = live.present? && alert.asset.recently_priced?
+    def checked? = @saveable && priced?
 
     # The one in progress, if the alert can read it.
     def day

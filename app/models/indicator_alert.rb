@@ -12,9 +12,6 @@ class IndicatorAlert < ApplicationRecord
 
   enum :comparator, COMPARATORS.index_with { |c| c }, prefix: false, validate: { allow_nil: true }
 
-  # A form without JavaScript sends both sides of the condition, one of them blank.
-  normalizes :output, :compare_kind, :compare_output, with: ->(name) { name.presence }
-
   scope :active, -> { where(active: true) }
   scope :gone_off, -> { where.not(last_triggered_bar_on: nil) }
 

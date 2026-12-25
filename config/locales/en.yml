@@ -1069,7 +1069,7 @@ en:
         symbol: "Symbol"
         name: "Name"
         current_price: "Price"
-        value: "Indicator Value"
+        value: "Indicator value"
       scan: "Scan"
     results:
       title: "Matches"
@@ -1282,32 +1282,30 @@ en:
 
   alerts:
     index:
-      title: "My Alerts"
+      title: "My alerts"
       description: "Manage your indicator alerts."
       empty: "No alerts yet. Browse an asset and add your first alert."
     new:
-      title: "New Alert"
+      title: "New indicator alert"
+      lead: "We look at each daily close and email you once your condition comes true."
+      price: "Set an alert on a price instead"
       filled_in: "Filled in for you: %{condition}. Check the asset, then save."
     form:
       asset: "Asset"
-      asset_placeholder: "Asset ID"
       indicator: "Indicator"
-      select_indicator: "Select an indicator"
+      select_indicator: "Choose an indicator"
       period: "Period (days)"
-      metric: "Metric"
-      select_metric: "Select a metric"
+      metric: "Line"
       comparator: "Condition"
-      select_comparator: "Select a condition"
-      right_operand: "Alert when value is"
+      select_comparator: "Choose a condition"
       fixed_value: "Fixed value"
-      another_series: "Another series"
-      threshold_value: "Threshold"
+      a_number: "A number"
+      threshold_value: "Value"
       threshold_placeholder: "e.g. 70"
-      compare_indicator: "Comparison indicator"
-      repeat: "Repeat (fire again after cooldown)"
-      cooldown_hours: "Cooldown (hours)"
-      save: "Save Alert"
-      no_asset_selected: "No asset selected. Browse an asset first and click \"Add Alert\"."
+      compare_indicator: "Compared with"
+      repeat: "Alert me each time, not only the first"
+      cooldown_hours: "Hours between two alerts, at least"
+      save: "Save alert"
       choose_asset: "Choose an asset"
     measure: "%{name}: %{value}"
     comparators:
@@ -1423,26 +1421,26 @@ en:
               not_alertable: "is not one of the choices on offer"
             output:
               blank: "can't be blank"
-              invalid: "is not a valid metric for this indicator"
+              invalid: "is not one of the lines of this indicator"
             comparator:
               inclusion: "is not one of the choices on offer"
             compare_kind:
               not_alertable: "is not one of the choices on offer"
             compare_output:
-              invalid: "is not a valid metric for this indicator"
+              invalid: "is not one of the lines of this indicator"
             threshold:
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
-              missing_right_branch: "Threshold or comparison indicator can't be blank"
+              ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
+              missing_right_branch: "The comparison needs a number or an indicator"
     attributes:
       screener_criteria:
         indicator_kind: "Indicator"
-        output: "Metric"
+        output: "Line"
         comparator: "Condition"
-        threshold: "Threshold"
+        threshold: "Value"
         compare_kind: "Comparison indicator"
-        compare_output: "Comparison metric"
+        compare_output: "Comparison line"
 
   cookie_consent:
     message: "We use analytics cookies (Google Analytics and PostHog, including session recordings with text and inputs masked) to improve the site. Accepting shares usage data with these providers."
@@ -1465,22 +1463,22 @@ en:
         remember_me: "Remember me"
       indicator_alert:
         indicator_kind: "Indicator"
-        output: "Metric"
+        output: "Line"
         comparator: "Condition"
-        threshold: "Threshold"
+        threshold: "Value"
         compare_kind: "Comparison indicator"
-        compare_output: "Comparison metric"
-        cooldown_hours: "Cooldown"
+        compare_output: "Comparison line"
+        cooldown_hours: "The time between two alerts"
         repeat: "Repeat"
       saved_screener:
         name: "Name"
         category: "Category"
         indicator_kind: "Indicator"
-        output: "Metric"
+        output: "Line"
         comparator: "Condition"
-        threshold: "Threshold"
+        threshold: "Value"
         compare_kind: "Comparison indicator"
-        compare_output: "Comparison metric"
+        compare_output: "Comparison line"
     errors:
       models:
         arena/backtest:
@@ -1503,20 +1501,20 @@ en:
               not_alertable: "is not one of the choices on offer"
             output:
               blank: "can't be blank"
-              invalid: "is not a valid metric for this indicator"
+              invalid: "is not one of the lines of this indicator"
             compare_kind:
               not_alertable: "is not one of the choices on offer"
             comparator:
               blank: "can't be blank"
               inclusion: "is not one of the choices on offer"
             compare_output:
-              invalid: "is not a valid metric for this indicator"
+              invalid: "is not one of the lines of this indicator"
             threshold:
               invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
-              missing_right_branch: "Threshold or comparison indicator can't be blank"
+              ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
+              missing_right_branch: "The comparison needs a number or an indicator"
               alert_quota_exceeded: "free plan allows only %{limit} active alert(s). Upgrade to Pro for unlimited alerts."
         saved_screener:
           attributes:
@@ -1524,20 +1522,20 @@ en:
               not_alertable: "is not one of the choices on offer"
             output:
               blank: "can't be blank"
-              invalid: "is not a valid metric for this indicator"
+              invalid: "is not one of the lines of this indicator"
             compare_kind:
               not_alertable: "is not one of the choices on offer"
             comparator:
               blank: "can't be blank"
               inclusion: "is not one of the choices on offer"
             compare_output:
-              invalid: "is not a valid metric for this indicator"
+              invalid: "is not one of the lines of this indicator"
             threshold:
               invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
               not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "Threshold and comparison indicator can't both be filled in"
-              missing_right_branch: "Threshold or comparison indicator can't be blank"
+              ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
+              missing_right_branch: "The comparison needs a number or an indicator"
               saved_screener_quota_exceeded: "your plan allows at most %{limit} saved screen(s). Upgrade to Pro to save more."
         arena/agent:
           attributes:

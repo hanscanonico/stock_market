@@ -15,15 +15,15 @@ fr:
     new:
       title: "Nouvelle alerte de prix"
       lead: "Indiquez un prix au-dessus de celui du jour pour être prévenu d'une hausse, ou en dessous pour une baisse. L'alerte se déclenche une fois."
-      indicator: "Créer plutôt une alerte sur un indicateur, comme le RSI qui passe sous 30"
+      indicator: "Créer plutôt une alerte sur un indicateur"
     edit:
       title: "Modifier l'alerte sur %{name}"
     form:
       price: "Prix à atteindre"
       hint: "Dans la devise de l'actif, avec un point pour les décimales."
+      no_asset: "Choisissez un actif pour voir son prix."
     levels:
-      title: "Niveaux suggérés\_:"
-      text: "%{name}\_: %{price}"
+      title: "Niveaux suggérés"
       record: "Clôture record"
       year_high: "Plus haut sur un an"
       year_low: "Plus bas sur un an"

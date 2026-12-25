@@ -29,13 +29,6 @@ module PriceAlertsHelper
     alert.active? ? t("alerts.status.active") : t("alerts.status.paused")
   end
 
-  # A number field shows nothing for a text, and 350.0 for 350.
-  def price_alert_typed_price(alert)
-    return if alert.price.nil?
-
-    number_with_precision(alert.price, precision: 8, strip_insignificant_zeros: true, separator: ".", delimiter: "")
-  end
-
   def price_alert_levels(live)
     live.price ? PriceAlerts::Levels.build(live, decimals: price_decimals(live.asset, live.price)) : []
   end
@@ -46,15 +39,14 @@ module PriceAlertsHelper
 
   # Leads to the form it is on, without JavaScript too.
   def price_alert_level_link(live, level, price_alert)
-    text = t("price_alerts.levels.text", name: price_alert_level_name(live.asset, level),
-                                         price: instrument_price(live.asset, level.price, scale: live.price))
+    price = tag.span(instrument_price(live.asset, level.price, scale: live.price), class: "mono")
     form = if price_alert&.persisted?
              edit_price_alert_path(price_alert, price: level.price)
            else
              new_price_alert_path(asset_id: live.asset.id, price: level.price)
            end
-    link_to text, form, class: "btn btn-outline btn-sm",
-                        data: { turbo_frame: "price_alert_price_field", turbo_prefetch: false }
+    link_to safe_join([price_alert_level_name(live.asset, level), price], " "), form,
+            class: "alert-level", data: { turbo_frame: "price_alert_price_field", turbo_prefetch: false }
   end
 
   def price_alert_outcome(alert)

@@ -1,6 +1,6 @@
 .screener-layout {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 352px minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }

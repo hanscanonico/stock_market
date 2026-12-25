@@ -54,7 +54,7 @@ RSpec.describe "Price alerts" do
       publish(live_quote("AAPL", price: 0.9996, previous_close: 0.99))
       get new_price_alert_path(asset_id: apple.id)
       link = response.parsed_body.at_css("#price_alert_levels a")
-      expect([link.text, link["href"]]).to eq(["+10%: $1.0996", new_price_alert_path(asset_id: apple.id, price: 1.0996)])
+      expect([link.text, link["href"]]).to eq(["+10% $1.0996", new_price_alert_path(asset_id: apple.id, price: 1.0996)])
 
       set("1.0996")
       expect(flash[:notice]).to eq("Alert on. We'll email you when Apple Inc. rises to $1.0996.")
@@ -68,24 +68,25 @@ RSpec.describe "Price alerts" do
       get new_price_alert_path(asset_id: rate.id)
 
       expect(response.parsed_body.css("#price_alert_levels a").map { |link| link.text.squish })
-        .to eq(["+0.50 pt : 4.60%", "+0.25 pt : 4.35%", "-0.25 pt : 3.85%", "-0.50 pt : 3.60%"])
+        .to eq(["+0.50 pt 4.60%", "+0.25 pt 4.35%", "-0.25 pt 3.85%", "-0.50 pt 3.60%"])
     end
 
     it "says what the highs and lows are, only once there is one", :aggregate_failures do
       get new_price_alert_path(asset_id: apple.id)
-      expect(page_text).to include("Suggested levels:")
+      expect(page_text).to include("Suggested levels")
       expect(page_text).not_to include("Highs and lows")
 
       seed_asset_values(apple, (1..400).map { |ago| Date.new(2026, 12, 20) - ago }) { { close: 400 } }
       apple.touch
       get new_price_alert_path(asset_id: apple.id)
-      expect(page_text).to include("Record close: $400.00", "Highs and lows are daily closes, adjusted for splits and dividends.")
+      expect(page_text).to include("Record close $400.00", "Highs and lows are daily closes, adjusted for splits and dividends.")
     end
 
     it "refreshes the levels for its form alone", :aggregate_failures do
       publish(live_quote("AAPL", price: 352.0, previous_close: 341.0))
       get live_prices_path(symbols: "AAPL", levels: true)
-      expect(response.body).to include('target="price_alert_levels"', "+10%: $387.20")
+      levels = response.parsed_body.at_css("turbo-stream[target=price_alert_levels] template")
+      expect(levels.at_css("a").text).to eq("+10% $387.20")
 
       get live_prices_path(symbols: "AAPL")
       expect(response.body).not_to include("price_alert_levels")
@@ -139,7 +140,7 @@ RSpec.describe "Price alerts" do
       get indicator_alerts_path
       get response.parsed_body.at_css("#price_alert_#{alert.id} a[href$='/edit']")["href"]
 
-      expect(page_text).to include("Change the alert on Apple Inc.", "Apple Inc. $341.00", "Suggested levels:")
+      expect(page_text).to include("Change the alert on Apple Inc.", "Apple Inc. $341.00", "Suggested levels")
       expect(page_text).not_to include("yours is in use")
       expect(response.parsed_body.at_css("input[name='price_alert[price]']")["value"]).to eq("350")
       expect(response.parsed_body.at_css("[name='price_alert[asset_id]']")).to be_nil
@@ -148,7 +149,7 @@ RSpec.describe "Price alerts" do
     it "stays on the same alert as a suggested level is chosen, without JavaScript too", :aggregate_failures do
       get edit_price_alert_path(alert)
       level = response.parsed_body.at_css("#price_alert_levels a")
-      expect([level.text, level["href"]]).to eq(["+10%: $375.10", edit_price_alert_path(alert, price: 375.1)])
+      expect([level.text, level["href"]]).to eq(["+10% $375.10", edit_price_alert_path(alert, price: 375.1)])
 
       get level["href"]
       expect(response.parsed_body.at_css("input[name='price_alert[price]']")["value"]).to eq("375.1")
@@ -253,7 +254,7 @@ RSpec.describe "Price alerts" do
     it "tells a member whose free alert is in use, before they fill in either form", :aggregate_failures do
       [new_price_alert_path, new_indicator_alert_path].each do |form|
         get form
-        expect(page_text).to include("yours is in use. Pause or delete it in My Alerts to save another. Upgrade to Pro")
+        expect(page_text).to include("yours is in use. Pause or delete it in My alerts to save another. Upgrade to Pro")
       end
 
       alert.update_columns(active: false)

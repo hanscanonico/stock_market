@@ -1257,7 +1257,7 @@ fr:
         symbol: "Symbole"
         name: "Nom"
         current_price: "Prix"
-        value: "Valeur indicateur"
+        value: "Valeur de l'indicateur"
       scan: "Scanner"
     results:
       title: "Résultats"
@@ -1332,28 +1332,26 @@ fr:
       description: "Gérez vos alertes d'indicateurs."
       empty: "Aucune alerte. Parcourez un actif pour créer votre première alerte."
     new:
-      title: "Nouvelle alerte"
+      title: "Nouvelle alerte sur indicateur"
+      lead: "Nous regardons chaque clôture et vous écrivons dès que votre condition se réalise."
+      price: "Créer plutôt une alerte sur un prix"
       filled_in: "Déjà rempli pour vous : %{condition}. Vérifiez l'actif, puis enregistrez."
     form:
       asset: "Actif"
-      asset_placeholder: "ID de l'actif"
       indicator: "Indicateur"
       select_indicator: "Choisir un indicateur"
       period: "Période (jours)"
-      metric: "Métrique"
-      select_metric: "Choisir une métrique"
+      metric: "Ligne"
       comparator: "Condition"
       select_comparator: "Choisir une condition"
-      right_operand: "Alerter quand la valeur"
       fixed_value: "Valeur fixe"
-      another_series: "Autre série"
-      threshold_value: "Seuil"
+      a_number: "Un nombre"
+      threshold_value: "Valeur"
       threshold_placeholder: "ex. 70"
-      compare_indicator: "Indicateur de comparaison"
-      repeat: "Répéter (redéclencher après le délai)"
-      cooldown_hours: "Délai de répétition (heures)"
+      compare_indicator: "Comparé à"
+      repeat: "M'alerter à chaque fois, pas seulement la première"
+      cooldown_hours: "Heures entre deux alertes, au minimum"
       save: "Enregistrer l'alerte"
-      no_asset_selected: "Aucun actif sélectionné. Parcourez un actif et cliquez sur \"Ajouter une alerte\"."
       choose_asset: "Choisir un actif"
     measure: "%{name}\_: %{value}"
     comparators:
@@ -1464,22 +1462,22 @@ fr:
         remember_me: "Rester connecté"
       indicator_alert:
         indicator_kind: "Indicateur"
-        output: "Métrique"
+        output: "Ligne"
         comparator: "Condition"
-        threshold: "Seuil"
+        threshold: "Valeur"
         compare_kind: "Indicateur de comparaison"
-        compare_output: "Métrique de comparaison"
-        cooldown_hours: "Délai de répétition"
+        compare_output: "Ligne de comparaison"
+        cooldown_hours: "Le temps entre deux alertes"
         repeat: "Répéter"
       saved_screener:
         name: "Nom"
         category: "Catégorie"
         indicator_kind: "Indicateur"
-        output: "Métrique"
+        output: "Ligne"
         comparator: "Condition"
-        threshold: "Seuil"
+        threshold: "Valeur"
         compare_kind: "Indicateur de comparaison"
-        compare_output: "Métrique de comparaison"
+        compare_output: "Ligne de comparaison"
     errors:
       models:
         arena/backtest:
@@ -1519,20 +1517,20 @@ fr:
               not_alertable: "ne fait pas partie des choix proposés"
             output:
               blank: "doit être remplie"
-              invalid: "n'est pas une métrique valide pour cet indicateur"
+              invalid: "n'est pas une ligne de cet indicateur"
             compare_kind:
               not_alertable: "ne fait pas partie des choix proposés"
             comparator:
               blank: "doit être remplie"
               inclusion: "ne fait pas partie des choix proposés"
             compare_output:
-              invalid: "n'est pas une métrique valide pour cet indicateur"
+              invalid: "n'est pas une ligne de cet indicateur"
             threshold:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"
-              missing_right_branch: "Seuil ou indicateur de comparaison doit être rempli"
+              ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
+              missing_right_branch: "La comparaison demande un nombre ou un indicateur"
               alert_quota_exceeded: "le plan gratuit autorise seulement %{limit} alerte(s) active(s). Passez à Pro pour des alertes illimitées."
         saved_screener:
           attributes:
@@ -1540,20 +1538,20 @@ fr:
               not_alertable: "ne fait pas partie des choix proposés"
             output:
               blank: "doit être remplie"
-              invalid: "n'est pas une métrique valide pour cet indicateur"
+              invalid: "n'est pas une ligne de cet indicateur"
             compare_kind:
               not_alertable: "ne fait pas partie des choix proposés"
             comparator:
               blank: "doit être remplie"
               inclusion: "ne fait pas partie des choix proposés"
             compare_output:
-              invalid: "n'est pas une métrique valide pour cet indicateur"
+              invalid: "n'est pas une ligne de cet indicateur"
             threshold:
               invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"
-              missing_right_branch: "Seuil ou indicateur de comparaison doit être rempli"
+              ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
+              missing_right_branch: "La comparaison demande un nombre ou un indicateur"
               saved_screener_quota_exceeded: "votre plan autorise au maximum %{limit} screener(s) enregistré(s). Passez à Pro pour en enregistrer davantage."
         arena/agent:
           attributes:
@@ -1593,27 +1591,27 @@ fr:
               not_alertable: "ne fait pas partie des choix proposés"
             output:
               blank: "doit être remplie"
-              invalid: "n'est pas une métrique valide pour cet indicateur"
+              invalid: "n'est pas une ligne de cet indicateur"
             comparator:
               blank: "doit être remplie"
               inclusion: "ne fait pas partie des choix proposés"
             compare_kind:
               not_alertable: "ne fait pas partie des choix proposés"
             compare_output:
-              invalid: "n'est pas une métrique valide pour cet indicateur"
+              invalid: "n'est pas une ligne de cet indicateur"
             threshold:
               not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"
-              missing_right_branch: "Seuil ou indicateur de comparaison doit être rempli"
+              ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
+              missing_right_branch: "La comparaison demande un nombre ou un indicateur"
     attributes:
       screener_criteria:
         indicator_kind: "Indicateur"
-        output: "Métrique"
+        output: "Ligne"
         comparator: "Condition"
-        threshold: "Seuil"
+        threshold: "Valeur"
         compare_kind: "Indicateur de comparaison"
-        compare_output: "Métrique de comparaison"
+        compare_output: "Ligne de comparaison"
 
   errors:
     messages:

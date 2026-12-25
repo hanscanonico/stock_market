@@ -228,6 +228,7 @@ RSpec.describe "Alpha Arena — backtests" do
       within(row(:buy, 2)) do
         choose_option("alerts.form.indicator", I18n.t("assets.show.atr.title"))
         expect(control("alerts.form.period").value).to eq("7") # its usual one
+        expect(control("alerts.form.threshold_value").value).to be_empty
         choose_option("alerts.form.comparator", I18n.t("alerts.comparators.is_above"))
         control("alerts.form.threshold_value").set(0)
       end

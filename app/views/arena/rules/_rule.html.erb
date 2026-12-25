@@ -32,7 +32,8 @@
                            indicator_alert_target: "compareKindSelect" } %>
       <span data-indicator-alert-target="thresholdField" <%= "hidden" if rule.compare_kind.present? %>>
         <%= f.number_field :threshold, step: "any", value: arena_threshold_value(rule), class: "form-input",
-                                       "aria-label": t("alerts.form.threshold_value"), placeholder: "30" %>
+                                       "aria-label": t("alerts.form.threshold_value"), placeholder: "30",
+                                       data: { indicator_alert_target: "thresholdInput" } %>
       </span>
     </span>
     <span data-indicator-alert-target="comparePeriodField" hidden>

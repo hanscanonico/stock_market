@@ -29,7 +29,7 @@ RSpec.shared_examples "a threshold that fits its column" do |factory_name|
 
   it "names the threshold in English and French" do
     record = record_with("2000000000000").tap(&:valid?)
-    expect(record.errors.full_messages_for(:threshold)).to eq(["Threshold must be a number between -999,999,999,999 and 999,999,999,999"])
-    I18n.with_locale(:fr) { expect(record.errors.full_messages_for(:threshold)).to eq(["Seuil doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"]) }
+    expect(record.errors.full_messages_for(:threshold)).to eq(["Value must be a number between -999,999,999,999 and 999,999,999,999"])
+    I18n.with_locale(:fr) { expect(record.errors.full_messages_for(:threshold)).to eq(["Valeur doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"]) }
   end
 end

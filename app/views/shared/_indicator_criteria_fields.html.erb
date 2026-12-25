@@ -1,94 +1,62 @@
-<%# The period/output/compare_* fields start empty; the `indicator-alert` Stimulus
-    controller fills them from the saved values on the <form>. %>
-
-<div class="mb-4">
+<%# locals: (f:, configs:, selected:) %>
+<%# The `indicator-alert` controller lists the lines of each indicator, and restores the choices saved on the <form>. %>
+<div class="form-group is-wide">
   <%= f.label :indicator_kind, t("alerts.form.indicator"), class: "form-label" %>
   <%= f.select :indicator_kind,
                alert_indicator_options(configs),
-               { include_blank: t("alerts.form.select_indicator"),
-                 selected: selected[:indicator_kind] },
+               { include_blank: t("alerts.form.select_indicator"), selected: selected[:indicator_kind] },
                class: "form-select",
-               data: { action: "change->indicator-alert#kindChanged",
-                       indicator_alert_target: "kindSelect" } %>
+               data: { action: "change->indicator-alert#kindChanged", indicator_alert_target: "kindSelect" } %>
 </div>
 
-<div class="mb-4" data-indicator-alert-target="periodField" hidden>
+<div class="form-group" data-indicator-alert-target="periodField" hidden>
   <%= f.label :period, t("alerts.form.period"), class: "form-label" %>
   <%= f.number_field :period, min: 2, step: 1, list: "usual_periods", class: "form-input",
                               data: { indicator_alert_target: "periodInput" } %>
   <datalist id="usual_periods"></datalist>
 </div>
 
-<div class="mb-4" data-indicator-alert-target="outputField" hidden>
+<div class="form-group" data-indicator-alert-target="outputField" hidden>
   <%= f.label :output, t("alerts.form.metric"), class: "form-label" %>
-  <%= f.select :output, [],
-               { include_blank: t("alerts.form.select_metric") },
-               class: "form-select",
-               data: { indicator_alert_target: "outputSelect" } %>
+  <%= f.select :output, [], {}, class: "form-select", data: { indicator_alert_target: "outputSelect" } %>
 </div>
 
-<div class="mb-4">
+<div class="form-group is-wide">
   <%= f.label :comparator, t("alerts.form.comparator"), class: "form-label" %>
   <%= f.select :comparator,
                alert_comparator_options,
-               { include_blank: t("alerts.form.select_comparator"),
-                 selected: selected[:comparator] },
+               { include_blank: t("alerts.form.select_comparator"), selected: selected[:comparator] },
                class: "form-select" %>
 </div>
 
-<div class="mb-4">
-  <label class="form-label"><%= t("alerts.form.right_operand") %></label>
-  <div class="flex gap-3 mb-3">
-    <label class="flex items-center gap-2">
-      <input type="radio" name="right_operand_type" value="threshold"
-             data-action="change->indicator-alert#rightTypeChanged"
-             data-indicator-alert-target="rightTypeRadio"
-             <%= "checked" if right_operand_type == "threshold" %>>
-      <%= t("alerts.form.fixed_value") %>
-    </label>
-    <label class="flex items-center gap-2">
-      <input type="radio" name="right_operand_type" value="series"
-             data-action="change->indicator-alert#rightTypeChanged"
-             data-indicator-alert-target="rightTypeRadio"
-             <%= "checked" if right_operand_type == "series" %>>
-      <%= t("alerts.form.another_series") %>
-    </label>
+<div class="form-fields is-wide">
+  <div class="form-group">
+    <%= f.label :compare_kind, t("alerts.form.compare_indicator"), class: "form-label" %>
+    <%= f.select :compare_kind,
+                 alert_indicator_options(configs, include_price: true),
+                 { include_blank: t("alerts.form.a_number"), selected: selected[:compare_kind] },
+                 class: "form-select",
+                 data: { action: "change->indicator-alert#compareKindChanged", indicator_alert_target: "compareKindSelect" } %>
   </div>
-
-  <div data-indicator-alert-target="thresholdField" <%= "hidden" if right_operand_type == "series" %>>
+  <div class="form-group" data-indicator-alert-target="thresholdField" <%= "hidden" if selected[:compare_kind].present? %>>
     <%= f.label :threshold, t("alerts.form.threshold_value"), class: "form-label" %>
     <%= f.number_field :threshold, step: "any", class: "form-input",
-                                   value: (selected[:threshold] unless f.object&.errors&.of_kind?(:threshold, :not_a_number)),
-                                   placeholder: t("alerts.form.threshold_placeholder") %>
-  </div>
-
-  <div data-indicator-alert-target="seriesField" <%= "hidden" if right_operand_type == "threshold" %>>
-    <div class="mb-3">
-      <%= f.label :compare_kind, t("alerts.form.compare_indicator"), class: "form-label" %>
-      <%= f.select :compare_kind,
-                   alert_indicator_options(configs, include_price: true),
-                   { include_blank: t("alerts.form.select_indicator"),
-                     selected: selected[:compare_kind] },
-                   class: "form-select",
-                   data: { action: "change->indicator-alert#compareKindChanged",
-                           indicator_alert_target: "compareKindSelect" } %>
-    </div>
-    <div class="mb-3" data-indicator-alert-target="comparePeriodField" hidden>
-      <%= f.label :compare_period, t("alerts.form.period"), class: "form-label" %>
-      <%= f.number_field :compare_period, min: 2, step: 1, list: "usual_compare_periods", class: "form-input",
-                                          data: { indicator_alert_target: "comparePeriodInput" } %>
-      <datalist id="usual_compare_periods"></datalist>
-    </div>
-    <div class="mb-3" data-indicator-alert-target="compareOutputField" hidden>
-      <%= f.label :compare_output, t("alerts.form.metric"), class: "form-label" %>
-      <%= f.select :compare_output, [],
-                   { include_blank: t("alerts.form.select_metric") },
-                   class: "form-select",
-                   data: { indicator_alert_target: "compareOutputSelect" } %>
-    </div>
+                                   value: (typed_number(selected[:threshold]) unless f.object&.errors&.of_kind?(:threshold, :not_a_number)),
+                                   placeholder: t("alerts.form.threshold_placeholder"),
+                                   data: { indicator_alert_target: "thresholdInput" } %>
   </div>
 </div>
 
-<div data-indicator-alert-target="registry"
-     data-registry="<%= alert_registry_json(configs) %>"
-     hidden></div>
+<div class="form-group" data-indicator-alert-target="comparePeriodField" hidden>
+  <%= f.label :compare_period, t("alerts.form.period"), class: "form-label" %>
+  <%= f.number_field :compare_period, min: 2, step: 1, list: "usual_compare_periods", class: "form-input",
+                                      data: { indicator_alert_target: "comparePeriodInput" } %>
+  <datalist id="usual_compare_periods"></datalist>
+</div>
+
+<div class="form-group" data-indicator-alert-target="compareOutputField" hidden>
+  <%= f.label :compare_output, t("alerts.form.metric"), class: "form-label" %>
+  <%= f.select :compare_output, [], {}, class: "form-select", data: { indicator_alert_target: "compareOutputSelect" } %>
+</div>
+
+<div data-indicator-alert-target="registry" data-registry="<%= alert_registry_json(configs) %>" hidden></div>

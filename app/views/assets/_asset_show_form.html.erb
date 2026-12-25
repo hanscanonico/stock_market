@@ -13,8 +13,8 @@
       <%= turbo_frame_tag "asset_comparison_select",
                           data: {
                             asset_category_filter_target: "selectFrame",
-                            action: "turbo:before-frame-render->asset-category-filter#rememberChoices " \
-                                    "turbo:frame-load->asset-category-filter#announceLostChoices"
+                            action: "turbo:before-frame-render->asset-category-filter#rememberChoice " \
+                                    "turbo:frame-load->asset-category-filter#announceLostChoice"
                           } do %>
         <%= f.select :compare_with,
                      options_for_select(asset_picker_options(@show.comparison_choices), @show.compare_with_symbol),

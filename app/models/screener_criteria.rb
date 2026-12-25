@@ -3,6 +3,7 @@
 class ScreenerCriteria
   include ActiveModel::Model
   include ActiveModel::Attributes
+  include ActiveModel::Attributes::Normalization
   include ActiveModel::Validations::Callbacks
   include Indicators::AlertConditionValidations
   include Indicators::AlertCondition

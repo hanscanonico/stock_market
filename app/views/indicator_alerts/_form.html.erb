@@ -1,4 +1,7 @@
-<%= form_with model: indicator_alert, class: "alert-form", data: {
+<%# locals: (indicator_alert:, preview:, alertable_configs:) %>
+<%= render "shared/form_errors", record: indicator_alert %>
+
+<%= form_with model: indicator_alert, class: "panel alert-form", data: {
       controller: "indicator-alert form-preview",
       form_preview_url_value: preview_indicator_alerts_path,
       form_preview_left_out_value: alert_fields_beside_the_condition,
@@ -8,62 +11,49 @@
       indicator_alert_saved_compare_period_value: indicator_alert.compare_period,
       indicator_alert_saved_compare_output_value: indicator_alert.compare_output
     } do |f| %>
-  <% if indicator_alert.errors.any? %>
-    <div class="alert alert-error mb-4">
-      <ul>
-        <% indicator_alert.errors.full_messages.each do |msg| %>
-          <li><%= msg %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
-
-  <% if indicator_alert.new_record? %>
-    <%= render "asset_field", f: f, asset_id: indicator_alert.asset_id %>
-  <% else %>
-    <%= f.hidden_field :asset_id, id: nil %>
-    <%= hidden_field_tag :alert_id, indicator_alert.id, id: nil %>
-  <% end %>
-
-  <%= render "shared/indicator_criteria_fields",
-             f: f,
-             configs: alertable_configs,
-             right_operand_type: alert_right_operand_type(indicator_alert.compare_kind, chosen: chosen_right_operand),
-             selected: {
-               indicator_kind: indicator_alert.indicator_kind,
-               comparator: indicator_alert.comparator,
-               threshold: indicator_alert.threshold,
-               compare_kind: indicator_alert.compare_kind
-             } %>
+  <div class="alert-form-part form-fields">
+    <% if indicator_alert.new_record? %>
+      <%= render "shared/alert_asset_field", f: f, asset: indicator_alert.asset %>
+    <% else %>
+      <%= f.hidden_field :asset_id, id: nil %>
+      <%= hidden_field_tag :alert_id, indicator_alert.id, id: nil %>
+    <% end %>
+    <%= render "shared/indicator_criteria_fields",
+               f: f,
+               configs: alertable_configs,
+               selected: {
+                 indicator_kind: indicator_alert.indicator_kind,
+                 comparator: indicator_alert.comparator,
+                 threshold: indicator_alert.threshold,
+                 compare_kind: indicator_alert.compare_kind
+               } %>
+  </div>
 
   <%= render "preview", preview: preview %>
 
-  <div class="mb-4" data-indicator-alert-target="sessionField">
-    <label class="flex items-center gap-2">
+  <div class="alert-form-part form-fields">
+    <div class="check-field is-wide" data-indicator-alert-target="sessionField">
       <%= f.check_box :during_session, class: "form-checkbox", aria: { describedby: "during_session_hint" } %>
-      <%= t("alert_values.session.choice") %>
-    </label>
-    <p id="during_session_hint" class="text-muted text-sm mt-1">
-      <%= t("alert_values.session.hint") %>
-      <span data-indicator-alert-target="rangeOnly" hidden><%= t("alert_values.session.range_only") %></span>
-    </p>
-  </div>
-  <p class="text-muted text-sm mb-4" data-indicator-alert-target="closesOnly" hidden><%= t("alert_values.session.closes_only") %></p>
+      <%= f.label :during_session, t("alert_values.session.choice") %>
+      <p id="during_session_hint" class="text-muted text-sm m-0">
+        <%= t("alert_values.session.hint") %>
+        <span data-indicator-alert-target="rangeOnly" hidden><%= t("alert_values.session.range_only") %></span>
+      </p>
+    </div>
+    <p class="text-muted text-sm is-wide m-0" data-indicator-alert-target="closesOnly" hidden><%= t("alert_values.session.closes_only") %></p>
 
-  <div class="mb-4">
-    <label class="flex items-center gap-2">
+    <div class="check-field is-wide">
       <%= f.check_box :repeat, class: "form-checkbox" %>
-      <%= t("alerts.form.repeat") %>
-    </label>
-  </div>
+      <%= f.label :repeat, t("alerts.form.repeat") %>
+      <div class="check-field-more">
+        <%= f.label :cooldown_hours, t("alerts.form.cooldown_hours"), class: "text-muted text-sm" %>
+        <%= f.number_field :cooldown_hours, min: 1, max: 720, class: "form-input" %>
+      </div>
+    </div>
 
-  <div class="mb-6">
-    <%= f.label :cooldown_hours, t("alerts.form.cooldown_hours"), class: "form-label" %>
-    <%= f.number_field :cooldown_hours, min: 1, max: 720, class: "form-input", style: "width: 120px;" %>
-  </div>
-
-  <div class="flex gap-3">
-    <%= f.submit t("alerts.form.save"), class: "btn btn-primary" %>
-    <%= link_to t("common.cancel"), indicator_alerts_path, class: "btn btn-outline" %>
+    <div class="flex gap-3 is-wide">
+      <%= f.submit t("alerts.form.save"), class: "btn btn-primary" %>
+      <%= link_to t("common.cancel"), indicator_alerts_path, class: "btn btn-outline" %>
+    </div>
   </div>
 <% end %>

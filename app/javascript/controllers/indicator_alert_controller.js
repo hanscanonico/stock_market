@@ -3,8 +3,7 @@ import { Controller } from "@hotwired/stimulus"
 export default class extends Controller {
   static targets = [
     "kindSelect", "periodField", "periodInput", "outputField", "outputSelect",
-    "rightTypeRadio", "thresholdField", "seriesField",
-    "compareKindSelect", "comparePeriodField", "comparePeriodInput",
+    "thresholdField", "thresholdInput", "compareKindSelect", "comparePeriodField", "comparePeriodInput",
     "compareOutputField", "compareOutputSelect",
     "sessionField", "closesOnly", "rangeOnly",
     "registry"
@@ -21,12 +20,14 @@ export default class extends Controller {
     this.#keepRestoredChoices()
     this.#syncKind()
     this.#syncCompareKind()
-    this.#syncRightType()
+    this.#syncNumber()
   }
 
+  // A number means something on the scale of one indicator only.
   kindChanged() {
     this.savedPeriodValue = ""
     this.savedOutputValue = ""
+    this.thresholdInputTarget.value = ""
     this.#syncKind()
     this.#syncSession()
   }
@@ -35,11 +36,7 @@ export default class extends Controller {
     this.savedComparePeriodValue = ""
     this.savedCompareOutputValue = ""
     this.#syncCompareKind()
-    this.#syncRightType()
-  }
-
-  rightTypeChanged() {
-    this.#syncRightType()
+    this.#syncNumber()
   }
 
   // A page restored from Turbo's cache (Back button) arrives with the visitor's choices still selected.
@@ -104,13 +101,8 @@ export default class extends Controller {
     if (target) select.value = target
   }
 
-  #syncRightType() {
-    // Forms without the radios pick a series by choosing something to compare with.
-    const active = this.hasRightTypeRadioTarget
-      ? this.rightTypeRadioTargets.find(r => r.checked)?.value || "threshold"
-      : this.compareKindSelectTarget.value ? "series" : "threshold"
-    this.#showSide(this.thresholdFieldTarget, active === "threshold")
-    if (this.hasSeriesFieldTarget) this.#showSide(this.seriesFieldTarget, active === "series")
+  #syncNumber() {
+    this.#showSide(this.thresholdFieldTarget, !this.compareKindSelectTarget.value)
     this.#syncSession()
   }
 
@@ -119,7 +111,7 @@ export default class extends Controller {
     if (!this.hasSessionFieldTarget) return
 
     const configs = [this.kindSelectTarget, this.compareKindSelectTarget]
-      .filter(({ value, disabled }) => value && value !== "price" && !disabled)
+      .filter(({ value }) => value && value !== "price")
       .map(({ value }) => this.#registry()[value])
     const offered = configs.every(config => config.reads_days_in_progress)
     this.#showSide(this.sessionFieldTarget, offered)

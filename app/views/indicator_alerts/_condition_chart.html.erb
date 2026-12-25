@@ -1,0 +1,50 @@
+<%# locals: (chart:) %>
+<% readings = condition_chart_readings(chart) %>
+<% start, finish = chart.days.values_at(0, -1).map { |day| l(day.date, format: :session) } %>
+<% width = IndicatorAlerts::ConditionChart::WIDTH %>
+<% height = IndicatorAlerts::ConditionChart::HEIGHT %>
+<%= tag.figure class: ["day-chart", "condition-chart", { "has-stretches": chart.stretches? }],
+               data: { controller: "chart-reading", chart_reading_points_value: readings,
+                       action: "pointerdown@window->chart-reading#pressElsewhere" } do %>
+  <div class="day-chart-box" data-chart-reading-target="box"
+       data-action="pointerdown->chart-reading#point pointermove->chart-reading#point pointerleave->chart-reading#leave">
+    <% chart.panes.each do |pane| %>
+      <% names = condition_chart_names(chart, pane) %>
+      <div class="condition-chart-head">
+        <ul class="condition-chart-names">
+          <% names.each do |role, name| %>
+            <li class="is-<%= role %>"><%= name %></li>
+          <% end %>
+        </ul>
+        <span class="condition-chart-extremes"><%= condition_chart_extremes(chart, pane) %></span>
+      </div>
+      <svg viewBox="0 0 <%= width %> <%= height %>" preserveAspectRatio="none" role="img" aria-label="<%= t("alert_values.chart.label", names: names.map(&:last).to_sentence, start: start, finish: finish) %>">
+        <% chart.runs.each do |run| %>
+          <% if run.stretch? %>
+            <rect class="condition-chart-stretch" x="<%= run.from %>" width="<%= run.width %>" height="<%= height %>" />
+          <% else %>
+            <line class="condition-chart-day" x1="<%= run.from %>" x2="<%= run.from %>" y1="0" y2="<%= height %>" />
+          <% end %>
+        <% end %>
+        <% if pane.level %>
+          <line class="day-chart-line is-compared" x1="0" x2="<%= width %>" y1="<%= pane.level %>" y2="<%= pane.level %>" />
+        <% end %>
+        <% pane.lines.each do |line| %>
+          <polyline class="day-chart-line is-<%= line.role %>" points="<%= line.points %>" />
+        <% end %>
+      </svg>
+    <% end %>
+    <span class="day-chart-mark" data-chart-reading-target="mark"></span>
+    <input type="range" class="day-chart-slider" min="0" max="<%= readings.size - 1 %>" value="<%= readings.size - 1 %>"
+           aria-label="<%= t("alert_values.chart.read") %>" aria-valuetext="<%= readings.last.last %>" data-chart-reading-target="slider"
+           data-action="focus->chart-reading#slide input->chart-reading#slide blur->chart-reading#clear">
+  </div>
+  <figcaption class="day-chart-caption">
+    <span><%= start %></span>
+    <% if chart.runs.any? %>
+      <span class="condition-chart-key"><%= t("alert_values.chart.met") %></span>
+    <% end %>
+    <span><%= finish %></span>
+    <span class="day-chart-reading" aria-hidden="true" data-chart-reading-target="reading"></span>
+  </figcaption>
+<% end %>

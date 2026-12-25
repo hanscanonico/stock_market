@@ -24,8 +24,10 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def new
-    @indicator_alert = IndicatorAlert.new(prefilled_params)
+    condition = Indicators::ReadyAlert.fetch(:rsi_oversold) unless condition_in_address?
+    @indicator_alert = IndicatorAlert.new(prefilled_params.merge(condition.to_h))
     fill_in_form
+    @filled_in = condition_in_address? && @preview.saveable?
   end
 
   def edit = fill_in_form
@@ -56,11 +58,10 @@ class IndicatorAlertsController < ApplicationController
     redirect_to indicator_alerts_path, notice: t(notice), status: :see_other
   end
 
+  # For the picker of both kinds of alert, which asks for them once opened.
   def asset_options
-    @filtered_assets = Asset.still_quoted.in_category(params[:category]).in_search_order
-    @selected_id = params[:selected].presence
-    @form = params[:form] == "price_alert" ? "price_alert" : "indicator_alert"
-    render partial: "asset_select", layout: false
+    expires_in 1.hour
+    render json: helpers.asset_picker_json(Asset.still_quoted.in_search_order, value: :id)
   end
 
   def destroy
@@ -94,7 +95,6 @@ class IndicatorAlertsController < ApplicationController
   def alert_named(param) = current_user.indicator_alerts.find_by(id: params[param].to_s)
 
   def refuse_form(page)
-    @chosen_right_operand = params[:right_operand_type]
     fill_in_form
     render page, status: :unprocessable_content, formats: :html
   end
@@ -116,9 +116,11 @@ class IndicatorAlertsController < ApplicationController
     filled_in = new_indicator_alert_path(prefilled_params)
     kept = filled_in.size <= MAX_RETURN_PATH
     store_location_for(:user, kept ? filled_in : new_indicator_alert_path)
-    notice = kept && prefilled_params.key?(:indicator_kind) ? "gates.alert_waiting" : "gates.alerts_signup"
+    notice = kept && condition_in_address? ? "gates.alert_waiting" : "gates.alerts_signup"
     redirect_to new_user_registration_path, notice: t(notice)
   end
+
+  def condition_in_address? = prefilled_params.key?(:indicator_kind)
 
   def prefilled_params
     params.permit(:asset_id, :indicator_kind, :period, :output, :comparator, :threshold,

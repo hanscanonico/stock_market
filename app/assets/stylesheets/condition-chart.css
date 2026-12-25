@@ -1,0 +1,104 @@
+.day-chart.condition-chart {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  max-width: none;
+  min-height: 14rem;
+  margin-top: var(--space-3);
+}
+
+.condition-chart .day-chart-box {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+.day-chart.condition-chart svg {
+  flex: 5 1 0;
+  height: auto;
+  min-height: 0;
+}
+
+.day-chart.condition-chart svg ~ svg { flex-grow: 3; }
+
+.condition-chart .is-price { --line-color: var(--ink); }
+
+.condition-chart .is-watched { --line-color: var(--info); }
+
+.condition-chart .is-compared { --line-color: var(--ink-muted); }
+
+.condition-chart .day-chart-line { stroke: var(--line-color); }
+
+.condition-chart .day-chart-line.is-compared {
+  stroke-dasharray: 4 4;
+  stroke-width: var(--border-width-1);
+}
+
+.condition-chart-day {
+  stroke: var(--accent);
+  stroke-width: var(--border-width-2);
+  vector-effect: non-scaling-stroke;
+}
+
+.condition-chart-stretch { fill: var(--accent); }
+
+.condition-chart.has-stretches :is(.condition-chart-day, .condition-chart-stretch) { opacity: 0.2; }
+
+.condition-chart .day-chart-mark::after { display: none; }
+
+.condition-chart-head,
+.condition-chart-names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.condition-chart-head {
+  padding: var(--space-2) 0;
+  font-size: var(--font-size-xs);
+  color: var(--ink-muted);
+}
+
+.condition-chart-names {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.condition-chart-extremes {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.condition-chart-names li::before,
+.condition-chart-key::before {
+  content: "";
+  display: inline-block;
+  margin-right: var(--space-1);
+}
+
+.condition-chart-names li::before {
+  width: 1.25em;
+  border-top: var(--border-width-2) solid var(--line-color);
+  vertical-align: middle;
+}
+
+.condition-chart-names .is-compared::before { border-top: var(--border-width-1) dashed var(--line-color); }
+
+.condition-chart-key::before {
+  height: 1em;
+  border-left: var(--border-width-2) solid var(--accent);
+  vertical-align: text-bottom;
+}
+
+.condition-chart.has-stretches .condition-chart-key::before {
+  border-left-width: 1em;
+  opacity: 0.2;
+}
+
+/* What the reader of the chart says takes two lines here. */
+@media (max-width: 30em) {
+  .condition-chart .day-chart-caption {
+    min-height: calc(var(--font-size-xs) * var(--line-height-normal) * 2);
+  }
+}

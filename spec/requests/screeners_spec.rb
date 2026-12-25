@@ -262,10 +262,10 @@ RSpec.describe "Screeners" do
       context "with the threshold #{typed.inspect}" do
         it "shows one threshold error in English and French, scanning nothing", :aggregate_failures do
           expect { scan(threshold: typed) }.not_to change(ScreenerUsage, :count)
-          expect(error_messages).to eq(["Threshold must be a number, written with a point for decimals (for example 1.5)"])
+          expect(error_messages).to eq(["Value must be a number, written with a point for decimals (for example 1.5)"])
 
           scan(threshold: typed, locale: :fr)
-          expect(error_messages).to eq(["Seuil doit être un nombre, avec un point pour les décimales (par exemple 1.5)"])
+          expect(error_messages).to eq(["Valeur doit être un nombre, avec un point pour les décimales (par exemple 1.5)"])
         end
       end
     end

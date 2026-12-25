@@ -134,7 +134,7 @@ RSpec.describe "SEO Meta Tags" do
       login_as(create(:user), scope: :user)
       visit indicator_alerts_path
 
-      expect(page.title).to eq("My Alerts | VantageLedger")
+      expect(page.title).to eq("My alerts | VantageLedger")
     end
   end
 

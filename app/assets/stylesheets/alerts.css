@@ -28,23 +28,80 @@
   display: none;
 }
 
-.alert-form .form-checkbox {
-  flex-shrink: 0;
+.alert-form-part { padding: var(--space-5); }
+
+.alert-form-preview,
+.alert-preview {
+  display: flex;
+  flex-direction: column;
 }
 
-/* Room for all its lines: they come after the reader's choices, and would push the button away as it is pressed. */
-.alert-preview {
-  min-height: 12rem;
-  padding: var(--space-3) var(--space-4);
-  background: var(--paper-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-default);
+.alert-form-preview {
+  padding: var(--space-5);
+  background: var(--paper-warm);
+  border-block: var(--border-width-1) solid var(--line);
 }
+
+.alert-form-asset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  font-size: var(--font-size-base);
+}
+
+.alert-levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: var(--space-2);
+}
+
+.alert-level {
+  display: grid;
+  align-content: space-between;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-1) solid var(--line-strong);
+  border-radius: var(--radius-default);
+  background: var(--paper-soft);
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+  text-decoration: none;
+}
+
+.alert-level .mono {
+  color: var(--ink);
+  font-size: var(--font-size-sm);
+}
+
+@media (hover: hover) {
+  .alert-level:hover { border-color: var(--ink); }
+}
+
+/* The lines follow the reader's choices: the chart takes what they leave, so that they never push the button away. */
+.alert-preview.is-charted { min-height: 34rem; }
+
+.alert-preview { flex: 1; }
 
 @media (max-width: 30em) {
-  .alert-preview {
-    min-height: 16rem;
+  .alert-form-asset > :first-child { flex-basis: 100%; }
+}
+
+@media (min-width: 60em) {
+  .alert-form {
+    display: grid;
+    grid-template: auto 1fr / 26rem minmax(0, 1fr);
   }
+
+  .alert-form-part + .alert-form-preview + .alert-form-part { padding-top: 0; }
+
+  .alert-form > .alert-form-preview {
+    grid-area: 1 / 2 / span 2;
+    border: 0;
+    border-left: var(--border-width-1) solid var(--line);
+    border-radius: 0 var(--corner) var(--corner) 0;
+  }
+
+  .alert-preview.is-charted { min-height: 0; }
 }
 
 .alert-condition {

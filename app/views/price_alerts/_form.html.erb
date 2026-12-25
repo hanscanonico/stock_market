@@ -1,29 +1,30 @@
-<%= form_with model: price_alert, data: { controller: "chosen-asset", chosen_asset_url_value: new_price_alert_path, action: "change->chosen-asset#show" } do |f| %>
-  <% if price_alert.errors.any? %>
-    <div class="alert alert-error mb-4">
-      <ul>
-        <% price_alert.errors.full_messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
+<%# locals: (price_alert:, list:) %>
+<%= render "shared/form_errors", record: price_alert %>
+
+<%= form_with model: price_alert, class: "panel alert-form",
+              data: { controller: "chosen-asset", chosen_asset_url_value: new_price_alert_path, action: "change->chosen-asset#show" } do |f| %>
+  <div class="alert-form-part form-fields">
+    <%= render "shared/alert_asset_field", f: f, asset: price_alert.asset if price_alert.new_record? %>
+    <%= turbo_frame_tag "price_alert_price_field", class: "form-group is-wide" do %>
+      <%= f.label :price, t("price_alerts.form.price"), class: "form-label" %>
+      <%= f.number_field :price, step: "any", min: 0, required: true, inputmode: "decimal", class: "form-input", autofocus: turbo_frame_request?,
+                                 value: typed_number(price_alert.price), aria: { describedby: "price_alert_price_hint" } %>
+      <p id="price_alert_price_hint" class="text-muted text-sm m-0"><%= t("price_alerts.form.hint") %></p>
+    <% end %>
+  </div>
+
+  <%= turbo_frame_tag "price_alert_asset", class: "alert-form-preview", data: { chosen_asset_target: "frame" } do %>
+    <% if (live = list.prices.first) %>
+      <%= tag.div(class: "text-sm", **live_list_attributes(list, url: live_prices_path(price_list_options(list).merge(levels: true)))) do %>
+        <%= render "shared/alert_asset", live: live %>
+        <div id="price_alert_levels"><%= render "levels", live: live, price_alert: price_alert %></div>
+      <% end %>
+    <% else %>
+      <p class="text-muted text-sm m-0"><%= t("price_alerts.form.no_asset") %></p>
+    <% end %>
   <% end %>
 
-  <%= render "indicator_alerts/asset_field", f: f, asset_id: price_alert.asset_id if price_alert.new_record? %>
-
-  <%= turbo_frame_tag "price_alert_asset", data: { chosen_asset_target: "frame" } do %>
-    <%= render partial: "asset_price", collection: list.prices, as: :live, locals: { list: list } %>
-    <div id="price_alert_levels"><%= render partial: "levels", collection: list.prices, as: :live, locals: { price_alert: price_alert } %></div>
-  <% end %>
-
-  <%= turbo_frame_tag "price_alert_price_field", class: "block mb-6" do %>
-    <%= f.label :price, t("price_alerts.form.price"), class: "form-label" %>
-    <%= f.number_field :price, step: "any", min: 0, required: true, inputmode: "decimal", class: "form-input", autofocus: turbo_frame_request?,
-                               value: price_alert_typed_price(price_alert), aria: { describedby: "price_alert_price_hint" } %>
-    <p id="price_alert_price_hint" class="text-muted text-sm mt-1"><%= t("price_alerts.form.hint") %></p>
-  <% end %>
-
-  <div class="flex gap-3">
+  <div class="alert-form-part flex gap-3">
     <%= f.submit t("alerts.form.save"), class: "btn btn-primary" %>
     <%= link_to t("common.cancel"), indicator_alerts_path, class: "btn btn-outline" %>
   </div>
