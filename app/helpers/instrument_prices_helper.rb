@@ -20,7 +20,7 @@ module InstrumentPricesHelper
     end
   end
 
-  # Those that instrument_price shows.
+  # The most that instrument_price shows.
   def price_decimals(asset, value)
     return pair_precision(asset.currency) if asset.category == "foreign_exchange"
     return 2 if asset.rate? || asset.category == "index" || value.abs >= 1
@@ -38,7 +38,7 @@ module InstrumentPricesHelper
     moved = instrument_price(asset, amount, currency: currency, scale: under_a_cent ? [price.abs, 0.1].min : price)
     return "#{'+' if amount.positive?}#{moved} (#{written})" if moved.match?(/[1-9]/)
 
-    # The decimals of a penny stock can't hold a move in its average price.
+    # Four digits of a price can't hold a move of a hundredth of a percent.
     change_direction(change) == "unchanged" ? "#{moved} (#{written})" : written
   end
 

@@ -20,6 +20,12 @@ RSpec.describe ApplicationHelper do
       expect(helper.format_asset_price(-0.00001234, "USD")).to eq("-$0.00001234")
     end
 
+    it "leaves out the zeros past the fourth decimal, whatever sets the decimals", :aggregate_failures do
+      expect(helper.format_asset_price(0.0034, "USD")).to eq("$0.0034")
+      expect(helper.format_asset_price(0.0034, "USD", scale: 0.003157)).to eq("$0.0034")
+      expect(helper.format_asset_price(BigDecimal("2.00015"), "USD", scale: BigDecimal("0.00015"))).to eq("$2.00015")
+    end
+
     it "keeps a zero at two decimals" do
       expect(helper.format_asset_price(0, "USD")).to eq("$0.00")
     end

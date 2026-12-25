@@ -45,7 +45,7 @@ module ArenaNumbersHelper
   end
 
   # In a table without currencies.
-  def arena_bare_price(value) = arena_quantity(value, precision: value.abs < 1 ? sub_dollar_decimals(value) : 4)
+  def arena_bare_price(value) = arena_quantity(value, precision: sub_dollar_decimals(value))
 
   # An average place, such as "2.6".
   def arena_place(value) = arena_decimal(value, 1)

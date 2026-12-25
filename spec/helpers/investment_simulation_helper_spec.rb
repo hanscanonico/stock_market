@@ -86,6 +86,8 @@ RSpec.describe InvestmentSimulationHelper do
       expect(helper.simulation_price(build_stubbed(:foreign_exchange, currency: "USD"), 1.0771)).to eq("$1.0771")
       expect(helper.simulation_price(build_stubbed(:index, currency: "EUR"), 8109.27)).to eq("8,109.27")
       expect(helper.simulation_price(build_stubbed(:stock, currency: "EUR"), 104.761)).to eq("€104.76")
+      expect(helper.simulation_price(build_stubbed(:crypto, currency: "USD"), 0.00315733)).to eq("$0.003157")
+      expect(helper.simulation_price(build_stubbed(:stock, currency: "USD"), 0.0001)).to eq("$0.0001")
     end
   end
 

@@ -38,7 +38,7 @@ module ApplicationHelper
   def format_asset_price(value, currency, precision: 2, scale: value, **)
     return "—" if value.nil?
 
-    precision = sub_dollar_decimals(scale) if scale.nonzero? && scale.abs < 1
+    precision = needed_decimals(value, sub_dollar_decimals(scale)) if scale.nonzero? && scale.abs < 1
     number_to_currency(value, unit: currency_unit(currency), precision: precision, **)
   end
 
@@ -49,13 +49,11 @@ module ApplicationHelper
     number_with_precision(value, precision: 8, strip_insignificant_zeros: true, separator: ".", delimiter: "")
   end
 
-  # Four significant digits where four decimals would cut the price short: $0.003157, not $0.0032.
-  # chart_figures.js does the same.
-  def sub_dollar_decimals(price)
-    return SUB_DOLLAR_PRECISION if price.round(SUB_DOLLAR_PRECISION) == price
+  # Four, or those of four significant digits: $0.003157, not $0.0032. chart_figures.js does the same.
+  def sub_dollar_decimals(price) = SUB_DOLLAR_PRECISION - [price.to_d.exponent, 0].min
 
-    SUB_DOLLAR_PRECISION - price.to_d.exponent
-  end
+  # A zero past the fourth decimal says nothing: $0.0001, not $0.0001000.
+  def needed_decimals(value, most) = value.to_d.round(most).scale.clamp([most, SUB_DOLLAR_PRECISION].min, most)
 
   def date_input_field(form:, field_name:, label_text:, value: nil)
     render "shared/date_input",

@@ -34,7 +34,7 @@ module InvestmentSimulationHelper
   end
 
   def simulation_price(asset, value)
-    decimals = price_decimals(asset, value)
+    decimals = needed_decimals(value, price_decimals(asset, value))
     return article_number(value, precision: decimals) if asset.category == "index"
 
     article_money(value, asset.currency_or_usd, precision: decimals)
