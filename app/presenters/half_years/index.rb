@@ -9,7 +9,8 @@ module HalfYears
     def so_far(live)
       return unless current
 
-      LiveQuotes::PeriodSoFar.new(change: current.change, last_day: current.last_month.end_of_month, live: live)
+      last_day = current.last_month.end_of_month
+      LiveQuotes::PeriodSoFar.new(change: current.change, as_of: last_date, last_day: last_day, live: live)
     end
 
     def summers = side(:may_to_october)

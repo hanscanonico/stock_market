@@ -14,9 +14,11 @@ module PresidentialCycles
       def last_year = first_year + POSITIONS.last - 1
     end
 
-    Index = Data.define(:symbol, :year, :change) do
+    Index = Data.define(:symbol, :year, :change, :last_date) do
       def so_far(live)
-        LiveQuotes::PeriodSoFar.new(change: change, last_day: Date.new(year, 12, 31), live: live) if change
+        return unless change
+
+        LiveQuotes::PeriodSoFar.new(change: change, as_of: last_date, last_day: Date.new(year, 12, 31), live: live)
       end
     end
 
@@ -31,7 +33,7 @@ module PresidentialCycles
     def last_date = returns&.as_of
     def position_of(year) = ((year - FIRST_YEAR) % POSITIONS.last) + 1
     def first_year_of(year) = year - position_of(year) + 1
-    def indexes = returns ? [Index.new(symbol: SYMBOL, year: year, change: change_so_far)] : []
+    def indexes = returns ? [Index.new(symbol: SYMBOL, year: year, change: change_so_far, last_date: last_date)] : []
 
     def lines
       by_position = finished.group_by { |row| position_of(row.year) }

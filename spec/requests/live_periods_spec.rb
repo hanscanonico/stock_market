@@ -37,7 +37,7 @@ RSpec.describe "Periods under way at the current prices" do
     quote(126.0)
 
     expect(refreshed("presidents")).to eq(["Donald Trump, in office since Jan 20, 2025: +26.0%, at the current price."])
-    expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0% so far, at the current price."])
+    expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0%, at the current price."])
     expect(refreshed("quarters")).to eq(["Q4 2026: +57.5%, at the current price."])
     expect(refreshed("presidential_cycles")).to eq(["The S&P 500 is at +26.0% for 2026, at the current price."])
   end
@@ -66,14 +66,54 @@ RSpec.describe "Periods under way at the current prices" do
     quote(126.0)
 
     expect(refreshed("quarters")).to eq(["Q4 2026: +50.0%, at the close of Dec 31, 2026."])
-    expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0% so far, at the current price."])
+    expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0%, at the current price."])
+  end
+
+  it "counts the last session of a period", :aggregate_failures do
+    seed(last: Date.new(2026, 12, 30))
+    travel_to(Time.utc(2026, 12, 31, 17))
+    quote(126.0)
+
+    expect(refreshed("quarters")).to eq(["Q4 2026: +57.5%, at the current price."])
+    expect(refreshed("presidential_cycles")).to eq(["The S&P 500 is at +26.0% for 2026, at the current price."])
+  end
+
+  it "counts a half-year to the end of its last month", :aggregate_failures do
+    seed(last: Date.new(2027, 4, 29))
+    travel_to(Time.utc(2027, 4, 30, 17))
+    quote(126.0)
+    expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0%, at the current price."])
+
+    travel_to(Time.utc(2027, 5, 3, 17))
+    quote(126.0)
+    expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +20.0%, at the close of Apr 29, 2027."])
+  end
+
+  it "follows the price past a session whose close is missing" do
+    seed(last: Date.new(2026, 12, 21))
+    publish(live_quote("^GSPC", price: 126.0, previous_close: 150.0))
+
+    expect(refreshed("quarters")).to eq(["Q4 2026: +57.5%, at the current price."])
+  end
+
+  it "never multiplies a change by the price of a newer close" do
+    seed
+    index = Asset.find_by!(symbol: "^GSPC")
+    index.update_column(:last_synced_at, 1.hour.ago)
+    get "/returns-by-quarter"
+    seed_asset_values(index, [Date.new(2026, 12, 23)]) { { open: 132, close: 132 } }
+    index.refresh_price_cache!
+    travel_to(Time.utc(2026, 12, 24, 16))
+    quote(132.0)
+
+    expect(shown("/returns-by-quarter")).to eq("Q4 2026: +50.0%, at the close of Dec 22, 2026.")
   end
 
   it "speaks French", :aggregate_failures do
     seed(symbol: "^FCHI", name: "CAC 40")
     quote(126.0, symbol: "^FCHI")
 
-    expect(shown("/fr/sell-in-may")).to eq("De novembre 2026 à avril 2027 : +26,0 % pour l'instant, au cours actuel.")
+    expect(shown("/fr/sell-in-may")).to eq("De novembre 2026 à avril 2027 : +26,0 %, au cours actuel.")
     expect(shown("/fr/returns-by-quarter")).to eq("T4 2026 : +57,5 %, au cours actuel.")
   end
 

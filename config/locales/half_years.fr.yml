@@ -9,7 +9,7 @@ fr:
       description: "Ce qu'ont fait le CAC 40 (depuis 1990) et le S&P 500 (depuis 1928) de mai à octobre et de novembre à avril, chaque année : part de hausses, moyenne, et ce que sont devenus 10 000 € investis dans une seule moitié."
     title: "Sell in May ? La Bourse de mai à octobre, année par année"
     intro: "« Sell in May and go away » : ce vieux dicton conseille de vendre en mai et de ne revenir qu'à l'automne. Voici ce que chaque indice a fait de mai à octobre et de novembre à avril, chaque année."
-    current_html: "<strong>De %{from} à %{to} : %{change} pour l'instant</strong>, %{as_of}."
+    current_html: "<strong>De %{from} à %{to} : %{change}</strong>, %{as_of}."
     out: "Rester à l'écart de mai à octobre aurait fait manquer une hausse %{rises} années sur %{total}, et évité une baisse %{falls} fois."
     recent: "Sur les %{count} dernières années, l'indice a monté %{summers} fois de mai à octobre, et %{winters} fois de novembre à avril."
     halves_table: "%{name} : les deux moitiés de l'année"

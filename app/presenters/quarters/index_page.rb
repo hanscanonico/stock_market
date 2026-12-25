@@ -24,7 +24,9 @@ module Quarters
       def latest = quarters.reject(&:complete).last
 
       def so_far(live)
-        LiveQuotes::PeriodSoFar.new(change: latest.change, last_day: latest.last_day, live: live) if latest
+        return unless latest
+
+        LiveQuotes::PeriodSoFar.new(change: latest.change, as_of: last_date, last_day: latest.last_day, live: live)
       end
 
       def complete = quarters.select(&:complete)

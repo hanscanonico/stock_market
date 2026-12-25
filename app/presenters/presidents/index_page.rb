@@ -18,7 +18,9 @@ module Presidents
       def current = (unfinished if unfinished && Date.current < unfinished.to)
 
       def so_far(live)
-        LiveQuotes::PeriodSoFar.new(change: current.change, last_day: current.to - 1, live: live) if current
+        return unless current
+
+        LiveQuotes::PeriodSoFar.new(change: current.change, as_of: last_date, last_day: current.to - 1, live: live)
       end
 
       def rises = completed.count { |term| term.change.positive? }
