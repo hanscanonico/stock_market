@@ -8,10 +8,14 @@ class ApplicationController < ActionController::Base
   # Safari 16.4 is the first with import maps. Chrome 109 and Firefox 115 are the last for Windows 7.
   allow_browser versions: { safari: 16.4, chrome: 109, firefox: 115, opera: 95, ie: false }, unless: :page_preview?
 
+  # The "&amp;" of a link, as a robot that doesn't decode HTML sends it: part of the name of the next parameter.
+  ESCAPED_AMPERSANDS = /(?<=[?&])(?:amp(?:;|%3B))+/i
+
   rescue_from Pagy::RangeError, with: :redirect_to_first_page
 
   prepend_before_action :refuse_null_bytes
   before_action :redirect_www
+  before_action :redirect_escaped_ampersands
   before_action :set_sentry_user
   around_action :switch_locale
   before_action :remember_language
@@ -66,6 +70,13 @@ class ApplicationController < ActionController::Base
     return unless Rails.env.production? && request.host == "www.vantage-ledger.com"
 
     redirect_to request.url.sub("://www.", "://"), status: :moved_permanently, allow_other_host: true
+  end
+
+  # Page links repeat the parameters they are given, so each page would make new addresses without end.
+  def redirect_escaped_ampersands
+    return unless request.get? && request.original_url.match?(ESCAPED_AMPERSANDS)
+
+    redirect_to request.original_url.gsub(ESCAPED_AMPERSANDS, ""), status: :moved_permanently
   end
 
   def switch_locale(&)
