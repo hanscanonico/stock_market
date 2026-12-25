@@ -1,0 +1,29 @@
+<% set_seo(title: t("drawdowns.seo.title", name: @page.name, year: @page.first_date.year),
+           description: t("drawdowns.seo.description", name: @page.name, symbol: @page.symbol, year: @page.first_date.year, market: @page.market_name),
+           canonical: drawdown_path(@page.symbol)) %>
+
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
+  <%= link_to t("drawdowns.back"), corrections_path, class: "asset-breadcrumb" %>
+  <h1 class="text-2xl font-bold mt-4"><%= t("drawdowns.title", name: @page.name) %></h1>
+  <p class="text-muted text-sm mt-1"><%= t("extremes.since", from: l(@page.first_date, format: :session), to: l(@page.last_date, format: :session)) %></p>
+  <%= render "live_quotes/index_now", index: @page, now: @now %>
+  <p class="mt-4" id="drawdowns_summary"><%= safe_join([drawdown_count_text(@page), drawdown_under_way_text(@page), drawdown_recovery_text(@page)].compact, " ") %></p>
+  <%= tag.p(drawdown_uncounted_text(@page), class: "mt-2") if @page.uncounted %>
+  <p class="mt-2"><%= link_to t("record_days.instrument", name: @page.name, symbol: @page.symbol), instrument_path(@page.symbol) %></p>
+
+  <%= render "drawdowns/table", page: @page %>
+
+  <h2 class="text-lg font-semibold mt-6"><%= t("weekdays.reading.title") %></h2>
+  <p class="mt-2"><%= t("drawdowns.reading.fall") %></p>
+  <p class="mt-2"><%= t("drawdowns.reading.closes", market: @page.market_name) %></p>
+  <p class="mt-2"><%= t("drawdowns.reading.#{@page.start_note}", from: l(@page.first_date, format: :session), prices: l(@page.prices_from, format: :session)) %></p>
+  <p class="mt-2"><%= t("drawdowns.reading.survivors") %></p>
+
+  <h2 class="text-lg font-semibold mt-6"><%= t("drawdowns.others") %></h2>
+  <%= render "drawdowns/links", stocks: @page.others %>
+  <ul class="mt-4">
+    <li class="mt-1"><%= link_to record_day_text(@page.stock, "title"), record_day_path(@page.symbol) %></li>
+    <li class="mt-1"><%= link_to t("stock_moves.nav"), stock_moves_path %></li>
+  </ul>
+  <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+<% end %>

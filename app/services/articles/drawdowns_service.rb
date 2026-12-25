@@ -11,19 +11,21 @@ module Articles
         recovery_date.present?
       end
     end
-    Result = Data.define(:as_of, :series, :threshold, :episodes)
+    Result = Data.define(:first_date, :as_of, :series, :threshold, :episodes)
 
-    def initialize(symbol:, since:, threshold: 20)
+    # +from_first_close+ keeps a decline that starts at the first close, though it may have begun before.
+    def initialize(symbol:, since:, threshold: 20, from_first_close: false)
       @symbol = symbol
       @since = since.is_a?(String) ? Date.parse(since) : since
       @threshold = threshold
+      @from_first_close = from_first_close
     end
 
     def call
       asset = find_assets([@symbol]).first
       return unless asset
 
-      cached("drawdowns", [asset], @symbol, @since, @threshold) { compute(asset) }
+      cached("drawdowns", [asset], @symbol, @since, @threshold, @from_first_close) { compute(asset) }
     end
 
     private
@@ -33,13 +35,15 @@ module Articles
       return if closes.size < 2
 
       segments = contiguous_segments(closes)
-      found = segments.each_with_index.flat_map do |segment, index|
-        known_peaks(episodes(segment, ongoing: index == segments.size - 1), segment)
+      declines = segments.each_with_index.flat_map do |segment, index|
+        found = episodes(segment, ongoing: index == segments.size - 1)
+        @from_first_close && index.zero? ? found : known_peaks(found, segment)
       end
-      deep = found.select { |episode| episode.depth <= -@threshold }
+      deep = declines.select { |episode| episode.depth <= -@threshold }
       return if deep.empty?
 
-      Result.new(as_of: closes.last.first, series: series_for(asset), threshold: @threshold, episodes: deep)
+      Result.new(first_date: closes.first.first, as_of: closes.last.first, series: series_for(asset),
+                 threshold: @threshold, episodes: deep)
     end
 
     # A decline still open when a hole in the history starts has an unknown end, so only the last segment keeps one.

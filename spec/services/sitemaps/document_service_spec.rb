@@ -43,6 +43,14 @@ RSpec.describe Sitemaps::DocumentService do
     expect(locs).not_to include("#{site}/best-and-worst-days/MSFT")
   end
 
+  it "lists the large falls of the stocks that have prices", :aggregate_failures do
+    [Asset.find_by_symbol("AAPL"), create(:crypto, symbol: "BTC-USD")].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 12, 23)) }
+
+    expect(doc.at_xpath("//s:url[s:loc='#{site}/drawdowns/AAPL']/s:lastmod", ns).text).to eq("2026-12-23")
+    expect(alternates("#{site}/drawdowns/AAPL")).to include("fr" => "#{site}/fr/drawdowns/AAPL")
+    expect(locs).not_to include("#{site}/drawdowns/MSFT", "#{site}/drawdowns/BTC-USD")
+  end
+
   it "lists the about page" do
     expect(locs).to include("#{site}/about")
   end

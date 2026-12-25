@@ -1,0 +1,29 @@
+en:
+  drawdowns:
+    back: "← Corrections of the indexes"
+    title: "%{name} stock: every fall of 30%, and how long it took to recover"
+    seo:
+      title: "%{name} Stock: Every 30% Drop Since %{year} and Time to Recover"
+      description: "Every time %{name} stock (%{symbol}) closed 30% or more below a record since %{year}: how far it fell, what the %{market} did, and how long until it was back."
+    count:
+      one: "Since %{year}, %{name} stock has closed 30% or more below its record once."
+      other: "Since %{year}, %{name} stock has fallen %{count} times to a close 30% or more below its record."
+    under_way: "The latest of these falls isn't over: its lowest close so far, on %{low}, was %{depth} below the record of %{record}."
+    recovery:
+      one: "The one that is over took %{quickest} to get back to its record."
+      other: "Of the %{count} that are over, the quickest took %{quickest} to get back to its record, and the slowest %{slowest}."
+    uncounted: "One fall isn't counted, because it may have begun before our prices: from their first close, on %{from}, the stock lost up to %{depth} and was only back at that price on %{back}."
+    table: "%{name}: every fall of 30% from a record"
+    columns:
+      record: "Record"
+      back: "Back at the record"
+    reading:
+      fall: "A fall runs from a record close to the first close at least as high. A stock that falls 30%, climbs halfway back and falls again has had one fall here, not two."
+      closes: "Only closes count. Prices are adjusted for splits and dividends, so a stock that pays dividends is back at its record a little sooner here than on a chart without them. The %{market} column runs between the same two closes, from the record to the lowest one, without dividends."
+      listed: "Our prices start on its first day on the market, %{from}."
+      start: "This page starts on %{from}, because the prices before that day are missing or not precise enough. A fall already under way that day is left out. A record is the highest close among all the prices we have."
+      airbus: "This page starts on %{from}. We have prices since %{prices}, but the stock was then below its level of late 2000, which we don't have, so we can't tell which closes were records until it had passed that level. A record is the highest close among all the prices we have."
+      survivors: "These companies were chosen because they are well known today. Many stocks that fell this far never came back, so these recoveries don't tell how the next one will go."
+    others: "The same for other stocks"
+    about: "Each time it closed 30% or more below a record: how far it fell, and how long it took to get back."
+    from_indexes: "Falls of 30% in well-known stocks"

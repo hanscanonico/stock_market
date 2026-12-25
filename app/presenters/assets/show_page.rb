@@ -136,6 +136,7 @@ module Assets
     end
 
     def record_days = RecordDays.find(asset.symbol)
+    def drawdowns = Drawdowns::ShowPage.find(asset.symbol)
     def alertable? = !asset.retired?
 
     def testable?

@@ -6,6 +6,9 @@
   <% if @page.indexes.any? %>
     <%= render partial: "index", collection: @page.indexes, as: :index %>
 
+    <h2 class="text-lg font-semibold mt-6"><%= t("drawdowns.from_indexes") %></h2>
+    <%= render "drawdowns/links", stocks: Drawdowns::ShowPage.stocks %>
+
     <h2 class="text-lg font-semibold mt-6"><%= t("corrections.reading.title") %></h2>
     <p class="mt-2"><%= t("corrections.reading.definition") %></p>
     <p class="mt-2"><%= t("corrections.reading.guide_html", guide: link_to_article("bull-vs-bear-market", t("corrections.reading.guide"))) %></p>
