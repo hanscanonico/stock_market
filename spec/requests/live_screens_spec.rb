@@ -65,11 +65,11 @@ RSpec.describe "Screens at current prices" do
 
     it "says of a match that it no longer is one, as the price moves", :aggregate_failures do
       get "/fr/screeners/oversold-stocks"
-      expect(rows.sole.second).to eq("0.00")
+      expect(rows.sole.second).to eq("0,00")
 
       publish(live_quote("DOWN", price: 67.0, previous_close: 61.0), live_quote("UP", price: 139.0, previous_close: 139.0))
-      expect(update(followed)).to include("live_price" => "$67.00 En direct",
-                                          "value_now" => "Actuel 31.58, hors critère")
+      expect(update(followed)).to include("live_price" => "67,00 $ En direct",
+                                          "value_now" => "Actuel 31,58, hors critère")
       expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     end
 
@@ -120,7 +120,7 @@ RSpec.describe "Screens at current prices" do
       Flipper.disable(:live_quotes)
       get "/fr/screeners/oversold-stocks"
 
-      expect(rows.sole.last(3)).to eq(["0.00", "$61.00 Clôture 22 déc.", "▼ -1.61%"])
+      expect(rows.sole.last(3)).to eq(["0,00", "61,00 $ Clôture 22 déc.", "▼ -1,61 %"])
       expect(followed).to be_nil
       expect(response.body).not_to include("Pendant la séance")
       expect(response.body).to include("Actions américaines à la clôture du 22 décembre 2026.")
@@ -149,7 +149,7 @@ RSpec.describe "Screens at current prices" do
       get "/fr/live-screens", headers: { "Accept" => "text/vnd.turbo-stream.html" }
       texts = response.parsed_body.css("turbo-stream").map { |stream| stream.at_css("template").text.squish }
 
-      expect(texts).to include("$67.00 En direct", "Actuel 31.58, hors critère", "$140.00 En direct", "Actuel 100.00")
+      expect(texts).to include("67,00 $ En direct", "Actuel 31,58, hors critère", "140,00 $ En direct", "Actuel 100,00")
       expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     end
 

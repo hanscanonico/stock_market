@@ -127,4 +127,8 @@ td.asset-table-year > span {
   .instrument-list :is(.asset-table-price, .screen-value) {
     white-space: normal;
   }
+
+  :lang(fr) .instrument-list :is(.asset-table-price, .asset-table-change span) {
+    letter-spacing: var(--letter-spacing-tight);
+  }
 }

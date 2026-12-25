@@ -51,7 +51,7 @@ RSpec.describe PushAlertsJob do
     described_class.perform_now(user, [reached.id], kind: "price")
 
     expect(messages.first.last)
-      .to eq(title: "AAPL\u00a0: En hausse à $350.50", body: "À la clôture du 23 décembre 2026", path: "/fr/instruments/AAPL")
+      .to eq(title: "AAPL\u00a0: En hausse à 350,50\u00a0$", body: "À la clôture du 23 décembre 2026", path: "/fr/instruments/AAPL")
   end
 
   it "sums up several alerts in one notification" do

@@ -91,7 +91,7 @@ RSpec.describe "A member's alerts at the current price" do
     it "say it for a fall, and for a paused one too, in French", :aggregate_failures do
       price_alert.update_columns(direction: "fall", price: 90, active: false)
       get indicator_alerts_path, headers: { "Accept-Language" => "fr" }
-      expect(distance).to eq("descend à $90.00 (encore -10.00%)")
+      expect(distance).to eq("descend à 90,00 $ (encore -10,00 %)")
     end
 
     { "at" => 130.0, "past" => 131.0, "a hair from" => 129.995 }.each do |place, price|

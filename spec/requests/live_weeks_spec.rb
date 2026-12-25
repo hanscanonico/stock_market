@@ -52,7 +52,7 @@ RSpec.describe "Five days of prices" do
     LiveQuotes::WeekBoard.write(live_week("^TNX", points.map { |at, price| [at, price / 25] }))
     ask("/fr/instruments/%5ETNX/live-quote", period: "week")
 
-    expect(html.at_css(".chart-periods .positive").text.squish).to eq("+0.25 pt sur 5 jours")
+    expect(html.at_css(".chart-periods .positive").text.squish).to eq("+0,25 pt sur 5 jours")
     expect(html.css(".chart-period").map { |button| [button.text, button["aria-pressed"]] }).to eq([["1 jour", "false"], ["5 jours", "true"]])
   end
 

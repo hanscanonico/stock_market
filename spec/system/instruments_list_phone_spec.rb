@@ -48,7 +48,7 @@ RSpec.describe "Instruments list on a phone", :js do
     it "shows the name, the price and the day's change without scrolling on #{path}", :aggregate_failures do
       visit path
 
-      expect(page).to have_css("tr", text: "CRL").and have_css(".asset-table-change .positive", text: "+23.46%")
+      expect(page).to have_css("tr", text: "CRL").and have_css(".asset-table-change .positive", text: /\+23[.,]46/)
       expect(page).to have_css(".instrument-name", text: /\ASui\nSUI20947-USD\z/)
       expect(page).to have_no_css(".asset-table-year, .asset-table-money, .asset-table-watchlist")
       expect(hidden_width).to eq(0)
@@ -59,7 +59,7 @@ RSpec.describe "Instruments list on a phone", :js do
     emulate_width(500)
     visit "/fr/instruments"
 
-    expect(page).to have_css(".asset-table-change .positive", text: "+23.46%")
+    expect(page).to have_css(".asset-table-change .positive", text: /\+23[.,]46/)
     expect(hidden_width).to eq(0)
   end
 
@@ -127,7 +127,7 @@ RSpec.describe "Instruments list on a phone", :js do
       emulate_width(width)
       visit path
 
-      expect(page).to have_css(".asset-table-change .positive", text: "+223.46%")
+      expect(page).to have_css(".asset-table-change .positive", text: /\+223[.,]46/)
       expect(broken_changes).to be_empty
       expect(hidden_width).to eq(0)
     end

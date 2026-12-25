@@ -195,6 +195,6 @@ RSpec.describe "Returns and yearly range beside a live price" do
     publish(live_quote("AAPL", price: 90.0))
     open_page("/fr/instruments/AAPL")
 
-    expect(range).to eq("25.00% sous le plus haut")
+    expect(range).to eq("25,00\u00a0% sous le plus haut")
   end
 end

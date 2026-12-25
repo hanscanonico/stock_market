@@ -86,7 +86,7 @@ RSpec.describe "Best and worst performing stocks" do
     it "shows every column of every table whole", :aggregate_failures do
       visit "/fr/best-performing-stocks"
 
-      expect(page).to have_css("#year .positive", text: "+1134.6%")
+      expect(page).to have_css("#year .positive", text: "+1\u202F134,6 %")
       expect(page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)")).to all(eq(0))
     end
   end

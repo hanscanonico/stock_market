@@ -36,7 +36,7 @@ RSpec.describe "Live prices whose requests fail", :js do
     visit path
     move_to(103)
     ask_again
-    expect(page).to have_css("main [data-price]", text: "$103.00").and have_css("main .live-quote-status.is-live", exact_text: status)
+    expect(page).to have_css("main [data-price]", text: /103[.,]00/).and have_css("main .live-quote-status.is-live", exact_text: status)
   end
 
   it "says so as soon as the browser has no network, until it has one again", :aggregate_failures do

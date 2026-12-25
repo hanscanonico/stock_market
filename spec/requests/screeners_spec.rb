@@ -304,7 +304,7 @@ RSpec.describe "Screeners" do
 
       [screeners_path, "/screeners/overbought-stocks", "/fr/screeners/overbought-stocks"].each do |path|
         get path
-        expect(response.parsed_body.at_css("td.screen-value").text.squish).to eq("70.001")
+        expect(response.parsed_body.at_css("td.screen-value").text.squish).to eq(path.start_with?("/fr") ? "70,001" : "70.001")
       end
     end
 

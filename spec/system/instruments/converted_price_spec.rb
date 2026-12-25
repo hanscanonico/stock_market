@@ -19,7 +19,7 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
 
   it "stands under a last close in dollars on French pages alone, at the rate it names", :aggregate_failures do
     visit "/fr/instruments/#{apple.symbol}"
-    expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", exact_text: "(€1 = $1.0703)")
+    expect(page).to have_css(".asset-price-local", exact_text: "soit 200,00 €").and have_css(".asset-price-rate", exact_text: "(1 € = 1,0703 $)")
 
     visit "/instruments/AAPL"
     expect(page).to have_css(".asset-price", text: "$214.06").and have_no_css(".asset-price-local")
@@ -43,7 +43,7 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
     create(:etf, symbol: "EQQQ.L", currency: "GBP", current_price: 400, current_price_date: Date.new(2026, 12, 22))
 
     visit "/fr/instruments/EQQQ.L"
-    expect(page).to have_css(".asset-price-local", exact_text: "soit €500.00").and have_css(".asset-price-rate", exact_text: "(€1 = £0.8000)")
+    expect(page).to have_css(".asset-price-local", exact_text: "soit 500,00 €").and have_css(".asset-price-rate", exact_text: "(1 € = 0,8000 £)")
   end
 
   it "takes the current price and the current rate, with or without a daily one" do
@@ -51,7 +51,7 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
     publish(live_quote(apple.symbol, price: 210.0, previous_close: 214.0), rate(1.05))
     visit "/fr/instruments/AAPL"
 
-    expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.0500")
+    expect(page).to have_css(".asset-price-local", exact_text: "soit 200,00 €").and have_css(".asset-price-rate", text: "1,0500 $")
   end
 
   it "keeps Friday's last rate for the weekend, once the daily price of that day is stored" do
@@ -62,14 +62,14 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
     publish(rate(1.0703, at: friday, opens_at: friday.beginning_of_day, closes_at: friday))
     visit "/fr/instruments/AAPL"
 
-    expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.0703")
+    expect(page).to have_css(".asset-price-local", exact_text: "soit 200,00 €").and have_css(".asset-price-rate", text: "1,0703 $")
   end
 
   it "is given for a coin and for gold, and not for what isn't in dollars or in money", :aggregate_failures do
     { "BTC-USD" => :crypto, "GC=F" => :commodity, "VOO" => :etf }.each do |symbol, type|
       create(type, symbol: symbol, currency: "USD", current_price: 107_030, current_price_date: Date.new(2026, 12, 22))
       visit "/fr/instruments/#{symbol}"
-      expect(page).to have_css(".asset-price-local", exact_text: "soit €100,000.00"), symbol
+      expect(page).to have_css(".asset-price-local", exact_text: "soit 100\u202F000,00 €"), symbol
     end
 
     { "MC.PA" => [:stock, "EUR"], "NPN.JO" => [:stock, "ZAR"], "^GSPC" => [:index, "USD"], "^TNX" => [:interest_rate, "USD"], "GBPUSD=X" => [:foreign_exchange, "USD"] }.each do |symbol, (type, currency)|
@@ -83,13 +83,13 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
   it "is left out if the price or the rate is old, or without a rate", :aggregate_failures do
     old = create(:stock, symbol: "TWTR", currency: "USD", current_price: 53.7, current_price_date: Date.new(2022, 10, 27))
     visit "/fr/instruments/#{old.symbol}"
-    expect(page).to have_css(".asset-price", text: "$53.70").and have_no_css(".asset-price-local")
+    expect(page).to have_css(".asset-price", text: "53,70 $").and have_no_css(".asset-price-local")
 
     pair = Asset.find_by!(symbol: "EURUSD=X")
     [-> { pair.update!(current_price: nil) }, -> { pair.update!(current_price: 1.07, current_price_date: Date.new(2026, 11, 1)) }, -> { pair.destroy! }].each do |change|
       change.call
       visit "/fr/instruments/#{apple.symbol}"
-      expect(page).to have_css(".asset-price", text: "$214.06").and have_no_css(".asset-price-local")
+      expect(page).to have_css(".asset-price", text: "214,06 $").and have_no_css(".asset-price-local")
     end
   end
 
@@ -130,7 +130,7 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
       expect(page).to converted("or £171.25", "(£1 = $1.2500)")
 
       visit "/fr/instruments/AAPL?display_currency=GBP"
-      expect(page).to converted("soit £171.25", "(£1 = $1.2500)")
+      expect(page).to converted("soit 171,25 £", "(1 £ = 1,2500 $)")
     end
 
     it "is in that currency from the first answer, for a share quoted long before the pound here", :aggregate_failures do
@@ -141,14 +141,14 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
 
       ["", "&range=1y", "&range=1m"].each do |range|
         visit "/fr/instruments/AAPL?display_currency=GBP#{range}"
-        expect(page).to converted("soit £171.25", "(£1 = $1.2500)"), range
+        expect(page).to converted("soit 171,25 £", "(1 £ = 1,2500 $)"), range
       end
     end
 
     it "stays in that of the language if the one chosen is the instrument's own or unknown", :aggregate_failures do
       %w[USD XXX].each do |currency|
         visit "/fr/instruments/AAPL?display_currency=#{currency}"
-        expect(page).to converted("soit €200.00", "(€1 = $1.0703)"), currency
+        expect(page).to converted("soit 200,00 €", "(1 € = 1,0703 $)"), currency
       end
     end
 
@@ -209,14 +209,14 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
     it "follows the price and the rate", :aggregate_failures do
       publish(live_quote(apple.symbol, price: 214.06, previous_close: 210.0), rate(1.0703))
       visit "/fr/instruments/AAPL"
-      expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00")
+      expect(page).to have_css(".asset-price-local", exact_text: "soit 200,00 €")
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
 
       travel 1.second
       publish(live_quote("AAPL", price: 220.0, previous_close: 210.0), rate(1.1))
       page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
-      expect(page).to have_css(".asset-price-local", exact_text: "soit €200.00").and have_css(".asset-price-rate", text: "$1.1000")
-      expect(page).to have_css(".asset-price", text: "$220.00")
+      expect(page).to have_css(".asset-price-local", exact_text: "soit 200,00 €").and have_css(".asset-price-rate", text: "1,1000 $")
+      expect(page).to have_css(".asset-price", text: "220,00 $")
     end
   end
 end

@@ -59,7 +59,7 @@ RSpec.describe "The index in the header" do
 
     stream = html.at_css("turbo-stream")
     expect(stream.to_h).to include("target" => "live_header", "action" => "update", "method" => "morph")
-    expect(stream.text.squish).to eq("CAC 40 99.99 -1.00% En direct Marchés du jour")
+    expect(stream.text.squish).to eq("CAC 40 99,99 -1,00 % En direct Marchés du jour")
     expect(response.headers["X-Next-Update"]).to eq("60")
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued
   end

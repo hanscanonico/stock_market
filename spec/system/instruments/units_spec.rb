@@ -88,7 +88,7 @@ RSpec.describe "The unit of each kind of instrument" do
     expect([chart_heading, chart_label]).to eq(["Graphique du taux", "Taux ^TNX"])
     visit "/fr/instruments/USDJPY=X"
     expect([chart_heading, chart_label]).to eq(["Graphique des prix", "USDJPY=X, graphique des prix"])
-    expect(caption).to eq("De ¥160.00 le 22 décembre 2025 à ¥160.35 le 22 décembre 2026. Clôtures quotidiennes.")
+    expect(caption).to eq("De 160,00 ¥ le 22 décembre 2025 à 160,35 ¥ le 22 décembre 2026. Clôtures quotidiennes.")
   end
 
   it "counts a converted index in money, over its chart too", :aggregate_failures do
@@ -105,8 +105,8 @@ RSpec.describe "The unit of each kind of instrument" do
     seed(:index, "^FCHI", "EUR", base: 8000, high: 8726.03, before_last: 8154.8, last: 8221.56)
     visit "/fr/instruments/%5EFCHI"
 
-    expect(hero).to include("8,221.56", "▲ +66.76 (+0.82%)")
-    expect(figures).to include("8,000.00 à 8,726.03")
+    expect(hero).to include("8 221,56", "▲ +66,76 (+0,82 %)")
+    expect(figures).to include("8 000,00 à 8 726,03")
     expect([hero, figures].join).not_to include("€")
     expect(chart_heading).to eq("Niveau de l'indice, en points")
   end

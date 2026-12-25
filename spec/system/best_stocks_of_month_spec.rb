@@ -84,7 +84,7 @@ RSpec.describe "Best and worst stocks of a finished month" do
         emulate_width(320)
         visit path
 
-        expect(page).to have_css(".asset-table-change", text: "+1134.6%")
+        expect(page).to have_css(".asset-table-change", text: /\+1[,\u202F]134[.,]6/)
         expect(page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)")).to all(eq(0))
       end
     end

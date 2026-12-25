@@ -42,7 +42,7 @@ RSpec.describe "Asset Comparison" do
     it "is in the language of the page" do
       expect(caption_with(180.0, 320.0, locale: :fr)).to start_with(
         "Du 21 décembre 2026 au 23 décembre 2026, Apple Inc. a fait mieux que Microsoft Corp., " \
-        "avec 13.33 points de pourcentage d'écart : +20.00% contre +6.67%."
+        "avec 13,33 points de pourcentage d'écart : +20,00 % contre +6,67 %."
       )
     end
 
@@ -129,8 +129,8 @@ RSpec.describe "Asset Comparison" do
       visit instrument_path(symbol: "^TNX", compare_with: "^IRX", start_date: "2024-01-01", locale: :fr)
 
       expect(caption).to start_with(
-        "Du 3 janvier 2024 au 22 décembre 2026, Taux américain à 10 ans : de 3.91% à 5.01%, et " \
-        "Taux américain à 3 mois : de 5.23% à 4.33%. L'écart entre les deux est passé de -1.32 pt à +0.68 pt."
+        "Du 3 janvier 2024 au 22 décembre 2026, Taux américain à 10 ans : de 3,91 % à 5,01 %, et " \
+        "Taux américain à 3 mois : de 5,23 % à 4,33 %. L'écart entre les deux est passé de -1,32 pt à +0,68 pt."
       )
     end
 

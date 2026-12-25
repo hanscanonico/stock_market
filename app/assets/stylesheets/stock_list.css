@@ -25,4 +25,9 @@
   .stock-list .asset-table-change span {
     padding-inline: var(--space-1);
   }
+
+  .stock-list-two-changes .asset-table-change span {
+    font-size: var(--font-size-xs);
+    letter-spacing: var(--letter-spacing-tight);
+  }
 }

@@ -85,7 +85,7 @@ RSpec.describe "Prices asked for as a page opens" do
 
     create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD", current_price: 1.1, current_price_date: 1.day.ago.to_date)
     get "/fr/instruments/AAPL/live-quote?currency=XXX"
-    expect(response.body).to include("soit €100.00")
+    expect(response.body).to include("soit 100,00\u00a0€")
   end
 
   it "asks for the rate of the euro once a minute, and doesn't wait for one that the source leaves out", :aggregate_failures do

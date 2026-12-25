@@ -50,7 +50,7 @@ RSpec.describe "The matches of a screen at the current price", :js do
       visit path
       price_moves_to(67.0)
 
-      expect(match).to have_text(/31\.58, (no longer a match|hors critère)/)
+      expect(match).to have_text(/31[.,]58, (no longer a match|hors critère)/)
       expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.assets-table-container'))")).to eq(0)
     end
   end
@@ -84,7 +84,7 @@ RSpec.describe "The matches of a screen at the current price", :js do
     login_as(create(:user, locale: "fr"), scope: :user)
     visit screeners_path(locale: :fr, category: "stock", indicator_kind: "rsi", period: 14, output: "value",
                          comparator: "is_below", threshold: 30)
-    expect(match).to have_text("$61.00")
+    expect(match).to have_text("61,00 $")
     expect(find_by_id("new_matches")).to have_text("Affichés pendant l'ouverture de leurs marchés").and have_no_text("LATE")
 
     publish(live_quote("LATE", price: late.current_price - 15, previous_close: late.current_price))
@@ -100,10 +100,10 @@ RSpec.describe "The matches of a screen at the current price", :js do
     login_as(create(:user, locale: "fr"), scope: :user)
     visit screeners_path(locale: :fr, category: "stock", indicator_kind: "rsi", period: 14, output: "value",
                          comparator: "is_below", threshold: 30)
-    expect(match).to have_text("$61.00")
+    expect(match).to have_text("61,00 $")
 
     price_moves_to(67.0)
-    expect(match).to have_text("31.58, hors critère").and have_text("$67.00")
+    expect(match).to have_text("31,58, hors critère").and have_text("67,00 $")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
   end
 end
