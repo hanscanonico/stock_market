@@ -7,7 +7,6 @@ module Assets
     include ArticleDataQueries
 
     KEPT = 10
-    SESSIONS_AFTER = 21
     # Rounded far below what a close can show, so that an exact 1.25% isn't lost to binary fractions.
     CHANGE = Arel.sql("ROUND(((close / close_before - 1) * 100)::numeric, 9)")
     CHANGE_AFTER = Arel.sql("ROUND(((close_later / close - 1) * 100)::numeric, 9)")
@@ -16,15 +15,17 @@ module Assets
     # +worst_day+ and +best_day+ are those of the past 12 months.
     Result = Data.define(:first_date, :last_date, :worst, :best, :worst_day, :best_day)
 
-    def initialize(symbol:, market:, from: nil)
+    # +month+ is a number of sessions.
+    def initialize(symbol:, market:, month: 21, from: nil)
       @symbol = symbol
       @market = market
+      @month = month
       @from = from
     end
 
     def call
       assets = find_assets([@symbol, @market])
-      cached("record_days", assets, @symbol, @market, @from) { compute(*assets) } if assets.size == 2
+      cached("record_days", assets, @symbol, @market, @month, @from) { compute(*assets) } if assets.size == 2
     end
 
     private
@@ -47,7 +48,7 @@ module Assets
     def moves(closes)
       bars = closes.select(
         "date", "close::float8 AS close", "LAG(close::float8) OVER (ORDER BY date) AS close_before",
-        "LEAD(close::float8, #{SESSIONS_AFTER}) OVER (ORDER BY date) AS close_later"
+        "LEAD(close::float8, #{@month.to_i}) OVER (ORDER BY date) AS close_later"
       )
       Value.unscoped.from(bars, :asset_values).where.not(close_before: nil)
     end

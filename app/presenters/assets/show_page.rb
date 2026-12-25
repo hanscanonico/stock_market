@@ -135,7 +135,7 @@ module Assets
       @guides ||= Article.mentioning(asset.symbol).first(GUIDES_SHOWN)
     end
 
-    def record_days = RecordDays::Stock.find(asset.symbol)
+    def record_days = RecordDays.find(asset.symbol)
     def alertable? = !asset.retired?
 
     def testable?

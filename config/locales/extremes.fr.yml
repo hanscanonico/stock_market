@@ -16,7 +16,7 @@ fr:
     today:
       worst: "Cette variation se classe n°\_%{rank} parmi les 10 pires séances de l'indice depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
       best: "Cette variation se classe n°\_%{rank} parmi les 10 meilleures séances de l'indice depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
-    past_year: "Sur les 12 derniers mois, sa pire séance est celle du %{worst_date} (%{worst}) et sa meilleure celle du %{best_date} (%{best})."
+    past_year: "Sur les 12 derniers mois, sa plus forte baisse en un jour est celle du %{worst_date} (%{worst}) et sa plus forte hausse celle du %{best_date} (%{best})."
     rebounds:
       zero: "Aucune de ses 10 meilleures séances n'est tombée dans les 30 jours avant ou après l'une des pires."
       one: "Une seule de ses 10 meilleures séances est tombée dans les 30 jours avant ou après l'une des pires."

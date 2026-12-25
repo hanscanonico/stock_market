@@ -1,10 +1,24 @@
 en:
   record_days:
     back: "← Best and worst days of the indexes"
-    title: "%{name} stock: its biggest one-day drops and gains"
-    seo:
-      title: "%{name} Stock: Biggest One-Day Drops and Gains Since %{year}"
-      description: "The worst and best days of %{name} stock (%{symbol}) since %{year}, what the %{market} did each time, and what the stock did over the month that followed."
+    stock:
+      title: "%{name} stock: its biggest one-day drops and gains"
+      seo:
+        title: "%{name} Stock: Biggest One-Day Drops and Gains Since %{year}"
+        description: "The worst and best days of %{name} stock (%{symbol}) since %{year}, what the %{market} did each time, and what the stock did over the month that followed."
+      reading:
+        closes: "A day runs from one close to the next, so swings within a session are not counted. Prices are adjusted for splits and dividends."
+        after: "The month after is the change of the stock over the %{month} sessions that followed that close. A dash means that they are not over yet. These companies were chosen because they are well known today, so those that never recovered from such a fall are missing."
+        first: "A stock's first day on the market is left out, because it has no close before it. A gain needs to be larger than a fall to make up for it: after −20%, a stock is back where it was at +25%."
+    coin:
+      title: "%{name}: its biggest one-day drops and gains"
+      seo:
+        title: "%{name}: Biggest One-Day Drops and Gains Since %{year}"
+        description: "The 10 worst and 10 best days of %{name} (%{symbol}) since %{year}, what the %{market} did each time, and the month that followed."
+      reading:
+        closes: "A day runs from midnight to midnight, UTC, so swings within it are not counted. The %{market} column runs from one New York close to the next, and a dash means that New York was closed that day."
+        after: "The month after is the change over the %{month} days that followed. A dash means that they are not over yet. %{name} is shown because it is well known today: coins that never recovered from such a fall are missing."
+        first: "Our prices start on %{from}, so the moves of its first years are missing. A gain needs to be larger than a fall to make up for it: after −20%, a price is back where it was at +25%."
     summary: "Its worst day was %{worst_date} (%{worst}) and its best was %{best_date} (%{best})."
     with_market_always:
       one: "The %{market} fell too that day."
@@ -15,11 +29,11 @@ en:
       other: "The %{market} fell too on %{count} of the %{total} worst days below."
     instrument: "%{name} (%{symbol}): price and chart"
     today_so_far:
-      worst: "This change would rank number %{rank} among the stock's 10 worst days since %{year}."
-      best: "This change would rank number %{rank} among the stock's 10 best days since %{year}."
+      worst: "This change would rank number %{rank} among its 10 worst days since %{year}."
+      best: "This change would rank number %{rank} among its 10 best days since %{year}."
     today:
-      worst: "This change ranks number %{rank} among the stock's 10 worst days since %{year}. The tables below will include it once the close is in, overnight."
-      best: "This change ranks number %{rank} among the stock's 10 best days since %{year}. The tables below will include it once the close is in, overnight."
+      worst: "This change ranks number %{rank} among its 10 worst days since %{year}. The tables below will include it once the close is in, overnight."
+      best: "This change ranks number %{rank} among its 10 best days since %{year}. The tables below will include it once the close is in, overnight."
     about: "Its 10 worst and 10 best days, what the %{market} did each time, and the month that followed."
     tables:
       worst:
@@ -31,9 +45,5 @@ en:
     columns:
       day: "Day"
       after: "Month after"
-    reading:
-      closes: "A day runs from one close to the next, so swings within a session are not counted. Prices are adjusted for splits and dividends."
-      after: "The month after is the change of the stock over the %{sessions} sessions that followed that close. A dash means that they are not over yet. These companies were chosen because they are well known today, so those that never recovered from such a fall are missing."
-      first: "A stock's first day on the market is left out, because it has no close before it. A gain needs to be larger than a fall to make up for it: after −20%, a stock is back where it was at +25%."
-    others: "The same for other stocks"
-    from_indexes: "The same for well-known stocks"
+    others: "The same for other stocks and coins"
+    from_indexes: "The same for well-known stocks and coins"

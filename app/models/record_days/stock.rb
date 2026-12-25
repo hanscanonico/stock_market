@@ -3,11 +3,11 @@
 module RecordDays
   # Stocks whose largest moves were checked one by one: in many others, the source left old splits uncorrected.
   Stock = Data.define(:symbol, :name, :from) do
-    def self.find(symbol) = self::ALL.find { |stock| stock.symbol == symbol }
-
+    def kind = :stock
     def market = symbol.end_with?(".PA") ? "^FCHI" : "^GSPC"
     def new_york? = market == Markets::TradingDays::INDEX
     def market_name = new_york? ? "S&P 500" : "CAC 40"
+    def month = 21
   end
 
   # Before these dates, prices adjusted for splits are a few cents, too coarse for a change in tenths of a percent.

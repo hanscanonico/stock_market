@@ -51,7 +51,7 @@ module Sitemaps
       end
 
       def record_days(newest_bar_dates)
-        dates = newest_bar_dates.slice(*RecordDays::Stock::ALL.map(&:symbol)).compact
+        dates = newest_bar_dates.slice(*RecordDays.all.map(&:symbol)).compact
         dates.to_h do |symbol, date|
           ["/best-and-worst-days/#{symbol}", { priority: "0.7", changefreq: "weekly", lastmod: date }]
         end

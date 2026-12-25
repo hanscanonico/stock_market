@@ -99,10 +99,10 @@
     <section class="asset-guides" aria-labelledby="asset-guides-title">
       <h2 id="asset-guides-title" class="asset-about-title"><%= t("assets.show.guides.title") %></h2>
       <ul class="article-related-list">
-        <% if (stock = @show.record_days) %>
+        <% if (asset = @show.record_days) %>
           <li class="article-related-item">
-            <%= link_to t("record_days.title", name: stock.name), record_day_path(stock.symbol), class: "article-related-link" %>
-            <p class="article-related-description"><%= t("record_days.about", market: stock.market_name) %></p>
+            <%= link_to record_day_text(asset, "title"), record_day_path(asset.symbol), class: "article-related-link" %>
+            <p class="article-related-description"><%= t("record_days.about", market: asset.market_name) %></p>
           </li>
         <% end %>
         <% @show.guides.each do |article| %>
