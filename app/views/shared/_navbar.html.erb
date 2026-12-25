@@ -72,6 +72,7 @@
         <%= nav_link_to t("nav.pricing"), new_subscription_path, active: request.path == new_subscription_path %>
         <%= link_to t("nav.sign_in"), new_user_session_path, class: "navbar-link navbar-link-on-phones" %>
       <% end %>
+      <%= turbo_frame_tag header_index_id, src: live_header_path, loading: "lazy", target: "_top", class: "navbar-index", data: { turbo_permanent: true } if header_index_shown? %>
     </div>
   </nav>
 </div>
