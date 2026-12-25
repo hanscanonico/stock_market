@@ -20,7 +20,7 @@
 @supports (animation-timeline: scroll()) {
   @media screen {
     /* Not under the keyboard's focus: a mask would hide the ring too. The range leaves out a table a pixel too wide. */
-    :is(.period-table-container, .article-table-wrap, .assets-table-container):not(:focus-visible) {
+    :is(.period-table-container, .article-table-wrap, .assets-table-container):not(:focus-visible, :has(:focus-visible)) {
       animation: reach-the-last-column linear;
       animation-timeline: scroll(self inline);
       animation-range-end: calc(100% - 2px);

@@ -66,6 +66,28 @@ RSpec.describe "The edge of a table wider than the page", :js do
     expect(table).to have_whole_edge
   end
 
+  context "with a link in its last column" do
+    let(:link) { find(".article-table-wrap a", text: "VTI", match: :first) }
+    let(:table) { link.ancestor(".article-table-wrap") }
+
+    before { visit "/articles/asset-allocation-diversification" }
+
+    it "doesn't fade while the link has the keyboard's focus", :aggregate_failures do
+      expect(table).to have_faded_edge
+
+      link.execute_script("this.focus({ focusVisible: true })")
+      expect(table).to have_whole_edge
+    end
+
+    it "still fades while the link is pressed with the mouse", :aggregate_failures do
+      page.driver.browser.action.click_and_hold(link.native).perform
+      expect(link).to match_css(":focus")
+      expect(table).to have_faded_edge
+    ensure
+      page.driver.browser.action.release.perform
+    end
+  end
+
   it "stays whole on paper", :aggregate_failures do
     expect(table).to have_faded_edge
 
