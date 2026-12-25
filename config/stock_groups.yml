@@ -2,17 +2,18 @@
 checked_on: 2026-12-25
 groups:
   magnificent-seven: [NVDA, AAPL, MSFT, GOOGL, AMZN, META, TSLA]
-  semiconductors: [NVDA, TSM, AVGO, AMD, MU, INTC, ASML, QCOM, TXN, ARM, AMAT, LRCX, KLAC, ADI, MRVL, NXPI, MCHP, "ON", MPWR,
+  semiconductors: [NVDA, TSM, AVGO, AMD, MU, SNDK, INTC, ASML, QCOM, TXN, ARM, AMAT, LRCX, KLAC, ADI, MRVL, NXPI, MCHP, "ON", MPWR,
                    TER, SKHY, STM, UMC, CRDO, LSCC, SWKS, TSEM]
   banks: [JPM, BAC, WFC, C, GS, MS, USB, PNC, COF, TFC, BNY, STT, FITB, NTRS, HBAN, MTB, RF, CFG, KEY, ALLY, ZION]
-  oil-and-gas: [XOM, CVX, COP, SHEL, TTE, BP, OXY, SLB, EOG, MPC, PSX, VLO, FANG, DVN, HAL, BKR, EQNR, PBR, CNQ, SU, EQT, EXE,
+  oil-and-gas: [XOM, CVX, COP, SHEL, TTE, BP, OXY, SLB, EOG, MPC, PSX, VLO, FANG, DVN, HAL, BKR, NOV, EQNR, PBR, CNQ, SU, EQT, EXE,
                 APA, RRC, PR, WTI]
-  pharmaceuticals: [LLY, JNJ, NVO, PFE, MRK, ABBV, AZN, NVS, AMGN, GILD, BMY, SNY, GSK, VRTX, REGN, TAK, BIIB, MRNA, ZTS]
-  aerospace-and-defense: [BA, LMT, RTX, GE, NOC, GD, LHX, HWM, TDG, HII, AXON, HONA, TDY, LDOS, TXT]
+  pharmaceuticals: [LLY, JNJ, NVO, PFE, MRK, ABBV, AZN, NVS, AMGN, GILD, BMY, SNY, GSK, VRTX, REGN, TAK, ARGX, BIIB, MRNA,
+                    INCY, ONC, VTRS, ZTS]
+  aerospace-and-defense: [BA, LMT, RTX, GE, NOC, GD, LHX, HWM, TDG, HII, HONA, TXT]
   space: [SPCX, RKLB, ASTS, PL, ECHO, VSAT]
   cybersecurity: [CRWD, PANW, FTNT, NET, ZS, OKTA, S, CHKP, GEN, VRNS, NTSK]
   crypto: [COIN, MSTR, CRCL, MARA, RIOT, BMNR, IREN, CIFR, WULF, HUT]
-  gold-and-silver-miners: [NEM, AEM, B, WPM, HL, CDE, NG]
+  gold-and-silver-miners: [NEM, AEM, B, WPM, HL, CDE]
   airlines-and-cruise-lines: [DAL, UAL, AAL, LUV, ALK, CCL, RCL, NCLH]
   carmakers: [TSLA, F, GM, TM, RIVN, HMC, RACE, LI]
   restaurants: [MCD, SBUX, CMG, YUM, DPZ, DRI, CAVA, WING]

@@ -151,6 +151,7 @@ RSpec.describe "The returns of a group at current prices" do
       expect(html.at_css("#group_summary").text.squish)
         .to eq("Since the start of 2026, 2 of these 2 stocks have beaten the S&P 500, which has returned +26.0%. Their median return is +33.5%.")
       expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/live-markets/semiconductors?period=year_to_date")
+      expect(html.at_css("main").text).to include(I18n.t("group_returns.ex_dividend"))
 
       travel 1.second
       publish(new_york("NVDA", 126.0))

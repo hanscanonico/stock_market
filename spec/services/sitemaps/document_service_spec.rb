@@ -220,6 +220,8 @@ RSpec.describe Sitemaps::DocumentService do
       end
 
       it "dates a group of stocks by the newest session of one of them, and leaves out a group without any", :aggregate_failures do
+        create(:stock_value, asset: create(:stock, symbol: "XOM"), date: Date.new(2026, 10, 1))
+
         expect(lastmod("#{site}/stocks/magnificent-seven")).to eq("2026-10-30")
         expect(lastmod("#{site}/fr/stocks")).to eq("2026-10-30")
         expect(locs).not_to include("#{site}/stocks/restaurants")

@@ -7,9 +7,9 @@ en:
     group: "Group"
     method: "The returns include dividends, before taxes. Those over 5 and 10 years are totals, not yearly rates. A dash means that fewer than %{count} stocks of the group were listed at the start. Each group holds the companies of today, which leaves out those that failed on the way."
     groups_ahead:
-      zero: "the median stock of none of these %{total} groups has beaten the S&P 500"
-      one: "the median stock of %{count} of these %{total} groups has beaten the S&P 500"
-      other: "the median stocks of %{count} of these %{total} groups have beaten the S&P 500"
+      zero: "in none of these %{total} groups has the median stock beaten the S&P 500"
+      one: "in %{count} of these %{total} groups, the median stock has beaten the S&P 500"
+      other: "in %{count} of these %{total} groups, the median stock has beaten the S&P 500"
     llms_txt:
       title: "US stocks by industry and theme"
       description: "Which US industries are doing well: 14 groups, from semiconductors and banks to space and crypto, ranked by the median return of their stocks, with the current prices of each stock."
@@ -48,7 +48,7 @@ en:
         members: "US banks, from the largest to regional ones."
       oil_and_gas:
         name: "Oil and gas stocks"
-        members: "Companies that produce oil and gas, refine it, or serve those that do."
+        members: "Companies that produce oil and gas, refine it, or supply equipment and services to those that do. Pipelines are left out."
       pharmaceuticals:
         name: "Pharmaceutical stocks"
         members: "Companies that develop and sell medicines and vaccines, large drugmakers and biotechnology companies alike."

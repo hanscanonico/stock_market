@@ -30,10 +30,10 @@ RSpec.describe "US stocks by industry" do
     it "opens from the list of statistics, and ranks the stocks of a group beside the index", :aggregate_failures do
       visit "/market-statistics"
       within("main") { click_link "US stocks by industry" }
-      expect(page).to have_css("h1", exact_text: "US stocks by industry and theme").and have_text("NVDA, TSM, AVGO and 24 more")
+      expect(page).to have_css("h1", exact_text: "US stocks by industry and theme").and have_text("NVDA, TSM, AVGO and 25 more")
 
       click_link "Semiconductor stocks"
-      expect(page).to have_css("h1", exact_text: "Semiconductor stocks today")
+      expect(page).to have_css("h1", exact_text: "Semiconductor stocks today").and have_text("Companies that design chips, make them,")
       expect(page).to have_text("Since the start of 2026, 1 of these 3 stocks has beaten the S&P 500, which has returned +20.0%. Their median return is +20.0%.")
       expect(rows).to eq(["Micron Technology Inc. $120.00 +140.0% — +20% +100%",
                           "NVIDIA Corporation $120.00 +20.0% — +100% +5,900%",
@@ -42,16 +42,20 @@ RSpec.describe "US stocks by industry" do
     end
 
     it "ranks the groups by the median return of their stocks", :aggregate_failures do
-      { "AAPL" => 80, "MSFT" => 90, "GOOGL" => 100, "META" => 110 }.each { |symbol, start| seed(:stock, symbol, symbol, 2025 => start) }
+      { "AAPL" => 80, "MSFT" => 90, "GOOGL" => 100, "META" => 110, "BABA" => 80, "PDD" => 80, "JD" => 80, "NTES" => 80, "KC" => 80,
+        "MCD" => 99.97, "SBUX" => 99.97, "CMG" => 99.97, "YUM" => 90, "DPZ" => 120 }.each { |symbol, start| seed(:stock, symbol, symbol, 2025 => start) }
       visit "/stocks"
 
-      expect(page).to have_text("Since the start of 2026, the median stock of none of these 1 groups has beaten the S&P 500, which has returned +20.0%.")
-      expect(rows.first).to eq("Magnificent Seven stocks NVDA, AAPL, MSFT and 4 more +20.0% — — —")
-      expect(rows.second).to eq("Aerospace and defense stocks BA, LMT, RTX and 12 more — — — —")
+      expect(page).to have_text("Since the start of 2026, in 1 of these 3 groups, the median stock has beaten the S&P 500, which has returned +20.0%.")
+      expect(rows.first(3)).to eq(["Chinese stocks listed in the US BABA, PDD, JD and 4 more +50.0% — — —",
+                                   "Restaurant stocks MCD, SBUX, CMG and 5 more +20.0% — — —",
+                                   "Magnificent Seven stocks NVDA, AAPL, MSFT and 4 more +20.0% — — —"])
+      expect(rows).to include("Aerospace and defense stocks BA, LMT, RTX and 9 more — — — —")
       expect(rows.size).to eq(StockGroup.all.size)
+      expect(page).to have_text("At the close of Dec 21, 2026.").and have_text("A dash means that fewer than 5 stocks of the group were listed at the start.")
 
       click_link "5 years"
-      expect(rows.first).to start_with("Aerospace and defense stocks")
+      expect(rows).to eq(rows.sort)
     end
 
     it "ranks them over another period, and leads to the other groups", :aggregate_failures do

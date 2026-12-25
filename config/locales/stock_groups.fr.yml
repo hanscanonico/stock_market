@@ -48,7 +48,7 @@ fr:
         members: "Des banques américaines, des plus grandes aux régionales."
       oil_and_gas:
         name: "Actions pétrolières et gazières"
-        members: "Des entreprises qui produisent du pétrole et du gaz, le raffinent, ou travaillent pour celles qui le font."
+        members: "Des entreprises qui produisent du pétrole et du gaz, le raffinent, ou fournissent équipements et services à celles qui le font. Les gazoducs et oléoducs n'y sont pas."
       pharmaceuticals:
         name: "Actions pharmaceutiques"
         members: "Des entreprises qui mettent au point et vendent des médicaments et des vaccins, grands laboratoires comme sociétés de biotechnologie."
