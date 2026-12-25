@@ -18,10 +18,10 @@ RSpec.describe "Stock Detail View" do
       expect(page).to have_text("AAPL")
     end
 
-    it "has back to stocks link" do
+    it "leads back to the list of its category" do
       visit instrument_path(stock)
 
-      expect(page).to have_link("← Back to Assets", href: instruments_path)
+      expect(page).to have_link("←\u00A0Stocks", href: instruments_path(category: "stock"))
     end
 
     it "displays chart container" do

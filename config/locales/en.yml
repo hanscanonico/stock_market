@@ -212,7 +212,6 @@ en:
         delisted: "%{name} was delisted from its exchange in %{year}. Its shares trade over the counter."
         collapsed: "%{name} collapsed in %{year}."
         issuer_bankrupt: "The company behind %{name} went bankrupt in %{year}."
-      back: "← Back to Assets"
       about:
         title: "About %{name}"
         title_elided: "About %{name}"
@@ -441,6 +440,7 @@ en:
         title: "Compare or choose dates"
         with_currency: "Compare, choose dates or change currency"
       test_strategy: "Test a strategy"
+      test_strategy_short: "Strategy"
       claude_picks:
         title: "What Claude last wrote about %{name}"
         lead: "In the Alpha Arena, Claude models trade fake money. Each agent ranks a short list every trading day, gives a reason for each pick and buys only from the first five."
@@ -1400,7 +1400,9 @@ en:
       paused: "Paused"
     actions:
       add_alert: "Add Alert"
+      add_alert_short: "Alert"
       upgrade_for_alerts: "Upgrade for Alerts"
+      upgrade_for_alerts_short: "Pro alerts"
       pause: "Pause"
       resume: "Resume"
       delete: "Delete"

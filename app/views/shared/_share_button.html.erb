@@ -1,8 +1,12 @@
-<%# locals: (style: "btn-outline") %>
-<button type="button" class="btn <%= style %> btn-sm"
-        data-controller="clipboard"
-        data-clipboard-label-value="<%= t("shared.share_button.label") %>"
-        data-clipboard-copied-label-value="<%= t("shared.share_button.copied") %>"
-        data-action="click->clipboard#copy">
-  <%= t("shared.share_button.label") %>
-</button>
+<%# locals: (style: "btn-outline", icon_on_phone: false) %>
+<%= tag.button type: "button", class: ["btn btn-sm share-button", style, { "is-icon-on-phone": icon_on_phone }],
+               data: { controller: "share", action: "share#share" } do %>
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path class="share-button-idle" d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" />
+    <path class="share-button-done" d="m5 12.5 4.5 4.5L19 7.5" />
+  </svg>
+  <%= tag.span class: { "visually-hidden-mobile": icon_on_phone } do %>
+    <span class="share-button-idle"><%= t("shared.share_button.label") %></span>
+    <span class="share-button-done"><%= t("shared.share_button.copied") %></span>
+  <% end %>
+<% end %>

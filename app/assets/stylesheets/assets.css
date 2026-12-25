@@ -201,13 +201,17 @@ button.category-pill {
 
 .asset-topbar {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: var(--space-4) 0;
-  border-bottom: var(--border-width-1) solid var(--line);
-  margin-bottom: var(--space-6);
   flex-wrap: wrap;
-  gap: var(--space-3);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-5);
+}
+
+/* A long category takes a second line before the buttons do. */
+.asset-topbar-back {
+  flex: 1 1 min-content;
+  line-height: var(--line-height-snug);
 }
 
 .asset-breadcrumb {
@@ -233,45 +237,6 @@ button.category-pill {
 
 .asset-hero {
   margin-bottom: var(--space-6);
-}
-
-.asset-tags {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-2);
-  font-size: var(--font-size-tight);
-  color: var(--ink-muted);
-}
-
-.asset-tag-sym {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-semibold);
-  color: var(--ink);
-  letter-spacing: 0.04em;
-}
-
-.asset-tag-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: var(--radius-full);
-  background: var(--ink-faint);
-}
-
-.asset-tag-cat {
-  font-family: var(--font-sans);
-}
-
-.asset-tag-exchange {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  padding: 2px 8px;
-  background: var(--paper-soft);
-  border: var(--border-width-1) solid var(--line);
-  border-radius: var(--radius-xs);
-  color: var(--ink-muted);
-  letter-spacing: 0.05em;
 }
 
 .asset-name {

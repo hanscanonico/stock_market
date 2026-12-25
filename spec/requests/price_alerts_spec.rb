@@ -150,7 +150,7 @@ RSpec.describe "Price alerts" do
       [-> {}, -> { logout(:user) }].each do |leave|
         leave.call
         get instrument_path(symbol: "AAPL")
-        expect(button.text).to eq("Add Alert")
+        expect(button.css("span").map(&:text)).to eq(["Add Alert", "Alert"])
         expect(button["href"]).to eq(new_price_alert_path(asset_id: apple.id))
       end
     end
