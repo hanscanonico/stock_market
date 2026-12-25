@@ -67,6 +67,27 @@ RSpec.describe "Prices asked for as a page opens" do
     expect(asked).to eq([["RefreshLiveQuotesJob", %w[EQQQ.L], true], ["RefreshLiveQuotesJob", %w[GBPUSD=X], false]])
   end
 
+  it "asks for the rate of the currency its reader chose, and does without if it isn't one", :aggregate_failures do
+    create(:foreign_exchange, symbol: "GBPUSD=X", base_currency: "GBP", currency: "USD", current_price: 1.28, current_price_date: 1.day.ago.to_date)
+    Asset.find_by!(symbol: "AAPL").update!(currency: "USD")
+    publish(live_quote("AAPL", points: [[1.minute.ago, 110.0]]))
+    get "/instruments/AAPL/live-quote?currency=GBP"
+    expect(asked).to eq([["RefreshLiveQuotesJob", %w[GBPUSD=X], false]])
+    expect(response.body).to include("(£1 = $1.2800)")
+
+    %w[currency=USD currency= currency=XXX currency[]=GBP].each do |query|
+      clear_enqueued_jobs
+      get "/instruments/AAPL/live-quote?#{query}"
+      expect(response).to have_http_status(:ok), query
+      expect(asked).to be_empty, query
+      expect(response.body).not_to include("asset-price-local"), query
+    end
+
+    create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD", current_price: 1.1, current_price_date: 1.day.ago.to_date)
+    get "/fr/instruments/AAPL/live-quote?currency=XXX"
+    expect(response.body).to include("soit €100.00")
+  end
+
   it "asks for the rate of the euro once a minute, and doesn't wait for one that the source leaves out", :aggregate_failures do
     create(:foreign_exchange, symbol: "EURUSD=X", currency: "USD", current_price: 1.07, current_price_date: 1.day.ago.to_date)
     Asset.find_by!(symbol: "AAPL").update!(currency: "USD")

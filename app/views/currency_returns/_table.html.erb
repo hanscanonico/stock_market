@@ -12,7 +12,7 @@
     <tbody>
       <% page.rows.each do |row| %>
         <tr class="asset-table-row">
-          <td class="asset-table-name"><%= link_to row.name, instrument_path(row.symbol), class: "row-link" %></td>
+          <td class="asset-table-name"><%= link_to row.name, instrument_path(row.symbol, display_currency: page.code), class: "row-link", rel: "nofollow" %></td>
           <td class="asset-table-price"><%= article_money(row.price, page.code, precision: 2) %></td>
           <% row.returns.each do |period, change| %>
             <td class="asset-table-change">

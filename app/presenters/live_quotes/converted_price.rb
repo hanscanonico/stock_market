@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module LiveQuotes
-  # A price in the currency its reader most likely pays in, at the current rate or, without one, at that of the last
-  # daily price.
+  # A price in the currency its reader chose or most likely pays in, at the current rate or, without one, at that of the
+  # last daily price.
   class ConvertedPrice
     CURRENCY = { en: "USD", fr: "EUR" }.freeze
     IN_MONEY = %w[stock etf crypto commodity].freeze
@@ -11,12 +11,11 @@ module LiveQuotes
 
     attr_reader :currency
 
-    # nil if the price is in that currency already or isn't money, or if either is too old to go with the other.
-    def self.for(live, currency: CURRENCY.fetch(I18n.locale))
-      asset = live.asset
-      return if asset.currency == currency || IN_MONEY.exclude?(asset.category) || !recent?(live.price, live.date)
+    # nil if the price is in those currencies already or isn't money, or if either is too old to go with the other.
+    def self.for(live, chosen: nil)
+      return if IN_MONEY.exclude?(live.asset.category) || !recent?(live.price, live.date)
 
-      pair, inverted = Assets::ForeignExchange.pair_between(from: asset.currency, to: currency)
+      currency, (pair, inverted) = currency_and_pair(live.asset.currency, chosen)
       return if pair.nil?
 
       quote = Board.read([pair.asset.symbol])[pair.asset.symbol]
@@ -25,8 +24,15 @@ module LiveQuotes
       new(price: live.price, currency: currency, pair: pair, inverted: inverted, quote: quote)
     end
 
+    # A currency we have no pair for leaves that of the language, as the settings of the chart do.
+    def self.currency_and_pair(own, chosen)
+      [chosen, CURRENCY.fetch(I18n.locale)].compact.without(own)
+                                           .index_with { Assets::ForeignExchange.pair_between(from: own, to: it) }
+                                           .compact.first
+    end
+
     def self.recent?(price, date) = price.to_f.positive? && date.present? && date >= Asset.stale_cutoff
-    private_class_method :recent?
+    private_class_method :currency_and_pair, :recent?
 
     def initialize(price:, currency:, pair:, inverted:, quote:)
       @price = price

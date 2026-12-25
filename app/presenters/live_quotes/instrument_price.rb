@@ -33,6 +33,9 @@ module LiveQuotes
       @now = Time.current
     end
 
+    # The same price, with what it already worked out, for a reader who chose +currency+ (nil if none).
+    def in(currency) = dup.tap { |price| price.chosen_currency = currency }
+
     # Once the nightly sync has stored the session, the daily close says as much.
     def quoted? = @quote.present? && (asset.current_price_date.nil? || local_time.to_date > asset.current_price_date)
 
@@ -51,7 +54,7 @@ module LiveQuotes
     def converted
       return @converted if defined?(@converted)
 
-      @converted = ConvertedPrice.for(self)
+      @converted = ConvertedPrice.for(self, chosen: @chosen_currency)
     end
 
     def returns_strip
@@ -166,6 +169,10 @@ module LiveQuotes
 
       until_the_opening.clamp(..(@extended_hours && @quote.extended_trading?(@now) ? WHILE_EXTENDED : WHEN_CLOSED))
     end
+
+    protected
+
+    attr_writer :chosen_currency
 
     private
 
