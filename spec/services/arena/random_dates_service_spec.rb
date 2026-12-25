@@ -59,6 +59,15 @@ RSpec.describe Arena::RandomDatesService do
     expect(compare(long_first, moves: { 15 => 2 })).to have_attributes(random_beaten_pct: be > 1)
   end
 
+  # Held 50 days of 59: every draw catches the rise once, and half of them catch the fall that the run missed.
+  # Trades that overlap catch the fall twice, or miss the rise.
+  it "never holds the asset twice at once" do
+    long = Array.new(5) { |n| [n * 12, (n * 12) + 10] }
+
+    expect(compare(long, moves: { 11 => 0.9, 30 => 2 }, final_value: 200_000))
+      .to have_attributes(random_low_value: 180_000, random_high_value: 200_000)
+  end
+
   it "counts a position still open until the last day" do
     held_to_the_end = [*holdings, [50, nil]]
 
