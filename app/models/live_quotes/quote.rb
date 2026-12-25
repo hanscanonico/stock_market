@@ -30,7 +30,11 @@ module LiveQuotes
     # Fetched too long ago, while that trading went on.
     def extended_outdated?(now) = extended.trading?(fetched_at) && fetched_at < now - Board::KEPT_FOR
 
-    def local_time = at.in_time_zone(zone)
+    # The source stamps the last value of an index up to four hours after the close.
+    def local_time
+      told, close = [at, closes_at].map { |time| time.in_time_zone(zone) }
+      told.to_date == close.to_date ? [told, close].min : told
+    end
 
     # Rates move in points, everything else in percent.
     def change(points: false)

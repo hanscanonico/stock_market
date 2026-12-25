@@ -77,7 +77,17 @@ RSpec.describe LiveQuotes::Quote do
     end
   end
 
-  it "tells the time where the asset trades" do
-    expect(quote(at: Time.utc(2026, 12, 23, 20, 15)).local_time.to_s).to eq("2026-12-23 15:15:00 -0500")
+  describe "#local_time" do
+    it "is told where the asset trades" do
+      expect(quote(at: Time.utc(2026, 12, 23, 20, 15)).local_time.to_s).to eq("2026-12-23 15:15:00 -0500")
+    end
+
+    it "is never later than the close, as for an index whose last value is stamped an hour after it" do
+      expect(quote(at: closing + 75.minutes).local_time).to eq(closing)
+    end
+
+    it "keeps the day of a price that comes with the hours of the session before" do
+      expect(quote(at: closing + 1.day).local_time).to eq(closing + 1.day)
+    end
   end
 end
