@@ -46,9 +46,10 @@ RSpec.describe "US stocks by industry" do
         "MCD" => 99.97, "SBUX" => 99.97, "CMG" => 99.97, "YUM" => 90, "DPZ" => 120 }.each { |symbol, start| seed(:stock, symbol, symbol, 2025 => start) }
       visit "/stocks"
 
-      expect(page).to have_text("Since the start of 2026, in 1 of these 3 groups, the median stock has beaten the S&P 500, which has returned +20.0%.")
-      expect(rows.first(3)).to eq(["Chinese stocks listed in the US BABA, PDD, JD and 4 more +50.0% — — —",
+      expect(page).to have_text("Since the start of 2026, in 1 of these 4 groups, the median stock has beaten the S&P 500, which has returned +20.0%.")
+      expect(rows.first(4)).to eq(["Chinese stocks listed in the US BABA, PDD, JD and 4 more +50.0% — — —",
                                    "Restaurant stocks MCD, SBUX, CMG and 5 more +20.0% — — —",
+                                   "AI stocks NVDA, MSFT, GOOGL and 23 more +20.0% — — —",
                                    "Magnificent Seven stocks NVDA, AAPL, MSFT and 4 more +20.0% — — —"])
       expect(rows).to include("Aerospace and defense stocks BA, LMT, RTX and 9 more — — — —")
       expect(rows.size).to eq(StockGroup.all.size)

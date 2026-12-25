@@ -18,3 +18,24 @@ groups:
   carmakers: [TSLA, F, GM, TM, RIVN, HMC, RACE, LI]
   restaurants: [MCD, SBUX, CMG, YUM, DPZ, DRI, CAVA, WING]
   chinese-companies: [BABA, PDD, JD, LI, NTES, TCOM, KC]
+  artificial-intelligence: [NVDA, MSFT, GOOGL, AMZN, META, AVGO, TSM, AMD, ORCL, PLTR, ANT, MU, SKHY, ARM, MRVL, ANET, VRT, DELL,
+                            SMCI, CRWV, NBIS, CRDO, COHR, LITE, CIEN, APLD]
+  software: [MSFT, ORCL, SAP, CRM, NOW, ADBE, INTU, PLTR, SHOP, SNOW, DDOG, WDAY, ADSK, CDNS, SNPS, VEEV, FIG, TWLO,
+             DT, PTC, TYL, MANH, ZM, U, PATH, DOCN, BILL, PAYC]
+  payments: [V, MA, AXP, PYPL, XYZ, FISV, FIS, GPN, CPAY, AFRM, TOST, SYF]
+  insurance: [PGR, CB, TRV, ALL, AIG, MET, PRU, AFL, HIG, ACGL, MFC, CINF, WRB, L, PFG, EG, EQH, AIZ, GL, LNC, ERIE,
+              HG]
+  health-insurers: [UNH, CVS, ELV, CI, HUM, CNC, MOH]
+  medical-devices: [ABT, ISRG, SYK, MDT, BSX, BDX, EW, DXCM, RMD, GEHC, ZBH, PODD, STE, ALGN, TFX, XRAY, COO, BAX]
+  utilities: [NEE, SO, DUK, CEG, AEP, D, SRE, VST, EXC, XEL, PEG, ED, EIX, PCG, WEC, ETR, DTE, AEE, PPL, FE, ES, CNP,
+              CMS, ATO, AWK, NRG, NI, LNT, EVRG, PNW, TLN, HE, NGG]
+  real-estate: [PLD, AMT, WELL, EQIX, SPG, O, PSA, DLR, CCI, VICI, EXR, VTR, IRM, SBAC, INVH, ESS, MAA, KIM, REG, HST,
+                UDR, CPT, DOC, FRT, BXP, ARE, KRC, KRG, DEI, WY, LAMR]
+  retailers: [WMT, AMZN, COST, HD, LOW, TGT, TJX, ROST, DG, DLTR, KR, BBY, ORLY, AZO, TSCO, ULTA, WSM, FIVE, OLLI, CASY,
+              BBWI, AAP, KMX, CVNA, GME, CHWY]
+  food-and-drinks: [KO, PEP, MDLZ, KDP, MNST, GIS, KHC, HSY, STZ, TSN, HRL, MKC, SJM, CAG, CPB, LW, BF-B, TAP, BUD,
+                    DEO, CCEP, BG, ADM]
+  clothing-and-shoes: [NKE, LULU, DECK, ONON, RL, TPR, PVH, VFC, ANF, LE]
+  railroads-and-freight: [UNP, UPS, FDX, CSX, NSC, CP, CNI, ODFL, JBHT, XPO, CHRW, EXPD, FDXF, FWRD]
+  casinos-and-sports-betting: [LVS, MGM, WYNN, CZR, DKNG, PENN]
+  metals: [FCX, NUE, BHP, RIO, SCCO, VALE, STLD, CLF, ALB, MP, ATI]

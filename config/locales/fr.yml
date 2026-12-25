@@ -271,6 +271,7 @@ fr:
       pairs:
         title: "Comparer %{symbol}"
         choose: "Comparer avec une autre action ou un autre ETF"
+        group: "Classement : %{name}"
       related:
         title: "Instruments associés"
       symbol_label: "Symbole :"

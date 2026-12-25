@@ -4,7 +4,7 @@
   <h1 class="text-2xl font-bold"><%= t("sectors.title", year: @page.year) %></h1>
   <% if @page.rows.any? %>
     <p class="text-muted text-sm mt-1"><%= group_prices_note(@page) %></p>
-    <p class="mt-2"><%= link_to t("sectors.today"), current_markets_path(anchor: "sectors") %></p>
+    <p class="mt-2"><%= link_to t("sectors.today"), current_markets_path(anchor: "sectors") %> · <%= link_to t("stock_groups.nav"), stock_groups_path %></p>
     <% if @page.summary? %>
       <p class="mt-4" id="group_summary"><%= render @page.summary, page: @page %></p>
     <% end %>

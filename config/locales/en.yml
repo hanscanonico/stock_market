@@ -232,6 +232,7 @@ en:
       pairs:
         title: "Compare %{symbol}"
         choose: "Compare with another stock or ETF"
+        group: "Ranking: %{name}"
       related:
         title: "Related instruments"
       symbol_label: "Symbol:"

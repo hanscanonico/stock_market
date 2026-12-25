@@ -10,6 +10,8 @@ class StockGroup
   def self.all = ALL.values
   def self.find(slug) = ALL.fetch(slug) { raise ActiveRecord::RecordNotFound, "No group of stocks called #{slug}" }
 
+  def self.with(symbol) = all.select { |group| group.symbols.include?(symbol) }
+
   def initialize(slug, symbols)
     @slug = slug
     @symbols = symbols.freeze

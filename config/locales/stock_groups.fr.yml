@@ -12,12 +12,12 @@ fr:
       other: "l'action médiane de %{count} de ces %{total} groupes a battu le S&P 500"
     llms_txt:
       title: "Actions américaines par secteur d'activité et par thème"
-      description: "Quels secteurs américains se portent bien : 14 groupes, des semi-conducteurs et des banques au spatial et aux cryptomonnaies, classés par performance médiane de leurs actions, avec le cours actuel de chacune."
+      description: "Quels secteurs américains se portent bien : des groupes d'actions, des semi-conducteurs et des banques au spatial et aux cryptomonnaies, classés par performance médiane de leurs actions, avec le cours actuel de chacune."
     leaders:
       one: "%{symbols} et %{count} autre"
       other: "%{symbols} et %{count} autres"
     seo:
-      title: "Actions américaines par secteur : puces, banques, spatial, crypto"
+      title: "Actions américaines par secteur : IA, puces, banques, spatial, crypto"
       description: "Les secteurs américains classés par performance médiane de leurs actions, des semi-conducteurs au spatial, avec les actions de chacun et leur cours du jour."
     show:
       title: "%{name} aujourd'hui"
@@ -79,3 +79,45 @@ fr:
       chinese_companies:
         name: "Actions chinoises cotées aux États-Unis"
         members: "Des entreprises dont l'activité est en Chine et dont l'action est cotée à New York, en dollars."
+      artificial_intelligence:
+        name: "Actions de l'intelligence artificielle"
+        members: "Des entreprises qui vendent ce dont l'intelligence artificielle a besoin : puces, mémoires, serveurs, réseaux et centres de données, ou qui créent les modèles et les logiciels eux-mêmes."
+      software:
+        name: "Actions des éditeurs de logiciels"
+        members: "Des entreprises qui vendent des logiciels, le plus souvent par abonnement, aux entreprises ou au public."
+      payments:
+        name: "Actions du secteur des paiements"
+        members: "Des réseaux et des émetteurs de cartes, et des entreprises qui traitent les paiements des commerces et des banques."
+      insurance:
+        name: "Actions des assureurs"
+        members: "Des entreprises qui assurent logements, voitures et entreprises, ou proposent de l'assurance vie. Les assureurs santé américains ont leur propre groupe."
+      health_insurers:
+        name: "Actions des assureurs santé américains"
+        members: "Des entreprises américaines qui assurent les dépenses de santé, pour des employeurs, des familles, Medicare ou Medicaid. CVS a aussi des pharmacies."
+      medical_devices:
+        name: "Actions des dispositifs médicaux"
+        members: "Des entreprises qui fabriquent des implants, des instruments, des scanners et d'autres équipements pour les patients et les hôpitaux."
+      utilities:
+        name: "Actions des services aux collectivités"
+        members: "Des entreprises qui produisent ou distribuent l'électricité, le gaz et l'eau."
+      real_estate:
+        name: "Foncières cotées américaines (REIT)"
+        members: "Des REIT, des sociétés foncières qui possèdent entrepôts, pylônes, logements, commerces, bureaux et autres biens, et versent la plus grande partie de leur revenu en dividendes."
+      retailers:
+        name: "Actions de la distribution"
+        members: "Des chaînes de magasins et des sites qui vendent alimentation, vêtements, outils, voitures et tout le reste."
+      food_and_drinks:
+        name: "Actions de l'agroalimentaire et des boissons"
+        members: "Des fabricants d'aliments et de boissons, des sodas et des en-cas à la bière et aux spiritueux, et des négociants qui transforment les récoltes."
+      clothing_and_shoes:
+        name: "Actions de l'habillement et de la chaussure"
+        members: "Des marques de vêtements, de chaussures et de sacs."
+      railroads_and_freight:
+        name: "Actions du fret et des chemins de fer"
+        members: "Des compagnies de chemin de fer, des transporteurs routiers, des livreurs de colis et des courtiers en fret d'Amérique du Nord."
+      casinos_and_sports_betting:
+        name: "Actions des casinos et des paris sportifs"
+        members: "Des propriétaires de casinos aux États-Unis et en Asie, et des entreprises de paris sportifs en ligne."
+      metals:
+        name: "Actions des mines et des métaux"
+        members: "Des producteurs d'acier, de cuivre, de minerai de fer, de lithium, de titane et de terres rares. Les mines d'or et d'argent ont leur propre groupe."

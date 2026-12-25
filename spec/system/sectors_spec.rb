@@ -77,6 +77,7 @@ RSpec.describe "S&P 500 sectors" do
 
       expect(page).to have_text("Les neuf premiers fonds datent de décembre 1998.").and have_text("Ces classements décrivent le passé")
 
+      expect(page).to have_link("Actions américaines par secteur d'activité", href: "/fr/stocks")
       click_link "Leurs variations du jour"
       expect(page).to have_current_path("/fr/markets-today", ignore_query: true)
       click_link "Leurs performances sur 1, 5 et 10 ans"

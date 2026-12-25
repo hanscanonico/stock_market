@@ -127,6 +127,9 @@
         <% @show.popular_pairs.each do |pair| %>
           <li><%= link_to t("compare.show.title", first: pair.first, second: pair.second), comparison_path(pair), class: "instrument-link" %></li>
         <% end %>
+        <% @show.stock_groups.each do |group| %>
+          <li><%= link_to t("assets.show.pairs.group", name: group.name), stock_group_path(group), class: "instrument-link" %></li>
+        <% end %>
         <li><%= link_to t("assets.show.pairs.choose"), comparisons_path(first: @show.asset.symbol), class: "instrument-link" %></li>
       </ul>
     </section>
