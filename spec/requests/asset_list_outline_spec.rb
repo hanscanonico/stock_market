@@ -12,9 +12,21 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
 
   def current_category = response.parsed_body.css(".category-pill[aria-current=true]").map(&:text)
 
-  it "starts with the title of the page, in the language of the page", :aggregate_failures do
+  it "tells more in the tab than in the heading of the whole list", :aggregate_failures do
     expect(headings("/instruments")).to eq([%w[h1 Assets]])
-    expect(headings("/fr/instruments?category=stock")).to eq([%w[h1 Actifs]])
+    expect(response.parsed_body.at_css("title").text).to eq("Stock, ETF, crypto and forex prices | VantageLedger")
+  end
+
+  { "/instruments?category=stock" => "Stock prices", "/instruments?category=interest_rate" => "US Treasury yields",
+    "/fr/instruments?category=stock" => "Cours des actions", "/instruments?search=nvidia" => "1 result for “nvidia”" }.each do |path, name|
+    it "names #{path} in its heading and in the tab", :aggregate_failures do
+      expect(headings(path)).to eq([["h1", name]])
+      expect(response.parsed_body.at_css("title").text).to eq("#{name} | VantageLedger")
+    end
+  end
+
+  it "has a heading for each category" do
+    expect(I18n.t("assets.index.headings").keys.map(&:to_s)).to contain_exactly("all", *Asset::CATEGORIES)
   end
 
   it "says what a search finds, and offers a close name for one that finds nothing", :aggregate_failures do

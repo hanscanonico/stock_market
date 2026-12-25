@@ -91,7 +91,7 @@ RSpec.describe "The order of the instrument list" do
       click_link "2"
       expect(symbols.last).to eq("FUND")
       expect(page).to have_css(".pagy-items-form input[name='sort'][value='falls']", visible: :all)
-      click_link "ETFs"
+      within(".category-pills") { click_link "ETF" }
       expect(page).to have_css("h1", text: /1 résultat pour «.name.»/).and have_css("th[aria-sort='ascending']", text: "1 jour")
 
       click_link "Afficher tous les actifs"
@@ -116,21 +116,22 @@ RSpec.describe "The order of the instrument list" do
 
       expect(page).to have_css("tbody tr:first-child", text: "FUND").and have_no_css(".home-hero")
       expect(page).to have_current_path("/instruments?sort=rises")
-      expect(page).to have_title(I18n.t("seo.instruments.title"))
+      expect(page).to have_title("Stock, ETF, crypto and forex prices | VantageLedger")
     end
 
-    it "keeps the order, the address and the title from one category to another and back", :aggregate_failures do
+    it "keeps the order from one category to another and back, under the title and the address of each", :aggregate_failures do
       visit "/instruments"
       wait_for_turbo { click_link "Biggest gains" }
-      expect(page).to have_css("th[aria-sort='descending']").and have_title(I18n.t("seo.instruments.title"))
-
       wait_for_turbo { click_link "Stocks" }
-      expect(page).to have_css("tbody tr:first-child", text: "CCC")
+      expect(page).to have_css("tbody tr:first-child", text: "CCC").and have_title("Stock prices | VantageLedger")
       expect(page).to have_current_path("/instruments?category=stock&sort=rises")
 
+      wait_for_turbo { within(".category-pills") { click_link "ETFs" } }
+      expect(page).to have_css("tbody tr", count: 1, text: "FUND").and have_title("ETF prices | VantageLedger")
+
       page.go_back
-      expect(page).to have_css("tbody tr:first-child", text: "FUND")
-      expect(page).to have_current_path("/instruments?sort=rises")
+      expect(page).to have_css("tbody tr:first-child", text: "CCC").and have_title("Stock prices | VantageLedger")
+      expect(page).to have_current_path("/instruments?category=stock&sort=rises")
     end
 
     it "leaves the keyboard focus where it was, or on the first order after a change of page", :aggregate_failures do

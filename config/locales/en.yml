@@ -9,7 +9,7 @@ en:
       title: "Email alerts and screens for US stocks"
       description: "Get an email when a US stock reaches your price, or meets a condition on its RSI, MACD or moving averages, on daily closing prices or during the session."
     instruments:
-      title: "Financial Instruments"
+      title: "Stock, ETF, crypto and forex prices"
       description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open."
     asset:
       title:
@@ -193,6 +193,16 @@ en:
   assets:
     index:
       most_traded: "The most traded stocks, ETFs and crypto"
+      headings:
+        all: "Assets"
+        stock: "Stock prices"
+        index: "Stock market indices"
+        crypto: "Crypto prices"
+        foreign_exchange: "Exchange rates"
+        commodity: "Commodity prices"
+        interest_rate: "US Treasury yields"
+        etf: "ETF prices"
+      numbered: "%{title}, page %{number}"
       results:
         zero: "No results for “%{query}”"
         one: "%{count} result for “%{query}”"

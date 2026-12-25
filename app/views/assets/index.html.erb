@@ -20,16 +20,17 @@
         turbo_action: "advance", controller: "keep-focus",
         action: "turbo:before-frame-render->keep-focus#keep"
       } do %>
-    <div class="asset-dashboard-head">
+    <%= tag.div(class: "asset-dashboard-head",
+                data: { controller: "page-title", page_title_text_value: content_for(:title) }) do %>
       <% if @hero %>
         <h2><%= t("assets.index.most_traded") %></h2>
-      <% elsif @page.query %>
-        <h1><%= t("assets.index.results", count: @page.pagy.count, query: @page.query) %></h1>
-        <%= link_to t("assets.index.show_all"), instruments_path, class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
       <% else %>
-        <h1><%= t("nav.assets") %></h1>
+        <h1><%= list_heading(@page) %></h1>
       <% end %>
-    </div>
+      <% if @page.query %>
+        <%= link_to t("assets.index.show_all"), instruments_path, class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
+      <% end %>
+    <% end %>
 
     <div class="list-controls">
       <%= render "shared/category_pills",
