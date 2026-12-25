@@ -3,7 +3,11 @@
 module PriceAlertsHelper
   SYMBOLS_IN_SUBJECT = 3
 
-  def price_alert_price(alert) = instrument_price(alert.asset, alert.price)
+  # A level set while the price was under a dollar has four decimals, on either side of it.
+  def price_alert_price(alert)
+    whole_cents = alert.price == alert.price.round(2)
+    instrument_price(alert.asset, alert.price, scale: whole_cents ? alert.price : alert.price % 1)
+  end
 
   def price_alert_condition(alert)
     t("price_alerts.condition.#{alert.direction}", price: price_alert_price(alert))
@@ -23,16 +27,18 @@ module PriceAlertsHelper
   end
 
   def price_alert_levels(live)
-    return [] if live.price.nil?
+    live.price ? PriceAlerts::Levels.build(live, decimals: price_decimals(live.asset, live.price)) : []
+  end
 
-    PriceAlerts::Levels.new(live, decimals: price_decimals(live.asset, live.price)).all
+  def price_alert_closes_note(live, levels)
+    t("price_alerts.levels.#{closes_key(live.asset)}") unless levels.all? { |level| level.kind == :step }
   end
 
   def price_alert_level_link(live, level)
     text = t("price_alerts.levels.text", name: price_alert_level_name(live.asset, level),
                                          price: instrument_price(live.asset, level.price, scale: live.price))
     link_to text, new_price_alert_path(asset_id: live.asset.id, price: level.price),
-            class: "btn btn-outline btn-sm", data: { turbo_frame: "price_alert_price_field" }
+            class: "btn btn-outline btn-sm", data: { turbo_frame: "price_alert_price_field", turbo_prefetch: false }
   end
 
   def price_alert_outcome(alert)

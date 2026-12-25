@@ -19,7 +19,7 @@ RSpec.describe PriceAlerts::Levels do
 
   def levels(asset, decimals: 2)
     live = LiveQuotes::InstrumentPrice.build(asset: asset)
-    described_class.new(live, decimals: decimals).all.map { |level| [level.step || level.kind, level.price] }
+    described_class.build(live, decimals: decimals).map { |level| [level.step || level.kind, level.price] }
   end
 
   let(:share) { create(:stock, symbol: "AAPL") }
@@ -54,7 +54,12 @@ RSpec.describe PriceAlerts::Levels do
     expect(levels(rate)).to eq([[:record, 5.0], [:year_high, 4.0], [0.5, 3.5], [0.25, 3.25], [-0.25, 2.75], [-0.5, 2.5], [:year_low, 2.0]])
 
     seed(pair = create(:foreign_exchange, symbol: "EURUSD=X"), scale: 0.0036)
-    expect(levels(pair, decimals: 4).map(&:first)).to eq([:record, :year_high, 2, 1, -1, -2, :year_low])
+    expect(levels(pair, decimals: 4)).to eq([[:year_high, 1.44], [2, 1.1016], [1, 1.0908], [-1, 1.0692], [-2, 1.0584], [:year_low, 0.72]])
+  end
+
+  it "calls no close of a commodity its record, as the first ones are missing" do
+    seed(gold = create(:commodity, symbol: "GC=F"))
+    expect(levels(gold).map(&:first)).to eq([:year_high, 10, 5, -5, -10, :year_low])
   end
 
   it "has none without a price, and only steps with a short history", :aggregate_failures do
@@ -64,5 +69,16 @@ RSpec.describe PriceAlerts::Levels do
 
     expect(levels(share, decimals: 4)).to eq([[10, 0.022], [5, 0.021], [-5, 0.019], [-10, 0.018]])
     expect(levels(share)).to be_empty
+  end
+
+  it "leaves out a step that the last decimal can't hold", :aggregate_failures do
+    { 0.0006 => [], 0.0011 => [[10, 0.0012], [-10, 0.001]], 0.00118 => [[10, 0.0013]] }.each do |price, steps|
+      coin = create(:crypto)
+      seed_asset_values(coin, [Date.new(2026, 12, 21), Date.new(2026, 12, 22)]) { { close: price } }
+      coin.refresh_price_cache!
+      publish(live_quote(coin.symbol, price: price, previous_close: price))
+
+      expect(levels(coin, decimals: 4)).to eq(steps)
+    end
   end
 end

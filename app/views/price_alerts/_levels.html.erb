@@ -8,4 +8,7 @@
       <%= price_alert_level_link(live, level) %>
     <% end %>
   </div>
+  <% if (note = price_alert_closes_note(live, levels)) %>
+    <p class="text-muted text-sm mt-2 mb-0"><%= note %></p>
+  <% end %>
 </div>

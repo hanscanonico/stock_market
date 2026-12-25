@@ -43,6 +43,47 @@ RSpec.describe "Price alerts" do
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([["AAPL"]])
     end
 
+    it "suggests levels in the decimals of the price, and confirms the one chosen", :aggregate_failures do
+      publish(live_quote("AAPL", price: 0.9996, previous_close: 0.99))
+      get new_price_alert_path(asset_id: apple.id)
+      link = response.parsed_body.at_css("#price_alert_levels a")
+      expect([link.text, link["href"]]).to eq(["+10%: $1.0996", new_price_alert_path(asset_id: apple.id, price: 1.0996)])
+
+      set("1.0996")
+      expect(flash[:notice]).to eq("Alert on. We'll email you when Apple Inc. rises to $1.0996.")
+    end
+
+    it "suggests steps in points for a rate, in French too", :aggregate_failures do
+      rate = create(:interest_rate, symbol: "^TNX")
+      seed_asset_values(rate, [Date.new(2026, 12, 21), Date.new(2026, 12, 22)]) { { close: 4.1 } }
+      rate.refresh_price_cache!
+      user.update!(locale: "fr")
+      get new_price_alert_path(asset_id: rate.id)
+
+      expect(response.parsed_body.css("#price_alert_levels a").map { |link| link.text.squish })
+        .to eq(["+0.50 pt : 4.60%", "+0.25 pt : 4.35%", "-0.25 pt : 3.85%", "-0.50 pt : 3.60%"])
+    end
+
+    it "says what the highs and lows are, only once there is one", :aggregate_failures do
+      get new_price_alert_path(asset_id: apple.id)
+      expect(page_text).to include("Suggested levels:")
+      expect(page_text).not_to include("Highs and lows")
+
+      seed_asset_values(apple, (1..400).map { |ago| Date.new(2026, 12, 20) - ago }) { { close: 400 } }
+      apple.touch
+      get new_price_alert_path(asset_id: apple.id)
+      expect(page_text).to include("Record close: $400.00", "Highs and lows are daily closes, adjusted for splits and dividends.")
+    end
+
+    it "refreshes the levels for its form alone", :aggregate_failures do
+      publish(live_quote("AAPL", price: 352.0, previous_close: 341.0))
+      get live_prices_path(symbols: "AAPL", levels: true)
+      expect(response.body).to include('target="price_alert_levels"', "+10%: $387.20")
+
+      get live_prices_path(symbols: "AAPL")
+      expect(response.body).not_to include("price_alert_levels")
+    end
+
     it "leaves out the price outside the session, which an alert doesn't look at", :aggregate_failures do
       travel_to Time.utc(2026, 12, 23, 23)
       publish(live_quote("AAPL", price: 341.0, at: 2.hours.ago, opens_at: 8.hours.ago, closes_at: 2.hours.ago,

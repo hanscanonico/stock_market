@@ -11,11 +11,13 @@ en:
       price: "Price to reach"
       hint: "In the asset's own currency, with a point for decimals."
     levels:
-      title: "Fill in a level:"
+      title: "Suggested levels:"
       text: "%{name}: %{price}"
       record: "Record close"
       year_high: "52-week high"
       year_low: "52-week low"
+      closes: "Highs and lows are daily closes."
+      adjusted_closes: "Highs and lows are daily closes, adjusted for splits and dividends."
     condition:
       rise: "rises to %{price}"
       fall: "falls to %{price}"

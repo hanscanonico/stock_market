@@ -11,11 +11,13 @@ fr:
       price: "Prix à atteindre"
       hint: "Dans la devise de l'actif, avec un point pour les décimales."
     levels:
-      title: "Remplir avec un niveau\_:"
+      title: "Niveaux suggérés\_:"
       text: "%{name}\_: %{price}"
       record: "Clôture record"
       year_high: "Plus haut sur un an"
       year_low: "Plus bas sur un an"
+      closes: "Les plus hauts et plus bas sont des clôtures quotidiennes."
+      adjusted_closes: "Les plus hauts et plus bas sont des clôtures quotidiennes, ajustées des divisions d'actions et des dividendes."
     condition:
       rise: "monte à %{price}"
       fall: "descend à %{price}"
