@@ -10,14 +10,14 @@ module Assets
     RECENT_YEARS = 20
     # The last month of each six-month half.
     HALVES = { november_to_april: 4, may_to_october: 10 }.freeze
-    RALLY_SESSIONS = { december: 5, january: 2 }.freeze
     # No complete window spans more days, from the close before it to its last session.
     RALLY_DAYS = 14
     # The CAC 40's prices lack sessions at the turn of several years up to 2015.
     WINTERS = 10
 
     Row = Data.define(:all_years, :recent_years)
-    Result = Data.define(:first_month, :last_month, :months, :halves, :rallies)
+    Result = Data.define(:last_date, :first_month, :last_month, :months, :halves, :rallies, :month_under_way,
+                         :rally_under_way)
 
     def initialize(symbol:)
       @symbol = symbol
@@ -36,10 +36,11 @@ module Assets
       @closes = month_ends(bars)
       return if @closes.size <= 12
 
-      Result.new(first_month: @closes.keys.second, last_month: @closes.keys.last,
+      Result.new(last_date: bars.last.first, first_month: @closes.keys.second, last_month: @closes.keys.last,
                  months: (1..12).index_with { |month| row(changes_to(month, 1)) },
                  halves: HALVES.transform_values { |month| row(changes_to(month, 6)) },
-                 rallies: rallies)
+                 rallies: rallies, month_under_way: month_under_way(bars),
+                 rally_under_way: SessionWindow.year_end_rally(@symbol, bars.last.first)&.under_way(bars))
     end
 
     def changes_to(last_month, length)
@@ -58,8 +59,8 @@ module Assets
     end
 
     def rally(december)
-      from = @sessions[december][-RALLY_SESSIONS[:december] - 1]
-      to = @sessions.fetch(december >> 1, [])[RALLY_SESSIONS[:january] - 1]
+      from = @sessions[december][-SessionWindow::RALLY[:december] - 1]
+      to = @sessions.fetch(december >> 1, [])[SessionWindow::RALLY[:january] - 1]
       change(from.last, to.last) if from && to && to.first - from.first <= RALLY_DAYS
     end
 

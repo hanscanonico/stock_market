@@ -15,7 +15,8 @@ module Assets
     Sign = Data.define(:change, :rest)
     Year = Data.define(:year, :first_sessions, :january, :total)
     Record = Data.define(:up, :down, :any)
-    Result = Data.define(:last_date, :years, :first_sessions, :january)
+    # +under_way+ holds the first sessions of the year and its January until they are over.
+    Result = Data.define(:last_date, :years, :first_sessions, :january, :under_way)
 
     def initialize(symbol:, since:)
       @symbol = symbol
@@ -38,7 +39,12 @@ module Assets
 
       Result.new(last_date: bars.last.first, years: years,
                  first_sessions: record(years.filter_map(&:first_sessions)),
-                 january: record(years.filter_map(&:january)))
+                 january: record(years.filter_map(&:january)),
+                 under_way: { first_sessions: first_sessions_under_way(bars), january: month_under_way(bars) })
+    end
+
+    def first_sessions_under_way(bars)
+      SessionWindow.start_of_year(@symbol, bars.last.first, sessions: FIRST_SESSIONS)&.under_way(bars)
     end
 
     def build_year(year)

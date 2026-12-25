@@ -1,0 +1,6 @@
+<%# locals: (index:, live:) %>
+<% if (start = index.first_sessions_so_far(live)) %>
+  <p class="mt-2"><%= first_sessions_so_far_text(index.result.under_way[:first_sessions], start) %></p>
+<% elsif (january = index.january_so_far(live)) %>
+  <p class="mt-2"><%= month_so_far_text(january) %></p>
+<% end %>

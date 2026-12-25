@@ -5,8 +5,12 @@ module JanuaryBarometersHelper
     parts = index.known_signs.map do |sign|
       t("january_barometers.latest.#{sign}.known", change: article_percent(index.latest.public_send(sign).change))
     end
-    parts << t("january_barometers.latest.#{index.pending_sign}.pending") if index.pending_sign
     t("january_barometers.latest.year", year: index.latest.year, signs: parts.join(", ")) if parts.any?
+  end
+
+  def first_sessions_so_far_text(period, so_far)
+    from, to = [period.first_day, period.last_day].map { |day| l(day, format: :session) }
+    t("january_barometers.start_so_far_html", year: period.last_day.year, from: from, to: to, **so_far_texts(so_far))
   end
 
   def january_answer_text(index)

@@ -35,7 +35,7 @@ RSpec.describe "January barometer" do
       within("main") { click_link "January barometer" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
-      expect(page).to have_text("2022: the first five sessions are not over yet. Closes up to Jan 5, 2022.")
+      expect(page).to have_text("First five sessions of 2022, from Jan 3, 2022 to Jan 7, 2022: 0.0% so far, at the close of Jan 5, 2022.")
       expect(page).to have_text("After a January that rose, the S&P 500 rose from February to December in 0% of years. " \
                                 "After a January that fell, in 100%. Over all years: 50%.")
       expect(rows.first(6)).to eq(["First 5 sessions up | 1 | 0% | −1.8%", "First 5 sessions down | 0 | — | —",
@@ -50,8 +50,8 @@ RSpec.describe "January barometer" do
       visit "/fr/january-barometer"
 
       expect(names).to eq(["CAC 40", "S&P 500"])
-      expect(page).to have_text("2022 : le chiffre de janvier arrive avec la première clôture de février. Clôtures jusqu'au 14 janvier 2022.")
-      expect(page).to have_text("2022 : 0,0 % sur les cinq premières séances, le chiffre de janvier arrive avec la première clôture de février.")
+      expect(page).to have_text("Janvier 2022 : 0,0 %, à la clôture du 14 janvier 2022.", count: 2, normalize_ws: true)
+      expect(page).to have_text("2022 : 0,0 % sur les cinq premières séances. Clôtures jusqu'au 14 janvier 2022.")
       expect(rows).to include("2021 | −10,0 % | +20,0 % | +8,0 %")
     end
 

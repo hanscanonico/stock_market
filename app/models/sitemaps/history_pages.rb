@@ -19,7 +19,7 @@ module Sitemaps
       "/best-and-worst-days" => [Extremes::IndexPage, "daily"],
       "/winning-and-losing-streaks" => [Streaks::IndexPage, "daily"],
       "/big-daily-moves" => [DailyMoves::IndexPage, "daily"],
-      "/returns-by-month" => [CalendarMonths::IndexPage, "monthly"],
+      "/returns-by-month" => [CalendarMonths::IndexPage, "daily"],
       "/returns-by-quarter" => [Quarters::IndexPage, "daily"],
       "/sell-in-may" => [HalfYears::IndexPage, "daily"],
       "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],

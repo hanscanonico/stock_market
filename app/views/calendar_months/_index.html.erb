@@ -1,4 +1,5 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <p class="mt-2"><strong><%= calendar_months_extremes_text(index) %></strong></p>
 <p class="mt-2">
   <%= t("calendar_months.period", from: l(index.first_month, format: "%B %Y"), to: l(index.last_month, format: "%B %Y")) %>

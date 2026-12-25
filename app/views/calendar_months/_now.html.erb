@@ -1,0 +1,7 @@
+<%# locals: (index:, live:) %>
+<% if (month = index.month_so_far(live)) %>
+  <p class="mt-2"><%= month_so_far_text(month) %></p>
+<% end %>
+<% if (rally = index.rally_so_far(live)) %>
+  <p class="mt-2"><%= rally_so_far_text(index.result.rally_under_way, rally) %></p>
+<% end %>

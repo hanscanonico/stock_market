@@ -21,6 +21,9 @@ class ExchangeSession
       new(date, holiday: (today...date).find { |day| self::HOLIDAYS.key?(day) }) if date
     end
 
+    # None past the known calendar.
+    def trading_days(days) = days.select { |day| day <= self::LAST_KNOWN_DAY && trading_day?(day) }
+
     private
 
     def trading_day?(day) = day.on_weekday? && !self::HOLIDAYS.key?(day)

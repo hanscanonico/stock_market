@@ -109,7 +109,7 @@ RSpec.describe CachedRead do
     end
   end
 
-  context "with an entry stored before a deploy changed its members" do
+  context "with an entry stored before a deploy changed or removed its class" do
     let(:harness_class) do
       Class.new do
         include CachedRead
@@ -131,6 +131,12 @@ RSpec.describe CachedRead do
 
       expect(harness.run { fresh }).to eq(fresh)
       expect(harness.run { raise "computed again" }).to eq(fresh)
+    end
+
+    it "recomputes it once its class is gone" do
+      hide_const("CachedShape")
+
+      expect(harness.run { "fresh" }).to eq("fresh")
     end
 
     it "lets through a TypeError of the computation itself" do
