@@ -7,13 +7,13 @@ fr:
     failure:
       already_authenticated: "Vous êtes déjà connecté."
       inactive: "Votre compte n'est pas encore activé."
-      invalid: "%{authentication_keys} ou mot de passe invalide."
-      locked: "Votre compte est verrouillé."
-      last_attempt: "Il vous reste une tentative avant que votre compte soit verrouillé."
-      not_found_in_database: "%{authentication_keys} ou mot de passe invalide."
+      invalid: "E-mail ou mot de passe incorrect."
+      locked: "Votre compte est bloqué après trop de tentatives échouées. Ouvrez le lien que nous vous avons envoyé, ou réessayez plus tard."
+      last_attempt: "Il vous reste une tentative avant que votre compte soit bloqué."
+      not_found_in_database: "E-mail ou mot de passe incorrect."
       timeout: "Votre session a expiré. Veuillez vous reconnecter pour continuer."
       unauthenticated: "Vous devez vous connecter ou vous inscrire pour continuer."
-      unconfirmed: "Vous devez confirmer votre adresse e-mail avant de continuer."
+      unconfirmed: "Confirmez d'abord votre adresse e-mail : ouvrez le lien que nous vous avons envoyé."
     mailer:
       confirmation_instructions:
         subject: "Confirmez votre adresse e-mail"
@@ -53,7 +53,7 @@ fr:
       destroyed: "Votre compte est supprimé, avec tout ce qu'il contenait."
       signed_up: "Bienvenue ! Votre inscription a été effectuée avec succès."
       signed_up_but_inactive: "Votre inscription a été effectuée avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte n'est pas encore activé."
-      signed_up_but_locked: "Votre inscription a été effectuée avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est verrouillé."
+      signed_up_but_locked: "Votre inscription a été effectuée avec succès. Cependant, nous n'avons pas pu vous connecter car votre compte est bloqué."
       signed_up_but_unconfirmed: "Nous avons envoyé un lien à %{email}. Ouvrez-le pour activer votre compte. Si vous ne voyez pas l'e-mail, vérifiez votre dossier spam."
       update_needs_confirmation: "Vos modifications sont enregistrées. Pour passer à %{email}, ouvrez le lien envoyé à cette adresse."
       updated: "Votre compte a été mis à jour avec succès."
@@ -63,13 +63,13 @@ fr:
       signed_out: "Déconnecté avec succès."
       already_signed_out: "Déconnecté avec succès."
     unlocks:
-      send_instructions: "Nous vous avons envoyé un lien pour déverrouiller votre compte. Si vous ne voyez pas l'e-mail, vérifiez votre dossier spam."
-      send_paranoid_instructions: "Si votre compte existe, vous allez recevoir un e-mail avec les instructions pour le déverrouiller dans quelques minutes."
-      unlocked: "Votre compte a été déverrouillé avec succès. Veuillez vous connecter pour continuer."
+      send_instructions: "Nous vous avons envoyé un lien pour débloquer votre compte. Si vous ne voyez pas l'e-mail, vérifiez votre dossier spam."
+      send_paranoid_instructions: "Si votre compte existe, vous allez recevoir un e-mail avec les instructions pour le débloquer dans quelques minutes."
+      unlocked: "Votre compte est débloqué. Connectez-vous pour continuer."
   errors:
     messages:
       already_confirmed: "Cet e-mail est déjà confirmé. Vous pouvez vous connecter."
       confirmation_period_expired: "Cet e-mail devait être confirmé sous %{period}. Demandez un nouveau lien."
       expired: "Ce lien n'est plus valable. Demandez-en un nouveau."
       not_found: "non trouvé"
-      not_locked: "Ce compte n'est pas verrouillé. Vous pouvez vous connecter."
+      not_locked: "Ce compte n'est pas bloqué. Vous pouvez vous connecter."

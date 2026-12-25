@@ -1,0 +1,15 @@
+<%# locals: (title:, subtitle:, url:, email: resource.email) %>
+<%= render layout: "devise/shared/card", locals: { title: title, subtitle: subtitle } do %>
+  <%= form_with_errors(model: resource, scope: resource_name, url: url, method: :post, class: "auth-form") do |f| %>
+    <div class="form-group">
+      <%= f.label :email, class: "form-label" %>
+      <%= f.email_field :email, value: email, required: true, autofocus: true, autocomplete: "email", class: "form-input", placeholder: t("devise.shared.placeholders.email") %>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit t("devise.shared.email_me_a_link"), class: "btn btn-primary btn-block" %>
+    </div>
+  <% end %>
+
+  <p class="auth-links"><%= account_or_sign_in_link %></p>
+<% end %>

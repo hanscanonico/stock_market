@@ -25,6 +25,9 @@
 
 .check-field > :not(input) { grid-column: 2; }
 
+/* The middle of the box on the middle of the label's first line. */
+.check-field > input { margin-top: calc(var(--space-1) / 2); }
+
 .check-field > [type="checkbox"]:not(:checked) ~ .check-field-more { display: none; }
 
 .check-field-more {
