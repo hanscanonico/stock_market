@@ -44,7 +44,7 @@ module Users
       return unless SignupBotTrap.tripped?(params)
 
       Rails.logger.info("Dropped bot signup from #{request.remote_ip}")
-      build_resource(sign_up_params)
+      build_resource(sign_up_params.slice(:email))
       resource.validate
       set_flash_message!(:notice, :signed_up_but_unconfirmed)
       redirect_to root_path

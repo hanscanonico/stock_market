@@ -97,8 +97,7 @@ RSpec.describe "Google sign-in" do
       expect(page).to have_text("We emailed you a link to choose a password.")
       expect(user.reload).to be_google_connected
 
-      link = Capybara.string(ActionMailer::Base.deliveries.sole.body.decoded).find("a[href*='reset_password_token']")[:href]
-      visit URI(link).request_uri
+      visit_link_of_last_email
       expect(page).to have_text("Choose a new password for ada@example.com").and have_text("This account signs in with Google.")
       fill_in "New password", with: "new-password-1"
       click_button "Change my password"

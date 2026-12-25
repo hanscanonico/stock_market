@@ -36,8 +36,7 @@ RSpec.describe "A stranger buying Pro through the Alpha Arena" do
   end
 
   def confirm_from_the_email
-    link = Capybara.string(ActionMailer::Base.deliveries.last.body.decoded).find("a[href*='confirmation_token']")[:href]
-    visit URI(link).request_uri
+    visit_link_of_last_email
     fill_in "user_email", with: email
     fill_in "user_password", with: password
     click_button I18n.t("devise.sessions.new.sign_in_button")
