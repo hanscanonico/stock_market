@@ -193,6 +193,20 @@ RSpec.describe IndicatorAlert do
       )
     end
 
+    it "takes a blank for nothing, as a form without JavaScript sends both sides" do
+      alert.change("indicator_kind" => "rsi", "period" => "14", "output" => "value", "comparator" => "crosses_above", "threshold" => "70.0",
+                   "compare_kind" => "", "compare_period" => "", "compare_output" => "")
+      expect(alert.reload).to have_attributes(last_value: 71, compare_kind: nil, compare_output: nil)
+    end
+
+    it "doesn't go off at a price of the session once it is checked on closes only" do
+      stale = described_class.find(alert.id)
+      stale.update_columns(last_triggered_at: nil, last_triggered_bar_on: nil)
+      alert.change(alert.condition)
+
+      expect(stale.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: Date.current, value: 71))).to be(false)
+    end
+
     it "stays in its cooldown with the same condition", :aggregate_failures do
       same = { "indicator_kind" => "rsi", "period" => "14", "output" => "value", "comparator" => "crosses_above", "threshold" => "70" }
       expect(alert.change(same.merge("cooldown_hours" => "72"))).to be(true)

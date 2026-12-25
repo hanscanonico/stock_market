@@ -22,6 +22,7 @@
     <%= render "asset_field", f: f, asset_id: indicator_alert.asset_id %>
   <% else %>
     <%= f.hidden_field :asset_id, id: nil %>
+    <%= hidden_field_tag :alert_id, indicator_alert.id, id: nil %>
   <% end %>
 
   <%= render "shared/indicator_criteria_fields",

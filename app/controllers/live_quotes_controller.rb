@@ -51,7 +51,8 @@ class LiveQuotesController < ApplicationController
   # The indicators of an alert still being filled in, at the newest price.
   def alert_preview
     alert = IndicatorAlert.new(params.permit(:asset_id, *ScreenerCriteria.attribute_names.map(&:to_sym)))
-    @preview = IndicatorAlerts::Preview.build(alert)
+    saved = current_user.indicator_alerts.find_by(id: params[:alert_id].to_s)
+    @preview = IndicatorAlerts::Preview.build(alert, saved: saved)
     @list = @preview.list
     answer_with(@list)
   end

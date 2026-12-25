@@ -408,6 +408,7 @@ RSpec.describe "IndicatorAlerts" do
     end
 
     it "takes the new condition, on the same asset, with the free alert in use", :aggregate_failures do
+      user.free!
       patch indicator_alert_path(alert), params: { indicator_alert: form.merge(asset_id: create(:stock).id) }
 
       expect(response).to redirect_to(indicator_alerts_path)
@@ -419,7 +420,7 @@ RSpec.describe "IndicatorAlerts" do
       alert.update_columns(active: false)
       patch indicator_alert_path(alert), params: { indicator_alert: form }
 
-      expect(flash[:notice]).to eq("Saved. The alert is still paused.")
+      expect(flash[:notice]).to eq(%(Saved. The alert is paused: "Resume" turns it back on.))
       expect(alert.reload).to have_attributes(indicator_kind: "sma", active: false)
     end
 

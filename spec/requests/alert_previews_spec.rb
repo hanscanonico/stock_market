@@ -81,6 +81,44 @@ RSpec.describe "The preview of an indicator alert" do
     end
   end
 
+  describe "an alert being changed" do
+    let(:already) { "This is already the case" }
+    let(:saved) { create(:indicator_alert, **sma.except(:asset_id), comparator: "is_below", user: user, asset: apple) }
+
+    # On the page as it opens, once its price is refreshed, and for the form as it is filled in.
+    def edited(**)
+      get edit_indicator_alert_path(saved)
+      first = response.parsed_body.at_css("#alert_preview")
+      address = first.at_css("#live_list")["data-live-quotes-url-value"]
+      publish(live_quote("AAPL", price: 90.0, previous_close: 90.0))
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      refreshed = response.parsed_body.at_css("turbo-stream[target=alert_preview_state] template")
+      get preview_indicator_alerts_path(alert_id: saved.id, indicator_alert: sma.merge(comparator: "is_below", **))
+      [first, refreshed, response.parsed_body].map { it.text.include?(already) }
+    end
+
+    it "says that it holds already while the alert waits for it" do
+      expect(edited).to eq([true, true, true])
+    end
+
+    it "says nothing of the next check once it has gone off for it, unless the condition is another", :aggregate_failures do
+      saved.update_columns(last_triggered_at: 1.hour.ago, last_triggered_bar_on: Date.new(2026, 12, 22))
+      expect(edited).to eq([false, false, false])
+      expect(edited(threshold: 101)).to eq([false, false, true])
+    end
+
+    it "says nothing of the next check while it is paused" do
+      saved.update_columns(active: false)
+      expect(edited(threshold: 101)).to eq([false, false, false])
+    end
+
+    it "leaves another member's alert out of it" do
+      others = create(:indicator_alert, active: false)
+      get preview_indicator_alerts_path(alert_id: others.id, indicator_alert: sma.merge(comparator: "is_below"))
+      expect(response.body).to include(already)
+    end
+  end
+
   it "counts nothing for an asset whose prices are old, which no alert looks at" do
     travel_to(Time.utc(2027, 3, 1, 17))
     expect(preview(comparator: "is_below")).to end_with("On Dec 22, 2026: SMA (2) at 90")

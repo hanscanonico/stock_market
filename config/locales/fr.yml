@@ -1439,7 +1439,7 @@ fr:
     flash:
       created: "Alerte créée."
       changed: "Alerte modifiée."
-      changed_while_paused: "Enregistré. L'alerte reste en pause."
+      changed_while_paused: "Enregistré. L'alerte est en pause : « Réactiver » la relance."
       deleted: "Alerte supprimée."
     last_triggered: "déclenchée il y a %{time}"
     metrics:

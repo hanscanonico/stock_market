@@ -34,7 +34,7 @@ class IndicatorAlertsController < ApplicationController
   def preview
     return head(:no_content) unless user_signed_in?
 
-    preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params))
+    preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params), saved: alert_named(:alert_id))
     render partial: "preview", locals: { preview: preview }, layout: false
   end
 
@@ -50,7 +50,7 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def update
-    return refuse_form(:edit) unless @indicator_alert.change(indicator_alert_params.except(:asset_id))
+    return refuse_form(:edit) unless @indicator_alert.change(indicator_alert_params.except(:asset_id, :params))
 
     notice = @indicator_alert.active? ? "alerts.flash.changed" : "alerts.flash.changed_while_paused"
     redirect_to indicator_alerts_path, notice: t(notice), status: :see_other
@@ -87,8 +87,10 @@ class IndicatorAlertsController < ApplicationController
 
   def fill_in_form
     @alertable_configs = IndicatorConfig::REGISTRY.values
-    @preview = IndicatorAlerts::Preview.build(@indicator_alert)
+    @preview = IndicatorAlerts::Preview.build(@indicator_alert, saved: alert_named(:id))
   end
+
+  def alert_named(param) = current_user.indicator_alerts.find_by(id: params[param].to_s)
 
   def refuse_form(page)
     @chosen_right_operand = params[:right_operand_type]

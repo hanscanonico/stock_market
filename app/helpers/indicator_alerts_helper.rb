@@ -25,8 +25,8 @@ module IndicatorAlertsHelper
   end
 
   def live_alert_preview_attributes(preview)
-    condition = preview.alert.attributes.slice("asset_id", *ScreenerCriteria.attribute_names).compact_blank
-    live_list_attributes(preview.list, url: live_alert_preview_path(condition))
+    condition = preview.alert.condition.merge(asset_id: preview.alert.asset_id, alert_id: preview.saved&.id)
+    live_list_attributes(preview.list, url: live_alert_preview_path(condition.compact_blank))
   end
 
   # Ends as the refresh of a list looks for it, and stays the alert's own.
