@@ -154,6 +154,15 @@ RSpec.describe "Price alerts" do
       expect(response.parsed_body.at_css(next_alert).text).to eq("Wait for another price")
     end
 
+    it "shows what Pro adds to a member without an alert left, rather than a form that refuses", :aggregate_failures do
+      create(:price_alert, user: user, asset: apple, price: 350, active: false, reached_on: Date.current, reached_price: 350)
+      get indicator_alerts_path
+
+      expect(response.parsed_body.css("main a[href^='#{new_subscription_path}']").map { |link| link.text.squish })
+        .to eq(["New price alert Pro", "Wait for another price Pro", "New indicator alert Pro"])
+      expect(response.parsed_body.css("a[href^='#{new_price_alert_path}'], a[href^='#{new_indicator_alert_path}']")).to be_empty
+    end
+
     { "paused" => ->(alert) { patch toggle_price_alert_path(alert) },
       "deleted" => ->(alert) { delete price_alert_path(alert) } }.each do |done, request|
       it "refuses that somebody else's is #{done}", :aggregate_failures do

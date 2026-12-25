@@ -15,7 +15,7 @@
     <span class="badge <%= price_alert.active? ? "badge-success" : "badge-info" %>"><%= price_alert_status(price_alert) %></span>
 
     <% if price_alert.reached? %>
-      <%= link_to t("price_alerts.another"), new_price_alert_path(asset_id: price_alert.asset_id), class: "btn btn-outline btn-sm" %>
+      <%= alert_link t("price_alerts.another"), new_price_alert_path(asset_id: price_alert.asset_id), class: "btn btn-outline btn-sm" %>
     <% else %>
       <%= button_to price_alert.active? ? t("alerts.actions.pause") : t("alerts.actions.resume"),
                     toggle_price_alert_path(price_alert), method: :patch, class: "btn btn-outline btn-sm" %>
