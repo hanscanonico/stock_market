@@ -40,6 +40,37 @@ RSpec.describe "The keyboard focus after a form is sent", :js do
     expect(page).to have_link("Sign up to run as many as you like", focused: true)
   end
 
+  it "stays on Scan, outside the results that it changes", :aggregate_failures do
+    login_as(create(:user, :pro), scope: :user)
+    visit screeners_path(indicator_kind: "sma", period: 14, output: "value", comparator: "is_above", threshold: 200)
+    fill_in "threshold", with: "1"
+    find_button("Scan").send_keys(:enter)
+
+    expect(page).to have_css("#screener_results", text: "AAPL")
+    expect(page).to have_css("[value='Scan']:focus")
+  end
+
+  it "sends the form once, however often it is pressed before the answer", :aggregate_failures do
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: 30.days.ago.to_date)
+    answers = Queue.new
+    allow(Investments::SimulationPage).to receive(:build).and_wrap_original do |build, **options|
+      answers.pop
+      build.call(**options)
+    end
+    page.execute_script("window.sent = 0; addEventListener('turbo:submit-start', () => window.sent++)")
+    find_button("Calculate").send_keys(:enter)
+    expect(page).to have_css("#calculate[aria-disabled]:focus", style: { opacity: "0.5" })
+
+    page.active_element.send_keys(:enter)
+    find_field("amount").send_keys(:enter)
+    expect(page.evaluate_script("window.sent")).to eq(1)
+
+    wait_for_turbo { answers << true }
+    expect(page).to have_button("Calculate")
+  ensure
+    answers&.close
+  end
+
   # Safari gives a button no focus on a click, as here.
   it "does not go back to a date left for a click on Apply", :aggregate_failures do
     visit instrument_path("AAPL", start_date: 40.days.ago.to_date)
