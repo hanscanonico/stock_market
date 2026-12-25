@@ -68,7 +68,7 @@ RSpec.describe "The search box of the header", :js do
       field.send_keys("bank")
       expect(page).to have_css("[role=option]", count: 3)
 
-      find("h1").click
+      find("h2", text: "Investing basics").click
       expect(page).to have_no_css("[role=option]")
 
       field.click

@@ -4,8 +4,8 @@ en:
       title: "Investing Guides and Market Data"
       heading: "Investing guides and market data"
       description: "Free, data-backed guides to investing: stocks, ETFs, DCA, technical indicators, crypto and interest rates, with live figures from daily prices."
-      intro: "Plain-English guides to investing and trading. The tables inside them are computed from VantageLedger's daily price history and refresh as new closes arrive, so the numbers never go stale."
-      eyebrow: "%{count} guides"
+      intro: "%{count} plain-English guides to investing and trading. Their tables are worked out from daily closing prices and updated as new ones come in."
+      minutes: "%{count} min"
       topics: "Topics"
     show:
       back: "← Back to articles"
