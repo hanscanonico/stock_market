@@ -61,6 +61,20 @@ RSpec.describe "Live prices in lists" do
       expect(updates(response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"])).to include("live_year_asset_#{apple.id}" => "+102.0%")
     end
 
+    it "redraws the line of the past year with its return", :aggregate_failures do
+      apple = Asset.find_by_symbol("AAPL")
+      seed_asset_values(apple, [Date.new(2025, 12, 23), Date.new(2026, 12, 22)]) { |_date, i| { close: [101, 100][i] } }
+      publish(live_quote("AAPL", price: 100.5))
+      get "/instruments"
+      opened = response.parsed_body.at_css(".day-chart-line")
+      publish(live_quote("AAPL", price: 102.5))
+      get response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"]
+      refreshed = response.parsed_body.at_css(".day-chart-line")
+
+      expect([opened, refreshed].pluck("class")).to eq(["day-chart-line is-negative", "day-chart-line is-positive"])
+      expect([opened, refreshed].pluck("points")).to eq(["0,45 299,55 300,50", "0,53 299,62 300,38"])
+    end
+
     it "keeps daily closes once ranked by their change", :aggregate_failures do
       get "/instruments?sort=rises"
 

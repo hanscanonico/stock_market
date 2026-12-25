@@ -28,8 +28,9 @@ module LiveQuotes
 
     private
 
-    def date = @live.newest_close.first
-    def price = @live.newest_close.last
+    def newest_close = @newest_close ||= @live.newest_close
+    def date = newest_close.first
+    def price = newest_close.last
 
     def points
       @points ||= [[@start, @first_close], *@closes.call.select { |on, _| on < date }, [date, price]]

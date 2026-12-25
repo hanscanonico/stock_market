@@ -1,4 +1,5 @@
 <%# locals: (year:) %>
+<%= render "live_quotes/day_line", chart: year %>
 <% if year %>
   <span class="<%= change_direction(year.change) %>"><%= written_return(year.change, points: year.in_points?) %></span>
 <% else %>
