@@ -1,0 +1,81 @@
+fr:
+  stock_groups:
+    nav: "Actions américaines par secteur d'activité"
+    back: "← Actions par secteur d'activité"
+    title: "Actions cotées aux États-Unis, par secteur d'activité et par thème"
+    intro: "Quels secteurs se portent bien, d'après la performance médiane de leurs actions : la moitié des actions d'un groupe a fait mieux, l'autre moitié moins bien."
+    group: "Groupe"
+    method: "Les performances comprennent les dividendes, avant impôts. Celles sur 5 et 10 ans sont cumulées, pas annuelles. Un tiret signifie que moins de %{count} actions du groupe étaient cotées au départ. Chaque groupe réunit les entreprises d'aujourd'hui, sans celles qui ont échoué en route."
+    groups_ahead:
+      zero: "l'action médiane d'aucun de ces %{total} groupes n'a battu le S&P 500"
+      one: "l'action médiane de %{count} de ces %{total} groupes a battu le S&P 500"
+      other: "l'action médiane de %{count} de ces %{total} groupes a battu le S&P 500"
+    llms_txt:
+      title: "Actions américaines par secteur d'activité et par thème"
+      description: "Quels secteurs américains se portent bien : 14 groupes, des semi-conducteurs et des banques au spatial et aux cryptomonnaies, classés par performance médiane de leurs actions, avec le cours actuel de chacune."
+    leaders:
+      one: "%{symbols} et %{count} autre"
+      other: "%{symbols} et %{count} autres"
+    seo:
+      title: "Actions américaines par secteur : puces, banques, spatial, crypto"
+      description: "Les secteurs américains classés par performance médiane de leurs actions, des semi-conducteurs au spatial, avec les actions de chacun et leur cours du jour."
+    show:
+      title: "%{name} aujourd'hui"
+      seo:
+        title: "%{name} : cours et performances %{year}"
+        description: "%{leaders} : cours du jour, variation, et performances en %{year}, sur 1, 5 et 10 ans, face au S&P 500."
+      method: "Nous choisissons à la main, parmi les actions que nous suivons, celles dont l'activité principale est dans ce groupe (vérifié le %{date}) : la liste n'est pas complète. Les performances comprennent les dividendes, avant impôts. Celles sur 5 et 10 ans sont cumulées, pas annuelles. Un tiret signifie que l'action a été cotée plus tard."
+      others: "Autres groupes"
+    ahead:
+      zero: "aucune de ces %{total} actions n'a battu le S&P 500"
+      one: "%{count} de ces %{total} actions a battu le S&P 500"
+      other: "%{count} de ces %{total} actions ont battu le S&P 500"
+    summary:
+      year_to_date: "Depuis le début de %{year}, %{ahead}, dont la performance est de %{benchmark}."
+      year: "En un an, %{ahead}, dont la performance est de %{benchmark}."
+      five_years: "En cinq ans, %{ahead}, dont la performance est de %{benchmark}."
+      ten_years: "En dix ans, %{ahead}, dont la performance est de %{benchmark}."
+    median: "Leur performance médiane est de %{median}."
+    groups:
+      magnificent_seven:
+        name: "Les Sept Magnifiques"
+        members: "Les sept entreprises américaines de la technologie qui ont porté une grande partie de la hausse du S&P 500 en 2023, l'année où elles ont reçu ce nom."
+      semiconductors:
+        name: "Actions des semi-conducteurs"
+        members: "Des entreprises qui conçoivent des puces, les fabriquent, ou construisent les machines qui les fabriquent."
+      banks:
+        name: "Actions des banques américaines"
+        members: "Des banques américaines, des plus grandes aux régionales."
+      oil_and_gas:
+        name: "Actions pétrolières et gazières"
+        members: "Des entreprises qui produisent du pétrole et du gaz, le raffinent, ou fournissent équipements et services à celles qui le font. Les gazoducs et oléoducs n'y sont pas."
+      pharmaceuticals:
+        name: "Actions pharmaceutiques"
+        members: "Des entreprises qui mettent au point et vendent des médicaments et des vaccins, grands laboratoires comme sociétés de biotechnologie."
+      aerospace_and_defense:
+        name: "Actions de la défense et de l'aéronautique"
+        members: "Des entreprises qui construisent des avions, des moteurs, des navires, des armes et leur électronique. Beaucoup vendent aux compagnies aériennes comme aux armées."
+      space:
+        name: "Actions du spatial"
+        members: "Des entreprises qui lancent des fusées, ou exploitent des satellites pour les images, la télévision, le téléphone et internet."
+      cybersecurity:
+        name: "Actions de la cybersécurité"
+        members: "Des entreprises qui vendent la protection des réseaux, des ordinateurs, des données et des identités."
+      crypto:
+        name: "Actions liées aux cryptomonnaies"
+        members: "Des entreprises qui exploitent une plateforme d'échange ou un stablecoin, dont les cryptomonnaies sont le principal actif, ou qui minent du bitcoin. Plusieurs mineurs consacrent une partie de leurs centres de données à l'intelligence artificielle."
+      gold_and_silver_miners:
+        name: "Actions des mines d'or et d'argent"
+        members: "Des entreprises qui extraient de l'or et de l'argent, ou achètent une part de ce que d'autres extraient."
+      airlines_and_cruise_lines:
+        name: "Compagnies aériennes et croisiéristes"
+        members: "De grandes compagnies aériennes américaines, et les propriétaires des navires de croisière Carnival, Royal Caribbean et Norwegian."
+      carmakers:
+        name: "Actions des constructeurs automobiles"
+        members: "Des constructeurs des États-Unis, du Japon, d'Italie et de Chine dont l'action est cotée à New York."
+      restaurants:
+        name: "Actions de la restauration"
+        members: "Des chaînes de restaurants et de cafés, tenus par l'entreprise ou par des franchisés."
+      chinese_companies:
+        name: "Actions chinoises cotées aux États-Unis"
+        members: "Des entreprises dont l'activité est en Chine et dont l'action est cotée à New York, en dollars."

@@ -5,7 +5,9 @@ module GroupReturns
   class PricesNow
     # +session_date+ is that of the rows' closes, which a stock can have left behind before the others.
     def initialize(rows:, session_date:)
-      @list = LiveQuotes::PriceList.new(Asset.where(symbol: rows.map(&:symbol)).to_a, extended_hours: false)
+      @session_date = session_date
+      @assets = Asset.where(symbol: rows.map(&:symbol)).index_by(&:symbol)
+      @list = LiveQuotes::PriceList.new(@assets.values, extended_hours: false)
       newer = @list.prices.select { |live| live.quoted? ? live.ahead_of_closes? : live.date > session_date }
       @prices = newer.index_by { |live| live.asset.symbol }
     end
@@ -14,6 +16,14 @@ module GroupReturns
 
     # Nil for an asset that stays on its last close.
     def price_of(symbol) = @prices[symbol]
+
+    # The change of the day that the price is from: an asset may already have the close of a later one.
+    def day_change(symbol)
+      return price_of(symbol).change if price_of(symbol)
+
+      asset = @assets[symbol]
+      asset.daily_change if asset.current_price_date == @session_date
+    end
 
     # Whether the newest prices are all of one day, or all stay on the last closes.
     def same_day? = @list.symbols.map { |symbol| price_of(symbol)&.date }.uniq.size < 2

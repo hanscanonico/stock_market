@@ -9,8 +9,8 @@ module GroupReturns
 
     attr_reader :period
 
-    def self.build(period: nil)
-      new(period: PERIODS.find { |known| known.to_s == period } || PERIODS.first)
+    def self.build(period: nil, **)
+      new(period: PERIODS.find { |known| known.to_s == period } || PERIODS.first, **)
     end
 
     delegate :session_date, to: :result

@@ -97,7 +97,7 @@ Rails.application.routes.draw do
                                       constraints: { year: /\d{4}/, part: /0[1-9]|1[0-2]|q[1-4]/ },
                                       defaults: { format: :turbo_stream }
     get "live-markets/:group", to: "live_quotes#group_returns", as: :live_group_returns, defaults: { format: :turbo_stream },
-                               constraints: { group: /cac-40-stocks|sp-500-sectors/ }
+                               constraints: { group: /[a-z][a-z0-9-]+/ }
     get "live-current-markets", to: "live_quotes#current_markets", as: :live_current_markets, defaults: { format: :turbo_stream }
     get "live-simulation", to: "live_quotes#simulation", as: :live_simulation, defaults: { format: :turbo_stream }
     get "live-movers", to: "live_quotes#movers", as: :live_movers, defaults: { format: :turbo_stream }
@@ -135,6 +135,7 @@ Rails.application.routes.draw do
                                constraints: { year: /\d{4}/, quarter: /q[1-4]/ }
     resources :largest_etfs, path: "largest-etfs", only: :index
     resources :sectors, path: "sp-500-sectors", only: :index
+    resources :stock_groups, path: "stocks", only: %i[index show], param: :slug
     resources :largest_etf_years, path: "largest-etfs", only: :show, param: :year, constraints: { year: /\d{4}/ }
     resources :largest_etf_months, path: "largest-etfs/:year", only: :show, param: :month,
                                    constraints: { year: /\d{4}/, month: /0[1-9]|1[0-2]/ }

@@ -20,7 +20,7 @@ module GroupReturnsHelper
   def live_group_attributes(page)
     return {} unless page.now
 
-    live_quotes_attributes("live_group_returns", live_group_returns_path(group: page.class::GROUP, period: page.period))
+    live_quotes_attributes("live_group_returns", live_group_returns_path(group: page.group, period: page.period))
   end
 
   def group_row_id(row) = "#{row.symbol.parameterize(separator: '_')}_row"

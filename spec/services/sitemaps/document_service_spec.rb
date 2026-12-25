@@ -87,7 +87,7 @@ RSpec.describe Sitemaps::DocumentService do
     expect(xml).not_to include("my-sandbox", "retired-agent")
   end
 
-  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /markets-today /best-performing-stocks /cac-40-stocks /largest-etfs /sp-500-sectors /us-stocks-in-euros /us-stocks-in-swiss-francs /most-volatile-stocks /biggest-stock-moves /market-statistics /index-statistics /holding-periods /monthly-investing-results /monthly-investing-day /bear-markets /stock-market-corrections /intra-year-declines /golden-death-crosses /record-highs /market-milestones /latest-sessions /best-and-worst-days /winning-and-losing-streaks /big-daily-moves /returns-by-month /returns-by-quarter /sell-in-may /returns-by-weekday /turn-of-the-month /next-year-returns /january-barometer /january-effect /triple-witching-days /clock-changes /super-bowl-indicator /presidential-cycle /stocks-by-president /cac-40-elections /fed-decision-days /ecb-decision-days /when-stocks-fall /stock-splits /stock-alerts /investment_simulations /market-dates /support].each do |path|
+  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /markets-today /best-performing-stocks /cac-40-stocks /largest-etfs /sp-500-sectors /stocks /us-stocks-in-euros /us-stocks-in-swiss-francs /most-volatile-stocks /biggest-stock-moves /market-statistics /index-statistics /holding-periods /monthly-investing-results /monthly-investing-day /bear-markets /stock-market-corrections /intra-year-declines /golden-death-crosses /record-highs /market-milestones /latest-sessions /best-and-worst-days /winning-and-losing-streaks /big-daily-moves /returns-by-month /returns-by-quarter /sell-in-may /returns-by-weekday /turn-of-the-month /next-year-returns /january-barometer /january-effect /triple-witching-days /clock-changes /super-bowl-indicator /presidential-cycle /stocks-by-president /cac-40-elections /fed-decision-days /ecb-decision-days /when-stocks-fall /stock-splits /stock-alerts /investment_simulations /market-dates /support].each do |path|
     it "lists #{path} in both languages" do
       expect(alternates("#{site}#{path}")).to include("fr" => "#{site}/fr#{path}")
       expect(alternates("#{site}/fr#{path}")).to include("en" => "#{site}#{path}")
@@ -217,6 +217,14 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/compare/aapl-vs-msft")).to eq("2026-08-24")
         expect(lastmod("#{site}/fr/compare")).to eq("2026-08-24")
         expect(locs).not_to include("#{site}/compare/nvda-vs-amd")
+      end
+
+      it "dates a group of stocks by the newest session of one of them, and leaves out a group without any", :aggregate_failures do
+        create(:stock_value, asset: create(:stock, symbol: "XOM"), date: Date.new(2026, 10, 1))
+
+        expect(lastmod("#{site}/stocks/magnificent-seven")).to eq("2026-10-30")
+        expect(lastmod("#{site}/fr/stocks")).to eq("2026-10-30")
+        expect(locs).not_to include("#{site}/stocks/restaurants")
       end
 
       it "dates the home page by the newest price bar of any instrument" do
