@@ -21,7 +21,14 @@ module IndicatorAlerts
     end
 
     def live = list.prices.first
-    def incomplete? = !@complete
+
+    # A choice is missing, where a complete condition would be counted.
+    def incomplete?
+      return false unless alert.asset&.recently_priced?
+
+      condition.indicator_kind.blank? || condition.comparator.blank? ||
+        [condition.threshold, condition.compare_kind].all?(&:blank?)
+    end
 
     def values = (CurrentValues.build(alerts: [alert]).for(alert) if readable?)
 

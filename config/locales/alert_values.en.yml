@@ -10,7 +10,7 @@ en:
     no_prices: "No prices yet"
     preview:
       no_asset: "Choose an asset to see where it stands."
-      incomplete: "Complete the condition to see how often it was met in the past year."
+      incomplete: "Complete the condition to see how often it came true at past closes."
       year: "At the closes of the past year"
       since: "At the closes since %{date}"
       times:

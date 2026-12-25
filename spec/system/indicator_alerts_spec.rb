@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Indicator Alerts", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:user) { create(:user) }
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
 
@@ -52,7 +54,12 @@ RSpec.describe "Indicator Alerts", :js do
   end
 
   describe "the preview of the alert" do
+    include_context "with live quotes"
+
+    after { clear_emulated_width }
+
     before do
+      travel_to(Time.utc(2026, 12, 23, 17))
       days = (0...400).map { |ago| Date.new(2026, 12, 22) - ago }.reverse
       seed_asset_values(stock, days) { |_date, i| { close: i == 390 ? 130 : 90 } }
       stock.refresh_price_cache!
@@ -77,7 +84,7 @@ RSpec.describe "Indicator Alerts", :js do
       expect(find_by_id("alert_preview")["src"]).to eq(frame_address)
 
       choose I18n.t("alerts.form.another_series")
-      expect(page).to have_no_css("#alert_preview", text: "came true")
+      expect(page).to have_no_css("#alert_preview", text: "came true once")
       expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
     end
 
@@ -99,6 +106,20 @@ RSpec.describe "Indicator Alerts", :js do
 
       select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
       expect(page).to have_css("#alert_preview", text: "This is already the case")
+      expect(top_of_the_button).to eq(top)
+    end
+
+    it "has room for every line on a small phone, that of the current price included", :aggregate_failures do
+      emulate_width(320)
+      publish(live_quote("AAPL", price: 95.0, previous_close: 90.0))
+      visit new_indicator_alert_path(asset_id: stock.id, indicator_kind: "sma", period: 20)
+      expect(page).to have_css(".ts-control", text: "AAPL")
+      expect(page).to have_css("#alert_preview", text: "Complete the condition").and have_css("#alert_preview", text: "At the current price")
+      top = top_of_the_button
+
+      select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
+      fill_in "indicator_alert[threshold]", with: "91"
+      expect(page).to have_css("#alert_preview", text: "days out of").and have_css("#alert_preview", text: "This is already the case")
       expect(top_of_the_button).to eq(top)
     end
   end

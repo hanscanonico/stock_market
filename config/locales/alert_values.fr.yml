@@ -10,7 +10,7 @@ fr:
     no_prices: "Pas encore de cours"
     preview:
       no_asset: "Choisissez un actif pour voir où il en est."
-      incomplete: "Complétez la condition pour voir combien de fois elle a été remplie en un an."
+      incomplete: "Complétez la condition pour voir combien de fois elle s'est réalisée aux clôtures passées."
       year: "Aux clôtures des douze derniers mois"
       since: "Aux clôtures depuis le %{date}"
       times:
