@@ -36,7 +36,7 @@
     <%# Browsers keep public files for a year: raise v to change what these say. %>
     <link rel="search" type="application/opensearchdescription+xml" title="<%= SeoHelper::SITE_NAME %>" href="/opensearch-<%= I18n.locale %>.xml?v=1">
     <%= render "shared/theme" %>
-    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag site_stylesheet, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
   <body class="site-body" data-controller="cookie-consent price-change" data-action="turbo:before-morph-element->price-change#tint">

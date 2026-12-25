@@ -13,6 +13,10 @@ Rails.application.configure do
 
   config.public_file_server.headers = { "cache-control" => "public, max-age=#{1.year.to_i}" }
 
+  # A first visit waits for one stylesheet instead of sixty. The task stylesheets:join writes it as the assets are compiled.
+  config.x.joined_stylesheet = "site"
+  config.assets.paths << Rails.root.join("tmp/stylesheets")
+
   config.active_storage.service = :local
 
   config.assume_ssl = true
