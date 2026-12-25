@@ -11,7 +11,7 @@ module LiveQuotes
     class << self
       # The same quotes. Those of an index whose session is over have its futures, if they are known.
       def beside(quotes)
-        return quotes if quotes.none? { |quote| closed_index?(quote) } || contract_changes?
+        return quotes if quotes.none? { |quote| closed_index?(quote) } || contract_changes? || week_over?
 
         futures = newest
         quotes.map { |quote| closed_index?(quote) ? quote.with(extended: futures[quote.symbol]) : quote }
@@ -34,8 +34,16 @@ module LiveQuotes
         {}
       end
 
+      # Futures stop at 5 p.m. on Fridays and start again at 6 p.m. on Sundays.
+      def week_over?
+        now = new_york
+        now.saturday? || (now.friday? && now.hour >= 17) || (now.sunday? && now.hour < 18)
+      end
+
+      def new_york = Time.current.in_time_zone("America/New_York")
+
       def contract_changes?
-        today = Time.current.in_time_zone("America/New_York").to_date
+        today = new_york.to_date
         QuarterlyExpiries::MONTHS.include?(today.month) &&
           CHANGE_OF_CONTRACT.cover?((QuarterlyExpiries.third_friday(today.year, today.month) - today).to_i)
       end

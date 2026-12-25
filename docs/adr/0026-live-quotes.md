@@ -28,7 +28,10 @@ many requests could get the server refused.
 - **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
   10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,
-  nothing is fetched, except for price alerts (ADR 0030).
+  the only requests are those of the alerts and watchlists (ADR 0030), of the check below and of the main markets.
+- **The main markets are always at hand**: `RefreshMainMarketsJob` asks every five minutes for those of the strip above
+  the home page, in both languages. Most visits are the first in half an hour, and the page would open on the last
+  closes. That takes one list request, and one for the futures while New York is closed: 12 to 24 an hour.
 - **The day's change is measured from the last session's close.** The source's `chartPreviousClose` is two sessions
   old for about one index in three, the S&P 500 included. Its `fulldayPrice` less `fulldayChange` is exact, as
   long as both describe the session: for shares they follow the extended hours, and for coins the last 24 hours.
@@ -70,7 +73,8 @@ many requests could get the server refused.
   it can't wait behind an import, and a job over 30 seconds old does nothing. At its limit it holds a bulk
   thread for a few seconds a minute.
 - **The page says how old a price is.** It shows the time of the price, in the city of its exchange, and
-  "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". The source says that
+  "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". In a list the time is behind that
+  word, in a `<time>`: crawlers get current prices of the main markets too, and keep the page for days. The source says that
   futures and currencies trade until midnight on Fridays too: `PriceSources::YahooQuoteAnswer` ends their
   week at 5:30 p.m. in New York. It also knows the short sessions of Paris, Amsterdam, Brussels, Madrid,
   Frankfurt and Toronto at the end of December, which the source gives their usual end. Once the nightly sync has
@@ -156,7 +160,8 @@ many requests could get the server refused.
   current price without its trades at any hour, so it costs none more. Pages about alerts and the simulator
   leave it out: their figures only follow the session.
 - **The S&P 500, Nasdaq 100, Dow Jones and Russell 2000 show the change of their futures** while New York is
-  closed. One request holds all four, once a minute at most and among those of the lists. The change starts from the
+  closed. One request holds all four, once a minute at most, among those of the lists and never at the weekend, from
+  Friday 5 p.m. to Sunday 6 p.m. in New York. The change starts from the
   futures' price as the index closed: the source's own starts from the last settlement, and still counts the session
   just after it. The source moves to the next contract around the Monday before each quarter's third Friday, a jump
   of about 1% that isn't a move, so `LiveQuotes::IndexFutures` leaves them out from the Thursday before to that day.

@@ -59,6 +59,23 @@ RSpec.describe LiveQuotes::IndexFutures do
     end
   end
 
+  { "Friday 21:59" => [2027, 1, 8, 21, 59], "Sunday 23:00" => [2027, 1, 10, 23] }.each do |moment, time|
+    it "asks for them on #{moment}, UTC" do
+      travel_to Time.utc(*time)
+
+      expect(beside(closed("^GSPC"))).to eq([futures])
+    end
+  end
+
+  { "Friday 22:00" => [2027, 1, 8, 22], "Saturday" => [2027, 1, 9, 12], "Sunday 22:59" => [2027, 1, 10, 22, 59] }.each do |moment, time|
+    it "asks for nothing on #{moment}, UTC, as they don't trade", :aggregate_failures do
+      travel_to Time.utc(*time)
+
+      expect(beside(closed("^GSPC"))).to eq([nil])
+      expect(source).not_to have_received(:call)
+    end
+  end
+
   it "counts the days before the change of contract in New York" do
     travel_to Time.utc(2026, 12, 10, 2)
 

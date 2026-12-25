@@ -80,9 +80,15 @@ module LiveQuotesHelper
 
   def shown_status(status) = prices_paused? && %i[live delayed].include?(status) ? :paused : status
 
+  # Dated for a copy of the page read later, such as a search engine's.
+  def moving_status(live)
+    tag.time(t("live_quotes.status.#{shown_status(live.status)}"),
+             datetime: live.local_time.iso8601, title: live_quote_time(live.local_time))
+  end
+
   # In the width of a third of a phone.
   def market_status(live)
-    return t("live_quotes.status.#{shown_status(live.status)}") if live.moving?
+    return moving_status(live) if live.moving?
     return "#{t('live_quotes.futures')} #{signed_change(live.extended_change)}" if live.extended_today&.futures?
 
     listed_close(live.date)

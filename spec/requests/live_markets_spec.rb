@@ -32,6 +32,18 @@ RSpec.describe "Live markets" do
       .to eq(%w[positive positive unchanged positive negative positive])
   end
 
+  it "dates a price that moves, for a copy of the page read later", :aggregate_failures do
+    publish(live_quote("^GSPC", price: 102.5))
+
+    { "/" => ".market-strip-item", "/markets-today" => ".asset-table-price" }.each do |path, place|
+      get path
+      moment = response.parsed_body.at_css("#{place} .live-quote-status time")
+      expect(moment.text).to eq("Live")
+      expect(moment["datetime"]).to eq("2026-12-23T15:15:00-05:00")
+      expect(moment["title"].squish).to eq("Dec 23, 2026, 3:15 PM in New York")
+    end
+  end
+
   it "puts Paris first in French" do
     publish(live_quote("^FCHI", price: 101.0))
 
