@@ -42,7 +42,7 @@ RSpec.describe "Page titles" do
     before { sign_in create(:user) }
 
     {
-      "/users/edit" => "Account Settings",
+      "/users/edit" => "Your account",
       "/subscription/success" => "Your Pro plan",
       "/subscription/cancel" => "Checkout cancelled"
     }.each do |path, title|

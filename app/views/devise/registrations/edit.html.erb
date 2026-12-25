@@ -1,109 +1,49 @@
 <% page_title(t("devise.registrations.edit.title")) %>
-<div class="auth-page">
-  <div class="auth-card auth-card-wide">
-    <h1 class="auth-title"><%= t("devise.registrations.edit.title") %></h1>
-    <p class="auth-subtitle"><%= t("devise.registrations.edit.subtitle") %></p>
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold mb-4"><%= t("devise.registrations.edit.title") %></h1>
 
+  <%= render layout: "devise/registrations/section", locals: { title: t("devise.registrations.edit.signing_in") } do %>
     <% if resource.google_connected? %>
-      <div class="form-group">
-        <span class="form-label"><%= User.human_attribute_name(:email) %></span>
-        <p class="mb-3"><%= resource.email %></p>
-        <p class="auth-section-subtitle"><%= t("account.google.managed") %></p>
-      </div>
+      <p><%= t("account.google.connected", email: resource.email) %></p>
+      <%= button_to t("account.google.disconnect"), users_google_connection_path, method: :delete, class: "btn btn-outline btn-sm" %>
     <% else %>
-      <%= form_with_errors(model: resource, scope: resource_name, url: registration_path(resource_name), method: :put, class: "auth-form") do |f| %>
-
-        <div class="form-group">
-          <%= f.label :email, class: "form-label" %>
-          <%= f.email_field :email, required: true, autofocus: true, autocomplete: "email", class: "form-input" %>
-        </div>
-
-        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-          <div class="form-notice">
-            <%= t("devise.registrations.edit.pending_confirmation") %> <strong><%= resource.unconfirmed_email %></strong>
-          </div>
-        <% end %>
-
-        <hr class="divider">
-
-        <h3 class="auth-section-title"><%= t("devise.registrations.edit.change_password") %></h3>
-        <p class="auth-section-subtitle"><%= t("devise.registrations.edit.change_password_hint") %></p>
-
-        <%= render "devise/shared/new_password", f: f %>
-
-        <hr class="divider">
-
-        <div class="form-group">
-          <%= f.label :current_password, class: "form-label" %>
-          <span id="<%= f.field_id(:current_password, :hint) %>" class="form-hint"><%= t("devise.registrations.edit.current_password_hint") %></span>
-          <%= f.password_field :current_password, required: true, autocomplete: "current-password", class: "form-input",
-                                                  aria: { describedby: f.field_id(:current_password, :hint) } %>
-        </div>
-
-        <div class="form-actions">
-          <%= f.submit t("devise.registrations.edit.save_button"), class: "btn btn-primary btn-block" %>
-        </div>
-      <% end %>
+      <%= render "devise/registrations/sign_in_form" %>
     <% end %>
+  <% end %>
 
-    <hr class="divider">
+  <% if google_sign_in_enabled? && !resource.google_connected? %>
+    <%= render layout: "devise/registrations/section", locals: { title: t("account.google.title") } do %>
+      <p><%= t("account.google.not_connected") %></p>
+      <%= render "devise/shared/google_button", label: t("account.google.connect"), extra_class: "btn-sm" %>
+    <% end %>
+  <% end %>
 
-    <h3 class="auth-section-title"><%= t("devise.registrations.edit.subscription") %></h3>
-
+  <%= render layout: "devise/registrations/section", locals: { title: t("devise.registrations.edit.subscription") } do %>
     <% if current_user.pro? %>
-      <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_active") %></p>
+      <p><%= t("devise.registrations.edit.subscription_active") %></p>
       <% if current_user.pro_ends_on %>
-        <p class="text-sm text-warning mb-3"><%= t("devise.registrations.edit.subscription_ends", date: l(current_user.pro_ends_on, format: :long)) %></p>
+        <p><%= t("devise.registrations.edit.subscription_ends", date: l(current_user.pro_ends_on, format: :long)) %></p>
       <% end %>
-      <%= button_to t("devise.registrations.edit.manage_billing"), portal_subscription_path, method: :post, class: "btn btn-outline btn-sm", data: { turbo: false } %>
+      <%= render "devise/registrations/billing_button" %>
     <% else %>
-      <p class="text-sm mb-3"><%= t("devise.registrations.edit.subscription_free") %></p>
+      <p><%= t("devise.registrations.edit.subscription_free") %></p>
       <%= paywall_link_to t("gates.upgrade_link"), class: "btn btn-primary btn-sm" %>
     <% end %>
+  <% end %>
 
-    <% if google_sign_in_enabled? %>
-      <hr class="divider">
+  <%= render layout: "devise/registrations/section", locals: { title: t("account.locale.title") } do %>
+    <p><%= t("account.locale.current") %></p>
+    <%= button_to t("account.locale.switch"), switch_locale_path(locale: alternate_locale), class: "btn btn-outline btn-sm", lang: alternate_locale %>
+  <% end %>
 
-      <h3 class="auth-section-title"><%= t("account.google.title") %></h3>
-
-      <% if current_user.google_connected? %>
-        <p class="text-sm mb-3"><%= t("account.google.connected") %></p>
-        <%= button_to t("account.google.disconnect"), users_google_connection_path, method: :delete, class: "btn btn-outline btn-sm" %>
-      <% else %>
-        <p class="text-sm mb-3"><%= t("account.google.not_connected") %></p>
-        <%= render "devise/shared/google_button", label: t("account.google.connect") %>
-      <% end %>
+  <%= render layout: "devise/registrations/section", locals: { title: t("devise.registrations.edit.delete_title") } do %>
+    <% if current_user.may_be_charged? %>
+      <p><%= t("devise.registrations.edit.cancel_subscription_first") %></p>
+      <%= render "devise/registrations/billing_button" %>
+    <% else %>
+      <p><%= t("devise.registrations.edit.delete_text") %></p>
+      <%= button_to t("devise.registrations.edit.delete_button"), registration_path(resource_name),
+                    method: :delete, class: "btn btn-outline btn-sm btn-danger", data: { turbo_confirm: t("devise.registrations.edit.confirm_delete") } %>
     <% end %>
-
-    <hr class="divider">
-
-    <h3 class="auth-section-title"><%= t("account.locale.title") %></h3>
-
-    <div class="flex items-center gap-2">
-      <%= button_to "EN", switch_locale_path(locale: :en), method: :post,
-                                                           class: "btn btn-sm #{I18n.locale == :en ? 'btn-primary' : 'btn-outline'}" %>
-      <%= button_to "FR", switch_locale_path(locale: :fr), method: :post,
-                                                           class: "btn btn-sm #{I18n.locale == :fr ? 'btn-primary' : 'btn-outline'}" %>
-    </div>
-
-    <hr class="divider">
-
-    <div class="danger-zone">
-      <h3 class="danger-title"><%= t("devise.registrations.edit.danger_zone") %></h3>
-      <% if current_user.may_be_charged? %>
-        <p class="danger-text"><%= t("devise.registrations.edit.cancel_subscription_first") %></p>
-        <%= button_to t("devise.registrations.edit.manage_billing"), portal_subscription_path, method: :post, class: "btn btn-outline btn-block", data: { turbo: false } %>
-      <% else %>
-        <p class="danger-text"><%= t("devise.registrations.edit.danger_text") %></p>
-        <%= button_to t("devise.registrations.edit.delete_button"), registration_path(resource_name),
-                      method: :delete,
-                      class: "btn btn-danger btn-block",
-                      data: { turbo_confirm: t("devise.registrations.edit.confirm_delete") } %>
-      <% end %>
-    </div>
-
-    <div class="auth-links">
-      <%= link_to t("devise.registrations.edit.back"), root_path, class: "auth-link" %>
-    </div>
-  </div>
+  <% end %>
 </div>

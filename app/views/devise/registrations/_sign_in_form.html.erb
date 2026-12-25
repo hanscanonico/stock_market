@@ -1,0 +1,28 @@
+<%= form_with_errors(model: resource, scope: resource_name, url: registration_path(resource_name), method: :put, class: "auth-form") do |f| %>
+  <div class="form-group">
+    <%= f.label :email, class: "form-label" %>
+    <%= f.email_field :email, required: true, autocomplete: "email", class: "form-input" %>
+  </div>
+
+  <% if resource.pending_reconfirmation? %>
+    <p class="form-notice form-notice-warning"><%= t("devise.registrations.edit.pending_confirmation", email: resource.unconfirmed_email) %></p>
+  <% end %>
+
+  <%= render "devise/shared/new_password", f: f, hint: t("devise.registrations.edit.new_password_hint", length: @minimum_password_length) %>
+
+  <div class="form-group">
+    <%= f.label :current_password, class: "form-label" %>
+    <span id="<%= f.field_id(:current_password, :hint) %>" class="form-hint"><%= t("devise.registrations.edit.current_password_hint") %></span>
+    <%= f.password_field :current_password, required: true, autocomplete: "current-password", class: "form-input",
+                                            aria: { describedby: f.field_id(:current_password, :hint) } %>
+    <button type="submit" form="forgotten_password" class="auth-link btn-bare"><%= t("devise.registrations.edit.forgot_password") %></button>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit t("devise.registrations.edit.save_button"), class: "btn btn-primary" %>
+  </div>
+<% end %>
+
+<%= form_with scope: resource_name, url: password_path(resource_name), id: "forgotten_password" do |f| %>
+  <%= f.hidden_field :email, value: current_user.email, id: nil %>
+<% end %>

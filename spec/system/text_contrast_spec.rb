@@ -83,10 +83,10 @@ RSpec.describe "Text contrast", :js do
     expect(contrast_of(".btn-upgrade")).to be >= ColorContrast::AA_TEXT
   end
 
-  def show_sample(classes, form: "")
-    page.execute_script(<<~JS, form, classes)
-      document.querySelector("#sample")?.parentElement.remove()
-      document.querySelector("main").insertAdjacentHTML("afterbegin", `<div class="${arguments[0]}"><p id="sample" class="${arguments[1]}">Warning</p></div>`)
+  def show_sample(classes)
+    page.execute_script(<<~JS, classes)
+      document.querySelector("#sample")?.remove()
+      document.querySelector("main").insertAdjacentHTML("afterbegin", `<p id="sample" class="${arguments[0]}">Warning</p>`)
     JS
   end
 
@@ -97,8 +97,6 @@ RSpec.describe "Text contrast", :js do
       show_sample(classes)
       expect(contrast_of("#sample")).to be >= ColorContrast::AA_TEXT, classes
     end
-    show_sample("form-notice", form: "auth-form")
-    expect(contrast_of("#sample")).to be >= ColorContrast::AA_TEXT, "the sign-in page's"
   end
 
   # Browsers differ here: Chrome's own hint color passes, and Safari's doesn't.

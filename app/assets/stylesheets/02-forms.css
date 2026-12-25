@@ -193,6 +193,7 @@
 }
 
 .form-notice {
+  margin: 0;
   padding: var(--space-3) var(--space-4);
   border-radius: var(--radius-default);
   font-size: var(--font-size-sm);

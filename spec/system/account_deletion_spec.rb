@@ -13,9 +13,9 @@ RSpec.describe "Deleting an account", :js do
     let(:user) { create(:user) }
 
     it "is done once the question is answered with yes", :aggregate_failures do
-      accept_confirm("Are you sure you want to delete your account?") { click_button "Delete my account" }
+      accept_confirm("Delete your account and everything in it? This can't be undone.") { click_button "Delete my account" }
 
-      expect(page).to have_text("Your account has been successfully cancelled.")
+      expect(page).to have_text("Your account is deleted, with everything in it.")
       expect(User.exists?(user.id)).to be(false)
     end
   end
@@ -24,7 +24,7 @@ RSpec.describe "Deleting an account", :js do
     let(:user) { create(:user, :with_stripe) }
 
     it "leads to the billing page first", :aggregate_failures do
-      within(".danger-zone") { expect(page).to have_button("Manage billing") }
+      within("section", text: "Delete your account") { expect(page).to have_button("Manage billing") }
       expect(page).to have_no_button("Delete my account")
     end
   end

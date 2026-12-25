@@ -18,7 +18,6 @@ RSpec.describe "A refused form", :js do
 
   it "takes the reader to the field to correct, far down the page", :aggregate_failures do
     visit edit_user_registration_path
-    expect(page).to have_css("#user_email:focus")
     fill_in "Current password", with: "wrong"
     click_button "Save changes"
 

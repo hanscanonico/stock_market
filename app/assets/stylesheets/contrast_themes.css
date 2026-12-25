@@ -42,6 +42,8 @@
 
   :root .returns-cell[aria-current] .compared-mark::before { color: HighlightText; }
 
+  :root .btn-bare { color: LinkText; }
+
   :root .navbar-links .navbar-link.active { border-color: Highlight; }
 
   :root .navbar-link.active::after {

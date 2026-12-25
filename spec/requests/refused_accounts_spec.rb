@@ -56,10 +56,10 @@ RSpec.describe "Refused account forms" do
       expect(user.reload.email).to eq("me@example.com")
     end
 
-    it "opens with the cursor in the email", :aggregate_failures do
+    it "opens without taking the cursor to one of its fields", :aggregate_failures do
       get edit_user_registration_path
 
-      expect(cursor).to eq(["user_email"])
+      expect(cursor).to be_empty
       expect(keeps_its_place?).to be(false)
     end
   end

@@ -70,15 +70,16 @@ fr:
   account:
     locale:
       title: "Langue"
+      current: "Le site et vos e-mails sont en français."
+      switch: "Switch to English"
     google:
       sign_in: "Continuer avec Google"
       divider: "ou"
       title: "Compte Google"
-      connected: "Ce compte se connecte avec Google et n’a pas de mot de passe. Pour utiliser un mot de passe à la place, nous vous envoyons un lien par e-mail pour en choisir un ; Google est déconnecté dès que vous l’utilisez."
+      connected: "Vous vous connectez avec Google, avec l'adresse %{email}. Pour utiliser un mot de passe à la place, nous vous envoyons un lien par e-mail pour en choisir un ; Google est déconnecté dès que vous l’utilisez."
       not_connected: "Connectez votre compte Google pour l’utiliser à la connexion. Votre mot de passe cessera alors de fonctionner : un compte se connecte avec Google ou avec un mot de passe, pas les deux."
       connect: "Connecter Google"
       disconnect: "Passer à un mot de passe"
-      managed: "Vous vous connectez avec Google : il n’y a ni e-mail ni mot de passe à modifier ici."
 
   date:
     formats:
@@ -893,17 +894,16 @@ fr:
         sign_in: "Se connecter"
         spam_notice: "Vérifiez votre dossier spam si vous ne recevez pas l'e-mail de confirmation dans les prochaines minutes."
       edit:
-        title: "Paramètres du compte"
-        subtitle: "Gérez les détails de votre compte"
-        change_password: "Changer le mot de passe"
-        change_password_hint: "Laisser vide si vous ne souhaitez pas le changer"
-        current_password_hint: "Nécessaire pour sauvegarder les modifications"
-        save_button: "Sauvegarder"
-        back: "← Retour à l'accueil"
-        pending_confirmation: "En attente de confirmation pour :"
-        danger_zone: "Zone dangereuse"
-        danger_text: "La suppression de votre compte est irréversible."
-        confirm_delete: "Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est irréversible."
+        title: "Votre compte"
+        signing_in: "Connexion"
+        new_password_hint: "Au moins %{length} caractères. Laissez vide pour garder le vôtre."
+        current_password_hint: "Nécessaire pour enregistrer vos modifications"
+        forgot_password: "Oublié ? Recevoir un lien pour en choisir un nouveau"
+        save_button: "Enregistrer"
+        pending_confirmation: "Nous avons envoyé un lien à %{email}. Ouvrez-le pour passer à cette adresse."
+        delete_title: "Supprimer votre compte"
+        delete_text: "Vos favoris, alertes, screeners enregistrés et agents de l'Arena sont supprimés avec lui. C'est définitif."
+        confirm_delete: "Supprimer votre compte et tout ce qu'il contient ? C'est définitif."
         delete_button: "Supprimer mon compte"
         cancel_subscription_first: "Un paiement peut encore être prélevé pour votre abonnement Pro. Annulez d'abord l'abonnement, puis revenez supprimer votre compte."
         subscription: "Abonnement"
