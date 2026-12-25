@@ -2,7 +2,9 @@
 
 module Subscriptions
   class PricingPage
-    # What Entitlement answers differently for each plan: a quota, or whether the plan has it.
+    PRO_MONTHLY_PRICE = 9
+
+    # What Entitlement answers differently for each plan: a quota (nil without limit), or whether the plan has it.
     RULES = {
       alerts: %i[active_alert_limit],
       screener: %i[daily_screener_scan_limit saved_screener_limit notify_saved_screener?],
@@ -17,6 +19,8 @@ module Subscriptions
     def groups
       RULES.transform_values { |rules| rules.map { |rule| row(rule) } }
     end
+
+    def pro_price = PRO_MONTHLY_PRICE
 
     def instrument_count = Asset.still_quoted.count
 

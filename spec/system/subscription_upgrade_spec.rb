@@ -22,14 +22,12 @@ RSpec.describe "Subscription upgrade" do
         expect(page).to have_text("Your current plan").and have_text("In both plans")
       end
 
-      it "leads from each group of rules to the page it speaks of", :aggregate_failures do
-        { "Alerts" => "/stock-alerts", "Screener" => "/screeners", "Alpha Arena, with fake money" => "/alpha-arena",
-          "Strategy backtests" => "/alpha-arena/backtests/new" }.each do |group, path|
-          visit new_subscription_path
-          within("table") { click_link group }
+      it "leads from each group of rules to the page it speaks of" do
+        visit new_subscription_path
 
-          expect(page).to have_current_path(path)
-        end
+        expect(all("table a").to_h { |link| [link.text, link[:href]] })
+          .to eq("Alerts" => "/stock-alerts", "Screener" => "/screeners", "Alpha Arena, with fake money" => "/alpha-arena",
+                 "Strategy backtests" => "/alpha-arena/backtests/new")
       end
 
       it "shows the subscribe button" do

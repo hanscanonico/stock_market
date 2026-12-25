@@ -17,11 +17,10 @@ module SubscriptionsHelper
     link_to t("subscriptions.new.groups.#{group}"), public_send(PLAN_RULE_PAGES.fetch(group))
   end
 
-  # A quota, nil for one without a limit, or whether the plan has it.
   def plan_value(value)
     case value
     when nil then t("subscriptions.new.no_limit")
-    when Integer then number_with_delimiter(value)
+    when Integer then arena_count(value)
     when true then plan_mark("✓", t("subscriptions.new.included"), "pricing-yes")
     else plan_mark("–", t("subscriptions.new.not_included"), "text-muted")
     end
