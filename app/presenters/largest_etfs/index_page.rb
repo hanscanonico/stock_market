@@ -10,7 +10,6 @@ module LargestEtfs
     def compared_at_close? = now.present?
 
     def summary = "largest_etfs/summary"
-    def label(row) = "#{row.name} (#{row.symbol})"
     def months = @months ||= PeriodPage.months
     def quarters = @quarters ||= PeriodPage.quarters
     def years = @years ||= PeriodPage.years

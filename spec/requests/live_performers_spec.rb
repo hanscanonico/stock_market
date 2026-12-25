@@ -27,7 +27,7 @@ RSpec.describe "The best and worst performing stocks at current prices" do
   end
 
   def html = response.parsed_body
-  def rows(scope) = scope.css("tbody tr").map { |row| row.css("td").drop(2).map { it.text.squish } }
+  def rows(scope) = scope.css("tbody tr").map { |row| row.css("td").map { it.text.squish } }
   def section(id) = rows(html.css("##{id}"))
 
   def refresh(path = "/live-markets/best-performing-stocks")

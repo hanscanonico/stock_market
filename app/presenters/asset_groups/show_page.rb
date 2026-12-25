@@ -7,7 +7,7 @@ module AssetGroups
 
     attr_reader :asset_group
 
-    delegate :name, :members, :symbols, :scope, :label, to: :asset_group
+    delegate :name, :members, :symbols, :scope, to: :asset_group
 
     def initialize(asset_group:, **)
       @asset_group = asset_group

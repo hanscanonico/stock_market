@@ -31,12 +31,12 @@ RSpec.describe "CAC 40 stocks of a finished quarter" do
     expect(page).to have_text("From the close of Jun 30, 2026 to the close of Sep 30, 2026, dividends included.")
     expect(page).to have_text("1 of 3 stocks rose. Median return: 0.0%. The index itself: −5.3%. A fund that tracks it, dividends included: −4.9%.")
     expect(page).to have_css("th", text: "Q3 2026", exact_text: true)
-    expect(table_rows).to eq(["Sanofi S.A. +22.8% −1.1%", "L'Oréal S.A. 0.0% +10.0%", "Stellantis N.V. −17.5% −21.2%"])
+    expect(table_rows).to eq(["Sanofi S.A. SAN.PA +22.8% −1.1%", "L'Oréal S.A. OR.PA 0.0% +10.0%", "Stellantis N.V. STLAP.PA −17.5% −21.2%"])
     expect(page).to have_css("[aria-current=page]", text: "Q3 2026", count: 1)
     expect(page).to have_text("Quarters Q1 2026 Q2 2026 Q3 2026")
 
     click_link "Q1 2025"
-    expect(table_rows.first).to eq("Sanofi S.A. +4.0% −6.5%")
+    expect(table_rows.first).to eq("Sanofi S.A. SAN.PA +4.0% −6.5%")
     within("nav[aria-labelledby=months]") { click_link "July", match: :first }
     expect(page).to have_css("h1", text: "CAC 40 stocks in July 2026")
     click_link "Q3 2026"
@@ -60,7 +60,7 @@ RSpec.describe "CAC 40 stocks of a finished quarter" do
     travel_to(Time.utc(2027, 1, 1, 9))
     Asset.find_each { |stock| seed_asset_values(stock, [Date.new(2026, 12, 31)]) { { close: 60.0 } } }
     visit "/cac-40-stocks/2026/q4"
-    expect(table_rows).to eq(["Stellantis N.V. +506.1%", "L'Oréal S.A. +20.0%", "Sanofi S.A. −38.9%"])
+    expect(table_rows).to eq(["Stellantis N.V. STLAP.PA +506.1%", "L'Oréal S.A. OR.PA +20.0%", "Sanofi S.A. SAN.PA −38.9%"])
   end
 
   it "has no page for a quarter before 2025, to come, or that doesn't exist", :aggregate_failures do

@@ -31,9 +31,9 @@ RSpec.describe "CAC 40 stocks" do
       expect(page).to have_css("h1", text: "CAC 40 stocks in 2026, and over 1, 5 and 10 years")
       expect(page).to have_text("At the close of Dec 18, 2026.").and have_text("1 of 3 stocks has risen. Median return: −4.0%.")
       expect(page).to have_text("37 stocks are missing from the table, for lack of recent prices.")
-      expect(table_rows).to eq(["L'Oréal S.A. €120.00 +20.0% +20.0% +50% +200%",
-                                "Stellantis N.V. €120.00 −4.0% −4.0% — —",
-                                "Renault S.A. €120.00 −25.0% −25.0% +140% −40%"])
+      expect(table_rows).to eq(["L'Oréal S.A. OR.PA €120.00 +20.0% +20.0% +50% +200%",
+                                "Stellantis N.V. STLAP.PA €120.00 −4.0% −4.0% — —",
+                                "Renault S.A. RNO.PA €120.00 −25.0% −25.0% +140% −40%"])
     end
 
     it "still names the finished year before the first session of the next", :aggregate_failures do
@@ -41,7 +41,7 @@ RSpec.describe "CAC 40 stocks" do
       visit cac40_stocks_path
 
       expect(page).to have_css("h1", text: "CAC 40 stocks in 2026, and over 1, 5 and 10 years")
-      expect(table_rows.first).to start_with("L'Oréal S.A. €120.00 +20.0%")
+      expect(table_rows.first).to start_with("L'Oréal S.A. OR.PA €120.00 +20.0%")
     end
 
     it "ranks over another period, with the stocks it can't measure last", :aggregate_failures do
@@ -56,7 +56,7 @@ RSpec.describe "CAC 40 stocks" do
     it "reads in French and leads to a stock and to the guide", :aggregate_failures do
       visit "/fr/cac-40-stocks"
 
-      expect(page).to have_css("tbody tr", text: /L'Oréal S\.A\.\s+120,00.€\s+\+20,0.%/)
+      expect(page).to have_css("tbody tr", text: /L'Oréal S\.A\.\s+OR\.PA\s+120,00.€\s+\+20,0.%/)
       expect(page).to have_link("L'histoire du CAC 40\u00a0: rendements, krachs et poids des dividendes", href: "/fr/articles/performance-cac-40-historique")
       expect(page).to have_link("Renault S.A.", href: "/fr/instruments/RNO.PA")
     end
@@ -101,7 +101,7 @@ RSpec.describe "CAC 40 stocks" do
         expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.group-returns'))")).to eq(0)
         gaps = page.evaluate_script(<<~JS)
           [...document.querySelectorAll(".group-returns tbody tr")].map((row) =>
-            row.querySelector(".asset-table-price").getBoundingClientRect().left - row.querySelector(".asset-table-name").getBoundingClientRect().right)
+            row.querySelector(".asset-table-price").getBoundingClientRect().left - row.querySelector(".instrument-name").getBoundingClientRect().right)
         JS
         expect(gaps).to all(be >= 0)
       end

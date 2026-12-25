@@ -30,14 +30,14 @@ RSpec.describe "CAC 40 stocks of a finished month" do
     expect(page).to have_css("h1", text: "CAC 40 stocks in November 2026")
     expect(page).to have_text("From the close of Oct 30, 2026 to the close of Nov 30, 2026, dividends included.")
     expect(page).to have_text("1 of 3 stocks rose. Median return: 0.0%. The index itself: +2.3%. A fund that tracks it, dividends included: +2.8%.")
-    expect(table_rows).to eq(["Sanofi S.A. +22.8% −1.1%", "L'Oréal S.A. 0.0% +10.0%", "Stellantis N.V. −17.5% −21.2%"])
+    expect(table_rows).to eq(["Sanofi S.A. SAN.PA +22.8% −1.1%", "L'Oréal S.A. OR.PA 0.0% +10.0%", "Stellantis N.V. STLAP.PA −17.5% −21.2%"])
     expect(page).to have_text("the change from the close of Nov 30, 2026 to the close of Dec 21, 2026")
     expect(page).to have_text("37 stocks are left out, for lack of a price at every session.")
     expect(page).to have_css("[aria-current=page]", text: "November")
 
     click_link "October", match: :first
     expect(page).to have_css("h1", text: "CAC 40 stocks in October 2026")
-    expect(table_rows.first).to eq("Stellantis N.V. +20.0% −35.0%")
+    expect(table_rows.first).to eq("Stellantis N.V. STLAP.PA +20.0% −35.0%")
 
     click_link "← CAC 40 stocks now"
     expect(page).to have_current_path("/cac-40-stocks")

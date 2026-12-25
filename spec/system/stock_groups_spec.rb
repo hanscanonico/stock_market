@@ -35,9 +35,9 @@ RSpec.describe "US stocks by industry" do
       click_link "Semiconductor stocks"
       expect(page).to have_css("h1", exact_text: "Semiconductor stocks today").and have_text("Companies that design chips, make them,")
       expect(page).to have_text("Since the start of 2026, 1 of these 3 stocks has beaten the S&P 500, which has returned +20.0%. Their median return is +20.0%.")
-      expect(rows).to eq(["Micron Technology Inc. $120.00 +140.0% — +20% +100%",
-                          "NVIDIA Corporation $120.00 +20.0% — +100% +5,900%",
-                          "Intel Corporation $120.00 −20.0% — −50% —"])
+      expect(rows).to eq(["MU Micron Technology Inc. $120.00 +140.0% — +20% +100%",
+                          "NVDA NVIDIA Corporation $120.00 +20.0% — +100% +5,900%",
+                          "INTC Intel Corporation $120.00 −20.0% — −50% —"])
       expect(page).to have_text("the list isn't complete").and have_text("(checked on Dec 25, 2026)")
     end
 
@@ -63,13 +63,13 @@ RSpec.describe "US stocks by industry" do
       visit "/stocks/semiconductors"
       click_link "10 years"
       expect(page).to have_text("Over the past ten years, 1 of these 2 stocks has beaten the S&P 500, which has returned +200%.")
-      expect(rows.map { |row| row[/\A\w+/] }).to eq(%w[NVIDIA Micron Intel])
+      expect(rows.map { |row| row[/\A\w+/] }).to eq(%w[NVDA MU INTC])
       expect(page).to have_css("link[rel=canonical][href$='/stocks/semiconductors']", visible: :all)
 
       expect(page).to have_no_link("Semiconductor stocks", exact: true)
       click_link "US bank stocks"
       expect(page).to have_css("h1", exact_text: "US bank stocks today")
-      expect(rows).to eq(["JPMorgan Chase & Co. $120.00 +9.1% — — —"])
+      expect(rows).to eq(["JPM JPMorgan Chase & Co. $120.00 +9.1% — — —"])
     end
 
     it "reads in French", :aggregate_failures do

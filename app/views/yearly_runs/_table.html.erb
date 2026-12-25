@@ -1,22 +1,22 @@
 <%# locals: (group:, page:) %>
-<div class="assets-table-container stock-list group-returns mt-4">
+<div class="assets-table-container instrument-list group-returns mt-4">
   <table class="assets-table">
     <thead>
       <tr>
-        <th scope="col" class="asset-table-name"><%= t("assets.index.table.name") %></th>
+        <th scope="col" class="instrument-name"><%= t("assets.index.table.name") %></th>
         <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
         <% %w[years since weakest].each do |column| %>
-          <th scope="col"><%= t("yearly_runs.columns.#{column}") %></th>
+          <th scope="col" class="asset-table-return"><%= t("yearly_runs.columns.#{column}") %></th>
         <% end %>
         <% if group.year_under_way %>
-          <th scope="col"><%= group.year_under_way %></th>
+          <th scope="col" class="asset-table-return"><%= group.year_under_way %></th>
         <% end %>
       </tr>
     </thead>
     <tbody>
       <% group.rows.each do |row| %>
         <tr class="asset-table-row" id="<%= group_row_id(row) %>">
-          <td class="asset-table-name"><%= link_to row.name, instrument_path(row.symbol), class: "row-link" %></td>
+          <%= render "shared/instrument_name", **name_lines(row), href: instrument_path(row.symbol) %>
           <td class="asset-table-price">
             <%= listed_price(page.now&.price_of(row.symbol), article_money(row.price, row.currency, precision: 2)) %>
             <% if (live = page.now&.price_of(row.symbol)) %>
@@ -25,11 +25,11 @@
               <span class="asset-table-price-date"><%= listed_close(group.result.date) %></span>
             <% end %>
           </td>
-          <td class="asset-table-change"><%= row.years %></td>
-          <td class="asset-table-change"><%= row.since %></td>
-          <td class="asset-table-change"><%= article_percent(row.weakest) %> <%= tag.div(row.weakest_year, class: "text-muted text-xs") %></td>
+          <td class="asset-table-return"><%= row.years %></td>
+          <td class="asset-table-return"><%= row.since %></td>
+          <td class="asset-table-return"><%= article_percent(row.weakest) %> <span class="asset-table-price-date"><%= row.weakest_year %></span></td>
           <% if group.year_under_way %>
-            <td class="asset-table-change"><%= coloured_return(row.so_far) %></td>
+            <td class="asset-table-return"><%= coloured_return(row.so_far) %></td>
           <% end %>
         </tr>
       <% end %>

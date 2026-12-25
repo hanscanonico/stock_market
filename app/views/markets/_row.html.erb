@@ -1,9 +1,6 @@
 <%# locals: (row:, group:, now:, precision: 1) %>
 <tr class="asset-table-row" id="<%= row.symbol.parameterize(separator: "_") %>_row">
-  <td class="asset-table-name">
-    <%= link_to t("markets.names").fetch(row.symbol.to_sym), instrument_path(row.symbol), class: "row-link" %>
-    <span class="market-symbol"><%= row.symbol %></span>
-  </td>
+  <%= render "shared/instrument_name", name: t("markets.names").fetch(row.symbol.to_sym), detail: row.symbol, href: instrument_path(row.symbol) %>
   <% if now || !group.funds? %>
     <td class="asset-table-price">
       <%= market_level(group, row) %>

@@ -26,7 +26,7 @@ RSpec.describe "The returns of a group at current prices" do
   end
 
   def html = response.parsed_body
-  def cells(rows) = rows.map { |row| row.css("td").map { it.text.squish } }
+  def cells(rows) = rows.map { |row| row.css(".instrument-name span:first-child, td").map { it.text.squish } }
   def table = cells(html.css(".group-returns tbody tr"))
 
   def refresh(path = "/live-markets/cac-40-stocks")
@@ -198,7 +198,7 @@ RSpec.describe "The returns of a group at current prices" do
       refresh("/fr/live-markets/dividend")
       expect(refreshed.keys).to eq(%w[group_summary schd_row vym_row])
       expect(refreshed["group_summary"].squish).to match(/\ADepuis le début de 2026, 1 de ces 2 fonds a battu le S&amp;P 500/)
-      expect(refreshed_row("schd_row").first).to eq("Fund SCHD (SCHD)")
+      expect(refreshed_row("schd_row").first).to eq("SCHD")
     end
   end
 
@@ -216,8 +216,8 @@ RSpec.describe "The returns of a group at current prices" do
       publish(new_york("XLK", 132.0), new_york("XLE", 108.0), new_york("^SP500TR", 126.0))
       get "/sp-500-sectors"
 
-      expect(table).to eq([["Energy (XLE)", "$108.00 −10.00% Live", "+35.0%", "—", "—", "—"],
-                           ["Technology (XLK)", "$132.00 +10.00% Live", "+32.0%", "—", "—", "—"]])
+      expect(table).to eq([["Energy", "$108.00 −10.00% Live", "+35.0%", "—", "—", "—"],
+                           ["Technology", "$132.00 +10.00% Live", "+32.0%", "—", "—", "—"]])
       expect(html.at_css("main").text.squish).to include(
         "The order is that of the close of Dec 22, 2026.",
         "Since the start of 2026, 2 of 2 sectors have beaten the S&P 500, which has returned +26.0%."
@@ -287,9 +287,9 @@ RSpec.describe "The returns of a group at current prices" do
     it "follows the first funds, and compares them all at the last closes", :aggregate_failures do
       get "/largest-etfs"
 
-      expect(table).to eq([["GLD (GLD)", "$132.00 +10.00% Live", "+65.0%", "—", "—", "—"],
-                           ["VOO (VOO)", "$126.00 +5.00% Live", "+26.0%", "—", "—", "—"],
-                           ["TLT (TLT)", "$120.00 −4.00% Close Dec 22", "−4.0%", "—", "—", "—"]])
+      expect(table).to eq([["GLD", "$132.00 +10.00% Live", "+65.0%", "—", "—", "—"],
+                           ["VOO", "$126.00 +5.00% Live", "+26.0%", "—", "—", "—"],
+                           ["TLT", "$120.00 −4.00% Close Dec 22", "−4.0%", "—", "—", "—"]])
       expect(html.at_css("#group_summary").text.squish).to start_with("Since the start of 2026, 1 of 3 funds has beaten the S&P 500, whose return is +25.0%.")
         .and end_with("These figures are those of the close of Dec 22, 2026.")
       expect(html.at_css("main").text).to include(I18n.t("group_returns.ex_dividend"))
@@ -306,7 +306,7 @@ RSpec.describe "The returns of a group at current prices" do
       refresh("/live-markets/largest-etfs?period=year_to_date")
 
       expect(refreshed.keys).to eq(%w[group_summary gld_row voo_row tlt_row])
-      expect(refreshed_row("voo_row")).to eq(["VOO (VOO)", "$126.00 +5.00% Live", "+26.0%", "—", "—", "—"])
+      expect(refreshed_row("voo_row")).to eq(["VOO", "$126.00 +5.00% Live", "+26.0%", "—", "—", "—"])
       expect(refreshed["group_summary"]).to include("1 of 3 funds").and include("close of Dec 22, 2026")
     end
   end

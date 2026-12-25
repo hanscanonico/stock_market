@@ -3,24 +3,24 @@
   <% if moves.empty? %>
     <p class="text-muted text-sm"><%= none %></p>
   <% else %>
-    <div class="assets-table-container stock-list">
+    <div class="assets-table-container instrument-list instrument-list-narrow">
       <table class="assets-table">
         <thead>
           <tr>
             <th scope="col"><%= t("assets.index.table.name") %></th>
-            <th scope="col"><%= t("stock_moves.day") %></th>
-            <th scope="col"><%= t("performers.period_page.since") %></th>
+            <th scope="col" class="asset-table-return"><%= t("stock_moves.day") %></th>
+            <th scope="col" class="asset-table-return"><%= t("performers.period_page.since") %></th>
           </tr>
         </thead>
         <tbody>
           <% moves.each do |move| %>
             <tr class="asset-table-row">
-              <td class="asset-table-name">
-                <%= link_to move.name, instrument_path(move.symbol), class: "row-link" %>
-                <span class="market-symbol"><%= move.symbol %> · <%= l(move.date, format: :day) %></span>
+              <%= render "shared/instrument_name", **name_lines(move), href: instrument_path(move.symbol) %>
+              <td class="asset-table-return">
+                <%= coloured_return(move.change_percent) %>
+                <time class="asset-table-price-date" datetime="<%= move.date.iso8601 %>"><%= l(move.date, format: :day) %></time>
               </td>
-              <td class="asset-table-change"><%= coloured_return(move.change_percent) %></td>
-              <td class="asset-table-change"><%= coloured_return(move.change_since) %></td>
+              <td class="asset-table-return"><%= coloured_return(move.change_since) %></td>
             </tr>
           <% end %>
         </tbody>

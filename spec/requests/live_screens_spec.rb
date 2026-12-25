@@ -34,7 +34,7 @@ RSpec.describe "Screens at current prices" do
   end
 
   def rows
-    response.parsed_body.css("tbody tr").map { |row| row.css("td").map { |cell| cell.text.squish } }
+    response.parsed_body.css("tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
   end
 
   def followed = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")

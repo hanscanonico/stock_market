@@ -14,22 +14,6 @@
   }
 }
 
-.market-groups .row-link {
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.market-groups .row-link:hover {
-  color: var(--accent);
-}
-
-.market-symbol {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  color: var(--ink-faint);
-}
-
 .market-day {
   display: grid;
   grid-template-columns: 6.5rem auto;

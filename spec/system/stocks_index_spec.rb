@@ -14,7 +14,7 @@ RSpec.describe "Stocks Index" do
 
       visit instruments_path
 
-      expect(all(".assets-table th").map(&:text)).to eq(["Name", "Price", "1 day", "1 year", "Money traded"])
+      expect(all(".assets-table thead th").map(&:text)).to eq(["Name", "Price", "1 day", "1 year", "Money traded"])
     end
 
     it "displays stock data in table rows" do

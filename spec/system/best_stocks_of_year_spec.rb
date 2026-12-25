@@ -27,8 +27,8 @@ RSpec.describe "Best and worst stocks of a finished year" do
     expect(page).to have_css("h1", text: "Best and worst performing US stocks of 2025")
     expect(page).to have_text("From the close of Dec 31, 2024 to the close of Dec 31, 2025")
     expect(page).to have_text("3 stocks compared: 2 rose, and the median return was +8.5%.")
-    expect(page).to have_css("tr", text: /PL\s+Planet Labs PBC.*\+388\.1%.*-28\.3%/m)
-    expect(page).to have_css("tr", text: /TTD.*-67\.7%.*-59\.7%/m)
+    expect(page).to have_css("tr", text: /PL\s+Planet Labs PBC.*\+388\.1%.*−28\.3%/m)
+    expect(page).to have_css("tr", text: /TTD.*−67\.7%.*−59\.7%/m)
     expect(page).to have_text("the change from the close of Dec 31, 2025 to the close of Dec 21, 2026")
     expect(page).to have_text("They are not a forecast.")
   end
@@ -99,7 +99,7 @@ RSpec.describe "Best and worst stocks of a finished year" do
         emulate_width(width)
         visit "/fr/best-performing-stocks/2025"
 
-        expect(page).to have_css(".asset-table-change", text: "+1\u202F134,6 %")
+        expect(page).to have_css(".asset-table-return", text: "+1\u202F134,6 %")
         expect(page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)")).to all(eq(0))
       end
     end

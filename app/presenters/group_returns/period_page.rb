@@ -4,6 +4,8 @@ module GroupReturns
   # A list of assets ranked by their return over a finished month, quarter or year.
   # A page names its `members` and `benchmarks`.
   class PeriodPage
+    include Assets::NameLines
+
     # The list is today's: the further back, the more of its members would not have been on it yet.
     FIRST_MONTH = Date.new(2025, 1, 1)
 
@@ -45,7 +47,6 @@ module GroupReturns
     def missing_count = members::SYMBOLS.size - compared
     def checked_on = members::CHECKED_ON
     def since? = session_date > last_date
-    def label(performer) = performer.name
 
     private
 

@@ -1,10 +1,7 @@
 <%# locals: (row:) %>
 <tr class="asset-table-row">
-  <td class="asset-table-name">
-    <%= link_to row.name, row.group, class: "row-link" %>
-    <span class="block text-muted text-xs"><%= group_leaders(row.group.symbols) %></span>
-  </td>
+  <%= render "shared/instrument_name", name: row.name, detail: group_leaders(row.group.symbols), href: polymorphic_path(row.group) %>
   <% row.returns.each do |period, change| %>
-    <td class="asset-table-change"><%= group_return(change, period) %></td>
+    <td class="asset-table-return"><%= group_return(change, period) %></td>
   <% end %>
 </tr>

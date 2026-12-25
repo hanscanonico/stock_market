@@ -159,37 +159,25 @@ button.category-pill {
   z-index: 1;
 }
 
-:is(.asset-table-symbol, .instrument-name) a {
+.instrument-name a {
   color: var(--ink);
   text-decoration: none;
+}
+
+.instrument-name a > :first-child {
   font-weight: var(--font-weight-semibold);
 }
 
-.asset-table-symbol a {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
-  letter-spacing: 0.04em;
-}
+.instrument-name a:hover { color: var(--accent); }
 
-:is(.asset-table-symbol, .instrument-name) a:hover {
-  text-decoration: none;
-  color: var(--accent);
-}
-
-:is(.asset-table-symbol, .asset-table-name, .instrument-name) a.row-link::after {
+.instrument-name a::after {
   content: "";
   position: absolute;
   inset: 0;
   cursor: pointer;
 }
 
-.asset-table-name {
-  color: var(--ink);
-  font-family: var(--font-display);
-  font-size: var(--font-size-base);
-}
-
-:is(.asset-table-price, .asset-table-change, .asset-table-year, .asset-table-money, .screen-value) {
+:is(.asset-table-price, .asset-table-change, .asset-table-return, .asset-table-year, .asset-table-money, .screen-value) {
   font-family: var(--font-mono);
   font-size: var(--font-size-sm);
   font-variant-numeric: tabular-nums;
@@ -517,6 +505,7 @@ button.category-pill {
   display: block;
   font-family: var(--font-sans);
   font-size: var(--font-size-xs);
+  word-spacing: normal;
   color: var(--ink-faint);
 }
 
@@ -577,7 +566,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 /* "+9,15 %": the space of this typeface is as wide as a digit. */
-:lang(fr) :is(.asset-price, .returns-value, td.asset-table-change) { word-spacing: -0.4ch; }
+:lang(fr) :is(.asset-price, .returns-value, td.asset-table-change, td.asset-table-return) { word-spacing: -0.4ch; }
 
 .returns-value-unavailable { color: var(--ink-disabled); font-weight: var(--font-weight-normal); }
 

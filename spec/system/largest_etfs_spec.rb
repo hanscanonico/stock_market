@@ -31,10 +31,10 @@ RSpec.describe "Largest ETFs" do
       within("footer") { click_link "Largest ETFs" }
 
       expect(page).to have_css("h1", text: "The 100 largest US ETFs in 2026, and over 1, 5 and 10 years")
-      expect(table_rows).to eq(["VanEck Semiconductor ETF (SMH) $120.00 +50.0% +50.0% +100% +900%",
-                                "Vanguard S&P 500 ETF (VOO) $120.00 +20.0% +20.0% +50% +200%",
-                                "iShares 20+ Year Treasury Bond ETF (TLT) $120.00 −7.7% −7.7% −25% −25%",
-                                "iShares Bitcoin Trust ETF (IBIT) $120.00 −25.0% −25.0% — —"])
+      expect(table_rows).to eq(["SMH VanEck Semiconductor ETF $120.00 +50.0% +50.0% +100% +900%",
+                                "VOO Vanguard S&P 500 ETF $120.00 +20.0% +20.0% +50% +200%",
+                                "TLT iShares 20+ Year Treasury Bond ETF $120.00 −7.7% −7.7% −25% −25%",
+                                "IBIT iShares Bitcoin Trust ETF $120.00 −25.0% −25.0% — —"])
       expect(page).to have_text("96 funds are missing from the table, for lack of recent prices.")
     end
 
@@ -50,7 +50,7 @@ RSpec.describe "Largest ETFs" do
       click_link "10 years"
 
       expect(page).to have_current_path(largest_etfs_path(period: "ten_years"))
-      expect(table_rows.map { |row| row[/\((\w+)\)/, 1] }).to eq(%w[SMH VOO TLT IBIT])
+      expect(table_rows.map { |row| row[/^\S+/] }).to eq(%w[SMH VOO TLT IBIT])
       expect(page).to have_link("2026", href: "/largest-etfs")
       expect(page).to have_css("link[rel=canonical][href$='/largest-etfs']", visible: :all)
       expect(page).to have_css("th[aria-sort=descending]", text: "10 years", count: 1).and have_css("th[aria-sort]", count: 1)
@@ -63,7 +63,7 @@ RSpec.describe "Largest ETFs" do
 
       expect(page).to have_text(/1 fonds sur 4 a battu le S&P 500, dont la performance est de \+20,0.%/)
       expect(page).to have_link("5 ans", href: "/fr/largest-etfs?period=five_years")
-      expect(page).to have_link("VanEck Semiconductor ETF (SMH)", href: "/fr/instruments/SMH")
+      expect(page).to have_link("SMH", href: "/fr/instruments/SMH")
       expect(page).to have_link(href: "/fr/articles/qu-est-ce-qu-un-etf")
     end
 

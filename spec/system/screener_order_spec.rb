@@ -13,7 +13,7 @@ RSpec.describe "The order of a screener's matches", :js do
     visit screeners_path(indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above", threshold: 1)
   end
 
-  def matches = all("#screener_results tbody .row-link").map(&:text)
+  def matches = all("#screener_results tbody .instrument-name span:first-child").map(&:text)
   def have_order(heading) = have_css("th[aria-sort]", count: 1).and(have_css("th[aria-sort=ascending] a[aria-current=true]", text: heading))
 
   it "is said by the heading and by the menu, and stays for the next scan", :aggregate_failures do

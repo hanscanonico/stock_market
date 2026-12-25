@@ -36,15 +36,15 @@ RSpec.describe "Most volatile stocks" do
       expect(page).to have_text("12 stocks compared over the year to the close of Dec 18, 2026. " \
                                 "The S&P 500: volatility 15.8%, largest fall −1.0%.")
       expect(find_by_id("cac40")).to have_text("The index itself: volatility 31.5%, largest fall −2.0%.")
-      expect(table_rows("us").first).to eq("Stock 0 15.8% −1.0%")
-      expect(table_rows("us").map { |row| row[/\d+/].to_i }).to eq([*0..9, *11.downto(2)])
+      expect(table_rows("us").first).to eq("US00 Stock 0 15.8% −1.0%")
+      expect(table_rows("us").map { |row| row[/\AUS\d+ Stock (\d+)/, 1].to_i }).to eq([*0..9, *11.downto(2)])
     end
 
     it "lists the whole CAC 40 the steadiest first, before the US stocks in French", :aggregate_failures do
       visit "/fr/most-volatile-stocks"
 
       expect(all("section h2").map(&:text)).to eq(["Le CAC 40, de la plus stable à la plus volatile", "Actions américaines"])
-      expect(table_rows("cac40")).to match([/\AAir Liquide S\.A\. 47,0.% −2,9.%\z/, /\AL'Oréal S\.A\. /])
+      expect(table_rows("cac40")).to match([/\AAir Liquide S\.A\. AI\.PA 47,0.% −2,9.%\z/, /\AL'Oréal S\.A\. OR\.PA /])
       expect(page).to have_link("Air Liquide S.A.", href: "/fr/instruments/AI.PA")
       expect(find_by_id("cac40")).to have_text("Il manque 38 membres, faute d'un an de cours jusqu'à cette date.")
       expect(find_by_id("us")).to have_no_text("Il manque")

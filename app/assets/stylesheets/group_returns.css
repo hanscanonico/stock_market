@@ -1,4 +1,4 @@
-.group-returns th a {
+.group-returns thead a {
   color: inherit;
 }
 
@@ -10,58 +10,46 @@
   content: " ▼";
 }
 
-@media (width > 48em) {
-  .group-returns .asset-table-price {
-    white-space: nowrap;
-  }
-}
-
+/* The name and the price share a line, and the returns the next one, however many they are. */
 @media (max-width: 48em) {
   .group-returns .assets-table tr {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
+    flex-wrap: wrap;
     border-bottom: var(--border-width-1) solid var(--table-border-color);
   }
 
+  .group-returns .assets-table tr::before {
+    flex-basis: 100%;
+    order: 1;
+    content: "";
+  }
+
   .group-returns .assets-table :is(th, td) {
-    padding: var(--space-2) var(--space-1);
     border-bottom: 0;
   }
 
-  .group-returns .assets-table th {
-    white-space: nowrap;
-  }
-
-  .group-returns .assets-table .asset-table-name {
-    grid-column: span 3;
+  .group-returns .assets-table .instrument-name {
+    flex: 1;
+    min-width: 0;
+    max-width: none;
     padding-bottom: 0;
   }
 
-  .group-returns .assets-table td.asset-table-price {
-    justify-self: end;
-    padding: var(--space-2) var(--space-2) 0 0;
+  .group-returns .assets-table .asset-table-price {
+    max-width: 45%;
+    padding-bottom: 0;
+    padding-inline-end: var(--space-2);
     font-size: var(--font-size-xs);
+    white-space: normal;
   }
 
-  .group-returns .asset-table-row:has(.asset-table-price-date) > :is(.asset-table-name, .asset-table-price) {
-    grid-column: span 2;
+  .group-returns .assets-table .asset-table-return {
+    flex: 1;
+    order: 2;
+    min-width: 0;
   }
 
-  .group-returns .assets-table tr:not(:has(.asset-table-price)) .asset-table-name {
-    grid-column: span 4;
-  }
-
-  .group-returns .assets-table th:is(.asset-table-name, .asset-table-price) {
+  .group-returns .assets-table thead :is(.instrument-name, .asset-table-price) {
     display: none;
-  }
-
-  .group-returns .asset-table-change :is(.positive, .negative) {
-    padding-inline: var(--space-1);
-  }
-}
-
-@media (max-width: 21.25em) {
-  .group-returns .asset-table-change :is(.positive, .negative) {
-    font-size: var(--font-size-2xs);
   }
 }

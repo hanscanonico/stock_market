@@ -56,7 +56,7 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
     it "ties each cell of #{path} to its column" do
       get path
 
-      expect(response.parsed_body.css(".assets-table th").pluck("scope")).to have_attributes(size: 5).and all(eq("col"))
+      expect(response.parsed_body.css(".assets-table thead th").pluck("scope")).to have_attributes(size: 5).and all(eq("col"))
     end
   end
 

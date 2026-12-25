@@ -3,30 +3,23 @@
   <% if movers.empty? %>
     <p class="text-muted text-sm"><%= t("live_quotes.movers.lists.#{key}.none") %></p>
   <% else %>
-    <div class="assets-table-container stock-list">
+    <div class="assets-table-container instrument-list instrument-list-narrow">
       <table class="assets-table">
         <thead>
           <tr>
             <th scope="col"><%= t("live_quotes.movers.company") %></th>
-            <th scope="col"><%= t("assets.index.table.price") %></th>
-            <th scope="col"><%= t("movers.change") %></th>
+            <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+            <th scope="col" class="asset-table-change"><%= t("movers.change") %></th>
           </tr>
         </thead>
         <tbody>
           <% movers.each do |mover| %>
             <tr class="asset-table-row">
-              <td class="asset-table-symbol">
-                <% if today.page?(mover) %>
-                  <%= link_to mover.symbol, instrument_path(mover.symbol), class: "row-link" %>
-                <% else %>
-                  <span class="mover-symbol"><%= mover.symbol %></span>
-                <% end %>
-                <span class="mover-detail"><%= mover.name %></span>
-              </td>
+              <%= render "shared/instrument_name", **name_lines(mover), href: (instrument_path(mover.symbol) if today.page?(mover)) %>
               <td class="asset-table-price">
                 <%= tag.span format_asset_price(mover.price, "USD"), data: price_data(mover.symbol, mover.price, today.fetched_at) %>
                 <% if key == :most_traded %>
-                  <span class="mover-detail"><%= t("live_quotes.movers.volume", shares: short_volume(mover.volume)) %></span>
+                  <span class="asset-table-price-date"><%= t("live_quotes.movers.volume", shares: short_volume(mover.volume)) %></span>
                 <% end %>
               </td>
               <td class="asset-table-change"><span class="<%= change_direction(mover.change_percent) %>"><%= signed_change(mover.change_percent) %></span></td>

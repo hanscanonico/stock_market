@@ -23,7 +23,7 @@ RSpec.describe "Stocks up every year at current prices" do
   end
 
   def html = response.parsed_body
-  def rows(scope = html) = scope.css("#us tbody tr").map { |row| [row.css("td")[1], row.css("td").last].map { it.text.squish } }
+  def rows(scope = html) = scope.css("#us tbody tr").map { |row| [row.at_css("td"), row.css("td").last].map { it.text.squish } }
 
   def refresh = get("/live-markets/stocks-up-every-year", headers: { "Accept" => "text/vnd.turbo-stream.html" })
 

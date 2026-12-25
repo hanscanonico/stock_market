@@ -326,7 +326,7 @@ RSpec.describe "Live quotes", :js do
         expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
         expect(page.evaluate_script(<<~JS)).to be(true)
           [...document.querySelectorAll(".movers-today .assets-table-container")].every(box => box.scrollWidth <= box.clientWidth) &&
-            [...document.querySelectorAll(".movers-today .asset-table-symbol")].every(company => company.clientWidth >= 90)
+            [...document.querySelectorAll(".movers-today tbody .instrument-name")].every(company => company.clientWidth >= 90)
         JS
       ensure
         clear_emulated_width

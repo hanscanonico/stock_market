@@ -1,21 +1,21 @@
-<div class="assets-table-container stock-list">
+<div class="assets-table-container instrument-list instrument-list-narrow">
   <table class="assets-table">
     <thead>
       <tr>
-        <th scope="col"><%= t("stock_splits.date") %></th>
-        <th scope="col"><%= t("assets.index.table.symbol") %></th>
-        <th scope="col" class="hidden-mobile"><%= t("assets.index.table.name") %></th>
-        <th scope="col"><%= t("stock_splits.split") %></th>
-        <th scope="col"><%= t("stock_splits.change_since") %></th>
+        <th scope="col"><%= t("assets.index.table.name") %></th>
+        <th scope="col" class="asset-table-split"><%= t("stock_splits.split") %></th>
+        <th scope="col" class="asset-table-change"><%= t("performers.period_page.since") %></th>
       </tr>
     </thead>
     <tbody>
       <% events.each do |event| %>
         <tr class="asset-table-row">
-          <td class="text-sm"><time datetime="<%= event.date.iso8601 %>"><%= l(event.date, format: :day) %></time></td>
-          <td class="asset-table-symbol"><%= link_to event.symbol, instrument_path(event.symbol), class: "row-link", title: event.name %></td>
-          <td class="asset-table-name hidden-mobile"><%= event.name %></td>
-          <td class="text-sm font-semibold"><%= page.ratio(event.split) %></td>
+          <%= render "shared/instrument_name", **name_lines(event), href: instrument_path(event.symbol) %>
+          <td class="asset-table-split">
+            <span class="whitespace-nowrap"><%= page.ratio(event.split) %></span>
+            <%= page.reverse_note(event.split) %>
+            <time class="asset-table-price-date whitespace-nowrap" datetime="<%= event.date.iso8601 %>"><%= l(event.date, format: :day) %></time>
+          </td>
           <td class="asset-table-change">
             <% if event.change_percent %>
               <%= render "assets/daily_change", change: event.change_percent.round(1) %>
