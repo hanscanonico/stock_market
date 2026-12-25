@@ -33,12 +33,14 @@ export function calendarMarks(days, { min, max, width, options }, widthOf) {
   if (!part) return []
 
   const marks = []
-  let before = days[min - 1] ?? dayBefore(days[0], part)
-  let previous = part.of(before, min - 1)
+  let marked = days[min - 1] ?? dayBefore(days[0], part)
+  let previous = part.of(marked, min - 1)
   for (let i = min; i <= max; i++) {
     const current = part.of(days[i], i)
-    if (current !== previous) marks.push({ value: i, ...part.named(days[i], before) })
-    before = days[i]
+    if (current !== previous) {
+      marks.push({ value: i, ...part.named(days[i], marked) })
+      marked = days[i]
+    }
     previous = current
   }
   if (part.named !== onlyYear) tellYear(marks, days)
@@ -52,14 +54,14 @@ function dayBefore(day, part) {
   return new Date(Date.parse(day) - (part.days > 7 ? 4 : 1) * DAY).toISOString().slice(0, 10)
 }
 
-function dayAndMonth(day, before) {
-  const newYear = year(day) !== year(before)
+function dayAndMonth(day, marked) {
+  const newYear = year(day) !== year(marked)
   const name = written(day, { day: "numeric", month: "short" })
   return { lines: newYear ? [name, year(day)] : [name], newYear }
 }
 
-function monthOrYear(day, before) {
-  const newYear = year(day) !== year(before)
+function monthOrYear(day, marked) {
+  const newYear = year(day) !== year(marked)
   return { lines: [newYear ? year(day) : written(day, { month: "short" })], newYear }
 }
 
