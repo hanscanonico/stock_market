@@ -10,7 +10,7 @@ module Indicators
     Result = Data.define(:session_date, :matches)
 
     def call
-      cache_until_stock_sync("alert_examples", AlertExample::ALL) do
+      cache_until_stock_sync("alert_examples", AlertExample::ALL.to_h { |example| [example.key, example.params] }) do
         session = Assets::UsSession.new
         Result.new(session_date: session.date, matches: session.date ? matches(session) : {})
       end

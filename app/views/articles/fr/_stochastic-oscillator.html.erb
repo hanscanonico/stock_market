@@ -187,7 +187,7 @@
   <li><strong>L'utiliser seul.</strong> Le stochastique ignore la tendance. Associez-le à un filtre de tendance et à un stop fondé sur la volatilité, comme l'<%= link_to_article "average-true-range-atr", "ATR" %>.</li>
 </ul>
 
-<p>Le screener permet de chercher une condition sur le stochastique dans tous les actifs, par exemple un %K qui croise le %D ou un %K sous 20, et une alerte sur indicateur vous prévient par e-mail quand elle se réalise sur un titre précis. Les deux fonctionnent sur les clôtures quotidiennes. Pendant la séance, le screener donne aussi la valeur de chaque résultat au prix actuel, et une alerte peut vérifier la condition si vous le demandez.</p>
+<p>Le screener permet de chercher une condition sur le stochastique dans tous les actifs, par exemple un %K qui croise le %D ou un %K sous 20, et une <%= ready_alert_link "alerte sur le passage du %K au-dessus du %D", :stochastic_k_above_d %> vous prévient pour un titre précis. Les deux fonctionnent sur les clôtures quotidiennes. Pendant la séance, le screener donne aussi la valeur de chaque résultat au prix actuel, et une alerte peut vérifier la condition si vous le demandez.</p>
 
 <p class="article-cta"><%= link_to "Repérer les signaux du stochastique", screeners_path, class: "btn btn-primary" %></p>
 

@@ -113,7 +113,7 @@
 
 <p>To find every asset where a cross just happened, the screener accepts the same condition across the whole database, or "SMA 50 is above SMA 200" to list everything currently in a long-term uptrend. A trend filter like that is also a common way to make the <%= link_to_article "macd-indicator", "MACD" %> and other short-term signals less noisy.</p>
 
-<p class="article-cta"><%= link_to_alerts "Set up a golden cross alert", class: "btn btn-primary" %></p>
+<p class="article-cta flex flex-wrap gap-2"><%= ready_alert_link "Set up a golden cross alert", :golden_cross, class: "btn btn-primary" %> <%= ready_alert_link "Set up a death cross alert", :death_cross, class: "btn btn-outline" %></p>
 
 <p>The <%= link_to_article "stock-alerts-technical-indicators" %> guide covers other alert ideas, and <%= link_to "the screener", screeners_path %> needs a free account.</p>
 

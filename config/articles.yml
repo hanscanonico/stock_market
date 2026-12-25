@@ -141,7 +141,7 @@ bull-vs-bear-market:
   category: market_history
   slugs: { en: bull-vs-bear-market, fr: marche-haussier-vs-baissier }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-25
   related: [stock-market-crashes-history, vix-volatility-index, time-in-the-market-vs-timing-the-market, portfolio-rebalancing]
   instruments: ["^GSPC", "^NDX", BTC-USD]
 
@@ -157,7 +157,7 @@ vix-volatility-index:
   category: market_history
   slugs: { en: vix-volatility-index, fr: indice-vix-volatilite }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [stock-market-crashes-history, average-true-range-atr, bollinger-bands, bull-vs-bear-market]
   instruments: ["^VIX", "^GSPC"]
 
@@ -165,7 +165,7 @@ technical-analysis-for-beginners:
   category: technical_analysis
   slugs: { en: technical-analysis-for-beginners, fr: analyse-technique-debutant }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-25
   related: [how-to-read-stock-charts, best-technical-indicators, moving-averages-sma-vs-ema, rsi-indicator, average-true-range-atr]
   instruments: [AAPL, "^GSPC", BTC-USD]
 
@@ -181,7 +181,7 @@ best-technical-indicators:
   category: technical_analysis
   slugs: { en: best-technical-indicators, fr: meilleurs-indicateurs-techniques }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [rsi-indicator, macd-indicator, moving-averages-sma-vs-ema, bollinger-bands, golden-cross-death-cross]
   instruments: [AAPL, NVDA, "^GSPC"]
 
@@ -189,7 +189,7 @@ rsi-indicator:
   category: technical_analysis
   slugs: { en: rsi-indicator, fr: indicateur-rsi }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [stochastic-oscillator, macd-indicator, stock-screener-guide, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, TSLA, "^GSPC", BTC-USD]
 
@@ -197,7 +197,7 @@ macd-indicator:
   category: technical_analysis
   slugs: { en: macd-indicator, fr: indicateur-macd }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [moving-averages-sma-vs-ema, rsi-indicator, golden-cross-death-cross, stock-screener-guide]
   instruments: [MSFT, AAPL, "^GSPC"]
 
@@ -205,7 +205,7 @@ moving-averages-sma-vs-ema:
   category: technical_analysis
   slugs: { en: moving-averages-sma-vs-ema, fr: moyennes-mobiles-sma-ema }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [golden-cross-death-cross, macd-indicator, bollinger-bands, technical-analysis-for-beginners]
   instruments: ["^GSPC", AAPL, QQQ]
 
@@ -222,7 +222,7 @@ golden-cross-death-cross:
   category: technical_analysis
   slugs: { en: golden-cross-death-cross, fr: golden-cross-et-death-cross }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [moving-averages-sma-vs-ema, macd-indicator, bull-vs-bear-market]
   instruments: ["^GSPC", "^NDX", BTC-USD]
 
@@ -230,7 +230,7 @@ bollinger-bands:
   category: technical_analysis
   slugs: { en: bollinger-bands, fr: bandes-de-bollinger }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [average-true-range-atr, rsi-indicator, moving-averages-sma-vs-ema, vix-volatility-index]
   instruments: [AAPL, TSLA, "^GSPC"]
 
@@ -238,7 +238,7 @@ stochastic-oscillator:
   category: technical_analysis
   slugs: { en: stochastic-oscillator, fr: oscillateur-stochastique }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-25
   related: [rsi-indicator, macd-indicator, best-technical-indicators]
   instruments: [AAPL, "^GSPC", BTC-USD]
 
@@ -254,7 +254,7 @@ adx-indicator:
   category: technical_analysis
   slugs: { en: adx-indicator, fr: indicateur-adx }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-25
   related: [average-true-range-atr, moving-averages-sma-vs-ema, ichimoku-cloud, stochastic-oscillator]
   instruments: [NVDA, "^GSPC", BTC-USD]
 
@@ -270,7 +270,7 @@ volume-indicators-obv-mfi-cmf:
   category: technical_analysis
   slugs: { en: volume-indicators-obv-mfi-cmf, fr: indicateurs-de-volume-obv-mfi-cmf }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-25
   related: [how-to-read-stock-charts, rsi-indicator, best-technical-indicators, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, SPY]
 

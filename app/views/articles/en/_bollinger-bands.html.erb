@@ -152,7 +152,7 @@
 
 <p>Open any instrument page and add Bollinger Bands from the indicator picker, then tick 20 and untick 10. They are drawn on the price chart with the middle, upper and lower bands. Add Keltner Channels at the same time to compare the two envelopes, or the ATR for a separate volatility pane.</p>
 
-<p>The screener can compare a band with the price across every asset. Set the condition to the upper band crossing below the price, which is the same as a close breaking above the band, to find breakouts, or the lower band being above the price to find stretched declines. An indicator alert does the same for a single asset and emails you once a day, after the close, when it happens.</p>
+<p>The screener can compare a band with the price across every asset. Set the condition to the upper band crossing below the price, which is the same as a close breaking above the band, to find breakouts, or the lower band being above the price to find stretched declines. An <%= ready_alert_link "alert on a close above the upper band", :above_upper_band %> does the same for a single asset: it is checked on each daily close, and during the session if you ask.</p>
 
 <p class="article-cta"><%= link_to "Scan for Bollinger breakouts", screeners_path, class: "btn btn-primary" %></p>
 

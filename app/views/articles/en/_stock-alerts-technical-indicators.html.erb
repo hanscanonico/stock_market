@@ -17,7 +17,7 @@
 
 <p>Every alert has the same parts: an <strong>asset</strong>, a <strong>series</strong> to watch (an indicator such as the 14-day RSI), a <strong>condition</strong> (crosses above, crosses below, is above, is below) and a <strong>reference</strong>, which is either a fixed number like 30 or another series like the 200-day moving average or the closing price. When the condition becomes true, you get a notification.</p>
 
-<p>Written out, an alert reads like a sentence: "Tell me when <%= link_to_instrument "AAPL", "Apple" %>'s RSI(14) crosses below 30." If you can write the sentence, you can set the alert.</p>
+<p>Written out, an alert reads like a sentence: "Tell me when <%= link_to_instrument "AAPL", "Apple" %>'s RSI(14) crosses below 30." If you can write the sentence, you can <%= ready_alert_link "set the alert", :rsi_oversold, on: "AAPL" %>.</p>
 
 <h2>Price alerts vs indicator alerts</h2>
 
@@ -27,7 +27,7 @@
 
 <h2>Which stock alerts are worth setting?</h2>
 
-<p>A short list of well-known signals covers most needs. The table gives each one in the form an alert takes, with the indicator on the left and what it is compared with on the right.</p>
+<p>A short list of well-known signals covers most needs. The table gives each one in the form an alert takes, with the indicator on the left and what it is compared with on the right. Each name opens the alert, filled in: only the asset is left to choose.</p>
 
 <div class="article-table-wrap">
   <table class="article-table">
@@ -41,43 +41,43 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row">RSI enters oversold</th>
+        <th scope="row"><%= ready_alert_link "RSI enters oversold", :rsi_oversold %></th>
         <td>RSI(14)</td>
         <td>crosses below</td>
         <td>30</td>
       </tr>
       <tr>
-        <th scope="row">RSI enters overbought</th>
+        <th scope="row"><%= ready_alert_link "RSI enters overbought", :rsi_overbought %></th>
         <td>RSI(14)</td>
         <td>crosses above</td>
         <td>70</td>
       </tr>
       <tr>
-        <th scope="row">Price closes above the 200-day SMA</th>
+        <th scope="row"><%= ready_alert_link "Price closes above the 200-day SMA", :above_200_day_average %></th>
         <td>SMA(200)</td>
         <td>crosses below</td>
         <td>Price (close)</td>
       </tr>
       <tr>
-        <th scope="row">Golden cross</th>
+        <th scope="row"><%= ready_alert_link "Golden cross", :golden_cross %></th>
         <td>SMA(50)</td>
         <td>crosses above</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
-        <th scope="row">Death cross</th>
+        <th scope="row"><%= ready_alert_link "Death cross", :death_cross %></th>
         <td>SMA(50)</td>
         <td>crosses below</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
-        <th scope="row">MACD bullish cross</th>
+        <th scope="row"><%= ready_alert_link "MACD bullish cross", :macd_above_signal %></th>
         <td>MACD line</td>
         <td>crosses above</td>
         <td>MACD signal line</td>
       </tr>
       <tr>
-        <th scope="row">Close above the upper Bollinger Band</th>
+        <th scope="row"><%= ready_alert_link "Close above the upper Bollinger Band", :above_upper_band %></th>
         <td>Bollinger upper band (20)</td>
         <td>crosses below</td>
         <td>Price (close)</td>
@@ -94,7 +94,7 @@
 
 <h3>Price crossing the 200-day moving average</h3>
 
-<p>The 200-day simple moving average is the most widely watched long-term trend line. An alert in each direction on an index such as the <%= link_to_instrument "^GSPC", "S&P 500" %> tells you when the broad market's long-term trend may be changing, which for many investors is the one signal worth reacting to. Expect false alarms when the price hovers near the line.</p>
+<p>The 200-day simple moving average is the most widely watched long-term trend line. An alert in each direction on an index such as the <%= link_to_instrument "^GSPC", "S&P 500" %>, <%= ready_alert_link "above the line", :above_200_day_average, on: "^GSPC" %> and <%= ready_alert_link "below it", :below_200_day_average, on: "^GSPC" %>, tells you when the broad market's long-term trend may be changing, which for many investors is the one signal worth reacting to. Expect false alarms when the price hovers near the line.</p>
 
 <h3>Golden cross and death cross</h3>
 
@@ -147,7 +147,7 @@
 
 <p>Checked on daily closes, indicator alerts suit swing traders and long-term investors who want to know about a change in trend within a day. The check during the session tells you sooner, but less surely: an RSI at 29 at noon can end the day at 31, and the alert will have gone off all the same.</p>
 
-<p class="article-cta"><%= link_to "Create a free account to set your first alert", new_user_registration_path, class: "btn btn-primary" %></p>
+<p class="article-cta"><%= alert_link "Set your first alert", new_price_alert_path, class: "btn btn-primary" %></p>
 
 <h2>Using alerts without overtrading</h2>
 

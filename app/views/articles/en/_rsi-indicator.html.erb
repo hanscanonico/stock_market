@@ -193,7 +193,7 @@
 
 <p>For another level, another period or other assets, use the <%= link_to "screener", screeners_path %>: set the condition, such as "RSI 9 is below 20", and it returns every asset that matches on the latest close. It needs a free account. The <%= link_to_article "stock-screener-guide" %> walks through more examples.</p>
 
-<p>If you follow one asset, an indicator alert emails you when its RSI crosses a level you choose, for example when bitcoin's RSI crosses below 30. Alerts are checked on each daily close, and during the session if you ask. See <%= link_to_article "stock-alerts-technical-indicators" %> for setup ideas, or create one from the <%= link_to_alerts "indicator alerts page" %>. In the fake-money <%= link_to "Alpha Arena", alpha_arena_path %>, one of the rule-based house agents, Mean Reverter, buys RSI-oversold names, so you can watch the idea traded in public.</p>
+<p>If you follow one asset, an indicator alert emails you when its RSI crosses a level you choose, for example <%= ready_alert_link "when bitcoin's RSI crosses below 30", :rsi_oversold, on: "BTC-USD" %>. Alerts are checked on each daily close, and during the session if you ask. See <%= link_to_article "stock-alerts-technical-indicators" %> for setup ideas, or create one from the <%= link_to_alerts "indicator alerts page" %>. In the fake-money <%= link_to "Alpha Arena", alpha_arena_path %>, one of the rule-based house agents, Mean Reverter, buys RSI-oversold names, so you can watch the idea traded in public.</p>
 
 <h2 id="faq">FAQ</h2>
 
