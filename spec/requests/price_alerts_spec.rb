@@ -130,6 +130,91 @@ RSpec.describe "Price alerts" do
     end
   end
 
+  describe "changing the price" do
+    let!(:alert) { create(:price_alert, user: user, asset: apple, price: 350, armed_at: 1.day.ago) }
+
+    def change_to(price) = patch(price_alert_path(alert), params: { price_alert: { price: price } })
+
+    it "opens on the price it waits for, with the asset's own", :aggregate_failures do
+      get indicator_alerts_path
+      get response.parsed_body.at_css("#price_alert_#{alert.id} a[href$='/edit']")["href"]
+
+      expect(page_text).to include("Change the alert on Apple Inc.", "Apple Inc. $341.00", "Suggested levels:")
+      expect(page_text).not_to include("yours is in use")
+      expect(response.parsed_body.at_css("input[name='price_alert[price]']")["value"]).to eq("350")
+      expect(response.parsed_body.at_css("[name='price_alert[asset_id]']")).to be_nil
+    end
+
+    it "stays on the same alert as a suggested level is chosen, without JavaScript too", :aggregate_failures do
+      get edit_price_alert_path(alert)
+      level = response.parsed_body.at_css("#price_alert_levels a")
+      expect([level.text, level["href"]]).to eq(["+10%: $375.10", edit_price_alert_path(alert, price: 375.1)])
+
+      get level["href"]
+      expect(response.parsed_body.at_css("input[name='price_alert[price]']")["value"]).to eq("375.1")
+      expect(alert.reload.price).to eq(350)
+    end
+
+    it "waits for the new one, with the free alert in use", :aggregate_failures do
+      change_to("330")
+
+      expect(response).to redirect_to(indicator_alerts_path)
+      expect(flash[:notice]).to eq("Alert on. We'll email you when Apple Inc. falls to $330.00.")
+      expect(user.price_alerts.sole).to have_attributes(price: 330, direction: "fall", active: true, armed_at: Time.current)
+    end
+
+    it "leaves a paused alert paused, and says so", :aggregate_failures do
+      alert.update_columns(active: false)
+      change_to("330")
+
+      expect(flash[:notice]).to eq("Saved. The alert is still paused.")
+      expect(alert.reload).to have_attributes(price: 330, active: false)
+    end
+
+    it "says what is wrong, and keeps the alert as it was", :aggregate_failures do
+      change_to("341")
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(page_text).to include("Change the alert on Apple Inc.", "Choose a price above or below the current one.")
+      expect(alert.reload.price).to eq(350)
+    end
+
+    it "goes on to a new alert if this one has gone off", :aggregate_failures do
+      alert.update_columns(active: false, reached_on: Date.current, reached_price: 350.1)
+      change_to("360")
+      expect(response).to redirect_to(new_price_alert_path(asset_id: apple.id, price: "360"))
+      expect(flash[:notice]).to eq("Rose to $350.10: this alert has gone off. You can set a new one here.")
+      expect(alert.reload.price).to eq(350)
+
+      get edit_price_alert_path(alert)
+      expect(response).to redirect_to(new_price_alert_path(asset_id: apple.id))
+    end
+
+    it "isn't offered on a symbol that is no longer quoted, nor accepted", :aggregate_failures do
+      apple.update!(symbol: "GONE", current_price_date: 1.year.ago)
+      get indicator_alerts_path
+      expect(response.parsed_body.at_css("#price_alert_#{alert.id} a[href$='/edit']")).to be_nil
+
+      [-> { get edit_price_alert_path(alert) }, -> { change_to("350") }, -> { change_to("330") }].each do |request|
+        request.call
+        expect(response).to redirect_to(instrument_path(apple))
+        expect(flash[:alert]).to include("GONE is no longer quoted")
+      end
+      expect(alert.reload.price).to eq(350)
+    end
+
+    { "opened" => ->(alert) { get edit_price_alert_path(alert) },
+      "changed" => ->(alert) { patch price_alert_path(alert), params: { price_alert: { price: "330" } } } }.each do |done, request|
+      it "refuses that somebody else's is #{done}", :aggregate_failures do
+        theirs = create(:price_alert, price: 350)
+        instance_exec(theirs, &request)
+
+        expect(response).to have_http_status(:not_found)
+        expect(theirs.reload.price).to eq(350)
+      end
+    end
+  end
+
   describe "pausing and resuming" do
     let!(:alert) { create(:price_alert, user: user, asset: apple, price: 350) }
 

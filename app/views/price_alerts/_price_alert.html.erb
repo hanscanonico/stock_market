@@ -19,6 +19,7 @@
     <% else %>
       <%= button_to price_alert.active? ? t("alerts.actions.pause") : t("alerts.actions.resume"),
                     toggle_price_alert_path(price_alert), method: :patch, class: "btn btn-outline btn-sm" %>
+      <%= link_to t("alerts.actions.change"), edit_price_alert_path(price_alert), class: "btn btn-outline btn-sm" unless price_alert.asset.retired? %>
     <% end %>
 
     <%= button_to t("alerts.actions.delete"), price_alert_path(price_alert), method: :delete, class: "btn btn-outline btn-sm btn-danger",

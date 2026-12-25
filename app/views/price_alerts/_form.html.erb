@@ -9,11 +9,11 @@
     </div>
   <% end %>
 
-  <%= render "indicator_alerts/asset_field", f: f, asset_id: price_alert.asset_id %>
+  <%= render "indicator_alerts/asset_field", f: f, asset_id: price_alert.asset_id if price_alert.new_record? %>
 
   <%= turbo_frame_tag "price_alert_asset", data: { chosen_asset_target: "frame" } do %>
     <%= render partial: "asset_price", collection: list.prices, as: :live, locals: { list: list } %>
-    <div id="price_alert_levels"><%= render partial: "levels", collection: list.prices, as: :live %></div>
+    <div id="price_alert_levels"><%= render partial: "levels", collection: list.prices, as: :live, locals: { price_alert: price_alert } %></div>
   <% end %>
 
   <%= turbo_frame_tag "price_alert_price_field", class: "block mb-6" do %>

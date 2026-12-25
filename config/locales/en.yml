@@ -1377,6 +1377,7 @@ en:
       pause: "Pause"
       resume: "Resume"
       delete: "Delete"
+      change: "Change"
       confirm_delete: "Delete this alert?"
     flash:
       created: "Alert created."

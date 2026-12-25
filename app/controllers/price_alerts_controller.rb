@@ -8,10 +8,19 @@ class PriceAlertsController < ApplicationController
   before_action :leave_retired_asset, only: :new
   before_action :ask_to_sign_up, only: :new, unless: -> { user_signed_in? || params[:member] == "true" }
   before_action :authenticate_user!
-  before_action :find_alert, only: %i[destroy toggle]
+  before_action :find_alert, only: %i[edit update destroy toggle]
+  before_action -> { leave_retired_asset(@price_alert.asset) }, only: %i[edit update]
 
   def new
     @price_alert = PriceAlert.new(params.permit(:asset_id, :price))
+    @list = chosen_asset
+    ask_as_the_page_opens { ask_for_list(@list) }
+  end
+
+  def edit
+    return wait_for_another if @price_alert.reached?
+
+    @price_alert.assign_attributes(params.permit(:price))
     @list = chosen_asset
     ask_as_the_page_opens { ask_for_list(@list) }
   end
@@ -27,6 +36,16 @@ class PriceAlertsController < ApplicationController
       @list = chosen_asset
       render :new, status: :unprocessable_content
     end
+  end
+
+  def update
+    typed = params.expect(price_alert: [:price])[:price]
+    changed = @price_alert.change_price(typed, newest_price)
+    return wait_for_another(price: typed) if @price_alert.reached?
+    return redirect_to(indicator_alerts_path, notice: changed_notice, status: :see_other) if changed
+
+    @list = chosen_asset
+    render :edit, status: :unprocessable_content
   end
 
   def destroy
@@ -48,12 +67,17 @@ class PriceAlertsController < ApplicationController
   private
 
   def resume
-    @price_alert.arm(newest_price)
-    if save
+    if current_user.with_lock { @price_alert.resume(newest_price) }
       redirect_to indicator_alerts_path, notice: waiting_notice, status: :see_other
     else
-      redirect_to indicator_alerts_path, alert: @price_alert.errors.full_messages.to_sentence, status: :see_other
+      refusal = @price_alert.errors.full_messages.to_sentence.presence
+      redirect_to indicator_alerts_path, alert: refusal, status: :see_other
     end
+  end
+
+  def wait_for_another(**filled_in)
+    gone_off = t("price_alerts.flash.too_late", outcome: helpers.price_alert_outcome(@price_alert))
+    redirect_to new_price_alert_path(asset_id: @price_alert.asset_id, **filled_in), notice: gone_off, status: :see_other
   end
 
   # Two requests at once must not both fit under the free plan's limit.
@@ -68,6 +92,8 @@ class PriceAlertsController < ApplicationController
   def newest_price
     @price_alert.asset && LiveQuotes::InstrumentPrice.build(asset: @price_alert.asset)
   end
+
+  def changed_notice = @price_alert.active? ? waiting_notice : t("price_alerts.flash.changed_while_paused")
 
   def waiting_notice
     t("price_alerts.flash.#{@price_alert.direction}", name: @price_alert.asset.processed_name,
