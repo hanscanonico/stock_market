@@ -1,0 +1,3 @@
+<% if @page.now.complete? %>
+  <%= turbo_stream.update "live_yearly_runs", method: :morph, partial: "yearly_runs/groups", locals: { page: @page } %>
+<% end %>

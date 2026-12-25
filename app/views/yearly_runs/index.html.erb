@@ -1,0 +1,27 @@
+<% set_seo(title: t("yearly_runs.seo.title"), description: t("yearly_runs.seo.description"), canonical: yearly_runs_path) %>
+
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("yearly_runs.title") %></h1>
+  <p class="mt-4"><%= t("yearly_runs.intro") %></p>
+  <% if @page.groups.any? %>
+    <%= tag.div(**live_yearly_runs_attributes(@page)) { render "yearly_runs/groups", page: @page } %>
+
+    <% if @page.us %>
+      <%= render "yearly_runs/spans", result: @page.us.result %>
+    <% end %>
+
+    <h2 class="text-lg font-semibold mt-6"><%= t("yearly_runs.reading.title") %></h2>
+    <% %w[closes price survivors coverage].each do |note| %>
+      <p class="mt-2"><%= t("yearly_runs.reading.#{note}", date: l(@page.members_checked_on, format: :session)) %></p>
+    <% end %>
+    <ul class="mt-4">
+      <li class="mt-1"><%= link_to t("nav.performers"), performers_path %></li>
+      <li class="mt-1"><%= link_to t("volatilities.nav"), volatilities_path %></li>
+      <li class="mt-1"><%= link_to t("stock_falls.nav"), stock_falls_path %></li>
+      <li class="mt-1"><%= link_to t("streaks.nav"), streaks_path %></li>
+    </ul>
+    <p class="text-muted text-sm mt-4"><%= t("performers.past") %></p>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

@@ -98,6 +98,7 @@ Rails.application.routes.draw do
                                       constraints: { year: /\d{4}/, part: /0[1-9]|1[0-2]|q[1-4]/ },
                                       defaults: { format: :turbo_stream }
     get "live-markets/best-performing-stocks", to: "live_quotes#performers", as: :live_performers, defaults: { format: :turbo_stream }
+    get "live-markets/stocks-up-every-year", to: "live_quotes#yearly_runs", as: :live_yearly_runs, defaults: { format: :turbo_stream }
     get "live-markets/sp-500-in-:currency", to: "live_quotes#currency_years", as: :live_currency_years, defaults: { format: :turbo_stream }
     get "live-markets/us-stocks-in-:currency", to: "live_quotes#currency_returns", as: :live_currency_returns, defaults: { format: :turbo_stream }
     get "live-markets/:group", to: "live_quotes#group_returns", as: :live_group_returns, defaults: { format: :turbo_stream },
@@ -195,6 +196,7 @@ Rails.application.routes.draw do
     resources :stock_moves, path: "biggest-stock-moves", only: %i[index show], param: :year,
                             constraints: { year: /\d{4}/ }
     resources :volatilities, path: "most-volatile-stocks", only: :index
+    resources :yearly_runs, path: "stocks-up-every-year", only: :index
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support

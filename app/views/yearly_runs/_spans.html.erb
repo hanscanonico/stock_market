@@ -1,0 +1,26 @@
+<%# locals: (result:) %>
+<h2 class="text-lg font-semibold mt-6"><%= t("yearly_runs.spans.title") %></h2>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("yearly_runs.spans.title") %>">
+  <table class="period-table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("yearly_runs.spans.period") %></th>
+        <th scope="col"><%= t("yearly_runs.spans.share") %></th>
+        <th scope="col"><%= t("yearly_runs.spans.stocks") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% result.spans.select { |span| span.compared.positive? }.each do |span| %>
+        <tr>
+          <th scope="row"><%= t("yearly_runs.spans.last", count: span.years) %></th>
+          <td><%= article_percent(span.share, signed: false, precision: 1) %></td>
+          <td><%= t("yearly_runs.spans.of", risen: span.risen, compared: span.compared) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if result.sequel.after_a_run %>
+  <h2 class="text-lg font-semibold mt-6"><%= t("yearly_runs.sequel.title") %></h2>
+  <p class="mt-2"><%= yearly_runs_sequel(result.sequel) %></p>
+<% end %>

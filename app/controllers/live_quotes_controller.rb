@@ -160,6 +160,11 @@ class LiveQuotesController < ApplicationController
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 
+  def yearly_runs
+    @page = YearlyRuns::IndexPage.build
+    @page.now ? answer_with(@page.now) : head(:no_content)
+  end
+
   def simulation
     @simulation = Investments::LiveSimulation.build(params.expect(:holdings))
     @simulation ? answer_with(@simulation.live_prices) : head(:no_content)

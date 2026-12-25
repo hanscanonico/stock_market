@@ -27,6 +27,7 @@ RSpec.describe "French tool and support pages" do
     "/etfs" => "/fr/etfs",
     "/etfs/dividend" => "/fr/etfs/dividend",
     "/most-volatile-stocks" => "/fr/most-volatile-stocks",
+    "/stocks-up-every-year" => "/fr/stocks-up-every-year",
     "/us-stocks-in-euros" => "/fr/us-stocks-in-euros",
     "/sp-500-in-pounds" => "/fr/sp-500-in-pounds",
     "/biggest-stock-moves" => "/fr/biggest-stock-moves",

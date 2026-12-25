@@ -1,0 +1,39 @@
+fr:
+  yearly_runs:
+    nav: "Actions en hausse chaque année"
+    seo:
+      title: "Actions en hausse chaque année depuis 5, 7 ou 10 ans"
+      description: "Les actions du CAC 40 et les actions américaines qui ont gagné du terrain chaque année civile, dividendes compris : nombre d'années de suite, année la plus faible et évolution depuis janvier."
+    llms_txt:
+      title: "Les actions en hausse chaque année"
+      description: "Les actions américaines et du CAC 40 qui montent chaque année civile depuis le plus longtemps, avec l'année la plus faible de chacune, et la rareté de ces séries."
+    title: "Les actions en hausse chaque année"
+    intro: "Quelles actions ont monté chaque année civile, sans une seule année de baisse, et depuis combien de temps ? Le compte remonte à partir de la dernière année terminée, dividendes compris."
+    groups:
+      us: "Actions américaines"
+      cac40: "Actions du CAC 40"
+    found:
+      zero: "Nous en suivons %{compared} qui ont au moins %{years} années complètes de cours. Aucune n'a monté chacune des %{years} dernières, jusqu'à %{last_year}."
+      one: "Nous en suivons %{compared} qui ont au moins %{years} années complètes de cours. Une seule a monté chacune des %{years} dernières, jusqu'à %{last_year}."
+      other: "Nous en suivons %{compared} qui ont au moins %{years} années complètes de cours, et %{count} ont monté chacune des %{years} dernières, jusqu'à %{last_year}."
+    longest: "La plus longue série est de %{count} ans."
+    columns:
+      years: "Années"
+      since: "Depuis"
+      weakest: "Plus faible"
+    spans:
+      title: "Est-il rare de monter chaque année ?"
+      period: "En hausse chacune des"
+      share: "Part"
+      stocks: "Actions américaines"
+      last: "%{count} dernières années"
+      of: "%{risen} sur %{compared}"
+    sequel:
+      title: "Une longue série continue-t-elle ?"
+      text: "Depuis %{from}, les actions américaines en hausse depuis au moins %{run} années de suite ont encore monté l'année suivante dans %{after} des cas. L'ensemble des actions américaines comparées a monté dans %{usual} des cas."
+    reading:
+      title: "Comment lire ces chiffres"
+      closes: "Chaque année va de la dernière clôture de l'année précédente à sa propre dernière clôture, ajustées des divisions et des dividendes. L'année où une action entre en Bourse ne compte pas."
+      price: "Comme les dividendes comptent, une action peut être en hausse une année où son seul cours a légèrement baissé. Une année peut aussi cacher une forte chute, rattrapée avant la fin de décembre."
+      survivors: "Seules les actions encore cotées sont comparées. Celles qui ont fait faillite ou ont été rachetées manquent, si bien que les années de hausse paraissent ici plus fréquentes qu'elles ne l'ont été."
+      coverage: "Les actions américaines sont celles que nous suivons et qui valent au moins 1 $, pas tout le marché. Les membres du CAC 40 sont ceux publiés par Euronext, vérifiés le %{date}."

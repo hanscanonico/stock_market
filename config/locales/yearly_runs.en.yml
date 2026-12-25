@@ -1,0 +1,39 @@
+en:
+  yearly_runs:
+    nav: "Stocks up every year"
+    seo:
+      title: "Stocks That Have Gone Up Every Year for 7 Years or More"
+      description: "The US stocks that have gained in every calendar year for the longest time, dividends included: years in a row, weakest year and this year so far. With the longest runs of France's CAC 40."
+    llms_txt:
+      title: "Stocks that have gone up every year"
+      description: "The US and CAC 40 stocks that have gained in every calendar year for the longest time, with the weakest year of each, and how rare such runs are."
+    title: "Stocks that have gone up every year"
+    intro: "Which stocks have gained in every calendar year, without a single losing one, and for how long? The count goes back from the last finished year, with dividends included."
+    groups:
+      us: "US stocks"
+      cac40: "CAC 40 stocks"
+    found:
+      zero: "We follow %{compared} with at least %{years} full years of prices. None rose in each of the last %{years}, up to %{last_year}."
+      one: "We follow %{compared} with at least %{years} full years of prices. Only one rose in each of the last %{years}, up to %{last_year}."
+      other: "We follow %{compared} with at least %{years} full years of prices, and %{count} rose in each of the last %{years}, up to %{last_year}."
+    longest: "The longest run is %{count} years."
+    columns:
+      years: "Years"
+      since: "Since"
+      weakest: "Weakest"
+    spans:
+      title: "How rare is it to rise every year?"
+      period: "Up in each of"
+      share: "Share"
+      stocks: "US stocks"
+      last: "the last %{count} years"
+      of: "%{risen} of %{compared}"
+    sequel:
+      title: "Does a long run go on?"
+      text: "Since %{from}, US stocks that had risen %{run} years in a row or more rose again the next year in %{after} of cases. All the US stocks compared rose in %{usual}."
+    reading:
+      title: "How to read these figures"
+      closes: "Each year goes from the last close of the year before to its own last close, adjusted for splits and dividends. The year in which a stock was listed doesn't count."
+      price: "Because dividends count, a stock can be up in a year when its price alone slipped. A year can also hide a deep fall that was made up by the end of December."
+      survivors: "Only stocks that still trade are compared. Those that failed or were bought are missing, so rising years look more common here than they were."
+      coverage: "Covers the US-listed stocks we follow that trade at $1 or more, not the whole market, and the members of the CAC 40 as published by Euronext, checked on %{date}."
