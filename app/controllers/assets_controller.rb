@@ -59,8 +59,7 @@ class AssetsController < ApplicationController
 
   def load_home_page
     @markets = LiveQuotes::Markets.build
-    @show_home_hero = !user_signed_in?
-    @claude = Arena::ClaudePage.build if @show_home_hero
+    @hero = Assets::HomeHero.build unless user_signed_in?
   end
 
   def ask_for_listed_prices

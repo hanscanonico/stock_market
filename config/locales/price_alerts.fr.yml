@@ -1,5 +1,13 @@
 fr:
   price_alerts:
+    example:
+      title: "Une alerte sur %{symbol}, créée le %{date}"
+      day: "%-d %B"
+      email: "E-mail le %{date}"
+      waiting: "Pas encore atteint"
+      price: "Votre prix"
+      action: "Créer cette alerte"
+      chart: "Le prix de %{name}, de %{first} le %{start} à %{last} le %{finish}"
     heading: "Prix à atteindre"
     how: "Nous regardons le prix toutes les cinq minutes et vous écrivons dès qu'il est atteint. Un prix atteint seulement entre deux passages compte aussi pour les actions, les ETF, les indices et la crypto. Pour les autres actifs, il peut nous échapper."
     reached: "Atteint"

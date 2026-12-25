@@ -1,0 +1,130 @@
+.alert-example {
+  border-top: var(--border-width-1) solid var(--ink);
+}
+
+.alert-example-title {
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-normal);
+}
+
+/* --across and --down, in percent of the plot, are where the price meets the alert. */
+.alert-example-chart {
+  --tag: 3.5rem;
+
+  padding-right: var(--tag);
+}
+
+.alert-example-plot {
+  position: relative;
+  height: 200px;
+}
+
+.alert-example-plot svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.alert-example-range {
+  fill: var(--line);
+}
+
+.alert-example-line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: var(--border-width-2);
+  vector-effect: non-scaling-stroke;
+}
+
+/* What came after the email. */
+.alert-example-plot::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 var(--across);
+  background: var(--paper-soft);
+  opacity: 0.6;
+}
+
+.alert-example-email {
+  position: relative;
+  left: var(--across);
+  width: max-content;
+  margin: 0 0 var(--space-3);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  color: var(--accent);
+  transform: translateX(calc(var(--across) * -1));
+}
+
+.alert-example-level {
+  position: absolute;
+  z-index: 1;
+  top: var(--down);
+  right: calc(var(--tag) * -1);
+  left: 0;
+  border-top: var(--border-width-1) dashed var(--ink-muted);
+}
+
+.alert-example-mark {
+  position: absolute;
+  z-index: 1;
+  top: calc(var(--space-2) * -1);
+  left: var(--across);
+  height: calc(var(--down) + var(--space-2));
+  border-left: var(--border-width-1) solid var(--accent);
+}
+
+.alert-example-mark svg {
+  box-sizing: border-box;
+  position: absolute;
+  top: 100%;
+  width: 28px;
+  height: 28px;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--paper-soft);
+  transform: translate(-50%, -50%);
+}
+
+/* Over the end of the line if it is long. */
+.alert-example-price {
+  position: absolute;
+  z-index: 2;
+  top: var(--down);
+  right: calc(var(--tag) * -1);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--ink);
+  color: var(--paper-soft);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+  transform: translateY(-50%);
+}
+
+.alert-example-chart.is-waiting .alert-example-mark {
+  display: none;
+}
+
+.alert-example-dates {
+  display: flex;
+  justify-content: space-between;
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--ink-faint);
+}
+
+.alert-example-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.alert-example-controls input {
+  flex: 1 1 10rem;
+  margin: 0;
+  accent-color: var(--accent);
+}

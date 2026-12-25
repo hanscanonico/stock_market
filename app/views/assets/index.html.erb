@@ -13,7 +13,7 @@
   </section>
 <% end %>
 
-<%= render "home_hero", claude: @claude if @show_home_hero %>
+<%= render "home_hero", hero: @hero if @hero %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
   <%= turbo_frame_tag "assets_content", data: {
@@ -21,7 +21,7 @@
         action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#keep"
       } do %>
     <div class="asset-dashboard-head">
-      <% if @show_home_hero %>
+      <% if @hero %>
         <h2><%= t("assets.index.most_traded") %></h2>
       <% elsif @page.query %>
         <h1><%= t("assets.index.results", count: @page.pagy.count, query: @page.query) %></h1>

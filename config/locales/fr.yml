@@ -714,7 +714,7 @@ fr:
   homepage:
     hero:
       headline: "Recevez un e-mail quand une action remplit vos conditions"
-      subtitle: "Choisissez un prix à atteindre, que nous vérifions toutes les cinq minutes, ou une condition, par exemple le RSI qui passe sous 30, que nous vérifions après chaque clôture, et pendant la séance si vous le demandez. Le screener trouve les actions qui la remplissent déjà."
+      subtitle: "Choisissez un prix à atteindre, ou une condition comme le RSI qui passe sous 30. Nous vérifions les prix toutes les cinq minutes, et les indicateurs après chaque clôture."
       cta: "Créer un compte gratuit"
       no_account: "Sans inscription"
       claude: "Avec de l'argent fictif, ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
@@ -722,6 +722,9 @@ fr:
       leaderboard: "Testez vos règles de trading sur dix ans de prix, puis faites-les tourner au jour le jour avec de l'argent fictif."
       simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
       movers: "Les plus fortes hausses et baisses du jour à Wall Street, et les nouveaux plus hauts sur 52 semaines."
+      screener: "Les actions américaines dont le RSI est sous 30 ou au-dessus de 70, et vos propres conditions."
+      industries: "Actions par secteur"
+      industries_text: "Quels secteurs se portent bien, des puces et des banques au spatial et aux cryptos."
 
   movers:
     title: "Palmarès des actions américaines"

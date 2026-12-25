@@ -1,5 +1,13 @@
 en:
   price_alerts:
+    example:
+      title: "An alert on %{symbol}, set on %{date}"
+      day: "%B %-d"
+      email: "Email on %{date}"
+      waiting: "Not reached yet"
+      price: "Your price"
+      action: "Set this alert now"
+      chart: "The price of %{name}, from %{first} on %{start} to %{last} on %{finish}"
     heading: "Prices to reach"
     how: "We look at the price every five minutes and email you once it is reached. A price reached only between two looks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
     reached: "Reached"
