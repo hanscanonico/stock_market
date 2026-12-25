@@ -53,6 +53,11 @@ RSpec.describe "Figures on the French pages", :js do
     expect(page).to have_css("html[lang=fr] .asset-price", text: ",50")
     price_chart_id
     expect(read_price_chart("chart.options.locale")).to eq("fr-FR")
+
+    page.go_back
+    expect(page).to have_css("html[lang=en] .asset-price", text: ".50")
+    price_chart_id
+    expect(read_price_chart("chart.options.locale")).to eq("en-US")
   end
 
   it "fits on the narrowest phones", :aggregate_failures do
