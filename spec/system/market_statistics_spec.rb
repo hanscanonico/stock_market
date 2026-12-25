@@ -19,7 +19,7 @@ RSpec.describe "Market statistics" do
       expect(sections["Falls"]).to eq(["Bear markets", "Corrections", "Worst fall of each year", "When stocks fall"])
       expect(sections.values.sum(&:size)).to eq(MarketStatistics::PAGES.size)
       expect(page).to have_text("#{MarketStatistics::PAGES.size} pages of figures")
-      expect(all(".articles-topic").pluck(:href)).to eq(all("main section").map { |section| "##{section[:id]}" })
+      expect(all(".contents-topic").pluck(:href)).to eq(all("main section").map { |section| "##{section[:id]}" })
     end
 
     it "leads to the French pages from the French footer", :aggregate_failures do

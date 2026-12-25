@@ -46,7 +46,7 @@ RSpec.describe "Links to a section of the same page", :js do
 
   it "moves to a topic without loading the list of guides again", :aggregate_failures do
     open_at("/articles", 0)
-    follow(all(".articles-topic").last)
+    follow(all(".contents-topic").last)
 
     expect(page).to have_css("body[data-kept=yes]")
   end

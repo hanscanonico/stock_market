@@ -1,11 +1,11 @@
 <%# locals: (title:, intro:, topics:, sections:) %>
-<div class="container article-page">
-  <header class="articles-index-header">
-    <h1 class="articles-index-title"><%= title %></h1>
-    <p class="articles-index-intro"><%= intro %></p>
-    <nav class="articles-topics" aria-label="<%= topics %>">
+<div class="container contents-page">
+  <header class="contents-header">
+    <h1 class="contents-heading"><%= title %></h1>
+    <p class="contents-intro"><%= intro %></p>
+    <nav class="contents-topics" aria-label="<%= topics %>">
       <% sections.each do |section| %>
-        <%= link_to section.name, "##{section.id}", class: "articles-topic", data: { turbo: false } %>
+        <%= link_to section.name, "##{section.id}", class: "contents-topic", data: { turbo: false } %>
       <% end %>
     </nav>
   </header>
