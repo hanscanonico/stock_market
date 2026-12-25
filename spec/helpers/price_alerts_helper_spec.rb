@@ -26,4 +26,10 @@ RSpec.describe PriceAlertsHelper do
       expect(helper.price_alert_level_link(live, level, nil)).to include(helper.price_alert_price(alert_at(level.price.to_s)))
     end
   end
+
+  it "names no level between two prices of a penny stock" do
+    publish(live_quote("USTC-USD", price: 0.0001, previous_close: 0.0001))
+
+    expect(helper.price_alert_levels(LiveQuotes::InstrumentPrice.build(asset: coin))).to be_empty
+  end
 end

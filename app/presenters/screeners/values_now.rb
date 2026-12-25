@@ -25,7 +25,7 @@ module Screeners
 
     # Enough that a value never reads as sitting on the threshold: 29.996, not 30.00.
     def digits_of(value)
-      usual = value.zero? || value.abs >= 1 ? 2 : 4 - value.to_d.exponent
+      usual = value.zero? || value.abs >= 1 ? 2 : SmallNumber.decimals(value)
       (usual..8).find { |digits| value.round(digits) != @criteria.threshold } || usual
     end
 

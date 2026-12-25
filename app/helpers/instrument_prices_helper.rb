@@ -20,12 +20,12 @@ module InstrumentPricesHelper
     end
   end
 
-  # The most that instrument_price shows.
+  # Those that instrument_price shows.
   def price_decimals(asset, value)
     return pair_precision(asset.currency) if asset.category == "foreign_exchange"
     return 2 if asset.rate? || asset.category == "index" || value.abs >= 1
 
-    sub_dollar_decimals(value)
+    SmallNumber.decimals(value)
   end
 
   # "+$3.25 (+0.95%)". The change of a rate is in points already, which say it all.

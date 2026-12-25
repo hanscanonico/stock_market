@@ -33,12 +33,10 @@ module ApplicationHelper
     CURRENCY_UNITS.fetch(currency_code.to_s.upcase, currency_code.to_s)
   end
 
-  SUB_DOLLAR_PRECISION = 4 # so a $0.0001 penny stock does not read as $0.00
-
   def format_asset_price(value, currency, precision: 2, scale: value, **)
     return "—" if value.nil?
 
-    precision = needed_decimals(value, sub_dollar_decimals(scale)) if scale.nonzero? && scale.abs < 1
+    precision = SmallNumber.decimals(value, scale: scale) if scale.nonzero? && scale.abs < 1
     number_to_currency(value, unit: currency_unit(currency), precision: precision, **)
   end
 
@@ -48,12 +46,6 @@ module ApplicationHelper
 
     number_with_precision(value, precision: 8, strip_insignificant_zeros: true, separator: ".", delimiter: "")
   end
-
-  # Four, or those of four significant digits: $0.003157, not $0.0032. chart_figures.js does the same.
-  def sub_dollar_decimals(price) = SUB_DOLLAR_PRECISION - [price.to_d.exponent, 0].min
-
-  # A zero past the fourth decimal says nothing: $0.0001, not $0.0001000.
-  def needed_decimals(value, most) = value.to_d.round(most).scale.clamp([most, SUB_DOLLAR_PRECISION].min, most)
 
   def date_input_field(form:, field_name:, label_text:, value: nil)
     render "shared/date_input",

@@ -1,12 +1,12 @@
 // A nonzero amount under one unit in size takes the most decimals of its format, or those of four significant digits,
-// else the least, as in format_asset_price. Without an answer here, Chart.js writes its own line.
+// else the least, as in SmallNumber. Without an answer here, Chart.js writes its own line.
 export function amountLabel({ chart, dataset, datasetIndex, parsed }) {
   const { format } = chart.getDatasetMeta(datasetIndex).yScale.options.ticks
   if (!(format?.minimumFractionDigits < format?.maximumFractionDigits)) return
 
   const underOne = parsed.y !== 0 && Math.abs(parsed.y) < 1
   const least = underOne ? format.maximumFractionDigits : format.minimumFractionDigits
-  const most = underOne ? Math.max(least, 3 - Math.floor(Math.log10(Math.abs(parsed.y)))) : least
+  const most = underOne ? Math.min(8, Math.max(least, 3 - Math.floor(Math.log10(Math.abs(parsed.y))))) : least
   const options = { ...format, minimumFractionDigits: least, maximumFractionDigits: most }
   return `${dataset.label}: ${new Intl.NumberFormat(chart.options.locale, options).format(parsed.y)}`
 }
