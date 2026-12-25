@@ -129,7 +129,7 @@
 
 <p>Sur n'importe quelle page d'instrument, ajoutez le MACD depuis le sélecteur d'indicateurs : il s'ouvre dans son propre panneau, avec la ligne MACD, la ligne de signal et l'histogramme autour d'une ligne zéro. Ajoutez le PPO pour comparer le momentum de plusieurs actifs, ou le <%= link_to_article "rsi-indicator", "RSI" %> pour avoir les deux lectures en même temps. Cela vaut aussi pour les actions françaises ou le CAC 40 que vous suivez pour votre PEA.</p>
 
-<p>Pour balayer toute la base, le screener peut chercher « l'histogramme MACD croise 0 à la hausse », ce qui correspond exactement au croisement haussier de la ligne MACD avec sa ligne de signal, ou la ligne MACD qui franchit 0 pour le signal de tendance plus lent. Les alertes sur indicateur peuvent vous prévenir par e-mail quand cela se produit sur un actif suivi, avec une vérification à chaque clôture quotidienne, et pendant la séance si vous le demandez.</p>
+<p>Pour balayer toute la base, le screener peut chercher « l'histogramme MACD croise 0 à la hausse », ce qui correspond exactement au croisement haussier de la ligne MACD avec sa ligne de signal, ou la ligne MACD qui franchit 0 pour le signal de tendance plus lent. Une <%= ready_alert_link "alerte sur le passage de la ligne MACD au-dessus de sa ligne de signal", :macd_above_signal %> vous prévient quand cela se produit sur un actif suivi. Elle est vérifiée à chaque clôture quotidienne, et pendant la séance si vous le demandez.</p>
 
 <p class="article-cta"><%= link_to "Chercher des croisements MACD", screeners_path, class: "btn btn-primary" %></p>
 

@@ -27,7 +27,7 @@
 
 <h2>Quelles alertes boursières valent la peine ?</h2>
 
-<p>Une courte liste de signaux connus couvre l'essentiel. Le tableau les présente sous la forme que prend une alerte, l'indicateur à gauche et ce à quoi on le compare à droite.</p>
+<p>Une courte liste de signaux connus couvre l'essentiel. Le tableau les présente sous la forme que prend une alerte, l'indicateur à gauche et ce à quoi on le compare à droite. Chaque nom ouvre l'alerte, déjà remplie : il ne reste qu'à choisir l'actif.</p>
 
 <div class="article-table-wrap">
   <table class="article-table">
@@ -41,43 +41,43 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row">Le RSI entre en survente</th>
+        <th scope="row"><%= ready_alert_link "Le RSI entre en survente", :rsi_oversold %></th>
         <td>RSI(14)</td>
         <td>passe en dessous de</td>
         <td>30</td>
       </tr>
       <tr>
-        <th scope="row">Le RSI entre en surachat</th>
+        <th scope="row"><%= ready_alert_link "Le RSI entre en surachat", :rsi_overbought %></th>
         <td>RSI(14)</td>
         <td>passe au-dessus de</td>
         <td>70</td>
       </tr>
       <tr>
-        <th scope="row">Le cours clôture au-dessus de la SMA 200</th>
+        <th scope="row"><%= ready_alert_link "Le cours clôture au-dessus de la SMA 200", :above_200_day_average %></th>
         <td>SMA(200)</td>
         <td>passe en dessous de</td>
         <td>Prix (clôture)</td>
       </tr>
       <tr>
-        <th scope="row">Golden cross</th>
+        <th scope="row"><%= ready_alert_link "Golden cross", :golden_cross %></th>
         <td>SMA(50)</td>
         <td>passe au-dessus de</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
-        <th scope="row">Croix de la mort</th>
+        <th scope="row"><%= ready_alert_link "Croix de la mort", :death_cross %></th>
         <td>SMA(50)</td>
         <td>passe en dessous de</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
-        <th scope="row">Croisement haussier du MACD</th>
+        <th scope="row"><%= ready_alert_link "Croisement haussier du MACD", :macd_above_signal %></th>
         <td>Ligne MACD</td>
         <td>passe au-dessus de</td>
         <td>Signal du MACD</td>
       </tr>
       <tr>
-        <th scope="row">Clôture au-dessus de la bande de Bollinger supérieure</th>
+        <th scope="row"><%= ready_alert_link "Clôture au-dessus de la bande de Bollinger supérieure", :above_upper_band %></th>
         <td>Bande supérieure de Bollinger (20)</td>
         <td>passe en dessous de</td>
         <td>Prix (clôture)</td>

@@ -1,0 +1,21 @@
+# Conditions that pages and guides name, as the settings of an alert. The price is always on the right, as in the form.
+rsi_oversold: { indicator_kind: rsi, period: 14, output: value, comparator: crosses_below, threshold: 30 }
+rsi_overbought: { indicator_kind: rsi, period: 14, output: value, comparator: crosses_above, threshold: 70 }
+mfi_overbought: { indicator_kind: mfi, period: 14, output: value, comparator: crosses_above, threshold: 80 }
+strong_trend: { indicator_kind: adx, period: 14, output: adx, comparator: crosses_above, threshold: 25 }
+macd_above_signal:
+  { indicator_kind: macd, output: macd, comparator: crosses_above, compare_kind: macd, compare_output: signal }
+stochastic_k_above_d:
+  { indicator_kind: stochastic, period: 14, output: k, comparator: crosses_above, compare_kind: stochastic, compare_period: 14, compare_output: d }
+above_upper_band:
+  { indicator_kind: bollinger_bands, period: 20, output: upper, comparator: crosses_below, compare_kind: price, compare_output: value }
+below_50_day_average:
+  { indicator_kind: sma, period: 50, output: value, comparator: crosses_above, compare_kind: price, compare_output: value }
+above_200_day_average:
+  { indicator_kind: sma, period: 200, output: value, comparator: crosses_below, compare_kind: price, compare_output: value }
+below_200_day_average:
+  { indicator_kind: sma, period: 200, output: value, comparator: crosses_above, compare_kind: price, compare_output: value }
+golden_cross:
+  { indicator_kind: sma, period: 50, output: value, comparator: crosses_above, compare_kind: sma, compare_period: 200, compare_output: value }
+death_cross:
+  { indicator_kind: sma, period: 50, output: value, comparator: crosses_below, compare_kind: sma, compare_period: 200, compare_output: value }

@@ -153,7 +153,7 @@
   <li><strong>Choisir le point d'entrée</strong> : attendre un repli où le RSI descend vers 40–50 puis se retourne, idéalement près d'un support.</li>
   <li><strong>Vérifier les volumes</strong> : l'OBV est-il près de ses sommets, ou diverge-t-il ?</li>
   <li><strong>Dimensionner</strong> avec l'ATR : stop à deux ATR sous l'entrée, taille calculée pour que ce stop coûte une petite part fixe du portefeuille.</li>
-  <li><strong>Automatiser le suivi</strong> : une <%= link_to_alerts "alerte sur indicateur" %> peut vous prévenir par e-mail si la clôture passe sous la moyenne à 50 jours, pour que la règle de sortie ne dépende pas de votre vigilance.</li>
+  <li><strong>Automatiser le suivi</strong> : une <%= ready_alert_link "alerte sur indicateur", :below_50_day_average %> peut vous prévenir par e-mail si la clôture passe sous la moyenne à 50 jours, pour que la règle de sortie ne dépende pas de votre vigilance.</li>
 </ol>
 
 <p>Écrivez les règles avant de les tester, et jugez-les sur des dizaines de trades, pas sur un seul. Le <%= link_to_article "technical-analysis-for-beginners", "guide de l'analyse technique pour débutants" %> approfondit la gestion du risque, et le <%= link_to_article "stock-screener-guide" %> présente le screener pas à pas.</p>

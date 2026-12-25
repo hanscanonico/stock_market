@@ -119,7 +119,7 @@
 
 <p>Pour trouver tous les actifs où un croisement vient de se produire, le screener accepte la même condition sur toute la base, ou « SMA 50 au-dessus de SMA 200 » pour lister tout ce qui est actuellement en tendance haussière de long terme, actions de votre PEA comprises. Un tel filtre de tendance sert aussi souvent à rendre le <%= link_to_article "macd-indicator", "MACD" %> et les autres signaux de court terme moins bruités.</p>
 
-<p class="article-cta"><%= link_to_alerts "Créer une alerte golden cross", class: "btn btn-primary" %></p>
+<p class="article-cta flex flex-wrap gap-2"><%= ready_alert_link "Créer une alerte golden cross", :golden_cross, class: "btn btn-primary" %> <%= ready_alert_link "Créer une alerte death cross", :death_cross, class: "btn btn-outline" %></p>
 
 <p>Notre article <%= link_to_article "stock-alerts-technical-indicators" %> présente d'autres idées d'alertes, et <%= link_to "le screener", screeners_path %> nécessite un compte gratuit.</p>
 

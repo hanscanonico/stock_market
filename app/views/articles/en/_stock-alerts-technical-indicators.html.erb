@@ -27,7 +27,7 @@
 
 <h2>Which stock alerts are worth setting?</h2>
 
-<p>A short list of well-known signals covers most needs. The table gives each one in the form an alert takes, with the indicator on the left and what it is compared with on the right.</p>
+<p>A short list of well-known signals covers most needs. The table gives each one in the form an alert takes, with the indicator on the left and what it is compared with on the right. Each name opens the alert, filled in: only the asset is left to choose.</p>
 
 <div class="article-table-wrap">
   <table class="article-table">
@@ -41,43 +41,43 @@
     </thead>
     <tbody>
       <tr>
-        <th scope="row">RSI enters oversold</th>
+        <th scope="row"><%= ready_alert_link "RSI enters oversold", :rsi_oversold %></th>
         <td>RSI(14)</td>
         <td>crosses below</td>
         <td>30</td>
       </tr>
       <tr>
-        <th scope="row">RSI enters overbought</th>
+        <th scope="row"><%= ready_alert_link "RSI enters overbought", :rsi_overbought %></th>
         <td>RSI(14)</td>
         <td>crosses above</td>
         <td>70</td>
       </tr>
       <tr>
-        <th scope="row">Price closes above the 200-day SMA</th>
+        <th scope="row"><%= ready_alert_link "Price closes above the 200-day SMA", :above_200_day_average %></th>
         <td>SMA(200)</td>
         <td>crosses below</td>
         <td>Price (close)</td>
       </tr>
       <tr>
-        <th scope="row">Golden cross</th>
+        <th scope="row"><%= ready_alert_link "Golden cross", :golden_cross %></th>
         <td>SMA(50)</td>
         <td>crosses above</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
-        <th scope="row">Death cross</th>
+        <th scope="row"><%= ready_alert_link "Death cross", :death_cross %></th>
         <td>SMA(50)</td>
         <td>crosses below</td>
         <td>SMA(200)</td>
       </tr>
       <tr>
-        <th scope="row">MACD bullish cross</th>
+        <th scope="row"><%= ready_alert_link "MACD bullish cross", :macd_above_signal %></th>
         <td>MACD line</td>
         <td>crosses above</td>
         <td>MACD signal line</td>
       </tr>
       <tr>
-        <th scope="row">Close above the upper Bollinger Band</th>
+        <th scope="row"><%= ready_alert_link "Close above the upper Bollinger Band", :above_upper_band %></th>
         <td>Bollinger upper band (20)</td>
         <td>crosses below</td>
         <td>Price (close)</td>

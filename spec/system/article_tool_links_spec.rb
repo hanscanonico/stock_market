@@ -8,16 +8,14 @@ RSpec.describe "Guides that lead to alerts and charts" do
   before { driven_by(:rack_test) }
 
   let(:alert_guides) do
-    %w[best-technical-indicators bollinger-bands bull-vs-bear-market golden-cross-death-cross macd-indicator
-       moving-averages-sma-vs-ema rsi-indicator technical-analysis-for-beginners vix-volatility-index
-       volume-indicators-obv-mfi-cmf]
+    %w[bollinger-bands macd-indicator rsi-indicator technical-analysis-for-beginners]
   end
 
   def read(guide, locale)
     visit article_path(slug: Article.find(guide).slug(locale), locale: (:fr if locale == :fr))
   end
 
-  def alert_links = all(".article-content a[href*='alerts']").pluck(:href).grep(/stock-alerts\z|indicator_alerts/)
+  def alert_links = all(".article-content a[href*='alerts']").pluck(:href).grep(/stock-alerts\z|indicator_alerts\z/)
 
   def alert_links_by_guide(locale)
     alert_guides.index_with do |guide|

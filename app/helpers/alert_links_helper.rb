@@ -8,6 +8,15 @@ module AlertLinksHelper
     paywall_link_to(safe_join([text, tag.span(t("gates.badge_pro"), class: "badge badge-warning")], " "), **)
   end
 
+  # +on+ is the asset, by its symbol, when the text names one. +key+ is one of Indicators::ReadyAlert.
+  def ready_alert_link(text, key, on: nil, **)
+    alert_link(text, new_indicator_alert_path(**alert_asset(on), **Indicators::ReadyAlert.fetch(key)), **)
+  end
+
+  def price_alert_link(text, price, on:, **)
+    alert_link(text, new_price_alert_path(**alert_asset(on), price: price), **)
+  end
+
   # Under a sentence that names a price still to be reached.
   def level_alert(asset, price, shown)
     path = new_price_alert_path(asset_id: asset.id, price: price.to_f.round(2))
@@ -15,11 +24,12 @@ module AlertLinksHelper
   end
 
   def cross_alert(asset, cross)
-    path = new_indicator_alert_path(asset_id: asset.id, **AverageCrosses::IndexPage::ALERTS.fetch(cross))
+    path = new_indicator_alert_path(asset_id: asset.id, **Indicators::ReadyAlert.fetch(:"#{cross}_cross"))
     tag.p(alert_link(t("alert_links.#{cross}_cross"), path), class: "text-sm mt-2")
   end
 
   private
 
+  def alert_asset(symbol) = { asset_id: symbol && Asset.where(symbol: symbol).pick(:id) }.compact
   def alert_left? = !user_signed_in? || Entitlement.alert_quota_left?(current_user)
 end
