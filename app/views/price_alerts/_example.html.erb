@@ -1,0 +1,32 @@
+<%# locals: (example:) %>
+<% price, email = price_alert_example_words(example, example.shown) %>
+<%= form_with url: new_price_alert_path, method: :get, class: "alert-example",
+              data: { controller: "price-alert-example", price_alert_example_levels_value: price_alert_example_levels(example) } do %>
+  <%= hidden_field_tag :asset_id, example.asset.id, id: nil %>
+  <h2 class="alert-example-title"><%= t("price_alerts.example.title", symbol: example.asset.symbol, date: price_alert_example_day(example.start.date)) %></h2>
+  <div class="alert-example-chart" style="--down: <%= example.shown.down %>%; --across: <%= example.shown.across %>%" data-price-alert-example-target="chart">
+    <p class="alert-example-email" data-price-alert-example-target="email"><%= email %></p>
+    <div class="alert-example-plot">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="<%= price_alert_example_summary(example) %>">
+        <polygon class="alert-example-range" points="<%= example.range %>" />
+        <polyline class="alert-example-line" points="<%= example.line %>" />
+      </svg>
+      <span class="alert-example-level"></span>
+      <span class="alert-example-mark"><%= render "shared/envelope_icon" %></span>
+      <span class="alert-example-price" aria-hidden="true" data-price-alert-example-target="price"><%= price %></span>
+    </div>
+    <p class="alert-example-dates">
+      <span><%= price_alert_example_day(example.start.date) %></span>
+      <span><%= price_alert_example_day(example.finish.date) %></span>
+    </p>
+  </div>
+  <div class="alert-example-controls">
+    <label class="text-sm font-medium" for="example_price"><%= t("price_alerts.example.price") %></label>
+    <%= range_field_tag :price, example.shown.price,
+                        id: "example_price", step: example.step,
+                        min: example.levels.first.price, max: example.levels.last.price,
+                        aria: { valuetext: "#{price}, #{email}" },
+                        data: { price_alert_example_target: "slider", action: "price-alert-example#show" } %>
+    <%= button_tag t("price_alerts.example.action"), name: nil, class: "btn btn-outline btn-sm" %>
+  </div>
+<% end %>

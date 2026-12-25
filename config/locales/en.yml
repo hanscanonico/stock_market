@@ -674,7 +674,7 @@ en:
   homepage:
     hero:
       headline: "Get an email when a US stock meets your conditions"
-      subtitle: "Set a price to reach, which we check every five minutes, or a condition such as the RSI falling below 30, which we check after every market close, and during the session if you ask. The screener finds the stocks that already meet one."
+      subtitle: "Choose a price to reach, or a condition such as the RSI falling below 30. We check prices every five minutes, and indicators after every close."
       cta: "Create a free account"
       no_account: "No account needed"
       claude: "Trading fake money, its models beat the index in %{beaten} of %{finished} rounds."
@@ -682,6 +682,9 @@ en:
       leaderboard: "Test your trading rules on ten years of prices, then run them live with fake money."
       simulation: "See what a regular investment would have returned."
       movers: "The day's biggest gains and losses in US stocks, and new 52-week highs."
+      screener: "The US stocks whose RSI is below 30 or above 70, and your own conditions."
+      industries: "Stocks by industry"
+      industries_text: "Which industries are doing well, from chips and banks to space and crypto."
 
   movers:
     title: "Market movers"

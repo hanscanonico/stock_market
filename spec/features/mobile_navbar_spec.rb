@@ -43,11 +43,11 @@ RSpec.describe "Mobile navbar", :js do
         expect(viewport_width).to eq(width)
         expect(layout_width).to eq(width)
         expect(offscreen_navbar_controls).to be_empty
-        expect(page).to have_no_link(I18n.t("nav.screener"))
+        expect(page).to have_no_css("#navbar-links")
 
         menu_toggle.click
 
-        nav_links.each { |label| expect(page).to have_link(label) }
+        within("#navbar-links") { nav_links.each { |label| expect(page).to have_link(label) } }
         expect(offscreen_navbar_controls).to be_empty
       end
     end
@@ -78,23 +78,23 @@ RSpec.describe "Mobile navbar", :js do
       emulate_phone(390)
       visit root_path
       menu_toggle.click
-      find_link(I18n.t("nav.screener"))
+      find_by_id("navbar-links")
     end
 
     it "closes on the toggle, Escape and an outside click", :aggregate_failures do
       menu_toggle.click
-      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page).to have_no_css("#navbar-links")
       expect(menu_toggle["aria-expanded"]).to eq("false")
 
       menu_toggle.click
       expect(menu_toggle["aria-expanded"]).to eq("true")
       find("body").send_keys(:escape)
-      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page).to have_no_css("#navbar-links")
 
       menu_toggle.click
-      find_link(I18n.t("nav.screener"))
+      find_by_id("navbar-links")
       find(".footer-tagline").click
-      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page).to have_no_css("#navbar-links")
     end
 
     it "puts the opened links next in keyboard order and returns focus on Escape", :aggregate_failures do
@@ -102,12 +102,12 @@ RSpec.describe "Mobile navbar", :js do
       expect(focused_text).to eq(I18n.t("nav.assets"))
 
       find("body").send_keys(:escape)
-      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page).to have_no_css("#navbar-links")
       expect(page.evaluate_script("document.activeElement.getAttribute('aria-controls')")).to eq("navbar-links")
     end
 
     it "follows a link from the menu" do
-      click_link I18n.t("nav.screener")
+      within("#navbar-links") { click_link I18n.t("nav.screener") }
 
       expect(page).to have_current_path(screeners_path)
     end
@@ -128,7 +128,7 @@ RSpec.describe "Mobile navbar", :js do
       wait_for_turbo { page.go_back }
 
       expect(menu_toggle["aria-expanded"]).to eq("false")
-      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page).to have_no_css("#navbar-links")
     end
   end
 
@@ -140,7 +140,7 @@ RSpec.describe "Mobile navbar", :js do
       visit instruments_path
       page.execute_script("window.kept = true")
       menu_toggle.click
-      find_link(I18n.t("nav.screener"))
+      find_by_id("navbar-links")
       find(".navbar-dropdown-trigger").click
       find_link(I18n.t("nav.account"))
     end
@@ -152,7 +152,7 @@ RSpec.describe "Mobile navbar", :js do
       expect(page).to have_current_path(instruments_path)
 
       expect(page.evaluate_script("window.kept")).to be(true)
-      expect(page).to have_no_link(I18n.t("nav.screener"))
+      expect(page).to have_no_css("#navbar-links")
       expect(page).to have_no_link(I18n.t("nav.account"))
     end
   end

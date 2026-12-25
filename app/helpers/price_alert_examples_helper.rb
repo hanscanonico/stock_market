@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+module PriceAlertExamplesHelper
+  # In the order that price_alert_example_controller.js reads them.
+  def price_alert_example_levels(example)
+    example.levels.map { |level| [level.down, level.across, *price_alert_example_words(example, level)] }
+  end
+
+  def price_alert_example_words(example, level)
+    price = instrument_price(example.asset, level.price, scale: example.finish.close).delete_suffix(".00")
+    return [price, t("price_alerts.example.waiting")] unless level.date
+
+    [price, t("price_alerts.example.email", date: price_alert_example_day(level.date))]
+  end
+
+  def price_alert_example_summary(example)
+    first, last = [example.start, example.finish].map { |bar| instrument_price(example.asset, bar.close) }
+    t("price_alerts.example.chart", name: example.asset.processed_name, first: first, last: last,
+                                    start: price_alert_example_day(example.start.date),
+                                    finish: price_alert_example_day(example.finish.date))
+  end
+
+  def price_alert_example_day(date) = l(date, format: t("price_alerts.example.day"))
+end
