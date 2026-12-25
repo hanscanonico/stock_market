@@ -37,8 +37,8 @@
                    data: { stock_chart_target: "canvas" } %>
   </div>
   <% if local_assigns[:caption] %>
-    <p id="chart_caption" class="chart-caption">
-      <%= caption %>
+    <p class="chart-caption">
+      <span id="chart_caption"><%= caption %></span>
       <% if candles_url %>
         <span role="status" data-stock-chart-target="candleStatus"></span>
         <span hidden data-stock-chart-target="candleNote">
