@@ -311,11 +311,11 @@ RSpec.describe "Live quotes", :js do
 
   context "with the market's movers of the day" do
     let(:weekday) { Time.current.on_weekday? ? Time.current : Time.current.prev_weekday }
-
-    before do
-      movers = Array.new(10) { |i| market_mover("MOVR#{i}", name: "Global Movers Holding Corporation #{i}", price: 1234.56, volume: 196_558_036, at: weekday) }
-      LiveQuotes::MoversBoard.write(market_movers(gainers: movers, losers: movers, most_traded: movers))
+    let(:movers) do
+      Array.new(10) { |i| market_mover("MOVR#{i}", name: "Global Movers Holding Corporation #{i}", price: 1234.56, volume: 196_558_036, at: weekday) }
     end
+
+    before { LiveQuotes::MoversBoard.write(market_movers(gainers: movers, losers: movers, most_traded: movers)) }
 
     %w[/movers /fr/movers].each do |path|
       it "fits them on a 320 px phone at #{path}", :aggregate_failures do
@@ -328,6 +328,23 @@ RSpec.describe "Live quotes", :js do
           [...document.querySelectorAll(".movers-today .assets-table-container")].every(box => box.scrollWidth <= box.clientWidth) &&
             [...document.querySelectorAll(".movers-today tbody .instrument-name")].every(company => company.clientWidth >= 90)
         JS
+      ensure
+        clear_emulated_width
+      end
+    end
+
+    [1400, 800, 390].each do |width|
+      it "keeps their room at #{width} px until they come", :aggregate_failures do
+        Rails.cache.delete(LiveQuotes::MoversBoard::KEY)
+        emulate_width(width)
+        visit movers_path
+        expect(page).to have_css(".movers-outline", count: 3)
+        height = page.evaluate_script("live_movers.offsetHeight")
+
+        companies = movers.map { it.with(name: "Mover Holdings") }
+        LiveQuotes::MoversBoard.write(market_movers(gainers: companies, losers: companies, most_traded: companies))
+        expect(page).to have_css("#today-gainers tbody tr", count: 10).and have_no_css(".movers-outline")
+        expect(page.evaluate_script("live_movers.offsetHeight")).to be_within(30).of(height)
       ensure
         clear_emulated_width
       end
