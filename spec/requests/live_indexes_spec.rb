@@ -79,6 +79,32 @@ RSpec.describe "Where the indexes stand now" do
     expect(ask("BTC-USD")).to eq(["$49,000.50 Live ▼ −2.00% 2.0% below the record close of Dec 21, 2026"])
   end
 
+  context "with the last trade after the close" do
+    let(:session) { { at: Time.utc(2026, 12, 23, 21), opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 21) } }
+
+    before do
+      travel_to(Time.utc(2026, 12, 23, 23))
+      seed_asset_values(create(:stock, symbol: "AAPL", currency: "USD"), [record_day]) { { close: 1_200 } }
+      publish(live_quote("AAPL", price: 1_100.0, previous_close: 1_000.0, **session,
+                                 extended: extended_hours(:after, price: 1_094.5, at: 1.minute.ago)),
+              live_quote("^GSPC", price: 11_400.0, previous_close: 11_400.0, **session,
+                                  extended: extended_hours(:futures, price: 11_428.5, base: 11_400.0, at: 1.minute.ago, closes_at: 1.day.from_now)))
+    end
+
+    it "writes it as the price beside it" do
+      expect(ask("AAPL,^GSPC")).to contain_exactly(start_with("$1,100.00 After hours $1,094.50 −0.50% ▲ +10.00%"),
+                                                   start_with("11,400.00 Futures +0.25% 0.00%"))
+    end
+
+    it "writes it the French way in French" do
+      get "/fr/live-indexes?symbols=AAPL,%5EGSPC", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+
+      expect(response.parsed_body.css("turbo-stream").map { |stream| stream.at_css("template").text.squish })
+        .to contain_exactly(match(/\A1\s100,00\s\$ Après la clôture 1\s094,50\s\$ −0,50\s% ▲ \+10,00\s%/),
+                            match(/\A11\s400,00 Futures \+0,25\s% 0,00\s%/))
+    end
+  end
+
   it "answers for ten symbols at most, and none we don't have", :aggregate_failures do
     symbols = Array.new(12) { |i| create(:stock, symbol: "S#{i}").tap { |asset| seed_asset_values(asset, [record_day]) }.symbol }
     publish(*symbols.map { |symbol| live_quote(symbol, price: 101.0, previous_close: 100.0) })

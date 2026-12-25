@@ -1,4 +1,4 @@
-<span class="asset-table-price"><%= index_price(level.live) %> <%= render "live_quotes/price_state", live: level.live %></span>
+<span class="asset-table-price"><%= index_price(level.live) %> <%= render "live_quotes/price_state", live: level.live, localized: true %></span>
 <% if (change = level.live.change) %>
   <span class="asset-table-change">
     <span class="<%= change_direction(change) %>"><%= change_arrow(change) %> <%= article_percent(change, precision: 2) %></span>
