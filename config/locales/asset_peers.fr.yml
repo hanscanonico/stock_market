@@ -1,6 +1,6 @@
 fr:
   asset_peers:
-    title: "Ce qui évolue comme %{symbol}"
+    title: "Ce qui évolue comme %{name}"
     title_without_ticker: "Ce qui évolue de la même façon"
     this_one: "celui-ci"
     range: "%{lowest} à %{highest}"

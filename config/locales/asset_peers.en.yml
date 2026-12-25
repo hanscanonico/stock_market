@@ -1,6 +1,6 @@
 en:
   asset_peers:
-    title: "What moves like %{symbol}"
+    title: "What moves like %{name}"
     title_without_ticker: "What moves the same way"
     this_one: "this one"
     range: "%{lowest} to %{highest}"

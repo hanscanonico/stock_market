@@ -54,6 +54,13 @@ RSpec.describe "Instruments that move like another" do
     expect(page).to have_css("h2", exact_text: "What moves the same way").and(have_text("it alone had daily changes close to those of this one over the past year: a"))
   end
 
+  it "are those of a company called by its name where few know its ticker", :aggregate_failures do
+    peer(create(:stock, symbol: "MC.PA", name: "LVMH"), "RMS.PA", "Hermès International", 0.81)
+
+    visit "/instruments/MC.PA"
+    expect(page).to have_css("h2", exact_text: "What moves like LVMH").and(have_text("daily changes close to those of LVMH over"))
+  end
+
   it "leave the page its related instruments if there are none" do
     visit instrument_path(jpm.symbol)
 

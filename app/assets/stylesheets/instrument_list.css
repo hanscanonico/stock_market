@@ -14,7 +14,7 @@
   width: 100%;
 }
 
-/* A row's header, but it reads like the rest of the row. */
+/* A row's header isn't written like the one of a column. */
 .assets-table tbody .instrument-name {
   padding-block: var(--space-3);
   color: var(--ink);
