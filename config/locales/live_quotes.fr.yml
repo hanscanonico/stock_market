@@ -9,6 +9,10 @@ fr:
       daily: "Clôture %{date}"
     pause: "Arrêter l'actualisation"
     resume: "Reprendre l'actualisation"
+    screen:
+      keep: "Garder l'écran allumé"
+      release: "Laisser l'écran s'éteindre"
+      refused: "Votre appareil refuse de garder l'écran allumé. Réessayer"
     short_date: "%-d %b"
     short_date_and_year: "%-d %b %Y"
     tab:

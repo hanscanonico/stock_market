@@ -20,6 +20,7 @@ module LiveQuotes
     def expected? = @movers.nil? && wanted? && Board.enabled? && !Board.paused?
 
     def status = @movers.status(@now)
+    def still_trading? = !@movers.closed?
     def new_york = NewYorkSession.current_or_next(@now)
 
     # Nothing is asked for a session that our own closes cover.

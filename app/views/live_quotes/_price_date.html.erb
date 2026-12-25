@@ -3,7 +3,7 @@
   <p class="asset-price-meta">
     <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= t("live_quotes.status.#{shown_status(live.status)}") %></span>
     · <%= live_quote_clock(live.local_time) %>
-    <%= render "live_quotes/pause" %>
+    <%= render "live_quotes/pause", screen: live.still_trading? %>
   </p>
 <% elsif live.price && live.date %>
   <p class="asset-price-meta"><%= t("assets.show.price_meta", date: l(live.date, format: :session)) %></p>

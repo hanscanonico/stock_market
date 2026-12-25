@@ -1,6 +1,15 @@
+<%# locals: (screen: true) %>
 <% if LiveQuotes::Board.enabled? %>
   <%= tag.button prices_paused? ? t("live_quotes.resume") : t("live_quotes.pause"),
                  type: "button", class: "live-pause",
                  data: { controller: "live-pause", action: "live-pause#toggle live-pause:change@window->live-pause#show storage@window->live-pause#show",
                          live_pause_pause_value: t("live_quotes.pause"), live_pause_resume_value: t("live_quotes.resume") } %>
+  <% if screen %>
+    <%= tag.button t("live_quotes.screen.keep"),
+                   type: "button", class: "screen-on",
+                   data: { controller: "screen-on",
+                           action: "screen-on#toggle visibilitychange@document->screen-on#hold turbo:morph-element->screen-on#show",
+                           screen_on_keep_value: t("live_quotes.screen.keep"), screen_on_release_value: t("live_quotes.screen.release"),
+                           screen_on_refused_value: t("live_quotes.screen.refused") } %>
+  <% end %>
 <% end %>
