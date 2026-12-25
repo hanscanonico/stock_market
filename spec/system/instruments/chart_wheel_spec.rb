@@ -3,7 +3,10 @@
 require "rails_helper"
 
 RSpec.describe "The wheel turned over a price chart", :js do
+  include ActiveSupport::Testing::TimeHelpers
+
   before do
+    travel_to(Time.utc(2026, 12, 23, 17))
     seed_asset_values(create(:stock, symbol: "AAPL"), (1..60).map { |n| n.days.ago.to_date }) { |_date, i| { close: 100.0 + i } }
     visit instrument_path("AAPL")
     price_chart_id
@@ -15,6 +18,9 @@ RSpec.describe "The wheel turned over a price chart", :js do
   def position = page.evaluate_script("Math.round(scrollY)")
   def pointer = page.driver.browser.action
   def on_chart = Selenium::WebDriver::WheelActions::ScrollOrigin.element(chart.native)
+  def zoom_in = pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
+  def zoom_line = find(".chart-zoom")
+  def box(element) = element.evaluate_script("this.getBoundingClientRect().toJSON()")
 
   it "scrolls the page and leaves the chart alone", :aggregate_failures do
     start = position
@@ -24,43 +30,78 @@ RSpec.describe "The wheel turned over a price chart", :js do
     expect(days_in_view).to eq(60)
   end
 
-  it "zooms with Ctrl held down, which is also how a pinch on a trackpad comes", :aggregate_failures do
+  it "zooms with Ctrl held down, which is also how most browsers send a pinch on a trackpad", :aggregate_failures do
     start = position
-    pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
+    zoom_in
 
     eventually(be < 60) { days_in_view }
     expect(position).to eq(start)
   end
 
-  it "offers the way back to the whole period, once zoomed in only", :aggregate_failures do
-    expect(page).to have_no_button("Reset Zoom")
-    pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
+  it "is explained under the chart, then the days in view take that place with the way back", :aggregate_failures do
+    expect(zoom_line.text).to eq("Hold Ctrl and scroll to zoom in, then drag the chart sideways.")
 
-    click_button "Reset Zoom"
+    read_price_chart("[chart.zoomScale('x', { min: 10, max: 40 }), chart.options.plugins.zoom.zoom.onZoomComplete()]")
+    expect(zoom_line.text).to eq("Nov 3 – Dec 3, 2026\nReset zoom")
+
+    click_button "Reset zoom"
     eventually(eq(60)) { days_in_view }
-    expect(page).to have_no_button("Reset Zoom")
+    expect(page).to have_no_button("Reset zoom").and have_css(".chart-zoom", text: "to zoom in")
   end
 
-  context "with the narrowest screen, in French" do
-    before { emulate_width(320) }
-    after { clear_emulated_width }
+  it "is not promised over a single day" do
+    visit instrument_path("AAPL", start_date: "2026-12-22", end_date: "2026-12-22")
+    price_chart_id
 
-    it "keeps the way back inside the card" do
-      visit instrument_path("AAPL", locale: :fr)
-      page.scroll_to(chart, align: :center)
+    expect(zoom_line.text).to eq("")
+  end
+
+  context "without the part of the chart that zooms" do
+    before do
+      page.driver.browser.execute_cdp("Network.enable")
+      page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: ["*/chartjs-plugin-zoom*"])
+      visit instrument_path("AAPL")
+    end
+
+    after { page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: []) }
+
+    it "is not promised under it", :aggregate_failures do
       price_chart_id
-      pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
-
-      edges = [find_button("Annuler le zoom"), find(".chart-container")].map { |element| element.evaluate_script("this.getBoundingClientRect().right") }
-      expect(edges.first).to be < edges.last
+      expect(days_in_view).to eq(60)
+      expect(zoom_line.text).to eq("")
     end
   end
 
-  it "keeps the keyboard beside the chart once the zoom is reset", :aggregate_failures do
-    pointer.key_down(:control).scroll_from(on_chart, 0, -300).key_up(:control).perform
-    find_button("Reset Zoom").send_keys(:enter)
+  context "with fingers on the narrowest screen, in French" do
+    before do
+      emulate_width(320)
+      touch_screen(true)
+    end
+
+    after do
+      touch_screen(false)
+      clear_emulated_width
+    end
+
+    it "moves nothing on the page", :aggregate_failures do
+      visit instrument_path("AAPL", locale: :fr)
+      page.scroll_to(chart, align: :center)
+      price_chart_id
+      expect(zoom_line.text).to eq("Pincez pour zoomer, puis faites glisser le graphique.")
+
+      places = [box(chart)["top"], box(zoom_line)["height"]]
+      zoom_in
+      expect(page).to have_button("Annuler le zoom")
+      expect([box(chart)["top"], box(zoom_line)["height"]]).to eq(places)
+      expect(page_overflow).to eq(0)
+    end
+  end
+
+  it "keeps the keyboard under the chart once the zoom is reset", :aggregate_failures do
+    zoom_in
+    find_button("Reset zoom").send_keys(:enter)
 
     eventually(eq(60)) { days_in_view }
-    expect(page.evaluate_script("document.activeElement.textContent")).to eq("Line")
+    expect(page).to have_css(".chart-zoom:focus")
   end
 end

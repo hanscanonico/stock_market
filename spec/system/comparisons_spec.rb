@@ -42,6 +42,12 @@ RSpec.describe "Comparing two stocks" do
       wrapper.find(".option", text: text).click
     end
 
+    it "says how to zoom under the chart" do
+      visit comparison_path("nvda-vs-amd")
+
+      expect(page).to have_css(".chart-zoom", text: "to zoom in")
+    end
+
     it "fits the table and chart without sideways scroll", :aggregate_failures do
       emulate_width(360)
       visit comparison_path("nvda-vs-amd")

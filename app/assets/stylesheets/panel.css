@@ -24,8 +24,6 @@
   border-bottom: var(--border-width-1) solid var(--line);
 }
 
-.panel-header .btn[hidden] { display: none; }
-
 .panel-header .btn-group-spaced { flex-wrap: wrap; }
 
 .panel-title {

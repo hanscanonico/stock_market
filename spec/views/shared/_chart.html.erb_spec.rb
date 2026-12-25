@@ -22,6 +22,14 @@ RSpec.describe "shared/_chart" do
     expect(rendered).to have_css("canvas[role='img'][aria-label='AAPL Price Chart']")
   end
 
+  it "says how to zoom under a chart that does", :aggregate_failures do
+    render_chart(chart_data: chart_data)
+    expect(rendered).to have_no_css(".chart-zoom")
+
+    render_chart(chart_data: chart_data, chart_options: { plugins: { zoom: {} } })
+    expect(rendered).to have_css(".chart-body + .chart-zoom button", visible: :all, text: "Reset zoom")
+  end
+
   it "inlines the given series with no loading status", :aggregate_failures do
     render_chart(chart_data: chart_data)
 

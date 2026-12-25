@@ -19,13 +19,12 @@
       <h2 class="panel-title"><%= title %></h2>
       <div class="chart-actions">
         <%= local_assigns[:header_link] %>
-        <div class="btn-group-spaced">
-          <% if candles_url %>
+        <% if candles_url %>
+          <div class="btn-group-spaced">
             <button type="button" value="line" class="btn btn-outline btn-sm active" aria-pressed="true" data-action="stock-chart#chooseType" data-stock-chart-target="type"><%= t("shared.chart.line") %></button>
             <button type="button" value="candles" class="btn btn-outline btn-sm" aria-pressed="false" data-action="stock-chart#chooseType" data-stock-chart-target="type"><%= t("shared.chart.candles") %></button>
-          <% end %>
-          <button type="button" class="btn btn-outline-secondary btn-sm" hidden data-stock-chart-target="reset" data-action="click->stock-chart#resetZoom"><%= t("shared.chart.reset_zoom") %></button>
-        </div>
+          </div>
+        <% end %>
       </div>
     </div>
   <% end %>
@@ -36,6 +35,18 @@
     <%= tag.canvas role: "img", aria: { label: chart_label, describedby: ("chart_caption" if local_assigns[:caption]) },
                    data: { stock_chart_target: "canvas" } %>
   </div>
+  <% if chart_options.dig(:plugins, :zoom) %>
+    <div class="chart-zoom" tabindex="-1" data-stock-chart-target="zoom">
+      <p hidden data-stock-chart-target="howToZoom">
+        <span class="with-a-mouse"><%= t("shared.chart.zoom.with_a_mouse") %></span>
+        <span class="with-fingers"><%= t("shared.chart.zoom.with_fingers") %></span>
+      </p>
+      <p hidden data-stock-chart-target="zoomedIn">
+        <span class="days-in-view" data-stock-chart-target="daysInView"></span>
+        <button type="button" class="btn btn-outline-secondary btn-sm" data-action="stock-chart#resetZoom"><%= t("shared.chart.zoom.reset") %></button>
+      </p>
+    </div>
+  <% end %>
   <% if local_assigns[:caption] %>
     <p class="chart-caption">
       <span id="chart_caption"><%= caption %></span>

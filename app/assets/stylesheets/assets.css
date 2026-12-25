@@ -655,6 +655,48 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   height: 100%;
 }
 
+/* As high with the button as without, so that nothing moves once the chart is zoomed. Its top margin takes back part of
+   the padding of .chart-body. */
+.chart-zoom {
+  min-height: var(--space-8);
+  margin: calc(-1 * var(--space-3)) var(--space-5) var(--space-2);
+  color: var(--ink-muted);
+  font-size: var(--font-size-tight);
+  line-height: var(--line-height-snug);
+}
+
+.chart-zoom:last-child { margin-bottom: var(--space-4); }
+
+.chart-zoom:focus-visible {
+  outline: var(--border-width-2) solid var(--accent);
+  outline-offset: var(--border-width-2);
+}
+
+.chart-zoom > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  min-height: inherit;
+  margin: 0;
+}
+
+.chart-zoom > p[hidden] { display: none; }
+
+/* The dates fold on two lines before the button goes under them. */
+.chart-zoom .days-in-view {
+  flex: 1 1 7em;
+  max-width: max-content;
+}
+
+@media (pointer: coarse) {
+  .chart-zoom .with-a-mouse { display: none; }
+}
+
+@media not (pointer: coarse) {
+  .chart-zoom .with-fingers { display: none; }
+}
+
 .chart-caption {
   margin: 0;
   padding: 0 var(--space-5) var(--space-2);

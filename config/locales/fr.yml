@@ -781,7 +781,10 @@ fr:
         quarter: "un trimestre"
         year: "une année"
         decade: "une décennie"
-      reset_zoom: "Annuler le zoom"
+      zoom:
+        with_a_mouse: "Maintenez Ctrl et faites défiler pour zoomer, puis faites glisser le graphique."
+        with_fingers: "Pincez pour zoomer, puis faites glisser le graphique."
+        reset: "Annuler le zoom"
       loading: "Chargement du graphique…"
       load_failed: "Le graphique n'a pas pu être chargé. Rechargez la page pour réessayer."
     quick_select:
