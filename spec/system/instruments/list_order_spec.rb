@@ -91,7 +91,7 @@ RSpec.describe "The order of the instrument list" do
       click_link "2"
       expect(symbols.last).to eq("FUND")
       expect(page).to have_css(".pagy-items-form input[name='sort'][value='falls']", visible: :all)
-      click_link "ETFs"
+      within(".category-pills") { click_link "ETF" }
       expect(page).to have_css("h1", text: /1 résultat pour «.name.»/).and have_css("th[aria-sort='ascending']", text: "1 jour")
 
       click_link "Afficher tous les actifs"

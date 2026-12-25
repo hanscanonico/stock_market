@@ -225,7 +225,7 @@ fr:
     foreign_exchange: "Forex"
     commodity: "Matières premières"
     interest_rate: "Taux"
-    etf: "ETFs"
+    etf: "ETF"
     all: "Tous"
     watchlist: "Mes favoris"
 
