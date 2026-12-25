@@ -122,9 +122,9 @@ RSpec.describe Assets::SyncService do
       end
     end
 
-    { 100.0001 => 1, 100.0002 => 2 }.each do |close, requests|
-      it "makes #{requests} request(s) for an older bar stored at 100.0 and now sent as #{close}" do
-        store_bars(price_row(Date.current - 5, close: 100.0), price_row(Date.current - 4))
+    [[100.0, 100.0001, 1], [100.0, 100.0002, 2], [0.0032, 0.00320032, 1], [0.0032, 0.00315733, 2]].each do |stored, close, requests|
+      it "makes #{requests} request(s) for an older bar stored at #{stored} and now sent as #{close}" do
+        store_bars(price_row(Date.current - 5, close: stored), price_row(Date.current - 4))
         price_source.add_rows(symbol, [price_row(Date.current - 5, close: close), price_row(Date.current - 4)])
 
         sync
@@ -232,7 +232,6 @@ RSpec.describe Assets::SyncService do
       "a missing volume" => { volume: nil },
       "a negative value" => { close: -1.0 },
       "a zero close" => { open: 0.0, high: 0.0, low: 0.0, close: 0.0 },
-      "a close the column rounds to zero" => { open: 0.00004, high: 0.00004, low: 0.00004, close: 0.00004 },
       "high below low" => { high: 80.0 }
     }.each do |label, change|
       it "rejects a row with #{label}" do
@@ -253,10 +252,17 @@ RSpec.describe Assets::SyncService do
       expect(stored_dates).to eq([good_row[:date]])
     end
 
-    it "rounds prices half up to the four decimals the columns hold" do
+    it "rounds prices half up to four decimals" do
       price_source.add_rows(symbol, [price_row(good_row[:date], open: 100.00005, high: 110.00004, low: 99.00005, close: 105.00005)])
 
       expect(sync.asset_values.sole).to have_attributes(open: 100.0001, high: 110.0, low: 99.0001, close: 105.0001)
+    end
+
+    it "keeps six significant digits of prices under one unit" do
+      price_source.add_rows(symbol, [price_row(good_row[:date], open: 1.0, high: 1.0, low: 0.0512345678, close: 0.0031573253)])
+
+      expect(sync.asset_values.sole).to have_attributes(open: 1.0, high: 1.0, low: BigDecimal("0.00315733"), close: BigDecimal("0.00315733"))
+      expect(Asset.find_by!(symbol: symbol).current_price).to eq(BigDecimal("0.00315733"))
     end
 
     it "fills a zero open, high and low from the close" do
@@ -269,12 +275,6 @@ RSpec.describe Assets::SyncService do
       price_source.add_rows(symbol, [price_row(good_row[:date], open: 100.0, high: 110.0, low: 0.0)])
 
       expect(sync.asset_values.sole).to have_attributes(open: 100.0, high: 110.0, low: 100.0, close: 105.0)
-    end
-
-    it "fills a low the column rounds to zero from the close" do
-      price_source.add_rows(symbol, [price_row(good_row[:date], open: 0.0001, high: 0.0001, low: 0.00001, close: 0.0001)])
-
-      expect(sync.asset_values.sole).to have_attributes(open: 0.0001, high: 0.0001, low: 0.0001, close: 0.0001)
     end
 
     it "widens the day's range to a close above the high" do

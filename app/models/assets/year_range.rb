@@ -7,7 +7,7 @@ module Assets
     LOOKBACK_DAYS = 365
     # A newcomer's first weeks would all be "one-year" highs or lows.
     MIN_HISTORY_DAYS = 350
-    # Closes keep four decimals, so below a cent the percentage is mostly rounding.
+    # The pages write four decimals: below a cent, both ends would often read the same.
     MIN_CLOSE = 0.01
 
     attr_reader :low, :high, :close

@@ -104,9 +104,9 @@ module Assets
       rows.any? { |row| stored_closes.key?(row[:date]) && !same_price?(stored_closes[row[:date]], row[:close]) }
     end
 
-    # Within one unit of the column's fourth decimal, so rounding can't pass for a revision.
+    # Within one unit of the fourth decimal, or a ten-thousandth of a price under one unit: rounding is no revision.
     def same_price?(stored, fetched)
-      (stored - fetched).abs <= PRICE_TOLERANCE
+      (stored - fetched).abs <= PRICE_TOLERANCE * [stored, 1].min
     end
 
     # An empty result proves nothing (ADR 0001), but rows that all turn out unusable are the source's answer.
@@ -129,7 +129,7 @@ module Assets
       row unless error
     end
 
-    # The checks must see what the numeric(10,4) columns will hold: a close of 0.00004 is stored as 0.
+    # The checks must see the prices as they will be stored.
     def as_stored(row)
       row.merge(PRICE_FIELDS.index_with { |field| Assets::Value.type_for_attribute(field).cast(row[field]) })
     end
