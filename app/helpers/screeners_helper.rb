@@ -5,10 +5,11 @@ module ScreenersHelper
     is_active = screener.sort == sort_key
     link_to label,
             screeners_path(request.query_parameters.compact_blank.merge("sort" => sort_key).except("page")),
-            class: "sort-link #{'sort-link--active' if is_active}",
+            id: "screener-order-#{sort_key}", class: "sort-link #{'sort-link--active' if is_active}",
             aria: { current: is_active || nil },
             data: { turbo_frame: "screener_results",
-                    action: "turbo:click->chosen-order#choose", chosen_order_sort_param: sort_key }
+                    action: "turbo:click->chosen-order#choose", chosen_order_sort_param: sort_key,
+                    keep_focus_target: ("fallback" if sort_key == Screeners::IndexPage::SORT_OPTIONS.first) }
   end
 
   def sorted_heading(screener, *sort_keys, **, &)
