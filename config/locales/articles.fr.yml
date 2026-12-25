@@ -16,6 +16,7 @@ fr:
         one: "1 min de lecture"
         other: "%{count} min de lecture"
       toc: "Sommaire"
+      table: "Tableau"
       instruments: "Instruments cités dans l'article"
       related: "À lire aussi"
       disclaimer: "Cet article est purement pédagogique et ne constitue pas un conseil en investissement. Les performances passées ne préjugent pas des performances futures. Les chiffres des tableaux sont recalculés à partir des cours de clôture quotidiens et peuvent avoir un jour de retard ou plus."
@@ -55,6 +56,7 @@ fr:
         one: "1 an"
         other: "%{count} ans"
       trailing_returns:
+        table: "Performances par période"
         period: "Période"
         total: "%{value} au total"
         caption_html: "Variation annualisée sur des périodes se terminant le %{date}, avec la variation totale en dessous. Les cours des actions et des ETF sont ajustés des divisions et des dividendes : leurs chiffres incluent donc les dividendes réinvestis. Les indices de prix comme le S&P 500 (^GSPC) excluent les dividendes ; les indices de rendement total comme ^SP500TR les réinvestissent."
@@ -199,6 +201,7 @@ fr:
         ongoing: "Pas encore"
         caption_html: "Baisses de %{threshold} % ou plus de %{name} depuis un plus haut historique, sur cours de clôture quotidiens jusqu'au %{date}. La reprise correspond à la première clôture revenue au sommet précédent. Les périodes avec des trous dans notre historique sont ignorées."
       snapshot:
+        table: "Derniers chiffres"
         instrument: "Instrument"
         latest: "Dernier niveau"
         year_ago: "Un an plus tôt"

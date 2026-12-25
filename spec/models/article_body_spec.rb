@@ -33,6 +33,46 @@ RSpec.describe ArticleBody do
     expect(body.to_html).not_to include("Key takeaways")
   end
 
+  context "with tables that can be wider than the page" do
+    let(:html) do
+      <<~HTML
+        <div class="article-table-wrap"><table></table></div>
+        <h2>RSI settings</h2>
+        <div class="article-table-wrap"><table></table></div>
+        <h3>By
+          <em>market</em></h3>
+        <div class="article-table-wrap"><table></table></div>
+        <div class="article-table-wrap"><table></table></div>
+        <div class="article-table-wrap" aria-label="Latest figures"><table></table></div>
+        <h2>Signals today</h2>
+        <div class="article-table-wrap"><table></table></div>
+        <div class="article-table-wrap" role="region" tabindex="0" aria-label="Signals today"><table></table></div>
+      HTML
+    end
+
+    it "lets a keyboard reach each of them, under a name of its own", :aggregate_failures do
+      frames = Nokogiri::HTML5.fragment(body.to_html).css(".article-table-wrap")
+
+      expect(frames.pluck("aria-label")).to eq(["Table", "RSI settings", "By market", "By market (2)", "Latest figures",
+                                                "Signals today (2)", "Signals today"])
+      expect(frames.map { it.to_h.values_at("role", "tabindex") }).to eq(([%w[group 0]] * 6) + [%w[region 0]])
+    end
+  end
+
+  context "with row names of any length" do
+    let(:html) do
+      table = "<table><thead><tr><th>A heading that stays as it is</th></tr></thead>" \
+              "<tbody><tr><th>Minimum investment</th></tr><tr><th>Oct 29, 2007</th></tr></tbody></table>"
+      %(<div class="article-table-wrap">#{table}</div><figure class="article-data"><div class="article-table-wrap">#{table}</div></figure>)
+    end
+
+    it "lets the long ones wrap, except in the tables made of live data" do
+      wrapping = Nokogiri::HTML5.fragment(body.to_html).css(".article-name-wraps")
+
+      expect(wrapping.map(&:text)).to eq(["Minimum investment"])
+    end
+  end
+
   it "wants a table of contents from three headings" do
     expect(body).to be_table_of_contents
     expect(described_class.new("<h2>One</h2><h2>Two</h2>")).not_to be_table_of_contents

@@ -16,6 +16,7 @@ en:
         one: "1 min read"
         other: "%{count} min read"
       toc: "On this page"
+      table: "Table"
       instruments: "Instruments in this article"
       related: "Keep reading"
       disclaimer: "This article is for education only and is not investment advice. Past performance does not guarantee future results. Live figures are computed from daily closing prices and can lag the market by a day or more."
@@ -55,6 +56,7 @@ en:
         one: "1 year"
         other: "%{count} years"
       trailing_returns:
+        table: "Returns by period"
         period: "Period"
         total: "%{value} total"
         caption_html: "Annualized change over periods ending %{date}, with the total change underneath. Stock and ETF prices are adjusted for splits and dividends, so their figures include reinvested dividends. Price indexes such as the S&P 500 (^GSPC) leave dividends out; total-return indexes such as ^SP500TR reinvest them."
@@ -199,6 +201,7 @@ en:
         ongoing: "Not yet"
         caption_html: "%{name} declines of %{threshold}% or more from a record close, on daily closes through %{date}. Recovery is the first close back at the prior peak. Periods with gaps in our history are skipped."
       snapshot:
+        table: "Latest figures"
         instrument: "Instrument"
         latest: "Latest"
         year_ago: "1 year earlier"
