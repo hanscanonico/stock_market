@@ -50,6 +50,15 @@ RSpec.describe "The market's movers of the day" do
       expect(texts("#gainers tbody tr").sole).to include("NVDA").and include("+1.0%")
     end
 
+    it "gives no colour to a change that rounds to zero" do
+      changes = { "UP" => 0.005, "FLAT" => 0.0, "NEARLY" => -0.004, "DOWN" => -0.005 }
+      publish_movers(most_traded: changes.map { |symbol, change| market_mover(symbol, change_percent: change) })
+      get "/movers"
+
+      shown = page.css("#today-most-traded .asset-table-change span").map { |span| [span.text, span["class"]] }
+      expect(shown).to eq([["+0.01%", "positive"], ["0.00%", "unchanged"], ["0.00%", "unchanged"], ["-0.01%", "negative"]])
+    end
+
     it "leads to the companies that have a page, and only to them" do
       get "/movers"
 

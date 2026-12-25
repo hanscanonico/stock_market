@@ -29,7 +29,7 @@
                   <span class="mover-detail"><%= t("live_quotes.movers.volume", shares: short_volume(mover.volume)) %></span>
                 <% end %>
               </td>
-              <td class="asset-table-change"><span class="<%= mover.change_percent.negative? ? "negative" : "positive" %>"><%= signed_change(mover.change_percent) %></span></td>
+              <td class="asset-table-change"><span class="<%= change_direction(mover.change_percent) %>"><%= signed_change(mover.change_percent) %></span></td>
             </tr>
           <% end %>
         </tbody>
