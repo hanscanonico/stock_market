@@ -53,6 +53,15 @@ RSpec.describe LiveQuotes::KeyFigures do
       expect(figures(create(:stock)).volume_share).to eq(25.0)
     end
 
+    it "stays the same once the session is stored", :aggregate_failures do
+      apple = create(:stock)
+      expect(figures(apple, volume: 1_000)).to have_attributes(date: Date.new(2026, 12, 23), volume_share: 50.0)
+
+      travel_to Time.utc(2026, 12, 24, 8)
+      stored = figures(apple, sessions: 1, last_close: Date.new(2026, 12, 23), quoted: false)
+      expect(stored).to have_attributes(date: Date.new(2026, 12, 23), volume: 1_000, volume_share: 50.0)
+    end
+
     it "is only given for shares and funds, as the volume", :aggregate_failures do
       expect(figures(create(:etf)).volume_share).to eq(25.0)
       expect(%i[crypto index commodity].map { figures(create(it)).volume }).to all(be_nil)
