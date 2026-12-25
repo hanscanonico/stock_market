@@ -2,7 +2,7 @@
 
 # Where an element stands under the bar that stays at the top of the page.
 module UnderTheNavbar
-  # Pages scroll smoothly: read once this one has kept still for a tenth of a second.
+  # Pages scroll smoothly: read once this one is loaded and has kept still for a tenth of a second.
   def at_rest(script)
     page.evaluate_async_script(<<~JS)
       const done = arguments[0]
@@ -10,7 +10,7 @@ module UnderTheNavbar
       const timer = setInterval(() => {
         still = window.scrollY === last ? still + 1 : 0
         last = window.scrollY
-        if (still < 5) return
+        if (still < 5 || document.readyState !== "complete") return
         clearInterval(timer)
         done(#{script})
       }, 20)
