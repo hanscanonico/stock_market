@@ -1,23 +1,4 @@
 <% page_title(t("devise.unlocks.new.title")) %>
-<div class="auth-page">
-  <div class="auth-card">
-    <h1 class="auth-title"><%= t("devise.unlocks.new.title") %></h1>
-    <p class="auth-subtitle"><%= t("devise.unlocks.new.subtitle") %></p>
-
-    <%= form_with_errors(model: resource, scope: resource_name, url: unlock_path(resource_name), method: :post, class: "auth-form") do |f| %>
-
-      <div class="form-group">
-        <%= f.label :email, class: "form-label" %>
-        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input", placeholder: t("devise.shared.placeholders.email") %>
-      </div>
-
-      <div class="form-actions">
-        <%= f.submit t("devise.unlocks.new.submit"), class: "btn btn-primary btn-block" %>
-      </div>
-    <% end %>
-
-    <div class="auth-links">
-      <%= link_to t("devise.unlocks.new.back"), new_session_path(resource_name), class: "auth-link" %>
-    </div>
-  </div>
-</div>
+<%= render "devise/shared/email_card", title: t("devise.unlocks.new.title"),
+                                       subtitle: t("devise.unlocks.new.subtitle", count: Devise.unlock_in.in_hours.to_i),
+                                       url: unlock_path(resource_name) %>

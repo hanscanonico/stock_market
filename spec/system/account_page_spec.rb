@@ -30,7 +30,7 @@ RSpec.describe "Account page", :js do
 
     visit_link_of_last_email
     fill_in "New password", with: "new-password-1"
-    click_button "Change my password"
+    click_button "Save password"
     expect(page).to have_text("Your password has been changed successfully.")
     expect(user.reload.valid_password?("new-password-1")).to be(true)
   end

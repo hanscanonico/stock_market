@@ -129,14 +129,14 @@ RSpec.describe "Refused account forms" do
     it "names the account it is for, also once a password is refused", :aggregate_failures do
       token = user.send_reset_password_instructions
       get edit_user_password_path(reset_password_token: token)
-      expect(main.text).to include("Choose a new password for me@example.com")
+      expect(main.text).to include("For me@example.com")
       expect(main.at_css("input[autocomplete=username]")["value"]).to eq("me@example.com")
       expect(main.css(".form-notice")).to be_empty
       expect(reasons).to be_empty
       expect(box).to be_nil
 
       put user_password_path, params: { user: { reset_password_token: token, password: "abc" } }
-      expect(main.text).to include("Choose a new password for me@example.com")
+      expect(main.text).to include("For me@example.com")
       expect(reasons).to eq("user_password" => "Password is too short (minimum 6 characters)")
     end
 

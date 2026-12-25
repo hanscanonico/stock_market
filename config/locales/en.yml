@@ -1267,16 +1267,17 @@ en:
         subtitle: "Welcome back to VantageLedger"
         sign_in_button: "Sign in"
         forgot_password: "Forgot your password?"
-        resend_confirmation: "Resend confirmation"
-        sign_up: "Sign up"
+        no_account: "New here?"
+        sign_up: "Create a free account"
+        resend_confirmation: "Didn't get the confirmation email?"
     registrations:
       new:
-        title: "Create an account"
-        subtitle: "Join VantageLedger today"
+        title: "Create a free account"
+        subtitle: "With a watchlist, email alerts and saved screens"
         sign_up_button: "Sign up"
         have_account: "Already have an account?"
         sign_in: "Sign in"
-        spam_notice: "Please check your spam folder if you don't receive the confirmation email within a few minutes."
+        what_next: "We'll email you a link to confirm your address."
       edit:
         title: "Your account"
         signing_in: "Signing in"
@@ -1297,32 +1298,30 @@ en:
         manage_billing: "Manage billing"
     passwords:
       new:
-        title: "Reset Password"
-        subtitle: "Enter your email to receive reset instructions"
-        submit: "Send reset instructions"
-        back: "← Back to sign in"
+        title: "Reset your password"
+        subtitle: "We'll email you a link to choose a new one"
       edit:
-        title: "Set New Password"
-        subtitle: "Choose a new password for %{email}"
+        title: "Choose a new password"
+        subtitle: "For %{email}"
         replaces_google: "This account signs in with Google. Once you choose a password, you will sign in with it instead."
         replaces_session: "You are signed in as %{current}. Once you choose a password, you will be signed in as %{email} instead."
-        submit: "Change my password"
-        back: "← Back to sign in"
+        submit: "Save password"
     confirmations:
       new:
-        title: "Resend Confirmation"
-        subtitle: "Enter your email to receive confirmation instructions"
-        submit: "Resend confirmation instructions"
-        back: "← Back to sign in"
+        title: "Confirm your email"
+        subtitle: "We'll send you a new link"
     unlocks:
       new:
-        title: "Resend Unlock Instructions"
-        subtitle: "Enter your email to receive unlock instructions"
-        submit: "Resend unlock instructions"
-        back: "← Back to sign in"
+        title: "Unlock your account"
+        subtitle:
+          one: "Too many failed attempts lock an account for an hour. We'll email you a link that opens it at once."
+          other: "Too many failed attempts lock an account for %{count} hours. We'll email you a link that opens it at once."
     shared:
       new_password: "New password"
       password_hint: "At least %{length} characters"
+      email_me_a_link: "Email me a link"
+      back_to_sign_in: "← Back to sign in"
+      back_to_account: "← Back to your account"
       placeholders:
         email: "you@example.com"
 

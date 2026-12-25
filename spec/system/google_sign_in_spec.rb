@@ -98,10 +98,10 @@ RSpec.describe "Google sign-in" do
       expect(user.reload).to be_google_connected
 
       visit_link_of_last_email
-      expect(page).to have_text("Choose a new password for ada@example.com").and have_text("This account signs in with Google.")
+      expect(page).to have_text("For ada@example.com").and have_text("This account signs in with Google.")
       expect(page).to have_no_text("You are signed in as")
       fill_in "New password", with: "new-password-1"
-      click_button "Change my password"
+      click_button "Save password"
       expect(page).to have_text("Your password has been changed successfully.")
 
       visit edit_user_registration_path

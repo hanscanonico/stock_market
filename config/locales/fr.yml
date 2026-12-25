@@ -883,17 +883,18 @@ fr:
         title: "Connexion"
         subtitle: "Bienvenue sur VantageLedger"
         sign_in_button: "Se connecter"
-        forgot_password: "Mot de passe oublié ?"
-        resend_confirmation: "Renvoyer la confirmation"
-        sign_up: "S'inscrire"
+        forgot_password: "Mot de passe oublié ?"
+        no_account: "Nouveau ici ?"
+        sign_up: "Créer un compte gratuit"
+        resend_confirmation: "E-mail de confirmation non reçu ?"
     registrations:
       new:
-        title: "Créer un compte"
-        subtitle: "Rejoignez VantageLedger aujourd'hui"
+        title: "Créer un compte gratuit"
+        subtitle: "Avec des favoris, des alertes par e-mail et des screeners enregistrés"
         sign_up_button: "S'inscrire"
         have_account: "Vous avez déjà un compte ?"
         sign_in: "Se connecter"
-        spam_notice: "Vérifiez votre dossier spam si vous ne recevez pas l'e-mail de confirmation dans les prochaines minutes."
+        what_next: "Nous vous enverrons un lien pour confirmer votre adresse."
       edit:
         title: "Votre compte"
         signing_in: "Connexion"
@@ -914,32 +915,30 @@ fr:
         manage_billing: "Gérer la facturation"
     passwords:
       new:
-        title: "Réinitialiser le mot de passe"
-        subtitle: "Entrez votre e-mail pour recevoir les instructions"
-        submit: "Envoyer les instructions"
-        back: "← Retour à la connexion"
+        title: "Réinitialiser votre mot de passe"
+        subtitle: "Nous vous enverrons un lien pour en choisir un nouveau"
       edit:
-        title: "Nouveau mot de passe"
-        subtitle: "Choisissez un nouveau mot de passe pour %{email}"
+        title: "Choisir un nouveau mot de passe"
+        subtitle: "Pour %{email}"
         replaces_google: "Ce compte se connecte avec Google. Une fois votre mot de passe choisi, c'est avec lui que vous vous connecterez."
         replaces_session: "Vous êtes connecté avec %{current}. Une fois votre mot de passe choisi, vous serez connecté avec %{email} à la place."
-        submit: "Changer mon mot de passe"
-        back: "← Retour à la connexion"
+        submit: "Enregistrer le mot de passe"
     confirmations:
       new:
-        title: "Renvoyer la confirmation"
-        subtitle: "Entrez votre e-mail pour recevoir les instructions de confirmation"
-        submit: "Renvoyer les instructions de confirmation"
-        back: "← Retour à la connexion"
+        title: "Confirmer votre e-mail"
+        subtitle: "Nous vous enverrons un nouveau lien"
     unlocks:
       new:
-        title: "Renvoyer les instructions de déverrouillage"
-        subtitle: "Entrez votre e-mail pour recevoir les instructions de déverrouillage"
-        submit: "Renvoyer les instructions de déverrouillage"
-        back: "← Retour à la connexion"
+        title: "Débloquer votre compte"
+        subtitle:
+          one: "Trop de tentatives échouées bloquent un compte pendant une heure. Nous vous enverrons un lien qui le débloque tout de suite."
+          other: "Trop de tentatives échouées bloquent un compte pendant %{count} heures. Nous vous enverrons un lien qui le débloque tout de suite."
     shared:
       new_password: "Nouveau mot de passe"
       password_hint: "Au moins %{length} caractères"
+      email_me_a_link: "Recevoir un lien"
+      back_to_sign_in: "← Retour à la connexion"
+      back_to_account: "← Retour à votre compte"
       placeholders:
         email: "vous@exemple.com"
 
@@ -1553,7 +1552,7 @@ fr:
               invalid: "Ce lien n'est plus valable : seul le dernier envoyé fonctionne, et une seule fois. Entrez votre e-mail pour en recevoir un nouveau."
             unlock_token:
               blank: "Ce lien est incomplet. Ouvrez-le à nouveau depuis l'e-mail, ou entrez votre e-mail pour en recevoir un nouveau."
-              invalid: "Ce lien n'est plus valable. Si vous l'avez déjà ouvert, votre compte est déverrouillé et vous pouvez vous connecter. Sinon, entrez votre e-mail pour en recevoir un nouveau."
+              invalid: "Ce lien n'est plus valable. Si vous l'avez déjà ouvert, votre compte est débloqué et vous pouvez vous connecter. Sinon, entrez votre e-mail pour en recevoir un nouveau."
         assets/value:
           attributes:
             date:

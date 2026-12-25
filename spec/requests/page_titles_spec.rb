@@ -12,11 +12,11 @@ RSpec.describe "Page titles" do
     ["/privacy", "fr"] => "Politique de confidentialité | VantageLedger",
     ["/users/sign_in", "en"] => "Sign in | VantageLedger",
     ["/users/sign_in", "fr"] => "Connexion | VantageLedger",
-    ["/users/sign_up", "en"] => "Create an account | VantageLedger",
-    ["/users/password/new", "fr"] => "Réinitialiser le mot de passe | VantageLedger",
-    ["/users/password/edit?reset_password_token=abc", "en"] => "Reset Password | VantageLedger",
-    ["/users/confirmation/new", "en"] => "Resend Confirmation | VantageLedger",
-    ["/users/unlock/new", "en"] => "Resend Unlock Instructions | VantageLedger"
+    ["/users/sign_up", "en"] => "Create a free account | VantageLedger",
+    ["/users/password/new", "fr"] => "Réinitialiser votre mot de passe | VantageLedger",
+    ["/users/password/edit?reset_password_token=abc", "en"] => "Reset your password | VantageLedger",
+    ["/users/confirmation/new", "en"] => "Confirm your email | VantageLedger",
+    ["/users/unlock/new", "en"] => "Unlock your account | VantageLedger"
   }.each do |(path, language), title|
     it "names the brand once on #{path} in #{language}" do
       get path, headers: { "Accept-Language" => language }
@@ -29,13 +29,13 @@ RSpec.describe "Page titles" do
     post user_registration_path, params: { user: { email: "" }, form_stamp: SignupBotTrap.stamp(now: 1.minute.ago) }
 
     expect(response).to have_http_status(:unprocessable_content)
-    expect(response.body).to include("<title>Create an account | VantageLedger</title>")
+    expect(response.body).to include("<title>Create a free account | VantageLedger</title>")
   end
 
   it "names the page where a new password is chosen" do
     get edit_user_password_path(reset_password_token: create(:user).send_reset_password_instructions)
 
-    expect(response.body).to include("<title>Set New Password | VantageLedger</title>")
+    expect(response.body).to include("<title>Choose a new password | VantageLedger</title>")
   end
 
   context "with a member" do

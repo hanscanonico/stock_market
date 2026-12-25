@@ -22,8 +22,6 @@
       </div>
     <% end %>
 
-    <div class="auth-links">
-      <%= link_to t("devise.passwords.edit.back"), new_session_path(resource_name), class: "auth-link" %>
-    </div>
+    <p class="auth-links"><%= back_from_password_link %></p>
   </div>
 </div>

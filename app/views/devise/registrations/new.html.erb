@@ -26,12 +26,12 @@
       <div class="form-actions">
         <%= f.submit t("devise.registrations.new.sign_up_button"), class: "btn btn-primary btn-block" %>
       </div>
-      <p class="form-hint text-center mt-2"><%= t("devise.registrations.new.spam_notice") %></p>
+      <p class="form-hint"><%= t("devise.registrations.new.what_next") %></p>
     <% end %>
 
-    <div class="auth-links">
-      <span class="auth-text"><%= t("devise.registrations.new.have_account") %></span>
+    <p class="auth-links">
+      <%= t("devise.registrations.new.have_account") %>
       <%= link_to t("devise.registrations.new.sign_in"), new_session_path(resource_name), class: "auth-link" %>
-    </div>
+    </p>
   </div>
 </div>
