@@ -35,7 +35,7 @@ RSpec.describe "January barometer" do
       within("main") { click_link "January barometer" }
 
       expect(names).to eq(["S&P 500", "CAC 40"])
-      expect(page).to have_text("First five sessions of 2022, from Jan 3, 2022 to Jan 7, 2022: 0.0% so far, at the close of Jan 5, 2022.")
+      expect(page).to have_text("First five sessions of 2022, from Jan 3, 2022 to Jan 7, 2022: 0.0%, at the close of Jan 5, 2022.")
       expect(page).to have_text("After a January that rose, the S&P 500 rose from February to December in 0% of years. " \
                                 "After a January that fell, in 100%. Over all years: 50%.")
       expect(rows.first(6)).to eq(["First 5 sessions up | 1 | 0% | −1.8%", "First 5 sessions down | 0 | — | —",

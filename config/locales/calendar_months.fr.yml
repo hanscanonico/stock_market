@@ -24,7 +24,7 @@ fr:
       may_to_october: "Mai à octobre"
     rallies:
       title: "Le rallye de fin d'année, hiver par hiver"
-      so_far_html: "<strong>Rallye de fin d'année, du %{from} au %{to} : %{change} pour l'instant</strong>, %{as_of}."
+      so_far_html: "<strong>Rallye de fin d'année, du %{from} au %{to} : %{change}</strong>, %{as_of}."
       definition: "Aussi appelé rallye du père Noël : la variation sur les cinq dernières séances de décembre et les deux premières de janvier."
       turn: "Hiver"
       rises: "Hivers en hausse"

@@ -49,7 +49,7 @@ RSpec.describe "Periods under way at the current prices" do
       quote(126.0)
 
       expect(refreshed("calendar_months")).to eq(["December 2026: +26.0%, at the current price. " \
-                                                  "Year-end rally, from Dec 24, 2026 to Jan 5, 2027: +26.0% so far, at the current price."])
+                                                  "Year-end rally, from Dec 24, 2026 to Jan 5, 2027: +26.0%, at the current price."])
     end
 
     it "starts the rally with its first session, from the close before it", :aggregate_failures do
@@ -59,7 +59,7 @@ RSpec.describe "Periods under way at the current prices" do
       travel_to(Time.utc(2026, 12, 24, 17))
       quote(126.0)
       expect(shown("/fr/returns-by-month")).to eq("Décembre 2026 : +26,0 %, au cours actuel. " \
-                                                  "Rallye de fin d'année, du 24 décembre 2026 au 5 janvier 2027 : +5,0 % pour l'instant, au cours actuel.")
+                                                  "Rallye de fin d'année, du 24 décembre 2026 au 5 janvier 2027 : +5,0 %, au cours actuel.")
     end
 
     it "carries the rally into January, and leaves it to its table once it is over", :aggregate_failures do
@@ -67,7 +67,7 @@ RSpec.describe "Periods under way at the current prices" do
       travel_to(Time.utc(2027, 1, 5, 17))
       quote(126.0)
       expect(shown("/returns-by-month")).to eq("January 2027: +26.0%, at the current price. " \
-                                               "Year-end rally, from Dec 24, 2026 to Jan 5, 2027: +26.0% so far, at the current price.")
+                                               "Year-end rally, from Dec 24, 2026 to Jan 5, 2027: +26.0%, at the current price.")
 
       travel_to(Time.utc(2027, 1, 6, 12))
       seed_asset_values(Asset.find_by!(symbol: "^GSPC"), [Date.new(2027, 1, 5)]) { { open: 126, close: 126 } }
@@ -93,11 +93,11 @@ RSpec.describe "Periods under way at the current prices" do
     it "opens January and its first five sessions with the first price of the year", :aggregate_failures do
       expect(shown("/january-barometer")).to be_empty
       expect(shown("/returns-by-month")).to eq("December 2026: +20.0%, at the close of Dec 31, 2026. Year-end rally, " \
-                                               "from Dec 24, 2026 to Jan 5, 2027: +20.0% so far, at the close of Dec 31, 2026.")
+                                               "from Dec 24, 2026 to Jan 5, 2027: +20.0%, at the close of Dec 31, 2026.")
       travel_to(Time.utc(2027, 1, 4, 17))
       quote(126.0)
 
-      expect(refreshed("january_barometers")).to eq(["First five sessions of 2027, from Jan 4, 2027 to Jan 8, 2027: +5.0% so far, at the current price."])
+      expect(refreshed("january_barometers")).to eq(["First five sessions of 2027, from Jan 4, 2027 to Jan 8, 2027: +5.0%, at the current price."])
       expect(refreshed("calendar_months").sole).to start_with("January 2027: +5.0%, at the current price.")
     end
 

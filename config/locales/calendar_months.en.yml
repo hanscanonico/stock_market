@@ -24,7 +24,7 @@ en:
       may_to_october: "May to October"
     rallies:
       title: "The year-end rally, winter by winter"
-      so_far_html: "<strong>Year-end rally, from %{from} to %{to}: %{change} so far</strong>, %{as_of}."
+      so_far_html: "<strong>Year-end rally, from %{from} to %{to}: %{change}</strong>, %{as_of}."
       definition: "Also called the Santa Claus rally: the change over the last five sessions of December and the first two of January."
       turn: "Winter"
       rises: "Winters up"

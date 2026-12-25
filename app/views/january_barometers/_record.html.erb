@@ -1,7 +1,7 @@
 <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
 <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <p class="mt-2">
-  <strong><%= january_latest_text(index) %></strong>
+  <% if (latest = january_latest_text(index)) %><strong><%= latest %></strong><% end %>
   <%= t("january_barometers.closes", date: l(index.last_date, format: :session)) %>
 </p>
 <% if index.answer? %>

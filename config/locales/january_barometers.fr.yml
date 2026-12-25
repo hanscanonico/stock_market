@@ -15,7 +15,7 @@ fr:
         known: "%{change} sur les cinq premières séances"
       january:
         known: "%{change} en janvier"
-    start_so_far_html: "<strong>Cinq premières séances de %{year}, du %{from} au %{to} : %{change} pour l'instant</strong>, %{as_of}."
+    start_so_far_html: "<strong>Cinq premières séances de %{year}, du %{from} au %{to} : %{change}</strong>, %{as_of}."
     closes: "Clôtures jusqu'au %{date}."
     answer: "Après un mois de janvier en hausse, le %{name} a monté de février à décembre dans %{up} des cas. Après un mois de janvier en baisse, dans %{down} des cas. Toutes années confondues : %{any}."
     record_table: "%{name} : ce qui a suivi le début de l'année"

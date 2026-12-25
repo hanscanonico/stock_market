@@ -29,10 +29,10 @@ module CachedRead
     Digest::SHA256.hexdigest(prints.sort.join("+")) if prints.any? && prints.all?
   end
 
-  # Rails lets through what Marshal raises on a Data whose members changed since (TypeError) or whose class is gone.
+  # Marshal raises a TypeError, which Rails lets through, on a Data stored before a deploy changed its members.
   def read_entry(key)
     Rails.cache.read(key)
-  rescue TypeError, ArgumentError
+  rescue TypeError
     nil
   end
 
