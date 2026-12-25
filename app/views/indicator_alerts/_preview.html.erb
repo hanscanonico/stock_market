@@ -1,0 +1,20 @@
+<%# locals: (preview:) %>
+<%= turbo_frame_tag "alert_preview", data: { form_preview_target: "frame" } do %>
+  <% if (live = preview.live) %>
+    <%= tag.div(class: "text-sm mb-4", **live_alert_preview_attributes(preview)) do %>
+      <div class="flex flex-wrap items-center gap-3">
+        <span><%= live.asset.processed_name %></span>
+        <span class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></span>
+        <span class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></span>
+      </div>
+      <% if (values = preview.values) %>
+        <p class="mt-2 mb-0"><%= alert_current_values(values) %></p>
+        <p class="mt-1 mb-0" id="alert_preview_now"><%= alert_values_now(preview.values_now) %></p>
+      <% end %>
+      <% if (past_year = preview.past_year) %>
+        <p class="mt-1 mb-0"><%= alert_past_year(past_year, crosses: preview.crosses?) %></p>
+      <% end %>
+      <p class="mt-1 mb-0" id="alert_preview_state"><%= alert_preview_state(preview) %></p>
+    <% end %>
+  <% end %>
+<% end %>

@@ -8,6 +8,18 @@ fr:
     side: "%{name} à %{value}"
     missing: "%{name} n'a pas encore de valeur"
     no_prices: "Pas encore de cours"
+    preview:
+      year: "Aux clôtures des douze derniers mois"
+      since: "Aux clôtures depuis le %{date}"
+      times:
+        zero: "%{closes}, cette condition ne s'est jamais réalisée."
+        one: "%{closes}, cette condition s'est réalisée une fois, le %{date}."
+        other: "%{closes}, cette condition s'est réalisée %{count} fois, la dernière le %{date}."
+      days:
+        zero: "%{closes}, cela n'a jamais été le cas."
+        one: "%{closes}, cela a été le cas un jour sur %{total}, le %{date}."
+        other: "%{closes}, cela a été le cas %{count} jours sur %{total}, la dernière fois le %{date}."
+      holds: "C'est déjà le cas : l'alerte se déclencherait à la prochaine vérification, si c'est toujours vrai."
     session:
       choice: "Vérifier aussi pendant la séance, toutes les cinq minutes"
       hint: "Au prix actuel, comme si la journée s'arrêtait là. Elle peut encore clôturer de l'autre côté."

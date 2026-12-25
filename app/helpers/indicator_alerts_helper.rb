@@ -21,6 +21,15 @@ module IndicatorAlertsHelper
     live_list_attributes(list, url: live_alerts_path(options))
   end
 
+  def alert_fields_beside_the_condition
+    %w[authenticity_token] + %w[during_session repeat cooldown_hours].map { |field| "indicator_alert[#{field}]" }
+  end
+
+  def live_alert_preview_attributes(preview)
+    condition = preview.alert.attributes.slice("asset_id", *ScreenerCriteria.attribute_names).compact_blank
+    live_list_attributes(preview.list, url: live_alert_preview_path(condition))
+  end
+
   # Ends as the refresh of a list looks for it, and stays the alert's own.
   def alert_live_id(alert, figure) = "#{dom_id(alert)}_#{dom_id(alert.asset, figure)}"
 
@@ -56,6 +65,16 @@ module IndicatorAlertsHelper
   def alert_values_now(line)
     t("alert_values.now", sides: sides_beside_the_price(line)) if line
   end
+
+  # A crossing lasts a day, a level any number of them.
+  def alert_past_year(past_year, crosses:)
+    since, last = [past_year.since, past_year.dates.last].map { |date| date && l(date, format: :session) }
+    closes = since ? t("alert_values.preview.since", date: since) : t("alert_values.preview.year")
+    t("alert_values.preview.#{crosses ? :times : :days}", closes: closes, count: past_year.dates.size,
+                                                          total: past_year.days, date: last)
+  end
+
+  def alert_preview_state(preview) = (t("alert_values.preview.holds") if preview.holds_already?)
 
   # The day an alert went off, or the price if that was during the session.
   def fired_alert_values(item)

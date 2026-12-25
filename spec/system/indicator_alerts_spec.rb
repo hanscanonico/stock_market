@@ -51,6 +51,35 @@ RSpec.describe "Indicator Alerts", :js do
     end
   end
 
+  describe "the preview of the alert" do
+    before do
+      days = (0...400).map { |ago| Date.new(2026, 12, 22) - ago }.reverse
+      seed_asset_values(stock, days) { |_date, i| { close: i == 390 ? 130 : 90 } }
+      stock.refresh_price_cache!
+    end
+
+    it "follows the form as it is filled in", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+      expect(page).to have_css("#alert_preview", text: "Apple Inc.")
+
+      select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
+      expect(page).to have_css("#alert_preview", text: "On Dec 22, 2026: SMA (20) at 92")
+
+      select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+      fill_in "indicator_alert[threshold]", with: "91"
+      expect(page).to have_css("#alert_preview", text: "At the closes of the past year, this condition came true once, on Dec 13, 2026.")
+
+      frame_address = find_by_id("alert_preview")["src"]
+      fill_in "indicator_alert[cooldown_hours]", with: "48"
+      sleep 0.5
+      expect(find_by_id("alert_preview")["src"]).to eq(frame_address)
+
+      choose I18n.t("alerts.form.another_series")
+      expect(page).to have_no_css("#alert_preview", text: "came true")
+      expect(page).to have_css("#alert_preview", text: "SMA (20) at 92")
+    end
+  end
+
   describe "the check during the session" do
     let(:choice) { "Also check during the session, every five minutes" }
 

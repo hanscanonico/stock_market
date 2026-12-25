@@ -149,4 +149,9 @@ RSpec.describe "Rack::Attack throttling" do
       expect(response).to have_http_status(:too_many_requests)
     end
   end
+
+  it "limits the previews of an alert, which each work a year of an indicator out" do
+    121.times { get "/indicator_alerts/preview" }
+    expect(response).to have_http_status(:too_many_requests)
+  end
 end

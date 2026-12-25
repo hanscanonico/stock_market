@@ -52,6 +52,11 @@ module Rack
       end
     end
 
+    # A year of an indicator is worked out for each period typed.
+    throttle("alert_previews/ip", limit: 120, period: 1.minute) do |req|
+      req.ip if req.reads?("/indicator_alerts/preview")
+    end
+
     self.throttled_responder = lambda do |request|
       match_data = request.env["rack.attack.match_data"]
       now = match_data[:epoch_time]

@@ -8,6 +8,18 @@ en:
     side: "%{name} at %{value}"
     missing: "%{name} has no value yet"
     no_prices: "No prices yet"
+    preview:
+      year: "At the closes of the past year"
+      since: "At the closes since %{date}"
+      times:
+        zero: "%{closes}, this condition never came true."
+        one: "%{closes}, this condition came true once, on %{date}."
+        other: "%{closes}, this condition came true %{count} times, most recently on %{date}."
+      days:
+        zero: "%{closes}, this was never the case."
+        one: "%{closes}, this was the case on one day out of %{total}, %{date}."
+        other: "%{closes}, this was the case on %{count} days out of %{total}, most recently on %{date}."
+      holds: "This is already the case: the alert would go off at the next check, if it still is."
     session:
       choice: "Also check during the session, every five minutes"
       hint: "At the current price, as if the day ended there. The day can still close on the other side."
