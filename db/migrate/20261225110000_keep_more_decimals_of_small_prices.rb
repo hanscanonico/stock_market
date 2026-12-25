@@ -8,7 +8,12 @@ class KeepMoreDecimalsOfSmallPrices < ActiveRecord::Migration[8.1]
   }.freeze
   PRECISIONS = { asset_values: 10, assets: 10, arena_trades: 14, arena_positions: 14 }.freeze
 
-  def up = change_prices { {} }
+  def up
+    # Rather a failed deploy than a site waiting behind a long read of these tables.
+    execute "SET LOCAL lock_timeout = '10s'"
+    change_prices { {} }
+  end
+
   def down = change_prices { |table| { precision: PRECISIONS.fetch(table), scale: 4 } }
 
   private

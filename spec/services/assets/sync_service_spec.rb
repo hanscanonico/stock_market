@@ -259,9 +259,10 @@ RSpec.describe Assets::SyncService do
     end
 
     it "keeps six significant digits of prices under one unit" do
-      price_source.add_rows(symbol, [price_row(good_row[:date], open: 1.0, high: 1.0, low: 0.0512345678, close: 0.0031573253)])
+      price_source.add_rows(symbol, [price_row(good_row[:date], open: 0.051234567, high: 1.0, low: 0.0031234567, close: 0.0031573253)])
 
-      expect(sync.asset_values.sole).to have_attributes(open: 1.0, high: 1.0, low: BigDecimal("0.00315733"), close: BigDecimal("0.00315733"))
+      expect(sync.asset_values.sole).to have_attributes(open: BigDecimal("0.0512346"), high: 1.0,
+                                                        low: BigDecimal("0.00312346"), close: BigDecimal("0.00315733"))
       expect(Asset.find_by!(symbol: symbol).current_price).to eq(BigDecimal("0.00315733"))
     end
 
