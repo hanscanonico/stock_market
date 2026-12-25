@@ -18,8 +18,10 @@ RSpec.describe "Alerts at the levels that the index pages name" do
     click_link "Get an alert at 2,000 points"
 
     expect(page).to have_current_path(new_user_registration_path).and have_text("Create a free account to save this alert.")
-    login_as(member, scope: :user)
-    visit new_price_alert_path(asset_id: index.id, price: 2000.0)
+    visit new_user_session_path
+    fill_in "user[email]", with: member.email
+    fill_in "user[password]", with: member.password
+    within("main") { click_button "Sign in" }
     expect(page).to have_field("Price to reach", with: "2000")
   end
 

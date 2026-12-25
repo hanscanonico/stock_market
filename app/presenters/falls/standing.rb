@@ -11,13 +11,13 @@ module Falls
       @result = result
       @live = live
       @entry = entry
-      @counted = live.ahead_of_closes? && live.asset.current_price_date == result.last_date
+      # Not after a close that is missing, which may have started or ended a fall.
+      @counted = live.day_in_progress.present? && live.asset.current_price_date == result.last_date
     end
 
     def moving? = @counted && @live.moving?
     def date = @counted ? @live.date : @result.last_date
-    # Rounded as shown, so that a price equal to the high isn't a hair away.
-    def change = ((price / high.close.round(2)) - 1) * 100
+    def change = ((price / high.close) - 1) * 100
 
     # With the session that has just ended, but not with one under way.
     def state
@@ -29,11 +29,17 @@ module Falls
     # The close that would end the fall under way, or else start the next one.
     def turn_at
       case state
-      when :over then peak.close * @entry
-      when :ended then last_close * @entry
+      when :over then start_after(peak.close)
+      when :ended then start_after(last_close)
       when :started then end_after(last_close)
       when :under_way then end_after([low, last_close].min)
       end
+    end
+
+    # Nil once the newest price is past it: an alert there would wait for the price to come back.
+    def turn_ahead
+      newest = @live.price.to_f.round(2)
+      turn_at if %i[over ended].include?(state) ? newest > turn_at : newest < turn_at
     end
 
     # The high, or the close of a session that has just ended above it.
@@ -57,13 +63,14 @@ module Falls
     def fall = @result.last_fall
     def price = (@counted ? @live.price : @result.last_close).to_f.round(2)
     def last_close = moving? ? @result.last_close : price
-    def low = high.close * (1 + (fall.depth / 100))
-    def end_after(low) = [low * FallsFromHighs::REBOUND, high.close].min
+    def low = (high.close * (1 + (fall.depth / 100))).round(2)
+    def start_after(high) = FallsFromHighs.entry_level(high, @entry)
+    def end_after(low) = FallsFromHighs.exit_level(high.close, low)
 
     def turning?
       return false unless @counted
 
-      fall.over ? price <= (high.close * @entry).round(2) : price >= end_after(low).round(2)
+      fall.over ? price <= start_after(high.close) : price >= end_after(low)
     end
   end
 end

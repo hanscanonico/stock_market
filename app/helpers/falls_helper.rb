@@ -11,6 +11,7 @@ module FallsHelper
   end
 
   def fall_alert(standing, asset)
-    level_alert(asset, standing.turn_at, article_number(standing.turn_at)) unless standing.next_turn
+    level = standing.turn_ahead
+    level_alert(asset, level, article_number(level)) if level
   end
 end

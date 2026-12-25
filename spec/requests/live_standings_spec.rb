@@ -40,6 +40,14 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
     end
   end
 
+  it "leaves the focus on a link as its price is refreshed" do
+    seed(100, 80, 100, 95)
+    quote(92.0, 95.0)
+    refreshed("corrections")
+
+    expect(response.parsed_body.at_css("turbo-stream[target^=study_now_]")["method"]).to eq("morph")
+  end
+
   describe "the run of days" do
     it "goes on with the session under way, up to the last run as long", :aggregate_failures do
       seed(100, 101, 102, 103, 100, 101, 102)
@@ -188,6 +196,43 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
 
       quote(111.1, 110.0)
       expect(refreshed("corrections")).to end_with("At the current price, the index is 1.0% above its high of Dec 22, 2026.")
+    end
+
+    it "names the first cent that starts a fall, and gives it to the alert", :aggregate_failures do
+      seed(7000, 4800, 5839.65, 5800)
+      quote(5255.69, 5800.0)
+      expect(refreshed("corrections")).to include("a close of 5,255.68 or less").and end_with("−10.0%, at the current price.")
+      expect(alerts).to eq([["Get an alert at 5,255.68", new_price_alert_path(asset_id: Asset.sole.id, price: 5255.68)]])
+
+      quote(5255.68, 5800.0)
+      expect(refreshed("corrections")).to end_with("A close at this price would start a new fall of 10%.")
+    end
+
+    it "names the first cent that ends a fall", :aggregate_failures do
+      seed(2000, 1004.91, 1100)
+      quote(1205.89, 1100.0)
+      expect(refreshed("corrections")).to include("a close of 1,205.90 or more").and end_with("−39.7%, at the current price.")
+      expect(alerts.sole.first).to eq("Get an alert at 1,205.90")
+
+      quote(1205.9, 1100.0)
+      expect(refreshed("corrections")).to end_with("A close at this price would end the fall.")
+    end
+
+    it "starts the next fall from the close that ended this one", :aggregate_failures do
+      seed(100, 70, 80)
+      quote(84.0, 80.0, **session_over)
+
+      expect(refreshed("corrections")).to include("is over, with the close of Dec 23, 2026. A new one would start with a close of 75.60 or less.")
+    end
+
+    it "judges no day after a close that is missing", :aggregate_failures do
+      seed(100, 80, 100, 95)
+      Asset.sole.asset_values.recent.first.destroy!
+      Asset.sole.refresh_price_cache!
+      quote(89.0, 95.0, **session_over)
+
+      expect(refreshed("corrections")).to start_with("No fall of 10% is under way.")
+      expect(alerts).to be_empty
     end
 
     it "finds the price at the high or the threshold to the cent", :aggregate_failures do

@@ -31,7 +31,7 @@ module Assets
     private
 
     def compute(asset)
-      @dates, @closes = closes_since_last_hole(asset, from: @since).transpose
+      read(closes_since_last_hole(asset, from: @since))
       found = @dates ? falls(to: ENTRY) : []
       return if found.empty?
 

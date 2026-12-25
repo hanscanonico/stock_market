@@ -27,7 +27,10 @@ RSpec.describe "The golden cross page at the current prices" do
     end
   end
 
-  def alert = response.parsed_body.css("template a[rel=nofollow]").sole.text
+  def alert
+    link = response.parsed_body.css("template a[rel=nofollow]").sole
+    [link.text, link["href"][/(?<=&comparator=)\w+/]]
+  end
 
   def crosses(...) = answer(...).select { |target, _| target.start_with?("study_now_") }.values
 
@@ -50,7 +53,7 @@ RSpec.describe "The golden cross page at the current prices" do
                                     "At the current price, the 50-day average falls below the 200-day average: " \
                                     "a death cross if the session ends there."])
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
-    expect(alert).to eq("Get an alert at the next death cross")
+    expect(alert).to eq(["Get an alert at the next death cross", "crosses_below"])
   end
 
   it "says how far apart a price leaves the averages without a cross", :aggregate_failures do
@@ -101,7 +104,7 @@ RSpec.describe "The golden cross page at the current prices" do
     quote(89.9, opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 16))
 
     expect(crosses.sole).to start_with("Death cross on Dec 23, 2026: at that session's last price, the 50-day average fell below")
-    expect(alert).to eq("Get an alert at the next golden cross")
+    expect(alert).to eq(["Get an alert at the next golden cross", "crosses_above"])
   end
 
   it "leaves the cross to the tables once its close is stored", :aggregate_failures do

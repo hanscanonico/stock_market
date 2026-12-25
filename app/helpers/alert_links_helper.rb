@@ -21,5 +21,5 @@ module AlertLinksHelper
 
   private
 
-  def alert_left? = !user_signed_in? || can?(:create_indicator_alert, :asset)
+  def alert_left? = !user_signed_in? || Entitlement.alert_quota_left?(current_user)
 end

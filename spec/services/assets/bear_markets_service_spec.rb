@@ -15,6 +15,15 @@ RSpec.describe Assets::BearMarketsService do
 
     expect([first.entered_on, first.low_on, first.depth.round, first.over]).to eq([Date.new(2001, 3, 2), Date.new(2001, 4, 2), -40, true])
     expect([second.entered_on, second.low_on, second.depth.round, second.over]).to eq([Date.new(2001, 9, 2), Date.new(2001, 9, 2), -20, false])
+    expect(result).to have_attributes(high: have_attributes(date: Date.new(2001, 7, 2), close: 90), last_close: 80, last_fall: second)
+  end
+
+  it "counts in whole cents, as the source's closes are a little off", :aggregate_failures do
+    closes(monthly(Date.new(2001, 1, 2), 1000.0998, 800.0802))
+    expect(result.bear_markets.sole).to have_attributes(entered_on: Date.new(2001, 2, 2), over: false)
+
+    closes(Date.new(2001, 3, 2) => 960.0999)
+    expect(result.bear_markets.sole.over).to be(true)
   end
 
   it "compares what followed with what follows any day", :aggregate_failures do
