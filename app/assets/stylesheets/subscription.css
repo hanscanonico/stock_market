@@ -80,7 +80,10 @@
 
 .pricing-table tr > :first-child { padding-left: 0; }
 
-.pricing-table [scope="row"] { font-weight: var(--font-weight-normal); }
+.pricing-table [scope="row"] {
+  font-weight: var(--font-weight-normal);
+  text-wrap: balance;
+}
 
 .pricing-table :is([scope="row"], [scope="row"] ~ td) { border-top: var(--border-width-1) solid var(--line); }
 
