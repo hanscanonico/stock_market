@@ -5,7 +5,7 @@ class SignupBotTrap
   STAMP_PARAM = :form_stamp
 
   def self.stamp(now: Time.current)
-    verifier.generate(now.to_f, purpose: :signup_form, expires_in: 1.day)
+    verifier.generate(now.to_f, purpose: :signup_form, expires_in: 1.month)
   end
 
   def self.tripped?(params, now: Time.current)

@@ -921,6 +921,7 @@ fr:
         title: "Nouveau mot de passe"
         subtitle: "Choisissez un nouveau mot de passe pour %{email}"
         replaces_google: "Ce compte se connecte avec Google. Une fois votre mot de passe choisi, c'est avec lui que vous vous connecterez."
+        replaces_session: "Vous êtes connecté avec %{current}. Une fois votre mot de passe choisi, vous serez connecté avec %{email} à la place."
         submit: "Changer mon mot de passe"
         back: "← Retour à la connexion"
     confirmations:
@@ -1543,13 +1544,14 @@ fr:
               blank: "Entrez votre mot de passe actuel pour enregistrer vos modifications"
               invalid: "Ce n'est pas votre mot de passe actuel"
             confirmation_token:
-              blank: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."
+              blank: "Ce lien est incomplet. Ouvrez-le à nouveau depuis l'e-mail, ou entrez votre e-mail pour en recevoir un nouveau."
               invalid: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."
             reset_password_token:
               blank: "Ce lien est incomplet. Ouvrez-le à nouveau depuis l'e-mail, ou entrez votre e-mail pour en recevoir un nouveau."
+              expired: "Ce lien a expiré : il ne fonctionne que quelques heures. Demandez-en un nouveau ci-dessous."
               invalid: "Ce lien n'est plus valable : seul le dernier envoyé fonctionne, et une seule fois. Entrez votre e-mail pour en recevoir un nouveau."
             unlock_token:
-              blank: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."
+              blank: "Ce lien est incomplet. Ouvrez-le à nouveau depuis l'e-mail, ou entrez votre e-mail pour en recevoir un nouveau."
               invalid: "Ce lien n'est plus valable. Si vous l'avez déjà ouvert, votre compte est déverrouillé et vous pouvez vous connecter. Sinon, entrez votre e-mail pour en recevoir un nouveau."
         assets/value:
           attributes:

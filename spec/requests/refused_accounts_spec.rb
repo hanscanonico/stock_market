@@ -100,6 +100,8 @@ RSpec.describe "Refused account forms" do
       { user_confirmation_path(confirmation_token: "old") => "This link is no longer valid. Enter your email",
         user_unlock_path(unlock_token: "old") => "This link is no longer valid. If you opened it before, your account is unlocked",
         edit_user_password_path(reset_password_token: "old") => "This link is no longer valid: only the latest one works, and only once.",
+        user_confirmation_path => "This link is not complete.",
+        user_unlock_path => "This link is not complete.",
         edit_user_password_path => "This link is not complete." }.each do |link, reason|
         get link
 
@@ -115,11 +117,11 @@ RSpec.describe "Refused account forms" do
       user.update_columns(reset_password_sent_at: 1.day.ago)
 
       get edit_user_password_path(reset_password_token: token), headers: french
-      expect(box).to eq("Ce lien n'est plus valable. Demandez-en un nouveau.")
+      expect(box).to eq("Ce lien a expiré\u00a0: il ne fonctionne que quelques heures. Demandez-en un nouveau ci-dessous.")
       expect(fields).to eq("user_email" => "me@example.com")
 
       put user_password_path, params: { user: { reset_password_token: token, password: "new-password-1" } }, headers: french
-      expect(box).to eq("Ce lien n'est plus valable. Demandez-en un nouveau.")
+      expect(box).to eq("Ce lien a expiré\u00a0: il ne fonctionne que quelques heures. Demandez-en un nouveau ci-dessous.")
       expect(fields).to eq("user_email" => "me@example.com")
       expect(user.reload.valid_password?("password123")).to be(true)
     end
@@ -128,6 +130,9 @@ RSpec.describe "Refused account forms" do
       token = user.send_reset_password_instructions
       get edit_user_password_path(reset_password_token: token)
       expect(main.text).to include("Choose a new password for me@example.com")
+      expect(main.at_css("input[autocomplete=username]")["value"]).to eq("me@example.com")
+      expect(main.css(".form-notice")).to be_empty
+      expect(reasons).to be_empty
       expect(box).to be_nil
 
       put user_password_path, params: { user: { reset_password_token: token, password: "abc" } }
@@ -143,12 +148,30 @@ RSpec.describe "Refused account forms" do
       expect(flash[:notice]).to eq("Your email address has been successfully confirmed.")
     end
 
-    it "chooses a password for its own account, whoever is signed in", :aggregate_failures do
-      sign_in create(:user, email: "other@example.com")
-      put user_password_path, params: { user: { reset_password_token: user.send_reset_password_instructions, password: "new-password-1" } }
-      get edit_user_registration_path
+    it "keeps Google connected as long as the new password is refused", :aggregate_failures do
+      user.update!(google_uid: "google-1")
+      put user_password_path, params: { user: { reset_password_token: user.send_reset_password_instructions, password: "abc" } }
 
+      expect(reasons).to eq("user_password" => "Password is too short (minimum 6 characters)")
+      expect(user.reload).to be_google_connected
+    end
+
+    it "chooses a password for its own account, and says so to someone signed in to another", :aggregate_failures do
+      sign_in create(:user, email: "other@example.com")
+      token = user.send_reset_password_instructions
+      get edit_user_password_path(reset_password_token: token)
+      expect(main.at_css(".form-notice").text)
+        .to eq("You are signed in as other@example.com. Once you choose a password, you will be signed in as me@example.com instead.")
+
+      put user_password_path, params: { user: { reset_password_token: token, password: "new-password-1" } }
+      get edit_user_registration_path
       expect(fields).to include("user_email" => "me@example.com")
+    end
+
+    it "answers with the page that sends another one, whatever format was asked for" do
+      get edit_user_password_path(reset_password_token: "old", format: :json)
+
+      expect(response).to have_http_status(:unprocessable_content)
     end
 
     it "is sent again to someone signed in, who stays on the account page" do

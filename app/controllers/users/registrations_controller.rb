@@ -47,7 +47,7 @@ module Users
       build_resource(sign_up_params.slice(:email))
       resource.validate
       set_flash_message!(:notice, :signed_up_but_unconfirmed)
-      redirect_to after_inactive_sign_up_path_for(resource)
+      redirect_to after_inactive_sign_up_path_for(resource), status: :see_other
     end
   end
 end

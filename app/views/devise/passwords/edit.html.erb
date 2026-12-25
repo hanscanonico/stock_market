@@ -11,6 +11,9 @@
       <% if resource.google_connected? %>
         <p class="form-notice"><%= t("devise.passwords.edit.replaces_google") %></p>
       <% end %>
+      <% if other_account %>
+        <p class="form-notice"><%= t("devise.passwords.edit.replaces_session", current: other_account.email, email: resource.email) %></p>
+      <% end %>
 
       <%= render "devise/shared/new_password", f: f, required: true, autofocus: true %>
 

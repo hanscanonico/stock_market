@@ -22,15 +22,22 @@ RSpec.describe "Signup bot trap" do
       stamp = SignupBotTrap.stamp(now: 5.seconds.ago)
 
       expect { sign_up(form_stamp: stamp) }.to change(User, :count).by(1)
-      expect(response).to redirect_to(root_path)
+      expect(response).to redirect_to(root_path).and have_http_status(:see_other)
       expect(flash[:notice]).to eq(answer)
+    end
+
+    it "creates the account from a page left open for days" do
+      stamp = SignupBotTrap.stamp
+      travel 5.days
+
+      expect { sign_up(form_stamp: stamp) }.to change(User, :count).by(1)
     end
   end
 
   shared_examples "a dropped signup" do
     it "creates no account and answers like a real signup", :aggregate_failures do
       expect { sign_up(**trap_params) }.not_to change(User, :count)
-      expect(response).to redirect_to(root_path)
+      expect(response).to redirect_to(root_path).and have_http_status(:see_other)
       expect(flash[:notice]).to eq(answer)
       expect(ActionMailer::Base.deliveries).to be_empty
     end

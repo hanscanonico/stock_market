@@ -14,7 +14,7 @@ RSpec.describe "Page titles" do
     ["/users/sign_in", "fr"] => "Connexion | VantageLedger",
     ["/users/sign_up", "en"] => "Create an account | VantageLedger",
     ["/users/password/new", "fr"] => "Réinitialiser le mot de passe | VantageLedger",
-    ["/users/password/edit?reset_password_token=abc", "en"] => "Set New Password | VantageLedger",
+    ["/users/password/edit?reset_password_token=abc", "en"] => "Reset Password | VantageLedger",
     ["/users/confirmation/new", "en"] => "Resend Confirmation | VantageLedger",
     ["/users/unlock/new", "en"] => "Resend Unlock Instructions | VantageLedger"
   }.each do |(path, language), title|
@@ -30,6 +30,12 @@ RSpec.describe "Page titles" do
 
     expect(response).to have_http_status(:unprocessable_content)
     expect(response.body).to include("<title>Create an account | VantageLedger</title>")
+  end
+
+  it "names the page where a new password is chosen" do
+    get edit_user_password_path(reset_password_token: create(:user).send_reset_password_instructions)
+
+    expect(response.body).to include("<title>Set New Password | VantageLedger</title>")
   end
 
   context "with a member" do
