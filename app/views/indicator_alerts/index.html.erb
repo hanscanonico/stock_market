@@ -8,7 +8,7 @@
     <section class="mt-6" id="price-alerts">
       <div class="flex flex-between flex-wrap items-center gap-3">
         <h2 class="text-xl font-semibold m-0"><%= t("price_alerts.heading") %></h2>
-        <%= alert_link t("price_alerts.new.title"), new_price_alert_path, class: "btn btn-primary btn-sm" %>
+        <%= link_to t("price_alerts.new.title"), new_price_alert_path, class: "btn btn-primary btn-sm" %>
       </div>
       <p class="text-muted text-sm mt-1"><%= t("price_alerts.how") %> <%= list_price_note(@list) if @price_alerts.any? %></p>
       <%= render @price_alerts, list: @list %>
@@ -17,7 +17,7 @@
     <section class="mt-8" id="indicator-alerts">
       <div class="flex flex-between flex-wrap items-center gap-3">
         <h2 class="text-xl font-semibold m-0"><%= t("alert_values.heading") %></h2>
-        <%= alert_link t("alert_values.new"), new_indicator_alert_path, class: "btn btn-primary btn-sm" %>
+        <%= link_to t("alert_values.new"), new_indicator_alert_path, class: "btn btn-primary btn-sm" %>
       </div>
       <% if @indicator_alerts.empty? %>
         <p class="text-muted mt-1"><%= t("alerts.index.empty") %></p>

@@ -26,12 +26,13 @@ RSpec.describe PriceAlertMailer do
   end
 
   it "leads to the next alert on each asset", :aggregate_failures do
-    asset_id = alerts.first.asset_id
-    link = Nokogiri::HTML(mail.html_part.decoded).at_css("li a[href*=price_alerts]")
+    both = [*alerts, reached(symbol: "MSFT", name: "Microsoft")]
+    mail = described_class.reached(user, both.map(&:id))
+    links = Nokogiri::HTML(mail.html_part.decoded).css("li a[href*=price_alerts]")
 
-    expect(link.text).to eq("Wait for another price")
-    expect(link["href"]).to end_with("/price_alerts/new?asset_id=#{asset_id}&member=true")
-    expect(mail.text_part.decoded).to include("Wait for another price: #{link['href']}")
+    expect(links.map(&:text)).to eq(["Wait for another price"] * 2)
+    expect(links.pluck("href")).to match(both.map { |alert| end_with("/price_alerts/new?asset_id=#{alert.asset_id}&member=true") })
+    expect(mail.text_part.decoded).to include(*links.pluck("href").map { |url| "Wait for another price: #{url}" })
   end
 
   it "leaves out an alert deleted since, and isn't sent without any", :aggregate_failures do

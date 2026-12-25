@@ -821,6 +821,7 @@ fr:
     arena_trade_emails: "L'e-mail envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
     arena_settings_check: "La vérification des nombres de vos règles est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes."
+    alert_in_use_html: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause ou supprimez-la dans %{alerts} pour en enregistrer une autre."
     alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
     screener_signup: "Créez un compte gratuit pour choisir vous-même la condition et les actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."

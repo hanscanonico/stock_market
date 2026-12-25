@@ -144,7 +144,7 @@ RSpec.describe "Price alerts" do
       expect(alert.reload).not_to be_active
     end
 
-    it "offers the next alert on the asset, only once one has gone off", :aggregate_failures do
+    it "offers the next alert on the asset, once one has gone off and while the asset is quoted", :aggregate_failures do
       next_alert = "#price_alert_#{alert.id} a[href='#{new_price_alert_path(asset_id: apple.id)}']"
       get indicator_alerts_path
       expect(response.parsed_body.at_css(next_alert)).to be_nil
@@ -152,15 +152,26 @@ RSpec.describe "Price alerts" do
       alert.update_columns(active: false, reached_on: Date.current, reached_price: 350)
       get indicator_alerts_path
       expect(response.parsed_body.at_css(next_alert).text).to eq("Wait for another price")
+
+      apple.update!(symbol: "GONE", current_price_date: 1.year.ago)
+      get indicator_alerts_path
+      expect(response.parsed_body.at_css(next_alert)).to be_nil
     end
 
-    it "shows what Pro adds to a member without an alert left, rather than a form that refuses", :aggregate_failures do
-      create(:price_alert, user: user, asset: apple, price: 350, active: false, reached_on: Date.current, reached_price: 350)
-      get indicator_alerts_path
+    it "tells a member whose free alert is in use, before they fill in either form", :aggregate_failures do
+      [new_price_alert_path, new_indicator_alert_path].each do |form|
+        get form
+        expect(page_text).to include("yours is in use. Pause or delete it in My Alerts to save another. Upgrade to Pro")
+      end
 
-      expect(response.parsed_body.css("main a[href^='#{new_subscription_path}']").map { |link| link.text.squish })
-        .to eq(["New price alert Pro", "Wait for another price Pro", "New indicator alert Pro"])
-      expect(response.parsed_body.css("a[href^='#{new_price_alert_path}'], a[href^='#{new_indicator_alert_path}']")).to be_empty
+      alert.update_columns(active: false)
+      get new_price_alert_path
+      expect(page_text).not_to include("Upgrade to Pro")
+    end
+
+    it "says it once on a form that is refused" do
+      set("360")
+      expect(page_text).to include("free plan allows only 1 active alert(s)").and(satisfy { |text| text.exclude?("yours is in use") })
     end
 
     { "paused" => ->(alert) { patch toggle_price_alert_path(alert) },
