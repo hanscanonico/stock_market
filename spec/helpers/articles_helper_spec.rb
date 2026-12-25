@@ -87,10 +87,12 @@ RSpec.describe ArticlesHelper do
     end
   end
 
-  describe "#article_simulation_path" do
-    it "prefills a monthly simulation and leaves out an absent comparison" do
-      expect(helper.article_simulation_path("VOO", amount: 200, start_date: "2016-01-01"))
-        .to eq("/investment_simulations?amount=200&asset_symbol=VOO&frequency=monthly&start_date=2016-01-01")
+  describe "#link_to_simulation" do
+    it "prefills a monthly simulation, without an absent comparison, and is not loaded on hover" do
+      link = Capybara.string(helper.link_to_simulation("Simulate", "VOO", amount: 200, start_date: "2016-01-01", class: "btn")).find("a.btn", text: "Simulate")
+
+      expect(link[:href]).to eq("/investment_simulations?amount=200&asset_symbol=VOO&frequency=monthly&start_date=2016-01-01")
+      expect(link["data-turbo-prefetch"]).to eq("false")
     end
   end
 end

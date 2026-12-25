@@ -114,7 +114,7 @@
 
 <p>Quel que soit le support, la régularité compte davantage. <%= link_to_article "how-to-invest-in-stocks" %> présente les enveloppes et un plan mensuel simple, et <%= link_to_article "sp-500-historical-returns" %> montre ce que l'indice lui-même a rapporté.</p>
 
-<p class="article-cta"><%= link_to "Comparer un fonds avec son indice", article_simulation_path("ARKK", amount: 200, start_date: "2016-01-01", compare_with: "VOO"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Comparer un fonds avec son indice", "ARKK", amount: 200, start_date: "2016-01-01", compare_with: "VOO", class: "btn btn-primary" %></p>
 
 <h2 id="faq">Questions fréquentes</h2>
 

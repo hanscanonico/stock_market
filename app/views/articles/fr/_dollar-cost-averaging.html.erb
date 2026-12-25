@@ -72,7 +72,7 @@
 
 <p>Le DCA est souvent mis en avant pour le <%= link_to_instrument "BTC-USD", "Bitcoin" %>, justement parce que ses variations sont violentes. Le mécanisme est le même, la mise en garde aussi : acheter chaque mois un actif qui chute de 80 % vous laisse quand même lourdement dans le rouge pendant un temps. La <%= link_to_article "invest-100-a-month-in-bitcoin", "simulation de 100 $ par mois en Bitcoin" %> montre les résultats depuis les pires dates de départ, dont les sommets de 2017 et 2021.</p>
 
-<p class="article-cta"><%= link_to "Simuler un plan mensuel sur le S&P 500", article_simulation_path("^SP500TR", amount: 500, start_date: "2000-01-01"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Simuler un plan mensuel sur le S&P 500", "^SP500TR", amount: 500, start_date: "2000-01-01", class: "btn btn-primary" %></p>
 
 <h2>Quelles sont les limites du DCA ?</h2>
 

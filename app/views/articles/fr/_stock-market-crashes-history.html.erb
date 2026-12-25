@@ -126,7 +126,7 @@
   <li><strong>Investir régulièrement aide.</strong> Ceux qui ont continué à investir chaque mois pendant 2000-2002 et 2008 ont acheté beaucoup de parts à bas prix, par exemple via un plan d'investissement programmé sur PEA. Le simulateur permet de tester n'importe quelle période.</li>
 </ol>
 
-<p class="article-cta"><%= link_to "Simuler un investissement pendant la crise de 2008", article_simulation_path("^SP500TR", amount: 200, start_date: "2007-10-01"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Simuler un investissement pendant la crise de 2008", "^SP500TR", amount: 200, start_date: "2007-10-01", class: "btn btn-primary" %></p>
 
 <p>Rien de tout cela ne prédit le prochain krach. Cela montre seulement à quoi ressemblaient les précédents, pour que le suivant surprenne moins. Pour l'historique année par année, voyez <%= link_to_article "sp-500-historical-returns" %>.</p>
 

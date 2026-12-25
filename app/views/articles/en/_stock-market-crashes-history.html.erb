@@ -126,7 +126,7 @@
   <li><strong>Steady buying helps.</strong> Investors who kept investing monthly through 2000–02 and 2008 bought large numbers of shares cheaply. You can test any period in the simulator.</li>
 </ol>
 
-<p class="article-cta"><%= link_to "Simulate investing through the 2008 crash", article_simulation_path("^SP500TR", amount: 200, start_date: "2007-10-01"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Simulate investing through the 2008 crash", "^SP500TR", amount: 200, start_date: "2007-10-01", class: "btn btn-primary" %></p>
 
 <p>None of this predicts the next crash. It only tells you what past crashes have looked like, so that the next one is less of a shock. For the full year-by-year record, see <%= link_to_article "sp-500-historical-returns" %>.</p>
 

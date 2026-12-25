@@ -70,7 +70,7 @@
             <% if localized_route? %>
               <li><%= link_to t("footer.alternate_locale"), alternate_locale_path,
                               hreflang: alternate_locale, lang: alternate_locale, class: "footer-link",
-                              data: alternate_locale_data %></li>
+                              data: { turbo_prefetch: false, **alternate_locale_data } %></li>
             <% end %>
           </ul>
         </div>

@@ -116,7 +116,7 @@
 
 <p>Whatever wrapper you choose, consistent investing matters more. <%= link_to_article "how-to-invest-in-stocks" %> lays out the accounts and a simple monthly plan, and <%= link_to_article "sp-500-historical-returns" %> shows what the index itself has delivered.</p>
 
-<p class="article-cta"><%= link_to "Compare a fund with its index", article_simulation_path("ARKK", amount: 200, start_date: "2016-01-01", compare_with: "VOO"), class: "btn btn-primary" %></p>
+<p class="article-cta"><%= link_to_simulation "Compare a fund with its index", "ARKK", amount: 200, start_date: "2016-01-01", compare_with: "VOO", class: "btn btn-primary" %></p>
 
 <h2 id="faq">FAQ</h2>
 
