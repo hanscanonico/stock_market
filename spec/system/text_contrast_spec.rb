@@ -52,6 +52,21 @@ RSpec.describe "Text contrast", :js do
     end
   end
 
+  it "keeps the words of a button readable under the pointer", :aggregate_failures do
+    visit root_path
+
+    %w[a.btn-primary a.btn-accent].each do |selector|
+      button = find(selector, match: :first)
+      resting = button.style("background-color")
+      button.hover
+      expect(page).to have_no_css(selector, style: resting)
+      button.execute_script("this.getAnimations().forEach((transition) => transition.finish())")
+
+      expect(contrast_of(selector)).to be >= ColorContrast::AA_TEXT, selector
+      expect(button).to match_style("text-decoration-line" => "none")
+    end
+  end
+
   # Browsers differ here: Chrome's own hint color passes, and Safari's doesn't.
   it "leaves no hint in the browser's own color", :aggregate_failures do
     { investment_simulations_path => "#asset_symbol-ts-control",
