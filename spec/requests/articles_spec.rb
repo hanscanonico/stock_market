@@ -173,12 +173,20 @@ RSpec.describe "Articles" do
   end
 
   describe "every article" do
-    it "renders in every language without live data" do
+    it "renders in every language without live data, with tables a keyboard and a screen reader can use", :aggregate_failures do
       Article.all.product(I18n.available_locales).each do |article, locale|
         get article.path(locale)
 
         expect(response).to have_http_status(:ok), "#{article.id} [#{locale}] returned #{response.status}"
+        expect(faults(response.parsed_body)).to be_empty, "#{article.id} [#{locale}]: #{faults(response.parsed_body)}"
       end
+    end
+
+    # Tables out of a keyboard's reach, names given twice and headings without text.
+    def faults(html)
+      frames = html.css(".article-table-wrap")
+      names = frames.css("[tabindex='0'][role][aria-label]").to_set { |frame| frame["aria-label"] }
+      (frames.size == names.size ? [] : [names]) + frames.css("th").select { |header| header.text.blank? }
     end
   end
 end

@@ -210,6 +210,8 @@
 }
 
 .article-toc-list a {
+  display: block;
+  padding-block: var(--space-1);
   color: var(--ink-secondary);
   text-decoration: none;
 }
@@ -366,7 +368,7 @@
   vertical-align: top;
 }
 
-.article-table thead th {
+.article-table thead :is(th, td) {
   background: var(--table-header-bg);
   font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
@@ -409,6 +411,16 @@
 /* Beside a figure and its label, a second line costs no height. */
 .article-table tbody .article-name-wraps {
   white-space: normal;
+}
+
+.article-content > .article-table-wrap .article-name-wraps {
+  min-width: 6em;
+}
+
+@media (min-width: 48.0625em) {
+  .article-content > .article-table-wrap .article-name-wraps {
+    white-space: nowrap;
+  }
 }
 
 /* On one line and as wide as a close's date, so that nothing moves once the price is live. */

@@ -5,6 +5,7 @@ class ArticleBody
   Heading = Data.define(:id, :text)
   Question = Data.define(:question, :answer)
   TABLE_OF_CONTENTS_MINIMUM = 3
+  LONGEST_NAME_ON_ONE_LINE = 12
 
   attr_reader :headings, :faq
 
@@ -14,6 +15,8 @@ class ArticleBody
     @takeaways = @fragment.at_css(".article-takeaways")&.remove
     @headings = anchor_headings
     @faq = faq_questions
+    open_tables_to_the_keyboard
+    wrap_long_names
     [@fragment, @takeaways].compact.each { |part| keep_french_spaces(part) }
   end
 
@@ -52,6 +55,27 @@ class ArticleBody
     end
   end
 
+  # A wide table scrolls in its frame, which some browsers only let a keyboard reach with a tabindex.
+  # A group rather than a region: a guide has up to five, too many for a list of landmarks.
+  def open_tables_to_the_keyboard
+    taken = @fragment.css(".article-table-wrap[tabindex]").to_set { |frame| frame["aria-label"] }
+    heading = I18n.t("articles.show.table")
+    @fragment.css("h2, h3, .article-table-wrap:not([tabindex])").each do |node|
+      next heading = node.text.squish if %w[h2 h3].include?(node.name)
+
+      node["role"] = "group"
+      node["tabindex"] = "0"
+      node["aria-label"] = unique_name(node["aria-label"] || heading, taken)
+    end
+  end
+
+  # Only in a guide's own tables: those of .article-data have settled which of their names wrap.
+  def wrap_long_names
+    (@fragment.css(".article-table-wrap tbody th") - @fragment.css(".article-data th")).each do |name|
+      name.add_class("article-name-wraps") if name.text.squish.size > LONGEST_NAME_ON_ONE_LINE
+    end
+  end
+
   # The FAQ runs from h2#faq to the next h2: each h3 is a question, the elements up to the next h3 its answer.
   def faq_questions
     heading = @fragment.at_css("h2#faq")
@@ -65,10 +89,13 @@ class ArticleBody
     end
   end
 
-  def unique_id(base, taken)
+  def unique_id(base, taken) = unique(base, taken) { |number| "#{base}-#{number}" }
+  def unique_name(base, taken) = unique(base, taken) { |number| "#{base} (#{number})" }
+
+  def unique(base, taken)
     candidate = base
-    suffix = 1
-    candidate = "#{base}-#{suffix += 1}" while taken.include?(candidate)
+    number = 1
+    candidate = yield(number += 1) while taken.include?(candidate)
     taken << candidate
     candidate
   end

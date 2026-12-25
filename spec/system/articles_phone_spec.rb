@@ -15,6 +15,46 @@ RSpec.describe "Guides on a phone", :js do
     page.evaluate_script("[...document.querySelectorAll('.article-table-wrap[role=region]')].map(e => e.scrollWidth - e.clientWidth)")
   end
 
+  it "give a thumb room for each line of the contents, and a keyboard the tables that scroll", :aggregate_failures do
+    emulate_width(320)
+    visit "/articles/how-to-invest-in-stocks"
+
+    heights = page.evaluate_script("[...document.querySelectorAll('.article-toc-list a')].map(e => e.getBoundingClientRect().height)")
+    expect(heights.min).to be >= 24
+    expect(find(".article-toc-list li:first-child a").evaluate_script("this.offsetWidth === this.parentElement.clientWidth")).to be(true)
+
+    table = find(".article-table-wrap")
+    table.execute_script("this.focus()")
+    table.send_keys(:right)
+    page.document.synchronize do
+      raise Capybara::ExpectationNotMet, "didn't scroll" if table.evaluate_script("this.scrollLeft").zero?
+    end
+  end
+
+  it "leave most of a wide table to its figures, whatever the length of the row names", :aggregate_failures do
+    emulate_width(390)
+
+    visit "/articles/index-funds-vs-etfs-vs-mutual-funds"
+    expect(page.evaluate_script(<<~JS)).to be_between(0.25, 0.35)
+      (frame => frame.querySelector("tbody th").offsetWidth / frame.clientWidth)(document.querySelector(".article-table-wrap"))
+    JS
+
+    visit "/articles/compound-interest-investing"
+    widths = page.evaluate_script("[...document.querySelectorAll('.article-content > .article-table-wrap .article-name-wraps')].map(e => e.offsetWidth)")
+    expect(widths.min).to be >= 6 * 13
+
+    visit "/articles/bollinger-bands"
+    expect(find(".article-table-wrap", text: "Keltner").evaluate_script("this.scrollWidth - this.clientWidth")).to eq(0)
+  end
+
+  it "keep each row name on one line where the page has room" do
+    visit "/articles/macd-indicator"
+
+    expect(page.evaluate_script(<<~JS)).to be(true)
+      [...document.querySelectorAll(".article-content > .article-table-wrap .article-name-wraps")].every(name => name.offsetHeight < 60)
+    JS
+  end
+
   it "fit a 320 px screen, even with the longest button", :aggregate_failures do
     emulate_width(320)
 
