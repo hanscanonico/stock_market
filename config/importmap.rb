@@ -3,6 +3,7 @@
 # Pin npm packages by running ./bin/importmap
 
 pin "application"
+pin "announce"
 pin "chart_js_loader"
 pin "chart_style"
 pin "chart_calendar"

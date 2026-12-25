@@ -40,6 +40,7 @@
     <%= javascript_importmap_tags %>
   </head>
   <body class="site-body" lang="<%= I18n.locale %>" data-controller="cookie-consent price-change" data-action="turbo:before-morph-element->price-change#tint">
+    <p class="visually-hidden" role="status" id="announcements"></p>
     <%= render "shared/navbar" %>
     <main class="site-main">
       <%= render "shared/flash_messages" %>

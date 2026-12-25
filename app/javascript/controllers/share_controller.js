@@ -1,6 +1,9 @@
 import { Controller } from "@hotwired/stimulus"
+import { announce } from "announce"
 
 export default class extends Controller {
+  static values = { copied: String }
+
   // Turbo can bring back a copy of the page made while the button said "Copied!".
   connect() {
     this.#forget()
@@ -24,6 +27,7 @@ export default class extends Controller {
   #sayCopied() {
     clearTimeout(this.timer)
     this.element.classList.add("is-copied")
+    announce(this.copiedValue)
     this.timer = setTimeout(() => this.#forget(), 2000)
   }
 

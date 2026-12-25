@@ -776,6 +776,7 @@ fr:
     share_button:
       label: "Partager"
       copied: "Copié !"
+      link_copied: "Lien copié."
     time_ago: "il y a %{time}"
     pagination:
       show_per_page: "Afficher %{item_name} par page :"

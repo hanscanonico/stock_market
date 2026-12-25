@@ -7,6 +7,7 @@ fr:
       stopped: "Non actualisé"
       closed: "Marché fermé"
       daily: "Clôture %{date}"
+    stopped: "Les prix ne sont plus actualisés."
     pause: "Arrêter l'actualisation"
     resume: "Reprendre l'actualisation"
     screen:
