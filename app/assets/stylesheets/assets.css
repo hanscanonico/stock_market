@@ -327,7 +327,8 @@ button.category-pill {
   background: var(--positive);
 }
 
-.live-pause {
+.live-pause,
+.screen-on {
   margin: calc(-1 * var(--space-1)) 0;
   padding: var(--space-1) 0;
   background: none;
@@ -337,6 +338,11 @@ button.category-pill {
   text-decoration: underline;
   cursor: pointer;
 }
+
+.live-pause:has(+ .screen-on) { margin-right: var(--space-3); }
+
+/* On a narrow phone it goes under the pause button, a finger's width away. */
+.screen-on { margin-top: 0; }
 
 .price-and-chart {
   display: grid;

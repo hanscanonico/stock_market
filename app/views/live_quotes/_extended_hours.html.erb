@@ -8,7 +8,7 @@
       (<span class="<%= change_direction(live.extended_change) %>"><%= signed_change(live.extended_change) %></span>)
     <% end %>
     · <%= live_quote_clock(extended.at.in_time_zone(live.zone), told: live.date) %>
-    <%= render "live_quotes/pause" unless live.quoted? %>
+    <%= render "live_quotes/pause", screen: live.still_trading? unless live.quoted? %>
   </p>
   <% if extended.futures? %>
     <p class="asset-price-meta"><%= t("live_quotes.futures_note") %></p>

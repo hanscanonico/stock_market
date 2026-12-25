@@ -43,7 +43,7 @@ RSpec.describe "The market's movers of the day" do
     it "shows them above our own closes, with their time", :aggregate_failures do
       get "/movers"
 
-      expect(texts("#live_movers p").first).to eq("Live · Dec 23, 2026, 3:24 PM in New York Pause updates")
+      expect(texts("#live_movers p").first).to eq("Live · Dec 23, 2026, 3:24 PM in New York Pause updates Keep screen on")
       expect(texts("#today-gainers tbody tr")).to eq(["SA SA Inc. $24.65 +14.54%"])
       expect(texts("#today-losers tbody tr")).to eq(["WIX WIX Inc. $10.00 -6.74%"])
       expect(texts("#today-most-traded tbody tr")).to eq(["NVDA NVDA Inc. $140.81 197M shares +4.36%"])
@@ -165,7 +165,7 @@ RSpec.describe "The market's movers of the day" do
   it "waits longer once the market has closed", :aggregate_failures do
     publish_movers(gainers: [market_mover("SA")], trading: false)
     get "/movers"
-    expect(texts("#live_movers p").first).to start_with("Market closed")
+    expect(texts("#live_movers p").first).to start_with("Market closed").and end_with("Pause updates")
 
     poll
     expect(response.headers["X-Next-Update"]).to eq("300")
@@ -175,7 +175,7 @@ RSpec.describe "The market's movers of the day" do
     publish_movers(gainers: [market_mover("SA", at: 16.minutes.ago)])
     get "/movers"
 
-    expect(texts("#live_movers p").first).to eq("Delayed · Dec 23, 2026, 3:08 PM in New York Pause updates")
+    expect(texts("#live_movers p").first).to eq("Delayed · Dec 23, 2026, 3:08 PM in New York Pause updates Keep screen on")
   end
 
   describe "the room kept for them" do

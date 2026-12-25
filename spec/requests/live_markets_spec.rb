@@ -32,6 +32,15 @@ RSpec.describe "Live markets" do
       .to eq(%w[positive positive unchanged positive negative positive])
   end
 
+  it "offers to keep the screen on where prices are watched, not on the home page", :aggregate_failures do
+    publish(live_quote("^GSPC", price: 102.5))
+
+    { "/" => ["Pause updates"], "/markets-today" => ["Pause updates", "Keep screen on"] }.each do |path, buttons|
+      get path
+      expect(response.parsed_body.css("main .live-pause, main .screen-on").map(&:text)).to eq(buttons)
+    end
+  end
+
   it "dates a price that moves, for a copy of the page read later", :aggregate_failures do
     publish(live_quote("^GSPC", price: 102.5))
 

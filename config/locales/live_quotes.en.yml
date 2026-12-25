@@ -9,6 +9,10 @@ en:
       daily: "Close %{date}"
     pause: "Pause updates"
     resume: "Resume updates"
+    screen:
+      keep: "Keep screen on"
+      release: "Let screen sleep"
+      refused: "Your device won't keep the screen on. Try again"
     short_date: "%b %-d"
     short_date_and_year: "%b %-d, %Y"
     tab:

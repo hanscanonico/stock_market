@@ -178,6 +178,9 @@ many requests could get the server refused.
 - **A reader can pause the prices**, as WCAG 2.2.2 asks of anything that updates by itself. The choice stays in the
   browser and goes with each request: the server answers once, says "Paused" where it would say "Live", and asks
   the page to stop. Pages without a button beside their prices have one in the footer.
+- **A reader can keep the screen on** beside prices that can still move, before the opening and after the close
+  included. Once trading ends the button goes and the screen sleeps again. The choice holds from page to page until
+  the site is loaded again, never longer: a screen left on empties a battery. The home page goes without the button.
 - **A page that gets no more answers says so.** Without a network, or after two failed requests in a row, "Live" and
   "Delayed" become "Not updating" until the next answer. One failure alone is usually a deploy: the page asks again
   after ten seconds. Only the newest request counts, so an older answer can't bring "Live" back.

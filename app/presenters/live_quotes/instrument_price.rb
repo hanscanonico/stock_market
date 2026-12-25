@@ -47,6 +47,9 @@ module LiveQuotes
     def price = quoted? ? @quote.price : asset.current_price
     def status = quoted? ? @quote.status(@now) : :daily
     def moving? = %i[live delayed].include?(status)
+
+    # The trades around the session count, where the page shows them.
+    def still_trading? = moving? || (@extended_hours && @quote.present? && @quote.extended_trading?(@now))
     def today? = @quote.present? && date == @now.in_time_zone(zone).to_date
     def closes_within?(time) = moving? && @quote.closes_at.between?(@now, @now + time)
     def date = quoted? ? local_time.to_date : asset.current_price_date

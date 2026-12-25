@@ -25,7 +25,7 @@ RSpec.describe "Live quotes" do
   it "shows the live price, its change and its time before anything else", :aggregate_failures do
     publish(live_quote("AAPL", price: 102.5))
 
-    expect(ask).to start_with("$102.50 ▲ +$2.50 (+2.50%) today Live · 3:15 PM in New York Pause updates Key figures")
+    expect(ask).to start_with("$102.50 ▲ +$2.50 (+2.50%) today Live · 3:15 PM in New York Pause updates Keep screen on Key figures")
     expect(next_update).to eq(15)
   end
 
@@ -148,8 +148,26 @@ RSpec.describe "Live quotes" do
     it "stands below the closing price, with its change since and its time", :aggregate_failures do
       publish_closed(session: :after, price: 100.45, at: closing + 90.minutes)
 
-      expect(ask).to include("today Market closed · 4:00 PM in New York Pause updates After hours $100.45 (+0.45%) · 5:30 PM in New York")
+      expect(ask).to include("today Market closed · 4:00 PM in New York Pause updates Keep screen on After hours $100.45 (+0.45%) · 5:30 PM in New York")
       expect(next_update).to eq(60)
+    end
+
+    it "keeps the screen on until the last trades of the evening", :aggregate_failures do
+      publish_closed(session: :after, price: 100.45, at: closing + 90.minutes)
+      travel_to closing + 239.minutes
+      expect(ask).to include("Pause updates Keep screen on After hours")
+
+      travel_to closing + 241.minutes
+      expect(ask).to include("Pause updates After hours")
+    end
+
+    it "offers to keep the screen on beside a stored close, while shares trade before the opening", :aggregate_failures do
+      apple.update!(current_price: 100, current_price_date: Date.new(2026, 12, 23), daily_change_percent: 2.04)
+      publish_closed(session: :after, price: 100.45, at: closing + 90.minutes)
+      expect(ask).to include("5:30 PM in New York Pause updates Keep screen on")
+
+      travel_to closing + 5.hours
+      expect(ask).to match(/5:30 PM in New York Pause updates (?!Keep)/)
     end
 
     it "speaks French", :aggregate_failures do
