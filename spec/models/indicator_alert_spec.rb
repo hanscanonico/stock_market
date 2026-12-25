@@ -178,6 +178,42 @@ RSpec.describe IndicatorAlert do
     end
   end
 
+  describe "#change" do
+    let(:alert) do
+      create(:indicator_alert, valid_attrs.merge(during_session: true, last_triggered_at: 1.hour.ago, last_triggered_bar_on: Date.current,
+                                                 last_value: 71))
+    end
+
+    it "takes another condition, which has never gone off", :aggregate_failures do
+      expect(alert.change("indicator_kind" => "atr", "period" => 20, "comparator" => "is_above", "compare_kind" => "atr",
+                          "compare_period" => 50, "compare_output" => "value", "cooldown_hours" => 48)).to be(true)
+      expect(alert.reload).to have_attributes(
+        indicator_kind: "atr", output: "value", threshold: nil, compare_period: 50, cooldown_hours: 48, during_session: false,
+        active: true, last_triggered_at: nil, last_triggered_bar_on: nil, last_value: nil
+      )
+    end
+
+    it "stays in its cooldown with the same condition", :aggregate_failures do
+      same = { "indicator_kind" => "rsi", "period" => "14", "output" => "value", "comparator" => "crosses_above", "threshold" => "70" }
+      expect(alert.change(same.merge("cooldown_hours" => "72"))).to be(true)
+      expect(alert.reload).to be_in_cooldown.and have_attributes(cooldown_hours: 72, last_value: 71)
+    end
+
+    it "keeps the alert as it was if the condition isn't one", :aggregate_failures do
+      expect(alert.change("indicator_kind" => "rsi", "period" => 14, "output" => "value")).to be(false)
+      expect(alert.errors).to be_of_kind(:base, :missing_right_branch)
+      expect(alert.reload).to have_attributes(threshold: 70, last_value: 71)
+    end
+
+    it "doesn't go off for an answer about the condition it had", :aggregate_failures do
+      stale = described_class.find(alert.id)
+      alert.change("indicator_kind" => "rsi", "period" => 14, "output" => "value", "comparator" => "crosses_below", "threshold" => 30)
+
+      expect(stale.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: Date.current, value: 71))).to be(false)
+      expect(alert.reload.last_triggered_at).to be_nil
+    end
+  end
+
   describe "#claim_trigger!" do
     def answer(value, bar_date: Date.current)
       Indicators::Answer.new(state: :holds, bar_date: bar_date, value: value)

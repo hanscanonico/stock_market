@@ -13,6 +13,7 @@ class IndicatorAlert < ApplicationRecord
   enum :comparator, COMPARATORS.index_with { |c| c }, prefix: false, validate: { allow_nil: true }
 
   scope :active, -> { where(active: true) }
+  scope :gone_off, -> { where.not(last_triggered_bar_on: nil) }
 
   validate :asset_still_quoted, on: :create
   validate :below_alert_quota, on: :create
@@ -33,11 +34,24 @@ class IndicatorAlert < ApplicationRecord
     errors.full_messages.to_sentence.presence
   end
 
-  # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated
-  # the alert, or it already fired on this evaluated bar, so callers notify only once.
-  def claim_trigger!(answer)
+  # A form leaves out what its choices don't use. Another condition has never gone off. A paused alert stays paused.
+  def change(submitted)
     with_lock do
-      if active? && !in_cooldown? && !fired_on?(answer.bar_date)
+      left_out = ScreenerCriteria.attribute_names.index_with(nil).merge("during_session" => false)
+      assign_attributes(left_out.merge(submitted.to_h))
+      next false unless valid?
+
+      forget_last_time if changed.intersect?(condition.keys)
+      save
+    end
+  end
+
+  # Re-checks state under the row lock; false means a concurrent run already claimed or deactivated
+  # the alert, it was changed since, or it already fired on this evaluated bar, so callers notify only once.
+  def claim_trigger!(answer)
+    asked = condition
+    with_lock do
+      if active? && condition == asked && !in_cooldown? && !fired_on?(answer.bar_date)
         now = Time.current
         # update_columns: firing must not be blocked by condition validations (e.g. a removed period).
         update_columns(last_triggered_at: now, last_triggered_bar_on: answer.bar_date,
@@ -50,6 +64,9 @@ class IndicatorAlert < ApplicationRecord
   end
 
   private
+
+  def forget_last_time = assign_attributes(last_triggered_at: nil, last_triggered_bar_on: nil, last_value: nil)
+  def condition = attributes.slice(*ScreenerCriteria.attribute_names)
 
   def storable_value(value)
     value if self.class.fits_numeric_column?(:last_value, value)

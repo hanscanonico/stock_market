@@ -1438,6 +1438,8 @@ fr:
       confirm_delete: "Supprimer cette alerte ?"
     flash:
       created: "Alerte créée."
+      changed: "Alerte modifiée."
+      changed_while_paused: "Enregistré. L'alerte reste en pause."
       deleted: "Alerte supprimée."
     last_triggered: "déclenchée il y a %{time}"
     metrics:

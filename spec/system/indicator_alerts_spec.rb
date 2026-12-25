@@ -80,6 +80,20 @@ RSpec.describe "Indicator Alerts", :js do
     end
   end
 
+  it "changes an alert from the list, starting from what it is", :aggregate_failures do
+    alert = create(:indicator_alert, user: user, asset: stock, indicator_kind: "macd", period: nil, output: "signal", comparator: "is_above", threshold: 2)
+    visit indicator_alerts_path
+    click_link "Change"
+
+    expect(page).to have_select("indicator_alert[output]", selected: "Signal")
+    choose I18n.t("alerts.form.another_series")
+    select I18n.t("assets.show.macd.title"), from: "indicator_alert[compare_kind]"
+    click_button I18n.t("alerts.form.save")
+
+    expect(page).to have_text("Alert changed.")
+    expect(alert.reload).to have_attributes(output: "signal", threshold: nil, compare_kind: "macd", compare_output: "macd")
+  end
+
   describe "the check during the session" do
     let(:choice) { "Also check during the session, every five minutes" }
 

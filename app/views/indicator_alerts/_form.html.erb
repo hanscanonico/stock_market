@@ -18,7 +18,11 @@
     </div>
   <% end %>
 
-  <%= render "asset_field", f: f, asset_id: indicator_alert.asset_id %>
+  <% if indicator_alert.new_record? %>
+    <%= render "asset_field", f: f, asset_id: indicator_alert.asset_id %>
+  <% else %>
+    <%= f.hidden_field :asset_id, id: nil %>
+  <% end %>
 
   <%= render "shared/indicator_criteria_fields",
              f: f,

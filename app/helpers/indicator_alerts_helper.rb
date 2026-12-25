@@ -21,7 +21,7 @@ module IndicatorAlertsHelper
   end
 
   def alert_fields_beside_the_condition
-    %w[authenticity_token] + %w[during_session repeat cooldown_hours].map { |field| "indicator_alert[#{field}]" }
+    %w[authenticity_token _method] + %w[during_session repeat cooldown_hours].map { "indicator_alert[#{it}]" }
   end
 
   def live_alert_preview_attributes(preview)

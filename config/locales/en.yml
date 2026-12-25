@@ -1391,6 +1391,8 @@ en:
       confirm_delete: "Delete this alert?"
     flash:
       created: "Alert created."
+      changed: "Alert changed."
+      changed_while_paused: "Saved. The alert is still paused."
       deleted: "Alert deleted."
     last_triggered: "triggered %{time} ago"
     metrics:
