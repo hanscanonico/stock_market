@@ -3,7 +3,7 @@
     <thead>
       <tr>
         <th scope="col"><%= t("assets.index.table.name") %></th>
-        <th scope="col" class="text-right"><%= t("stock_splits.split") %></th>
+        <th scope="col" class="asset-table-split"><%= t("stock_splits.split") %></th>
         <th scope="col" class="asset-table-change"><%= t("performers.period_page.since") %></th>
       </tr>
     </thead>
@@ -11,9 +11,9 @@
       <% events.each do |event| %>
         <tr class="asset-table-row">
           <%= render "shared/instrument_name", **name_lines(event), href: instrument_path(event.symbol) %>
-          <td class="text-right">
+          <td class="asset-table-split">
             <span class="whitespace-nowrap"><%= page.ratio(event.split) %></span>
-            <% if event.split.reverse? %><span class="whitespace-nowrap"><%= t("stock_splits.reverse") %></span><% end %>
+            <%= t("stock_splits.reverse") if event.split.reverse? %>
             <time class="asset-table-price-date whitespace-nowrap" datetime="<%= event.date.iso8601 %>"><%= l(event.date, format: :day) %></time>
           </td>
           <td class="asset-table-change">

@@ -19,7 +19,7 @@ RSpec.describe StockSplits::IndexPage do
   it "writes a ratio as investors do, in both languages", :aggregate_failures do
     splits = %w[10 1.5 0.125].map { |ratio| Assets::StockSplit.from_ratio(BigDecimal(ratio)) }
 
-    expect(splits.map { |split| page.ratio(split) }).to eq(["10-for-1", "3-for-2", "1-for-8"])
+    expect(splits.map { |split| page.ratio(split) }).to eq(%w[10-for-1 3-for-2 1-for-8])
     expect(I18n.with_locale(:fr) { splits.map { |split| page.ratio(split) } })
       .to eq(["10 pour 1", "3 pour 2", "1 pour 8"])
   end

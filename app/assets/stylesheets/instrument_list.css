@@ -22,8 +22,9 @@
   font-weight: var(--font-weight-normal);
 }
 
-.instrument-list
-  :is(.asset-table-price, .asset-table-change, .asset-table-return, .asset-table-year, .asset-table-money, .screen-value) {
+.instrument-list :is(
+  .asset-table-price, .asset-table-change, .asset-table-return, .asset-table-split, .asset-table-year, .asset-table-money, .screen-value
+) {
   text-align: right;
   white-space: nowrap;
 }
@@ -152,7 +153,7 @@ td.asset-table-year > span {
 
   .instrument-name .truncate { -webkit-line-clamp: 4; }
 
-  .instrument-list :is(.asset-table-price, .screen-value) {
+  .instrument-list :is(.asset-table-price, .asset-table-split, .screen-value) {
     white-space: normal;
   }
 
