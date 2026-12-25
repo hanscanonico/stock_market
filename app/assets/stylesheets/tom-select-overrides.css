@@ -2,7 +2,6 @@
   width: 100%;
   border: none;
   padding: 0;
-  background: none;
   box-shadow: none;
 }
 
@@ -20,6 +19,50 @@
     box-shadow var(--transition-default);
 }
 
+.ts-wrapper .ts-control input {
+  color: inherit;
+  font-size: inherit;
+}
+
+/* The chevron of .form-select, which the wrapper also is. */
+.ts-wrapper.single .ts-control {
+  --ts-pr-min: var(--space-10);
+
+  flex-wrap: nowrap;
+  background: inherit;
+}
+
+.ts-wrapper.single .ts-control > .item {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ts-wrapper.single .ts-control > input {
+  margin: 0 !important;
+}
+
+/* Open, it is a field to search in: its list marks the choice. */
+.ts-wrapper.single.dropdown-active .ts-control > .item {
+  display: none;
+}
+
+.ts-wrapper.single.has-items:not(.dropdown-active) .ts-control > input {
+  position: absolute;
+  opacity: 0;
+}
+
+/* tom-select.min.css paints it white. */
+body .ts-wrapper.single.input-active .ts-control {
+  background: inherit;
+}
+
+body .ts-wrapper.single.dropdown-active .ts-control {
+  --ts-pr-min: var(--input-padding-x);
+
+  background-image: none;
+}
+
 .ts-wrapper:not(.focus) .ts-control:hover {
   border-color: var(--ink-faint);
 }
@@ -27,10 +70,6 @@
 .ts-wrapper.focus .ts-control {
   border-color: var(--input-border-color-focus);
   box-shadow: 0 0 0 3px var(--accent-soft);
-}
-
-.ts-wrapper.multi .ts-control input {
-  font-size: inherit;
 }
 
 .ts-wrapper.multi .ts-control > .item {
@@ -44,6 +83,24 @@
   border-radius: var(--radius-default);
   background-color: var(--paper-soft);
   color: var(--ink);
+  font-size: var(--font-size-sm);
+}
+
+.ts-wrapper .ts-dropdown .ts-dropdown-content {
+  max-height: 250px;
+}
+
+.ts-wrapper .ts-dropdown :is(.option, .no-results) {
+  padding: var(--space-2) var(--input-padding-x);
+}
+
+.ts-wrapper .ts-dropdown .no-results {
+  color: var(--ink-muted);
+}
+
+.ts-wrapper .ts-dropdown .option .highlight {
+  background: none;
+  font-weight: var(--font-weight-semibold);
 }
 
 .ts-wrapper .ts-dropdown .option.active {

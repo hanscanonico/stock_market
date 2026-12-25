@@ -17,9 +17,9 @@
                                     "turbo:frame-load->asset-category-filter#announceLostChoices"
                           } do %>
         <%= f.select :compare_with,
-                     options_from_collection_for_select(@show.comparison_choices, :symbol, :processed_name, @show.compare_with_symbol),
+                     options_for_select(asset_picker_options(@show.comparison_choices), @show.compare_with_symbol),
                      { include_blank: t("assets.show.date_filter.none") },
-                     { class: "form-select", data: { controller: "tom-select", tom_select_options_url_value: asset_options_instruments_path(exclude: @show.asset.symbol, format: :json), asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged" } } %>
+                     { class: "form-select", data: asset_picker_data(tom_select_options_url_value: asset_options_instruments_path(exclude: @show.asset.symbol, format: :json), asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged") } %>
       <% end %>
     </div>
     <%= render "shared/category_filter_pills" %>

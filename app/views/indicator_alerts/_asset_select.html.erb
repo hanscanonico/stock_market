@@ -1,11 +1,8 @@
 <%= turbo_frame_tag "indicator_alert_asset_select" do %>
   <%= select_tag "#{@form}[asset_id]",
-                 options_from_collection_for_select(@filtered_assets, :id, ->(a) { "#{a.symbol} — #{a.processed_name}" }, @selected_id),
+                 options_for_select(asset_picker_options(@filtered_assets, value: :id), @selected_id),
                  include_blank: t("alerts.form.choose_asset"),
                  class: "form-select",
                  required: true,
-                 data: {
-                   controller: "tom-select",
-                   asset_category_filter_target: "mainSelect"
-                 } %>
+                 data: asset_picker_data(asset_category_filter_target: "mainSelect") %>
 <% end %>

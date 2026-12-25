@@ -799,6 +799,9 @@ fr:
       description: "Contactez le support VantageLedger pour toute question ou problème."
 
   shared:
+    asset_picker:
+      placeholder: "Nom ou symbole"
+      none_found: "Aucun résultat"
     share_button:
       label: "Partager"
       copied: "Copié !"

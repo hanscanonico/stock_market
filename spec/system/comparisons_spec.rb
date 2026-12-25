@@ -18,8 +18,8 @@ RSpec.describe "Comparing two stocks" do
 
     it "picks two stocks and lands on their one address", :aggregate_failures do
       visit comparisons_path
-      select "AMD — Advanced Micro Devices", from: "First"
-      select "NVDA — NVIDIA Corporation", from: "Second"
+      select "AMD (Advanced Micro Devices)", from: "First"
+      select "NVDA (NVIDIA Corporation)", from: "Second"
       click_button "Compare"
 
       expect(page).to have_current_path("/compare/nvda-vs-amd")
@@ -104,8 +104,8 @@ RSpec.describe "Comparing two stocks" do
 
     it "chooses with the searchable selects" do
       visit comparisons_path
-      pick(0, "NVDA — NVIDIA Corporation")
-      pick(1, "AMD — Advanced Micro Devices")
+      pick(0, "NVDA (NVIDIA Corporation)")
+      pick(1, "AMD (Advanced Micro Devices)")
       click_button "Compare"
 
       expect(page).to have_current_path("/compare/nvda-vs-amd")

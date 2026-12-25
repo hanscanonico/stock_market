@@ -67,6 +67,15 @@ RSpec.describe "Instrument comparison select", :js do
     expect(options_requests).to eq(1)
   end
 
+  it "finds an asset of the loaded list by its nickname" do
+    create(:stock, symbol: "META", name: "Meta Platforms Inc.")
+    visit_with_settings_open
+    open_select
+    type_in_select("facebook")
+
+    expect(page).to have_css(".ts-dropdown .option", count: 1, text: "META (Meta Platforms Inc.)")
+  end
+
   it "compares against the option picked from the loaded list", :aggregate_failures do
     visit_with_settings_open
 
@@ -173,6 +182,8 @@ RSpec.describe "Instrument comparison select", :js do
     # A comparison page scrolls itself to its chart, which can move the control from under a click.
     focus_select
     expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
+    expect(page).to have_css(".ts-dropdown .option.active", text: "Microsoft Corp.")
+    type_in_select(:escape)
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
   end
 

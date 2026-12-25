@@ -6,12 +6,13 @@
 
   <%= form_with url: comparisons_path, method: :get, class: "mt-6" do %>
     <div class="compare-chooser flex flex-wrap gap-4 items-end">
+      <% options = asset_picker_options(@page.assets) %>
       <% [[:first, @page.first], [:second, @page.second]].each do |field, selected| %>
         <div class="form-group">
           <%= label_tag field, t("compare.index.#{field}"), class: "form-label" %>
-          <%= select_tag field, options_for_select(@page.asset_options, selected),
+          <%= select_tag field, options_for_select(options, selected),
                          include_blank: t("compare.index.choose"), required: true, class: "form-select",
-                         data: { controller: "tom-select" } %>
+                         data: asset_picker_data %>
         </div>
       <% end %>
       <%= submit_tag t("compare.index.submit"), name: nil, class: "btn btn-primary" %>

@@ -103,7 +103,7 @@ RSpec.describe "Alpha Arena — backtests" do
     open_browser
     visit instrument_path("S1")
     click_link "Test a strategy"
-    expect(page).to have_text("This test runs only on").and have_css(".ts-control .item", text: "(S1)")
+    expect(page).to have_text("This test runs only on").and have_css(".ts-control .item", text: "S1 (")
 
     # Before the picker, which takes the focus back 0.3 s after its last letter, and with it the keys typed elsewhere.
     fill_in "config[buy][0][compare_period]", with: "20"
@@ -112,7 +112,7 @@ RSpec.describe "Alpha Arena — backtests" do
     picker = find_by_id("config_symbols-ts-control")
     expect(picker["aria-describedby"]).to eq(find("p", text: "Choose up to 10").native.dom_attribute("id"))
     picker.send_keys("S2")
-    find(".ts-dropdown .option", text: "(S2)").click
+    find(".ts-dropdown .option", text: "S2 (").click
     expect(page).to have_css(".ts-control .item", count: 2)
     expect(picker.value).to be_empty
     find(".ts-control .item[data-value='S1'] .remove").click

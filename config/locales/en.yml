@@ -755,6 +755,9 @@ en:
       description: "Contact VantageLedger support for help with any issue or question."
 
   shared:
+    asset_picker:
+      placeholder: "Name or symbol"
+      none_found: "No match"
     share_button:
       label: "Share"
       copied: "Copied!"
