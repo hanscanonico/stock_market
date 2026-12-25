@@ -1,6 +1,5 @@
 <div class="container mt-6">
-  <%= link_to t("largest_etf_periods.back"), largest_etfs_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= title %></h1>
+  <%= heading_under t("largest_etf_periods.back"), largest_etfs_path, title %>
   <p class="text-muted text-sm mt-1"><%= t("performers.period_page.dates", first: l(page.first_date, format: :session), last: l(page.last_date, format: :session)) %></p>
   <p class="mt-4">
     <% if page.benchmark %><%= t("largest_etf_periods.ahead", count: page.ahead, total: page.compared, benchmark: article_percent(page.benchmark)) %><% end %>

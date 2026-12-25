@@ -2,8 +2,7 @@
            description: record_day_text(@page, "seo.description", **record_day_values(@page)), canonical: record_day_path(@page.symbol)) %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_record_days_path(@page.symbol))) do %>
-  <%= link_to t("record_days.back"), extremes_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= record_day_text(@page, "title") %></h1>
+  <%= heading_under t("record_days.back"), extremes_path, record_day_text(@page, "title") %>
   <p class="text-muted text-sm mt-1"><%= t("extremes.since", from: l(@page.first_date, format: :session), to: l(@page.last_date, format: :session)) %></p>
   <%= render "live_quotes/index_study", page: @page, index: @page, now: @now %>
   <p class="mt-4" id="record_days_summary"><%= record_day_summary(@page) %> <%= record_day_market_text(@page) %></p>

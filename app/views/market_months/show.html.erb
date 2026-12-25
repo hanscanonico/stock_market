@@ -3,8 +3,7 @@
            canonical: market_month_address(@page.month)) %>
 
 <div class="container mt-6">
-  <%= link_to t("markets.back", year: @page.month.year), market_path(@page.month.year), class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= t(@page.title_key, period: month_and_year(@page.month)) %></h1>
+  <%= heading_under t("markets.back", year: @page.month.year), market_path(@page.month.year), t(@page.title_key, period: month_and_year(@page.month)) %>
   <%= render "markets/period", page: @page %>
 
   <% if @page.ranked_stocks? %>

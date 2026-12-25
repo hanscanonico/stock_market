@@ -78,6 +78,12 @@ RSpec.describe "Large falls of a stock" do
     expect(rows).to match([["15 févr. 2022", /\A−30,0.% 15 juil\. 2022\z/, /\A\+2,0.%\z/, "10 mois 15 déc. 2022"]])
     expect(page).to have_text(/Une chute n'est pas comptée.*le 15 janvier 2020, l'action a perdu jusqu'à 40,0.% et n'est revenue à ce prix que le 15 avril 2021\./)
     expect(page).to have_text("Beaucoup d'actions tombées aussi bas ne sont jamais remontées")
+    trail = page.all("script[type='application/ld+json']", visible: :all).map { |script| JSON.parse(script.text(:all)) }
+                .find { |schema| schema["@type"] == "BreadcrumbList" }["itemListElement"]
+    expect(trail.map { |step| step.values_at("name", "item") }).to match(
+      [["VantageLedger", "https://vantage-ledger.com/fr"], ["Corrections des indices", "https://vantage-ledger.com/fr/stock-market-corrections"],
+       [/\AAction LVMH/, nil]]
+    )
     expect(page).to have_text("Cette page commence le 15 janvier 2020, car les cours d'avant ce jour manquent")
   end
 

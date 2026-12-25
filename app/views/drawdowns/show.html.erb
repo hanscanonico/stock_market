@@ -3,8 +3,7 @@
            canonical: drawdown_path(@page.symbol)) %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
-  <%= link_to t("drawdowns.back"), corrections_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= t("drawdowns.title", name: @page.name) %></h1>
+  <%= heading_under t("drawdowns.back"), corrections_path, t("drawdowns.title", name: @page.name) %>
   <p class="text-muted text-sm mt-1"><%= t("extremes.since", from: l(@page.first_date, format: :session), to: l(@page.last_date, format: :session)) %></p>
   <%= render "live_quotes/index_now", index: @page, now: @now %>
   <p class="mt-4" id="drawdowns_summary"><%= safe_join([drawdown_count_text(@page), drawdown_under_way_text(@page), drawdown_recovery_text(@page)].compact, " ") %></p>
