@@ -9,7 +9,7 @@ fr:
       lead: "Indiquez un prix au-dessus de celui du jour pour être prévenu d'une hausse, ou en dessous pour une baisse. L'alerte se déclenche une fois."
       indicator: "Créer plutôt une alerte sur un indicateur, comme le RSI qui passe sous 30"
     edit:
-      title: "Modifier le prix d'une alerte"
+      title: "Modifier l'alerte sur %{name}"
     form:
       price: "Prix à atteindre"
       hint: "Dans la devise de l'actif, avec un point pour les décimales."
@@ -35,8 +35,8 @@ fr:
       rise: "Alerte activée. Nous vous écrirons quand %{name} montera à %{price}."
       fall: "Alerte activée. Nous vous écrirons quand %{name} descendra à %{price}."
       paused: "Alerte en pause."
-      changed_while_paused: "Prix modifié. L'alerte reste en pause."
-      too_late: "%{outcome} : cette alerte s'est déclenchée. Enregistrez ce formulaire pour attendre un autre prix."
+      changed_while_paused: "Enregistré. L'alerte reste en pause."
+      too_late: "%{outcome} : cette alerte s'est déclenchée. Vous pouvez en créer une nouvelle ici."
   price_alert_mailer:
     reached:
       subject:

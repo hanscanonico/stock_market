@@ -9,7 +9,7 @@ en:
       lead: "Type a price above today's to hear about a rise, or below it to hear about a fall. The alert goes off once."
       indicator: "Set an alert on an indicator instead, such as the RSI falling below 30"
     edit:
-      title: "Change the price of an alert"
+      title: "Change the alert on %{name}"
     form:
       price: "Price to reach"
       hint: "In the asset's own currency, with a point for decimals."
@@ -35,8 +35,8 @@ en:
       rise: "Alert on. We'll email you when %{name} rises to %{price}."
       fall: "Alert on. We'll email you when %{name} falls to %{price}."
       paused: "Alert paused."
-      changed_while_paused: "Price changed. The alert is still paused."
-      too_late: "%{outcome}: this alert has gone off. Save this form to wait for another price."
+      changed_while_paused: "Saved. The alert is still paused."
+      too_late: "%{outcome}: this alert has gone off. You can set a new one here."
   price_alert_mailer:
     reached:
       subject:

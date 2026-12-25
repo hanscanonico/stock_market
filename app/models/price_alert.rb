@@ -27,15 +27,25 @@ class PriceAlert < ApplicationRecord
     self.scale_on ||= live&.date
   end
 
+  # Read again under the row lock, as are all changes: a check or another tab may have been there first.
+  def resume(live)
+    with_lock do
+      next if reached?
+
+      arm(live)
+      save
+    end
+  end
+
   # Waited for from now on, and typed on today's scale. A paused alert stays paused.
   def change_price(typed, live)
-    self.price = typed
-    return unless price_changed?
+    with_lock do
+      next if reached?
 
-    was_active = active?
-    self.scale_on = nil
-    arm(live)
-    self.active = was_active
+      self.price = typed
+      wait_anew(live) if price_changed?
+      save
+    end
   end
 
   def reached? = reached_on.present?
@@ -71,6 +81,13 @@ class PriceAlert < ApplicationRecord
   end
 
   private
+
+  def wait_anew(live)
+    was_active = active?
+    self.scale_on = nil
+    arm(live)
+    self.active = was_active
+  end
 
   def starting? = active? && (new_record? || active_changed?)
   def aimed? = starting? || (persisted? && price_changed?)

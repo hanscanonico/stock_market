@@ -9,6 +9,7 @@ class PriceAlertsController < ApplicationController
   before_action :ask_to_sign_up, only: :new, unless: -> { user_signed_in? || params[:member] == "true" }
   before_action :authenticate_user!
   before_action :find_alert, only: %i[edit update destroy toggle]
+  before_action -> { leave_retired_asset(@price_alert.asset) }, only: %i[edit update]
 
   def new
     @price_alert = PriceAlert.new(params.permit(:asset_id, :price))
@@ -19,6 +20,7 @@ class PriceAlertsController < ApplicationController
   def edit
     return wait_for_another if @price_alert.reached?
 
+    @price_alert.assign_attributes(params.permit(:price))
     @list = chosen_asset
     ask_as_the_page_opens { ask_for_list(@list) }
   end
@@ -36,12 +38,11 @@ class PriceAlertsController < ApplicationController
     end
   end
 
-  # It can go off while its form is open, or during the request.
   def update
     typed = params.expect(price_alert: [:price])[:price]
-    saved = @price_alert.with_lock { @price_alert.reached? ? :too_late : change_price(typed) }
-    return wait_for_another(price: typed) if saved == :too_late
-    return redirect_to(indicator_alerts_path, notice: changed_notice, status: :see_other) if saved
+    changed = @price_alert.change_price(typed, newest_price)
+    return wait_for_another(price: typed) if @price_alert.reached?
+    return redirect_to(indicator_alerts_path, notice: changed_notice, status: :see_other) if changed
 
     @list = chosen_asset
     render :edit, status: :unprocessable_content
@@ -66,17 +67,12 @@ class PriceAlertsController < ApplicationController
   private
 
   def resume
-    @price_alert.arm(newest_price)
-    if save
+    if current_user.with_lock { @price_alert.resume(newest_price) }
       redirect_to indicator_alerts_path, notice: waiting_notice, status: :see_other
     else
-      redirect_to indicator_alerts_path, alert: @price_alert.errors.full_messages.to_sentence, status: :see_other
+      refusal = @price_alert.errors.full_messages.to_sentence.presence
+      redirect_to indicator_alerts_path, alert: refusal, status: :see_other
     end
-  end
-
-  def change_price(typed)
-    @price_alert.change_price(typed, newest_price)
-    @price_alert.save
   end
 
   def wait_for_another(**filled_in)

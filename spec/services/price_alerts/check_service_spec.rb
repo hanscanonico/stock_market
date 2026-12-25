@@ -239,6 +239,20 @@ RSpec.describe PriceAlerts::CheckService do
     end
   end
 
+  it "doesn't set an alert off at a price it read before the alert changed", :aggregate_failures do
+    alert = alert_on(apple, 110)
+    source_gives(live_quote("AAPL", price: 112.0, at: 1.minute.ago))
+    allow(LiveQuotes::NewestPricesService).to receive(:call).and_wrap_original do |newest_prices, assets|
+      newest_prices.call(assets).tap do
+        beside = LiveQuotes::InstrumentPrice.new(asset: apple, quote: live_quote("AAPL", price: 105.0))
+        PriceAlert.find(alert.id).change_price("111", beside)
+      end
+    end
+
+    expect(described_class.call).to be_empty
+    expect(alert.reload).to have_attributes(price: 111, direction: "rise", active: true)
+  end
+
   it "goes on after an alert that fails" do
     broken, fine = [105, 106].map { |price| alert_on(apple, price) }
     source_gives(live_quote("AAPL", price: 110.0))

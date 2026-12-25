@@ -34,11 +34,17 @@ module PriceAlertsHelper
     t("price_alerts.levels.#{closes_key(live.asset)}") unless levels.all? { |level| level.kind == :step }
   end
 
-  def price_alert_level_link(live, level)
+  # Leads to the form it is on, without JavaScript too.
+  def price_alert_level_link(live, level, price_alert)
     text = t("price_alerts.levels.text", name: price_alert_level_name(live.asset, level),
                                          price: instrument_price(live.asset, level.price, scale: live.price))
-    link_to text, new_price_alert_path(asset_id: live.asset.id, price: level.price),
-            class: "btn btn-outline btn-sm", data: { turbo_frame: "price_alert_price_field", turbo_prefetch: false }
+    form = if price_alert&.persisted?
+             edit_price_alert_path(price_alert, price: level.price)
+           else
+             new_price_alert_path(asset_id: live.asset.id, price: level.price)
+           end
+    link_to text, form, class: "btn btn-outline btn-sm",
+                        data: { turbo_frame: "price_alert_price_field", turbo_prefetch: false }
   end
 
   def price_alert_outcome(alert)
