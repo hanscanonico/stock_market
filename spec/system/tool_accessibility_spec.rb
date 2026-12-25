@@ -46,13 +46,11 @@ RSpec.describe "Accessibility of the tool pages", :js do
     expect(native_select_name("asset_symbol")).to eq(I18n.t("investment_simulations.form.asset"))
   end
 
-  it "names the alert form's select after a category pill replaces it" do
+  it "names the alert form's choice of an asset" do
     login_as(create(:user, confirmed_at: Time.current), scope: :user)
     visit new_indicator_alert_path
-    click_button "Crypto"
 
-    expect(page).to have_select("indicator_alert[asset_id]", visible: :all,
-                                                             options: [I18n.t("alerts.form.choose_asset"), "Bitcoin (BTC)"])
+    expect(page).to have_css("#indicator_alert_asset_id.tomselected", visible: :all)
     expect(native_select_name("indicator_alert_asset_id")).to eq(I18n.t("alerts.form.asset"))
   end
 

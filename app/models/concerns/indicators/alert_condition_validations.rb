@@ -5,6 +5,9 @@ module Indicators
     extend ActiveSupport::Concern
 
     included do
+      # A form sends the side that its condition doesn't use, blank.
+      normalizes :output, :compare_kind, :compare_output, with: ->(name) { name.presence }
+
       before_validation :auto_set_single_output
 
       validates :indicator_kind, presence: true

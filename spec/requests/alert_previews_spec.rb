@@ -13,10 +13,14 @@ RSpec.describe "The preview of an indicator alert" do
 
   before do
     travel_to(Time.utc(2026, 12, 23, 17))
-    days = NewYorkSession.trading_days(Date.new(2025, 10, 1)..Date.new(2026, 12, 22))
-    seed_asset_values(apple, days) { |_date, i| { close: [90, 90, 90, 130].fetch(i % 100, 90) } }
-    apple.refresh_price_cache!
+    seed_closes_of(apple)
     login_as(user, scope: :user)
+  end
+
+  def seed_closes_of(asset)
+    days = NewYorkSession.trading_days(Date.new(2025, 10, 1)..Date.new(2026, 12, 22))
+    seed_asset_values(asset, days) { |_date, i| { close: [90, 90, 90, 130].fetch(i % 100, 90) } }
+    asset.refresh_price_cache!
   end
 
   def preview(**changes)
@@ -24,7 +28,10 @@ RSpec.describe "The preview of an indicator alert" do
     text
   end
 
-  def text = response.parsed_body.at_css("#alert_preview")&.text.to_s.squish
+  def frame = response.parsed_body.at_css("#alert_preview")
+
+  # The chart has examples of its own.
+  def text = frame.dup&.tap { |shown| shown.css("figure").remove }&.text.to_s.squish
 
   it "says where the indicator stands, and how often the alert goes off", :aggregate_failures do
     expect(preview).to eq("Apple Inc. $90.00 Close Dec 22 0.00% On Dec 22, 2026: SMA (2) at 90 " \
@@ -41,6 +48,76 @@ RSpec.describe "The preview of an indicator alert" do
     publish(live_quote("AAPL", price: 150.0, previous_close: 90.0, at: 1.minute.from_now))
     get url
     expect(response.body).to include("At the current price: SMA (2) at 120")
+  end
+
+  describe "the chart of the past year" do
+    def chart = frame.at_css("figure")
+    def readings = JSON.parse(chart["data-chart-reading-points-value"]).map(&:last)
+
+    it "marks the days that met the condition, and reads each day", :aggregate_failures do
+      preview
+      expect(chart.css("svg").pluck("aria-label")).to eq(["Price (close), SMA (2), and 100, from Dec 23, 2025 to Dec 22, 2026"])
+      expect(chart.css(".condition-chart-day").size).to eq(3)
+      expect(chart.at_css(".condition-chart-extremes").text).to eq("$90.00 to $130.00")
+      expect(readings).to include("Nov 30, 2026 · $130.00 · SMA (2) 110 · Condition met")
+      expect(readings.last).to eq("Dec 22, 2026 · $90.00 · SMA (2) 90")
+    end
+
+    it "draws stretches of a level that holds for days, and an indicator of another scale on its own", :aggregate_failures do
+      preview(indicator_kind: "rsi", period: 14, comparator: "is_below", threshold: 50)
+      expect(chart.css("svg").pluck("aria-label")).to eq(["Price (close), from Dec 23, 2025 to Dec 22, 2026",
+                                                          "RSI (14) and 50, from Dec 23, 2025 to Dec 22, 2026"])
+      expect(chart.css("svg").map { |svg| svg.css(".condition-chart-stretch").any? }).to eq([true, true])
+    end
+
+    it "starts with the price, before there is a condition to read", :aggregate_failures do
+      preview(indicator_kind: "", threshold: 100)
+      expect(chart.css("svg").pluck("aria-label")).to eq(["Price (close), from Dec 23, 2025 to Dec 22, 2026"])
+      expect(chart.at_css(".condition-chart-key")).to be_nil
+    end
+
+    it "is left out for prices that are old" do
+      travel_to(Time.utc(2027, 3, 1, 17))
+      preview
+      expect(chart).to be_nil
+    end
+
+    it "is of the price alone for an asset younger than what the indicator looks back on", :aggregate_failures do
+      apple.asset_values.where(date: ...Date.new(2026, 11, 20)).delete_all
+      apple.refresh_price_cache!
+
+      expect(preview(indicator_kind: "rsi", period: 25, comparator: "is_below", threshold: 30)).to include("RSI (25) has no value yet")
+      expect(chart.css("svg").pluck("aria-label")).to eq(["Price (close), from Nov 20, 2026 to Dec 22, 2026"])
+    end
+  end
+
+  describe "before an asset is chosen" do
+    let(:sp500) { create(:index, symbol: "^GSPC", name: "S&P 500") }
+
+    before { seed_closes_of(sp500) }
+
+    it "reads the condition on the S&P 500, whose alert nobody would save", :aggregate_failures do
+      expect(preview(asset_id: "", comparator: "is_below"))
+        .to start_with("Choose an asset to see it here. Until then, an example: S&P 500 90.00")
+        .and end_with("this was the case on 255 days out of 261, most recently on Dec 22, 2026.")
+
+      get response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"]
+      expect(response.body).not_to include("already the case")
+    end
+
+    it "opens on a classic condition, unless the address has one", :aggregate_failures do
+      get new_indicator_alert_path
+      expect(text).to include("S&P 500", "RSI (14) at")
+      expect(response.parsed_body.at_css("#indicator_alert_threshold")["value"]).to eq("30")
+      expect(response.body).not_to include("Filled in for you")
+
+      get new_indicator_alert_path(asset_id: apple.id)
+      expect(text).to start_with("Apple Inc.").and include("RSI (14) at")
+
+      get new_indicator_alert_path(sma.except(:threshold))
+      expect(text).to include("SMA (2) at 90", "Complete the condition")
+      expect(response.parsed_body.at_css("#indicator_alert_threshold")["value"]).to be_nil
+    end
   end
 
   describe "a level, or a crossing, that holds already" do

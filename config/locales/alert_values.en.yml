@@ -10,6 +10,7 @@ en:
     no_prices: "No prices yet"
     preview:
       no_asset: "Choose an asset to see where it stands."
+      example: "Choose an asset to see it here. Until then, an example:"
       incomplete: "Complete the condition to see how often it came true at past closes."
       year: "At the closes of the past year"
       since: "At the closes since %{date}"
@@ -22,6 +23,11 @@ en:
         one: "%{closes}, this was the case on one day out of %{total}, %{date}."
         other: "%{closes}, this was the case on %{count} days out of %{total}, most recently on %{date}."
       holds: "This is already the case: the alert would go off at the next check, if it still is."
+    chart:
+      extremes: "%{low} to %{high}"
+      label: "%{names}, from %{start} to %{finish}"
+      met: "Condition met"
+      read: "Read the past year day by day"
     session:
       choice: "Also check during the session, every five minutes"
       hint: "At the current price, as if the day ended there. The day can still close on the other side."

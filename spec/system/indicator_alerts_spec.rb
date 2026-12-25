@@ -17,9 +17,6 @@ RSpec.describe "Indicator Alerts", :js do
     it "redirects to the index and shows the new alert" do
       visit new_indicator_alert_path(asset_id: stock.id)
 
-      # Asset turbo frame loads asynchronously
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
-
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_field("indicator_alert[period]", with: "20") # its usual one
       fill_in "indicator_alert[period]", with: "9"
@@ -35,10 +32,8 @@ RSpec.describe "Indicator Alerts", :js do
   end
 
   describe "creating a multi-metric alert (MACD)" do
-    it "shows the metric picker and creates the alert" do
+    it "shows the line picker and creates the alert" do
       visit new_indicator_alert_path(asset_id: stock.id)
-
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select I18n.t("assets.show.macd.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_select("indicator_alert[output]")
@@ -60,9 +55,13 @@ RSpec.describe "Indicator Alerts", :js do
 
     before do
       travel_to(Time.utc(2026, 12, 23, 17))
+      seed_closes_of(stock)
+    end
+
+    def seed_closes_of(asset)
       days = (0...400).map { |ago| Date.new(2026, 12, 22) - ago }.reverse
-      seed_asset_values(stock, days) { |_date, i| { close: i == 390 ? 130 : 90 } }
-      stock.refresh_price_cache!
+      seed_asset_values(asset, days) { |_date, i| { close: i == 390 ? 130 : 90 } }
+      asset.refresh_price_cache!
     end
 
     def top_of_the_button = page.evaluate_script("document.querySelector('.alert-form [type=submit]').getBoundingClientRect().top + scrollY")
@@ -78,25 +77,30 @@ RSpec.describe "Indicator Alerts", :js do
       fill_in "indicator_alert[threshold]", with: "91"
       expect(page).to have_css("#alert_preview", text: "At the closes of the past year, this condition came true once, on Dec 13, 2026.")
 
+      find(".condition-chart .day-chart-box").hover
+      expect(page).to have_css(".condition-chart .day-chart-reading", text: /2026 · \$90\.00 · SMA \(20\) 90\z/)
+
       frame_address = find_by_id("alert_preview")["src"]
       fill_in "indicator_alert[cooldown_hours]", with: "48"
       sleep 0.5
       expect(find_by_id("alert_preview")["src"]).to eq(frame_address)
 
-      choose I18n.t("alerts.form.another_series")
+      fill_in "indicator_alert[threshold]", with: ""
       expect(page).to have_no_css("#alert_preview", text: "came true once")
       expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
     end
 
-    it "doesn't move the button as its lines come", :aggregate_failures do
+    it "doesn't move the button of a phone as its lines come", :aggregate_failures do
+      seed_closes_of(create(:index, symbol: "^GSPC", name: "S&P 500"))
+      emulate_width(390)
       visit new_indicator_alert_path
       select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_css(".ts-control").and have_css("#alert_preview", text: "Choose an asset")
+      expect(page).to have_css(".ts-control").and have_css("#alert_preview", text: "S&P 500").and have_css("#alert_preview", text: "SMA (20) at 92")
       top = top_of_the_button
 
       find(".ts-control").click
       find(".ts-dropdown .option", text: "AAPL").click
-      expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
+      expect(page).to have_css("#alert_preview", text: "Apple Inc.").and have_css("#alert_preview", text: "Complete the condition")
       expect(top_of_the_button).to eq(top)
 
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
@@ -130,7 +134,6 @@ RSpec.describe "Indicator Alerts", :js do
     click_link "Change"
 
     expect(page).to have_select("indicator_alert[output]", selected: "Signal")
-    choose I18n.t("alerts.form.another_series")
     select I18n.t("assets.show.macd.title"), from: "indicator_alert[compare_kind]"
     click_button I18n.t("alerts.form.save")
 
@@ -166,24 +169,26 @@ RSpec.describe "Indicator Alerts", :js do
     it "is withdrawn by a comparison with an indicator that needs more", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
       select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
-      choose I18n.t("alerts.form.another_series")
       select I18n.t("assets.show.vwap.title"), from: "indicator_alert[compare_kind]"
       expect(page).to have_no_field(choice)
 
-      choose I18n.t("alerts.form.fixed_value")
+      select "A number", from: "Compared with"
       expect(page).to have_field(choice)
     end
   end
 
-  describe "saving an empty form" do
-    it "asks once for each missing choice, in the order of the form" do
+  describe "saving a form emptied of its choices" do
+    it "asks once for each missing one, in the order of the form", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
-      expect(page).to have_css(".ts-control", text: "AAPL")
+      expect(page).to have_field("Value", with: "30")
+      select I18n.t("alerts.form.select_indicator"), from: "Indicator"
+      expect(page).to have_field("Value", with: "")
+      select I18n.t("alerts.form.select_comparator"), from: "Condition"
       click_button I18n.t("alerts.form.save")
 
       expect(page).to have_css(".alert-error li", count: 3)
       expect(page.all(".alert-error li").map(&:text))
-        .to eq(["Indicator can't be blank", "Condition can't be blank", "Threshold or comparison indicator can't be blank"])
+        .to eq(["Indicator can't be blank", "Condition can't be blank", "The comparison needs a number or an indicator"])
     end
   end
 
@@ -213,13 +218,6 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_field("indicator_alert[period]", with: "50")
       expect(page).to have_field("indicator_alert[threshold]", with: "100.5")
 
-      click_button I18n.t("categories.stock")
-      expect(page).to have_css(".category-pill-active", text: I18n.t("categories.stock"))
-      choose I18n.t("alerts.form.another_series")
-      expect(page).to have_select("indicator_alert[compare_kind]")
-      choose I18n.t("alerts.form.fixed_value")
-      expect(page).to have_field("indicator_alert[threshold]", with: "100.5")
-
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
       click_button I18n.t("alerts.form.save")
 
@@ -236,39 +234,21 @@ RSpec.describe "Indicator Alerts", :js do
       fill_in "indicator_alert[period]", with: "21"
       select I18n.t("alerts.metrics.plus_di"), from: "indicator_alert[output]"
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
-      choose I18n.t("alerts.form.another_series")
       select adx, from: "indicator_alert[compare_kind]"
       fill_in "indicator_alert[compare_period]", with: "28"
       select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
     end
 
-    context "with an asset category clicked after the choices" do
-      before { create(:crypto, symbol: "BTC-USD", name: "Bitcoin") }
+    it "saves them all", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+      pick_plus_di_crossing_minus_di
+      click_button I18n.t("alerts.form.save")
 
-      it "keeps every choice through the asset list reload and saves them", :aggregate_failures do
-        visit new_indicator_alert_path(asset_id: stock.id)
-
-        expect(page).to have_css(".ts-control", text: "AAPL")
-        expect(page).to have_css("select[name='indicator_alert[asset_id]'] option", text: "BTC-USD", visible: :all)
-        pick_plus_di_crossing_minus_di
-
-        click_button I18n.t("categories.stock")
-        expect(page).to have_no_css("select[name='indicator_alert[asset_id]'] option", text: "BTC-USD", visible: :all)
-        expect(page).to have_css(".ts-control", text: "AAPL")
-
-        expect(page).to have_field("indicator_alert[period]", with: "21")
-        expect(page).to have_select("indicator_alert[output]", selected: I18n.t("alerts.metrics.plus_di"))
-        expect(page).to have_field("indicator_alert[compare_period]", with: "28")
-        expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
-
-        click_button I18n.t("alerts.form.save")
-        expect(page).to have_current_path(indicator_alerts_path)
-
-        expect(IndicatorAlert.sole).to have_attributes(
-          asset_id: stock.id, indicator_kind: "adx", period: 21, output: "plus_di",
-          compare_kind: "adx", compare_period: 28, compare_output: "minus_di", threshold: nil
-        )
-      end
+      expect(page).to have_current_path(indicator_alerts_path)
+      expect(IndicatorAlert.sole).to have_attributes(
+        asset_id: stock.id, indicator_kind: "adx", period: 21, output: "plus_di",
+        compare_kind: "adx", compare_period: 28, compare_output: "minus_di", threshold: nil
+      )
     end
 
     context "with the page restored by the Back button" do
@@ -289,158 +269,79 @@ RSpec.describe "Indicator Alerts", :js do
       end
     end
 
-    context "with another series chosen and a failed save" do
-      it "shows the chosen series again", :aggregate_failures do
+    context "with a failed save" do
+      it "shows the indicator to compare with again", :aggregate_failures do
         visit new_indicator_alert_path(asset_id: stock.id)
 
-        expect(page).to have_css(".ts-control", text: "AAPL")
         select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-        fill_in "indicator_alert[period]", with: "50"
-        choose I18n.t("alerts.form.another_series")
+        select I18n.t("alerts.form.select_comparator"), from: "indicator_alert[comparator]"
         select adx, from: "indicator_alert[compare_kind]"
         fill_in "indicator_alert[compare_period]", with: "21"
         select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
         click_button I18n.t("alerts.form.save")
 
         expect(page).to have_css(".alert-error")
-        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
         expect(page).to have_select("indicator_alert[compare_kind]", selected: adx)
         expect(page).to have_field("indicator_alert[compare_period]", with: "21")
         expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
         expect(page).to have_no_field("indicator_alert[threshold]")
       end
     end
-
-    context "with another series chosen but no indicator picked" do
-      it "keeps another series chosen after the failed save", :aggregate_failures do
-        visit new_indicator_alert_path(asset_id: stock.id)
-
-        expect(page).to have_css(".ts-control", text: "AAPL")
-        select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-        select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
-        choose I18n.t("alerts.form.another_series")
-        click_button I18n.t("alerts.form.save")
-
-        expect(page).to have_css(".alert-error")
-        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
-        expect(page).to have_select("indicator_alert[compare_kind]", selected: I18n.t("alerts.form.select_indicator"))
-      end
-    end
   end
 
-  describe "submitting only the side on show" do
+  describe "comparing with a number or with an indicator" do
     let(:adx) { I18n.t("assets.show.adx.title") }
-    let(:missing_operand) { I18n.t("activerecord.errors.models.indicator_alert.attributes.base.missing_right_branch") }
 
-    def start_ema_alert
+    before do
       visit new_indicator_alert_path(asset_id: stock.id)
-      expect(page).to have_css(".ts-control", text: "AAPL")
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-      fill_in "indicator_alert[period]", with: "50"
-    end
-
-    # On a busy machine Chrome can lose a click, so it is made again until the radio is checked.
-    def choose_side(side)
-      label = I18n.t(side, scope: "alerts.form")
-      page.document.synchronize do
-        choose label
-        raise Capybara::ExpectationNotMet, "#{label} not checked" unless find_field(label).checked?
-      end
+      select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
     end
 
     def pick_adx_minus_di
-      select adx, from: "indicator_alert[compare_kind]"
+      select adx, from: "Compared with"
       fill_in "indicator_alert[compare_period]", with: "21"
       select I18n.t("alerts.metrics.minus_di"), from: "indicator_alert[compare_output]"
     end
 
-    # A second failed save brings back the same error, so the first one must go to tell the answers apart.
-    def save_and_expect_missing_operand
-      page.execute_script("document.querySelector('.alert-error')?.remove()")
+    it "asks for the number instead of saving the indicator left aside", :aggregate_failures do
+      pick_adx_minus_di
+      select "A number", from: "Compared with"
       click_button I18n.t("alerts.form.save")
-      expect(page).to have_css(".alert-error", text: missing_operand)
+      expect(page).to have_css(".alert-error", text: "The comparison needs a number or an indicator")
+      expect(IndicatorAlert.count).to eq(0)
+
+      fill_in "Value", with: "25"
+      click_button I18n.t("alerts.form.save")
+      expect(page).to have_current_path(indicator_alerts_path)
+      expect(IndicatorAlert.sole).to have_attributes(threshold: 25, compare_kind: nil, compare_period: nil, compare_output: nil)
     end
 
-    context "with a fixed value typed, then another series chosen without an indicator" do
-      it "never saves the hidden value", :aggregate_failures do
-        start_ema_alert
-        fill_in "indicator_alert[threshold]", with: "30"
-        choose_side :another_series
-        save_and_expect_missing_operand
-        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
+    it "keeps the number typed while an indicator takes its place, and saves the one on show", :aggregate_failures do
+      fill_in "Value", with: "30"
+      pick_adx_minus_di
+      expect(page).to have_no_field("Value")
+      select "A number", from: "Compared with"
+      expect(page).to have_field("Value", with: "30")
+      pick_adx_minus_di
+      click_button I18n.t("alerts.form.save")
 
-        select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
-        save_and_expect_missing_operand
-        expect(IndicatorAlert.count).to eq(0)
-
-        choose_side :fixed_value
-        fill_in "indicator_alert[threshold]", with: "40"
-        click_button I18n.t("alerts.form.save")
-        expect(page).to have_current_path(indicator_alerts_path)
-        expect(IndicatorAlert.sole).to have_attributes(threshold: 40, compare_kind: nil)
-      end
+      expect(page).to have_current_path(indicator_alerts_path)
+      expect(IndicatorAlert.sole).to have_attributes(threshold: nil, compare_kind: "adx", compare_period: 21, compare_output: "minus_di")
     end
 
-    context "with another series picked, then the fixed value chosen and left empty" do
-      it "asks for the fixed value instead of saving the hidden series", :aggregate_failures do
-        start_ema_alert
-        select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
-        choose_side :another_series
-        pick_adx_minus_di
-        choose_side :fixed_value
-        save_and_expect_missing_operand
-        expect(page).to have_checked_field(I18n.t("alerts.form.fixed_value"))
+    it "saves the one on show from a page restored by the Back button", :aggregate_failures do
+      fill_in "Value", with: "30"
+      pick_adx_minus_di
+      click_link I18n.t("common.cancel")
+      expect(page).to have_current_path(indicator_alerts_path)
 
-        save_and_expect_missing_operand
-        expect(IndicatorAlert.count).to eq(0)
-
-        fill_in "indicator_alert[threshold]", with: "25"
-        click_button I18n.t("alerts.form.save")
-        expect(page).to have_current_path(indicator_alerts_path)
-        expect(IndicatorAlert.sole).to have_attributes(threshold: 25, compare_kind: nil, compare_period: nil,
-                                                       compare_output: nil)
-      end
-    end
-
-    context "with a fixed value typed and a series picked" do
-      it "keeps both while switching and saves the one on show", :aggregate_failures do
-        start_ema_alert
-        select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
-        fill_in "indicator_alert[threshold]", with: "30"
-        choose_side :another_series
-        pick_adx_minus_di
-        choose_side :fixed_value
-        expect(page).to have_field("indicator_alert[threshold]", with: "30")
-        choose_side :another_series
-        expect(page).to have_select("indicator_alert[compare_kind]", selected: adx)
-        expect(page).to have_select("indicator_alert[compare_output]", selected: I18n.t("alerts.metrics.minus_di"))
-
-        click_button I18n.t("alerts.form.save")
-        expect(page).to have_current_path(indicator_alerts_path)
-        expect(IndicatorAlert.sole).to have_attributes(threshold: nil, compare_kind: "adx", compare_period: 21,
-                                                       compare_output: "minus_di")
-      end
-    end
-
-    context "with the page restored by the Back button" do
-      it "submits the side its radio shows", :aggregate_failures do
-        start_ema_alert
-        select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
-        fill_in "indicator_alert[threshold]", with: "30"
-        choose_side :another_series
-        pick_adx_minus_di
-        click_link I18n.t("common.cancel")
-        expect(page).to have_current_path(indicator_alerts_path)
-
-        page.go_back
-        expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
-        expect(page).to have_field("indicator_alert[threshold]", disabled: true, visible: :hidden)
-        expect(page).to have_select("indicator_alert[compare_kind]", selected: adx, disabled: false)
-
-        click_button I18n.t("alerts.form.save")
-        expect(page).to have_current_path(indicator_alerts_path)
-        expect(IndicatorAlert.sole).to have_attributes(threshold: nil, compare_kind: "adx", compare_output: "minus_di")
-      end
+      page.go_back
+      expect(page).to have_field("indicator_alert[threshold]", disabled: true, visible: :hidden)
+      expect(page).to have_select("Compared with", selected: adx)
+      click_button I18n.t("alerts.form.save")
+      expect(page).to have_current_path(indicator_alerts_path)
+      expect(IndicatorAlert.sole).to have_attributes(threshold: nil, compare_kind: "adx", compare_output: "minus_di")
     end
   end
 
@@ -448,7 +349,6 @@ RSpec.describe "Indicator Alerts", :js do
     it "groups all 48 indicators under their categories, by full name", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
 
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
       expect(page).to have_css("select[name='indicator_alert[indicator_kind]'] optgroup[label='#{I18n.t('indicator_groups.volume')}']")
       expect(page).to have_css("select[name='indicator_alert[indicator_kind]'] option[value]:not([value=''])", count: 48)
       expect(page).to have_select("indicator_alert[indicator_kind]", with_options: [I18n.t("assets.show.klinger.title")])
@@ -457,9 +357,6 @@ RSpec.describe "Indicator Alerts", :js do
     it "lists Price first in the comparison picker only" do
       visit new_indicator_alert_path(asset_id: stock.id)
 
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
-      choose I18n.t("alerts.form.another_series")
-
       compare_options = all("select[name='indicator_alert[compare_kind]'] option[value]:not([value=''])", visible: :all)
       expect(compare_options.first[:value]).to eq("price")
       expect(page).to have_no_css("select[name='indicator_alert[indicator_kind]'] option[value='price']", visible: :all)
@@ -467,8 +364,6 @@ RSpec.describe "Indicator Alerts", :js do
 
     it "creates an alert on an indicator that was not reachable before" do
       visit new_indicator_alert_path(asset_id: stock.id)
-
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select I18n.t("assets.show.adx.title"), from: "indicator_alert[indicator_kind]"
       fill_in "indicator_alert[period]", with: "14"
@@ -484,8 +379,6 @@ RSpec.describe "Indicator Alerts", :js do
 
     it "does not offer the lagging Chikou line" do
       visit new_indicator_alert_path(asset_id: stock.id)
-
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select I18n.t("assets.show.ichimoku.title"), from: "indicator_alert[indicator_kind]"
 
@@ -580,8 +473,6 @@ RSpec.describe "Indicator Alerts", :js do
 
     it "blocks a second active alert for a free user" do
       visit new_indicator_alert_path(asset_id: stock.id)
-
-      expect(page).to have_css("select[name='indicator_alert[asset_id]']")
 
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
       expect(page).to have_field("indicator_alert[period]")

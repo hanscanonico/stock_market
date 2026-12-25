@@ -65,15 +65,14 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
-  describe "saving a screen scanned after switching from a series to a fixed value" do
-    it "saves the fixed value alone" do
+  describe "saving a screen scanned after switching from an indicator to a number" do
+    it "saves the number alone" do
       visit screeners_path
 
       select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
       select I18n.t("alerts.comparators.is_above"), from: "comparator"
-      choose I18n.t("alerts.form.another_series")
       select I18n.t("assets.show.sma.title"), from: "compare_kind"
-      choose I18n.t("alerts.form.fixed_value")
+      select "A number", from: "compare_kind"
       fill_in "threshold", with: "1"
       click_button I18n.t("screener.form.scan")
 
@@ -87,19 +86,18 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
-  describe "running a saved screen that compares with a series" do
+  describe "running a saved screen that compares with an indicator" do
     before { create(:saved_screener, :series_comparison, user: user, comparator: "is_above") }
 
-    it "loads the series into the form and scans only the side on show", :aggregate_failures do
+    it "loads it into the form and scans only what is on show", :aggregate_failures do
       visit saved_screeners_path
       click_link I18n.t("saved_screeners.actions.run_now")
 
-      expect(page).to have_checked_field(I18n.t("alerts.form.another_series"))
       expect(page).to have_select("compare_kind", selected: I18n.t("assets.show.sma.title"))
       expect(page).to have_field("compare_period", with: "50")
       expect(page).to have_field("threshold", disabled: true, visible: :hidden)
 
-      choose I18n.t("alerts.form.fixed_value")
+      select "A number", from: "compare_kind"
       fill_in "threshold", with: "1"
       click_button I18n.t("screener.form.scan")
 

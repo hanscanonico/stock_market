@@ -14,21 +14,14 @@
 
 .simulator {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
 }
 
-/* Two fields a row, unless they are too narrow for a date. */
 .simulation-form {
-  --input-padding-x: var(--space-3);
-
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-  gap: var(--space-4) var(--space-3);
   margin: 0;
   padding: var(--space-5);
 }
-
-.simulation-form > .is-wide { grid-column: 1 / -1; }
 
 .simulation-periods {
   display: flex;
@@ -74,8 +67,8 @@
 }
 
 @media (min-width: 37.5em) and (width < 60em) {
-  .simulation-form { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .simulation-form > .form-group.is-wide { grid-column: span 2; }
+  .simulation-form > .form-group { flex-basis: 20%; }
+  .simulation-form > .form-group.is-wide { flex-basis: 40%; }
 }
 
 @media (min-width: 60em) {

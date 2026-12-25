@@ -10,6 +10,7 @@ fr:
     no_prices: "Pas encore de cours"
     preview:
       no_asset: "Choisissez un actif pour voir où il en est."
+      example: "Choisissez un actif pour le voir ici. En attendant, un exemple :"
       incomplete: "Complétez la condition pour voir combien de fois elle s'est réalisée aux clôtures passées."
       year: "Aux clôtures des douze derniers mois"
       since: "Aux clôtures depuis le %{date}"
@@ -22,6 +23,11 @@ fr:
         one: "%{closes}, cela a été le cas un jour sur %{total}, le %{date}."
         other: "%{closes}, cela a été le cas %{count} jours sur %{total}, la dernière fois le %{date}."
       holds: "C'est déjà le cas : l'alerte se déclencherait à la prochaine vérification, si c'est toujours vrai."
+    chart:
+      extremes: "de %{low} à %{high}"
+      label: "%{names}, du %{start} au %{finish}"
+      met: "Condition remplie"
+      read: "Lire les douze derniers mois jour par jour"
     session:
       choice: "Vérifier aussi pendant la séance, toutes les cinq minutes"
       hint: "Au prix actuel, comme si la journée s'arrêtait là. Elle peut encore clôturer de l'autre côté."

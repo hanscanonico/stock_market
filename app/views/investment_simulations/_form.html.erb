@@ -1,4 +1,4 @@
-<%= form_with url: investment_simulations_path, method: :get, class: "panel simulation-form",
+<%= form_with url: investment_simulations_path, method: :get, class: "panel form-fields simulation-form",
               html: { aria: { label: t("investment_simulations.form.label") } },
               data: { controller: "quick-select" } do |f| %>
   <% picker = asset_picker_data(tom_select_options_url_value: asset_options_investment_simulations_path(format: :json)) %>

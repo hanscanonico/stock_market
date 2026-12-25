@@ -41,7 +41,7 @@ RSpec.describe "Price alerts", :js do
     expect(rows.sole).to have_text("rises to $350.00").and have_text("$346.20").and have_text("Live")
 
     within("#price-alerts") { click_link "Change" }
-    click_link "+5%: $363.51"
+    click_link "+5% $363.51"
     expect(page).to have_field("Price to reach", with: "363.51")
     click_button I18n.t("alerts.form.save")
     expect(page).to have_text("We'll email you when Apple Inc. rises to $363.51.")
@@ -55,13 +55,13 @@ RSpec.describe "Price alerts", :js do
 
   it "suggest levels around the price, which fill in the field without leaving the form", :aggregate_failures do
     visit new_price_alert_path(asset_id: apple.id)
-    expect(page).to have_css("#price_alert_asset a", count: 4).and have_link("+5%: $362.78")
+    expect(page).to have_css("#price_alert_asset a", count: 4).and have_link("+5% $362.78")
     publish(live_quote("AAPL", price: 346.2, previous_close: 341.0))
     come_back_to_the_page
-    click_link "+5%: $363.51"
+    click_link "+5% $363.51"
 
     expect(page).to have_field("Price to reach", with: "363.51", focused: true)
-    expect(page).to have_link("-10%: $311.58")
+    expect(page).to have_link("-10% $311.58")
     click_button I18n.t("alerts.form.save")
     expect(page).to have_text("We'll email you when Apple Inc. rises to $363.51.")
   end
@@ -72,7 +72,7 @@ RSpec.describe "Price alerts", :js do
     click_link "Wait for another price"
 
     expect(page).to have_css(".ts-control", text: "AAPL")
-    click_link "+5%: $362.78"
+    click_link "+5% $362.78"
     expect(page).to have_field("Price to reach", with: "362.78")
     click_button I18n.t("alerts.form.save")
     expect(page).to have_text("We'll email you when Apple Inc. rises to $362.78.")
@@ -132,14 +132,16 @@ RSpec.describe "Price alerts", :js do
     expect(rows.sole).to have_text("Rose to $345.50").and have_no_button("Resume")
   end
 
-  it "take the price away with the asset a category leaves out", :aggregate_failures do
-    create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
-    visit new_price_alert_path(asset_id: apple.id)
-    expect(page).to have_css(".ts-control .item", text: "Apple Inc.").and have_css("#price_alert_asset", text: "$345.50")
+  it "don't move the field of a phone as the price of the asset comes", :aggregate_failures do
+    emulate_width(390)
+    visit new_price_alert_path
+    expect(page).to have_css("#price_alert_asset", text: "Choose an asset to see its price.")
+    top = page.evaluate_script("document.getElementById('price_alert_price').getBoundingClientRect().top + scrollY")
 
-    click_button "Crypto"
-    expect(page).to have_css(".ts-control .item", text: I18n.t("alerts.form.choose_asset"))
-    expect(page).to have_no_css("#price_alert_asset", text: "$345.50")
+    find(".ts-control").click
+    find(".ts-dropdown .option", text: "Apple Inc.").click
+    expect(page).to have_css("#price_alert_asset", text: "$345.50").and have_link("+5% $362.78")
+    expect(page.evaluate_script("document.getElementById('price_alert_price').getBoundingClientRect().top + scrollY")).to eq(top)
   end
 
   it "keep one that went off, with its price, and fit a 320 px phone in French", :aggregate_failures do

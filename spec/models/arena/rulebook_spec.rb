@@ -138,7 +138,7 @@ RSpec.describe Arena::Rulebook do
 
   it "names the rule that is wrong" do
     expect(errors_for("buy" => [oversold, oversold.merge("period" => "112")]))
-      .to eq(["Buy rule 2: Period must be a whole number between 2 and 111 for this indicator."])
+      .to eq(["Buy rule 2: period must be a whole number between 2 and 111 for this indicator."])
   end
 
   it "takes any number of days on either side of a comparison, up to what each indicator needs to settle", :aggregate_failures do
@@ -147,16 +147,16 @@ RSpec.describe Arena::Rulebook do
 
     expect(errors_for("buy" => [cross], "sell" => [oversold.merge("period" => 2)])).to be_empty
     expect(errors_for("buy" => [cross.merge("period" => 1, "compare_period" => 251)], "take_profit" => 10))
-      .to eq(["Buy rule 1: Period must be a whole number between 2 and 250 for this indicator and " \
-              "Comparison period must be a whole number between 2 and 250 for this indicator."])
+      .to eq(["Buy rule 1: period must be a whole number between 2 and 250 for this indicator and " \
+              "comparison period must be a whole number between 2 and 250 for this indicator."])
   end
 
   it "joins what a rule lacks into one sentence, in English and in French", :aggregate_failures do
     unfinished = { "buy" => [{ "indicator_kind" => "rsi", "period" => "14" }] }
 
-    expect(errors_for(unfinished)).to eq(["Buy rule 1: Condition can't be blank and Threshold or comparison indicator can't be blank."])
+    expect(errors_for(unfinished)).to eq(["Buy rule 1: condition can't be blank and the comparison needs a number or an indicator."])
     expect(I18n.with_locale(:fr) { errors_for(unfinished) })
-      .to eq(["Règle d'achat 1\u00a0: Condition doit être remplie et Seuil ou indicateur de comparaison doit être rempli."])
+      .to eq(["Règle d'achat 1\u00a0: condition doit être remplie et la comparaison demande un nombre ou un indicateur."])
   end
 
   it "asks for an indicator to compare the price with, not a number" do
@@ -170,7 +170,7 @@ RSpec.describe Arena::Rulebook do
     %w[NaN Infinity 1e400 abc].each do |typed|
       config = described_class.build("buy" => [oversold.merge("threshold" => typed)]).to_config
 
-      expect(errors_for(config.as_json)).to eq(["Buy rule 1: Threshold must be a number, written with a point for decimals (for example 1.5)."])
+      expect(errors_for(config.as_json)).to eq(["Buy rule 1: value must be a number, written with a point for decimals (for example 1.5)."])
     end
   end
 

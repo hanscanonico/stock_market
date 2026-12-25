@@ -129,25 +129,12 @@ RSpec.describe "Asset options selects" do
   describe "GET /indicator_alerts/asset_options" do
     before { sign_in create(:user) }
 
-    it "lists every asset for the \"all\" category" do
-      get asset_options_indicator_alerts_path(category: "all")
-
-      expect(response.body).to include("AAPL").and include("BTC")
-    end
-
-    it "restricts the list to the requested category" do
-      get asset_options_indicator_alerts_path(category: "crypto")
-
-      expect(response.body).to include("BTC")
-      expect(response.body).not_to include("AAPL")
-    end
-
-    it "keeps the chosen instrument and lists the most traded first", :aggregate_failures do
+    it "lists the assets by their ids, the most traded first", :aggregate_failures do
       create_most_traded
-      get asset_options_indicator_alerts_path(category: "all", selected: crypto.id)
+      get asset_options_indicator_alerts_path
 
-      expect(select_box("indicator_alert_asset_id").find("option[selected]").text).to eq("Bitcoin (BTC)")
-      expect(options("indicator_alert_asset_id")).to eq(["Choose an asset", "ZZZ (Zoo Holdings)", "AAPL (Apple)", "Bitcoin (BTC)"])
+      expect(response.parsed_body.pluck("text")).to eq(["ZZZ (Zoo Holdings)", "AAPL (Apple)", "Bitcoin (BTC)"])
+      expect(response.parsed_body.last["value"]).to eq(crypto.id)
     end
   end
 

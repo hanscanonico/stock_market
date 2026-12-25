@@ -1,14 +1,14 @@
 .panel {
+  --corner: calc(var(--radius-md) - var(--border-width-1));
+
   margin-bottom: var(--space-6);
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-md);
 }
 
-/* The card itself clips nothing, nor its first field: a list of assets opens past their edges. */
-.panel > :first-child:not(.form-group) {
-  --corner: calc(var(--radius-md) - var(--border-width-1));
-
+/* The card itself clips nothing, nor its first fields: a list of assets opens past their edges. */
+.panel > :first-child:not(.form-group, .form-fields) {
   border-radius: var(--corner) var(--corner) 0 0;
   overflow: hidden;
 }

@@ -205,10 +205,10 @@ RSpec.describe "SavedScreeners" do
       context "with the threshold #{typed.inspect}" do
         it "goes back with one threshold error in English and French, saving nothing", :aggregate_failures do
           expect { post_screen(threshold: typed) }.not_to change(SavedScreener, :count)
-          expect(flash[:alert]).to eq("Threshold must be a number, written with a point for decimals (for example 1.5)")
+          expect(flash[:alert]).to eq("Value must be a number, written with a point for decimals (for example 1.5)")
 
           post_screen(threshold: typed, headers: french)
-          expect(flash[:alert]).to eq("Seuil doit être un nombre, avec un point pour les décimales (par exemple 1.5)")
+          expect(flash[:alert]).to eq("Valeur doit être un nombre, avec un point pour les décimales (par exemple 1.5)")
         end
       end
     end

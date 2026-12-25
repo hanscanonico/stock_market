@@ -31,21 +31,21 @@ RSpec.describe Indicators::AlertConditionValidations do
 
     [IndicatorAlert, SavedScreener, ScreenerCriteria, Arena::Rule].each do |model|
       it "name each choice missing from #{model.name} once, in the order of the form", :aggregate_failures do
-        expect(messages(model, :en)).to eq(["Indicator can't be blank", "Condition can't be blank", "Threshold or comparison indicator can't be blank"])
+        expect(messages(model, :en)).to eq(["Indicator can't be blank", "Condition can't be blank", "The comparison needs a number or an indicator"])
         expect(messages(model, :fr)).to eq(["Indicateur ne peut pas être vide", "Condition doit être remplie",
-                                            "Seuil ou indicateur de comparaison doit être rempli"])
+                                            "La comparaison demande un nombre ou un indicateur"])
       end
 
       it "refuse both sides at once in #{model.name}", :aggregate_failures do
         both = { indicator_kind: "rsi", period: 14, comparator: "is_above", threshold: 1, compare_kind: "price" }
 
-        expect(messages(model, :en, **both)).to eq(["Threshold and comparison indicator can't both be filled in"])
-        expect(messages(model, :fr, **both)).to eq(["Seuil et indicateur de comparaison ne peuvent pas être remplis tous les deux"])
+        expect(messages(model, :en, **both)).to eq(["The comparison takes a number or an indicator, not both"])
+        expect(messages(model, :fr, **both)).to eq(["La comparaison prend un nombre ou un indicateur, pas les deux"])
       end
     end
 
     it "ask once for the metric of an indicator that has several" do
-      expect(messages(ScreenerCriteria, :en, indicator_kind: "macd", comparator: "is_above", threshold: 0)).to eq(["Metric can't be blank"])
+      expect(messages(ScreenerCriteria, :en, indicator_kind: "macd", comparator: "is_above", threshold: 0)).to eq(["Line can't be blank"])
     end
   end
 

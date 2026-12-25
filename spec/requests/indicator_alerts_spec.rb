@@ -348,14 +348,14 @@ RSpec.describe "IndicatorAlerts" do
           expect { post_alert(threshold: typed) }.not_to change(IndicatorAlert, :count)
 
           expect(response).to have_http_status(:unprocessable_content)
-          expect(error_messages).to eq(["Threshold must be a number, written with a point for decimals (for example 1.5)"])
+          expect(error_messages).to eq(["Value must be a number, written with a point for decimals (for example 1.5)"])
           expect(threshold_field_value).to be_nil
         end
 
         it "names the error in French" do
           post_alert(threshold: typed, headers: french)
 
-          expect(error_messages).to eq(["Seuil doit être un nombre, avec un point pour les décimales (par exemple 1.5)"])
+          expect(error_messages).to eq(["Valeur doit être un nombre, avec un point pour les décimales (par exemple 1.5)"])
         end
       end
     end
@@ -381,7 +381,7 @@ RSpec.describe "IndicatorAlerts" do
       it "keeps the range error and the number in the field", :aggregate_failures do
         post_alert(threshold: "2000000000000")
 
-        expect(error_messages).to eq(["Threshold must be a number between -999,999,999,999 and 999,999,999,999"])
+        expect(error_messages).to eq(["Value must be a number between -999,999,999,999 and 999,999,999,999"])
         expect(BigDecimal(threshold_field_value)).to eq(2_000_000_000_000)
       end
     end
@@ -403,7 +403,7 @@ RSpec.describe "IndicatorAlerts" do
       expect(main.at_css("h1").text).to eq("Change the alert on Apple Inc.")
       expect(main.text).not_to include("yours is in use")
       expect(main.at_css("form.alert-form")["data-indicator-alert-saved-period-value"]).to eq("21")
-      expect(main.at_css("[name='indicator_alert[threshold]']")["value"]).to eq("30.0")
+      expect(main.at_css("[name='indicator_alert[threshold]']")["value"]).to eq("30")
       expect(main.css("[name='indicator_alert[asset_id]']").map { |field| [field["type"], field["value"]] }).to eq([["hidden", apple.id.to_s]])
     end
 
@@ -425,12 +425,12 @@ RSpec.describe "IndicatorAlerts" do
     end
 
     it "sends a form that is refused back as it was filled in", :aggregate_failures do
-      patch indicator_alert_path(alert), params: { indicator_alert: form.merge(comparator: ""), right_operand_type: "series" }
+      patch indicator_alert_path(alert), params: { indicator_alert: form.merge(comparator: "") }
 
       expect(response).to have_http_status(:unprocessable_content)
       expect(main.at_css("h1").text).to eq("Change the alert on Apple Inc.")
       expect(main.at_css(".alert-error").text).to include("Condition can't be blank")
-      expect(main.at_css("[name=right_operand_type][checked]")["value"]).to eq("series")
+      expect(main.at_css("[name='indicator_alert[compare_kind]'] [selected]")["value"]).to eq("price")
       expect(alert.reload.indicator_kind).to eq("rsi")
     end
 

@@ -138,7 +138,7 @@ module Arena
           next if rule.valid?
 
           errors.add(:base, :invalid_rule, side: I18n.t("arena.rules.#{side}"), position: position,
-                                           problem: rule.errors.full_messages.to_sentence)
+                                           problem: rule.errors.full_messages.map(&:downcase_first).to_sentence)
         end
       end
     end

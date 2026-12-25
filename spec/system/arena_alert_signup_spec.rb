@@ -33,6 +33,6 @@ RSpec.describe "A stranger setting an alert from a tested strategy" do
     click_button I18n.t("devise.sessions.new.sign_in_button")
 
     expect(page).to have_text("Filled in for you: #{condition}.")
-    expect(page).to have_css("turbo-frame[src*='selected=#{Asset.find_by(symbol: 'SPY').id}']")
+    expect(page).to have_css("#indicator_alert_asset_id option[selected]", text: "SPY")
   end
 end

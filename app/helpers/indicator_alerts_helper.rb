@@ -25,8 +25,7 @@ module IndicatorAlertsHelper
   end
 
   def live_alert_preview_attributes(preview)
-    condition = preview.alert.condition.merge(asset_id: preview.alert.asset_id, alert_id: preview.saved&.id)
-    live_list_attributes(preview.list, url: live_alert_preview_path(condition.compact_blank))
+    live_list_attributes(preview.list, url: live_alert_preview_path(preview.asked))
   end
 
   # Ends as the refresh of a list looks for it, and stays the alert's own.
@@ -47,10 +46,10 @@ module IndicatorAlertsHelper
                                                   condition: alert_condition_summary(first.alert))
   end
 
-  def alert_number(value)
+  def alert_number(value, **)
     number_with_precision(value, precision: 4, strip_insignificant_zeros: true,
                                  separator: t("articles.data.format.separator"),
-                                 delimiter: t("articles.data.format.delimiter"))
+                                 delimiter: t("articles.data.format.delimiter"), **)
   end
 
   def alert_current_values(line)
@@ -84,13 +83,6 @@ module IndicatorAlertsHelper
                                    sides: sides_beside_the_price(item.values))
   end
 
-  # Only a condition we could save: the address of the form can hold anything.
-  def alert_filled_in?(alert)
-    condition = ScreenerCriteria.new(alert.attributes.slice(*ScreenerCriteria.attribute_names))
-    alert.errors.empty? && condition.valid? &&
-      (condition.threshold.nil? || IndicatorAlert.fits_numeric_column?(:threshold, condition.threshold))
-  end
-
   def alert_series_label(kind, period, output)
     return t("alerts.series.price") if kind.to_s == "price"
 
@@ -101,12 +93,6 @@ module IndicatorAlertsHelper
     days = "(#{period})" if period.present? && config.takes_period?
     # "MACD line", not "MACD MACD line".
     (name&.include?(config.abbr) ? [name, days] : [config.abbr, days, name]).compact.join(" ")
-  end
-
-  def alert_right_operand_type(compare_kind, chosen: nil)
-    return chosen if chosen.in?(%w[threshold series])
-
-    compare_kind.present? ? "series" : "threshold"
   end
 
   def alert_comparator_options

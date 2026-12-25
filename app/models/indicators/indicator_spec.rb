@@ -41,6 +41,7 @@ module Indicators
 
     def reads_days_in_progress? = @kind == "price" || config&.reads_days_in_progress? || false
     def needs_range? = config&.needs_range? || false
+    def paned? = config&.paned? || false
     def readable_from?(bar) = @kind == "price" || config&.readable_from?(bar) || false
 
     def indicator_specs

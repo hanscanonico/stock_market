@@ -42,6 +42,13 @@ module ApplicationHelper
     number_to_currency(value, unit: currency_unit(currency), precision: precision, **)
   end
 
+  # A number field shows nothing for a text, and 350.0 for 350.
+  def typed_number(value)
+    return if value.nil?
+
+    number_with_precision(value, precision: 8, strip_insignificant_zeros: true, separator: ".", delimiter: "")
+  end
+
   def date_input_field(form:, field_name:, label_text:, value: nil)
     render "shared/date_input",
            form: form,

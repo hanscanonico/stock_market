@@ -67,18 +67,17 @@ RSpec.describe "Stock screener", :js do
       expect(others).not_to include(sorted.first)
     end
 
-    describe "scanning after a series was picked, then the fixed value chosen" do
+    describe "scanning after an indicator was picked, then a number chosen" do
       before do
         select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
         select "is above", from: "comparator"
-        choose I18n.t("alerts.form.another_series")
         select I18n.t("assets.show.sma.title"), from: "compare_kind"
-        choose I18n.t("alerts.form.fixed_value")
+        select "A number", from: "compare_kind"
         fill_in "threshold", with: "1"
         click_button I18n.t("screener.form.scan")
       end
 
-      it "scans the fixed value alone", :aggregate_failures do
+      it "scans the number alone", :aggregate_failures do
         within "#screener_results" do
           expect(page).to have_text(stock_a.symbol)
           expect(page).to have_no_text(stock_b.symbol)

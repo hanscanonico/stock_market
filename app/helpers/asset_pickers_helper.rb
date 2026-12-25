@@ -11,8 +11,10 @@ module AssetPickersHelper
     end
   end
 
-  def asset_picker_json(assets)
-    asset_picker_options(assets).map { |text, value, attributes| { value: value, text: text, **attributes[:data] } }
+  def asset_picker_json(assets, value: :symbol)
+    asset_picker_options(assets, value: value).map do |text, id, attributes|
+      { value: id, text: text, **attributes[:data] }
+    end
   end
 
   def asset_picker_data(**)

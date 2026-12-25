@@ -15,15 +15,15 @@ en:
     new:
       title: "New price alert"
       lead: "Type a price above today's to hear about a rise, or below it to hear about a fall. The alert goes off once."
-      indicator: "Set an alert on an indicator instead, such as the RSI falling below 30"
+      indicator: "Set an alert on an indicator instead"
     edit:
       title: "Change the alert on %{name}"
     form:
       price: "Price to reach"
       hint: "In the asset's own currency, with a point for decimals."
+      no_asset: "Choose an asset to see its price."
     levels:
-      title: "Suggested levels:"
-      text: "%{name}: %{price}"
+      title: "Suggested levels"
       record: "Record close"
       year_high: "52-week high"
       year_low: "52-week low"

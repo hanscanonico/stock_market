@@ -1,11 +1,14 @@
 <% set_seo(title: t("alerts.new.title"), description: t("alerts.index.description"), noindex: true) %>
 
-<div class="container-narrow mt-6">
-  <h1 class="text-2xl font-semibold mb-4"><%= t("alerts.new.title") %></h1>
-  <% if alert_filled_in?(@indicator_alert) %>
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("alerts.new.title") %></h1>
+  <p class="text-muted text-sm mt-1 mb-4">
+    <%= t("alerts.new.lead") %>
+    <%= link_to t("alerts.new.price"), new_price_alert_path({ asset_id: @indicator_alert.asset_id }.compact) %>
+  </p>
+  <% if @filled_in %>
     <p class="mb-4"><%= t("alerts.new.filled_in", condition: alert_condition_summary(@indicator_alert)) %></p>
   <% end %>
   <%= render "shared/alert_in_use", alert: @indicator_alert %>
-  <%= render "form", indicator_alert: @indicator_alert, preview: @preview, alertable_configs: @alertable_configs,
-                     chosen_right_operand: @chosen_right_operand %>
+  <%= render "form", indicator_alert: @indicator_alert, preview: @preview, alertable_configs: @alertable_configs %>
 </div>
