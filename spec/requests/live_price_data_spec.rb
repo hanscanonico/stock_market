@@ -44,12 +44,13 @@ RSpec.describe "The data beside a current price" do
     expect(prices("/cac-40-stocks", ".group-returns")).to eq([["OR.PA", "102.5", now.to_i.to_s]])
   end
 
-  it "is on the price outside the session" do
+  it "is on the price outside the session, without an age on the close above it", :aggregate_failures do
     seed(:stock, "NVDA")
     publish(live_quote("NVDA", price: 100.0, opens_at: 2.hours.from_now, closes_at: 8.hours.from_now, at: 19.hours.ago,
                                extended: extended_hours(price: 103.5, at: now)))
 
     expect(prices("/instruments/NVDA", ".asset-price-meta")).to eq([["NVDA", "103.5", now.to_i.to_s]])
+    expect(prices("/instruments/NVDA", ".asset-price")).to eq([["NVDA", "100.0", nil]])
   end
 
   it "is on the movers of the day" do

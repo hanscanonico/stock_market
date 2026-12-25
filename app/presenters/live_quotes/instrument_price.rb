@@ -160,6 +160,10 @@ module LiveQuotes
     end
 
     def fetched_at = @quote&.fetched_at
+
+    # Nil for a last close, even with its quote at hand, or an open page would colour the night's move at the opening.
+    def price_fetched_at = (fetched_at if quoted?)
+
     def fetched_within?(time) = @quote.present? && fetched_at > @now - time
 
     def undrawn? = !asset.retired? && (@quote.nil? || @quote.undrawn?(@now))
