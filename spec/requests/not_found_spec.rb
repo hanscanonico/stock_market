@@ -14,13 +14,37 @@ RSpec.describe "A wrong address" do
     expect(html.at_css("meta[name=robots]")["content"]).to eq("noindex")
   end
 
-  it "speaks the language of the address", :aggregate_failures do
-    %w[/fr/nope /fr/instruments/ZZZZQ /fr/articles/nope?page=2].each do |path|
+  it "speaks the language of the address, whatever the browser's", :aggregate_failures do
+    %w[/fr/nope /fr/instruments/ZZZZQ /fr/instruments/AAPL/indicators/nope /fr/articles/nope?page=2].each do |path|
       get path
 
       expect(response).to have_http_status(:not_found)
       expect(html.at_css("html")["lang"]).to eq("fr"), path
       expect(html.at_css(".search-form")["action"]).to eq("/fr/instruments"), path
+    end
+
+    get "/nope", headers: { "Accept-Language" => "fr-FR" }
+    expect(html.at_css("html")["lang"]).to eq("en")
+  end
+
+  context "with an address that has no language of its own" do
+    def language_of(path, browser: nil)
+      get path, headers: { "Accept-Language" => browser }.compact
+      expect(response).to have_http_status(:not_found)
+      html.at_css("html")["lang"]
+    end
+
+    it "speaks the browser's, like the pages found there", :aggregate_failures do
+      gone = ["/alpha-arena/backtests/gone", "/unsubscribe/claude_trades/gone"]
+
+      expect(gone.map { |path| language_of(path, browser: "fr-FR,fr;q=0.9") }).to eq(%w[fr fr])
+      expect(gone.map { |path| language_of(path, browser: "de") }).to eq(%w[en en]), "a language the site doesn't have"
+    end
+
+    it "speaks the member's before the browser's" do
+      sign_in create(:user, locale: "fr")
+
+      expect(language_of("/alpha-arena/backtests/gone", browser: "en-US")).to eq("fr")
     end
   end
 
