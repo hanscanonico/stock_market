@@ -1,0 +1,8 @@
+<%# locals: (standings:) %>
+<%= render layout: "statistics/table", locals: { key: "now", indexes: standings } do %>
+  <tbody>
+    <%= statistics_line("record_gap", record_highs_path, standings) { |standing| record_gap_cell(standing) } %>
+    <%= statistics_line("current_run", streaks_path, standings) { |standing| current_run_cell(standing) } %>
+    <%= statistics_line("year_to_date", markets_path, standings) { |standing| year_to_date_cell(standing.year) } %>
+  </tbody>
+<% end %>

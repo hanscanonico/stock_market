@@ -36,6 +36,8 @@ Disallow: /live-screens
 Disallow: /fr/live-screens
 Disallow: /live-indexes
 Disallow: /fr/live-indexes
+Disallow: /live-statistics
+Disallow: /fr/live-statistics
 Disallow: /live-record-days
 Disallow: /fr/live-record-days
 Disallow: /live-snapshot

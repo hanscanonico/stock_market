@@ -3,13 +3,13 @@
 require "rails_helper"
 
 RSpec.describe "Key figures of the indexes" do
-  # The last closes of 2024-12 to 2026-11, then two days of a month in progress.
-  def seed(symbol)
+  # The last closes of 2024-12 to 2026-11, then two days of a month in progress. The official closes of the CAC 40 are above 3,000.
+  def seed(symbol, scale: 1)
     month_ends = (0..23).map { |months| Date.new(2024, 12, 31) >> months }.map(&:end_of_month)
     dates = [*month_ends, Date.new(2026, 12, 1), Date.new(2026, 12, 2)]
     closes = dates.zip([80, *([100] * 12), 110, 120, 90, *([95] * 8), 96, 101]).to_h
-    index = create(:index, symbol: symbol, current_price: 101, current_price_date: Date.new(2026, 12, 2))
-    seed_asset_values(index, closes.keys) { |date, _i| { open: closes[date], close: closes[date] } }
+    index = create(:index, symbol: symbol, current_price: 101 * scale, current_price_date: Date.new(2026, 12, 2))
+    seed_asset_values(index, closes.keys) { |date, _i| { open: closes[date] * scale, close: closes[date] * scale } }
   end
 
   def rows(caption)
@@ -31,10 +31,10 @@ RSpec.describe "Key figures of the indexes" do
       expect(page).to have_current_path("/index-statistics")
       expect(rows("Where they stand")).to eq(
         ["From the record close | −15.8% Feb 28, 2026", "Run in progress, in days | 2 rises +6.3%",
-         "Since the start of the year | +1.0% 2026", "Volatility over a year | —"]
+         "Since the start of the year | +1.0% 2026"]
       )
       expect(rows("In their history")).to eq(
-        ["Falls of 20% or more | 1 since 2024", "10-year periods that gained, with dividends | —",
+        ["Volatility over a year | —", "Falls of 20% or more | 1 since 2024", "10-year periods that gained, with dividends | —",
          "Worst and best | since 2024", "Worst day | −25.0% Mar 31, 2026", "Best day | +25.0% Jan 31, 2025",
          "Worst month | −25.0% Mar 2026", "Best month | +25.0% Jan 2025", "Worst year | —", "Best year | +25.0% 2025",
          "Longest runs | since 2024", "Days of falls in a row | 1 day Mar 31, 2026", "Days of rises in a row | 2 days Dec 2, 2026",
@@ -51,7 +51,7 @@ RSpec.describe "Key figures of the indexes" do
     end
 
     it "puts the CAC 40 first in French", :aggregate_failures do
-      seed("^FCHI")
+      seed("^FCHI", scale: 100)
       visit "/fr/index-statistics"
 
       expect(first("thead").all("th").map { |cell| cell.text.squish }).to eq(["Chiffre", "CAC 40 2 déc. 2026", "S&P 500 2 déc. 2026"])
@@ -66,8 +66,7 @@ RSpec.describe "Key figures of the indexes" do
       end
       visit "/fr/index-statistics"
 
-      expect(rows("Où ils en sont").last).to eq("Volatilité sur un an | 23,9 % | —")
-      expect(rows("Dans leur histoire")).to include("Périodes de 10 ans gagnantes, dividendes compris | 89 % depuis 1988 | —")
+      expect(rows("Dans leur histoire")).to include("Volatilité sur un an | 23,9 % | —", "Périodes de 10 ans gagnantes, dividendes compris | 89 % depuis 1988 | —")
     end
   end
 
@@ -78,8 +77,8 @@ RSpec.describe "Key figures of the indexes" do
 
     it "counts the falls and names the finished year" do
       travel_to(Time.utc(2027, 1, 2, 9))
-      closes = { Date.new(2025, 12, 31) => 125, Date.new(2026, 12, 28) => 115, Date.new(2026, 12, 29) => 120,
-                 Date.new(2026, 12, 30) => 110, Date.new(2026, 12, 31) => 100 }
+      closes = { Date.new(2025, 12, 31) => 125, **(1..11).to_h { |month| [Date.new(2026, month, 28), 118] },
+                 Date.new(2026, 12, 28) => 115, Date.new(2026, 12, 29) => 120, Date.new(2026, 12, 30) => 110, Date.new(2026, 12, 31) => 100 }
       index = create(:index, symbol: "^GSPC", current_price: 100, current_price_date: closes.keys.last)
       seed_asset_values(index, closes.keys) { |date, _i| { open: closes[date], close: closes[date] } }
       visit "/index-statistics"

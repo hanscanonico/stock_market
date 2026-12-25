@@ -3,12 +3,16 @@
 module AverageCrossesHelper
   def cross_state_text(index)
     t("average_crosses.state.#{index.last_cross.golden ? 'golden' : 'death'}_html",
-      cross: l(index.last_cross.date, format: :session), date: l(index.as_of, format: :session),
-      gap: cross_gap_text(index.gap.abs))
+      cross: l(index.last_cross.date, format: :session))
   end
 
-  def cross_now_text(cross, live)
-    t("average_crosses.now.#{cross}#{'_so_far' if live.moving?}", date: l(live.date, format: :session))
+  def cross_now_text(cross, gap)
+    t("average_crosses.now.#{cross}#{'_so_far' if gap.moving?}", date: l(gap.date, format: :session))
+  end
+
+  def cross_gap_now_text(gap)
+    t("average_crosses.now.#{gap.size.positive? ? 'above' : 'below'}", gap: cross_gap_text(gap.size.abs),
+                                                                       as_of: as_of_text(gap))
   end
 
   def cross_summary_texts(index)

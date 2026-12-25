@@ -3,15 +3,14 @@
 module Statistics
   # The main figure of each page about the history of an index, side by side.
   class IndexPage
-    SOURCES = { records: RecordHighs::IndexPage, streaks: Streaks::IndexPage, extremes: Extremes::IndexPage,
+    SOURCES = { streaks: Streaks::IndexPage, extremes: Extremes::IndexPage,
                 bear_markets: BearMarkets::IndexPage, months: CalendarMonths::IndexPage,
                 holding_periods: HoldingPeriods::IndexPage }.freeze
 
     # A source is nil until it has enough prices for the index.
-    Index = Data.define(:name, :symbol, :year_to_date, :volatility, *SOURCES.keys) do
+    Index = Data.define(:name, :symbol, :volatility, *SOURCES.keys) do
       delegate :last_date, to: :streaks
 
-      def current_run = streaks.units.fetch(:day).current
       def longest_run(direction) = streaks.units.fetch(:day).public_send(direction).first
       def extreme(period, side) = (extremes.periods.fetch(period).public_send(side).first if extremes)
     end
@@ -28,18 +27,15 @@ module Statistics
 
     def last_date = indexes.map(&:last_date).max
 
+    def standings(now) = Standings.new(locale: @locale).at(now)
+
     private
 
     def pages = @pages ||= SOURCES.transform_values { |page| page.build(locale: @locale) }
 
     def build_index(name, symbol, date)
       details = pages.transform_values { |page| page.indexes.find { |index| index.symbol == symbol } }
-      Index.new(name: name, symbol: symbol, year_to_date: year_to_date(symbol), volatility: volatility(symbol, date),
-                **details)
-    end
-
-    def year_to_date(symbol)
-      Assets::GroupReturnsService.call(symbols: [symbol]).rows.first&.returns&.fetch(:year_to_date)
+      Index.new(name: name, symbol: symbol, volatility: volatility(symbol, date), **details)
     end
 
     def volatility(symbol, date)

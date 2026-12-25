@@ -14,19 +14,21 @@ module StatisticsHelper
 
   def since_year(date) = date ? t("statistics.since", year: date.year) : "—"
 
-  def record_gap_cell(records)
-    change_cell(records&.below_record) { statistic_date(records.record_on, :day) }
+  def record_gap_cell(standing)
+    change_cell(standing.from_record) { statistic_date(standing.record.date, :day) }
   end
 
   # An unchanged close ends a run without starting one.
-  def current_run_cell(run)
+  def current_run_cell(standing)
+    run = standing.current_run
     return statistic_cell(t("statistics.unchanged")) if run.nil?
 
     count = t("statistics.#{run.rising? ? 'rises' : 'falls'}", count: run.length)
-    statistic_cell(count) { article_gap(run.change) }
+    up_to = statistic_date(run.last_date, :day) if run.last_date != standing.last_date
+    statistic_cell(count) { [article_gap(run.change), up_to].compact.join(" ") }
   end
 
-  def year_to_date_cell(index) = change_cell(index.year_to_date) { index.last_date.year }
+  def year_to_date_cell(so_far) = change_cell(so_far&.change) { so_far.date.year }
   def volatility_cell(volatility) = statistic_cell(volatility && article_percent(volatility, signed: false))
   def extreme_cell(move, period) = change_cell(move&.change) { statistic_date(move.date, period) }
 

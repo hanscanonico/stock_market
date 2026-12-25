@@ -12,7 +12,7 @@ module Assets
     BASE_MONTHS = 12
 
     Horizon = Data.define(:after_record, :after_any_day)
-    Result = Data.define(:counted_from, :last_date, :last_close, :record_on, :record_close, :total, :sessions, :by_year,
+    Result = Data.define(:counted_from, :last_date, :record_on, :record_close, :total, :sessions, :by_year,
                          :longest_wait, :horizons)
 
     def initialize(symbol:)
@@ -31,7 +31,7 @@ module Assets
       records = @dates ? record_indexes : []
       return if records.empty?
 
-      Result.new(counted_from: @dates[counted_days.begin], last_date: @dates.last, last_close: @closes.last,
+      Result.new(counted_from: @dates[counted_days.begin], last_date: @dates.last,
                  record_on: @dates[records.last], record_close: @closes[records.last], total: records.size,
                  sessions: counted_days.size, by_year: records.map { |index| @dates[index].year }.tally,
                  longest_wait: longest_wait(records),

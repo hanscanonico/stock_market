@@ -79,6 +79,13 @@ class LiveQuotesController < ApplicationController
     answer_with(@now)
   end
 
+  # The key figures of the indexes, side by side.
+  def statistics
+    @standings = Statistics::Standings.new
+    @now = LiveQuotes::IndexesNow.new(@standings.symbols)
+    answer_with(@now)
+  end
+
   # Where the day in progress would stand among the largest moves of a stock.
   def record_days
     @page = RecordDays::ShowPage.build(symbol: params.expect(:symbol))

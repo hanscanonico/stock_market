@@ -1,6 +1,6 @@
 <% set_seo(title: t("statistics.seo.title"), description: t("statistics.seo.description"), canonical: statistics_path) %>
 
-<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_statistics_path)) do %>
   <h1 class="text-2xl font-bold"><%= t("statistics.title") %></h1>
   <p class="mt-4"><%= t("statistics.intro") %></p>
   <% if @page.indexes.any? %>
@@ -9,17 +9,11 @@
       <%= render "live_quotes/index_now", index: index, now: @now %>
     <% end %>
 
-    <%= render layout: "table", locals: { key: "now", indexes: @page.indexes } do %>
-      <tbody>
-        <%= statistics_line("record_gap", record_highs_path, @page.indexes) { |index| record_gap_cell(index.records) } %>
-        <%= statistics_line("current_run", streaks_path, @page.indexes) { |index| current_run_cell(index.current_run) } %>
-        <%= statistics_line("year_to_date", markets_path, @page.indexes) { |index| year_to_date_cell(index) } %>
-        <%= statistics_line("volatility", volatilities_path, @page.indexes) { |index| volatility_cell(index.volatility) } %>
-      </tbody>
-    <% end %>
+    <div id="statistics_now"><%= render "now", standings: @page.standings(@now) %></div>
 
     <%= render layout: "table", locals: { key: "history", indexes: @page.indexes } do %>
       <tbody>
+        <%= statistics_line("volatility", volatilities_path, @page.indexes) { |index| volatility_cell(index.volatility) } %>
         <%= statistics_line("bear_markets", bear_markets_path, @page.indexes) { |index| bear_markets_cell(index.bear_markets) } %>
         <%= statistics_line("ten_years", holding_periods_path, @page.indexes) { |index| ten_years_cell(index.holding_periods) } %>
       </tbody>

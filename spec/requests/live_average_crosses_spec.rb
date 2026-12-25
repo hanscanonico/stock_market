@@ -33,7 +33,7 @@ RSpec.describe "The golden cross page at the current prices" do
 
     page = response.parsed_body
     expect(page.at_css("[id^=index_now_]").text.squish).to start_with("101.00 Close Dec 22, 2026")
-    expect(page.at_css("[id^=study_now_]").text).to be_blank
+    expect(page.at_css("[id^=study_now_]").text.squish).to eq("The 50-day average is 0.1% above the 200-day average, at the close of Dec 22, 2026.")
     expect(page.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/averages")
     expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])
   end
@@ -48,17 +48,27 @@ RSpec.describe "The golden cross page at the current prices" do
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
   end
 
-  it "says nothing of a price that leaves the averages in their order" do
+  it "says how far apart a price leaves the averages without a cross", :aggregate_failures do
     seed(101)
     quote(90.1)
+    expect(crosses).to eq(["The 50-day average is less than 0.1% above the 200-day average, at the current price."])
 
-    expect(crosses).to eq([""])
+    quote(202.0)
+    expect(crosses).to eq(["The 50-day average is 1.7% above the 200-day average, at the current price."])
+  end
+
+  it "says the same of a fast average below the slow one, in French" do
+    seed(99)
+    quote(50.0)
+
+    expect(crosses(live_index_study_path("averages", locale: :fr)).sole)
+      .to match(/\ALa moyenne à 50 jours est inférieure de 0,9\s% à la moyenne à 200 jours, au cours actuel\.\z/)
   end
 
   it "doesn't count the last close as that of a new day", :aggregate_failures do
     seed(98, closes: ([100] * 250) + ([104] * 60) + ([98] * 25))
     get "/golden-death-crosses"
-    expect(response.parsed_body.at_css("[id^=study_now_]").text).to be_blank
+    expect(response.parsed_body.at_css("[id^=study_now_]").text).to include("above the 200-day average, at the close of Dec 22, 2026.")
 
     quote(98.0)
     expect(crosses.sole).to include("a death cross if the session ends there")
@@ -69,7 +79,7 @@ RSpec.describe "The golden cross page at the current prices" do
     travel_to(Time.utc(2026, 12, 24, 17))
     publish(live_quote("^GSPC", price: 89.9, previous_close: 95.0))
 
-    expect(crosses).to eq([""])
+    expect(crosses.sole).to end_with("above the 200-day average, at the close of Dec 22, 2026.")
   end
 
   it "shows a golden cross in French as the page opens" do
@@ -94,7 +104,7 @@ RSpec.describe "The golden cross page at the current prices" do
     quote(89.9)
     get "/golden-death-crosses"
 
-    expect(response.parsed_body.at_css("[id^=study_now_]").text).to be_blank
+    expect(response.parsed_body.at_css("[id^=study_now_]").text).to include("below the 200-day average, at the close of Dec 23, 2026.")
     expect(response.body).to include("The last cross was a death cross, on Dec 23, 2026.")
   end
 
