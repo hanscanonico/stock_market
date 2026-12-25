@@ -28,7 +28,6 @@ RSpec.describe "The returns of a group at current prices" do
   def html = response.parsed_body
   def cells(rows) = rows.map { |row| row.css(".instrument-name span:first-child, td").map { it.text.squish } }
   def table = cells(html.css(".group-returns tbody tr"))
-  def price_header = html.at_css("th.asset-table-price").text.squish
 
   def refresh(path = "/live-markets/cac-40-stocks")
     get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -117,7 +116,7 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("OR.PA", price: 126.0, at: Time.utc(2026, 12, 23, 16, 35)), paris("RNO.PA", price: 114.0, at: Time.utc(2026, 12, 23, 16, 35)))
     get "/cac-40-stocks"
 
-    expect(price_header).to eq("Price Close Dec 23")
+    expect(price_headers).to eq(["Price Close Dec 23"])
     expect(table.map { |row| row.first(3) }).to eq([["L'Oréal S.A.", "€126.00 +5.00%", "+26.0%"], ["Renault S.A.", "€114.00 −5.00%", "−28.8%"]])
   end
 
@@ -125,7 +124,7 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("OR.PA", price: 61.0, previous_close: 60.0))
     get "/cac-40-stocks"
 
-    expect(price_header).to eq("Price Close Dec 22")
+    expect(price_headers).to eq(["Price Close Dec 22"])
     expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 +20.00%", "+20.0%"])
   end
 

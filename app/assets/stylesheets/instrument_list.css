@@ -33,13 +33,10 @@
 .instrument-list thead th { vertical-align: top; }
 
 .instrument-list thead .asset-table-price-date {
+  display: inline;
   color: inherit;
   font-weight: var(--font-weight-normal);
   white-space: nowrap;
-}
-
-@media (width > 68.75em) {
-  .instrument-list thead .asset-table-price-date { display: inline; }
 }
 
 .asset-table-year .day-line {
@@ -72,6 +69,8 @@ td.asset-table-year > span {
 
 /* The figures leave the name all the room they don't need. */
 @media (max-width: 68.75em) {
+  .instrument-list thead .asset-table-price-date { display: block; }
+
   .instrument-name {
     width: 100%;
   }

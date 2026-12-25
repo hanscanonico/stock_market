@@ -86,13 +86,13 @@ module LiveQuotesHelper
   # +text+ as it is for a price that stays on its last close: +live+ is nil.
   def listed_price(live, text, **) = live ? live_price(live, text: text, **) : text
 
-  # +close+ is the day of the prices that don't say theirs.
-  def price_header(close)
-    title = safe_join([t("assets.index.table.price"), close_date_tag(close)].compact, " ")
+  # +noted+ is the day of the prices that don't say theirs.
+  def price_header(noted)
+    title = safe_join([t("assets.index.table.price"), close_date_tag(noted)].compact, " ")
     tag.th(title, scope: "col", class: "asset-table-price")
   end
 
-  # Left out on the day that the header gives. An open page sends that day back as it was, whatever has closed since.
+  # Left out on the day that the header gives.
   def close_date_tag(date, noted: nil)
     tag.span(listed_close(date), class: "asset-table-price-date") unless date.nil? || date.to_s == noted.to_s
   end

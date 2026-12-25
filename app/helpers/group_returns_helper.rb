@@ -16,15 +16,11 @@ module GroupReturnsHelper
     [t("live_quotes.list_note"), t("group_returns.order", date: date)].join(" ")
   end
 
-  # The day for the header of the prices. +stored+ is that of the closes the page was worked out from.
-  def common_close(now, rows, stored) = now ? now.common_close(rows, stored) : stored
-  def page_close(page) = common_close(page.now, page.rows, page.session_date)
-
   def live_group_attributes(page)
     return {} unless page.now
 
-    live_quotes_attributes("live_group_returns",
-                           live_group_returns_path(group: page.group, period: page.period, noted: page_close(page)))
+    path = live_group_returns_path(group: page.group, period: page.period, noted: page.common_close)
+    live_quotes_attributes("live_group_returns", path)
   end
 
   def group_row_id(row) = "#{row.symbol.parameterize(separator: '_')}_row"

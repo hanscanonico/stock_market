@@ -30,4 +30,7 @@ RSpec.shared_context "with live quotes" do
   def live_week(symbol, points) = LiveQuotes::Week.new(symbol: symbol, points: points, fetched_at: Time.current)
 
   def publish(*quotes, asked: quotes.map(&:symbol)) = LiveQuotes::Board.write(quotes, asked: asked)
+
+  # In the header of each list of the page, or of the one in +section+: the day that its prices closed on.
+  def price_headers(section = nil) = response.parsed_body.css("#{section} th.asset-table-price").map { it.text.squish }
 end

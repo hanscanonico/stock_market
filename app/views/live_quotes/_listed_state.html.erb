@@ -1,0 +1,6 @@
+<%# locals: (now:, symbol:, closed_on:, noted:) %>
+<% if (live = now&.price_of(symbol)) %>
+  <%= render "live_quotes/price_state", live: live, noted: noted %>
+<% elsif now %>
+  <%= close_date_tag(closed_on, noted: noted) %>
+<% end %>

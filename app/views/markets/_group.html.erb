@@ -1,4 +1,4 @@
-<% close = page.now&.common_close(group) %>
+<% noted = page.now&.common_close(group) %>
 <section id="<%= group.key %>">
   <h2 class="text-lg font-semibold"><%= t("markets.groups.#{group.key}.title") %></h2>
   <p class="text-muted text-sm mt-1 mb-3">
@@ -11,7 +11,7 @@
         <tr>
           <th scope="col"><%= t("assets.index.table.name") %></th>
           <% if page.now %>
-            <%= price_header(close) %>
+            <%= price_header(noted) %>
           <% elsif !group.funds? %>
             <th scope="col" class="asset-table-price"><%= t("markets.level") %></th>
           <% end %>
@@ -19,7 +19,7 @@
         </tr>
       </thead>
       <tbody id="<%= group.key %>_rows">
-        <%= render partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: page.now, precision: page.precision, noted: close } %>
+        <%= render partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: page.now, precision: page.precision, noted: noted } %>
       </tbody>
     </table>
   </div>

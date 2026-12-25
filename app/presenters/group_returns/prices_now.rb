@@ -33,7 +33,7 @@ module GroupReturns
     end
 
     # The day that most of +rows+ closed on, those without a newer price on +stored+.
-    def common_close(rows, stored)
+    def common_close(rows, stored = @session_date)
       LiveQuotes::PriceList.common_day(rows.map { |row| (live = price_of(row.symbol)) ? live.closed_on : stored })
     end
 

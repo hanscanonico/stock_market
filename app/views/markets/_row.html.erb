@@ -4,11 +4,7 @@
   <% if now || !group.funds? %>
     <td class="asset-table-price">
       <%= market_level(group, row) %>
-      <% if (live = now&.price_of(row.symbol)) %>
-        <%= render "live_quotes/price_state", live: live, noted: noted %>
-      <% elsif now %>
-        <%= close_date_tag(row.last_date, noted: noted) %>
-      <% end %>
+      <%= render "live_quotes/listed_state", now: now, symbol: row.symbol, closed_on: row.last_date, noted: noted %>
     </td>
   <% end %>
   <td class="asset-table-change">

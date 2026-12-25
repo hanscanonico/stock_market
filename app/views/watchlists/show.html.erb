@@ -16,7 +16,7 @@
     <p class="text-muted text-sm mb-3"><%= list_price_note(@list) %> <%= t("assets.index.small_charts") %> <%= render "live_quotes/pause" %></p>
     <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list, noted: @list.common_close)) do %>
       <table class="assets-table">
-        <%= render "assets/asset_table_header", close: @list.common_close %>
+        <%= render "assets/asset_table_header", noted: @list.common_close %>
         <tbody>
           <% @watchlist_items.zip(@list.prices) do |item, live| %>
             <%= render "assets/asset_row", live: live, list: @list, item_id: item.id %>

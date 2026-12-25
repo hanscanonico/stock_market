@@ -1,3 +1,4 @@
+<% noted = group.common_close %>
 <section id="<%= group.key %>">
   <h2 class="text-lg font-semibold"><%= t("current_markets.groups.#{group.key}.title") %></h2>
   <p class="text-muted text-sm mt-1 mb-3">
@@ -9,12 +10,12 @@
       <thead>
         <tr>
           <th scope="col"><%= t("assets.index.table.name") %></th>
-          <%= price_header(group.common_close) %>
+          <%= price_header(noted) %>
           <th scope="col" class="asset-table-change"><%= t("markets.change") %></th>
         </tr>
       </thead>
       <tbody id="<%= group.key %>_rows">
-        <%= render partial: "current_markets/row", collection: group.prices, as: :live, locals: { noted: group.common_close } %>
+        <%= render partial: "current_markets/row", collection: group.prices, as: :live, locals: { noted: noted } %>
       </tbody>
     </table>
   </div>

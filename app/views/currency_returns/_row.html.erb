@@ -3,7 +3,7 @@
   <%= render "shared/instrument_name", **name_lines(row), href: instrument_path(row.symbol, display_currency: page.code), rel: "nofollow" %>
   <td class="asset-table-price">
     <%= listed_price(page.now&.price_of(row.symbol), article_money(row.price, page.code, precision: 2), "data-price-converted": row.price) %>
-    <%= render "group_returns/price_state", page: page, symbol: row.symbol, noted: noted %>
+    <%= render "live_quotes/listed_state", now: page.now, symbol: row.symbol, closed_on: page.session_date, noted: noted %>
   </td>
   <% row.returns.each do |period, change| %>
     <td class="asset-table-return">

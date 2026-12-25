@@ -29,7 +29,6 @@ RSpec.describe "Live prices in lists" do
   end
 
   def main_text = response.parsed_body.at_css("main").text.squish
-  def price_header = response.parsed_body.at_css("th.asset-table-price").text.squish
   def next_answer = updates(response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"])
 
   def followed_symbols
@@ -48,7 +47,7 @@ RSpec.describe "Live prices in lists" do
 
       expect(rows).to eq([["AAPL", "$102.50 Live", "▲ +2.50%"], ["MSFT", "$97.00 Delayed", "▼ -3.00%"],
                           ["NVDA", "$101.00 Close Dec 23", "▲ +1.00%"], ["TSLA", "$100.00 Close Dec 22", "▲ +1.50%"]])
-      expect(price_header).to eq("Price")
+      expect(price_headers).to eq(["Price"])
       expect(followed_symbols).to eq(%w[AAPL MSFT NVDA TSLA])
       expect(response.body).to include("Prices follow the markets while they are open.")
     end
@@ -81,7 +80,7 @@ RSpec.describe "Live prices in lists" do
     it "keeps daily closes once ranked by their change", :aggregate_failures do
       get "/instruments?sort=rises"
 
-      expect(price_header).to eq("Price Close Dec 22")
+      expect(price_headers).to eq(["Price Close Dec 22"])
       expect(rows.map(&:second)).to all(eq("$100.00"))
       expect(followed_symbols).to be_nil
       expect(response.body).to include("Prices are daily closes")
@@ -91,7 +90,7 @@ RSpec.describe "Live prices in lists" do
       Flipper.disable(:live_quotes)
       get "/instruments"
 
-      expect(price_header).to eq("Price Close Dec 22")
+      expect(price_headers).to eq(["Price Close Dec 22"])
       expect(rows.map(&:second)).to all(eq("$100.00"))
       expect(followed_symbols).to be_nil
       expect(response.body).to include("Prices are daily closes")
@@ -107,7 +106,7 @@ RSpec.describe "Live prices in lists" do
       publish(live_quote("AAPL", price: 102.5))
       get "/fr/instruments"
 
-      expect(price_header).to eq("Prix Clôture 22 déc.")
+      expect(price_headers).to eq(["Prix Clôture 22 déc."])
       expect(rows.map(&:second)).to eq(["102,50 $ En direct", "100,00 $", "100,00 $", "100,00 $"])
     end
 
@@ -116,7 +115,7 @@ RSpec.describe "Live prices in lists" do
       publish(*%w[AAPL MSFT NVDA].map { |symbol| closed(symbol, 101.0) })
       get "/instruments"
 
-      expect(price_header).to eq("Price Close Dec 23")
+      expect(price_headers).to eq(["Price Close Dec 23"])
       expect(rows.map(&:second)).to eq(["$101.00", "$101.00", "$101.00", "$100.00 Close Dec 22"])
     end
 

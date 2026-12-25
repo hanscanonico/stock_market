@@ -15,7 +15,7 @@
           <%= t("ready_screens.#{@page.key}.count", count: @page.total) %>
           <span id="new_matches_link"><%= new_matches_link(@page.new_matches) %></span>
         </p>
-        <%= render "matches", rows: @page.rows, screen: @page.screen, values_now: @page.values_now, close: @page.list.common_close %>
+        <%= render "matches", rows: @page.rows, screen: @page.screen, values_now: @page.values_now, noted: @page.list.common_close %>
       <% end %>
       <% if @page.new_matches.symbols.any? %>
         <section class="screener-new-matches mt-6" id="new_matches"><%= render "new_matches", page: @page %></section>
