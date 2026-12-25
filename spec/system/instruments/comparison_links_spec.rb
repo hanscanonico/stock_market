@@ -17,7 +17,7 @@ RSpec.describe "Comparison links on an instrument page" do
   it "leads from a stock to the popular pairs we can compare it in", :aggregate_failures do
     visit "/instruments/NVDA"
 
-    expect(links).to eq(["NVDA vs AMD", "Compare with another stock or ETF"])
+    expect(links).to eq(["NVDA vs AMD", "Ranking: Magnificent Seven stocks", "Ranking: Semiconductor stocks", "Compare with another stock or ETF"])
     click_link "NVDA vs AMD"
     expect(page).to have_current_path("/compare/nvda-vs-amd")
   end
@@ -35,6 +35,22 @@ RSpec.describe "Comparison links on an instrument page" do
     click_link "Comparer avec une autre action ou un autre ETF"
     expect(page).to have_current_path("/fr/compare?first=ZTS")
     expect(page).to have_select("first", selected: "ZTS — Zoetis Inc.")
+  end
+
+  it "leads to the ranking of the stock's group, and the ranking back to the stock", :aggregate_failures do
+    visit "/fr/instruments/AMD"
+    find("a", text: /\AClassement.: Actions des semi-conducteurs\z/).click
+
+    expect(page).to have_current_path("/fr/stocks/semiconductors")
+    click_link "NVIDIA Corporation"
+    expect(page).to have_current_path("/fr/instruments/NVDA")
+  end
+
+  it "names no group for a stock that has none" do
+    seed_asset_values(create(:stock, symbol: "KO", name: "Coca-Cola", currency: "USD"), dates) { { open: 100, close: 100 } }
+    visit "/instruments/KO"
+
+    expect(links).to eq(["Compare with another stock or ETF"])
   end
 
   it "offers nothing for an instrument the comparison leaves out", :aggregate_failures do

@@ -173,6 +173,8 @@ module Assets
       @popular_pairs ||= Comparisons::Pair.popular_with(asset.symbol)
     end
 
+    def stock_groups = StockGroup.with(asset.symbol)
+
     def peers = @peers ||= asset.asset_peers.closest_first.includes(:peer).to_a
 
     def related_instruments
