@@ -13,9 +13,6 @@ en:
     llms_txt:
       title: "US stocks by industry and theme"
       description: "Which US industries are doing well: groups of stocks, from semiconductors and banks to space and crypto, ranked by the median return of their stocks, with the current prices of each stock."
-    leaders:
-      one: "%{symbols} and %{count} more"
-      other: "%{symbols} and %{count} more"
     seo:
       title: "US Stocks by Industry: AI, Chips, Banks, Space, Crypto and More"
       description: "US industries ranked by the median return of their stocks, from semiconductors and banks to space and crypto, with the stocks of each and their prices today."

@@ -41,7 +41,8 @@ module Sitemaps
     class << self
       # { path => what the sitemap says of it }
       def entries(newest_bar_dates)
-        histories.merge(stock_groups(newest_bar_dates),
+        histories.merge(asset_groups("/stocks", StockGroup, newest_bar_dates),
+                        asset_groups("/etfs", EtfGroup, newest_bar_dates),
                         of_assets("best-and-worst-days", RecordDays.all, newest_bar_dates),
                         of_assets("drawdowns", Drawdowns::ShowPage.stocks, newest_bar_dates))
       end
@@ -54,11 +55,11 @@ module Sitemaps
         end
       end
 
-      def stock_groups(newest_bar_dates)
-        dates = StockGroup.all.to_h do |group|
-          ["/stocks/#{group.slug}", newest_bar_dates.values_at(*group.symbols).compact.max]
+      def asset_groups(path, groups, newest_bar_dates)
+        dates = groups.all.to_h do |group|
+          ["#{path}/#{group.slug}", newest_bar_dates.values_at(*group.symbols).compact.max]
         end.compact
-        { "/stocks" => dates.values.max, **dates }.transform_values do |date|
+        { path => dates.values.max, **dates }.transform_values do |date|
           { priority: "0.8", changefreq: "daily", lastmod: date }
         end
       end

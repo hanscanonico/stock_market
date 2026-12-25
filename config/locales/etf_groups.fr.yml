@@ -1,0 +1,66 @@
+fr:
+  etf_groups:
+    nav: "ETF américains par type"
+    back: "← ETF américains par type"
+    title: "ETF cotés aux États-Unis, par type"
+    intro: "Où en sont les ETF de dividendes, de croissance, obligataires, d'or et les autres, d'après la performance médiane de chaque type : la moitié de ses fonds a fait mieux, l'autre moitié moins bien."
+    group: "Type"
+    method: "Les performances comprennent les dividendes, avant impôts, et les frais d'un fonds sont déjà dans son prix. Celles sur 5 et 10 ans sont cumulées, pas annuelles. Un tiret signifie que moins de %{count} fonds de ce type existaient au départ. Les risques sont très différents d'un type à l'autre."
+    groups_ahead:
+      zero: "le fonds médian d'aucun de ces %{total} types n'a battu le S&P 500"
+      one: "le fonds médian de %{count} de ces %{total} types a battu le S&P 500"
+      other: "le fonds médian de %{count} de ces %{total} types a battu le S&P 500"
+    llms_txt:
+      title: "ETF américains par type"
+      description: "Les ETF cotés aux États-Unis par type, des dividendes, de la croissance et des actions décotées aux obligations, aux actions internationales et à l'or : le prix actuel de chaque fonds et sa performance cette année et sur 1, 5 et 10 ans, dividendes compris."
+    seo:
+      title: "ETF américains par type : dividendes, croissance, obligations, or"
+      description: "Les ETF de dividendes, de croissance, internationaux, obligataires et d'or classés par performance cette année et sur 1, 5 et 10 ans, dividendes compris."
+    show:
+      title: "%{name} aujourd'hui"
+      seo:
+        title: "%{name} : prix et performances %{year}"
+        description: "%{leaders} : prix du jour, variation, et performances en %{year}, sur 1, 5 et 10 ans, dividendes compris, face au S&P 500."
+      method: "Nous choisissons à la main, parmi les fonds cotés aux États-Unis que nous suivons, ceux de ce type (vérifié le %{date}) : la liste n'est pas complète. Les performances comprennent les dividendes, avant impôts, et les frais d'un fonds sont déjà dans son prix. Celles sur 5 et 10 ans sont cumulées, pas annuelles. Un tiret signifie que le fonds est plus récent."
+      others: "Autres types"
+    ahead:
+      zero: "aucun de ces %{total} fonds n'a battu le S&P 500"
+      one: "%{count} de ces %{total} fonds a battu le S&P 500"
+      other: "%{count} de ces %{total} fonds ont battu le S&P 500"
+    summary:
+      year_to_date: "Depuis le début de %{year}, %{ahead}, dont la performance est de %{benchmark}."
+      year: "En un an, %{ahead}, dont la performance est de %{benchmark}."
+      five_years: "En cinq ans, %{ahead}, dont la performance est de %{benchmark}."
+      ten_years: "En dix ans, %{ahead}, dont la performance est de %{benchmark}."
+    median: "Leur performance médiane est de %{median}."
+    groups:
+      us_market:
+        name: "ETF du marché américain"
+        members: "Des fonds qui détiennent tout le marché américain des actions ou ses grandes entreprises : le S&P 500, le Dow Jones, le Russell 1000 et d'autres."
+      growth:
+        name: "ETF d'actions de croissance"
+        members: "Des fonds qui détiennent les entreprises américaines dont les ventes et les bénéfices augmentent le plus vite. Les fonds du Nasdaq-100, QQQ et QQQM, y sont aussi : ils n'ont pas cette règle, mais détiennent beaucoup des mêmes entreprises."
+      value:
+        name: "ETF d'actions décotées (value)"
+        members: "Des fonds qui détiennent les entreprises américaines dont les actions sont bon marché par rapport à ce qu'elles gagnent ou possèdent."
+      dividend:
+        name: "ETF de dividendes"
+        members: "Des fonds qui choisissent des entreprises pour les dividendes qu'elles versent ou augmentent. JEPI et JEPQ, qui vendent des options sur leur indice, distribuent ce qu'elles rapportent."
+      small_and_mid_caps:
+        name: "ETF de petites et moyennes entreprises"
+        members: "Des fonds qui détiennent des entreprises américaines de petite et de moyenne taille."
+      international:
+        name: "ETF d'actions internationales"
+        members: "Des fonds qui détiennent des entreprises situées hors des États-Unis, dans des pays développés, émergents ou les deux. VT et ACWI couvrent le monde entier, États-Unis compris."
+      technology:
+        name: "ETF technologiques"
+        members: "Des fonds qui détiennent des entreprises de la technologie et des semi-conducteurs, et ceux d'ARK sur l'innovation, la finance numérique et la génétique."
+      bonds:
+        name: "ETF obligataires"
+        members: "Des fonds qui détiennent de la dette : obligations de l'État américain, d'entreprises, de villes et d'États américains ou d'autres pays, ou paquets de crédits immobiliers ou de prêts à des entreprises."
+      treasuries:
+        name: "ETF d'obligations d'État américaines"
+        members: "Des fonds qui ne détiennent que de la dette de l'État américain, des bons de quelques mois, SGOV et BIL, aux obligations de plus de 20 ans, TLT."
+      gold_and_commodities:
+        name: "ETF d'or, de matières premières et de bitcoin"
+        members: "Des fonds qui suivent le prix de l'or, de l'argent, du pétrole ou du bitcoin. Ils ne détiennent aucune entreprise et ne versent pas de dividende."

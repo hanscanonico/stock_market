@@ -1,0 +1,34 @@
+<% set_seo(title: t("#{@page.scope}.seo.title"), description: t("#{@page.scope}.seo.description"), canonical: polymorphic_path(@page.groups)) %>
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold"><%= t("#{@page.scope}.title") %></h1>
+  <p class="mt-2"><%= t("#{@page.scope}.intro") %></p>
+  <% if @page.summary? %>
+    <p class="mt-4">
+      <%= t("#{@page.scope}.summary.#{@page.period}", year: @page.year, ahead: t("#{@page.scope}.groups_ahead", count: @page.ahead, total: @page.compared), benchmark: group_percent(@page.benchmark, @page.period)) %>
+    </p>
+  <% end %>
+  <% if @page.session_date %>
+    <p class="text-muted text-sm mt-4"><%= t("group_returns.session", date: l(@page.session_date, format: :session)) %></p>
+  <% end %>
+
+  <div class="assets-table-container stock-list group-returns mt-4">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th scope="col" class="asset-table-name"><%= t("#{@page.scope}.group") %></th>
+          <% @page.class::PERIODS.each do |period| %>
+            <%= group_period_header(period, @page) %>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <%= render partial: "asset_groups/row", collection: @page.rows, as: :row %>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="text-muted text-sm mt-6">
+    <%= t("#{@page.scope}.method", count: @page.class::FEWEST) %>
+    <%= t("performers.past") %>
+  </p>
+</div>

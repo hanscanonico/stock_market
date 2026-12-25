@@ -24,6 +24,8 @@ RSpec.describe "French tool and support pages" do
     "/sp-500-sectors" => "/fr/sp-500-sectors",
     "/stocks" => "/fr/stocks",
     "/stocks/semiconductors" => "/fr/stocks/semiconductors",
+    "/etfs" => "/fr/etfs",
+    "/etfs/dividend" => "/fr/etfs/dividend",
     "/most-volatile-stocks" => "/fr/most-volatile-stocks",
     "/us-stocks-in-euros" => "/fr/us-stocks-in-euros",
     "/biggest-stock-moves" => "/fr/biggest-stock-moves",

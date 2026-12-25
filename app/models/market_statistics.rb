@@ -9,6 +9,7 @@ module MarketStatistics
       "/most-volatile-stocks" => "volatilities",
       "/biggest-stock-moves" => "stock_moves",
       "/largest-etfs" => "largest_etfs",
+      "/etfs" => "etf_groups",
       "/sp-500-sectors" => "sectors",
       "/stocks" => "stock_groups",
       "/cac-40-stocks" => "cac40_stocks",
