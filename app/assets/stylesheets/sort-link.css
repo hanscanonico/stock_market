@@ -14,7 +14,3 @@
 [aria-sort$="ending"] .sort-link {
   color: var(--ink);
 }
-
-.sort-mark {
-  letter-spacing: 0;
-}

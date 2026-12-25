@@ -100,7 +100,7 @@ RSpec.describe "Comparisons" do
     it "stand apart from the figures of the last close, each with its own date", :aggregate_failures do
       get "/compare/nvda-vs-amd"
 
-      expect(rows(0)).to eq([["Price", "$200.00 Close Dec 21, 2026", "$102.50 Live"],
+      expect(rows(0)).to eq([["Price", "$200.00 Close Dec 21", "$102.50 Live"],
                              ["Since the previous close", "▼ -1.50%", "▲ +2.50%"]])
       expect(rows(1).first(2)).to match([["Figures at the close of Dec 21, 2026, total return with dividends reinvested."],
                                          ["Close", /\A\$1\d\d\.\d\d\z/, /\A\$1\d\d\.\d\d\z/]])
@@ -115,7 +115,7 @@ RSpec.describe "Comparisons" do
       Asset.find_by!(symbol: "NVDA").update!(current_price: 999)
       get "/compare/late-vs-nvda"
 
-      expect(rows(0).first.last).to eq("$999.00 Close Dec 21, 2026")
+      expect(rows(0).first.last).to eq("$999.00 Close Dec 21")
       expect(rows(1).second.last).not_to eq("$999.00")
       expect(html.text).to include("The returns of both end on Dec 18, 2026, the last session the two have in common.")
 
@@ -133,7 +133,7 @@ RSpec.describe "Comparisons" do
       Flipper.disable(:live_quotes)
       get "/compare/nvda-vs-amd"
 
-      expect(rows(0).first).to include("$200.00 Close Dec 21, 2026")
+      expect(rows(0).first).to include("$200.00 Close Dec 21")
       expect(html.at_css("#live_list")).to be_nil
       expect(html.at_css("#pair_chart").element_children).to be_empty
     end

@@ -45,7 +45,7 @@ RSpec.describe "Live prices in lists" do
       get "/instruments"
 
       expect(rows).to eq([["AAPL", "$102.50 Live", "▲ +2.50%"], ["MSFT", "$97.00 Delayed", "▼ -3.00%"],
-                          ["NVDA", "$101.00 Close Dec 23, 2026", "▲ +1.00%"], ["TSLA", "$100.00 Close Dec 22, 2026", "▲ +1.50%"]])
+                          ["NVDA", "$101.00 Close Dec 23", "▲ +1.00%"], ["TSLA", "$100.00 Close Dec 22", "▲ +1.50%"]])
       expect(followed_symbols).to eq(%w[AAPL MSFT NVDA TSLA])
       expect(response.body).to include("Prices follow the markets while they are open.")
     end
@@ -53,7 +53,7 @@ RSpec.describe "Live prices in lists" do
     it "keeps daily closes once ranked by their change", :aggregate_failures do
       get "/instruments?sort=rises"
 
-      expect(rows.map(&:second)).to all(eq("$100.00 Close Dec 22, 2026"))
+      expect(rows.map(&:second)).to all(eq("$100.00 Close Dec 22"))
       expect(followed_symbols).to be_nil
       expect(response.body).to include("Prices are daily closes")
     end
@@ -62,7 +62,7 @@ RSpec.describe "Live prices in lists" do
       Flipper.disable(:live_quotes)
       get "/instruments"
 
-      expect(rows.map(&:second)).to all(eq("$100.00 Close Dec 22, 2026"))
+      expect(rows.map(&:second)).to all(eq("$100.00 Close Dec 22"))
       expect(followed_symbols).to be_nil
       expect(response.body).to include("Prices are daily closes")
     end
@@ -76,7 +76,7 @@ RSpec.describe "Live prices in lists" do
     get "/watchlist"
 
     expect(rows.map { |symbol, price, _| [symbol, price] })
-      .to eq([["TSLA", "$100.00 Close Dec 22, 2026"], ["AAPL", "$102.50 Live"]])
+      .to eq([["TSLA", "$100.00 Close Dec 22"], ["AAPL", "$102.50 Live"]])
     expect(followed_symbols).to eq(%w[TSLA AAPL])
   end
 
@@ -142,7 +142,7 @@ RSpec.describe "Live prices in lists" do
       apple.update!(current_price: 104.5, current_price_date: Date.new(2026, 12, 23), daily_change_percent: 4.5)
 
       expect(updates("/live-prices?symbols=AAPL"))
-        .to eq("live_price_asset_#{apple.id}" => "$104.50 Close Dec 23, 2026", "live_change_asset_#{apple.id}" => "▲ +4.50%")
+        .to eq("live_price_asset_#{apple.id}" => "$104.50 Close Dec 23", "live_change_asset_#{apple.id}" => "▲ +4.50%")
 
       travel 1.hour
       expect(updates("/live-prices?symbols=AAPL")).to be_empty
@@ -158,7 +158,7 @@ RSpec.describe "Live prices in lists" do
         travel 1.hour
         instance_exec(&without_a_price)
 
-        expect(updates("/live-prices?symbols=AAPL").values).to eq(["$100.00 Close Dec 22, 2026", "▲ +1.50%"])
+        expect(updates("/live-prices?symbols=AAPL").values).to eq(["$100.00 Close Dec 22", "▲ +1.50%"])
       end
     end
 
@@ -167,7 +167,7 @@ RSpec.describe "Live prices in lists" do
       expect(updates("/live-prices?symbols=AAPL,TSLA")).to be_empty
 
       publish(live_quote("TSLA"))
-      expect(updates("/live-prices?symbols=AAPL,TSLA").values).to contain_exactly("$100.00 Close Dec 22, 2026", "▲ +1.50%", "$110.00 Live", "▲ +10.00%")
+      expect(updates("/live-prices?symbols=AAPL,TSLA").values).to contain_exactly("$100.00 Close Dec 22", "▲ +1.50%", "$110.00 Live", "▲ +10.00%")
     end
 
     it "is asked for again at once if prices came during the request", :aggregate_failures do
@@ -221,7 +221,7 @@ RSpec.describe "Live prices in lists" do
         publish(live_quote("AAPL", price: 102.5, at: closing, opens_at: closing - 6.5.hours, closes_at: closing,
                                    extended: extended_hours(:after, price: 101.5, at: 5.hours.ago)))
 
-        expect(updates("/live-prices?symbols=AAPL").values.first).to eq("$102.50 Close Dec 23, 2026")
+        expect(updates("/live-prices?symbols=AAPL").values.first).to eq("$102.50 Close Dec 23")
       end
 
       it "leaves half an hour later, as it may have moved, and the closing price stays", :aggregate_failures do
@@ -230,7 +230,7 @@ RSpec.describe "Live prices in lists" do
 
         travel 2.minutes
         get "/"
-        expect(rows.first).to eq(["AAPL", "$102.50 Close Dec 23, 2026", "▲ +2.50%"])
+        expect(rows.first).to eq(["AAPL", "$102.50 Close Dec 23", "▲ +2.50%"])
       end
 
       it "stays if it was the last one of the evening" do
@@ -263,7 +263,7 @@ RSpec.describe "Live prices in lists" do
       it "stays out of a list that only follows the session, which waits longer", :aggregate_failures do
         travel 51.seconds
 
-        expect(updates("/live-prices?symbols=AAPL&extended_hours=false").values.first).to eq("$102.50 Close Dec 23, 2026")
+        expect(updates("/live-prices?symbols=AAPL&extended_hours=false").values.first).to eq("$102.50 Close Dec 23")
         expect(RefreshLiveQuotesJob).not_to have_been_enqueued
         expect(response.headers["X-Next-Update"]).to eq("300")
       end

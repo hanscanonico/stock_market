@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Assets" do
+  include ActiveSupport::Testing::TimeHelpers
+
   describe "GET /instruments/:symbol" do
     let(:asset) { create(:stock, symbol: "EA", name: "Electronic Arts Inc.") }
 
@@ -74,6 +76,7 @@ RSpec.describe "Assets" do
   describe "GET /instruments" do
     context "with a priced asset" do
       before do
+        travel_to(Time.utc(2026, 8, 11, 12))
         asset = create(:stock, symbol: "EA", name: "Electronic Arts Inc.")
         create(:stock_value, asset: asset, date: Date.new(2026, 8, 10), open: 200.0, close: 209.7)
       end
@@ -82,7 +85,7 @@ RSpec.describe "Assets" do
         get instruments_path
 
         page = response.parsed_body
-        expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10, 2026")
+        expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10")
         expect(page.at_css(".assets-table-note").text.squish)
           .to eq("Prices are daily closes and may be delayed.")
       end
@@ -91,7 +94,7 @@ RSpec.describe "Assets" do
         get "/fr/instruments"
 
         page = response.parsed_body
-        expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août 2026")
+        expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août")
         expect(page.at_css(".assets-table-note").text.squish)
           .to eq("Les prix sont des clôtures quotidiennes, possiblement différées.")
       end

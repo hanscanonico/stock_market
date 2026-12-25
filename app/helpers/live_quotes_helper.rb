@@ -73,7 +73,13 @@ module LiveQuotesHelper
     return t("live_quotes.status.#{shown_status(live.status)}") if live.moving?
     return "#{t('live_quotes.futures')} #{signed_change(live.extended_change)}" if live.extended_today&.futures?
 
-    t("live_quotes.status.daily", date: l(live.date, format: t("live_quotes.short_date")))
+    listed_close(live.date)
+  end
+
+  # The year is only worth its room if it isn't this one.
+  def listed_close(date)
+    format = date.year == Date.current.year ? t("live_quotes.short_date") : t("live_quotes.short_date_and_year")
+    t("live_quotes.status.daily", date: l(date, format: format))
   end
 
   # +localized+ for the pages that write their figures the way of the reader's language, unlike the lists.

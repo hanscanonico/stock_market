@@ -97,7 +97,7 @@ RSpec.describe "CAC 40 stocks" do
         emulate_width(320)
         visit "/fr/cac-40-stocks"
 
-        expect(page).to have_css("tbody .asset-table-price", text: "Clôture 18 décembre 2026", minimum: 2)
+        expect(page).to have_css("tbody .asset-table-price", text: "Clôture 18 déc.", minimum: 2)
         expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.group-returns'))")).to eq(0)
         gaps = page.evaluate_script(<<~JS)
           [...document.querySelectorAll(".group-returns tbody tr")].map((row) =>

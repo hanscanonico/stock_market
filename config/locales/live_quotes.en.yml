@@ -8,7 +8,8 @@ en:
       daily: "Close %{date}"
     pause: "Pause updates"
     resume: "Resume updates"
-    short_date: "%b %-d"
+    short_date: "%b %-d"
+    short_date_and_year: "%b %-d, %Y"
     tab:
       live: "%{price} %{change} %{name}"
       delayed: "%{price} %{change} %{name} (delayed)"

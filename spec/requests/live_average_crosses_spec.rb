@@ -39,7 +39,7 @@ RSpec.describe "The golden cross page at the current prices" do
     get "/golden-death-crosses", headers: { "Sec-Fetch-Dest" => "document" }
 
     page = response.parsed_body
-    expect(page.at_css("[id^=index_now_]").text.squish).to start_with("101.00 Close Dec 22, 2026")
+    expect(page.at_css("[id^=index_now_]").text.squish).to start_with("101.00 Close Dec 22")
     expect(page.at_css("[id^=study_now_] p").text.squish).to eq("The 50-day average is 0.1% above the 200-day average, at the close of Dec 22, 2026.")
     expect(page.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/averages")
     expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])

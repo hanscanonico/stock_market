@@ -39,7 +39,7 @@ RSpec.describe "Price alerts" do
     it "asks for the price of the asset it is about as the form opens", :aggregate_failures do
       get new_price_alert_path(asset_id: apple.id), headers: { "Sec-Fetch-Dest" => "document" }
 
-      expect(page_text).to include("Apple Inc. $341.00 Close Dec 22, 2026")
+      expect(page_text).to include("Apple Inc. $341.00 Close Dec 22")
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([["AAPL"]])
     end
 
@@ -49,7 +49,7 @@ RSpec.describe "Price alerts" do
                                  extended: extended_hours(:after, price: 351.0, at: 1.minute.ago)))
       get new_price_alert_path(asset_id: apple.id)
 
-      expect(page_text).to include("$341.00 Close Dec 23, 2026")
+      expect(page_text).to include("$341.00 Close Dec 23")
       expect(page_text).not_to include("$351.00")
     end
 

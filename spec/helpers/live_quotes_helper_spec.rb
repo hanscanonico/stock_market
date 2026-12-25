@@ -3,7 +3,22 @@
 require "rails_helper"
 
 RSpec.describe LiveQuotesHelper do
+  include ActiveSupport::Testing::TimeHelpers
+
   include_context "with live quotes"
+
+  describe "#listed_close" do
+    it "gives the year of a close only if it isn't this one", :aggregate_failures do
+      travel_to(Time.utc(2027, 1, 1, 12))
+
+      expect(helper.listed_close(Date.new(2026, 12, 31))).to eq("Close Dec\u00A031,\u00A02026")
+      expect(helper.listed_close(Date.new(2027, 1, 1))).to eq("Close Jan\u00A01")
+      I18n.with_locale(:fr) do
+        expect(helper.listed_close(Date.new(2026, 12, 31))).to eq("Clôture 31\u00A0déc.\u00A02026")
+        expect(helper.listed_close(Date.new(2027, 1, 1))).to eq("Clôture 1er\u00A0janv.")
+      end
+    end
+  end
 
   describe "#tab_price" do
     def text(quote, asset)

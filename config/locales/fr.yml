@@ -214,7 +214,6 @@ fr:
 
   assets:
     index:
-      price_close: "Clôture %{date}"
       price_note: "Les prix sont des clôtures quotidiennes, possiblement différées."
       sort:
         symbol: "%{column}, ordre alphabétique"

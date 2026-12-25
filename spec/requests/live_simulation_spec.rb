@@ -54,8 +54,8 @@ RSpec.describe "A simulation at the current price" do
                                extended: extended_hours(:after, price: 230.0, at: 1.minute.ago)))
     simulate
 
-    expect(page_figures("simulation_final_price")).to eq(["$220.00 Close Dec 23, 2026"])
-    expect(update(followed)["simulation_final_price"]).to eq("$220.00 Close Dec 23, 2026")
+    expect(page_figures("simulation_final_price")).to eq(["$220.00 Close Dec 23"])
+    expect(update(followed)["simulation_final_price"]).to eq("$220.00 Close Dec 23")
   end
 
   it "asks for the prices as a browser opens the page" do
@@ -113,7 +113,7 @@ RSpec.describe "A simulation at the current price" do
   it "stays at the last close without a quote, and says which day it is" do
     simulate
 
-    expect(page_figures("simulation_final_price")).to eq(["$200.00 Close Dec 22, 2026"])
+    expect(page_figures("simulation_final_price")).to eq(["$200.00 Close Dec 22"])
   end
 
   it "rounds as the page does" do
@@ -134,7 +134,7 @@ RSpec.describe "A simulation at the current price" do
       simulate
       store(close: 220)
 
-      expect(update(followed)).to include("simulation_final_price" => "$220.00 Close Dec 23, 2026",
+      expect(update(followed)).to include("simulation_final_price" => "$220.00 Close Dec 23",
                                           "simulation_figures" => a_string_including("Final Value $550.00"))
     end
 
@@ -178,7 +178,7 @@ RSpec.describe "A simulation at the current price" do
     Flipper.disable(:live_quotes)
     simulate
 
-    expect(page_figures("simulation_final_price")).to eq(["$200.00 Close Dec 22, 2026"])
+    expect(page_figures("simulation_final_price")).to eq(["$200.00 Close Dec 22"])
     expect(followed).to be_nil
   end
 end

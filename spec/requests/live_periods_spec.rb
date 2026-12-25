@@ -120,7 +120,7 @@ RSpec.describe "Periods under way at the current prices" do
 
     page = response.parsed_body
     expect(page.at_css("[id^=study_now_]").text.squish).to eq("Q4 2026: +50.0%, at the close of Dec 22, 2026.")
-    expect(page.at_css("[id^=index_now_]").text.squish).to start_with("120.00 Close Dec 22, 2026")
+    expect(page.at_css("[id^=index_now_]").text.squish).to start_with("120.00 Close Dec 22")
     expect(page.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/quarters")
     expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])
   end

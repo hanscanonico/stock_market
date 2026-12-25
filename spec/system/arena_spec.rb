@@ -83,14 +83,14 @@ RSpec.describe "Alpha Arena" do
     expect(page).to have_css("thead th", count: 8)
     expect(blank_benchmark_columns).to eq(5)
     expect(page).to have_no_css("tr", text: "42.42%")
-    expect(page).to have_no_text("Avg Return")
+    expect(page).to have_no_text("Avg return")
 
     create(:arena_round, :on_record, agent: veteran, day: Date.current - 35, rank: 1, return_pct: 42.42)
     visit alpha_arena_path
     expect(page).to have_css("thead th", count: 9)
     expect(blank_benchmark_columns).to eq(6)
     expect(page).to have_css("tr", text: "42.42%", count: 1)
-    expect(page).to have_text("Avg Return appears once an agent has finished 5 full rounds")
+    expect(page).to have_text("Avg return appears once an agent has finished 5 full rounds")
   end
 
   it "shows a detailed transaction history on the agent page" do
@@ -270,7 +270,7 @@ RSpec.describe "Alpha Arena" do
     aggregate_failures do
       expect(page).to have_css(".assets-table thead th", count: 6)
       expect(blank_benchmark_columns).to eq(3)
-      expect(page).to have_no_text("Avg Return")
+      expect(page).to have_no_text("Avg return")
       expect(page).to have_css("tr", text: /Newcomer.*Joined on/m)
       expect(page).to have_no_css("tr", text: /Founder.*Joined on/m)
       expect(page).to have_text("Last finished round (1 Week), ")

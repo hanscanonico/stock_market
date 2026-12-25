@@ -329,10 +329,6 @@
     padding-inline: var(--space-1);
   }
 
-  .arena-compact .assets-table th {
-    letter-spacing: normal;
-  }
-
   .arena-period {
     min-width: 6.5rem;
   }
@@ -355,10 +351,7 @@
 
 .arena-singles tbody th {
   color: var(--ink);
-  font-family: var(--font-sans);
   font-size: var(--font-size-sm);
-  letter-spacing: normal;
-  text-transform: none;
 }
 
 .assets-table.arena-matrix th,

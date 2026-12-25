@@ -36,7 +36,7 @@ RSpec.describe "The pages of big days at the current prices" do
       get path, headers: { "Sec-Fetch-Dest" => "document" }
 
       page = response.parsed_body
-      expect(page.at_css("[id^=index_now_]").text.squish).to include("Close Dec 22, 2026")
+      expect(page.at_css("[id^=index_now_]").text.squish).to include("Close Dec 22")
       expect(page.at_css("[id^=study_now_]").text).to be_blank
       expect(page.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/#{study}")
       expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])

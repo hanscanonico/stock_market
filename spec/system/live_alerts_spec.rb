@@ -30,7 +30,7 @@ RSpec.describe "Current prices beside alerts", :js do
 
   it "follow the asset in each of its alerts, and stay after a pause", :aggregate_failures do
     visit indicator_alerts_path
-    alerts.each { |alert| expect(row(alert)).to have_text("$129.00").and have_text("Close Dec 22, 2026") }
+    alerts.each { |alert| expect(row(alert)).to have_text("$129.00").and have_text("Close Dec 22") }
 
     publish(live_quote("AAPL", price: 135.45, previous_close: 129.0))
     come_back_to_the_page
