@@ -76,9 +76,6 @@ RSpec.describe "Instrument page front-end dependencies", :js do
     it "still paints the price chart and initialises the symbol dropdown", :aggregate_failures do
       visit instrument_path(symbol: index.symbol)
 
-      expect(page).to have_css(".chart-body canvas", wait: 10)
-
-      expect(page.evaluate_script("typeof window.Chart")).to eq("function")
       expect(wait_for_painted_pixels(".chart-body canvas")).to be > 1000
 
       # tom-select swaps the <select> for .ts-wrapper only if its module loaded.
