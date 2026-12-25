@@ -5,12 +5,10 @@ module GroupReturns
   module CurrentPrices
     def group = self.class::GROUP
 
-    # Nil from January 1 to the first closes of the year: the returns stay as the last one ended.
     def now
       return @now if defined?(@now)
 
-      followed = LiveQuotes::Board.enabled? && session_date&.year == Date.current.year
-      @now = (PricesNow.new(rows: result.rows, session_date: session_date) if followed)
+      @now = PricesNow.build(rows: followed_rows, session_date: session_date)
     end
 
     # In the order of the last closes, so that no row moves under a reader's eyes as prices come.
@@ -25,6 +23,8 @@ module GroupReturns
 
     private
 
+    # The first ones come first, if they are too many to follow them all.
+    def followed_rows = ranked(result.rows)
     def priced_rows = @priced_rows ||= now ? result.rows.map { |row| now.carried(row) } : super
   end
 end

@@ -25,7 +25,7 @@ fr:
     none_rose: "Aucune action n'a monté sur cette période."
     none_fell: "Aucune action n'a baissé sur cette période."
     see_all: "Voir les meilleures et les pires performances de l'année"
-    method: "Les classements portent sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché. Une action entrée en bourse après le début d'une période n'y figure pas. Beaucoup d'actions sont suivies parce qu'elles pèsent lourd en bourse ou s'échangent beaucoup aujourd'hui, ce qui avantage celles qui ont monté. Chaque évolution va de la dernière clôture au premier jour de la période, ou avant, à la clôture ci-dessus, ajustée des divisions et des dividendes : elle comprend donc les dividendes réinvestis."
+    method: "Les classements portent sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché. Une action entrée en bourse après le début d'une période n'y figure pas. Beaucoup d'actions sont suivies parce qu'elles pèsent lourd en bourse ou s'échangent beaucoup aujourd'hui, ce qui avantage celles qui ont monté. Chaque évolution va de la dernière clôture au premier jour de la période, ou avant, au prix affiché, ajusté des divisions et des dividendes : elle comprend donc les dividendes réinvestis."
     period_page:
       seo_title: "Les 20 meilleures actions américaines en %{period}, et les 20 pires"
       seo_description: "Les actions américaines qui ont le plus monté et le plus baissé en %{period}, dividendes compris, et la comparaison avec le S&P 500."

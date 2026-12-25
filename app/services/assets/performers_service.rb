@@ -39,9 +39,9 @@ module Assets
       PERIODS.map do |key, label|
         movers = movers_since(start_of(key, label))
         Period.new(key: key, compared: movers.size,
-                   best: movers.select { |mover| mover.change_percent.positive? }
+                   best: movers.select { |mover| mover.change_percent.round(1).positive? }
                                .min_by(@limit) { |mover| [-mover.change_percent, mover.symbol] },
-                   worst: movers.select { |mover| mover.change_percent.negative? }
+                   worst: movers.select { |mover| mover.change_percent.round(1).negative? }
                                 .min_by(@limit) { |mover| [mover.change_percent, mover.symbol] })
       end
     end
@@ -62,7 +62,7 @@ module Assets
 
         change = PriceChange.new(first_price: close, last_price: stock.current_price).percent_change
         MoversService::Mover.new(symbol: stock.symbol, name: stock.processed_name, price: stock.current_price,
-                                 change_percent: change.round(1))
+                                 change_percent: change)
       end
     end
 

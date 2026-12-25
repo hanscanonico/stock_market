@@ -36,18 +36,18 @@ RSpec.describe Assets::PerformersService do
     strip = Assets::ReturnsStripService.call(asset: stock, today: today).to_h { |cell| [cell[:label], cell[:value]&.round(1)] }
 
     described_class::PERIODS.each do |key, label|
-      expect(period(key).best.first.change_percent).to eq(strip.fetch(label))
+      expect(period(key).best.first.change_percent.round(1)).to eq(strip.fetch(label))
     end
   end
 
-  it "ranks by size, then by symbol, and leaves unchanged stocks out of both lists", :aggregate_failures do
-    { "UPB" => 110.0, "UPA" => 110.0, "TOP" => 150.0, "FLAT" => 100.0, "LOWB" => 90.0, "LOWA" => 90.0, "END" => 50.0 }
+  it "ranks by size, then by symbol, and leaves the stocks shown at 0.0% out of both lists", :aggregate_failures do
+    { "UPB" => 110.0, "UPA" => 110.0, "TOP" => 150.0, "FLAT" => 100.0, "HAIR" => 100.04, "DIP" => 99.96, "LOWB" => 90.0, "LOWA" => 90.0, "END" => 50.0 }
       .each { |symbol, now| stock_with(symbol, now: now) }
 
     expect(period(:year).best.map(&:symbol)).to eq(%w[TOP UPA UPB])
     expect(period(:year).worst.map(&:symbol)).to eq(%w[END LOWA LOWB])
     expect(period(:year, limit: 2).best.map(&:symbol)).to eq(%w[TOP UPA])
-    expect(period(:year, limit: 2).compared).to eq(7)
+    expect(period(:year, limit: 2).compared).to eq(9)
   end
 
   it "leaves a stock out of the periods that began before it traded", :aggregate_failures do

@@ -3,11 +3,18 @@
 module GroupReturns
   # Carries the returns of a group from its last closes to the current prices.
   class PricesNow
-    # +session_date+ is that of the rows' closes, which a stock can have left behind before the others.
+    # Nil from January 1 to the first closes of the year: the returns stay as the last one ended.
+    def self.build(rows:, session_date:)
+      followed = LiveQuotes::Board.enabled? && session_date&.year == Date.current.year
+      new(rows: rows, session_date: session_date) if followed
+    end
+
+    # The first +rows+ are those it follows, if they are many. +session_date+ is that of their closes, which a stock can
+    # have left behind before the others.
     def initialize(rows:, session_date:)
       @session_date = session_date
       @assets = Asset.where(symbol: rows.map(&:symbol)).index_by(&:symbol)
-      @list = LiveQuotes::PriceList.new(@assets.values, extended_hours: false)
+      @list = LiveQuotes::PriceList.new(@assets.values_at(*rows.map(&:symbol).uniq).compact, extended_hours: false)
       newer = @list.prices.select { |live| live.quoted? ? live.ahead_of_closes? : live.date > session_date }
       @prices = newer.index_by { |live| live.asset.symbol }
     end
@@ -29,16 +36,22 @@ module GroupReturns
     def same_day? = @list.symbols.map { |symbol| price_of(symbol)&.date }.uniq.size < 2
 
     def carried(row)
-      return row unless (price = price_of(row.symbol)&.price&.to_f)
+      return row unless price_of(row.symbol)
 
-      growth = price / row.price
-      row.with(price: price, returns: row.returns.transform_values do |change|
-        ((100 + change) * growth) - 100 if change
-      end)
+      returns = row.returns.transform_values { |change| return_now(row, change) if change }
+      row.with(price: price_now(row), returns: returns)
     end
 
-    # With a price on its way, the page keeps the figures it shows until it comes.
-    def known?(symbol) = known_symbols.include?(symbol)
+    def price_now(row) = price_of(row.symbol)&.price&.to_f || row.price
+
+    # +change+ ends at the close of the row.
+    def return_now(row, change)
+      price_of(row.symbol) ? ((100 + change) * (price_now(row) / row.price)) - 100 : change
+    end
+
+    # With a price on its way, the page keeps the figures it shows until it comes. An asset that isn't followed
+    # goes back to its close: it may have been the day before.
+    def known?(symbol) = known_symbols.include?(symbol) || @list.symbols.exclude?(symbol)
     def complete? = known_symbols.size == @list.symbols.size
 
     private

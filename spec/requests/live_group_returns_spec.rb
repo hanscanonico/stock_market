@@ -258,6 +258,43 @@ RSpec.describe "The returns of a group at current prices" do
     end
   end
 
+  context "with the largest ETFs" do
+    before do
+      stub_const("LiveQuotes::PriceList::MOST", 2)
+      { "VOO" => 100, "GLD" => 80, "TLT" => 125, "^SP500TR" => 96 }.each do |symbol, start|
+        seed(symbol, symbol, { Date.new(2025, 12, 31) => start }, type: symbol.start_with?("^") ? :index : :etf, currency: "USD")
+      end
+      publish(live_quote("GLD", price: 132.0, previous_close: 120.0), live_quote("VOO", price: 126.0, previous_close: 120.0),
+              live_quote("TLT", price: 60.0, previous_close: 120.0))
+    end
+
+    it "follows the first funds, and compares them all at the last closes", :aggregate_failures do
+      get "/largest-etfs"
+
+      expect(table).to eq([["GLD (GLD)", "$132.00 +10.00% Live", "+65.0%", "—", "—", "—"],
+                           ["VOO (VOO)", "$126.00 +5.00% Live", "+26.0%", "—", "—", "—"],
+                           ["TLT (TLT)", "$120.00 −4.00% Close Dec 22", "−4.0%", "—", "—", "—"]])
+      expect(html.at_css("#group_summary").text.squish).to start_with("Since the start of 2026, 1 of 3 funds has beaten the S&P 500, whose return is +25.0%.")
+        .and end_with("These figures are those of the close of Dec 22, 2026.")
+      expect(html.at_css("main").text).to include(I18n.t("group_returns.ex_dividend"))
+    end
+
+    it "asks for the prices of the first funds only" do
+      travel 2.minutes
+      get "/largest-etfs?period=year_to_date", headers: { "Sec-Fetch-Dest" => "document" }
+
+      expect(RefreshLiveQuotesJob).to have_been_enqueued.with(%w[GLD VOO], day: false).once
+    end
+
+    it "refreshes the funds it follows, and takes the others back to their close", :aggregate_failures do
+      refresh("/live-markets/largest-etfs?period=year_to_date")
+
+      expect(refreshed.keys).to eq(%w[group_summary gld_row voo_row tlt_row])
+      expect(refreshed_row("voo_row")).to eq(["VOO (VOO)", "$126.00 +5.00% Live", "+26.0%", "—", "—", "—"])
+      expect(refreshed["group_summary"]).to include("1 of 3 funds").and include("close of Dec 22, 2026")
+    end
+  end
+
   context "with the current prices switched off" do
     before { Flipper.disable(:live_quotes) }
 
