@@ -14,6 +14,7 @@
   text-align: center;
   max-width: 480px;
   width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .support-icon {
@@ -81,8 +82,5 @@
 
   .support-card { padding-inline: var(--space-3); }
 
-  .support-email-btn {
-    padding-inline: var(--space-2);
-    white-space: normal;
-  }
+  .support-email-btn { padding-inline: var(--space-2); }
 }

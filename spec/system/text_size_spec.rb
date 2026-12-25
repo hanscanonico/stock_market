@@ -74,14 +74,16 @@ RSpec.describe "A larger text size chosen in the browser", :js do
   context "with a text twice as large" do
     before { choose_text_size(32) }
 
-    # The page itself, controls past its edge, and buttons that cut their text.
+    # The page itself, controls past its edge, buttons that cut their text, and titles that cut a word.
     def misfits
       evaluate_script(<<~JS)
         (() => {
           const { scrollWidth, clientWidth } = document.documentElement
-          const names = [...document.querySelectorAll(".navbar-toggle, .date-inputs input, .btn")]
-            .filter((control) => control.getBoundingClientRect().right > clientWidth || control.scrollWidth > control.clientWidth)
-            .map((control) => control.className)
+          const titles = [...document.querySelectorAll("main :is(h1, h2, h3)")]
+          titles.forEach((title) => { title.style.overflowWrap = "normal" })
+          const names = [...titles, ...document.querySelectorAll(".navbar-toggle, .date-inputs input, .btn")]
+            .filter((part) => part.getBoundingClientRect().right > clientWidth || part.scrollWidth > part.clientWidth)
+            .map((part) => part.textContent.trim() || part.className)
           return scrollWidth > clientWidth ? [`${scrollWidth - clientWidth} pixels`, ...names] : names
         })()
       JS
