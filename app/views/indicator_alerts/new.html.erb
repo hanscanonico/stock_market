@@ -6,6 +6,6 @@
     <p class="mb-4"><%= t("alerts.new.filled_in", condition: alert_condition_summary(@indicator_alert)) %></p>
   <% end %>
   <%= render "shared/alert_in_use", alert: @indicator_alert %>
-  <%= render "form", indicator_alert: @indicator_alert, alertable_configs: @alertable_configs,
+  <%= render "form", indicator_alert: @indicator_alert, preview: @preview, alertable_configs: @alertable_configs,
                      chosen_right_operand: @chosen_right_operand %>
 </div>

@@ -1,0 +1,2 @@
+<%= render template: "live_quotes/list" %>
+<%= turbo_stream.update "alert_preview_now", alert_values_now(@preview.values_now) %>

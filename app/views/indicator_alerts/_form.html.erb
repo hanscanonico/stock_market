@@ -1,5 +1,7 @@
 <%= form_with model: indicator_alert, class: "alert-form", data: {
-      controller: "indicator-alert",
+      controller: "indicator-alert form-preview",
+      form_preview_url_value: preview_indicator_alerts_path,
+      action: "input->form-preview#refresh change->form-preview#refresh",
       indicator_alert_saved_period_value: indicator_alert.period,
       indicator_alert_saved_output_value: indicator_alert.output,
       indicator_alert_saved_compare_period_value: indicator_alert.compare_period,
@@ -27,6 +29,8 @@
                threshold: indicator_alert.threshold,
                compare_kind: indicator_alert.compare_kind
              } %>
+
+  <%= turbo_frame_tag("alert_preview", data: { form_preview_target: "frame" }) { render "preview", preview: preview } %>
 
   <div class="mb-4" data-indicator-alert-target="sessionField">
     <label class="flex items-center gap-2">

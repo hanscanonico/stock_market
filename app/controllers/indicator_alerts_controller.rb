@@ -25,6 +25,12 @@ class IndicatorAlertsController < ApplicationController
   def new
     @indicator_alert = IndicatorAlert.new(prefilled_params)
     @alertable_configs = alertable_configs
+    @preview = IndicatorAlerts::Preview.build(@indicator_alert)
+  end
+
+  # Of the form as it is being filled in.
+  def preview
+    @preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params))
   end
 
   def create
@@ -36,6 +42,7 @@ class IndicatorAlertsController < ApplicationController
     else
       @alertable_configs = alertable_configs
       @chosen_right_operand = params[:right_operand_type]
+      @preview = IndicatorAlerts::Preview.build(@indicator_alert)
       render :new, status: :unprocessable_content, formats: :html
     end
   end

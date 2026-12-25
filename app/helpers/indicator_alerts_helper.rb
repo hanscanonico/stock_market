@@ -21,6 +21,11 @@ module IndicatorAlertsHelper
     live_list_attributes(list, url: live_alerts_path(options))
   end
 
+  def live_alert_preview_attributes(preview)
+    condition = preview.alert.attributes.slice("asset_id", *ScreenerCriteria.attribute_names).compact_blank
+    live_list_attributes(preview.list, url: live_alert_preview_path(condition))
+  end
+
   # Ends as the refresh of a list looks for it, and stays the alert's own.
   def alert_live_id(alert, figure) = "#{dom_id(alert)}_#{dom_id(alert.asset, figure)}"
 
@@ -55,6 +60,12 @@ module IndicatorAlertsHelper
   # Of a price that is not a close yet. Nothing for an alert that needs more than a price.
   def alert_values_now(line)
     t("alert_values.now", sides: sides_beside_the_price(line)) if line
+  end
+
+  def alert_past_year(past_year)
+    since, last = [past_year.since, past_year.dates.last].map { |date| date && l(date, format: :session) }
+    closes = since ? t("alert_values.preview.since", date: since) : t("alert_values.preview.year")
+    t("alert_values.preview.times", count: past_year.dates.size, closes: closes, date: last)
   end
 
   # The day an alert went off, or the price if that was during the session.

@@ -15,7 +15,7 @@ class LiveQuotesController < ApplicationController
   GROUPS = [Cac40Stocks::IndexPage, Sectors::IndexPage].index_by { |page| page::GROUP }.freeze
 
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
-  before_action :members_only, only: :alerts
+  before_action :members_only, only: %i[alerts alert_preview]
 
   def show
     asset = Asset.find_by!(symbol: params.expect(:symbol))
@@ -43,6 +43,14 @@ class LiveQuotesController < ApplicationController
     @list = asked_list(extended_hours: false)
     @alerts = current_user.indicator_alerts.includes(:asset).where(id: params.expect(:alerts).split(","))
     @values_now = IndicatorAlerts::ValuesNow.build(alerts: @alerts, list: @list)
+    answer_with(@list)
+  end
+
+  # The indicators of an alert still being filled in, at the newest price.
+  def alert_preview
+    alert = IndicatorAlert.new(params.permit(:asset_id, *ScreenerCriteria.attribute_names.map(&:to_sym)))
+    @preview = IndicatorAlerts::Preview.build(alert)
+    @list = @preview.list
     answer_with(@list)
   end
 

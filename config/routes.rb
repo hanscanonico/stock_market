@@ -80,6 +80,7 @@ Rails.application.routes.draw do
     get "live-markets", to: "live_quotes#markets", as: :live_markets, defaults: { format: :turbo_stream }
     get "live-prices", to: "live_quotes#list", as: :live_prices, defaults: { format: :turbo_stream }
     get "live-alerts", to: "live_quotes#alerts", as: :live_alerts, defaults: { format: :turbo_stream }
+    get "live-alerts/preview", to: "live_quotes#alert_preview", as: :live_alert_preview, defaults: { format: :turbo_stream }
     get "live-screen", to: "live_quotes#screen", as: :live_screen, defaults: { format: :turbo_stream }
     get "live-screens", to: "live_quotes#ready_screens", as: :live_ready_screens, defaults: { format: :turbo_stream }
     get "live-screen/:slug", to: "live_quotes#ready_screen", as: :live_ready_screen, defaults: { format: :turbo_stream },
@@ -206,6 +207,7 @@ Rails.application.routes.draw do
   resources :indicator_alerts, only: %i[index new create destroy] do
     collection do
       get :asset_options
+      get :preview
     end
     member do
       patch :toggle
