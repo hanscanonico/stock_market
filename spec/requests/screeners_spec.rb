@@ -197,6 +197,15 @@ RSpec.describe "Screeners" do
       get response.parsed_body.at_xpath("//a[text()='Symbol']")[:href]
       expect([symbols, active_header]).to eq([["AAA"], ["Symbol"]])
     end
+
+    { "symbol" => "Symbol", "name" => "Name", "value" => "Value", "current_price" => "Price" }.each do |sort, heading|
+      it "marks the heading of the order by #{sort}, and no other" do
+        get screeners_path, params: { indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above", threshold: "1", sort: sort }
+
+        sorted = response.parsed_body.css("th[aria-sort]")
+        expect(sorted.map { |th| [th["aria-sort"], th.css("a[aria-current=true]").text] }).to eq([["ascending", heading]])
+      end
+    end
   end
 
   describe "GET /screeners for an empty watchlist" do

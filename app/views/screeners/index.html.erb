@@ -12,7 +12,7 @@
   </div>
 
   <% if @screener.accessible? %>
-    <div class="screener-layout">
+    <div class="screener-layout" data-controller="chosen-order">
       <div class="screener-form-panel">
         <%= render "form", screener: @screener %>
       </div>

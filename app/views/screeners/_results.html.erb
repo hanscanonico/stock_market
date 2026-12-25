@@ -18,14 +18,14 @@
         <table class="assets-table">
           <thead>
             <tr>
-              <th scope="col">
+              <%= sorted_heading(screener, "symbol", "name") do %>
                 <span class="flex flex-wrap gap-2">
                   <%= sort_header_link(t("screener.results.table.symbol"), "symbol", screener) %>
                   <%= sort_header_link(t("screener.results.table.name"), "name", screener) %>
                 </span>
-              </th>
-              <th scope="col" class="screen-value"><%= sort_header_link(t("screener.results.table.value"), "value", screener) %></th>
-              <th scope="col" class="asset-table-price"><%= sort_header_link(t("screener.results.table.price"), "current_price", screener) %></th>
+              <% end %>
+              <%= sorted_heading(screener, "value", class: "screen-value") { sort_header_link(t("screener.results.table.value"), "value", screener) } %>
+              <%= sorted_heading(screener, "current_price", class: "asset-table-price") { sort_header_link(t("screener.results.table.price"), "current_price", screener) } %>
               <th scope="col" class="asset-table-change"><%= t("assets.index.table.day") %></th>
             </tr>
           </thead>
