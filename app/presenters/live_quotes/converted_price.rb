@@ -13,11 +13,9 @@ module LiveQuotes
 
     # nil if the price is in those currencies already or isn't money, or if either is too old to go with the other.
     def self.for(live, chosen: nil)
-      asset = live.asset
-      currency = currency_for(asset, chosen)
-      return if currency.nil? || IN_MONEY.exclude?(asset.category) || !recent?(live.price, live.date)
+      return if IN_MONEY.exclude?(live.asset.category) || !recent?(live.price, live.date)
 
-      pair, inverted = Assets::ForeignExchange.pair_between(from: asset.currency, to: currency)
+      currency, (pair, inverted) = currency_and_pair(live.asset.currency, chosen)
       return if pair.nil?
 
       quote = Board.read([pair.asset.symbol])[pair.asset.symbol]
@@ -26,12 +24,15 @@ module LiveQuotes
       new(price: live.price, currency: currency, pair: pair, inverted: inverted, quote: quote)
     end
 
-    def self.currency_for(asset, chosen)
-      [chosen, CURRENCY.fetch(I18n.locale)].compact.find { it != asset.currency }
+    # A currency we have no pair for leaves that of the language, as the settings of the chart do.
+    def self.currency_and_pair(own, chosen)
+      [chosen, CURRENCY.fetch(I18n.locale)].compact.without(own)
+                                           .index_with { Assets::ForeignExchange.pair_between(from: own, to: it) }
+                                           .compact.first
     end
 
     def self.recent?(price, date) = price.to_f.positive? && date.present? && date >= Asset.stale_cutoff
-    private_class_method :currency_for, :recent?
+    private_class_method :currency_and_pair, :recent?
 
     def initialize(price:, currency:, pair:, inverted:, quote:)
       @price = price

@@ -103,6 +103,20 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
 
     def converted(price, rate) = have_css(".asset-price-local", exact_text: price).and(have_css(".asset-price-rate", exact_text: rate))
 
+    # Keeps the next live answer until releaseAnswer() is called.
+    def hold_next_answer
+      page.execute_script(<<~JS)
+        const ask = window.fetch
+        window.fetch = (url, options) => {
+          if (!String(url).includes("/live-quote")) return ask(url, options)
+
+          window.fetch = ask
+          return ask(url, options).then((response) => new Promise((resolve) => { window.releaseAnswer = () => resolve(response) }))
+        }
+        document.dispatchEvent(new Event("visibilitychange"))
+      JS
+    end
+
     # A request that shouldn't leave has had the time to.
     def live_addresses
       page.evaluate_async_script(<<~JS)
@@ -119,11 +133,41 @@ RSpec.describe "The price of an instrument in the currency of its reader" do
       expect(page).to converted("soit £171.25", "(£1 = $1.2500)")
     end
 
+    it "is in that currency from the first answer, for a share quoted long before the pound here", :aggregate_failures do
+      seed_asset_values(apple, (Date.new(2015, 1, 5)..Date.new(2025, 12, 1)).step(7).to_a) { { close: 100.0 } }
+      Asset.where(symbol: %w[EURUSD=X GBPUSD=X]).find_each do |pair|
+        seed_asset_values(pair, (Date.new(2025, 12, 1)..Date.new(2026, 12, 11)).select(&:on_weekday?)) { { close: 1.25 } }
+      end
+
+      ["", "&range=1y", "&range=1m"].each do |range|
+        visit "/fr/instruments/AAPL?display_currency=GBP#{range}"
+        expect(page).to converted("soit £171.25", "(£1 = $1.2500)"), range
+      end
+    end
+
     it "stays in that of the language if the one chosen is the instrument's own or unknown", :aggregate_failures do
       %w[USD XXX].each do |currency|
         visit "/fr/instruments/AAPL?display_currency=#{currency}"
         expect(page).to converted("soit €200.00", "(€1 = $1.0703)"), currency
       end
+    end
+
+    it "doesn't go back to the currency of an answer that comes late", :aggregate_failures, :js do
+      driven_by(:selenium_chrome_headless)
+      accept_cookie_consent
+      publish(live_quote("AAPL", price: 214.0, previous_close: 210.0), live_quote("GBPUSD=X", price: 1.25, previous_close: 1.24, zone: "UTC"))
+      visit "/instruments/AAPL"
+      expect(page).to have_css(".asset-price", text: "$214.00")
+      hold_next_answer
+
+      open_chart_settings
+      select "£ GBP", from: :display_currency
+      find_by_id("apply-period").click
+      expect(page).to converted("or £171.20", "(£1 = $1.2500)")
+
+      page.execute_script("window.releaseAnswer()")
+      expect(live_addresses.last).to end_with("?currency=GBP")
+      expect(page).to converted("or £171.20", "(£1 = $1.2500)")
     end
 
     it "follows a change of the settings, and keeps it with the next prices", :aggregate_failures, :js do

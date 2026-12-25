@@ -35,7 +35,8 @@ module Assets
 
     def convertible? = !asset.rate? && available_currencies.size > 1
 
-    def live_price = @live_price ||= LiveQuotes::InstrumentPrice.build(asset: asset, currency: chosen_currency)
+    # The currencies on offer depend on the dates of the chart, themselves counted from the newest price.
+    def live_price = @live_price ||= newest_price.in(chosen_currency)
 
     def currency_options
       options = available_currencies.map { |c| ["#{ApplicationHelper::CURRENCY_UNITS.fetch(c, c)} #{c}", c] }
@@ -199,8 +200,10 @@ module Assets
 
     private
 
+    def newest_price = @newest_price ||= LiveQuotes::InstrumentPrice.build(asset: asset)
+
     def open_on(range)
-      @range = ChartRange.new(range, returns: compared_returns || live_price.returns_strip)
+      @range = ChartRange.new(range, returns: compared_returns || newest_price.returns_strip)
       @window = @window.starting(@range.start_date) if @range.start_date
     end
 
