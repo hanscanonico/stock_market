@@ -26,8 +26,8 @@ RSpec.describe "Localized French URLs" do
       expect(html.at_css(".asset-about h2").text).to eq("À propos d'Exact Sciences Corp.")
     end
 
-    it "uses the French AI description as the meta description" do
-      expect(html.at_css('meta[name="description"]')["content"]).to eq("Exact Sciences fabrique des tests de dépistage.")
+    it "has its meta description in French" do
+      expect(html.at_css('meta[name="description"]')["content"]).to start_with("Le cours de l'action Exact Sciences Corp. aujourd'hui")
     end
 
     it "points the canonical at itself" do
@@ -70,7 +70,7 @@ RSpec.describe "Localized French URLs" do
       it "stays on the English URL without redirecting" do
         expect(response).to have_http_status(:ok)
         expect(html.at_css("html")["lang"]).to eq("en")
-        expect(html.at_css('meta[name="description"]')["content"]).to eq("Exact Sciences makes cancer screening tests.")
+        expect(html.at_css('meta[name="description"]')["content"]).to start_with("Exact Sciences Corp. stock price today")
       end
 
       it "offers the French version" do

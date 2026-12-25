@@ -4,7 +4,7 @@ module Assets
   class ShowPage
     extend Forwardable
 
-    SEO_DESCRIPTION_LENGTH = 155
+    SHORT_ABOUT = 155
     GUIDES_SHOWN = 4
     VOLUME_SHARE = 0.02
     DAYS_IN_PAGE = 400
@@ -181,10 +181,10 @@ module Assets
       @related_instruments ||= Assets::RelatedInstrumentsService.call(asset: asset)
     end
 
-    def seo_description
-      return about_text.squish.truncate(SEO_DESCRIPTION_LENGTH, separator: " ") if about_text
+    def search_texts = @search_texts ||= SearchTexts.new(asset, first_year: priced_between.first&.year)
 
-      I18n.t("seo.asset.description", name: asset.processed_name, symbol: asset.symbol)
+    def short_about
+      about_text ? about_text.squish.truncate(SHORT_ABOUT, separator: " ") : search_texts.description
     end
 
     def indicator_params = chart_params.slice(:start_date, :end_date, :display_currency)

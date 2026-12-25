@@ -8,8 +8,26 @@ fr:
       title: "Instruments financiers"
       description: "Parcourez actions, ETF, crypto, indices, forex, matières premières et taux d'intérêt, avec les prix actuels pendant l'ouverture des marchés."
     asset:
-      title: "%{name} (%{symbol}) - Prix et graphique"
-      description: "%{name} (%{symbol}) graphique des prix, données historiques et statistiques."
+      title:
+        stock: "Action %{name} (%{symbol}) : cours du jour"
+        etf: "ETF %{symbol} : cours du jour, %{name}"
+        index: "%{name} (%{symbol}) : cours du jour et graphique"
+        crypto: "%{name} (%{symbol}) : cours du jour et graphique"
+        commodity: "%{name} (%{symbol}) : cours du jour et graphique"
+        foreign_exchange: "%{symbol} : taux de change du jour, %{name}"
+        interest_rate: "%{name} (%{symbol}) : niveau du jour"
+        retired: "%{name} (%{symbol}) : historique du cours"
+        unpriced: "%{name} (%{symbol})"
+      description:
+        stock: "Le cours de l'action %{name} aujourd'hui, sa variation, son graphique et ses performances depuis %{year}. Alerte e-mail gratuite à votre prix."
+        etf: "Le cours de l'ETF %{symbol} aujourd'hui, sa variation, son graphique et ses performances depuis %{year}. Alerte e-mail gratuite à votre prix."
+        index: "%{name} : son niveau aujourd'hui, sa variation, son graphique et ses performances depuis %{year}. Alerte e-mail gratuite au niveau de votre choix."
+        crypto: "%{name} : son cours du jour en dollars, sa variation, son graphique et ses performances depuis %{year}. Alerte e-mail gratuite à votre prix."
+        commodity: "%{name} : son cours du jour, sa variation, son graphique et ses performances depuis %{year}. Alerte e-mail gratuite à votre prix."
+        foreign_exchange: "Le taux de change %{symbol} aujourd'hui, sa variation, son graphique et ses performances depuis %{year}. Alerte e-mail gratuite au taux de votre choix."
+        interest_rate: "%{name} : son niveau du jour, sa variation en points et son graphique depuis %{year}. Alerte e-mail gratuite au niveau de votre choix."
+        retired: "%{name} (%{symbol}) n'est plus coté. L'historique de son cours depuis %{year}, avec son graphique et ses performances."
+        unpriced: "%{name} (%{symbol}) : ses cours arrivent."
     investment_simulation:
       title: "Simulateur d'investissement programmé (DCA) : actions, ETF, crypto"
       description: "Combien auraient rapporté 200 € par mois investis en actions, en ETF ou en Bitcoin ? Calculez-le à partir des cours passés, dividendes réinvestis, et comparez deux actifs."
