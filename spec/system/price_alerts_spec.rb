@@ -98,6 +98,23 @@ RSpec.describe "Price alerts", :js do
     expect(another).to match_css(":focus")
   end
 
+  it "are followed by those on an indicator, whose row shows once that they went off", :aggregate_failures do
+    alert = create(:indicator_alert, user: user, asset: apple, repeat: false)
+    visit indicator_alerts_path
+    expect(page).to have_css("#indicator-alerts .badge", text: "ACTIVE")
+
+    alert.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: Date.current, value: 72))
+    come_back_to_the_page
+    expect(page).to have_css("#indicator-alerts .badge", text: "PAUSED")
+    expect(page).to have_css("#indicator-alerts .alert-row", text: "triggered less than a minute ago")
+
+    find_button("Resume").execute_script("this.focus()")
+    publish(live_quote("AAPL", price: 348.0, previous_close: 341.0, at: 2.minutes.from_now))
+    come_back_to_the_page
+    expect(page).to have_css("#indicator-alerts .alert-row", text: "$348.00")
+    expect(page).to have_css("#indicator-alerts button:focus", text: "Resume")
+  end
+
   it "show that one went off, if it did before a click on Pause", :aggregate_failures do
     alert = create(:price_alert, user: user, asset: apple, price: 345, armed_at: 1.hour.ago)
     visit indicator_alerts_path

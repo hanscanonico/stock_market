@@ -2,6 +2,10 @@
 <% @alerts.each do |alert| %>
   <%= turbo_stream.update alert_live_id(alert, :values_now), alert_values_now(@values_now.for(alert)) %>
 <% end %>
+<% @fired.each do |alert| %>
+  <%= turbo_stream.replace_all "##{dom_id(alert, :actions)}:not([data-gone-off-at='#{alert.last_triggered_at.to_i}'])",
+                               partial: "indicator_alerts/actions", locals: { indicator_alert: alert } %>
+<% end %>
 <% @waiting.each do |alert| %>
   <%= turbo_stream.update alert_live_id(alert, :condition), price_alert_waiting_for(alert, @list.price_of(alert.asset)) %>
 <% end %>

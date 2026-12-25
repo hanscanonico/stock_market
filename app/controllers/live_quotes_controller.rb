@@ -43,6 +43,7 @@ class LiveQuotesController < ApplicationController
     @list = asked_list(extended_hours: false)
     known = @list.known_prices.map(&:asset)
     @alerts = current_user.indicator_alerts.includes(:asset).where(id: params[:alerts].to_s.split(","), asset: known)
+    @fired = @alerts.select { it.last_triggered_at&.after?(1.day.ago) }
     @values_now = IndicatorAlerts::ValuesNow.build(alerts: @alerts, list: @list)
     read_price_alerts(known)
     answer_with(@list)
