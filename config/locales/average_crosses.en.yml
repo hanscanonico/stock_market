@@ -42,7 +42,6 @@ en:
       change: "Between the two"
     legend: "Under each date, the change about a year after the cross. A dash means that this day hasn't come yet, or came before our first prices."
     year_later: "1 year: %{change}"
-    alert: "Get an email at the next cross"
     reading:
       title: "How to read these tables"
       definition: "Both averages are simple averages, of the last 50 and the last 200 closes. A cross is dated by the first close that puts the 50-day average on the other side of the 200-day average."

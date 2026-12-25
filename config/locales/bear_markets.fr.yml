@@ -10,6 +10,14 @@ fr:
     title: "Les marchés baissiers du CAC 40 et du S&P 500, et ce qui a suivi"
     intro: "Chaque fois qu'un des deux indices a clôturé 20 % sous son dernier sommet : jusqu'où il est ensuite descendu, et où il en était 6 mois, 1 an et 3 ans après ce jour."
     closes: "Clôtures de %{from} au %{to}."
+    state:
+      over_html: "<strong>Aucun marché baissier n'est en cours.</strong> Le prochain commencerait avec une clôture de %{turn} ou moins, 20\_% sous le sommet du %{high}."
+      under_way_html: "<strong>Le dernier marché baissier n'est pas terminé.</strong> Le %{entered}, l'indice a clôturé pour la première fois 20\_% ou plus sous son sommet du %{high}. Sa clôture la plus basse, le %{low}, était à %{depth} de ce sommet. Le marché baissier se terminera avec une clôture d'au moins %{turn}."
+      started_html: "<strong>Un nouveau marché baissier a commencé</strong>, avec la clôture du %{date}. Il se terminera avec une clôture d'au moins %{turn}."
+      ended_html: "<strong>Le dernier marché baissier est terminé</strong>, avec la clôture du %{date}. Le prochain commencerait avec une clôture de %{turn} ou moins."
+    now:
+      starts: "Une clôture au cours actuel l'ouvrirait."
+      ends: "Une clôture au cours actuel y mettrait fin."
     headline:
       zero: "Nos clôtures ne couvrent pas encore une année entière après le début d'un marché baissier."
       one: "Un an après le début du seul marché baissier mesurable, le %{name} était plus haut dans %{rises} cas sur 1. En partant de n'importe quel jour, il l'était dans %{usual} des cas."

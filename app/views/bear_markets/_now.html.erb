@@ -1,0 +1,9 @@
+<%# locals: (index:, live:) %>
+<% standing = index.standing(live) %>
+<p class="mt-2">
+  <%= fall_state_text("bear_markets", standing) %>
+  <% if standing.next_turn %>
+    <strong><%= t("bear_markets.now.#{standing.next_turn}") %></strong>
+  <% end %>
+</p>
+<%= fall_alert(standing, live.asset) %>

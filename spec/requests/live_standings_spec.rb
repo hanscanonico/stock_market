@@ -23,17 +23,19 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
   def refreshed(study, **)
     get live_index_study_path(study, **), headers: { "Accept" => "text/vnd.turbo-stream.html" }
     streams = response.parsed_body.css("turbo-stream").select { |stream| stream["target"].start_with?("study_now_") }
-    streams.map { |stream| stream.at_css("template").text.squish }.sole
+    streams.map { |stream| stream.at_css("template").dup.tap { |texts| texts.css("a[rel=nofollow]").unlink }.text.squish }.sole
   end
 
+  def alerts = response.parsed_body.css("template a[rel=nofollow]").map { |link| [link.text.squish, link["href"]] }
+
   { "winning-and-losing-streaks" => "streaks", "stock-market-corrections" => "corrections", "market-milestones" => "milestones",
-    "intra-year-declines" => "yearly_falls", "record-highs" => "record_highs" }.each do |page, study|
+    "intra-year-declines" => "yearly_falls", "record-highs" => "record_highs", "bear-markets" => "bear_markets" }.each do |page, study|
     it "asks for the price on /#{page}, and follows its own figures", :aggregate_failures do
-      seed(*Array.new(280, 900), 1000, 850, 1000, 990)
+      seed(*Array.new(280, 900), 1000, 790, 1000, 990)
       get "/#{page}", headers: { "Sec-Fetch-Dest" => "document" }
 
       expect(response.parsed_body.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/#{study}")
-      expect(response.parsed_body.at_css("[id^=study_now_]").text).to match(/Dec 1[78], 2026|Dec 22, 2026/)
+      expect(response.parsed_body.at_css("[id^=study_now_]").text).to match(/Dec (1[78]|21|22), 2026/)
       expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])
     end
   end
@@ -103,22 +105,23 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
   end
 
   describe "the falls of 10%" do
-    let(:none) { "No fall of 10% is under way." }
-
     it "says where the price stands, and that a close there would start one", :aggregate_failures do
       seed(100, 80, 100, 95)
       quote(92.0, 95.0)
-      expect(refreshed("corrections")).to eq("#{none} Since its high of Dec 21, 2026: −8.0%, at the current price.")
+      expect(refreshed("corrections")).to eq("No fall of 10% is under way. A new one would start with a close of 90.00 or less. " \
+                                             "Since its high of Dec 21, 2026: −8.0%, at the current price.")
+      expect(alerts).to eq([["Get an alert at 90.00", new_price_alert_path(asset_id: Asset.sole.id, price: 90.0)]])
 
       quote(90.0, 95.0)
-      expect(refreshed("corrections")).to eq("#{none} Since its high of Dec 21, 2026: −10.0%, at the current price. " \
-                                             "A close at this price would start a new fall of 10%.")
+      expect(refreshed("corrections")).to end_with("−10.0%, at the current price. A close at this price would start a new fall of 10%.")
+      expect(alerts).to be_empty
     end
 
     it "says that a close at the high would end the fall, and not one just below", :aggregate_failures do
       seed(100, 88, 95)
       quote(99.0, 95.0)
       expect(refreshed("corrections")).to end_with("Since its high of Dec 18, 2026: −1.0%, at the current price.")
+      expect(alerts.sole.first).to eq("Get an alert at 100.00")
 
       quote(100.0, 95.0)
       expect(refreshed("corrections")).to end_with("A close at this price would end the fall.")
@@ -138,7 +141,8 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
       quote(89.0, 95.0, **session_over)
 
       expect(refreshed("corrections")).to eq("A new fall of 10% has begun. On Dec 23, 2026, the index closed 10% or more below its high of " \
-                                             "Dec 21, 2026 for the first time. Since its high of Dec 21, 2026: −11.0%, at the close of Dec 23, 2026.")
+                                             "Dec 21, 2026 for the first time. The fall will be over with a close of 100.00 or more. " \
+                                             "Since its high of Dec 21, 2026: −11.0%, at the close of Dec 23, 2026.")
       expect(refreshed("corrections", locale: :fr)).to start_with("Une nouvelle baisse de 10 % a commencé. Le 23 décembre 2026, l'indice a clôturé")
     end
 
@@ -147,6 +151,7 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
       quote(100.0, 95.0, **session_over)
 
       expect(refreshed("corrections")).to eq("The latest fall of 10% is over, with the close of Dec 23, 2026. " \
+                                             "A new one would start with a close of 90.00 or less. " \
                                              "Its close of Dec 23, 2026 is the highest since the last of these falls.")
     end
 
@@ -154,18 +159,35 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
       seed(100, 88, 89)
       quote(85.0, 89.0)
       expect(refreshed("corrections")).to include("Its lowest close, on Dec 21, 2026, was −12.0%")
+                                      .and include("a close of 100.00 or more: back at that high")
 
       publish(live_quote("^GSPC", price: 85.0, previous_close: 89.0, **session_over, at: Time.utc(2026, 12, 23, 17, 1)))
       expect(refreshed("corrections")).to include("Its lowest close, on Dec 23, 2026, was −15.0%")
     end
 
+    it "lowers the close that would end the fall with a new lowest close" do
+      seed(100, 60, 65)
+      quote(50.0, 65.0, **session_over)
+
+      expect(refreshed("corrections")).to include("a close of 60.00 or more")
+    end
+
+    it "starts the next fall from a close above the high", :aggregate_failures do
+      seed(100, 80, 100, 110)
+      quote(120.0, 110.0)
+      expect(refreshed("corrections")).to include("a close of 99.00 or less")
+
+      publish(live_quote("^GSPC", price: 120.0, previous_close: 110.0, **session_over, at: Time.utc(2026, 12, 23, 17, 1)))
+      expect(refreshed("corrections")).to include("a close of 108.00 or less")
+    end
+
     it "speaks of the price at or above the high, not of a close to come", :aggregate_failures do
       seed(100, 80, 100, 110)
       quote(110.0, 110.0)
-      expect(refreshed("corrections")).to eq("#{none} At the current price, the index is back at its high of Dec 22, 2026.")
+      expect(refreshed("corrections")).to end_with("At the current price, the index is back at its high of Dec 22, 2026.")
 
       quote(111.1, 110.0)
-      expect(refreshed("corrections")).to eq("#{none} At the current price, the index is 1.0% above its high of Dec 22, 2026.")
+      expect(refreshed("corrections")).to end_with("At the current price, the index is 1.0% above its high of Dec 22, 2026.")
     end
 
     it "finds the price at the high or the threshold to the cent", :aggregate_failures do
@@ -179,12 +201,54 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
     end
   end
 
+  describe "the bear markets" do
+    it "says which close would begin one, until the price is there", :aggregate_failures do
+      seed(100, 80, 100, 95)
+      quote(92.0, 95.0)
+      expect(refreshed("bear_markets")).to eq("No bear market is under way. The next one would begin with a close of 80.00 or less, " \
+                                              "20% below the high of Dec 21, 2026.")
+      expect(alerts).to eq([["Get an alert at 80.00", new_price_alert_path(asset_id: Asset.sole.id, price: 80.0)]])
+
+      quote(80.0, 95.0)
+      expect(refreshed("bear_markets")).to end_with("A close at the current price would start it.")
+      expect(alerts).to be_empty
+    end
+
+    it "says which close would end the one under way", :aggregate_failures do
+      seed(100, 70, 75)
+      quote(83.0, 75.0)
+      expect(refreshed("bear_markets")).to eq("The latest bear market isn't over. On Dec 21, 2026, the index closed 20% or more below its high of " \
+                                              "Dec 18, 2026 for the first time. Its lowest close, on Dec 21, 2026, was −30.0% from that high. " \
+                                              "The bear market will end with a close of 84.00 or more.")
+
+      quote(84.0, 75.0)
+      expect(refreshed("bear_markets")).to end_with("A close at the current price would end it.")
+    end
+
+    it "takes a session that is over for a close, in both languages", :aggregate_failures do
+      seed(100, 80, 100, 95)
+      quote(79.0, 95.0, **session_over)
+
+      expect(refreshed("bear_markets")).to eq("A new bear market has begun, with the close of Dec 23, 2026. It will end with a close of 94.80 or more.")
+      expect(refreshed("bear_markets", locale: :fr)).to start_with("Un nouveau marché baissier a commencé, avec la clôture du 23 décembre 2026.")
+      expect(alerts.sole.first).to match(/\ARecevoir une alerte à 94,80\z/)
+    end
+
+    it "dates the high of a session that has just ended above it", :aggregate_failures do
+      seed(100, 80, 100, 110)
+      quote(120.0, 110.0, **session_over)
+
+      expect(refreshed("bear_markets")).to end_with("a close of 96.00 or less, 20% below the high of Dec 23, 2026.")
+    end
+  end
+
   describe "the next round number" do
     it "is as far as the current price is from it" do
       seed(900, 1000, 1900)
       quote(1950.0, 1900.0)
 
       expect(refreshed("milestones")).to eq("It has never closed above 2,000 points, 2.6% higher than the current price.")
+      expect(alerts).to eq([["Get an alert at 2,000 points", new_price_alert_path(asset_id: Asset.sole.id, price: 2000.0)]])
     end
 
     it "can be behind the price before any close is" do
@@ -192,6 +256,7 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
       quote(2010.0, 1900.0)
 
       expect(refreshed("milestones")).to eq("It is above 2,000 points at the current price, and has never closed that high.")
+      expect(alerts).to be_empty
     end
 
     it "is passed by the last price of a session that is over", :aggregate_failures do
@@ -221,6 +286,7 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
       seed(*Array.new(280, 900), 1000, 990)
       quote(1010.0, 990.0)
       expect(refreshed("record_highs")).to eq("Highest close: 1,000.00, on Dec 21, 2026.")
+      expect(alerts).to be_empty
 
       publish(live_quote("^GSPC", price: 1010.0, previous_close: 990.0, **session_over, at: Time.utc(2026, 12, 23, 17, 1)))
       expect(refreshed("record_highs")).to eq("Highest close: 1,010.00, on Dec 23, 2026.")

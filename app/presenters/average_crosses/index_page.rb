@@ -3,6 +3,11 @@
 module AverageCrosses
   class IndexPage
     STUDY = "averages"
+    # The settings of an indicator alert on each cross.
+    ALERTS = { golden: "crosses_above", death: "crosses_below" }.transform_values do |comparator|
+      { indicator_kind: "sma", period: Articles::AverageCrossesService::FAST, output: "value", comparator: comparator,
+        compare_kind: "sma", compare_period: Articles::AverageCrossesService::SLOW, compare_output: "value" }
+    end.freeze
 
     # From a death cross to the next golden cross. The history can start with a golden cross and end on a death cross.
     Spell = Data.define(:death, :golden) do
@@ -39,6 +44,12 @@ module AverageCrosses
       def cross_now(gap)
         golden = gap.size.positive?
         (golden ? :golden : :death) if golden != result.gap.positive?
+      end
+
+      # The one that the next closes can make.
+      def next_cross(gap)
+        last_size = gap.moving? ? result.gap : gap.size
+        last_size.positive? ? :death : :golden
       end
 
       def count(golden:) = result.crosses.count { |cross| cross.golden == golden }

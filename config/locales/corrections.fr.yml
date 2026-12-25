@@ -10,10 +10,10 @@ fr:
     title: "Corrections boursières : chaque baisse de 10 %, et le temps pour remonter"
     intro: "Chaque fois que le CAC 40 ou le S&P 500 a clôturé 10 % sous un sommet : jusqu'où il est descendu, combien de fois la baisse a atteint 20 %, et combien de temps il a mis à remonter. Tout est recalculé après chaque séance."
     state:
-      under_way_html: "<strong>La dernière baisse de 10 % n'est pas terminée.</strong> Le %{entered}, l'indice a clôturé pour la première fois 10 % ou plus sous son sommet du %{high}. Sa clôture la plus basse, le %{low}, était à %{depth} de ce sommet. La baisse sera terminée quand l'indice sera revenu à ce sommet, ou 20 % au-dessus de sa clôture la plus basse."
-      over_html: "<strong>Aucune baisse de 10 % n'est en cours.</strong>"
-      started_html: "<strong>Une nouvelle baisse de 10 % a commencé.</strong> Le %{date}, l'indice a clôturé pour la première fois 10 % ou plus sous son sommet du %{high}."
-      ended_html: "<strong>La dernière baisse de 10 % est terminée</strong>, avec la clôture du %{date}."
+      under_way_html: "<strong>La dernière baisse de 10 % n'est pas terminée.</strong> Le %{entered}, l'indice a clôturé pour la première fois 10 % ou plus sous son sommet du %{high}. Sa clôture la plus basse, le %{low}, était à %{depth} de ce sommet. La baisse sera terminée avec une clôture d'au moins %{turn}\_: le retour à ce sommet, ou 20 % au-dessus de sa clôture la plus basse."
+      over_html: "<strong>Aucune baisse de 10 % n'est en cours.</strong> Une nouvelle commencerait avec une clôture de %{turn} ou moins."
+      started_html: "<strong>Une nouvelle baisse de 10 % a commencé.</strong> Le %{date}, l'indice a clôturé pour la première fois 10 % ou plus sous son sommet du %{high}. La baisse sera terminée avec une clôture d'au moins %{turn}."
+      ended_html: "<strong>La dernière baisse de 10 % est terminée</strong>, avec la clôture du %{date}. Une nouvelle commencerait avec une clôture de %{turn} ou moins."
     now:
       since_high_html: "Depuis son sommet du %{high} : <strong>%{change}</strong>, %{as_of}."
       level: "Au cours actuel, l'indice est revenu à son sommet du %{high}."

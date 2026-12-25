@@ -12,7 +12,7 @@ module Corrections
       delegate :first_date, :last_date, :usual_rise_share, to: :result
 
       def corrections = result.corrections.reverse
-      def standing(live) = Standing.new(result, live)
+      def standing(live) = Falls::Standing.new(result, live, entry: Assets::CorrectionsService::ENTRY)
       def finished = result.corrections.select(&:over)
       def bear_markets = finished.select { |fall| fall.depth <= BEAR_MARKET }
       def shorter_falls = finished - bear_markets

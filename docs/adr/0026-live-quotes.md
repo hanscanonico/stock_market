@@ -50,8 +50,10 @@ many requests could get the server refused.
 - **A period under way follows the price in its sentence, not in its tables**: the president in office, the half-year,
   the quarter, the month and its turn, the year-end rally, January and its first sessions, the months before an
   election, and the year of the presidential term and of the last Super Bowl. The tables compare it with finished
-  periods, and stay on dated closes. The same goes for the run of rising or falling days, the fall of 10% under way, the next
-  round number and the year beside its worst fall: their pages say what a close at the price would change.
+  periods, and stay on dated closes. The same goes for the run of rising or falling days, the falls of 10% and 20%, the
+  next round number and the year beside its worst fall: their pages say what a close at the price would change.
+- **A level that a page names comes with an alert**, filled in for that price or that cross: the next round number, the
+  last record, the close that would start or end a fall of 10% or 20%, the next cross of the averages.
 - **One table follows the price**: the first of the key figures of the indexes, which puts the record, the run of days
   and the year side by side.
 - **French instrument pages give a dollar price in euros too**, at the rate they name: the current one of

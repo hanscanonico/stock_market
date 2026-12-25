@@ -10,6 +10,14 @@ en:
     title: "Bear markets of the S&P 500 and the CAC 40, and what came next"
     intro: "Every time each index closed 20% below its last high, how far it went on to fall, and where it stood 6 months, 1 year and 3 years after that day."
     closes: "Closes from %{from} to %{to}."
+    state:
+      over_html: "<strong>No bear market is under way.</strong> The next one would begin with a close of %{turn} or less, 20% below the high of %{high}."
+      under_way_html: "<strong>The latest bear market isn't over.</strong> On %{entered}, the index closed 20% or more below its high of %{high} for the first time. Its lowest close, on %{low}, was %{depth} from that high. The bear market will end with a close of %{turn} or more."
+      started_html: "<strong>A new bear market has begun</strong>, with the close of %{date}. It will end with a close of %{turn} or more."
+      ended_html: "<strong>The latest bear market is over</strong>, with the close of %{date}. The next one would begin with a close of %{turn} or less."
+    now:
+      starts: "A close at the current price would start it."
+      ends: "A close at the current price would end it."
     headline:
       zero: "Our closes do not yet cover a full year after a bear market began."
       one: "One year after the single bear market we can measure began, the %{name} was higher in %{rises} of 1 case. Counting from any day, it was higher a year later %{usual} of the time."

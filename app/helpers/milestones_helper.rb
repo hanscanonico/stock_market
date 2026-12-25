@@ -9,11 +9,20 @@ module MilestonesHelper
   end
 
   def milestone_next_text(market, live)
-    level = milestone_level(market, market.next_level(live))
-    level = t("milestones.points", level: level) unless market.currency
+    level = milestone_named_level(market, market.next_level(live))
     gap = market.gap(live)
     key = "#{gap.positive? ? 'next' : 'passed'}.#{live.moving? ? 'price' : 'close'}_html"
     t("milestones.#{key}", level: level, gap: article_gap(gap, signed: false), date: l(live.date, format: :session))
+  end
+
+  def milestone_alert(market, live)
+    level = market.next_level(live)
+    level_alert(live.asset, level, milestone_named_level(market, level)) if market.gap(live).positive?
+  end
+
+  def milestone_named_level(market, level)
+    shown = milestone_level(market, level)
+    market.currency ? shown : t("milestones.points", level: shown)
   end
 
   def milestone_wait(days)

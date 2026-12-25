@@ -27,14 +27,12 @@ RSpec.describe "Where the indexes stand now" do
     response.parsed_body.css("turbo-stream").map { |stream| stream.at_css("template").text.squish }
   end
 
-  %w[bear-markets latest-sessions].each do |page|
-    it "shows them on /#{page}, and asks for their prices", :aggregate_failures do
-      get "/#{page}", headers: { "Sec-Fetch-Dest" => "document" }
+  it "shows them on /latest-sessions, and asks for their prices", :aggregate_failures do
+    get "/latest-sessions", headers: { "Sec-Fetch-Dest" => "document" }
 
-      expect(levels.first).to eq("11,400.00 Close Dec 22, 2026 ▼ −5.00% 5.0% below the record close of Dec 21, 2026")
-      expect(followed).to start_with("/live-indexes?symbols=").and include("%5EGSPC", "%5EFCHI")
-      expect(enqueued_jobs.sole["arguments"].first).to contain_exactly("^GSPC", "^FCHI")
-    end
+    expect(levels.first).to eq("11,400.00 Close Dec 22, 2026 ▼ −5.00% 5.0% below the record close of Dec 21, 2026")
+    expect(followed).to start_with("/live-indexes?symbols=").and include("%5EGSPC", "%5EFCHI")
+    expect(enqueued_jobs.sole["arguments"].first).to contain_exactly("^GSPC", "^FCHI")
   end
 
   it "follows the current prices, on either side of the record", :aggregate_failures do

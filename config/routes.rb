@@ -86,7 +86,7 @@ Rails.application.routes.draw do
                              constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
     get "live-indexes/:study", to: "live_quotes#index_study", as: :live_index_study, defaults: { format: :turbo_stream },
-                               constraints: { study: /averages|calendar_months|corrections|daily_moves|elections|extremes|half_years|january_barometers|january_effects|milestones|month_turns|presidential_cycles|presidents|quarters|record_highs|streaks|super_bowls|yearly_falls/ }
+                               constraints: { study: /averages|bear_markets|calendar_months|corrections|daily_moves|elections|extremes|half_years|january_barometers|january_effects|milestones|month_turns|presidential_cycles|presidents|quarters|record_highs|streaks|super_bowls|yearly_falls/ }
     get "live-statistics", to: "live_quotes#statistics", as: :live_statistics, defaults: { format: :turbo_stream }
     get "live-record-days/:symbol", to: "live_quotes#record_days", as: :live_record_days, defaults: { format: :turbo_stream },
                                     constraints: { symbol: /[A-Z.-]+/ }

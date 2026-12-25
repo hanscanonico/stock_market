@@ -14,7 +14,7 @@ RSpec.describe "Corrections" do
   end
 
   def section(name) = find("h2", text: name)
-  def state(name) = section(name).first("~ [id^=study_now_]").text.squish
+  def state(name) = section(name).first("~ [id^=study_now_]").all("p").first(2).map { |text| text.text.squish }.join(" ")
   def summary(name) = section(name).first("~ ul").all("li").map(&:text)
 
   context "without JavaScript" do
@@ -29,7 +29,7 @@ RSpec.describe "Corrections" do
       expect(state("S&P 500")).to eq(
         "The latest fall of 10% isn't over. On Aug 31, 2003, the index closed 10% or more below its high of Jul 31, 2003 for the first time. " \
         "Its lowest close, on Aug 31, 2003, was −12.0% from that high. " \
-        "The fall will be over when the index is back at that high, or 20% above its lowest close. " \
+        "The fall will be over with a close of 100.00 or more: back at that high, or 20% above its lowest close. " \
         "Since its high of Jul 31, 2003: −6.0%, at the close of Sep 30, 2003."
       )
       expect(summary("S&P 500")).to eq(
@@ -52,8 +52,8 @@ RSpec.describe "Corrections" do
 
       expect(page).to have_current_path("/fr/stock-market-corrections")
       expect(all("h2 a").map(&:text)).to eq(["CAC 40", "S&P 500"])
-      expect(state("CAC 40")).to eq("Aucune baisse de 10 % n'est en cours. Depuis son sommet du 30 avril 2001 : −9,5 %, à la clôture du 31 mai 2001.")
-      expect(state("S&P 500")).to eq("Aucune baisse de 10 % n'est en cours. Sa clôture du 31 mars 2001 est la plus haute depuis la dernière de ces baisses.")
+      expect(state("CAC 40")).to eq("Aucune baisse de 10 % n'est en cours. Une nouvelle commencerait avec une clôture de 99,00 ou moins. Depuis son sommet du 30 avril 2001 : −9,5 %, à la clôture du 31 mai 2001.")
+      expect(state("S&P 500")).to eq("Aucune baisse de 10 % n'est en cours. Une nouvelle commencerait avec une clôture de 90,00 ou moins. Sa clôture du 31 mars 2001 est la plus haute depuis la dernière de ces baisses.")
       expect(summary("CAC 40").size).to eq(1)
       expect(rows("CAC 40\u00a0: chaque baisse de 10\u00a0%")).to eq(["28 févr. 2001 sommet : 31 janv. 2001 | −15,0 % 28 févr. 2001 | 2 mois 31 mars 2001"])
     end

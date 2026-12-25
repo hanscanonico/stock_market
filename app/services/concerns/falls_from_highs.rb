@@ -1,12 +1,13 @@
 # frozen_string_literal: true
 
-# Falls of a series of @closes below its highest close since the last fall. A fall is over 20% above its lowest close,
-# or back at its high.
+# Falls of a series of @closes, on @dates, below its highest close since the last fall. A fall is over 20% above its
+# lowest close, or back at its high.
 module FallsFromHighs
   REBOUND = 1.2
 
   # Positions in @closes. +over+ is nil while the fall is under way.
   Fall = Data.define(:high, :entry, :low, :over)
+  High = Data.define(:date, :close)
 
   private
 
@@ -21,6 +22,12 @@ module FallsFromHighs
       start = fall.over
     end
     found
+  end
+
+  # That of the fall under way, or else the highest close since the last one.
+  def last_high(fall)
+    high = fall.over ? (fall.over...@closes.size).max_by { |index| @closes[index] } : fall.high
+    High.new(date: @dates[high], close: @closes[high])
   end
 
   def fall_after(start, share)

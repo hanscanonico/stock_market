@@ -1,0 +1,25 @@
+# frozen_string_literal: true
+
+module AlertLinksHelper
+  # A visitor finds the form filled in after signing up. A member without an alert left is shown what Pro adds.
+  def alert_link(text, path, **)
+    return link_to(text, path, rel: "nofollow", data: { turbo_prefetch: false }, **) if alert_left?
+
+    paywall_link_to(safe_join([text, tag.span(t("gates.badge_pro"), class: "badge badge-warning")], " "), **)
+  end
+
+  # Under a sentence that names a price still to be reached.
+  def level_alert(asset, price, shown)
+    path = new_price_alert_path(asset_id: asset.id, price: price.to_f.round(2))
+    tag.p(alert_link(t("alert_links.level", price: shown), path), class: "text-sm mt-2")
+  end
+
+  def cross_alert(asset, cross)
+    path = new_indicator_alert_path(asset_id: asset.id, **AverageCrosses::IndexPage::ALERTS.fetch(cross))
+    tag.p(alert_link(t("alert_links.#{cross}_cross"), path), class: "text-sm mt-2")
+  end
+
+  private
+
+  def alert_left? = !user_signed_in? || can?(:create_indicator_alert, :asset)
+end

@@ -22,8 +22,12 @@ RSpec.describe "The golden cross page at the current prices" do
 
   def answer(path = live_index_study_path("averages"))
     get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
-    response.parsed_body.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").text.squish] }
+    response.parsed_body.css("turbo-stream").to_h do |stream|
+      [stream["target"], stream.at_css("template").dup.tap { |texts| texts.css("a[rel=nofollow]").unlink }.text.squish]
+    end
   end
+
+  def alert = response.parsed_body.css("template a[rel=nofollow]").sole.text
 
   def crosses(...) = answer(...).select { |target, _| target.start_with?("study_now_") }.values
 
@@ -33,7 +37,7 @@ RSpec.describe "The golden cross page at the current prices" do
 
     page = response.parsed_body
     expect(page.at_css("[id^=index_now_]").text.squish).to start_with("101.00 Close Dec 22, 2026")
-    expect(page.at_css("[id^=study_now_]").text.squish).to eq("The 50-day average is 0.1% above the 200-day average, at the close of Dec 22, 2026.")
+    expect(page.at_css("[id^=study_now_] p").text.squish).to eq("The 50-day average is 0.1% above the 200-day average, at the close of Dec 22, 2026.")
     expect(page.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/averages")
     expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])
   end
@@ -46,6 +50,7 @@ RSpec.describe "The golden cross page at the current prices" do
                                     "At the current price, the 50-day average falls below the 200-day average: " \
                                     "a death cross if the session ends there."])
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+    expect(alert).to eq("Get an alert at the next death cross")
   end
 
   it "says how far apart a price leaves the averages without a cross", :aggregate_failures do
@@ -87,15 +92,16 @@ RSpec.describe "The golden cross page at the current prices" do
     quote(110.1, symbol: "^FCHI")
     get "/fr/golden-death-crosses"
 
-    expect(response.parsed_body.at_css("[id^=study_now_]").text.squish)
+    expect(response.parsed_body.at_css("[id^=study_now_] p").text.squish)
       .to match(/\AAu cours actuel, la moyenne à 50 jours passe au-dessus de la moyenne à 200 jours\s: un golden cross si la séance se termine là\.\z/)
   end
 
-  it "dates the cross once the session is over" do
+  it "dates the cross once the session is over", :aggregate_failures do
     seed(101)
     quote(89.9, opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 16))
 
     expect(crosses.sole).to start_with("Death cross on Dec 23, 2026: at that session's last price, the 50-day average fell below")
+    expect(alert).to eq("Get an alert at the next golden cross")
   end
 
   it "leaves the cross to the tables once its close is stored", :aggregate_failures do
