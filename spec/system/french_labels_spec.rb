@@ -11,6 +11,7 @@ RSpec.describe "Labels in the language of the page" do
 
   context "with an instrument that has a price" do
     before do
+      travel_to(Date.new(2026, 12, 24))
       seed_asset_values(create(:stock, symbol: "AAPL"), [Date.new(2026, 12, 17), Date.new(2026, 12, 18)])
       login_as(create(:user), scope: :user)
     end
