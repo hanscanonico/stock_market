@@ -91,13 +91,22 @@ RSpec.describe "Google sign-in" do
 
     before { login_as(user, scope: :user) }
 
-    it "emails a link to choose a password and keeps Google connected until it is used", :aggregate_failures do
+    it "switches to a password with an emailed link, opened while signed in", :aggregate_failures do
       visit edit_user_registration_path
-      expect { perform_enqueued_jobs { click_button "Switch to a password" } }
-        .to change(ActionMailer::Base.deliveries, :count).by(1)
-
+      perform_enqueued_jobs { click_button "Switch to a password" }
       expect(page).to have_text("We emailed you a link to choose a password.")
       expect(user.reload).to be_google_connected
+
+      link = Capybara.string(ActionMailer::Base.deliveries.sole.body.decoded).find("a[href*='reset_password_token']")[:href]
+      visit URI(link).request_uri
+      expect(page).to have_text("Choose a new password for ada@example.com").and have_text("This account signs in with Google.")
+      fill_in "New password", with: "new-password-1"
+      click_button "Change my password"
+      expect(page).to have_text("Your password has been changed successfully.")
+
+      visit edit_user_registration_path
+      expect(page).to have_field("Current password").and have_button("Connect Google")
+      expect(user.reload.valid_password?("new-password-1")).to be(true)
     end
   end
 
@@ -111,18 +120,6 @@ RSpec.describe "Google sign-in" do
 
       expect(user.reload).not_to be_google_connected
       expect(user.valid_password?("new-password-1")).to be(true)
-    end
-  end
-
-  context "with a password account resetting its password" do
-    let(:user) { create(:user, email: "me@example.com") }
-
-    it "rejects a wrong token without touching the account" do
-      visit edit_user_password_path(reset_password_token: "wrong")
-      fill_in "user_password", with: "new-password-1"
-      find("form.auth-form [type=submit]").click
-
-      expect(user.reload.valid_password?("password123")).to be(true)
     end
   end
 

@@ -30,6 +30,13 @@ module Users
       resource.assign_attributes(locale: I18n.locale, **signup_source.user_attributes)
     end
 
+    # The messages say where the link was sent, so that a mistyped address shows.
+    def devise_i18n_options(options)
+      return options if resource.nil?
+
+      { email: resource.unconfirmed_email || resource.email, **options }
+    end
+
     def signup_form_stamp = SignupBotTrap.stamp
 
     # Same answer as a real signup, so a bot learns nothing it could adapt to.
@@ -37,7 +44,10 @@ module Users
       return unless SignupBotTrap.tripped?(params)
 
       Rails.logger.info("Dropped bot signup from #{request.remote_ip}")
-      redirect_to root_path, notice: t("devise.registrations.signed_up_but_unconfirmed")
+      build_resource(sign_up_params)
+      resource.validate
+      set_flash_message!(:notice, :signed_up_but_unconfirmed)
+      redirect_to root_path
     end
   end
 end

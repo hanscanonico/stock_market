@@ -4,10 +4,12 @@ module Users
   class ConfirmationsController < Devise::ConfirmationsController
     def show
       super do |user|
-        next unless first_confirmation?(user)
-
-        record_analytics_consent(user)
-        Funnel::TrackService.call(user:, event: :email_confirmed)
+        if first_confirmation?(user)
+          record_analytics_consent(user)
+          Funnel::TrackService.call(user:, event: :email_confirmed)
+        end
+        # Mail scanners open the link before its reader, who then gets the same answer as the first time.
+        user.errors.delete(:email, :already_confirmed)
       end
     end
 

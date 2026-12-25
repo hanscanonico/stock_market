@@ -92,32 +92,70 @@ RSpec.describe "Refused account forms" do
   end
 
   describe "a link from an email" do
-    it "says that it no longer works, above the form", :aggregate_failures do
-      get user_confirmation_path(confirmation_token: "old")
+    let(:user) { create(:user, email: "me@example.com") }
 
-      expect(box).to eq("This link is no longer valid. Enter your email to get a new one.")
-      expect(reasons).to be_empty
-      expect(keeps_its_place?).to be(false)
+    def fields = main.css("form.auth-form .form-input").to_h { |field| [field["id"], field["value"]] }
 
-      put user_password_path, params: { user: { reset_password_token: "old", password: "password123" } }
-      expect(box).to eq("This link is no longer valid. Ask for a new one.")
+    it "says on arrival that it no longer works, above the form that sends another one", :aggregate_failures do
+      { user_confirmation_path(confirmation_token: "old") => "This link is no longer valid. Enter your email",
+        user_unlock_path(unlock_token: "old") => "This link is no longer valid. If you opened it before, your account is unlocked",
+        edit_user_password_path(reset_password_token: "old") => "This link is no longer valid: only the latest one works, and only once.",
+        edit_user_password_path => "This link is not complete." }.each do |link, reason|
+        get link
+
+        expect(box).to start_with(reason)
+        expect(reasons).to be_empty
+        expect(fields.keys).to eq(["user_email"])
+        expect(keeps_its_place?).to be(false)
+      end
     end
 
-    it "says so for one that was asked for too long ago, in French", :aggregate_failures do
-      user = create(:user, locale: "fr")
+    it "fills in the email of one that was asked for too long ago, in French", :aggregate_failures do
       token = user.send_reset_password_instructions
       user.update_columns(reset_password_sent_at: 1.day.ago)
-      put user_password_path, params: { user: { reset_password_token: token, password: "password123" } }, headers: french
 
-      expect(box).to eq("Ce lien n'est plus valable. Demandez-en un nouveau.")
+      [-> { get edit_user_password_path(reset_password_token: token), headers: french },
+       -> { put user_password_path, params: { user: { reset_password_token: token, password: "new-password-1" } }, headers: french }].each do |request|
+        request.call
+
+        expect(box).to eq("Ce lien n'est plus valable. Demandez-en un nouveau.")
+        expect(fields).to eq("user_email" => "me@example.com")
+      end
+      expect(user.reload.valid_password?("password123")).to be(true)
     end
 
-    it "says that the email is confirmed already" do
-      user = create(:user, email: "me@example.com")
+    it "names the account it is for, also once a password is refused", :aggregate_failures do
+      token = user.send_reset_password_instructions
+      get edit_user_password_path(reset_password_token: token)
+      expect(main.text).to include("Choose a new password for me@example.com")
+      expect(box).to be_nil
+
+      put user_password_path, params: { user: { reset_password_token: token, password: "abc" } }
+      expect(main.text).to include("Choose a new password for me@example.com")
+      expect(reasons).to eq("user_password" => "Password is too short (minimum 6 characters)")
+    end
+
+    it "confirms an email as often as it is opened, since mail scanners open it before its reader", :aggregate_failures do
       user.update_columns(confirmation_token: "used", confirmed_at: 1.day.ago)
       get user_confirmation_path(confirmation_token: "used")
 
-      expect(reasons).to eq("user_email" => "This email is already confirmed. You can sign in.")
+      expect(response).to redirect_to(new_user_session_path)
+      expect(flash[:notice]).to eq("Your email address has been successfully confirmed.")
+    end
+
+    it "chooses a password for its own account, whoever is signed in", :aggregate_failures do
+      sign_in create(:user, email: "other@example.com")
+      put user_password_path, params: { user: { reset_password_token: user.send_reset_password_instructions, password: "new-password-1" } }
+      get edit_user_registration_path
+
+      expect(fields).to include("user_email" => "me@example.com")
+    end
+
+    it "is sent again to someone signed in, who stays on the account page" do
+      sign_in user
+      post user_password_path, params: { user: { email: user.email } }
+
+      expect(response).to redirect_to(edit_user_registration_path)
     end
   end
 end
