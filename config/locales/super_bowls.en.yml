@@ -11,9 +11,7 @@ en:
     intro: "An old Wall Street joke says that stocks rise in the years when an NFC team wins the Super Bowl, and fall when an AFC team does. Here is every game since 1967, with what the S&P 500 did that year."
     record_html: "The rule was right in <strong>%{right} of %{total}</strong> full years. Saying “stocks will rise” every year would have been right in %{rises}."
     recent: "Over the last %{total} full years, the rule was right in %{right}, and “stocks will rise” in %{rises}."
-    current:
-      rise: "In %{year}, the %{team} won for the %{conference}, so the rule called for %{call}. By %{date}, the S&P 500 was up %{change} for the year."
-      fall: "In %{year}, the %{team} won for the %{conference}, so the rule called for %{call}. By %{date}, the S&P 500 was down %{change} for the year."
+    current: "In %{year}, the %{team} won for the %{conference}, so the rule called for %{call}."
     calls:
       nfc: "a rise"
       afc: "a fall"
@@ -21,6 +19,7 @@ en:
     conferences:
       nfc: "NFC"
       afc: "AFC"
+    this_year: "The S&P 500 in %{year}"
     record_table: "The S&P 500 in the years that each conference won"
     sides:
       nfc: "NFC won"

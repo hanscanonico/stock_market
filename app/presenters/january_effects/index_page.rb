@@ -2,10 +2,16 @@
 
 module JanuaryEffects
   class IndexPage
+    STUDY = "january_effects"
     SMALL = "^RUT"
     LARGE = "^GSPC"
+    NAMES = { SMALL => "Russell 2000", LARGE => "S&P 500" }.freeze
 
-    delegate :last_month, :running, :averages, to: :result, allow_nil: true
+    Index = Data.define(:name, :symbol, :month) do
+      def so_far(live) = LiveQuotes::PeriodSoFar.january_of(month, live)
+    end
+
+    delegate :last_month, :averages, to: :result, allow_nil: true
 
     def self.build = new
 
@@ -13,7 +19,15 @@ module JanuaryEffects
     def years = result.januaries.reverse
     def first_year = result.januaries.first.first_day.year
     # The page only changes at the end of a month, but for the January under way.
-    def last_date = running ? result.last_date : last_month&.end_of_month
+    def last_date = result && (result.last_date.month == 1 ? result.last_date : last_month.end_of_month)
+
+    # From the first day of January to the first close of February.
+    def indexes
+      return [] unless result && (result.last_date.month == 1 || Date.current.month == 1)
+
+      NAMES.map { |symbol, name| Index.new(name: name, symbol: symbol, month: result.under_way.fetch(symbol)) }
+    end
+
     def january = averages.fetch(1)
 
     def best_month = averages.max_by { |_, average| average.gap }

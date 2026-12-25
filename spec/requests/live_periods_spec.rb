@@ -40,6 +40,7 @@ RSpec.describe "Periods under way at the current prices" do
     expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0%, at the current price."])
     expect(refreshed("quarters")).to eq(["Q4 2026: +57.5%, at the current price."])
     expect(refreshed("presidential_cycles")).to eq(["The S&P 500 is at +26.0% for 2026, at the current price."])
+    expect(refreshed("super_bowls")).to eq(["The S&P 500 is at +26.0% for 2026, at the current price."])
   end
 
   describe "the month and the year-end rally" do
@@ -178,6 +179,66 @@ RSpec.describe "Periods under way at the current prices" do
     quote(132.0)
 
     expect(shown("/returns-by-quarter")).to eq("Q4 2026: +50.0%, at the close of Dec 22, 2026.")
+  end
+
+  it "gives the turn of the month its dates, then its change", :aggregate_failures do
+    seed(last: Date.new(2026, 12, 30))
+    [Time.utc(2026, 12, 30, 23), Time.utc(2026, 12, 31, 12)].each do |time|
+      travel_to(time)
+      expect(shown("/turn-of-the-month")).to eq("The next turn of the month runs from Dec 31, 2026 to Jan 6, 2027.")
+    end
+
+    travel_to(Time.utc(2026, 12, 31, 17))
+    quote(126.0)
+    expect(refreshed("month_turns")).to eq(["Turn of the month, from Dec 31, 2026 to Jan 6, 2027: +5.0%, at the current price."])
+    expect(shown("/fr/turn-of-the-month")).to eq("Changement de mois, du 31 décembre 2026 au 6 janvier 2027 : " \
+                                                 "+5,0 %, au cours actuel.")
+  end
+
+  it "no longer announces a turn that has begun, even if the close before it is missing", :aggregate_failures do
+    seed(last: Date.new(2026, 12, 29))
+    travel_to(Time.utc(2026, 12, 31, 17))
+    quote(126.0)
+    expect(refreshed("month_turns")).to eq([""])
+
+    Flipper.disable(:live_quotes)
+    expect(shown("/turn-of-the-month")).to eq("The next turn of the month runs from Dec 31, 2026 to Jan 6, 2027.")
+    travel_to(Time.utc(2027, 1, 1, 12))
+    expect(shown("/turn-of-the-month")).to be_empty
+  end
+
+  it "compares small and large companies from the first price of January to the first close of February", :aggregate_failures do
+    travel_to(Time.utc(2026, 12, 31, 23))
+    seed(last: Date.new(2026, 12, 31))
+    seed(symbol: "^RUT", name: "Russell 2000", last: Date.new(2026, 12, 31))
+    get "/january-effect"
+    expect(response.parsed_body.at_css("[id^=study_now_], #live_indexes")).to be_nil
+
+    travel_to(Time.utc(2027, 1, 4, 17))
+    quote(126.0)
+    quote(132.0, symbol: "^RUT")
+    expect(refreshed("january_effects")).to eq(["January 2027: +10.0%, at the current price.", "January 2027: +5.0%, at the current price."])
+  end
+
+  it "follows the CAC 40 up to the first round of the election", :aggregate_failures do
+    travel_to(Time.utc(2027, 4, 15, 15))
+    seed(symbol: "^FCHI", name: "CAC 40", last: Date.new(2027, 4, 14))
+    quote(126.0, symbol: "^FCHI")
+    expect(refreshed("elections")).to eq(["Since Oct 16, 2026, six months before the first round, the CAC 40 is at +26.0%, at the current price."])
+
+    travel_to(Time.utc(2027, 4, 19, 15))
+    quote(126.0, symbol: "^FCHI")
+    expect(refreshed("elections").sole).to end_with("the CAC 40 is at +20.0%, at the close of Apr 14, 2027.")
+  end
+
+  it "leaves the year of the last Super Bowl to its table once it is over", :aggregate_failures do
+    seed(last: Date.new(2026, 12, 31))
+    travel_to(Time.utc(2027, 1, 4, 17))
+    quote(126.0)
+    get "/super-bowl-indicator"
+
+    expect(response.parsed_body.at_css("[id^=study_now_], #live_indexes")).to be_nil
+    expect(response.parsed_body.css("table").last.at_css("tbody tr").text.squish).to eq("2026 Seattle Seahawks NFC +20.0% right")
   end
 
   it "speaks French", :aggregate_failures do

@@ -7,10 +7,6 @@ module PresidentialCyclesHelper
                                  next_position: presidential_cycle_ordinal(page.year + 1, page))
   end
 
-  def presidential_cycle_so_far_text(index, so_far)
-    t("presidential_cycles.so_far", year: index.year, **so_far_texts(so_far))
-  end
-
   def presidential_cycle_extremes_text(page)
     all = page.best(:all_terms)
     recent = page.best(:recent_terms)

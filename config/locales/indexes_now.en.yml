@@ -3,6 +3,7 @@ en:
     below: "%{gap} below the record close of %{date}"
     above: "%{gap} above the record close of %{date}"
     level: "At the record close of %{date}"
+    year: "The S&P 500 is at %{change} for %{year}, %{as_of}."
     as_of:
       price: "at the current price"
       close: "at the close of %{date}"

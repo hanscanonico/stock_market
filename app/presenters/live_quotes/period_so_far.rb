@@ -17,6 +17,12 @@ module LiveQuotes
       following && following.date > period.last_day ? following : of(period, live)
     end
 
+    # Until February has a close, that of January is still the last one here.
+    def self.january_of(period, live)
+      so_far = period&.first_day&.month == 1 ? of(period, live) : month_of(period, live)
+      so_far if so_far&.date&.month == 1
+    end
+
     # +change+, in %, is that of the close of +as_of+, and +last_day+ the last that the period counts.
     def initialize(change:, as_of:, last_day:, live:)
       @change = change

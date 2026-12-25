@@ -1,0 +1,6 @@
+<%# locals: (index:, live:) %>
+<% if (so_far = index.so_far(live)) %>
+  <p class="mt-2"><%= month_turn_so_far_text(index.result.under_way, so_far) %></p>
+<% elsif (turn = index.next_turn(live)) %>
+  <p class="mt-2"><%= month_turn_next_text(turn) %></p>
+<% end %>

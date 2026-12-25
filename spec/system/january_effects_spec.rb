@@ -32,7 +32,7 @@ RSpec.describe "January effect" do
       expect(table_rows(0).values_at(0, 5)).to eq(["January +5.00% +3.00% +2.00 100%", "June −2.00% 0.00% −2.00 0%"])
       expect(table_rows(1)).to eq(["2026 +5.0% +3.0% +2.0", "2025 +5.0% +3.0% +2.0", "2024 +5.0% +3.0% +2.0"])
       expect(page).to have_text("Up to the end of October 2026. Under each gap: the share of years when small companies did better.")
-      expect(page).to have_no_text("up to the close of")
+      expect(page).to have_no_css("#live_indexes, [id^=study_now_]")
     end
 
     it "follows the January under way, in French", :aggregate_failures do
@@ -46,7 +46,8 @@ RSpec.describe "January effect" do
       visit "/fr/january-effect"
 
       expect(page).to have_title(/\AEffet janvier\u00a0: petites et grandes valeurs depuis 1988/)
-      expect(page).to have_text("Janvier 2027, jusqu'à la clôture du 14 janvier 2027 : +1,0 % pour le Russell 2000, −1,0 % pour le S&P 500.")
+      expect(page).to have_text("Janvier 2027 : +1,0 %, à la clôture du 14 janvier 2027.", normalize_ws: true)
+      expect(page).to have_text("Janvier 2027 : −1,0 %, à la clôture du 14 janvier 2027.", normalize_ws: true)
       expect(page).to have_text("les petites entreprises ont fait mieux lors de 3 mois de janvier sur 3")
       expect(page.html).to include("fiscale\u00a0: les investisseurs")
     end

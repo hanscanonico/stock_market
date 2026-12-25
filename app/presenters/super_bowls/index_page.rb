@@ -2,6 +2,7 @@
 
 module SuperBowls
   class IndexPage
+    STUDY = "super_bowls"
     SYMBOL = "^GSPC"
     RECENT_YEARS = 20
 
@@ -35,6 +36,13 @@ module SuperBowls
     end
 
     def current = years.find(&:ytd)
+
+    def indexes
+      return [] unless current
+
+      [LiveQuotes::IndexYear.new(symbol: SYMBOL, year: current.year, change: current.change, last_date: last_date)]
+    end
+
     def record = Tally.new(years: full_years)
     def recent = (Tally.new(years: full_years.first(RECENT_YEARS)) if full_years.size > RECENT_YEARS)
 

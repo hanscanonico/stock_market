@@ -29,8 +29,9 @@ RSpec.describe "Super Bowl indicator" do
       within("main") { click_link "Super Bowl indicator" }
 
       expect(page).to have_text("The rule was right in 2 of 5 full years. Saying “stocks will rise” every year would have been right in 3.")
-      expect(page).to have_text("In 2026, the Seattle Seahawks won for the NFC, so the rule called for a rise. " \
-                                "By Dec 1, 2026, the S&P 500 was up 10.0% for the year.")
+      expect(all("h2").first(2).map(&:text)).to eq(["The S&P 500 in 2026", "The S&P 500 in the years that each conference won"])
+      expect(first("h2 + p").text).to eq("In 2026, the Seattle Seahawks won for the NFC, so the rule called for a rise.")
+      expect(first("h2 ~ [id^=study_now_]").text.squish).to eq("The S&P 500 is at +10.0% for 2026, at the close of Dec 1, 2026.")
       expect(page).to have_text("The next Super Bowl is on Feb 14, 2027.").and have_text("that version was right in 3 of 5.")
       expect(page).to have_text("Nothing links a football game to stock prices.").and have_text("Each change runs from")
       expect(rows(0)).to eq(["NFC won | 2 | 50% | +7.5%", "AFC won | 3 | 67% | +6.7%", "Any year | 5 | 60% | +7.0%"])
@@ -55,7 +56,8 @@ RSpec.describe "Super Bowl indicator" do
       visit "/fr/super-bowl-indicator"
 
       expect(page).to have_text("La règle a eu raison 2 années complètes sur 5.")
-      expect(page).to have_text("la règle annonçait donc une hausse. Au 1er décembre 2026, le S&P 500 était en baisse de 20,0 % sur l'année.", normalize_ws: true)
+      expect(page).to have_text("la règle annonçait donc une hausse.")
+      expect(page).to have_text("Le S&P 500 affiche −20,0 % en 2026, à la clôture du 1er décembre 2026.", normalize_ws: true)
       expect(rows(1).second).to eq("2025 | Philadelphia Eagles NFC | −5,0 % | tort")
     end
 
@@ -64,8 +66,8 @@ RSpec.describe "Super Bowl indicator" do
       seed(closes.select { |day, _close| day < "2024" }.merge("2024-11-29" => 129.6))
       visit "/super-bowl-indicator"
 
-      expect(page).to have_text("In 2024, the Kansas City Chiefs won for the AFC, so the rule called for a fall. " \
-                                "By Nov 29, 2024, the S&P 500 was up 20.0% for the year.")
+      expect(page).to have_text("In 2024, the Kansas City Chiefs won for the AFC, so the rule called for a fall.")
+      expect(page).to have_text("The S&P 500 is at +20.0% for 2024, at the close of Nov 29, 2024.")
     end
 
     it "explains itself before the first prices arrive" do

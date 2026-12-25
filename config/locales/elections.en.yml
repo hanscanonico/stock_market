@@ -10,7 +10,8 @@ en:
     title: "The CAC 40 before and after French presidential elections"
     intro: "What the CAC 40 did around each presidential election since 1995: over the six months before, in the session after each round, between the two rounds, and up to a year later."
     first_round_format: "%b %-d"
-    upcoming: "The next election is scheduled for %{first} and %{second}. Since %{since}, six months before the first round, the CAC 40 has changed by %{change}, on closes up to %{last}."
+    upcoming: "The next election is scheduled for %{first} and %{second}."
+    so_far: "Since %{since}, six months before the first round, the CAC 40 is at %{change}, %{as_of}."
     tables:
       around: "Around the vote"
       after: "After the second round"

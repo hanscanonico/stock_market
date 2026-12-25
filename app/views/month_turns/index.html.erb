@@ -1,16 +1,17 @@
 <% set_seo(title: t("month_turns.seo.title"), description: t("month_turns.seo.description"), canonical: month_turns_path) %>
-<div class="container-narrow py-6">
+<%= tag.div(class: "container-narrow py-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("month_turns.title") %></h1>
   <p class="mt-4"><%= t("month_turns.intro") %></p>
-  <% if @page.markets.any? %>
-    <p class="mt-4"><strong><%= month_turns_answer(@page.markets.first) %></strong></p>
-    <p class="mt-4"><%= month_turns_latest(@page.markets.first) %> <%= month_turns_total(@page.markets.first) %></p>
+  <% if @page.indexes.any? %>
+    <p class="mt-4"><strong><%= month_turns_answer(@page.indexes.first) %></strong></p>
+    <p class="mt-4"><%= month_turns_latest(@page.indexes.first) %> <%= month_turns_total(@page.indexes.first) %></p>
 
-    <% @page.markets.each do |market| %>
-      <h2 class="text-lg font-semibold mt-6"><%= t("month_turns.decades.title", index: market.name) %></h2>
-      <p class="mt-2"><%= t("month_turns.decades.note", month: month_and_year(market.last_date)) %></p>
-      <%= render layout: "table", locals: { label: t("month_turns.decades.title", index: market.name), first_column: t("month_turns.columns.period"), note: t("month_turns.columns.average") } do %>
-        <% [*market.decades, market.overall].each do |period| %>
+    <% @page.indexes.each do |index| %>
+      <h2 class="text-lg font-semibold mt-6"><%= t("month_turns.decades.title", index: index.name) %></h2>
+      <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
+      <p class="mt-2"><%= t("month_turns.decades.note", month: month_and_year(index.last_date)) %></p>
+      <%= render layout: "table", locals: { label: t("month_turns.decades.title", index: index.name), first_column: t("month_turns.columns.period"), note: t("month_turns.columns.average") } do %>
+        <% [*index.decades, index.overall].each do |period| %>
           <tr>
             <th scope="row"><%= month_turn_period(period) %></th>
             <% [period.turns, period.others].each do |sessions| %>
@@ -24,11 +25,11 @@
       <% end %>
     <% end %>
 
-    <% @page.markets.each do |market| %>
-      <h2 class="text-lg font-semibold mt-6"><%= t("month_turns.years.title", index: market.name) %></h2>
-      <p class="mt-2"><%= t("month_turns.years.note", month: month_and_year(market.last_date), ahead: market.years_ahead, total: market.years.size) %></p>
-      <%= render layout: "table", locals: { label: t("month_turns.years.title", index: market.name), first_column: t("month_turns.columns.year"), note: t("month_turns.columns.total") } do %>
-        <% market.years.each do |period| %>
+    <% @page.indexes.each do |index| %>
+      <h2 class="text-lg font-semibold mt-6"><%= t("month_turns.years.title", index: index.name) %></h2>
+      <p class="mt-2"><%= t("month_turns.years.note", month: month_and_year(index.last_date), ahead: index.years_ahead, total: index.years.size) %></p>
+      <%= render layout: "table", locals: { label: t("month_turns.years.title", index: index.name), first_column: t("month_turns.columns.year"), note: t("month_turns.columns.total") } do %>
+        <% index.years.each do |period| %>
           <tr>
             <th scope="row"><%= period.label %></th>
             <% [period.turns, period.others].each do |sessions| %>
@@ -53,4 +54,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>
