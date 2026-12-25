@@ -4,6 +4,7 @@ require "rails_helper"
 
 RSpec.describe "The keyboard's focus and the bar at the top of the page", :js do
   include ActiveSupport::Testing::TimeHelpers
+  include UnderTheNavbar
 
   # The page lists the dates to come: a year of them makes a table taller than the window.
   before do
@@ -13,25 +14,6 @@ RSpec.describe "The keyboard's focus and the bar at the top of the page", :js do
   end
 
   def scroll_to(position) = page.execute_script("window.scrollTo({ top: #{position}, behavior: 'instant' })")
-
-  # Pages scroll smoothly: read once this one has kept still for a tenth of a second.
-  def at_rest(script)
-    page.evaluate_async_script(<<~JS)
-      const done = arguments[0]
-      let last = -1, still = 0
-      const timer = setInterval(() => {
-        still = window.scrollY === last ? still + 1 : 0
-        last = window.scrollY
-        if (still < 5) return
-        clearInterval(timer)
-        done(#{script})
-      }, 20)
-    JS
-  end
-
-  def space_under_the_bar(element)
-    at_rest("#{element}.getBoundingClientRect().top - document.querySelector('.navbar-bar').getBoundingClientRect().bottom")
-  end
 
   # Goes back with Shift+Tab from a link to the one before it, which the bar covers.
   def go_back_to_a_covered_link(selector)

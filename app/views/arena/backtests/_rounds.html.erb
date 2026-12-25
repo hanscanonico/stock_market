@@ -30,6 +30,6 @@
 </div>
 <% if page.rounds_pagy %>
   <%= render "shared/pagination", pagy: page.rounds_pagy, item_name: t("arena.backtests.rounds.items"),
-                                  extra_params: {}, turbo_frame: nil %>
+                                  extra_params: {}, turbo_frame: nil, section: "rounds" %>
 <% end %>
 </section>

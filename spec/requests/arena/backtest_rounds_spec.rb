@@ -28,6 +28,21 @@ RSpec.describe "Arena backtest round" do
     end
   end
 
+  it "comes back to its list from the pages of its trades and of the test's rounds", :aggregate_failures do
+    stub_const("Arena::BacktestRoundPage::TRADES_PER_PAGE", 1)
+    stub_const("Arena::BacktestPage::ROUNDS_PER_PAGE", 1)
+    round = backtest.rounds.first
+    round.update!(trades: [trade, trade])
+    backtest.rounds.create!(round.attributes.except("id").merge("position" => 2))
+
+    { arena_backtest_round_path(backtest, 1) => "trades", arena_backtest_path(backtest) => "rounds" }.each do |path, list|
+      get path
+
+      expect(response.parsed_body.css(".pagy a[rel=next]").pluck("href").uniq).to eq(["#{path}?page=2##{list}"])
+      expect(response.parsed_body.at_css("##{list}").text).to be_present
+    end
+  end
+
   it "dates a round that was still open to the last day of its test, with or without a planned end", :aggregate_failures do
     [Date.new(2025, 4, 6), nil].each.with_index(2) do |planned_end, position|
       backtest.rounds.create!(position: position, started_on: Date.new(2025, 3, 24), ends_on: planned_end, status: "open",

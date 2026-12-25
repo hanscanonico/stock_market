@@ -20,6 +20,7 @@ body {
 /* Leaves room for the bar above what the keyboard reaches. Not for what is in the bar: the page would jump. */
 :focus-visible:not(.navbar-bar *) { scroll-margin-top: calc(var(--navbar-height) + var(--space-4)); }
 
+:is(section, h2, h3)[id],
 [data-controller~="scroll-into-view"] { scroll-margin-top: calc(var(--navbar-height) + var(--space-4)); }
 
 .visually-hidden {
