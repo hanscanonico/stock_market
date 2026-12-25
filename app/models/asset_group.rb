@@ -33,7 +33,6 @@ class AssetGroup
   def to_param = slug
   def name = text(:name)
   def members = text(:members)
-  def label(row) = row.name
 
   private
 

@@ -31,9 +31,9 @@ RSpec.describe "US stocks in a currency" do
       click_link "US stocks in your currency"
 
       expect(page).to have_css("h1", text: "US stocks in euros: their returns in 2026")
-      expect(table_rows).to eq(["NVIDIA Corporation €60.00 +50.0% +20.0% in $ +92.0% +50.0% in $ —",
-                                "Microsoft Corporation €90.00 +12.5% −10.0% in $ +44.0% +12.5% in $ —",
-                                "Nike Inc. €50.00 −37.5% −50.0% in $ −36.0% −50.0% in $ —"])
+      expect(table_rows).to eq(["NVDA NVIDIA Corporation €60.00 +50.0% +20.0% in $ +92.0% +50.0% in $ —",
+                                "MSFT Microsoft Corporation €90.00 +12.5% −10.0% in $ +44.0% +12.5% in $ —",
+                                "NKE Nike Inc. €50.00 −37.5% −50.0% in $ −36.0% −50.0% in $ —"])
       expect(page).to have_text("Since the start of 2026, the US dollar has gained 25.0% against the euro. The median return of these " \
                                 "3 stocks is +12.5% in euros, and −10.0% in US dollars. 1 of them fell in US dollars but rose in euros.")
       expect(page).to have_text("At the last close, one US dollar was worth €1.0000.")
@@ -115,9 +115,9 @@ RSpec.describe "US stocks in a currency" do
       expect(page.evaluate_script(<<~JS)).to eq([true, true])
         (() => {
           const box = selector => [...document.querySelectorAll(`.currency-returns ${selector}`)].map(cell => cell.getBoundingClientRect())
-          const [name, price] = box("tbody tr:first-child :is(.asset-table-name, .asset-table-price)")
-          const periods = box("th[aria-sort], th:not([class])").map(cell => cell.left)
-          return [price.top < name.bottom, JSON.stringify(periods) === JSON.stringify(box("tbody tr:first-child .asset-table-change").map(cell => cell.left))]
+          const [name, price] = box("tbody tr:first-child :is(.instrument-name, .asset-table-price)")
+          const periods = box("thead .asset-table-return").map(cell => cell.left)
+          return [price.top < name.bottom, JSON.stringify(periods) === JSON.stringify(box("tbody tr:first-child .asset-table-return").map(cell => cell.left))]
         })()
       JS
     ensure

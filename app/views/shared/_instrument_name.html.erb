@@ -1,5 +1,8 @@
-<%# locals: (asset:) %>
-<td class="instrument-name">
-  <%= link_to asset.common_name, instrument_path(asset.symbol), class: "row-link block truncate", data: { turbo_frame: "_top" } %>
-  <span class="block truncate text-xs text-muted"><%= asset.other_name %></span>
-</td>
+<%# locals: (name:, detail:, href:, **link) %>
+<% lines = capture do %>
+  <span class="block truncate"><%= name %></span>
+  <span class="block truncate text-xs text-muted"><%= detail %></span>
+<% end %>
+<th scope="row" class="instrument-name">
+  <%= link_to_if(href, lines, href, class: "row-link block", data: { turbo_frame: "_top" }, **link) %>
+</th>

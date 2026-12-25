@@ -26,7 +26,7 @@ RSpec.describe "The markets of the period under way at current prices" do
   end
 
   def html = response.parsed_body
-  def cells(rows) = rows.map { |row| row.css("td").map { it.text.squish } }
+  def cells(rows) = rows.map { |row| row.css("th, td").map { it.text.squish } }
   def rows(group) = cells(html.css("##{group} tbody tr"))
 
   def refresh(period = 2026)
@@ -49,7 +49,7 @@ RSpec.describe "The markets of the period under way at current prices" do
       "From the close of Dec 31, 2025. Prices follow the markets while they are open. The others are daily closes, with their date.",
       "The S&P 500 returned +10.0% with dividends, US bonds +6.0%, gold +21.0% and bitcoin −40.0%."
     )
-    expect(html.css("#bonds th").map(&:text)).to eq(%w[Name Price Change])
+    expect(html.css("#bonds thead th").map(&:text)).to eq(%w[Name Price Change])
   end
 
   it "refreshes the figures and their summary", :aggregate_failures do

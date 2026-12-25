@@ -17,7 +17,7 @@ RSpec.describe "Live prices in lists" do
 
   def rows
     response.parsed_body.css(".asset-table-row").map do |row|
-      [row.at_css(".instrument-name .row-link").text, *row.css(".asset-table-price, .asset-table-change").map { it.text.squish }]
+      [row.at_css(".instrument-name span").text, *row.css(".asset-table-price, .asset-table-change").map { it.text.squish }]
     end
   end
 

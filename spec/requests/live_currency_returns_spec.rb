@@ -32,7 +32,7 @@ RSpec.describe "US stocks in a currency at current prices" do
   def publish_all = publish(live_quote("EURUSD=X", price: 1.2), new_york("NVDA", 120.0), new_york("MSFT", 132.0), new_york("NKE", 63.0))
 
   def html = response.parsed_body
-  def rows(scope) = scope.css("tr.asset-table-row").map { |row| row.css("td").first(3).map { it.text.squish } }
+  def rows(scope) = scope.css("tr.asset-table-row").map { |row| row.css(".instrument-name span:first-child, td").first(3).map { it.text.squish } }
 
   def refresh(path)
     get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }

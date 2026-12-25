@@ -34,8 +34,8 @@ RSpec.describe "Stocks that have gone up every year" do
       expect(find_by_id("us")).to have_text("We follow 3 with at least 7 full years of prices, and 2 rose in each of the last 7, up to 2025. The longest run is 9 years.")
         .and have_text("At the close of Dec 23, 2026.")
       expect(all("#us thead th").map(&:text)).to eq(%w[Name Price Years Since Weakest 2026])
-      expect(table_rows("us")).to match([/\ACintas \$\d+\.\d\d 9 2017 \+10\.0% 20\d\d \+10\.0%\z/, /\ABerkshire Hathaway \$\d+\.\d\d 7 2019 /])
-      expect(table_rows("cac40")).to match([/\AAXA €\d+\.\d\d 5 2021 /])
+      expect(table_rows("us")).to match([/\ACTAS Cintas \$\d+\.\d\d 9 2017 \+10\.0% 20\d\d \+10\.0%\z/, /\ABRK-B Berkshire Hathaway \$\d+\.\d\d 7 2019 /])
+      expect(table_rows("cac40")).to match([/\AAXA CS\.PA €\d+\.\d\d 5 2021 /])
     end
 
     it "says how rare long runs are and what followed them", :aggregate_failures do

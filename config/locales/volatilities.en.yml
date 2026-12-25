@@ -26,7 +26,7 @@ en:
     most_volatile: "The most volatile"
     columns:
       volatility: "Volatility"
-      largest_fall: "Largest fall from a high"
+      largest_fall: "Largest fall"
     reading:
       title: "How to read these figures"
       volatility: "Volatility: the standard deviation of the daily changes over a year, as a yearly rate. An index swings less than most of its stocks, because their moves partly cancel out."

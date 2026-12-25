@@ -3,25 +3,21 @@
   <% if performers.empty? %>
     <p class="text-muted text-sm"><%= none %></p>
   <% else %>
-    <div class="assets-table-container stock-list stock-list-two-changes">
+    <div class="assets-table-container instrument-list">
       <table class="assets-table">
         <thead>
           <tr>
-            <th scope="col"><%= t("assets.index.table.symbol") %></th>
             <th scope="col"><%= t("assets.index.table.name") %></th>
-            <th scope="col"><%= column %></th>
-            <% if page.since? %><th scope="col"><%= t("performers.period_page.since") %></th><% end %>
+            <th scope="col" class="asset-table-return"><%= column %></th>
+            <% if page.since? %><th scope="col" class="asset-table-return"><%= t("performers.period_page.since") %></th><% end %>
           </tr>
         </thead>
         <tbody>
           <% performers.each do |performer| %>
             <tr class="asset-table-row">
-              <td class="asset-table-symbol"><%= link_to performer.symbol, instrument_path(performer.symbol), class: "row-link" %></td>
-              <td class="asset-table-name"><%= performer.name %></td>
-              <td class="asset-table-change"><%= render "assets/daily_change", change: performer.change_percent %></td>
-              <% if page.since? %>
-                <td class="asset-table-change"><%= performer.change_since ? render("assets/daily_change", change: performer.change_since) : "—" %></td>
-              <% end %>
+              <%= render "shared/instrument_name", **name_lines(performer), href: instrument_path(performer.symbol) %>
+              <td class="asset-table-return"><%= coloured_return(performer.change_percent) %></td>
+              <% if page.since? %><td class="asset-table-return"><%= coloured_return(performer.change_since) %></td><% end %>
             </tr>
           <% end %>
         </tbody>

@@ -32,7 +32,7 @@ RSpec.describe "S&P 500 sectors" do
 
       expect(page).to have_css("h1", text: "S&P 500 sectors in 2026, and over 1, 5 and 10 years")
       expect(page).to have_text("Since the start of 2026, 1 of 3 sectors has beaten the S&P 500, which has returned +20.0%.")
-      expect(rows(0).map { |row| row[/\A.*?\)/] }).to eq(["Energy (XLE)", "Technology (XLK)", "Consumer discretionary (XLY)"])
+      expect(rows(0).map { |row| row[/\A.*? XL\w/] }).to eq(["Energy XLE", "Technology XLK", "Consumer discretionary XLY"])
       expect(rows(0).first).to end_with("+50.0% — +100% +50%")
     end
 
@@ -41,7 +41,7 @@ RSpec.describe "S&P 500 sectors" do
       click_link "10 years"
 
       expect(page).to have_text("Over the past ten years, 1 of 2 sectors has beaten the S&P 500, which has returned +200%.")
-      expect(rows(0).map { |row| row[/\((\w+)\)/, 1] }).to eq(%w[XLK XLE XLY])
+      expect(rows(0).map { |row| row[/XL\w/] }).to eq(%w[XLK XLE XLY])
       expect(page).to have_css("link[rel=canonical][href$='/sp-500-sectors']", visible: :all)
     end
 

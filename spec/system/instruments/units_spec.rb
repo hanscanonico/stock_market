@@ -137,7 +137,7 @@ RSpec.describe "The unit of each kind of instrument" do
     seed(:interest_rate, "^TNX", "USD", base: 4, high: 5.31, before_last: 5.04, last: 5.01)
     seed(:foreign_exchange, "EURUSD=X", "USD", base: 1.1965, high: 1.2018, before_last: 1.0669, last: 1.0681)
     visit "/instruments"
-    prices = all(".asset-table-row").to_h { |row| [row.find(".instrument-name span").text, row.all(".asset-table-price, .asset-table-change").map { |cell| cell.text.squish }] }
+    prices = all(".asset-table-row").to_h { |row| [row.find(".instrument-name span:last-child").text, row.all(".asset-table-price, .asset-table-change").map { |cell| cell.text.squish }] }
 
     expect(prices.fetch("^TNX")).to match([start_with("5.01% "), "▼ -0.03 pt"])
     expect(prices.fetch("EURUSD=X")).to match([start_with("$1.0681 "), "▲ +0.11%"])

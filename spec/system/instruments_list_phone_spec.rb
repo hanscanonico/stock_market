@@ -27,7 +27,7 @@ RSpec.describe "Instruments list on a phone", :js do
 
   def cut_names
     page.evaluate_script(<<~JS)
-      [...document.querySelectorAll(".instrument-name > *")].filter((name) =>
+      [...document.querySelectorAll(".instrument-name span")].filter((name) =>
         name.scrollWidth > name.clientWidth || name.scrollHeight > name.clientHeight).map((name) => name.innerText)
     JS
   end

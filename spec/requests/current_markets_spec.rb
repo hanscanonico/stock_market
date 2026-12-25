@@ -20,7 +20,7 @@ RSpec.describe "Markets today" do
 
   def html = response.parsed_body
   def rows(group) = cells(html.css("##{group} tbody tr"))
-  def cells(rows) = rows.map { |row| row.css("td").map { it.text.squish } }
+  def cells(rows) = rows.map { |row| row.css("th, td").map { it.text.squish } }
 
   def refresh = get("/live-current-markets", headers: { "Accept" => "text/vnd.turbo-stream.html" })
 

@@ -183,7 +183,7 @@ RSpec.describe "Screeners" do
       end
     end
 
-    def symbols = response.parsed_body.css(".instrument-name .row-link").map(&:text)
+    def symbols = response.parsed_body.css(".instrument-name span:first-child").map(&:text)
     def active_header = response.parsed_body.css(".sort-link--active").map(&:text)
 
     it "sorts from the first page again, keeping the scan and the rows per page", :aggregate_failures do

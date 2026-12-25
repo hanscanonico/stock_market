@@ -17,10 +17,7 @@ module StockSplits
       last_year.downto(first_year).index_with { |year| by_year.fetch(year, []) }
     end
 
-    def ratio(split)
-      key = split.reverse? ? "stock_splits.reverse_ratio" : "stock_splits.ratio"
-      I18n.t(key, new: split.new_shares, old: split.old_shares)
-    end
+    def ratio(split) = I18n.t("stock_splits.ratio", new: split.new_shares, old: split.old_shares)
 
     private
 

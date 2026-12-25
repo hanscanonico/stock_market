@@ -5,7 +5,25 @@
   max-width: 0;
 }
 
-.instrument-list :is(.asset-table-price, .asset-table-change, .asset-table-year, .asset-table-money, .screen-value) {
+/* Two or three figures leave the name the rest, and stay close to it. */
+.instrument-list-narrow {
+  max-width: 45rem;
+}
+
+:is(.instrument-list-narrow, .movers-lists, .movers-today, .market-groups) .instrument-name {
+  width: 100%;
+}
+
+/* A row's header, but it reads like the rest of the row. */
+.assets-table tbody .instrument-name {
+  padding-block: var(--space-3);
+  color: var(--ink);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-normal);
+}
+
+.instrument-list
+  :is(.asset-table-price, .asset-table-change, .asset-table-return, .asset-table-year, .asset-table-money, .screen-value) {
   text-align: right;
   white-space: nowrap;
 }
@@ -18,7 +36,7 @@
   vertical-align: middle;
 }
 
-.asset-table-year :is(.positive, .negative, .unchanged) {
+:is(.asset-table-return, .asset-table-year) :is(.positive, .negative, .unchanged) {
   font-weight: var(--font-weight-medium);
 }
 
@@ -85,7 +103,11 @@ td.asset-table-year > span {
     min-width: 4.75rem;
   }
 
-  .instrument-name > .truncate {
+  .assets-table tbody .instrument-name {
+    padding-block: var(--space-2);
+  }
+
+  .instrument-name .truncate {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;
@@ -104,8 +126,12 @@ td.asset-table-year > span {
     padding-inline: var(--space-2) 0;
   }
 
-  .instrument-list .assets-table .asset-table-change {
+  .instrument-list .assets-table :is(.asset-table-change, th:last-child, td:last-child) {
     padding-inline-end: var(--space-2);
+  }
+
+  :is(.instrument-list-narrow, .movers-lists) .assets-table .asset-table-return {
+    padding-inline-start: var(--space-3);
   }
 
   .instrument-list .asset-table-change span {
@@ -124,13 +150,19 @@ td.asset-table-year > span {
     min-width: 3rem;
   }
 
-  .instrument-name > .truncate { -webkit-line-clamp: 4; }
+  .instrument-name .truncate { -webkit-line-clamp: 4; }
 
   .instrument-list :is(.asset-table-price, .screen-value) {
     white-space: normal;
   }
 
-  :lang(fr) .instrument-list :is(.asset-table-price, .asset-table-change span) {
+  /* Three lines, as a price above its close in two: the row keeps its height once the price is live. */
+  .instrument-list .market-day {
+    align-content: center;
+    min-height: calc(3 * var(--line-height-normal) * var(--font-size-xs));
+  }
+
+  :lang(fr) .instrument-list :is(.asset-table-price, .asset-table-return, .asset-table-change span) {
     letter-spacing: var(--letter-spacing-tight);
   }
 }

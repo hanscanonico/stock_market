@@ -3,6 +3,8 @@
 module GroupReturns
   # A list of assets ranked by return. A page names its list with `members`: SYMBOLS and CHECKED_ON.
   class IndexPage
+    include Assets::NameLines
+
     # Decimals shown for each period: over many years a tenth of a percent says nothing.
     PRECISIONS = { year_to_date: 1, year: 1, five_years: 0, ten_years: 0 }.freeze
     PERIODS = Assets::GroupReturnsService::PERIODS.keys
@@ -22,7 +24,6 @@ module GroupReturns
     def year = (session_date || Date.current).year
     def checked_on = members::CHECKED_ON
     def missing_count = symbols.size - member_rows.size
-    def label(row) = row.name
 
     # The current prices, for a page that follows them.
     def now = nil

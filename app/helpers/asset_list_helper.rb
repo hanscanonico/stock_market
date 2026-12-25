@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module AssetListHelper
+  include Assets::NameLines
+
   # The column that each order follows, and which way.
   ARIA_SORTS = { "rises" => %w[day descending], "falls" => %w[day ascending], "name" => %w[name ascending] }.freeze
 

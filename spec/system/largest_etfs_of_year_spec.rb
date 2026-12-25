@@ -27,7 +27,7 @@ RSpec.describe "Largest ETFs of a finished year" do
     expect(page).to have_css("h1", text: "The 100 largest US ETFs in 2025", exact_text: true)
     expect(page).to have_text("1 of 3 funds beat the S&P 500, whose return was +17.9%. Median return of the funds: +17.8%.")
     expect(all("tbody tr").map { |row| row.text.squish })
-      .to eq(["SPDR Gold MiniShares Trust (GLDM) +64.2% −20.8%", "Vanguard S&P 500 ETF (VOO) +17.8% +8.1%", "iShares Bitcoin Trust ETF (IBIT) −6.4% −46.6%"])
+      .to eq(["GLDM SPDR Gold MiniShares Trust +64.2% −20.8%", "VOO Vanguard S&P 500 ETF +17.8% +8.1%", "IBIT iShares Bitcoin Trust ETF −6.4% −46.6%"])
     expect(page).to have_no_link("2025", exact: true)
 
     within("nav[aria-labelledby=months]") { all(:link, "January").last.click }
@@ -68,7 +68,7 @@ RSpec.describe "Largest ETFs of a finished year" do
       emulate_width(320)
       visit "/fr/largest-etfs/2025"
 
-      expect(page).to have_css("tbody .asset-table-change", count: 6)
+      expect(page).to have_css("tbody .asset-table-return", count: 6)
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
       expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.assets-table-container'))")).to eq(0)
     end

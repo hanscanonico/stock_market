@@ -1,15 +1,15 @@
 <%# locals: (row:, page:) %>
 <tr class="asset-table-row">
-  <td class="asset-table-name"><%= link_to row.name, instrument_path(row.symbol, display_currency: page.code), class: "row-link", rel: "nofollow" %></td>
+  <%= render "shared/instrument_name", **name_lines(row), href: instrument_path(row.symbol, display_currency: page.code), rel: "nofollow" %>
   <td class="asset-table-price">
     <%= listed_price(page.now&.price_of(row.symbol), article_money(row.price, page.code, precision: 2), "data-price-converted": row.price) %>
     <%= render "group_returns/price_state", page: page, symbol: row.symbol %>
   </td>
   <% row.returns.each do |period, change| %>
-    <td class="asset-table-change">
+    <td class="asset-table-return">
       <%= group_return(change&.converted, period) %>
       <% if change %>
-        <div class="currency-returns-dollars"><%= t("currency_returns.dollars", percent: group_percent(change.dollars, period)) %></div>
+        <span class="asset-table-price-date"><%= t("currency_returns.dollars", percent: group_percent(change.dollars, period)) %></span>
       <% end %>
     </td>
   <% end %>

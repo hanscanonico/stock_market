@@ -1,8 +1,8 @@
-<div class="assets-table-container stock-list group-returns mt-4">
+<div class="assets-table-container instrument-list group-returns mt-4">
   <table class="assets-table">
     <thead>
       <tr>
-        <th scope="col" class="asset-table-name"><%= t("assets.index.table.name") %></th>
+        <th scope="col" class="instrument-name"><%= t("assets.index.table.name") %></th>
         <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
         <% page.class::PERIODS.each do |period| %>
           <%= group_period_header(period, page) %>

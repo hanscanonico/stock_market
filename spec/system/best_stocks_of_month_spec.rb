@@ -27,14 +27,14 @@ RSpec.describe "Best and worst stocks of a finished month" do
     expect(page).to have_css("h1", text: "Best and worst performing US stocks of November 2026")
     expect(page).to have_text("From the close of Oct 30, 2026 to the close of Nov 30, 2026")
     expect(page).to have_text("3 stocks compared: 2 rose, and the median return was +2.5%.")
-    expect(page).to have_css("tr", text: /APP\s+AppLovin Corporation.*\+79\.0%.*-5\.0%/m)
-    expect(page).to have_css("tr", text: /SNDK.*-37\.6%.*-7\.8%/m)
+    expect(page).to have_css("tr", text: /APP\s+AppLovin Corporation.*\+79\.0%.*−5\.0%/m)
+    expect(page).to have_css("tr", text: /SNDK.*−37\.6%.*−7\.8%/m)
     expect(page).to have_css("th", text: "Nov 2026", count: 2)
     expect(page).to have_css("[aria-current=page]", text: "November")
 
     click_link "October", match: :first
     expect(page).to have_css("h1", text: "Best and worst performing US stocks of October 2026")
-    expect(page).to have_css("tr", text: /SNDK.*\+50\.0%.*-42\.5%/m)
+    expect(page).to have_css("tr", text: /SNDK.*\+50\.0%.*−42\.5%/m)
   end
 
   it "is listed under its year", :aggregate_failures do
@@ -85,7 +85,7 @@ RSpec.describe "Best and worst stocks of a finished month" do
         emulate_width(320)
         visit path
 
-        expect(page).to have_css(".asset-table-change", text: rise)
+        expect(page).to have_css(".asset-table-return", text: rise)
         expect(page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)")).to all(eq(0))
       end
     end

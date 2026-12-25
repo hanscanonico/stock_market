@@ -26,7 +26,7 @@ fr:
     most_volatile: "Les plus volatiles"
     columns:
       volatility: "Volatilité"
-      largest_fall: "Plus forte baisse depuis un sommet"
+      largest_fall: "Plus forte baisse"
     reading:
       title: "Comment lire ces chiffres"
       volatility: "Volatilité : l'écart-type des variations quotidiennes sur un an, exprimé sur une base annuelle. Un indice varie moins que la plupart de ses actions, car leurs mouvements se compensent en partie."

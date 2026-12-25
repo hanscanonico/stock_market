@@ -1,18 +1,19 @@
-<div class="assets-table-container stock-list">
+<%# locals: (rows:) %>
+<div class="assets-table-container instrument-list instrument-list-narrow">
   <table class="assets-table">
     <thead>
       <tr>
         <th scope="col"><%= t("assets.index.table.name") %></th>
-        <th scope="col"><%= t("volatilities.columns.volatility") %></th>
-        <th scope="col"><%= t("volatilities.columns.largest_fall") %></th>
+        <th scope="col" class="asset-table-return"><%= t("volatilities.columns.volatility") %></th>
+        <th scope="col" class="asset-table-return"><%= t("volatilities.columns.largest_fall") %></th>
       </tr>
     </thead>
     <tbody>
       <% rows.each do |row| %>
         <tr class="asset-table-row">
-          <td class="asset-table-name"><%= link_to row.name, instrument_path(row.symbol), class: "row-link" %></td>
-          <td class="asset-table-change"><%= article_percent(row.volatility, signed: false) %></td>
-          <td class="asset-table-change"><%= article_percent(row.largest_fall) %></td>
+          <%= render "shared/instrument_name", **name_lines(row), href: instrument_path(row.symbol) %>
+          <td class="asset-table-return"><%= article_percent(row.volatility, signed: false) %></td>
+          <td class="asset-table-return"><%= article_percent(row.largest_fall) %></td>
         </tr>
       <% end %>
     </tbody>

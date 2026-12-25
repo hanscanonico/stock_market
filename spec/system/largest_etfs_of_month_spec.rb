@@ -29,14 +29,14 @@ RSpec.describe "Largest ETFs of a finished month" do
     expect(page).to have_css("h1", text: "The 100 largest US ETFs in November 2026")
     expect(page).to have_text("From the close of Oct 30, 2026 to the close of Nov 30, 2026, dividends included.")
     expect(page).to have_text("1 of 3 funds beat the S&P 500, whose return was −3.0%. Median return of the funds: −3.0%.")
-    expect(table_rows).to eq(["Technology Select Sector SPDR Fund (XLK) +7.3% −6.8%", "Vanguard S&P 500 ETF (VOO) −3.0% +2.1%",
-                              "iShares 20+ Year Treasury Bond ETF (TLT) −6.2% +2.3%"])
+    expect(table_rows).to eq(["XLK Technology Select Sector SPDR Fund +7.3% −6.8%", "VOO Vanguard S&P 500 ETF −3.0% +2.1%",
+                              "TLT iShares 20+ Year Treasury Bond ETF −6.2% +2.3%"])
     expect(page).to have_text("the change from the close of Nov 30, 2026 to the close of Dec 21, 2026")
     expect(page).to have_text("97 funds are left out, for lack of a price at every session.")
 
     within("nav[aria-labelledby=months]") { all(:link, "January").last.click }
     expect(page).to have_css("h1", text: "The 100 largest US ETFs in January 2025")
-    expect(table_rows.last).to eq("Technology Select Sector SPDR Fund (XLK) +5.6% +5.3%")
+    expect(table_rows.last).to eq("XLK Technology Select Sector SPDR Fund +5.6% +5.3%")
 
     click_link "← The largest ETFs now"
     expect(page).to have_current_path("/largest-etfs")
@@ -51,7 +51,7 @@ RSpec.describe "Largest ETFs of a finished month" do
     expect(page).to have_link(href: "/fr/articles/qu-est-ce-qu-un-etf")
     expect(page.html).to include("Performance médiane des fonds\u00a0:", "Depuis\u00a0:")
     expect(page).to have_link("Octobre", href: "/fr/largest-etfs/2026/10")
-    expect(page).to have_link("Vanguard S&P 500 ETF (VOO)", href: "/fr/instruments/VOO")
+    expect(page).to have_link("VOO", href: "/fr/instruments/VOO")
     expect(page).to have_link("← Les plus grands ETF aujourd'hui", href: "/fr/largest-etfs")
   end
 
@@ -93,7 +93,7 @@ RSpec.describe "Largest ETFs of a finished month" do
       emulate_width(320)
       visit "/fr/largest-etfs/2026/11"
 
-      expect(page).to have_css("tbody .asset-table-change", count: 6)
+      expect(page).to have_css("tbody .asset-table-return", count: 6)
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
       expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.assets-table-container'))")).to eq(0)
     end

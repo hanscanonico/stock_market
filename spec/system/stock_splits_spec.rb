@@ -32,7 +32,7 @@ RSpec.describe "Stock splits" do
       expect(page).to have_css("h1", text: "Stock splits, 2024 to 2026").and have_text("None of the stocks we follow has split in 2025.")
       expect(all("h2").map(&:text)).to eq(%w[2026 2025 2024])
       expect(all("tbody tr").map { |row| row.text.squish }).to match(
-        [/Jun 12 KLAC KLAC Inc\. 10-for-1 ▲ \+10\.0%/, /Jan 15 AMCR AMCR Inc\. 1-for-5 \(reverse\)/, /Jun 10 NVDA NVDA Inc\. 10-for-1/]
+        [/KLAC KLAC Inc\. 10-for-1 Jun 12 ▲ \+10\.0%/, /AMCR AMCR Inc\. 1-for-5 \(reverse\) Jan 15/, /NVDA NVDA Inc\. 10-for-1 Jun 10/]
       )
     end
 
@@ -47,7 +47,7 @@ RSpec.describe "Stock splits" do
       visit "/fr/stock-splits"
 
       expect(page).to have_css("h1", text: "Divisions d'actions (stock splits), de 2024 à 2026")
-        .and have_css("tbody tr", text: /15 janv\..*AMCR.*1 pour 5 \(regroupement\)/m)
+        .and have_css("tbody tr", text: /AMCR.*1 pour 5 \(regroupement\)\s+15 janv\./m)
     end
   end
 

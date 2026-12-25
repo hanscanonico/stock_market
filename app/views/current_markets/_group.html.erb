@@ -4,13 +4,13 @@
     <%= t("current_markets.groups.#{group.key}.note") %>
     <% if group.key == :sectors %><%= link_to t("sectors.longer"), sectors_path %><% end %>
   </p>
-  <div class="assets-table-container stock-list">
+  <div class="assets-table-container instrument-list">
     <table class="assets-table">
       <thead>
         <tr>
           <th scope="col"><%= t("assets.index.table.name") %></th>
-          <th scope="col"><%= t("assets.index.table.price") %></th>
-          <th scope="col"><%= t("markets.change") %></th>
+          <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+          <th scope="col" class="asset-table-change"><%= t("markets.change") %></th>
         </tr>
       </thead>
       <tbody id="<%= group.key %>_rows">

@@ -31,7 +31,7 @@ module GroupReturnsHelper
     label = t("group_returns.periods.#{period}", year: page.year)
     path = url_for(period: (period unless period == page.class::PERIODS.first))
     sort = "descending" if period == page.period
-    tag.th(link_to(label, path, title: t("group_returns.sort")), scope: "col", aria: { sort: sort })
+    tag.th(link_to(label, path, title: t("group_returns.sort")), scope: "col", class: "asset-table-return", aria: { sort: sort })
   end
 
   private

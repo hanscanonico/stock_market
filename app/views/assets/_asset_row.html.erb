@@ -4,7 +4,7 @@
   <% if user_signed_in? %>
     <td class="asset-table-watchlist"><%= render "shared/watchlist_toggle", asset: asset, **star %></td>
   <% end %>
-  <%= render "shared/instrument_name", asset: asset %>
+  <%= render "shared/instrument_name", name: asset.common_name, detail: asset.other_name, href: instrument_path(asset.symbol) %>
   <td class="asset-table-price" id="<%= dom_id(asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
   <td class="asset-table-change" id="<%= dom_id(asset, :live_change) %>"><%= render live_change_partial(list.drawn), live: live %></td>
   <td class="asset-table-year" id="<%= dom_id(asset, :live_year) %>"><%= render "live_quotes/year", year: list.year_chart(live) %></td>

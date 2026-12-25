@@ -27,13 +27,13 @@ RSpec.describe "Biggest one-day stock moves" do
 
     expect(page).to have_css("h1", text: "The biggest one-day moves of US stocks in 2026", exact_text: true)
     expect(page).to have_text("Falls of 20% or more from one close to the next in 2026: 1. Rises of 20% or more: 2.")
-    expect(rows("Largest falls")).to eq(["Super Micro Computer, Inc. SMCI · Jan 2 −33.3% +22.5%", "The Coca-Cola Company KO · Dec 21 −12.0% —"])
-    expect(rows("Largest rises")).to eq(["Moderna, Inc. MRNA · Aug 19 +177.0% −7.5%", "Super Micro Computer, Inc. SMCI · Dec 21 +22.5% —"])
+    expect(rows("Largest falls")).to eq(["SMCI Super Micro Computer, Inc. −33.3% Jan 2 +22.5%", "KO The Coca-Cola Company −12.0% Dec 21 —"])
+    expect(rows("Largest rises")).to eq(["MRNA Moderna, Inc. +177.0% Aug 19 −7.5%", "SMCI Super Micro Computer, Inc. +22.5% Dec 21 —"])
     expect(page).to have_text("Covers the US-listed stocks we follow (3 in 2026), not the whole market")
 
     click_link "The biggest one-day moves of US stocks in 2025"
     expect(page).to have_current_path("/biggest-stock-moves/2025")
-    expect(rows("Largest falls")).to eq(["Super Micro Computer, Inc. SMCI · Jul 1 −30.0% −16.0%"])
+    expect(rows("Largest falls")).to eq(["SMCI Super Micro Computer, Inc. −30.0% Jul 1 −16.0%"])
     expect(page).to have_text("Largest rises No stock rose by 10% or more.", normalize_ws: true)
     expect(page).to have_no_link("The biggest one-day moves of US stocks in 2025")
     click_link "← The latest moves"
@@ -50,7 +50,7 @@ RSpec.describe "Biggest one-day stock moves" do
     expect(page).to have_title(/\APlus fortes hausses et baisses en un jour en 2026, actions US/)
     expect(page).to have_css("h1", text: "Les plus fortes variations d'actions américaines en un jour en 2026", exact_text: true)
     expect(page.html).to include("en 2026\u00a0: 1. Hausses de 20\u00a0% ou plus\u00a0: 2.")
-    expect(rows("Plus fortes hausses").first).to eq("Moderna, Inc. MRNA · 19 août +177,0 % −7,5 %")
+    expect(rows("Plus fortes hausses").first).to eq("MRNA Moderna, Inc. +177,0 % 19 août −7,5 %")
   end
 
   it "says that no stock fell in a year with rises alone", :aggregate_failures do
@@ -112,7 +112,7 @@ RSpec.describe "Biggest one-day stock moves" do
       emulate_width(320)
       visit "/fr/biggest-stock-moves"
 
-      expect(page).to have_css("tbody .asset-table-change", count: 8)
+      expect(page).to have_css("tbody .asset-table-return", count: 8)
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
       expect(page.evaluate_script("Math.max(...[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth))")).to eq(0)
     end

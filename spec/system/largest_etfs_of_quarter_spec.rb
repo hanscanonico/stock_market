@@ -27,7 +27,7 @@ RSpec.describe "Largest ETFs of a finished quarter" do
     expect(page).to have_css("h1", text: "The 100 largest US ETFs in Q3 2026", exact_text: true)
     expect(page).to have_text("1 of 3 funds beat the S&P 500, whose return was +2.3%. Median return of the funds: +2.3%.")
     expect(all("tbody tr").map { |row| row.text.squish })
-      .to eq(["Financial Select Sector SPDR Fund (XLF) +12.4% +6.8%", "Vanguard S&P 500 ETF (VOO) +2.3% −3.2%", "iShares 20+ Year Treasury Bond ETF (TLT) −3.2% −1.9%"])
+      .to eq(["XLF Financial Select Sector SPDR Fund +12.4% +6.8%", "VOO Vanguard S&P 500 ETF +2.3% −3.2%", "TLT iShares 20+ Year Treasury Bond ETF −3.2% −1.9%"])
     expect(page).to have_css("[aria-current=page]", text: "Q3 2026", count: 1)
 
     within("nav[aria-labelledby=months]") { click_link "July", match: :first }
@@ -68,7 +68,7 @@ RSpec.describe "Largest ETFs of a finished quarter" do
       emulate_width(320)
       visit "/fr/largest-etfs/2026/q3"
 
-      expect(page).to have_css("tbody .asset-table-change", count: 6)
+      expect(page).to have_css("tbody .asset-table-return", count: 6)
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
       expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.assets-table-container'))")).to eq(0)
     end

@@ -31,7 +31,7 @@ RSpec.describe "CAC 40 stocks of a finished year" do
     expect(page).to have_text("From the close of Dec 31, 2024 to the close of Dec 31, 2025, dividends included.")
     expect(page).to have_text("2 of 3 stocks rose. Median return: +15.6%. The index itself: +10.4%. A fund that tracks it, dividends included: +14.0%.")
     expect(page).to have_css("th", text: "2025", exact_text: true)
-    expect(table_rows).to eq(["Société Générale S.A. +161.8% +7.0%", "L'Oréal S.A. +15.6% 0.0%", "Pernod Ricard S.A. −29.2% −15.3%"])
+    expect(table_rows).to eq(["Société Générale S.A. GLE.PA +161.8% +7.0%", "L'Oréal S.A. OR.PA +15.6% 0.0%", "Pernod Ricard S.A. RI.PA −29.2% −15.3%"])
     expect(page).to have_text("Some may not have been in it at the time.")
     expect(page).to have_text("after its fees, and its closing price can stray a little from the index's.")
     expect(page).to have_no_link("2025", exact: true)
@@ -62,7 +62,7 @@ RSpec.describe "CAC 40 stocks of a finished year" do
     travel_to(Time.utc(2027, 1, 1, 9))
     Asset.find_each { |stock| seed_asset_values(stock, [Date.new(2026, 12, 31)]) { { close: 130.9 } } }
     visit "/cac-40-stocks/2026"
-    expect(table_rows).to eq(["Pernod Ricard S.A. +84.9%", "L'Oréal S.A. +13.2%", "Société Générale S.A. −50.0%"])
+    expect(table_rows).to eq(["Pernod Ricard S.A. RI.PA +84.9%", "L'Oréal S.A. OR.PA +13.2%", "Société Générale S.A. GLE.PA −50.0%"])
     expect(page).to have_link("2025", href: "/cac-40-stocks/2025", exact: true)
     visit "/cac-40-stocks/2027"
     expect(page).to have_current_path("/cac-40-stocks")

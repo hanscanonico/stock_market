@@ -16,19 +16,7 @@
 
 /* The room of three lists of ten companies. */
 .movers-expected {
-  min-height: 820px;
-}
-
-/* The symbol's column takes the width the figures leave, and one line, so that every row is as high. */
-.movers-today .asset-table-symbol {
-  width: 100%;
-  max-width: 0;
-}
-
-.movers-today :is(th, td):not(:first-child) {
-  padding-inline-start: 0;
-  text-align: right;
-  white-space: nowrap;
+  min-height: 830px;
 }
 
 .movers-today .asset-table-row:not(:has(.row-link)) {
@@ -36,21 +24,8 @@
   cursor: auto;
 }
 
-.movers-today .row-link {
+.movers-today .row-link > :first-child {
   text-decoration: underline;
-}
-
-.mover-symbol {
-  font-family: var(--font-mono);
-}
-
-.mover-detail {
-  display: block;
-  overflow: hidden;
-  font-size: var(--font-size-xs);
-  color: var(--ink-faint);
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 @media (max-width: 64em) {
@@ -60,6 +35,6 @@
   }
 
   .movers-expected {
-    min-height: 2050px;
+    min-height: 2200px;
   }
 }
