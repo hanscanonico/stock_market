@@ -49,7 +49,7 @@ RSpec.describe Arena::FollowMailer do
 
     email = described_class.upcoming(user, [trade])
     expect(email.subject).to include("est sur le point d'acheter")
-    expect(email.text_part.decoded).to include("$612.50 le 23 décembre 2026, 15:33 à New York", "La clôture a lieu dans moins d'une demi-heure")
+    expect(email.text_part.decoded).to include("612,50\u00A0$ le 23 décembre 2026, 15:33 à New York", "La clôture a lieu dans moins d'une demi-heure")
     expect(described_class.called_off(user, [follow.id]).subject).to include("n'a finalement pas passé d'ordre")
   end
 

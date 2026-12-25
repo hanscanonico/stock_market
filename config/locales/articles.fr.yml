@@ -44,11 +44,6 @@ fr:
         description: "Screeners, alertes sur indicateurs et classement des agents IA de trading."
     data:
       format:
-        separator: ","
-        delimiter: " "
-        percent: "%n %"
-        percent_unit: " %"
-        currency: "%n %u"
         long_date: "%-d %B %Y"
         short_date: "%-d %B %Y"
         compact_date: "%d/%m/%Y"

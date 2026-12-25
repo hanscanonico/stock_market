@@ -43,7 +43,7 @@ RSpec.describe LiveQuotesHelper do
       gold = create(:commodity, symbol: "GC=F", currency: "USD", current_price_date: 2.days.ago.to_date)
       rate = create(:interest_rate, symbol: "^TNX", name: "US 10 Year Treasury", currency: "USD", current_price_date: 2.days.ago.to_date)
 
-      I18n.with_locale(:fr) { expect(text(live_quote("GC=F", price: 97.0), gold)).to eq("$97.00 -3.00% Or") }
+      I18n.with_locale(:fr) { expect(text(live_quote("GC=F", price: 97.0), gold)).to eq("97,00\u00A0$ -3,00\u00A0% Or") }
       expect(text(live_quote("^TNX", price: 5.03, previous_close: 5.01), rate)).to eq("5.03% +0.02 pt US 10 Year Treasury")
     end
   end

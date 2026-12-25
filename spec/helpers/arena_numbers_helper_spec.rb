@@ -29,14 +29,6 @@ RSpec.describe ArenaNumbersHelper do
     end
   end
 
-  describe "#arena_price" do
-    it "keeps the currency of the asset, with more decimals under one unit", :aggregate_failures do
-      expect([[22_214.8, "HKD"], [0.2145, "USD"], [nil, "USD"]].map { |price| helper.arena_price(*price) })
-        .to eq(["HK$22,214.80", "$0.2145", "—"])
-      expect(french { helper.arena_price(520.55, "GBP") }).to eq("520,55 £")
-    end
-  end
-
   describe "#arena_points" do
     it "reads as percentage points", :aggregate_failures do
       expect(helper.arena_points(BigDecimal("3.4196"))).to eq("+3.42 pts")

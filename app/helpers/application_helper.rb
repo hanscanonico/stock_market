@@ -42,6 +42,15 @@ module ApplicationHelper
     number_to_currency(value, unit: currency_unit(currency), precision: precision, **)
   end
 
+  # Rails groups the digits of amounts of money only.
+  def grouped_number(value, precision: 2, **)
+    number_with_precision(value, precision: precision, delimiter: t("number.format.delimiter"), **)
+  end
+
+  def grouped_percent(value, precision: 2)
+    number_to_percentage(value, precision: precision, delimiter: t("number.format.delimiter"))
+  end
+
   # A number field shows nothing for a text, and 350.0 for 350.
   def typed_number(value)
     return if value.nil?

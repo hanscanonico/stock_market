@@ -12,6 +12,7 @@ search:
 ignore_missing:
   en:
     # Rails ships the English.
+    - "number.*"
     - "support.array.*"
     - "errors.*"
     - "activerecord.errors.messages.*"

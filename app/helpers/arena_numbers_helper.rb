@@ -15,7 +15,7 @@ module ArenaNumbersHelper
   end
 
   def arena_share(value, precision: 0)
-    number_to_percentage(value, precision: precision, format: arena_number_format(:percent), **arena_separators)
+    grouped_percent(value, precision: precision)
   end
 
   # The gap between two returns, in percentage points.
@@ -26,15 +26,10 @@ module ArenaNumbersHelper
   def arena_money(value, precision: 0)
     return "—" if value.nil?
 
-    number_to_currency(value, precision: precision, format: arena_number_format(:currency), **arena_separators)
+    number_to_currency(value, precision: precision)
   end
 
-  # A price in the currency of its asset.
-  def arena_price(value, currency)
-    format_asset_price(value, currency, format: arena_number_format(:currency), **arena_separators)
-  end
-
-  def arena_count(value) = number_with_delimiter(value, delimiter: arena_number_format(:delimiter))
+  def arena_count(value) = number_with_delimiter(value)
 
   # A sentence that agrees with +count+ and writes it out as %{number}.
   def arena_counted(key, count, **) = t(key, count: count, number: arena_count(count), **)
@@ -52,13 +47,7 @@ module ArenaNumbersHelper
 
   private
 
-  def arena_decimal(value, precision, **) = number_with_precision(value, precision: precision, **arena_separators, **)
-
-  def arena_separators
-    { separator: arena_number_format(:separator), delimiter: arena_number_format(:delimiter) }
-  end
-
-  def arena_number_format(part) = t("articles.data.format.#{part}")
+  def arena_decimal(value, precision, **) = grouped_number(value, precision: precision, **)
 
   def arena_signed(value)
     rounded = arena_rounded(value)

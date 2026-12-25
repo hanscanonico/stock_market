@@ -156,16 +156,15 @@ module LiveQuotesHelper
   end
 
   # 196,558,036 shares are "197M", or "197 M" in French.
-  def short_volume(shares, **)
-    format = t("live_quotes.movers.volume_format")
-    number_to_human(shares, units: :"live_quotes.movers.volume_units", format: format, **)
+  def short_volume(shares)
+    number_to_human(shares, units: :"live_quotes.movers.volume_units", format: t("live_quotes.movers.volume_format"))
   end
 
-  # "$38.1B", with the point of the other figures of a list in French too.
+  # "$38.1B", or "38,1 Md $" in French.
   def short_money(amount, currency)
     return tag.span("—", class: "text-muted") unless amount&.positive?
 
-    "#{currency_unit(currency)}#{short_volume(amount, separator: '.')}"
+    t("number.currency.format.format").sub("%u", currency_unit(currency)).sub("%n", short_volume(amount))
   end
 
   def figures_date(figures)
@@ -176,7 +175,8 @@ module LiveQuotesHelper
   def volume_note(figures)
     return if (share = figures.volume_share).nil?
 
-    t("live_quotes.figures.volume_share", share: share < 1 ? "<1%" : number_to_percentage(share, precision: 0))
+    written = number_to_percentage([share, 1].max, precision: 0)
+    t("live_quotes.figures.volume_share", share: share < 1 ? "<#{written}" : written)
   end
 
   def year_range_note(asset, range)

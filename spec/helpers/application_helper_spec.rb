@@ -30,6 +30,13 @@ RSpec.describe ApplicationHelper do
       expect(helper.format_asset_price(0, "USD")).to eq("$0.00")
     end
 
+    it "writes it the French way in French, without letting a line break inside", :aggregate_failures do
+      I18n.with_locale(:fr) do
+        expect(helper.format_asset_price(22_214.8, "HKD")).to eq("22\u202F214,80\u00A0HK$")
+        expect(helper.format_asset_price(-0.0502303, "USD")).to eq("-0,05023\u00A0$")
+      end
+    end
+
     it "shows a dash for no price" do
       expect(helper.format_asset_price(nil, "USD")).to eq("—")
     end

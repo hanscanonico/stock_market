@@ -24,16 +24,16 @@
                 <%= row[:asset].processed_name %>
                 <span class="block text-muted">
                   <%= t("arena.agent.quantity_at_price", quantity: arena_quantity(row[:shares]),
-                                                         price: arena_price(row[:position].entry_price, row[:asset].currency_or_usd)) %>
+                                                         price: format_asset_price(row[:position].entry_price, row[:asset].currency_or_usd)) %>
                 </span>
               </span>
             </td>
             <td class="text-sm hidden-mobile"><%= row[:asset].processed_name %></td>
             <td class="font-mono text-sm text-right hidden-mobile"><%= arena_quantity(row[:shares]) %></td>
-            <td class="font-mono text-sm text-right hidden-mobile"><%= arena_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
+            <td class="font-mono text-sm text-right hidden-mobile"><%= format_asset_price(row[:position].entry_price, row[:asset].currency_or_usd) %></td>
             <td class="font-mono text-sm text-right hidden-mobile"><%= arena_money(row[:entry_fee], precision: 2) %></td>
             <td class="font-mono text-sm text-right">
-              <%= tag.span arena_price(row[:current_price], row[:asset].currency_or_usd),
+              <%= tag.span format_asset_price(row[:current_price], row[:asset].currency_or_usd),
                            data: price_data(row[:asset].symbol, row[:current_price], row[:priced_at]) %>
               <% if row[:price_note] %>
                 <div class="text-xs text-muted font-normal"><%= row[:price_note] %></div>

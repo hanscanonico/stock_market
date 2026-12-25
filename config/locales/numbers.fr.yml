@@ -1,0 +1,12 @@
+fr:
+  number:
+    format:
+      separator: ","
+      delimiter: "\u202f"
+    currency:
+      format:
+        format: "%n\u00a0%u"
+        negative_format: "-%n\u00a0%u"
+    percentage:
+      format:
+        format: "%n\u00a0%"

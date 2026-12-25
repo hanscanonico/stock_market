@@ -95,8 +95,7 @@ module Investments
     def drawn? = chart_data[:labels].any?
 
     def chart_options
-      options = Charts::OptionsBuilderService.call(number_format: chart_format, begin_at_zero: true, enable_zoom: false)
-      options.merge(locale: Charts::NumberFormat::LOCALES.fetch(I18n.locale))
+      Charts::OptionsBuilderService.call(number_format: chart_format, begin_at_zero: true, enable_zoom: false)
     end
 
     def chart_label

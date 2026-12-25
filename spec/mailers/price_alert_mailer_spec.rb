@@ -60,7 +60,7 @@ RSpec.describe PriceAlertMailer do
       let(:alerts) { [reached(symbol: "AAPL", name: "Apple Inc.", direction: "fall", price_at_check: 353)] }
 
       it "says the same of the day's low" do
-        expect(bodies).to all(include("En baisse à $351.20, le plus bas du jour, vu le 23 décembre 2026, 10:35 à New York, le prix étant revenu à $353.00"))
+        expect(bodies).to all(include("En baisse à 351,20 $, le plus bas du jour, vu le 23 décembre 2026, 10:35 à New York, le prix étant revenu à 353,00 $"))
       end
     end
   end

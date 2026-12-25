@@ -16,6 +16,16 @@ RSpec.describe InstrumentPricesHelper do
     expect(helper.instrument_price(asset(:interest_rate, "USD"), nil)).to eq("—")
   end
 
+  it "writes prices, changes and points the French way in French", :aggregate_failures do
+    I18n.with_locale(:fr) do
+      expect(helper.instrument_price(asset(:index, "EUR"), 8221.5596)).to eq("8\u202F221,56")
+      expect(helper.instrument_price(asset(:interest_rate, "USD"), 5.014)).to eq("5,01\u00A0%")
+      expect(move(asset(:stock, "USD"), -1234.5, -3.24, 345.67)).to eq("-3,24\u00A0$ (-1\u202F234,50\u00A0%)")
+      expect(helper.signed_change(0.02, points: true)).to eq("+0,02 pt")
+      expect(helper.signed_percent(BigDecimal("8.7"))).to eq("+8,7\u00A0%")
+    end
+  end
+
   it "counts a converted index in money" do
     expect(helper.instrument_price(asset(:index, "EUR"), 8781.45, currency: "USD")).to eq("$8,781.45")
   end

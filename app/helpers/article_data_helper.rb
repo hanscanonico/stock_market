@@ -157,7 +157,7 @@ module ArticleDataHelper
     return "—" if value.nil?
 
     case unit
-    when :percent then "#{article_number(value)}#{t('articles.data.format.percent_unit')}"
+    when :percent then grouped_percent(value)
     when :points then article_number(value)
     when :pair then article_number(value, precision: pair_precision(series.currency))
     else article_money(value, series.currency, precision: 2)

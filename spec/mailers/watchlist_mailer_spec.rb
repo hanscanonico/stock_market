@@ -52,7 +52,7 @@ RSpec.describe WatchlistMailer do
 
     it "counts them and names three", :aggregate_failures do
       expect(mail.subject).to eq("4 fortes variations parmi vos favoris\u00a0: A, B, C…")
-      expect(bodies).to all(include("4 de vos favoris ont fortement varié", "D Inc. (D)", "-5.00% depuis la dernière clôture"))
+      expect(bodies).to all(include("4 de vos favoris ont fortement varié", "D Inc. (D)", "-5,00\u00A0% depuis la dernière clôture"))
     end
   end
 end

@@ -45,7 +45,7 @@ module Arena
     end
 
     def options(format, y_axis: {})
-      { locale: Charts::NumberFormat::LOCALES.fetch(I18n.locale), scales: { y: { ticks: { format: format } }.merge(y_axis) } }
+      { scales: { y: { ticks: { format: format } }.merge(y_axis) } }
     end
   end
 end

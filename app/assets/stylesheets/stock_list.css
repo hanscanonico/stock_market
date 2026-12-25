@@ -22,7 +22,7 @@
     font-size: var(--font-size-2xs);
   }
 
-  .stock-list-two-changes .asset-table-change span {
+  .stock-list .asset-table-change span {
     padding-inline: var(--space-1);
   }
 }

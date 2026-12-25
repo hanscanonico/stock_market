@@ -34,8 +34,8 @@ module ArticlesHelper
   def article_percent(value, signed: true, precision: 1, unit: true)
     return "—" if value.nil?
 
-    formatted = number_to_percentage(value.abs, precision: precision, **article_number_format,
-                                                format: unit ? t("articles.data.format.percent") : "%n")
+    size = value.abs
+    formatted = unit ? grouped_percent(size, precision: precision) : grouped_number(size, precision: precision)
     sign = if value.negative? && formatted.match?(/[1-9]/) then MINUS
            elsif signed && value.positive? then "+"
            end
@@ -51,14 +51,13 @@ module ArticlesHelper
   def article_money(value, currency = "USD", precision: 0)
     return "—" if value.nil?
 
-    number_to_currency(value, unit: currency_unit(currency), precision: precision, **article_number_format,
-                              format: t("articles.data.format.currency"))
+    number_to_currency(value, unit: currency_unit(currency), precision: precision)
   end
 
   def article_number(value, precision: 2)
     return "—" if value.nil?
 
-    number_with_precision(value, precision: precision, **article_number_format)
+    grouped_number(value, precision: precision)
   end
 
   def article_change_class(value, precision: 1)
@@ -71,10 +70,6 @@ module ArticlesHelper
 
   def article_time(date, format)
     tag.time(l(date, format: t("articles.data.format.#{format}")), datetime: date.iso8601)
-  end
-
-  def article_number_format
-    { separator: t("articles.data.format.separator"), delimiter: t("articles.data.format.delimiter") }
   end
 
   def instrument_names
