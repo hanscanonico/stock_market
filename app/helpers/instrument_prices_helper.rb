@@ -20,6 +20,14 @@ module InstrumentPricesHelper
     end
   end
 
+  # Those that instrument_price shows.
+  def price_decimals(asset, value)
+    return pair_precision(asset.currency) if asset.category == "foreign_exchange"
+    return 2 if asset.rate? || asset.category == "index" || value.abs >= 1
+
+    ApplicationHelper::SUB_DOLLAR_PRECISION
+  end
+
   # "+$3.25 (+0.95%)". The change of a rate is in points already, which say it all.
   def price_move(asset, change, amount:, price:, currency: asset.currency)
     written = signed_change(change, points: asset.rate?)

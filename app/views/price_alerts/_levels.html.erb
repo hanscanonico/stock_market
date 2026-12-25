@@ -1,0 +1,14 @@
+<%# locals: (live:) %>
+<% levels = price_alert_levels(live) %>
+<% return if levels.empty? %>
+<div class="mb-4" role="group" aria-labelledby="price_alert_levels_title">
+  <p id="price_alert_levels_title" class="text-sm mb-2"><%= t("price_alerts.levels.title") %></p>
+  <div class="flex flex-wrap gap-2">
+    <% levels.each do |level| %>
+      <%= price_alert_level_link(live, level) %>
+    <% end %>
+  </div>
+  <% if (note = price_alert_closes_note(live, levels)) %>
+    <p class="text-muted text-sm mt-2 mb-0"><%= note %></p>
+  <% end %>
+</div>
