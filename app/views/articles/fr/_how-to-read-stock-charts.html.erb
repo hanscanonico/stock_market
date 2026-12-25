@@ -23,7 +23,7 @@
   <li><strong>Le graphique en chandeliers japonais</strong> montre les mêmes quatre prix : un corps épais entre ouverture et clôture, et de fines mèches jusqu'au plus haut et au plus bas. Le corps est coloré (en général vert ou creux si la clôture dépasse l'ouverture, rouge ou plein dans le cas contraire), ce qui rend le sens de la séance immédiatement visible.</li>
 </ul>
 
-<p>Les chandeliers sont l'affichage par défaut de la plupart des plateformes de courtage, car ils rendent visible la lutte à l'intérieur de chaque séance. La courbe reste préférable pour la vue d'ensemble. Sur VantageLedger, les graphiques d'instruments tracent la clôture quotidienne en courbe ou en colonnes, et affichent à côté l'ouverture, le plus haut, le plus bas, la clôture et le volume de la dernière séance. Au-dessus, un graphique plus petit trace la journée ou les cinq derniers jours.</p>
+<p>Les chandeliers sont l'affichage par défaut de la plupart des plateformes de courtage, car ils rendent visible la lutte à l'intérieur de chaque séance. La courbe reste préférable pour la vue d'ensemble. Sur VantageLedger, les graphiques d'instruments tracent la clôture quotidienne en courbe, ou des chandeliers d'un jour, d'une semaine, d'un mois ou plus, selon la période affichée. L'ouverture, le plus haut, le plus bas, la clôture et le volume de la dernière séance sont à côté. Au-dessus, un graphique plus petit trace la journée ou les cinq derniers jours.</p>
 
 <h2>Anatomie d'un chandelier, avec un exemple réel</h2>
 
@@ -125,7 +125,7 @@
 
 <%= article_trailing_returns "^GSPC", years: [1, 5, 10, 20, 30, 50] %>
 
-<p>Règle pratique : échelle logarithmique pour tout graphique de plus de quelques années, ou dès que le prix a été multiplié plusieurs fois ; échelle linéaire pour les fenêtres courtes, où la différence est négligeable. Le graphique de VantageLedger est en échelle linéaire : sur une longue période, comparez donc les variations en pourcentage, comme dans le tableau ci-dessus, plutôt que la hauteur des mouvements. Notez aussi qu'avant 1970, son historique du S&amp;P 500 ne contient que la clôture quotidienne, sans ouverture, plus haut ni plus bas : impossible de tracer ces décennies en chandeliers.</p>
+<p>Règle pratique : échelle logarithmique pour tout graphique de plus de quelques années, ou dès que le prix a été multiplié plusieurs fois ; échelle linéaire pour les fenêtres courtes, où la différence est négligeable. Le graphique de VantageLedger est en échelle linéaire : sur une longue période, comparez donc les variations en pourcentage, comme dans le tableau ci-dessus, plutôt que la hauteur des mouvements. Notez aussi qu'avant 1962, son historique du S&amp;P 500 ne contient que la clôture quotidienne, sans ouverture, plus haut ni plus bas : les chandeliers de ces décennies sont faits des seules clôtures.</p>
 
 <h2>Cours ajustés ou non ajustés : divisions et dividendes</h2>
 

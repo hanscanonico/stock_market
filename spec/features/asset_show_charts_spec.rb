@@ -18,18 +18,11 @@ RSpec.describe "Asset Show Charts", :js do
     container = find("[data-controller~='stock-chart']")
     expect(JSON.parse(container["data-stock-chart-data-value"])["labels"].size).to eq(60)
 
-    expect(page).to have_button(I18n.t("shared.chart.line"))
-    expect(page).to have_button(I18n.t("shared.chart.bar"))
+    expect(page).to have_css("button[aria-pressed=true]", text: I18n.t("shared.chart.line"))
+    expect(page).to have_css("button[aria-pressed=false]", text: I18n.t("shared.chart.candles"))
     expect(page).to have_no_button(I18n.t("shared.chart.reset_zoom"))
 
     expect(page).to have_no_css(".indicator", visible: :all)
-  end
-
-  it "marks only the chosen chart type", :aggregate_failures do
-    %w[bar line].each do |type|
-      click_button I18n.t("shared.chart.#{type}")
-      expect(all("button.active[data-chart-type]").pluck("data-chart-type")).to eq([type])
-    end
   end
 
   describe "no JS console errors" do

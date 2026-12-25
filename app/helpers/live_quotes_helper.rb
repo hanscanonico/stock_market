@@ -34,13 +34,6 @@ module LiveQuotesHelper
   # With +drawn+, the day's small line beside the change.
   def live_change_partial(drawn) = drawn ? "live_quotes/day_change" : "live_quotes/row_change"
 
-  # The note tells it from a close under the pointer.
-  def live_chart_point(live)
-    return {} unless live.ahead_of_closes?
-
-    { date: live.date.iso8601, price: live.price, note: (t("live_quotes.day_in_progress") if live.moving?) }.compact
-  end
-
   def chart_readings(asset, chart)
     chart.readings.map do |across, down, at, price|
       [across.round(1), down.round(1),

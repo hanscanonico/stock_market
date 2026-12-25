@@ -1,27 +1,53 @@
 import { Controller } from "@hotwired/stimulus"
-import { fullDate } from "chart_calendar"
+import { candles, showCandles } from "chart_candles"
 import { loadChartJs } from "chart_js_loader"
 
 // Redrawing a century of daily closes keeps a phone busy for a third of a second.
 const LONG_HISTORY = 5000
 const REST_BETWEEN_REDRAWS = 60 * 1000
+const KEY = "chart_type"
+
+function keptType() {
+  try {
+    return localStorage.getItem(KEY)
+  } catch {
+    return null
+  }
+}
+
+function keepType(type) {
+  try {
+    localStorage.setItem(KEY, type)
+  } catch {
+    // The choice then lasts as long as the page.
+  }
+}
+
+const hasCandles = ({ datasets }) => Boolean(datasets.find(({ overlay }) => !overlay).candles)
+const known = (price) => price === undefined ? null : Number(price)
 
 export default class extends Controller {
-  static targets = ["canvas", "status", "livePoint", "reset"]
+  static targets = ["canvas", "status", "livePoint", "reset", "type", "candleStatus", "candleNote", "candleSpan"]
   static values = {
     data: Object,
     url: String,
+    candlesUrl: String,
+    candleWords: Object,
     loadingMessage: String,
     errorMessage: String,
-    type: String,
     options: Object
   }
 
   #overlays = new Map()
   #dataRequest = null
   #redrawnAt = -Infinity
+  #asCandles = false
+  #candlesOnTheWay = null
 
   async connect() {
+    this.#choose(this.candlesUrlValue && keptType())
+    this.#say(null)
+    this.#noteSpan(null)
     this.#showStatus(this.loadingMessageValue)
     const request = this.#dataRequest = new AbortController()
     const [chartJsLoaded, data] = await Promise.all([loadChartJs(), this.#loadData(request.signal)])
@@ -50,15 +76,30 @@ export default class extends Controller {
     this.#drawOverlays()
     if (this.hasStatusTarget) this.statusTarget.hidden = true
     window.dispatchEvent(new CustomEvent("price-chart:ready"))
+    // Candles chosen before the chart was there.
+    if (this.#asCandles && !hasCandles(data)) this.#showType()
   }
 
   async #loadData(signal) {
-    if (!this.urlValue) return this.dataValue
+    const withCandles = this.#asCandles && await this.#fetchCandles(signal)
+    return withCandles || (this.urlValue ? this.#fetch(this.urlValue, signal) : this.dataValue)
+  }
+
+  // Without them, the line stays.
+  async #fetchCandles(signal) {
+    const data = await this.#fetch(this.candlesUrlValue, signal)
+    if (signal.aborted) return
+    this.#say(null)
+    if (data && hasCandles(data)) return data
+    if (!this.#asCandles) return
+
+    this.#choose("line")
+    this.#say("failed")
+  }
+
+  async #fetch(url, signal) {
     try {
-      const response = await fetch(this.urlValue, {
-        headers: { Accept: "application/json" },
-        signal
-      })
+      const response = await fetch(url, { headers: { Accept: "application/json" }, signal })
       return response.ok ? await response.json() : null
     } catch {
       return null
@@ -83,18 +124,15 @@ export default class extends Controller {
   }
 
   createChart(data) {
-    const options = this.optionsValue
+    const options = { plugins: {}, ...this.optionsValue }
 
-    if (options.plugins?.zoom) {
+    if (options.plugins.zoom) {
       const { zoom, pan } = options.plugins.zoom
       zoom.onZoomComplete = pan.onPanComplete = () => this.#announceZoom()
     }
 
-    if (this.hasLivePointTarget) {
-      options.plugins.tooltip = { callbacks: { title: ([point]) => point && this.#dayName(point.label) } }
-    }
-
-    this.chart = new window.Chart(this.canvasTarget, { type: this.typeValue || "line", data, options })
+    if (this.candlesUrlValue) this.#drawType(options, data)
+    this.chart = new window.Chart(this.canvasTarget, { type: "line", data, options, plugins: [candles, this.#note] })
   }
 
   #announceZoom() {
@@ -120,36 +158,81 @@ export default class extends Controller {
   // The daily closes stop at the last session stored: the price of the moment comes after them.
   #endWithLivePoint() {
     if (!this.hasLivePointTarget) return false
-    const { date, price } = this.livePointTarget.dataset
-    const { labels, datasets } = this.chart.data
-    const closes = datasets.find(dataset => !dataset.overlay)
+    const { date, price, low, high, note } = this.livePointTarget.dataset
+    const { labels } = this.chart.data
+    const closes = this.#closes
     const drawn = labels.at(-1) === date
+    this.chart.data.unfinished = note && { day: date, note }
     if (!price || labels.at(-1) > date || (drawn && closes.data.at(-1) === price)) return false
 
     if (!drawn) labels.push(date)
     closes.data[labels.length - 1] = price
+    if (closes.candles) {
+      const open = drawn ? closes.candles.at(-1)[0] : null
+      closes.candles[labels.length - 1] = [open, known(low), known(high)]
+    }
     const { rising, falling } = closes.trends
     Object.assign(closes, Number(price) < Number(closes.data[0]) ? falling : rising)
     return true
   }
 
-  #dayName(day) {
-    const { date, note } = this.livePointTarget.dataset
-    return day === date && note ? `${fullDate(day)}, ${note}` : fullDate(day)
+  get #closes() {
+    return this.chart.data.datasets.find(dataset => !dataset.overlay)
   }
 
-  changeType(event) {
-    const newType = event.currentTarget.dataset.chartType
-    this.typeValue = newType
+  chooseType({ currentTarget: { value } }) {
+    keepType(value)
+    this.#choose(value)
+    this.#say(null)
+    if (this.chart) this.#showType()
+  }
 
-    this.element.querySelectorAll('[data-chart-type]').forEach(btn => {
-      btn.classList.toggle('active', btn === event.currentTarget)
+  async #showType() {
+    if (this.#asCandles && !hasCandles(this.chart.data)) await this.#loadCandles()
+    if (!this.chart) return
+
+    this.#drawType(this.chart.options, this.chart.data)
+    this.chart.update()
+    window.dispatchEvent(new CustomEvent("price-chart:ready"))
+  }
+
+  #drawType(options, data) {
+    showCandles(options, this.#asCandles && hasCandles(data), this.candleWordsValue)
+  }
+
+  async #loadCandles() {
+    this.#say("loading")
+    this.#candlesOnTheWay ??= this.#fetchCandles(this.#dataRequest.signal)
+    const data = await this.#candlesOnTheWay
+    this.#candlesOnTheWay = null
+    if (!data || !this.chart) return
+
+    this.chart.data.labels = data.labels
+    this.chart.data.datasets.splice(0, 1, ...data.datasets)
+    this.#endWithLivePoint()
+  }
+
+  #choose(type) {
+    this.#asCandles = type === "candles"
+    this.typeTargets.forEach((button) => {
+      const chosen = (button.value === "candles") === this.#asCandles
+      button.classList.toggle("active", chosen)
+      button.setAttribute("aria-pressed", chosen)
     })
+  }
 
-    if (this.chart) {
-      this.chart.config.type = newType
-      this.chart.update()
-    }
+  #say(words) {
+    if (this.hasCandleStatusTarget) this.candleStatusTarget.textContent = this.candleWordsValue[words] ?? ""
+  }
+
+  // What a candle covers changes with the zoom and the width of the chart.
+  #note = { id: "candleNote", afterUpdate: ({ candles }) => this.#noteSpan(candles?.span) }
+
+  #noteSpan(span) {
+    if (!this.hasCandleNoteTarget) return
+
+    this.candleNoteTarget.hidden = !span
+    if (span) this.candleSpanTarget.textContent = this.candleWordsValue[span]
   }
 
   replaceIndicatorDatasets(kind, datasets) {
@@ -173,7 +256,7 @@ export default class extends Controller {
     if (!this.chart) return
 
     // The button is about to go, and the keyboard's place on the page would go with it.
-    if (document.activeElement === this.resetTarget) this.element.querySelector("[data-chart-type].active").focus()
+    if (document.activeElement === this.resetTarget) this.element.querySelector("[aria-pressed=true], [aria-current]")?.focus()
     this.chart.resetZoom()
     window.dispatchEvent(new CustomEvent("price-chart:zoom-reset"))
   }

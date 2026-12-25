@@ -29,6 +29,15 @@ RSpec.describe "Instrument chart data" do
       expect(chart_json[:datasets].map { |d| [d[:label], d[:data]] }).to eq([["Apple Inc.", %w[150.0 151.0 152.0]]])
     end
 
+    it "adds the opening price and the range of each day, for candles", :aggregate_failures do
+      { "USD" => [[100.0, 95.0, 150.0], [100.0, 95.0, 151.0]], "EUR" => [[50.0, 47.5, 75.0], [50.0, 47.5, 75.5]] }.each do |currency, candles|
+        get chart_instrument_path(stock.symbol, candles: 1, display_currency: currency, end_date: dates.second.iso8601)
+
+        expect(chart_json[:datasets].sole[:candles]).to eq(candles)
+      end
+      expect(chart_json[:datasets].sole[:data]).to eq(%w[75.0 75.5])
+    end
+
     it "serves the French route too" do
       get "/fr/instruments/AAPL/chart"
 

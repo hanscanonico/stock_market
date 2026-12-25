@@ -15,7 +15,7 @@
   <%= render "shared/chart",
              chart_options: @show.chart_options, chart_label: @show.chart_label,
              caption: render("chart_caption"),
-             show_type_buttons: true, title: @show.chart_heading, ranges: ranges,
+             title: @show.chart_heading, ranges: ranges,
              header_link: (stop_comparing_link(@show) if @show.comparison_asset), scrolled_to: @show.compared?,
              extra_controls: safe_join([(render("indicators") if @show.comparison_asset.blank?), settings]),
              **chart_source(@show) %>

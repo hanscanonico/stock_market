@@ -38,6 +38,7 @@ module Assets
     def asset_values = @asset_values ||= @stored.bars
 
     def comparison_asset_values = @comparison_asset_values ||= stored_comparison&.bars
+    def compared? = comparison_asset_values.present?
 
     # Counted by the database: a long history has over 20,000 bars, and the page shows two of them.
     def bar_count = bar_counts.first
@@ -64,17 +65,13 @@ module Assets
     end
 
     def converted_comparison_values
-      return unless comparison_asset && comparison_asset_values.present?
+      return unless compared?
 
       @converted_comparison_values ||= converted_window(comparison_asset, comparison_asset_values)
     end
 
     def chart_data
-      @chart_data ||= Charts::DataBuilderService.call(
-        asset: asset, asset_values: closes(asset, @stored) { converted_asset_values },
-        comparison_asset: comparison_asset,
-        comparison_asset_values: closes(comparison_asset, stored_comparison) { converted_comparison_values }
-      )
+      @chart_data ||= Charts::DataBuilderService.call(asset: asset, **charted_values)
     end
 
     def indicator_datasets(config, periods:, resolved_params:)
@@ -171,6 +168,15 @@ module Assets
 
       Currencies::ConverterService.call(asset_values: values, source_currency: owner.currency,
                                         target_currency: target)
+    end
+
+    # Two assets are compared by their closes.
+    def charted_values
+      return { asset_values: converted_asset_values, candles: true } if @params[:candles] && !compared?
+
+      { asset_values: closes(asset, @stored) { converted_asset_values },
+        comparison_asset: comparison_asset,
+        comparison_asset_values: closes(comparison_asset, stored_comparison) { converted_comparison_values } }
     end
 
     # The price chart reads two columns: building a full record for every day takes over three times as long.

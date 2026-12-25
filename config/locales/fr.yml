@@ -765,8 +765,25 @@ fr:
     pagination:
       show_per_page: "Afficher %{item_name} par page :"
     chart:
-      line: "Ligne"
-      bar: "Barres"
+      line: "Courbe"
+      candles: "Chandeliers"
+      candle_guide: "Lire les chandeliers"
+      candle_words:
+        open: "Ouverture :"
+        high: "Plus haut :"
+        low: "Plus bas :"
+        close: "Clôture :"
+        price: "Prix :"
+        loading: "Chargement des chandeliers…"
+        failed: "Les chandeliers n'ont pas pu être chargés. Réessayez."
+      candle_note: "Chaque chandelier couvre %{span} : creux si la clôture dépasse l'ouverture, plein si elle est plus basse."
+      candle_spans:
+        day: "un jour"
+        week: "une semaine"
+        month: "un mois"
+        quarter: "un trimestre"
+        year: "une année"
+        decade: "une décennie"
       reset_zoom: "Annuler le zoom"
       loading: "Chargement du graphique…"
       load_failed: "Le graphique n'a pas pu être chargé. Rechargez la page pour réessayer."

@@ -11,19 +11,19 @@ module PriceChartDatasets
 
   def read_price_chart(script) = page.evaluate_script("((chart) => #{script})(#{CHART_JS})")
 
-  # The type each dataset is drawn with: its own, or the chart's.
-  def price_chart_types = read_price_chart("chart.data.datasets.map((_, i) => chart.getDatasetMeta(i).type)")
-
-  def name_under_the_pointer(day)
+  # The date, then a line for each price.
+  def under_the_pointer(day)
     read_price_chart(<<~JS)
       {
         const index = chart.data.labels.indexOf("#{day}")
         chart.tooltip.setActiveElements([], { x: 0, y: 0 })
-        chart.tooltip.setActiveElements([{ datasetIndex: 0, index }], { x: 0, y: 0 })
-        return chart.tooltip.title[0]
+        chart.tooltip.setActiveElements(chart.data.datasets.map((_, datasetIndex) => ({ datasetIndex, index })), { x: 0, y: 0 })
+        return [...chart.tooltip.title, ...chart.tooltip.body.flatMap(({ lines }) => lines)]
       }
     JS
   end
+
+  def name_under_the_pointer(day) = under_the_pointer(day).first
 
   # A pane's canvas is on the page before anything is drawn on it.
   def have_drawn_pane(kind)

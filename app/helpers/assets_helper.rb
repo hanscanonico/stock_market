@@ -30,9 +30,24 @@ module AssetsHelper
   end
 
   def chart_source(show)
-    return { chart_data: show.chart_data } if show.chart_in_page?
+    closes = show.chart_in_page? ? { chart_data: show.chart_data } : { chart_url: chart_address(show) }
+    show.compared? ? closes : closes.merge(candles_url: chart_address(show, candles: 1))
+  end
 
-    { chart_url: chart_instrument_path(show.asset.symbol, **show.chart_params) }
+  def chart_address(show, **) = chart_instrument_path(show.asset.symbol, **show.chart_params, **)
+
+  def candle_words
+    notes = t("shared.chart.candle_spans").transform_values { |span| t("shared.chart.candle_note", span: span) }
+    t("shared.chart.candle_words").merge(notes)
+  end
+
+  # The note tells it from a close under the pointer.
+  def live_chart_point(live)
+    return {} unless live.ahead_of_closes?
+
+    day = live.day_in_progress
+    { date: live.date.iso8601, price: live.price, low: day&.low, high: day&.high,
+      note: (t("live_quotes.day_in_progress") if live.moving?) }.compact
   end
 
   def indicator_search_words(configs)

@@ -5,9 +5,10 @@ module Charts
     include Callable
     include ChartDatasetHelper
 
-    def initialize(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil)
+    def initialize(asset:, asset_values:, comparison_asset: nil, comparison_asset_values: nil, candles: false)
       @asset = asset
       @asset_values = asset_values
+      @candles = candles
       @comparison_asset = comparison_asset
       @comparison_asset_values = comparison_asset_values
     end
@@ -41,9 +42,14 @@ module Charts
       prices = @asset_values.map(&:close)
 
       closes = build_dataset(label: @asset.processed_name, data: prices, border_color: trend_color(prices))
+      closes[:trends] = trends
+      closes[:candles] = @asset_values.map { |bar| candle(bar) } if @candles
 
-      { labels: labels, datasets: [closes.merge(trends: trends)] }
+      { labels: labels, datasets: [closes] }
     end
+
+    # [open, low, high]. A few old bars have an open or a close outside of their range.
+    def candle(bar) = [bar.open, *[bar.open, bar.low, bar.high, bar.close].minmax].map(&:to_f)
 
     # The live price that goes on from these closes can turn a rise into a fall.
     def trends

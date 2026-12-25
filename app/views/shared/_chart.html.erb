@@ -1,4 +1,4 @@
-<% chart_url = local_assigns[:chart_url] %>
+<% chart_url, candles_url = local_assigns.values_at(:chart_url, :candles_url) %>
 <%= chart_library_preload_tags %>
 <div class="panel chart-container"
      data-controller="<%= token_list("stock-chart", "scroll-into-view": local_assigns[:scrolled_to]) %>"
@@ -9,16 +9,21 @@
      data-stock-chart-data-value="<%= local_assigns[:chart_data].to_json %>"
      <% end %>
      data-stock-chart-error-message-value="<%= t("shared.chart.load_failed") %>"
-     data-stock-chart-type-value="line"
+     <% if candles_url %>
+     data-stock-chart-candles-url-value="<%= candles_url %>"
+     data-stock-chart-candle-words-value="<%= candle_words.to_json %>"
+     <% end %>
      data-stock-chart-options-value="<%= chart_options.to_json %>">
-  <% if local_assigns.fetch(:show_type_buttons, false) %>
+  <% if local_assigns[:title] %>
     <div class="panel-header">
       <h2 class="panel-title"><%= title %></h2>
       <div class="chart-actions">
         <%= local_assigns[:header_link] %>
         <div class="btn-group-spaced">
-          <button type="button" class="btn btn-outline btn-sm active" data-action="click->stock-chart#changeType" data-chart-type="line"><%= t("shared.chart.line") %></button>
-          <button type="button" class="btn btn-outline btn-sm" data-action="click->stock-chart#changeType" data-chart-type="bar"><%= t("shared.chart.bar") %></button>
+          <% if candles_url %>
+            <button type="button" value="line" class="btn btn-outline btn-sm active" aria-pressed="true" data-action="stock-chart#chooseType" data-stock-chart-target="type"><%= t("shared.chart.line") %></button>
+            <button type="button" value="candles" class="btn btn-outline btn-sm" aria-pressed="false" data-action="stock-chart#chooseType" data-stock-chart-target="type"><%= t("shared.chart.candles") %></button>
+          <% end %>
           <button type="button" class="btn btn-outline-secondary btn-sm" hidden data-stock-chart-target="reset" data-action="click->stock-chart#resetZoom"><%= t("shared.chart.reset_zoom") %></button>
         </div>
       </div>
@@ -32,7 +37,16 @@
                    data: { stock_chart_target: "canvas" } %>
   </div>
   <% if local_assigns[:caption] %>
-    <p id="chart_caption" class="chart-caption"><%= caption %></p>
+    <p class="chart-caption">
+      <span id="chart_caption"><%= caption %></span>
+      <% if candles_url %>
+        <span role="status" data-stock-chart-target="candleStatus"></span>
+        <span hidden data-stock-chart-target="candleNote">
+          <span data-stock-chart-target="candleSpan"></span>
+          <%= link_to_article("how-to-read-stock-charts", t("shared.chart.candle_guide"), data: { turbo_frame: "_top" }) %>
+        </span>
+      <% end %>
+    </p>
   <% end %>
   <%= local_assigns[:extra_controls] %>
 </div>

@@ -21,7 +21,7 @@ module Assets
     def_delegators :@window, :asset, :asset_values, :first_and_last_bars, :start_date, :end_date,
                    :compare_with_symbol, :comparison_asset, :comparison_asset_values,
                    :display_currency, :available_currencies,
-                   :converted_asset_values, :converted_comparison_values, :chart_data, :chart_params
+                   :converted_asset_values, :converted_comparison_values, :chart_data, :chart_params, :compared?
 
     def initialize(window:, range: nil)
       @window = @asked = window
@@ -60,9 +60,6 @@ module Assets
 
     # Thousands of days would hold the page back.
     def chart_in_page? = @window.bar_count <= DAYS_IN_PAGE
-
-    # Without a day of the period that both have a price for, the chart draws this one alone.
-    def compared? = comparison_asset && comparison_asset_values.present?
 
     def compared_assets = [asset, comparison_asset]
     def charted_assets = compared? ? compared_assets : [asset]

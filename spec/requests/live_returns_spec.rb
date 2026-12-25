@@ -49,10 +49,11 @@ RSpec.describe "Returns and yearly range beside a live price" do
       expect(page.at_css("#chart_caption [hidden]").text).to start_with("The last point is the current price")
     end
 
-    publish(live_quote("AAPL", price: 90.5, previous_close: 100.0))
+    publish(live_quote("AAPL", price: 90.5, previous_close: 100.0, low: 89.5, high: 91.0))
     %i[open_page refresh].each do |ask|
       send(ask)
-      expect(chart_point).to include("data-date" => "2026-12-23", "data-price" => "90.5", "data-note" => "day in progress")
+      expect(chart_point).to include("data-date" => "2026-12-23", "data-price" => "90.5", "data-low" => "89.5", "data-high" => "91.0",
+                                     "data-note" => "day in progress")
       expect(page.at_css("#live_chart_point")["hidden"]).to be_nil
     end
     expect(response.body).to include('action="replace" target="live_chart_point"')
