@@ -1,6 +1,6 @@
-<%# locals: (page:, symbol:) %>
+<%# locals: (page:, symbol:, noted:) %>
 <% if (live = page.now&.price_of(symbol)) %>
-  <%= render "live_quotes/price_state", live: live %>
+  <%= render "live_quotes/price_state", live: live, noted: noted %>
 <% elsif page.now %>
-  <span class="asset-table-price-date"><%= listed_close(page.session_date) %></span>
+  <%= close_date_tag(page.session_date, noted: noted) %>
 <% end %>

@@ -49,7 +49,7 @@ RSpec.describe "The best and worst performing stocks at current prices" do
                                            ["$66.00 Live", "▼ -34.0%"]])
     expect(section("month")).to eq(section("year-to-date"))
     expect(html.at_css("main").text.squish).to include(
-      "Prices follow the markets while they are open. The others are daily closes, with their date. The order is that of the close of Dec 22, 2026."
+      "Prices follow the markets while they are open. The order is that of the close of Dec 22, 2026."
     ).and include("On the day a dividend comes off a price, the returns count it only once that day's close is in.")
   end
 

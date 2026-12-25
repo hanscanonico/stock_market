@@ -3,7 +3,9 @@
 module CurrentMarkets
   # Where the main markets stand: current prices while they are open, the last closes otherwise.
   class IndexPage
-    Group = Data.define(:key, :prices)
+    Group = Data.define(:key, :prices) do
+      def common_close = LiveQuotes::PriceList.common_day(prices.map(&:closed_on))
+    end
 
     # A French reader looks at Paris first.
     EXCHANGES = { en: [NewYorkSession], fr: [ParisSession, NewYorkSession] }.freeze
@@ -26,6 +28,8 @@ module CurrentMarkets
         Group.new(key: key, prices: key == :sectors ? ranked(prices) : prices) if prices.any?
       end
     end
+
+    def common_closes = groups.to_h { |group| [group.key, group.common_close] }.compact
 
     # A group with a price on its way is left out, so that the page keeps the rows it shows until it comes.
     def known_groups

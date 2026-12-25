@@ -18,11 +18,10 @@ module Screeners
       @order = order || ->(rows) { rows.sort_by(&:symbol) }
       @symbols = LiveQuotes::Board.enabled? ? symbols : []
       @quotes = LiveQuotes::Board.read(@symbols)
-      @extended_hours = false
       @now = Time.current
     end
 
-    attr_reader :symbols, :extended_hours
+    attr_reader :symbols
 
     def prices
       @prices ||= Asset.where(symbol: symbols).in_order_of(:symbol, symbols).map do |asset|
@@ -50,6 +49,7 @@ module Screeners
     end
 
     def values_now = @values_now ||= ValuesNow.build(criteria: @criteria, list: self)
+    def common_close = LiveQuotes::PriceList.common_day(rows.map { |row| row.live.closed_on })
 
     private
 

@@ -32,6 +32,11 @@ module GroupReturns
       asset.daily_change if asset.current_price_date == @session_date
     end
 
+    # The day that most of +rows+ closed on, those without a newer price on +stored+.
+    def common_close(rows, stored)
+      LiveQuotes::PriceList.common_day(rows.map { |row| (live = price_of(row.symbol)) ? live.closed_on : stored })
+    end
+
     # Whether the newest prices are all of one day, or all stay on the last closes.
     def same_day? = @list.symbols.map { |symbol| price_of(symbol)&.date }.uniq.size < 2
 

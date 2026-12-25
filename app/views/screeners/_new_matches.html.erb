@@ -5,7 +5,7 @@
   <%= t("new_matches.scan.watched", count: new_matches.symbols.size) %>
 </p>
 <% if new_matches.rows.any? %>
-  <%= render "screeners/matches", rows: new_matches.rows, value_label: t("screener.results.table.value") do |row| %>
+  <%= render "screeners/matches", rows: new_matches.rows, value_label: t("screener.results.table.value"), close: new_matches.common_close do |row| %>
     <%= screen_value(new_matches.values_now.for(row.live.asset)) %>
   <% end %>
 <% else %>

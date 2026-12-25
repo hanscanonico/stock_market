@@ -16,7 +16,7 @@ module CurrencyReturnsHelper
   def live_currency_attributes(page)
     return {} unless page.now
 
-    live_quotes_attributes("live_currency_returns",
-                           live_currency_returns_path(currency: page.currency, period: page.period))
+    path = live_currency_returns_path(currency: page.currency, period: page.period, noted: page_close(page))
+    live_quotes_attributes("live_currency_returns", path)
   end
 end

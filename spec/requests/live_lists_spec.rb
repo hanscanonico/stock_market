@@ -29,6 +29,8 @@ RSpec.describe "Live prices in lists" do
   end
 
   def main_text = response.parsed_body.at_css("main").text.squish
+  def price_header = response.parsed_body.at_css("th.asset-table-price").text.squish
+  def next_answer = updates(response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"])
 
   def followed_symbols
     address = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")
@@ -46,6 +48,7 @@ RSpec.describe "Live prices in lists" do
 
       expect(rows).to eq([["AAPL", "$102.50 Live", "▲ +2.50%"], ["MSFT", "$97.00 Delayed", "▼ -3.00%"],
                           ["NVDA", "$101.00 Close Dec 23", "▲ +1.00%"], ["TSLA", "$100.00 Close Dec 22", "▲ +1.50%"]])
+      expect(price_header).to eq("Price")
       expect(followed_symbols).to eq(%w[AAPL MSFT NVDA TSLA])
       expect(response.body).to include("Prices follow the markets while they are open.")
     end
@@ -58,7 +61,7 @@ RSpec.describe "Live prices in lists" do
       expect(response.parsed_body.css(".asset-table-year .day-chart-line").size).to eq(1)
 
       publish(live_quote("AAPL", price: 101.0))
-      expect(updates(response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"])).to include("live_year_asset_#{apple.id}" => "+102.0%")
+      expect(next_answer).to include("live_year_asset_#{apple.id}" => "+102.0%")
     end
 
     it "redraws the line of the past year with its return", :aggregate_failures do
@@ -78,7 +81,8 @@ RSpec.describe "Live prices in lists" do
     it "keeps daily closes once ranked by their change", :aggregate_failures do
       get "/instruments?sort=rises"
 
-      expect(rows.map(&:second)).to all(eq("$100.00 Close Dec 22"))
+      expect(price_header).to eq("Price Close Dec 22")
+      expect(rows.map(&:second)).to all(eq("$100.00"))
       expect(followed_symbols).to be_nil
       expect(response.body).to include("Prices are daily closes")
     end
@@ -87,10 +91,44 @@ RSpec.describe "Live prices in lists" do
       Flipper.disable(:live_quotes)
       get "/instruments"
 
-      expect(rows.map(&:second)).to all(eq("$100.00 Close Dec 22"))
+      expect(price_header).to eq("Price Close Dec 22")
+      expect(rows.map(&:second)).to all(eq("$100.00"))
       expect(followed_symbols).to be_nil
       expect(response.body).to include("Prices are daily closes")
     end
+  end
+
+  describe "the day that most prices closed on" do
+    def closed(symbol, price)
+      live_quote(symbol, price: price, at: Time.utc(2026, 12, 23, 21), opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 21))
+    end
+
+    it "is said once, above the prices", :aggregate_failures do
+      publish(live_quote("AAPL", price: 102.5))
+      get "/fr/instruments"
+
+      expect(price_header).to eq("Prix Clôture 22 déc.")
+      expect(rows.map(&:second)).to eq(["102,50 $ En direct", "100,00 $", "100,00 $", "100,00 $"])
+    end
+
+    it "is that of the session just over, before its closes are stored", :aggregate_failures do
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| closed(symbol, 101.0) })
+      get "/instruments"
+
+      expect(price_header).to eq("Price Close Dec 23")
+      expect(rows.map(&:second)).to eq(["$101.00", "$101.00", "$101.00", "$100.00 Close Dec 22"])
+    end
+
+    it "stays above an open page, where the rows that close on another day say so" do
+      get "/instruments"
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(closed("AAPL", 101.0), asked: %w[AAPL MSFT NVDA TSLA])
+
+      expect(next_answer.values_at(*ids_of_prices("AAPL", "MSFT"))).to eq(["$101.00 Close Dec 23", "$100.00"])
+    end
+
+    def ids_of_prices(*symbols) = symbols.map { |symbol| "live_price_asset_#{Asset.find_by_symbol(symbol).id}" }
   end
 
   it "follows a member's own watchlist, in their order", :aggregate_failures do
@@ -274,17 +312,6 @@ RSpec.describe "Live prices in lists" do
         updates("/live-prices?symbols=AAPL")
 
         expect(RefreshLiveQuotesJob).to have_been_enqueued.with(%w[AAPL], day: false)
-      end
-
-      it "is announced above a list that shows it, not above the alerts", :aggregate_failures do
-        user = create(:user)
-        create(:price_alert, user: user, asset: Asset.find_by_symbol("AAPL"))
-        sign_in user
-
-        get "/instruments"
-        expect(main_text).to include("daily closes, with their date or a later trade outside trading hours.")
-        get "/indicator_alerts"
-        expect(main_text).to include("daily closes, with their date.")
       end
 
       it "stays out of a list that only follows the session, which waits longer", :aggregate_failures do

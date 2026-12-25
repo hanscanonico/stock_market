@@ -289,11 +289,12 @@ RSpec.describe "Live quotes", :js do
     create(:stock, symbol: "MSFT", name: "Microsoft", currency: "USD", current_price: 200, current_price_date: 2.days.ago.to_date)
     visit instruments_path
     expect(page).to have_css(".asset-table-row", text: "$100.00")
+    expect(page).to have_css("th.asset-table-price", text: "Price Close").and have_no_css("td .asset-table-price-date")
 
-    publish(live_quote("AAPL", price: 102.5))
+    publish(live_quote("AAPL", price: 102.5), asked: %w[AAPL MSFT])
     come_back_to_the_page
     expect(page).to have_css(".asset-table-row", text: "$102.50\nLive").and have_css(".asset-table-change", text: "+2.50%")
-    expect(page).to have_css(".asset-table-row", text: "$200.00\nClose")
+    expect(page).to have_css(".asset-table-row", text: "$200.00").and have_css("td .asset-table-price-date", count: 1)
   end
 
   it "shows the last trade outside the session in a list, on a 320 px phone too", :aggregate_failures do

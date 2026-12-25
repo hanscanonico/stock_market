@@ -15,6 +15,16 @@ RSpec.describe LiveQuotes::PriceList do
     expect(known_symbols([quoted, create(:stock, symbol: "MSFT")])).to eq(["AAPL"])
   end
 
+  it "has a common day once more than half of all the prices closed on it", :aggregate_failures do
+    monday = Date.new(2026, 12, 21)
+    tuesday = Date.new(2026, 12, 22)
+
+    expect(described_class.common_day([tuesday, monday, tuesday])).to eq(tuesday)
+    expect(described_class.common_day([tuesday, monday])).to be_nil
+    expect(described_class.common_day([tuesday, nil])).to be_nil
+    expect(described_class.common_day([])).to be_nil
+  end
+
   it "doesn't wait for a symbol that is no longer quoted", :aggregate_failures do
     gone = create(:stock, symbol: "HOLX", current_price: 76.01, current_price_date: "2026-04-07")
 

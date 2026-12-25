@@ -9,12 +9,12 @@
       <thead>
         <tr>
           <th scope="col"><%= t("assets.index.table.name") %></th>
-          <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+          <%= price_header(group.common_close) %>
           <th scope="col" class="asset-table-change"><%= t("markets.change") %></th>
         </tr>
       </thead>
       <tbody id="<%= group.key %>_rows">
-        <%= render partial: "current_markets/row", collection: group.prices, as: :live %>
+        <%= render partial: "current_markets/row", collection: group.prices, as: :live, locals: { noted: group.common_close } %>
       </tbody>
     </table>
   </div>

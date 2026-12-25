@@ -48,8 +48,4 @@
     order: 2;
     min-width: 0;
   }
-
-  .group-returns .assets-table thead :is(.instrument-name, .asset-table-price) {
-    display: none;
-  }
 }

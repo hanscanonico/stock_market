@@ -1,4 +1,4 @@
 <%= turbo_stream.update "exchange_hours", partial: "current_markets/hours", collection: @page.exchange_sessions, as: :session %>
 <% @page.known_groups.each do |group| %>
-  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "current_markets/row", collection: group.prices, as: :live %>
+  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "current_markets/row", collection: group.prices, as: :live, locals: { noted: noted_close(group.key) } %>
 <% end %>

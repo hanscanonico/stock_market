@@ -2,5 +2,5 @@
   <%= turbo_stream.update "group_summary", partial: @page.summary, locals: { page: @page } %>
 <% end %>
 <% @page.known_rows.each do |row| %>
-  <%= turbo_stream.replace group_row_id(row), method: :morph, partial: "group_returns/row", locals: { row: row, page: @page } %>
+  <%= turbo_stream.replace group_row_id(row), method: :morph, partial: "group_returns/row", locals: { row: row, page: @page, noted: noted_close } %>
 <% end %>

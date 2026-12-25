@@ -1,16 +1,17 @@
+<% close = page_close(page) %>
 <div class="assets-table-container instrument-list group-returns mt-4">
   <table class="assets-table">
     <thead>
       <tr>
         <th scope="col" class="instrument-name"><%= t("assets.index.table.name") %></th>
-        <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+        <%= price_header(close) %>
         <% page.class::PERIODS.each do |period| %>
           <%= group_period_header(period, page) %>
         <% end %>
       </tr>
     </thead>
     <tbody>
-      <%= render partial: "group_returns/row", collection: page.rows, as: :row, locals: { page: page } %>
+      <%= render partial: "group_returns/row", collection: page.rows, as: :row, locals: { page: page, noted: close } %>
     </tbody>
   </table>
 </div>

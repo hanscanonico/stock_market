@@ -2,5 +2,5 @@
   <%= turbo_stream.update "market_headlines", market_headlines(headlines) %>
 <% end %>
 <% @page.known_groups.each do |group| %>
-  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: @page.now } %>
+  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: @page.now, noted: noted_close(group.key) } %>
 <% end %>

@@ -37,6 +37,7 @@ RSpec.describe "Screens at current prices" do
     response.parsed_body.css("tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
   end
 
+  def price_header = response.parsed_body.at_css("th.asset-table-price").text.squish
   def followed = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")
 
   def new_matches
@@ -120,7 +121,8 @@ RSpec.describe "Screens at current prices" do
       Flipper.disable(:live_quotes)
       get "/fr/screeners/oversold-stocks"
 
-      expect(rows.sole.last(3)).to eq(["0,00", "61,00 $ Clôture 22 déc.", "▼ -1,61 %"])
+      expect(price_header).to eq("Prix Clôture 22 déc.")
+      expect(rows.sole.last(3)).to eq(["0,00", "61,00 $", "▼ -1,61 %"])
       expect(followed).to be_nil
       expect(response.body).not_to include("Pendant la séance")
       expect(response.body).to include("Actions américaines à la clôture du 22 décembre 2026.")
@@ -132,7 +134,8 @@ RSpec.describe "Screens at current prices" do
       get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
 
       expect(rows.map(&:first)).to eq(["DOWN DOWN Inc.", "UP UP Inc."])
-      expect(followed).to eq("/live-screens")
+      expect(response.parsed_body.css("th.asset-table-price").map { it.text.squish }).to eq(["Price Close Dec 22"] * 2)
+      expect(followed).to eq("/live-screens?noted=2026-12-22")
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN UP]])
     end
 
@@ -299,7 +302,8 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
       get "/screeners", params: { **oversold, sort: "current_price" }
 
-      expect(rows.sole[1..2]).to eq(["0.00", "$61.00 Close Dec 22"])
+      expect(price_header).to eq("Price Close Dec 22")
+      expect(rows.sole[1..2]).to eq(["0.00", "$61.00"])
       expect(followed).to be_nil
     end
   end

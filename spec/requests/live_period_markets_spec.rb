@@ -28,6 +28,7 @@ RSpec.describe "The markets of the period under way at current prices" do
   def html = response.parsed_body
   def cells(rows) = rows.map { |row| row.css("th, td").map { it.text.squish } }
   def rows(group) = cells(html.css("##{group} tbody tr"))
+  def headers(group) = html.css("##{group} thead th").map { it.text.squish }
 
   def refresh(period = 2026)
     get "/live-markets/#{period}", headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -44,12 +45,13 @@ RSpec.describe "The markets of the period under way at current prices" do
     expect(rows("sectors")).to eq([["Energy XLE", "$56.00 Live", "▲ +12.0%"], ["Technology XLK", "$204.00 Live", "▲ +2.0%"]])
     expect(rows("yields")).to eq([["10 years ^TNX", "4.96% Live", "▲ +0.80 pts"]])
     expect(rows("commodities")).to eq([["Gold GC=F", "$3,630.00 Delayed", "▲ +21.0%"]])
-    expect(rows("bonds")).to eq([["All investment-grade bonds AGG", "$106.00 Close Dec 22", "▲ +6.0%"]])
+    expect(rows("bonds")).to eq([["All investment-grade bonds AGG", "$106.00", "▲ +6.0%"]])
     expect(html.at_css("main").text.squish).to include(
-      "From the close of Dec 31, 2025. Prices follow the markets while they are open. The others are daily closes, with their date.",
+      "From the close of Dec 31, 2025. Prices follow the markets while they are open.",
       "The S&P 500 returned +10.0% with dividends, US bonds +6.0%, gold +21.0% and bitcoin −40.0%."
     )
-    expect(html.css("#bonds thead th").map(&:text)).to eq(%w[Name Price Change])
+    expect(headers("bonds")).to eq(["Name", "Price Close Dec 22", "Change"])
+    expect(headers("yields")).to eq(%w[Name Price Change])
   end
 
   it "refreshes the figures and their summary", :aggregate_failures do
@@ -75,7 +77,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(live_quote("XLK", price: 122.0, previous_close: 120.0))
     get "/markets/2026"
 
-    expect(rows("sectors").first).to eq(["Technology XLK", "$240.00 Close Dec 22", "▲ +20.0%"])
+    expect(rows("sectors").first).to eq(["Technology XLK", "$240.00", "▲ +20.0%"])
   end
 
   it "counts a currency from the close the year ends at, not from a lone weekend quote", :aggregate_failures do
@@ -84,7 +86,8 @@ RSpec.describe "The markets of the period under way at current prices" do
     seed_asset_values(euro, closes.keys) { |date, _i| { close: closes[date] } }
     euro.refresh_price_cache!
     get "/markets/2026"
-    expect(rows("currencies").sole.drop(1)).to eq(["1.1000 Close Dec 18", "▲ +10.0%"])
+    expect(headers("currencies").second).to eq("Price Close Dec 18")
+    expect(rows("currencies").sole.drop(1)).to eq(["1.1000", "▲ +10.0%"])
 
     publish(live_quote("EURUSD=X", price: 1.12, previous_close: 1.12))
     get "/markets/2026"
@@ -104,6 +107,19 @@ RSpec.describe "The markets of the period under way at current prices" do
     expect(refreshed_rows("bonds").sole[1]).to eq("$117.00 Close Dec 23")
   end
 
+  it "gives each group its own day, which an open page sends back", :aggregate_failures do
+    seed_asset_values(Asset.find_by!(symbol: "BTC-USD"), [Date.new(2026, 12, 23)]) { { close: 47_000 } }
+    Asset.find_by!(symbol: "BTC-USD").refresh_price_cache!
+    get "/markets/2026"
+    expect(headers("sectors").second).to eq("Price Close Dec 22")
+    expect(headers("crypto").second).to eq("Price Close Dec 23")
+
+    publish(live_quote("XLK", price: 204.0, previous_close: 240.0), asked: symbols)
+    get html.at_css("#live_period")["data-live-quotes-url-value"], headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    expect(refreshed_rows("sectors").map(&:second)).to eq(["$55.00", "$204.00 Live"])
+    expect(refreshed_rows("crypto").map(&:second)).to eq(["$47,000.00"])
+  end
+
   it "names the start of a group that began on another day" do
     Assets::Value.where(asset: Asset.find_by!(symbol: "BTC-USD"), date: Date.new(2025, 12, 31)).update_all(date: Date.new(2025, 12, 30))
     get "/markets/2026"
@@ -116,7 +132,8 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(live_quote("BTC-USD", price: 96_000.0, zone: "UTC", opens_at: Time.utc(2027), closes_at: Time.utc(2027, 1, 2)))
     get "/markets/2026"
 
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$48,000.00 Close Dec 22", "▼ −40.0%"]])
+    expect(headers("crypto").second).to eq("Price Close Dec 22")
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$48,000.00", "▼ −40.0%"]])
   end
 
   it "keeps a finished year on its closes, and stops an open page", :aggregate_failures do
@@ -176,7 +193,8 @@ RSpec.describe "The markets of the period under way at current prices" do
     get "/markets/2026/11"
 
     expect(html.at_css("#live_period")).to be_present
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$45,000.00 Close Nov 30", "▼ −10.0%"]])
+    expect(headers("crypto").second).to eq("Price Close Nov 30")
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$45,000.00", "▼ −10.0%"]])
   end
 
   it "asks for the prices of a month and a quarter as a browser opens them", :aggregate_failures do

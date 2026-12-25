@@ -22,29 +22,42 @@ RSpec.describe "Markets today" do
   def rows(group) = cells(html.css("##{group} tbody tr"))
   def cells(rows) = rows.map { |row| row.css("th, td").map { it.text.squish } }
 
-  def refresh = get("/live-current-markets", headers: { "Accept" => "text/vnd.turbo-stream.html" })
+  def price_header(group) = html.at_css("##{group} th.asset-table-price").text.squish
+
+  def refresh(path = "/live-current-markets") = get(path, headers: { "Accept" => "text/vnd.turbo-stream.html" })
 
   def refreshed_groups
     refresh
     html.css("turbo-stream").pluck("target") - %w[exchange_hours]
   end
 
-  def refreshed(group)
-    refresh
+  def refreshed(group, *path)
+    refresh(*path)
     cells(Nokogiri::HTML5.fragment("<table>#{html.at_css("turbo-stream[target=#{group}_rows] template").inner_html}</table>").css("tr"))
   end
 
-  it "gives each market its current price, or its last close with its date", :aggregate_failures do
+  it "gives each market its current price, or its last close with its date above", :aggregate_failures do
     publish(live_quote("^GSPC", price: 102.5), live_quote("GC=F", price: 97.0, at: 10.minutes.ago),
             live_quote("^TNX", price: 5.02, previous_close: 5.01))
     get "/markets-today"
 
     expect(html.css("main h2").map(&:text)).to eq(["US indexes", "S&P 500 sectors", "Indexes outside the US", "Treasury yields", "Commodities", "The dollar", "Crypto"])
     expect(rows("us_indexes")).to eq([["S&P 500 ^GSPC", "102.50 Live", "▲ +2.50%"]])
-    expect(rows("world")).to eq([["FTSE 100, London ^FTSE", "100.00 Close Dec 22", "▲ +1.50%"]])
+    expect(price_header("us_indexes")).to eq("Price")
+    expect(price_header("world")).to eq("Price Close Dec 22")
+    expect(rows("world")).to eq([["FTSE 100, London ^FTSE", "100.00", "▲ +1.50%"]])
     expect(rows("commodities")).to eq([["Gold GC=F", "$97.00 Delayed", "▼ -3.00%"]])
     expect(rows("yields")).to eq([["10 years ^TNX", "5.02% Live", "▲ +0.01 pt"]])
     expect(html.text).to include("Prices follow the markets while they are open.")
+  end
+
+  it "dates the rows of an open page that don't close on the day above their group", :aggregate_failures do
+    get "/markets-today"
+    address = html.at_css("#live_list")["data-live-quotes-url-value"]
+    publish(live_quote("^FTSE", price: 101.0, at: 2.hours.ago, opens_at: 8.hours.ago, closes_at: 2.hours.ago), asked: symbols)
+
+    expect(refreshed("sectors", address).map(&:second)).to eq(["$100.00"] * 3)
+    expect(refreshed("world", address).map(&:second)).to eq(["101.00 Close Dec 23"])
   end
 
   it "gives no direction to a change too small to be written, nor to its line", :aggregate_failures do
@@ -160,14 +173,16 @@ RSpec.describe "Markets today" do
     get "/fr/markets-today"
 
     expect(html.at_css("h1").text).to eq("Les marchés du jour")
-    expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100,00 Clôture 22 déc.", "▲ +1,50 %"]])
+    expect(price_header("world")).to eq("Prix Clôture 22 déc.")
+    expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100,00", "▲ +1,50 %"]])
   end
 
   it "shows daily closes with the switch off", :aggregate_failures do
     Flipper.disable(:live_quotes)
     get "/markets-today"
 
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$100.00 Close Dec 22", "▲ +1.50%"]])
+    expect(price_header("crypto")).to eq("Price Close Dec 22")
+    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$100.00", "▲ +1.50%"]])
     expect(html.at_css("#live_list")).to be_nil
     expect(html.text).to include("Prices are daily closes")
   end
