@@ -131,8 +131,8 @@ en:
         name: "Free"
         features:
           instruments:
-            one: "Current price and full history of %{count} instrument"
-            other: "Current prices and full history of %{count} instruments"
+            one: "Current price and full history of %{number} instrument"
+            other: "Current prices and full history of %{number} instruments"
           indicators:
             one: "%{count} technical chart indicator"
             other: "%{count} technical chart indicators"

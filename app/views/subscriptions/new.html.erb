@@ -11,7 +11,7 @@
       <h2 class="pricing-plan-name"><%= t("subscriptions.new.free.name") %></h2>
       <div class="pricing-price"><%= arena_money(0) %><span><%= t("subscriptions.new.per_month") %></span></div>
       <ul class="pricing-features">
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.instruments", count: @instrument_count) %></li>
+        <li><span class="pricing-check">✓</span> <%= arena_counted("subscriptions.new.free.features.instruments", @instrument_count) %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.indicators", count: @indicator_count) %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.simulations") %></li>
         <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.watchlist") %></li>

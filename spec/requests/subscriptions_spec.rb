@@ -61,6 +61,24 @@ RSpec.describe "Subscriptions" do
       expect(response.body).to include("Prix actuels et historique complet de 3 instruments")
       expect(response.body).to include("48 indicateurs techniques")
     end
+
+    it "leaves out those that no longer trade" do
+      create(:stock, current_price_date: Date.current - 1)
+      create(:stock, current_price_date: 1.month.ago)
+      get new_subscription_path
+
+      expect(response.body).to include("full history of 4 instruments")
+    end
+
+    it "separates the thousands as each language does", :aggregate_failures do
+      allow(Asset).to receive(:still_quoted).and_return(instance_double(ActiveRecord::Relation, count: 1072))
+
+      get new_subscription_path
+      expect(response.body).to include("full history of 1,072 instruments")
+
+      get new_subscription_path(locale: "fr")
+      expect(response.parsed_body.text).to match(/historique complet de 1[[:space:]]072 instruments/)
+    end
   end
 
   describe "POST /subscription" do

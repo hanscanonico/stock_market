@@ -170,8 +170,8 @@ fr:
         name: "Gratuit"
         features:
           instruments:
-            one: "Prix actuel et historique complet de %{count} instrument"
-            other: "Prix actuels et historique complet de %{count} instruments"
+            one: "Prix actuel et historique complet de %{number} instrument"
+            other: "Prix actuels et historique complet de %{number} instruments"
           indicators:
             one: "%{count} indicateur technique"
             other: "%{count} indicateurs techniques"
