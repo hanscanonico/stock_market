@@ -9,7 +9,7 @@ fr:
       title: "Statistiques de la Bourse"
       description: "Toutes les pages de chiffres du site, par groupe : palmarès, performances, calendrier, événements, baisses, records et séances."
     title: "Statistiques de la Bourse"
-    intro: "%{count} pages de chiffres sur le CAC 40, le S&P 500, les actions et les fonds. Ces chiffres sont calculés à partir des cours de clôture et mis à jour avec les nouveaux."
+    intro: "%{count} pages de chiffres sur le CAC 40, le S&P 500, les actions et les fonds. Ces chiffres sont calculés à partir des cours de clôture et mis à jour à chaque nouvelle clôture."
     topics: "Groupes de statistiques"
     groups:
       rankings: "Classements d'actions et de fonds"
