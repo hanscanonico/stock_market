@@ -13,6 +13,3 @@ fr:
         label: "%{symbol}, niveau en points"
       compared: "%{first} et %{second}, variation en %"
       rates_compared: "%{first} et %{second}, taux en %"
-    comparison:
-      gap: "Écart : %{main} − %{comparison}"
-      since: "%{change} depuis le %{date}"

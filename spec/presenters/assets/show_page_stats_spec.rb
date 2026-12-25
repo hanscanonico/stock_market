@@ -25,7 +25,7 @@ RSpec.describe Assets::ShowPage do
     it "are those of the first and last bars of the window" do
       expect(figures(build(start_date: "2026-03-02", end_date: "2026-03-05"))).to match(
         ends: [[2, 102.5], [5, 105.5]],
-        stats: { first_price: 102.5, last_price: 105.5, price_change: 3,
+        stats: { first_price: 102.5, last_price: 105.5, price_change: 3, points: 3,
                  percent_change: a_value_within(1e-9).of(3 / 102.5 * 100) }
       )
     end

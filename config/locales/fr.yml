@@ -427,6 +427,10 @@ fr:
         from_to: "De %{first} le %{first_date} à %{last} le %{last_date}."
         from_to_change: "De %{first} le %{first_date} à %{last} le %{last_date} : %{change}."
         one_close: "%{last} le %{last_date}, seule clôture de cette période."
+        outperformed: "Du %{from} au %{to}, %{winner} a fait mieux que %{loser}, avec %{points} points de pourcentage d'écart : %{winner_change} contre %{loser_change}."
+        same_change: "Du %{from} au %{to}, %{winner} et %{loser} ont varié autant : %{winner_change}."
+        changes: "Du %{from} au %{to}, %{first} : %{first_change}, et %{second} : %{second_change}."
+        rates: "Du %{from} au %{to}, %{first} : de %{first_start} à %{first_end}, et %{second} : de %{second_start} à %{second_end}. L'écart entre les deux est passé de %{gap_start} à %{gap_end}."
         closes: "Clôtures quotidiennes."
         adjusted_closes: "Clôtures quotidiennes, ajustées des dividendes et des divisions d'actions."
       date_filter:
@@ -444,7 +448,10 @@ fr:
         show_all: "Afficher tous les prix"
       price_meta: "Clôture du %{date} · possiblement différée"
       converted_returns: "Performances en %{currency}, jusqu'à la clôture du %{date}."
+      shared_returns: "Au %{date}, dernière clôture commune."
+      shared_returns_converted: "En %{currency}, au %{date}, dernière clôture commune."
       chart_ranges: "Période du graphique"
+      stop_comparing: "Ne plus comparer avec %{symbol}"
       since_year: "depuis %{year}"
       chart_settings:
         title: "Comparer ou choisir des dates"
@@ -483,12 +490,6 @@ fr:
           other: "%{count} autres stratégies sont laissées de côté jusqu'à leur prochain test, car le dernier porte sur d'autres jours."
         caveat: "Résultats hypothétiques sur des prix passés, qui ne préjugent pas des performances futures."
         every_stock: "Voir les résultats des mêmes stratégies sur toutes les actions américaines"
-      comparison:
-        title: "Comparaison : %{main} vs %{comparison}"
-        period: "Du %{from} au %{to}"
-        performance_difference: "Différence de performance :"
-        winner: "%{winner} a fait mieux que %{loser}, avec %{points} points de pourcentage d'écart"
-        price_difference: "Différence de prix actuelle :"
 
   investment_simulations:
     title: "Simulation d'investissement"

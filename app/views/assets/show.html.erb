@@ -62,7 +62,6 @@
          data-controller="block-sort"
          data-block-sort-reorder-url-value="<%= layout_preference_reorder_path %>">
       <% @block_order.each do |key| %>
-        <% next unless @show.block_visible?(key) %>
         <div class="asset-block" data-block-key="<%= key %>">
           <% if user_signed_in? %>
             <span class="asset-block-handle"

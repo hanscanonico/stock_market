@@ -79,7 +79,8 @@ module Assets
 
       change = ((latest.last - first_close) / first_close.to_f) * 100
       { **cell, from: from, year: self.class.finished_year(window, today: @today, session: latest.first),
-                value: change, difference: latest.last - first_close, available: true }
+                value: change, available: true,
+                difference: PriceChange.new(first_price: first_close, last_price: latest.last).points }
     end
 
     # Nil on the last bar: its return would be a false 0% for an asset that stopped trading.

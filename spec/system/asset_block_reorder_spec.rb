@@ -49,17 +49,15 @@ RSpec.describe "Asset block reorder" do
   end
 
   it "puts the dragged block in the place of the one it is dropped on, down and up", :aggregate_failures, :js do
-    seed_asset_values(create(:stock, symbol: "MSFT"), [2.days.ago.to_date, 1.day.ago.to_date]) { |_date, i| { close: 300.0 + i } }
-    visit instrument_path(symbol: stock.symbol, compare_with: "MSFT")
-    expect(block_order).to eq(%w[chart comparison stats])
+    visit instrument_path(symbol: stock.symbol)
 
-    drag_block(from: "chart", to: "comparison")
-    eventually(eq(%w[comparison chart stats])) { user.reload.layout_preference&.block_order }
-    expect(block_order).to eq(%w[comparison chart stats])
+    drag_block(from: "chart", to: "stats")
+    eventually(eq(%w[stats chart])) { user.reload.layout_preference&.block_order }
+    expect(block_order).to eq(%w[stats chart])
 
-    drag_block(from: "stats", to: "comparison")
-    eventually(eq(%w[stats comparison chart])) { user.reload.layout_preference.block_order }
-    expect(block_order).to eq(%w[stats comparison chart])
+    drag_block(from: "chart", to: "stats")
+    eventually(eq(%w[chart stats])) { user.reload.layout_preference.block_order }
+    expect(block_order).to eq(%w[chart stats])
   end
 
   context "with the settings of an indicator above those of the chart" do

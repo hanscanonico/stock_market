@@ -24,4 +24,10 @@ RSpec.describe PriceChange do
       end
     end
   end
+
+  describe "#points" do
+    it "is the change between two rates as they are written: 3.56% and 4.33%" do
+      expect(described_class.new(first_price: BigDecimal("3.555"), last_price: BigDecimal("4.33")).points).to eq(0.77)
+    end
+  end
 end

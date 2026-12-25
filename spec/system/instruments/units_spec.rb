@@ -61,13 +61,13 @@ RSpec.describe "The unit of each kind of instrument" do
     expect(page).to have_css(".returns-value.negative", text: "-0.37%")
   end
 
-  it "keeps the currency of the key figures in a comparison, which has no caption", :aggregate_failures do
+  it "keeps the currency of the key figures in a comparison, whose caption is about changes", :aggregate_failures do
     seed(:foreign_exchange, "EURUSD=X", "USD", base: 1.1965, high: 1.2018, before_last: 1.0669, last: 1.0681)
     seed(:interest_rate, "^TNX", "USD", base: 4, high: 5.31, before_last: 4.98, last: 5.01)
     visit "/instruments/EURUSD=X?compare_with=%5ETNX"
 
     expect(figures).to include("Previous close $1.0669", "$1.0669 to $1.2018")
-    expect(page).to have_no_css("#chart_caption")
+    expect(caption).to include("changed by -10.73%", "by +25.25%")
   end
 
   it "shows a currency pair with four decimals", :aggregate_failures do

@@ -37,7 +37,7 @@ module Assets
 
     def asset_values = @asset_values ||= @stored.bars
 
-    def comparison_asset_values = @comparison_asset_values ||= @stored_comparison&.bars
+    def comparison_asset_values = @comparison_asset_values ||= stored_comparison&.bars
 
     # Counted by the database: a long history has over 20,000 bars, and the page shows two of them.
     def bar_count = bar_counts.first
@@ -73,7 +73,7 @@ module Assets
       @chart_data ||= Charts::DataBuilderService.call(
         asset: asset, asset_values: closes(asset, @stored) { converted_asset_values },
         comparison_asset: comparison_asset,
-        comparison_asset_values: closes(comparison_asset, @stored_comparison) { converted_comparison_values }
+        comparison_asset_values: closes(comparison_asset, stored_comparison) { converted_comparison_values }
       )
     end
 
@@ -116,7 +116,16 @@ module Assets
       return if compare_with_symbol.blank?
 
       @comparison_asset = Asset.find_by_symbol(compare_with_symbol)
-      @stored_comparison = comparison_asset&.asset_values&.by_date_range(start_date, end_date)
+    end
+
+    # Empty without a day both have a price for: the chart then draws this asset alone.
+    def stored_comparison
+      return unless comparison_asset
+
+      @stored_comparison ||= begin
+        bars = comparison_asset.asset_values.by_date_range(start_date, end_date)
+        bars.exists?(date: @stored.unscope(:order).select(:date)) ? bars : bars.none
+      end
     end
 
     def resolve_display_currency

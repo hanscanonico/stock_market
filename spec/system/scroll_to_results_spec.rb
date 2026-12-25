@@ -47,11 +47,37 @@ RSpec.describe "Scrolling to results", :js do
     JS
   end
 
-  it "stops with the title of a comparison below the navbar" do
-    visit instrument_path(symbol: stock.symbol, compare_with: other_stock.symbol)
+  context "with a comparison" do
+    after { clear_emulated_width }
 
-    expect(page).to have_css("#comparison_card")
-    expect(space_under_the_navbar("#comparison_card")).to be_between(0, 40)
+    def compare = visit(instrument_path(symbol: stock.symbol, compare_with: other_stock.symbol))
+
+    it "stays at the top of a page whose upper half shows the title of the chart" do
+      emulate_width(1200)
+      compare
+
+      expect(page).to have_css(".chart-container")
+      expect(scroll_position).to eq(0)
+    end
+
+    it "brings the title of the chart out from under the navbar" do
+      emulate_width(1200)
+      compare
+      page.execute_script("window.scrollTo({ top: document.querySelector('.chart-container').offsetTop - 20, behavior: 'instant' })")
+      fill_in "start_date", with: Date.new(2024, 2, 1)
+      wait_for_turbo { page.execute_script("document.querySelector('.chart-container form').requestSubmit()") }
+
+      expect(space_under_the_navbar(".chart-container")).to be_between(0, 40)
+    end
+
+    it "goes back up to the title of the chart from the settings under it" do
+      compare
+      page.execute_script("window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })")
+      fill_in "start_date", with: Date.new(2024, 2, 1)
+      wait_for_turbo { click_button "Apply" }
+
+      expect(space_under_the_navbar(".chart-container")).to be_between(0, 40)
+    end
   end
 
   it "stops with the heading of a simulation below the navbar" do

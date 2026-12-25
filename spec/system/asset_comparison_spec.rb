@@ -3,7 +3,10 @@
 require "rails_helper"
 
 RSpec.describe "Asset Comparison" do
+  include ActiveSupport::Testing::TimeHelpers
+
   before do
+    travel_to(Date.new(2026, 12, 24))
     driven_by(:rack_test)
     create(:stock_value, asset: stock, date: 3.days.ago.to_date, close: 150.0, open: 149.0, high: 151.0, low: 148.0)
     create(:stock_value, asset: stock, date: 2.days.ago.to_date, close: 155.0, open: 154.0, high: 156.0, low: 153.0)
@@ -16,70 +19,76 @@ RSpec.describe "Asset Comparison" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
   let!(:comparison_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "USD") }
 
-  describe "comparison card" do
-    let(:free_user) { create(:user, confirmed_at: Time.current) }
-
-    before { login_as(free_user, scope: :user) }
-
-    context "with an active comparison" do
-      it "does NOT show the price difference row" do
-        visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
-
-        within("#comparison_card") do
-          expect(page).to have_no_text(I18n.t("assets.show.comparison.price_difference"))
-        end
+  describe "the sentence under the chart" do
+    def caption_with(stock_close, other_close, **)
+      { stock => stock_close, comparison_stock => other_close }.each do |asset, close|
+        Assets::Value.find_by!(asset: asset, date: 1.day.ago.to_date).update!(close: close, high: 400, low: 100)
       end
+      visit instrument_path(symbol: "AAPL", compare_with: "MSFT", **)
+      find_by_id("chart_caption").text.squish
     end
 
-    it "shows each asset's change and the difference" do
-      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 180.0, high: 181.0)
-
-      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
-
-      within("#comparison_card") do
-        figures = all(".comparison-item, .comparison-stat-item").map { |item| item.text.squish }
-        expect(figures).to eq(["Apple Inc. +20.00%", "Microsoft Corp. +6.67%", "Performance Difference: +13.33%"])
-      end
+    it "says which did better, by how much and between which days" do
+      expect(caption_with(180.0, 320.0)).to eq(
+        "From Dec 21, 2026 to Dec 23, 2026, Apple Inc. outperformed Microsoft Corp. by 13.33 percentage points: " \
+        "+20.00% against +6.67%. Daily closes, adjusted for dividends and splits."
+      )
     end
 
-    it "gives no minus sign to a fall too small to show", :aggregate_failures do
-      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 149.995, low: 148.0)
-      Assets::Value.find_by!(asset: comparison_stock, date: 1.day.ago.to_date).update!(close: 300.0, low: 298.0)
+    it "names the other one first after it did better" do
+      expect(caption_with(150.0, 320.0)).to include("Microsoft Corp. outperformed Apple Inc. by 6.67 percentage points")
+    end
 
-      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+    it "is in the language of the page" do
+      expect(caption_with(180.0, 320.0, locale: :fr)).to start_with(
+        "Du 21 décembre 2026 au 23 décembre 2026, Apple Inc. a fait mieux que Microsoft Corp., " \
+        "avec 13.33 points de pourcentage d'écart : +20.00% contre +6.67%."
+      )
+    end
 
-      within("#comparison_card") do
-        figures = all(".comparison-item, .comparison-stat-item").map { |item| item.text.squish }
-        expect(figures).to eq(["Apple Inc. 0.00%", "Microsoft Corp. 0.00%", "Performance Difference: 0.00%"])
-        expect(page).to have_no_css(".negative, .positive")
-      end
+    it "names no winner for a gap too small to show, and gives it no minus sign" do
+      expect(caption_with(149.995, 300.0)).to start_with(
+        "From Dec 21, 2026 to Dec 23, 2026, Apple Inc. and Microsoft Corp. both changed by 0.00%."
+      )
     end
 
     it "rounds a half up" do
       Assets::Value.find_by!(asset: stock, date: 3.days.ago.to_date).update!(close: 200.0, high: 200.0)
-      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 202.01, high: 203.0)
 
-      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+      expect(caption_with(202.01, 300.0)).to include("+1.01% against 0.00%")
+    end
+  end
 
-      expect(find_by_id("comparison_card")).to have_text("Apple Inc. +1.01%", normalize_ws: true)
+  describe "the returns of each period" do
+    before do
+      days = [Date.new(2025, 12, 24), Date.new(2026, 12, 17)]
+      seed_asset_values(stock, days) { |_, i| { close: [128, 125][i] } }
+      seed_asset_values(comparison_stock, days) { |_, i| { close: [400, 256][i] } }
     end
 
-    it "names the first and last day compared" do
-      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+    it "are those of both, each after its symbol", :aggregate_failures do
+      visit instrument_path(symbol: "AAPL", compare_with: "MSFT")
 
-      first_day, last_day = [3.days.ago, 1.day.ago].map { |time| I18n.l(time.to_date, format: :session) }
-      expect(page).to have_css("#comparison_card", text: "From #{first_day} to #{last_day}")
+      expect(find_by_id("return_1y").text.squish).to eq("1Y AAPL +25.00% MSFT -20.00%")
+      expect(find_by_id("return_1w").text.squish).to eq("1W AAPL +28.00% MSFT +25.00%")
+      expect(find("#return_1w .positive", match: :first)).to have_text("+28.00%")
+      expect(page).to have_no_css("[id^=live_return_]")
     end
 
-    it "says which asset did better in the language of the page" do
-      Assets::Value.find_by!(asset: stock, date: 1.day.ago.to_date).update!(close: 180.0, high: 181.0)
+    it "say which mark is whose, and up to which day they count", :aggregate_failures do
+      seed_asset_values(stock, [Date.new(2026, 12, 24)]) { { close: 400 } }
+      visit instrument_path(symbol: "AAPL", compare_with: "MSFT")
+      expect(find(".returns-note").text.squish).to eq("AAPL MSFT As of Dec 23, 2026, the last close they share.")
 
-      visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol, locale: :fr)
+      visit instrument_path(symbol: "AAPL", compare_with: "MSFT", locale: :fr)
+      expect(find(".returns-note").text.squish).to eq("AAPL MSFT Au 23 décembre 2026, dernière clôture commune.")
+    end
 
-      within("#comparison_card") do
-        expect(page).to have_text("Apple Inc. a fait mieux que Microsoft Corp., " \
-                                  "avec 13.33 points de pourcentage d'écart")
-      end
+    it "open the chart on their period, still compared" do
+      visit instrument_path(symbol: "AAPL", compare_with: "MSFT")
+      click_link "return_1w"
+
+      expect(find_by_id("chart_caption")).to have_text("From Dec 17, 2026 to Dec 23, 2026, Apple Inc. outperformed Microsoft Corp.")
     end
   end
 
@@ -93,31 +102,36 @@ RSpec.describe "Asset Comparison" do
       seed_asset_values(three_months, days) { |_, i| { close: [0.05, 5.23, 4.33][i] } }
     end
 
-    def card_lines
-      all("#comparison_card .comparison-item, #comparison_card .comparison-stat-item").map { |item| item.text.squish }
-    end
+    def caption = find_by_id("chart_caption").text.squish
 
     def drawn_against(symbol, main: "^TNX")
       visit chart_instrument_path(symbol: main, compare_with: symbol)
       JSON.parse(page.text)["datasets"].map { |set| set["data"].map { |value| value.to_f.round(2) } }
     end
 
-    it "gives each rate and the gap between them, not a performance", :aggregate_failures do
+    it "gives each rate and the gap between them, not a performance" do
       visit instrument_path(symbol: "^TNX", compare_with: "^IRX", range: "all")
 
-      expect(card_lines).to eq(["US 10 Year Treasury 5.01% +3.38 pt since Jan 3, 2022",
-                                "US 3 Month Treasury 4.33% +4.28 pt since Jan 3, 2022",
-                                "Jan 3, 2022 +1.58 pt", "Dec 22, 2026 +0.68 pt"])
-      expect(find_by_id("comparison_card")).to have_text("Gap: US 10 Year Treasury − US 3 Month Treasury")
-      expect(page).to have_no_text("outperformed")
+      expect(caption).to eq("From Jan 3, 2022 to Dec 22, 2026, US 10 Year Treasury went from 1.63% to 5.01% and " \
+                            "US 3 Month Treasury from 0.05% to 4.33%. The gap between them went from +1.58 pt to +0.68 pt. " \
+                            "Daily closes.")
+    end
+
+    it "gives the change of each in points" do
+      seed_asset_values(ten_years, [Date.new(2026, 12, 17)]) { { close: 5.11 } }
+      seed_asset_values(three_months, [Date.new(2026, 12, 17)]) { { close: 4.13 } }
+      visit instrument_path(symbol: "^TNX", compare_with: "^IRX")
+
+      expect(find_by_id("return_1w").text.squish).to eq("1W ^TNX -0.10 pt ^IRX +0.20 pt")
     end
 
     it "starts from the first day asked for, in French too" do
       visit instrument_path(symbol: "^TNX", compare_with: "^IRX", start_date: "2024-01-01", locale: :fr)
 
-      expect(card_lines).to eq(["Taux américain à 10 ans 5.01% +1.10 pt depuis le 3 janvier 2024",
-                                "Taux américain à 3 mois 4.33% -0.90 pt depuis le 3 janvier 2024",
-                                "3 janvier 2024 -1.32 pt", "22 décembre 2026 +0.68 pt"])
+      expect(caption).to start_with(
+        "Du 3 janvier 2024 au 22 décembre 2026, Taux américain à 10 ans : de 3.91% à 5.01%, et " \
+        "Taux américain à 3 mois : de 5.23% à 4.33%. L'écart entre les deux est passé de -1.32 pt à +0.68 pt."
+      )
     end
 
     it "draws both at their own level, on an axis in percent", :aggregate_failures do
@@ -128,21 +142,53 @@ RSpec.describe "Asset Comparison" do
     end
 
     it "still compares a stock and a rate by their change", :aggregate_failures do
-      seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
-      visit instrument_path(symbol: "KO", compare_with: "^TNX")
+      seed_asset_values(create(:stock, symbol: "KO", name: "Coca-Cola"), days) { |_, i| { close: [100, 150, 200][i] } }
+      visit instrument_path(symbol: "KO", compare_with: "^TNX", range: "all")
 
       expect(page).to have_css(".panel-title", text: "change in %")
-      expect(card_lines.last).to start_with("Performance Difference:")
+      expect(caption).to include("Coca-Cola changed by +100.00% and US 10 Year Treasury by +207.36%.")
       expect(drawn_against("^TNX", main: "KO")).to eq([[0, 50, 100], [0, 139.88, 207.36]])
     end
 
     it "still compares a rate and a stock by their change", :aggregate_failures do
-      seed_asset_values(create(:stock, symbol: "KO"), days) { |_, i| { close: [100, 150, 200][i] } }
-      visit instrument_path(symbol: "^TNX", compare_with: "KO")
+      seed_asset_values(create(:stock, symbol: "KO", name: "Coca-Cola"), days) { |_, i| { close: [100, 150, 200][i] } }
+      visit instrument_path(symbol: "^TNX", compare_with: "KO", range: "all")
 
       expect(page).to have_css(".panel-title", text: "change in %")
-      expect(card_lines.last).to start_with("Performance Difference:")
+      expect(caption).to include("US 10 Year Treasury changed by +207.36% and Coca-Cola by +100.00%.")
       expect(drawn_against("KO")).to eq([[0, 139.88, 207.36], [0, 50, 100]])
+    end
+  end
+
+  describe "the button beside the title" do
+    it "stops the comparison and keeps the rest of the page as it was", :aggregate_failures do
+      visit instrument_path(symbol: "AAPL", compare_with: "MSFT", comparison_mode: 1, range: "all")
+      click_link "Stop comparing with MSFT"
+
+      expect(page).to have_current_path(instrument_path("AAPL", range: "all"))
+      expect(page).to have_no_css("[aria-label='Stop comparing with MSFT']")
+      expect(find_by_id("chart_caption")).to have_text("From $150.00")
+    end
+
+    it "leaves the keyboard on the way to compare again", :js do
+      driven_by(:selenium_chrome_headless)
+      visit instrument_path(symbol: "AAPL", compare_with: "MSFT")
+      wait_for_turbo { find("[aria-label='Stop comparing with MSFT']").send_keys(:enter) }
+
+      expect(page.active_element).to have_text("Compare or choose dates")
+    end
+  end
+
+  context "with two instruments that share no day" do
+    it "shows the first alone, at its current price", :aggregate_failures do
+      seed_asset_values(stock, [Date.new(2026, 12, 14)]) { { close: 125 } }
+      seed_asset_values(create(:stock, symbol: "NEW"), [Date.new(2020, 1, 6), Date.new(2020, 1, 7)])
+      visit instrument_path(symbol: "AAPL", compare_with: "NEW", range: "all")
+
+      expect(page).to have_css(".panel-title", text: "Price Chart")
+      expect(find_by_id("live_return_1w")).to have_text("+28.00%")
+      expect(page).to have_no_css(".returns-note")
+      expect(page).to have_link("Stop comparing with NEW")
     end
   end
 

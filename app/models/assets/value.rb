@@ -90,7 +90,8 @@ module Assets
         first_price: change.first_price,
         last_price: change.last_price,
         price_change: change.change,
-        percent_change: change.percent_change
+        percent_change: change.percent_change,
+        points: change.points
       }
     end
 

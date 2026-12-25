@@ -18,4 +18,7 @@ class PriceChange
 
     change / first_price * 100
   end
+
+  # Between two rates as they are written, so that a reader can count it again.
+  def points = last_price.round(2) - first_price.round(2)
 end

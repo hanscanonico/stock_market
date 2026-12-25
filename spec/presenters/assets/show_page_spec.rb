@@ -90,7 +90,8 @@ RSpec.describe Assets::ShowPage do
       it "converts both sides of a comparison" do
         page = build(symbol: symbol, compare_with: priced(100.0, 110.0), display_currency: "EUR", comparison_mode: "1")
 
-        expect(page.comparison_stats).to include(main: be_within(0.001).of(-4), comparison: be_within(0.001).of(-12))
+        expect(page.shared_period.changes).to match([be_within(0.001).of(-4), be_within(0.001).of(-12)])
+        expect(page.returns_strip.find { |cell| cell[:label] == "1W" }[:changes]).to eq([-4, -12])
       end
     end
 
