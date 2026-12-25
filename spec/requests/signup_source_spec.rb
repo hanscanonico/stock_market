@@ -3,7 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Signup source" do
-  let(:user_params) { { email: "new@example.com", password: "password123", password_confirmation: "password123" } }
+  let(:user_params) { { email: "new@example.com", password: "password123" } }
 
   before { allow(Rails.configuration.x).to receive(:signup_minimum_fill_seconds).and_return(0) }
 

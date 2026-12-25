@@ -1,9 +1,19 @@
 # frozen_string_literal: true
 
 class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
-  %i[text_field email_field password_field number_field].each do |field|
+  # Once shown, a password must neither be corrected nor sent to a spelling service.
+  LEFT_AS_TYPED = { autocapitalize: "none", autocorrect: "off", spellcheck: false }.freeze
+
+  %i[text_field email_field number_field].each do |field|
     define_method(field) do |attribute, options = {}|
       with_reasons(attribute, options) { |marked| super(attribute, marked) }
+    end
+  end
+
+  def password_field(attribute, options = {})
+    options = { **LEFT_AS_TYPED, **options, data: { password_field_target: "field" } }
+    with_reasons(attribute, options) do |marked|
+      @template.render("shared/password_field", input: super(attribute, marked))
     end
   end
 

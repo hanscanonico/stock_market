@@ -15,7 +15,6 @@ RSpec.describe "Signup source" do
       visit new_user_registration_path
       fill_in "user_email", with: "new@example.com"
       fill_in "user_password", with: "password123"
-      fill_in "user_password_confirmation", with: "password123"
       click_button I18n.t("devise.registrations.new.sign_up_button")
 
       expect(User.find_by!(email: "new@example.com"))

@@ -18,7 +18,7 @@ RSpec.describe "Language of an account" do
   end
 
   it "is the one of the sign-up page, from the confirmation email on", :aggregate_failures do
-    fields = { email: "new@example.com", password: "password123", password_confirmation: "password123" }
+    fields = { email: "new@example.com", password: "password123" }
     post user_registration_path, params: { user: fields, form_stamp: SignupBotTrap.stamp(now: 1.minute.ago) }, headers: french
 
     expect(User.last.locale).to eq("fr")

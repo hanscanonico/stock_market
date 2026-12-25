@@ -722,6 +722,12 @@ en:
     asset_picker:
       placeholder: "Name or symbol"
       none_found: "No match"
+    password_field:
+      show: "Show"
+      hide: "Hide"
+      password: "password"
+      shown: "Your password is visible"
+      hidden: "Your password is hidden"
     share_button:
       label: "Share"
       copied: "Copied!"
@@ -1267,18 +1273,13 @@ en:
         sign_up_button: "Sign up"
         have_account: "Already have an account?"
         sign_in: "Sign in"
-        password_hint: "(%{length} characters minimum)"
-        password_placeholder: "Create a password"
-        password_confirmation_placeholder: "Confirm your password"
         spam_notice: "Please check your spam folder if you don't receive the confirmation email within a few minutes."
       edit:
         title: "Account Settings"
         subtitle: "Manage your account details"
         change_password: "Change Password"
         change_password_hint: "Leave blank if you don't want to change it"
-        new_password: "New password"
-        confirm_new_password: "Confirm new password"
-        current_password_hint: "(required to save changes)"
+        current_password_hint: "Needed to save your changes"
         save_button: "Save changes"
         back: "← Back to home"
         pending_confirmation: "Currently waiting confirmation for:"
@@ -1300,11 +1301,8 @@ en:
       edit:
         title: "Set New Password"
         subtitle: "Choose a new password for your account"
-        new_password: "New password"
-        confirm_new_password: "Confirm new password"
         submit: "Change my password"
         back: "← Back to sign in"
-        password_hint: "(%{length} characters minimum)"
     confirmations:
       new:
         title: "Resend Confirmation"
@@ -1318,12 +1316,10 @@ en:
         submit: "Resend unlock instructions"
         back: "← Back to sign in"
     shared:
+      new_password: "New password"
+      password_hint: "At least %{length} characters"
       placeholders:
         email: "you@example.com"
-        password: "Your password"
-        new_password: "New password"
-        confirm_new_password: "Confirm new password"
-        current_password: "Your current password"
 
   alerts:
     index:

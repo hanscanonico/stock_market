@@ -26,7 +26,7 @@ RSpec.describe "Funnel events" do
   describe "signing up" do
     let(:signup_params) do
       { form_stamp: SignupBotTrap.stamp,
-        user: { email: "new@example.com", password: "password123", password_confirmation: "password123" } }
+        user: { email: "new@example.com", password: "password123" } }
     end
 
     context "with analytics accepted" do
@@ -41,7 +41,7 @@ RSpec.describe "Funnel events" do
       end
 
       it "reports nothing for a rejected signup" do
-        post user_registration_path, params: signup_params.deep_merge(user: { password_confirmation: "other" })
+        post user_registration_path, params: signup_params.deep_merge(user: { password: "abc" })
 
         expect(funnel_events).to be_empty
       end

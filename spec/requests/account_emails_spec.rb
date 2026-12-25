@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "The emails of an account" do
   include ActiveJob::TestHelper
 
-  let(:fields) { { email: "new@example.com", password: "password123", password_confirmation: "password123" } }
+  let(:fields) { { email: "new@example.com", password: "password123" } }
   let(:deliveries) { ActionMailer::Base.deliveries }
 
   def sign_up(**headers)

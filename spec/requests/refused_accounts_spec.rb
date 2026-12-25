@@ -7,7 +7,7 @@ RSpec.describe "Refused account forms" do
 
   def main = response.parsed_body.at_css("main")
   def box = main.at_css("[role=alert]")&.text&.strip
-  def reasons = main.css(".is-invalid").to_h { |field| [field["id"], main.at_css("[id=#{field['aria-describedby']}]").text] }
+  def reasons = main.css(".is-invalid").to_h { |field| [field["id"], main.at_css("[id=#{field['aria-describedby'].split.first}]").text] }
   def cursor = main.css("[autofocus]").pluck("id")
   def keeps_its_place? = response.parsed_body.at_css("meta[name=turbo-refresh-scroll]")&.[]("content") == "preserve"
 

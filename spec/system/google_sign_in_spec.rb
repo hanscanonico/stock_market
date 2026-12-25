@@ -107,7 +107,6 @@ RSpec.describe "Google sign-in" do
     it "becomes a password account", :aggregate_failures do
       visit edit_user_password_path(reset_password_token: user.send_reset_password_instructions)
       fill_in "user_password", with: "new-password-1"
-      fill_in "user_password_confirmation", with: "new-password-1"
       find("form.auth-form [type=submit]").click
 
       expect(user.reload).not_to be_google_connected
@@ -121,7 +120,6 @@ RSpec.describe "Google sign-in" do
     it "rejects a wrong token without touching the account" do
       visit edit_user_password_path(reset_password_token: "wrong")
       fill_in "user_password", with: "new-password-1"
-      fill_in "user_password_confirmation", with: "new-password-1"
       find("form.auth-form [type=submit]").click
 
       expect(user.reload.valid_password?("password123")).to be(true)

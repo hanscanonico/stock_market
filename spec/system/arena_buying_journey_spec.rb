@@ -32,7 +32,6 @@ RSpec.describe "A stranger buying Pro through the Alpha Arena" do
     expect(page).to have_text(I18n.t("gates.arena_backtest_signup"))
     fill_in "user_email", with: email
     fill_in "user_password", with: password
-    fill_in "user_password_confirmation", with: password
     perform_enqueued_jobs { click_button I18n.t("devise.registrations.new.sign_up_button") }
   end
 
