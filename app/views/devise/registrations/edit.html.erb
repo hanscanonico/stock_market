@@ -90,11 +90,16 @@
 
     <div class="danger-zone">
       <h3 class="danger-title"><%= t("devise.registrations.edit.danger_zone") %></h3>
-      <p class="danger-text"><%= t("devise.registrations.edit.danger_text") %></p>
-      <%= button_to t("devise.registrations.edit.delete_button"), registration_path(resource_name),
-                    method: :delete,
-                    class: "btn btn-danger btn-block",
-                    data: { turbo_confirm: t("devise.registrations.edit.confirm_delete") } %>
+      <% if current_user.may_be_charged? %>
+        <p class="danger-text"><%= t("devise.registrations.edit.cancel_subscription_first") %></p>
+        <%= button_to t("devise.registrations.edit.manage_billing"), portal_subscription_path, method: :post, class: "btn btn-outline btn-block", data: { turbo: false } %>
+      <% else %>
+        <p class="danger-text"><%= t("devise.registrations.edit.danger_text") %></p>
+        <%= button_to t("devise.registrations.edit.delete_button"), registration_path(resource_name),
+                      method: :delete,
+                      class: "btn btn-danger btn-block",
+                      data: { turbo_confirm: t("devise.registrations.edit.confirm_delete") } %>
+      <% end %>
     </div>
 
     <div class="auth-links">

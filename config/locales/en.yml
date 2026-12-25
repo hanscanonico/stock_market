@@ -1288,6 +1288,7 @@ en:
         danger_text: "Once you delete your account, there is no going back."
         confirm_delete: "Are you sure you want to delete your account? This action cannot be undone."
         delete_button: "Delete my account"
+        cancel_subscription_first: "A payment can still be taken for your Pro subscription. Cancel the subscription first, then come back to delete your account."
         subscription: "Subscription"
         subscription_active: "You are on the Pro plan."
         subscription_ends: "Your subscription is canceled. Pro stays active until %{date}."

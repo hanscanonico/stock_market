@@ -52,6 +52,11 @@ class User < ApplicationRecord
     GRACE_STATUSES.include?(subscription_status)
   end
 
+  # Stripe retries a failed payment until the subscription ends, also once it is canceled.
+  def may_be_charged?
+    stripe_active? && (subscription_cancel_at.nil? || subscription_status == "past_due")
+  end
+
   def sync_plan_from_stripe!
     update!(plan: stripe_active? ? :pro : :free)
   end
