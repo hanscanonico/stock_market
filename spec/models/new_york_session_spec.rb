@@ -77,4 +77,20 @@ RSpec.describe NewYorkSession do
       expect(described_class::EARLY_CLOSES).to match_array(expected)
     end
   end
+
+  describe "the last close of a period, on both exchanges" do
+    def last_close?(day, last_day) = ExchangeSession.last_close?(Date.iso8601(day), Date.iso8601(last_day))
+
+    it "is that of the last weekday, or the one before a holiday they share", :aggregate_failures do
+      expect(last_close?("2026-12-30", "2026-12-31")).to be(false)
+      expect(last_close?("2026-12-31", "2026-12-31")).to be(true)
+      expect(last_close?("2027-01-29", "2027-01-31")).to be(true)
+      expect(last_close?("2026-12-24", "2026-12-27")).to be(true)
+    end
+
+    it "is not known to be over where one of them has a session left, or past the calendar", :aggregate_failures do
+      expect(last_close?("2027-05-28", "2027-05-31")).to be(false)
+      expect(last_close?("2030-12-24", "2030-12-25")).to be(false)
+    end
+  end
 end

@@ -54,10 +54,12 @@ RSpec.describe Articles::YearlyPurchasesService do
     end
   end
 
-  it "waits for a later close before it counts a year as full" do
-    seed(Date.new(2022, 1, 1), Date.new(2023, 12, 31))
-
+  it "counts a year as full from its last session on", :aggregate_failures do
+    seed(Date.new(2022, 1, 1), Date.new(2023, 12, 28))
     expect(result).to have_attributes(first_year: 2022, last_year: 2022)
+
+    seed_asset_values(index, [Date.new(2023, 12, 29)]) { { close: 100 } }
+    expect(described_class.call(symbol: "^FCHI")).to have_attributes(first_year: 2022, last_year: 2023)
   end
 
   it "has nothing to show without the index, its prices or a full year", :aggregate_failures do

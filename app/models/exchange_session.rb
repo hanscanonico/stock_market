@@ -24,9 +24,16 @@ class ExchangeSession
     # None past the known calendar.
     def trading_days(days) = days.select { |day| day <= self::LAST_KNOWN_DAY && trading_day?(day) }
 
+    # Whether the close of +day+ was the last one up to +last_day+, on both exchanges.
+    def last_close?(day, last_day)
+      (day.next_day..last_day).none? { |later| [NewYorkSession, ParisSession].any? { it.trading_day?(later) } }
+    end
+
+    # True of a weekday past the known calendar.
+    def trading_day?(day) = day.on_weekday? && !self::HOLIDAYS.key?(day)
+
     private
 
-    def trading_day?(day) = day.on_weekday? && !self::HOLIDAYS.key?(day)
     def by_date(names) = names.flat_map { |name, dates| days(dates).map { |date| [date, name] } }.to_h.freeze
     def days(dates) = dates.map { |date| Date.iso8601(date) }.freeze
   end

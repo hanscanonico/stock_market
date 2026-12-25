@@ -5,6 +5,7 @@ module Assets
   class MonthTurnsService
     include Callable
     include ArticleDataQueries
+    include PeriodCloses
 
     FIRST_SESSIONS = 3
 
@@ -53,10 +54,11 @@ module Assets
       @from ? changes.select { |date, _| date >= @from } : changes
     end
 
-    # The newest month is left out: only a bar of a later month tells which session was its last.
     def finished_months(asset)
       @bars = closes_since_last_hole(asset, from: @from && (@from - START_TOLERANCE_DAYS))
-      @bars.slice_when { |(before, _), (after, _)| before.month != after.month }.to_a[...-1]
+      last_date, = period_closes(@bars, :month).last
+      finished = @bars.take_while { |date, _| last_date && date <= last_date }
+      finished.slice_when { |(before, _), (after, _)| before.month != after.month }.to_a
     end
 
     def period(label, changes)

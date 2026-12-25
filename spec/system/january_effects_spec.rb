@@ -31,7 +31,7 @@ RSpec.describe "January effect" do
       expect(page).to have_text("their best month on average was January (+2.00 points) and their worst was June (−2.00).")
       expect(table_rows(0).values_at(0, 5)).to eq(["January +5.00% +3.00% +2.00 100%", "June −2.00% 0.00% −2.00 0%"])
       expect(table_rows(1)).to eq(["2026 +5.0% +3.0% +2.0", "2025 +5.0% +3.0% +2.0", "2024 +5.0% +3.0% +2.0"])
-      expect(page).to have_text("Up to the end of October 2026. Under each gap: the share of years when small companies did better.")
+      expect(page).to have_text("Up to the end of November 2026. Under each gap: the share of years when small companies did better.")
       expect(page).to have_no_css("#live_indexes, [id^=study_now_]")
     end
 

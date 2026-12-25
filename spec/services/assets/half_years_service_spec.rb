@@ -27,17 +27,19 @@ RSpec.describe Assets::HalfYearsService do
     expect(result.last_date).to eq(Date.new(2024, 11, 30))
   end
 
-  it "keeps a half open until a session of the next one, even on its last day" do
+  it "completes a half with its last session", :aggregate_failures do
     monthly("2023-10-01", "2024-04-30") { |date| date.month == 4 ? 110 : 100 }
+    expect(halves).to eq([["2024-04", 10, true]])
 
-    expect(halves).to eq([["2024-04", 10, false]])
+    index.asset_values.find_by(date: "2024-04-30").update!(date: "2024-04-29")
+    expect(described_class.call(symbol: "^GSPC").halves.sole).to have_attributes(change: 10, complete: false)
   end
 
   it "leaves out a half whose last days are missing, and the one after it" do
     monthly("2023-04-01", "2024-10-31") { |date| date.year == 2024 && date.month == 10 ? 121 : 110 }
     index.asset_values.find_by(date: "2023-10-31").update!(date: "2023-10-20")
 
-    expect(halves).to eq([["2024-10", 10, false]])
+    expect(halves).to eq([["2024-10", 10, true]])
   end
 
   it "starts again after a hole in the history" do

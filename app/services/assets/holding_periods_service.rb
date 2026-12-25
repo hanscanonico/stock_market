@@ -5,6 +5,7 @@ module Assets
   class HoldingPeriodsService
     include Callable
     include ArticleDataQueries
+    include PeriodCloses
 
     MONTH_END_SQL = "DISTINCT ON (DATE_TRUNC('month', date)) date"
 
@@ -34,10 +35,10 @@ module Assets
       Result.new(first_month: closes.keys.first, last_month: closes.keys.last, rows: rows) if rows.any?
     end
 
-    # The newest month is left out: only a bar of a later month proves that a month is over.
     def month_closes(asset)
       bars = asset.asset_values.reorder(Arel.sql("DATE_TRUNC('month', date), date DESC"))
-      bars.pluck(Arel.sql(MONTH_END_SQL), :close)[...-1].to_h { |date, close| [date.beginning_of_month, close.to_f] }
+      closes = period_closes(bars.pluck(Arel.sql(MONTH_END_SQL), :close), :month)
+      closes.to_h { |date, close| [date.beginning_of_month, close.to_f] }
     end
 
     def carried_on(closes)

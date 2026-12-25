@@ -3,12 +3,12 @@
 module Assets
   # For a session with a `date`: which calendar months it has completed.
   module SessionMonths
-    # Most closes arrive hours after the first ones. When a month's last weekday is a holiday, the next session ends it.
+    # Most closes arrive hours after the first ones.
     def last_finished_month
       return unless date
 
-      next_month = date.next_month.beginning_of_month
-      date >= next_month.prev_weekday ? date.beginning_of_month : date.prev_month.beginning_of_month
+      month = date.beginning_of_month
+      ExchangeSession.last_close?(date, date.end_of_month) ? month : month.prev_month
     end
 
     # Both exchanges, New York and Paris, open on every year's last weekday.

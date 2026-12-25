@@ -38,5 +38,5 @@ en:
       cac40: "Our CAC 40 closes start in March 1990, so the table starts with the second quarter of that year."
     reading:
       title: "How to read these tables"
-      changes: "A quarter runs from the last close of the quarter before to its own last close, and a year from the last close of the year before. The latest quarter joins the averages once the next one has begun."
+      changes: "A quarter runs from the last close of the quarter before to its own last close, and a year from the last close of the year before. The quarter under way joins the averages once it is over."
       tendency: "These are tendencies, not a forecast: a quarter that usually rises can also bring some of the worst falls."

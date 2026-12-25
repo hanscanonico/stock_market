@@ -57,7 +57,7 @@ RSpec.describe Assets::JanuaryEffectService do
 
     expect(call.last_date).to eq(Date.new(2025, 1, 31))
     expect(call.under_way.transform_values { |month| month.change.round(1) }).to eq("^RUT" => 10.0, "^GSPC" => 2.0)
-    expect(call.januaries.size).to eq(1)
+    expect(call.januaries.size).to eq(2)
   end
 
   it "takes the gap from the rounded changes, as a reader does" do
@@ -71,8 +71,8 @@ RSpec.describe Assets::JanuaryEffectService do
     flat = [100.0] * 6
     [small, large].each { |asset| seed(asset, flat, start: Date.new(2023, 9, 1)) }
 
-    expect(call.averages.keys).to eq([1, 10, 11, 12])
-    expect(call.last_month).to eq(Date.new(2024, 1, 1))
+    expect(call.averages.keys).to eq([1, 2, 10, 11, 12])
+    expect(call.last_month).to eq(Date.new(2024, 2, 1))
   end
 
   it "doesn't count a gap that rounds to zero as a win" do

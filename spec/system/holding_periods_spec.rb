@@ -5,8 +5,10 @@ require "rails_helper"
 RSpec.describe "Returns by holding period" do
   before { with_month_ends(create(:index, symbol: "^SP500TR"), Date.new(2004, 1)..Date.new(2016, 2)) { |i| i == 144 ? 50.0 : 100.0 + i } }
 
+  # The last month is under way.
   def with_month_ends(asset, months)
     dates = months.select { |date| date.day == 1 }.map(&:end_of_month)
+    dates[-1] = dates.last.change(day: 15)
     seed_asset_values(asset, dates) { |_date, i| { open: yield(i), close: yield(i) } }
   end
 

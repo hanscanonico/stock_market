@@ -45,7 +45,7 @@ RSpec.describe Assets::MonthTurnsService do
   it "waits for a finished month, and for the index", :aggregate_failures do
     expect(call).to be_nil
 
-    seed(Date.new(2020, 1, 1), Date.new(2020, 1, 31), turn: 1.01, other: 1.0)
+    seed(Date.new(2020, 1, 1), Date.new(2020, 1, 30), turn: 1.01, other: 1.0)
     expect(call).to be_nil
   end
 end

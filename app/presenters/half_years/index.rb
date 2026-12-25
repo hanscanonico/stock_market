@@ -4,14 +4,8 @@ module HalfYears
   Index = Data.define(:key, :name, :symbol, :currency, :result) do
     delegate :last_date, to: :result
 
-    def current = result.halves.reject(&:complete).last
-
-    def so_far(live)
-      return unless current
-
-      last_day = current.last_month.end_of_month
-      LiveQuotes::PeriodSoFar.new(change: current.change, as_of: last_date, last_day: last_day, live: live)
-    end
+    def so_far(live) = LiveQuotes::PeriodSoFar.newest_of(latest, live)
+    def unfinished? = !result.halves.all?(&:complete)
 
     def summers = side(:may_to_october)
     def winters = side(:november_to_april)
@@ -27,6 +21,17 @@ module HalfYears
 
     private
 
+    # The half of the last close.
+    def latest
+      last_month = last_month_of(last_date)
+      half = result.halves.find { |candidate| candidate.last_month == last_month }
+      return unless half
+
+      PeriodUnderWay.new(first_day: last_month << 5, last_day: last_month.end_of_month, change: half.change,
+                         as_of: last_date)
+    end
+
+    def last_month_of(date) = Assets::HalfYearsService.last_month_of_half(date)
     def complete = result.halves.select(&:complete)
     def halves_by_month(halves) = halves.index_by { |half| half.last_month.month }
 

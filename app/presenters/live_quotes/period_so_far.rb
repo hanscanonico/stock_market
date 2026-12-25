@@ -9,17 +9,15 @@ module LiveQuotes
       so_far if so_far && so_far.date >= period.first_day
     end
 
-    # The month of the last close, or the next one from its first session on.
-    def self.month_of(period, live)
-      if period && live.day_in_progress
-        following = new(change: 0, as_of: period.as_of, last_day: live.date.end_of_month, live: live)
-      end
+    # The period of the last close, or the next one during its first session.
+    def self.newest_of(period, live)
+      following = new(change: 0, as_of: period.as_of, last_day: live.date, live: live) if period && live.day_in_progress
       following && following.date > period.last_day ? following : of(period, live)
     end
 
     # Until February has a close, that of January is still the last one here.
     def self.january_of(period, live)
-      so_far = period&.first_day&.month == 1 ? of(period, live) : month_of(period, live)
+      so_far = period&.first_day&.month == 1 ? of(period, live) : newest_of(period, live)
       so_far if so_far&.date&.month == 1
     end
 

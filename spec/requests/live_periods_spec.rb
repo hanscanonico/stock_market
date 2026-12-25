@@ -19,7 +19,13 @@ RSpec.describe "Periods under way at the current prices" do
     Asset.find_by!(symbol: symbol).refresh_price_cache!
   end
 
-  def quote(price, symbol: "^GSPC", **) = publish(live_quote(symbol, price: price, previous_close: 120.0, **))
+  def store_close(day, close)
+    index = Asset.find_by!(symbol: "^GSPC")
+    seed_asset_values(index, [day]) { { open: close, close: close } }
+    index.refresh_price_cache!
+  end
+
+  def quote(price, symbol: "^GSPC", previous_close: 120.0, **) = publish(live_quote(symbol, price: price, previous_close: previous_close, **))
 
   def refreshed(study)
     get live_index_study_path(study), headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -79,8 +85,7 @@ RSpec.describe "Periods under way at the current prices" do
                                                "Year-end rally, from Dec 24, 2026 to Jan 5, 2027: +26.0%, at the current price.")
 
       travel_to(Time.utc(2027, 1, 6, 12))
-      seed_asset_values(Asset.find_by!(symbol: "^GSPC"), [Date.new(2027, 1, 5)]) { { open: 126, close: 126 } }
-      Asset.find_by!(symbol: "^GSPC").refresh_price_cache!
+      store_close(Date.new(2027, 1, 5), 126)
       expect(shown("/returns-by-month")).to eq("January 2027: +26.0%, at the close of Jan 5, 2027.")
       expect(response.parsed_body.css("table").last.at_css("tbody tr").text.squish).to eq("2026–2027 +26.0%")
     end
@@ -90,13 +95,6 @@ RSpec.describe "Periods under way at the current prices" do
     before do
       travel_to(Time.utc(2027, 1, 2, 12))
       seed(last: Date.new(2026, 12, 31))
-    end
-
-    let(:index) { Asset.find_by!(symbol: "^GSPC") }
-
-    def store(day, close)
-      seed_asset_values(index, [day]) { { open: close, close: close } }
-      index.refresh_price_cache!
     end
 
     it "opens January and its first five sessions with the first price of the year", :aggregate_failures do
@@ -111,12 +109,12 @@ RSpec.describe "Periods under way at the current prices" do
     end
 
     it "gives January alone from the sixth session to its first figure in the table", :aggregate_failures do
-      NewYorkSession.trading_days(Date.new(2027, 1, 4)..Date.new(2027, 1, 29)).each { |day| store(day, 132) }
+      NewYorkSession.trading_days(Date.new(2027, 1, 4)..Date.new(2027, 1, 29)).each { |day| store_close(day, 132) }
       travel_to(Time.utc(2027, 2, 1, 17))
       quote(140.0)
 
       expect(shown("/january-barometer")).to eq("January 2027: +10.0%, at the close of Jan 29, 2027.")
-      store(Date.new(2027, 2, 1), 140)
+      store_close(Date.new(2027, 2, 1), 140)
       expect(shown("/january-barometer")).to be_empty
       expect(response.body).to include("2027: +10.0% over the first five sessions, +10.0% in January.")
     end
@@ -140,13 +138,25 @@ RSpec.describe "Periods under way at the current prices" do
     expect(refreshed("quarters")).to eq(["Q4 2026: +57.5%, at the close of Dec 23, 2026."])
   end
 
-  it "leaves the first session of the next period out", :aggregate_failures do
+  it "opens the next period with its first session", :aggregate_failures do
     seed(last: Date.new(2026, 12, 31))
     travel_to(Time.utc(2027, 1, 4, 17))
     quote(126.0)
 
-    expect(refreshed("quarters")).to eq(["Q4 2026: +50.0%, at the close of Dec 31, 2026."])
+    expect(refreshed("quarters")).to eq(["Q1 2027: +5.0%, at the current price."])
     expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0%, at the current price."])
+  end
+
+  it "counts a quarter and a year among the finished ones from their last close on", :aggregate_failures do
+    travel_to(Time.utc(2027, 1, 1, 12))
+    seed(last: Date.new(2026, 12, 30))
+    get "/returns-by-quarter"
+    expect(response.body).to include("+50.0*", "+20.0*", "* Up to the close of Dec 30, 2026.")
+
+    store_close(Date.new(2026, 12, 31), 120)
+    expect(shown("/returns-by-quarter")).to eq("Q4 2026: +50.0%, at the close of Dec 31, 2026.")
+    expect(response.body).to include("+50.0<", "+20.0<")
+    expect(response.body).not_to match(/\d\*|Up to the close/)
   end
 
   it "counts the last session of a period", :aggregate_failures do
@@ -164,9 +174,11 @@ RSpec.describe "Periods under way at the current prices" do
     quote(126.0)
     expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0%, at the current price."])
 
+    store_close(Date.new(2027, 4, 30), 126)
+    expect(shown("/sell-in-may")).to eq("From November 2026 to April 2027: +26.0%, at the close of Apr 30, 2027.")
     travel_to(Time.utc(2027, 5, 3, 17))
-    quote(126.0)
-    expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +20.0%, at the close of Apr 29, 2027."])
+    quote(132.3, previous_close: 126.0)
+    expect(refreshed("half_years")).to eq(["From May 2027 to October 2027: +5.0%, at the current price."])
   end
 
   it "follows the price past a session whose close is missing" do
