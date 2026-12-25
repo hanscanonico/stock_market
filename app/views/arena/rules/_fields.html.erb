@@ -14,6 +14,7 @@
   </div>
 </div>
 <div class="mb-4">
+  <%= picker_library_preload_tag %>
   <%= label_tag "config_symbols", t("arena.rulebook.form.symbols"), class: "form-label" %>
   <%= select_tag "config[symbols]",
                  options_for_select(asset_picker_options(form.chosen_assets), form.rulebook.symbols),

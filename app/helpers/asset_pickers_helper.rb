@@ -17,6 +17,8 @@ module AssetPickersHelper
     end
   end
 
+  def picker_library_preload_tag = javascript_module_preload_tag(asset_path("tom-select.js"))
+
   def asset_picker_data(**)
     { controller: "tom-select",
       placeholder: t("shared.asset_picker.placeholder"),

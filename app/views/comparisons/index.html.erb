@@ -4,6 +4,7 @@
   <h1 class="text-3xl font-bold"><%= t("compare.index.title") %></h1>
   <p class="text-secondary mt-2"><%= t("compare.index.dek") %></p>
 
+  <%= picker_library_preload_tag %>
   <%= form_with url: comparisons_path, method: :get, class: "mt-6" do %>
     <div class="compare-chooser flex flex-wrap gap-4 items-end">
       <% options = asset_picker_options(@page.assets) %>
