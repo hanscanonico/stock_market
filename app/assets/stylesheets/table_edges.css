@@ -1,0 +1,29 @@
+/* A table cut between two columns looks whole, and a phone shows no scrollbar: its edge fades while there is more.
+   A table with nothing to scroll has no timeline, so it gets no mask at all. */
+@keyframes reach-the-last-column {
+  from,
+  to {
+    mask-image: linear-gradient(to left, transparent, black var(--space-6));
+  }
+
+  from,
+  85% {
+    mask-size: 100% 100%;
+  }
+
+  /* The fading end of the mask has slid out of the table. */
+  to {
+    mask-size: calc(100% + var(--space-6)) 100%;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media screen {
+    /* Not under the keyboard's focus: a mask would hide the ring too. The range leaves out a table a pixel too wide. */
+    :is(.period-table-container, .article-table-wrap, .assets-table-container):not(:focus-visible) {
+      animation: reach-the-last-column linear;
+      animation-timeline: scroll(self inline);
+      animation-range-end: calc(100% - 2px);
+    }
+  }
+}
