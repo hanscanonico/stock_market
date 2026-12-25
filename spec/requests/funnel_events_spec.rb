@@ -164,6 +164,13 @@ RSpec.describe "Funnel events" do
       expect(funnel_jobs.sole).to include(event: "activated", properties: include(via: "indicator_alert"))
     end
 
+    it "reports the first price alert" do
+      asset.update!(current_price: 100, current_price_date: Date.current)
+      post price_alerts_path, params: { price_alert: { asset_id: asset.id, price: "120" } }
+
+      expect(funnel_jobs.sole).to include(event: "activated", properties: include(via: "price_alert"))
+    end
+
     it "reports the first saved screen" do
       post saved_screeners_path, params: screener_params
 

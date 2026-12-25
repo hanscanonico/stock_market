@@ -140,7 +140,10 @@ RSpec.describe "Prices asked for as a page opens" do
     "PerplexityBot" => "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)",
     "Baidu" => "Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)",
     "GoogleOther" => "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) " \
-                     "Chrome/150.0.0.0 Mobile Safari/537.36 (compatible; GoogleOther)"
+                     "Chrome/150.0.0.0 Mobile Safari/537.36 (compatible; GoogleOther)",
+    "a link's preview on Facebook" => "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)",
+    "a link's preview in Teams" => "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) " \
+                                   "Chrome/46.0.2486.0 Safari/537.36 SkypeUriPreview Preview/0.5"
   }.each do |name, user_agent|
     it "asks for none for #{name}, even with a browser's headers or its scripts", :aggregate_failures do
       get "/instruments/AAPL", headers: opening.merge("User-Agent" => user_agent)
