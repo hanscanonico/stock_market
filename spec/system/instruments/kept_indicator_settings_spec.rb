@@ -21,13 +21,12 @@ RSpec.describe "Indicator settings a member changes", :js do
   it "are still there on the next visit", :aggregate_failures do
     visit instrument_path("AAPL")
     fill_in "ichimoku_params[tenkan]", with: "12\t"
-    find(".indicator-chip", text: "SMA 50").click
+    find(".indicator-chip", text: "50").click
     expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "SMA 50", *cloud)
 
     visit instrument_path("AAPL")
     expect(page).to have_field("ichimoku_params[tenkan]", with: "12")
-    expect(page).to have_css(".indicator-chip:has(:checked)", text: "SMA 20")
-    expect(page).to have_css(".indicator-chip:has(:checked)", text: "SMA 50")
+    expect(all(".indicator-chip:has(:checked)").map(&:text)).to eq(%w[20 50])
   end
 
   # Chrome keeps a page in memory, settings included, unless a request is still running as one leaves it.
@@ -40,7 +39,7 @@ RSpec.describe "Indicator settings a member changes", :js do
     page.server.wait_for_pending_requests
     page.go_forward
 
-    expect(page).to have_css("#indicator_ichimoku[src*='tenkan%5D=12']")
+    expect(page).to have_css("#indicator_ichimoku_settings[src*='tenkan%5D=12']")
     expect(page).to have_field("ichimoku_params[tenkan]", with: "12")
   end
 
@@ -59,7 +58,7 @@ RSpec.describe "Indicator settings a member changes", :js do
       page.driver.browser.manage.delete_all_cookies
       fill_in "ichimoku_params[tenkan]", with: "12\t"
 
-      expect(page).to have_css("#indicator_ichimoku[src*='tenkan%5D=12']")
+      expect(page).to have_css("#indicator_ichimoku_settings[src*='tenkan%5D=12']")
       expect(page).to have_field("ichimoku_params[tenkan]", with: "12")
     end
   end

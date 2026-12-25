@@ -638,71 +638,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   color: var(--negative);
 }
 
-.indicator-controls {
-  background: var(--paper-soft);
-  border: var(--border-width-1) solid var(--line);
-  border-radius: var(--card-border-radius);
-  padding: var(--space-4) var(--space-5);
-  margin-top: var(--space-4);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.indicator-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-full);
-  border: 1px solid var(--line);
-  cursor: pointer;
-  user-select: none;
-  transition: background-color 120ms, border-color 120ms, opacity 120ms;
-}
-
-.indicator-chip input[type="checkbox"] {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.indicator-chip:hover { background: var(--paper-warm); }
-
-.indicator-chip:has(:focus-visible) {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
-
-.indicator-chip:not(:has(:checked)) { opacity: 0.55; }
-
-/* --dot-color is set inline from the indicator's palette in config/indicators.yml */
-.indicator-color-dot {
-  display: inline-block;
-  width: var(--space-3);
-  height: var(--space-3);
-  border-radius: 50%;
-  flex-shrink: 0;
-  background-color: var(--dot-color);
-}
-
-.indicator-param-input {
-  width: 5rem;
-  padding: var(--space-1) var(--space-2);
-  font-size: var(--font-size-sm);
-  border: var(--border-width-1) solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--paper-soft);
-  color: var(--ink);
-}
-
-.pane-label {
-  font-size: var(--font-size-xs);
-  font-weight: var(--font-weight-medium);
-  color: var(--ink-muted);
-  pointer-events: none;
-}
-
 .asset-block {
   position: relative;
 }
@@ -731,82 +666,8 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   cursor: grabbing;
 }
 
-.indicator-pane {
-  border-top: var(--border-width-1) solid var(--line);
-  padding-bottom: var(--space-4);
-}
-
-.pane-canvas {
-  position: relative;
-  height: var(--indicator-pane-height);
-  margin: 0 var(--chart-inset); /* its days stand under those of the price */
-}
-
-.indicator-pane canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.pane-chrome {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-3) 0;
-}
-
-.pane-chrome-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.pane-chrome-btn {
-  appearance: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--ink-muted);
-  font-size: var(--font-size-xs);
-  padding: var(--space-1);
-  line-height: 1;
-  border-radius: var(--radius-sm);
-}
-
-.pane-chrome-btn:hover {
-  color: var(--ink);
-  background: var(--paper);
-}
-
-.indicator-controls-remove-btn {
-  font-size: var(--font-size-sm);
-  padding: var(--space-2);
-}
-
-.pane-drag-handle {
-  cursor: grab;
-  color: var(--ink-muted);
-  font-size: var(--font-size-sm);
-  padding: var(--space-1);
-  line-height: 1;
-  user-select: none;
-}
-
-.pane-drag-handle:active { cursor: grabbing; }
-
-.indicator-controls-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--space-2);
-}
-
-.indicator-controls-header .stat-title {
-  margin-bottom: 0;
-}
-
 .indicator-picker-btn {
-  margin: var(--space-3) var(--space-5) var(--space-4);
+  margin: var(--space-4) var(--space-5);
   display: inline-flex;
 }
 
@@ -846,19 +707,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
 }
-
-.indicator-picker-close {
-  appearance: none;
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--ink-muted);
-  font-size: var(--font-size-lg);
-  line-height: 1;
-  padding: var(--space-1);
-}
-
-.indicator-picker-close:hover { color: var(--ink); }
 
 .indicator-picker-search {
   padding: var(--space-3) var(--space-5);
@@ -929,18 +777,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .indicator-picker-add-btn {
   flex-shrink: 0;
   white-space: nowrap;
-}
-
-.indicator-active-panes { display: contents; }
-
-.stat-title {
-  margin: 0;
-  color: var(--ink-muted);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
-  font-weight: var(--font-weight-medium);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 .comparison-card { scroll-margin-top: calc(var(--navbar-height) + var(--space-4)); }

@@ -13,14 +13,14 @@ RSpec.describe "OBV indicator gating" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
 
   def visit_obv_indicator
-    visit indicator_instrument_path(symbol: stock.symbol, kind: :obv)
+    visit instrument_path(symbol: stock.symbol, obv_enabled: 1)
   end
 
   context "as a guest" do
     it "shows the OBV title" do
       visit_obv_indicator
 
-      expect(page).to have_text(I18n.t("assets.show.obv.title"))
+      expect(page).to have_css("#indicator_obv h3", text: I18n.t("assets.show.obv.title"))
     end
   end
 
@@ -32,7 +32,7 @@ RSpec.describe "OBV indicator gating" do
     it "shows the OBV title" do
       visit_obv_indicator
 
-      expect(page).to have_text(I18n.t("assets.show.obv.title"))
+      expect(page).to have_css("#indicator_obv h3", text: I18n.t("assets.show.obv.title"))
     end
   end
 
@@ -44,7 +44,7 @@ RSpec.describe "OBV indicator gating" do
     it "shows the OBV title" do
       visit_obv_indicator
 
-      expect(page).to have_text(I18n.t("assets.show.obv.title"))
+      expect(page).to have_css("#indicator_obv h3", text: I18n.t("assets.show.obv.title"))
     end
   end
 end

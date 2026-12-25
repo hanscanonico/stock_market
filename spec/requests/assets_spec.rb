@@ -12,13 +12,13 @@ RSpec.describe "Assets" do
     end
 
     describe "indicator panes" do
-      def pane_kinds = response.parsed_body.css(".indicator-pane").pluck("data-pane-kind")
+      def indicators = response.parsed_body.css(".indicator").pluck("id")
 
       it "draws them in the registry order for a guest" do
-        get "/instruments/EA"
+        get "/instruments/EA", params: { macd_periods: [26], rsi_periods: [14] }
 
-        expect(pane_kinds).to eq(IndicatorConfig::REGISTRY.values.select(&:paned?).map { |config| config.kind.to_s })
-        expect(response.body).not_to include("pane-sort")
+        expect(indicators).to eq(%w[indicator_rsi indicator_macd])
+        expect(response.parsed_body.css(".indicator-handle, [data-controller=pane-sort]")).to be_empty
       end
 
       context "with a saved order" do
@@ -32,17 +32,16 @@ RSpec.describe "Assets" do
           sign_in user
         end
 
-        it "draws the saved panes first, in the saved order" do
+        it "draws them in the saved order" do
           get "/instruments/EA"
 
-          expect(pane_kinds.first(2)).to eq(%w[macd rsi])
+          expect(indicators).to eq(%w[indicator_macd indicator_rsi])
         end
 
-        it "adds those of the address, as a guide's link has them, once each" do
+        it "adds those of the address, as a guide's link has them, once each, with the lines on the price first" do
           get "/instruments/EA", params: { rsi_periods: [14], sma_periods: [200] }
 
-          expect(response.parsed_body.css("turbo-frame[id^=indicator_]").pluck("id"))
-            .to eq(%w[indicator_macd indicator_rsi indicator_sma])
+          expect(indicators).to eq(%w[indicator_sma indicator_macd indicator_rsi])
         end
       end
     end

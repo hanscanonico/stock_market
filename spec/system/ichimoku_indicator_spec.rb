@@ -18,9 +18,9 @@ RSpec.describe "Ichimoku indicator gating" do
 
   context "as a guest" do
     it "shows the Ichimoku title" do
-      visit_ichimoku_indicator
+      visit instrument_path(symbol: stock.symbol, ichimoku_enabled: 1)
 
-      expect(page).to have_text(I18n.t("assets.show.ichimoku.title"))
+      expect(page).to have_css("#indicator_ichimoku h3", text: I18n.t("assets.show.ichimoku.title"))
     end
 
     it "shows param inputs for tenkan, kijun, and senkou_b" do
@@ -38,9 +38,9 @@ RSpec.describe "Ichimoku indicator gating" do
     before { login_as(free_user, scope: :user) }
 
     it "shows the Ichimoku title" do
-      visit_ichimoku_indicator
+      visit instrument_path(symbol: stock.symbol, ichimoku_enabled: 1)
 
-      expect(page).to have_text(I18n.t("assets.show.ichimoku.title"))
+      expect(page).to have_css("#indicator_ichimoku h3", text: I18n.t("assets.show.ichimoku.title"))
     end
 
     it "shows param inputs for tenkan, kijun, and senkou_b" do
@@ -66,9 +66,9 @@ RSpec.describe "Ichimoku indicator gating" do
     before { login_as(pro_user, scope: :user) }
 
     it "shows the Ichimoku title" do
-      visit_ichimoku_indicator
+      visit instrument_path(symbol: stock.symbol, ichimoku_enabled: 1)
 
-      expect(page).to have_text(I18n.t("assets.show.ichimoku.title"))
+      expect(page).to have_css("#indicator_ichimoku h3", text: I18n.t("assets.show.ichimoku.title"))
     end
 
     it "shows param inputs" do

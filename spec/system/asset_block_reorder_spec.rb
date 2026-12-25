@@ -73,7 +73,7 @@ RSpec.describe "Asset block reorder" do
 
     it "still leads from each label of the chart's settings to its field", :aggregate_failures, :js do
       visit instrument_path(symbol: stock.symbol, start_date: 3.days.ago.to_date, end_date: 1.day.ago.to_date, display_currency: "USD")
-      expect(page).to have_css(".sma-controls")
+      expect(page).to have_css("#indicator_sma .indicator-chip")
 
       { "Start Date:" => "start_date", "End Date:" => "end_date", "Display in:" => "display_currency" }.each do |label, name|
         find("label", text: label).click

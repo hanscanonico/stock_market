@@ -60,7 +60,7 @@ RSpec.describe "Moving average overlay indicators (WMA, HMA, DEMA, TEMA)" do
             visit indicator_instrument_path(:symbol => stock.symbol, :kind => kind,
                                             "#{kind}_periods" => [50])
 
-            expect(page).to have_css(".#{kind}-controls")
+            expect(page).to have_css("#indicator_#{kind}_settings .indicator-chip", count: 4)
           end
         end
       end

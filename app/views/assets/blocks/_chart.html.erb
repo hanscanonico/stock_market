@@ -17,5 +17,5 @@
              caption: (render("chart_caption") unless @show.compared?),
              show_type_buttons: true, title: @show.chart_heading, ranges: ranges,
              extra_controls: safe_join([(render("indicators") if @show.comparison_asset.blank?), settings]),
-             pane_symbol: @show.asset.symbol, pane_configs: @pane_configs, **chart_source(@show) %>
+             **chart_source(@show) %>
 <% end %>

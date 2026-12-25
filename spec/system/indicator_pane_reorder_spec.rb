@@ -31,14 +31,14 @@ RSpec.describe "Indicator pane reorder", :js do
     JS
   end
 
-  def drag_pane(from:, to:) = drag("#indicator-pane-#{from} .pane-drag-handle", onto: "#indicator-pane-#{to} canvas")
+  def drag_pane(from:, to:) = drag("#indicator_#{from} .indicator-handle", onto: "#indicator_#{to} canvas")
 
-  def pane_order = all(".indicator-pane:not([hidden])").map { |pane| pane["data-pane-kind"] }
+  def pane_order = all("#indicator_panes .indicator").pluck("data-pane-kind")
 
   def pane_lines(kind)
     page.evaluate_script(<<~JS, kind)
       ((kind) => {
-        const chart = window.Chart?.getChart(document.querySelector(`#indicator-pane-${kind} canvas`))
+        const chart = window.Chart?.getChart(document.querySelector(`#indicator_${kind} canvas`))
         return chart ? chart.data.datasets.filter((d) => !d.label.startsWith("_ref")).map((d) => d.label) : []
       })(arguments[0])
     JS
@@ -46,7 +46,7 @@ RSpec.describe "Indicator pane reorder", :js do
 
   def x_ranges
     page.evaluate_script(<<~JS)
-      Array.from(document.querySelectorAll(".chart-body canvas, .indicator-pane:not([hidden]) canvas"), (canvas) => {
+      Array.from(document.querySelectorAll(".chart-body canvas, .indicator canvas"), (canvas) => {
         const x = window.Chart?.getChart(canvas)?.scales.x
         return x ? [x.min, x.max] : null
       })
@@ -82,7 +82,7 @@ RSpec.describe "Indicator pane reorder", :js do
 
     drag_pane(from: "rsi", to: "macd")
 
-    expect(page).to have_css(".rsi-pane:not([hidden]) + .macd-pane:not([hidden])")
+    expect(page).to have_css("#indicator_rsi + #indicator_macd")
     expect(all(".asset-block").pluck("data-block-key")).to eq(blocks)
     eventually(eq("rsi" => 0, "macd" => 1)) { saved_positions }
 
@@ -98,7 +98,7 @@ RSpec.describe "Indicator pane reorder", :js do
 
     drag_pane(from: "rsi", to: "macd")
 
-    expect(page).to have_css(".macd-pane:not([hidden]) + .rsi-pane:not([hidden])")
+    expect(page).to have_css("#indicator_macd + #indicator_rsi")
     expect(lines.keys.index_with { |kind| pane_lines(kind) }).to eq(lines)
     expect(page_errors).to be_empty
     eventually(eq("macd" => 0, "rsi" => 1)) { saved_positions }
@@ -149,11 +149,10 @@ RSpec.describe "Indicator pane reorder", :js do
 
     drag_pane(from: "rsi", to: "macd")
 
-    expect(page).to have_css(".rsi-pane:not([hidden]) + .macd-pane:not([hidden])")
+    expect(page).to have_css("#indicator_rsi + #indicator_macd")
     eventually(eq("sma" => 0, "rsi" => 1, "ema" => 2, "macd" => 3)) { saved_positions }
     visit instrument_path(stock.symbol)
-    frames = all("#indicator-active-panes turbo-frame", visible: :all).pluck(:id)
-    expect(frames).to eq(%w[indicator_sma indicator_rsi indicator_ema indicator_macd])
+    expect(all(".indicator").pluck(:id)).to eq(%w[indicator_sma indicator_ema indicator_rsi indicator_macd])
   end
 
   it "shows an added indicator once, in line and in the same place before and after a reload" do
@@ -164,9 +163,7 @@ RSpec.describe "Indicator pane reorder", :js do
     click_button I18n.t("indicator_picker.add_indicator")
     within(".indicator-picker-dialog") { find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add")) }
 
-    expect(page).to have_css(".macd-pane:not([hidden]) ~ .rsi-pane:not([hidden])")
-    expect(page).to have_css("#indicator-pane-rsi", count: 1, visible: :all)
-    expect(page).to have_css(".rsi-pane + #indicator-active-panes", visible: :all)
+    expect(page).to have_css("#indicator_macd + #indicator_rsi:last-child")
     eventually(all(eq([100, 180]))) { x_ranges }
     visit_with_panes("macd", "rsi")
     expect(pane_order).to eq(%w[macd rsi])

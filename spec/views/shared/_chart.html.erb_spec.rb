@@ -43,10 +43,4 @@ RSpec.describe "shared/_chart" do
       expect(rendered).to have_css("[role='status'][data-stock-chart-target='status']", text: t("shared.chart.loading"))
     end
   end
-
-  it "draws no indicator pane on a page that gives none" do
-    render_chart(chart_data: chart_data)
-
-    expect(rendered).to have_no_css(".indicator-pane", visible: :all)
-  end
 end

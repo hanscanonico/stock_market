@@ -49,11 +49,11 @@ RSpec.describe "The keyboard focus after a form is sent", :js do
     user.chart_preferences.create!(asset_id: stock.id, enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => {} }])
     login_as(user, scope: :user)
     visit instrument_path("AAPL", start_date: 40.days.ago.to_date)
-    expect(page).to have_css("turbo-frame#indicator_rsi[complete]")
+    expect(page).to have_css("#indicator_rsi_settings[complete]")
     hold_the_next_answer
     find_button("Apply").send_keys(:enter)
     page.evaluate_async_script(<<~JS)
-      const frame = document.getElementById("indicator_rsi"), done = arguments[0]
+      const frame = document.getElementById("indicator_rsi_settings"), done = arguments[0]
       frame.addEventListener("turbo:frame-render", () => done(), { once: true })
       frame.reload()
     JS

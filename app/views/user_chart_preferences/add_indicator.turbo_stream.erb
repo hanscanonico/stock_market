@@ -1,9 +1,3 @@
-<%# A new one is saved last, so drawn last: #indicator-active-panes follows the last pane in shared/_chart. %>
-<% if @config.paned? && user_signed_in? %>
-  <%= turbo_stream.before "indicator-active-panes" do %>
-    <%= render "shared/indicator_pane", config: @config, symbol: @asset.symbol %>
-  <% end %>
-<% end %>
-<%= turbo_stream.append "indicator-active-panes" do %>
-  <%= turbo_frame_tag "indicator_#{@config.kind}", src: @frame_src %>
+<%= turbo_stream.append(@config.paned? ? "indicator_panes" : "indicator_overlays") do %>
+  <%= render "assets/indicator", config: @config, asset: @asset, src: @frame_src %>
 <% end %>

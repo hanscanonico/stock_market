@@ -34,6 +34,33 @@ module AssetsHelper
     configs.map { |config| "#{t("#{config.i18n_namespace}.title")} #{config.abbr}" }.join(" ").downcase
   end
 
+  def indicator_id(config, part = nil) = ["indicator", config.kind, part].compact.join("_")
+
+  def indicator_blocks(entries, asset:, window:)
+    safe_join(entries.map do |entry|
+      render "assets/indicator", config: entry[:config], asset: asset,
+                                 src: indicator_frame_src(asset, entry[:config], entry[:saved_params], window: window)
+    end)
+  end
+
+  def indicator_outlet(config)
+    return { indicator_paned_indicator_chart_outlet: "##{indicator_id(config)}" } if config.paned?
+
+    { indicator_stock_chart_outlet: "[data-controller~='stock-chart']" }
+  end
+
+  def pane_data(config)
+    { controller: "paned-indicator-chart", paned_indicator_chart_settings_value: config.pane, pane_kind: config.kind,
+      pane_sort_target: "pane", action: "dragover->pane-sort#dragover drop->pane-sort#drop" }
+  end
+
+  # An order is kept for members only.
+  def pane_sort_data(asset)
+    return unless user_signed_in?
+
+    { controller: "pane-sort", pane_sort_reorder_url_value: chart_preference_reorder_instrument_path(asset.symbol) }
+  end
+
   def indicator_frame_src(asset, config, saved_params, window: nil)
     window ||= params.permit(:start_date, :end_date, :display_currency).to_h.symbolize_keys
     indicator_instrument_path(asset.symbol, kind: config.kind, **window, **indicator_src_params(config, saved_params))

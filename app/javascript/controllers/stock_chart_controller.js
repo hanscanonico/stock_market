@@ -70,6 +70,7 @@ export default class extends Controller {
   }
 
   #showStatus(message, { failed = false } = {}) {
+    this.element.classList.toggle("is-chartless", failed)
     if (!this.hasStatusTarget) return
     this.statusTarget.textContent = message
     this.statusTarget.classList.toggle("is-error", failed)

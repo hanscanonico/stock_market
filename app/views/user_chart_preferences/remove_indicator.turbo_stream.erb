@@ -1,4 +1,1 @@
-<%= turbo_stream.remove "indicator_#{params[:kind]}" %>
-<%= turbo_stream.replace "indicator-pane-#{params[:kind]}" do %>
-  <%= render "shared/indicator_pane", config: @config, symbol: @asset.symbol %>
-<% end %>
+<%= turbo_stream.remove indicator_id(@config) %>

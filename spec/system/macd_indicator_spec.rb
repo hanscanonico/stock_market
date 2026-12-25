@@ -13,14 +13,20 @@ RSpec.describe "MACD indicator gating" do
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }
 
   def visit_macd_indicator
-    visit indicator_instrument_path(symbol: stock.symbol, kind: :macd)
+    visit instrument_path(symbol: stock.symbol, macd_periods: [26])
+  end
+
+  it "offers no choice between its only period and none" do
+    visit indicator_instrument_path(symbol: stock.symbol, kind: :macd, macd_periods: [26])
+
+    expect(page).to have_no_field("macd_periods[]")
   end
 
   context "as a guest" do
-    it "shows the MACD period checkbox" do
+    it "shows the MACD title" do
       visit_macd_indicator
 
-      expect(page).to have_field("macd_periods[]", with: "26")
+      expect(page).to have_css("#indicator_macd h3", text: I18n.t("assets.show.macd.title"))
     end
   end
 
@@ -29,10 +35,10 @@ RSpec.describe "MACD indicator gating" do
 
     before { login_as(free_user, scope: :user) }
 
-    it "shows the MACD period checkbox" do
+    it "shows the MACD title" do
       visit_macd_indicator
 
-      expect(page).to have_field("macd_periods[]", with: "26")
+      expect(page).to have_css("#indicator_macd h3", text: I18n.t("assets.show.macd.title"))
     end
   end
 
@@ -41,10 +47,10 @@ RSpec.describe "MACD indicator gating" do
 
     before { login_as(pro_user, scope: :user) }
 
-    it "shows the MACD period checkbox" do
+    it "shows the MACD title" do
       visit_macd_indicator
 
-      expect(page).to have_field("macd_periods[]", with: "26")
+      expect(page).to have_css("#indicator_macd h3", text: I18n.t("assets.show.macd.title"))
     end
   end
 end

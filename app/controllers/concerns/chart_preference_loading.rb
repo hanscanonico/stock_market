@@ -13,13 +13,6 @@ module ChartPreferenceLoading
     end
   end
 
-  # Hidden panes go last so a pane the picker adds shows where it is saved, at the end. Guests'
-  # indicators come from URL params, which carry no order, so their panes keep the registry order.
-  def build_pane_configs(entries)
-    paned = IndicatorConfig::REGISTRY.values.select(&:paned?)
-    current_user ? (entries.pluck(:config) & paned) | paned : paned
-  end
-
   def preference_based_entries(asset)
     preference = current_user.chart_preference_for(asset)
     return url_param_based_entries if preference.nil?

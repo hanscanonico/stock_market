@@ -21,7 +21,7 @@ RSpec.describe "Changing an indicator's settings with the keyboard", :js do
   end
 
   def expect_a_new_drawing(kind)
-    controls = "#indicator_#{kind} .indicator-controls"
+    controls = "#indicator_#{kind} [data-controller=indicator]"
     before = find(controls)["data-indicator-datasets-value"]
     yield
     expect(page).to have_css(controls) { |answer| answer["data-indicator-datasets-value"] != before }
@@ -51,8 +51,27 @@ RSpec.describe "Changing an indicator's settings with the keyboard", :js do
 
   it "stays on the period just ticked" do
     visit instrument_path("AAPL", sma_periods: [20])
-    expect_a_new_drawing("sma") { find_field("SMA 50", visible: :all).send_keys(:space) }
+    expect_a_new_drawing("sma") { find_field("50", visible: :all).send_keys(:space) }
 
-    expect(page).to have_field("SMA 50", checked: true, focused: true, visible: :all)
+    expect(page).to have_field("50", checked: true, focused: true, visible: :all)
+  end
+
+  it "says which indicator a group of periods belongs to" do
+    visit instrument_path("AAPL", sma_periods: [20], rsi_periods: [14])
+
+    groups = %w[sma rsi].map { |kind| find("#indicator_#{kind} .indicator-settings form").native }
+    expect(groups.map { |group| [group.aria_role, group.accessible_name] })
+      .to eq([["group", "Moving Averages (SMA)"], ["group", "Relative Strength Index (RSI)"]])
+  end
+
+  it "hides the plot of an indicator left without a period, until it has one again", :aggregate_failures do
+    visit instrument_path("AAPL", rsi_periods: [14])
+    expect(page).to have_drawn_pane("rsi")
+
+    find_field("14", visible: :all).send_keys(:space)
+    expect(page).to have_css("#indicator_rsi .indicator-plot", visible: :hidden)
+
+    find_field("14", visible: :all).send_keys(:space)
+    expect(page).to have_css("#indicator_rsi .indicator-plot").and have_drawn_pane("rsi")
   end
 end

@@ -19,11 +19,11 @@ RSpec.describe "Indicator pane settings", :js do
 
   def rendered_pane(pane, **enable)
     visit instrument_path(symbol: stock.symbol, **enable)
-    expect(page).to have_css(".#{pane}-pane:not([hidden]) canvas[data-paned-indicator-chart-target='canvas']")
+    expect(page).to have_drawn_pane(pane)
 
     page.evaluate_script(<<~JS)
       (() => {
-        const chart = window.Chart.getChart(document.querySelector(".#{pane}-pane canvas"))
+        const chart = window.Chart.getChart(document.querySelector("#indicator_#{pane} canvas"))
         const y = chart.config.options.scales.y
         return {
           type: chart.config.type,
@@ -37,7 +37,7 @@ RSpec.describe "Indicator pane settings", :js do
   end
 
   def marks_of(kind)
-    canvas = find(".indicator-pane[data-pane-kind='#{kind}'] canvas") do |found|
+    canvas = find("#indicator_#{kind} canvas") do |found|
       page.evaluate_script("Chart.getChart(arguments[0])?.height > 0", found)
     end
     page.evaluate_script("Chart.getChart(arguments[0]).scales.y.ticks.map(({ label }) => label)", canvas)

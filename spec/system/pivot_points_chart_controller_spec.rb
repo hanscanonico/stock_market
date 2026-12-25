@@ -19,7 +19,7 @@ RSpec.describe "Pivot Points indicator control" do
     it "renders the indicator pane without a checkbox" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :pivot_points)
 
-      expect(page).to have_css(".pivot_points-controls")
+      expect(page).to have_css("#indicator_pivot_points_settings [data-controller=indicator]")
       expect(page).to have_no_css("input[name='pivot_points_enabled'][type='checkbox']")
     end
   end
@@ -29,7 +29,7 @@ RSpec.describe "Pivot Points indicator control" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :pivot_points,
                                       pivot_points_enabled: "1")
 
-      expect(page).to have_css(".pivot_points-controls")
+      expect(page).to have_css("#indicator_pivot_points_settings [data-controller=indicator]")
     end
   end
 end
