@@ -32,7 +32,7 @@ RSpec.describe "Instruments that move like another" do
     visit "/fr/instruments/GC=F"
     within("section", text: "Ce qui évolue de la même façon") do
       expect(page).to have_link("Argent", href: "/fr/instruments/SI=F")
-      expect(page).to have_text(/c'est le seul instrument du même type dont les variations quotidiennes ont été proches.: une corrélation de 0,83, où 1/)
+      expect(page).to have_text(/c'est le seul instrument du même type dont les variations quotidiennes ont été proches de celles de celui-ci.: une corrélation de 0,83, où 1/)
     end
   end
 
@@ -41,16 +41,17 @@ RSpec.describe "Instruments that move like another" do
     peer(jpm, "NEWB", "New Bank", 0.6, since: 1.year.ago.to_date + 8.days)
 
     visit "/instruments/JPM"
-    expect(page).to have_text("closest to those of JPM over the past year, or since they were listed: a correlation of 0.60 to 0.79")
+    expect(page).to have_text("closest to those of JPM over the past year, or since the younger of the two was listed: a correlation of 0.60 to 0.79")
     visit "/fr/instruments/JPM"
-    expect(page).to have_text("Sur un an, ou depuis leur cotation, ce sont les instruments du même type")
+    expect(page).to have_css("h2", exact_text: "Ce qui évolue comme JPM").and(have_text("les plus proches de celles de JPM"))
+    expect(page).to have_text("Sur un an, ou depuis la cotation du plus récent des deux, ce sont les instruments du même type")
   end
 
-  it "are named after an instrument without a ticker by its name" do
+  it "don't need the name of an instrument without a ticker" do
     peer(create(:index, symbol: "^GSPC", name: "S&P 500"), "^DJI", "Dow Jones", 0.86, type: :index)
 
     visit "/instruments/%5EGSPC"
-    expect(page).to have_css("h2", exact_text: "What moves like S&P 500").and(have_text("it alone had daily changes close to those of S&P 500"))
+    expect(page).to have_css("h2", exact_text: "What moves the same way").and(have_text("it alone had daily changes close to those of this one over the past year: a"))
   end
 
   it "leave the page its related instruments if there are none" do

@@ -1,10 +1,12 @@
 en:
   asset_peers:
-    title: "What moves like %{name}"
+    title: "What moves like %{symbol}"
+    title_without_ticker: "What moves the same way"
+    this_one: "this one"
     range: "%{lowest} to %{highest}"
     period:
       year: "over the past year"
-      less: "over the past year, or since they were listed"
+      less: "over the past year, or since the younger of the two was listed"
     note:
       one: "Among instruments of the same kind, it alone had daily changes close to those of %{name} %{period}: a correlation of %{correlation}, where 1 means always in step and 0 no link."
       other: "Among instruments of the same kind, these had the daily changes closest to those of %{name} %{period}: a correlation of %{correlation}, where 1 means always in step and 0 no link."

@@ -58,6 +58,14 @@ RSpec.describe Assets::PeersRefreshService do
                         %w[BAC SPCX] => days[-125], %w[SPCX BAC] => days[-125])
   end
 
+  it "leaves out those we no longer follow, and empties the list if nothing moves alike", :aggregate_failures do
+    jpm = priced(:stock, "JPM", own: 0, seed: 2)
+    AssetPeer.create!(asset: jpm, peer: priced(:stock, "BAC", own: 0, seed: 3).tap { |bac| bac.update_columns(symbol: "GONE") }, correlation: 0.6, since: days.first)
+
+    expect(described_class.call).to eq(0)
+    expect(AssetPeer.count).to eq(0)
+  end
+
   it "keeps the eight closest" do
     %w[JPM BAC WFC C GS MS USB PNC TFC AXP].each_with_index { |symbol, i| priced(:stock, symbol, own: 0.03 * i, seed: i) }
 
