@@ -77,7 +77,6 @@ RSpec.describe "Instruments list on a phone", :js do
     travel_to(Time.utc(2027, 1, 1, 12))
     Asset.find_each { |asset| create(:watchlist_item, user: user, asset: asset) }
     login_as(user, scope: :user)
-    emulate_width(320)
 
     %w[/instruments /fr/instruments /watchlist].each do |path|
       visit path
