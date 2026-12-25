@@ -95,10 +95,16 @@
   <%= render "assets/strategy_tests", tests: @show.strategy_tests if @show.strategy_tests %>
   <%= render "assets/claude_picks", picks: @show.claude_picks if @show.claude_picks %>
 
-  <% if @show.guides.any? %>
+  <% if @show.guides.any? || @show.record_days %>
     <section class="asset-guides" aria-labelledby="asset-guides-title">
       <h2 id="asset-guides-title" class="asset-about-title"><%= t("assets.show.guides.title") %></h2>
       <ul class="article-related-list">
+        <% if (stock = @show.record_days) %>
+          <li class="article-related-item">
+            <%= link_to t("record_days.title", name: stock.name), record_day_path(stock.symbol), class: "article-related-link" %>
+            <p class="article-related-description"><%= t("record_days.about", market: stock.market_name) %></p>
+          </li>
+        <% end %>
         <% @show.guides.each do |article| %>
           <li class="article-related-item">
             <%= link_to_article article.id, class: "article-related-link" %>

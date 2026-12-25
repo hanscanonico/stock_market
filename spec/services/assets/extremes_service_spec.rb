@@ -93,4 +93,22 @@ RSpec.describe Assets::ExtremesService do
     seed(closes.first(1).to_h)
     expect(result).to be_nil
   end
+
+  describe "the place of a new day" do
+    # Falls of 20% down to 11%, and a single rise.
+    let(:extremes) do
+      falls = (11..20).to_a.reverse.map { |percent| described_class::Move.new(date: Date.new(2020, 1, percent), change: -percent.to_f) }
+      described_class::Extremes.new(worst: falls, best: [described_class::Move.new(date: Date.new(2020, 2, 3), change: 5.0)])
+    end
+
+    it "comes after the days that it equals", :aggregate_failures do
+      expect(extremes.rank_of(-15.0)).to eq([:worst, 7])
+      expect(extremes.rank_of(5.0)).to eq([:best, 2])
+    end
+
+    it "goes down to the tenth and no further", :aggregate_failures do
+      expect(extremes.rank_of(-11.1)).to eq([:worst, 10])
+      expect(extremes.rank_of(-11.0)).to be_nil
+    end
+  end
 end

@@ -14,6 +14,13 @@ en:
       one: "The %{market} fell too on one of the %{total} worst days below."
       other: "The %{market} fell too on %{count} of the %{total} worst days below."
     instrument: "%{name} (%{symbol}): price and chart"
+    today_so_far:
+      worst: "This change would rank number %{rank} among the stock's 10 worst days since %{year}."
+      best: "This change would rank number %{rank} among the stock's 10 best days since %{year}."
+    today:
+      worst: "This change ranks number %{rank} among the stock's 10 worst days since %{year}. The tables below will include it once the close is in, overnight."
+      best: "This change ranks number %{rank} among the stock's 10 best days since %{year}. The tables below will include it once the close is in, overnight."
+    about: "Its 10 worst and 10 best days, what the %{market} did each time, and the month that followed."
     tables:
       worst:
         one: "Its worst day"

@@ -74,6 +74,13 @@ class LiveQuotesController < ApplicationController
     answer_with(@now)
   end
 
+  # Where the day in progress would stand among the largest moves of a stock.
+  def record_days
+    @page = RecordDays::ShowPage.build(symbol: params.expect(:symbol))
+    @now = LiveQuotes::IndexesNow.new([@page.symbol])
+    answer_with(@now)
+  end
+
   # The table of a guide, in the guide's own number format.
   def snapshot
     @list = asked_list(extended_hours: false)

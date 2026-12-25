@@ -14,6 +14,13 @@ fr:
       one: "Le %{market} a baissé aussi lors d'une des %{total} pires séances ci-dessous."
       other: "Le %{market} a baissé aussi lors de %{count} des %{total} pires séances ci-dessous."
     instrument: "%{name} (%{symbol}) : cours et graphique"
+    today_so_far:
+      worst: "Cette variation se classerait n°\_%{rank} parmi les 10 pires séances de l'action depuis %{year}."
+      best: "Cette variation se classerait n°\_%{rank} parmi les 10 meilleures séances de l'action depuis %{year}."
+    today:
+      worst: "Cette variation se classe n°\_%{rank} parmi les 10 pires séances de l'action depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
+      best: "Cette variation se classe n°\_%{rank} parmi les 10 meilleures séances de l'action depuis %{year}. Les tableaux ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
+    about: "Ses 10 pires et ses 10 meilleures séances, ce qu'a fait le %{market} chaque fois, et le mois qui a suivi."
     tables:
       worst:
         one: "Sa pire séance"

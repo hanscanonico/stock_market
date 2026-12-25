@@ -13,6 +13,15 @@ module Assets
     Move = Data.define(:date, :change)
     Extremes = Data.define(:worst, :best) do
       def ranks = Array.new([worst.size, best.size].max) { |index| [worst[index], best[index]] }
+
+      # The place that +change+ would take: [:worst, 4].
+      def rank_of(change)
+        return if change.nil? || change.zero?
+
+        side = change.negative? ? :worst : :best
+        rank = public_send(side).count { |move| move.change.abs >= change.abs } + 1
+        [side, rank] if rank <= KEPT
+      end
     end
     # +rebounds+ counts the best days that came close to one of the worst, once both lists are full.
     Result = Data.define(:first_date, :last_date, :periods, :past_year, :rebounds)

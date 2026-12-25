@@ -6,8 +6,8 @@ module ExtremesHelper
     unit == :day && symbol == Markets::TradingDays::INDEX ? link_to(date, market_day_address(move.date)) : date
   end
 
-  def rank_now_text(index, live, side, rank)
-    t("extremes.today#{'_so_far' if live.moving?}.#{side}", rank: rank, year: index.first_date.year)
+  def rank_now_text(page, live, side, rank, texts:)
+    t("#{texts}.today#{'_so_far' if live.moving?}.#{side}", rank: rank, year: page.first_date.year)
   end
 
   def extreme_past_year_text(index)
