@@ -42,8 +42,8 @@
 
   <% if @page.running.shown? %>
     <section id="round-under-way" class="mb-6">
-      <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.running.title") %></h2>
-      <%= tag.div(**live_quotes_attributes("live_claude", live_arena_claude_path)) do %>
+      <h2 class="text-lg font-semibold mb-1" id="round-under-way-title"><%= t("arena.claude.running.title") %></h2>
+      <%= tag.div(**live_quotes_attributes("live_claude", live_arena_claude_path(horizon: @page.running.selected_horizon))) do %>
         <%= render "arena/claude/standings", standings: @page.running %>
       <% end %>
       <p class="text-sm mt-3"><%= link_to t("arena.claude.running.all"), alpha_arena_path(horizon: @page.running.selected_horizon) %></p>

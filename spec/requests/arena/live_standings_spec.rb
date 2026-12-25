@@ -61,17 +61,24 @@ RSpec.describe "Arena at current prices" do
     end
 
     def standing = texts("#live_claude p, template p").first
+
+    def shared_figures(path)
+      get path
+      [texts(".arena-benchmark-row td.font-mono").first, response.body.scan("Joined on Dec 21, 2026").size, texts("p.text-right").first]
+    end
+
     def rows = response.parsed_body.css("#live_claude tbody tr, template tbody tr").map { |row| row.css("th, td").map { it.text.squish } }
 
     it "shows the round under way at the last turn until the prices come, then at them", :aggregate_failures do
       get "/alpha-arena/claude", headers: { "Sec-Fetch-Dest" => "document" }
-      expect(standing).to eq("In the round that began on Dec 21, 2026 (1 Week), none of the 1 Claude models is ahead of the S&P 500.")
+      expect(standing).to eq("In the round that began on Dec 21, 2026 (1 week), none of the 1 Claude models is ahead of the S&P 500.")
       expect(rows).to eq([["Steady", "+4.00%", "+2.00 pts"], ["S&P 500 (SPY)", "+2.00%", ""], ["Bold", "+1.00%", "-1.00 pts"]])
-      expect(response.parsed_body.at_css("#live_claude")["data-live-quotes-url-value"]).to eq("/live-arena/claude")
+      expect(response.parsed_body.at_css("#live_claude")["data-live-quotes-url-value"]).to eq("/live-arena/claude?horizon=week")
       expect(enqueued_jobs.map { |job| job["arguments"].first.sort }).to eq([%w[BOLD SPY STDY]])
 
       publish_board
-      ask("/live-arena/claude")
+      ask("/live-arena/claude?horizon=week")
+      expect(response.parsed_body.css("turbo-stream").pluck("target")).to eq(%w[live_claude])
       expect(rows).to eq([["Bold", "+20.00%", "+19.00 pts"], ["S&P 500 (SPY)", "+1.00%", ""], ["Steady", "-1.00%", "-2.00 pts"]])
       expect(standing).to end_with("1 of the 1 Claude models is ahead of the S&P 500.")
       expect(response.body).to include("Prices of Dec 23, 2026, 12:00 PM in New York")
@@ -96,11 +103,49 @@ RSpec.describe "Arena at current prices" do
       expect([standing, rows.first.last]).to match([/none of the 1/, "0.00 pts"])
     end
 
-    it "says nothing of a round without a Claude model" do
+    it "gives the S&P 500 as the leaderboard does, though another agent began earlier", :aggregate_failures do
+      seed_asset_values(spy, [monday - 3]) { { close: 490 } }
+      value_round(board_round("Rules", bold_stock, started_on: monday - 3), on: tuesday)
+      expect(shared_figures("/alpha-arena/claude")).to eq(["+4.08%", 2, "Closing prices of Dec 22, 2026"])
+      expect(shared_figures("/alpha-arena")).to eq(shared_figures("/alpha-arena/claude"))
+
+      publish_board
+      expect(shared_figures("/alpha-arena/claude")).to eq(["+3.06%", 2, "Prices of Dec 23, 2026, 12:00 PM in New York"])
+      expect(shared_figures("/alpha-arena")).to eq(shared_figures("/alpha-arena/claude"))
+    end
+
+    it "dates its figures as the leaderboard does while a turn is under way", :aggregate_failures do
+      seed_asset_values(spy, [tuesday + 1]) { { close: 520 } }
+      seed_asset_values(bold_stock, [tuesday + 1]) { { close: 105 } }
+      value_round(board_round("Rules", bold_stock), on: tuesday + 1)
+
+      expect(shared_figures("/alpha-arena/claude")).to eq(["+4.00%", 0, "Closing prices of Dec 23, 2026"])
+      expect(shared_figures("/alpha-arena")).to eq(shared_figures("/alpha-arena/claude"))
+    end
+
+    it "keeps to the round on screen, and says nothing of one without a figure of a Claude model", :aggregate_failures do
+      month = board_round("Longer", bold_stock).tap { |round| round.agent.update!(strategy_key: "claude_sonnet", horizon: "month") }
+      publish_board
+      ask("/live-arena/claude?horizon=month")
+      expect(rows.map(&:first)).to eq(["Longer", "S&P 500 (SPY)"])
+
+      month.update!(status: "settled")
+      ask("/live-arena/claude?horizon=month")
+      expect(response).to have_http_status(:no_content)
+
       bold.agent.update!(strategy_key: "momentum_5d")
+      ask("/live-arena/claude?horizon=week")
+      expect(response).to have_http_status(:no_content)
+      get "/alpha-arena/claude"
+      expect(response.parsed_body.at_css("#round-under-way")).to be_nil
+    end
+
+    it "counts only the models that have a figure", :aggregate_failures do
+      create(:arena_agent, horizon: "week", strategy_key: "claude_haiku", name: "Late")
       get "/alpha-arena/claude"
 
-      expect(response.parsed_body.at_css("#round-under-way")).to be_nil
+      expect(standing).to end_with("none of the 1 Claude models is ahead of the S&P 500.")
+      expect(rows.map(&:first)).to eq(["Steady", "S&P 500 (SPY)", "Bold"])
     end
   end
 

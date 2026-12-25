@@ -15,7 +15,9 @@ module Arena
     end
 
     def claude
-      @standings = ClaudeStandings.build
+      @standings = ClaudeStandings.build(horizon: params[:horizon])
+      return head(:no_content) unless @standings.shown?
+
       answer_with(@standings.live)
     end
 

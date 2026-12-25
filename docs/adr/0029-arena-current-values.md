@@ -14,8 +14,9 @@ whichever are there would mix two days. And a figure shown next to the index mus
 ## Decision
 
 - **Display only.** The leaderboard, an agent's page, a member's own agents and the round under way on
-  `/alpha-arena/claude` value the open rounds at the newest price of everything they hold (`Arena::LiveStandings`). Turns, trades, snapshots, settlements, ranks of finished
-  rounds, records, charts, emails and the feed keep the daily closes, as ADR 0026 has it.
+  `/alpha-arena/claude` value the open rounds at the newest price of everything they hold (`Arena::LiveStandings`).
+  Turns, trades, snapshots, settlements, ranks of finished rounds, records, charts, emails and the feed keep the
+  daily closes, as ADR 0026 has it.
 - **All or nothing.** Current values show once every holding and SPY have a quote, except the ones that the source
   doesn't know, which stay at their last close. Until then the page keeps what it shows. Without quotes, during an
   import or after a refusal, it shows the last turn as before.

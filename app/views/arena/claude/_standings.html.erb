@@ -2,7 +2,7 @@
 <p class="mb-3"><%= arena_claude_standing(standings) %></p>
 <p class="text-xs text-muted text-right mb-1"><%= arena_valued_on(standings) %></p>
 <div class="assets-table-container arena-compact">
-  <table class="assets-table arena-singles">
+  <table class="assets-table arena-singles" aria-labelledby="round-under-way-title">
     <thead>
       <tr>
         <th><%= t("arena.table.agent") %></th>

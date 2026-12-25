@@ -5,7 +5,7 @@ module ArenaClaudeHelper
   def arena_claude_standing(standings)
     t("arena.claude.running.ahead", count: standings.ahead, models: standings.models.size,
                                     date: l(standings.benchmark_row.since, format: :session),
-                                    horizon: t("arena.horizons.#{standings.selected_horizon}"))
+                                    horizon: t("arena.horizons.#{standings.selected_horizon}").downcase)
   end
 
   # The page's answer in a few sentences, also its search description.
