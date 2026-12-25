@@ -3,6 +3,6 @@
   <%= turbo_stream.action_all :update, "[id$=#{dom_id(live.asset, :live_price)}]", method: :morph, partial: "live_quotes/row_price", locals: { live: live } %>
   <%= turbo_stream.action_all :update, "[id$=#{dom_id(live.asset, :live_change)}]", method: :morph, partial: live_change_partial(list.drawn), locals: { live: live } %>
   <% if list.yearly %>
-    <%= turbo_stream.update dom_id(live.asset, :live_year), partial: "live_quotes/year_change", locals: { year: list.year_chart(live) } %>
+    <%= turbo_stream.update dom_id(live.asset, :live_year), partial: "live_quotes/year", locals: { year: list.year_chart(live) } %>
   <% end %>
 <% end %>

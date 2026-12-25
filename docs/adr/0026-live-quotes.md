@@ -103,7 +103,7 @@ many requests could get the server refused.
   the companies have no page here. `LiveQuotes::MoversBoard` keeps them.
 - **Lists follow their first 40 assets**, every 30 seconds, for two requests at most. A list ranked by the
   day's change or by price keeps the daily closes it is ranked by. The instrument list and the watchlist also carry
-  each return over a year on to the price they show.
+  each return over a year, and its line, on to the price they show.
 - **The screens still find their matches on the last close.** Under each value they show what the indicator becomes
   at the current price, and say when the match no longer is one. A crossing counts as the level it led to. Only
   indicators that can read a day in progress have such a value (ADR 0032).

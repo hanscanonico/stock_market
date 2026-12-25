@@ -1,6 +1,5 @@
 <%# locals: (live:, list:, money_traded: nil, **star) %>
 <% asset = live.asset %>
-<% year = list.year_chart(live) %>
 <tr class="asset-table-row">
   <% if user_signed_in? %>
     <td class="asset-table-watchlist"><%= render "shared/watchlist_toggle", asset: asset, **star %></td>
@@ -8,9 +7,6 @@
   <%= render "shared/instrument_name", asset: asset %>
   <td class="asset-table-price" id="<%= dom_id(asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
   <td class="asset-table-change" id="<%= dom_id(asset, :live_change) %>"><%= render live_change_partial(list.drawn), live: live %></td>
-  <td class="asset-table-year">
-    <%= render "live_quotes/day_line", chart: year %>
-    <span id="<%= dom_id(asset, :live_year) %>"><%= render "live_quotes/year_change", year: year %></span>
-  </td>
+  <td class="asset-table-year" id="<%= dom_id(asset, :live_year) %>"><%= render "live_quotes/year", year: list.year_chart(live) %></td>
   <% if money_traded %><td class="asset-table-money"><%= short_money(money_traded[asset.id], asset.currency) %></td><% end %>
 </tr>
