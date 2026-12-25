@@ -8,7 +8,7 @@ module Arena
       @prices = LivePrices.new { holdings.map(&:asset) }
     end
 
-    delegate :newest_at, to: :@prices
+    delegate :newest_at, :fetched_at, to: :@prices
 
     def known? = @rounds.any? && @prices.known?
     def awaited? = @rounds.any? && @prices.awaited?

@@ -150,6 +150,11 @@ RSpec.describe "Arena at current prices" do
   end
 
   describe "an agent's page" do
+    # [whose, price, fetched at]
+    def holding_prices
+      response.parsed_body.css("[data-price]").map { it.to_h.values_at("data-price-of", "data-price", "data-price-at") }
+    end
+
     it "values its holdings, its round and the index at the same moment", :aggregate_failures do
       publish_board
       ask("/live-arena/bold")
@@ -157,6 +162,15 @@ RSpec.describe "Arena at current prices" do
       expect(texts(".arena-stat-value").first(4)).to eq(["+20.00%", "+1.00%", "+19.00 pts", "$120,000"])
       expect(texts("tbody td").last(2)).to eq(["$120.00", "$20,000.00"])
       expect(response.parsed_body.css("turbo-stream").pluck("target")).to eq(%w[live_agent live_agent_positions])
+    end
+
+    it "tells the age of a holding's price, so that the page can colour a change", :aggregate_failures do
+      get "/alpha-arena/bold"
+      expect(holding_prices).to eq([["BOLD", "101.0", nil]])
+
+      publish_board
+      ask("/live-arena/bold")
+      expect(holding_prices).to eq([["BOLD", "120.0", Time.current.to_i.to_s]])
     end
 
     it "shows the last turn while no price is at hand", :aggregate_failures do
