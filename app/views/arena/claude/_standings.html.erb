@@ -1,0 +1,37 @@
+<%# locals: (standings:) %>
+<p class="mb-3"><%= arena_claude_standing(standings) %></p>
+<p class="text-xs text-muted text-right mb-1"><%= arena_valued_on(standings) %></p>
+<div class="assets-table-container arena-compact">
+  <table class="assets-table arena-singles" aria-labelledby="round-under-way-title">
+    <thead>
+      <tr>
+        <th><%= t("arena.table.agent") %></th>
+        <th class="text-right"><%= t("arena.table.return") %></th>
+        <th class="text-right"><%= t("arena.table.edge") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% standings.standings.each do |row| %>
+        <% if row == standings.benchmark_row %>
+          <tr class="arena-benchmark-row">
+            <th scope="row"><%= t("arena.benchmark.name") %></th>
+            <td class="font-mono text-right <%= arena_return_class(row.return_pct) %>"><%= arena_pct(row.return_pct) %></td>
+            <td></td>
+          </tr>
+        <% else %>
+          <tr>
+            <th scope="row">
+              <%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug) %>
+              <%= render "arena/results/joined", joined_on: row[:joined_on] if row[:joined_on] %>
+            </th>
+            <td class="font-mono text-right <%= arena_return_class(row[:current_return]) %>"><%= arena_pct(row[:current_return]) %></td>
+            <td class="font-mono text-right nowrap <%= arena_return_class(row[:edge]) %>"><%= arena_points(row[:edge]) %></td>
+          </tr>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<div class="arena-notes text-xs text-muted mt-4">
+  <p><%= t("arena.claude.running.note") %> <%= arena_prices_note(standings) %></p>
+</div>

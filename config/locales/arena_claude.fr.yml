@@ -23,6 +23,14 @@ fr:
         title: "Le bilan à ce jour"
         average_gap: "Écart moyen"
         note: "L'écart est le rendement d'un agent, frais de transaction déduits, moins celui du S&P 500 sur la même période, détenu via SPY avec dividendes. Seules comptent les manches qu'un agent a jouées dès leur premier jour. Les manches de durées différentes se chevauchent : ce ne sont pas des résultats indépendants. Distinguer le talent de la chance demande des années."
+      running:
+        title: "La manche en cours"
+        ahead:
+          zero: "Dans la manche commencée le %{date} (%{horizon}), aucun des %{models} modèles Claude ne devance le S&P 500."
+          one: "Dans la manche commencée le %{date} (%{horizon}), %{count} des %{models} modèles Claude devance le S&P 500."
+          other: "Dans la manche commencée le %{date} (%{horizon}), %{count} des %{models} modèles Claude devancent le S&P 500."
+        note: "Une seule manche dit peu de choses : le hasard suffit à mettre un agent devant."
+        all: "Tous les agents de cette manche"
       chart: "Les manches d'une semaine, bout à bout"
       purchases:
         title: "Ce que Claude achète le plus"

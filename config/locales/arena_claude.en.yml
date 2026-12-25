@@ -23,6 +23,14 @@ en:
         title: "The record so far"
         average_gap: "Average gap"
         note: "The gap is an agent's return after trading costs minus the S&P 500's over the same days, held through SPY with dividends. Only rounds that an agent played from their first day count. Rounds of different lengths overlap, so they aren't independent results. Telling skill from luck takes years."
+      running:
+        title: "The round under way"
+        ahead:
+          zero: "In the round that began on %{date} (%{horizon}), none of the %{models} Claude models is ahead of the S&P 500."
+          one: "In the round that began on %{date} (%{horizon}), %{count} of the %{models} Claude models is ahead of the S&P 500."
+          other: "In the round that began on %{date} (%{horizon}), %{count} of the %{models} Claude models are ahead of the S&P 500."
+        note: "One round says little: chance alone can put any agent ahead."
+        all: "Every agent in this round"
       chart: "One-week rounds, one after another"
       purchases:
         title: "What Claude buys most"

@@ -2,6 +2,12 @@
 
 # The sentences about the Claude agents, on their page, the home page and the instrument pages.
 module ArenaClaudeHelper
+  def arena_claude_standing(standings)
+    t("arena.claude.running.ahead", count: standings.ahead, models: standings.models.size,
+                                    date: l(standings.benchmark_row.since, format: :session),
+                                    horizon: t("arena.horizons.#{standings.selected_horizon}").downcase)
+  end
+
   # The page's answer in a few sentences, also its search description.
   def arena_claude_record(page)
     return t("arena.claude.waiting") unless page.finished?
