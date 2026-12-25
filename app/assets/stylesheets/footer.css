@@ -98,3 +98,7 @@ body:has([data-controller~="live-quotes"]):not(:has(main .live-pause)) .footer-l
 
   .footer-copyright { text-align: left; }
 }
+
+@media (max-width: 14.5em) {
+  .footer-nav { grid-template-columns: minmax(0, 1fr); }
+}

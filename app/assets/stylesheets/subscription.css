@@ -172,8 +172,6 @@
   .pricing-table,
   .pricing-table :is(thead, tbody) { display: block; }
 
-  .pricing-plan .btn { white-space: normal; }
-
   .pricing-table { background: none; }
 
   .pricing-table tr {

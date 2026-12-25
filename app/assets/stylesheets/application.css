@@ -5,6 +5,9 @@ body {
   padding: 0;
 }
 
+/* Words, not prices: half a number reads as another one. */
+:is(h1, h2, h3, p, dd) { overflow-wrap: break-word; }
+
 /* Safari's own hint color is 2.3 to 1 on white. */
 ::placeholder {
   color: var(--ink-faint);
@@ -54,6 +57,14 @@ body {
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;
+  }
+}
+
+/* A long button on a phone with its text enlarged. */
+@media (max-width: 18em) {
+  .btn {
+    line-height: var(--line-height-snug);
+    white-space: normal;
   }
 }
 

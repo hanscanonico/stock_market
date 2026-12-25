@@ -71,6 +71,40 @@ RSpec.describe "A larger text size chosen in the browser", :js do
     end
   end
 
+  context "with a text twice as large" do
+    before { choose_text_size(32) }
+
+    # What a part of the page with its own edges hides doesn't widen the page.
+    def off_screen(elements)
+      evaluate_script("[...document.querySelectorAll('#{elements}')].filter((element) => element.getBoundingClientRect().right > innerWidth).length")
+    end
+
+    def cut_buttons = evaluate_script("[...document.querySelectorAll('.btn')].filter((button) => button.scrollWidth > button.clientWidth).length")
+
+    %w[/ /fr /instruments/AAPL /stock-alerts /about /articles /fr/pricing /users/sign_up].each do |path|
+      it "keeps #{path} and the menu on a phone's screen", :aggregate_failures do
+        phones.each do |width|
+          emulate_width(width)
+          visit path
+
+          expect(sideways_overflow).to eq(0), "#{sideways_overflow} pixels too wide at #{width}"
+          expect(off_screen(".navbar-toggle, .date-inputs input")).to eq(0), "a control is off the screen at #{width}"
+          expect(cut_buttons).to eq(0), "a button is cut at #{width}"
+        end
+      end
+    end
+
+    it "keeps the prices of the home page whole", :aggregate_failures do
+      seed_asset_values(create(:index, symbol: "^IXIC", name: "Nasdaq"), [2.days.ago.to_date, Date.yesterday]) { { close: 25_187.15 } }
+      emulate_width(360)
+      visit root_path
+
+      expect(page).to have_css(".market-strip-price", text: "25,187.15")
+      expect(evaluate_script("document.querySelector('.market-strip-price').getClientRects().length")).to eq(1)
+      expect(overlaps(".market-strip-item > span")).to eq(0)
+    end
+  end
+
   # The cells whose text sticks out over the next one.
   def overlaps(cells)
     evaluate_script(<<~JS)

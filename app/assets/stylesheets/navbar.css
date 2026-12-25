@@ -323,3 +323,12 @@
   .navbar-auth .btn-primary,
   .navbar-dropdown-caret { display: none; }
 }
+
+@media (max-width: 14.5em) {
+  .navbar-container {
+    padding: 0 var(--space-1);
+    gap: 0;
+  }
+
+  .navbar-logo { font-size: var(--font-size-sm); }
+}

@@ -23,3 +23,14 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+
+/* On a phone with its text at twice the size, a title grows less than the text. */
+@media (max-width: 14.5em) {
+  :root {
+    --font-size-2xl: 1.25rem;
+    --font-size-3xl: 1.375rem;
+    --font-size-4xl: 1.5rem;
+    --font-size-5xl: 1.625rem;
+    --font-size-6xl: 1.75rem;
+  }
+}
