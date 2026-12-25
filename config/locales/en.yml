@@ -175,35 +175,45 @@ en:
 
   assets:
     index:
+      most_traded: "The most traded stocks, ETFs and crypto"
+      results:
+        zero: "No results for “%{query}”"
+        one: "%{count} result for “%{query}”"
+        other: "%{count} results for “%{query}”"
+      show_all: "Show all assets"
       price_note: "Prices are daily closes and may be delayed."
-      sort:
-        symbol: "%{column}, alphabetical order"
-        rises: "%{column}, largest rises first"
-        falls: "%{column}, largest falls first"
-        note: "Stocks under $1, assets without a price for the latest session and unknown changes come last."
+      order:
+        label: "Order of the list"
+        most_traded: "Most traded"
+        main: "Main ones first"
+        closest: "Best match"
+        rises: "Biggest gains"
+        falls: "Biggest losses"
+        symbol: "A to Z"
+      order_short:
+        most_traded: "Most traded"
+        main: "Main ones"
+        closest: "Best match"
+        rises: "Gains"
+        falls: "Losses"
+        symbol: "A to Z"
+      order_note:
+        most_traded: "Ranked by the money traded on the last full day."
+        by_change: "Stocks under $1, assets without a price for the latest session and unknown changes come last."
       table:
         symbol: "Symbol"
         name: "Name"
         category: "Category"
         price: "Price"
         daily_change: "Daily change"
-      empty_state:
-        no_results: "No assets found"
+      empty:
         suggestions: "Did you mean"
-        no_match_search_category: "No assets match your search \"%{query}\" in %{category}"
-        no_match_search: "No assets match your search \"%{query}\""
-        no_match_category: "No assets match the %{category} category"
-        show_all: "Show all assets"
-        no_data: "You need to import some asset data first."
+        search: "Check the spelling, or try a symbol such as AAPL."
+        category: "No assets match the %{category} category"
+        data: "You need to import some asset data first."
       search:
-        label: "Search for an asset by symbol or name"
         placeholder: "Search by symbol or name..."
-        clear: "Clear"
         submit: "Search"
-        results:
-          one: "Found %{count} asset matching \"%{query}\""
-          other: "Found %{count} assets matching \"%{query}\""
-        show_all: "Show all assets"
     show:
       fate:
         bankrupt: "%{name} went bankrupt in %{year}. Its shares still trade over the counter."

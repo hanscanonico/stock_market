@@ -1,12 +1,5 @@
-<% if @search_query.present? || @list_order.sort %>
-  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: root_url, noindex: true) %>
-<% elsif @selected_category != "all" %>
-  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: root_url) %>
-<% elsif !current_page?(root_path) %>
-  <% set_seo(title: t("seo.instruments.title"), description: t("seo.instruments.description"), canonical: @listing_canonical) %>
-<% else %>
-  <% set_seo(title: t("seo.homepage.title"), description: t("seo.homepage.description"), canonical: @listing_canonical) %>
-<% end %>
+<% set_seo(**list_seo(@page)) %>
+<% provide(:searched, @page.query) %>
 
 <% if @markets&.any? %>
   <section class="market-strip" aria-label="<%= t("live_quotes.markets.title") %>">
@@ -23,71 +16,57 @@
 <%= render "home_hero", claude: @claude if @show_home_hero %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
-  <% unless @show_home_hero %>
-    <div class="asset-dashboard-head">
-      <h1><%= t("nav.assets") %></h1>
-    </div>
-  <% end %>
   <%= turbo_frame_tag "assets_content", data: {
         turbo_action: "advance", controller: "keep-focus",
         action: "submit->keep-focus#remember turbo:before-frame-render->keep-focus#keep"
       } do %>
-    <div class="search-container">
-      <%= render "search" %>
+    <div class="asset-dashboard-head">
+      <% if @show_home_hero %>
+        <h2><%= t("assets.index.most_traded") %></h2>
+      <% elsif @page.query %>
+        <h1><%= t("assets.index.results", count: @page.pagy.count, query: @page.query) %></h1>
+        <%= link_to t("assets.index.show_all"), instruments_path, class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
+      <% else %>
+        <h1><%= t("nav.assets") %></h1>
+      <% end %>
     </div>
 
-    <%= render "shared/category_pills",
-               categories: @categories,
-               selected_category: @selected_category,
-               url_helper: ->(cat) { instruments_path(search: @search_query, category: cat, sort: @list_order.sort) },
-               turbo_frame: @list_frame %>
+    <div class="list-controls">
+      <%= render "shared/category_pills",
+                 categories: Asset::CATEGORIES,
+                 selected_category: @page.category,
+                 url_helper: ->(category) { list_path(@page, category: category) },
+                 turbo_frame: @page.frame %>
+      <% if @page.assets.any? %>
+        <nav class="list-orders" aria-label="<%= t("assets.index.order.label") %>">
+          <% Assets::ListOrder::CHOICES.each do |sort| %>
+            <%= list_order_link(@page, sort) %>
+          <% end %>
+        </nav>
+      <% end %>
+    </div>
 
-    <% if @assets.any? %>
-      <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
+    <% if @page.assets.any? %>
+      <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@page.list)) do %>
         <table class="assets-table">
-          <%= render "assets/asset_table_header",
-                     order: @list_order,
-                     turbo_frame: @list_frame,
-                     unsorted_path: instruments_path(search: @search_query, category: @selected_category),
-                     sort_path: instruments_path(search: @search_query, category: @selected_category, sort: @list_order.next_sort) %>
+          <%= render "assets/asset_table_header", order: @page.order %>
           <tbody>
-            <%= render partial: "asset_row", collection: @list.prices, as: :live %>
+            <%= render partial: "asset_row", collection: @page.list.prices, as: :live %>
           </tbody>
         </table>
       <% end %>
-      <p class="assets-table-note">
-        <%= list_price_note(@list) %>
-        <%= t("assets.index.sort.note") if @list_order.sort %>
-      </p>
+      <p class="assets-table-note"><%= list_order_note(@page.order) %> <%= list_price_note(@page.list) %></p>
     <% else %>
       <div class="empty-state text-center">
-        <% if @search_query.present? || @selected_category != "all" %>
-          <h2><%= t("assets.index.empty_state.no_results") %></h2>
-          <p>
-            <% if @search_query.present? && @selected_category != "all" %>
-              <%= t("assets.index.empty_state.no_match_search_category", query: @search_query, category: category_display_name(@selected_category)) %>
-            <% elsif @search_query.present? %>
-              <%= t("assets.index.empty_state.no_match_search", query: @search_query) %>
-            <% else %>
-              <%= t("assets.index.empty_state.no_match_category", category: category_display_name(@selected_category)) %>
-            <% end %>
-          </p>
-          <% if @suggestions.any? %>
-            <section class="search-suggestions" aria-labelledby="search-suggestions-title">
-              <h3 id="search-suggestions-title"><%= t("assets.index.empty_state.suggestions") %></h3>
-              <%= render "shared/instrument_links", assets: @suggestions %>
-            </section>
-          <% end %>
-          <%= link_to t("assets.index.empty_state.show_all"), instruments_path(sort: @list_order.sort), class: "show-all-link", data: { turbo_frame: "assets_content" } %>
+        <% if @page.suggestions.any? %>
+          <h2><%= t("assets.index.empty.suggestions") %></h2>
+          <%= render "shared/instrument_links", assets: @page.suggestions %>
         <% else %>
-          <h2><%= t("assets.index.empty_state.no_results") %></h2>
-          <p><%= t("assets.index.empty_state.no_data") %></p>
+          <p><%= empty_list_text(@page) %></p>
         <% end %>
       </div>
     <% end %>
 
-    <% if @pagy %>
-      <%= render "shared/pagination", pagy: @pagy, item_name: t("nav.assets").downcase, extra_params: { search: @search_query, category: @selected_category }, turbo_frame: "assets_content" %>
-    <% end %>
+    <%= render "shared/pagination", pagy: @page.pagy, item_name: t("nav.assets").downcase, extra_params: {}, turbo_frame: "assets_content" %>
   <% end %>
 </div>

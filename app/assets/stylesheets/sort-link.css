@@ -10,7 +10,3 @@
   color: var(--ink);
   text-decoration: underline;
 }
-
-[aria-sort$="ending"] .sort-link {
-  color: var(--ink);
-}

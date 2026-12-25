@@ -44,11 +44,11 @@ RSpec.describe "Text contrast", :js do
   end
 
   it "keeps the hints inside empty fields readable", :aggregate_failures do
-    [root_path, new_user_session_path].each do |path|
+    { root_path => ".navbar-search-field", new_user_session_path => "main .form-input[placeholder]" }.each do |path, field|
       visit path
 
-      expect(page).to have_css("main .form-input[placeholder]")
-      expect(contrast_of("main .form-input[placeholder]", part: "::placeholder")).to be >= ColorContrast::AA_TEXT, path
+      expect(page).to have_css(field)
+      expect(contrast_of(field, part: "::placeholder")).to be >= ColorContrast::AA_TEXT, path
     end
   end
 

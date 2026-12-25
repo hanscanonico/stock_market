@@ -79,7 +79,7 @@ RSpec.describe "Back after a part of the page changed the address", :js do
     { "2 Months" => alpha_arena_path(horizon: "two_months"), "1 Week" => alpha_arena_path }.each do |period, address|
       go_back
       expect(page).to have_current_path(address)
-      expect(page).to have_css(".arena-tab[aria-current]", exact_text: period)
+      expect(page).to have_css(".tab-link[aria-current]", exact_text: period)
     end
   end
 

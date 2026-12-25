@@ -76,7 +76,7 @@ RSpec.describe "Home page" do
         visit root_path
 
         expect(page).to have_no_css(".home-hero")
-        expect(page).to have_css(".search-container")
+        expect(page).to have_css("h1", text: "Assets").and have_css(".category-pills")
       end
     end
 
@@ -85,7 +85,7 @@ RSpec.describe "Home page" do
         visit instruments_path
 
         expect(page).to have_no_css(".home-hero")
-        expect(page).to have_css(".search-container")
+        expect(page).to have_css("h1", text: "Assets").and have_css(".category-pills")
       end
 
       it "stays out of search results" do

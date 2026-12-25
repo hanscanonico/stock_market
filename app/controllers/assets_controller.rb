@@ -25,21 +25,9 @@ class AssetsController < ApplicationController
   def index
     return redirect_to_full_listing if unknown_category?
 
-    @search_query = index_params[:search]
-    @selected_category = index_params[:category] || "all"
-    @categories = Asset::CATEGORIES
-    load_home_page if unfiltered_home?
-
-    @list_order = Assets::ListOrder.new(index_params[:sort])
-    # The home page's title and hero don't fit a filtered list, so its filters open /instruments whole.
-    @list_frame = helpers.current_page?(root_path) ? "_top" : "assets_content"
-
-    assets = @list_order.apply(Asset.search(@search_query).in_category(@selected_category))
-    @pagy, @assets = pagy(assets)
-    # Ranked by the change of the last close, so the rows show that one.
-    @list = LiveQuotes::PriceList.new(@assets, live: @list_order.sort.nil?)
-    @suggestions = @assets.any? ? [] : Assets::SearchSuggestionsService.call(query: @search_query)
-    @listing_canonical = root_url(page: (@pagy.page if @pagy.page > 1))
+    home = helpers.current_page?(root_path)
+    @page = Assets::IndexPage.build(params: index_params, paginate: method(:pagy), home: home)
+    load_home_page if @page.home?
     ask_for_listed_prices
   end
 
@@ -76,11 +64,7 @@ class AssetsController < ApplicationController
   end
 
   def ask_for_listed_prices
-    ask_as_the_page_opens { ask_for_list(*[@markets, @list].compact) }
-  end
-
-  def unfiltered_home?
-    helpers.current_page?(root_path) && @search_query.blank? && @selected_category == "all"
+    ask_as_the_page_opens { ask_for_list(*[@markets, @page.list].compact) }
   end
 
   # /instruments/CL%3DF → /instruments/CL=F, and a retired symbol to its successor. Puma leaves PATH_INFO

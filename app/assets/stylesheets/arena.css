@@ -24,23 +24,9 @@
   margin-bottom: var(--space-5);
 }
 
-.arena-tab {
+.arena-tabs .tab-link {
   padding: var(--space-2) var(--space-4);
   margin-bottom: -1px;
-  border-bottom: var(--border-width-2) solid transparent;
-  color: var(--ink-muted);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-medium);
-  text-decoration: none;
-}
-
-.arena-tab:hover {
-  color: var(--ink);
-}
-
-.arena-tab[aria-current] {
-  color: var(--ink);
-  border-bottom-color: var(--accent);
 }
 
 .arena-panel {

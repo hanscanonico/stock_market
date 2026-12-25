@@ -251,7 +251,7 @@ RSpec.describe "Alpha Arena" do
     visit alpha_arena_path
 
     aggregate_failures do
-      expect(page).to have_css(".arena-tab[aria-current]", text: "1 Month")
+      expect(page).to have_css(".tab-link[aria-current]", text: "1 Month")
       expect(page).to have_css("tbody tr", count: 1, text: /Month Agent.*0 of 1/m)
       expect(page).to have_css(".assets-table thead th", count: 8)
     end

@@ -105,123 +105,64 @@ RSpec.describe "Stocks Index" do
   end
 
   describe "search and category filtering" do
-    it "combines search with category filter" do
+    it "keeps the search from one category to another", :aggregate_failures do
       create(:stock, symbol: "AAPL", name: "Apple")
       create(:crypto, symbol: "APPL.X", name: "Apple Token")
       create(:stock, symbol: "MSFT", name: "Microsoft")
+      visit instruments_path(search: "apple")
+      expect(page).to have_text("AAPL").and have_text("APPL.X").and have_no_text("MSFT")
 
-      visit instruments_path
-
-      within(".category-pills") do
-        click_link "Stocks"
-      end
-
-      fill_in "search", with: "apple"
-      click_button "Search"
-
-      expect(page).to have_text("AAPL")
-      expect(page).to have_no_text("APPL.X")
-      expect(page).to have_no_text("MSFT")
-    end
-
-    context "when searching" do
-      it "preserves category" do
-        create(:crypto, symbol: "BTC", name: "Bitcoin")
-
-        visit instruments_path
-        click_link "Crypto"
-
-        fill_in "search", with: "bitcoin"
-        click_button "Search"
-
-        expect(page).to have_css(".category-pill-active", text: "Crypto")
-        expect(page).to have_text("BTC")
-      end
-    end
-
-    context "when changing category" do
-      it "preserves search" do
-        create(:stock, symbol: "AAPL", name: "Apple")
-        create(:crypto, symbol: "APPL.X", name: "Apple Token")
-
-        visit instruments_path
-
-        fill_in "search", with: "apple"
-        click_button "Search"
-
-        click_link "Crypto"
-
-        expect(page).to have_field("search", with: "apple")
-        expect(page).to have_text("APPL.X")
-        expect(page).to have_no_text("AAPL")
-      end
+      click_link "Crypto"
+      expect(page).to have_css("h1", text: "1 result for “apple”").and have_css(".category-pill-active", text: "Crypto")
+      expect(page).to have_text("APPL.X").and have_no_text("AAPL")
     end
   end
 
   describe "empty state" do
-    context "when no stocks match search" do
-      it "displays empty state" do
-        create(:stock, symbol: "AAPL", name: "Apple")
+    before { create(:stock, symbol: "AAPL", name: "Apple") }
 
-        visit instruments_path
+    it "leads from a search that finds nothing back to every asset", :aggregate_failures do
+      visit instruments_path(search: "xyz123")
+      expect(page).to have_css("h1", text: "No results for “xyz123”").and have_no_css(".list-orders")
 
-        fill_in "search", with: "xyz123"
-        click_button "Search"
-
-        expect(page).to have_css(".empty-state")
-        expect(page).to have_text("No assets found")
-        expect(page).to have_text('No assets match your search "xyz123"')
-        expect(page).to have_link("Show all assets")
-      end
+      click_link "Show all assets"
+      expect(page).to have_link("AAPL")
     end
 
-    context "when no stocks in category" do
-      it "displays empty state" do
-        create(:stock, symbol: "AAPL")
-
-        visit instruments_path
-        click_link "Crypto"
-
-        expect(page).to have_css(".empty-state")
-        expect(page).to have_text("No assets found")
-        expect(page).to have_text("No assets match the Crypto category")
-      end
-    end
-
-    it "displays empty state for combined search and category with no matches" do
-      create(:stock, symbol: "AAPL", name: "Apple")
-
+    it "names the category without assets" do
       visit instruments_path
+      click_link "Crypto"
 
-      within(".category-pills") do
-        click_link "Stocks"
-      end
-
-      fill_in "search", with: "bitcoin"
-      click_button "Search"
-
-      expect(page).to have_css(".empty-state")
-      expect(page).to have_text('your search "bitcoin" in Stocks')
+      expect(page).to have_css(".empty-state", text: "No assets match the Crypto category")
     end
   end
 
   describe "pagination" do
-    it "preserves search and category through pagination" do
-      30.times { |i| create(:stock, symbol: "TEST#{i}", name: "Test #{i}") }
+    before { 25.times { |i| create(:stock, symbol: "TEST#{i}", name: "Test #{i}") } }
 
-      visit instruments_path
-
-      within(".category-pills") do
-        click_link "Stocks"
-      end
-
-      fill_in "search", with: "test"
-      click_button "Search"
-
+    it "keeps the search and the category on the next page", :aggregate_failures do
+      5.times { |i| create(:stock, symbol: "MORE#{i}", name: "Test more #{i}") }
+      visit instruments_path(category: "stock", search: "test")
       click_link "2"
 
-      expect(page).to have_field("search", with: "test")
+      expect(page).to have_css("tbody tr", count: 5).and have_css("h1", text: "30 results for “test”")
       expect(page).to have_css(".category-pill-active", text: "Stocks")
+    end
+
+    it "offers other sizes of page once a list is longer than the smallest", :aggregate_failures do
+      visit instruments_path
+      expect(page).to have_css("tbody tr", count: 25).and have_no_select("items")
+
+      create(:stock, symbol: "MORE")
+      visit instruments_path
+      expect(page).to have_select("items", options: %w[25 50 100])
+
+      visit instruments_path(items: 50)
+      expect(page).to have_css("tbody tr", count: 26).and have_select("items", selected: "50")
+      visit instruments_path(items: 200)
+      expect(page).to have_select("items", selected: "100")
+      visit instruments_path(items: 20, page: 2)
+      expect(page).to have_css("tbody tr", count: 6)
     end
   end
 end

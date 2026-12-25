@@ -28,6 +28,13 @@ RSpec.describe Assets::QuickSearch do
       expect(symbols("gs")).to eq(%w[GS])
     end
 
+    it "knows the English name of what has a French one" do
+      list(:stock, "GS", "Goldman Sachs Group Inc.", volume: 70_000)
+      list(:commodity, "GC=F", "Gold", volume: 1)
+
+      expect(I18n.with_locale(:fr) { [symbols("gold"), symbols("or").first] }).to eq([%w[GC=F GS], "GC=F"])
+    end
+
     it "orders names as close as each other by the money traded" do
       list(:stock, "AWK", "American Water Works Company Inc.", close: 130, volume: 1_000)
       list(:stock, "AXP", "American Express Company", close: 380, volume: 900)

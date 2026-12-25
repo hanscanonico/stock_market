@@ -87,7 +87,7 @@ RSpec.describe "Assets" do
         page = response.parsed_body
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10")
         expect(page.at_css(".assets-table-note").text.squish)
-          .to eq("Prices are daily closes and may be delayed.")
+          .to eq("Ranked by the money traded on the last full day. Prices are daily closes and may be delayed.")
       end
 
       it "says so in French on the French page" do
@@ -96,7 +96,8 @@ RSpec.describe "Assets" do
         page = response.parsed_body
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août")
         expect(page.at_css(".assets-table-note").text.squish)
-          .to eq("Les prix sont des clôtures quotidiennes, possiblement différées.")
+          .to eq("Classement selon les montants échangés pendant la dernière journée complète. " \
+                 "Les prix sont des clôtures quotidiennes, possiblement différées.")
       end
     end
 
@@ -125,17 +126,7 @@ RSpec.describe "Assets" do
 
       get instruments_path(search: "Zeta Holdings")
 
-      expect(response.body).to include(
-        ERB::Util.html_escape(
-          I18n.t("assets.index.search.results", count: 30, query: "Zeta Holdings")
-        )
-      )
-    end
-
-    it "writes the count in the singular once a French search finds nothing" do
-      get "/fr/instruments?search=qwerty"
-
-      expect(response.parsed_body.at_css(".search-results-header p").text).to eq('0 actif trouvé correspondant à "qwerty"')
+      expect(response.parsed_body.at_css("main h1").text).to eq("30 results for “Zeta Holdings”")
     end
   end
 end

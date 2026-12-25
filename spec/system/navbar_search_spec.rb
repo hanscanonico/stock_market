@@ -50,6 +50,19 @@ RSpec.describe "The search box of the header", :js do
       expect(announced).to eq(expanded: "false", option: nil, status: "")
     end
 
+    it "is closed on the list that Back returns to from one of its categories", :aggregate_failures do
+      visit instruments_path
+      field.send_keys("bank")
+      expect(page).to have_css("[role=option]", count: 3)
+      wait_for_turbo { find_by_id("category-pill-crypto").click }
+      expect(page).to have_current_path(instruments_path(category: "crypto"))
+
+      wait_for_turbo { page.go_back }
+      expect(page).to have_current_path(instruments_path).and have_link("NVDA")
+      expect(page).to have_no_css("[role=option]")
+      expect(announced).to eq(expanded: "false", option: nil, status: "")
+    end
+
     it "closes the list on a click elsewhere, and shows it again in the field", :aggregate_failures do
       visit articles_path
       field.send_keys("bank")
@@ -109,7 +122,8 @@ RSpec.describe "The search box of the header", :js do
 
       field.send_keys("bank", :enter)
       expect(page).to have_current_path("/instruments?search=bank")
-      expect(page).to have_css("main h1", text: "Assets").and have_link("BAC")
+      expect(page).to have_css("main h1", text: "3 results for “bank”").and have_link("BAC")
+      expect(field.value).to eq("bank")
     end
 
     # The list on screen still answers "ban" while the next letter is on its way.

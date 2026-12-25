@@ -3,6 +3,7 @@
 module Assets
   class ListOrder
     DIRECTIONS = { "rises" => :desc, "falls" => :asc }.freeze
+    CHOICES = [nil, *DIRECTIONS.keys, "symbol"].freeze
     # The date most assets of a category share, because a few are always ahead or behind.
     SESSIONS = <<~SQL.squish
       LEFT JOIN (
@@ -23,17 +24,41 @@ module Assets
 
     attr_reader :sort
 
-    def initialize(sort)
-      @sort = sort if DIRECTIONS.key?(sort)
+    def initialize(sort, category: "all", query: nil)
+      @sort = sort if CHOICES.include?(sort)
+      @category = category
+      @query = query
     end
 
-    def apply(assets)
-      return assets.order(:symbol) unless sort
+    def name = sort || default
 
+    def default
+      return "closest" if @query
+
+      @category == "all" || MostTraded::MEASURED.include?(@category) ? "most_traded" : "main"
+    end
+
+    def by_change? = DIRECTIONS.key?(sort)
+
+    def apply(listed)
+      return QuickSearch.new(@query, among: listed).all if name == "closest"
+
+      found = listed.search(@query)
+      return by_change(found) if by_change?
+
+      sort ? found.reorder(:symbol) : main_ones_first(found)
+    end
+
+    private
+
+    def by_change(assets)
       change = Arel.sql(SHOWN_CHANGE).public_send(DIRECTIONS.fetch(sort)).nulls_last
       assets.joins(SESSIONS).reorder(Arel.sql(Asset.sanitize_sql([RANKED_LAST, UsSession::MIN_PRICE])), change, :symbol)
     end
 
-    def next_sort = sort == "rises" ? "falls" : "rises"
+    def main_ones_first(assets)
+      assets.most_traded_first(ranked: MostTraded::MEASURED)
+            .in_order_of(:symbol, MainMarkets::SYMBOLS, filter: false).order(:symbol)
+    end
   end
 end

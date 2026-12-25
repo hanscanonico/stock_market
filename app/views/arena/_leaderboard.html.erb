@@ -1,7 +1,7 @@
 <nav class="arena-tabs" aria-label="<%= t("arena.tabs_label") %>">
   <% leaderboard.horizons.each do |horizon| %>
     <%= link_to t("arena.horizons.#{horizon}"), alpha_arena_path(horizon: horizon),
-                class: "arena-tab", aria: { current: ("page" if horizon == leaderboard.selected_horizon) },
+                class: "tab-link", aria: { current: ("page" if horizon == leaderboard.selected_horizon) },
                 data: { turbo_frame: "arena_leaderboard" } %>
   <% end %>
 </nav>
