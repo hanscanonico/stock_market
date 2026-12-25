@@ -1447,32 +1447,6 @@ en:
               stop_loss_out_of_range: "The stop-loss must be a number between 1 and 90."
               take_profit_out_of_range: "The profit target must be a number between 1 and 1,000."
               trailing_stop_out_of_range: "The trailing stop must be a number between 1 and 90."
-        screener_criteria:
-          attributes:
-            indicator_kind:
-              not_alertable: "is not one of the choices on offer"
-            output:
-              blank: "can't be blank"
-              invalid: "is not one of the lines of this indicator"
-            comparator:
-              inclusion: "is not one of the choices on offer"
-            compare_kind:
-              not_alertable: "is not one of the choices on offer"
-            compare_output:
-              invalid: "is not one of the lines of this indicator"
-            threshold:
-              not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
-            base:
-              ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
-              missing_right_branch: "The comparison needs a number or an indicator"
-    attributes:
-      screener_criteria:
-        indicator_kind: "Indicator"
-        output: "Line"
-        comparator: "Condition"
-        threshold: "Value"
-        compare_kind: "Comparison indicator"
-        compare_output: "Comparison line"
 
   cookie_consent:
     message: "We use analytics cookies (Google Analytics and PostHog, including session recordings with text and inputs masked) to improve the site. Accepting shares usage data with these providers."
@@ -1494,23 +1468,11 @@ en:
         password_confirmation: "Password confirmation"
         remember_me: "Remember me"
       indicator_alert:
-        indicator_kind: "Indicator"
-        output: "Line"
-        comparator: "Condition"
-        threshold: "Value"
-        compare_kind: "Comparison indicator"
-        compare_output: "Comparison line"
         cooldown_hours: "The time between two alerts"
         repeat: "Repeat"
       saved_screener:
         name: "Name"
         category: "Category"
-        indicator_kind: "Indicator"
-        output: "Line"
-        comparator: "Condition"
-        threshold: "Value"
-        compare_kind: "Comparison indicator"
-        compare_output: "Comparison line"
     errors:
       models:
         arena/backtest:
@@ -1532,44 +1494,9 @@ en:
             asset:
               format: "%{message}"
               required: "Choose an asset"
-            indicator_kind:
-              not_alertable: "is not one of the choices on offer"
-            output:
-              blank: "can't be blank"
-              invalid: "is not one of the lines of this indicator"
-            compare_kind:
-              not_alertable: "is not one of the choices on offer"
-            comparator:
-              blank: "can't be blank"
-              inclusion: "is not one of the choices on offer"
-            compare_output:
-              invalid: "is not one of the lines of this indicator"
-            threshold:
-              invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
-              not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
-            base:
-              ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
-              missing_right_branch: "The comparison needs a number or an indicator"
         saved_screener:
           attributes:
-            indicator_kind:
-              not_alertable: "is not one of the choices on offer"
-            output:
-              blank: "can't be blank"
-              invalid: "is not one of the lines of this indicator"
-            compare_kind:
-              not_alertable: "is not one of the choices on offer"
-            comparator:
-              blank: "can't be blank"
-              inclusion: "is not one of the choices on offer"
-            compare_output:
-              invalid: "is not one of the lines of this indicator"
-            threshold:
-              invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
-              not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
             base:
-              ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
-              missing_right_branch: "The comparison needs a number or an indicator"
               saved_screener_quota_exceeded:
                 one: "The free plan has one saved screen, and yours is in use. Delete it, or upgrade to Pro to save more."
                 other: "You have %{count} saved screens, as many as an account can have. Delete one to save another."
@@ -1615,7 +1542,34 @@ en:
             date:
               future: "cannot be in the future"
 
+  attributes:
+    indicator_kind: "Indicator"
+    output: "Line"
+    comparator: "Condition"
+    threshold: "Value"
+    compare_kind: "Comparison indicator"
+    compare_output: "Comparison line"
+
   errors:
+    attributes:
+      indicator_kind:
+        not_alertable: "is not one of the choices on offer"
+      output:
+        blank: "can't be blank"
+        invalid: "is not one of the lines of this indicator"
+      comparator:
+        blank: "can't be blank"
+        inclusion: "is not one of the choices on offer"
+      threshold:
+        invalid: "must be a number between -999,999,999,999 and 999,999,999,999"
+        not_a_number: "must be a number, written with a point for decimals (for example 1.5)"
+      compare_kind:
+        not_alertable: "is not one of the choices on offer"
+      compare_output:
+        invalid: "is not one of the lines of this indicator"
+      base:
+        ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
+        missing_right_branch: "The comparison needs a number or an indicator"
     messages:
       alert_quota_exceeded:
         one: "The free plan has one active alert, and yours is in use. Pause or delete it, or upgrade to Pro."

@@ -1493,23 +1493,11 @@ fr:
         password_confirmation: "Confirmation du mot de passe"
         remember_me: "Rester connecté"
       indicator_alert:
-        indicator_kind: "Indicateur"
-        output: "Ligne"
-        comparator: "Condition"
-        threshold: "Valeur"
-        compare_kind: "Indicateur de comparaison"
-        compare_output: "Ligne de comparaison"
         cooldown_hours: "Le temps entre deux alertes"
         repeat: "Répéter"
       saved_screener:
         name: "Nom"
         category: "Catégorie"
-        indicator_kind: "Indicateur"
-        output: "Ligne"
-        comparator: "Condition"
-        threshold: "Valeur"
-        compare_kind: "Indicateur de comparaison"
-        compare_output: "Ligne de comparaison"
     errors:
       models:
         arena/backtest:
@@ -1561,44 +1549,9 @@ fr:
             asset:
               format: "%{message}"
               required: "Choisissez un actif"
-            indicator_kind:
-              not_alertable: "ne fait pas partie des choix proposés"
-            output:
-              blank: "doit être remplie"
-              invalid: "n'est pas une ligne de cet indicateur"
-            compare_kind:
-              not_alertable: "ne fait pas partie des choix proposés"
-            comparator:
-              blank: "doit être remplie"
-              inclusion: "ne fait pas partie des choix proposés"
-            compare_output:
-              invalid: "n'est pas une ligne de cet indicateur"
-            threshold:
-              invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
-              not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
-            base:
-              ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
-              missing_right_branch: "La comparaison demande un nombre ou un indicateur"
         saved_screener:
           attributes:
-            indicator_kind:
-              not_alertable: "ne fait pas partie des choix proposés"
-            output:
-              blank: "doit être remplie"
-              invalid: "n'est pas une ligne de cet indicateur"
-            compare_kind:
-              not_alertable: "ne fait pas partie des choix proposés"
-            comparator:
-              blank: "doit être remplie"
-              inclusion: "ne fait pas partie des choix proposés"
-            compare_output:
-              invalid: "n'est pas une ligne de cet indicateur"
-            threshold:
-              invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
-              not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
             base:
-              ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
-              missing_right_branch: "La comparaison demande un nombre ou un indicateur"
               saved_screener_quota_exceeded:
                 one: "L'offre gratuite comprend un screener enregistré, et le vôtre est utilisé. Supprimez-le ou passez à Pro pour en enregistrer davantage."
                 other: "Vous avez %{count} screeners enregistrés, le maximum pour un compte. Supprimez-en un pour en enregistrer un autre."
@@ -1634,35 +1587,35 @@ fr:
               stop_loss_out_of_range: "Le stop-loss doit être un nombre entre 1 et 90."
               take_profit_out_of_range: "L'objectif de gain doit être un nombre entre 1 et 1 000."
               trailing_stop_out_of_range: "Le stop suiveur doit être un nombre entre 1 et 90."
-        screener_criteria:
-          attributes:
-            indicator_kind:
-              not_alertable: "ne fait pas partie des choix proposés"
-            output:
-              blank: "doit être remplie"
-              invalid: "n'est pas une ligne de cet indicateur"
-            comparator:
-              blank: "doit être remplie"
-              inclusion: "ne fait pas partie des choix proposés"
-            compare_kind:
-              not_alertable: "ne fait pas partie des choix proposés"
-            compare_output:
-              invalid: "n'est pas une ligne de cet indicateur"
-            threshold:
-              not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
-            base:
-              ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
-              missing_right_branch: "La comparaison demande un nombre ou un indicateur"
-    attributes:
-      screener_criteria:
-        indicator_kind: "Indicateur"
-        output: "Ligne"
-        comparator: "Condition"
-        threshold: "Valeur"
-        compare_kind: "Indicateur de comparaison"
-        compare_output: "Ligne de comparaison"
+
+  attributes:
+    indicator_kind: "Indicateur"
+    output: "Ligne"
+    comparator: "Condition"
+    threshold: "Valeur"
+    compare_kind: "Indicateur de comparaison"
+    compare_output: "Ligne de comparaison"
 
   errors:
+    attributes:
+      indicator_kind:
+        not_alertable: "ne fait pas partie des choix proposés"
+      output:
+        blank: "doit être remplie"
+        invalid: "n'est pas une ligne de cet indicateur"
+      comparator:
+        blank: "doit être remplie"
+        inclusion: "ne fait pas partie des choix proposés"
+      threshold:
+        invalid: "doit être un nombre compris entre -999 999 999 999 et 999 999 999 999"
+        not_a_number: "doit être un nombre, avec un point pour les décimales (par exemple 1.5)"
+      compare_kind:
+        not_alertable: "ne fait pas partie des choix proposés"
+      compare_output:
+        invalid: "n'est pas une ligne de cet indicateur"
+      base:
+        ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
+        missing_right_branch: "La comparaison demande un nombre ou un indicateur"
     messages:
       alert_quota_exceeded:
         one: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause, supprimez-la ou passez à Pro."
