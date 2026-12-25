@@ -4,6 +4,7 @@ fr:
       live: "En direct"
       delayed: "Différé"
       paused: "En pause"
+      stopped: "Non actualisé"
       closed: "Marché fermé"
       daily: "Clôture %{date}"
     pause: "Arrêter l'actualisation"

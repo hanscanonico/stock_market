@@ -4,6 +4,7 @@ en:
       live: "Live"
       delayed: "Delayed"
       paused: "Paused"
+      stopped: "Not updating"
       closed: "Market closed"
       daily: "Close %{date}"
     pause: "Pause updates"

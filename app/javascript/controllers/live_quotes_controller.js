@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { Turbo } from "@hotwired/turbo-rails"
 import { KEY, pricesPaused } from "controllers/live_pause_controller"
 
+const AFTER_A_FIRST_ERROR = 10
 const AFTER_AN_ERROR = 60
 const AWAITED = 1
 const OUT_OF_SIGHT = 60
@@ -16,6 +17,7 @@ export default class extends Controller {
   // A page can also open out of sight, in another tab.
   connect() {
     this.leftAt = Date.now()
+    this.failures = 0
     this.update()
   }
 
@@ -80,21 +82,33 @@ export default class extends Controller {
     return address.href
   }
 
+  // The newest request counts: the answer to an older one would say "Live" again after it has failed.
   async ask() {
+    this.request?.abort()
+    const { signal } = (this.request = new AbortController())
     try {
       const url = this.address
       const paused = pricesPaused()
       const headers = { Accept: "text/vnd.turbo-stream.html", ...(paused && { "X-Prices-Paused": "1" }) }
-      const response = await fetch(url, { headers })
+      const response = await fetch(url, { headers, signal })
       if (url !== this.address || paused !== pricesPaused()) return
-      if (!response.ok) return AFTER_AN_ERROR
+      if (!response.ok) return this.failed()
 
+      this.failures = 0
       if (this.element.isConnected) Turbo.renderStreamMessage(await response.text())
       const seconds = Number(response.headers.get("X-Next-Update"))
       this.lastAnswered = seconds === 0
       return seconds
     } catch {
-      return AFTER_AN_ERROR
+      return signal.aborted ? undefined : this.failed()
     }
+  }
+
+  // A deploy makes one request fail. After a second one, or without a network, the prices on screen are old.
+  failed() {
+    this.failures += 1
+    const lasting = this.failures > 1 || !navigator.onLine
+    if (lasting) this.dispatch("stopped", { bubbles: false })
+    return lasting ? AFTER_AN_ERROR : AFTER_A_FIRST_ERROR
   }
 }
