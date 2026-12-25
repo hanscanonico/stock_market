@@ -29,6 +29,8 @@ module ApplicationHelper
     javascript_module_preload_tag(asset_path("chart.js.js"), asset_path("chartjs-plugin-zoom.js"))
   end
 
+  def site_stylesheet = Rails.configuration.x.joined_stylesheet.presence || :app
+
   def currency_unit(currency_code)
     CURRENCY_UNITS.fetch(currency_code.to_s.upcase, currency_code.to_s)
   end
