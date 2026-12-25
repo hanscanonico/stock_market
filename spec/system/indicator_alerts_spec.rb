@@ -90,6 +90,30 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
     end
 
+    it "saves an alert that goes off once, whatever was left in the hours it hides", :aggregate_failures do
+      ["", "999"].each do |left|
+        visit new_indicator_alert_path(asset_id: stock.id)
+        select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
+        select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+        fill_in "indicator_alert[threshold]", with: "91"
+        fill_in "indicator_alert[cooldown_hours]", with: left
+        uncheck "indicator_alert[repeat]"
+        click_button I18n.t("alerts.form.save")
+
+        expect(page).to have_current_path(indicator_alerts_path)
+        expect(IndicatorAlert.sole).to have_attributes(repeat: false, cooldown_hours: 24)
+        IndicatorAlert.destroy_all
+      end
+    end
+
+    it "gives the hours back with the repeat", :aggregate_failures do
+      visit new_indicator_alert_path(asset_id: stock.id)
+      uncheck "indicator_alert[repeat]"
+      expect(page).to have_no_field("indicator_alert[cooldown_hours]")
+      check "indicator_alert[repeat]"
+      expect(page).to have_field("indicator_alert[cooldown_hours]", with: "24", disabled: false)
+    end
+
     it "doesn't move the button of a phone as its lines come", :aggregate_failures do
       seed_closes_of(create(:index, symbol: "^GSPC", name: "S&P 500"))
       emulate_width(390)

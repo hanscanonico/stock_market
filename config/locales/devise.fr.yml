@@ -70,7 +70,7 @@ fr:
   errors:
     messages:
       already_confirmed: "Cet e-mail est déjà confirmé. Vous pouvez vous connecter."
-      confirmation_period_expired: "Cet e-mail devait être confirmé en %{period}. Demandez un nouveau lien."
+      confirmation_period_expired: "Cet e-mail devait être confirmé sous %{period}. Demandez un nouveau lien."
       expired: "Ce lien n'est plus valable. Demandez-en un nouveau."
       not_found: "non trouvé"
       not_locked: "Ce compte n'est pas verrouillé. Vous pouvez vous connecter."

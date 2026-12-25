@@ -41,11 +41,11 @@
     <p class="text-muted text-sm is-wide m-0" data-indicator-alert-target="closesOnly" hidden><%= t("alert_values.session.closes_only") %></p>
 
     <div class="check-field is-wide">
-      <%= f.check_box :repeat, class: "form-checkbox" %>
+      <%= f.check_box :repeat, class: "form-checkbox", data: { action: "indicator-alert#syncRepeat", indicator_alert_target: "repeat" } %>
       <%= f.label :repeat, t("alerts.form.repeat") %>
       <div class="check-field-more">
         <%= f.label :cooldown_hours, t("alerts.form.cooldown_hours"), class: "text-muted text-sm" %>
-        <%= f.number_field :cooldown_hours, min: 1, max: 720, class: "form-input" %>
+        <%= f.number_field :cooldown_hours, min: 1, max: 720, required: true, class: "form-input", data: { indicator_alert_target: "hoursInput" } %>
       </div>
     </div>
 

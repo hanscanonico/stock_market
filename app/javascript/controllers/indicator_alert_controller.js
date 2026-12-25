@@ -5,7 +5,7 @@ export default class extends Controller {
     "kindSelect", "periodField", "periodInput", "outputField", "outputSelect",
     "thresholdField", "thresholdInput", "compareKindSelect", "comparePeriodField", "comparePeriodInput",
     "compareOutputField", "compareOutputSelect",
-    "sessionField", "closesOnly", "rangeOnly",
+    "sessionField", "closesOnly", "rangeOnly", "repeat", "hoursInput",
     "registry"
   ]
 
@@ -37,6 +37,15 @@ export default class extends Controller {
     this.savedCompareOutputValue = ""
     this.#syncCompareKind()
     this.#syncNumber()
+  }
+
+  repeatTargetConnected() {
+    this.syncRepeat()
+  }
+
+  // Without a repeat, the hours are out of sight: a wrong number left there would refuse the form without a word.
+  syncRepeat() {
+    this.hoursInputTarget.disabled = !this.repeatTarget.checked
   }
 
   // A page restored from Turbo's cache (Back button) arrives with the visitor's choices still selected.

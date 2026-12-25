@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-# A field that the model refuses is marked, with the reason written under it.
 class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
   %i[text_field email_field password_field number_field].each do |field|
     define_method(field) do |attribute, options = {}|
@@ -14,7 +13,6 @@ class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
 
   def errors = object.try(:errors)&.objects.to_a
 
-  # Those that no field drawn so far has said.
   def unsaid_errors = errors - said
 
   private

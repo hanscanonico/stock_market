@@ -1541,7 +1541,7 @@ fr:
             password_confirmation:
               confirmation: "Les mots de passe ne correspondent pas"
             current_password:
-              blank: "Entrez votre mot de passe actuel pour enregistrer vos changements"
+              blank: "Entrez votre mot de passe actuel pour enregistrer vos modifications"
               invalid: "Ce n'est pas votre mot de passe actuel"
             confirmation_token:
               blank: "Ce lien n'est plus valable. Entrez votre e-mail pour en recevoir un nouveau."

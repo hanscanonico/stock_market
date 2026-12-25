@@ -71,5 +71,5 @@ fr:
             price:
               not_a_number: "Écrivez le prix comme un nombre, avec un point pour les décimales (par exemple 1.5)"
               greater_than: "Choisissez un prix supérieur à zéro"
-              invalid: "Ce prix est trop grand"
+              invalid: "Ce prix est trop élevé"
               already_there: "Choisissez un prix au-dessus ou en dessous du prix actuel. Un actif qui n'a pas encore de prix ne peut pas avoir d'alerte."
