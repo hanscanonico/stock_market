@@ -33,6 +33,8 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="<%= web_manifest_path %>">
+    <%# Browsers keep public files for a year: raise v to change what these say. %>
+    <link rel="search" type="application/opensearchdescription+xml" title="<%= SeoHelper::SITE_NAME %>" href="/opensearch-<%= I18n.locale %>.xml?v=1">
     <%= render "shared/theme" %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
