@@ -77,4 +77,4 @@ ZS=F:
   name: Soybeans
   name_fr: Soja
   currency: USD
-  unit: bushel
+  unit: soybean_bushel

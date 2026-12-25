@@ -32,7 +32,7 @@ en:
       price: "or %{price}"
     price_per:
       barrel: "Futures price per barrel"
-      bushel: "Futures price per bushel"
+      soybean_bushel: "Futures price per bushel"
       gallon: "Futures price per gallon"
       metric_ton: "Futures price per metric ton"
       million_btu: "Futures price per million BTU"

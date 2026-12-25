@@ -32,7 +32,7 @@ fr:
       price: "soit %{price}"
     price_per:
       barrel: "Prix du contrat à terme, par baril (159 litres)"
-      bushel: "Prix du contrat à terme, par boisseau (27,2 kg)"
+      soybean_bushel: "Prix du contrat à terme, par boisseau (27,2 kg)"
       gallon: "Prix du contrat à terme, par gallon (3,79 litres)"
       metric_ton: "Prix du contrat à terme, par tonne"
       million_btu: "Prix du contrat à terme, par million de BTU"

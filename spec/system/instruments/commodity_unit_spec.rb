@@ -34,14 +34,20 @@ RSpec.describe "What the price of a commodity is for" do
     expect(page.html).to include("$3,650.00", "Futures price per troy ounce (31.1 g)")
   end
 
-  it "isn't said of a share or a coin, nor without a price", :aggregate_failures do
-    create(:stock, symbol: "AAPL", name: "Apple Inc.", current_price: 214.0, current_price_date: Date.current)
-    create(:crypto, symbol: "BTC-USD", name: "Bitcoin", current_price: 49_253.4, current_price_date: Date.current)
+  it "gives French readers the size of each unit", :aggregate_failures do
+    sizes = { barrel: "159 litres", gallon: "3,79 litres", pound: "454 g", soybean_bushel: "27,2 kg", troy_ounce: "31,1 g" }
+
+    sizes.each { |unit, size| expect(I18n.t("live_quotes.price_per.#{unit}", locale: :fr)).to end_with("(#{size})") }
+  end
+
+  it "isn't said of anything else, nor without a price", :aggregate_failures do
+    others = { stock: "AAPL", etf: "SPY", crypto: "BTC-USD", index: "^GSPC", foreign_exchange: "EURUSD=X", interest_rate: "^TNX" }
+    others.each { |type, symbol| create(type, symbol: symbol, current_price: 100, current_price_date: Date.current) }
     create(:commodity, symbol: "SI=F", name: "Silver", current_price: nil)
 
-    %w[AAPL BTC-USD SI=F].each do |symbol|
-      visit "/instruments/#{symbol}"
-      expect(page).to have_css("h1").and(have_no_text("Futures price")), symbol
+    [*others.values, "SI=F"].each do |symbol|
+      visit "/fr/instruments/#{CGI.escape(symbol)}"
+      expect(page).to have_css("h1").and(have_no_text("contrat à terme")), symbol
     end
   end
 end
