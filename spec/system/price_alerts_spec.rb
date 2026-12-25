@@ -59,6 +59,18 @@ RSpec.describe "Price alerts", :js do
     expect(page).to have_text("We'll email you when Apple Inc. rises to $363.51.")
   end
 
+  it "lead from one that went off to the next, on the same asset", :aggregate_failures do
+    create(:price_alert, user: user, asset: apple, price: 344, active: false, reached_price: 344.2, reached_on: Date.new(2026, 12, 22))
+    visit indicator_alerts_path
+    click_link "Wait for another price"
+
+    expect(page).to have_css(".ts-control", text: "AAPL")
+    click_link "+5%: $362.78"
+    expect(page).to have_field("Price to reach", with: "362.78")
+    click_button I18n.t("alerts.form.save")
+    expect(page).to have_text("We'll email you when Apple Inc. rises to $362.78.")
+  end
+
   it "show that one went off, if it did before a click on Pause", :aggregate_failures do
     alert = create(:price_alert, user: user, asset: apple, price: 345, armed_at: 1.hour.ago)
     visit indicator_alerts_path

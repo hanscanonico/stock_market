@@ -1192,6 +1192,7 @@ en:
     upgrade_link: "Upgrade to Pro"
     signup_link: "Sign up for free"
     alerts_signup: "Create a free account to set up alerts."
+    alert_in_use_html: "The free plan has one active alert, and yours is in use. Pause or delete it in %{alerts} to save another."
     alert_waiting: "Create a free account to save this alert. It will be waiting for you."
     screener_signup: "Create a free account to choose the condition and the assets yourself."
     screener_limit: "You've used your %{limit} free scans for today."
