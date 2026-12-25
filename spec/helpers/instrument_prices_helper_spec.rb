@@ -75,9 +75,9 @@ RSpec.describe InstrumentPricesHelper do
   end
 
   it "gives all the changes of a column the same decimals, with no sign on zero", :aggregate_failures do
-    changes = ["10", "-3.8", "0", "-0.03"].map { |change| BigDecimal(change) }
+    changes = %w[10 -3.8 0 -0.03 0.04].map { |change| BigDecimal(change) }
 
-    expect(changes.map { |change| helper.signed_change(change) }).to eq(%w[+10.00% -3.80% 0.00% -0.03%])
-    expect(changes.map { |change| helper.signed_change(change, precision: 1) }).to eq(%w[+10.0% -3.8% 0.0% 0.0%])
+    expect(changes.map { |change| helper.signed_change(change) }).to eq(%w[+10.00% -3.80% 0.00% -0.03% +0.04%])
+    expect(changes.map { |change| helper.signed_change(change, precision: 1) }).to eq(%w[+10.0% -3.8% 0.0% 0.0% 0.0%])
   end
 end

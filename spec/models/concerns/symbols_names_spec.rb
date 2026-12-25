@@ -215,6 +215,19 @@ RSpec.describe SymbolsNames do
       expect(brands).to eq(%w[SpaceX Snapchat GlaxoSmithKline])
     end
 
+    it "knows the full name of the companies it calls by a shorter one" do
+      full_names = SymbolsNames::StockNames::NAMES.values_at("MC.PA", "SGO.PA", "RMS.PA", "VIE.PA").pluck(:aka)
+
+      expect(full_names).to eq(["LVMH Moët Hennessy Louis Vuitton", "Compagnie de Saint-Gobain", "Hermès International",
+                                "Veolia Environnement"])
+    end
+
+    it "calls no company by the ticker of another one" do
+      names = SymbolsNames::StockNames::NAMES.transform_values { |attrs| attrs[:name].upcase }
+
+      expect(names.select { |symbol, name| names.key?(name) && symbol != name }).to be_empty
+    end
+
     it "names each share class", :aggregate_failures do
       names = SymbolsNames::StockNames::NAMES.transform_values { |attrs| attrs[:name] }
 

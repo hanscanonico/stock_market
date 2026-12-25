@@ -42,6 +42,16 @@ RSpec.describe Assets::QuickSearch do
       expect(%w[brk.b BRK-B facebook].map { answer(it) }).to eq(%w[BRK-B BRK-B META])
     end
 
+    it "knows a company by the name a broker gives it, legal form included", :aggregate_failures do
+      list(:stock, "ORA.PA", "Orange")
+      list(:stock, "OBT", "Orange County Bancorp Inc.", volume: 90_000)
+      list(:stock, "TSM", "Taiwan Semiconductor Manufacturing Company Ltd.")
+      list(:index, "^TWII", "Taiwan Weighted Index")
+
+      expect(["Orange SA", "orange s.a.", "ORANGE SE", "Orange N.V."].map { answer(it) }).to all(eq("ORA.PA"))
+      expect([answer("taiwan se"), answer("orange co")]).to eq(%w[TSM OBT])
+    end
+
     it "knows two currencies by the way they are quoted" do
       list(:foreign_exchange, "EURUSD=X", "Euro vs US Dollar")
       list(:foreign_exchange, "EURCAD=X", "Euro vs Canadian Dollar")

@@ -5,6 +5,8 @@ module Assets
   class QuickSearch
     LIMIT = 6
     EXACT, FROM_THE_START, FROM_A_WORD, ANYWHERE = *0..3
+    # Brokers write "Airbus SE" and "Accor S.A.", which are Airbus and Accor here.
+    BEFORE_LEGAL_FORM = /\A.+(?= (?:s\.?[ae]|n\.?v)\.?\z)/i
 
     attr_reader :query
 
@@ -31,13 +33,19 @@ module Assets
 
     private
 
-    def matches = @matches ||= @query.empty? ? {} : found.group_by { |asset| closeness(asset) }.sort.to_h
-    def found = @among.search(@query).in_search_order
+    def matches
+      @matches ||= [@query, @query[BEFORE_LEGAL_FORM]].compact_blank.lazy.map { |text| ranked(text) }.find(&:any?) || {}
+    end
+
+    def ranked(text)
+      typed = SearchNames.plain(text)
+      @among.search(text).in_search_order.group_by { |asset| closeness(asset, typed) }.sort.to_h
+    end
 
     def guesses = @guesses ||= SearchSuggestionsService.call(query: @query)
 
     # In step with closeness() in tom_select_controller.js, which ranks the assets of a form's list.
-    def closeness(asset)
+    def closeness(asset, typed)
       names = search_names.of(asset)
       return EXACT if names.include?(typed)
       return FROM_THE_START if names.any? { |name| name.start_with?(typed) }
@@ -46,7 +54,5 @@ module Assets
     end
 
     def search_names = @search_names ||= SearchNames.new
-
-    def typed = @typed ||= SearchNames.plain(@query)
   end
 end

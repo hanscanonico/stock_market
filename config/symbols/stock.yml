@@ -201,8 +201,7 @@ ASML:
   currency: USD
   arena: by_name
 ASML.AS:
-  name: ASML
-  aka: ASML Holding
+  name: ASML Holding
   currency: EUR
 ASTS:
   name: AST SpaceMobile Inc.
@@ -1483,7 +1482,7 @@ MAT:
   currency: USD
 MC.PA:
   name: LVMH
-  aka: Louis Vuitton, Moët Hennessy
+  aka: LVMH Moët Hennessy Louis Vuitton
   currency: EUR
 MCD:
   name: "McDonald's Corporation"
