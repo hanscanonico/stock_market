@@ -112,6 +112,12 @@ RSpec.describe "The preview of an indicator alert" do
       expect(edited(threshold: 101)).to eq([false, false, false])
     end
 
+    it "doesn't take a new alert for one that is there, whatever the address says" do
+      saved.update_columns(active: false)
+      get new_indicator_alert_path(id: saved.id, **sma, comparator: "is_below")
+      expect(response.parsed_body.at_css("#alert_preview").text).to include(already)
+    end
+
     it "leaves another member's alert out of it" do
       others = create(:indicator_alert, active: false)
       get preview_indicator_alerts_path(alert_id: others.id, indicator_alert: sma.merge(comparator: "is_below"))

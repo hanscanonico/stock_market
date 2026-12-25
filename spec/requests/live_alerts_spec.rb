@@ -36,6 +36,20 @@ RSpec.describe "A member's alerts at the current price" do
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
   end
 
+  it "show that one has gone off since the page was opened", :aggregate_failures do
+    buttons = "#actions_indicator_alert_#{alert.id}"
+    alert.update_columns(repeat: false, during_session: true, last_triggered_at: 3.days.ago)
+    get indicator_alerts_path
+    address = followed
+    publish(live_quote("AAPL", price: 120.0))
+    expect(update(address).keys.join).not_to include(buttons)
+
+    alert.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: today, value: 201))
+    updates = update(address)
+    expect(updates["#{buttons}:not([data-gone-off-at='#{Time.current.to_i}'])"]).to match(/\Atriggered .* ago Paused Resume/)
+    expect(response.body).to include(%(data-gone-off-at="#{Time.current.to_i}"))
+  end
+
   it "leave the price out of a comparison with it" do
     alert.update!(threshold: nil, compare_kind: "price", compare_output: "value")
     get indicator_alerts_path
