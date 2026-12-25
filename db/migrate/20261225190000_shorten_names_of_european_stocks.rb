@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# config/symbols/stock.yml names them without their legal form. Each sync writes the name too, at the next close.
+# A sync writes the names of config/symbols/stock.yml too, but not before the next close.
 class ShortenNamesOfEuropeanStocks < ActiveRecord::Migration[8.1]
   def up
     SymbolsNames::StockNames::NAMES.each do |symbol, names|
