@@ -43,6 +43,7 @@ module MarketStatistics
       "/clock-changes" => "clock_changes",
       "/presidential-cycle" => "presidential_cycles",
       "/stocks-by-president" => "presidents",
+      "/stocks-by-fed-chair" => "fed_chairs",
       "/cac-40-elections" => "elections",
       "/super-bowl-indicator" => "super_bowls",
       "/stock-splits" => "stock_splits"

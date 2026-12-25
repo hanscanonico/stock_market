@@ -88,7 +88,7 @@ Rails.application.routes.draw do
                              constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
     get "live-indexes/:study", to: "live_quotes#index_study", as: :live_index_study, defaults: { format: :turbo_stream },
-                               constraints: { study: /averages|bear_markets|calendar_months|corrections|daily_moves|elections|extremes|half_years|january_barometers|january_effects|milestones|month_turns|presidential_cycles|presidents|quarters|record_highs|streaks|super_bowls|yearly_falls/ }
+                               constraints: { study: /averages|bear_markets|calendar_months|corrections|daily_moves|elections|extremes|fed_chairs|half_years|january_barometers|january_effects|milestones|month_turns|presidential_cycles|presidents|quarters|record_highs|streaks|super_bowls|yearly_falls/ }
     get "live-statistics", to: "live_quotes#statistics", as: :live_statistics, defaults: { format: :turbo_stream }
     get "live-record-days/:symbol", to: "live_quotes#record_days", as: :live_record_days, defaults: { format: :turbo_stream },
                                     constraints: { symbol: /[A-Z.-]+/ }
@@ -182,6 +182,7 @@ Rails.application.routes.draw do
     resources :super_bowls, path: "super-bowl-indicator", only: :index
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
+    resources :fed_chairs, path: "stocks-by-fed-chair", only: :index
     resources :elections, path: "cac-40-elections", only: :index
     resources :fed_decisions, path: "fed-decision-days", only: :index
     resources :ecb_decisions, path: "ecb-decision-days", only: :index

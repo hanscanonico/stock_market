@@ -2,6 +2,7 @@
 
 <%= render layout: "rate_decisions/page", locals: { page: @page, bank: "fed_decisions" } do %>
   <li class="mt-1"><%= link_to t("ecb_decisions.nav"), ecb_decisions_path %></li>
+  <li class="mt-1"><%= link_to t("fed_chairs.nav"), fed_chairs_path %></li>
   <li class="mt-1"><%= link_to_article "interest-rates-and-the-stock-market" %></li>
   <li class="mt-1"><%= link_to_article "treasury-yields-and-the-yield-curve" %></li>
   <li class="mt-1"><%= link_to t("latest_sessions.nav"), latest_sessions_path %></li>

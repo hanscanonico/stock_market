@@ -43,6 +43,7 @@ RSpec.describe "Periods under way at the current prices" do
     quote(126.0)
 
     expect(refreshed("presidents")).to eq(["Donald Trump, in office since Jan 20, 2025: +26.0%, at the current price."])
+    expect(refreshed("fed_chairs")).to eq(["Kevin Warsh, in office since May 22, 2026: +26.0%, at the current price."])
     expect(refreshed("half_years")).to eq(["From November 2026 to April 2027: +26.0%, at the current price."])
     expect(refreshed("quarters")).to eq(["Q4 2026: +57.5%, at the current price."])
     expect(refreshed("presidential_cycles")).to eq(["The S&P 500 is at +26.0% for 2026, at the current price."])

@@ -15,9 +15,11 @@ en:
     pace: "Best change per year: %{best} (%{best_change}). Worst: %{worst} (%{worst_change})."
     since: "since %{year}"
     up_to: "%{years}, up to %{date}"
-    table: "%{name} by president, in %"
+    tables:
+      sp500: "S&P 500 by president, in %"
+      cac40: "CAC 40 by president, in %"
+    leader: "President"
     columns:
-      president: "President"
       change: "Change"
       yearly: "Per year"
       fall: "Deepest fall"

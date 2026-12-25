@@ -15,9 +15,11 @@ fr:
     pace: "Meilleure variation par an : %{best} (%{best_change}). La pire : %{worst} (%{worst_change})."
     since: "depuis %{year}"
     up_to: "%{years}, jusqu'au %{date}"
-    table: "Le %{name} par président, en %"
+    tables:
+      sp500: "Le S&P 500 par président, en %"
+      cac40: "Le CAC 40 par président, en %"
+    leader: "Président"
     columns:
-      president: "Président"
       change: "Variation"
       yearly: "Par an"
       fall: "Pire baisse"

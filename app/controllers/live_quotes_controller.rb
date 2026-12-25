@@ -7,7 +7,7 @@ class LiveQuotesController < ApplicationController
 
   INDEX_STUDIES = [AverageCrosses::IndexPage, BearMarkets::IndexPage, CalendarMonths::IndexPage,
                    Corrections::IndexPage, DailyMoves::IndexPage, Elections::IndexPage,
-                   Extremes::IndexPage, HalfYears::IndexPage, JanuaryBarometers::IndexPage,
+                   Extremes::IndexPage, FedChairs::IndexPage, HalfYears::IndexPage, JanuaryBarometers::IndexPage,
                    JanuaryEffects::IndexPage, Milestones::IndexPage, MonthTurns::IndexPage,
                    PresidentialCycles::IndexPage, Presidents::IndexPage, Quarters::IndexPage,
                    RecordHighs::IndexPage, Streaks::IndexPage, SuperBowls::IndexPage, YearlyFalls::IndexPage]

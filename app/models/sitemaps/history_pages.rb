@@ -32,6 +32,7 @@ module Sitemaps
       "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
       "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
       "/stocks-by-president" => [Presidents::IndexPage, "daily"],
+      "/stocks-by-fed-chair" => [FedChairs::IndexPage, "daily"],
       "/cac-40-elections" => [Elections::IndexPage, "daily"],
       "/fed-decision-days" => [FedDecisions::IndexPage, "daily"],
       "/ecb-decision-days" => [EcbDecisions::IndexPage, "daily"],

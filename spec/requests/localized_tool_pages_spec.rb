@@ -54,6 +54,7 @@ RSpec.describe "French tool and support pages" do
     "/super-bowl-indicator" => "/fr/super-bowl-indicator",
     "/presidential-cycle" => "/fr/presidential-cycle",
     "/stocks-by-president" => "/fr/stocks-by-president",
+    "/stocks-by-fed-chair" => "/fr/stocks-by-fed-chair",
     "/cac-40-elections" => "/fr/cac-40-elections",
     "/fed-decision-days" => "/fr/fed-decision-days",
     "/ecb-decision-days" => "/fr/ecb-decision-days",

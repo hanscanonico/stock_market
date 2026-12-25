@@ -9,7 +9,6 @@ module Presidencies
       Presidency.new(name: name, from: from, to: to)
     end
   end
-  private_class_method :list
 
   # Truman and Johnson were sworn in after the close: their first day is the next one.
   UNITED_STATES = list(

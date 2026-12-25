@@ -3,12 +3,13 @@
 module Presidents
   class IndexPage
     STUDY = "presidents"
+    LEADERS = { sp500: Presidencies::UNITED_STATES, cac40: Presidencies::FRANCE }.freeze
     # Below this many presidents who stayed as long, the comparison says nothing.
     MIN_COMPARED = 3
     MIN_DAYS = 30
     COLUMNS = %i[change yearly fall].freeze
 
-    Index = Data.define(:key, :name, :symbol, :result) do
+    Index = Data.define(:scope, :key, :name, :symbol, :result) do
       delegate :last_date, :unfinished, :days, to: :result
 
       def terms = result.terms.reverse
@@ -46,12 +47,12 @@ module Presidents
 
     private
 
-    def cac40 = index(:cac40, "CAC 40", "^FCHI", Presidencies::FRANCE)
-    def sp500 = index(:sp500, "S&P 500", "^GSPC", Presidencies::UNITED_STATES)
+    def cac40 = index(:cac40, "CAC 40", "^FCHI")
+    def sp500 = index(:sp500, "S&P 500", "^GSPC")
 
-    def index(key, name, symbol, presidencies)
-      result = Assets::PresidenciesService.call(symbol: symbol, presidencies: presidencies)
-      Index.new(key: key, name: name, symbol: symbol, result: result)
+    def index(key, name, symbol)
+      result = Assets::PresidenciesService.call(symbol: symbol, presidencies: self.class::LEADERS.fetch(key))
+      Index.new(scope: self.class::STUDY, key: key, name: name, symbol: symbol, result: result)
     end
   end
 end

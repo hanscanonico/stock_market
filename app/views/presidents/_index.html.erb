@@ -5,12 +5,13 @@
     <li class="mt-1"><%= fact %></li>
   <% end %>
 </ul>
-<h3 class="text-base font-semibold mt-6"><%= t("presidents.table", name: index.name) %></h3>
-<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("presidents.table", name: index.name) %>">
+<h3 class="text-base font-semibold mt-6"><%= t("#{index.scope}.tables.#{index.key}") %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("#{index.scope}.tables.#{index.key}") %>">
   <table class="period-table period-table-compact">
     <thead>
       <tr>
-        <% [:president, *index.columns].each do |column| %>
+        <th scope="col"><%= t("#{index.scope}.leader") %></th>
+        <% index.columns.each do |column| %>
           <th scope="col"><span class="whitespace-normal"><%= t("presidents.columns.#{column}", days: index.days) %></span></th>
         <% end %>
       </tr>
@@ -27,4 +28,4 @@
     </tbody>
   </table>
 </div>
-<p class="mt-2"><%= t("presidents.notes.#{index.key}") %></p>
+<p class="mt-2"><%= t("#{index.scope}.notes.#{index.key}") %></p>

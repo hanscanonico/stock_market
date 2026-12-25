@@ -1,0 +1,23 @@
+fr:
+  fed_chairs:
+    nav: "La Bourse par président de la BCE et de la Fed"
+    seo:
+      title: "Bourse : le CAC 40 par président de la BCE"
+      description: "Ce qu'a fait le CAC 40 sous chaque président de la BCE, de Duisenberg à Lagarde, et le S&P 500 sous chaque président de la Fed : total, par an, pire baisse."
+    llms_txt:
+      title: "La Bourse sous chaque président de la BCE et de la Fed"
+      description: "CAC 40 sous chaque président de la Banque centrale européenne depuis 1998 et S&P 500 sous chaque président de la Réserve fédérale depuis 1936 : variation totale, variation par an, pire baisse, et niveau après autant de jours que le président en exercice."
+    title: "La Bourse sous chaque président de la BCE et de la Fed"
+    intro: "Ce qu'a fait le CAC 40 sous chaque président de la Banque centrale européenne depuis 1998, et le S&P 500 sous chaque président de la Réserve fédérale américaine depuis 1936, à partir de la dernière clôture avant leur arrivée."
+    same_day: "Après %{days} jours de mandat, l'indice avait fait mieux dans %{ahead} des %{count} mandats précédents qui ont duré aussi longtemps."
+    rises: "L'indice était plus haut à la fin de %{rises} des %{count} mandats achevés."
+    tables:
+      sp500: "Le S&P 500 par président de la Fed, en %"
+      cac40: "Le CAC 40 par président de la BCE, en %"
+    leader: "En fonction"
+    notes:
+      sp500: "Le tableau commence le 1er février 1936, quand le dirigeant de la Fed prend le titre de président. Marriner Eccles la dirigeait comme gouverneur depuis novembre 1934. L'indice compte 500 actions depuis le 4 mars 1957, et 90 avant. New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent à nos cours."
+      cac40: "La Banque centrale européenne a été créée le 1er juin 1998. Son premier président, Wim Duisenberg, est resté jusqu'à l'arrivée de Jean-Claude Trichet, le 1er novembre 2003. La BCE indique le 7 février 2027 comme dernier jour du mandat de Christine Lagarde."
+    reading:
+      cause: "Une banque centrale fixe les taux d'intérêt à court terme, pas le cours des actions. Le mandat de Wim Duisenberg commence deux ans avant le sommet de 2000, et celui d'Alan Greenspan dix semaines avant le krach d'octobre 1987. Le niveau de départ des cours, les bénéfices des entreprises et l'économie comptent aussi, et si peu de cas ne prouvent rien sur une personne ou une politique."
+      method: "Chaque chiffre va de la dernière clôture avant l'arrivée d'un président à la dernière clôture avant celle de son successeur : les semaines entre deux mandats comptent dans le premier. La pire baisse part de la clôture la plus haute depuis le début du mandat et va jusqu'à un creux ultérieur."

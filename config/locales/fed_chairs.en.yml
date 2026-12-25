@@ -1,0 +1,23 @@
+en:
+  fed_chairs:
+    nav: "Stocks by Fed chair"
+    seo:
+      title: "Stock Market by Fed Chair: S&P 500 Since 1936"
+      description: "What the S&P 500 did under each Fed chair, from Eccles to Kevin Warsh, and the CAC 40 under each ECB president: total change, pace per year, deepest fall."
+    llms_txt:
+      title: "The stock market under each Fed chair"
+      description: "S&P 500 under each chair of the Federal Reserve since 1936 and CAC 40 under each president of the European Central Bank since 1998: total change, change per year, deepest fall, and where each stood after as many days in office as the current one."
+    title: "The stock market under each Fed chair"
+    intro: "What the S&P 500 did under each chair of the Federal Reserve since 1936, and the CAC 40 under each president of the European Central Bank since 1998, from the last close before they took office."
+    same_day: "After %{days} days in office, the index had done better in %{ahead} of the %{count} earlier terms that lasted as long."
+    rises: "The index ended higher in %{rises} of the %{count} completed terms."
+    tables:
+      sp500: "S&P 500 by Fed chair, in %"
+      cac40: "CAC 40 by ECB president, in %"
+    leader: "In office"
+    notes:
+      sp500: "The table starts on February 1, 1936, when the head of the Fed became its chairman. Marriner Eccles had led it as governor since November 1934. The index has held 500 stocks since March 4, 1957, and 90 before. New York also traded on Saturdays until 1952, and our prices lack those sessions."
+      cac40: "The European Central Bank was founded on June 1, 1998. Its first president, Wim Duisenberg, stayed until Jean-Claude Trichet took over on November 1, 2003. The bank gives February 7, 2027 as the last day of Christine Lagarde's term."
+    reading:
+      cause: "Central bankers set short-term interest rates, not stock prices. Alan Greenspan took office ten weeks before the crash of October 1987, and Wim Duisenberg two years before the peak of 2000. The price that stocks start from, company profits and the economy all count, and so few cases prove nothing about a person or a policy."
+      method: "Each figure runs from the last close before someone took office to the last close before their successor did, so the weeks between two terms count in the earlier one. The deepest fall goes from the highest close of the term so far to a later low."
