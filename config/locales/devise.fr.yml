@@ -2,7 +2,7 @@ fr:
   devise:
     confirmations:
       confirmed: "Votre adresse e-mail a été confirmée avec succès."
-      send_instructions: "Vous allez recevoir un e-mail avec les instructions pour confirmer votre adresse e-mail dans quelques minutes."
+      send_instructions: "Nous vous avons envoyé un lien pour confirmer votre adresse. Si vous ne voyez pas l'e-mail, vérifiez votre dossier spam."
       send_paranoid_instructions: "Si votre adresse e-mail existe dans notre base de données, vous allez recevoir un e-mail avec les instructions pour confirmer votre adresse e-mail dans quelques minutes."
     failure:
       already_authenticated: "Vous êtes déjà connecté."
@@ -45,7 +45,7 @@ fr:
       unverified_email: "%{kind} n’a pas vérifié cette adresse e-mail, nous ne pouvons donc pas vous connecter avec."
       invalid: "Impossible de créer un compte à partir de votre profil %{kind}. Inscrivez-vous plutôt avec votre e-mail."
     passwords:
-      send_instructions: "Vous allez recevoir un e-mail avec les instructions pour réinitialiser votre mot de passe dans quelques minutes."
+      send_instructions: "Nous vous avons envoyé un lien pour choisir un nouveau mot de passe. Si vous ne voyez pas l'e-mail, vérifiez votre dossier spam."
       send_paranoid_instructions: "Si votre adresse e-mail existe dans notre base de données, vous allez recevoir un lien de récupération de mot de passe dans quelques minutes."
       updated: "Votre mot de passe a été modifié avec succès. Vous êtes maintenant connecté."
       updated_not_active: "Votre mot de passe a été modifié avec succès."
@@ -63,7 +63,7 @@ fr:
       signed_out: "Déconnecté avec succès."
       already_signed_out: "Déconnecté avec succès."
     unlocks:
-      send_instructions: "Vous allez recevoir un e-mail avec les instructions pour déverrouiller votre compte dans quelques minutes."
+      send_instructions: "Nous vous avons envoyé un lien pour déverrouiller votre compte. Si vous ne voyez pas l'e-mail, vérifiez votre dossier spam."
       send_paranoid_instructions: "Si votre compte existe, vous allez recevoir un e-mail avec les instructions pour le déverrouiller dans quelques minutes."
       unlocked: "Votre compte a été déverrouillé avec succès. Veuillez vous connecter pour continuer."
   errors:

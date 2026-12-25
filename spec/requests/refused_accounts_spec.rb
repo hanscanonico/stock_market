@@ -114,13 +114,13 @@ RSpec.describe "Refused account forms" do
       token = user.send_reset_password_instructions
       user.update_columns(reset_password_sent_at: 1.day.ago)
 
-      [-> { get edit_user_password_path(reset_password_token: token), headers: french },
-       -> { put user_password_path, params: { user: { reset_password_token: token, password: "new-password-1" } }, headers: french }].each do |request|
-        request.call
+      get edit_user_password_path(reset_password_token: token), headers: french
+      expect(box).to eq("Ce lien n'est plus valable. Demandez-en un nouveau.")
+      expect(fields).to eq("user_email" => "me@example.com")
 
-        expect(box).to eq("Ce lien n'est plus valable. Demandez-en un nouveau.")
-        expect(fields).to eq("user_email" => "me@example.com")
-      end
+      put user_password_path, params: { user: { reset_password_token: token, password: "new-password-1" } }, headers: french
+      expect(box).to eq("Ce lien n'est plus valable. Demandez-en un nouveau.")
+      expect(fields).to eq("user_email" => "me@example.com")
       expect(user.reload.valid_password?("password123")).to be(true)
     end
 
