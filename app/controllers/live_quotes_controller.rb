@@ -44,7 +44,7 @@ class LiveQuotesController < ApplicationController
     known = @list.known_prices.map(&:asset)
     @alerts = current_user.indicator_alerts.includes(:asset).where(id: params[:alerts].to_s.split(","), asset: known)
     @values_now = IndicatorAlerts::ValuesNow.build(alerts: @alerts, list: @list)
-    @price_alerts = current_user.price_alerts.waiting.includes(:asset).where(asset: known)
+    read_price_alerts(known)
     answer_with(@list)
   end
 
@@ -145,6 +145,13 @@ class LiveQuotesController < ApplicationController
   end
 
   private
+
+  # Those that went off lately may still be waiting on the page.
+  def read_price_alerts(assets)
+    price_alerts = current_user.price_alerts.includes(:asset).where(asset: assets)
+    @waiting = price_alerts.waiting
+    @gone_off = price_alerts.gone_off.where(updated_at: 1.day.ago..)
+  end
 
   def listed(name, most) = params[name].to_s.split(",").first(most)
 

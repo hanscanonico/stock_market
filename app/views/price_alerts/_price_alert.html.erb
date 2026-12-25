@@ -1,14 +1,9 @@
-<div id="<%= dom_id(price_alert) %>" class="alert-row">
+<%= tag.div id: dom_id(price_alert), class: "alert-row", data: { waiting: !price_alert.reached? } do %>
   <div class="alert-row-left">
     <%= link_to price_alert.asset.symbol, instrument_path(price_alert.asset), class: "font-semibold" %>
     <span class="text-muted text-sm"><%= price_alert.asset.processed_name %></span>
     <%= render "indicator_alerts/price", indicator_alert: price_alert, live: list.price_of(price_alert.asset) %>
-    <span class="alert-condition text-sm">
-      <%= price_alert_condition(price_alert) %>
-      <% unless price_alert.reached? %>
-        <span id="<%= alert_live_id(price_alert, :distance) %>"><%= price_alert_distance(price_alert, list.price_of(price_alert.asset)) %></span>
-      <% end %>
-    </span>
+    <span class="alert-condition text-sm" id="<%= alert_live_id(price_alert, :condition) %>"><%= price_alert_waiting_for(price_alert, list.price_of(price_alert.asset)) %></span>
     <% if price_alert.reached? %>
       <span class="text-muted text-sm"><%= price_alert_outcome(price_alert) %>, <%= price_alert_moment(price_alert) %></span>
     <% else %>
@@ -30,4 +25,4 @@
     <%= button_to t("alerts.actions.delete"), price_alert_path(price_alert), method: :delete, class: "btn btn-outline btn-sm btn-danger",
                                                                              data: { turbo_confirm: t("alerts.actions.confirm_delete") } %>
   </div>
-</div>
+<% end %>

@@ -22,6 +22,7 @@ RSpec.describe "Price alerts", :js do
   after { clear_emulated_width }
 
   def rows = all("#price-alerts .alert-row")
+  def come_back_to_the_page = page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
 
   it "are set by typing a price, listed with the current one, changed, paused and deleted", :aggregate_failures do
     visit indicator_alerts_path
@@ -31,7 +32,7 @@ RSpec.describe "Price alerts", :js do
     expect(page).to have_css("#price_alert_asset", text: "Apple Inc. $345.50 Live ▲ +1.32%", normalize_ws: true)
 
     publish(live_quote("AAPL", price: 346.2, previous_close: 341.0))
-    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    come_back_to_the_page
     expect(page).to have_css("#price_alert_asset", text: "$346.20")
 
     fill_in "Price to reach", with: "350"
@@ -56,7 +57,7 @@ RSpec.describe "Price alerts", :js do
     visit new_price_alert_path(asset_id: apple.id)
     expect(page).to have_css("#price_alert_asset a", count: 4).and have_link("+5%: $362.78")
     publish(live_quote("AAPL", price: 346.2, previous_close: 341.0))
-    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    come_back_to_the_page
     click_link "+5%: $363.51"
 
     expect(page).to have_field("Price to reach", with: "363.51", focused: true)
@@ -75,6 +76,26 @@ RSpec.describe "Price alerts", :js do
     expect(page).to have_field("Price to reach", with: "362.78")
     click_button I18n.t("alerts.form.save")
     expect(page).to have_text("We'll email you when Apple Inc. rises to $362.78.")
+  end
+
+  it "show on an open page that one went off, once, so that the focus stays", :aggregate_failures do
+    alert = create(:price_alert, user: user, asset: apple, price: 346, armed_at: 1.hour.ago)
+    visit indicator_alerts_path
+    expect(rows.sole).to have_text("rises to $346.00 (+0.14% to go)")
+
+    newest = live_quote("AAPL", price: 347.0, previous_close: 341.0, at: 1.minute.from_now)
+    publish(newest)
+    expect(alert.claim!(LiveQuotes::InstrumentPrice.new(asset: apple, quote: newest))).to be_truthy
+    come_back_to_the_page
+    expect(page).to have_css("#price-alerts .badge", text: "REACHED")
+    expect(rows.sole).to have_text("Rose to $347.00").and have_no_text("to go")
+
+    another = find_link("Wait for another price")
+    another.execute_script("this.focus()")
+    publish(live_quote("AAPL", price: 348.0, previous_close: 341.0, at: 2.minutes.from_now))
+    come_back_to_the_page
+    expect(rows.sole).to have_text("$348.00")
+    expect(another).to match_css(":focus")
   end
 
   it "show that one went off, if it did before a click on Pause", :aggregate_failures do

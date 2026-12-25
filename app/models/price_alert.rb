@@ -11,7 +11,8 @@ class PriceAlert < ApplicationRecord
 
   scope :active, -> { where(active: true) }
   scope :waiting, -> { where(reached_on: nil) }
-  scope :to_announce, -> { where.not(reached_on: nil).where(notified_at: nil) }
+  scope :gone_off, -> { where.not(reached_on: nil) }
+  scope :to_announce, -> { gone_off.where(notified_at: nil) }
   scope :newest_first, -> { order(active: :desc, created_at: :desc, id: :desc) }
 
   validates :price, numericality: { greater_than: 0 }
@@ -49,6 +50,14 @@ class PriceAlert < ApplicationRecord
   end
 
   def reached? = reached_on.present?
+
+  # From the current price, in percent, or in points for a rate. Nil if there is nothing left to go, or no telling.
+  def change_to_go(live)
+    return if reached? || asset.retired? || live.price.nil? || !same_scale?(live) || beyond?(live.price)
+    return price - live.price if asset.rate?
+
+    ((price / live.price) - 1) * 100 if live.price.positive?
+  end
 
   def reached_by?(live)
     return false unless live.price && since_armed?(live)
@@ -116,10 +125,12 @@ class PriceAlert < ApplicationRecord
 
   # Neither a price from before the alert, nor one on another scale on the day of a split.
   def since_armed?(live)
-    return live.ahead_of_closes? && live.local_time > armed_at if live.quoted?
+    return same_scale?(live) && live.local_time > armed_at if live.quoted?
 
     live.date.present? && live.date >= closes_from
   end
+
+  def same_scale?(live) = !live.quoted? || live.ahead_of_closes?
 
   # The close of a session says something new only to somebody who typed a price during it.
   def next_close_on(live)
