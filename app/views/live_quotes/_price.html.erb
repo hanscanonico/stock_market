@@ -3,7 +3,7 @@
 <div class="price-and-chart">
   <div>
     <% if live.price %>
-      <div class="asset-price"><%= instrument_price(asset, live.price) %></div>
+      <div class="asset-price"><%= live_price(live) %></div>
       <%= render "live_quotes/converted_price", converted: live.converted if live.converted %>
       <%= tag.p(t("live_quotes.price_per.#{asset.unit}"), class: "asset-price-meta") if asset.unit %>
     <% end %>

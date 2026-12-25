@@ -3,7 +3,7 @@
   <td class="asset-table-symbol"><%= link_to mover.symbol, instrument_path(mover.symbol), class: "row-link" %></td>
   <td class="asset-table-name"><%= mover.name %></td>
   <td class="asset-table-price">
-    <%= format_asset_price(mover.price, "USD") %>
+    <%= listed_price(page.now&.price_of(mover.symbol), format_asset_price(mover.price, "USD")) %>
     <%= render "group_returns/price_state", page: page, symbol: mover.symbol %>
   </td>
   <td class="asset-table-change"><%= render "assets/daily_change", change: mover.change_percent.round(1) %></td>

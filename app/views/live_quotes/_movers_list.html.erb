@@ -24,7 +24,7 @@
                 <span class="mover-detail"><%= mover.name %></span>
               </td>
               <td class="asset-table-price">
-                <%= format_asset_price(mover.price, "USD") %>
+                <%= tag.span format_asset_price(mover.price, "USD"), data: price_data(mover.symbol, mover.price, today.fetched_at) %>
                 <% if key == :most_traded %>
                   <span class="mover-detail"><%= t("live_quotes.movers.volume", shares: short_volume(mover.volume)) %></span>
                 <% end %>

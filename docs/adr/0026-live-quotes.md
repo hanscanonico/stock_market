@@ -119,6 +119,10 @@ many requests could get the server refused.
   French. It is on most pages, so all of them together ask the source for it about once a minute. It is a lazy Turbo
   Frame: a page asks for it only where it has room for it, from 1100 px, so a phone makes no request. The date of a
   close is in its title and in hidden text, and in sight during a session, when it would pass for a price of the day.
+- **A price that a refresh changes is coloured** for about a second, green for a rise and red for a fall
+  (`live_price`, `price_change_controller.js`). Only the price: a whole table of changes would light up. The one it
+  replaces must have been fetched two minutes before at most: a last close, or the prices of a tab left out of sight,
+  would all change at once, by a move that nobody saw happen.
 - **`/cac-40-stocks` and `/sp-500-sectors` carry their returns on to the current prices, in the order of the last
   close.** Prices come after the page, and a new order would move the rows under a reader's eyes. From January 1 to
   the first closes of the year, they stay on the closes: their first column is that of the year that ended.
