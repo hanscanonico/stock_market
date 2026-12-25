@@ -20,7 +20,7 @@ module Screeners
     def symbols = lists.flat_map(&:symbols)
     def stale_symbols = lists.flat_map(&:stale_symbols)
     def next_update = lists.filter_map(&:next_update).min
-    def common_close = LiveQuotes::PriceList.common_day(lists.flat_map(&:prices).map(&:closed_on))
+    def common_closes = pages.to_h { |page| [page.key, page.common_close] }.compact
 
     # Whether an RSI here comes and goes with the session.
     def followed? = pages.any? { |page| page.values_now.followed? }

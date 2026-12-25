@@ -145,8 +145,20 @@ RSpec.describe "Screens at current prices" do
 
       expect(rows.map(&:first)).to eq(["DOWN DOWN Inc.", "UP UP Inc."])
       expect(price_headers).to eq(["Price Close Dec 22"] * 2)
-      expect(followed).to eq("/live-screens?noted=2026-12-22")
+      expect(CGI.unescape(followed)).to eq("/live-screens?noted[overbought]=2026-12-22&noted[oversold]=2026-12-22")
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN UP]])
+    end
+
+    it "gives the closes of each screen their own day, on the page and at each update", :aggregate_failures do
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(closing_quote("DOWN", price: 60.0, previous_close: 61.0), asked: %w[DOWN UP])
+      get "/screeners"
+      address = followed
+
+      expect(price_headers).to eq(["Price Close Dec 23", "Price Close Dec 22"])
+      expect(rows.map(&:third)).to eq(["$60.00", "$139.00"])
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(response.parsed_body.css("[targets*=live_price] template").map { it.text.squish }).to eq(["$60.00", "$139.00"])
     end
 
     it "shows each RSI at the current price, by its own screen's threshold", :aggregate_failures do

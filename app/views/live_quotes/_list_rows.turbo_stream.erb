@@ -1,6 +1,7 @@
+<%# locals: (list:, noted: noted_close) %>
 <%# By the end of the id: an asset with several alerts is on the page once for each. %>
 <% list.known_prices.each do |live| %>
-  <%= turbo_stream.action_all :update, "[id$=#{dom_id(live.asset, :live_price)}]", method: :morph, partial: "live_quotes/row_price", locals: { live: live, noted: noted_close } %>
+  <%= turbo_stream.action_all :update, "[id$=#{dom_id(live.asset, :live_price)}]", method: :morph, partial: "live_quotes/row_price", locals: { live: live, noted: noted } %>
   <%= turbo_stream.action_all :update, "[id$=#{dom_id(live.asset, :live_change)}]", method: :morph, partial: live_change_partial(list.drawn), locals: { live: live } %>
   <% if list.yearly %>
     <%= turbo_stream.update dom_id(live.asset, :live_year), partial: "live_quotes/year", locals: { year: list.year_chart(live) } %>

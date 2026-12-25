@@ -43,8 +43,8 @@
     </div>
     <% if @previews.session_date %>
       <p class="text-muted text-sm mt-6"><%= ready_screens_note(@previews.session_date, @previews, values_now: @previews) %></p>
-      <%= tag.div(class: "flex flex-col gap-6 mt-4", **live_list_attributes(@previews, url: live_ready_screens_path(noted: @previews.common_close))) do %>
-        <%= render partial: "ready_screens/preview", collection: @previews.pages, as: :preview, locals: { noted: @previews.common_close } %>
+      <%= tag.div(class: "flex flex-col gap-6 mt-4", **live_list_attributes(@previews, url: live_ready_screens_path(noted: @previews.common_closes))) do %>
+        <%= render partial: "ready_screens/preview", collection: @previews.pages, as: :preview %>
       <% end %>
       <%= render "ready_screens/method" %>
     <% else %>
