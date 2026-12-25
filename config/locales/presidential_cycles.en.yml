@@ -10,7 +10,6 @@ en:
     title: "The presidential cycle: the S&P 500 by year of term"
     intro: "A US presidential term covers four calendar years, and a well-known theory holds that stocks do best in the third. Here is what the S&P 500 did in each of them."
     now: "%{year} is the %{position} year of the term that began in %{start}, and %{next_year} will be a %{next_position} year."
-    so_far: "The S&P 500 is at %{change} for %{year}, %{as_of}."
     extremes: "Highest average since 1929: the %{all} year (%{all_average}). Over the last %{count} full terms: the %{recent} year (%{recent_average})."
     ordinals:
       "1": "first"

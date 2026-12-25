@@ -19,14 +19,7 @@ module JanuaryBarometers
         LiveQuotes::PeriodSoFar.of(result.under_way[:first_sessions], live) if signs.include?(:first_sessions)
       end
 
-      def january_so_far(live)
-        month = result.under_way[:january]
-        # Until February has a close, that of January is still the last one here.
-        way = month&.first_day&.month == 1 ? :of : :month_of
-        so_far = LiveQuotes::PeriodSoFar.public_send(way, month, live)
-        so_far if so_far&.date&.month == 1
-      end
-
+      def january_so_far(live) = LiveQuotes::PeriodSoFar.january_of(result.under_way[:january], live)
       def answer? = [record(:january).up, record(:january).down].all? { |summary| summary.total.positive? }
     end
 

@@ -12,6 +12,8 @@ fr:
     answer: "Depuis %{year}, la variation moyenne du %{index} a été de %{turns} lors de ces séances, contre %{others} lors des autres."
     latest: "Dans les années %{decade}, elle est de %{turns} contre %{others}."
     total: "Mises bout à bout, ces %{turn_count} séances font %{turns}, et les %{other_count} autres %{others}."
+    so_far_html: "<strong>Changement de mois, du %{from} au %{to} : %{change}</strong>, %{as_of}."
+    next: "Le prochain changement de mois va du %{from} au %{to}."
     decade: "Années %{decade}"
     whole: "Toutes"
     decades:
@@ -29,7 +31,7 @@ fr:
       total: "sur l'année"
     reading:
       title: "Bien lire ces tableaux"
-      sessions: "Un mois compte environ 21 séances\u00a0: 4 autour du changement de mois et 17 autres. Un mois n'est compté qu'une fois terminé, car on ne connaît pas sa dernière séance avant. Une variation va d'une clôture à la suivante, sans les dividendes."
+      sessions: "Un mois compte environ 21 séances\u00a0: 4 autour du changement de mois et 17 autres. Un mois n'est compté qu'une fois terminé. Une variation va d'une clôture à la suivante, sans les dividendes."
       origin: "Une étude de 1988 a trouvé cet effet sur les actions américaines, avec ces quatre mêmes séances. Une explication avancée\u00a0: les salaires et les retraites sont versés, et en partie placés, autour de ces jours-là. Les études suivantes ne s'accordent pas sur la cause, et les tableaux montrent combien l'effet varie."
       costs: "Ne détenir des actions que pour ces séances supposerait d'acheter et de vendre 12 fois par an. Les chiffres ne tiennent pas compte de ce que cela coûte en frais et en impôts. Ils décrivent le passé, et ne disent pas ce que donneront les prochains mois."
       method: "Nos cours du CAC 40 commencent en mars 1990. Le S&P 500 compte 500 actions depuis mars 1957, et en comptait 90 avant. New York cotait aussi le samedi jusqu'en 1952, et ces séances manquent dans nos cours."

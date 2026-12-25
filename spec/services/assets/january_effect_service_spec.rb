@@ -27,7 +27,7 @@ RSpec.describe Assets::JanuaryEffectService do
     expect(call.januaries.map { |month| [month.first_day.year, month.small.round(1), month.large.round(1), month.gap] }).to eq([[2024, 10.0, 4.0, 6.0], [2025, -5.0, 2.5, -7.5]])
     expect(january).to have_attributes(total: 2, ahead: 1, small: 2.5, large: 3.25, gap: -0.75, ahead_share: 50.0)
     expect(february).to have_attributes(total: 2, ahead: 1, small: 50.0, large: 0.0)
-    expect(call.running).to be_nil
+    expect(call.under_way.values.map(&:first_day)).to eq([Date.new(2025, 3, 1)] * 2)
   end
 
   it "gives the January under way apart, up to the last close that both indexes have", :aggregate_failures do
@@ -37,8 +37,18 @@ RSpec.describe Assets::JanuaryEffectService do
     seed_asset_values(large, [Date.new(2025, 1, 9)]) { { close: 106.08 } }
 
     expect(call.last_date).to eq(Date.new(2025, 1, 9))
-    expect(call.running.to_h.transform_values { |value| value.is_a?(Float) ? value.round(1) : value }).to eq(first_day: Date.new(2025, 1, 1), small: 10.0, large: 2.0)
+    expect(call.under_way.transform_values { |month| month.change.round(1) }).to eq("^RUT" => 10.0, "^GSPC" => 2.0)
+    expect(call.under_way.values).to all(have_attributes(first_day: Date.new(2025, 1, 1), as_of: Date.new(2025, 1, 9)))
     expect(call.januaries.size).to eq(1)
+  end
+
+  it "opens January for the first of the two to have a close in it", :aggregate_failures do
+    seed(small, [100.0, 110.0, *([110.0] * 11)])
+    seed(large, [100.0, 104.0, *([104.0] * 11)])
+    seed_asset_values(small, [Date.new(2025, 1, 2)]) { { close: 121.0 } }
+
+    expect(call.last_date).to eq(Date.new(2024, 12, 31))
+    expect(call.under_way.transform_values(&:first_day)).to eq("^RUT" => Date.new(2025, 1, 1), "^GSPC" => Date.new(2024, 12, 1))
   end
 
   it "still follows January if only one index has reached February", :aggregate_failures do
@@ -46,7 +56,7 @@ RSpec.describe Assets::JanuaryEffectService do
     seed(large, [100.0, 104.0, *([104.0] * 11), 106.08])
 
     expect(call.last_date).to eq(Date.new(2025, 1, 31))
-    expect(call.running).to have_attributes(small: be_within(0.01).of(10), large: be_within(0.01).of(2))
+    expect(call.under_way.transform_values { |month| month.change.round(1) }).to eq("^RUT" => 10.0, "^GSPC" => 2.0)
     expect(call.januaries.size).to eq(1)
   end
 

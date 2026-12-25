@@ -3,11 +3,14 @@
   <p class="mt-2"><%= t("super_bowls.recent", right: page.recent.right, total: page.recent.total, rises: page.recent.rises) %></p>
 <% end %>
 <% if page.current %>
-  <p class="mt-2"><%= super_bowl_current_text(page.current, page.last_date) %></p>
+  <h2 class="text-lg font-semibold mt-6"><%= t("super_bowls.this_year", year: page.current.year) %></h2>
+  <p class="mt-2"><%= super_bowl_current_text(page.current) %></p>
+  <%= render partial: "live_quotes/index_study", collection: page.indexes, as: :index, locals: { page: page, now: now } %>
 <% end %>
 <% if page.next_game %>
   <p class="mt-2"><%= t("super_bowls.next_game", date: l(page.next_game, format: :session)) %></p>
 <% end %>
+<h2 class="text-lg font-semibold mt-6"><%= t("super_bowls.record_table") %></h2>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("super_bowls.record_table") %>">
   <table class="period-table period-table-compact">
     <thead>

@@ -26,6 +26,10 @@ module IndexesNowHelper
     { change: article_percent(so_far.change), as_of: as_of }
   end
 
+  def index_year_text(index_year, so_far)
+    t("indexes_now.year", year: index_year.year, **so_far_texts(so_far))
+  end
+
   def from_record_text(level)
     gap = level.from_record
     side = { -1 => "below", 0 => "level", 1 => "above" }.fetch(gap <=> 0)

@@ -10,7 +10,8 @@ fr:
     title: "Le CAC 40 avant et après l'élection présidentielle"
     intro: "Ce qu'a fait le CAC 40 autour de chaque élection présidentielle depuis 1995 : dans les six mois d'avant, à la séance suivant chaque tour, entre les deux tours, puis jusqu'à un an après."
     first_round_format: "%-d %B"
-    upcoming: "La prochaine élection est prévue les %{first} et %{second}. Depuis le %{since}, six mois avant le premier tour, le CAC 40 affiche %{change}, clôtures jusqu'au %{last}."
+    upcoming: "La prochaine élection est prévue les %{first} et %{second}."
+    so_far: "Depuis le %{since}, six mois avant le premier tour, le CAC 40 affiche %{change}, %{as_of}."
     tables:
       around: "Autour du vote"
       after: "Après le second tour"

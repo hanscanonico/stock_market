@@ -15,8 +15,8 @@ module Assets
       def gap = (small - large).round(2)
       def ahead_share = ahead * 100.0 / total
     end
-    # +running+ is the January under way, +last_month+ the first day of the last finished month.
-    Result = Data.define(:last_date, :last_month, :januaries, :running, :averages)
+    # +last_month+ is the first day of the last finished month, and +under_way+ the newest one, by symbol.
+    Result = Data.define(:last_date, :last_month, :januaries, :under_way, :averages)
 
     def initialize(small:, large:)
       @symbols = [small, large]
@@ -36,7 +36,7 @@ module Assets
       by_month = months.group_by { |month| month.first_day.month }
       return if by_month[1].nil?
 
-      Result.new(last_date: last_date, last_month: months.last.first_day, januaries: by_month[1], running: running,
+      Result.new(last_date: last_date, last_month: months.last.first_day, januaries: by_month[1], under_way: under_way,
                  averages: by_month.sort.to_h.transform_values { |months| average(months) })
     end
 
@@ -46,9 +46,10 @@ module Assets
 
     def last_date = @last_date ||= @bars.map { |bars| bars.keys.last }.min
 
-    def running
-      first_day = last_date.beginning_of_month
-      month(first_day, @bars.pluck(last_date)) if first_day.month == 1
+    # Within January, up to the last close that both have. Before it, one can have its first close of the year alone.
+    def under_way
+      bars = last_date.month == 1 ? @bars.map { |bars| bars.reject { |date, _| date > last_date } } : @bars
+      @symbols.zip(bars.map { |bars| month_under_way(bars.to_a) }).to_h
     end
 
     def month(first_day, closes)

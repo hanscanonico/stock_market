@@ -11,7 +11,6 @@ en:
     intro: "Small companies are said to do better than large ones in January. This page compares the Russell 2000, an index of small US companies, with the S&P 500, an index of large ones."
     answer: "Since %{year}, small companies did better in %{ahead} of %{total} Januaries. The average gap was %{gap} points."
     extremes: "Against large companies, their best month on average was %{best} (%{best_gap} points) and their worst was %{worst} (%{worst_gap})."
-    running: "January %{year}, up to the close of %{date}: %{small} for the Russell 2000, %{large} for the S&P 500."
     months: "Average change in each month"
     months_note: "Up to the end of %{month}. Under each gap: the share of years when small companies did better."
     years: "Every January, newest first"

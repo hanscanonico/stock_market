@@ -11,7 +11,6 @@ fr:
     intro: "On dit que les petites entreprises font mieux que les grandes en janvier. Cette page compare le Russell 2000, un indice de petites entreprises américaines, au S&P 500, un indice de grandes entreprises."
     answer: "Depuis %{year}, les petites entreprises ont fait mieux lors de %{ahead} mois de janvier sur %{total}. L'écart moyen a été de %{gap} point."
     extremes: "Face aux grandes, leur meilleur mois en moyenne a été %{best} (%{best_gap} point), et le pire %{worst} (%{worst_gap} point)."
-    running: "Janvier %{year}, jusqu'à la clôture du %{date}\u00a0: %{small} pour le Russell 2000, %{large} pour le S&P 500."
     months: "Variation moyenne de chaque mois"
     months_note: "Jusqu'à fin %{month}. Sous chaque écart, la part des années où les petites entreprises ont fait mieux."
     years: "Tous les mois de janvier, du plus récent au plus ancien"

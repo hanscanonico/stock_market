@@ -24,6 +24,15 @@ RSpec.describe SessionWindow do
     expect(rally("^GSPC", "2027-12-01").first_day).to eq(Date.new(2027, 12, 27))
   end
 
+  it "takes the turn of the month under way, or else the next one", :aggregate_failures do
+    turn = %w[2026-12-30 2026-12-31 2027-01-06]
+    turns = %w[2026-12-03 2026-12-30 2027-01-05].map { |day| described_class.month_turn("^GSPC", Date.iso8601(day)) }
+
+    expect(turns.map { |window| days_of(window) }).to eq([turn] * 3)
+    expect(days_of(described_class.month_turn("^GSPC", Date.new(2027, 1, 6)))).to eq(%w[2027-01-28 2027-01-29 2027-02-03])
+    expect(described_class.month_turn("^FCHI", Date.new(2027, 12, 6))).to be_nil
+  end
+
   it "has nothing to say out of the winter, past the known calendar or of another symbol", :aggregate_failures do
     expect(rally("^GSPC", "2026-11-30")).to be_nil
     expect(rally("^FCHI", "2027-12-30")).to be_nil

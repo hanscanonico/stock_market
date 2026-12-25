@@ -1,13 +1,14 @@
 <% set_seo(title: t("january_effects.seo.title"), description: t("january_effects.seo.description"), canonical: january_effects_path) %>
 
-<div class="container container-narrow mt-6">
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1 class="text-2xl font-bold"><%= t("january_effects.title") %></h1>
   <p class="mt-4"><%= t("january_effects.intro") %></p>
   <% if @page.any? %>
     <p class="mt-4"><strong><%= t("january_effects.answer", ahead: @page.january.ahead, total: @page.january.total, year: @page.first_year, gap: article_percent(@page.january.gap, precision: 2, unit: false)) %></strong></p>
     <p class="mt-4"><%= january_effect_months_text(@page) %></p>
-    <% if @page.running %>
-      <p class="mt-4"><%= t("january_effects.running", year: @page.running.first_day.year, date: l(@page.last_date, format: :session), small: article_percent(@page.running.small), large: article_percent(@page.running.large)) %></p>
+    <% @page.indexes.each do |index| %>
+      <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+      <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
     <% end %>
 
     <h2 class="text-lg font-semibold mt-6"><%= t("january_effects.months") %></h2>
@@ -54,4 +55,4 @@
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
-</div>
+<% end %>

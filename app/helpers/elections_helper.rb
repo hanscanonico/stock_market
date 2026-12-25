@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
 module ElectionsHelper
-  def election_upcoming_text(upcoming, last_date)
-    dates = { second: upcoming.election.second_round, since: upcoming.since, last: last_date }
-    t("elections.upcoming", change: article_percent(upcoming.change),
-                            first: l(upcoming.election.first_round, format: t("elections.first_round_format")),
-                            **dates.transform_values { |date| l(date, format: :session) })
+  def election_upcoming_text(election)
+    t("elections.upcoming", first: l(election.first_round, format: t("elections.first_round_format")),
+                            second: l(election.second_round, format: :session))
+  end
+
+  def election_so_far_text(upcoming, so_far)
+    t("elections.so_far", since: l(upcoming.since, format: :session), **so_far_texts(so_far))
   end
 end

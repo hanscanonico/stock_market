@@ -1,27 +1,40 @@
 # frozen_string_literal: true
 
-# Sessions in a row around New Year, known in advance from the calendar of an exchange.
+# Sessions in a row across the end of a month, known in advance from the calendar of an exchange.
 class SessionWindow
   EXCHANGES = { "^GSPC" => NewYorkSession, "^FCHI" => ParisSession }.freeze
   # The year-end rally runs over the last of December and the first of January.
-  RALLY = { december: 5, january: 2 }.freeze
+  RALLY = { before: 5, after: 2 }.freeze
+  MONTH_TURN = { before: 1, after: 3 }.freeze
 
   attr_reader :day_before, :first_day, :last_day
 
   class << self
-    def year_end_rally(symbol, day) = around_new_year(symbol, day, **RALLY)
-    def start_of_year(symbol, day, sessions:) = around_new_year(symbol, day, december: 0, january: sessions)
+    # Those of the winter of a day of December or January.
+    def year_end_rally(symbol, day) = across_new_year(symbol, day, **RALLY)
+    def start_of_year(symbol, day, sessions:) = across_new_year(symbol, day, before: 0, after: sessions)
+
+    # That under way at the close of +day+, or else the next one.
+    def month_turn(symbol, day)
+      turns = [day << 1, day].filter_map { |month| across(symbol, month, **MONTH_TURN) }
+      turns.find { |turn| day < turn.last_day }
+    end
 
     private
 
-    # That of the winter of a day of December or January. Nil past the known calendar.
-    def around_new_year(symbol, day, december:, january:)
-      exchange = EXCHANGES[symbol]
-      return unless exchange && [12, 1].include?(day.month)
+    def across_new_year(symbol, day, **)
+      return unless [12, 1].include?(day.month)
 
-      eve = Date.new(day.month == 1 ? day.year - 1 : day.year, 12)
-      decembers, januaries = [eve, eve >> 1].map { |month| exchange.trading_days(month.all_month) }
-      new([*decembers.last(december + 1), *januaries.first(january)]) if januaries.any?
+      across(symbol, Date.new(day.month == 1 ? day.year - 1 : day.year, 12), **)
+    end
+
+    # The last sessions of +month+ and the first of the next one. Nil past the known calendar.
+    def across(symbol, month, before:, after:)
+      exchange = EXCHANGES[symbol]
+      return unless exchange
+
+      ending, starting = [month, month.next_month].map { |date| exchange.trading_days(date.all_month) }
+      new([*ending.last(before + 1), *starting.first(after)]) if starting.size >= after
     end
   end
 

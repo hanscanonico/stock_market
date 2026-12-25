@@ -12,6 +12,8 @@ en:
     answer: "Since %{year}, the average change of the %{index} was %{turns} on these sessions, against %{others} on the others."
     latest: "In the %{decade}s, it was %{turns} against %{others}."
     total: "End to end, these %{turn_count} sessions add up to %{turns}, and the %{other_count} others to %{others}."
+    so_far_html: "<strong>Turn of the month, from %{from} to %{to}: %{change}</strong>, %{as_of}."
+    next: "The next turn of the month runs from %{from} to %{to}."
     decade: "%{decade}s"
     whole: "All years"
     decades:
@@ -29,7 +31,7 @@ en:
       total: "over the year"
     reading:
       title: "How to read these tables"
-      sessions: "A month has about 21 sessions: 4 around its turn and 17 others. A month is counted once it is over, because its last session isn't known before. A change runs from one close to the next, without dividends."
+      sessions: "A month has about 21 sessions: 4 around its turn and 17 others. A month is counted once it is over. A change runs from one close to the next, without dividends."
       origin: "A study of 1988 found this effect in US stocks, with the same four sessions. One explanation is that salaries and pensions are paid, and partly invested, around those days. Later studies disagree on the cause, and the tables show how much the effect varies."
       costs: "Holding stocks for these sessions alone would mean buying and selling 12 times a year. The figures leave out what that costs in fees and taxes. They describe the past, and don't say what the next months will bring."
       method: "The S&P 500 has held 500 stocks since March 1957, and 90 before. New York also traded on Saturdays until 1952, and our prices lack those sessions. Our prices of the CAC 40 start in March 1990."

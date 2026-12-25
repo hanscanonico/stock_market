@@ -11,9 +11,7 @@ fr:
     intro: "Selon une vieille blague de Wall Street, la Bourse américaine monte quand une équipe de la conférence NFC gagne le Super Bowl, la finale du championnat de football américain, et baisse quand une équipe de l'AFC l'emporte. Voici chaque finale depuis 1967, avec ce qu'a fait le S&P 500 cette année-là."
     record_html: "La règle a eu raison <strong>%{right} années complètes sur %{total}</strong>. Dire chaque année « la Bourse va monter » aurait été juste %{rises} fois."
     recent: "Sur les %{total} dernières années complètes, la règle a eu raison %{right} fois, et « la Bourse va monter » %{rises} fois."
-    current:
-      rise: "En %{year}, les %{team} ont gagné pour la %{conference} : la règle annonçait donc %{call}. Au %{date}, le S&P 500 était en hausse de %{change} sur l'année."
-      fall: "En %{year}, les %{team} ont gagné pour la %{conference} : la règle annonçait donc %{call}. Au %{date}, le S&P 500 était en baisse de %{change} sur l'année."
+    current: "En %{year}, les %{team} ont gagné pour la %{conference} : la règle annonçait donc %{call}."
     calls:
       nfc: "une hausse"
       afc: "une baisse"
@@ -21,6 +19,7 @@ fr:
     conferences:
       nfc: "NFC"
       afc: "AFC"
+    this_year: "Le S&P 500 en %{year}"
     record_table: "Le S&P 500 les années où chaque conférence a gagné"
     sides:
       nfc: "Victoire NFC"

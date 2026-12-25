@@ -59,8 +59,8 @@ module Assets
     end
 
     def rally(december)
-      from = @sessions[december][-SessionWindow::RALLY[:december] - 1]
-      to = @sessions.fetch(december >> 1, [])[SessionWindow::RALLY[:january] - 1]
+      from = @sessions[december][-SessionWindow::RALLY[:before] - 1]
+      to = @sessions.fetch(december >> 1, [])[SessionWindow::RALLY[:after] - 1]
       change(from.last, to.last) if from && to && to.first - from.first <= RALLY_DAYS
     end
 

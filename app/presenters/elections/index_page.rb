@@ -2,6 +2,7 @@
 
 module Elections
   class IndexPage
+    STUDY = "elections"
     SYMBOL = "^FCHI"
     AROUND = %i[before first_round between second_round].freeze
     AFTER = Assets::ElectionWindowsService::MONTHS_AFTER.index_by { |months| :"after_#{months}" }.freeze
@@ -16,9 +17,18 @@ module Elections
       def known(position) = changes.values.filter_map { |row| row[position] }
     end
 
+    Index = Data.define(:symbol, :upcoming, :last_date) do
+      def so_far(live)
+        last_day = upcoming.election.first_round
+        LiveQuotes::PeriodSoFar.new(change: upcoming.change, as_of: last_date, last_day: last_day, live: live)
+      end
+    end
+
     def self.build = new
 
     delegate :last_date, :upcoming, to: :result, allow_nil: true
+
+    def indexes = upcoming ? [Index.new(symbol: SYMBOL, upcoming: upcoming, last_date: last_date)] : []
 
     def tables
       around = by_year { |row| AROUND.map { |window| row.public_send(window) } }

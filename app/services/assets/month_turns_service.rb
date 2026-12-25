@@ -12,7 +12,8 @@ module Assets
     Sessions = Data.define(:count, :average, :rise_share, :total)
     # +label+ is a year, the first year of a decade, or nil for the whole history.
     Period = Data.define(:label, :turns, :others)
-    Result = Data.define(:last_date, :overall, :decades, :years)
+    # +last_date+ is that of the last finished month, and +as_of+ that of the newest close.
+    Result = Data.define(:last_date, :overall, :decades, :years, :as_of, :next_turn, :under_way)
 
     def initialize(symbol:, from: nil)
       @symbol = symbol
@@ -34,7 +35,13 @@ module Assets
       by_decade = @changes.group_by { |date, _| date.year.floor(-1) }
       Result.new(last_date: @changes.last.first, overall: period(nil, @changes),
                  decades: by_decade.map { |label, changes| period(label, changes) },
-                 years: by_year.map { |label, changes| period(label, changes) })
+                 years: by_year.map { |label, changes| period(label, changes) }, **newest_turn)
+    end
+
+    def newest_turn
+      as_of = @bars.last.first
+      turn = SessionWindow.month_turn(@symbol, as_of)
+      { as_of: as_of, next_turn: turn, under_way: turn&.under_way(@bars) }
     end
 
     def daily_changes(asset)
@@ -48,8 +55,8 @@ module Assets
 
     # The newest month is left out: only a bar of a later month tells which session was its last.
     def finished_months(asset)
-      bars = closes_since_last_hole(asset, from: @from && (@from - START_TOLERANCE_DAYS))
-      bars.slice_when { |(before, _), (after, _)| before.month != after.month }.to_a[...-1]
+      @bars = closes_since_last_hole(asset, from: @from && (@from - START_TOLERANCE_DAYS))
+      @bars.slice_when { |(before, _), (after, _)| before.month != after.month }.to_a[...-1]
     end
 
     def period(label, changes)

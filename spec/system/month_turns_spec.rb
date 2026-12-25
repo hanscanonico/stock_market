@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Turn of the month" do
+  include ActiveSupport::Testing::TimeHelpers
+
   def turn_sessions(sessions)
     sessions.group_by(&:beginning_of_month).values.flat_map { |month| [*month.first(3), month.last] }.drop(1)
   end
@@ -58,6 +60,17 @@ RSpec.describe "Turn of the month" do
       expect(page).to have_text("In the 2020s, it was +1.00% against 0.00%.")
       expect(page).to have_text("end to end, up to the end of December 2020. On average, a session around the turn did better than another one in 1 of 2 years.")
       expect(page).to have_css("link[rel=canonical][href$='/turn-of-the-month']", visible: :all)
+    end
+
+    it "gives the dates of the next turn, then what the index has done since it began", :aggregate_failures do
+      seed_prices("^GSPC")
+      travel_to(Time.utc(2026, 12, 22, 12)) { visit "/turn-of-the-month" }
+      expect(page).to have_text("The next turn of the month runs from Dec 31, 2026 to Jan 6, 2027.")
+
+      seed_asset_values(Asset.find_by!(symbol: "^GSPC"), Date.new(2026, 12, 22)..Date.new(2026, 12, 31)) { |date, _i| { close: date.day == 31 ? 102 : 100 } }
+      travel_to(Time.utc(2027, 1, 1, 12)) { visit "/turn-of-the-month" }
+      expect(page).to have_text("Turn of the month, from Dec 31, 2026 to Jan 6, 2027: +2.0%, at the close of Dec 31, 2026.")
+      expect(page).to have_no_text("The next turn of the month")
     end
 
     it "starts with the CAC 40 in French", :aggregate_failures do
