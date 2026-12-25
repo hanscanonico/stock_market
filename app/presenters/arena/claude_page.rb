@@ -75,6 +75,9 @@ module Arena
                                  .select { |page| page.decisions.any? }
     end
 
+    # Those that open the next rounds.
+    def models = StrategyRegistry.claude_models
+
     def guide = Article.find("ai-trading-agents")
 
     def slippage_range_bps

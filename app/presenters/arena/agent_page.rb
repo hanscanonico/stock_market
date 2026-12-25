@@ -96,6 +96,11 @@ module Arena
       @track_record ||= settled_rounds.order(started_on: :desc, id: :desc).limit(TRACK_RECORD_ROUNDS).to_a
     end
 
+    # { finished round => the Claude model that played it }, empty for the other agents.
+    def models
+      @models ||= decision_log? ? @agent.decisions.models_of(track_record) : {}
+    end
+
     # { ends_on => how many rounds were ranked together }
     def cohort_sizes
       @cohort_sizes ||= Round.status_settled.where(horizon: @agent.horizon, ends_on: track_record.map(&:ends_on))

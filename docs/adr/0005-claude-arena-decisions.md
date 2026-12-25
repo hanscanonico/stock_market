@@ -50,13 +50,20 @@ strategy that failed by returning nothing would liquidate on every outage.
 
 ## Consequences
 
-- The daily run makes at most 12 synchronous calls, sequentially, before any
+- The daily run makes at most 18 synchronous calls, sequentially, before any
   round is touched; a slow model delays the run but never holds a lock.
 - Claude entries are `house_only` in `Arena::StrategyRegistry`: the user agent
   form hides them and `Arena::Agent` rejects them for user-owned agents, so
   users cannot spend the owner's API budget.
-- The model id is read from the registry at build time, not stamped into agent
-  config: bumping a generation switches every Claude agent at once, mid-round
-  included. Each decision row records the model that made it.
+- The model id is read from the registry when a round opens. The round keeps it
+  to its end, read back from its first succeeded decision
+  (`Arena::Decision.models_of`), so a finished round is the result of one model.
+  A new generation therefore starts with the shortest rounds, which show within
+  days whether it answers, before the yearly ones open.
+- A model that never answered holds no round: put the older id back in the
+  registry and the next decision uses it. A model that is retired during a round
+  makes its calls fail until the round ends, which Sentry reports.
+- Claude Opus 5.6 refuses accounts with zero data retention: the API must be
+  allowed to keep requests for its usual 30 days. They hold market data only.
 - No refusal fallback is configured: a fallback model would break the
   controlled comparison. A refusal is just another failed decision.

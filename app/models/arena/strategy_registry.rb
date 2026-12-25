@@ -79,11 +79,11 @@ module Arena
       ),
       claude_sonnet: Entry.new(
         klass: Arena::Strategies::Claude, label: "Claude Sonnet",
-        fixed: { top_n: 5, model: "claude-sonnet-5-5" }, house_only: true
+        fixed: { top_n: 5, model: "claude-sonnet-5-6" }, house_only: true
       ),
       claude_opus: Entry.new(
         klass: Arena::Strategies::Claude, label: "Claude Opus",
-        fixed: { top_n: 5, model: "claude-opus-5-5" }, house_only: true
+        fixed: { top_n: 5, model: "claude-opus-5-6" }, house_only: true
       )
     }.freeze
 
@@ -128,6 +128,8 @@ module Arena
     def self.permitted_config
       REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq + Rulebook::FIELDS
     end
+
+    def self.claude_models = claude_keys.map { |key| fetch(key).fixed.fetch(:model) }
 
     def self.claude_keys
       REGISTRY.select { |_key, entry| entry.klass <= Arena::Strategies::Claude }.keys.map(&:to_s)

@@ -16,6 +16,9 @@
           <tr class="asset-table-row">
             <td class="font-mono">
               <%= link_to_if round.rank, l(round.started_on, format: :session), arena_finished_round_path(round.horizon, round.ends_on) %>
+              <% if agent_page.models[round] %>
+                <span class="block text-xs text-muted font-sans"><%= arena_model_name(agent_page.models[round]) %></span>
+              <% end %>
               <% unless round.whole? %>
                 <span class="block text-xs text-muted"><%= t("arena.record.partial") %></span>
               <% end %>

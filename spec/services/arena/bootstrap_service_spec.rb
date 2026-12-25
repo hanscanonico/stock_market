@@ -26,7 +26,7 @@ RSpec.describe Arena::BootstrapService do
     claude = Arena::Agent.where(strategy_key: %w[claude_haiku claude_sonnet claude_opus])
     expect(claude.count).to eq(18)
     expect(claude.pluck(:name)).to include("Claude Haiku", "Claude Sonnet", "Claude Opus")
-    expect(claude.find_by(slug: "claude-opus-two-months").strategy.model).to eq("claude-opus-5-5")
+    expect(claude.find_by(slug: "claude-opus-two-months").strategy.model).to eq("claude-opus-5-6")
   end
 
   it "saves no config, so house agents read their registry defaults live" do

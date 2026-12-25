@@ -72,7 +72,7 @@ RSpec.describe Arena::StrategyRegistry do
 
     it "gives each Claude agent its model as a fixed setting" do
       expect(described_class.fetch(:claude_opus)).to have_attributes(
-        klass: Arena::Strategies::Claude, params: {}, fixed: { top_n: 5, model: "claude-opus-5-5" }
+        klass: Arena::Strategies::Claude, params: {}, fixed: { top_n: 5, model: "claude-opus-5-6" }
       )
     end
   end

@@ -13,7 +13,7 @@ module Arena
     MAX_TOKENS = 16_000
     EFFORT = :medium # explicit and equal for every model; their defaults differ
     TIMEOUT_SECONDS = 120
-    MAX_RETRIES = 1 # up to 12 sequential calls must not stall the daily run
+    MAX_RETRIES = 1 # up to 18 sequential calls must not stall the daily run
 
     def initialize(agent:, as_of:, client: nil)
       @agent = agent
@@ -30,15 +30,23 @@ module Arena
     def decide
       brief = DecisionBriefService.call(agent: @agent, as_of: @as_of)
       attributes = { input_payload: brief.payload }
-      message = request(brief)
-      attributes[:input_tokens] = message.usage.input_tokens
-      attributes[:output_tokens] = message.usage.output_tokens
+      message = ask(brief, attributes)
+      message = ask(brief, attributes) if message.stop_reason == :schema_enforcement_failed # often right the next time
       persist(status: "succeeded", **attributes, **parse(message, brief))
     rescue AnthropicClient::MissingApiKeyError, Anthropic::Errors::APIError, ReplyError, JSON::ParserError => e
       raise AccountUnavailableError, "#{e.class}: #{e.message}" if AnthropicClient.account_failure?(e)
 
       report(e)
       persist(status: "failed", **attributes, error_message: "#{e.class}: #{e.message}".truncate(1000))
+    end
+
+    # Every reply is billed, one that is thrown away too.
+    def ask(brief, attributes)
+      request(brief).tap do |message|
+        %i[input_tokens output_tokens].each do |kind|
+          attributes[kind] = attributes[kind].to_i + message.usage.public_send(kind)
+        end
+      end
     end
 
     def request(brief)
@@ -55,7 +63,7 @@ module Arena
     def parse(message, brief)
       raise ReplyError, "stopped with #{message.stop_reason}" unless message.stop_reason == :end_turn
 
-      reply = JSON.parse(message.content.find { |block| block.type == :text }&.text.to_s)
+      reply = JSON.parse(message.content.rfind { |block| block.type == :text }&.text.to_s)
       raise ReplyError, "reply does not match the schema" unless conforms?(reply)
 
       picks, dropped = validate_picks(reply["picks"], brief)
@@ -104,8 +112,14 @@ module Arena
                                                as_of: @as_of.to_s })
     end
 
-    def model
-      @agent.strategy.model
+    def model = @model ||= model_of_the_round || @agent.strategy.model
+
+    # A round keeps the model that opened it, or its result would be that of two.
+    def model_of_the_round
+      return if @agent.opens_round_on?(@as_of)
+
+      round = @agent.current_round
+      @agent.decisions.models_of([round])[round]
     end
 
     def client

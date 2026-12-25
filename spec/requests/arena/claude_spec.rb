@@ -31,6 +31,16 @@ RSpec.describe "Arena Claude page" do
       expect(html.css("tbody th").map { |row| row.text.squish }).to eq(["Claude Opus 1 Week", "Random Monkey 1 Week"])
     end
 
+    it "names the versions that open the next rounds" do
+      get "/alpha-arena/claude"
+
+      expect(html.css(".arena-rulebook li").map(&:text)).to include(
+        "Each round is played to its end by one version of the model. Rounds that start now are played by " \
+        "Claude Haiku 5.5, Claude Sonnet 5.6, and Claude Opus 5.6. The results count every version, and an agent's " \
+        "page names the one that played each round."
+      )
+    end
+
     it "answers in French" do
       get "/fr/alpha-arena/claude"
 
