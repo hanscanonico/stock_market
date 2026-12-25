@@ -5,10 +5,10 @@ require "rails_helper"
 RSpec.describe "The cards that lead into an account" do
   include ActiveJob::TestHelper
 
-  def sign_in_as(user)
+  def sign_in_as(user, password: "password123")
     visit new_user_session_path
     fill_in "Email", with: user.email
-    fill_in "Password", with: "password123"
+    fill_in "Password", with: password
     within("main") { click_button "Sign in" }
   end
 
@@ -28,6 +28,9 @@ RSpec.describe "The cards that lead into an account" do
 
   it "tells those it keeps out how to get in", :aggregate_failures do
     driven_by(:rack_test)
+    sign_in_as(create(:user), password: "not-the-password")
+    expect(page).to have_text("Wrong email or password.")
+
     sign_in_as(create(:user, locked_at: Time.current))
     expect(page).to have_text("Your account is locked after too many failed attempts. Open the link we emailed you, or try again later.")
 
@@ -50,6 +53,8 @@ RSpec.describe "The cards that lead into an account" do
   context "with a member whose link no longer works, on a small phone in French", :js do
     after { clear_emulated_width }
 
+    def cut_words(button) = button.evaluate_script("this.scrollWidth - this.clientWidth")
+
     it "leads back to the account rather than to the sign-in card", :aggregate_failures do
       accept_cookie_consent
       login_as(create(:user, locale: :fr), scope: :user)
@@ -57,6 +62,7 @@ RSpec.describe "The cards that lead into an account" do
       visit edit_user_password_path(reset_password_token: "old")
       expect(page).to have_css("h1", text: "Réinitialiser votre mot de passe").and have_button("Recevoir un lien")
       expect(page_overflow).to eq(0)
+      expect(cut_words(find_button("Recevoir un lien"))).to eq(0)
 
       click_link "← Retour à votre compte"
       expect(page).to have_css("h1", text: "Votre compte")

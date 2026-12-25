@@ -892,7 +892,7 @@ fr:
         title: "Créer un compte gratuit"
         subtitle: "Avec des favoris, des alertes par e-mail et des screeners enregistrés"
         sign_up_button: "S'inscrire"
-        have_account: "Vous avez déjà un compte ?"
+        have_account: "Vous avez déjà un compte ?"
         sign_in: "Se connecter"
         what_next: "Nous vous enverrons un lien pour confirmer votre adresse."
       edit:

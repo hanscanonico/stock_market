@@ -1314,8 +1314,8 @@ en:
       new:
         title: "Unlock your account"
         subtitle:
-          one: "Too many failed attempts lock an account for an hour. We'll email you a link that opens it at once."
-          other: "Too many failed attempts lock an account for %{count} hours. We'll email you a link that opens it at once."
+          one: "Too many failed attempts lock an account for an hour. We'll email you a link that unlocks it at once."
+          other: "Too many failed attempts lock an account for %{count} hours. We'll email you a link that unlocks it at once."
     shared:
       new_password: "New password"
       password_hint: "At least %{length} characters"
