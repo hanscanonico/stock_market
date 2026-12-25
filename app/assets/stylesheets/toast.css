@@ -48,7 +48,7 @@
 }
 
 .toast-warning {
-  background-color: var(--premium);
+  background-color: var(--premium-strong);
 }
 
 .toast span {

@@ -148,7 +148,7 @@
 .text-muted     { color: var(--ink-muted); }
 .text-success   { color: var(--positive); }
 .text-error     { color: var(--negative); }
-.text-warning   { color: var(--premium); }
+.text-warning   { color: var(--premium-strong); }
 
 .bg-accent    { background-color: var(--accent); }
 .bg-secondary { background-color: var(--paper); }
