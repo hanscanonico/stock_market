@@ -6,6 +6,8 @@ module Assets
 
     belongs_to :asset, counter_cache: :asset_values_count
 
+    %i[open high low close].each { |field| attribute field, PriceType.new }
+
     after_commit :update_asset_cache, on: [:create, :update]
 
     validates :date, presence: true

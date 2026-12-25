@@ -49,6 +49,10 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
   close, as Yahoo sometimes sends an index bar with only its close. A high or low
   that leaves out the open or the close is widened to hold them, as Yahoo's close
   for a thin future (`CT=F`, `KC=F`) or a currency pair can sit outside its range.
+- **Prices under one unit** (added 2026-12-25). `Assets::PriceType` keeps four decimals from one unit up and six
+  significant digits below. Four decimals everywhere hid whole days: a coin at $0.0032 can't move by less than 3%
+  that way, and the site gave USTC-USD 0.00% on a day it rose 2.85%. The columns have no scale of their own. A
+  revision is then more than a ten-thousandth of such a price.
 - **A close from the quote** (added 2026-12-23). Yahoo can send a finished session's bar with its open, high, low
   and volume but no close, for a day or two and for every US share at once (2026-12-15 and 2026-12-22). Its last
   regular price, in the same answer, is then the close, if it is dated that session and within 2% of the day's

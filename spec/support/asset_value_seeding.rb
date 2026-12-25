@@ -3,6 +3,8 @@
 # One insert instead of a FactoryBot loop, then fixes the counter and price caches callbacks would keep.
 # The block may override OHLCV (not date/asset_id); high/low are clamped around open/close like the factory.
 module AssetValueSeeding
+  PRICE_FIELDS = %i[open high low close].freeze
+
   def seed_asset_values(asset, dates)
     now = Time.current.utc.iso8601(6)
     rows = dates.each_with_index.map do |date, i|
@@ -31,6 +33,8 @@ module AssetValueSeeding
 
   # About twice as fast as insert_all, which casts and quotes every value in Ruby.
   def insert_values(rows)
+    price = Assets::PriceType.new
+    rows = rows.map { |row| row.merge(row.slice(*PRICE_FIELDS).transform_values { price.cast(it) }) }
     columns = rows.first.keys.join(", ")
     Assets::Value.connection.exec_update(<<~SQL.squish, "Seed", [JSON.generate(rows)])
       INSERT INTO asset_values (#{columns})
