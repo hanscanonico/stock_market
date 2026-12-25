@@ -20,7 +20,7 @@ RSpec.describe "Asset Show Charts", :js do
 
     expect(page).to have_css("button[aria-pressed=true]", text: I18n.t("shared.chart.line"))
     expect(page).to have_css("button[aria-pressed=false]", text: I18n.t("shared.chart.candles"))
-    expect(page).to have_no_button(I18n.t("shared.chart.reset_zoom"))
+    expect(page).to have_no_button(I18n.t("shared.chart.zoom.reset"))
 
     expect(page).to have_no_css(".indicator", visible: :all)
   end

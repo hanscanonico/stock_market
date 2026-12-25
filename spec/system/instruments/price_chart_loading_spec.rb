@@ -143,6 +143,16 @@ RSpec.describe "Instrument price chart loading", :js do
       expect(page).to have_css("#indicator_rsi .indicator-chip").and have_no_css("#indicator_rsi canvas")
     end
 
+    it "forgets on the way back that the chart was zoomed", :aggregate_failures do
+      visit instrument_path(symbol: stock.symbol)
+      price_chart_id
+      read_price_chart("[chart.zoomScale('x', { min: 10, max: 40 }), chart.options.plugins.zoom.zoom.onZoomComplete()]")
+      expect(page).to have_button("Reset zoom")
+
+      leave_and_come_back { block_chart_requests }
+      expect(page).to have_css(".chart-status.is-error", wait: 10).and have_no_button("Reset zoom")
+    end
+
     it "replaces the loading status with an error message" do
       block_chart_requests
       visit instrument_path(symbol: stock.symbol)

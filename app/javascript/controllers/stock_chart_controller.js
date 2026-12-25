@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { fullDates } from "chart_calendar"
 import { candles, showCandles } from "chart_candles"
 import { loadChartJs } from "chart_js_loader"
 
@@ -27,7 +28,10 @@ const hasCandles = ({ datasets }) => Boolean(datasets.find(({ overlay }) => !ove
 const known = (price) => price === undefined ? null : Number(price)
 
 export default class extends Controller {
-  static targets = ["canvas", "status", "livePoint", "reset", "type", "candleStatus", "candleNote", "candleSpan"]
+  static targets = [
+    "canvas", "status", "livePoint", "type", "candleStatus", "candleNote", "candleSpan",
+    "zoom", "howToZoom", "zoomedIn", "daysInView"
+  ]
   static values = {
     data: Object,
     url: String,
@@ -48,6 +52,7 @@ export default class extends Controller {
     this.#choose(this.candlesUrlValue && keptType())
     this.#say(null)
     this.#noteSpan(null)
+    this.#sayZoom()
     this.#showStatus(this.loadingMessageValue)
     const request = this.#dataRequest = new AbortController()
     const [chartJsLoaded, data] = await Promise.all([loadChartJs(), this.#loadData(request.signal)])
@@ -74,6 +79,7 @@ export default class extends Controller {
     this.createChart(data)
     this.#endWithLivePoint()
     this.#drawOverlays()
+    this.#sayZoom()
     if (this.hasStatusTarget) this.statusTarget.hidden = true
     window.dispatchEvent(new CustomEvent("price-chart:ready"))
     // Candles chosen before the chart was there.
@@ -137,8 +143,21 @@ export default class extends Controller {
 
   #announceZoom() {
     const { min, max } = this.chart.scales.x
-    if (this.hasResetTarget) this.resetTarget.hidden = !this.chart.isZoomedOrPanned()
+    this.#sayZoom()
     window.dispatchEvent(new CustomEvent("price-chart:zoom", { detail: { min, max } }))
+  }
+
+  // Without its plugin, a chart can't zoom.
+  #sayZoom() {
+    if (!this.hasZoomTarget) return
+
+    const zoomed = this.chart?.isZoomedOrPanned?.()
+    this.howToZoomTarget.hidden = zoomed !== false
+    this.zoomedInTarget.hidden = !zoomed
+    if (!zoomed) return
+
+    const { data: { labels }, scales: { x } } = this.chart
+    this.daysInViewTarget.textContent = fullDates(labels[x.min], labels[x.max])
   }
 
   livePointTargetConnected() {
@@ -256,7 +275,7 @@ export default class extends Controller {
     if (!this.chart) return
 
     // The button is about to go, and the keyboard's place on the page would go with it.
-    if (document.activeElement === this.resetTarget) this.element.querySelector("[aria-pressed=true], [aria-current]")?.focus()
+    if (this.zoomTarget.contains(document.activeElement)) this.zoomTarget.focus()
     this.chart.resetZoom()
     window.dispatchEvent(new CustomEvent("price-chart:zoom-reset"))
   }
