@@ -81,7 +81,7 @@ en:
         members: "Companies whose business is in China and whose shares trade in New York, in dollars."
       artificial_intelligence:
         name: "AI stocks"
-        members: "Companies that sell what artificial intelligence runs on: chips, memory, servers, networks and data centers, or the models and software themselves."
+        members: "Companies that sell what artificial intelligence runs on: chips, memory, servers, networks and data centers, or that build the models and the software themselves."
       software:
         name: "Software stocks"
         members: "Companies that sell software, most often by subscription, to businesses or to the public."
@@ -108,7 +108,7 @@ en:
         members: "Chains of shops and websites that sell food, clothes, tools, cars and everything else."
       food_and_drinks:
         name: "Food and beverage stocks"
-        members: "Makers of food and drinks, from soft drinks and snacks to beer and spirits."
+        members: "Makers of food and drinks, from soft drinks and snacks to beer and spirits, and companies that trade and process crops."
       clothing_and_shoes:
         name: "Clothing and shoe stocks"
         members: "Brands of clothes, shoes and bags."
@@ -120,4 +120,4 @@ en:
         members: "Owners of casinos in the US and in Asia, and companies that take sports bets online."
       metals:
         name: "Metal and mining stocks"
-        members: "Producers of steel, copper, iron ore, lithium and rare earths. Gold and silver miners have a group of their own."
+        members: "Producers of steel, copper, iron ore, lithium, titanium and rare earths. Gold and silver miners have a group of their own."

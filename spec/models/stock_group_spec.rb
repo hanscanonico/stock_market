@@ -15,13 +15,12 @@ RSpec.describe StockGroup do
   end
 
   it "names and describes each group in both languages", :aggregate_failures do
-    %i[en fr].each do |locale|
-      I18n.with_locale(locale) do
-        texts = described_class.all.flat_map { |group| [group.name, group.members] }
-        expect(texts.uniq.size).to eq(described_class.all.size * 2)
-        expect(texts.grep(/translation missing/i)).to be_empty
-      end
+    texts = %i[en fr].flat_map do |locale|
+      I18n.with_locale(locale) { described_class.all.flat_map { |group| [group.name, group.members] } }
     end
+
+    expect(texts.uniq.size).to eq(described_class.all.size * 4)
+    expect(texts.grep(/translation missing/i)).to be_empty
   end
 
   it "holds no more stocks than a list of live prices follows" do
