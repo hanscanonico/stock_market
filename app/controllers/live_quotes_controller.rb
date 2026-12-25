@@ -145,6 +145,11 @@ class LiveQuotesController < ApplicationController
     @page.now ? answer_with(@page.now) : head(:no_content)
   end
 
+  def currency_returns
+    @page = CurrencyReturns::Page.build(currency: params.expect(:currency), period: params[:period])
+    @page.now ? answer_with(@page.now) : head(:no_content)
+  end
+
   def performers
     @page = Performers::IndexPage.build
     @page.now ? answer_with(@page.now) : head(:no_content)

@@ -1,0 +1,13 @@
+<%# locals: (page:) %>
+<% inside = t("currency_returns.in.#{page.currency}") %>
+<p class="text-muted text-sm mt-3"><%= group_prices_note(page) %> <%= live_rate_note(page) %></p>
+<p class="mt-4">
+  <%= t("currency_returns.summary.#{page.period}", year: page.year, dollar: dollar_move(page)) %>
+  <%= t("currency_returns.median", count: page.compared, in: inside,
+                                   median: group_percent(page.median, page.period),
+                                   dollars: group_percent(page.dollar_median, page.period)) %>
+  <% if page.dollar_direction != :steady %>
+    <%= t("currency_returns.turned.#{page.dollar_direction}", count: page.turned, in: inside) %>
+  <% end %>
+  <% if page.now %><%= t("sectors.compared_at_close", date: l(page.session_date, format: :session)) %><% end %>
+</p>

@@ -27,10 +27,17 @@ module CurrencyReturns
     def chosen_period = (period unless period == PERIODS.first)
     def year = (session_date || Date.current).year
 
-    # Best first over the chosen period, then the stocks without a price at its start.
-    def rows
-      result.rows.sort_by { |row| row.returns[period] ? [0, -row.returns[period].converted] : [1, 0] }
+    # In the order of the last closes, so that no row moves under a reader's eyes as prices come.
+    def rows = now ? ranked.map { |row| now.carried(row) } : ranked
+
+    def now
+      return @now if defined?(@now)
+
+      @now = PricesNow.build(rows: ranked, currency: code, closing_rate: rate, session_date: session_date)
     end
+
+    # Rates move at night, while every stock still stands at its close and at the rate of that day.
+    def current_rate = (now.quoted_rate if now && ranked.any? { |row| now.price_of(row.symbol) })
 
     def compared = changes.size
     def median = Median.of(changes.map(&:converted))
@@ -47,6 +54,12 @@ module CurrencyReturns
     private
 
     def result = @result ||= Assets::CurrencyReturnsService.call(currency: code)
+
+    # Best first over the chosen period, then the stocks without a price at its start.
+    def ranked
+      @ranked ||= result.rows.sort_by { |row| row.returns[period] ? [0, -row.returns[period].converted] : [1, 0] }
+    end
+
     def changes = @changes ||= result.rows.filter_map { |row| row.returns[period] }
     def shown(change) = change.round(PRECISIONS.fetch(period))
   end

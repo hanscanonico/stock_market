@@ -57,6 +57,7 @@ fr:
         one: "L'une d'entre elles a progressé en dollars américains, mais reculé %{in}."
         other: "%{count} d'entre elles ont progressé en dollars américains, mais reculé %{in}."
     dollars: "%{percent} en $"
+    rate_now: "Les cours actuels sont convertis au taux actuel : un dollar américain vaut %{rate}."
     method: "Le petit chiffre sous chaque performance est la performance en dollars américains. Ce sont les actions américaines qui ont représenté le plus d'argent échangé depuis trois mois. Les cours de clôture sont convertis au taux de change du même jour. À la dernière clôture, un dollar américain valait %{rate}. Dividendes compris, comme s'ils étaient réinvestis, hors frais, impôts et coût de change du courtier. Les chiffres sur 5 ans sont cumulés, pas annuels. Un tiret signifie qu'il nous manque le cours du début de la période."
     reading: "Ces actions sont cotées en dollars américains\u00a0: un dollar plus fort ajoute à leur performance dans une autre devise, un dollar plus faible en retire. La liste est celle d'aujourd'hui\u00a0: les actions qui ont bien marché s'échangent davantage, si bien que le passé paraît meilleur ici qu'il ne l'a été."
     currencies: "Devise"

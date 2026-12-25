@@ -96,6 +96,28 @@ RSpec.describe "US stocks in a currency" do
     end
   end
 
+  context "with live prices, on a phone", :js do
+    include_context "with live quotes"
+
+    it "keeps the price beside the name and each return under its period", :aggregate_failures do
+      publish(live_quote("NVDA", price: 63.0, previous_close: 60.0))
+      emulate_width(320)
+      visit "/us-stocks-in-euros"
+
+      expect(page).to have_css(".currency-returns tbody tr:first-child .asset-table-price", text: "€63.00")
+      expect(page.evaluate_script(<<~JS)).to eq([true, true])
+        (() => {
+          const box = selector => [...document.querySelectorAll(`.currency-returns ${selector}`)].map(cell => cell.getBoundingClientRect())
+          const [name, price] = box("tbody tr:first-child :is(.asset-table-name, .asset-table-price)")
+          const periods = box("th[aria-sort], th:not([class])").map(cell => cell.left)
+          return [price.top < name.bottom, JSON.stringify(periods) === JSON.stringify(box("tbody tr:first-child .asset-table-change").map(cell => cell.left))]
+        })()
+      JS
+    ensure
+      clear_emulated_width
+    end
+  end
+
   it "fits a 320 px phone, price and three periods in view", :aggregate_failures, :js do
     emulate_width(320)
     visit "/us-stocks-in-canadian-dollars"

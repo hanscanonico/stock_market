@@ -98,6 +98,7 @@ Rails.application.routes.draw do
                                       constraints: { year: /\d{4}/, part: /0[1-9]|1[0-2]|q[1-4]/ },
                                       defaults: { format: :turbo_stream }
     get "live-markets/best-performing-stocks", to: "live_quotes#performers", as: :live_performers, defaults: { format: :turbo_stream }
+    get "live-markets/us-stocks-in-:currency", to: "live_quotes#currency_returns", as: :live_currency_returns, defaults: { format: :turbo_stream }
     get "live-markets/:group", to: "live_quotes#group_returns", as: :live_group_returns, defaults: { format: :turbo_stream },
                                constraints: { group: /[a-z][a-z0-9-]+/ }
     get "live-current-markets", to: "live_quotes#current_markets", as: :live_current_markets, defaults: { format: :turbo_stream }
