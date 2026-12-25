@@ -6,10 +6,11 @@ RSpec.describe IndicatorAlerts::ConditionChart do
   let(:asset) { create(:stock) }
   let(:last_day) { Date.new(2026, 12, 22) }
   let(:closes) { 101 }
+  let(:first_close) { 100 }
 
-  # From 100 up by one a day.
+  # Up by one a day.
   before do
-    seed_asset_values(asset, (0...closes).map { |ago| last_day - ago }.reverse) { |_date, i| { close: 100 + i } }
+    seed_asset_values(asset, (0...closes).map { |ago| last_day - ago }.reverse) { |_date, i| { close: first_close + i } }
     asset.refresh_price_cache!
   end
 
@@ -40,9 +41,10 @@ RSpec.describe IndicatorAlerts::ConditionChart do
   end
 
   it "takes days in a row for one stretch, and gives no width to a day alone" do
-    met_on = [90, 80, 79, 78].map { |ago| last_day - ago }
+    met_on = [90, 88, 80, 79, 78].map { |ago| last_day - ago }
 
-    expect(chart(met_on: met_on).runs.map(&:to_h)).to eq([{ from: 30.0, width: 0.0 }, { from: 60.0, width: 6.0 }])
+    expect(chart(met_on: met_on).runs.map(&:to_h))
+      .to eq([{ from: 30.0, width: 0.0 }, { from: 36.0, width: 0.0 }, { from: 60.0, width: 6.0 }])
   end
 
   it "reads each day", :aggregate_failures do
@@ -50,6 +52,14 @@ RSpec.describe IndicatorAlerts::ConditionChart do
 
     expect(days.first.to_h).to include(date: last_day - 100, across: 0.0, close: 100.0, sides: { side("sma", 5) => nil }, met: false)
     expect(days.last.to_h).to include(date: last_day, across: 100.0, close: 200.0, sides: { side("sma", 5) => 198.0 }, met: true)
+  end
+
+  context "with a price in the tens of thousands" do
+    let(:first_close) { 90_000 }
+
+    it "still draws the number at the foot of the indicator's pane" do
+      expect(chart(side("rsi", 5), threshold: 30).panes.last.level).to eq(100.0)
+    end
   end
 
   context "with fewer closes than the indicator needs" do
