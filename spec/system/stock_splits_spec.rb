@@ -51,12 +51,12 @@ RSpec.describe "Stock splits" do
     end
   end
 
-  it "gives a change that rounds to zero no minus sign", :aggregate_failures do
+  it "gives a change that rounds to zero no sign, arrow or colour" do
     stock_split("FLAT", Date.new(2026, 6, 12), 10, price_now: 100)
     stock_split("DOWN", Date.new(2026, 5, 12), 10, price_now: 99.97)
     visit stock_splits_path
 
-    expect(all("td.asset-table-change").map { |cell| cell.text.squish }).to eq(["▲ +0.0%", "▲ +0.0%"])
+    expect(all("td.asset-table-change .unchanged").map { |change| change.text.squish }).to eq(["0.0%", "0.0%"])
   end
 
   it "says so before the first prices" do

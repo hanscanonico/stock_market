@@ -1,3 +1,3 @@
-<span class="<%= change >= 0 ? "positive" : "negative" %>">
-  <%= change >= 0 ? "▲" : "▼" %> <%= signed_percent(change) %>
+<span class="<%= change_direction(change) %>">
+  <%= change_arrow(change) %> <%= signed_percent(change) %>
 </span>

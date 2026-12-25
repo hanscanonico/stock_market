@@ -48,10 +48,10 @@ RSpec.describe InstrumentPricesHelper do
       .to eq([["unchanged", nil], ["unchanged", nil], ["positive", "▲"], ["negative", "▼"]])
   end
 
-  it "signs a percentage and keeps its decimals, zero counting as a rise" do
+  it "signs a percentage and keeps its decimals, with no sign on zero", :aggregate_failures do
     changes = ["1.5", "-0.55", "0", "-0.03"].map { |change| BigDecimal(change) }
 
-    expect(changes.map { |change| helper.signed_percent(change) }).to eq(%w[+1.5% -0.55% +0.0% -0.03%])
-    expect(helper.signed_percent(changes.last.round(1))).to eq("+0.0%")
+    expect(changes.map { |change| helper.signed_percent(change) }).to eq(%w[+1.5% -0.55% 0.0% -0.03%])
+    expect(helper.signed_percent(changes.last.round(1))).to eq("0.0%")
   end
 end
