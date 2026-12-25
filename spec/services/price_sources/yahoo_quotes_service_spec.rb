@@ -296,6 +296,16 @@ RSpec.describe PriceSources::YahooQuotesService do
     end
   end
 
+  it "ends a short session in Paris at the hour the pages give", :aggregate_failures do
+    ParisSession::EARLY_CLOSES.each do |day|
+      session = ParisSession.new(day)
+      hours = { "start" => session.opens_at.to_i, "end" => (session.opens_at + 8.5.hours).to_i }
+      answer("MC.PA" => meta.merge("exchangeTimezoneName" => "Europe/Paris", "currentTradingPeriod" => { "regular" => hours }))
+
+      expect(quotes("MC.PA").sole.closes_at).to eq(session.closes_at)
+    end
+  end
+
   it "keeps gold open all day while New York's shares have a short one", :aggregate_failures do
     hours = { "pre" => [5, 14.5], "regular" => [14.5, 18], "post" => [18, 28 + (59 / 60.0)] }
     periods = hours.transform_values { |ends| %w[start end].zip(ends.map { (Time.utc(2026, 12, 24) + it.hours).to_i }).to_h }

@@ -53,6 +53,14 @@ RSpec.describe "Periods under way at the current prices" do
                                                   "Year-end rally, from Dec 24, 2026 to Jan 5, 2027: +26.0%, at the current price."])
     end
 
+    it "counts the last session of a month in it" do
+      seed(last: Date.new(2026, 12, 30))
+      travel_to(Time.utc(2026, 12, 31, 17))
+      quote(126.0)
+
+      expect(refreshed("calendar_months").sole).to start_with("December 2026: +26.0%, at the current price.")
+    end
+
     it "starts the rally with its first session, from the close before it", :aggregate_failures do
       seed(last: Date.new(2026, 12, 23))
       expect(shown("/returns-by-month")).to eq("December 2026: +20.0%, at the close of Dec 23, 2026.")
