@@ -28,7 +28,9 @@ many requests could get the server refused.
 - **The page asks, the cache answers, a job fetches.** An open page asks our server every 15 seconds. The
   controller renders the last quote from the cache, and asks `RefreshLiveQuotesJob` for one when it is over
   10 seconds old. The native HTTP library stays out of the web process (ADR 0010). With nobody looking,
-  nothing is fetched, except for price alerts (ADR 0030).
+  nothing is fetched, except for price alerts (ADR 0030) and the main markets.
+- **The main markets are always at hand**: those of the strip above the home page, in both languages, are asked for every
+  five minutes in one list. Most visits are the first in half an hour, and the front page would open on the last closes.
 - **The day's change is measured from the last session's close.** The source's `chartPreviousClose` is two sessions
   old for about one index in three, the S&P 500 included. Its `fulldayPrice` less `fulldayChange` is exact, as
   long as both describe the session: for shares they follow the extended hours, and for coins the last 24 hours.
