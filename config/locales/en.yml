@@ -124,6 +124,7 @@ en:
           alerts:
             one: "%{count} active alert, on a price or an indicator"
             other: "%{count} active alerts, on a price or an indicator"
+          notifications: "Alerts by email, and as notifications on your phone and computer"
           screener:
             one: "%{count} free screener scan per day"
             other: "%{count} free screener scans per day"

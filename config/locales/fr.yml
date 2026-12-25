@@ -163,6 +163,7 @@ fr:
           alerts:
             one: "%{count} alerte active, sur un prix ou un indicateur"
             other: "%{count} alertes actives, sur un prix ou un indicateur"
+          notifications: "Alertes par e-mail, et en notification sur téléphone et ordinateur"
           screener:
             one: "%{count} scan gratuit du Screener par jour"
             other: "%{count} scans gratuits du Screener par jour"
