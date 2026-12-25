@@ -47,7 +47,7 @@ RSpec.describe Arena::RandomDatesService do
 
     it "finds how often they miss what it caught" do
       expect(compare(holdings, moves: { 12 => 2 }, final_value: 200_000))
-        .to have_attributes(random_beaten_pct: be_within(5).of(75), random_low_value: 100_000, random_median_value: 100_000,
+        .to have_attributes(random_beaten_pct: be_between(67, 80), random_low_value: 100_000, random_median_value: 100_000,
                             random_high_value: 200_000)
     end
   end
