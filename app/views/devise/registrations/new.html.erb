@@ -9,8 +9,7 @@
       <p class="auth-divider"><span><%= t("account.google.divider") %></span></p>
     <% end %>
 
-    <%= render "shared/form_errors", record: resource, fields: %i[email password password_confirmation] %>
-    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
+    <%= form_with_errors(model: resource, scope: resource_name, url: registration_path(resource_name), class: "auth-form") do |f| %>
       <%= hidden_field_tag SignupBotTrap::STAMP_PARAM, signup_form_stamp %>
       <div class="auth-honeypot" aria-hidden="true">
         <%= label_tag SignupBotTrap::HONEYPOT_PARAM, "Website" %>
@@ -19,7 +18,7 @@
 
       <div class="form-group">
         <%= f.label :email, class: "form-label" %>
-        <%= f.email_field :email, autofocus: resource.errors.empty?, autocomplete: "email", class: "form-input", placeholder: t("devise.shared.placeholders.email") %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input", placeholder: t("devise.shared.placeholders.email") %>
       </div>
 
       <div class="form-group">

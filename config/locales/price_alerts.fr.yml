@@ -73,5 +73,3 @@ fr:
               greater_than: "Choisissez un prix supérieur à zéro"
               invalid: "Ce prix est trop grand"
               already_there: "Choisissez un prix au-dessus ou en dessous du prix actuel. Un actif qui n'a pas encore de prix ne peut pas avoir d'alerte."
-            base:
-              alert_quota_exceeded: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause, supprimez-la ou passez à Pro."

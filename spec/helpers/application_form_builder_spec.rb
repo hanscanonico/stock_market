@@ -24,14 +24,15 @@ RSpec.describe ApplicationFormBuilder do
     expect(form.find("select + p").text).to eq("Choose an asset")
   end
 
-  it "puts the cursor in the first refused field only" do
-    form = fields_of(refused) { |f| f.select(:asset_id, []) + f.number_field(:price) }
+  it "moves the cursor to the first refused field", :aggregate_failures do
+    fields = ->(f) { f.text_field(:scale_on, autofocus: true) + f.select(:asset_id, []) + f.number_field(:price, autofocus: true) }
 
-    expect(form.all("[autofocus]").pluck(:name)).to eq(["price_alert[asset_id]"])
+    expect(fields_of(refused, &fields).all("[autofocus]").pluck(:name)).to eq(["price_alert[asset_id]"])
+    expect(fields_of(PriceAlert.new, &fields).all("[autofocus]").pluck(:name)).to eq(%w[price_alert[scale_on] price_alert[price]])
   end
 
   it "leaves the other fields and the labels alone" do
-    fields = ->(f) { f.label(:price) + f.text_field(:scale_on, class: "form-input", autofocus: true) }
+    fields = ->(f) { f.label(:price) + f.text_field(:scale_on, class: "form-input") }
 
     expect(fields_of(refused, &fields).native.at_css("form").inner_html)
       .to eq(fields_of(PriceAlert.new, &fields).native.at_css("form").inner_html)

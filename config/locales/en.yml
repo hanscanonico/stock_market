@@ -1550,7 +1550,6 @@ en:
             base:
               ambiguous_right_branch: "The comparison takes a number or an indicator, not both"
               missing_right_branch: "The comparison needs a number or an indicator"
-              alert_quota_exceeded: "The free plan has one active alert, and yours is in use. Pause or delete it, or upgrade to Pro."
         saved_screener:
           attributes:
             indicator_kind:
@@ -1618,4 +1617,7 @@ en:
 
   errors:
     messages:
+      alert_quota_exceeded:
+        one: "The free plan has one active alert, and yours is in use. Pause or delete it, or upgrade to Pro."
+        other: "The free plan has %{count} active alerts, and yours are in use. Pause or delete one, or upgrade to Pro."
       period_out_of_range: "must be a whole number between %{min} and %{max} for this indicator"

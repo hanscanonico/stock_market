@@ -12,15 +12,7 @@
   <h1 class="text-2xl font-bold mb-2"><%= t("arena.backtests.new.title") %></h1>
   <p class="text-muted mb-6"><%= t("arena.backtests.new.intro") %></p>
 
-  <% if @form.errors.any? %>
-    <div class="alert alert-error mb-4">
-      <ul class="m-0">
-        <% @form.errors.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
-    </div>
-  <% end %>
+  <%= render "shared/form_errors", messages: @form.errors %>
   <% if @form.upgrade_for_more? %>
     <div class="mb-4">
       <%= render "shared/gate_notice", type: :upgrade,

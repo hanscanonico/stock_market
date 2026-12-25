@@ -73,5 +73,3 @@ en:
               greater_than: "Choose a price above zero"
               invalid: "This price is too large"
               already_there: "Choose a price above or below the current one. If this asset has no price yet, it can't have an alert."
-            base:
-              alert_quota_exceeded: "The free plan has one active alert, and yours is in use. Pause or delete it, or upgrade to Pro."

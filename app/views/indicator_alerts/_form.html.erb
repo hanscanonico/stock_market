@@ -1,9 +1,5 @@
 <%# locals: (indicator_alert:, preview:, alertable_configs:) %>
-<%= render "shared/form_errors", record: indicator_alert, fields: %i[
-      asset indicator_kind period comparator compare_kind threshold compare_period cooldown_hours
-    ] %>
-
-<%= form_with model: indicator_alert, class: "panel alert-form", data: {
+<%= form_with_errors model: indicator_alert, class: "panel alert-form", data: {
       controller: "indicator-alert form-preview",
       form_preview_url_value: preview_indicator_alerts_path,
       form_preview_left_out_value: alert_fields_beside_the_condition,

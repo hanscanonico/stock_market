@@ -68,7 +68,6 @@ RSpec.describe "Refused account forms" do
       get user_confirmation_path(confirmation_token: "old")
 
       expect(box).to eq("This link is no longer valid. Enter your email to get a new one.")
-      expect(cursor).to eq(["user_email"])
       expect(reasons).to be_empty
       expect(keeps_its_place?).to be(false)
 

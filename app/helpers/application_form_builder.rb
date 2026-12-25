@@ -12,30 +12,37 @@ class ApplicationFormBuilder < ActionView::Helpers::FormBuilder
     with_reasons(attribute, html_options) { |marked| super(attribute, choices, options, marked, &) }
   end
 
+  def errors = object.try(:errors)&.objects.to_a
+
+  # Those that no field drawn so far has said.
+  def unsaid_errors = errors - said
+
   private
 
+  def said = @said ||= []
+
+  # The cursor goes to the first refused field, wherever the form puts it otherwise.
   def with_reasons(attribute, options)
-    reasons = reasons_against(attribute)
+    options = options.except(:autofocus) if errors.any?
+    reasons = errors_on(attribute)
     return yield(options) if reasons.empty?
 
+    options = options.merge(autofocus: said.empty?)
+    said.concat(reasons)
     id = field_id(attribute, :error)
-    text = @template.safe_join(reasons, @template.tag.br)
+    text = @template.safe_join(reasons.map(&:full_message), @template.tag.br)
     @template.safe_join([yield(marked(options, id)), @template.tag.p(text, id: id, class: "form-error")])
   end
 
   # An asset left out is an error on "asset", for a field named "asset_id".
-  def reasons_against(attribute)
-    errors = object.try(:errors)
-    return [] if errors.blank?
-
-    [attribute.to_s, attribute.to_s.delete_suffix("_id")].uniq.flat_map { errors.full_messages_for(it) }
+  def errors_on(attribute)
+    names = [attribute.to_s, attribute.to_s.delete_suffix("_id")]
+    errors.select { |error| names.include?(error.attribute.to_s) }
   end
 
   def marked(options, reason_id)
-    first = !@refused_one
-    @refused_one = true
     aria = options.fetch(:aria, {})
-    options.merge(class: [options[:class], "is-invalid"], autofocus: options[:autofocus] || first,
+    options.merge(class: [options[:class], "is-invalid"],
                   aria: { **aria, invalid: true, describedby: [reason_id, aria[:describedby]] })
   end
 end

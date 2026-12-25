@@ -150,6 +150,6 @@ class PriceAlert < ApplicationRecord
   def below_alert_quota
     return if user.nil? || Entitlement.alert_quota_left?(user)
 
-    errors.add(:base, :alert_quota_exceeded)
+    errors.add(:base, :alert_quota_exceeded, count: Entitlement.active_alert_limit(user))
   end
 end

@@ -1,17 +1,8 @@
-<%# locals: (record:, fields: []) %>
-<% messages = errors_without_field(record, fields) %>
+<%# locals: (messages:) %>
 <% if messages.any? %>
   <div class="alert alert-error mb-4" role="alert">
-    <% if messages.one? %>
-      <p class="m-0"><%= messages.first %></p>
-    <% else %>
-      <ul class="m-0">
-        <% messages.each do |message| %>
-          <li><%= message %></li>
-        <% end %>
-      </ul>
+    <% messages.each do |message| %>
+      <p class="m-0"><%= message %></p>
     <% end %>
   </div>
-<% elsif record.errors.any? %>
-  <% turbo_refreshes_with scroll: :preserve %>
 <% end %>

@@ -1579,7 +1579,6 @@ fr:
             base:
               ambiguous_right_branch: "La comparaison prend un nombre ou un indicateur, pas les deux"
               missing_right_branch: "La comparaison demande un nombre ou un indicateur"
-              alert_quota_exceeded: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause, supprimez-la ou passez à Pro."
         saved_screener:
           attributes:
             indicator_kind:
@@ -1665,4 +1664,7 @@ fr:
 
   errors:
     messages:
+      alert_quota_exceeded:
+        one: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause, supprimez-la ou passez à Pro."
+        other: "L'offre gratuite comprend %{count} alertes actives, et les vôtres sont utilisées. Mettez-en une en pause, supprimez-en une ou passez à Pro."
       period_out_of_range: "doit être un nombre entier entre %{min} et %{max} pour cet indicateur"

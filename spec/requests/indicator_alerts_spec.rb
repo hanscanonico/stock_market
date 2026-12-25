@@ -258,7 +258,7 @@ RSpec.describe "IndicatorAlerts" do
     end
 
     def error_messages
-      response.parsed_body.css("[role=alert] p, [role=alert] li, .form-error").map { it.text.strip }
+      response.parsed_body.css("[role=alert] p, .form-error").map { it.text.strip }
     end
 
     def threshold_field_value
