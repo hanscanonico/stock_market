@@ -23,7 +23,7 @@ RSpec.describe "Price alerts", :js do
 
   def rows = all("#price-alerts .alert-row")
 
-  it "are set by typing a price, listed with the current one, paused and deleted", :aggregate_failures do
+  it "are set by typing a price, listed with the current one, changed, paused and deleted", :aggregate_failures do
     visit indicator_alerts_path
     click_link "New price alert"
     find(".ts-control").click
@@ -38,6 +38,12 @@ RSpec.describe "Price alerts", :js do
     click_button I18n.t("alerts.form.save")
     expect(page).to have_text("We'll email you when Apple Inc. rises to $350.00.")
     expect(rows.sole).to have_text("rises to $350.00").and have_text("$346.20").and have_text("Live")
+
+    within("#price-alerts") { click_link "Change" }
+    click_link "+5%: $363.51"
+    expect(page).to have_field("Price to reach", with: "363.51")
+    click_button I18n.t("alerts.form.save")
+    expect(page).to have_text("We'll email you when Apple Inc. rises to $363.51.")
 
     within("#price-alerts") { click_button "Pause" }
     expect(page).to have_css("#price-alerts .badge", text: "PAUSED")

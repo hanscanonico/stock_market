@@ -1425,6 +1425,7 @@ fr:
       pause: "Mettre en pause"
       resume: "Réactiver"
       delete: "Supprimer"
+      change: "Modifier"
       confirm_delete: "Supprimer cette alerte ?"
     flash:
       created: "Alerte créée."

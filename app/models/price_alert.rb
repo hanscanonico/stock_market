@@ -16,8 +16,8 @@ class PriceAlert < ApplicationRecord
 
   validates :price, numericality: { greater_than: 0 }
   validate :price_fits_column
-  validate :asset_still_quoted, if: :starting?
-  validate :somewhere_to_go, if: :starting?
+  validate :asset_still_quoted, if: :aimed?
+  validate :somewhere_to_go, if: :aimed?
   validate :below_alert_quota, if: :starting?
 
   # +live+ is the asset's LiveQuotes::InstrumentPrice. A price above it waits for a rise, one below for a fall.
@@ -25,6 +25,17 @@ class PriceAlert < ApplicationRecord
     self.direction = direction_from(live&.price)
     assign_attributes(active: true, armed_at: Time.current, closes_from: next_close_on(live), range_short_on: nil)
     self.scale_on ||= live&.date
+  end
+
+  # Waited for from now on, and typed on today's scale. A paused alert stays paused.
+  def change_price(typed, live)
+    self.price = typed
+    return unless price_changed?
+
+    was_active = active?
+    self.scale_on = nil
+    arm(live)
+    self.active = was_active
   end
 
   def reached? = reached_on.present?
@@ -62,6 +73,7 @@ class PriceAlert < ApplicationRecord
   private
 
   def starting? = active? && (new_record? || active_changed?)
+  def aimed? = starting? || (persisted? && price_changed?)
 
   def direction_from(current)
     (price > current ? "rise" : "fall") if price && current && price != current

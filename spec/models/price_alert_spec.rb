@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe PriceAlert do
+  include ActiveSupport::Testing::TimeHelpers
+
   def price_now(current)
     instance_double(LiveQuotes::InstrumentPrice, price: current, date: Date.current, moving?: true)
   end
@@ -28,6 +30,42 @@ RSpec.describe PriceAlert do
   }.each do |price, message|
     it "refuses #{price.inspect}" do
       expect(armed(price, from: 100).tap(&:valid?).errors.full_messages.sole).to start_with(message)
+    end
+  end
+
+  describe "a change of price" do
+    let(:alert) { create(:price_alert, price: 110, armed_at: 3.days.ago, scale_on: 3.days.ago, range_short_on: Date.current) }
+
+    it "waits from now on, on today's scale", :aggregate_failures do
+      freeze_time
+      alert.change_price("90", price_now(100))
+
+      expect(alert.save).to be(true)
+      expect(alert.reload).to have_attributes(price: 90, direction: "fall", active: true, armed_at: Time.current,
+                                              scale_on: Date.current, closes_from: Date.current, range_short_on: nil)
+    end
+
+    it "leaves the alert as it was if the price is the same" do
+      expect { alert.change_price("110.0", price_now(120)) }.not_to change(alert, :changes)
+    end
+
+    it "keeps a paused alert paused, outside the free plan's limit", :aggregate_failures do
+      alert.update_columns(active: false)
+      create(:indicator_alert, user: alert.user)
+      alert.change_price("90", price_now(100))
+
+      expect(alert.save).to be(true)
+      expect(alert.reload).to have_attributes(price: 90, direction: "fall", active: false)
+    end
+
+    it "is refused at the current price, for a paused alert too", :aggregate_failures do
+      [true, false].each do |active|
+        alert.update_columns(active: active)
+        alert.change_price("100", price_now(100))
+
+        expect(alert.tap(&:valid?).errors.full_messages.sole).to start_with("Choose a price above or below the current one.")
+        alert.reload
+      end
     end
   end
 
