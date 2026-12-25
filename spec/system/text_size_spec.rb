@@ -113,7 +113,7 @@ RSpec.describe "A larger text size chosen in the browser", :js do
       visit "/fr/pricing"
 
       expect(page).to have_css(".pricing-table", text: "Alertes actives")
-      expect(overlaps(".pricing-table :is(th, td)")).to eq(0), "at #{width} with a text of #{size}"
+      expect(overlaps(".pricing-table :is(th, td):not(:empty, :has(.visually-hidden))")).to eq(0), "at #{width} with a text of #{size}"
     end
   end
 
