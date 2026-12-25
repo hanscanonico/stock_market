@@ -87,7 +87,7 @@ RSpec.describe "Instrument price chart loading", :js do
 
       expect(page).to have_css(".rsi-pane:not([hidden]) canvas", wait: 10)
       expect(pane_labels("rsi")).to eq(60)
-      expect(price_chart["datasets"]).to include("Apple Inc.", a_string_starting_with("SMA"))
+      expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20")
     end
   end
 
