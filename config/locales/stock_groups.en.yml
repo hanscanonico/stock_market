@@ -12,12 +12,12 @@ en:
       other: "in %{count} of these %{total} groups, the median stock has beaten the S&P 500"
     llms_txt:
       title: "US stocks by industry and theme"
-      description: "Which US industries are doing well: 14 groups, from semiconductors and banks to space and crypto, ranked by the median return of their stocks, with the current prices of each stock."
+      description: "Which US industries are doing well: groups of stocks, from semiconductors and banks to space and crypto, ranked by the median return of their stocks, with the current prices of each stock."
     leaders:
       one: "%{symbols} and %{count} more"
       other: "%{symbols} and %{count} more"
     seo:
-      title: "US Stocks by Industry: Chips, Banks, Space, Crypto and More"
+      title: "US Stocks by Industry: AI, Chips, Banks, Space, Crypto and More"
       description: "US industries ranked by the median return of their stocks, from semiconductors and banks to space and crypto, with the stocks of each and their prices today."
     show:
       title: "%{name} today"
@@ -79,3 +79,45 @@ en:
       chinese_companies:
         name: "Chinese stocks listed in the US"
         members: "Companies whose business is in China and whose shares trade in New York, in dollars."
+      artificial_intelligence:
+        name: "AI stocks"
+        members: "Companies that sell what artificial intelligence runs on: chips, memory, servers, networks and data centers, or the models and software themselves."
+      software:
+        name: "Software stocks"
+        members: "Companies that sell software, most often by subscription, to businesses or to the public."
+      payments:
+        name: "Payment stocks"
+        members: "Card networks and issuers, and companies that process payments for shops and banks."
+      insurance:
+        name: "Insurance stocks"
+        members: "Companies that insure homes, cars, businesses and lives. Health insurers have a group of their own."
+      health_insurers:
+        name: "Health insurance stocks"
+        members: "US companies that insure people's health care, for employers, families, Medicare or Medicaid. CVS also runs pharmacies."
+      medical_devices:
+        name: "Medical device stocks"
+        members: "Companies that make implants, instruments, scanners and other equipment for patients and hospitals."
+      utilities:
+        name: "Utility stocks"
+        members: "Companies that produce or deliver electricity, gas and water."
+      real_estate:
+        name: "REIT stocks"
+        members: "Real estate investment trusts, which own warehouses, towers, homes, shops, offices and other property, and pay out most of their income as dividends."
+      retailers:
+        name: "Retail stocks"
+        members: "Chains of shops and websites that sell food, clothes, tools, cars and everything else."
+      food_and_drinks:
+        name: "Food and beverage stocks"
+        members: "Makers of food and drinks, from soft drinks and snacks to beer and spirits."
+      clothing_and_shoes:
+        name: "Clothing and shoe stocks"
+        members: "Brands of clothes, shoes and bags."
+      railroads_and_freight:
+        name: "Railroad and freight stocks"
+        members: "Railroads, truckers, parcel carriers and freight brokers of North America."
+      casinos_and_sports_betting:
+        name: "Casino and sports betting stocks"
+        members: "Owners of casinos in the US and in Asia, and companies that take sports bets online."
+      metals:
+        name: "Metal and mining stocks"
+        members: "Producers of steel, copper, iron ore, lithium and rare earths. Gold and silver miners have a group of their own."
