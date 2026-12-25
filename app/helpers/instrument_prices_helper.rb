@@ -45,10 +45,11 @@ module InstrumentPricesHelper
   # Dividends and splits lower the past closes of a share: its lowest isn't the one that other sites give.
   def closes_key(asset) = asset.traded_by_ticker? ? "adjusted_closes" : "closes"
 
-  def signed_change(change, points: false)
-    change = change.round(2)
-    signed(change) do |value|
-      points ? t("instrument_prices.points", value: grouped_number(value)) : grouped_percent(value)
+  def signed_change(change, points: false, precision: 2)
+    signed(change.round(precision)) do |value|
+      next t("instrument_prices.points", value: grouped_number(value)) if points
+
+      grouped_percent(value, precision: precision)
     end
   end
 
@@ -56,11 +57,6 @@ module InstrumentPricesHelper
   def change_direction(change) = DIRECTIONS.fetch(change.round(2) <=> 0)
 
   def change_arrow(change) = { "positive" => "▲", "negative" => "▼" }[change_direction(change)]
-
-  # With the decimals it comes with.
-  def signed_percent(change)
-    signed(change) { |value| t("number.percentage.format.format").sub("%n", number_with_delimiter(value)) }
-  end
 
   def year_range_gap(asset, range)
     return t("instrument_prices.points", value: grouped_number(range.below_high)) if asset.rate?

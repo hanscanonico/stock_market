@@ -18,7 +18,7 @@
           </td>
           <td class="asset-table-change">
             <% if event.change_percent %>
-              <%= render "assets/daily_change", change: event.change_percent.round(1) %>
+              <%= render "assets/daily_change", change: event.change_percent, precision: 1 %>
             <% else %>
               —
             <% end %>

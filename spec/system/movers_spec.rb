@@ -27,8 +27,8 @@ RSpec.describe "Market movers" do
 
       expect(page).to have_current_path(movers_path)
       expect(page).to have_text("US stocks at the close of Dec 18, 2026")
-      within("#gainers") { expect(all("tbody tr").map { |row| row.text.squish }).to match([/AAPL.*\+10\.0%/, /NVDA.*\+5\.0%/]) }
-      within("#losers") { expect(all("tbody tr").map { |row| row.text.squish }).to match([/NKE.*-7\.0%/]) }
+      within("#gainers") { expect(all("tbody tr").map { |row| row.text.squish }).to match([/AAPL.*\+10\.00%/, /NVDA.*\+5\.00%/]) }
+      within("#losers") { expect(all("tbody tr").map { |row| row.text.squish }).to match([/NKE.*-7\.00%/]) }
     end
 
     it "lists new highs and lows and says how many there are", :aggregate_failures do

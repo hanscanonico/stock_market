@@ -5,5 +5,5 @@
     <%= listed_price(page.now&.price_of(mover.symbol), format_asset_price(mover.price, "USD")) %>
     <%= render "group_returns/price_state", page: page, symbol: mover.symbol %>
   </td>
-  <td class="asset-table-change"><%= render "assets/daily_change", change: mover.change_percent.round(1) %></td>
+  <td class="asset-table-change"><%= render "assets/daily_change", change: mover.change_percent, precision: 1 %></td>
 </tr>

@@ -25,10 +25,10 @@ ABT:
   name: Abbott Laboratories
   currency: USD
 AC.PA:
-  name: Accor S.A.
+  name: Accor
   currency: EUR
 ACA.PA:
-  name: Crédit Agricole S.A.
+  name: Crédit Agricole
   currency: EUR
 ACGL:
   name: Arch Capital Group Ltd.
@@ -73,13 +73,13 @@ AGNC:
   currency: USD
   arena: by_name
 AI.PA:
-  name: Air Liquide S.A.
+  name: Air Liquide
   currency: EUR
 AIG:
   name: American International Group Inc.
   currency: USD
 AIR.PA:
-  name: Airbus SE
+  name: Airbus
   currency: EUR
 AIZ:
   name: Assurant Inc.
@@ -201,7 +201,7 @@ ASML:
   currency: USD
   arena: by_name
 ASML.AS:
-  name: ASML Holding N.V.
+  name: ASML Holding
   currency: EUR
 ASTS:
   name: AST SpaceMobile Inc.
@@ -219,7 +219,7 @@ ATO:
   name: Atmos Energy Corporation
   currency: USD
 ATO.PA:
-  name: Atos SE
+  name: Atos
   currency: EUR
 AVGO:
   name: Broadcom Inc.
@@ -350,10 +350,10 @@ BN:
   currency: USD
   arena: by_name
 BN.PA:
-  name: Danone S.A.
+  name: Danone
   currency: EUR
 BNP.PA:
-  name: BNP Paribas S.A.
+  name: BNP Paribas
   currency: EUR
 BNS:
   name: Bank of Nova Scotia
@@ -389,7 +389,7 @@ BUD:
   currency: USD
   arena: by_name
 BVI.PA:
-  name: Bureau Veritas S.A.
+  name: Bureau Veritas
   currency: EUR
 BWA:
   name: BorgWarner Inc.
@@ -404,7 +404,7 @@ C:
   name: Citigroup Inc.
   currency: USD
 CA.PA:
-  name: Carrefour S.A.
+  name: Carrefour
   currency: EUR
 CAG:
   name: Conagra Brands Inc.
@@ -413,7 +413,7 @@ CAH:
   name: Cardinal Health Inc.
   currency: USD
 CAP.PA:
-  name: Capgemini SE
+  name: Capgemini
   currency: EUR
 CARR:
   name: Carrier Global Corporation
@@ -627,7 +627,7 @@ CRWV:
   currency: USD
   arena: by_name
 CS.PA:
-  name: AXA S.A.
+  name: AXA
   currency: EUR
 CSCO:
   name: Cisco Systems Inc.
@@ -698,7 +698,7 @@ DG:
   name: Dollar General Corporation
   currency: USD
 DG.PA:
-  name: Vinci S.A.
+  name: Vinci
   currency: EUR
 DGX:
   name: Quest Diagnostics Incorporated
@@ -744,7 +744,7 @@ DRI:
   name: Darden Restaurants Inc.
   currency: USD
 DSY.PA:
-  name: Dassault Systèmes SE
+  name: Dassault Systèmes
   currency: EUR
 DT:
   name: Dynatrace Inc.
@@ -793,7 +793,7 @@ EL:
   name: The Estée Lauder Companies Inc.
   currency: USD
 EL.PA:
-  name: EssilorLuxottica S.A.
+  name: EssilorLuxottica
   currency: EUR
 ELV:
   name: Elevance Health Inc.
@@ -808,20 +808,20 @@ EMR:
   name: Emerson Electric Co.
   currency: USD
 EN.PA:
-  name: Bouygues S.A.
+  name: Bouygues
   currency: EUR
 ENB:
   name: Enbridge Inc.
   currency: USD
   arena: by_name
 ENGI.PA:
-  name: Engie S.A.
+  name: Engie
   currency: EUR
 ENPH:
   name: Enphase Energy Inc.
   currency: USD
 ENX.PA:
-  name: Euronext N.V.
+  name: Euronext
   currency: EUR
 EOG:
   name: EOG Resources Inc.
@@ -847,7 +847,7 @@ EQT:
   name: EQT Corporation
   currency: USD
 ERF.PA:
-  name: Eurofins Scientific SE
+  name: Eurofins Scientific
   currency: EUR
 ERIE:
   name: Erie Indemnity Company
@@ -920,7 +920,7 @@ FFIV:
   name: F5 Inc.
   currency: USD
 FGR.PA:
-  name: Eiffage S.A.
+  name: Eiffage
   currency: EUR
 FICO:
   name: Fair Isaac Corporation
@@ -969,7 +969,7 @@ FOXA:
   name: Fox Corporation Class A
   currency: USD
 FR.PA:
-  name: Valeo S.A.
+  name: Valeo
   currency: EUR
 FRCB:
   name: First Republic Bank
@@ -1037,7 +1037,7 @@ GL:
   name: Globe Life Inc.
   currency: USD
 GLE.PA:
-  name: Société Générale S.A.
+  name: Société Générale
   currency: EUR
 GLW:
   name: Corning Incorporated
@@ -1140,7 +1140,7 @@ HMC:
   name: Honda Motor Co. Ltd.
   currency: USD
 HO.PA:
-  name: Thales S.A.
+  name: Thales
   currency: EUR
 HON:
   name: Honeywell International Inc.
@@ -1311,7 +1311,7 @@ KEEL:
   name: Keel Infrastructure Corp.
   currency: USD
 KER.PA:
-  name: Kering S.A.
+  name: Kering
   currency: EUR
 KEY:
   name: KeyCorp
@@ -1424,7 +1424,7 @@ LPLA:
   name: LPL Financial Holdings Inc.
   currency: USD
 LR.PA:
-  name: Legrand S.A.
+  name: Legrand
   currency: EUR
 LRCX:
   name: Lam Research Corporation
@@ -1481,7 +1481,8 @@ MAT:
   name: Mattel Inc.
   currency: USD
 MC.PA:
-  name: LVMH Moët Hennessy Louis Vuitton SE
+  name: LVMH
+  aka: LVMH Moët Hennessy Louis Vuitton
   currency: EUR
 MCD:
   name: "McDonald's Corporation"
@@ -1537,7 +1538,7 @@ MKC:
   name: McCormick & Company Incorporated
   currency: USD
 ML.PA:
-  name: Michelin S.A.
+  name: Michelin
   currency: EUR
 MLI:
   name: Mueller Industries Inc.
@@ -1602,7 +1603,7 @@ MSTR:
   name: MicroStrategy Inc.
   currency: USD
 MT.AS:
-  name: ArcelorMittal S.A.
+  name: ArcelorMittal
   currency: EUR
 MTB:
   name: M&T Bank Corporation
@@ -1770,10 +1771,10 @@ ONON:
   currency: USD
   arena: by_name
 OR.PA:
-  name: "L'Oréal S.A."
+  name: "L'Oréal"
   currency: EUR
 ORA.PA:
-  name: Orange S.A.
+  name: Orange
   currency: EUR
 ORCL:
   name: Oracle Corporation
@@ -1915,7 +1916,7 @@ PTON:
   name: Peloton Interactive Inc.
   currency: USD
 PUB.PA:
-  name: Publicis Groupe S.A.
+  name: Publicis Groupe
   currency: EUR
 PVH:
   name: PVH Corp.
@@ -1974,7 +1975,7 @@ RHI:
   name: Robert Half International Inc.
   currency: USD
 RI.PA:
-  name: Pernod Ricard S.A.
+  name: Pernod Ricard
   currency: EUR
 RIG:
   name: Transocean Ltd.
@@ -2007,10 +2008,11 @@ RMD:
   name: ResMed Inc.
   currency: USD
 RMS.PA:
-  name: Hermès International S.A.
+  name: Hermès
+  aka: Hermès International
   currency: EUR
 RNO.PA:
-  name: Renault S.A.
+  name: Renault
   currency: EUR
 ROIV:
   name: Roivant Sciences Ltd.
@@ -2053,14 +2055,14 @@ S:
   currency: USD
   arena: by_name
 SAF.PA:
-  name: Safran S.A.
+  name: Safran
   currency: EUR
 SAN:
   name: Banco Santander S.A.
   currency: USD
   arena: by_name
 SAN.PA:
-  name: Sanofi S.A.
+  name: Sanofi
   currency: EUR
 SAP:
   name: SAP SE
@@ -2089,7 +2091,8 @@ SEIC:
   name: SEI Investments Company
   currency: USD
 SGO.PA:
-  name: Compagnie de Saint-Gobain S.A.
+  name: Saint-Gobain
+  aka: Compagnie de Saint-Gobain
   currency: EUR
 SHEL:
   name: Shell plc
@@ -2185,7 +2188,7 @@ STE:
   name: Steris plc
   currency: USD
 STLAP.PA:
-  name: Stellantis N.V.
+  name: Stellantis
   currency: EUR
 STLD:
   name: Steel Dynamics Inc.
@@ -2195,7 +2198,7 @@ STM:
   currency: USD
   arena: by_name
 STMPA.PA:
-  name: STMicroelectronics N.V.
+  name: STMicroelectronics
   currency: EUR
 STT:
   name: State Street Corporation
@@ -2211,13 +2214,13 @@ SU:
   currency: USD
   arena: by_name
 SU.PA:
-  name: Schneider Electric S.E.
+  name: Schneider Electric
   currency: EUR
 SW:
   name: Smurfit Westrock plc
   currency: USD
 SW.PA:
-  name: Sodexo S.A.
+  name: Sodexo
   currency: EUR
 SWK:
   name: Stanley Black & Decker Inc.
@@ -2261,7 +2264,7 @@ TEL:
   name: TE Connectivity Ltd.
   currency: USD
 TEP.PA:
-  name: Teleperformance S.A.
+  name: Teleperformance
   currency: EUR
 TER:
   name: Teradyne Inc.
@@ -2357,7 +2360,7 @@ TTE:
   currency: USD
   arena: by_name
 TTE.PA:
-  name: TotalEnergies SE
+  name: TotalEnergies
   currency: EUR
 TTWO:
   name: Take-Two Interactive Software Inc.
@@ -2421,7 +2424,7 @@ URI:
   name: United Rentals Inc.
   currency: USD
 URW.PA:
-  name: Unibail-Rodamco-Westfield SE
+  name: Unibail-Rodamco-Westfield
   currency: EUR
 USB:
   name: U.S. Bancorp
@@ -2449,10 +2452,11 @@ VICI:
   name: VICI Properties Inc.
   currency: USD
 VIE.PA:
-  name: Veolia Environnement S.A.
+  name: Veolia
+  aka: Veolia Environnement
   currency: EUR
 VIV.PA:
-  name: Vivendi SE
+  name: Vivendi
   currency: EUR
 VLO:
   name: Valero Energy Corporation
@@ -2529,7 +2533,7 @@ WING:
   currency: USD
   arena: by_name
 WLN.PA:
-  name: Worldline S.A.
+  name: Worldline
   currency: EUR
 WM:
   name: Waste Management Inc.
