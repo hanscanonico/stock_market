@@ -92,11 +92,12 @@ RSpec.describe "Best and worst stocks of a finished quarter" do
 
     it "shows every column whole", :aggregate_failures do
       stock_closing("GOOGL", "Charles River Laboratories International Inc.", 100.0, 100.0, 100.0, 100.0, 1234.6, 15_000.0)
-      %w[/best-performing-stocks/2026/q3 /fr/best-performing-stocks/2026/q3].each do |path|
+      { "/best-performing-stocks/2026/q3" => "+1,134.6%",
+        "/fr/best-performing-stocks/2026/q3" => "+1\u202F134,6 %" }.each do |path, rise|
         emulate_width(320)
         visit path
 
-        expect(page).to have_css(".asset-table-change", text: "+1134.6%")
+        expect(page).to have_css(".asset-table-change", text: rise)
         expect(page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)")).to all(eq(0))
       end
     end

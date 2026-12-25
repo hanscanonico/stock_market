@@ -69,7 +69,7 @@ RSpec.describe "Comparing two stocks" do
 
         publish(live_quote("NVDA", price: 4_834.72, previous_close: 4_301.5), live_quote("AMD", price: 97.25))
 
-        expect(page).to have_css("td", text: "$4,834.72").and have_css("td .negative", text: "▼ -2.75%")
+        expect(page).to have_css("td", text: "4\u202F834,72 $").and have_css("td .negative", text: "▼ -2,75 %")
         expect(page.evaluate_script("document.querySelector('.article-table-wrap').scrollWidth")).to be <= 288
         expect(page.evaluate_script("document.querySelector('td .positive').offsetHeight")).to be < 30
       end

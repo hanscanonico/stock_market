@@ -68,7 +68,7 @@ RSpec.describe "Price alerts" do
       get new_price_alert_path(asset_id: rate.id)
 
       expect(response.parsed_body.css("#price_alert_levels a").map { |link| link.text.squish })
-        .to eq(["+0.50 pt 4.60%", "+0.25 pt 4.35%", "-0.25 pt 3.85%", "-0.50 pt 3.60%"])
+        .to eq(["+0,50 pt 4,60 %", "+0,25 pt 4,35 %", "-0,25 pt 3,85 %", "-0,50 pt 3,60 %"])
     end
 
     it "says what the highs and lows are, only once there is one", :aggregate_failures do

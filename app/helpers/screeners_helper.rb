@@ -42,11 +42,11 @@ module ScreenersHelper
   # The value of the last close, and under it the one at the current price.
   def match_value(match, values_now)
     value = match[:value]
-    closing = number_with_precision(value, precision: values_now.digits_of(value)) if value
+    closing = grouped_number(value, precision: values_now.digits_of(value)) if value
     safe_join([closing, screen_value_now_tag(match[:asset], values_now)], " ")
   end
 
-  def screen_value(now) = number_with_precision(now.value, precision: now.digits)
+  def screen_value(now) = grouped_number(now.value, precision: now.digits)
 
   # The route helpers would take an indicator's own settings, under :params, for parameters of the address.
   def path_with_criteria(path, criteria) = "#{path}?#{criteria.to_query}"

@@ -15,7 +15,7 @@ module InstrumentPricesHelper
 
     case asset.category
     when "interest_rate" then number_to_percentage(value, precision: 2)
-    when "index" then number_with_precision(value, precision: 2, delimiter: ",")
+    when "index" then grouped_number(value)
     else format_asset_price(value, currency, scale: scale)
     end
   end
@@ -47,8 +47,9 @@ module InstrumentPricesHelper
 
   def signed_change(change, points: false)
     change = change.round(2)
-    written = change.zero? ? "0.00" : number_with_delimiter(format("%+.2f", change), delimiter: ",", separator: ".")
-    points ? t("instrument_prices.points", value: written) : "#{written}%"
+    signed(change) do |value|
+      points ? t("instrument_prices.points", value: grouped_number(value)) : grouped_percent(value)
+    end
   end
 
   # A change that rounds to zero has no direction.
@@ -56,13 +57,13 @@ module InstrumentPricesHelper
 
   def change_arrow(change) = { "positive" => "▲", "negative" => "▼" }[change_direction(change)]
 
-  # A fall that rounds to zero stays a negative zero, which prints as "-0.0".
+  # With the decimals it comes with.
   def signed_percent(change)
-    "#{'+' if change.positive?}#{change.zero? ? change.abs : change}%"
+    signed(change) { |value| t("number.percentage.format.format").sub("%n", number_with_delimiter(value)) }
   end
 
   def year_range_gap(asset, range)
-    return t("instrument_prices.points", value: format("%.2f", range.below_high)) if asset.rate?
+    return t("instrument_prices.points", value: grouped_number(range.below_high)) if asset.rate?
 
     number_to_percentage(range.percent_below_high, precision: 2)
   end
@@ -70,6 +71,9 @@ module InstrumentPricesHelper
   def pair_precision(currency) = SMALL_UNIT_PRECISION.fetch(currency, PAIR_PRECISION)
 
   private
+
+  # A fall that rounds to zero stays a negative zero, which prints as "-0.0".
+  def signed(change) = "#{'+' if change.positive?}#{yield change.zero? ? change.abs : change}"
 
   def pair_price(value, currency)
     number_to_currency(value, unit: currency_unit(currency), precision: pair_precision(currency))

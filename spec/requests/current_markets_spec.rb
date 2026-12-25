@@ -160,7 +160,7 @@ RSpec.describe "Markets today" do
     get "/fr/markets-today"
 
     expect(html.at_css("h1").text).to eq("Les marchés du jour")
-    expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100.00 Clôture 22 déc.", "▲ +1.50%"]])
+    expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100,00 Clôture 22 déc.", "▲ +1,50 %"]])
   end
 
   it "shows daily closes with the switch off", :aggregate_failures do

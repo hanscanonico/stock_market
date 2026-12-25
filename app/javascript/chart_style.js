@@ -95,7 +95,7 @@ const pointedDay = {
 export function styleCharts(Chart) {
   const { defaults } = Chart
   defaults.set({
-    locale: "en-US", // as most pages write their figures in both languages; the Arena sets its own
+    locale: () => document.body.lang === "fr" ? "fr-FR" : "en-US",
     maintainAspectRatio: false,
     animation: false,
     color: INK_MUTED,

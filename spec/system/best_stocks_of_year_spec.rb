@@ -99,7 +99,7 @@ RSpec.describe "Best and worst stocks of a finished year" do
         emulate_width(width)
         visit "/fr/best-performing-stocks/2025"
 
-        expect(page).to have_css(".asset-table-change", text: "+1134.6%")
+        expect(page).to have_css(".asset-table-change", text: "+1\u202F134,6 %")
         expect(page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)")).to all(eq(0))
       end
     end

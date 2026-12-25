@@ -75,7 +75,7 @@ RSpec.describe "Market movers" do
                                                                             deviceScaleFactor: 1, mobile: true)
       visit "/fr/movers"
 
-      expect(page).to have_css("#highs .positive", text: "+23.46%").and have_css("#lows .negative", text: "-38.27%")
+      expect(page).to have_css("#highs .positive", text: "+23,46 %").and have_css("#lows .negative", text: "-38,27 %")
       expect(hidden_widths).to eq([0, 0, 0, 0])
     end
   end

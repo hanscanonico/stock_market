@@ -80,11 +80,12 @@ RSpec.describe "Best and worst stocks of a finished month" do
     after { clear_emulated_width }
 
     it "shows every column whole", :aggregate_failures do
-      %w[/best-performing-stocks/2026/11 /fr/best-performing-stocks/2026/11].each do |path|
+      { "/best-performing-stocks/2026/11" => "+1,134.6%",
+        "/fr/best-performing-stocks/2026/11" => "+1\u202F134,6 %" }.each do |path, rise|
         emulate_width(320)
         visit path
 
-        expect(page).to have_css(".asset-table-change", text: "+1134.6%")
+        expect(page).to have_css(".asset-table-change", text: rise)
         expect(page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].map(e => e.scrollWidth - e.clientWidth)")).to all(eq(0))
       end
     end

@@ -6,11 +6,9 @@ module Charts
     PERCENT = { style: "unit", unit: "percent" }.freeze
     PLAIN = {}.freeze
 
-    # For the charts of the pages that write numbers in the way of their language.
-    LOCALES = { en: "en-US", fr: "fr-FR" }.freeze
-
+    # chart_figures.js writes +symbol+, the unit of the prices on the page, where a French browser would write "$US".
     def self.money(currency, decimals: 2..2)
-      { style: "currency", currency: currency,
+      { style: "currency", currency: currency, symbol: ApplicationHelper::CURRENCY_UNITS.fetch(currency, currency),
         minimumFractionDigits: decimals.min, maximumFractionDigits: decimals.max }
     end
   end

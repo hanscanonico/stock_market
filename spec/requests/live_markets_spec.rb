@@ -56,7 +56,7 @@ RSpec.describe "Live markets" do
   it "puts Paris first in French" do
     publish(live_quote("^FCHI", price: 101.0))
 
-    expect(strip("/fr/live-markets").first(2)).to eq(["CAC 40 101.00 +1.00% En direct", "S&P 500 100.00 +1.50% Clôture 22 déc."])
+    expect(strip("/fr/live-markets").first(2)).to eq(["CAC 40 101,00 +1,00 % En direct", "S&P 500 100,00 +1,50 % Clôture 22 déc."])
   end
 
   it "leaves the year out of the last closes of December, like the list below it", :aggregate_failures do

@@ -150,7 +150,7 @@ RSpec.describe "Live prices in lists" do
       publish(live_quote("AAPL", price: 102.5), live_quote("MSFT"))
 
       expect(updates("/fr/live-prices?symbols=AAPL,TSLA"))
-        .to eq("live_price_asset_#{apple.id}" => "$102.50 En direct", "live_change_asset_#{apple.id}" => "▲ +2.50%")
+        .to eq("live_price_asset_#{apple.id}" => "102,50 $ En direct", "live_change_asset_#{apple.id}" => "▲ +2,50 %")
       expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["TSLA"], day: false).once
       expect(response.headers).to include("X-Next-Update" => "1", "X-Robots-Tag" => "noindex")
     end
@@ -230,7 +230,7 @@ RSpec.describe "Live prices in lists" do
 
       it "takes the place of the close's date, and leaves the day's change alone", :aggregate_failures do
         expect(updates("/live-prices?symbols=AAPL").values).to eq(["$102.50 After hours $101.50 -0.98%", "▲ +2.50%"])
-        expect(updates("/fr/live-prices?symbols=AAPL").values.first).to eq("$102.50 Hors séance $101.50 -0.98%")
+        expect(updates("/fr/live-prices?symbols=AAPL").values.first).to eq("102,50 $ Hors séance 101,50 $ -0,98 %")
         expect(response.headers["X-Next-Update"]).to eq("60")
       end
 

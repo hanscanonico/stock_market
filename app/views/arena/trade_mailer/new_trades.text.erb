@@ -4,7 +4,7 @@
 <%= section.agent.name %><%= t("arena.colon") %><%= alpha_arena_agent_url(section.agent.slug) %>
 <%= arena_standing(section) %>
 <% (section.sells + section.buys).each do |trade| %>
-- <%= t("arena.agent.#{trade.side}") %> <%= trade.asset.symbol %> (<%= trade.asset.processed_name %>) <%= arena_price(trade.price, trade.asset.currency_or_usd) %>, <%= arena_money(trade.cash_delta.abs) %>
+- <%= t("arena.agent.#{trade.side}") %> <%= trade.asset.symbol %> (<%= trade.asset.processed_name %>) <%= format_asset_price(trade.price, trade.asset.currency_or_usd) %>, <%= arena_money(trade.cash_delta.abs) %>
 <% end %>
 <% end %>
 

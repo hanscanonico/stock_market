@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class SavedScreenerMailer < ApplicationMailer
-  helper :indicator_alerts
+  helper :application, :indicator_alerts
 
   def new_matches(user, results)
     @user = user

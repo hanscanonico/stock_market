@@ -23,7 +23,7 @@ RSpec.describe "What the price of a commodity is for" do
     expect(under("$3,646.70").first).to eq("Futures price per troy ounce (31.1 g)")
 
     visit "/fr/instruments/CL=F"
-    expect(under("$81.29").first(2)).to eq(["soit €65.03 (€1 = $1.2500)", "Prix du contrat à terme, par baril (159 litres)"])
+    expect(under("81,29 $").first(2)).to eq(["soit 65,03 € (1 € = 1,2500 $)", "Prix du contrat à terme, par baril (159 litres)"])
   end
 
   it "stays with the next prices" do

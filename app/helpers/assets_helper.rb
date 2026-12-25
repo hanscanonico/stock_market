@@ -12,7 +12,7 @@ module AssetsHelper
   def written_return(change, points:)
     return signed_change(change, points: points) if points || change.round(2) < 100
 
-    "+#{number_with_precision(change, precision: change < 1000 ? 1 : 0, delimiter: ',')}%"
+    "+#{grouped_percent(change, precision: change < 1000 ? 1 : 0)}"
   end
 
   def chart_range_path(asset, range)

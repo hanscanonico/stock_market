@@ -34,7 +34,7 @@ RSpec.describe "52-week range on an instrument page" do
     it "reads in French" do
       visit "/fr/instruments/NKE"
 
-      expect(year_range).to eq("Fourchette sur 52 semaines (clôtures ajustées) $40.00 à $80.00 37.50% sous le plus haut")
+      expect(year_range).to eq("Fourchette sur 52 semaines (clôtures ajustées) 40,00 $ à 80,00 $ 37,50 % sous le plus haut")
     end
   end
 

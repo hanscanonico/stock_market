@@ -31,7 +31,7 @@ RSpec.describe "Symbols that are no longer quoted" do
                              "and the symbol AES is no longer quoted."
       )
       expect(page_of("/fr/instruments/AES")).to have_css(
-        ".asset-fate", text: "The AES Corporation : rachat finalisé le 2 décembre 2026, à $15.00 par action en espèces. " \
+        ".asset-fate", text: "The AES Corporation : rachat finalisé le 2 décembre 2026, à 15,00 $ par action en espèces. " \
                              "Le symbole AES n'est plus coté.", normalize_ws: true
       )
     end

@@ -152,7 +152,7 @@ RSpec.describe "Price alerts", :js do
     emulate_width(320)
     visit indicator_alerts_path
 
-    expect(rows.last).to have_text(/En hausse à .*344.20, le plus haut du jour, vu le 23 décembre 2026, .*343.50/)
+    expect(rows.last).to have_text(/En hausse à 344,20 \$, le plus haut du jour, vu le 23 décembre 2026, .*343,50 \$/)
     expect(rows.last).to have_no_button("Réactiver")
     expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
 

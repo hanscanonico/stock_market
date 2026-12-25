@@ -29,7 +29,7 @@ RSpec.describe "How unusual the move of the day is" do
     publish(live_quote("AAPL", price: 97.0))
 
     expect(line("/instruments/AAPL")).to eq(["If the day ended here, it would be its largest one-day fall since Apr 4, 2025 (-5.00%)."])
-    expect(line("/fr/instruments/AAPL")).to eq(["Si la journée s'arrêtait là, ce serait sa plus forte baisse en un jour depuis le 4 avril 2025 (-5.00%)."])
+    expect(line("/fr/instruments/AAPL")).to eq(["Si la journée s'arrêtait là, ce serait sa plus forte baisse en un jour depuis le 4 avril 2025 (-5,00 %)."])
   end
 
   it "follows the price", :aggregate_failures do

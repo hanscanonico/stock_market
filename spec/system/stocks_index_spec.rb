@@ -74,7 +74,7 @@ RSpec.describe "Stocks Index" do
       visit instruments_path
       expect([money("KO"), money("MC.PA"), money("^GSPC")]).to eq(["$1.5B", "—", "—"])
       visit "/fr/instruments"
-      expect(money("KO")).to eq("$1.5 Md")
+      expect(money("KO")).to eq("1,5 Md $")
 
       visit instruments_path(category: "index")
       expect(page).to have_css(".asset-table-row", text: "^GSPC").and have_no_css(".asset-table-money")

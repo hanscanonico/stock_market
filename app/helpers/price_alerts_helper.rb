@@ -76,6 +76,6 @@ module PriceAlertsHelper
     return t("price_alerts.levels.#{level.kind}") unless level.kind == :step
     return signed_change(level.step, points: true) if asset.rate?
 
-    number_to_percentage(level.step, precision: 0, format: level.step.positive? ? "+%n%" : "%n%")
+    "#{'+' if level.step.positive?}#{number_to_percentage(level.step, precision: 0)}"
   end
 end

@@ -67,7 +67,7 @@ RSpec.describe "Live quotes" do
 
       expect(ask("/fr/instruments/AAPL/live-quote")).to include("14:15 Clôture précédente 16:15")
       expect(response.parsed_body.at_css(".day-chart.is-negative svg")["aria-label"])
-        .to eq("Cours depuis l'ouverture\u00a0: de $100.50 (à 14:15) à $97.00")
+        .to eq("Cours depuis l'ouverture\u00a0: de 100,50\u00a0$ (à 14:15) à 97,00\u00a0$")
     end
 
     it "is asked for if the price came for a list, and has its place kept", :aggregate_failures do
@@ -173,10 +173,10 @@ RSpec.describe "Live quotes" do
     it "speaks French", :aggregate_failures do
       publish_closed(session: :after, price: 99.5, at: closing + 90.minutes)
       expect(ask("/fr/instruments/AAPL/live-quote"))
-        .to include("Après la clôture $99.50 (-0.50%) · 17:30 à New York")
+        .to include("Après la clôture 99,50 $ (-0,50 %) · 17:30 à New York")
 
       publish_closed(session: :before, price: 101.0, at: closing + 13.hours)
-      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Avant l'ouverture $101.00 (+1.00%)")
+      expect(ask("/fr/instruments/AAPL/live-quote")).to include("Avant l'ouverture 101,00 $ (+1,00 %)")
     end
 
     it "stays beside the daily close of its session, and leaves with the next one", :aggregate_failures do
@@ -296,7 +296,7 @@ RSpec.describe "Live quotes" do
         .to include("Futures +0.25% from the close · 7:50 AM in New York", "hint at where the index may open")
       expect(next_update).to eq(60)
       expect(ask("/fr/instruments/%5EGSPC/live-quote"))
-        .to include("Contrats à terme +0.25% depuis la clôture · 07:50 à New York", "une idée de l'ouverture de l'indice")
+        .to include("Contrats à terme +0,25 % depuis la clôture · 07:50 à New York", "une idée de l'ouverture de l'indice")
     end
 
     it "are a change alone in lists and above the home page", :aggregate_failures do
@@ -309,7 +309,7 @@ RSpec.describe "Live quotes" do
     publish(live_quote("AAPL", price: 97.0))
 
     expect(ask("/fr/instruments/AAPL/live-quote"))
-      .to start_with("$97.00 ▼ -$3.00 (-3.00%) aujourd'hui En direct · 15:15 à New York Arrêter l'actualisation")
+      .to start_with("97,00 $ ▼ -3,00 $ (-3,00 %) aujourd'hui En direct · 15:15 à New York Arrêter l'actualisation")
   end
 
   it "asks for a missing quote, shows the daily close meanwhile and comes back soon", :aggregate_failures do

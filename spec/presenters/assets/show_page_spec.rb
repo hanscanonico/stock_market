@@ -107,9 +107,7 @@ RSpec.describe Assets::ShowPage do
       page.chart_options.dig(:scales, :y, :ticks, :format)
     end
 
-    def money(currency, least = 2, most = 4)
-      { style: "currency", currency: currency, minimumFractionDigits: least, maximumFractionDigits: most }
-    end
+    def money(currency, least = 2, most = 4) = Charts::NumberFormat.money(currency, decimals: least..most)
 
     it "are prices in the currency of the asset, with four decimals for those under one unit", :aggregate_failures do
       expect(written_as(create(:stock, symbol: "MC.PA", currency: "EUR"), 338.14, 340.0)).to eq(money("EUR"))

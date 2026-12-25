@@ -31,7 +31,7 @@ RSpec.describe PushWatchlistMovesJob do
 
     expect(told(%w[A B C D].map { |symbol| move(symbol, change: -5.0) }))
       .to eq(title: "4 fortes variations parmi vos favoris\u00a0: A, B, C…", path: "/watchlist",
-             body: "A\u00a0: -5.00%\nB\u00a0: -5.00%\nC\u00a0: -5.00%")
+             body: %w[A B C].map { |symbol| "#{symbol}\u00a0: -5,00\u00a0%" }.join("\n"))
   end
 
   it "says nothing of an asset taken off the list, nor once the emails are off", :aggregate_failures do

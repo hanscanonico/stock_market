@@ -55,11 +55,11 @@ RSpec.describe "Pausing live prices", :js do
     publish(live_quote("AAPL", price: 97.25))
 
     visit "/fr/instruments/AAPL"
-    expect(page).to have_css(".asset-price", text: "$97.25").and have_css(".live-quote-status", exact_text: "En pause")
+    expect(page).to have_css(".asset-price", text: "97,25 $").and have_css(".live-quote-status", exact_text: "En pause")
     expect(page).to have_button("Reprendre l'actualisation", count: 1)
     move_to(95)
     expect(live_requests).to eq(1)
-    expect(page).to have_css(".asset-price", text: "$97.25")
+    expect(page).to have_css(".asset-price", text: "97,25 $")
   end
 
   it "goes without a browser that refuses its storage", :aggregate_failures do

@@ -95,8 +95,7 @@ module Investments
     def drawn? = chart_data[:labels].any?
 
     def chart_options
-      options = Charts::OptionsBuilderService.call(number_format: chart_format, begin_at_zero: true, enable_zoom: false)
-      options.merge(locale: Charts::NumberFormat::LOCALES.fetch(I18n.locale))
+      Charts::OptionsBuilderService.call(number_format: chart_format, begin_at_zero: true, enable_zoom: false)
     end
 
     def chart_label
@@ -172,7 +171,6 @@ module Investments
 
       decimals = result[:final_value] < WHOLE_FROM ? 2 : 0
       Charts::NumberFormat.money(asset.currency_or_usd, decimals: decimals..decimals)
-                          .merge(currencyDisplay: "narrowSymbol")
     end
 
     def find_asset(param)

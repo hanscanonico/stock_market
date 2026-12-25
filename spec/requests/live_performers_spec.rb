@@ -66,7 +66,7 @@ RSpec.describe "The best and worst performing stocks at current prices" do
     publish(live_quote("NVDA", price: 1102.59, previous_close: 1050.04))
     get "/best-performing-stocks"
 
-    expect(section("year").first.last).to eq("▲ +1002.6%")
+    expect(section("year").first.last).to eq("▲ +1,002.6%")
   end
 
   it "refreshes the lists, and asks for the prices that got old", :aggregate_failures do
@@ -74,7 +74,7 @@ RSpec.describe "The best and worst performing stocks at current prices" do
             live_quote("NKE", price: 66.0, previous_close: 60.0))
     refresh("/fr/live-markets/best-performing-stocks")
 
-    expect(rows(refreshed.at_css("#year")).first).to eq(["$120.00 En direct", "▲ +20.0%"])
+    expect(rows(refreshed.at_css("#year")).first).to eq(["120,00 $ En direct", "▲ +20,0 %"])
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued
   end

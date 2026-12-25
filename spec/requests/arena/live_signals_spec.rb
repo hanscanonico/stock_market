@@ -83,7 +83,7 @@ RSpec.describe "Arena signals at current prices" do
     it "says what a test in cash would do, in French too", :aggregate_failures do
       price_of("SPY", 101.0)
       get "/fr/alpha-arena/examples/breakout/spy"
-      expect(followed.text.squish).to eq("Au prix plus récent de $101.00, elle resterait en liquidités.")
+      expect(followed.text.squish).to eq("Au prix plus récent de 101,00 $, elle resterait en liquidités.")
 
       price_of("SPY", 120.0)
       ask "/live-signals/spy/breakout"

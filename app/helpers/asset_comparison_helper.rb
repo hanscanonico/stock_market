@@ -40,7 +40,7 @@ module AssetComparisonHelper
 
     (winner, higher), (loser, lower) = second.last > first.last ? [second, first] : [first, second]
     t("assets.show.caption.#{lower == higher ? 'same_change' : 'outperformed'}",
-      **days, winner: winner.processed_name, loser: loser.processed_name, points: format("%.2f", higher - lower),
+      **days, winner: winner.processed_name, loser: loser.processed_name, points: grouped_number(higher - lower),
               winner_change: signed_change(higher), loser_change: signed_change(lower))
   end
 

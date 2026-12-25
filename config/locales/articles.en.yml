@@ -44,11 +44,6 @@ en:
         description: "Screeners, indicator alerts and the AI trading agents leaderboard."
     data:
       format:
-        separator: "."
-        delimiter: ","
-        percent: "%n%"
-        percent_unit: "%"
-        currency: "%u%n"
         long_date: "%B %-d, %Y"
         short_date: "%b %-d, %Y"
         compact_date: "%b %-d, %Y"
