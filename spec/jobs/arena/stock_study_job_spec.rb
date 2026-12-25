@@ -3,14 +3,14 @@
 require "rails_helper"
 
 RSpec.describe Arena::StockStudyJob do
-  before { allow(Arena::StockStudyService).to receive(:call) }
-
   it "runs a stock that is due, and skips one renewed while its job was waiting" do
+    replayed = []
+    allow(Arena::StockStudyService).to receive(:call) { |symbol:| replayed << symbol }
     allow(Arena::StockResult).to receive(:due_symbols).and_return(["KO"])
 
     %w[KO PEP].each { |symbol| described_class.perform_now(symbol) }
 
-    expect(Arena::StockStudyService).to have_received(:call).once.with(symbol: "KO")
+    expect(replayed).to eq(["KO"])
   end
 
   it "shares the limit of one replay at a time, after everyone else's", :aggregate_failures do
