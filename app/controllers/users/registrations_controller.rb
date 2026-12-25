@@ -15,6 +15,14 @@ module Users
       end
     end
 
+    # Stripe would go on charging for an account that no longer exists.
+    def destroy
+      return super unless resource.may_be_charged?
+
+      alert = t("devise.registrations.edit.cancel_subscription_first")
+      redirect_to edit_user_registration_path, alert:, status: :see_other
+    end
+
     private
 
     def build_resource(hash = {})
