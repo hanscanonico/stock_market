@@ -102,7 +102,7 @@ module LiveQuotesHelper
   end
 
   # +text+ as it is for a price that stays on its last close: +live+ is nil.
-  def listed_price(live, text) = live ? live_price(live, text: text) : text
+  def listed_price(live, text, **) = live ? live_price(live, text: text, **) : text
 
   # The year is only worth its room if it isn't this one.
   def listed_close(date)

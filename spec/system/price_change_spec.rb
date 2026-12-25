@@ -100,6 +100,35 @@ RSpec.describe "A price that changes on an open page", :js do
     expect(tints).to eq([["$103.00", "var(--positive)"]])
   end
 
+  it "isn't tinted as the exchange rate turns the move of its stock round", :aggregate_failures do
+    create(:foreign_exchange, symbol: "EURUSD=X", name: "EUR/USD", base_currency: "EUR", quote_currency: "USD")
+    Asset.where(symbol: %w[AAPL EURUSD=X]).find_each do |asset|
+      seed_asset_values(asset, [Date.new(2025, 12, 23), Date.new(2025, 12, 31), Date.new(2026, 12, 22)]) { { close: asset.symbol == "AAPL" ? 100 : 1.25 } }
+      asset.refresh_price_cache!
+    end
+    publish(live_quote("EURUSD=X", price: 1.2), live_quote("AAPL", price: 120.0, at: 1.second.from_now))
+    visit "/us-stocks-in-euros"
+    slow_down
+    expect(page).to have_css(".asset-table-price", text: "€100.00")
+
+    refresh_with("EURUSD=X": 1.21, AAPL: 120.1)
+    expect(page).to have_css(".asset-table-price", text: "€99.26")
+    expect(tints).to be_empty
+
+    refresh_with("EURUSD=X": 1.2, AAPL: 120.6)
+    expect(page).to have_css(".asset-table-price", text: "€100.50")
+    expect(tints).to eq([["€100.50", "var(--positive)"]])
+    page.execute_script("document.getAnimations().forEach((animation) => animation.cancel())")
+
+    refresh_with("EURUSD=X": 1.19, AAPL: 120.0)
+    expect(page).to have_css(".asset-table-price", text: "€100.84")
+    expect(tints).to be_empty
+
+    refresh_with("EURUSD=X": 1.19, AAPL: 119.0)
+    expect(page).to have_css(".asset-table-price", text: "€100.00")
+    expect(tints).to eq([["€100.00", "var(--negative)"]])
+  end
+
   it "isn't tinted by a move from the time the page was out of sight", :aggregate_failures do
     visit "/instruments/AAPL"
     slow_down
