@@ -15,4 +15,8 @@
   .group-returns.currency-returns .assets-table .asset-table-name {
     grid-column: span 2;
   }
+
+  .group-returns.currency-returns .assets-table .asset-table-row > .asset-table-price {
+    grid-column: auto;
+  }
 }
