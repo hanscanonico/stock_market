@@ -1,0 +1,24 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe Subscriptions::PricingPage do
+  let(:page) { described_class.build }
+
+  it "says of each rule what the app grants to either plan", :aggregate_failures do
+    rows = page.groups.values.flatten.index_by(&:name)
+
+    expect(rows["active_alert_limit"]).to have_attributes(free: 1, pro: nil)
+    expect(rows["saved_screener_limit"]).to have_attributes(free: 1, pro: 10)
+    expect(rows["notify_saved_screener"]).to have_attributes(free: false, pro: true)
+  end
+
+  it "leaves out no rule on which the plans differ" do
+    free = build(:user)
+    pro = build(:user, plan: :pro)
+    rules = Entitlement.singleton_methods.select { |rule| Entitlement.method(rule).arity == 1 }
+
+    expect(described_class::RULES.values.flatten)
+      .to match_array(rules.reject { |rule| Entitlement.public_send(rule, free) == Entitlement.public_send(rule, pro) })
+  end
+end

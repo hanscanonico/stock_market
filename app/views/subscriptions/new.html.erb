@@ -1,53 +1,65 @@
 <% set_seo(title: t("seo.pricing.title"), description: t("seo.pricing.description"), canonical: new_subscription_url) %>
 
 <div class="pricing-page">
-  <div class="pricing-header">
-    <h1 class="pricing-title"><%= t("subscriptions.new.title") %></h1>
-    <p class="pricing-subtitle"><%= t("subscriptions.new.subtitle") %></p>
-  </div>
+  <div class="pricing-plans">
+    <header class="pricing-header">
+      <h1 class="pricing-title"><%= t("subscriptions.new.title") %></h1>
+      <p class="pricing-subtitle"><%= t("subscriptions.new.subtitle") %></p>
+    </header>
 
-  <div class="pricing-grid">
-    <div class="pricing-card">
-      <h2 class="pricing-plan-name"><%= t("subscriptions.new.free.name") %></h2>
-      <div class="pricing-price"><%= arena_money(0) %><span><%= t("subscriptions.new.per_month") %></span></div>
-      <ul class="pricing-features">
-        <li><span class="pricing-check">✓</span> <%= arena_counted("subscriptions.new.free.features.instruments", @instrument_count) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.indicators", count: @indicator_count) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.simulations") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.watchlist") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.alerts", count: @free_alert_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.notifications") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.screener", count: @free_screener_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.saved_screeners", count: @free_saved_screener_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.arena", count: @free_agent_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.arena_follows", count: @free_follow_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.claude_emails") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.free.features.backtests", count: @free_backtest_limit) %></li>
-      </ul>
+    <section class="pricing-plan">
+      <h2 class="pricing-plan-name"><%= t("subscriptions.new.free") %></h2>
+      <p class="pricing-price"><%= arena_money(0) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <% if user_signed_in? %>
-        <p class="text-muted text-sm text-center"><%= t("subscriptions.new.current_plan") %></p>
+        <p class="pricing-plan-note"><%= t("subscriptions.new.current_plan") %></p>
       <% else %>
         <%= link_to t("subscriptions.new.create_account"), new_user_registration_path, class: "btn btn-outline btn-block" %>
       <% end %>
-    </div>
+    </section>
 
-    <div class="pricing-card pricing-card-pro">
-      <h2 class="pricing-plan-name"><%= t("subscriptions.new.pro.name") %></h2>
-      <div class="pricing-price"><%= arena_money(9) %><span><%= t("subscriptions.new.per_month") %></span></div>
-      <p class="text-muted text-sm"><%= t("subscriptions.new.pro.tagline") %></p>
-      <ul class="pricing-features">
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.alerts") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.screener") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.saved_screeners", count: @pro_saved_screener_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena", count: @pro_agent_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena_emails") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena_follows") %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.backtests", count: @pro_backtest_limit) %></li>
-        <li><span class="pricing-check">✓</span> <%= t("subscriptions.new.pro.features.arena_check") %></li>
-      </ul>
+    <section class="pricing-plan pricing-plan-pro">
+      <h2 class="pricing-plan-name"><%= t("subscriptions.new.pro") %></h2>
+      <p class="pricing-price"><%= arena_money(9) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
-    </div>
+      <p class="pricing-plan-note"><%= t("subscriptions.new.cancel_anytime") %></p>
+    </section>
   </div>
+
+  <table class="pricing-table">
+    <caption class="visually-hidden"><%= t("subscriptions.new.compare") %></caption>
+    <colgroup><col><col class="pricing-table-plan"><col class="pricing-table-plan"></colgroup>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col"><span><%= t("subscriptions.new.free") %></span></th>
+        <th scope="col"><span><%= t("subscriptions.new.pro") %></span></th>
+      </tr>
+    </thead>
+    <% @page.groups.each do |group, rows| %>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3"><%= plan_rules_link(group) %></th></tr>
+        <% rows.each do |row| %>
+          <tr>
+            <th scope="row"><%= t("subscriptions.new.rules.#{row.name}") %></th>
+            <td><%= plan_value(row.free) %></td>
+            <td><%= plan_value(row.pro) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  </table>
+
+  <section class="pricing-both">
+    <h2 class="pricing-both-title"><%= t("subscriptions.new.both.title") %></h2>
+    <ul>
+      <li><%= arena_counted("subscriptions.new.both.instruments", @page.instrument_count) %></li>
+      <li><%= t("subscriptions.new.both.indicators", count: @page.indicator_count) %></li>
+      <li><%= t("subscriptions.new.both.simulations") %></li>
+      <li><%= t("subscriptions.new.both.watchlist") %></li>
+      <li><%= t("subscriptions.new.both.notifications") %></li>
+      <li><%= t("subscriptions.new.both.claude_emails") %></li>
+    </ul>
+  </section>
 </div>
