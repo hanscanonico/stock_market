@@ -7,6 +7,7 @@ en:
       stopped: "Not updating"
       closed: "Market closed"
       daily: "Close %{date}"
+    stopped: "Prices have stopped updating."
     pause: "Pause updates"
     resume: "Resume updates"
     screen:

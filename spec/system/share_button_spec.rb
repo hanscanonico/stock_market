@@ -21,6 +21,14 @@ RSpec.describe "Share button", :js do
     expect(page).to have_share_button("Share", wait: 5)
   end
 
+  it "has screen readers say that the link is copied, once", :aggregate_failures do
+    expect(page).to have_css("#announcements[role=status]", exact_text: "")
+    click_button "Share"
+
+    expect(page).to have_css("#announcements", exact_text: "Link copied.")
+    expect(page).to have_css("#announcements", exact_text: "", wait: 8)
+  end
+
   it "says Share again after two clicks in a row" do
     click_button "Share"
     click_button "Share"
@@ -66,6 +74,26 @@ RSpec.describe "Share button", :js do
     page.go_back
 
     expect(page).to have_share_button("Share")
+  end
+
+  it "has screen readers say it again on the way back to that page", :aggregate_failures do
+    click_button "Share"
+    expect(page).to have_css("#announcements", exact_text: "Link copied.")
+    find(".navbar-logo").click
+    expect(page).to have_no_css(".share-button")
+    page.go_back
+    expect(page).to have_share_button("Share").and have_css("#announcements", exact_text: "", wait: 0)
+    click_button "Share"
+
+    expect(page).to have_css("#announcements", exact_text: "Link copied.")
+  end
+
+  it "leaves nothing to read in the copy that the browser itself keeps of a page", :aggregate_failures do
+    click_button "Share"
+    expect(page).to have_css("#announcements", exact_text: "Link copied.")
+    page.execute_script("dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }))")
+
+    expect(page).to have_css("#announcements", exact_text: "", wait: 0)
   end
 
   it "says Share again on the way back to the dates of an instrument page changed right after a click" do

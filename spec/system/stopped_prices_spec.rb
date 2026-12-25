@@ -44,6 +44,7 @@ RSpec.describe "Live prices whose requests fail", :js do
 
     network(on: false)
     expect(page).to have_css("main .live-quote-status", exact_text: "Not updating").and have_no_css("main .is-live")
+    expect(page).to have_css("#announcements", exact_text: "Prices have stopped updating.")
     expect(page).to have_css(".asset-price", text: "$103.00")
 
     move_to(97.25)
@@ -63,6 +64,35 @@ RSpec.describe "Live prices whose requests fail", :js do
     Flipper.enable(:live_quotes)
     ask_again
     expect(page).to have_css(".asset-table-row .is-live time", exact_text: "En direct")
+  end
+
+  it "has screen readers say so once, however long it lasts", :aggregate_failures do
+    open_and_follow("/instruments/AAPL", "Live")
+    Flipper.disable(:live_quotes)
+    2.times { ask_again }
+    expect(page).to have_css("#announcements", exact_text: "Prices have stopped updating.")
+
+    page.execute_script("document.getElementById('announcements').textContent = ''")
+    2.times { ask_again }
+    expect(page).to have_css("#announcements", exact_text: "", wait: 0)
+  end
+
+  it "has them say it once for two prices that stop together", :aggregate_failures do
+    index = create(:index, symbol: "^GSPC", name: "S&P 500")
+    seed_asset_values(index, [2.days.ago.to_date, 1.day.ago.to_date]) { { close: 100 } }
+    index.refresh_price_cache!
+    publish(live_quote("^GSPC"))
+    open_and_follow("/instruments/AAPL", "Live")
+    expect(page).to have_css(".navbar-index .is-live")
+    page.execute_script(<<~JS)
+      window.said = []
+      new MutationObserver((changes) => window.said.push(...changes.flatMap(({ addedNodes }) => [...addedNodes].map((node) => node.data))))
+        .observe(document.getElementById("announcements"), { childList: true })
+    JS
+
+    network(on: false)
+    expect(page).to have_css(".navbar-index .is-stopped").and have_css("main .is-stopped")
+    expect(page.evaluate_script("window.said")).to eq(["Prices have stopped updating."])
   end
 
   it "counts only failures in a row", :aggregate_failures do

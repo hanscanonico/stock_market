@@ -732,6 +732,7 @@ en:
     share_button:
       label: "Share"
       copied: "Copied!"
+      link_copied: "Link copied."
     time_ago: "%{time} ago"
     pagination:
       show_per_page: "Show %{item_name} per page:"

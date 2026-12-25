@@ -12,6 +12,7 @@ module LiveRequestsHelper
     return {} unless LiveQuotes::Board.enabled?
 
     { id: id, data: { controller: "live-quotes stopped-prices", live_quotes_url_value: url, **data,
-                      stopped_prices_word_value: t("live_quotes.status.stopped"), action: ACTIONS } }
+                      stopped_prices_word_value: t("live_quotes.status.stopped"),
+                      stopped_prices_sentence_value: t("live_quotes.stopped"), action: ACTIONS } }
   end
 end
