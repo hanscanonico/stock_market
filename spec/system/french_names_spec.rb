@@ -16,7 +16,7 @@ RSpec.describe "Names of commodities in French" do
     expect(symbols).to eq(%w[GC=F ABT])
 
     visit "/fr/instruments/GC=F"
-    expect(page).to have_css("h1", exact_text: "Or")
+    expect(page).to have_css("h1", exact_text: "Or GC=F")
     expect(page).to have_title(/\AOr \(GC=F\)/)
     expect(page.html).not_to match(/\bGold\b/)
   end
@@ -33,7 +33,7 @@ RSpec.describe "Names of commodities in French" do
   it "keeps the English name on English pages", :aggregate_failures do
     visit "/instruments/GC=F"
 
-    expect(page).to have_css("h1", exact_text: "Gold")
+    expect(page).to have_css("h1", exact_text: "Gold GC=F")
     expect(page).to have_title(/\AGold \(GC=F\)/)
   end
 end

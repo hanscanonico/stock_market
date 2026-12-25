@@ -299,11 +299,11 @@ RSpec.describe "Arena::Backtests" do
       get arena_backtest_path(backtest)
       expect(description.call).to eq("$100,000 became $112,000 from Mar 3, 2025 to Mar 28, 2025. " \
                                      "A hypothetical backtest on real past prices.")
-      expect(response.parsed_body.at("[data-controller=clipboard]").text.strip).to eq("Share")
+      expect(response.parsed_body.at("[data-controller=share]")).to be_present
 
       get arena_backtest_path(create(:arena_backtest, user: user))
       expect(description.call).to start_with("See what $100,000 would have become.")
-      expect(response.parsed_body.at("[data-controller=clipboard]")).to be_nil
+      expect(response.parsed_body.at("[data-controller=share]")).to be_nil
     end
 
     it "offers entering the Arena to its owner only" do

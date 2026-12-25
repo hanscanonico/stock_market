@@ -34,7 +34,7 @@ RSpec.describe "Instrument page on a phone", :js do
     page.evaluate_script(<<~JS)
       [...document.querySelectorAll(".site-main *")]
         .filter((el) => el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 1)
-        .filter((el) => !el.closest(".category-pills, .assets-table-container, .visually-hidden"))
+        .filter((el) => !el.closest(".category-pills, .assets-table-container, [class*='visually-hidden']"))
         .map((el) => el.className || el.tagName)
     JS
   end

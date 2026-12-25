@@ -17,6 +17,10 @@ module ApplicationHelper
     link_to(label, path, class: classes, **aria, **)
   end
 
+  def phone_label(label, short)
+    safe_join([tag.span(label, class: "hidden-mobile"), tag.span(short, class: "hidden-desktop")], " ")
+  end
+
   def google_sign_in_enabled?
     Devise.omniauth_configs.key?(:google_oauth2)
   end

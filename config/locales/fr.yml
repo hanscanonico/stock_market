@@ -252,7 +252,6 @@ fr:
         delisted: "%{name} a été radiée de sa bourse en %{year}. Ses actions s'échangent hors cote."
         collapsed: "%{name} s'est effondré en %{year}."
         issuer_bankrupt: "La société derrière %{name} a fait faillite en %{year}."
-      back: "← Retour aux actifs"
       about:
         title: "À propos de %{name}"
         title_elided: "À propos d'%{name}"
@@ -481,6 +480,7 @@ fr:
         title: "Comparer ou choisir des dates"
         with_currency: "Comparer, choisir des dates ou changer de devise"
       test_strategy: "Tester une stratégie"
+      test_strategy_short: "Stratégie"
       claude_picks:
         title: "Les dernières notes de Claude sur %{name}"
         lead: "Dans l'Alpha Arena, des modèles Claude placent de l'argent fictif. Chaque agent classe une courte liste les jours de bourse, donne une raison pour chaque choix et n'achète que parmi les cinq premiers."
@@ -1448,7 +1448,9 @@ fr:
       paused: "En pause"
     actions:
       add_alert: "Ajouter une alerte"
+      add_alert_short: "Alerte"
       upgrade_for_alerts: "Passer à Pro pour les alertes"
+      upgrade_for_alerts_short: "Alertes Pro"
       pause: "Mettre en pause"
       resume: "Réactiver"
       delete: "Supprimer"

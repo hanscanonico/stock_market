@@ -16,18 +16,24 @@
 <div class="asset-detail container">
 
   <div class="asset-topbar">
-    <%= link_to t("assets.show.back"), instruments_path, class: "asset-breadcrumb" %>
+    <div class="asset-topbar-back">
+      <%= link_to "←\u00A0#{category_display_name(@show.asset.category)}",
+                  instruments_path(category: @show.asset.category), class: "asset-breadcrumb" %>
+    </div>
     <div class="asset-topbar-actions">
       <%= render "shared/watchlist_toggle", asset: @show.asset %>
-      <%= render "shared/share_button" %>
+      <%= render "shared/share_button", icon_on_phone: true %>
       <% if @show.testable? %>
-        <%= link_to t("assets.show.test_strategy"), new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
+        <%= link_to phone_label(t("assets.show.test_strategy"), t("assets.show.test_strategy_short")),
+                    new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
       <% end %>
       <% if @show.alertable? %>
         <% if !user_signed_in? || can?(:create_indicator_alert, :asset) %>
-          <%= link_to t("alerts.actions.add_alert"), new_price_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
+          <%= link_to phone_label(t("alerts.actions.add_alert"), t("alerts.actions.add_alert_short")),
+                      new_price_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
         <% else %>
-          <%= paywall_link_to t("alerts.actions.upgrade_for_alerts"), class: "btn btn-outline btn-sm" %>
+          <%= paywall_link_to phone_label(t("alerts.actions.upgrade_for_alerts"), t("alerts.actions.upgrade_for_alerts_short")),
+                              class: "btn btn-outline btn-sm" %>
         <% end %>
       <% end %>
     </div>
@@ -38,17 +44,10 @@
   <% end %>
 
   <div class="asset-hero">
-    <div class="asset-tags">
-      <span class="asset-tag-sym"><%= @show.asset.symbol %></span>
-      <span class="asset-tag-dot"></span>
-      <span class="asset-tag-cat"><%= category_display_name(@show.asset.category) %></span>
-      <% if @show.asset.currency.present? %>
-        <span class="asset-tag-dot"></span>
-        <span class="asset-tag-exchange"><%= @show.asset.currency %></span>
-      <% end %>
-    </div>
-
-    <h1 class="asset-name"><%= @show.asset.processed_name %></h1>
+    <h1 class="asset-name">
+      <%= @show.asset.processed_name %>
+      <span class="font-mono text-base text-muted tracking-normal nowrap"><%= @show.asset.symbol %></span>
+    </h1>
 
     <%= tag.div(**instrument_quotes_attributes(@show.asset)) do %>
       <%= render "live_quotes/price", live: @show.live_price %>

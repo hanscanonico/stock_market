@@ -19,6 +19,8 @@ module PhoneViewport
   end
 
   def clear_emulated_width = page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride")
+
+  def touch_screen(enabled) = page.driver.browser.execute_cdp("Emulation.setTouchEmulationEnabled", enabled: enabled)
 end
 
 RSpec.configure do |config|

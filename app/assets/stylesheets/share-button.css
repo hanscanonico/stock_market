@@ -1,0 +1,16 @@
+.share-button-done,
+.share-button.is-copied .share-button-idle { display: none; }
+
+.share-button.is-copied .share-button-done { display: inline; }
+
+@media (max-width: 768px) {
+  .share-button.is-icon-on-phone {
+    padding-inline: var(--space-2);
+    border-color: transparent;
+  }
+
+  .share-button.is-icon-on-phone svg {
+    width: 18px;
+    height: 18px;
+  }
+}

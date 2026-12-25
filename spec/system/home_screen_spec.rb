@@ -7,8 +7,6 @@ RSpec.describe "The site on a home screen", :js do
 
   after { touch_screen(false) }
 
-  def touch_screen(enabled) = page.driver.browser.execute_cdp("Emulation.setTouchEmulationEnabled", enabled: enabled)
-
   { "/markets-today" => "Add this site to your home screen", "/fr/markets-today" => "ajoutez ce site à votre écran d'accueil" }.each do |path, hint|
     it "is suggested to a phone, and not to a computer, at #{path}", :aggregate_failures do
       visit path
