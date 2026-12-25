@@ -1,42 +1,37 @@
 <% page_title(t("devise.sessions.new.title")) %>
-<div class="auth-page">
-  <div class="auth-card">
-    <h1 class="auth-title"><%= t("devise.sessions.new.title") %></h1>
-    <p class="auth-subtitle"><%= t("devise.sessions.new.subtitle") %></p>
+<%= render layout: "devise/shared/card", locals: { title: t("devise.sessions.new.title"), subtitle: t("devise.sessions.new.subtitle") } do %>
+  <% if google_sign_in_enabled? %>
+    <%= render "devise/shared/google_button", label: t("account.google.sign_in") %>
+    <p class="auth-divider"><span><%= t("account.google.divider") %></span></p>
+  <% end %>
 
-    <% if google_sign_in_enabled? %>
-      <%= render "devise/shared/google_button", label: t("account.google.sign_in") %>
-      <p class="auth-divider"><span><%= t("account.google.divider") %></span></p>
-    <% end %>
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "auth-form" }) do |f| %>
+    <div class="form-group">
+      <%= f.label :email, class: "form-label" %>
+      <%= f.email_field :email, required: true, autofocus: true, autocomplete: "email", class: "form-input", placeholder: t("devise.shared.placeholders.email") %>
+    </div>
 
-    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "auth-form" }) do |f| %>
-      <div class="form-group">
-        <%= f.label :email, class: "form-label" %>
-        <%= f.email_field :email, required: true, autofocus: true, autocomplete: "email", class: "form-input", placeholder: t("devise.shared.placeholders.email") %>
+    <div class="form-group">
+      <%= f.label :password, class: "form-label" %>
+      <%= f.password_field :password, required: true, autocomplete: "current-password", class: "form-input" %>
+    </div>
+
+    <div class="flex flex-wrap items-center flex-between gap-3">
+      <div class="form-group-checkbox">
+        <%= f.check_box :remember_me, class: "form-checkbox" %>
+        <%= f.label :remember_me, class: "form-checkbox-label" %>
       </div>
+      <%= link_to t("devise.sessions.new.forgot_password"), new_password_path(resource_name), class: "auth-link" %>
+    </div>
 
-      <div class="form-group">
-        <%= f.label :password, class: "form-label" %>
-        <%= f.password_field :password, required: true, autocomplete: "current-password", class: "form-input" %>
-      </div>
+    <div class="form-actions">
+      <%= f.submit t("devise.sessions.new.sign_in_button"), class: "btn btn-primary btn-block" %>
+    </div>
+  <% end %>
 
-      <div class="auth-options">
-        <div class="form-group-checkbox">
-          <%= f.check_box :remember_me, class: "form-checkbox" %>
-          <%= f.label :remember_me, class: "form-checkbox-label" %>
-        </div>
-        <%= link_to t("devise.sessions.new.forgot_password"), new_password_path(resource_name), class: "auth-link" %>
-      </div>
-
-      <div class="form-actions">
-        <%= f.submit t("devise.sessions.new.sign_in_button"), class: "btn btn-primary btn-block" %>
-      </div>
-    <% end %>
-
-    <p class="auth-links">
-      <%= t("devise.sessions.new.no_account") %>
-      <%= link_to t("devise.sessions.new.sign_up"), new_registration_path(resource_name), class: "auth-link" %>
-    </p>
-    <p class="auth-links"><%= link_to t("devise.sessions.new.resend_confirmation"), new_confirmation_path(resource_name), class: "auth-link" %></p>
-  </div>
-</div>
+  <p class="auth-links">
+    <%= t("devise.sessions.new.no_account") %>
+    <%= link_to t("devise.sessions.new.sign_up"), new_registration_path(resource_name), class: "auth-link" %>
+  </p>
+  <p class="auth-links"><%= link_to t("devise.sessions.new.resend_confirmation"), new_confirmation_path(resource_name), class: "auth-link" %></p>
+<% end %>

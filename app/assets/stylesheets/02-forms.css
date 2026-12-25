@@ -168,6 +168,7 @@
 .form-radio {
   width: var(--space-5);
   height: var(--space-5);
+  margin: 0;
   accent-color: var(--accent);
   cursor: pointer;
 }
