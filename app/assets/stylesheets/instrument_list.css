@@ -88,9 +88,8 @@ td.asset-table-year > span {
   .instrument-name > .truncate {
     display: -webkit-box;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     white-space: normal;
-    overflow-wrap: anywhere;
   }
 
   .instrument-list .extended-price {
@@ -123,14 +122,6 @@ td.asset-table-year > span {
 @media (width < 22.5em) {
   .instrument-name {
     min-width: 3rem;
-  }
-
-  .instrument-name > .row-link {
-    -webkit-line-clamp: 3;
-  }
-
-  .instrument-list .asset-table-price {
-    min-width: 5.5rem;
   }
 
   .instrument-list :is(.asset-table-price, .screen-value) {

@@ -27,7 +27,7 @@ RSpec.describe "Instruments list on a phone", :js do
 
   def cut_names
     page.evaluate_script(<<~JS)
-      [...document.querySelectorAll(".instrument-name .row-link")].filter((name) =>
+      [...document.querySelectorAll(".instrument-name > *")].filter((name) =>
         name.scrollWidth > name.clientWidth || name.scrollHeight > name.clientHeight).map((name) => name.innerText)
     JS
   end
@@ -92,16 +92,18 @@ RSpec.describe "Instruments list on a phone", :js do
     end
   end
 
-  it "writes in full, on the smallest screen, the names that start with the same words", :aggregate_failures do
+  it "writes in full, on the smallest screen and beside the star, the names that start with the same words", :aggregate_failures do
     names = { interest_rate: { "^IRX" => "Taux américain à 3 mois", "^FVX" => "Taux américain à 5 ans" },
-              foreign_exchange: { "AUDCAD=X" => "Dollar australien / dollar canadien", "AUDJPY=X" => "Dollar australien / yen japonais" } }
+              foreign_exchange: { "AUDCAD=X" => "Dollar australien / dollar canadien", "AUDJPY=X" => "Dollar australien / yen japonais" },
+              etf: { "IJR" => "iShares Core S&P Small-Cap ETF", "ITOT" => "iShares Core S&P Total U.S. Stock Market ETF" } }
+    login_as(user, scope: :user)
     emulate_width(320)
 
     names.each do |category, assets|
-      assets.each_key { |symbol| priced(create(category, symbol: symbol), 0.93, 0.94) }
+      assets.each { |symbol, name| priced(create(category, symbol: symbol, name: name), 0.93, 0.94) }
       visit "/fr/instruments?category=#{category}"
 
-      expect(all(".instrument-name .row-link").map(&:text)).to match_array(assets.values)
+      expect(all(".instrument-name").map(&:text)).to match_array(assets.map { |symbol, name| category == :etf ? "#{symbol}\n#{name}" : "#{name}\n#{symbol}" })
       expect(cut_names).to be_empty
       expect(hidden_width).to eq(0)
     end
