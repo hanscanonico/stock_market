@@ -10,7 +10,8 @@ class IndicatorAlertsController < ApplicationController
   before_action :show_what_alerts_do, only: :index, unless: :user_signed_in?
   before_action :leave_retired_asset, only: :new
   before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
-  before_action :set_alert, only: %i[destroy toggle]
+  before_action :set_alert, only: %i[edit update destroy toggle]
+  before_action -> { leave_retired_asset(@indicator_alert.asset) }, only: %i[edit update]
 
   def index
     @pagy, @indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
@@ -24,15 +25,16 @@ class IndicatorAlertsController < ApplicationController
 
   def new
     @indicator_alert = IndicatorAlert.new(prefilled_params)
-    @alertable_configs = alertable_configs
-    @preview = IndicatorAlerts::Preview.build(@indicator_alert)
+    fill_in_form
   end
+
+  def edit = fill_in_form
 
   # Of the form as it is being filled in. One left open keeps its figures once the session has ended.
   def preview
     return head(:no_content) unless user_signed_in?
 
-    preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params))
+    preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params), saved: alert_named(:alert_id))
     render partial: "preview", locals: { preview: preview }, layout: false
   end
 
@@ -43,11 +45,15 @@ class IndicatorAlertsController < ApplicationController
       Funnel::ActivateService.call(user: current_user, via: "indicator_alert")
       redirect_to indicator_alerts_path, notice: t("alerts.flash.created")
     else
-      @alertable_configs = alertable_configs
-      @chosen_right_operand = params[:right_operand_type]
-      @preview = IndicatorAlerts::Preview.build(@indicator_alert)
-      render :new, status: :unprocessable_content, formats: :html
+      refuse_form(:new)
     end
+  end
+
+  def update
+    return refuse_form(:edit) unless @indicator_alert.change(indicator_alert_params.except(:asset_id, :params))
+
+    notice = @indicator_alert.active? ? "alerts.flash.changed" : "alerts.flash.changed_while_paused"
+    redirect_to indicator_alerts_path, notice: t(notice), status: :see_other
   end
 
   def asset_options
@@ -79,6 +85,19 @@ class IndicatorAlertsController < ApplicationController
 
   private
 
+  def fill_in_form
+    @alertable_configs = IndicatorConfig::REGISTRY.values
+    @preview = IndicatorAlerts::Preview.build(@indicator_alert, saved: alert_named(:id))
+  end
+
+  def alert_named(param) = current_user.indicator_alerts.find_by(id: params[param].to_s)
+
+  def refuse_form(page)
+    @chosen_right_operand = params[:right_operand_type]
+    fill_in_form
+    render page, status: :unprocessable_content, formats: :html
+  end
+
   # The reason it stays off, or nil. update_columns: a toggle must not be blocked by condition validations (e.g. a
   # removed period).
   def switch
@@ -107,10 +126,6 @@ class IndicatorAlertsController < ApplicationController
 
   def set_alert
     @indicator_alert = current_user.indicator_alerts.find(params.expect(:id))
-  end
-
-  def alertable_configs
-    IndicatorConfig::REGISTRY.values
   end
 
   def indicator_alert_params

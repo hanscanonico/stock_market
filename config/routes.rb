@@ -205,7 +205,7 @@ Rails.application.routes.draw do
     }
     root "assets#index"
   end
-  resources :indicator_alerts, only: %i[index new create destroy] do
+  resources :indicator_alerts, only: %i[index new create edit update destroy] do
     collection do
       get :asset_options
       get :preview

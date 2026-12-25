@@ -1,0 +1,8 @@
+<% title = t("price_alerts.edit.title", name: @indicator_alert.asset.processed_name) %>
+<% set_seo(title: title, description: t("alerts.index.description"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <h1 class="text-2xl font-semibold mb-4"><%= title %></h1>
+  <%= render "form", indicator_alert: @indicator_alert, preview: @preview, alertable_configs: @alertable_configs,
+                     chosen_right_operand: @chosen_right_operand %>
+</div>

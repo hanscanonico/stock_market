@@ -72,6 +72,13 @@ RSpec.describe IndicatorAlertMailer do
     end
   end
 
+  context "with an alert changed before the email left" do
+    it "says nothing of its new condition" do
+      alerts.first.change(alerts.first.attributes.slice(*ScreenerCriteria.attribute_names).merge("threshold" => 1))
+      expect(described_class.triggered(user, [alerts.first.id]).message).to be_a(ActionMailer::Base::NullMail)
+    end
+  end
+
   context "with an alert deleted before the email left" do
     let(:kept) { price_alert(create(:stock, symbol: "KO")) }
 

@@ -31,6 +31,14 @@ RSpec.describe PushAlertsJob do
       .to eq(title: "AAPL: Rose to $350.50", body: "At the close of Dec 23, 2026", path: "/instruments/AAPL")
   end
 
+  it "says nothing of an indicator alert changed since it went off" do
+    alert = crossed(apple)
+    alert.change(alert.condition.merge("threshold" => 20))
+    described_class.perform_now(user, [alert.id], kind: "indicator")
+
+    expect(messages).to be_empty
+  end
+
   it "leaves alone a device turned on with a former key of ours" do
     devices.first.update!(server_key: "former")
     described_class.perform_now(user, [reached.id], kind: "price")

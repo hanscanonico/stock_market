@@ -30,6 +30,11 @@ FactoryBot.define do
       repeat { false }
     end
 
+    trait :gone_off do
+      last_triggered_at { Time.current }
+      last_triggered_bar_on { Date.current }
+    end
+
     trait :macd do
       indicator_kind { "macd" }
       period         { nil }

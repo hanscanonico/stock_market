@@ -5,13 +5,15 @@ module IndicatorAlerts
   class Preview
     SERIES = %i[indicator_kind output period compare_kind compare_output compare_period].freeze
 
-    attr_reader :list, :alert
+    attr_reader :list, :alert, :saved
 
     delegate :crosses?, to: :condition
 
-    def self.build(alert) = new(alert)
+    # +saved+ is the alert being changed, as it still is.
+    def self.build(alert, saved: nil) = new(alert, saved)
 
-    def initialize(alert)
+    def initialize(alert, saved)
+      @saved = saved
       @condition = ScreenerCriteria.new(alert.attributes.slice(*ScreenerCriteria.attribute_names))
       @complete = @condition.valid? && IndicatorAlert.fits_numeric_column?(:threshold, @condition.threshold || 0)
       @alert = IndicatorAlert.new(@condition.attributes.merge(asset: alert.asset))
@@ -36,12 +38,18 @@ module IndicatorAlerts
       return false unless checked? && (day || !crosses?)
 
       pair = [alert, alert.asset]
-      Indicators::ConditionEvaluationService.answers([pair], newest: { alert.asset_id => day }.compact)[pair].holds?
+      answer = Indicators::ConditionEvaluationService.answers([pair], newest: { alert.asset_id => day }.compact)[pair]
+      answer.holds? && !silent?(answer.bar_date)
     end
 
     private
 
     attr_reader :condition
+
+    # A paused alert stays paused, and one that has gone off for this condition waits.
+    def silent?(bar_date)
+      saved.present? && (!saved.active? || (saved.condition == alert.condition && !saved.due?(bar_date)))
+    end
 
     def readable?
       live && condition.indicator_kind.present? && condition.errors.attribute_names.none? { SERIES.include?(it) }

@@ -6,7 +6,7 @@ RSpec.describe EmailDeliveryJob do
   include ActiveJob::TestHelper
 
   let(:user) { create(:user, :pro) }
-  let(:alert) { create(:indicator_alert, user: user) }
+  let(:alert) { create(:indicator_alert, :gone_off, user: user) }
 
   before do
     alert

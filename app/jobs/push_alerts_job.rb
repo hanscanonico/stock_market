@@ -6,7 +6,7 @@ class PushAlertsJob < PushNewsJob
   private
 
   def message(user, alert_ids, kind:, prices: [])
-    alerts = user.public_send("#{kind}_alerts").where(id: alert_ids).includes(:asset).order(:id).to_a
+    alerts = user.public_send("#{kind}_alerts").gone_off.where(id: alert_ids).includes(:asset).order(:id).to_a
     kind == "price" ? AlertNotification.of_prices(alerts) : AlertNotification.of_indicators(alerts, prices: prices)
   end
 end

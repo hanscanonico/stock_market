@@ -387,6 +387,77 @@ RSpec.describe "IndicatorAlerts" do
     end
   end
 
+  describe "changing an alert" do
+    let(:apple) { create(:stock, symbol: "AAPL", name: "Apple Inc.", current_price: 340, current_price_date: Date.current) }
+    let!(:alert) { create(:indicator_alert, user: user, asset: apple, indicator_kind: "rsi", period: 21, threshold: 30, comparator: "crosses_below") }
+    let(:form) { { indicator_kind: "sma", period: 50, output: "value", comparator: "is_above", compare_kind: "price", compare_output: "value" } }
+
+    before { login_as(user, scope: :user) }
+
+    def main = response.parsed_body.at_css("main")
+
+    it "opens the form as the alert is, without the choice of an asset", :aggregate_failures do
+      get indicator_alerts_path
+      get response.parsed_body.at_css("#indicator_alert_#{alert.id} a[href$='/edit']")["href"]
+
+      expect(main.at_css("h1").text).to eq("Change the alert on Apple Inc.")
+      expect(main.text).not_to include("yours is in use")
+      expect(main.at_css("form.alert-form")["data-indicator-alert-saved-period-value"]).to eq("21")
+      expect(main.at_css("[name='indicator_alert[threshold]']")["value"]).to eq("30.0")
+      expect(main.css("[name='indicator_alert[asset_id]']").map { |field| [field["type"], field["value"]] }).to eq([["hidden", apple.id.to_s]])
+    end
+
+    it "takes the new condition, on the same asset, with the free alert in use", :aggregate_failures do
+      user.free!
+      patch indicator_alert_path(alert), params: { indicator_alert: form.merge(asset_id: create(:stock).id) }
+
+      expect(response).to redirect_to(indicator_alerts_path)
+      expect(flash[:notice]).to eq("Alert changed.")
+      expect(user.indicator_alerts.sole).to have_attributes(asset: apple, indicator_kind: "sma", threshold: nil, compare_kind: "price", active: true)
+    end
+
+    it "leaves a paused alert paused, and says so", :aggregate_failures do
+      alert.update_columns(active: false)
+      patch indicator_alert_path(alert), params: { indicator_alert: form }
+
+      expect(flash[:notice]).to eq(%(Saved. The alert is paused: "Resume" turns it back on.))
+      expect(alert.reload).to have_attributes(indicator_kind: "sma", active: false)
+    end
+
+    it "sends a form that is refused back as it was filled in", :aggregate_failures do
+      patch indicator_alert_path(alert), params: { indicator_alert: form.merge(comparator: ""), right_operand_type: "series" }
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(main.at_css("h1").text).to eq("Change the alert on Apple Inc.")
+      expect(main.at_css(".alert-error").text).to include("Condition can't be blank")
+      expect(main.at_css("[name=right_operand_type][checked]")["value"]).to eq("series")
+      expect(alert.reload.indicator_kind).to eq("rsi")
+    end
+
+    it "leads to the page of a symbol that is no longer quoted", :aggregate_failures do
+      apple.update!(symbol: "GONE", current_price_date: 1.year.ago)
+      get indicator_alerts_path
+      expect(response.parsed_body.at_css("#indicator_alert_#{alert.id} a[href$='/edit']")).to be_nil
+
+      [-> { get edit_indicator_alert_path(alert) }, -> { patch indicator_alert_path(alert), params: { indicator_alert: form } }].each do |request|
+        request.call
+        expect(response).to redirect_to(instrument_path(apple))
+      end
+      expect(alert.reload.indicator_kind).to eq("rsi")
+    end
+
+    { "opened" => ->(theirs) { get edit_indicator_alert_path(theirs) },
+      "changed" => ->(theirs) { patch indicator_alert_path(theirs), params: { indicator_alert: form } } }.each do |done, request|
+      it "refuses that somebody else's is #{done}", :aggregate_failures do
+        theirs = create(:indicator_alert)
+        instance_exec(theirs, &request)
+
+        expect(response).to have_http_status(:not_found)
+        expect(theirs.reload.indicator_kind).to eq("rsi")
+      end
+    end
+  end
+
   describe "PATCH /indicator_alerts/:id/toggle" do
     before { sign_in user }
 
