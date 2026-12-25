@@ -37,7 +37,7 @@ module YearlyRuns
       @now = (GroupReturns::PricesNow.build(rows: rows, session_date: first_date) if closes.any?(&:year_under_way))
     end
 
-    def common_close(group) = now ? now.common_close(group.rows, group.result.date) : group.result.date
+    def common_close(group) = now ? now.common_close(group.rows) : group.result.date
 
     private
 

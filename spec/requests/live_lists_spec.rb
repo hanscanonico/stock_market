@@ -98,10 +98,6 @@ RSpec.describe "Live prices in lists" do
   end
 
   describe "the day that most prices closed on" do
-    def closed(symbol, price)
-      live_quote(symbol, price: price, at: Time.utc(2026, 12, 23, 21), opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 21))
-    end
-
     it "is said once, above the prices", :aggregate_failures do
       publish(live_quote("AAPL", price: 102.5))
       get "/fr/instruments"
@@ -112,7 +108,7 @@ RSpec.describe "Live prices in lists" do
 
     it "is that of the session just over, before its closes are stored", :aggregate_failures do
       travel_to Time.utc(2026, 12, 23, 23)
-      publish(*%w[AAPL MSFT NVDA].map { |symbol| closed(symbol, 101.0) })
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| closing_quote(symbol, price: 101.0) })
       get "/instruments"
 
       expect(price_headers).to eq(["Price Close Dec 23"])
@@ -122,9 +118,19 @@ RSpec.describe "Live prices in lists" do
     it "stays above an open page, where the rows that close on another day say so" do
       get "/instruments"
       travel_to Time.utc(2026, 12, 23, 23)
-      publish(closed("AAPL", 101.0), asked: %w[AAPL MSFT NVDA TSLA])
+      publish(closing_quote("AAPL", price: 101.0), asked: %w[AAPL MSFT NVDA TSLA])
 
       expect(next_answer.values_at(*ids_of_prices("AAPL", "MSFT"))).to eq(["$101.00 Close Dec 23", "$100.00"])
+    end
+
+    it "stays above a page left open, where a price followed by trades after the close says its own", :aggregate_failures do
+      get "/instruments"
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(closing_quote("AAPL", price: 101.0, extended: extended_hours(:after, price: 101.5, at: 1.minute.ago)))
+
+      expect(next_answer.values_at(*ids_of_prices("AAPL")).sole).to start_with("$101.00 Close Dec 23 After hours $101.50")
+      get "/instruments/AAPL"
+      expect(response.parsed_body.at_css("#live_quote").text.squish).not_to include("Close Dec 23 After hours")
     end
 
     def ids_of_prices(*symbols) = symbols.map { |symbol| "live_price_asset_#{Asset.find_by_symbol(symbol).id}" }
@@ -140,6 +146,17 @@ RSpec.describe "Live prices in lists" do
     expect(rows.map { |symbol, price, _| [symbol, price] })
       .to eq([["TSLA", "$100.00 Close Dec 22"], ["AAPL", "$102.50 Live"]])
     expect(followed_symbols).to eq(%w[TSLA AAPL])
+  end
+
+  it "keeps the day of the closes above an open watchlist out of its rows", :aggregate_failures do
+    user = create(:user)
+    %w[TSLA AAPL].each { |symbol| create(:watchlist_item, user: user, asset: Asset.find_by_symbol(symbol)) }
+    login_as(user, scope: :user)
+    publish(asked: %w[TSLA AAPL])
+    get "/watchlist"
+
+    expect(price_headers).to eq(["Price Close Dec 22"])
+    expect(next_answer.select { |id, _| id.include?("price") }.values).to eq(["$100.00"] * 2)
   end
 
   it "draws the day of each watched asset, on the page and at each update", :aggregate_failures do

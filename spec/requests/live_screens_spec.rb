@@ -66,6 +66,7 @@ RSpec.describe "Screens at current prices" do
     it "says of a match that it no longer is one, as the price moves", :aggregate_failures do
       get "/fr/screeners/oversold-stocks"
       expect(rows.sole.second).to eq("0,00")
+      expect(followed).to eq("/fr/live-screen/oversold-stocks?noted=2026-12-22")
 
       publish(live_quote("DOWN", price: 67.0, previous_close: 61.0), live_quote("UP", price: 139.0, previous_close: 139.0))
       expect(update(followed)).to include("live_price" => "67,00 $ En direct",
@@ -88,6 +89,16 @@ RSpec.describe "Screens at current prices" do
       get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
       expect(new_matches).to match(/LATE Inc\. 2\d\.\d\d \$#{last_close - 15}0 Live ▼/)
       expect(response.parsed_body.at_css("[target=new_matches_link] template").text.squish).to eq("See the new one since then")
+    end
+
+    it "gives the day of the closes above the new ones too, once the session is over", :aggregate_failures do
+      last_close = undecided_stock("LATE").current_price
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(closing_quote("LATE", price: last_close - 15, previous_close: last_close))
+      get "/screeners/oversold-stocks"
+
+      expect(price_headers("#new_matches")).to eq(["Price Close Dec 23"])
+      expect(new_matches).to match(/LATE Inc\. 2\d\.\d\d \$#{last_close - 15}0 ▼/)
     end
 
     it "follows the stocks near the threshold without any match", :aggregate_failures do
@@ -192,6 +203,7 @@ RSpec.describe "Screens at current prices" do
       address = followed
 
       expect(address).to start_with("/live-screen?category=stock&comparator=is_below").and end_with("&symbols=DOWN&threshold=30")
+      expect(address).to include("&noted=2026-12-22&")
       expect(update(address)).to include("value_now" => "Now 31.58, no longer a match")
 
       logout(:user)

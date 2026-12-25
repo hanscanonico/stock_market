@@ -181,7 +181,9 @@ class LiveQuotesController < ApplicationController
   private
 
   # The day that the open page gives in the header of its prices, or in that of +group+.
-  def noted_close(group = nil) = group ? params[:noted].try(:[], group.to_s) : params[:noted]
+  def noted_close(group = nil)
+    group ? params.permit(noted: {}).dig(:noted, group.to_s) : params.permit(:noted)[:noted]
+  end
 
   # Those that went off lately may still be waiting on the page.
   def read_price_alerts(assets)

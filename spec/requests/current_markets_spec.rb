@@ -167,6 +167,14 @@ RSpec.describe "Markets today" do
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols - %w[^GSPC BTC-USD]), day: true).once
   end
 
+  it "reads no day from an address that someone changed", :aggregate_failures do
+    publish(live_quote("^GSPC", price: 102.5), asked: symbols)
+
+    %w[noted[]=x noted=x noted[world][]=x].each do |noted|
+      expect(refreshed("world", "/live-current-markets?#{noted}").map(&:second)).to eq(["100.00 Close Dec 22"]), noted
+    end
+  end
+
   it "speaks French", :aggregate_failures do
     get "/fr/markets-today"
 

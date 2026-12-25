@@ -62,6 +62,24 @@ RSpec.describe "Stocks up every year at current prices" do
       .to eq([["$126.00 Live", "+26.0%"], ["$95.00 Close Dec 22", "−5.0%"]])
   end
 
+  it "gives the day of the session just over in its header, before its closes are stored", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 23)
+    publish(closing_quote("CTAS", price: 126.0, previous_close: 120.0), closing_quote("TJX", price: 102.0, previous_close: 95.0))
+    get "/stocks-up-every-year"
+
+    expect(price_headers("#us")).to eq(["Price Close Dec 23"])
+    expect(rows).to eq([["$126.00", "+26.0%"], ["$102.00", "+2.0%"]])
+  end
+
+  it "gives the closes of each market their own day", :aggregate_failures do
+    seed("OR.PA", 120, on: Date.new(2026, 12, 23), currency: "EUR")
+    publish(asked: %w[CTAS TJX OR.PA])
+    get "/stocks-up-every-year"
+
+    expect([price_headers("#us"), price_headers("#cac40")]).to eq([["Price Close Dec 22"], ["Price Close Dec 23"]])
+    expect(rows.map(&:first)).to eq(["$120.00", "$95.00"])
+  end
+
   it "asks for the prices as a browser opens the page" do
     expect { get "/stocks-up-every-year", headers: { "Sec-Fetch-Dest" => "document" } }.to have_enqueued_job
   end

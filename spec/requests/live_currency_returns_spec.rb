@@ -110,6 +110,16 @@ RSpec.describe "US stocks in a currency at current prices" do
     expect(rows(refreshed["currency_rows"]).map(&:second)).to eq(["€100.00 Live", "€88.00", "€48.00"])
   end
 
+  it "gives the day of the session just over in the header, before its closes are stored", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 23)
+    publish(live_quote("EURUSD=X", price: 1.2), closing_quote("NVDA", price: 120.0, previous_close: 150.0),
+            closing_quote("MSFT", price: 132.0, previous_close: 110.0), closing_quote("NKE", price: 63.0, previous_close: 60.0))
+    get "/us-stocks-in-euros"
+
+    expect(price_headers).to eq(["Price Close Dec 23"])
+    expect(rows(html).map(&:second)).to eq(["€100.00", "€110.00", "€52.50"])
+  end
+
   it "waits for the prices that lack", :aggregate_failures do
     publish(new_york("NVDA", 120.0))
     refresh("/live-markets/us-stocks-in-euros")

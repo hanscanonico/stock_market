@@ -29,7 +29,7 @@
   white-space: nowrap;
 }
 
-/* The day of the prices, under their title. */
+/* The day of the prices, beside their title. */
 .instrument-list thead th { vertical-align: top; }
 
 .instrument-list thead .asset-table-price-date {
