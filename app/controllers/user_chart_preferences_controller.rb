@@ -6,7 +6,7 @@ class UserChartPreferencesController < ApplicationController
   protect_from_forgery with: :null_session, prepend: true
 
   # An order only persists through a saved preference; keep in sync with the guest-hidden drag handle in
-  # shared/_indicator_pane.
+  # assets/_indicator.
   before_action :authenticate_user!, only: :reorder
   before_action :load_asset
   before_action :load_or_create_preference

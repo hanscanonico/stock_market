@@ -50,10 +50,10 @@ RSpec.describe "Instrument page on a phone", :js do
       it "shows the whole price chart, readable, and an indicator pane", :aggregate_failures do
         visit instrument_path(symbol: stock.symbol, rsi_periods: [14])
 
-        expect(page).to have_css(".rsi-pane:not([hidden]) canvas", wait: 10)
+        expect(page).to have_drawn_pane("rsi")
         expect(price_plot_height).to be >= 200
         expect(fits_in_chart_container?(".chart-body")).to be(true)
-        expect(fits_in_chart_container?(".rsi-pane")).to be(true)
+        expect(fits_in_chart_container?("#indicator_rsi")).to be(true)
       end
 
       it "keeps every figure inside the screen", :aggregate_failures do

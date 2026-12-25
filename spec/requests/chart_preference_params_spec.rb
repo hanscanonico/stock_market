@@ -47,7 +47,7 @@ RSpec.describe "Saving indicator settings" do
     patch chart_preference_update_params_instrument_path("^GSPC", kind: "ichimoku"), params: { ichimoku_params: { senkou_b: "60" } }
     follow_redirect!
 
-    expect(response.parsed_body.at_css("#indicator_ichimoku [name='ichimoku_params[senkou_b]']")["value"]).to eq("60")
+    expect(response.parsed_body.at_css("#indicator_ichimoku_settings [name='ichimoku_params[senkou_b]']")["value"]).to eq("60")
     expect(user.chart_preferences.find_by(asset_id: index.id)).to be_nil
   end
 

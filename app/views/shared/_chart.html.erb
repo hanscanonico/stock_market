@@ -1,12 +1,7 @@
 <% chart_url = local_assigns[:chart_url] %>
-<% pane_symbol = local_assigns[:pane_symbol] %>
-<% sortable = pane_symbol && user_signed_in? %>
 <%= chart_library_preload_tags %>
 <div class="panel chart-container"
-     data-controller="stock-chart<%= " pane-sort" if sortable %>"
-     <% if sortable %>
-     data-pane-sort-reorder-url-value="<%= chart_preference_reorder_instrument_path(pane_symbol) %>"
-     <% end %>
+     data-controller="stock-chart"
      <% if chart_url %>
      data-stock-chart-url-value="<%= chart_url %>"
      data-stock-chart-loading-message-value="<%= t("shared.chart.loading") %>"
@@ -35,9 +30,6 @@
   </div>
   <% if local_assigns[:caption] %>
     <p id="chart_caption" class="chart-caption"><%= caption %></p>
-  <% end %>
-  <% local_assigns.fetch(:pane_configs, []).each do |config| %>
-    <%= render "shared/indicator_pane", config: config, symbol: pane_symbol %>
   <% end %>
   <%= local_assigns[:extra_controls] %>
 </div>

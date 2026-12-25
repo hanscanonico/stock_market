@@ -1,12 +1,13 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
+  static targets = ["pane"]
   static values = { reorderUrl: String }
 
   #dragged = null
 
   dragstart(event) {
-    this.#dragged = event.currentTarget.closest(".indicator-pane")
+    this.#dragged = this.paneTargets.find(pane => pane.contains(event.currentTarget))
     event.dataTransfer.effectAllowed = "move"
     event.dataTransfer.setData("text/plain", this.#dragged.dataset.paneKind)
   }
@@ -19,21 +20,16 @@ export default class extends Controller {
 
   drop(event) {
     const target = event.currentTarget
-    if (!this.#dragged || target === this.#dragged || target.hidden) return
+    if (!this.#dragged || target === this.#dragged) return
     event.preventDefault()
 
     const movingDown = this.#dragged.compareDocumentPosition(target) & Node.DOCUMENT_POSITION_FOLLOWING
     movingDown ? target.after(this.#dragged) : target.before(this.#dragged)
-    this.#persist(this.#visibleKinds())
+    this.#persist(this.paneTargets.map(pane => pane.dataset.paneKind))
   }
 
   dragend() {
     this.#dragged = null
-  }
-
-  #visibleKinds() {
-    return Array.from(this.element.querySelectorAll(".indicator-pane:not([hidden])"))
-      .map(pane => pane.dataset.paneKind)
   }
 
   #persist(positions) {

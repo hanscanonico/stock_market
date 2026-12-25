@@ -1,41 +1,30 @@
 import { Controller } from "@hotwired/stimulus"
 import { indicatorLabel, paneAxisLabel } from "chart_figures"
-import { loadChartJs } from "chart_js_loader"
 
-// Settings come from the indicator's `pane` entry in config/indicators.yml; fed by indicator_controller.js events.
+// Settings come from the indicator's `pane` entry in config/indicators.yml, and its series from indicator_controller.js.
 export default class extends Controller {
-  static targets = ["canvas"]
-  static values = { kind: String, settings: Object }
+  static targets = ["canvas", "plot"]
+  static values = { settings: Object }
 
   #chart = null
-  #chartJsLoad = null
-  #latestRequest = 0
   #zoomHandler = null
   #resetHandler = null
-  #datasetsHandler = null
   #readyHandler = null
-  #datasets = null
+  #datasets = []
 
   connect() {
-    // A dragged pane reconnects with its chart.
-    if (!this.#chart) this.element.hidden = true
     this.#zoomHandler = this.#handlePriceChartZoom.bind(this)
     this.#resetHandler = this.#handlePriceChartZoomReset.bind(this)
-    this.#datasetsHandler = this.#handleDatasetsChanged.bind(this)
-    this.#readyHandler = this.#handlePriceChartReady.bind(this)
+    this.#readyHandler = this.#draw.bind(this)
     window.addEventListener("price-chart:zoom", this.#zoomHandler)
     window.addEventListener("price-chart:zoom-reset", this.#resetHandler)
     window.addEventListener("price-chart:ready", this.#readyHandler)
-    window.addEventListener(this.#datasetsEventName, this.#datasetsHandler)
-    // Attach listeners before awaiting Chart.js — indicator_controller dispatches on its own connect.
-    this.#chartJsLoad = this.#loadChartJs()
   }
 
   disconnect() {
     window.removeEventListener("price-chart:zoom", this.#zoomHandler)
     window.removeEventListener("price-chart:zoom-reset", this.#resetHandler)
     window.removeEventListener("price-chart:ready", this.#readyHandler)
-    window.removeEventListener(this.#datasetsEventName, this.#datasetsHandler)
     // Still connected means a drag moved the pane, or the block around it: keep its chart.
     if (this.#chart && !this.element.isConnected) {
       this.#chart.destroy()
@@ -43,46 +32,18 @@ export default class extends Controller {
     }
   }
 
-  get #datasetsEventName() {
-    return `indicator:${this.kindValue}-datasets-changed`
-  }
-
-  // Awaited (not probed) by the datasets handler so an event arriving mid-fetch isn't dropped.
-  async #loadChartJs() {
-    const loaded = await loadChartJs()
-    if (!loaded) {
-      console.warn("paned-indicator-chart: Chart.js failed to load; indicator pane unavailable")
-    }
-    return loaded
-  }
-
-  // Each invocation claims a sequence number and bails once superseded, so an event
-  // still awaiting Chart.js can't overtake a later one and leave the pane stale.
-  async #handleDatasetsChanged({ detail: { datasets } }) {
-    const request = ++this.#latestRequest
-
-    if (datasets.length === 0) {
-      this.#datasets = null
-      this.element.hidden = true
-      return
-    }
-    if (!(await this.#chartJsLoad)) return
-    if (!this.element.isConnected) return
-    if (request !== this.#latestRequest) return
-
+  // An indicator can call this before connect().
+  replaceIndicatorDatasets(_kind, datasets) {
     this.#datasets = datasets
-    if (this.#stockChart()) this.#draw()
+    this.plotTarget.hidden = datasets.length === 0
+    this.#draw()
   }
 
-  // The pane borrows the price chart's labels and x range, so it redraws against every new price chart.
-  #handlePriceChartReady() {
-    if (this.#datasets && this.#stockChart()) this.#draw()
-  }
-
-  // Synchronous from here: indicator_controller dispatches twice on load, and an
-  // await before the `!this.#chart` check would let both build on one canvas.
+  // Borrows the labels and x range of the price chart, so each new price chart draws the pane again.
   #draw() {
     const stock = this.#stockChart()
+    if (!stock || this.#datasets.length === 0) return
+
     const labels = stock.data.labels
     const allDatasets = [...this.#referenceDatasets(labels.length), ...this.#datasets]
 
@@ -94,14 +55,11 @@ export default class extends Controller {
       this.#chart.update()
     }
     this.#zoomTo(stock.scales.x)
-
-    this.element.hidden = false
   }
 
   #stockChart() {
-    const el = document.querySelector("[data-controller~='stock-chart']")
-    if (!el) return null
-    return this.application.getControllerForElementAndIdentifier(el, "stock-chart")?.chart || null
+    const element = this.element.closest("[data-controller~='stock-chart']")
+    return element && this.application.getControllerForElementAndIdentifier(element, "stock-chart")?.chart
   }
 
   #createChart(labels, datasets) {

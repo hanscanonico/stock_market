@@ -229,35 +229,27 @@ en:
       sma:
         title: "Moving Averages (SMA)"
         summary: "Average closing prices over a period to identify trend direction."
-        period_label: "SMA %{period}"
       ema:
         title: "Exponential Moving Averages (EMA)"
         summary: "Like SMA but weights recent prices more heavily."
-        period_label: "EMA %{period}"
       rsi:
         title: "Relative Strength Index (RSI)"
         summary: "Momentum oscillator measuring overbought/oversold conditions (0–100)."
-        period_label: "RSI %{period}"
       macd:
         title: "MACD (12,26,9)"
         summary: "Trend-following momentum indicator from two EMAs."
-        period_label: "MACD (12,26,9)"
       bollinger_bands:
         title: "Bollinger Bands"
         summary: "Volatility bands placed above and below a moving average."
-        period_label: "BB %{period}"
       stochastic:
         title: "Stochastic Oscillator (%K / %D)"
         summary: "Compares closing price to price range over a period."
-        period_label: "Stoch %{period}"
       atr:
         title: "Average True Range (ATR)"
         summary: "Measures market volatility by averaging true price ranges."
-        period_label: "ATR %{period}"
       adx:
         title: "Average Directional Index (ADX)"
         summary: "Measures trend strength regardless of direction."
-        period_label: "ADX %{period}"
       parabolic_sar:
         title: "Parabolic SAR"
         summary: "Trailing stop-and-reverse dots for trend direction and reversals."
@@ -272,18 +264,15 @@ en:
       cci:
         title: "Commodity Channel Index (CCI)"
         summary: "Identifies cyclical price trends and overbought/oversold levels."
-        period_label: "CCI %{period}"
       obv:
         title: "On-Balance Volume (OBV)"
         summary: "Uses volume flow to predict price movement direction."
       mfi:
         title: "Money Flow Index (MFI)"
         summary: "Volume-weighted RSI measuring buying and selling pressure."
-        period_label: "MFI %{period}"
       williams_r:
         title: "Williams %R"
         summary: "Momentum oscillator showing closing price relative to high-low range."
-        period_label: "Williams %%R %{period}"
       vwap:
         title: "Volume Weighted Average Price (VWAP)"
         summary: "Average price weighted by volume; used as a fair-value benchmark."
@@ -296,11 +285,9 @@ en:
       aroon:
         title: "Aroon"
         summary: "Indicates trend direction and strength via recent highs/lows timing."
-        period_label: "Aroon %{period}"
       stochastic_rsi:
         title: "Stochastic RSI"
         summary: "Applies stochastic formula to RSI values for extra sensitivity."
-        period_label: "StochRSI %{period}"
       supertrend:
         title: "Supertrend"
         summary: "ATR-based trend-following overlay that flips on reversals."
@@ -309,46 +296,36 @@ en:
       donchian_channels:
         title: "Donchian Channels"
         summary: "Upper/lower bands from highest high and lowest low over a period."
-        period_label: "DC %{period}"
       cmf:
         title: "Chaikin Money Flow (CMF)"
         summary: "Measures buying/selling pressure using volume and price close position."
-        period_label: "CMF %{period}"
       roc:
         title: "Rate of Change (ROC)"
         summary: "Percentage change in price over a specified number of periods."
-        period_label: "ROC %{period}"
       awesome_oscillator:
         title: "Awesome Oscillator (AO)"
         summary: "Difference of 5 and 34-period simple moving averages of midpoints."
       wma:
         title: "Weighted Moving Average (WMA)"
         summary: "Moving average giving linearly greater weight to recent prices."
-        period_label: "WMA %{period}"
       hma:
         title: "Hull Moving Average (HMA)"
         summary: "Fast-reacting moving average that reduces lag almost entirely."
-        period_label: "HMA %{period}"
       dema:
         title: "Double Exponential MA (DEMA)"
         summary: "EMA of an EMA to reduce lag compared to a standard EMA."
-        period_label: "DEMA %{period}"
       tema:
         title: "Triple Exponential MA (TEMA)"
         summary: "Triple smoothing of EMA for further lag reduction."
-        period_label: "TEMA %{period}"
       trix:
         title: "Triple Smoothed EMA (TRIX)"
         summary: "Oscillator showing percentage rate of change of a triple EMA."
-        period_label: "TRIX %{period}"
       ppo:
-        title: "Percentage Price Oscillator (PPO)"
+        title: "Percentage Price Oscillator (PPO 12,26,9)"
         summary: "MACD as a percentage, making it comparable across assets."
-        period_label: "PPO (12,26,9)"
       dpo:
         title: "Detrended Price Oscillator (DPO)"
         summary: "Removes trend from price to isolate shorter-term cycles."
-        period_label: "DPO %{period}"
       tsi:
         title: "True Strength Index (TSI)"
         summary: "Double-smoothed momentum oscillator based on price change."
@@ -358,28 +335,24 @@ en:
       fisher_transform:
         title: "Fisher Transform"
         summary: "Converts prices to a Gaussian normal distribution for reversals."
-        period_label: "Fisher %{period}"
       adl:
         title: "Accumulation/Distribution Line (ADL)"
         summary: "Cumulative volume indicator tracking money flow in and out."
       force_index:
         title: "Force Index"
         summary: "Combines price change, direction, and volume to measure force."
-        period_label: "FI %{period}"
       mass_index:
         title: "Mass Index"
         summary: "Detects trend reversals by measuring high-low range expansion."
       vortex:
         title: "Vortex Indicator (VI+/VI−)"
         summary: "Two oscillators identifying start of new trends via true range."
-        period_label: "Vortex %{period}"
       klinger:
         title: "Klinger Volume Oscillator (KVO)"
         summary: "Combines volume and price to anticipate long-term trends."
       standard_deviation:
         title: "Standard Deviation"
         summary: "Statistical measure of price dispersion from its average."
-        period_label: "StdDev %{period}"
       chaikin_volatility:
         title: "Chaikin Volatility"
         summary: "Measures volatility by comparing the spread between high and low."
@@ -397,22 +370,18 @@ en:
       kama:
         title: "Kaufman Adaptive Moving Average (KAMA)"
         summary: "Adapts to market noise — fast in trends, slow in consolidation."
-        period_label: "KAMA %{period}"
       chande_momentum_oscillator:
         title: "Chande Momentum Oscillator (CMO)"
         summary: "Momentum oscillator measuring the ratio of up moves to total moves."
-        period_label: "CMO %{period}"
       choppiness_index:
         title: "Choppiness Index (CHOP)"
         summary: "Measures if the market is trending or moving sideways."
-        period_label: "CHOP %{period}"
       chaikin_oscillator:
         title: "Chaikin Oscillator"
         summary: "MACD applied to the Accumulation/Distribution Line."
       elder_ray:
         title: "Elder Ray Index"
         summary: "Bull and bear power relative to an EMA for market strength."
-        period_label: "Elder Ray %{period}"
       caption:
         from_to: "From %{first} on %{first_date} to %{last} on %{last_date}."
         from_to_change: "From %{first} on %{first_date} to %{last} on %{last_date}: %{change}."

@@ -91,11 +91,11 @@ RSpec.describe "The chart of daily closes and the live price", :js do
 
   it "keeps the indicators in line with it, and the reader's zoom", :aggregate_failures do
     visit instrument_path("AAPL", sma_periods: [20], rsi_periods: [14])
-    expect_chart(".rsi-pane canvas", days: %w[2026-12-21 2026-12-22], shown: 52)
+    expect_chart("#indicator_rsi canvas", days: %w[2026-12-21 2026-12-22], shown: 52)
 
     publish(live_quote("AAPL", price: 104.5))
     refresh
-    expect_chart(".rsi-pane canvas", days: %w[2026-12-22 2026-12-23], shown: 53)
+    expect_chart("#indicator_rsi canvas", days: %w[2026-12-22 2026-12-23], shown: 53)
     expect_chart(price: 104.5)
 
     travel(1.day)

@@ -86,8 +86,8 @@ RSpec.describe "The figures of the charts", :js do
     seed_asset_values(stock, dates.map { |date| date + 30 }) { |_date, day| { close: 1000.0 + day, high: 2500.0, low: 900.0 } }
     visit instrument_path(stock.symbol, atr_periods: [7])
 
-    expect(page).to have_css(".atr-pane:not([hidden]) canvas")
-    eventually(include("ticks" => include("1,500"))) { figures(".atr-pane canvas") }
+    expect(page).to have_drawn_pane("atr")
+    eventually(include("ticks" => include("1,500"))) { figures("#indicator_atr canvas") }
   end
 
   describe "in the tooltip of a pane" do
@@ -96,7 +96,7 @@ RSpec.describe "The figures of the charts", :js do
     def tooltips(data, locale = nil, line: "Histogram")
       page.evaluate_script(<<~JS)
         (() => {
-          const chart = window.Chart?.getChart(document.querySelector(".macd-pane canvas"))
+          const chart = window.Chart?.getChart(document.querySelector("#indicator_macd canvas"))
           if (!chart?.data.labels.length) return null
           const datasetIndex = chart.data.datasets.findIndex((dataset) => dataset.label === "#{line}")
           #{"chart.options.locale = '#{locale}'" if locale}
@@ -121,19 +121,19 @@ RSpec.describe "The figures of the charts", :js do
     end
 
     it "keep four significant digits of a value under one, and write the others as before" do
-      expect(page).to have_css(".macd-pane:not([hidden]) canvas")
+      expect(page).to have_drawn_pane("macd")
       eventually(eq(["Histogram: 0.001234", "Histogram: -0.0007185", "Histogram: -0.0002", "Histogram: 0", "Histogram: 1", "Histogram: 0",
                      "Histogram: 1,234.568", "Histogram: -12.346"])) { tooltips(values) }
     end
 
     it "use the separators of the chart's language" do
-      expect(page).to have_css(".macd-pane:not([hidden]) canvas")
+      expect(page).to have_drawn_pane("macd")
       eventually(eq(["Histogram: 0,001234", "Histogram: -0,0007185", "Histogram: -0,0002", "Histogram: 0", "Histogram: 1", "Histogram: 0",
                      "Histogram: 1\u202f234,568", "Histogram: -12,346"])) { tooltips(values, "fr-FR") }
     end
 
     it "say nothing of a bar that has no value, nor of the zero line", :aggregate_failures do
-      expect(page).to have_css(".macd-pane:not([hidden]) canvas")
+      expect(page).to have_drawn_pane("macd")
       eventually(eq(["Histogram: 0.5", nil])) { tooltips([0.5, nil]) }
       expect(tooltips([0], line: "_ref0")).to eq([nil])
     end

@@ -1,35 +1,32 @@
 import { Controller } from "@hotwired/stimulus"
 
+// Hands an indicator's series to what draws them: the price chart, or the indicator's own pane.
 export default class extends Controller {
-  static values = { kind: String, paned: Boolean, datasets: Array }
-  static outlets = ["stock-chart"]
+  static values = { kind: String, datasets: Array }
+  static outlets = ["stock-chart", "paned-indicator-chart"]
 
-  // Kept here: stockChartOutlet throws until the chart's own controller has loaded.
-  #stockChart = null
+  // Kept here: an outlet throws until its own controller has loaded.
+  #chart = null
 
   stockChartOutletConnected(stockChart) {
-    this.#stockChart = stockChart
-    this.#applyDatasets()
+    this.#drawOn(stockChart)
   }
 
   stockChartOutletDisconnected(stockChart) {
-    this.#stockChart = null
-    if (!this.panedValue) stockChart.removeIndicatorDatasets(this.kindValue)
+    this.#chart = null
+    stockChart.removeIndicatorDatasets(this.kindValue)
+  }
+
+  panedIndicatorChartOutletConnected(pane) {
+    this.#drawOn(pane)
   }
 
   datasetsValueChanged() {
-    this.#applyDatasets()
+    this.#chart?.replaceIndicatorDatasets(this.kindValue, this.datasetsValue)
   }
 
-  #applyDatasets() {
-    if (this.panedValue) {
-      this.dispatch(`${this.kindValue}-datasets-changed`, {
-        detail: { datasets: this.datasetsValue },
-        target: window,
-        cancelable: false
-      })
-    } else {
-      this.#stockChart?.replaceIndicatorDatasets(this.kindValue, this.datasetsValue)
-    }
+  #drawOn(chart) {
+    this.#chart = chart
+    this.datasetsValueChanged()
   }
 }

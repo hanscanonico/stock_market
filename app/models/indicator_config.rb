@@ -56,6 +56,8 @@ IndicatorConfig = Struct.new(
     takes_period? ? periods.uniq.sort : []
   end
 
+  def adjustable? = takes_period? || params.any?
+
   # Any period with which the live engine still reads enough bars to agree with a backtest.
   def workable_periods
     return unless takes_period?

@@ -1,0 +1,27 @@
+<%# locals: (config:, asset:, src:) %>
+<%= tag.div id: indicator_id(config), class: "indicator", data: (pane_data(config) if config.paned?) do %>
+  <div class="indicator-header">
+    <h3 class="indicator-name" id="<%= indicator_id(config, :name) %>"><%= t("#{config.i18n_namespace}.title") %></h3>
+    <%= turbo_frame_tag indicator_id(config, :settings), src: src, class: ("indicator-settings" if config.adjustable?) %>
+    <div class="indicator-actions">
+      <% if config.paned? && user_signed_in? %>
+        <span class="btn btn-secondary btn-icon btn-sm indicator-handle"
+              draggable="true"
+              aria-label="<%= t("indicator_picker.drag_to_reorder") %>"
+              data-action="dragstart->pane-sort#dragstart dragend->pane-sort#dragend">⠿</span>
+      <% end %>
+      <%= button_to "✕",
+                    chart_preference_remove_indicator_instrument_path(asset.symbol, kind: config.kind),
+                    method: :delete,
+                    class: "btn btn-secondary btn-icon btn-sm",
+                    form: { data: { turbo_stream: "" } },
+                    title: t("indicator_picker.remove"),
+                    aria: { label: t("indicator_picker.remove"), describedby: indicator_id(config, :name) } %>
+    </div>
+  </div>
+  <% if config.paned? %>
+    <div class="indicator-plot" data-paned-indicator-chart-target="plot">
+      <canvas data-paned-indicator-chart-target="canvas"></canvas>
+    </div>
+  <% end %>
+<% end %>

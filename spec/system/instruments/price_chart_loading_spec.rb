@@ -36,7 +36,7 @@ RSpec.describe "Instrument price chart loading", :js do
 
   def pane_labels(pane)
     page.evaluate_script(<<~JS)
-      window.Chart.getChart(document.querySelector(".#{pane}-pane canvas"))?.data.labels.length ?? null
+      window.Chart.getChart(document.querySelector("#indicator_#{pane} canvas"))?.data.labels.length ?? null
     JS
   end
 
@@ -53,14 +53,14 @@ RSpec.describe "Instrument price chart loading", :js do
     JS
   end
 
-  def start_the_chart_after_an_indicator
+  def start_after_an_indicator(late)
     run_first_on_each_page(<<~JS)
       let stimulus
       Object.defineProperty(window, "Stimulus", { get: () => stimulus, set: (application) => {
         stimulus = application
         const register = application.register.bind(application)
         application.register = (name, controller) => {
-          if (name !== "stock-chart") return register(name, controller)
+          if (name !== "#{late}") return register(name, controller)
           const waiting = setInterval(() => {
             if (!application.router.contexts.some(({ identifier }) => identifier === "indicator")) return
             clearInterval(waiting)
@@ -85,7 +85,7 @@ RSpec.describe "Instrument price chart loading", :js do
       delay_chart_data(1500)
       visit instrument_path(symbol: stock.symbol, sma_periods: [20], rsi_periods: [14])
 
-      expect(page).to have_css(".rsi-pane:not([hidden]) canvas", wait: 10)
+      expect(page).to have_drawn_pane("rsi")
       expect(pane_labels("rsi")).to eq(60)
       expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20")
     end
@@ -93,12 +93,21 @@ RSpec.describe "Instrument price chart loading", :js do
 
   context "with an indicator that starts before the chart" do
     it "draws its line, and the ones chosen next", :aggregate_failures do
-      start_the_chart_after_an_indicator
+      start_after_an_indicator("stock-chart")
       visit instrument_path(symbol: stock.symbol, sma_periods: [20])
       expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20")
 
-      find(".indicator-chip", text: "SMA 50").click
+      find(".indicator-chip", text: "50").click
       expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "SMA 50")
+    end
+  end
+
+  context "with an indicator that starts before its pane" do
+    it "draws the pane all the same" do
+      start_after_an_indicator("paned-indicator-chart")
+      visit instrument_path(symbol: stock.symbol, rsi_periods: [14])
+
+      expect(page).to have_drawn_pane("rsi")
     end
   end
 
@@ -125,13 +134,13 @@ RSpec.describe "Instrument price chart loading", :js do
       expect(page).to have_css(".chart-status:not(.is-error)", text: I18n.t("shared.chart.loading"))
     end
 
-    it "hides an indicator's pane on the way back, as it has no chart to line up with", :aggregate_failures do
+    it "hides an indicator's drawing on the way back, as it has no chart to line up with", :aggregate_failures do
       visit instrument_path(symbol: stock.symbol, rsi_periods: [14])
-      expect(page).to have_css(".rsi-pane:not([hidden]) canvas", wait: 10)
+      expect(page).to have_drawn_pane("rsi")
 
       leave_and_come_back { block_chart_requests }
       expect(page).to have_css(".chart-status.is-error", wait: 10)
-      expect(page).to have_no_css(".rsi-pane")
+      expect(page).to have_css("#indicator_rsi .indicator-chip").and have_no_css("#indicator_rsi canvas")
     end
 
     it "replaces the loading status with an error message" do

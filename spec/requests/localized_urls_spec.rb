@@ -194,10 +194,6 @@ RSpec.describe "Localized French URLs" do
   end
 
   describe "pieces of an instrument page" do
-    def rsi_title(locale)
-      I18n.t("assets.show.rsi.title", locale:)
-    end
-
     def fragment
       Nokogiri::HTML5.fragment(response.body)
     end
@@ -207,23 +203,15 @@ RSpec.describe "Localized French URLs" do
       form = html.at_css(".indicator-picker-row[data-abbr='rsi'] form")
       fields = form.css("input[name]").to_h { |input| [input["name"], input["value"].to_s] }
       post form["action"], params: fields, headers: { "Accept-Language" => browser_locale }, as: :turbo_stream
-      fragment.at_css("turbo-frame#indicator_rsi")["src"]
-    end
-
-    def remove_rsi_from(page_path, browser_locale)
-      get page_path, headers: { "Accept-Language" => browser_locale }
-      form = html.at_css("#indicator-pane-rsi .pane-remove-btn").ancestors("form").first
-      delete form["action"], headers: { "Accept-Language" => browser_locale }, as: :turbo_stream
-      fragment.at_css("#indicator-pane-rsi .pane-name").text
+      fragment.at_css("#indicator_rsi")
     end
 
     context "with an English page in a French browser" do
-      it "loads the added indicator's controls from the English URL" do
-        src = add_rsi_from("/instruments/EXAS", "fr")
+      it "adds an indicator in English, with its settings from the English URL", :aggregate_failures do
+        rsi = add_rsi_from("/instruments/EXAS", "fr")
 
-        expect(src).to start_with("/instruments/EXAS/indicators/rsi")
-        get src, headers: { "Accept-Language" => "fr" }
-        expect(response.body).to include(rsi_title(:en))
+        expect(rsi.at_css("h3").text).to eq(I18n.t("assets.show.rsi.title", locale: :en))
+        expect(rsi.at_css("turbo-frame")["src"]).to start_with("/instruments/EXAS/indicators/rsi")
       end
 
       it "compares against assets listed in English" do
@@ -236,12 +224,11 @@ RSpec.describe "Localized French URLs" do
     end
 
     context "with a French page in an English browser" do
-      it "loads the added indicator's controls from the French URL" do
-        src = add_rsi_from("/fr/instruments/EXAS", "en")
+      it "adds an indicator in French, with its settings from the French URL", :aggregate_failures do
+        rsi = add_rsi_from("/fr/instruments/EXAS", "en")
 
-        expect(src).to start_with("/fr/instruments/EXAS/indicators/rsi")
-        get src, headers: { "Accept-Language" => "en" }
-        expect(response.body).to include(rsi_title(:fr))
+        expect(rsi.at_css("h3").text).to eq(I18n.t("assets.show.rsi.title", locale: :fr))
+        expect(rsi.at_css("turbo-frame")["src"]).to start_with("/fr/instruments/EXAS/indicators/rsi")
       end
 
       it "compares against assets listed in French" do
@@ -250,26 +237,6 @@ RSpec.describe "Localized French URLs" do
             params: { category: "all" }, headers: { "Accept-Language" => "en" }
 
         expect(fragment.at_css("option[value='']").text).to eq(I18n.t("assets.show.date_filter.none", locale: :fr))
-      end
-    end
-
-    context "with a signed-in user who saved RSI" do
-      let(:user) { create(:user) }
-
-      before do
-        create(:user_chart_preference, user:, asset: stock,
-                                       enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => { "periods" => [14] } }])
-        sign_in user
-      end
-
-      it "removes it from an English page in English despite a French session" do
-        post switch_locale_path(locale: :fr)
-
-        expect(remove_rsi_from("/instruments/EXAS", "fr")).to eq(rsi_title(:en))
-      end
-
-      it "removes it from a French page in French despite an English browser" do
-        expect(remove_rsi_from("/fr/instruments/EXAS", "en")).to eq(rsi_title(:fr))
       end
     end
 

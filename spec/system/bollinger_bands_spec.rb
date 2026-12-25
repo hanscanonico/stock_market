@@ -65,7 +65,7 @@ RSpec.describe "Bollinger Bands indicator gating" do
         visit indicator_instrument_path(symbol: stock.symbol, kind: :bollinger_bands,
                                         bollinger_bands_periods: [10])
 
-        expect(page).to have_css(".bollinger_bands-controls")
+        expect(page).to have_css("#indicator_bollinger_bands_settings .indicator-chip")
       end
     end
   end

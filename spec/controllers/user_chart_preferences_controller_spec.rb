@@ -47,7 +47,7 @@ RSpec.describe UserChartPreferencesController do
         it "draws it with its saved settings and saves nothing", :aggregate_failures do
           post :add_indicator, params: { symbol: stock.symbol, kind: "rsi" }, format: :turbo_stream
 
-          expect(response.body).to include('id="indicator-pane-rsi"', 'id="indicator_rsi"')
+          expect(response.body).to include('target="indicator_panes"', 'id="indicator_rsi"')
           expect(assigns(:frame_src)).to include({ rsi_periods: [7] }.to_query)
           expect(pref.reload.enabled_indicators).to eq([sma, rsi])
         end

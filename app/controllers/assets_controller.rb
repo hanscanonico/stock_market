@@ -48,8 +48,7 @@ class AssetsController < ApplicationController
     no_store if user_signed_in?
     @show = Assets::ShowPage.build(window: chart_window, range: params[:range] || Assets::ChartRange::DEFAULT)
     ask_as_the_page_opens { ask_for_instrument(@show.live_price) }
-    @active_indicator_entries = build_active_indicator_entries(@show.asset)
-    @pane_configs = build_pane_configs(@active_indicator_entries)
+    @panes, @overlays = build_active_indicator_entries(@show.asset).partition { |entry| entry[:config].paned? }
     @block_order = build_block_order
   end
 
@@ -59,7 +58,7 @@ class AssetsController < ApplicationController
     selection = indicator_selection(config)
     datasets = window.indicator_datasets(config, **selection)
     response.headers["X-Robots-Tag"] = "noindex"
-    render partial: "indicator_controls", layout: false,
+    render partial: "indicator_settings", layout: false,
            locals: { asset: window.asset, config: config, datasets: datasets, **selection }
   end
 

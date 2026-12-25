@@ -18,7 +18,7 @@ RSpec.describe "Indicator picker" do
     it "shows the price chart with no indicator panes, and the add indicator button", :aggregate_failures do
       visit instrument_path(stock.symbol)
       expect(page).to have_css(".chart-body canvas")
-      expect(page).to have_no_css(".indicator-pane:not([hidden])")
+      expect(page).to have_no_css(".indicator")
       expect(page).to have_button(I18n.t("indicator_picker.add_indicator"))
     end
 
@@ -60,7 +60,7 @@ RSpec.describe "Indicator picker" do
       within(".indicator-picker-dialog") do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
       end
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
     end
 
     it "keeps an average a line over a bar chart, and back", :aggregate_failures do
@@ -81,7 +81,7 @@ RSpec.describe "Indicator picker" do
           find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add", locale: :fr))
         end
 
-        within("turbo-frame#indicator_rsi") do
+        within("#indicator_rsi") do
           french_title = I18n.t("assets.show.rsi.title", locale: :fr)
           expect(page).to have_css("h3", text: /#{Regexp.escape(french_title)}/i)
         end
@@ -112,7 +112,7 @@ RSpec.describe "Indicator picker" do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
       end
 
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
       expect(page).to have_no_css(".indicator-picker-dialog[open]")
     end
 
@@ -122,10 +122,10 @@ RSpec.describe "Indicator picker" do
       within(".indicator-picker-dialog") do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
       end
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
 
       visit instrument_path(stock.symbol)
-      expect(page).to have_no_css(".rsi-pane:not([hidden])")
+      expect(page).to have_no_css("#indicator_rsi")
       expect(UserChartPreference.count).to eq(0)
     end
   end
@@ -147,7 +147,7 @@ RSpec.describe "Indicator picker" do
       within(".indicator-picker-dialog") do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
       end
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
     end
 
     it "persists the added indicator across reloads" do
@@ -156,10 +156,10 @@ RSpec.describe "Indicator picker" do
       within(".indicator-picker-dialog") do
         find("[data-name='#{I18n.t('assets.show.rsi.title').downcase}']").click_button(I18n.t("indicator_picker.add"))
       end
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
 
       visit instrument_path(stock.symbol)
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
     end
 
     it "adds an indicator saved from another tab since the page was opened" do
@@ -172,7 +172,7 @@ RSpec.describe "Indicator picker" do
       within(".indicator-picker-dialog") do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
       end
-      expect(page).to have_css(".rsi-pane:not([hidden])", count: 1)
+      expect(page).to have_drawn_pane("rsi").and have_css(".indicator", count: 1)
     end
 
     it "removes an indicator via the pane X button" do
@@ -181,10 +181,10 @@ RSpec.describe "Indicator picker" do
         enabled_indicators: [{ "kind" => "rsi", "position" => 0, "params" => { "periods" => [14] } }]
       )
       visit instrument_path(stock.symbol)
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
 
-      find(".rsi-pane .pane-remove-btn").click
-      expect(page).to have_no_css(".rsi-pane:not([hidden])")
+      within("#indicator_rsi") { click_button I18n.t("indicator_picker.remove") }
+      expect(page).to have_no_css("#indicator_rsi")
     end
 
     it "names each indicator chart without a mouse over it, clear of its buttons", :aggregate_failures do
@@ -194,10 +194,10 @@ RSpec.describe "Indicator picker" do
       )
       visit instrument_path(stock.symbol)
 
-      name = find(".rsi-pane .pane-name", text: "Relative Strength Index (RSI)")
-      expect(find(".rsi-pane .pane-remove-btn").rect.x).to be > name.rect.x + name.rect.width
-      row = find(".rsi-pane .pane-chrome").rect
-      expect(find(".rsi-pane canvas").rect.y).to be >= row.y + row.height
+      name = find("#indicator_rsi h3", text: "Relative Strength Index (RSI)")
+      expect(find("#indicator_rsi .indicator-actions").rect.x).to be > name.rect.x + name.rect.width
+      row = find("#indicator_rsi .indicator-header").rect
+      expect(find("#indicator_rsi canvas").rect.y).to be >= row.y + row.height
     end
 
     it "uses different preferences per asset" do
@@ -211,10 +211,10 @@ RSpec.describe "Indicator picker" do
       )
 
       visit instrument_path(stock.symbol)
-      expect(page).to have_css(".rsi-pane:not([hidden])")
+      expect(page).to have_drawn_pane("rsi")
 
       visit instrument_path(stock2.symbol)
-      expect(page).to have_no_css(".rsi-pane:not([hidden])")
+      expect(page).to have_no_css("#indicator_rsi")
     end
 
     context "with SMA and EMA overlays on the price chart" do
@@ -233,19 +233,19 @@ RSpec.describe "Indicator picker" do
       it "takes a removed overlay's lines off the chart and keeps the others", :aggregate_failures do
         expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "EMA 20")
 
-        find(".sma-controls .indicator-controls-remove-btn").click
+        within("#indicator_sma") { click_button I18n.t("indicator_picker.remove") }
 
-        expect(page).to have_no_css(".sma-controls")
+        expect(page).to have_no_css("#indicator_sma")
         expect(page).to draw_price_chart_datasets("Apple Inc.", "EMA 20")
       end
 
       it "draws exactly the chosen periods after a period change", :aggregate_failures do
         expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "EMA 20")
 
-        within(".sma-controls") { check("sma_periods[]", option: "50", allow_label_click: true) }
+        within("#indicator_sma") { check("sma_periods[]", option: "50", allow_label_click: true) }
         expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 20", "SMA 50", "EMA 20")
 
-        within(".sma-controls") { uncheck("sma_periods[]", option: "20", allow_label_click: true) }
+        within("#indicator_sma") { uncheck("sma_periods[]", option: "20", allow_label_click: true) }
         expect(page).to draw_price_chart_datasets("Apple Inc.", "SMA 50", "EMA 20")
       end
     end

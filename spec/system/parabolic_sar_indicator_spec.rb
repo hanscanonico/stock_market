@@ -18,9 +18,9 @@ RSpec.describe "Parabolic SAR indicator gating" do
 
   context "as a guest" do
     it "shows the PSAR title" do
-      visit_psar_indicator
+      visit instrument_path(symbol: stock.symbol, parabolic_sar_enabled: 1)
 
-      expect(page).to have_text(I18n.t("assets.show.parabolic_sar.title"))
+      expect(page).to have_css("#indicator_parabolic_sar h3", text: I18n.t("assets.show.parabolic_sar.title"))
     end
 
     it "shows param inputs for step and max" do
@@ -37,9 +37,9 @@ RSpec.describe "Parabolic SAR indicator gating" do
     before { login_as(free_user, scope: :user) }
 
     it "shows the PSAR title" do
-      visit_psar_indicator
+      visit instrument_path(symbol: stock.symbol, parabolic_sar_enabled: 1)
 
-      expect(page).to have_text(I18n.t("assets.show.parabolic_sar.title"))
+      expect(page).to have_css("#indicator_parabolic_sar h3", text: I18n.t("assets.show.parabolic_sar.title"))
     end
 
     it "shows param inputs for step and max" do
@@ -63,9 +63,9 @@ RSpec.describe "Parabolic SAR indicator gating" do
     before { login_as(pro_user, scope: :user) }
 
     it "shows the PSAR title" do
-      visit_psar_indicator
+      visit instrument_path(symbol: stock.symbol, parabolic_sar_enabled: 1)
 
-      expect(page).to have_text(I18n.t("assets.show.parabolic_sar.title"))
+      expect(page).to have_css("#indicator_parabolic_sar h3", text: I18n.t("assets.show.parabolic_sar.title"))
     end
 
     it "shows param inputs" do

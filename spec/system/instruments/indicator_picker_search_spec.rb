@@ -39,7 +39,7 @@ RSpec.describe "Searching the indicator picker", :js do
     expect(page).to have_css(".indicator-picker-row", count: 1)
     expect(page).to have_css(".indicator-picker-row", text: "Bollinger Bands")
 
-    find(".indicator-picker-close").click
+    find("dialog button[aria-label='#{I18n.t('indicator_picker.close')}']").click
     click_button I18n.t("indicator_picker.add_indicator")
     expect(page).to have_css(".indicator-picker-row", count: IndicatorConfig::REGISTRY.size)
   end

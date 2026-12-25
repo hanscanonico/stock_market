@@ -19,7 +19,7 @@ RSpec.describe "Heikin-Ashi indicator control" do
     it "renders the indicator pane without a checkbox" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :heikin_ashi)
 
-      expect(page).to have_css(".heikin_ashi-controls")
+      expect(page).to have_css("#indicator_heikin_ashi_settings [data-controller=indicator]")
       expect(page).to have_no_css("input[name='heikin_ashi_enabled'][type='checkbox']")
     end
   end
@@ -29,7 +29,7 @@ RSpec.describe "Heikin-Ashi indicator control" do
       visit indicator_instrument_path(symbol: stock.symbol, kind: :heikin_ashi,
                                       heikin_ashi_enabled: "1")
 
-      expect(page).to have_css(".heikin_ashi-controls")
+      expect(page).to have_css("#indicator_heikin_ashi_settings [data-controller=indicator]")
     end
   end
 end

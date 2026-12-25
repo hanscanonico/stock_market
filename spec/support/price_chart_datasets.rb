@@ -25,6 +25,11 @@ module PriceChartDatasets
     JS
   end
 
+  # A pane's canvas is on the page before anything is drawn on it.
+  def have_drawn_pane(kind)
+    have_css("#indicator_#{kind} canvas") { |canvas| page.evaluate_script("Boolean(window.Chart?.getChart(arguments[0]))", canvas) }
+  end
+
   def record_page_errors
     page.execute_script(<<~JS)
       window.pageErrors = []
