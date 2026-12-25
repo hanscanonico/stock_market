@@ -36,7 +36,7 @@ module LiveQuotes
     def volume_share
       return unless volume && comparable?
 
-      average = Assets::AverageVolumeService.call(asset: asset)
+      average = Assets::AverageVolumeService.call(asset: asset, before: date)
       volume * 100.0 / average if average&.positive?
     end
 
