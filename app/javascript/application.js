@@ -9,6 +9,11 @@ document.addEventListener("turbo:before-cache", () => {
   document.querySelectorAll("[autofocus]").forEach((element) => element.removeAttribute("autofocus"))
 })
 
+// Turbo's copy of a page is its body alone. After Back, <html> would keep the language of the page that was left.
+document.addEventListener("turbo:render", () => {
+  if (document.body.lang) document.documentElement.lang = document.body.lang
+})
+
 const AFTER_AN_ERROR = 60 * 1000
 
 // A frame redirected to another page, such as sign-in, would only say "Content missing". An error stays in its frame,

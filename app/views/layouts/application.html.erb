@@ -39,7 +39,7 @@
     <%= stylesheet_link_tag site_stylesheet, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="site-body" data-controller="cookie-consent price-change" data-action="turbo:before-morph-element->price-change#tint">
+  <body class="site-body" lang="<%= I18n.locale %>" data-controller="cookie-consent price-change" data-action="turbo:before-morph-element->price-change#tint">
     <%= render "shared/navbar" %>
     <main class="site-main">
       <%= render "shared/flash_messages" %>
