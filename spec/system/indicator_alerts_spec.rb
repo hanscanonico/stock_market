@@ -58,6 +58,8 @@ RSpec.describe "Indicator Alerts", :js do
       stock.refresh_price_cache!
     end
 
+    def top_of_the_button = page.evaluate_script("document.querySelector('.alert-form [type=submit]').getBoundingClientRect().top + scrollY")
+
     it "follows the form as it is filled in", :aggregate_failures do
       visit new_indicator_alert_path(asset_id: stock.id)
       expect(page).to have_css("#alert_preview", text: "Apple Inc.")
@@ -76,7 +78,28 @@ RSpec.describe "Indicator Alerts", :js do
 
       choose I18n.t("alerts.form.another_series")
       expect(page).to have_no_css("#alert_preview", text: "came true")
-      expect(page).to have_css("#alert_preview", text: "SMA (20) at 92")
+      expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
+    end
+
+    it "doesn't move the button as its lines come", :aggregate_failures do
+      visit new_indicator_alert_path
+      select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
+      expect(page).to have_css(".ts-control").and have_css("#alert_preview", text: "Choose an asset")
+      top = top_of_the_button
+
+      find(".ts-control").click
+      find(".ts-dropdown .option", text: "AAPL").click
+      expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
+      expect(top_of_the_button).to eq(top)
+
+      select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
+      fill_in "indicator_alert[threshold]", with: "91"
+      expect(page).to have_css("#alert_preview", text: "came true once")
+      expect(top_of_the_button).to eq(top)
+
+      select I18n.t("alerts.comparators.is_above"), from: "indicator_alert[comparator]"
+      expect(page).to have_css("#alert_preview", text: "This is already the case")
+      expect(top_of_the_button).to eq(top)
     end
   end
 

@@ -21,6 +21,7 @@ module IndicatorAlerts
     end
 
     def live = list.prices.first
+    def incomplete? = !@complete
 
     def values = (CurrentValues.build(alerts: [alert]).for(alert) if readable?)
 

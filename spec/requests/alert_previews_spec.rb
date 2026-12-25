@@ -131,11 +131,12 @@ RSpec.describe "The preview of an indicator alert" do
   end
 
   it "shows what there is of a condition still being filled in", :aggregate_failures do
-    expect(preview(comparator: "", threshold: "")).to end_with("On Dec 22, 2026: SMA (2) at 90")
-    expect(preview(asset_id: "")).to eq("")
-    expect(preview(threshold: "1e400")).to end_with("SMA (2) at 90")
+    unfinished = "Complete the condition to see how often it was met in the past year."
+    expect(preview(comparator: "", threshold: "")).to end_with("On Dec 22, 2026: SMA (2) at 90 #{unfinished}")
+    expect(preview(asset_id: "")).to eq("Choose an asset to see where it stands.")
+    expect(preview(threshold: "1e400")).to end_with("SMA (2) at 90 #{unfinished}")
     [{ period: 99_999 }, { indicator_kind: "" }, { indicator_kind: "nothing", comparator: "sideways" }].each do |refused|
-      expect(preview(**refused)).to eq("Apple Inc. $90.00 Close Dec 22 0.00%")
+      expect(preview(**refused)).to eq("Apple Inc. $90.00 Close Dec 22 0.00% #{unfinished}")
     end
   end
 
@@ -144,7 +145,7 @@ RSpec.describe "The preview of an indicator alert" do
     expect(text).to include("SMA (2) at 90", "At the closes of the past year")
 
     get new_indicator_alert_path
-    expect(text).to eq("")
+    expect(text).to eq("Choose an asset to see where it stands.")
   end
 
   it "stays in a form that is refused" do

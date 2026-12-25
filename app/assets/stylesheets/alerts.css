@@ -32,6 +32,15 @@
   flex-shrink: 0;
 }
 
+/* Room for all its lines: they come after the reader's choices, and would push the button away as it is pressed. */
+.alert-preview {
+  min-height: 9lh;
+  padding: var(--space-3) var(--space-4);
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-default);
+}
+
 .alert-condition {
   color: var(--ink-secondary);
 }
