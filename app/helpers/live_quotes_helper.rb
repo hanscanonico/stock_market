@@ -97,8 +97,8 @@ module LiveQuotesHelper
   # An open page colours a price that changes. It needs to know whose it is, as rows can change places, and its age.
   def price_data(symbol, price, fetched_at) = { price: price, price_of: symbol, price_at: fetched_at&.to_i }
 
-  def live_price(live, price = live.price, text: instrument_price(live.asset, price), **)
-    tag.span(text, data: price_data(live.asset.symbol, price, live.fetched_at), **)
+  def live_price(live, price = live.price, at: live.price_fetched_at, text: instrument_price(live.asset, price), **)
+    tag.span(text, data: price_data(live.asset.symbol, price, at), **)
   end
 
   # +text+ as it is for a price that stays on its last close: +live+ is nil.

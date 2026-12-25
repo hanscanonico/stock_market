@@ -83,6 +83,23 @@ RSpec.describe "A price that changes on an open page", :js do
     expect(tints).to be_empty
   end
 
+  it "isn't tinted at the opening, though the quote of the day before is still at hand", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 14, 29, 30)
+    create(:stock, symbol: "NVDA", name: "NVDA", current_price: 100, current_price_date: Date.new(2026, 12, 22))
+    publish(live_quote("NVDA", price: 100.0, at: 17.hours.ago, opens_at: 24.hours.ago, closes_at: 17.hours.ago))
+    visit "/instruments/NVDA"
+    slow_down
+    expect(page).to have_css(".asset-price", text: "$100.00")
+
+    refresh_with(NVDA: 102.0)
+    expect(page).to have_css(".asset-price", text: "$102.00")
+    expect(tints).to be_empty
+
+    refresh_with(NVDA: 103.0)
+    expect(page).to have_css(".asset-price", text: "$103.00")
+    expect(tints).to eq([["$103.00", "var(--positive)"]])
+  end
+
   it "isn't tinted by a move from the time the page was out of sight", :aggregate_failures do
     visit "/instruments/AAPL"
     slow_down
