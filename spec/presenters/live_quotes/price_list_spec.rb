@@ -19,10 +19,10 @@ RSpec.describe LiveQuotes::PriceList do
     monday = Date.new(2026, 12, 21)
     tuesday = Date.new(2026, 12, 22)
 
-    expect(described_class.common_day([tuesday, monday, tuesday])).to eq(tuesday)
-    expect(described_class.common_day([tuesday, monday])).to be_nil
-    expect(described_class.common_day([tuesday, nil])).to be_nil
-    expect(described_class.common_day([])).to be_nil
+    expect(described_class.shared_by_most([tuesday, monday, tuesday])).to eq(tuesday)
+    expect(described_class.shared_by_most([tuesday, monday])).to be_nil
+    expect(described_class.shared_by_most([tuesday, nil])).to be_nil
+    expect(described_class.shared_by_most([])).to be_nil
   end
 
   it "doesn't wait for a symbol that is no longer quoted", :aggregate_failures do

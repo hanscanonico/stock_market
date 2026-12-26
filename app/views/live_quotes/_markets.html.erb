@@ -9,9 +9,14 @@
           <% if live.change %>
             <span class="market-strip-change <%= change_direction(live.change) %>"><%= signed_change(live.change, points: live.asset.rate?) %></span>
           <% end %>
-          <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= market_status(live) %></span>
+          <%= market_status_tag(live, told: markets.typical?(live)) %>
         </span>
       <% end %>
     </li>
   <% end %>
 </ul>
+<div class="market-strip-line">
+  <%= shared_status_tag(markets.typical) if markets.typical %>
+  <%= link_to t("live_quotes.markets.all"), current_markets_path %>
+  <%= render "live_quotes/pause", screen: false %>
+</div>

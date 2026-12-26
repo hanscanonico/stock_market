@@ -211,7 +211,7 @@ RSpec.describe "Markets today" do
   it "is reached from the home page and the footer", :aggregate_failures do
     get "/fr"
 
-    expect(html.at_css(".market-strip a[href='/fr/markets-today']").text).to eq("Tous les marchés du jour")
+    expect(html.at_css(".market-strip a[href='/fr/markets-today']").text).to eq("Tous les marchés")
     expect(html.at_css("footer a[href='/fr/markets-today']").text).to eq("Marchés du jour")
   end
 

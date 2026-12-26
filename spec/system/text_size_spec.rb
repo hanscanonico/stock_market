@@ -180,14 +180,16 @@ RSpec.describe "A larger text size chosen in the browser", :js do
     end
   end
 
-  # The cells whose text sticks out over the next one.
+  # The cells whose text sticks out over the next one. In a list, a cell can grow with its text and its item can't.
   def overlaps(cells)
     evaluate_script(<<~JS)
       (() => {
         const edges = [...document.querySelectorAll("#{cells}")].map((cell) => {
+          const seen = [...cell.childNodes].filter((node) => node.textContent.trim() && !node.classList?.contains("visually-hidden"))
           const range = document.createRange()
-          range.selectNodeContents(cell)
-          return [cell.getBoundingClientRect(), range.getBoundingClientRect()]
+          range.setStartBefore(seen.at(0))
+          range.setEndAfter(seen.at(-1))
+          return [(cell.closest("li") ?? cell).getBoundingClientRect(), range.getBoundingClientRect()]
         })
         return edges.filter(([cell, text]) => text.right > cell.right + 1 || text.left < cell.left - 1).length
       })()

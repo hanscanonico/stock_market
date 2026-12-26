@@ -4,7 +4,7 @@ module CurrentMarkets
   # Where the main markets stand: current prices while they are open, the last closes otherwise.
   class IndexPage
     Group = Data.define(:key, :prices) do
-      def common_close = LiveQuotes::PriceList.common_day(prices.map(&:closed_on))
+      def common_close = LiveQuotes::PriceList.shared_by_most(prices.map(&:closed_on))
     end
 
     # A French reader looks at Paris first.

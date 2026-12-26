@@ -68,14 +68,6 @@ module LiveQuotesHelper
              datetime: live.local_time.iso8601, title: live_quote_time(live.local_time))
   end
 
-  # In the width of a third of a phone.
-  def market_status(live)
-    return moving_status(live) if live.moving?
-    return "#{t('live_quotes.futures')} #{signed_change(live.extended_change)}" if live.extended_today&.futures?
-
-    listed_close(live.date)
-  end
-
   # An open page colours a price that changes. It needs to know whose it is, as rows can change places, and its age.
   def price_data(symbol, price, fetched_at) = { price: price, price_of: symbol, price_at: fetched_at&.to_i }
 
@@ -135,21 +127,6 @@ module LiveQuotesHelper
                                    tab_price_refreshed_at_value: Time.current.to_f,
                                    action: "visibilitychange@document->tab-price#swap" })
   end
-
-  # Kept from page to page, so not one for both languages: each has its own index.
-  def header_index_id = "header_index_#{I18n.locale}"
-
-  def header_index_shown?
-    opened_on_it = [root_path, instruments_path, current_markets_path, instrument_path(LiveQuotes::HeaderIndex.symbol)]
-    LiveQuotes::Board.enabled? && opened_on_it.exclude?(request.path)
-  end
-
-  # Shown beside the price during a session only, when it would pass for one of the day.
-  def header_index_close(live)
-    listed_close(live.date) unless live.moving? || live.extended_today&.futures?
-  end
-
-  def market_name(asset) = t("live_quotes.markets.#{asset.symbol.gsub(/\W/, '').downcase}")
 
   def live_quote_time(local_time)
     t("live_quotes.time", date: l(local_time.to_date, format: :session),
