@@ -11,14 +11,8 @@ class AssetsController < ApplicationController
   rescue_from ActiveRecord::RecordNotFound, with: :redirect_other_spelling
 
   def asset_options
-    asked = params.permit(:category, :exclude, :comparison_selected)
-    @filtered_assets = Asset.in_category(asked[:category]).excluding_symbol(asked[:exclude]).in_search_order
-    @selected_symbol = asked[:comparison_selected]
-
-    respond_to do |format|
-      format.html { render partial: "comparison_select", layout: false }
-      format.json { render json: helpers.asset_picker_json(@filtered_assets) }
-    end
+    expires_in 1.hour
+    render json: helpers.asset_picker_json(Asset.excluding_symbol(params.permit(:exclude)[:exclude]).in_search_order)
   end
 
   def index

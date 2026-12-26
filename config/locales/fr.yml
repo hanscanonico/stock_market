@@ -462,12 +462,12 @@ fr:
         closes: "Clôtures quotidiennes."
         adjusted_closes: "Clôtures quotidiennes, ajustées des dividendes et des divisions d'actions."
       date_filter:
-        start_date: "Date de début :"
-        end_date: "Date de fin :"
-        compare_with: "Comparer avec :"
+        start_date: "Du"
+        end_date: "Au"
+        compare_with: "Comparer avec"
         none: "Aucun"
         apply: "Appliquer"
-        display_currency: "Afficher en :"
+        display_currency: "Devise"
         native_currencies: "— (devises natives)"
       no_chart:
         other_period: "Nous n'avons aucun prix pour %{symbol} sur cette période. Nos prix vont du %{first} au %{last}, jours de cotation uniquement."
@@ -479,6 +479,7 @@ fr:
       shared_returns: "Au %{date}, dernière clôture commune."
       shared_returns_converted: "En %{currency}, au %{date}, dernière clôture commune."
       chart_ranges: "Période du graphique"
+      compare: "Comparer"
       stop_comparing: "Ne plus comparer avec %{symbol}"
       since_year: "depuis %{year}"
       chart_settings:

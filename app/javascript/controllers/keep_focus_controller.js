@@ -19,12 +19,14 @@ export default class extends Controller {
 
   restore(focused) {
     const same = document.getElementById(focused.id)
-    const element = same && !same.disabled ? same : this.fallbackTargets[0]
-    element?.focus({ preventScroll: true })
-    if (["text", "number"].includes(element?.type)) {
+    same?.focus({ preventScroll: true })
+    // Disabled or folded, it doesn't take the focus.
+    if (!same || document.activeElement !== same) {
+      this.fallbackTargets[0]?.focus({ preventScroll: true })
+    } else if (["text", "number"].includes(same.type)) {
       // Only a new value sends the caret to the end, and a number has no selection to set.
-      element.value = ""
-      element.value = focused.value
+      same.value = ""
+      same.value = focused.value
     }
   }
 }

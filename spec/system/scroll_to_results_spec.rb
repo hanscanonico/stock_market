@@ -64,6 +64,7 @@ RSpec.describe "Scrolling to results", :js do
       emulate_width(1200)
       compare
       page.execute_script("window.scrollTo({ top: document.querySelector('.chart-container').offsetTop - 20, behavior: 'instant' })")
+      open_chart_settings
       fill_in "start_date", with: Date.new(2024, 2, 1)
       wait_for_turbo { page.execute_script("document.querySelector('.chart-container form').requestSubmit()") }
 
@@ -73,9 +74,22 @@ RSpec.describe "Scrolling to results", :js do
     it "goes back up to the title of the chart from the settings under it" do
       compare
       page.execute_script("window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })")
+      open_chart_settings
       fill_in "start_date", with: Date.new(2024, 2, 1)
       wait_for_turbo { click_button "Apply" }
 
+      expect(space_under_the_navbar(".chart-container")).to be_between(0, 40)
+    end
+  end
+
+  it "goes back up to a chart whose dates are applied, then cleared", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol)
+    open_chart_settings
+
+    [Date.new(2024, 4, 1), ""].each do |date|
+      page.execute_script("window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' })")
+      fill_in "start_date", with: date
+      wait_for_turbo { click_button "Apply" }
       expect(space_under_the_navbar(".chart-container")).to be_between(0, 40)
     end
   end

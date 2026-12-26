@@ -1,11 +1,18 @@
 # frozen_string_literal: true
 
 module AssetComparisonHelper
+  def compare_button
+    to_the_picker = { controller: "unfold", unfold_field_value: "compare_with", action: "unfold#open" }
+    tag.button(t("assets.show.compare"), type: "button", class: "btn btn-outline btn-sm",
+                                         data: { **to_the_picker, keep_focus_target: "fallback" })
+  end
+
   def stop_comparing_link(show)
     words = t("assets.show.stop_comparing", symbol: show.comparison_asset.symbol)
     link_to "#{show.comparison_asset.symbol} ✕",
             instrument_path(show.asset.symbol, params: kept_params("compare_with", "comparison_mode")),
-            class: "btn btn-outline btn-sm", rel: "nofollow", title: words, aria: { label: words }
+            class: "btn btn-outline btn-sm", rel: "nofollow", title: words, aria: { label: words },
+            data: { keep_focus_target: "fallback" }
   end
 
   def returns_note(show)

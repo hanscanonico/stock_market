@@ -25,8 +25,8 @@ module Assets
 
     def starting(date) = self.class.new(params: @params.to_h.merge(start_date: date.iso8601))
 
-    # The form sends its dates even if they are empty.
-    def dates_asked? = @params.key?(:start_date) || @params.key?(:end_date)
+    # Their form sends its dates even blank.
+    def settings_sent? = @params.key?(:start_date)
 
     # Not before it is needed: the currencies on offer depend on every date of the window.
     def display_currency

@@ -6,7 +6,7 @@ RSpec.describe "shared/_chart" do
   let(:chart_data) { { labels: [], datasets: [] } }
 
   def render_chart(**)
-    render partial: "shared/chart", locals: { chart_options: {}, chart_label: "AAPL Price Chart", ** }
+    render partial: "shared/chart", locals: { chart_options: {}, chart_label: "AAPL price chart", ** }
   end
 
   it "renders without extra_controls" do
@@ -19,7 +19,7 @@ RSpec.describe "shared/_chart" do
   it "names the drawing for a visitor who can't see it" do
     render_chart(chart_data: chart_data)
 
-    expect(rendered).to have_css("canvas[role='img'][aria-label='AAPL Price Chart']")
+    expect(rendered).to have_css("canvas[role='img'][aria-label='AAPL price chart']")
   end
 
   it "says how to zoom under a chart that does", :aggregate_failures do

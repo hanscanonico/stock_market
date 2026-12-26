@@ -45,6 +45,16 @@ RSpec.describe "Comparing two stocks" do
       wrapper.find(".option", text: text).click
     end
 
+    it "asks for both on one line of a tablet, and one above the other on a phone", :aggregate_failures do
+      { 700 => 1, 390 => 3 }.each do |width, lines|
+        emulate_width(width)
+        visit comparisons_path
+        expect(page).to have_css(".form-fields .ts-control", count: 2)
+
+        expect(all(".form-fields :is(.ts-control, .btn)", count: 3).map { it.rect.y.round }.uniq.size).to eq(lines), "at #{width}"
+      end
+    end
+
     it "says how to zoom under the chart" do
       visit comparison_path("nvda-vs-amd")
 

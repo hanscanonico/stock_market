@@ -78,7 +78,7 @@ RSpec.describe "Navbar Dropdown", :js do
       visit instrument_path(create(:stock_value).asset.symbol)
       wait_for_turbo do
         page.execute_script(<<~JS)
-          document.querySelector(".date-filter-form [type=submit]").click()
+          document.querySelector(".chart-settings [type=submit]").click()
           document.querySelector(".navbar-dropdown-trigger").click()
         JS
       end

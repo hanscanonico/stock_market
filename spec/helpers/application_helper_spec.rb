@@ -50,7 +50,7 @@ RSpec.describe ApplicationHelper do
       helper.date_input_field(
         form: form,
         field_name: :start_date,
-        label_text: "Start Date:",
+        label_text: "From",
         value: Date.current
       )
 
@@ -58,7 +58,7 @@ RSpec.describe ApplicationHelper do
         "shared/date_input",
         form: form,
         field_name: :start_date,
-        label_text: "Start Date:",
+        label_text: "From",
         field_value: Date.current
       )
     end

@@ -5,10 +5,10 @@
   <p class="text-muted text-sm mt-1"><%= t("compare.index.dek") %></p>
 
   <%= picker_library_preload_tag %>
-  <%= form_with url: comparisons_path, method: :get, class: "compare-chooser flex flex-wrap gap-4 items-end mt-4" do %>
+  <%= form_with url: comparisons_path, method: :get, class: "form-fields on-one-line mt-4" do %>
     <% options = asset_picker_options(@page.assets) %>
     <% [[:first, @page.first], [:second, @page.second]].each do |field, selected| %>
-      <div class="form-group">
+      <div class="form-group fits-names">
         <%= label_tag field, t("compare.index.#{field}"), class: "form-label" %>
         <%= select_tag field, options_for_select(options, selected),
                        include_blank: t("compare.index.choose"), required: true, class: "form-select",

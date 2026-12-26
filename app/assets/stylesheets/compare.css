@@ -1,20 +1,3 @@
-.compare-chooser { max-width: 54rem; }
-
-.compare-chooser .form-group {
-  flex: 1 1 0;
-  min-width: min(100%, calc(var(--space-24) * 2));
-}
-
-/* As high as the field beside it. */
-.compare-chooser .btn {
-  min-height: calc(var(--input-font-size) * var(--line-height-normal) + 2 * (var(--input-padding-y) + var(--input-border-width)));
-}
-
-@media (max-width: 40em) {
-  .compare-chooser { gap: var(--space-3); }
-  .compare-chooser > * { flex-basis: 100%; }
-}
-
 .pair-scores {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));

@@ -40,7 +40,7 @@ RSpec.describe "The unit of each kind of instrument" do
     expect(returns.last(2)).to eq(["+1.01 pt", "—"])
     expect(page).to have_css(".returns-value.positive", text: "+1.01")
     expect(caption).to eq("From 4.00% on Dec 22, 2025 to 5.01% on Dec 22, 2026. Daily closes.")
-    expect([chart_heading, chart_label]).to eq(["Rate Chart", "^TNX Rate Chart"])
+    expect([chart_heading, chart_label]).to eq(["Rate chart", "^TNX rate chart"])
     expect([hero, figures].join).not_to include("$")
   end
 
@@ -77,7 +77,7 @@ RSpec.describe "The unit of each kind of instrument" do
     expect(hero).to include("$1.0681", "▲ +$0.0012 (+0.11%)")
     expect(figures).to include("$1.0669 to $1.2018", "11.12% below the high")
     expect(caption).to start_with("From $1.1965 on Dec 22, 2025 to $1.0681 on Dec 22, 2026.")
-    expect(chart_heading).to eq("Price Chart")
+    expect(chart_heading).to eq("Price chart")
   end
 
   it "names the chart of a rate and of a pair in French", :aggregate_failures do
@@ -97,7 +97,7 @@ RSpec.describe "The unit of each kind of instrument" do
     login_as(create(:user, :pro), scope: :user)
     visit "/instruments/%5EGSPC?display_currency=EUR"
 
-    expect(chart_heading).to eq("Price Chart")
+    expect(chart_heading).to eq("Price chart")
     expect(caption).to start_with("From €4,000.00 on Dec 22, 2025 to €4,760.00 on Dec 22, 2026.")
   end
 

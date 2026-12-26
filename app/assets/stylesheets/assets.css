@@ -75,11 +75,6 @@
   transition: all var(--transition-default);
 }
 
-button.category-pill {
-  cursor: pointer;
-  font-family: var(--font-sans);
-}
-
 .category-pill:hover {
   background: var(--paper-warm);
   border-color: var(--ink);
@@ -743,6 +738,8 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 .chart-settings > summary:hover { color: var(--accent-hover); }
+
+.chart-settings > .form-fields { padding: var(--space-2) var(--panel-inset) var(--space-5); }
 
 .chart-status[hidden] {
   display: none;

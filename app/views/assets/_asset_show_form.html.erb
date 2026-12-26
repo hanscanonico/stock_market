@@ -1,43 +1,25 @@
 <%= picker_library_preload_tag %>
 <% start_date, end_date = @show.chosen_dates %>
-<%= form_with url: instrument_path(symbol: @show.asset.symbol), method: :get, class: "date-filter-form", data: {
-      turbo_frame: "asset_content",
-      controller: "asset-category-filter",
-      asset_category_filter_options_url_value: asset_options_instruments_path(exclude: @show.asset.symbol),
-      asset_category_filter_native_currencies_label_value: t("assets.show.date_filter.native_currencies"),
-      asset_category_filter_currency_value: @show.price_currency
-    } do |f| %>
+<%= form_with url: instrument_path(symbol: @show.asset.symbol), method: :get, class: "form-fields on-one-line",
+              data: { turbo_frame: "asset_content", controller: "auto-submit" } do |f| %>
   <%= hidden_field_tag :range, @show.range.key, id: nil if @show.range %>
-  <div class="comparison-inputs">
-    <div class="form-group">
-      <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
-      <%= turbo_frame_tag "asset_comparison_select",
-                          data: {
-                            asset_category_filter_target: "selectFrame",
-                            action: "turbo:before-frame-render->asset-category-filter#rememberChoice " \
-                                    "turbo:frame-load->asset-category-filter#announceLostChoice"
-                          } do %>
-        <%= f.select :compare_with,
-                     options_for_select(asset_picker_options(@show.comparison_choices), @show.compare_with_symbol),
-                     { include_blank: t("assets.show.date_filter.none") },
-                     { class: "form-select", data: asset_picker_data(tom_select_options_url_value: asset_options_instruments_path(exclude: @show.asset.symbol, format: :json), asset_category_filter_target: "comparisonSelect", action: "change->asset-category-filter#comparisonChanged") } %>
-      <% end %>
+  <%= hidden_field_tag :comparison_mode, "1" if @show.comparison_asset %>
+  <div class="form-group is-wide">
+    <%= f.label :compare_with, t("assets.show.date_filter.compare_with"), class: "form-label" %>
+    <%= f.select :compare_with,
+                 options_for_select(asset_picker_options(@show.comparison_choices), @show.compare_with_symbol),
+                 { include_blank: t("assets.show.date_filter.none") },
+                 { class: "form-select",
+                   data: asset_picker_data(tom_select_options_url_value: asset_options_instruments_path(exclude: @show.asset.symbol, format: :json),
+                                           action: "change->auto-submit#change") } %>
+  </div>
+  <%= date_input_field form: f, field_name: :start_date, label_text: t("assets.show.date_filter.start_date"), value: start_date %>
+  <%= date_input_field form: f, field_name: :end_date, label_text: t("assets.show.date_filter.end_date"), value: end_date %>
+  <% if @show.convertible? %>
+    <div class="form-group fits-choices">
+      <%= f.label :display_currency, t("assets.show.date_filter.display_currency"), class: "form-label" %>
+      <%= f.select :display_currency, options_for_select(@show.currency_options, @show.display_currency.to_s), {}, { class: "form-select" } %>
     </div>
-    <%= render "shared/category_filter_pills" %>
-  </div>
-  <div class="date-inputs">
-    <%= date_input_field form: f, field_name: :start_date, label_text: t("assets.show.date_filter.start_date"), value: start_date %>
-    <%= date_input_field form: f, field_name: :end_date, label_text: t("assets.show.date_filter.end_date"), value: end_date %>
-    <% if @show.convertible? %>
-      <div class="form-group">
-        <%= f.label :display_currency, t("assets.show.date_filter.display_currency"), class: "form-label" %>
-        <%= f.select :display_currency,
-                     options_for_select(@show.currency_options, @show.display_currency.to_s),
-                     {},
-                     { class: "form-select", data: { asset_category_filter_target: "currencySelect" } } %>
-      </div>
-    <% end %>
-    <%= hidden_field_tag :comparison_mode, "1" if @show.comparison_asset %>
-    <%= f.submit t("assets.show.date_filter.apply"), id: "apply-period", class: "btn btn-primary" %>
-  </div>
+  <% end %>
+  <%= f.submit t("assets.show.date_filter.apply"), id: "apply-period", class: "btn btn-primary" %>
 <% end %>

@@ -7,7 +7,6 @@ RSpec.describe "Accessibility of the tool pages", :js do
 
   before do
     create(:stock, symbol: "MSFT", name: "Microsoft Corp.")
-    create(:crypto, symbol: "BTC", name: "Bitcoin")
     create(:stock_value, asset: stock, date: 1.day.ago.to_date)
     driven_by(:selenium_chrome_headless)
     accept_cookie_consent
@@ -25,13 +24,10 @@ RSpec.describe "Accessibility of the tool pages", :js do
     expect(native_select_name("comparison_asset_symbol")).to eq(I18n.t("investment_simulations.form.compare_with"))
   end
 
-  it "keeps the comparison select named after a category pill replaces it" do
+  it "names the select behind the picker of a comparison" do
     visit instrument_path(symbol: stock.symbol)
     open_chart_settings
-    click_button "Crypto"
 
-    expect(page).to have_select("compare_with", visible: :all,
-                                                options: [I18n.t("assets.show.date_filter.none"), "Bitcoin (BTC)"])
     expect(native_select_name("compare_with")).to eq(I18n.t("assets.show.date_filter.compare_with"))
   end
 

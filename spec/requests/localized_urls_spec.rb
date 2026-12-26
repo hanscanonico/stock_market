@@ -214,12 +214,12 @@ RSpec.describe "Localized French URLs" do
         expect(rsi.at_css("turbo-frame")["src"]).to start_with("/instruments/EXAS/indicators/rsi")
       end
 
-      it "compares against assets listed in English" do
+      it "compares against assets listed in English", :aggregate_failures do
         get "/instruments/EXAS", headers: { "Accept-Language" => "fr" }
-        get html.at_css("[data-asset-category-filter-options-url-value]")["data-asset-category-filter-options-url-value"],
-            params: { category: "all" }, headers: { "Accept-Language" => "fr" }
+        picker = html.at_css("#compare_with")
 
-        expect(fragment.at_css("option[value='']").text).to eq(I18n.t("assets.show.date_filter.none", locale: :en))
+        expect(picker["data-tom-select-options-url-value"]).to start_with("/instruments/asset_options")
+        expect(picker.at_css("option[value='']").text).to eq("None")
       end
     end
 
@@ -231,12 +231,12 @@ RSpec.describe "Localized French URLs" do
         expect(rsi.at_css("turbo-frame")["src"]).to start_with("/fr/instruments/EXAS/indicators/rsi")
       end
 
-      it "compares against assets listed in French" do
+      it "compares against assets listed in French", :aggregate_failures do
         get "/fr/instruments/EXAS", headers: { "Accept-Language" => "en" }
-        get html.at_css("[data-asset-category-filter-options-url-value]")["data-asset-category-filter-options-url-value"],
-            params: { category: "all" }, headers: { "Accept-Language" => "en" }
+        picker = html.at_css("#compare_with")
 
-        expect(fragment.at_css("option[value='']").text).to eq(I18n.t("assets.show.date_filter.none", locale: :fr))
+        expect(picker["data-tom-select-options-url-value"]).to start_with("/fr/instruments/asset_options")
+        expect(picker.at_css("option[value='']").text).to eq("Aucun")
       end
     end
 

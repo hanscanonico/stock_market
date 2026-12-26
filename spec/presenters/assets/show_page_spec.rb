@@ -159,7 +159,7 @@ RSpec.describe Assets::ShowPage do
       other.asset_values.delete_all
       alone = described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: "NEW", compare_with: "MSFT" }))
       expect(alone.chart_options.dig(:scales, :y, :ticks, :format)).to eq(money("USD"))
-      expect(alone.chart_heading).to eq("Price Chart")
+      expect(alone.chart_heading).to eq("Price chart")
     end
   end
 
@@ -174,15 +174,15 @@ RSpec.describe Assets::ShowPage do
     let(:index) { create(:index, symbol: "^GSPC", currency: "USD") }
 
     it "say what is drawn, with the symbol for a visitor who can't see it", :aggregate_failures do
-      expect(words(create(:stock, symbol: "NEW"))).to eq(["Price Chart", "NEW Price Chart"])
-      expect(words(rate)).to eq(["Rate Chart", "^TNX Rate Chart"])
-      expect(words(index)).to eq(["Index Level, in Points", "^GSPC Level, in Points"])
+      expect(words(create(:stock, symbol: "NEW"))).to eq(["Price chart", "NEW price chart"])
+      expect(words(rate)).to eq(["Rate chart", "^TNX rate chart"])
+      expect(words(index)).to eq(["Index level, in points", "^GSPC level, in points"])
     end
 
     it "call an index converted into another currency a price" do
       seed_asset_values(create(:foreign_exchange, symbol: "EURUSD=X", base_currency: "EUR", quote_currency: "USD"), [Date.new(2026, 1, 5)]) { { close: 1.25 } }
 
-      expect(words(index, display_currency: "EUR").first).to eq("Price Chart")
+      expect(words(index, display_currency: "EUR").first).to eq("Price chart")
     end
 
     it "name both sides of a comparison", :aggregate_failures do

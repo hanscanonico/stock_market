@@ -188,7 +188,9 @@ module Assets
 
     # Those of a period stay out of the form, which would take them for the visitor's own.
     def chosen_dates = [@asked.start_date, @asked.end_date]
-    def settings_in_use? = @asked.dates_asked? || comparison_asset.present? || converted?
+    # Not by a comparison: the heading of the chart names it, and removes it.
+    def settings_in_use? = chosen_dates.any? || converted?
+    def chart_asked_for? = compared? || @asked.settings_sent?
     def settings_title = I18n.t("assets.show.chart_settings.#{convertible? ? 'with_currency' : 'title'}")
     def first_year = ((shared_sessions.first_date if comparison_asset) || priced_between.first).year
 

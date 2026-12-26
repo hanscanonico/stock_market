@@ -68,19 +68,18 @@ export default class extends Controller {
     const copy = this.element.nextElementSibling
     if (!copy?.matches(".ts-wrapper")) return
 
-    const values = Array.from(copy.querySelectorAll(".item"), (item) => item.dataset.value)
-    this.choose(Array.from(this.element.options).filter((option) => values.includes(option.value)))
     copy.remove()
     this.element.classList.remove("tomselected", "ts-hidden-accessible")
     this.element.removeAttribute("tabindex")
   }
 
-  // destroy() puts back the options the page came with, without the choice or the option loaded for it.
+  // destroy() puts back the options the page came with, without the choice or the option loaded for it. The default
+  // ones follow, as Turbo's copy of a list of several can keep one that was taken off.
   choose(chosen) {
     const values = chosen.map((option) => option.value)
     const present = Array.from(this.element.options, (option) => option.value)
     this.element.append(...chosen.filter((option) => !present.includes(option.value)))
-    for (const option of this.element.options) option.selected = values.includes(option.value)
+    for (const option of this.element.options) option.defaultSelected = option.selected = values.includes(option.value)
   }
 
   // Tom Select takes the label for its own input, but the browser still focuses this select if it is required and empty.

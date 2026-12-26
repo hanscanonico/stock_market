@@ -17,46 +17,6 @@ RSpec.describe "Asset options selects" do
   def select_box(id) = Capybara.string(response.body).find("select##{id}")
   def options(id) = select_box(id).all("option").map(&:text).compact_blank
 
-  describe "GET /instruments/asset_options" do
-    it "lists every asset for the \"all\" category" do
-      get asset_options_instruments_path(category: "all")
-
-      expect(response.body).to include("AAPL").and include("BTC")
-    end
-
-    it "restricts the list to the requested category" do
-      get asset_options_instruments_path(category: "crypto")
-
-      expect(response.body).to include("BTC")
-      expect(response.body).not_to include("AAPL")
-    end
-
-    it "drops the excluded symbol" do
-      get asset_options_instruments_path(exclude: "AAPL")
-
-      expect(response.body).to include("BTC")
-      expect(response.body).not_to include("AAPL")
-    end
-
-    it "keeps the chosen comparison and lists the most traded first", :aggregate_failures do
-      create_most_traded
-      get asset_options_instruments_path(category: "all", comparison_selected: "BTC")
-
-      expect(select_box("compare_with").find("option[selected]").text).to eq("Bitcoin (BTC)")
-      expect(options("compare_with")).to eq(["None", "ZZZ (Zoo Holdings)", "AAPL (Apple)", "Bitcoin (BTC)"])
-    end
-
-    it "ignores a value sent as a list or a hash", :aggregate_failures do
-      [["AAPL"], { a: "AAPL" }].each do |value|
-        get asset_options_instruments_path(category: value, exclude: value, comparison_selected: value)
-
-        expect(response).to have_http_status(:ok)
-        expect(response.body).to include("AAPL").and include("BTC")
-        expect(response.body).not_to include("selected")
-      end
-    end
-  end
-
   describe "GET /instruments/asset_options.json" do
     it "returns values, texts and other names, the most traded first, without the excluded symbol" do
       create_most_traded
@@ -66,19 +26,22 @@ RSpec.describe "Asset options selects" do
         [{ "value" => "ZZZ", "text" => "ZZZ (Zoo Holdings)", "aka" => "zebra ltd" },
          { "value" => "BTC", "text" => "Bitcoin (BTC)" }]
       )
+      expect(response.headers["Cache-Control"]).to eq("max-age=3600, private")
+    end
+
+    it "ignores a symbol sent as a list or a hash" do
+      answers = [["AAPL"], { a: "AAPL" }].map do |value|
+        get asset_options_instruments_path(format: :json, exclude: value)
+        response.parsed_body.pluck("value")
+      end
+
+      expect(answers).to all(contain_exactly("AAPL", "BTC"))
     end
   end
 
   describe "under the French prefix" do
-    it "answers GET /fr/instruments/asset_options rather than the instrument page" do
-      get "/fr/instruments/asset_options", params: { category: "crypto" }
-
-      expect(response).to have_http_status(:ok)
-      expect(Capybara.string(response.body)).to have_css("select#compare_with option", text: "Bitcoin")
-    end
-
     it "answers GET /fr/instruments/asset_options.json rather than the instrument page" do
-      get "/fr/instruments/asset_options.json", params: { category: "crypto" }
+      get "/fr/instruments/asset_options.json", params: { exclude: "AAPL" }
 
       expect(response.parsed_body).to eq([{ "value" => "BTC", "text" => "Bitcoin (BTC)" }])
     end
