@@ -16,7 +16,7 @@
              chart_options: @show.chart_options, chart_label: @show.chart_label,
              caption: render("chart_caption"),
              title: @show.chart_heading, ranges: ranges,
-             header_link: (stop_comparing_link(@show) if @show.comparison_asset), scrolled_to: @show.compared?,
+             header_action: (@show.comparison_asset ? stop_comparing_link(@show) : compare_button), scrolled_to: @show.chart_asked_for?,
              extra_controls: safe_join([(render("indicators") if @show.comparison_asset.blank?), settings]),
              **chart_source(@show) %>
 <% end %>

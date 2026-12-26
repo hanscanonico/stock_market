@@ -121,7 +121,7 @@ RSpec.describe "Mobile navbar", :js do
       visit instrument_path(create(:stock_value).asset.symbol)
       wait_for_turbo do
         page.execute_script(<<~JS)
-          document.querySelector(".date-filter-form [type=submit]").click()
+          document.querySelector(".chart-settings [type=submit]").click()
           document.querySelector("button[aria-controls='navbar-links']").click()
         JS
       end

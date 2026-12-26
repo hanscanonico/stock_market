@@ -77,15 +77,15 @@ RSpec.describe "Period of an instrument's chart" do
       expect([chosen("start_date"), chosen("range")]).to eq(["2025-12-31", nil])
     end
 
-    it "leaves the settings open to a visitor who has just cleared them, until the next period", :aggregate_failures do
+    it "folds the settings of a visitor who has just cleared them", :aggregate_failures do
       open_page(range: "3y", compare_with: "", start_date: "", end_date: "", display_currency: "USD", commit: "Apply")
 
       expect(current).to eq(["3Y"])
-      expect(settings["open"]).to be_present
+      expect(settings["open"]).to be_nil
       expect(range_link("1Y")["href"]).to eq("/instruments/AAPL?display_currency=USD&range=1y")
     end
 
-    it "stays while the visitor compares or converts, with the settings in sight", :aggregate_failures do
+    it "stays while the visitor compares, with the settings folded", :aggregate_failures do
       open_page(range: "3y")
       expect(settings["open"]).to be_nil
       expect([chosen("range"), chosen("start_date")]).to eq(["3y", nil])
@@ -93,7 +93,7 @@ RSpec.describe "Period of an instrument's chart" do
       seed_microsoft
       open_page(range: "3y", compare_with: "MSFT")
       expect(current).to eq(["3Y"])
-      expect(settings["open"]).to be_present
+      expect(settings["open"]).to be_nil
     end
   end
 

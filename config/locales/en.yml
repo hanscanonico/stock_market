@@ -423,12 +423,12 @@ en:
         closes: "Daily closes."
         adjusted_closes: "Daily closes, adjusted for dividends and splits."
       date_filter:
-        start_date: "Start Date:"
-        end_date: "End Date:"
-        compare_with: "Compare with:"
+        start_date: "From"
+        end_date: "To"
+        compare_with: "Compare with"
         none: "None"
         apply: "Apply"
-        display_currency: "Display in:"
+        display_currency: "Currency"
         native_currencies: "— (native currencies)"
       no_chart:
         other_period: "We have no price for %{symbol} in this period. Our prices run from %{first} to %{last}, on trading days only."
@@ -440,6 +440,7 @@ en:
       shared_returns: "As of %{date}, the last close they share."
       shared_returns_converted: "In %{currency}, as of %{date}, the last close they share."
       chart_ranges: "Period of the chart"
+      compare: "Compare"
       stop_comparing: "Stop comparing with %{symbol}"
       since_year: "since %{year}"
       chart_settings:

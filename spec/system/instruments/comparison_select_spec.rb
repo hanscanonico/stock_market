@@ -30,6 +30,11 @@ RSpec.describe "Instrument comparison select", :js do
     open_chart_settings
   end
 
+  def visit_compared
+    visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol)
+    open_chart_settings
+  end
+
   def open_select = find(".ts-control").click
 
   def focus_select
@@ -76,15 +81,28 @@ RSpec.describe "Instrument comparison select", :js do
     expect(page).to have_css(".ts-dropdown .option", count: 1, text: "META (Meta Platforms Inc.)")
   end
 
-  it "compares against the option picked from the loaded list", :aggregate_failures do
-    visit_with_settings_open
+  it "is a button away from the title of the chart, and compares at once", :aggregate_failures do
+    visit instrument_path(symbol: stock.symbol)
+    click_button "Compare"
+    expect(page).to have_css("#compare_with-ts-control:focus")
 
-    open_select
-    find(".ts-dropdown .option", text: "Microsoft Corp.").click
-    click_button "Apply"
+    type_in_select("micro")
+    expect(page).to have_css(".ts-dropdown .option.active", text: "Microsoft Corp.")
+    wait_for_turbo { type_in_select(:enter) }
 
-    expect(page).to have_css(".panel-title", text: "AAPL vs MSFT")
-    expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
+    expect(page).to have_current_path(/compare_with=MSFT/)
+    expect(page).to have_css(".chart-container .panel-title", text: "AAPL vs MSFT")
+    expect(page).to have_css(".chart-settings:not([open])")
+    expect(page).to have_css(".chart-actions a:focus", text: "MSFT")
+  end
+
+  it "stops the comparison as None is picked", :aggregate_failures do
+    visit_compared
+    expect(page).to have_no_button("Compare")
+    clear_with_the_keyboard
+
+    expect(page).to have_button("Compare")
+    expect(page).to have_css(".chart-container .panel-title", text: "Price chart")
   end
 
   context "with prices that can be shown in euros and pounds too" do
@@ -95,62 +113,32 @@ RSpec.describe "Instrument comparison select", :js do
       end
     end
 
-    def choose_and_clear_a_comparison
+    let(:currencies) { ["€ EUR", "£ GBP", "$ USD"] }
+
+    it "compares in the currency of each", :aggregate_failures do
+      visit instrument_path(symbol: stock.symbol, display_currency: "GBP")
+      expect(page).to have_select("Currency", options: currencies, selected: "£ GBP")
       open_select
       find(".ts-dropdown .option", text: "Microsoft Corp.").click
-      expect(page).to have_select("Display in:", selected: "— (native currencies)")
+      expect(page).to have_css(".chart-container .panel-title", text: "AAPL vs MSFT")
+      open_chart_settings
 
-      open_select
-      find(".ts-dropdown .option", text: "None").click
+      expect(page).to have_select("Currency", options: ["— (native currencies)", *currencies], selected: "— (native currencies)")
     end
 
     it "goes back to the instrument's own currency once the comparison is cleared" do
-      visit_with_settings_open
-      choose_and_clear_a_comparison
-
-      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "$ USD")
-    end
-
-    it "goes back to the currency the page is shown in" do
-      visit instrument_path(symbol: stock.symbol, display_currency: "GBP")
-      choose_and_clear_a_comparison
-
-      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "£ GBP")
-    end
-
-    it "goes back to the currency the page is shown in once a category leaves the comparison out" do
-      visit instrument_path(symbol: stock.symbol, display_currency: "GBP")
-      open_select
-      find(".ts-dropdown .option", text: "Microsoft Corp.").click
-      expect(page).to have_select("Display in:", selected: "— (native currencies)")
-      click_button "Crypto"
-
-      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "£ GBP")
-    end
-
-    it "stays in the chosen currency once a category keeps the comparison", :aggregate_failures do
-      visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol, comparison_mode: "1", display_currency: "GBP")
-      click_button "Stocks"
-
-      expect(page).to have_css("#asset_comparison_select[src*='category=stock'][complete]")
-      expect(page).to have_select("Display in:", selected: "£ GBP")
-    end
-
-    def clear_an_applied_comparison(**params)
-      visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol, **params)
+      visit_compared
       clear_with_the_keyboard
+      open_chart_settings
+
+      expect(page).to have_select("Currency", options: currencies, selected: "$ USD")
     end
 
-    it "goes back to the instrument's own currency once an applied comparison is cleared" do
-      clear_an_applied_comparison
+    it "stays in the currency of a comparison once it is cleared" do
+      visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol, comparison_mode: "1", display_currency: "GBP")
+      clear_with_the_keyboard
 
-      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "$ USD")
-    end
-
-    it "stays in the currency of an applied comparison once it is cleared" do
-      clear_an_applied_comparison(comparison_mode: "1", display_currency: "GBP")
-
-      expect(page).to have_select("Display in:", options: ["€ EUR", "£ GBP", "$ USD"], selected: "£ GBP")
+      expect(page).to have_select("Currency", options: currencies, selected: "£ GBP")
     end
   end
 
@@ -164,19 +152,18 @@ RSpec.describe "Instrument comparison select", :js do
     end
 
     it "shows the instrument in its own currency again once the comparison is cleared", :aggregate_failures do
-      visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol)
-      expect(page).to have_select("Display in:", options: ["— (native currencies)", "Fr CHF", "£ GBP"])
+      visit_compared
+      expect(page).to have_select("Currency", options: ["— (native currencies)", "Fr CHF", "£ GBP"])
 
       clear_with_the_keyboard
-      find_button("Apply").send_keys(:enter)
+      open_chart_settings
 
-      expect(page).to have_select("Display in:", selected: "$ USD")
+      expect(page).to have_select("Currency", selected: "$ USD")
     end
   end
 
   it "keeps the active comparison selected once the list has loaded", :aggregate_failures do
-    visit instrument_path(symbol: stock.symbol, compare_with: microsoft.symbol)
-
+    visit_compared
     expect(page).to have_css(".ts-control .item", text: "Microsoft Corp.")
 
     # A comparison page scrolls itself to its chart, which can move the control from under a click.
@@ -210,19 +197,5 @@ RSpec.describe "Instrument comparison select", :js do
     focus_select
 
     expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
-  end
-
-  it "narrows an opened list with the category pills", :aggregate_failures do
-    visit_with_settings_open
-
-    open_select
-    expect(page).to have_css(".ts-dropdown .option", text: "Microsoft Corp.")
-    find("h1").click
-
-    click_button "Crypto"
-    expect(page).to have_css("select[name=compare_with] option", text: "Bitcoin", visible: :all)
-    open_select
-    expect(page).to have_css(".ts-dropdown .option", text: "Bitcoin")
-    expect(page).to have_no_css(".ts-dropdown .option", text: "Microsoft Corp.")
   end
 end

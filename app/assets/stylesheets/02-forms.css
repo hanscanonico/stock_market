@@ -130,6 +130,9 @@
   border-color: var(--positive);
 }
 
+/* Chrome would make a date field higher than the others. */
+.form-input::-webkit-datetime-edit-fields-wrapper { padding-block: 0; }
+
 .form-select {
   appearance: none;
   cursor: pointer;

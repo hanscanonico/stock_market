@@ -73,9 +73,9 @@ RSpec.describe "Asset block reorder" do
       visit instrument_path(symbol: stock.symbol, start_date: 3.days.ago.to_date, end_date: 1.day.ago.to_date, display_currency: "USD")
       expect(page).to have_css("#indicator_sma .indicator-chip")
 
-      { "Start Date:" => "start_date", "End Date:" => "end_date", "Display in:" => "display_currency" }.each do |label, name|
+      { "From" => "start_date", "To" => "end_date", "Currency" => "display_currency" }.each do |label, name|
         find("label", text: label).click
-        expect(page).to have_css(".date-filter-form [name='#{name}']:focus"), label
+        expect(page).to have_css(".chart-settings [name='#{name}']:focus"), label
       end
     end
   end

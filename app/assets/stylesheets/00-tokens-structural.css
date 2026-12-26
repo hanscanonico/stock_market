@@ -106,6 +106,7 @@
   --input-border-color-focus: var(--ink);
   --input-bg:               var(--paper-soft);
   --input-font-size:        var(--font-size-base);
+  --input-height:           calc(var(--input-font-size) * var(--line-height-normal) + 2 * (var(--input-padding-y) + var(--input-border-width)));
   --select-arrow-room:      var(--space-8);
 
   --card-padding:        var(--space-6);

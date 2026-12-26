@@ -175,7 +175,7 @@ RSpec.describe "Asset Comparison" do
       visit instrument_path(symbol: "AAPL", compare_with: "MSFT")
       wait_for_turbo { find("[aria-label='Stop comparing with MSFT']").send_keys(:enter) }
 
-      expect(page.active_element).to have_text("Compare or choose dates")
+      expect(page).to have_css(".chart-actions button:focus", text: "Compare")
     end
   end
 
@@ -185,7 +185,7 @@ RSpec.describe "Asset Comparison" do
       seed_asset_values(create(:stock, symbol: "NEW"), [Date.new(2020, 1, 6), Date.new(2020, 1, 7)])
       visit instrument_path(symbol: "AAPL", compare_with: "NEW", range: "all")
 
-      expect(page).to have_css(".panel-title", text: "Price Chart")
+      expect(page).to have_css(".panel-title", text: "Price chart")
       expect(find_by_id("live_return_1w")).to have_text("+28.00%")
       expect(page).to have_no_css(".returns-note")
       expect(page).to have_link("Stop comparing with NEW")
@@ -200,6 +200,7 @@ RSpec.describe "Asset Comparison" do
     context "when comparing two USD assets with no shared FX pairs" do
       it "hides the currency selector" do
         visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+        open_chart_settings
 
         expect(page).to have_no_select(:display_currency)
       end
@@ -216,6 +217,7 @@ RSpec.describe "Asset Comparison" do
 
       it "shows the currency selector with common currencies only" do
         visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+        open_chart_settings
 
         expect(page).to have_select(:display_currency)
         within("select#display_currency, select[name='display_currency']") do
@@ -226,6 +228,7 @@ RSpec.describe "Asset Comparison" do
 
       it "shows the native currencies option selected by default" do
         visit instrument_path(symbol: stock.symbol, compare_with: comparison_stock.symbol)
+        open_chart_settings
 
         expect(page).to have_select(:display_currency,
                                     selected: I18n.t("assets.show.date_filter.native_currencies"))

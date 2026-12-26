@@ -3,13 +3,13 @@ en:
     points: "%{value} pt"
     chart:
       price:
-        heading: "Price Chart"
-        label: "%{symbol} Price Chart"
+        heading: "Price chart"
+        label: "%{symbol} price chart"
       rate:
-        heading: "Rate Chart"
-        label: "%{symbol} Rate Chart"
+        heading: "Rate chart"
+        label: "%{symbol} rate chart"
       index:
-        heading: "Index Level, in Points"
-        label: "%{symbol} Level, in Points"
+        heading: "Index level, in points"
+        label: "%{symbol} level, in points"
       compared: "%{first} vs %{second}, change in %"
       rates_compared: "%{first} vs %{second}, rates in %"

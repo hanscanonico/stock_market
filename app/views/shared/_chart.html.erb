@@ -18,7 +18,7 @@
     <div class="panel-header">
       <h2 class="panel-title"><%= title %></h2>
       <div class="chart-actions">
-        <%= local_assigns[:header_link] %>
+        <%= local_assigns[:header_action] %>
         <% if candles_url %>
           <div class="btn-group-spaced">
             <button type="button" value="line" class="btn btn-outline btn-sm active" aria-pressed="true" data-action="stock-chart#chooseType" data-stock-chart-target="type"><%= t("shared.chart.line") %></button>

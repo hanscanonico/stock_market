@@ -90,7 +90,7 @@ RSpec.describe "A larger text size chosen in the browser", :js do
           const titles = [...document.querySelectorAll("main :is(h1, h2, h3)")]
           titles.forEach((title) => { title.style.overflowWrap = "normal" })
           const edge = (part) => Math.min(clientWidth, part.parentElement.getBoundingClientRect().right + 1)
-          const names = [...titles, ...document.querySelectorAll(".navbar-toggle, .date-inputs input, .home-hero-entry, .btn")]
+          const names = [...titles, ...document.querySelectorAll(".navbar-toggle, .chart-settings input, .home-hero-entry, .btn")]
             .filter((part) => part.getBoundingClientRect().right > edge(part) || part.scrollWidth > part.clientWidth)
             .map((part) => part.textContent.trim() || part.className)
           return scrollWidth > clientWidth ? [`${scrollWidth - clientWidth} pixels`, ...names] : names
@@ -122,8 +122,8 @@ RSpec.describe "A larger text size chosen in the browser", :js do
         emulate_width(width)
         visit instrument_path("AAPL")
         open_chart_settings
-        first, last = all(".date-inputs input[type=date]", count: 2).map(&:rect)
-        panel = find(".date-inputs").rect
+        first, last = all(".chart-settings input[type=date]", count: 2).map(&:rect)
+        panel = find(".chart-settings").rect
 
         expect(last.y).to be > first.y + first.height
         expect(first.x + first.width).to be <= panel.x + panel.width + 1

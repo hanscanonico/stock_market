@@ -13,5 +13,6 @@ RSpec.describe "Arena::Assets" do
 
     expect(response.parsed_body).to eq([{ "value" => "ABC", "text" => "ABC (Abc fund)" },
                                         { "value" => "ZED", "text" => "ZED (Zed)" }])
+    expect(response.headers["Cache-Control"]).to eq("max-age=3600, private")
   end
 end
