@@ -139,7 +139,7 @@ RSpec.describe "The unit of each kind of instrument" do
     visit "/instruments"
     prices = all(".asset-table-row").to_h { |row| [row.find(".instrument-name span:last-child").text, row.all(".asset-table-price, .asset-table-change").map { |cell| cell.text.squish }] }
 
-    expect(prices.fetch("^TNX")).to match([start_with("5.01% "), "▼ -0.03 pt"])
-    expect(prices.fetch("EURUSD=X")).to match([start_with("$1.0681 "), "▲ +0.11%"])
+    expect(prices.fetch("^TNX")).to eq(["5.01%", "▼ -0.03 pt"])
+    expect(prices.fetch("EURUSD=X")).to eq(["$1.0681", "▲ +0.11%"])
   end
 end

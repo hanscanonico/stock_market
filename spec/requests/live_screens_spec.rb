@@ -66,6 +66,7 @@ RSpec.describe "Screens at current prices" do
     it "says of a match that it no longer is one, as the price moves", :aggregate_failures do
       get "/fr/screeners/oversold-stocks"
       expect(rows.sole.second).to eq("0,00")
+      expect(followed).to eq("/fr/live-screen/oversold-stocks?noted=2026-12-22")
 
       publish(live_quote("DOWN", price: 67.0, previous_close: 61.0), live_quote("UP", price: 139.0, previous_close: 139.0))
       expect(update(followed)).to include("live_price" => "67,00 $ En direct",
@@ -88,6 +89,16 @@ RSpec.describe "Screens at current prices" do
       get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
       expect(new_matches).to match(/LATE Inc\. 2\d\.\d\d \$#{last_close - 15}0 Live ▼/)
       expect(response.parsed_body.at_css("[target=new_matches_link] template").text.squish).to eq("See the new one since then")
+    end
+
+    it "gives the day of the closes above the new ones too, once the session is over", :aggregate_failures do
+      last_close = undecided_stock("LATE").current_price
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(closing_quote("LATE", price: last_close - 15, previous_close: last_close))
+      get "/screeners/oversold-stocks"
+
+      expect(price_headers("#new_matches")).to eq(["Price Close Dec 23"])
+      expect(new_matches).to match(/LATE Inc\. 2\d\.\d\d \$#{last_close - 15}0 ▼/)
     end
 
     it "follows the stocks near the threshold without any match", :aggregate_failures do
@@ -120,7 +131,8 @@ RSpec.describe "Screens at current prices" do
       Flipper.disable(:live_quotes)
       get "/fr/screeners/oversold-stocks"
 
-      expect(rows.sole.last(3)).to eq(["0,00", "61,00 $ Clôture 22 déc.", "▼ -1,61 %"])
+      expect(price_headers).to eq(["Prix Clôture 22 déc."])
+      expect(rows.sole.last(3)).to eq(["0,00", "61,00 $", "▼ -1,61 %"])
       expect(followed).to be_nil
       expect(response.body).not_to include("Pendant la séance")
       expect(response.body).to include("Actions américaines à la clôture du 22 décembre 2026.")
@@ -132,8 +144,21 @@ RSpec.describe "Screens at current prices" do
       get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
 
       expect(rows.map(&:first)).to eq(["DOWN DOWN Inc.", "UP UP Inc."])
-      expect(followed).to eq("/live-screens")
+      expect(price_headers).to eq(["Price Close Dec 22"] * 2)
+      expect(CGI.unescape(followed)).to eq("/live-screens?noted[overbought]=2026-12-22&noted[oversold]=2026-12-22")
       expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN UP]])
+    end
+
+    it "gives the closes of each screen their own day, on the page and at each update", :aggregate_failures do
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(closing_quote("DOWN", price: 60.0, previous_close: 61.0), asked: %w[DOWN UP])
+      get "/screeners"
+      address = followed
+
+      expect(price_headers).to eq(["Price Close Dec 23", "Price Close Dec 22"])
+      expect(rows.map(&:third)).to eq(["$60.00", "$139.00"])
+      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(response.parsed_body.css("[targets*=live_price] template").map { it.text.squish }).to eq(["$60.00", "$139.00"])
     end
 
     it "shows each RSI at the current price, by its own screen's threshold", :aggregate_failures do
@@ -190,6 +215,7 @@ RSpec.describe "Screens at current prices" do
       address = followed
 
       expect(address).to start_with("/live-screen?category=stock&comparator=is_below").and end_with("&symbols=DOWN&threshold=30")
+      expect(address).to include("&noted=2026-12-22&")
       expect(update(address)).to include("value_now" => "Now 31.58, no longer a match")
 
       logout(:user)
@@ -299,7 +325,8 @@ RSpec.describe "Screens at current prices" do
       publish(live_quote("DOWN", price: 60.39, previous_close: 61.0))
       get "/screeners", params: { **oversold, sort: "current_price" }
 
-      expect(rows.sole[1..2]).to eq(["0.00", "$61.00 Close Dec 22"])
+      expect(price_headers).to eq(["Price Close Dec 22"])
+      expect(rows.sole[1..2]).to eq(["0.00", "$61.00"])
       expect(followed).to be_nil
     end
   end

@@ -1,7 +1,7 @@
-<%# locals: (live:, value:) %>
+<%# locals: (live:, value:, noted:) %>
 <tr class="asset-table-row">
   <%= render "shared/instrument_name", name: live.asset.common_name, detail: live.asset.other_name, href: instrument_path(live.asset.symbol) %>
   <td class="screen-value"><%= value %></td>
-  <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
+  <td class="asset-table-price" id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live, noted: noted %></td>
   <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
 </tr>

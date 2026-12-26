@@ -36,7 +36,8 @@ module ScreenersHelper
 
   def live_scan_attributes(scan, criteria)
     asked = { symbols: scan.list.symbols, near: scan.new_matches.symbols }.transform_values { it.join(",") }
-    live_list_attributes(scan, url: path_with_criteria(live_screen_path, asked.merge(criteria)))
+    noted = { noted: scan.list.common_close }.compact
+    live_list_attributes(scan, url: path_with_criteria(live_screen_path, { **asked, **noted, **criteria }))
   end
 
   # The value of the last close, and under it the one at the current price.

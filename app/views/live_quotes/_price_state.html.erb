@@ -1,12 +1,13 @@
-<%# locals: (live:, localized: false) %>
+<%# locals: (live:, localized: false, noted: nil) %>
 <% if live.moving? %>
   <span class="asset-table-price-date live-quote-status is-<%= shown_status(live.status) %>"><%= moving_status(live) %></span>
 <% elsif live.extended_today %>
+  <%= close_date_tag(live.date, noted: noted) if noted %>
   <span class="asset-table-price-date">
     <%= extended_session(live.extended_today) %>
     <% unless live.extended_today.futures? %><span class="extended-price"><%= extended_price(live, localized: localized) %></span><% end %>
     <span class="<%= change_direction(live.extended_change) %>"><%= extended_change_text(live, localized: localized) %></span>
   </span>
-<% elsif live.date %>
-  <span class="asset-table-price-date"><%= listed_close(live.date) %></span>
+<% else %>
+  <%= close_date_tag(live.date, noted: noted) %>
 <% end %>

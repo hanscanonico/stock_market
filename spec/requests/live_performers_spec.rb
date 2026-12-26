@@ -49,8 +49,18 @@ RSpec.describe "The best and worst performing stocks at current prices" do
                                            ["$66.00 Live", "▼ -34.0%"]])
     expect(section("month")).to eq(section("year-to-date"))
     expect(html.at_css("main").text.squish).to include(
-      "Prices follow the markets while they are open. The others are daily closes, with their date. The order is that of the close of Dec 22, 2026."
+      "Prices follow the markets while they are open. The order is that of the close of Dec 22, 2026."
     ).and include("On the day a dividend comes off a price, the returns count it only once that day's close is in.")
+  end
+
+  it "gives the day of the session just over in the header of each list, before its closes are stored", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 23)
+    publish(closing_quote("NVDA", price: 120.0, previous_close: 150.0), closing_quote("DELL", price: 143.0, previous_close: 130.0),
+            closing_quote("NKE", price: 66.0, previous_close: 60.0))
+    get "/best-performing-stocks"
+
+    expect(price_headers("#year-to-date")).to eq(["Price Close Dec 23"] * 2)
+    expect(section("year-to-date").map(&:first)).to eq(%w[$120.00 $143.00 $66.00])
   end
 
   it "gives a stock without a current price its last close, with the date" do

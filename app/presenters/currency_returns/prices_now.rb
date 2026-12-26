@@ -19,7 +19,7 @@ module CurrencyReturns
       @inverted = inverted
     end
 
-    delegate :price_of, :complete?, :stale_symbols, :next_update, to: :@prices
+    delegate :price_of, :common_close, :complete?, :stale_symbols, :next_update, to: :@prices
 
     # What one US dollar is worth now, if we know it.
     def quoted_rate

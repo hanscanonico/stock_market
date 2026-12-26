@@ -48,9 +48,9 @@
     </div>
 
     <% if @page.assets.any? %>
-      <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@page.list)) do %>
+      <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@page.list, noted: @page.list.common_close)) do %>
         <table class="assets-table">
-          <%= render "assets/asset_table_header", order: @page.order, money_traded: @page.money_traded %>
+          <%= render "assets/asset_table_header", noted: @page.list.common_close, order: @page.order, money_traded: @page.money_traded %>
           <tbody>
             <%= render partial: "asset_row", collection: @page.list.prices, as: :live,
                        locals: { list: @page.list, money_traded: @page.money_traded } %>

@@ -1,3 +1,4 @@
-<%= render "screeners/matches", rows: rows, value_label: t("ready_screens.value") do |row| %>
+<%# locals: (rows:, screen:, values_now:, noted:) %>
+<%= render "screeners/matches", rows: rows, value_label: t("ready_screens.value"), noted: noted do |row| %>
   <%= grouped_number(row.value, precision: screen.precision_for(row.value)) %> <%= screen_value_now_tag(row.live.asset, values_now) if values_now %>
 <% end %>

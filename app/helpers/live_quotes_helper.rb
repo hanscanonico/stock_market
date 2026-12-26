@@ -16,10 +16,11 @@ module LiveQuotesHelper
                                   chosen_currency_live_quotes_outlet: "#live_quote" })
   end
 
-  def live_list_attributes(list, url: nil)
+  # +noted+ is the day that the header of the prices gives.
+  def live_list_attributes(list, url: nil, noted: nil)
     return {} if list.symbols.empty?
 
-    live_quotes_attributes("live_list", url || live_prices_path(price_list_options(list)))
+    live_quotes_attributes("live_list", url || live_prices_path(**price_list_options(list), noted: noted))
   end
 
   def price_list_options(list)
@@ -53,9 +54,7 @@ module LiveQuotesHelper
   end
 
   def list_price_note(list)
-    return t("assets.index.price_note") unless LiveQuotes::Board.enabled? && list.symbols.any?
-
-    list.extended_hours ? t("live_quotes.list_note") : t("live_quotes.session_list_note")
+    t(LiveQuotes::Board.enabled? && list.symbols.any? ? "live_quotes.list_note" : "assets.index.price_note")
   end
 
   # Sent by live_quotes_controller.js with each request of a page that its reader has paused.
@@ -86,6 +85,17 @@ module LiveQuotesHelper
 
   # +text+ as it is for a price that stays on its last close: +live+ is nil.
   def listed_price(live, text, **) = live ? live_price(live, text: text, **) : text
+
+  # +noted+ is the day of the prices that don't say theirs.
+  def price_header(noted)
+    title = safe_join([t("assets.index.table.price"), close_date_tag(noted)].compact, " ")
+    tag.th(title, scope: "col", class: "asset-table-price")
+  end
+
+  # Left out on the day that the header gives.
+  def close_date_tag(date, noted: nil)
+    tag.span(listed_close(date), class: "asset-table-price-date") unless date.nil? || date.to_s == noted.to_s
+  end
 
   # The year takes room, and a close of the last six months is clear without it.
   def listed_close(date)

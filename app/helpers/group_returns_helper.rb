@@ -9,18 +9,18 @@ module GroupReturnsHelper
     tag.span(article_percent(change, precision: precision), class: group_return_class(change.round(precision)))
   end
 
-  # Beside prices that follow the market, each line gives its own date.
   def group_prices_note(page)
     date = l(page.session_date, format: :session)
     return t("group_returns.session", date: date) unless page.now
 
-    [t("live_quotes.session_list_note"), t("group_returns.order", date: date)].join(" ")
+    [t("live_quotes.list_note"), t("group_returns.order", date: date)].join(" ")
   end
 
   def live_group_attributes(page)
     return {} unless page.now
 
-    live_quotes_attributes("live_group_returns", live_group_returns_path(group: page.group, period: page.period))
+    path = live_group_returns_path(group: page.group, period: page.period, noted: page.common_close)
+    live_quotes_attributes("live_group_returns", path)
   end
 
   def group_row_id(row) = "#{row.symbol.parameterize(separator: '_')}_row"

@@ -6,7 +6,6 @@ module Screeners
     ROWS = 5
 
     delegate :session_date, to: :@result
-    delegate :extended_hours, to: "lists.first"
 
     def self.build = new(ReadyScreensService.call)
 
@@ -21,6 +20,7 @@ module Screeners
     def symbols = lists.flat_map(&:symbols)
     def stale_symbols = lists.flat_map(&:stale_symbols)
     def next_update = lists.filter_map(&:next_update).min
+    def common_closes = pages.to_h { |page| [page.key, page.common_close] }.compact
 
     # Whether an RSI here comes and goes with the session.
     def followed? = pages.any? { |page| page.values_now.followed? }

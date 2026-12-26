@@ -3,17 +3,18 @@
   <% if movers.empty? %>
     <p class="text-muted text-sm"><%= none %></p>
   <% else %>
+    <% noted = page.common_close(movers) %>
     <div class="assets-table-container instrument-list instrument-list-narrow">
       <table class="assets-table">
         <thead>
           <tr>
             <th scope="col"><%= t("assets.index.table.name") %></th>
-            <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+            <%= price_header(noted) %>
             <th scope="col" class="asset-table-change"><%= t("movers.change") %></th>
           </tr>
         </thead>
         <tbody>
-          <%= render partial: "performers/mover", collection: movers, as: :mover, locals: { page: page } %>
+          <%= render partial: "performers/mover", collection: movers, as: :mover, locals: { page: page, noted: noted } %>
         </tbody>
       </table>
     </div>

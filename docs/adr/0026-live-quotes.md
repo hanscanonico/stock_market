@@ -162,9 +162,12 @@ many requests could get the server refused.
   close, below the closing price. It comes in the request for the session's prices, which an open page then
   makes once a minute instead of every 10. Before the opening the source gives the current price without its
   trades, so the time shown is the one we asked at. The chart, the day's range and every other figure leave it out.
-- **Lists show it too**, on the day of the trade, in place of the date of the close. A list's request holds the
+- **Lists show it too**, on the day of the trade, where a row can say the date of its close. A list's request holds the
   current price without its trades at any hour, so it costs none more. Pages about alerts and the simulator
   leave it out: their figures only follow the session.
+- **A list gives the day of its closes once**, in the header of its prices: the day that more than half of them closed
+  on. Only the rows of another day say theirs. Where answers redraw rows one by one and can leave some out, an open
+  page keeps the header it was served with, and sends its day back in `noted` for the rows that move on to say so.
 - **The S&P 500, Nasdaq 100, Dow Jones and Russell 2000 show the change of their futures** while New York is
   closed. One request holds all four, once a minute at most, among those of the lists and never at the weekend, from
   Friday 5 p.m. to Sunday 6 p.m. in New York. The change starts from the

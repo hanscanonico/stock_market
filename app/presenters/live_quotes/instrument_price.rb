@@ -53,6 +53,7 @@ module LiveQuotes
     def today? = @quote.present? && date == @now.in_time_zone(zone).to_date
     def closes_within?(time) = moving? && @quote.closes_at.between?(@now, @now + time)
     def date = quoted? ? local_time.to_date : asset.current_price_date
+    def closed_on = (date unless moving?)
 
     def converted
       return @converted if defined?(@converted)

@@ -91,16 +91,18 @@ RSpec.describe "CAC 40 stocks" do
     context "with the current prices" do
       include_context "with live quotes"
 
-      it "keeps each price clear of the name, its date included", :aggregate_failures do
+      it "keeps each price clear of the name, and says once the day that most of them closed on", :aggregate_failures do
+        travel_to(evening = Time.utc(2026, 12, 21, 17))
         Asset.find_by!(symbol: "RNO.PA").update!(name: "Compagnie de Saint-Gobain S.A.")
-        publish(live_quote("OR.PA", price: 108.34, previous_close: 120.0, zone: "Europe/Paris"))
+        publish(live_quote("OR.PA", price: 108.34, previous_close: 120.0, zone: "Europe/Paris", opens_at: evening - 9.hours, closes_at: evening - 30.minutes, at: evening - 25.minutes))
         emulate_width(320)
         visit "/fr/cac-40-stocks"
 
-        expect(page).to have_css("tbody .asset-table-price", text: "Clôture 18 déc.", minimum: 2)
+        expect(page).to have_css("thead .asset-table-price", text: "Prix\nClôture 18 déc.")
+        expect(all("tbody .asset-table-price-date").map(&:text)).to eq(["Clôture 21 déc."])
         expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.group-returns'))")).to eq(0)
         gaps = page.evaluate_script(<<~JS)
-          [...document.querySelectorAll(".group-returns tbody tr")].map((row) =>
+          [...document.querySelectorAll(".group-returns tr")].map((row) =>
             row.querySelector(".asset-table-price").getBoundingClientRect().left - row.querySelector(".instrument-name").getBoundingClientRect().right)
         JS
         expect(gaps).to all(be >= 0)

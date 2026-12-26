@@ -25,7 +25,7 @@ RSpec.describe "Markets today", :js do
     publish(live_quote("^GSPC", price: 7_364.28, previous_close: 7_318.07))
     page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
     expect(page).to have_css("#us_indexes tr", text: "7,364.28\nLive").and have_css("#us_indexes .positive", text: "+0.63%")
-    expect(page).to have_css("#crypto tr", text: "$104,321.25\nClose")
+    expect(page).to have_css("#crypto thead", text: "Close Dec 21").and have_css("#crypto tbody tr", text: "$104,321.25")
   end
 
   it "announces the next session in New York as soon as one is over", :aggregate_failures do

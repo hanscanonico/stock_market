@@ -1,6 +1,6 @@
 <%# locals: (page:) %>
 <% if page.now %>
-  <p class="text-muted text-sm mt-4"><%= t("live_quotes.session_list_note") %> <%= t("group_returns.ex_dividend") %></p>
+  <p class="text-muted text-sm mt-4"><%= t("live_quotes.list_note") %> <%= t("group_returns.ex_dividend") %></p>
 <% end %>
 <% page.groups.each do |group| %>
   <section class="mt-6" id="<%= group.key %>">

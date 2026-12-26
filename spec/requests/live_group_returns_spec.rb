@@ -43,7 +43,7 @@ RSpec.describe "The returns of a group at current prices" do
     expect(table).to eq([["L'Oréal S.A.", "€60.00 −50.00% Live", "−40.0%", "−33.3%", "−25%", "—"],
                          ["Renault S.A.", "€180.00 +50.00% Live", "+12.5%", "—", "—", "—"]])
     expect(html.at_css("main").text.squish).to include(
-      "Prices follow the markets while they are open. The others are daily closes, with their date. The order is that of the close of Dec 22, 2026.",
+      "Prices follow the markets while they are open. The order is that of the close of Dec 22, 2026.",
       "Since the start of 2026, 1 of 2 stocks has risen. Median return: −13.8%."
     )
   end
@@ -78,7 +78,7 @@ RSpec.describe "The returns of a group at current prices" do
     get "/fr/cac-40-stocks?period=five_years", headers: { "Sec-Fetch-Dest" => "document" }
 
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("OR.PA", "RNO.PA"), day: false).once
-    expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/cac-40-stocks?period=five_years")
+    expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/cac-40-stocks?noted=2026-12-22&period=five_years")
 
     publish(paris("OR.PA", price: 126.0), paris("RNO.PA", price: 180.0))
     refresh("/fr/live-markets/cac-40-stocks?period=five_years")
@@ -116,15 +116,26 @@ RSpec.describe "The returns of a group at current prices" do
     publish(paris("OR.PA", price: 126.0, at: Time.utc(2026, 12, 23, 16, 35)), paris("RNO.PA", price: 114.0, at: Time.utc(2026, 12, 23, 16, 35)))
     get "/cac-40-stocks"
 
-    expect(table.map { |row| row.first(3) }).to eq([["L'Oréal S.A.", "€126.00 +5.00% Close Dec 23", "+26.0%"],
-                                                    ["Renault S.A.", "€114.00 −5.00% Close Dec 23", "−28.8%"]])
+    expect(price_headers).to eq(["Price Close Dec 23"])
+    expect(table.map { |row| row.first(3) }).to eq([["L'Oréal S.A.", "€126.00 +5.00%", "+26.0%"], ["Renault S.A.", "€114.00 −5.00%", "−28.8%"]])
   end
 
-  it "waits for the closes to follow a split before it counts the day" do
+  it "waits for the closes to follow a split before it counts the day", :aggregate_failures do
     publish(paris("OR.PA", price: 61.0, previous_close: 60.0))
     get "/cac-40-stocks"
 
-    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 +20.00% Close Dec 22", "+20.0%"])
+    expect(price_headers).to eq(["Price Close Dec 22"])
+    expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 +20.00%", "+20.0%"])
+  end
+
+  it "leaves the day of the header out of the rows of an open page, and dates the others", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 22)
+    publish(paris("OR.PA", price: 126.0, at: Time.utc(2026, 12, 23, 16, 35)), asked: %w[OR.PA RNO.PA])
+
+    refresh("/live-markets/cac-40-stocks?noted=2026-12-22")
+    expect([refreshed_row("or_pa_row"), refreshed_row("rno_pa_row")].map(&:second)).to eq(["€126.00 +5.00% Close Dec 23", "€120.00 −25.00%"])
+    refresh("/live-markets/cac-40-stocks?noted=2026-12-23")
+    expect([refreshed_row("or_pa_row"), refreshed_row("rno_pa_row")].map(&:second)).to eq(["€126.00 +5.00%", "€120.00 −25.00% Close Dec 22"])
   end
 
   it "keeps the change of a later close out of a row that is at the one before" do

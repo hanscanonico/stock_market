@@ -64,7 +64,7 @@ RSpec.describe "Live markets" do
     get "/"
 
     expect(response.parsed_body.at_css(".market-strip-item").text.squish).to end_with("Close Dec 22")
-    expect(response.parsed_body.at_css("tbody .asset-table-price-date").text.squish).to eq("Close Dec 22")
+    expect(response.parsed_body.at_css(".asset-table-price-date").text.squish).to eq("Close Dec 22")
   end
 
   it "asks for all the prices it lacks at once, and comes back soon", :aggregate_failures do

@@ -1,10 +1,11 @@
 <%# locals: (group:, page:) %>
+<% noted = page.common_close(group) %>
 <div class="assets-table-container instrument-list group-returns mt-4">
   <table class="assets-table">
     <thead>
       <tr>
         <th scope="col" class="instrument-name"><%= t("assets.index.table.name") %></th>
-        <th scope="col" class="asset-table-price"><%= t("assets.index.table.price") %></th>
+        <%= price_header(noted) %>
         <% %w[years since weakest].each do |column| %>
           <th scope="col" class="asset-table-return"><%= t("yearly_runs.columns.#{column}") %></th>
         <% end %>
@@ -19,11 +20,7 @@
           <%= render "shared/instrument_name", **name_lines(row), href: instrument_path(row.symbol) %>
           <td class="asset-table-price">
             <%= listed_price(page.now&.price_of(row.symbol), article_money(row.price, row.currency, precision: 2)) %>
-            <% if (live = page.now&.price_of(row.symbol)) %>
-              <%= render "live_quotes/price_state", live: live %>
-            <% elsif page.now %>
-              <span class="asset-table-price-date"><%= listed_close(group.result.date) %></span>
-            <% end %>
+            <%= render "live_quotes/listed_state", now: page.now, symbol: row.symbol, closed_on: group.result.date, noted: noted %>
           </td>
           <td class="asset-table-return"><%= row.years %></td>
           <td class="asset-table-return"><%= row.since %></td>

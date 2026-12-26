@@ -29,6 +29,16 @@
   white-space: nowrap;
 }
 
+/* The day of the prices, beside their title. */
+.instrument-list thead th { vertical-align: top; }
+
+.instrument-list thead .asset-table-price-date {
+  display: inline;
+  color: inherit;
+  font-weight: var(--font-weight-normal);
+  white-space: nowrap;
+}
+
 .asset-table-year .day-line {
   display: inline-block;
   width: 160px;
@@ -59,6 +69,8 @@ td.asset-table-year > span {
 
 /* The figures leave the name all the room they don't need. */
 @media (max-width: 68.75em) {
+  .instrument-list thead .asset-table-price-date { display: block; }
+
   .instrument-name {
     width: 100%;
   }
@@ -115,7 +127,8 @@ td.asset-table-year > span {
     display: none;
   }
 
-  .screen-value .asset-table-price-date {
+  .screen-value .asset-table-price-date,
+  thead .screen-value ~ .asset-table-price .asset-table-price-date {
     white-space: normal;
   }
 
@@ -152,6 +165,8 @@ td.asset-table-year > span {
   .instrument-list :is(.asset-table-price, .asset-table-split, .screen-value) {
     white-space: normal;
   }
+
+  .instrument-list thead .asset-table-price-date { white-space: normal; }
 
   /* Three lines, as a price above its close in two: the row keeps its height once the price is live. */
   .instrument-list .market-day {

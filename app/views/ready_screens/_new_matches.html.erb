@@ -4,7 +4,7 @@
   <%= t("new_matches.watched", count: page.new_matches.symbols.size) %>
 </p>
 <% if page.new_matches.rows.any? %>
-  <%= render "ready_screens/matches", rows: page.new_matches.rows, screen: page.screen, values_now: nil %>
+  <%= render "ready_screens/matches", rows: page.new_matches.rows, screen: page.screen, values_now: nil, noted: page.new_matches.common_close %>
 <% else %>
   <p><%= no_new_matches(page.new_matches) %></p>
 <% end %>

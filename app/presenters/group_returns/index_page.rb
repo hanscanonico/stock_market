@@ -30,6 +30,8 @@ module GroupReturns
 
     def rows = ranked(member_rows)
 
+    def common_close = now ? now.common_close(rows) : session_date
+
     def compared = changes.size
 
     # Whether the sentence above the table has something to say.

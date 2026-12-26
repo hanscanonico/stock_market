@@ -1,6 +1,6 @@
 <% if @page.now.complete? %>
   <%= turbo_stream.update "currency_summary", method: :morph, partial: "currency_returns/summary", locals: { page: @page } %>
   <%= turbo_stream.update "currency_rows", method: :morph do %>
-    <%= render partial: "currency_returns/row", formats: :html, collection: @page.rows, as: :row, locals: { page: @page } %>
+    <%= render partial: "currency_returns/row", formats: :html, collection: @page.rows, as: :row, locals: { page: @page, noted: noted_close } %>
   <% end %>
 <% end %>

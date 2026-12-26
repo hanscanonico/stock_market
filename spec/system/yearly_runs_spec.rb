@@ -33,7 +33,7 @@ RSpec.describe "Stocks that have gone up every year" do
       expect(all("section h2").map(&:text)).to eq(["US stocks", "CAC 40 stocks"])
       expect(find_by_id("us")).to have_text("We follow 3 with at least 7 full years of prices, and 2 rose in each of the last 7, up to 2025. The longest run is 9 years.")
         .and have_text("At the close of Dec 23, 2026.")
-      expect(all("#us thead th").map(&:text)).to eq(%w[Name Price Years Since Weakest 2026])
+      expect(all("#us thead th").map(&:text)).to eq(["Name", "Price Close Dec 23", "Years", "Since", "Weakest", "2026"])
       expect(table_rows("us")).to match([/\ACTAS Cintas \$\d+\.\d\d 9 2017 \+10\.0% 20\d\d \+10\.0%\z/, /\ABRK-B Berkshire Hathaway \$\d+\.\d\d 7 2019 /])
       expect(table_rows("cac40")).to match([/\AAXA CS\.PA €\d+\.\d\d 5 2021 /])
     end

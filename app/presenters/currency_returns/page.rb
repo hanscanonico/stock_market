@@ -28,7 +28,8 @@ module CurrencyReturns
     def year = (session_date || Date.current).year
 
     # In the order of the last closes, so that no row moves under a reader's eyes as prices come.
-    def rows = now ? ranked.map { |row| now.carried(row) } : ranked
+    def rows = @rows ||= now ? ranked.map { |row| now.carried(row) } : ranked
+    def common_close = now ? now.common_close(rows) : session_date
 
     def now
       return @now if defined?(@now)

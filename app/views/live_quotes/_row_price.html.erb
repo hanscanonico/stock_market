@@ -1,6 +1,7 @@
+<%# locals: (live:, noted: nil) %>
 <% if live.price %>
   <%= live_price(live) %>
-  <%= render "live_quotes/price_state", live: live %>
+  <%= render "live_quotes/price_state", live: live, noted: noted %>
 <% else %>
   <span class="text-muted">—</span>
 <% end %>

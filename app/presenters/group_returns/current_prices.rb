@@ -13,8 +13,10 @@ module GroupReturns
 
     # In the order of the last closes, so that no row moves under a reader's eyes as prices come.
     def rows
-      order = ranked(result.rows).map(&:symbol)
-      member_rows.sort_by { |row| order.index(row.symbol) }
+      @rows ||= begin
+        order = ranked(result.rows).map(&:symbol)
+        member_rows.sort_by { |row| order.index(row.symbol) }
+      end
     end
 
     # What a refresh can replace.

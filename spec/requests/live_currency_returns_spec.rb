@@ -69,11 +69,12 @@ RSpec.describe "US stocks in a currency at current prices" do
     expect(rows(html).first).to eq(["NVDA", "C$180.00 Live", "+28.6% +20.0% in $"])
   end
 
-  it "keeps a stock without a current price at its close and at the rate of that day" do
+  it "keeps a stock without a current price at its close and at the rate of that day", :aggregate_failures do
     publish(live_quote("EURUSD=X", price: 1.2), new_york("NVDA", 120.0))
     get "/us-stocks-in-euros"
 
-    expect(rows(html).second).to eq(["MSFT", "€88.00 Close Dec 22", "+10.0% +10.0% in $"])
+    expect(html.at_css("th.asset-table-price").text.squish).to eq("Price Close Dec 22")
+    expect(rows(html).second).to eq(["MSFT", "€88.00", "+10.0% +10.0% in $"])
   end
 
   it "converts at the rate of the last close without a current one", :aggregate_failures do
@@ -88,7 +89,7 @@ RSpec.describe "US stocks in a currency at current prices" do
     publish(live_quote("EURUSD=X", price: 1.2))
     get "/us-stocks-in-euros"
 
-    expect(rows(html).first).to eq(["NVDA", "€120.00 Close Dec 22", "+50.0% +50.0% in $"])
+    expect(rows(html).first).to eq(["NVDA", "€120.00", "+50.0% +50.0% in $"])
     expect(html.at_css("#currency_summary").text).not_to include("current rate")
   end
 
@@ -100,6 +101,23 @@ RSpec.describe "US stocks in a currency at current prices" do
     expect(rows(refreshed["currency_rows"]).first).to match(["NVDA", /\A100,00.€ En direct\z/, /\A\+25,0.% \+20,0.% en \$\z/])
     expect(refreshed["currency_summary"].text.squish).to include("En un an, le dollar américain").and include("un dollar américain vaut")
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
+  end
+
+  it "leaves the day that the page gives above its prices out of the rows" do
+    publish(live_quote("EURUSD=X", price: 1.2), new_york("NVDA", 120.0), asked: %w[EURUSD=X NVDA MSFT NKE])
+
+    refresh("/live-markets/us-stocks-in-euros?noted=2026-12-22")
+    expect(rows(refreshed["currency_rows"]).map(&:second)).to eq(["€100.00 Live", "€88.00", "€48.00"])
+  end
+
+  it "gives the day of the session just over in the header, before its closes are stored", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 23)
+    publish(live_quote("EURUSD=X", price: 1.2), closing_quote("NVDA", price: 120.0, previous_close: 150.0),
+            closing_quote("MSFT", price: 132.0, previous_close: 110.0), closing_quote("NKE", price: 63.0, previous_close: 60.0))
+    get "/us-stocks-in-euros"
+
+    expect(price_headers).to eq(["Price Close Dec 23"])
+    expect(rows(html).map(&:second)).to eq(["€100.00", "€110.00", "€52.50"])
   end
 
   it "waits for the prices that lack", :aggregate_failures do
@@ -115,7 +133,7 @@ RSpec.describe "US stocks in a currency at current prices" do
     get "/fr/us-stocks-in-euros?period=year", headers: { "Sec-Fetch-Dest" => "document" }
 
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(%w[EURUSD=X NVDA MSFT], day: false).once
-    expect(html.at_css("#live_currency_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/us-stocks-in-euros?period=year")
+    expect(html.at_css("#live_currency_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/us-stocks-in-euros?noted=2026-12-22&period=year")
   end
 
   it "knows no other currency" do
