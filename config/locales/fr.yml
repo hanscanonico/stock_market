@@ -980,6 +980,7 @@ fr:
         weakest: "S'il y a plus de candidats que de places, prend les plus fortes baisses du mois"
       form:
         category: "Ce qu'il peut négocier"
+        any_category: "Tout"
         rank_by: "S'il y a trop de candidats, prendre"
         symbols: "Seulement ces actifs (facultatif)"
         symbols_hint: "Choisissez-en jusqu'à %{count} par nom ou symbole, quel que soit leur type. Laissez vide pour négocier toute la liste ci-dessus."
@@ -995,7 +996,7 @@ fr:
         sell: "Vendre quand"
         sell_hint: "Une seule règle suffit. Sans règle de vente, ni objectif de gain, ni stop suiveur, la vente a lieu quand une règle d'achat cesse d'être vraie."
         another_sell: "Ajouter une règle de vente"
-        limits: "Stop-loss, objectif de gain et stop suiveur (facultatif)"
+        add_limits: "Ajouter un stop-loss, un objectif de gain ou un stop suiveur"
         limits_hint: "Vérifiés à la clôture de chaque jour : une chute soudaine peut donc coûter plus que le seuil choisi. Le sommet est la plus haute clôture depuis l'achat : un stop suiveur monte donc avec le prix. Un actif vendu ainsi n'est pas racheté tant qu'une règle d'achat n'a pas cessé d'être vraie. Avec un objectif de gain ou un stop suiveur et sans règle de vente, seuls ces seuils font vendre : un actif qui n'en atteint aucun est conservé."
         stop_loss: "Vendre à partir d'une perte de (%)"
         take_profit: "Vendre à partir d'un gain de (%)"

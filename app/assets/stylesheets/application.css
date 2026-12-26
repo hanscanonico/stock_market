@@ -5,6 +5,9 @@ body {
   padding: 0;
 }
 
+/* A component's own display would win over the attribute. */
+[hidden] { display: none !important; }
+
 /* Safari's own hint color is 2.3 to 1 on white. */
 ::placeholder {
   color: var(--ink-faint);

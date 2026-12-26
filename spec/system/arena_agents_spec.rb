@@ -213,7 +213,7 @@ RSpec.describe "Alpha Arena — user agents" do
       expect(page).to have_field(I18n.t("arena.agents.form.param_labels.lookback"))
       expect(page).to have_no_field(I18n.t("arena.agents.form.param_labels.max_rsi"), visible: :visible)
 
-      expect(page).to have_no_select(I18n.t("arena.agents.form.horizon"), visible: :visible)
+      expect(page).to have_no_text(I18n.t("arena.agents.form.horizon"))
       choose I18n.t("arena.agents.form.public")
       expect(page).to have_select(I18n.t("arena.agents.form.horizon"), visible: :visible)
     end

@@ -153,16 +153,14 @@ module Sitemaps
     end
 
     def add_arena_examples(builder)
-      dates = Arena::Backtest.where.not(example_key: nil).status_succeeded
-                             .pluck(:example_key, :example_symbol, :data_through).to_h { |*key, date| [key, date] }
-      return if dates.empty?
+      tested = Arena::Example.tested
+      return if tested.empty?
 
       add_localized_urls(builder, "/alpha-arena/examples", priority: "0.7", changefreq: "weekly",
-                                                           lastmod: dates.values.max)
-      Arena::Example.all.select { |example| dates.key?(example.key.values) }.each do |example|
+                                                           lastmod: tested.values.max)
+      tested.each do |example, date|
         path = "/alpha-arena/examples/#{example.path_params.values.compact.join('/')}"
-        add_localized_urls(builder, path, priority: example.symbol ? "0.5" : "0.7", changefreq: "weekly",
-                                          lastmod: dates[example.key.values])
+        add_localized_urls(builder, path, priority: example.symbol ? "0.5" : "0.7", changefreq: "weekly", lastmod: date)
       end
     end
 

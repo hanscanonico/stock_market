@@ -27,8 +27,6 @@
   min-height: var(--input-height);
 }
 
-.form-fields > [hidden] { display: none; }
-
 /* On one line of a wide page, where each is as wide as what it holds. */
 @media (width > 48em) {
   .form-fields.on-one-line > * { flex: 0 1 auto; }

@@ -48,16 +48,25 @@
     <%= link_to t("arena.examples.offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
   </section>
 
+  <% if @page.others.any? %>
+    <h2 class="text-lg font-semibold mb-3"><%= @page.others_heading %></h2>
+    <ul class="instrument-link-list mt-0 mb-6" role="list">
+      <% @page.others.each do |other| %>
+        <li><%= link_to other.template.name, arena_example_path(**other.path_params), class: "instrument-link" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
   <h2 class="text-lg font-semibold mb-3"><%= t("arena.examples.more") %></h2>
   <ul class="arena-rulebook">
     <li><%= t("arena.examples.guide") %> <%= link_to @page.guide.headline, article_path(@page.guide.slug) %></li>
     <% if @page.compared? %>
       <li><%= link_to t("arena.asset_strategies.headline", asset: @page.example.asset_in_text), arena_asset_strategies_path(@page.symbol.downcase) %></li>
     <% end %>
+    <% if @page.on_whole_list %>
+      <li><%= link_to t("arena.examples.title", name: @page.on_whole_list.name), arena_example_path(**@page.on_whole_list.path_params) %></li>
+    <% end %>
     <%= render "arena/strategy_pairs/links", pairs: @page.pairs %>
     <% @page.studies.each_key do |study| %><li><%= arena_study_link(study) %></li><% end %>
-    <% @page.others.each do |other| %>
-      <li><%= link_to t("arena.examples.title", name: other.name), arena_example_path(**other.path_params) %></li>
-    <% end %>
   </ul>
 </div>

@@ -20,6 +20,9 @@ en:
       see: "See the full result"
       rules: "The rules it followed"
       more: "Read next"
+      others:
+        heading: "Other tested strategies"
+        on_asset: "Other strategies on %{asset}"
       guide: "The guide behind it:"
       in_article: "Tested on real prices"
       table:

@@ -14,6 +14,10 @@ RSpec.describe "Alpha Arena — tested strategies" do
                                       even_split: [["2025-03-03", 100_000.0], ["2025-04-30", 104_000.0]])
   end
 
+  def others(heading)
+    find("h2", text: heading).all(:xpath, "following-sibling::ul[1]//a").to_h { |link| [link.text, URI(link[:href]).path] }
+  end
+
   it "compares the strategies, then opens one with its rules and its trades", :aggregate_failures do
     visit alpha_arena_path
     click_link "Do popular trading strategies beat the market?"
@@ -27,9 +31,8 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_text("$100,000 became $112,000: $7,000 more than holding SPY, which became $105,000.")
     expect(page).to have_text("Buys when SMA (50) is above SMA (200)")
     expect(page).to have_no_text("At the close of")
-    expect(page).to have_link("Breakout: the strategy, tested")
-      .and have_link(Article.find("golden-cross-death-cross").headline)
-    expect(page).to have_no_link("Crypto trend: the strategy, tested")
+    expect(page).to have_link(Article.find("golden-cross-death-cross").headline)
+    expect(others("Other tested strategies")).to eq("Breakout" => "/alpha-arena/examples/breakout")
 
     click_link "See its 1 trade"
     expect(page).to have_text("AAPL")
@@ -98,11 +101,14 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(find(".arena-singles tr", text: "Bitcoin")).to have_no_link
     expect(all(".arena-singles tbody th").map(&:text)).to match([/\(SPY\)\s+holding since Apr 1, 2025/, /Bitcoin\s+in cash, no trade yet/])
     expect(page).to have_link("$112,000", href: "/alpha-arena/examples/golden-cross/spy")
-    expect(page).to have_link("Golden cross: the strategy, tested").and have_no_link("Breakout on Bitcoin")
+    expect(page).to have_link("Golden cross: the strategy, tested").and have_no_text("Other strategies on")
 
     click_link "Change its rules"
     expect(page).to have_css("option[value='BTC-USD'][selected]", visible: :all)
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross/btc-usd")
+
+    visit arena_example_path("golden-cross", "spy")
+    expect(others("Other strategies on the S&P 500 (SPY)")).to eq("Breakout" => "/alpha-arena/examples/breakout/spy")
   end
 
   it "leads from an asset's line to its strategies compared, drawn on a chart", :aggregate_failures, :js do

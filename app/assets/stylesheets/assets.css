@@ -676,8 +676,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   margin: 0;
 }
 
-.chart-zoom > p[hidden] { display: none; }
-
 /* The dates fold on two lines before the button goes under them. */
 .chart-zoom .days-in-view {
   flex: 1 1 7em;
@@ -742,10 +740,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .chart-settings > summary:hover { color: var(--accent-hover); }
 
 .chart-settings > .form-fields { padding: var(--space-2) var(--panel-inset) var(--space-5); }
-
-.chart-status[hidden] {
-  display: none;
-}
 
 .chart-status.is-error {
   color: var(--negative);
@@ -862,8 +856,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   padding: var(--space-2) var(--space-2);
   border-radius: var(--radius-default);
 }
-
-.indicator-picker-row[hidden] { display: none; }
 
 .indicator-picker-row:hover { background: var(--paper); }
 

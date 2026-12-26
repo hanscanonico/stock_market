@@ -38,8 +38,6 @@
   box-shadow: var(--shadow-lg);
 }
 
-.quick-search[hidden] { display: none; }
-
 .quick-search-option {
   box-sizing: border-box;
   display: grid;

@@ -18,6 +18,13 @@ module Arena
       all.find { |example| example.template.key == key && example.symbol == symbol }
     end
 
+    # Those with a stored result, each with the day its prices run up to.
+    def self.tested
+      dates = Backtest.status_succeeded.where.not(example_key: nil)
+                      .pluck(:example_key, :example_symbol, :data_through).to_h { |*key, date| [key, date] }
+      all.select { |example| dates.key?(example.key.values) }.index_with { |example| dates[example.key.values] }
+    end
+
     def self.find_by_path(params) = all.find { |example| example.path_params == params }
 
     def initialize(template:, symbol: nil)

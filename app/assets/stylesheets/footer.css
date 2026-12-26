@@ -61,7 +61,9 @@
   transition: color var(--transition-default);
 }
 
-/* Shown on the pages that follow prices without a button beside them, once these are there. */
+.footer-live-pause { display: none; }
+
+/* On the pages that follow prices without a button beside them, once these are there. */
 body:has([data-controller~="live-quotes"]):not(:has(main .live-pause)) .footer-live-pause {
   display: list-item;
   color: var(--ink-on-dark-muted);

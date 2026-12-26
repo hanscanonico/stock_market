@@ -11,7 +11,7 @@
     <tbody>
       <% changes.each do |position| %>
         <tr>
-          <td class="nowrap"><%= l(position.since, format: t("arena.signals.date")) %></td>
+          <td class="nowrap"><%= l(position.since, format: t("arena.signals.day")) %></td>
           <td><%= t("arena.signals.changes.#{position.trade}", asset: arena_asset_label(position.example_symbol)) %></td>
           <td>
             <%= link_to position.example.template.name, arena_example_path(**position.example.path_params),
