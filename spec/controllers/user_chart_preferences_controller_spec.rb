@@ -160,15 +160,8 @@ RSpec.describe UserChartPreferencesController do
       end
     end
 
-    context "with a token older than the session, once error reporting has read the member" do
+    context "with a token older than the session, once error reporting has read the member", :forgery_protection do
       before { allow(Sentry).to receive_messages(initialized?: true, set_user: nil) }
-
-      around do |example|
-        ActionController::Base.allow_forgery_protection = true
-        example.run
-      ensure
-        ActionController::Base.allow_forgery_protection = false
-      end
 
       it "leaves the member remembered in every browser" do
         user.remember_me!

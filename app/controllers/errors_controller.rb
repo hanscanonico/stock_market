@@ -35,7 +35,7 @@ class ErrorsController < ApplicationController
 
   # A link can't send a form again: it leads back to the page that has the form.
   def again_url
-    page_asked_for? ? request.original_url : (url_from(request.referer) || root_url)
+    page_asked_for? ? request.original_url : page_of_the_form
   end
 
   def page_asked_for? = %w[GET HEAD].include?(requested_method)

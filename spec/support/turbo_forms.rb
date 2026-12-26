@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
-# What Turbo asks for with a form that isn't a GET, and the message that comes back when it fails.
+# What a browser and Turbo send with a form that isn't a GET, and the message that comes back when it fails.
 module TurboForms
   ACCEPTED = "text/vnd.turbo-stream.html, text/html, application/xhtml+xml"
+  THIS_SITE = { "Origin" => "http://www.example.com" }.freeze
 
-  def by_turbo(**headers) = { "Accept" => ACCEPTED, **headers }
+  def by_browser(**headers) = { **THIS_SITE, **headers }
+  def by_turbo(**headers) = by_browser("Accept" => ACCEPTED, **headers)
 
   def error_message
     expect(response.media_type).to eq("text/vnd.turbo-stream.html")
