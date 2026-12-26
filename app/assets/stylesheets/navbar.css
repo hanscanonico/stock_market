@@ -18,6 +18,16 @@
   height: var(--navbar-height);
 }
 
+/* Over the logo, once the keyboard is on it. */
+.skip-link {
+  position: absolute;
+  z-index: 1;
+}
+
+.skip-link:not(:focus) { transform: translateY(-300%); }
+
+.site-main { scroll-margin-top: var(--navbar-height); }
+
 .navbar-auth { margin-left: auto; }
 
 .navbar-nav {

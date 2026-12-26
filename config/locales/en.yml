@@ -91,6 +91,7 @@ en:
       disconnect: "Switch to a password"
 
   nav:
+    skip: "Skip to content"
     assets: "Assets"
     investment_simulation: "Investment simulation"
     articles: "Articles"

@@ -92,6 +92,7 @@ RSpec.describe "Live prices whose requests fail", :js do
 
     network(on: false)
     expect(page).to have_css(".navbar-index .is-stopped").and have_css("main .is-stopped")
+    expect(page).to have_css("#announcements", exact_text: "Prices have stopped updating.")
     expect(page.evaluate_script("window.said")).to eq(["Prices have stopped updating."])
   end
 

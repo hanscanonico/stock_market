@@ -9,7 +9,7 @@ export default class extends Controller {
     if (this.shownValue) return this.element.remove()
 
     this.shownValue = true
-    // Screen readers don't read a message that a frame brings with its text.
-    if (this.element.closest("turbo-frame")) announce(this.element.textContent)
+    // An alert is read as it comes.
+    if (!this.element.matches("[role=alert]")) announce(this.element.textContent)
   }
 }
