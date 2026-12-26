@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "The example of a price alert on the home page" do
+RSpec.describe "The example of a price alert" do
   let(:days) { NewYorkSession.trading_days(Date.new(2026, 9, 25)..Date.new(2026, 12, 23)) }
 
   # Closes go from $100 to $125, on October 30, and back.
@@ -13,17 +13,19 @@ RSpec.describe "The example of a price alert on the home page" do
     end
   end
 
-  it "takes a visitor to a new account, where the alert waits", :aggregate_failures do
-    driven_by(:rack_test)
-    visit root_path
+  ["/", "/stock-alerts"].each do |path|
+    it "takes a visitor from #{path} to a new account, where the alert waits", :aggregate_failures do
+      driven_by(:rack_test)
+      visit path
 
-    within(".alert-example") do
-      expect(page).to have_text("An alert on TSLA, set on September 25").and have_text("Email on ")
-      click_button "Set this alert now"
+      within(".alert-example") do
+        expect(page).to have_text("An alert on TSLA, set on September 25").and have_text("Email on ")
+        click_button "Set this alert now"
+      end
+
+      expect(page).to have_current_path(new_user_registration_path)
+      expect(page).to have_text("It will be waiting for you.")
     end
-
-    expect(page).to have_current_path(new_user_registration_path)
-    expect(page).to have_text("It will be waiting for you.")
   end
 
   it "moves the email with the price", :aggregate_failures, :js do

@@ -1,48 +1,58 @@
 <% set_seo(title: t("stock_alerts.seo.title"), description: t("stock_alerts.seo.description", count: @page.indicator_count),
            canonical: stock_alerts_path) %>
 
-<div class="container-narrow mt-6">
-  <h1><%= t("stock_alerts.title") %></h1>
-  <p class="mt-3"><%= t("stock_alerts.intro") %></p>
-  <p class="mt-4"><%= render "action" %></p>
-  <p class="text-muted text-sm mt-2"><%= t("stock_alerts.price", count: @page.free_alerts) %> <%= paywall_link_to t("stock_alerts.pro") %></p>
+<div class="container mt-6">
+  <div class="alert-promise">
+    <div>
+      <h1><%= t("stock_alerts.title") %></h1>
+      <p><%= t("stock_alerts.intro") %></p>
+      <p><%= render "action" %></p>
+      <p class="text-muted text-sm"><%= t("stock_alerts.price", count: @page.free_alerts) %> <%= paywall_link_to t("stock_alerts.pro") %></p>
+    </div>
+    <%= render "price_alerts/example", example: @page.price_example if @page.price_example %>
+  </div>
 
-  <section class="mt-6">
+  <section class="mt-8">
     <h2><%= t("stock_alerts.examples_title") %></h2>
     <% if @page.session_date %>
-      <p class="text-muted text-sm mt-1"><%= t("stock_alerts.examples_intro", date: l(@page.session_date, format: :session)) %></p>
+      <p class="text-muted text-sm"><%= t("stock_alerts.examples_intro", date: l(@page.session_date, format: :session)) %></p>
     <% end %>
-    <ul class="stock-alert-list mt-4">
+    <ul class="stock-alert-list grid grid-2" role="list">
       <%= render partial: "example", collection: @page.examples, locals: { page: @page } %>
     </ul>
   </section>
 
   <% if @page.sample_email %>
-    <section class="mt-6">
+    <section class="mt-8">
       <h2><%= t("stock_alerts.email_title") %></h2>
       <%= render "sample_email", email: @page.sample_email %>
     </section>
   <% end %>
 
-  <section class="mt-6" id="how">
+  <section class="mt-8" id="how">
     <h2><%= t("stock_alerts.how_title") %></h2>
-    <ul class="mt-3">
+    <dl class="stock-alert-facts">
       <% %w[price daily once devices assets limits].each do |fact| %>
-        <li class="mt-2"><%= t("stock_alerts.how.#{fact}") %></li>
+        <div>
+          <dt><%= t("stock_alerts.how.#{fact}.term") %></dt>
+          <dd><%= t("stock_alerts.how.#{fact}.text") %></dd>
+        </div>
       <% end %>
-    </ul>
-    <p class="mt-3"><%= link_to_article "stock-alerts-technical-indicators", t("stock_alerts.how_guide") %></p>
+    </dl>
+    <p class="mt-4"><%= link_to_article "stock-alerts-technical-indicators", t("stock_alerts.how_guide") %></p>
   </section>
 
-  <section class="mt-6">
+  <section class="mt-8">
     <h2><%= t("stock_alerts.indicators_title", count: @page.indicator_count) %></h2>
-    <dl class="stock-alert-indicators mt-3">
+    <dl class="stock-alert-facts">
       <% @page.indicators_by_group.each do |group, indicators| %>
-        <dt class="font-semibold mt-3"><%= t("indicator_groups.#{group}") %></dt>
-        <dd class="text-secondary"><%= indicators.map { |indicator| t("#{indicator.i18n_namespace}.title") }.join(", ") %></dd>
+        <div>
+          <dt><%= t("indicator_groups.#{group}") %></dt>
+          <dd><%= indicators.map { |indicator| t("#{indicator.i18n_namespace}.title") }.join(", ") %></dd>
+        </div>
       <% end %>
     </dl>
   </section>
 
-  <p class="mt-6"><%= render "action" %></p>
+  <p class="mt-8"><%= render "action" %></p>
 </div>

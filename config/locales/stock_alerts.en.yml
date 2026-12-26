@@ -24,10 +24,10 @@ en:
       other: "%{count} stocks met it:"
     more: "and %{count} more"
     guide: "How to read it"
-    set: "Set this alert on an asset you follow"
+    set: "Set this alert"
     now:
-      oversold: "See the US stocks that closed below 30, at current prices"
-      overbought: "See the US stocks that closed above 70, at current prices"
+      oversold: "US stocks with an RSI below 30"
+      overbought: "US stocks with an RSI above 70"
     examples:
       rsi_oversold:
         title: "RSI falls below 30"
@@ -44,11 +44,23 @@ en:
     email_title: "What the email says"
     how_title: "How alerts work"
     how:
-      price: "A price alert is checked every five minutes. The email says when the price was made, since some prices reach us 15 minutes late. The alert goes off once. A price reached only between two checks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
-      daily: "An indicator alert is checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. If you ask for it in the form, it is also checked during the session, every five minutes. Some, such as the ATR and those that use the day's volume, wait for the close."
-      once: "An indicator alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
-      devices: "Alerts can also arrive as notifications on your phone or computer. You turn them on from the page of your alerts, on each device. On an iPhone or iPad, add the site to your home screen first."
-      assets: "You can set one on any instrument we follow: stocks, ETFs, indices, crypto, currencies, commodities and interest rates."
-      limits: "An alert tells you that a condition was met, not what the price will do next. It doesn't buy or sell anything."
+      price:
+        term: "Price alerts"
+        text: "They are checked every five minutes. The email says when the price was made, since some prices reach us 15 minutes late. Each goes off once. A price reached only between two checks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
+      daily:
+        term: "Indicator alerts"
+        text: "They are checked on daily closing prices, once each close is in. The email leaves early the next morning, New York time. If you ask for it in the form, they are also checked during the session, every five minutes. Some, such as the ATR and those that use the day's volume, wait for the close."
+      once:
+        term: "Repeats"
+        text: "An indicator alert can stop after its first email or repeat. If it repeats, you choose how long it stays quiet between two emails, from 24 hours to 30 days."
+      devices:
+        term: "Notifications"
+        text: "Alerts can also arrive as notifications on your phone or computer. You turn them on from the page of your alerts, on each device. On an iPhone or iPad, add the site to your home screen first."
+      assets:
+        term: "What you can follow"
+        text: "You can set one on any instrument we follow: stocks, ETFs, indices, crypto, currencies, commodities and interest rates."
+      limits:
+        term: "What an alert doesn't do"
+        text: "An alert tells you that a condition was met, not what the price will do next. It doesn't buy or sell anything."
     how_guide: "Which alerts are worth setting, and how to avoid too many emails"
     indicators_title: "The %{count} indicators you can watch"

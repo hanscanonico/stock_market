@@ -24,10 +24,10 @@ fr:
       other: "%{count} actions la remplissaient :"
     more: "et %{count} de plus"
     guide: "Comment le lire"
-    set: "Créer cette alerte sur un actif que vous suivez"
+    set: "Créer cette alerte"
     now:
-      oversold: "Voir les actions américaines qui ont clôturé sous 30, aux prix actuels"
-      overbought: "Voir les actions américaines qui ont clôturé au-dessus de 70, aux prix actuels"
+      oversold: "Actions américaines au RSI sous 30"
+      overbought: "Actions américaines au RSI au-dessus de 70"
     examples:
       rsi_oversold:
         title: "Le RSI passe sous 30"
@@ -44,11 +44,23 @@ fr:
     email_title: "Ce que dit l'e-mail"
     how_title: "Comment fonctionnent les alertes"
     how:
-      price: "Une alerte de prix est vérifiée toutes les cinq minutes. L'e-mail donne l'heure du prix, car certains nous parviennent avec 15 minutes de retard. L'alerte se déclenche une fois. Un prix atteint seulement entre deux vérifications compte aussi pour les actions, les ETF, les indices et la crypto. Pour les autres actifs, il peut nous échapper."
-      daily: "Une alerte sur indicateur est vérifiée sur les cours de clôture, dès que chaque clôture est connue. L'e-mail part le lendemain, avant l'ouverture de Wall Street. Si vous le demandez dans le formulaire, elle est aussi vérifiée pendant la séance, toutes les cinq minutes. Certains indicateurs, comme l'ATR et ceux qui utilisent le volume du jour, attendent la clôture."
-      once: "Une alerte sur indicateur peut s'arrêter après son premier e-mail ou se répéter. Dans ce cas, vous choisissez combien de temps elle reste silencieuse entre deux e-mails, de 24 heures à 30 jours."
-      devices: "Les alertes peuvent aussi arriver en notification sur votre téléphone ou votre ordinateur. Vous les activez depuis la page de vos alertes, sur chaque appareil. Sur iPhone ou iPad, ajoutez d'abord le site à l'écran d'accueil."
-      assets: "Vous pouvez en créer une sur tous les instruments que nous suivons : actions, ETF, indices, cryptos, devises, matières premières et taux d'intérêt."
-      limits: "Une alerte vous dit qu'une condition est remplie, pas ce que le cours fera ensuite. Elle n'achète et ne vend rien."
+      price:
+        term: "Alertes de prix"
+        text: "Elles sont vérifiées toutes les cinq minutes. L'e-mail donne l'heure du prix, car certains nous parviennent avec 15 minutes de retard. Chacune se déclenche une fois. Un prix atteint seulement entre deux vérifications compte aussi pour les actions, les ETF, les indices et la crypto. Pour les autres actifs, il peut nous échapper."
+      daily:
+        term: "Alertes sur indicateur"
+        text: "Elles sont vérifiées sur les cours de clôture, dès que chaque clôture est connue. L'e-mail part le lendemain, avant l'ouverture de Wall Street. Si vous le demandez dans le formulaire, elles sont aussi vérifiées pendant la séance, toutes les cinq minutes. Certains indicateurs, comme l'ATR et ceux qui utilisent le volume du jour, attendent la clôture."
+      once:
+        term: "Répétition"
+        text: "Une alerte sur indicateur peut s'arrêter après son premier e-mail ou se répéter. Dans ce cas, vous choisissez combien de temps elle reste silencieuse entre deux e-mails, de 24 heures à 30 jours."
+      devices:
+        term: "Notifications"
+        text: "Les alertes peuvent aussi arriver en notification sur votre téléphone ou votre ordinateur. Vous les activez depuis la page de vos alertes, sur chaque appareil. Sur iPhone ou iPad, ajoutez d'abord le site à l'écran d'accueil."
+      assets:
+        term: "Ce que vous pouvez suivre"
+        text: "Vous pouvez en créer une sur tous les instruments que nous suivons : actions, ETF, indices, cryptos, devises, matières premières et taux d'intérêt."
+      limits:
+        term: "Ce qu'une alerte ne fait pas"
+        text: "Une alerte vous dit qu'une condition est remplie, pas ce que le cours fera ensuite. Elle n'achète et ne vend rien."
     how_guide: "Quelles alertes valent la peine, et comment éviter trop d'e-mails"
     indicators_title: "Les %{count} indicateurs que vous pouvez surveiller"
