@@ -33,6 +33,15 @@ RSpec.describe "Locale" do
       expect(page).to have_link("English version", href: "/")
     end
 
+    it "stays in French from a French page to the sign-up form and its links" do
+      visit "/fr/pricing"
+      within(".navbar") { click_link "Inscription" }
+      expect(page).to have_css("h1", text: "Créer un compte gratuit")
+
+      within(".site-footer") { click_link "À propos" }
+      expect(page).to have_css("h1", text: "À propos de VantageLedger")
+    end
+
     it "translates the placeholder of the sign-in page" do
       page.driver.header("Accept-Language", "fr-FR,fr;q=0.9")
       visit new_user_session_path
@@ -55,6 +64,17 @@ RSpec.describe "Locale" do
       visit about_path
       expect(page).to have_css('html[lang="fr"]', visible: :all)
     end
+  end
+
+  it "follows the page one is on, back on it from the other language", :js do
+    driven_by(:selenium_chrome_headless)
+    accept_cookie_consent
+    visit "/fr/pricing"
+    wait_for_turbo { click_link "English version" }
+    wait_for_turbo { page.go_back }
+    within(".navbar") { click_link "Inscription" }
+
+    expect(page).to have_css("h1", text: "Créer un compte gratuit")
   end
 
   describe "signed-in user" do

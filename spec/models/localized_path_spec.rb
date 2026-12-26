@@ -26,6 +26,16 @@ RSpec.describe LocalizedPath do
     end
   end
 
+  describe ".chosen_locale" do
+    it "is the language in the address of a page that has one for each" do
+      expect(%w[/fr /fr/pricing / /pricing].map { described_class.chosen_locale(it) }).to eq(%i[fr fr en en])
+    end
+
+    it "is none for a page with one address" do
+      expect(described_class.chosen_locale("/users/sign_up")).to be_nil
+    end
+  end
+
   describe ".alternates" do
     it "maps each locale and x-default to an absolute URL" do
       expect(described_class.alternates("/fr/instruments/AAPL", "https://vantage-ledger.com")).to eq(
