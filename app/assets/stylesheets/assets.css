@@ -619,7 +619,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   flex-wrap: wrap;
   gap: 0 var(--space-4);
   margin: 0;
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--panel-inset);
   border-bottom: var(--border-width-1) solid var(--line);
   color: var(--ink-muted);
   font-size: var(--font-size-tight);
@@ -631,8 +631,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
     grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
-
-.chart-container { --chart-inset: var(--space-6); }
 
 .chart-actions {
   display: flex;
@@ -646,7 +644,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .chart-body {
   position: relative;
   height: var(--price-chart-height);
-  padding: var(--space-5) var(--chart-inset);
+  padding: var(--space-5) var(--panel-inset);
 }
 
 .chart-body canvas {
@@ -659,7 +657,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
    the padding of .chart-body. */
 .chart-zoom {
   min-height: var(--space-8);
-  margin: calc(-1 * var(--space-3)) var(--space-5) var(--space-2);
+  margin: calc(-1 * var(--space-3)) var(--panel-inset) var(--space-2);
   color: var(--ink-muted);
   font-size: var(--font-size-tight);
   line-height: var(--line-height-snug);
@@ -699,7 +697,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 
 .chart-caption {
   margin: 0;
-  padding: 0 var(--space-5) var(--space-2);
+  padding: 0 var(--panel-inset) var(--space-2);
   color: var(--ink-muted);
   font-size: var(--font-size-tight);
 }
@@ -726,7 +724,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 
 .chart-missing {
   margin: 0;
-  padding: var(--space-10) var(--space-5);
+  padding: var(--space-10) var(--panel-inset);
   color: var(--ink-muted);
   text-align: center;
 }
@@ -737,7 +735,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .chart-settings { border-top: var(--border-width-1) solid var(--line); }
 
 .chart-settings > summary {
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--panel-inset);
   color: var(--accent);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
@@ -783,7 +781,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 .indicator-picker-btn {
-  margin: var(--space-4) var(--space-5);
+  margin: var(--space-4) var(--panel-inset);
   display: inline-flex;
 }
 
@@ -814,7 +812,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--panel-inset);
   border-bottom: var(--border-width-1) solid var(--line);
 }
 
@@ -825,7 +823,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 .indicator-picker-search {
-  padding: var(--space-3) var(--space-5);
+  padding: var(--space-3) var(--panel-inset);
   border-bottom: var(--border-width-1) solid var(--line);
 }
 
@@ -845,7 +843,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   padding: var(--space-2) 0;
 }
 
-.indicator-picker-group { padding: 0 var(--space-3) var(--space-2); }
+.indicator-picker-group { padding: 0 calc(var(--panel-inset) - var(--space-2)) var(--space-2); }
 
 .indicator-picker-group-label {
   font-size: var(--font-size-xs);
@@ -936,8 +934,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   .category-pill {
     padding-inline: var(--space-3);
   }
-
-  .chart-container { --chart-inset: var(--space-4); }
 }
 
 @media (max-width: 30em) {

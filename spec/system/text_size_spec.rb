@@ -139,18 +139,8 @@ RSpec.describe "A larger text size chosen in the browser", :js do
       expect(cut_dates).to eq([])
     end
 
-    # The fields without room for a date and for Chrome's calendar button, 1.34em wide.
-    def cut_dates
-      evaluate_script(<<~JS)
-        [...document.querySelectorAll("input[type=date]")].filter((field) => field.offsetWidth).filter((field) => {
-          const { font, fontSize, paddingLeft, paddingRight } = getComputedStyle(field)
-          const pen = document.createElement("canvas").getContext("2d")
-          pen.font = font
-          const needed = pen.measureText("00/00/0000").width + 1.34 * parseFloat(fontSize)
-          return needed > field.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight)
-        }).map((field) => field.id)
-      JS
-    end
+    # Chrome's calendar button is 1.34em wide.
+    def cut_dates = all("input[type=date]").select { |field| cut_texts(field, ["00/00/0000"], kept: 1.34).any? }.pluck(:id)
 
     it "asks about cookies without hiding the page, with both answers inside the banner", :aggregate_failures do
       execute_script("localStorage.removeItem('cookie_consent')")

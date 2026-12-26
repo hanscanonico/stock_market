@@ -1107,11 +1107,6 @@ en:
     form:
       assets: "Assets"
       sort: "Sort by"
-      sort_options:
-        symbol: "Symbol"
-        name: "Name"
-        current_price: "Price"
-        value: "Indicator value"
       scan: "Scan"
     results:
       title: "Matches"
@@ -1119,7 +1114,7 @@ en:
         symbol: "Symbol"
         name: "Name"
         value: "Value"
-        price: "Price"
+        current_price: "Price"
       at_the_close: "Matches and values are those of the daily closes, up to %{date}."
       empty: "No assets matched the criteria."
       invalid: "Please fix the form errors before scanning."

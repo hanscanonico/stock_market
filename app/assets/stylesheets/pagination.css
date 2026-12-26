@@ -62,10 +62,7 @@
   font-size: var(--font-size-sm);
 }
 
-.pager-size .form-select {
-  width: auto;
-  padding-right: var(--space-10);
-}
+.pager-size .form-select { width: auto; }
 
 @media (max-width: 48em) {
   .pager {

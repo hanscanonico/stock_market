@@ -1286,11 +1286,6 @@ fr:
     form:
       assets: "Actifs"
       sort: "Trier par"
-      sort_options:
-        symbol: "Symbole"
-        name: "Nom"
-        current_price: "Prix"
-        value: "Valeur de l'indicateur"
       scan: "Scanner"
     results:
       title: "Résultats"
@@ -1298,7 +1293,7 @@ fr:
         symbol: "Symbole"
         name: "Nom"
         value: "Valeur"
-        price: "Prix"
+        current_price: "Prix"
       at_the_close: "Les résultats et les valeurs sont ceux des clôtures quotidiennes, jusqu'au %{date}."
       empty: "Aucun actif ne correspond aux critères."
       invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."

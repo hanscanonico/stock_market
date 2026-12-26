@@ -19,7 +19,7 @@
 
 .simulation-form {
   margin: 0;
-  padding: var(--space-5);
+  padding: var(--panel-inset);
 }
 
 .simulation-periods {
@@ -65,14 +65,18 @@
   grid-template-columns: repeat(4, 1fr);
 }
 
+/* By pairs where three would share a line, and leave the fourth alone. */
+@media (min-width: 30em) and (width < 43em) {
+  .simulation-form > .form-group:not(.is-wide) { flex-basis: 45%; }
+}
+
 @media (min-width: 37.5em) and (width < 60em) {
-  .simulation-form > .form-group { flex-basis: 20%; }
-  .simulation-form > .form-group.is-wide { flex-basis: 40%; }
+  .simulation-form > .form-group.is-wide { flex-basis: 45%; }
 }
 
 @media (min-width: 60em) {
   .simulator {
-    grid-template-columns: 352px minmax(0, 1fr);
+    grid-template-columns: var(--form-column) minmax(0, 1fr);
     align-items: start;
     gap: var(--space-8);
   }

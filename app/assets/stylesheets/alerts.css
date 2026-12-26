@@ -28,7 +28,7 @@
   display: none;
 }
 
-.alert-form-part { padding: var(--space-5); }
+.alert-form-part { padding: var(--panel-inset); }
 
 .alert-form-preview,
 .alert-preview {
@@ -37,7 +37,7 @@
 }
 
 .alert-form-preview {
-  padding: var(--space-5);
+  padding: var(--panel-inset);
   background: var(--paper-warm);
   border-block: var(--border-width-1) solid var(--line);
 }

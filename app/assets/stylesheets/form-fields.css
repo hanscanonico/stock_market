@@ -13,9 +13,10 @@
 
 .form-fields > .is-wide { flex-basis: 100%; }
 
-.form-fields > [hidden] { display: none; }
+/* For a menu of short choices: as wide as the longest one. */
+.form-fields > .fits-choices { flex-basis: max-content; }
 
-.form-fields select { text-overflow: ellipsis; }
+.form-fields > [hidden] { display: none; }
 
 .check-field {
   display: grid;
