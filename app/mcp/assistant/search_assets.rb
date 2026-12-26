@@ -6,10 +6,8 @@ module Assistant
     title "Find an asset"
     description "Finds stocks, ETFs, indexes, currencies, cryptocurrencies, commodities and interest rates by name " \
                 "or symbol. Returns the closest, with the symbols that the other tools take and their newest prices."
-    input_schema(
-      properties: { query: { type: "string", minLength: 1, maxLength: 100, description: "A name or a symbol" } },
-      required: ["query"]
-    )
+    takes({ query: { type: "string", minLength: 1, maxLength: 100, description: "A name or a symbol" } },
+          required: ["query"])
     annotations(**READS)
 
     def answer(query:)

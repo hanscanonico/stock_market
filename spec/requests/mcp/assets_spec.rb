@@ -47,7 +47,7 @@ RSpec.describe "Assets asked for through MCP" do
 
       expect(asset).to include("symbol" => "AAPL", "price" => 341.0, "price_is" => "last daily close", "as_of" => "2026-12-22",
                                "change_percent" => 0.29, "page" => "http://www.example.com/instruments/AAPL")
-      expect(asset["one_year_range"]).to eq("low" => 80.0, "high" => 341.0, "below_high_percent" => 0.0)
+      expect(asset["one_year_range"]).to eq("from" => "2025-12-22", "to" => "2026-12-22", "low" => 80.0, "high" => 341.0, "below_high_percent" => 0.0)
       expect(asset["returns"].first).to eq("period" => "1W", "from" => "2026-12-16", "change_percent" => 1.19)
       expect(asset["returns"].pluck("period")).to eq(%w[1W 1M 3M 6M YTD 1Y])
     end
@@ -85,6 +85,23 @@ RSpec.describe "Assets asked for through MCP" do
 
         expect(ask("get_asset", symbol: "AAPL")).to include("price" => 341.0, "as_of" => "2026-12-22")
         expect(enqueued_jobs.map { |job| [job["job_class"], job["arguments"].first] }).to eq([["RefreshLiveQuotesJob", ["AAPL"]]])
+      end
+
+      it "doesn't wait while two others do, which would leave the site no thread", :aggregate_failures do
+        allow(LiveQuotes::Board).to receive(:on_its_way?).and_call_original
+        Assistant::NewestPrices::WAITERS.acquire(2)
+
+        expect(ask("get_asset", symbol: "AAPL")).to include("price" => 341.0)
+        expect(LiveQuotes::Board).to have_received(:on_its_way?).once
+      ensure
+        Assistant::NewestPrices::WAITERS.release(2)
+      end
+
+      it "leaves the pages their share of the requests" do
+        20.times { LiveQuotes::Board.request_allowed? }
+        ask("get_asset", symbol: "AAPL")
+
+        expect(enqueued_jobs).to be_empty
       end
 
       it "asks for one without waiting, for an answer that isn't about the price", :aggregate_failures do
@@ -141,8 +158,10 @@ RSpec.describe "Assets asked for through MCP" do
         .to eq("Daily closes go back one year at most, to 2025-12-23.")
     end
 
-    it "says which date it couldn't read" do
+    it "says which date it couldn't read", :aggregate_failures do
       expect(ask("get_price_history", symbol: "AAPL", from: "last week")).to eq('"last week" is not a date such as 2026-12-23.')
+      expect(["+9999999-01-01", "2026-02-30", "2026-01-01#{'0' * 200}"].map { |date| ask("get_price_history", symbol: "AAPL", to: date) })
+        .to all(end_with("is not a date such as 2026-12-23."))
     end
   end
 

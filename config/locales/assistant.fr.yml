@@ -18,8 +18,8 @@ fr:
     only_first: "Seuls les %{count} premiers sont donnés."
     no_alert: "Aucune alerte n'a été créée : %{reason}"
     limits:
-      scans: "Vous avez utilisé les %{limit} scans par jour du plan gratuit, communs au site et à vos assistants. Ils repartent de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
+      scans: "Vous avez utilisé les %{limit} scans par jour du plan gratuit, communs au site et à vos assistants. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
       alerts:
         one: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alerte active, sur un prix ou un indicateur, et elle est utilisée. Mettez-la en pause ou supprimez-la sur %{alerts}. Avec Pro, elles sont illimitées : %{url}"
         other: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alertes actives, sur des prix ou des indicateurs, et elles sont utilisées. Mettez-en une en pause ou supprimez-la sur %{alerts}. Avec Pro, elles sont illimitées : %{url}"
-      calls: "Vous avez utilisé les %{limit} appels par jour du plan gratuit. Ils repartent de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
+      calls: "Vous avez utilisé les %{limit} appels par jour du plan gratuit. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"

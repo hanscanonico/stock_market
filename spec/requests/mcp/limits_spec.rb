@@ -25,6 +25,16 @@ RSpec.describe "Limits of the MCP server" do
                "Pro has no daily limit: http://www.example.com/pricing")
     end
 
+    it "doesn't count a call with an argument that no tool has, and names it", :aggregate_failures do
+      { "get_watchlist" => { limit: 10 }, "get_asset" => { symbol: "AAPL", in: "EUR" } }.each do |tool, arguments|
+        refused = call_tool(tool, token: token, **arguments)
+
+        expect(refused["isError"]).to be(true)
+        expect(refused["content"].sole["text"]).to include(arguments.keys.last.to_s)
+      end
+      expect(AssistantUsage.today(user)).to eq(49)
+    end
+
     it "gives the calls back the next day" do
       2.times { search }
       travel 1.day

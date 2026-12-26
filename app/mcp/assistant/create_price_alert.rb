@@ -6,11 +6,9 @@ module Assistant
     title "Create a price alert"
     description "Sets an alert that emails the user once, as soon as an asset reaches a price: a rise if it is above " \
                 "the newest price, a fall if it is below. For a move in percent, work the price out from get_asset."
-    input_schema(
-      properties: { symbol: SYMBOL, price: { type: "number", exclusiveMinimum: 0,
-                                             description: "In the currency or unit that get_asset gives" } },
-      required: %w[symbol price]
-    )
+    takes({ symbol: SYMBOL, price: { type: "number", exclusiveMinimum: 0,
+                                     description: "In the currency or unit that get_asset gives" } },
+          required: %w[symbol price])
     annotations(**WRITES, idempotent_hint: false)
 
     def answer(symbol:, price:)

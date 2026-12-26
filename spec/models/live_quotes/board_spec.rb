@@ -207,7 +207,7 @@ RSpec.describe LiveQuotes::Board do
       publish(live_quote("AAPL"))
       expect([%w[AAPL], %w[AAPL MSFT], []].map { |symbols| described_class.on_its_way?(symbols) }).to eq([false, true, false])
 
-      described_class.put_off(%w[AAPL MSFT])
+      described_class.give_up(%w[AAPL MSFT])
       expect(described_class).not_to be_on_its_way(%w[MSFT])
       described_class.ask_for(%w[MSFT])
       expect(asked).to eq([%w[AAPL MSFT]])

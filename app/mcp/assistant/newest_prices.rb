@@ -3,10 +3,13 @@
 module Assistant
   # The newest prices of some assets. No page will ask again after an answer, so a quote on its way is worth a wait.
   class NewestPrices
-    # It holds one of the few threads that serve the site.
     LONGEST_WAIT = 2.5.seconds
     # The worker looks for a job every half second (config/queue.yml).
     PAUSE = 0.25.seconds
+    # A wait holds one of the three threads of the web server (config/puma.rb), and the site keeps one.
+    WAITERS = Concurrent::Semaphore.new(2)
+    # Requests a minute left to those who look at a page.
+    KEPT_FOR_PAGES = 10
 
     def self.of(assets, wait: true) = new(assets).prices(wait: wait)
 
@@ -16,13 +19,13 @@ module Assistant
 
     def prices(wait:)
       list = newest
-      return list.prices unless LiveQuotes::Board.enabled?
+      return list.prices if !LiveQuotes::Board.enabled? || LiveQuotes::Board.full?(requests: KEPT_FOR_PAGES + 1)
 
       stale = list.stale_symbols
       LiveQuotes::Board.ask_for(stale)
       return list.prices unless wait && LiveQuotes::Board.on_its_way?(stale)
 
-      wait_for(stale)
+      WAITERS.try_acquire(1) { wait_for(stale) }
       newest.prices
     end
 

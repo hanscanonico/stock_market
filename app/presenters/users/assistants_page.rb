@@ -22,6 +22,7 @@ module Users
     def tokens = @tokens ||= AccessToken.where(user: @user).newest_first.to_a
 
     def daily_limit = Entitlement.daily_assistant_call_limit(@user)
+    def pace = Entitlement::ASSISTANT_CALLS_PER_MINUTE
     def calls_today = AssistantUsage.today(@user)
 
     def command

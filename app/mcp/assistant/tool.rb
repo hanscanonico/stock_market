@@ -22,6 +22,11 @@ module Assistant
 
       private
 
+      # An argument that the tool doesn't have is refused before the call counts.
+      def takes(properties = {}, required: [])
+        input_schema(properties: properties, required: required, additionalProperties: false)
+      end
+
       def respond(answer, error: false)
         MCP::Tool::Response.new([{ type: "text", text: answer.is_a?(String) ? answer : answer.to_json }], error: error)
       end

@@ -2,8 +2,6 @@
 
 # Where AI assistants connect. Each request stands alone and names its user by an access token (ADR 0035).
 class McpController < ActionController::API
-  include ActionController::HttpAuthentication::Token::ControllerMethods
-
   UNAUTHORIZED = -32_001
 
   before_action :require_token
@@ -11,7 +9,7 @@ class McpController < ActionController::API
   around_action :switch_locale
 
   def handle
-    status, headers, body = Assistant::Server.for(current_user, request: request).handle_request(request)
+    status, headers, body = Assistant::Server.transport_for(current_user, request: request).handle_request(request)
     response.headers.merge!(headers)
     render body: body.first, status: status, content_type: headers["Content-Type"]
   end
@@ -21,7 +19,8 @@ class McpController < ActionController::API
   attr_reader :current_user
 
   def require_token
-    @current_user = authenticate_with_http_token { |secret| AccessToken.authenticate(secret) }&.user
+    secret = request.authorization.to_s[/\ABearer +(\S+)\z/i, 1]
+    @current_user = AccessToken.authenticate(secret)&.user
     return if @current_user
 
     response.headers["WWW-Authenticate"] = 'Bearer realm="VantageLedger"'

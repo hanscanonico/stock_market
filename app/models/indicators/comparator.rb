@@ -31,6 +31,8 @@ module Indicators
     # What goes on holding after a crossing, which lasts a day.
     def self.level(name) = CROSSING.key(name) || name
 
+    def self.upward?(name) = name.end_with?("_above")
+
     def self.names
       registry.keys
     end

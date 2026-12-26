@@ -7,6 +7,7 @@ module Assistant
     tool_name "get_watchlist"
     title "Read the watchlist"
     description "The assets on the user's watchlist, with their newest prices and changes since the previous close."
+    takes
     annotations(**READS)
 
     def answer

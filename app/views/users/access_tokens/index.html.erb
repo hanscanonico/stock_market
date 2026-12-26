@@ -62,7 +62,7 @@
       <p><%= t("access_tokens.limits.free", count: @page.calls_today, limit: @page.daily_limit) %></p>
       <%= paywall_link_to t("gates.upgrade_link"), class: "btn btn-primary btn-sm" %>
     <% else %>
-      <p><%= t("access_tokens.limits.pro", pace: Entitlement::ASSISTANT_CALLS_PER_MINUTE) %></p>
+      <p><%= t("access_tokens.limits.pro", pace: @page.pace) %></p>
     <% end %>
   <% end %>
 </div>

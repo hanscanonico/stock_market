@@ -13,7 +13,7 @@ fr:
       create: "Créer un jeton"
       none: "Aucun jeton pour l'instant."
       created: "Créé le %{date}."
-      used: "Utilisé le %{date}."
+      used: "Dernière utilisation le %{date}."
       unused: "Jamais utilisé."
       revoke: "Révoquer"
       revoke_label: "Révoquer %{name}"
@@ -29,7 +29,7 @@ fr:
       cannot: "Il ne peut ni supprimer une alerte, ni modifier votre compte, ni voir votre adresse e-mail."
     limits:
       title: "Limites"
-      free: "Vous avez utilisé %{count} des %{limit} appels par jour du plan gratuit. Ils repartent de zéro à 00:00 UTC."
+      free: "Vous avez utilisé %{count} des %{limit} appels par jour du plan gratuit. Le compteur repart de zéro à 00:00 UTC."
       pro: "Votre plan Pro n'a pas de limite par jour. Usage raisonnable : %{pace} appels par minute."
     account:
       text: "Interrogez Claude Code, Cursor ou un autre assistant sur les marchés et vos favoris."

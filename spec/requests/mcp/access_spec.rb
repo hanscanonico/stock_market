@@ -18,6 +18,13 @@ RSpec.describe "Access to the MCP server" do
     end
   end
 
+  it "reads the scheme of the header in any case" do
+    post "/mcp", params: { jsonrpc: "2.0", id: 1, method: "tools/list" }.to_json,
+                 headers: { "Content-Type" => "application/json", "Accept" => "application/json, text/event-stream", "Authorization" => "bearer #{token_of(user)}" }
+
+    expect(response).to have_http_status(:ok)
+  end
+
   it "doesn't take the session of a signed-in browser for a token" do
     sign_in user
     mcp_request("tools/list")

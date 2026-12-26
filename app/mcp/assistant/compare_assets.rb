@@ -8,8 +8,7 @@ module Assistant
     title "Compare assets"
     description "The figures of get_asset for two to five assets side by side: prices, one-year ranges, and returns " \
                 "from one week to ten years. Each asset is counted in its own currency."
-    input_schema(properties: { symbols: { type: "array", minItems: 2, maxItems: MOST, items: SYMBOL } },
-                 required: ["symbols"])
+    takes({ symbols: { type: "array", minItems: 2, maxItems: MOST, items: SYMBOL } }, required: ["symbols"])
     annotations(**READS)
 
     def answer(symbols:)

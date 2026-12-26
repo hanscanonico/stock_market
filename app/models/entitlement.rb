@@ -43,7 +43,6 @@ module Entitlement
     [user.indicator_alerts, user.price_alerts].sum { it.active.where(asset: Asset.still_quoted).count }
   end
 
-  # The limit of the plan, or fair use where it has none.
   def saved_screener_cap(user) = saved_screener_limit(user) || MOST_SAVED_SCREENERS
 
   def saved_screener_quota_left?(user)

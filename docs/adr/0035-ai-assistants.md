@@ -18,7 +18,7 @@ with OAuth and more tools.
   time. We keep its SHA-256 digest: the token is 40 random characters, so a slow hash would add nothing. A browser's
   session doesn't count, so another site can't use it, and any `Origin` is accepted.
 - **A tool is a thin adapter** (`Assistant::Tool`, in `app/mcp/`) over what the site already does: the same search, prices,
-  indicators, screener, `PriceAlerts::CreateService` and `Watchlists::AddService`. It starts from the user of the
+  indicators, screener, `PriceAlerts::CreateService` and the `Watchlists::` services. It starts from the user of the
   token, never from an id that the assistant sends.
 - **Answers are computed results.** Daily closes go back one year at most, for one asset at a time, on Pro too. We don't
   hand out the prices in bulk. Every price and indicator has its date or time.
@@ -36,7 +36,10 @@ with OAuth and more tools.
 
 - An assistant that only signs in with OAuth can't connect yet. That comes with the second version.
 - An answer waits up to 2.5 seconds for a current price that a worker is fetching (ADR 0026), then gives the last close.
-  That holds a Puma thread.
+  That holds a Puma thread, so two answers wait at most, and the others go without. Assistants also leave the pages ten
+  of the 30 price requests a minute.
+- A token outlives a change of password, as the tokens of other services do. The page of the assistants lists them all,
+  with the day of their last use.
 - A new tool goes in `Assistant::Server::TOOLS`. Its description is what the assistant chooses by, and counts in the
   tokens of every conversation, so it stays short.
 - The answers go to the company behind the assistant. The privacy page says so.

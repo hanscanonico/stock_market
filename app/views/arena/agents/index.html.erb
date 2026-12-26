@@ -7,7 +7,7 @@
       <%= link_to t("arena.agents.index.new"), new_arena_agent_path, class: "btn btn-primary btn-sm" %>
     <% end %>
   </div>
-  <p class="text-sm text-muted"><%= t("arena.agents.index.#{@page.limit ? 'used' : 'running'}", used: @page.agents.size, limit: @page.limit) %></p>
+  <p class="text-sm text-muted"><%= @page.agent_count %></p>
 
   <% if @page.upgrade? %>
     <div class="mb-6">

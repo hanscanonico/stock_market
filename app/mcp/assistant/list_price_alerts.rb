@@ -7,6 +7,7 @@ module Assistant
     tool_name "list_price_alerts"
     title "Read the price alerts"
     description "The user's price alerts: those that wait for a price, are paused, or have been reached."
+    takes
     annotations(**READS)
 
     def answer

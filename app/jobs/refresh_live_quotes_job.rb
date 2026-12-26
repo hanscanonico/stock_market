@@ -14,14 +14,14 @@ class RefreshLiveQuotesJob < ApplicationJob
   rescue_from PriceSources::FetchError do |error|
     refused = error.is_a?(PriceSources::LiveRequest::RateLimitedError)
     LiveQuotes::Board.pause(refused ? PAUSE_ONCE_REFUSED : PAUSE)
-    LiveQuotes::Board.put_off(arguments.first.to_a)
+    LiveQuotes::Board.give_up(arguments.first.to_a)
     logger.warn("#{self.class.name}: #{error.message}")
   end
 
   def perform(symbols, day: false)
     symbols.each_slice(PriceSources::YahooQuotesService::MAX_SYMBOLS) do |slice|
       if LiveQuotes::Board.paused? || !LiveQuotes::Board.request_allowed?(list: symbols.many?)
-        break LiveQuotes::Board.put_off(symbols)
+        break LiveQuotes::Board.give_up(symbols)
       end
 
       quotes = PriceSources::YahooQuotesService.call(symbols: slice, day: day)

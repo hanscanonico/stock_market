@@ -17,18 +17,15 @@ module Assistant
     title "Technical indicators of an asset"
     description "Technical indicators of one asset, worked out on its daily closes, with the day of the last one. " \
                 "Without a list: RSI 14, SMA 50, SMA 200 and MACD."
-    input_schema(
-      properties: {
-        symbol: SYMBOL,
-        indicators: {
-          type: "array", minItems: 1, maxItems: MOST,
-          items: { type: "object", required: ["kind"], additionalProperties: false,
-                   properties: { kind: { type: "string", enum: IndicatorConfig::REGISTRY.keys.map(&:to_s) },
-                                 period: { type: "integer", description: "In days, for those that take one" } } }
-        }
-      },
-      required: ["symbol"]
-    )
+    takes({
+      symbol: SYMBOL,
+      indicators: {
+        type: "array", minItems: 1, maxItems: MOST,
+        items: { type: "object", required: ["kind"], additionalProperties: false,
+                 properties: { kind: { type: "string", enum: INDICATORS },
+                               period: { type: "integer", description: "In days, for those that take one" } } }
+      }
+    }, required: ["symbol"])
     annotations(**READS)
 
     def answer(symbol:, indicators: USUAL)
@@ -37,7 +34,7 @@ module Assistant
       pairs = asked.flat_map { |indicator| indicator.specs.values }.uniq.map { |spec| [spec, asset] }
       readings = Indicators::ConditionEvaluationService.readings(pairs).transform_keys(&:first)
 
-      { **AssetFacts.named(asset), indicators: asked.map { |indicator| row(indicator, readings) } }
+      { **AssetFacts.identity(asset), indicators: asked.map { |indicator| row(indicator, readings) } }
     end
 
     private

@@ -3,7 +3,6 @@
 module Assistant
   class RunScreener < Tool
     MOST = 50
-    INDICATORS = IndicatorConfig::REGISTRY.keys.map(&:to_s).freeze
     PERIOD = { type: "integer", description: "In days, for indicators that take one" }.freeze
     OUTPUT = { type: "string", description: "Which value, for indicators with several, such as signal for macd" }.freeze
 
@@ -12,17 +11,14 @@ module Assistant
     description "Finds the assets whose indicator meets one condition at the last daily close, against a threshold " \
                 "or another indicator: RSI 14 below 30, or SMA 50 crossing above SMA 200. The free plan has a few " \
                 "scans a day."
-    input_schema(
-      properties: {
-        indicator: { type: "string", enum: INDICATORS }, period: PERIOD, output: OUTPUT,
-        comparator: { type: "string", enum: IndicatorAlert::COMPARATORS },
-        threshold: { type: "number", description: "The value to compare with, unless compare_indicator is given" },
-        compare_indicator: { type: "string", enum: ["price", *INDICATORS] },
-        compare_period: PERIOD, compare_output: OUTPUT,
-        category: { type: "string", enum: Screeners::AssetScope::CHOICES, description: "Every asset unless given" }
-      },
-      required: %w[indicator comparator]
-    )
+    takes({
+      indicator: { type: "string", enum: INDICATORS }, period: PERIOD, output: OUTPUT,
+      comparator: { type: "string", enum: IndicatorAlert::COMPARATORS },
+      threshold: { type: "number", description: "The value to compare with, unless compare_indicator is given" },
+      compare_indicator: { type: "string", enum: ["price", *INDICATORS] },
+      compare_period: PERIOD, compare_output: OUTPUT,
+      category: { type: "string", enum: Screeners::AssetScope::CHOICES, description: "Every asset unless given" }
+    }, required: %w[indicator comparator])
     annotations(**READS)
 
     def answer(**asked)
@@ -38,16 +34,16 @@ module Assistant
     private
 
     def screen_for(indicator:, comparator:, category: "all", threshold: nil, compare_indicator: nil, **sides)
-      left = side(indicator, sides[:period], sides[:output])
-      right = side(compare_indicator, sides[:compare_period], sides[:compare_output])
+      left = operand(indicator, sides[:period], sides[:output])
+      right = operand(compare_indicator, sides[:compare_period], sides[:compare_output])
       compared = { compare_kind: right[:indicator_kind], compare_period: right[:period],
                    compare_output: right[:output] }
-      params = { **left, **compared, comparator: comparator, threshold: threshold, category: category, sort: "value" }
+      params = { **left, **compared, comparator: comparator, threshold: threshold, category: category }
       Screeners::IndexPage.build(params: params, ability: Ability.new(user), user: user)
     end
 
     # With the usual period, and the output of an indicator that has only one.
-    def side(kind, period, output)
+    def operand(kind, period, output)
       config = IndicatorConfig::REGISTRY[kind&.to_sym] or return { indicator_kind: kind }
       outputs = config.alert_outputs.keys
       output ||= outputs.first if outputs.one?
@@ -71,13 +67,17 @@ module Assistant
         matches: matches.first(MOST).map { |match| row(match) } }.compact
     end
 
-    def farthest_first(screen) = screen.criteria.comparator.end_with?("above") ? screen.matches.reverse : screen.matches
+    # In the same order each time, also among equals.
+    def farthest_first(screen)
+      sign = Indicators::Comparator.upward?(screen.criteria.comparator) ? -1 : 1
+      screen.matches.sort_by { |match| [sign * match[:value].to_f, match[:asset].symbol] }
+    end
 
     def row(match)
       asset = match[:asset]
       figures = { category: asset.category, value: AssetFacts.figure(match[:value]), as_of: match[:bar_date],
                   last_close: AssetFacts.figure(asset.current_price), closed_on: asset.current_price_date }
-      { **AssetFacts.named(asset), **figures }
+      { **AssetFacts.identity(asset), **figures }
     end
 
     def allowance = @allowance ||= Screeners::Allowance.new(user)

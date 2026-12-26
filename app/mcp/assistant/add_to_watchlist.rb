@@ -5,7 +5,7 @@ module Assistant
     tool_name "add_to_watchlist"
     title "Add to the watchlist"
     description "Adds one asset to the user's watchlist on VantageLedger."
-    input_schema(properties: { symbol: SYMBOL }, required: ["symbol"])
+    takes({ symbol: SYMBOL }, required: ["symbol"])
     annotations(**WRITES)
 
     def answer(symbol:)

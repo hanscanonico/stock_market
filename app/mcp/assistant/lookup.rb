@@ -8,6 +8,8 @@ module Assistant
     SYMBOL = { type: "string", minLength: 1, maxLength: 40,
                description: "A symbol as search_assets gives it, such as AAPL, BTC-USD or ^GSPC" }.freeze
 
+    INDICATORS = IndicatorConfig::REGISTRY.keys.map(&:to_s).freeze
+
     private
 
     def asset_named(typed)

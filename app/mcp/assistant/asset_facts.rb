@@ -5,8 +5,7 @@ module Assistant
   class AssetFacts
     UNITS = { "interest_rate" => "percent", "index" => "points" }.freeze
 
-    # Which asset the figures beside it are of, and what they are counted in.
-    def self.named(asset)
+    def self.identity(asset)
       unit = UNITS[asset.category]
       { symbol: asset.symbol, name: asset.processed_name, unit: unit, currency: (asset.currency_or_usd unless unit),
         per: asset.unit&.tr("_", " ") }.compact
@@ -24,7 +23,7 @@ module Assistant
     def brief
       figures = { category: @asset.category, price: self.class.figure(@live.price), price_is: price_is, as_of: as_of,
                   **change(@live.change), no_longer_quoted: @asset.retired? || nil, page: @page }
-      { **self.class.named(@asset), **figures }.compact
+      { **self.class.identity(@asset), **figures }.compact
     end
 
     def full = { **brief, one_year_range: one_year_range, returns: returns }.compact
@@ -45,7 +44,8 @@ module Assistant
     def one_year_range
       range = @live.year_range or return
       below = @asset.rate? ? { below_high_points: range.below_high } : { below_high_percent: range.percent_below_high }
-      { low: self.class.figure(range.low), high: self.class.figure(range.high),
+      { from: @asset.current_price_date - Assets::YearRange::LOOKBACK_DAYS, to: @asset.current_price_date,
+        low: self.class.figure(range.low), high: self.class.figure(range.high),
         **below.transform_values { |distance| distance.to_f.round(2) } }
     end
 

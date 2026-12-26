@@ -15,7 +15,7 @@ module Assistant
 
     module_function
 
-    def for(user, request:)
+    def transport_for(user, request:)
       server = MCP::Server.new(name: "vantage-ledger", title: "VantageLedger", version: "1.0.0",
                                instructions: INSTRUCTIONS, tools: TOOLS,
                                server_context: { user: user, site: request.base_url },

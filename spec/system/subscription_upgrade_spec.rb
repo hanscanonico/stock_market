@@ -44,6 +44,14 @@ RSpec.describe "Subscription upgrade" do
       end
     end
 
+    context "with a visitor" do
+      it "leads to no page that needs an account" do
+        visit new_subscription_path
+
+        expect(page).to have_text("AI assistants, through MCP").and have_no_link("AI assistants, through MCP")
+      end
+    end
+
     context "with a visitor on a small phone, in French" do
       before do
         driven_by(:selenium_chrome_headless)
