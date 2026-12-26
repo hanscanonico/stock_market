@@ -148,9 +148,9 @@ RSpec.describe Entitlement do
   end
 
   describe "the Arena quotas" do
-    it "gives a free user one live agent and three backtests a day" do
+    it "gives a free user one live agent and ten backtests a day" do
       expect(described_class.arena_agent_limit(free_user)).to eq(1)
-      expect(described_class.daily_backtest_limit(free_user)).to eq(3)
+      expect(described_class.daily_backtest_limit(free_user)).to eq(10)
     end
 
     it "gives a pro user ten live agents and twenty backtests a day" do
