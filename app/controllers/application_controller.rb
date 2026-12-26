@@ -20,8 +20,9 @@ class ApplicationController < ActionController::Base
   before_action :redirect_www
   before_action :redirect_escaped_ampersands
   before_action :set_sentry_user
+  before_action :remember_visit_language
   around_action :switch_locale
-  before_action :remember_language
+  before_action :remember_account_language
 
   def default_url_options
     LocalizedPath.url_options
@@ -84,15 +85,25 @@ class ApplicationController < ActionController::Base
   def request_locale
     return request.path_parameters[:locale]&.to_sym || I18n.default_locale if LocalizedPath.route?(request)
 
-    current_user&.locale || locale_from_browser || I18n.default_locale
+    current_user&.locale || visit_locale || I18n.default_locale
   end
 
   # Accounts opened before users.locale, or with Google. On a public page, the address chose the language.
-  def remember_language
+  def remember_account_language
     return if LocalizedPath.route?(request) || current_user.nil? || current_user.locale
 
-    current_user.update!(locale: locale_from_browser)
+    current_user.update!(locale: visit_locale)
   end
+
+  # A page with one address for every language follows the page that has the link to it. An address without /fr is no
+  # choice of English by itself: visitors from every country land on one.
+  def remember_visit_language
+    page = url_from(request.referer) unless LocalizedPath.route?(request)
+    locale = LocalizedPath.chosen_locale(URI(page).path) if page
+    session[:locale] = locale.to_s if locale && (locale != I18n.default_locale || session.key?(:locale))
+  end
+
+  def visit_locale = session[:locale] || locale_from_browser
 
   # "de-FR, en;q=0.9" asks for German, then English: the FR is a country.
   def locale_from_browser

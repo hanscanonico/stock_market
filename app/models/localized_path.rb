@@ -28,6 +28,11 @@ module LocalizedPath
     path.match?(PREFIX) ? :fr : I18n.default_locale
   end
 
+  # None for a page with the same address in every language.
+  def self.chosen_locale(path)
+    locale(path) unless same_in_every_language?(path, method: :get)
+  end
+
   def self.for(path, locale)
     english_path = path.sub(PREFIX, "").presence || "/"
     return english_path if locale.to_sym == I18n.default_locale
