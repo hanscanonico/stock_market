@@ -32,7 +32,7 @@ RSpec.describe Arena::BacktestPage do
     it "draws buy-and-hold beside the strategy on the same days" do
       datasets = page_for(backtest).chart_data[:datasets]
 
-      expect(datasets.pluck(:label)).to eq(["Momentum Rider", "SPY buy and hold (no fees)"])
+      expect(datasets.pluck(:label, :name)).to eq([["Momentum Rider"] * 2, ["SPY buy and hold (no fees)", "Holding SPY"]])
       expect(datasets.last[:data]).to eq([100_000.0, 108_000.0])
     end
 
@@ -72,7 +72,7 @@ RSpec.describe Arena::BacktestPage do
     it "is a third line on the chart" do
       datasets = page_with(final_value: 112_000, even_split: 110_000.0).chart_data[:datasets]
 
-      expect(datasets.last).to include(label: "Equal split of its list (40)", data: [100_000.0, 110_000.0])
+      expect(datasets.last).to include(label: "Equal split of its list (40)", name: "Equal split", data: [100_000.0, 110_000.0])
     end
   end
 

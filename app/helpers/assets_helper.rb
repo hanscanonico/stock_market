@@ -9,6 +9,7 @@ module AssetsHelper
   def return_change(cell, points:) = cell[points ? :difference : :value]
 
   # Four figures at most: a phone has no room for "+228.25%", and ten years of a stock can come to +25,000%.
+  # Keep in sync with shortAmount in chart_figures.js.
   def written_return(change, points:)
     return signed_change(change, points: points) if points || change.round(2) < 100
 

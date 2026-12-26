@@ -57,13 +57,29 @@ RSpec.describe LiveQuotes::PairChart do
   end
 
   describe "the names at the end of the lines" do
-    def heights(first, second) = pair(live("NVDA", 104.0, 100.0, 100.0, price: first), live("AMD", 100.0, 100.0, 100.0, price: second)).lines.map(&:label_height)
+    def lines(first, second) = pair(live("NVDA", 104.0, 100.0, 100.0, price: first), live("AMD", 100.0, 100.0, 100.0, price: second)).lines
+    def heights(...) = lines(...).map(&:label_height)
 
     it "stand where the lines end, or one above the other if these are too close", :aggregate_failures do
       expect(heights(103.0, 101.0)).to eq([25.0, 75.0])
       expect(heights(102.2, 101.8)).to eq([38.0, 62.0])
       expect(heights(101.8, 102.2)).to eq([62.0, 38.0])
-      expect(heights(100.1, 100.0)).to eq([76.0, 100.0])
+      expect(heights(100.1, 100.0)).to eq([64, 88])
+    end
+
+    it "stay inside the box" do
+      expect(heights(104.0, 100.0)).to eq([12, 88])
+    end
+
+    it "leave the marks on the lines" do
+      expect(lines(102.2, 101.8).map { [it.end_across, it.end_height] }).to eq([[50.0, 45.0], [50.0, 55.0]])
+    end
+
+    it "stand beside the newest price, past the end of a share that stopped trading", :aggregate_failures do
+      chart = pair(live("NVDA", 104.0, 100.0, 100.0, price: 103.0), live("AMD", 100.0, 100.0, 100.0, price: 101.0, at: opening + 39.minutes))
+
+      expect(chart.lines.map(&:end_across)).to eq([50.0, 10.0])
+      expect(chart.names_across).to eq(50.0)
     end
   end
 

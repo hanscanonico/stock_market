@@ -149,15 +149,20 @@ module Investments
     end
 
     def build_chart_structure(chart_data)
-      {
-        labels: chart_data[:labels],
-        datasets: [
-          build_dataset(label: I18n.t("investment_simulations.chart.invested"), data: chart_data[:cumulative_invested],
-                        border_color: Charts::OptionsBuilderService::INK_MUTED).merge(key: :cumulative_invested),
-          build_dataset(label: @asset.common_name, data: chart_data[:portfolio_values],
-                        border_color: Charts::OptionsBuilderService::EMERALD).merge(key: :portfolio_value, fill: gap)
-        ]
-      }
+      { labels: chart_data[:labels],
+        datasets: [invested_line(chart_data[:cumulative_invested]), value_line(chart_data[:portfolio_values])] }
+    end
+
+    def invested_line(data)
+      label, name = %w[invested invested_end].map { |words| I18n.t("investment_simulations.chart.#{words}") }
+      build_dataset(label: label, data: data, border_color: Charts::OptionsBuilderService::INK_MUTED)
+        .merge(key: :cumulative_invested, name: name, **Charts::OptionsBuilderService::REFERENCE_LINE)
+    end
+
+    def value_line(data)
+      name = @asset.common_name
+      build_dataset(label: name, data: data, border_color: Charts::OptionsBuilderService::EMERALD)
+        .merge(key: :portfolio_value, name: name, fill: gap)
     end
 
     # Between the two lines: what the money made, or lost.

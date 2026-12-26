@@ -79,7 +79,7 @@ RSpec.describe "The figures of the charts", :js do
     visit instrument_path(other.symbol, compare_with: stock.symbol)
 
     expect(page).to have_css(".chart-body canvas")
-    eventually(include("tooltip" => "Microsoft: 0%", "ticks" => include("-5%", "10%"))) { figures(".chart-body canvas") }
+    eventually(include("tooltip" => "Microsoft: 0%", "ticks" => include("-5%", "+10%"))) { figures(".chart-body canvas") }
   end
 
   it "are written the same way in the panes under the chart" do

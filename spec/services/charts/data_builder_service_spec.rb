@@ -113,12 +113,13 @@ RSpec.describe Charts::DataBuilderService do
         expect(result[:datasets].second[:label]).to eq("Microsoft Corp.")
       end
 
-      it "draws the instrument in emerald and the other in slate, both falling" do
+      it "draws the instrument in emerald and the other in azure, both falling, each under its symbol", :aggregate_failures do
         falls = [100.0, 90.0].map.with_index { |close, day| build(:stock_value, asset: stock, date: Date.new(2026, 1, 5) + day, close: close) }
         result = described_class.call(asset: stock, asset_values: falls, comparison_asset: comparison_stock, comparison_asset_values: falls)
 
         expect(result[:datasets].map { |line| line.values_at(:borderColor, :backgroundColor) })
-          .to eq([["rgb(14, 92, 58)", "rgba(14, 92, 58, 0.18)"], ["rgb(44, 82, 130)", "rgba(44, 82, 130, 0.18)"]])
+          .to eq([["rgb(14, 92, 58)", "rgba(14, 92, 58, 0.18)"], ["rgb(53, 114, 198)", "rgba(53, 114, 198, 0.18)"]])
+        expect(result[:datasets].map { |line| line.values_at(:name, :hollow) }).to eq([[stock.symbol, nil], ["MSFT", true]])
       end
 
       it "gives a fall that rounds to zero as a plain zero" do

@@ -56,6 +56,18 @@ RSpec.describe "Alpha Arena on a phone", :js do
                                            [[[7], [4]], [[4], [5]], [[6], [3]], [[7], [2]]]])
   end
 
+  it "names each line of a chart at its end, on an axis in thousands", :aggregate_failures do
+    create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "SPY")
+    create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", total_return_pct: 2, final_value: 102_000)
+    emulate_width(390)
+    visit arena_asset_strategies_path("spy")
+    price_chart_id
+
+    expect(written_on_the_chart.map(&:first)).to include("Golden cross", "$112,000", "Holding SPY", "$105,000")
+    expect(read_price_chart("chart.legend.options.display")).to be(false)
+    expect(read_price_chart("chart.scales.y.ticks.map(({ label }) => label)")).to include("$100K")
+  end
+
   it "leaves the time invested out of the win rates on one asset on a phone", :aggregate_failures do
     { "rsi_30_70" => 9, "200_day_average" => 3 }.to_a.product(%w[SPY QQQ]) do |(key, won), symbol|
       create(:arena_backtest, :example, :often_right, example_key: key, example_symbol: symbol, winning_trades_count: won)

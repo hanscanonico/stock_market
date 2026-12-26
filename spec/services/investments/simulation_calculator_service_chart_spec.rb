@@ -33,6 +33,14 @@ RSpec.describe Investments::SimulationCalculatorService do
         expect(invested_series).to eq([100.0, 200.0, 300.0, 300.0, 400.0, 400.0])
       end
 
+      it "names its two lines, the money invested in dashes", :aggregate_failures do
+        invested, value = result[:chart_data][:datasets]
+
+        expect(invested).to include(name: "Invested", borderDash: [6, 4])
+        expect(value[:name]).to eq(stock.common_name)
+        expect(value).not_to include(:borderDash)
+      end
+
       it "values the chart with the shares the summary bought" do
         expect(value_series).to eq([110.0, 225.0, 460.0, 575.0, 702.0, 810.0])
       end

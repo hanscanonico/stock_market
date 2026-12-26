@@ -5,12 +5,15 @@ module Charts
   class OptionsBuilderService
     include Callable
 
-    # Comparisons use slate: terracotta would read as "loss".
     EMERALD      = "rgb(14, 92, 58)"
     TERRACOTTA   = "rgb(169, 50, 38)"
-    SLATE        = "rgb(44, 82, 130)"
+    # The second of two instruments, as terracotta would read as "loss". Keep in sync with --compared in app-tokens.css.
+    AZURE        = "rgb(53, 114, 198)"
     INK_MUTED    = "rgb(90, 87, 82)"
     FILL_OPACITY = 0.18
+
+    # What the other lines are measured against.
+    REFERENCE_LINE = { borderWidth: 1.5, borderDash: [6, 4] }.freeze
 
     # The wheel alone scrolls the page. A pinch on a trackpad comes as a turn of the wheel with Ctrl.
     ZOOM = {

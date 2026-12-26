@@ -89,7 +89,14 @@ module Investments
                                                  extended_hours: false)
     end
 
-    def chart_data = result[:chart_data]
+    # The axis has no unit for two currencies: each line has its own.
+    def chart_data
+      data = result[:chart_data]
+      return data unless two_currencies?
+
+      formats = %i[portfolio_value compared_value].zip(sides.map { money_format(it) }).to_h
+      data.merge(datasets: data[:datasets].map { |line| line.merge(format: formats[line[:key]]) })
+    end
 
     # A weekend alone buys at the close before it, and has no day to draw.
     def drawn? = chart_data[:labels].any?
@@ -102,7 +109,6 @@ module Investments
       I18n.t("investment_simulations.chart.label", names: sides.map { it.asset.common_name }.to_sentence)
     end
 
-    # The axis has no unit for two currencies.
     def chart_units
       return unless two_currencies?
 
@@ -167,10 +173,12 @@ module Investments
     end
 
     def chart_format
-      return Charts::NumberFormat::PLAIN if two_currencies?
+      two_currencies? ? Charts::NumberFormat::PLAIN : money_format(sides.first)
+    end
 
-      decimals = result[:final_value] < WHOLE_FROM ? 2 : 0
-      Charts::NumberFormat.money(asset.currency_or_usd, decimals: decimals..decimals)
+    def money_format(side)
+      decimals = side.result[:final_value] < WHOLE_FROM ? 2 : 0
+      Charts::NumberFormat.money(side.asset.currency_or_usd, decimals: decimals..decimals)
     end
 
     def find_asset(param)

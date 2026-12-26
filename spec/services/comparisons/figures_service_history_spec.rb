@@ -67,8 +67,12 @@ RSpec.describe Comparisons::FiguresService do
       [stock, etf].each { |asset| seed_asset_values(asset, weekdays) }
     end
 
-    it "starts the chart five years before that session" do
-      expect(figures(stock, etf).chart_data[:labels].first).to eq("2021-12-20")
+    it "ends the lines of the chart at the change that the table gives for five years", :aggregate_failures do
+      result = figures(stock, etf)
+      ends = result.chart_data[:datasets].map { |line| line[:data].last }
+
+      expect(result.chart_data[:labels].first).to eq(window(result, "5Y").from.iso8601)
+      expect(ends).to match(window(result, "5Y").changes.map { |change| be_within(0.01).of(change) })
     end
 
     it "takes no session from a third asset" do

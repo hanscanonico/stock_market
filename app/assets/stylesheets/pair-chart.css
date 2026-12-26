@@ -1,11 +1,10 @@
 .pair-chart {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 4.5rem;
   max-width: none;
+  padding-right: 4.5rem;
 }
 
 .pair-chart svg {
-  height: 160px;
+  height: 10rem;
 }
 
 /* The colours of the longer chart of both, in Charts::OptionsBuilderService. */
@@ -14,45 +13,50 @@
 }
 
 .pair-chart .day-chart-line + .day-chart-line {
-  stroke: var(--info);
+  stroke: var(--compared);
 }
 
 .pair-chart .day-chart-mark::after {
   display: none;
 }
 
+/* Over the chart, or beside it once the session is over. */
 .pair-chart-names {
-  position: relative;
+  position: absolute;
+  inset: 0;
   margin: 0;
   padding: 0;
   list-style: none;
+  pointer-events: none;
+}
+
+.pair-chart-names :is(.compared-mark, .pair-chart-name) {
+  position: absolute;
+  top: var(--down);
+  left: var(--across);
+}
+
+.pair-chart-names .compared-mark {
+  --hole: var(--paper);
+
+  transform: translate(-50%, -50%);
 }
 
 /* Two lines of text, LiveQuotes::PairChart::LABEL_HEIGHT % of the chart. */
-.pair-chart-names li {
-  --down: 0%;
-
-  position: absolute;
-  top: var(--down);
-  left: var(--space-2);
-  display: grid;
-  font-size: var(--font-size-xs);
-  line-height: var(--line-height-tight);
-  transform: translateY(-50%);
-}
-
 .pair-chart-name {
+  display: grid;
+  margin-left: var(--space-3);
+  background: var(--paper);
+  transform: translateY(-50%);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-semibold);
-  color: var(--accent);
-}
-
-.pair-chart-names li + li .pair-chart-name {
-  color: var(--info);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
 }
 
 /* The title above the sentence, the chart and its caption below: nothing moves once they come. */
 .pair-chart-room {
-  padding-block: 32px 180px;
+  padding-block: 2rem 11.25rem;
 }
 
 /* Takes as many lines as it will above the chart. */
@@ -63,10 +67,10 @@
 /* What the reader of the chart says takes two lines here. */
 @media (max-width: 22.5em) {
   .pair-chart .day-chart-caption {
-    min-height: 36px;
+    min-height: 2.25rem;
   }
 
   .pair-chart-room {
-    padding-bottom: 198px;
+    padding-bottom: 12.375rem;
   }
 }

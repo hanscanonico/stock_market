@@ -49,9 +49,9 @@ module Arena
 
     def chart_data
       dates = series(best).map(&:first)
+      held = LineChart.held(holding.name, series(best, :benchmark).to_h.values_at(*dates), symbol: symbol)
       LineChart.payload(dates.map { |date| Date.iso8601(date) },
-                        [LineChart.line(best.name, series(best).map(&:last)), calmest_line(dates),
-                         LineChart.benchmark(holding.name, series(best, :benchmark).to_h.values_at(*dates))].compact)
+                        [LineChart.line(best.name, series(best).map(&:last)), calmest_line(dates), held].compact)
     end
 
     def chart_options = LineChart.options(LineChart::MONEY, y_axis: { type: "logarithmic" })

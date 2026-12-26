@@ -25,6 +25,16 @@ RSpec.describe PriceChange do
     end
   end
 
+  describe ".series" do
+    it "gives each value in percent of the first, with two decimals and the days without one" do
+      expect(described_class.series([100_000.0, 108_372.4, nil, 96_042.0], from: 100_000)).to eq([0.0, 8.37, nil, -3.96])
+    end
+
+    it "has nothing to say about a line that starts at zero" do
+      expect(described_class.series([0.0, 100.0], from: 0.0)).to eq([nil, nil])
+    end
+  end
+
   describe "#points" do
     it "is the change between two rates as they are written: 3.56% and 4.33%" do
       expect(described_class.new(first_price: BigDecimal("3.555"), last_price: BigDecimal("4.33")).points).to eq(0.77)

@@ -92,7 +92,7 @@ RSpec.describe AssetsController do
 
         comparison_dataset = chart_data[:datasets].second
         expect(comparison_dataset[:label]).to eq(comparison_asset.name)
-        expect(comparison_dataset[:borderColor]).to eq("rgb(44, 82, 130)")
+        expect(comparison_dataset[:borderColor]).to eq("rgb(53, 114, 198)")
         expect(comparison_dataset[:data].first).to be_within(0.001).of(0.0)
       end
 

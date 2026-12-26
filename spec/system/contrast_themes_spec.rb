@@ -157,6 +157,20 @@ RSpec.describe "A contrast theme of the system", :js do
     end
   end
 
+  it "keeps them at the ends of a small chart's lines", :aggregate_failures do
+    choose_contrast("dark")
+    visit about_path
+    execute_script(<<~JS)
+      document.querySelector("main").insertAdjacentHTML("beforeend",
+        `<ul class="pair-chart-names">${'<li><span class="compared-mark"></span></li>'.repeat(2)}</ul>`)
+    JS
+    disc, ring = all(".pair-chart-names .compared-mark", count: 2, visible: :all).to_a
+
+    expect([disc, ring].map { |mark| style(mark, "borderTopColor", "::before") }).to all(eq(system_color("CanvasText")))
+    expect(style(disc, "backgroundColor", "::before")).to eq(system_color("CanvasText"))
+    expect(style(ring, "backgroundColor", "::before")).not_to eq(system_color("CanvasText"))
+  end
+
   it "follows a contrast theme switched on, changed and switched off while the page is open", :aggregate_failures do
     visit about_path
     { %w[active dark] => true, %w[active light] => false, %w[none dark] => false }.each do |(contrast, scheme), dark|

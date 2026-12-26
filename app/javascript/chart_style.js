@@ -1,5 +1,6 @@
 import { calendarMarks, fullDate } from "chart_calendar"
 import { amountLabel, axisLabel } from "chart_figures"
+import { BOLD, lineNames, roomForNames, setFont, widest } from "chart_line_names"
 
 // A canvas can't read the design tokens, and in the dark a filter turns it over whole: these stay the light values of
 // --ink, --ink-muted, --line, --line-strong and --paper-soft.
@@ -12,6 +13,7 @@ const PAPER = "#FFFEFA"
 const MARGIN = 0.05
 
 const severalLines = ({ chart }) => chart.data.datasets.length > 1
+const needsLegend = (context) => severalLines(context) && !context.chart.data.datasets.some(({ name }) => name)
 // Asked for by the legend too, before the axis knows its own first and last days.
 const thinnerOnceDense = ({ chart: { data, scales, width } }) => {
   const { min = 0, max = data.labels.length } = scales.x.options
@@ -20,10 +22,9 @@ const thinnerOnceDense = ({ chart: { data, scales, width } }) => {
 
 const dates = {
   afterBuildTicks(scale) {
-    const { ctx, chart } = scale
-    ctx.font = `600 12px ${chart.options.font.family}`
-    const widthOf = (lines) => Math.max(...lines.map((line) => ctx.measureText(line).width))
-    scale.ticks = calendarMarks(scale.getLabels(), scale, widthOf)
+    const { chart } = scale
+    setFont(chart, BOLD)
+    scale.ticks = calendarMarks(scale.getLabels(), scale, (lines) => widest(chart, lines))
   },
   border: { color: LINE_STRONG },
   grid: { drawOnChartArea: false, tickColor: LINE_STRONG, tickLength: 6 },
@@ -63,7 +64,7 @@ const fitted = {
 
 // Chart.js names some of the marks of a logarithmic axis: a line without a name helps nobody.
 const namedMarksOnly = ({ Ticks }) => function (...mark) {
-  return Ticks.formatters.logarithmic.apply(this, mark) || null
+  return Ticks.formatters.logarithmic.apply(this, mark) ? axisLabel.apply(this, mark) : null
 }
 
 // A series drawn in dots has dots beside its name too.
@@ -103,6 +104,7 @@ export function styleCharts(Chart) {
   })
   defaults.set("font", { family: getComputedStyle(document.body).fontFamily })
   defaults.set("interaction", { mode: "index", intersect: false })
+  defaults.set("layout", { padding: roomForNames })
   defaults.set("elements.line", { borderWidth: thinnerOnceDense })
   // The border alone fills the dot under the pointer. A function here would have the options of every day worked out.
   defaults.set("elements.point", { radius: 0, borderWidth: 2, hoverRadius: 2, hoverBorderWidth: 4 })
@@ -110,7 +112,7 @@ export function styleCharts(Chart) {
   defaults.set("scales.linear", { ...amounts, ...fitted })
   defaults.set("scales.logarithmic", { ...amounts, ticks: { ...amounts.ticks, callback: namedMarksOnly(Chart) } })
   defaults.set("plugins.legend", {
-    display: severalLines,
+    display: needsLegend,
     align: "start",
     labels: {
       color: INK,
@@ -142,7 +144,8 @@ export function styleCharts(Chart) {
   Object.assign(defaults.plugins.tooltip.callbacks, {
     title: ([point]) => point && fullDate(point.label),
     label: amountLabel,
-    labelColor: (item) => ({ borderColor: colorOf(item), backgroundColor: colorOf(item) })
+    labelColor: (item) => ({ borderColor: colorOf(item), backgroundColor: item.dataset.hollow ? PAPER : colorOf(item) })
   })
-  Chart.register(pointedDay)
+  Chart.register(pointedDay, lineNames)
+  defaults.set("plugins.lineNames", { nameColor: INK, figureColor: INK_MUTED, paperColor: PAPER })
 }

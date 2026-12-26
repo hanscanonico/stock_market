@@ -951,6 +951,10 @@ fr:
       name: "S&P 500 (SPY)"
       since: "Acheté et conservé depuis le %{date}"
       note: "La ligne S&P 500 est l'ETF SPY, acheté à la première clôture de la manche et conservé sans frais, dividendes compris. Un agent arrivé en cours de manche est comparé depuis son propre premier jour."
+    line_names:
+      market: "S&P 500"
+      held: "%{symbol} conservé"
+      even_split: "Parts égales"
     ai_chart:
       title: "L'IA peut-elle battre le S&P 500 ? Ou un singe ?"
       subtitle: "Croissance depuis le %{date}. Le résultat de chaque manche se reporte sur la suivante."

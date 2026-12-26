@@ -29,9 +29,9 @@ module Charts
 
       datasets = [
         build_dataset(label: @asset.processed_name, data: comparable(filtered_data[:main_prices]),
-                      border_color: OptionsBuilderService::EMERALD),
-        build_dataset(label: @comparison_asset.processed_name, data: comparable(filtered_data[:comparison_prices]),
-                      border_color: OptionsBuilderService::SLATE)
+                      border_color: OptionsBuilderService::EMERALD).merge(name: @asset.symbol),
+        compared_dataset(label: @comparison_asset.processed_name, data: comparable(filtered_data[:comparison_prices]),
+                         name: @comparison_asset.symbol)
       ]
 
       { labels: labels, datasets: datasets }
@@ -63,15 +63,7 @@ module Charts
 
     # Two rates already share a unit, and a rate that starts near zero would grow by thousands of percent.
     def comparable(prices)
-      @asset.rate? && @comparison_asset.rate? ? prices : normalize_to_percent(prices)
-    end
-
-    def normalize_to_percent(prices)
-      first_price = prices.first.to_f
-      return prices.map { nil } if first_price.zero?
-
-      changes = prices.map { |price| ((price.to_f / first_price) - 1) * 100 }
-      changes.map { |change| change.round(2) + 0.0 } # adding zero turns -0.0, which reads "-0%", into 0.0
+      @asset.rate? && @comparison_asset.rate? ? prices.map(&:to_f) : PriceChange.series(prices, from: prices.first)
     end
 
     def filter_to_common_dates

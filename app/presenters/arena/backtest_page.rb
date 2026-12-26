@@ -95,7 +95,7 @@ module Arena
 
     def chart_data
       lines = [LineChart.line(strategy_label, points.map(&:last))]
-      lines << LineChart.benchmark(benchmark_label, benchmark_points.map(&:last)) if benchmark?
+      lines << LineChart.held(benchmark_label, benchmark_points.map(&:last), symbol: benchmark_symbol) if benchmark?
       if even_split?
         lines << LineChart.even_split(even_split_label,
                                       even_split_points.to_h.values_at(*points.map(&:first)))

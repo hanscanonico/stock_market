@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module PriceChartDatasets
-  CHART_JS = 'window.Chart?.getChart(document.querySelector(".chart-body canvas"))'
+  CHART_JS = 'window.Chart?.getChart(document.querySelector(":is(.chart-body, .arena-chart) canvas"))'
 
   def price_chart_id
     page.document.synchronize do
@@ -24,6 +24,21 @@ module PriceChartDatasets
   end
 
   def name_under_the_pointer(day) = under_the_pointer(day).first
+
+  # Each text with its place: [text, x, y].
+  def written_on_the_chart
+    read_price_chart(<<~JS)
+      {
+        const texts = []
+        const { ctx } = chart
+        ctx.fillText = (text, x, y) => texts.push([text, x, y])
+        chart.draw()
+        delete ctx.fillText
+        chart.draw()
+        return texts
+      }
+    JS
+  end
 
   # A pane's canvas is on the page before anything is drawn on it.
   def have_drawn_pane(kind)

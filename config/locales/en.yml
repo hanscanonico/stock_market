@@ -775,6 +775,10 @@ en:
       name: "S&P 500 (SPY)"
       since: "Bought and held since %{date}"
       note: "The S&P 500 line is SPY, bought at the round's first close and held with no fees, dividends included. An agent that joined its round later is compared from its own first day."
+    line_names:
+      market: "S&P 500"
+      held: "Holding %{symbol}"
+      even_split: "Equal split"
     ai_chart:
       title: "Can AI beat the S&P 500? Or a monkey?"
       subtitle: "Growth since %{date}. Each round's result rolls into the next."

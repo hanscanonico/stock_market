@@ -23,7 +23,8 @@ RSpec.describe Arena::AiChart do
 
     aggregate_failures do
       expect(chart.since).to eq(today - 4)
-      expect(lines).to eq("Claude Opus" => [0.0, 0.04], "Random Monkey" => [0.0, -0.1], "S&P 500 (SPY)" => [0.0, 0.02])
+      expect(lines).to eq("Claude Opus" => [0.0, 4.0], "Random Monkey" => [0.0, -10.0], "S&P 500 (SPY)" => [0.0, 2.0])
+      expect(chart.data[:datasets].pluck(:name)).to eq(["Claude Opus", "Random Monkey", "S&P 500"])
     end
   end
 
@@ -36,7 +37,7 @@ RSpec.describe Arena::AiChart do
 
     index = described_class.build(horizon: "week", on: friday + 4).data[:datasets].last
 
-    expect(index[:data].values_at(0, -1)).to eq([0.0, 0.1])
+    expect(index[:data].values_at(0, -1)).to eq([0.0, 10.0])
   end
 
   it "waits for a day no agent missed before drawing" do

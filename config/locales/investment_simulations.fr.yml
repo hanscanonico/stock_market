@@ -45,6 +45,7 @@ fr:
       label: "Valeur au fil du temps de l'argent investi sur %{names}, à côté des sommes investies"
       unit: "%{name} en %{unit}"
       invested: "Argent investi"
+      invested_end: "Investi"
     figures:
       table: "Les deux investissements côte à côte"
       start: "Premier achat"

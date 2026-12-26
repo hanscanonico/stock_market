@@ -37,7 +37,7 @@ module Comparisons
 
     def other_popular_pairs = Pair.popular_with(*pair.symbols) - [pair]
 
-    def chart_options = Charts::OptionsBuilderService.call(number_format: Charts::NumberFormat::PERCENT)
+    def chart_options = Charts::OptionsBuilderService.call(number_format: Charts::NumberFormat::CHANGE)
 
     def chart_start = Date.parse(chart_data[:labels].first)
 

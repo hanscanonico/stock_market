@@ -89,6 +89,7 @@ RSpec.describe Investments::SimulationComparisonService do
 
         chart_data = result[:chart_data]
         expect(chart_data[:datasets].pluck(:label)).to eq(["Money invested", main_stock.symbol, comparison_stock.symbol])
+        expect(chart_data[:datasets].pluck(:name)).to eq(["Invested", main_stock.symbol, comparison_stock.symbol])
       end
 
       it "preserves main result data" do
@@ -143,7 +144,7 @@ RSpec.describe Investments::SimulationComparisonService do
         expect(chart_data[:labels].size).to eq(3)
         expect(chart_data[:datasets].last).to include(
           label: "MSFT", data: [100.0, nil, 120.0], spanGaps: true,
-          borderColor: Charts::OptionsBuilderService::SLATE
+          borderColor: Charts::OptionsBuilderService::AZURE, hollow: true
         )
       end
     end

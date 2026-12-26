@@ -4,6 +4,7 @@ module Charts
   # Intl.NumberFormat options for Chart.js. chart_figures.js picks them for a range of decimals and a money axis.
   module NumberFormat
     PERCENT = { style: "unit", unit: "percent" }.freeze
+    CHANGE = PERCENT.merge(signDisplay: "exceptZero").freeze
     PLAIN = {}.freeze
 
     # chart_figures.js writes +symbol+, the unit of the prices on the page, where a French browser would write "$US".
