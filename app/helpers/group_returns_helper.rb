@@ -13,7 +13,11 @@ module GroupReturnsHelper
     date = l(page.session_date, format: :session)
     return t("group_returns.session", date: date) unless page.now
 
-    [t("live_quotes.list_note"), t("group_returns.order", date: date)].join(" ")
+    live_prices_note(t("group_returns.order", date: date))
+  end
+
+  def live_prices_note(order = nil)
+    [t("live_quotes.list_note"), order, t("group_returns.ex_dividend")].compact.join(" ")
   end
 
   def live_group_attributes(page)

@@ -1,5 +1,6 @@
 en:
   month_by_month: "Month by month"
+  other_periods: "Other periods:"
   quarters_label: "Quarters"
   nav:
     performers: "Best performers"
@@ -12,7 +13,6 @@ en:
       description: "The US stocks we follow that rose and fell the most this year, over the past month and over the past year, dividends included."
     title: "Best and worst performing US stocks of %{period}"
     month_link: "Best and worst performing stocks of %{month}"
-    year_link: "Best and worst performing stocks of %{year}, the full year"
     periods:
       year_to_date: "Since the start of %{year}"
       month: "Past 30 days"

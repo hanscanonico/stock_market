@@ -28,7 +28,7 @@ RSpec.describe "The S&P 500 in a currency, year by year" do
     it "gives each full year in pounds, in dollars and for the dollar itself", :aggregate_failures do
       visit "/market-statistics"
       click_link "S&P 500 in your currency"
-      within("nav[aria-label=Currency]") { click_link "Pounds" }
+      click_link "in pounds"
 
       expect(page).to have_css("h1", exact_text: "The S&P 500 in pounds, year by year")
       expect(all("thead th").map(&:text)).to eq(["Year", "In pounds", "In US dollars", "US dollar"])
@@ -60,7 +60,7 @@ RSpec.describe "The S&P 500 in a currency, year by year" do
       expect(page).to have_css("h1", exact_text: "Le S&P 500 en livres sterling, année par année")
       expect(page).to have_text(/la performance du S&P 500 est de \+14,6.% en livres sterling, et de \+10,0.% en dollars américains\./)
       expect(page).to have_text("Le dollar américain a monté face à la livre sterling sur 1 de ces 3 années, ce qui a ajouté à la performance, et baissé sur 2, ce qui en a retiré.")
-      expect(page).to have_link("Dollars canadiens", href: "/fr/sp-500-in-canadian-dollars")
+      expect(page).to have_link("en dollars canadiens", href: "/fr/sp-500-in-canadian-dollars")
         .and have_link("Les actions américaines en livres sterling", href: "/fr/us-stocks-in-pounds")
     end
 

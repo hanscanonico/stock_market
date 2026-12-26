@@ -22,7 +22,7 @@ RSpec.describe "Largest ETFs of a finished year" do
 
   it "opens from the page of the largest funds, then leads to a month and back", :aggregate_failures do
     visit largest_etfs_path
-    click_link "The 100 largest US ETFs in 2025"
+    within("p", text: "Other periods:") { click_link "2025" }
 
     expect(page).to have_css("h1", text: "The 100 largest US ETFs in 2025", exact_text: true)
     expect(page).to have_text("1 of 3 funds beat the S&P 500, whose return was +17.9%. Median return of the funds: +17.8%.")

@@ -8,7 +8,7 @@ module Performers
 
     delegate :session_date, to: :result
 
-    def finished_years = Assets::PeriodPerformersService.years.reverse
+    def years = @years ||= Assets::PeriodPerformersService.years
     def months = @months ||= Assets::PeriodPerformersService.months
     def quarters = @quarters ||= Assets::PeriodPerformersService.quarters
     def year = (session_date || Date.current).year

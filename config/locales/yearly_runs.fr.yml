@@ -8,7 +8,7 @@ fr:
       title: "Les actions en hausse chaque année"
       description: "Les actions américaines et du CAC 40 qui montent chaque année civile depuis le plus longtemps, avec l'année la plus faible de chacune, et la rareté de ces séries."
     title: "Les actions en hausse chaque année"
-    intro: "Quelles actions ont monté chaque année civile, sans une seule année de baisse, et depuis combien de temps ? Le compte remonte à partir de la dernière année terminée, dividendes compris."
+    intro: "Années comptées à rebours depuis la dernière terminée, dividendes compris."
     groups:
       us: "Actions américaines"
       cac40: "Actions du CAC 40"

@@ -25,7 +25,7 @@ RSpec.describe "CAC 40 stocks of a finished year" do
     seed_asset_values(create(:index, symbol: "^FCHI"), sessions) { |_date, i| { close: [7000.0, 7000.0, 7728.0, 8000.0, 8000.0][i] } }
     seed_asset_values(create(:etf, symbol: "CAC.PA", currency: "EUR"), sessions) { |_date, i| { close: [60.0, 60.0, 68.4, 80.0, 80.0][i] } }
     visit cac40_stocks_path
-    click_link "CAC 40 stocks in 2025"
+    within("p", text: "Other periods:") { click_link "2025" }
 
     expect(page).to have_css("h1", text: "CAC 40 stocks in 2025", exact_text: true)
     expect(page).to have_text("From the close of Dec 31, 2024 to the close of Dec 31, 2025, dividends included.")

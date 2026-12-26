@@ -1,5 +1,6 @@
 fr:
   month_by_month: "Mois par mois"
+  other_periods: "Autres périodes :"
   quarters_label: "Trimestres"
   nav:
     performers: "Meilleures actions"
@@ -12,7 +13,6 @@ fr:
       description: "Parmi les actions américaines que nous suivons, celles qui ont le plus monté et le plus baissé cette année, sur un mois et sur un an, dividendes compris."
     title: "Meilleures et pires performances des actions américaines en %{period}"
     month_link: "Meilleures et pires performances en %{month}"
-    year_link: "Meilleures et pires performances de %{year}, sur l'année entière"
     periods:
       year_to_date: "Depuis le début de %{year}"
       month: "30 derniers jours"

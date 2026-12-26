@@ -22,7 +22,8 @@ RSpec.describe "Best and worst stocks of a finished month" do
 
   it "opens from the page of the running year, then leads to the month before", :aggregate_failures do
     visit performers_path
-    click_link "Best and worst performing stocks of November 2026"
+    expect(page).to have_link("month by month", href: "#months").and have_css("h2#months")
+    within("nav[aria-labelledby=months]") { click_link "November", match: :first }
 
     expect(page).to have_css("h1", text: "Best and worst performing US stocks of November 2026")
     expect(page).to have_text("From the close of Oct 30, 2026 to the close of Nov 30, 2026")

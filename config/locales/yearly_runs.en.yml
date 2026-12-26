@@ -8,7 +8,7 @@ en:
       title: "Stocks that have gone up every year"
       description: "The US and CAC 40 stocks that have gained in every calendar year for the longest time, with the weakest year of each, and how rare such runs are."
     title: "Stocks that have gone up every year"
-    intro: "Which stocks have gained in every calendar year, without a single losing one, and for how long? The count goes back from the last finished year, with dividends included."
+    intro: "Counted back from the last finished year, dividends included."
     groups:
       us: "US stocks"
       cac40: "CAC 40 stocks"

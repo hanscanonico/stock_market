@@ -5,8 +5,7 @@
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("stock_splits.title", first: @page.first_year, last: @page.last_year) %></h1>
   <% if @page.session_date %>
-    <p class="text-muted text-sm mt-1"><%= t("movers.session", date: l(@page.session_date, format: :session)) %></p>
-    <p class="mt-4"><%= t("stock_splits.meaning") %></p>
+    <p class="mt-3"><%= t("stock_splits.meaning") %></p>
 
     <% @page.events_by_year.each do |year, events| %>
       <section class="mt-6">
@@ -19,8 +18,12 @@
       </section>
     <% end %>
 
-    <p class="text-muted text-sm mt-6"><%= t("stock_splits.method") %></p>
-    <p class="text-muted text-sm mt-2"><%= t("stock_splits.coverage") %></p>
+    <div class="list-notes">
+      <p><%= t("stock_splits.reverse_meaning") %></p>
+      <p><%= t("movers.session", date: l(@page.session_date, format: :session)) %></p>
+      <p><%= t("stock_splits.method") %></p>
+      <p><%= t("stock_splits.coverage") %></p>
+    </div>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

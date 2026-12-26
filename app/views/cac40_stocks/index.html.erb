@@ -5,25 +5,25 @@
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("cac40_stocks.title", year: @page.year) %></h1>
   <% if @page.session_date %>
-    <p class="text-muted text-sm mt-1"><%= group_prices_note(@page) %></p>
-    <% @page.years.each do |year| %>
-      <p class="mt-2"><%= link_to t("cac40_periods.title", period: year), cac40_year_path(year) %></p>
-    <% end %>
+    <%= other_periods(@page, year_address: method(:cac40_year_path)) %>
     <% if @page.summary? %>
-      <p class="mt-4" id="group_summary"><%= render @page.summary, page: @page %></p>
+      <p class="mt-3" id="group_summary"><%= render @page.summary, page: @page %></p>
     <% end %>
 
     <%= tag.div(**live_group_attributes(@page)) do %>
       <%= render "group_returns/table", page: @page %>
     <% end %>
 
-    <p class="text-muted text-sm mt-6"><%= t("cac40_stocks.method") %> <%= t("group_returns.ex_dividend") if @page.now %></p>
-    <p class="text-muted text-sm mt-2">
-      <%= t("cac40_stocks.members", date: l(@page.checked_on, format: :session)) %>
-      <% if @page.missing_count.positive? %><%= t("cac40_stocks.missing", count: @page.missing_count) %><% end %>
-    </p>
+    <div class="list-notes">
+      <p><%= group_prices_note(@page) %></p>
+      <p><%= t("cac40_stocks.method") %></p>
+      <p>
+        <%= t("cac40_stocks.members", date: l(@page.checked_on, format: :session)) %>
+        <% if @page.missing_count.positive? %><%= t("cac40_stocks.missing", count: @page.missing_count) %><% end %>
+      </p>
+      <p><%= t("performers.past") %></p>
+    </div>
     <p class="mt-4"><%= link_to t("cac40_stocks.guide"), Article.find("cac-40-historical-returns").path %></p>
-    <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
     <%= render "shared/months", months: @page.months, current: nil, address: method(:cac40_month_address), years: @page.years, year_address: method(:cac40_year_path), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:cac40_quarter_address) %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>

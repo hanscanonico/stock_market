@@ -8,13 +8,6 @@ fr:
       title: "Actions américaines en euros et autres devises"
       description: "Les 100 actions américaines les plus échangées, avec leur cours et leur performance depuis le début de l'année, sur 1 an et sur 5 ans en euros, livres sterling, dollars canadiens, dollars australiens, francs suisses ou roupies, à côté de la performance en dollars américains."
     title: "Les actions américaines %{in}\u00a0: leurs performances en %{year}"
-    names:
-      euros: "Euros"
-      pounds: "Livres sterling"
-      canadian-dollars: "Dollars canadiens"
-      australian-dollars: "Dollars australiens"
-      swiss-francs: "Francs suisses"
-      rupees: "Roupies indiennes"
     in:
       euros: "en euros"
       pounds: "en livres sterling"
@@ -60,4 +53,4 @@ fr:
     rate_now: "Les cours actuels sont convertis au taux actuel : un dollar américain vaut %{rate}."
     method: "Le petit chiffre sous chaque performance est la performance en dollars américains. Ce sont les actions américaines qui ont représenté le plus d'argent échangé depuis trois mois. Les cours de clôture sont convertis au taux de change du même jour. À la dernière clôture, un dollar américain valait %{rate}. Dividendes compris, comme s'ils étaient réinvestis, hors frais, impôts et coût de change du courtier. Les chiffres sur 5 ans sont cumulés, pas annuels. Un tiret signifie qu'il nous manque le cours du début de la période."
     reading: "Ces actions sont cotées en dollars américains\u00a0: un dollar plus fort ajoute à leur performance dans une autre devise, un dollar plus faible en retire. La liste est celle d'aujourd'hui\u00a0: les actions qui ont bien marché s'échangent davantage, si bien que le passé paraît meilleur ici qu'il ne l'a été."
-    currencies: "Devise"
+    also: "Également"

@@ -8,7 +8,7 @@ fr:
       title: "Les actions les plus volatiles et les plus stables"
       description: "Les actions du CAC 40 et les actions américaines que nous suivons, classées selon leur volatilité sur un an, avec la plus forte baisse de chacune."
     title: "Les actions les plus volatiles, et les plus stables"
-    intro: "La volatilité mesure l'ampleur des variations d'un cours d'un jour à l'autre. Plus elle est élevée, plus l'action peut s'éloigner de votre prix d'achat, à la hausse comme à la baisse."
+    intro: "La volatilité mesure l'ampleur des variations d'un cours d'un jour à l'autre."
     groups:
       us:
         title: "Actions américaines"
@@ -29,7 +29,7 @@ fr:
       largest_fall: "Plus forte baisse"
     reading:
       title: "Comment lire ces chiffres"
-      volatility: "Volatilité : l'écart-type des variations quotidiennes sur un an, exprimé sur une base annuelle. Un indice varie moins que la plupart de ses actions, car leurs mouvements se compensent en partie."
+      volatility: "Volatilité : l'écart-type des variations quotidiennes sur un an, exprimé sur une base annuelle. Plus elle est élevée, plus l'action peut s'éloigner de votre prix d'achat, à la hausse comme à la baisse. Un indice varie moins que la plupart de ses actions, car leurs mouvements se compensent en partie."
       fall: "Plus forte baisse : l'évolution de la clôture la plus haute à la plus basse qui l'a suivie, dans l'année. Une action stable peut tout de même beaucoup baisser, un peu chaque jour."
       takeover: "Une action visée par un rachat en espèces ne bouge presque plus jusqu'à la fin de l'opération : elle peut paraître stable pour cette seule raison."
       coverage: "Les classements portent sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché, et sur les membres du CAC 40 publiés par Euronext, vérifiés le %{date}. Une action cotée depuis moins d'un an n'y figure pas. Les cours sont ajustés des divisions et des dividendes."

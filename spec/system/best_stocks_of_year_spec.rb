@@ -22,7 +22,7 @@ RSpec.describe "Best and worst stocks of a finished year" do
 
   it "opens from the page of the running year", :aggregate_failures do
     visit performers_path
-    click_link "Best and worst performing stocks of 2025, the full year"
+    within("p", text: "Other periods:") { click_link "2025" }
 
     expect(page).to have_css("h1", text: "Best and worst performing US stocks of 2025")
     expect(page).to have_text("From the close of Dec 31, 2024 to the close of Dec 31, 2025")

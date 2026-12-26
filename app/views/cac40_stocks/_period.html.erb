@@ -1,7 +1,6 @@
 <div class="container mt-6">
   <%= heading_under t("cac40_periods.back"), cac40_stocks_path, title %>
-  <p class="text-muted text-sm mt-1"><%= t("performers.period_page.dates", first: l(page.first_date, format: :session), last: l(page.last_date, format: :session)) %></p>
-  <p class="mt-4">
+  <p class="mt-3">
     <%= t("cac40_periods.summary", count: page.risen, total: page.compared, median: article_percent(page.median)) %>
     <% if page.index_change && page.index_fund_change %>
       <%= t("cac40_periods.index", change: article_percent(page.index_change), fund: article_percent(page.index_fund_change)) %>
@@ -10,15 +9,18 @@
 
   <%= render "group_returns/period_table", page: page, column: column %>
 
-  <p class="text-muted text-sm mt-6">
-    <%= t("cac40_periods.method") %>
-    <% if page.index_fund_change %><%= t("cac40_periods.fund") %><% end %>
-    <%= group_returns_since(page) %>
-  </p>
-  <p class="text-muted text-sm mt-2">
-    <%= t("cac40_periods.members", date: l(page.checked_on, format: :session)) %>
-    <% if page.missing_count.positive? %><%= t("cac40_periods.missing", count: page.missing_count) %><% end %>
-  </p>
-  <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
+  <div class="list-notes">
+    <p><%= period_dates(page) %></p>
+    <p>
+      <%= t("cac40_periods.method") %>
+      <% if page.index_fund_change %><%= t("cac40_periods.fund") %><% end %>
+      <%= group_returns_since(page) %>
+    </p>
+    <p>
+      <%= t("cac40_periods.members", date: l(page.checked_on, format: :session)) %>
+      <% if page.missing_count.positive? %><%= t("cac40_periods.missing", count: page.missing_count) %><% end %>
+    </p>
+    <p><%= t("performers.past") %></p>
+  </div>
   <%= render "shared/months", months: page.months, current: month, address: method(:cac40_month_address), years: years, year_address: method(:cac40_year_path), quarters: page.quarters, current_quarter: quarter, quarter_address: method(:cac40_quarter_address) %>
 </div>

@@ -2,7 +2,7 @@
 
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("yearly_runs.title") %></h1>
-  <p class="mt-4"><%= t("yearly_runs.intro") %></p>
+  <p class="text-muted text-sm mt-1"><%= t("yearly_runs.intro") %></p>
   <% if @page.groups.any? %>
     <%= tag.div(**live_yearly_runs_attributes(@page)) { render "yearly_runs/groups", page: @page } %>
 

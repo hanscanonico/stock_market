@@ -2,7 +2,7 @@
 
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("volatilities.title") %></h1>
-  <p class="mt-4"><%= t("volatilities.intro") %></p>
+  <p class="mt-3"><%= t("volatilities.intro") %></p>
   <% if @page.groups.any? %>
     <% @page.groups.each do |group| %>
       <section class="mt-6" id="<%= group.key %>">

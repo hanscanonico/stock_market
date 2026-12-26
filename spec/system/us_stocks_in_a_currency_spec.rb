@@ -67,10 +67,8 @@ RSpec.describe "US stocks in a currency" do
       expect(page).to have_current_path("/us-stocks-in-canadian-dollars?period=year")
       expect(page).to have_text("Over the past year, the US dollar has lost 4.0% against the Canadian dollar.")
       expect(page).to have_css("link[rel=canonical][href$='/us-stocks-in-canadian-dollars']", visible: :all)
-      within("nav[aria-label=Currency]") do
-        expect(page).to have_css("[aria-current=page]", text: "Canadian dollars", count: 1)
-        click_link "Euros"
-      end
+      expect(page).to have_css("h1 + p", exact_text: "Also in euros, in pounds, in Australian dollars, in Swiss francs, in Indian rupees")
+      click_link "in euros"
       expect(page).to have_current_path("/us-stocks-in-euros?period=year")
     end
 
@@ -80,7 +78,7 @@ RSpec.describe "US stocks in a currency" do
       expect(page).to have_css("h1", text: /Les actions américaines en euros.: leurs performances en 2026/)
       expect(page).to have_text(/le dollar américain a gagné 25,0.% face à l'euro/)
       expect(page).to have_text("L'une d'entre elles a reculé en dollars américains, mais progressé en euros.")
-      expect(page).to have_link("Livres sterling", href: "/fr/us-stocks-in-pounds").and have_link("NVIDIA Corporation", href: "/fr/instruments/NVDA?display_currency=EUR")
+      expect(page).to have_link("en livres sterling", href: "/fr/us-stocks-in-pounds").and have_link("NVIDIA Corporation", href: "/fr/instruments/NVDA?display_currency=EUR")
     end
 
     it "says so of a dollar that hardly moved, and counts nothing then" do

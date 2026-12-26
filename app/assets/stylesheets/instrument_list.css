@@ -14,6 +14,18 @@
   width: 100%;
 }
 
+/* What the figures of a list are, under it. */
+.list-notes {
+  max-width: 46rem;
+  margin-top: var(--space-4);
+  color: var(--ink-muted);
+  font-size: var(--font-size-sm);
+}
+
+.list-notes p {
+  margin: 0 0 var(--space-2);
+}
+
 /* A row's header isn't written like the one of a column. */
 .assets-table tbody .instrument-name {
   padding-block: var(--space-3);
