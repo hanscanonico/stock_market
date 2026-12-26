@@ -2,6 +2,8 @@
 
 module Performers
   class IndexPage
+    include LiveQuotes::ListedRows
+
     def self.build
       new
     end
@@ -24,8 +26,6 @@ module Performers
 
       @now = GroupReturns::PricesNow.build(rows: ranked, session_date: session_date)
     end
-
-    def common_close(stocks) = now ? now.common_close(stocks) : session_date
 
     private
 

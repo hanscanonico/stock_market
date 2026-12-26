@@ -165,7 +165,7 @@ RSpec.describe "Pausing live prices", :js do
       visit instruments_path(search: "a")
       expect_one_in("footer")
       within("footer") { click_on "Pause updates" }
-      expect(page).to have_css(".asset-table-row .live-quote-status", exact_text: "Paused")
+      expect(page).to have_css("thead .live-quote-status", exact_text: "Paused")
 
       visit about_path
       expect(page).to have_no_css(".live-pause")

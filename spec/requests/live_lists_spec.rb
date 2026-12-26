@@ -21,15 +21,15 @@ RSpec.describe "Live prices in lists" do
     end
   end
 
-  def updates(path)
-    get path, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+  def updates(path, **headers)
+    get path, headers: { "Accept" => "text/vnd.turbo-stream.html", **headers }
     response.parsed_body.css("turbo-stream").to_h do |stream|
       [stream["target"] || stream["targets"][/\A\[id\$=(.+)\]\z/, 1], stream.at_css("template").inner_html.gsub(/<[^>]+>/, " ").squish]
     end
   end
 
   def main_text = response.parsed_body.at_css("main").text.squish
-  def next_answer = updates(response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"])
+  def next_answer = updates(followed_address)
 
   def followed_symbols
     address = response.parsed_body.at_css("#live_list")&.[]("data-live-quotes-url-value")
@@ -70,7 +70,7 @@ RSpec.describe "Live prices in lists" do
       get "/instruments"
       opened = response.parsed_body.at_css(".day-chart-line")
       publish(live_quote("AAPL", price: 102.5))
-      get response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"]
+      get followed_address
       refreshed = response.parsed_body.at_css(".day-chart-line")
 
       expect([opened, refreshed].pluck("class")).to eq(["day-chart-line is-negative", "day-chart-line is-positive"])
@@ -97,7 +97,7 @@ RSpec.describe "Live prices in lists" do
     end
   end
 
-  describe "the day that most prices closed on" do
+  describe "the state that most prices share" do
     it "is said once, above the prices", :aggregate_failures do
       publish(live_quote("AAPL", price: 102.5))
       get "/fr/instruments"
@@ -106,7 +106,22 @@ RSpec.describe "Live prices in lists" do
       expect(rows.map(&:second)).to eq(["102,50 $ En direct", "100,00 $", "100,00 $", "100,00 $"])
     end
 
-    it "is that of the session just over, before its closes are stored", :aggregate_failures do
+    it "is live during the session, and a price that isn't says its own", :aggregate_failures do
+      publish(live_quote("AAPL"), live_quote("MSFT"), live_quote("NVDA"), live_quote("TSLA", at: 10.minutes.ago))
+      get "/instruments"
+
+      expect(price_headers).to eq(["Price Live"])
+      expect(rows.map(&:second)).to eq(["$110.00", "$110.00", "$110.00", "$110.00 Delayed"])
+    end
+
+    it "comes without the time of a trade, which each price has" do
+      publish(live_quote("AAPL", at: 1.minute.ago), live_quote("MSFT"), live_quote("NVDA"))
+      get "/instruments"
+
+      expect(response.parsed_body.at_css("thead .is-live").to_html).to eq('<span class="asset-table-price-date live-quote-status is-live">Live</span>')
+    end
+
+    it "is the day of the session just over, before its closes are stored", :aggregate_failures do
       travel_to Time.utc(2026, 12, 23, 23)
       publish(*%w[AAPL MSFT NVDA].map { |symbol| closing_quote(symbol, price: 101.0) })
       get "/instruments"
@@ -115,12 +130,62 @@ RSpec.describe "Live prices in lists" do
       expect(rows.map(&:second)).to eq(["$101.00", "$101.00", "$101.00", "$100.00 Close Dec 22"])
     end
 
-    it "stays above an open page, where the rows that close on another day say so" do
+    it "changes above an open page, with all its rows", :aggregate_failures do
       get "/instruments"
-      travel_to Time.utc(2026, 12, 23, 23)
-      publish(closing_quote("AAPL", price: 101.0), asked: %w[AAPL MSFT NVDA TSLA])
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| live_quote(symbol, price: 102.0) }, asked: %w[AAPL MSFT NVDA TSLA])
+      expect(next_answer.values_at("listed_state", *ids_of_prices("AAPL", "TSLA"))).to eq(["Live", "$102.00", "$100.00 Close Dec 22"])
 
-      expect(next_answer.values_at(*ids_of_prices("AAPL", "MSFT"))).to eq(["$101.00 Close Dec 23", "$100.00"])
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| closing_quote(symbol, price: 101.0) }, asked: %w[AAPL MSFT NVDA TSLA])
+      get "/instruments"
+      expect(next_answer.values_at("listed_state", *ids_of_prices("AAPL", "TSLA"))).to eq(["Close Dec 23", "$101.00", "$100.00 Close Dec 22"])
+    end
+
+    it "stays above an open page while a price is on its way, and the rows that have another one say so", :aggregate_failures do
+      get "/instruments"
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| live_quote(symbol, price: 102.0) })
+      answer = next_answer
+
+      expect(answer).not_to include("listed_state")
+      expect(answer.values_at(*ids_of_prices("AAPL", "MSFT", "TSLA"))).to eq(["$102.00 Live", "$102.00 Live", nil])
+    end
+
+    it "is the same for live and delayed prices once the reader has paused them" do
+      publish(live_quote("AAPL"), live_quote("MSFT"), *%w[NVDA TSLA].map { |symbol| live_quote(symbol, at: 10.minutes.ago) })
+      get "/instruments"
+      answer = updates(followed_address, "X-Prices-Paused" => "1")
+
+      expect(answer.values_at("listed_state", *ids_of_prices("AAPL", "TSLA"))).to eq(["Paused", "$110.00", "$110.00"])
+    end
+
+    it "stays the day of the rows that no answer redraws", :aggregate_failures do
+      stub_const("LiveQuotes::PriceList::MOST", 3)
+      get "/instruments"
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| live_quote(symbol) })
+      answer = next_answer
+
+      expect(answer).not_to include("listed_state")
+      expect(answer.values_at(*ids_of_prices("AAPL", "NVDA"))).to eq(["$110.00 Live"] * 2)
+    end
+
+    it "changes above rows that no answer redraws where they give their own day", :aggregate_failures do
+      stub_const("LiveQuotes::PriceList::MOST", 3)
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| live_quote(symbol) })
+      get "/instruments"
+      expect([price_headers, rows.last.second]).to eq([["Price Live"], "$100.00 Close Dec 22"])
+
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(*%w[AAPL MSFT NVDA].map { |symbol| closing_quote(symbol, price: 101.0) })
+      expect(next_answer.values_at("listed_state", *ids_of_prices("AAPL"))).to eq(["Close Dec 23", "$101.00"])
+    end
+
+    it "is unknown from an address that someone changed" do
+      publish(live_quote("AAPL"))
+      apple = ids_of_prices("AAPL").sole
+
+      %w[shared=live shared[]=live shared[listed_state][]=live].each do |shared|
+        expect(updates("/live-prices?symbols=AAPL,TSLA&#{shared}").slice("listed_state", apple)).to eq(apple => "$110.00 Live"), shared
+      end
     end
 
     it "stays above a page left open, where a price followed by trades after the close says its own", :aggregate_failures do
@@ -148,7 +213,7 @@ RSpec.describe "Live prices in lists" do
     expect(followed_symbols).to eq(%w[TSLA AAPL])
   end
 
-  it "keeps the day of the closes above an open watchlist out of its rows", :aggregate_failures do
+  it "keeps the state above an open watchlist out of its rows", :aggregate_failures do
     user = create(:user)
     %w[TSLA AAPL].each { |symbol| create(:watchlist_item, user: user, asset: Asset.find_by_symbol(symbol)) }
     login_as(user, scope: :user)
@@ -168,9 +233,8 @@ RSpec.describe "Live prices in lists" do
 
     expect(response.parsed_body.css(".asset-table-row").map { |row| row.css(".day-line polyline").size }).to eq([0, 1])
     expect(main_text).to include("Prices follow the markets while they are open.", "In the small charts, the dashed line is the price each change starts from.")
-    address = response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"]
 
-    get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    get followed_address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
     expect(response.body.scan("<polyline").size).to eq(1)
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(["TSLA"], day: true)
   end
@@ -180,7 +244,7 @@ RSpec.describe "Live prices in lists" do
     get "/instruments"
     expect(response.parsed_body.css(".asset-table-row .market-day")).to be_empty
 
-    get response.parsed_body.at_css("#live_list")["data-live-quotes-url-value"], headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    get followed_address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
     expect(response.body).to include("$102.50")
     expect(response.body).not_to include("market-day")
   end

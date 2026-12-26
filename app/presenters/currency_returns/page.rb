@@ -3,6 +3,8 @@
 module CurrencyReturns
   # The most traded US stocks for someone whose money is in another currency.
   class Page
+    include LiveQuotes::ListedRows
+
     CURRENCIES = { "euros" => "EUR", "pounds" => "GBP", "canadian-dollars" => "CAD",
                    "australian-dollars" => "AUD", "swiss-francs" => "CHF", "rupees" => "INR" }.freeze
     PERIODS = Assets::CurrencyReturnsService::PERIODS.keys
@@ -29,7 +31,6 @@ module CurrencyReturns
 
     # In the order of the last closes, so that no row moves under a reader's eyes as prices come.
     def rows = @rows ||= now ? ranked.map { |row| now.carried(row) } : ranked
-    def common_close = now ? now.common_close(rows) : session_date
 
     def now
       return @now if defined?(@now)

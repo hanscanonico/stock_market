@@ -1,6 +1,8 @@
 <% if @page.summary_known? %>
   <%= turbo_stream.update "group_summary", partial: @page.summary, locals: { page: @page } %>
 <% end %>
+<% shared = answered_state(@page) %>
+<%= answered_header(@page, shared) %>
 <% @page.known_rows.each do |row| %>
-  <%= turbo_stream.replace group_row_id(row), method: :morph, partial: "group_returns/row", locals: { row: row, page: @page, noted: noted_close } %>
+  <%= turbo_stream.replace group_row_id(row), method: :morph, partial: "group_returns/row", locals: { row: row, page: @page, shared: shared } %>
 <% end %>

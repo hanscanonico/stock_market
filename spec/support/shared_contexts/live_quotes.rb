@@ -36,6 +36,16 @@ RSpec.shared_context "with live quotes" do
 
   def publish(*quotes, asked: quotes.map(&:symbol)) = LiveQuotes::Board.write(quotes, asked: asked)
 
-  # In the header of each list of the page, or of the one in +section+: the day that its prices closed on.
+  # Where the open page asks for its prices, with what the headers of its lists say of them.
+  def followed_address(id = "live_list")
+    list = response.parsed_body.at_css("##{id}") or return
+    shared = list.css("[data-live-quotes-target=shared]").to_h { |header| [header["id"], header["value"].to_s] }
+    address = list["data-live-quotes-url-value"]
+    return address if shared.empty?
+
+    [address, { shared: shared }.to_query].join(address.include?("?") ? "&" : "?")
+  end
+
+  # In the header of each list of the page, or of the one in +section+: the state that its prices share.
   def price_headers(section = nil) = response.parsed_body.css("#{section} th.asset-table-price").map { it.text.squish }
 end

@@ -35,6 +35,7 @@ RSpec.describe "The markets of the period under way at current prices" do
   end
 
   def refreshed = html.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").inner_html] }
+  def refreshed_state(group) = Nokogiri::HTML5.fragment(refreshed.fetch("#{group}_state")).text.squish
   def refreshed_rows(group) = cells(Nokogiri::HTML5.fragment("<table>#{refreshed.fetch("#{group}_rows")}</table>").css("tr"))
 
   it "carries each market's year on to its current price, best first", :aggregate_failures do
@@ -42,25 +43,26 @@ RSpec.describe "The markets of the period under way at current prices" do
             live_quote("^TNX", price: 4.96, previous_close: 5.01), live_quote("GC=F", price: 3630.0, previous_close: 3600.0, at: 10.minutes.ago))
     get "/markets/2026"
 
-    expect(rows("sectors")).to eq([["Energy XLE", "$56.00 Live", "▲ +12.0%"], ["Technology XLK", "$204.00 Live", "▲ +2.0%"]])
-    expect(rows("yields")).to eq([["10 years ^TNX", "4.96% Live", "▲ +0.80 pts"]])
-    expect(rows("commodities")).to eq([["Gold GC=F", "$3,630.00 Delayed", "▲ +21.0%"]])
+    expect(rows("sectors")).to eq([["Energy XLE", "$56.00", "▲ +12.0%"], ["Technology XLK", "$204.00", "▲ +2.0%"]])
+    expect(rows("yields")).to eq([["10 years ^TNX", "4.96%", "▲ +0.80 pts"]])
+    expect(rows("commodities")).to eq([["Gold GC=F", "$3,630.00", "▲ +21.0%"]])
     expect(rows("bonds")).to eq([["All investment-grade bonds AGG", "$106.00", "▲ +6.0%"]])
     expect(html.at_css("main").text.squish).to include(
       "From the close of Dec 31, 2025. Prices follow the markets while they are open.",
       "The S&P 500 returned +10.0% with dividends, US bonds +6.0%, gold +21.0% and bitcoin −40.0%."
     )
-    expect(headers("bonds")).to eq(["Name", "Price Close Dec 22", "Change"])
-    expect(headers("yields")).to eq(%w[Name Price Change])
+    expect(%w[sectors commodities bonds].map { |group| headers(group) })
+      .to eq([["Name", "Price Live", "Change"], ["Name", "Price Delayed", "Change"], ["Name", "Price Close Dec 22", "Change"]])
   end
 
   it "refreshes the figures and their summary", :aggregate_failures do
     publish(*symbols.map { |symbol| live_quote(symbol, price: Asset.find_by!(symbol: symbol).current_price * 1.1) })
     refresh
 
-    expect(refreshed.keys).to eq(%w[market_headlines us_stocks_rows sectors_rows bonds_rows commodities_rows crypto_rows yields_rows])
+    expect(refreshed.keys).to eq(["market_headlines", *%w[us_stocks sectors bonds commodities crypto yields].flat_map { ["#{it}_state", "#{it}_rows"] }])
     expect(refreshed["market_headlines"]).to include("+21.0% with dividends", "bitcoin −34.0%")
-    expect(refreshed_rows("bonds")).to eq([["All investment-grade bonds AGG", "$116.60 Live", "▲ +16.6%"]])
+    expect(refreshed_state("bonds")).to eq("Live")
+    expect(refreshed_rows("bonds")).to eq([["All investment-grade bonds AGG", "$116.60", "▲ +16.6%"]])
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued
   end
@@ -70,7 +72,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     refresh
 
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols - %w[XLK XLE]), day: false).once
-    expect(refreshed.keys).to eq(%w[sectors_rows])
+    expect(refreshed.keys).to eq(%w[sectors_state sectors_rows])
   end
 
   it "waits for the closes to follow a split before it counts the day", :aggregate_failures do
@@ -91,7 +93,8 @@ RSpec.describe "The markets of the period under way at current prices" do
 
     publish(live_quote("EURUSD=X", price: 1.12, previous_close: 1.12))
     get "/markets/2026"
-    expect(rows("currencies").sole.drop(1)).to eq(["1.1200 Live", "▲ +12.0%"])
+    expect(headers("currencies").second).to eq("Price Live")
+    expect(rows("currencies").sole.drop(1)).to eq(["1.1200", "▲ +12.0%"])
   end
 
   it "asks for the prices as a browser opens the page, and seldom once the markets are closed", :aggregate_failures do
@@ -104,10 +107,11 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(*symbols.map { |symbol| live_quote(symbol, price: 117.0, extended: evening, **session) })
     refresh
     expect(response.headers["X-Next-Update"]).to eq("300")
-    expect(refreshed_rows("bonds").sole[1]).to eq("$117.00 Close Dec 23")
+    expect(refreshed_state("bonds")).to eq("Close Dec 23")
+    expect(refreshed_rows("bonds").sole[1]).to eq("$117.00")
   end
 
-  it "gives each group its own day, which an open page sends back", :aggregate_failures do
+  it "gives each group the state of its own prices, on the page and at each update", :aggregate_failures do
     seed_asset_values(Asset.find_by!(symbol: "BTC-USD"), [Date.new(2026, 12, 23)]) { { close: 47_000 } }
     Asset.find_by!(symbol: "BTC-USD").refresh_price_cache!
     get "/markets/2026"
@@ -115,8 +119,9 @@ RSpec.describe "The markets of the period under way at current prices" do
     expect(headers("crypto").second).to eq("Price Close Dec 23")
 
     publish(live_quote("XLK", price: 204.0, previous_close: 240.0), asked: symbols)
-    get html.at_css("#live_period")["data-live-quotes-url-value"], headers: { "Accept" => "text/vnd.turbo-stream.html" }
-    expect(refreshed_rows("sectors").map(&:second)).to eq(["$55.00", "$204.00 Live"])
+    get followed_address("live_period"), headers: { "Accept" => "text/vnd.turbo-stream.html" }
+    expect(refreshed_state("sectors")).to eq("")
+    expect(refreshed_rows("sectors").map(&:second)).to eq(["$55.00 Close Dec 22", "$204.00 Live"])
     expect(refreshed_rows("crypto").map(&:second)).to eq(["$47,000.00"])
   end
 
@@ -161,10 +166,10 @@ RSpec.describe "The markets of the period under way at current prices" do
       get "/markets/2026/#{part}"
       expect(html.at_css("main").text.squish).to include("From the close of #{first}. Prices follow the markets while they are open.")
       expect(html.at_css("#live_period")["data-live-quotes-url-value"]).to eq("/live-markets/2026/#{part}")
-      expect(rows("sectors")).to eq([["Technology XLK", "$220.00 Live", change]])
+      expect(rows("sectors")).to eq([["Technology XLK", "$220.00", change]])
 
       refresh("2026/#{part}")
-      expect(refreshed_rows("sectors")).to eq([["Technology XLK", "$220.00 Live", change]])
+      expect(refreshed_rows("sectors")).to eq([["Technology XLK", "$220.00", change]])
     end
   end
 

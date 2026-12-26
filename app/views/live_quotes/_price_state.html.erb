@@ -1,13 +1,10 @@
-<%# locals: (live:, localized: false, noted: nil) %>
-<% if live.moving? %>
-  <span class="asset-table-price-date live-quote-status is-<%= shown_status(live.status) %>"><%= moving_status(live) %></span>
-<% elsif live.extended_today %>
-  <%= close_date_tag(live.date, noted: noted) if noted %>
+<%# locals: (live:, localized: false, shared: nil) %>
+<%# Beside a later trade, the day of the close only counts where the header gives another one. %>
+<%= price_state_tag(live, shared: shared) if shared.present? || !live.extended_today %>
+<% if live.extended_today %>
   <span class="asset-table-price-date">
     <%= extended_session(live.extended_today) %>
     <% unless live.extended_today.futures? %><span class="extended-price"><%= extended_price(live, localized: localized) %></span><% end %>
     <span class="<%= change_direction(live.extended_change) %>"><%= extended_change_text(live, localized: localized) %></span>
   </span>
-<% else %>
-  <%= close_date_tag(live.date, noted: noted) %>
 <% end %>

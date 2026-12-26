@@ -23,7 +23,7 @@ module GroupReturnsHelper
   def live_group_attributes(page)
     return {} unless page.now
 
-    path = live_group_returns_path(group: page.group, period: page.period, noted: page.common_close)
+    path = live_group_returns_path(group: page.group, period: page.period)
     live_quotes_attributes("live_group_returns", path)
   end
 

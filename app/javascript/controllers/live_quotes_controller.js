@@ -11,7 +11,7 @@ const FOLLOWED_FOR = 60 * 60 * 1000
 // Asks for the current price while the page is on screen. The server says when to ask again. A price shown in the
 // tab's title is followed out of sight too, once a minute for an hour. Paused, a page asks until it has its price.
 export default class extends Controller {
-  static targets = ["tabPrice"]
+  static targets = ["tabPrice", "shared"]
   static values = { url: String, currency: String }
 
   // A page can also open out of sight, in another tab.
@@ -76,9 +76,11 @@ export default class extends Controller {
     return this.hasTabPriceTarget && Date.now() - this.leftAt < FOLLOWED_FOR
   }
 
+  // With what the headers of the lists say of their prices, for the rows that leave it out.
   get address() {
     const address = new URL(this.urlValue, window.location.href)
     if (this.currencyValue) address.searchParams.set("currency", this.currencyValue)
+    for (const { id, value } of this.sharedTargets) address.searchParams.set(`shared[${id}]`, value)
     return address.href
   }
 

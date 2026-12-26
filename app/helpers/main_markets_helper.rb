@@ -12,15 +12,14 @@ module MainMarketsHelper
     listed_close(live.date)
   end
 
-  # With +told+, the strip gives it once for most prices: only a screen reader needs it beside this one.
-  def market_status_tag(live, told: false)
-    tag.span(market_status(live), class: [market_status_class(live), ("visually-hidden" if told)])
+  def shared_market_state(markets)
+    LiveQuotes::PriceList.shared_by_most(markets.prices.map { |live| market_state(live) })
   end
 
-  # For several markets, whose times differ.
-  def shared_status_tag(live)
-    text = live.moving? ? t("live_quotes.status.#{shown_status(live.status)}") : listed_close(live.date)
-    tag.span(text, class: market_status_class(live), aria: { hidden: true })
+  # The strip says once what most prices share: only a screen reader needs it beside each of them.
+  def market_status_tag(live, shared: nil)
+    hidden = "visually-hidden" if shared && market_state(live) == shared
+    tag.span(market_status(live), class: ["live-quote-status is-#{shown_status(live.status)}", hidden])
   end
 
   # Kept from page to page, so not one for both languages: each has its own index.
@@ -38,5 +37,6 @@ module MainMarketsHelper
 
   private
 
-  def market_status_class(live) = "live-quote-status is-#{shown_status(live.status)}"
+  # The change of its futures takes the place of the day that an index closed on.
+  def market_state(live) = (price_state(live) unless live.extended_today&.futures?)
 end

@@ -128,14 +128,16 @@ RSpec.describe "Comparisons" do
       expect(html.at_css("#live_list")["data-live-quotes-url-value"]).to eq("/fr/live-prices?compared=true&symbols=NVDA%2CAMD")
     end
 
-    it "give the day of two closes once, and the page sends it back", :aggregate_failures do
+    it "give the state that they share once, on the page and at each update", :aggregate_failures do
       travel_to Time.utc(2026, 12, 23, 23)
       publish(closing_quote("NVDA", price: 200), closing_quote("AMD", price: 102.5))
       get "/compare/nvda-vs-amd"
 
       expect(rows(0).first).to eq(["Price Close Dec 23", "$200.00", "$102.50"])
-      get html.at_css("#live_list")["data-live-quotes-url-value"], headers: { "Accept" => "text/vnd.turbo-stream.html" }
-      expect(response.parsed_body.css("template").map { |cell| cell.text.squish }).to include("$200.00", "$102.50")
+      travel_to Time.utc(2026, 12, 24, 15)
+      publish(live_quote("NVDA", price: 201), live_quote("AMD", price: 103))
+      get followed_address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(response.parsed_body.css("template").map { |cell| cell.text.squish }).to include("Live", "$201.00", "$103.00")
     end
 
     it "are the last closes with the feature switched off", :aggregate_failures do

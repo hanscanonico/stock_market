@@ -42,7 +42,7 @@
       <%= render "shared/gate_notice", type: :signup, message: t("gates.screener_signup") %>
     </div>
     <% if @previews.session_date %>
-      <%= tag.div(class: "flex flex-col gap-6 mt-6", **live_list_attributes(@previews, url: live_ready_screens_path(noted: @previews.common_closes))) do %>
+      <%= tag.div(class: "flex flex-col gap-6 mt-6", **live_list_attributes(@previews, url: live_ready_screens_path)) do %>
         <%= render partial: "ready_screens/preview", collection: @previews.pages, as: :preview %>
       <% end %>
       <div class="list-notes">

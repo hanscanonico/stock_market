@@ -24,12 +24,8 @@ module Markets
       end
     end
 
-    def common_close(group)
-      days = group.rows.map { |row| (live = price_of(row.symbol)) ? live.closed_on : row.last_date }
-      LiveQuotes::PriceList.shared_by_most(days)
-    end
-
-    def common_closes = groups.to_h { |group| [group.key, common_close(group)] }.compact
+    # The newer price of a row, or its last close.
+    def listed(row) = price_of(row.symbol) || LiveQuotes::LastClose.new(row.last_date)
 
     # With a price on its way for one of them, the page keeps the figures it shows until it comes.
     def known?(symbols) = (symbols & @list.symbols).difference(known_symbols).empty?

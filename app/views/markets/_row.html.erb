@@ -1,10 +1,10 @@
-<%# locals: (row:, group:, now:, noted:, precision: 1) %>
+<%# locals: (row:, group:, now:, shared:, precision: 1) %>
 <tr class="asset-table-row" id="<%= row.symbol.parameterize(separator: "_") %>_row">
   <%= render "shared/instrument_name", name: t("markets.names").fetch(row.symbol.to_sym), detail: row.symbol, href: instrument_path(row.symbol) %>
   <% if now || !group.funds? %>
     <td class="asset-table-price">
       <%= market_level(group, row) %>
-      <%= render "live_quotes/listed_state", now: now, symbol: row.symbol, closed_on: row.last_date, noted: noted %>
+      <%= render "live_quotes/price_state", live: now.listed(row), shared: shared if now %>
     </td>
   <% end %>
   <td class="asset-table-change">

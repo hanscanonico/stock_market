@@ -2,5 +2,7 @@
   <%= turbo_stream.update "market_headlines", market_headlines(headlines) %>
 <% end %>
 <% @page.known_groups.each do |group| %>
-  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: @page.now, noted: noted_close(group.key) } %>
+  <% shared = shared_state(@page.prices_of(group)) %>
+  <%= header_state_stream(shared, id: "#{group.key}_state") %>
+  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "markets/row", collection: group.rows, as: :row, locals: { group: group, now: @page.now, shared: shared } %>
 <% end %>

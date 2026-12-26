@@ -52,18 +52,18 @@ RSpec.describe "Live prices whose requests fail", :js do
     expect(page).to have_css(".asset-price", text: "$97.25").and have_css("main .live-quote-status.is-live", exact_text: "Live")
   end
 
-  it "says so at the second failure of the site, on each line of a list", :aggregate_failures do
+  it "says so at the second failure of the site, above a list", :aggregate_failures do
     open_and_follow("/fr/instruments", "En direct")
 
     Flipper.disable(:live_quotes)
     ask_again
-    expect(page).to have_css(".asset-table-row .is-live", wait: 0)
+    expect(page).to have_css("thead .is-live", wait: 0)
     ask_again
-    expect(page).to have_css(".asset-table-row .live-quote-status time", exact_text: "Non actualisé").and have_no_css(".is-live")
+    expect(page).to have_css("thead .live-quote-status", exact_text: "Non actualisé").and have_no_css(".is-live")
 
     Flipper.enable(:live_quotes)
     ask_again
-    expect(page).to have_css(".asset-table-row .is-live time", exact_text: "En direct")
+    expect(page).to have_css("thead .is-live", exact_text: "En direct").and have_no_css("tbody .live-quote-status")
   end
 
   it "has screen readers say so once, however long it lasts", :aggregate_failures do

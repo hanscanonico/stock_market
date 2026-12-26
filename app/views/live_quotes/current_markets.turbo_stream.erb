@@ -1,4 +1,6 @@
 <%= turbo_stream.update "exchange_hours", partial: "current_markets/hours", collection: @page.exchange_sessions, as: :session %>
 <% @page.known_groups.each do |group| %>
-  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "current_markets/row", collection: group.prices, as: :live, locals: { noted: noted_close(group.key) } %>
+  <% shared = shared_state(group.prices) %>
+  <%= header_state_stream(shared, id: "#{group.key}_state") %>
+  <%= turbo_stream.update "#{group.key}_rows", method: :morph, partial: "current_markets/row", collection: group.prices, as: :live, locals: { shared: shared } %>
 <% end %>

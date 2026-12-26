@@ -1,7 +1,7 @@
 <%# locals: (live:) %>
 <% if live.quoted? %>
   <p class="asset-price-meta">
-    <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= t("live_quotes.status.#{shown_status(live.status)}") %></span>
+    <%= state_tag(shown_status(live.status)) %>
     · <%= live_quote_clock(live.local_time) %>
     <%= render "live_quotes/pause", screen: live.still_trading? %>
   </p>

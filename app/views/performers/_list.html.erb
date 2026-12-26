@@ -3,18 +3,18 @@
   <% if movers.empty? %>
     <p class="text-muted text-sm"><%= none %></p>
   <% else %>
-    <% noted = page.common_close(movers) %>
+    <% shared = shared_state(page.prices_of(movers)) %>
     <div class="assets-table-container instrument-list instrument-list-narrow">
       <table class="assets-table">
         <thead>
           <tr>
             <th scope="col"><%= t("assets.index.table.name") %></th>
-            <%= price_header(noted) %>
+            <%= price_header(shared, id: nil) %>
             <th scope="col" class="asset-table-change"><%= t("movers.change") %></th>
           </tr>
         </thead>
         <tbody>
-          <%= render partial: "performers/mover", collection: movers, as: :mover, locals: { page: page, noted: noted } %>
+          <%= render partial: "performers/mover", collection: movers, as: :mover, locals: { page: page, shared: shared } %>
         </tbody>
       </table>
     </div>

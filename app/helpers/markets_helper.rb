@@ -27,7 +27,7 @@ module MarketsHelper
   def live_period_attributes(page)
     return {} unless page.now
 
-    live_quotes_attributes("live_period", live_period_markets_path(page.year, page.part, noted: page.now.common_closes))
+    live_quotes_attributes("live_period", live_period_markets_path(page.year, page.part))
   end
 
   def market_level(group, row)

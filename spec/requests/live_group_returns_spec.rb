@@ -34,14 +34,16 @@ RSpec.describe "The returns of a group at current prices" do
   end
 
   def refreshed = html.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").inner_html] }
+  def refreshed_state = Nokogiri::HTML5.fragment(refreshed.fetch("listed_state")).text.squish
   def refreshed_row(id) = cells(Nokogiri::HTML5.fragment("<table>#{refreshed.fetch(id)}</table>").css("tr")).sole
 
   it "carries each return on to the current price, in the order of the last close", :aggregate_failures do
     publish(paris("OR.PA", price: 60.0), paris("RNO.PA", price: 180.0))
     get "/cac-40-stocks"
 
-    expect(table).to eq([["L'Oréal S.A.", "€60.00 −50.00% Live", "−40.0%", "−33.3%", "−25%", "—"],
-                         ["Renault S.A.", "€180.00 +50.00% Live", "+12.5%", "—", "—", "—"]])
+    expect(price_headers).to eq(["Price Live"])
+    expect(table).to eq([["L'Oréal S.A.", "€60.00 −50.00%", "−40.0%", "−33.3%", "−25%", "—"],
+                         ["Renault S.A.", "€180.00 +50.00%", "+12.5%", "—", "—", "—"]])
     expect(html.at_css("main").text.squish).to include(
       "Prices follow the markets while they are open. The order is that of the close of Dec 22, 2026.",
       "Since the start of 2026, 1 of 2 stocks has risen. Median return: −13.8%."
@@ -78,7 +80,7 @@ RSpec.describe "The returns of a group at current prices" do
     get "/fr/cac-40-stocks?period=five_years", headers: { "Sec-Fetch-Dest" => "document" }
 
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("OR.PA", "RNO.PA"), day: false).once
-    expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/cac-40-stocks?noted=2026-12-22&period=five_years")
+    expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/fr/live-markets/cac-40-stocks?period=five_years")
 
     publish(paris("OR.PA", price: 126.0), paris("RNO.PA", price: 180.0))
     refresh("/fr/live-markets/cac-40-stocks?period=five_years")
@@ -128,14 +130,28 @@ RSpec.describe "The returns of a group at current prices" do
     expect(table.first.first(3)).to eq(["L'Oréal S.A.", "€120.00 +20.00%", "+20.0%"])
   end
 
-  it "leaves the day of the header out of the rows of an open page, and dates the others", :aggregate_failures do
+  it "gives the day of an open page in its rows, until they share it again", :aggregate_failures do
+    get "/cac-40-stocks"
+    expect(price_headers).to eq(["Price Close Dec 22"])
+    address = followed_address("live_group_returns")
     travel_to Time.utc(2026, 12, 23, 22)
-    publish(paris("OR.PA", price: 126.0, at: Time.utc(2026, 12, 23, 16, 35)), asked: %w[OR.PA RNO.PA])
 
-    refresh("/live-markets/cac-40-stocks?noted=2026-12-22")
-    expect([refreshed_row("or_pa_row"), refreshed_row("rno_pa_row")].map(&:second)).to eq(["€126.00 +5.00% Close Dec 23", "€120.00 −25.00%"])
-    refresh("/live-markets/cac-40-stocks?noted=2026-12-23")
-    expect([refreshed_row("or_pa_row"), refreshed_row("rno_pa_row")].map(&:second)).to eq(["€126.00 +5.00%", "€120.00 −25.00% Close Dec 22"])
+    publish(paris("OR.PA", price: 126.0, at: Time.utc(2026, 12, 23, 16, 35)), asked: %w[OR.PA RNO.PA])
+    refresh(address)
+    expect([refreshed_state, *%w[or_pa_row rno_pa_row].map { refreshed_row(it).second }]).to eq(["", "€126.00 +5.00% Close Dec 23", "€120.00 −25.00% Close Dec 22"])
+
+    publish(paris("RNO.PA", price: 114.0, at: Time.utc(2026, 12, 23, 16, 35)))
+    refresh(address)
+    expect([refreshed_state, *%w[or_pa_row rno_pa_row].map { refreshed_row(it).second }]).to eq(["Close Dec 23", "€126.00 +5.00%", "€114.00 −5.00%"])
+  end
+
+  it "redraws the header of a group longer than the prices that an answer asks for" do
+    stub_const("LiveQuotes::PriceList::MOST", 1)
+    get "/cac-40-stocks"
+    publish(paris("OR.PA", price: 126.0))
+    refresh(followed_address("live_group_returns"))
+
+    expect([refreshed_state, *%w[or_pa_row rno_pa_row].map { refreshed_row(it).second }]).to eq(["", "€126.00 +5.00% Live", "€120.00 −25.00% Close Dec 22"])
   end
 
   it "keeps the change of a later close out of a row that is at the one before" do
@@ -158,7 +174,7 @@ RSpec.describe "The returns of a group at current prices" do
       publish(new_york("NVDA", 132.0), new_york("MU", 108.0), new_york("^SP500TR", 126.0))
       get "/stocks/semiconductors"
 
-      expect(table).to eq([["MU", "$108.00 −10.00% Live", "+35.0%", "—", "—", "—"], ["NVDA", "$132.00 +10.00% Live", "+32.0%", "—", "—", "—"]])
+      expect(table).to eq([["MU", "$108.00 −10.00%", "+35.0%", "—", "—", "—"], ["NVDA", "$132.00 +10.00%", "+32.0%", "—", "—", "—"]])
       expect(html.at_css("#group_summary").text.squish)
         .to eq("Since the start of 2026, 2 of these 2 stocks have beaten the S&P 500, which has returned +26.0%. Their median return is +33.5%.")
       expect(html.at_css("#live_group_returns")["data-live-quotes-url-value"]).to eq("/live-markets/semiconductors?period=year_to_date")
@@ -227,8 +243,7 @@ RSpec.describe "The returns of a group at current prices" do
       publish(new_york("XLK", 132.0), new_york("XLE", 108.0), new_york("^SP500TR", 126.0))
       get "/sp-500-sectors"
 
-      expect(table).to eq([["Energy", "$108.00 −10.00% Live", "+35.0%", "—", "—", "—"],
-                           ["Technology", "$132.00 +10.00% Live", "+32.0%", "—", "—", "—"]])
+      expect(table).to eq([["Energy", "$108.00 −10.00%", "+35.0%", "—", "—", "—"], ["Technology", "$132.00 +10.00%", "+32.0%", "—", "—", "—"]])
       expect(html.at_css("main").text.squish).to include(
         "The order is that of the close of Dec 22, 2026.",
         "Since the start of 2026, 2 of 2 sectors have beaten the S&P 500, which has returned +26.0%."
@@ -298,8 +313,9 @@ RSpec.describe "The returns of a group at current prices" do
     it "follows the first funds, and compares them all at the last closes", :aggregate_failures do
       get "/largest-etfs"
 
-      expect(table).to eq([["GLD", "$132.00 +10.00% Live", "+65.0%", "—", "—", "—"],
-                           ["VOO", "$126.00 +5.00% Live", "+26.0%", "—", "—", "—"],
+      expect(price_headers).to eq(["Price Live"])
+      expect(table).to eq([["GLD", "$132.00 +10.00%", "+65.0%", "—", "—", "—"],
+                           ["VOO", "$126.00 +5.00%", "+26.0%", "—", "—", "—"],
                            ["TLT", "$120.00 −4.00% Close Dec 22", "−4.0%", "—", "—", "—"]])
       expect(html.at_css("#group_summary").text.squish).to start_with("Since the start of 2026, 1 of 3 funds has beaten the S&P 500, whose return is +25.0%.")
         .and end_with("These figures are those of the close of Dec 22, 2026.")
