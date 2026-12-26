@@ -1,4 +1,13 @@
-<%# locals: (pagy:, id:, section: nil) %>
+<%# locals: (pagy:, section: nil) %>
 <% if pagy && pagy.pages > 1 %>
-  <div class="pagination-container"><%== pager_nav(pagy, id: id, section: section) %></div>
+  <nav class="pager" aria-label="<%= t("shared.pager.label") %>">
+    <%= pager_step(pagy, :previous, section) %>
+    <span class="pager-place hidden-desktop"><%= t("shared.pager.place", page: pagy.page, pages: pagy.pages) %></span>
+    <ol class="pager-numbers flex hidden-mobile" role="list">
+      <% pager_numbers(pagy, section).each do |number| %>
+        <li><%= number %></li>
+      <% end %>
+    </ol>
+    <%= pager_step(pagy, :next, section) %>
+  </nav>
 <% end %>

@@ -68,12 +68,12 @@ RSpec.describe "Labels in the language of the page" do
   context "with a list of several pages" do
     before { create_list(:stock, 2) }
 
-    it "tells screen readers the page buttons in French, then in English again", :aggregate_failures do
+    it "names the page buttons in French, then in English again", :aggregate_failures do
       visit "/fr/instruments?items=1"
-      expect(page).to have_css("a[aria-label='Précédent']").and have_css("a[aria-label='Suivant']")
+      expect(page).to have_css(".pager a", text: "Précédent").and have_link("Suivant").and have_select("Par page")
 
       visit "/instruments?items=1"
-      expect(page).to have_css("a[aria-label='Previous']").and have_css("a[aria-label='Next']")
+      expect(page).to have_css(".pager a", text: "Previous").and have_link("Next").and have_select("Per page")
     end
   end
 end

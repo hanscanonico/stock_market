@@ -50,12 +50,7 @@ class ApplicationController < ActionController::Base
     end
   end
 
-  # client_limit makes Pagy write items= into every pager link, and robots.txt blocks items=.
-  def pagy(*, **options)
-    options[:client_limit] = nil unless params.key?(options[:limit_key] || Pagy::OPTIONS[:limit_key])
-    Pagy::I18n.locale = I18n.locale
-    super(*, **options, raise_range_error: true)
-  end
+  def pagy(*, **) = super(*, **, raise_range_error: true)
 
   # An empty page would say that the list has nothing in it. The locale is already reset when a rescue handler runs.
   def redirect_to_first_page(error)

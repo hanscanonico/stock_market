@@ -58,6 +58,19 @@ RSpec.describe "Crawl path to instruments" do
     expect(links_on_page).to include("/instruments?category=stock&page=2")
   end
 
+  it "leaves the empty fields of the search out of pager links" do
+    get "/instruments", params: { category: "stock", search: "", commit: "Search" }
+
+    expect(links_on_page).to include("/instruments?category=stock&page=2")
+  end
+
+  it "leads back to the first page at its plain address", :aggregate_failures do
+    get "/instruments", params: { category: "stock", page: 2 }
+
+    expect(response.parsed_body.at_css(".pager [rel=prev]")["href"]).to eq("/instruments?category=stock")
+    expect(response.parsed_body.at_css(".pager-numbers a")["href"]).to eq("/instruments?category=stock")
+  end
+
   it "numbers the title of the pages after the first" do
     get "/fr/instruments", params: { category: "stock", page: 2 }
 

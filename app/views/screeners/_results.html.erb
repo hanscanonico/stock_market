@@ -40,11 +40,7 @@
         </table>
       </div>
 
-      <%= render "shared/pagination",
-                 pagy: pagy,
-                 item_name: t("screener.results.items"),
-                 extra_params: {},
-                 turbo_frame: "screener_results" %>
+      <%= render "shared/pagination", pagy: pagy, turbo_frame: "screener_results" %>
     <% else %>
       <div class="empty-state text-center">
         <p class="text-muted"><%= t("screener.results.empty") %></p>

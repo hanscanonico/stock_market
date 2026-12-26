@@ -29,7 +29,6 @@
   </table>
 </div>
 <% if page.rounds_pagy %>
-  <%= render "shared/pagination", pagy: page.rounds_pagy, item_name: t("arena.backtests.rounds.items"),
-                                  extra_params: {}, turbo_frame: nil, section: "rounds" %>
+  <%= render "shared/pagination", pagy: page.rounds_pagy, section: "rounds" %>
 <% end %>
 </section>

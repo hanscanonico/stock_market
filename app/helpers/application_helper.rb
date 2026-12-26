@@ -69,37 +69,4 @@ module ApplicationHelper
            label_text: label_text,
            field_value: value
   end
-
-  # A page of a list far down comes back to its +section+. Its links forget the page of another list beside it:
-  # together, two lists would make an address for each pair of pages.
-  def pager_nav(pagy, id:, section: nil)
-    own_key = pagy.options[:page_key]
-    pagy.series_nav(id: id, fragment: section,
-                    querify: ->(query) { query.delete_if { |key, _| key.end_with?("page") && key != own_key } })
-  end
-
-  def pagy_items_per_page_select(pagy, item_name: "items", extra_params: {}, turbo_frame: nil, section: nil)
-    limits = pagy.options[:available_limits]
-    return "" if limits.nil? || (pagy.pages == 1 && pagy.count <= limits.min)
-
-    # Turbo loses the section of a form's address.
-    form_with url: [request.path, section].compact.join("#"), method: :get, class: "pagy-items-form",
-              data: { turbo_frame: turbo_frame, turbo: (false if section) } do |f|
-      hidden_fields = request.query_parameters.merge(extra_params).except(:page, :items)
-                             .map { |key, value| f.hidden_field(key, value: value) }
-
-      tag.span(class: "pagy limit-selector") do
-        label = f.label(:items, t("shared.pagination.show_per_page", item_name: item_name), class: "pagy-items-label")
-        safe_join([*hidden_fields, label, items_select(f, limits, pagy.limit)])
-      end
-    end
-  end
-
-  private
-
-  # The address can ask for a size of its own: listed too, so the menu shows the one in use.
-  def items_select(form, limits, current)
-    form.select(:items, options_for_select((limits | [current]).sort, current), {},
-                class: "pagy-items-select", onchange: "this.form.requestSubmit()")
-  end
 end

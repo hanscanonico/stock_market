@@ -72,6 +72,6 @@
       </div>
     <% end %>
 
-    <%= render "shared/pagination", pagy: @page.pagy, item_name: t("nav.assets").downcase, extra_params: {}, turbo_frame: "assets_content" %>
+    <%= render "shared/pagination", pagy: @page.pagy, turbo_frame: "assets_content" %>
   <% end %>
 </div>
