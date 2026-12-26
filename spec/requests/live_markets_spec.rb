@@ -59,11 +59,56 @@ RSpec.describe "Live markets" do
     expect(strip("/fr/live-markets").first(2)).to eq(["CAC 40 101,00 +1,00 % En direct", "S&P 500 100,00 +1,50 % Clôture 22 déc."])
   end
 
+  describe "the state of the prices" do
+    def states = response.parsed_body.css(".live-quote-status:not(.visually-hidden)").map { it.text.squish }
+    def shared = response.parsed_body.at_css(".market-strip-line").text.squish
+
+    it "is given once for those that share it, and beside each of the others", :aggregate_failures do
+      publish(live_quote("BTC-USD"))
+      strip
+
+      expect(shared).to eq("Close Dec 22 All markets Pause updates")
+      expect(states).to eq(["Live", "Close Dec 22"])
+    end
+
+    it "is given once during the session too", :aggregate_failures do
+      publish(*(symbols - ["GC=F"]).map { |symbol| live_quote(symbol) }, live_quote("GC=F", at: 10.minutes.ago))
+      strip
+
+      expect(shared).to start_with("Live All markets")
+      expect(states).to eq(%w[Delayed Live])
+    end
+
+    it "is given once to a reader who paused the updates, for live and delayed prices alike", :aggregate_failures do
+      publish(*symbols.first(3).map { |symbol| live_quote(symbol) }, live_quote("BTC-USD", at: 10.minutes.ago), closing_quote("GC=F"), closing_quote("EURUSD=X"))
+      get "/live-markets", headers: { "Accept" => "text/vnd.turbo-stream.html", "X-Prices-Paused" => "1" }
+
+      expect(shared).to eq("Paused All markets Resume updates")
+      expect(states).to eq(["Close Dec 23", "Close Dec 23", "Paused"])
+    end
+
+    it "stays with each price for screen readers, which skip the shared one", :aggregate_failures do
+      expect(strip.first).to eq("S&P 500 100.00 +1.50% Close Dec 22")
+      expect(response.parsed_body.at_css(".market-strip-line [aria-hidden=true]").text.squish).to eq("Close Dec 22")
+    end
+
+    it "is beside each price in the evening, as the futures of the indexes have their own", :aggregate_failures do
+      travel_to Time.utc(2026, 12, 23, 22, 30)
+      futures = extended_hours(:futures, price: 100.3, base: 100.0, at: 1.minute.ago, closes_at: 1.day.from_now)
+      publish(closing_quote("^GSPC", extended: futures), closing_quote("^IXIC", extended: futures), closing_quote("^DJI"),
+              live_quote("BTC-USD"), closing_quote("GC=F"), live_quote("EURUSD=X"))
+      strip
+
+      expect(shared).to eq("All markets Pause updates")
+      expect(states).to eq(["Futures +0.30%", "Futures +0.30%", "Close Dec 23", "Live", "Close Dec 23", "Live"])
+    end
+  end
+
   it "leaves the year out of the last closes of December, like the list below it", :aggregate_failures do
     travel_to Time.utc(2027, 1, 2, 12)
     get "/"
 
-    expect(response.parsed_body.at_css(".market-strip-item").text.squish).to end_with("Close Dec 22")
+    expect(response.parsed_body.at_css(".market-strip-line").text.squish).to start_with("Close Dec 22 All markets")
     expect(response.parsed_body.at_css(".asset-table-price-date").text.squish).to eq("Close Dec 22")
   end
 
@@ -142,6 +187,7 @@ RSpec.describe "Live markets" do
       get "/"
 
       expect(response.parsed_body.at_css(".market-strip-item").text.squish).to eq("S&P 500 100.00 +1.50% Close Dec 22")
+      expect(response.parsed_body.at_css(".market-strip-line").text.squish).to eq("Close Dec 22 All markets")
       expect(response.body).not_to include("live-markets")
 
       strip

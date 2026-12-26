@@ -39,7 +39,7 @@ class LiveQuotesController < ApplicationController
   end
 
   def markets
-    @markets = LiveQuotes::Markets.build
+    @markets = LiveQuotes::Markets.build(paused: helpers.prices_paused?)
     answer_with(@markets)
   end
 

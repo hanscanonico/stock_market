@@ -26,7 +26,7 @@ module Markets
 
     def common_close(group)
       days = group.rows.map { |row| (live = price_of(row.symbol)) ? live.closed_on : row.last_date }
-      LiveQuotes::PriceList.common_day(days)
+      LiveQuotes::PriceList.shared_by_most(days)
     end
 
     def common_closes = groups.to_h { |group| [group.key, common_close(group)] }.compact

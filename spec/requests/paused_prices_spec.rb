@@ -38,7 +38,7 @@ RSpec.describe "Prices paused by their reader" do
 
     ["/live-markets", "/live-snapshot?symbols=AAPL", "/live-movers"].each do |path|
       expect(ask(path)).to include("Paused"), path
-      expect(response.parsed_body.css(".live-quote-status").map { |status| status["class"][/is-\w+/] }).to eq(["is-paused"]), path
+      expect(response.parsed_body.css(".live-quote-status:not(.visually-hidden)").map { |status| status["class"][/is-\w+/] }).to eq(["is-paused"]), path
     end
   end
 

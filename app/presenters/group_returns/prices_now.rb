@@ -35,7 +35,7 @@ module GroupReturns
     # The day that most of +rows+ closed on, those without a newer price at the last closes.
     def common_close(rows)
       days = rows.map { |row| (live = price_of(row.symbol)) ? live.closed_on : @session_date }
-      LiveQuotes::PriceList.common_day(days)
+      LiveQuotes::PriceList.shared_by_most(days)
     end
 
     # Whether the newest prices are all of one day, or all stay on the last closes.

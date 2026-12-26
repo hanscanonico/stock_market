@@ -49,7 +49,7 @@ module Screeners
     end
 
     def values_now = @values_now ||= ValuesNow.build(criteria: @criteria, list: self)
-    def common_close = LiveQuotes::PriceList.common_day(rows.map { |row| row.live.closed_on })
+    def common_close = LiveQuotes::PriceList.shared_by_most(rows.map { |row| row.live.closed_on })
 
     private
 

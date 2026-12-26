@@ -9,7 +9,7 @@
     <% if (close = header_index_close(live)) %>
       <%= tag.span close, class: index.session_open? ? "text-muted" : "visually-hidden" %>
     <% else %>
-      <span class="live-quote-status is-<%= shown_status(live.status) %>"><%= market_status(live) %></span>
+      <%= market_status_tag(live) %>
     <% end %>
     <span class="visually-hidden"><%= t("current_markets.nav") %></span>
   <% end %>

@@ -271,15 +271,11 @@ RSpec.describe "Live quotes", :js do
         expect(page).to have_css(".market-strip-item .market-strip-change", count: 4)
         expect(page.evaluate_script("document.documentElement.scrollWidth")).to eq(320)
         expect(page.evaluate_script(<<~JS)).to be(true)
-          [...document.querySelectorAll(".market-strip-item span")].every(span => {
+          [...document.querySelectorAll(".market-strip-item span:not(.visually-hidden, .market-strip-state)")].every(span => {
             const range = document.createRange()
             range.selectNodeContents(span)
             return range.getBoundingClientRect().right <= span.closest("li").getBoundingClientRect().right + 1
           })
-        JS
-        expect(page.evaluate_script(<<~JS)).to be(true)
-          [...document.querySelectorAll(".market-strip-change")].every(change =>
-            change.nextElementSibling.getBoundingClientRect().top >= change.getBoundingClientRect().bottom)
         JS
       end
     end

@@ -21,6 +21,7 @@ fr:
       delayed: "%{price} %{change} %{name} (différé)"
     markets:
       title: "Principaux marchés"
+      all: "Tous les marchés"
       gspc: "S&P 500"
       ixic: "Nasdaq"
       dji: "Dow Jones"

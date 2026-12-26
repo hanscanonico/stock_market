@@ -65,6 +65,7 @@
 }
 
 .market-strip .live-quote-status {
+  display: inline-block;
   white-space: nowrap;
 }
 
@@ -73,22 +74,35 @@
   display: none;
 }
 
-@media (max-width: 64em) {
-  .market-strip-list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
+.market-strip-line {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  padding-bottom: var(--space-3);
+  color: var(--ink-muted);
+  font-size: var(--font-size-sm);
 }
 
-@media (max-width: 40em) {
+/* The line of the day beside the name, and the state under the change where it doesn't fit beside it. */
+@media (max-width: 64em) {
   .market-strip-item {
-    grid-template-columns: minmax(0, 1fr);
+    column-gap: var(--space-2);
   }
 
   .market-strip .day-line {
-    grid-area: auto;
-    max-width: none;
-    height: 20px;
-    margin-block: var(--space-1);
+    grid-area: 1 / 2;
+    height: 14px;
+  }
+
+  .market-strip-price {
+    grid-column: 1 / -1;
+    font-size: var(--font-size-sm);
+  }
+}
+
+@media (max-width: 48em) {
+  .market-strip-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -101,8 +115,15 @@
     font-size: var(--font-size-tight);
   }
 
-  .market-strip-change {
-    display: block;
+  .market-strip-line {
+    font-size: var(--font-size-xs);
+  }
+}
+
+/* No room for a line that could be read. */
+@media (max-width: 22em) {
+  .market-strip .day-line {
+    display: none;
   }
 }
 
