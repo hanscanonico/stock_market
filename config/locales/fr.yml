@@ -744,12 +744,9 @@ fr:
       words_connector: ", "
       two_words_connector: " et "
       last_word_connector: " et "
-    title: "Besoin d'aide ?"
-    description: "Si quelque chose ne fonctionne pas ou si vous avez une question, nous sommes là pour vous aider."
-    cta: "Envoyez-nous un e-mail à"
     seo:
       title: "Support"
-      description: "Contactez le support VantageLedger pour toute question ou problème."
+      description: "De l'aide sur votre compte VantageLedger, vos alertes, vos e-mails, les prix et l'abonnement Pro, et l'adresse à laquelle écrire."
 
   shared:
     asset_picker:
