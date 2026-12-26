@@ -15,6 +15,7 @@ en:
       same: "Choose two different stocks or ETFs."
       never_together: "We have no session with prices for both %{first} and %{second}, so there is nothing to compare."
       popular: "Popular comparisons"
+      returned: "What each returned over one year, dividends included, to the close of %{date}."
     show:
       seo_title: "%{first} vs %{second}: Returns and Chart Compared"
       seo_description: "%{first_name} (%{first}) and %{second_name} (%{second}) side by side: total return from one week to ten years, dividends included, distance below the 52-week high, and growth since the same day."
@@ -25,14 +26,17 @@ en:
       figure: "Figure"
       price: "Price"
       since: "Since the previous close"
-      close: "Close"
       table: "%{first} and %{second}: current price, and returns to the close of %{date}"
       year_high: "Below the 52-week high"
       at_high: "At its high"
       method: "Each period runs from the last session the two have in common on or before its start day, to the close above. Closes are adjusted for splits and dividends, so each return includes dividends reinvested. Beyond one year, they are total returns, not yearly averages."
       chart_heading: "Growth since %{date}"
       past: "These figures describe the past. They are not a forecast, and this page does not say which one to choose."
-      other: "Compare two other stocks or ETFs"
+      others: "Other comparisons"
+      with_another: "Compare %{symbol} with another stock or ETF"
+    answer:
+      1Y_html: "Over one year to %{date}, %{first} returned %{first_change} and %{second} %{second_change}, dividends included."
+      10Y_html: "Over ten years: %{first} %{first_change}, %{second} %{second_change}."
     day:
       heading: "Session of %{date}"
       scale: "Change of each since its previous close, in New York time."

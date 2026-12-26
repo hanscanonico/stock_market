@@ -36,7 +36,8 @@ RSpec.describe "Comparisons" do
       get "/compare/nvda-vs-amd"
 
       expect(html.css("thead th").map(&:text)).to eq(%w[Figure NVDA AMD])
-      expect(html.css("tbody th").map(&:text)).to include("Price", "Since the previous close", "Close", "1 week", "5 years", "Below the 52-week high")
+      expect(html.css("th.compared-mark").map(&:text)).to eq(%w[NVDA AMD])
+      expect(html.css("tbody th").map { |header| header.text.squish }).to include("Price Close Dec 21", "Since the previous close", "1 week", "5 years", "Below the 52-week high")
     end
   end
 
@@ -78,7 +79,7 @@ RSpec.describe "Comparisons" do
       get "/compare/rise-vs-sink"
 
       expect(rows.transform_values { |cells| cells.map { |cell| cell.text.strip } }).to include(
-        "Close" => %w[$200.00 $80.00], "1 week" => %w[+25.00% −20.00%], "1 month" => %w[— —],
+        "1 week" => %w[+25.00% −20.00%], "1 month" => %w[— —],
         "1 year" => %w[+100.00% −20.00%], "Below the 52-week high" => ["At its high", "20.00%"]
       )
       expect(rows["1 week"].map { |cell| cell.at_css("span")["class"] })
@@ -102,8 +103,7 @@ RSpec.describe "Comparisons" do
 
       expect(rows(0)).to eq([["Price", "$200.00 Close Dec 21", "$102.50 Live"],
                              ["Since the previous close", "▼ -1.50%", "▲ +2.50%"]])
-      expect(rows(1).first(2)).to match([["Figures at the close of Dec 21, 2026, total return with dividends reinvested."],
-                                         ["Close", /\A\$1\d\d\.\d\d\z/, /\A\$1\d\d\.\d\d\z/]])
+      expect(rows(1).first).to eq(["Figures at the close of Dec 21, 2026, total return with dividends reinvested."])
       expect(html.at_css("tbody:last-child th")["scope"]).to eq("rowgroup")
       expect(html.at_css(".compare-table")["aria-label"])
         .to eq("NVDA and AMD: current price, and returns to the close of Dec 21, 2026")
@@ -116,7 +116,6 @@ RSpec.describe "Comparisons" do
       get "/compare/late-vs-nvda"
 
       expect(rows(0).first.last).to eq("$999.00 Close Dec 21")
-      expect(rows(1).second.last).not_to eq("$999.00")
       expect(html.text).to include("The returns of both end on Dec 18, 2026, the last session the two have in common.")
 
       get "/fr/compare/late-vs-nvda"
@@ -129,11 +128,21 @@ RSpec.describe "Comparisons" do
       expect(html.at_css("#live_list")["data-live-quotes-url-value"]).to eq("/fr/live-prices?compared=true&symbols=NVDA%2CAMD")
     end
 
+    it "give the day of two closes once, and the page sends it back", :aggregate_failures do
+      travel_to Time.utc(2026, 12, 23, 23)
+      publish(closing_quote("NVDA", price: 200), closing_quote("AMD", price: 102.5))
+      get "/compare/nvda-vs-amd"
+
+      expect(rows(0).first).to eq(["Price Close Dec 23", "$200.00", "$102.50"])
+      get html.at_css("#live_list")["data-live-quotes-url-value"], headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(response.parsed_body.css("template").map { |cell| cell.text.squish }).to include("$200.00", "$102.50")
+    end
+
     it "are the last closes with the feature switched off", :aggregate_failures do
       Flipper.disable(:live_quotes)
       get "/compare/nvda-vs-amd"
 
-      expect(rows(0).first).to include("$200.00 Close Dec 21")
+      expect(rows(0).first.first(2)).to eq(["Price Close Dec 21", "$200.00"])
       expect(html.at_css("#live_list")).to be_nil
       expect(html.at_css("#pair_chart").element_children).to be_empty
     end
@@ -179,8 +188,47 @@ RSpec.describe "Comparisons" do
     end
   end
 
+  describe "the sentence above the table" do
+    it "answers for one year and for ten", :aggregate_failures do
+      %w[OLD LONG].zip([[100.0, 200.0, 300.0], [100.0, 50.0, 40.0]]) do |symbol, closes|
+        seed_asset_values(create(:stock, symbol: symbol), [Date.new(2016, 12, 22), Date.new(2025, 12, 22), Date.new(2026, 12, 21)]) { |_date, i| { close: closes[i] } }
+      end
+      get "/compare/long-vs-old"
+
+      expect(html.at_css("main").text.squish)
+        .to include("Over one year to Dec 21, 2026, LONG returned −20.00% and OLD +50.00%, dividends included. Over ten years: LONG −60.00%, OLD +200.00%.")
+    end
+
+    it "leaves out the ten years that one of the two lacks", :aggregate_failures do
+      get "/compare/nvda-vs-amd"
+
+      expect(html.at_css("main").text).to include("Over one year to Dec 21, 2026, NVDA returned")
+      expect(html.at_css("main").text).not_to include("Over ten years")
+    end
+  end
+
+  describe "the way to other comparisons" do
+    let(:links) { html.xpath("//h2[.='Other comparisons']/following-sibling::ul//a").to_h { |link| [link.text, link["href"]] } }
+
+    it "leads to the popular pairs of either, and to a choice with one of them", :aggregate_failures do
+      %w[AVGO BAC].each { |symbol| seed_closes(create(:stock, symbol: symbol), from: Date.new(2026, 12, 1), to: Date.new(2026, 12, 21)) }
+      get "/compare/jpm-vs-nvda"
+      expect(links).to eq("NVDA vs AMD" => "/compare/nvda-vs-amd", "JPM vs BAC" => "/compare/jpm-vs-bac", "NVDA vs AVGO" => "/compare/nvda-vs-avgo",
+                          "Compare JPM with another stock or ETF" => "/compare?first=JPM", "Compare NVDA with another stock or ETF" => "/compare?first=NVDA")
+
+      get links["Compare NVDA with another stock or ETF"]
+      expect(response.parsed_body.css("option[selected]").pluck("value")).to eq(["NVDA"])
+    end
+  end
+
   describe "a stock with less than a year of prices" do
     before { seed_closes(create(:stock, symbol: "NEW"), from: Date.new(2026, 6, 1), to: Date.new(2026, 12, 21)) }
+
+    it "answers with the table alone" do
+      get "/compare/new-vs-nvda"
+
+      expect(html.at_css("main").text).not_to include("Over one year")
+    end
 
     it "blanks the 52-week distance in both columns and says why", :aggregate_failures do
       get "/compare/new-vs-nvda"
@@ -207,10 +255,33 @@ RSpec.describe "Comparisons" do
   end
 
   describe "the index" do
-    it "lists the popular pairs whose assets we follow" do
+    let(:scores) { html.css(".pair-score") }
+
+    it "lists the popular pairs whose assets we follow, by the name of their page", :aggregate_failures do
       get "/compare"
 
-      expect(html.css("main ul a").pluck("href")).to eq(["/compare/nvda-vs-amd"])
+      expect(scores.css("a").map { |link| [link["href"], link.text.squish] }).to eq([["/compare/nvda-vs-amd", "NVDA vs AMD"]])
+    end
+
+    it "gives what each returned over a year, as the page of the pair does", :aggregate_failures do
+      { "KO" => ["Coca-Cola", [50.0, 60.0]], "PEP" => ["PepsiCo", [80.0, 76.0]] }.each do |symbol, (name, closes)|
+        seed_asset_values(create(:stock, symbol: symbol, name: name), [Date.new(2025, 12, 22), Date.new(2026, 12, 21)]) { |_date, i| { close: closes[i] } }
+      end
+      get "/fr/compare"
+
+      expect(scores.last.css(".pair-score-side").map { |side| side.text.squish }).to eq(["KO Coca-Cola +20,0 %", "PEP PepsiCo −5,0 %"])
+      expect(html.at_css("main").text).to include("Rendement de chacun sur un an, dividendes compris, jusqu'à la clôture du 21 décembre 2026.")
+      get "/fr/compare/ko-vs-pep"
+      expect(response.parsed_body.at_css("h1 ~ p.mt-3").text.squish).to eq("Sur un an, jusqu'au 21 décembre 2026, KO affiche +20,00 % et PEP −5,00 %, dividendes compris.")
+    end
+
+    it "offers the two choices alone while no pair has prices", :aggregate_failures do
+      Assets::Value.delete_all
+      Asset.update_all(current_price_date: nil)
+      get "/compare"
+
+      expect(html.css("main select").pluck("name")).to eq(%w[first second])
+      expect(html.at_css("main").text).not_to include("Popular comparisons")
     end
 
     it "sends a chosen pair to its address" do

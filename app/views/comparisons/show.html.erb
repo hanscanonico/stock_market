@@ -2,74 +2,81 @@
            description: t("compare.show.seo_description", **@page.seo_values),
            canonical: comparison_path(@page.pair), noindex: !@page.popular?) %>
 
-<div class="container-narrow mt-6 mb-6">
-  <%= heading_under t("compare.show.back"), comparisons_path, @page.title, size: "text-3xl" %>
-  <p class="text-secondary mt-2"><%= t("compare.show.dek", **@page.seo_values) %></p>
+<div class="container mt-6 mb-6">
+  <%= heading_under t("compare.show.back"), comparisons_path, @page.title %>
+  <p class="text-muted text-sm mt-1"><%= t("compare.show.dek", **@page.seo_values) %></p>
+  <%= comparison_answer(@page) %>
 
-  <%= tag.div(class: "article-table-wrap mt-6", **live_list_attributes(@page.price_list)) do %>
-    <table class="article-table compare-table" aria-label="<%= t("compare.show.table", **@page.heading_values, date: l(@page.end_date, format: :session)) %>">
-      <thead>
-        <tr>
-          <th scope="col"><%= t("compare.show.figure") %></th>
-          <% @page.sides.each do |side| %>
-            <th scope="col"><%= link_to side.asset.symbol, instrument_path(side.asset.symbol) %></th>
-          <% end %>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row"><%= t("compare.show.price") %></th>
-          <% @page.price_list.prices.each do |live| %>
-            <td id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live %></td>
-          <% end %>
-        </tr>
-        <tr>
-          <th scope="row"><%= t("compare.show.since") %></th>
-          <% @page.price_list.prices.each do |live| %>
-            <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
-          <% end %>
-        </tr>
-      </tbody>
-      <tbody>
-        <tr>
-          <th scope="rowgroup" colspan="3" class="text-muted"><%= t("compare.show.at_close", date: l(@page.end_date, format: :session)) %></th>
-        </tr>
-        <tr>
-          <th scope="row"><%= t("compare.show.close") %></th>
-          <% @page.sides.each do |side| %>
-            <td><%= format_asset_price(side.close, "USD") %></td>
-          <% end %>
-        </tr>
-        <% @page.windows.each do |window| %>
+  <div class="compare-columns mt-6">
+    <% noted = @page.price_list.common_close %>
+    <%= tag.div(class: "article-table-wrap", **live_list_attributes(@page.price_list, noted: noted)) do %>
+      <table class="article-table compare-table" aria-label="<%= t("compare.show.table", **@page.heading_values, date: l(@page.end_date, format: :session)) %>">
+        <thead>
           <tr>
-            <th scope="row"><%= comparison_period(window) %></th>
-            <% window.changes.each do |change| %>
-              <td><%= comparison_change(change) %></td>
+            <th scope="col"><%= t("compare.show.figure") %></th>
+            <% @page.sides.each do |side| %>
+              <th scope="col" class="compared-mark"><%= link_to side.asset.symbol, instrument_path(side.asset.symbol) %></th>
             <% end %>
           </tr>
-        <% end %>
-        <tr>
-          <th scope="row"><%= t("compare.show.year_high") %></th>
-          <% @page.sides.each do |side| %>
-            <td><%= comparison_below_high(@page.year_range_gaps.any? ? nil : side.year_range) %></td>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row"><%= t("compare.show.price") %> <%= close_date_tag(noted) %></th>
+            <% @page.price_list.prices.each do |live| %>
+              <td id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live, noted: noted %></td>
+            <% end %>
+          </tr>
+          <tr>
+            <th scope="row"><%= t("compare.show.since") %></th>
+            <% @page.price_list.prices.each do |live| %>
+              <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
+            <% end %>
+          </tr>
+        </tbody>
+        <tbody>
+          <tr>
+            <th scope="rowgroup" colspan="3" class="text-muted"><%= t("compare.show.at_close", date: l(@page.end_date, format: :session)) %></th>
+          </tr>
+          <% @page.windows.each do |window| %>
+            <tr>
+              <th scope="row"><%= comparison_period(window) %></th>
+              <% window.changes.each do |change| %>
+                <td><%= comparison_change(change) %></td>
+              <% end %>
+            </tr>
           <% end %>
-        </tr>
-      </tbody>
-    </table>
-  <% end %>
-
-  <div class="text-sm text-muted mt-4 leading-relaxed">
-    <p><%= t("compare.show.method") %></p>
-    <% @page.notes.each do |key, values| %>
-      <p class="mt-2"><%= t("compare.notes.#{key}", **values) %></p>
+          <tr>
+            <th scope="row"><%= t("compare.show.year_high") %></th>
+            <% @page.sides.each do |side| %>
+              <td><%= comparison_below_high(@page.year_range_gaps.any? ? nil : side.year_range) %></td>
+            <% end %>
+          </tr>
+        </tbody>
+      </table>
     <% end %>
+
+    <div class="compare-charts">
+      <%= render "shared/chart", title: t("compare.show.chart_heading", date: l(@page.chart_start, format: :session)),
+                                 chart_data: @page.chart_data, chart_options: @page.chart_options, chart_label: @page.title %>
+      <div id="pair_chart"><%= render "live_quotes/pair_chart", chart: @page.price_list.pair_chart %></div>
+    </div>
   </div>
 
-  <div id="pair_chart"><%= render "live_quotes/pair_chart", chart: @page.price_list.pair_chart %></div>
+  <div class="list-notes">
+    <p><%= t("compare.show.method") %></p>
+    <% @page.notes.each do |key, values| %>
+      <p><%= t("compare.notes.#{key}", **values) %></p>
+    <% end %>
+    <p><%= t("compare.show.past") %></p>
+  </div>
 
-  <h2 class="text-xl font-semibold mt-6 mb-3"><%= t("compare.show.chart_heading", date: l(@page.chart_start, format: :session)) %></h2>
-  <%= render "shared/chart", chart_data: @page.chart_data, chart_options: @page.chart_options, chart_label: @page.title %>
-
-  <p class="text-sm text-muted mt-4"><%= t("compare.show.past") %></p>
-  <p class="mt-4"><%= link_to t("compare.show.other"), comparisons_path %></p>
+  <h2 class="text-xl font-semibold mt-8"><%= t("compare.show.others") %></h2>
+  <ul class="instrument-link-list" role="list">
+    <% @page.other_popular_pairs.each do |pair| %>
+      <li><%= link_to comparison_title(pair), comparison_path(pair), class: "instrument-link" %></li>
+    <% end %>
+    <% @page.pair.symbols.each do |symbol| %>
+      <li><%= link_to t("compare.show.with_another", symbol: symbol), comparisons_path(first: symbol), class: "instrument-link" %></li>
+    <% end %>
+  </ul>
 </div>

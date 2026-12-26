@@ -2,6 +2,8 @@
 
 module Comparisons
   class ShowPage
+    ANSWERED = %w[1Y 10Y].freeze
+
     attr_reader :pair, :assets, :figures
 
     delegate :popular?, to: :pair
@@ -22,12 +24,18 @@ module Comparisons
     end
 
     def price_list = @price_list ||= LiveQuotes::PriceList.new(assets, compared: true)
-    def heading_values = { first: pair.first, second: pair.second }
+    def heading_values = pair.to_h
     def title = I18n.t("compare.show.title", **heading_values)
 
     def seo_values
       { **heading_values, first_name: assets.first.processed_name, second_name: assets.last.processed_name }
     end
+
+    def answered_windows
+      windows.select { |window| ANSWERED.include?(window.label) }.take_while { |window| window.changes.all? }
+    end
+
+    def other_popular_pairs = Pair.popular_with(*pair.symbols) - [pair]
 
     def chart_options = Charts::OptionsBuilderService.call(number_format: Charts::NumberFormat::PERCENT)
 

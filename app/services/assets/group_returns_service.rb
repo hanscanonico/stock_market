@@ -13,8 +13,9 @@ module Assets
     Row = Data.define(:symbol, :name, :price, :currency, :returns)
     Result = Data.define(:session_date, :rows)
 
-    def initialize(symbols:, today: Date.current)
+    def initialize(symbols:, periods: PERIODS.keys, today: Date.current)
       @session = GroupSession.new(symbols)
+      @periods = periods
       @today = today
     end
 
@@ -40,7 +41,7 @@ module Assets
     def last_closes = @last_closes ||= closes_at(session_date)
 
     def starts
-      @starts ||= PERIODS.to_h { |period, anchor| [period, closes_at(anchor.call(base_date(period)))] }
+      @starts ||= PERIODS.slice(*@periods).to_h { |period, anchor| [period, closes_at(anchor.call(base_date(period)))] }
     end
 
     # In the first days of January the newest session is still last year's.
