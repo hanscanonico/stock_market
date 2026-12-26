@@ -1,7 +1,3 @@
-.cookie-banner[hidden] {
-  display: none;
-}
-
 .cookie-banner {
   position: sticky;
   bottom: var(--space-6);

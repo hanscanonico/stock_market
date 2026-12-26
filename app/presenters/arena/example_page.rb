@@ -70,16 +70,21 @@ module Arena
     # The same test with one of its numbers moved; nil for a list, or until it has been run.
     def settings = @settings ||= SettingTest.of(example)
 
-    # The other strategies on the same list or asset, and an asset's strategy on its whole list.
-    def others
-      stored = Backtest.status_succeeded.where.not(example_key: nil).pluck(:example_key, :example_symbol)
-      candidates = Example.all.select { |other| other.symbol == symbol || other.key == whole_list.key }
-      candidates.select { |other| other.key != example.key && stored.include?(other.key.values) }
+    # The other strategies on the same list or asset.
+    def others = tested.select { |other| other.symbol == symbol && other.template != template }
+
+    def others_heading
+      return I18n.t("arena.examples.others.heading") unless symbol
+
+      I18n.t("arena.examples.others.on_asset", asset: example.asset_in_text)
     end
+
+    # An asset's strategy on its whole list.
+    def on_whole_list = (tested.find { |other| other.symbol.nil? && other.template == template } if symbol)
 
     private
 
-    def whole_list = Example.new(template: template)
+    def tested = @tested ||= Example.tested.keys
     def all_singles = @all_singles ||= SingleAssetResults.build
   end
 end

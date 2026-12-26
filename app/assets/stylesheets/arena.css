@@ -75,8 +75,9 @@
   margin-bottom: var(--space-6);
 }
 
+/* Two in a row on the narrowest phone. */
 .arena-stat {
-  flex: 1 1 150px;
+  flex: 1 1 6.75rem;
   padding: var(--space-4) var(--panel-inset);
   background: var(--paper-soft);
 }
@@ -132,6 +133,7 @@
 .arena-strategy-group > legend {
   float: left;
   width: 100%;
+  padding: 0;
 }
 
 .arena-strategy-group > legend + * {
@@ -174,6 +176,12 @@
   .arena-rule .form-select,
   .arena-rule .form-input {
     font-size: var(--font-size-base);
+  }
+
+  /* Beside its moving average on a phone. */
+  .arena-rule .arena-rule-days {
+    width: 4.75rem;
+    padding-right: var(--space-1);
   }
 }
 

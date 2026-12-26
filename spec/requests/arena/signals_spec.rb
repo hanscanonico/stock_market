@@ -43,8 +43,8 @@ RSpec.describe "Arena signals" do
     it "lists the last week's trades, newest first, each strategy once" do
       get arena_signals_path
 
-      expect(rows("Latest signals")).to eq([["Apr 30, 2025", "Bought Nasdaq-100 (QQQ)", "Breakout"],
-                                            ["Apr 24, 2025", "Sold S&P 500 (SPY)", "Breakout"]])
+      expect(rows("Latest signals")).to eq([["Apr 30", "Bought Nasdaq-100 (QQQ)", "Breakout"],
+                                            ["Apr 24", "Sold S&P 500 (SPY)", "Breakout"]])
     end
 
     it "shows what each strategy holds, with the day it bought or sold" do
@@ -54,7 +54,7 @@ RSpec.describe "Arena signals" do
         .to eq([["S&P 500 (SPY)", "1 of 2", "Invested since Dec 2, 2024", "In cash since Apr 24", "—"],
                 ["Nasdaq-100 (QQQ)", "1 of 2", "—", "Invested since Apr 30", "In cash no trade yet"]])
       expect(columns("What each strategy holds")).to eq(["Asset", "Invested", "Golden cross", "Breakout", "RSI 30 to 70"])
-      expect(response.parsed_body.css("[role=region]").pluck("aria-label")).to start_with("What each strategy holds", "Latest signals")
+      expect(response.parsed_body.css("[role=region]").pluck("aria-label")).to start_with("Latest signals", "What each strategy holds")
     end
 
     it "leaves a test that a failed renewal left behind out of every count", :aggregate_failures do
@@ -73,7 +73,7 @@ RSpec.describe "Arena signals" do
 
       expect(text(".arena-lead")).to eq("Avec les prix arrêtés au 30 avril 2025, 2 tests sur 4 sont investis. " \
                                         "Les autres sont en liquidités.")
-      expect(rows("Derniers signaux").first).to eq(["30 avr. 2025", "Achat : Nasdaq-100 (QQQ)", "Cassure"])
+      expect(rows("Derniers signaux").first).to eq(["30 avr.", "Achat : Nasdaq-100 (QQQ)", "Cassure"])
     end
 
     it "is linked from the tested strategies, each test and each asset", :aggregate_failures do

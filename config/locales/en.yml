@@ -804,6 +804,7 @@ en:
         weakest: "With more matches than places, takes the past month's weakest"
       form:
         category: "What it can trade"
+        any_category: "Everything"
         rank_by: "When too many assets match, take"
         symbols: "Only these assets (optional)"
         symbols_hint: "Choose up to %{count} by name or symbol, whatever their type. Leave empty to trade the whole list above."
@@ -819,7 +820,7 @@ en:
         sell: "Sell when"
         sell_hint: "Any one rule is enough. Without a sell rule, a profit target or a trailing stop, it sells when a buy rule stops being true."
         another_sell: "Add a sell rule"
-        limits: "Stop-loss, profit target and trailing stop (optional)"
+        add_limits: "Add a stop-loss, a profit target or a trailing stop"
         limits_hint: "Checked at each day's close, so a sudden fall can cost more than the limit you set. The peak is the highest close since the purchase, so a trailing stop rises with the price. What a limit sells isn't bought again until a buy rule has stopped being true. With a profit target or a trailing stop and no sell rule, only these limits sell: an asset that reaches none of them is kept."
         stop_loss: "Sell once it has lost (%)"
         take_profit: "Sell once it has gained (%)"

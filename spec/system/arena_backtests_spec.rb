@@ -130,6 +130,7 @@ RSpec.describe "Alpha Arena — backtests" do
     visit instrument_path("S1")
     click_link "Test a strategy"
     fill_in "config[buy][0][compare_period]", with: "20"
+    find("summary", text: "Add a stop-loss").click
     fill_in "Sell once it has lost (%)", with: "7.5"
     fill_in "Sell once it has gained (%)", with: "20"
     fill_in "Sell once it is down from its peak (%)", with: "15"
@@ -139,6 +140,28 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(page).to have_text("Sells at the first close at least 7.5% below or 20% above the price paid")
       .and have_text("Sells at the first close 15% or more below its peak")
     expect(user.arena_backtests.last.config).to include("stop_loss" => 7.5, "take_profit" => 20.0, "trailing_stop" => 15.0)
+  end
+
+  it "folds the limits away, but not one that the browser refuses", :aggregate_failures do
+    open_browser
+    visit instrument_path("S1")
+    click_link "Test a strategy"
+    limits = find("summary", text: "Add a stop-loss")
+    expect(page).to have_no_field("Sell once it has lost (%)")
+
+    limits.click
+    fill_in "Sell once it has lost (%)", with: "900"
+    limits.click
+    expect(page).to have_no_field("Sell once it has lost (%)")
+
+    click_button I18n.t("arena.backtests.form.submit")
+    expect(page).to have_field("Sell once it has lost (%)", with: "900")
+  end
+
+  it "shows the limits of a test that has one" do
+    visit new_arena_backtest_path(template: "golden_cross", config: { stop_loss: 10 })
+
+    expect(page).to have_field("Sell once it has lost (%)", with: "10")
   end
 
   it "changes a finished test, runs it again and shows what the change did", :aggregate_failures do

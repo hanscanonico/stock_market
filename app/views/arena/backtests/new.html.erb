@@ -36,7 +36,7 @@
     <%= hidden_field_tag :from, @form.origin.token, id: nil if @form.origin %>
     <%= render "arena/agents/strategy_fields", f: f, form: @form %>
 
-    <div class="grid grid-2 gap-4 mb-4">
+    <div class="form-fields on-one-line mb-2">
       <div>
         <%= f.label :starts_on, t("arena.backtests.form.starts_on"), class: "form-label" %>
         <%= f.date_field :starts_on, value: @form.starts_on, max: @form.latest, class: "form-input", required: true %>
@@ -45,24 +45,21 @@
         <%= f.label :ends_on, t("arena.backtests.form.ends_on"), class: "form-label" %>
         <%= f.date_field :ends_on, value: @form.ends_on, max: @form.latest, class: "form-input" %>
       </div>
+      <div class="fits-choices">
+        <%= f.label :horizon, t("arena.backtests.form.horizon"), class: "form-label" %>
+        <%= f.select :horizon, @form.horizon_options, { selected: @form.selected_horizon },
+                     class: "form-select", aria: { describedby: "horizon_hint" } %>
+      </div>
     </div>
+    <p id="horizon_hint" class="text-xs text-muted mb-4"><%= t("arena.backtests.form.horizon_hint") %></p>
 
-    <div class="mb-4">
-      <%= f.label :horizon, t("arena.backtests.form.horizon"), class: "form-label" %>
-      <%= f.select :horizon, @form.horizon_options, { selected: @form.selected_horizon }, class: "form-select" %>
-      <p class="text-xs text-muted mt-1"><%= t("arena.backtests.form.horizon_hint") %></p>
-    </div>
-
-    <div class="mb-6">
-      <label class="flex items-center gap-2">
-        <%= check_box_tag "frictionless", "1", @form.frictionless_selected? %>
-        <%= t("arena.agents.form.frictionless") %>
-      </label>
-    </div>
+    <%= render "arena/agents/frictionless", form: @form %>
 
     <p class="text-xs text-muted mb-4"><%= t("arena.backtests.hypothetical") %></p>
 
-    <%= f.submit t("arena.backtests.form.submit"), class: "btn btn-primary" %>
+    <div class="form-fields on-one-line">
+      <%= f.submit t("arena.backtests.form.submit"), class: "btn btn-primary" %>
+    </div>
     <% unless user_signed_in? %>
       <p class="text-sm text-muted mt-2">
         <%= t("arena.backtests.new.account_note", count: @form.free_daily_limit) %>

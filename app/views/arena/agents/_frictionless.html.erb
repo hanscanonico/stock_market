@@ -1,0 +1,5 @@
+<%# locals: (form:) %>
+<div class="check-field mb-4">
+  <%= check_box_tag "frictionless", "1", form.frictionless_selected?, class: "form-checkbox" %>
+  <%= label_tag "frictionless", t("arena.agents.form.frictionless") %>
+</div>

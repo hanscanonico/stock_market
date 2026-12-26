@@ -3,47 +3,51 @@
 <%= form_with url: arena_agents_path, method: :post,
               data: { controller: "arena-agent-form" } do |f| %>
 
-  <div class="mb-4">
-    <%= f.label :name, t("arena.agents.form.name"), class: "form-label" %>
-    <%= f.text_field :name, value: form.agent.name, class: "form-input",
-                            placeholder: t("arena.agents.form.name_placeholder"), required: true %>
+  <div class="form-fields on-one-line mb-4">
+    <div class="is-wide">
+      <%= f.label :name, t("arena.agents.form.name"), class: "form-label" %>
+      <%= f.text_field :name, value: form.agent.name, class: "form-input",
+                              placeholder: t("arena.agents.form.name_placeholder"), required: true %>
+    </div>
   </div>
 
   <%= render "arena/agents/strategy_fields", f: f, form: form %>
 
-  <div class="mb-4">
-    <label class="flex items-center gap-2">
-      <%= check_box_tag "frictionless", "1", form.frictionless_selected? %>
-      <%= t("arena.agents.form.frictionless") %>
-    </label>
-  </div>
+  <%= render "arena/agents/frictionless", form: form %>
 
-  <div class="mb-4">
-    <span class="form-label"><%= t("arena.agents.form.visibility") %></span>
-    <label class="flex items-center gap-2 mb-2">
+  <div class="mb-4" role="radiogroup" aria-labelledby="visibility_label">
+    <span id="visibility_label" class="form-label"><%= t("arena.agents.form.visibility") %></span>
+    <div class="check-field mb-2">
       <%= radio_button_tag "public", "0", !form.public_selected?,
+                           class: "form-radio",
                            data: { action: "change->arena-agent-form#visibilityChanged",
                                    arena_agent_form_target: "visibilityRadio" } %>
-      <%= t("arena.agents.form.private") %>
-    </label>
-    <label class="flex items-center gap-2">
+      <%= label_tag "public_0", t("arena.agents.form.private") %>
+    </div>
+    <div class="check-field">
       <%= radio_button_tag "public", "1", form.public_selected?,
-                           disabled: cannot?(:publish, Arena::Agent),
+                           disabled: cannot?(:publish, Arena::Agent), class: "form-radio",
                            data: { action: "change->arena-agent-form#visibilityChanged",
                                    arena_agent_form_target: "visibilityRadio" } %>
-      <%= t("arena.agents.form.public") %>
-      <% if cannot?(:publish, Arena::Agent) %>
-        <%= paywall_link_to t("gates.badge_pro"), class: "badge badge-warning", title: t("gates.arena_public_agent") %>
-      <% end %>
-    </label>
+      <div class="flex flex-wrap items-center gap-2">
+        <%= label_tag "public_1", t("arena.agents.form.public") %>
+        <% if cannot?(:publish, Arena::Agent) %>
+          <%= paywall_link_to t("gates.badge_pro"), class: "badge badge-warning", title: t("gates.arena_public_agent") %>
+        <% end %>
+      </div>
+    </div>
   </div>
 
-  <div class="mb-6" data-arena-agent-form-target="horizonField" <%= "hidden" unless form.public_selected? %>>
-    <%= f.label :horizon, t("arena.agents.form.horizon"), class: "form-label" %>
-    <%= f.select :horizon, form.horizon_options,
-                 { selected: form.selected_horizon }, class: "form-select",
-                                                      data: { arena_agent_form_target: "horizonSelect" } %>
+  <div class="form-fields on-one-line mb-6" data-arena-agent-form-target="horizonField" <%= "hidden" unless form.public_selected? %>>
+    <div class="fits-choices">
+      <%= f.label :horizon, t("arena.agents.form.horizon"), class: "form-label" %>
+      <%= f.select :horizon, form.horizon_options,
+                   { selected: form.selected_horizon }, class: "form-select",
+                                                        data: { arena_agent_form_target: "horizonSelect" } %>
+    </div>
   </div>
 
-  <%= f.submit t("arena.agents.form.submit"), class: "btn btn-primary" %>
+  <div class="form-fields on-one-line">
+    <%= f.submit t("arena.agents.form.submit"), class: "btn btn-primary" %>
+  </div>
 <% end %>
