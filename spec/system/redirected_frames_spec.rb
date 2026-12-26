@@ -52,6 +52,7 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
     visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
     expect(page).to have_css(".simulation-outcome")
     stub_const("Entitlement::GUEST_DAILY_SIMULATIONS", 0)
+    fill_in "amount", with: 200
     click_button "Calculate"
 
     expect(page).to have_current_path(new_user_session_path)

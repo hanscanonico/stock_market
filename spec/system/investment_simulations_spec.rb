@@ -26,8 +26,7 @@ RSpec.describe "Investment simulations" do
   end
 
   def already_run(count)
-    cookie = { count: count, date: Date.current.to_s }.to_json
-    page.driver.browser.set_cookie("#{SimulationTracking::COOKIE_NAME}=#{CGI.escape(cookie)}")
+    page.driver.browser.set_cookie("#{SimulationTracking::COOKIE_NAME}=#{CGI.escape(simulations_cookie(count))}")
   end
 
   describe "opening the page" do
@@ -230,7 +229,7 @@ RSpec.describe "Investment simulations" do
       expect(page).to have_text("1 simulation left today.")
       expect(page).to have_link("Sign up to run as many as you like", href: new_user_registration_path)
 
-      simulate(apple)
+      simulate(apple, amount: 200)
       expect(page).to have_css(".simulation-outcome").and have_text("You've run your 5 simulations of the day.")
       expect(page).to have_button("Calculate", disabled: true)
     end

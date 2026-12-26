@@ -10,7 +10,7 @@ RSpec.describe "The links that lead to a simulation" do
   it "are not loaded on hover from a page of results, which would use up another one of a guest's day", :aggregate_failures do
     get investment_simulations_path(asset_symbol: "VOO", amount: 100, start_date: 3.months.ago.to_date)
 
-    expect(JSON.parse(cookies[:investment_simulation_count])).to include("count" => 1)
+    expect(JSON.parse(cookies[:investment_simulation_count])["simulations"].size).to eq(1)
     expect(links.pluck("href")).to contain_exactly(start_with("/fr/investment_simulations?"))
     expect(links.pluck("data-turbo-prefetch")).to all(eq("false"))
   end

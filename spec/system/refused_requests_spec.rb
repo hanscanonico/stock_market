@@ -68,15 +68,4 @@ RSpec.describe "A request over the limit", :js do
       expect(page).to have_css("h1", text: "Apple Inc.").and have_no_css(".toast")
     end
   end
-
-  it "leaves the preview of an alert as it was", :aggregate_failures do
-    login_as(create(:user), scope: :user)
-    visit new_indicator_alert_path(asset_id: stock.id)
-    expect(page).to have_css("#alert_preview", text: "Apple Inc.")
-    refuse_requests { |request| request.path == preview_indicator_alerts_path }
-    select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
-
-    expect(page).to have_css("#alert_preview[src*='sma'][complete]")
-    expect(page).to have_css("#alert_preview", text: "Apple Inc.").and have_no_css(".turbo-frame-error")
-  end
 end

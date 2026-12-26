@@ -1,5 +1,7 @@
 <%# locals: (preview:) %>
-<%= turbo_frame_tag "alert_preview", class: "alert-form-preview", data: { form_preview_target: "frame" } do %>
+<%= turbo_frame_tag "alert_preview", class: "alert-form-preview", data: {
+      form_preview_target: "frame", action: "turbo:frame-missing->form-preview#clear turbo:fetch-request-error->form-preview#clear"
+    } do %>
   <% if (live = preview.live) %>
     <% chart = preview.chart %>
     <%= tag.div(class: ["alert-preview text-sm", { "is-charted": chart }], **live_alert_preview_attributes(preview)) do %>

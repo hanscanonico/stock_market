@@ -9,9 +9,7 @@ module SimulationTracking
     helper_method :simulation_limit_reached?, :remaining_simulations
   end
 
-  def simulation_count
-    @simulation_count ||= current_simulation_count_from_cookie
-  end
+  def simulation_count = simulations_of_the_day.size
 
   def simulation_limit_reached?
     !Entitlement.within_limit?(Entitlement.daily_simulation_limit(current_user), simulation_count)
@@ -23,11 +21,22 @@ module SimulationTracking
 
   private
 
-  def current_simulation_count_from_cookie
-    cookie_data = parse_simulation_cookie
-    return 0 if cookie_data.nil? || cookie_data["date"] != Date.current.to_s
+  def simulation_counted?(fingerprint) = simulations_of_the_day.include?(fingerprint)
 
-    cookie_data["count"].to_i
+  # One read again, after a reload or in the other language, is counted once.
+  def count_simulation(fingerprint)
+    @simulations_of_the_day = simulations_of_the_day | [fingerprint]
+    cookies[COOKIE_NAME] = {
+      value: { date: Date.current.to_s, simulations: @simulations_of_the_day }.to_json,
+      expires: Date.current.end_of_day
+    }
+  end
+
+  def simulations_of_the_day
+    @simulations_of_the_day ||= begin
+      kept = parse_simulation_cookie
+      kept.is_a?(Hash) && kept["date"] == Date.current.to_s ? Array(kept["simulations"]) : []
+    end
   end
 
   def parse_simulation_cookie
@@ -36,14 +45,5 @@ module SimulationTracking
     JSON.parse(cookies[COOKIE_NAME])
   rescue JSON::ParserError
     nil
-  end
-
-  def increment_simulation_count
-    new_count = simulation_count + 1
-    cookies[COOKIE_NAME] = {
-      value: { count: new_count, date: Date.current.to_s }.to_json,
-      expires: Date.current.end_of_day
-    }
-    @simulation_count = new_count
   end
 end

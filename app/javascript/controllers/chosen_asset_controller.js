@@ -12,4 +12,9 @@ export default class extends Controller {
     url.searchParams.set("asset_id", target.value)
     this.frameTarget.src = url.toString()
   }
+
+  // The levels of the asset chosen before would fill in a price for this one.
+  clear() {
+    this.frameTarget.replaceChildren()
+  }
 }

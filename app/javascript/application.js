@@ -20,20 +20,41 @@ document.addEventListener("turbo:render", () => {
 })
 
 const AFTER_AN_ERROR = 60 * 1000
-const TOO_MANY_REQUESTS = 429
 
 // An answer without the frame would only say "Content missing". A redirection, or an error in the frame that changes
 // the address, takes the whole page instead. A frame that is kept from page to page stays empty, and asks again later.
 document.addEventListener("turbo:frame-missing", (event) => {
   const { target, detail: { response, visit } } = event
-  const kept = target.hasAttribute("data-turbo-permanent")
-  const wholePage = response.redirected || target.dataset.turboAction === "advance"
-  if (kept || wholePage || response.status === TOO_MANY_REQUESTS) event.preventDefault()
+  event.preventDefault()
+  // Turbo's word for a frame of the page before.
+  if (target === document.documentElement) return
 
-  if (kept) setTimeout(() => target.reload(), AFTER_AN_ERROR)
+  if (target.hasAttribute("data-turbo-permanent")) setTimeout(() => target.reload(), AFTER_AN_ERROR)
   // Not the response itself: a frame's answer comes without the layout.
-  else if (wholePage) visit(response.url)
+  else if (response.redirected || target.dataset.turboAction === "advance") visit(response.url)
+  else sayFailed("part_failed", target)
 })
+
+// Turbo says nothing of a form or a frame that gets no answer.
+document.addEventListener("turbo:fetch-request-error", ({ target }) => {
+  if (!navigator.onLine && target.matches("form, turbo-frame:not([data-turbo-permanent])")) sayFailed("offline", target)
+})
+
+// Once: the preview of a form asks again at every pause in the typing.
+function sayFailed(message, { id }) {
+  const toasts = document.getElementById("toast_container")
+  if (toasts.querySelector(`[data-about="${id}"]`)) return
+
+  toasts.replaceChildren(document.getElementById(message).content.cloneNode(true))
+  toasts.firstElementChild.dataset.about = id
+}
+
+function takeBack(about) {
+  document.querySelector(`#toast_container ${about}`)?.remove()
+}
+
+document.addEventListener("turbo:frame-load", ({ target }) => takeBack(`[data-about="${target.id}"]`))
+window.addEventListener("online", () => takeBack("[data-about]"))
 
 // Turbo's copy of a frame, made as an answer replaces it, has what was typed in its form for that answer. Once back, the
 // form says again what the page is about.

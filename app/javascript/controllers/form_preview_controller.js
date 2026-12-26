@@ -18,6 +18,12 @@ export default class extends Controller {
     this.timeout = setTimeout(() => this.#show(), this.delayValue)
   }
 
+  // Asked again at the next change, even back to the same values.
+  clear() {
+    this.shown = null
+    this.frameTarget.replaceChildren()
+  }
+
   #show() {
     const address = this.#address()
     if (address === this.shown) return

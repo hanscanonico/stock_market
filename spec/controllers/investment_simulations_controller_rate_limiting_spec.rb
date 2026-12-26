@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe InvestmentSimulationsController do
+  def kept = JSON.parse(cookies[:investment_simulation_count])
+
   describe "GET #index" do
     context "rate limiting for anonymous users" do
       let(:stock) { create(:stock) }
@@ -19,16 +21,12 @@ RSpec.describe InvestmentSimulationsController do
           start_date: 2.months.ago.to_date.to_s
         }
 
-        cookie_data = JSON.parse(cookies[:investment_simulation_count])
-        expect(cookie_data["count"]).to eq(1)
-        expect(cookie_data["date"]).to eq(Date.current.to_s)
+        expect(kept["simulations"].size).to eq(1)
+        expect(kept["date"]).to eq(Date.current.to_s)
       end
 
       it "increments count on subsequent simulations" do
-        cookies[:investment_simulation_count] = {
-          count: 2,
-          date: Date.current.to_s
-        }.to_json
+        cookies[:investment_simulation_count] = simulations_cookie(2)
 
         get :index, params: {
           asset_symbol: stock.symbol,
@@ -36,16 +34,22 @@ RSpec.describe InvestmentSimulationsController do
           start_date: 2.months.ago.to_date.to_s
         }
 
-        cookie_data = JSON.parse(cookies[:investment_simulation_count])
-        expect(cookie_data["count"]).to eq(3)
+        expect(kept["simulations"].size).to eq(3)
+      end
+
+      it "counts one that is read again only once, in the other language too", :aggregate_failures do
+        asked = { asset_symbol: stock.symbol, amount: 100, start_date: 2.months.ago.to_date.to_s }
+        get :index, params: asked
+        get :index, params: asked.merge(locale: "fr", frequency: "monthly", comparison_asset_symbol: "")
+        expect(kept["simulations"].size).to eq(1)
+
+        get :index, params: asked.merge(amount: 200)
+        expect(kept["simulations"].size).to eq(2)
       end
 
       context "when date changes" do
         it "resets count" do
-          cookies[:investment_simulation_count] = {
-            count: 5,
-            date: Date.yesterday.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(5, on: Date.yesterday)
 
           get :index, params: {
             asset_symbol: stock.symbol,
@@ -53,18 +57,14 @@ RSpec.describe InvestmentSimulationsController do
             start_date: 2.months.ago.to_date.to_s
           }
 
-          cookie_data = JSON.parse(cookies[:investment_simulation_count])
-          expect(cookie_data["count"]).to eq(1)
-          expect(cookie_data["date"]).to eq(Date.current.to_s)
+          expect(kept["simulations"].size).to eq(1)
+          expect(kept["date"]).to eq(Date.current.to_s)
         end
       end
 
       context "when limit is reached" do
         it "denies access" do
-          cookies[:investment_simulation_count] = {
-            count: 5,
-            date: Date.current.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(5)
 
           get :index, params: {
             asset_symbol: stock.symbol,
@@ -76,8 +76,18 @@ RSpec.describe InvestmentSimulationsController do
           expect(flash[:alert]).to include("daily limit")
         end
 
+        it "still shows those of the day", :aggregate_failures do
+          asked = { asset_symbol: stock.symbol, amount: 100, start_date: 2.months.ago.to_date.to_s }
+          (1..5).each { |times| get :index, params: asked.merge(amount: 100 * times) }
+
+          get :index, params: asked
+          expect(response).to have_http_status(:ok)
+          get :index, params: asked.merge(amount: 600)
+          expect(response).to redirect_to(new_user_session_path)
+        end
+
         it "keeps the simulation for after sign-in up to an address of 1,500 characters", :aggregate_failures do
-          cookies[:investment_simulation_count] = { count: 5, date: Date.current.to_s }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(5)
           asked_for = { asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s }
           room = 1500 - investment_simulations_path(asked_for).size
           longest = asked_for.merge(amount: "100#{' ' * room}")
@@ -91,7 +101,7 @@ RSpec.describe InvestmentSimulationsController do
         end
 
         it "keeps only the simulator's own parameters" do
-          cookies[:investment_simulation_count] = { count: 5, date: Date.current.to_s }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(5)
           asked_for = { asset_symbol: stock.symbol, amount: "100", start_date: 2.months.ago.to_date.to_s }
 
           get :index, params: asked_for.merge(utm_source: "news", frequency: { a: "b" })
@@ -120,10 +130,7 @@ RSpec.describe InvestmentSimulationsController do
       end
 
       it "allows access regardless of cookie count" do
-        cookies[:investment_simulation_count] = {
-          count: 100,
-          date: Date.current.to_s
-        }.to_json
+        cookies[:investment_simulation_count] = simulations_cookie(100)
 
         get :index, params: {
           asset_symbol: stock.symbol,

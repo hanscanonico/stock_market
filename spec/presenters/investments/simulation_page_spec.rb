@@ -90,6 +90,17 @@ RSpec.describe Investments::SimulationPage do
     end
   end
 
+  it "knows the same simulation asked for in other words", :aggregate_failures do
+    %w[AAPL MSFT].each { |symbol| create(:stock, symbol: symbol) }
+    asked = { asset_symbol: "AAPL", amount: "200", start_date: "2024-03-01" }
+    same = [asked.merge(frequency: "monthly", comparison_asset_symbol: ""), asked.merge(amount: "200.0", end_date: Date.current.to_s)]
+    others = [asked.merge(amount: "300"), asked.merge(frequency: "yearly"), asked.merge(comparison_asset_symbol: "MSFT"),
+              asked.merge(asset_symbol: "MSFT"), asked.merge(start_date: "2024-03-02"), asked.merge(end_date: "2024-06-03")]
+
+    expect(same.map { |params| build_page(**params).fingerprint }).to all(eq(build_page(**asked).fingerprint))
+    expect([asked, *others].map { |params| build_page(**params).fingerprint }.uniq.size).to eq(7)
+  end
+
   describe "#error" do
     let(:stock) { create(:stock, symbol: "ERR") }
 
