@@ -127,7 +127,8 @@ td.asset-table-year > span {
     display: none;
   }
 
-  .screen-value .asset-table-price-date {
+  .screen-value .asset-table-price-date,
+  thead .screen-value ~ .asset-table-price .asset-table-price-date {
     white-space: normal;
   }
 
