@@ -19,7 +19,7 @@ module GroupReturns
       @prices = newer.index_by { |live| live.asset.symbol }
     end
 
-    delegate :stale_symbols, :next_update, to: :@list
+    delegate :stale_symbols, :next_update, :complete?, to: :@list
 
     # Nil for an asset that stays on its last close.
     def price_of(symbol) = @prices[symbol]
@@ -30,12 +30,6 @@ module GroupReturns
 
       asset = @assets[symbol]
       asset.daily_change if asset.current_price_date == @session_date
-    end
-
-    # The day that most of +rows+ closed on, those without a newer price at the last closes.
-    def common_close(rows)
-      days = rows.map { |row| (live = price_of(row.symbol)) ? live.closed_on : @session_date }
-      LiveQuotes::PriceList.shared_by_most(days)
     end
 
     # Whether the newest prices are all of one day, or all stay on the last closes.
@@ -58,7 +52,7 @@ module GroupReturns
     # With a price on its way, the page keeps the figures it shows until it comes. An asset that isn't followed
     # goes back to its close: it may have been the day before.
     def known?(symbol) = known_symbols.include?(symbol) || @list.symbols.exclude?(symbol)
-    def complete? = known_symbols.size == @list.symbols.size
+    def leaves_rows? = false
 
     private
 

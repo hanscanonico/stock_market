@@ -1,18 +1,19 @@
-<%# locals: (rows:, value_label:, noted:) %>
-<%# The block writes the value of a row. %>
+<%# locals: (rows:, value_label:, header: nil) %>
+<%# The block writes the value of a row. An answer that redraws the prices alone finds their +header+ by its id. %>
+<% shared = shared_state(rows.map(&:live)) %>
 <div class="assets-table-container instrument-list">
   <table class="assets-table">
     <thead>
       <tr>
         <th scope="col"><%= t("assets.index.table.name") %></th>
         <th scope="col" class="screen-value"><%= value_label %></th>
-        <%= price_header(noted) %>
+        <%= price_header(shared, id: header) %>
         <th scope="col" class="asset-table-change"><%= t("assets.index.table.day") %></th>
       </tr>
     </thead>
     <tbody>
       <% rows.each do |row| %>
-        <%= render "screeners/match_row", live: row.live, value: yield(row), noted: noted %>
+        <%= render "screeners/match_row", live: row.live, value: yield(row), shared: shared %>
       <% end %>
     </tbody>
   </table>

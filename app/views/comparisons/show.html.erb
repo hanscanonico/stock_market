@@ -8,8 +8,9 @@
   <%= comparison_answer(@page) %>
 
   <div class="compare-columns mt-6">
-    <% noted = @page.price_list.common_close %>
-    <%= tag.div(class: "article-table-wrap", **live_list_attributes(@page.price_list, noted: noted)) do %>
+    <% prices = @page.price_list.prices %>
+    <% shared = shared_state(prices) %>
+    <%= tag.div(class: "article-table-wrap", **live_list_attributes(@page.price_list)) do %>
       <table class="article-table compare-table" aria-label="<%= t("compare.show.table", **@page.heading_values, date: l(@page.end_date, format: :session)) %>">
         <thead>
           <tr>
@@ -21,14 +22,14 @@
         </thead>
         <tbody>
           <tr>
-            <th scope="row"><%= t("compare.show.price") %> <%= close_date_tag(noted) %></th>
-            <% @page.price_list.prices.each do |live| %>
-              <td id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live, noted: noted %></td>
+            <th scope="row"><%= t("compare.show.price") %> <%= header_state_tag(shared) %></th>
+            <% prices.each do |live| %>
+              <td id="<%= dom_id(live.asset, :live_price) %>"><%= render "live_quotes/row_price", live: live, shared: shared %></td>
             <% end %>
           </tr>
           <tr>
             <th scope="row"><%= t("compare.show.since") %></th>
-            <% @page.price_list.prices.each do |live| %>
+            <% prices.each do |live| %>
               <td class="asset-table-change" id="<%= dom_id(live.asset, :live_change) %>"><%= render "live_quotes/row_change", live: live %></td>
             <% end %>
           </tr>

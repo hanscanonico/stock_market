@@ -2,6 +2,8 @@
 
 module YearlyRuns
   class IndexPage
+    include LiveQuotes::ListedRows
+
     # The French stocks have no run as long as the US ones.
     LISTED_FROM = { us: 7, cac40: 5 }.freeze
 
@@ -36,8 +38,6 @@ module YearlyRuns
       rows = closes.flat_map(&:rows)
       @now = (GroupReturns::PricesNow.build(rows: rows, session_date: first_date) if closes.any?(&:year_under_way))
     end
-
-    def common_close(group) = now ? now.common_close(group.rows) : group.result.date
 
     private
 

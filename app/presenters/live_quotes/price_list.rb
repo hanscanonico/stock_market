@@ -37,20 +37,21 @@ module LiveQuotes
 
     def price_of(asset) = prices.find { |price| price.asset == asset }
 
-    def common_close
-      return @common_close if defined?(@common_close)
-
-      @common_close = self.class.shared_by_most(prices.map(&:closed_on))
-    end
-
     def stale_symbols = followed.select { it.stale? || (day_followed? && it.undrawn?) }.map { it.asset.symbol }
     def undrawn? = day_followed? && followed.any?(&:undrawn?)
 
     # While a quote is on its way, rows without one are left out: the page keeps what it shows until it comes.
     def known_prices
-      awaited, known = followed.partition(&:quote_awaited?)
-      Board.expected?(*awaited.map { |price| price.asset.symbol }) ? known : followed
+      @known_prices ||= begin
+        awaited, known = followed.partition(&:quote_awaited?)
+        Board.expected?(*awaited.map { |price| price.asset.symbol }) ? known : followed
+      end
     end
+
+    def complete? = known_prices.size == followed.size
+
+    # Whether its page may have more rows, which the answers leave as they are.
+    def leaves_rows? = prices.size >= MOST
 
     def next_update
       return InstrumentPrice::WHEN_AWAITED if Board.expected?(*stale_symbols)

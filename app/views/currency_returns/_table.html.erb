@@ -1,17 +1,17 @@
-<% noted = page.common_close %>
+<% shared = shared_state(page.prices_of(page.rows)) %>
 <div class="assets-table-container instrument-list group-returns mt-4">
   <table class="assets-table">
     <thead>
       <tr>
         <th scope="col" class="instrument-name"><%= t("assets.index.table.name") %></th>
-        <%= price_header(noted) %>
+        <%= price_header(shared) %>
         <% page.class::PERIODS.each do |period| %>
           <%= group_period_header(period, page) %>
         <% end %>
       </tr>
     </thead>
     <tbody id="currency_rows">
-      <%= render partial: "currency_returns/row", collection: page.rows, as: :row, locals: { page: page, noted: noted } %>
+      <%= render partial: "currency_returns/row", collection: page.rows, as: :row, locals: { page: page, shared: shared } %>
     </tbody>
   </table>
 </div>

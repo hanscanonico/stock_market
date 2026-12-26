@@ -32,6 +32,8 @@ module Markets
       @now = (PricesNow.new(groups: closes, period: period) if LiveQuotes::Board.enabled? && !finished?)
     end
 
+    def prices_of(group) = now ? group.rows.map { |row| now.listed(row) } : []
+
     # The dates most groups share: crypto trades every day, so it can stand a day apart.
     def dates
       @dates ||= closes.map(&:dates).tally.max_by { |_dates, count| count }.first

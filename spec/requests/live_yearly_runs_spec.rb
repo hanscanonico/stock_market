@@ -31,7 +31,8 @@ RSpec.describe "Stocks up every year at current prices" do
     publish(live_quote("CTAS", price: 126.0, previous_close: 120.0), live_quote("TJX", price: 102.0, previous_close: 95.0))
     get "/stocks-up-every-year"
 
-    expect(rows).to eq([["$126.00 Live", "+26.0%"], ["$102.00 Live", "+2.0%"]])
+    expect(price_headers("#us")).to eq(["Price Live"])
+    expect(rows).to eq([["$126.00", "+26.0%"], ["$102.00", "+2.0%"]])
     expect(html.at_css("#live_yearly_runs")["data-live-quotes-url-value"]).to eq("/live-markets/stocks-up-every-year")
     expect(html.at_css("#live_yearly_runs").text.scan("On the day a dividend comes off a price").size).to eq(1)
   end
@@ -42,7 +43,7 @@ RSpec.describe "Stocks up every year at current prices" do
 
     stream = html.css("turbo-stream").sole
     expect(stream.to_h).to include("action" => "update", "method" => "morph", "target" => "live_yearly_runs")
-    expect(rows(Nokogiri::HTML5.fragment(stream.at_css("template").inner_html)).last).to eq(["$102.00 Live", "+2.0%"])
+    expect(rows(Nokogiri::HTML5.fragment(stream.at_css("template").inner_html)).last).to eq(["$102.00", "+2.0%"])
     expect(response.headers["X-Next-Update"].to_i).to be_positive
   end
 
@@ -78,6 +79,18 @@ RSpec.describe "Stocks up every year at current prices" do
 
     expect([price_headers("#us"), price_headers("#cac40")]).to eq([["Price Close Dec 22"], ["Price Close Dec 23"]])
     expect(rows.map(&:first)).to eq(["$120.00", "$95.00"])
+  end
+
+  it "gives the close of Paris its own day while New York trades", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 23, 18)
+    seed("OR.PA", 120, on: Date.new(2026, 12, 23), currency: "EUR")
+    publish(live_quote("CTAS", price: 126.0, previous_close: 120.0), live_quote("TJX", price: 102.0, previous_close: 95.0),
+            live_quote("OR.PA", price: 120.0, zone: "Europe/Paris", at: Time.utc(2026, 12, 23, 16, 35),
+                                opens_at: Time.utc(2026, 12, 23, 8), closes_at: Time.utc(2026, 12, 23, 16, 30)))
+    get "/stocks-up-every-year"
+
+    expect([price_headers("#us"), price_headers("#cac40")]).to eq([["Price Live"], ["Price Close Dec 23"]])
+    expect(html.css("#cac40 tbody td:first-of-type").map { it.text.squish }).to eq(["€120.00"])
   end
 
   it "asks for the prices as a browser opens the page" do

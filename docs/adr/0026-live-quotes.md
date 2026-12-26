@@ -165,9 +165,11 @@ many requests could get the server refused.
 - **Lists show it too**, on the day of the trade, where a row can say the date of its close. A list's request holds the
   current price without its trades at any hour, so it costs none more. Pages about alerts and the simulator
   leave it out: their figures only follow the session.
-- **A list gives the day of its closes once**, in the header of its prices: the day that more than half of them closed
-  on. Only the rows of another day say theirs. Where answers redraw rows one by one and can leave some out, an open
-  page keeps the header it was served with, and sends its day back in `noted` for the rows that move on to say so.
+- **A list says once what its prices share**, in their header: "Live", "Delayed", or the day that more than half of them
+  closed on. A row only says what differs. The header changes with the rows, so an answer that leaves some out, their
+  prices on the way, leaves it alone too. An open page sends what its header says in `shared`, and the rows drawn
+  meanwhile say what it doesn't. A header above more rows than an answer covers keeps the day it gives, as the last
+  ones rely on it.
 - **The S&P 500, Nasdaq 100, Dow Jones and Russell 2000 show the change of their futures** while New York is
   closed. One request holds all four, once a minute at most, among those of the lists and never at the weekend, from
   Friday 5 p.m. to Sunday 6 p.m. in New York. The change starts from the

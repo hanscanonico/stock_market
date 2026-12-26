@@ -34,28 +34,27 @@ RSpec.describe "Markets today" do
     cells(Nokogiri::HTML5.fragment("<table>#{html.at_css("turbo-stream[target=#{group}_rows] template").inner_html}</table>").css("tr"))
   end
 
-  it "gives each market its current price, or its last close with its date above", :aggregate_failures do
+  it "gives each market its current price or its last close, and says which above", :aggregate_failures do
     publish(live_quote("^GSPC", price: 102.5), live_quote("GC=F", price: 97.0, at: 10.minutes.ago),
             live_quote("^TNX", price: 5.02, previous_close: 5.01))
     get "/markets-today"
 
     expect(html.css("main h2").map(&:text)).to eq(["US indexes", "S&P 500 sectors", "Indexes outside the US", "Treasury yields", "Commodities", "The dollar", "Crypto"])
-    expect(rows("us_indexes")).to eq([["S&P 500 ^GSPC", "102.50 Live", "▲ +2.50%"]])
-    expect(price_headers("#us_indexes")).to eq(["Price"])
-    expect(price_headers("#world")).to eq(["Price Close Dec 22"])
+    expect(%w[us_indexes world commodities].flat_map { |group| price_headers("##{group}") }).to eq(["Price Live", "Price Close Dec 22", "Price Delayed"])
+    expect(rows("us_indexes")).to eq([["S&P 500 ^GSPC", "102.50", "▲ +2.50%"]])
     expect(rows("world")).to eq([["FTSE 100, London ^FTSE", "100.00", "▲ +1.50%"]])
-    expect(rows("commodities")).to eq([["Gold GC=F", "$97.00 Delayed", "▼ -3.00%"]])
-    expect(rows("yields")).to eq([["10 years ^TNX", "5.02% Live", "▲ +0.01 pt"]])
+    expect(rows("commodities")).to eq([["Gold GC=F", "$97.00", "▼ -3.00%"]])
+    expect(rows("yields")).to eq([["10 years ^TNX", "5.02%", "▲ +0.01 pt"]])
     expect(html.text).to include("Prices follow the markets while they are open.")
   end
 
-  it "dates the rows of an open page that don't close on the day above their group", :aggregate_failures do
-    get "/markets-today"
-    address = html.at_css("#live_list")["data-live-quotes-url-value"]
-    publish(live_quote("^FTSE", price: 101.0, at: 2.hours.ago, opens_at: 8.hours.ago, closes_at: 2.hours.ago), asked: symbols)
+  it "says above each group of an open page what its prices have become, and in a row what it doesn't share", :aggregate_failures do
+    publish(live_quote("XLK", price: 97.0), live_quote("XLU", price: 100.4),
+            live_quote("^FTSE", price: 101.0, at: 2.hours.ago, opens_at: 8.hours.ago, closes_at: 2.hours.ago), asked: symbols)
 
-    expect(refreshed("sectors", address).map(&:second)).to eq(["$100.00"] * 3)
-    expect(refreshed("world", address).map(&:second)).to eq(["101.00 Close Dec 23"])
+    expect(refreshed("sectors").map(&:second)).to eq(["$100.00 Close Dec 22", "$100.40", "$97.00"])
+    expect(refreshed("world").map(&:second)).to eq(["101.00"])
+    expect(html.css("[target=sectors_state] template, [target=world_state] template").map { it.text.squish }).to eq(["Live", "Close Dec 23"])
   end
 
   it "gives no direction to a change too small to be written, nor to its line", :aggregate_failures do
@@ -63,7 +62,7 @@ RSpec.describe "Markets today" do
     publish(live_quote("^TNX", price: 4.997, previous_close: 5.0, points: drawn))
     get "/markets-today"
 
-    expect(rows("yields")).to eq([["10 years ^TNX", "5.00% Live", "0.00 pt"]])
+    expect(rows("yields")).to eq([["10 years ^TNX", "5.00%", "0.00 pt"]])
     expect(html.at_css("#yields .asset-table-change .unchanged")).to be_present
     expect(html.at_css("#yields .day-chart-line")["class"]).to eq("day-chart-line is-unchanged")
   end
@@ -129,14 +128,14 @@ RSpec.describe "Markets today" do
     expect(rows("sectors").map(&:first)).to eq(["Technology XLK", "Utilities XLU", "Energy XLE"])
 
     publish(live_quote("XLK", price: 97.0), live_quote("XLU", price: 100.4), live_quote("XLE", price: 103.0))
-    expect(refreshed("sectors")).to eq([["Energy XLE", "$103.00 Live", "▲ +3.00%"], ["Utilities XLU", "$100.40 Live", "▲ +0.40%"],
-                                        ["Technology XLK", "$97.00 Live", "▼ -3.00%"]])
+    expect(refreshed("sectors")).to eq([["Energy XLE", "$103.00", "▲ +3.00%"], ["Utilities XLU", "$100.40", "▲ +0.40%"],
+                                        ["Technology XLK", "$97.00", "▼ -3.00%"]])
     expect(response.headers).to include("X-Next-Update" => "1", "X-Robots-Tag" => "noindex")
   end
 
   it "leaves the rows of a group as they are while one of its prices is on its way", :aggregate_failures do
     publish(live_quote("XLK", price: 97.0), live_quote("XLU", price: 100.4), live_quote("BTC-USD", price: 104.0))
-    expect(refreshed_groups).to eq(%w[crypto_rows])
+    expect(refreshed_groups).to eq(%w[crypto_state crypto_rows])
     expect(response.headers).to include("X-Next-Update" => "1")
 
     publish(live_quote("XLE", price: 103.0))
@@ -159,20 +158,12 @@ RSpec.describe "Markets today" do
   it "follows all of them with one address, which updates parts of the page", :aggregate_failures do
     publish(live_quote("^GSPC", price: 102.5), live_quote("BTC-USD", price: 104.0))
     get "/markets-today"
-    address = html.at_css("#live_list")["data-live-quotes-url-value"]
+    address = followed_address
     ids = html.css("[id]").pluck("id")
     get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
 
     expect(html.css("turbo-stream").pluck("target")).to be_present.and all(be_in(ids))
     expect(RefreshLiveQuotesJob).to have_been_enqueued.with(match_array(symbols - %w[^GSPC BTC-USD]), day: true).once
-  end
-
-  it "reads no day from an address that someone changed", :aggregate_failures do
-    publish(live_quote("^GSPC", price: 102.5), asked: symbols)
-
-    %w[noted[]=x noted=x noted[world][]=x].each do |noted|
-      expect(refreshed("world", "/live-current-markets?#{noted}").map(&:second)).to eq(["100.00 Close Dec 22"]), noted
-    end
   end
 
   it "speaks French", :aggregate_failures do

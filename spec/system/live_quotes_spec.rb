@@ -285,12 +285,49 @@ RSpec.describe "Live quotes", :js do
     create(:stock, symbol: "MSFT", name: "Microsoft", currency: "USD", current_price: 200, current_price_date: 2.days.ago.to_date)
     visit instruments_path
     expect(page).to have_css(".asset-table-row", text: "$100.00")
-    expect(page).to have_css("th.asset-table-price", text: "Price Close").and have_no_css("td .asset-table-price-date")
+    expect(page).to have_css("th.asset-table-price", text: "Price\nClose").and have_no_css("td .asset-table-price-date")
 
     publish(live_quote("AAPL", price: 102.5), asked: %w[AAPL MSFT])
     come_back_to_the_page
     expect(page).to have_css(".asset-table-row", text: "$102.50\nLive").and have_css(".asset-table-change", text: "+2.50%")
-    expect(page).to have_css(".asset-table-row", text: "$200.00").and have_css("td .asset-table-price-date", count: 1)
+    expect(page).to have_css(".asset-table-row", text: /\$200\.00\nClose/).and have_css("th.asset-table-price", exact_text: "Price")
+  end
+
+  it "says once above a list what its prices share, for the rows of the next answers too", :aggregate_failures do
+    %w[MSFT NVDA].each { |symbol| create(:stock, symbol: symbol, currency: "USD", current_price: 200, current_price_date: 1.day.ago.to_date) }
+    visit instruments_path
+    expect(page).to have_css("th.asset-table-price", text: "Price\nClose")
+
+    publish(live_quote("AAPL"), live_quote("MSFT"), live_quote("NVDA", price: 205.0))
+    come_back_to_the_page
+    expect(page).to have_css("thead .is-live", exact_text: "Live").and have_css("td", text: "$205.00").and have_no_css("td .asset-table-price-date")
+
+    Rails.cache.clear
+    publish(live_quote("NVDA", price: 206.0))
+    come_back_to_the_page
+    expect(page).to have_css("td", text: "$206.00").and have_no_css("td .asset-table-price-date").and have_css("thead .is-live")
+  end
+
+  { 1400 => "x, y", 390 => "y" }.each do |width, place|
+    it "leaves a list in place as its prices close one after the other, on a screen of #{width} px", :aggregate_failures do
+      cells = "[...document.querySelectorAll('.assets-table :is(th, td)')].map(cell => cell.getBoundingClientRect())"
+      places = -> { page.evaluate_script("#{cells}.map(({ x, y }) => [#{place}])") }
+      create(:stock, symbol: "MSFT", currency: "USD", current_price: 100, current_price_date: 2.days.ago.to_date)
+      publish(live_quote("AAPL"), live_quote("MSFT"))
+      emulate_width(width)
+      visit instruments_path
+      expect(page).to have_css("thead .is-live")
+      while_open = places.call
+
+      headers = { "AAPL" => "Price", "MSFT" => "Price\nClose Dec 23" }
+      headers.each do |symbol, header|
+        travel 1.minute
+        publish(live_quote(symbol, closes_at: Time.current))
+        come_back_to_the_page
+        expect(page).to have_css("th.asset-table-price", exact_text: header)
+        expect(places.call).to eq(while_open)
+      end
+    end
   end
 
   it "shows the last trade outside the session in a list, on a 320 px phone too", :aggregate_failures do

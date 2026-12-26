@@ -14,6 +14,7 @@
         <%= screen_results_note(results, scan.list, scan.values_now) %>
         <span id="new_matches_link"><%= new_matches_link(scan.new_matches, text: "new_matches.scan.link") %></span>
       </p>
+      <% shared = shared_state(scan.list.prices) %>
       <div class="assets-table-container instrument-list">
         <table class="assets-table">
           <thead>
@@ -27,14 +28,14 @@
               <%= sorted_heading(screener, "value", class: "screen-value") { sort_header_link(t("screener.results.table.value"), "value", screener) } %>
               <%= sorted_heading(screener, "current_price", class: "asset-table-price") do %>
                 <%= sort_header_link(t("screener.results.table.price"), "current_price", screener) %>
-                <%= close_date_tag(scan.list.common_close) %>
+                <%= header_state_tag(shared) %>
               <% end %>
               <th scope="col" class="asset-table-change"><%= t("assets.index.table.day") %></th>
             </tr>
           </thead>
           <tbody>
             <% screener.priced_results(results, scan.list).each do |match, live| %>
-              <%= render "screeners/match_row", live: live, value: match_value(match, scan.values_now), noted: scan.list.common_close %>
+              <%= render "screeners/match_row", live: live, value: match_value(match, scan.values_now), shared: shared %>
             <% end %>
           </tbody>
         </table>

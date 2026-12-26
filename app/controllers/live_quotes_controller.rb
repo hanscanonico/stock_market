@@ -14,8 +14,6 @@ class LiveQuotesController < ApplicationController
                   .index_by { |page| page::STUDY }.freeze
   GROUPS = [Cac40Stocks::IndexPage, Sectors::IndexPage, LargestEtfs::IndexPage].index_by { |page| page::GROUP }.freeze
 
-  helper_method :noted_close
-
   before_action { head :not_found unless LiveQuotes::Board.enabled? }
   before_action :members_only, only: %i[alerts alert_preview]
 
@@ -39,7 +37,7 @@ class LiveQuotesController < ApplicationController
   end
 
   def markets
-    @markets = LiveQuotes::Markets.build(paused: helpers.prices_paused?)
+    @markets = LiveQuotes::Markets.build
     answer_with(@markets)
   end
 
@@ -179,11 +177,6 @@ class LiveQuotesController < ApplicationController
   end
 
   private
-
-  # The day that the open page gives in the header of its prices, or in that of +group+.
-  def noted_close(group = nil)
-    group ? params.permit(noted: {}).dig(:noted, group.to_s) : params.permit(:noted)[:noted]
-  end
 
   # Those that went off lately may still be waiting on the page.
   def read_price_alerts(assets)

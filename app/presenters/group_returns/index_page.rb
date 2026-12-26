@@ -4,6 +4,7 @@ module GroupReturns
   # A list of assets ranked by return. A page names its list with `members`: SYMBOLS and CHECKED_ON.
   class IndexPage
     include Assets::NameLines
+    include LiveQuotes::ListedRows
 
     # Decimals shown for each period: over many years a tenth of a percent says nothing.
     PRECISIONS = { year_to_date: 1, year: 1, five_years: 0, ten_years: 0 }.freeze
@@ -16,6 +17,7 @@ module GroupReturns
     end
 
     delegate :session_date, to: :result
+    delegate :complete?, :leaves_rows?, to: :now
 
     def initialize(period:)
       @period = period
@@ -30,7 +32,7 @@ module GroupReturns
 
     def rows = ranked(member_rows)
 
-    def common_close = now ? now.common_close(rows) : session_date
+    def prices = prices_of(rows)
 
     def compared = changes.size
 

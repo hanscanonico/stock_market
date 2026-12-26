@@ -51,6 +51,9 @@ RSpec.describe "Live markets" do
       expect(moment["datetime"]).to eq("2026-12-23T15:15:00-05:00")
       expect(moment["title"].squish).to eq("Dec 23, 2026, 3:15 PM in New York")
     end
+
+    get "/instruments?search=GSPC"
+    expect(response.parsed_body.at_css("td.asset-table-price [data-price]")["title"].squish).to eq("Dec 23, 2026, 3:15 PM in New York")
   end
 
   it "puts Paris first in French" do
@@ -60,7 +63,7 @@ RSpec.describe "Live markets" do
   end
 
   describe "the state of the prices" do
-    def states = response.parsed_body.css(".live-quote-status:not(.visually-hidden)").map { it.text.squish }
+    def states = response.parsed_body.css(".market-strip-item .live-quote-status:not(.visually-hidden)").map { it.text.squish }
     def shared = response.parsed_body.at_css(".market-strip-line").text.squish
 
     it "is given once for those that share it, and beside each of the others", :aggregate_failures do
@@ -68,7 +71,7 @@ RSpec.describe "Live markets" do
       strip
 
       expect(shared).to eq("Close Dec 22 All markets Pause updates")
-      expect(states).to eq(["Live", "Close Dec 22"])
+      expect(states).to eq(["Live"])
     end
 
     it "is given once during the session too", :aggregate_failures do
@@ -76,7 +79,7 @@ RSpec.describe "Live markets" do
       strip
 
       expect(shared).to start_with("Live All markets")
-      expect(states).to eq(%w[Delayed Live])
+      expect(states).to eq(["Delayed"])
     end
 
     it "is given once to a reader who paused the updates, for live and delayed prices alike", :aggregate_failures do
@@ -84,7 +87,7 @@ RSpec.describe "Live markets" do
       get "/live-markets", headers: { "Accept" => "text/vnd.turbo-stream.html", "X-Prices-Paused" => "1" }
 
       expect(shared).to eq("Paused All markets Resume updates")
-      expect(states).to eq(["Close Dec 23", "Close Dec 23", "Paused"])
+      expect(states).to eq(["Close Dec 23", "Close Dec 23"])
     end
 
     it "stays with each price for screen readers, which skip the shared one", :aggregate_failures do

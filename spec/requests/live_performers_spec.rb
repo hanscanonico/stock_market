@@ -45,8 +45,8 @@ RSpec.describe "The best and worst performing stocks at current prices" do
             live_quote("NKE", price: 66.0, previous_close: 60.0))
     get "/best-performing-stocks"
 
-    expect(section("year-to-date")).to eq([["$120.00 Live", "▲ +20.0%"], ["$143.00 Live", "▲ +43.0%"],
-                                           ["$66.00 Live", "▼ -34.0%"]])
+    expect(price_headers("#year-to-date")).to eq(["Price Live"] * 2)
+    expect(section("year-to-date")).to eq([["$120.00", "▲ +20.0%"], ["$143.00", "▲ +43.0%"], ["$66.00", "▼ -34.0%"]])
     expect(section("month")).to eq(section("year-to-date"))
     expect(html.at_css("main").text.squish).to include(
       "Prices follow the markets while they are open. The order is that of the close of Dec 22, 2026."
@@ -84,7 +84,8 @@ RSpec.describe "The best and worst performing stocks at current prices" do
             live_quote("NKE", price: 66.0, previous_close: 60.0))
     refresh("/fr/live-markets/best-performing-stocks")
 
-    expect(rows(refreshed.at_css("#year")).first).to eq(["120,00 $ En direct", "▲ +20,0 %"])
+    expect(refreshed.css("#year .asset-table-price-date").map { it.text.squish }).to eq(["En direct"] * 2)
+    expect(rows(refreshed.at_css("#year")).first).to eq(["120,00 $", "▲ +20,0 %"])
     expect(refreshed.at_css(".list-notes").text).to include("L'ordre est celui de la clôture du 22 décembre 2026.")
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued

@@ -27,7 +27,7 @@ module Arena
     end
 
     # Whether the page should keep what it shows until these prices come.
-    def awaited? = @list.known_prices.size < symbols.size
+    def awaited? = !@list.complete?
 
     def checked = @checked ||= @positions.select { |position| new_price_for?(position) }
     def trades = @trades ||= checked.select { |position| trades?(position) }

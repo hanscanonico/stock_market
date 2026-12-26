@@ -5,6 +5,10 @@
   max-width: 0;
 }
 
+.instrument-list {
+  --small-line: calc(var(--line-height-normal) * var(--font-size-xs));
+}
+
 /* One to three figures leave the name the rest, and stay close to it. */
 .instrument-list-narrow {
   max-width: 45rem;
@@ -40,14 +44,22 @@
   white-space: nowrap;
 }
 
-/* The day of the prices, beside their title. */
 .instrument-list thead th { vertical-align: top; }
 
-.instrument-list thead .asset-table-price-date {
-  display: inline;
+/* The state of most prices has a line of its own, kept while they share none: no row or column moves as it changes. */
+.instrument-list thead data {
+  display: block;
+  min-height: var(--small-line);
+}
+
+/* As wide as the longest state, but on phones, where the name needs the room. */
+@media (width > 40em) {
+  .instrument-list thead data { min-width: 7.5em; }
+}
+
+.instrument-list thead .asset-table-price-date:not(.is-live) {
   color: inherit;
   font-weight: var(--font-weight-normal);
-  white-space: nowrap;
 }
 
 .asset-table-year .day-line {
@@ -80,8 +92,6 @@ td.asset-table-year > span {
 
 /* The figures leave the name all the room they don't need. */
 @media (max-width: 68.75em) {
-  .instrument-list thead .asset-table-price-date { display: block; }
-
   .instrument-name {
     width: 100%;
   }
@@ -143,6 +153,8 @@ td.asset-table-year > span {
     white-space: normal;
   }
 
+  .instrument-list thead .screen-value ~ .asset-table-price data { min-height: calc(2 * var(--small-line)); }
+
   .instrument-list .assets-table :is(th, td) {
     padding: var(--space-2) 0 var(--space-2) var(--space-2);
   }
@@ -179,10 +191,12 @@ td.asset-table-year > span {
 
   .instrument-list thead .asset-table-price-date { white-space: normal; }
 
+  .instrument-list:not(.group-returns) thead data { min-height: calc(2 * var(--small-line)); }
+
   /* Three lines, as a price above its close in two: the row keeps its height once the price is live. */
   .instrument-list .market-day {
     align-content: center;
-    min-height: calc(3 * var(--line-height-normal) * var(--font-size-xs));
+    min-height: calc(3 * var(--small-line));
   }
 
   :lang(fr) .instrument-list :is(.asset-table-price, .asset-table-return, .asset-table-change span) {

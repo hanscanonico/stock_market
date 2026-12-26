@@ -6,7 +6,6 @@ module Screeners
 
     delegate :key, :criteria_params, to: :screen
     delegate :session_date, to: :@result
-    delegate :common_close, to: :list
 
     attr_reader :screen
 
