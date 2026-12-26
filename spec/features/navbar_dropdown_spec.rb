@@ -116,5 +116,13 @@ RSpec.describe "Navbar Dropdown", :js do
       expect(page).to have_link(I18n.t("nav.account"))
       expect(page).to have_button(I18n.t("nav.sign_out"))
     end
+
+    it "keeps its entries within its own edges" do
+      visit root_path
+      find(".navbar-dropdown-trigger").click
+      menu = find(".navbar-dropdown-menu").rect
+
+      expect(all(".navbar-dropdown-item").map { |entry| entry.rect.x + entry.rect.width }).to all(be <= menu.x + menu.width)
+    end
   end
 end

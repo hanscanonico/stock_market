@@ -210,6 +210,7 @@
 
 .navbar-dropdown-item {
   display: block;
+  box-sizing: border-box;
   padding: var(--space-2) var(--space-4);
   color: var(--ink-secondary);
   text-decoration: none;

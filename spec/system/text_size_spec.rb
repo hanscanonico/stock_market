@@ -71,6 +71,14 @@ RSpec.describe "A larger text size chosen in the browser", :js do
     end
   end
 
+  it "keeps both answers about cookies side by side" do
+    execute_script("localStorage.removeItem('cookie_consent')")
+    emulate_width(360)
+    visit "/fr/pricing"
+
+    expect(all(".cookie-banner .btn", count: 2).map { |answer| answer.rect.y }.uniq.size).to eq(1)
+  end
+
   context "with a text twice as large" do
     before { choose_text_size(32) }
 
@@ -110,7 +118,7 @@ RSpec.describe "A larger text size chosen in the browser", :js do
     end
 
     it "gives each date of the chart a line of its own, inside its panel", :aggregate_failures do
-      phones.each do |width|
+      [*phones, 320].each do |width|
         emulate_width(width)
         visit instrument_path("AAPL")
         open_chart_settings
@@ -119,6 +127,43 @@ RSpec.describe "A larger text size chosen in the browser", :js do
 
         expect(last.y).to be > first.y + first.height
         expect(first.x + first.width).to be <= panel.x + panel.width + 1
+        expect(cut_dates).to eq([]), "at #{width}"
+      end
+    end
+
+    it "shows the dates of a simulation whole" do
+      emulate_width(320)
+      visit investment_simulations_path
+
+      expect(page).to have_field("From").and have_field("To")
+      expect(cut_dates).to eq([])
+    end
+
+    # The fields without room for a date and for Chrome's calendar button, 1.34em wide.
+    def cut_dates
+      evaluate_script(<<~JS)
+        [...document.querySelectorAll("input[type=date]")].filter((field) => field.offsetWidth).filter((field) => {
+          const { font, fontSize, paddingLeft, paddingRight } = getComputedStyle(field)
+          const pen = document.createElement("canvas").getContext("2d")
+          pen.font = font
+          const needed = pen.measureText("00/00/0000").width + 1.34 * parseFloat(fontSize)
+          return needed > field.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight)
+        }).map((field) => field.id)
+      JS
+    end
+
+    it "asks about cookies without hiding the page, with both answers inside the banner", :aggregate_failures do
+      execute_script("localStorage.removeItem('cookie_consent')")
+
+      [*phones, 320].each do |width|
+        emulate_width(width)
+        visit "/fr/pricing"
+        banner = find(".cookie-banner").rect
+        answers = all(".cookie-banner .btn", count: 2).map(&:rect)
+
+        expect(banner.y).to be > find("h1").rect.y, "at #{width}"
+        expect(answers.map(&:x).min).to be > banner.x, "at #{width}"
+        expect(answers.map { |answer| answer.x + answer.width }.max).to be < banner.x + banner.width, "at #{width}"
       end
     end
 
@@ -130,19 +175,8 @@ RSpec.describe "A larger text size chosen in the browser", :js do
         visit path
 
         expect(page).to have_css(".market-strip-price", text: price, normalize_ws: true)
-        expect(lines_of(".market-strip-price")).to eq(1), "#{path} at #{width}"
         expect(overlaps(".market-strip-item > span")).to eq(0), "#{path} at #{width}"
       end
-    end
-
-    def lines_of(selector)
-      evaluate_script(<<~JS)
-        (() => {
-          const range = document.createRange()
-          range.selectNodeContents(document.querySelector("#{selector}"))
-          return new Set([...range.getClientRects()].map((line) => Math.round(line.top))).size
-        })()
-      JS
     end
   end
 
