@@ -35,7 +35,10 @@ RSpec.describe "The keyboard focus after a form is sent", :js do
 
   it "goes from Calculate to the way on after a guest's last simulation of the day" do
     visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: 30.days.ago.to_date)
-    4.times { wait_for_turbo { find_button("Calculate").send_keys(:enter) } }
+    [200, 300, 400, 500].each do |amount|
+      fill_in "amount", with: amount
+      wait_for_turbo { find_button("Calculate").send_keys(:enter) }
+    end
 
     expect(page).to have_link("Sign up to run as many as you like", focused: true)
   end

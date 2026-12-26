@@ -7,9 +7,9 @@ module ErrorsHelper
   end
 
   # The answer to a form that Turbo sent: the page stays as it is, with what was typed.
-  def error_message_stream(message)
-    turbo_stream.update("toast_container", partial: "shared/toast", locals: { message:, type: "error", lasting: true })
-  end
+  def error_message_stream(message) = turbo_stream.update("toast_container", error_toast(message))
+
+  def error_toast(message) = render("shared/toast", message:, type: "error", lasting: true)
 
   # Where messages go on a page drawn for the account signed in now, or drawn for a guest like now.
   def messages_of_this_reader = "#toast_container[data-account='#{current_user&.id}']"

@@ -11,7 +11,9 @@
     <% end %>
   </div>
 
-  <%= turbo_frame_tag "price_alert_asset", class: "alert-form-preview", data: { chosen_asset_target: "frame" } do %>
+  <%= turbo_frame_tag "price_alert_asset", class: "alert-form-preview", data: {
+        chosen_asset_target: "frame", action: "turbo:frame-missing->chosen-asset#clear turbo:fetch-request-error->chosen-asset#clear"
+      } do %>
     <% if (live = list.prices.first) %>
       <%= tag.div(class: "text-sm", **live_list_attributes(list, url: live_prices_path(price_list_options(list).merge(levels: true)))) do %>
         <%= render "shared/alert_asset", live: live %>

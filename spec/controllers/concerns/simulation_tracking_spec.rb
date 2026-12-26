@@ -24,10 +24,7 @@ RSpec.describe SimulationTracking do
     end
 
     it "returns count from cookie" do
-      cookies[:investment_simulation_count] = {
-        count: 3,
-        date: Date.current.to_s
-      }.to_json
+      cookies[:investment_simulation_count] = simulations_cookie(3)
 
       get :index
       expect(controller.simulation_count).to eq(3)
@@ -35,10 +32,7 @@ RSpec.describe SimulationTracking do
 
     context "when cookie date is different from today" do
       it "returns 0" do
-        cookies[:investment_simulation_count] = {
-          count: 5,
-          date: Date.yesterday.to_s
-        }.to_json
+        cookies[:investment_simulation_count] = simulations_cookie(5, on: Date.yesterday)
 
         get :index
         expect(controller.simulation_count).to eq(0)
@@ -59,10 +53,7 @@ RSpec.describe SimulationTracking do
     context "when user is anonymous" do
       context "when count is below limit" do
         it "returns false" do
-          cookies[:investment_simulation_count] = {
-            count: 3,
-            date: Date.current.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(3)
 
           get :index
           expect(controller.simulation_limit_reached?).to be(false)
@@ -71,10 +62,7 @@ RSpec.describe SimulationTracking do
 
       context "when count is at limit" do
         it "returns true" do
-          cookies[:investment_simulation_count] = {
-            count: 5,
-            date: Date.current.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(5)
 
           get :index
           expect(controller.simulation_limit_reached?).to be(true)
@@ -83,10 +71,7 @@ RSpec.describe SimulationTracking do
 
       context "when count exceeds limit" do
         it "returns true" do
-          cookies[:investment_simulation_count] = {
-            count: 10,
-            date: Date.current.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(10)
 
           get :index
           expect(controller.simulation_limit_reached?).to be(true)
@@ -106,10 +91,7 @@ RSpec.describe SimulationTracking do
     context "when user is anonymous" do
       context "when under limit" do
         it "returns remaining count" do
-          cookies[:investment_simulation_count] = {
-            count: 3,
-            date: Date.current.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(3)
 
           get :index
           expect(controller.remaining_simulations).to eq(2)
@@ -118,10 +100,7 @@ RSpec.describe SimulationTracking do
 
       context "when at limit" do
         it "returns 0" do
-          cookies[:investment_simulation_count] = {
-            count: 5,
-            date: Date.current.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(5)
 
           get :index
           expect(controller.remaining_simulations).to eq(0)
@@ -130,10 +109,7 @@ RSpec.describe SimulationTracking do
 
       context "when over limit" do
         it "returns 0" do
-          cookies[:investment_simulation_count] = {
-            count: 10,
-            date: Date.current.to_s
-          }.to_json
+          cookies[:investment_simulation_count] = simulations_cookie(10)
 
           get :index
           expect(controller.remaining_simulations).to eq(0)

@@ -5,7 +5,7 @@
       <%= form_with(**indicator_form_options(asset, config),
                     class: "flex flex-wrap items-center gap-2",
                     html: { role: "group", aria: { labelledby: indicator_id(config, :name) } },
-                    data: { controller: "auto-submit", action: "change->auto-submit#change" }) do %>
+                    data: { controller: "auto-submit", action: "change->auto-submit#change turbo:submit-end->auto-submit#settle" }) do %>
         <%= hidden_field_tag :start_date, params[:start_date], id: nil if params[:start_date].present? %>
         <%= hidden_field_tag :end_date, params[:end_date], id: nil if params[:end_date].present? %>
         <%= hidden_field_tag :display_currency, params[:display_currency], id: nil if params[:display_currency].present? %>

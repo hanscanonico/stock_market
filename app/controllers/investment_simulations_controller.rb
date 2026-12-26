@@ -18,7 +18,7 @@ class InvestmentSimulationsController < ApplicationController
   def index
     return unless @sim.result
 
-    increment_simulation_count if @sim.asked? && !user_signed_in?
+    count_simulation(@sim.fingerprint) if @sim.asked? && !user_signed_in?
     ask_as_the_page_opens { ask_for_list(@sim.live_prices) }
   end
 
@@ -30,7 +30,7 @@ class InvestmentSimulationsController < ApplicationController
 
   def check_simulation_authorization
     ability = Ability.new(current_user, simulation_count: simulation_count)
-    return if ability.can?(:simulate, :investment)
+    return if ability.can?(:simulate, :investment) || simulation_counted?(@sim.fingerprint)
 
     return_here_after_sign_in
     redirect_to new_user_session_path,

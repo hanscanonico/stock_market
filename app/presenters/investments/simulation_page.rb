@@ -28,6 +28,11 @@ module Investments
     # The example is no simulation of the visitor's: it counts in no limit.
     def asked? = @asked.any?
 
+    # The same for every address that asks for the same simulation.
+    def fingerprint
+      Digest::SHA256.hexdigest([asset&.symbol, comparison_asset&.symbol, *terms.values].to_json).first(8)
+    end
+
     def typed_amount = @params[:amount]
 
     # Nil unless it is one that can be simulated.

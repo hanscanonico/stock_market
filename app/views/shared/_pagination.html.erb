@@ -5,7 +5,8 @@
     <%= render "shared/pager", pagy: pagy, section: section %>
     <%# Turbo loses the section of a form's address. %>
     <%= form_with url: [request.path, section].compact.join("#"), method: :get, class: "pager-size",
-                  data: { turbo_frame: turbo_frame, turbo: (false if section), controller: "auto-submit", action: "change->auto-submit#change" } do |form| %>
+                  data: { turbo_frame: turbo_frame, turbo: (false if section), controller: "auto-submit",
+                          action: "change->auto-submit#change turbo:submit-end->auto-submit#settle" } do |form| %>
       <% list_fields("items").each do |name, value| %>
         <%= hidden_field_tag name, value, id: nil %>
       <% end %>

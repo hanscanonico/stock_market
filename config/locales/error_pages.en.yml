@@ -8,6 +8,8 @@ en:
     in_place:
       failed: "Something went wrong on our side, and the error has been reported to us. Try again in a moment."
       not_found_html: "This no longer exists. <a href=\"%{page}\">Reload the page</a> to see what has changed."
+      offline: "You are offline. Try again once the connection is back."
+      part_failed: "Part of the page could not be loaded. Try again in a moment."
       signed_in_since_html: "You signed in after opening this page, so nothing was changed. <a href=\"%{page}\">Reload the page</a> to go on."
       signed_out_since_html: "You are no longer signed in, so nothing was changed. <a href=\"%{page}\">Reload the page</a> to go on."
       stale_form: "This page had been open for too long, so nothing was sent. Try again now. If this message comes back, allow cookies for this site."

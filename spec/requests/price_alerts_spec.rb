@@ -111,7 +111,7 @@ RSpec.describe "Price alerts" do
 
         expect(response).to have_http_status(:unprocessable_content)
         expect(response.parsed_body.at_css("#price_alert_price_error").text).to start_with(message)
-        expect(response.parsed_body.at_css("[role=alert]")).to be_nil
+        expect(response.parsed_body.at_css("main [role=alert]")).to be_nil
         expect(PriceAlert.count).to eq(0)
       end
     end

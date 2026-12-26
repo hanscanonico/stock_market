@@ -15,7 +15,9 @@
                                  action: "input->quick-search#type focus->quick-search#suggest keydown.down->quick-search#next:prevent " \
                                          "keydown.up->quick-search#previous:prevent keydown.enter->quick-search#follow keydown.esc->quick-search#dismiss" } %>
     <%= turbo_frame_tag "quick_search", target: "_top", hidden: true, class: "quick-search",
-                                        data: { quick_search_target: "suggestions", turbo_prefetch: false, action: "click->quick-search#close" } %>
+                                        data: { quick_search_target: "suggestions", turbo_prefetch: false,
+                                                action: "click->quick-search#close turbo:frame-missing->quick-search#close:prevent:stop " \
+                                                        "turbo:fetch-request-error->quick-search#close:stop" } %>
     <p class="visually-hidden" role="status" data-quick-search-target="status"></p>
   <% end %>
 </div>
