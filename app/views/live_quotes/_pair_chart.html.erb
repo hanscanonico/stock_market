@@ -16,19 +16,22 @@
           <polyline class="day-chart-line" points="<%= line.points %>" />
         <% end %>
       </svg>
+      <ul class="pair-chart-names" style="--across: <%= chart.names_across %>%">
+        <% chart.lines.each do |line| %>
+          <li>
+            <span class="compared-mark" style="--across: <%= line.end_across %>%; --down: <%= line.end_height %>%"></span>
+            <span class="pair-chart-name" style="--down: <%= line.label_height %>%">
+              <%= line.symbol %>
+              <span class="mono <%= change_direction(line.change) %>"><%= signed_change(line.change) %></span>
+            </span>
+          </li>
+        <% end %>
+      </ul>
       <span class="day-chart-mark" data-chart-reading-target="mark"></span>
       <input type="range" class="day-chart-slider" min="0" max="<%= readings.size - 1 %>" value="<%= readings.size - 1 %>"
              aria-label="<%= t("compare.day.read") %>" aria-valuetext="<%= readings.last.last %>" data-chart-reading-target="slider"
              data-action="focus->chart-reading#slide input->chart-reading#slide blur->chart-reading#clear">
     </div>
-    <ul class="pair-chart-names">
-      <% chart.lines.each do |line| %>
-        <li style="--down: <%= line.label_height %>%">
-          <span class="pair-chart-name"><%= line.symbol %></span>
-          <span class="mono <%= change_direction(line.change) %>"><%= signed_change(line.change) %></span>
-        </li>
-      <% end %>
-    </ul>
     <figcaption class="day-chart-caption">
       <span><%= start %></span>
       <span class="day-chart-key"><%= t("live_quotes.day.previous") %></span>

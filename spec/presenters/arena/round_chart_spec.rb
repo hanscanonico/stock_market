@@ -27,7 +27,7 @@ RSpec.describe Arena::RoundChart do
     { 0 => 500, 7 => 510 }.each { |day, close| create(:stock_value, asset: spy, date: first_day + day, base_price: close) }
 
     expect(lines.transform_values { |line| line[:data].values_at(0, -1) })
-      .to eq("Dog Catcher" => [-0.0005, 0.1], "Claude Opus" => [0.0, 0.03], "Random Monkey" => [0.0, -0.1], "S&P 500 (SPY)" => [0.0, 0.02])
+      .to eq("Dog Catcher" => [-0.05, 10.0], "Claude Opus" => [0.0, 3.0], "Random Monkey" => [0.0, -10.0], "S&P 500 (SPY)" => [0.0, 2.0])
     expect(lines["Dog Catcher"]).to include(borderWidth: 3, borderColor: Arena::LineChart::WINNER_COLOR)
   end
 
@@ -53,7 +53,7 @@ RSpec.describe Arena::RoundChart do
       spy = create(:etf, symbol: "SPY")
       { -1 => 500, 0 => 100, 6 => 510, 7 => 900 }.each { |day, close| create(:stock_value, asset: spy, date: first_day + day, base_price: close) }
 
-      expect(lines["S&P 500 (SPY)"][:data].values_at(0, -1)).to eq([0.0, 0.02])
+      expect(lines["S&P 500 (SPY)"][:data].values_at(0, -1)).to eq([0.0, 2.0])
     end
   end
 

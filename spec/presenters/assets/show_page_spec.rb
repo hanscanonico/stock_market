@@ -155,7 +155,7 @@ RSpec.describe Assets::ShowPage do
       create(:stock_value, asset: other, date: Date.new(2026, 1, 5), close: 300.0)
       asset = create(:stock, symbol: "NEW", currency: "USD")
 
-      expect(written_as(asset, 100.0, 104.0, compare_with: "MSFT")).to eq(Charts::NumberFormat::PERCENT)
+      expect(written_as(asset, 100.0, 104.0, compare_with: "MSFT")).to eq(Charts::NumberFormat::CHANGE)
       other.asset_values.delete_all
       alone = described_class.build(window: Assets::ChartWindow.resolve(params: { symbol: "NEW", compare_with: "MSFT" }))
       expect(alone.chart_options.dig(:scales, :y, :ticks, :format)).to eq(money("USD"))

@@ -56,7 +56,11 @@ module Comparisons
       sides.select { |side| side.year_range.is_a?(Symbol) }
     end
 
-    def chart_start = end_date.prev_year(CHART_YEARS)
+    # The day that the table counts five years from, for the same change at the end of each line.
+    def chart_start
+      @chart_start ||= @sessions.windows.find { |window| window.label == "#{CHART_YEARS}Y" }.from ||
+                       end_date.prev_year(CHART_YEARS)
+    end
 
     def chart_data
       dates = @sessions.dates.select { |date| date >= chart_start }

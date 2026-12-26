@@ -236,7 +236,8 @@ module Assets
     def own_unit = (OWN_UNITS[asset.category] if price_currency == asset.currency)
 
     def number_format
-      return Charts::NumberFormat::PERCENT if compared? || asset.rate?
+      return Charts::NumberFormat::CHANGE if compared? && !comparing_rates?
+      return Charts::NumberFormat::PERCENT if asset.rate?
       return Charts::NumberFormat::PLAIN if own_unit
 
       Charts::NumberFormat.money(price_currency || "USD", decimals: price_decimals)

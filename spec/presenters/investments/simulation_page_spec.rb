@@ -172,6 +172,15 @@ RSpec.describe Investments::SimulationPage do
       expect(page_for(american).chart_units).to be_nil
     end
 
+    it "gives each line its own currency on an axis without one", :aggregate_failures do
+      units = [page_for(french, american), page_for(american)].map do |page|
+        page.chart_data[:datasets].map { |line| [line[:name], line.dig(:format, :symbol)] }
+      end
+
+      expect(units.first).to eq([["Invested", nil], %w[LVMH €], %w[AAPL $]])
+      expect(units.last).to eq([["Invested", nil], ["AAPL", nil]])
+    end
+
     it "names the assets drawn to those who can't see the chart, in the language of the page", :aggregate_failures do
       expect(page_for(french, american).chart_label)
         .to eq("Value over time of what was invested in LVMH and AAPL, beside the money invested")

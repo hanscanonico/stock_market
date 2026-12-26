@@ -36,7 +36,7 @@ module Arena
     end
 
     def options
-      LineChart.options(LineChart::PERCENT)
+      LineChart.options(Charts::NumberFormat::CHANGE)
     end
 
     private
@@ -50,14 +50,11 @@ module Arena
       end
     end
 
-    def growth(values)
-      entry = values[since]
-      dates.map { |date| values[date] && ((values[date] / entry) - 1).to_f.round(4) }
-    end
+    def growth(values) = PriceChange.series(values.values_at(*dates), from: values[since])
 
     def benchmark_line
       series = Benchmark.live_series(dates)
-      [LineChart.benchmark(I18n.t("arena.benchmark.name"), growth(series.to_h))] if series.any?
+      [LineChart.market(growth(series.to_h))] if series.any?
     end
   end
 end

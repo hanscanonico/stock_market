@@ -98,6 +98,8 @@ RSpec.describe "Comparing two stocks" do
         publish_session(nvda: 102.5, amd: 97.25)
         expect(page).to have_css("h2", text: "Session of Dec 23, 2026")
         expect(find(".pair-chart-names").text.squish).to eq("NVDA +2.50% AMD -2.75%")
+        expect(marks_from_the_ends_of_their_lines).to eq([[0, 0, true]] * 2)
+        expect(names_from_the_newest_end).to eq([12, 12])
         expect(height_of("#pair_chart")).to be_within(1).of(room)
         find(".pair-chart .day-chart-slider", visible: :all).send_keys(:left)
         expect(page).to have_css(".pair-chart .day-chart-reading", text: "11:50 AM · NVDA +1.00% · AMD -1.00%")
@@ -111,6 +113,33 @@ RSpec.describe "Comparing two stocks" do
       end
 
       def height_of(selector) = page.evaluate_script("document.querySelector('#{selector}').offsetHeight")
+
+      # Of each mark: how far across and down from the end of its line, in pixels, and if it has the line's colour.
+      def marks_from_the_ends_of_their_lines
+        page.evaluate_script(<<~JS)
+          [...document.querySelectorAll(".pair-chart polyline")].map((line, i) => {
+            const end = [...line.points].at(-1).matrixTransform(line.getScreenCTM())
+            const mark = document.querySelectorAll(".pair-chart-names .compared-mark")[i]
+            const { x, y, width, height } = mark.getBoundingClientRect()
+            const sameColor = getComputedStyle(mark, "::before").borderTopColor === getComputedStyle(line).stroke
+            return [Math.trunc(x + width / 2 - end.x), Math.trunc(y + height / 2 - end.y), sameColor]
+          })
+        JS
+      end
+
+      # To the right of it, in pixels.
+      def names_from_the_newest_end
+        page.evaluate_script(<<~JS)
+          (() => {
+            const ends = [...document.querySelectorAll(".pair-chart polyline")].map((line) => (
+              [...line.points].at(-1).matrixTransform(line.getScreenCTM()).x
+            ))
+            return [...document.querySelectorAll(".pair-chart-name")].map((name) => (
+              Math.round(name.getBoundingClientRect().left - Math.max(...ends))
+            ))
+          })()
+        JS
+      end
 
       def publish_session(prices)
         times = [30, 20, 10].map { |minutes| minutes.minutes.ago.to_i }

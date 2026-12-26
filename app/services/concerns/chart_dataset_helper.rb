@@ -8,6 +8,12 @@ module ChartDatasetHelper
     { label: label, data: data, **line_colors(border_color), **circles(data.compact.size) }
   end
 
+  # The second of two instruments, with a ring at its end where the first has a disc.
+  def compared_dataset(label:, data:, name:)
+    build_dataset(label: label, data: data, border_color: Charts::OptionsBuilderService::AZURE)
+      .merge(name: name, hollow: true)
+  end
+
   private
 
   def circles(days) = days > FEW_DAYS ? {} : { pointRadius: 3 }

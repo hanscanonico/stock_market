@@ -38,7 +38,7 @@
     color: CanvasText;
   }
 
-  :root .compared-mark + .compared-mark::before { background: none; }
+  :root :is(.compared-mark + .compared-mark, li + li > .compared-mark)::before { background: var(--hole); }
 
   :root .returns-cell[aria-current] .compared-mark::before { color: HighlightText; }
 

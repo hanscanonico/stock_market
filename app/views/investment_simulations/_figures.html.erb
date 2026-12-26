@@ -5,7 +5,7 @@
       <thead>
         <tr>
           <th scope="col"><%= t("compare.show.figure") %></th>
-          <% sim.sides.each do |side| %><th scope="col"><%= side.asset.common_name %></th><% end %>
+          <% sim.sides.each do |side| %><th scope="col" class="compared-mark"><%= side.asset.common_name %></th><% end %>
         </tr>
       </thead>
       <tbody>

@@ -45,6 +45,7 @@ en:
       label: "Value over time of what was invested in %{names}, beside the money invested"
       unit: "%{name} in %{unit}"
       invested: "Money invested"
+      invested_end: "Invested"
     figures:
       table: "The two investments side by side"
       start: "First purchase"

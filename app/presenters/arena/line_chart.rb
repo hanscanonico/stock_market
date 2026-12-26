@@ -13,7 +13,6 @@ module Arena
       "random_monkey" => "#9A4FA8"
     }.freeze
     MONEY = Charts::NumberFormat.money("USD", decimals: 0..0).freeze
-    PERCENT = { style: "percent", minimumFractionDigits: 1, maximumFractionDigits: 1 }.freeze
 
     module_function
 
@@ -28,20 +27,29 @@ module Arena
       { labels: dates.map(&:iso8601), datasets: lines }
     end
 
-    def line(label, points, color: AGENT_COLOR)
-      { label: label, data: points, borderColor: color, spanGaps: true }
+    # The label is for the tooltip, the name for the end of the line: chart_line_names.js cuts a long one.
+    def line(label, points, color: AGENT_COLOR, name: label)
+      { label: label, name: name, data: points, borderColor: color, spanGaps: true }
     end
 
     def winner(agent, points)
       line(agent.name, points, color: STRATEGY_COLORS.fetch(agent.strategy_key, WINNER_COLOR)).merge(borderWidth: 3)
     end
 
-    def benchmark(label, points)
-      line(label, points, color: BENCHMARK_COLOR).merge(borderWidth: 1.5, borderDash: [6, 4])
+    def benchmark(label, points, name:)
+      line(label, points, color: BENCHMARK_COLOR, name: name).merge(Charts::OptionsBuilderService::REFERENCE_LINE)
+    end
+
+    def market(points)
+      benchmark(I18n.t("arena.benchmark.name"), points, name: I18n.t("arena.line_names.market"))
+    end
+
+    def held(label, points, symbol:)
+      benchmark(label, points, name: I18n.t("arena.line_names.held", symbol: symbol))
     end
 
     def even_split(label, points)
-      line(label, points, color: EVEN_SPLIT_COLOR).merge(borderWidth: 1.5)
+      line(label, points, color: EVEN_SPLIT_COLOR, name: I18n.t("arena.line_names.even_split")).merge(borderWidth: 1.5)
     end
 
     def options(format, y_axis: {})

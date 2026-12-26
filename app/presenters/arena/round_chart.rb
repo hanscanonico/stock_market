@@ -35,7 +35,7 @@ module Arena
       LineChart.payload(@dates, [*@entries.map { |entry| line(entry) }, benchmark_line].compact)
     end
 
-    def options = LineChart.options(LineChart::PERCENT)
+    def options = LineChart.options(Charts::NumberFormat::CHANGE)
 
     private
 
@@ -49,11 +49,9 @@ module Arena
 
     def benchmark_line
       series = Benchmark.live_series(@dates).to_h
-      LineChart.benchmark(I18n.t("arena.benchmark.name"), growth(series, series.values.first)) if series.any?
+      LineChart.market(growth(series, series.values.first)) if series.any?
     end
 
-    def growth(values, stake)
-      @dates.map { |date| values[date] && ((values[date] / stake) - 1).to_f.round(4) }
-    end
+    def growth(values, stake) = PriceChange.series(values.values_at(*@dates), from: stake)
   end
 end

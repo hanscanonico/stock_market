@@ -39,8 +39,8 @@ module Investments
     end
 
     def comparison_series(data)
-      build_dataset(label: @comparison_asset.common_name, data: data, border_color: Charts::OptionsBuilderService::SLATE)
-        .merge(spanGaps: true)
+      name = @comparison_asset.common_name
+      compared_dataset(label: name, data: data, name: name).merge(key: :compared_value, spanGaps: true)
     end
   end
 end

@@ -4,6 +4,15 @@
 class PriceChange
   attr_reader :first_price, :last_price
 
+  # Of each value of a line, in percent. A day without a value keeps its place.
+  def self.series(values, from:)
+    base = from.to_f
+    return values.map { nil } if base.zero?
+
+    changes = values.map { |value| value && (((value.to_f / base) - 1) * 100).round(2) }
+    changes.map { |change| change && (change + 0.0) } # adding zero turns -0.0, which reads "-0%", into 0.0
+  end
+
   def initialize(first_price:, last_price:)
     @first_price = first_price
     @last_price = last_price
