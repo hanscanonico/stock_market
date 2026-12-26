@@ -109,19 +109,23 @@ RSpec.describe "A larger text size chosen in the browser", :js do
       expect_to_fit(%w[/watchlist /indicator_alerts /indicator_alerts/new /price_alerts/new /alpha-arena], [390, 360, 320])
     end
 
-    it "gives each date of the chart a line of its own", :aggregate_failures do
-      emulate_width(360)
-      visit instrument_path("AAPL")
-      open_chart_settings
+    it "gives each date of the chart a line of its own, inside its panel", :aggregate_failures do
+      phones.each do |width|
+        emulate_width(width)
+        visit instrument_path("AAPL")
+        open_chart_settings
+        first, last = all(".date-inputs input[type=date]", count: 2).map(&:rect)
+        panel = find(".date-inputs").rect
 
-      expect(page).to have_css(".date-inputs input[type=date]", count: 2)
-      expect(all(".date-inputs input[type=date]").map { |date| date.rect.y }.uniq.size).to eq(2)
+        expect(last.y).to be > first.y + first.height
+        expect(first.x + first.width).to be <= panel.x + panel.width + 1
+      end
     end
 
     it "keeps the prices of the home page whole, each off the next", :aggregate_failures do
-      seed_asset_values(create(:index, symbol: "^IXIC", name: "Nasdaq"), [2.days.ago.to_date, Date.yesterday]) { { close: 125_187.15 } }
+      seed_asset_values(create(:crypto, symbol: "BTC-USD", name: "Bitcoin", currency: "USD"), [2.days.ago.to_date, Date.yesterday]) { { close: 104_321.25 } }
 
-      { root_path => "125,187.15", "/fr" => "125 187,15" }.to_a.product([390, 360, 320]).each do |(path, price), width|
+      { root_path => "$104,321.25", "/fr" => "104 321,25 $" }.to_a.product([390, 360, 320]).each do |(path, price), width|
         emulate_width(width)
         visit path
 
