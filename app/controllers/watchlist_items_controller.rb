@@ -5,8 +5,7 @@ class WatchlistItemsController < ApplicationController
 
   def create
     @asset = asset_named
-    @watchlist_item = current_user.watchlist_items.watch(@asset)
-    Funnel::ActivateService.call(user: current_user, via: "watchlist_item") if @watchlist_item.previously_new_record?
+    @watchlist_item = Watchlists::AddService.call(user: current_user, asset: @asset)
 
     respond_to do |format|
       format.turbo_stream
@@ -16,9 +15,8 @@ class WatchlistItemsController < ApplicationController
 
   # The star of an outdated page has the id of an item since removed, and the symbol of its asset.
   def destroy
-    items = current_user.watchlist_items
-    @asset = items.find_by(id: params[:id])&.asset || asset_named
-    items.where(asset: @asset).destroy_all
+    @asset = current_user.watchlist_items.find_by(id: params[:id])&.asset || asset_named
+    Watchlists::RemoveService.call(user: current_user, asset: @asset)
 
     respond_to do |format|
       format.turbo_stream

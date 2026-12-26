@@ -21,6 +21,12 @@ class PriceAlert < ApplicationRecord
   validate :somewhere_to_go, if: :aimed?
   validate :below_alert_quota, if: :starting?
 
+  def status
+    return :reached if reached?
+
+    active? ? :active : :paused
+  end
+
   # +live+ is the asset's LiveQuotes::InstrumentPrice. A price above it waits for a rise, one below for a fall.
   def arm(live)
     self.direction = direction_from(live&.price)

@@ -178,7 +178,7 @@ RSpec.describe "Alpha Arena — user agents" do
       create(:arena_agent, :private_agent, user: pro, name: "Dip Buyer")
 
       visit arena_agents_path
-      expect(page).to have_text("Live agents: 1 of 10")
+      expect(page).to have_text("Live agents: 1")
       find("[aria-label='#{I18n.t('arena.agents.index.emails_turn_off_label', agent: 'Dip Buyer')}']").click
 
       expect(page).to have_text(I18n.t("arena.agents.flash.emails_off"))
@@ -191,7 +191,7 @@ RSpec.describe "Alpha Arena — user agents" do
       visit arena_agents_path
 
       expect(page).to have_link(free_agent.name)
-      expect(page).to have_css(".gate-notice", text: "Pro runs 10")
+      expect(page).to have_css(".gate-notice", text: "Pro has no limit")
       expect(page).to have_link(I18n.t("arena.agents.index.emails_pro"), href: new_subscription_path)
       expect(page).to have_no_link(I18n.t("arena.agents.index.new"))
     end

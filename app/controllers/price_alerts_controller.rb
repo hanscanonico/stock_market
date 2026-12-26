@@ -26,11 +26,10 @@ class PriceAlertsController < ApplicationController
   end
 
   def create
-    @price_alert = current_user.price_alerts.build(params.expect(price_alert: %i[asset_id price]))
-    @price_alert.arm(newest_price)
+    attributes = params.expect(price_alert: %i[asset_id price])
+    @price_alert = PriceAlerts::CreateService.call(user: current_user, attributes: attributes)
 
-    if save
-      Funnel::ActivateService.call(user: current_user, via: "price_alert")
+    if @price_alert.persisted?
       redirect_to indicator_alerts_path, notice: waiting_notice
     else
       @list = chosen_asset
@@ -79,9 +78,6 @@ class PriceAlertsController < ApplicationController
     gone_off = t("price_alerts.flash.too_late", outcome: helpers.price_alert_outcome(@price_alert))
     redirect_to new_price_alert_path(asset_id: @price_alert.asset_id, **filled_in), notice: gone_off, status: :see_other
   end
-
-  # Two requests at once must not both fit under the free plan's limit.
-  def save = current_user.with_lock { @price_alert.save }
 
   def chosen_asset = LiveQuotes::PriceList.new([@price_alert.asset].compact, extended_hours: false)
 

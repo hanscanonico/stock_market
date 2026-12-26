@@ -19,10 +19,7 @@ module ArenaResultsHelper
     tag.span(t("arena.backtests.statuses.#{backtest.display_status}"), class: "badge")
   end
 
-  # French writes the first of a month "1er".
-  def arena_date(date, format: :session)
-    l(date, format: format).sub(/\A1 /, "1er ")
-  end
+  def arena_date(date, format: :session) = written_date(date, format: format)
 
   def arena_result_summary(round)
     [arena_winner_sentence(round), arena_beaten_sentence(round)].compact.join(" ")

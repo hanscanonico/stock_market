@@ -84,6 +84,20 @@ RSpec.describe RefreshLiveQuotesJob do
     expect(source).not_to have_received(:call)
   end
 
+  it "tells those who wait that no quote is coming", :aggregate_failures do
+    allow(source).to receive(:call).with(symbols: %w[AAPL], day: false).and_raise(PriceSources::FetchError, "no")
+    [%w[AAPL], %w[MSFT TSLA]].each do |symbols|
+      LiveQuotes::Board.ask_for(symbols)
+      expect(LiveQuotes::Board).to be_on_its_way(symbols)
+      freeze_time do
+        LiveQuotes::Board::LIST_REQUESTS_PER_MINUTE.times { LiveQuotes::Board.request_allowed?(list: true) }
+        described_class.perform_now(symbols)
+      end
+      expect(LiveQuotes::Board).not_to be_on_its_way(symbols)
+      Rails.cache.delete("live_quotes/paused")
+    end
+  end
+
   {
     "a minute after a failure" => [PriceSources::FetchError, 1.minute],
     "a quarter of an hour once refused" => [PriceSources::YahooQuotesService::RateLimitedError, 15.minutes]

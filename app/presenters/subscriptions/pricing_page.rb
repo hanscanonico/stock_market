@@ -8,11 +8,15 @@ module Subscriptions
     RULES = {
       alerts: %i[active_alert_limit],
       screener: %i[daily_screener_scan_limit saved_screener_limit notify_saved_screener?],
+      assistants: %i[daily_assistant_call_limit],
       arena: %i[arena_agent_limit publish_arena_agent? email_arena_trades?],
       backtests: %i[daily_backtest_limit arena_follow_limit check_arena_settings?]
     }.freeze
 
-    Row = Data.define(:name, :free, :pro)
+    # Without a limit on Pro, but with a pace or a cap that both plans share (ADR 0035).
+    FAIR_USE = %i[saved_screener_limit daily_assistant_call_limit arena_agent_limit daily_backtest_limit].freeze
+
+    Row = Data.define(:name, :free, :pro, :fair_use)
 
     def self.build = new
 
@@ -24,13 +28,18 @@ module Subscriptions
 
     def instrument_count = Asset.still_quoted.count
 
+    def fair_use
+      { calls: Entitlement::ASSISTANT_CALLS_PER_MINUTE, agents: Entitlement::MOST_ARENA_AGENTS,
+        screens: Entitlement::MOST_SAVED_SCREENERS }
+    end
+
     def indicator_count = IndicatorConfig::REGISTRY.size
 
     private
 
     def row(rule)
       free, pro = %i[free pro].map { |plan| Entitlement.public_send(rule, User.new(plan: plan)) }
-      Row.new(name: rule.to_s.delete_suffix("?"), free: free, pro: pro)
+      Row.new(name: rule.to_s.delete_suffix("?"), free: free, pro: pro, fair_use: FAIR_USE.include?(rule))
     end
   end
 end

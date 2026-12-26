@@ -205,7 +205,7 @@ class LiveQuotesController < ApplicationController
 
     screener = Screeners::IndexPage.build(params: params.permit(*Screeners::IndexPage::CRITERIA),
                                           ability: current_ability, user: current_user)
-    screener.criteria if screener.criteria.valid? && screener_scan_counted?(screener.scan_fingerprint)
+    screener.criteria if screener.criteria.valid? && screener_allowance.counted?(screener.scan_fingerprint)
   end
 
   def answer_with(list)

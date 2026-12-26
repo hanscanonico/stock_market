@@ -53,7 +53,7 @@ en:
       description: "Manage your saved screens and daily new-match emails."
     pricing:
       title: "Pricing: Free and Pro Plans"
-      description: "Start free, or get Pro for $9 a month: more Alpha Arena agents, an email when they trade, more strategy backtests, and unlimited alerts and screener scans."
+      description: "Start free, or get Pro for $9 a month: unlimited alerts, screener scans, strategy backtests and Alpha Arena agents, with an email when they trade."
     alpha_arena:
       title: "Can Any Strategy Beat the S&P 500? Alpha Arena"
       agent_title: "%{name}: Results vs the S&P 500"
@@ -133,12 +133,15 @@ en:
       subscribe: "Subscribe to Pro"
       billing: "Billed monthly, managed from your account page"
       compare: "What each plan includes"
-      no_limit: "No limit"
+      no_limit: "Unlimited"
+      fair_use_mark: "Within fair use"
+      fair_use: "* Within fair use: %{calls} calls a minute from your assistants, one backtest at a time, and at most %{agents} agents and %{screens} saved screens."
       included: "Included"
       not_included: "Not included"
       groups:
         alerts: "Alerts"
         screener: "Screener"
+        assistants: "AI assistants, through MCP"
         arena: "Alpha Arena, with fake money"
         backtests: "Strategy backtests"
       rules:
@@ -146,6 +149,7 @@ en:
         daily_screener_scan_limit: "Scans a day"
         saved_screener_limit: "Saved screens"
         notify_saved_screener: "Daily email of a saved screen's new matches"
+        daily_assistant_call_limit: "Calls a day from your AI assistants"
         arena_agent_limit: "Agents that trade by your rules"
         publish_arena_agent: "Your agents on the public leaderboard"
         email_arena_trades: "An email each time your agents trade"
@@ -982,6 +986,7 @@ en:
         delete_confirm: "Delete this agent? This cannot be undone."
         not_started: "Starts on the next daily turn"
         used: "Live agents: %{used} of %{limit}"
+        running: "Live agents: %{used}"
         emails: "Trade emails"
         emails_turn_on: "Turn on"
         emails_turn_off: "Turn off"
@@ -1014,7 +1019,6 @@ en:
         deleted: "Agent deleted."
         emails_on: "We'll email you each time this agent trades."
         emails_off: "No more emails for this agent."
-        limit: "You already run %{count} agents, the most Pro allows. Delete one to make room."
     backtests:
       back: "← My backtests"
       hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and prices adjusted for splits and dividends. Companies that went bust are missing, which makes past results look better than they would have been. Past performance does not predict future returns."
@@ -1198,14 +1202,14 @@ en:
     saved_screener_limit: "You've saved your free screen."
     saved_screener_notify: "Daily new-match emails are a Pro feature."
     arena_agent_limit:
-      one: "Your free plan runs %{count} live agent. Pro runs %{pro} and emails you their trades."
-      other: "Your free plan runs %{count} live agents. Pro runs %{pro} and emails you their trades."
+      one: "Your free plan runs %{count} live agent. Pro has no limit, and emails you their trades."
+      other: "Your free plan runs %{count} live agents. Pro has no limit, and emails you their trades."
     arena_follow_signup: "Create a free account to get these emails. You'll come back to this strategy to switch them on."
     arena_backtest_signup: "Create a free account to run your backtest. Your strategy will be waiting for you."
     subscription_signup: "Create a free account first. You can subscribe to Pro as soon as you sign in."
     arena_backtest_signup_only: "Create a free account to run your backtest."
     arena_public_agent: "Putting your agent on the public leaderboard is a Pro feature."
-    arena_backtest_limit: "You've used your free backtests for the last 24 hours. Pro gives you %{count} a day."
+    arena_backtest_limit: "You've used your free backtests for the last 24 hours. Pro has no daily limit."
     arena_trade_emails: "An email each time an agent trades is a Pro feature."
     arena_settings_check: "Checking the numbers of your rules is a Pro feature."
 
@@ -1511,7 +1515,7 @@ en:
             base:
               agent_limit_reached:
                 one: "Your plan runs %{count} live agent."
-                other: "Your plan runs %{count} live agents."
+                other: "You already run %{count} agents, as many as an account can have. Delete one to make room."
               public_needs_pro: "Public agents are a Pro feature. Make this one private."
               public_without_costs: "A public agent has to pay trading costs. Untick \"Frictionless\" or make it private."
             horizon:

@@ -33,7 +33,6 @@ module Arena
       @viewer&.free? && @backtest.errors.of_kind?(:base, :daily_limit)
     end
 
-    def pro_daily_limit = Entitlement::PRO_DAILY_BACKTESTS
     def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS
 
     # The template's stored result on the same assets, if there is one. None has a limit such as a stop-loss.

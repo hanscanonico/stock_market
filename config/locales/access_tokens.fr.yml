@@ -1,0 +1,44 @@
+fr:
+  access_tokens:
+    title: "Assistants IA"
+    intro: "Interrogez votre assistant IA sur les cours et les indicateurs, et laissez-le compléter vos favoris ou créer une alerte de prix."
+    revoked: "« %{name} » ne fonctionne plus."
+    new:
+      title: "Votre nouveau jeton"
+      once: "Copiez-le maintenant : nous ne pourrons plus l'afficher."
+    tokens:
+      title: "Jetons d'accès"
+      what: "Un jeton permet à un assistant d'agir pour vous. Créez-en un pour chacun : vous pourrez en arrêter un sans toucher aux autres."
+      hint: "Pour savoir lequel c'est, par exemple « Claude Code sur mon portable »."
+      create: "Créer un jeton"
+      none: "Aucun jeton pour l'instant."
+      created: "Créé le %{date}."
+      used: "Dernière utilisation le %{date}."
+      unused: "Jamais utilisé."
+      revoke: "Révoquer"
+      revoke_label: "Révoquer %{name}"
+      confirm: "Révoquer « %{name} » ? L'assistant qui l'utilise cessera aussitôt de fonctionner."
+    connect:
+      title: "Connecter un assistant"
+      address: "Tout assistant capable de joindre un serveur MCP distant avec un jeton convient. Donnez-lui cette adresse, et votre jeton comme jeton « bearer » :"
+      command: "Dans Claude Code, lancez cette commande avec votre jeton :"
+      configuration: "Dans Cursor et les autres assistants qui lisent un fichier de configuration :"
+    rights:
+      title: "Ce qu'il peut faire"
+      can: "Lire les cours, les indicateurs, vos favoris et vos alertes de prix. Ajouter un actif à vos favoris ou l'en retirer, et créer des alertes de prix."
+      cannot: "Il ne peut ni supprimer une alerte, ni modifier votre compte, ni voir votre adresse e-mail."
+    limits:
+      title: "Limites"
+      free: "Vous avez utilisé %{count} des %{limit} appels par jour du plan gratuit. Le compteur repart de zéro à 00:00 UTC."
+      pro: "Votre plan Pro n'a pas de limite par jour. Usage raisonnable : %{pace} appels par minute."
+    account:
+      text: "Interrogez Claude Code, Cursor ou un autre assistant sur les marchés et vos favoris."
+      link: "Connecter un assistant"
+  shared:
+    snippet:
+      copy: "Copier"
+      copied: "Copié."
+  activerecord:
+    attributes:
+      access_token:
+        name: "Nom"

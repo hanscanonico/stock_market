@@ -8,9 +8,12 @@ Rails.application.routes.draw do
                                     passwords: "users/passwords", omniauth_callbacks: "users/omniauth_callbacks" }
   namespace :users do
     resource :google_connection, only: :destroy
+    resources :access_tokens, only: %i[index create destroy]
   end
 
   mount ActionCable.server => "/cable"
+
+  match "mcp", to: "mcp#handle", via: %i[get post delete]
 
   get "alpha-arena/claude/purchases.csv", to: "arena/claude_purchases#index", as: :arena_claude_purchases
   get "alpha-arena/:study.csv", to: "arena/study_files#show", as: :arena_study_file,

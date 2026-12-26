@@ -7,11 +7,11 @@
       <%= link_to t("arena.agents.index.new"), new_arena_agent_path, class: "btn btn-primary btn-sm" %>
     <% end %>
   </div>
-  <p class="text-sm text-muted"><%= t("arena.agents.index.used", used: @page.agents.size, limit: @page.limit) %></p>
+  <p class="text-sm text-muted"><%= @page.agent_count %></p>
 
   <% if @page.upgrade? %>
     <div class="mb-6">
-      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.arena_agent_limit", count: @page.limit, pro: @page.pro_limit) %>
+      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.arena_agent_limit", count: @page.limit) %>
     </div>
   <% end %>
 

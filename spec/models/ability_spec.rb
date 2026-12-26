@@ -101,8 +101,11 @@ RSpec.describe Ability do
       end
     end
 
-    context "with the pro saved-screen quota in use" do
-      before { create_list(:saved_screener, Entitlement::PRO_SAVED_SCREENERS, user: pro_user) }
+    context "with as many saved screens as fair use allows" do
+      before do
+        stub_const("Entitlement::MOST_SAVED_SCREENERS", 2)
+        create_list(:saved_screener, 2, user: pro_user)
+      end
 
       it "refuses a pro user another saved screen" do
         expect(described_class.new(pro_user)).not_to be_able_to(:create_saved_screener, :asset)

@@ -156,6 +156,18 @@ RSpec.describe Maintenance::RetentionJob do
     end
   end
 
+  describe "assistant_usages" do
+    it "keeps the counts of the last 90 days" do
+      user = create(:user)
+      kept, expired = [90, 91].map { |days| AssistantUsage.create!(user: user, used_on: days.days.ago, calls: 1) }
+
+      described_class.perform_now
+
+      expect(AssistantUsage.all).to eq([kept])
+      expect(AssistantUsage).not_to exist(expired.id)
+    end
+  end
+
   describe "unconfirmed users" do
     before { freeze_time }
 
@@ -193,12 +205,13 @@ RSpec.describe Maintenance::RetentionJob do
       run = create(:asset_sync_run, :completed, created_at: 91.days.ago)
       create_list(:asset_sync_attempt, 3, run:)
       create(:screener_usage, scan_date: 8.days.ago.to_date)
+      AssistantUsage.create!(user: create(:user), used_on: 91.days.ago)
 
       described_class.perform_now
 
       expect(Rails.logger).to have_received(:info).with(
         "Retention sweep deleted stripe_events=0 outbox_events=2 asset_sync_attempts=3 " \
-        "asset_sync_runs=1 screener_usages=1 unconfirmed_users=0"
+        "asset_sync_runs=1 screener_usages=1 assistant_usages=1 unconfirmed_users=0"
       )
     end
   end

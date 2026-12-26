@@ -9,8 +9,17 @@ RSpec.describe Subscriptions::PricingPage do
     rows = page.groups.values.flatten.index_by(&:name)
 
     expect(rows["active_alert_limit"]).to have_attributes(free: 1, pro: nil)
-    expect(rows["saved_screener_limit"]).to have_attributes(free: 1, pro: 10)
+    expect(rows["saved_screener_limit"]).to have_attributes(free: 1, pro: nil)
+    expect(rows["arena_agent_limit"]).to have_attributes(free: 1, pro: nil)
+    expect(rows["daily_backtest_limit"]).to have_attributes(free: 10, pro: nil)
+    expect(rows["daily_assistant_call_limit"]).to have_attributes(free: 50, pro: nil)
     expect(rows["notify_saved_screener"]).to have_attributes(free: false, pro: true)
+  end
+
+  it "marks what is unlimited within fair use" do
+    marked = page.groups.values.flatten.select(&:fair_use).map(&:name)
+
+    expect(marked).to eq(%w[saved_screener_limit daily_assistant_call_limit arena_agent_limit daily_backtest_limit])
   end
 
   it "has a line for each rule, in both languages" do
@@ -23,7 +32,7 @@ RSpec.describe Subscriptions::PricingPage do
   it "leaves out no rule on which the plans differ" do
     free = build(:user)
     pro = build(:user, plan: :pro)
-    rules = Entitlement.singleton_methods.select { |rule| Entitlement.method(rule).arity == 1 }
+    rules = Entitlement.singleton_methods.select { |rule| Entitlement.method(rule).arity == 1 && !rule.end_with?("_cap") }
 
     expect(described_class::RULES.values.flatten)
       .to match_array(rules.reject { |rule| Entitlement.public_send(rule, free) == Entitlement.public_send(rule, pro) })

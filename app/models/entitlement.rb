@@ -4,14 +4,17 @@
 module Entitlement
   FREE_ACTIVE_ALERTS = 1
   FREE_SAVED_SCREENERS = 1
-  PRO_SAVED_SCREENERS = 10
   FREE_DAILY_SCREENER_SCANS = 5
   FREE_ARENA_AGENTS = 1
-  PRO_ARENA_AGENTS = 10
   FREE_ARENA_FOLLOWS = 1
   FREE_DAILY_BACKTESTS = 10
-  PRO_DAILY_BACKTESTS = 20
+  FREE_DAILY_ASSISTANT_CALLS = 50
   GUEST_DAILY_SIMULATIONS = 5
+
+  # Fair use, on both plans: a pace, and what adds work every day.
+  ASSISTANT_CALLS_PER_MINUTE = 30
+  MOST_SAVED_SCREENERS = 100
+  MOST_ARENA_AGENTS = 100
 
   module_function
 
@@ -20,7 +23,7 @@ module Entitlement
   end
 
   def saved_screener_limit(user)
-    pro?(user) ? PRO_SAVED_SCREENERS : FREE_SAVED_SCREENERS
+    pro?(user) ? nil : FREE_SAVED_SCREENERS
   end
 
   def daily_screener_scan_limit(user)
@@ -32,22 +35,30 @@ module Entitlement
   end
 
   def alert_quota_left?(user)
-    able_to_go_off = [user.indicator_alerts, user.price_alerts].map { it.active.where(asset: Asset.still_quoted) }
-    within_limit?(active_alert_limit(user), able_to_go_off.sum(&:count))
+    within_limit?(active_alert_limit(user), active_alerts(user))
   end
 
+  # Those able to go off.
+  def active_alerts(user)
+    [user.indicator_alerts, user.price_alerts].sum { it.active.where(asset: Asset.still_quoted).count }
+  end
+
+  def saved_screener_cap(user) = saved_screener_limit(user) || MOST_SAVED_SCREENERS
+
   def saved_screener_quota_left?(user)
-    within_limit?(saved_screener_limit(user), user.saved_screeners.count)
+    user.saved_screeners.count < saved_screener_cap(user)
   end
 
   def notify_saved_screener?(user) = pro?(user)
 
   def arena_agent_limit(user)
-    pro?(user) ? PRO_ARENA_AGENTS : FREE_ARENA_AGENTS
+    pro?(user) ? nil : FREE_ARENA_AGENTS
   end
 
+  def arena_agent_cap(user) = arena_agent_limit(user) || MOST_ARENA_AGENTS
+
   def arena_agent_quota_left?(user)
-    within_limit?(arena_agent_limit(user), user.arena_agents.count)
+    user.arena_agents.count < arena_agent_cap(user)
   end
 
   def arena_follow_limit(user)
@@ -59,7 +70,15 @@ module Entitlement
   end
 
   def daily_backtest_limit(user)
-    pro?(user) ? PRO_DAILY_BACKTESTS : FREE_DAILY_BACKTESTS
+    pro?(user) ? nil : FREE_DAILY_BACKTESTS
+  end
+
+  def daily_backtest_quota_left?(user)
+    within_limit?(daily_backtest_limit(user), user.arena_backtests.created_since(24.hours.ago).count)
+  end
+
+  def daily_assistant_call_limit(user)
+    pro?(user) ? nil : FREE_DAILY_ASSISTANT_CALLS
   end
 
   def email_arena_trades?(user) = pro?(user)

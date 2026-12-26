@@ -43,6 +43,12 @@
 
 - **Feature flag**: a Flipper feature, switched at `/admin/flipper`. A percentage of actors covers a stable share of keys, such as asset symbols, and raising it keeps the keys it already covered. See ADR-0011.
 
+## AI assistants
+
+- **Access token**: what an AI assistant signs in to `/mcp` with, in place of its user (`AccessToken`). A user has as many as they like, each with a name. See ADR-0035.
+- **Assistant call**: one tool used by an assistant for its user, counted for the day on both plans (`AssistantUsage`). Greetings and lists of tools don't count.
+- **Fair use**: the pace and the caps that bound "unlimited", the same on both plans, such as 30 assistant calls a minute.
+
 ## Growth
 
 - **Funnel event**: one of the six steps a user takes from signup to subscription, sent to PostHog by the server through `Funnel::TrackService`, and only with their consent. See ADR-0008.

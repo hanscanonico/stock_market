@@ -19,10 +19,12 @@ module Arena
       Entitlement.arena_agent_limit(@user)
     end
 
-    def pro_limit = Entitlement::PRO_ARENA_AGENTS
+    def agent_count
+      I18n.t("arena.agents.index.#{limit ? 'used' : 'running'}", used: agents.size, limit: limit)
+    end
 
     def full?
-      !Entitlement.within_limit?(limit, agents.size)
+      !Entitlement.arena_agent_quota_left?(@user)
     end
 
     def upgrade?

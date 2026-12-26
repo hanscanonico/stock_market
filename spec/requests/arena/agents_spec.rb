@@ -23,12 +23,14 @@ RSpec.describe "Arena::Agents" do
       expect(flash[:alert]).to include("1 live agent")
     end
 
-    it "sends a pro user at the limit back to their agents, not to the pricing page" do
-      create_list(:arena_agent, Entitlement::PRO_ARENA_AGENTS, :private_agent, user: pro)
+    it "sends a pro user with as many agents as fair use allows back to them, not to the pricing page" do
+      stub_const("Entitlement::MOST_ARENA_AGENTS", 2)
+      create_list(:arena_agent, 2, :private_agent, user: pro)
       sign_in pro
       get new_arena_agent_path
 
       expect(response).to redirect_to(arena_agents_path)
+      expect(flash[:alert]).to eq("You already run 2 agents, as many as an account can have. Delete one to make room.")
     end
 
     it "renders the form for a pro user" do

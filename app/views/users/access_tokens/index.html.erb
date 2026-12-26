@@ -1,0 +1,68 @@
+<% page_title(t("access_tokens.title")) %>
+<div class="container mt-6">
+  <h1><%= t("access_tokens.title") %></h1>
+  <p class="text-muted"><%= t("access_tokens.intro") %></p>
+
+  <% if @page.secret %>
+    <section class="new-token" data-turbo-temporary>
+      <h2><%= t("access_tokens.new.title") %></h2>
+      <p><%= t("access_tokens.new.once") %></p>
+      <%= render "shared/snippet", text: @page.secret %>
+    </section>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: t("access_tokens.tokens.title") } do %>
+    <p><%= t("access_tokens.tokens.what") %></p>
+    <% if @page.tokens.any? %>
+      <ul class="token-list">
+        <% @page.tokens.each do |token| %>
+          <li>
+            <div>
+              <strong class="block"><%= token.name %></strong>
+              <span class="text-sm text-muted"><%= access_token_dates(token) %></span>
+            </div>
+            <%= button_to t("access_tokens.tokens.revoke"), users_access_token_path(token), method: :delete,
+                                                                                            class: "btn btn-outline btn-sm btn-danger",
+                                                                                            aria: { label: t("access_tokens.tokens.revoke_label", name: token.name) },
+                                                                                            data: { turbo_confirm: t("access_tokens.tokens.confirm", name: token.name) } %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p><%= t("access_tokens.tokens.none") %></p>
+    <% end %>
+
+    <%= form_with_errors(model: @page.token, url: users_access_tokens_path, class: "auth-form") do |f| %>
+      <div class="form-group">
+        <%= f.label :name, class: "form-label" %>
+        <span id="<%= f.field_id(:name, :hint) %>" class="form-hint"><%= t("access_tokens.tokens.hint") %></span>
+        <%= f.text_field :name, required: true, maxlength: AccessToken::LONGEST_NAME, autocomplete: "off", class: "form-input",
+                                aria: { describedby: f.field_id(:name, :hint) } %>
+      </div>
+      <div class="form-actions"><%= f.submit t("access_tokens.tokens.create"), class: "btn btn-primary" %></div>
+    <% end %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: t("access_tokens.connect.title") } do %>
+    <p><%= t("access_tokens.connect.address") %></p>
+    <%= render "shared/snippet", text: @page.address %>
+    <p><%= t("access_tokens.connect.command") %></p>
+    <%= render "shared/snippet", text: @page.command %>
+    <p><%= t("access_tokens.connect.configuration") %></p>
+    <%= render "shared/snippet", text: @page.configuration %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: t("access_tokens.rights.title") } do %>
+    <p><%= t("access_tokens.rights.can") %></p>
+    <p><%= t("access_tokens.rights.cannot") %></p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: t("access_tokens.limits.title") } do %>
+    <% if @page.daily_limit %>
+      <p><%= t("access_tokens.limits.free", count: @page.calls_today, limit: @page.daily_limit) %></p>
+      <%= paywall_link_to t("gates.upgrade_link"), class: "btn btn-primary btn-sm" %>
+    <% else %>
+      <p><%= t("access_tokens.limits.pro", pace: @page.pace) %></p>
+    <% end %>
+  <% end %>
+</div>

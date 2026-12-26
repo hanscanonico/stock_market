@@ -25,6 +25,8 @@ class User < ApplicationRecord
   has_many :push_subscriptions, dependent: :destroy
   has_many :saved_screeners, dependent: :destroy
   has_many :screener_usages, dependent: :delete_all
+  has_many :access_tokens, dependent: :delete_all
+  has_many :assistant_usages, dependent: :delete_all
   has_many :arena_agents, class_name: "Arena::Agent", dependent: :destroy
   has_many :arena_backtests, class_name: "Arena::Backtest", dependent: :destroy
   has_many :arena_follows, class_name: "Arena::Follow", dependent: :destroy

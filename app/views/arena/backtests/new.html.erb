@@ -12,8 +12,7 @@
   <%= render "shared/form_errors", messages: @form.errors %>
   <% if @form.upgrade_for_more? %>
     <div class="mb-4">
-      <%= render "shared/gate_notice", type: :upgrade,
-                                       message: t("gates.arena_backtest_limit", count: @form.pro_daily_limit) %>
+      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.arena_backtest_limit") %>
     </div>
   <% end %>
 

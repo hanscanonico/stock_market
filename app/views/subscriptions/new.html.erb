@@ -44,12 +44,13 @@
           <tr>
             <th scope="row"><%= t("subscriptions.new.rules.#{row.name}") %></th>
             <td><%= plan_value(row.free) %></td>
-            <td><%= plan_value(row.pro) %></td>
+            <td><%= plan_value(row.pro, fair_use: row.fair_use) %></td>
           </tr>
         <% end %>
       </tbody>
     <% end %>
   </table>
+  <p id="fair_use" class="pricing-fair-use"><%= t("subscriptions.new.fair_use", **@page.fair_use) %></p>
 
   <section class="pricing-both">
     <h2><%= t("subscriptions.new.both.title") %></h2>

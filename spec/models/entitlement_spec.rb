@@ -11,12 +11,19 @@ RSpec.describe Entitlement do
       expect(described_class.saved_screener_limit(free_user)).to eq(1)
     end
 
-    it "allows a pro user ten saved screens" do
-      expect(described_class.saved_screener_limit(pro_user)).to eq(10)
+    it "sets a pro user none" do
+      expect(described_class.saved_screener_limit(pro_user)).to be_nil
     end
 
     it "holds a guest to the free limit" do
       expect(described_class.saved_screener_limit(nil)).to eq(1)
+    end
+  end
+
+  describe ".daily_assistant_call_limit" do
+    it "gives a free user 50 calls a day and a pro user any number" do
+      expect(described_class.daily_assistant_call_limit(free_user)).to eq(50)
+      expect(described_class.daily_assistant_call_limit(pro_user)).to be_nil
     end
   end
 
@@ -130,6 +137,12 @@ RSpec.describe Entitlement do
         user.update!(plan: "pro")
         expect(described_class.saved_screener_quota_left?(user)).to be(true)
       end
+
+      it "is false for a pro user with as many as fair use allows" do
+        stub_const("Entitlement::MOST_SAVED_SCREENERS", 1)
+        user.update!(plan: "pro")
+        expect(described_class.saved_screener_quota_left?(user)).to be(false)
+      end
     end
   end
 
@@ -153,9 +166,22 @@ RSpec.describe Entitlement do
       expect(described_class.daily_backtest_limit(free_user)).to eq(10)
     end
 
-    it "gives a pro user ten live agents and twenty backtests a day" do
-      expect(described_class.arena_agent_limit(pro_user)).to eq(10)
-      expect(described_class.daily_backtest_limit(pro_user)).to eq(20)
+    it "gives a pro user any number of live agents and backtests" do
+      expect(described_class.arena_agent_limit(pro_user)).to be_nil
+      expect(described_class.daily_backtest_limit(pro_user)).to be_nil
+    end
+
+    it "stops a pro user at as many live agents as fair use allows" do
+      stub_const("Entitlement::MOST_ARENA_AGENTS", 1)
+      owner = create(:user, :pro)
+      expect(described_class.arena_agent_quota_left?(owner)).to be(true)
+
+      create(:arena_agent, :private_agent, user: owner)
+      expect(described_class.arena_agent_quota_left?(owner)).to be(false)
+    end
+
+    it "caps what adds work every day at 100 for each account" do
+      expect([described_class::MOST_SAVED_SCREENERS, described_class::MOST_ARENA_AGENTS]).to eq([100, 100])
     end
 
     it "counts the agents a user already runs" do

@@ -115,7 +115,7 @@ module Arena
       return if user.nil?
       return if Entitlement.arena_agent_quota_left?(user)
 
-      errors.add(:base, :agent_limit_reached, count: Entitlement.arena_agent_limit(user))
+      errors.add(:base, :agent_limit_reached, count: Entitlement.arena_agent_cap(user))
     end
   end
 end

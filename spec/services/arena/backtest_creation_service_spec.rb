@@ -108,6 +108,15 @@ RSpec.describe Arena::BacktestCreationService do
 
       expect(refused.errors[:base]).to include(/at most #{Entitlement::FREE_DAILY_BACKTESTS} backtests in 24 hours/o)
     end
+
+    it "lets a pro user run as many as they like, one at a time", :aggregate_failures do
+      user.update!(plan: "pro")
+      3.times { create_list(:arena_backtest, 8, user: user, status: "succeeded") }
+
+      expect(described_class.call(user: user, params: params)).to be_persisted
+      waiting = described_class.call(user: user, params: params.merge(horizon: "two_weeks"))
+      expect(waiting.errors[:base]).to eq(["You already have a backtest running. Wait for it to finish."])
+    end
   end
 
   describe "the event for reaching the daily limit" do

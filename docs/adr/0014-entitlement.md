@@ -24,7 +24,7 @@ places, and each quota in two (STO-20).
   default, else the first period), so adding an indicator looks the same. The registry contract holds
   every period-taking indicator to a default from its own list.
 - **`Entitlement` (`app/models/entitlement.rb`) states every plan rule once**: the quotas as numbers
-  (nil means unlimited) and the yes/no rules (screener notify, Arena trade emails, public Arena agents). It is a plain
+  (nil means unlimited, within the fair use of ADR 0035 where `MOST_*` sets a cap) and the yes/no rules (screener notify, Arena trade emails, public Arena agents). It is a plain
   module that takes a user, so models and jobs read it without building a CanCan `Ability`.
 - **`Ability` turns the rules into abilities** (`create_indicator_alert`, `create_saved_screener`,
   `notify_saved_screener`, `create` and `publish Arena::Agent`) for controllers and views. Views and the pricing page read
@@ -39,7 +39,7 @@ places, and each quota in two (STO-20).
 - A rule on which the plans differ is also a line of the pricing page: it gets a place in
   `Subscriptions::PricingPage::RULES` and a `subscriptions.new.rules.<name>` text in each language.
   `pricing_page_spec` fails until it has them.
-- The daily screener scan allowance has no ability: `ScreenerTracking` reads its limit from `Entitlement`
+- The daily screener scan allowance has no ability: `Screeners::Allowance` reads its limit from `Entitlement`
   and counts the day's `ScreenerUsage` itself, because a scan already run that day does not count again.
 - Downgraded users keep `notify: true` on their saved screens. The daily job asks
   `Entitlement.notify_saved_screener?` at send time, so they get no email.

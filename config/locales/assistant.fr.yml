@@ -1,0 +1,25 @@
+fr:
+  assistant:
+    unauthorized: "Il faut un jeton d'accès VantageLedger encore valide. Son propriétaire peut en créer un depuis la page de son compte."
+    too_fast:
+      one: "Cela fait plus de %{limit} appels en une minute. Réessayez dans %{count} seconde."
+      other: "Cela fait plus de %{limit} appels en une minute. Réessayez dans %{count} secondes."
+    failed: "Un problème est survenu de notre côté, et nous en sommes avertis. Réessayez plus tard."
+    unknown_symbol:
+      alone: "VantageLedger n'a pas d'actif au symbole « %{symbol} ». search_assets trouve un symbole à partir d'un nom."
+      with_closest: "VantageLedger n'a pas d'actif au symbole « %{symbol} ». Les plus proches : %{closest}. search_assets trouve un symbole à partir d'un nom."
+    one_asset: "Ces symboles désignent tous le même actif. Donnez-en au moins deux."
+    oldest_close: "Les clôtures quotidiennes remontent à un an au plus, soit au %{date}."
+    not_a_date: "« %{typed} » n'est pas une date comme %{example}."
+    period_out_of_range: "%{indicator} prend une période de %{min} à %{max}."
+    too_young: "Pas assez d'historique"
+    empty_watchlist: "Il n'y a aucun favori."
+    metrics: "%{indicator} donne plusieurs valeurs. Choisissez parmi : %{outputs}."
+    only_first: "Seuls les %{count} premiers sont donnés."
+    no_alert: "Aucune alerte n'a été créée : %{reason}"
+    limits:
+      scans: "Vous avez utilisé les %{limit} scans par jour du plan gratuit, communs au site et à vos assistants. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
+      alerts:
+        one: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alerte active, sur un prix ou un indicateur, et elle est utilisée. Mettez-la en pause ou supprimez-la sur %{alerts}. Avec Pro, elles sont illimitées : %{url}"
+        other: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alertes actives, sur des prix ou des indicateurs, et elles sont utilisées. Mettez-en une en pause ou supprimez-la sur %{alerts}. Avec Pro, elles sont illimitées : %{url}"
+      calls: "Vous avez utilisé les %{limit} appels par jour du plan gratuit. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
