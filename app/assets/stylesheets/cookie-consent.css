@@ -51,7 +51,23 @@
   }
 
   .cookie-banner-actions {
+    flex-wrap: wrap;
     width: 100%;
     justify-content: center;
   }
+}
+
+/* It would cover a phone's screen with enlarged text. */
+@media (max-width: 18em) {
+  .cookie-banner {
+    gap: var(--space-3);
+    padding: var(--space-4);
+  }
+
+  .cookie-banner-text {
+    font-size: var(--font-size-xs);
+    line-height: var(--line-height-snug);
+  }
+
+  .cookie-banner-actions { gap: var(--space-2); }
 }

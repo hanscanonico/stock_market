@@ -210,6 +210,7 @@
 
 .navbar-dropdown-item {
   display: block;
+  box-sizing: border-box;
   padding: var(--space-2) var(--space-4);
   color: var(--ink-secondary);
   text-decoration: none;
@@ -322,4 +323,16 @@
 @media (max-width: 19em) {
   .navbar-auth .btn-primary,
   .navbar-dropdown-caret { display: none; }
+}
+
+@media (max-width: 14.5em) {
+  .navbar-container {
+    padding: 0 var(--space-1);
+    gap: 0;
+  }
+
+  .navbar-logo { font-size: var(--font-size-sm); }
+
+  .navbar-toggle,
+  .navbar-dropdown-trigger { padding-inline: var(--space-1); }
 }

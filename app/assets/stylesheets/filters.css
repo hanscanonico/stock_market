@@ -27,3 +27,10 @@
 
   .date-inputs > .btn { flex-basis: 100%; }
 }
+
+@media (max-width: 14.5em) {
+  .date-inputs > .form-group {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+}

@@ -78,7 +78,6 @@
 
 .pagy-items-label {
   font-weight: var(--font-weight-medium);
-  white-space: nowrap;
   margin: 0;
 }
 

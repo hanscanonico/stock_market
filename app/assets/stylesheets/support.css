@@ -81,8 +81,5 @@
 
   .support-card { padding-inline: var(--space-3); }
 
-  .support-email-btn {
-    padding-inline: var(--space-2);
-    white-space: normal;
-  }
+  .support-email-btn { padding-inline: var(--space-2); }
 }

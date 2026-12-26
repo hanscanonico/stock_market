@@ -57,6 +57,21 @@ body {
   }
 }
 
+/* A long button on a phone with its text enlarged. */
+@media (max-width: 18em) {
+  .btn {
+    line-height: var(--line-height-snug);
+    white-space: normal;
+  }
+}
+
+@media (max-width: 10.5em) {
+  input[type="date"].form-input {
+    padding-inline: var(--space-2);
+    font-size: var(--font-size-sm);
+  }
+}
+
 /* Overrides .alert from 04-components.css */
 body > .alert {
   border-radius: 0;
