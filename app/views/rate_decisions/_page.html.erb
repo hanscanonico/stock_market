@@ -26,11 +26,10 @@
       <p class="mt-2"><%= link_to t("market_dates.link"), market_dates_path %></p>
     <% end %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("rate_decisions.more") %></h2>
-    <ul class="mt-2">
-      <%= yield %>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also", locals: { title: t("rate_decisions.more") } do %>
+      <%= yield %>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

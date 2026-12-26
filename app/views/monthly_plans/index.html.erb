@@ -10,14 +10,14 @@
     <% %w[plan overlap dividends costs].each do |note| %>
       <p class="mt-2"><%= t("monthly_plans.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("purchase_days.simulate"), investment_simulations_path %></li>
-      <li class="mt-1"><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
-      <% %w[dollar-cost-averaging lump-sum-vs-dollar-cost-averaging].each do |id| %>
-        <li class="mt-1"><%= link_to_article id %></li>
-      <% end %>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("purchase_days.simulate"), investment_simulations_path %></li>
+      <li><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
+      <% %w[dollar-cost-averaging lump-sum-vs-dollar-cost-averaging].each do |id| %>
+        <li><%= link_to_article id %></li>
+      <% end %>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("monthly_plans.empty") %></p>
   <% end %>

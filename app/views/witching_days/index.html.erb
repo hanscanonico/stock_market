@@ -61,13 +61,13 @@
     <% %w[volume names method].each do |note| %>
       <p class="mt-2"><%= t("witching_days.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("weekdays.nav"), weekdays_path %></li>
-      <li class="mt-1"><%= link_to t("fed_decisions.nav"), fed_decisions_path %></li>
-      <li class="mt-1"><%= link_to t("ecb_decisions.nav"), ecb_decisions_path %></li>
-      <li class="mt-1"><%= link_to_article "volume-indicators-obv-mfi-cmf" %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
+      <li><%= link_to t("fed_decisions.nav"), fed_decisions_path %></li>
+      <li><%= link_to t("ecb_decisions.nav"), ecb_decisions_path %></li>
+      <li><%= link_to_article "volume-indicators-obv-mfi-cmf" %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

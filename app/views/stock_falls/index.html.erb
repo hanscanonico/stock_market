@@ -16,13 +16,13 @@
     <% %w[months change currency funds].each do |note| %>
       <p class="mt-2"><%= t("stock_falls.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <% %w[asset-allocation-diversification gold-vs-stocks stock-market-crashes-history].each do |slug| %>
-        <li class="mt-1"><%= link_to_article slug %></li>
-      <% end %>
-      <li class="mt-1"><%= link_to t("bear_markets.title"), bear_markets_path %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <% %w[asset-allocation-diversification gold-vs-stocks stock-market-crashes-history].each do |slug| %>
+        <li><%= link_to_article slug %></li>
+      <% end %>
+      <li><%= link_to t("bear_markets.title"), bear_markets_path %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

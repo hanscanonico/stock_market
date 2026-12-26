@@ -19,4 +19,3 @@ en:
       one: "Covers the US-listed stocks we follow (%{count} in %{year}), not the whole market, so another company can have moved more. Prices are adjusted for splits and dividends. A move counts from %{percent}%, with $%{millions} million or more of shares traded that day and the day before."
       other: "Covers the US-listed stocks we follow (%{count} in %{year}), not the whole market, so another company can have moved more. Prices are adjusted for splits and dividends. A move counts from %{percent}%, with $%{millions} million or more of shares traded that day and the day before."
     back: "← The latest moves"
-    related: "See also"

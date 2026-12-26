@@ -1,0 +1,25 @@
+.see-also {
+  margin-top: var(--space-8);
+  padding-top: var(--space-4);
+  border-top: var(--border-width-1) solid var(--line-strong);
+}
+
+.see-also h2 { margin-bottom: var(--space-2); }
+
+.see-also-links {
+  columns: 16rem;
+  column-gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Room for the title of a guide on one line, while three links don't fill the row. */
+.see-also-links:not(:has(li:nth-child(4))) { columns: 21rem; }
+
+.see-also-links li { break-inside: avoid; }
+
+.see-also-links a {
+  display: block;
+  padding-block: var(--space-1);
+}

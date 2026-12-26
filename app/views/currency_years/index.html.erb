@@ -15,12 +15,12 @@
         <p><%= t("currency_years.reading.#{note}") %></p>
       <% end %>
     </div>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("currency_years.stocks", in: inside), currency_returns_path(@page.currency) %></li>
-      <li class="mt-1"><%= link_to_article "sp-500-historical-returns" %></li>
-      <li class="mt-1"><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("currency_years.stocks", in: inside), currency_returns_path(@page.currency) %></li>
+      <li><%= link_to_article "sp-500-historical-returns" %></li>
+      <li><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

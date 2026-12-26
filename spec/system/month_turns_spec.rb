@@ -79,7 +79,7 @@ RSpec.describe "Turn of the month" do
 
       expect(page).to have_title(/\AEffet de fin de mois\u00a0: le CAC 40 au changement de mois/)
       expect(page).to have_text("Depuis 2025, la variation moyenne du CAC 40 a été de +1,00 % lors de ces séances")
-      expect(all("h2").map(&:text)).to eq(["CAC 40 par décennie", "S&P 500 par décennie", "CAC 40 année par année", "S&P 500 année par année", "Bien lire ces tableaux"])
+      expect(all("h2").map(&:text)).to eq(["CAC 40 par décennie", "S&P 500 par décennie", "CAC 40 année par année", "S&P 500 année par année", "Bien lire ces tableaux", "Voir aussi"])
       expect(page.html).to include("Une explication avancée\u00a0:")
     end
 

@@ -10,15 +10,15 @@
     <% %w[closes below points starts].each do |note| %>
       <p class="mt-2"><%= t("milestones.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
-      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li class="mt-1"><%= link_to t("corrections.nav"), corrections_path %></li>
-      <% %w[sp-500-historical-returns nasdaq-100-historical-returns cac-40-historical-returns].each do |slug| %>
-        <li class="mt-1"><%= link_to_article slug %></li>
-      <% end %>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
+      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li><%= link_to t("corrections.nav"), corrections_path %></li>
+      <% %w[sp-500-historical-returns nasdaq-100-historical-returns cac-40-historical-returns].each do |slug| %>
+        <li><%= link_to_article slug %></li>
+      <% end %>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

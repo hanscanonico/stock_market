@@ -21,12 +21,11 @@
     <% end %>
   <% end %>
 
-  <h2 class="text-lg font-semibold mt-6"><%= t("investment_simulations.more") %></h2>
-  <ul class="mt-3">
-    <li class="mt-1"><%= link_to t("monthly_plans.nav"), monthly_plans_path %></li>
-    <li class="mt-1"><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
-    <li class="mt-1"><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
-    <li class="mt-1"><%= link_to_article "lump-sum-vs-dollar-cost-averaging" %></li>
-  </ul>
   <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <%= render layout: "shared/see_also", locals: { title: t("investment_simulations.more") } do %>
+    <li><%= link_to t("monthly_plans.nav"), monthly_plans_path %></li>
+    <li><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
+    <li><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
+    <li><%= link_to_article "lump-sum-vs-dollar-cost-averaging" %></li>
+  <% end %>
 </div>

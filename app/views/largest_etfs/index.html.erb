@@ -24,11 +24,11 @@
       </p>
       <p><%= t("performers.past") %></p>
     </div>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("etf_groups.nav"), etf_groups_path %></li>
-      <li class="mt-1"><%= link_to_article "what-is-an-etf" %></li>
-    </ul>
     <%= render "shared/months", months: @page.months, current: nil, address: method(:largest_etf_month_address), years: @page.years, year_address: method(:largest_etf_year_path), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:largest_etf_quarter_address) %>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("etf_groups.nav"), etf_groups_path %></li>
+      <li><%= link_to_article "what-is-an-etf" %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

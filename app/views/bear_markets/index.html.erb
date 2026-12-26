@@ -10,16 +10,16 @@
     <% %w[definition day few prices sp500].each do |note| %>
       <p class="mt-2"><%= t("bear_markets.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <% %w[cac-40-historical-returns stock-market-crashes-history bull-vs-bear-market].each do |slug| %>
-        <li class="mt-1"><%= link_to_article slug %></li>
-      <% end %>
-      <li class="mt-1"><%= link_to t("corrections.nav"), corrections_path %></li>
-      <li class="mt-1"><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
-      <li class="mt-1"><%= link_to t("extremes.nav"), extremes_path %></li>
-      <li class="mt-1"><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <% %w[cac-40-historical-returns stock-market-crashes-history bull-vs-bear-market].each do |slug| %>
+        <li><%= link_to_article slug %></li>
+      <% end %>
+      <li><%= link_to t("corrections.nav"), corrections_path %></li>
+      <li><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
+      <li><%= link_to t("extremes.nav"), extremes_path %></li>
+      <li><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

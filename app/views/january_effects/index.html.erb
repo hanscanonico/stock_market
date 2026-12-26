@@ -45,13 +45,13 @@
     <% %w[gap origin method].each do |note| %>
       <p class="mt-2"><%= t("january_effects.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
-      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li class="mt-1"><%= link_to t("nav.markets"), markets_path %></li>
-      <li class="mt-1"><%= link_to_article "stock-market-indexes-explained" %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
+      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li><%= link_to t("nav.markets"), markets_path %></li>
+      <li><%= link_to_article "stock-market-indexes-explained" %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

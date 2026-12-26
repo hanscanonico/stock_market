@@ -28,17 +28,17 @@
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
 
-  <ul class="mt-6">
-    <% @page.other_screens.each do |screen| %>
-      <li><%= link_to t("ready_screens.#{screen.key}.title"), ready_screen_path(screen) %></li>
-    <% end %>
-    <% if user_signed_in? %>
-      <li><%= link_to t("ready_screens.open"), screeners_path(category: "stock", **@page.criteria_params) %></li>
-    <% end %>
-  </ul>
-  <% unless user_signed_in? %>
+  <% if user_signed_in? %>
+    <p class="mt-6"><%= link_to t("ready_screens.open"), screeners_path(category: "stock", **@page.criteria_params) %></p>
+  <% else %>
     <div class="mt-6">
       <%= render "shared/gate_notice", type: :signup, message: t("ready_screens.signup", count: Entitlement::FREE_DAILY_SCREENER_SCANS) %>
     </div>
+  <% end %>
+
+  <%= render layout: "shared/see_also" do %>
+    <% @page.other_screens.each do |screen| %>
+      <li><%= link_to t("ready_screens.#{screen.key}.title"), ready_screen_path(screen) %></li>
+    <% end %>
   <% end %>
 </div>

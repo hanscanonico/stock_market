@@ -43,7 +43,7 @@ RSpec.describe "Most volatile stocks" do
     it "lists the whole CAC 40 the steadiest first, before the US stocks in French", :aggregate_failures do
       visit "/fr/most-volatile-stocks"
 
-      expect(all("section h2").map(&:text)).to eq(["Le CAC 40, de la plus stable à la plus volatile", "Actions américaines"])
+      expect(all("section h2").map(&:text)).to eq(["Le CAC 40, de la plus stable à la plus volatile", "Actions américaines", "Voir aussi"])
       expect(table_rows("cac40")).to match([/\AAir Liquide S\.A\. AI\.PA 47,0.% −2,9.%\z/, /\AL'Oréal S\.A\. OR\.PA /])
       expect(page).to have_link("Air Liquide S.A.", href: "/fr/instruments/AI.PA")
       expect(find_by_id("cac40")).to have_text("Il manque 38 membres, faute d'un an de cours jusqu'à cette date.")

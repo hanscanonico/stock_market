@@ -44,13 +44,13 @@
     <% %w[sessions origin costs method].each do |note| %>
       <p class="mt-2"><%= t("month_turns.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
-      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li class="mt-1"><%= link_to t("weekdays.nav"), weekdays_path %></li>
-      <li class="mt-1"><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
+      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
+      <li><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>
