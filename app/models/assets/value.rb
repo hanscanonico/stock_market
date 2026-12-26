@@ -31,11 +31,28 @@ module Assets
       scope.chronological
     }
 
+    CLOSES_SQL = <<~SQL.squish
+      SELECT wanted.day, asset.id, latest.close
+      FROM unnest(ARRAY[:dates]::date[]) AS wanted(day)
+      CROSS JOIN unnest(ARRAY[:asset_ids]::bigint[]) AS asset(id)
+      CROSS JOIN LATERAL (
+        SELECT close
+        FROM asset_values
+        WHERE asset_values.asset_id = asset.id AND asset_values.date BETWEEN wanted.day - :max_age AND wanted.day
+        ORDER BY asset_values.date DESC
+        LIMIT 1
+      ) latest
+    SQL
+
     # { asset_id => last close on or before +date+ }, leaving out those more than +max_age+ days old.
-    def self.closes_at(date, asset_ids:, max_age:)
-      where(asset_id: asset_ids, date: (date - max_age)..date)
-        .order(:asset_id, date: :desc)
-        .pluck(Arel.sql("DISTINCT ON (asset_id) asset_id"), :close).to_h
+    def self.closes_at(date, **) = closes_at_each([date], **).fetch(date)
+
+    # The same for several dates, in one query: { date => { asset_id => close } }.
+    def self.closes_at_each(dates, asset_ids:, max_age:)
+      sql = sanitize_sql([CLOSES_SQL, { dates: dates.uniq, asset_ids: asset_ids, max_age: max_age }])
+      rows = with_connection { |connection| connection.select_rows(sql, "#{name} Load") }
+      closes = rows.group_by(&:first).transform_values { |found| found.to_h { |_, id, close| [id, close] } }
+      dates.index_with { |date| closes.fetch(date, {}) }
     end
 
     # What charts and indicators read of a day. An index has over 20,000: records take 1.6 times as long to read.

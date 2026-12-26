@@ -101,6 +101,12 @@ if (dsn && env === "production") {
         environment: env,
         release: document.querySelector('meta[name="sentry-release"]')?.content || undefined,
         tracesSampleRate: 0.1,
+        // A visitor's lost connection, in the words of Chrome, Firefox and Safari. A script that can't load says more.
+        ignoreErrors: [
+          /^(TypeError: )?Failed to fetch$/,
+          /^(TypeError: )?NetworkError when attempting to fetch resource\.$/,
+          /^(TypeError: )?Load failed$/,
+        ],
       })
     })
     .catch((e) => console.warn("Sentry failed to load", e))

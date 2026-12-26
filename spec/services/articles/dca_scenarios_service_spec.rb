@@ -22,6 +22,13 @@ RSpec.describe Articles::DcaScenariosService do
     expect(row.gain_percent.to_f).to be_within(0.01).of(144.44) # 733.33 for 300
   end
 
+  it "reads the prices once, however many start dates it is given" do
+    coin
+    one = count_queries { described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2024-01-01"]) }
+
+    expect(count_queries { described_class.call(symbol: "COIN-USD", amount: 100, start_dates: %w[2024-01-01 2024-02-01 2024-03-01]) }).to eq(one)
+  end
+
   it "skips start dates before the history begins" do
     result = described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2023-01-01", "2024-02-01"])
 

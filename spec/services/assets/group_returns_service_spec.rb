@@ -23,11 +23,11 @@ RSpec.describe Assets::GroupReturnsService do
     expect(returns("AAA.PA")).to eq(year_to_date: 50.0, year: 87.5, five_years: 200.0, ten_years: 500.0)
   end
 
-  it "works out the periods asked for only", :aggregate_failures do
+  it "works out the periods asked for only, all in one query", :aggregate_failures do
     stock_with("AAA.PA", Date.new(2021, 12, 17) => 50.0, Date.new(2025, 12, 19) => 80.0, session => 150.0)
 
     expect(result("AAA.PA", periods: [:year]).rows.sole.returns).to eq(year: 87.5)
-    expect(count_queries { result("AAA.PA", periods: [:year]) }).to eq(count_queries { result("AAA.PA") } - 3)
+    expect(count_queries { result("AAA.PA", periods: [:year]) }).to eq(count_queries { result("AAA.PA") })
   end
 
   it "gives the returns of the instrument page" do
