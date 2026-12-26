@@ -38,15 +38,19 @@ module Assets
       PriceChange.new(first_price: first, last_price: last).percent_change if first&.positive?
     end
 
-    def last_closes = @last_closes ||= closes_at(session_date)
+    def last_closes = closes[session_date]
+    def starts = @starts ||= start_dates.transform_values { |date| closes[date] }
 
-    def starts
-      @starts ||= PERIODS.slice(*@periods).to_h { |period, anchor| [period, closes_at(anchor.call(base_date(period)))] }
+    def start_dates
+      @start_dates ||= PERIODS.slice(*@periods).to_h { |period, anchor| [period, anchor.call(base_date(period))] }
     end
 
     # In the first days of January the newest session is still last year's.
     def base_date(period) = period == :year_to_date ? session_date : @today
 
-    def closes_at(date) = Value.closes_at(date, asset_ids: stocks.map(&:id), max_age: MAX_START_AGE)
+    def closes
+      @closes ||= Value.closes_at_each([session_date, *start_dates.values],
+                                       asset_ids: stocks.map(&:id), max_age: MAX_START_AGE)
+    end
   end
 end

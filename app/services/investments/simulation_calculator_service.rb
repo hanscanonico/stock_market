@@ -7,14 +7,16 @@ module Investments
 
     Purchase = Data.define(:date, :shares)
 
-    # +current_price+ values a simulation that runs up to today, in place of its last close.
-    def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly, current_price: nil)
+    # +current_price+ values a simulation that runs up to today, in place of its last close. +bars+ are those up to
+    # the end date, oldest first, from a caller that has them.
+    def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly, current_price: nil, bars: nil)
       @asset = asset
       @amount = amount.to_f
       @start_date = start_date
       @end_date = end_date || Date.current
       @frequency = frequency.to_sym
       @current_price = current_price
+      @bars = bars
     end
 
     def call
@@ -63,7 +65,7 @@ module Investments
 
     # A start centuries before the first price would otherwise try every month in between.
     def periods_before_prices(months)
-      first_bar = asset_values_sorted.first&.date || @start_date
+      first_bar = bars.first&.date || @start_date
       months_between = ((first_bar.year - @start_date.year) * 12) + first_bar.month - @start_date.month
       [months_between / months, 0].max
     end
@@ -84,22 +86,14 @@ module Investments
       @shares_held ||= purchases.inject(0.0) { |held, purchase| held + purchase.shares }
     end
 
-    def asset_values_by_date
-      @asset_values_by_date ||= @asset.asset_values
-                                      .on_or_before(@end_date)
-                                      .chronological
-                                      .index_by(&:date)
-    end
-
-    def asset_values_sorted
-      @asset_values_sorted ||= asset_values_by_date.values.sort_by(&:date)
-    end
+    def bars = @bars ||= @asset.asset_values.on_or_before(@end_date).chronological.bars
+    def bars_by_date = @bars_by_date ||= bars.index_by(&:date)
 
     def price_for_date(date)
-      return asset_values_by_date[date].close if asset_values_by_date[date]
+      return bars_by_date[date].close if bars_by_date[date]
 
       # Non-trading days (weekends/holidays) fall back to the last close before them.
-      closest = asset_values_sorted.rfind { |sv| sv.date <= date }
+      closest = bars.rfind { |bar| bar.date <= date }
       closest&.close
     end
 
@@ -116,24 +110,18 @@ module Investments
     end
 
     def calculate_chart_data
-      asset_values = load_asset_values_for_chart
-      return { labels: [], datasets: [] } if asset_values.empty?
+      drawn = bars.drop_while { |bar| bar.date < @start_date }
+      return { labels: [], datasets: [] } if drawn.empty?
 
-      build_chart_structure(process_asset_values(asset_values))
+      build_chart_structure(running_totals(drawn))
     end
 
-    def load_asset_values_for_chart
-      @asset.asset_values
-            .by_date_range(@start_date, @end_date)
-            .to_a
-    end
-
-    def process_asset_values(asset_values)
+    def running_totals(drawn)
       pending = purchases.dup
       invested = 0.0
       shares = 0.0
-      points = asset_values.map do |bar|
-        settled = settle(pending, through: bar.equal?(asset_values.last) ? @end_date : bar.date)
+      points = drawn.map do |bar|
+        settled = settle(pending, through: bar.equal?(drawn.last) ? @end_date : bar.date)
         invested += @amount * settled.size
         settled.each { |purchase| shares += purchase.shares }
         [bar.date.strftime("%Y-%m-%d"), invested.round(2), (shares * bar.close).round(2).to_f]

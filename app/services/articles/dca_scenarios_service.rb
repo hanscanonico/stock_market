@@ -25,23 +25,27 @@ module Articles
     private
 
     def compute(asset)
-      as_of = latest_close(asset)&.first
-      return if as_of.nil? || @start_dates.empty?
+      bars = asset.asset_values.on_or_before(Date.current).chronological.bars
+      return if bars.empty?
 
-      rows = @start_dates.select { |start| covered?(asset, start, as_of) }.map { |start| row(asset, start, as_of) }
-      Result.new(as_of: as_of, series: series_for(asset), amount: @amount, rows: rows) if rows.any?
+      rows = @start_dates.select { |start| covered?(bars, start) }.map { |start| row(asset, bars, start) }
+      Result.new(as_of: bars.last.date, series: series_for(asset), amount: @amount, rows: rows) if rows.any?
     end
 
     # Buying across a hole in the history would fill at a stale close, so such a window is left out.
-    def covered?(asset, start, as_of)
-      return false unless start < as_of && close_near(asset, start)&.last&.positive?
+    def covered?(bars, start)
+      return false unless start < bars.last.date && buyable?(bars.rfind { |bar| bar.date <= start }, start)
 
-      contiguous_segments(asset.asset_values.where(date: start..as_of).order(:date).pluck(:date, :close)).one?
+      contiguous_segments(bars.drop_while { |bar| bar.date < start }.map { |bar| [bar.date, bar.close] }).one?
     end
 
-    def row(asset, start, as_of)
+    def buyable?(bar, start)
+      bar && start - bar.date <= START_TOLERANCE_DAYS && bar.close.positive?
+    end
+
+    def row(asset, bars, start)
       result = Investments::SimulationCalculatorService.call(asset: asset, amount: @amount, start_date: start,
-                                                             end_date: as_of)
+                                                             end_date: bars.last.date, bars: bars)
       Row.new(start_date: start, investments: result[:investment_count], invested: result[:total_invested],
               value: result[:final_value], gain_percent: result[:gain_loss_percent])
     end

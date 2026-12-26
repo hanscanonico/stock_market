@@ -110,6 +110,18 @@ RSpec.describe LiveQuotes::Board do
     travel(31.minutes) { expect(described_class.read(%w[AAPL])).to be_empty }
   end
 
+  it "deletes nothing while reading quotes and requests that are over", :aggregate_failures do
+    allow(Rails.cache).to receive(:delete_entry).and_call_original
+    described_class.ask_for(%w[AAPL MSFT])
+    publish(live_quote("AAPL"), live_quote("MSFT"), asked: [])
+
+    travel(31.minutes) do
+      expect(described_class.read(%w[AAPL MSFT])).to be_empty
+      expect { described_class.ask_for(%w[AAPL MSFT]) }.to have_enqueued_job(RefreshLiveQuotesJob).with(%w[AAPL MSFT], day: false)
+    end
+    expect(Rails.cache).not_to have_received(:delete_entry)
+  end
+
   describe "a closing price" do
     let(:closed_at) { Time.utc(2026, 12, 23, 21) }
 

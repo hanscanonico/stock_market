@@ -12,6 +12,8 @@ module LiveQuotes
     REQUESTS_PER_MINUTE = 30
     # Lists cost the most requests, and must not use up those of the pages about one asset.
     LIST_REQUESTS_PER_MINUTE = 20
+    # Not the cache's own expiry: Solid Cache deletes each expired entry it reads with a statement of its own.
+    Kept = Data.define(:value, :until)
     # The nightly imports drain within 7 minutes; a run that never ends must not stop the quotes for good.
     IMPORT_WINDOW = 20.minutes
 
@@ -21,15 +23,14 @@ module LiveQuotes
       def read(symbols)
         return {} unless enabled?
 
-        Rails.cache.read_multi(*symbols.map { |symbol| key(symbol) }).values.index_by(&:symbol)
+        read_kept(symbols.map { |symbol| key(symbol) }).values.index_by(&:symbol)
       end
 
       def write(quotes, asked:)
         kept = read(quotes.map(&:symbol))
-        newest = quotes.to_h { |quote| [key(quote.symbol), quote.after(kept[quote.symbol])] }
+        newest = quotes.map { |quote| quote.after(kept[quote.symbol]) }
         now = Time.current
-        newest.group_by { |_, quote| kept_until(quote, now) }
-              .each { |time, entries| Rails.cache.write_multi(entries.to_h, expires_at: time) }
+        Rails.cache.write_multi(newest.to_h { |quote| [key(quote.symbol), Kept.new(quote, kept_until(quote, now))] })
         settle(quotes.map(&:symbol), asked)
       end
 
@@ -77,13 +78,18 @@ module LiveQuotes
       end
 
       def mark(symbols, answer, duration)
-        Rails.cache.write_multi(symbols.to_h { |symbol| [asked_key(symbol), answer] }, expires_in: duration)
+        kept = Kept.new(answer, duration.from_now)
+        Rails.cache.write_multi(symbols.to_h { |symbol| [asked_key(symbol), kept] })
       end
 
       # { symbol => "asked" or "unknown" }
       def answers_to(symbols)
         keys = symbols.index_by { |symbol| asked_key(symbol) }
-        Rails.cache.read_multi(*keys.keys).transform_keys(keys)
+        read_kept(keys.keys).transform_keys(keys)
+      end
+
+      def read_kept(keys)
+        Rails.cache.read_multi(*keys).select { |_, kept| kept.until.future? }.transform_values(&:value)
       end
 
       def within?(most, counter)
@@ -92,8 +98,8 @@ module LiveQuotes
 
       def counter_key(counter) = "live_quotes/#{counter}/#{Time.current.to_i / 60}"
 
-      def key(symbol) = "live_quotes/v5/#{symbol}"
-      def asked_key(symbol) = "live_quotes/asked/#{symbol}"
+      def key(symbol) = "live_quotes/v6/#{symbol}"
+      def asked_key(symbol) = "live_quotes/asked/v2/#{symbol}"
     end
   end
 end

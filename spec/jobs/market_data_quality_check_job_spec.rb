@@ -79,6 +79,21 @@ RSpec.describe MarketDataQualityCheckJob do
     expect_alert("moves over 50% with no split: AAPL #{yesterday} (-96.0%)")
   end
 
+  context "with a company that went bankrupt" do
+    let(:asset) { create(:stock, symbol: "GOEVQ") }
+
+    { "active" => 22_344, "untraded" => 0 }.each do |kind, volume|
+      it "accepts a move over 50% on an #{kind} day, one tick of its price" do
+        store_bar(yesterday - 1, close: 0.0003, stored_at: 2.days.ago)
+        store_bar(yesterday, close: 0.0001, volume: volume)
+
+        described_class.perform_now
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+    end
+  end
+
   it "accepts a one-day move over 50% on a recorded split" do
     store_bar(yesterday - 1, close: 100.0, stored_at: 2.days.ago)
     store_bar(yesterday, close: 4.0, stock_splits: 25.0)

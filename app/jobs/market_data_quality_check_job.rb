@@ -83,8 +83,10 @@ class MarketDataQualityCheckJob < ApplicationJob
     UNTRADED_CHECKED_TYPES.include?(bar.assetable_type) && bar.volume.zero? && bar.high == bar.low
   end
 
+  # What is left of a bankrupt company trades at a fraction of a cent, where one tick can double the price.
   def moved_over?(bar, limit)
-    bar.previous_close&.positive? && bar.stock_splits.zero? && move(bar).abs > limit
+    bar.previous_close&.positive? && bar.stock_splits.zero? && move(bar).abs > limit &&
+      Asset.symbols_with_fate.exclude?(bar.symbol)
   end
 
   def move(bar)
