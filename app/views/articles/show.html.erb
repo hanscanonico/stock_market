@@ -12,14 +12,14 @@
 <%= json_ld(@page.faq_schema(body.faq)) if body.faq? %>
 
 <div class="container-narrow article-page">
-  <nav class="article-breadcrumb" aria-label="<%= t("articles.show.breadcrumb") %>">
-    <%= link_to t("articles.show.back"), articles_path %>
+  <nav aria-label="<%= t("articles.show.breadcrumb") %>">
+    <%= link_to t("articles.show.back"), articles_path, class: "back-link" %>
   </nav>
 
   <article>
     <header class="article-header">
       <p class="eyebrow"><%= link_to @page.category_name, articles_path(anchor: @page.category.dasherize) %></p>
-      <h1 class="article-title"><%= @page.headline %></h1>
+      <h1><%= @page.headline %></h1>
       <p class="article-dek"><%= @page.description %></p>
       <p class="article-meta">
         <span><%= @page.date_label %> <%= article_date(@page.updated_on) %></span>
@@ -49,7 +49,7 @@
 
     <% if @page.tested_strategies.any? %>
       <section class="article-instruments" aria-labelledby="article-tested-title">
-        <h2 id="article-tested-title" class="article-aside-title"><%= t("arena.examples.in_article") %></h2>
+        <h2 id="article-tested-title"><%= t("arena.examples.in_article") %></h2>
         <% @page.tested_strategies.each do |example| %>
           <p>
             <%= link_to t("arena.examples.title", name: example.template.name), arena_example_path(example.template.slug) %>.
@@ -63,13 +63,13 @@
 
     <% if @page.instruments.any? %>
       <section class="article-instruments" aria-labelledby="article-instruments-title">
-        <h2 id="article-instruments-title" class="article-aside-title"><%= t("articles.show.instruments") %></h2>
+        <h2 id="article-instruments-title"><%= t("articles.show.instruments") %></h2>
         <%= render "shared/instrument_links", assets: @page.instruments %>
       </section>
     <% end %>
 
     <section class="article-related" aria-labelledby="article-related-title">
-      <h2 id="article-related-title" class="article-aside-title"><%= t("articles.show.related") %></h2>
+      <h2 id="article-related-title"><%= t("articles.show.related") %></h2>
       <ul class="article-related-list">
         <% @page.related.each do |related| %>
           <li class="article-related-item">

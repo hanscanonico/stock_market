@@ -1,12 +1,12 @@
 <% set_seo(title: t("weekdays.seo.title"), description: t("weekdays.seo.description"), canonical: weekdays_path) %>
 
 <div class="container container-narrow mt-6">
-  <h1 class="text-2xl font-bold"><%= t("weekdays.title") %></h1>
+  <h1><%= t("weekdays.title") %></h1>
   <p class="mt-4"><%= t("weekdays.intro") %></p>
   <% if @page.indexes.any? %>
     <%= render partial: "index", collection: @page.indexes, as: :index %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("weekdays.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("weekdays.reading.title") %></h2>
     <% %w[closes averages history].each do |note| %>
       <p class="mt-2"><%= t("weekdays.reading.#{note}") %></p>
     <% end %>

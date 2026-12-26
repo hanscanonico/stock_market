@@ -1,4 +1,4 @@
-<h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<h2 class="mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
 <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
 <ul class="mt-2">
   <% quarter_facts(index).each do |fact| %>
@@ -30,7 +30,7 @@
     </table>
   </div>
 <% end %>
-<h3 class="text-base font-semibold mt-6"><%= t("quarters.years_title", year: index.years.last.number) %></h3>
+<h3 class="mt-6"><%= t("quarters.years_title", year: index.years.last.number) %></h3>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("quarters.years_table", name: index.name) %>">
   <table class="period-table period-table-compact">
     <thead>

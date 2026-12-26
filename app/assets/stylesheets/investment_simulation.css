@@ -1,14 +1,9 @@
-/* The share button sits beside the title, and the text under both. */
-.simulator-head {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: var(--space-1) var(--space-4);
-  margin-bottom: var(--space-6);
-}
+/* A long title folds beside the share button. */
+.simulator-head h1 { flex: 1 1 12rem; }
 
-.simulator-head > p {
-  grid-column: 1 / -1;
+/* On a phone the button is an icon, whose bottom edge would stand on the title's baseline and push the title down. */
+@media (max-width: 48em) {
+  .simulator-head .share-button { align-self: start; }
 }
 
 .simulator {
@@ -44,8 +39,6 @@
 .simulation-outcome {
   margin: 0;
   font-size: var(--font-size-3xl);
-  line-height: var(--line-height-snug);
-  text-wrap: balance;
 }
 
 .simulation-outcome a {

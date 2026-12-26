@@ -1,7 +1,7 @@
 <% set_seo(title: t("elections.seo.title"), description: t("elections.seo.description"), canonical: elections_path) %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
-  <h1 class="text-2xl font-bold"><%= t("elections.title") %></h1>
+  <h1><%= t("elections.title") %></h1>
   <p class="mt-4"><%= t("elections.intro") %></p>
   <% if @page.last_date %>
     <% if @page.upcoming %>
@@ -11,7 +11,7 @@
 
     <%= render partial: "table", collection: @page.tables %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("elections.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("elections.reading.title") %></h2>
     <% %w[cases context method].each do |note| %>
       <p class="mt-2"><%= t("elections.reading.#{note}") %></p>
     <% end %>

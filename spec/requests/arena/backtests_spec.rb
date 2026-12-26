@@ -444,7 +444,7 @@ RSpec.describe "Arena::Backtests" do
 
         expect(response.body).to include("both tests had the same amount")
         expect(response.body).not_to include("The table stops on that day")
-        expect(table[1]).to eq(["Settings", "Rounds: No resetTrading costs paid", "Rounds: 1 MonthNo trading costs"])
+        expect(table[1]).to eq(["Settings", "Rounds: No resetTrading costs paid", "Rounds: 1 monthNo trading costs"])
         expect(table.map(&:first)).not_to include("Window")
       end
 

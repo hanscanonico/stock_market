@@ -1,15 +1,15 @@
 <% set_seo(title: t("corrections.seo.title"), description: t("corrections.seo.description"), canonical: corrections_path) %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
-  <h1 class="text-2xl font-bold"><%= t("corrections.title") %></h1>
+  <h1><%= t("corrections.title") %></h1>
   <p class="mt-4"><%= t("corrections.intro") %></p>
   <% if @page.indexes.any? %>
     <%= render partial: "index", collection: @page.indexes, as: :index %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("drawdowns.from_indexes") %></h2>
+    <h2 class="mt-6"><%= t("drawdowns.from_indexes") %></h2>
     <%= render "drawdowns/links", stocks: Drawdowns::ShowPage.stocks %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("corrections.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("corrections.reading.title") %></h2>
     <p class="mt-2"><%= t("corrections.reading.definition") %></p>
     <p class="mt-2"><%= t("corrections.reading.guide_html", guide: link_to_article("bull-vs-bear-market", t("corrections.reading.guide"))) %></p>
     <p class="mt-2"><%= t("corrections.reading.next") %></p>

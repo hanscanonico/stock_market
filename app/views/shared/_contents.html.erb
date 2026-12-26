@@ -1,7 +1,7 @@
 <%# locals: (title:, intro:, topics:, sections:) %>
 <div class="container contents-page">
   <header class="contents-header">
-    <h1 class="contents-heading"><%= title %></h1>
+    <h1><%= title %></h1>
     <p class="contents-intro"><%= intro %></p>
     <nav class="contents-topics" aria-label="<%= topics %>">
       <% sections.each do |section| %>
@@ -13,7 +13,7 @@
   <% sections.each do |section| %>
     <section id="<%= section.id %>" class="contents-section">
       <div class="contents-theme">
-        <h2 class="contents-title"><%= section.name %></h2>
+        <h2><%= section.name %></h2>
         <%= tag.p(section.description, class: "contents-lead") if section.description %>
       </div>
       <ul class="contents-list" role="list">

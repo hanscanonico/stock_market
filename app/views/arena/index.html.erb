@@ -5,7 +5,7 @@
   <div class="flex flex-between flex-wrap gap-4 items-start mb-6">
     <header class="arena-header">
       <span class="eyebrow"><%= t("arena.title") %></span>
-      <h1 class="arena-title"><%= whole_words(t("arena.headline")) %></h1>
+      <h1><%= whole_words(t("arena.headline")) %></h1>
       <p class="arena-lead"><%= t("arena.lead") %></p>
       <% if !turbo_frame_request? && @leaderboard.record.any? %>
         <p>
@@ -17,10 +17,10 @@
     </header>
     <div class="flex flex-wrap gap-2 items-center">
       <% if @leaderboard.show_my_agents? %>
-        <%= link_to t("arena.cta.my_agents"), arena_agents_path, class: "btn btn-secondary btn-sm" %>
+        <%= link_to t("arena.cta.my_agents"), arena_agents_path, class: "btn btn-outline btn-sm" %>
       <% end %>
       <% if @leaderboard.can_create_agent? %>
-        <%= link_to t("arena.cta.button"), new_arena_agent_path, class: "btn btn-secondary btn-sm" %>
+        <%= link_to t("arena.cta.button"), new_arena_agent_path, class: "btn btn-outline btn-sm" %>
       <% end %>
       <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary btn-sm" %>
     </div>

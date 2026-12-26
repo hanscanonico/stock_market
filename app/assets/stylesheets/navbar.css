@@ -218,12 +218,7 @@
   font-weight: var(--font-weight-medium);
   transition: background-color var(--transition-default), color var(--transition-default);
   white-space: nowrap;
-  border: none;
-  background: transparent;
-  cursor: pointer;
   width: 100%;
-  text-align: left;
-  font-family: inherit;
 }
 
 .navbar-dropdown-item:hover {

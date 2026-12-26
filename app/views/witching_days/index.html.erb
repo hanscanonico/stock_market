@@ -1,6 +1,6 @@
 <% set_seo(title: t("witching_days.seo.title", year: @page.year), description: t("witching_days.seo.description", year: @page.year), canonical: witching_days_path) %>
 <div class="container-narrow py-6">
-  <h1 class="text-2xl font-bold"><%= t("witching_days.title") %></h1>
+  <h1><%= t("witching_days.title") %></h1>
   <p class="mt-4"><%= t("witching_days.intro") %></p>
   <% if @page.markets.any? %>
     <p class="mt-4"><strong><%= witching_days_answer(@page.markets.first) %></strong></p>
@@ -9,7 +9,7 @@
       <p class="mt-4"><%= t("witching_days.busier", volume: article_number(@page.markets.first.all.volume, precision: 1)) %></p>
     <% end %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("witching_days.upcoming.title") %></h2>
+    <h2 class="mt-6"><%= t("witching_days.upcoming.title") %></h2>
     <ul class="mt-2">
       <% @page.markets.each do |market| %>
         <% market.upcoming.group_by(&:year).each do |year, dates| %>
@@ -21,7 +21,7 @@
     <p class="mt-2"><%= link_to t("market_dates.link"), market_dates_path %></p>
 
     <% @page.markets.each do |market| %>
-      <h2 class="text-lg font-semibold mt-6"><%= t("witching_days.decades.title", index: market.index_name) %></h2>
+      <h2 class="mt-6"><%= t("witching_days.decades.title", index: market.index_name) %></h2>
       <p class="mt-2"><%= t("witching_days.decades.note", date: l(market.last_date, format: :session)) %></p>
       <%= render layout: "table", locals: { label: t("witching_days.decades.title", index: market.index_name), first_column: t("witching_days.columns.years"), index_name: market.index_name } do %>
         <% [*market.decades, market.any].each do |group| %>
@@ -40,7 +40,7 @@
     <% end %>
 
     <% @page.markets.each do |market| %>
-      <h2 class="text-lg font-semibold mt-6"><%= t("witching_days.list.title", index: market.index_name, year: WitchingDays::IndexPage::LISTED_SINCE) %></h2>
+      <h2 class="mt-6"><%= t("witching_days.list.title", index: market.index_name, year: WitchingDays::IndexPage::LISTED_SINCE) %></h2>
       <%= render layout: "table", locals: { label: t("witching_days.list.title", index: market.index_name, year: WitchingDays::IndexPage::LISTED_SINCE), first_column: t("witching_days.columns.date"), index_name: market.index_name } do %>
         <% market.years_since(WitchingDays::IndexPage::LISTED_SINCE).each do |year, days| %>
           <tr><th scope="rowgroup" colspan="4"><%= year %></th></tr>
@@ -57,7 +57,7 @@
       <% end %>
     <% end %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("witching_days.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("witching_days.reading.title") %></h2>
     <% %w[volume names method].each do |note| %>
       <p class="mt-2"><%= t("witching_days.reading.#{note}") %></p>
     <% end %>

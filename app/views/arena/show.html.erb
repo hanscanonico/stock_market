@@ -1,13 +1,10 @@
 <% set_seo(title: t("seo.alpha_arena.agent_title", name: @agent_page.title), description: arena_agent_description(@agent_page), canonical: alpha_arena_agent_url(@agent_page.agent.slug), noindex: !@agent_page.agent.public?) %>
 
 <div class="container mt-6">
-  <div class="mb-4">
-    <%= link_to t("arena.agent.back"), alpha_arena_path, class: "text-sm text-muted" %>
-  </div>
-
-  <div class="flex flex-between flex-wrap items-start gap-4 mb-6">
+  <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
+  <div class="title-row">
     <header class="arena-header">
-      <h1 class="arena-title"><%= @agent_page.agent.name %></h1>
+      <h1><%= @agent_page.agent.name %></h1>
       <% if @agent_page.agent.continuous? %>
         <span class="badge badge-warning"><%= t("arena.agent.private_badge") %></span>
       <% else %>
@@ -19,7 +16,7 @@
       <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
     </header>
     <% if @agent_page.can_backtest? %>
-      <%= link_to t("arena.agent.backtest"), new_arena_backtest_path(agent: @agent_page.agent.slug), class: "btn btn-secondary btn-sm" %>
+      <%= link_to t("arena.agent.backtest"), new_arena_backtest_path(agent: @agent_page.agent.slug), class: "btn btn-outline btn-sm" %>
     <% end %>
   </div>
 
@@ -30,7 +27,7 @@
 
     <% if @agent_page.chart? %>
       <section class="arena-panel">
-        <h2 class="arena-panel-title"><%= t("arena.agent.equity") %></h2>
+        <h2><%= t("arena.agent.equity") %></h2>
         <p class="text-sm text-muted m-0">
           <%= t("arena.agent.equity_note") %>
           <% if @agent_page.outage %>
@@ -41,14 +38,14 @@
       </section>
     <% end %>
 
-    <h2 class="text-lg font-semibold mb-3"><%= t("arena.agent.positions") %></h2>
+    <h2><%= t("arena.agent.positions") %></h2>
 
     <div id="live_agent_positions">
       <%= render "arena/agent_positions", agent_page: @agent_page %>
     </div>
 
     <section id="transactions">
-      <h2 class="text-lg font-semibold mb-3 mt-6"><%= t("arena.agent.transactions") %></h2>
+      <h2 class="mt-6"><%= t("arena.agent.transactions") %></h2>
 
       <% if @agent_page.transactions.empty? %>
         <p class="text-muted"><%= t("arena.agent.no_transactions") %></p>

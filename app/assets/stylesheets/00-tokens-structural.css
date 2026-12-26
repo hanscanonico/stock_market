@@ -82,6 +82,9 @@
   --z-toast:         1100;
   --z-tooltip:       1200;
 
+  --page-title-size:    var(--font-size-4xl);
+  --section-title-size: var(--font-size-2xl);
+
   --container-max-width:    1300px;
   --container-max-width-lg: 1600px;
   --navbar-height:          4.5rem;
@@ -132,10 +135,12 @@
 
 @media (max-width: 48em) {
   :root {
-    --navbar-height: var(--navbar-height-mobile);
-    --card-padding:  var(--space-5);
-    --btn-padding-x: var(--space-4);
-    --btn-padding-y: var(--space-2);
+    --page-title-size:    1.75rem;
+    --section-title-size: 1.375rem;
+    --navbar-height:      var(--navbar-height-mobile);
+    --card-padding:       var(--space-5);
+    --btn-padding-x:      var(--space-4);
+    --btn-padding-y:      var(--space-2);
   }
 }
 
@@ -171,10 +176,9 @@
 }
 
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: var(--font-size-xs);
-  letter-spacing: var(--letter-spacing-widest);
-  text-transform: uppercase;
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
   color: var(--accent);
   font-weight: var(--font-weight-semibold);
 }

@@ -1,13 +1,13 @@
 <% set_seo(title: t("clock_changes.seo.title", year: @page.gaps.first.end.year), description: t("clock_changes.seo.description"), canonical: clock_changes_path) %>
 <div class="container-narrow py-6">
-  <h1 class="text-2xl font-bold"><%= t("clock_changes.title") %></h1>
+  <h1><%= t("clock_changes.title") %></h1>
   <p class="mt-4"><%= t("clock_changes.intro") %></p>
   <% if @page.markets.any? %>
     <p class="mt-4"><strong><%= clock_change_answer(@page.markets.first) %></strong></p>
     <p class="mt-4"><%= clock_change_worst(@page.markets.first) %></p>
   <% end %>
 
-  <h2 class="text-lg font-semibold mt-6"><%= t("clock_changes.hours.title") %></h2>
+  <h2 class="mt-6"><%= t("clock_changes.hours.title") %></h2>
   <p class="mt-2"><%= t("clock_changes.hours.note") %></p>
   <%= render layout: "table", locals: { label: t("clock_changes.hours.title"), columns: [t("clock_changes.hours.dates"), *@page.views.map { |view| t("clock_changes.hours.#{view.city}") }] } do %>
     <% @page.gaps.each do |gap| %>
@@ -27,7 +27,7 @@
   <% end %>
 
   <% @page.markets.each do |market| %>
-    <h2 class="text-lg font-semibold mt-6"><%= t("clock_changes.seasons.title", index: market.index_name) %></h2>
+    <h2 class="mt-6"><%= t("clock_changes.seasons.title", index: market.index_name) %></h2>
     <p class="mt-2"><%= t("clock_changes.seasons.note", date: l(market.last_date, format: :session)) %></p>
     <%= render layout: "table", locals: { label: t("clock_changes.seasons.title", index: market.index_name), columns: t("clock_changes.seasons.columns") } do %>
       <% market.seasons.each do |season| %>
@@ -46,7 +46,7 @@
   <% end %>
 
   <% @page.markets.each do |market| %>
-    <h2 class="text-lg font-semibold mt-6"><%= t("clock_changes.years.title", index: market.index_name) %></h2>
+    <h2 class="mt-6"><%= t("clock_changes.years.title", index: market.index_name) %></h2>
     <%= render layout: "table", locals: { label: t("clock_changes.years.title", index: market.index_name), columns: t("clock_changes.years.columns") } do %>
       <% market.years.each do |year, days| %>
         <tr>
@@ -59,7 +59,7 @@
   <% end %>
 
   <% if @page.markets.any? %>
-    <h2 class="text-lg font-semibold mt-6"><%= t("clock_changes.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("clock_changes.reading.title") %></h2>
     <% %w[studies few session].each do |note| %>
       <p class="mt-2"><%= t("clock_changes.reading.#{note}") %></p>
     <% end %>

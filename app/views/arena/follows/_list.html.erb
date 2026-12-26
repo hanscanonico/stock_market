@@ -1,6 +1,6 @@
 <%# locals: (follows:) %>
 <section class="mt-8" id="follows">
-  <h2 class="text-xl font-semibold mb-3"><%= t("arena.follows.list.heading") %></h2>
+  <h2><%= t("arena.follows.list.heading") %></h2>
   <% if follows.empty? %>
     <p class="text-muted"><%= t("arena.follows.list.empty") %> <%= link_to t("arena.follows.list.see"), arena_signals_path %></p>
   <% else %>

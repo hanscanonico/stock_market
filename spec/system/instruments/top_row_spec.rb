@@ -22,7 +22,8 @@ RSpec.describe "Top row of an instrument page", :js do
     visit_gold(390)
 
     back, buttons = [".asset-topbar-back", ".asset-topbar-actions"].map { |css| find(css).rect }
-    expect(buttons).to have_attributes(x: be >= back.x + back.width, height: be < back.height + 1)
+    tallest = all(".asset-topbar-actions > *").map { |button| button.rect.height }.max
+    expect(buttons).to have_attributes(x: be >= back.x + back.width, height: tallest)
   end
 
   it "gives the buttons short names on a phone, and says all of them on a wider screen", :aggregate_failures do

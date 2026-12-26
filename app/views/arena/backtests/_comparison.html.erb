@@ -2,7 +2,7 @@
 <% sides = comparison.sides %>
 <% changes = arena_changed_settings(comparison) %>
 <section class="mb-6">
-  <h2 class="text-lg font-semibold mb-2"><%= t("arena.comparison.title") %></h2>
+  <h2><%= t("arena.comparison.title") %></h2>
   <p class="mb-3">
     <%= t(comparison.outcome, scope: "arena.comparison.outcome", gap: arena_money(comparison.gap&.abs),
                               date: l(comparison.after.reached, format: :long)) %>

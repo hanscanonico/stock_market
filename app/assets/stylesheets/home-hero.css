@@ -14,13 +14,8 @@
 .home-hero-headline {
   margin: 0;
   max-width: 26ch;
-  font-family: var(--font-display);
   font-size: var(--font-size-5xl);
   font-weight: var(--font-weight-normal);
-  letter-spacing: var(--letter-spacing-display);
-  line-height: var(--line-height-tight);
-  color: var(--ink);
-  text-wrap: balance;
 }
 
 .home-hero-subtitle {

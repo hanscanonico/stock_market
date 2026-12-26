@@ -63,7 +63,7 @@ RSpec.describe "Symbols that are no longer quoted" do
 
       expect { page = page_of("/instruments/AVB", headers: { "Sec-Fetch-Dest" => "document" }) }
         .not_to have_enqueued_job(RefreshLiveQuotesJob)
-      expect(page).to have_no_link("Add Alert")
+      expect(page).to have_no_link("Add alert")
       expect(page).to have_no_css("#live_quote")
     end
 
@@ -71,7 +71,7 @@ RSpec.describe "Symbols that are no longer quoted" do
       stopped("AAPL", "Apple Inc.", on: "2026-08-24")
       page = page_of("/instruments/AAPL")
 
-      expect(page).to have_link("Add Alert")
+      expect(page).to have_link("Add alert")
       expect(page).to have_css("#live_quote")
       expect(page).to have_no_css(".asset-fate")
     end

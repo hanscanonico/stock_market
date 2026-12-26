@@ -3,12 +3,12 @@
 <div class="pricing-page">
   <div class="pricing-plans">
     <header class="pricing-header">
-      <h1 class="pricing-title"><%= t("subscriptions.new.title") %></h1>
+      <h1><%= t("subscriptions.new.title") %></h1>
       <p class="pricing-subtitle"><%= t("subscriptions.new.subtitle") %></p>
     </header>
 
     <section class="pricing-plan">
-      <h2 class="pricing-plan-name"><%= t("subscriptions.new.free") %></h2>
+      <h2><%= t("subscriptions.new.free") %></h2>
       <p class="pricing-price"><%= arena_money(0) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <% if user_signed_in? %>
         <p class="pricing-plan-note"><%= t("subscriptions.new.current_plan") %></p>
@@ -18,7 +18,7 @@
     </section>
 
     <section class="pricing-plan pricing-plan-pro">
-      <h2 class="pricing-plan-name"><%= t("subscriptions.new.pro") %></h2>
+      <h2><%= t("subscriptions.new.pro") %></h2>
       <p class="pricing-price"><%= arena_money(@page.pro_price) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
@@ -52,7 +52,7 @@
   </table>
 
   <section class="pricing-both">
-    <h2 class="pricing-both-title"><%= t("subscriptions.new.both.title") %></h2>
+    <h2><%= t("subscriptions.new.both.title") %></h2>
     <ul>
       <li><%= arena_counted("subscriptions.new.both.instruments", @page.instrument_count) %></li>
       <li><%= t("subscriptions.new.both.indicators", count: @page.indicator_count) %></li>

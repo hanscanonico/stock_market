@@ -1,7 +1,7 @@
 <% set_seo(title: t("sectors.seo.title", year: @page.year), description: t("sectors.seo.description", year: @page.year), canonical: sectors_path) %>
 
 <div class="container mt-6">
-  <h1 class="text-2xl font-bold"><%= t("sectors.title", year: @page.year) %></h1>
+  <h1><%= t("sectors.title", year: @page.year) %></h1>
   <% if @page.rows.any? %>
     <% if @page.summary? %>
       <p class="mt-3" id="group_summary"><%= render @page.summary, page: @page %></p>
@@ -16,7 +16,7 @@
   <% end %>
 
   <% if @page.history_any? %>
-    <h2 class="text-xl font-semibold mt-6"><%= t("sectors.history.title") %></h2>
+    <h2 class="mt-6"><%= t("sectors.history.title") %></h2>
     <p class="mt-2"><%= sectors_history_text(@page.history) %></p>
     <div class="period-table-container sector-years mt-4" role="region" tabindex="0" aria-label="<%= t("sectors.history.title") %>">
       <table class="period-table period-table-compact">
@@ -42,7 +42,7 @@
     </div>
   <% end %>
 
-  <h2 class="text-xl font-semibold mt-6"><%= t("sectors.reading.title") %></h2>
+  <h2 class="mt-6"><%= t("sectors.reading.title") %></h2>
   <% %w[method history chance].each do |note| %>
     <p class="mt-2"><%= t("sectors.reading.#{note}") %></p>
   <% end %>

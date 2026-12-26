@@ -58,7 +58,7 @@ RSpec.describe "Home page" do
     it "reaches the investment simulation without an account" do
       visit root_path
 
-      within(".home-hero") { click_link "Investment Simulation" }
+      within(".home-hero") { click_link "Investment simulation" }
 
       expect(page).to have_current_path(investment_simulations_path)
     end

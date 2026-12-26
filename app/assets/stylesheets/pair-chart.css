@@ -56,7 +56,7 @@
 
 /* The title above the sentence, the chart and its caption below: nothing moves once they come. */
 .pair-chart-room {
-  padding-block: 2rem 11.25rem;
+  padding-block: calc(var(--section-title-size) * var(--line-height-snug) + var(--space-3)) 11.625rem;
 }
 
 /* Takes as many lines as it will above the chart. */
@@ -71,6 +71,6 @@
   }
 
   .pair-chart-room {
-    padding-bottom: 12.375rem;
+    padding-bottom: 12.75rem;
   }
 }

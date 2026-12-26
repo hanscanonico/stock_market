@@ -47,7 +47,7 @@ RSpec.describe "Price alerts", :js do
     expect(page).to have_text("We'll email you when Apple Inc. rises to $363.51.")
 
     within("#price-alerts") { click_button "Pause" }
-    expect(page).to have_css("#price-alerts .badge", text: "PAUSED")
+    expect(page).to have_css("#price-alerts .badge", text: "Paused")
     expect(rows.sole).to have_button("Resume").and have_no_button("Pause")
     within("#price-alerts") { accept_confirm { click_button "Delete" } }
     expect(page).to have_no_css("#price-alerts .alert-row")
@@ -88,7 +88,7 @@ RSpec.describe "Price alerts", :js do
     publish(newest)
     expect(alert.claim!(LiveQuotes::InstrumentPrice.new(asset: apple, quote: newest))).to be_truthy
     come_back_to_the_page
-    expect(page).to have_css("#price-alerts .badge", text: "REACHED")
+    expect(page).to have_css("#price-alerts .badge", text: "Reached")
     expect(rows.sole).to have_text("Rose to $347.00").and have_no_text("to go")
     expect(page).to have_css("#price-alerts button:focus", text: "Delete")
 
@@ -103,12 +103,12 @@ RSpec.describe "Price alerts", :js do
   it "are followed by those on an indicator, whose row shows once that they went off", :aggregate_failures do
     alert = create(:indicator_alert, user: user, asset: apple, repeat: false)
     visit indicator_alerts_path
-    expect(page).to have_css("#indicator-alerts .badge", text: "ACTIVE")
+    expect(page).to have_css("#indicator-alerts .badge", text: "Active")
     find_button("Pause").execute_script("this.focus()")
 
     alert.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: Date.current, value: 72))
     come_back_to_the_page
-    expect(page).to have_css("#indicator-alerts .badge", text: "PAUSED")
+    expect(page).to have_css("#indicator-alerts .badge", text: "Paused")
     expect(page).to have_css("#indicator-alerts .alert-row", text: "triggered less than a minute ago")
 
     expect(page).to have_css("#indicator-alerts button:focus", text: "Resume")
@@ -123,12 +123,12 @@ RSpec.describe "Price alerts", :js do
     # So that the page doesn't refresh its rows before the click.
     Flipper.disable(:live_quotes)
     visit indicator_alerts_path
-    expect(page).to have_css("#price-alerts .badge", text: "ACTIVE")
+    expect(page).to have_css("#price-alerts .badge", text: "Active")
     Flipper.enable(:live_quotes)
     expect(alert.claim!(LiveQuotes::InstrumentPrice.build(asset: apple))).to be_truthy
     within("#price-alerts") { click_button "Pause" }
 
-    expect(page).to have_css("#price-alerts .badge", text: "REACHED")
+    expect(page).to have_css("#price-alerts .badge", text: "Reached")
     expect(rows.sole).to have_text("Rose to $345.50").and have_no_button("Resume")
   end
 

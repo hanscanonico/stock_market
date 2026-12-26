@@ -1,6 +1,6 @@
 <%# locals: (alerts:, limits: false) %>
 <section class="arena-panel">
-  <h2 class="arena-panel-title"><%= t("arena.alerts.heading") %></h2>
+  <h2><%= t("arena.alerts.heading") %></h2>
   <p class="text-muted">
     <%= t("arena.alerts.body") %>
     <%= t("arena.alerts.free", count: Entitlement::FREE_ACTIVE_ALERTS) unless user_signed_in? %>

@@ -83,16 +83,21 @@ html, body {
 }
 
 h1, h2, h3 {
+  margin: 0 0 var(--space-3);
   font-family: var(--font-display);
-  font-weight: var(--font-weight-normal);
+  font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-display);
-  line-height: var(--line-height-tight);
+  line-height: var(--line-height-snug);
   color: var(--ink);
-  margin: 0 0 var(--space-4);
+  text-wrap: balance;
 }
-h1 { font-size: var(--font-size-5xl); }
-h2 { font-size: var(--font-size-4xl); }
-h3 { font-size: var(--font-size-3xl); }
+h1 {
+  margin-bottom: var(--space-4);
+  font-size: var(--page-title-size);
+  line-height: var(--line-height-tight);
+}
+h2 { font-size: var(--section-title-size); }
+h3 { font-size: var(--font-size-lg); }
 
 h4, h5, h6 {
   font-family: var(--font-sans);

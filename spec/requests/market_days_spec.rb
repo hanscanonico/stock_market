@@ -62,7 +62,7 @@ RSpec.describe "Pages of the days markets traded" do
 
     get "/markets/1957/03/04"
     expect(response).to have_http_status(:ok)
-    expect(response.parsed_body.css(".asset-breadcrumb")).to be_empty
+    expect(response.parsed_body.css(".back-link")).to be_empty
   end
 
   it "shows the current prices if there are no closes at all" do

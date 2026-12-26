@@ -18,7 +18,7 @@ RSpec.describe Arena::AgentPage do
     it "tells apart the same agent on two horizons" do
       agent = create(:arena_agent, name: "Claude Opus", horizon: "two_weeks")
 
-      expect(described_class.build(slug: agent.slug).title).to eq("Claude Opus (2 Weeks)")
+      expect(described_class.build(slug: agent.slug).title).to eq("Claude Opus (2 weeks)")
     end
 
     it "is the name alone for a private agent, which has no horizon" do

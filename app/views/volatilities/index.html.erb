@@ -1,12 +1,12 @@
 <% set_seo(title: t("volatilities.seo.title"), description: t("volatilities.seo.description"), canonical: volatilities_path) %>
 
 <div class="container mt-6">
-  <h1 class="text-2xl font-bold"><%= t("volatilities.title") %></h1>
+  <h1><%= t("volatilities.title") %></h1>
   <p class="mt-3"><%= t("volatilities.intro") %></p>
   <% if @page.groups.any? %>
     <% @page.groups.each do |group| %>
       <section class="mt-6" id="<%= group.key %>">
-        <h2 class="text-xl font-semibold"><%= t("volatilities.groups.#{group.key}.title") %></h2>
+        <h2><%= t("volatilities.groups.#{group.key}.title") %></h2>
         <p class="text-muted text-sm mt-1">
           <%= t("volatilities.compared", count: group.rows.size, date: l(group.date, format: :session)) %>
           <% if group.index %>
@@ -20,7 +20,7 @@
       </section>
     <% end %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("volatilities.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("volatilities.reading.title") %></h2>
     <% %w[volatility fall takeover coverage].each do |note| %>
       <p class="mt-2"><%= t("volatilities.reading.#{note}", date: l(@page.members_checked_on, format: :session)) %></p>
     <% end %>

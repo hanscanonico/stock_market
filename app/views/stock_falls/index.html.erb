@@ -1,18 +1,18 @@
 <% set_seo(title: t("stock_falls.seo.title"), description: t("stock_falls.seo.description"), canonical: stock_falls_path) %>
 
 <div class="container container-narrow mt-6">
-  <h1 class="text-2xl font-bold"><%= t("stock_falls.title") %></h1>
+  <h1><%= t("stock_falls.title") %></h1>
   <p class="text-muted text-sm mt-1"><%= t("stock_falls.intro") %></p>
   <% if @page.any? %>
     <p class="mt-3"><%= t("stock_falls.headline", count: @page.falls.size, **rise_counts(@page.rises)) %></p>
     <%= render "falls", page: @page %>
     <p class="text-muted text-sm mt-4"><%= t("holding_periods.until", month: l(@page.last_month, format: "%B %Y")) %></p>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("stock_falls.correlation.title") %></h2>
+    <h2 class="mt-6"><%= t("stock_falls.correlation.title") %></h2>
     <p class="mt-2"><%= t("stock_falls.correlation.scale") %></p>
     <%= render "correlations", page: @page %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("stock_falls.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("stock_falls.reading.title") %></h2>
     <% %w[months change currency funds].each do |note| %>
       <p class="mt-2"><%= t("stock_falls.reading.#{note}") %></p>
     <% end %>

@@ -9,10 +9,9 @@
   overflow-wrap: anywhere;
 }
 
-.section-row-title {
+.section-row h2 {
   margin: 0;
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
 }
 
 .section-row-body > p {

@@ -1,5 +1,5 @@
 <section id="today-<%= key.to_s.dasherize %>">
-  <h3 class="text-lg font-semibold mb-3"><%= t("live_quotes.movers.lists.#{key}.title") %></h3>
+  <h3><%= t("live_quotes.movers.lists.#{key}.title") %></h3>
   <% if movers.empty? %>
     <p class="text-muted text-sm"><%= t("live_quotes.movers.lists.#{key}.none") %></p>
   <% else %>

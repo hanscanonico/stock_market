@@ -28,7 +28,7 @@ RSpec.describe "Arena Claude page" do
         "beaten the S&P 500 in 0. In the same rounds, an agent that picks at random beat it in 1 of 1."
       )
       expect(html.at("meta[name=robots]")&.[]("content").to_s).not_to include("noindex")
-      expect(html.css("tbody th").map { |row| row.text.squish }).to eq(["Claude Opus 1 Week", "Random Monkey 1 Week"])
+      expect(html.css("tbody th").map { |row| row.text.squish }).to eq(["Claude Opus 1 week", "Random Monkey 1 week"])
     end
 
     it "names the versions that open the next rounds" do

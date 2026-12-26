@@ -1,8 +1,8 @@
 <% set_seo(title: t("saved_screeners.index.title"), description: t("seo.saved_screeners.description"), canonical: saved_screeners_url, noindex: true) %>
 
 <div class="container mt-6">
-  <div class="flex flex-between items-center mb-4">
-    <h1 class="text-2xl font-semibold"><%= t("saved_screeners.index.title") %></h1>
+  <div class="title-row">
+    <h1><%= t("saved_screeners.index.title") %></h1>
     <%= link_to t("saved_screeners.index.new_screen"), screeners_path, class: "btn btn-primary btn-sm" %>
   </div>
 

@@ -3,7 +3,7 @@
 <% else %>
   <%= tag.div(class: "screener-results mt-6", **live_scan_attributes(scan, screener.live_params)) do %>
     <% if results.any? %>
-      <h2 class="text-lg font-semibold mb-3">
+      <h2>
         <%= t("screener.results.title") %>
         <span class="badge badge-info ml-2"><%= pagy.count %></span>
       </h2>

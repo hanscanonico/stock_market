@@ -1,4 +1,4 @@
-<h2 class="text-base font-semibold mb-2"><%= t("arena.backtests.new.templates") %></h2>
+<h2><%= t("arena.backtests.new.templates") %></h2>
 <div class="arena-templates mb-4">
   <% form.templates.each do |template| %>
     <%= link_to new_arena_backtest_path(form.template_params(template)),

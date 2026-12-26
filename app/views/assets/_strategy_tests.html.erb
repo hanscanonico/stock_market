@@ -1,6 +1,6 @@
 <%# locals: (tests:) %>
 <section class="asset-strategy-tests" aria-labelledby="asset-strategy-tests-title">
-  <h2 id="asset-strategy-tests-title" class="asset-about-title"><%= tests.title %></h2>
+  <h2 id="asset-strategy-tests-title"><%= tests.title %></h2>
   <p class="mb-3">
     <%= t("assets.show.strategy_tests.lead", from: arena_date(tests.starts_on), to: arena_date(tests.ends_on)) %>
     <%= tests.tally %>

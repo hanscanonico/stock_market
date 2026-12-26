@@ -75,10 +75,10 @@ RSpec.describe "Back after a part of the page changed the address", :js do
 
   it "shows each period of the Arena at its own address", :aggregate_failures do
     visit alpha_arena_path
-    ["2 Months", "1 Year"].each { |period| wait_for_turbo { click_link period, exact: true } }
+    ["2 months", "1 year"].each { |period| wait_for_turbo { click_link period, exact: true } }
     expect(page).to have_current_path(alpha_arena_path(horizon: "year"))
 
-    { "2 Months" => alpha_arena_path(horizon: "two_months"), "1 Week" => alpha_arena_path }.each do |period, address|
+    { "2 months" => alpha_arena_path(horizon: "two_months"), "1 week" => alpha_arena_path }.each do |period, address|
       go_back
       expect(page).to have_current_path(address)
       expect(page).to have_css(".tab-link[aria-current]", exact_text: period)

@@ -11,11 +11,11 @@
   <% end %>
 
   <% if @page.suggestions.any? %>
-    <h2 class="text-xl font-semibold mt-6"><%= t("error_pages.not_found.suggestions") %></h2>
+    <h2 class="mt-6"><%= t("error_pages.not_found.suggestions") %></h2>
     <%= render "shared/instrument_links", assets: @page.suggestions %>
   <% end %>
 
-  <h2 class="text-xl font-semibold mt-6"><%= t("error_pages.not_found.elsewhere") %></h2>
+  <h2 class="mt-6"><%= t("error_pages.not_found.elsewhere") %></h2>
   <ul class="instrument-link-list" role="list">
     <% places_to_start.each do |name, path| %>
       <li><%= link_to name, path, class: "instrument-link" %></li>

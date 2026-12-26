@@ -1,35 +1,6 @@
 .asset-dashboard {
-  padding-block: var(--space-5);
+  padding-block: var(--space-6);
   font-family: var(--font-sans);
-}
-
-.asset-dashboard h1 {
-  color: var(--ink);
-  margin-bottom: var(--space-6);
-  font-family: var(--font-display);
-  font-size: 2.75rem;
-  font-weight: var(--font-weight-normal);
-  letter-spacing: var(--letter-spacing-display);
-  line-height: 1.05;
-  text-align: left;
-}
-
-.asset-dashboard-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-3) var(--space-4);
-  margin-bottom: var(--space-6);
-}
-
-.asset-dashboard-head :is(h1, h2) {
-  margin-bottom: 0;
-  overflow-wrap: anywhere;
-}
-
-.asset-dashboard-head h2 {
-  font-size: var(--font-size-3xl);
 }
 
 .list-controls {
@@ -186,12 +157,6 @@
   margin-top: var(--space-10);
 }
 
-.empty-state h2 {
-  color: var(--color-gray-700);
-  margin-bottom: var(--space-4);
-  font-size: var(--font-size-2xl);
-}
-
 .empty-state p {
   color: var(--color-gray-600);
   margin: var(--space-2) auto;
@@ -222,19 +187,7 @@
   line-height: var(--line-height-snug);
 }
 
-.asset-breadcrumb {
-  font-family: var(--font-sans);
-  font-size: var(--font-size-sm);
-  color: var(--ink-muted);
-  text-decoration: none;
-  cursor: pointer;
-  transition: color var(--transition-default);
-}
-
-.asset-breadcrumb:hover {
-  color: var(--ink);
-  text-decoration: none;
-}
+.asset-topbar .back-link { margin-bottom: 0; }
 
 .asset-topbar-actions {
   display: flex;
@@ -245,16 +198,6 @@
 
 .asset-hero {
   margin-bottom: var(--space-6);
-}
-
-.asset-name {
-  font-family: var(--font-display);
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-normal);
-  letter-spacing: var(--letter-spacing-display);
-  line-height: var(--line-height-tight);
-  margin: 0 0 var(--space-3);
-  color: var(--ink);
 }
 
 .asset-price {
@@ -314,12 +257,7 @@
 .screen-on {
   margin: calc(-1 * var(--space-1)) 0;
   padding: var(--space-1) 0;
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
   text-decoration: underline;
-  cursor: pointer;
 }
 
 .live-pause:has(+ .screen-on) { margin-right: var(--space-3); }
@@ -809,12 +747,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   border-bottom: var(--border-width-1) solid var(--line);
 }
 
-.indicator-picker-title {
-  margin: 0;
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-semibold);
-}
-
 .indicator-picker-search {
   padding: var(--space-3) var(--panel-inset);
   border-bottom: var(--border-width-1) solid var(--line);
@@ -839,11 +771,9 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .indicator-picker-group { padding: 0 calc(var(--panel-inset) - var(--space-2)) var(--space-2); }
 
 .indicator-picker-group-label {
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--ink-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
   padding: var(--space-2) var(--space-2) var(--space-1);
   margin: 0;
 }
@@ -917,7 +847,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 @media (max-width: 48em) {
-  .asset-dashboard,
   .asset-detail {
     padding: var(--space-4);
   }
@@ -938,14 +867,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   }
 
   .returns-since { font-size: var(--font-size-2xs); }
-
-  .asset-dashboard h1 {
-    font-size: var(--font-size-3xl);
-  }
-
-  .asset-dashboard-head h2 {
-    font-size: var(--font-size-2xl);
-  }
 
   .assets-table th,
   .assets-table td {
@@ -993,13 +914,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-default);
-}
-
-.asset-about-title {
-  margin: 0 0 var(--space-4);
-  font-family: var(--font-display);
-  font-size: var(--font-size-xl);
-  color: var(--ink);
 }
 
 .asset-about-body {

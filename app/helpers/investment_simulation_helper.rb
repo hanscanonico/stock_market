@@ -9,7 +9,7 @@ module InvestmentSimulationHelper
   def simulation_period_buttons
     safe_join(SIMULATION_YEARS.map do |years|
       period = { quick_select_start_date_param: years.years.ago.to_date, quick_select_end_date_param: Date.current }
-      tag.button(t("periods.#{years}Y"), type: "button", class: "btn btn-outline-secondary btn-sm",
+      tag.button(t("periods.#{years}Y"), type: "button", class: "btn btn-outline btn-sm",
                                          data: { action: "quick-select#select", **period.transform_values(&:iso8601) })
     end)
   end

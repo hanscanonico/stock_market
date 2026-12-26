@@ -4,7 +4,7 @@
            canonical: currency_returns_path(@page.currency)) %>
 
 <div class="container mt-6">
-  <h1 class="text-2xl font-bold"><%= t("currency_returns.title", year: @page.year, in: inside) %></h1>
+  <h1><%= t("currency_returns.title", year: @page.year, in: inside) %></h1>
   <%= other_currencies(@page) { |currency| currency_returns_path(currency, period: @page.chosen_period) } %>
   <% if @page.compared.positive? %>
     <%= tag.div(**live_currency_attributes(@page)) do %>

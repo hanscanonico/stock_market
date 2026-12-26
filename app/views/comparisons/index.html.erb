@@ -1,7 +1,7 @@
 <% set_seo(title: t("seo.compare.title"), description: t("seo.compare.description"), canonical: comparisons_path) %>
 
 <div class="container mt-6 mb-6">
-  <h1 class="text-2xl font-bold"><%= t("compare.index.title") %></h1>
+  <h1><%= t("compare.index.title") %></h1>
   <p class="text-muted text-sm mt-1"><%= t("compare.index.dek") %></p>
 
   <%= picker_library_preload_tag %>
@@ -19,7 +19,7 @@
   <% end %>
 
   <% if @page.popular_pairs.any? %>
-    <h2 class="text-xl font-semibold mt-8"><%= t("compare.index.popular") %></h2>
+    <h2 class="mt-8"><%= t("compare.index.popular") %></h2>
     <p class="text-muted text-sm mt-1"><%= t("compare.index.returned", date: l(@page.session_date, format: :session)) %></p>
     <ul class="pair-scores mt-4" role="list">
       <% @page.popular_pairs.each do |popular| %>

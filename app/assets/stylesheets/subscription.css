@@ -3,7 +3,7 @@
 
   max-width: 62rem;
   margin: 0 auto;
-  padding: var(--space-10) var(--space-5) var(--space-16);
+  padding: var(--space-6) var(--space-5) var(--space-16);
 }
 
 .pricing-plans {
@@ -12,14 +12,6 @@
 }
 
 .pricing-header { padding: var(--space-4) var(--space-8) 0 0; }
-
-.pricing-title {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-4xl);
-  font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-tight);
-  letter-spacing: var(--letter-spacing-display);
-}
 
 .pricing-subtitle {
   margin: 0;
@@ -34,12 +26,6 @@
   padding-top: var(--space-4);
   border-top: var(--border-width-2) solid var(--accent);
   background: var(--accent-soft);
-}
-
-.pricing-plan-name {
-  margin: 0;
-  font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-medium);
 }
 
 .pricing-price {
@@ -100,12 +86,6 @@
 
 .pricing-both { margin-top: var(--space-10); }
 
-.pricing-both-title {
-  margin: 0 0 var(--space-3);
-  font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-medium);
-}
-
 .pricing-both ul {
   margin: 0;
   padding-left: var(--space-5);
@@ -136,8 +116,6 @@
     margin-bottom: var(--space-6);
     padding: 0;
   }
-
-  .pricing-title { font-size: var(--font-size-3xl); }
 
   .pricing-subtitle { font-size: var(--font-size-base); }
 

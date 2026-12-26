@@ -18,7 +18,7 @@
   <div class="asset-topbar">
     <div class="asset-topbar-back">
       <%= link_to "←\u00A0#{category_display_name(@show.asset.category)}",
-                  instruments_path(category: @show.asset.category), class: "asset-breadcrumb" %>
+                  instruments_path(category: @show.asset.category), class: "back-link" %>
     </div>
     <div class="asset-topbar-actions">
       <%= render "shared/watchlist_toggle", asset: @show.asset %>
@@ -44,7 +44,7 @@
   <% end %>
 
   <div class="asset-hero">
-    <h1 class="asset-name">
+    <h1>
       <%= @show.asset.processed_name %>
       <span class="font-mono text-base text-muted tracking-normal nowrap"><%= @show.asset.symbol %></span>
     </h1>
@@ -81,7 +81,7 @@
 
   <% if @show.about_paragraphs.any? %>
     <section class="asset-about" aria-labelledby="asset-about-title">
-      <h2 id="asset-about-title" class="asset-about-title"><%= @show.about_title %></h2>
+      <h2 id="asset-about-title"><%= @show.about_title %></h2>
       <div class="asset-about-body">
         <% @show.about_paragraphs.each do |paragraph| %>
           <p><%= paragraph %></p>
@@ -96,7 +96,7 @@
 
   <% if @show.guides.any? || @show.record_days %>
     <section class="asset-guides" aria-labelledby="asset-guides-title">
-      <h2 id="asset-guides-title" class="asset-about-title"><%= t("assets.show.guides.title") %></h2>
+      <h2 id="asset-guides-title"><%= t("assets.show.guides.title") %></h2>
       <ul class="article-related-list">
         <% if (asset = @show.record_days) %>
           <li class="article-related-item">
@@ -122,7 +122,7 @@
 
   <% if @show.comparable? %>
     <section class="asset-pairs" aria-labelledby="asset-pairs-title">
-      <h2 id="asset-pairs-title" class="asset-about-title"><%= t("assets.show.pairs.title", symbol: @show.asset.symbol) %></h2>
+      <h2 id="asset-pairs-title"><%= t("assets.show.pairs.title", symbol: @show.asset.symbol) %></h2>
       <ul class="instrument-link-list">
         <% @show.popular_pairs.each do |pair| %>
           <li><%= link_to comparison_title(pair), comparison_path(pair), class: "instrument-link" %></li>
@@ -139,7 +139,7 @@
     <%= render "assets/peers", asset: @show.asset, peers: @show.peers %>
   <% elsif @show.related_instruments.any? %>
     <section class="asset-related" aria-labelledby="asset-related-title">
-      <h2 id="asset-related-title" class="asset-about-title"><%= t("assets.show.related.title") %></h2>
+      <h2 id="asset-related-title"><%= t("assets.show.related.title") %></h2>
       <%= render "shared/instrument_links", assets: @show.related_instruments %>
     </section>
   <% end %>

@@ -3,7 +3,7 @@
            canonical: largest_etfs_path) %>
 
 <div class="container mt-6">
-  <h1 class="text-2xl font-bold"><%= t("largest_etfs.title", year: @page.year) %></h1>
+  <h1><%= t("largest_etfs.title", year: @page.year) %></h1>
   <% if @page.session_date %>
     <%= other_periods(@page, year_address: method(:largest_etf_year_path)) %>
     <% if @page.summary? %>

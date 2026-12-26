@@ -64,7 +64,7 @@ RSpec.describe "The Arena's feed" do
     entry = content(document)
 
     expect(texts("//entry/title", document)).to eq(["What Claude decided on Nov 2, 2026"])
-    expect(entry.css("h3").map(&:text)).to eq(["Claude Haiku (1 Week)", "Claude Opus (1 Week)"])
+    expect(entry.css("h3").map(&:text)).to eq(["Claude Haiku (1 week)", "Claude Opus (1 week)"])
     expect(entry.css("p").map(&:text)).to eq(["No trade", "Calm & steady names.", "Bought ^IXIC", "Calm & steady names."])
     expect(entry.css("p[lang=en]").size).to eq(2)
     expect(entry.css("a").pluck("href")).to include("http://www.example.com/instruments/%5EIXIC",
@@ -97,7 +97,7 @@ RSpec.describe "The Arena's feed" do
     document = feed
 
     expect(texts("//entry/title", document))
-      .to eq(["Alpha Arena Results, 1 Week: Nov 2 to Nov 9, 2026",
+      .to eq(["Alpha Arena Results, 1 week: Nov 2 to Nov 9, 2026",
               "What Claude decided on Nov 9, 2026", "What Claude decided on Nov 8, 2026"])
     expect(content(document).text).to eq("Claude Opus came first with +4.00%, against +1.00% for the S&P 500.")
     expect(document.at_xpath("//entry/link/@href").value).to end_with("/alpha-arena/results/week/2026-11-08")

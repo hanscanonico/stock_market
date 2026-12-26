@@ -49,8 +49,8 @@ RSpec.describe "Trail of the pages that sit below another one" do
         get "#{locale}#{path}"
 
         expect(response).to have_http_status(:ok)
-        expect(html.at_css("a.asset-breadcrumb + h1.mt-4").text).to eq(trail.last["name"])
-        expect(html.at_css("a.asset-breadcrumb")["href"]).to eq("#{locale}#{above}")
+        expect(html.at_css("a.back-link + h1").text).to eq(trail.last["name"])
+        expect(html.at_css("a.back-link")["href"]).to eq("#{locale}#{above}")
         expect(trail.map { |step| step["item"]&.delete_prefix("https://vantage-ledger.com") }).to eq([home, "#{locale}#{above}", nil])
       end
     end

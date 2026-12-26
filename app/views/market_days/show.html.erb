@@ -6,7 +6,7 @@
   <% if @page.month %>
     <%= heading_under t("markets.back", year: month_and_year(@page.month)), market_month_address(@page.month), t("market_days.title", date: market_day_in_words(@page.day)) %>
   <% else %>
-    <h1 class="text-2xl font-bold mt-4"><%= t("market_days.title", date: market_day_in_words(@page.day)) %></h1>
+    <h1><%= t("market_days.title", date: market_day_in_words(@page.day)) %></h1>
   <% end %>
   <p class="text-muted text-sm mt-1"><%= market_page_dates(@page) %></p>
   <p class="mt-2" id="market_headlines"><%= market_day_summary(@page) %></p>

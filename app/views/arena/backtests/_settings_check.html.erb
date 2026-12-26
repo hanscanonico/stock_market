@@ -1,6 +1,6 @@
 <%# locals: (panel:) %>
 <section class="arena-panel" id="numbers">
-  <h2 class="arena-panel-title"><%= t("arena.indicator_settings.example.heading") %></h2>
+  <h2><%= t("arena.indicator_settings.example.heading") %></h2>
   <% case panel.state %>
   <% when :done %>
     <p><%= arena_settings_check_line(panel.test) %></p>

@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Investment Simulations" do
+RSpec.describe "Investment simulations" do
   include ActiveSupport::Testing::TimeHelpers
 
   let(:apple) { create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD") }

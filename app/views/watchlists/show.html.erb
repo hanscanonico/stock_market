@@ -1,7 +1,7 @@
 <% set_seo(title: t("watchlist.title"), description: t("watchlist.title"), canonical: watchlist_url, noindex: true) %>
 
 <div class="asset-dashboard container">
-  <div class="asset-dashboard-head">
+  <div class="title-row">
     <h1><%= t("watchlist.title") %></h1>
     <% if @watchlist_items.any? %>
       <%= link_to t("watchlist.scan"), screeners_path(category: Screeners::AssetScope::WATCHLIST), class: "btn btn-outline btn-sm" %>

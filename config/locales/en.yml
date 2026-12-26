@@ -92,7 +92,7 @@ en:
 
   nav:
     assets: "Assets"
-    investment_simulation: "Investment Simulation"
+    investment_simulation: "Investment simulation"
     articles: "Articles"
     watchlist: "Watchlist"
     alerts: "Alerts"
@@ -110,7 +110,7 @@ en:
     menu: "Menu"
 
   watchlist:
-    title: "My Watchlist"
+    title: "My watchlist"
     empty: "Your watchlist is empty. Browse assets to add some."
     add: "Add to watchlist"
     remove: "Remove from watchlist"
@@ -309,8 +309,8 @@ en:
       keltner_channels:
         title: "Keltner Channels"
         summary: "Volatility-based envelope around an EMA using ATR width."
-        param_ema_period: "EMA Period"
-        param_atr_period: "ATR Period"
+        param_ema_period: "EMA period"
+        param_atr_period: "ATR period"
         param_multiplier: "Multiplier"
       aroon:
         title: "Aroon"
@@ -321,7 +321,7 @@ en:
       supertrend:
         title: "Supertrend"
         summary: "ATR-based trend-following overlay that flips on reversals."
-        param_atr_period: "ATR Period"
+        param_atr_period: "ATR period"
         param_multiplier: "Multiplier"
       donchian_channels:
         title: "Donchian Channels"
@@ -608,6 +608,11 @@ en:
           schedule: "Schedule"
           catch_up: "Catch-up"
           admin: "Admin"
+        status_labels:
+          running: "Running"
+          completed: "Completed"
+          succeeded: "Succeeded"
+          failed: "Failed"
       show:
         title: "Sync Run #%{id}"
         heading: "Admin Panel"
@@ -874,12 +879,12 @@ en:
       claude_sonnet: "Claude Sonnet picks from a daily shortlist and explains every choice."
       claude_opus: "Claude Opus picks from a daily shortlist and explains every choice."
     horizons:
-      week: "1 Week"
-      two_weeks: "2 Weeks"
-      three_weeks: "3 Weeks"
-      month: "1 Month"
-      two_months: "2 Months"
-      year: "1 Year"
+      week: "1 week"
+      two_weeks: "2 weeks"
+      three_weeks: "3 weeks"
+      month: "1 month"
+      two_months: "2 months"
+      year: "1 year"
       continuous: "No reset"
     table:
       rank: "#"
@@ -967,7 +972,7 @@ en:
       my_agents: "My agents"
     agents:
       index:
-        title: "My Agents"
+        title: "My agents"
         new: "New agent"
         empty: "You haven't created any agents yet."
         visibility_public: "Public"
@@ -1151,8 +1156,8 @@ en:
 
   saved_screeners:
     index:
-      title: "Saved Screens"
-      new_screen: "New Screen"
+      title: "Saved screens"
+      new_screen: "New screen"
       empty: "You haven't saved any screens yet. Configure one in the screener and save it."
     form:
       name_placeholder: "Name this screen"
@@ -1208,13 +1213,13 @@ en:
     momentum: "Momentum"
     volatility: "Volatility"
     volume: "Volume"
-    moving_average: "Moving Averages"
-    price_representation: "Price Representation"
+    moving_average: "Moving averages"
+    price_representation: "Price representation"
     levels: "Levels"
 
   indicator_picker:
-    title: "Add Indicator"
-    add_indicator: "Add Indicator"
+    title: "Add indicator"
+    add_indicator: "Add indicator"
     search_placeholder: "Search indicators..."
     no_volume: "We have little or no trading volume for this asset over this period, so these indicators can't be drawn."
     add: "Add"
@@ -1352,9 +1357,9 @@ en:
       active: "Active"
       paused: "Paused"
     actions:
-      add_alert: "Add Alert"
+      add_alert: "Add alert"
       add_alert_short: "Alert"
-      upgrade_for_alerts: "Upgrade for Alerts"
+      upgrade_for_alerts: "Upgrade for alerts"
       upgrade_for_alerts_short: "Pro alerts"
       pause: "Pause"
       resume: "Resume"
