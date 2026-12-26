@@ -20,7 +20,7 @@ even to look at the form. Nothing brought a user back after their agent was crea
   (`Arena::Example`, `example_symbol`), each with its own page. One asset replays in seconds, so these are
   renewed after every close and say whether the strategy holds the asset (`Arena::Stance`). An example is a
   backtest without an owner (`example_key`), renewed in place so its address never changes.
-- **The free plan runs one live agent and three backtests a day; Pro runs ten and twenty.** Users'
+- **The free plan runs one live agent and ten backtests a day; Pro runs ten and twenty.** Users'
   own rules are open to both plans. The numbers live in `Entitlement` (ADR 0014).
 - **The price is public.** `/pricing` is open to visitors, indexed and in the menu. Subscribing needs an
   account, so a visitor who presses the button signs up and comes back to the page.
@@ -50,7 +50,7 @@ even to look at the form. Nothing brought a user back after their agent was crea
   feature were stamped by its migration. The plan is checked at
   send time, like the screener emails.
 - **The leaderboard invites, it doesn't gate.** It links to the backtest form for everyone and shows no
-  Pro prompt. Prompts appear at a limit: the second agent, the fourth backtest, the emails.
+  Pro prompt. Prompts appear at a limit: the second agent, the eleventh backtest, the emails.
 
 ## Consequences
 

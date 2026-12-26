@@ -106,7 +106,7 @@ RSpec.describe Arena::BacktestCreationService do
 
       refused = described_class.call(user: user, params: params)
 
-      expect(refused.errors[:base]).to include(/at most 3 backtests in 24 hours/)
+      expect(refused.errors[:base]).to include(/at most #{Entitlement::FREE_DAILY_BACKTESTS} backtests in 24 hours/o)
     end
   end
 
