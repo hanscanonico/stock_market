@@ -35,6 +35,18 @@ document.addEventListener("turbo:frame-missing", (event) => {
   else if (wholePage) visit(response.url)
 })
 
+// Turbo's copy of a frame, made as an answer replaces it, has what was typed in its form for that answer. Once back, the
+// form says again what the page is about.
+document.addEventListener("turbo:before-frame-render", ({ target }) => {
+  target.querySelectorAll("form").forEach((form) => { form.dataset.answered = "" })
+})
+document.addEventListener("turbo:before-render", ({ detail: { newBody } }) => {
+  newBody.querySelectorAll("form[data-answered]").forEach((form) => {
+    form.reset()
+    delete form.dataset.answered
+  })
+})
+
 // Turbo files its copy of a page under the address of the last page it drew in full. What a frame shows at later
 // addresses would replace the first page's copy, and come back with Back.
 document.addEventListener("turbo:frame-render", ({ target }) => {

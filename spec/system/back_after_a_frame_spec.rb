@@ -57,7 +57,7 @@ RSpec.describe "Back after a part of the page changed the address", :js do
     expect(page).to have_css("h1[data-left]")
   end
 
-  it "charts each period at its own address", :aggregate_failures do
+  it "charts each period at its own address, over the dates that it covers", :aggregate_failures do
     visit instrument_path("AAPL")
     open_chart_settings
     %w[2024-03-10 2024-03-20].each do |date|
@@ -67,8 +67,10 @@ RSpec.describe "Back after a part of the page changed the address", :js do
 
     go_back
     expect(page).to have_css("[data-stock-chart-data-value*='[\"2024-03-10\"']")
+    expect(page).to have_field("start_date", with: "2024-03-10")
     go_back
     expect(page).to have_css("[data-stock-chart-data-value*='[\"2024-03-01\"']")
+    expect(page).to have_field("start_date", with: "")
   end
 
   it "shows each period of the Arena at its own address", :aggregate_failures do
@@ -83,16 +85,29 @@ RSpec.describe "Back after a part of the page changed the address", :js do
     end
   end
 
-  it "shows the results of each amount at its own address" do
+  it "shows the results of each amount at its own address, under the form that asked for them", :aggregate_failures do
     visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
     [250, 700].each do |amount|
       fill_in "amount", with: amount
       wait_for_turbo { click_button "Calculate" }
     end
 
-    ["$500", "$200"].each do |invested|
+    { "250" => "$500", "100" => "$200" }.each do |amount, invested|
       go_back
       expect(page).to have_css(".simulation-gain", text: "on #{invested} invested")
+      expect(page).to have_field("amount", with: amount)
     end
+  end
+
+  it "keeps what was typed and never sent, even in a form that an answer had replaced", :aggregate_failures do
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2024-03-01", end_date: "2024-04-15")
+    fill_in "amount", with: 250
+    wait_for_turbo { click_button "Calculate" }
+    go_back
+    fill_in "amount", with: 300
+    wait_for_turbo { within(".footer-nav") { click_link I18n.t("footer.support") } }
+
+    go_back
+    expect(page).to have_field("amount", with: "300")
   end
 end
