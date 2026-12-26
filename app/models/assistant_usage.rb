@@ -4,6 +4,8 @@
 class AssistantUsage < ApplicationRecord
   belongs_to :user
 
+  def self.today(user) = find_by(user: user, used_on: Date.current)&.calls.to_i
+
   # Counts one more call of today. False if the user has none left, also for calls made at once.
   def self.spend(user)
     today = find_or_create_by!(user: user, used_on: Date.current)

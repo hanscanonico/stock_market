@@ -1,0 +1,9 @@
+<%# locals: (text:) %>
+<div class="snippet">
+  <code><%= text %></code>
+  <%= tag.button type: "button", class: "btn btn-outline btn-sm share-button",
+                 data: { controller: "share", action: "share#copy", share_text_value: text, share_copied_value: t("shared.snippet.copied") } do %>
+    <span class="share-button-idle"><%= t("shared.snippet.copy") %></span>
+    <span class="share-button-done"><%= t("shared.share_button.copied") %></span>
+  <% end %>
+</div>

@@ -84,6 +84,18 @@
 
 .pricing-yes { color: var(--accent); }
 
+.pricing-fair-use-mark {
+  padding-inline: var(--space-1);
+  text-decoration: none;
+}
+
+.pricing-fair-use {
+  max-width: 42rem;
+  margin: var(--space-4) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--font-size-sm);
+}
+
 .pricing-both { margin-top: var(--space-10); }
 
 .pricing-both ul {

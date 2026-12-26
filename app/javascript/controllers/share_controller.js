@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { announce } from "announce"
 
 export default class extends Controller {
-  static values = { copied: String }
+  static values = { copied: String, text: String }
 
   // Turbo can bring back a copy of the page made while the button said "Copied!".
   connect() {
@@ -21,6 +21,11 @@ export default class extends Controller {
       }
     }
     await navigator.clipboard.writeText(url)
+    this.#sayCopied()
+  }
+
+  async copy() {
+    await navigator.clipboard.writeText(this.textValue)
     this.#sayCopied()
   }
 

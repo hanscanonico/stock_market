@@ -17,16 +17,18 @@ RSpec.describe "Subscription upgrade" do
         visit new_subscription_path
 
         expect(plans("Active alerts, on a price or an indicator")).to eq(%w[1 Unlimited])
-        expect(plans("Saved screens")).to eq(%w[1 Unlimited])
+        expect(plans("Saved screens")).to eq(["1", "Unlimited*"])
+        expect(plans("Calls a day from your AI assistants")).to eq(["50", "Unlimited*"])
         expect(plans("An email each time your agents trade")).to eq(["–Not included", "✓Included"])
         expect(page).to have_text("Your current plan").and have_text("In both plans")
+        expect(find_by_id("fair_use")).to have_text("30 calls a minute from your assistants, one backtest at a time, and at most 100 agents and 100 saved screens")
       end
 
       it "leads from each group of rules to the page it speaks of" do
         visit new_subscription_path
 
-        expect(all("table a").to_h { |link| [link.text, link[:href]] })
-          .to eq("Alerts" => "/stock-alerts", "Screener" => "/screeners", "Alpha Arena, with fake money" => "/alpha-arena",
+        expect(all("table [scope=rowgroup] a").to_h { |link| [link.text, link[:href]] })
+          .to eq("Alerts" => "/stock-alerts", "Screener" => "/screeners", "AI assistants, through MCP" => "/users/access_tokens", "Alpha Arena, with fake money" => "/alpha-arena",
                  "Strategy backtests" => "/alpha-arena/backtests/new")
       end
 

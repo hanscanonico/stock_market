@@ -36,7 +36,7 @@ RSpec.describe "Limits of the MCP server" do
       user.update!(locale: "fr")
       search
 
-      expect(search["content"].sole["text"]).to include("offre gratuite", "http://www.example.com/fr/pricing")
+      expect(search["content"].sole["text"]).to include("plan gratuit", "http://www.example.com/fr/pricing")
     end
 
     it "never stops a Pro user, whose calls are counted too", :aggregate_failures do

@@ -8,6 +8,7 @@ Rails.application.routes.draw do
                                     passwords: "users/passwords", omniauth_callbacks: "users/omniauth_callbacks" }
   namespace :users do
     resource :google_connection, only: :destroy
+    resources :access_tokens, only: %i[index create destroy]
   end
 
   mount ActionCable.server => "/cable"

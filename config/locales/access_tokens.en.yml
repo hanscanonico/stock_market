@@ -1,0 +1,44 @@
+en:
+  access_tokens:
+    title: "AI assistants"
+    intro: "Ask your AI assistant about prices and indicators, and have it add to your watchlist or set a price alert."
+    revoked: "“%{name}” no longer works."
+    new:
+      title: "Your new token"
+      once: "Copy it now: we can't show it again."
+    tokens:
+      title: "Access tokens"
+      what: "A token lets an assistant act for you. Create one for each, so that you can stop one without the others."
+      hint: "To know which one it is, such as “Claude Code on my laptop”."
+      create: "Create a token"
+      none: "No token yet."
+      created: "Created %{date}."
+      used: "Last used %{date}."
+      unused: "Never used."
+      revoke: "Revoke"
+      revoke_label: "Revoke %{name}"
+      confirm: "Revoke “%{name}”? The assistant that uses it will stop working at once."
+    connect:
+      title: "Connect an assistant"
+      address: "Any assistant works that can reach a remote MCP server with a token. Give it this address, and your token as a bearer token:"
+      command: "In Claude Code, run this with your token:"
+      configuration: "In Cursor and others that read a configuration file:"
+    rights:
+      title: "What it can do"
+      can: "Read prices, indicators, your watchlist and your price alerts. Add to your watchlist, take an asset off it, and set price alerts."
+      cannot: "It can't delete an alert, change your account or see your email address."
+    limits:
+      title: "Limits"
+      free: "You have used %{count} of the %{limit} calls a day of the free plan. They start again at 00:00 UTC."
+      pro: "Your Pro plan has no daily limit. Fair use: %{pace} calls a minute."
+    account:
+      text: "Ask Claude Code, Cursor or another assistant about the markets and your watchlist."
+      link: "Connect an assistant"
+  shared:
+    snippet:
+      copy: "Copy"
+      copied: "Copied."
+  activerecord:
+    attributes:
+      access_token:
+        name: "Name"

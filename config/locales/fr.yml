@@ -173,11 +173,14 @@ fr:
       billing: "Facturé chaque mois, géré depuis la page de votre compte"
       compare: "Ce que comprend chaque plan"
       no_limit: "Illimité"
+      fair_use_mark: "Dans la limite d'un usage raisonnable"
+      fair_use: "* Dans la limite d'un usage raisonnable : %{calls} appels par minute depuis vos assistants, un backtest à la fois, et au plus %{agents} agents et %{screens} screeners enregistrés."
       included: "Inclus"
       not_included: "Non inclus"
       groups:
         alerts: "Alertes"
         screener: "Screener"
+        assistants: "Assistants IA, par MCP"
         arena: "Alpha Arena, avec de l'argent fictif"
         backtests: "Backtests de stratégies"
       rules:
@@ -185,6 +188,7 @@ fr:
         daily_screener_scan_limit: "Scans par jour"
         saved_screener_limit: "Screeners enregistrés"
         notify_saved_screener: "E-mail quotidien des nouveaux résultats d'un screener"
+        daily_assistant_call_limit: "Appels par jour de vos assistants IA"
         arena_agent_limit: "Agents qui suivent vos règles"
         publish_arena_agent: "Vos agents au classement public"
         email_arena_trades: "Un e-mail à chaque transaction de vos agents"

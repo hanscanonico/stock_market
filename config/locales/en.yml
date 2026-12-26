@@ -134,11 +134,14 @@ en:
       billing: "Billed monthly, managed from your account page"
       compare: "What each plan includes"
       no_limit: "Unlimited"
+      fair_use_mark: "Within fair use"
+      fair_use: "* Within fair use: %{calls} calls a minute from your assistants, one backtest at a time, and at most %{agents} agents and %{screens} saved screens."
       included: "Included"
       not_included: "Not included"
       groups:
         alerts: "Alerts"
         screener: "Screener"
+        assistants: "AI assistants, through MCP"
         arena: "Alpha Arena, with fake money"
         backtests: "Strategy backtests"
       rules:
@@ -146,6 +149,7 @@ en:
         daily_screener_scan_limit: "Scans a day"
         saved_screener_limit: "Saved screens"
         notify_saved_screener: "Daily email of a saved screen's new matches"
+        daily_assistant_call_limit: "Calls a day from your AI assistants"
         arena_agent_limit: "Agents that trade by your rules"
         publish_arena_agent: "Your agents on the public leaderboard"
         email_arena_trades: "An email each time your agents trade"
