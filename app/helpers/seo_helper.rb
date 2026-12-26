@@ -7,6 +7,7 @@ module SeoHelper
   SITE_URL = "https://vantage-ledger.com"
   LOGO_PATH = "/icon.png?v=2" # browsers keep public files for a year: raise v to change it
   LOGO_URL = "#{SITE_URL}#{LOGO_PATH}".freeze
+  DATASET_LICENSE_URL = "https://creativecommons.org/licenses/by/4.0/"
 
   # Caches keep a public file for a year by its address: a card redrawn needs another one.
   SHARE_CARD_PATHS = Rails.public_path.glob("share/*.png").to_h do |file|
@@ -51,7 +52,8 @@ module SeoHelper
     json_ld("@context" => "https://schema.org", "@type" => "Dataset",
             "name" => name, "description" => description, "url" => url,
             "creator" => { "@type" => "Organization", "name" => SITE_NAME, "url" => SITE_URL },
-            "isAccessibleForFree" => true, "temporalCoverage" => coverage, "variableMeasured" => variables,
+            "license" => DATASET_LICENSE_URL, "isAccessibleForFree" => true,
+            "temporalCoverage" => coverage, "variableMeasured" => variables,
             "distribution" => [{ "@type" => "DataDownload", "encodingFormat" => "text/csv", "contentUrl" => file_url }])
   end
 

@@ -86,7 +86,8 @@ RSpec.describe "The file of Claude's purchases" do
                       .find { |data| data["@type"] == "Dataset" }
 
         expect(page.at("#purchases a[href='/alpha-arena/claude/purchases.csv']")).to be_present
-        expect(dataset).to include("name" => a_string_starting_with(name), "temporalCoverage" => "2026-11-02/..")
+        expect(dataset).to include("name" => a_string_starting_with(name), "temporalCoverage" => "2026-11-02/..",
+                                   "license" => "https://creativecommons.org/licenses/by/4.0/")
         expect(dataset["description"].length).to be_between(50, 5000)
         expect(dataset["distribution"].sole["contentUrl"]).to end_with("/alpha-arena/claude/purchases.csv")
       end
