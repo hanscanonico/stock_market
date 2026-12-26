@@ -9,7 +9,7 @@ class ScreenersController < ApplicationController
     return show_ready_screens unless @screener.accessible?
     return unless @screener.submitted? && !@screener.empty_watchlist?
 
-    if @screener.criteria.valid? && !screener_scan_allowed?(@screener.scan_fingerprint)
+    if @screener.criteria.valid? && !screener_allowance.spend(@screener.scan_fingerprint)
       @scan_limit_reached = true
     else
       show_results
@@ -26,7 +26,6 @@ class ScreenersController < ApplicationController
   def show_results
     @pagy, @results = pagy(@screener.matches)
     @scan = @screener.live_scan(@results)
-    record_screener_scan(@screener.scan_fingerprint) if @screener.criteria.valid?
     ask_as_the_page_opens { ask_for_list(@scan) }
   end
 

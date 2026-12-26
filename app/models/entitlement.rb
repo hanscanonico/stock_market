@@ -8,9 +8,11 @@ module Entitlement
   FREE_ARENA_AGENTS = 1
   FREE_ARENA_FOLLOWS = 1
   FREE_DAILY_BACKTESTS = 10
+  FREE_DAILY_ASSISTANT_CALLS = 50
   GUEST_DAILY_SIMULATIONS = 5
 
-  # Fair use, on both plans: each one adds work every day.
+  # Fair use, on both plans: a pace, and what adds work every day.
+  ASSISTANT_CALLS_PER_MINUTE = 30
   MOST_SAVED_SCREENERS = 100
   MOST_ARENA_AGENTS = 100
 
@@ -33,8 +35,12 @@ module Entitlement
   end
 
   def alert_quota_left?(user)
-    able_to_go_off = [user.indicator_alerts, user.price_alerts].map { it.active.where(asset: Asset.still_quoted) }
-    within_limit?(active_alert_limit(user), able_to_go_off.sum(&:count))
+    within_limit?(active_alert_limit(user), active_alerts(user))
+  end
+
+  # Those able to go off.
+  def active_alerts(user)
+    [user.indicator_alerts, user.price_alerts].sum { it.active.where(asset: Asset.still_quoted).count }
   end
 
   def saved_screener_quota_left?(user)
@@ -65,6 +71,10 @@ module Entitlement
 
   def daily_backtest_quota_left?(user)
     within_limit?(daily_backtest_limit(user), user.arena_backtests.created_since(24.hours.ago).count)
+  end
+
+  def daily_assistant_call_limit(user)
+    pro?(user) ? nil : FREE_DAILY_ASSISTANT_CALLS
   end
 
   def email_arena_trades?(user) = pro?(user)

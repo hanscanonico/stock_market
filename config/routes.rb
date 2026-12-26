@@ -12,6 +12,9 @@ Rails.application.routes.draw do
 
   mount ActionCable.server => "/cable"
 
+  # For AI assistants (ADR 0035).
+  match "mcp", to: "mcp#handle", via: %i[get post delete]
+
   get "alpha-arena/claude/purchases.csv", to: "arena/claude_purchases#index", as: :arena_claude_purchases
   get "alpha-arena/:study.csv", to: "arena/study_files#show", as: :arena_study_file,
                                 study: /buy-and-hold|stop-loss|take-profit|indicator-settings|single-asset/

@@ -21,6 +21,40 @@ SET default_tablespace = '';
 SET default_table_access_method = heap;
 
 --
+-- Name: access_tokens; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.access_tokens (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    name character varying NOT NULL,
+    digest character varying NOT NULL,
+    last_used_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: access_tokens_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.access_tokens_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: access_tokens_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.access_tokens_id_seq OWNED BY public.access_tokens.id;
+
+
+--
 -- Name: announced_pages; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -868,6 +902,39 @@ ALTER SEQUENCE public.assets_id_seq OWNED BY public.assets.id;
 
 
 --
+-- Name: assistant_usages; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.assistant_usages (
+    id bigint NOT NULL,
+    user_id bigint NOT NULL,
+    used_on date NOT NULL,
+    calls integer DEFAULT 0 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: assistant_usages_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.assistant_usages_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: assistant_usages_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.assistant_usages_id_seq OWNED BY public.assistant_usages.id;
+
+
+--
 -- Name: commodities; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1690,6 +1757,13 @@ ALTER SEQUENCE public.watchlist_items_id_seq OWNED BY public.watchlist_items.id;
 
 
 --
+-- Name: access_tokens id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.access_tokens ALTER COLUMN id SET DEFAULT nextval('public.access_tokens_id_seq'::regclass);
+
+
+--
 -- Name: announced_pages id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -1834,6 +1908,13 @@ ALTER TABLE ONLY public.asset_values ALTER COLUMN id SET DEFAULT nextval('public
 --
 
 ALTER TABLE ONLY public.assets ALTER COLUMN id SET DEFAULT nextval('public.assets_id_seq'::regclass);
+
+
+--
+-- Name: assistant_usages id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.assistant_usages ALTER COLUMN id SET DEFAULT nextval('public.assistant_usages_id_seq'::regclass);
 
 
 --
@@ -1995,6 +2076,14 @@ ALTER TABLE ONLY public.users ALTER COLUMN id SET DEFAULT nextval('public.users_
 --
 
 ALTER TABLE ONLY public.watchlist_items ALTER COLUMN id SET DEFAULT nextval('public.watchlist_items_id_seq'::regclass);
+
+
+--
+-- Name: access_tokens access_tokens_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.access_tokens
+    ADD CONSTRAINT access_tokens_pkey PRIMARY KEY (id);
 
 
 --
@@ -2171,6 +2260,14 @@ ALTER TABLE ONLY public.asset_values
 
 ALTER TABLE ONLY public.assets
     ADD CONSTRAINT assets_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: assistant_usages assistant_usages_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.assistant_usages
+    ADD CONSTRAINT assistant_usages_pkey PRIMARY KEY (id);
 
 
 --
@@ -2370,6 +2467,20 @@ ALTER TABLE ONLY public.watchlist_items
 --
 
 CREATE UNIQUE INDEX idx_on_user_id_example_key_example_symbol_9aaf4d9bd6 ON public.arena_follows USING btree (user_id, example_key, example_symbol);
+
+
+--
+-- Name: index_access_tokens_on_digest; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_access_tokens_on_digest ON public.access_tokens USING btree (digest);
+
+
+--
+-- Name: index_access_tokens_on_user_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_access_tokens_on_user_id ON public.access_tokens USING btree (user_id);
 
 
 --
@@ -2650,6 +2761,20 @@ CREATE INDEX index_assets_on_lower_name ON public.assets USING btree (lower((nam
 --
 
 CREATE UNIQUE INDEX index_assets_on_symbol ON public.assets USING btree (symbol);
+
+
+--
+-- Name: index_assistant_usages_on_used_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_assistant_usages_on_used_on ON public.assistant_usages USING btree (used_on);
+
+
+--
+-- Name: index_assistant_usages_on_user_id_and_used_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_assistant_usages_on_user_id_and_used_on ON public.assistant_usages USING btree (user_id, used_on);
 
 
 --
@@ -3037,6 +3162,14 @@ ALTER TABLE ONLY public.arena_trades
 
 
 --
+-- Name: assistant_usages fk_rails_74e2dae05d; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.assistant_usages
+    ADD CONSTRAINT fk_rails_74e2dae05d FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
+
+
+--
 -- Name: arena_positions fk_rails_76100eedb9; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -3066,6 +3199,14 @@ ALTER TABLE ONLY public.indicator_alerts
 
 ALTER TABLE ONLY public.user_layout_preferences
     ADD CONSTRAINT fk_rails_924bf8bca6 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: access_tokens fk_rails_96fc070778; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.access_tokens
+    ADD CONSTRAINT fk_rails_96fc070778 FOREIGN KEY (user_id) REFERENCES public.users(id) ON DELETE CASCADE;
 
 
 --
@@ -3155,6 +3296,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261226210100'),
+('20261226210000'),
 ('20261225190000'),
 ('20261225110100'),
 ('20261225110000'),

@@ -20,6 +20,13 @@ RSpec.describe Entitlement do
     end
   end
 
+  describe ".daily_assistant_call_limit" do
+    it "gives a free user 50 calls a day and a pro user any number" do
+      expect(described_class.daily_assistant_call_limit(free_user)).to eq(50)
+      expect(described_class.daily_assistant_call_limit(pro_user)).to be_nil
+    end
+  end
+
   describe ".active_alert_limit" do
     it "allows a free user one active alert" do
       expect(described_class.active_alert_limit(free_user)).to eq(1)

@@ -1,0 +1,25 @@
+en:
+  assistant:
+    unauthorized: "This needs a VantageLedger access token that is still valid. Its owner can create one from their account page."
+    too_fast:
+      one: "That is more than %{limit} calls in a minute. Try again in %{count} second."
+      other: "That is more than %{limit} calls in a minute. Try again in %{count} seconds."
+    failed: "Something went wrong on our side, and we have been told. Try again later."
+    unknown_symbol:
+      alone: 'VantageLedger has no asset with the symbol "%{symbol}". search_assets finds a symbol from a name.'
+      with_closest: 'VantageLedger has no asset with the symbol "%{symbol}". The closest: %{closest}. search_assets finds a symbol from a name.'
+    one_asset: "These symbols are all the same asset. Name at least two."
+    oldest_close: "Daily closes go back one year at most, to %{date}."
+    not_a_date: '"%{typed}" is not a date such as %{example}.'
+    period_out_of_range: "%{indicator} takes a period from %{min} to %{max}."
+    too_young: "Not enough history"
+    empty_watchlist: "The watchlist is empty."
+    metrics: "%{indicator} gives several values. Choose one of: %{outputs}."
+    only_first: "Only the first %{count} are listed."
+    no_alert: "No alert was created: %{reason}"
+    limits:
+      scans: "You have used the %{limit} screener scans a day of the free plan, which the site and your assistants share. They start again at 00:00 UTC. Pro has no daily limit: %{url}"
+      alerts:
+        one: "No alert was created: the free plan has %{count} active alert, on a price or an indicator, and it is in use. Pause or delete it at %{alerts}. Pro has no limit: %{url}"
+        other: "No alert was created: the free plan has %{count} active alerts, on prices or indicators, and they are in use. Pause or delete one at %{alerts}. Pro has no limit: %{url}"
+      calls: "You have used the %{limit} calls a day of the free plan. They start again at 00:00 UTC. Pro has no daily limit: %{url}"

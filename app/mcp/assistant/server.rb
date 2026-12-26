@@ -1,0 +1,35 @@
+# frozen_string_literal: true
+
+module Assistant
+  # What an AI assistant finds at /mcp on behalf of one user (ADR 0035).
+  module Server
+    TOOLS = [SearchAssets, GetAsset, GetPriceHistory, GetIndicators, CompareAssets, RunScreener, GetWatchlist,
+             AddToWatchlist, RemoveFromWatchlist, ListPriceAlerts, CreatePriceAlert].freeze
+
+    INSTRUCTIONS = <<~TEXT
+      VantageLedger holds daily prices, technical indicators and performance of stocks, ETFs, indexes, currencies,
+      cryptocurrencies, commodities and interest rates, and the watchlist and price alerts of the user you act for.
+      Assets are named by symbol: use search_assets to find one. Say the date or time that comes with each figure.
+      The figures are information, not investment advice.
+    TEXT
+
+    module_function
+
+    def for(user, request:)
+      server = MCP::Server.new(name: "vantage-ledger", title: "VantageLedger", version: "1.0.0",
+                               instructions: INSTRUCTIONS, tools: TOOLS,
+                               server_context: { user: user, site: request.base_url },
+                               configuration: MCP::Configuration.new(exception_reporter: method(:report)))
+      # Any origin will do, since no cookie counts: a request without a token never gets here.
+      MCP::Server::Transports::StreamableHTTPTransport.new(
+        server, stateless: true, enable_json_response: true, serve_subscriptions_listen: false,
+                allowed_hosts: [request.host], allowed_origins: :any
+      )
+    end
+
+    def report(exception, _context = nil)
+      Rails.logger.error("Assistant: #{exception.full_message(highlight: false)}")
+      Sentry.capture_exception(exception) if Sentry.initialized?
+    end
+  end
+end

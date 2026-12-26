@@ -5,8 +5,7 @@ class WatchlistItemsController < ApplicationController
 
   def create
     @asset = asset_named
-    @watchlist_item = current_user.watchlist_items.watch(@asset)
-    Funnel::ActivateService.call(user: current_user, via: "watchlist_item") if @watchlist_item.previously_new_record?
+    @watchlist_item = Watchlists::AddService.call(user: current_user, asset: @asset)
 
     respond_to do |format|
       format.turbo_stream

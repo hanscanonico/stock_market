@@ -25,7 +25,12 @@ module Maintenance
                         .or(AssetSyncAttempt.where(run: nil, created_at: ...cutoff))
       }),
       "asset_sync_runs" => Policy.new(period: SYNC_RUN_RETENTION, expired: EXPIRED_SYNC_RUNS),
-      "screener_usages" => Policy.new(period: 7.days, expired: ->(cutoff) { ScreenerUsage.where(scan_date: ...cutoff) })
+      "screener_usages" => Policy.new(period: 7.days, expired: lambda { |cutoff|
+        ScreenerUsage.where(scan_date: ...cutoff)
+      }),
+      "assistant_usages" => Policy.new(period: 90.days, expired: lambda { |cutoff|
+        AssistantUsage.where(used_on: ...cutoff)
+      })
     }.freeze
 
     UNCONFIRMED_USER_RETENTION = 7.days
