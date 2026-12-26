@@ -56,6 +56,11 @@ RSpec.describe "Watchlist" do
           expect(page).to have_text("Apple Inc.")
         end
 
+        it "shows the list first, then how its prices and emails work" do
+          visit watchlist_path
+          expect(find("main").text).to match(/My watchlist.*AAPL.*Prices are.*Big moves on your watchlist.*Email me/m)
+        end
+
         it "asks for an email about big moves, then for none", :aggregate_failures do
           visit watchlist_path
           select "5% or more in a day", from: "Email me about big moves"
@@ -66,6 +71,25 @@ RSpec.describe "Watchlist" do
           select "No email", from: "Email me about big moves"
           click_button "Save"
           expect(page).to have_text("No emails about your watchlist.")
+        end
+
+        context "with a browser", :js do
+          before { driven_by(:selenium_chrome_headless) }
+
+          it "answers beside the setting, on the page as it was", :aggregate_failures do
+            visit watchlist_path
+            page.execute_script("document.querySelector('.assets-table').classList.add('already-drawn')")
+            select "5% or more in a day", from: "Email me about big moves"
+            click_button "Save"
+
+            saved = "Done. We'll email you when an asset on your watchlist moves 5% or more in a day."
+            expect(page).to have_css("#announcements", exact_text: saved)
+            within("section", text: "Big moves on your watchlist") do
+              expect(page).to have_css(".alert", text: saved)
+              expect(page).to have_css("[data-controller=push-notifications]").and have_css("#save_watchlist_moves:focus")
+            end
+            expect(page).to have_css(".assets-table.already-drawn")
+          end
         end
 
         it "shows filled star toggle for watched asset" do

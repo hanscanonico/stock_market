@@ -42,9 +42,9 @@ RSpec.describe "The page about stock alerts" do
 
     it "leads to the lists of stocks past each level of the RSI", :aggregate_failures do
       visit "/stock-alerts"
-      expect(page).to have_link("See the US stocks that closed above 70, at current prices", href: "/screeners/overbought-stocks")
+      expect(page).to have_link("US stocks with an RSI above 70", href: "/screeners/overbought-stocks")
 
-      click_link "See the US stocks that closed below 30, at current prices"
+      click_link "US stocks with an RSI below 30"
       expect(page).to have_css("h1", text: "Oversold stocks: RSI below 30").and have_link("DROP")
     end
   end

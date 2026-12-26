@@ -25,6 +25,8 @@ module StockAlerts
       end
     end
 
+    def price_example = @price_example ||= PriceAlerts::Example.build
+
     # The email the first example would have sent: nil on a day that set none off.
     def sample_email
       return @sample_email if defined?(@sample_email)

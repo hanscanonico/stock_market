@@ -1,6 +1,6 @@
 .stock-alert-list {
-  display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6) var(--space-12);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -17,13 +17,27 @@
 }
 
 .sample-email {
+  max-width: var(--measure);
   padding: var(--panel-inset);
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-default);
 }
 
-.stock-alert-indicators dd {
+.sample-email > :last-child { margin-bottom: 0; }
+
+.stock-alert-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-5) var(--space-12);
   margin: 0;
+  font-size: var(--font-size-sm);
+}
+
+.stock-alert-facts dt { font-weight: var(--font-weight-semibold); }
+
+.stock-alert-facts dd {
+  margin: var(--space-1) 0 0;
+  color: var(--ink-secondary);
   overflow-wrap: break-word;
 }

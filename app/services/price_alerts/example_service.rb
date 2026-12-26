@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module PriceAlerts
-  # The last three months of a share that visitors know, for the home page to show what an alert on a price does.
+  # The last three months of a share that visitors know, to show what an alert on a price does.
   class ExampleService
     include Callable
     include CachedUntilStockSync

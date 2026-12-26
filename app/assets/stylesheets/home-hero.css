@@ -4,13 +4,6 @@
   padding: var(--space-10) 0;
 }
 
-.home-hero-promise {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-12);
-  align-items: start;
-}
-
 .home-hero-headline {
   margin: 0;
   max-width: 26ch;
@@ -84,18 +77,8 @@
 }
 
 @media (max-width: 64em) {
-  .home-hero-promise {
-    gap: var(--space-8);
-  }
-
   .home-hero-headline {
     font-size: var(--font-size-4xl);
-  }
-}
-
-@media (max-width: 48em) {
-  .home-hero-promise {
-    grid-template-columns: minmax(0, 1fr);
   }
 }
 

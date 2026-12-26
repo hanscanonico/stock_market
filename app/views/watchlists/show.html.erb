@@ -9,11 +9,6 @@
   </div>
 
   <% if @watchlist_items.any? %>
-    <div class="mb-4">
-      <%= render "watchlists/move_emails" %>
-      <%= render "push_subscriptions/device" if current_user.watchlist_move_percent %>
-    </div>
-    <p class="text-muted text-sm mb-3"><%= list_price_note(@list) %> <%= t("assets.index.small_charts") %> <%= render "live_quotes/pause" %></p>
     <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
       <% shared = shared_state(@list.prices) %>
       <table class="assets-table">
@@ -25,6 +20,11 @@
         </tbody>
       </table>
     <% end %>
+    <p class="list-notes"><%= list_price_note(@list) %> <%= t("assets.index.small_charts") %> <%= render "live_quotes/pause" %></p>
+    <section class="mt-8">
+      <h2><%= t("watchlist.moves.heading") %></h2>
+      <%= render "watchlists/move_emails", notifications: true %>
+    </section>
   <% else %>
     <%= render "watchlists/empty" %>
   <% end %>
