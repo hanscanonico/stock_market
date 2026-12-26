@@ -72,3 +72,7 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 - **A seventh event, `backtest_completed` (STO-103)**, fires from `Arena::BacktestJob` when a backtest
   succeeds, with its strategy, horizon, length in years and full settled rounds. It measures the feature
   that is meant to become a Pro tool, not a step of the signup funnel.
+- **An eighth event, `backtest_limit_reached`**, fires from `Arena::BacktestCreationService` each time the
+  daily limit refuses a backtest, with the limit in force, the strategy and the horizon. Every refused try
+  counts, so read it per person. Reopening an earlier run, or a run refused because another is in progress,
+  sends nothing.

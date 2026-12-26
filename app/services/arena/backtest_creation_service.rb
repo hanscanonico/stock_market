@@ -89,9 +89,16 @@ module Arena
       if @user.arena_backtests.in_progress.exists?
         backtest.errors.add(:base, :run_in_progress)
       elsif @user.arena_backtests.created_since(24.hours.ago).count >= Entitlement.daily_backtest_limit(@user)
-        backtest.errors.add(:base, :daily_limit, count: Entitlement.daily_backtest_limit(@user))
+        refuse_over_daily_limit(backtest)
       end
       backtest.errors.empty?
+    end
+
+    def refuse_over_daily_limit(backtest)
+      limit = Entitlement.daily_backtest_limit(@user)
+      backtest.errors.add(:base, :daily_limit, count: limit)
+      Funnel::TrackService.call(user: @user, event: :backtest_limit_reached,
+                                properties: { limit:, strategy_key: backtest.strategy_key, horizon: backtest.horizon })
     end
   end
 end
