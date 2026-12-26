@@ -9,7 +9,6 @@
 
 .simulator-head > p {
   grid-column: 1 / -1;
-  max-width: 80ch;
 }
 
 .simulator {

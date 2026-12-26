@@ -9,7 +9,7 @@
   --header-height:         var(--navbar-height); /* the bar and, on wide screens, the row of links that scrolls away */
   --indicator-pane-height: 120px;
   --price-chart-height:    clamp(300px, 80vw, 400px);
-  --measure:               46rem; /* the width of a text to read */
+  --measure:               min(46rem, 46em); /* the width of a text to read: about 95 characters, small ones too */
 }
 
 @media (width > 48em) {

@@ -1,7 +1,7 @@
 <% set_seo(title: t("support.seo.title"), description: t("support.seo.description"), canonical: support_url) %>
 <div class="container mt-6">
   <h1 class="text-2xl font-bold">Support</h1>
-  <p class="mt-2 mb-6 measure">You can settle most things yourself, below. For anything else, write to <span class="inline-block"><%= support_mail_to %>.</span> Your message goes straight to the person who builds the site.</p>
+  <p class="mt-2 mb-6">You can settle most things yourself, below. For anything else, write to <span class="inline-block"><%= support_mail_to %>.</span> Your message goes straight to the person who builds the site.</p>
 
   <% unless user_signed_in? %>
     <%= render layout: "shared/section_row", locals: { title: "I didn't get the confirmation email" } do %>
