@@ -2,9 +2,9 @@
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.examples.headline")) %>
 
 <div class="container mt-6">
-  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= whole_words(t("arena.examples.headline")) %></h1>
+    <h1><%= whole_words(t("arena.examples.headline")) %></h1>
     <p class="arena-lead">
       <%= t("arena.examples.lead", stake: arena_money(Arena::Backtest::STAKE)) %>
       <%= @page.winners_line %>
@@ -42,7 +42,7 @@
     <%= render "arena/studies/file", study: "single-asset", page: @page.singles, url: arena_examples_url %>
   <% end %>
   <% if @page.studies.any? %>
-    <h2 class="text-lg font-semibold mb-3"><%= t("arena.studies.heading") %></h2>
+    <h2><%= t("arena.studies.heading") %></h2>
     <%= render "arena/studies/answers", studies: @page.studies %>
   <% end %>
 

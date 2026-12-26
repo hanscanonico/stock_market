@@ -251,7 +251,7 @@ RSpec.describe "Alpha Arena" do
     visit alpha_arena_path
 
     aggregate_failures do
-      expect(page).to have_css(".tab-link[aria-current]", text: "1 Month")
+      expect(page).to have_css(".tab-link[aria-current]", text: "1 month")
       expect(page).to have_css("tbody tr", count: 1, text: /Month Agent.*0 of 1/m)
       expect(page).to have_css(".assets-table thead th", count: 8)
     end
@@ -273,7 +273,7 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_no_text("Avg return")
       expect(page).to have_css("tr", text: /Newcomer.*Joined on/m)
       expect(page).to have_no_css("tr", text: /Founder.*Joined on/m)
-      expect(page).to have_text("Last finished round (1 Week), ")
+      expect(page).to have_text("Last finished round (1 week), ")
       expect(page).to have_link(I18n.t("arena.results.see"), href: %r{/week/})
     end
   end
@@ -282,7 +282,7 @@ RSpec.describe "Alpha Arena" do
     create(:arena_agent, horizon: "week", name: "Week Agent")
 
     visit alpha_arena_path
-    click_link "2 Weeks"
+    click_link "2 weeks"
 
     expect(page).to have_text(I18n.t("arena.empty"))
     expect(page).to have_no_text("Week Agent")
@@ -293,7 +293,7 @@ RSpec.describe "Alpha Arena" do
 
     visit alpha_arena_path
     expect(page).to have_text("Week Agent")
-    click_link "2 Weeks"
+    click_link "2 weeks"
 
     expect(page).to have_text(I18n.t("arena.empty"))
   end

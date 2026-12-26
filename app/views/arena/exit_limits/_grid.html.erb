@@ -1,6 +1,6 @@
 <%# locals: (page:) %>
 <% heading = t("arena.#{page.kind}.grid.heading", level: page.shown.percent) %>
-<h2 class="text-lg font-semibold mb-3"><%= heading %></h2>
+<h2><%= heading %></h2>
 <p class="text-sm text-muted mb-3"><%= t("arena.#{page.kind}.grid.legend", stake: arena_money(Arena::Backtest::STAKE), level: page.shown.percent) %></p>
 <div class="assets-table-container mb-6" role="region" tabindex="0" aria-label="<%= heading %>">
   <table class="assets-table arena-singles">

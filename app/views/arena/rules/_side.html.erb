@@ -1,6 +1,6 @@
 <%# locals: (form:, side:) %>
 <div class="mb-5">
-  <h3 class="text-base font-semibold m-0"><%= t("arena.rulebook.form.#{side}") %></h3>
+  <h3 class="m-0"><%= t("arena.rulebook.form.#{side}") %></h3>
   <p class="text-sm text-muted mt-1 mb-3"><%= t("arena.rulebook.form.#{side}_hint") %></p>
   <% form.rule_rows(side).each_with_index do |rule, index| %>
     <% if index.zero? || rule.indicator_kind.present? %>

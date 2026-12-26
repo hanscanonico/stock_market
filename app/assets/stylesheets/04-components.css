@@ -9,12 +9,10 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 3px var(--space-3);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-2xs);
+  padding: 2px var(--space-2);
+  font-family: var(--font-sans);
+  font-size: var(--font-size-xs);
   font-weight: var(--font-weight-medium);
-  letter-spacing: var(--letter-spacing-wider);
-  text-transform: uppercase;
   border: var(--border-width-1) solid var(--line-strong);
   border-radius: var(--radius-xs);
   background: var(--paper);

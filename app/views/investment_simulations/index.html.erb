@@ -3,13 +3,13 @@
 
 <div class="container mt-6" data-controller="announcer">
   <p class="visually-hidden" role="status" data-announcer-target="status"></p>
-  <div class="simulator-head">
-    <h1 class="text-2xl font-bold m-0"><%= t("investment_simulations.title") %></h1>
+  <div class="title-row simulator-head">
+    <h1><%= t("investment_simulations.title") %></h1>
     <%= render "shared/share_button", icon_on_phone: true %>
-    <p class="text-sm text-muted m-0">
-      <%= t("investment_simulations.intro_html", guide: link_to_article("dollar-cost-averaging", t("investment_simulations.guide"))) %>
-    </p>
   </div>
+  <p class="text-sm text-muted mb-6">
+    <%= t("investment_simulations.intro_html", guide: link_to_article("dollar-cost-averaging", t("investment_simulations.guide"))) %>
+  </p>
 
   <%= turbo_frame_tag "simulation_results", class: "simulator", data: {
         turbo_action: "advance", controller: "keep-focus",

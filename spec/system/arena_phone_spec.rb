@@ -153,8 +153,8 @@ RSpec.describe "Alpha Arena on a phone", :js do
 
       it "fits the user's tests, their rounds and their trades", :aggregate_failures do
         visit arena_backtests_path
-        expect(page).to have_css("tbody tr:last-child .badge, tbody tr:first-child .badge", text: locale ? "EN COURS" : "RUNNING")
-        expect(page).to have_css("td", text: locale ? /Du 3 mars au 30 avril 2025\s*Manches.: 1 mois/ : /Mar 3 to Apr 30, 2025\s*Rounds: 1 Month/)
+        expect(page).to have_css("tbody tr:last-child .badge, tbody tr:first-child .badge", text: locale ? "En cours" : "Running")
+        expect(page).to have_css("td", text: locale ? /Du 3 mars au 30 avril 2025\s*Manches.: 1 mois/ : /Mar 3 to Apr 30, 2025\s*Rounds: 1 month/)
         expect(cut_off).to eq([0])
         expect(columns_shown).to eq([[3]])
 

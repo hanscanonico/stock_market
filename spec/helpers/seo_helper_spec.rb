@@ -203,8 +203,8 @@ RSpec.describe SeoHelper do
     let(:trail) { JSON.parse(heading.at_css("script").text)["itemListElement"] }
 
     it "writes the link to the page above, then the title", :aggregate_failures do
-      expect(heading.at_css("a.asset-breadcrumb")["href"]).to eq("/markets/2025")
-      expect(heading.at_css("a.asset-breadcrumb + h1.text-2xl").text).to eq("The S&P 500 in May")
+      expect(heading.at_css("a.back-link")["href"]).to eq("/markets/2025")
+      expect(heading.at_css("a.back-link + h1").text).to eq("The S&P 500 in May")
     end
 
     it "gives search engines the same trail, without the arrow" do

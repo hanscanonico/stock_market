@@ -71,7 +71,7 @@
     <p><%= t("compare.show.past") %></p>
   </div>
 
-  <h2 class="text-xl font-semibold mt-8"><%= t("compare.show.others") %></h2>
+  <h2 class="mt-8"><%= t("compare.show.others") %></h2>
   <ul class="instrument-link-list" role="list">
     <% @page.other_popular_pairs.each do |pair| %>
       <li><%= link_to comparison_title(pair), comparison_path(pair), class: "instrument-link" %></li>

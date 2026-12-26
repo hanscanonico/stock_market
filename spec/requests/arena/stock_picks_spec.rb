@@ -85,7 +85,7 @@ RSpec.describe "Arena stock picks page" do
 
       expect(html.css(".arena-traded dt, .arena-traded dd").map { |cell| cell.text.squish }).to eq(%w[Bought PANW Sold NET])
       notes = html.css(".asset-claude-quotes li").map { |note| note.text.squish }
-      expect(notes).to eq(["Palo Alto Networks (PANW) Claude Haiku (1 Month), Nov 4, 2026 ranked first"])
+      expect(notes).to eq(["Palo Alto Networks (PANW) Claude Haiku (1 month), Nov 4, 2026 ranked first"])
     end
 
     it "tells nothing of an older sale, nor of an agent that has yet to play that day" do
@@ -103,7 +103,7 @@ RSpec.describe "Arena stock picks page" do
       haiku.decisions.last.update!(status: "failed")
       get "/alpha-arena/stock-picks"
 
-      expect(html.at(".asset-claude-quotes").text.squish).to include("Claude Opus (1 Week), Nov 4, 2026 ranked second")
+      expect(html.at(".asset-claude-quotes").text.squish).to include("Claude Opus (1 week), Nov 4, 2026 ranked second")
     end
 
     it "leaves out an agent that no longer plays" do

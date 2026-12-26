@@ -1,8 +1,8 @@
 <% set_seo(title: t("arena.backtests.index.title"), description: t("arena.backtests.new.intro"), noindex: true) %>
 
 <div class="container mt-6">
-  <div class="flex flex-between items-center mb-6">
-    <h1 class="text-2xl font-bold"><%= t("arena.backtests.index.title") %></h1>
+  <div class="title-row">
+    <h1><%= t("arena.backtests.index.title") %></h1>
     <%= link_to t("arena.backtests.index.new"), new_arena_backtest_path, class: "btn btn-primary btn-sm" %>
   </div>
 

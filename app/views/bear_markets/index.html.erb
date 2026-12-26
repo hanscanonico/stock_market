@@ -1,12 +1,12 @@
 <% set_seo(title: t("bear_markets.seo.title"), description: t("bear_markets.seo.description"), canonical: bear_markets_path) %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
-  <h1 class="text-2xl font-bold"><%= t("bear_markets.title") %></h1>
+  <h1><%= t("bear_markets.title") %></h1>
   <p class="mt-4"><%= t("bear_markets.intro") %></p>
   <% if @page.indexes.any? %>
     <%= render partial: "index_table", collection: @page.indexes, as: :index, locals: { months: @page.months } %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("bear_markets.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("bear_markets.reading.title") %></h2>
     <% %w[definition day few prices sp500].each do |note| %>
       <p class="mt-2"><%= t("bear_markets.reading.#{note}") %></p>
     <% end %>

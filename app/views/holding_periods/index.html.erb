@@ -2,12 +2,12 @@
            canonical: holding_periods_path) %>
 
 <div class="container container-narrow mt-6">
-  <h1 class="text-2xl font-bold"><%= t("holding_periods.title") %></h1>
+  <h1><%= t("holding_periods.title") %></h1>
   <p class="mt-4"><%= t("holding_periods.intro") %></p>
   <% if @page.indexes.any? %>
     <%= render partial: "index_table", collection: @page.indexes, as: :index %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("holding_periods.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("holding_periods.reading.title") %></h2>
     <% %w[median overlap costs source].each do |note| %>
       <p class="mt-2"><%= t("holding_periods.reading.#{note}") %></p>
     <% end %>

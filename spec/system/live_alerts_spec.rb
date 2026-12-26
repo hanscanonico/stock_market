@@ -37,7 +37,7 @@ RSpec.describe "Current prices beside alerts", :js do
     alerts.each { |alert| expect(row(alert)).to have_text("$135.45").and have_text("Live").and have_text("▲ +5.00%") }
 
     within(row(alerts.first)) { click_button "Pause" }
-    expect(page).to have_css("#indicator_alert_#{alerts.first.id} .badge", text: "PAUSED")
+    expect(page).to have_css("#indicator_alert_#{alerts.first.id} .badge", text: "Paused")
     expect(row(alerts.first)).to have_text("$135.45").and have_text("On Dec 22, 2026: RSI (14) at 100")
   end
 

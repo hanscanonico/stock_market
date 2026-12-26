@@ -26,7 +26,7 @@ RSpec.describe "The Arena at current prices", :js do
     create(:arena_round, agent: create(:arena_agent, horizon: "month", name: "Monthly"), started_on: monday, ends_on: monday + 9)
       .then { |round| value_round(round, on: tuesday) }
     visit alpha_arena_path
-    click_link "1 Month"
+    click_link "1 month"
     expect(page).to have_css("#live_arena[data-live-quotes-url-value$='horizon=month']").and have_text("Monthly")
 
     publish_board

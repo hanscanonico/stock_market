@@ -61,8 +61,7 @@ module SeoHelper
   def heading_under(back, path, title)
     parents = { SITE_NAME => root_path, back.delete_prefix("← ") => path }
     parents.transform_values! { |parent| URI.join(SITE_URL, parent) }
-    safe_join([breadcrumb_json_ld(parents, title), link_to(back, path, class: "asset-breadcrumb"),
-               tag.h1(title, class: "text-2xl font-bold mt-4")], "\n")
+    safe_join([breadcrumb_json_ld(parents, title), link_to(back, path, class: "back-link"), tag.h1(title)], "\n")
   end
 
   # The page's parents as { name => url }, then its own name.

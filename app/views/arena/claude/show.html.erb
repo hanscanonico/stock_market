@@ -3,15 +3,15 @@
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.claude.headline")) %>
 
 <div class="container mt-6">
-  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= whole_words(t("arena.claude.headline")) %></h1>
+    <h1><%= whole_words(t("arena.claude.headline")) %></h1>
     <p class="arena-lead"><%= arena_claude_record(@page) %></p>
     <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
   </header>
 
   <% if @page.finished? %>
-    <h2 class="text-lg font-semibold mb-3"><%= t("arena.claude.table.title") %></h2>
+    <h2><%= t("arena.claude.table.title") %></h2>
     <div class="assets-table-container arena-compact">
       <table class="assets-table arena-singles">
         <thead>
@@ -42,7 +42,7 @@
 
   <% if @page.running.shown? %>
     <section id="round-under-way" class="mb-6">
-      <h2 class="text-lg font-semibold mb-1" id="round-under-way-title"><%= t("arena.claude.running.title") %></h2>
+      <h2 id="round-under-way-title"><%= t("arena.claude.running.title") %></h2>
       <%= tag.div(**live_quotes_attributes("live_claude", live_arena_claude_path(horizon: @page.running.selected_horizon))) do %>
         <%= render "arena/claude/standings", standings: @page.running %>
       <% end %>
@@ -52,7 +52,7 @@
 
   <% if @page.chart %>
     <section class="arena-panel">
-      <h2 class="arena-panel-title"><%= t("arena.claude.chart") %></h2>
+      <h2><%= t("arena.claude.chart") %></h2>
       <p class="text-sm text-muted m-0"><%= t("arena.ai_chart.subtitle", date: l(@page.chart.since, format: :session)) %></p>
       <%= render "arena/line_chart", data: @page.chart.data, options: @page.chart.options, label: t("arena.claude.chart") %>
     </section>
@@ -60,7 +60,7 @@
 
   <% if @page.purchases.measured.positive? %>
     <section id="purchases" class="mb-6">
-      <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.purchases.title") %></h2>
+      <h2><%= t("arena.claude.purchases.title") %></h2>
       <p class="mb-3"><%= arena_purchases_summary(@page) %></p>
       <div class="assets-table-container arena-compact">
         <table class="assets-table arena-singles">
@@ -99,7 +99,7 @@
 
   <% if @page.deciders.any? %>
     <section id="decisions" class="mb-6">
-      <h2 class="text-lg font-semibold mb-1"><%= t("arena.claude.decisions.title") %></h2>
+      <h2><%= t("arena.claude.decisions.title") %></h2>
       <p class="text-sm text-muted mb-3">
         <%= t("arena.claude.decisions.lead") %>
         <%= link_to t("arena.stock_picks.headline"), arena_stock_picks_path %> ·
@@ -119,7 +119,7 @@
   <% end %>
 
   <section class="mb-6">
-    <h2 class="text-lg font-semibold mb-3"><%= t("arena.claude.how.title") %></h2>
+    <h2><%= t("arena.claude.how.title") %></h2>
     <ul class="arena-rulebook">
       <% t("arena.claude.how.points").each do |point| %>
         <li><%= point %></li>

@@ -647,6 +647,11 @@ fr:
           schedule: "Planifiée"
           catch_up: "Rattrapage"
           admin: "Admin"
+        status_labels:
+          running: "En cours"
+          completed: "Terminée"
+          succeeded: "Réussie"
+          failed: "Échouée"
       show:
         title: "Synchronisation n°%{id}"
         heading: "Panneau Admin"

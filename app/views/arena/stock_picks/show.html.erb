@@ -2,9 +2,9 @@
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.stock_picks.headline")) %>
 
 <div class="container mt-6">
-  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= whole_words(t("arena.stock_picks.headline")) %></h1>
+    <h1><%= whole_words(t("arena.stock_picks.headline")) %></h1>
     <p class="arena-lead"><%= arena_stock_picks_lead(@page) %></p>
     <p>
       <%= arena_stock_picks_record(@page.record) %>
@@ -15,7 +15,7 @@
   </header>
 
   <section class="mb-6">
-    <h2 class="text-lg font-semibold mb-3"><%= t("arena.stock_picks.holdings.title") %></h2>
+    <h2><%= t("arena.stock_picks.holdings.title") %></h2>
     <%= tag.div(**live_quotes_attributes("live_picks", live_stock_picks_path)) do %>
       <%= render "holdings", page: @page %>
     <% end %>
@@ -23,7 +23,7 @@
 
   <% if @page.traded_on %>
     <section class="mb-6">
-      <h2 class="text-lg font-semibold mb-3"><%= t("arena.stock_picks.trades.title", date: arena_date(@page.traded_on)) %></h2>
+      <h2><%= t("arena.stock_picks.trades.title", date: arena_date(@page.traded_on)) %></h2>
       <dl class="arena-traded">
         <dt><%= t("arena.stock_picks.trades.bought") %></dt>
         <dd><%= arena_traded_assets(@page.bought) %></dd>
@@ -36,12 +36,12 @@
 
   <% if @page.noted.any? %>
     <section class="mb-6">
-      <h2 class="text-lg font-semibold mb-1"><%= t("arena.stock_picks.notes.title") %></h2>
+      <h2><%= t("arena.stock_picks.notes.title") %></h2>
       <p class="text-sm text-muted mb-3"><%= t("arena.stock_picks.notes.lead") %></p>
       <ul class="asset-claude-quotes">
         <% @page.noted.each do |holding| %>
           <li>
-            <h3 class="text-base font-semibold mt-0 mb-2">
+            <h3 class="mt-0">
               <%= link_to arena_asset_name(holding.asset), instrument_path(symbol: holding.asset.symbol) %>
             </h3>
             <p class="text-xs text-muted mb-2">
@@ -56,7 +56,7 @@
   <% end %>
 
   <section class="arena-notes mb-6">
-    <h2 class="text-lg font-semibold mb-3"><%= t("arena.stock_picks.how.title") %></h2>
+    <h2><%= t("arena.stock_picks.how.title") %></h2>
     <p><%= t("arena.stock_picks.how.body") %></p>
     <p><%= t("arena.stock_picks.how.advice") %></p>
   </section>

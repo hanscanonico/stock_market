@@ -3,9 +3,9 @@
 <% arena_feed_discovery %>
 
 <div class="container mt-6">
-  <p class="text-sm mb-2"><%= link_to t("arena.agent.back"), alpha_arena_path %></p>
+  <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
   <header class="arena-header mb-6">
-    <h1 class="arena-title"><%= whole_words(t("arena.results.headline")) %></h1>
+    <h1><%= whole_words(t("arena.results.headline")) %></h1>
     <p class="arena-lead"><%= t("arena.results.lead") %></p>
     <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
   </header>
@@ -22,7 +22,7 @@
   <% else %>
     <%= render "arena/results/record", record: @results.record if @results.record.any? %>
 
-    <h2 class="text-lg font-semibold mb-3"><%= t("arena.results.rounds") %></h2>
+    <h2><%= t("arena.results.rounds") %></h2>
     <div class="assets-table-container arena-compact">
       <table class="assets-table">
         <thead>

@@ -2,13 +2,10 @@
 <% set_seo(title: t("arena.backtests.round.title", position: round.position), description: t("arena.backtests.new.intro"), noindex: true) %>
 
 <div class="container mt-6">
-  <div class="mb-4">
-    <%= link_to t("arena.backtests.round.back"), arena_run_path(@page.backtest), class: "text-sm text-muted" %>
-  </div>
-
-  <div class="flex flex-between flex-wrap gap-4 mb-6">
+  <%= link_to t("arena.backtests.round.back"), arena_run_path(@page.backtest), class: "back-link" %>
+  <div class="title-row">
     <div>
-      <h1 class="text-2xl font-bold"><%= t("arena.backtests.round.title", position: round.position) %></h1>
+      <h1><%= t("arena.backtests.round.title", position: round.position) %></h1>
       <p class="text-muted mt-1">
         <%= arena_period(round).upcase_first %>
         <% unless round.status_settled? %><span class="badge badge-warning"><%= t("arena.backtests.rounds.open") %></span><% end %>
@@ -16,10 +13,10 @@
     </div>
     <div class="flex gap-2">
       <% if @page.previous_position %>
-        <%= link_to t("arena.backtests.round.previous"), arena_backtest_round_path(@page.backtest, @page.previous_position), class: "btn btn-secondary btn-sm" %>
+        <%= link_to t("arena.backtests.round.previous"), arena_backtest_round_path(@page.backtest, @page.previous_position), class: "btn btn-outline btn-sm" %>
       <% end %>
       <% if @page.next_position %>
-        <%= link_to t("arena.backtests.round.next"), arena_backtest_round_path(@page.backtest, @page.next_position), class: "btn btn-secondary btn-sm" %>
+        <%= link_to t("arena.backtests.round.next"), arena_backtest_round_path(@page.backtest, @page.next_position), class: "btn btn-outline btn-sm" %>
       <% end %>
     </div>
   </div>
@@ -32,7 +29,7 @@
     <%= render "arena/stat", label: t("arena.table.fees"), value: arena_money(round.fees_paid, precision: 2) %>
   </div>
 
-  <h2 id="trades" class="text-lg font-semibold mb-3"><%= t("arena.agent.transactions") %></h2>
+  <h2 id="trades"><%= t("arena.agent.transactions") %></h2>
   <% if @page.trades.empty? %>
     <p class="text-muted"><%= t("arena.agent.no_transactions") %></p>
   <% else %>

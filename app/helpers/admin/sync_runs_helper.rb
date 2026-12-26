@@ -12,6 +12,8 @@ module Admin
       attempt.status_succeeded? ? "badge-success" : "badge-error"
     end
 
+    def sync_status_label(status) = t("admin.sync_runs.index.status_labels.#{status}")
+
     def sync_run_scope_label(run)
       category = if run.category.present?
                    category_display_name(run.category)

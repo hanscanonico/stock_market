@@ -7,23 +7,23 @@
 
   <section class="grid grid-3 gap-4 mt-4">
     <div class="card">
-      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.stalled") %></div>
+      <div class="text-sm text-muted"><%= t("admin.sync_runs.index.summary.stalled") %></div>
       <div class="text-3xl font-bold <%= "text-warning" if @page.stalled_runs.any? %>"><%= @page.stalled_runs.size %></div>
     </div>
     <div class="card">
-      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.recent_failures") %></div>
+      <div class="text-sm text-muted"><%= t("admin.sync_runs.index.summary.recent_failures") %></div>
       <div class="text-3xl font-bold <%= "text-error" if @page.recent_failure_count.positive? %>"><%= @page.recent_failure_count %></div>
       <div class="text-xs text-muted"><%= t("admin.sync_runs.index.summary.failures_hint") %></div>
     </div>
     <div class="card">
-      <div class="text-sm text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.summary.stale_assets") %></div>
+      <div class="text-sm text-muted"><%= t("admin.sync_runs.index.summary.stale_assets") %></div>
       <div class="text-3xl font-bold <%= "text-warning" if @page.stale_asset_count.positive? %>"><%= @page.stale_asset_count %></div>
       <div class="text-xs text-muted"><%= t("admin.sync_runs.index.summary.stale_hint") %></div>
     </div>
   </section>
 
   <section class="card mt-4">
-    <div class="text-sm text-muted uppercase tracking-wide mb-2"><%= t("admin.sync_runs.index.projection.heading") %></div>
+    <div class="text-sm text-muted mb-2"><%= t("admin.sync_runs.index.projection.heading") %></div>
     <div class="flex flex-wrap gap-6">
       <div>
         <div class="text-2xl font-bold"><%= number_with_delimiter(@page.snapshot_count) %></div>
@@ -46,7 +46,7 @@
   </section>
 
   <section class="mt-6">
-    <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.runs.heading") %></h2>
+    <h2><%= t("admin.sync_runs.index.runs.heading") %></h2>
     <% if @runs.any? %>
       <div class="admin-stocks-table">
         <table>
@@ -66,7 +66,7 @@
                 <td><%= link_to t("shared.time_ago", time: time_ago_in_words(run.created_at)), admin_sync_run_path(run) %></td>
                 <td><%= sync_run_source_label(run) %></td>
                 <td><%= sync_run_scope_label(run) %></td>
-                <td><span class="badge <%= sync_run_status_badge_class(run) %>"><%= run.status %></span></td>
+                <td><span class="badge <%= sync_run_status_badge_class(run) %>"><%= sync_status_label(run.status) %></span></td>
                 <td><%= run.reported_count %> / <%= run.total_count %></td>
                 <td class="<%= "text-error" if run.failed_count.positive? %>"><%= run.failed_count %></td>
               </tr>
@@ -82,7 +82,7 @@
 
   <section class="grid grid-2 gap-6 mt-6">
     <div>
-      <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.failures.heading") %></h2>
+      <h2><%= t("admin.sync_runs.index.failures.heading") %></h2>
       <% if @page.recent_failures.any? %>
         <ul class="admin-card-list flex flex-col gap-2">
           <% @page.recent_failures.each do |attempt| %>
@@ -101,7 +101,7 @@
     </div>
 
     <div>
-      <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.index.stale.heading", count: @page.stale_asset_count) %></h2>
+      <h2><%= t("admin.sync_runs.index.stale.heading", count: @page.stale_asset_count) %></h2>
       <% if @page.stale_assets.any? %>
         <ul class="admin-card-list flex flex-col gap-2">
           <% @page.stale_assets.each do |asset| %>

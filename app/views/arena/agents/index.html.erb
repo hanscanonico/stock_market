@@ -1,15 +1,13 @@
 <% set_seo(title: t("arena.agents.index.title"), description: t("arena.subtitle"), noindex: true) %>
 
 <div class="container mt-6">
-  <div class="flex flex-between items-center mb-6">
-    <div>
-      <h1 class="text-2xl font-bold"><%= t("arena.agents.index.title") %></h1>
-      <p class="text-sm text-muted"><%= t("arena.agents.index.used", used: @page.agents.size, limit: @page.limit) %></p>
-    </div>
+  <div class="title-row">
+    <h1><%= t("arena.agents.index.title") %></h1>
     <% unless @page.full? %>
       <%= link_to t("arena.agents.index.new"), new_arena_agent_path, class: "btn btn-primary btn-sm" %>
     <% end %>
   </div>
+  <p class="text-sm text-muted"><%= t("arena.agents.index.used", used: @page.agents.size, limit: @page.limit) %></p>
 
   <% if @page.upgrade? %>
     <div class="mb-6">

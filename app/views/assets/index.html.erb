@@ -16,7 +16,7 @@
         turbo_action: "advance", controller: "keep-focus",
         action: "turbo:before-frame-render->keep-focus#keep"
       } do %>
-    <%= tag.div(class: "asset-dashboard-head",
+    <%= tag.div(class: "title-row",
                 data: { controller: "page-title", page_title_text_value: content_for(:title) }) do %>
       <% if @hero %>
         <h2><%= t("assets.index.most_traded") %></h2>

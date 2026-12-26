@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "French spacing" do
   {
     "/fr/articles" => %w[.contents-intro .contents-lead .contents-link .contents-description],
-    "/fr/articles/qu-est-ce-qu-un-etf" => %w[.article-title .article-dek .article-related-link .article-related-description],
+    "/fr/articles/qu-est-ce-qu-un-etf" => %w[h1 .article-dek .article-related-link .article-related-description],
     "/fr/instruments/%5EGSPC" => %w[.article-related-link .article-related-description]
   }.each do |path, places|
     it "keeps each sign and figure on its line at #{path}", :aggregate_failures do

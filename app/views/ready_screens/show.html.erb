@@ -2,8 +2,7 @@
            canonical: ready_screen_path(@page.screen)) %>
 
 <div class="container mt-6">
-  <%= link_to t("ready_screens.back"), screeners_path, class: "asset-breadcrumb" %>
-  <h1 class="text-2xl font-bold mt-4"><%= t("ready_screens.#{@page.key}.title") %></h1>
+  <%= heading_under t("ready_screens.back"), screeners_path, t("ready_screens.#{@page.key}.title") %>
 
   <% if @page.session_date %>
     <%= tag.div(**live_quotes_attributes("live_list", live_ready_screen_path(@page.screen))) do %>

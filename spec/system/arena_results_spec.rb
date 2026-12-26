@@ -20,7 +20,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
 
   it "leads from the leaderboard to a round's final standings", :aggregate_failures do
     visit alpha_arena_path
-    expect(page).to have_text("Last finished round (1 Week), Dec 14 to Dec 21, 2026: Dog Catcher came first with +8.37%, " \
+    expect(page).to have_text("Last finished round (1 week), Dec 14 to Dec 21, 2026: Dog Catcher came first with +8.37%, " \
                               "against +5.22% for the S&P 500.")
 
     click_link "See the standings"
@@ -51,7 +51,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
     expect(all("#record tbody tr").map(&:text)).to match([/Momentum Rider/, /Gold Bug 0 of 5 -0\.22 pts 0/])
     expect(page).to have_css("h2", text: "Every finished round, newest first")
 
-    click_link "1 Month"
+    click_link "1 month"
 
     expect(page).to have_css("h2", text: "Every finished round, newest first")
     expect(page).to have_no_css("#record")
@@ -102,10 +102,10 @@ RSpec.describe "Alpha Arena — finished rounds" do
     visit arena_results_path
     expect(first("tbody tr")).to have_text(/Dec 14 to Dec 21, 2026 Dog Catcher \+8\.37% \+5\.22% 1 of 2/)
 
-    click_link "1 Year"
+    click_link "1 year"
     expect(page).to have_text("The first one ends on #{I18n.l(first_end, format: :session)}.")
 
-    click_link "2 Months"
+    click_link "2 months"
     expect(page).to have_text("No round of this length has finished yet.")
   end
 

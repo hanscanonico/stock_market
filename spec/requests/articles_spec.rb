@@ -41,7 +41,7 @@ RSpec.describe "Articles" do
       get "/articles/how-to-invest-in-stocks"
 
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("<h1 class=\"article-title\">How to Invest in Stocks")
+      expect(response.body).to include("<h1>How to Invest in Stocks")
     end
 
     it "points hreflang alternates at each language's own slug" do

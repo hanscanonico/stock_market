@@ -5,7 +5,6 @@
 .alert-example-title {
   margin: var(--space-2) 0 var(--space-4);
   font-size: var(--font-size-lg);
-  font-weight: var(--font-weight-normal);
 }
 
 /* --across and --down, in percent of the plot, are where the price meets the alert. */

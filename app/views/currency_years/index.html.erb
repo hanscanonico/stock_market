@@ -4,7 +4,7 @@
            canonical: currency_years_path(@page.currency)) %>
 
 <div class="container container-narrow mt-6">
-  <h1 class="text-2xl font-bold"><%= t("currency_years.title", in: inside) %></h1>
+  <h1><%= t("currency_years.title", in: inside) %></h1>
   <%= other_currencies(@page) { |currency| currency_years_path(currency) } %>
   <% if @page.years.any? %>
     <%= tag.div(**live_year_attributes(@page)) { render "this_year", page: @page } %>

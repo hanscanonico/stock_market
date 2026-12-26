@@ -13,12 +13,12 @@
 
   <%= render partial: "record_days/table", collection: @page.sides.to_a, as: :side, locals: { page: @page } %>
 
-  <h2 class="text-lg font-semibold mt-6"><%= t("extremes.reading.title") %></h2>
+  <h2 class="mt-6"><%= t("extremes.reading.title") %></h2>
   <% %w[closes after first].each do |note| %>
     <p class="mt-2"><%= record_day_text(@page, "reading.#{note}", market: @page.market_name, month: @page.month, from: l(@page.first_date, format: :session)) %></p>
   <% end %>
 
-  <h2 class="text-lg font-semibold mt-6"><%= t("record_days.others") %></h2>
+  <h2 class="mt-6"><%= t("record_days.others") %></h2>
   <%= render "record_days/links", assets: @page.others %>
   <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
   <%= render layout: "shared/see_also" do %>

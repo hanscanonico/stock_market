@@ -1,11 +1,11 @@
 <% set_seo(title: t("statistics.seo.title"), description: t("statistics.seo.description"), canonical: statistics_path) %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_statistics_path)) do %>
-  <h1 class="text-2xl font-bold"><%= t("statistics.title") %></h1>
+  <h1><%= t("statistics.title") %></h1>
   <p class="mt-4"><%= t("statistics.intro") %></p>
   <% if @page.indexes.any? %>
     <% @page.indexes.each do |index| %>
-      <h2 class="text-lg font-semibold mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+      <h2 class="mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
       <%= render "live_quotes/index_now", index: index, now: @now %>
     <% end %>
 
@@ -39,7 +39,7 @@
       </tbody>
     <% end %>
 
-    <h2 class="text-lg font-semibold mt-6"><%= t("statistics.reading.title") %></h2>
+    <h2 class="mt-6"><%= t("statistics.reading.title") %></h2>
     <% %w[links dividends volatility].each do |note| %>
       <p class="mt-2"><%= t("statistics.reading.#{note}") %></p>
     <% end %>

@@ -12,28 +12,28 @@
   <section class="card mt-4">
     <div class="flex flex-wrap gap-6">
       <div>
-        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.status") %></div>
-        <span class="badge <%= sync_run_status_badge_class(@run) %>"><%= @run.status %></span>
+        <div class="text-xs text-muted"><%= t("admin.sync_runs.index.table.status") %></div>
+        <span class="badge <%= sync_run_status_badge_class(@run) %>"><%= sync_status_label(@run.status) %></span>
       </div>
       <div>
-        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.source") %></div>
+        <div class="text-xs text-muted"><%= t("admin.sync_runs.index.table.source") %></div>
         <%= sync_run_source_label(@run) %>
       </div>
       <div>
-        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.scope") %></div>
+        <div class="text-xs text-muted"><%= t("admin.sync_runs.index.table.scope") %></div>
         <%= sync_run_scope_label(@run) %>
       </div>
       <div>
-        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.progress") %></div>
+        <div class="text-xs text-muted"><%= t("admin.sync_runs.index.table.progress") %></div>
         <%= @run.reported_count %> / <%= @run.total_count %>
       </div>
       <div>
-        <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.index.table.failures") %></div>
+        <div class="text-xs text-muted"><%= t("admin.sync_runs.index.table.failures") %></div>
         <span class="<%= "text-error" if @run.failed_count.positive? %>"><%= @run.failed_count %></span>
       </div>
       <% @source_tallies.each do |source, tally| %>
         <div id="price_source_<%= source %>">
-          <div class="text-xs text-muted uppercase tracking-wide"><%= t("admin.sync_runs.show.price_source", source: source) %></div>
+          <div class="text-xs text-muted"><%= t("admin.sync_runs.show.price_source", source: source) %></div>
           <%= tally[:total] %>,
           <span class="<%= "text-error" if tally[:failed].positive? %>"><%= t("admin.sync_runs.show.failed", count: tally[:failed]) %></span>
         </div>
@@ -42,7 +42,7 @@
   </section>
 
   <section class="mt-6">
-    <h2 class="text-xl font-semibold mb-3"><%= t("admin.sync_runs.show.attempts_heading") %></h2>
+    <h2><%= t("admin.sync_runs.show.attempts_heading") %></h2>
     <% if @attempts.any? %>
       <div class="admin-stocks-table">
         <table>
@@ -60,7 +60,7 @@
             <% @attempts.each do |attempt| %>
               <tr>
                 <td><%= attempt.symbol %></td>
-                <td><span class="badge <%= sync_attempt_status_badge_class(attempt) %>"><%= attempt.status %></span></td>
+                <td><span class="badge <%= sync_attempt_status_badge_class(attempt) %>"><%= sync_status_label(attempt.status) %></span></td>
                 <td><%= attempt.price_source %></td>
                 <td><%= attempt.attempt_number %></td>
                 <td><%= attempt.data_through %></td>

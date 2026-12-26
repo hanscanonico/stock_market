@@ -38,7 +38,7 @@
                 <%= link_to t("nav.admin"), admin_instruments_path, class: "navbar-dropdown-item" %>
               <% end %>
               <div class="navbar-dropdown-divider"></div>
-              <%= button_to t("nav.sign_out"), destroy_user_session_path, method: :delete, class: "navbar-dropdown-item navbar-dropdown-item--danger" %>
+              <%= button_to t("nav.sign_out"), destroy_user_session_path, method: :delete, class: "navbar-dropdown-item navbar-dropdown-item--danger btn-bare" %>
             </div>
           </div>
         <% else %>

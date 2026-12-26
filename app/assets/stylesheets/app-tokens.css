@@ -48,5 +48,7 @@
     --font-size-4xl: 1.4375rem;
     --font-size-5xl: 1.5625rem;
     --font-size-6xl: 1.6875rem;
+    --page-title-size: var(--font-size-3xl);
+    --section-title-size: var(--font-size-xl);
   }
 }
