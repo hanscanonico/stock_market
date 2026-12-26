@@ -1,0 +1,39 @@
+<% set_seo(title: t("support.seo.title"), description: t("support.seo.description"), canonical: support_url) %>
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold">Support</h1>
+  <p class="mt-2 mb-6 measure">You can settle most things yourself, below. For anything else, write to <span class="inline-block"><%= support_mail_to %>.</span> Your message goes straight to the person who builds the site.</p>
+
+  <% unless user_signed_in? %>
+    <%= render layout: "shared/section_row", locals: { title: "I didn't get the confirmation email" } do %>
+      <p>Look in your spam folder first, then <%= link_to "ask for a new link", new_user_confirmation_path %>. An account that isn't confirmed within <%= Maintenance::RetentionJob::UNCONFIRMED_USER_RETENTION.in_days.to_i %>&nbsp;days is deleted: after that, sign up again.</p>
+    <% end %>
+
+    <%= render layout: "shared/section_row", locals: { title: "I forgot my password" } do %>
+      <p><%= link_to "Choose a new one", new_user_password_path %> with a link that we email you. It works for <%= Devise.reset_password_within.in_hours.to_i %>&nbsp;hours.</p>
+    <% end %>
+
+    <%= render layout: "shared/section_row", locals: { title: "My account is locked" } do %>
+      <p>After <%= Devise.maximum_attempts %>&nbsp;wrong passwords in a row, an account is locked for <%= pluralize(Devise.unlock_in.in_hours.to_i, "hour") %>. <%= link_to "Unlock it now", new_user_unlock_path %> with a link that we email you.</p>
+    <% end %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "I want to stop an email" } do %>
+    <p>Alerts and our other regular emails end with a link that stops them, without signing in. For alerts, it pauses all of them. You can also pause or delete a single one on <%= link_to "the page of your alerts", indicator_alerts_path %>.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "My alert didn't come" } do %>
+    <p>Look in your spam folder first. A price alert is checked every five minutes and goes off once. An indicator alert is checked on the day's close: its email leaves early the next morning, New York time, unless you asked for checks during the session. If it repeats, it stays quiet between two emails for as long as you chose. <%= link_to "How alerts work", stock_alerts_path(anchor: "how") %> has the details. If the condition was met and nothing came, <%= support_mail_to "write to us" %>.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "A price looks wrong" } do %>
+    <p>While a market is open, some prices come 15 minutes late. Past closes of stocks and ETFs are adjusted for splits and dividends, so an old one can be lower than the price you paid. If it still looks wrong, <%= support_mail_to "write to us" %> with the page and what you expected.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "I want to cancel Pro" } do %>
+    <p>Open <%= link_to "your account page", edit_user_registration_path %>, then “<%= t("devise.registrations.edit.manage_billing") %>”. Pro stays active until the end of the month you paid for.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "I want to delete my account" } do %>
+    <p>The button is at the end of <%= link_to "your account page", edit_user_registration_path %>. <%= t("devise.registrations.edit.delete_text") %> If you pay for Pro, cancel it first: the button only appears then.</p>
+  <% end %>
+</div>

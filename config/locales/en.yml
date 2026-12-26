@@ -701,12 +701,9 @@ en:
       description: "Who runs VantageLedger, where its market data comes from, and how to report a correction."
 
   support:
-    title: "Need help?"
-    description: "If something isn't working or you have a question, we're here to help."
-    cta: "Send us an email at"
     seo:
       title: "Support"
-      description: "Contact VantageLedger support for help with any issue or question."
+      description: "Help with your VantageLedger account, alerts, emails, prices and Pro subscription, and the address to write to."
 
   shared:
     asset_picker:

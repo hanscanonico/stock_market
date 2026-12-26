@@ -1,4 +1,4 @@
-.account-section {
+.section-row {
   display: grid;
   grid-template-columns: minmax(0, 14rem) minmax(0, 28rem);
   gap: var(--space-3) var(--space-8);
@@ -9,18 +9,20 @@
   overflow-wrap: anywhere;
 }
 
-.account-section-title {
+.section-row-title {
   margin: 0;
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-semibold);
 }
 
-.account-section-body > p {
+.section-row-body > p {
   margin: 0 0 var(--space-4);
   color: var(--ink-secondary);
   font-size: var(--font-size-sm);
 }
 
+.section-row-body > p:last-child { margin-bottom: 0; }
+
 @media (max-width: 48em) {
-  .account-section { grid-template-columns: minmax(0, 1fr); }
+  .section-row { grid-template-columns: minmax(0, 1fr); }
 }

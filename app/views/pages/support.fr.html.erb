@@ -1,0 +1,39 @@
+<% set_seo(title: t("support.seo.title"), description: t("support.seo.description"), canonical: support_url) %>
+<div class="container mt-6">
+  <h1 class="text-2xl font-bold">Support</h1>
+  <p class="mt-2 mb-6 measure">Vous pouvez régler la plupart des questions vous-même, ci-dessous. Pour le reste, écrivez à <span class="inline-block"><%= support_mail_to %>.</span> Votre message arrive directement à la personne qui développe le site.</p>
+
+  <% unless user_signed_in? %>
+    <%= render layout: "shared/section_row", locals: { title: "Je n'ai pas reçu l'e-mail de confirmation" } do %>
+      <p>Regardez d'abord dans vos courriers indésirables, puis <%= link_to "demandez un nouveau lien", new_user_confirmation_path %>. Un compte qui n'est pas confirmé sous <%= Maintenance::RetentionJob::UNCONFIRMED_USER_RETENTION.in_days.to_i %>&nbsp;jours est supprimé&nbsp;: passé ce délai, inscrivez-vous de nouveau.</p>
+    <% end %>
+
+    <%= render layout: "shared/section_row", locals: { title: "J'ai oublié mon mot de passe" } do %>
+      <p><%= link_to "Choisissez-en un nouveau", new_user_password_path %> avec un lien que nous vous envoyons par e-mail. Il est valable <%= Devise.reset_password_within.in_hours.to_i %>&nbsp;heures.</p>
+    <% end %>
+
+    <%= render layout: "shared/section_row", locals: { title: "Mon compte est bloqué" } do %>
+      <p>Après <%= Devise.maximum_attempts %>&nbsp;mots de passe erronés de suite, un compte est bloqué pendant <%= pluralize(Devise.unlock_in.in_hours.to_i, "heure", "heures") %>. <%= link_to "Débloquez-le tout de suite", new_user_unlock_path %> avec un lien que nous vous envoyons par e-mail.</p>
+    <% end %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Je veux arrêter un e-mail" } do %>
+    <p>Les alertes et nos autres e-mails réguliers se terminent par un lien qui les arrête, sans connexion. Pour les alertes, il les met toutes en pause. Vous pouvez aussi en mettre une seule en pause ou la supprimer sur <%= link_to "la page de vos alertes", indicator_alerts_path %>.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Mon alerte n'est pas arrivée" } do %>
+    <p>Regardez d'abord dans vos courriers indésirables. Une alerte de prix est vérifiée toutes les cinq minutes et ne se déclenche qu'une fois. Une alerte d'indicateur est vérifiée sur la clôture du jour&nbsp;: son e-mail part tôt le lendemain matin, heure de New York, sauf si vous avez demandé des vérifications pendant la séance. Si elle se répète, elle reste silencieuse entre deux e-mails pendant la durée que vous avez choisie. La page sur <%= link_to "le fonctionnement des alertes", stock_alerts_path(anchor: "how") %> donne les détails. Si la condition a été remplie et que rien n'est arrivé, <%= support_mail_to "écrivez-nous" %>.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Un prix semble faux" } do %>
+    <p>Quand un marché est ouvert, certains prix arrivent avec 15 minutes de retard. Les clôtures passées des actions et des ETF sont ajustées des divisions d'actions et des dividendes&nbsp;: une ancienne clôture peut donc être inférieure au prix que vous avez payé. Si le prix semble toujours faux, <%= support_mail_to "écrivez-nous" %> en indiquant la page et ce que vous attendiez.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Je veux résilier Pro" } do %>
+    <p>Ouvrez <%= link_to "la page de votre compte", edit_user_registration_path %>, puis «&nbsp;<%= t("devise.registrations.edit.manage_billing") %>&nbsp;». Pro reste actif jusqu'à la fin du mois payé.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Je veux supprimer mon compte" } do %>
+    <p>Le bouton est à la fin de <%= link_to "la page de votre compte", edit_user_registration_path %>. <%= t("devise.registrations.edit.delete_text") %> Si vous avez un abonnement Pro, résiliez-le d'abord&nbsp;: le bouton n'apparaît qu'ensuite.</p>
+  <% end %>
+</div>

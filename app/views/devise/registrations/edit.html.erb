@@ -2,7 +2,7 @@
 <div class="container mt-6">
   <h1 class="text-2xl font-bold mb-4"><%= t("devise.registrations.edit.title") %></h1>
 
-  <%= render layout: "devise/registrations/section", locals: { title: t("devise.registrations.edit.signing_in") } do %>
+  <%= render layout: "shared/section_row", locals: { title: t("devise.registrations.edit.signing_in") } do %>
     <% if resource.google_connected? %>
       <p><%= t("account.google.connected", email: resource.email) %></p>
       <%= button_to t("account.google.disconnect"), users_google_connection_path, method: :delete, class: "btn btn-outline btn-sm" %>
@@ -12,13 +12,13 @@
   <% end %>
 
   <% if google_sign_in_enabled? && !resource.google_connected? %>
-    <%= render layout: "devise/registrations/section", locals: { title: t("account.google.title") } do %>
+    <%= render layout: "shared/section_row", locals: { title: t("account.google.title") } do %>
       <p><%= t("account.google.not_connected") %></p>
       <%= render "devise/shared/google_button", label: t("account.google.connect"), extra_class: "btn-sm" %>
     <% end %>
   <% end %>
 
-  <%= render layout: "devise/registrations/section", locals: { title: t("devise.registrations.edit.subscription") } do %>
+  <%= render layout: "shared/section_row", locals: { title: t("devise.registrations.edit.subscription") } do %>
     <% if current_user.pro? %>
       <p><%= t("devise.registrations.edit.subscription_active") %></p>
       <% if current_user.pro_ends_on %>
@@ -31,12 +31,12 @@
     <% end %>
   <% end %>
 
-  <%= render layout: "devise/registrations/section", locals: { title: t("account.locale.title") } do %>
+  <%= render layout: "shared/section_row", locals: { title: t("account.locale.title") } do %>
     <p><%= t("account.locale.current") %></p>
     <%= button_to t("account.locale.switch"), switch_locale_path(locale: alternate_locale), class: "btn btn-outline btn-sm", lang: alternate_locale %>
   <% end %>
 
-  <%= render layout: "devise/registrations/section", locals: { title: t("devise.registrations.edit.delete_title") } do %>
+  <%= render layout: "shared/section_row", locals: { title: t("devise.registrations.edit.delete_title") } do %>
     <% if current_user.may_be_charged? %>
       <p><%= t("devise.registrations.edit.cancel_subscription_first") %></p>
       <%= render "devise/registrations/billing_button" %>

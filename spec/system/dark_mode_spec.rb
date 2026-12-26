@@ -36,7 +36,7 @@ RSpec.describe "Dark mode", :js do
     expect(page_color).to eq(dark)
 
     within("footer") { click_on "Support" }
-    expect(page).to have_css("h1", text: "Need help?")
+    expect(page).to have_css("h1", text: "Support")
     expect(page_color).to eq(dark)
 
     visit "/fr/about"
