@@ -48,13 +48,6 @@ RSpec.describe "Notifications on this device", :js do
     expect(user.push_subscriptions).to be_empty
   end
 
-  def refuse_more_requests
-    allow(Rack::Attack.configuration).to receive(:throttled?) do |request|
-      request.env["rack.attack.match_data"] = { epoch_time: 0, period: 60 }
-      request.post?
-    end
-  end
-
   def before_the_page(script) = page.driver.browser.execute_cdp("Page.addScriptToEvaluateOnNewDocument", source: script)
 
   it "are off for an account that another one follows in this browser, until it takes them over", :aggregate_failures do
@@ -101,10 +94,11 @@ RSpec.describe "Notifications on this device", :js do
 
     expect(device).to have_text("Notifications couldn't be turned on.").and have_button("Turn on notifications", disabled: false)
 
-    refuse_more_requests
+    refuse_requests(&:post?)
     page.execute_script(push_service)
     device.click_button "Turn on notifications"
-    expect(device).to have_text("Notifications couldn't be turned on.").and have_button("Turn on notifications", disabled: false)
+    expect(page).to have_css(".toast", text: "Too many requests in a row.")
+    expect(device).to have_no_text("couldn't be turned on").and have_button("Turn on notifications", disabled: false)
   end
 
   it "say how to allow them in a browser that blocks them", :aggregate_failures do

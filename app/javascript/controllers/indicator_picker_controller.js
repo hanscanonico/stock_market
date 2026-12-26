@@ -44,16 +44,14 @@ export default class extends Controller {
     })
   }
 
-  // Called by turbo:submit-end on add forms
-  submitEnd(event) {
-    if (event.detail.success) {
-      const kind = event.target.querySelector("[name='kind']")?.value
-      if (kind) {
-        const btn = this.addBtnTargets.find(b => b.dataset.kind === kind)
-        if (btn) btn.disabled = true
-      }
-      this.close()
-    }
+  // The message about an error is on the page, behind the dialog.
+  submitEnd({ target, detail: { success } }) {
+    this.close()
+    if (!success) return
+
+    const kind = target.querySelector("[name='kind']")?.value
+    const btn = this.addBtnTargets.find(b => b.dataset.kind === kind)
+    if (btn) btn.disabled = true
   }
 
   #syncDisabledState() {

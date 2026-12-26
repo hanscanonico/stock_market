@@ -5,7 +5,7 @@
 
 .contents-header { margin-bottom: var(--space-10); }
 
-.contents-header > :not(nav) { max-width: 46rem; }
+.contents-header > :not(nav) { max-width: var(--measure); }
 
 .contents-heading {
   font-family: var(--font-display);

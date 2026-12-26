@@ -1,0 +1,20 @@
+en:
+  error_pages:
+    again: "Try again"
+    failed:
+      title: "Something went wrong on our side"
+      description: "This page could not be shown, and the error has been reported to us. Try again in a moment."
+      contact_html: "If it keeps happening, write to %{email}."
+    in_place:
+      failed: "Something went wrong on our side, and the error has been reported to us. Try again in a moment."
+      not_found_html: "This no longer exists. <a href=\"%{page}\">Reload the page</a> to see what has changed."
+      too_many_requests: "Too many requests in a row. You can try again in %{wait}."
+    not_found:
+      title: "This page doesn't exist"
+      description: "The address may be mistyped, or the page may have moved. Search for a stock, an index or a fund, or start from one of the pages below."
+      unknown_symbol: "No page for “%{symbol}”"
+      suggestions: "Did you mean one of these?"
+      elsewhere: "Other places to start"
+    too_many_requests:
+      title: "Too many requests in a row"
+      description: "The site only accepts a limited number of requests in a short time. You can try again in %{wait}."

@@ -57,6 +57,9 @@ body {
   }
 }
 
+/* As wide as a line of text is easy to read. */
+.measure { max-width: var(--measure); }
+
 /* A long button on a phone with its text enlarged. */
 @media (max-width: 18em) {
   .btn {

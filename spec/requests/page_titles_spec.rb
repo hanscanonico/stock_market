@@ -56,7 +56,7 @@ RSpec.describe "Page titles" do
 
   it "has every page set its own" do
     pages = Rails.root.glob("app/views/**/[^_]*.html.erb").reject { |view| view.to_s.match?(%r{/views/(layouts/|pwa/|searches/|.*mailer)}) }
-    untitled = pages.reject { |view| view.read.match?(/set_seo|page_title|content_for :title/) }
+    untitled = pages.reject { |view| view.read.match?(%r{set_seo|page_title|content_for :title|layout: "errors/page"}) }
 
     expect(untitled.map { |view| view.relative_path_from(Rails.root).to_s }).to be_empty
   end

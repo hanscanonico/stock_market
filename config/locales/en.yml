@@ -233,9 +233,6 @@ en:
         search: "Check the spelling, or try a symbol such as AAPL."
         category: "No assets match the %{category} category"
         data: "You need to import some asset data first."
-      search:
-        placeholder: "Search by symbol or name..."
-        submit: "Search"
     show:
       fate:
         bankrupt: "%{name} went bankrupt in %{year}. Its shares still trade over the counter."

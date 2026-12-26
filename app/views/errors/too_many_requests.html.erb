@@ -1,0 +1,6 @@
+<%= render layout: "errors/page", locals: {
+      title: t("error_pages.too_many_requests.title"),
+      description: t("error_pages.too_many_requests.description", wait: distance_of_time_in_words(@wait))
+    } do %>
+  <%= link_to t("error_pages.again"), again_url, class: "btn btn-primary" %>
+<% end %>

@@ -6,10 +6,9 @@
   </div>
   <%= render "admin/shared/admin_tabs" %>
   <%= turbo_frame_tag "admin_assets_content", target: "_top" do %>
-    <%= form_with url: admin_instruments_path, method: :get, class: "search-form",
-                  data: { turbo_frame: "admin_assets_content" } do |f| %>
+    <%= form_with url: admin_instruments_path, method: :get, data: { turbo_frame: "admin_assets_content" } do |f| %>
       <%= f.hidden_field :category, value: @selected_category %>
-      <div class="search-input-group flex flex-wrap gap-3">
+      <div class="flex flex-wrap gap-3">
         <%= f.text_field :search,
                          value: @search_query,
                          placeholder: t("admin.assets.index.search.placeholder"),
@@ -54,5 +53,4 @@
     </div>
     <%= render "shared/pagination", pagy: @pagy, item_name: t("admin.shared.tabs.symbols").downcase, extra_params: { category: @selected_category, search: @search_query }, turbo_frame: "admin_assets_content", container_class: "pagination" %>
   <% end %>
-  <div id="toast_container"></div>
 </div>

@@ -22,11 +22,21 @@ RSpec.describe "A wrong address" do
 
       expect(response).to have_http_status(:not_found)
       expect(html.at_css("html")["lang"]).to eq("fr"), path
-      expect(html.at_css(".search-form")["action"]).to eq("/fr/instruments"), path
+      expect(html.at_css("main form")["action"]).to eq("/fr/search"), path
     end
 
     get "/nope", headers: { "Accept-Language" => "fr-FR" }
     expect(html.at_css("html")["lang"]).to eq("en")
+  end
+
+  it "tells a form about something since deleted, and links to its page", :aggregate_failures do
+    sign_in create(:user)
+    page = "http://www.example.com/indicator_alerts"
+    delete "/indicator_alerts/0", headers: by_turbo("Referer" => page)
+
+    expect(response).to have_http_status(:not_found)
+    expect(error_message.text).to eq("This no longer exists. Reload the page to see what has changed.")
+    expect(error_message.at_css("a")["href"]).to eq(page)
   end
 
   context "with an address that has no language of its own" do
@@ -56,7 +66,15 @@ RSpec.describe "A wrong address" do
     get "/instruments/apple"
 
     expect(html.at_css("h1").text).to eq("No page for “apple”")
-    expect(html.at_css("main a[href='/instruments/AAPL']").text).to eq("AAPL")
+    expect(html.at_css("main a[href='/instruments/AAPL']").text.squish).to eq("Apple Inc. AAPL")
+  end
+
+  it "understands a mistyped symbol as the search does" do
+    create(:stock, symbol: "MSFT", name: "Microsoft Corporation")
+
+    get "/instruments/microsft"
+
+    expect(html.at_css("main a[href='/instruments/MSFT']")).to be_present
   end
 
   it "offers the same address in the other language" do
@@ -155,7 +173,7 @@ RSpec.describe "A wrong address" do
 
     get "/missing.png"
     expect(response).to have_http_status(:not_found)
-    expect(response.body).to include("The page you were looking for doesn’t exist")
+    expect(html.at_css(".navbar")).to be_nil
     expect(Sentry).not_to have_received(:capture_exception)
   end
 
@@ -167,7 +185,7 @@ RSpec.describe "A wrong address" do
     get "/nope"
 
     expect(response).to have_http_status(:not_found)
-    expect(response.body).to include("The page you were looking for doesn’t exist")
+    expect(html.at_css(".navbar")).to be_nil
     expect(Sentry).to have_received(:capture_exception).with(ActiveRecord::ConnectionNotEstablished)
     expect(Rails.logger).to have_received(:error).with(/ErrorPages: .*ConnectionNotEstablished/)
   end

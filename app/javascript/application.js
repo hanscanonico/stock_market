@@ -9,25 +9,30 @@ document.addEventListener("turbo:before-cache", () => {
   document.querySelectorAll("[autofocus]").forEach((element) => element.removeAttribute("autofocus"))
 })
 
+// Turbo leaves an error page where the page before it was scrolled to.
+document.addEventListener("turbo:render", () => {
+  if (Turbo.navigator.currentVisit?.response?.statusCode >= 400) window.scrollTo({ top: 0, behavior: "instant" })
+})
+
 // Turbo's copy of a page is its body alone. After Back, <html> would keep the language of the page that was left.
 document.addEventListener("turbo:render", () => {
   if (document.body.lang) document.documentElement.lang = document.body.lang
 })
 
 const AFTER_AN_ERROR = 60 * 1000
+const TOO_MANY_REQUESTS = 429
 
-// A frame redirected to another page, such as sign-in, would only say "Content missing". An error stays in its frame,
-// but in one that is kept from page to page: it stays empty, and asks again later.
+// An answer without the frame would only say "Content missing". A redirection, or an error in the frame that changes
+// the address, takes the whole page instead. A frame that is kept from page to page stays empty, and asks again later.
 document.addEventListener("turbo:frame-missing", (event) => {
   const { target, detail: { response, visit } } = event
   const kept = target.hasAttribute("data-turbo-permanent")
-  if (!response.redirected && !kept) return
+  const wholePage = response.redirected || target.dataset.turboAction === "advance"
+  if (kept || wholePage || response.status === TOO_MANY_REQUESTS) event.preventDefault()
 
-  event.preventDefault()
-  if (kept) return setTimeout(() => target.reload(), AFTER_AN_ERROR)
-
+  if (kept) setTimeout(() => target.reload(), AFTER_AN_ERROR)
   // Not the response itself: a frame's answer comes without the layout.
-  visit(response.url)
+  else if (wholePage) visit(response.url)
 })
 
 // Turbo files its copy of a page under the address of the last page it drew in full. What a frame shows at later

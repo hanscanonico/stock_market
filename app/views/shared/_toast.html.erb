@@ -1,5 +1,6 @@
-<div class="toast toast-<%= type %>" role="alert" aria-live="polite"
-     data-controller="toast">
+<%# locals: (message:, type:, lasting: false) %>
+<div class="<%= class_names("toast", "toast-#{type}", "toast-lasting": lasting) %>" role="alert" aria-live="polite" data-turbo-temporary
+     data-controller="toast" data-action="turbo:submit-start@document->toast#dismiss">
   <span><%= message %></span>
-  <button class="toast-dismiss" data-action="toast#dismiss" aria-label="<%= t("common.dismiss") %>">&times;</button>
+  <button type="button" class="toast-dismiss" data-action="toast#dismiss" aria-label="<%= t("common.dismiss") %>">&times;</button>
 </div>

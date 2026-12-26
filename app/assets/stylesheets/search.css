@@ -1,22 +1,4 @@
-.search-form {
-  margin: 0;
-}
-
-.search-input-group {
-  align-items: center;
-}
-
 .search-input {
-  flex: 1;
-}
-
-@media (max-width: 48em) {
-  .search-input-group {
-    flex-direction: column;
-  }
-
-  .search-input,
-  .search-input-group .btn {
-    width: 100%;
-  }
+  flex: 1 1 9rem;
+  min-width: 0;
 }

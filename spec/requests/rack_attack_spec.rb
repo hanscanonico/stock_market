@@ -150,6 +150,65 @@ RSpec.describe "Rack::Attack throttling" do
     end
   end
 
+  describe "the answer" do
+    # Ten seconds into the minute of the limit.
+    before { travel_to Time.zone.at(1_800_000_010) }
+
+    def html = response.parsed_body
+
+    def simulate_too_often(path = "/investment_simulations", **)
+      11.times { get path, params: { asset_symbol: "AAPL", amount: "100" }, ** }
+      expect(response).to have_http_status(:too_many_requests)
+    end
+
+    it "is a page that says how long to wait and links to the same address", :aggregate_failures do
+      simulate_too_often
+
+      expect(response.headers["Retry-After"]).to eq("50")
+      expect(html.at_css("h1").text).to eq("Too many requests in a row")
+      expect(html.at_css("main").text).to include("You can try again in 1 minute.")
+      expect(html.at_css(".navbar a[href='/articles']")).to be_present
+      expect(html.at_css("main a.btn")["href"]).to eq("http://www.example.com/investment_simulations?asset_symbol=AAPL&amount=100")
+    end
+
+    it "speaks the language of the address, or the browser's where the address has none", :aggregate_failures do
+      french = { headers: { "Accept-Language" => "fr-FR" } }
+      simulate_too_often("/fr/investment_simulations")
+      expect(html.at_css("main").text).to include("Trop de demandes d'affilée", "Vous pourrez réessayer dans 1 minute.")
+
+      simulate_too_often(**french)
+      expect(html.at_css("html")["lang"]).to eq("en")
+
+      # The second address has a form's answer only, no page.
+      { "/users/sign_in" => 20, "/users/password" => 5 }.each do |path, limit|
+        (limit + 1).times { post path, params: { user: { email: "a@example.com", password: "wrong" } }, **french }
+        expect(html.at_css("html")["lang"]).to eq("fr"), path
+      end
+    end
+
+    it "leads a form back to its page, or leaves the page alone if Turbo sent it", :aggregate_failures do
+      page = "http://www.example.com/users/password/new"
+      6.times { post "/users/password", params: { user: { email: "a@example.com" } }, headers: { "Referer" => page } }
+
+      expect(response).to have_http_status(:too_many_requests)
+      expect(html.at_css("main a.btn")["href"]).to eq(page)
+
+      post "/users/password", params: { user: { email: "a@example.com" } }, headers: by_turbo
+      expect(response).to have_http_status(:too_many_requests)
+      expect(error_message.text).to eq("Too many requests in a row. You can try again in 1 minute.")
+    end
+
+    it "stays short for a script, and says how long to wait too", :aggregate_failures do
+      simulate_too_often(headers: { "Accept" => "application/json" })
+      expect(response.parsed_body).to eq("status" => 429, "error" => "Too Many Requests")
+      expect(response.headers["Retry-After"]).to eq("50")
+
+      simulate_too_often(headers: { "Accept" => "*/*" })
+      expect(html.at_css("h1").text).to eq("Too many requests in a row")
+      expect(html.at_css(".navbar")).to be_nil
+    end
+  end
+
   it "limits the previews of an alert, which each work a year of an indicator out" do
     121.times { get "/indicator_alerts/preview" }
     expect(response).to have_http_status(:too_many_requests)

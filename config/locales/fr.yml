@@ -272,9 +272,6 @@ fr:
         search: "Vérifiez l'orthographe, ou essayez un symbole comme AAPL."
         category: "Aucun actif dans la catégorie %{category}"
         data: "Vous devez d'abord importer des données d'actifs."
-      search:
-        placeholder: "Rechercher par symbole ou nom..."
-        submit: "Rechercher"
     show:
       fate:
         bankrupt: "%{name} a fait faillite en %{year}. Ses actions s'échangent encore hors cote."
