@@ -199,7 +199,7 @@ button.category-pill {
 
 .empty-state p {
   color: var(--color-gray-600);
-  margin: var(--space-2) 0;
+  margin: var(--space-2) auto;
   font-size: var(--font-size-base);
 }
 
@@ -1015,11 +1015,21 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   color: var(--ink);
 }
 
-.asset-about-body p {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-base);
+.asset-about-body {
+  display: grid;
+  gap: var(--space-4) var(--space-10);
+  margin-bottom: var(--space-4);
   line-height: var(--line-height-relaxed);
   color: var(--ink-secondary);
+}
+
+.asset-about-body p { margin: 0; }
+
+@media (width > 75em) {
+  .asset-about-body {
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+  }
 }
 
 .asset-about-disclaimer {

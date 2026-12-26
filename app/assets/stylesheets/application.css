@@ -57,8 +57,15 @@ body {
   }
 }
 
-/* As wide as a line of text is easy to read. */
-.measure { max-width: var(--measure); }
+/* A text to read, unlike a paragraph that is a row, a box or a layer. */
+:where(main p:not(
+  .flex, .text-center, .text-right, .alert, .form-notice,
+  .alert-row, .article-disclaimer, .article-formula, .article-meta, .asset-delta,
+  .auth-divider, .chart-missing, .chart-status, .returns-note
+)) {
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
 
 /* A long button on a phone with its text enlarged. */
 @media (max-width: 18em) {

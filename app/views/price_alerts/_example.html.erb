@@ -15,10 +15,10 @@
       <span class="alert-example-mark"><%= render "shared/envelope_icon" %></span>
       <span class="alert-example-price" aria-hidden="true" data-price-alert-example-target="price"><%= price %></span>
     </div>
-    <p class="alert-example-dates">
+    <div class="alert-example-dates">
       <span><%= price_alert_example_day(example.start.date) %></span>
       <span><%= price_alert_example_day(example.finish.date) %></span>
-    </p>
+    </div>
   </div>
   <div class="alert-example-controls">
     <label class="text-sm font-medium" for="example_price"><%= t("price_alerts.example.price") %></label>
