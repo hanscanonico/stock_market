@@ -47,9 +47,9 @@ module Arena
       return if can?(:create, Arena::Agent)
 
       limit = Entitlement.arena_agent_limit(current_user)
-      return redirect_to arena_agents_path, alert: t("arena.agents.flash.limit", count: limit) if current_user.pro?
+      return redirect_to new_subscription_path, alert: t("gates.arena_agent_limit", count: limit) if limit
 
-      redirect_to new_subscription_path, alert: t("gates.arena_agent_limit", count: limit, pro: Entitlement::PRO_ARENA_AGENTS)
+      redirect_to arena_agents_path, alert: t("arena.agents.flash.limit", count: Entitlement::MOST_ARENA_AGENTS)
     end
 
     def agent_form(agent = nil)

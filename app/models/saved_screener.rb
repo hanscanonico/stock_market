@@ -38,6 +38,7 @@ class SavedScreener < ApplicationRecord
   def below_saved_screener_quota
     return if user.nil? || Entitlement.saved_screener_quota_left?(user)
 
-    errors.add(:base, :saved_screener_quota_exceeded, count: Entitlement.saved_screener_limit(user))
+    most = Entitlement.saved_screener_limit(user) || Entitlement::MOST_SAVED_SCREENERS
+    errors.add(:base, :saved_screener_quota_exceeded, count: most)
   end
 end

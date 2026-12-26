@@ -66,12 +66,13 @@ RSpec.describe SavedScreener do
         expect(build(:saved_screener, user: user)).to be_valid
       end
 
-      it "blocks the screen beyond the pro limit" do
-        create_list(:saved_screener, Entitlement::PRO_SAVED_SCREENERS, user: user)
+      it "blocks the screen beyond what fair use allows" do
+        stub_const("Entitlement::MOST_SAVED_SCREENERS", 3)
+        create_list(:saved_screener, 3, user: user)
         screener = build(:saved_screener, user: user)
 
         expect(screener).not_to be_valid
-        expect(screener.errors[:base].sole).to eq("You have 10 saved screens, as many as an account can have. Delete one to save another.")
+        expect(screener.errors[:base].sole).to eq("You have 3 saved screens, as many as an account can have. Delete one to save another.")
       end
     end
 

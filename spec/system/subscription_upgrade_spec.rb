@@ -16,8 +16,8 @@ RSpec.describe "Subscription upgrade" do
       it "puts the two plans side by side, rule by rule", :aggregate_failures do
         visit new_subscription_path
 
-        expect(plans("Active alerts, on a price or an indicator")).to eq(["1", "No limit"])
-        expect(plans("Saved screens")).to eq(%w[1 10])
+        expect(plans("Active alerts, on a price or an indicator")).to eq(%w[1 Unlimited])
+        expect(plans("Saved screens")).to eq(%w[1 Unlimited])
         expect(plans("An email each time your agents trade")).to eq(["–Not included", "✓Included"])
         expect(page).to have_text("Your current plan").and have_text("In both plans")
       end

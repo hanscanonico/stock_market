@@ -9,7 +9,9 @@ RSpec.describe Subscriptions::PricingPage do
     rows = page.groups.values.flatten.index_by(&:name)
 
     expect(rows["active_alert_limit"]).to have_attributes(free: 1, pro: nil)
-    expect(rows["saved_screener_limit"]).to have_attributes(free: 1, pro: 10)
+    expect(rows["saved_screener_limit"]).to have_attributes(free: 1, pro: nil)
+    expect(rows["arena_agent_limit"]).to have_attributes(free: 1, pro: nil)
+    expect(rows["daily_backtest_limit"]).to have_attributes(free: 10, pro: nil)
     expect(rows["notify_saved_screener"]).to have_attributes(free: false, pro: true)
   end
 

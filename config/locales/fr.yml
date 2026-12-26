@@ -49,7 +49,7 @@ fr:
       description: "Gérez vos screeners enregistrés et vos e-mails quotidiens de nouveaux résultats."
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
-      description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : plus d'agents Alpha Arena, un e-mail à chacune de leurs transactions, plus de backtests, alertes et scans illimités."
+      description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : alertes, scans, backtests et agents Alpha Arena illimités, avec un e-mail à chaque transaction de vos agents."
     share_cards:
       site: "Les marchés, au cours du jour : alertes e-mail, graphiques, screener et backtests"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
@@ -812,14 +812,14 @@ fr:
     upgrade_link: "Passer à Pro"
     signup_link: "Créer un compte gratuit"
     arena_agent_limit:
-      one: "Votre plan gratuit fait tourner %{count} agent. Pro en fait tourner %{pro} et vous envoie leurs transactions par e-mail."
-      other: "Votre plan gratuit fait tourner %{count} agents. Pro en fait tourner %{pro} et vous envoie leurs transactions par e-mail."
+      one: "Votre plan gratuit fait tourner %{count} agent. Avec Pro, leur nombre est illimité et vous recevez leurs transactions par e-mail."
+      other: "Votre plan gratuit fait tourner %{count} agents. Avec Pro, leur nombre est illimité et vous recevez leurs transactions par e-mail."
     arena_follow_signup: "Créez un compte gratuit pour recevoir ces e-mails. Vous reviendrez à cette stratégie pour les activer."
     arena_backtest_signup: "Créez un compte gratuit pour lancer votre backtest. Votre stratégie vous attendra."
     subscription_signup: "Créez d'abord un compte gratuit. Vous pourrez vous abonner à Pro dès votre connexion."
     arena_backtest_signup_only: "Créez un compte gratuit pour lancer votre backtest."
     arena_public_agent: "Mettre votre agent au classement public est une fonctionnalité Pro."
-    arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Pro vous en donne %{count} par jour."
+    arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Avec Pro, ils sont illimités."
     arena_trade_emails: "L'e-mail envoyé à chaque transaction d'un agent est une fonctionnalité Pro."
     arena_settings_check: "La vérification des nombres de vos règles est une fonctionnalité Pro."
     alerts_signup: "Créez un compte gratuit pour configurer des alertes."
@@ -1159,6 +1159,7 @@ fr:
         delete_confirm: "Supprimer cet agent ? Cette action est irréversible."
         not_started: "Démarre au prochain tour quotidien"
         used: "Agents actifs : %{used} sur %{limit}"
+        running: "Agents actifs : %{used}"
         emails: "E-mails de transactions"
         emails_turn_on: "Activer"
         emails_turn_off: "Désactiver"
@@ -1191,7 +1192,7 @@ fr:
         deleted: "Agent supprimé."
         emails_on: "Vous recevrez un e-mail à chaque transaction de cet agent."
         emails_off: "Plus d'e-mails pour cet agent."
-        limit: "Vous faites déjà tourner %{count} agents, le maximum du plan Pro. Supprimez-en un pour faire de la place."
+        limit: "Vous faites déjà tourner %{count} agents, le maximum pour un compte. Supprimez-en un pour faire de la place."
     backtests:
       back: "← Mes backtests"
       hypothetical: "Backtest hypothétique\_: aucune transaction réelle. Il n'utilise que les actifs encore cotés aujourd'hui et des prix ajustés des divisions d'actions et des dividendes. Les entreprises disparues manquent, ce qui embellit les résultats passés. Les performances passées ne préjugent pas des performances futures."
@@ -1567,7 +1568,7 @@ fr:
             base:
               agent_limit_reached:
                 one: "Votre plan fait tourner %{count} agent."
-                other: "Votre plan fait tourner %{count} agents."
+                other: "Vous faites déjà tourner %{count} agents, le maximum pour un compte. Supprimez-en un pour faire de la place."
               public_needs_pro: "Les agents publics sont une fonctionnalité Pro. Rendez celui-ci privé."
               public_without_costs: "Un agent public doit payer des frais. Décochez « Sans frais » ou rendez-le privé."
             horizon:

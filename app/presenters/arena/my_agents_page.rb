@@ -19,10 +19,8 @@ module Arena
       Entitlement.arena_agent_limit(@user)
     end
 
-    def pro_limit = Entitlement::PRO_ARENA_AGENTS
-
     def full?
-      !Entitlement.within_limit?(limit, agents.size)
+      !Entitlement.arena_agent_quota_left?(@user)
     end
 
     def upgrade?

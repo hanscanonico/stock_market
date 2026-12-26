@@ -117,6 +117,9 @@ gem "sentry-ruby"
 
 gem "anthropic"
 
+# The Model Context Protocol server that AI assistants connect to, at /mcp (ADR 0035)
+gem "mcp", "~> 1.15"
+
 # Chrome-impersonating libcurl for Yahoo's chart endpoint; loaded only when a fetch runs (ADR 0010)
 gem "ethon-impersonate", require: false
 

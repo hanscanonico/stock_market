@@ -4,14 +4,15 @@
 module Entitlement
   FREE_ACTIVE_ALERTS = 1
   FREE_SAVED_SCREENERS = 1
-  PRO_SAVED_SCREENERS = 10
   FREE_DAILY_SCREENER_SCANS = 5
   FREE_ARENA_AGENTS = 1
-  PRO_ARENA_AGENTS = 10
   FREE_ARENA_FOLLOWS = 1
   FREE_DAILY_BACKTESTS = 10
-  PRO_DAILY_BACKTESTS = 20
   GUEST_DAILY_SIMULATIONS = 5
+
+  # Fair use, on both plans: each one adds work every day.
+  MOST_SAVED_SCREENERS = 100
+  MOST_ARENA_AGENTS = 100
 
   module_function
 
@@ -20,7 +21,7 @@ module Entitlement
   end
 
   def saved_screener_limit(user)
-    pro?(user) ? PRO_SAVED_SCREENERS : FREE_SAVED_SCREENERS
+    pro?(user) ? nil : FREE_SAVED_SCREENERS
   end
 
   def daily_screener_scan_limit(user)
@@ -37,17 +38,17 @@ module Entitlement
   end
 
   def saved_screener_quota_left?(user)
-    within_limit?(saved_screener_limit(user), user.saved_screeners.count)
+    within_limit?(saved_screener_limit(user) || MOST_SAVED_SCREENERS, user.saved_screeners.count)
   end
 
   def notify_saved_screener?(user) = pro?(user)
 
   def arena_agent_limit(user)
-    pro?(user) ? PRO_ARENA_AGENTS : FREE_ARENA_AGENTS
+    pro?(user) ? nil : FREE_ARENA_AGENTS
   end
 
   def arena_agent_quota_left?(user)
-    within_limit?(arena_agent_limit(user), user.arena_agents.count)
+    within_limit?(arena_agent_limit(user) || MOST_ARENA_AGENTS, user.arena_agents.count)
   end
 
   def arena_follow_limit(user)
@@ -59,7 +60,11 @@ module Entitlement
   end
 
   def daily_backtest_limit(user)
-    pro?(user) ? PRO_DAILY_BACKTESTS : FREE_DAILY_BACKTESTS
+    pro?(user) ? nil : FREE_DAILY_BACKTESTS
+  end
+
+  def daily_backtest_quota_left?(user)
+    within_limit?(daily_backtest_limit(user), user.arena_backtests.created_since(24.hours.ago).count)
   end
 
   def email_arena_trades?(user) = pro?(user)
