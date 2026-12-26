@@ -13,8 +13,7 @@
     </div>
 
     <% if agent_page.decisions_pagy %>
-      <%= render "shared/pagination", pagy: agent_page.decisions_pagy, item_name: t("arena.agent.decisions.items"),
-                                      extra_params: {}, turbo_frame: nil, section: "decision-log" %>
+      <%= render "shared/pagination", pagy: agent_page.decisions_pagy, section: "decision-log" %>
     <% end %>
   <% end %>
 </section>

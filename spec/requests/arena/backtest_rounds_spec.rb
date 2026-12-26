@@ -38,7 +38,7 @@ RSpec.describe "Arena backtest round" do
     { arena_backtest_round_path(backtest, 1) => "trades", arena_backtest_path(backtest) => "rounds" }.each do |path, list|
       get path
 
-      expect(response.parsed_body.css(".pagy a[rel=next]").pluck("href").uniq).to eq(["#{path}?page=2##{list}"])
+      expect(response.parsed_body.css(".pager a[rel=next]").pluck("href").uniq).to eq(["#{path}?page=2##{list}"])
       expect(response.parsed_body.at_css("##{list}").text).to be_present
     end
   end

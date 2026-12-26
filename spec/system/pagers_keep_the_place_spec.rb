@@ -36,4 +36,11 @@ RSpec.describe "A list far down a page", :js do
     expect(page).to have_css("#decision-log article", count: 12)
     expect(space_above("#decision-log")).to be_between(0, 60)
   end
+
+  it "forgets the page of the list beside it at a new size" do
+    visit alpha_arena_agent_path(agent.slug, trades_page: 2)
+    select "25", from: "items"
+
+    expect(page).to have_current_path(%r{/alpha-arena/far-down\?items=25#decision-log\z}, url: true)
+  end
 end

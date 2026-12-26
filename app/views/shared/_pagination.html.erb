@@ -1,8 +1,16 @@
-<% section = local_assigns[:section] %>
-<% sizes = pagy_items_per_page_select(pagy, item_name: item_name, extra_params: extra_params, turbo_frame: turbo_frame, section: section) %>
-<% if pagy.pages > 1 || sizes.present? %>
-  <div class="<%= local_assigns.fetch(:container_class, "pagination-container") %>">
-    <%== pager_nav(pagy, id: "pagy-nav", section: section) if pagy.pages > 1 %>
-    <%= sizes %>
+<%# locals: (pagy:, turbo_frame: nil, section: nil) %>
+<% sizes = page_sizes(pagy) %>
+<% if sizes.any? %>
+  <div class="pagination">
+    <%= render "shared/pager", pagy: pagy, section: section %>
+    <%# Turbo loses the section of a form's address. %>
+    <%= form_with url: [request.path, section].compact.join("#"), method: :get, class: "pager-size",
+                  data: { turbo_frame: turbo_frame, turbo: (false if section), controller: "auto-submit", action: "change->auto-submit#change" } do |form| %>
+      <% list_fields("items").each do |name, value| %>
+        <%= hidden_field_tag name, value, id: nil %>
+      <% end %>
+      <%= form.label :items, t("shared.pager.size") %>
+      <%= form.select :items, options_for_select(sizes, pagy.limit), {}, class: "form-select form-select-sm" %>
+    <% end %>
   </div>
 <% end %>

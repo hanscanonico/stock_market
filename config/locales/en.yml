@@ -721,8 +721,12 @@ en:
       copied: "Copied!"
       link_copied: "Link copied."
     time_ago: "%{time} ago"
-    pagination:
-      show_per_page: "Show %{item_name} per page:"
+    pager:
+      label: "Pages"
+      previous: "Previous"
+      next: "Next"
+      place: "Page %{page}\u00a0of\u00a0%{pages}"
+      size: "Per page"
     chart:
       line: "Line"
       candles: "Candles"
@@ -934,7 +938,6 @@ en:
         sell_html: "Sold %{assets}"
         no_trade: "No trade"
         failed_note: "The model call failed, so the agent made no trades this turn."
-        items: "decisions"
     standing:
       alone: "Worth %{value}, %{return} so far."
       against: "Worth %{value}: %{return} so far, against %{benchmark} for the S&P 500."
@@ -1028,7 +1031,6 @@ en:
         final_value: "$100k became"
         benchmark: "Its benchmark"
         status: "Status"
-        items: "backtests"
       statuses:
         queued: "Queued"
         running: "Running"
@@ -1088,7 +1090,6 @@ en:
         final_value: "Final value"
         return: "Return"
         open: "Open"
-        items: "rounds"
       round:
         title: "Round %{position}"
         back: "← Back to the backtest"
@@ -1113,7 +1114,6 @@ en:
       scan: "Scan"
     results:
       title: "Matches"
-      items: "matches"
       table:
         symbol: "Symbol"
         name: "Name"

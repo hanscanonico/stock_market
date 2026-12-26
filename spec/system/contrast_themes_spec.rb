@@ -44,7 +44,7 @@ RSpec.describe "A contrast theme of the system", :js do
       "a period of the live chart" => '<button class="chart-period" aria-pressed="true">1 day</button>',
       "a category" => '<button class="category-pill category-pill-active">Stocks</button>',
       "a tab" => '<a href="#" class="tab-link" aria-current="page">Results</a>',
-      "a page of a list" => '<nav class="pagy"><a href="#" aria-current="page">2</a></nav>',
+      "a page of a list" => '<a href="#" class="pager-number" aria-current="page">2</a>',
       "a ready strategy" => '<a href="#" class="arena-template" aria-current="true"><b>Dip</b></a>',
       "a search result" => '<a href="#" class="quick-search-option" aria-selected="true"><b>AAPL</b></a>',
       "an indicator" => '<label class="indicator-chip"><input type="checkbox" checked><span class="indicator-chip-face">RSI</span></label>',

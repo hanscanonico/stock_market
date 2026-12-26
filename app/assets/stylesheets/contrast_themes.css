@@ -7,7 +7,7 @@
     .chart-period[aria-pressed="true"],
     .returns-cell[aria-current],
     .tab-link[aria-current],
-    .pagy a[aria-current="page"],
+    .pager-number[aria-current],
     .arena-template[aria-current],
     .quick-search-option[aria-selected="true"],
     .ts-wrapper .ts-dropdown .option.active,

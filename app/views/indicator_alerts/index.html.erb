@@ -29,7 +29,7 @@
       <% end %>
     </section>
   <% end %>
-  <%= render "shared/pager", pagy: @pagy, id: "alerts-nav" if @indicator_alerts.any? %>
+  <%= render "shared/pager", pagy: @pagy %>
 
   <section class="mt-8" id="watchlist-emails">
     <h2 class="text-xl font-semibold mb-3"><%= link_to t("watchlist.moves.heading"), watchlist_path %></h2>

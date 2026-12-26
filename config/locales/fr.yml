@@ -764,8 +764,12 @@ fr:
       copied: "Copié !"
       link_copied: "Lien copié."
     time_ago: "il y a %{time}"
-    pagination:
-      show_per_page: "Afficher %{item_name} par page :"
+    pager:
+      label: "Pages"
+      previous: "Précédent"
+      next: "Suivant"
+      place: "Page %{page}\u00a0sur\u00a0%{pages}"
+      size: "Par page"
     chart:
       line: "Courbe"
       candles: "Chandeliers"
@@ -1111,7 +1115,6 @@ fr:
         sell_html: "Vente : %{assets}"
         no_trade: "Aucune transaction"
         failed_note: "L'appel au modèle a échoué : l'agent n'a effectué aucune transaction ce tour-ci."
-        items: "décisions"
     standing:
       alone: "Vaut %{value}, soit %{return} pour l'instant."
       against: "Vaut %{value} : %{return} pour l'instant, contre %{benchmark} pour le S&P 500."
@@ -1205,7 +1208,6 @@ fr:
         horizon: "Manches"
         benchmark: "Sa référence"
         status: "Statut"
-        items: "backtests"
       statuses:
         queued: "En attente"
         running: "En cours"
@@ -1266,7 +1268,6 @@ fr:
         final_value: "Valeur finale"
         return: "Rendement"
         open: "En cours"
-        items: "manches"
       round:
         title: "Manche %{position}"
         back: "← Retour au backtest"
@@ -1292,7 +1293,6 @@ fr:
       scan: "Scanner"
     results:
       title: "Résultats"
-      items: "résultats"
       table:
         symbol: "Symbole"
         name: "Nom"

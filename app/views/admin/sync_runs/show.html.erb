@@ -70,7 +70,7 @@
           </tbody>
         </table>
       </div>
-      <%= render "shared/pagination", pagy: @pagy, item_name: t("admin.sync_runs.show.attempts_heading").downcase, container_class: "pagination", extra_params: {}, turbo_frame: nil %>
+      <%= render "shared/pagination", pagy: @pagy %>
     <% else %>
       <p class="text-muted"><%= t("admin.sync_runs.show.empty") %></p>
     <% end %>
