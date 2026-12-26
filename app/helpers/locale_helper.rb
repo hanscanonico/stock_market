@@ -15,7 +15,8 @@ module LocaleHelper
   def alternate_locale_path
     return content_for(:alternate_locale_path) if content_for?(:alternate_locale_path)
 
-    [LocalizedPath.for(request.path, alternate_locale), request.query_string.presence].compact.join("?")
+    path, query = request.original_fullpath.split("?", 2)
+    [LocalizedPath.for(path, alternate_locale), query.presence].compact.join("?")
   end
 
   # The footer is drawn once, while a frame can change the address. A twin at another slug takes no query.

@@ -5,8 +5,6 @@ module Errors
     INSTRUMENT_PATH = %r{\A/instruments/(?<symbol>[^/]+)\z}
     SUGGESTIONS = 5
 
-    attr_reader :path
-
     def self.build(path:)
       new(path: path)
     end
@@ -22,7 +20,7 @@ module Errors
     end
 
     def suggestions
-      @suggestions ||= symbol ? Asset.search(symbol).order(:symbol).limit(SUGGESTIONS).to_a : []
+      @suggestions ||= symbol ? Assets::QuickSearch.new(symbol).assets.first(SUGGESTIONS) : []
     end
   end
 end

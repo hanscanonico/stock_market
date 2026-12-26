@@ -1,7 +1,7 @@
 <%= turbo_frame_tag "quick_search" do %>
   <div data-quick-search-target="answer" data-status="<%= quick_search_status(@search) %>">
     <% if @search.guessed? %>
-      <p class="quick-search-note"><%= t("not_found.suggestions") %></p>
+      <p class="quick-search-note"><%= t("error_pages.not_found.suggestions") %></p>
     <% end %>
     <% if @search.assets.any? %>
       <div id="quick-search-options" role="listbox" aria-label="<%= t("quick_search.suggestions") %>">

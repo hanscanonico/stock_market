@@ -58,14 +58,14 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
     expect(page).to have_css(".alert-error", text: I18n.t("flash.admin.simulation_limit", limit: 0))
   end
 
-  it "stays on the page after an error" do
+  it "stays on the page after an error, and says what happened", :aggregate_failures do
     login_as(create(:user), scope: :user)
     visit instrument_path("AAPL")
     expect(page).to have_css(".watchlist-toggle")
     Asset.find_by(symbol: "AAPL").destroy!
     find(".watchlist-toggle").click
 
-    expect(page).to have_css("turbo-frame[complete] .turbo-frame-error")
+    expect(page).to have_css(".toast", text: "This no longer exists.").and have_css(".watchlist-toggle")
     expect(page).to have_current_path(instrument_path("AAPL"))
   end
 end

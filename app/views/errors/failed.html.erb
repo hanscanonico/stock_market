@@ -1,0 +1,4 @@
+<%= render layout: "errors/page", locals: { title: t("error_pages.failed.title"), description: t("error_pages.failed.description") } do %>
+  <p><%= t("error_pages.failed.contact_html", email: support_mail_to) %></p>
+  <%= link_to t("error_pages.again"), again_url, class: "btn btn-primary" %>
+<% end %>

@@ -55,15 +55,9 @@ module Rack
     end
 
     self.throttled_responder = lambda do |request|
-      match_data = request.env["rack.attack.match_data"]
-      now = match_data[:epoch_time]
-      retry_after = match_data[:period] - (now % match_data[:period])
-
-      [
-        429,
-        { "Content-Type" => "text/plain", "Retry-After" => retry_after.to_s },
-        ["Rate limit exceeded. Retry later.\n"]
-      ]
+      period, now = request.env["rack.attack.match_data"].values_at(:period, :epoch_time)
+      request.env[ErrorPages::WAIT] = period - (now % period)
+      raise ActionController::TooManyRequests
     end
   end
 end

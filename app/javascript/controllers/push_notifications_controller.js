@@ -43,9 +43,12 @@ export default class extends Controller {
     }
   }
 
-  // The answer replaces the page, unless it is an error.
-  async answered({ detail: { success } }) {
-    if (!success) await this.failed()
+  // The answer replaces the page, or says itself what went wrong.
+  async answered({ detail: { success, fetchResponse } }) {
+    if (success) return
+
+    await this.failed()
+    this.failureTarget.hidden = Boolean(fetchResponse)
   }
 
   async failed() {

@@ -12,6 +12,18 @@ module LocalizedPath
     request.route_uri_pattern.to_s.include?(":locale)")
   end
 
+  # Tells it from the address alone, for a request that was refused before its route was looked up.
+  def self.same_in_every_language?(path, method:)
+    exists?(path, method) && !exists?(self.for(path, :fr), method)
+  end
+
+  def self.exists?(path, method)
+    Rails.application.routes.recognize_path(path, method: method).present?
+  rescue ActionController::RoutingError
+    false
+  end
+  private_class_method :exists?
+
   def self.locale(path)
     path.match?(PREFIX) ? :fr : I18n.default_locale
   end

@@ -1,0 +1,20 @@
+fr:
+  error_pages:
+    again: "Réessayer"
+    failed:
+      title: "Un problème est survenu de notre côté"
+      description: "Cette page n'a pas pu s'afficher, et l'erreur nous a été signalée. Réessayez dans un instant."
+      contact_html: "Si le problème persiste, écrivez-nous à %{email}."
+    in_place:
+      failed: "Un problème est survenu de notre côté, et l'erreur nous a été signalée. Réessayez dans un instant."
+      not_found_html: "Cet élément n'existe plus. <a href=\"%{page}\">Rechargez la page</a> pour voir ce qui a changé."
+      too_many_requests: "Trop de demandes d'affilée. Vous pourrez réessayer dans %{wait}."
+    not_found:
+      title: "Cette page n'existe pas"
+      description: "L'adresse contient peut-être une erreur, ou la page a été déplacée. Cherchez une action, un indice ou un fonds, ou partez d'une des pages ci-dessous."
+      unknown_symbol: "Aucune page pour « %{symbol} »"
+      suggestions: "Vous cherchiez peut-être :"
+      elsewhere: "Autres points de départ"
+    too_many_requests:
+      title: "Trop de demandes d'affilée"
+      description: "Le site n'accepte qu'un nombre limité de demandes en peu de temps. Vous pourrez réessayer dans %{wait}."
