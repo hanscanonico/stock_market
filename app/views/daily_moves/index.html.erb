@@ -15,15 +15,15 @@
     <p class="mt-2"><%= t("daily_moves.reading.years") %></p>
     <p class="mt-2"><%= t("extremes.reading.sp500") %></p>
     <p class="mt-2"><%= t("extremes.reading.cac40") %></p>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("latest_sessions.nav"), latest_sessions_path %></li>
-      <li class="mt-1"><%= link_to t("extremes.nav"), extremes_path %></li>
-      <li class="mt-1"><%= link_to t("streaks.nav"), streaks_path %></li>
-      <li class="mt-1"><%= link_to t("volatilities.nav"), volatilities_path %></li>
-      <li class="mt-1"><%= link_to t("stock_moves.nav"), stock_moves_path %></li>
-      <li class="mt-1"><%= link_to_article "vix-volatility-index" %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("latest_sessions.nav"), latest_sessions_path %></li>
+      <li><%= link_to t("extremes.nav"), extremes_path %></li>
+      <li><%= link_to t("streaks.nav"), streaks_path %></li>
+      <li><%= link_to t("volatilities.nav"), volatilities_path %></li>
+      <li><%= link_to t("stock_moves.nav"), stock_moves_path %></li>
+      <li><%= link_to_article "vix-volatility-index" %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

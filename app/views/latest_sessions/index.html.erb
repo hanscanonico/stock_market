@@ -10,13 +10,13 @@
     <% %w[since dash closes].each do |note| %>
       <p class="mt-2"><%= t("latest_sessions.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("extremes.nav"), extremes_path %></li>
-      <li class="mt-1"><%= link_to t("daily_moves.nav"), daily_moves_path %></li>
-      <li class="mt-1"><%= link_to t("streaks.nav"), streaks_path %></li>
-      <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("extremes.nav"), extremes_path %></li>
+      <li><%= link_to t("daily_moves.nav"), daily_moves_path %></li>
+      <li><%= link_to t("streaks.nav"), streaks_path %></li>
+      <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

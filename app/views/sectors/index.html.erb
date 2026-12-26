@@ -46,13 +46,13 @@
   <% %w[method history chance].each do |note| %>
     <p class="mt-2"><%= t("sectors.reading.#{note}") %></p>
   <% end %>
-  <ul class="mt-4">
-    <li class="mt-1"><%= link_to t("sectors.today"), current_markets_path(anchor: "sectors") %></li>
-    <li class="mt-1"><%= link_to t("stock_groups.nav"), stock_groups_path %></li>
-    <li class="mt-1"><%= link_to t("largest_etfs.nav"), largest_etfs_path %></li>
-    <li class="mt-1"><%= link_to t("nav.markets"), markets_path %></li>
-    <li class="mt-1"><%= link_to_article "what-is-an-etf" %></li>
-    <li class="mt-1"><%= link_to_article "asset-allocation-diversification" %></li>
-  </ul>
   <p class="text-muted text-sm mt-4"><%= t("performers.past") %></p>
+  <%= render layout: "shared/see_also" do %>
+    <li><%= link_to t("sectors.today"), current_markets_path(anchor: "sectors") %></li>
+    <li><%= link_to t("stock_groups.nav"), stock_groups_path %></li>
+    <li><%= link_to t("largest_etfs.nav"), largest_etfs_path %></li>
+    <li><%= link_to t("nav.markets"), markets_path %></li>
+    <li><%= link_to_article "what-is-an-etf" %></li>
+    <li><%= link_to_article "asset-allocation-diversification" %></li>
+  <% end %>
 </div>

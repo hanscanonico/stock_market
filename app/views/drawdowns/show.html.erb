@@ -20,9 +20,9 @@
 
   <h2 class="text-lg font-semibold mt-6"><%= t("drawdowns.others") %></h2>
   <%= render "drawdowns/links", stocks: @page.others %>
-  <ul class="mt-4">
-    <li class="mt-1"><%= link_to record_day_text(@page.stock, "title"), record_day_path(@page.symbol) %></li>
-    <li class="mt-1"><%= link_to t("stock_moves.nav"), stock_moves_path %></li>
-  </ul>
   <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+  <%= render layout: "shared/see_also" do %>
+    <li><%= link_to record_day_text(@page.stock, "title"), record_day_path(@page.symbol) %></li>
+    <li><%= link_to t("stock_moves.nav"), stock_moves_path %></li>
+  <% end %>
 <% end %>

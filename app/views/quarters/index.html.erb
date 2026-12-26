@@ -11,15 +11,15 @@
       <p class="mt-2"><%= t("quarters.reading.#{note}") %></p>
     <% end %>
     <p class="mt-2"><%= t("calendar_months.reading.dividends") %></p>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li class="mt-1"><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
-      <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
-      <% %w[sp-500-historical-returns cac-40-historical-returns].each do |slug| %>
-        <li class="mt-1"><%= link_to_article slug %></li>
-      <% end %>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
+      <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+      <% %w[sp-500-historical-returns cac-40-historical-returns].each do |slug| %>
+        <li><%= link_to_article slug %></li>
+      <% end %>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("quarters.empty") %></p>
   <% end %>

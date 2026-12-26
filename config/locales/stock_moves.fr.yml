@@ -19,4 +19,3 @@ fr:
       one: "Ce classement couvre les actions cotées aux États-Unis que nous suivons (%{count} en %{year}), pas tout le marché\u00a0: une autre entreprise peut donc avoir varié davantage. Les cours sont ajustés des divisions d'actions et des dividendes. Une variation compte à partir de %{percent} %, avec au moins %{millions} millions de dollars d'actions échangées ce jour-là et la veille."
       other: "Ce classement couvre les actions cotées aux États-Unis que nous suivons (%{count} en %{year}), pas tout le marché\u00a0: une autre entreprise peut donc avoir varié davantage. Les cours sont ajustés des divisions d'actions et des dividendes. Une variation compte à partir de %{percent} %, avec au moins %{millions} millions de dollars d'actions échangées ce jour-là et la veille."
     back: "← Les dernières variations"
-    related: "Voir aussi"

@@ -1,0 +1,7 @@
+<%# locals: (title: nil) -%>
+<section class="see-also">
+  <h2 class="text-lg font-semibold"><%= title || t("shared.see_also") %></h2>
+  <ul class="see-also-links" role="list">
+    <%= yield %>
+  </ul>
+</section>

@@ -749,6 +749,7 @@ fr:
       description: "De l'aide sur votre compte VantageLedger, vos alertes, vos e-mails, les prix et l'abonnement Pro, et l'adresse à laquelle écrire."
 
   shared:
+    see_also: "Voir aussi"
     asset_picker:
       placeholder: "Nom ou symbole"
       none_found: "Aucun résultat"

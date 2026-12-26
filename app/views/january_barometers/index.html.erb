@@ -10,17 +10,18 @@
     <% %w[rest base prices].each do |note| %>
       <p class="mt-2"><%= t("january_barometers.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("january_effects.nav"), january_effects_path %></li>
-      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li class="mt-1"><%= link_to t("super_bowls.nav"), super_bowls_path %></li>
-      <li class="mt-1"><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
-      <li class="mt-1"><%= link_to t("record_highs.nav"), record_highs_path %></li>
-      <li class="mt-1"><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
 
     <%= render partial: "years", collection: @page.indexes, as: :index %>
+
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("january_effects.nav"), january_effects_path %></li>
+      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+      <li><%= link_to t("super_bowls.nav"), super_bowls_path %></li>
+      <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+      <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
+      <li><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

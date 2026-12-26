@@ -30,7 +30,7 @@ RSpec.describe "Stocks that have gone up every year" do
       within("main") { click_link "Stocks up every year" }
 
       expect(page).to have_current_path("/stocks-up-every-year").and have_css("h1", exact_text: "Stocks that have gone up every year")
-      expect(all("section h2").map(&:text)).to eq(["US stocks", "CAC 40 stocks"])
+      expect(all("section h2").map(&:text)).to eq(["US stocks", "CAC 40 stocks", "See also"])
       expect(find_by_id("us")).to have_text("We follow 3 with at least 7 full years of prices, and 2 rose in each of the last 7, up to 2025. The longest run is 9 years.")
         .and have_text("At the close of Dec 23, 2026.")
       expect(all("#us thead th").map(&:text)).to eq(["Name", "Price Close Dec 23", "Years", "Since", "Weakest", "2026"])
@@ -49,7 +49,7 @@ RSpec.describe "Stocks that have gone up every year" do
     it "opens on the CAC 40 in French", :aggregate_failures do
       visit "/fr/stocks-up-every-year"
 
-      expect(all("section h2").map(&:text)).to eq(["Actions du CAC 40", "Actions américaines"])
+      expect(all("section h2").map(&:text)).to eq(["Actions du CAC 40", "Actions américaines", "Voir aussi"])
       expect(find_by_id("cac40")).to have_text("Nous en suivons 2 qui ont au moins 5 années complètes de cours. Une seule a monté chacune des 5 dernières, jusqu'à 2025.")
       expect(page).to have_link("Cintas", href: "/fr/instruments/CTAS")
       expect(page).to have_text(/ont encore monté l'année suivante dans 100.% des cas/)

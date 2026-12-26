@@ -63,13 +63,13 @@
     <% %w[studies few session].each do |note| %>
       <p class="mt-2"><%= t("clock_changes.reading.#{note}") %></p>
     <% end %>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("weekdays.nav"), weekdays_path %></li>
-      <li class="mt-1"><%= link_to t("market_dates.nav"), market_dates_path %></li>
-      <li class="mt-1"><%= link_to t("witching_days.nav"), witching_days_path %></li>
-      <li class="mt-1"><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
+      <li><%= link_to t("market_dates.nav"), market_dates_path %></li>
+      <li><%= link_to t("witching_days.nav"), witching_days_path %></li>
+      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

@@ -51,7 +51,7 @@ RSpec.describe "Triple witching days" do
       expect(page).to have_title(/\AQuatre sorcières 2027\u00a0: dates et historique du CAC 40/)
       expect(page).to have_text("Depuis 2026, le CAC 40 a monté lors de 33 % de ces 3 journées")
       expect(all("h2").map(&:text)).to eq(["Les prochaines dates", "CAC 40 les jours d'échéance, par décennie", "S&P 500 les jours d'échéance, par décennie",
-                                           "CAC 40 à chaque échéance depuis 2015", "S&P 500 à chaque échéance depuis 2015", "Bien lire ces tableaux"])
+                                           "CAC 40 à chaque échéance depuis 2015", "S&P 500 à chaque échéance depuis 2015", "Bien lire ces tableaux", "Voir aussi"])
       expect(page.html).to include("Paris, 2027\u00a0: 19 mars")
     end
 

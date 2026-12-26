@@ -10,13 +10,13 @@
     <p class="mt-2"><%= t("fed_chairs.reading.cause") %></p>
     <p class="mt-2"><%= t("fed_chairs.reading.method") %></p>
     <p class="mt-2"><%= t("presidents.reading.dividends") %></p>
-    <ul class="mt-4">
-      <li class="mt-1"><%= link_to t("fed_decisions.nav"), fed_decisions_path %></li>
-      <li class="mt-1"><%= link_to t("ecb_decisions.nav"), ecb_decisions_path %></li>
-      <li class="mt-1"><%= link_to t("presidents.nav"), presidents_path %></li>
-      <li class="mt-1"><%= link_to_article "interest-rates-and-the-stock-market" %></li>
-    </ul>
     <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+    <%= render layout: "shared/see_also" do %>
+      <li><%= link_to t("fed_decisions.nav"), fed_decisions_path %></li>
+      <li><%= link_to t("ecb_decisions.nav"), ecb_decisions_path %></li>
+      <li><%= link_to t("presidents.nav"), presidents_path %></li>
+      <li><%= link_to_article "interest-rates-and-the-stock-market" %></li>
+    <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

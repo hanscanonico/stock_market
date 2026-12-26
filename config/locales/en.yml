@@ -706,6 +706,7 @@ en:
       description: "Help with your VantageLedger account, alerts, emails, prices and Pro subscription, and the address to write to."
 
   shared:
+    see_also: "See also"
     asset_picker:
       placeholder: "Name or symbol"
       none_found: "No match"
