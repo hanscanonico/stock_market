@@ -1,23 +1,25 @@
 <div class="container mt-6">
   <%= heading_under t("largest_etf_periods.back"), largest_etfs_path, title %>
-  <p class="text-muted text-sm mt-1"><%= t("performers.period_page.dates", first: l(page.first_date, format: :session), last: l(page.last_date, format: :session)) %></p>
-  <p class="mt-4">
+  <p class="mt-3">
     <% if page.benchmark %><%= t("largest_etf_periods.ahead", count: page.ahead, total: page.compared, benchmark: article_percent(page.benchmark)) %><% end %>
     <%= t("largest_etf_periods.median", median: article_percent(page.median)) %>
   </p>
 
   <%= render "group_returns/period_table", page: page, column: column %>
 
-  <p class="text-muted text-sm mt-6">
-    <%= t("largest_etf_periods.method") %>
-    <%= group_returns_since(page) %>
-  </p>
-  <p class="text-muted text-sm mt-2"><%= t("largest_etfs.reading") %></p>
-  <p class="text-muted text-sm mt-2">
-    <%= t("largest_etfs.members", date: l(page.checked_on, format: :session)) %>
-    <% if page.missing_count.positive? %><%= t("largest_etf_periods.missing", count: page.missing_count) %><% end %>
-  </p>
+  <div class="list-notes">
+    <p><%= period_dates(page) %></p>
+    <p>
+      <%= t("largest_etf_periods.method") %>
+      <%= group_returns_since(page) %>
+    </p>
+    <p><%= t("largest_etfs.reading") %></p>
+    <p>
+      <%= t("largest_etfs.members", date: l(page.checked_on, format: :session)) %>
+      <% if page.missing_count.positive? %><%= t("largest_etf_periods.missing", count: page.missing_count) %><% end %>
+    </p>
+    <p><%= t("performers.past") %></p>
+  </div>
   <p class="mt-4"><%= link_to_article "what-is-an-etf" %></p>
-  <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
   <%= render "shared/months", months: page.months, current: month, address: method(:largest_etf_month_address), years: years, year_address: method(:largest_etf_year_path), quarters: page.quarters, current_quarter: quarter, quarter_address: method(:largest_etf_quarter_address) %>
 </div>

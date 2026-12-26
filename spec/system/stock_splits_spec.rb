@@ -30,6 +30,7 @@ RSpec.describe "Stock splits" do
 
       expect(page).to have_current_path(stock_splits_path)
       expect(page).to have_css("h1", text: "Stock splits, 2024 to 2026").and have_text("None of the stocks we follow has split in 2025.")
+      expect(page).to have_css(".list-notes", text: "In a 1-for-5 reverse split, five shares become one")
       expect(all("h2").map(&:text)).to eq(%w[2026 2025 2024])
       expect(all("tbody tr").map { |row| row.text.squish }).to match(
         [/KLAC KLAC Inc\. 10-for-1 Jun 12 ▲ \+10\.0%/, /AMCR AMCR Inc\. 1-for-5 \(reverse\) Jan 15/, /NVDA NVDA Inc\. 10-for-1 Jun 10/]

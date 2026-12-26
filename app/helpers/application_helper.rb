@@ -21,6 +21,10 @@ module ApplicationHelper
     safe_join([tag.span(label, class: "hidden-mobile"), tag.span(short, class: "hidden-desktop")], " ")
   end
 
+  def line_of_links(label, links)
+    tag.p(safe_join([label, safe_join(links, ", ")], " "), class: "text-muted text-sm mt-1")
+  end
+
   def google_sign_in_enabled?
     Devise.omniauth_configs.key?(:google_oauth2)
   end

@@ -49,9 +49,11 @@ RSpec.describe "US stocks in a currency at current prices" do
     expect(rows(html)).to eq([["NVDA", "€100.00 Live", "+25.0% +20.0% in $"], ["MSFT", "€110.00 Live", "+37.5% +32.0% in $"],
                               ["NKE", "€52.50 Live", "−34.4% −37.0% in $"]])
     expect(html.at_css("#currency_summary").text.squish)
-      .to include("The order is that of the close of Dec 22, 2026. Current prices are converted at the current rate: one US dollar is worth €0.8333.")
-      .and include("the US dollar has hardly moved against the euro. The median return of these 3 stocks is +10.0% in euros")
+      .to include("the US dollar has hardly moved against the euro. The median return of these 3 stocks is +10.0% in euros")
       .and end_with("These figures are those of the close of Dec 22, 2026.")
+    expect(html.at_css("#currency_note").text.squish)
+      .to include("The order is that of the close of Dec 22, 2026.")
+      .and end_with("Current prices are converted at the current rate: one US dollar is worth €0.8333.")
     expect(html.at_css("main").text).to include("At the last close, one US dollar was worth €0.8000.", I18n.t("group_returns.ex_dividend"))
   end
 
@@ -82,7 +84,7 @@ RSpec.describe "US stocks in a currency at current prices" do
     get "/us-stocks-in-euros"
 
     expect(rows(html).first).to eq(["NVDA", "€96.00 Live", "+20.0% +20.0% in $"])
-    expect(html.at_css("#currency_summary").text).not_to include("current rate")
+    expect(html.at_css("#currency_note").text).not_to include("current rate")
   end
 
   it "names no current rate while every stock stands at its close", :aggregate_failures do
@@ -90,16 +92,17 @@ RSpec.describe "US stocks in a currency at current prices" do
     get "/us-stocks-in-euros"
 
     expect(rows(html).first).to eq(["NVDA", "€120.00", "+50.0% +50.0% in $"])
-    expect(html.at_css("#currency_summary").text).not_to include("current rate")
+    expect(html.at_css("#currency_note").text).not_to include("current rate")
   end
 
   it "refreshes the rows and the sentence of the period on screen", :aggregate_failures do
     publish_all
     refresh("/fr/live-markets/us-stocks-in-euros?period=year")
 
-    expect(refreshed.keys).to eq(%w[currency_summary currency_rows])
+    expect(refreshed.keys).to eq(%w[currency_summary currency_note currency_rows])
     expect(rows(refreshed["currency_rows"]).first).to match(["NVDA", /\A100,00.€ En direct\z/, /\A\+25,0.% \+20,0.% en \$\z/])
-    expect(refreshed["currency_summary"].text.squish).to include("En un an, le dollar américain").and include("un dollar américain vaut")
+    expect(refreshed["currency_summary"].text.squish).to include("En un an, le dollar américain")
+    expect(refreshed["currency_note"].text.squish).to include("un dollar américain vaut")
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
   end
 
@@ -149,7 +152,7 @@ RSpec.describe "US stocks in a currency at current prices" do
     get "/us-stocks-in-euros"
 
     expect(rows(html).first).to eq(["NVDA", "€120.00", "+50.0% +50.0% in $"])
-    expect(html.at_css("#currency_summary").text.squish).to start_with("At the close of Dec 31, 2026. Prices may be delayed.")
+    expect(html.at_css("#currency_note").text.squish).to start_with("At the close of Dec 31, 2026. Prices may be delayed.")
     refresh("/live-markets/us-stocks-in-euros")
     expect(response).to have_http_status(:no_content)
   end

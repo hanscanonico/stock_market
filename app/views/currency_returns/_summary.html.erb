@@ -1,7 +1,6 @@
 <%# locals: (page:) %>
 <% inside = t("currency_returns.in.#{page.currency}") %>
-<p class="text-muted text-sm mt-3"><%= group_prices_note(page) %> <%= live_rate_note(page) %></p>
-<p class="mt-4">
+<p class="mt-3">
   <%= t("currency_returns.summary.#{page.period}", year: page.year, dollar: dollar_move(page)) %>
   <%= t("currency_returns.median", count: page.compared, in: inside,
                                    median: group_percent(page.median, page.period),

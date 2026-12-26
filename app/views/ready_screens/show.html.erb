@@ -6,12 +6,11 @@
   <h1 class="text-2xl font-bold mt-4"><%= t("ready_screens.#{@page.key}.title") %></h1>
 
   <% if @page.session_date %>
-    <p class="text-muted text-sm mt-1"><%= ready_screens_note(@page.session_date, @page.noted_list, values_now: @page.values_now) %></p>
     <%= tag.div(**live_quotes_attributes("live_list", live_ready_screen_path(@page.screen, noted: @page.common_close))) do %>
       <% if @page.matches.empty? %>
-        <p class="mt-4"><%= t("ready_screens.#{@page.key}.none") %></p>
+        <p class="mt-3"><%= t("ready_screens.#{@page.key}.none") %></p>
       <% else %>
-        <p class="mt-4 mb-3">
+        <p class="mt-3 mb-3">
           <%= t("ready_screens.#{@page.key}.count", count: @page.total) %>
           <span id="new_matches_link"><%= new_matches_link(@page.new_matches) %></span>
         </p>
@@ -21,7 +20,10 @@
         <section class="screener-new-matches mt-6" id="new_matches"><%= render "new_matches", page: @page %></section>
       <% end %>
     <% end %>
-    <%= render "method" %>
+    <div class="list-notes">
+      <p><%= ready_screens_note(@page.session_date, @page.noted_list, values_now: @page.values_now) %></p>
+      <%= render "method" %>
+    </div>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% end %>

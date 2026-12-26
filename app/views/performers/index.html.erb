@@ -5,10 +5,8 @@
 <div class="container mt-6">
   <h1 class="text-2xl font-bold"><%= t("performers.title", period: @page.year) %></h1>
   <% if @page.session_date %>
+    <%= other_periods(@page, year_address: method(:performer_path)) %>
     <%= tag.div(**live_performers_attributes(@page)) { render "performers/rankings", page: @page } %>
-
-    <p class="text-muted text-sm mt-6"><%= t("performers.method") %> <%= t("group_returns.ex_dividend") if @page.now %></p>
-    <p class="text-muted text-sm mt-2"><%= t("performers.past") %></p>
     <%= render "shared/months", months: @page.months, current: nil, address: method(:performer_month_address), quarters: @page.quarters, current_quarter: nil, quarter_address: method(:performer_quarter_address) %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>

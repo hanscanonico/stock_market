@@ -85,6 +85,7 @@ RSpec.describe "The best and worst performing stocks at current prices" do
     refresh("/fr/live-markets/best-performing-stocks")
 
     expect(rows(refreshed.at_css("#year")).first).to eq(["120,00 $ En direct", "▲ +20,0 %"])
+    expect(refreshed.at_css(".list-notes").text).to include("L'ordre est celui de la clôture du 22 décembre 2026.")
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     expect(RefreshLiveQuotesJob).not_to have_been_enqueued
   end

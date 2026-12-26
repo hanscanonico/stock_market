@@ -5,20 +5,16 @@
 
 <div class="container container-narrow mt-6">
   <h1 class="text-2xl font-bold"><%= t("currency_years.title", in: inside) %></h1>
-  <nav class="flex flex-wrap gap-4 mt-2" aria-label="<%= t("currency_returns.currencies") %>">
-    <% CurrencyYears::Page::CURRENCIES.each_key do |currency| %>
-      <%= link_to_unless currency == @page.currency, t("currency_returns.names.#{currency}"), currency_years_path(currency) do |name| %>
-        <span class="font-semibold" aria-current="page"><%= name %></span>
-      <% end %>
-    <% end %>
-  </nav>
+  <%= other_currencies(@page) { |currency| currency_years_path(currency) } %>
   <% if @page.years.any? %>
     <%= tag.div(**live_year_attributes(@page)) { render "this_year", page: @page } %>
     <%= render "years", page: @page, inside: inside %>
 
-    <% %w[dividends rate hedge].each do |note| %>
-      <p class="text-muted text-sm mt-2"><%= t("currency_years.reading.#{note}") %></p>
-    <% end %>
+    <div class="list-notes">
+      <% %w[dividends rate hedge].each do |note| %>
+        <p><%= t("currency_years.reading.#{note}") %></p>
+      <% end %>
+    </div>
     <ul class="mt-4">
       <li class="mt-1"><%= link_to t("currency_years.stocks", in: inside), currency_returns_path(@page.currency) %></li>
       <li class="mt-1"><%= link_to_article "sp-500-historical-returns" %></li>

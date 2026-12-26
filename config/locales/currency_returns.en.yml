@@ -8,13 +8,6 @@ en:
       title: "US stocks in euros, pounds and other currencies"
       description: "The 100 most traded US stocks, with their price and their return this year, over 1 year and over 5 years in euros, pounds, Canadian dollars, Australian dollars, Swiss francs or rupees, beside the return in US dollars."
     title: "US stocks %{in}: their returns in %{year}"
-    names:
-      euros: "Euros"
-      pounds: "Pounds"
-      canadian-dollars: "Canadian dollars"
-      australian-dollars: "Australian dollars"
-      swiss-francs: "Swiss francs"
-      rupees: "Indian rupees"
     in:
       euros: "in euros"
       pounds: "in pounds"
@@ -60,4 +53,4 @@ en:
     rate_now: "Current prices are converted at the current rate: one US dollar is worth %{rate}."
     method: "The smaller figure under each return is the return in US dollars. These are the US stocks that traded for the most money over the past three months. Closing prices are converted at the exchange rate of the same day. At the last close, one US dollar was worth %{rate}. Dividends are included, as if reinvested, before fees, taxes and what a broker charges to change money. The 5-year figures are totals, not yearly rates. A dash means that we lack a price for the start of the period."
     reading: "These stocks are priced in US dollars, so a stronger dollar adds to what they return in another currency, and a weaker one takes from it. The list is today's: stocks that did well are traded more, so the past looks better here than it was."
-    currencies: "Currency"
+    also: "Also"
