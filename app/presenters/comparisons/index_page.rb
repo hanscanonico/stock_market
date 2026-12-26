@@ -2,7 +2,11 @@
 
 module Comparisons
   class IndexPage
+    PopularPair = Data.define(:pair, :sides)
+
     attr_reader :first, :second
+
+    delegate :session_date, to: :returns
 
     def self.build(first: nil, second: nil)
       new(first: first, second: second)
@@ -30,11 +34,20 @@ module Comparisons
     end
 
     def popular_pairs
-      names = Pair.assets.where(symbol: Pair::POPULAR.flat_map(&:symbols)).to_h { |a| [a.symbol, a.processed_name] }
-      Pair::POPULAR.select { |pair| pair.symbols.all? { |symbol| names.key?(symbol) } }
-                   .map { |pair| [pair, pair.symbols.map { |symbol| names.fetch(symbol) }] }
+      @popular_pairs ||= Pair::POPULAR.filter_map do |pair|
+        sides = rows.values_at(*pair.symbols)
+        PopularPair.new(pair: pair, sides: sides) if sides.all?
+      end
     end
 
     def assets = Pair.assets.in_search_order
+
+    private
+
+    def rows = @rows ||= returns.rows.index_by(&:symbol)
+
+    def returns
+      @returns ||= Assets::GroupReturnsService.call(symbols: Pair::POPULAR.flat_map(&:symbols).uniq, periods: [:year])
+    end
   end
 end

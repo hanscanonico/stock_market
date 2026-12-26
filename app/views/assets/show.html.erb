@@ -125,7 +125,7 @@
       <h2 id="asset-pairs-title" class="asset-about-title"><%= t("assets.show.pairs.title", symbol: @show.asset.symbol) %></h2>
       <ul class="instrument-link-list">
         <% @show.popular_pairs.each do |pair| %>
-          <li><%= link_to t("compare.show.title", first: pair.first, second: pair.second), comparison_path(pair), class: "instrument-link" %></li>
+          <li><%= link_to comparison_title(pair), comparison_path(pair), class: "instrument-link" %></li>
         <% end %>
         <% @show.asset_groups.each do |group| %>
           <li><%= link_to t("assets.show.pairs.group", name: group.name), group, class: "instrument-link" %></li>

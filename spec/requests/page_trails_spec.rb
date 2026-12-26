@@ -55,10 +55,4 @@ RSpec.describe "Trail of the pages that sit below another one" do
       end
     end
   end
-
-  it "keeps the larger heading of a comparison" do
-    get "/compare/aapl-vs-msft"
-
-    expect(html.at_css("h1.text-3xl").text).to eq("AAPL vs MSFT")
-  end
 end

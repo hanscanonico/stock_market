@@ -1,6 +1,89 @@
+.compare-chooser { max-width: 54rem; }
+
 .compare-chooser .form-group {
   flex: 1 1 0;
   min-width: min(100%, calc(var(--space-24) * 2));
+}
+
+/* As high as the field beside it. */
+.compare-chooser .btn {
+  min-height: calc(var(--input-font-size) * var(--line-height-normal) + 2 * (var(--input-padding-y) + var(--input-border-width)));
+}
+
+@media (max-width: 40em) {
+  .compare-chooser { gap: var(--space-3); }
+  .compare-chooser > * { flex-basis: 100%; }
+}
+
+.pair-scores {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  column-gap: var(--space-8);
+  margin-bottom: 0;
+  padding: 0;
+  border-top: var(--border-width-1) solid var(--line-rule);
+  list-style: none;
+}
+
+.pair-score {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-3);
+  border-bottom: var(--border-width-1) solid var(--line);
+  font-size: var(--font-size-sm);
+}
+
+.pair-score-link {
+  position: absolute;
+  inset: 0;
+}
+
+.pair-score-side {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-2);
+}
+
+.pair-score-symbol { font-weight: var(--font-weight-semibold); }
+
+.pair-score:hover .pair-score-symbol { color: var(--accent); }
+
+/* A phone with its text enlarged. */
+@media (max-width: 18em) {
+  .pair-score-side { grid-template-columns: minmax(0, 1fr) auto; }
+
+  .pair-score-side .truncate {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    white-space: normal;
+  }
+}
+
+.compare-columns,
+.compare-charts {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.compare-columns > *,
+.compare-charts > * { min-width: 0; }
+
+.compare-charts > .panel { margin: 0; }
+
+.compare-table .compared-mark { display: table-cell; }
+
+.compare-table .compared-mark::before {
+  display: inline-block;
+  margin-right: var(--space-1);
+}
+
+@media (width > 60em) {
+  .compare-columns {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
 }
 
 .compare-table tbody th {
@@ -15,7 +98,7 @@
   border-bottom: var(--border-width-1) solid var(--table-border-color);
 }
 
-.compare-table .article-figure {
+.compare-table :is(.article-figure, .asset-table-change span) {
   white-space: nowrap;
 }
 

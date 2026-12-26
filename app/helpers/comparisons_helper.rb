@@ -1,10 +1,21 @@
 # frozen_string_literal: true
 
 module ComparisonsHelper
+  def comparison_title(pair) = t("compare.show.title", **pair.to_h)
+
   def comparison_period(window)
     return t("compare.windows.finished_year", year: window.year) if window.year
 
     t("compare.windows.#{window.label}")
+  end
+
+  def comparison_answer(page)
+    values = { **page.heading_values, date: l(page.end_date, format: :session) }
+    sentences = page.answered_windows.map do |window|
+      first, second = window.changes.map { |change| comparison_change(change) }
+      t("compare.answer.#{window.label}_html", **values, first_change: first, second_change: second)
+    end
+    tag.p(safe_join(sentences, " "), class: "mt-3") if sentences.any?
   end
 
   def comparison_change(value)

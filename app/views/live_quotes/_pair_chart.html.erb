@@ -2,7 +2,7 @@
 <% if chart.drawable? %>
   <% start, finish = [chart.starts_at, chart.ends_at].map { |at| l(at, format: t("live_quotes.clock")) } %>
   <% readings = pair_readings(chart) %>
-  <h2 class="text-xl font-semibold mt-6 mb-1"><%= t("compare.day.heading", date: l(chart.date, format: :session)) %></h2>
+  <h2 class="text-xl font-semibold mb-1"><%= t("compare.day.heading", date: l(chart.date, format: :session)) %></h2>
   <p class="text-sm text-muted mb-4"><%= t("compare.day.scale") %></p>
   <%= tag.figure class: "day-chart pair-chart",
                  data: { controller: "chart-reading", chart_reading_points_value: readings,
@@ -37,7 +37,7 @@
     </figcaption>
   <% end %>
 <% elsif chart.expected? %>
-  <div class="pair-chart-room mt-6">
+  <div class="pair-chart-room">
     <% if chart.missing? %>
       <p class="text-sm text-muted"><%= t("compare.day.missing") %></p>
     <% else %>

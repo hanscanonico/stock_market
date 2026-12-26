@@ -36,6 +36,9 @@ RSpec.describe "Comparing two stocks" do
 
     after { clear_emulated_width }
 
+    def table = find(".compare-columns .article-table-wrap").rect
+    def charts = find(".compare-charts").rect
+
     def pick(index, text)
       wrapper = all(".ts-wrapper", minimum: 2)[index]
       wrapper.find(".ts-control").click
@@ -106,6 +109,22 @@ RSpec.describe "Comparing two stocks" do
           live_quote(symbol.to_s.upcase, price: price, points: times.map { |at| [at, before] }, opens_at: 2.5.hours.ago, closes_at: 4.hours.from_now)
         end)
       end
+    end
+
+    it "puts the table beside the charts on a computer and above them on a phone", :aggregate_failures do
+      visit comparison_path("nvda-vs-amd")
+      expect(charts.x).to be > table.x + table.width
+      expect(charts.y).to eq(table.y)
+
+      emulate_width(390)
+      expect(charts.y).to be > table.y + table.height
+    end
+
+    it "opens a popular pair from anywhere on its score" do
+      visit comparisons_path
+      find(".pair-score", text: "NVIDIA Corporation").click
+
+      expect(page).to have_current_path("/compare/nvda-vs-amd")
     end
 
     it "chooses with the searchable selects" do

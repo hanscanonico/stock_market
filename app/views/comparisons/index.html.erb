@@ -1,32 +1,41 @@
 <% set_seo(title: t("seo.compare.title"), description: t("seo.compare.description"), canonical: comparisons_path) %>
 
-<div class="container-narrow mt-6 mb-6">
-  <h1 class="text-3xl font-bold"><%= t("compare.index.title") %></h1>
-  <p class="text-secondary mt-2"><%= t("compare.index.dek") %></p>
+<div class="container mt-6 mb-6">
+  <h1 class="text-2xl font-bold"><%= t("compare.index.title") %></h1>
+  <p class="text-muted text-sm mt-1"><%= t("compare.index.dek") %></p>
 
   <%= picker_library_preload_tag %>
-  <%= form_with url: comparisons_path, method: :get, class: "mt-6" do %>
-    <div class="compare-chooser flex flex-wrap gap-4 items-end">
-      <% options = asset_picker_options(@page.assets) %>
-      <% [[:first, @page.first], [:second, @page.second]].each do |field, selected| %>
-        <div class="form-group">
-          <%= label_tag field, t("compare.index.#{field}"), class: "form-label" %>
-          <%= select_tag field, options_for_select(options, selected),
-                         include_blank: t("compare.index.choose"), required: true, class: "form-select",
-                         data: asset_picker_data %>
-        </div>
-      <% end %>
-      <%= submit_tag t("compare.index.submit"), name: nil, class: "btn btn-primary" %>
-    </div>
+  <%= form_with url: comparisons_path, method: :get, class: "compare-chooser flex flex-wrap gap-4 items-end mt-4" do %>
+    <% options = asset_picker_options(@page.assets) %>
+    <% [[:first, @page.first], [:second, @page.second]].each do |field, selected| %>
+      <div class="form-group">
+        <%= label_tag field, t("compare.index.#{field}"), class: "form-label" %>
+        <%= select_tag field, options_for_select(options, selected),
+                       include_blank: t("compare.index.choose"), required: true, class: "form-select",
+                       data: asset_picker_data %>
+      </div>
+    <% end %>
+    <%= submit_tag t("compare.index.submit"), name: nil, class: "btn btn-primary" %>
   <% end %>
 
-  <h2 class="text-xl font-semibold mt-6 mb-3"><%= t("compare.index.popular") %></h2>
-  <ul class="flex flex-col gap-2">
-    <% @page.popular_pairs.each do |pair, names| %>
-      <li>
-        <%= link_to t("compare.show.title", first: pair.first, second: pair.second), comparison_path(pair) %>
-        <span class="text-sm text-muted"><%= names.join(" · ") %></span>
-      </li>
-    <% end %>
-  </ul>
+  <% if @page.popular_pairs.any? %>
+    <h2 class="text-xl font-semibold mt-8"><%= t("compare.index.popular") %></h2>
+    <p class="text-muted text-sm mt-1"><%= t("compare.index.returned", date: l(@page.session_date, format: :session)) %></p>
+    <ul class="pair-scores mt-4" role="list">
+      <% @page.popular_pairs.each do |popular| %>
+        <li class="pair-score">
+          <%= link_to comparison_path(popular.pair), class: "pair-score-link" do %>
+            <span class="visually-hidden"><%= comparison_title(popular.pair) %></span>
+          <% end %>
+          <% popular.sides.each do |side| %>
+            <span class="pair-score-side">
+              <span class="pair-score-symbol"><%= side.symbol %></span>
+              <span class="text-muted truncate"><%= side.name %></span>
+              <span class="mono"><%= coloured_return(side.returns[:year]) %></span>
+            </span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% end %>
 </div>

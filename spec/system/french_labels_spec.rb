@@ -46,10 +46,10 @@ RSpec.describe "Labels in the language of the page" do
       expect(texts(".returns-label")).to eq(["1 sem.", "1 mois", "3 mois", "6 mois", "2026", "1 an", "3 ans", "5 ans", "10 ans", "Tout"])
 
       visit "/fr/compare/amd-vs-nvda"
-      expect(texts("tbody:last-child th")[2..7]).to eq(["1 semaine", "1 mois", "3 mois", "6 mois", "Depuis le début de 2026", "1 an"])
+      expect(texts("tbody:last-child th")[1..6]).to eq(["1 semaine", "1 mois", "3 mois", "6 mois", "Depuis le début de 2026", "1 an"])
 
       visit "/compare/amd-vs-nvda"
-      expect(texts("tbody:last-child th")[2..7]).to eq(["1 week", "1 month", "3 months", "6 months", "Since the start of 2026", "1 year"])
+      expect(texts("tbody:last-child th")[1..6]).to eq(["1 week", "1 month", "3 months", "6 months", "Since the start of 2026", "1 year"])
     end
   end
 
