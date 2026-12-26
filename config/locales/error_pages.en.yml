@@ -8,6 +8,9 @@ en:
     in_place:
       failed: "Something went wrong on our side, and the error has been reported to us. Try again in a moment."
       not_found_html: "This no longer exists. <a href=\"%{page}\">Reload the page</a> to see what has changed."
+      signed_in_since_html: "You signed in after opening this page, so nothing was changed. <a href=\"%{page}\">Reload the page</a> to go on."
+      signed_out_since_html: "You are no longer signed in, so nothing was changed. <a href=\"%{page}\">Reload the page</a> to go on."
+      stale_form: "This page had been open for too long, so nothing was sent. Try again now. If this message comes back, allow cookies for this site."
       too_many_requests: "Too many requests in a row. You can try again in %{wait}."
     not_found:
       title: "This page doesn't exist"
@@ -15,6 +18,10 @@ en:
       unknown_symbol: "No page for “%{symbol}”"
       suggestions: "Did you mean one of these?"
       elsewhere: "Other places to start"
+    stale_form:
+      title: "This could not be sent"
+      description: "The page had been open for too long. Open it again and fill in the form once more. If this comes back, allow cookies for this site."
+      open_again: "Open the page again"
     too_many_requests:
       title: "Too many requests in a row"
       description: "The site only accepts a limited number of requests in a short time. You can try again in %{wait}."

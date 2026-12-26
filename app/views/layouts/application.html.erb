@@ -48,6 +48,6 @@
     </main>
     <%= render "shared/footer" %>
     <%= render "shared/cookie_consent" %>
-    <div id="toast_container"></div>
+    <div id="toast_container" data-account="<%= current_user&.id %>"></div>
   </body>
 </html>

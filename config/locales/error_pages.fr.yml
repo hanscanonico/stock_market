@@ -8,6 +8,9 @@ fr:
     in_place:
       failed: "Un problème est survenu de notre côté, et l'erreur nous a été signalée. Réessayez dans un instant."
       not_found_html: "Cet élément n'existe plus. <a href=\"%{page}\">Rechargez la page</a> pour voir ce qui a changé."
+      signed_in_since_html: "Une connexion a eu lieu depuis l'ouverture de cette page : rien n'a été modifié. <a href=\"%{page}\">Rechargez la page</a> pour continuer."
+      signed_out_since_html: "Votre session est terminée : rien n'a été modifié. <a href=\"%{page}\">Rechargez la page</a> pour continuer."
+      stale_form: "Cette page était ouverte depuis trop longtemps : rien n'a été envoyé. Réessayez maintenant. Si ce message revient, autorisez les cookies pour ce site."
       too_many_requests: "Trop de demandes d'affilée. Vous pourrez réessayer dans %{wait}."
     not_found:
       title: "Cette page n'existe pas"
@@ -15,6 +18,10 @@ fr:
       unknown_symbol: "Aucune page pour « %{symbol} »"
       suggestions: "Vous cherchiez peut-être :"
       elsewhere: "Autres points de départ"
+    stale_form:
+      title: "L'envoi n'a pas abouti"
+      description: "La page était ouverte depuis trop longtemps. Rouvrez-la et remplissez le formulaire une nouvelle fois. Si cela se reproduit, autorisez les cookies pour ce site."
+      open_again: "Rouvrir la page"
     too_many_requests:
       title: "Trop de demandes d'affilée"
       description: "Le site n'accepte qu'un nombre limité de demandes en peu de temps. Vous pourrez réessayer dans %{wait}."

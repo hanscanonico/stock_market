@@ -43,14 +43,7 @@ RSpec.describe "Indicator settings a member changes", :js do
     expect(page).to have_field("ichimoku_params[tenkan]", with: "12")
   end
 
-  context "with a session that ended while the page was open" do
-    around do |example|
-      ActionController::Base.allow_forgery_protection = true
-      example.run
-    ensure
-      ActionController::Base.allow_forgery_protection = false
-    end
-
+  context "with a session that ended while the page was open", :forgery_protection do
     it "are drawn all the same", :aggregate_failures do
       visit instrument_path("AAPL")
       expect(page).to have_field("ichimoku_params[tenkan]", with: "9")

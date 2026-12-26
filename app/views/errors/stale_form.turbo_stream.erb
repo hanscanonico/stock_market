@@ -1,0 +1,8 @@
+<%# The new token comes with the message: a page drawn for another account doesn't get it. %>
+<%= turbo_stream.action_all :update, messages_of_this_reader do %>
+  <%= render "shared/toast", message: t("error_pages.in_place.stale_form"), type: "error", lasting: true %>
+  <%= turbo_stream.replace_all "meta[name=csrf-token]", tag.meta(name: "csrf-token", content: form_authenticity_token) %>
+<% end %>
+<%= turbo_stream.action_all :update, messages_of_another_reader do %>
+  <%= render "shared/toast", message: another_reader_message, type: "error", lasting: true %>
+<% end %>

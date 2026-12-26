@@ -1,0 +1,6 @@
+<%= render layout: "errors/page", locals: {
+      title: t("error_pages.stale_form.title"),
+      description: t("error_pages.stale_form.description")
+    } do %>
+  <%= link_to t("error_pages.stale_form.open_again"), page_of_the_form, class: "btn btn-primary" %>
+<% end %>

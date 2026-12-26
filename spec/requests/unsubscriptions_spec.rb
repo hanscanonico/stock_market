@@ -70,14 +70,7 @@ RSpec.describe "Stopping an email from the email" do
     expect(user.watchlist_items).to eq([item])
   end
 
-  context "with the checks on forms that production makes" do
-    around do |example|
-      ActionController::Base.allow_forgery_protection = true
-      example.run
-    ensure
-      ActionController::Base.allow_forgery_protection = false
-    end
-
+  context "with the checks on forms that production makes", :forgery_protection do
     it "answers mail services and readers, whatever their browser", :aggregate_failures do
       %i[get post].each do |verb|
         public_send(verb, path("claude_trades"), headers: { "User-Agent" => "Mozilla/5.0 (Windows NT 5.1; rv:11.0) Gecko Firefox/11.0" })

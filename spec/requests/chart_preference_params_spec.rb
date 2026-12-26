@@ -76,14 +76,7 @@ RSpec.describe "Saving indicator settings" do
     expect(saved_params).to eq("tenkan" => "5")
   end
 
-  context "with a form older than the session" do
-    around do |example|
-      ActionController::Base.allow_forgery_protection = true
-      example.run
-    ensure
-      ActionController::Base.allow_forgery_protection = false
-    end
-
+  context "with a form older than the session", :forgery_protection do
     it "draws them, saves nothing and leaves the member signed in", :aggregate_failures do
       get instrument_path(stock.symbol)
       patch chart_preference_update_params_instrument_path(stock.symbol, kind: "ichimoku"),
