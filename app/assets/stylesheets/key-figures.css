@@ -11,7 +11,7 @@
 
 .key-figure {
   flex: 1 1 116px;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--panel-inset);
   background: var(--paper-soft);
 }
 

@@ -1,6 +1,6 @@
 .screener-layout {
   display: grid;
-  grid-template-columns: 352px minmax(0, 1fr);
+  grid-template-columns: var(--form-column) minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
 }
@@ -12,10 +12,8 @@
 }
 
 .screener-form-panel {
-  background: var(--paper-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  padding: var(--space-5);
+  margin: 0;
+  padding: var(--panel-inset);
 }
 
 .screener-results {

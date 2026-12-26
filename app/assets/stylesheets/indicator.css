@@ -8,7 +8,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-4);
-  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-5);
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--panel-inset);
 }
 
 .indicator-name {
@@ -78,7 +78,7 @@
 .indicator-plot {
   position: relative;
   height: var(--indicator-pane-height);
-  margin: 0 var(--chart-inset) var(--space-4); /* its days stand under those of the price */
+  margin: 0 var(--panel-inset) var(--space-4); /* its days stand under those of the price */
 }
 
 .indicator-plot canvas {

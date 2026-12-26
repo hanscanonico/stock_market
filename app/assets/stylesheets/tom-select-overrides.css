@@ -26,7 +26,7 @@
 
 /* The chevron of .form-select, which the wrapper also is. */
 .ts-wrapper.single .ts-control {
-  --ts-pr-min: var(--space-10);
+  --ts-pr-min: var(--select-arrow-room);
 
   flex-wrap: nowrap;
   background: inherit;

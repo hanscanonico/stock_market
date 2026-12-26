@@ -10,10 +10,13 @@
   --indicator-pane-height: 120px;
   --price-chart-height:    clamp(300px, 80vw, 400px);
   --measure:               min(46rem, 46em); /* the width of a text to read: about 95 characters, small ones too */
+  --panel-inset:           var(--space-4);
+  --form-column:           23rem;
 }
 
 @media (width > 48em) {
   :root {
+    --panel-inset:   var(--space-5);
     --navbar-height: 4rem;
     --header-height: calc(var(--navbar-height) + var(--navbar-links-height));
   }

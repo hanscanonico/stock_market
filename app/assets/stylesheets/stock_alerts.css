@@ -17,7 +17,7 @@
 }
 
 .sample-email {
-  padding: var(--space-5);
+  padding: var(--panel-inset);
   background: var(--paper-soft);
   border: var(--border-width-1) solid var(--line);
   border-radius: var(--radius-default);

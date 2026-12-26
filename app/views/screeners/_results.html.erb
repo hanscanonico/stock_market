@@ -27,7 +27,7 @@
               <% end %>
               <%= sorted_heading(screener, "value", class: "screen-value") { sort_header_link(t("screener.results.table.value"), "value", screener) } %>
               <%= sorted_heading(screener, "current_price", class: "asset-table-price") do %>
-                <%= sort_header_link(t("screener.results.table.price"), "current_price", screener) %>
+                <%= sort_header_link(t("screener.results.table.current_price"), "current_price", screener) %>
                 <%= header_state_tag(shared) %>
               <% end %>
               <th scope="col" class="asset-table-change"><%= t("assets.index.table.day") %></th>

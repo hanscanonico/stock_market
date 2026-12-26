@@ -9,6 +9,18 @@ module PhoneViewport
 
   def page_overflow = page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
+  # The texts that a field has no room to show whole, beside what the browser keeps of it for itself, in ems.
+  def cut_texts(field, texts, kept: 0)
+    field.evaluate_script(<<~JS, texts, kept)
+      ((texts, kept) => {
+        const { font, fontSize, paddingLeft, paddingRight } = getComputedStyle(this)
+        const room = this.clientWidth - parseFloat(paddingLeft) - parseFloat(paddingRight) - kept * parseFloat(fontSize)
+        const pen = Object.assign(document.createElement("canvas").getContext("2d"), { font })
+        return texts.filter((text) => pen.measureText(text).width > room)
+      })(...arguments)
+    JS
+  end
+
   def price_plot_height
     page.document.synchronize do
       height = page.evaluate_script(

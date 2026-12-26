@@ -224,7 +224,7 @@
 
 .admin-stat-card {
   flex: 1;
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--panel-inset);
   background: var(--paper-soft);
   border-radius: var(--card-border-radius);
   box-shadow: var(--shadow-soft);
