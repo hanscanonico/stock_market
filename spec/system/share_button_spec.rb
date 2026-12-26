@@ -82,7 +82,8 @@ RSpec.describe "Share button", :js do
     find(".navbar-logo").click
     expect(page).to have_no_css(".share-button")
     page.go_back
-    expect(page).to have_share_button("Share").and have_css("#announcements", exact_text: "", wait: 0)
+    expect(page).to have_share_button("Share")
+    expect(page).to have_css("#announcements", exact_text: page.title)
     click_button "Share"
 
     expect(page).to have_css("#announcements", exact_text: "Link copied.")

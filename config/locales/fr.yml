@@ -129,6 +129,7 @@ fr:
         other: "presque %{count} ans"
 
   nav:
+    skip: "Aller au contenu"
     assets: "Actifs"
     investment_simulation: "Simulation"
     articles: "Articles"

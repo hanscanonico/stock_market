@@ -1,5 +1,6 @@
 import { Turbo } from "@hotwired/turbo-rails"
 import "controllers"
+import { announce } from "announce"
 
 // Turbo refuses a second press until the answer comes. A disabled button would lose the keyboard's focus.
 Turbo.config.forms.submitter = "aria-disabled"
@@ -17,6 +18,17 @@ document.addEventListener("turbo:render", () => {
 // Turbo's copy of a page is its body alone. After Back, <html> would keep the language of the page that was left.
 document.addEventListener("turbo:render", () => {
   if (document.body.lang) document.documentElement.lang = document.body.lang
+})
+
+let { title } = document
+
+// Screen readers read the title of a page that the browser opens, and nothing of one that Turbo puts in its place. The
+// same page comes again after a form, a refresh, or Back from one of its own anchors.
+document.addEventListener("turbo:render", () => {
+  if (document.title === title || document.documentElement.hasAttribute("data-turbo-preview")) return
+
+  title = document.title
+  announce(title)
 })
 
 const AFTER_AN_ERROR = 60 * 1000
