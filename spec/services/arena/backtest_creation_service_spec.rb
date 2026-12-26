@@ -110,6 +110,40 @@ RSpec.describe Arena::BacktestCreationService do
     end
   end
 
+  describe "the event for reaching the daily limit" do
+    let(:user) { create(:user, analytics_consented_at: 1.day.ago) }
+    let(:reported) do
+      enqueued_jobs.select { |job| job["job_class"] == "FunnelEventJob" }
+                   .map { |job| ActiveJob::Arguments.deserialize(job["arguments"]).first }
+    end
+
+    before { allow(PosthogSettings).to receive(:key).and_return("phc_test") }
+
+    it "is sent with the limit in force and the refused test", :aggregate_failures do
+      create_list(:arena_backtest, Entitlement::FREE_DAILY_BACKTESTS, user: user, status: "succeeded")
+
+      described_class.call(user: user, params: params)
+
+      expect(reported.pluck(:event)).to eq(["backtest_limit_reached"])
+      expect(reported.first[:properties].symbolize_keys)
+        .to include(limit: Entitlement::FREE_DAILY_BACKTESTS, plan: "free", strategy_key: "momentum_5d", horizon: "week")
+    end
+
+    it "is not sent for the last run allowed" do
+      create_list(:arena_backtest, Entitlement::FREE_DAILY_BACKTESTS - 1, user: user, status: "succeeded")
+
+      expect(described_class.call(user: user, params: params)).to be_persisted
+      expect(reported).to be_empty
+    end
+
+    it "is not sent for a run refused because another is in progress" do
+      described_class.call(user: user, params: params)
+
+      expect(described_class.call(user: user, params: params.merge(horizon: "two_weeks"))).not_to be_persisted
+      expect(reported).to be_empty
+    end
+  end
+
   context "with a window that cannot settle one round" do
     it "refuses it" do
       refused = described_class.call(user: user, params: params.merge(ends_on: "2025-03-07"))
