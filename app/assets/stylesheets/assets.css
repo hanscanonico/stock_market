@@ -1035,6 +1035,10 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   }
 }
 
+@media (max-width: 10.5em) {
+  .returns-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 21.25em) {
   :lang(fr) .returns-value { letter-spacing: var(--letter-spacing-tight); }
 

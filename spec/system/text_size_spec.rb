@@ -74,39 +74,71 @@ RSpec.describe "A larger text size chosen in the browser", :js do
   context "with a text twice as large" do
     before { choose_text_size(32) }
 
-    # The page itself, controls past its edge, buttons that cut their text, and titles that cut a word.
+    # The page itself, controls past its edge or their row's, boxes that cut their text, and titles that cut a word.
     def misfits
       evaluate_script(<<~JS)
         (() => {
           const { scrollWidth, clientWidth } = document.documentElement
           const titles = [...document.querySelectorAll("main :is(h1, h2, h3)")]
           titles.forEach((title) => { title.style.overflowWrap = "normal" })
-          const names = [...titles, ...document.querySelectorAll(".navbar-toggle, .date-inputs input, .btn")]
-            .filter((part) => part.getBoundingClientRect().right > clientWidth || part.scrollWidth > part.clientWidth)
+          const edge = (part) => Math.min(clientWidth, part.parentElement.getBoundingClientRect().right + 1)
+          const names = [...titles, ...document.querySelectorAll(".navbar-toggle, .date-inputs input, .home-hero-entry, .btn")]
+            .filter((part) => part.getBoundingClientRect().right > edge(part) || part.scrollWidth > part.clientWidth)
             .map((part) => part.textContent.trim() || part.className)
           return scrollWidth > clientWidth ? [`${scrollWidth - clientWidth} pixels`, ...names] : names
         })()
       JS
     end
 
-    it "keeps every page, its menu and its buttons on a phone's screen", :aggregate_failures do
-      paths = %w[/ /fr /instruments/AAPL /stock-alerts /about /articles /fr/pricing /users/sign_up]
-
-      phones.product(paths).each do |width, path|
+    def expect_to_fit(paths, widths = phones)
+      widths.product(paths).each do |width, path|
         emulate_width(width)
         visit path
-        expect([width, path, misfits]).to eq([width, path, []])
+        expect([width, page.current_path, misfits]).to eq([width, path, []])
       end
     end
 
-    it "keeps the prices of the home page whole", :aggregate_failures do
-      seed_asset_values(create(:index, symbol: "^IXIC", name: "Nasdaq"), [2.days.ago.to_date, Date.yesterday]) { { close: 25_187.15 } }
-      emulate_width(360)
-      visit root_path
+    it "keeps every page, its menu and its buttons on a phone's screen", :aggregate_failures do
+      expect_to_fit(%w[/ /fr /instruments/AAPL /compare /stock-alerts /about /articles /articles/volume-indicators-obv-mfi-cmf
+                       /support /fr/pricing /users/sign_up])
+    end
 
-      expect(page).to have_css(".market-strip-price", text: "25,187.15")
-      expect(evaluate_script("document.querySelector('.market-strip-price').getClientRects().length")).to eq(1)
-      expect(overlaps(".market-strip-item > span")).to eq(0)
+    it "keeps a member's pages and forms on the screen of the narrowest phone too", :aggregate_failures do
+      login_as(create(:user, :pro), scope: :user)
+
+      expect_to_fit(%w[/watchlist /indicator_alerts /indicator_alerts/new /price_alerts/new /alpha-arena], [390, 360, 320])
+    end
+
+    it "gives each date of the chart a line of its own", :aggregate_failures do
+      emulate_width(360)
+      visit instrument_path("AAPL")
+      open_chart_settings
+
+      expect(page).to have_css(".date-inputs input[type=date]", count: 2)
+      expect(all(".date-inputs input[type=date]").map { |date| date.rect.y }.uniq.size).to eq(2)
+    end
+
+    it "keeps the prices of the home page whole, each off the next", :aggregate_failures do
+      seed_asset_values(create(:index, symbol: "^IXIC", name: "Nasdaq"), [2.days.ago.to_date, Date.yesterday]) { { close: 125_187.15 } }
+
+      { root_path => "125,187.15", "/fr" => "125 187,15" }.to_a.product([390, 360, 320]).each do |(path, price), width|
+        emulate_width(width)
+        visit path
+
+        expect(page).to have_css(".market-strip-price", text: price, normalize_ws: true)
+        expect(lines_of(".market-strip-price")).to eq(1), "#{path} at #{width}"
+        expect(overlaps(".market-strip-item > span")).to eq(0), "#{path} at #{width}"
+      end
+    end
+
+    def lines_of(selector)
+      evaluate_script(<<~JS)
+        (() => {
+          const range = document.createRange()
+          range.selectNodeContents(document.querySelector("#{selector}"))
+          return new Set([...range.getClientRects()].map((line) => Math.round(line.top))).size
+        })()
+      JS
     end
   end
 
@@ -138,11 +170,15 @@ RSpec.describe "A larger text size chosen in the browser", :js do
   it "keeps each period's return off its neighbour", :aggregate_failures do
     weeks = (6.years.ago.to_date..Date.yesterday).step(7)
     seed_asset_values(create(:stock, symbol: "MSFT", name: "Microsoft"), weeks.to_a) { |_, i| { close: 10 + (i * 5) } }
-    emulate_width(360)
-    visit instrument_path("MSFT")
 
-    expect(page).to have_css(".returns-value", minimum: 6)
-    expect(overlaps(".returns-cell")).to eq(0)
+    { 24 => 360, 32 => 320 }.each do |size, width|
+      choose_text_size(size)
+      emulate_width(width)
+      visit instrument_path("MSFT")
+
+      expect(page).to have_css(".returns-value", minimum: 6)
+      expect(overlaps(".returns-cell")).to eq(0), "at #{width} with a text of #{size}"
+    end
   end
 
   it "keeps each rule of the plans off its values, twice as large too", :aggregate_failures do
