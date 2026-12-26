@@ -28,7 +28,7 @@
       <p class="text-xs text-muted mt-1"><%= t("saved_screeners.form.free_hint") %></p>
     <% end %>
   <% elsif current_user.pro? %>
-    <p class="text-sm text-muted"><%= t("saved_screeners.form.quota_reached", limit: Entitlement::MOST_SAVED_SCREENERS) %></p>
+    <p class="text-sm text-muted"><%= t("saved_screeners.form.quota_reached", limit: Entitlement.saved_screener_cap(current_user)) %></p>
   <% else %>
     <%= render "shared/gate_notice", type: :upgrade, message: t("gates.saved_screener_limit") %>
   <% end %>

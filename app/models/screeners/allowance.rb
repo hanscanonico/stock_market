@@ -8,9 +8,8 @@ module Screeners
     end
 
     def limit = Entitlement.daily_screener_scan_limit(@user)
-    def remaining = Entitlement.remaining(limit, used)
-
-    # A scan of today that already counts, or of a member who has no limit.
+    def remaining = limit && Entitlement.remaining(limit, used)
+    def allows?(fingerprint) = counted?(fingerprint) || used < limit
     def counted?(fingerprint) = limit.nil? || ScreenerUsage.recorded?(@user, fingerprint)
 
     # Under a lock, or scans asked at once would all find the last one left. False if there was none.
@@ -18,7 +17,7 @@ module Screeners
       return true if counted?(fingerprint)
 
       @user.with_lock do
-        next false unless Entitlement.within_limit?(limit, used)
+        next false unless used < limit
 
         ScreenerUsage.record!(@user, fingerprint)
         true
@@ -27,6 +26,6 @@ module Screeners
 
     private
 
-    def used = @user ? ScreenerUsage.used_today(@user) : 0
+    def used = ScreenerUsage.used_today(@user)
   end
 end

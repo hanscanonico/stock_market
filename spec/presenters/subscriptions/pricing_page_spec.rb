@@ -32,7 +32,7 @@ RSpec.describe Subscriptions::PricingPage do
   it "leaves out no rule on which the plans differ" do
     free = build(:user)
     pro = build(:user, plan: :pro)
-    rules = Entitlement.singleton_methods.select { |rule| Entitlement.method(rule).arity == 1 }
+    rules = Entitlement.singleton_methods.select { |rule| Entitlement.method(rule).arity == 1 && !rule.end_with?("_cap") }
 
     expect(described_class::RULES.values.flatten)
       .to match_array(rules.reject { |rule| Entitlement.public_send(rule, free) == Entitlement.public_send(rule, pro) })

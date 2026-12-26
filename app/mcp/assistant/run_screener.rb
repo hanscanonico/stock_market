@@ -67,7 +67,7 @@ module Assistant
     def results_of(screen)
       matches = farthest_first(screen)
       { matches_found: matches.size, scans_left_today: allowance.remaining,
-        note: (I18n.t("assistant.only_first", count: MOST) if matches.size > MOST),
+        note: note_beyond(MOST, matches.size),
         matches: matches.first(MOST).map { |match| row(match) } }.compact
     end
 
@@ -75,9 +75,9 @@ module Assistant
 
     def row(match)
       asset = match[:asset]
-      { symbol: asset.symbol, name: asset.processed_name, category: asset.category,
-        value: AssetFacts.figure(match[:value]), as_of: match[:bar_date], **AssetFacts.unit(asset),
-        last_close: AssetFacts.figure(asset.current_price), closed_on: asset.current_price_date }
+      figures = { category: asset.category, value: AssetFacts.figure(match[:value]), as_of: match[:bar_date],
+                  last_close: AssetFacts.figure(asset.current_price), closed_on: asset.current_price_date }
+      { **AssetFacts.named(asset), **figures }
     end
 
     def allowance = @allowance ||= Screeners::Allowance.new(user)

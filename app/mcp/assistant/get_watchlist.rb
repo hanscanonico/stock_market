@@ -11,7 +11,8 @@ module Assistant
 
     def answer
       assets = Asset.where(id: user.watchlist_items.select(:asset_id)).in_name_order
-      { total: assets.size, note: (I18n.t("assistant.only_first", count: MOST) if assets.size > MOST),
+      total = assets.count
+      { total: total, note: note_beyond(MOST, total),
         assets: facts_of(assets.first(MOST)).map(&:brief) }.compact
     end
   end

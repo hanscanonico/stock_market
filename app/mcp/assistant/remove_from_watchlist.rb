@@ -11,7 +11,7 @@ module Assistant
     def answer(symbol:)
       asset = asset_named(symbol)
       removed = user.watchlist_items.where(asset: asset).destroy_all
-      { watchlist: removed.any? ? "removed" : "was not there", symbol: asset.symbol, name: asset.processed_name }
+      { watchlist: removed.any? ? "removed" : "was not there", **AssetFacts.named(asset) }
     end
   end
 end

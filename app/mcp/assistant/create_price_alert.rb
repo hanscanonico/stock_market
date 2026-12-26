@@ -32,7 +32,7 @@ module Assistant
 
     def over_the_limit
       I18n.t("assistant.limits.alerts", count: Entitlement.active_alert_limit(user), url: pricing_url,
-                                        alerts: "#{@site}#{routes.indicator_alerts_path}")
+                                        alerts: address_of(:indicator_alerts_path))
     end
   end
 end

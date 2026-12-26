@@ -21,8 +21,9 @@ module Assistant
       first = from ? date(from) : last - USUAL
       return too_old if last < oldest
 
-      { symbol: asset.symbol, name: asset.processed_name, **AssetFacts.unit(asset), from: [first, oldest].max, to: last,
-        note: (too_old if first < oldest), closes: closes(asset, [first, oldest].max, last) }.compact
+      start = [first, oldest].max
+      history = { from: start, to: last, note: (too_old if first < oldest), closes: closes(asset, start, last) }
+      { **AssetFacts.named(asset), **history.compact }
     end
 
     private

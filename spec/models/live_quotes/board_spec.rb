@@ -202,6 +202,17 @@ RSpec.describe LiveQuotes::Board do
       expect(asked.last).to eq(%w[AAPL MSFT])
     end
 
+    it "says which quotes a job is still to bring", :aggregate_failures do
+      described_class.ask_for(%w[AAPL MSFT])
+      publish(live_quote("AAPL"))
+      expect([%w[AAPL], %w[AAPL MSFT], []].map { |symbols| described_class.on_its_way?(symbols) }).to eq([false, true, false])
+
+      described_class.put_off(%w[AAPL MSFT])
+      expect(described_class).not_to be_on_its_way(%w[MSFT])
+      described_class.ask_for(%w[MSFT])
+      expect(asked).to eq([%w[AAPL MSFT]])
+    end
+
     it "asks again after ten seconds without an answer" do
       described_class.ask_for(%w[AAPL])
       travel(11.seconds) { described_class.ask_for(%w[AAPL]) }

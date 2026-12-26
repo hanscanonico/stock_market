@@ -49,7 +49,12 @@ module Arena
       limit = Entitlement.arena_agent_limit(current_user)
       return redirect_to new_subscription_path, alert: t("gates.arena_agent_limit", count: limit) if limit
 
-      redirect_to arena_agents_path, alert: t("arena.agents.flash.limit", count: Entitlement::MOST_ARENA_AGENTS)
+      redirect_to arena_agents_path, alert: full_account_message
+    end
+
+    def full_account_message
+      most = Entitlement.arena_agent_cap(current_user)
+      Arena::Agent.new.errors.generate_message(:base, :agent_limit_reached, count: most)
     end
 
     def agent_form(agent = nil)

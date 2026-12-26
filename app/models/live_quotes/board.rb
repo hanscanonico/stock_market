@@ -51,6 +51,14 @@ module LiveQuotes
         symbols.any? && enabled? && !paused? && answers_to(symbols).values.count("unknown") < symbols.size
       end
 
+      # Whether a job is still to bring one of these quotes.
+      def on_its_way?(symbols) = symbols.any? && answers_to(symbols).value?("asked")
+
+      # Nobody waits for these any more. They aren't asked for again at once either.
+      def put_off(symbols)
+        mark(answers_to(symbols).select { |_, answer| answer == "asked" }.keys, "put off", ASKED_FOR)
+      end
+
       def pause(duration) = Rails.cache.write("live_quotes/paused", true, expires_in: duration)
 
       # The imports, and the Arena's trades after them, need the same source more than the pages do.
@@ -82,7 +90,7 @@ module LiveQuotes
         Rails.cache.write_multi(symbols.to_h { |symbol| [asked_key(symbol), kept] })
       end
 
-      # { symbol => "asked" or "unknown" }
+      # { symbol => "asked", "put off" or "unknown" }
       def answers_to(symbols)
         keys = symbols.index_by { |symbol| asked_key(symbol) }
         read_kept(keys.keys).transform_keys(keys)

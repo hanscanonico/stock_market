@@ -39,7 +39,7 @@ places, and each quota in two (STO-20).
 - A rule on which the plans differ is also a line of the pricing page: it gets a place in
   `Subscriptions::PricingPage::RULES` and a `subscriptions.new.rules.<name>` text in each language.
   `pricing_page_spec` fails until it has them.
-- The daily screener scan allowance has no ability: `ScreenerTracking` reads its limit from `Entitlement`
+- The daily screener scan allowance has no ability: `Screeners::Allowance` reads its limit from `Entitlement`
   and counts the day's `ScreenerUsage` itself, because a scan already run that day does not count again.
 - Downgraded users keep `notify: true` on their saved screens. The daily job asks
   `Entitlement.notify_saved_screener?` at send time, so they get no email.

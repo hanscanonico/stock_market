@@ -30,8 +30,6 @@
 .snippet code {
   flex: 1;
   min-width: 0;
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -51,5 +49,3 @@
   padding: var(--space-3) 0;
   border-top: var(--border-width-1) solid var(--line);
 }
-
-.token-list strong { display: block; }

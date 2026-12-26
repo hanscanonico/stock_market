@@ -37,8 +37,7 @@ module Assistant
       pairs = asked.flat_map { |indicator| indicator.specs.values }.uniq.map { |spec| [spec, asset] }
       readings = Indicators::ConditionEvaluationService.readings(pairs).transform_keys(&:first)
 
-      { symbol: asset.symbol, name: asset.processed_name, **AssetFacts.unit(asset),
-        indicators: asked.map { |indicator| row(indicator, readings) } }
+      { **AssetFacts.named(asset), indicators: asked.map { |indicator| row(indicator, readings) } }
     end
 
     private

@@ -18,7 +18,7 @@ module Assistant
       assets = found.values.compact.uniq
       return { assets: facts_of(assets).map(&:full), unknown_symbols: missing.presence }.compact if assets.many?
 
-      raise NotFound, missing.any? ? unknown(missing.first.delete("\0")) : I18n.t("assistant.one_asset")
+      raise NotFound, missing.any? ? unknown(missing.first) : I18n.t("assistant.one_asset")
     end
   end
 end

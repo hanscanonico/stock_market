@@ -83,6 +83,15 @@ RSpec.describe "The watchlist and the price alerts through MCP" do
                "delete it at http://www.example.com/indicator_alerts. Pro has no limit: http://www.example.com/pricing")
     end
 
+    it "leads a French user to the pages in French, and to those with one address" do
+      user.update!(locale: "fr")
+      create(:indicator_alert, user: user, asset: apple)
+      refused = call_tool("create_price_alert", token: token, symbol: "AAPL", price: 300)
+
+      expect(refused["content"].sole["text"])
+        .to include("http://www.example.com/indicator_alerts", "http://www.example.com/fr/pricing")
+    end
+
     it "sets as many as they like for a Pro user" do
       user.update!(plan: "pro")
       3.times { |index| ask("create_price_alert", symbol: "AAPL", price: 300 + index) }

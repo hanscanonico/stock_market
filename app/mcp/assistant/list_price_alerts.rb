@@ -11,7 +11,8 @@ module Assistant
 
     def answer
       alerts = user.price_alerts.includes(:asset).newest_first
-      { total: alerts.size, note: (I18n.t("assistant.only_first", count: MOST) if alerts.size > MOST),
+      total = alerts.count
+      { total: total, note: note_beyond(MOST, total),
         active_alerts: { used: Entitlement.active_alerts(user), limit: Entitlement.active_alert_limit(user),
                          counts: "price and indicator alerts" }.compact,
         alerts: alerts.first(MOST).map { |alert| row(alert) } }.compact
@@ -21,15 +22,9 @@ module Assistant
 
     def row(alert)
       AlertFacts.of(alert).merge(
-        status: status_of(alert), set_on: alert.created_at.to_date,
+        status: alert.status, set_on: alert.created_at.to_date,
         reached_on: alert.reached_on, reached_price: AssetFacts.figure(alert.reached_price)
       ).compact
-    end
-
-    def status_of(alert)
-      return "reached" if alert.reached?
-
-      alert.active? ? "active" : "paused"
     end
   end
 end

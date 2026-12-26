@@ -17,7 +17,6 @@ RSpec.describe "Assets asked for through MCP" do
   def give_closes(asset, days: 420)
     dates = ((Date.new(2026, 12, 22) - days)..Date.new(2026, 12, 22)).select(&:on_weekday?)
     seed_asset_values(asset, dates) { |_date, index| { close: 341 - (dates.size - 1 - index) } }
-    asset.refresh_price_cache!
   end
 
   describe "search_assets" do
@@ -56,11 +55,17 @@ RSpec.describe "Assets asked for through MCP" do
     it "speaks of points for a rate, which has no currency", :aggregate_failures do
       rate = create(:interest_rate, symbol: "^TNX")
       seed_asset_values(rate, [Date.new(2026, 12, 21), Date.new(2026, 12, 22)]) { |_date, index| { close: 4.1 + (index / 10.0) } }
-      rate.refresh_price_cache!
       asset = ask("get_asset", symbol: "^TNX")
 
       expect(asset).to include("unit" => "percent", "price" => 4.2, "change_points" => 0.1)
       expect(asset.keys).not_to include("currency", "change_percent")
+    end
+
+    it "says how much of a commodity its price buys" do
+      copper = create(:commodity, symbol: "HG=F", currency: "USD")
+      give_closes(copper, days: 3)
+
+      expect(ask("get_asset", symbol: "HG=F")).to include("currency" => "USD", "per" => "pound")
     end
 
     context "with current quotes" do
@@ -80,6 +85,15 @@ RSpec.describe "Assets asked for through MCP" do
 
         expect(ask("get_asset", symbol: "AAPL")).to include("price" => 341.0, "as_of" => "2026-12-22")
         expect(enqueued_jobs.map { |job| [job["job_class"], job["arguments"].first] }).to eq([["RefreshLiveQuotesJob", ["AAPL"]]])
+      end
+
+      it "asks for one without waiting, for an answer that isn't about the price", :aggregate_failures do
+        allow(LiveQuotes::Board).to receive(:on_its_way?).and_call_original
+        ask("search_assets", query: "apple")
+        ask("add_to_watchlist", symbol: "AAPL")
+
+        expect(LiveQuotes::Board).not_to have_received(:on_its_way?)
+        expect(enqueued_jobs.sole["arguments"].first).to eq(%w[AAPL])
       end
     end
   end

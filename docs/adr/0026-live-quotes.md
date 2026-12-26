@@ -43,7 +43,8 @@ many requests could get the server refused.
   The page then asks again every second until they are there. If this first request fails, the page is served
   all the same.
 - **An AI assistant's question has its prices asked for too** (ADR 0035). Nothing refreshes its answer, so the tool waits
-  for them, up to 2.5 seconds (`Assistant::NewestPrices`). The limits below cover those requests as well.
+  for them, up to 2.5 seconds (`Assistant::NewestPrices`), and no longer once the job has given up. An answer that isn't
+  about the price doesn't wait. The limits below cover those requests as well.
 - **Crawlers never have a price fetched.** They would use up the requests: on December 24 one of them opened a
   hundred instruments in two minutes, with a browser's headers. They are told apart by the name they give
   (`CrawlerDetection`). Those that run a page's scripts get an empty answer, and the page keeps the prices it was

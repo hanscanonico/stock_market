@@ -39,15 +39,19 @@ module Assistant
 
     attr_reader :user
 
-    def facts_of(assets)
-      NewestPrices.of(assets).map do |live|
-        AssetFacts.new(live, page: address_of(routes.instrument_path(symbol: live.asset.symbol)))
+    # Without +wait+, for an answer that isn't about the price.
+    def facts_of(assets, wait: true)
+      NewestPrices.of(assets, wait: wait).map do |live|
+        AssetFacts.new(live, page: address_of(:instrument_path, symbol: live.asset.symbol))
       end
     end
 
-    def pricing_url = address_of(routes.new_subscription_path)
+    def note_beyond(most, total) = (I18n.t("assistant.only_first", count: most) if total > most)
 
-    def address_of(path) = "#{@site}#{LocalizedPath.for(path, I18n.locale)}"
-    def routes = Rails.application.routes.url_helpers
+    def pricing_url = address_of(:new_subscription_path)
+
+    def address_of(page, **)
+      "#{@site}#{Rails.application.routes.url_helpers.public_send(page, **, **LocalizedPath.url_options)}"
+    end
   end
 end

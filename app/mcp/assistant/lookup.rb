@@ -11,16 +11,20 @@ module Assistant
     private
 
     def asset_named(typed)
-      asset_with(typed) || raise(NotFound, unknown(typed.delete("\0")))
+      asset_with(typed) || raise(NotFound, unknown(typed))
     end
 
     def asset_with(typed)
-      symbol = typed.delete("\0").strip
+      symbol = clean(typed)
       Asset.find_by_symbol(symbol) || Asset.find_by_symbol(SymbolsNames::Successors.current(symbol)) ||
         Asset.spelled_otherwise(symbol)
     end
 
-    def unknown(symbol)
+    # PostgreSQL refuses a null character.
+    def clean(typed) = typed.delete("\0").strip
+
+    def unknown(typed)
+      symbol = clean(typed)
       closest = Assets::QuickSearch.new(symbol).assets.first(SUGGESTIONS)
       return I18n.t("assistant.unknown_symbol.alone", symbol: symbol) if closest.empty?
 

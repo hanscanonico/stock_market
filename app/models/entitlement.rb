@@ -43,8 +43,11 @@ module Entitlement
     [user.indicator_alerts, user.price_alerts].sum { it.active.where(asset: Asset.still_quoted).count }
   end
 
+  # The limit of the plan, or fair use where it has none.
+  def saved_screener_cap(user) = saved_screener_limit(user) || MOST_SAVED_SCREENERS
+
   def saved_screener_quota_left?(user)
-    within_limit?(saved_screener_limit(user) || MOST_SAVED_SCREENERS, user.saved_screeners.count)
+    user.saved_screeners.count < saved_screener_cap(user)
   end
 
   def notify_saved_screener?(user) = pro?(user)
@@ -53,8 +56,10 @@ module Entitlement
     pro?(user) ? nil : FREE_ARENA_AGENTS
   end
 
+  def arena_agent_cap(user) = arena_agent_limit(user) || MOST_ARENA_AGENTS
+
   def arena_agent_quota_left?(user)
-    within_limit?(arena_agent_limit(user) || MOST_ARENA_AGENTS, user.arena_agents.count)
+    user.arena_agents.count < arena_agent_cap(user)
   end
 
   def arena_follow_limit(user)

@@ -13,8 +13,8 @@ module Assistant
     annotations(**READS)
 
     def answer(query:)
-      search = Assets::QuickSearch.new(query.delete("\0"))
-      found = facts_of(search.assets).map(&:brief)
+      search = Assets::QuickSearch.new(clean(query))
+      found = facts_of(search.assets, wait: false).map(&:brief)
       search.guessed? ? { assets: [], did_you_mean: found } : { assets: found }
     end
   end

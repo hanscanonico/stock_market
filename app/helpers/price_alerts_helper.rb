@@ -24,9 +24,7 @@ module PriceAlertsHelper
   end
 
   def price_alert_status(alert)
-    return t("price_alerts.reached") if alert.reached?
-
-    alert.active? ? t("alerts.status.active") : t("alerts.status.paused")
+    alert.reached? ? t("price_alerts.reached") : t("alerts.status.#{alert.status}")
   end
 
   def price_alert_levels(live)

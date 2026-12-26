@@ -9,6 +9,11 @@ module ApplicationHelper
     "DKK" => "kr", "NZD" => "NZ$", "PLN" => "zł", "CNY" => "CN¥"
   }.freeze
 
+  # French writes the first of a month "1er".
+  def written_date(date, format: :session)
+    l(date, format: format).sub(/\A1 /, "1er ")
+  end
+
   def alerts_nav_path = user_signed_in? ? indicator_alerts_path : stock_alerts_path
 
   def nav_link_to(label, path, active:, **)

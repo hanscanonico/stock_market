@@ -18,7 +18,7 @@
         <% @page.tokens.each do |token| %>
           <li>
             <div>
-              <strong><%= token.name %></strong>
+              <strong class="block"><%= token.name %></strong>
               <span class="text-sm text-muted"><%= access_token_dates(token) %></span>
             </div>
             <%= button_to t("access_tokens.tokens.revoke"), users_access_token_path(token), method: :delete,

@@ -1019,7 +1019,6 @@ en:
         deleted: "Agent deleted."
         emails_on: "We'll email you each time this agent trades."
         emails_off: "No more emails for this agent."
-        limit: "You already run %{count} agents, as many as an account can have. Delete one to make room."
     backtests:
       back: "← My backtests"
       hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and prices adjusted for splits and dividends. Companies that went bust are missing, which makes past results look better than they would have been. Past performance does not predict future returns."

@@ -11,7 +11,8 @@ module Assistant
     def answer(symbol:)
       asset = asset_named(symbol)
       item = Watchlists::AddService.call(user: user, asset: asset)
-      { watchlist: item.previously_new_record? ? "added" : "already there", asset: facts_of([asset]).sole.brief }
+      { watchlist: item.previously_new_record? ? "added" : "already there",
+        asset: facts_of([asset], wait: false).sole.brief }
     end
   end
 end

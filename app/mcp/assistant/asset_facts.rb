@@ -3,11 +3,13 @@
 module Assistant
   # What an answer says of an asset, from its LiveQuotes::InstrumentPrice. Every figure has its date or time.
   class AssetFacts
-    # What the value of an asset is counted in, if not in a currency.
     UNITS = { "interest_rate" => "percent", "index" => "points" }.freeze
 
-    def self.unit(asset)
-      UNITS.key?(asset.category) ? { unit: UNITS[asset.category] } : { currency: asset.currency_or_usd }
+    # Which asset the figures beside it are of, and what they are counted in.
+    def self.named(asset)
+      unit = UNITS[asset.category]
+      { symbol: asset.symbol, name: asset.processed_name, unit: unit, currency: (asset.currency_or_usd unless unit),
+        per: asset.unit&.tr("_", " ") }.compact
     end
 
     # Prices under a cent keep the digits that say something.
@@ -20,9 +22,9 @@ module Assistant
     end
 
     def brief
-      { symbol: @asset.symbol, name: @asset.processed_name, category: @asset.category, **self.class.unit(@asset),
-        price: self.class.figure(@live.price), price_is: price_is, as_of: as_of, **change(@live.change),
-        no_longer_quoted: @asset.retired? || nil, page: @page }.compact
+      figures = { category: @asset.category, price: self.class.figure(@live.price), price_is: price_is, as_of: as_of,
+                  **change(@live.change), no_longer_quoted: @asset.retired? || nil, page: @page }
+      { **self.class.named(@asset), **figures }.compact
     end
 
     def full = { **brief, one_year_range: one_year_range, returns: returns }.compact
