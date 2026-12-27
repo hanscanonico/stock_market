@@ -7,7 +7,7 @@ module Admin
     def index
       builder = Admin::AssetsIndexBuilderService.call(
         category_filter: params[:category],
-        search_query: params[:search]
+        search_query: params.permit(:search)[:search]
       )
 
       @pagy, @symbols = pagy(builder.symbols)
