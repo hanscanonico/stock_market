@@ -13,6 +13,7 @@ module Users
 
     def after_signed_in(user)
       set_flash_message(:notice, :success, kind: KIND) if is_navigational_format?
+      user.remember_me = true
       sign_in_and_redirect user, event: :authentication
     end
 
