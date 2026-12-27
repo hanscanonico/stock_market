@@ -40,7 +40,7 @@ done
 
 names=()
 pids=()
-# rspec closes its browsers as it ends. One that hangs is killed after its browsers, which would outlive it.
+# rspec closes its browsers as it ends. One that hangs is killed after them, as they would outlive it.
 stop() {
   trap '' INT TERM HUP
   echo "Stopping."
@@ -51,7 +51,9 @@ stop() {
   done
   for pid in "${pids[@]}"; do
     kill -0 "$pid" 2> /dev/null || continue
-    pkill -TERM -P "$pid"
+    drivers=$(pgrep -P "$pid" | paste -sd, -)
+    [[ -n "$drivers" ]] && pkill -KILL -P "$drivers"
+    pkill -KILL -P "$pid"
     kill -KILL "$pid"
   done
   exit 130
