@@ -18,10 +18,12 @@
   height: var(--navbar-height);
 }
 
-/* Over the logo, once the keyboard is on it. */
+/* Over the header, once the keyboard is on it. */
 .skip-link {
-  position: absolute;
-  z-index: 1;
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-4);
+  z-index: calc(var(--z-fixed) + 1);
 }
 
 .skip-link:not(:focus) { transform: translateY(-300%); }

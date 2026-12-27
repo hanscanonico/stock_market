@@ -1,4 +1,4 @@
-<% set_seo(title: t("seo.pricing.title"), description: t("seo.pricing.description"), canonical: new_subscription_url) %>
+<% set_seo(title: t("seo.pricing.title"), description: t("seo.pricing.description", price: ProPrice::LAUNCH), canonical: new_subscription_url) %>
 
 <div class="pricing-page">
   <div class="pricing-plans">
@@ -9,7 +9,7 @@
 
     <section class="pricing-plan">
       <h2><%= t("subscriptions.new.free") %></h2>
-      <p class="pricing-price"><%= format_asset_price(0, @page.currency, precision: 0) %><span><%= t("subscriptions.new.per_month") %></span></p>
+      <p class="pricing-price"><%= monthly_price(0) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <% if user_signed_in? %>
         <p class="pricing-plan-note"><%= t("subscriptions.new.current_plan") %></p>
       <% else %>
@@ -18,11 +18,15 @@
     </section>
 
     <section class="pricing-plan pricing-plan-pro">
-      <h2><%= t("subscriptions.new.pro") %></h2>
-      <p class="pricing-price"><%= format_asset_price(@page.pro_price, @page.currency, precision: 0) %><span><%= t("subscriptions.new.per_month") %></span></p>
+      <h2><%= t("subscriptions.new.pro") %> <span class="badge badge-warning"><%= t("subscriptions.new.launch_price") %></span></h2>
+      <p class="pricing-price">
+        <s><span class="visually-hidden"><%= t("subscriptions.new.old_price") %></span> <%= monthly_price(ProPrice::REGULAR) %></s>
+        <span class="visually-hidden"><%= t("subscriptions.new.current_price") %></span>
+        <%= monthly_price(ProPrice::LAUNCH) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
+      <p class="pricing-plan-note"><%= t("subscriptions.new.price_kept") %></p>
       <p class="pricing-plan-note"><%= t("subscriptions.new.billing") %></p>
     </section>
   </div>

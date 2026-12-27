@@ -2,10 +2,6 @@
 
 module Subscriptions
   class PricingPage
-    # What the Stripe price behind price_id_monthly charges.
-    PRO_MONTHLY_PRICE = 9
-    CURRENCY = "EUR"
-
     # What Entitlement answers differently for each plan: a quota (nil without limit), or whether the plan has it.
     RULES = {
       alerts: %i[active_alert_limit],
@@ -30,10 +26,6 @@ module Subscriptions
       free, pro = %i[free pro].map { |plan| Entitlement.public_send(rule, User.new(plan: plan)) }
       Row.new(name: rule.to_s.delete_suffix("?"), free: free, pro: pro, fair_use: FAIR_USE.include?(rule))
     end
-
-    def pro_price = PRO_MONTHLY_PRICE
-
-    def currency = CURRENCY
 
     def instrument_count = Asset.still_quoted.count
 

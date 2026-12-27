@@ -1,0 +1,31 @@
+.offer-bar {
+  display: flex;
+  align-items: center;
+  background: var(--premium-tint);
+  border-bottom: var(--border-width-1) solid var(--line);
+  color: var(--ink);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+}
+
+.offer-bar-link {
+  flex: 1;
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  color: inherit;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.offer-bar-action {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.offer-bar-close {
+  align-self: stretch;
+  min-width: var(--space-10);
+  font-size: var(--font-size-lg);
+  text-align: center;
+}

@@ -14,8 +14,8 @@ RSpec.describe "Subscriptions" do
       before { sign_out :user }
 
       it "shows both plans and the price, in either language, open to search engines" do
-        { "/pricing" => ["€0/month", "€9/month", "Create a free account"],
-          "/fr/pricing" => ["0 €/mois", "9 €/mois", "Créer un compte gratuit"] }.each do |path, texts|
+        { "/pricing" => ["€0/month", "Launch price", "€5/month", "You keep this price for as long as you stay subscribed.", "Create a free account"],
+          "/fr/pricing" => ["0 €/mois", "Prix de lancement", "5 €/mois", "Vous gardez ce prix tant que dure votre abonnement.", "Créer un compte gratuit"] }.each do |path, texts|
           get path
 
           expect(response).to have_http_status(:ok)
@@ -26,11 +26,21 @@ RSpec.describe "Subscriptions" do
       end
 
       it "tells search engines the price of the page", :aggregate_failures do
-        { "/pricing" => "Pro for €9 a month", "/fr/pricing" => "Pro pour 9 € par mois" }.each do |path, price|
+        { "/pricing" => "Pro for €5 a month", "/fr/pricing" => "Pro pour 5 € par mois" }.each do |path, price|
           get path
 
-          expect(price).to include(Subscriptions::PricingPage::PRO_MONTHLY_PRICE.to_s)
           expect(response.parsed_body.at_css("meta[name=description]")["content"].tr("\u00a0", " ")).to include(price)
+        end
+      end
+
+      it "crosses out the regular price, and names both prices to a screen reader", :aggregate_failures do
+        { "/pricing" => ["Old price: €9", "Current price: €5/month"],
+          "/fr/pricing" => ["Ancien prix : 9 €", "Prix actuel : 5 €/mois"] }.each do |path, (old, current)|
+          get path
+          price = response.parsed_body.at_css(".pricing-plan-pro .pricing-price")
+
+          expect(price.at_css("s").text.tr("\u00a0", " ").squish).to eq(old)
+          expect(price.text.tr("\u00a0", " ").squish).to eq("#{old} #{current}")
         end
       end
 
@@ -129,6 +139,16 @@ RSpec.describe "Subscriptions" do
           post subscription_path
           expect(response).to redirect_to("https://checkout.stripe.com/pay/cs_test_123")
           expect(Stripe::Checkout::Session).to have_received(:create)
+        end
+
+        it "takes the launch coupon off the regular price" do
+          allow(Rails.application.credentials).to receive(:stripe).and_return(price_id_monthly: "price_nine_euros")
+          allow(Stripe::Checkout::Session).to receive(:create).and_return(double(url: "https://checkout.stripe.com/x"))
+
+          post subscription_path
+
+          expect(Stripe::Checkout::Session).to have_received(:create)
+            .with(hash_including(line_items: [{ price: "price_nine_euros", quantity: 1 }], discounts: [{ coupon: "launch-price" }]))
         end
 
         it "pre-fills the checkout with the account email" do

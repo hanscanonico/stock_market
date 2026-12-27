@@ -1,0 +1,7 @@
+<aside class="offer-bar" aria-label="<%= t("launch_offer.label") %>" data-controller="launch-offer">
+  <%= paywall_link_to class: "offer-bar-link" do %>
+    <%= t("launch_offer.text", price: ProPrice::LAUNCH, regular_price: ProPrice::REGULAR) %>
+    <span class="offer-bar-action"><%= t("launch_offer.link") %></span>
+  <% end %>
+  <button type="button" class="offer-bar-close btn-bare" data-action="launch-offer#close" aria-label="<%= t("launch_offer.close") %>">&times;</button>
+</aside>

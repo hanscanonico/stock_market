@@ -1,0 +1,106 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Launch offer" do
+  def bar = response.parsed_body.at_css(".offer-bar")
+  def words(node) = node.text.tr("\u00a0", " ").squish
+
+  describe "the bar" do
+    it "tells a visitor the price in their language, and leads to the plans", :aggregate_failures do
+      { "/support" => ["Launch price: Pro for €5 a month instead of €9. See the plans", "/pricing"],
+        "/fr/support" => ["Prix de lancement : Pro à 5 € par mois au lieu de 9 €. Voir les plans", "/fr/pricing"] }
+        .each do |path, (text, plans)|
+        get path
+        link = bar.at_css("a")
+
+        expect(words(link)).to eq(text)
+        expect(link["href"]).to eq(plans)
+        expect(link["data-turbo-prefetch"]).to eq("false")
+      end
+    end
+
+    it "comes after the way to skip the header" do
+      get support_path
+
+      expect(response.parsed_body.at_css("body a").text).to eq("Skip to content")
+    end
+
+    it "shows to a free user, on their account page too", :aggregate_failures do
+      sign_in create(:user)
+
+      [support_path, edit_user_registration_path].each do |path|
+        get path
+        expect(bar).to be_present, path
+      end
+    end
+
+    it "is not for a Pro user" do
+      sign_in create(:user, :pro)
+      get support_path
+
+      expect(response).to have_http_status(:ok)
+      expect(bar).to be_nil
+    end
+
+    it "stays away from the pricing, sign-in and sign-up pages", :aggregate_failures do
+      [new_subscription_path, new_user_session_path, new_user_registration_path].each do |path|
+        get path
+
+        expect(response).to have_http_status(:ok)
+        expect(bar).to be_nil, path
+      end
+    end
+
+    it "stays away from a sign-in or sign-up form that comes back with its errors", :aggregate_failures do
+      { user_session_path => { email: "nobody@example.com", password: "wrong" },
+        user_registration_path => { email: "not an address", password: "short" } }.each do |path, user|
+        post path, params: { user: user, form_stamp: SignupBotTrap.stamp(now: 1.minute.ago) }
+
+        expect(response).to have_http_status(:unprocessable_content)
+        expect(bar).to be_nil, path
+      end
+    end
+
+    it "stays away from the pages that follow the checkout", :aggregate_failures do
+      sign_in create(:user)
+
+      [success_subscription_path, cancel_subscription_path].each do |path|
+        get path
+
+        expect(response).to have_http_status(:ok)
+        expect(bar).to be_nil, path
+      end
+    end
+
+    it "stays closed for the browser that closed it" do
+      cookies[LaunchOfferHelper::CLOSED_COOKIE] = "1"
+      get support_path
+
+      expect(bar).to be_nil
+    end
+  end
+
+  describe "the links to Pro" do
+    before { sign_in user }
+
+    let(:user) { create(:user) }
+
+    it "name the price in the account menu and on the account page", :aggregate_failures do
+      { nil => "Upgrade to Pro for €5/month", "fr" => "Passer à Pro pour 5 €/mois" }.each do |locale, text|
+        user.update!(locale: locale || "en")
+        get edit_user_registration_path
+
+        expect(words(response.parsed_body.at_css(".btn-upgrade"))).to eq("✦ #{text}")
+        expect(words(response.parsed_body.at_css("main a[href$='/pricing']"))).to eq(text)
+      end
+    end
+
+    it "name the price where a free limit is reached" do
+      create(:indicator_alert, user: user)
+      get new_price_alert_path
+
+      expect(words(response.parsed_body.at_css(".gate-notice a[href='/pricing']"))).to eq("Upgrade to Pro for €5/month")
+    end
+  end
+end

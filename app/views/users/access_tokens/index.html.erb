@@ -88,7 +88,7 @@
   <%= render layout: "shared/section_row", locals: { title: t("access_tokens.limits.title") } do %>
     <% if @page.daily_limit %>
       <p><%= t("access_tokens.limits.free", count: @page.calls_today, limit: @page.daily_limit) %></p>
-      <%= paywall_link_to t("gates.upgrade_link"), class: "btn btn-primary btn-sm" %>
+      <%= paywall_link_to upgrade_text, class: "btn btn-primary btn-sm" %>
     <% else %>
       <p><%= t("access_tokens.limits.pro", pace: @page.pace) %></p>
     <% end %>

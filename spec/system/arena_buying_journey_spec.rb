@@ -78,7 +78,7 @@ RSpec.describe "A stranger buying Pro through the Alpha Arena" do
     start_agent("First of mine")
 
     visit arena_agents_path
-    click_link I18n.t("gates.upgrade_link"), match: :first
+    click_link "Upgrade to Pro for €5/month", match: :first
     expect(page).to have_current_path(new_subscription_path)
     subscribe
 

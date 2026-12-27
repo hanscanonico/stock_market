@@ -23,6 +23,7 @@ RSpec.describe "llms.txt" do
     get "/llms.txt"
 
     expect(response.body).not_to match(/translation missing/i)
+    expect(response.body).to include("Pro for €5 a month")
   end
 
   it "links the main public sections on the production host" do

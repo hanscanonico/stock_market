@@ -9,6 +9,8 @@ module SubscriptionsHelper
     link_to(name, new_subscription_path, options)
   end
 
+  def monthly_price(amount) = format_asset_price(amount, ProPrice::CURRENCY, precision: 0)
+
   PLAN_RULE_PAGES = {
     alerts: :stock_alerts_path, screener: :screeners_path, assistants: :ai_assistants_path,
     arena: :alpha_arena_path, backtests: :new_arena_backtest_path

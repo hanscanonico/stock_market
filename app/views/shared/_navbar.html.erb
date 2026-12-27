@@ -2,7 +2,6 @@
      data-action="keydown.esc@document->nav-menu#dismiss click@document->nav-menu#closeOutside turbo:before-cache@document->nav-menu#close pagehide@window->nav-menu#close">
   <header class="navbar-bar">
     <div class="navbar-container container">
-      <%= link_to t("nav.skip"), "#main", class: "skip-link btn btn-primary", data: { turbo: false } %>
       <%= link_to root_path, class: "navbar-logo wordmark" do %>
         <span class="navbar-logo-text">Vantage<span class="wordmark-accent">Ledger</span></span>
       <% end %>
@@ -29,7 +28,7 @@
               <% unless current_user.pro? %>
                 <div class="px-4 pt-3 pb-1">
                   <%= paywall_link_to class: "btn btn-upgrade btn-sm", data: { turbo_frame: "_top" } do %>
-                    ✦ <%= t("nav.upgrade") %>
+                    ✦ <%= upgrade_text %>
                   <% end %>
                 </div>
               <% end %>

@@ -26,6 +26,7 @@ class SubscriptionsController < ApplicationController
       mode: "subscription",
       client_reference_id: current_user.id.to_s,
       line_items: [{ price: Rails.application.credentials.stripe&.dig(:price_id_monthly), quantity: 1 }],
+      discounts: [{ coupon: ProPrice::COUPON }],
       success_url: success_subscription_url,
       cancel_url: cancel_subscription_url,
       **checkout_customer

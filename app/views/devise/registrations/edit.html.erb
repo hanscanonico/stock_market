@@ -27,7 +27,7 @@
       <%= render "devise/registrations/billing_button" %>
     <% else %>
       <p><%= t("devise.registrations.edit.subscription_free") %></p>
-      <%= paywall_link_to t("gates.upgrade_link"), class: "btn btn-primary btn-sm" %>
+      <%= paywall_link_to upgrade_text, class: "btn btn-primary btn-sm" %>
     <% end %>
   <% end %>
 
