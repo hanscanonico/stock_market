@@ -43,6 +43,43 @@ RSpec.describe Articles::DrawdownsService do
     expect(episodes(threshold: 30).size).to eq(1)
   end
 
+  describe "the lowest day of each month" do
+    let(:closes) do
+      { Date.new(2019, 11, 29) => 100.0, Date.new(2019, 12, 2) => 90.0, Date.new(2019, 12, 9) => 130.0,
+        Date.new(2019, 12, 30) => 104.0, Date.new(2020, 1, 2) => 91.0, Date.new(2020, 1, 10) => 143.0 }
+    end
+
+    it "is the one the furthest below the record of its day, not the one with the lowest close, until the fall is over" do
+      expect(described_class.call(symbol: "^TEST", since: nil).lowest_months)
+        .to eq([[Date.new(2019, 11, 29), 0.0], [Date.new(2019, 12, 30), -20.0], [Date.new(2020, 1, 2), -30.0],
+                [Date.new(2020, 1, 10), 0.0]])
+    end
+
+    context "with two falls in one month" do
+      let(:closes) do
+        { Date.new(2020, 1, 2) => 100.0, Date.new(2020, 1, 3) => 50.0, Date.new(2020, 1, 6) => 100.0,
+          Date.new(2020, 1, 7) => 75.0, Date.new(2020, 1, 8) => 90.0 }
+      end
+
+      it "gives the lowest day of each" do
+        expect(described_class.call(symbol: "^TEST", since: nil, from_first_close: true).lowest_months)
+          .to eq([[Date.new(2020, 1, 3), -50.0], [Date.new(2020, 1, 7), -25.0]])
+      end
+    end
+
+    context "with a hole in the history" do
+      let(:closes) do
+        { Date.new(2018, 12, 3) => 400.0, Date.new(2018, 12, 4) => 200.0, Date.new(2019, 12, 2) => 100.0,
+          Date.new(2019, 12, 3) => 120.0, Date.new(2019, 12, 4) => 90.0 }
+      end
+
+      it "counts from the records of the same side, and keeps the same month of two years apart" do
+        expect(described_class.call(symbol: "^TEST", since: nil).lowest_months)
+          .to eq([[Date.new(2018, 12, 4), -50.0], [Date.new(2019, 12, 4), -25.0]])
+      end
+    end
+  end
+
   context "with a fall that starts at the first close" do
     let(:closes) { { Date.new(2020, 1, 2) => 100.0, Date.new(2020, 1, 3) => 60.0, Date.new(2020, 1, 6) => 110.0, Date.new(2020, 1, 7) => 88.0 } }
 

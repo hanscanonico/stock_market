@@ -7,6 +7,7 @@
   <%= t("bear_markets.headline", name: index.name, rises: index.headline.rises, count: index.headline.total,
                                  usual: article_percent(index.headline.usual_rise_share, signed: false, precision: 0)) %>
 </p>
+<%= render "shared/below_high_chart", chart: index.chart, name: index.name, high: "high" %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("bear_markets.table", name: index.name) %>">
   <table class="period-table">
     <thead>

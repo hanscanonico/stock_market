@@ -93,7 +93,7 @@ RSpec.describe "Worst fall of each year" do
     accept_cookie_consent
     visit "/intra-year-declines"
 
-    expect(find(".column-chart-names").text.split).to eq(%w[2000 2010 2020])
+    expect(find(".small-chart-names").text.split).to eq(%w[2000 2010 2020])
     find(".chart-reader-slider", visible: :all).send_keys(:right)
     expect(page).to have_css(".chart-reading", text: "2026* · year's change +5.6% · worst fall within the year −23.8%")
     find(".chart-reader-slider", visible: :all).send_keys(*([:left] * 16))
@@ -118,10 +118,10 @@ RSpec.describe "Worst fall of each year" do
       seed("^GSPC", **(1957..2026).index_with { |_year| [100, 120] })
       emulate_width(320)
       visit "/intra-year-declines"
-      expect(find(".column-chart-names").text.split).to eq(%w[1960 1970 1980 1990 2000 2010 2020])
+      expect(find(".small-chart-names").text.split).to eq(%w[1960 1970 1980 1990 2000 2010 2020])
 
       page.execute_script("document.documentElement.style.fontSize = '125%'")
-      expect(find(".column-chart-names").text.split).to eq(%w[1960 1980 2000 2020])
+      expect(find(".small-chart-names").text.split).to eq(%w[1960 1980 2000 2020])
     end
   end
 end

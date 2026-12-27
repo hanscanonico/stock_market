@@ -14,7 +14,6 @@ module Charts
     WIDEST_ROOM = 7.0
 
     Column = Data.define(:value, :mark, :middle, :left, :top, :height)
-    Level = Data.define(:value, :height) { delegate :zero?, to: :value }
 
     # [[value, second value]]
     def initialize(values)

@@ -1,0 +1,14 @@
+en:
+  below_high:
+    high:
+      title: "How far below its last high, month by month"
+      threshold: "a fall of %{fall}"
+      label: "%{name}: how far below its last high, month by month. Deepest: %{fall}, on %{date}."
+      below: "%{date} · %{fall} below the high"
+      at: "%{date} · at a high"
+    record:
+      title: "How far below its record, month by month"
+      threshold: "a fall of %{fall}"
+      label: "%{name}: how far below its record, month by month. Deepest: %{fall}, on %{date}."
+      below: "%{date} · %{fall} below the record"
+      at: "%{date} · at a record"

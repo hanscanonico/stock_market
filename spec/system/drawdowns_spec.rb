@@ -42,6 +42,8 @@ RSpec.describe "Large falls of a stock" do
       "The latest of these falls isn't over: its lowest close so far, on Aug 15, 2024, was 50.0% below the record of Oct 15, 2023. " \
       "Of the 2 that are over, the quickest took 10 months to get back to its record, and the slowest 15 months."
     )
+    expect(page).to have_css(".below-high-chart svg[aria-label='Tesla: how far below its record, month by month. Deepest: 50.0%, on Aug 15, 2024.']")
+    expect(find(".small-chart-legend").text.strip).to eq("a fall of 30%")
     expect(rows).to eq([["Oct 15, 2023", "−50.0% Aug 15, 2024", "−20.0%", "Not yet"],
                         ["Feb 15, 2022", "−30.0% Jul 15, 2022", "+2.0%", "10 months Dec 15, 2022"],
                         ["Jan 15, 2020", "−40.0% Jun 15, 2020", "−10.0%", "15 months Apr 15, 2021"]])
@@ -76,6 +78,7 @@ RSpec.describe "Large falls of a stock" do
     expect(page).to have_css("th", text: "CAC 40")
     expect(summary).to match(/\ADepuis 2020, l'action LVMH a clôturé une fois 30.% ou plus sous son record\. Celle qui est terminée a mis 10 mois à s'effacer\.\z/)
     expect(rows).to match([["15 févr. 2022", /\A−30,0.% 15 juil\. 2022\z/, /\A\+2,0.%\z/, "10 mois 15 déc. 2022"]])
+    expect(find(".below-high-chart svg")["aria-label"]).to match(/ Au plus bas.: 30,0.%, le 15 juillet 2022\.\z/)
     expect(page).to have_text(/Une chute n'est pas comptée.*le 15 janvier 2020, l'action a perdu jusqu'à 40,0.% et n'est revenue à ce prix que le 15 avril 2021\./)
     expect(page).to have_text("Beaucoup d'actions tombées aussi bas ne sont jamais remontées")
     trail = page.all("script[type='application/ld+json']", visible: :all).map { |script| JSON.parse(script.text(:all)) }

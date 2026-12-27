@@ -1,0 +1,19 @@
+.below-high-chart .small-chart-level.is-marked { stroke-dasharray: 4 4; }
+
+.below-high-chart .small-chart-legend > ::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  margin-right: var(--space-1);
+  border-top: var(--border-width-1) dashed var(--ink-muted);
+  vertical-align: middle;
+}
+
+.below-high-area { fill: var(--negative-bg); }
+
+.below-high-edge {
+  fill: none;
+  stroke: var(--negative);
+  stroke-width: var(--border-width-1);
+  stroke-linejoin: round;
+}

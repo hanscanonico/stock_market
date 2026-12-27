@@ -37,6 +37,8 @@ RSpec.describe "Corrections" do
          "Counting from the high, half of the falls that stopped before 20% were back there in about 3 months, and half of those that reached 20% in about 2.3 years.",
          "One year after the first close 10% below the high, the index was higher in 2 of 2 cases. One year after any day, it was higher 24% of the time."]
       )
+      expect(page).to have_css(".below-high-chart svg[aria-label$='Deepest: 25.0%, on May 31, 2001.']")
+      expect(first(".small-chart-legend").text.strip).to eq("a fall of 10%")
       expect(rows("S&P 500: every fall of 10%")).to eq(
         ["Aug 31, 2003 high: Jul 31, 2003 | −12.0% Aug 31, 2003 | Not yet",
          "May 31, 2001 high: Apr 30, 2001 | −25.0% May 31, 2001 | 2.3 years Jul 31, 2003",

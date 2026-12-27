@@ -5,13 +5,14 @@ module Articles
   class DrawdownsService
     include Callable
     include ArticleDataQueries
+    include BelowHighs
 
     Episode = Data.define(:peak_date, :trough_date, :recovery_date, :depth) do
       def recovered?
         recovery_date.present?
       end
     end
-    Result = Data.define(:first_date, :as_of, :series, :threshold, :episodes)
+    Result = Data.define(:first_date, :as_of, :series, :threshold, :episodes, :lowest_months)
 
     # +from_first_close+ keeps a decline that starts at the first close, though it may have begun before.
     def initialize(symbol:, since:, threshold: 20, from_first_close: false)
@@ -43,7 +44,15 @@ module Articles
       return if deep.empty?
 
       Result.new(first_date: closes.first.first, as_of: closes.last.first, series: series_for(asset),
-                 threshold: @threshold, episodes: deep)
+                 threshold: @threshold, episodes: deep,
+                 lowest_months: segments.flat_map { |segment| lowest_months(segment, deep) })
+    end
+
+    # Apart on each side of a recovery: a fall never hides the one that starts in the month it ends.
+    def lowest_months(segment, falls)
+      recoveries = falls.filter_map(&:recovery_date)
+      below_high(segment).slice_when { |_, (date, _)| recoveries.include?(date) }
+                         .flat_map { |changes| lowest_of_each_month(changes) }
     end
 
     # A decline still open when a hole in the history starts has an unknown end, so only the last segment keeps one.

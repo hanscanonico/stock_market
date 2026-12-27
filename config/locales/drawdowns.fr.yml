@@ -12,13 +12,13 @@ fr:
     recovery:
       one: "Celle qui est terminée a mis %{quickest} à s'effacer."
       other: "Sur les %{count} qui sont terminées, la plus rapide a mis %{quickest} à s'effacer, et la plus lente %{slowest}."
-    uncounted: "Une chute n'est pas comptée, car elle a peut-être commencé avant nos cours : depuis leur première clôture, le %{from}, l'action a perdu jusqu'à %{depth} et n'est revenue à ce prix que le %{back}."
+    uncounted: "Une chute n'est pas comptée, car elle a peut-être commencé avant nos cours : depuis leur première clôture, le %{from}, l'action a perdu jusqu'à %{depth} et n'est revenue à ce prix que le %{back}. Le graphique commence là."
     table: "%{name} : chaque chute de 30 % depuis un record"
     columns:
       record: "Record"
       back: "Retour au record"
     reading:
-      fall: "Une chute va d'une clôture record à la première clôture au moins aussi haute. Une action qui perd 30 %, remonte à mi-chemin puis retombe a donc connu ici une seule chute, pas deux."
+      fall: "Une chute va d'une clôture record à la première clôture au moins aussi haute. Une action qui perd 30 %, remonte à mi-chemin puis retombe a donc connu ici une seule chute, pas deux. Le graphique montre le point le plus bas de chaque mois."
       closes: "Seules les clôtures comptent. Les cours sont ajustés des divisions d'actions et des dividendes : une action qui en verse retrouve donc son record un peu plus tôt ici que sur un graphique sans dividendes. La colonne %{market} va d'une clôture à l'autre, du record au plus bas, sans dividendes."
       listed: "Nos cours commencent à son premier jour de cotation, le %{from}."
       start: "Cette page commence le %{from}, car les cours d'avant ce jour manquent ou ne sont pas assez précis. Une chute déjà en cours ce jour-là n'est pas comptée. Un record est la plus haute clôture parmi tous les cours que nous avons."

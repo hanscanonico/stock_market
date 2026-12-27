@@ -13,7 +13,8 @@ module Assets
     Correction = Data.define(:high_on, :entered_on, :low_on, :depth, :over, :back_on, :year_after) do
       def days_to_high = back_on && (back_on - high_on).to_i
     end
-    Result = Data.define(:first_date, :last_date, :last_close, :corrections, :high, :usual_rise_share) do
+    Result = Data.define(:first_date, :last_date, :last_close, :corrections, :high, :lowest_months,
+                         :usual_rise_share) do
       def last_fall = corrections.last
     end
 
@@ -37,7 +38,7 @@ module Assets
 
       Result.new(first_date: @dates.first, last_date: @dates.last, last_close: @closes.last,
                  corrections: found.map { |fall| correction(fall) }, high: last_high(found.last),
-                 usual_rise_share: usual_rise_share)
+                 lowest_months: lowest_months(found), usual_rise_share: usual_rise_share)
     end
 
     def correction(fall)

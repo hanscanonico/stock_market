@@ -3,6 +3,7 @@
 module Corrections
   class IndexPage
     STUDY = "corrections"
+    THRESHOLD = -10
     BEAR_MARKET = -20
     # The CAC 40's first close here, and a date when the S&P 500 wasn't in a fall of 10%.
     CAC40_SINCE = Date.new(1990, 3, 1)
@@ -13,6 +14,7 @@ module Corrections
 
       def corrections = result.corrections.reverse
       def standing(live) = Falls::Standing.new(result, live, entry: Assets::CorrectionsService::ENTRY)
+      def chart = Charts::BelowHigh.new(result.lowest_months, threshold: THRESHOLD)
       def finished = result.corrections.select(&:over)
       def bear_markets = finished.select { |fall| fall.depth <= BEAR_MARKET }
       def shorter_falls = finished - bear_markets

@@ -1,0 +1,14 @@
+fr:
+  below_high:
+    high:
+      title: "Baisse depuis le dernier sommet, mois par mois"
+      threshold: "une baisse de %{fall}"
+      label: "%{name} : baisse depuis le dernier sommet, mois par mois. Au plus bas : %{fall}, le %{date}."
+      below: "%{date} · %{fall} sous le sommet"
+      at: "%{date} · à un sommet"
+    record:
+      title: "Baisse depuis le record, mois par mois"
+      threshold: "une chute de %{fall}"
+      label: "%{name} : baisse depuis le record, mois par mois. Au plus bas : %{fall}, le %{date}."
+      below: "%{date} · %{fall} sous le record"
+      at: "%{date} · à un record"

@@ -3,6 +3,8 @@
 # Falls of an index below its highest close since the last fall, from @closes on @dates. A fall is over 20% above its
 # lowest close, or back at its high.
 module FallsFromHighs
+  include BelowHighs
+
   REBOUND = 1.2
 
   # Positions in @closes. +over+ is nil while the fall is under way.
@@ -34,6 +36,13 @@ module FallsFromHighs
       start = fall.over
     end
     found
+  end
+
+  # Counted from the highs that the falls start from: a new count begins where each one is over.
+  def lowest_months(falls)
+    bars = @dates.zip(@closes)
+    counts = [0, *falls.filter_map(&:over), bars.size].each_cons(2).map { |from, to| bars[from...to] }
+    counts.flat_map { |count| lowest_of_each_month(below_high(count)) }
   end
 
   # That of the fall under way, or else the highest close since the last one.

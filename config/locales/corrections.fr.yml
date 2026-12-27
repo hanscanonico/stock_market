@@ -38,7 +38,7 @@ fr:
     years: "%{years} ans"
     reading:
       title: "Bien lire ces tableaux"
-      definition: "Une baisse compte à partir du jour où l'indice clôture au moins 10 % sous sa plus haute clôture depuis la fin de la précédente. Elle est terminée quand l'indice clôture au moins 20 % au-dessus de son plus bas, ou revient à son sommet. La page des marchés baissiers applique la même règle à partir de 20 %."
+      definition: "Une baisse compte à partir du jour où l'indice clôture au moins 10 % sous sa plus haute clôture depuis la fin de la précédente. Elle est terminée quand l'indice clôture au moins 20 % au-dessus de son plus bas, ou revient à son sommet. La page des marchés baissiers applique la même règle à partir de 20 %. Le graphique compte de la même façon et montre le point le plus bas de chaque mois."
       guide_html: "%{guide} ne compte qu'à partir des records de clôture et recense donc moins de baisses. En 2011, par exemple, le S&P 500 a perdu 19 % alors qu'il était encore sous son record de 2007 : cette page compte cette baisse, le guide non."
       guide: "Notre guide des marchés haussiers et baissiers"
       next: "Le jour où un indice clôture en baisse de 10 %, personne ne sait s'il va s'arrêter là. Ces chiffres décrivent le passé, pas les chances de la prochaine baisse."
