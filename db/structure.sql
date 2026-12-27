@@ -1028,6 +1028,36 @@ ALTER SEQUENCE public.cryptos_id_seq OWNED BY public.cryptos.id;
 
 
 --
+-- Name: database_backups; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.database_backups (
+    id bigint NOT NULL,
+    name character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: database_backups_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.database_backups_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: database_backups_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.database_backups_id_seq OWNED BY public.database_backups.id;
+
+
+--
 -- Name: etfs; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2055,6 +2085,13 @@ ALTER TABLE ONLY public.cryptos ALTER COLUMN id SET DEFAULT nextval('public.cryp
 
 
 --
+-- Name: database_backups id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.database_backups ALTER COLUMN id SET DEFAULT nextval('public.database_backups_id_seq'::regclass);
+
+
+--
 -- Name: etfs id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2429,6 +2466,14 @@ ALTER TABLE ONLY public.consent_tallies
 
 ALTER TABLE ONLY public.cryptos
     ADD CONSTRAINT cryptos_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: database_backups database_backups_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.database_backups
+    ADD CONSTRAINT database_backups_pkey PRIMARY KEY (id);
 
 
 --
@@ -3559,6 +3604,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261227233000'),
 ('20261227190000'),
 ('20261227120000'),
 ('20261227100000'),

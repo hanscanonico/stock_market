@@ -96,7 +96,7 @@ end
 - **Console**: `docker compose exec app bin/rails console`
 - **Read-only SQL** (from a dev machine): `bin/prod_sql "SELECT ..."`, `-d queue|cache|cable` for the Solid* databases, or SQL on stdin. Runs as the `read_only` role (`pg_read_all_data`, read-only transactions, 30s statement timeout), so it cannot write
 - **Secrets**: in the gitignored `.env` (see `.env.example`) — `POSTGRES_PASSWORD`, `RAILS_MASTER_KEY`, `RESEND_API_KEY`, `CLOUDFLARE_TUNNEL_TOKEN`, optional `SENTRY_DSN`/`POSTHOG_*`. No Redis anywhere — cache/queue/cable are all Solid* on Postgres
-- **Backups**: `bin/backup_db` nightly (systemd timer) → `~/backups/`, 14-day rotation
+- **Backups**: `bin/backup_db` nightly (systemd timer) → `~/backups/`, 14-day rotation. Each is restored once before it counts, and `DatabaseBackupCheckJob` alerts if a night leaves none. To restore one: `docs/adr/0037-restored-backups.md`
 - **Email**: Resend via SMTP, from `noreply@vantage-ledger.com`
 - **Credentials**: Separate per environment — `credentials.yml.enc` (dev) and `credentials/production.yml.enc` (prod), each with its own master key
 

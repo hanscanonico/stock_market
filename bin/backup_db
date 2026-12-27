@@ -1,10 +1,40 @@
 #!/bin/bash -e
-# Nightly Postgres backup with 14-day rotation. Run from cron/systemd timer.
+# Nightly Postgres backup with 14-day rotation, run by deploy/systemd. A dump counts once it has been restored: ADR 0037.
+set -o pipefail
+umask 077
 cd "$(dirname "$0")/.."
+
 BACKUP_DIR="${BACKUP_DIR:-$HOME/backups}"
+PARTIAL="$BACKUP_DIR/vantageledger.partial"
+TRIAL=vantageledger-backup-trial
+
+clean_up() {
+  docker rm --force --volumes "$TRIAL" > /dev/null 2>&1 || true
+  rm -f "$PARTIAL"
+}
+
+# In a server of its own, with limits because the host is shared, so that the live one never notices.
+restore_in_trial_server() {
+  image=$(docker inspect --format '{{.Image}}' "$(docker compose ps --quiet db)")
+  docker run --detach --name "$TRIAL" --network none --memory 1g --memory-swap 1g --cpus 2 --oom-score-adj 500 \
+    --env POSTGRES_USER=vantageledger --env POSTGRES_HOST_AUTH_METHOD=trust \
+    "$image" -c fsync=off -c full_page_writes=off -c autovacuum=off > /dev/null
+  for _ in $(seq 60); do
+    docker exec "$TRIAL" pg_isready --quiet --host 127.0.0.1 && break
+    sleep 1
+  done
+  docker exec --interactive "$TRIAL" pg_restore --exit-on-error -U vantageledger -d vantageledger < "$PARTIAL"
+}
+
 mkdir -p "$BACKUP_DIR"
-STAMP=$(date +%Y-%m-%d_%H%M)
-docker compose exec -T db pg_dump -U vantageledger --format=custom vantageledger \
-  > "$BACKUP_DIR/vantageledger_$STAMP.dump"
+clean_up
+trap clean_up EXIT
+
+name="vantageledger_$(date +%Y-%m-%d_%H%M).dump"
+docker compose exec -T db pg_dump -U vantageledger --format=custom vantageledger > "$PARTIAL"
+restore_in_trial_server
+mv "$PARTIAL" "$BACKUP_DIR/$name"
+docker compose exec -T db psql -U vantageledger -v ON_ERROR_STOP=1 --quiet \
+  -c "INSERT INTO database_backups (name, created_at) VALUES ('$name', now() AT TIME ZONE 'UTC')"
 find "$BACKUP_DIR" -name 'vantageledger_*.dump' -mtime +14 -delete
-echo "Backup written: $BACKUP_DIR/vantageledger_$STAMP.dump ($(du -h "$BACKUP_DIR/vantageledger_$STAMP.dump" | cut -f1))"
+echo "Backup written and restored once: $BACKUP_DIR/$name ($(du -h "$BACKUP_DIR/$name" | cut -f1))"
