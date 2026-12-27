@@ -8,10 +8,11 @@ module Assistant
 
     tool_name "get_arena_agent"
     title "Read one Arena agent"
-    description "One trading agent of the Alpha Arena, the user's own or a public one: its rules, what it holds, its " \
-                "last 25 trades, and its finished rounds next to the S&P 500. Claude's agents give their reasons too."
-    takes({ id: { type: "string", minLength: 1, maxLength: 120,
-                  description: "As list_arena_agents and get_arena_standings give it" } }, required: ["id"])
+    description "One trading agent of the Alpha Arena, the user's own or a public one: its rules, what it holds, the " \
+                "last 25 trades of its round under way, and its finished rounds next to the S&P 500. Claude's agents " \
+                "give their reasons too."
+    takes({ id: { type: "string", minLength: 1, description: "As list_arena_agents and get_arena_standings give it" } },
+          required: ["id"])
     annotations(**READS)
 
     def answer(id:)
@@ -43,14 +44,15 @@ module Assistant
       AssetFacts.identity(row[:asset]).merge(
         shares: AssetFacts.figure(row[:shares]), bought_on: position.entry_date,
         bought_at: AssetFacts.figure(position.entry_price), price: AssetFacts.figure(row[:current_price]),
-        price_note: row[:price_note], value_usd: rounded(row[:value]), gain_usd: rounded(row[:unrealized_pnl]),
-        percent_of_the_money: rounded(row[:value] * 100 / page.current_value)
+        price_as_of: row[:price_as_of]&.iso8601, price_note: row[:price_note], value_usd: rounded(row[:value]),
+        gain_usd: rounded(row[:unrealized_pnl]),
+        percent_of_the_money: (rounded(row[:value] * 100 / page.current_value) if page.current_value.positive?)
       ).compact
     end
 
     def trade_facts(trade)
       { on: trade.executed_on, side: trade.side, symbol: trade.asset.symbol, shares: AssetFacts.figure(trade.shares),
-        price: AssetFacts.figure(trade.price), currency: trade.asset.currency_or_usd, cost_usd: rounded(trade.fee) }
+        price: AssetFacts.figure(trade.price), currency: trade.asset.currency_or_usd, fee_usd: rounded(trade.fee) }
     end
 
     def finished_rounds(page)

@@ -44,6 +44,9 @@ module Arena
 
     def fetched_at(asset_id) = prices.fetch(asset_id).price_fetched_at
 
+    # Nil for a last close.
+    def quoted_at(asset_id) = prices.fetch(asset_id).then { |live| live.local_time if live.quoted? }
+
     # A share can also close, in our data, before the S&P 500 does.
     def moved?(asset_id)
       live = prices.fetch(asset_id)

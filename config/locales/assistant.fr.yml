@@ -22,7 +22,7 @@ fr:
       one: "top_n vaut %{places}, mais un seul symbole est donné : il ne peut pas dépasser 1."
       other: "top_n vaut %{places}, mais %{count} symboles seulement sont donnés : il ne peut pas dépasser %{count}."
     unknown_agent: "Aucun agent de l'Arena visible par l'utilisateur n'a l'identifiant « %{id} ». list_arena_agents et get_arena_standings donnent les identifiants."
-    agent_not_started: "Cet agent n'a encore rien négocié. Il commence au prochain passage quotidien."
+    agent_not_started: "Cet agent n'a encore fait aucune transaction. Il commence au prochain passage quotidien."
     only_first: "Seuls les %{count} premiers sont donnés."
     no_alert: "Aucune alerte n'a été créée : %{reason}"
     not_saved: "Rien n'a été enregistré : %{reason}"
