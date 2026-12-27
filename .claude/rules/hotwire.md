@@ -93,6 +93,7 @@ export default class extends Controller {
 | **Turbo Stream soup** | Many streams in one response → race conditions, hard to maintain | Use a single `redirect_to` + morph refresh, or one Turbo Frame |
 | **Stimulus for templating** | Building HTML strings in JS breaks server-rendering model | Use Turbo Frames with a real controller action |
 | **innerHTML in Stimulus** | Bypasses Turbo's DOM management, causes bugs with reconnection | Use `textContent`, `classList`, or `insertAdjacentHTML` carefully |
+| **Inline scripts, `onclick`, `javascript:` links** | The content security policy stops them on a full page load (`docs/adr/0038-scripts-need-the-pages-nonce.md`) | A Stimulus controller |
 | **Client-side validation only** | Server validation is always required anyway | Add a Turbo Frame round-trip for validation feedback |
 | **Hall-monitor Stimulus controllers** | God controllers watching the whole page break reusability | Keep controllers scoped to their element |
 | **Skipping Turbo Drive for SPA feel** | Turbo Drive already gives you that for free | Let it work; only opt-out with `data-turbo="false"` when needed |

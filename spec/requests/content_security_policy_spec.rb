@@ -1,0 +1,29 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Content security policy" do
+  def policy = response.headers["Content-Security-Policy"]
+  def nonce = policy[/script-src 'strict-dynamic' 'nonce-([^']{20,})'(;|\z)/, 1]
+
+  # Data in a script tag, such as what search engines read, never runs and needs no nonce.
+  def scripts = response.parsed_body.css("script:not([type='application/ld+json'])")
+
+  it "lets a first visitor's page run its own scripts, and no others", :aggregate_failures do
+    get root_path
+
+    expect(scripts.size).to be >= 3
+    expect(scripts.pluck("nonce").uniq).to eq([nonce])
+    expect(response.parsed_body.css("link[rel=modulepreload]").pluck("nonce").uniq).to eq([nonce])
+  end
+
+  it "changes the nonce with every page, so that nobody can guess it" do
+    nonces = Array.new(2) { get(root_path).then { nonce } }
+    expect(nonces.compact.uniq.size).to eq(2)
+  end
+
+  it "keeps a page from being given another base address" do
+    get root_path
+    expect(policy).to include("base-uri 'none'")
+  end
+end

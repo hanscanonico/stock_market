@@ -28,12 +28,7 @@ RSpec.describe "Asset Show Charts", :js do
   describe "no JS console errors" do
     it "loads without critical JS errors" do
       logs = page.driver.browser.logs.get(:browser)
-      severe_errors = logs.select do |l|
-        l.level == "SEVERE" &&
-          l.message.exclude?("favicon") &&
-          l.message.exclude?("Content-Security-Policy") &&
-          l.message.exclude?("nonce")
-      end
+      severe_errors = logs.select { |l| l.level == "SEVERE" && l.message.exclude?("favicon") }
       expect(severe_errors).to be_empty
     rescue Selenium::WebDriver::Error::InvalidArgumentError
       skip "Browser log API not available in this Chromedriver version"

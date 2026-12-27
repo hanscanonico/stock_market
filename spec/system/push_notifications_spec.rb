@@ -67,18 +67,19 @@ RSpec.describe "Notifications on this device", :js do
 
   it "show what our server wrote, and open its page at a click", :aggregate_failures do
     visit indicator_alerts_path
-    shown, opened = page.evaluate_async_script(<<~JS)
-      const done = arguments[0], handlers = {}, seen = []
-      const worker = { addEventListener: (name, handler) => { handlers[name] = handler },
-                       registration: { showNotification: async (title, options) => { seen.push({ title, ...options }) } },
-                       clients: { openWindow: async (path) => { seen.push(path) } } }
-      fetch("/service-worker.js").then((response) => response.text()).then((source) => {
-        new Function("self", source)(worker)
+    worker = page.evaluate_async_script('fetch("/service-worker.js").then((response) => response.text()).then(arguments[0])')
+    shown, opened = page.evaluate_script(<<~JS)
+      (() => {
+        const handlers = {}, seen = []
+        const run = (self) => { #{worker} }
+        run({ addEventListener: (name, handler) => { handlers[name] = handler },
+              registration: { showNotification: async (title, options) => { seen.push({ title, ...options }) } },
+              clients: { openWindow: async (path) => { seen.push(path) } } })
         const message = { title: "KO: Rose to $70.00", body: "Dec 24", path: "/instruments/KO" }
         handlers.push({ data: { json: () => message }, waitUntil: () => {} })
         handlers.notificationclick({ notification: { data: seen[0].data, close: () => {} }, waitUntil: () => {} })
-        done(seen)
-      })
+        return seen
+      })()
     JS
 
     expect(shown).to include("title" => "KO: Rose to $70.00", "body" => "Dec 24")

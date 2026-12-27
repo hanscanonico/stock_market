@@ -54,6 +54,18 @@ RSpec.describe "Sign-in of an AI assistant", :assistant_sign_in do
       expect(watchlist).not_to include("MSFT")
     end
 
+    it "sends the code by a form to an assistant that asks for one", :aggregate_failures do
+      client_id = register_assistant["client_id"]
+      post "/oauth/authorize", params: sign_in_request(client_id, response_mode: "form_post")
+      form = main.at_css("form")
+      answer = form.css("input[type=hidden]").to_h { |field| [field["name"], field["value"]] }
+
+      expect(form.to_h).to include("action" => AssistantSignIn::CALLBACK, "method" => "post")
+      expect(answer.keys).to contain_exactly("code", "state", "iss")
+      expect(response.headers["Content-Security-Policy"]).to include("'nonce-#{main.at_css('script')['nonce']}'")
+      expect(tokens_for_code(client_id, answer["code"])).to include("access_token")
+    end
+
     it "gives a refused assistant no code", :aggregate_failures do
       delete "/oauth/authorize", params: sign_in_request(register_assistant["client_id"])
 

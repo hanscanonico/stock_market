@@ -6,17 +6,17 @@ Rails.application.configure do
     policy.font_src    :self, :https, :data
     policy.img_src     :self, :https, :data
     policy.object_src  :none
-    policy.script_src  :self, :https
+    policy.base_uri    :none
+    # No host by name: a script runs if it has the page's nonce or if a running script loads it (ADR 0038).
+    policy.script_src  :strict_dynamic
+    # PostHog's session recording starts a worker from a blob.
+    policy.worker_src  :self, :blob
     # Styles only: views use inline style attributes and Turbo injects its progress-bar styles.
-    # Scripts stay nonce-gated, so inline handlers and injected <script> tags are still blocked.
     policy.style_src   :self, :https, "'unsafe-inline'"
     policy.connect_src :self, :https, "wss:"
   end
 
-  config.content_security_policy_nonce_generator = ->(request) { request.session.id.to_s }
+  # Not from the session, which has no id on a first visit: an empty nonce allows no script.
+  config.content_security_policy_nonce_generator = ->(_request) { SecureRandom.base64(16) }
   config.content_security_policy_nonce_directives = %w[script-src]
-
-  # Report-only until production violation reports confirm nothing legitimate trips the policy;
-  # enforce it as its own change.
-  config.content_security_policy_report_only = true
 end
