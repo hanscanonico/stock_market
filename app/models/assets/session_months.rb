@@ -16,19 +16,21 @@ module Assets
       last_finished_month&.then { |month| month.next_month.year - 1 }
     end
 
-    def finished_months(since:)
-      last_month = last_finished_month
-      last_month ? (since..last_month).select { |day| day.day == 1 } : []
-    end
+    # `since` is the first day of a month, or of a quarter for the quarters.
+    def finished_months(since:) = months_until(last_finished_month, since: since)
 
     # The finished months, and the one under way once it has had a session.
-    def begun_months(since:) = date ? (since..date).select { |day| day.day == 1 } : []
+    def begun_months(since:) = months_until(date, since: since)
 
-    # Each quarter is named by its first day, like a month. `since` is the first day of a quarter.
+    # Each quarter is named by its first day, like a month.
     def finished_quarters(since:)
       finished_months(since: since).select { |month| (month.month % 3).zero? }.map(&:beginning_of_quarter)
     end
 
     def begun_quarters(since:) = begun_months(since: since).map(&:beginning_of_quarter).uniq
+
+    private
+
+    def months_until(day, since:) = day ? (since..day).step(1.month).to_a : []
   end
 end
