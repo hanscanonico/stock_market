@@ -26,6 +26,14 @@ module Assistant
       )
     end
 
+    # The other way round, for a rule of an Arena strategy.
+    def terms_of(rule)
+      shown = rule.displayed
+      { indicator: shown.indicator_kind, period: shown.period, output: shown.output, comparator: shown.comparator,
+        threshold: shown.finite_threshold, compare_indicator: shown.compare_kind, compare_period: shown.compare_period,
+        compare_output: shown.compare_output }.compact
+    end
+
     # With the usual period, and the output of an indicator that has only one.
     def operand(kind, period, output)
       config = IndicatorConfig::REGISTRY[kind&.to_sym] or return { indicator_kind: kind }

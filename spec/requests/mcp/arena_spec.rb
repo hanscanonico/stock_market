@@ -96,6 +96,24 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect(Arena::Backtest.count + Arena::Agent.count).to eq(0)
     end
 
+    it "refuses a number outside the strategy's own range, sooner than testing another one", :aggregate_failures do
+      expect(refusal_of("run_backtest", strategy: "momentum_5d", settings: { lookback: 90 })).to eq("momentum_5d takes a lookback from 1 to 60, not 90.")
+      expect(refusal_of("create_arena_agent", name: "Slow", strategy: "all_weather", settings: { lookback: 4 })).to include("from 5 to 90, not 4")
+      expect(Arena::Backtest.count + Arena::Agent.count).to eq(0)
+      expect(ask("create_arena_agent", name: "Edge", strategy: "all_weather", settings: { lookback: 90 })["settings"]).to eq("top_n" => 5, "lookback" => 90)
+    end
+
+    it "gives the settings back as it takes them, to ask again with one number changed", :aggregate_failures do
+      buy = [{ indicator: "roc", comparator: "is_below", threshold: 30 }, { indicator: "price", comparator: "is_below", compare_indicator: "bollinger_bands", compare_output: "lower" }]
+      asked = ask("run_backtest", strategy: "custom_rules", settings: { **oversold[:settings], buy: buy, top_n: 2, rank_by: "weakest", take_profit: 12.5 })["settings"]
+
+      expect(asked).to include("symbols" => %w[S0 S1], "top_n" => 2, "rank_by" => "weakest", "stop_loss" => 10.0, "take_profit" => 12.5)
+      expect(asked["buy"]).to match([a_hash_including("indicator" => "roc", "period" => 9, "comparator" => "is_below", "threshold" => 30.0),
+                                     a_hash_including("indicator" => "price", "comparator" => "is_below", "compare_indicator" => "bollinger_bands", "compare_period" => 10, "compare_output" => "lower")])
+      expect(ask("run_backtest", strategy: "custom_rules", settings: asked)).to include("backtest" => "already asked for", "settings" => asked)
+      expect(ask("create_arena_agent", name: "Same", strategy: "custom_rules", settings: asked)["settings"]).to eq(asked)
+    end
+
     it "says that the prices start later than an early end" do
       expect(refusal_of("run_backtest", strategy: "momentum_5d", settings: { top_n: 2 }, to: "2020-02-28")).to include("Start date", "2025")
     end
