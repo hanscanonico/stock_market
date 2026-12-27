@@ -32,7 +32,8 @@ module Users
 
     # Connecting replaced the password, which would otherwise end this session.
     def after_connected(user)
-      bypass_sign_in(user)
+      user.remember_me = true
+      sign_in(user, force: true)
       redirect_to edit_user_registration_path, notice: t("devise.omniauth_callbacks.connected", kind: KIND)
     end
 
