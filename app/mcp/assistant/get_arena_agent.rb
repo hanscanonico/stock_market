@@ -1,0 +1,76 @@
+# frozen_string_literal: true
+
+module Assistant
+  class GetArenaAgent < Tool
+    include AgentFacts
+
+    DECISIONS = 3
+
+    tool_name "get_arena_agent"
+    title "Read one Arena agent"
+    description "One trading agent of the Alpha Arena, the user's own or a public one: its rules, what it holds, its " \
+                "last 25 trades, and its finished rounds next to the S&P 500. Claude's agents give their reasons too."
+    takes({ id: { type: "string", minLength: 1, maxLength: 120,
+                  description: "As list_arena_agents and get_arena_standings give it" } }, required: ["id"])
+    annotations(**READS)
+
+    def answer(id:)
+      page = agent_page(clean(id))
+      facts_of_agent(page.agent).merge(standing(page)).merge(
+        holdings: page.positions.map { |row| holding(row, page) },
+        latest_trades: page.transactions.map { |trade| trade_facts(trade) }, finished_rounds: finished_rounds(page),
+        decisions: page.decisions.first(DECISIONS).map { |decision| decision_facts(decision) }.presence
+      ).compact
+    end
+
+    private
+
+    def agent_page(slug)
+      Arena::AgentPage.build(slug: slug, viewer: user, at_current_prices: true)
+    rescue ActiveRecord::RecordNotFound
+      raise NotFound, I18n.t("assistant.unknown_agent", id: slug)
+    end
+
+    def standing(page)
+      round = page.round or return { note: I18n.t("assistant.agent_not_started") }
+      { since: round.started_on, as_of: valued_at(page), value_usd: rounded(page.current_value),
+        cash_usd: rounded(round.cash_balance), costs_paid_usd: rounded(round.fees_paid),
+        return_percent: rounded(page.current_return), sp500_return_percent: rounded(page.benchmark_return) }.compact
+    end
+
+    def holding(row, page)
+      position = row[:position]
+      AssetFacts.identity(row[:asset]).merge(
+        shares: AssetFacts.figure(row[:shares]), bought_on: position.entry_date,
+        bought_at: AssetFacts.figure(position.entry_price), price: AssetFacts.figure(row[:current_price]),
+        price_note: row[:price_note], value_usd: rounded(row[:value]), gain_usd: rounded(row[:unrealized_pnl]),
+        percent_of_the_money: rounded(row[:value] * 100 / page.current_value)
+      ).compact
+    end
+
+    def trade_facts(trade)
+      { on: trade.executed_on, side: trade.side, symbol: trade.asset.symbol, shares: AssetFacts.figure(trade.shares),
+        price: AssetFacts.figure(trade.price), currency: trade.asset.currency_or_usd, cost_usd: rounded(trade.fee) }
+    end
+
+    def finished_rounds(page)
+      return if page.track_record.empty?
+
+      { counted: page.settled_count, beat_sp500_in: page.beaten_count,
+        latest: page.track_record.map { |round| round_facts(round, page.cohort_sizes[round.ends_on]) } }
+    end
+
+    def round_facts(round, ranked)
+      { from: round.started_on, to: round.ends_on, return_percent: rounded(round.return_pct),
+        sp500_return_percent: rounded(round.benchmark_return_pct), rank: round.rank, ranked: ranked,
+        note: (I18n.t("arena.record.partial") unless round.whole?) }.compact
+    end
+
+    def decision_facts(decision)
+      facts = { on: decision.as_of, model: helpers.arena_model_name(decision.model) }
+      return { **facts, note: I18n.t("arena.agent.decisions.failed_note") } unless decision.status_succeeded?
+
+      { **facts, reasoning: decision.rationale, picks: decision.picks.map { |pick| pick.slice("symbol", "reason") } }
+    end
+  end
+end
