@@ -64,6 +64,14 @@ RSpec.describe "Access to the MCP server" do
     expect(Rails.logger).to have_received(:error).with(/a secret of the database/)
   end
 
+  it "answers a request it can't take without reporting it as a failure of ours", :aggregate_failures do
+    allow(Rails.logger).to receive(:error)
+    answer = mcp_request("tools/call", { name: "no_such_tool", arguments: {} }, token: token_of(user))
+
+    expect(answer["error"]).to include("code" => -32_602, "data" => "Tool not found: no_such_tool")
+    expect(Rails.logger).not_to have_received(:error)
+  end
+
   it "keeps the time a token was last used" do
     token = AccessToken.create!(user: user, name: "Laptop")
 

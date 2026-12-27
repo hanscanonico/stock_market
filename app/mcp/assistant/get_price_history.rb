@@ -19,6 +19,7 @@ module Assistant
       asset = asset_named(symbol)
       last = to ? date(to) : Date.current
       first = from ? date(from) : last - USUAL
+      raise Refusal, I18n.t("assistant.dates_reversed", from: first.iso8601, to: last.iso8601) if first > last
       return too_old if last < oldest
 
       start = [first, oldest].max
