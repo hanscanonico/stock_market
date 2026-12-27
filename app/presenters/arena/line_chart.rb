@@ -23,8 +23,9 @@ module Arena
     # The axis gives each day the same width, so days without a value have to keep their place.
     def every_day(dates) = (dates.min..dates.max).to_a
 
+    # The dates may be ISO 8601 text, as a stored test has them.
     def payload(dates, lines)
-      { labels: dates.map(&:iso8601), datasets: lines }
+      { labels: dates.map(&:to_s), datasets: lines }
     end
 
     # The label is for the tooltip, the name for the end of the line: chart_line_names.js cuts a long one.

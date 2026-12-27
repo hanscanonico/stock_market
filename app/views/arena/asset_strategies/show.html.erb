@@ -45,6 +45,6 @@
   <h2><%= t("arena.examples.more") %></h2>
   <ul class="arena-rulebook">
     <li><%= link_to t("arena.asset_strategies.instrument", asset: arena_asset_label(@page.symbol)), instrument_path(@page.symbol) %></li>
-    <% @page.studies.each_key do |study| %><li><%= arena_study_link(study) %></li><% end %>
+    <% @page.studies.each do |study| %><li><%= arena_study_link(study) %></li><% end %>
   </ul>
 </div>

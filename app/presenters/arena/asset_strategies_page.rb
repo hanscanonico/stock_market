@@ -50,8 +50,7 @@ module Arena
     def chart_data
       dates = series(best).map(&:first)
       held = LineChart.held(holding.name, series(best, :benchmark).to_h.values_at(*dates), symbol: symbol)
-      LineChart.payload(dates.map { |date| Date.iso8601(date) },
-                        [LineChart.line(best.name, series(best).map(&:last)), calmest_line(dates), held].compact)
+      LineChart.payload(dates, [LineChart.line(best.name, series(best).map(&:last)), calmest_line(dates), held].compact)
     end
 
     def chart_options = LineChart.options(LineChart::MONEY, y_axis: { type: "logarithmic" })
@@ -59,7 +58,7 @@ module Arena
     # The best strategy here, ready to be changed.
     def form_params = { template: best.example.template.key, config: { symbols: [symbol] } }
 
-    def studies = Studies.pages(@singles)
+    def studies = Studies.names
 
     private
 

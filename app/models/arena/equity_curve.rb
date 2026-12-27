@@ -34,10 +34,11 @@ module Arena
     end
 
     # Compounded, and only over at least a year: annualising a shorter run invents a result.
+    # The days may be ISO 8601 text, as a stored test has them.
     def annual_return_pct(points, stake: Backtest::STAKE)
       return if points.size < 2
 
-      days = (points.last.first - points.first.first).to_i
+      days = (points.last.first.to_date - points.first.first.to_date).to_i
       return if days < 365 || !points.last.last.positive?
 
       # In floats: raising a decimal to such a power is slow, and the Arena's pages do it hundreds of times.
@@ -47,8 +48,7 @@ module Arena
     # { year => return }, each year measured from the last value of the year before.
     def yearly_returns(points, stake: Backtest::STAKE)
       base = stake
-      points.group_by { |date, _| date.year }.transform_values do |year_points|
-        closing = year_points.last.last
+      points.to_h { |date, value| [date.to_s.first(4).to_i, value] }.transform_values do |closing|
         Backtest.return_pct(closing, base).tap { base = closing }
       end
     end

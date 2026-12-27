@@ -67,6 +67,6 @@
       <li><%= link_to t("arena.examples.title", name: @page.on_whole_list.name), arena_example_path(**@page.on_whole_list.path_params) %></li>
     <% end %>
     <%= render "arena/strategy_pairs/links", pairs: @page.pairs %>
-    <% @page.studies.each_key do |study| %><li><%= arena_study_link(study) %></li><% end %>
+    <% @page.studies.each do |study| %><li><%= arena_study_link(study) %></li><% end %>
   </ul>
 </div>
