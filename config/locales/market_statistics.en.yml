@@ -42,6 +42,7 @@ en:
       quarters: "How often each quarter rises, with its average, its best and its worst."
       half_years: "May to October against November to April, in every year."
       weekdays: "How often each day of the week rises, and its average change."
+      overnight_returns: "What the market gains while it is closed, what it gains while it is open, and what that means for day trading."
       month_turns: "The last session of each month and the first three of the next, against all others."
       january_barometers: "Does January set the tone for the rest of the year?"
       january_effects: "Do small companies do better than large ones in January?"
