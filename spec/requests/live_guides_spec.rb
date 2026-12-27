@@ -59,15 +59,6 @@ RSpec.describe "The latest figures in the guides" do
       ask(followed)
       expect(RefreshLiveQuotesJob).to have_been_enqueued.with(contain_exactly("^VIX", "^GSPC"), day: false)
     end
-
-    it "says that every figure is a daily close without live prices", :aggregate_failures do
-      Flipper.disable(:live_quotes)
-      get "/articles/vix-volatility-index"
-      figure = response.parsed_body.css("figure").find { |box| box.text.include?("52-week range") }
-
-      expect(figure["data-controller"]).to be_nil
-      expect(figure.text.squish).to include("15.40 Close Dec 22").and end_with("Daily closes as of December 22, 2026.")
-    end
   end
 
   it "writes yields, currencies and shares each in their own way", :aggregate_failures do
@@ -177,15 +168,6 @@ RSpec.describe "The latest figures in the guides" do
     it "explains it in French" do
       get "/fr/articles/indicateur-rsi"
       expect(table.at_css("figcaption").text.squish).to end_with("« Maintenant » donne le RSI au prix actuel, comme si la journée s'arrêtait là.")
-    end
-
-    it "keeps to the last closes while the switch is off", :aggregate_failures do
-      Flipper.disable(:live_quotes)
-      get "/articles/rsi-indicator"
-
-      expect(table).to be_nil
-      captions = response.parsed_body.css("figcaption").map { |caption| caption.text.squish }
-      expect(captions).to include("RSI over 14 sessions, at the last close of each market: December 22, 2026 at the latest.")
     end
   end
 end

@@ -52,20 +52,6 @@ RSpec.describe "Arena signals at current prices" do
     expect(response.headers["X-Next-Update"]).to eq("1")
   end
 
-  it "keeps to the closes with current prices switched off", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    %w[signals examples/breakout/spy strategies/spy].each do |page|
-      get "/alpha-arena/#{page}"
-      expect(response).to have_http_status(:ok)
-      expect(response.body).not_to match(/At the newest prices|live_signal/)
-    end
-
-    %w[/live-signals /live-signals/spy /live-signals/spy/breakout].each do |address|
-      ask address
-      expect(response).to have_http_status(:not_found)
-    end
-  end
-
   describe "the page of one test" do
     def followed = response.parsed_body.at_css("#live_signal")
 

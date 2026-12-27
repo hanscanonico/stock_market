@@ -5,7 +5,7 @@ module GroupReturns
   class PricesNow
     # Nil from January 1 to the first closes of the year: the returns stay as the last one ended.
     def self.build(rows:, session_date:)
-      followed = LiveQuotes::Board.enabled? && session_date&.year == Date.current.year
+      followed = session_date&.year == Date.current.year
       new(rows: rows, session_date: session_date) if followed
     end
 

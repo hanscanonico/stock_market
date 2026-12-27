@@ -6,7 +6,7 @@ module LiveQuotes
     KEPT_FOR = 1.hour
 
     class << self
-      def read(symbol) = (Rails.cache.read(key(symbol)) if Board.enabled?)
+      def read(symbol) = Rails.cache.read(key(symbol))
 
       # An empty answer is kept too, so that nobody asks again at once.
       def write(week)

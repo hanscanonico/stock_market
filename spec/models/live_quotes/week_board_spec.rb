@@ -33,11 +33,4 @@ RSpec.describe LiveQuotes::WeekBoard do
 
     expect(asked).to be_empty
   end
-
-  it "gives nothing with the switch off" do
-    described_class.write(live_week("AAPL", [[1, 10.0]]))
-    Flipper.disable(:live_quotes)
-
-    expect(described_class.read("AAPL")).to be_nil
-  end
 end

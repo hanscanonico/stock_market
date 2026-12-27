@@ -115,13 +115,10 @@ RSpec.describe LiveQuotes::PairChart do
       expect(pair(*early)).to have_attributes(drawable?: false, expected?: true, missing?: true, awaited?: false)
     end
 
-    it "keeps no room for a share the source doesn't know, nor without live prices", :aggregate_failures do
+    it "keeps no room for a share the source doesn't know" do
       amd = unquoted("AMD")
       LiveQuotes::Board.write([], asked: ["AMD"])
       expect(pair(nvda, amd).expected?).to be(false)
-
-      Flipper.disable(:live_quotes)
-      expect(pair(unquoted("MSFT"), unquoted("AAPL")).expected?).to be(false)
     end
   end
 end

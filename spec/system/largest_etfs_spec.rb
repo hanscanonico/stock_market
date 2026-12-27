@@ -31,10 +31,10 @@ RSpec.describe "Largest ETFs" do
       within("footer") { click_link "Largest ETFs" }
 
       expect(page).to have_css("h1", text: "The 100 largest US ETFs in 2026, and over 1, 5 and 10 years")
-      expect(table_rows).to eq(["SMH VanEck Semiconductor ETF $120.00 +50.0% +50.0% +100% +900%",
-                                "VOO Vanguard S&P 500 ETF $120.00 +20.0% +20.0% +50% +200%",
-                                "TLT iShares 20+ Year Treasury Bond ETF $120.00 −7.7% −7.7% −25% −25%",
-                                "IBIT iShares Bitcoin Trust ETF $120.00 −25.0% −25.0% — —"])
+      expect(table_rows).to eq(["SMH VanEck Semiconductor ETF $120.00 +50.00% +50.0% +50.0% +100% +900%",
+                                "VOO Vanguard S&P 500 ETF $120.00 +20.00% +20.0% +20.0% +50% +200%",
+                                "TLT iShares 20+ Year Treasury Bond ETF $120.00 −7.69% −7.7% −7.7% −25% −25%",
+                                "IBIT iShares Bitcoin Trust ETF $120.00 −25.00% −25.0% −25.0% — —"])
       expect(page).to have_text("96 funds are missing from the table, for lack of recent prices.")
     end
 

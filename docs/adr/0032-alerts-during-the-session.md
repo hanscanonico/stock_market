@@ -53,4 +53,4 @@ alerts page shows it (ADR 0030).
 - A condition met only between two checks, or undone by the close, is missed or announced: that is the user's choice.
 - An alert set during the session goes off at once if its indicator has already crossed since the last close.
 - The evening trades of a future, after 18:00 in New York, count in the day that is ending there.
-- Nothing is checked during the session on the day of a split, nor with the `live_quotes` switch off.
+- Nothing is checked during the session on the day of a split.

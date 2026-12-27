@@ -118,13 +118,4 @@ RSpec.describe "Claude's holdings at current prices" do
     ask
     expect(response).to have_http_status(:not_found)
   end
-
-  it "is off with the switch", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    page
-    expect(response.body).not_to include("live-stock-picks")
-
-    ask
-    expect(response).to have_http_status(:not_found)
-  end
 end

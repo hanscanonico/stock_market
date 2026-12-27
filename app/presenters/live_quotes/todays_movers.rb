@@ -19,7 +19,7 @@ module LiveQuotes
 
     def shown? = @movers.present? && @movers.any? && newer?(local_time.to_date)
 
-    def expected? = @movers.nil? && wanted? && Board.enabled? && !Board.paused?
+    def expected? = @movers.nil? && wanted? && !Board.paused?
 
     def lists = @movers ? @movers.lists : AWAITED_LISTS
     def status = @movers.status(@now)

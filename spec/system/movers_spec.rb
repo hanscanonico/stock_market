@@ -70,13 +70,13 @@ RSpec.describe "Market movers" do
 
     after { page.driver.browser.execute_cdp("Emulation.clearDeviceMetricsOverride") }
 
-    it "shows every column of the four tables whole", :aggregate_failures do
+    it "shows every column of its tables whole", :aggregate_failures do
       page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 360, height: 800,
                                                                             deviceScaleFactor: 1, mobile: true)
       visit "/fr/movers"
 
       expect(page).to have_css("#highs .positive", text: "+23,46 %").and have_css("#lows .negative", text: "-38,27 %")
-      expect(hidden_widths).to eq([0, 0, 0, 0])
+      expect(hidden_widths).to all(be_zero)
     end
   end
 

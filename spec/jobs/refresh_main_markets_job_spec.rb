@@ -37,10 +37,4 @@ RSpec.describe RefreshMainMarketsJob do
 
     expect { described_class.perform_now }.to have_enqueued_job(RefreshLiveQuotesJob).once.with(["BTC-USD"], day: true)
   end
-
-  it "asks for nothing without live prices" do
-    Flipper.disable(:live_quotes)
-
-    expect { described_class.perform_now }.not_to have_enqueued_job
-  end
 end

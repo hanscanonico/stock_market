@@ -6,6 +6,8 @@
   from the code. Flipper stays, with no feature in use.
 - 2026-12-04: `arena_backtests` (STO-103) gated backtests from 2026-12-02 until it was on for everyone,
   then left the code. Flipper stays, with no feature in use.
+- 2026-12-27: `live_quotes` (ADR 0026), the switch for current prices since 2026-12-23, left the code. Flipper
+  stays, with no feature in use.
 
 ## Context
 
@@ -31,8 +33,12 @@ without a deploy, and turns a bad rollout off.
   which we don't set, and the UI's version check, a browser fetch to flippercloud.io, is off. The UI's
   unlinked settings, which import or export every flag and whose "Migrate to Flipper Cloud" button posts
   them all to flippercloud.io without any token, answer 404: the route leaves out `/admin/flipper/settings`.
-- **Requests don't preload flags**, since only jobs read them. Specs run on Flipper's memory adapter,
-  emptied before each example, so a spec enables what it needs with `Flipper.enable`.
+- **Requests don't preload flags**, since only jobs read them. Specs run on a memory
+  adapter, emptied before each example.
+- **Every feature is on in specs** until an example calls `Flipper.disable` (since 2026-12-27). They were off
+  before: specs that didn't enable `live_quotes` went on testing pages without it after production had it, and only the removal
+  of the flag showed it. The pull request that adds a flag tests both states, and a spec refuses a flag that no
+  example switches off.
 
 ## Consequences
 

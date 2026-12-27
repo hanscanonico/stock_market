@@ -239,14 +239,4 @@ RSpec.describe "Arena at current prices" do
 
     expect(response.body).not_to include("20.00%")
   end
-
-  it "is off with the switch", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    ask("/live-arena?horizon=week")
-    expect(response).to have_http_status(:not_found)
-
-    get "/alpha-arena"
-    expect(response.body).not_to include("live-arena")
-    expect(texts(".arena-notes p").first).to eq("Figures are updated once a day.")
-  end
 end

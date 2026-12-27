@@ -140,15 +140,6 @@ RSpec.describe "Comparisons" do
       expect(response.parsed_body.css("template").map { |cell| cell.text.squish }).to include("Live", "$201.00", "$103.00")
     end
 
-    it "are the last closes with the feature switched off", :aggregate_failures do
-      Flipper.disable(:live_quotes)
-      get "/compare/nvda-vs-amd"
-
-      expect(rows(0).first.first(2)).to eq(["Price Close Dec 21", "$200.00"])
-      expect(html.at_css("#live_list")).to be_nil
-      expect(html.at_css("#pair_chart").element_children).to be_empty
-    end
-
     describe "drawn over the day" do
       include ActiveJob::TestHelper
 

@@ -17,7 +17,7 @@ class LiveQuotesCheckJob < ApplicationJob
 
   # Nothing is asked during an import or past the limit of requests, so there is nothing to learn then.
   def perform
-    return if !LiveQuotes::Board.enabled? || LiveQuotes::Board.importing? || LiveQuotes::Board.full?
+    return if LiveQuotes::Board.importing? || LiveQuotes::Board.full?
 
     silent = SYMBOLS.reject { |symbol| answers?(symbol) }
     return Rails.cache.delete(SILENT_SINCE) if silent.empty?

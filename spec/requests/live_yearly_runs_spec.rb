@@ -97,17 +97,6 @@ RSpec.describe "Stocks up every year at current prices" do
     expect { get "/stocks-up-every-year", headers: { "Sec-Fetch-Dest" => "document" } }.to have_enqueued_job
   end
 
-  it "stays on the closes, dated, without the switch", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    get "/stocks-up-every-year"
-
-    expect(rows).to eq([["$120.00", "+20.0%"], ["$95.00", "−5.0%"]])
-    expect(html.at_css("#us").text.squish).to include("At the close of Dec 22, 2026.")
-    expect(html.at_css("#live_yearly_runs")).to be_nil
-    refresh
-    expect(response).to have_http_status(:not_found)
-  end
-
   it "leaves the year to New York once Paris has finished it", :aggregate_failures do
     seed("CS.PA", 130, on: Date.new(2026, 12, 31), currency: "EUR")
     travel_to Time.utc(2026, 12, 31, 18)

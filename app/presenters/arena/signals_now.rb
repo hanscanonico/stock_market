@@ -9,14 +9,11 @@ module Arena
     # +closed_on+ is the day of a close, nil for the price of a day in progress.
     Answer = Data.define(:doing, :asset, :price, :closed_on)
 
-    # Nil with current prices switched off.
-    def self.build(positions) = (new(positions) if LiveQuotes::Board.enabled?)
-
     # Nil for a list of assets. +test+ is read with its last trade.
     def self.for_test(test)
       return unless test.example_symbol
 
-      build([SignalsPage::Position.new(result: test, stance: Stance.after(test.last_trade))])
+      new([SignalsPage::Position.new(result: test, stance: Stance.after(test.last_trade))])
     end
 
     # +positions+ are SignalsPage::Position: the tests on an asset all ran up to the same day.

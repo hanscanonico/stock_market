@@ -21,6 +21,13 @@ RSpec.describe "Live prices whose requests fail", :js do
     page.driver.browser.execute_cdp("Network.emulateNetworkConditions", offline: !on, latency: 0, downloadThroughput: -1, uploadThroughput: -1)
   end
 
+  def site(answering:)
+    page.execute_script(<<~JS, answering)
+      window.answeringFetch ??= window.fetch
+      window.fetch = arguments[0] ? window.answeringFetch : async () => new Response("", { status: 503 })
+    JS
+  end
+
   # The time to answer passes before the example goes on.
   def ask_again
     page.evaluate_async_script("document.dispatchEvent(new Event('visibilitychange')); setTimeout(arguments[0], 400)")
@@ -55,20 +62,20 @@ RSpec.describe "Live prices whose requests fail", :js do
   it "says so at the second failure of the site, above a list", :aggregate_failures do
     open_and_follow("/fr/instruments", "En direct")
 
-    Flipper.disable(:live_quotes)
+    site(answering: false)
     ask_again
     expect(page).to have_css("thead .is-live", wait: 0)
     ask_again
     expect(page).to have_css("thead .live-quote-status", exact_text: "Non actualisé").and have_no_css(".is-live")
 
-    Flipper.enable(:live_quotes)
+    site(answering: true)
     ask_again
     expect(page).to have_css("thead .is-live", exact_text: "En direct").and have_no_css("tbody .live-quote-status")
   end
 
   it "has screen readers say so once, however long it lasts", :aggregate_failures do
     open_and_follow("/instruments/AAPL", "Live")
-    Flipper.disable(:live_quotes)
+    site(answering: false)
     2.times { ask_again }
     expect(page).to have_css("#announcements", exact_text: "Prices have stopped updating.")
 
@@ -100,12 +107,12 @@ RSpec.describe "Live prices whose requests fail", :js do
     open_and_follow("/instruments/AAPL", "Live")
 
     2.times do
-      Flipper.disable(:live_quotes)
+      site(answering: false)
       ask_again
-      Flipper.enable(:live_quotes)
+      site(answering: true)
       ask_again
     end
-    Flipper.disable(:live_quotes)
+    site(answering: false)
     ask_again
     expect(page).to have_css("main .is-live", wait: 0)
   end

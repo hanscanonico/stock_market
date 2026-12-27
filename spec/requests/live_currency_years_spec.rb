@@ -91,15 +91,4 @@ RSpec.describe "The S&P 500 in a currency at the current price" do
     refresh("/live-markets/sp-500-in-euros")
     expect(response).to have_http_status(:no_content)
   end
-
-  context "without live prices" do
-    before { Flipper.disable(:live_quotes) }
-
-    it "gives the running year at the last close", :aggregate_failures do
-      get "/sp-500-in-euros"
-
-      expect(html.at_css("#live_currency_year")).to be_nil
-      expect(html.at_css("main").text.squish).to include("+10.0% in euros, and +10.0% in US dollars. At the close of Dec 22, 2026.")
-    end
-  end
 end

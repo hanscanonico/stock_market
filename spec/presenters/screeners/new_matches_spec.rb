@@ -113,10 +113,4 @@ RSpec.describe Screeners::NewMatches do
     expect(new_matches).to have_attributes(stale_symbols: [], started?: true, next_update: 300)
     expect(new_matches.rows.map(&:symbol)).to eq(%w[MID])
   end
-
-  it "is empty with the feature switched off" do
-    Flipper.disable(:live_quotes)
-
-    expect(new_matches).to have_attributes(symbols: [], rows: [], stale_symbols: [], next_update: nil)
-  end
 end

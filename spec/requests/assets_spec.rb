@@ -81,13 +81,13 @@ RSpec.describe "Assets" do
         create(:stock_value, asset: asset, date: Date.new(2026, 8, 10), open: 200.0, close: 209.7)
       end
 
-      it "dates each price as a daily close and says the data may be delayed" do
+      it "dates each price as a daily close and says that prices follow the markets" do
         get instruments_path
 
         page = response.parsed_body
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Close Aug 10")
         expect(page.at_css(".assets-table-note").text.squish)
-          .to start_with("Ranked by the money traded on the last full day. Prices are daily closes and may be delayed. ")
+          .to start_with("Ranked by the money traded on the last full day. Prices follow the markets while they are open. ")
       end
 
       it "says so in French on the French page" do
@@ -97,7 +97,7 @@ RSpec.describe "Assets" do
         expect(page.at_css(".asset-table-price-date").text.squish).to eq("Clôture 10 août")
         expect(page.at_css(".assets-table-note").text.squish)
           .to start_with("Classement selon les montants échangés pendant la dernière journée complète. " \
-                         "Les prix sont des clôtures quotidiennes, possiblement différées. ")
+                         "Les prix suivent les marchés pendant leur ouverture. ")
       end
     end
 

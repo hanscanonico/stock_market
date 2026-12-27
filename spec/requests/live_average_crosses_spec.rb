@@ -116,14 +116,4 @@ RSpec.describe "The golden cross page at the current prices" do
     expect(response.parsed_body.at_css("[id^=study_now_]").text).to include("below the 200-day average, at the close of Dec 23, 2026.")
     expect(response.body).to include("The last cross was a death cross, on Dec 23, 2026.")
   end
-
-  it "has nothing to follow with the switch off", :aggregate_failures do
-    seed(101)
-    Flipper.disable(:live_quotes)
-    get "/golden-death-crosses"
-    expect(response.parsed_body.at_css("#live_indexes")).to be_nil
-
-    answer
-    expect(response).to have_http_status(:not_found)
-  end
 end

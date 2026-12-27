@@ -5,8 +5,6 @@ class RefreshMainMarketsJob < ApplicationJob
   queue_as :quotes
 
   def perform
-    return unless LiveQuotes::Board.enabled?
-
     markets = LiveQuotes::Markets.of_every_language
     LiveQuotes::Board.ask_for(markets.stale_symbols, day: markets.undrawn?)
   end

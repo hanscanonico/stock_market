@@ -34,8 +34,8 @@ RSpec.describe "Lists that answer before they explain" do
         above, under = html.css("main p").partition { |line| (line <=> html.at_css("main table")).negative? }
 
         expect(above.size).to be_between(1, 2)
-        expect(above.map(&:text).join(" ")).not_to match(/Prices may be delayed|not a forecast/)
-        expect(under.map(&:text).join(" ")).to match(/at the close of Feb 1, 2027\. Prices may be delayed\..*They are not a forecast\./mi)
+        expect(above.map(&:text).join(" ")).not_to match(/Prices follow the markets|not a forecast/)
+        expect(under.map(&:text).join(" ")).to match(/Prices follow the markets.*the close of Feb 1, 2027\..*They are not a forecast\./mi)
       end
     end
 

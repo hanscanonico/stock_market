@@ -109,14 +109,4 @@ RSpec.describe "Where the indexes stand now" do
     expect(ask(symbols.join(",")).size).to eq(10)
     expect(ask("NOPE")).to be_empty
   end
-
-  it "stays at the closes with the switch off", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    get "/record-highs"
-    expect(levels.first).to start_with("11,400.00 Close Dec 22")
-    expect(followed).to be_nil
-
-    ask
-    expect(response).to have_http_status(:not_found)
-  end
 end

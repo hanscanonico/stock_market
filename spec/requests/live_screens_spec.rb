@@ -134,17 +134,6 @@ RSpec.describe "Screens at current prices" do
       expect(rows.map(&:first)).to eq(["DOWN DOWN Inc."])
       expect(response.body).to include("1 stock closed with a 14-day RSI below 30.")
     end
-
-    it "keeps the closes with the feature switched off", :aggregate_failures do
-      Flipper.disable(:live_quotes)
-      get "/fr/screeners/oversold-stocks"
-
-      expect(price_headers).to eq(["Prix Clôture 22 déc."])
-      expect(rows.sole.last(3)).to eq(["0,00", "61,00 $", "▼ -1,61 %"])
-      expect(followed_address).to be_nil
-      expect(response.body).not_to include("Pendant la séance")
-      expect(response.body).to include("Actions américaines à la clôture du 22 décembre 2026.")
-    end
   end
 
   describe "the screener's front page" do
@@ -185,15 +174,6 @@ RSpec.describe "Screens at current prices" do
 
       expect(texts).to include("67,00 $ En direct", "Actuel 31,58, hors critère", "140,00 $ En direct", "Actuel 100,00")
       expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
-    end
-
-    it "keeps the closes with the feature switched off", :aggregate_failures do
-      Flipper.disable(:live_quotes)
-      get "/screeners"
-
-      expect(rows.map(&:second)).to eq(["0.00", "100.00"])
-      expect(followed_address).to be_nil
-      expect(response.body).not_to include("During the session")
     end
 
     it "asks for nothing without a match", :aggregate_failures do

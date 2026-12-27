@@ -29,7 +29,7 @@ module Markets
     def now
       return @now if defined?(@now)
 
-      @now = (PricesNow.new(groups: closes, period: period) if LiveQuotes::Board.enabled? && !finished?)
+      @now = (PricesNow.new(groups: closes, period: period) unless finished?)
     end
 
     def prices_of(group) = now ? group.rows.map { |row| now.listed(row) } : []

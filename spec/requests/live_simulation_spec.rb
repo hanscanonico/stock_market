@@ -176,12 +176,4 @@ RSpec.describe "A simulation at the current price" do
       expect(update(url)).to be_empty
     end
   end
-
-  it "keeps the close with the switch off", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    simulate
-
-    expect(on_the_page["simulation_figures"]).to end_with("$200.00 Close Dec 22")
-    expect(followed).to be_nil
-  end
 end

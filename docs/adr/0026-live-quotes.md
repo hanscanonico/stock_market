@@ -192,7 +192,8 @@ many requests could get the server refused.
 - **A page that gets no more answers says so.** Without a network, or after two failed requests in a row, "Live" and
   "Delayed" become "Not updating" until the next answer. One failure alone is usually a deploy: the page asks again
   after ten seconds. Only the newest request counts, so an older answer can't bring "Live" back.
-- **A switch**, the Flipper feature `live_quotes`, takes it off every page without a deploy (ADR 0011).
+- **No switch.** The Flipper feature `live_quotes` could take it off every page until 2026-12-27. It was never needed:
+  a refusal by the source pauses the requests by itself, and pages go back to the closes. Taking it off now needs a deploy.
 
 ## Consequences
 

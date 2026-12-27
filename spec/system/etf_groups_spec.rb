@@ -35,9 +35,9 @@ RSpec.describe "US ETFs by type" do
       click_link "Dividend ETFs"
       expect(page).to have_css("h1", exact_text: "Dividend ETFs today").and have_text("Funds that pick companies for the dividends they pay or raise.")
       expect(page).to have_text("Since the start of 2026, 1 of these 3 funds has beaten the S&P 500, which has returned +20.0%. Their median return is +20.0%.")
-      expect(rows).to eq(["SCHD Schwab US Dividend Equity ETF $120.00 +25.0% — +20% +100%",
-                          "VYM Vanguard High Dividend Yield ETF $120.00 +20.0% — +100% +200%",
-                          "JEPI JPMorgan Equity Premium Income ETF $120.00 +9.1% — +50% —"])
+      expect(rows).to eq(["SCHD Schwab US Dividend Equity ETF $120.00 +25.00% +25.0% — +20% +100%",
+                          "VYM Vanguard High Dividend Yield ETF $120.00 +20.00% +20.0% — +100% +200%",
+                          "JEPI JPMorgan Equity Premium Income ETF $120.00 +9.09% +9.1% — +50% —"])
       expect(page).to have_text("the list isn't complete").and have_text("(checked on Dec 25, 2026)")
     end
 

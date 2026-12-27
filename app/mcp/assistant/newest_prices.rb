@@ -19,7 +19,7 @@ module Assistant
 
     def prices(wait:)
       list = newest
-      return list.prices if !LiveQuotes::Board.enabled? || LiveQuotes::Board.full?(requests: KEPT_FOR_PAGES + 1)
+      return list.prices if LiveQuotes::Board.full?(requests: KEPT_FOR_PAGES + 1)
 
       stale = list.stale_symbols
       LiveQuotes::Board.ask_for(stale)

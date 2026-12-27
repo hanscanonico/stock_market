@@ -199,14 +199,9 @@ RSpec.describe "The market's movers of the day" do
       expect(expected?).to be(false)
     end
 
-    it "is gone during a pause and with the feature switched off", :aggregate_failures do
+    it "is gone during a pause" do
       LiveQuotes::Board.pause(1.minute)
       expect(expected?).to be(false)
-
-      travel 2.minutes
-      Flipper.disable(:live_quotes)
-      expect(expected?).to be(false)
-      expect(page.at_css("[data-controller~='live-quotes']")).to be_nil
     end
   end
 end

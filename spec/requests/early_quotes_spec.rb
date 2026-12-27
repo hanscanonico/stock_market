@@ -188,14 +188,11 @@ RSpec.describe "Prices asked for as a page opens" do
     expect(enqueued_jobs.size).to eq(1)
   end
 
-  it "asks for nothing that is fresh, ranked by its last close or switched off", :aggregate_failures do
+  it "asks for nothing that is fresh or ranked by its last close", :aggregate_failures do
     publish(live_quote("AAPL"), live_quote("MSFT"))
     get "/instruments/AAPL", headers: opening
     get "/compare/aapl-vs-msft", headers: opening
     get "/instruments?sort=rises", headers: opening
-    Flipper.disable(:live_quotes)
-    get "/", headers: opening
-    get "/movers", headers: opening
 
     expect(asked).to be_empty
   end

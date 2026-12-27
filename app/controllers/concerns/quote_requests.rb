@@ -8,7 +8,7 @@ module QuoteRequests
 
   # The page does without if the queue is down.
   def ask_as_the_page_opens
-    yield if LiveQuotes::Board.enabled? && opened_by_a_browser?
+    yield if opened_by_a_browser?
   rescue StandardError => e
     Sentry.capture_exception(e)
   end

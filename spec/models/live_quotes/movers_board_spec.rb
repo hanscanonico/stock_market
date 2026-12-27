@@ -50,11 +50,4 @@ RSpec.describe LiveQuotes::MoversBoard do
 
     expect(RefreshMarketMoversJob).not_to have_been_enqueued
   end
-
-  it "holds nothing with the feature switched off" do
-    write("SA")
-    Flipper.disable(:live_quotes)
-
-    expect(described_class.read).to be_nil
-  end
 end

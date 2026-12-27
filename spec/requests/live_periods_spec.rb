@@ -221,7 +221,7 @@ RSpec.describe "Periods under way at the current prices" do
     quote(126.0)
     expect(refreshed("month_turns")).to eq([""])
 
-    Flipper.disable(:live_quotes)
+    Rails.cache.clear
     expect(shown("/turn-of-the-month")).to eq("The next turn of the month runs from Dec 31, 2026 to Jan 6, 2027.")
     travel_to(Time.utc(2027, 1, 1, 12))
     expect(shown("/turn-of-the-month")).to be_empty
@@ -267,14 +267,5 @@ RSpec.describe "Periods under way at the current prices" do
 
     expect(shown("/fr/sell-in-may")).to eq("De novembre 2026 à avril 2027 : +26,0 %, au cours actuel.")
     expect(shown("/fr/returns-by-quarter")).to eq("T4 2026 : +57,5 %, au cours actuel.")
-  end
-
-  it "stays on the closes with the switch off", :aggregate_failures do
-    seed
-    quote(126.0)
-    Flipper.disable(:live_quotes)
-
-    expect(shown("/stocks-by-president")).to eq("Donald Trump, in office since Jan 20, 2025: +20.0%, at the close of Dec 22, 2026.")
-    expect(response.parsed_body.at_css("#live_indexes")).to be_nil
   end
 end

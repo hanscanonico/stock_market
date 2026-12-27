@@ -182,12 +182,5 @@ RSpec.describe "Pausing live prices", :js do
       expect(page).to have_css("#live_simulation")
       expect_one_in("footer")
     end
-
-    it "is nowhere once live prices are switched off" do
-      Flipper.disable(:live_quotes)
-      visit root_path
-
-      expect(page).to have_no_css(".live-pause", visible: :all)
-    end
   end
 end

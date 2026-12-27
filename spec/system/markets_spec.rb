@@ -28,7 +28,7 @@ RSpec.describe "How markets did in a year" do
 
     expect(page).to have_current_path("/markets/2026")
     expect(page).to have_css("h1", text: "How markets have done in 2026 so far")
-    expect(page).to have_text("From the close of Dec 31, 2025 to the close of Dec 21, 2026.")
+    expect(page).to have_text("From the close of Dec 31, 2025. Prices follow the markets while they are open.")
     expect(page).to have_link("All the markets today", href: "/markets-today")
     expect(page).to have_text("The S&P 500 returned +8.6% with dividends, US bonds −0.6%, gold −16.2% and bitcoin −47.0%.")
   end
@@ -53,8 +53,8 @@ RSpec.describe "How markets did in a year" do
     within("#commodities") { expect(page).to have_css("tr", text: /Gold\s+GC=F\s+\$3,579\.50\s+▼ −16\.2%/) }
     expect(page).to have_css("#commodities .negative", text: "▼ −16.2%")
     within("#yields") { expect(page).to have_css("tr", text: /10 years\s+\^TNX\s+5\.01%\s+▲ \+0\.85 pts/) }
-    within("#bonds") { expect(page).to have_no_text("Close") }
-    within("#crypto") { expect(page).to have_text("to the close of Dec 20, 2026.") }
+    within("#bonds") { expect(page).to have_text("Close Dec 21") }
+    within("#crypto") { expect(page).to have_text("Close Dec 20") }
     expect(page).to have_no_css("#currencies")
   end
 

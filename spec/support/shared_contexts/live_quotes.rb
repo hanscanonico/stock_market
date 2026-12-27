@@ -2,10 +2,7 @@
 
 # The test cache keeps nothing, and quotes live nowhere else.
 RSpec.shared_context "with live quotes" do
-  before do
-    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
-    Flipper.enable(:live_quotes)
-  end
+  before { allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new) }
 
   def live_quote(symbol, at: Time.current, points: [], drawn_at: Time.current, **attributes)
     LiveQuotes::Quote.new(symbol: symbol, price: 110.0, previous_close: 100.0, at: at, zone: "America/New_York",

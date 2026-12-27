@@ -85,16 +85,6 @@ RSpec.describe "Live prices in lists" do
       expect(followed_symbols).to be_nil
       expect(response.body).to include("Prices are daily closes")
     end
-
-    it "keeps daily closes with the feature switched off", :aggregate_failures do
-      Flipper.disable(:live_quotes)
-      get "/instruments"
-
-      expect(price_headers).to eq(["Price Close Dec 22"])
-      expect(rows.map(&:second)).to all(eq("$100.00"))
-      expect(followed_symbols).to be_nil
-      expect(response.body).to include("Prices are daily closes")
-    end
   end
 
   describe "the state that most prices share" do
@@ -247,19 +237,6 @@ RSpec.describe "Live prices in lists" do
     get followed_address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
     expect(response.body).to include("$102.50")
     expect(response.body).not_to include("market-day")
-  end
-
-  it "draws the past year alone in a watchlist of daily closes", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    user = create(:user)
-    apple = Asset.find_by_symbol("AAPL")
-    seed_asset_values(apple, [Date.new(2025, 12, 23), Date.new(2026, 12, 22)]) { |_date, i| { close: [50, 100][i] } }
-    create(:watchlist_item, user: user, asset: apple)
-    login_as(user, scope: :user)
-    get "/watchlist"
-
-    expect(main_text).to include("Prices are daily closes", "+100.0%")
-    expect(response.parsed_body.css(".day-chart-line").map { it.ancestors("td").first["class"] }).to eq(["asset-table-year"])
   end
 
   describe "the answer to a list" do
