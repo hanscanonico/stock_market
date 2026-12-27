@@ -15,4 +15,16 @@ RSpec.describe "Content security policy", :js do
     expect(page.title).not_to eq("Taken over")
     expect(page.driver.browser.logs.get(:browser).map(&:message)).to include(/inline event handler/)
   end
+
+  it "lets PostHog's recording start its worker, which it makes from a blob" do
+    visit support_path
+    answer = page.evaluate_async_script(<<~JS)
+      const [done] = arguments
+      const worker = new Worker(URL.createObjectURL(new Blob(["postMessage('started')"])))
+      worker.onmessage = ({ data }) => done(data)
+      worker.onerror = () => done("stopped")
+    JS
+
+    expect(answer).to eq("started")
+  end
 end

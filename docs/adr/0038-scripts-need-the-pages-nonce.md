@@ -1,4 +1,4 @@
-# 0038 — A script runs only if the page says so
+# 0038 — The content security policy is enforced, with a new nonce for each page
 
 - Status: Accepted
 - Date: 2026-12-27
@@ -22,7 +22,11 @@ over https, which is what an attacker would use.
 
 ## Consequences
 
-- An inline script needs `nonce: content_security_policy_nonce` and belongs in the `<head>`, like `shared/_theme`. In
-  the body, it wouldn't run after a Turbo visit: the browser keeps the nonce of the first page it loaded.
+- An inline script needs `nonce: content_security_policy_nonce`, or it doesn't run when its page is loaded in full.
+- The policy backs up the escaping of what users type and never replaces it: Turbo makes the scripts of the HTML it
+  renders anew, and `'strict-dynamic'` lets a running script do that, whatever their nonce.
 - An `onclick` attribute or a `javascript:` link does nothing: use a Stimulus controller.
-- Flipper's pages send their own policy, which Rails leaves alone.
+- Flipper's pages send their own policy, which Rails leaves alone. Doorkeeper's `form_post` page has a script without a
+  nonce, so `oauth/authorizations/form_post` replaces it.
+- Firefox 115 and 116 don't load PostHog for a visitor who accepts its cookies after a Turbo visit, as they read the
+  nonce from an element that Turbo has emptied by then.

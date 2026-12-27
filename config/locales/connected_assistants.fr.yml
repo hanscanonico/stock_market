@@ -30,6 +30,10 @@ fr:
     stop: "Vous pourrez déconnecter cet assistant à tout moment depuis la page de votre compte."
     approve: "Connecter"
     refuse: "Annuler"
+    form_post:
+      title: "Retour à votre assistant"
+      subtitle: "S'il ne se passe rien, envoyez-lui votre réponse vous-même."
+      send: "Envoyer ma réponse"
     error:
       title: "Cet assistant ne peut pas se connecter"
       subtitle: "Sa demande est incomplète ou périmée"

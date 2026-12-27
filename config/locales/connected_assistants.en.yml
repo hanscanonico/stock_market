@@ -30,6 +30,10 @@ en:
     stop: "You can disconnect it at any time from your account page."
     approve: "Connect"
     refuse: "Cancel"
+    form_post:
+      title: "Going back to your assistant"
+      subtitle: "If nothing happens, send it your answer yourself."
+      send: "Send my answer"
     error:
       title: "This assistant can't connect"
       subtitle: "Its request is incomplete or out of date"

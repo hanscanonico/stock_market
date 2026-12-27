@@ -1,0 +1,12 @@
+<%# locals: (auth:) %>
+<%# For an assistant that asks for its answer in a form. Doorkeeper's own page has no nonce, so its script would not run. %>
+<% page_title(t("assistant_consent.form_post.title")) %>
+<%= render layout: "devise/shared/card", locals: { title: t("assistant_consent.form_post.title"), subtitle: t("assistant_consent.form_post.subtitle") } do %>
+  <%= form_with url: @pre_auth.redirect_uri, id: "assistant_answer", authenticity_token: false, data: { turbo: false } do |f| %>
+    <% auth.body.compact.each do |field, value| %>
+      <%= f.hidden_field field, value: value, id: nil %>
+    <% end %>
+    <%= f.submit t("assistant_consent.form_post.send"), name: nil, class: "btn btn-block btn-primary" %>
+  <% end %>
+  <script nonce="<%= content_security_policy_nonce %>">document.getElementById("assistant_answer").submit()</script>
+<% end %>
