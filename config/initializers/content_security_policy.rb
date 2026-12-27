@@ -7,8 +7,11 @@ Rails.application.configure do
     policy.img_src     :self, :https, :data
     policy.object_src  :none
     policy.base_uri    :none
-    # No host by name: a script runs if it has the page's nonce or if a running script loads it (ADR 0038).
-    policy.script_src  :strict_dynamic
+    # Our own address, from which Cloudflare serves one too, then those of others by their path: their hosts also serve
+    # the scripts of anybody (ADR 0038).
+    policy.script_src  :self, "https://cdn.jsdelivr.net/npm/@sentry/", "https://cdn.jsdelivr.net/npm/@sentry-internal/",
+                       "https://cdn.jsdelivr.net/npm/posthog-js@1/", "https://eu-assets.i.posthog.com/static/",
+                       "https://www.googletagmanager.com/gtag/"
     # PostHog's session recording starts a worker from a blob.
     policy.worker_src  :self, :blob
     # Styles only: views use inline style attributes and Turbo injects its progress-bar styles.

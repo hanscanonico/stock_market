@@ -16,6 +16,20 @@ RSpec.describe "Content security policy", :js do
     expect(page.driver.browser.logs.get(:browser).map(&:message)).to include(/inline event handler/)
   end
 
+  # As Cloudflare does with the one that shows the email addresses it has hidden in a page.
+  it "runs a script of our own address that was added to the text of a page" do
+    visit support_path
+    answer = page.evaluate_async_script(<<~JS)
+      const [done] = arguments
+      const { imports } = JSON.parse(document.querySelector("script[type=importmap]").textContent)
+      document.addEventListener("securitypolicyviolation", () => done("stopped"))
+      document.write(`<script src="${imports["chart.js"]}"><${""}/script>`)
+      setInterval(() => window.Chart && done("ran"), 50)
+    JS
+
+    expect(answer).to eq("ran")
+  end
+
   it "lets PostHog's recording start its worker, which it makes from a blob" do
     visit support_path
     answer = page.evaluate_async_script(<<~JS)
