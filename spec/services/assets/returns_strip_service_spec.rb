@@ -47,6 +47,11 @@ RSpec.describe Assets::ReturnsStripService do
                                 "YTD" => Date.new(2025, 12, 31), "1Y" => Date.new(2025, 5, 26))
       end
 
+      it "reads the newest close and those the seven returns start from, not the years between" do
+        asset
+        expect(count_rows { described_class.call(asset: asset, today: today) }).to eq(8)
+      end
+
       it "computes positive 1Y growth" do
         cells = described_class.call(asset: asset, today: today).index_by { |c| c[:label] }
         # Linear ramp 100→200 over ~1241 days; close 1Y ago is ~170.67, today 200.
@@ -231,6 +236,12 @@ RSpec.describe Assets::ReturnsStripService do
         expect(year_to_date(Date.new(2026, 1, 2))).to include(available: true, value: 25.0)
         expect(year_to_date(Date.new(2026, 1, 10))).to include(available: true, value: 25.0)
         expect(year_to_date(Date.new(2026, 1, 11))).to include(available: false, value: nil)
+      end
+
+      it "counts that year from the last close before it, which no other period starts from" do
+        seed_asset_values(asset, [Date.new(2025, 1, 2)]) { { close: 50.0 } }
+
+        expect(year_to_date(Date.new(2026, 1, 2))).to include(from: Date.new(2024, 12, 31), value: 25.0)
       end
 
       it "names that finished year, and only on the year to date", :aggregate_failures do

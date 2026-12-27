@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module Assets
-  # One ordered query; anchor closes are found by in-memory binary search, not per-window queries.
+  # One query for all the periods. The close each starts from is then found by binary search.
   class ReturnsStripService
     include Callable
 
@@ -18,6 +18,12 @@ module Assets
       { label: "5Y",  anchor: ->(today) { today - 1826 } },
       { label: "10Y", anchor: ->(today) { today - 3652 } }
     ].freeze
+
+    # The last day with a close on or before each start, and the newest.
+    COMPARED_SQL = <<~SQL.squish
+      date IN (SELECT (SELECT MAX(date) FROM asset_values WHERE asset_id = :asset_id AND date <= start)
+               FROM unnest(ARRAY[:starts]::date[] || 'infinity'::date) AS start)
+    SQL
 
     # In the first days of January the newest session is still last year's, and so is the year to date.
     def self.start_of(window, today:, session:)
@@ -60,20 +66,24 @@ module Assets
     end
 
     def ordered_history
-      @ordered_history ||= if @source_currency == @target_currency
-                             needed_values.pluck(:date, :close)
-                           else
-                             converted = Currencies::ConverterService.call(
-                               asset_values: needed_values,
-                               source_currency: @source_currency,
-                               target_currency: @target_currency
-                             )
-                             converted.map { |v| [v.date, v.close] }
-                           end
+      return compared_closes if @source_currency == @target_currency
+
+      Currencies::ConverterService.call(
+        asset_values: values_since_first_start, source_currency: @source_currency, target_currency: @target_currency
+      ).map { |v| [v.date, v.close] }
     end
 
-    # The S&P 500 has a century of closes, and an open page asks every 15 seconds.
-    def needed_values
+    # An open page asks every 15 seconds. In the first days of January, the newest session may still be last year's.
+    def compared_closes
+      starts = [@today, @today - Asset::STALE_AFTER_DAYS].product(WINDOWS).map do |session, window|
+        self.class.start_of(window, today: @today, session: session)
+      end
+      @asset.asset_values.where(COMPARED_SQL, asset_id: @asset.id, starts: starts.uniq)
+            .order(:date).pluck(:date, :close)
+    end
+
+    # All of them: a day without an exchange rate leaves its place to the last one that has it.
+    def values_since_first_start
       earliest = WINDOWS.map { |window| window[:anchor].call(@today) }.min
       first_needed = @asset.asset_values.where(date: ..earliest).maximum(:date) || earliest
       @asset.asset_values.where(date: first_needed..).order(date: :asc)

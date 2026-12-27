@@ -7,6 +7,13 @@ module QueryCounting
     ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &)
     count
   end
+
+  def count_rows(&)
+    rows = 0
+    counter = ->(*, payload) { rows += payload[:row_count].to_i unless payload[:name] == "SCHEMA" }
+    ActiveSupport::Notifications.subscribed(counter, "sql.active_record", &)
+    rows
+  end
 end
 
 RSpec.configure { |config| config.include QueryCounting }
