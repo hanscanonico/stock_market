@@ -72,9 +72,9 @@ RSpec.describe "Stocks Index" do
 
     it "is in the currency of each asset, short, and left out of an index", :aggregate_failures do
       visit instruments_path
-      expect([money("KO"), money("MC.PA"), money("^GSPC")]).to eq(["$1.5B", "—", "—"])
+      expect([money("KO"), money("MC.PA"), money("^GSPC")]).to eq(["$1.50B", "—", "—"])
       visit "/fr/instruments"
-      expect(money("KO")).to eq("1,5 Md $")
+      expect(money("KO")).to eq("1,50 Md $")
 
       visit instruments_path(category: "index")
       expect(page).to have_css(".asset-table-row", text: "^GSPC").and have_no_css(".asset-table-money")

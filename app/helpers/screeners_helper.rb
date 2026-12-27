@@ -41,9 +41,17 @@ module ScreenersHelper
 
   # The value of the last close, and under it the one at the current price.
   def match_value(match, values_now)
-    value = match[:value]
-    closing = grouped_number(value, precision: values_now.digits_of(value)) if value
+    closing = value_past(values_now.threshold, match[:value])
     safe_join([closing, screen_value_now_tag(match[:asset], values_now)], " ")
+  end
+
+  # Names the value an email gives, as the condition may start with the price instead.
+  def match_measure(screener, value)
+    t("alerts.measure", name: alert_left_label(screener), value: value_past(screener.threshold, value))
+  end
+
+  def value_past(threshold, value)
+    grouped_number(value, precision: SmallNumber.decimals_beside(threshold, value)) if value
   end
 
   def screen_value(now) = grouped_number(now.value, precision: now.digits)

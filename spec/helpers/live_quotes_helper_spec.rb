@@ -3,6 +3,15 @@
 require "rails_helper"
 
 RSpec.describe LiveQuotesHelper do
+  it "writes large amounts with three figures, to line up in a column" do
+    amounts = [196_558_036, 1_190_400_000, 1_200_000_000, 40_000_000, 1_000].map { |amount| helper.short_volume(amount) }
+    expect(amounts).to eq(%w[197M 1.19B 1.20B 40.0M 1.00K])
+  end
+
+  it "counts a few shares one by one" do
+    expect([0, 5, 37, 999].map { |shares| helper.short_volume(shares) }).to eq(%w[0 5 37 999])
+  end
+
   include ActiveSupport::Testing::TimeHelpers
 
   include_context "with live quotes"

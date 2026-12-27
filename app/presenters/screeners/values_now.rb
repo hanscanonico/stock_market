@@ -5,6 +5,8 @@ module Screeners
   class ValuesNow
     Now = Data.define(:value, :digits, :holds)
 
+    delegate :threshold, to: :@criteria
+
     # +list+ is a LiveQuotes::PriceList that holds the matches.
     def self.build(criteria:, list:) = new(criteria, list)
 
@@ -19,13 +21,10 @@ module Screeners
 
     def for(asset)
       answer = answers[asset.id]
-      Now.new(value: answer.value, digits: digits_of(answer.value), holds: answer.holds?) if answer&.value
-    end
+      return unless answer&.value
 
-    # Enough that a value never reads as sitting on the threshold: 29.996, not 30.00.
-    def digits_of(value)
-      usual = value.zero? || value.abs >= 1 ? 2 : SmallNumber.decimals(value)
-      (usual..8).find { |digits| value.round(digits) != @criteria.threshold } || usual
+      Now.new(value: answer.value, digits: SmallNumber.decimals_beside(threshold, answer.value),
+              holds: answer.holds?)
     end
 
     private

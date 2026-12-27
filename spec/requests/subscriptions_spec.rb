@@ -87,7 +87,7 @@ RSpec.describe "Subscriptions" do
           stub_const("SavedScreeners::SampleEmail::ROWS", 1)
           get new_subscription_path
 
-          expect(response.parsed_body.css(".sample-email-matches li").map { |row| row.text.squish }).to match([/\ADROP — Drop Inc\. \d/, "and 1 more"])
+          expect(response.parsed_body.css(".sample-email-matches li").map { |row| row.text.squish }).to match([/\ADROP — Drop Inc\. \d+\.\d\d\z/, "and 1 more"])
         end
       end
 

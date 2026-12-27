@@ -274,7 +274,7 @@ fr:
       order:
         label: "Ordre de la liste"
         most_traded: "Les plus échangés"
-        main: "Les principaux d'abord"
+        main: "Les principaux"
         closest: "Les plus proches"
         rises: "Plus fortes hausses"
         falls: "Plus fortes baisses"

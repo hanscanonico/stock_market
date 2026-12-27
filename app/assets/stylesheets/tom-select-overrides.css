@@ -112,6 +112,10 @@ body .ts-wrapper.single.dropdown-active .ts-control {
   color: var(--paper);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  body .ts-dropdown-content { scroll-behavior: auto; }
+}
+
 .ts-wrapper .ts-dropdown .option:hover {
   background-color: var(--paper-warm);
   color: var(--ink);

@@ -317,7 +317,8 @@
 
 /* The bar of a phone has no room for "Connexion": it moves to the menu. */
 @media (max-width: 30em) {
-  .navbar-container { padding: 0 var(--space-3); }
+  /* In line with the page: the menu's icon has a margin of its own. */
+  .navbar-container { padding-right: var(--space-2); }
 
   .navbar-logo { font-size: var(--font-size-lg); }
 
@@ -331,14 +332,15 @@
 }
 
 @media (width < 22.5em) {
-  .navbar-container {
-    padding: 0 var(--space-2);
-    gap: var(--space-1);
-  }
+  .navbar-container { gap: var(--space-1); }
+
+  .navbar-auth .btn-primary { padding-inline: var(--space-2); }
 }
 
 /* Large text on a phone leaves no room for "Sign up": the menu leads to the sign-in page, which offers it. */
 @media (max-width: 19em) {
+  .navbar-container { padding-left: var(--space-2); }
+
   .navbar-auth .btn-primary,
   .navbar-dropdown-caret { display: none; }
 }

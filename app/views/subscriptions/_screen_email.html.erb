@@ -7,7 +7,7 @@
   </p>
   <ul class="sample-email-matches text-sm" role="list">
     <% email.shown.each do |match| %>
-      <li><span><%= match.symbol %> — <%= match.name %></span> <span><%= alert_number(match.value) %></span></li>
+      <li><span><%= match.symbol %> — <%= match.name %></span> <span><%= value_past(email.screener.threshold, match.value) %></span></li>
     <% end %>
     <% if email.hidden_count.positive? %>
       <li class="text-muted"><%= t("subscriptions.new.emails.more", count: email.hidden_count) %></li>
