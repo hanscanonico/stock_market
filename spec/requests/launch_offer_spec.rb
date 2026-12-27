@@ -73,11 +73,16 @@ RSpec.describe "Launch offer" do
       end
     end
 
-    it "stays closed for the browser that closed it" do
-      cookies[LaunchOfferHelper::CLOSED_COOKIE] = "1"
+    it "stays closed for the browser that closed it, in a cookie that the server writes once for 30 days", :aggregate_failures do
+      cookies[ClosedLaunchOffer::COOKIE] = ClosedLaunchOffer::BY_SCRIPT
       get support_path
-
+      written = Array(response.headers["Set-Cookie"]).join("\n")[/launch_offer_closed=server.*/]
       expect(bar).to be_nil
+      expect(Time.zone.parse(written[/expires=([^;]+)/, 1])).to be_within(1.minute).of(30.days.from_now)
+
+      get support_path
+      expect(bar).to be_nil
+      expect(response.headers["Set-Cookie"].to_s).not_to include("launch_offer_closed")
     end
   end
 

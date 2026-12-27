@@ -22,7 +22,7 @@ RSpec.describe "Launch offer bar", :js do
     visit support_path
     close_the_bar
     expect(page).to have_no_css(".offer-bar")
-    cookie = page.driver.browser.manage.cookie_named(LaunchOfferHelper::CLOSED_COOKIE.to_s)
+    cookie = page.driver.browser.manage.cookie_named(ClosedLaunchOffer::COOKIE.to_s)
     expect(cookie[:expires].to_time).to be_within(1.hour).of(30.days.from_now)
 
     click_link "About"
@@ -37,8 +37,28 @@ RSpec.describe "Launch offer bar", :js do
     close_the_bar
     page.go_back
 
-    expect(page).to have_no_css("h1", text: "About VantageLedger")
+    expect(page).to have_css("h1", text: "Support")
     expect(page).to have_no_css(".offer-bar")
+  end
+
+  it "leaves the keyboard at the header that follows it" do
+    visit support_path
+    close_the_bar
+    page.driver.browser.action.send_keys(:tab).perform
+
+    expect(page).to have_css(".navbar-logo:focus")
+  end
+
+  context "with a phone on its side" do
+    after { clear_emulated_width }
+
+    it "leaves the end of the header's menu on the screen" do
+      page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 640, height: 320, deviceScaleFactor: 1, mobile: true)
+      visit support_path
+      find("button[aria-controls='navbar-links']").click
+
+      expect(find_by_id("navbar-links").rect.then { it.y + it.height }).to be <= 320
+    end
   end
 
   context "with a phone" do

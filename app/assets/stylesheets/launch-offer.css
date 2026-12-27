@@ -7,6 +7,9 @@
   line-height: var(--line-height-snug);
 }
 
+/* Its height on a phone, two lines, which the header's menus leave free. */
+.offer-bar:not([hidden]) ~ .navbar { --offer-bar-room: 3.5rem; }
+
 .offer-bar-link {
   flex: 1;
   padding: var(--space-2) 0 var(--space-2) var(--space-4);

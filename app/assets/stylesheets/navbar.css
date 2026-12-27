@@ -287,7 +287,7 @@
     left: 0;
     right: 0;
     z-index: var(--z-fixed);
-    max-height: calc(100dvh - var(--navbar-height));
+    max-height: calc(100dvh - var(--navbar-height) - var(--offer-bar-room, 0rem));
     overflow-y: auto;
     padding: var(--space-2) 0;
     border-bottom-color: var(--ink);

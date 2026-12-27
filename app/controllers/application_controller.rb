@@ -3,6 +3,7 @@
 class ApplicationController < ActionController::Base
   include Pagy::Method
   include AnalyticsConsent
+  include ClosedLaunchOffer
   include SignupAttribution
   include StaleForms
 

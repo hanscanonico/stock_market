@@ -1,18 +1,17 @@
 import { Controller } from "@hotwired/stimulus"
 
-const THIRTY_DAYS = 30 * 24 * 60 * 60
-
 export default class extends Controller {
-  static values = { cookie: String }
+  static values = { cookie: String, seconds: Number }
 
   // Back can show a copy of the page from before the bar was closed.
   connect() {
-    if (document.cookie.split("; ").includes(`${this.cookieValue}=1`)) this.element.hidden = true
+    const [name] = this.cookieValue.split("=")
+    if (document.cookie.split("; ").some((cookie) => cookie.startsWith(`${name}=`))) this.element.hidden = true
   }
 
   close() {
     const secure = location.protocol === "https:" ? "; secure" : ""
-    document.cookie = `${this.cookieValue}=1; path=/; max-age=${THIRTY_DAYS}; samesite=lax${secure}`
+    document.cookie = `${this.cookieValue}; path=/; max-age=${this.secondsValue}; samesite=lax${secure}`
     this.element.hidden = true
   }
 }
