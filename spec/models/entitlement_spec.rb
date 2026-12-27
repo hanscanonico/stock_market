@@ -209,40 +209,25 @@ RSpec.describe Entitlement do
     end
   end
 
-  describe "a Pro trial" do
-    let(:trial_user) { build_stubbed(:user, :on_pro_trial) }
-
-    it "gives a free member Pro's rights while it runs", :aggregate_failures do
-      expect(described_class.active_alert_limit(trial_user)).to be_nil
-      expect(described_class.saved_screener_limit(trial_user)).to be_nil
-      expect(described_class.arena_agent_limit(trial_user)).to be_nil
-      expect(described_class.daily_backtest_limit(trial_user)).to be_nil
-      expect(described_class.notify_saved_screener?(trial_user)).to be(true)
-      expect(described_class.free_limits?(trial_user)).to be(false)
+  describe "a free member's Pro trial" do
+    let(:rules) do
+      %i[active_alert_limit saved_screener_limit daily_screener_scan_limit arena_agent_limit arena_follow_limit daily_backtest_limit
+         daily_assistant_call_limit notify_saved_screener? email_arena_trades? publish_arena_agent? check_arena_settings?]
     end
 
-    context "once it has ended" do
-      let(:trial_user) { build_stubbed(:user, pro_trial_ends_at: 1.minute.ago) }
+    def rights(user) = rules.index_with { described_class.public_send(it, user) }
 
-      it "holds the member to the free limits again", :aggregate_failures do
-        expect(described_class.active_alert_limit(trial_user)).to eq(1)
-        expect(described_class.notify_saved_screener?(trial_user)).to be(false)
-        expect(described_class.free_limits?(trial_user)).to be(true)
+    it "gives every right of Pro while it runs" do
+      expect(rights(build_stubbed(:user, :on_pro_trial))).to eq(rights(pro_user))
+    end
+
+    {
+      "its time has passed" => { pro_trial_ends_at: 1.minute.ago },
+      "a subscription was started and canceled during it" => { pro_trial_ends_at: 3.days.from_now, subscription_status: "canceled" }
+    }.each do |reason, attributes|
+      it "is over once #{reason}" do
+        expect(rights(build_stubbed(:user, **attributes))).to eq(rights(free_user))
       end
-    end
-
-    context "with a subscription started and canceled during it" do
-      let(:trial_user) { build_stubbed(:user, :on_pro_trial, subscription_status: "canceled") }
-
-      it "is over for good" do
-        expect(described_class.active_alert_limit(trial_user)).to eq(1)
-      end
-    end
-  end
-
-  describe ".free_limits?" do
-    it "holds free members and guests to the free plan, not Pro members" do
-      expect([free_user, nil, pro_user].map { described_class.free_limits?(it) }).to eq([true, true, false])
     end
   end
 end

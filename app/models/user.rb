@@ -12,9 +12,6 @@ class User < ApplicationRecord
   GRACE_STATUSES = %w[active trialing past_due].freeze
 
   PRO_TRIAL_LENGTH = 7.days
-  # Once per account, and never after a subscription, which also ends a running trial for good.
-  PRO_TRIAL_TAKERS = { plan: "free", pro_trial_ends_at: nil, stripe_subscription_id: nil,
-                       subscription_status: nil }.freeze
 
   # In percent of the last close: the moves of a watched asset that a user can ask to hear about.
   WATCHLIST_MOVES = [3, 5, 10].freeze
@@ -79,11 +76,16 @@ class User < ApplicationRecord
     update!(stripe_subscription_id: nil, subscription_status: "canceled", subscription_cancel_at: nil, plan: :free)
   end
 
-  def pro_trial_available? = PRO_TRIAL_TAKERS.all? { |column, value| self[column] == value }
+  def pro_trial_available? = free? && pro_trial_ends_at.nil? && never_subscribed?
 
-  def pro_trial_running? = pro_trial_ends_at.present? && pro_trial_ends_at.future? && subscription_status.nil?
+  def pro_trial_running? = pro_trial_ends_at.present? && pro_trial_ends_at.future? && never_subscribed?
 
   def pro_ends_on
     subscription_cancel_at&.to_date
   end
+
+  private
+
+  # A subscription ends the trial for good, even once it is canceled.
+  def never_subscribed? = stripe_subscription_id.nil? && subscription_status.nil?
 end

@@ -2,9 +2,7 @@
 
 module Users
   class StartProTrialService
-    def self.call(user)
-      new(user).call
-    end
+    include Callable
 
     def initialize(user)
       @user = user

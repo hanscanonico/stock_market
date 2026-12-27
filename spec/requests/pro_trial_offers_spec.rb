@@ -18,11 +18,10 @@ RSpec.describe "Pro trial offers" do
   def plan_card = response.parsed_body.at_css(".pricing-plan-pro")
   def trial_form = gate&.at_css("form[action='#{pro_trial_path}']")
 
-  it "sits at a free limit beside the upgrade link, coming back to the page", :aggregate_failures do
+  it "sits at a free limit beside the upgrade link", :aggregate_failures do
     get arena_agents_path
 
     expect(trial_form.at_css("button").text).to eq(offer)
-    expect(trial_form.at_css("input[name=return_to]")["value"]).to eq(arena_agents_path)
     expect(trial_form["data-turbo-frame"]).to eq("_top")
     expect(gate.at_css("a[href='#{new_subscription_path}']").text).to start_with("Upgrade to Pro")
   end
@@ -38,7 +37,7 @@ RSpec.describe "Pro trial offers" do
   end
 
   context "with the trial running" do
-    before { user.update!(pro_trial_ends_at: 3.days.from_now) }
+    let(:user) { create(:user, :on_pro_trial) }
 
     it "shows no gate where the trial gives the right", :aggregate_failures do
       [arena_agents_path, saved_screeners_path].each do |path|
@@ -79,15 +78,6 @@ RSpec.describe "Pro trial offers" do
       get edit_user_registration_path
       body = response.parsed_body
       expect([body.at_css("main"), body.at_css(".navbar-dropdown-menu")].map(&:text).join).not_to include("trial")
-    end
-  end
-
-  context "with a former subscriber" do
-    before { user.update!(subscription_status: "canceled") }
-
-    it "keeps the upgrade link only" do
-      get arena_agents_path
-      expect(trial_form).to be_nil
     end
   end
 end

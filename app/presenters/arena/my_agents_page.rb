@@ -28,7 +28,7 @@ module Arena
     end
 
     def upgrade?
-      full? && Entitlement.free_limits?(@user)
+      full? && limit.present?
     end
 
     def rows

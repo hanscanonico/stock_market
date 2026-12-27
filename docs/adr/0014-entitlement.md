@@ -33,9 +33,9 @@ places, and each quota in two (STO-20).
 ## Consequences
 
 - A new plan rule goes into `Entitlement`, with a row in `entitlement_spec` and, if a controller or view
-  asks it, an ability and a row in the `ability_spec` matrix. A direct `user.pro?` is fine for showing the
-  plan itself (navbar badge, billing page) or for choosing an upsell, but not for deciding what a user
-  may do.
+  asks it, an ability and a row in the `ability_spec` matrix. A direct `user.pro?` is fine only for showing the
+  plan itself (navbar badge, billing page). What a user may do, and whether to offer them Pro, comes from
+  `Entitlement`: a limit is one of the free plan if its rule gives a number, and Pro lifts it.
 - A rule on which the plans differ is also a line of the pricing page: it gets a place in
   `Subscriptions::PricingPage::RULES` and a `subscriptions.new.rules.<name>` text in each language.
   `pricing_page_spec` fails until it has them.
@@ -49,4 +49,3 @@ places, and each quota in two (STO-20).
   reads the date, so the trial ends by itself when the time passes, with no job or webhook. Any subscription
   status ends it for good, so a subscription taken during the trial and canceled later doesn't bring it back.
   At its end nothing is deleted: the member is held to the free limits exactly as after a canceled subscription.
-  A check that decides between a free limit and a fair-use cap asks `Entitlement.free_limits?`, not `user.free?`.

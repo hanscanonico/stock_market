@@ -40,12 +40,16 @@ RSpec.describe "Saved screeners through MCP" do
     expect(SavedScreener.count).to eq(1)
   end
 
-  it "stops a Pro user at the most an account can have, without a word about Pro", :aggregate_failures do
+  it "stops a Pro user, or one on trial, at the most an account can have, without a word about Pro", :aggregate_failures do
     stub_const("Entitlement::MOST_SAVED_SCREENERS", 2)
     user.update!(plan: "pro")
     create_list(:saved_screener, 2, user: user)
-    expect(refusal_of("create_saved_screener", **oversold)).to start_with("Nothing was saved: ").and(satisfy { |text| text.exclude?("Pro") })
-    expect(SavedScreener.count).to eq(2)
+
+    [{ plan: "pro" }, { plan: "free", pro_trial_ends_at: 3.days.from_now }].each do |rights|
+      user.update!(rights)
+      expect(refusal_of("create_saved_screener", **oversold)).to start_with("Nothing was saved: ").and(satisfy { |text| text.exclude?("Pro") })
+      expect(SavedScreener.count).to eq(2)
+    end
   end
 
   it "says what is missing", :aggregate_failures do

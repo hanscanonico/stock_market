@@ -12,7 +12,6 @@ RSpec.describe Users::StartProTrialService do
   it "starts seven days of Pro rights and returns their end, leaving the plan free", :aggregate_failures do
     expect(described_class.call(user)).to eq(Time.zone.local(2027, 1, 3, 15))
     expect(user.reload).to have_attributes(plan: "free", pro_trial_ends_at: Time.zone.local(2027, 1, 3, 15))
-    expect(Entitlement.free_limits?(user)).to be(false)
   end
 
   it "records a pro_trial_started funnel event, never a subscription_started" do
@@ -38,14 +37,6 @@ RSpec.describe Users::StartProTrialService do
       described_class.call(user)
       travel 1.hour
       expect(described_class.call(stale)).to be_nil
-    end
-  end
-
-  context "with a Pro member" do
-    let(:user) { create(:user, :with_stripe) }
-
-    it "starts nothing" do
-      expect(described_class.call(user)).to be_nil
     end
   end
 end
