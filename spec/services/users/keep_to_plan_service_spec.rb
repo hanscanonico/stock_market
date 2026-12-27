@@ -53,6 +53,14 @@ RSpec.describe Users::KeepToPlanService do
       expect(described_class.call(user)).to eq([newest])
     end
 
+    it "reads the alerts under their own locks, as one may be going off just then" do
+      reads = []
+      keep = ->(*, event) { reads << event[:sql][/FROM "(\w+)".*FOR UPDATE/, 1] }
+      ActiveSupport::Notifications.subscribed(keep, "sql.active_record") { described_class.call(user) }
+
+      expect(reads.compact).to eq(%w[users indicator_alerts price_alerts])
+    end
+
     it "leaves the alerts of others alone" do
       other = create(:price_alert, created_at: 1.year.ago)
       described_class.call(user)
@@ -77,11 +85,14 @@ RSpec.describe Users::KeepToPlanService do
       expect(by_hand.reload).not_to be_active
     end
 
-    it "waits for a price from now on, on the side it is on today", :aggregate_failures do
+    it "waits from now on the way it did, so a price passed meanwhile is told at the next close", :aggregate_failures do
       stock.update_columns(current_price: newest.price + 10)
       described_class.call(user)
+      expect(newest.reload).to have_attributes(active: true, direction: "rise", armed_at: be_within(1.minute).of(Time.current))
+      expect(PriceAlerts::CheckService.call).to be_empty
 
-      expect(newest.reload).to have_attributes(active: true, direction: "fall", armed_at: be_within(1.minute).of(Time.current))
+      stock.update_columns(current_price_date: Date.current + 1)
+      expect(PriceAlerts::CheckService.call).to eq([newest])
     end
   end
 end

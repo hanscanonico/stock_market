@@ -70,6 +70,15 @@ RSpec.describe "The watchlist and the price alerts through MCP" do
       expect(list).to include("total" => 2, "active_alerts" => { "used" => 1, "limit" => 1, "counts" => "price and indicator alerts" })
     end
 
+    it "says which ones the free plan paused, and why" do
+      create(:price_alert, user: user, asset: apple)
+      create(:price_alert, user: user, asset: apple, active: false)
+      create(:price_alert, user: user, asset: apple, active: false, paused_by_plan: true)
+
+      expect(ask("list_price_alerts")["alerts"].pluck("status", "paused_because"))
+        .to eq([["active", nil], ["paused", "the free plan keeps 1 on"], ["paused", nil]])
+    end
+
     it "refuses a second active one on the free plan, and creates nothing", :aggregate_failures do
       create(:indicator_alert, user: user, asset: apple)
       expect(refusal_of("create_price_alert", symbol: "AAPL", price: 300))

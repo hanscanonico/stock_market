@@ -1,4 +1,4 @@
-<%= t(".free", count: Entitlement::FREE_ACTIVE_ALERTS) %>
+<%= t(".free", count: @kept) %>
 
 <% @alerts.each do |alert| %>
 - <%= alert.asset.processed_name %> (<%= alert.asset.symbol %>)<%= t("arena.colon") %><%= alert_condition(alert) %>

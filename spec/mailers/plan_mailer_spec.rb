@@ -19,7 +19,7 @@ RSpec.describe PlanMailer do
 
   it "names what the end of Pro paused, and nothing else", :aggregate_failures do
     expect(mail.to).to eq([user.email])
-    expect(mail.subject).to eq("Pro has ended: 2 alerts are paused")
+    expect(mail.subject).to eq("2 alerts are paused: the free plan keeps 1 on")
     expect(bodies).to all(include("which keeps 1 alert on", "Apple Inc. (AAPL)", "rises to $350.00", "RSI (14) crosses above 70",
                                   "Nothing is deleted."))
     expect(bodies.join).not_to include("MSFT", "NVDA")
@@ -33,7 +33,7 @@ RSpec.describe PlanMailer do
     let(:locale) { "fr" }
 
     it "is in French", :aggregate_failures do
-      expect(mail.subject).to eq("Pro est terminé\u00A0: 2 alertes sont en pause")
+      expect(mail.subject).to eq("2 alertes sont en pause\u00A0: le plan gratuit en permet 1 à la fois")
       expect(bodies).to all(include("Rien n'est supprimé.", "RSI (14) passe au-dessus de 70"))
       expect(mail.html_part.decoded).to include("/fr/pricing")
     end

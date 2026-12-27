@@ -19,16 +19,17 @@ module Users
 
     private
 
-    # The oldest stay on.
+    # The oldest stay on. Read under their own locks: one that is going off just now must not be marked as paused.
     def pause_beyond(limit)
-      able_to_go_off = @user.alerts_by_kind.flat_map { it.able_to_go_off.to_a }
+      able_to_go_off = @user.alerts_by_kind.flat_map { it.able_to_go_off.lock.to_a }
       able_to_go_off.sort_by(&:created_at).drop(limit).each { it.pause(by_plan: true) }
     end
 
+    # A price alert waits the way it did, so a price that was passed meanwhile is told at the next check.
     def resume
       @user.indicator_alerts.paused_by_plan.find_each(&:resume)
       @user.price_alerts.paused_by_plan.includes(:asset).find_each do |alert|
-        alert.resume(LiveQuotes::InstrumentPrice.build(asset: alert.asset))
+        alert.resume(LiveQuotes::InstrumentPrice.build(asset: alert.asset), direction: alert.direction)
       end
       []
     end

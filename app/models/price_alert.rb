@@ -34,12 +34,14 @@ class PriceAlert < ApplicationRecord
   end
 
   # Read again under the row lock, as are all changes: a check or another tab may have been there first.
-  def resume(live)
+  # Without a +direction+, it takes the one from the current price.
+  def resume(live, direction: nil)
     with_lock do
       next if reached?
 
       self.paused_by_plan = false
       arm(live)
+      self.direction = direction if direction
       save
     end
   end

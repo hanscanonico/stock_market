@@ -6,11 +6,11 @@ en:
   plan_mailer:
     pro_ended:
       subject:
-        one: "Pro has ended: %{count} alert is paused"
-        other: "Pro has ended: %{count} alerts are paused"
+        one: "%{count} alert is paused: the free plan keeps %{kept} on"
+        other: "%{count} alerts are paused: the free plan keeps %{kept} on"
       free:
-        one: "Your account is back on the free plan, which keeps %{count} alert on. Your oldest one stays on, and we paused the rest:"
-        other: "Your account is back on the free plan, which keeps %{count} alerts on. Your oldest ones stay on, and we paused the rest:"
+        one: "Your account is now on the free plan, which keeps %{count} alert on. Of the alerts that were on, the oldest stays on, and we paused the rest:"
+        other: "Your account is now on the free plan, which keeps %{count} alerts on. Of the alerts that were on, the oldest stay on, and we paused the rest:"
       choose: "Nothing is deleted. To use one of these instead, pause the alert that is on, then resume the one you want."
       pro: "With Pro, they all start again by themselves."
       see_pro: "See what Pro adds"

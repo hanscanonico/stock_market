@@ -38,6 +38,14 @@ RSpec.describe "Indicator alerts through MCP" do
     expect(list["alerts"].sole).to include("symbol" => "AAPL", "status" => "paused", "last_went_off" => "2026-12-01", "value_then" => 28.5)
   end
 
+  it "says why the plan paused one, until the plan has no limit", :aggregate_failures do
+    create(:indicator_alert, user: user, asset: apple, active: false, paused_by_plan: true)
+    expect(ask("list_indicator_alerts")["alerts"].sole).to include("status" => "paused", "paused_because" => "the free plan keeps 1 on")
+
+    user.update!(plan: "pro")
+    expect(ask("list_indicator_alerts")["alerts"].sole).not_to include("paused_because")
+  end
+
   it "refuses a second active alert on the free plan, and creates nothing", :aggregate_failures do
     create(:price_alert, user: user, asset: apple)
     expect(refusal_of("create_indicator_alert", **oversold)).to include("the free plan has 1 active alert", "http://www.example.com/pricing")

@@ -30,7 +30,7 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Je veux résilier Pro" } do %>
-    <p>Ouvrez <%= link_to "la page de votre compte", edit_user_registration_path %>, puis «&nbsp;<%= t("devise.registrations.edit.manage_billing") %>&nbsp;». Pro reste actif jusqu'à la fin du mois payé. Ensuite, rien n'est supprimé&nbsp;: les alertes au-delà de la limite du plan gratuit sont mises en pause, et les plus anciennes restent actives.</p>
+    <p>Ouvrez <%= link_to "la page de votre compte", edit_user_registration_path %>, puis «&nbsp;<%= t("devise.registrations.edit.manage_billing") %>&nbsp;». Pro reste actif jusqu'à la fin du mois payé. Ensuite, rien n'est supprimé&nbsp;: les alertes au-delà de la limite du plan gratuit sont mises en pause, et la plus ancienne reste active.</p>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Je veux supprimer mon compte" } do %>

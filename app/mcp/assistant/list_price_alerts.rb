@@ -24,7 +24,7 @@ module Assistant
 
     def row(alert)
       AlertFacts.of(alert).merge(
-        status: alert.status, set_on: alert.created_at.to_date,
+        status: alert.status, paused_because: AlertFacts.why_paused(alert), set_on: alert.created_at.to_date,
         reached_on: alert.reached_on, reached_price: AssetFacts.figure(alert.reached_price)
       ).compact
     end

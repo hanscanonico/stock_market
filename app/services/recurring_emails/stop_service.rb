@@ -25,7 +25,7 @@ module RecurringEmails
     private
 
     # Those that the end of Pro had paused stay off once it is back, too.
-    def stop_alerts = @user.alerts_by_kind.each { it.find_each(&:pause) }
+    def stop_alerts = @user.with_lock { @user.alerts_by_kind.each { it.find_each(&:pause) } }
 
     def switch(records, **off)
       records.find_each { |record| record.update_columns(**off, updated_at: Time.current) }

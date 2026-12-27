@@ -1,4 +1,4 @@
-<p><%= t(".free", count: Entitlement::FREE_ACTIVE_ALERTS) %></p>
+<p><%= t(".free", count: @kept) %></p>
 
 <ul style="padding-left: 20px;">
   <% @alerts.each do |alert| %>

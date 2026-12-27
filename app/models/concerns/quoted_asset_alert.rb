@@ -13,6 +13,9 @@ module QuotedAssetAlert
   # Skips validations: a condition that is no longer accepted must not keep an alert on.
   def pause(by_plan: false) = update_columns(active: false, paused_by_plan: by_plan, updated_at: Time.current)
 
+  # How many alerts the plan keeps on, if that is why this one is paused.
+  def plan_keeps = (Entitlement.active_alert_limit(user) if paused_by_plan?)
+
   private
 
   def asset_still_quoted
