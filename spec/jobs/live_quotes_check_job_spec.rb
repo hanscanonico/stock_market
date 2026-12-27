@@ -150,12 +150,4 @@ RSpec.describe LiveQuotesCheckJob do
 
     expect(PriceSources::YahooQuotesService).to have_received(:call).twice
   end
-
-  it "does nothing with current prices switched off", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    check(times: 3)
-
-    expect_silence
-    expect(PriceSources::YahooQuotesService).not_to have_received(:call)
-  end
 end

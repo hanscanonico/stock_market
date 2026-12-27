@@ -84,7 +84,8 @@ end
 
 ## Feature flags
 - **Flipper** (`docs/adr/0011-feature-flags.md`): check with `Flipper.enabled?(:feature, Flipper::Actor.new(key))`, switch at `/admin/flipper` (admins only). The UI has no button to create features: add the one your code reads in a migration
-- Specs run on Flipper's memory adapter, emptied before each example: enable what a spec needs with `Flipper.enable` or `Flipper.enable_percentage_of_actors`
+- **Every feature is on in specs** (`spec/support/features_on_by_default.rb`), so removing a flag changes no spec but its own. Never enable one in a spec or a shared context
+- **The PR that adds a flag tests both states** of everything the flag changes: on by default, off in examples that call `Flipper.disable(:feature)`, deleted with the flag. `spec/features_on_by_default_spec.rb` fails for a flag without any, so code names it with a symbol: `Flipper.enabled?(:feature)`
 
 ## Production (self-hosted, Docker Compose)
 - **App**: `https://vantage-ledger.com`, served from a home mini PC via Cloudflare Tunnel (no open ports; `cloudflared` runs in the compose stack)

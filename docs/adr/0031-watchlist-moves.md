@@ -27,4 +27,3 @@ moves today, without choosing twenty prices. The daily change is known during th
 - Futures and currencies trade through midnight: a gap at the weekend can be told on Sunday evening and on Monday.
 - Past 100 watched assets, each one is looked at less often than every five minutes.
 - The email is queued before the item is marked: a run that dies in between sends it twice rather than never.
-- With the `live_quotes` switch off, no email goes out.

@@ -27,7 +27,7 @@ module MainMarketsHelper
 
   def header_index_shown?
     opened_on_it = [root_path, instruments_path, current_markets_path, instrument_path(LiveQuotes::HeaderIndex.symbol)]
-    LiveQuotes::Board.enabled? && opened_on_it.exclude?(request.path)
+    opened_on_it.exclude?(request.path)
   end
 
   # Shown beside the price during a session only, when it would pass for one of the day.

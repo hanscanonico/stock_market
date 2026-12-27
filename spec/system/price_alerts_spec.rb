@@ -22,6 +22,13 @@ RSpec.describe "Price alerts", :js do
   after { clear_emulated_width }
 
   def rows = all("#price-alerts .alert-row")
+
+  # So that the page can't refresh its rows before the click.
+  def block_requests(*urls)
+    page.driver.browser.execute_cdp("Network.enable")
+    page.driver.browser.execute_cdp("Network.setBlockedURLs", urls: urls)
+  end
+
   def come_back_to_the_page = page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
 
   it "are set by typing a price, listed with the current one, changed, paused and deleted", :aggregate_failures do
@@ -120,16 +127,16 @@ RSpec.describe "Price alerts", :js do
 
   it "show that one went off, if it did before a click on Pause", :aggregate_failures do
     alert = create(:price_alert, user: user, asset: apple, price: 345, armed_at: 1.hour.ago)
-    # So that the page doesn't refresh its rows before the click.
-    Flipper.disable(:live_quotes)
+    block_requests("*/live-alerts*")
     visit indicator_alerts_path
     expect(page).to have_css("#price-alerts .badge", text: "Active")
-    Flipper.enable(:live_quotes)
     expect(alert.claim!(LiveQuotes::InstrumentPrice.build(asset: apple))).to be_truthy
     within("#price-alerts") { click_button "Pause" }
 
     expect(page).to have_css("#price-alerts .badge", text: "Reached")
     expect(rows.sole).to have_text("Rose to $345.50").and have_no_button("Resume")
+  ensure
+    block_requests
   end
 
   it "don't move the field of a phone as the price of the asset comes", :aggregate_failures do

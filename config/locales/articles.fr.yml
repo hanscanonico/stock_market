@@ -201,8 +201,7 @@ fr:
         latest: "Dernier niveau"
         year_ago: "Un an plus tôt"
         range: "Plage sur 52 semaines"
-        caption_html: "Clôtures quotidiennes au %{date}."
-        live_caption_html: "Les derniers niveaux suivent les marchés pendant leur ouverture. Les autres chiffres sont des clôtures quotidiennes au %{date}."
+        caption_html: "Les derniers niveaux suivent les marchés pendant leur ouverture. Les autres chiffres sont des clôtures quotidiennes au %{date}."
       average_crosses:
         table: "%{name} : golden cross et death cross"
         cross: "Croisement"
@@ -251,8 +250,7 @@ fr:
         oversold: "Sous 30"
         overbought: "Au-dessus de 70"
         now: "Maintenant %{value}"
-        caption_html: "RSI sur 14 séances, à la dernière clôture de chaque marché : le %{date} au plus tard."
-        live_caption_html: "RSI sur 14 séances, à la dernière clôture de chaque marché : le %{date} au plus tard. «\_Maintenant\_» donne le RSI au prix actuel, comme si la journée s'arrêtait là."
+        caption_html: "RSI sur 14 séances, à la dernière clôture de chaque marché : le %{date} au plus tard. «\_Maintenant\_» donne le RSI au prix actuel, comme si la journée s'arrêtait là."
       rsi_signals:
         table: "%{name} : premières clôtures avec un RSI sous 30"
         date: "Passage sous 30"

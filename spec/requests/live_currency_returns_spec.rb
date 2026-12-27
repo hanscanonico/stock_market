@@ -159,15 +159,4 @@ RSpec.describe "US stocks in a currency at current prices" do
     refresh("/live-markets/us-stocks-in-euros")
     expect(response).to have_http_status(:no_content)
   end
-
-  context "without live prices" do
-    before { Flipper.disable(:live_quotes) }
-
-    it "stays on the closes", :aggregate_failures do
-      get "/us-stocks-in-euros"
-
-      expect(rows(html).first).to eq(["NVDA", "€120.00", "+50.0% +50.0% in $"])
-      expect(html.at_css("#live_currency_returns")).to be_nil
-    end
-  end
 end

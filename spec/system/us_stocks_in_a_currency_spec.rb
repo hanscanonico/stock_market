@@ -86,7 +86,8 @@ RSpec.describe "US stocks in a currency" do
       visit "/us-stocks-in-euros"
 
       expect(page).to have_css("p", exact_text: "Since the start of 2026, the US dollar has hardly moved against the euro. " \
-                                                "The median return of these 3 stocks is −10.0% in euros, and −10.0% in US dollars.")
+                                                "The median return of these 3 stocks is −10.0% in euros, and −10.0% in US dollars. " \
+                                                "These figures are those of the close of Dec 18, 2026.")
     end
 
     it "says so without prices" do

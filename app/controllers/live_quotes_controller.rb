@@ -14,7 +14,6 @@ class LiveQuotesController < ApplicationController
                   .index_by { |page| page::STUDY }.freeze
   GROUPS = [Cac40Stocks::IndexPage, Sectors::IndexPage, LargestEtfs::IndexPage].index_by { |page| page::GROUP }.freeze
 
-  before_action { head :not_found unless LiveQuotes::Board.enabled? }
   before_action :members_only, only: %i[alerts alert_preview]
 
   def show

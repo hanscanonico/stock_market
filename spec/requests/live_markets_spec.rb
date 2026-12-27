@@ -181,20 +181,4 @@ RSpec.describe "Live markets" do
       expect(shown_at("/")).to eq(5)
     end
   end
-
-  context "with the feature switched off" do
-    before { Flipper.disable(:live_quotes) }
-
-    it "shows the daily closes and never updates them", :aggregate_failures do
-      publish(live_quote("^GSPC", price: 102.5))
-      get "/"
-
-      expect(response.parsed_body.at_css(".market-strip-item").text.squish).to eq("S&P 500 100.00 +1.50% Close Dec 22")
-      expect(response.parsed_body.at_css(".market-strip-line").text.squish).to eq("Close Dec 22 All markets")
-      expect(response.body).not_to include("live-markets")
-
-      strip
-      expect(response).to have_http_status(:not_found)
-    end
-  end
 end

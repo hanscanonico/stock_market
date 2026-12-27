@@ -62,13 +62,13 @@ RSpec.describe "How markets did in a quarter" do
     expect(page).to have_no_link(text: "Best and worst performing stocks")
   end
 
-  it "has the running quarter up to its last closes", :aggregate_failures do
+  it "follows the prices in the running quarter", :aggregate_failures do
     visit "/markets/2026/q3"
     click_link "Q4 2026"
 
     expect(page).to have_css("h1", text: "How markets have done in Q4 2026 so far")
     expect(page).to have_css("meta[name=description][content$='have moved since the end of Q3 2026.']", visible: :hidden)
-    expect(page).to have_text("From the close of Sep 30, 2026 to the close of Dec 21, 2026.")
+    expect(page).to have_text("From the close of Sep 30, 2026. Prices follow the markets while they are open.")
     expect(page).to have_text("The S&P 500 returned −4.0% with dividends, US bonds +1.9%")
     expect(page).to have_no_link(text: "Best and worst performing stocks of")
   end

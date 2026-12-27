@@ -58,7 +58,7 @@ RSpec.describe "Watchlist" do
 
         it "shows the list first, then how its prices and emails work" do
           visit watchlist_path
-          expect(find("main").text).to match(/My watchlist.*AAPL.*Prices are.*Big moves on your watchlist.*Email me/m)
+          expect(find("main").text).to match(/My watchlist.*AAPL.*Prices follow.*Big moves on your watchlist.*Email me/m)
         end
 
         it "asks for an email about big moves, then for none", :aggregate_failures do

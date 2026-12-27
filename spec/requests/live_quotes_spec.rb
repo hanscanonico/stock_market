@@ -409,22 +409,4 @@ RSpec.describe "Live quotes" do
       expect(RefreshLiveQuotesJob).not_to have_been_enqueued
     end
   end
-
-  context "with the feature switched off" do
-    before { Flipper.disable(:live_quotes) }
-
-    it "shows the daily close and asks for nothing", :aggregate_failures do
-      publish(live_quote("AAPL"))
-      get "/instruments/AAPL"
-
-      expect(response.body).to include("Daily close, Dec 22, 2026")
-      expect(response.body).not_to include("live-quote")
-    end
-
-    it "closes the address" do
-      ask
-
-      expect(response).to have_http_status(:not_found)
-    end
-  end
 end

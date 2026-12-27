@@ -91,14 +91,10 @@ RSpec.describe LiveQuotes::Board do
       expect(described_class).to be_expected("AAPL")
     end
 
-    it "is false if the source doesn't know the symbol, during a pause and with the switch off", :aggregate_failures do
+    it "is false if the source doesn't know the symbol and during a pause", :aggregate_failures do
       publish(asked: %w[AAPL])
       expect(described_class).not_to be_expected("AAPL")
 
-      Flipper.disable(:live_quotes)
-      expect(described_class).not_to be_expected("MSFT")
-
-      Flipper.enable(:live_quotes)
       described_class.pause(1.minute)
       expect(described_class).not_to be_expected("MSFT")
     end

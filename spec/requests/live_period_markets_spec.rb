@@ -150,14 +150,6 @@ RSpec.describe "The markets of the period under way at current prices" do
     expect(response).to have_http_status(:no_content)
   end
 
-  it "keeps to the closes while the switch is off", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    get "/markets/2026"
-
-    expect(html.at_css("main").text).to include("to the close of Dec 22, 2026.")
-    expect(html.at_css("#live_period")).to be_nil
-  end
-
   it "carries the month and the quarter on from the closes they began at", :aggregate_failures do
     seed_asset_values(Asset.find_by!(symbol: "XLK"), [Date.new(2026, 9, 30), Date.new(2026, 11, 30)]) { |_date, i| { close: [160, 200][i] } }
     publish(live_quote("XLK", price: 220.0, previous_close: 240.0))

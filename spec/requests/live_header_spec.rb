@@ -108,14 +108,4 @@ RSpec.describe "The index in the header" do
 
     expect(html.at_css("turbo-stream").text.squish).to eq("S&P 500 101.00 +1.00% Futures +1.00% Markets today")
   end
-
-  context "without live prices" do
-    before { Flipper.disable(:live_quotes) }
-
-    it "isn't there", :aggregate_failures do
-      expect(frame_on("/articles")).to be_nil
-      get "/live-header"
-      expect(response).to have_http_status(:not_found)
-    end
-  end
 end

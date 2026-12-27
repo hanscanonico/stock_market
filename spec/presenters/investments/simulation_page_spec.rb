@@ -32,7 +32,6 @@ RSpec.describe Investments::SimulationPage do
 
     it "is worked out once, then follows the current price", :aggregate_failures do
       allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
-      Flipper.enable(:live_quotes)
       allow(Investments::SimulationCalculatorService).to receive(:call).and_call_original
       spy.update!(last_synced_at: Time.current)
       expect(build_page.result).to include(final_value: 1_200.0)

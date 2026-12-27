@@ -3,7 +3,6 @@
 module LiveQuotes
   # The last known quotes. Pages only read them here, and a job fetches the ones asked for (ADR 0026).
   class Board
-    FEATURE = :live_quotes
     KEPT_FOR = 30.minutes
     # Until the morning's catch-up has stored it, and less than the 15.5 hours before Paris and London open again.
     CLOSING_PRICE_KEPT_FOR = 15.hours
@@ -18,11 +17,7 @@ module LiveQuotes
     IMPORT_WINDOW = 20.minutes
 
     class << self
-      def enabled? = Flipper.enabled?(FEATURE)
-
       def read(symbols)
-        return {} unless enabled?
-
         read_kept(symbols.map { |symbol| key(symbol) }).values.index_by(&:symbol)
       end
 
@@ -48,7 +43,7 @@ module LiveQuotes
 
       # Whether the source can still give a quote for one of these symbols.
       def expected?(*symbols)
-        symbols.any? && enabled? && !paused? && answers_to(symbols).values.count("unknown") < symbols.size
+        symbols.any? && !paused? && answers_to(symbols).values.count("unknown") < symbols.size
       end
 
       def on_its_way?(symbols) = symbols.any? && answers_to(symbols).value?("asked")

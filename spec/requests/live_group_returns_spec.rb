@@ -337,18 +337,4 @@ RSpec.describe "The returns of a group at current prices" do
       expect(refreshed["group_summary"]).to include("1 of 3 funds").and include("close of Dec 22, 2026")
     end
   end
-
-  context "with the current prices switched off" do
-    before { Flipper.disable(:live_quotes) }
-
-    it "stays on the closes and refreshes nothing", :aggregate_failures do
-      get "/cac-40-stocks"
-      expect(html.at_css("main").text.squish).to include("At the close of Dec 22, 2026. Prices may be delayed.")
-      expect(html.at_css("[data-controller~=live-quotes]")).to be_nil
-      expect(table.first.second).to eq("€120.00")
-
-      refresh
-      expect(response).to have_http_status(:not_found)
-    end
-  end
 end

@@ -10,8 +10,6 @@ module LiveQuotesHelper
 
   # In the frame of the chart's settings, for the price above it.
   def chosen_currency_tag(code)
-    return unless LiveQuotes::Board.enabled?
-
     tag.div(hidden: true, data: { controller: "chosen-currency", chosen_currency_code_value: code.to_s,
                                   chosen_currency_live_quotes_outlet: "#live_quote" })
   end
@@ -53,7 +51,7 @@ module LiveQuotesHelper
   end
 
   def list_price_note(list)
-    t(LiveQuotes::Board.enabled? && list.symbols.any? ? "live_quotes.list_note" : "assets.index.price_note")
+    t(list.symbols.any? ? "live_quotes.list_note" : "assets.index.price_note")
   end
 
   # Sent by live_quotes_controller.js with each request of a page that its reader has paused.

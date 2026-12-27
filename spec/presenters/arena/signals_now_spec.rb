@@ -125,10 +125,4 @@ RSpec.describe Arena::SignalsNow do
     LiveQuotes::Board.pause(15.minutes)
     expect(now).not_to be_awaited
   end
-
-  it "doesn't exist with current prices switched off" do
-    Flipper.disable(:live_quotes)
-
-    expect(now).to be_nil
-  end
 end

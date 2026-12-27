@@ -6,7 +6,6 @@ module Arena
     include QuoteRequests
     include OpenPageRequests
 
-    before_action { head :not_found unless LiveQuotes::Board.enabled? }
     before_action :members_only, only: :mine
 
     def board

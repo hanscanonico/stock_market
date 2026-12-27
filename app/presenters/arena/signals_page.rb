@@ -44,7 +44,7 @@ module Arena
     def bought = changes.count(&:held)
     def sold = changes.size - bought
 
-    def now = @now ||= SignalsNow.build(positions)
+    def now = @now ||= SignalsNow.new(positions)
 
     # Over their whole test, not these days.
     def won = positions.count { |position| position.result.beat_holding? }

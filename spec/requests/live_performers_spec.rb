@@ -122,17 +122,4 @@ RSpec.describe "The best and worst performing stocks at current prices" do
     refresh
     expect(response).to have_http_status(:no_content)
   end
-
-  context "without live prices" do
-    before { Flipper.disable(:live_quotes) }
-
-    it "stays on the closes", :aggregate_failures do
-      get "/best-performing-stocks"
-
-      expect(section("year").first).to eq(["$150.00", "▲ +50.0%"])
-      expect(html.at_css("#live_performers")).to be_nil
-      refresh
-      expect(response).to have_http_status(:not_found)
-    end
-  end
 end

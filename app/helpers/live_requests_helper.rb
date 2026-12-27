@@ -9,8 +9,6 @@ module LiveRequestsHelper
 
   # A stream replaces what is in this element and never the element, so its controllers go on.
   def live_quotes_attributes(id, url, **data)
-    return {} unless LiveQuotes::Board.enabled?
-
     { id: id, data: { controller: "live-quotes stopped-prices", live_quotes_url_value: url, **data,
                       stopped_prices_word_value: t("live_quotes.status.stopped"),
                       stopped_prices_sentence_value: t("live_quotes.stopped"), action: ACTIONS } }

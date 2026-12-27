@@ -16,7 +16,7 @@ module Screeners
     def initialize(criteria, symbols, order)
       @criteria = criteria
       @order = order || ->(rows) { rows.sort_by(&:symbol) }
-      @symbols = LiveQuotes::Board.enabled? ? symbols : []
+      @symbols = symbols
       @quotes = LiveQuotes::Board.read(@symbols)
       @now = Time.current
     end

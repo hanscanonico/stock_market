@@ -174,16 +174,6 @@ RSpec.describe "Markets today" do
     expect(rows("world")).to eq([["FTSE 100, Londres ^FTSE", "100,00", "▲ +1,50 %"]])
   end
 
-  it "shows daily closes with the switch off", :aggregate_failures do
-    Flipper.disable(:live_quotes)
-    get "/markets-today"
-
-    expect(price_headers("#crypto")).to eq(["Price Close Dec 22"])
-    expect(rows("crypto")).to eq([["Bitcoin BTC-USD", "$100.00", "▲ +1.50%"]])
-    expect(html.at_css("#live_list")).to be_nil
-    expect(html.text).to include("Prices are daily closes")
-  end
-
   it "leaves out a market without a price, and its group", :aggregate_failures do
     Asset.where(symbol: "GC=F").update_all(current_price_date: nil)
     get "/markets-today"

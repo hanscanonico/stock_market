@@ -117,13 +117,6 @@ RSpec.describe Arena::UpcomingTradeEmailsJob do
     end
   end
 
-  it "sends nothing with current prices switched off" do
-    create(:arena_follow, user: user, example_key: "breakout")
-    Flipper.disable(:live_quotes)
-
-    expect(deliver).to be_empty
-  end
-
   it "runs in the last half hour before the hour" do
     schedule = YAML.load_file(Rails.root.join("config/recurring.yml"), aliases: true)["production"]
     minutes, hour, = schedule.dig("arena_upcoming_trade_emails", "schedule").split

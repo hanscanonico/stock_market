@@ -31,6 +31,6 @@
     </table>
   </div>
   <figcaption class="article-data-caption">
-    <%= t("articles.data.rsi_states.#{LiveQuotes::Board.enabled? ? 'live_caption_html' : 'caption_html'}", date: article_date(result.last_date)) %>
+    <%= t("articles.data.rsi_states.caption_html", date: article_date(result.last_date)) %>
   </figcaption>
 <% end %>

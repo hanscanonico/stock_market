@@ -7,7 +7,7 @@ module LiveQuotes
     ASKED_KEY = "live_quotes/movers/asked"
 
     class << self
-      def read = (Rails.cache.read(KEY) if Board.enabled?)
+      def read = Rails.cache.read(KEY)
 
       # An empty answer is kept too, so that nobody asks again at once.
       def write(movers)
