@@ -41,3 +41,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0033](0033-notifications-on-devices.md) | Alerts also reach phones and computers as notifications | Accepted |
 | [0034](0034-instruments-that-move-alike.md) | Instrument pages list what moved alike over a year | Accepted |
 | [0035](0035-ai-assistants.md) | AI assistants connect through an MCP server, by signing in or with a token | Accepted |
+| [0037](0037-restored-backups.md) | A backup counts once it has been restored | Accepted |

@@ -115,6 +115,10 @@ production:
   market_data_quality_check:
     class: MarketDataQualityCheckJob
     schedule: "20 6 * * *"
+  # After bin/backup_db, which the host runs at 01:15 its time.
+  database_backup_check:
+    class: DatabaseBackupCheckJob
+    schedule: "25 6 * * *"
   asset_peers_refresh:
     class: AssetPeersRefreshJob
     schedule: "0 8 * * 0"
