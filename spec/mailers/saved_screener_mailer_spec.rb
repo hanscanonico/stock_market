@@ -38,7 +38,7 @@ RSpec.describe SavedScreenerMailer do
     end
 
     it "includes the matched value" do
-      expect(html).to include("27.4")
+      expect(html).to include(">27.40<")
     end
   end
 
@@ -46,8 +46,8 @@ RSpec.describe SavedScreenerMailer do
     let(:user) { create(:user, :pro, locale: "fr") }
 
     it "writes the values the French way", :aggregate_failures do
-      expect(mail.html_part.decoded).to include(">27,4<")
-      expect(mail.text_part.decoded).to include("RSI (14)\u00a0: 27,4")
+      expect(mail.html_part.decoded).to include(">27,40<")
+      expect(mail.text_part.decoded).to include("RSI (14)\u00a0: 27,40")
     end
   end
 

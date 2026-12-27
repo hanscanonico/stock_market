@@ -12,4 +12,10 @@ module SmallNumber
     most = (DECIMALS - [scale.to_d.exponent, 0].min).clamp(DECIMALS, MOST_DECIMALS)
     value.to_d.round(most).scale.clamp(DECIMALS, most)
   end
+
+  # Enough that a value never reads as sitting on the threshold it is past: 29.996, not 30.00.
+  def self.decimals_beside(threshold, value)
+    usual = value.zero? || value.abs >= 1 ? 2 : decimals(value)
+    (usual..MOST_DECIMALS).find { |digits| value.round(digits) != threshold } || usual
+  end
 end

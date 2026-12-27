@@ -48,6 +48,16 @@ RSpec.describe "Choosing an asset in a list", :js do
     expect(page).to have_css(".ts-dropdown .option:last-child", text: "Choose a stock or ETF")
   end
 
+  it "glides through its list, but not for who asks for less motion", :aggregate_failures, :motion do
+    visit comparisons_path
+    open_list
+    scrolling = -> { page.evaluate_script("getComputedStyle(document.querySelector('.ts-dropdown-content')).scrollBehavior") }
+    expect(scrolling.call).to eq("smooth")
+
+    allow_motion("reduce")
+    expect(scrolling.call).to eq("auto")
+  end
+
   it "points Enter at the closest asset, not at the one already chosen", :aggregate_failures do
     visit comparisons_path(first: "AMD")
     open_list

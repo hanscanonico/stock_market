@@ -21,4 +21,12 @@ RSpec.describe SmallNumber do
     expect(decimals(0.000023, 0.0034, scale: 0.003157)).to eq([6, 4])
     expect(decimals(2.00015, scale: 0.00015)).to eq([5])
   end
+
+  it "are as many as it takes to tell a value from the threshold it is past", :aggregate_failures do
+    beside = ->(threshold, *values) { values.map { |value| described_class.decimals_beside(threshold, value) } }
+
+    expect(beside[30, 27.4, 29.9951, 29.99996, 30, 30.0012]).to eq([2, 3, 5, 2, 3])
+    expect(beside[0, 0.0502303, 0, 1, 1.0004]).to eq([5, 2, 2, 2])
+    expect(beside[nil, 1234.5]).to eq([2])
+  end
 end

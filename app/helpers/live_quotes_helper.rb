@@ -131,9 +131,10 @@ module LiveQuotesHelper
     "#{l(local_time, format: t('live_quotes.clock'))} #{live_quote_place(local_time.time_zone.tzinfo.name)}"
   end
 
-  # 196,558,036 shares are "197M", or "197 M" in French.
+  # 196,558,036 shares are "197M", or "197 M" in French, and 1.2 billion "1.20B", to line up in a column.
   def short_volume(shares)
-    number_to_human(shares, units: :"live_quotes.movers.volume_units", format: t("live_quotes.movers.volume_format"))
+    number_to_human(shares, units: :"live_quotes.movers.volume_units", format: t("live_quotes.movers.volume_format"),
+                            strip_insignificant_zeros: shares < 1_000)
   end
 
   # "$38.1B", or "38,1 Md $" in French.

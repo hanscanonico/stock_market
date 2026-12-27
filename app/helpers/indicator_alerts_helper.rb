@@ -35,11 +35,6 @@ module IndicatorAlertsHelper
     alert_series_label(Indicators::IndicatorSpec.left(alert))
   end
 
-  # Names the value an email gives, as the condition may start with the price instead.
-  def alert_measure(alert, value)
-    t("alerts.measure", name: alert_left_label(alert), value: alert_number(value))
-  end
-
   def alert_email_subject(email)
     first = email.items.first
     t("indicator_alert_mailer.triggered.subject", count: email.count, symbols: email.symbols,

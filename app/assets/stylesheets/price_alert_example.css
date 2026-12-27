@@ -35,10 +35,12 @@
   height: 200px;
 }
 
-.alert-example-plot svg {
+/* What came after the email is paler. */
+.alert-example-plot > svg {
   display: block;
   width: 100%;
   height: 100%;
+  mask-image: linear-gradient(to right, black var(--across), rgb(0 0 0 / 0.4) var(--across));
 }
 
 .alert-example-range {
@@ -50,15 +52,6 @@
   stroke: var(--ink);
   stroke-width: var(--border-width-2);
   vector-effect: non-scaling-stroke;
-}
-
-/* What came after the email. */
-.alert-example-plot::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 var(--across);
-  background: var(--paper-soft);
-  opacity: 0.6;
 }
 
 .alert-example-email {
