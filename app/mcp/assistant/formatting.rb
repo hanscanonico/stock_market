@@ -4,7 +4,8 @@ module Assistant
   module Formatting
     private
 
-    def rounded(value) = value&.to_f&.round(2)
+    # Adding zero makes 0.0 of the -0.0 that a tiny loss rounds to.
+    def rounded(value) = value && (value.to_f.round(2) + 0.0)
     def helpers = ApplicationController.helpers
   end
 end

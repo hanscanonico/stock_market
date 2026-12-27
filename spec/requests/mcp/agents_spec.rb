@@ -42,6 +42,12 @@ RSpec.describe "Reading an Arena agent through MCP" do
       expect(held.keys & %w[price price_as_of gain_usd]).to be_empty
     end
 
+    it "rounds a loss of a fraction of a cent to zero, not to minus zero" do
+      steady.positions.sole.update!(entry_price: 104.000001, entry_usd_price: 104.000001)
+
+      expect(read("steady")["holdings"].sole["gain_usd"].to_s).to eq("0.0")
+    end
+
     it "gives the latest trades, newest first, and the finished rounds", :aggregate_failures do
       create(:arena_trade, round: steady, asset: steady_stock, executed_on: monday, shares: 1000, price: 100, fee: 12.5)
       create(:arena_trade, :sell, round: steady, asset: bold_stock, executed_on: tuesday, shares: 0.004, price: 101, fee: 0)
