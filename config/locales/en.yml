@@ -53,7 +53,7 @@ en:
       description: "Manage your saved screens and daily new-match emails."
     pricing:
       title: "Pricing: Free and Pro Plans"
-      description: "Start free, or get Pro for $9 a month: unlimited alerts, screener scans, strategy backtests and Alpha Arena agents, with an email when they trade."
+      description: "Start free, or get Pro for €9 a month: unlimited alerts, screener scans, strategy backtests and Alpha Arena agents, with an email when they trade."
     alpha_arena:
       title: "Can Any Strategy Beat the S&P 500? Alpha Arena"
       agent_title: "%{name}: Results vs the S&P 500"

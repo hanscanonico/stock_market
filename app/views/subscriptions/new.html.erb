@@ -9,7 +9,7 @@
 
     <section class="pricing-plan">
       <h2><%= t("subscriptions.new.free") %></h2>
-      <p class="pricing-price"><%= arena_money(0) %><span><%= t("subscriptions.new.per_month") %></span></p>
+      <p class="pricing-price"><%= format_asset_price(0, @page.currency, precision: 0) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <% if user_signed_in? %>
         <p class="pricing-plan-note"><%= t("subscriptions.new.current_plan") %></p>
       <% else %>
@@ -19,7 +19,7 @@
 
     <section class="pricing-plan pricing-plan-pro">
       <h2><%= t("subscriptions.new.pro") %></h2>
-      <p class="pricing-price"><%= arena_money(@page.pro_price) %><span><%= t("subscriptions.new.per_month") %></span></p>
+      <p class="pricing-price"><%= format_asset_price(@page.pro_price, @page.currency, precision: 0) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
