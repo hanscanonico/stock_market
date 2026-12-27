@@ -36,6 +36,22 @@ RSpec.describe "Admin::Users" do
       expect(row.at_css("select[name='user[plan]'] option[selected]").text).to eq(I18n.t("admin.users.plans.pro"))
     end
 
+    it "marks an account as internal and back", :aggregate_failures do
+      patch admin_user_path(target), params: { user: { internal: "true" } }, as: :turbo_stream
+      expect(target.reload).to be_internal
+
+      patch admin_user_path(target), params: { user: { internal: "false" } }, as: :turbo_stream
+      expect(target.reload).not_to be_internal
+    end
+
+    it "offers no choice for an admin, who is always internal", :aggregate_failures do
+      patch admin_user_path(target), params: { user: { role: "admin" } }, as: :turbo_stream
+
+      row = response.parsed_body.at_css(%(turbo-stream[action="replace"][target="user_row_#{target.id}"] template))
+      expect(row.at_css("select[name='user[internal]']")).to be_nil
+      expect(row.text).to include(I18n.t("admin.users.analytics.internal"))
+    end
+
     it "refreshes the Total, Pro and Admin counts", :aggregate_failures do
       patch admin_user_path(target), params: { user: { plan: "pro" } }, as: :turbo_stream
       expect(refreshed_counts).to eq(%w[2 1 1])

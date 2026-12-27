@@ -601,6 +601,7 @@ fr:
           email: "E-mail"
           plan: "Plan"
           role: "Rôle"
+          analytics: "PostHog"
           confirmed: "Confirmé"
           created_at: "Inscrit le"
           confirmed_yes: "Oui"
@@ -619,6 +620,9 @@ fr:
       roles:
         user: "Utilisateur"
         admin: "Admin"
+      analytics:
+        real: "Utilisateur réel"
+        internal: "Interne"
     shared:
       tabs:
         symbols: "Symboles"

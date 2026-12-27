@@ -562,6 +562,7 @@ en:
           email: "Email"
           plan: "Plan"
           role: "Role"
+          analytics: "PostHog"
           confirmed: "Confirmed"
           created_at: "Joined"
           confirmed_yes: "Yes"
@@ -580,6 +581,9 @@ en:
       roles:
         user: "User"
         admin: "Admin"
+      analytics:
+        real: "Real user"
+        internal: "Internal"
     shared:
       tabs:
         symbols: "Symbols"

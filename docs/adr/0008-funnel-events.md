@@ -66,9 +66,14 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 - Delivery failures that outlast the retries stay visible in Solid Queue's failed executions.
 - PostHog's revenue analytics still has to be pointed at `subscription_started`, using the
   `revenue` (minor units), `currency` and `subscription_id` properties.
-- Admins' events, and their browser identify, `$set` `$internal_or_test_user: true` (STO-72), the
-  person property behind the project's "filter out internal and test users" cohort. Nothing ever
-  sets it to false, so test accounts tagged by hand in PostHog stay tagged.
+- **Every signed-in person is sent as real or internal.** Events and the browser's identify `$set`
+  `$internal_or_test_user`, the property behind the project's "filter out internal and test users"
+  cohort. It is true for admins (STO-72) and for the accounts marked internal at `/admin/users`, false
+  for everyone else. The app is the only source: a tag set by hand in PostHog is overwritten at that
+  person's next visit. A change made in the admin reaches PostHog then too.
+- They also `$set` a `name`, "Internal 8" or "User 9", which PostHog shows instead of an id. It holds the
+  account number and never the email, so PostHog learns nothing new about anyone.
+- A browser that never signed in can't be told apart, so our own signed-out visits count as real.
 - **A seventh event, `backtest_completed` (STO-103)**, fires from `Arena::BacktestJob` when a backtest
   succeeds, with its strategy, horizon, length in years and full settled rounds. It measures the feature
   that is meant to become a Pro tool, not a step of the signup funnel.

@@ -1815,7 +1815,8 @@ CREATE TABLE public.users (
     signup_landing_path character varying,
     locale character varying,
     claude_emails_through date,
-    watchlist_move_percent integer
+    watchlist_move_percent integer,
+    internal boolean DEFAULT false NOT NULL
 );
 
 
@@ -3558,6 +3559,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261227190000'),
 ('20261227120000'),
 ('20261227100000'),
 ('20261226210100'),
