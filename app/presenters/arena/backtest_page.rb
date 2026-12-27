@@ -112,6 +112,7 @@ module Arena
     def even_split? = @backtest.even_split.any? && @backtest.even_split_size != 1
     def even_split_final_value = even_split_points.last&.last
     def even_split_return_pct = Backtest.return_pct(even_split_final_value)
+    def even_split_annual_return_pct = EquityCurve.annual_return_pct(even_split_points)
     def even_split_label = I18n.t("arena.backtests.summary.even_split", count: @backtest.even_split_size)
 
     def even_split_verdict

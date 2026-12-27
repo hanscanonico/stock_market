@@ -8,7 +8,7 @@ module Assistant
     tool_name "run_backtest"
     title "Start a backtest"
     description "Starts a test of a trading strategy on past daily prices, costs included. It takes from seconds to " \
-                "a few minutes: list_backtests has the result. One runs at a time."
+                "a few minutes: get_backtest has the result. One runs at a time."
     takes({ strategy: STRATEGY, settings: SETTINGS,
             from: { **DATE, description: "Unless given, ten years before the end or as far back as the strategy can" },
             to: { **DATE, description: "The newest close unless given" },
@@ -25,7 +25,8 @@ module Assistant
       backtest = Arena::BacktestCreationService.call(user: user, params: params)
       refuse(backtest, because: :no_backtest) unless backtest.persisted?
 
-      { backtest: backtest.previously_new_record? ? "started" : "already asked for", **facts_of_backtest(backtest) }
+      asked = backtest.previously_new_record? ? "started" : "already asked for"
+      { backtest: asked, **backtest_in_full(backtest.reload) } # an earlier run comes without its series
     end
   end
 end

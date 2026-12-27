@@ -22,6 +22,8 @@ fr:
     not_saved: "Rien n'a été enregistré : %{reason}"
     no_agent: "Aucun agent n'a été créé : %{reason}"
     no_backtest: "Aucun backtest n'a été lancé : %{reason}"
+    backtest_unfinished: "Ce backtest n'est pas terminé. Sur quelques actifs, il prend quelques secondes ; sur toute une liste, environ une minute. get_backtest donne ensuite le résultat."
+    unknown_backtest: "L'utilisateur n'a aucun backtest avec l'identifiant « %{id} ». list_backtests donne les identifiants."
     limits:
       arena_agents:
         one: "Aucun agent n'a été créé : le plan gratuit comprend %{count} agent de l'Arena, et il n'y a plus de place. Supprimez-en un sur %{page}. Avec Pro, ils sont illimités : %{url}"
