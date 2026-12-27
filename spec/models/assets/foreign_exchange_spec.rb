@@ -44,6 +44,12 @@ RSpec.describe Assets::ForeignExchange do
     it "returns an empty array with no pair linking the two currencies" do
       expect(described_class.pairs_between(from: "USD", to: "EUR")).to be_empty
     end
+
+    it "asks the database once" do
+      create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD")
+
+      expect(count_queries { described_class.pairs_between(from: "USD", to: "EUR") }).to eq(1)
+    end
   end
 
   describe ".pairs_by_counterpart" do

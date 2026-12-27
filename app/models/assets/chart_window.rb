@@ -53,7 +53,12 @@ module Assets
     end
 
     def available_currencies
-      @available_currencies ||= Currencies::AvailableTargetsService.with_coverage(sources: currency_sources)
+      @available_currencies ||= begin
+        assets = [asset, comparison_asset].compact
+        cache_read("currency/list", shared_fingerprint(assets), assets.pluck(:id, :currency), start_date, end_date) do
+          Currencies::AvailableTargetsService.with_coverage(sources: currency_sources)
+        end
+      end
     end
 
     def chart_params

@@ -16,15 +16,9 @@ module Assets
 
     # All candidates in preference order, so callers can fall back when one is unusable (e.g. stale).
     def self.pairs_between(from:, to:)
-      candidates = []
-
-      pair = eager_load(:asset).find_by(base_currency: to, quote_currency: from)
-      candidates << [pair, true] if pair
-
-      pair = eager_load(:asset).find_by(base_currency: from, quote_currency: to)
-      candidates << [pair, false] if pair
-
-      candidates
+      pairs = eager_load(:asset).where(base_currency: to, quote_currency: from)
+                                .or(eager_load(:asset).where(base_currency: from, quote_currency: to))
+      pairs.map { |pair| [pair, pair.base_currency == to] }.partition(&:last).flatten(1)
     end
 
     # Pairs quoted in +currency+ win over pairs based in it, matching .pair_between.

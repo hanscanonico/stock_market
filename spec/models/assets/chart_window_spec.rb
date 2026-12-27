@@ -288,6 +288,58 @@ RSpec.describe Assets::ChartWindow do
       end
     end
 
+    describe "the currencies on offer" do
+      before { allow(Currencies::AvailableTargetsService).to receive(:with_coverage).and_call_original }
+
+      def offered(**) = load(**).available_currencies
+
+      it "are worked out once, until the next sync or a corrected currency", :aggregate_failures do
+        2.times { expect(offered).to eq(%w[EUR USD]) }
+        expect(Currencies::AvailableTargetsService).to have_received(:with_coverage).once
+
+        stock.update!(last_synced_at: 1.hour.from_now)
+        offered
+        expect(Currencies::AvailableTargetsService).to have_received(:with_coverage).twice
+
+        stock.update!(currency: "CHF")
+        expect(offered).to eq(%w[CHF])
+      end
+
+      it "are worked out each time next to an asset never synced" do
+        create(:stock_value, asset: create(:stock, symbol: "MSFT"), date: 1.day.ago)
+        2.times { offered(compare_with: "MSFT") }
+
+        expect(Currencies::AvailableTargetsService).to have_received(:with_coverage).twice
+      end
+
+      context "with a day two months ago, when only pounds had a rate" do
+        let(:month_ago) { 30.days.ago.to_date.to_s }
+
+        before do
+          pounds = create(:foreign_exchange, symbol: "GBPUSD=X", base_currency: "GBP", quote_currency: "USD")
+          others = [create(:stock, symbol: "MSFT"), create(:interest_rate, symbol: "^TNX", currency: "USD")]
+          [pounds, *others].each { |asset| create(:stock_value, asset: asset, date: 60.days.ago) }
+          others.each do |asset|
+            create(:stock_value, asset: asset, date: 1.day.ago)
+            asset.update!(last_synced_at: Time.current)
+          end
+        end
+
+        it "are kept apart for each period", :aggregate_failures do
+          expect(offered(symbol: "MSFT")).to eq(%w[USD])
+          expect(offered(symbol: "MSFT", start_date: month_ago)).to eq(%w[EUR USD])
+          expect(offered(symbol: "MSFT", end_date: month_ago)).to eq(%w[GBP USD])
+        end
+
+        it "are kept apart for each comparison, whichever asset comes first", :aggregate_failures do
+          expect(offered).to eq(%w[EUR USD])
+          expect(offered(compare_with: "MSFT")).to eq(%w[USD])
+          expect(offered(compare_with: "^TNX")).to eq(%w[EUR USD])
+          expect(offered(symbol: "^TNX", compare_with: "AAPL")).to eq(%w[USD])
+        end
+      end
+    end
+
     context "when the asset has never been synced" do
       before { stock.update!(last_synced_at: nil) }
 
