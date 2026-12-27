@@ -9,7 +9,7 @@ module Oauth
       if result.assistant
         render json: registration_of(result.assistant), status: :created
       else
-        render json: { error: result.error, error_description: result.reason }, status: :bad_request
+        render json: { error: "invalid_redirect_uri", error_description: result.reason }, status: :bad_request
       end
     end
 

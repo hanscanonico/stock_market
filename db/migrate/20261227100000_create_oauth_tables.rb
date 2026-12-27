@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-# Doorkeeper's tables for the sign-in of AI assistants (ADR 0035).
 class CreateOauthTables < ActiveRecord::Migration[8.1]
   def change
     create_applications

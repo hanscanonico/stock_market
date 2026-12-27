@@ -14,7 +14,7 @@
 
   <%= render layout: "shared/section_row", locals: { title: "Comment le connecter" } do %>
     <p>Donnez cette adresse à votre assistant. Elle convient à tous ceux qui savent utiliser un serveur MCP distant :</p>
-    <%= render "shared/snippet", text: @guide.address %>
+    <%= render "shared/snippet", text: @guide.setup.address %>
     <p>Une page de VantageLedger s'ouvre alors : vous vous y connectez, puis vous autorisez l'assistant. Votre mot de passe reste chez nous.</p>
     <% unless user_signed_in? %>
       <p>Il vous faut un compte. Le compte gratuit suffit.</p>
@@ -44,17 +44,17 @@
 
   <%= render layout: "shared/section_row", locals: { title: "Claude Code" } do %>
     <p>Lancez cette commande dans un terminal. Tapez ensuite /mcp dans Claude Code, et choisissez vantage-ledger pour vous connecter.</p>
-    <%= render "shared/snippet", text: @guide.claude_code_command %>
+    <%= render "shared/snippet", text: @guide.setup.claude_code_command %>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Codex" } do %>
     <p>Lancez cette commande dans un terminal. Si aucune page de connexion ne s'ouvre, lancez « codex mcp login vantage-ledger ».</p>
-    <%= render "shared/snippet", text: @guide.codex_command %>
+    <%= render "shared/snippet", text: @guide.setup.codex_command %>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Cursor" } do %>
     <p>Ajoutez ceci au fichier ~/.cursor/mcp.json, puis connectez-vous depuis les réglages MCP de Cursor.</p>
-    <%= render "shared/snippet", text: @guide.cursor_configuration %>
+    <%= render "shared/snippet", text: @guide.setup.configuration %>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Gratuit et Pro" } do %>

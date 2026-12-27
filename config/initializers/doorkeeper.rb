@@ -4,6 +4,7 @@
 site = ENV.fetch("OAUTH_ISSUER") do
   ActionDispatch::Http::URL.full_url_for(Rails.application.config.action_mailer.default_url_options)
 end
+mcp_address = Rails.application.config.x.mcp_address = "#{site}/mcp"
 
 Doorkeeper.configure do
   orm :active_record
@@ -13,7 +14,7 @@ Doorkeeper.configure do
   issuer site
   custom_metadata registration_endpoint: "#{site}/oauth/register"
   # A token asked for another address is refused: another server could be asking for it, to use it here.
-  resource_indicator_validator ->(resources, _client) { resources == ["#{site}/mcp"] }
+  resource_indicator_validator ->(resources, _client) { resources == [mcp_address] }
   require_resource_indicator true
   handle_auth_errors :redirect
 

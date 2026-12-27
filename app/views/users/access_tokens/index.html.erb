@@ -13,7 +13,7 @@
 
   <%= render layout: "shared/section_row", locals: { title: t("access_tokens.connect.title") } do %>
     <p><%= t("access_tokens.connect.address") %></p>
-    <%= render "shared/snippet", text: @page.address %>
+    <%= render "shared/snippet", text: @page.setup.address %>
     <p><%= link_to t("access_tokens.connect.guide"), ai_assistants_path %></p>
   <% end %>
 
@@ -24,7 +24,7 @@
           <li>
             <div>
               <strong class="block"><%= connection.name %></strong>
-              <span class="text-sm text-muted"><%= [connection.site, t("connected_assistants.used", date: written_date(connection.last_used_at.to_date))].compact.join(" · ") %></span>
+              <span class="text-sm text-muted"><%= connected_assistant_details(connection) %></span>
             </div>
             <%= button_to t("connected_assistants.disconnect"), users_connected_assistant_path(connection.id), method: :delete,
                                                                                                                class: "btn btn-outline btn-sm btn-danger",
@@ -72,9 +72,9 @@
     <details class="token-examples">
       <summary><%= t("access_tokens.examples.title") %></summary>
       <p><%= t("access_tokens.examples.command") %></p>
-      <%= render "shared/snippet", text: @page.command %>
+      <%= render "shared/snippet", text: @page.setup.claude_code_command %>
       <p><%= t("access_tokens.examples.configuration") %></p>
-      <%= render "shared/snippet", text: @page.configuration %>
+      <%= render "shared/snippet", text: @page.setup.configuration %>
     </details>
   <% end %>
 

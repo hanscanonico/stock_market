@@ -39,7 +39,7 @@ RSpec.describe "Access tokens of AI assistants" do
       AssistantUsage.create!(user: user, used_on: Date.current, calls: 12)
       get users_access_tokens_path
 
-      expect(main.text.squish).to include("http://www.example.com/mcp", "12 of the 50 calls")
+      expect(main.text.squish).to include("http://example.com/mcp", "12 of the 50 calls")
       expect(main.at_css("a[href='/pricing']")).to be_present
     end
 

@@ -28,6 +28,6 @@ module Users
 
     private
 
-    def assistants_page(**) = AssistantsPage.build(user: current_user, address: mcp_url, **)
+    def assistants_page(**) = AssistantsPage.build(user: current_user, **)
   end
 end

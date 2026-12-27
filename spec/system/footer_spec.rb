@@ -18,7 +18,7 @@ RSpec.describe "Footer" do
                       "Stock splits"],
         "Statistics" => ["All statistics", "Key figures of the indexes", "Returns by holding period", "Returns by month", "Fed decision days", "Record highs", "Best and worst days", "Bear markets", "Corrections"],
         "Tools" => ["Investment simulation", "Compare", "Stock alerts", "Market dates", "Strategy backtests", "Claude vs the S&P 500",
-                    "AI stock picks"],
+                    "AI stock picks", "AI assistants"],
         "VantageLedger" => ["Pricing", "About", "Support", "Privacy", "Cookie settings", "Dark mode", "Version française"]
       )
     end

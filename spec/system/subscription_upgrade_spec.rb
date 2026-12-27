@@ -28,7 +28,7 @@ RSpec.describe "Subscription upgrade" do
         visit new_subscription_path
 
         expect(all("table [scope=rowgroup] a").to_h { |link| [link.text, link[:href]] })
-          .to eq("Alerts" => "/stock-alerts", "Screener" => "/screeners", "AI assistants, through MCP" => "/users/access_tokens", "Alpha Arena, with fake money" => "/alpha-arena",
+          .to eq("Alerts" => "/stock-alerts", "Screener" => "/screeners", "AI assistants, through MCP" => "/ai-assistants", "Alpha Arena, with fake money" => "/alpha-arena",
                  "Strategy backtests" => "/alpha-arena/backtests/new")
       end
 
@@ -48,7 +48,10 @@ RSpec.describe "Subscription upgrade" do
       it "leads to no page that needs an account" do
         visit new_subscription_path
 
-        expect(page).to have_text("AI assistants, through MCP").and have_no_link("AI assistants, through MCP")
+        all("table [scope=rowgroup] a").map { |link| link[:href] }.each do |path|
+          visit path
+          expect(page).to have_current_path(path)
+        end
       end
     end
 

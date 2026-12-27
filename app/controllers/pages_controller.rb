@@ -8,6 +8,6 @@ class PagesController < ApplicationController
   def privacy; end
 
   def ai_assistants
-    @guide = Assistants::GuidePage.build(address: mcp_url(locale: nil))
+    @guide = Assistants::GuidePage.build
   end
 end

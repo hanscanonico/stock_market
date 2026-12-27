@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Sign-in of an AI assistant", :assistant_sign_in do
   include ActiveSupport::Testing::TimeHelpers
 
-  let(:site) { "http://example.com" }
+  let(:site) { AssistantSignIn::SITE }
   let(:user) { create(:user) }
 
   def main = response.parsed_body.at_css("main")

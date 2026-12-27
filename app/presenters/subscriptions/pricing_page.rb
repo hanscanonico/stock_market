@@ -24,7 +24,10 @@ module Subscriptions
       RULES.transform_values { |rules| rules.map { |rule| row(rule) } }
     end
 
-    def rows = groups.values.flatten
+    def row(rule)
+      free, pro = %i[free pro].map { |plan| Entitlement.public_send(rule, User.new(plan: plan)) }
+      Row.new(name: rule.to_s.delete_suffix("?"), free: free, pro: pro, fair_use: FAIR_USE.include?(rule))
+    end
 
     def pro_price = PRO_MONTHLY_PRICE
 
@@ -36,12 +39,5 @@ module Subscriptions
     end
 
     def indicator_count = IndicatorConfig::REGISTRY.size
-
-    private
-
-    def row(rule)
-      free, pro = %i[free pro].map { |plan| Entitlement.public_send(rule, User.new(plan: plan)) }
-      Row.new(name: rule.to_s.delete_suffix("?"), free: free, pro: pro, fair_use: FAIR_USE.include?(rule))
-    end
   end
 end

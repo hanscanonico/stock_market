@@ -14,7 +14,7 @@
 
   <%= render layout: "shared/section_row", locals: { title: "How to connect" } do %>
     <p>Give your assistant this address. It works with any assistant that can use a remote MCP server:</p>
-    <%= render "shared/snippet", text: @guide.address %>
+    <%= render "shared/snippet", text: @guide.setup.address %>
     <p>A VantageLedger page then opens, where you sign in and choose to connect it. Your password stays with us.</p>
     <% unless user_signed_in? %>
       <p>You need an account. The free one is enough.</p>
@@ -44,17 +44,17 @@
 
   <%= render layout: "shared/section_row", locals: { title: "Claude Code" } do %>
     <p>Run this in a terminal. Then type /mcp in Claude Code, and choose vantage-ledger to sign in.</p>
-    <%= render "shared/snippet", text: @guide.claude_code_command %>
+    <%= render "shared/snippet", text: @guide.setup.claude_code_command %>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Codex" } do %>
     <p>Run this in a terminal. If no page opens to sign in, run “codex mcp login vantage-ledger”.</p>
-    <%= render "shared/snippet", text: @guide.codex_command %>
+    <%= render "shared/snippet", text: @guide.setup.codex_command %>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Cursor" } do %>
     <p>Add this to the file ~/.cursor/mcp.json, then sign in from the MCP settings of Cursor.</p>
-    <%= render "shared/snippet", text: @guide.cursor_configuration %>
+    <%= render "shared/snippet", text: @guide.setup.configuration %>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Free and Pro" } do %>

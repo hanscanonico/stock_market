@@ -11,7 +11,7 @@ module Assistants
     # Control characters, line breaks and changes of writing direction, which could disguise a name.
     UNDISPLAYABLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/
 
-    Result = Data.define(:assistant, :error, :reason)
+    Result = Data.define(:assistant, :reason)
 
     def initialize(name:, redirect_uris:)
       @name = name
@@ -19,13 +19,13 @@ module Assistants
     end
 
     def call
-      return refuse("invalid_redirect_uri", "redirect_uris must list 1 to #{MOST_REDIRECT_URIS} URIs.") unless listed?
+      return refuse("redirect_uris must list 1 to #{MOST_REDIRECT_URIS} URIs.") unless listed?
 
       assistant = Doorkeeper::Application.new(name: displayed_name, redirect_uri: @redirect_uris.join("\n"),
-                                              scopes: "assistant", confidential: false)
-      return Result.new(assistant: assistant, error: nil, reason: nil) if assistant.save
+                                              scopes: Doorkeeper.config.default_scopes.to_s, confidential: false)
+      return Result.new(assistant: assistant, reason: nil) if assistant.save
 
-      refuse("invalid_redirect_uri", assistant.errors.full_messages.to_sentence)
+      refuse(assistant.errors.full_messages.to_sentence)
     end
 
     private
@@ -42,6 +42,6 @@ module Assistants
       "?"
     end
 
-    def refuse(error, reason) = Result.new(assistant: nil, error: error, reason: reason)
+    def refuse(reason) = Result.new(assistant: nil, reason: reason)
   end
 end

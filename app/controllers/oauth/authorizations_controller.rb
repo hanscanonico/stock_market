@@ -9,6 +9,6 @@ module Oauth
 
     private
 
-    def consent = @consent ||= Assistants::ConsentPage.build(request: pre_auth, user: current_user)
+    def consent = @consent ||= Assistants::ConsentPage.build(pre_auth: pre_auth, user: current_user)
   end
 end

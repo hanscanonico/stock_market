@@ -10,8 +10,8 @@ RSpec.describe "The public page on AI assistants" do
     it "tells a visitor how to connect the main assistants, and what each plan has, on #{path}", :aggregate_failures do
       get path
 
-      expect(main_text).to include("http://www.example.com/mcp", *texts)
-      expect(main_text).to include("claude mcp add --transport http vantage-ledger http://www.example.com/mcp", "codex mcp add vantage-ledger --url http://www.example.com/mcp")
+      expect(main_text).to include("http://example.com/mcp", *texts)
+      expect(main_text).to include("claude mcp add --transport http vantage-ledger http://example.com/mcp", "codex mcp add vantage-ledger --url http://example.com/mcp")
       expect(response.parsed_body.css("main h2").map(&:text)).to include("Claude", "ChatGPT", "Claude Code", "Codex", "Cursor")
       expect(response.body).not_to match(/yahoo/i)
     end
