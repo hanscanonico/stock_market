@@ -57,8 +57,7 @@ class SubscriptionsController < ApplicationController
 
   private
 
-  # An email sends its member here to be offered the free trial, which needs them signed in.
-  def open_to_visitors? = action_name.in?(%w[new create]) && params[:member] != "true"
+  def open_to_visitors? = action_name.in?(%w[new create]) && !member_link?
 
   def ask_to_sign_up
     store_location_for(:user, new_subscription_path)

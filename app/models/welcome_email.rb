@@ -2,7 +2,8 @@
 
 # A step of the emails of a new member's first two weeks, sent on its day or the next (ADR 0036).
 WelcomeEmail = Data.define(:step, :day) do
-  def self.at(index) = self::STEPS[index]
+  # The day after the last step's own.
+  def self.last_day = self::STEPS.last.day + 1
 
   def due_on?(days) = days.between?(day, day + 1)
 
@@ -11,7 +12,7 @@ WelcomeEmail = Data.define(:step, :day) do
     when :first_alert then user.indicator_alerts.exists? || user.price_alerts.exists?
     when :watchlist then user.watchlist_items.exists?
     when :saved_screen then user.saved_screeners.exists?
-    when :pro then user.pro? || user.pro_trial_running?
+    when :pro then Entitlement.active_alert_limit(user).nil?
     end
   end
 end

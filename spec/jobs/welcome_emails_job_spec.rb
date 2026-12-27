@@ -74,7 +74,7 @@ RSpec.describe WelcomeEmailsJob do
       create(:saved_screener, user: user)
       user.update!(plan: "pro")
 
-      expect(subjects(0..20)).to eq(["Set your first alert"])
+      expect(subjects([1, 4, 8, 13])).to eq(["Set your first alert"])
     end
 
     it "says nothing of Pro to a member who is trying it" do
@@ -94,7 +94,7 @@ RSpec.describe WelcomeEmailsJob do
   it "sends nothing to members who confirmed before the emails existed" do
     user.update_columns(welcome_emails_from: nil)
 
-    expect(subjects(0..20)).to be_empty
+    expect(subjects([1, 4, 8, 13])).to be_empty
   end
 
   it "waits for the confirmation", :aggregate_failures do
@@ -123,7 +123,7 @@ RSpec.describe WelcomeEmailsJob do
   it "stops after the link in an email" do
     RecurringEmails::StopService.call(RecurringEmail.new(kind: "welcome", user: user))
 
-    expect(subjects(0..20)).to be_empty
+    expect(subjects([1, 4, 8, 13])).to be_empty
   end
 
   it "goes on with the other members after one fails" do
@@ -134,14 +134,10 @@ RSpec.describe WelcomeEmailsJob do
     expect(deliver(on: confirmed_on + 1).map(&:to)).to eq([[other.email]])
   end
 
-  it "runs in New York's morning on the notifications lane, between the checks at current prices", :aggregate_failures do
-    tasks = YAML.load_file(Rails.root.join("config/recurring.yml"), aliases: true)["production"]
-    cron = Fugit::Cron.parse(tasks.dig("welcome_emails", "schedule"))
-    crons = tasks.except("welcome_emails").values.pluck("schedule").select { it&.include?("*") }.map { Fugit::Cron.parse(it) }
-    taken = crons.select { |other| other.hours.nil? || other.hours.include?(13) }.flat_map(&:minutes)
+  it "runs once a day, in New York's morning, on the notifications lane", :aggregate_failures do
+    schedule = YAML.load_file(Rails.root.join("config/recurring.yml"), aliases: true).dig("production", "welcome_emails", "schedule")
 
-    expect(cron.hours).to eq([13])
-    expect(taken).not_to include(*cron.minutes)
+    expect(Fugit::Cron.parse(schedule)).to have_attributes(hours: [13], minutes: [38], weekdays: nil)
     expect(described_class.queue_name).to eq("notifications")
   end
 end

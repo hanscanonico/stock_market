@@ -60,6 +60,9 @@ class ApplicationController < ActionController::Base
     redirect_to url_for(**request.path_parameters, params: query)
   end
 
+  # A link from an email to someone who has an account, so who signs in rather than up.
+  def member_link? = params[:member] == "true"
+
   def set_sentry_user
     return unless Sentry.initialized?
 

@@ -1,8 +1,7 @@
 # frozen_string_literal: true
 
 module WelcomeEmails
-  # Moves the member past each step it sends or skips, before queuing the email: a run that dies in between sends
-  # nothing rather than twice.
+  # Claims the step before queuing its email: a run that dies in between sends nothing rather than twice.
   class DeliverService
     include Callable
 
@@ -12,21 +11,18 @@ module WelcomeEmails
     end
 
     def call
-      step = @user.welcome_emails_step
-      while (email = WelcomeEmail.at(step)) && email.day <= @days
-        sending = email.due_on?(@days) && !email.done_by?(@user)
-        return unless claim(step)
-        return WelcomeMailer.public_send(email.step, @user).deliver_later if sending
+      index = WelcomeEmail::STEPS.index { it.due_on?(@days) }
+      return unless index && claim(index)
 
-        step += 1
-      end
+      email = WelcomeEmail::STEPS[index]
+      WelcomeMailer.public_send(email.step, @user).deliver_later unless email.done_by?(@user)
     end
 
     private
 
-    # Under the row's lock, so that two runs can't both move past the same step.
-    def claim(step)
-      @user.with_lock { @user.welcome_emails_step == step && @user.update_column(:welcome_emails_step, step + 1) }
+    # Under the row's lock, so that two runs can't both claim it.
+    def claim(index)
+      @user.with_lock { @user.welcome_emails_step <= index && @user.update_column(:welcome_emails_step, index + 1) }
     end
   end
 end

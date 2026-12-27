@@ -53,7 +53,6 @@ production:
     args:
       - locale: "fr"
     schedule: "30 10 * * *"
-  # Between the checks at current prices, which take the other minutes ending in 0, 1, 2 and 4.
   welcome_emails:
     class: WelcomeEmailsJob
     schedule: "38 13 * * *"

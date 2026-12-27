@@ -4,8 +4,7 @@ class WelcomeEmailsJob < ApplicationJob
   queue_as :notifications
 
   def perform
-    User.where.not(welcome_emails_from: nil).where(welcome_emails_step: ...WelcomeEmail::STEPS.size)
-        .find_each { |user| email(user) }
+    User.where(welcome_emails_from: WelcomeEmail.last_day.days.ago.to_date..).find_each { |user| email(user) }
   end
 
   private
