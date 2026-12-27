@@ -73,8 +73,8 @@ RSpec.describe "The watchlist and the price alerts through MCP" do
     it "refuses a second active one on the free plan, and creates nothing", :aggregate_failures do
       create(:indicator_alert, user: user, asset: apple)
       expect(refusal_of("create_price_alert", symbol: "AAPL", price: 300))
-        .to eq("No alert was created: the free plan has 1 active alert, on a price or an indicator, and it is in use. Pause or " \
-               "delete it at http://www.example.com/indicator_alerts. Pro has no limit: http://www.example.com/pricing")
+        .to eq("No alert was created: the free plan has 1 active alert, on a price or an indicator, and there is no room left. " \
+               "Pause or delete one at http://www.example.com/indicator_alerts. Pro has no limit: http://www.example.com/pricing")
       expect(PriceAlert.count).to eq(0)
     end
 

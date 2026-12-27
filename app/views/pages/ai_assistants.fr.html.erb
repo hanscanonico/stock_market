@@ -9,7 +9,7 @@
       <li>« Quelles grandes actions américaines ont un RSI sous 30 ? »</li>
       <li>« Ajoute les trois premières à mes favoris. »</li>
       <li>« Préviens-moi par e-mail si Apple perd encore 5&nbsp;%, ou si son RSI passe sous 30. »</li>
-      <li>« Que vaudraient 200&nbsp;$ par mois dans le S&amp;P 500 depuis 2015 ? »</li>
+      <li>« Que vaudraient 200&nbsp;$ placés chaque mois dans le S&amp;P 500 depuis 2015 ? »</li>
       <li>« Teste sur dix ans l'achat de Microsoft quand son RSI est sous 30. »</li>
       <li>« Fais-en un agent qui l'applique à partir de maintenant, avec de l'argent fictif. »</li>
     </ul>
@@ -61,7 +61,7 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Gratuit et Pro" } do %>
-    <p>Les deux plans permettent de demander les mêmes choses. Hormis les appels, tout est décompté ensemble, que cela vienne du site ou d'un assistant :</p>
+    <p>Tous les outils fonctionnent avec les deux plans. Hormis les appels, le site et vos assistants partagent les mêmes limites :</p>
     <%= render "assistant_limits", guide: @guide %>
     <p id="fair_use"><%= t("subscriptions.new.fair_use", **@guide.fair_use) %></p>
     <p><%= paywall_link_to "Comparer les plans" %></p>

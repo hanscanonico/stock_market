@@ -44,8 +44,8 @@ ChatGPT, accept nothing but a sign-in with OAuth.
   scan takes one of the day's scans, and an alert, a saved screen, an agent or a backtest one of the plan's.
 - **A backtest is started, then read.** `run_backtest` answers at once and `list_backtests` has the result, since a call
   that waited would hold a web server thread for minutes. Asking for the same one again gives the first one back.
-- **An answer repeats the strategy's rules as they were understood**, because settings out of range are brought back into
-  it without an error.
+- **An answer repeats the strategy's rules as they were understood**, because a number out of its strategy's range is
+  brought back into it without an error. A setting that the strategy doesn't read is refused.
 - **On Pro, "unlimited" means fair use, which bounds what the server does at once.** 30 calls a minute, one backtest at a
   time, 100 Arena agents and 100 saved screens for each account. Pro no longer has a limit of ten agents, ten saved
   screens or twenty backtests a day. The pricing page says so beside each "Unlimited" it applies to.

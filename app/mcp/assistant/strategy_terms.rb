@@ -43,7 +43,19 @@ module Assistant
     private
 
     def strategy_params(strategy, settings)
+      refuse_unread(strategy, settings)
       { strategy_key: strategy, config: config_of(settings) }
+    end
+
+    # The registry would leave them out without a word, and the test would not be the one asked for.
+    def refuse_unread(strategy, settings)
+      read = SELECTABLE.fetch(strategy.to_sym).params.keys
+      read += SETTINGS[:properties].keys - NUMBERS.keys if Arena::StrategyRegistry.ruled?(strategy)
+      unread = settings.keys - read
+      return if unread.empty?
+
+      raise Refusal, I18n.t("assistant.unread_settings", strategy: strategy, unread: unread.to_sentence,
+                                                         read: read.join(", "))
     end
 
     def config_of(settings)
@@ -55,11 +67,9 @@ module Assistant
     # +record+ is an agent or a backtest: both keep the settings as they were understood.
     def strategy_of(record)
       rulebook = record.rulebook
-      does = rulebook ? helpers.arena_rulebook_sentences(rulebook) : [helpers.strip_tags(description_of(record))]
+      does = rulebook ? helpers.arena_rulebook_sentences(rulebook) : [Arena::StrategyRegistry.description_for(record.strategy_key)]
       { strategy: Arena::StrategyRegistry.label_for(record.strategy_key), does: does,
         settings: Arena::StrategyRegistry.settings_for(record.strategy_key, record.config) }
     end
-
-    def description_of(record) = Arena::StrategyRegistry.description_for(record.strategy_key)
   end
 end

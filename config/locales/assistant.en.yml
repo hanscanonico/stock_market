@@ -14,7 +14,8 @@ en:
     period_out_of_range: "%{indicator} takes a period from %{min} to %{max}."
     too_young: "Not enough history"
     empty_watchlist: "The watchlist is empty."
-    metrics: "%{indicator} gives several values. Choose one of: %{outputs}."
+    metrics: "The output of %{indicator} is one of: %{outputs}."
+    unread_settings: "%{strategy} doesn't use %{unread}. It takes: %{read}."
     only_first: "Only the first %{count} are listed."
     no_alert: "No alert was created: %{reason}"
     not_saved: "Nothing was saved: %{reason}"
@@ -22,15 +23,15 @@ en:
     no_backtest: "No backtest was started: %{reason}"
     limits:
       arena_agents:
-        one: "No agent was created: the free plan has %{count} Arena agent, and it is in use. Delete it at %{page}. Pro has more: %{url}"
-        other: "No agent was created: the free plan has %{count} Arena agents, and they are in use. Delete one at %{page}. Pro has more: %{url}"
+        one: "No agent was created: the free plan has %{count} Arena agent, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
+        other: "No agent was created: the free plan has %{count} Arena agents, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
       public_agents: "No agent was created: ranking an agent in public takes Pro (%{url}). Without public_round, it is private."
-      backtests: "No backtest was started: you have used the %{count} backtests in 24 hours of the free plan, which the site and your assistants share. Pro has no daily limit: %{url}"
+      backtests: "No backtest was started: you have used the %{count} backtests that the free plan allows in 24 hours, on the site and from your assistants. Each one counts for 24 hours. Pro has no daily limit: %{url}"
       saved_screeners:
-        one: "Nothing was saved: the free plan has %{count} saved screener, and it is in use. Delete it at %{page}. Pro has more: %{url}"
-        other: "Nothing was saved: the free plan has %{count} saved screeners, and they are in use. Delete one at %{page}. Pro has more: %{url}"
+        one: "Nothing was saved: the free plan has %{count} saved screen, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
+        other: "Nothing was saved: the free plan has %{count} saved screens, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
       scans: "You have used the %{limit} screener scans a day of the free plan, which the site and your assistants share. They start again at 00:00 UTC. Pro has no daily limit: %{url}"
       alerts:
-        one: "No alert was created: the free plan has %{count} active alert, on a price or an indicator, and it is in use. Pause or delete it at %{page}. Pro has no limit: %{url}"
-        other: "No alert was created: the free plan has %{count} active alerts, on prices or indicators, and they are in use. Pause or delete one at %{page}. Pro has no limit: %{url}"
+        one: "No alert was created: the free plan has %{count} active alert, on a price or an indicator, and there is no room left. Pause or delete one at %{page}. Pro has no limit: %{url}"
+        other: "No alert was created: the free plan has %{count} active alerts, on prices or indicators, and there is no room left. Pause or delete one at %{page}. Pro has no limit: %{url}"
       calls: "You have used the %{limit} calls a day of the free plan. They start again at 00:00 UTC. Pro has no daily limit: %{url}"

@@ -49,10 +49,11 @@ module Arena
       backtest.starts_on = usual_start(backtest) unless @params.key?(:starts_on)
     end
 
-    # As the form proposes it, for a caller without one.
+    # In step with BacktestForm#starts_on. An end before the first prices is refused with the date they start.
     def usual_start(backtest)
       years_ago = (backtest.ends_on || Date.current) << (12 * Backtest::USUAL_YEARS)
-      [years_ago, (earliest_start(backtest) unless backtest.agent.rulebook&.invalid?)].compact.max
+      earliest = earliest_start(backtest) unless backtest.agent.rulebook&.invalid?
+      earliest&.before?(backtest.ends_on) ? [years_ago, earliest].max : years_ago
     end
 
     def earliest_start(backtest) = @earliest_start ||= EarliestBacktestStartService.call(agent: backtest.agent)

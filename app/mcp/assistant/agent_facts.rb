@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Assistant
-  # What answers say of the agents of the Alpha Arena.
   module AgentFacts
     include StrategyTerms
 

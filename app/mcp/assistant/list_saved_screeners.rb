@@ -3,7 +3,7 @@
 module Assistant
   class ListSavedScreeners < Tool
     tool_name "list_saved_screeners"
-    title "Read the saved screeners"
+    title "Read the saved screens"
     description "The user's saved screeners, which run once a day, with how many assets the last run found. " \
                 "run_screener names the assets."
     takes

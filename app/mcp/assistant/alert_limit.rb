@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Assistant
-  # The active alerts of a user, on prices and indicators together.
   module AlertLimit
     private
 

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Assistant
-  # What an answer says of a backtest, in percent and in fake dollars.
   module BacktestFacts
     include StrategyTerms
 

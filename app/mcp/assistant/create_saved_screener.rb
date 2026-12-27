@@ -5,7 +5,7 @@ module Assistant
     include Condition
 
     tool_name "create_saved_screener"
-    title "Save a screener"
+    title "Save a screen"
     description "Saves a condition like that of run_screener, to find the assets that meet it once a day. " \
                 "Pro also emails the new matches."
     takes({ name: { type: "string", minLength: 1, maxLength: 80 }, **CONDITION, category: CATEGORY },

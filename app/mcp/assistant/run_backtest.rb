@@ -10,11 +10,11 @@ module Assistant
     description "Starts a test of a trading strategy on past daily prices, costs included. It takes from seconds to " \
                 "a few minutes: list_backtests has the result. One runs at a time."
     takes({ strategy: STRATEGY, settings: SETTINGS,
-            from: { **DATE, description: "Ten years ago unless given" },
+            from: { **DATE, description: "Unless given, ten years before the end or as far back as the strategy can" },
             to: { **DATE, description: "The newest close unless given" },
             rounds: { type: "string", enum: Arena::Agent::ALL_HORIZONS,
-                      description: "continuous, unless given: it never starts over. Otherwise it sells everything " \
-                                   "and starts over at the end of each round of this length." } },
+                      description: "continuous, unless given: it never starts over. Otherwise it picks again from " \
+                                   "scratch in rounds of this length, and the result adds them all up." } },
           required: ["strategy"])
     annotations(**WRITES)
 

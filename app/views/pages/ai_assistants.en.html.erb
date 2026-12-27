@@ -61,7 +61,7 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Free and Pro" } do %>
-    <p>Both plans can ask for the same things. Everything but the calls counts together, whether it comes from the site or an assistant:</p>
+    <p>Every tool works on both plans. Apart from the calls, the site and your assistants share the same limits:</p>
     <%= render "assistant_limits", guide: @guide %>
     <p id="fair_use"><%= t("subscriptions.new.fair_use", **@guide.fair_use) %></p>
     <p><%= paywall_link_to "Compare the plans" %></p>

@@ -56,8 +56,8 @@ RSpec.describe "The Alpha Arena through MCP" do
       create(:arena_agent, :private_agent, user: user)
 
       expect(refusal_of("create_arena_agent", name: "Second", **oversold))
-        .to eq("No agent was created: the free plan has 1 Arena agent, and it is in use. Delete it at http://www.example.com/alpha-arena/agents. " \
-               "Pro has more: http://www.example.com/pricing")
+        .to eq("No agent was created: the free plan has 1 Arena agent, and there is no room left. Delete one at http://www.example.com/alpha-arena/agents. " \
+               "Pro has no limit: http://www.example.com/pricing")
       expect(user.arena_agents.count).to eq(1)
     end
 
@@ -88,6 +88,27 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect(main_text).to include("Momentum Rider")
     end
 
+    it "refuses settings that the strategy doesn't read, sooner than testing without them", :aggregate_failures do
+      settings = { top_n: 2, stop_loss: 5, symbols: ["NOPE"] }
+
+      expect(refusal_of("run_backtest", strategy: "momentum_5d", settings: settings)).to eq("momentum_5d doesn't use stop_loss and symbols. It takes: top_n, lookback.")
+      expect(refusal_of("create_arena_agent", name: "Rider", strategy: "momentum_5d", settings: settings)).to start_with("momentum_5d doesn't use stop_loss")
+      expect(Arena::Backtest.count + Arena::Agent.count).to eq(0)
+    end
+
+    it "says that the prices start later than an early end" do
+      expect(refusal_of("run_backtest", strategy: "momentum_5d", settings: { top_n: 2 }, to: "2020-02-28")).to include("Start date", "2025")
+    end
+
+    it "answers in French without HTML", :aggregate_failures do
+      user.update!(locale: "fr")
+      created = ask("create_arena_agent", name: "Marché", strategy: "custom_rules", settings: oversold[:settings])
+      backtest = ask("run_backtest", strategy: "market_baseline", settings: { top_n: 2 })
+
+      expect(backtest["does"]).to eq([I18n.t("arena.strategies.market_baseline", locale: :fr)])
+      expect([created, backtest].to_json).not_to match(/&#?\w+;/)
+    end
+
     it "says what a result is compared with: a strategy on one asset, with holding that asset", :aggregate_failures do
       create(:arena_backtest, :succeeded, user: user, benchmark_symbol: "MSFT", benchmark_return_pct: 727, benchmark_max_drawdown_pct: -37)
 
@@ -115,7 +136,7 @@ RSpec.describe "The Alpha Arena through MCP" do
       create_list(:arena_backtest, 10, :succeeded, user: user)
 
       expect(refusal_of("run_backtest", **momentum))
-        .to eq("No backtest was started: you have used the 10 backtests in 24 hours of the free plan, which the site and your assistants share. " \
+        .to eq("No backtest was started: you have used the 10 backtests that the free plan allows in 24 hours, on the site and from your assistants. Each one counts for 24 hours. " \
                "Pro has no daily limit: http://www.example.com/pricing")
       user.update!(plan: "pro")
       expect(ask("run_backtest", **momentum)["backtest"]).to eq("started")

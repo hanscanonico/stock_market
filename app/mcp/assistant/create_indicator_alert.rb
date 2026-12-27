@@ -9,7 +9,9 @@ module Assistant
     description "Emails the user when an indicator of one asset meets a condition at a daily close: RSI 14 below 30, " \
                 "or SMA 50 crossing above SMA 200."
     takes({ symbol: SYMBOL, **CONDITION,
-            once: { type: "boolean", description: "To stop after the first time. It goes off each time otherwise." } },
+            once: { type: "boolean",
+                    description: "To stop after the first email. Otherwise it emails at every close that meets the " \
+                                 "condition: prefer a crossing, which says it once." } },
           required: ["symbol", *NEEDED])
     annotations(**WRITES, idempotent_hint: false)
 

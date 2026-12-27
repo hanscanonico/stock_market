@@ -35,8 +35,8 @@ RSpec.describe "Saved screeners through MCP" do
   it "refuses a second one on the free plan, naming the limit, and creates nothing", :aggregate_failures do
     create(:saved_screener, user: user)
     expect(refusal_of("create_saved_screener", **oversold))
-      .to eq("Nothing was saved: the free plan has 1 saved screener, and it is in use. Delete it at http://www.example.com/saved_screeners. " \
-             "Pro has more: http://www.example.com/pricing")
+      .to eq("Nothing was saved: the free plan has 1 saved screen, and there is no room left. Delete one at http://www.example.com/saved_screeners. " \
+             "Pro has no limit: http://www.example.com/pricing")
     expect(SavedScreener.count).to eq(1)
   end
 

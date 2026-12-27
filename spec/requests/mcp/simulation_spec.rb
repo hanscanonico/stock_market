@@ -26,7 +26,7 @@ RSpec.describe "An investment simulation through MCP" do
     answer = ask(**plan)
 
     # One share in September, half a share in October and in November.
-    expect(answer).to include("amount" => 100, "invested" => "monthly", "from" => "2026-09-01", "to" => "2026-11-30")
+    expect(answer).to include("amount" => 100, "frequency" => "monthly", "from" => "2026-09-01", "to" => "2026-11-30")
     expect(answer["results"].sole).to include("symbol" => "AAPL", "currency" => "USD", "purchases" => 3, "total_invested" => 300.0, "final_value" => 400.0,
                                               "gain_percent" => 33.33, "price" => 200.0, "as_of" => "2026-11-30")
     expect(answer.to_json.size).to be < 700
@@ -39,6 +39,14 @@ RSpec.describe "An investment simulation through MCP" do
 
     expect(answer["results"].pluck("symbol")).to eq(%w[MSFT AAPL])
     expect(answer["results"].pluck("as_of")).to all(eq("2026-12-22"))
+  end
+
+  it "says why there is no second asset to compare with", :aggregate_failures do
+    seed_asset_values(create(:stock, symbol: "LATE", name: "Late Inc."), (Date.new(2026, 12, 14)..Date.new(2026, 12, 22)).to_a)
+
+    expect(ask(**plan, compare_with: "LATE")).to include("results" => [a_hash_including("symbol" => "AAPL")], "note" => a_string_including("no prices of LATE"))
+    expect(ask(**plan, compare_with: "AAPL")["note"]).to include("different from the first")
+    expect(ask(**plan)).not_to have_key("note")
   end
 
   it "says what can't be simulated", :aggregate_failures do
