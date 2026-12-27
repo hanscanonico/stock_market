@@ -1389,7 +1389,7 @@ en:
       is_below: "is below"
     series:
       price: "Price (close)"
-      day_before: "%{series} of the day before"
+      previous_bar: "%{series} of the previous session"
     status:
       active: "Active"
       paused: "Paused"

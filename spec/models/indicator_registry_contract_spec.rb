@@ -139,7 +139,7 @@ RSpec.describe "Indicator registry contract" do
   # A series the price always stays on one side of makes a condition that never holds, or always does.
   both_sides = [1, -1]
   IndicatorConfig::REGISTRY.each_value.reject(&:paned?).each do |config|
-    it "lets the price pass each line of #{config.kind}, and reads the day before only where it has to" do
+    it "lets the price pass each line of #{config.kind}, and reads the previous bar only where it has to" do
       period = periods_for.call(config).first
       sides_of = lambda do |output, **options|
         spec = Indicators::IndicatorSpec.new(kind: config.kind, period: period, params: {}, output: output, **options)

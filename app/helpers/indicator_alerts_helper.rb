@@ -93,7 +93,7 @@ module IndicatorAlertsHelper
     days = "(#{spec.period})" if spec.period.present? && config.takes_period?
     # "MACD line", not "MACD MACD line".
     label = (name&.include?(config.abbr) ? [name, days] : [config.abbr, days, name]).compact.join(" ")
-    spec.day_before? ? t("alerts.series.day_before", series: label) : label
+    spec.previous_bar? ? t("alerts.series.previous_bar", series: label) : label
   end
 
   def alert_comparator_options

@@ -29,10 +29,10 @@ could disagree with the chart beside it or never match.
   the split this removes. `lagging_outputs` (Ichimoku's Chikou) stay on the chart but out of the
   forms: the last value of a line plotted 26 bars back is simply today's close, so "Chikou above
   Kijun" would not mean what it says.
-- **A price is compared with the channel of the day before** (added 2026-12-27). A Donchian channel takes in the
+- **A price is compared with the channel of the bar before** (added 2026-12-27). A Donchian channel takes in the
   day's own high and low, so a close can't leave it: "price above the upper band" never held, in an alert, a screen
   or an Arena strategy. `around_the_close` names such outputs (Heikin Ashi's high and low too). A condition between
-  one of them and the price reads its value of the day before, as breakout systems do, and its sentence says so. The
+  one of them and the price reads its value on the previous bar, as breakout systems do, and its sentence says so. The
   chart still draws each day's own channel. The contract spec holds every line a price is compared with to being
   passed in both directions.
 - **Warmup is a tested promise.** At `rows_needed`, every alert output must have a value within 1% of

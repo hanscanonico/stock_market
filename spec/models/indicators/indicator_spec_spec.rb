@@ -24,7 +24,7 @@ RSpec.describe Indicators::IndicatorSpec do
     end
   end
 
-  it "keeps a channel read the day before apart from the same channel, for alerts on both" do
+  it "keeps a channel read on the previous bar apart from the same channel, for alerts on both" do
     channel = { indicator_kind: "donchian_channels", period: 20, output: "upper" }
     against_price = described_class.left(build(:indicator_alert, **channel, threshold: nil, compare_kind: "price"))
     against_number = described_class.left(build(:indicator_alert, **channel, threshold: 50))

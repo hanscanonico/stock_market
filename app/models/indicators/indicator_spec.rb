@@ -26,17 +26,17 @@ module Indicators
       @period = period
       @params = (params || {}).to_h
       @output = output.to_s
-      @day_before = against_price && (config&.around_the_close?(@output) || false)
+      @previous_bar = against_price && (config&.around_the_close?(@output) || false)
     end
 
     # A price can't leave a channel that takes in the same day's high and low, so it is compared with the one before.
-    def day_before? = @day_before
+    def previous_bar? = @previous_bar
 
     # Its value at each of +rows+, oldest first.
     def series(rows)
       values = SeriesResolverService.call(asset_values: rows, kind: @kind, period: @period, params: @params,
                                           output: @output)
-      day_before? ? [nil, *values[...-1]] : values
+      previous_bar? ? [nil, *values[...-1]] : values
     end
 
     # Canonical, order-independent fingerprint of the params hash ("" when empty).
@@ -60,7 +60,7 @@ module Indicators
     end
 
     def spec_key
-      [@kind, @period, params_digest, @output, *("day_before" if day_before?)].join("|")
+      [@kind, @period, params_digest, @output, *("previous_bar" if previous_bar?)].join("|")
     end
 
     def eql?(other)
