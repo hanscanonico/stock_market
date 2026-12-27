@@ -2,7 +2,7 @@
 
 # Where an element stands under the bar that stays at the top of the page.
 module UnderTheNavbar
-  # Pages scroll smoothly: read once this one is loaded and has kept still for a tenth of a second.
+  # A link to a place in the page slides there: read once it is loaded and has kept still for a tenth of a second.
   def at_rest(script)
     page.evaluate_async_script(<<~JS)
       const done = arguments[0]

@@ -1,5 +1,8 @@
-html {
-  scroll-behavior: smooth;
+/* Only towards a place in the same page: on html alone, it would also slide each new page that Turbo opens. */
+@media (prefers-reduced-motion: no-preference) {
+  html:has(:target) {
+    scroll-behavior: smooth;
+  }
 }
 
 .site-body {

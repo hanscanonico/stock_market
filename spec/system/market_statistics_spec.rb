@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Market statistics" do
+  include UnderTheNavbar
+
   def sections = all("main section").to_h { |section| [section.find("h2").text, section.all("li a").map(&:text)] }
 
   context "without JavaScript" do
@@ -55,7 +57,7 @@ RSpec.describe "Market statistics" do
         expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
       end
       within("main") { click_link "Falls" }
-      expect(page.evaluate_script("document.querySelector('#falls').getBoundingClientRect().top")).to be_between(0, 200)
+      expect(space_under_the_bar("document.querySelector('#falls')")).to be_between(0, 100)
     end
 
     it "opens a page from anywhere on its entry" do

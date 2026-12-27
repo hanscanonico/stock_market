@@ -11,7 +11,10 @@ export default class extends Controller {
       const { top } = this.element.getBoundingClientRect()
       const underTheBar = parseFloat(getComputedStyle(this.element).scrollMarginTop)
       const inSight = top >= underTheBar && top < window.innerHeight / 2
-      if (!inSight) this.element.scrollIntoView({ behavior: "smooth", block: "start" })
+      if (inSight) return
+
+      const { matches: still } = window.matchMedia("(prefers-reduced-motion: reduce)")
+      this.element.scrollIntoView({ behavior: still ? "instant" : "smooth", block: "start" })
     })
   }
 }
