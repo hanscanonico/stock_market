@@ -134,19 +134,16 @@ RSpec.describe "Scrolling to results", :js do
       end
     end
 
-    context "with less motion asked for" do
-      include_context "with less motion asked for"
+    it "jumps to a new calculation for a reader who asks for less motion", :aggregate_failures do
+      page.execute_script("window.scrollTo({ top: 0, behavior: 'instant' })")
+      places = places_on_the_way("document.querySelector('.simulator form').requestSubmit()")
 
-      it "jumps to a new calculation", :aggregate_failures do
-        page.execute_script("window.scrollTo({ top: 0, behavior: 'instant' })")
-        places = places_on_the_way("document.querySelector('.simulator form').requestSubmit()")
-
-        expect(places.size).to eq(2)
-        expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
-      end
+      # The answer may change the page's height on the way. A slide goes through dozens of places.
+      expect(places.size).to be < 5
+      expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
     end
 
-    it "scrolls to a new calculation after coming back" do
+    it "scrolls to a new calculation after coming back", :motion do
       expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
       wait_for_turbo { within(".footer-nav") { click_link I18n.t("footer.support") } }
       wait_for_turbo { page.go_back }

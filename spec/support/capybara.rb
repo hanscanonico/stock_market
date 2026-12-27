@@ -12,6 +12,8 @@ Capybara.register_driver :selenium_chrome_headless do |app|
   options.add_argument("--disable-dev-shm-usage")
   options.add_argument("--window-size=1400,900")
   options.add_argument("--lang=en")
+  # A click would miss its target on a page that still slides (spec/support/motion.rb).
+  options.add_argument("--force-prefers-reduced-motion")
   options.add_preference("intl.accept_languages", "en-US,en")
   # After a form sign-in, Chrome's save and leak prompts swallow later input, even the next example's first click.
   options.add_preference("credentials_enable_service", false)
