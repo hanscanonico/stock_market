@@ -1,6 +1,7 @@
-/* Only towards a place in the same page: on html alone, it would also slide each new page that Turbo opens. */
+/* application.js marks a click on a link to a place in the same page. Turbo marks each page change, which must not
+ * slide: it scrolls too. */
 @media (prefers-reduced-motion: no-preference) {
-  html:has(:target) {
+  html[data-slides]:not([data-turbo-visit-direction]) {
     scroll-behavior: smooth;
   }
 }

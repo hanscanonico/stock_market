@@ -22,36 +22,35 @@ RSpec.describe "Going from place to place", :js do
     expect(scroll_y).to be_within(5).of(left_at)
   end
 
+  it "opens a page at its top from a place that a link of the page before has reached", :aggregate_failures do
+    find("main").click_link("Falls")
+    expect(space_under_the_bar("document.querySelector('#falls')")).to be_between(0, 100)
+
+    wait_for_turbo { find_by_id("falls").click_link("Bear markets") }
+    expect(scroll_y).to eq(0)
+  end
+
+  it "opens a page at a place at once", :aggregate_failures do
+    visit "/up"
+    visit market_statistics_path(anchor: "falls")
+
+    expect(scroll_y).to be > 1000
+    expect(space_under_the_bar("document.querySelector('#falls')")).to be_between(0, 100)
+  end
+
   describe "a link to a place in the same page" do
-    def positions_on_the_way
-      page.evaluate_async_script(<<~JS)
-        const done = arguments[0]
-        const seen = new Set()
-        const until = performance.now() + 2000
-        const look = () => {
-          seen.add(Math.round(window.scrollY))
-          performance.now() < until ? requestAnimationFrame(look) : done([...seen])
-        }
-        document.querySelector("a[href='#falls']").click()
-        look()
-      JS
-    end
+    def places = places_on_the_way("document.querySelector(\"a[href='#falls']\").click()")
 
     it "slides to it", :aggregate_failures do
-      expect(positions_on_the_way.size).to be > 2
+      expect(places.size).to be > 2
       expect(space_under_the_bar("document.querySelector('#falls')")).to be_between(0, 100)
     end
 
     context "with less motion asked for" do
-      before { emulate_motion("reduce") }
-      after { emulate_motion("") }
-
-      def emulate_motion(value)
-        page.driver.browser.execute_cdp("Emulation.setEmulatedMedia", features: [{ name: "prefers-reduced-motion", value: }])
-      end
+      include_context "with less motion asked for"
 
       it "jumps to it", :aggregate_failures do
-        expect(positions_on_the_way.size).to be <= 2
+        expect(places.size).to be <= 2
         expect(space_under_the_bar("document.querySelector('#falls')")).to be_between(0, 100)
       end
     end

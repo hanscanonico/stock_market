@@ -42,6 +42,12 @@ RSpec.describe "Subscription upgrade" do
                  "Strategy backtests" => "/alpha-arena/backtests/new")
       end
 
+      it "leads from an asterisk to its note without Turbo, which would ask for the page again" do
+        visit new_subscription_path
+
+        expect(all("a[href='#fair_use']", minimum: 2).pluck("data-turbo").uniq).to eq(["false"])
+      end
+
       it "leaves the site for the payment without Turbo, which can't follow a form there" do
         visit new_subscription_path
 

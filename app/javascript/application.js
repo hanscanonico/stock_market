@@ -10,6 +10,11 @@ document.addEventListener("turbo:before-cache", () => {
   document.querySelectorAll("[autofocus]").forEach((element) => element.removeAttribute("autofocus"))
 })
 
+// The page slides from a link to one of its places (03-layout.css). One that opens at a place is there at once.
+document.addEventListener("click", ({ target }) => {
+  document.documentElement.toggleAttribute("data-slides", target.closest("a[href^='#']") !== null)
+})
+
 // Turbo leaves an error page where the page before it was scrolled to.
 document.addEventListener("turbo:render", () => {
   if (Turbo.navigator.currentVisit?.response?.statusCode >= 400) window.scrollTo({ top: 0, behavior: "instant" })
