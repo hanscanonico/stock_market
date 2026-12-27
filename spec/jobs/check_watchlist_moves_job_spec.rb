@@ -34,6 +34,20 @@ RSpec.describe CheckWatchlistMovesJob do
     expect(mine.map { |item| item.reload.moved_on }).to all(eq(today))
   end
 
+  it "tells a future's weekend gap once, though Monday's session starts on Sunday evening", :aggregate_failures do
+    gold = create(:commodity, symbol: "GC=F", currency: "USD", current_price: 100, current_price_date: Date.new(2026, 12, 25))
+    item = create(:watchlist_item, user: users.first, asset: gold)
+    check = lambda do |time, opening|
+      travel_to(time)
+      publish(live_quote("GC=F", price: 106.0, opens_at: opening, closes_at: Time.utc(2026, 12, 29, 5)))
+      described_class.perform_now
+    end
+
+    expect { check.call(Time.utc(2026, 12, 27, 23, 30), Time.utc(2026, 12, 27, 23)) }.to have_enqueued_mail(WatchlistMailer, :moves).once
+    expect { check.call(Time.utc(2026, 12, 28, 15), Time.utc(2026, 12, 28, 5)) }.not_to have_enqueued_mail(WatchlistMailer, :moves)
+    expect(item.reload.moved_on).to eq(Date.new(2026, 12, 28))
+  end
+
   it "waits for the run before it, or both would send the same moves" do
     expect(described_class.concurrency_limit).to eq(1)
     expect(described_class.new.concurrency_key).to eq("CheckWatchlistMovesJob/watchlist_moves")

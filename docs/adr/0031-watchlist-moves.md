@@ -24,6 +24,7 @@ moves today, without choosing twenty prices. The daily change is known during th
 ## Consequences
 
 - A move made only in the last minutes of a session can be missed.
-- Futures and currencies trade through midnight: a gap at the weekend can be told on Sunday evening and on Monday.
+- A gap at the weekend is told once: on Sunday evening for a future, whose trades already count in Monday, and on Monday
+  for a currency, as the source still counts Friday's move in on Sunday evenings.
 - Past 100 watched assets, each one is looked at less often than every five minutes.
 - The email is queued before the item is marked: a run that dies in between sends it twice rather than never.

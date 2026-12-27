@@ -79,8 +79,12 @@ many requests could get the server refused.
   "Live" only for one under 2 minutes old. Others are "Delayed", or "Market closed". In a list the time is behind that
   word, in a `<time>`: crawlers get current prices of the main markets too, and keep the page for days. The source says that
   futures and currencies trade until midnight on Fridays too: `PriceSources::YahooQuoteAnswer` ends their
-  week at 5:30 p.m. in New York. It also knows the short sessions of Paris, Amsterdam, Brussels, Madrid,
-  Frankfurt and Toronto at the end of December, which the source gives their usual end. Once the nightly sync has
+  week at 5:30 p.m. in New York. It also starts their Monday on Sunday evening, and a price made then carries Monday's
+  date, that of the close it counts in: until midnight in London the source gives currencies the new prices with
+  Friday's hours, chart and previous close, and futures the hours of Sunday, a day that neither closes. For a minute or
+  two after midnight it can give a currency's trade of 23:59 with the hours of the new day, and the page then shows the
+  day before, closed. The short sessions of Paris, Amsterdam, Brussels, Madrid, Frankfurt and Toronto at the end of
+  December are known too: the source gives them their usual end. Once the nightly sync has
   stored the session, the daily close takes over again. The key figures below the chart are those of the same
   session as the price, and the chart's caption says that its last point is the current price.
 - **A price never goes back in time.** The source answers from several caches, each up to 5 minutes old, so

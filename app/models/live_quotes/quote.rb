@@ -36,13 +36,17 @@ module LiveQuotes
       told.to_date == close.to_date ? [told, close].min : told
     end
 
+    # The day whose close the price counts in: for currencies and futures, Monday's session starts on Sunday evening.
+    def session_date = in_session? ? (closes_at - 1).in_time_zone(zone).to_date : local_time.to_date
+    def in_session? = at >= opens_at && at < closes_at
+
     # Rates move in points, everything else in percent.
     def change(points: false)
       points ? price - previous_close : ((price / previous_close) - 1) * 100
     end
 
     def status(now)
-      return :closed unless trading?(now) && at >= opens_at && at < closes_at
+      return :closed unless trading?(now) && in_session?
 
       at < now - Quote::LIVE_WITHIN ? :delayed : :live
     end
