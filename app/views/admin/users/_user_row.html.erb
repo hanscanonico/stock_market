@@ -19,6 +19,19 @@
     <% end %>
   </td>
   <td>
+    <% if user.admin? %>
+      <%= t("admin.users.analytics.internal") %>
+    <% else %>
+      <%= form_with url: admin_user_path(user), method: :patch, scope: :user,
+                    data: { controller: "auto-submit", action: "change->auto-submit#change turbo:submit-end->auto-submit#settle" } do |f| %>
+        <%= f.select :internal,
+                     [[t("admin.users.analytics.real"), false], [t("admin.users.analytics.internal"), true]],
+                     { selected: user.internal },
+                     class: "form-select form-select-sm" %>
+      <% end %>
+    <% end %>
+  </td>
+  <td>
     <% if user.confirmed? %>
       <span class="badge badge-success"><%= t("admin.users.index.table.confirmed_yes") %></span>
     <% else %>

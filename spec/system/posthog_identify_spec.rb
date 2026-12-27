@@ -34,15 +34,17 @@ RSpec.describe "PostHog identify", :js do
       admin = create(:user, role: :admin)
 
       expect(identified_with_consent_as(admin))
-        .to eq("id" => admin.id.to_s, "properties" => { "$internal_or_test_user" => true })
+        .to eq("id" => admin.id.to_s, "properties" => { "$internal_or_test_user" => true, "name" => "Internal #{admin.id}" })
     end
   end
 
   context "with a user" do
-    it "sets no person property, so a test account tagged by hand in PostHog stays tagged" do
+    it "names their person as a real user" do
       user = create(:user)
 
-      expect(identified_with_consent_as(user)).to eq("id" => user.id.to_s, "properties" => nil)
+      expect(identified_with_consent_as(user))
+        .to eq("id" => user.id.to_s,
+               "properties" => { "$internal_or_test_user" => false, "name" => "User #{user.id}" })
     end
   end
 end

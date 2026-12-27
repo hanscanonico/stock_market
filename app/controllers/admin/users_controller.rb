@@ -72,7 +72,7 @@ module Admin
     end
 
     def user_params
-      params.expect(user: [:plan, :role])
+      params.expect(user: %i[plan role internal])
     end
 
     def render_turbo_update(success:)
