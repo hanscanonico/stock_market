@@ -37,7 +37,7 @@ RSpec.describe ArticlesHelper do
     end
 
     it "keeps one decimal for zero" do
-      expect(helper.article_gap(0.0)).to eq("0.0%")
+      expect([0.0, nil].map { |gap| helper.article_gap(gap) }).to eq(["0.0%", "—"])
     end
 
     it "starts from the decimals it is given" do

@@ -106,13 +106,32 @@
 }
 
 .column-chart-names {
-  display: grid;
+  position: relative;
+  container-type: inline-size;
   grid-column: 2;
-  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
-  justify-items: center;
+  height: calc(var(--font-size-xs) * var(--line-height-normal));
   color: var(--ink-muted);
   font-size: var(--font-size-xs);
   white-space: nowrap;
+}
+
+.column-chart-names span {
+  position: absolute;
+  left: var(--across);
+  transform: translateX(-50%);
+}
+
+/* Twelve months need more room than a phone has, and the years more than larger text leaves. */
+@container (width < 34em) {
+  .column-chart-names:has(> :nth-child(12):last-child) > :not(:nth-child(3n + 1)) { visibility: hidden; }
+}
+
+@container (width < 20em) {
+  .column-chart-names:not(:has(> :nth-child(12))) > :nth-child(even) { visibility: hidden; }
+}
+
+@container (width < 10em) {
+  .column-chart-names:not(:has(> :nth-child(12))) > :not(:first-child, :last-child) { visibility: hidden; }
 }
 
 @media (max-width: 30em) {
@@ -121,7 +140,4 @@
     flex-direction: column;
     min-height: calc(var(--font-size-xs) * var(--line-height-normal) * 2);
   }
-
-  /* Twelve names need more room than a phone has: one in three stays. */
-  .column-chart-names:has(> :nth-child(12):last-child) > :not(:nth-child(3n + 1)) { visibility: hidden; }
 }

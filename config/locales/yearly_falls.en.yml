@@ -20,6 +20,11 @@ en:
     corrections: "The index fell %{size}% or more within %{count} of %{total} full years, and %{higher} of those years still ended higher."
     usual: "The worst fall reached %{median} or more in half of the full years. The average is %{average}."
     calmest_and_hardest: "The calmest full year was %{calm_year} (%{calm}) and the hardest %{hard_year} (%{hard})."
+    chart:
+      title: "Change of each year and worst fall within it"
+      label: "%{name}: change of each year and worst fall within it"
+      change: "year's change"
+      fall: "worst fall within the year"
     table: "%{name}: worst fall and change of each year"
     columns:
       year: "Year"

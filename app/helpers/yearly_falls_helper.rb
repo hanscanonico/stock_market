@@ -29,6 +29,13 @@ module YearlyFallsHelper
                                           hard_year: hard_year, hard: article_percent(hardest.fall))
   end
 
+  def yearly_falls_chart_words(index)
+    years = index.drawn_years.map(&:first)
+    { title: t("yearly_falls.chart.title"), label: t("yearly_falls.chart.label", name: index.name),
+      series: [t("yearly_falls.chart.change"), t("yearly_falls.chart.fall")],
+      names: years.map { |year| yearly_fall_label(index, year) }, short_names: years.map { it if (it % 10).zero? } }
+  end
+
   # The asterisk is explained under the table.
   def yearly_fall_label(index, year) = year == index.last_date.year ? "#{year}*" : year
 
