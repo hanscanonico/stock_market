@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /users/
+Disallow: /oauth/
 Disallow: /subscription
 Disallow: /fr/subscription
 Disallow: /stripe/

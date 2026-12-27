@@ -8,7 +8,7 @@ en:
       once: "Copy it now: we can't show it again."
     tokens:
       title: "Access tokens"
-      what: "A token lets an assistant act for you. Create one for each, so that you can stop one without the others."
+      what: "For an assistant that can't open a page to sign in. A token lets it act for you: create one for each assistant, so that you can stop one without the others."
       hint: "To know which one it is, such as “Claude Code on my laptop”."
       create: "Create a token"
       none: "No token yet."
@@ -20,7 +20,10 @@ en:
       confirm: "Revoke “%{name}”? The assistant that uses it will stop working at once."
     connect:
       title: "Connect an assistant"
-      address: "Any assistant works that can reach a remote MCP server with a token. Give it this address, and your token as a bearer token:"
+      address: "Give your assistant this address. It then opens a page here, where you choose to connect it:"
+      guide: "Step by step for Claude, ChatGPT and others"
+    examples:
+      title: "How to use a token"
       command: "In Claude Code, run this with your token:"
       configuration: "In Cursor and others that read a configuration file:"
     rights:
@@ -32,7 +35,7 @@ en:
       free: "You have used %{count} of the %{limit} calls a day of the free plan. They start again at 00:00 UTC."
       pro: "Your Pro plan has no daily limit. Fair use: %{pace} calls a minute."
     account:
-      text: "Ask Claude Code, Cursor or another assistant about the markets and your watchlist."
+      text: "Ask Claude, ChatGPT or another assistant about the markets and your watchlist."
       link: "Connect an assistant"
   shared:
     snippet:

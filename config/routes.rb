@@ -9,11 +9,20 @@ Rails.application.routes.draw do
   namespace :users do
     resource :google_connection, only: :destroy
     resources :access_tokens, only: %i[index create destroy]
+    resources :connected_assistants, only: :destroy
   end
 
   mount ActionCable.server => "/cable"
 
   match "mcp", to: "mcp#handle", via: %i[get post delete]
+  use_doorkeeper do
+    controllers authorizations: "oauth/authorizations"
+    skip_controllers :applications, :authorized_applications, :token_info
+  end
+  post "oauth/register", to: "oauth/registrations#create", as: :oauth_registration
+  # The second address is where an assistant looks that ignores the header of the refusal.
+  get ".well-known/oauth-protected-resource/mcp", to: "oauth/protected_resources#show", as: :oauth_protected_resource
+  get ".well-known/oauth-protected-resource", to: "oauth/protected_resources#show"
 
   get "alpha-arena/claude/purchases.csv", to: "arena/claude_purchases#index", as: :arena_claude_purchases
   get "alpha-arena/:study.csv", to: "arena/study_files#show", as: :arena_study_file,
@@ -204,6 +213,7 @@ Rails.application.routes.draw do
     resources :comparisons, path: "compare", only: %i[index show], param: :pair, constraints: { pair: %r{[^/]+} }
     resources :watchlist_items, only: [:create, :destroy]
     get "support", to: "pages#support", as: :support
+    get "ai-assistants", to: "pages#ai_assistants", as: :ai_assistants
     get "alpha-arena", to: "arena#index", as: :alpha_arena
     get "alpha-arena/feed.atom", to: "arena/feeds#show", as: :arena_feed, format: false, defaults: { format: "atom" }
     get "alpha-arena/claude", to: "arena/claude#show", as: :arena_claude

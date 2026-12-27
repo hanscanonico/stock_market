@@ -1,0 +1,34 @@
+fr:
+  ai_assistants:
+    nav: "Assistants IA"
+    seo:
+      title: "Les cours de bourse dans Claude, ChatGPT et les autres assistants IA"
+      description: "Connectez Claude, ChatGPT, Codex, Cursor ou un autre assistant à VantageLedger par MCP : cours, indicateurs, screeners, favoris et alertes. Gratuit pour commencer."
+  connected_assistants:
+    title: "Assistants connectés"
+    none: "Aucun pour l'instant."
+    used: "Dernière utilisation le %{date}"
+    disconnect: "Déconnecter"
+    disconnect_label: "Déconnecter %{name}"
+    confirm: "Déconnecter %{name} ? Il cessera aussitôt de fonctionner."
+    disconnected: "%{name} est déconnecté."
+  assistant_consent:
+    title: "Connecter %{name} ?"
+    account: "À votre compte, %{email}"
+    known: "%{name}, de %{site}, demande à agir pour vous sur VantageLedger."
+    unknown: "Une application qui se présente comme « %{name} » demande à agir pour vous sur VantageLedger. Nous ne pouvons pas vérifier son identité."
+    rights:
+      read: "Il peut lire les cours, les indicateurs, vos favoris et vos alertes."
+      write: "Il peut modifier vos favoris et créer des alertes de prix."
+      never: "Il ne peut ni supprimer une alerte, ni modifier votre compte, ni voir votre adresse e-mail."
+    destination:
+      site: "Votre réponse est envoyée à %{host}."
+      device: "Votre réponse est envoyée à une application de cet appareil (%{host}). Ne la connectez que si vous venez de le lui demander."
+    stop: "Vous pourrez le déconnecter à tout moment depuis la page de votre compte."
+    approve: "Connecter"
+    refuse: "Annuler"
+    error:
+      title: "Cet assistant ne peut pas se connecter"
+      subtitle: "Sa demande est incomplète ou périmée"
+      retry: "Retournez dans votre assistant et connectez de nouveau VantageLedger. Si cela échoue encore, retirez VantageLedger de l'assistant, puis ajoutez-le à nouveau."
+      reason: "Ce que les créateurs de l'assistant pourront vous demander :"

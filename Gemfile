@@ -120,6 +120,9 @@ gem "anthropic"
 # The Model Context Protocol server that AI assistants connect to, at /mcp (ADR 0035)
 gem "mcp", "~> 1.15"
 
+# The sign-in of AI assistants: the OAuth server that /mcp trusts (ADR 0035)
+gem "doorkeeper", "~> 6.0"
+
 # Chrome-impersonating libcurl for Yahoo's chart endpoint; loaded only when a fetch runs (ADR 0010)
 gem "ethon-impersonate", require: false
 

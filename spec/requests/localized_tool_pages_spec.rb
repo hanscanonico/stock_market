@@ -67,6 +67,7 @@ RSpec.describe "French tool and support pages" do
     "/stock-alerts" => "/fr/stock-alerts",
     "/investment_simulations" => "/fr/investment_simulations",
     "/support" => "/fr/support",
+    "/ai-assistants" => "/fr/ai-assistants",
     "/articles" => "/fr/articles",
     "/articles/how-to-invest-in-stocks" => "/fr/articles/investir-en-bourse"
   }.each do |english_path, french_path|

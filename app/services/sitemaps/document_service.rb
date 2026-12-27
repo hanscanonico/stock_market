@@ -49,7 +49,8 @@ module Sitemaps
     end
 
     def add_tools(builder)
-      %w[/investment_simulations /alpha-arena/backtests/new /screeners /market-dates /market-statistics].each do |path|
+      %w[/investment_simulations /alpha-arena/backtests/new /screeners /market-dates /market-statistics
+         /ai-assistants].each do |path|
         add_localized_urls(builder, path, priority: "0.7", changefreq: "weekly")
       end
     end

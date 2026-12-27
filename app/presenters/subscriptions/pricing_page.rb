@@ -24,6 +24,8 @@ module Subscriptions
       RULES.transform_values { |rules| rules.map { |rule| row(rule) } }
     end
 
+    def rows = groups.values.flatten
+
     def pro_price = PRO_MONTHLY_PRICE
 
     def instrument_count = Asset.still_quoted.count

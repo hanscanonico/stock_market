@@ -34,6 +34,7 @@ module LlmsTxt
       "/alpha-arena/last-years-best" => "arena.last_years_best.llms_txt",
       "/alpha-arena/stop-loss" => "arena.stop_loss.llms_txt",
       "/alpha-arena/indicator-settings" => "arena.indicator_settings.llms_txt",
+      "/ai-assistants" => "ai_assistants.seo",
       "/pricing" => "seo.pricing",
       "/articles" => "articles.index"
     }.freeze

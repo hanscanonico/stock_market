@@ -8,7 +8,7 @@ fr:
       once: "Copiez-le maintenant : nous ne pourrons plus l'afficher."
     tokens:
       title: "Jetons d'accès"
-      what: "Un jeton permet à un assistant d'agir pour vous. Créez-en un pour chacun : vous pourrez en arrêter un sans toucher aux autres."
+      what: "Pour un assistant qui ne peut pas ouvrir de page de connexion. Un jeton lui permet d'agir pour vous. Créez-en un pour chacun : vous pourrez en arrêter un sans toucher aux autres."
       hint: "Pour savoir lequel c'est, par exemple « Claude Code sur mon portable »."
       create: "Créer un jeton"
       none: "Aucun jeton pour l'instant."
@@ -20,7 +20,10 @@ fr:
       confirm: "Révoquer « %{name} » ? L'assistant qui l'utilise cessera aussitôt de fonctionner."
     connect:
       title: "Connecter un assistant"
-      address: "Tout assistant capable de joindre un serveur MCP distant avec un jeton convient. Donnez-lui cette adresse, et votre jeton comme jeton « bearer » :"
+      address: "Donnez cette adresse à votre assistant. Il ouvre alors une page de notre site, où vous pouvez l'autoriser :"
+      guide: "Étape par étape pour Claude, ChatGPT et les autres"
+    examples:
+      title: "Comment utiliser un jeton"
       command: "Dans Claude Code, lancez cette commande avec votre jeton :"
       configuration: "Dans Cursor et les autres assistants qui lisent un fichier de configuration :"
     rights:
@@ -32,7 +35,7 @@ fr:
       free: "Vous avez utilisé %{count} des %{limit} appels par jour du plan gratuit. Le compteur repart de zéro à 00:00 UTC."
       pro: "Votre plan Pro n'a pas de limite par jour. Usage raisonnable : %{pace} appels par minute."
     account:
-      text: "Interrogez Claude Code, Cursor ou un autre assistant sur les marchés et vos favoris."
+      text: "Interrogez Claude, ChatGPT ou un autre assistant sur les marchés et vos favoris."
       link: "Connecter un assistant"
   shared:
     snippet:

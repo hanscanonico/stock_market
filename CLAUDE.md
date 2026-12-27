@@ -71,6 +71,7 @@ end
 ## Authentication & Authorization
 - **Devise** for authentication (with confirmable)
 - **Google sign-in** through Devise `omniauthable` (`omniauth-google-oauth2`): `Users::OmniauthCallbacksController` → `Users::GoogleSignInService`, linked by `users.google_uid`. Needs `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` in `.env`; without them the buttons are hidden. Redirect URI: `https://vantage-ledger.com/users/auth/google_oauth2/callback`
+- **AI assistants** connect at `/mcp`, by signing in through Doorkeeper (`/oauth/*`) or with an access token: read `docs/adr/0035-ai-assistants.md`
 - **CanCanCan** for authorization
 - User roles: `user` (default), `admin`. An admin sets them at `/admin/users`; the first admin is made in the console: `user.update!(role: :admin)`
 - Admin controllers inherit from `Admin::BaseController`

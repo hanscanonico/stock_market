@@ -1,0 +1,11 @@
+<%# locals: (guide:) %>
+<table class="pricing-table assistant-limits">
+  <thead>
+    <tr>
+      <td></td>
+      <th scope="col"><%= t("subscriptions.new.free") %></th>
+      <th scope="col"><%= t("subscriptions.new.pro") %></th>
+    </tr>
+  </thead>
+  <tbody><%= render partial: "subscriptions/plan_row", collection: guide.limits, as: :row %></tbody>
+</table>

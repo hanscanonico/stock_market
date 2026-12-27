@@ -11,6 +11,33 @@
     </section>
   <% end %>
 
+  <%= render layout: "shared/section_row", locals: { title: t("access_tokens.connect.title") } do %>
+    <p><%= t("access_tokens.connect.address") %></p>
+    <%= render "shared/snippet", text: @page.address %>
+    <p><%= link_to t("access_tokens.connect.guide"), ai_assistants_path %></p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: t("connected_assistants.title") } do %>
+    <% if @page.connections.any? %>
+      <ul class="token-list">
+        <% @page.connections.each do |connection| %>
+          <li>
+            <div>
+              <strong class="block"><%= connection.name %></strong>
+              <span class="text-sm text-muted"><%= [connection.site, t("connected_assistants.used", date: written_date(connection.last_used_at.to_date))].compact.join(" · ") %></span>
+            </div>
+            <%= button_to t("connected_assistants.disconnect"), users_connected_assistant_path(connection.id), method: :delete,
+                                                                                                               class: "btn btn-outline btn-sm btn-danger",
+                                                                                                               aria: { label: t("connected_assistants.disconnect_label", name: connection.name) },
+                                                                                                               data: { turbo_confirm: t("connected_assistants.confirm", name: connection.name) } %>
+          </li>
+        <% end %>
+      </ul>
+    <% else %>
+      <p><%= t("connected_assistants.none") %></p>
+    <% end %>
+  <% end %>
+
   <%= render layout: "shared/section_row", locals: { title: t("access_tokens.tokens.title") } do %>
     <p><%= t("access_tokens.tokens.what") %></p>
     <% if @page.tokens.any? %>
@@ -41,15 +68,14 @@
       </div>
       <div class="form-actions"><%= f.submit t("access_tokens.tokens.create"), class: "btn btn-primary" %></div>
     <% end %>
-  <% end %>
 
-  <%= render layout: "shared/section_row", locals: { title: t("access_tokens.connect.title") } do %>
-    <p><%= t("access_tokens.connect.address") %></p>
-    <%= render "shared/snippet", text: @page.address %>
-    <p><%= t("access_tokens.connect.command") %></p>
-    <%= render "shared/snippet", text: @page.command %>
-    <p><%= t("access_tokens.connect.configuration") %></p>
-    <%= render "shared/snippet", text: @page.configuration %>
+    <details class="token-examples">
+      <summary><%= t("access_tokens.examples.title") %></summary>
+      <p><%= t("access_tokens.examples.command") %></p>
+      <%= render "shared/snippet", text: @page.command %>
+      <p><%= t("access_tokens.examples.configuration") %></p>
+      <%= render "shared/snippet", text: @page.configuration %>
+    </details>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: t("access_tokens.rights.title") } do %>

@@ -40,4 +40,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0032](0032-alerts-during-the-session.md) | An indicator alert can also be checked during the session | Accepted |
 | [0033](0033-notifications-on-devices.md) | Alerts also reach phones and computers as notifications | Accepted |
 | [0034](0034-instruments-that-move-alike.md) | Instrument pages list what moved alike over a year | Accepted |
-| [0035](0035-ai-assistants.md) | AI assistants connect through an MCP server, with a token of their user | Accepted |
+| [0035](0035-ai-assistants.md) | AI assistants connect through an MCP server, by signing in or with a token | Accepted |

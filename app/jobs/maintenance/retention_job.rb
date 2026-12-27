@@ -30,6 +30,16 @@ module Maintenance
       }),
       "assistant_usages" => Policy.new(period: 90.days, expired: lambda { |cutoff|
         AssistantUsage.where(used_on: ...cutoff)
+      }),
+      "oauth_access_grants" => Policy.new(period: 1.day, expired: lambda { |cutoff|
+        Doorkeeper::AccessGrant.where(created_at: ...cutoff)
+      }),
+      "oauth_access_tokens" => Policy.new(period: 90.days, expired: lambda { |cutoff|
+        Doorkeeper::AccessToken.where(revoked_at: ...cutoff)
+      }),
+      # Must run after the tokens and grants: an assistant is kept while it has one, to connect again under its name.
+      "oauth_applications" => Policy.new(period: 90.days, expired: lambda { |cutoff|
+        Doorkeeper::Application.where(created_at: ...cutoff).where.missing(:access_tokens, :access_grants)
       })
     }.freeze
 

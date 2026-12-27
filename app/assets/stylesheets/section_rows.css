@@ -22,6 +22,15 @@
 
 .section-row-body > p:last-child { margin-bottom: 0; }
 
+.section-list {
+  margin: 0 0 var(--space-4);
+  padding-left: var(--space-5);
+  color: var(--ink-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.section-list li + li { margin-top: var(--space-2); }
+
 @media (max-width: 48em) {
   .section-row { grid-template-columns: minmax(0, 1fr); }
 }

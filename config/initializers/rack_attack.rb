@@ -34,6 +34,16 @@ module Rack
       req.ip if %w[/users/password /users/confirmation /users/unlock].any? { |page| req.posts_to?(page) }
     end
 
+    # Each one is kept for months.
+    throttle("assistant_registrations/ip", limit: 20, period: 1.hour) do |req|
+      req.ip if req.posts_to?("/oauth/register")
+    end
+
+    # Each one can fetch the document that describes an assistant.
+    throttle("assistant_sign_ins/ip", limit: 30, period: 1.minute) do |req|
+      req.ip if req.reads?("/oauth/authorize") || req.posts_to?("/oauth/authorize")
+    end
+
     throttle("consent_choices/ip", limit: 10, period: 1.minute) do |req|
       req.ip if req.posts_to?("/consent_choices")
     end

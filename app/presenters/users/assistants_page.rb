@@ -19,6 +19,7 @@ module Users
       @token = token
     end
 
+    def connections = @connections ||= Assistants::Connection.of(@user)
     def tokens = @tokens ||= AccessToken.where(user: @user).newest_first.to_a
 
     def daily_limit = Entitlement.daily_assistant_call_limit(@user)

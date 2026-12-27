@@ -1,13 +1,13 @@
-# 0035 — AI assistants connect through an MCP server, with a token of their user
+# 0035 — AI assistants connect through an MCP server, by signing in or with a token
 
 - Status: Accepted
-- Date: 2026-12-26
+- Date: 2026-12-26, amended 2026-12-27 (sign-in)
 
 ## Context
 
 People ask their AI assistant about the markets, and it answers from memory. The Model Context Protocol (MCP) lets an
-assistant ask us instead, and act for its user. The first version is to show whether people use it, before sign-in
-with OAuth and more tools.
+assistant ask us instead, and act for its user. The first version took access tokens only. Many assistants, such as
+ChatGPT, accept nothing but a sign-in with OAuth.
 
 ## Decision
 
@@ -17,6 +17,19 @@ with OAuth and more tools.
 - **A personal access token names the user.** They create one for each assistant, see it once, and can revoke it at any
   time. We keep its SHA-256 digest: the token is 40 random characters, so a slow hash would add nothing. A browser's
   session doesn't count, so another site can't use it, and any `Origin` is accepted.
+- **An assistant can also sign in, with OAuth, on a server of our own made with Doorkeeper.** It opens a page of ours
+  where the user signs in and approves. The metadata at `/.well-known/` tells it where. Access tokens still work, for
+  scripts and for assistants that can't open a page.
+  - **An assistant says who it is with a metadata document at its own address**, which the MCP specification prefers. We
+    fetch it from its site, so that site vouches for the name. One without a document registers itself at
+    `/oauth/register`: nothing vouches for it, and the page that asks for approval says so. That page always names where
+    the answer goes, and always asks, also when the assistant was connected before.
+  - **One scope, `assistant`.** It opens `/mcp` and nothing else, so there is nothing to choose from.
+  - **A sign-in must name `/mcp` as its target** (`resource`). A hostile MCP server could otherwise send its users to us
+    to sign in, and get tokens that work here.
+  - **Tokens last an hour**, and a refresh token works once. Disconnecting revokes both, and any code not used yet, so
+    it takes effect at the next call.
+  - Doorkeeper keeps only hashes of the tokens. Assistants are public clients: PKCE stands in for a secret.
 - **A tool is a thin adapter** (`Assistant::Tool`, in `app/mcp/`) over what the site already does: the same search, prices,
   indicators, screener, `PriceAlerts::CreateService` and the `Watchlists::` services. It starts from the user of the
   token, never from an id that the assistant sends.
@@ -34,7 +47,10 @@ with OAuth and more tools.
 
 ## Consequences
 
-- An assistant that only signs in with OAuth can't connect yet. That comes with the second version.
+- `issuer` must be the exact address of the site, since assistants compare it letter for letter. A development server on
+  another port than 3000 needs `OAUTH_ISSUER`.
+- Assistants that register themselves leave a row each time. `Maintenance::RetentionJob` deletes one 90 days after its
+  last token, and `Rack::Attack` limits how many an address can add.
 - An answer waits up to 2.5 seconds for a current price that a worker is fetching (ADR 0026), then gives the last close.
   That holds a Puma thread, so two answers wait at most, and the others go without. Assistants also leave the pages ten
   of the 30 price requests a minute.

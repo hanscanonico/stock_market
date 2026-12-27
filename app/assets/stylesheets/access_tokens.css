@@ -49,3 +49,37 @@
   padding: var(--space-3) 0;
   border-top: var(--border-width-1) solid var(--line);
 }
+
+.token-examples { margin-top: var(--space-6); }
+
+.token-examples summary {
+  color: var(--accent);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+.token-examples p {
+  margin: var(--space-4) 0;
+  color: var(--ink-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.consent-rights {
+  margin: var(--space-5) 0;
+  padding-left: var(--space-5);
+}
+
+.consent-rights li + li { margin-top: var(--space-2); }
+
+.consent-answers {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-6);
+}
+
+.assistant-limits {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+.assistant-limits th[scope="col"] { width: 5.5rem; }

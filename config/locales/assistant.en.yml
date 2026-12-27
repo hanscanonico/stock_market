@@ -1,6 +1,6 @@
 en:
   assistant:
-    unauthorized: "This needs a VantageLedger access token that is still valid. Its owner can create one from their account page."
+    unauthorized: "This needs a VantageLedger account. Its owner can sign in from the assistant, or give it an access token from their account page."
     too_fast:
       one: "That is more than %{limit} calls in a minute. Try again in %{count} second."
       other: "That is more than %{limit} calls in a minute. Try again in %{count} seconds."
