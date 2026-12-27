@@ -19,7 +19,7 @@
     <%= render layout: "shared/see_also" do %>
       <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
       <li><%= link_to t("daily_moves.nav"), daily_moves_path %></li>
-      <% %w[time-in-the-market-vs-timing-the-market backtest-trading-strategy].each do |slug| %>
+      <% %w[pattern-day-trader-rule time-in-the-market-vs-timing-the-market backtest-trading-strategy].each do |slug| %>
         <li><%= link_to_article slug %></li>
       <% end %>
     <% end %>

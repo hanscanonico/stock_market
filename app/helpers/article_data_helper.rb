@@ -151,6 +151,8 @@ module ArticleDataHelper
     t("articles.data.yield_levels.#{key}", from: row.from, to: row.to)
   end
 
+  def article_day_trading = article_data_block("day_trading", OvernightReturns::IndexPage.build.markets.presence)
+
   def article_share(value) = article_percent(value, signed: false, precision: 0)
 
   def article_level(value, series, unit)

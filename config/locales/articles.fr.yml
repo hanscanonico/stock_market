@@ -219,6 +219,14 @@ fr:
         last_cross: "Dernier croisement"
         gap: "MM50 par rapport à la MM200"
         caption_html: "Clôtures quotidiennes jusqu'au %{date}."
+      day_trading:
+        table: "Ce que chaque marché a donné entre l'ouverture et la clôture"
+        market: "Marché"
+        session: "En séance"
+        after_costs: "Après frais"
+        whole: "Sans vendre"
+        since: "depuis %{year}"
+        caption_html: "Ce que sont devenus %{stake} euros sur le CAC 40, ou %{stake} dollars sur les deux fonds américains, au %{date}. Les frais sont de %{cost} par ordre, à deux ordres par jour. Les fonds comprennent leurs dividendes, pas le CAC 40."
       margin_close_outs:
         table: "Part des positions à effet de levier qui avaient perdu la moitié de leur marge, par paire"
         pair: "Paire"
@@ -382,6 +390,10 @@ fr:
         title: "Moyennes mobiles : SMA ou EMA ?"
         headline: "Les moyennes mobiles expliquées : SMA, EMA et comment les utiliser"
         description: "Moyenne mobile simple ou exponentielle, les MM20, MM50 et MM200, comment s'en servir pour suivre la tendance, et leurs principales limites."
+      pattern-day-trader-rule:
+        title: "Day trading : la règle des 25 000 $ supprimée aux USA"
+        headline: "Day trading : la règle américaine des 25 000 $ est supprimée, et voici ce que cela change"
+        description: "La règle du pattern day trader a pris fin le 4 juin 2026. Ce qui remplace les 25 000 $, les courtiers concernés, et ce que cela change en France."
       backtest-trading-strategy:
         title: "Backtester une stratégie de trading sans coder"
         headline: "Backtester une stratégie de trading : la méthode, et pourquoi le meilleur résultat est souvent dû à la chance"

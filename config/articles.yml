@@ -89,6 +89,14 @@ time-in-the-market-vs-timing-the-market:
   related: [dollar-cost-averaging, stock-market-crashes-history, lump-sum-vs-dollar-cost-averaging, vix-volatility-index]
   instruments: ["^GSPC", "^VIX"]
 
+pattern-day-trader-rule:
+  category: strategies
+  slugs: { en: pattern-day-trader-rule, fr: regle-pattern-day-trader-25000-dollars }
+  published_on: 2026-12-27
+  updated_on: 2026-12-27
+  related: [backtest-trading-strategy, time-in-the-market-vs-timing-the-market, technical-analysis-for-beginners, forex-for-beginners]
+  instruments: [SPY, QQQ]
+
 portfolio-rebalancing:
   category: strategies
   slugs: { en: portfolio-rebalancing, fr: reequilibrer-son-portefeuille }
@@ -165,7 +173,7 @@ technical-analysis-for-beginners:
   category: technical_analysis
   slugs: { en: technical-analysis-for-beginners, fr: analyse-technique-debutant }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-27
   related: [how-to-read-stock-charts, best-technical-indicators, moving-averages-sma-vs-ema, rsi-indicator, average-true-range-atr]
   instruments: [AAPL, "^GSPC", BTC-USD]
 

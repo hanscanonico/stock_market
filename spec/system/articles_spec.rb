@@ -530,4 +530,43 @@ RSpec.describe "Articles" do
       expect(all("figure.article-data").last).to have_text("du 27 juillet 2009 au 31 décembre 2010")
     end
   end
+
+  describe "guide to the pattern day trader rule" do
+    # The second day of each market moves, by the night then the session, in percent.
+    def seed(symbol, factory, night:, session:)
+      seed_asset_values(create(factory, symbol: symbol), (Date.new(2025, 1, 2)..Date.new(2026, 3, 4)).select(&:on_weekday?)) do |_date, i|
+        before = i.zero? ? 100.0 : 100 * (1 + (night / 100.0))
+        after = i.zero? ? 100.0 : before * (1 + (session / 100.0))
+        { open: i > 1 ? after : before, close: after }
+      end
+    end
+
+    it "shows what the session alone gave, and opens from the page on nights and sessions", :aggregate_failures do
+      seed("SPY", :etf, night: 10, session: -20)
+      visit "/overnight-returns"
+      click_link "Pattern Day Trader Rule: Is the $25,000 Minimum Gone?"
+
+      expect(page).to have_current_path("/articles/pattern-day-trader-rule")
+      # 304 days of two orders at 0.01% leave 94.1% of the 80.
+      expect(rows(find("figure.article-data"))).to eq(["S&P 500 (SPY) since 2025 | $80 | $75 | $88"])
+      expect(find("figure.article-data")).to have_text("What 100 became").and have_text("through March 4, 2026. The costs are 0.01% an order")
+      expect(page).to have_link("overnight and session returns", href: "/overnight-returns")
+    end
+
+    it "is written in French too, with the CAC 40 first and in euros", :aggregate_failures do
+      seed("SPY", :etf, night: 10, session: -20)
+      seed("^FCHI", :index, night: 5, session: -10)
+      visit "/fr/articles/analyse-technique-debutant"
+      click_link "minimum de 25\u00a0000\u00a0$ pour le day trading"
+
+      expect(page).to have_current_path("/fr/articles/regle-pattern-day-trader-25000-dollars")
+      expect(rows(find("figure.article-data"))).to match([/\ACAC 40 depuis 2025 \| 90.€ \| 85.€ \| 95.€\z/, /\AS&P 500 \(SPY\) depuis 2025 \| 80.\$/])
+    end
+
+    it "leaves the table out without prices" do
+      visit "/articles/pattern-day-trader-rule"
+
+      expect(page).to have_css("h2", text: "Does day trading pay?").and have_no_css("figure.article-data")
+    end
+  end
 end

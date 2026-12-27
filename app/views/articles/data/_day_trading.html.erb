@@ -1,0 +1,31 @@
+<figure class="article-data">
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.day_trading.table") %>">
+    <table class="article-table article-table-compact">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("articles.data.day_trading.market") %></th>
+          <% %w[session after_costs whole].each do |column| %>
+            <th scope="col"><%= t("articles.data.day_trading.#{column}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% result.each do |market| %>
+          <tr>
+            <th scope="row">
+              <%= link_to_instrument market.symbol, market.name %>
+              <span class="article-figure-sub"><%= t("articles.data.day_trading.since", year: market.first_date.year) %></span>
+            </th>
+            <% [market.total.session, market.session_after_costs, market.total.whole].each do |growth| %>
+              <td><%= article_money(growth * OvernightReturnsHelper::STAKE, market.currency) %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.day_trading.caption_html",
+          stake: OvernightReturnsHelper::STAKE, cost: order_cost, date: article_date(result.map(&:last_date).max)) %>
+  </figcaption>
+</figure>

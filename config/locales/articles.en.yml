@@ -219,6 +219,14 @@ en:
         last_cross: "Last cross"
         gap: "50-day average against the 200-day"
         caption_html: "Daily closes through %{date}."
+      day_trading:
+        table: "What each market gave between the open and the close"
+        market: "Market"
+        session: "Session only"
+        after_costs: "After costs"
+        whole: "Held all the time"
+        since: "since %{year}"
+        caption_html: "What %{stake} became, in dollars for the two US funds and in euros for the CAC 40, through %{date}. The costs are %{cost} an order, with two orders a day. The funds include their dividends, the CAC 40 doesn't."
       margin_close_outs:
         table: "Share of leveraged positions that had lost half their margin, by pair"
         pair: "Pair"
@@ -382,6 +390,10 @@ en:
         title: "Moving Averages: SMA vs. EMA Explained"
         headline: "Moving Averages Explained: SMA vs. EMA and How to Use Them"
         description: "Simple vs. exponential moving averages, the 20, 50 and 200-day lines, how to use them for trend and support, and their main limitations."
+      pattern-day-trader-rule:
+        title: "Pattern Day Trader Rule: Is the $25,000 Minimum Gone?"
+        headline: "The $25,000 Day Trading Rule Is Gone: What Replaced It, and What Didn't Change"
+        description: "The pattern day trader rule ended on June 4, 2026. What replaced the $25,000 minimum, which brokers have dropped it, and whether day trading pays."
       backtest-trading-strategy:
         title: "How to Backtest a Trading Strategy, Without Code"
         headline: "How to Backtest a Trading Strategy, and Why the Best Result Is Often Luck"
