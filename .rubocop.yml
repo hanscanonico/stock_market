@@ -9,6 +9,7 @@ plugins:
   - rubocop-rspec_rails
 
 require:
+  - ./lib/rubocop/own_project_root
   - ./lib/rubocop/cop/rspec/all_after_compact
   - ./lib/rubocop/cop/rspec/no_when_in_it
   - ./lib/rubocop/cop/rails/english_date_names
