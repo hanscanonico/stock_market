@@ -276,9 +276,13 @@ RSpec.describe "Price alerts" do
       expect(page_text).not_to include("Upgrade to Pro")
     end
 
-    it "says it once on a form that is refused" do
+    it "says it once on a form that is refused, and still offers Pro and its trial", :aggregate_failures do
       set("360")
       expect(page_text.scan("yours is in use").size).to eq(1)
+      gate = response.parsed_body.at_css(".gate-notice")
+      expect(gate.at_css("a")["href"]).to eq(new_subscription_path)
+      expect(gate.at_css("form").to_h).to include("action" => pro_trial_path)
+      expect(gate.at_css("[name=back_to]")).to be_nil
     end
 
     { "paused" => ->(alert) { patch toggle_price_alert_path(alert) },

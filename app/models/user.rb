@@ -87,5 +87,5 @@ class User < ApplicationRecord
   private
 
   # A subscription ends the trial for good, even once it is canceled.
-  def never_subscribed? = stripe_subscription_id.nil? && subscription_status.nil?
+  def never_subscribed? = subscription_status.nil?
 end

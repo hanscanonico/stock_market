@@ -9,9 +9,11 @@ RSpec.describe Users::StartProTrialService do
 
   before { travel_to(Time.zone.local(2026, 12, 27, 15)) }
 
-  it "starts seven days of Pro rights and returns their end, leaving the plan free", :aggregate_failures do
-    expect(described_class.call(user)).to eq(Time.zone.local(2027, 1, 3, 15))
-    expect(user.reload).to have_attributes(plan: "free", pro_trial_ends_at: Time.zone.local(2027, 1, 3, 15))
+  it "gives Pro's rights through the seventh day, leaving the plan free", :aggregate_failures do
+    described_class.call(user)
+    expect(user.reload).to have_attributes(plan: "free", pro_trial_ends_at: be_within(1.second).of(Time.zone.local(2027, 1, 4)))
+    travel_to(Time.zone.local(2027, 1, 3, 23, 59))
+    expect(user).to be_pro_trial_running
   end
 
   it "records a pro_trial_started funnel event, never a subscription_started" do
@@ -25,7 +27,7 @@ RSpec.describe Users::StartProTrialService do
 
     it "starts nothing and records nothing", :aggregate_failures do
       allow(Funnel::TrackService).to receive(:call)
-      expect(described_class.call(user)).to be_nil
+      described_class.call(user)
       expect(user.reload.pro_trial_ends_at).to eq(1.month.ago)
       expect(Funnel::TrackService).not_to have_received(:call)
     end
@@ -35,8 +37,8 @@ RSpec.describe Users::StartProTrialService do
     it "starts the trial once" do
       stale = User.find(user.id)
       described_class.call(user)
-      travel 1.hour
-      expect(described_class.call(stale)).to be_nil
+      travel 1.day
+      expect { described_class.call(stale) }.not_to(change { user.reload.pro_trial_ends_at })
     end
   end
 end

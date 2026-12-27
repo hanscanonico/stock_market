@@ -8,14 +8,13 @@ module Users
       @user = user
     end
 
-    # The end of the trial, or nil if the account can't have one. The lock makes two clicks start one trial.
+    # The lock makes two clicks start one trial. It lasts through the day that the pages name as its last.
     def call
       @user.with_lock do
         next unless @user.pro_trial_available?
 
-        @user.update_columns(pro_trial_ends_at: User::PRO_TRIAL_LENGTH.from_now, updated_at: Time.current)
+        @user.update_columns(pro_trial_ends_at: User::PRO_TRIAL_LENGTH.from_now.end_of_day, updated_at: Time.current)
         Funnel::TrackService.call(user: @user, event: :pro_trial_started)
-        @user.pro_trial_ends_at
       end
     end
   end

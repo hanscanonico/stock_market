@@ -50,7 +50,7 @@ RSpec.describe "The alerts that the guides name" do
   end
 
   it "count a member's alerts once for the whole guide" do
-    login_as(create(:user), scope: :user)
+    login_as(create(:user, pro_trial_ends_at: 1.day.ago), scope: :user)
     counts = 0
     counter = ->(*, payload) { counts += 1 if payload[:sql].match?(/SELECT COUNT.*FROM "(indicator|price)_alerts"/) }
     ActiveSupport::Notifications.subscribed(counter, "sql.active_record") { links("stock-alerts-technical-indicators", :en) }

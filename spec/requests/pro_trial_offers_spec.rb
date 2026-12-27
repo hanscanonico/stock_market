@@ -31,6 +31,13 @@ RSpec.describe "Pro trial offers" do
     expect(trial_form).to be_present
   end
 
+  it "comes back to a screener's results, which fill a frame of their own" do
+    create(:saved_screener, user: user)
+    scan = screeners_path(indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above", threshold: 1)
+    get scan
+    expect(trial_form.at_css("[name=back_to]")["value"]).to eq(scan)
+  end
+
   it "is offered beside the price of Pro" do
     get new_subscription_path
     expect(plan_card.at_css("form[action='#{pro_trial_path}'] button").text).to eq(offer)
@@ -59,8 +66,9 @@ RSpec.describe "Pro trial offers" do
     it "names its end date beside the price of Pro, which can still be bought", :aggregate_failures do
       get new_subscription_path
 
-      expect(plan_card.text).to include("Pro trial until December 30, 2026")
+      expect(plan_card.text).to include("Your free trial runs until December 30, 2026. If you subscribe before then, the first payment")
       expect(plan_card.css("form").pluck("action")).to eq([subscription_path])
+      expect(response.parsed_body.at_css(".pricing-plan").text).to include("Your plan after the trial")
     end
   end
 
