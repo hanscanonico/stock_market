@@ -18,6 +18,9 @@ en:
     metrics: "The output of %{indicator} is one of: %{outputs}."
     unread_settings: "%{strategy} doesn't use %{unread}. It takes: %{read}."
     out_of_range: "%{strategy} takes a %{setting} from %{min} to %{max}, not %{given}."
+    more_places_than_symbols:
+      one: "top_n is %{places}, but only one symbol is given: it can't be more than 1."
+      other: "top_n is %{places}, but only %{count} symbols are given: it can't be more than %{count}."
     only_first: "Only the first %{count} are listed."
     no_alert: "No alert was created: %{reason}"
     not_saved: "Nothing was saved: %{reason}"

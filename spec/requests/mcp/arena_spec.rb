@@ -103,6 +103,14 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect(ask("create_arena_agent", name: "Edge", strategy: "all_weather", settings: { lookback: 90 })["settings"]).to eq("top_n" => 5, "lookback" => 90)
     end
 
+    it "refuses more places than symbols, which would hold them in larger parts than asked", :aggregate_failures do
+      expect(refusal_of("run_backtest", strategy: "custom_rules", settings: { **oversold[:settings], symbols: %w[S0 s0 S1], top_n: 3 }))
+        .to eq("top_n is 3, but only 2 symbols are given: it can't be more than 2.")
+      expect(refusal_of("run_backtest", strategy: "custom_rules", settings: { **oversold[:settings], symbols: %w[S0], top_n: 2 }))
+        .to eq("top_n is 2, but only one symbol is given: it can't be more than 1.")
+      expect(Arena::Backtest.count).to eq(0)
+    end
+
     it "gives the settings back as it takes them, to ask again with one number changed", :aggregate_failures do
       buy = [{ indicator: "roc", comparator: "is_below", threshold: 30 }, { indicator: "price", comparator: "is_below", compare_indicator: "bollinger_bands", compare_output: "lower" }]
       asked = ask("run_backtest", strategy: "custom_rules", settings: { **oversold[:settings], buy: buy, top_n: 2, rank_by: "weakest", take_profit: 12.5 })["settings"]
@@ -112,6 +120,16 @@ RSpec.describe "The Alpha Arena through MCP" do
                                      a_hash_including("indicator" => "price", "comparator" => "is_below", "compare_indicator" => "bollinger_bands", "compare_period" => 10, "compare_output" => "lower")])
       expect(ask("run_backtest", strategy: "custom_rules", settings: asked)).to include("backtest" => "already asked for", "settings" => asked)
       expect(ask("create_arena_agent", name: "Same", strategy: "custom_rules", settings: asked)["settings"]).to eq(asked)
+    end
+
+    it "gives back the category that an agent trades, and says so if it pays no trading costs", :aggregate_failures do
+      settings = { category: "stock", buy: oversold[:settings][:buy] }
+      expect(ask("create_arena_agent", name: "Stocks", strategy: "custom_rules", settings: settings)["settings"]).to include("category" => "stock")
+      expect(ask("list_arena_agents")["agents"].sole).not_to include("trading_costs")
+
+      agent = user.arena_agents.sole
+      agent.update!(config: agent.config.merge("frictionless" => true))
+      expect(ask("list_arena_agents")["agents"].sole).to include("trading_costs" => false)
     end
 
     it "says that the prices start later than an early end" do

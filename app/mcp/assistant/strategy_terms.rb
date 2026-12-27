@@ -16,8 +16,9 @@ module Assistant
       { type: "integer", minimum: readers.values.pluck(:min).min, maximum: readers.values.pluck(:max).max,
         description: ranges.join(". ") }
     end.freeze
-    PLACES = "The most assets held at once, 5 unless given (10 for market_baseline). The cash is split equally " \
-             "between the free places, and a holding that has grown isn't cut back."
+    PLACES = "The most assets held at once: 5 unless given (10 for market_baseline), never more than the symbols " \
+             "given. custom_rules splits its cash equally between its free places, so a place without a match stays " \
+             "in cash. The others split it between what they buy that day. No strategy cuts back a holding that grew."
     RULE_INDICATORS = ["price", *Arena::Rule.configs.map { |config| config.kind.to_s }].freeze
     RULE = {
       type: "object", required: NEEDED, additionalProperties: false,
@@ -46,7 +47,9 @@ module Assistant
     def strategy_params(strategy, settings)
       refuse_unread(strategy, settings)
       refuse_out_of_range(strategy, settings)
-      { strategy_key: strategy, config: config_of(settings) }
+      config = config_of(settings)
+      refuse_more_places_than_symbols(config)
+      { strategy_key: strategy, config: config }
     end
 
     # The registry would leave them out without a word, and the test would not be the one asked for.
@@ -70,6 +73,14 @@ module Assistant
       end
     end
 
+    # The registry would take the others away without a word, and with them their share of the cash.
+    def refuse_more_places_than_symbols(config)
+      places, symbols = config.values_at("top_n", "symbols")
+      return if places.nil? || symbols.blank? || places <= symbols.uniq.size
+
+      raise Refusal, I18n.t("assistant.more_places_than_symbols", places: places, count: symbols.uniq.size)
+    end
+
     def config_of(settings)
       sides = settings.slice(:buy, :sell).transform_values { |rules| rules.map { |rule| condition_of(**rule) } }
       symbols = { symbols: settings[:symbols].map { |symbol| asset_named(symbol).symbol } } if settings[:symbols]
@@ -81,7 +92,8 @@ module Assistant
       rulebook = record.rulebook
       does = rulebook ? helpers.arena_rulebook_sentences(rulebook) : [Arena::StrategyRegistry.description_for(record.strategy_key)]
       { strategy: Arena::StrategyRegistry.label_for(record.strategy_key), does: does,
-        settings: Arena::StrategyRegistry.settings_for(record.strategy_key, record.config).merge(rules_of(rulebook)) }
+        settings: Arena::StrategyRegistry.settings_for(record.strategy_key, record.config).merge(rules_of(rulebook)),
+        trading_costs: (false if record.config["frictionless"]) }.compact
     end
 
     # As SETTINGS takes them.
