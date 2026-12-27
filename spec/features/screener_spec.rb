@@ -49,7 +49,7 @@ RSpec.describe "Stock screener", :js do
 
       it "has no severe JS console errors" do
         logs = page.driver.browser.logs.get(:browser)
-        severe = logs.select { |l| l.level == "SEVERE" && l.message.exclude?("nonce-") }
+        severe = logs.select { |l| l.level == "SEVERE" }
         expect(severe).to be_empty
       end
     end
