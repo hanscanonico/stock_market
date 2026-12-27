@@ -47,7 +47,7 @@ RSpec.describe "Period of an instrument's chart" do
       expect(first_day).to eq("2016-12-22")
       expect(caption).to start_with("From $20.00 on Dec 22, 2016 to $100.00 on Dec 22, 2026. Daily closes")
       expect(range_link("10Y").at_css(".returns-value").text).to eq("+400.0%")
-      expect(page.css(".indicator-picker-row input[name=start_date]").pluck("value").uniq).to eq(["2016-12-22"])
+      expect(page.css(".indicator-picker-list input[name=start_date]").pluck("value")).to eq(["2016-12-22"])
     end
 
     it "shows every price on request, and the year they start", :aggregate_failures do

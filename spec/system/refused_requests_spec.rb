@@ -50,7 +50,7 @@ RSpec.describe "A request over the limit", :js do
     it "closes the list of indicators, which would hide the message", :aggregate_failures do
       refuse_requests(&:post?)
       click_button I18n.t("indicator_picker.add_indicator")
-      find("dialog [data-kind=rsi]").click
+      find("dialog [value=rsi]").click
 
       expect(page).to have_css(".toast", text: message).and have_css("h1", text: "Apple Inc.").and have_no_css("dialog")
       find(".toast-dismiss").click

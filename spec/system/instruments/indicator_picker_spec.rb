@@ -54,6 +54,16 @@ RSpec.describe "Indicator picker" do
       expect(page).to have_css(".indicator-picker-row", text: "Relative Strength Index").and have_no_text("no trading volume")
     end
 
+    it "adds nothing on Enter in the search field", :aggregate_failures do
+      visit instrument_path(stock.symbol)
+      click_button I18n.t("indicator_picker.add_indicator")
+      page.execute_script("window.sent = 0; addEventListener('submit', () => window.sent++, true)")
+      fill_in(I18n.t("indicator_picker.search_placeholder"), with: "rsi").send_keys(:enter)
+
+      expect(page.evaluate_script("window.sent")).to eq(0)
+      expect(page).to have_css(".indicator-picker-dialog[open]").and have_no_css("#indicator_rsi")
+    end
+
     it "adds RSI from the picker" do
       visit instrument_path(stock.symbol)
       click_button I18n.t("indicator_picker.add_indicator")
@@ -104,6 +114,21 @@ RSpec.describe "Indicator picker" do
 
       expect(page).to have_drawn_pane("rsi")
       expect(page).to have_no_css(".indicator-picker-dialog[open]")
+    end
+
+    it "offers an indicator again once it is off the chart", :aggregate_failures do
+      visit instrument_path(stock.symbol)
+      click_button I18n.t("indicator_picker.add_indicator")
+      find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
+      expect(page).to have_drawn_pane("rsi")
+
+      click_button I18n.t("indicator_picker.add_indicator")
+      expect(page).to have_css("[data-abbr='rsi'] button:disabled").and have_css("[data-abbr='sma'] button:enabled")
+      find("dialog button[aria-label='#{I18n.t('indicator_picker.close')}']").click
+      within("#indicator_rsi") { click_button I18n.t("indicator_picker.remove") }
+      expect(page).to have_no_css("#indicator_rsi")
+      click_button I18n.t("indicator_picker.add_indicator")
+      expect(page).to have_css("[data-abbr='rsi'] button:enabled")
     end
 
     it "does not keep the added indicator across reloads", :aggregate_failures do

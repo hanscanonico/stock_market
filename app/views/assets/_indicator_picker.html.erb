@@ -22,7 +22,11 @@
                data-action="input->indicator-picker#filter">
       </div>
 
-      <div class="indicator-picker-list">
+      <%= form_with url: chart_preference_add_indicator_instrument_path(@show.asset.symbol), class: "indicator-picker-list",
+                    data: { turbo_stream: "", action: "turbo:submit-end->indicator-picker#close" } do |f| %>
+        <% @show.indicator_params.each do |name, value| %>
+          <%= f.hidden_field name, value: value, id: nil %>
+        <% end %>
         <% IndicatorConfig.grouped_configs.each do |group, configs| %>
           <div class="indicator-picker-group" data-indicator-picker-target="group">
             <p class="indicator-picker-group-label"><%= t("indicator_groups.#{group}") %></p>
@@ -35,7 +39,7 @@
             <% end %>
           </div>
         <% end %>
-      </div>
+      <% end %>
     </div>
   </dialog>
 </div>
