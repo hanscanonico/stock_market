@@ -53,7 +53,7 @@ module Assistant
     def strategy_of(record)
       rulebook = record.rulebook
       does = rulebook ? helpers.arena_rulebook_sentences(rulebook) : [helpers.strip_tags(description_of(record))]
-      { strategy: Arena::StrategyRegistry.label_for(record.strategy_key), does: does.join(" "),
+      { strategy: Arena::StrategyRegistry.label_for(record.strategy_key), does: does,
         settings: Arena::StrategyRegistry.settings_for(record.strategy_key, record.config) }
     end
 

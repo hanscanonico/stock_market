@@ -55,7 +55,7 @@ RSpec.describe "The Alpha Arena through MCP" do
 
       expect(created).to include("arena_agent" => "created", "agent" => "Dip buyer", "public" => false, "money" => "fake",
                                  "page" => "http://www.example.com/alpha-arena/dip-buyer")
-      expect(created["does"]).to include("S0 and S1", "RSI (14) is below 30", "Price (close) is above SMA (20)", "10")
+      expect(created["does"].join(" ")).to include("S0 and S1", "RSI (14) is below 30", "Price (close) is above SMA (20)", "10")
       sign_in user
       get arena_agents_path
       expect(main_text).to include("Dip buyer")
@@ -95,6 +95,14 @@ RSpec.describe "The Alpha Arena through MCP" do
       sign_in user
       get arena_backtests_path
       expect(main_text).to include("Momentum Rider")
+    end
+
+    it "says what a result is compared with: a strategy on one asset, with holding that asset", :aggregate_failures do
+      create(:arena_backtest, :succeeded, user: user, benchmark_symbol: "MSFT", benchmark_return_pct: 727, benchmark_max_drawdown_pct: -37)
+
+      result = ask("list_backtests")["backtests"].sole["result"]
+      expect(result["compared_with_holding"]).to eq("symbol" => "MSFT", "return_percent" => 727.0, "largest_fall_percent" => -37.0)
+      expect(result.keys.grep(/sp500/)).to be_empty
     end
 
     it "starts as far back as the strategy can, without a date" do

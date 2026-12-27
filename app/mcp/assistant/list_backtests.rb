@@ -9,7 +9,7 @@ module Assistant
     tool_name "list_backtests"
     title "Read the backtests"
     description "The user's backtests of trading strategies, newest first: which one is running, and the results " \
-                "next to holding the S&P 500. Past results say nothing of the next ones."
+                "next to buying and holding. Past results say nothing of the next ones."
     takes
     annotations(**READS)
 

@@ -14,13 +14,18 @@ module Assistant
     end
 
     def result_of(backtest)
-      figures = { return_percent: backtest.total_return_pct, sp500_return_percent: backtest.benchmark_return_pct,
-                  largest_fall_percent: backtest.max_drawdown_pct,
-                  sp500_largest_fall_percent: backtest.benchmark_max_drawdown_pct,
-                  started_with_usd: Arena::Backtest::STAKE, ended_with_usd: backtest.final_value,
-                  costs_paid_usd: backtest.fees_paid }
-      figures.transform_values { |figure| rounded(figure) }
-             .merge(trades_closed: backtest.closed_trades_count, trades_won: backtest.winning_trades_count).compact
+      { return_percent: rounded(backtest.total_return_pct), largest_fall_percent: rounded(backtest.max_drawdown_pct),
+        compared_with_holding: holding(backtest), started_with_usd: rounded(Arena::Backtest::STAKE),
+        ended_with_usd: rounded(backtest.final_value), costs_paid_usd: rounded(backtest.fees_paid),
+        trades_closed: backtest.closed_trades_count, trades_won: backtest.winning_trades_count }.compact
+    end
+
+    # Arena::Benchmark picks it: the S&P 500, gold, bitcoin, or the only asset that the strategy trades.
+    def holding(backtest)
+      return unless backtest.benchmark_return_pct
+
+      { symbol: backtest.benchmark_symbol, return_percent: rounded(backtest.benchmark_return_pct),
+        largest_fall_percent: rounded(backtest.benchmark_max_drawdown_pct) }.compact
     end
   end
 end
