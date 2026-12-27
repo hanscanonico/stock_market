@@ -557,7 +557,7 @@ RSpec.describe "Articles" do
       seed("SPY", :etf, night: 10, session: -20)
       seed("^FCHI", :index, night: 5, session: -10)
       visit "/fr/articles/analyse-technique-debutant"
-      click_link "minimum de 25\u00a0000\u00a0$ pour le day trading"
+      click_link "minimum de 25\u00a0000\u00a0$ pour les day traders réguliers"
 
       expect(page).to have_current_path("/fr/articles/regle-pattern-day-trader-25000-dollars")
       expect(rows(find("figure.article-data"))).to match([/\ACAC 40 depuis 2025 \| 90.€ \| 85.€ \| 95.€\z/, /\AS&P 500 \(SPY\) depuis 2025 \| 80.\$/])
