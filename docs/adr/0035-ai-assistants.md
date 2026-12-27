@@ -47,8 +47,10 @@ ChatGPT, accept nothing but a sign-in with OAuth.
 - **A result comes with what it is worth.** The return next to the S&P 500 alone makes a list of today's survivors look
   like a talent for picking. `get_backtest` gives the sentences of the page on the equal split, the later starts and the
   random dates (ADR 0020, 0028), and its description asks the assistant to pass them on.
-- **An answer repeats the strategy's rules as they were understood**, because a number out of its strategy's range is
-  brought back into it without an error. A setting that the strategy doesn't read is refused.
+- **A strategy is tested as asked, or refused.** The site's forms bring a number back into its strategy's range. A tool
+  refuses it, and any setting that the strategy doesn't read, since the answer would be about another strategy.
+- **An answer repeats the rules as they were understood**, in sentences and in the shape that the tools take, so an
+  assistant can ask again with one number changed.
 - **On Pro, "unlimited" means fair use, which bounds what the server does at once.** 30 calls a minute, one backtest at a
   time, 100 Arena agents and 100 saved screens for each account. Pro no longer has a limit of ten agents, ten saved
   screens or twenty backtests a day. The pricing page says so beside each "Unlimited" it applies to.

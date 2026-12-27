@@ -107,6 +107,18 @@ RSpec.describe "Reading backtests through MCP" do
     expect(listed.first.keys & %w[return_percent compared_with_holding]).to be_empty
   end
 
+  it "lists the 20 newest at most, and says so", :aggregate_failures do
+    tests = (1..21).map { |day| travel_to(day.days.ago) { create(:arena_backtest, :succeeded, user: user) } }
+    answer = ask("list_backtests")
+
+    expect(answer).to include("total" => 21, "note" => "Only the first 20 are listed.")
+    expect(answer["backtests"].pluck("id")).to eq(tests.first(20).map(&:token))
+  end
+
+  it "says nothing of equal parts for a test that has none" do
+    expect(read(mix(even_split: [], even_split_size: nil))["verdict"].join).not_to include("equal")
+  end
+
   it "tells the French account the same in French", :aggregate_failures do
     user.update!(locale: "fr")
     answer = read(mix)

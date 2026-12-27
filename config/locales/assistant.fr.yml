@@ -17,6 +17,10 @@ fr:
     empty_watchlist: "Il n'y a aucun favori."
     metrics: "La valeur « output » de %{indicator} est à choisir parmi : %{outputs}."
     unread_settings: "%{strategy} n'utilise pas %{unread}. Ses réglages : %{read}."
+    out_of_range: "%{strategy} accepte %{setting} de %{min} à %{max}, pas %{given}."
+    more_places_than_symbols:
+      one: "top_n vaut %{places}, mais un seul symbole est donné : il ne peut pas dépasser 1."
+      other: "top_n vaut %{places}, mais %{count} symboles seulement sont donnés : il ne peut pas dépasser %{count}."
     only_first: "Seuls les %{count} premiers sont donnés."
     no_alert: "Aucune alerte n'a été créée : %{reason}"
     not_saved: "Rien n'a été enregistré : %{reason}"
