@@ -3,6 +3,7 @@
 module Arena
   # One input group per strategy; the Stimulus controller toggles them by data-strategy.
   class AgentForm
+    RECIPE_FIELDS = { Rulebook => "arena/rules/fields", Mix => "arena/mixes/fields" }.freeze
     MIX_ROWS_SHOWN = 4
 
     def self.build(agent: nil, params: {}, can_publish: false, strategies: StrategyRegistry.user_selectable)
@@ -85,8 +86,8 @@ module Arena
 
     def strategy_groups
       @strategies.map do |key, entry|
-        { key: key.to_s, params: params_for(key.to_s), ruled: StrategyRegistry.ruled?(key),
-          mixed: StrategyRegistry.mixed?(key), takes_picks: entry.takes_picks }
+        { key: key.to_s, params: params_for(key.to_s), recipe_fields: RECIPE_FIELDS[entry.recipe],
+          takes_picks: entry.takes_picks }
       end
     end
 

@@ -61,6 +61,10 @@ RSpec.describe Arena::HoldingsService do
       end
     end
 
+    it "counts its highest close from that of the last purchase, not from the average" do
+      expect(Arena::Peak.at_purchase(holding)).to have_attributes(close: 110, on: monday + 2)
+    end
+
     it "sells a part of the shares as they are counted now, and keeps the count", :aggregate_failures do
       Arena::RoundLedger.new(round).sell(holding, shares: 60, price: 111, proceeds: 6_660, fee: 0, on: monday + 3)
 

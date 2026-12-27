@@ -41,8 +41,9 @@ module Arena
 
     # What a strategy chose from its list, or what bringing a mix back to its percentages is worth.
     def comparisons
-      return { even_split: Replay::EvenSplit.new(market: @market, agent: @agent) } unless @agent.mix
-      return {} unless @agent.mix.rebalances?
+      mix = @agent.mix
+      return { even_split: Replay::EvenSplit.new(market: @market, agent: @agent) } unless mix
+      return {} unless mix.rebalances?
 
       left_alone = { **@agent.config, "rebalance" => "never" }
       { untouched: walk_of(Agent.new(strategy_key: @agent.strategy_key, horizon: @agent.horizon, config: left_alone)) }

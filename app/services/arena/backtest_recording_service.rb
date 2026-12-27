@@ -65,10 +65,10 @@ module Arena
         total_return_pct: Backtest.return_pct(final_value), max_drawdown_pct: EquityCurve.max_drawdown_pct(equity) }
     end
 
-    # Only for a run whose purchases are each sold as a whole: rounds of a fixed length end without selling, and a mix
-    # sells in part.
+    # Only for a run whose purchases are each sold as a whole: rounds of a fixed length end without selling, and a
+    # strategy that sets the size of its holdings sells in part.
     def trade_summary
-      whole = @backtest.continuous? && @run.rounds.any? && !@backtest.mix
+      whole = @backtest.continuous? && @run.rounds.any? && !@backtest.agent.strategy.scheduled?
       return TradeRecord.members.index_with(nil) unless whole
 
       days = @run.equity.map(&:first).minmax if @backtest.universe_symbols.one?

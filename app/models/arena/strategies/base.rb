@@ -20,7 +20,7 @@ module Arena
       end
 
       # Whether it sets the size of each holding itself, with #targets, on the days that are #due?. The engine ranks for
-      # the others.
+      # the others, and sells their holdings whole.
       def scheduled? = false
 
       # Whether an agent without a round can open one that day.

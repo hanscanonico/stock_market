@@ -108,7 +108,7 @@ module Assistant
     def strategy_of(record)
       recipe = record.recipe
       does = recipe ? helpers.arena_recipe_sentences(recipe) : [Arena::StrategyRegistry.description_for(record.strategy_key)]
-      own = record.mix ? record.mix.to_config : rules_of(record.rulebook)
+      own = recipe.is_a?(Arena::Mix) ? recipe.to_config : rules_of(recipe)
       { strategy: Arena::StrategyRegistry.label_for(record.strategy_key), does: does,
         settings: Arena::StrategyRegistry.settings_for(record.strategy_key, record.config).merge(own),
         trading_costs: (false if record.config["frictionless"]) }.compact

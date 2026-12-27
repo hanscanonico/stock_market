@@ -45,10 +45,7 @@ module Arena
     end
 
     # Chosen by the test or agent it starts from, and not traded any more.
-    def lost_symbols
-      symbols = @prefill&.recipe&.symbols.to_a
-      symbols - UniverseService.assets.where(symbol: symbols).pluck(:symbol)
-    end
+    def lost_symbols = @prefill&.recipe&.untradeable_symbols.to_a
 
     def templates
       RuleTemplate.all

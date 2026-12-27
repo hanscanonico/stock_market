@@ -232,19 +232,8 @@
   margin-top: var(--space-2);
 }
 
-.arena-mix-percent {
-  display: flex;
-  align-items: center;
-  gap: var(--space-1);
-}
-
 .arena-mix-percent .form-input {
   width: 5.5rem;
-}
-
-.arena-mix-total {
-  margin: var(--space-3) 0 0;
-  font-size: var(--font-size-sm);
 }
 
 .arena-rulebook {

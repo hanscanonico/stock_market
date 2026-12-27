@@ -7,8 +7,8 @@ module Arena
     include Recipe
 
     PERCENTS = 1..100
-    SCHEDULE = { "year" => 12, "quarter" => 3, "month" => 1 }.transform_values { |months| Calendar::Span.new(:month, months) }
-                                                             .merge("never" => nil).freeze
+    SCHEDULE = { "year" => Calendar::SPANS.fetch("year"), "quarter" => Calendar::Span.new(:month, 3),
+                 "month" => Calendar::SPANS.fetch("month"), "never" => nil }.freeze
     FIELDS = [:rebalance, { mix: %i[symbol percent] }].freeze
     # The one that the guide on rebalancing follows.
     EXAMPLE = { "mix" => [{ "symbol" => "VTI", "percent" => 60 }, { "symbol" => "BND", "percent" => 40 }] }.freeze
@@ -47,13 +47,10 @@ module Arena
 
     # Whether its percentages can move away from what was asked.
     def drifts? = parts.many? || cash_percent.positive?
-    def rebalances? = drifts? && SCHEDULE.fetch(rebalance).present?
+    def rebalances? = drifts? && span.present?
 
     # Whether a new month, quarter or year began since +last+, the day it was last brought back.
-    def due?(last, on:)
-      span = SCHEDULE.fetch(rebalance)
-      span.present? && last.present? && Calendar.block_start(span, on) > Calendar.block_start(span, last)
-    end
+    def due?(last, on:) = span.present? && last.present? && Calendar.new_block?(span, last, on)
 
     # The largest first, so the same mix written in another order is the same test.
     def to_config
@@ -63,6 +60,7 @@ module Arena
 
     private
 
+    def span = SCHEDULE.fetch(rebalance)
     def total = parts.sum(0.to_d, &:size)
 
     def holds_something

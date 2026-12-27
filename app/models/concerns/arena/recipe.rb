@@ -31,13 +31,16 @@ module Arena
       def current(symbol) = SymbolsNames::Successors.current(symbol.to_s)
     end
 
+    # Among its #symbols.
+    def untradeable_symbols = symbols - UniverseService.assets.where(symbol: symbols).pluck(:symbol)
+
     private
 
     def symbols_can_be_traded
       return if symbols.empty?
       return errors.add(:base, :too_many_symbols, count: MAX_SYMBOLS) if symbols.size > MAX_SYMBOLS
 
-      refused = symbols - UniverseService.assets.where(symbol: symbols).pluck(:symbol)
+      refused = untradeable_symbols
       errors.add(:base, :untradeable_symbols, symbols: refused.to_sentence) if refused.any?
     end
   end

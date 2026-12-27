@@ -29,10 +29,11 @@ module Arena
     end
 
     def period_ended?(horizon, started_on, today)
-      return false if continuous?(horizon)
+      !continuous?(horizon) && new_block?(span_for(horizon), started_on, today)
+    end
 
-      span = span_for(horizon)
-      block_start(span, today) > block_start(span, started_on)
+    def new_block?(span, since, today)
+      block_start(span, today) > block_start(span, since)
     end
 
     # What a day does to an agent whose open round began on +started_on+ (nil: no round yet).

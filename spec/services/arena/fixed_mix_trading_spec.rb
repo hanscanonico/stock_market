@@ -20,8 +20,7 @@ RSpec.describe "An agent that holds a fixed mix" do
 
   def agent_with(rebalance, **percents)
     create(:arena_agent, strategy_key: "fixed_mix", horizon: "continuous", public: false, user: create(:user),
-                         config: { "mix" => percents.map { |symbol, percent| { "symbol" => symbol, "percent" => percent } },
-                                   "rebalance" => rebalance })
+                         config: mix_config(rebalance, percents))
   end
 
   def weekdays(from, to) = (from..to).select(&:on_weekday?)

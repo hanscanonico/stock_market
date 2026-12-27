@@ -1127,7 +1127,7 @@ fr:
         asset: "Actif %{number}"
         percent: "Pourcentage de l'actif %{number}"
         choose: "Choisir un actif"
-        more: "Plus d'actifs"
+        more: "Autres actifs"
         whole: "Total\_: {total}\_%."
         short: "Total\_: {total}\_%. Les {left}\_% restants demeurent en liquidités."
         over: "Total\_: {total}\_%. Il ne peut pas dépasser 100\_%."

@@ -8,7 +8,7 @@
                    { selected: part.symbol, include_blank: t("arena.mix.form.choose") },
                    class: "form-select", data: asset_picker_data(tom_select_options_url_value: arena_assets_path(format: :json)) %>
     </div>
-    <div class="arena-mix-percent">
+    <div class="arena-mix-percent flex items-center gap-1">
       <%= f.label :percent, t("arena.mix.form.percent", number: index + 1), class: "form-label visually-hidden" %>
       <%= f.number_field :percent, value: arena_plain_number(part.percent), in: Arena::Mix::PERCENTS, step: "any",
                                    class: "form-input", data: { mix_total_target: "percent" } %>

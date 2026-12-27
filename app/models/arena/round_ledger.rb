@@ -38,7 +38,6 @@ module Arena
                            cash_delta: proceeds, fee: fee, executed_on: on)
     end
 
-    # Into +holding+, if the asset is held already.
     def buy(asset, shares:, price:, usd_price:, cost:, fee:, weight:, on:, priced_on:, holding: nil)
       if holding
         holding.add(shares, price: price, usd_price: usd_price, priced_on: priced_on)

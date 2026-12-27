@@ -49,14 +49,13 @@ module Arena
       benchmark(label, points, name: I18n.t("arena.line_names.held", symbol: symbol))
     end
 
-    def even_split(label, points)
-      line(label, points, color: EVEN_SPLIT_COLOR, name: I18n.t("arena.line_names.even_split")).merge(borderWidth: 1.5)
+    def even_split(label, points, name: I18n.t("arena.line_names.even_split"))
+      line(label, points, color: EVEN_SPLIT_COLOR, name: name).merge(borderWidth: 1.5)
     end
 
-    # Never beside an equal split, whose colour it takes.
+    # Takes the place of the equal split: a result never has both.
     def untouched(points)
-      line(I18n.t("arena.backtests.summary.untouched"), points,
-           color: EVEN_SPLIT_COLOR, name: I18n.t("arena.line_names.untouched")).merge(borderWidth: 1.5)
+      even_split(I18n.t("arena.backtests.summary.untouched"), points, name: I18n.t("arena.line_names.untouched"))
     end
 
     def options(format, y_axis: {})

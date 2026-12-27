@@ -16,10 +16,7 @@ RSpec.describe "A backtest of a fixed mix" do
   end
 
   def test_of(rebalance, percents = { "SPY" => 60, "IEF" => 40 }, horizon: "continuous", frictionless: true)
-    config = Arena::StrategyRegistry.config_for(
-      "fixed_mix", { "mix" => percents.map { |symbol, percent| { "symbol" => symbol, "percent" => percent } }, "rebalance" => rebalance },
-      frictionless: frictionless
-    )
+    config = Arena::StrategyRegistry.config_for("fixed_mix", mix_config(rebalance, percents), frictionless: frictionless)
     backtest = create(:arena_backtest, strategy_key: "fixed_mix", horizon: horizon, config: config, starts_on: from, ends_on: to)
     Arena::BacktestRecordingService.call(backtest: backtest, run: Arena::ReplayService.call(agent: backtest.agent, starts_on: from, ends_on: to))
     backtest.reload

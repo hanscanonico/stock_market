@@ -130,7 +130,8 @@ module Arena
 
     # What a strategy form may submit under config.
     def self.permitted_config
-      REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq + Rulebook::FIELDS + Mix::FIELDS
+      entries = REGISTRY.values
+      entries.flat_map { |entry| entry.params.keys }.uniq + entries.filter_map(&:recipe).uniq.flat_map { it::FIELDS }
     end
 
     # A Rulebook or a Mix as +config+ has it, nil for the other strategies.
@@ -175,11 +176,11 @@ module Arena
 
     # The other strategies have proper names, the same in every language.
     def self.label_for(key)
-      return I18n.t("arena.rulebook.name") if ruled?(key)
-      return I18n.t("arena.mix.name") if mixed?(key)
-      return I18n.t("arena.picks.name") if takes_picks?(key)
+      entry = REGISTRY[key.to_sym]
+      return I18n.t("arena.#{entry.recipe.model_name.element}.name") if entry&.recipe
+      return I18n.t("arena.picks.name") if entry&.takes_picks
 
-      REGISTRY[key.to_sym]&.label || key.to_s.titleize
+      entry&.label || key.to_s.titleize
     end
   end
 end

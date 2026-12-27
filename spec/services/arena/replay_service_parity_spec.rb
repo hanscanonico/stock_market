@@ -174,14 +174,12 @@ RSpec.describe Arena::ReplayService do
   end
 
   context "with fixed mixes" do
-    def mix(rebalance, percents)
-      { "mix" => percents.map { |symbol, percent| { "symbol" => symbol, "percent" => percent } }, "rebalance" => rebalance }
-    end
-
     def create_mixes
       user = create(:user, :pro)
-      { "continuous" => mix("month", "S1" => 40, "COIN-USD" => 30, "GC=F" => 20), "year" => mix("month", "S2" => 50, "GONE" => 25, "JUMP" => 25),
-        "month" => mix("never", "S3" => 60, "STALE" => 40), "two_months" => mix("quarter", "S6" => 30, "AIR.PA" => 70) }.map do |horizon, config|
+      { "continuous" => mix_config("month", "S1" => 40, "COIN-USD" => 30, "GC=F" => 20),
+        "year" => mix_config("month", "S2" => 50, "GONE" => 25, "JUMP" => 25),
+        "month" => mix_config("never", "S3" => 60, "STALE" => 40),
+        "two_months" => mix_config("quarter", "S6" => 30, "AIR.PA" => 70) }.map do |horizon, config|
         create(:arena_agent, strategy_key: "fixed_mix", horizon: horizon, config: config, user: user, public: horizon != "continuous")
       end
     end

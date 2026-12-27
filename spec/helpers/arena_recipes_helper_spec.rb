@@ -3,9 +3,7 @@
 require "rails_helper"
 
 RSpec.describe ArenaRecipesHelper do
-  def mix(percents, rebalance = "year")
-    Arena::Mix.build("mix" => percents.map { |symbol, percent| { "symbol" => symbol, "percent" => percent } }, "rebalance" => rebalance)
-  end
+  def mix(percents, rebalance = "year") = Arena::Mix.build(mix_config(rebalance, percents))
 
   def sentences(...) = helper.arena_recipe_sentences(mix(...))
 

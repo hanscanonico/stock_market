@@ -82,7 +82,7 @@ RSpec.describe Arena::AgentForm do
 
       expect(rows(form).first).to eq([["SPY", 60.0], [nil, 5.0], ["IEF", "x"], [nil, nil]])
       expect(form.mix.rebalance).to eq("never")
-      expect(form.selected_config).to eq(form.selected_config.merge("mix" => submitted))
+      expect(form.selected_config["mix"]).to eq(submitted)
     end
 
     it "shows every row of a long one" do

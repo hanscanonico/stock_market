@@ -4,9 +4,7 @@ require "rails_helper"
 
 RSpec.describe "A fixed mix on the Arena's pages" do
   let(:user) { create(:user, :pro) }
-  let(:config) do
-    Arena::StrategyRegistry.config_for("fixed_mix", { "mix" => [{ "symbol" => "SPY", "percent" => 60 }, { "symbol" => "IEF", "percent" => 40 }], "rebalance" => "quarter" })
-  end
+  let(:config) { Arena::StrategyRegistry.config_for("fixed_mix", mix_config("quarter", "SPY" => 60, "IEF" => 40)) }
   let(:years) { { starts_on: Date.new(2024, 1, 2), ends_on: Date.new(2025, 12, 31), horizon: "continuous" } }
   let(:backtest) do
     create(:arena_backtest, :succeeded, user: user, strategy_key: "fixed_mix", config: config, **years, final_value: 118_000, total_return_pct: 18,

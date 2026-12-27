@@ -25,17 +25,16 @@ module Arena
 
     private
 
-    # Also as soon as a part that was missing has a price. All or nothing: a price that isn't there yet, or can't be
-    # trusted, puts everything off to the next day.
+    # All or nothing: a price that isn't there yet, or can't be trusted, puts everything off to the next day.
     def follow_schedule(held)
+      holdings = held.index_by(&:asset)
+      return unless @agent.strategy.due?(@ledger.rebalanced_on, on: @on, held: holdings.keys, universe: universe)
+
       targets = @agent.strategy.targets(universe)
-      assets = held.map(&:asset) | targets.keys
-      return unless assets.size > held.size || @agent.strategy.due?(@ledger.rebalanced_on, on: @on)
+      quote_all(holdings.keys | targets.keys)
+      return unless (holdings.keys | targets.keys).all? { |asset| trades_today?(asset) }
 
-      quote_all(assets)
-      return unless assets.all? { |asset| @quotes.fetch(asset.id).trusted? && !closed_today?(asset) }
-
-      bring_back(held.index_by(&:asset), targets)
+      bring_back(holdings, targets)
       @ledger.rebalanced(@on)
     end
 
@@ -77,9 +76,9 @@ module Arena
     end
 
     def limit_reached?(position, peak)
-      quote = @quotes.fetch(position.asset_id)
-      quote.trusted? && !closed_today?(position.asset) &&
-        @agent.strategy.limit_reached?(paid: position.entry_price, close: quote.close, peak: peak)
+      close = @quotes.fetch(position.asset_id).close
+      trades_today?(position.asset) &&
+        @agent.strategy.limit_reached?(paid: position.entry_price, close: close, peak: peak)
     end
 
     # docs/adr/0025-exit-limits.md
@@ -156,6 +155,8 @@ module Arena
       quote = @quotes.fetch(asset.id)
       opening? ? @agent.strategy.decided_after?(quote.date, on: @on) : !quote.priced_on?(@on)
     end
+
+    def trades_today?(asset) = @quotes.fetch(asset.id).trusted? && !closed_today?(asset)
 
     def sell(positions)
       positions.each do |position|

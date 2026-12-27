@@ -13,13 +13,15 @@ module Arena
 
     validates :shares, :entry_price, :entry_date, :status, presence: true
 
+    # The close of entry_priced_on that the shares were worked out from.
+    def entry_close = restated_from || entry_price
+
     # The same money at another entry price, as after a split: twice the shares at half the price. Not saved.
     def restate(close)
-      ratio = (restated_from || entry_price) / close
-      self.entry_price = restated_from ? entry_price / ratio : close
-      self.restated_from &&= close
-      self.entry_usd_price &&= entry_usd_price / ratio
-      self.shares *= ratio
+      before = entry_close
+      assign_attributes(shares: shares * before / close, entry_price: entry_price * close / before,
+                        entry_usd_price: entry_usd_price && (entry_usd_price * close / before),
+                        restated_from: restated_from && close)
     end
 
     # The entry price becomes an average, which is the close of no day: restated_from keeps that of entry_priced_on.
