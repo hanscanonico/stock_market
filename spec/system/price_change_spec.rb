@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "A price that changes on an open page", :js do
+RSpec.describe "A price that changes on an open page", :js, :motion do
   include ActiveSupport::Testing::TimeHelpers
 
   include_context "with live quotes"
