@@ -182,7 +182,7 @@ RSpec.describe "Articles" do
     end
 
     it "leaves out the table of yearly purchases without a full year of prices", :aggregate_failures do
-      sp500.asset_values.where(date: ...Date.current.beginning_of_year).delete_all
+      sp500.asset_values.where(date: ...6.months.ago.to_date).delete_all
       visit article_path("time-in-the-market-vs-timing-the-market")
 
       expect(page).to have_css("h2", text: "What if you bought at the worst moment every year?")
