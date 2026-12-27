@@ -18,6 +18,7 @@ module RecurringEmails
       when "arena_trades" then switch(@user.arena_agents, email_trades: false)
       when "claude_trades" then @user.update_columns(claude_emails_through: nil)
       when "watchlist_moves" then @user.update_columns(watchlist_move_percent: nil)
+      when "welcome" then @user.update_columns(welcome_emails_from: nil)
       end
     end
 

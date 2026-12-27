@@ -9,6 +9,7 @@ module UnsubscriptionsHelper
     when "arena_trades" then arena_agents_path
     when "claude_trades" then arena_stock_picks_path
     when "watchlist_moves" then watchlist_path
+    when "welcome" then root_path
     end
   end
 end

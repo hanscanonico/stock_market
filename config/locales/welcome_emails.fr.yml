@@ -1,0 +1,40 @@
+fr:
+  welcome_mailer:
+    first_alert:
+      subject: "Créez votre première alerte"
+      welcome: "Bienvenue sur VantageLedger."
+      text: "Une alerte surveille un graphique à votre place. Choisissez une action et un prix à atteindre, ou une condition sur un indicateur, comme un RSI qui passe sous 30, et nous vous envoyons un e-mail dès qu'elle est remplie."
+      free:
+        one: "Un compte gratuit a %{count} alerte active."
+        other: "Un compte gratuit a %{count} alertes actives."
+      link: "Créer une alerte"
+    watchlist:
+      subject: "Retrouvez vos actions dans vos favoris"
+      text: "Ajoutez les actions que vous suivez à vos favoris grâce à l'étoile à côté de leur nom, et retrouvez leurs cours sur une seule page."
+      moves: "Depuis cette page, vous pouvez aussi demander un e-mail quand l'une d'elles fait un grand mouvement dans la journée."
+      link: "Parcourir les actions"
+    saved_screen:
+      subject: "Trouvez les actions qui remplissent vos conditions"
+      text: "Un screener passe les actifs que nous suivons au crible de conditions sur leurs indicateurs, comme un RSI sous 30 ou un cours au-dessus de sa moyenne à 200 jours, et liste ceux qui les remplissent."
+      save: "Quand un screener vous convient, enregistrez-le pour le retrouver."
+      link: "Lancer un screener"
+    pro:
+      subject: "Ce que Pro ajoute"
+      free: "Votre compte gratuit comprend :"
+      alerts:
+        one: "%{count} alerte active"
+        other: "%{count} alertes actives"
+      saved:
+        one: "%{count} screener enregistré"
+        other: "%{count} screeners enregistrés"
+      scans:
+        one: "%{count} screener par jour"
+        other: "%{count} screeners par jour"
+      pro: "Avec Pro, les alertes et les screeners sont illimités, vous pouvez enregistrer jusqu'à %{saved} screeners, et nous vous envoyons par e-mail les nouveaux résultats de chacun."
+      price: "Pro coûte %{price} par mois, et vous pouvez l'arrêter à tout moment depuis votre compte."
+      link: "Voir ce que Pro ajoute"
+  recurring_emails:
+    welcome:
+      question: "Arrêter les e-mails de bienvenue ?"
+      what: "Vous ne recevrez pas la suite des e-mails envoyés aux nouveaux membres. Vos alertes et les autres e-mails que vous avez demandés continuent."
+      again: "Revenir à VantageLedger"

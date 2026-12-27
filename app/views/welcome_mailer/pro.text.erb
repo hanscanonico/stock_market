@@ -1,0 +1,10 @@
+<%= t(".free") %>
+- <%= t(".alerts", count: Entitlement::FREE_ACTIVE_ALERTS) %>
+- <%= t(".saved", count: Entitlement::FREE_SAVED_SCREENERS) %>
+- <%= t(".scans", count: Entitlement::FREE_DAILY_SCREENER_SCANS) %>
+
+<%= t(".pro", saved: Entitlement::MOST_SAVED_SCREENERS) %>
+
+<%= t(".price", price: monthly_price(ProPrice::CURRENT)) %>
+
+<%= t(".link") %><%= t("arena.colon") %><%= new_subscription_url %>

@@ -1,0 +1,5 @@
+<p><%= t(".welcome") %></p>
+<p><%= t(".text") %></p>
+<p><%= t(".free", count: Entitlement::FREE_ACTIVE_ALERTS) %></p>
+
+<p style="margin-top: 24px;"><strong><%= link_to t(".link"), stock_alerts_url %></strong></p>
