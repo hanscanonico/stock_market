@@ -169,6 +169,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(user.indicator_alerts.first).to have_attributes(indicator_kind: "sma", period: 200, comparator: "crosses_below",
                                                            compare_kind: "price")
 
+    user.update!(pro_trial_ends_at: 1.day.ago)
     visit arena_example_path(**example.example.path_params)
     expect(page).to have_link("Price (close) crosses above SMA (200) Pro", href: new_subscription_path)
   end

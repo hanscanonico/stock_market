@@ -27,7 +27,7 @@
       <%= render "devise/registrations/billing_button" %>
     <% else %>
       <% if pro_trial_ends_on %>
-        <p><%= t("pro_trials.account", date: l(pro_trial_ends_on, format: :long)) %></p>
+        <p><%= t("pro_trials.account", date: pro_trial_ends_on) %></p>
       <% else %>
         <p><%= t("devise.registrations.edit.subscription_free") %></p>
       <% end %>

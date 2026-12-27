@@ -34,12 +34,27 @@ RSpec.describe "Alerts at the levels that the index pages name" do
     expect(page).to have_text("Filled in for you: SMA (50) crosses above SMA (200).")
   end
 
-  it "shows a member without an alert left what Pro adds" do
-    create(:price_alert, user: member)
-    login_as(member, scope: :user)
-    visit "/market-milestones"
-    click_link "Get an alert at 2,000 points Pro"
+  context "with a member without an alert left" do
+    before do
+      create(:price_alert, user: member)
+      login_as(member, scope: :user)
+    end
 
-    expect(page).to have_current_path(new_subscription_path)
+    it "opens the form, which offers the free trial of Pro and keeps the level", :aggregate_failures do
+      visit "/market-milestones"
+      click_link "Get an alert at 2,000 points"
+      click_button "Try Pro free for 7 days"
+
+      expect(page).to have_text("Your Pro trial has started.")
+      expect(page).to have_field("Price to reach", with: "2000")
+    end
+
+    it "shows what Pro adds once that trial is taken" do
+      member.update!(pro_trial_ends_at: 1.day.ago)
+      visit "/market-milestones"
+      click_link "Get an alert at 2,000 points Pro"
+
+      expect(page).to have_current_path(new_subscription_path)
+    end
   end
 end

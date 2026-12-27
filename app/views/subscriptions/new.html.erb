@@ -26,6 +26,12 @@
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
+      <% if pro_trial_offered? %>
+        <%= pro_trial_button(class: "btn btn-outline btn-block mt-2") %>
+        <p class="pricing-plan-note"><%= t("pro_trials.terms") %></p>
+      <% elsif pro_trial_ends_on %>
+        <p class="pricing-plan-note"><%= t("pro_trials.running", date: pro_trial_ends_on) %></p>
+      <% end %>
       <p class="pricing-guarantee">
         <strong><%= t("subscriptions.new.guarantee.title", count: @page.guarantee_days) %></strong>
         <%= t("subscriptions.new.guarantee.text_html", count: @page.guarantee_days, email: support_mail_to) %>

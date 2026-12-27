@@ -21,7 +21,7 @@ RSpec.describe "Pro trial" do
     visit new_price_alert_path(asset_id: apple.id)
     expect(page).to have_text("yours is in use")
 
-    click_button "Try Pro free for 7 days, no card needed"
+    click_button "Try Pro free for 7 days"
 
     expect(page).to have_current_path(new_price_alert_path(asset_id: apple.id))
     expect(page).to have_text("Your Pro trial has started. It ends on December 30, 2026, and nothing will be charged.")

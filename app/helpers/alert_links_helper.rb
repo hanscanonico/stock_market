@@ -3,12 +3,15 @@
 module AlertLinksHelper
   # A visitor finds the form filled in after signing up. A member without an alert left is shown what Pro adds.
   def alert_link(text, path, **)
-    return link_to(text, path, rel: "nofollow", data: { turbo_prefetch: false }, **) if alert_left?
+    return link_to(text, path, rel: "nofollow", data: { turbo_prefetch: false }, **) if alert_form_open?
 
     paywall_link_to(safe_join([text, tag.span(t("gates.badge_pro"), class: "badge badge-warning")], " "), **)
   end
 
   def alert_left? = alert_access == :open
+
+  # Without an alert left, the form offers the free trial of Pro.
+  def alert_form_open? = alert_left? || pro_trial_offered?
 
   # +on+ is the asset, by its symbol, when the text names one. +key+ is one of Indicators::ReadyAlert.
   def ready_alert_link(text, key, on: nil, **)

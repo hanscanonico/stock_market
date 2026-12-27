@@ -5,9 +5,8 @@
       <%= message %> <%= paywall_link_to upgrade_text, class: "text-accent underline", data: { turbo_frame: "_top" } %>
     </span>
     <% if pro_trial_offered? %>
-      <%= button_to t("pro_trials.offer"), pro_trial_path, params: { return_to: pro_trial_return_path }.compact,
-                                                           class: "btn btn-outline btn-sm",
-                                                           form: { data: { turbo_frame: "_top" } } %>
+      <%= pro_trial_button(class: "btn btn-outline btn-sm") %>
+      <span class="text-muted text-xs"><%= t("pro_trials.terms") %></span>
     <% end %>
   <% else %>
     <span class="text-muted text-sm">

@@ -6,7 +6,7 @@ RSpec.describe "Pro trial offers" do
   include ActiveSupport::Testing::TimeHelpers
 
   let(:user) { create(:user) }
-  let(:offer) { "Try Pro free for 7 days, no card needed" }
+  let(:offer) { "Try Pro free for 7 days" }
 
   before do
     travel_to(Time.zone.local(2026, 12, 27, 15))
@@ -15,6 +15,7 @@ RSpec.describe "Pro trial offers" do
   end
 
   def gate = response.parsed_body.at_css(".gate-notice")
+  def plan_card = response.parsed_body.at_css(".pricing-plan-pro")
   def trial_form = gate&.at_css("form[action='#{pro_trial_path}']")
 
   it "sits at a free limit beside the upgrade link, coming back to the page", :aggregate_failures do
@@ -29,6 +30,11 @@ RSpec.describe "Pro trial offers" do
   it "is also offered under the limit of saved screens' emails" do
     get saved_screeners_path
     expect(trial_form).to be_present
+  end
+
+  it "is offered beside the price of Pro" do
+    get new_subscription_path
+    expect(plan_card.at_css("form[action='#{pro_trial_path}'] button").text).to eq(offer)
   end
 
   context "with the trial running" do
@@ -46,9 +52,16 @@ RSpec.describe "Pro trial offers" do
       get edit_user_registration_path
 
       body = response.parsed_body
-      expect(body.at_css(".navbar-dropdown-header").text.squish).to include("Pro trial until December 30, 2026")
+      expect(body.at_css(".navbar-dropdown-menu").text.squish).to include("Pro trial until December 30, 2026")
       expect(body.at_css("main").text.squish).to include("Your free Pro trial runs until December 30, 2026.")
       expect(body.at_css(".navbar-dropdown-menu a[href='#{new_subscription_path}']")).to be_present
+    end
+
+    it "names its end date beside the price of Pro, which can still be bought", :aggregate_failures do
+      get new_subscription_path
+
+      expect(plan_card.text).to include("Pro trial until December 30, 2026")
+      expect(plan_card.css("form").pluck("action")).to eq([subscription_path])
     end
   end
 
@@ -65,7 +78,7 @@ RSpec.describe "Pro trial offers" do
     it "says nothing of it on the account page" do
       get edit_user_registration_path
       body = response.parsed_body
-      expect([body.at_css("main"), body.at_css(".navbar-dropdown-header")].map(&:text).join).not_to include("trial")
+      expect([body.at_css("main"), body.at_css(".navbar-dropdown-menu")].map(&:text).join).not_to include("trial")
     end
   end
 
