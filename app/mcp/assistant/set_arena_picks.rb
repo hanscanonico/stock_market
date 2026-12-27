@@ -16,7 +16,8 @@ module Assistant
                 "money. It buys what is new on the list and sells what isn't on it any more; an empty list puts it " \
                 "all in cash. Each pick gets one of the agent's equal places (top_n), and an empty place stays in " \
                 "cash. Picks trade at the closes of the day after you send them (UTC), never at a price already " \
-                "known, and stand until you send others. A second list on the same day replaces the first."
+                "known, and stand until you send others. A second list on the same day replaces the first. " \
+                "get_arena_brief has what Claude's agents choose from."
     takes({ id: { type: "string", minLength: 1, description: "As list_arena_agents gives it" },
             picks: { type: "array", items: PICK, maxItems: Arena::StrategyRegistry::TOP_N[:max] },
             summary: { type: "string", maxLength: Arena::DecisionPrompt::MAX_RATIONALE_LENGTH,

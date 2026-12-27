@@ -73,6 +73,7 @@ RSpec.describe Arena::UniverseService do
 
       expect(described_class.call(agent: agent, as_of: today)).not_to include(cash_fund)
       expect(described_class.call(agent: etfs, as_of: today)).not_to include(cash_fund)
+      expect(described_class.call(as_of: today)).not_to include(cash_fund)
     end
 
     it "opens it to an agent whose owner's assistant names what it picks" do
