@@ -44,6 +44,53 @@ RSpec.describe "Subscriptions" do
         end
       end
 
+      it "promises the money back beside the button, in either language", :aggregate_failures do
+        { "/pricing" => ["30-day money-back guarantee.", "within 30 days of your first payment"],
+          "/fr/pricing" => ["Satisfait ou remboursé pendant 30 jours.", "dans les 30 jours qui suivent votre premier paiement"] }.each do |path, texts|
+          get path
+          plan = response.parsed_body.at_css(".pricing-plan-pro")
+
+          expect(plan.text.squish).to include(*texts)
+          expect(plan.at_css("a[href='mailto:support@vantage-ledger.com']")).to be_present
+        end
+      end
+
+      it "shows no email that the last close gives nothing to say in" do
+        get new_subscription_path
+
+        expect(response.parsed_body.at_css(".pricing-emails")).to be_nil
+      end
+
+      context "with stocks that fell enough at the last close" do
+        before do
+          dates = Array.new(60) { |i| Date.new(2026, 12, 18) - (59 - i) }
+          %w[DROP FALL].each do |symbol|
+            close = 100.0
+            seed_asset_values(create(:stock, symbol: symbol, name: "#{symbol.capitalize} Inc."), dates) do |_date, i|
+              { close: close += i == 59 ? -15.0 : (-1.0)**i }
+            end
+          end
+        end
+
+        it "shows the alert email and the saved-screen email they lead to, in either language", :aggregate_failures do
+          { "/pricing" => ["DROP: RSI (14) crosses below 30", "2 new matches on your saved screens", "2 new matches on “Oversold US stocks”"],
+            "/fr/pricing" => ["DROP", "Actions américaines survendues"] }.each do |path, texts|
+            get path
+            emails = response.parsed_body.css(".sample-email")
+
+            expect(emails.size).to eq(2)
+            expect(emails.text.squish).to include("Drop Inc. (DROP)", "FALL — Fall Inc.", *texts)
+          end
+        end
+
+        it "counts the matches it leaves out" do
+          stub_const("SavedScreeners::SampleEmail::ROWS", 1)
+          get new_subscription_path
+
+          expect(response.parsed_body.css(".sample-email-matches li").map { |row| row.text.squish }).to match([/\ADROP — Drop Inc\. \d/, "and 1 more"])
+        end
+      end
+
       it "names no current plan" do
         get new_subscription_path
 

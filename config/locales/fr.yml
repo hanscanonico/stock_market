@@ -169,8 +169,22 @@ fr:
     checkout_failed: "Impossible de démarrer le paiement. Veuillez réessayer dans un instant."
     portal_failed: "Impossible d'ouvrir le portail de facturation. Veuillez réessayer dans un instant."
     new:
-      title: "Choisissez votre plan"
-      subtitle: "Commencez gratuitement. Passez à Pro pour plus d'agents, d'alertes et de backtests."
+      title: "Ne manquez aucun mouvement des actions que vous suivez"
+      subtitle: "Nous surveillons pour vous les prix et les indicateurs, et vous écrivons quand vos conditions sont remplies. Commencez gratuitement, puis passez à Pro pour autant d'alertes et de scans que vous voulez."
+      guarantee:
+        title: "Satisfait ou remboursé pendant %{count} jours."
+        text_html: "Écrivez à %{email} dans les %{count} jours qui suivent votre premier paiement, et nous vous le remboursons en entier, sans justification."
+      emails:
+        title: "Les e-mails que vous recevez"
+        intro: "Rédigés par nos alertes et nos scans enregistrés à partir des prix de la dernière clôture."
+        alert: "Quand une alerte se déclenche"
+        screen: "Quand un scan enregistré trouve de nouvelles actions, avec Pro"
+        screens:
+          oversold: "Actions américaines survendues"
+          overbought: "Actions américaines surachetées"
+        more:
+          one: "et %{count} autre"
+          other: "et %{count} autres"
       free: "Gratuit"
       pro: "Pro"
       per_month: "/mois"
