@@ -11,6 +11,7 @@ fr:
     one_asset: "Ces symboles désignent tous le même actif. Donnez-en au moins deux."
     oldest_close: "Les clôtures quotidiennes remontent à un an au plus, soit au %{date}."
     not_a_date: "« %{typed} » n'est pas une date comme %{example}."
+    dates_reversed: "Le premier jour, le %{from}, vient après le dernier, le %{to}."
     period_out_of_range: "%{indicator} prend une période de %{min} à %{max}."
     too_young: "Pas assez d'historique"
     empty_watchlist: "Il n'y a aucun favori."

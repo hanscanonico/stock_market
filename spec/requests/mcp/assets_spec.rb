@@ -161,6 +161,17 @@ RSpec.describe "Assets asked for through MCP" do
       expect(["+9999999-01-01", "2026-02-30", "2026-01-01#{'0' * 200}"].map { |date| ask("get_price_history", symbol: "AAPL", to: date) })
         .to all(end_with("is not a date such as 2026-12-23."))
     end
+
+    it "refuses a first day after the last one", :aggregate_failures do
+      expect(refusal_of("get_price_history", symbol: "AAPL", from: "2026-12-21", to: "2026-12-17"))
+        .to eq("The first day, 2026-12-21, is after the last one, 2026-12-17.")
+      expect(refusal_of("get_price_history", symbol: "AAPL", from: "2027-01-04"))
+        .to eq("The first day, 2027-01-04, is after the last one, 2026-12-23.")
+    end
+
+    it "gives a single day" do
+      expect(ask("get_price_history", symbol: "AAPL", from: "2026-12-21", to: "2026-12-21")["closes"]).to eq([["2026-12-21", 340.0]])
+    end
   end
 
   describe "get_indicators" do

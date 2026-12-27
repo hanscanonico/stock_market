@@ -11,6 +11,7 @@ en:
     one_asset: "These symbols are all the same asset. Name at least two."
     oldest_close: "Daily closes go back one year at most, to %{date}."
     not_a_date: '"%{typed}" is not a date such as %{example}.'
+    dates_reversed: "The first day, %{from}, is after the last one, %{to}."
     period_out_of_range: "%{indicator} takes a period from %{min} to %{max}."
     too_young: "Not enough history"
     empty_watchlist: "The watchlist is empty."

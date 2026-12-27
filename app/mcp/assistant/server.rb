@@ -31,8 +31,15 @@ module Assistant
     end
 
     def report(exception, _context = nil)
+      return if refused_request?(exception)
+
       Rails.logger.error("Assistant: #{exception.full_message(highlight: false)}")
       Sentry.capture_exception(exception) if Sentry.initialized?
+    end
+
+    # The gem also reports what an assistant got wrong, such as the name of a tool, which it has already told it.
+    def refused_request?(exception)
+      exception.is_a?(MCP::Server::RequestHandlerError) && exception.error_type != :internal_error
     end
   end
 end
