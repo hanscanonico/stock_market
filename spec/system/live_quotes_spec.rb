@@ -182,13 +182,13 @@ RSpec.describe "Live quotes", :js do
     def across(point) = 0.5 - ((Time.current.to_i - point.first) / 2.hours.to_f)
 
     def move_to(point)
-      box = find(".day-chart-box").native
+      box = find(".chart-reader").native
       page.driver.browser.action.move_to(box, ((across(point) - 0.5) * box.size.width).round, 0).perform
     end
 
-    def touch(event, target = ".day-chart-box", at: points.second)
+    def touch(event, target = ".chart-reader", at: points.second)
       page.execute_script(<<~JS, target, event, across(at))
-        const [target, event, across] = arguments, box = document.querySelector(".day-chart-box").getBoundingClientRect()
+        const [target, event, across] = arguments, box = document.querySelector(".chart-reader").getBoundingClientRect()
         document.querySelector(target).dispatchEvent(new PointerEvent(event, { bubbles: true, pointerType: "touch", clientX: box.left + box.width * across }))
       JS
     end
@@ -196,7 +196,7 @@ RSpec.describe "Live quotes", :js do
     it "gives the time and the price under the pointer, through a refresh too", :aggregate_failures do
       move_to(points.second)
       expect_caption(reading(points.second))
-      expect(page).to have_css(".day-chart-mark").and have_no_css(".day-chart-key")
+      expect(page).to have_css(".chart-reader-mark").and have_no_css(".day-chart-key")
 
       publish(live_quote("AAPL", price: 107.0, points: points))
       come_back_to_the_page
@@ -205,14 +205,14 @@ RSpec.describe "Live quotes", :js do
 
       find("h1").hover
       expect_caption("Previous close")
-      expect(page).to have_no_css(".day-chart-mark")
+      expect(page).to have_no_css(".chart-reader-mark")
     end
 
     it "gives those of a finger until it touches something else", :aggregate_failures do
       touch("pointerdown")
       touch("pointerleave")
       expect_caption(reading(points.second))
-      expect(find(".day-chart-box").style("touch-action")).to eq("touch-action" => "pan-y")
+      expect(find(".chart-reader").style("touch-action")).to eq("touch-action" => "pan-y")
 
       touch("pointerdown", "h1")
       expect_caption("Previous close")
@@ -225,7 +225,7 @@ RSpec.describe "Live quotes", :js do
       expect_caption("$102.50")
       page.driver.browser.action.send_keys(:arrow_left).perform
       expect_caption(reading(points.last))
-      expect(page).to have_css(".day-chart-slider[aria-label='Time and price on the chart'][aria-valuetext='#{reading(points.last)}']", visible: :all)
+      expect(page).to have_css(".chart-reader-slider[aria-label='Time and price on the chart'][aria-valuetext='#{reading(points.last)}']", visible: :all)
 
       page.driver.browser.action.send_keys(:tab).perform
       expect_caption("Previous close")

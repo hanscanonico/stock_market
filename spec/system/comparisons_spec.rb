@@ -101,8 +101,8 @@ RSpec.describe "Comparing two stocks" do
         expect(marks_from_the_ends_of_their_lines).to eq([[0, 0, true]] * 2)
         expect(names_from_the_newest_end).to eq([12, 12])
         expect(height_of("#pair_chart")).to be_within(1).of(room)
-        find(".pair-chart .day-chart-slider", visible: :all).send_keys(:left)
-        expect(page).to have_css(".pair-chart .day-chart-reading", text: "11:50 AM · NVDA +1.00% · AMD -1.00%")
+        find(".pair-chart .chart-reader-slider", visible: :all).send_keys(:left)
+        expect(page).to have_css(".pair-chart .chart-reading", text: "11:50 AM · NVDA +1.00% · AMD -1.00%")
         expect(height_of("#pair_chart")).to be_within(1).of(room)
         expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
 

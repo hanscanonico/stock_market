@@ -1,0 +1,50 @@
+.chart-reader {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.chart-reader:has(:focus-visible) {
+  outline: var(--border-width-2) solid var(--accent);
+  outline-offset: var(--space-1);
+}
+
+/* For the keyboard: the pointer reads the box itself. */
+.chart-reader-slider {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chart-reader-mark {
+  --down: 0%;
+
+  position: absolute;
+  inset-block: 0;
+  border-left: var(--border-width-1) solid var(--ink-muted);
+  pointer-events: none;
+}
+
+.chart-reader.has-dot .chart-reader-mark::after {
+  content: "";
+  position: absolute;
+  top: var(--down);
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  transform: translate(-4px, -50%);
+}
+
+.chart-reading {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The reading takes the place of what stands beside it. */
+[data-controller~="chart-reading"]:not(.is-read) :is(.chart-reader-mark, .chart-reading),
+.is-read :has(> .chart-reading) > :not(.chart-reading) {
+  display: none;
+}

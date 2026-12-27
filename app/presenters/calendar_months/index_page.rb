@@ -9,6 +9,7 @@ module CalendarMonths
       def best_month = averages.max_by(&:last).first
       def worst_month = averages.min_by(&:last).first
       def average(month) = averages.fetch(month)
+      def chart = Charts::Columns.new(months.values.map { |row| [row.all_years.average, row.recent_years.average] })
       def rally_in(year) = result.rallies[year]
       def rally_over(years) = ChangeSummary.of(result.rallies.values_at(*years).compact)
       def month_so_far(live) = LiveQuotes::PeriodSoFar.newest_of(result.month_under_way, live)
