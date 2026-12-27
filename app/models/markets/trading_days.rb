@@ -19,10 +19,10 @@ module Markets
 
     private
 
-    def sessions(dates)
-      index = Asset.where(symbol: INDEX)
-      Assets::Value.where(asset_id: index.select(:id), date: dates).where(date: FIRST..(last || FIRST))
-    end
+    def sessions(dates) = Assets::Value.where(asset_id: index_id, date: dates).where(date: FIRST..(last || FIRST))
+
+    # Not IN (subquery): with it, PostgreSQL reads thousands of sessions to find one.
+    def index_id = @index_id ||= Asset.where(symbol: INDEX).pick(:id)
 
     def newest_dates(symbols) = Asset.where(symbol: symbols).pluck(:current_price_date)
   end
