@@ -19,6 +19,7 @@ export default class extends Controller {
     this.searchTarget?.focus()
   }
 
+  // Also after a refused request: its message is on the page, behind the dialog.
   close() {
     this.dialogTarget.close()
   }
@@ -44,19 +45,9 @@ export default class extends Controller {
     })
   }
 
-  // The message about an error is on the page, behind the dialog.
-  submitEnd({ target, detail: { success } }) {
-    this.close()
-    if (!success) return
-
-    const kind = target.querySelector("[name='kind']")?.value
-    const btn = this.addBtnTargets.find(b => b.dataset.kind === kind)
-    if (btn) btn.disabled = true
-  }
-
   #syncDisabledState() {
     this.addBtnTargets.forEach(btn => {
-      btn.disabled = !!document.getElementById(`indicator_${btn.dataset.kind}`)
+      btn.disabled = !!document.getElementById(`indicator_${btn.value}`)
     })
   }
 

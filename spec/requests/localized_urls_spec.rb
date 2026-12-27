@@ -200,8 +200,8 @@ RSpec.describe "Localized French URLs" do
 
     def add_rsi_from(page_path, browser_locale)
       get page_path, headers: { "Accept-Language" => browser_locale }
-      form = html.at_css(".indicator-picker-row[data-abbr='rsi'] form")
-      fields = form.css("input[name]").to_h { |input| [input["name"], input["value"].to_s] }
+      form = html.at_css("form.indicator-picker-list")
+      fields = form.css("input[name], [data-abbr='rsi'] button").to_h { |field| [field["name"], field["value"].to_s] }
       post form["action"], params: fields, headers: { "Accept-Language" => browser_locale }, as: :turbo_stream
       fragment.at_css("#indicator_rsi")
     end
