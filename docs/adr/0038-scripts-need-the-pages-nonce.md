@@ -12,9 +12,13 @@ over https, which is what an attacker would use.
 ## Decision
 
 - **The policy is enforced everywhere**, tests and development included, so that the browser specs run under it.
-- **`script-src` holds a random nonce, new for each response, and `'strict-dynamic'`.** A script runs if it carries the
-  nonce, or if a script that already runs loads it. That covers the import map, Sentry, PostHog and Google's tag without
-  a list of hosts. A list would have to hold jsDelivr, which serves every package of npm, an attacker's too.
+- **`script-src` holds a random nonce, new for each response, for the scripts written in a page.** Script files run from
+  our own address, and from the paths of Sentry, PostHog and Google's tag. No other host is allowed as a whole: jsDelivr
+  serves every package of npm, an attacker's too.
+- **No `'strict-dynamic'`**, which was the first choice. It spares the list of paths, but refuses the script that
+  Cloudflare adds to a page to show the email addresses it has hidden there: people read "[email protected]" instead.
+- **Error pages have the policy too.** Rails adds it further in than where it catches errors, so `exceptions_app` is
+  wrapped in the same middleware.
 - **`base-uri 'none'`**, since another base address would send the import map's relative paths elsewhere.
 - **Styles keep `'unsafe-inline'`**: views use `style` attributes.
 - **No `form-action`**: browsers also apply it to the redirect after a form, and ours lead to Stripe, to Google and to
@@ -23,10 +27,9 @@ over https, which is what an attacker would use.
 ## Consequences
 
 - An inline script needs `nonce: content_security_policy_nonce`, or it doesn't run when its page is loaded in full.
-- The policy backs up the escaping of what users type and never replaces it: Turbo makes the scripts of the HTML it
-  renders anew, and `'strict-dynamic'` lets a running script do that, whatever their nonce.
+- The policy backs up the escaping of what users type and never replaces it: Turbo gives the page's nonce to the
+  scripts of the HTML it renders.
 - An `onclick` attribute or a `javascript:` link does nothing: use a Stimulus controller.
 - Flipper's pages send their own policy, which Rails leaves alone. Doorkeeper's `form_post` page has a script without a
   nonce, so `oauth/authorizations/form_post` replaces it.
-- Firefox 115 and 116 don't load PostHog for a visitor who accepts its cookies after a Turbo visit, as they read the
-  nonce from an element that Turbo has emptied by then.
+- A script from another host needs its path here, and shows as blocked in the browser's console until it has it.

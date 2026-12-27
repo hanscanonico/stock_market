@@ -18,7 +18,8 @@ module StockMarket
     config.i18n.default_locale = :en
     config.i18n.available_locales = [:en, :fr]
 
-    config.exceptions_app = ->(env) { ErrorPages.call(env) }
+    # Rails adds the policy further in than where it catches errors, so their pages need it added here.
+    config.exceptions_app = ActionDispatch::ContentSecurityPolicy::Middleware.new(->(env) { ErrorPages.call(env) })
 
     # ApplicationFormBuilder marks the fields that are refused. Rails would wrap them, and their labels, in a div.
     config.action_view.field_error_proc = ->(field, _) { field }
