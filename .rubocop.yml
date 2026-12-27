@@ -9,12 +9,20 @@ plugins:
   - rubocop-rspec_rails
 
 require:
+  - ./lib/rubocop/cop/rspec/all_after_compact
   - ./lib/rubocop/cop/rspec/no_when_in_it
+  - ./lib/rubocop/cop/rails/english_date_names
   - ./lib/rubocop/cop/rails/job_enqueue_in_loop
   - ./lib/rubocop/cop/rails/job_queue_as
   - ./lib/rubocop/cop/rails/presenter_no_writes
+  - ./lib/rubocop/cop/rails/render_names_format
   - ./lib/rubocop/cop/rails/service_class_suffix
   - ./lib/rubocop/cop/style/comment_block_length
+
+RSpec/AllAfterCompact:
+  Enabled: true
+  Include:
+    - "spec/**/*"
 
 RSpec/NoWhenInIt:
   Enabled: true
@@ -33,6 +41,11 @@ Rails/JobQueueAs:
   Exclude:
     - "app/jobs/application_job.rb"
 
+Rails/EnglishDateNames:
+  Enabled: true
+  Include:
+    - "app/**/*"
+
 Rails/JobEnqueueInLoop:
   Enabled: true
   Include:
@@ -43,6 +56,11 @@ Rails/PresenterNoWrites:
   Enabled: true
   Include:
     - "app/presenters/**/*"
+
+Rails/RenderNamesFormat:
+  Enabled: true
+  Include:
+    - "app/controllers/**/*"
 
 Style/CommentBlockLength:
   Enabled: true

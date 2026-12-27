@@ -20,7 +20,7 @@
         <dt><%= t("admin.assets.edit.last_synced_label") %></dt>
         <dd>
           <% if @asset.last_synced_at.present? %>
-            <%= @asset.last_synced_at.strftime("%B %d, %Y at %I:%M %p") %>
+            <%= l(@asset.last_synced_at, format: t("admin.assets.edit.last_synced_format")) %>
             (<%= t("shared.time_ago", time: time_ago_in_words(@asset.last_synced_at)) %>)
           <% else %>
             <span class="text-muted"><%= t("admin.assets.edit.never_synced") %></span>

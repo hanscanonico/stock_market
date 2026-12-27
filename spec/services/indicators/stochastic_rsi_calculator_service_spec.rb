@@ -36,8 +36,8 @@ RSpec.describe Indicators::StochasticRsiCalculatorService do
         values = build_values(closes)
         result = described_class.call(asset_values: values, period: 14)
 
-        expect(result[:k].compact).to all(be_between(0, 100))
-        expect(result[:d].compact).to all(be_between(0, 100))
+        expect(result[:k].compact).to be_present.and all(be_between(0, 100))
+        expect(result[:d].compact).to be_present.and all(be_between(0, 100))
       end
     end
 
