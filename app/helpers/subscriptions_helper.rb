@@ -34,7 +34,8 @@ module SubscriptionsHelper
   private
 
   def fair_use_mark
-    link_to("*", "#fair_use", class: "pricing-fair-use-mark", aria: { label: t("subscriptions.new.fair_use_mark") })
+    link_to("*", "#fair_use", class: "pricing-fair-use-mark", aria: { label: t("subscriptions.new.fair_use_mark") },
+                              data: { turbo: false })
   end
 
   def plan_mark(mark, meaning, css)

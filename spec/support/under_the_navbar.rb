@@ -2,7 +2,7 @@
 
 # Where an element stands under the bar that stays at the top of the page.
 module UnderTheNavbar
-  # Pages scroll smoothly: read once this one is loaded and has kept still for a tenth of a second.
+  # Read once the page is loaded and has kept still for a tenth of a second: a link to a place in it slides there.
   def at_rest(script)
     page.evaluate_async_script(<<~JS)
       const done = arguments[0]
@@ -14,6 +14,21 @@ module UnderTheNavbar
         clearInterval(timer)
         done(#{script})
       }, 20)
+    JS
+  end
+
+  # Every place that the page stands at in the two seconds after +script+.
+  def places_on_the_way(script)
+    page.evaluate_async_script(<<~JS)
+      const done = arguments[0]
+      const places = new Set()
+      const until = performance.now() + 2000
+      const look = () => {
+        places.add(Math.round(window.scrollY))
+        performance.now() < until ? requestAnimationFrame(look) : done([...places])
+      }
+      #{script}
+      look()
     JS
   end
 

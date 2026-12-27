@@ -1,5 +1,9 @@
-html {
-  scroll-behavior: smooth;
+/* application.js marks a click on a link to a place in the same page. Turbo marks each page change, which must not
+ * slide: it scrolls too. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-slides]:not([data-turbo-visit-direction]) {
+    scroll-behavior: smooth;
+  }
 }
 
 .site-body {

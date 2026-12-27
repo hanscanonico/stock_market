@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Scrolling to results", :js do
+  include UnderTheNavbar
+
   let!(:stock) { create(:stock, symbol: "AAPL", name: "Apple Inc.") }
   let!(:other_stock) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.") }
 
@@ -129,6 +131,18 @@ RSpec.describe "Scrolling to results", :js do
 
         expect(page).to have_css(".simulation-outcome")
         expect(scroll_position).to be_within(1).of(left_at)
+      end
+    end
+
+    context "with less motion asked for" do
+      include_context "with less motion asked for"
+
+      it "jumps to a new calculation", :aggregate_failures do
+        page.execute_script("window.scrollTo({ top: 0, behavior: 'instant' })")
+        places = places_on_the_way("document.querySelector('.simulator form').requestSubmit()")
+
+        expect(places.size).to eq(2)
+        expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
       end
     end
 
