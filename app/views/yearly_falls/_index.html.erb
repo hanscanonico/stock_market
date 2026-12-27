@@ -9,6 +9,7 @@
   <% end %>
 </ul>
 <% if index.recent_years.any? %>
+  <%= render "shared/column_chart", chart: index.chart, **yearly_falls_chart_words(index) %>
   <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("yearly_falls.table", name: index.name) %>">
     <table class="period-table period-table-compact">
       <thead>

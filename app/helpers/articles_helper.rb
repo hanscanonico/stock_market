@@ -44,7 +44,7 @@ module ArticlesHelper
 
   # As many more decimals as a small gap needs: "0.0% below" would say there is none.
   def article_gap(value, signed: true, precision: 1)
-    precision = (precision..).find { |digits| !value.round(digits).zero? } unless value.zero?
+    precision = (precision..).find { |digits| !value.round(digits).zero? } unless value.to_f.zero?
     article_percent(value, signed: signed, precision: precision)
   end
 

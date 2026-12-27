@@ -17,7 +17,7 @@ RSpec.describe "Worst fall of each year" do
   end
 
   def changes = all("[id^=study_now_]").map { |now| now.text.squish }
-  def summaries = all("h2 ~ ul:has(+ [aria-label])").map { |list| list.all("li").map { |item| item.text.squish } }
+  def summaries = all("h2 ~ ul:has(+ figure)").map { |list| list.all("li").map { |item| item.text.squish } }
 
   context "without JavaScript" do
     before { driven_by(:rack_test) }
@@ -87,6 +87,19 @@ RSpec.describe "Worst fall of each year" do
     end
   end
 
+  it "draws the change of each year with its worst fall, and names the decades", :aggregate_failures, :js do
+    years = (1999..2025).index_with { |_year| [100] }
+    seed("^GSPC", **years, 2009 => [100, 60, 80], 2010 => [80, 72, 120], 2026 => [130, 99, 105.6])
+    accept_cookie_consent
+    visit "/intra-year-declines"
+
+    expect(find(".column-chart-names").text.split).to eq(%w[2000 2010 2020])
+    find(".chart-reader-slider", visible: :all).send_keys(:right)
+    expect(page).to have_css(".chart-reading", text: "2026* · year's change +5.6% · worst fall within the year −23.8%")
+    find(".chart-reader-slider", visible: :all).send_keys(*([:left] * 16))
+    expect(page).to have_css(".chart-reading", text: "2010 · year's change +50.0% · worst fall within the year −10.0%")
+  end
+
   context "on a 320 px screen", :js do
     before { accept_cookie_consent }
     after { clear_emulated_width }
@@ -96,9 +109,19 @@ RSpec.describe "Worst fall of each year" do
       emulate_width(320)
       visit "/fr/intra-year-declines"
 
-      expect(page).to have_css(".period-table-container")
+      expect(page).to have_css(".period-table-container").and have_css(".column-chart")
       wide = "[...document.querySelectorAll('html, .period-table-container')].filter((e) => e.scrollWidth > e.clientWidth).length"
       expect(page.evaluate_script(wide)).to eq(0)
+    end
+
+    it "names every other decade of a long history to a reader of larger text", :aggregate_failures do
+      seed("^GSPC", **(1957..2026).index_with { |_year| [100, 120] })
+      emulate_width(320)
+      visit "/intra-year-declines"
+      expect(find(".column-chart-names").text.split).to eq(%w[1960 1970 1980 1990 2000 2010 2020])
+
+      page.execute_script("document.documentElement.style.fontSize = '125%'")
+      expect(find(".column-chart-names").text.split).to eq(%w[1960 1980 2000 2020])
     end
   end
 end

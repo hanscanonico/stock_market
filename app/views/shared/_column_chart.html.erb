@@ -32,8 +32,8 @@
       </svg>
     <% end %>
     <div class="column-chart-names" aria-hidden="true">
-      <% short_names.each do |name| %>
-        <span><%= name %></span>
+      <% column_chart_names(chart, short_names).each do |name, across| %>
+        <span style="--across: <%= across %>%"><%= name %></span>
       <% end %>
     </div>
   </div>

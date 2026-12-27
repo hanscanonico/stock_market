@@ -20,6 +20,11 @@ fr:
     corrections: "L'indice a baissé de %{size} % ou plus au cours de %{count} des %{total} années complètes, et %{higher} de ces années ont quand même fini en hausse."
     usual: "La plus forte baisse a atteint %{median} ou plus une année sur deux. La moyenne est de %{average}."
     calmest_and_hardest: "L'année complète la plus calme est %{calm_year} (%{calm}), la plus dure %{hard_year} (%{hard})."
+    chart:
+      title: "Variation de chaque année et plus forte baisse en cours d'année"
+      label: "%{name} : variation de chaque année et plus forte baisse en cours d'année"
+      change: "variation sur l'année"
+      fall: "plus forte baisse en cours d'année"
     table: "%{name} : plus forte baisse et variation de chaque année"
     columns:
       year: "Année"

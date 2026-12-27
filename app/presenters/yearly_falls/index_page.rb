@@ -18,6 +18,9 @@ module YearlyFalls
       # The history starts during its first year.
       def recent_years = result.years.except(result.first_date.year).sort.reverse
       def full_years = recent_years.to_h.except(last_date.year)
+      # The oldest first.
+      def drawn_years = recent_years.reverse
+      def chart = Charts::Columns.new(drawn_years.map { |_, year| [year.change, year.fall] })
       def corrections = full_years.values.select { |year| year.fall <= -CORRECTION }
       def corrections_ended_higher = corrections.count { |year| year.change.positive? }
       def average_fall = falls.sum / falls.size
