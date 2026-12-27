@@ -5,6 +5,7 @@
 - Run App: `bin/dev`
 - Tests: `bundle exec rspec` (or `bin/rspec` — bare `rspec` activates the wrong json gem and fails to boot)
 - Single spec: `bundle exec rspec spec/path/to_spec.rb:42`
+- Everything CI checks, in one run: `TEST_ENV_NUMBER=<n> bin/gate`, with a number no other session uses. It waits while another worktree's gate runs, so never start several full suites by hand. `CLOCK_AT=<date or time>` runs the specs alone, as if on that date
 - Linting: `bundle exec rubocop -A`
 - Security scan: `bundle exec brakeman`
 - Translations: `bundle exec i18n-tasks missing` (every key in `en` and `fr`)

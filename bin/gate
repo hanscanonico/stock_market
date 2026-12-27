@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Runs what CI runs, one gate at a time on this machine whichever worktree starts it.
+# Usage: TEST_ENV_NUMBER=<n> bin/gate, or with CLOCK_AT=<date> for the specs alone, as if on that date.
+set -uo pipefail
+cd "$(dirname "$0")/.." || exit 2
+
+if [[ ! "${TEST_ENV_NUMBER:-}" =~ ^[0-9]{1,4}$ ]]; then
+  echo "Set TEST_ENV_NUMBER to a number no other session uses, 1 to 4 digits." >&2
+  exit 2
+fi
+
+lock="$(git rev-parse --path-format=absolute --git-common-dir)/gate.lock"
+exec 9>> "$lock"
+if command -v lockf > /dev/null; then take=(lockf -s -t); else take=(flock -w); fi
+if ! "${take[@]}" 0 9; then
+  echo "Waiting for the gate of $(cat "$lock.holder" 2> /dev/null)"
+  "${take[@]}" 86400 9 || exit 1
+fi
+echo "$PWD, started at $(date '+%H:%M')" | tee "$lock.holder"
+
+logs=tmp/gate
+mkdir -p "$logs"
+rm -f "$logs"/*
+export RAILS_ENV=test COVERAGE=false
+unset DATABASE_URL
+
+# The files that open a browser are dealt first, so that each part gets its share of the slow ones.
+{
+  find spec/system spec/features -name '*_spec.rb' | sort
+  find spec -name '*_spec.rb' -not -path 'spec/system/*' -not -path 'spec/features/*' | sort
+} | awk -v logs="$logs" '{ print > (logs "/part" (NR % 3 + 1) ".txt") }'
+
+for part in 1 2 3; do
+  if ! TEST_ENV_NUMBER="$TEST_ENV_NUMBER$part" bin/rails db:test:prepare >> "$logs/prepare.log" 2>&1; then
+    echo "The test databases could not be prepared:"
+    tail -20 "$logs/prepare.log"
+    exit 1
+  fi
+done
+
+names=()
+pids=()
+# rspec closes its browsers as it ends. One that hangs is killed after them, as they would outlive it.
+stop() {
+  trap '' INT TERM HUP
+  echo "Stopping."
+  kill -TERM "${pids[@]}" 2> /dev/null
+  for _ in {1..20}; do
+    kill -0 "${pids[@]}" 2> /dev/null || break
+    sleep 0.5
+  done
+  for pid in "${pids[@]}"; do
+    kill -0 "$pid" 2> /dev/null || continue
+    drivers=$(pgrep -P "$pid" | paste -sd, -)
+    [[ -n "$drivers" ]] && pkill -KILL -P "$drivers"
+    pkill -KILL -P "$pid"
+    kill -KILL "$pid"
+  done
+  exit 130
+}
+start() {
+  local name=$1
+  shift
+  "$@" > "$logs/$name.log" 2>&1 9>&- &
+  names+=("$name")
+  pids+=($!)
+}
+
+trap stop INT TERM HUP
+rspec=(bundle exec rspec)
+[[ -n "${CLOCK_AT:-}" ]] && rspec+=(-r ./spec/clock_at.rb)
+for part in 1 2 3; do
+  # shellcheck disable=SC2046
+  start "rspec$part" env TEST_ENV_NUMBER="$TEST_ENV_NUMBER$part" "${rspec[@]}" $(cat "$logs/part$part.txt")
+done
+
+if [[ -z "${CLOCK_AT:-}" ]]; then
+  start rubocop bin/rubocop
+  start erb_lint bin/erb_lint --lint-all
+  start comment_lint bin/comment_lint
+  start i18n bundle exec i18n-tasks missing
+  start zeitwerk env TEST_ENV_NUMBER="${TEST_ENV_NUMBER}1" bin/rails zeitwerk:check
+  start brakeman bin/brakeman -q --no-pager
+  start importmap bin/importmap audit
+  start vendor_js ruby bin/vendor_js check
+  start constraints env TEST_ENV_NUMBER="${TEST_ENV_NUMBER}1" bundle exec database_consistency -c .database_consistency.todo.yml
+  command -v actionlint > /dev/null && start actionlint actionlint
+fi
+
+failed=0
+for i in "${!pids[@]}"; do
+  if wait "${pids[$i]}"; then result=ok; else result=FAILED; failed=1; fi
+  echo "$result ${names[$i]} $(grep -hE '^[0-9]+ examples?,|files inspected' "$logs/${names[$i]}.log" | tail -1)"
+done
+
+grep -h '^rspec ./' "$logs"/rspec?.log | cut -c1-220
+[[ $failed -eq 0 ]] || echo "Logs: $PWD/$logs/<name>.log"
+exit $failed
