@@ -24,7 +24,7 @@
       <% if current_user.pro_ends_on %>
         <p><%= t("devise.registrations.edit.subscription_ends", date: l(current_user.pro_ends_on, format: :long)) %></p>
       <% end %>
-      <%= render "devise/registrations/billing_button" %>
+      <%= render "devise/registrations/billing_button" if current_user.stripe_customer_id? %>
     <% else %>
       <% if pro_trial_ends_on %>
         <p><%= t("pro_trials.account", date: pro_trial_ends_on) %></p>
