@@ -1,0 +1,33 @@
+fr:
+  overnight_returns:
+    nav: "Gains de nuit et en séance"
+    seo:
+      title: "Le day trading rapporte-t-il ? Gains de nuit et en séance"
+      description: "Ce que le CAC 40, le S&P 500 et le Nasdaq 100 ont gagné la nuit, entre la clôture et l'ouverture suivante, et en séance, année par année."
+    llms_txt:
+      title: "Gains de nuit et en séance du CAC 40, du S&P 500 et du Nasdaq 100, année par année"
+      description: "Ce que chaque marché a gagné entre la clôture et l'ouverture suivante, puis entre l'ouverture et la clôture, chaque année et depuis le début."
+    title: "Ce que la bourse gagne la nuit et en séance, année par année"
+    intro: "La variation d'une journée a deux parties : la nuit, de la dernière clôture à l'ouverture, et la séance, de l'ouverture à la clôture. Voici ce que chacune a rapporté sur le CAC 40, le S&P 500 et le Nasdaq 100. Tout est recalculé après chaque séance."
+    day_trading:
+      title: "Le day trading rapporte-t-il ?"
+      market_html: "Un day trader achète et revend au cours d'une même séance. Acheter le %{name} à chaque ouverture et le revendre à chaque clôture depuis le %{date} aurait transformé %{stake} en <strong>%{session}</strong> avant frais, et en <strong>%{after_costs}</strong> avec des frais de %{cost} par ordre."
+      study_link: "Une étude"
+      study_html: "Un day trader choisit ses moments et peut parier sur une baisse : ses résultats diffèrent donc de ceux-ci. Mais peu y gagnent. %{link} (en anglais) a suivi tous ceux qui se sont lancés dans le day trading de contrats à terme sur actions au Brésil entre 2013 et 2015 : 97 % de ceux qui ont continué au moins 300 jours ont perdu de l'argent."
+    this_year_html: "En %{year}, au %{date} : <strong>%{night}</strong> la nuit et <strong>%{session}</strong> en séance."
+    total_html: "Depuis le %{date}, %{stake} investis seulement la nuit sont devenus <strong>%{night}</strong>, et %{stake} investis seulement en séance <strong>%{session}</strong>. Investis en permanence : %{whole}."
+    night_years: "La nuit a fait mieux que la séance dans %{ahead} des %{total} années complètes."
+    rising: "%{nights} des nuits et %{sessions} des séances ont fini en hausse."
+    table: "%{name} : gains de nuit et en séance par année"
+    columns:
+      year: "Année"
+      night: "Nuit"
+      session: "Séance"
+      whole: "Les deux"
+    reading:
+      title: "Bien lire ces chiffres"
+      parts: "La nuit comprend les week-ends et les jours fériés, quand les nouvelles tombent alors que le marché est fermé. Les deux parties se multiplient : une nuit à +10 % et une séance à +10 % font +21 %, et non +20 %."
+      dividends: "SPY et QQQ comprennent leurs dividendes. Ceux-ci comptent dans la nuit, car un fonds ouvre sans le dividende qu'il va verser. Le CAC 40 est l'indice lui-même, sans dividendes."
+      funds: "SPY et QQQ sont des fonds qui suivent le S&P 500 et le Nasdaq 100. Nous prenons SPY parce que l'ouverture publiée pour l'indice S&P 500 a répété la dernière clôture pendant des décennies, ce qui cache la nuit."
+      cac40: "Le CAC 40 est compté depuis la fin de 2001 : avant, les ouvertures que nous avons pour l'indice ne concordent pas avec celles de ses actions. Il manque aussi à notre historique quelques séances autour de la fin de 2010, 2012 et 2015. Leurs variations sont comptées, mais pas toujours dans la bonne partie."
+      costs: "Les tableaux ne comptent pas les frais de courtage, et ici ils changent tout. N'être investi que la nuit, ou qu'en séance, demande environ 500 ordres par an : à %{cost} chacun, ils prennent environ 5 % de la somme chaque année."

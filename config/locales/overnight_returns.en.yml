@@ -1,0 +1,33 @@
+en:
+  overnight_returns:
+    nav: "Overnight and session returns"
+    seo:
+      title: "Does Day Trading Pay? Overnight vs Intraday Returns by Year"
+      description: "What SPY gained overnight, from one close to the next open, and during the session, in each year since 1994. QQQ since 2000, the CAC 40 since 2002."
+    llms_txt:
+      title: "Overnight and session returns of the S&P 500, the Nasdaq 100 and the CAC 40, by year"
+      description: "What each market gained between the close and the next open, and between the open and the close, in each year and since the start."
+    title: "What the stock market gains overnight and during the session, year by year"
+    intro: "A day's change has two parts: the night, from the last close to the open, and the session, from the open to the close. Here is what each one gained in the S&P 500, the Nasdaq 100 and the CAC 40. Everything is counted again after each session."
+    day_trading:
+      title: "Does day trading pay?"
+      market_html: "A day trader buys and sells within the same session. Buying the %{name} at every open and selling it at every close since %{date} would have turned %{stake} into <strong>%{session}</strong> before costs, and into <strong>%{after_costs}</strong> with costs of %{cost} an order."
+      study_link: "a study"
+      study_html: "Day traders choose their moments and can bet on a fall, so their results differ from this. But few make money: %{link} followed everyone who began day trading equity futures in Brazil from 2013 to 2015, and 97% of those who kept at it for at least 300 days lost money."
+    this_year_html: "In %{year}, up to %{date}: <strong>%{night}</strong> overnight and <strong>%{session}</strong> during the session."
+    total_html: "Since %{date}, %{stake} invested only overnight has become <strong>%{night}</strong>, and %{stake} invested only during the session <strong>%{session}</strong>. Invested all the time: %{whole}."
+    night_years: "The night did better than the session in %{ahead} of %{total} full years."
+    rising: "%{nights} of nights and %{sessions} of sessions ended higher."
+    table: "%{name}: overnight and session returns by year"
+    columns:
+      year: "Year"
+      night: "Night"
+      session: "Session"
+      whole: "Both"
+    reading:
+      title: "How to read these figures"
+      parts: "The night includes weekends and holidays, when news comes out while the market is closed. The two parts multiply: a night of +10% and a session of +10% make +21%, not +20%."
+      dividends: "SPY and QQQ include their dividends. They count in the night, because a fund opens without the dividend it is about to pay. The CAC 40 is the index itself, without dividends."
+      funds: "SPY and QQQ are funds that follow the S&P 500 and the Nasdaq 100. We use SPY because the open published for the S&P 500 index repeated the last close for decades, which hides the night."
+      cac40: "The CAC 40 is counted from the end of 2001: before that, the opens we have for the index don't match those of its shares. Our history also lacks a few sessions around the end of 2010, 2012 and 2015. Their changes are counted, but not always in the right part."
+      costs: "The tables leave out trading costs, and they change everything here. Holding only overnight, or only during the session, takes about 500 orders a year: at %{cost} each, they take about 5% of the money every year."

@@ -23,6 +23,7 @@ module Sitemaps
       "/returns-by-quarter" => [Quarters::IndexPage, "daily"],
       "/sell-in-may" => [HalfYears::IndexPage, "daily"],
       "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
+      "/overnight-returns" => [OvernightReturns::IndexPage, "daily"],
       "/turn-of-the-month" => [MonthTurns::IndexPage, "daily"],
       "/next-year-returns" => [NextYears::IndexPage, "daily"],
       "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],

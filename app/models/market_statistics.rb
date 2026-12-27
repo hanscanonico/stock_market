@@ -31,6 +31,7 @@ module MarketStatistics
       "/returns-by-quarter" => "quarters",
       "/sell-in-may" => "half_years",
       "/returns-by-weekday" => "weekdays",
+      "/overnight-returns" => "overnight_returns",
       "/turn-of-the-month" => "month_turns",
       "/january-barometer" => "january_barometers",
       "/january-effect" => "january_effects"
