@@ -141,13 +141,12 @@ export default class extends Controller {
     window.__posthogLoaded = true
   }
 
-  // Keep the property in sync with PosthogSettings::INTERNAL_USER_PROPERTY.
   #identify(posthog) {
     const userId = document.querySelector('meta[name="posthog-user-id"]')?.content
     if (!userId) return
 
-    const internal = document.querySelector('meta[name="posthog-internal-user"]')?.content === "true"
-    posthog?.identify(userId, internal ? { $internal_or_test_user: true } : undefined)
+    const person = document.querySelector('meta[name="posthog-person"]').content
+    posthog?.identify(userId, JSON.parse(person))
   }
 
   #captureTurboVisits(posthog) {

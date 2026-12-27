@@ -21,9 +21,7 @@
       <meta name="posthog-host" content="<%= PosthogSettings.host %>">
       <% if user_signed_in? %>
         <meta name="posthog-user-id" content="<%= current_user.id %>">
-        <% if PosthogSettings.internal_user?(current_user) %>
-          <meta name="posthog-internal-user" content="true">
-        <% end %>
+        <meta name="posthog-person" content="<%= PosthogSettings.person_properties(current_user).to_json %>">
       <% end %>
     <% end %>
     <%= yield :head %>

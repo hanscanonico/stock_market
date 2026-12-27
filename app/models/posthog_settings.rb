@@ -7,12 +7,13 @@ module PosthogSettings
   INTERNAL_USER_PROPERTY = "$internal_or_test_user"
 
   def self.internal_user?(user)
-    user.admin?
+    user.admin? || user.internal?
   end
 
-  # Never sets false: that would untag test accounts marked internal by hand in PostHog.
+  # PostHog titles a person with "name"; an email there would be personal data it has no need for.
   def self.person_properties(user)
-    internal_user?(user) ? { INTERNAL_USER_PROPERTY => true } : {}
+    internal = internal_user?(user)
+    { INTERNAL_USER_PROPERTY => internal, "name" => "#{internal ? 'Internal' : 'User'} #{user.id}" }
   end
 
   def self.key

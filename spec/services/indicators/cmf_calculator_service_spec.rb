@@ -33,7 +33,7 @@ RSpec.describe Indicators::CmfCalculatorService do
         values = build_values(closes.map { |c| uniform_bar(c) })
         result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
-        expect(result.compact).to all(be_between(-1.0, 1.0))
+        expect(result.compact).to be_present.and all(be_between(-1.0, 1.0))
       end
 
       it "returns nil before period bars are available" do

@@ -48,6 +48,20 @@ RSpec.describe "Admin users", :js do
     end
   end
 
+  context "with one of our own accounts" do
+    it "marks it as internal from the PostHog dropdown" do
+      ours = create(:user, email: "ours@example.com")
+      visit admin_users_path
+
+      within("#user_row_#{ours.id}") do
+        select I18n.t("admin.users.analytics.internal"), from: "user[internal]"
+      end
+
+      expect(page).to have_css(".toast-success", text: I18n.t("flash.admin.user_updated", email: "ours@example.com"))
+      expect(ours.reload).to be_internal
+    end
+  end
+
   context "with a user on a live subscription" do
     it "keeps the row and explains why" do
       subscriber = create(:user, :with_stripe, email: "payer@example.com")

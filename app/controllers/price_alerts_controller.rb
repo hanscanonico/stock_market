@@ -33,7 +33,7 @@ class PriceAlertsController < ApplicationController
       redirect_to indicator_alerts_path, notice: waiting_notice
     else
       @list = chosen_asset
-      render :new, status: :unprocessable_content
+      render :new, status: :unprocessable_content, formats: :html
     end
   end
 
@@ -44,7 +44,7 @@ class PriceAlertsController < ApplicationController
     return redirect_to(indicator_alerts_path, notice: changed_notice, status: :see_other) if changed
 
     @list = chosen_asset
-    render :edit, status: :unprocessable_content
+    render :edit, status: :unprocessable_content, formats: :html
   end
 
   def destroy

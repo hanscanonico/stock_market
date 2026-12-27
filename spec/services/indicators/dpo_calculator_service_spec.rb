@@ -29,7 +29,7 @@ RSpec.describe Indicators::DpoCalculatorService do
         values = build_values([100.0] * 50)
         result = described_class.call(asset_values: values, period: 20).fetch(:value)
 
-        expect(result.compact.all? { |v| v.abs < 0.0001 }).to be true
+        expect(result.compact).to be_present.and all(be_within(0.0001).of(0.0))
       end
     end
   end

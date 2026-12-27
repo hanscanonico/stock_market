@@ -48,7 +48,7 @@ RSpec.describe Indicators::ChaikinVolatilityCalculatorService do
         result = described_class.call(asset_values: values, warmup_values: [],
                                       params: { period: 10, smooth: 10 }).fetch(:value)
 
-        expect(result.compact).to all(be_within(0.0001).of(0.0))
+        expect(result.compact).to be_present.and all(be_within(0.0001).of(0.0))
       end
     end
 

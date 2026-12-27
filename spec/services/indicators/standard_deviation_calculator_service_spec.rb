@@ -45,7 +45,7 @@ RSpec.describe Indicators::StandardDeviationCalculatorService do
         values = build_values(Array.new(10, 100.0))
         result = described_class.call(asset_values: values, period: 5).fetch(:value)
 
-        expect(result.compact).to all(be_within(0.0001).of(0.0))
+        expect(result.compact).to be_present.and all(be_within(0.0001).of(0.0))
       end
 
       it "returns a positive value for a varying series" do

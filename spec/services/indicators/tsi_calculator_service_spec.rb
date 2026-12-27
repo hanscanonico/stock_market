@@ -43,7 +43,7 @@ RSpec.describe Indicators::TsiCalculatorService do
         values = build_values(Array.new(80) { |i| 100.0 + i })
         result = described_class.call(asset_values: values).fetch(:value)
 
-        expect(result.compact.all? { |v| v.between?(-100.0, 100.0) }).to be true
+        expect(result.compact).to be_present.and all(be_between(-100.0, 100.0))
       end
     end
   end

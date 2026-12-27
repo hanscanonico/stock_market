@@ -29,7 +29,7 @@ RSpec.describe Indicators::UltimateOscillatorCalculatorService do
       it "produces values within [0, 100]" do
         result = described_class.call(asset_values: build_values(rows)).fetch(:value)
 
-        expect(result.compact.all? { |v| v.between?(0.0, 100.0) }).to be true
+        expect(result.compact).to be_present.and all(be_between(0.0, 100.0))
       end
     end
   end

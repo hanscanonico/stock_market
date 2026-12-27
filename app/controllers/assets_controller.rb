@@ -39,7 +39,7 @@ class AssetsController < ApplicationController
     selection = indicator_selection(config)
     datasets = window.indicator_datasets(config, **selection)
     response.headers["X-Robots-Tag"] = "noindex"
-    render partial: "indicator_settings", layout: false,
+    render partial: "indicator_settings", layout: false, formats: :html,
            locals: { asset: window.asset, config: config, datasets: datasets, **selection }
   end
 
