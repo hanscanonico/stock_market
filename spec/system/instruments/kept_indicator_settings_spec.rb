@@ -48,7 +48,7 @@ RSpec.describe "Indicator settings a member changes", :js do
       visit instrument_path("AAPL")
       expect(page).to have_field("ichimoku_params[tenkan]", with: "9")
       logout(:user)
-      page.driver.browser.manage.delete_all_cookies
+      forget_session
       fill_in "ichimoku_params[tenkan]", with: "12\t"
 
       expect(page).to have_css("#indicator_ichimoku_settings[src*='tenkan%5D=12']")

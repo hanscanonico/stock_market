@@ -3,13 +3,15 @@
 module PriceChartDatasets
   CHART_JS = 'window.Chart?.getChart(document.querySelector(":is(.chart-body, .arena-chart) canvas"))'
 
-  def price_chart_id
+  def price_chart_id = read_price_chart("chart.id")
+
+  # Waits for the chart, drawn after the page; the array tells a null or false value from no chart.
+  def read_price_chart(script)
     page.document.synchronize do
-      page.evaluate_script("#{CHART_JS}?.id ?? null") || raise(Capybara::ExpectationNotMet, "no price chart yet")
+      read = page.evaluate_script("((chart) => chart && [((chart) => #{script})(chart)])(#{CHART_JS})")
+      read ? read.first : raise(Capybara::ExpectationNotMet, "no price chart yet")
     end
   end
-
-  def read_price_chart(script) = page.evaluate_script("((chart) => #{script})(#{CHART_JS})")
 
   # The date, then a line for each price.
   def under_the_pointer(day)

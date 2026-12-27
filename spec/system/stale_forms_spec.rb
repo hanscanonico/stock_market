@@ -12,8 +12,6 @@ RSpec.describe "A form left open while the session changed", :forgery_protection
     seed_asset_values(create(:stock, symbol: "AAPL"), [Date.new(2024, 3, 1), Date.new(2024, 4, 15)]) { { close: 100.0 } }
   end
 
-  def forget_session = page.driver.browser.manage.delete_cookie(Rails.application.config.session_options[:key])
-
   it "keeps what was typed, and goes through at the next try", :aggregate_failures do
     visit new_user_session_path
     fill_in "Email", with: member.email
