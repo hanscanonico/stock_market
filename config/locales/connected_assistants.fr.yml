@@ -3,7 +3,7 @@ fr:
     nav: "Assistants IA"
     seo:
       title: "Les cours de bourse dans Claude, ChatGPT et les autres assistants IA"
-      description: "Connectez Claude, ChatGPT, Codex, Cursor ou un autre assistant à VantageLedger par MCP : cours, indicateurs, screeners, favoris et alertes. Gratuit pour commencer."
+      description: "Connectez Claude, ChatGPT, Codex, Cursor ou un autre assistant à VantageLedger par MCP : cours, indicateurs, screeners, alertes, simulations et backtests. Gratuit pour commencer."
   connected_assistants:
     title: "Assistants connectés"
     none: "Aucun pour l'instant."
@@ -13,9 +13,9 @@ fr:
     confirm: "Déconnecter %{name} ? Il cessera aussitôt de fonctionner."
     disconnected: "%{name} est déconnecté."
   assistant_rights:
-    read: "Il peut lire les cours, les indicateurs, vos favoris et vos alertes de prix."
-    write: "Il peut modifier vos favoris et créer des alertes de prix."
-    never: "Il ne peut ni supprimer une alerte, ni modifier votre compte, ni voir votre adresse e-mail."
+    read: "Il peut lire les cours et les indicateurs, ainsi que vos favoris, vos alertes, vos screeners enregistrés, vos agents de l'Arena et vos backtests."
+    write: "Il peut modifier vos favoris, créer des alertes, des screeners enregistrés et des agents de l'Arena, et lancer des backtests."
+    never: "Il ne peut ni supprimer une alerte, un screener enregistré ou un agent, ni modifier votre compte, ni voir votre adresse e-mail."
   assistant_consent:
     title:
       known: "Connecter %{name} ?"

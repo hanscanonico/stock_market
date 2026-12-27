@@ -15,8 +15,6 @@ RSpec.describe "The watchlist and the price alerts through MCP" do
     seed_asset_values(apple, [Date.new(2026, 12, 21), Date.new(2026, 12, 22)]) { |_date, index| { close: 340 + index } }
   end
 
-  def ask(tool, **) = answer_to(tool, token: token, **)
-
   describe "the watchlist" do
     it "takes an asset, which the site then shows, and gives it back", :aggregate_failures do
       expect(ask("add_to_watchlist", symbol: "AAPL")).to include("watchlist" => "added", "asset" => a_hash_including("symbol" => "AAPL"))
@@ -74,13 +72,10 @@ RSpec.describe "The watchlist and the price alerts through MCP" do
 
     it "refuses a second active one on the free plan, and creates nothing", :aggregate_failures do
       create(:indicator_alert, user: user, asset: apple)
-      refused = nil
-
-      expect { refused = call_tool("create_price_alert", token: token, symbol: "AAPL", price: 300) }.not_to change(PriceAlert, :count)
-      expect(refused["isError"]).to be(true)
-      expect(refused["content"].sole["text"])
-        .to eq("No alert was created: the free plan has 1 active alert, on a price or an indicator, and it is in use. Pause or " \
-               "delete it at http://www.example.com/indicator_alerts. Pro has no limit: http://www.example.com/pricing")
+      expect(refusal_of("create_price_alert", symbol: "AAPL", price: 300))
+        .to eq("No alert was created: the free plan has 1 active alert, on a price or an indicator, and there is no room left. " \
+               "Pause or delete one at http://www.example.com/indicator_alerts. Pro has no limit: http://www.example.com/pricing")
+      expect(PriceAlert.count).to eq(0)
     end
 
     it "leads a French user to the pages in French, and to those with one address" do
@@ -100,9 +95,7 @@ RSpec.describe "The watchlist and the price alerts through MCP" do
     end
 
     it "says why a price can't be waited for", :aggregate_failures do
-      refused = call_tool("create_price_alert", token: token, symbol: "AAPL", price: 341)
-      expect(refused["isError"]).to be(true)
-      expect(refused["content"].sole["text"]).to start_with("No alert was created: ")
+      expect(refusal_of("create_price_alert", symbol: "AAPL", price: 341)).to start_with("No alert was created: ")
 
       expect(call_tool("create_price_alert", token: token, symbol: "AAPL", price: -5)["isError"]).to be(true)
       expect(PriceAlert.count).to eq(0)

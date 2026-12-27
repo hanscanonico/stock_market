@@ -4,11 +4,14 @@ module Assistant
   # What an AI assistant finds at /mcp on behalf of one user (ADR 0035).
   module Server
     TOOLS = [SearchAssets, GetAsset, GetPriceHistory, GetIndicators, CompareAssets, RunScreener, GetWatchlist,
-             AddToWatchlist, RemoveFromWatchlist, ListPriceAlerts, CreatePriceAlert].freeze
+             AddToWatchlist, RemoveFromWatchlist, ListPriceAlerts, CreatePriceAlert, ListIndicatorAlerts,
+             CreateIndicatorAlert, ListSavedScreeners, CreateSavedScreener, RunSimulation, GetArenaStandings,
+             ListArenaAgents, CreateArenaAgent, ListBacktests, RunBacktest].freeze
 
     INSTRUCTIONS = <<~TEXT
       VantageLedger holds daily prices, technical indicators and performance of stocks, ETFs, indexes, currencies,
-      cryptocurrencies, commodities and interest rates, and the watchlist and price alerts of the user you act for.
+      cryptocurrencies, commodities and interest rates, and the watchlist, alerts, saved screens, trading agents and
+      backtests of the user you act for. Agents and backtests trade fake money, in what the site calls the Alpha Arena.
       Assets are named by symbol: use search_assets to find one. Say the date or time that comes with each figure.
       The figures are information, not investment advice.
     TEXT

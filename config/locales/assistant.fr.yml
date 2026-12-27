@@ -14,12 +14,24 @@ fr:
     period_out_of_range: "%{indicator} prend une période de %{min} à %{max}."
     too_young: "Pas assez d'historique"
     empty_watchlist: "Il n'y a aucun favori."
-    metrics: "%{indicator} donne plusieurs valeurs. Choisissez parmi : %{outputs}."
+    metrics: "La valeur « output » de %{indicator} est à choisir parmi : %{outputs}."
+    unread_settings: "%{strategy} n'utilise pas %{unread}. Ses réglages : %{read}."
     only_first: "Seuls les %{count} premiers sont donnés."
     no_alert: "Aucune alerte n'a été créée : %{reason}"
+    not_saved: "Rien n'a été enregistré : %{reason}"
+    no_agent: "Aucun agent n'a été créé : %{reason}"
+    no_backtest: "Aucun backtest n'a été lancé : %{reason}"
     limits:
+      arena_agents:
+        one: "Aucun agent n'a été créé : le plan gratuit comprend %{count} agent de l'Arena, et il n'y a plus de place. Supprimez-en un sur %{page}. Avec Pro, ils sont illimités : %{url}"
+        other: "Aucun agent n'a été créé : le plan gratuit comprend %{count} agents de l'Arena, et il n'y a plus de place. Supprimez-en un sur %{page}. Avec Pro, ils sont illimités : %{url}"
+      public_agents: "Aucun agent n'a été créé : il faut Pro (%{url}) pour qu'un agent figure au classement public. Sans public_round, il est privé."
+      backtests: "Aucun backtest n'a été lancé : vous avez utilisé les %{count} backtests que le plan gratuit permet en 24 heures, sur le site et depuis vos assistants. Chacun compte pendant 24 heures. Avec Pro, ils sont illimités : %{url}"
+      saved_screeners:
+        one: "Rien n'a été enregistré : le plan gratuit comprend %{count} screener enregistré, et il n'y a plus de place. Supprimez-en un sur %{page}. Avec Pro, ils sont illimités : %{url}"
+        other: "Rien n'a été enregistré : le plan gratuit comprend %{count} screeners enregistrés, et il n'y a plus de place. Supprimez-en un sur %{page}. Avec Pro, ils sont illimités : %{url}"
       scans: "Vous avez utilisé les %{limit} scans par jour du plan gratuit, communs au site et à vos assistants. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
       alerts:
-        one: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alerte active, sur un prix ou un indicateur, et elle est utilisée. Mettez-la en pause ou supprimez-la sur %{alerts}. Avec Pro, elles sont illimitées : %{url}"
-        other: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alertes actives, sur des prix ou des indicateurs, et elles sont utilisées. Mettez-en une en pause ou supprimez-la sur %{alerts}. Avec Pro, elles sont illimitées : %{url}"
+        one: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alerte active, sur un prix ou un indicateur, et il n'y a plus de place. Mettez-en une en pause ou supprimez-la sur %{page}. Avec Pro, elles sont illimitées : %{url}"
+        other: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alertes actives, sur des prix ou des indicateurs, et il n'y a plus de place. Mettez-en une en pause ou supprimez-la sur %{page}. Avec Pro, elles sont illimitées : %{url}"
       calls: "Vous avez utilisé les %{limit} appels par jour du plan gratuit. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"

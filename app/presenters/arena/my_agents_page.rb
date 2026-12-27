@@ -43,7 +43,13 @@ module Arena
 
     private
 
-    def rounds = @rounds ||= agents.index_with(&:current_round)
+    def rounds
+      @rounds ||= begin
+        open = Round.where(arena_agent_id: agents.map(&:id), status: "open").index_by(&:arena_agent_id)
+        agents.index_with { |agent| open[agent.id] }
+      end
+    end
+
     def last_turns = @last_turns ||= Standing.of(rounds.values.compact)
 
     def row_for(agent, standing)

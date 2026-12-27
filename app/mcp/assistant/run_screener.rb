@@ -2,23 +2,16 @@
 
 module Assistant
   class RunScreener < Tool
+    include Condition
+
     MOST = 50
-    PERIOD = { type: "integer", description: "In days, for indicators that take one" }.freeze
-    OUTPUT = { type: "string", description: "Which value, for indicators with several, such as signal for macd" }.freeze
 
     tool_name "run_screener"
     title "Find assets by an indicator"
     description "Finds the assets whose indicator meets one condition at the last daily close, against a threshold " \
                 "or another indicator: RSI 14 below 30, or SMA 50 crossing above SMA 200. The free plan has a few " \
                 "scans a day."
-    takes({
-      indicator: { type: "string", enum: INDICATORS }, period: PERIOD, output: OUTPUT,
-      comparator: { type: "string", enum: IndicatorAlert::COMPARATORS },
-      threshold: { type: "number", description: "The value to compare with, unless compare_indicator is given" },
-      compare_indicator: { type: "string", enum: ["price", *INDICATORS] },
-      compare_period: PERIOD, compare_output: OUTPUT,
-      category: { type: "string", enum: Screeners::AssetScope::CHOICES, description: "Every asset unless given" }
-    }, required: %w[indicator comparator])
+    takes({ **CONDITION, category: CATEGORY }, required: NEEDED)
     annotations(**READS)
 
     def answer(**asked)
@@ -33,25 +26,9 @@ module Assistant
 
     private
 
-    def screen_for(indicator:, comparator:, category: "all", threshold: nil, compare_indicator: nil, **sides)
-      left = operand(indicator, sides[:period], sides[:output])
-      right = operand(compare_indicator, sides[:compare_period], sides[:compare_output])
-      compared = { compare_kind: right[:indicator_kind], compare_period: right[:period],
-                   compare_output: right[:output] }
-      params = { **left, **compared, comparator: comparator, threshold: threshold, category: category }
+    def screen_for(category: "all", **condition)
+      params = { **condition_of(**condition), category: category }
       Screeners::IndexPage.build(params: params, ability: Ability.new(user), user: user)
-    end
-
-    # With the usual period, and the output of an indicator that has only one.
-    def operand(kind, period, output)
-      config = IndicatorConfig::REGISTRY[kind&.to_sym] or return { indicator_kind: kind }
-      outputs = config.alert_outputs.keys
-      output ||= outputs.first if outputs.one?
-      unless outputs.include?(output)
-        raise Refusal, I18n.t("assistant.metrics", indicator: config.abbr, outputs: outputs.join(", "))
-      end
-
-      { indicator_kind: kind, period: (period || config.default_period if config.takes_period?), output: output }
     end
 
     def spend_scan(fingerprint)

@@ -5,8 +5,8 @@ require "rails_helper"
 RSpec.describe "The public page on AI assistants" do
   def main_text = response.parsed_body.at_css("main").text.squish
 
-  { "/ai-assistants" => ["Create a free account", "Calls a day from your AI assistants 50"],
-    "/fr/ai-assistants" => ["Créer un compte gratuit", "Appels par jour de vos assistants IA 50"] }.each do |path, texts|
+  { "/ai-assistants" => ["Create a free account", "Calls a day from your AI assistants 50", "Agents that trade by your rules 1", "Backtests in 24 hours 10", "one backtest at a time"],
+    "/fr/ai-assistants" => ["Créer un compte gratuit", "Appels par jour de vos assistants IA 50", "un backtest à la fois"] }.each do |path, texts|
     it "tells a visitor how to connect the main assistants, and what each plan has, on #{path}", :aggregate_failures do
       get path
 

@@ -2,16 +2,17 @@
 
 module Assistants
   class GuidePage
-    LIMITS = %i[active_alert_limit daily_screener_scan_limit daily_assistant_call_limit].freeze
+    LIMITS = %i[daily_assistant_call_limit active_alert_limit daily_screener_scan_limit saved_screener_limit
+                arena_agent_limit daily_backtest_limit].freeze
 
     def self.build = new
 
     def setup = @setup ||= Setup.new
-    def pace = Entitlement::ASSISTANT_CALLS_PER_MINUTE
+    def limits = LIMITS.map { |rule| pricing.row(rule) }
+    delegate :fair_use, to: :pricing
 
-    def limits
-      pricing = Subscriptions::PricingPage.build
-      LIMITS.map { |rule| pricing.row(rule) }
-    end
+    private
+
+    def pricing = @pricing ||= Subscriptions::PricingPage.build
   end
 end

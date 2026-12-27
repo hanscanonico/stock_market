@@ -1,14 +1,17 @@
 <% set_seo(title: t("ai_assistants.seo.title"), description: t("ai_assistants.seo.description"), canonical: ai_assistants_url) %>
 <div class="container mt-6">
   <h1>VantageLedger dans votre assistant IA</h1>
-  <p class="mt-2 mb-6">Interrogez Claude, ChatGPT ou un autre assistant sur les cours et les indicateurs, et laissez-le compléter vos favoris ou créer une alerte. Il tire ses chiffres de VantageLedger, chacun avec sa date, au lieu de répondre de mémoire.</p>
+  <p class="mt-2 mb-6">Interrogez Claude, ChatGPT ou un autre assistant sur les cours et les indicateurs, et laissez-le compléter vos favoris, créer une alerte ou tester une stratégie. Il tire ses chiffres de VantageLedger, chacun avec sa date, au lieu de répondre de mémoire.</p>
 
   <%= render layout: "shared/section_row", locals: { title: "Ce que vous pouvez demander" } do %>
     <ul class="section-list">
       <li>« Comment Nvidia s'en sort-elle face au S&amp;P 500 cette année ? »</li>
       <li>« Quelles grandes actions américaines ont un RSI sous 30 ? »</li>
       <li>« Ajoute les trois premières à mes favoris. »</li>
-      <li>« Préviens-moi par e-mail si Apple perd encore 5&nbsp;%. »</li>
+      <li>« Préviens-moi par e-mail si Apple perd encore 5&nbsp;%, ou si son RSI passe sous 30. »</li>
+      <li>« Que vaudraient 200&nbsp;$ placés chaque mois dans le S&amp;P 500 depuis 2015 ? »</li>
+      <li>« Teste sur dix ans l'achat de Microsoft quand son RSI est sous 30. »</li>
+      <li>« Fais-en un agent qui l'applique à partir de maintenant, avec de l'argent fictif. »</li>
     </ul>
   <% end %>
 
@@ -58,9 +61,9 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Gratuit et Pro" } do %>
-    <p>Les deux plans permettent de demander les mêmes choses. Vos alertes et vos scans sont décomptés ensemble, qu'ils viennent du site ou d'un assistant :</p>
+    <p>Tous les outils fonctionnent avec les deux plans. Hormis les appels, le site et vos assistants partagent les mêmes limites :</p>
     <%= render "assistant_limits", guide: @guide %>
-    <p id="fair_use">* Dans la limite d'un usage raisonnable : <%= @guide.pace %> appels par minute.</p>
+    <p id="fair_use"><%= t("subscriptions.new.fair_use", **@guide.fair_use) %></p>
     <p><%= paywall_link_to "Comparer les plans" %></p>
   <% end %>
 

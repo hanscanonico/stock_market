@@ -31,7 +31,8 @@ ChatGPT, accept nothing but a sign-in with OAuth.
     it takes effect at the next call.
   - Doorkeeper keeps only hashes of the tokens. Assistants are public clients: PKCE stands in for a secret.
 - **A tool is a thin adapter** (`Assistant::Tool`, in `app/mcp/`) over what the site already does: the same search, prices,
-  indicators, screener, `PriceAlerts::CreateService` and the `Watchlists::` services. It starts from the user of the
+  indicators, screener, simulation and leaderboard, and the services that the site's own forms call, which hold the
+  limits. It starts from the user of the
   token, never from an id that the assistant sends.
 - **Answers are computed results.** Daily closes go back one year at most, for one asset at a time, on Pro too. We don't
   hand out the prices in bulk. Every price and indicator has its date or time.
@@ -39,8 +40,12 @@ ChatGPT, accept nothing but a sign-in with OAuth.
 - **Limits are sentences.** An answer says which free limit was reached, when it starts again, that Pro has none, and
   where the pricing page is. An unknown symbol is an answer too, with the closest ones, and not an error.
 - **The free plan has 50 calls a day, Pro has no limit.** Only tool calls count, in one `assistant_usages` row for each
-  user and day, on both plans: that table says whether the feature is used. A screener scan also takes one of the
-  day's scans, shared with the site (`Screeners::Allowance`), and an alert one of the active alerts.
+  user and day, on both plans: that table says whether the feature is used. Every other limit is shared with the site: a
+  scan takes one of the day's scans, and an alert, a saved screen, an agent or a backtest one of the plan's.
+- **A backtest is started, then read.** `run_backtest` answers at once and `list_backtests` has the result, since a call
+  that waited would hold a web server thread for minutes. Asking for the same one again gives the first one back.
+- **An answer repeats the strategy's rules as they were understood**, because a number out of its strategy's range is
+  brought back into it without an error. A setting that the strategy doesn't read is refused.
 - **On Pro, "unlimited" means fair use, which bounds what the server does at once.** 30 calls a minute, one backtest at a
   time, 100 Arena agents and 100 saved screens for each account. Pro no longer has a limit of ten agents, ten saved
   screens or twenty backtests a day. The pricing page says so beside each "Unlimited" it applies to.

@@ -14,23 +14,10 @@ module Assistant
     def answer(symbol:, price:)
       live = NewestPrices.of([asset_named(symbol)]).sole
       alert = PriceAlerts::CreateService.call(user: user, attributes: { asset: live.asset, price: price }, live: live)
-      refuse(alert) unless alert.persisted?
+      refuse(alert, because: :no_alert) unless alert.persisted?
 
       now = AssetFacts.new(live, page: nil).brief
       { alert: "created", **AlertFacts.of(alert), price_now: now[:price], as_of: now[:as_of] }
-    end
-
-    private
-
-    def refuse(alert)
-      raise Refusal, over_the_limit if alert.errors.of_kind?(:base, :alert_quota_exceeded)
-
-      raise Refusal, I18n.t("assistant.no_alert", reason: alert.errors.full_messages.to_sentence)
-    end
-
-    def over_the_limit
-      I18n.t("assistant.limits.alerts", count: Entitlement.active_alert_limit(user), url: pricing_url,
-                                        alerts: address_of(:indicator_alerts_path))
     end
   end
 end

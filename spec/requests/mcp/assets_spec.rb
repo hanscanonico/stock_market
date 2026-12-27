@@ -11,8 +11,6 @@ RSpec.describe "Assets asked for through MCP" do
 
   before { travel_to Time.utc(2026, 12, 23, 17) }
 
-  def ask(tool, **) = answer_to(tool, token: token, **)
-
   # A close each weekday, one more each time, up to 341 on December 22.
   def give_closes(asset, days: 420)
     dates = ((Date.new(2026, 12, 22) - days)..Date.new(2026, 12, 22)).select(&:on_weekday?)

@@ -1,7 +1,7 @@
 en:
   access_tokens:
     title: "AI assistants"
-    intro: "Ask your AI assistant about prices and indicators, and have it add to your watchlist or set a price alert."
+    intro: "Ask your AI assistant about prices and indicators, and have it fill your watchlist, set alerts or test a strategy."
     revoked: "“%{name}” no longer works."
     new:
       title: "Your new token"

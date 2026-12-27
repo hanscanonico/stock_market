@@ -1,0 +1,145 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "The Alpha Arena through MCP" do
+  include ActiveJob::TestHelper
+
+  let(:user) { create(:user) }
+  let(:token) { token_of(user) }
+
+  describe "the standings" do
+    include_context "with a board under way"
+
+    it "rank the public agents next to the S&P 500, on a date", :aggregate_failures do
+      create(:arena_agent, :private_agent, name: "Hidden")
+      board = ask("get_arena_standings", round: "week")
+
+      expect(board).to include("round" => "week", "money" => "fake", "as_of" => "2026-12-22", "sp500" => { "since" => "2026-12-21", "return_percent" => 2.0 })
+      expect(board["standings"].pluck("rank", "agent", "return_percent", "ahead_of_sp500_points")).to eq([[1, "Steady", 4.0, 2.0], [2, "Bold", 1.0, -1.0]])
+      expect(board["standings"].first["page"]).to eq("http://www.example.com/alpha-arena/steady")
+    end
+
+    it "give the user's own agents, private ones too, and nobody else's", :aggregate_failures do
+      create(:arena_agent, :private_agent, name: "Hidden")
+      create(:arena_agent, :private_agent, user: user, name: "Mine")
+
+      expect(ask("list_arena_agents")).to include("total" => 1, "limit" => 1)
+      expect(ask("list_arena_agents")["agents"].sole).to include("agent" => "Mine", "strategy" => "Momentum Rider", "public" => false)
+    end
+  end
+
+  context "with three stocks to trade" do
+    let(:oversold) do
+      { strategy: "custom_rules", settings: { symbols: %w[s0 S1], buy: [{ indicator: "rsi", comparator: "is_below", threshold: 30 }],
+                                              sell: [{ indicator: "price", comparator: "is_above", compare_indicator: "sma", compare_period: 20 }], stop_loss: 10 } }
+    end
+    let(:momentum) { { strategy: "momentum_5d", settings: { top_n: 2, lookback: 5 }, rounds: "week", from: "2025-03-03", to: "2025-03-28" } }
+
+    before do
+      dates = (Date.new(2025, 1, 6)..Date.new(2025, 3, 28)).select(&:on_weekday?)
+      3.times { |n| seed_asset_values(create(:stock, symbol: "S#{n}"), dates) { |_, index| { close: 100 + (index * (n + 1)) } } }
+    end
+
+    it "creates a private agent with the user's own rules, which the site then shows", :aggregate_failures do
+      created = ask("create_arena_agent", name: "Dip buyer", **oversold)
+
+      expect(created).to include("arena_agent" => "created", "agent" => "Dip buyer", "public" => false, "money" => "fake",
+                                 "page" => "http://www.example.com/alpha-arena/dip-buyer")
+      expect(created["does"].join(" ")).to include("S0 and S1", "RSI (14) is below 30", "Price (close) is above SMA (20)", "10")
+      sign_in user
+      get arena_agents_path
+      expect(main_text).to include("Dip buyer")
+    end
+
+    it "refuses a second agent on the free plan, naming the limit, and creates nothing", :aggregate_failures do
+      create(:arena_agent, :private_agent, user: user)
+
+      expect(refusal_of("create_arena_agent", name: "Second", **oversold))
+        .to eq("No agent was created: the free plan has 1 Arena agent, and there is no room left. Delete one at http://www.example.com/alpha-arena/agents. " \
+               "Pro has no limit: http://www.example.com/pricing")
+      expect(user.arena_agents.count).to eq(1)
+    end
+
+    it "ranks an agent in public on Pro alone", :aggregate_failures do
+      expect(refusal_of("create_arena_agent", name: "Star", strategy: "momentum_5d", public_round: "month")).to include("takes Pro (http://www.example.com/pricing)")
+
+      user.update!(plan: "pro")
+      expect(ask("create_arena_agent", name: "Star", strategy: "momentum_5d", public_round: "month")).to include("public" => true, "round" => "month")
+    end
+
+    it "says what is wrong with the rules", :aggregate_failures do
+      expect(refusal_of("create_arena_agent", name: "Empty", strategy: "custom_rules")).to start_with("No agent was created: ")
+      expect(ask("run_backtest", strategy: "custom_rules", settings: { symbols: ["NOPE"] })).to include('no asset with the symbol "NOPE"')
+      expect(refusal_of("run_backtest", strategy: "momentum_5d", settings: { top_n: 2 }, from: "1990-01-01")).to start_with("No backtest was started: ")
+    end
+
+    it "runs a backtest, whose result the assistant and the site then show", :aggregate_failures do
+      expect(ask("run_backtest", **momentum)).to include("backtest" => "started", "status" => "queued", "from" => "2025-03-03", "to" => "2025-03-28", "rounds" => "week")
+      perform_enqueued_jobs(only: Arena::BacktestJob)
+
+      done = ask("list_backtests")["backtests"].sole
+      expect(done).to include("status" => "succeeded", "strategy" => "Momentum Rider", "settings" => { "top_n" => 2, "lookback" => 5 })
+      expect(done["result"]).to include("started_with_usd" => 100_000.0, "return_percent" => a_value > 0, "costs_paid_usd" => a_value > 0)
+      expect(ask("run_backtest", **momentum)).to include("backtest" => "already asked for", "status" => "succeeded")
+
+      sign_in user
+      get arena_backtests_path
+      expect(main_text).to include("Momentum Rider")
+    end
+
+    it "refuses settings that the strategy doesn't read, sooner than testing without them", :aggregate_failures do
+      settings = { top_n: 2, stop_loss: 5, symbols: ["NOPE"] }
+
+      expect(refusal_of("run_backtest", strategy: "momentum_5d", settings: settings)).to eq("momentum_5d doesn't use stop_loss and symbols. It takes: top_n, lookback.")
+      expect(refusal_of("create_arena_agent", name: "Rider", strategy: "momentum_5d", settings: settings)).to start_with("momentum_5d doesn't use stop_loss")
+      expect(Arena::Backtest.count + Arena::Agent.count).to eq(0)
+    end
+
+    it "says that the prices start later than an early end" do
+      expect(refusal_of("run_backtest", strategy: "momentum_5d", settings: { top_n: 2 }, to: "2020-02-28")).to include("Start date", "2025")
+    end
+
+    it "answers in French without HTML", :aggregate_failures do
+      user.update!(locale: "fr")
+      created = ask("create_arena_agent", name: "Marché", strategy: "custom_rules", settings: oversold[:settings])
+      backtest = ask("run_backtest", strategy: "market_baseline", settings: { top_n: 2 })
+
+      expect(backtest["does"]).to eq([I18n.t("arena.strategies.market_baseline", locale: :fr)])
+      expect([created, backtest].to_json).not_to match(/&#?\w+;/)
+    end
+
+    it "says what a result is compared with: a strategy on one asset, with holding that asset", :aggregate_failures do
+      create(:arena_backtest, :succeeded, user: user, benchmark_symbol: "MSFT", benchmark_return_pct: 727, benchmark_max_drawdown_pct: -37)
+
+      result = ask("list_backtests")["backtests"].sole["result"]
+      expect(result["compared_with_holding"]).to eq("symbol" => "MSFT", "return_percent" => 727.0, "largest_fall_percent" => -37.0)
+      expect(result.keys.grep(/sp500/)).to be_empty
+    end
+
+    it "starts as far back as the strategy can, without a date" do
+      expect(ask("run_backtest", strategy: "momentum_5d", settings: { top_n: 2 })).to include("backtest" => "started", "rounds" => "continuous", "from" => a_string_starting_with("2025-01"), "to" => "2025-03-28")
+    end
+
+    it "refuses a second one while the first waits or runs, on both plans, without a word about Pro", :aggregate_failures do
+      %w[free pro].product(%w[queued running]).each do |plan, status|
+        user.update!(plan: plan)
+        Arena::Backtest.where(user: user).delete_all
+        create(:arena_backtest, user: user, status: status)
+
+        expect(refusal_of("run_backtest", **momentum)).to eq("No backtest was started: You already have a backtest running. Wait for it to finish.")
+        expect(user.arena_backtests.count).to eq(1)
+      end
+    end
+
+    it "stops a free user at ten in 24 hours, naming the limit, and never a Pro one", :aggregate_failures do
+      create_list(:arena_backtest, 10, :succeeded, user: user)
+
+      expect(refusal_of("run_backtest", **momentum))
+        .to eq("No backtest was started: you have used the 10 backtests that the free plan allows in 24 hours, on the site and from your assistants. Each one counts for 24 hours. " \
+               "Pro has no daily limit: http://www.example.com/pricing")
+      user.update!(plan: "pro")
+      expect(ask("run_backtest", **momentum)["backtest"]).to eq("started")
+    end
+  end
+end

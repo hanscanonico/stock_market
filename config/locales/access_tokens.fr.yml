@@ -1,7 +1,7 @@
 fr:
   access_tokens:
     title: "Assistants IA"
-    intro: "Interrogez votre assistant IA sur les cours et les indicateurs, et laissez-le compléter vos favoris ou créer une alerte de prix."
+    intro: "Interrogez votre assistant IA sur les cours et les indicateurs, et laissez-le compléter vos favoris, créer des alertes ou tester une stratégie."
     revoked: "« %{name} » ne fonctionne plus."
     new:
       title: "Votre nouveau jeton"
