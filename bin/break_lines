@@ -76,6 +76,8 @@ end
 
 base = git("merge-base", options[:base], "HEAD").strip
 changed = changed_lines(base, options[:only])
+new_files = git("ls-files", "--others", "--exclude-standard", "--", *(options[:only] || %w[app lib])).lines(chomp: true)
+new_files.grep(/\.rb\z/).each { |path| changed[path] = (1..File.foreach(path).count).to_a }
 new_specs = git("ls-files", "--others", "--exclude-standard", "spec").lines(chomp: true)
 changed_specs = (git("diff", "--name-only", base, "--", "spec").lines(chomp: true) + new_specs + given_specs)
                 .grep(/_spec\.rb\z/)

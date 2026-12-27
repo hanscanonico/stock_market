@@ -23,7 +23,8 @@ RSpec.describe "Launch offer bar", :js do
     close_the_bar
     expect(page).to have_no_css(".offer-bar")
     cookie = page.driver.browser.manage.cookie_named(ClosedLaunchOffer::COOKIE.to_s)
-    expect(cookie[:expires].to_time).to be_within(1.hour).of(30.days.from_now)
+    browser_time = Time.zone.at(page.evaluate_script("Date.now()") / 1000)
+    expect(cookie[:expires].to_time).to be_within(1.hour).of(browser_time + 30.days)
 
     click_link "About"
     expect(page).to have_css("h1", text: "About VantageLedger")
