@@ -53,6 +53,7 @@ RSpec.describe "Scrolling to results", :js do
     def compare = visit(instrument_path(symbol: stock.symbol, compare_with: other_stock.symbol))
 
     it "stays at the top of a page whose upper half shows the title of the chart" do
+      login_as(create(:user, :pro), scope: :user)
       emulate_width(1200)
       compare
 

@@ -1,0 +1,26 @@
+.offer-bar {
+  display: flex;
+  align-items: center;
+  background: var(--premium-tint);
+  border-bottom: var(--border-width-1) solid var(--line);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+}
+
+/* Its height on a phone, two lines, which the header's menus leave free. */
+.offer-bar:not([hidden]) ~ .navbar { --offer-bar-room: 3.5rem; }
+
+.offer-bar-link {
+  flex: 1;
+  padding: var(--space-2) 0 var(--space-2) var(--space-4);
+  color: inherit;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.offer-bar-close {
+  align-self: stretch;
+  min-width: var(--space-10);
+  font-size: var(--font-size-lg);
+  text-align: center;
+}

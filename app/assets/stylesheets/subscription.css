@@ -42,6 +42,19 @@
   font-weight: var(--font-weight-normal);
 }
 
+.pricing-plan h2 .badge {
+  margin-left: var(--space-1);
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+
+.pricing-price s {
+  margin-right: var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-normal);
+}
+
 .pricing-plan-note {
   margin: var(--space-2) 0 0;
   color: var(--ink-muted);

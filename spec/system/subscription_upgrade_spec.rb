@@ -24,6 +24,16 @@ RSpec.describe "Subscription upgrade" do
         expect(find_by_id("fair_use")).to have_text("30 calls a minute from your assistants, one backtest at a time, and at most 100 agents and 100 saved screens")
       end
 
+      it "offers Pro at the launch price, beside the regular one", :aggregate_failures do
+        visit new_subscription_path
+
+        within(".pricing-plan-pro") do
+          expect(page).to have_css("h2", text: "Pro Launch price")
+          expect(page).to have_css("s", text: "€9")
+          expect(page).to have_text("€5/month").and have_text("You keep this price for as long as you stay subscribed.")
+        end
+      end
+
       it "leads from each group of rules to the page it speaks of" do
         visit new_subscription_path
 
@@ -40,7 +50,7 @@ RSpec.describe "Subscription upgrade" do
 
       it "shows upgrade link in navbar" do
         visit root_path
-        expect(page).to have_link(I18n.t("nav.upgrade"), href: new_subscription_path, visible: :all)
+        expect(page).to have_link("Upgrade to Pro for €5/month", href: new_subscription_path, visible: :all)
       end
     end
 
@@ -137,7 +147,7 @@ RSpec.describe "Subscription upgrade" do
       it "shows free plan info and upgrade link on account page" do
         visit edit_user_registration_path
         expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_free"))
-        expect(page).to have_link(I18n.t("gates.upgrade_link"), href: new_subscription_path)
+        expect(page).to have_link("Upgrade to Pro for €5/month", href: new_subscription_path)
       end
     end
   end

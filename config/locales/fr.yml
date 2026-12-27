@@ -49,7 +49,7 @@ fr:
       description: "Gérez vos screeners enregistrés et vos e-mails quotidiens de nouveaux résultats."
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
-      description: "Commencez gratuitement, ou passez à Pro pour 9 € par mois : alertes, scans, backtests et agents Alpha Arena illimités, avec un e-mail à chaque transaction de vos agents."
+      description: "Commencez gratuitement, ou passez à Pro pour %{price} € par mois : alertes, scans, backtests et agents Alpha Arena illimités, avec un e-mail à chaque transaction de vos agents."
     share_cards:
       site: "Les marchés, au cours du jour : alertes e-mail, graphiques, screener et backtests"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
@@ -144,7 +144,6 @@ fr:
     sign_out: "Déconnexion"
     sign_in: "Connexion"
     sign_up: "Inscription"
-    upgrade: "Passer à Pro"
     profile: "Menu utilisateur"
     menu: "Menu"
 
@@ -167,6 +166,10 @@ fr:
       free: "Gratuit"
       pro: "Pro"
       per_month: "/mois"
+      launch_price: "Prix de lancement"
+      old_price: "Ancien prix :"
+      current_price: "Prix actuel :"
+      price_kept: "Vous gardez ce prix tant que dure votre abonnement."
       create_account: "Créer un compte gratuit"
       current_plan: "Votre plan actuel"
       subscribe: "S'abonner à Pro"
@@ -813,7 +816,7 @@ fr:
 
   gates:
     badge_pro: "Pro"
-    upgrade_link: "Passer à Pro"
+    upgrade_link: "Passer à Pro pour %{price} €/mois"
     signup_link: "Créer un compte gratuit"
     arena_agent_limit:
       one: "Votre plan gratuit fait tourner %{count} agent. Avec Pro, leur nombre est illimité et vous recevez leurs transactions par e-mail."
@@ -1483,6 +1486,12 @@ fr:
         other: "%{count} nouveaux résultats sur «\_%{name}\_»"
       col_asset: "Actif"
       manage_link: "Gérer les screeners enregistrés"
+
+  launch_offer:
+    label: "Offre de lancement"
+    text: "Prix de lancement : Pro à %{price} € par mois au lieu de %{regular_price} €."
+    link: "Voir les plans"
+    close: "Fermer l'offre de lancement"
 
   cookie_consent:
     message: "Nous utilisons des cookies analytiques (Google Analytics et PostHog, avec enregistrement de session, textes et saisies masqués) pour améliorer le site. En acceptant, vos données d'usage sont partagées avec ces services."

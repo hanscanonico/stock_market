@@ -53,7 +53,7 @@ en:
       description: "Manage your saved screens and daily new-match emails."
     pricing:
       title: "Pricing: Free and Pro Plans"
-      description: "Start free, or get Pro for €9 a month: unlimited alerts, screener scans, strategy backtests and Alpha Arena agents, with an email when they trade."
+      description: "Start free, or get Pro for €%{price} a month: unlimited alerts, screener scans, strategy backtests and Alpha Arena agents, with an email when they trade."
     alpha_arena:
       title: "Can Any Strategy Beat the S&P 500? Alpha Arena"
       agent_title: "%{name}: Results vs the S&P 500"
@@ -106,7 +106,6 @@ en:
     sign_out: "Sign out"
     sign_in: "Sign in"
     sign_up: "Sign up"
-    upgrade: "Upgrade to Pro"
     profile: "User menu"
     menu: "Menu"
 
@@ -128,6 +127,10 @@ en:
       free: "Free"
       pro: "Pro"
       per_month: "/month"
+      launch_price: "Launch price"
+      old_price: "Old price:"
+      current_price: "Current price:"
+      price_kept: "You keep this price for as long as you stay subscribed."
       create_account: "Create a free account"
       current_plan: "Your current plan"
       subscribe: "Subscribe to Pro"
@@ -1192,7 +1195,7 @@ en:
 
   gates:
     badge_pro: "Pro"
-    upgrade_link: "Upgrade to Pro"
+    upgrade_link: "Upgrade to Pro for €%{price}/month"
     signup_link: "Sign up for free"
     alerts_signup: "Create a free account to set up alerts."
     alert_in_use_html: "The free plan has one active alert, and yours is in use. Pause or delete it in %{alerts} to save another."
@@ -1458,6 +1461,12 @@ en:
               stop_loss_out_of_range: "The stop-loss must be a number between 1 and 90."
               take_profit_out_of_range: "The profit target must be a number between 1 and 1,000."
               trailing_stop_out_of_range: "The trailing stop must be a number between 1 and 90."
+
+  launch_offer:
+    label: "Launch offer"
+    text: "Launch price: Pro for €%{price} a month instead of €%{regular_price}."
+    link: "See the plans"
+    close: "Close the launch offer"
 
   cookie_consent:
     message: "We use analytics cookies (Google Analytics and PostHog, including session recordings with text and inputs masked) to improve the site. Accepting shares usage data with these providers."

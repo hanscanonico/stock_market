@@ -18,10 +18,12 @@
   height: var(--navbar-height);
 }
 
-/* Over the logo, once the keyboard is on it. */
+/* Over the header, once the keyboard is on it. */
 .skip-link {
-  position: absolute;
-  z-index: 1;
+  position: fixed;
+  top: var(--space-3);
+  left: var(--space-4);
+  z-index: calc(var(--z-fixed) + 1);
 }
 
 .skip-link:not(:focus) { transform: translateY(-300%); }
@@ -262,6 +264,14 @@
 }
 
 @media (max-width: 48em) {
+  /* A box here, for the menu to open under the bar wherever the page has it. */
+  .navbar {
+    display: block;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-fixed);
+  }
+
   .navbar-container { gap: var(--space-2); }
 
   .navbar-logo { font-size: var(--font-size-xl); }
@@ -272,12 +282,12 @@
 
   .navbar-nav {
     display: none;
-    position: fixed;
-    top: var(--navbar-height);
+    position: absolute;
+    top: 100%;
     left: 0;
     right: 0;
     z-index: var(--z-fixed);
-    max-height: calc(100dvh - var(--navbar-height));
+    max-height: calc(100dvh - var(--navbar-height) - var(--offer-bar-room, 0rem));
     overflow-y: auto;
     padding: var(--space-2) 0;
     border-bottom-color: var(--ink);
@@ -296,6 +306,9 @@
     padding: 0 var(--space-4);
     border-left: var(--border-width-2) solid transparent;
   }
+
+  /* The menu stays with the bar: the page would jump. */
+  .navbar-links .navbar-link:focus-visible { scroll-margin-top: 0; }
 
   .navbar-links .navbar-link.active { border-left-color: var(--accent); }
 

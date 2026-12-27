@@ -22,7 +22,7 @@ RSpec.describe "Alpha Arena — user agents" do
       login_as(free, scope: :user)
       visit alpha_arena_path
 
-      expect(page).to have_no_link(I18n.t("gates.upgrade_link"))
+      expect(page).to have_no_link("Upgrade to Pro")
       expect(page).to have_no_css(".gate-notice")
       expect(page).to have_link(I18n.t("arena.cta.button"), href: new_arena_agent_path)
     end
