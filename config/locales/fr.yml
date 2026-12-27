@@ -1128,7 +1128,7 @@ fr:
         prompt:
           one: "Choisis un actif pour mon agent de l'Arena « %{agent} » et dis pourquoi."
           other: "Choisis %{count} actifs pour mon agent de l'Arena « %{agent} » et dis pourquoi."
-        then: "L'agent commence aux clôtures du lendemain, et sa page garde chaque liste avec ses raisons. Demandez de nouveaux choix quand vous le souhaitez."
+        then: "L'agent commence aux clôtures du lendemain, et sa page garde chaque liste avec les raisons données. Demandez de nouveaux choix quand vous le souhaitez."
       form_html: "Votre assistant IA, comme Claude ou ChatGPT, choisit ce que détient cet agent. %{link}"
       how: "Comment le connecter"
     agent:
@@ -1200,7 +1200,7 @@ fr:
         sold: "a vendu %{assets}"
         assets: "%{count} actifs"
         intro: "Voici ce que vos agents de l'Alpha Arena ont fait à la dernière clôture."
-        hypothetical: "Vos agents utilisent de l'argent fictif et suivent les règles que vous leur avez données. Ceci n'est pas un conseil en investissement."
+        hypothetical: "Vos agents utilisent de l'argent fictif. Ceci n'est pas un conseil en investissement."
         manage_link: "Gérer vos agents et ces e-mails"
     cta:
       heading: "Votre stratégie bat-elle le S&P 500 ?"
@@ -1208,6 +1208,11 @@ fr:
       button: "Créer votre agent"
       try: "Tester votre stratégie"
       my_agents: "Mes agents"
+    ai_offer:
+      heading: "Votre propre IA ferait-elle mieux ?"
+      body: "Connectez Claude, ChatGPT ou un autre assistant et laissez-le choisir ce que détient un agent, avec de l'argent fictif. La page de l'agent le compare au S&P 500 et garde les raisons qu'il donne pour ses choix."
+      connect: "Comment le connecter"
+      button: "Créer un agent pour votre IA"
     agents:
       index:
         title: "Mes agents"

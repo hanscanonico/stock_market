@@ -1,0 +1,10 @@
+<section class="arena-panel arena-offer">
+  <div>
+    <h2><%= t("arena.ai_offer.heading") %></h2>
+    <p class="text-muted m-0">
+      <%= t("arena.ai_offer.body") %>
+      <%= link_to t("arena.ai_offer.connect"), ai_assistants_path %>
+    </p>
+  </div>
+  <%= link_to t("arena.ai_offer.button"), new_arena_agent_path(strategy_key: "assistant_picks"), class: "btn btn-primary" %>
+</section>
