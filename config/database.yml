@@ -49,6 +49,9 @@ production:
     <<: *default
     migrations_paths: db/cache_migrate
     url: <%= URI.parse(ENV["DATABASE_URL"]).tap { |url| url.path += "_cache" } if ENV["DATABASE_URL"] %>
+    # The cache can afford to lose its last writes in a crash: none waits for the disk, 30 ms each while it is busy.
+    variables:
+      synchronous_commit: "off"
   queue:
     <<: *default
     migrations_paths: db/queue_migrate
