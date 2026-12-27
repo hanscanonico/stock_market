@@ -43,3 +43,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0035](0035-ai-assistants.md) | AI assistants connect through an MCP server, by signing in or with a token | Accepted |
 | [0036](0036-picks-from-an-ai-assistant.md) | A user's AI assistant can pick what an Arena agent holds | Accepted |
 | [0037](0037-restored-backups.md) | A backup counts once it has been restored | Accepted |
+| [0039](0039-welcome-emails.md) | New members get four emails in their first two weeks, each once at most | Accepted |

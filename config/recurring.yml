@@ -53,6 +53,9 @@ production:
     args:
       - locale: "fr"
     schedule: "30 10 * * *"
+  welcome_emails:
+    class: WelcomeEmailsJob
+    schedule: "38 13 * * *"
   database_prewarm:
     class: DatabasePrewarmJob
     schedule: "30 6 * * *"

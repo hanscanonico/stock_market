@@ -1,0 +1,7 @@
+<%= t(".welcome") %>
+
+<%= t(".text") %>
+
+<%= t(".free", count: Entitlement::FREE_ACTIVE_ALERTS) %>
+
+<%= t(".link") %><%= t("arena.colon") %><%= new_price_alert_url(member: true) %>

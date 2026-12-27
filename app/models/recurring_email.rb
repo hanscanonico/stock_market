@@ -13,5 +13,5 @@ RecurringEmail = Data.define(:kind, :user) do
 end
 
 RecurringEmail::KINDS = %w[
-  indicator_alerts saved_screeners arena_follows arena_trades claude_trades watchlist_moves
+  indicator_alerts saved_screeners arena_follows arena_trades claude_trades watchlist_moves welcome
 ].freeze

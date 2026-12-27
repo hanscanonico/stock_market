@@ -24,6 +24,8 @@ class ApplicationController < ActionController::Base
   before_action :remember_visit_language
   around_action :switch_locale
   before_action :remember_account_language
+  # In the links of our emails: their readers have an account, so they sign in rather than up.
+  before_action -> { authenticate_user! }, if: -> { params[:member] == "true" }
 
   def default_url_options
     LocalizedPath.url_options

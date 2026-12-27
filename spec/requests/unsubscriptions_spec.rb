@@ -70,6 +70,14 @@ RSpec.describe "Stopping an email from the email" do
     expect(user.watchlist_items).to eq([item])
   end
 
+  it "stops the rest of the welcome emails, and nothing else", :aggregate_failures do
+    alert = create(:indicator_alert, user: user)
+    one_click("welcome")
+
+    expect(user.reload.welcome_emails_from).to be_nil
+    expect(alert.reload).to be_active
+  end
+
   context "with the checks on forms that production makes", :forgery_protection do
     it "answers mail services and readers, whatever their browser", :aggregate_failures do
       %i[get post].each do |verb|
@@ -103,7 +111,7 @@ RSpec.describe "Stopping an email from the email" do
     end
 
     expect(links).to eq([indicator_alerts_path, saved_screeners_path, arena_examples_path, arena_agents_path,
-                         arena_stock_picks_path, watchlist_path])
+                         arena_stock_picks_path, watchlist_path, root_path])
   end
 
   it "speaks the language of the account", :aggregate_failures do

@@ -1,0 +1,14 @@
+<%= t(".free") %>
+- <%= t(".alerts", count: Entitlement::FREE_ACTIVE_ALERTS) %>
+- <%= t(".saved", count: Entitlement::FREE_SAVED_SCREENERS) %>
+- <%= t(".scans", count: Entitlement::FREE_DAILY_SCREENER_SCANS) %>
+
+<%= t(".pro", saved: Entitlement::MOST_SAVED_SCREENERS) %>
+
+<%= t(".price", price: monthly_price(ProPrice::CURRENT)) %>
+<% if @user.pro_trial_available? %>
+
+<%= t(".trial", days: User::PRO_TRIAL_LENGTH.in_days.to_i) %>
+<% end %>
+
+<%= t(".link") %><%= t("arena.colon") %><%= new_subscription_url(member: true) %>

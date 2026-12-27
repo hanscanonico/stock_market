@@ -38,6 +38,9 @@ class User < ApplicationRecord
   has_many :arena_follows, class_name: "Arena::Follow", dependent: :destroy
   has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
 
+  # The first confirmation only: a changed address is confirmed again (ADR 0039).
+  before_save :start_welcome_emails, if: -> { will_save_change_to_confirmed_at?(from: nil) }
+
   # Devise sends them during the request: a mail server that didn't answer made a signup an error page.
   def send_devise_notification(notification, *)
     devise_mailer.public_send(notification, self, *).deliver_later
@@ -88,4 +91,8 @@ class User < ApplicationRecord
 
   # A subscription ends the trial for good, even once it is canceled.
   def never_subscribed? = subscription_status.nil?
+
+  def start_welcome_emails
+    self.welcome_emails_from = confirmed_at.to_date
+  end
 end

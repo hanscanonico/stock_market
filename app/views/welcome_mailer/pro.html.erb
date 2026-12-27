@@ -1,0 +1,13 @@
+<p><%= t(".free") %></p>
+<ul style="padding-left: 20px;">
+  <li><%= t(".alerts", count: Entitlement::FREE_ACTIVE_ALERTS) %></li>
+  <li><%= t(".saved", count: Entitlement::FREE_SAVED_SCREENERS) %></li>
+  <li><%= t(".scans", count: Entitlement::FREE_DAILY_SCREENER_SCANS) %></li>
+</ul>
+<p><%= t(".pro", saved: Entitlement::MOST_SAVED_SCREENERS) %></p>
+<p><%= t(".price", price: monthly_price(ProPrice::CURRENT)) %></p>
+<% if @user.pro_trial_available? %>
+  <p><%= t(".trial", days: User::PRO_TRIAL_LENGTH.in_days.to_i) %></p>
+<% end %>
+
+<p style="margin-top: 24px;"><strong><%= link_to t(".link"), new_subscription_url(member: true) %></strong></p>
