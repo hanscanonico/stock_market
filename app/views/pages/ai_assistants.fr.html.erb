@@ -60,6 +60,16 @@
     <%= render "shared/snippet", text: @guide.setup.configuration %>
   <% end %>
 
+  <%= render layout: "shared/section_row", locals: { title: "Laissez-le trader" } do %>
+    <p>Votre assistant peut choisir ce que détient un agent de l'<%= link_to "Alpha Arena", alpha_arena_path %>, avec de l'argent fictif. La page de l'agent le compare au S&amp;P 500 et garde les raisons de chaque choix.</p>
+    <ol class="section-list">
+      <li>« Crée un agent de l'Arena nommé Nova, dont tu fais les choix. »</li>
+      <li>« Choisis cinq actions pour Nova, et dis pourquoi. »</li>
+      <li>Plus tard : « Regarde ce que détient Nova, et envoie-lui de nouveaux choix. » Un assistant doté de tâches planifiées peut le faire chaque semaine.</li>
+    </ol>
+    <p>Les choix sont exécutés aux clôtures du lendemain de leur envoi, jamais à un cours déjà connu.</p>
+  <% end %>
+
   <%= render layout: "shared/section_row", locals: { title: "Gratuit et Pro" } do %>
     <p>Tous les outils fonctionnent avec les deux plans. Hormis les appels, le site et vos assistants partagent les mêmes limites :</p>
     <%= render "assistant_limits", guide: @guide %>

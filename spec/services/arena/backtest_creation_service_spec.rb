@@ -177,11 +177,11 @@ RSpec.describe Arena::BacktestCreationService do
     end
   end
 
-  context "with a Claude strategy" do
+  context "with a strategy decided day by day, by Claude or by the user's assistant" do
     it "refuses it" do
-      refused = described_class.call(user: user, params: params.merge(strategy_key: "claude_opus"))
+      refused = %w[claude_opus assistant_picks].map { |key| described_class.call(user: user, params: params.merge(strategy_key: key)) }
 
-      expect(refused.errors[:strategy_key]).to be_present
+      expect(refused.map { |backtest| backtest.errors[:strategy_key] }).to all(be_present)
     end
   end
 end

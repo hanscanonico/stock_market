@@ -1,0 +1,7 @@
+<%# locals: (agent:) %>
+<section class="arena-panel">
+  <h2><%= t("arena.picks.waiting.title") %></h2>
+  <p><%= t("arena.picks.waiting.ask_html", link: link_to(t("arena.picks.waiting.connect"), ai_assistants_path)) %></p>
+  <%= render "shared/snippet", text: t("arena.picks.waiting.prompt", agent: agent.name, count: agent.strategy.top_n) %>
+  <p class="text-sm text-muted mb-0"><%= t("arena.picks.waiting.then") %></p>
+</section>

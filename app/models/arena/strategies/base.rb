@@ -19,6 +19,12 @@ module Arena
         score(market.windows(universe, on: on, rows: window_rows), on).pluck(:asset)
       end
 
+      # Whether an agent without a round can open one that day.
+      def ready_on?(_date) = true
+
+      # Whether its picks of the day were made after that close, which it then can't buy at.
+      def decided_after?(_close_date, **) = false
+
       # Whether a holding has moved so far from the price paid, or from its peak, that it is sold whatever its rank.
       def limit_reached?(**) = false
 

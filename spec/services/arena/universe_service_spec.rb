@@ -75,6 +75,10 @@ RSpec.describe Arena::UniverseService do
       expect(described_class.call(agent: etfs, as_of: today)).not_to include(cash_fund)
     end
 
+    it "opens it to an agent whose owner's assistant names what it picks" do
+      expect(described_class.call(agent: Arena::Agent.new(strategy_key: "assistant_picks"), as_of: today)).to include(cash_fund)
+    end
+
     it "opens it to an agent that names it" do
       named = Arena::Agent.new(strategy_key: "custom_rules", config: { "symbols" => ["CASHY"] })
 

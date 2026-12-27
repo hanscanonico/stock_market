@@ -60,6 +60,16 @@
     <%= render "shared/snippet", text: @guide.setup.configuration %>
   <% end %>
 
+  <%= render layout: "shared/section_row", locals: { title: "Let it trade" } do %>
+    <p>Your assistant can choose what an agent holds in the <%= link_to "Alpha Arena", alpha_arena_path %>, with fake money. The agent's page compares it with the S&amp;P 500 and keeps the reasons for each choice.</p>
+    <ol class="section-list">
+      <li>“Create an Arena agent called Nova that you pick for.”</li>
+      <li>“Pick five stocks for Nova, and say why.”</li>
+      <li>Later: “Look at what Nova holds, and send it new picks.” An assistant with scheduled tasks can do that every week.</li>
+    </ol>
+    <p>Picks trade at the closes of the day after they are sent, never at a price already known.</p>
+  <% end %>
+
   <%= render layout: "shared/section_row", locals: { title: "Free and Pro" } do %>
     <p>Every tool works on both plans. Apart from the calls, the site and your assistants share the same limits:</p>
     <%= render "assistant_limits", guide: @guide %>

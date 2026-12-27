@@ -175,7 +175,7 @@ en:
         saved_screener_limit: "Saved screens"
         notify_saved_screener: "Daily email of a saved screen's new matches"
         daily_assistant_call_limit: "Calls a day from your AI assistants"
-        arena_agent_limit: "Agents that trade by your rules"
+        arena_agent_limit: "Arena agents, on your rules or your AI's picks"
         publish_arena_agent: "Your agents on the public leaderboard"
         email_arena_trades: "An email each time your agents trade"
         daily_backtest_limit: "Backtests in 24 hours"
@@ -901,6 +901,7 @@ en:
         pitch: "Funds priced above their 200-day average, sold once they fall below it."
     strategies:
       custom_rules: "Trades its owner's own buy and sell rules."
+      assistant_picks: "Holds what its owner's AI assistant picks, such as Claude or ChatGPT."
       oversold_rsi: "Buys the most oversold assets, betting that sharp drops reverse."
       momentum_5d: "Buys the strongest recent performers, betting that trends continue."
       random_monkey: "Picks at random. Beating it is the least a strategy should do."
@@ -933,8 +934,33 @@ en:
       avg_return: "Avg return"
       fees: "Fees paid"
       trades: "Trades"
+    picks:
+      name: "AI assistant's picks"
+      title: "Picks"
+      lead: "Each list is all that this agent should hold, as its owner's AI assistant sent it. It trades at the closes of the day after, and stands until the next list."
+      from: "From %{date}"
+      sent: "Sent on %{date} by %{assistant}"
+      not_traded: "No trade so far"
+      in_cash: "Everything in cash"
+      count:
+        one: "%{count} pick"
+        other: "%{count} picks"
+      waiting:
+        title: "Your AI assistant picks what this agent holds"
+        ask_html: "%{link}, then ask it, for example:"
+        connect: "Connect Claude, ChatGPT or another assistant"
+        prompt:
+          one: "Pick one asset for my Arena agent “%{agent}” and say why."
+          other: "Pick %{count} assets for my Arena agent “%{agent}” and say why."
+        then: "The agent starts at the closes of the day after, and its page keeps every list with the reasons. Ask for new picks whenever you like."
+      form_html: "Your AI assistant, such as Claude or ChatGPT, chooses what this agent holds. %{link}"
+      how: "How to connect it"
     agent:
       backtest: "Backtest this agent"
+      not_started:
+        run: "This agent hasn't traded yet. It starts at the next daily run."
+        picks: "This agent hasn't traded yet. It waits for the first picks of its owner's AI assistant."
+        close: "This agent hasn't traded yet. It starts at the first close that comes after its picks were sent."
       back: "← Back to leaderboard"
       starting_cash: "Starting cash"
       current_round: "Current round"
@@ -1014,7 +1040,10 @@ en:
         visibility_private: "Private"
         delete: "Delete"
         delete_confirm: "Delete this agent? This cannot be undone."
-        not_started: "Starts on the next daily turn"
+        not_started:
+          run: "Starts on the next daily turn"
+          picks: "Waits for its first picks"
+          close: "Starts at the next close"
         used: "Live agents: %{used} of %{limit}"
         running: "Live agents: %{used}"
         emails: "Trade emails"
@@ -1046,6 +1075,7 @@ en:
       flash:
         created_private: "Your agent is live and will start trading momentarily."
         created_public: "Your agent will join the leaderboard on the next daily turn."
+        created_for_picks: "Your agent is ready. It starts once your assistant has sent its picks."
         deleted: "Agent deleted."
         emails_on: "We'll email you each time this agent trades."
         emails_off: "No more emails for this agent."
@@ -1548,6 +1578,14 @@ en:
               saved_screener_quota_exceeded:
                 one: "The free plan has one saved screen, and yours is in use. Delete it, or upgrade to Pro to save more."
                 other: "You have %{count} saved screens, as many as an account can have. Delete one to save another."
+        arena/decision:
+          attributes:
+            base:
+              takes_no_picks: "%{agent} follows its own strategy, so it takes no picks."
+              more_picks_than_places:
+                one: "%{agent} has a single place, and the list has %{picks} picks."
+                other: "%{agent} has %{count} places, and the list has %{picks} picks."
+              untradeable: "An Arena agent can't trade %{symbols}. It trades stocks, ETFs, indexes, crypto and commodities whose prices are up to date."
         arena/agent:
           attributes:
             base:

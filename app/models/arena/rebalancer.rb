@@ -123,9 +123,11 @@ module Arena
     def top_n = @agent.strategy.top_n
     def opening? = @ledger.round.started_on == @on
 
-    # No bar of its own that day. A round's first day trades at the last close: docs/adr/0023-closed-markets.md.
+    # No bar of its own that day. A round's first day trades at the last close (docs/adr/0023-closed-markets.md), unless
+    # the pick was made after it.
     def closed_today?(asset)
-      !opening? && !@quotes.fetch(asset.id).priced_on?(@on)
+      quote = @quotes.fetch(asset.id)
+      opening? ? @agent.strategy.decided_after?(quote.date, on: @on) : !quote.priced_on?(@on)
     end
 
     def sell(positions)

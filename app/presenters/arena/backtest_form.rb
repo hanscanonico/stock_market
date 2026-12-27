@@ -18,7 +18,8 @@ module Arena
       @origin = Arena::Backtest.without_series.find_by(token: params[:from]) if params[:from].present?
       @earlier = @origin if params[:strategy_key].blank? # what was just submitted wins over it
       @prefill = prefill_agent(params[:agent], viewer) || @earlier
-      @strategy_fields = AgentForm.build(params: params.to_h.symbolize_keys.merge(prefill_params))
+      @strategy_fields = AgentForm.build(params: params.to_h.symbolize_keys.merge(prefill_params),
+                                         strategies: StrategyRegistry.replayable)
     end
 
     attr_reader :backtest, :latest, :origin

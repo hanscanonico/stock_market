@@ -248,6 +248,18 @@ RSpec.describe Arena::AgentPage do
     end
   end
 
+  describe "#trades_after" do
+    it "leaves out what Claude's agent sold between two decisions, such as a company bought out" do
+      round = create(:arena_round, agent: create(:arena_agent, strategy_key: "claude_opus"), started_on: Date.current - 2)
+      older, newer = [2, 0].map { |ago| create(:arena_decision, agent: round.agent, as_of: Date.current - ago) }
+      bought = create(:arena_trade, round: round, side: "buy", executed_on: Date.current - 2)
+      create(:arena_trade, round: round, side: "sell", executed_on: Date.current - 1)
+
+      page = described_class.build(slug: round.agent.slug)
+      expect([older, newer].map { |decision| page.trades_after(decision) }).to eq([{ "buy" => [bought] }, {}])
+    end
+  end
+
   describe "#transactions" do
     context "with no open round" do
       it "returns an empty array" do

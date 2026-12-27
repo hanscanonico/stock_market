@@ -3,20 +3,21 @@
 module Arena
   # One input group per strategy; the Stimulus controller toggles them by data-strategy.
   class AgentForm
-    def self.build(agent: nil, params: {}, can_publish: false)
-      new(agent: agent, params: params, can_publish: can_publish)
+    def self.build(agent: nil, params: {}, can_publish: false, strategies: StrategyRegistry.user_selectable)
+      new(agent: agent, params: params, can_publish: can_publish, strategies: strategies)
     end
 
-    def initialize(agent:, params:, can_publish:)
+    def initialize(agent:, params:, can_publish:, strategies:)
       @agent = agent || Arena::Agent.new
       @params = params
       @can_publish = can_publish
+      @strategies = strategies
     end
 
     attr_reader :agent
 
     def strategy_options
-      Arena::StrategyRegistry.user_selectable.keys.map { |key| [Arena::StrategyRegistry.label_for(key), key.to_s] }
+      @strategies.keys.map { |key| [Arena::StrategyRegistry.label_for(key), key.to_s] }
     end
 
     def template
@@ -68,8 +69,8 @@ module Arena
     end
 
     def strategy_groups
-      Arena::StrategyRegistry.user_selectable.map do |key, entry|
-        { key: key.to_s, params: params_for(key.to_s), ruled: entry.ruled }
+      @strategies.map do |key, entry|
+        { key: key.to_s, params: params_for(key.to_s), ruled: entry.ruled, takes_picks: entry.takes_picks }
       end
     end
 

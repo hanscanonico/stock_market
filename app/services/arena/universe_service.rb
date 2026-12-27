@@ -37,7 +37,11 @@ module Arena
       category = agent.universe_category
       symbols = agent.universe_symbols
       scope = category.present? ? assets.by_type(category) : assets
-      scope = symbols.any? ? scope.where(symbol: symbols) : scope.where.not(symbol: Asset.symbols_traded_by_name_only)
+      if symbols.any?
+        scope = scope.where(symbol: symbols)
+      elsif !agent.takes_picks?
+        scope = scope.where.not(symbol: Asset.symbols_traded_by_name_only)
+      end
       scope.order(:id)
     end
 
@@ -52,10 +56,12 @@ module Arena
       @as_of = as_of
     end
 
-    def call
+    def call = tradeable.to_a
+
+    def tradeable
       self.class.candidates(@agent)
           .where(TRADEABLE_ON_SQL, fresh_from: @as_of - Quotes::MAX_STALENESS_DAYS, as_of: @as_of)
-          .where.not(symbol: AssetTakeover.symbols_closed_by(@as_of)).to_a
+          .where.not(symbol: AssetTakeover.symbols_closed_by(@as_of))
     end
   end
 end

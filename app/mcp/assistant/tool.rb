@@ -12,7 +12,8 @@ module Assistant
 
     class << self
       def call(server_context:, **arguments)
-        tool = new(server_context[:user], site: server_context[:site])
+        user, assistant_name, site = %i[user assistant_name site].map { |key| server_context[key] }
+        tool = new(user, assistant_name: assistant_name, site: site)
         tool.spend_call
         respond(tool.answer(**arguments))
       rescue Refusal => e
@@ -34,9 +35,10 @@ module Assistant
       end
     end
 
-    def initialize(user, site:)
+    def initialize(user, assistant_name:, site:)
       super()
       @user = user
+      @assistant_name = assistant_name
       @site = site
     end
 
@@ -44,7 +46,7 @@ module Assistant
 
     private
 
-    attr_reader :user
+    attr_reader :user, :assistant_name
 
     # Without +wait+, for an answer that isn't about the price.
     def facts_of(assets, wait: true)

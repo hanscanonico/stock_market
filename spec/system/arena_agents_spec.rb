@@ -68,6 +68,21 @@ RSpec.describe "Alpha Arena — user agents" do
       expect(page).to have_no_text("My Reverter")
     end
 
+    it "creates one that the user's assistant picks for, and says what to ask it", :aggregate_failures do
+      visit new_arena_agent_path
+      fill_in I18n.t("arena.agents.form.name"), with: "Nova"
+      select I18n.t("arena.picks.name"), from: I18n.t("arena.agents.form.strategy")
+      click_button I18n.t("arena.agents.form.submit")
+
+      expect(page).to have_text(I18n.t("arena.agents.flash.created_for_picks"))
+      expect(page).to have_text("Pick 5 assets for my Arena agent “Nova” and say why.")
+      expect(page).to have_link(I18n.t("arena.picks.waiting.connect"), href: ai_assistants_path)
+      expect(page).to have_no_link(I18n.t("arena.agent.backtest"))
+
+      visit arena_agents_path
+      expect(page).to have_text(I18n.t("arena.agents.index.not_started.picks"))
+    end
+
     it "hides a private agent's detail page from other users" do
       agent = create(:arena_agent, :private_agent, user: pro, name: "Secret Bot")
       logout(:user)

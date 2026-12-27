@@ -6,7 +6,8 @@ module Assistant
     TOOLS = [SearchAssets, GetAsset, GetPriceHistory, GetIndicators, CompareAssets, RunScreener, GetWatchlist,
              AddToWatchlist, RemoveFromWatchlist, ListPriceAlerts, CreatePriceAlert, ListIndicatorAlerts,
              CreateIndicatorAlert, ListSavedScreeners, CreateSavedScreener, RunSimulation, GetArenaStandings,
-             ListArenaAgents, GetArenaAgent, CreateArenaAgent, ListBacktests, GetBacktest, RunBacktest].freeze
+             ListArenaAgents, GetArenaAgent, CreateArenaAgent, SetArenaPicks, ListBacktests, GetBacktest,
+             RunBacktest].freeze
 
     INSTRUCTIONS = <<~TEXT
       VantageLedger holds daily prices, technical indicators and performance of stocks, ETFs, indexes, currencies,
@@ -19,10 +20,10 @@ module Assistant
 
     module_function
 
-    def transport_for(user, request:)
+    def transport_for(user, assistant_name:, request:)
       server = MCP::Server.new(name: "vantage-ledger", title: "VantageLedger", version: "1.0.0",
                                instructions: INSTRUCTIONS, tools: TOOLS,
-                               server_context: { user: user, site: request.base_url },
+                               server_context: { user: user, assistant_name: assistant_name, site: request.base_url },
                                configuration: MCP::Configuration.new(exception_reporter: method(:report)))
       # Any origin will do, since no cookie counts: a request without a token never gets here.
       MCP::Server::Transports::StreamableHTTPTransport.new(

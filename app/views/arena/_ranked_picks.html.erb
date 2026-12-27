@@ -1,0 +1,14 @@
+<%# locals: (picks:, summary:, open:, lang: nil) %>
+<details class="arena-picks" <%= "open" if open %>>
+  <summary><%= summary %></summary>
+  <ol class="mb-0">
+    <% picks.each do |pick| %>
+      <li class="text-sm">
+        <%= link_to pick["symbol"], instrument_path(symbol: pick["symbol"]), class: "font-mono font-semibold" %>
+        <% if pick["reason"] %>
+          <%= tag.span "— #{pick['reason']}", class: "text-secondary", lang: lang %>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+</details>

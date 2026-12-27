@@ -6,10 +6,10 @@ module Assistant
     include Condition
 
     SELECTABLE = Arena::StrategyRegistry.user_selectable
-    STRATEGY = {
-      type: "string", enum: SELECTABLE.keys.map(&:to_s),
-      description: SELECTABLE.keys.map { |key| "#{key}: #{I18n.t("arena.strategies.#{key}", locale: :en)}" }.join(" ")
-    }.freeze
+    STRATEGY, REPLAYABLE_STRATEGY = [SELECTABLE, Arena::StrategyRegistry.replayable].map do |entries|
+      { type: "string", enum: entries.keys.map(&:to_s),
+        description: entries.keys.map { |key| "#{key}: #{I18n.t("arena.strategies.#{key}", locale: :en)}" }.join(" ") }
+    end.freeze
     NUMBERS = SELECTABLE.values.flat_map { |entry| entry.params.keys }.uniq.index_with do |name|
       readers = SELECTABLE.transform_values { |entry| entry.params[name] }.compact
       ranges = readers.map { |key, range| "#{key}: #{range[:min]} to #{range[:max]}, #{range[:default]} unless given" }
@@ -17,8 +17,9 @@ module Assistant
         description: ranges.join(". ") }
     end.freeze
     PLACES = "The most assets held at once: 5 unless given (10 for market_baseline), never more than the symbols " \
-             "given. custom_rules splits its cash equally between its free places, so a place without a match stays " \
-             "in cash. The others split it between what they buy that day. No strategy cuts back a holding that grew."
+             "given. custom_rules and assistant_picks split their cash equally between their free places, so an " \
+             "empty place stays in cash. The others split it between what they buy that day. No strategy cuts back a " \
+             "holding that grew."
     RULE_INDICATORS = ["price", *Arena::Rule.configs.map { |config| config.kind.to_s }].freeze
     RULE = {
       type: "object", required: NEEDED, additionalProperties: false,

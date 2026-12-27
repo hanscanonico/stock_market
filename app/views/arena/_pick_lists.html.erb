@@ -1,0 +1,15 @@
+<%# locals: (agent_page:) %>
+<section id="decision-log" class="mt-6">
+  <h2><%= t("arena.picks.title") %></h2>
+  <p class="text-sm text-muted mb-3"><%= t("arena.picks.lead") %></p>
+
+  <div class="flex flex-col gap-4">
+    <% agent_page.decisions.each_with_index do |list, index| %>
+      <%= render "arena/pick_list", list: list, trades: agent_page.trades_after(list), open: index.zero? %>
+    <% end %>
+  </div>
+
+  <% if agent_page.decisions_pagy %>
+    <%= render "shared/pagination", pagy: agent_page.decisions_pagy, section: "decision-log" %>
+  <% end %>
+</section>

@@ -64,6 +64,21 @@ RSpec.describe Arena::HealthCheckJob do
     end
   end
 
+  it "does not count an agent that waits for its first picks" do
+    create(:arena_agent, :private_agent, strategy_key: "assistant_picks")
+
+    expect { described_class.perform_now }.not_to have_enqueued_job(Arena::DailyJob)
+    expect(Sentry).not_to have_received(:capture_message)
+  end
+
+  it "counts one with a round under way, even if nothing on its new list has traded yet" do
+    agent = create(:arena_agent, :private_agent, strategy_key: "assistant_picks")
+    open_round(agent, started_on: today - 1, ends_on: nil, valued_on: today - 1)
+    create(:arena_decision, agent: agent, as_of: today, picks: [{ symbol: "NEW", asset_id: create(:stock, symbol: "NEW").id }])
+
+    expect { described_class.perform_now }.to have_enqueued_job(Arena::DailyJob).once
+  end
+
   context "with no price data yet" do
     it "returns early without alerting" do
       Asset.update_all(current_price_date: nil)

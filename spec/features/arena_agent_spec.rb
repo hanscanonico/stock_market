@@ -62,9 +62,9 @@ RSpec.describe "Arena agent detail page" do
   context "with an agent that has no open round" do
     let!(:idle_agent) { create(:arena_agent, name: "Idle Bot", slug: "idle-bot", horizon: "week") }
 
-    it "shows the empty state message" do
+    it "says that it starts at the next daily run" do
       visit alpha_arena_agent_path("idle-bot")
-      expect(page).to have_text(I18n.t("arena.empty"))
+      expect(page).to have_text("It starts at the next daily run.")
     end
   end
 end
