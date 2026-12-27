@@ -1,0 +1,115 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Breaks each Ruby line changed since origin/master, one at a time, and lists the breaks that no spec notices.
+# Usage: TEST_ENV_NUMBER=<n> bin/break_lines [--base REF] [--only PATH] [--shard 1/4] [spec files...]
+
+ENV["RAILS_ENV"] = "test"
+ENV["COVERAGE"] = "false"
+ENV["PGGSSENCMODE"] = "disable" # libpq's Kerberos check crashes a forked process on macOS
+require "optparse"
+require "open3"
+require "timeout"
+require_relative "../lib/linters/line_breaks"
+
+ROOT = File.expand_path("..", __dir__)
+Dir.chdir(ROOT)
+$stdout.sync = true
+
+options = { base: "origin/master" }
+given_specs = OptionParser.new do |parser|
+  parser.on("--base REF") { |ref| options[:base] = ref }
+  parser.on("--only PATH") { |path| options[:only] = path }
+  parser.on("--shard N/OF") { |shard| options[:shard] = shard.split("/").map(&:to_i) }
+end.parse(ARGV)
+
+def git(*arguments)
+  output, status = Open3.capture2("git", *arguments)
+  status.success? ? output : abort("git #{arguments.join(' ')} failed")
+end
+
+def changed_lines(base, only)
+  path = nil
+  git("diff", "--unified=0", "--no-ext-diff", base, "--", *(only || %w[app lib])).each_line.with_object({}) do |line, found|
+    path = line[%r{\A\+\+\+ b/(.+)}, 1] if line.start_with?("+++ ")
+    next unless path&.end_with?(".rb") && line =~ /\A@@ \S+ \+(\d+)(?:,(\d+))? @@/
+
+    (found[path] ||= []).concat(Array.new(($2 || 1).to_i) { |i| $1.to_i + i })
+  end
+end
+
+def runs_without_a_browser?(spec) = File.exist?(spec) && !spec.start_with?("spec/system/", "spec/features/")
+
+def specs_for(path, changed_specs)
+  own = path.start_with?("lib/") ? "spec/#{path}" : path.sub(/\Aapp/, "spec")
+  [own.sub(/\.rb\z/, "_spec.rb"), *changed_specs].uniq.select { |spec| runs_without_a_browser?(spec) }
+end
+
+# Ruby asks `load_iseq` for each file it loads, so the broken source never touches the disk.
+module BrokenFile
+  class << self
+    attr_accessor :path, :source
+  end
+
+  def load_iseq(path)
+    return RubyVM::InstructionSequence.compile(BrokenFile.source, path, path) if path == BrokenFile.path
+
+    super
+  end
+end
+
+def passes?(specs, seconds, path, source)
+  child = fork do
+    $stdout.reopen(File::NULL)
+    $stderr.reopen(File::NULL)
+    BrokenFile.path = path
+    BrokenFile.source = source
+    load(path) if $LOADED_FEATURES.include?(path)
+    exit!(RSpec::Core::Runner.run([*specs, "--fail-fast", "--no-color", "--order", "defined"]))
+  end
+  Timeout.timeout(seconds) { Process.wait2(child).last.success? }
+rescue Timeout::Error
+  Process.kill(:KILL, child)
+  Process.wait(child)
+  false
+end
+
+base = git("merge-base", options[:base], "HEAD").strip
+changed = changed_lines(base, options[:only])
+new_specs = git("ls-files", "--others", "--exclude-standard", "spec").lines(chomp: true)
+changed_specs = (git("diff", "--name-only", base, "--", "spec").lines(chomp: true) + new_specs + given_specs)
+                .grep(/_spec\.rb\z/)
+
+$LOAD_PATH.unshift("#{ROOT}/spec", "#{ROOT}/lib")
+require "rspec/core"
+require "rails_helper"
+RubyVM::InstructionSequence.singleton_class.prepend(BrokenFile)
+
+tried = 0
+unnoticed = []
+unread = []
+changed.each do |path, lines|
+  absolute = File.join(ROOT, path)
+  specs = specs_for(path, changed_specs)
+  source = File.read(absolute)
+  breaks = Linters::LineBreaks.call(source, lines)
+  breaks = breaks.select.with_index { |_, i| i % options[:shard].last == options[:shard].first - 1 } if options[:shard]
+  next if breaks.empty?
+  next unread << "#{path}: no spec to run, name one" if specs.empty?
+
+  started = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  next unread << "#{path}: its specs fail before any line is broken" unless passes?(specs, 600, absolute, source)
+
+  limit = ((Process.clock_gettime(Process::CLOCK_MONOTONIC) - started) * 3) + 10
+
+  breaks.each do |broken|
+    tried += 1
+    next unless passes?(specs, limit, absolute, broken.source)
+
+    unnoticed << "#{path}:#{broken.line}  #{broken.from}  =>  #{broken.to}"
+    puts unnoticed.last
+  end
+end
+
+puts "#{tried} breaks tried, #{unnoticed.size} that no spec noticed", *unread
+exit(unnoticed.empty? && unread.empty? ? 0 : 1)

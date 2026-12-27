@@ -21,6 +21,7 @@ while IFS=$'\t' read -r status old new; do
   # Map app/ source to spec/
   if [[ "$path" =~ ^app/(.+)\.rb$ ]]; then
     inner="${BASH_REMATCH[1]}"
+    [[ "$path" == app/helpers/* ]] && spec_files+=(spec/lib/*_spec.rb)
     candidate="spec/${inner}_spec.rb"
     if [[ -f "$candidate" ]]; then
       spec_files+=("$candidate")
@@ -42,7 +43,10 @@ while IFS=$'\t' read -r status old new; do
     continue
   fi
 
-  # Everything else (CSS, ERB, JS, config, etc.) — skip silently
+  # What a page is made of: the specs that read these files whole take seconds.
+  if [[ "$path" =~ ^(app/(assets|javascript|views)|config/locales)/ ]]; then
+    spec_files+=(spec/lib/*_spec.rb)
+  fi
 done < <(
   # Staged and unstaged changes to tracked files (vs HEAD)
   git diff HEAD --name-status --diff-filter=ACMR
