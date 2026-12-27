@@ -6,12 +6,25 @@ module AssetListHelper
   # The column that each order follows, and which way.
   ARIA_SORTS = { "rises" => %w[day descending], "falls" => %w[day ascending], "name" => %w[name ascending] }.freeze
 
-  # Categories, orders and searches are other ways into the same list, whose pages have an address each.
   def list_seo(page)
-    name = page.home? ? "homepage" : "instruments"
-    number = page.pagy.page if page.plain? && page.pagy.page > 1
-    { title: list_title(page), description: t("seo.#{name}.description"), canonical: root_url(page: number),
+    { title: list_title(page), description: list_description(page), canonical: list_canonical(page),
       noindex: page.query.present? || page.order.sort.present? }
+  end
+
+  # Orders and searches are other ways into a category, whose pages have an address each. The home page only opens
+  # the whole list: its next pages are those of /instruments.
+  def list_canonical(page)
+    number = page.pagy.page if page.query.nil? && page.order.sort.nil? && page.pagy.page > 1
+    return root_url if page.home? && number.nil?
+
+    instruments_url(category: (page.category unless page.category == "all"), page: number)
+  end
+
+  def list_description(page)
+    return t("seo.homepage.description") if page.home?
+    return t("seo.instruments.description") if page.category == "all"
+
+    t("seo.instruments.descriptions.#{page.category}")
   end
 
   def list_title(page)

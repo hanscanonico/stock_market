@@ -16,6 +16,17 @@ RSpec.describe "Sitemap" do
     expect(Rails.public_path.join("sitemap.xml")).not_to exist
   end
 
+  it "lists the whole list and the categories that have prices, in both languages", :aggregate_failures do
+    create(:stock_value, asset: Asset.find_by_symbol("AAPL"))
+    get "/sitemap.xml"
+
+    addresses = Nokogiri::XML(response.body).remove_namespaces!.xpath("//url/loc").map(&:text)
+    expect(addresses).to include("https://vantage-ledger.com/instruments", "https://vantage-ledger.com/fr/instruments",
+                                 "https://vantage-ledger.com/instruments?category=stock",
+                                 "https://vantage-ledger.com/fr/instruments?category=stock")
+    expect(addresses.grep(/category=etf/)).to be_empty
+  end
+
   it "answers the HEAD request a crawler or curl -I sends" do
     head "/sitemap.xml"
 

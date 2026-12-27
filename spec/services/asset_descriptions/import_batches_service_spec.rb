@@ -36,10 +36,11 @@ RSpec.describe AssetDescriptions::ImportBatchesService do
     })
   end
 
-  def stub_status(status)
+  def stub_status(status, **dates)
     allow(batches_api).to receive(:retrieve).with("msgbatch_1")
                                             .and_return(Anthropic::Messages::MessageBatch.new(id: "msgbatch_1",
-                                                                                              processing_status: status))
+                                                                                              processing_status: status,
+                                                                                              **dates))
   end
 
   before { allow(batches_api).to receive(:results_streaming).with("msgbatch_1").and_return(results) }
@@ -102,6 +103,17 @@ RSpec.describe AssetDescriptions::ImportBatchesService do
         expect(AssetDescription.count).to eq(0)
         expect(batch.reload.failed_count).to eq(1)
       end
+    end
+  end
+
+  context "with a batch whose results Anthropic has deleted" do
+    before { stub_status(:ended, archived_at: 3.weeks.ago) }
+
+    it "closes it as failed without reading results, so that its descriptions can be asked for again" do
+      described_class.call(client: client)
+
+      expect(batch.reload).to have_attributes(succeeded_count: 0, failed_count: 4, imported_at: be_present)
+      expect(batches_api).not_to have_received(:results_streaming)
     end
   end
 

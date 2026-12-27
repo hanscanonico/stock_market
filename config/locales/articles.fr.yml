@@ -283,9 +283,9 @@ fr:
         headline: "Comment investir en bourse : le guide complet pour débutants"
         description: "Comment commencer à investir en bourse : PEA ou compte-titres, ETF, montant à investir et erreurs à éviter. Un guide clair, étape par étape."
       what-is-an-etf:
-        title: "Qu'est-ce qu'un ETF ? Fonctionnement expliqué"
+        title: "Qu'est-ce qu'un ETF ? Définition et fonctionnement"
         headline: "Qu'est-ce qu'un ETF ? Le fonctionnement des trackers expliqué"
-        description: "Les ETF (trackers) expliqués simplement : fonctionnement, frais, réplication physique ou synthétique, ETF éligibles au PEA et comment bien choisir."
+        description: "ETF (tracker) : définition simple, différence avec une action, frais, réplication physique ou synthétique, ETF éligibles au PEA et comment choisir."
       index-funds-vs-etfs-vs-mutual-funds:
         title: "ETF, fonds indiciels ou fonds actifs ?"
         headline: "ETF, fonds indiciels et fonds actifs : quelles différences ?"
@@ -325,19 +325,19 @@ fr:
       portfolio-rebalancing:
         title: "Rééquilibrer son portefeuille : quand et comment"
         headline: "Rééquilibrer son portefeuille : pourquoi, quand et comment le faire"
-        description: "Pourquoi un portefeuille dérive, rééquilibrage calendaire ou par seuil, les méthodes fiscalement efficaces et la fréquence vraiment utile."
+        description: "Rééquilibrer son portefeuille en six étapes : mesurer la dérive, choisir entre date fixe et seuil, limiter l'impôt et trouver la bonne fréquence."
       msci-world-vs-sp-500:
         title: "MSCI World ou S&P 500 : lequel choisir ?"
         headline: "MSCI World ou S&P 500 : quel indice choisir pour son ETF ?"
         description: "MSCI World ou S&P 500 ? Exposition géographique et sectorielle, performances actualisées, risque de change et ETF qui répliquent chacun des deux."
       sp-500-historical-returns:
-        title: "Performance historique du S&P 500"
+        title: "Performance historique du S&P 500 et rendement moyen"
         headline: "Performance historique du S&P 500 : rendements annuels, moyennes et krachs"
         description: "Rendements du S&P 500 sur 1 à 30 ans actualisés chaque jour, performance année par année en dollars et en euros, plus grands krachs et apport des dividendes."
       nasdaq-100-historical-returns:
-        title: "Performance historique du Nasdaq 100"
+        title: "Nasdaq 100 : performance historique et rendement moyen"
         headline: "Performance historique du Nasdaq 100 : rendements, krachs et prime tech"
-        description: "Rendements du Nasdaq 100 sur 1 à 30 ans, chaque année depuis 1986, ses krachs de 2000 et 2022 et la comparaison avec le S&P 500."
+        description: "Rendement moyen du Nasdaq 100 sur 5, 10, 15, 20 et 30 ans, performance de chaque année depuis 1986, pires krachs et comparaison avec le S&P 500."
       cac-40-historical-returns:
         title: "Performance historique du CAC 40"
         headline: "Performance historique du CAC 40 : rendements, krachs et dividendes"

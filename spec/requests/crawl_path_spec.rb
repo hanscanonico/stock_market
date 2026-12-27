@@ -96,36 +96,54 @@ RSpec.describe "Crawl path to instruments" do
     expect(response).to redirect_to("/instruments?category=stock&items=50")
   end
 
-  describe "canonical and hreflang of a paged listing" do
+  describe "canonical and hreflang of the lists" do
     def head_href(selector)
       response.parsed_body.at_css(selector)&.[]("href")
     end
 
-    it "points page 2 at itself" do
-      get "/", params: { page: 2 }
-
-      expect(head_href('link[rel="canonical"]')).to eq("https://vantage-ledger.com/?page=2")
+    def canonical_of(address)
+      get address
+      head_href('link[rel="canonical"]')
     end
 
-    it "points French page 2 at itself and cross-links the same page in both languages" do
-      get "/fr", params: { page: 2 }
-
-      expect(head_href('link[rel="canonical"]')).to eq("https://vantage-ledger.com/fr?page=2")
-      expect(head_href('link[rel="alternate"][hreflang="en"]')).to eq("https://vantage-ledger.com/?page=2")
-      expect(head_href('link[rel="alternate"][hreflang="fr"]')).to eq("https://vantage-ledger.com/fr?page=2")
-      expect(head_href('link[rel="alternate"][hreflang="x-default"]')).to eq("https://vantage-ledger.com/?page=2")
+    it "points each list and its next pages at themselves", :aggregate_failures do
+      %w[/instruments /instruments?page=2 /instruments?category=stock /instruments?category=stock&page=2
+         /fr/instruments?category=stock /fr/instruments?category=stock&page=2].each do |address|
+        expect(canonical_of(address)).to eq("https://vantage-ledger.com#{address}")
+      end
     end
 
-    it "consolidates the /instruments listing onto the home page's page 2" do
-      get "/instruments", params: { page: 2 }
+    it "cross-links the same page of a category in both languages", :aggregate_failures do
+      get "/fr/instruments", params: { category: "stock", page: 2 }
 
-      expect(head_href('link[rel="canonical"]')).to eq("https://vantage-ledger.com/?page=2")
+      expect(head_href('link[hreflang="en"]')).to eq("https://vantage-ledger.com/instruments?category=stock&page=2")
+      expect(head_href('link[hreflang="fr"]')).to eq("https://vantage-ledger.com/fr/instruments?category=stock&page=2")
+      expect(head_href('link[hreflang="x-default"]')).to eq("https://vantage-ledger.com/instruments?category=stock&page=2")
     end
 
-    it "keeps the bare home URL as the canonical of page 1" do
-      get "/", params: { page: 1 }
+    it "keeps the bare address for the home page and leaves its next pages to the whole list", :aggregate_failures do
+      expect(canonical_of("/?page=1")).to eq("https://vantage-ledger.com/")
+      expect(canonical_of("/?page=2")).to eq("https://vantage-ledger.com/instruments?page=2")
+      expect(canonical_of("/fr")).to eq("https://vantage-ledger.com/fr")
+      expect(canonical_of("/fr?page=2")).to eq("https://vantage-ledger.com/fr/instruments?page=2")
+    end
 
-      expect(head_href('link[rel="canonical"]')).to eq("https://vantage-ledger.com/")
+    it "points other ways into a category at the category", :aggregate_failures do
+      category = "https://vantage-ledger.com/instruments?category=stock"
+
+      expect(canonical_of("/instruments?category=all")).to eq("https://vantage-ledger.com/instruments")
+      expect(canonical_of("/instruments?category=stock&items=25")).to eq(category)
+      expect(canonical_of("/instruments?category=stock&sort=name&page=2")).to eq(category)
+      expect(canonical_of("/instruments?category=stock&search=CRAWL")).to eq(category)
+    end
+
+    it "describes each category in its own words", :aggregate_failures do
+      I18n.available_locales.each do |locale|
+        texts = Asset::CATEGORIES.map { |name| I18n.t("seo.instruments.descriptions.#{name}", locale: locale) }
+
+        expect(texts.uniq.size).to eq(texts.size)
+        expect(texts.map(&:length)).to all(be_between(100, 160))
+      end
     end
   end
 end
