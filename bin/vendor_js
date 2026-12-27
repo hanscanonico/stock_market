@@ -11,7 +11,7 @@ require "net/http"
 
 ROOT = File.expand_path("..", __dir__)
 
-# package => { local path => dist path on cdn.jsdelivr.net }
+# package => { local path => dist path in the npm package }
 SOURCES = {
   "chart.js" => {
     "vendor/javascript/chart.js.js" => "dist/chart.umd.js"
@@ -37,40 +37,34 @@ importmap_path = File.join(ROOT, "config/importmap.rb")
 importmap = File.read(importmap_path)
 drift = []
 
-MAX_ATTEMPTS = 3
+# Only the check may ask the second: the files we serve are written from one source.
+MIRRORS = ["https://cdn.jsdelivr.net/npm", "https://unpkg.com"].first(mode == "check" ? 2 : 1).freeze
+MAX_ATTEMPTS = 4
 TRANSIENT_ERRORS = [
   SocketError, Net::OpenTimeout, Net::ReadTimeout, EOFError, OpenSSL::SSL::SSLError,
   Errno::ECONNRESET, Errno::ECONNREFUSED, Errno::EPIPE
 ].freeze
 
-def fetch(url)
+def fetch(path)
   attempts = 0
   begin
+    url = "#{MIRRORS[attempts % MIRRORS.size]}/#{path}"
     attempts += 1
     URI.parse(url).open(open_timeout: 10, read_timeout: 10, &:read).force_encoding(Encoding::BINARY)
-  rescue OpenURI::HTTPError => e
-    status = e.io.status.first.to_i
-    abort "bin/vendor_js: failed to download #{url} (#{e.message})" unless status == 429 || status >= 500
-
-    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
-    sleep(attempts)
-    retry
-  rescue *TRANSIENT_ERRORS => e
-    abort_after_retries(url, e, attempts) if attempts >= MAX_ATTEMPTS
+  rescue OpenURI::HTTPError, *TRANSIENT_ERRORS => e
+    missing = e.is_a?(OpenURI::HTTPError) && e.io.status.first == "404"
+    if missing || attempts >= MAX_ATTEMPTS
+      abort "bin/vendor_js: failed to download #{url}, attempt #{attempts} (#{e.message})"
+    end
 
     sleep(attempts)
     retry
   end
 end
 
-def abort_after_retries(url, error, attempts)
-  abort "bin/vendor_js: failed to download #{url} after #{attempts} attempts (#{error.message})"
-end
-
 pinned.each do |package, version|
   SOURCES.fetch(package) { abort "bin/vendor_js: no vendored files mapped for #{package}" }.each do |local, dist|
-    url = "https://cdn.jsdelivr.net/npm/#{package}@#{version}/#{dist}"
-    remote = fetch(url)
+    remote = fetch("#{package}@#{version}/#{dist}")
     file = File.join(ROOT, local)
     next if File.exist?(file) && File.binread(file) == remote
 
