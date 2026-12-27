@@ -126,11 +126,11 @@ module Arena
 
     # What the same rules made from a few later days: the lowest, the highest and how late the last one started.
     def late_starts
-      starts = dated(@backtest.late_starts)
+      starts = @backtest.late_starts
       return if starts.empty?
 
       low, high = starts.map(&:last).minmax
-      { low: low, high: high, days: (starts.last.first - points.first.first).to_i }
+      { low: low, high: high, days: (starts.last.first.to_date - points.first.first.to_date).to_i }
     end
 
     def verdict = lead&.positive? ? :ahead : :behind
@@ -231,21 +231,10 @@ module Arena
       value.each_with_index.to_h { |row, index| [index.to_s, row] }
     end
 
-    def points
-      @points ||= dated(@backtest.equity)
-    end
-
-    def benchmark_points
-      @benchmark_points ||= dated(@backtest.benchmark)
-    end
-
-    def even_split_points
-      @even_split_points ||= dated(@backtest.even_split)
-    end
-
-    def dated(series)
-      series.map { |date, value| [Date.iso8601(date), value] }
-    end
+    # Their days stay ISO 8601 text, as stored: the chart writes thousands of them back as they are.
+    def points = @backtest.equity
+    def benchmark_points = @backtest.benchmark
+    def even_split_points = @backtest.even_split
 
     def paginated_rounds
       @paginated_rounds ||= @paginate.call(@backtest.rounds)

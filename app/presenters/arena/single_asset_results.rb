@@ -14,9 +14,9 @@ module Arena
     def self.file_rows = build.rows
     def self.file_columns = FILE_COLUMNS
 
-    def self.build(templates: RuleTemplate.all)
+    def self.build(templates: RuleTemplate.all, symbols: Example::ASSETS)
       stored = Backtest.asset_examples.without_series.with_last_trade
-                       .where(example_key: templates.map(&:key), example_symbol: Example::ASSETS)
+                       .where(example_key: templates.map(&:key), example_symbol: symbols)
       new(templates: templates, stored: stored.index_by { |result| [result.example_key, result.example_symbol] })
     end
 

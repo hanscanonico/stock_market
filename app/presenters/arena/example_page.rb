@@ -43,8 +43,9 @@ module Arena
     def follow = @viewer&.arena_follows&.find_by(example.key)
 
     def guide = template.article
-    def studies = Studies.pages(all_singles)
-    def compared? = all_singles.compared.key?(symbol)
+    def studies = Studies.names
+
+    def compared? = symbol.present? && SingleAssetResults.build(symbols: [symbol]).compared.any?
 
     def beat_holding? = result.lead&.positive?
 
@@ -85,6 +86,5 @@ module Arena
     private
 
     def tested = @tested ||= Example.tested.keys
-    def all_singles = @all_singles ||= SingleAssetResults.build
   end
 end

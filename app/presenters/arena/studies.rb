@@ -3,6 +3,10 @@
 module Arena
   # The pages that compare every single-asset test, by the last part of their address, without those not ready yet.
   module Studies
+    extend CachedRead
+
+    WEEKLY_RESULTS = [StockResult, ExitLimitResult, SettingResult].freeze
+
     def self.pages(singles = SingleAssetResults.build)
       { "buy-and-hold" => BuyAndHoldPage.build,
         "best-strategy" => BestStrategyPage.build(singles),
@@ -16,6 +20,15 @@ module Arena
         "take-profit" => ExitLimitPage.build(:take_profit),
         "indicator-settings" => IndicatorSettingsPage.build }.compact
     end
+
+    # For the pages that only link to them: building them all reads thousands of results.
+    def self.names = cache_read("arena/studies", renewals, RuleTemplate.all, Date.current) { pages.keys }
+
+    # Moves once a result behind one of them is renewed: a weekly one is then written anew, with a new id.
+    def self.renewals
+      [Backtest.single_asset_tests.renewal_fingerprint, *WEEKLY_RESULTS.map { |kind| kind.maximum(:id) }].join("/")
+    end
+    private_class_method :renewals
 
     # The last day behind each address, with the pairs of strategies: they are drawn from the buy-and-hold study.
     def self.last_dates

@@ -66,6 +66,12 @@ RSpec.describe Arena::EquityCurve do
 
       expect(described_class.yearly_returns(points)).to eq(2024 => 10.0, 2025 => -10.0, 2026 => 10.0)
     end
+
+    it "reads the days of a stored test, which are text" do
+      points = [["2024-11-04", 99_900.0], ["2024-12-31", 110_000.0], ["2025-12-31", 99_000.0]]
+
+      expect(described_class.yearly_returns(points)).to eq(2024 => 10.0, 2025 => -10.0)
+    end
   end
 
   describe ".max_drawdown_pct" do
