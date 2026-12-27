@@ -74,7 +74,7 @@ module LlmsTxt
     end
 
     def translate(key)
-      I18n.t(key, locale: LOCALE, price: ProPrice::LAUNCH)
+      I18n.t(key, locale: LOCALE, price: ProPrice::CURRENT)
     end
   end
 end

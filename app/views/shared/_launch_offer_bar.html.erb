@@ -1,7 +1,7 @@
-<aside class="offer-bar" aria-label="<%= t("launch_offer.label") %>" data-controller="launch-offer">
+<aside class="offer-bar" aria-label="<%= t("launch_offer.label") %>" data-controller="launch-offer" data-launch-offer-cookie-value="<%= LaunchOfferHelper::CLOSED_COOKIE %>">
   <%= paywall_link_to class: "offer-bar-link" do %>
-    <%= t("launch_offer.text", price: ProPrice::LAUNCH, regular_price: ProPrice::REGULAR) %>
-    <span class="offer-bar-action"><%= t("launch_offer.link") %></span>
+    <%= t("launch_offer.text", price: ProPrice::CURRENT, regular_price: ProPrice::REGULAR) %>
+    <span class="font-semibold underline nowrap"><%= t("launch_offer.link") %></span>
   <% end %>
   <button type="button" class="offer-bar-close btn-bare" data-action="launch-offer#close" aria-label="<%= t("launch_offer.close") %>">&times;</button>
 </aside>

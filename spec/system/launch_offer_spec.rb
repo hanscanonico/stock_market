@@ -8,8 +8,7 @@ RSpec.describe "Launch offer bar", :js do
     accept_cookie_consent
   end
 
-  def close_button = find("button[aria-label='Close the launch offer']")
-  def close_the_bar = close_button.click
+  def close_the_bar = find("button[aria-label='Close the launch offer']").send_keys(:enter)
 
   it "leads to the plans, where it no longer shows", :aggregate_failures do
     visit support_path
@@ -19,22 +18,16 @@ RSpec.describe "Launch offer bar", :js do
     expect(page).to have_no_css(".offer-bar")
   end
 
-  it "closes at once, and stays closed on the next pages", :aggregate_failures do
+  it "closes at once, and stays closed on the next pages for 30 days", :aggregate_failures do
     visit support_path
     close_the_bar
     expect(page).to have_no_css(".offer-bar")
+    cookie = page.driver.browser.manage.cookie_named(LaunchOfferHelper::CLOSED_COOKIE.to_s)
+    expect(cookie[:expires].to_time).to be_within(1.hour).of(30.days.from_now)
 
     click_link "About"
     expect(page).to have_css("h1", text: "About VantageLedger")
     expect(page).to have_no_css(".offer-bar", visible: :all)
-  end
-
-  it "remembers for 30 days" do
-    visit support_path
-    close_the_bar
-    cookie = page.driver.browser.manage.cookie_named(LaunchOfferHelper::CLOSED_COOKIE.to_s)
-
-    expect(cookie[:expires].to_time).to be_within(1.hour).of(30.days.from_now)
   end
 
   it "stays closed on the way back to a page left with it open", :aggregate_failures do
@@ -48,18 +41,11 @@ RSpec.describe "Launch offer bar", :js do
     expect(page).to have_no_css(".offer-bar")
   end
 
-  it "closes from the keyboard" do
-    visit support_path
-    close_button.send_keys(:enter)
-
-    expect(page).to have_no_css(".offer-bar")
-  end
-
   context "with a phone" do
     after { clear_emulated_width }
 
-    def bottom_of(selector) = find(selector).evaluate_script("this.getBoundingClientRect().bottom")
-    def top_of(selector) = find(selector).evaluate_script("this.getBoundingClientRect().top")
+    def top_of(selector) = find(selector).rect.y
+    def bottom_of(selector) = find(selector).rect.then { it.y + it.height }
 
     it "fits above the header and leaves the cookie notice alone, in both languages", :aggregate_failures do
       page.execute_script("localStorage.removeItem('cookie_consent')")
@@ -72,6 +58,19 @@ RSpec.describe "Launch offer bar", :js do
         expect(bottom_of(".offer-bar")).to be <= top_of(".navbar-bar")
         expect(bottom_of(".offer-bar")).to be <= top_of(".cookie-banner")
         expect(find(".offer-bar-close").rect).to have_attributes(width: be >= 24, height: be >= 24)
+      end
+    end
+
+    it "leaves the header's menu under the header, before and after the bar has scrolled away", :aggregate_failures do
+      emulate_width(390)
+      visit support_path
+
+      [0, 300].each do |scrolled|
+        page.execute_script("window.scrollTo({ top: #{scrolled}, behavior: 'instant' })")
+        find("button[aria-controls='navbar-links']").click
+        expect(top_of("#navbar-links")).to be_within(1).of(bottom_of(".navbar-bar"))
+        find("button[aria-controls='navbar-links']").send_keys(:escape)
+        expect(page).to have_no_css("#navbar-links")
       end
     end
   end

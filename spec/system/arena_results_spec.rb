@@ -131,7 +131,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
     expect(page).to have_text("This round began on Dec 5, 2026 instead of Nov 16, 2026.")
 
     visit arena_result_path("week", "2026-12-20")
-    expect(page).to have_no_text("instead of")
+    expect(find("main")).to have_no_text("instead of")
   end
 
   it "reads naturally in French", :aggregate_failures do

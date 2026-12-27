@@ -1,4 +1,4 @@
-<% set_seo(title: t("seo.pricing.title"), description: t("seo.pricing.description", price: ProPrice::LAUNCH), canonical: new_subscription_url) %>
+<% set_seo(title: t("seo.pricing.title"), description: t("seo.pricing.description", price: ProPrice::CURRENT), canonical: new_subscription_url) %>
 
 <div class="pricing-page">
   <div class="pricing-plans">
@@ -22,7 +22,7 @@
       <p class="pricing-price">
         <s><span class="visually-hidden"><%= t("subscriptions.new.old_price") %></span> <%= monthly_price(ProPrice::REGULAR) %></s>
         <span class="visually-hidden"><%= t("subscriptions.new.current_price") %></span>
-        <%= monthly_price(ProPrice::LAUNCH) %><span><%= t("subscriptions.new.per_month") %></span></p>
+        <%= monthly_price(ProPrice::CURRENT) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
