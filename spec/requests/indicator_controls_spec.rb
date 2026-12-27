@@ -22,6 +22,16 @@ RSpec.describe "Indicator controls" do
     ])
   end
 
+  it "answers in HTML whatever format is asked for", :aggregate_failures do
+    ["application/json", "text/vnd.turbo-stream.html", "image/png"].each do |accept|
+      get indicator_instrument_path(stock.symbol, kind: :sma), headers: { "Accept" => accept }
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/html")
+      expect(response.parsed_body.css(".indicator-chip")).to be_present
+    end
+  end
+
   it "draws with the default of a field the visitor emptied, and shows it" do
     IndicatorConfig::REGISTRY.values.select { |config| config.params.any? }.each do |config|
       get indicator_instrument_path(stock.symbol, kind: config.kind),

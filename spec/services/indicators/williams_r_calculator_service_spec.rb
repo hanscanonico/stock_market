@@ -38,7 +38,7 @@ RSpec.describe Indicators::WilliamsRCalculatorService do
         values = build_values(highs, lows, closes)
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        expect(result.compact).to all(be_between(-100, 0))
+        expect(result.compact).to be_present.and all(be_between(-100, 0))
       end
     end
 

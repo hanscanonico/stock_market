@@ -29,7 +29,7 @@ RSpec.describe Indicators::FisherTransformCalculatorService do
         rows = Array.new(40) { |i| [101.0 + i, 99.0 + i] }
         result = described_class.call(asset_values: build_values(rows), period: 10).fetch(:value)
 
-        expect(result.compact.all?(&:finite?)).to be true
+        expect(result.compact).to be_present.and all(be_finite)
       end
     end
 
@@ -38,7 +38,7 @@ RSpec.describe Indicators::FisherTransformCalculatorService do
         rows = Array.new(20) { [100.0, 100.0] }
         result = described_class.call(asset_values: build_values(rows), period: 10).fetch(:value)
 
-        expect(result.compact.all?(&:finite?)).to be true
+        expect(result.compact).to be_present.and all(be_finite)
       end
     end
   end

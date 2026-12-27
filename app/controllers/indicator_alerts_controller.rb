@@ -37,7 +37,7 @@ class IndicatorAlertsController < ApplicationController
     return head(:no_content) unless user_signed_in?
 
     preview = IndicatorAlerts::Preview.build(IndicatorAlert.new(indicator_alert_params), saved: alert_named(:alert_id))
-    render partial: "preview", locals: { preview: preview }, layout: false
+    render partial: "preview", locals: { preview: preview }, layout: false, formats: :html
   end
 
   def create

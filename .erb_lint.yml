@@ -4,6 +4,9 @@
 # flagging metrics/complexity offenses in templates.
 EnableDefaultLinters: true
 
+# The default leaves out the text emails and the Turbo Stream templates.
+glob: "**/*.erb"
+
 # In CI, Bundler installs gems into vendor/bundle, so --lint-all would otherwise
 # pick up ERB templates shipped inside gems. Restrict linting to our own views.
 exclude:

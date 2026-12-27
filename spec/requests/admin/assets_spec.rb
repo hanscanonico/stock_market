@@ -14,6 +14,20 @@ RSpec.describe "Admin::Assets" do
     end
   end
 
+  describe "GET /admin/instruments/:symbol/edit" do
+    before { sign_in create(:user, role: "admin") }
+
+    { "en" => "December 01, 2026 at 04:15 PM", "fr" => "1er décembre 2026 à 16:15" }.each do |locale, written|
+      it "writes the last sync in the reader's language, #{locale}" do
+        asset = create(:stock, last_synced_at: Time.utc(2026, 12, 1, 16, 15))
+
+        get edit_admin_instrument_path(asset), headers: { "Accept-Language" => locale }
+
+        expect(response.parsed_body.at_css("dl").text.squish).to include("#{written} (")
+      end
+    end
+  end
+
   describe "PATCH /admin/instruments/:symbol" do
     let(:asset) { create(:stock) }
 

@@ -42,7 +42,7 @@ RSpec.describe Indicators::ChaikinOscillatorCalculatorService do
         values = uniform_values(20, high: 110, low: 90, close: 100, volume: 1000)
         result = described_class.call(asset_values: values).fetch(:value)
 
-        expect(result.compact).to all(be_within(0.01).of(0.0))
+        expect(result.compact).to be_present.and all(be_within(0.01).of(0.0))
       end
     end
 

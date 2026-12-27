@@ -544,6 +544,7 @@ en:
         symbol_label: "Symbol:"
         name_label: "Name:"
         last_synced_label: "Last Synced:"
+        last_synced_format: "%B %d, %Y at %I:%M %p"
         never_synced: "Never synced"
         custom_name_label: "Custom Name"
         custom_name_placeholder: "Leave blank to use default name"

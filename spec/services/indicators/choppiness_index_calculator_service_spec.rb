@@ -90,7 +90,7 @@ RSpec.describe Indicators::ChoppinessIndexCalculatorService do
         values = build_values(highs, lows, closes)
         result = described_class.call(asset_values: values, period: 14).fetch(:value)
 
-        expect(result.compact).to all(be_between(0, 100))
+        expect(result.compact).to be_present.and all(be_between(0, 100))
       end
     end
   end

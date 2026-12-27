@@ -583,6 +583,7 @@ fr:
         symbol_label: "Symbole :"
         name_label: "Nom :"
         last_synced_label: "Dernière sync :"
+        last_synced_format: "%-d %B %Y à %H:%M"
         never_synced: "Jamais synchronisé"
         custom_name_label: "Nom personnalisé"
         custom_name_placeholder: "Laisser vide pour utiliser le nom par défaut"

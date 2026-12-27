@@ -48,7 +48,7 @@ RSpec.describe Indicators::ElderRayCalculatorService do
         values = trending_values(25)
         result = described_class.call(asset_values: values, period: 13)
 
-        expect(result[:bull_power].compact).to all(be > 0)
+        expect(result[:bull_power].compact).to be_present.and all(be > 0)
       end
 
       it "bear_power is negative in a downtrend" do
@@ -60,7 +60,7 @@ RSpec.describe Indicators::ElderRayCalculatorService do
         )
         result = described_class.call(asset_values: values, period: 13)
 
-        expect(result[:bear_power].compact).to all(be < 0)
+        expect(result[:bear_power].compact).to be_present.and all(be < 0)
       end
     end
 
