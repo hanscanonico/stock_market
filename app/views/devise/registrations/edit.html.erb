@@ -26,7 +26,11 @@
       <% end %>
       <%= render "devise/registrations/billing_button" %>
     <% else %>
-      <p><%= t("devise.registrations.edit.subscription_free") %></p>
+      <% if pro_trial_ends_on %>
+        <p><%= t("pro_trials.account", date: pro_trial_ends_on) %></p>
+      <% else %>
+        <p><%= t("devise.registrations.edit.subscription_free") %></p>
+      <% end %>
       <%= paywall_link_to upgrade_text, class: "btn btn-primary btn-sm" %>
     <% end %>
   <% end %>

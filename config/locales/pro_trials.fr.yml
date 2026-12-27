@@ -1,0 +1,11 @@
+fr:
+  pro_trials:
+    offer: "Essai gratuit de 7 jours"
+    terms: "Sans carte bancaire"
+    running: "Essai de Pro jusqu'au %{date}"
+    before_the_end: "Votre essai gratuit dure jusqu'au %{date}. Si vous vous abonnez avant, le premier paiement est prélevé aussitôt."
+    plan_after: "Votre plan après l'essai"
+    account: "Votre essai gratuit de Pro dure jusqu'au %{date}. Votre compte repassera ensuite au plan Gratuit, sauf si vous vous abonnez. Rien de ce que vous avez créé ne sera supprimé."
+    create:
+      started: "Votre essai de Pro a commencé. Il se termine le %{date}, et rien ne vous sera facturé."
+      unavailable: "L'essai gratuit de Pro est réservé aux comptes qui n'en ont jamais eu et n'ont jamais été abonnés à Pro."

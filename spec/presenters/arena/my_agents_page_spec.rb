@@ -15,6 +15,15 @@ RSpec.describe Arena::MyAgentsPage do
     end
   end
 
+  describe "#upgrade?" do
+    it "is for a free member with every free agent in use", :aggregate_failures do
+      free_member = create(:user)
+      expect(described_class.build(user: free_member)).not_to be_upgrade
+      create(:arena_agent, :private_agent, user: free_member)
+      expect(described_class.build(user: free_member)).to be_upgrade
+    end
+  end
+
   describe "#rows" do
     context "with no current round" do
       it "reports nil value and return" do

@@ -81,3 +81,6 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
   daily limit refuses a backtest, with the limit in force, the strategy and the horizon. Every refused try
   counts, so read it per person. Reopening an earlier run, or a run refused because another is in progress,
   sends nothing.
+- **A ninth event, `pro_trial_started` (STO-120)**, fires once per account when a member starts the free Pro
+  trial. It is not a subscription and never counts as `subscription_started`; its `plan` property still reads
+  `free`.

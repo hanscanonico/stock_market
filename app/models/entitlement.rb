@@ -96,7 +96,7 @@ module Entitlement
   end
 
   def pro?(user)
-    user&.pro? || false
+    user.present? && (user.pro? || user.pro_trial_running?)
   end
   private_class_method :pro?
 end

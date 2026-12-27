@@ -33,9 +33,9 @@ places, and each quota in two (STO-20).
 ## Consequences
 
 - A new plan rule goes into `Entitlement`, with a row in `entitlement_spec` and, if a controller or view
-  asks it, an ability and a row in the `ability_spec` matrix. A direct `user.pro?` is fine for showing the
-  plan itself (navbar badge, billing page) or for choosing an upsell, but not for deciding what a user
-  may do.
+  asks it, an ability and a row in the `ability_spec` matrix. A direct `user.pro?` is fine only for showing the
+  plan itself (navbar badge, billing page). What a user may do, and whether to offer them Pro, comes from
+  `Entitlement`: a limit is one of the free plan if its rule gives a number, and Pro lifts it.
 - A rule on which the plans differ is also a line of the pricing page: it gets a place in
   `Subscriptions::PricingPage::RULES` and a `subscriptions.new.rules.<name>` text in each language.
   `pricing_page_spec` fails until it has them.
@@ -43,3 +43,10 @@ places, and each quota in two (STO-20).
   and counts the day's `ScreenerUsage` itself, because a scan already run that day does not count again.
 - Downgraded users keep `notify: true` on their saved screens. The daily job asks
   `Entitlement.notify_saved_screener?` at send time, so they get no email.
+- **A Pro trial gives Pro's rights without the Pro plan (STO-120).** `users.pro_trial_ends_at` is set once, by
+  `Users::StartProTrialService`, for a free member who has never had a trial nor a Stripe subscription; the
+  `:upgrade` gate notice offers it. It lasts through the seventh day after the click, in UTC, so that the date on the
+  pages is a day the member still has. `users.plan` stays `free`, Stripe knows nothing of it, and `Entitlement` alone
+  reads the date, so the trial ends by itself when the time passes, with no job or webhook. Any subscription
+  status ends it for good, so a subscription taken during the trial and canceled later doesn't bring it back.
+  At its end nothing is deleted: the member is held to the free limits exactly as after a canceled subscription.

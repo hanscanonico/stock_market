@@ -276,9 +276,13 @@ RSpec.describe "Price alerts" do
       expect(page_text).not_to include("Upgrade to Pro")
     end
 
-    it "says it once on a form that is refused" do
+    it "says it once on a form that is refused, and still offers Pro and its trial", :aggregate_failures do
       set("360")
       expect(page_text.scan("yours is in use").size).to eq(1)
+      gate = response.parsed_body.at_css(".gate-notice")
+      expect(gate.at_css("a")["href"]).to eq(new_subscription_path)
+      expect(gate.at_css("form").to_h).to include("action" => pro_trial_path)
+      expect(gate.at_css("[name=back_to]")).to be_nil
     end
 
     { "paused" => ->(alert) { patch toggle_price_alert_path(alert) },
@@ -333,10 +337,19 @@ RSpec.describe "Price alerts" do
       end
     end
 
-    it "leads to the plans once the free alert is used" do
-      set("350")
-      get instrument_path(symbol: "AAPL")
-      expect(button["href"]).to start_with(new_subscription_path)
+    context "with the free alert used" do
+      before { set("350") }
+
+      it "opens the form, which offers the free trial of Pro" do
+        get instrument_path(symbol: "AAPL")
+        expect(button["href"]).to eq(new_price_alert_path(asset_id: apple.id))
+      end
+
+      it "leads to the plans once that trial is taken" do
+        user.update!(pro_trial_ends_at: 1.day.ago)
+        get instrument_path(symbol: "AAPL")
+        expect(button["href"]).to start_with(new_subscription_path)
+      end
     end
   end
 

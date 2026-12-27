@@ -14,6 +14,10 @@ FactoryBot.define do
       plan { "pro" }
     end
 
+    trait :on_pro_trial do
+      pro_trial_ends_at { 3.days.from_now }
+    end
+
     trait :with_stripe do
       stripe_customer_id { "cus_#{SecureRandom.hex(8)}" }
       stripe_subscription_id { "sub_#{SecureRandom.hex(8)}" }

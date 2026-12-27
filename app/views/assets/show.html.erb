@@ -28,7 +28,7 @@
                     new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
       <% end %>
       <% if @show.alertable? %>
-        <% if !user_signed_in? || can?(:create_indicator_alert, :asset) %>
+        <% if alert_form_open? %>
           <%= link_to phone_label(t("alerts.actions.add_alert"), t("alerts.actions.add_alert_short")),
                       new_price_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
         <% else %>

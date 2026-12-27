@@ -1846,7 +1846,8 @@ CREATE TABLE public.users (
     locale character varying,
     claude_emails_through date,
     watchlist_move_percent integer,
-    internal boolean DEFAULT false NOT NULL
+    internal boolean DEFAULT false NOT NULL,
+    pro_trial_ends_at timestamp(6) without time zone
 );
 
 
@@ -3605,6 +3606,7 @@ SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
 ('20261227233000'),
+('20261227213000'),
 ('20261227190000'),
 ('20261227120000'),
 ('20261227100000'),

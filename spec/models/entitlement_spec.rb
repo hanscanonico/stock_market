@@ -208,4 +208,26 @@ RSpec.describe Entitlement do
       expect([pro_user, free_user, nil].map { |user| described_class.public_send(rule, user) }).to eq([true, false, false])
     end
   end
+
+  describe "a free member's Pro trial" do
+    let(:rules) do
+      %i[active_alert_limit saved_screener_limit daily_screener_scan_limit arena_agent_limit arena_follow_limit daily_backtest_limit
+         daily_assistant_call_limit notify_saved_screener? email_arena_trades? publish_arena_agent? check_arena_settings?]
+    end
+
+    def rights(user) = rules.index_with { described_class.public_send(it, user) }
+
+    it "gives every right of Pro while it runs" do
+      expect(rights(build_stubbed(:user, :on_pro_trial))).to eq(rights(pro_user))
+    end
+
+    {
+      "its time has passed" => { pro_trial_ends_at: 1.minute.ago },
+      "a subscription was started and canceled during it" => { pro_trial_ends_at: 3.days.from_now, subscription_status: "canceled" }
+    }.each do |reason, attributes|
+      it "is over once #{reason}" do
+        expect(rights(build_stubbed(:user, **attributes))).to eq(rights(free_user))
+      end
+    end
+  end
 end
