@@ -65,6 +65,10 @@ production:
   evaluate_indicator_alerts_after_catch_up:
     class: EvaluateIndicatorAlertsJob
     schedule: "50 10 * * *"
+  # In New York's morning and the afternoon in Paris, as its email asks for a choice.
+  keep_to_plan:
+    class: KeepToPlanJob
+    schedule: "42 13 * * *"
   check_price_alerts:
     class: CheckPriceAlertsJob
     schedule: "*/5 * * * *"

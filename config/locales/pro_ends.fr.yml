@@ -1,0 +1,16 @@
+fr:
+  alerts:
+    paused_by_plan:
+      one: "Le plan gratuit garde %{count} alerte active"
+      other: "Le plan gratuit garde %{count} alertes actives"
+  plan_mailer:
+    pro_ended:
+      subject:
+        one: "%{count} alerte est en pause : le plan gratuit en permet %{kept} à la fois"
+        other: "%{count} alertes sont en pause : le plan gratuit en permet %{kept} à la fois"
+      free:
+        one: "Votre compte est maintenant au plan gratuit, qui garde %{count} alerte active. Parmi vos alertes actives, la plus ancienne le reste, et nous avons mis les autres en pause :"
+        other: "Votre compte est maintenant au plan gratuit, qui garde %{count} alertes actives. Parmi vos alertes actives, les plus anciennes le restent, et nous avons mis les autres en pause :"
+      choose: "Rien n'est supprimé. Pour utiliser l'une de celles-ci à la place, mettez en pause l'alerte active, puis réactivez celle que vous voulez."
+      pro: "Avec Pro, elles repartent toutes d'elles-mêmes."
+      see_pro: "Voir ce que Pro ajoute"

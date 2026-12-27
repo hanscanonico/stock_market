@@ -1,0 +1,11 @@
+<%= t(".free", count: @kept) %>
+
+<% @alerts.each do |alert| %>
+- <%= alert.asset.processed_name %> (<%= alert.asset.symbol %>)<%= t("arena.colon") %><%= alert_condition(alert) %>
+<% end %>
+
+<%= t(".choose") %>
+<%= t("indicator_alert_mailer.triggered.manage_link") %><%= t("arena.colon") %><%= indicator_alerts_url(member: true) %>
+
+<%= t(".pro") %>
+<%= t(".see_pro") %><%= t("arena.colon") %><%= new_subscription_url(member: true) %>

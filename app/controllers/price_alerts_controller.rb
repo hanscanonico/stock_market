@@ -56,7 +56,7 @@ class PriceAlertsController < ApplicationController
     if @price_alert.reached?
       redirect_to indicator_alerts_path, status: :see_other
     elsif @price_alert.active?
-      @price_alert.update_columns(active: false, updated_at: Time.current)
+      @price_alert.pause
       redirect_to indicator_alerts_path, notice: t("price_alerts.flash.paused"), status: :see_other
     else
       resume

@@ -96,6 +96,13 @@ RSpec.describe Billing::SubscriptionHandlerService do
       expect(user.plan).to eq("pro")
     end
 
+    it "leaves the alerts to a job, so that nothing about them can undo the payment" do
+      event = build_event("checkout.session.completed", { client_reference_id: user.id.to_s, customer: "cus_123",
+                                                          subscription: "sub_123" })
+
+      expect { described_class.call(event) }.to have_enqueued_job(KeepToPlanJob).with(user).once
+    end
+
     context "with a cancellation date left from a previous subscription" do
       let(:user) { create(:user, subscription_cancel_at: 1.week.ago) }
 

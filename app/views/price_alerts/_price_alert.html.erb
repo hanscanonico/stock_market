@@ -12,6 +12,7 @@
   </div>
 
   <div class="alert-row-right flex items-center gap-3">
+    <%= paused_by_plan_note(price_alert) %>
     <span class="badge <%= price_alert.active? ? "badge-success" : "badge-info" %>"><%= price_alert_status(price_alert) %></span>
 
     <% if price_alert.reached? %>

@@ -1238,7 +1238,9 @@ CREATE TABLE public.indicator_alerts (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     last_triggered_bar_on date,
-    during_session boolean DEFAULT false NOT NULL
+    during_session boolean DEFAULT false NOT NULL,
+    paused_by_plan boolean DEFAULT false NOT NULL,
+    CONSTRAINT indicator_alerts_paused_by_plan_are_off CHECK ((NOT (active AND paused_by_plan)))
 );
 
 
@@ -1501,7 +1503,9 @@ CREATE TABLE public.price_alerts (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     range_short_on date,
-    price_at_check numeric(20,8)
+    price_at_check numeric(20,8),
+    paused_by_plan boolean DEFAULT false NOT NULL,
+    CONSTRAINT price_alerts_paused_by_plan_are_off CHECK ((NOT (active AND paused_by_plan)))
 );
 
 
@@ -3607,6 +3611,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261227235000'),
 ('20261227233000'),
 ('20261227220000'),
 ('20261227213000'),

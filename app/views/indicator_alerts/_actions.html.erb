@@ -4,6 +4,7 @@
     <span class="text-xs text-muted"><%= t("alerts.last_triggered", time: time_ago_in_words(indicator_alert.last_triggered_at)) %></span>
   <% end %>
 
+  <%= paused_by_plan_note(indicator_alert) %>
   <span class="badge <%= indicator_alert.active? ? "badge-success" : "badge-info" %>">
     <%= indicator_alert.active? ? t("alerts.status.active") : t("alerts.status.paused") %>
   </span>

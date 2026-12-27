@@ -38,10 +38,7 @@ module Entitlement
     within_limit?(active_alert_limit(user), active_alerts(user))
   end
 
-  # Those able to go off.
-  def active_alerts(user)
-    [user.indicator_alerts, user.price_alerts].sum { it.active.where(asset: Asset.still_quoted).count }
-  end
+  def active_alerts(user) = user.alerts_by_kind.sum { it.able_to_go_off.count }
 
   def saved_screener_cap(user) = saved_screener_limit(user) || MOST_SAVED_SCREENERS
 

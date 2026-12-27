@@ -9,7 +9,6 @@ class PriceAlert < ApplicationRecord
 
   enum :direction, { rise: "rise", fall: "fall" }
 
-  scope :active, -> { where(active: true) }
   scope :waiting, -> { where(reached_on: nil) }
   scope :gone_off, -> { where.not(reached_on: nil) }
   scope :to_announce, -> { gone_off.where(notified_at: nil) }
@@ -35,11 +34,14 @@ class PriceAlert < ApplicationRecord
   end
 
   # Read again under the row lock, as are all changes: a check or another tab may have been there first.
-  def resume(live)
+  # Without a +direction+, it takes the one from the current price.
+  def resume(live, direction: nil)
     with_lock do
       next if reached?
 
+      self.paused_by_plan = false
       arm(live)
+      self.direction = direction if direction
       save
     end
   end

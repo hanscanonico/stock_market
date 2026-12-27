@@ -50,3 +50,8 @@ places, and each quota in two (STO-20).
   reads the date, so the trial ends by itself when the time passes, with no job or webhook. Any subscription
   status ends it for good, so a subscription taken during the trial and canceled later doesn't bring it back.
   At its end nothing is deleted: the member is held to the free limits exactly as after a canceled subscription.
+- **Alerts beyond the free limit are paused once Pro ends**, however it ends: a trial, a subscription or an admin.
+  `KeepToPlanJob` does it as soon as the plan changes, and once a day for the trials, which end without any change to the
+  account. `PlanMailer` tells the member which ones. The oldest stay on, and the member can choose others.
+  `paused_by_plan` marks them, so that Pro turns the same ones on again and leaves off what the member paused. Switch an
+  alert with its `pause` and `resume`, which keep the mark right: the database refuses one that is both on and marked.
