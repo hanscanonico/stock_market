@@ -43,7 +43,8 @@ RSpec.describe Maintenance::SanitizeImportedUsersService do
       harmless = %w[id role plan subscription_status subscription_cancel_at created_at updated_at confirmed_at
                     confirmation_sent_at remember_created_at stripe_event_at analytics_consented_at activated_at locale
                     signup_source signup_medium signup_campaign signup_landing_path claude_emails_through
-                    watchlist_move_percent internal pro_trial_ends_at]
+                    watchlist_move_percent internal pro_trial_ends_at welcome_emails_from
+                    welcome_emails_step]
       values = { string: "theirs", integer: 7, date: Date.current, datetime: Time.current.floor }
       theirs = User.columns.reject { |column| harmless.include?(column.name) }.to_h { |column| [column.name, values.fetch(column.type)] }
       member.update_columns(theirs)

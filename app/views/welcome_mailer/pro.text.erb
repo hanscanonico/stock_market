@@ -6,5 +6,9 @@
 <%= t(".pro", saved: Entitlement::MOST_SAVED_SCREENERS) %>
 
 <%= t(".price", price: monthly_price(ProPrice::CURRENT)) %>
+<% if @user.pro_trial_available? %>
 
-<%= t(".link") %><%= t("arena.colon") %><%= new_subscription_url %>
+<%= t(".trial", days: User::PRO_TRIAL_LENGTH.in_days.to_i) %>
+<% end %>
+
+<%= t(".link") %><%= t("arena.colon") %><%= new_subscription_url(member: true) %>

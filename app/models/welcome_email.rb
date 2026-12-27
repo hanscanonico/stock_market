@@ -11,7 +11,7 @@ WelcomeEmail = Data.define(:step, :day) do
     when :first_alert then user.indicator_alerts.exists? || user.price_alerts.exists?
     when :watchlist then user.watchlist_items.exists?
     when :saved_screen then user.saved_screeners.exists?
-    when :pro then user.pro?
+    when :pro then user.pro? || user.pro_trial_running?
     end
   end
 end

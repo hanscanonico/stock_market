@@ -11,7 +11,7 @@ RSpec.describe WelcomeEmailsJob do
   let!(:user) { travel_to(confirmed_on.in_time_zone + 15.hours) { create(:user) } }
 
   def deliver(on:)
-    travel_to(on.in_time_zone + 8.hours + 38.minutes) do
+    travel_to(on.in_time_zone + 13.hours + 38.minutes) do
       ActionMailer::Base.deliveries.clear
       perform_enqueued_jobs { described_class.perform_now }
     end
@@ -77,6 +77,11 @@ RSpec.describe WelcomeEmailsJob do
       expect(subjects(0..20)).to eq(["Set your first alert"])
     end
 
+    it "says nothing of Pro to a member who is trying it" do
+      user.update!(pro_trial_ends_at: confirmed_on.in_time_zone + 15.days)
+      expect(subjects([13, 14])).to be_empty
+    end
+
     it "doesn't send a skipped step later, once it is undone" do
       watched = create(:watchlist_item, user: user)
       deliver(on: confirmed_on + 4)
@@ -129,13 +134,13 @@ RSpec.describe WelcomeEmailsJob do
     expect(deliver(on: confirmed_on + 1).map(&:to)).to eq([[other.email]])
   end
 
-  it "runs in the morning on the notifications lane, between the checks at current prices", :aggregate_failures do
+  it "runs in New York's morning on the notifications lane, between the checks at current prices", :aggregate_failures do
     tasks = YAML.load_file(Rails.root.join("config/recurring.yml"), aliases: true)["production"]
     cron = Fugit::Cron.parse(tasks.dig("welcome_emails", "schedule"))
     crons = tasks.except("welcome_emails").values.pluck("schedule").select { it&.include?("*") }.map { Fugit::Cron.parse(it) }
-    taken = crons.select { |other| other.hours.nil? || other.hours.include?(8) }.flat_map(&:minutes)
+    taken = crons.select { |other| other.hours.nil? || other.hours.include?(13) }.flat_map(&:minutes)
 
-    expect(cron.hours).to eq([8])
+    expect(cron.hours).to eq([13])
     expect(taken).not_to include(*cron.minutes)
     expect(described_class.queue_name).to eq("notifications")
   end

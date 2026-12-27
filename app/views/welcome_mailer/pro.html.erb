@@ -6,5 +6,8 @@
 </ul>
 <p><%= t(".pro", saved: Entitlement::MOST_SAVED_SCREENERS) %></p>
 <p><%= t(".price", price: monthly_price(ProPrice::CURRENT)) %></p>
+<% if @user.pro_trial_available? %>
+  <p><%= t(".trial", days: User::PRO_TRIAL_LENGTH.in_days.to_i) %></p>
+<% end %>
 
-<p style="margin-top: 24px;"><strong><%= link_to t(".link"), new_subscription_url %></strong></p>
+<p style="margin-top: 24px;"><strong><%= link_to t(".link"), new_subscription_url(member: true) %></strong></p>

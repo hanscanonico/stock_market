@@ -15,6 +15,7 @@ class WelcomeMailer < ApplicationMailer
 
   # Nothing if the member stopped the series since this one was queued.
   def welcome(user)
+    @user = user
     recurring_mail("welcome", user, subject: default_i18n_subject) if user.welcome_emails_from
   end
 end
