@@ -1,0 +1,48 @@
+/* The first line and its name, then the second, then the one they are compared with. */
+.growth-chart :is(path:nth-of-type(1), .small-chart-legend > :nth-child(2)) { --line-color: var(--accent); }
+
+.growth-chart :is(path:nth-of-type(2), .small-chart-legend > :nth-child(3)) { --line-color: var(--compared); }
+
+.growth-chart :is(path:nth-of-type(3), .small-chart-legend > :nth-child(4)) { --line-color: var(--ink-muted); }
+
+.growth-chart path {
+  fill: none;
+  stroke: var(--line-color);
+  stroke-width: var(--border-width-2);
+  stroke-linejoin: round;
+}
+
+/* The first two colors look the same in grey. */
+.growth-chart path:nth-of-type(2) { stroke-dasharray: 6 2; }
+
+.growth-chart path:nth-of-type(3) { stroke-width: var(--border-width-1); }
+
+/* The key of a line, then its text on top of the longest one it takes: nothing moves while the chart is read. */
+.growth-chart .small-chart-legend > * {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.growth-chart .small-chart-legend > :not(:first-child)::before {
+  content: "";
+  width: 1.5em;
+  margin-right: var(--space-1);
+  border-top: var(--border-width-2) solid var(--line-color);
+}
+
+.growth-chart .small-chart-legend > :nth-child(3)::before { border-top-style: dashed; }
+
+.growth-chart .small-chart-legend > :nth-child(4)::before { border-top-width: var(--border-width-1); }
+
+.growth-chart .small-chart-legend > ::after {
+  content: attr(data-longest);
+  visibility: hidden;
+}
+
+.growth-chart .small-chart-legend > ::after,
+.growth-chart .small-chart-legend > * > * { grid-area: 1 / 2; }
+
+@media (max-width: 30em) {
+  .growth-chart .small-chart-legend { flex-direction: row; }
+}

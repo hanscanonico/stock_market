@@ -17,7 +17,7 @@
               <span class="article-figure-sub"><%= t("articles.data.day_trading.since", year: market.first_date.year) %></span>
             </th>
             <% [market.total.session, market.session_after_costs, market.total.whole].each do |growth| %>
-              <td><%= article_money(growth * OvernightReturnsHelper::STAKE, market.currency) %></td>
+              <td><%= article_money(growth * OvernightReturns::IndexPage::STAKE, market.currency) %></td>
             <% end %>
           </tr>
         <% end %>
@@ -26,6 +26,6 @@
   </div>
   <figcaption class="article-data-caption">
     <%= t("articles.data.day_trading.caption_html",
-          stake: OvernightReturnsHelper::STAKE, cost: order_cost, date: article_date(result.map(&:last_date).max)) %>
+          stake: OvernightReturns::IndexPage::STAKE, cost: order_cost, date: article_date(result.map(&:last_date).max)) %>
   </figcaption>
 </figure>

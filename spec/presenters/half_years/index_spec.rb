@@ -21,6 +21,14 @@ RSpec.describe HalfYears::Index do
     expect(summers.grown(100)).to be_within(0.001).of(104.5)
   end
 
+  it "follows a sum kept in the winters, in the summers and all year, up to the last complete half", :aggregate_failures do
+    chart = index(10, -50, 20, 4).chart(1_000)
+
+    expect(chart.readings.map(&:date)).to eq(%w[2001-04-30 2001-10-31 2002-04-30 2002-10-31].map { Date.iso8601(it) })
+    expect(chart.readings.map { |reading| reading.amounts.map(&:round) })
+      .to eq([[1_000, 1_000, 1_000], [1_000, 1_100, 1_100], [500, 1_100, 550], [500, 1_320, 660]])
+  end
+
   it "pairs each summer with the winter after it, newest first" do
     changes = index(10, 1, 20, 2, 30).years.map { |year, *halves| [year, *halves.map { |half| half&.change }] }
 

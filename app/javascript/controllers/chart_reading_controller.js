@@ -33,22 +33,24 @@ export default class extends Controller {
   // The arrow keys start from the latest price, wherever the pointer was.
   clear() {
     this.shown = undefined
-    this.moveSlider(this.pointsValue.length - 1)
+    this.read(this.pointsValue.length - 1)
     this.element.classList.remove("is-read")
   }
 
   show(index) {
-    const [across, down, text] = this.pointsValue[index]
+    const [across, down] = this.pointsValue[index]
     this.shown = index
     this.markTarget.style.left = `${across}%`
     this.markTarget.style.setProperty("--down", `${down}%`)
-    this.moveSlider(index)
-    this.readingTarget.textContent = text
+    this.read(index)
     this.element.classList.add("is-read")
   }
 
-  moveSlider(index) {
+  // A point has one text, or one for each reading target.
+  read(index) {
+    const texts = [this.pointsValue[index][2]].flat()
     this.sliderTarget.value = index
-    this.sliderTarget.setAttribute("aria-valuetext", this.pointsValue[index][2])
+    this.sliderTarget.setAttribute("aria-valuetext", texts.join(" · "))
+    this.readingTargets.forEach((target, i) => { target.textContent = texts[i] })
   }
 }

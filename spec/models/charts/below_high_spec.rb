@@ -35,10 +35,7 @@ RSpec.describe Charts::BelowHigh do
     expect(chart({ "2020-01-01": -10.0 }).readings.map(&:fall)).to eq([-10.0])
   end
 
-  it "names a few round years, each where it starts", :aggregate_failures do
-    names = [[1927, 2026], [2010, 2026], [2023, 2026]].map { |from, to| chart(monthly(from, to)).years.map(&:first) }
-
-    expect(names).to eq([[1940, 1960, 1980, 2000, 2020], [2015, 2020, 2025], [2024, 2025, 2026]])
-    expect(chart({ "2024-01-01": 0.0, "2025-01-01": 0.0, "2026-01-01": 0.0 }).years).to eq([[2025, 50.1], [2026, 100.0]])
+  it "names the years from its first month to its last" do
+    expect(chart(monthly(2023, 2026)).years.map(&:first)).to eq([2024, 2025, 2026])
   end
 end

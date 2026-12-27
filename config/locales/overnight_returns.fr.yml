@@ -18,6 +18,11 @@ fr:
     total_html: "Depuis le %{date}, %{stake} investis seulement la nuit sont devenus <strong>%{night}</strong>, et %{stake} investis seulement en séance <strong>%{session}</strong>. Investis en permanence : %{whole}."
     night_years: "La nuit a fait mieux que la séance dans %{ahead} des %{total} années complètes."
     rising: "%{nights} des nuits et %{sessions} des séances ont fini en hausse."
+    chart:
+      label: "%{name} : ce que %{stake} sont devenus la nuit, en séance et en permanence"
+      night: "La nuit"
+      session: "En séance"
+      whole: "En permanence"
     table: "%{name} : gains de nuit et en séance par année"
     columns:
       year: "Année"

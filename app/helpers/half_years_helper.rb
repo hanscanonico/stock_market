@@ -18,6 +18,13 @@ module HalfYearsHelper
                              grown: article_money(index.grown_all_year(amount), index.currency))
   end
 
+  def half_year_chart_words(index)
+    amount = article_money(HalfYears::IndexPage::AMOUNT, index.currency)
+    halves = Assets::CalendarMonthsService::HALVES.keys.map { |half| t("calendar_months.halves.#{half}") }
+    { title: growth_chart_title(amount), names: [*halves, t("half_years.chart.all_year")],
+      label: t("half_years.chart.label", name: index.name, amount: amount) }
+  end
+
   # The asterisk is explained under the table.
   def half_year_change_cell(half)
     text = article_percent(half&.change)

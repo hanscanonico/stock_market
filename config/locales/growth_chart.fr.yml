@@ -1,0 +1,5 @@
+fr:
+  growth_chart:
+    title_html: "Ce que %{amount} sont devenus (%{scale})"
+    log_scale: "échelle logarithmique"
+    scale: "Les graphiques ont une échelle logarithmique : une hausse de 10 % y prend partout la même hauteur, quel que soit le montant. Le trait horizontal le plus marqué indique la somme de départ : en dessous, de l'argent a été perdu."

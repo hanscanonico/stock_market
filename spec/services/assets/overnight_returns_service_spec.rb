@@ -22,6 +22,13 @@ RSpec.describe Assets::OvernightReturnsService do
     expect(call).to have_attributes(first_date: Date.new(2025, 12, 30), last_date: Date.new(2026, 1, 5), days: 3)
   end
 
+  it "says what 1 had become by the last session of each month, from the first close on" do
+    seed({ "2025-12-30" => [90, 100], "2025-12-31" => [110, 99], "2026-01-02" => [108.9, 130.68], "2026-01-05" => [130.68, 117.612] })
+
+    expect(call.months.map { |date, grown| [date.iso8601, parts(grown)] })
+      .to eq([["2025-12-30", [1, 1, 1]], ["2025-12-31", [1.1, 0.9, 0.99]], ["2026-01-05", [1.21, 0.972, 1.1761]]])
+  end
+
   it "counts the nights and the sessions that rose, not those that stayed flat", :aggregate_failures do
     seed({ "2026-01-05" => [100, 100], "2026-01-06" => [101, 101], "2026-01-07" => [101, 102], "2026-01-08" => [103, 102],
            "2026-01-09" => [101, 101] })

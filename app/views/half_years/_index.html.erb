@@ -28,6 +28,7 @@
   </table>
 </div>
 <p class="mt-2"><%= half_year_all_year_text(index) %></p>
+<%= render "shared/growth_chart", chart: index.chart(HalfYears::IndexPage::AMOUNT), currency: index.currency, **half_year_chart_words(index) %>
 <p class="mt-2"><%= t("half_years.notes.#{index.key}") %></p>
 <h3 class="mt-6"><%= t("half_years.years_title") %></h3>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("half_years.years_table", name: index.name) %>">

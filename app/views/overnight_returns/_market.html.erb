@@ -7,6 +7,7 @@
   <% end %>
   <li class="mt-1"><%= rising_shares_text(market) %></li>
 </ul>
+<%= render "shared/growth_chart", chart: market.chart, currency: market.currency, **overnight_chart_words(market) %>
 <% if market.recent_years.any? %>
   <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("overnight_returns.table", name: market.name) %>">
     <table class="period-table period-table-compact">

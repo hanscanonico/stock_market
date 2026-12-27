@@ -1,0 +1,10 @@
+<%# locals: (chart:, title:, label:, names:, currency:) %>
+<%= render layout: "shared/small_chart", locals: {
+      kind: "growth-chart", title: title, label: label, names: chart.years,
+      levels: chart_levels(chart) { article_money(it, currency) },
+      readings: growth_readings(chart, names: names, currency: currency)
+    } do %>
+  <% chart.lines.each do |line| %>
+    <path d="<%= line %>" />
+  <% end %>
+<% end %>
