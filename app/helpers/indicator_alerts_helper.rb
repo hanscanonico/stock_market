@@ -8,7 +8,7 @@ module IndicatorAlertsHelper
     right = if alert.threshold.present?
               alert_number(alert.threshold)
             else
-              alert_series_label(alert.compare_kind, alert.compare_period, alert.compare_output)
+              alert_series_label(Indicators::IndicatorSpec.compare(alert))
             end
     left, comparator, right = right, Indicators::Comparator.mirrored(comparator), left if alert.compare_kind == "price"
     "#{left} #{t("alerts.comparators.#{comparator}")} #{right}"
@@ -32,7 +32,7 @@ module IndicatorAlertsHelper
   def alert_live_id(alert, figure) = "#{dom_id(alert)}_#{dom_id(alert.asset, figure)}"
 
   def alert_left_label(alert)
-    alert_series_label(alert.indicator_kind, alert.period, alert.output)
+    alert_series_label(Indicators::IndicatorSpec.left(alert))
   end
 
   # Names the value an email gives, as the condition may start with the price instead.
@@ -83,16 +83,17 @@ module IndicatorAlertsHelper
                                    sides: sides_beside_the_price(item.values))
   end
 
-  def alert_series_label(kind, period, output)
-    return t("alerts.series.price") if kind.to_s == "price"
+  def alert_series_label(spec)
+    return t("alerts.series.price") if spec.kind == "price"
 
-    config = IndicatorConfig::REGISTRY[kind&.to_sym]
-    return kind.to_s unless config
+    config = IndicatorConfig::REGISTRY[spec.kind.to_sym]
+    return spec.kind unless config
 
-    name = alert_output_name(config, output)
-    days = "(#{period})" if period.present? && config.takes_period?
+    name = alert_output_name(config, spec.output)
+    days = "(#{spec.period})" if spec.period.present? && config.takes_period?
     # "MACD line", not "MACD MACD line".
-    (name&.include?(config.abbr) ? [name, days] : [config.abbr, days, name]).compact.join(" ")
+    label = (name&.include?(config.abbr) ? [name, days] : [config.abbr, days, name]).compact.join(" ")
+    spec.day_before? ? t("alerts.series.day_before", series: label) : label
   end
 
   def alert_comparator_options
@@ -128,11 +129,11 @@ module IndicatorAlertsHelper
   end
 
   def sides_beside_the_price(line)
-    line.sides.reject { |side| side.kind == "price" }.map { |side| alert_side(side) }.join(", ")
+    line.sides.reject { |side| side.spec.kind == "price" }.map { |side| alert_side(side) }.join(", ")
   end
 
   def alert_side(side)
-    name = alert_series_label(side.kind, side.period, side.output)
+    name = alert_series_label(side.spec)
     return t("alert_values.missing", name: name) if side.value.nil?
 
     t("alert_values.side", name: name, value: alert_number(alert_reading(side.value)))

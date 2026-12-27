@@ -1435,6 +1435,7 @@ fr:
       is_below: "est en dessous de"
     series:
       price: "Prix (clôture)"
+      day_before: "%{series} de la veille"
     status:
       active: "Active"
       paused: "En pause"

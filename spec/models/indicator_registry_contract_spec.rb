@@ -136,6 +136,25 @@ RSpec.describe "Indicator registry contract" do
     end
   end
 
+  # A series the price always stays on one side of makes a condition that never holds, or always does.
+  both_sides = [1, -1]
+  IndicatorConfig::REGISTRY.each_value.reject(&:paned?).each do |config|
+    it "lets the price pass each line of #{config.kind}, and reads the day before only where it has to" do
+      period = periods_for.call(config).first
+      sides_of = lambda do |output, **options|
+        spec = Indicators::IndicatorSpec.new(kind: config.kind, period: period, params: {}, output: output, **options)
+        histories.flat_map do |bars|
+          spec.series(bars).zip(bars).filter_map { |value, day| (day.close.to_f <=> value) if value }
+        end.uniq
+      end
+
+      config.alert_outputs.each_key do |output|
+        expect(sides_of.call(output, against_price: true)).to include(*both_sides)
+        expect(config.around_the_close?(output)).to eq((both_sides - sides_of.call(output)).any?), output
+      end
+    end
+  end
+
   it "gives a palette only to indicators with periods" do
     expect(IndicatorConfig::REGISTRY.values.select(&:period_free?).select { |c| c.palette.any? }).to be_empty
   end

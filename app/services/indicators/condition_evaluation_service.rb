@@ -143,9 +143,7 @@ module Indicators
       def compute(spec)
         return [] if @rows.empty?
 
-        rows = @rows.last(ConditionEvaluationService.window_for(spec))
-        SeriesResolverService.call(asset_values: rows, kind: spec.kind, period: spec.period,
-                                   params: spec.params, output: spec.output)
+        spec.series(@rows.last(ConditionEvaluationService.window_for(spec)))
       rescue StandardError => e
         report(e, spec.spec_key)
         nil

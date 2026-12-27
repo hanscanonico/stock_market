@@ -16,6 +16,7 @@ IndicatorConfig = Struct.new(
   :fixed_period,
   :full_window,
   :lagging_outputs,
+  :around_the_close,
   :warmup_periods,
   :default_period,
   :day_so_far, :day_before,
@@ -89,6 +90,9 @@ IndicatorConfig = Struct.new(
     outputs.except(*self[:lagging_outputs])
   end
 
+  # An output that takes in the high or low of its own day, so the close of that day never passes it.
+  def around_the_close?(output) = self[:around_the_close].include?(output.to_s)
+
   def resolve_params(submitted = {})
     submitted = submitted.to_h.stringify_keys
     params.to_h do |key, default|
@@ -157,6 +161,7 @@ class << IndicatorConfig
       calculator: attrs.fetch("calculator").constantize,
       outputs: attrs.fetch("outputs"),
       lagging_outputs: attrs["lagging_outputs"] || [],
+      around_the_close: attrs["around_the_close"] || [],
       warmup_extra: WARMUP_LAMBDAS[kind] || attrs["warmup_extra"],
       params: attrs["params"]&.transform_keys(&:to_sym),
       palette: attrs["palette"] || {},
