@@ -4,6 +4,7 @@
 
 REPO_URL="https://github.com/hanscanonico/stock_market"
 RUNNER_DIR="$HOME/actions-runner"
+GUARD="$(cd "$(dirname "$0")/.." && pwd)/deploy/runner/only_deploys.sh"
 TOKEN="${1:?usage: bin/setup_runner <registration-token>}"
 
 release=$(curl -fsSL https://api.github.com/repos/actions/runner/releases/latest)
@@ -20,6 +21,7 @@ echo "${expected_sha}  ${archive}" | sha256sum -c -
 tar xzf "$archive"
 rm "$archive"
 
+echo "ACTIONS_RUNNER_HOOK_JOB_STARTED=$GUARD" > .env
 ./config.sh --unattended --replace \
   --url "$REPO_URL" \
   --token "$TOKEN" \
