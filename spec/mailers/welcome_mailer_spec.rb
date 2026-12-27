@@ -8,12 +8,12 @@ RSpec.describe WelcomeMailer do
   def parts(email) = [email.html_part.body.to_s, email.text_part.body.to_s]
 
   it "asks for one thing in each email, and stops the series in one click", :aggregate_failures do
-    links = { first_alert: "/stock-alerts", watchlist: "/instruments", saved_screen: "/screeners", pro: "/pricing" }
+    links = { first_alert: "/price_alerts/new", watchlist: "/instruments", saved_screen: "/screeners", pro: "/pricing" }
     links.each do |step, path|
       email = described_class.public_send(step, user)
 
       expect(email.to).to eq([user.email])
-      expect(parts(email)).to all(include("http://example.com#{path}", "/unsubscribe/welcome/")), step.to_s
+      expect(parts(email)).to all(include("http://example.com#{path}?member=true", "/unsubscribe/welcome/")), step.to_s
       expect(email["List-Unsubscribe"].value).to include("/unsubscribe/welcome/")
     end
   end
@@ -21,12 +21,12 @@ RSpec.describe WelcomeMailer do
   it "quotes the free plan and the price from where they are set" do
     expect(parts(described_class.pro(user))).to all(include(
       "#{Entitlement::FREE_ACTIVE_ALERTS} active alert", "#{Entitlement::FREE_SAVED_SCREENERS} saved screen",
-      "#{Entitlement::FREE_DAILY_SCREENER_SCANS} screens a day", "€#{ProPrice::CURRENT} a month"
+      "#{Entitlement::FREE_DAILY_SCREENER_SCANS} scans a day", "€#{ProPrice::CURRENT} a month"
     ))
   end
 
-  it "offers the free trial of Pro to those who can still take it, once signed in", :aggregate_failures do
-    expect(parts(described_class.pro(user))).to all(include("try it free for 7 days", "/pricing?member=true"))
+  it "offers the free trial of Pro to those who can still take it", :aggregate_failures do
+    expect(parts(described_class.pro(user))).to all(include("try it free for 7 days"))
 
     user.update!(pro_trial_ends_at: 1.day.ago)
     expect(parts(described_class.pro(user)).join).not_to include("try it free")

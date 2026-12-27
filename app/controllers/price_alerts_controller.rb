@@ -6,7 +6,7 @@ class PriceAlertsController < ApplicationController
   include RetiredAssets
 
   before_action :leave_retired_asset, only: :new
-  before_action :ask_to_sign_up, only: :new, unless: -> { user_signed_in? || member_link? }
+  before_action :ask_to_sign_up, only: :new, unless: :user_signed_in?
   before_action :authenticate_user!
   before_action :find_alert, only: %i[edit update destroy toggle]
   before_action -> { leave_retired_asset(@price_alert.asset) }, only: %i[edit update]

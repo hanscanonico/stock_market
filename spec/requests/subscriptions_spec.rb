@@ -25,15 +25,6 @@ RSpec.describe "Subscriptions" do
         end
       end
 
-      it "asks a member who comes from an email to sign in first, then shows it", :aggregate_failures do
-        member = create(:user)
-        get new_subscription_path(member: true)
-        expect(response).to redirect_to(new_user_session_path)
-
-        post user_session_path, params: { user: { email: member.email, password: member.password } }
-        expect(response).to redirect_to(new_subscription_path(member: true))
-      end
-
       it "tells search engines the price of the page", :aggregate_failures do
         { "/pricing" => "Pro for €5 a month", "/fr/pricing" => "Pro pour 5 € par mois" }.each do |path, price|
           get path

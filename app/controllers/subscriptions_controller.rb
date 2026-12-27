@@ -5,7 +5,7 @@ class SubscriptionsController < ApplicationController
   # unpaid/incomplete subs, not just the grace-period statuses that preserve Pro access.
   LIVE_STATUSES = %w[active trialing past_due unpaid incomplete].freeze
 
-  before_action :authenticate_user!, unless: :open_to_visitors?
+  before_action :authenticate_user!, except: %i[new create]
 
   def new
     return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user&.pro?
@@ -56,8 +56,6 @@ class SubscriptionsController < ApplicationController
   end
 
   private
-
-  def open_to_visitors? = action_name.in?(%w[new create]) && !member_link?
 
   def ask_to_sign_up
     store_location_for(:user, new_subscription_path)

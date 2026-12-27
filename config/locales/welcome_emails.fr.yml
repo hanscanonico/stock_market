@@ -5,8 +5,8 @@ fr:
       welcome: "Bienvenue sur VantageLedger."
       text: "Une alerte surveille un graphique à votre place. Choisissez une action et un prix à atteindre, ou une condition sur un indicateur, comme un RSI qui passe sous 30, et nous vous envoyons un e-mail dès qu'elle est remplie."
       free:
-        one: "Un compte gratuit a %{count} alerte active."
-        other: "Un compte gratuit a %{count} alertes actives."
+        one: "Un compte gratuit permet d'avoir %{count} alerte active."
+        other: "Un compte gratuit permet d'avoir %{count} alertes actives."
       link: "Créer une alerte"
     watchlist:
       subject: "Retrouvez vos actions dans vos favoris"
@@ -28,10 +28,10 @@ fr:
         one: "%{count} screener enregistré"
         other: "%{count} screeners enregistrés"
       scans:
-        one: "%{count} screener par jour"
-        other: "%{count} screeners par jour"
-      pro: "Avec Pro, les alertes et les screeners sont illimités, vous pouvez enregistrer jusqu'à %{saved} screeners, et nous vous envoyons par e-mail les nouveaux résultats de chacun."
-      price: "Pro coûte %{price} par mois, et vous pouvez l'arrêter à tout moment depuis votre compte."
+        one: "%{count} scan par jour"
+        other: "%{count} scans par jour"
+      pro: "Avec Pro, les alertes et les scans sont illimités, vous pouvez enregistrer jusqu'à %{saved} screeners, et nous vous envoyons par e-mail les nouveaux résultats de chacun."
+      price: "Pro coûte %{price} par mois, et vous pouvez le résilier à tout moment depuis votre compte."
       trial: "Vous pouvez d'abord l'essayer gratuitement pendant %{days} jours, sans carte bancaire."
       link: "Voir ce que Pro ajoute"
   recurring_emails:

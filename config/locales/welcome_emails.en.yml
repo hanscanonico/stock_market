@@ -5,8 +5,8 @@ en:
       welcome: "Welcome to VantageLedger."
       text: "An alert watches a chart for you. Pick a stock and a price to reach, or a condition on an indicator, such as the RSI falling below 30, and we email you when it is met."
       free:
-        one: "A free account has %{count} active alert."
-        other: "A free account has %{count} active alerts."
+        one: "A free account can keep %{count} alert active."
+        other: "A free account can keep %{count} alerts active."
       link: "Set an alert"
     watchlist:
       subject: "Keep the stocks you follow in one list"
@@ -28,9 +28,9 @@ en:
         one: "%{count} saved screen"
         other: "%{count} saved screens"
       scans:
-        one: "%{count} screen a day"
-        other: "%{count} screens a day"
-      pro: "With Pro, alerts and screens have no limit, you can save up to %{saved} screens, and we email you the new matches of each one."
+        one: "%{count} scan a day"
+        other: "%{count} scans a day"
+      pro: "With Pro, alerts and scans have no limit, you can save up to %{saved} screens, and we email you the new matches of each one."
       price: "Pro costs %{price} a month, and you can cancel it at any time from your account."
       trial: "You can first try it free for %{days} days, without a card."
       link: "See what Pro adds"
