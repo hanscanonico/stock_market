@@ -1,14 +1,6 @@
 # frozen_string_literal: true
 
 module ArenaHelper
-  # Rules that bought nothing in their first weeks end with the same amount whatever the start.
-  def arena_late_starts(late)
-    low, high = late.values_at(:low, :high).map { |value| arena_money(value) }
-    return t("arena.backtests.late_starts_alike", days: late[:days], amount: low) if low == high
-
-    t("arena.backtests.late_starts", days: late[:days], low: low, high: high)
-  end
-
   # Browsers may end a line after any hyphen: "peut-" then "elle". Only for texts of ours, whose words are short.
   def whole_words(text)
     safe_join(text.split(/(\S+-\S+)/).map.with_index { |part, i| i.odd? ? tag.span(part, class: "nowrap") : part })

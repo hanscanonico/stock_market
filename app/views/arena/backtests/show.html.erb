@@ -39,7 +39,7 @@
     </div>
   </div>
 
-  <p class="text-sm text-muted mb-6"><%= t("arena.backtests.hypothetical") %></p>
+  <p class="text-sm text-muted mb-6"><%= arena_backtest_caveats.join(" ") %></p>
 
   <% if @page.failed? %>
     <div class="alert alert-error"><%= t("arena.backtests.show.failed") %></div>

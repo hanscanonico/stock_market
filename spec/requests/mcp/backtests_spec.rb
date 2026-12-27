@@ -1,0 +1,118 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "Reading backtests through MCP" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  let(:user) { create(:user) }
+  let(:token) { token_of(user) }
+
+  def read(backtest) = ask("get_backtest", id: backtest.token)
+
+  # Two years of a strategy that ended behind its own assets, simply held.
+  def mix(**attributes)
+    create(:arena_backtest, :own_rules, user: user, starts_on: Date.new(2023, 1, 2), ends_on: Date.new(2024, 12, 31),
+                                        final_value: 200_000, total_return_pct: 100, fees_paid: 1234.5,
+                                        equity: [["2023-01-02", 100_000.0], ["2023-06-30", 80_000.0], ["2023-12-29", 125_000.0], ["2024-12-31", 200_000.0]],
+                                        benchmark_symbol: "SPY", benchmark_return_pct: 50,
+                                        benchmark: [["2023-01-02", 100_000.0], ["2023-12-29", 120_000.0], ["2024-12-31", 150_000.0]],
+                                        even_split_size: 4, even_split: [["2023-01-02", 100_000.0], ["2024-12-31", 260_000.0]],
+                                        late_starts: [["2023-01-09", 150_000.0], ["2023-01-30", 210_000.0]], **attributes)
+  end
+
+  def sentences_on_page(backtest)
+    get arena_backtest_path(token: backtest.token)
+    response.parsed_body.css(".arena-verdict, .arena-verdict-check, #luck h2 + p").map { |node| node.text.squish }
+  end
+
+  it "says first what the result is worth, in the words of the page", :aggregate_failures do
+    verdict = read(backtest = mix)["verdict"]
+
+    expect(verdict[0]).to eq("$100,000 became $200,000: $50,000 more than holding SPY, which became $150,000.")
+    expect(verdict[1]).to start_with("But an equal split across every asset on its list, renewed each year, gave $260,000.")
+    expect(verdict[2]).to start_with("Started up to 28 days later, the same rules ended between $150,000 and $210,000.")
+    expect(verdict).to eq(sentences_on_page(backtest))
+  end
+
+  it "puts the result next to holding the benchmark and to its own assets split equally, year by year", :aggregate_failures do
+    answer = read(mix(closed_trades_count: 5, winning_trades_count: 4, average_win_pct: 21, average_loss_pct: -3))
+
+    expect(answer["result"]).to include("return_percent" => 100.0, "return_percent_a_year" => 41.52, "largest_fall_percent" => -20.0, "started_with_usd" => 100_000.0,
+                                        "ended_with_usd" => 200_000.0, "costs_paid_usd" => 1234.5, "trades_closed" => 5, "trades_won" => 4, "average_gain_percent" => 21.0, "average_loss_percent" => -3.0)
+    expect(answer["result"]).not_to have_key("rounds")
+    expect(answer["compared_with_holding"]).to eq("symbol" => "SPY", "return_percent" => 50.0, "return_percent_a_year" => 22.53, "largest_fall_percent" => 0.0)
+    expect(answer["compared_with_equal_split"]).to include("assets" => 4, "return_percent" => 160.0, "return_percent_a_year" => 61.4)
+    expect(answer["years"]).to eq([{ "year" => 2024, "to" => "2024-12-31", "return_percent" => 60.0, "holding_percent" => 25.0 },
+                                   { "year" => 2023, "from" => "2023-01-02", "return_percent" => 25.0, "holding_percent" => 20.0 }])
+    expect(answer["keep_in_mind"].join(" ")).to include("Companies that went bust are missing", "money waiting in cash earns nothing")
+  end
+
+  it "gives no average over four closed trades" do
+    expect(read(mix(closed_trades_count: 4, winning_trades_count: 4, average_win_pct: 21))["result"].keys.grep(/average/)).to be_empty
+  end
+
+  it "says how often a test on one asset did better than random dates, without an equal split of one", :aggregate_failures do
+    backtest = mix(even_split_size: 1, days_invested_pct: 62.5, closed_trades_count: 30, winning_trades_count: 9,
+                   random_beaten_pct: 82.6, random_low_value: 90_000, random_median_value: 140_000, random_high_value: 230_000)
+    answer = read(backtest)
+
+    expect(answer["verdict"].last).to include("did better in 82% of cases. That isn't enough to rule out chance")
+    expect(answer["verdict"]).to eq(sentences_on_page(backtest))
+    expect(answer["result"]).to include("days_invested_percent" => 62.5)
+    expect(answer).not_to have_key("compared_with_equal_split")
+  end
+
+  it "says why nothing is compared, and what was skipped", :aggregate_failures do
+    answer = read(backtest = mix(benchmark: [], benchmark_return_pct: nil, late_starts: [], skips: { "stale_price" => 2 }))
+    get arena_backtest_path(token: backtest.token)
+
+    expect(answer["verdict"]).to all(satisfy { |sentence| main_text.include?(sentence) })
+    expect(answer["verdict"]).to eq(["SPY has no price on January 2, 2023, so this run has no benchmark.", "2 trades were skipped for a missing or implausible price."])
+    expect(answer).not_to have_key("compared_with_holding")
+  end
+
+  it "tells a run in rounds by its rounds", :aggregate_failures do
+    few, enough = [3, 12].map { |count| read(create(:arena_backtest, :succeeded, user: user, rounds_count: count, average_round_pct: 1.5))["result"] }
+
+    expect(few["rounds"]).to eq("counted" => 3, "best_percent" => 6.0, "worst_percent" => -1.0)
+    expect(few.keys.grep(/closed|won/)).to be_empty
+    expect(enough["rounds"]).to include("counted" => 12, "won" => 2, "average_percent" => 1.5)
+  end
+
+  it "says that a run isn't finished, or that it failed, without a result", :aggregate_failures do
+    { "queued" => "isn't finished", "running" => "isn't finished", "failed" => "This backtest failed" }.each do |status, note|
+      answer = read(create(:arena_backtest, user: user, status: status))
+
+      expect(answer).to include("status" => status, "note" => a_string_including(note))
+      expect(answer.keys & %w[result verdict]).to be_empty
+    end
+    expect(read(create(:arena_backtest, user: user, status: "running", updated_at: 1.day.ago))).to include("status" => "failed")
+  end
+
+  it "finds the user's own backtests alone", :aggregate_failures do
+    [create(:arena_backtest, :succeeded).token, "nope"].each do |id|
+      expect(ask("get_backtest", id: id)).to eq("The user has no backtest with the id \"#{id}\". list_backtests gives the ids.")
+    end
+  end
+
+  it "lists them newest first with what tells them apart, and the id that get_backtest takes", :aggregate_failures do
+    old = travel_to(1.day.ago) { mix }
+    create(:arena_backtest, user: user, status: "running")
+    listed = ask("list_backtests")["backtests"]
+
+    expect(listed.pluck("status")).to eq(%w[running succeeded])
+    expect(listed.last).to include("id" => old.token, "return_percent" => 100.0, "compared_with_holding" => { "symbol" => "SPY", "return_percent" => 50.0 })
+    expect(listed.last.keys & %w[verdict result years page]).to be_empty
+    expect(listed.first.keys & %w[return_percent compared_with_holding]).to be_empty
+  end
+
+  it "tells the French account the same in French", :aggregate_failures do
+    user.update!(locale: "fr")
+    answer = read(mix)
+
+    expect(answer["verdict"].first.gsub(/[[:space:]]/, " ")).to start_with("100 000 $ sont devenus 200 000 $ : 50 000 $ de plus")
+    expect(answer["keep_in_mind"].last).to include("l'argent en attente ne rapporte rien")
+    expect(answer.to_json).not_to match(/&#?\w+;|translation missing/i)
+  end
+end

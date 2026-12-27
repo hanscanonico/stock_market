@@ -22,6 +22,8 @@ en:
     not_saved: "Nothing was saved: %{reason}"
     no_agent: "No agent was created: %{reason}"
     no_backtest: "No backtest was started: %{reason}"
+    backtest_unfinished: "This backtest isn't finished. It takes from seconds to a few minutes. get_backtest then has the result."
+    unknown_backtest: 'The user has no backtest with the id "%{id}". list_backtests gives the ids.'
     limits:
       arena_agents:
         one: "No agent was created: the free plan has %{count} Arena agent, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"

@@ -1,20 +1,9 @@
 <% stake = arena_money(Arena::Backtest::STAKE) %>
-<% if page.lead %>
-  <p class="arena-verdict">
-    <%= t(page.verdict, scope: "arena.backtests.verdict", stake: stake,
-                        value: arena_money(page.final_value), gap: arena_money(page.lead.abs),
-                        symbol: page.benchmark_symbol, benchmark: arena_money(page.benchmark_final_value)) %>
-  </p>
-  <% if page.even_split_verdict %>
-    <p class="arena-verdict-check">
-      <%= t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value)) %>
-    </p>
-  <% end %>
+<% if (verdict = arena_backtest_verdict(page)) %>
+  <p class="arena-verdict"><%= verdict %></p>
 <% end %>
-<% if (late = page.late_starts) %>
-  <p class="arena-verdict-check">
-    <%= arena_late_starts(late) %>
-  </p>
+<% [arena_even_split_check(page), arena_late_starts(page.late_starts)].compact.each do |check| %>
+  <p class="arena-verdict-check"><%= check %></p>
 <% end %>
 
 <div class="arena-stats">
@@ -56,9 +45,6 @@
   </div>
 <% end %>
 
-<% if page.benchmark_note %>
-  <p class="text-sm text-muted mb-6"><%= page.benchmark_note %></p>
-<% end %>
-<% if page.skipped_trades.positive? %>
-  <p class="text-sm text-muted mb-6"><%= arena_counted("arena.backtests.summary.skipped", page.skipped_trades) %></p>
+<% [page.benchmark_note, arena_skipped_trades(page)].compact.each do |note| %>
+  <p class="text-sm text-muted mb-6"><%= note %></p>
 <% end %>

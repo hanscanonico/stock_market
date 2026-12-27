@@ -78,10 +78,10 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect(ask("run_backtest", **momentum)).to include("backtest" => "started", "status" => "queued", "from" => "2025-03-03", "to" => "2025-03-28", "rounds" => "week")
       perform_enqueued_jobs(only: Arena::BacktestJob)
 
-      done = ask("list_backtests")["backtests"].sole
+      done = ask("get_backtest", id: ask("list_backtests")["backtests"].sole["id"])
       expect(done).to include("status" => "succeeded", "strategy" => "Momentum Rider", "settings" => { "top_n" => 2, "lookback" => 5 })
       expect(done["result"]).to include("started_with_usd" => 100_000.0, "return_percent" => a_value > 0, "costs_paid_usd" => a_value > 0)
-      expect(ask("run_backtest", **momentum)).to include("backtest" => "already asked for", "status" => "succeeded")
+      expect(ask("run_backtest", **momentum)).to include("backtest" => "already asked for", "id" => done["id"], "result" => done["result"])
 
       sign_in user
       get arena_backtests_path
@@ -107,14 +107,6 @@ RSpec.describe "The Alpha Arena through MCP" do
 
       expect(backtest["does"]).to eq([I18n.t("arena.strategies.market_baseline", locale: :fr)])
       expect([created, backtest].to_json).not_to match(/&#?\w+;/)
-    end
-
-    it "says what a result is compared with: a strategy on one asset, with holding that asset", :aggregate_failures do
-      create(:arena_backtest, :succeeded, user: user, benchmark_symbol: "MSFT", benchmark_return_pct: 727, benchmark_max_drawdown_pct: -37)
-
-      result = ask("list_backtests")["backtests"].sole["result"]
-      expect(result["compared_with_holding"]).to eq("symbol" => "MSFT", "return_percent" => 727.0, "largest_fall_percent" => -37.0)
-      expect(result.keys.grep(/sp500/)).to be_empty
     end
 
     it "starts as far back as the strategy can, without a date" do

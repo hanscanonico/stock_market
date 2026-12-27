@@ -42,8 +42,11 @@ ChatGPT, accept nothing but a sign-in with OAuth.
 - **The free plan has 50 calls a day, Pro has no limit.** Only tool calls count, in one `assistant_usages` row for each
   user and day, on both plans: that table says whether the feature is used. Every other limit is shared with the site: a
   scan takes one of the day's scans, and an alert, a saved screen, an agent or a backtest one of the plan's.
-- **A backtest is started, then read.** `run_backtest` answers at once and `list_backtests` has the result, since a call
+- **A backtest is started, then read.** `run_backtest` answers at once and `get_backtest` has the result, since a call
   that waited would hold a web server thread for minutes. Asking for the same one again gives the first one back.
+- **A result comes with what it is worth.** The return next to the S&P 500 alone makes a list of today's survivors look
+  like a talent for picking. `get_backtest` gives the sentences of the page on the equal split, the later starts and the
+  random dates (ADR 0020, 0028), and its description asks the assistant to pass them on.
 - **An answer repeats the strategy's rules as they were understood**, because a number out of its strategy's range is
   brought back into it without an error. A setting that the strategy doesn't read is refused.
 - **On Pro, "unlimited" means fair use, which bounds what the server does at once.** 30 calls a minute, one backtest at a
