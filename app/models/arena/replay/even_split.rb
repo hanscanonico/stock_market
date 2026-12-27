@@ -36,7 +36,7 @@ module Arena
       end
 
       def usd_closes(assets, day)
-        quotes = Quotes.new(market: @market, on: day).for(assets)
+        quotes = @market.quotes(assets, on: day)
         assets.index_with { |asset| quotes.fetch(asset.id).usd_close&.to_f }.compact
       end
     end

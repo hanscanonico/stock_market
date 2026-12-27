@@ -67,7 +67,7 @@ module Arena
     def quote_all(assets)
       @quotes ||= {}
       missing = assets.uniq(&:id).reject { |asset| @quotes.key?(asset.id) }
-      @quotes.merge!(Quotes.new(market: @market, on: @on).for(missing)) if missing.any?
+      @quotes.merge!(@market.quotes(missing, on: @on)) if missing.any?
     end
 
     def past_their_limits(held)

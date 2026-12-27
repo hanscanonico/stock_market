@@ -124,6 +124,14 @@ module Arena
         conditions.product(assets).index_with { |condition, asset| @series[asset.id].state(condition) }
       end
 
+      # Kept for the day: every pass of a replay asks for the same ones, to trade and then to value what it holds.
+      def quotes(assets, on:)
+        seek(on)
+        missing = assets.reject { |asset| @quotes.key?(asset.id) }
+        @quotes.merge!(Quotes.new(market: self, on: on).for(missing)) if missing.any?
+        @quotes.slice(*assets.map(&:id))
+      end
+
       def execution_prices(asset_ids, on:)
         seek(on)
         asset_ids.uniq.each_with_object({}) do |id, prices|
@@ -160,6 +168,7 @@ module Arena
 
         load_through(on) if on > @loaded_through
         @universe = nil
+        @quotes = {}
         @series.each_value { |series| series.seek(on) }
         @on = on
       end
