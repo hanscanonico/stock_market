@@ -1,0 +1,73 @@
+name: Coming dates
+
+# Specs that hold today and fail on a coming date would block every deploy that day. This run meets them first.
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.day }} (${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      # Fewer jobs at once than the plan runs, so that a pull request's checks never wait for these.
+      max-parallel: 6
+      matrix:
+        # What `date -d` reads: a Monday, the last day of this month, and the next January 1.
+        day: ["next monday + 7 days", "last day of this month", "next january 1"]
+        node: [1, 2, 3, 4]
+    env:
+      RAILS_ENV: test
+      DATABASE_USERNAME: postgres
+      DATABASE_PASSWORD: postgres
+      DATABASE_HOST: localhost
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: .ruby-version
+          bundler-cache: true
+
+      - name: Prepare database
+        run: bin/rails db:test:prepare
+
+      - name: Work out the date
+        env:
+          DAY: ${{ matrix.day }}
+        run: |
+          case "$DAY" in
+            "last day of this month") date=$(date -d "$(date +%Y-%m-01) + 1 month - 1 day" +%F) ;;
+            "next january 1") date="$(($(date +%Y) + 1))-01-01" ;;
+            *) date=$(date -d "$DAY" +%F) ;;
+          esac
+          echo "Running as if on $date"
+          echo "CLOCK_AT=$date" >> "$GITHUB_ENV"
+
+      - name: Run tests
+        run: bundle exec parallel_test -n 4 --only-group ${{ matrix.node }} --type rspec -o "-r ./spec/clock_at.rb"
+
+      - name: Keep screenshots from failed system tests
+        uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screenshots-${{ strategy.job-index }}
+          path: ${{ github.workspace }}/tmp/capybara
+          if-no-files-found: ignore

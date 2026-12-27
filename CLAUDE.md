@@ -108,6 +108,8 @@ end
 - Use factory `:stock_value` (not `:asset_value`) to create `Assets::Value` records; associate via `asset:` param
 - Any new Stimulus controller must ship with a `js: true` system spec covering its user-visible behavior
 - A spec that reads the clock passes on any day: a Monday, January 1, the last day of a month. Try it with `CLOCK_AT=<coming date> bundle exec rspec -r ./spec/clock_at.rb <files>`, or set the date with `travel_to`
+- `.github/workflows/coming-dates.yml` runs the suite each Sunday as if on three coming dates. A failure there is a spec that will block deploys on that date: fix it before
+- `TEST_ENV_NUMBER=<n> bin/break_lines` breaks each changed Ruby line in turn and lists the breaks no spec notices. Run it after changing a condition or a calculation (`--only <file>`, `--shard 1/4`; about 3 seconds a break). It runs the file's own spec and the changed ones without a browser: name others as arguments
 - Never use "when" in `it` descriptions — move the condition into a wrapping `context` block instead (RSpec/NoWhenInIt)
 
 ## Domain Notes
@@ -362,7 +364,7 @@ border-radius: 8px;
 ## Pull request media
 - Visual changes show before/after screenshots on the PR: `bin/pr_media -s before.png after.png` posts them side by side as a comment on the current branch's PR (`-b` appends to the description instead, `-p N` picks another PR, `-n` only prints the markdown)
 - Videos (`.mp4`, `.mov`, `.webm`) get a GIF preview through `ffmpeg` that links to the original
-- Files live on the never-merged `pr-assets` branch under `pr-<n>/`; the repo is private, so they render only for signed-in viewers
+- Files live on the never-merged `pr-assets` branch under `pr-<n>/`; the repo is public, so never post production data or a user's details
 
 ## Agent skills
 
