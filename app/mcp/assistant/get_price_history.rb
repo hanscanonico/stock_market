@@ -2,11 +2,11 @@
 
 module Assistant
   class GetPriceHistory < Tool
+    include Dates
+
     # We share what we work out from prices, not the prices in bulk (ADR 0035).
     LONGEST = 1.year
     USUAL = 3.months
-
-    DATE = { type: "string", description: "A date such as 2026-03-31" }.freeze
 
     tool_name "get_price_history"
     title "Daily closes of an asset"
@@ -34,14 +34,6 @@ module Assistant
     def closes(asset, first, last)
       bars = asset.asset_values.by_date_range(first, last).pluck(:date, :close)
       bars.map { |date, close| [date, AssetFacts.figure(close)] }
-    end
-
-    def date(typed)
-      raise Date::Error unless typed.match?(/\A\d{4}-\d\d-\d\d\z/)
-
-      Date.iso8601(typed)
-    rescue Date::Error
-      raise Refusal, I18n.t("assistant.not_a_date", typed: typed, example: Date.current.iso8601)
     end
   end
 end

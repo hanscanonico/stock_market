@@ -17,7 +17,18 @@ fr:
     metrics: "%{indicator} donne plusieurs valeurs. Choisissez parmi : %{outputs}."
     only_first: "Seuls les %{count} premiers sont donnés."
     no_alert: "Aucune alerte n'a été créée : %{reason}"
+    not_saved: "Rien n'a été enregistré : %{reason}"
+    no_agent: "Aucun agent n'a été créé : %{reason}"
+    no_backtest: "Aucun backtest n'a été lancé : %{reason}"
     limits:
+      arena_agents:
+        one: "Aucun agent n'a été créé : le plan gratuit comprend %{count} agent de l'Arena, et il est utilisé. Supprimez-le sur %{agents}. Pro en comprend davantage : %{url}"
+        other: "Aucun agent n'a été créé : le plan gratuit comprend %{count} agents de l'Arena, et ils sont utilisés. Supprimez-en un sur %{agents}. Pro en comprend davantage : %{url}"
+      public_agents: "Aucun agent n'a été créé : il faut Pro (%{url}) pour classer un agent en public. Sans public_round, il est privé."
+      backtests: "Aucun backtest n'a été lancé : vous avez utilisé les %{limit} backtests en 24 heures du plan gratuit, communs au site et à vos assistants. Avec Pro, ils sont illimités : %{url}"
+      saved_screeners:
+        one: "Rien n'a été enregistré : le plan gratuit comprend %{count} screener enregistré, et il est utilisé. Supprimez-le sur %{saved}. Pro en comprend davantage : %{url}"
+        other: "Rien n'a été enregistré : le plan gratuit comprend %{count} screeners enregistrés, et ils sont utilisés. Supprimez-en un sur %{saved}. Pro en comprend davantage : %{url}"
       scans: "Vous avez utilisé les %{limit} scans par jour du plan gratuit, communs au site et à vos assistants. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
       alerts:
         one: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alerte active, sur un prix ou un indicateur, et elle est utilisée. Mettez-la en pause ou supprimez-la sur %{alerts}. Avec Pro, elles sont illimitées : %{url}"

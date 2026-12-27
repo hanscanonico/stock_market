@@ -53,6 +53,8 @@ module Assistant
 
     def note_beyond(most, total) = (I18n.t("assistant.only_first", count: most) if total > most)
 
+    def helpers = ApplicationController.helpers
+
     def pricing_url = address_of(:new_subscription_path)
 
     def address_of(page, **)

@@ -1,0 +1,51 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+
+RSpec.describe "An investment simulation through MCP" do
+  include ActiveSupport::Testing::TimeHelpers
+
+  let(:token) { token_of(create(:user)) }
+  let(:plan) { { symbol: "AAPL", amount: 100, frequency: "monthly", from: "2026-09-01", to: "2026-11-30" } }
+
+  # A close of 100 on every weekday until October, then of 200.
+  def priced(symbol, **attributes)
+    asset = create(:stock, symbol: symbol, name: "#{symbol} Inc.", **attributes)
+    seed_asset_values(asset, (Date.new(2026, 8, 3)..Date.new(2026, 12, 22)).select(&:on_weekday?)) { |date, _| { close: date < Date.new(2026, 10, 1) ? 100 : 200 } }
+    asset.refresh_price_cache!
+  end
+
+  before do
+    travel_to Time.utc(2026, 12, 23, 9)
+    priced("AAPL")
+  end
+
+  def ask(**) = answer_to("run_simulation", token: token, **)
+
+  it "gives what the amounts became, with the dates and no list of prices", :aggregate_failures do
+    answer = ask(**plan)
+
+    # One share in September, half a share in October and in November.
+    expect(answer).to include("amount" => 100, "invested" => "monthly", "from" => "2026-09-01", "to" => "2026-11-30")
+    expect(answer["results"].sole).to include("symbol" => "AAPL", "currency" => "USD", "purchases" => 3, "total_invested" => 300.0, "final_value" => 400.0,
+                                              "gain_percent" => 33.33, "price" => 200.0, "as_of" => "2026-11-30")
+    expect(answer.to_json.size).to be < 700
+  end
+
+  it "compares two assets, the best first, and runs until today unless told otherwise", :aggregate_failures do
+    priced("MSFT")
+    Asset.find_by_symbol("MSFT").asset_values.where(date: Date.new(2026, 12, 22)).update_all(close: 300)
+    answer = ask(symbol: "AAPL", amount: 100, compare_with: "MSFT", from: "2026-09-01")
+
+    expect(answer["results"].pluck("symbol")).to eq(%w[MSFT AAPL])
+    expect(answer["results"].pluck("as_of")).to all(eq("2026-12-22"))
+  end
+
+  it "says what can't be simulated", :aggregate_failures do
+    create(:interest_rate, symbol: "^TNX", name: "10-year yield")
+    { { symbol: "^TNX" } => "10-year yield", { from: "2026-12-01" } => "The start date must be before the end date.", { from: "last year" } => "is not a date",
+      { compare_with: "NOPE" } => 'no asset with the symbol "NOPE"', { from: "2020-01-01", to: "2020-02-01" } => "We have no prices for this asset in this period" }.each do |change, reason|
+      expect(ask(**plan, **change)).to include(reason)
+    end
+  end
+end

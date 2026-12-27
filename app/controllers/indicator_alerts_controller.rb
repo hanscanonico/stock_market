@@ -41,10 +41,9 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def create
-    @indicator_alert = current_user.indicator_alerts.build(indicator_alert_params)
+    @indicator_alert = IndicatorAlerts::CreateService.call(user: current_user, attributes: indicator_alert_params)
 
-    if current_user.with_lock { @indicator_alert.save }
-      Funnel::ActivateService.call(user: current_user, via: "indicator_alert")
+    if @indicator_alert.persisted?
       redirect_to indicator_alerts_path, notice: t("alerts.flash.created")
     else
       refuse_form(:new)

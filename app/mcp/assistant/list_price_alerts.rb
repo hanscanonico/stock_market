@@ -2,6 +2,8 @@
 
 module Assistant
   class ListPriceAlerts < Tool
+    include AlertLimit
+
     MOST = 100
 
     tool_name "list_price_alerts"
@@ -14,8 +16,7 @@ module Assistant
       alerts = user.price_alerts.includes(:asset).newest_first
       total = alerts.count
       { total: total, note: note_beyond(MOST, total),
-        active_alerts: { used: Entitlement.active_alerts(user), limit: Entitlement.active_alert_limit(user),
-                         counts: "price and indicator alerts" }.compact,
+        active_alerts: active_alerts,
         alerts: alerts.first(MOST).map { |alert| row(alert) } }.compact
     end
 

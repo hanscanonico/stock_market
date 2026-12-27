@@ -17,7 +17,18 @@ en:
     metrics: "%{indicator} gives several values. Choose one of: %{outputs}."
     only_first: "Only the first %{count} are listed."
     no_alert: "No alert was created: %{reason}"
+    not_saved: "Nothing was saved: %{reason}"
+    no_agent: "No agent was created: %{reason}"
+    no_backtest: "No backtest was started: %{reason}"
     limits:
+      arena_agents:
+        one: "No agent was created: the free plan has %{count} Arena agent, and it is in use. Delete it at %{agents}. Pro has more: %{url}"
+        other: "No agent was created: the free plan has %{count} Arena agents, and they are in use. Delete one at %{agents}. Pro has more: %{url}"
+      public_agents: "No agent was created: ranking an agent in public takes Pro (%{url}). Without public_round, it is private."
+      backtests: "No backtest was started: you have used the %{limit} backtests in 24 hours of the free plan, which the site and your assistants share. Pro has no daily limit: %{url}"
+      saved_screeners:
+        one: "Nothing was saved: the free plan has %{count} saved screener, and it is in use. Delete it at %{saved}. Pro has more: %{url}"
+        other: "Nothing was saved: the free plan has %{count} saved screeners, and they are in use. Delete one at %{saved}. Pro has more: %{url}"
       scans: "You have used the %{limit} screener scans a day of the free plan, which the site and your assistants share. They start again at 00:00 UTC. Pro has no daily limit: %{url}"
       alerts:
         one: "No alert was created: the free plan has %{count} active alert, on a price or an indicator, and it is in use. Pause or delete it at %{alerts}. Pro has no limit: %{url}"
