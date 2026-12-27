@@ -14,6 +14,7 @@
   <%= render layout: "shared/section_row", locals: { title: t("access_tokens.connect.title") } do %>
     <p><%= t("access_tokens.connect.address") %></p>
     <%= render "shared/snippet", text: @page.setup.address %>
+    <p><%= t("access_tokens.connect.sign_in") %></p>
     <p><%= link_to t("access_tokens.connect.guide"), ai_assistants_path %></p>
   <% end %>
 
@@ -79,8 +80,9 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: t("access_tokens.rights.title") } do %>
-    <p><%= t("access_tokens.rights.can") %></p>
-    <p><%= t("access_tokens.rights.cannot") %></p>
+    <% %w[read write never].each do |right| %>
+      <p><%= t("assistant_rights.#{right}") %></p>
+    <% end %>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: t("access_tokens.limits.title") } do %>

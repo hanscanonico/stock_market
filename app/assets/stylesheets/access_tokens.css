@@ -82,4 +82,4 @@
   font-size: var(--font-size-sm);
 }
 
-.assistant-limits th[scope="col"] { width: 5.5rem; }
+.assistant-limits th[scope="col"] { width: 25%; }

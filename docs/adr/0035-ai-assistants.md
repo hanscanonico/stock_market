@@ -22,12 +22,12 @@ ChatGPT, accept nothing but a sign-in with OAuth.
   scripts and for assistants that can't open a page.
   - **An assistant says who it is with a metadata document at its own address**, which the MCP specification prefers. We
     fetch it from its site, so that site vouches for the name. One without a document registers itself at
-    `/oauth/register`: nothing vouches for it, and the page that asks for approval says so. That page always names where
+    `/oauth/register`: nothing vouches for it, and the page that asks for approval says so, in its title too. That page always names where
     the answer goes, and always asks, also when the assistant was connected before.
   - **One scope, `assistant`.** It opens `/mcp` and nothing else, so there is nothing to choose from.
   - **A sign-in must name `/mcp` as its target** (`resource`). A hostile MCP server could otherwise send its users to us
     to sign in, and get tokens that work here.
-  - **Tokens last an hour**, and a refresh token works once. Disconnecting revokes both, and any code not used yet, so
+  - **Tokens last an hour**, and a refresh token stops once the tokens it gave are used. Disconnecting revokes both, and any code not used yet, so
     it takes effect at the next call.
   - Doorkeeper keeps only hashes of the tokens. Assistants are public clients: PKCE stands in for a secret.
 - **A tool is a thin adapter** (`Assistant::Tool`, in `app/mcp/`) over what the site already does: the same search, prices,
@@ -49,6 +49,8 @@ ChatGPT, accept nothing but a sign-in with OAuth.
 
 - `issuer` must be the exact address of the site, since assistants compare it letter for letter. A development server on
   another port than 3000 needs `OAUTH_ISSUER`.
+- Fetching a metadata document holds a web server thread for up to ten seconds, so one is fetched at a time. A second
+  sign-in at that moment fails, and works when tried again.
 - Assistants that register themselves leave a row each time. `Maintenance::RetentionJob` deletes one 90 days after its
   last token, and `Rack::Attack` limits how many an address can add.
 - An answer waits up to 2.5 seconds for a current price that a worker is fetching (ADR 0026), then gives the last close.

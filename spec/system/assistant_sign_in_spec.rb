@@ -20,7 +20,7 @@ RSpec.describe "Connecting an AI assistant by signing in", :assistant_sign_in, :
     fill_in "Password", with: user.password
     click_button "Sign in"
 
-    expect(page).to have_css("h1", text: "Connect Helper?").and have_text(user.email)
+    expect(page).to have_css("h1", text: "Connect an unverified app?").and have_text(user.email)
     click_button "Connect"
     expect(page).to have_css("h1", text: "About")
     code = Rack::Utils.parse_query(URI(page.current_url).query).fetch("code")
@@ -44,7 +44,7 @@ RSpec.describe "Connecting an AI assistant by signing in", :assistant_sign_in, :
     login_as(user, scope: :user)
     emulate_width(320)
     visit question
-    expect(page).to have_css("h1", text: "Connecter Helper ?")
+    expect(page).to have_css("h1", text: "Connecter une application non vérifiée ?")
     expect(page_overflow).to eq(0)
 
     visit "/fr/ai-assistants"

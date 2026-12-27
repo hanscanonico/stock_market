@@ -20,7 +20,8 @@ fr:
       confirm: "Révoquer « %{name} » ? L'assistant qui l'utilise cessera aussitôt de fonctionner."
     connect:
       title: "Connecter un assistant"
-      address: "Donnez cette adresse à votre assistant. Il ouvre alors une page de notre site, où vous pouvez l'autoriser :"
+      address: "Donnez cette adresse à votre assistant :"
+      sign_in: "Il ouvre alors une page de notre site, où vous pouvez l'autoriser."
       guide: "Étape par étape pour Claude, ChatGPT et les autres"
     examples:
       title: "Comment utiliser un jeton"
@@ -28,8 +29,6 @@ fr:
       configuration: "Dans Cursor et les autres assistants qui lisent un fichier de configuration :"
     rights:
       title: "Ce qu'il peut faire"
-      can: "Lire les cours, les indicateurs, vos favoris et vos alertes de prix. Ajouter un actif à vos favoris ou l'en retirer, et créer des alertes de prix."
-      cannot: "Il ne peut ni supprimer une alerte, ni modifier votre compte, ni voir votre adresse e-mail."
     limits:
       title: "Limites"
       free: "Vous avez utilisé %{count} des %{limit} appels par jour du plan gratuit. Le compteur repart de zéro à 00:00 UTC."

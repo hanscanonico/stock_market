@@ -13,9 +13,9 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Comment le connecter" } do %>
-    <p>Donnez cette adresse à votre assistant. Elle convient à tous ceux qui savent utiliser un serveur MCP distant :</p>
+    <p>Donnez cette adresse à votre assistant. Elle convient à la plupart de ceux qui savent utiliser un serveur MCP distant :</p>
     <%= render "shared/snippet", text: @guide.setup.address %>
-    <p>Une page de VantageLedger s'ouvre alors : vous vous y connectez, puis vous autorisez l'assistant. Votre mot de passe reste chez nous.</p>
+    <p>Une page de VantageLedger s'ouvre alors : vous vous y connectez, puis vous autorisez l'assistant. L'assistant ne voit jamais votre mot de passe.</p>
     <% unless user_signed_in? %>
       <p>Il vous faut un compte. Le compte gratuit suffit.</p>
       <%= link_to "Créer un compte gratuit", new_user_registration_path, class: "btn btn-primary btn-sm" %>
@@ -48,7 +48,7 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Codex" } do %>
-    <p>Lancez cette commande dans un terminal. Si aucune page de connexion ne s'ouvre, lancez « codex mcp login vantage-ledger ».</p>
+    <p>Lancez cette commande dans un terminal. Si aucune page de connexion ne s'ouvre, lancez <code>codex mcp login vantage-ledger</code>.</p>
     <%= render "shared/snippet", text: @guide.setup.codex_command %>
   <% end %>
 
@@ -58,14 +58,14 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Gratuit et Pro" } do %>
-    <p>Les deux plans permettent de demander les mêmes choses. Vos alertes et vos scans comptent ensemble, qu'ils viennent du site ou d'un assistant :</p>
+    <p>Les deux plans permettent de demander les mêmes choses. Vos alertes et vos scans sont décomptés ensemble, qu'ils viennent du site ou d'un assistant :</p>
     <%= render "assistant_limits", guide: @guide %>
     <p id="fair_use">* Dans la limite d'un usage raisonnable : <%= @guide.pace %> appels par minute.</p>
     <p><%= paywall_link_to "Comparer les plans" %></p>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Ce qu'il ne peut pas faire" } do %>
-    <p>Il ne peut ni supprimer une alerte, ni modifier votre compte, ni voir votre adresse e-mail, ni passer d'ordre chez un courtier. Il lit au plus un an de clôtures quotidiennes, un actif à la fois. Ses réponses sont des informations, pas des conseils en investissement.</p>
+    <p><%= t("assistant_rights.never") %> Il ne peut pas non plus passer d'ordre chez un courtier. Il lit au plus un an de clôtures quotidiennes, un actif à la fois. Ses réponses sont des informations, pas des conseils en investissement.</p>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Pour le déconnecter" } do %>

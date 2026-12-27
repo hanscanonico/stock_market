@@ -6,6 +6,7 @@ module Assistants
     def self.of(application)
       return new(name: application.name, site: nil) unless application.client_id_metadata_materialized_at
 
+      # Doorkeeper names it after both: "claude.ai: Claude".
       site = URI(application.uid).host
       new(name: application.name.delete_prefix("#{site}: "), site: site)
     end

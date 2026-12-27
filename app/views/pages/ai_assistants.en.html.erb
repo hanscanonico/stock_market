@@ -13,9 +13,9 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "How to connect" } do %>
-    <p>Give your assistant this address. It works with any assistant that can use a remote MCP server:</p>
+    <p>Give your assistant this address. It works with most of those that can use a remote MCP server:</p>
     <%= render "shared/snippet", text: @guide.setup.address %>
-    <p>A VantageLedger page then opens, where you sign in and choose to connect it. Your password stays with us.</p>
+    <p>A VantageLedger page then opens, where you sign in and choose to connect it. The assistant never sees your password.</p>
     <% unless user_signed_in? %>
       <p>You need an account. The free one is enough.</p>
       <%= link_to "Create a free account", new_user_registration_path, class: "btn btn-primary btn-sm" %>
@@ -48,7 +48,7 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Codex" } do %>
-    <p>Run this in a terminal. If no page opens to sign in, run “codex mcp login vantage-ledger”.</p>
+    <p>Run this in a terminal. If no page opens to sign in, run <code>codex mcp login vantage-ledger</code>.</p>
     <%= render "shared/snippet", text: @guide.setup.codex_command %>
   <% end %>
 
@@ -65,7 +65,7 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "What it can't do" } do %>
-    <p>It can't delete an alert, change your account or see your email address, and it can't place orders with a broker. It reads at most a year of daily closes, one asset at a time. Its answers are information, not investment advice.</p>
+    <p><%= t("assistant_rights.never") %> It can't place orders with a broker either. It reads at most a year of daily closes, one asset at a time. Its answers are information, not investment advice.</p>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "To disconnect it" } do %>

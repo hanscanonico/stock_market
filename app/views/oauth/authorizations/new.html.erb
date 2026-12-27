@@ -1,15 +1,12 @@
-<% page_title(t("assistant_consent.title", name: consent.name)) %>
-<%= render layout: "devise/shared/card", locals: { title: t("assistant_consent.title", name: consent.name), subtitle: t("assistant_consent.account", email: consent.email) } do %>
-  <p><%= consent.site ? t("assistant_consent.known", name: consent.name, site: consent.site) : t("assistant_consent.unknown", name: consent.name) %></p>
+<% page_title(consent.title) %>
+<%= render layout: "devise/shared/card", locals: { title: consent.title, subtitle: t("assistant_consent.account", email: consent.email) } do %>
+  <p><%= consent.introduction %></p>
   <ul class="consent-rights">
-    <% %i[read write never].each do |right| %>
-      <li><%= t("assistant_consent.rights.#{right}") %></li>
+    <% consent.rights.each do |right| %>
+      <li><%= right %></li>
     <% end %>
   </ul>
-  <p class="text-sm text-muted">
-    <%= t("assistant_consent.destination.#{consent.on_this_device? ? 'device' : 'site'}", host: consent.destination_host) %>
-    <%= t("assistant_consent.stop") %>
-  </p>
+  <p class="text-sm text-muted"><%= consent.destination %> <%= t("assistant_consent.stop") %></p>
 
   <%# The answer goes to the assistant's own address, which Turbo can't follow. %>
   <div class="consent-answers">

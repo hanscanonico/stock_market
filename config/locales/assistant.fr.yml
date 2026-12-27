@@ -1,6 +1,6 @@
 fr:
   assistant:
-    unauthorized: "Il faut un compte VantageLedger. Son propriétaire peut se connecter depuis l'assistant, ou lui donner un jeton d'accès créé depuis la page de son compte."
+    unauthorized: "Il faut se connecter à VantageLedger depuis l'assistant, ou lui donner un jeton d'accès créé sur la page du compte."
     too_fast:
       one: "Cela fait plus de %{limit} appels en une minute. Réessayez dans %{count} seconde."
       other: "Cela fait plus de %{limit} appels en une minute. Réessayez dans %{count} secondes."

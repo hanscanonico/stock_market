@@ -12,15 +12,18 @@ en:
     disconnect_label: "Disconnect %{name}"
     confirm: "Disconnect %{name}? It will stop working at once."
     disconnected: "%{name} is disconnected."
+  assistant_rights:
+    read: "It can read prices, indicators, your watchlist and your price alerts."
+    write: "It can change your watchlist and create price alerts."
+    never: "It can't delete an alert, change your account or see your email address."
   assistant_consent:
-    title: "Connect %{name}?"
-    account: "To your account, %{email}"
-    known: "%{name}, from %{site}, asks to act for you on VantageLedger."
-    unknown: "An app that calls itself “%{name}” asks to act for you on VantageLedger. We can't check that it is who it says."
-    rights:
-      read: "It can read prices, indicators, your watchlist and your alerts."
-      write: "It can change your watchlist and create price alerts."
-      never: "It can't delete an alert, change your account or see your email address."
+    title:
+      known: "Connect %{name}?"
+      unknown: "Connect an unverified app?"
+    account: "Account: %{email}"
+    introduction:
+      known: "%{name}, from %{site}, asks to act for you on VantageLedger."
+      unknown: "An app that calls itself “%{name}” asks to act for you on VantageLedger. We can't check that it is who it says."
     destination:
       site: "Your answer goes to %{host}."
       device: "Your answer goes to an app on this device (%{host}). Connect it only if you have just asked it to."
@@ -31,4 +34,4 @@ en:
       title: "This assistant can't connect"
       subtitle: "Its request is incomplete or out of date"
       retry: "Go back to your assistant and connect VantageLedger again. If it fails a second time, remove VantageLedger from the assistant, then add it again."
-      reason: "What the assistant's makers may ask you for:"
+      reason: "Error code, for the makers of the assistant:"

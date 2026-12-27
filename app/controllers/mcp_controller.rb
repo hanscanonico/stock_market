@@ -19,7 +19,7 @@ class McpController < ActionController::API
   attr_reader :current_user
 
   def require_token
-    @current_user = bearer&.start_with?(AccessToken::PREFIX) ? user_of_access_token : user_of_connected_assistant
+    @current_user = user_of_access_token || user_of_connected_assistant
     return if @current_user
 
     response.headers["WWW-Authenticate"] = challenge
@@ -27,7 +27,8 @@ class McpController < ActionController::API
            json: { jsonrpc: "2.0", id: nil, error: { code: UNAUTHORIZED, message: I18n.t("assistant.unauthorized") } }
   end
 
-  def user_of_access_token = AccessToken.authenticate(bearer)&.user
+  # A random OAuth token can start like one of ours.
+  def user_of_access_token = (AccessToken.authenticate(bearer)&.user if bearer&.start_with?(AccessToken::PREFIX))
 
   def user_of_connected_assistant
     token = Doorkeeper::OAuth::Token.authenticate(request, :from_bearer_authorization)

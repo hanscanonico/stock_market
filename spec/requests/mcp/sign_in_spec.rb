@@ -35,7 +35,7 @@ RSpec.describe "Sign-in of an AI assistant", :assistant_sign_in do
     post user_session_path, params: { user: { email: user.email, password: user.password } }
     expect(response).to redirect_to(question)
     follow_redirect!
-    expect(main.text).to include("Connect Helper?", user.email, "assistant.example")
+    expect(main.text).to include("Connect an unverified app?", user.email, "assistant.example")
   end
 
   context "with a signed-in user" do
@@ -66,7 +66,7 @@ RSpec.describe "Sign-in of an AI assistant", :assistant_sign_in do
       client_id = connect_assistant[:client_id]
       get "/oauth/authorize", params: sign_in_request(client_id)
 
-      expect(main.text).to include("Connect Helper?")
+      expect(main.text).to include("Connect an unverified app?")
     end
 
     it "changes a refresh token for new tokens, once they are used the old ones stop", :aggregate_failures do
@@ -78,6 +78,12 @@ RSpec.describe "Sign-in of an AI assistant", :assistant_sign_in do
       mcp_request("tools/list", token: first[:access_token])
       expect(response).to have_http_status(:unauthorized)
       expect(exchange(first[:client_id], grant_type: "refresh_token", refresh_token: first[:refresh_token])).to include("error" => "invalid_grant")
+    end
+
+    it "takes a token that happens to start like an access token of ours" do
+      allow(Doorkeeper::OAuth::Helpers::UniqueToken).to receive(:generate) { "vl_#{SecureRandom.hex}" }
+
+      expect(call_tool("get_watchlist", token: connect_assistant.fetch(:access_token))["isError"]).to be(false)
     end
 
     it "stops a token after an hour" do
@@ -139,6 +145,18 @@ RSpec.describe "Sign-in of an AI assistant", :assistant_sign_in do
       token = tokens_for_code(client_id, approved_code(client_id)).fetch("access_token")
       mcp_request("tools/list", token: token)
       expect(response).to have_http_status(:ok)
+    end
+  end
+
+  context "with another assistant whose site takes its time" do
+    before { sign_in user }
+
+    it "keeps no second thread waiting" do
+      allow(Doorkeeper::HttpFetcher).to receive(:new)
+      OneClientDocumentAtATime::TURN.try_acquire(1) { get "/oauth/authorize", params: sign_in_request("https://slow.example/client.json") }
+
+      expect(main.text).to include("This assistant can't connect")
+      expect(Doorkeeper::HttpFetcher).not_to have_received(:new)
     end
   end
 

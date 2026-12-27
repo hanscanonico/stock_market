@@ -6,6 +6,14 @@ site = ENV.fetch("OAUTH_ISSUER") do
 end
 mcp_address = Rails.application.config.x.mcp_address = "#{site}/mcp"
 
+# An assistant's site can take ten seconds to give the document that describes it, and the web server has three threads.
+module OneClientDocumentAtATime
+  TURN = Concurrent::Semaphore.new(1)
+
+  def fetch(client_id) = TURN.try_acquire(1) { super }
+end
+Doorkeeper::OAuth::ClientIdMetadataDocument.singleton_class.prepend(OneClientDocumentAtATime)
+
 Doorkeeper.configure do
   orm :active_record
   base_controller "ApplicationController"
