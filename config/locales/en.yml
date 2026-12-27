@@ -122,8 +122,22 @@ en:
     checkout_failed: "We couldn't start the checkout. Please try again in a moment."
     portal_failed: "We couldn't open the billing portal. Please try again in a moment."
     new:
-      title: "Choose your plan"
-      subtitle: "Start free. Go Pro when you want more agents, alerts and backtests."
+      title: "Never miss a move on the stocks you follow"
+      subtitle: "We watch prices and indicators for you, and email you when your conditions are met. Start free, and go Pro for as many alerts and screens as you like."
+      guarantee:
+        title: "%{count}-day money-back guarantee."
+        text_html: "Write to %{email} within %{count} days of your first payment, and we refund it in full. No reason needed."
+      emails:
+        title: "The emails you get"
+        intro: "Written by our alerts and saved screens from the prices of the last close."
+        alert: "When an alert goes off"
+        screen: "When a saved screen finds new stocks, with Pro"
+        screens:
+          oversold: "Oversold US stocks"
+          overbought: "Overbought US stocks"
+        more:
+          one: "and %{count} more"
+          other: "and %{count} more"
       free: "Free"
       pro: "Pro"
       per_month: "/month"

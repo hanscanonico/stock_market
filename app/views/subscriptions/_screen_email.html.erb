@@ -1,0 +1,16 @@
+<%# locals: (email:) %>
+<div class="sample-email">
+  <p class="font-semibold"><%= t("saved_screener_mailer.new_matches.subject", count: email.total) %></p>
+  <p class="text-sm mt-3">
+    <strong><%= t("saved_screener_mailer.new_matches.section_title", name: email.screener.name, count: email.total) %></strong><br>
+    <span class="text-muted"><%= alert_condition_summary(email.screener) %></span>
+  </p>
+  <ul class="sample-email-matches text-sm" role="list">
+    <% email.shown.each do |match| %>
+      <li><span><%= match.symbol %> — <%= match.name %></span> <span><%= alert_number(match.value) %></span></li>
+    <% end %>
+    <% if email.hidden_count.positive? %>
+      <li class="text-muted"><%= t("subscriptions.new.emails.more", count: email.hidden_count) %></li>
+    <% end %>
+  </ul>
+</div>

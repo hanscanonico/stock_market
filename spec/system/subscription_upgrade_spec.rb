@@ -80,7 +80,7 @@ RSpec.describe "Subscription upgrade" do
         visit new_subscription_path(locale: "fr")
 
         expect(page).to have_css("thead", text: "Gratuit Pro", normalize_ws: true)
-        expect(find("thead th:last-child span").evaluate_script("this.offsetWidth")).to be > 1
+        expect(find("thead th:last-child").evaluate_script("this.offsetWidth")).to be > 1
         expect(page_overflow).to eq(0)
         expect(cut_cells).to eq(0)
       end

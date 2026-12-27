@@ -19,7 +19,7 @@
   font-size: var(--font-size-lg);
 }
 
-/* Each plan stands over its column of the table, which takes the same width and the same tint. */
+/* Each plan lines up with its column of the table, which takes the same width and the same tint. */
 .pricing-plan { padding: calc(var(--space-4) + var(--border-width-2)) var(--space-4) var(--space-4); }
 
 .pricing-plan-pro {
@@ -59,6 +59,21 @@
   margin: var(--space-2) 0 0;
   color: var(--ink-muted);
   font-size: var(--font-size-sm);
+}
+
+.pricing-guarantee {
+  margin: var(--space-3) 0 0;
+  font-size: var(--font-size-sm);
+}
+
+.pricing-emails { margin-block: var(--space-10); }
+
+.pricing-emails h3 { font-size: var(--font-size-lg); }
+
+.pricing-emails-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-6) var(--space-8);
 }
 
 .pricing-table {
@@ -121,10 +136,6 @@
 .pricing-both li {
   margin-bottom: var(--space-2);
   break-inside: avoid;
-}
-
-@media (width > 48em) {
-  .pricing-table thead :is(th, td) { padding-block: 0; }
 }
 
 @media (max-width: 48em) {

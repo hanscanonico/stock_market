@@ -6,4 +6,7 @@ module ProPrice
   REGULAR = 9
   CURRENCY = "EUR"
   COUPON = "launch-price"
+
+  # How long after the first payment it is refunded on request, by hand in Stripe.
+  GUARANTEE = 30.days
 end

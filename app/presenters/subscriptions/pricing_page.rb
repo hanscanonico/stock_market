@@ -27,6 +27,12 @@ module Subscriptions
       Row.new(name: rule.to_s.delete_suffix("?"), free: free, pro: pro, fair_use: FAIR_USE.include?(rule))
     end
 
+    # The two emails to show, each nil when the last close gives it nothing to say.
+    def alert_email = @alert_email ||= IndicatorAlerts::SampleEmail.build
+    def screen_email = @screen_email ||= SavedScreeners::SampleEmail.build
+
+    def guarantee_days = ProPrice::GUARANTEE.in_days.to_i
+
     def instrument_count = Asset.still_quoted.count
 
     def fair_use

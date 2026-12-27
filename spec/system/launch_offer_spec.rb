@@ -14,7 +14,7 @@ RSpec.describe "Launch offer bar", :js do
     visit support_path
     find(".offer-bar").click_link("See the plans")
 
-    expect(page).to have_css("h1", text: "Choose your plan")
+    expect(page).to have_css("h1", text: "Never miss a move on the stocks you follow")
     expect(page).to have_no_css(".offer-bar")
   end
 

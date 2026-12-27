@@ -26,10 +26,35 @@
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
+      <p class="pricing-guarantee">
+        <strong><%= t("subscriptions.new.guarantee.title", count: @page.guarantee_days) %></strong>
+        <%= t("subscriptions.new.guarantee.text_html", count: @page.guarantee_days, email: support_mail_to) %>
+      </p>
       <p class="pricing-plan-note"><%= t("subscriptions.new.price_kept") %></p>
       <p class="pricing-plan-note"><%= t("subscriptions.new.billing") %></p>
     </section>
   </div>
+
+  <% if @page.alert_email || @page.screen_email %>
+    <section class="pricing-emails">
+      <h2><%= t("subscriptions.new.emails.title") %></h2>
+      <p class="text-muted text-sm"><%= t("subscriptions.new.emails.intro") %></p>
+      <div class="pricing-emails-list">
+        <% if @page.alert_email %>
+          <div>
+            <h3><%= t("subscriptions.new.emails.alert") %></h3>
+            <%= render "stock_alerts/sample_email", email: @page.alert_email %>
+          </div>
+        <% end %>
+        <% if @page.screen_email %>
+          <div>
+            <h3><%= t("subscriptions.new.emails.screen") %></h3>
+            <%= render "screen_email", email: @page.screen_email %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+  <% end %>
 
   <table class="pricing-table">
     <caption class="visually-hidden"><%= t("subscriptions.new.compare") %></caption>
@@ -37,8 +62,8 @@
     <thead>
       <tr>
         <td></td>
-        <th scope="col"><span class="visually-hidden-desktop"><%= t("subscriptions.new.free") %></span></th>
-        <th scope="col"><span class="visually-hidden-desktop"><%= t("subscriptions.new.pro") %></span></th>
+        <th scope="col"><%= t("subscriptions.new.free") %></th>
+        <th scope="col"><%= t("subscriptions.new.pro") %></th>
       </tr>
     </thead>
     <% @page.groups.each do |group, rows| %>
