@@ -20,8 +20,7 @@ module Arena
       @agent = Arena::AgentCreationService.call(user: current_user, params: form_params)
 
       if @agent.persisted?
-        notice = @agent.continuous? ? t("arena.agents.flash.created_private") : t("arena.agents.flash.created_public")
-        redirect_to alpha_arena_agent_path(@agent), notice: notice
+        redirect_to alpha_arena_agent_path(@agent), notice: t("arena.agents.flash.#{creation_of(@agent)}")
       else
         @form = agent_form(@agent)
         render :new, status: :unprocessable_content, formats: :html
@@ -42,6 +41,12 @@ module Arena
     end
 
     private
+
+    def creation_of(agent)
+      return "created_for_picks" if agent.takes_picks?
+
+      agent.continuous? ? "created_private" : "created_public"
+    end
 
     def require_agent_creation
       return if can?(:create, Arena::Agent)

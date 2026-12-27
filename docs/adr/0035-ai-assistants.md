@@ -38,6 +38,7 @@ ChatGPT, accept nothing but a sign-in with OAuth.
   hand out the prices in bulk. Every price and indicator has its date or time.
 - **An agent is read as its page shows it.** `get_arena_agent` takes any public agent, Claude's with their reasons, and
   the user's private ones. The private agent of someone else is answered like one that doesn't exist.
+- **An assistant can also trade**, by choosing what an agent made for it holds: [ADR 0036](0036-picks-from-an-ai-assistant.md).
 - **Nothing can be deleted**, except an asset from the watchlist, which can be added back.
 - **Limits are sentences.** An answer says which free limit was reached, when it starts again, that Pro has none, and
   where the pricing page is. An unknown symbol is an answer too, with the closest ones, and not an error.

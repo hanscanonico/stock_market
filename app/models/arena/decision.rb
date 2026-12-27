@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # The seam between the Claude API and the engine: written before the round lock, read by
-  # Arena::Strategies::Claude under it. See docs/adr/0005-claude-arena-decisions.md.
+  # What an agent should hold, best first, decided before the round lock and read by its strategy under it: by a
+  # Claude +model+ (docs/adr/0005) or by the assistant that its owner connected under that name (docs/adr/0036).
   class Decision < ApplicationRecord
     STATUSES = %w[succeeded failed].freeze
 
@@ -20,6 +20,19 @@ module Arena
     def self.models_of(rounds)
       answers = status_succeeded.order(:as_of).pluck(:as_of, :model)
       rounds.index_with { |round| answers.find { |as_of, _| round.days.cover?(as_of) }&.last }.compact
+    end
+
+    # Picks sent by an assistant stand until it sends others.
+    def self.in_effect_on(date) = status_succeeded.where(as_of: ..date).newest_first.first
+
+    # Whether a pick has had a close since then. Without picks there is nothing to wait for.
+    def tradeable_by?(date) = picks.empty? || Assets::Value.exists?(asset_id: pick_asset_ids, date: as_of..date)
+
+    # For anyone but its agent's owner.
+    def without_words
+      readonly!
+      assign_attributes(model: nil, rationale: nil, picks: picks.map { |pick| pick.slice("symbol", "asset_id") })
+      self
     end
 
     def pick_asset_ids

@@ -93,8 +93,10 @@
         <%= render "shared/pager", pagy: @agent_page.transactions_pagy, section: "transactions" %>
       <% end %>
     </section>
+  <% elsif @agent_page.awaits_picks? %>
+    <%= render "arena/waiting_for_picks", agent: @agent_page.agent %>
   <% else %>
-    <p class="text-muted"><%= t("arena.empty") %></p>
+    <p class="text-muted"><%= @agent_page.not_started %></p>
   <% end %>
 
   <% if @agent_page.track_record.any? %>
@@ -103,5 +105,7 @@
 
   <% if @agent_page.decision_log? %>
     <%= render "decision_log", agent_page: @agent_page %>
+  <% elsif @agent_page.decisions.any? %>
+    <%= render "pick_lists", agent_page: @agent_page %>
   <% end %>
 </div>

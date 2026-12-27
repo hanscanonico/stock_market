@@ -92,8 +92,8 @@ module ArenaHelper
   end
 
   # "Bought WDC · Sold DIS", each with a link. A text read away from the site needs whole addresses.
-  def arena_decided_trades(trades_by_side, only_path: true)
-    return t("arena.agent.decisions.no_trade") if trades_by_side.empty?
+  def arena_decided_trades(trades_by_side, only_path: true, none: t("arena.agent.decisions.no_trade"))
+    return none if trades_by_side.empty?
 
     safe_join(Arena::Trade::SIDES.filter_map { |side| arena_side_trades(side, trades_by_side[side], only_path) }, " · ")
   end

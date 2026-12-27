@@ -40,7 +40,7 @@ module Arena
     scope :created_since, ->(time) { where(created_at: time..) }
 
     validates :user, presence: true, unless: :example_key?
-    validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.user_selectable.keys.map(&:to_s) } }
+    validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.replayable.keys.map(&:to_s) } }
     validates :horizon, inclusion: { in: HORIZONS }
     validates :starts_on, :ends_on, :fingerprint, presence: true
     validate :window_spans_a_round

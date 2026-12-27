@@ -4,7 +4,7 @@ module Arena
   module StrategyRegistry
     # +params+ ({ key => { min:, max:, default: } }) drives the form, the permit list and clamping; +fixed+ settings
     # can't be tuned. House agents read defaults live, users' keep their config. +ruled+ ones trade a Rulebook.
-    Entry = Struct.new(:klass, :label, :params, :fixed, :universe_category, :house_only, :ruled,
+    Entry = Struct.new(:klass, :label, :params, :fixed, :universe_category, :house_only, :ruled, :takes_picks,
                        keyword_init: true) do
       def initialize(params: {}, fixed: {}, **)
         super
@@ -31,6 +31,7 @@ module Arena
 
     REGISTRY = {
       custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, params: { top_n: TOP_N }, ruled: true),
+      assistant_picks: Entry.new(klass: Arena::Strategies::AssistantPicks, params: { top_n: TOP_N }, takes_picks: true),
       oversold_rsi: Entry.new(
         klass: Arena::Strategies::OversoldRsi, label: "Mean Reverter",
         params: {
@@ -100,17 +101,18 @@ module Arena
       REGISTRY.reject { |_key, entry| entry.house_only }
     end
 
-    def self.ruled?(key)
-      REGISTRY[key.to_s.to_sym]&.ruled || false
+    # Nobody can say what an assistant would have picked in the past.
+    def self.replayable
+      user_selectable.reject { |_key, entry| entry.takes_picks }
     end
+
+    def self.replayable?(key) = replayable.key?(key.to_s.to_sym)
+    def self.ruled?(key) = REGISTRY[key.to_s.to_sym]&.ruled || false
+    def self.takes_picks?(key) = REGISTRY[key.to_s.to_sym]&.takes_picks || false
 
     # The strategies the house runs itself, on every horizon.
     def self.house_keys
-      REGISTRY.reject { |_key, entry| entry.ruled }.keys.map(&:to_s)
-    end
-
-    def self.replayable?(key)
-      user_selectable.key?(key.to_s.to_sym)
+      REGISTRY.reject { |_key, entry| entry.ruled || entry.takes_picks }.keys.map(&:to_s)
     end
 
     # universe_category is still stamped on agents and backtests saved before STO-24.
@@ -167,6 +169,7 @@ module Arena
     # The other strategies have proper names, the same in every language.
     def self.label_for(key)
       return I18n.t("arena.rulebook.name") if ruled?(key)
+      return I18n.t("arena.picks.name") if takes_picks?(key)
 
       REGISTRY[key.to_sym]&.label || key.to_s.titleize
     end

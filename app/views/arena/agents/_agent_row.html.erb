@@ -14,7 +14,7 @@
     <% if row[:current_return] %>
       <%= arena_pct(row[:current_return]) %>
     <% else %>
-      <span class="text-muted"><%= t("arena.agents.index.not_started") %></span>
+      <span class="text-muted"><%= row[:waits_for] %></span>
     <% end %>
   </td>
   <td class="font-mono text-sm text-right">

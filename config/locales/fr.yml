@@ -214,7 +214,7 @@ fr:
         saved_screener_limit: "Screeners enregistrés"
         notify_saved_screener: "E-mail quotidien des nouveaux résultats d'un screener"
         daily_assistant_call_limit: "Appels par jour de vos assistants IA"
-        arena_agent_limit: "Agents qui suivent vos règles"
+        arena_agent_limit: "Agents de l'Arena, selon vos règles ou les choix de votre IA"
         publish_arena_agent: "Vos agents au classement public"
         email_arena_trades: "Un e-mail à chaque transaction de vos agents"
         daily_backtest_limit: "Backtests en 24 heures"
@@ -1077,6 +1077,7 @@ fr:
         pitch: "Des fonds cotés au-dessus de leur moyenne à 200 jours, vendus quand ils passent dessous."
     strategies:
       custom_rules: "Applique les règles d'achat et de vente de son propriétaire."
+      assistant_picks: "Détient ce que choisit l'assistant IA de son propriétaire, comme Claude ou ChatGPT."
       oversold_rsi: "Achète les actifs les plus survendus, en pariant sur un rebond après une forte baisse."
       momentum_5d: "Achète les meilleures performances récentes, en pariant que la tendance continue."
       random_monkey: "Choisit au hasard. Le battre est le minimum pour une stratégie."
@@ -1109,7 +1110,32 @@ fr:
       avg_return: "Rendement moyen"
       fees: "Frais payés"
       trades: "Transactions"
+    picks:
+      name: "Choix d'un assistant IA"
+      title: "Choix"
+      lead: "Chaque liste est tout ce que cet agent doit détenir, telle que l'assistant IA de son propriétaire l'a envoyée. Elle est exécutée aux clôtures du lendemain, et vaut jusqu'à la liste suivante."
+      from: "À partir du %{date}"
+      sent: "Envoyée le %{date} par %{assistant}"
+      not_traded: "Aucune transaction pour l'instant"
+      in_cash: "Tout en liquidités"
+      count:
+        one: "%{count} choix"
+        other: "%{count} choix"
+      waiting:
+        title: "Votre assistant IA choisit ce que détient cet agent"
+        ask_html: "%{link}, puis demandez-lui par exemple :"
+        connect: "Connectez Claude, ChatGPT ou un autre assistant"
+        prompt:
+          one: "Choisis un actif pour mon agent de l'Arena « %{agent} » et dis pourquoi."
+          other: "Choisis %{count} actifs pour mon agent de l'Arena « %{agent} » et dis pourquoi."
+        then: "L'agent commence aux clôtures du lendemain, et sa page garde chaque liste avec ses raisons. Demandez de nouveaux choix quand vous le souhaitez."
+      form_html: "Votre assistant IA, comme Claude ou ChatGPT, choisit ce que détient cet agent. %{link}"
+      how: "Comment le connecter"
     agent:
+      not_started:
+        run: "Cet agent n'a encore fait aucune transaction. Il commence au prochain passage quotidien."
+        picks: "Cet agent n'a encore fait aucune transaction. Il attend les premiers choix de l'assistant IA de son propriétaire."
+        close: "Cet agent n'a encore fait aucune transaction. Il commence à la première clôture qui suit l'envoi de ses choix."
       backtest: "Tester cet agent sur le passé"
       back: "← Retour au classement"
       starting_cash: "Capital de départ"
@@ -1191,7 +1217,10 @@ fr:
         visibility_private: "Privé"
         delete: "Supprimer"
         delete_confirm: "Supprimer cet agent ? Cette action est irréversible."
-        not_started: "Démarre au prochain tour quotidien"
+        not_started:
+          run: "Démarre au prochain tour quotidien"
+          picks: "Attend ses premiers choix"
+          close: "Commence à la prochaine clôture"
         used: "Agents actifs : %{used} sur %{limit}"
         running: "Agents actifs : %{used}"
         emails: "E-mails de transactions"
@@ -1223,6 +1252,7 @@ fr:
       flash:
         created_private: "Votre agent est actif et commencera à trader dans un instant."
         created_public: "Votre agent rejoindra le classement au prochain tour quotidien."
+        created_for_picks: "Votre agent est prêt. Il commence dès que votre assistant a envoyé ses choix."
         deleted: "Agent supprimé."
         emails_on: "Vous recevrez un e-mail à chaque transaction de cet agent."
         emails_off: "Plus d'e-mails pour cet agent."
@@ -1604,6 +1634,14 @@ fr:
               saved_screener_quota_exceeded:
                 one: "L'offre gratuite comprend un screener enregistré, et le vôtre est utilisé. Supprimez-le ou passez à Pro pour en enregistrer davantage."
                 other: "Vous avez %{count} screeners enregistrés, le maximum pour un compte. Supprimez-en un pour en enregistrer un autre."
+        arena/decision:
+          attributes:
+            base:
+              takes_no_picks: "%{agent} suit sa propre stratégie et ne reçoit donc pas de choix."
+              more_picks_than_places:
+                one: "%{agent} n'a qu'une place, et la liste compte %{picks} choix."
+                other: "%{agent} a %{count} places, et la liste compte %{picks} choix."
+              untradeable: "Un agent de l'Arena ne peut pas négocier %{symbols}. Il négocie les actions, ETF, indices, cryptos et matières premières dont les cours sont à jour."
         arena/agent:
           attributes:
             base:

@@ -14,13 +14,13 @@ RSpec.describe Arena::StrategyRegistry do
     { build_stubbed(:asset, symbol: "WAVE") => bars }
   end
 
-  it "registers twelve house strategies and the users' own rules" do
+  it "registers twelve house strategies, the users' own rules and what their assistants pick" do
     expect(described_class.house_keys.size).to eq(12)
-    expect(described_class.keys - described_class.house_keys).to eq(["custom_rules"])
+    expect(described_class.keys - described_class.house_keys).to eq(%w[custom_rules assistant_picks])
   end
 
-  it "names the users' own rules in the visitor's language, and every other strategy" do
-    expect(described_class.label_for("custom_rules")).to eq("Custom rules")
+  it "names what users bring in the visitor's language, and every other strategy", :aggregate_failures do
+    expect(%w[custom_rules assistant_picks].map { |key| described_class.label_for(key) }).to eq(["Custom rules", "AI assistant's picks"])
     expect(I18n.with_locale(:fr) { described_class.label_for("custom_rules") }).to eq("Règles personnalisées")
     expect(described_class.house_keys.map { |key| described_class.label_for(key) }).to all(be_present)
   end
@@ -47,7 +47,7 @@ RSpec.describe Arena::StrategyRegistry do
         expect(strategy.top_n).to eq(entry.defaults.fetch(:top_n))
         if entry.house_only
           expect(strategy.model).to eq(entry.fixed.fetch(:model))
-        elsif !entry.ruled
+        elsif !entry.ruled && !entry.takes_picks
           expect { strategy.score(window.transform_values { it.last(strategy.window_rows) }, Date.new(2025, 12, 31)) }
             .not_to raise_error
         end
@@ -74,6 +74,12 @@ RSpec.describe Arena::StrategyRegistry do
       expect(described_class.fetch(:claude_opus)).to have_attributes(
         klass: Arena::Strategies::Claude, params: {}, fixed: { top_n: 5, model: "claude-opus-5-6" }
       )
+    end
+  end
+
+  describe ".replayable?" do
+    it "leaves out what is decided day by day, by Claude or by an assistant" do
+      expect(described_class.keys.reject { |key| described_class.replayable?(key) }).to match_array(described_class.claude_keys + ["assistant_picks"])
     end
   end
 

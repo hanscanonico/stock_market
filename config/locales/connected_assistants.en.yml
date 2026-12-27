@@ -14,7 +14,7 @@ en:
     disconnected: "%{name} is disconnected."
   assistant_rights:
     read: "It can read prices and indicators, and your watchlist, alerts, saved screens, Arena agents and backtests."
-    write: "It can change your watchlist, create alerts, saved screens and Arena agents, and start backtests."
+    write: "It can change your watchlist, create alerts, saved screens and Arena agents, start backtests, and pick what an agent holds if the agent was made for that."
     never: "It can't delete an alert, a saved screen or an agent, change your account or see your email address."
   assistant_consent:
     title:

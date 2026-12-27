@@ -24,7 +24,7 @@ RSpec.describe "Arena strategy window rows" do
   default_rows = {
     oversold_rsi: 250, momentum_5d: 6, random_monkey: 1, bollinger_breakout: 21, dog_of_week: 6,
     goldbug: 21, crypto_degen: 4, market_baseline: 1, all_weather: 31,
-    claude_haiku: 0, claude_sonnet: 0, claude_opus: 0, custom_rules: 21
+    claude_haiku: 0, claude_sonnet: 0, claude_opus: 0, assistant_picks: 0, custom_rules: 21
   }
 
   default_rows.each do |key, rows|
@@ -38,7 +38,7 @@ RSpec.describe "Arena strategy window rows" do
   end
 
   # A rulebook reads its signals from the market, not from a window.
-  Arena::StrategyRegistry.user_selectable.except(:custom_rules).each do |key, entry|
+  Arena::StrategyRegistry.replayable.except(:custom_rules).each do |key, entry|
     configs = entry.params.except(:top_n).flat_map do |name, bounds|
       [{ name => bounds[:min] }, { name => bounds[:max] }]
     end

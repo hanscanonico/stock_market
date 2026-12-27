@@ -9,7 +9,7 @@ module Assistant
     title "Start a backtest"
     description "Starts a test of a trading strategy on past daily prices, costs included. It takes from seconds to " \
                 "a few minutes: get_backtest has the result. One runs at a time."
-    takes({ strategy: STRATEGY, settings: SETTINGS,
+    takes({ strategy: REPLAYABLE_STRATEGY, settings: SETTINGS,
             from: { **DATE, description: "Unless given, ten years before the end or as far back as the strategy can" },
             to: { **DATE, description: "The newest close unless given" },
             rounds: { type: "string", enum: Arena::Agent::ALL_HORIZONS,

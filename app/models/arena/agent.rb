@@ -40,6 +40,15 @@ module Arena
       @strategy ||= Arena::StrategyRegistry.build(self)
     end
 
+    def takes_picks? = Arena::StrategyRegistry.takes_picks?(strategy_key)
+
+    # Before its first round.
+    def waits_for
+      return :run unless takes_picks?
+
+      decisions.none? ? :picks : :close
+    end
+
     def continuous?
       horizon == CONTINUOUS
     end

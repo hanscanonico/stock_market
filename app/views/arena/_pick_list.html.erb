@@ -1,0 +1,19 @@
+<%# locals: (list:, trades:, open:) %>
+<article class="card">
+  <div class="flex flex-between flex-wrap gap-2 mb-2">
+    <h3 class="m-0"><%= t("arena.picks.from", date: l(list.as_of, format: :session)) %></h3>
+    <% if list.model %>
+      <span class="text-xs text-muted"><%= t("arena.picks.sent", date: l(list.updated_at.to_date, format: :session), assistant: list.model) %></span>
+    <% end %>
+  </div>
+
+  <p class="text-sm mb-2"><%= arena_decided_trades(trades, none: t("arena.picks.not_traded")) %></p>
+  <% if list.rationale %>
+    <p class="text-sm text-secondary leading-relaxed mb-2"><%= list.rationale %></p>
+  <% end %>
+  <% if list.picks.empty? %>
+    <p class="text-sm m-0"><%= t("arena.picks.in_cash") %></p>
+  <% else %>
+    <%= render "arena/ranked_picks", picks: list.picks, open: open, summary: t("arena.picks.count", count: list.picks.size) %>
+  <% end %>
+</article>

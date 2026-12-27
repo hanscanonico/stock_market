@@ -2,21 +2,10 @@
 
 module Arena
   module Strategies
-    # Ranks by the agent's Arena::Decision for the day; the API call happens earlier, outside the round lock.
-    class Claude < Base
+    # Follows the decision that the model made for the day: docs/adr/0005-claude-arena-decisions.md.
+    class Claude < Decided
       def model
         @config.fetch(:model)
-      end
-
-      # The ranking comes from the stored decision; #score only reads the universe's assets.
-      def window_rows
-        0
-      end
-
-      def score(values_by_asset, as_of)
-        by_id = values_by_asset.keys.index_by(&:id)
-        ranked_ids(as_of).filter_map { |id| by_id[id] }
-                         .each_with_index.map { |asset, i| { asset: asset, score: -i } }
       end
 
       private

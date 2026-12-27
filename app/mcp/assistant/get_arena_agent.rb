@@ -10,7 +10,7 @@ module Assistant
     title "Read one Arena agent"
     description "One trading agent of the Alpha Arena, the user's own or a public one: its rules, what it holds, the " \
                 "last 25 trades of its round under way, and its finished rounds next to the S&P 500. Claude's agents " \
-                "give their reasons too."
+                "give their reasons too, and an assistant_picks agent the last lists it was sent."
     takes({ id: { type: "string", minLength: 1, description: "As list_arena_agents and get_arena_standings give it" } },
           required: ["id"])
     annotations(**READS)
@@ -20,7 +20,7 @@ module Assistant
       facts_of_agent(page.agent).merge(standing(page)).merge(
         holdings: page.positions.map { |row| holding(row, page) },
         latest_trades: page.transactions.map { |trade| trade_facts(trade) }, finished_rounds: finished_rounds(page),
-        decisions: page.decisions.first(DECISIONS).map { |decision| decision_facts(decision) }.presence
+        decisions: page.decisions.first(DECISIONS).map { |decision| decision_facts(decision, page) }.presence
       ).compact
     end
 
@@ -33,7 +33,9 @@ module Assistant
     end
 
     def standing(page)
-      round = page.round or return { note: I18n.t("assistant.agent_not_started") }
+      round = page.round
+      return { note: page.awaits_picks? ? I18n.t("assistant.awaits_picks") : page.not_started } unless round
+
       { since: round.started_on, as_of: valued_at(page), value_usd: rounded(page.current_value),
         cash_usd: rounded(round.cash_balance), costs_paid_usd: rounded(round.fees_paid),
         return_percent: rounded(page.current_return), sp500_return_percent: rounded(page.benchmark_return) }.compact
@@ -68,11 +70,18 @@ module Assistant
         note: (I18n.t("arena.record.partial") unless round.whole?) }.compact
     end
 
-    def decision_facts(decision)
+    def decision_facts(decision, page)
+      return list_facts(decision) if page.agent.takes_picks?
+
       facts = { on: decision.as_of, model: helpers.arena_model_name(decision.model) }
       return { **facts, note: I18n.t("arena.agent.decisions.failed_note") } unless decision.status_succeeded?
 
       { **facts, reasoning: decision.rationale, picks: decision.picks.map { |pick| pick.slice("symbol", "reason") } }
+    end
+
+    def list_facts(list)
+      { trades_from: list.as_of, sent_by: list.model, reasoning: list.rationale,
+        picks: list.picks.map { |pick| pick.slice("symbol", "reason") } }.compact
     end
   end
 end

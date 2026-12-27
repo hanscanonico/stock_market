@@ -14,12 +14,13 @@ module Arena
       agent = Arena::Agent.active
                           .where("arena_agents.public = TRUE OR arena_agents.user_id = ?", viewer&.id)
                           .find_by!(slug: slug)
-      new(agent: agent, paginate: paginate, at_current_prices: at_current_prices)
+      new(agent: agent, paginate: paginate, at_current_prices: at_current_prices, viewer: viewer)
     end
 
     # Emails and the feed keep the closes of the last turn: they are read long after they were written.
-    def initialize(agent:, paginate: FIRST_PAGE, at_current_prices: false)
+    def initialize(agent:, paginate: FIRST_PAGE, at_current_prices: false, viewer: nil)
       @agent = agent
+      @viewer = viewer
       @round = agent.current_round
       @last_turn = Standing.of([@round])[@round.id] if @round
       @live = LiveStandings.new(at_current_prices && @last_turn ? [@round] : [])
@@ -138,23 +139,29 @@ module Arena
       Arena::StrategyRegistry.replayable?(@agent.strategy_key)
     end
 
+    def own? = @viewer.present? && @agent.user_id == @viewer.id
+
     def decision_log?
       @agent.strategy.is_a?(Arena::Strategies::Claude)
     end
 
+    def awaits_picks? = own? && @agent.waits_for == :picks
+    def not_started = I18n.t("arena.agent.not_started.#{@agent.waits_for}")
+
+    # What an assistant wrote is for its user alone: docs/adr/0036-picks-from-an-ai-assistant.md.
     def decisions
-      paginated_decisions.last
+      @decisions ||= paginated_decisions.last.each { |made| made.without_words if @agent.takes_picks? && !own? }
     end
 
     def decisions_pagy
       paginated_decisions.first
     end
 
-    # What the agent then bought and sold that day, by side; empty after a turn without a trade.
+    # What the agent then bought and sold, by side; empty after a turn without a trade.
     def trades_after(decision)
-      @decided_trades ||= Trade.where(round: @agent.rounds, executed_on: decisions.map(&:as_of))
-                               .includes(:asset).order(:id).group_by(&:executed_on)
-      @decided_trades.fetch(decision.as_of, []).group_by(&:side)
+      @decided_trades ||= Trade.where(round: @agent.rounds, executed_on: decided_days).includes(:asset).order(:id)
+                               .group_by { |trade| decisions.find { |made| made.as_of <= trade.executed_on } }
+      @decided_trades.fetch(decision, []).group_by(&:side)
     end
 
     private
@@ -203,8 +210,15 @@ module Arena
       I18n.t("arena.agent.priced_as_of", date: I18n.l(mark.quote.date, format: :long))
     end
 
+    # Claude decides for one day. The lists of an assistant stand until the next one, which can be on a newer page.
+    def decided_days
+      return decisions.map(&:as_of) unless @agent.takes_picks?
+
+      decisions.last.as_of...@agent.decisions.where(as_of: decisions.first.as_of.tomorrow..).minimum(:as_of)
+    end
+
     def paginated_decisions
-      return [nil, []] unless decision_log?
+      return [nil, []] unless @agent.strategy.is_a?(Arena::Strategies::Decided)
 
       @paginated_decisions ||= @paginate.call(@agent.decisions.newest_first, limit: DECISIONS_PER_PAGE,
                                                                              available_limits: DECISION_PAGE_SIZES)

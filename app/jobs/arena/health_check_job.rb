@@ -23,7 +23,8 @@ module Arena
 
     def run_again(today)
       valued = Arena::Round.status_open.joins(:snapshots).where(arena_snapshots: { date: today })
-      missed = Arena::Agent.active.where.not(id: valued.select(:arena_agent_id)).count
+      missed = Arena::Agent.active.where.not(id: valued.select(:arena_agent_id))
+                           .count { |agent| agent.current_round || agent.strategy.ready_on?(today) }
       return if missed.zero?
 
       alert("#{missed} agents have no value for #{today}, running the day again")

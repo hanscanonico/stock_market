@@ -155,6 +155,12 @@ RSpec.describe "Arena::Backtests" do
       expect(user.arena_backtests.last.origin).to eq(origin)
     end
 
+    it "doesn't offer the picks of an assistant, which has no past to test" do
+      get new_arena_backtest_path
+
+      expect(response.parsed_body.css("select[name=strategy_key] option").pluck("value")).not_to include("assistant_picks")
+    end
+
     it "keeps what was just written over the test it started from, once refused", :aggregate_failures do
       origin = create(:arena_backtest, :succeeded, horizon: "week")
       sign_in user
