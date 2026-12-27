@@ -31,7 +31,7 @@ module Assistant
 
     def row_of(row)
       agent = row[:agent]
-      { rank: row[:rank], agent: agent.name, strategy: row[:strategy],
+      { rank: row[:rank], id: agent.slug, agent: agent.name, strategy: row[:strategy],
         return_percent: rounded(row[:current_return]), ahead_of_sp500_points: rounded(row[:edge]),
         joined_on: row[:joined_on], finished_rounds: row[:settled_rounds], beat_sp500_in: row[:beaten_rounds],
         page: page_of(agent) }.compact

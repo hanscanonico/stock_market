@@ -191,7 +191,8 @@ module Arena
       position = mark.position
       { position: position, asset: position.asset, shares: position.shares,
         entry_fee: fees[[position.asset_id, position.entry_date]], current_price: mark.quote.close,
-        priced_at: (@live.fetched_at(position.asset_id) if @live.known?),
+        priced_at: (@live.fetched_at(position.asset_id) if @live.known?), value: mark.usd_value,
+        price_as_of: (@live.quoted_at(position.asset_id) if @live.known?) || mark.quote.date,
         unrealized_pnl: mark.unrealized_pnl, price_note: price_note(mark) }
     end
 

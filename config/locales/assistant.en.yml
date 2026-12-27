@@ -21,6 +21,8 @@ en:
     more_places_than_symbols:
       one: "top_n is %{places}, but only one symbol is given: it can't be more than 1."
       other: "top_n is %{places}, but only %{count} symbols are given: it can't be more than %{count}."
+    unknown_agent: "There is no Arena agent with the id \"%{id}\" that the user can see. list_arena_agents and get_arena_standings give the ids."
+    agent_not_started: "This agent hasn't traded yet. It starts at the next daily run."
     only_first: "Only the first %{count} are listed."
     no_alert: "No alert was created: %{reason}"
     not_saved: "Nothing was saved: %{reason}"
