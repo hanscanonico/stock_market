@@ -12,6 +12,9 @@ fr:
     month_so_far_html: "<strong>%{month} : %{change}</strong>, %{as_of}."
     extremes: "Moyenne la plus haute : %{best} (%{best_average}). La plus basse : %{worst} (%{worst_average})."
     period: "Mois terminés depuis %{from}, jusqu'en %{to}."
+    chart:
+      title: "Variation moyenne de chaque mois"
+      label: "%{name} : variation moyenne de chaque mois, sur toutes les années et sur les 20 dernières"
     table: "%{name} : variations par mois"
     columns:
       month: "Mois"

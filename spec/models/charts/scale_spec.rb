@@ -13,4 +13,10 @@ RSpec.describe Charts::Scale do
     expect(heights([100, 101], least: 10)).to eq([55.0, 45.0])
     expect(heights([5, 5], least: 0)).to eq([50.0, 50.0])
   end
+
+  it "finds the round values up to both edges, whatever floats make of them" do
+    scale = described_class.new([0, 0.3], least: 0, height: 100.0)
+
+    expect(scale.round_values(scale.round_step(5))).to eq([0, 0.1, 0.2, 0.3].map(&:rationalize))
+  end
 end

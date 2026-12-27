@@ -3,6 +3,15 @@
 module CalendarMonthsHelper
   def calendar_month_name(month) = t("date.month_names")[month].capitalize
 
+  def calendar_months_chart_words(index)
+    series = %w[all_years recent_years].map do |years|
+      t("calendar_months.columns.#{years}", count: Assets::CalendarMonthsService::RECENT_YEARS)
+    end
+    { title: t("calendar_months.chart.title"), label: t("calendar_months.chart.label", name: index.name),
+      series: series, names: index.months.keys.map { |month| calendar_month_name(month) },
+      short_names: t("date.abbr_month_names").compact }
+  end
+
   def month_so_far_text(so_far)
     t("calendar_months.month_so_far_html", month: l(so_far.date, format: "%B %Y").upcase_first, **so_far_texts(so_far))
   end

@@ -7,7 +7,7 @@
   margin-top: var(--space-3);
 }
 
-.condition-chart .day-chart-box {
+.condition-chart .chart-reader {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -43,8 +43,6 @@
 .condition-chart-stretch { fill: var(--accent); }
 
 .condition-chart.has-stretches :is(.condition-chart-day, .condition-chart-stretch) { opacity: 0.2; }
-
-.condition-chart .day-chart-mark::after { display: none; }
 
 .condition-chart-head,
 .condition-chart-names {

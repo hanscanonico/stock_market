@@ -12,6 +12,9 @@ en:
     month_so_far_html: "<strong>%{month}: %{change}</strong>, %{as_of}."
     extremes: "Highest average: %{best} (%{best_average}). Lowest: %{worst} (%{worst_average})."
     period: "Finished months from %{from} to %{to}."
+    chart:
+      title: "Average change of each month"
+      label: "%{name}: average change of each month, over all years and over the last 20"
     table: "%{name}: changes by month"
     columns:
       month: "Month"

@@ -16,10 +16,6 @@
   stroke: var(--compared);
 }
 
-.pair-chart .day-chart-mark::after {
-  display: none;
-}
-
 /* Over the chart, or beside it once the session is over. */
 .pair-chart-names {
   position: absolute;

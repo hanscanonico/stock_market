@@ -1,0 +1,127 @@
+.column-chart { margin: var(--space-4) 0 0; }
+
+.column-chart-title {
+  margin: 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.column-chart-series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+  margin-top: var(--space-1);
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+}
+
+.column-chart-series > :not(.chart-reading)::before {
+  content: "";
+  display: inline-block;
+  width: 0.75em;
+  height: 0.75em;
+  margin-right: var(--space-1);
+  background: linear-gradient(to right, var(--positive) 50%, var(--negative) 50%);
+}
+
+.column-chart-series > :not(.chart-reading, :first-child)::before {
+  width: 1em;
+  height: var(--border-width-2);
+  background: var(--ink);
+  vertical-align: middle;
+}
+
+.column-chart-frame {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-1) var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* All in one cell, as wide as the longest. */
+.column-chart-scale {
+  display: grid;
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-2xs);
+  line-height: var(--line-height-tight);
+}
+
+.column-chart-scale span {
+  position: relative;
+  top: var(--down);
+  grid-area: 1 / 1;
+  align-self: start;
+  justify-self: end;
+  transform: translateY(-50%);
+}
+
+.column-chart svg {
+  display: block;
+  width: 100%;
+  height: 10rem;
+  overflow: visible;
+}
+
+.column-chart :is(line, path) { vector-effect: non-scaling-stroke; }
+
+.column-chart-level {
+  stroke: var(--line);
+  stroke-width: var(--border-width-1);
+}
+
+.column-chart-level.is-zero { stroke: var(--ink-muted); }
+
+.column-chart rect { fill: var(--ink-muted); }
+
+.column-chart rect.is-positive { fill: var(--positive); }
+
+.column-chart rect.is-negative { fill: var(--negative); }
+
+.column-chart-marks {
+  stroke: var(--ink);
+  stroke-width: var(--border-width-2);
+}
+
+/* They keep a mark apart from its column. */
+.column-chart-edges {
+  stroke: var(--paper);
+  stroke-width: calc(var(--border-width-2) * 3);
+}
+
+/* Forced colors take the band away and draw these borders. */
+.column-chart .chart-reader-mark {
+  width: calc(100% / var(--columns));
+  border: solid transparent;
+  border-width: 0 var(--border-width-1);
+  transform: translateX(-50%);
+}
+
+.column-chart .chart-reader-mark::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  opacity: 0.08;
+}
+
+.column-chart-names {
+  display: grid;
+  grid-column: 2;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  justify-items: center;
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+  white-space: nowrap;
+}
+
+@media (max-width: 30em) {
+  /* What the reader of the chart says takes two lines here, like the names of its series. */
+  .column-chart-series {
+    flex-direction: column;
+    min-height: calc(var(--font-size-xs) * var(--line-height-normal) * 2);
+  }
+
+  /* Twelve names need more room than a phone has: one in three stays. */
+  .column-chart-names:has(> :nth-child(12):last-child) > :not(:nth-child(3n + 1)) { visibility: hidden; }
+}

@@ -77,8 +77,8 @@ RSpec.describe "Indicator Alerts", :js do
       fill_in "indicator_alert[threshold]", with: "91"
       expect(page).to have_css("#alert_preview", text: "At the closes of the past year, this condition came true once, on Dec 13, 2026.")
 
-      find(".condition-chart .day-chart-box").hover
-      expect(page).to have_css(".condition-chart .day-chart-reading", text: /2026 · \$90\.00 · SMA \(20\) 90\z/)
+      find(".condition-chart .chart-reader").hover
+      expect(page).to have_css(".condition-chart .chart-reading", text: /2026 · \$90\.00 · SMA \(20\) 90\z/)
 
       frame_address = find_by_id("alert_preview")["src"]
       fill_in "indicator_alert[cooldown_hours]", with: "48"
