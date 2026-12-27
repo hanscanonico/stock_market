@@ -2,6 +2,8 @@
 
 # What a backtest's result is worth, in the sentences that its page and the AI assistants share.
 module ArenaBacktestsHelper
+  def arena_backtest_caveats = t(%w[hypothetical assumptions], scope: "arena.backtests")
+
   # All of them, in the order of the page.
   def arena_backtest_checks(page)
     [arena_backtest_verdict(page), arena_even_split_check(page), arena_late_starts(page.late_starts),

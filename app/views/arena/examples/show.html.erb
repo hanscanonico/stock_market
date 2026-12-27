@@ -19,7 +19,7 @@
         <%= arena_test_now(@page.now) %>
       <% end %>
     <% end %>
-    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
+    <p class="text-sm text-muted"><%= arena_backtest_caveats.join(" ") %></p>
     <div class="flex flex-wrap items-center gap-2">
       <%= render "arena/follows/button", example: @page.example, follow: @page.follow if @page.stance %>
       <%= render "shared/share_button" %>

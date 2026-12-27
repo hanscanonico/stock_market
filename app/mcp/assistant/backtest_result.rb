@@ -13,7 +13,7 @@ module Assistant
     def facts
       { verdict: helpers.arena_backtest_checks(page), result: result, compared_with_holding: holding,
         compared_with_equal_split: equal_split, years: years,
-        keep_in_mind: I18n.t(%w[hypothetical assumptions], scope: "arena.backtests") }.compact
+        keep_in_mind: helpers.arena_backtest_caveats }.compact
     end
 
     private
@@ -23,8 +23,8 @@ module Assistant
     def result
       { return_percent: rounded(page.total_return_pct), return_percent_a_year: rounded(page.annual_return_pct),
         largest_fall_percent: rounded(page.max_drawdown), started_with_usd: rounded(Arena::Backtest::STAKE),
-        ended_with_usd: rounded(page.final_value), costs_paid_usd: rounded(page.fees_paid), trades: page.trades_count,
-        **closed_trades, rounds: (rounds unless page.continuous?) }.compact
+        ended_with_usd: rounded(page.final_value), costs_paid_usd: rounded(page.fees_paid),
+        buys_and_sells: page.trades_count, **closed_trades, rounds: (rounds unless page.continuous?) }.compact
     end
 
     def closed_trades
@@ -38,8 +38,9 @@ module Assistant
     end
 
     def rounds
-      { counted: page.rounds_count, won: @backtest.winning_rounds_count, best_percent: rounded(page.best_round_pct),
-        worst_percent: rounded(page.worst_round_pct), average_percent: rounded(page.average_round_pct) }.compact
+      { counted: page.rounds_count, won: (@backtest.winning_rounds_count if page.averages?),
+        best_percent: rounded(page.best_round_pct), worst_percent: rounded(page.worst_round_pct),
+        average_percent: rounded(page.average_round_pct) }.compact
     end
 
     # Arena::Benchmark picks it: the S&P 500, gold, bitcoin, or the only asset that the strategy trades.
@@ -58,9 +59,11 @@ module Assistant
         return_percent_a_year: rounded(page.even_split_annual_return_pct) }.compact
     end
 
+    # The first and the last one are rarely whole.
     def years
       page.years.map do |year|
-        { year: year.year, return_percent: rounded(year.return_pct),
+        { year: year.year, from: (page.starts_on if page.starts_on.year == year.year),
+          to: (page.ends_on if page.ends_on.year == year.year), return_percent: rounded(year.return_pct),
           holding_percent: rounded(year.benchmark_return_pct) }.compact
       end
     end

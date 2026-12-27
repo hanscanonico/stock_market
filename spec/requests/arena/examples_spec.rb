@@ -20,6 +20,16 @@ RSpec.describe "Arena::Examples" do
     end
   end
 
+  it "says how trades are made, as the form and the result of a member's own test do", :aggregate_failures do
+    own = create(:arena_backtest, :succeeded, user: create(:user))
+
+    [arena_example_path(slug: "golden-cross"), new_arena_backtest_path, arena_backtest_path(token: own.token)].each do |path|
+      get path
+
+      expect(main_text).to include("Past performance does not predict future returns. Each trade the strategy asks for is made at the close that gives its signal")
+    end
+  end
+
   it "opens its description with the result, and says where the page sits", :aggregate_failures do
     get "/fr/alpha-arena/examples/golden-cross/btc-usd"
 

@@ -1052,7 +1052,7 @@ en:
     backtests:
       back: "← My backtests"
       hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and prices adjusted for splits and dividends. Companies that went bust are missing, which makes past results look better than they would have been. Past performance does not predict future returns."
-      assumptions: "Each trade is made at the close that gives its signal, and money waiting in cash earns nothing."
+      assumptions: "Each trade the strategy asks for is made at the close that gives its signal, and money waiting in cash earns nothing."
       new:
         title: "Backtest a strategy"
         intro: "See what $100,000 would have become. Your strategy trades day by day over real past prices, pays the Arena's trading costs, and never sees a price from after the day it trades."
