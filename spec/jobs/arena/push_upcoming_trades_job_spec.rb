@@ -37,7 +37,7 @@ RSpec.describe Arena::PushUpcomingTradesJob do
   it "sums up several, and opens the page that lists them" do
     create(:arena_follow, user: user, example_key: "breakout")
 
-    expect(notifications).to eq([{ title: "2 strategies you follow are about to trade", path: "/indicator_alerts",
+    expect(notifications).to eq([{ title: "2 strategies you follow are about to trade", path: "/indicator_alerts?member=true",
                                    body: "“RSI 30 to 70” is about to sell the S&P 500 (SPY)\n" \
                                          "“Breakout” is about to buy the S&P 500 (SPY)\n#{caution}",
                                    before: Time.utc(2026, 12, 23, 21) }])

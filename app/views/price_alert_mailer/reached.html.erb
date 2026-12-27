@@ -14,5 +14,5 @@
 <p><%= t("price_alert_mailer.reached.once") %></p>
 
 <p style="margin-top: 24px;">
-  <%= link_to t("indicator_alert_mailer.triggered.manage_link"), indicator_alerts_url %>
+  <%= link_to t("indicator_alert_mailer.triggered.manage_link"), indicator_alerts_url(member: true) %>
 </p>

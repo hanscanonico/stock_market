@@ -50,7 +50,7 @@ class AlertNotification
     end
 
     def list_of_trades(follows)
-      { title: I18n.t("arena.follow_mailer.upcoming.subject", count: follows.size), path: routes.indicator_alerts_path,
+      { title: I18n.t("arena.follow_mailer.upcoming.subject", count: follows.size), path: alerts_page,
         body: follows.first(LINES).map(&:announcement).join("\n") }
     end
 
@@ -68,12 +68,13 @@ class AlertNotification
       symbols.zip(outcomes).first(LINES).map { |line| line.join(I18n.t("arena.colon")) }.join("\n")
     end
 
-    def path_to(symbols, several: routes.indicator_alerts_path)
+    def path_to(symbols, several: alerts_page)
       return several if symbols.many?
 
       routes.instrument_path(symbol: symbols.first, **LocalizedPath.url_options)
     end
 
+    def alerts_page = routes.indicator_alerts_path(member: true)
     def routes = Rails.application.routes.url_helpers
     def helpers = ApplicationController.helpers
   end

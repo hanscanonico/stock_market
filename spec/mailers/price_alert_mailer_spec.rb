@@ -34,6 +34,10 @@ RSpec.describe PriceAlertMailer do
     expect(mail.text_part.decoded).to include(*links.pluck("href").map { |url| "Wait for another price: #{url}" })
   end
 
+  it "leads to all the alerts, for a reader who may have to sign in" do
+    expect([mail.html_part.decoded, mail.text_part.decoded]).to all(include("/indicator_alerts?member=true"))
+  end
+
   it "leaves out an alert deleted since, and isn't sent without any", :aggregate_failures do
     gone = reached(symbol: "MSFT", name: "Microsoft").tap(&:destroy!)
     expect(described_class.reached(user, [gone.id, alerts.first.id]).subject).to eq("AAPL: Rose to $351.20")

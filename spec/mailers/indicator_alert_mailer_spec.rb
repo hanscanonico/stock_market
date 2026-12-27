@@ -40,6 +40,10 @@ RSpec.describe IndicatorAlertMailer do
     expect(text).to include("/instruments/AAPL\n")
   end
 
+  it "leads to all the alerts, for a reader who may have to sign in" do
+    expect([mail.html_part.decoded, text]).to all(include("/indicator_alerts?member=true"))
+  end
+
   context "with an alert that went off during the session" do
     let(:price) { { asset_id: apple.id, price: 1240.5, at: Time.utc(2026, 12, 22, 17, 4).in_time_zone("America/New_York") } }
     let(:mail) { described_class.triggered(user, alerts, [price]) }

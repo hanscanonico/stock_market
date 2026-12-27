@@ -59,7 +59,7 @@ RSpec.describe PushAlertsJob do
     described_class.perform_now(user, [apple, *others].map { |asset| reached(asset).id }, kind: "price")
 
     expect(messages.first.last)
-      .to eq(title: "4 prices reached: AAPL, KO, PEP…", path: "/indicator_alerts",
+      .to eq(title: "4 prices reached: AAPL, KO, PEP…", path: "/indicator_alerts?member=true",
              body: "AAPL: Rose to $350.50\nKO: Rose to $350.50\nPEP: Rose to $350.50")
   end
 

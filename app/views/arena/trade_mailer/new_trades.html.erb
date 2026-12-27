@@ -1,7 +1,7 @@
 <p><%= t("arena.trade_mailer.new_trades.intro") %></p>
 
 <% @email.agents.each do |section| %>
-  <h3 style="margin-top: 24px; margin-bottom: 4px;"><%= link_to section.agent.name, alpha_arena_agent_url(section.agent.slug) %></h3>
+  <h3 style="margin-top: 24px; margin-bottom: 4px;"><%= link_to section.agent.name, alpha_arena_agent_url(section.agent.slug, member: true) %></h3>
   <p style="margin-top: 0; color: #5A5752; font-size: 14px;"><%= arena_standing(section) %></p>
 
   <table style="border-collapse: collapse; width: 100%;">
