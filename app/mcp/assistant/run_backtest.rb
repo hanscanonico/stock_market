@@ -26,7 +26,7 @@ module Assistant
       refuse(backtest, because: :no_backtest) unless backtest.persisted?
 
       asked = backtest.previously_new_record? ? "started" : "already asked for"
-      { backtest: asked, **backtest_in_full(backtest.reload) } # an earlier run comes without its series
+      { backtest: asked, **backtest_in_full(backtest) }
     end
   end
 end

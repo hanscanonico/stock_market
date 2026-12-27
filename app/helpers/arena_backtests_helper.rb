@@ -2,8 +2,14 @@
 
 # What a backtest's result is worth, in the sentences that its page and the AI assistants share.
 module ArenaBacktestsHelper
+  # All of them, in the order of the page.
+  def arena_backtest_checks(page)
+    [arena_backtest_verdict(page), arena_even_split_check(page), arena_late_starts(page.late_starts),
+     page.benchmark_note, arena_skipped_trades(page), arena_random_dates_check(page.random_dates)].compact
+  end
+
   def arena_backtest_verdict(page)
-    return page.benchmark_note unless page.lead
+    return unless page.lead
 
     t(page.verdict, scope: "arena.backtests.verdict", stake: arena_money(Arena::Backtest::STAKE),
                     value: arena_money(page.final_value), gap: arena_money(page.lead.abs),
@@ -16,7 +22,19 @@ module ArenaBacktestsHelper
     t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value))
   end
 
+  # Rules that bought nothing in their first weeks end with the same amount whatever the start.
+  def arena_late_starts(late)
+    return unless late
+
+    low, high = late.values_at(:low, :high).map { |value| arena_money(value) }
+    return t("arena.backtests.late_starts_alike", days: late[:days], amount: low) if low == high
+
+    t("arena.backtests.late_starts", days: late[:days], low: low, high: high)
+  end
+
   def arena_random_dates_check(dates)
+    return unless dates
+
     "#{t('arena.random_dates.line', draws: arena_count(Arena::RandomDatesService::DRAWS),
                                     share: arena_random_share(dates.random_beaten_pct))} " \
       "#{t(dates.verdict, scope: 'arena.random_dates.verdict')}"

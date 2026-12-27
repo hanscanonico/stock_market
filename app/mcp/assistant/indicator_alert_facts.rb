@@ -3,6 +3,8 @@
 module Assistant
   # What answers say of indicator alerts, with where the indicators of each stood at the last daily close.
   class IndicatorAlertFacts
+    include Formatting
+
     def initialize(alerts)
       @alerts = alerts
       @values = IndicatorAlerts::CurrentValues.build(alerts: alerts)
@@ -22,7 +24,5 @@ module Assistant
         last_went_off: alert.last_triggered_bar_on, value_then: AssetFacts.figure(alert.last_value)
       ).compact
     end
-
-    def helpers = ApplicationController.helpers
   end
 end

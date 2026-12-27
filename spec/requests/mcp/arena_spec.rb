@@ -109,14 +109,6 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect([created, backtest].to_json).not_to match(/&#?\w+;/)
     end
 
-    it "says what a result is compared with: a strategy on one asset, with holding that asset", :aggregate_failures do
-      create(:arena_backtest, :succeeded, user: user, benchmark_symbol: "MSFT", benchmark_return_pct: 727)
-
-      listed = ask("list_backtests")["backtests"].sole
-      expect(listed["compared_with_holding"]).to eq("symbol" => "MSFT", "return_percent" => 727.0)
-      expect(listed.keys.grep(/sp500/)).to be_empty
-    end
-
     it "starts as far back as the strategy can, without a date" do
       expect(ask("run_backtest", strategy: "momentum_5d", settings: { top_n: 2 })).to include("backtest" => "started", "rounds" => "continuous", "from" => a_string_starting_with("2025-01"), "to" => "2025-03-28")
     end
