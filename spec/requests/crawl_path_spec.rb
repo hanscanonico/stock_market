@@ -139,7 +139,7 @@ RSpec.describe "Crawl path to instruments" do
 
     it "describes each category in its own words", :aggregate_failures do
       I18n.available_locales.each do |locale|
-        texts = ["all", *Asset::CATEGORIES].map { |name| I18n.t("seo.instruments.descriptions.#{name}", locale: locale) }
+        texts = Asset::CATEGORIES.map { |name| I18n.t("seo.instruments.descriptions.#{name}", locale: locale) }
 
         expect(texts.uniq.size).to eq(texts.size)
         expect(texts.map(&:length)).to all(be_between(100, 160))

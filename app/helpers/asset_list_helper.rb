@@ -22,6 +22,7 @@ module AssetListHelper
 
   def list_description(page)
     return t("seo.homepage.description") if page.home?
+    return t("seo.instruments.description") if page.category == "all"
 
     t("seo.instruments.descriptions.#{page.category}")
   end
