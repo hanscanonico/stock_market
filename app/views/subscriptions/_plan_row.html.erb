@@ -1,0 +1,7 @@
+<%# locals: (row:) %>
+<%# A page that shows these rows explains the asterisk in an element with the id fair_use. %>
+<tr>
+  <th scope="row"><%= t("subscriptions.new.rules.#{row.name}") %></th>
+  <td><%= plan_value(row.free) %></td>
+  <td><%= plan_value(row.pro, fair_use: row.fair_use) %></td>
+</tr>

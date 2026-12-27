@@ -1,0 +1,74 @@
+<% set_seo(title: t("ai_assistants.seo.title"), description: t("ai_assistants.seo.description"), canonical: ai_assistants_url) %>
+<div class="container mt-6">
+  <h1>Use VantageLedger from your AI assistant</h1>
+  <p class="mt-2 mb-6">Ask Claude, ChatGPT or another assistant about prices and indicators, and have it fill your watchlist or set an alert. It gets the figures from VantageLedger, each with its date, instead of answering from memory.</p>
+
+  <%= render layout: "shared/section_row", locals: { title: "What you can ask" } do %>
+    <ul class="section-list">
+      <li>“How has Nvidia done against the S&amp;P 500 this year?”</li>
+      <li>“Which large US stocks have an RSI under 30?”</li>
+      <li>“Add the first three to my watchlist.”</li>
+      <li>“Email me if Apple falls 5% from here.”</li>
+    </ul>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "How to connect" } do %>
+    <p>Give your assistant this address. It works with most of those that can use a remote MCP server:</p>
+    <%= render "shared/snippet", text: @guide.setup.address %>
+    <p>A VantageLedger page then opens, where you sign in and choose to connect it. The assistant never sees your password.</p>
+    <% unless user_signed_in? %>
+      <p>You need an account. The free one is enough.</p>
+      <%= link_to "Create a free account", new_user_registration_path, class: "btn btn-primary btn-sm" %>
+    <% end %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Claude" } do %>
+    <p>On the web. The connector then works in the desktop and phone apps too.</p>
+    <ol class="section-list">
+      <li>Open <%= link_to "the connectors in Claude", "https://claude.ai/customize/connectors" %>.</li>
+      <li>Choose “Add”, then “Add custom connector”.</li>
+      <li>Paste the address, and add the connector.</li>
+      <li>Choose “Connect”.</li>
+    </ol>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "ChatGPT" } do %>
+    <p>On the web. Not every ChatGPT plan or workspace allows it.</p>
+    <ol class="section-list">
+      <li>Open <%= link_to "the plugins in ChatGPT", "https://chatgpt.com/plugins" %>.</li>
+      <li>Choose the plus button, then “Add custom MCP server”.</li>
+      <li>Paste the address, and choose OAuth as the authentication.</li>
+      <li>Create the plugin and install it. In a chat, type @ to call it.</li>
+    </ol>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Claude Code" } do %>
+    <p>Run this in a terminal. Then type /mcp in Claude Code, and choose vantage-ledger to sign in.</p>
+    <%= render "shared/snippet", text: @guide.setup.claude_code_command %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Codex" } do %>
+    <p>Run this in a terminal. If no page opens to sign in, run <code>codex mcp login vantage-ledger</code>.</p>
+    <%= render "shared/snippet", text: @guide.setup.codex_command %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Cursor" } do %>
+    <p>Add this to the file ~/.cursor/mcp.json, then sign in from the MCP settings of Cursor.</p>
+    <%= render "shared/snippet", text: @guide.setup.configuration %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Free and Pro" } do %>
+    <p>Both plans can ask for the same things. Alerts and scans count together, whether they come from the site or an assistant:</p>
+    <%= render "assistant_limits", guide: @guide %>
+    <p id="fair_use">* Within fair use: <%= @guide.pace %> calls a minute.</p>
+    <p><%= paywall_link_to "Compare the plans" %></p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "What it can't do" } do %>
+    <p><%= t("assistant_rights.never") %> It can't place orders with a broker either. It reads at most a year of daily closes, one asset at a time. Its answers are information, not investment advice.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "To disconnect it" } do %>
+    <p><%= link_to "Your assistants page", users_access_tokens_path %> lists the assistants you connected. One that you disconnect stops working at once.</p>
+  <% end %>
+</div>

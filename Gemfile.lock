@@ -137,6 +137,8 @@ GEM
     diff-lcs (1.6.2)
     dockerfile-rails (1.7.10)
       rails (>= 3.0.0)
+    doorkeeper (6.0.0)
+      railties (>= 5)
     drb (2.3.0)
     erb (6.1.0)
     erb_lint (0.9.0)
@@ -621,6 +623,7 @@ DEPENDENCIES
   debug
   devise
   dockerfile-rails (>= 1.7)
+  doorkeeper (~> 6.0)
   erb_lint
   ethon-impersonate
   factory_bot_rails

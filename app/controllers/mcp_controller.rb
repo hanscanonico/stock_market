@@ -19,13 +19,30 @@ class McpController < ActionController::API
   attr_reader :current_user
 
   def require_token
-    secret = request.authorization.to_s[/\ABearer +(\S+)\z/i, 1]
-    @current_user = AccessToken.authenticate(secret)&.user
+    @current_user = user_of_access_token || user_of_connected_assistant
     return if @current_user
 
-    response.headers["WWW-Authenticate"] = 'Bearer realm="VantageLedger"'
+    response.headers["WWW-Authenticate"] = challenge
     render status: :unauthorized,
            json: { jsonrpc: "2.0", id: nil, error: { code: UNAUTHORIZED, message: I18n.t("assistant.unauthorized") } }
+  end
+
+  # A random OAuth token can start like one of ours.
+  def user_of_access_token = (AccessToken.authenticate(bearer)&.user if bearer&.start_with?(AccessToken::PREFIX))
+
+  def user_of_connected_assistant
+    token = Doorkeeper::OAuth::Token.authenticate(request, :from_bearer_authorization)
+    User.find_by(id: token.resource_owner_id) if token&.acceptable?(Doorkeeper.config.default_scopes)
+  end
+
+  def bearer = request.authorization.to_s[/\ABearer +(\S+)\z/i, 1]
+
+  # Tells the assistant where its user signs in (RFC 9728).
+  def challenge
+    parts = { realm: "VantageLedger", resource_metadata: oauth_protected_resource_url,
+              scope: Doorkeeper.config.default_scopes }
+    parts[:error] = "invalid_token" if bearer
+    "Bearer #{parts.map { |name, value| %(#{name}="#{value}") }.join(', ')}"
   end
 
   def set_sentry_user

@@ -26,6 +26,10 @@ class User < ApplicationRecord
   has_many :saved_screeners, dependent: :destroy
   has_many :screener_usages, dependent: :delete_all
   has_many :access_tokens, dependent: :delete_all
+  has_many :assistant_tokens, class_name: "Doorkeeper::AccessToken", foreign_key: :resource_owner_id,
+                              inverse_of: false, dependent: :delete_all
+  has_many :assistant_grants, class_name: "Doorkeeper::AccessGrant", foreign_key: :resource_owner_id,
+                              inverse_of: false, dependent: :delete_all
   has_many :assistant_usages, dependent: :delete_all
   has_many :arena_agents, class_name: "Arena::Agent", dependent: :destroy
   has_many :arena_backtests, class_name: "Arena::Backtest", dependent: :destroy

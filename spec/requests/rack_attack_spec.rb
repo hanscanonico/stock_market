@@ -29,6 +29,15 @@ RSpec.describe "Rack::Attack throttling" do
     end
   end
 
+  describe "assistant registration throttle" do
+    it "returns 429 after exceeding the hourly IP-based limit", :assistant_sign_in do
+      21.times { register_assistant }
+
+      expect(response).to have_http_status(:too_many_requests)
+      expect(Doorkeeper::Application.count).to eq(20)
+    end
+  end
+
   describe "login throttle" do
     it "returns 429 after exceeding IP-based limit" do
       21.times do

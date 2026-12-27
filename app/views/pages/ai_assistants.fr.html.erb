@@ -1,0 +1,74 @@
+<% set_seo(title: t("ai_assistants.seo.title"), description: t("ai_assistants.seo.description"), canonical: ai_assistants_url) %>
+<div class="container mt-6">
+  <h1>VantageLedger dans votre assistant IA</h1>
+  <p class="mt-2 mb-6">Interrogez Claude, ChatGPT ou un autre assistant sur les cours et les indicateurs, et laissez-le compléter vos favoris ou créer une alerte. Il tire ses chiffres de VantageLedger, chacun avec sa date, au lieu de répondre de mémoire.</p>
+
+  <%= render layout: "shared/section_row", locals: { title: "Ce que vous pouvez demander" } do %>
+    <ul class="section-list">
+      <li>« Comment Nvidia s'en sort-elle face au S&amp;P 500 cette année ? »</li>
+      <li>« Quelles grandes actions américaines ont un RSI sous 30 ? »</li>
+      <li>« Ajoute les trois premières à mes favoris. »</li>
+      <li>« Préviens-moi par e-mail si Apple perd encore 5&nbsp;%. »</li>
+    </ul>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Comment le connecter" } do %>
+    <p>Donnez cette adresse à votre assistant. Elle convient à la plupart de ceux qui savent utiliser un serveur MCP distant :</p>
+    <%= render "shared/snippet", text: @guide.setup.address %>
+    <p>Une page de VantageLedger s'ouvre alors : vous vous y connectez, puis vous autorisez l'assistant. L'assistant ne voit jamais votre mot de passe.</p>
+    <% unless user_signed_in? %>
+      <p>Il vous faut un compte. Le compte gratuit suffit.</p>
+      <%= link_to "Créer un compte gratuit", new_user_registration_path, class: "btn btn-primary btn-sm" %>
+    <% end %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Claude" } do %>
+    <p>Sur le web. Le connecteur fonctionne ensuite aussi dans les applications pour ordinateur et téléphone.</p>
+    <ol class="section-list">
+      <li>Ouvrez <%= link_to "les connecteurs de Claude", "https://claude.ai/customize/connectors" %>.</li>
+      <li>Choisissez d'ajouter un connecteur personnalisé (« Add custom connector » en anglais).</li>
+      <li>Collez l'adresse, puis ajoutez le connecteur.</li>
+      <li>Connectez-le.</li>
+    </ol>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "ChatGPT" } do %>
+    <p>Sur le web. Certains abonnements ou espaces de travail ChatGPT ne le permettent pas.</p>
+    <ol class="section-list">
+      <li>Ouvrez <%= link_to "les plugins de ChatGPT", "https://chatgpt.com/plugins" %>.</li>
+      <li>Avec le bouton plus, ajoutez un serveur MCP personnalisé (« Add custom MCP server » en anglais).</li>
+      <li>Collez l'adresse, et choisissez OAuth comme authentification.</li>
+      <li>Créez le plugin et installez-le. Dans une conversation, tapez @ pour l'appeler.</li>
+    </ol>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Claude Code" } do %>
+    <p>Lancez cette commande dans un terminal. Tapez ensuite /mcp dans Claude Code, et choisissez vantage-ledger pour vous connecter.</p>
+    <%= render "shared/snippet", text: @guide.setup.claude_code_command %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Codex" } do %>
+    <p>Lancez cette commande dans un terminal. Si aucune page de connexion ne s'ouvre, lancez <code>codex mcp login vantage-ledger</code>.</p>
+    <%= render "shared/snippet", text: @guide.setup.codex_command %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Cursor" } do %>
+    <p>Ajoutez ceci au fichier ~/.cursor/mcp.json, puis connectez-vous depuis les réglages MCP de Cursor.</p>
+    <%= render "shared/snippet", text: @guide.setup.configuration %>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Gratuit et Pro" } do %>
+    <p>Les deux plans permettent de demander les mêmes choses. Vos alertes et vos scans sont décomptés ensemble, qu'ils viennent du site ou d'un assistant :</p>
+    <%= render "assistant_limits", guide: @guide %>
+    <p id="fair_use">* Dans la limite d'un usage raisonnable : <%= @guide.pace %> appels par minute.</p>
+    <p><%= paywall_link_to "Comparer les plans" %></p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Ce qu'il ne peut pas faire" } do %>
+    <p><%= t("assistant_rights.never") %> Il ne peut pas non plus passer d'ordre chez un courtier. Il lit au plus un an de clôtures quotidiennes, un actif à la fois. Ses réponses sont des informations, pas des conseils en investissement.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Pour le déconnecter" } do %>
+    <p><%= link_to "La page de vos assistants", users_access_tokens_path %> donne la liste de ceux que vous avez connectés. Un assistant que vous déconnectez cesse aussitôt de fonctionner.</p>
+  <% end %>
+</div>

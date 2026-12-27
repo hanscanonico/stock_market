@@ -196,6 +196,36 @@ RSpec.describe Maintenance::RetentionJob do
     end
   end
 
+  describe "assistants connected by signing in" do
+    let(:assistant) { Assistants::RegistrationService.call(name: "Helper", redirect_uris: ["https://a.example/"]).assistant }
+
+    def token(**) = Doorkeeper::AccessToken.create!(application: assistant, resource_owner_id: create(:user).id, scopes: "assistant", **)
+
+    before { assistant.update!(created_at: 91.days.ago) }
+
+    it "deletes one that no one uses any more, with its old tokens", :aggregate_failures do
+      token(revoked_at: 91.days.ago)
+      described_class.perform_now
+
+      expect(Doorkeeper::AccessToken.count).to eq(0)
+      expect(Doorkeeper::Application.count).to eq(0)
+    end
+
+    it "keeps one still connected, however long ago", :aggregate_failures do
+      connected = token(created_at: 1.year.ago)
+      described_class.perform_now
+
+      expect(Doorkeeper::AccessToken.all).to contain_exactly(connected)
+      expect(Doorkeeper::Application.all).to contain_exactly(assistant)
+    end
+
+    it "keeps one that was disconnected lately, so that it can connect again" do
+      token(revoked_at: 89.days.ago)
+
+      expect { described_class.perform_now }.not_to change(Doorkeeper::Application, :count)
+    end
+  end
+
   describe "logging" do
     before { allow(Rails.logger).to receive(:info) }
 
@@ -211,7 +241,7 @@ RSpec.describe Maintenance::RetentionJob do
 
       expect(Rails.logger).to have_received(:info).with(
         "Retention sweep deleted stripe_events=0 outbox_events=2 asset_sync_attempts=3 " \
-        "asset_sync_runs=1 screener_usages=1 assistant_usages=1 unconfirmed_users=0"
+        "asset_sync_runs=1 screener_usages=1 assistant_usages=1 oauth_access_grants=0 oauth_access_tokens=0 oauth_applications=0 unconfirmed_users=0"
       )
     end
   end

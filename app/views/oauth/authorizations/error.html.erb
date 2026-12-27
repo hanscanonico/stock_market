@@ -1,0 +1,6 @@
+<%# locals: (error_response:) %>
+<% page_title(t("assistant_consent.error.title")) %>
+<%= render layout: "devise/shared/card", locals: { title: t("assistant_consent.error.title"), subtitle: t("assistant_consent.error.subtitle") } do %>
+  <p><%= t("assistant_consent.error.retry") %></p>
+  <p class="text-sm text-muted"><%= t("assistant_consent.error.reason") %> <code class="font-mono"><%= error_response.name %></code></p>
+<% end %>

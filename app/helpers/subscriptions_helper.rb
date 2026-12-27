@@ -10,14 +10,12 @@ module SubscriptionsHelper
   end
 
   PLAN_RULE_PAGES = {
-    alerts: :stock_alerts_path, screener: :screeners_path, assistants: :users_access_tokens_path,
+    alerts: :stock_alerts_path, screener: :screeners_path, assistants: :ai_assistants_path,
     arena: :alpha_arena_path, backtests: :new_arena_backtest_path
   }.freeze
 
-  # Only a member has access tokens.
   def plan_rules_link(group)
-    link_to_if group != :assistants || user_signed_in?, t("subscriptions.new.groups.#{group}"),
-               public_send(PLAN_RULE_PAGES.fetch(group))
+    link_to t("subscriptions.new.groups.#{group}"), public_send(PLAN_RULE_PAGES.fetch(group))
   end
 
   def plan_value(value, fair_use: false)

@@ -11,8 +11,8 @@ RSpec.describe "Prices asked for as a page opens" do
   let(:live_addresses) { %w[/instruments/AAPL/live-quote?period=week /live-prices?symbols=AAPL /live-movers /live-arena] }
 
   before do
-    %w[AAPL MSFT].each { |symbol| seed_closes(create(:stock, symbol: symbol), from: 3.weeks.ago.to_date, to: 3.days.ago.to_date) }
-    create(:index, symbol: "^GSPC", current_price: 6000, current_price_date: 3.days.ago.to_date)
+    %w[AAPL MSFT].each { |symbol| seed_closes(create(:stock, symbol: symbol), from: 3.weeks.ago.to_date, to: 1.week.ago.to_date) }
+    create(:index, symbol: "^GSPC", current_price: 6000, current_price_date: 1.week.ago.to_date)
     round = create(:arena_round, agent: create(:arena_agent, horizon: "week", slug: "rider"))
     create(:arena_position, round: round, asset: Asset.find_by!(symbol: "AAPL"))
     value_round(round)

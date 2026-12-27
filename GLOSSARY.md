@@ -45,7 +45,8 @@
 
 ## AI assistants
 
-- **Access token**: what an AI assistant signs in to `/mcp` with, in place of its user (`AccessToken`). A user has as many as they like, each with a name. See ADR-0035.
+- **Connected assistant**: an AI assistant whose user signed in from it and approved it (`Assistants::Connection`). It works until they disconnect it. See ADR-0035.
+- **Access token**: what a user gives an AI assistant that can't open a page to sign in (`AccessToken`). A user has as many as they like, each with a name. See ADR-0035.
 - **Assistant call**: one tool used by an assistant for its user, counted for the day on both plans (`AssistantUsage`). Greetings and lists of tools don't count.
 - **Fair use**: the pace and the caps that bound "unlimited", the same on both plans, such as 30 assistant calls a minute.
 

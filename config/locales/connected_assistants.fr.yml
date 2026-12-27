@@ -1,0 +1,37 @@
+fr:
+  ai_assistants:
+    nav: "Assistants IA"
+    seo:
+      title: "Les cours de bourse dans Claude, ChatGPT et les autres assistants IA"
+      description: "Connectez Claude, ChatGPT, Codex, Cursor ou un autre assistant à VantageLedger par MCP : cours, indicateurs, screeners, favoris et alertes. Gratuit pour commencer."
+  connected_assistants:
+    title: "Assistants connectés"
+    none: "Aucun pour l'instant."
+    used: "Dernière utilisation le %{date}"
+    disconnect: "Déconnecter"
+    disconnect_label: "Déconnecter %{name}"
+    confirm: "Déconnecter %{name} ? Il cessera aussitôt de fonctionner."
+    disconnected: "%{name} est déconnecté."
+  assistant_rights:
+    read: "Il peut lire les cours, les indicateurs, vos favoris et vos alertes de prix."
+    write: "Il peut modifier vos favoris et créer des alertes de prix."
+    never: "Il ne peut ni supprimer une alerte, ni modifier votre compte, ni voir votre adresse e-mail."
+  assistant_consent:
+    title:
+      known: "Connecter %{name} ?"
+      unknown: "Connecter une application non vérifiée ?"
+    account: "Compte : %{email}"
+    introduction:
+      known: "%{name}, de %{site}, demande à agir pour vous sur VantageLedger."
+      unknown: "Un assistant qui se présente comme « %{name} » demande à agir pour vous sur VantageLedger. Nous ne pouvons pas vérifier son identité."
+    destination:
+      site: "Votre réponse est envoyée à %{host}."
+      device: "Votre réponse est envoyée à une application de cet appareil (%{host}). Ne connectez cet assistant que si vous venez de le lui demander."
+    stop: "Vous pourrez déconnecter cet assistant à tout moment depuis la page de votre compte."
+    approve: "Connecter"
+    refuse: "Annuler"
+    error:
+      title: "Cet assistant ne peut pas se connecter"
+      subtitle: "Sa demande est incomplète ou périmée"
+      retry: "Retournez dans votre assistant et connectez de nouveau VantageLedger. Si cela échoue encore, retirez VantageLedger de l'assistant, puis ajoutez-le à nouveau."
+      reason: "Code d'erreur, pour les créateurs de l'assistant :"
