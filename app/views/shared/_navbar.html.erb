@@ -23,6 +23,8 @@
                 <span class="navbar-dropdown-email"><%= current_user.email %></span>
                 <% if current_user.pro? %>
                   <span class="badge badge-warning">Pro</span>
+                <% elsif pro_trial_ends_on %>
+                  <span class="text-xs text-muted"><%= t("pro_trials.menu", date: l(pro_trial_ends_on, format: :long)) %></span>
                 <% end %>
               </div>
               <% unless current_user.pro? %>

@@ -1,0 +1,8 @@
+en:
+  pro_trials:
+    offer: "Try Pro free for 7 days, no card needed"
+    menu: "Pro trial until %{date}"
+    account: "Your free Pro trial runs until %{date}. Then your account goes back to the Free plan, unless you subscribe. Nothing you created is deleted."
+    create:
+      started: "Your Pro trial has started. It ends on %{date}, and nothing will be charged."
+      unavailable: "The free Pro trial is for accounts that have never had one, nor a Pro subscription."

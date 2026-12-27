@@ -43,3 +43,10 @@ places, and each quota in two (STO-20).
   and counts the day's `ScreenerUsage` itself, because a scan already run that day does not count again.
 - Downgraded users keep `notify: true` on their saved screens. The daily job asks
   `Entitlement.notify_saved_screener?` at send time, so they get no email.
+- **A Pro trial gives Pro's rights without the Pro plan (STO-120).** `users.pro_trial_ends_at` is set once, by
+  `Users::StartProTrialService`, for a free member who has never had a trial nor a Stripe subscription; the
+  `:upgrade` gate notice offers it. `users.plan` stays `free`, Stripe knows nothing of it, and `Entitlement` alone
+  reads the date, so the trial ends by itself when the time passes, with no job or webhook. Any subscription
+  status ends it for good, so a subscription taken during the trial and canceled later doesn't bring it back.
+  At its end nothing is deleted: the member is held to the free limits exactly as after a canceled subscription.
+  A check that decides between a free limit and a fair-use cap asks `Entitlement.free_limits?`, not `user.free?`.

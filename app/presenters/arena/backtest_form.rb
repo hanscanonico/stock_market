@@ -28,7 +28,7 @@ module Arena
     end
 
     def upgrade_for_more?
-      @viewer&.free? && @backtest.errors.of_kind?(:base, :daily_limit)
+      @viewer && Entitlement.free_limits?(@viewer) && @backtest.errors.of_kind?(:base, :daily_limit)
     end
 
     def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS

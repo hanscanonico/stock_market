@@ -87,6 +87,8 @@ module Entitlement
 
   def check_arena_settings?(user) = pro?(user)
 
+  def free_limits?(user) = !pro?(user)
+
   def within_limit?(limit, used)
     limit.nil? || used < limit
   end
@@ -95,8 +97,9 @@ module Entitlement
     limit && [limit - used, 0].max
   end
 
+  # A running trial gives Pro's rights while users.plan stays free.
   def pro?(user)
-    user&.pro? || false
+    user.present? && (user.pro? || user.pro_trial_running?)
   end
   private_class_method :pro?
 end

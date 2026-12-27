@@ -124,6 +124,23 @@ RSpec.describe User do
     end
   end
 
+  describe "#pro_trial_available?" do
+    it "is open to a free member who never had a trial or a subscription" do
+      expect(build_stubbed(:user)).to be_pro_trial_available
+    end
+
+    {
+      "a Pro member" => { plan: "pro" },
+      "a member who had a trial" => { pro_trial_ends_at: 1.day.ago },
+      "a member with a live subscription" => { stripe_subscription_id: "sub_1", subscription_status: "past_due" },
+      "a former subscriber" => { subscription_status: "canceled" }
+    }.each do |who, attributes|
+      it "is closed to #{who}" do
+        expect(build_stubbed(:user, **attributes)).not_to be_pro_trial_available
+      end
+    end
+  end
+
   describe "devise modules" do
     it "includes database_authenticatable" do
       expect(described_class.devise_modules).to include(:database_authenticatable)

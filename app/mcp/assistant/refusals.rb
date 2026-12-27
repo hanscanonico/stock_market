@@ -22,7 +22,9 @@ module Assistant
     end
 
     def over_free_limit(record)
-      reached = record.errors.details[:base].find { |detail| FREE_LIMITS.key?(detail[:error]) } if user.free?
+      return unless Entitlement.free_limits?(user)
+
+      reached = record.errors.details[:base].find { |detail| FREE_LIMITS.key?(detail[:error]) }
       return unless reached
 
       limit = FREE_LIMITS.fetch(reached[:error])

@@ -287,6 +287,7 @@ Rails.application.routes.draw do
     get  :cancel
     post :portal, on: :collection
   end
+  post "subscription/trial", to: "pro_trials#create", as: :pro_trial
 
   resources :consent_choices, only: :create
 

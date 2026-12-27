@@ -206,7 +206,7 @@ module Arena
     end
 
     def upgrade_to_enter_arena?
-      enter_arena? && !can_create_agent? && @viewer.free?
+      enter_arena? && !can_create_agent? && Entitlement.free_limits?(@viewer)
     end
 
     def enter_arena_params

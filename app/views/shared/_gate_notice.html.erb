@@ -1,9 +1,14 @@
-<div class="gate-notice">
+<div class="gate-notice flex-wrap">
   <% if type == :upgrade %>
     <span class="badge badge-warning"><%= t("gates.badge_pro") %></span>
     <span class="text-muted text-sm">
       <%= message %> <%= paywall_link_to upgrade_text, class: "text-accent underline", data: { turbo_frame: "_top" } %>
     </span>
+    <% if pro_trial_offered? %>
+      <%= button_to t("pro_trials.offer"), pro_trial_path, params: { return_to: pro_trial_return_path }.compact,
+                                                           class: "btn btn-outline btn-sm",
+                                                           form: { data: { turbo_frame: "_top" } } %>
+    <% end %>
   <% else %>
     <span class="text-muted text-sm">
       <%= message %> <%= link_to t("gates.signup_link"), new_user_registration_path, class: "text-accent underline", data: { turbo_frame: "_top" } %>
