@@ -1,4 +1,4 @@
-# 0036 — New members get four emails in their first two weeks, each once at most
+# 0039 — New members get four emails in their first two weeks, each once at most
 
 - Status: Accepted
 - Date: 2026-12-27
@@ -25,6 +25,8 @@ the members who joined before them.
   than sending it twice.
 - **The emails are recurring emails (ADR 0027), of kind `welcome`.** Their link empties `welcome_emails_from`, which
   ends the series. The account page lists no email settings, and the series lasts two weeks, so it isn't there either.
+- **Every link of our emails that leads to a page open to visitors carries `member=true`.** `ApplicationController` then
+  asks a reader who is signed out to sign in, and brings them back: without it the page offers them to sign up.
 
 ## Consequences
 

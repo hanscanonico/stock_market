@@ -38,7 +38,7 @@ class User < ApplicationRecord
   has_many :arena_follows, class_name: "Arena::Follow", dependent: :destroy
   has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
 
-  # The first confirmation only: a changed address is confirmed again (ADR 0036).
+  # The first confirmation only: a changed address is confirmed again (ADR 0039).
   before_save :start_welcome_emails, if: -> { will_save_change_to_confirmed_at?(from: nil) }
 
   # Devise sends them during the request: a mail server that didn't answer made a signup an error page.

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# A step of the emails of a new member's first two weeks, sent on its day or the next (ADR 0036).
+# A step of the emails of a new member's first two weeks, sent on its day or the next (ADR 0039).
 WelcomeEmail = Data.define(:step, :day) do
   # The day after the last step's own.
   def self.last_day = self::STEPS.last.day + 1
