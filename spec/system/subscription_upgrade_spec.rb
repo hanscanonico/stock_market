@@ -120,6 +120,16 @@ RSpec.describe "Subscription upgrade" do
       end
     end
 
+    context "when signed in as a member to whom an admin gave Pro" do
+      before { login_as(create(:user, :pro), scope: :user) }
+
+      it "doesn't lead to a billing page that they don't have" do
+        visit edit_user_registration_path
+        expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_active"))
+        expect(page).to have_no_button(I18n.t("devise.registrations.edit.manage_billing"))
+      end
+    end
+
     context "when signed in as a pro user who canceled for the end of the period" do
       let(:user) { create(:user, :with_stripe, subscription_cancel_at: Time.zone.local(2026, 11, 25, 12, 48)) }
 
