@@ -141,7 +141,8 @@ RSpec.describe "Scrolling to results", :js do
         page.execute_script("window.scrollTo({ top: 0, behavior: 'instant' })")
         places = places_on_the_way("document.querySelector('.simulator form').requestSubmit()")
 
-        expect(places.size).to eq(2)
+        # The answer may change the page's height on the way. A slide goes through dozens of places.
+        expect(places.size).to be < 5
         expect(space_under_the_navbar(".simulation-result")).to be_between(0, 40)
       end
     end
