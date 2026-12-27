@@ -42,6 +42,17 @@ RSpec.describe KeepToPlanJob do
     expect(ActionMailer::Base.deliveries.size).to eq(1)
   end
 
+  context "when one member's plan changes" do
+    it "looks at nobody else" do
+      another = create(:user, :on_pro_trial)
+      others = create_list(:price_alert, 2, user: another)
+      another.update!(pro_trial_ends_at: 1.hour.ago)
+      described_class.perform_now(member)
+
+      expect(others.map { |alert| alert.reload.active }).to eq([true, true])
+    end
+  end
+
   it "has nothing to say to a member of the free plan with one alert" do
     create(:price_alert)
 
