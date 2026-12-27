@@ -2,8 +2,6 @@
 
 module Assistant
   class CreatePriceAlert < Tool
-    include AlertLimit
-
     tool_name "create_price_alert"
     title "Create a price alert"
     description "Sets an alert that emails the user once, as soon as an asset reaches a price: a rise if it is above " \
@@ -16,7 +14,7 @@ module Assistant
     def answer(symbol:, price:)
       live = NewestPrices.of([asset_named(symbol)]).sole
       alert = PriceAlerts::CreateService.call(user: user, attributes: { asset: live.asset, price: price }, live: live)
-      refuse(alert) unless alert.persisted?
+      refuse(alert, because: :no_alert) unless alert.persisted?
 
       now = AssetFacts.new(live, page: nil).brief
       { alert: "created", **AlertFacts.of(alert), price_now: now[:price], as_of: now[:as_of] }

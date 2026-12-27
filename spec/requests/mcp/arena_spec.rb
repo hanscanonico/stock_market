@@ -8,15 +8,6 @@ RSpec.describe "The Alpha Arena through MCP" do
   let(:user) { create(:user) }
   let(:token) { token_of(user) }
 
-  def ask(tool, **) = answer_to(tool, token: token, **)
-  def main_text = response.parsed_body.at_css("main").text.squish
-
-  def refusal_of(tool, **)
-    refused = call_tool(tool, token: token, **)
-    expect(refused["isError"]).to be(true)
-    refused["content"].sole["text"]
-  end
-
   describe "the standings" do
     include_context "with a board under way"
 

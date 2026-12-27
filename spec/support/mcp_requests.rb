@@ -19,6 +19,18 @@ module McpRequests
     text.start_with?("{") ? JSON.parse(text) : text
   end
 
+  # As the user whose token the spec defines.
+  def ask(name, **) = answer_to(name, token: token, **)
+
+  def refusal_of(name, **)
+    refused = call_tool(name, token: token, **)
+    expect(refused["isError"]).to be(true)
+    refused.fetch("content").sole.fetch("text")
+  end
+
+  # What the site shows its user.
+  def main_text = response.parsed_body.at_css("main").text.squish
+
   def token_of(user) = AccessToken.create!(user: user, name: "Spec").secret
 end
 

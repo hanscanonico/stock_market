@@ -73,9 +73,7 @@ RSpec.describe "The screener asked through MCP" do
       3.times { |index| scan_on_the_site(40 + index) }
       2.times { |index| ask(**oversold, threshold: 30 + index) }
 
-      refused = call_tool("run_screener", token: token, **oversold, threshold: 20)
-      expect(refused["isError"]).to be(true)
-      expect(refused["content"].sole["text"])
+      expect(refusal_of("run_screener", **oversold, threshold: 20))
         .to eq("You have used the 5 screener scans a day of the free plan, which the site and your assistants share. " \
                "They start again at 00:00 UTC. Pro has no daily limit: http://www.example.com/pricing")
       expect(scan_on_the_site(50)).to include(CGI.escapeHTML(I18n.t("gates.screener_limit", limit: 5)))

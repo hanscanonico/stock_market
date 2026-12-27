@@ -2,8 +2,8 @@
 
 module Assistant
   class CreateArenaAgent < Tool
-    include Condition
     include StrategyTerms
+    include AgentFacts
 
     tool_name "create_arena_agent"
     title "Create an Arena agent"
@@ -16,29 +16,12 @@ module Assistant
     annotations(**WRITES, idempotent_hint: false)
 
     def answer(name:, strategy:, settings: {}, public_round: nil)
-      params = { **strategy_params(strategy, settings), name: name, public: public_round.present?,
-                                                        horizon: public_round }
+      params = strategy_params(strategy, settings)
+               .merge(name: name, public: public_round.present?, horizon: public_round)
       agent = Arena::AgentCreationService.call(user: user, params: params)
-      refuse(agent) unless agent.persisted?
+      refuse(agent, because: :no_agent) unless agent.persisted?
 
-      { arena_agent: "created", agent: agent.name, **strategy_of(agent), public: agent.public?, round: agent.horizon,
-        money: "fake", page: address_of(:alpha_arena_agent_path, slug: agent.slug) }
-    end
-
-    private
-
-    def refuse(agent)
-      raise Refusal, over_the_limit if limit && agent.errors.of_kind?(:base, :agent_limit_reached)
-      raise Refusal, only_on_pro if agent.errors.of_kind?(:base, :public_needs_pro)
-
-      raise Refusal, I18n.t("assistant.no_agent", reason: agent.errors.full_messages.to_sentence)
-    end
-
-    def limit = Entitlement.arena_agent_limit(user)
-    def only_on_pro = I18n.t("assistant.limits.public_agents", url: pricing_url)
-
-    def over_the_limit
-      I18n.t("assistant.limits.arena_agents", count: limit, url: pricing_url, agents: address_of(:arena_agents_path))
+      { arena_agent: "created", **facts_of_agent(agent) }
     end
   end
 end

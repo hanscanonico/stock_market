@@ -3,28 +3,31 @@
 module Assistant
   # How a strategy of the Alpha Arena is asked for and described, for an agent as for a backtest.
   module StrategyTerms
+    include Condition
+
+    SELECTABLE = Arena::StrategyRegistry.user_selectable
     STRATEGY = {
-      type: "string", enum: Arena::StrategyRegistry.user_selectable.keys.map(&:to_s),
-      description: "custom_rules follows the buy and sell rules in settings. The others: oversold_rsi buys the " \
-                   "lowest RSI, momentum_5d the strongest, dog_of_week the weakest, bollinger_breakout closes above " \
-                   "the band, all_weather the steadiest, market_baseline the most traded, goldbug the strongest " \
-                   "commodities, crypto_degen the strongest crypto, random_monkey at random."
+      type: "string", enum: SELECTABLE.keys.map(&:to_s),
+      description: SELECTABLE.keys.map { |key| "#{key}: #{I18n.t("arena.strategies.#{key}", locale: :en)}" }.join(" ")
     }.freeze
+    # A strategy brings a number out of its own range back into it: answers repeat what it kept.
+    NUMBERS = SELECTABLE.values.flat_map { |entry| entry.params.keys }.uniq.index_with do |name|
+      readers = SELECTABLE.transform_values { |entry| entry.params[name] }.compact
+      usual = readers.map { |key, bounds| "#{bounds[:default]} for #{key}" }
+      { type: "integer", minimum: readers.values.pluck(:min).min, maximum: readers.values.pluck(:max).max,
+        description: "Unless given: #{usual.join(', ')}" }
+    end.freeze
     RULE_INDICATORS = ["price", *Arena::Rule.configs.map { |config| config.kind.to_s }].freeze
     RULE = {
-      type: "object", required: Condition::NEEDED, additionalProperties: false,
-      properties: { **Condition::CONDITION, indicator: { type: "string", enum: RULE_INDICATORS } }
+      type: "object", required: NEEDED, additionalProperties: false,
+      properties: { **CONDITION, indicator: { type: "string", enum: RULE_INDICATORS } }
     }.freeze
     PERCENT = { type: "number", description: "In percent, for custom_rules" }.freeze
     SETTINGS = {
       type: "object", additionalProperties: false,
       properties: {
-        top_n: { type: "integer", description: "The most assets held at once, 1 to 10" },
-        lookback: { type: "integer", description: "Days that momentum_5d, dog_of_week, goldbug, crypto_degen and " \
-                                                  "all_weather look back" },
-        rsi_period: { type: "integer", description: "For oversold_rsi" },
-        max_rsi: { type: "integer", description: "For oversold_rsi" },
-        bb_period: { type: "integer", description: "For bollinger_breakout" },
+        **NUMBERS,
+        top_n: { **NUMBERS.fetch(:top_n), description: "The most assets held at once" },
         buy: { type: "array", items: RULE, maxItems: Arena::Rulebook::BUY_SLOTS,
                description: "For custom_rules: it buys while all of these hold" },
         sell: { type: "array", items: RULE, maxItems: Arena::Rulebook::SELL_SLOTS,
@@ -58,6 +61,5 @@ module Assistant
     end
 
     def description_of(record) = Arena::StrategyRegistry.description_for(record.strategy_key)
-    def rounded(value) = value&.to_f&.round(2)
   end
 end

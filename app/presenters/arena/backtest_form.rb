@@ -3,8 +3,6 @@
 module Arena
   # The strategy fields are the agent form's, so a backtest can become an agent with the same settings.
   class BacktestForm
-    DEFAULT_YEARS = 10
-
     delegate :strategy_options, :selected_strategy_key, :strategy_groups, :template, :rule_rows, :rulebook,
              :chosen_assets, :frictionless_selected?, to: :@strategy_fields
 
@@ -68,7 +66,7 @@ module Arena
     # Never before the strategy can run, so an example or a refused date is right on the next click.
     def starts_on
       asked = @params[:starts_on].presence || @earlier&.starts_on
-      asked = asked ? Date.iso8601(asked.to_s) : latest << (12 * DEFAULT_YEARS)
+      asked = asked ? Date.iso8601(asked.to_s) : latest << (12 * Backtest::USUAL_YEARS)
       [asked, first_runnable_day].compact.max.iso8601
     rescue Date::Error
       @params[:starts_on]

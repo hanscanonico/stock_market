@@ -3,7 +3,6 @@
 module Assistant
   class CreateIndicatorAlert < Tool
     include Condition
-    include AlertLimit
 
     tool_name "create_indicator_alert"
     title "Create an indicator alert"
@@ -17,7 +16,7 @@ module Assistant
     def answer(symbol:, once: false, **condition)
       attributes = { asset: asset_named(symbol), repeat: !once, **condition_of(**condition) }
       alert = IndicatorAlerts::CreateService.call(user: user, attributes: attributes)
-      refuse(alert) unless alert.persisted?
+      refuse(alert, because: :no_alert) unless alert.persisted?
 
       { alert: "created", **IndicatorAlertFacts.new([alert]).rows.sole }
     end

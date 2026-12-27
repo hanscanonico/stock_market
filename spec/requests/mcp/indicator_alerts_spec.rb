@@ -10,9 +10,6 @@ RSpec.describe "Indicator alerts through MCP" do
 
   before { seed_asset_values(apple, ((Date.current - 90)..Date.yesterday).select(&:on_weekday?).last(60)) { |_, index| { close: 200 + index } } }
 
-  def ask(tool, **) = answer_to(tool, token: token, **)
-  def main_text = response.parsed_body.at_css("main").text.squish
-
   it "creates one, which the site then shows", :aggregate_failures do
     expect(ask("create_indicator_alert", **oversold))
       .to include("alert" => "created", "symbol" => "AAPL", "goes_off_if" => "RSI (14) is below 30", "status" => "active", "goes_off" => "each time",
@@ -43,17 +40,12 @@ RSpec.describe "Indicator alerts through MCP" do
 
   it "refuses a second active alert on the free plan, and creates nothing", :aggregate_failures do
     create(:price_alert, user: user, asset: apple)
-    refused = nil
-
-    expect { refused = call_tool("create_indicator_alert", token: token, **oversold) }.not_to change(IndicatorAlert, :count)
-    expect(refused["isError"]).to be(true)
-    expect(refused["content"].sole["text"]).to include("the free plan has 1 active alert", "http://www.example.com/pricing")
+    expect(refusal_of("create_indicator_alert", **oversold)).to include("the free plan has 1 active alert", "http://www.example.com/pricing")
+    expect(IndicatorAlert.count).to eq(0)
   end
 
   it "says what a condition lacks", :aggregate_failures do
-    refused = call_tool("create_indicator_alert", token: token, symbol: "AAPL", indicator: "rsi", comparator: "is_below")
-    expect(refused["isError"]).to be(true)
-    expect(refused["content"].sole["text"]).to eq("No alert was created: The comparison needs a number or an indicator")
+    expect(refusal_of("create_indicator_alert", symbol: "AAPL", indicator: "rsi", comparator: "is_below")).to eq("No alert was created: The comparison needs a number or an indicator")
 
     expect(ask("create_indicator_alert", **oversold, indicator: "macd")).to include("macd, signal, histogram")
     expect(IndicatorAlert.count).to eq(0)

@@ -2,7 +2,7 @@
 
 module Assistant
   class GetArenaStandings < Tool
-    include StrategyTerms
+    include AgentFacts
 
     MOST = 50
 
@@ -16,15 +16,13 @@ module Assistant
 
     def answer(round: nil)
       board = Arena::LeaderboardPage.build(params: { horizon: round })
-      { round: board.selected_horizon, money: "fake", as_of: as_of(board), sp500: sp500(board),
+      { round: board.selected_horizon, money: "fake", as_of: valued_at(board), sp500: sp500(board),
         agents_ranked: board.rows.size, note: note_beyond(MOST, board.rows.size),
         standings: board.rows.first(MOST).map { |row| row_of(row) },
         page: address_of(:alpha_arena_path, horizon: board.selected_horizon) }.compact
     end
 
     private
-
-    def as_of(board) = board.live.known? ? board.live.newest_at.iso8601 : board.valued_on
 
     def sp500(board)
       benchmark = board.benchmark_row or return
@@ -36,7 +34,7 @@ module Assistant
       { rank: row[:rank], agent: agent.name, strategy: helpers.strip_tags(row[:strategy]),
         return_percent: rounded(row[:current_return]), ahead_of_sp500_points: rounded(row[:edge]),
         joined_on: row[:joined_on], finished_rounds: row[:settled_rounds], beat_sp500_in: row[:beaten_rounds],
-        page: address_of(:alpha_arena_agent_path, slug: agent.slug) }.compact
+        page: page_of(agent) }.compact
     end
   end
 end

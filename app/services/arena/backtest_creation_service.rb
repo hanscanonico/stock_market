@@ -37,12 +37,25 @@ module Arena
       config = StrategyRegistry.config_for(strategy_key, @params[:config] || {}, frictionless: @params[:frictionless])
       backtest = @user.arena_backtests.new(strategy_key: strategy_key, horizon: @params[:horizon].to_s, config: config,
                                            starts_on: date_param(:starts_on), origin: origin)
-      assign_window_end(backtest) if StrategyRegistry.replayable?(strategy_key)
+      assign_window(backtest) if StrategyRegistry.replayable?(strategy_key)
       backtest.fingerprint = Backtest.fingerprint_for(**backtest.attributes.symbolize_keys.slice(
         :strategy_key, :horizon, :config, :starts_on, :ends_on, :data_through
       ))
       backtest
     end
+
+    def assign_window(backtest)
+      assign_window_end(backtest)
+      backtest.starts_on = usual_start(backtest) unless @params.key?(:starts_on)
+    end
+
+    # As the form proposes it, for a caller without one.
+    def usual_start(backtest)
+      years_ago = (backtest.ends_on || Date.current) << (12 * Backtest::USUAL_YEARS)
+      [years_ago, (earliest_start(backtest) unless backtest.agent.rulebook&.invalid?)].compact.max
+    end
+
+    def earliest_start(backtest) = @earliest_start ||= EarliestBacktestStartService.call(agent: backtest.agent)
 
     def origin
       Backtest.without_series.find_by(token: @params[:from].to_s) if @params[:from].present?
@@ -68,7 +81,7 @@ module Arena
     end
 
     def window_allowed?(backtest)
-      earliest = EarliestBacktestStartService.call(agent: backtest.agent)
+      earliest = earliest_start(backtest)
       if earliest.nil?
         reason = backtest.universe_symbols.any? ? :too_little_history : :book_never_fills
         backtest.errors.add(:base, reason, count: backtest.agent.strategy.top_n)
@@ -80,7 +93,8 @@ module Arena
 
     # Compared from now on with the test the user has just started from.
     def earlier_run(backtest)
-      run = @user.arena_backtests.reusable.where(fingerprint: backtest.fingerprint).order(:created_at).last
+      run = @user.arena_backtests.reusable.without_series
+                 .where(fingerprint: backtest.fingerprint).order(:created_at).last
       run&.update_columns(origin_id: backtest.origin_id) unless [nil, run&.id].include?(backtest.origin_id)
       run
     end

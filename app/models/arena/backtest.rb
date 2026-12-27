@@ -46,6 +46,7 @@ module Arena
     validate :window_spans_a_round
 
     STAKE = Round::STARTING_CASH
+    USUAL_YEARS = 10
 
     def self.return_pct(value, stake = STAKE)
       value && ((value - stake) / stake * 100).round(4)

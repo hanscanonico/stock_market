@@ -2,7 +2,6 @@
 
 module Assistant
   class RunBacktest < Tool
-    include Condition
     include BacktestFacts
     include Dates
 
@@ -21,27 +20,12 @@ module Assistant
 
     def answer(strategy:, settings: {}, from: nil, to: nil, rounds: Arena::Agent::CONTINUOUS)
       params = { **strategy_params(strategy, settings), horizon: rounds }
-      params[:starts_on] = from ? date(from).iso8601 : usual_start(params)
+      params[:starts_on] = date(from).iso8601 if from
       params[:ends_on] = date(to).iso8601 if to
       backtest = Arena::BacktestCreationService.call(user: user, params: params)
-      refuse(backtest) unless backtest.persisted?
+      refuse(backtest, because: :no_backtest) unless backtest.persisted?
 
       { backtest: backtest.previously_new_record? ? "started" : "already asked for", **facts_of_backtest(backtest) }
-    end
-
-    private
-
-    # As the form on the site fills it in: ten years, or since the strategy has enough prices.
-    def usual_start(params) = Arena::BacktestForm.build(params: params, viewer: user).starts_on
-
-    def refuse(backtest)
-      raise Refusal, over_the_limit if backtest.errors.of_kind?(:base, :daily_limit)
-
-      raise Refusal, I18n.t("assistant.no_backtest", reason: backtest.errors.full_messages.to_sentence)
-    end
-
-    def over_the_limit
-      I18n.t("assistant.limits.backtests", limit: Entitlement.daily_backtest_limit(user), url: pricing_url)
     end
   end
 end

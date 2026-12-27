@@ -4,6 +4,7 @@ module Assistant
   # One thing an AI assistant can ask of the app: a subclass returns its data, or a sentence, from #answer.
   class Tool < MCP::Tool
     include Lookup
+    include Refusals
 
     READS = { read_only_hint: true, destructive_hint: false, idempotent_hint: true, open_world_hint: false }.freeze
     WRITES = { **READS, read_only_hint: false }.freeze
@@ -54,6 +55,7 @@ module Assistant
     def note_beyond(most, total) = (I18n.t("assistant.only_first", count: most) if total > most)
 
     def helpers = ApplicationController.helpers
+    def rounded(value) = value&.to_f&.round(2)
 
     def pricing_url = address_of(:new_subscription_path)
 
