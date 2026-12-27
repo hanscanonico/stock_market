@@ -11,13 +11,13 @@ RSpec.describe "deploy/runner/only_deploys.sh" do
   # Plays the runner's worker, which goes on to the steps marked always() whatever the check says.
   def worker(env)
     guard = Rails.root.join("deploy/runner/only_deploys.sh")
-    Open3.capture2e(env, "bash", "-c", "bash -e #{guard}; echo the next step runs")
+    Open3.capture2e(env, "bash", "-c", "bash -e #{guard}; echo the check says $?, next step")
   end
 
   it "lets a push to master deploy" do
-    output, status = worker(deploy)
+    output, = worker(deploy)
 
-    expect([output, status.success?]).to eq(["the next step runs\n", true])
+    expect(output).to eq("the check says 0, next step\n")
   end
 
   { "a pull request" => { "GITHUB_EVENT_NAME" => "pull_request", "GITHUB_REF" => "refs/pull/1/merge" },
