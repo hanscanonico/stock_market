@@ -3,14 +3,16 @@
 module Arena
   module Replay
     # A replay's books: its rounds in order (the last one may still be open) and the skipped trades by reason.
+    # +even_split+ and +untouched+ are what it is compared with, whichever the strategy has.
     class Run
-      attr_reader :rounds, :skips, :data_through, :even_split, :late_starts
+      attr_reader :rounds, :skips, :data_through, :even_split, :untouched, :late_starts
 
-      def initialize(rounds:, skips:, data_through:, even_split:, late_starts:)
+      def initialize(rounds:, skips:, data_through:, late_starts:, even_split: nil, untouched: nil)
         @rounds = rounds
         @skips = skips
         @data_through = data_through
         @even_split = even_split
+        @untouched = untouched
         @late_starts = late_starts
       end
 

@@ -19,6 +19,10 @@ module Arena
         score(market.windows(universe, on: on, rows: window_rows), on).pluck(:asset)
       end
 
+      # Whether it sets the size of each holding itself, with #targets, on the days that are #due?. The engine ranks for
+      # the others.
+      def scheduled? = false
+
       # Whether an agent without a round can open one that day.
       def ready_on?(_date) = true
 

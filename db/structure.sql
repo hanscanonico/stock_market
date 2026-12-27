@@ -229,6 +229,7 @@ CREATE TABLE public.arena_backtests (
     random_low_value numeric,
     random_median_value numeric,
     random_high_value numeric,
+    untouched jsonb DEFAULT '[]'::jsonb NOT NULL,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -386,7 +387,8 @@ CREATE TABLE public.arena_positions (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     entry_usd_price numeric(20,10),
-    entry_priced_on date
+    entry_priced_on date,
+    restated_from numeric
 );
 
 
@@ -430,7 +432,8 @@ CREATE TABLE public.arena_rounds (
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     benchmark_return_pct numeric(12,4),
-    resting_asset_ids bigint[] DEFAULT '{}'::bigint[] NOT NULL
+    resting_asset_ids bigint[] DEFAULT '{}'::bigint[] NOT NULL,
+    rebalanced_on date
 );
 
 
@@ -3611,6 +3614,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228001000'),
 ('20261227235000'),
 ('20261227233000'),
 ('20261227220000'),

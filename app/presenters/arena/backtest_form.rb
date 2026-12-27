@@ -4,7 +4,7 @@ module Arena
   # The strategy fields are the agent form's, so a backtest can become an agent with the same settings.
   class BacktestForm
     delegate :strategy_options, :selected_strategy_key, :strategy_groups, :template, :rule_rows, :rulebook,
-             :chosen_assets, :frictionless_selected?, to: :@strategy_fields
+             :chosen_assets, :mix, :mix_rows, :mix_assets, :frictionless_selected?, to: :@strategy_fields
 
     def self.build(params:, viewer:, backtest: nil)
       new(params: params, viewer: viewer, backtest: backtest)
@@ -46,7 +46,8 @@ module Arena
 
     # Chosen by the test or agent it starts from, and not traded any more.
     def lost_symbols
-      @prefill ? rulebook.symbols - chosen_assets.map(&:symbol) : []
+      symbols = @prefill&.recipe&.symbols.to_a
+      symbols - UniverseService.assets.where(symbol: symbols).pluck(:symbol)
     end
 
     def templates
@@ -82,7 +83,7 @@ module Arena
       return unless StrategyRegistry.replayable?(key)
 
       agent = Agent.new(strategy_key: key, config: StrategyRegistry.config_for(key, @strategy_fields.selected_config))
-      EarliestBacktestStartService.call(agent: agent) unless agent.rulebook&.invalid?
+      EarliestBacktestStartService.call(agent: agent) unless agent.recipe&.invalid?
     end
 
     # An agent the viewer may see, whose strategy can be replayed.

@@ -8,7 +8,7 @@ module Arena
 
     STATUSES = %w[queued running succeeded failed].freeze
     HORIZONS = Agent::ALL_HORIZONS
-    SERIES = %w[equity benchmark even_split late_starts].freeze
+    SERIES = %w[equity benchmark even_split untouched late_starts].freeze
     # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
     STALLED_AFTER = 3.hours
     MIN_CLOSED_TRADES = 5 # for a win rate and averages

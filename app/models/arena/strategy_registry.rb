@@ -3,8 +3,8 @@
 module Arena
   module StrategyRegistry
     # +params+ ({ key => { min:, max:, default: } }) drives the form, the permit list and clamping; +fixed+ settings
-    # can't be tuned. House agents read defaults live, users' keep their config. +ruled+ ones trade a Rulebook.
-    Entry = Struct.new(:klass, :label, :params, :fixed, :universe_category, :house_only, :ruled, :takes_picks,
+    # can't be tuned. House agents read defaults live, users' keep their config. +recipe+ is what users write.
+    Entry = Struct.new(:klass, :label, :params, :fixed, :universe_category, :house_only, :recipe, :takes_picks,
                        keyword_init: true) do
       def initialize(params: {}, fixed: {}, **)
         super
@@ -30,7 +30,8 @@ module Arena
     LOOKBACK = { min: 1, max: 60 }.freeze
 
     REGISTRY = {
-      custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, params: { top_n: TOP_N }, ruled: true),
+      custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, params: { top_n: TOP_N }, recipe: Rulebook),
+      fixed_mix: Entry.new(klass: Arena::Strategies::FixedMix, recipe: Mix),
       assistant_picks: Entry.new(klass: Arena::Strategies::AssistantPicks, params: { top_n: TOP_N }, takes_picks: true),
       oversold_rsi: Entry.new(
         klass: Arena::Strategies::OversoldRsi, label: "Mean Reverter",
@@ -107,12 +108,13 @@ module Arena
     end
 
     def self.replayable?(key) = replayable.key?(key.to_s.to_sym)
-    def self.ruled?(key) = REGISTRY[key.to_s.to_sym]&.ruled || false
+    def self.ruled?(key) = REGISTRY[key.to_s.to_sym]&.recipe == Rulebook
+    def self.mixed?(key) = REGISTRY[key.to_s.to_sym]&.recipe == Mix
     def self.takes_picks?(key) = REGISTRY[key.to_s.to_sym]&.takes_picks || false
 
     # The strategies the house runs itself, on every horizon.
     def self.house_keys
-      REGISTRY.reject { |_key, entry| entry.ruled || entry.takes_picks }.keys.map(&:to_s)
+      REGISTRY.reject { |_key, entry| entry.recipe || entry.takes_picks }.keys.map(&:to_s)
     end
 
     # universe_category is still stamped on agents and backtests saved before STO-24.
@@ -128,7 +130,12 @@ module Arena
 
     # What a strategy form may submit under config.
     def self.permitted_config
-      REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq + Rulebook::FIELDS
+      REGISTRY.values.flat_map { |entry| entry.params.keys }.uniq + Rulebook::FIELDS + Mix::FIELDS
+    end
+
+    # A Rulebook or a Mix as +config+ has it, nil for the other strategies.
+    def self.recipe_in(config, key:)
+      REGISTRY[key.to_s.to_sym]&.recipe&.build(config)
     end
 
     def self.claude_models = claude_keys.map { |key| fetch(key).fixed.fetch(:model) }
@@ -144,8 +151,8 @@ module Arena
     def self.config_for(key, submitted, frictionless: false)
       return {} unless key?(key)
 
-      rules = ruled?(key) ? Rulebook.build(submitted).to_config : {}
-      fit_holdings(fetch(key).clamp(submitted).merge(rules))
+      written = recipe_in(submitted, key: key)&.to_config
+      fit_holdings(fetch(key).clamp(submitted).merge(written.to_h))
         .merge("frictionless" => ActiveModel::Type::Boolean.new.cast(frictionless) || false)
     end
 
@@ -169,6 +176,7 @@ module Arena
     # The other strategies have proper names, the same in every language.
     def self.label_for(key)
       return I18n.t("arena.rulebook.name") if ruled?(key)
+      return I18n.t("arena.mix.name") if mixed?(key)
       return I18n.t("arena.picks.name") if takes_picks?(key)
 
       REGISTRY[key.to_sym]&.label || key.to_s.titleize

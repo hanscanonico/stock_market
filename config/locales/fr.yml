@@ -995,6 +995,7 @@ fr:
       market: "S&P 500"
       held: "%{symbol} conservé"
       even_split: "Parts égales"
+      untouched: "Sans rééquilibrage"
     ai_chart:
       title: "L'IA peut-elle battre le S&P 500 ? Ou un singe ?"
       subtitle: "Croissance depuis le %{date}. Le résultat de chaque manche se reporte sur la suivante."
@@ -1077,6 +1078,7 @@ fr:
         pitch: "Des fonds cotés au-dessus de leur moyenne à 200 jours, vendus quand ils passent dessous."
     strategies:
       custom_rules: "Applique les règles d'achat et de vente de son propriétaire."
+      fixed_mix: "Détient les actifs choisis par son propriétaire dans des proportions fixes, comme 60\_% d'actions et 40\_% d'obligations, et les rééquilibre à intervalles réguliers."
       assistant_picks: "Détient ce que choisit l'assistant IA de son propriétaire, comme Claude ou ChatGPT."
       oversold_rsi: "Achète les actifs les plus survendus, en pariant sur un rebond après une forte baisse."
       momentum_5d: "Achète les meilleures performances récentes, en pariant que la tendance continue."
@@ -1110,6 +1112,32 @@ fr:
       avg_return: "Rendement moyen"
       fees: "Frais payés"
       trades: "Transactions"
+    mix:
+      name: "Répartition fixe"
+      holds: "Détient %{parts}"
+      part: "%{symbol} (%{percent}\_%)"
+      cash: "Garde les %{percent}\_% restants en liquidités"
+      rebalances:
+        year: "Rééquilibre le premier jour de bourse de chaque année"
+        quarter: "Rééquilibre le premier jour de bourse de chaque trimestre"
+        month: "Rééquilibre le premier jour de bourse de chaque mois"
+        never: "Ne rééquilibre jamais\_: les pourcentages évoluent avec les cours"
+      form:
+        hint: "Choisissez jusqu'à %{count} actifs et la part de l'argent que chacun reçoit. Le reste demeure en liquidités."
+        asset: "Actif %{number}"
+        percent: "Pourcentage de l'actif %{number}"
+        choose: "Choisir un actif"
+        more: "Plus d'actifs"
+        whole: "Total\_: {total}\_%."
+        short: "Total\_: {total}\_%. Les {left}\_% restants demeurent en liquidités."
+        over: "Total\_: {total}\_%. Il ne peut pas dépasser 100\_%."
+        rebalance: "Rééquilibrer"
+        rebalance_hint: "Le premier jour de bourse de la période, la stratégie vend ce qui dépasse son pourcentage et rachète ce qui est passé en dessous."
+        schedule:
+          year: "Chaque année"
+          quarter: "Chaque trimestre"
+          month: "Chaque mois"
+          never: "Jamais"
     picks:
       name: "Choix d'un assistant IA"
       title: "Choix"
@@ -1316,6 +1344,7 @@ fr:
         best: "Meilleure manche"
         worst: "Pire manche"
         even_split: "Liste à parts égales (%{count})"
+        untouched: "Même répartition, jamais rééquilibrée"
         per_year: "Par an"
         costs: "Frais de transaction"
         trades:
@@ -1330,6 +1359,9 @@ fr:
           other: "%{number} transactions ont été ignorées faute de prix ou pour un prix invraisemblable."
       late_starts_alike: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent à chaque fois avec %{amount}."
       late_starts: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent entre %{low} et %{high}. Plus l'écart est grand, plus le résultat doit à la chance."
+      untouched:
+        more: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de plus. Sa plus forte baisse depuis un sommet aurait été de %{fall}, au lieu de %{own_fall}."
+        less: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de moins. Sa plus forte baisse depuis un sommet aurait été de %{fall}, au lieu de %{own_fall}."
       even_split:
         beaten: "Cette stratégie fait aussi mieux qu'une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, qui donne %{value}. C'est important : la liste ne contient que des actifs encore cotés aujourd'hui, et les deux ont eu cet avantage."
         list_fell_short: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne encore moins : %{value}. Les règles ont aidé, mais la liste les a freinées."
@@ -1668,6 +1700,16 @@ fr:
               never_settles: "dépend de tout l'historique des cours et ne peut pas servir dans une stratégie"
             base:
               price_needs_an_indicator: "comparez le prix à un indicateur, comme une moyenne mobile, car un seul nombre ne convient pas à tous les actifs"
+        arena/mix:
+          attributes:
+            base:
+              nothing_to_hold: "Choisissez au moins un actif et son pourcentage."
+              too_many_symbols: "Choisissez au plus %{count} actifs."
+              untradeable_symbols: "Une stratégie ne peut pas négocier %{symbols}."
+              percent_without_asset: "Choisissez l'actif qui reçoit %{percent}\_%."
+              percent_out_of_range: "Donnez à %{symbol} un pourcentage entre 1 et 100."
+              asset_twice: "Il y a plus d'un pourcentage pour %{symbols}."
+              over_the_whole: "Les pourcentages font %{total}\_% au total. Ils ne peuvent pas dépasser 100\_%."
         arena/rulebook:
           attributes:
             base:

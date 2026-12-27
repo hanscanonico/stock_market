@@ -39,7 +39,7 @@ module Arena
       Arena::StrategyRegistry.description_for(@agent.strategy_key)
     end
 
-    delegate :rulebook, to: :agent
+    delegate :recipe, to: :agent
 
     def settings
       Arena::StrategyRegistry.settings_for(@agent.strategy_key, @agent.config)
@@ -119,10 +119,7 @@ module Arena
     def positions
       return [] unless @standing
 
-      @positions ||= begin
-        fees = buy_fees(marks.map { |mark| mark.position.asset_id })
-        marks.map { |mark| position_row(mark, fees) }
-      end
+      @positions ||= buy_fees.then { |fees| marks.map { |mark| position_row(mark, fees) } }
     end
 
     def positions_restated? = marks.any? { |mark| mark.position.shares_changed? }
@@ -188,16 +185,18 @@ module Arena
       @agent.rounds.status_settled
     end
 
-    def buy_fees(asset_ids)
-      @round.trades.side_buy.where(asset_id: asset_ids).to_h do |trade|
-        [[trade.asset_id, trade.executed_on], trade.fee]
-      end
+    # { asset id => what the purchases that make up its holding cost }
+    def buy_fees
+      held_since = marks.to_h { |mark| [mark.position.asset_id, mark.position.entry_date] }
+      @round.trades.side_buy.where(asset_id: held_since.keys)
+            .select { |trade| trade.executed_on >= held_since[trade.asset_id] }
+            .group_by(&:asset_id).transform_values { |trades| trades.sum(&:fee) }
     end
 
     def position_row(mark, fees)
       position = mark.position
       { position: position, asset: position.asset, shares: position.shares,
-        entry_fee: fees[[position.asset_id, position.entry_date]], current_price: mark.quote.close,
+        entry_fee: fees[position.asset_id], current_price: mark.quote.close,
         priced_at: (@live.fetched_at(position.asset_id) if @live.known?), value: mark.usd_value,
         price_as_of: (@live.quoted_at(position.asset_id) if @live.known?) || mark.quote.date,
         unrealized_pnl: mark.unrealized_pnl, price_note: price_note(mark) }

@@ -6,8 +6,9 @@ module ArenaBacktestsHelper
 
   # All of them, in the order of the page.
   def arena_backtest_checks(page)
-    [arena_backtest_verdict(page), arena_even_split_check(page), arena_late_starts(page.late_starts),
-     page.benchmark_note, arena_skipped_trades(page), arena_random_dates_check(page.random_dates)].compact
+    [arena_backtest_verdict(page), arena_even_split_check(page), arena_untouched_check(page),
+     arena_late_starts(page.late_starts), page.benchmark_note, arena_skipped_trades(page),
+     arena_random_dates_check(page.random_dates)].compact
   end
 
   def arena_backtest_verdict(page)
@@ -22,6 +23,15 @@ module ArenaBacktestsHelper
     return unless page.even_split_verdict
 
     t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value))
+  end
+
+  # Rebalancing is about the fall as much as the gain, and often costs some of the gain.
+  def arena_untouched_check(page)
+    alone = page.untouched or return
+    gap = alone.final_value - page.final_value
+    t(gap.positive? ? :more : :less, scope: "arena.backtests.untouched",
+                                     value: arena_money(alone.final_value), gap: arena_money(gap.abs),
+                                     fall: arena_pct(alone.max_drawdown), own_fall: arena_pct(page.max_drawdown))
   end
 
   # Rules that bought nothing in their first weeks end with the same amount whatever the start.

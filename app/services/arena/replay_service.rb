@@ -20,24 +20,32 @@ module Arena
     end
 
     def call
-      walk = new_walk
-      even_split = Replay::EvenSplit.new(market: @market, agent: @agent)
-      late_walks = (@late_starts ? late_days : []).index_with { new_walk }
+      walk = walk_of(@agent)
+      beside = comparisons
+      late_walks = (@late_starts ? late_days : []).index_with { walk_of(@agent) }
       days.each do |day|
-        walk.visit(day)
-        even_split.visit(day)
+        [walk, *beside.values].each { |pass| pass.visit(day) }
         late_walks.each { |start, late_walk| late_walk.visit(day) if day >= start }
       end
-      Replay::Run.new(rounds: walk.rounds, skips: walk.skips, data_through: days.last, even_split: even_split,
-                      late_starts: late_walks.transform_values(&:final_value))
+      Replay::Run.new(rounds: walk.rounds, skips: walk.skips, data_through: days.last,
+                      late_starts: late_walks.transform_values(&:final_value), **beside)
     end
 
     private
 
     def days = @market.trading_days
 
-    def new_walk
-      Replay::Walk.new(agent: @agent, market: @market)
+    def walk_of(agent)
+      Replay::Walk.new(agent: agent, market: @market)
+    end
+
+    # What a strategy chose from its list, or what bringing a mix back to its percentages is worth.
+    def comparisons
+      return { even_split: Replay::EvenSplit.new(market: @market, agent: @agent) } unless @agent.mix
+      return {} unless @agent.mix.rebalances?
+
+      left_alone = { **@agent.config, "rebalance" => "never" }
+      { untouched: walk_of(Agent.new(strategy_key: @agent.strategy_key, horizon: @agent.horizon, config: left_alone)) }
     end
 
     # The same rules from a few later days, to show how much of the result is the luck of the start. Rounds restart

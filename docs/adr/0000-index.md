@@ -45,3 +45,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0037](0037-restored-backups.md) | A backup counts once it has been restored | Accepted |
 | [0038](0038-scripts-need-the-pages-nonce.md) | The content security policy is enforced, with a new nonce for each page | Accepted |
 | [0039](0039-welcome-emails.md) | New members get four emails in their first two weeks, each once at most | Accepted |
+| [0040](0040-fixed-mixes.md) | A fixed mix holds set percentages, and trades in part to go back to them | Accepted |

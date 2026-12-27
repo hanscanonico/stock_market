@@ -20,10 +20,37 @@ module Arena
     def call
       cash_out(@ledger.open_positions.select { |position| AssetTakeover.closed(position.asset.symbol, on: @on) })
       exit_stale(@ledger.open_positions)
-      follow_ranking(@ledger.open_positions)
+      @agent.strategy.scheduled? ? follow_schedule(@ledger.open_positions) : follow_ranking(@ledger.open_positions)
     end
 
     private
+
+    # Also as soon as a part that was missing has a price. All or nothing: a price that isn't there yet, or can't be
+    # trusted, puts everything off to the next day.
+    def follow_schedule(held)
+      targets = @agent.strategy.targets(universe)
+      assets = held.map(&:asset) | targets.keys
+      return unless assets.size > held.size || @agent.strategy.due?(@ledger.rebalanced_on, on: @on)
+
+      quote_all(assets)
+      return unless assets.all? { |asset| @quotes.fetch(asset.id).trusted? && !closed_today?(asset) }
+
+      bring_back(held.index_by(&:asset), targets)
+      @ledger.rebalanced(@on)
+    end
+
+    def bring_back(holdings, targets)
+      worth = holdings.to_h { |asset, holding| [asset, holding.shares * @quotes.fetch(asset.id).usd_close] }
+      orders = MixOrders.new(worth: worth, cash: @ledger.cash, targets: targets)
+
+      orders.sales.each do |asset, part|
+        holding = holdings.fetch(asset)
+        sell_at(@quotes.fetch(asset.id), holding, shares: (holding.shares * part).round(8))
+      end
+      orders.purchases(cash: @ledger.cash).each do |asset, dollars|
+        buy_at(@quotes.fetch(asset.id), asset, cash: dollars, weight: targets.fetch(asset), holding: holdings[asset])
+      end
+    end
 
     def follow_ranking(held)
       quote_all(held.map(&:asset))
@@ -137,9 +164,13 @@ module Arena
         quote = tradeable_quote(position.asset, side: "sell")
         next if quote.nil?
 
-        result = FeeSchedule.sell(shares: position.shares, close: quote.usd_close, fees: fees_for(position.asset))
-        @ledger.sell(position, price: quote.close, proceeds: result.proceeds, fee: result.fee, on: @on)
+        sell_at(quote, position)
       end
+    end
+
+    def sell_at(quote, position, shares: position.shares)
+      result = FeeSchedule.sell(shares: shares, close: quote.usd_close, fees: fees_for(position.asset))
+      @ledger.sell(position, shares: shares, price: quote.close, proceeds: result.proceeds, fee: result.fee, on: @on)
     end
 
     def buy(assets, cash_parts)
@@ -156,10 +187,14 @@ module Arena
         quote = tradeable_quote(asset, side: "buy")
         next if quote.nil?
 
-        result = FeeSchedule.buy(cash: per, close: quote.usd_close, fees: fees_for(asset))
-        @ledger.buy(asset, shares: result.shares, price: quote.close, usd_price: quote.usd_close, cost: result.cost,
-                           fee: result.fee, weight: weight, on: @on, priced_on: quote.date)
+        buy_at(quote, asset, cash: per, weight: weight)
       end
+    end
+
+    def buy_at(quote, asset, cash:, weight:, holding: nil)
+      result = FeeSchedule.buy(cash: cash, close: quote.usd_close, fees: fees_for(asset))
+      @ledger.buy(asset, holding: holding, shares: result.shares, price: quote.close, usd_price: quote.usd_close,
+                         cost: result.cost, fee: result.fee, weight: weight, on: @on, priced_on: quote.date)
     end
 
     def tradeable_quote(asset, side:)

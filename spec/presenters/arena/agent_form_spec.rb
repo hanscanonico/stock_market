@@ -65,6 +65,34 @@ RSpec.describe Arena::AgentForm do
     end
   end
 
+  describe "a mix" do
+    def rows(form) = form.mix_rows.map { |rows| rows.map { |part| [part.symbol, part.percent] } }
+
+    it "opens on the guide's 60/40, with room for more", :aggregate_failures do
+      shown, more = rows(described_class.build)
+
+      expect(shown).to eq([["VTI", 60.0], ["BND", 40.0], [nil, nil], [nil, nil]])
+      expect(more).to eq([[nil, nil]] * 6)
+    end
+
+    it "keeps what was submitted, as it was typed", :aggregate_failures do
+      parts = [%w[SPY 60], ["", "5"], %w[IEF x]].map { |symbol, percent| { "symbol" => symbol, "percent" => percent } }
+      submitted = parts.each_with_index.to_h { |part, index| [index.to_s, part] }
+      form = described_class.build(params: { strategy_key: "fixed_mix", config: { "mix" => submitted, "rebalance" => "never" } })
+
+      expect(rows(form).first).to eq([["SPY", 60.0], [nil, 5.0], ["IEF", "x"], [nil, nil]])
+      expect(form.mix.rebalance).to eq("never")
+      expect(form.selected_config).to eq(form.selected_config.merge("mix" => submitted))
+    end
+
+    it "shows every row of a long one" do
+      parts = Array.new(7) { |n| { "symbol" => "S#{n}", "percent" => 10 } }
+      form = described_class.build(params: { strategy_key: "fixed_mix", config: { "mix" => parts } })
+
+      expect(rows(form).map(&:size)).to eq([7, 3])
+    end
+  end
+
   describe "#params_for" do
     it "returns each tunable knob with its default value and bounds" do
       rows = described_class.build.params_for("oversold_rsi")

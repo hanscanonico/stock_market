@@ -15,7 +15,7 @@
         <% unless @page.continuous? %><span class="badge badge-info"><%= t("arena.horizons.#{@page.backtest.horizon}") %></span><% end %>
         <%= t("arena.backtests.show.window", from: l(@page.starts_on, format: :long), to: l(@page.ends_on, format: :long)) %>
       </p>
-      <%= render "arena/rulebook", rulebook: @page.rulebook %>
+      <%= render "arena/recipe", recipe: @page.recipe %>
       <p class="text-sm text-muted mt-1">
         <%= render "arena/settings", settings: @page.settings %>
         <% if @page.frictionless? %><span class="badge badge-warning"><%= t("arena.backtests.show.frictionless") %></span><% end %>

@@ -7,6 +7,12 @@ module Arena
     Year = Data.define(:year, :return_pct, :benchmark_return_pct) do
       def edge_pct = benchmark_return_pct && (return_pct - benchmark_return_pct)
     end
+    Untouched = Data.define(:points) do
+      def final_value = points.last.last
+      def return_pct = Backtest.return_pct(final_value)
+      def annual_return_pct = EquityCurve.annual_return_pct(points)
+      def max_drawdown = EquityCurve.max_drawdown_pct(points)
+    end
 
     def self.for_example(backtest)
       new(backtest: backtest, viewer: nil, ability: nil, paginate: FIRST_PAGE)
@@ -27,8 +33,8 @@ module Arena
 
     delegate :status_succeeded?, :finished?, :starts_on, :ends_on, :data_through, :final_value, :total_return_pct,
              :rounds_count, :best_round_pct, :worst_round_pct, :fees_paid, :strategy_label, :frictionless?,
-             :benchmark_symbol, :benchmark_return_pct, :settings, :rulebook, :continuous?, :trade_record,
-             :random_dates, to: :@backtest
+             :benchmark_symbol, :benchmark_return_pct, :settings, :recipe, :rulebook, :continuous?,
+             :trade_record, :random_dates, to: :@backtest
 
     # { buy: params, sell: params } for the alert form, on a test of one asset.
     def alerts
@@ -94,13 +100,7 @@ module Arena
     end
 
     def chart_data
-      lines = [LineChart.line(strategy_label, points.map(&:last))]
-      lines << LineChart.held(benchmark_label, benchmark_points.map(&:last), symbol: benchmark_symbol) if benchmark?
-      if even_split?
-        lines << LineChart.even_split(even_split_label,
-                                      even_split_points.to_h.values_at(*points.map(&:first)))
-      end
-      LineChart.payload(points.map(&:first), lines)
+      LineChart.payload(points.map(&:first), [LineChart.line(strategy_label, points.map(&:last)), *reference_lines])
     end
 
     def annual_return_pct = EquityCurve.annual_return_pct(points)
@@ -122,6 +122,13 @@ module Arena
       elsif lead.positive? then :list_did_it
       else :missed
       end
+    end
+
+    # The same mix, never rebalanced: only beside one that was.
+    def untouched
+      return @untouched if defined?(@untouched)
+
+      @untouched = (Untouched.new(points: dated(@backtest.untouched)) if @backtest.untouched.any?)
     end
 
     # What the same rules made from a few later days: the lowest, the highest and how late the last one started.
@@ -217,6 +224,12 @@ module Arena
     end
 
     private
+
+    def reference_lines
+      [(LineChart.held(benchmark_label, benchmark_points.map(&:last), symbol: benchmark_symbol) if benchmark?),
+       (LineChart.even_split(even_split_label, even_split_points.to_h.values_at(*points.map(&:first))) if even_split?),
+       (LineChart.untouched(untouched.points.map(&:last)) if untouched)].compact
+    end
 
     def agent_settings
       { strategy_key: @backtest.strategy_key, horizon: @backtest.horizon,

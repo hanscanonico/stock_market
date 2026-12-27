@@ -15,9 +15,26 @@ module Arena
 
     # The same money at another entry price, as after a split: twice the shares at half the price. Not saved.
     def restate(close)
-      ratio = entry_price / close
-      assign_attributes(shares: shares * ratio, entry_price: close,
-                        entry_usd_price: entry_usd_price && (entry_usd_price / ratio))
+      ratio = (restated_from || entry_price) / close
+      self.entry_price = restated_from ? entry_price / ratio : close
+      self.restated_from &&= close
+      self.entry_usd_price &&= entry_usd_price / ratio
+      self.shares *= ratio
+    end
+
+    # The entry price becomes an average, which is the close of no day: restated_from keeps that of entry_priced_on.
+    def add(more, price:, usd_price:, priced_on:)
+      total = shares + more
+      assign_attributes(shares: total, entry_price: ((entry_price * shares) + (price * more)) / total,
+                        entry_usd_price: ((entry_usd_price * shares) + (usd_price * more)) / total,
+                        entry_priced_on: priced_on, restated_from: price)
+    end
+
+    # What is left keeps its entry price.
+    def take(sold, price:, on:)
+      return assign_attributes(status: "closed", exit_price: price, exit_date: on) if sold == shares
+
+      self.shares -= sold
     end
   end
 end

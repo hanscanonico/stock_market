@@ -53,6 +53,12 @@ module Arena
       line(label, points, color: EVEN_SPLIT_COLOR, name: I18n.t("arena.line_names.even_split")).merge(borderWidth: 1.5)
     end
 
+    # Never beside an equal split, whose colour it takes.
+    def untouched(points)
+      line(I18n.t("arena.backtests.summary.untouched"), points,
+           color: EVEN_SPLIT_COLOR, name: I18n.t("arena.line_names.untouched")).merge(borderWidth: 1.5)
+    end
+
     def options(format, y_axis: {})
       { scales: { y: { ticks: { format: format } }.merge(y_axis) } }
     end
