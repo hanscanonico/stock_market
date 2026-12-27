@@ -2,7 +2,9 @@
 
 module Subscriptions
   class PricingPage
+    # What the Stripe price behind price_id_monthly charges.
     PRO_MONTHLY_PRICE = 9
+    CURRENCY = "EUR"
 
     # What Entitlement answers differently for each plan: a quota (nil without limit), or whether the plan has it.
     RULES = {
@@ -30,6 +32,8 @@ module Subscriptions
     end
 
     def pro_price = PRO_MONTHLY_PRICE
+
+    def currency = CURRENCY
 
     def instrument_count = Asset.still_quoted.count
 

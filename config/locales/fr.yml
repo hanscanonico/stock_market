@@ -49,7 +49,7 @@ fr:
       description: "Gérez vos screeners enregistrés et vos e-mails quotidiens de nouveaux résultats."
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
-      description: "Commencez gratuitement, ou passez à Pro pour 9 $ par mois : alertes, scans, backtests et agents Alpha Arena illimités, avec un e-mail à chaque transaction de vos agents."
+      description: "Commencez gratuitement, ou passez à Pro pour 9 € par mois : alertes, scans, backtests et agents Alpha Arena illimités, avec un e-mail à chaque transaction de vos agents."
     share_cards:
       site: "Les marchés, au cours du jour : alertes e-mail, graphiques, screener et backtests"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"

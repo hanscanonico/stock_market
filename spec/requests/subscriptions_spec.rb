@@ -14,8 +14,8 @@ RSpec.describe "Subscriptions" do
       before { sign_out :user }
 
       it "shows both plans and the price, in either language, open to search engines" do
-        { "/pricing" => ["$0/month", "$9/month", "Create a free account"],
-          "/fr/pricing" => ["0 $/mois", "9 $/mois", "Créer un compte gratuit"] }.each do |path, texts|
+        { "/pricing" => ["€0/month", "€9/month", "Create a free account"],
+          "/fr/pricing" => ["0 €/mois", "9 €/mois", "Créer un compte gratuit"] }.each do |path, texts|
           get path
 
           expect(response).to have_http_status(:ok)
@@ -26,7 +26,7 @@ RSpec.describe "Subscriptions" do
       end
 
       it "tells search engines the price of the page", :aggregate_failures do
-        { "/pricing" => "Pro for $9 a month", "/fr/pricing" => "Pro pour 9 $ par mois" }.each do |path, price|
+        { "/pricing" => "Pro for €9 a month", "/fr/pricing" => "Pro pour 9 € par mois" }.each do |path, price|
           get path
 
           expect(price).to include(Subscriptions::PricingPage::PRO_MONTHLY_PRICE.to_s)
