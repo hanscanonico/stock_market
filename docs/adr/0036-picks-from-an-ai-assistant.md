@@ -32,6 +32,11 @@ and traded in that run would be bought at a price from before the news that the 
   member's own rules. So a list that grows finds money to buy with. There are no weights yet: the engine buys and sells
   whole holdings.
 - **It can pick any asset that the Arena trades**, those kept for strategies that name them included.
+- **It can start from what Claude's agents are shown.** `get_arena_brief` gives the same shortlist with the same figures
+  (`Arena::ShortlistService`), so that a contest with Claude's agents compares choices and not facts. Its day is that
+  of the last daily run: in the night, some markets have a newer close and others don't. It has no arguments, and its
+  answer is kept until the next run, as reading the whole market takes seconds. Without it, assistants spent 7 to 16
+  calls of the 50 that the free plan has a day, and settled for the names they already knew. With it, 4.
 - **What the assistant wrote is for its user alone.** The reasons and the name it connected under show to the owner. A
   visitor sees the picks, and another member's assistant gets nothing but symbols, because text written by one
   assistant and read by another could pass for an instruction.

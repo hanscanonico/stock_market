@@ -32,14 +32,15 @@ module Arena
       Assets::Value.exists?(date: day, asset_id: assets.by_type("stock").select(:id))
     end
 
-    # Every asset the agent may ever trade; .call narrows it to as_of, Arena::Replay::Market with .tradeable?.
+    # Every asset the agent may ever trade, or that a strategy picks from without one; .call narrows it to as_of,
+    # Arena::Replay::Market with .tradeable?.
     def self.candidates(agent)
-      category = agent.universe_category
-      symbols = agent.universe_symbols
+      category = agent&.universe_category
+      symbols = Array(agent&.universe_symbols)
       scope = category.present? ? assets.by_type(category) : assets
       if symbols.any?
         scope = scope.where(symbol: symbols)
-      elsif !agent.takes_picks?
+      elsif !agent&.takes_picks?
         scope = scope.where.not(symbol: Asset.symbols_traded_by_name_only)
       end
       scope.order(:id)
@@ -51,7 +52,7 @@ module Arena
         !AssetTakeover.closed(asset.symbol, on: as_of)
     end
 
-    def initialize(agent:, as_of:)
+    def initialize(as_of:, agent: nil)
       @agent = agent
       @as_of = as_of
     end

@@ -6,8 +6,8 @@ module Assistant
     TOOLS = [SearchAssets, GetAsset, GetPriceHistory, GetIndicators, CompareAssets, RunScreener, GetWatchlist,
              AddToWatchlist, RemoveFromWatchlist, ListPriceAlerts, CreatePriceAlert, ListIndicatorAlerts,
              CreateIndicatorAlert, ListSavedScreeners, CreateSavedScreener, RunSimulation, GetArenaStandings,
-             ListArenaAgents, GetArenaAgent, CreateArenaAgent, SetArenaPicks, ListBacktests, GetBacktest,
-             RunBacktest].freeze
+             ListArenaAgents, GetArenaAgent, CreateArenaAgent, GetArenaBrief, SetArenaPicks, ListBacktests,
+             GetBacktest, RunBacktest].freeze
 
     INSTRUCTIONS = <<~TEXT
       VantageLedger holds daily prices, technical indicators and performance of stocks, ETFs, indexes, currencies,

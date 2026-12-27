@@ -23,7 +23,7 @@ module Arena
       # Population standard deviation of daily returns over the window, or nil if not computable.
       def self.volatility(closes)
         returns = closes.each_cons(2).map { |prev, curr| prev.zero? ? 0 : (curr - prev) / prev }
-        return if returns.empty?
+        return if returns.size < 2 # one return would pass for no volatility at all
 
         mean = returns.sum / returns.size
         variance = returns.sum { |ret| (ret - mean)**2 } / returns.size
