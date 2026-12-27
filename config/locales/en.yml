@@ -10,7 +10,15 @@ en:
       description: "Get an email when a US stock reaches your price, or meets a condition on its RSI, MACD or moving averages, on daily closing prices or during the session."
     instruments:
       title: "Stock, ETF, crypto and forex prices"
-      description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open."
+      descriptions:
+        all: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open."
+        stock: "Prices of US and European stocks, the most traded first, with each one's change and a small chart. Current prices while markets are open."
+        index: "Levels of the main stock market indices, from the S&P 500 and the Nasdaq to the CAC 40 and the DAX, with each one's change and a small chart."
+        crypto: "Bitcoin, Ethereum and other crypto prices in US dollars, the most traded first, with each one's change and a small chart."
+        foreign_exchange: "Exchange rates of the main currency pairs, such as EUR/USD, with each one's change and a small chart. Current rates while markets are open."
+        commodity: "Prices of gold, silver, oil, gas and farm products, with each one's change and a small chart. Current prices while markets are open."
+        interest_rate: "US Treasury yields by maturity, with each one's change and a small chart, then the full history of each yield on its own page."
+        etf: "Prices of US and European ETFs, the most traded first, with each one's change and a small chart. Current prices while markets are open."
     asset:
       title:
         stock: "%{name} (%{symbol}) Stock Price Today and Chart"

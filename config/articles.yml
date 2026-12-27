@@ -13,7 +13,7 @@ what-is-an-etf:
   category: getting_started
   slugs: { en: what-is-an-etf, fr: qu-est-ce-qu-un-etf }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-27
   related: [index-funds-vs-etfs-vs-mutual-funds, msci-world-vs-sp-500, dividend-investing, how-to-invest-in-stocks]
   instruments: [VOO, SPY, IVV, QQQ, VTI, VT, AGG, GLD, IWDA.AS, CSPX.L]
 
@@ -93,7 +93,7 @@ portfolio-rebalancing:
   category: strategies
   slugs: { en: portfolio-rebalancing, fr: reequilibrer-son-portefeuille }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-27
   related: [asset-allocation-diversification, dollar-cost-averaging, time-in-the-market-vs-timing-the-market, gold-vs-stocks]
   instruments: [VTI, VT, BND, AGG, GLD]
 
@@ -109,7 +109,7 @@ sp-500-historical-returns:
   category: market_history
   slugs: { en: sp-500-historical-returns, fr: performance-sp500-historique }
   published_on: 2026-03-18
-  updated_on: 2026-12-24
+  updated_on: 2026-12-27
   related: [nasdaq-100-historical-returns, stock-market-crashes-history, dollar-cost-averaging, compound-interest-investing]
   instruments: ["^GSPC", "^SP500TR", VOO, SPY, IVV]
 
@@ -117,7 +117,7 @@ nasdaq-100-historical-returns:
   category: market_history
   slugs: { en: nasdaq-100-historical-returns, fr: performance-nasdaq-100-historique }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-27
   related: [sp-500-historical-returns, stock-market-crashes-history, stock-market-indexes-explained]
   instruments: ["^NDX", "^IXIC", QQQ, TQQQ, EQQQ.L, AAPL, MSFT, NVDA, AMZN]
 

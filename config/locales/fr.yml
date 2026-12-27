@@ -6,7 +6,15 @@ fr:
       description: "Recevez un e-mail quand une action atteint votre prix, ou remplit une condition sur son RSI ou son MACD, aux cours de clôture quotidiens ou pendant la séance."
     instruments:
       title: "Cours des actions, ETF, cryptomonnaies et devises"
-      description: "Parcourez actions, ETF, crypto, indices, forex, matières premières et taux d'intérêt, avec les prix actuels pendant l'ouverture des marchés."
+      descriptions:
+        all: "Parcourez actions, ETF, crypto, indices, forex, matières premières et taux d'intérêt, avec les prix actuels pendant l'ouverture des marchés."
+        stock: "Cours des actions américaines et européennes, les plus échangées d'abord, avec leur variation et un petit graphique. Prix actuels en séance."
+        index: "Niveau des grands indices boursiers, du CAC 40 et du DAX au S&P 500 et au Nasdaq, avec leur variation et un petit graphique."
+        crypto: "Cours du bitcoin, de l'ether et d'autres cryptomonnaies en dollars, les plus échangées d'abord, avec leur variation et un petit graphique."
+        foreign_exchange: "Taux de change des principales paires de devises, comme l'euro-dollar, avec leur variation et un petit graphique. Taux actuels en séance."
+        commodity: "Cours de l'or, de l'argent, du pétrole, du gaz et des produits agricoles, avec leur variation et un petit graphique. Prix actuels en séance."
+        interest_rate: "Taux des obligations d'État américaines par échéance, avec leur variation et un petit graphique, puis l'historique complet de chaque taux."
+        etf: "Cours des ETF américains et européens, les plus échangés d'abord, avec leur variation et un petit graphique. Prix actuels en séance."
     asset:
       title:
         stock: "Action %{name} (%{symbol}) : cours du jour"

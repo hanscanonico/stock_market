@@ -189,6 +189,9 @@ module Sitemaps
     end
 
     def add_instruments(builder)
+      InstrumentLists.last_dates(newest_bar_dates).each do |path, date|
+        add_localized_urls(builder, path, priority: "0.7", changefreq: "daily", lastmod: date)
+      end
       newest_bar_dates.each do |symbol, date|
         path = "/instruments/#{UrlPathEncoding.encode_path_segment(symbol)}"
         add_localized_urls(builder, path, priority: "0.6", changefreq: "weekly", lastmod: date)

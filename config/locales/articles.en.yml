@@ -283,9 +283,9 @@ en:
         headline: "How to Invest in Stocks: A Step-by-Step Guide for Beginners"
         description: "How to start investing in stocks: brokerage accounts, index funds, how much to invest, and the mistakes that cost beginners the most."
       what-is-an-etf:
-        title: "What Is an ETF? How ETFs Work, Explained"
+        title: "What Is an ETF? Meaning, Costs and How ETFs Work"
         headline: "What Is an ETF? How Exchange-Traded Funds Work"
-        description: "ETFs explained in plain English: how exchange-traded funds work, what they cost, the main types, and how to pick one for a long-term portfolio."
+        description: "What ETF means, in plain English: how exchange-traded funds work, how they differ from stocks, what they cost, the main types, and how to choose one."
       index-funds-vs-etfs-vs-mutual-funds:
         title: "Index Funds vs. ETFs vs. Mutual Funds"
         headline: "Index Funds vs. ETFs vs. Mutual Funds: What's the Difference?"
@@ -323,9 +323,9 @@ en:
         headline: "Time in the Market vs. Timing the Market: The Cost of Missing the Best Days"
         description: "Live S&P 500 data on what missing the market's best days does to returns, why the best and worst days cluster, and why timing rarely pays."
       portfolio-rebalancing:
-        title: "Portfolio Rebalancing: When and How to Do It"
+        title: "Portfolio Rebalancing: How to Do It, Step by Step"
         headline: "Portfolio Rebalancing: When, Why and How to Rebalance"
-        description: "Why portfolios drift, calendar vs. threshold rebalancing, tax-smart ways to do it, and how often rebalancing actually needs to happen."
+        description: "How to rebalance your investments in six steps, what portfolio drift is, calendar vs. drift-based rebalancing, taxes, and how often to do it."
       msci-world-vs-sp-500:
         title: "MSCI World vs. S&P 500: Which Index to Choose?"
         headline: "MSCI World vs. S&P 500: Which Index Fund Should You Choose?"
@@ -335,9 +335,9 @@ en:
         headline: "S&P 500 Historical Returns: Annual Performance, Averages and Crashes"
         description: "S&P 500 returns over 1 to 30 years, updated daily, every calendar year in dollars and in euros, the biggest drawdowns and what dividends add."
       nasdaq-100-historical-returns:
-        title: "Nasdaq 100 Historical Returns and Performance"
+        title: "Nasdaq 100 Historical Returns: by Year and Average"
         headline: "Nasdaq 100 Historical Returns: Performance, Crashes and the Tech Premium"
-        description: "Nasdaq 100 returns over 1 to 30 years, every calendar year since 1986, its dot-com and 2022 drawdowns, and how it compares with the S&P 500."
+        description: "Nasdaq 100 average annual return over 5, 10, 15, 20 and 30 years, returns for every year since 1986, its worst falls, and the S&P 500 beside it."
       cac-40-historical-returns:
         title: "CAC 40 Historical Performance and Returns"
         headline: "CAC 40 Historical Performance: Returns, Crashes and Dividends"

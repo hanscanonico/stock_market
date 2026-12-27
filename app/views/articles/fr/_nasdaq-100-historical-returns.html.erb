@@ -25,11 +25,13 @@
 
 <p>Quand un journal titre « le Nasdaq recule de 3 % », il parle en général du Composite. Quand un épargnant investit « dans le Nasdaq », il achète presque toujours un fonds Nasdaq 100. Pour comprendre plus largement comment les indices sont construits, lisez <%= link_to_article "stock-market-indexes-explained" %>.</p>
 
-<h2>Rendement du Nasdaq 100 sur 1 à 30 ans, comparé au S&amp;P 500</h2>
+<h2>Rendement moyen du Nasdaq 100 sur 1 à 30 ans</h2>
 
 <p>Le tableau ci-dessous donne le rendement annualisé (le taux annuel constant qui produirait le même résultat) et la variation totale du Nasdaq 100 et de l'indice de prix du S&amp;P 500, jusqu'à la dernière clôture. Ce sont deux indices de prix, hors dividendes : la comparaison se fait donc à armes égales.</p>
 
-<%= article_trailing_returns "^NDX", "^GSPC", years: [1, 3, 5, 10, 20, 30] %>
+<%= article_trailing_returns "^NDX", "^GSPC", years: [1, 3, 5, 10, 15, 20, 30] %>
+
+<p>En années civiles entières jusqu'à fin 2025, le Nasdaq 100 a rapporté environ 18,6 % par an sur 10 ans, 17,6 % sur 15 ans, 14,6 % sur 20 ans et 13,4 % sur 30 ans. Le S&amp;P 500 a rapporté environ 12,9 %, 12,0 %, 8,9 % et 8,4 %. Dividendes réinvestis et frais déduits, le fonds <%= link_to_instrument "QQQ", "QQQ" %> a gagné environ 15,5 % par an sur ces 20 ans.</p>
 
 <p>Sur la plupart des durées, le Nasdaq 100 l'emporte, souvent de plusieurs points par an, et cet écart se capitalise en résultats finaux très différents sur vingt ou trente ans. Trois nuances s'imposent toutefois :</p>
 
@@ -120,7 +122,7 @@
 <h2 id="faq">Questions fréquentes</h2>
 
 <h3>Quel est le rendement moyen du Nasdaq 100 par an ?</h3>
-<p>Tout dépend de la période. Sur 20 et 30 ans, l'indice de prix a progressé à un rythme annuel à deux chiffres, devant le S&amp;P 500 ; le tableau des rendements glissants donne les chiffres exacts jusqu'à la dernière clôture.</p>
+<p>Tout dépend de la période. Jusqu'à fin 2025, hors dividendes, il était d'environ 18,6 % par an sur 10 ans, 17,6 % sur 15 ans, 14,6 % sur 20 ans et 13,4 % sur 30 ans. Le tableau des rendements glissants donne les chiffres jusqu'à la dernière clôture.</p>
 
 <h3>Combien de temps le Nasdaq a-t-il mis à se remettre de la bulle internet ?</h3>
 <p>Le Nasdaq 100 a culminé le 27 mars 2000 et n'a clôturé au-dessus de ce niveau que le 3 novembre 2015, plus de 15 ans après. Le Nasdaq Composite a retrouvé son record de mars 2000 en avril 2015.</p>
