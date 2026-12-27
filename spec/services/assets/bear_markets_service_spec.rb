@@ -18,6 +18,13 @@ RSpec.describe Assets::BearMarketsService do
     expect(result).to have_attributes(high: have_attributes(date: Date.new(2001, 7, 2), close: 90), last_close: 80, last_fall: second)
   end
 
+  it "measures each month from the high of the count it is in, which starts again once a fall is over" do
+    closes(monthly(Date.new(2001, 1, 2), 100.0, 81.0, 80.0, 60.0, 71.0, 72.0, 90.0, 73.0, 72.0, 81.0))
+
+    expect(result.lowest_months.map { |date, change| [date.month, change.round] })
+      .to eq([[1, 0], [2, -19], [3, -20], [4, -40], [5, -29], [6, 0], [7, 0], [8, -19], [9, -20], [10, -10]])
+  end
+
   it "counts in whole cents, as the source's closes are a little off", :aggregate_failures do
     closes(monthly(Date.new(2001, 1, 2), 1000.0998, 800.0802))
     expect(result.bear_markets.sole).to have_attributes(entered_on: Date.new(2001, 2, 2), over: false)

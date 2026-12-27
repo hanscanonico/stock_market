@@ -13,7 +13,7 @@ module Assets
 
     BearMarket = Data.define(:entered_on, :low_on, :depth, :over, :changes)
     Horizon = Data.define(:rises, :total, :usual_rise_share)
-    Result = Data.define(:first_date, :last_date, :last_close, :bear_markets, :high, :horizons) do
+    Result = Data.define(:first_date, :last_date, :last_close, :bear_markets, :high, :lowest_months, :horizons) do
       def last_fall = bear_markets.last
     end
 
@@ -37,7 +37,8 @@ module Assets
 
       found = falls.map { |fall| bear_market(fall) }
       Result.new(first_date: @dates.first, last_date: @dates.last, last_close: @closes.last, bear_markets: found,
-                 high: last_high(falls.last), horizons: MONTHS_AFTER.index_with { |months| horizon(found, months) })
+                 high: last_high(falls.last), lowest_months: lowest_months(falls),
+                 horizons: MONTHS_AFTER.index_with { |months| horizon(found, months) })
     end
 
     def bear_market(fall)

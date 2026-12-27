@@ -1,0 +1,36 @@
+<%# locals: (kind:, title:, label:, keys:, levels:, precision:, readings:, names:, dot: false, style: nil) %>
+<%= tag.figure class: "small-chart #{kind}", style: style,
+               data: { controller: "chart-reading", chart_reading_points_value: readings,
+                       action: "pointerdown@window->chart-reading#pressElsewhere" } do %>
+  <figcaption>
+    <p class="small-chart-title"><%= title %></p>
+    <div class="small-chart-keys" data-longest="<%= readings.map(&:last).max_by(&:length) %>">
+      <div class="small-chart-legend">
+        <% keys.each do |key| %>
+          <span><%= key %></span>
+        <% end %>
+      </div>
+      <span class="chart-reading" aria-hidden="true" data-chart-reading-target="reading"></span>
+    </div>
+  </figcaption>
+  <div class="small-chart-frame">
+    <div class="small-chart-scale" aria-hidden="true">
+      <% levels.each do |level| %>
+        <span style="--down: <%= level.height %>%"><%= article_percent(level.value, precision: precision) %></span>
+      <% end %>
+    </div>
+    <%= render layout: "shared/chart_reader", locals: { readings: readings, label: label, dot: dot } do %>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="<%= label %>">
+        <% levels.each do |level| %>
+          <line class="<%= class_names("small-chart-level", "is-marked": level.marked) %>" x1="0" x2="100" y1="<%= level.height %>" y2="<%= level.height %>" />
+        <% end %>
+        <%= yield %>
+      </svg>
+    <% end %>
+    <div class="small-chart-names" aria-hidden="true">
+      <% names.each do |name, across| %>
+        <span style="--across: <%= across %>%"><%= name %></span>
+      <% end %>
+    </div>
+  </div>
+<% end %>

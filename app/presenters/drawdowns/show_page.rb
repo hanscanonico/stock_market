@@ -24,6 +24,10 @@ module Drawdowns
     def first_date = stock.records_from || result.first_date
     def falls = episodes.reverse
 
+    def chart
+      Charts::BelowHigh.new(result.lowest_months.select { |date, _| date >= drawn_from }, threshold: -THRESHOLD)
+    end
+
     # The fall from our first price, which may have begun before, unless that was the first day on the market.
     def uncounted
       result.episodes.find { |fall| fall.peak_date == result.first_date } if first_date == result.first_date && !listed?
@@ -59,6 +63,9 @@ module Drawdowns
     def episodes
       @episodes ||= result.episodes.select { |fall| fall.peak_date >= first_date } - [uncounted]
     end
+
+    # Below a record that the table counts from.
+    def drawn_from = [first_date, *(result.episodes - episodes).filter_map(&:recovery_date)].max
 
     def market_closes
       @market_closes ||= begin

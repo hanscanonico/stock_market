@@ -37,7 +37,7 @@ en:
     any_day: "After any day"
     reading:
       title: "How to read these tables"
-      definition: "A bear market begins the day the index closes at least 20% below its highest close since the last one ended. It ends when the index closes at least 20% above its low. One crisis can hold several, as in 2001–2002 and 2008–2009."
+      definition: "A bear market begins the day the index closes at least 20% below its highest close since the last one ended. It ends when the index closes at least 20% above its low. One crisis can hold several, as in 2001–2002 and 2008–2009. The chart counts the same way, and shows the lowest point of each month."
       day: "The later returns are counted from the day the fall reached 20%. On that day nobody knew where the low would be: it often came months later."
       few: "These are few cases, and very different ones. They describe what happened, and say little about what the next fall will do."
       prices: "Dividends are not counted. “After any day” is the share of all days after which the index was higher. A dash means our closes do not cover the whole period yet."

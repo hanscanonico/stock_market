@@ -4,6 +4,7 @@ module BearMarkets
   class IndexPage
     STUDY = "bear_markets"
     HEADLINE_MONTHS = 12
+    THRESHOLD = -20
     # The first close we hold for each index.
     CAC40_SINCE = Date.new(1990, 3, 1)
     SP500_SINCE = Date.new(1927, 12, 30)
@@ -14,6 +15,7 @@ module BearMarkets
       def headline = horizons.fetch(HEADLINE_MONTHS)
       def bear_markets = result.bear_markets.reverse
       def standing(live) = Falls::Standing.new(result, live, entry: Assets::BearMarketsService::ENTRY)
+      def chart = Charts::BelowHigh.new(result.lowest_months, threshold: THRESHOLD)
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)

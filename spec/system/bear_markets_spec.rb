@@ -54,6 +54,22 @@ RSpec.describe "Bear markets" do
     expect(page).to have_text("No closing prices yet.")
   end
 
+  it "draws the falls that the table counts, and says them month by month", :aggregate_failures, :js do
+    accept_cookie_consent
+    visit "/bear-markets"
+
+    within(first(".below-high-chart")) do
+      slider = find(".chart-reader-slider", visible: :all)
+      expect(find("svg")["aria-label"]).to eq("S&P 500: how far below its last high, month by month. Deepest: 26.3%, on Aug 29, 2000.")
+      expect(find(".small-chart-legend").text).to eq("a fall of 20%")
+      expect(find(".small-chart-scale").text.split).to eq(%w[−20% −10% 0%])
+      slider.send_keys(:home)
+      expect(page).to have_css(".chart-reading", text: "Jan 29, 1999 · at a high")
+      slider.send_keys(:right)
+      expect(page).to have_css(".chart-reading", text: "Feb 28, 1999 · 25.0% below the high")
+    end
+  end
+
   context "on a screen 320 px wide", :js do
     # Selenium reuses one browser across examples, so the viewport must not leak.
     after { clear_emulated_width }
@@ -65,6 +81,19 @@ RSpec.describe "Bear markets" do
       expect(page).to have_css("tbody tr", count: 3)
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
       expect(page.evaluate_script("(e => e.scrollWidth > e.clientWidth)(document.querySelector('.period-table-container'))")).to be(true)
+    end
+
+    it "keeps the height of a chart while it is read" do
+      accept_cookie_consent
+      emulate_width(320)
+      visit "/fr/bear-markets"
+      page.execute_script("document.documentElement.style.fontSize = '150%'")
+      height = -> { first(".below-high-chart").native.size.height }
+      before = height.call
+      first(".chart-reader-slider", visible: :all).send_keys(:left)
+
+      expect(page).to have_css(".chart-reading", text: "30 juin 2002 · 28,0 % sous le sommet")
+      expect(height.call).to eq(before)
     end
   end
 end

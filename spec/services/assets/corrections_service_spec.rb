@@ -30,6 +30,19 @@ RSpec.describe Assets::CorrectionsService do
     expect(second).to have_attributes(high_on: month(4), entered_on: month(5), over: true, back_on: month(7))
   end
 
+  it "measures each month from the high of the count it is in" do
+    seed(month(1), 100, 50, 59, 60, 54, 55, 60)
+
+    expect(result.lowest_months.map { |date, change| [date, change.round] })
+      .to eq([[month(1), 0], [month(2), -50], [month(3), -41], [month(4), 0], [month(5), -10], [month(6), -8], [month(7), 0]])
+  end
+
+  it "gives the lowest day of each of two falls in one month" do
+    seed_asset_values(asset, (2..5).map { |day| Date.new(2020, 3, day) }) { |_date, i| { close: [100, 80, 100, 85][i] } }
+
+    expect(result.lowest_months).to eq([[Date.new(2020, 3, 3), -20.0], [Date.new(2020, 3, 5), -15.0]])
+  end
+
   it "counts a rebound and a new low in the same fall" do
     seed(month(1), 100, 90, 96, 80, 96)
 

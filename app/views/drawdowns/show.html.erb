@@ -10,6 +10,7 @@
   <%= tag.p(drawdown_uncounted_text(@page), class: "mt-2") if @page.uncounted %>
   <p class="mt-2"><%= link_to t("record_days.instrument", name: @page.name, symbol: @page.symbol), instrument_path(@page.symbol) %></p>
 
+  <%= render "shared/below_high_chart", chart: @page.chart, name: @page.name, high: "record" %>
   <%= render "drawdowns/table", page: @page %>
 
   <h2 class="mt-6"><%= t("weekdays.reading.title") %></h2>

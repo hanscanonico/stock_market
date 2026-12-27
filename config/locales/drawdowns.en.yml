@@ -12,13 +12,13 @@ en:
     recovery:
       one: "The one that is over took %{quickest} to get back to its record."
       other: "Of the %{count} that are over, the quickest took %{quickest} to get back to its record, and the slowest %{slowest}."
-    uncounted: "One fall isn't counted, because it may have begun before our prices: from their first close, on %{from}, the stock lost up to %{depth} and was only back at that price on %{back}."
+    uncounted: "One fall isn't counted, because it may have begun before our prices: from their first close, on %{from}, the stock lost up to %{depth} and was only back at that price on %{back}. The chart starts there."
     table: "%{name}: every fall of 30% from a record"
     columns:
       record: "Record"
       back: "Back at the record"
     reading:
-      fall: "A fall runs from a record close to the first close at least as high. A stock that falls 30%, climbs halfway back and falls again has had one fall here, not two."
+      fall: "A fall runs from a record close to the first close at least as high. A stock that falls 30%, climbs halfway back and falls again has had one fall here, not two. The chart shows the lowest point of each month."
       closes: "Only closes count. Prices are adjusted for splits and dividends, so a stock that pays dividends is back at its record a little sooner here than on a chart without them. The %{market} column runs between the same two closes, from the record to the lowest one, without dividends."
       listed: "Our prices start on its first day on the market, %{from}."
       start: "This page starts on %{from}, because the prices before that day are missing or not precise enough. A fall already under way that day is left out. A record is the highest close among all the prices we have."

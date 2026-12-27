@@ -44,6 +44,7 @@ RSpec.describe "Drawdowns" do
                               "A record is the highest close among all the prices we have.")
       expect(text).not_to include("isn't counted")
       expect(response.parsed_body.css("tbody th").map { |cell| cell.text.squish }).to eq(["Apr 4, 2003"])
+      expect(response.parsed_body.at_css(".below-high-chart svg")["aria-label"]).to end_with("Deepest: 50.0%, on Apr 5, 2003.")
     end
   end
 
