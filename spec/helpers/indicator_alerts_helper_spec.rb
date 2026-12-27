@@ -31,6 +31,14 @@ RSpec.describe IndicatorAlertsHelper do
         .to eq("MACD Signal is above 0")
     end
 
+    it "says which session a channel is of, as the price is compared with that of the one before", :aggregate_failures do
+      channel = { indicator_kind: "donchian_channels", period: 20, output: "upper" }
+
+      expect(summary(**channel, comparator: "crosses_below", compare_kind: "price"))
+        .to eq("Price (close) crosses above DC (20) Upper band of the previous session")
+      expect(summary(**channel, comparator: "is_above", threshold: 50)).to eq("DC (20) Upper band is above 50")
+    end
+
     it "keeps the order of any other alert" do
       expect(summary(indicator_kind: "rsi", period: 14, comparator: "is_below", threshold: 30)).to eq("RSI (14) is below 30")
     end

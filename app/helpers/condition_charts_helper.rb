@@ -3,7 +3,7 @@
 module ConditionChartsHelper
   # [[role, name]]
   def condition_chart_names(chart, pane)
-    names = pane.lines.map { |line| [line.role, condition_chart_name(line.spec)] }
+    names = pane.lines.map { |line| [line.role, alert_series_label(line.spec)] }
     pane.level ? names.push([:compared, alert_number(chart.threshold)]) : names
   end
 
@@ -22,11 +22,9 @@ module ConditionChartsHelper
 
   private
 
-  def condition_chart_name(spec) = alert_series_label(spec.kind, spec.period, spec.output)
-
   def condition_chart_reading(asset, day)
     sides = day.sides.compact.map do |spec, value|
-      "#{condition_chart_name(spec)} #{alert_number(alert_reading(value))}"
+      "#{alert_series_label(spec)} #{alert_number(alert_reading(value))}"
     end
     met = t("alert_values.chart.met") if day.met
     [l(day.date, format: :session), instrument_price(asset, day.close), *sides, met].compact.join(" · ")

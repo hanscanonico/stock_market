@@ -57,6 +57,28 @@ RSpec.describe Indicators::ConditionEvaluationService do
       end
     end
 
+    context "with a close above every high of the 20 days before" do
+      let(:breakout) do
+        condition(threshold: nil, compare_kind: "donchian_channels", compare_period: 20, compare_output: "upper")
+      end
+
+      it "crosses above the channel on that day alone" do
+        seed_closes([*Array.new(25, 100), 110, 130])
+        states = [latest_date - 2, latest_date - 1, latest_date].map do |day|
+          described_class.answers([[breakout, asset]], as_of: day).values.first.state
+        end
+
+        expect(states).to eq(%i[does_not_hold holds does_not_hold])
+      end
+
+      it "still gives the channel of the day itself against a number" do
+        seed_closes([*Array.new(25, 100), 110])
+        highest = condition(indicator_kind: "donchian_channels", period: 20, output: "upper", comparator: "is_above", threshold: 1)
+
+        expect(answer_for(highest).value).to eq(asset.asset_values.maximum(:high))
+      end
+    end
+
     context "with a compare series that has no value on the evaluated bar" do
       before { seed_closes(wavy_closes(30)) }
 

@@ -68,7 +68,7 @@ RSpec.describe Arena::Rule do
     end
 
     def series(config, period, output, rows)
-      Indicators::SeriesResolverService.call(asset_values: rows, kind: config.kind, period: period, output: output)
+      Indicators::IndicatorSpec.new(kind: config.kind, period: period, params: {}, output: output, against_price: true).series(rows)
     end
 
     described_class.configs.each do |config|

@@ -77,8 +77,7 @@ module Arena
           @float_bars ||= @bars.map do |bar|
             Bar.new(bar.asset_id, bar.date, *[bar.close, bar.volume, bar.open, bar.high, bar.low].map(&:to_f))
           end
-          Indicators::SeriesResolverService.call(asset_values: @float_bars, kind: spec.kind, period: spec.period,
-                                                 params: spec.params, output: spec.output)
+          spec.series(@float_bars)
         end
 
         def on_the_day(series)

@@ -491,6 +491,7 @@ supertrend:
 donchian_channels:
   abbr: DC
   day_so_far: range
+  around_the_close: [upper, lower]
   calculator: Indicators::DonchianChannelsCalculatorService
   outputs:
     upper: alerts.metrics.band_upper
@@ -910,6 +911,7 @@ coppock_curve:
   group: momentum
 heikin_ashi:
   abbr: HA
+  around_the_close: [ha_high, ha_low]
   calculator: Indicators::HeikinAshiCalculatorService
   outputs:
     ha_open: alerts.metrics.ha_open

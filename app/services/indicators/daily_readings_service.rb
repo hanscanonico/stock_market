@@ -26,12 +26,7 @@ module Indicators
       return {} if rows.empty?
 
       first = rows.index { |row| row.date > rows.last.date - 1.year }
-      (first...rows.size).to_h { |i| [rows[i].date, series(rows[[i - @window + 1, 0].max..i]).values_at(-2, -1)] }
-    end
-
-    def series(rows)
-      SeriesResolverService.call(asset_values: rows, kind: @spec.kind, period: @spec.period, params: @spec.params,
-                                 output: @spec.output)
+      (first...rows.size).to_h { |i| [rows[i].date, @spec.series(rows[[i - @window + 1, 0].max..i]).values_at(-2, -1)] }
     end
   end
 end

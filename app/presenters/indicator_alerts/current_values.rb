@@ -3,7 +3,7 @@
 module IndicatorAlerts
   # Where the series of each alert stand on its asset's evaluated bar (GLOSSARY.md).
   class CurrentValues
-    Side = Data.define(:kind, :period, :output, :value)
+    Side = Data.define(:spec, :value)
     Line = Data.define(:bar_date, :sides)
     PRICE = Indicators::IndicatorSpec.new(kind: "price", period: nil, params: {}, output: "value")
 
@@ -22,9 +22,7 @@ module IndicatorAlerts
     def for(alert)
       specs = specs_for(alert)
       readings = specs.map { |spec| @readings.fetch([spec, alert.asset]) }
-      sides = specs.zip(readings).map do |spec, reading|
-        Side.new(kind: spec.kind, period: spec.period, output: spec.output, value: reading.value)
-      end
+      sides = specs.zip(readings).map { |spec, reading| Side.new(spec: spec, value: reading.value) }
       Line.new(bar_date: readings.first.bar_date, sides: sides)
     end
 
