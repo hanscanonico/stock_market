@@ -12,7 +12,6 @@ class IndicatorAlert < ApplicationRecord
 
   enum :comparator, COMPARATORS.index_with { |c| c }, prefix: false, validate: { allow_nil: true }
 
-  scope :active, -> { where(active: true) }
   scope :gone_off, -> { where.not(last_triggered_bar_on: nil) }
 
   validate :asset_still_quoted, on: :create
@@ -28,10 +27,11 @@ class IndicatorAlert < ApplicationRecord
     Time.current < cooldown_ends_at
   end
 
-  def refusal_to_resume
+  # Without the validations of its condition, which may no longer be accepted (e.g. a removed period).
+  def resume
     asset_still_quoted
     below_alert_quota
-    errors.full_messages.to_sentence.presence
+    update_columns(active: true, paused_by_plan: false, updated_at: Time.current) if errors.empty?
   end
 
   # A form leaves out what its choices don't use. Another condition has never gone off. A paused alert stays paused.

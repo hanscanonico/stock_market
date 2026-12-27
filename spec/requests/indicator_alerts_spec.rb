@@ -471,6 +471,24 @@ RSpec.describe "IndicatorAlerts" do
       expect(alert.reload).not_to be_active
     end
 
+    it "turns on again an alert that the end of Pro had paused, which says why until then", :aggregate_failures do
+      user.update!(plan: :free)
+      alert = create(:indicator_alert, user: user, active: false, paused_by_plan: true)
+      get indicator_alerts_path
+      expect(response.parsed_body.at_css("#indicator_alert_#{alert.id}").text).to include("The free plan keeps 1 alert on")
+
+      patch toggle_indicator_alert_path(alert), as: :turbo_stream
+      expect(response.body).not_to include("The free plan keeps")
+      expect(alert.reload).to have_attributes(active: true, paused_by_plan: false)
+    end
+
+    it "blames no plan for an alert that couldn't start again once Pro was back" do
+      create(:indicator_alert, user: user, active: false, paused_by_plan: true)
+      get indicator_alerts_path
+
+      expect(response.body).not_to include("The free plan keeps")
+    end
+
     it "answers with the badge and the buttons only, so the price beside them keeps following", :aggregate_failures do
       alert = create(:indicator_alert, user: user)
       patch toggle_indicator_alert_path(alert), as: :turbo_stream

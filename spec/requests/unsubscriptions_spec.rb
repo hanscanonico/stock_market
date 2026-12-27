@@ -61,6 +61,15 @@ RSpec.describe "Stopping an email from the email" do
     expect(alert.reload).to be_active
   end
 
+  it "stops the alerts that the end of Pro had paused for good: a return to Pro leaves them off" do
+    alert = create(:price_alert, user: user, active: false, paused_by_plan: true)
+    one_click("indicator_alerts")
+    user.update!(plan: :pro)
+    Users::KeepToPlanService.call(user)
+
+    expect(alert.reload).not_to be_active
+  end
+
   it "stops the emails about a watchlist, and keeps the watchlist", :aggregate_failures do
     [user, other].each { |owner| owner.update!(watchlist_move_percent: 5) }
     item = create(:watchlist_item, user: user)

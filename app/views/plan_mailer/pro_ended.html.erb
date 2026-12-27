@@ -1,0 +1,16 @@
+<p><%= t(".free", count: Entitlement::FREE_ACTIVE_ALERTS) %></p>
+
+<ul style="padding-left: 20px;">
+  <% @alerts.each do |alert| %>
+    <li style="margin-bottom: 8px;">
+      <strong><%= link_to "#{alert.asset.processed_name} (#{alert.asset.symbol})", instrument_url(alert.asset.symbol) %></strong><br>
+      <%= alert_condition(alert) %>
+    </li>
+  <% end %>
+</ul>
+
+<p><%= t(".choose") %></p>
+<p><%= link_to t("indicator_alert_mailer.triggered.manage_link"), indicator_alerts_url(member: true) %></p>
+
+<p style="margin-top: 24px;"><%= t(".pro") %></p>
+<p><%= link_to t(".see_pro"), new_subscription_url(member: true) %></p>

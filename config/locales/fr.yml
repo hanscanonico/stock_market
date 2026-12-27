@@ -942,7 +942,7 @@ fr:
         cancel_subscription_first: "Un paiement peut encore être prélevé pour votre abonnement Pro. Annulez d'abord l'abonnement, puis revenez supprimer votre compte."
         subscription: "Abonnement"
         subscription_active: "Vous êtes sur le plan Pro."
-        subscription_ends: "Votre abonnement est annulé. Pro reste actif jusqu'au %{date}."
+        subscription_ends: "Votre abonnement est annulé. Pro reste actif jusqu'au %{date}. Ensuite, les alertes au-delà de la limite du plan gratuit seront mises en pause."
         subscription_free: "Vous êtes sur le plan Gratuit."
         manage_billing: "Gérer la facturation"
     passwords:

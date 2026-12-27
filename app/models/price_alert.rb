@@ -9,7 +9,6 @@ class PriceAlert < ApplicationRecord
 
   enum :direction, { rise: "rise", fall: "fall" }
 
-  scope :active, -> { where(active: true) }
   scope :waiting, -> { where(reached_on: nil) }
   scope :gone_off, -> { where.not(reached_on: nil) }
   scope :to_announce, -> { gone_off.where(notified_at: nil) }
@@ -39,6 +38,7 @@ class PriceAlert < ApplicationRecord
     with_lock do
       next if reached?
 
+      self.paused_by_plan = false
       arm(live)
       save
     end

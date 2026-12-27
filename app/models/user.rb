@@ -41,6 +41,8 @@ class User < ApplicationRecord
   # The first confirmation only: a changed address is confirmed again (ADR 0039).
   before_save :start_welcome_emails, if: -> { will_save_change_to_confirmed_at?(from: nil) }
 
+  after_update -> { KeepToPlanJob.perform_later(self) }, if: :saved_change_to_plan?
+
   # Devise sends them during the request: a mail server that didn't answer made a signup an error page.
   def send_devise_notification(notification, *)
     devise_mailer.public_send(notification, self, *).deliver_later
@@ -54,6 +56,8 @@ class User < ApplicationRecord
                      .order(Arel.sql("asset_id NULLS LAST"))
                      .first
   end
+
+  def alerts_by_kind = [indicator_alerts, price_alerts]
 
   # The date is the last day of trades already sent, or passed when the emails were switched on.
   def claude_emails? = claude_emails_through.present?

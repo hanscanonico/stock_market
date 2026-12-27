@@ -74,7 +74,8 @@ class IndicatorAlertsController < ApplicationController
   end
 
   def toggle
-    refusal = current_user.with_lock { switch }
+    current_user.with_lock { @indicator_alert.active? ? @indicator_alert.pause : @indicator_alert.resume }
+    refusal = @indicator_alert.errors.full_messages.to_sentence.presence
     return redirect_to(indicator_alerts_path, alert: refusal, status: :see_other) if refusal
 
     respond_to do |format|
@@ -96,16 +97,6 @@ class IndicatorAlertsController < ApplicationController
   def refuse_form(page)
     fill_in_form
     render page, status: :unprocessable_content, formats: :html
-  end
-
-  # The reason it stays off, or nil. update_columns: a toggle must not be blocked by condition validations (e.g. a
-  # removed period).
-  def switch
-    refusal = @indicator_alert.refusal_to_resume unless @indicator_alert.active?
-    return refusal if refusal
-
-    @indicator_alert.update_columns(active: !@indicator_alert.active, updated_at: Time.current)
-    nil
   end
 
   def show_what_alerts_do = redirect_to(stock_alerts_path)

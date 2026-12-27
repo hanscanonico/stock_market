@@ -242,6 +242,22 @@ RSpec.describe "Price alerts" do
       expect(alert.reload).to have_attributes(active: true, direction: "fall", armed_at: Time.current)
     end
 
+    it "turns on again an alert that the end of Pro had paused, which says why until then", :aggregate_failures do
+      alert.update_columns(active: false, paused_by_plan: true)
+      get indicator_alerts_path
+      expect(response.parsed_body.at_css("#price_alert_#{alert.id}").text).to include("The free plan keeps 1 alert on")
+
+      patch toggle_price_alert_path(alert)
+      expect(alert.reload).to have_attributes(active: true, paused_by_plan: false)
+    end
+
+    it "remembers that the end of Pro paused an alert whose price is changed since" do
+      alert.update_columns(active: false, paused_by_plan: true)
+      patch price_alert_path(alert), params: { price_alert: { price: 360 } }
+
+      expect(alert.reload).to have_attributes(price: 360, active: false, paused_by_plan: true)
+    end
+
     it "leaves an alert that went off as it is", :aggregate_failures do
       alert.update_columns(active: false, reached_on: Date.current, reached_price: 350)
       patch toggle_price_alert_path(alert)

@@ -1357,7 +1357,7 @@ en:
         cancel_subscription_first: "A payment can still be taken for your Pro subscription. Cancel the subscription first, then come back to delete your account."
         subscription: "Subscription"
         subscription_active: "You are on the Pro plan."
-        subscription_ends: "Your subscription is canceled. Pro stays active until %{date}."
+        subscription_ends: "Your subscription is canceled. Pro stays active until %{date}. After that, alerts beyond the free plan's limit are paused."
         subscription_free: "You are on the Free plan."
         manage_billing: "Manage billing"
     passwords:
