@@ -14,7 +14,7 @@ RSpec.describe "Overnight and session returns" do
       end
     end.to_h
     seed_asset_values(create(factory, symbol: symbol), bars.keys) do |date, _i|
-      { open: bars[date].first, close: bars[date].last, high: bars[date].max, low: bars[date].min }
+      { open: bars[date].first, close: bars[date].last }
     end
   end
 

@@ -27,7 +27,7 @@ fr:
     reading:
       title: "Bien lire ces chiffres"
       parts: "La nuit comprend les week-ends et les jours fériés, quand les nouvelles tombent alors que le marché est fermé. Les deux parties se multiplient : une nuit à +10 % et une séance à +10 % font +21 %, et non +20 %."
-      dividends: "SPY et QQQ comprennent leurs dividendes. Ceux-ci comptent dans la nuit, car un fonds ouvre sans le dividende qu'il va verser. Le CAC 40 est l'indice lui-même, sans dividendes."
+      dividends: "Les chiffres de SPY et QQQ comprennent leurs dividendes. Ceux-ci comptent dans la nuit, car un fonds ouvre sans le dividende qu'il va verser. Le CAC 40 est l'indice lui-même, sans dividendes."
       funds: "SPY et QQQ sont des fonds qui suivent le S&P 500 et le Nasdaq 100. Nous prenons SPY parce que l'ouverture publiée pour l'indice S&P 500 a répété la dernière clôture pendant des décennies, ce qui cache la nuit."
-      cac40: "Le CAC 40 est compté depuis la fin de 2001 : avant, les ouvertures que nous avons pour l'indice ne concordent pas avec celles de ses actions. Il manque aussi à notre historique quelques séances autour de la fin de 2010, 2012 et 2015. Leurs variations sont comptées, mais pas toujours dans la bonne partie."
+      cac40: "Le CAC 40 est compté depuis la fin de 2001 : avant, les ouvertures que nous avons pour l'indice ne concordent pas avec celles de ses actions. Il manque aussi à notre historique quelques séances autour de la fin de 2010, 2011, 2012 et 2015. Leurs variations sont comptées, mais pas toujours dans la bonne partie."
       costs: "Les tableaux ne comptent pas les frais de courtage, et ici ils changent tout. N'être investi que la nuit, ou qu'en séance, demande environ 500 ordres par an : à %{cost} chacun, ils prennent environ 5 % de la somme chaque année."

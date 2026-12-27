@@ -4,10 +4,10 @@ require "rails_helper"
 
 RSpec.describe Assets::OvernightReturnsService do
   # { "2026-01-05" => [open, close] }
-  def seed(bars, symbol = "SPY")
+  def seed(bars, symbol = "SPY", range: 0.5)
     bars = bars.transform_keys { |date| Date.iso8601(date) }
     seed_asset_values(create(:stock, symbol: symbol), bars.keys) do |date, _i|
-      { open: bars[date].first, close: bars[date].last, high: bars[date].max, low: bars[date].min }
+      { open: bars[date].first, close: bars[date].last, high: bars[date].max + range, low: bars[date].min - range }
     end
   end
 
@@ -36,8 +36,8 @@ RSpec.describe Assets::OvernightReturnsService do
     expect(parts(call(symbol: "^FCHI").years.fetch(2015))).to eq([1, (4637.06 / 4700).round(4), (4637.06 / 4700).round(4)])
   end
 
-  it "counts a day whose open is zero as a session" do
-    seed({ "2026-01-05" => [100, 100], "2026-01-06" => [0, 110] })
+  it "counts a day that came with only its close as a session" do
+    seed({ "2026-01-05" => [100, 100], "2026-01-06" => [110, 110] }, range: 0)
 
     expect(parts(call.total)).to eq([1, 1.1, 1.1])
   end

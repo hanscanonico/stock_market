@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Assets
-  # Splits each day into the night, from the last close to the open, and the session, from the open to the close.
   class OvernightReturnsService
     include Callable
     include ArticleDataQueries
@@ -29,7 +28,7 @@ module Assets
       closes = closes_since_last_hole(asset, from: @from)
       return if closes.size < 2
 
-      opens = asset.asset_values.where(date: closes.first.first..).where.not(open: 0).pluck(:date, :open).to_h
+      opens = asset.asset_values.where(date: closes.first.first..).where("high > low").pluck(:date, :open).to_h
       days = split(closes, opens)
       Result.new(first_date: closes.first.first, last_date: closes.last.first,
                  days: days.size, total: compound(days.values),
@@ -37,7 +36,7 @@ module Assets
                  rising_nights: share(days.values, &:night), rising_sessions: share(days.values, &:session))
     end
 
-    # A day without an open, such as a year end taken from the official list, counts whole as a session.
+    # A day without an open counts whole as a session: an official year end, or a bar filled from its close (ADR 0009).
     def split(closes, opens)
       closes.each_cons(2).to_h do |(_, before), (date, close)|
         open = opens.fetch(date, before).to_f

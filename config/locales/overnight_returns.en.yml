@@ -27,7 +27,7 @@ en:
     reading:
       title: "How to read these figures"
       parts: "The night includes weekends and holidays, when news comes out while the market is closed. The two parts multiply: a night of +10% and a session of +10% make +21%, not +20%."
-      dividends: "SPY and QQQ include their dividends. They count in the night, because a fund opens without the dividend it is about to pay. The CAC 40 is the index itself, without dividends."
+      dividends: "The figures of SPY and QQQ include their dividends. These count in the night, because a fund opens without the dividend it is about to pay. The CAC 40 is the index itself, without dividends."
       funds: "SPY and QQQ are funds that follow the S&P 500 and the Nasdaq 100. We use SPY because the open published for the S&P 500 index repeated the last close for decades, which hides the night."
-      cac40: "The CAC 40 is counted from the end of 2001: before that, the opens we have for the index don't match those of its shares. Our history also lacks a few sessions around the end of 2010, 2012 and 2015. Their changes are counted, but not always in the right part."
+      cac40: "The CAC 40 is counted from the end of 2001: before that, the opens we have for the index don't match those of its shares. Our history also lacks a few sessions around the end of 2010, 2011, 2012 and 2015. Their changes are counted, but not always in the right part."
       costs: "The tables leave out trading costs, and they change everything here. Holding only overnight, or only during the session, takes about 500 orders a year: at %{cost} each, they take about 5% of the money every year."
