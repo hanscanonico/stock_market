@@ -22,13 +22,17 @@ RSpec.describe "bin/copy_backup" do
 
   def calls(command) = dir.join("#{command}.calls").then { it.exist? ? it.read : "" }
 
-  def run(bucket)
+  def settings(bucket)
     dir.join("env").write(<<~ENV)
       POSTGRES_PASSWORD=other
       BACKUP_COPY_URL=#{bucket}   # the bucket's address
       BACKUP_COPY_KEY_ID="key-id"
       BACKUP_COPY_SECRET='key-secret'
     ENV
+  end
+
+  def run(bucket = nil)
+    settings(bucket) if bucket
     env = { "PATH" => "#{dir}:#{ENV.fetch('PATH')}", "ENV_FILE" => dir.join("env").to_s }
     Open3.capture2e(env, Rails.root.join("bin/copy_backup").to_s, dump.to_s)
   end
@@ -64,9 +68,12 @@ RSpec.describe "bin/copy_backup" do
     expect(calls("curl")).not_to include("key-secret")
   end
 
-  it "does nothing without a bucket", :aggregate_failures do
+  it "does nothing without a bucket, or without its line, or without settings", :aggregate_failures do
     fake("curl")
 
+    expect(run.last).to be_success
+    dir.join("env").write("POSTGRES_PASSWORD=other\n")
+    expect(run.last).to be_success
     expect(run("").last).to be_success
     expect(calls("curl") + calls("docker")).to eq("")
   end

@@ -32,23 +32,27 @@ disk alone too, and nothing said how to start again.
 
 ## To start again on a new machine
 
-The paths below are those of the backup's timer and of the runner's guard.
+The names and paths below are those of the backup's timer and of the deploy job.
 
-1. Install Docker with its compose plugin, for a user named `mini-pc`, then
+1. As a user named `mini-pc`, install `git`, `curl`, `jq` and Docker with its compose plugin. Then
+   `sudo usermod -aG docker mini-pc`, log in again, and
    `git clone https://github.com/hanscanonico/stock_market ~/Documents/stock_market`.
 2. In that folder, copy `.env.example` to `.env` and fill it in: it says where each value comes from. Only
    `RAILS_MASTER_KEY` can't be made again. It opens the credentials, which hold Stripe's keys, and a developer's machine
    has it in `config/credentials/production.key`.
-3. Fetch the newest copy and restore it. `--head` in place of `--output` gives the date of a copy.
+3. Fetch the newest copy and restore it. The copies are named from `Mon` to `Sun`: `--head` in place of `--output …` tells
+   the date of one. `curl` asks for the secret. For another storage than R2, its region replaces `auto`.
 
    ```sh
-   docker compose up -d db
-   curl --fail --aws-sigv4 aws:amz:auto:s3 --user '<key id>:<secret>' \
+   curl --fail --aws-sigv4 aws:amz:auto:s3 --user '<key id>' \
      --output ~/newest.dump '<BACKUP_COPY_URL>/vantageledger_Mon.dump'
+   docker compose up -d db
+   until docker compose exec -T db pg_isready --host 127.0.0.1; do sleep 1; done
    docker compose exec -T db pg_restore --single-transaction -U vantageledger -d vantageledger < ~/newest.dump
    ```
 
-4. `bin/deploy --no-pull` builds the app, makes the other databases and opens the tunnel.
+   A new database first starts for itself alone, to make the other databases, then starts again: hence the wait.
+4. `bin/deploy --no-pull` builds the app, fills the other databases with their tables and opens the tunnel.
 5. For the next backups: `sudo cp deploy/systemd/* /etc/systemd/system/`, then
    `sudo systemctl enable --now vantageledger-backup.timer`.
 6. For the next deploys: `bin/setup_runner`, whose first lines say how to get its token.
