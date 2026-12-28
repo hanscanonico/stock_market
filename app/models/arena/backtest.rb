@@ -12,6 +12,7 @@ module Arena
     # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
     STALLED_AFTER = 3.hours
     MIN_CLOSED_TRADES = 5 # for a win rate and averages
+    LONGEST_NAME = 80
     LAST_TRADE_SQL = <<~SQL.squish
       (SELECT traded.trades -> -1 FROM arena_backtest_rounds traded
        WHERE traded.arena_backtest_id = arena_backtests.id AND jsonb_array_length(traded.trades) > 0
@@ -39,11 +40,17 @@ module Arena
     # Read with the row: a renewal between two queries would pair the old result with the new trade.
     scope :with_last_trade, -> { select(LAST_TRADE_SQL) }
     scope :created_since, ->(time) { where(created_at: time..) }
+    # A member keeps a test by naming it. Nobody else sees the name: they may have been sent the link.
+    scope :saved, -> { where.not(name: nil) }
+    scope :unsaved, -> { where(name: nil) }
+
+    normalizes :name, with: ->(name) { name.squish.presence }
 
     validates :user, presence: true, unless: :example_key?
     validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.replayable.keys.map(&:to_s) } }
     validates :horizon, inclusion: { in: HORIZONS }
     validates :starts_on, :ends_on, :fingerprint, presence: true
+    validates :name, length: { maximum: LONGEST_NAME }
     validate :window_spans_a_round
 
     STAKE = Round::STARTING_CASH
@@ -74,6 +81,12 @@ module Arena
 
     def stalled?
       !finished? && updated_at < STALLED_AFTER.ago
+    end
+
+    # Without a new updated_at, which tells a test that runs from one that stalled.
+    def keep_as(name)
+      self.name = name
+      save(touch: false)
     end
 
     def display_status

@@ -28,6 +28,8 @@ module Arena
       can_create_agent? || @viewer.arena_agents.exists?
     end
 
+    def show_my_backtests? = @viewer.present? && @viewer.arena_backtests.exists?
+
     def horizons
       HORIZONS
     end

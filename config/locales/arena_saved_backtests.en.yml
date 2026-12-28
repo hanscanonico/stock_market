@@ -1,0 +1,18 @@
+en:
+  activerecord:
+    attributes:
+      arena/backtest:
+        name: "Name"
+  arena:
+    backtests:
+      saved:
+        heading: "Saved under a name"
+        others: "All the others"
+        hint: "Every backtest stays in your list. Those saved under a name are at the top."
+        name: "Name of this backtest"
+        placeholder: "Name this backtest"
+        save: "Save"
+        rename: "Rename"
+        remove: "Remove the name"
+        kept: "Saved. It is now at the top of your backtests."
+        removed: "The name is removed. The backtest is still in your list."

@@ -12,7 +12,7 @@ module Arena
     end
 
     def initialize(agent:, params:, can_publish:, strategies:)
-      @agent = agent || Arena::Agent.new
+      @agent = agent || Arena::Agent.new(name: params[:name])
       @params = params
       @can_publish = can_publish
       @strategies = strategies

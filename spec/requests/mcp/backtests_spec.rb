@@ -124,6 +124,27 @@ RSpec.describe "Reading backtests through MCP" do
     expect(answer["backtests"].pluck("id")).to eq(tests.first(20).map(&:token))
   end
 
+  it "saves one under a name, which tells it apart from then on", :aggregate_failures do
+    test = mix
+    create(:arena_backtest, :succeeded, user: user)
+    saved = ask("save_backtest", id: test.token, name: "  RSI  under 30 ")
+
+    expect(saved["saved"]).to include("id" => test.token, "name" => "RSI under 30")
+    expect(saved["list"]).to end_with("/alpha-arena/backtests")
+    expect(read(test)["name"]).to eq("RSI under 30")
+    expect(ask("list_backtests")["backtests"].pluck("name")).to eq([nil, "RSI under 30"])
+    expect(ask("list_backtests", saved_only: true)).to include("total" => 1).and(satisfy { |answer| answer["backtests"].pluck("id") == [test.token] })
+  end
+
+  it "names no one else's, and none without a word or with too many", :aggregate_failures do
+    test = mix
+    expect(ask("save_backtest", id: create(:arena_backtest, :succeeded).token, name: "Mine")).to start_with("The user has no backtest with the id")
+
+    expect(refusal_of("save_backtest", id: test.token, name: "  ")).to include("name")
+    expect(refusal_of("save_backtest", id: test.token, name: "a" * 81)).to include("name")
+    expect(test.reload.name).to be_nil
+  end
+
   it "says nothing of the fall of a split that is priced once a week", :aggregate_failures do
     answer = read(mix(even_split: [["2023-01-02", 100_000.0], ["2024-12-31", 260_000.0]]))
 
