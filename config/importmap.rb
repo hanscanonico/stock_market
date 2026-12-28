@@ -24,5 +24,5 @@ pin "chart.js", preload: false # @4.6.3
 pin "chartjs-plugin-zoom", preload: false # @3.0.2
 # After the page, and only after consent.
 pin "@sentry/browser", to: "sentry.js", preload: false # @11.28.0
-pin "posthog-js", to: "posthog.js", preload: false # @1.467.2
+pin "posthog-js", to: "posthog.js", preload: false # @1.467.3
 pin_all_from "vendor/javascript/posthog", under: "posthog-js", to: "posthog", preload: false
