@@ -22,7 +22,10 @@ RSpec.describe "bin/backup_db" do
     BASH
   end
 
+  let(:bucket) { "" }
+
   before do
+    dir.join("env").write("BACKUP_COPY_URL=#{bucket}")
     tools.each { |name, code| dir.join(name).write("#!/bin/bash\n#{code}\n") && dir.join(name).chmod(0o755) }
     older.zip([16, 13]).each do |name, days|
       backups.join(name).write("older")
@@ -34,7 +37,7 @@ RSpec.describe "bin/backup_db" do
 
   def run(*command, **changes)
     env = { "PATH" => "#{dir}:#{ENV.fetch('PATH')}", "BACKUP_DIR" => backups.to_s, "CALLS" => dir.join("calls").to_s,
-            "FAILS" => "", "USERS" => "4", "FREE_KB" => "20000000", "LOCKED" => "0" }
+            "FAILS" => "", "USERS" => "4", "FREE_KB" => "20000000", "LOCKED" => "0", "ENV_FILE" => dir.join("env").to_s }
     Open3.capture2e(env.merge(changes.transform_keys(&:to_s)), *command, Rails.root.join("bin/backup_db").to_s).last
   end
 
@@ -66,6 +69,24 @@ RSpec.describe "bin/backup_db" do
       expect(run(**changes)).not_to be_success
       expect(files).to eq(older)
       expect(calls).not_to include("INSERT")
+    end
+  end
+
+  context "with a bucket for copies" do
+    let(:bucket) { "https://bucket.invalid/copies" }
+    let(:tools) { super().merge("curl" => 'echo "curl $*" >> "$CALLS"; exit "${REFUSED:-0}"') }
+
+    it "sends the backup there last, once it counts", :aggregate_failures do
+      expect(run).to be_success
+
+      name = (files - [older.last]).sole
+      expect(calls).to match(%r{INSERT .*^curl .*--upload-file #{backups}/#{name} .*UPDATE .*'#{name}'}m)
+    end
+
+    it "keeps the backup, and says that it failed, if the bucket refuses the copy", :aggregate_failures do
+      expect(run(REFUSED: "22")).not_to be_success
+      expect((files - older).size).to eq(1)
+      expect(calls).to include("INSERT").and end_with("rm --force --volumes vantageledger-backup-trial\n")
     end
   end
 

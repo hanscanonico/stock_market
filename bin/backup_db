@@ -52,3 +52,4 @@ docker compose exec -T db psql -U vantageledger -v ON_ERROR_STOP=1 --quiet \
   -c "INSERT INTO database_backups (name, created_at) VALUES ('$name', now() AT TIME ZONE 'UTC')"
 find "$BACKUP_DIR" -maxdepth 1 -name 'vantageledger_*.dump' -mtime +14 -delete
 echo "Backup written and restored once: $BACKUP_DIR/$name ($(du -h "$BACKUP_DIR/$name" | cut -f1))"
+bin/copy_backup "$BACKUP_DIR/$name"

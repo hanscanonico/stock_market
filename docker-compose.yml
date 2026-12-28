@@ -45,6 +45,7 @@ services:
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      BACKUP_COPY_URL: ${BACKUP_COPY_URL:-}
     depends_on:
       db:
         condition: service_healthy
