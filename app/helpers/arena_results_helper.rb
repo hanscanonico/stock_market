@@ -21,6 +21,11 @@ module ArenaResultsHelper
     recipe ? arena_recipe_summary(recipe) : (backtest.strategy_label if backtest.name)
   end
 
+  # Next to a test that paid nothing to trade, which flatters it.
+  def arena_costs_badge(backtest)
+    tag.span(t("arena.backtests.show.frictionless"), class: "badge badge-warning") if backtest.frictionless?
+  end
+
   def arena_backtest_status(backtest)
     tag.span(t("arena.backtests.statuses.#{backtest.display_status}"), class: "badge")
   end

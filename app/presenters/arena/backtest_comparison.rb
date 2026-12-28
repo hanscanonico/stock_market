@@ -4,6 +4,8 @@ module Arena
   # A backtest beside the one it was changed from. Tests starting together are read up to the last day both reached.
   class BacktestComparison
     Side = Data.define(:backtest, :last_day, :points) do
+      include MeasuredCurve
+
       delegate :starts_on, to: :backtest
 
       def self.build(backtest)
@@ -12,9 +14,6 @@ module Arena
       end
 
       def up_to(day) = with(points: points.select { |date, _| date <= day })
-      def final_value = points.last.last
-      def annual_return_pct = EquityCurve.annual_return_pct(points)
-      def max_drawdown = EquityCurve.max_drawdown_pct(points)
       def reached = points.last.first
     end
 

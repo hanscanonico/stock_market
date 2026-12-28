@@ -24,7 +24,7 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
     expect(page).to have_css("h1", text: "RSI under 30").and have_no_field("Name of this backtest")
 
     click_link "My backtests"
-    within(find("h2", text: "Saved under a name").find(:xpath, "following-sibling::*[1]")) do
+    within(:xpath, "//h2[.='Saved under a name']/following::table[1]") do
       expect(page).to have_css("tbody tr", count: 1)
       click_link "RSI under 30"
     end
@@ -33,6 +33,21 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
     find("summary", text: "Rename").click
     click_button "Remove the name"
     expect(page).to have_css("h1", text: "Custom rules backtest").and have_css("summary", text: "Save")
+  end
+
+  it "are compared side by side, then only those left ticked", :aggregate_failures do
+    %w[First Second Third].each { |name| create(:arena_backtest, :own_rules, user: user, name: name) }
+    visit arena_backtests_path
+    click_link "Compare them"
+    expect(page).to have_css("tbody tr", count: 3).and have_css(".arena-chart canvas")
+
+    uncheck "Second", exact: false
+    click_button "Compare"
+    expect(page).to have_css("tbody tr", count: 2).and have_no_css("tbody", text: "Second").and have_unchecked_field("Second", exact: false)
+
+    %w[First Third].each { |name| uncheck name, exact: false }
+    click_button "Compare"
+    expect(page).to have_text("Tick at least two backtests to compare them.").and have_no_checked_field(visible: :all)
   end
 
   it "keep a name half typed while a check of their numbers goes on, and take it once sent", :aggregate_failures do

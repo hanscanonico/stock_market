@@ -1,0 +1,43 @@
+<%# locals: (tests:) %>
+<p class="arena-lead mb-4">
+  <%= t("arena.backtests.compare.shared", from: arena_date(tests.starts_on), to: arena_date(tests.ends_on), stake: arena_money(Arena::Backtest::STAKE)) %>
+</p>
+
+<div class="assets-table-container arena-compact" role="region" tabindex="0" aria-label="<%= t("arena.backtests.compare.title") %>">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.backtests.compare.backtest") %></th>
+        <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+        <th scope="col" class="text-right hidden-mobile"><%= t("arena.backtests.summary.per_year") %></th>
+        <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% tests.rows.each do |row| %>
+        <%= tag.tr class: ("arena-benchmark-row" unless row.backtest) do %>
+          <th scope="row">
+            <% if row.backtest %>
+              <%= link_to row.backtest.name, arena_backtest_path(row.backtest), class: "arena-own-name" %>
+              <%= arena_costs_badge(row.backtest) %>
+              <span class="block text-xs text-muted font-normal"><%= arena_backtest_line(row.backtest) %></span>
+            <% else %>
+              <%= tests.held_label %>
+            <% end %>
+          </th>
+          <td class="font-mono text-right"><%= arena_money(row.final_value) %></td>
+          <td class="font-mono text-right hidden-mobile"><%= arena_pct(row.annual_return_pct) %></td>
+          <td class="font-mono text-right"><%= arena_pct(row.max_drawdown) %></td>
+        <% end %>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="arena-notes text-sm text-muted mt-4 mb-6"><%= t("arena.backtests.compare.note") %></p>
+
+<section class="arena-panel">
+  <h2><%= t("arena.backtests.show.equity") %></h2>
+  <%= render "arena/line_chart", data: tests.chart_data, options: tests.chart_options, label: t("arena.backtests.show.equity") %>
+</section>
+
+<p class="text-sm text-muted mb-6"><%= arena_backtest_caveats.join(" ") %></p>

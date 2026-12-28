@@ -5,10 +5,14 @@ module Arena
   class BacktestsController < ApplicationController
     MAX_RETURN_PATH = 1500 # the session cookie holds 4 KB, and encryption doubles each character
 
-    before_action :authenticate_user!, only: %i[index update]
+    before_action :authenticate_user!, only: %i[index compare update]
 
     def index
       @page = Arena::MyBacktestsPage.build(user: current_user, paginate: method(:pagy))
+    end
+
+    def compare
+      @page = Arena::ComparedBacktestsPage.build(user: current_user, tokens: params.permit(tests: [])[:tests])
     end
 
     def show

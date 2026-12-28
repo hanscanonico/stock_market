@@ -64,6 +64,7 @@ Rails.application.routes.draw do
       post :resume, on: :member
     end
     resources :backtests, only: %i[index show update], param: :token do
+      get :compare, on: :collection
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
       resource :settings_check, only: :create
     end

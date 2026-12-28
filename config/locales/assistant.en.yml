@@ -35,6 +35,7 @@ en:
     no_number_to_change: "No check was started: this strategy has no number that the check can change. It works with rules and rotations."
     other_check_running: "No check was started: another of the user's backtests is being checked. Try again once that is done."
     versions_left_out: "Changes that aren't listed can't be compared: the number would leave its possible range, or it needs much older prices than there were on the first day."
+    other_dates: "These backtests cover different dates, so their returns don't say which did better. compare_backtests counts them over the days they share."
     unknown_backtest: 'The user has no backtest with the id "%{id}". list_backtests gives the ids.'
     limits:
       arena_agents:

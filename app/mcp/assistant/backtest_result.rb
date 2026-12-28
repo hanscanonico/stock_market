@@ -61,11 +61,7 @@ module Assistant
     end
 
     # The same mix, at the same costs.
-    def untouched
-      alone = page.untouched or return
-      { return_percent: rounded(alone.return_pct), return_percent_a_year: rounded(alone.annual_return_pct),
-        largest_fall_percent: rounded(alone.max_drawdown), ended_with_usd: rounded(alone.final_value) }.compact
-    end
+    def untouched = page.untouched && figures_of(page.untouched)
 
     # The first and the last one are rarely whole.
     def years

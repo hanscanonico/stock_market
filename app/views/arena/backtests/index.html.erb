@@ -7,7 +7,10 @@
   </div>
 
   <% if @page.saved.any? %>
-    <h2><%= t("arena.backtests.saved.heading") %></h2>
+    <div class="title-row">
+      <h2><%= t("arena.backtests.saved.heading") %></h2>
+      <%= link_to t("arena.backtests.compare.link"), compare_arena_backtests_path, class: "btn btn-outline btn-sm" if @page.saved.many? %>
+    </div>
     <div class="mb-6"><%= render "table", backtests: @page.saved %></div>
   <% end %>
 
