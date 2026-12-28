@@ -11,6 +11,11 @@ function fromOurAddress(script) {
   }
 }
 
+// Asked by each tracker before it sends: another tab may have refused since, or Back may have brought this page back.
+function accepted() {
+  return localStorage.getItem("cookie_consent") === "accepted"
+}
+
 export default class extends Controller {
   static targets = ["banner"]
 
@@ -25,10 +30,16 @@ export default class extends Controller {
       this.loadPostHog()
     } else if (choice === "refused") {
       this.#shareChoiceWithServer(choice)
+      this.#forgetTrackers()
     } else {
       this.#clearChoiceForServer()
       this.reopen()
     }
+  }
+
+  // Another tab has an answer, or Back shows this page as it was before one.
+  catchUp({ key, persisted }) {
+    if (key === "cookie_consent" || persisted) this.connect()
   }
 
   accept() {
@@ -37,13 +48,11 @@ export default class extends Controller {
     this.loadPostHog()
   }
 
+  // Loaded trackers can't be unloaded. The other tabs, where nobody just clicked, keep theirs asleep until their next page.
   refuse() {
     this.#choose("refused")
-    if (!this.#analyticsRunning()) return
-
-    // Loaded trackers cannot be unloaded, so withdrawing drops what they stored and starts the page over.
-    this.#forgetTrackers()
-    location.reload()
+    if (this.#analyticsRunning()) location.reload()
+    else this.#forgetTrackers()
   }
 
   reopen() {
@@ -55,6 +64,8 @@ export default class extends Controller {
 
     const measurementId = this.bannerTarget.dataset.measurementId
     if (!measurementId) return
+
+    Object.defineProperty(window, `ga-disable-${measurementId}`, { get: () => !accepted() })
 
     const script = document.createElement("script")
     script.async = true
@@ -102,15 +113,19 @@ export default class extends Controller {
     return Boolean(window.__posthogLoaded || document.querySelector('script[src*="googletagmanager"]'))
   }
 
-  // Google Analytics sets _ga* on the parent domain; PostHog keeps ph_* in a cookie and in localStorage.
-  #forgetTrackers() {
+  // Google Analytics sets _ga* on the parent domain; PostHog keeps ph_* in a cookie and in both storages.
+  async #forgetTrackers() {
+    if (window.__posthogLoaded) this.#switchPosthog(await this.#loadPosthog(), { asleep: true })
+
     const tracker = /^(_ga|ph_)/
     const parentDomain = location.hostname.split(".").slice(-2).join(".")
     document.cookie.split("; ").map((pair) => pair.split("=")[0]).filter((name) => tracker.test(name)).forEach((name) => {
       document.cookie = `${name}=; path=/; max-age=0`
       document.cookie = `${name}=; path=/; max-age=0; domain=.${parentDomain}`
     })
-    Object.keys(localStorage).filter((key) => tracker.test(key)).forEach((key) => localStorage.removeItem(key))
+    for (const storage of [localStorage, sessionStorage]) {
+      Object.keys(storage).filter((key) => tracker.test(key)).forEach((key) => storage.removeItem(key))
+    }
   }
 
   // Dynamic, so that a blocked file can't stop this controller from registering: the banner works without PostHog.
@@ -123,9 +138,17 @@ export default class extends Controller {
     }
   }
 
+  #switchPosthog(posthog, { asleep }) {
+    posthog.set_config({ disable_persistence: asleep, disable_session_recording: asleep })
+  }
+
   async loadPostHog() {
     // Signing in is a Turbo visit, not a page load, so a loaded PostHog still has to learn who this is.
-    if (window.__posthogLoaded) return this.#identify(await this.#loadPosthog())
+    if (window.__posthogLoaded) {
+      const posthog = await this.#loadPosthog()
+      if (posthog.config.disable_persistence) this.#startAnew(posthog)
+      return this.#identify(posthog)
+    }
 
     const key = document.querySelector('meta[name="posthog-key"]')?.content
     const host = document.querySelector('meta[name="posthog-host"]')?.content
@@ -133,12 +156,13 @@ export default class extends Controller {
 
     const posthog = await this.#loadPosthog()
     // A Turbo visit during the import reconnects this controller, so a second call gets here too.
-    if (!posthog || window.__posthogLoaded) return
+    if (!posthog || window.__posthogLoaded || !accepted()) return
 
     posthog.init(key, {
       api_host: host,
       person_profiles: "identified_only",
       prepare_external_dependency_script: fromOurAddress,
+      before_send: (event) => (accepted() ? event : null),
       session_recording: {
         maskAllInputs: true,
         maskTextSelector: "*"
@@ -150,6 +174,12 @@ export default class extends Controller {
     this.#captureTurboVisits(posthog)
 
     window.__posthogLoaded = true
+  }
+
+  // The visitor who refused was forgotten: accepting later makes them somebody else.
+  #startAnew(posthog) {
+    posthog.reset()
+    this.#switchPosthog(posthog, { asleep: false })
   }
 
   #identify(posthog) {

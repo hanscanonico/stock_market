@@ -8,6 +8,7 @@ RSpec.describe "Funnel events", :js do
   fake_posthog = <<~JS
     window.__posthogIdentified = []
     export default {
+      config: {},
       init() {},
       capture() {},
       identify(id) { window.__posthogIdentified.push(id) }

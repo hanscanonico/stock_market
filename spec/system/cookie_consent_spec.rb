@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "Cookie consent", :js do
   fake_posthog = <<~JS
-    export default { init() {}, identify() {}, capture() {} }
+    export default { config: {}, init() {}, identify() {}, capture() {}, set_config() {} }
   JS
 
   include_context "with posthog-js replaced", fake_posthog
@@ -116,7 +116,7 @@ RSpec.describe "Cookie consent", :js do
       expect_banner_hidden
     end
 
-    it "asks Google for its tag, with the site's own id" do
+    it "asks Google for its tag, with the site's own id and a switch that follows the choice", :aggregate_failures do
       allow(GoogleAnalyticsSettings).to receive(:measurement_id).and_return("G-TEST")
       browser = page.driver.browser
       browser.execute_cdp("Network.enable")
@@ -125,6 +125,9 @@ RSpec.describe "Cookie consent", :js do
       click_button I18n.t("cookie_consent.accept")
 
       expect(page).to have_css("script[src='https://www.googletagmanager.com/gtag/js?id=G-TEST']", visible: :all)
+      expect(page.evaluate_script("window['ga-disable-G-TEST']")).to be(false)
+      page.execute_script("localStorage.setItem('cookie_consent', 'refused')")
+      expect(page.evaluate_script("window['ga-disable-G-TEST']")).to be(true)
     ensure
       browser.execute_cdp("Network.setBlockedURLs", urls: [])
       browser.execute_cdp("Network.disable")
@@ -163,6 +166,33 @@ RSpec.describe "Cookie consent", :js do
     end
   end
 
+  describe "answering elsewhere" do
+    it "reaches the other tabs at once", :aggregate_failures do
+      visit root_path
+      other_tab = open_new_window
+      within_window(other_tab) do
+        visit root_path
+        expect(page).to have_css(".cookie-banner:not([hidden])")
+      end
+      click_button I18n.t("cookie_consent.accept")
+
+      within_window(other_tab) do
+        expect_banner_hidden
+        wait_for_analytics
+      end
+    end
+
+    it "reaches a page that Back brings back as it was" do
+      visit root_path
+      page.execute_script(<<~JS)
+        localStorage.setItem("cookie_consent", "refused")
+        dispatchEvent(new PageTransitionEvent("pageshow", { persisted: true }))
+      JS
+
+      expect_banner_hidden
+    end
+  end
+
   describe "withdrawing consent from the footer" do
     it "reopens the banner, and refusing there stops analytics", :aggregate_failures do
       visit root_path
@@ -175,6 +205,30 @@ RSpec.describe "Cookie consent", :js do
       wait_for_analytics_to_stop
       expect_banner_hidden
       expect(browser_cookies).to include("cookie_consent=refused")
+    end
+
+    context "with PostHog still on its way" do
+      include_context "with posthog-js replaced", <<~JS
+        await new Promise((arrive) => { window.arrive = arrive })
+        window.arrived = true
+        #{fake_posthog}
+      JS
+
+      def wait_until(condition)
+        page.document.synchronize { page.evaluate_script(condition) || raise(Capybara::ExpectationNotMet, condition) }
+      end
+
+      it "never starts it" do
+        visit root_path
+        click_button I18n.t("cookie_consent.accept")
+        wait_until("window.arrive")
+        within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
+        within(".cookie-banner") { click_button I18n.t("cookie_consent.decline") }
+        page.execute_script("arrive()")
+        wait_until("window.arrived")
+
+        expect(analytics_loaded?).to be(false)
+      end
     end
   end
 

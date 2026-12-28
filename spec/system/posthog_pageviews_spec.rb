@@ -13,6 +13,7 @@ RSpec.describe "PostHog pageviews", :js do
     })
     window.__posthogInits = 0
     export default {
+      config: {},
       init() { window.__posthogInits++ },
       identify() {},
       capture(event) {

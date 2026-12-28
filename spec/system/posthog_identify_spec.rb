@@ -6,6 +6,7 @@ RSpec.describe "PostHog identify", :js do
   fake_posthog = <<~JS
     window.__posthogIdentified = []
     export default {
+      config: {},
       init() {},
       capture() {},
       identify(id, properties) { window.__posthogIdentified.push({ id, properties }) }
