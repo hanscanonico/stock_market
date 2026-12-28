@@ -1,6 +1,7 @@
 import { Turbo } from "@hotwired/turbo-rails"
 import "controllers"
 import { announce } from "announce"
+import "error_reports"
 
 // Turbo refuses a second press until the answer comes. A disabled button would lose the keyboard's focus.
 Turbo.config.forms.submitter = "aria-disabled"
@@ -94,25 +95,3 @@ document.addEventListener("turbo:frame-render", ({ target }) => {
 // A frame's answer has no stylesheet in its head: once a frame has changed the address, Turbo takes the page for one it
 // must reload, and leaves every later page at the scroll position of the one before.
 document.addEventListener("turbo:load", () => { Turbo.session.view.forceReloaded = false })
-
-const dsn = document.querySelector('meta[name="sentry-dsn"]')?.content
-const env = document.querySelector('meta[name="sentry-environment"]')?.content
-if (dsn && env === "production") {
-  // Dynamic import so a blocked CDN fetch can't abort the module graph (Turbo/Stimulus).
-  import("@sentry/browser")
-    .then((Sentry) => {
-      Sentry.init({
-        dsn,
-        environment: env,
-        release: document.querySelector('meta[name="sentry-release"]')?.content || undefined,
-        tracesSampleRate: 0.1,
-        // A visitor's lost connection, in the words of Chrome, Firefox and Safari. A script that can't load says more.
-        ignoreErrors: [
-          /^(TypeError: )?Failed to fetch$/,
-          /^(TypeError: )?NetworkError when attempting to fetch resource\.$/,
-          /^(TypeError: )?Load failed$/,
-        ],
-      })
-    })
-    .catch((e) => console.warn("Sentry failed to load", e))
-}

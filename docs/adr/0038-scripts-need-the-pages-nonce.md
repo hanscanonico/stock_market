@@ -13,8 +13,8 @@ over https, which is what an attacker would use.
 
 - **The policy is enforced everywhere**, tests and development included, so that the browser specs run under it.
 - **`script-src` holds a random nonce, new for each response, for the scripts written in a page.** Script files run from
-  our own address, and from the paths of Sentry, PostHog and Google's tag. No other host is allowed as a whole: jsDelivr
-  serves every package of npm, an attacker's too.
+  our own address, which has the libraries of others too (ADR 0018), and from the path of Google's tag. No other host is
+  allowed: one like jsDelivr serves every package of npm, an attacker's too.
 - **No `'strict-dynamic'`**, which was the first choice. It spares the list of paths, but refuses the script that
   Cloudflare adds to a page to show the email addresses it has hidden there: people read "[email protected]" instead.
 - **Error pages have the policy too.** Rails adds it further in than where it catches errors, so `exceptions_app` is

@@ -23,7 +23,7 @@ RSpec.describe "Content security policy" do
     others = script_sources.grep(/\Ahttp/)
 
     expect(script_sources - others).to eq(["'self'", "'nonce-#{nonce}'"])
-    expect(others).to all(match(%r{\Ahttps://[^/*]+/.+/\z}))
+    expect(others).to eq(["https://www.googletagmanager.com/gtag/"])
   end
 
   it "covers the error pages, the site's own and those of public/", :aggregate_failures do

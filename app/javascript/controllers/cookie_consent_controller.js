@@ -1,5 +1,16 @@
 import { Controller } from "@hotwired/stimulus"
 
+// PostHog asks its own server for the parts that not every site needs. Null: it goes on without that one (ADR 0018).
+function fromOurAddress(script) {
+  const part = script.src.match(/([\w-]+)\.js/)?.[1]
+  try {
+    script.src = import.meta.resolve(`posthog-js/${part}`)
+    return script
+  } catch {
+    return null
+  }
+}
+
 export default class extends Controller {
   static targets = ["banner"]
 
@@ -102,8 +113,7 @@ export default class extends Controller {
     Object.keys(localStorage).filter((key) => tracker.test(key)).forEach((key) => localStorage.removeItem(key))
   }
 
-  // Dynamic import so a blocked CDN fetch can't stop this controller from
-  // registering — the consent banner must still work without posthog.
+  // Dynamic, so that a blocked file can't stop this controller from registering: the banner works without PostHog.
   async #loadPosthog() {
     try {
       return (await import("posthog-js")).default
@@ -128,6 +138,7 @@ export default class extends Controller {
     posthog.init(key, {
       api_host: host,
       person_profiles: "identified_only",
+      prepare_external_dependency_script: fromOurAddress,
       session_recording: {
         maskAllInputs: true,
         maskTextSelector: "*"

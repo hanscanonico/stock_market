@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Syncs vendor/javascript/ to the versions package.json pins, as self-contained UMD builds:
+# Syncs vendor/javascript/ to the versions package.json pins, as self-contained builds:
 # see docs/adr/0018-vendored-js-umd-builds.md. Never `bin/importmap pin --download` these.
 
 require "json"
@@ -11,7 +11,7 @@ require "net/http"
 
 ROOT = File.expand_path("..", __dir__)
 
-# package => { local path => dist path in the npm package }
+# package => { local path => dist path in the npm package, or a whole address }
 SOURCES = {
   "chart.js" => {
     "vendor/javascript/chart.js.js" => "dist/chart.umd.js"
@@ -23,6 +23,18 @@ SOURCES = {
   "tom-select" => {
     "vendor/javascript/tom-select.js" => "dist/js/tom-select.complete.js",
     "app/assets/stylesheets/tom-select.min.css" => "dist/css/tom-select.min.css"
+  },
+  # A single file for a <script> tag, which its npm package doesn't have.
+  "@sentry/browser" => {
+    "vendor/javascript/sentry.js" => "https://browser.sentry-cdn.com/%<version>s/bundle.min.js"
+  },
+  # The main file, then the parts that the project's settings at PostHog ask for (ADR 0018).
+  "posthog-js" => {
+    "vendor/javascript/posthog.js" => "dist/module.js",
+    "vendor/javascript/posthog/dead-clicks-autocapture.js" => "dist/dead-clicks-autocapture.js",
+    "vendor/javascript/posthog/posthog-recorder.js" => "dist/posthog-recorder.js",
+    "vendor/javascript/posthog/surveys.js" => "dist/surveys.js",
+    "vendor/javascript/posthog/web-vitals-with-attribution.js" => "dist/web-vitals-with-attribution.js"
   }
 }.freeze
 
@@ -45,10 +57,16 @@ TRANSIENT_ERRORS = [
   Errno::ECONNRESET, Errno::ECONNREFUSED, Errno::EPIPE
 ].freeze
 
-def fetch(path)
+def addresses(package, version, dist)
+  return [format(dist, version: version)] if dist.start_with?("https://")
+
+  MIRRORS.map { |mirror| "#{mirror}/#{package}@#{version}/#{dist}" }
+end
+
+def fetch(urls)
   attempts = 0
   begin
-    url = "#{MIRRORS[attempts % MIRRORS.size]}/#{path}"
+    url = urls[attempts % urls.size]
     attempts += 1
     URI.parse(url).open(open_timeout: 10, read_timeout: 10, &:read).force_encoding(Encoding::BINARY)
   rescue OpenURI::HTTPError, *TRANSIENT_ERRORS => e
@@ -64,7 +82,7 @@ end
 
 pinned.each do |package, version|
   SOURCES.fetch(package) { abort "bin/vendor_js: no vendored files mapped for #{package}" }.each do |local, dist|
-    remote = fetch("#{package}@#{version}/#{dist}")
+    remote = fetch(addresses(package, version, dist))
     file = File.join(ROOT, local)
     next if File.exist?(file) && File.binread(file) == remote
 
@@ -87,6 +105,8 @@ end
 File.write(importmap_path, importmap) if mode == "sync"
 
 if mode == "check"
+  unlisted = Dir.glob("vendor/javascript/**/*.js", base: ROOT) - SOURCES.values.flat_map(&:keys)
+  drift.concat(unlisted.map { |file| "#{file} is not in SOURCES" })
   abort "Vendored files out of sync with package.json:\n  #{drift.join("\n  ")}" unless drift.empty?
 
   puts "Vendored files match package.json."
