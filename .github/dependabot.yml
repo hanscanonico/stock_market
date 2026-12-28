@@ -27,21 +27,19 @@ updates:
     minor-and-patch:
       patterns: ["*"]
       update-types: [minor, patch]
-# The database and the tunnel to Cloudflare, which carry the whole site: a month leaves others time to find the faults.
+# The server's database, and its tunnel to Cloudflare, which bin/merge_update leaves for a person.
 - package-ecosystem: docker-compose
   directory: "/"
   schedule:
     interval: monthly
   cooldown:
-    default-days: 30
+    default-days: 7
+    # An image counts from its last rebuild, and this one is rebuilt every few weeks.
+    exclude: [postgres]
   ignore:
   # Another major version can't read this one's files.
   - dependency-name: postgres
     update-types: ["version-update:semver-major"]
-  groups:
-    minor-and-patch:
-      patterns: ["*"]
-      update-types: [minor, patch]
 # package.json is a version manifest for the self-hosted JS in vendor/javascript/ (nothing is npm-installed): see
 # bin/vendor_js. vendor-sync.yml adds the files to the PR. Monthly, since PostHog releases several times a week.
 - package-ecosystem: npm

@@ -19,7 +19,12 @@ if [ "${1:-}" != "--no-pull" ]; then
 fi
 
 GIT_COMMIT_SHA=$(git rev-parse HEAD) docker compose build app
-docker compose run --rm app bin/rails db:migrate db:setup_solid
+# A job that loses the database fails for good. One that is stopped goes back to its queue.
+if [ "$(docker compose ps --format '{{.Image}}' db)" != "$(docker compose config --images db)" ]; then
+  docker compose pull db
+  docker compose stop app
+fi
+docker compose run --rm app bin/rails db:migrate db:setup_solid || { docker compose start app; exit 1; }
 docker compose up -d
 
 wait_for() {
@@ -31,7 +36,7 @@ wait_for() {
   exit 1
 }
 
-echo "Waiting for app to become healthy..."
+echo "Waiting for the app, then for the site's public address..."
 wait_for http://127.0.0.1:8080/up app
 wait_for https://vantage-ledger.com/up cloudflared
 echo "Deployed and healthy."

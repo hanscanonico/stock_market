@@ -31,10 +31,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      - name: Start the server's Postgres
+      - name: Start Postgres
         run: |
           docker compose up --detach db
-          timeout 60 bash -c 'until pg_isready -q -h localhost; do sleep 0.5; done'
+          timeout 60 bash -c 'until pg_isready -q -h localhost; do sleep 0.5; done' || { docker compose logs db; exit 1; }
         env:
           POSTGRES_PASSWORD: ${{ env.DATABASE_PASSWORD }}
           RAILS_MASTER_KEY: unused

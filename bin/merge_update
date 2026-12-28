@@ -1,6 +1,6 @@
 #!/bin/bash -e
 # Usage: bin/merge_update <branch> <commit>. Merges Dependabot's pull request on that branch, whose checks passed for
-# that commit, unless it changes a major version.
+# that commit, unless it changes a major version or the tunnel to Cloudflare.
 set -o pipefail
 branch=$1
 commit=$2
@@ -13,10 +13,11 @@ title=$(jq -r .title <<< "$update")
 
 # A grouped title names no versions: dependabot.yml limits these groups to minor and patch.
 group='[Bb]ump the (rubocop|minor-and-patch) group'
-# A version that starts with a year has no major part.
-year='from 20[0-9]{2}\.[^ ]* to 20[0-9]{2}\.'
 versions='from ([0-9]+)[^ ]* to ([0-9]+)'
-if ! [[ $title =~ $group || $title =~ $year || ($title =~ $versions && ${BASH_REMATCH[1]} == "${BASH_REMATCH[2]}") ]]; then
+# The whole site goes through it, and no check would notice that it damages some of what it carries.
+tunnel='cloudflare/cloudflared'
+if [[ $title =~ $tunnel ]] ||
+   ! [[ $title =~ $group || ($title =~ $versions && ${BASH_REMATCH[1]} == "${BASH_REMATCH[2]}") ]]; then
   echo "Left for a person: $title"
   exit 0
 fi

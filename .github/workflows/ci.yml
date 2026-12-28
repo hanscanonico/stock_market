@@ -109,8 +109,8 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # The server's own, so an update of it is tested. Not a service container: those pull and start before the
-      # first step, while this pull overlaps the setup steps below.
+      # The db of docker-compose.yml, so that an update of the server's is tested. Not a service container: those pull
+      # and start before the first step, while this pull overlaps the setup steps below.
       - name: Start Postgres
         run: (docker compose up --detach db > /tmp/postgres.log 2>&1 &)
         env:
