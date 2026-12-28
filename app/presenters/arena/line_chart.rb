@@ -37,8 +37,10 @@ module Arena
     # Where there is no room for more than +most+ days: every nth and the last, each with the newest value since the
     # one before, as an equal split may be priced once a week.
     def thinned(payload, most:)
-      days = payload[:labels].size
-      kept = 0.step(days - 1, days.fdiv(most).ceil).to_a | [days - 1]
+      last = payload[:labels].size - 1
+      return payload if last < most
+
+      kept = 0.step(last, last.fdiv(most - 1).ceil).to_a | [last]
       spans = [-1, *kept].each_cons(2).map { |before, day| (before + 1)..day }
       lines = payload[:datasets].map do |line|
         values = line[:data]

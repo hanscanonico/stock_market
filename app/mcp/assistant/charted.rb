@@ -5,9 +5,15 @@ module Assistant
   module Charted
     extend ActiveSupport::Concern
 
-    included { meta MCP::Apps.tool_meta(resource_uri: Chart::URI) }
+    included { meta MCP::Apps.tool_meta(resource_uri: Chart::URI, legacy: true) }
 
-    def extras = @chart && { Chart::KEY => @chart.to_h }
+    # An answer that can't be drawn is still an answer.
+    def extras
+      { Chart::KEY => @chart.to_h } if @chart&.line?
+    rescue StandardError => e
+      Server.report(e)
+      nil
+    end
 
     private
 

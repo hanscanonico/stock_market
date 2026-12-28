@@ -28,7 +28,7 @@ module Arena
     def held_label = I18n.t("arena.backtests.summary.benchmark", symbol: held_symbol)
 
     def chart_data
-      lines = tested.zip(COLORS).map { |row, color| LineChart.line(name_of(row.backtest), row.values, color: color) }
+      lines = tested.zip(names, COLORS).map { |row, name, color| LineChart.line(name, row.values, color: color) }
       lines << LineChart.held(held_label, held.values, symbol: held_symbol) if held
       LineChart.thinned(LineChart.payload(days, lines), most: MOST_POINTS)
     end
@@ -54,9 +54,12 @@ module Arena
       @days ||= @tests.flat_map { |test| test.equity.map(&:first) }.grep(first_day..last_day).uniq.sort
     end
 
-    # An assistant compares tests without a name too.
-    def name_of(test)
-      test.name || ApplicationController.helpers.arena_backtest_line(test) || test.strategy_label
+    # An assistant compares tests without a name too. Two that would say the same of themselves get their number.
+    def names
+      given = @tests.map do |test|
+        test.name || ApplicationController.helpers.arena_backtest_line(test) || test.strategy_label
+      end
+      given.each.with_index(1).map { |name, place| given.count(name) > 1 ? "#{name} (#{place})" : name }
     end
 
     # One that begins with those days keeps what its first purchases cost, an older one counts from its worth by then.

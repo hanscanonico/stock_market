@@ -21,8 +21,12 @@ in a frame that can reach nothing but the assistant. Claude shows them on the we
   page 13. The part of the protocol that it needs is a handful of messages, written out in it.
 - **The conversation's colours.** Inks, fonts and borders are the assistant's own. Each of our line colours has another for
   the dark (`Arena::LineChart::DARK_COLORS`), checked in the same way for people who are colour-blind.
-- **The answer holds data, never the page's own names**: days, amounts, colours, texts and the unit. The page draws it.
-- **Without anything to draw, the page takes no room**: a test that is still running, or a refusal.
+- **The answer holds data, never the page's own names**: days, amounts, the stake, colours, texts and the unit. The page
+  draws it, and counts each percentage from the stake: the first amount already has the costs of the first purchases.
+- **The answer says what the chart shows.** An agent's curve rolls its rounds into one another, so its answer gives that
+  result too (`over_all_rounds`), next to the one of the round under way.
+- **Without anything to draw, the page takes no room**: a test that is still running, a single day, or a refusal. A chart
+  that fails is reported, and the answer goes without it.
 
 ## Consequences
 

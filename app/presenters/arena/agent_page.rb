@@ -7,6 +7,7 @@ module Arena
     TRADES_PER_PAGE = 25
     TRACK_RECORD_ROUNDS = 12
     FIRST_PAGE = ->(scope, limit:, **) { [nil, scope.limit(limit).to_a] }
+    Curve = Data.define(:points) { include MeasuredCurve }
 
     # Public agents are visible to everyone; private agents only to their owner. +paginate+ is the controller's
     # pagy, returning [pagy, records].
@@ -40,6 +41,7 @@ module Arena
     end
 
     delegate :recipe, :settings, to: :agent
+    delegate :max_drawdown, to: :record
 
     def valued_on = @last_turn&.on
     def current_value = @standing&.value
@@ -63,9 +65,9 @@ module Arena
       benchmark_return && (current_return - benchmark_return)
     end
 
-    def max_drawdown
-      EquityCurve.max_drawdown_pct(equity)
-    end
+    # What one stake became over every round, and the S&P 500 over the same days: nil without its prices.
+    def record = Curve.new(points: equity)
+    def market = (Curve.new(points: benchmark_points) if benchmark_points.any?)
 
     def chart?
       equity.size > 1
@@ -78,11 +80,9 @@ module Arena
     end
 
     def chart_data
-      dates = LineChart.every_day(equity.map(&:first))
-      benchmark = Benchmark.live_series(dates)
-      lines = [LineChart.line(@agent.name, money(equity, dates))]
-      lines << LineChart.market(money(benchmark, dates)) if benchmark.any?
-      LineChart.payload(dates, lines)
+      lines = [LineChart.line(@agent.name, money(equity, days))]
+      lines << LineChart.market(money(benchmark_points, days)) if benchmark_points.any?
+      LineChart.payload(days, lines)
     end
 
     def chart_options
@@ -178,6 +178,9 @@ module Arena
     def equity
       @equity ||= EquityCurve.by_agent([@agent.id]).fetch(@agent.id, [])
     end
+
+    def days = @days ||= LineChart.every_day(equity.map(&:first))
+    def benchmark_points = @benchmark_points ||= Benchmark.live_series(days)
 
     def money(points, dates)
       values = points.to_h

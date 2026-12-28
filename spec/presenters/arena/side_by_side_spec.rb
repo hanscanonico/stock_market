@@ -53,7 +53,7 @@ RSpec.describe Arena::SideBySide do
   end
 
   it "draws fewer days than a screen has room for, the last one always" do
-    stub_const("Arena::SideBySide::MOST_POINTS", 2)
+    stub_const("Arena::SideBySide::MOST_POINTS", 3)
 
     expect(together.chart_data).to include(labels: %w[2024-07-01 2024-12-31 2025-03-31])
   end

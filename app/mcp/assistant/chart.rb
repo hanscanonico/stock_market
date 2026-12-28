@@ -19,13 +19,19 @@ module Assistant
       @page = page
     end
 
+    # A single day has no line.
+    def line? = data[:labels].many?
+
+    # Every line counts from the same stake, which is not its first amount: a purchase costs something on its day.
     def to_h
-      data = Arena::LineChart.thinned(@source.chart_data, most: MOST_POINTS)
-      { days: data[:labels], lines: data[:datasets].map { |line| drawn(line) }, format: format, log: logarithmic?,
-        locale: I18n.locale, by_day: I18n.t("assistant.chart.by_day"), link: link, **@texts }
+      { days: data[:labels], lines: data[:datasets].map { |line| drawn(line) }, stake: Arena::Backtest::STAKE,
+        format: format, log: logarithmic?, locale: I18n.locale, by_day: I18n.t("assistant.chart.by_day"),
+        link: link, **@texts }
     end
 
     private
+
+    def data = @data ||= Arena::LineChart.thinned(@source.chart_data, most: MOST_POINTS)
 
     def axis = @source.chart_options.dig(:scales, :y)
 

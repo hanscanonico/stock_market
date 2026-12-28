@@ -8,11 +8,17 @@
 <style>
   :root {
     color-scheme: light dark;
-    --ink: var(--color-text-primary, light-dark(#0a0a0a, #f5f5f5));
-    --muted: var(--color-text-secondary, light-dark(#5a5752, #aaa7a2));
-    --rule: var(--color-border-tertiary, light-dark(#e3dfd8, #3d3b38));
-    --paper: var(--color-background-primary, light-dark(#ffffff, #262624));
+    --ink: var(--color-text-primary, #0a0a0a);
+    --muted: var(--color-text-secondary, #5a5752);
+    --rule: var(--color-border-tertiary, #e3dfd8);
+    --paper: var(--color-background-primary, #ffffff);
     --small: var(--font-text-xs-size, 12px);
+  }
+  [data-theme="dark"] {
+    --ink: var(--color-text-primary, #f5f5f5);
+    --muted: var(--color-text-secondary, #aaa7a2);
+    --rule: var(--color-border-tertiary, #3d3b38);
+    --paper: var(--color-background-primary, #262624);
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { background: transparent; }
@@ -30,10 +36,13 @@
   svg text { fill: var(--muted); font-size: var(--small); }
   #plot { touch-action: pan-y; cursor: crosshair; }
   #plot:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  #plot path, li path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .line { --hue: var(--light); }
+  [data-theme="dark"] .line { --hue: var(--dark); }
+  path.line { stroke: var(--hue); }
   .rule { stroke: var(--rule); }
   .pointer { stroke: var(--muted); }
-  circle { stroke: var(--paper); stroke-width: 2; }
+  circle { fill: var(--hue); stroke: var(--paper); stroke-width: 2; }
   footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
   a { color: var(--ink); }
 </style>
@@ -76,8 +85,8 @@
     else send({ id: data.id, error: { code: -32601, message: "Method not found" } })
   })
 
-  function dress({ theme, styles, displayMode }) {
-    if (theme) root.style.colorScheme = theme
+  function dress({ theme = root.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"), styles, displayMode }) {
+    root.dataset.theme = root.style.colorScheme = theme
     if (displayMode) fullscreen = displayMode === "fullscreen"
     if (styles?.css?.fonts) document.querySelector("#fonts").textContent = styles.css.fonts
     for (const [name, value] of Object.entries(styles?.variables ?? {})) if (value) root.style.setProperty(name, value)
@@ -85,9 +94,11 @@
   }
 
   function show(given) {
+    main.hidden = !given
+    chart = given
+    place = undefined
     if (!given) return
 
-    chart = given
     times = chart.days.map((day) => Date.parse(day))
     root.lang = chart.locale
     title.textContent = chart.title
@@ -103,7 +114,6 @@
       row.append(key, span(line.name), span(), span())
       return row
     }))
-    main.hidden = false
     draw()
   }
 
@@ -118,12 +128,15 @@
   }
 
   function stroke(line, d) {
-    const path = svg("path", { d, "stroke-width": line.width, "stroke-dasharray": line.dashes ?? "none" })
-    path.style.stroke = hue(line)
-    return path
+    return paint(svg("path", { d, class: "line", "stroke-width": line.width, "stroke-dasharray": line.dashes ?? "none" }), line)
   }
 
-  const hue = ({ color, dark = color }) => `light-dark(${color}, ${dark})`
+  function paint(element, { color, dark = color }) {
+    element.style.setProperty("--light", color)
+    element.style.setProperty("--dark", dark)
+    return element
+  }
+
   const tall = (element) => element.getBoundingClientRect().height
   const amounts = (options) => new Intl.NumberFormat(chart.locale, { ...chart.format, currencyDisplay: "narrowSymbol", ...options })
   const calendar = (options) => new Intl.DateTimeFormat(chart.locale, { timeZone: "UTC", ...options })
@@ -185,25 +198,31 @@
     return levels.length > 1 && levels
   }
 
+  // None finer than the amounts are written.
   function roundSteps(low, high) {
-    const rough = (high - low) / TICKS, power = 10 ** Math.floor(Math.log10(rough))
+    const rough = Math.max((high - low) / TICKS, 10 ** -chart.format.maximumFractionDigits)
+    const power = 10 ** Math.floor(Math.log10(rough))
     const step = [1, 2, 5, 10].map((digit) => digit * power).find((size) => size >= rough)
     const start = Math.ceil(low / step)
     return Array.from({ length: Math.floor(high / step) - start + 1 }, (_, at) => (start + at) * step)
   }
 
-  // Every so many years, or as many days as there is room for.
+  // The first of a year or a month, or days of the chart: as many as there is room for, none twice.
   function dates() {
-    const first = times[0], last = times.at(-1), room = Math.max(2, Math.floor((scale.width - scale.left) / 80))
-    const year = new Date(first).getUTCFullYear(), years = new Date(last).getUTCFullYear() - year, every = Math.ceil(years / room)
-    const marks = years > 2
-      ? Array.from({ length: years }, (_, at) => year + at + 1).filter((each) => each % every === 0).map((each) => Date.UTC(each, 0, 1))
-      : Array.from({ length: room }, (_, at) => first + (at + 0.5) * (last - first) / room)
-    const format = calendar(years > 2 ? { year: "numeric" } : { month: "short", [last - first > 180 * DAY ? "year" : "day"]: "numeric" })
-    return marks.map((time) => text(format.format(time), scale.x(time), scale.height - 4, "middle"))
+    const room = Math.max(2, Math.floor((scale.width - scale.left) / 80))
+    const [first, last] = [times[0], times.at(-1)].map((time) => new Date(time)).map((day) => day.getUTCFullYear() * 12 + day.getUTCMonth())
+    const months = last - first, every = [1, 2, 3, 4, 6].find((size) => months / size <= room) ?? 12 * Math.ceil(months / 12 / room)
+    const [marks, format] = months < 4
+      ? [times.filter((_, at) => at % Math.ceil(times.length / room) === 0), { month: "short", day: "numeric" }]
+      : [Array.from({ length: months }, (_, at) => first + at + 1).filter((month) => month % every === 0)
+        .map((month) => Date.UTC(Math.floor(month / 12), month % 12)), { month: every < 12 ? "short" : undefined, year: "numeric" }]
+    return marks.map((time) => {
+      const x = scale.x(time), anchor = x < scale.left + 24 ? "start" : x > scale.width - 24 ? "end" : "middle"
+      return text(calendar(format).format(time), x, scale.height - 4, anchor)
+    })
   }
 
-  // The amounts on the day at +at+, or on the last one, with what each line made since its first.
+  // The amounts on the day at +at+, or on the last one, with what each line made of its stake.
   function showDay(at) {
     place = at
     const last = at ?? times.length - 1, medium = calendar({ dateStyle: "medium" }), money = amounts()
@@ -217,7 +236,7 @@
       const value = times[last] - times[newest] <= LAPSE ? line.values[newest] : undefined
       const [amount, percent] = [...list.children[index].children].slice(2)
       amount.textContent = value === undefined ? "–" : money.format(value)
-      percent.textContent = value === undefined ? "" : change.format(value / line.values.find((first) => first !== null) - 1)
+      percent.textContent = value === undefined ? "" : change.format(value / chart.stake - 1)
       if (at !== undefined && value !== undefined) pointer.append(dot(line, times[at], value))
       return `${line.name}: ${amount.textContent}`
     })
@@ -226,9 +245,7 @@
   }
 
   function dot(line, time, value) {
-    const circle = svg("circle", { cx: scale.x(time), cy: scale.y(value), r: 5 })
-    circle.style.fill = hue(line)
-    return circle
+    return paint(svg("circle", { cx: scale.x(time), cy: scale.y(value), r: 5, class: "line" }), line)
   }
 
   function follow({ clientX }) {
@@ -236,7 +253,7 @@
     showDay(times.reduce((best, time, at) => Math.abs(time - wanted) < Math.abs(times[best] - wanted) ? at : best, 0))
   }
 
-  const steps = { ArrowLeft: -1, ArrowRight: 1, PageDown: -20, PageUp: 20, Home: -Infinity, End: Infinity }
+  const steps = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -20, PageUp: 20, Home: -Infinity, End: Infinity }
 
   plot.addEventListener("pointermove", follow)
   plot.addEventListener("pointerdown", follow)
