@@ -15,7 +15,7 @@ fr:
     month_link: "Meilleures et pires performances en %{month}"
     periods:
       year_to_date: "Depuis le début de %{year}"
-      month: "30 derniers jours"
+      month: "Dernier mois"
       year: "12 derniers mois"
     compared:
       one: "%{count} action comparée."

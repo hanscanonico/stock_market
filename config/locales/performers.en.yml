@@ -15,7 +15,7 @@ en:
     month_link: "Best and worst performing stocks of %{month}"
     periods:
       year_to_date: "Since the start of %{year}"
-      month: "Past 30 days"
+      month: "Past month"
       year: "Past 12 months"
     compared:
       one: "%{count} stock compared."
