@@ -38,7 +38,7 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
   end
 
   context "with a member back after hours away" do
-    let(:watchlist_link) { find(".navbar a[href='#{watchlist_path}']") }
+    let(:watchlist_link) { find(".navbar-dropdown-menu a[href='#{watchlist_path}']") }
 
     before do
       login_as(create(:user), scope: :user)
@@ -48,6 +48,7 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
     end
 
     def hover_over_the_watchlist
+      find(".navbar-dropdown-trigger").click
       watchlist_link.hover
       eventually(be_positive) do
         page.evaluate_script("performance.getEntriesByName(arguments[0]).length", watchlist_link[:href])

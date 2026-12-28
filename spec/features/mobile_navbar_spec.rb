@@ -164,14 +164,14 @@ RSpec.describe "Mobile navbar", :js do
       visit root_path
     end
 
-    it "keeps the account menu and the watchlist link reachable", :aggregate_failures do
+    it "keeps the links and the account menu, with the watchlist, reachable", :aggregate_failures do
       expect(offscreen_navbar_controls).to be_empty
 
       menu_toggle.click
-      expect(page).to have_link(I18n.t("nav.watchlist"))
+      expect(page).to have_link(I18n.t("nav.alpha_arena"))
 
       find(".navbar-dropdown-trigger").click
-      expect(page).to have_link(I18n.t("nav.account"))
+      expect(page).to have_link(I18n.t("watchlist.title")).and have_link(I18n.t("nav.account"))
       expect(offscreen_navbar_controls).to be_empty
     end
   end
@@ -218,7 +218,7 @@ RSpec.describe "Mobile navbar", :js do
     it "fits every link on one row", :aggregate_failures do
       expect(viewport_width).to eq(769)
       expect(layout_width).to eq(content_width)
-      expect(page).to have_link(I18n.t("nav.watchlist"))
+      expect(page).to have_link(I18n.t("nav.alpha_arena"))
       expect(page).to have_no_css("button[aria-controls='navbar-links']")
       expect(offscreen_navbar_controls).to be_empty
     end

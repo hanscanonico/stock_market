@@ -7,6 +7,14 @@
     <span id="watchlist_done" role="status"><%= render "watchlists/done", count: 0 %></span>
   <% end %>
 </div>
+<div class="list-controls">
+  <%= render "shared/category_pills",
+             categories: Asset::CATEGORIES,
+             selected_category: "watchlist",
+             url_helper: ->(category) { category_list_path(category) },
+             turbo_frame: "_top",
+             watchlist: true %>
+</div>
 <% unless page.started? %>
   <p><%= t("watchlist.ideas") %></p>
 <% end %>
