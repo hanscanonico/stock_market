@@ -30,6 +30,7 @@
 }
 
 .pair-score-symbol { font-weight: var(--font-weight-semibold); }
+.pair-score-name { color: var(--ink-muted); }
 
 .pair-score:hover .pair-score-symbol { color: var(--accent); }
 
@@ -37,10 +38,9 @@
 @media (max-width: 18em) {
   .pair-score-side { grid-template-columns: minmax(0, 1fr) auto; }
 
-  .pair-score-side .truncate {
+  .pair-score-name {
     grid-row: 2;
     grid-column: 1 / -1;
-    white-space: normal;
   }
 }
 

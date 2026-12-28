@@ -422,7 +422,7 @@ RSpec.describe "Indicator Alerts", :js do
 
       expect(page).to have_no_css(".alert-row .badge")
 
-      click_button I18n.t("alerts.actions.pause")
+      within(".alert-row") { click_button I18n.t("alerts.actions.pause") }
       expect(page).to have_css(".alert-row .badge", text: "Paused")
       expect(page).to have_text("On Dec 21, 2026: RSI (14) at 100")
 
@@ -440,7 +440,7 @@ RSpec.describe "Indicator Alerts", :js do
       it "keeps the focus after a pause, and on what replaces a deleted alert", :aggregate_failures do
         visit indicator_alerts_path
 
-        find_button("Pause").send_keys(:enter)
+        within("#indicator_alert_#{alert.id}") { find_button("Pause").send_keys(:enter) }
         expect(page).to have_css("#indicator_alert_#{alert.id} button:focus", text: "Resume")
 
         accept_confirm { within("#indicator_alert_#{alert.id}") { find_button("Delete").send_keys(:enter) } }
@@ -455,7 +455,7 @@ RSpec.describe "Indicator Alerts", :js do
 
       it "starts at the top of the list again after the Back button", :aggregate_failures do
         visit indicator_alerts_path
-        find_button("Pause").send_keys(:enter)
+        within("#indicator_alert_#{alert.id}") { find_button("Pause").send_keys(:enter) }
         expect(page).to have_css("button:focus", text: "Resume")
         click_link "New indicator alert"
         expect(page).to have_current_path(new_indicator_alert_path)

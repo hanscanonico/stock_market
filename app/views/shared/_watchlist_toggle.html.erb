@@ -9,7 +9,7 @@
                   params: { symbol: asset.symbol },
                   class: "watchlist-toggle active",
                   title: t("watchlist.remove"),
-                  aria: { label: t("watchlist.remove") },
+                  aria: { label: "#{t('watchlist.remove')}, #{asset.common_name}" },
                   autofocus: local_assigns[:autofocus],
                   data: { turbo_frame: frame_id } do %>
       ★
@@ -19,7 +19,7 @@
                   params: { symbol: asset.symbol },
                   class: "watchlist-toggle",
                   title: t("watchlist.add"),
-                  aria: { label: t("watchlist.add") },
+                  aria: { label: "#{t('watchlist.add')}, #{asset.common_name}" },
                   autofocus: local_assigns[:autofocus],
                   data: { turbo_frame: frame_id } do %>
       ☆

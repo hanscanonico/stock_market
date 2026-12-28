@@ -30,7 +30,7 @@
           <% popular.sides.each do |side| %>
             <span class="pair-score-side">
               <span class="pair-score-symbol"><%= side.symbol %></span>
-              <span class="text-muted truncate"><%= side.name %></span>
+              <span class="pair-score-name"><%= side.name %></span>
               <span class="mono"><%= coloured_return(side.returns[:year]) %></span>
             </span>
           <% end %>
