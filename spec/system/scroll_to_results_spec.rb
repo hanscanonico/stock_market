@@ -108,7 +108,7 @@ RSpec.describe "Scrolling to results", :js do
     before do
       emulate_width(390)
       bitcoin = create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
-      seed_asset_values(bitcoin, Array.new(48) { |i| Date.new(2020, 5, 11) >> i }) { { close: 100.0 } }
+      seed_asset_values(bitcoin, (Date.new(2020, 5, 11)..Date.current).step(28).to_a | [Date.current]) { { close: 100.0 } }
       visit article_path("bitcoin-halving")
       wait_for_turbo { within(".article-plan") { click_button "Calculate" } }
     end

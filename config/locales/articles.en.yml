@@ -77,7 +77,10 @@ en:
       plan:
         title: "What %{plan} since %{month} is worth"
         invested: "for %{amount} invested"
-        note_html: "At the close of %{date}, before fees and taxes."
+        note_html: "At the close of %{close}, before fees and taxes."
+        close_html: "%{date} for %{name}"
+        and_close: " and of "
+        two_currencies: "Each amount is in its own currency, without exchange-rate changes."
         without_dividends: "Dividends are left out for %{names}."
         try: "Try your own"
       yearly_purchases:
