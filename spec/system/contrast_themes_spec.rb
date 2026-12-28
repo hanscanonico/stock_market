@@ -171,6 +171,20 @@ RSpec.describe "A contrast theme of the system", :js do
     expect(style(ring, "backgroundColor", "::before")).not_to eq(system_color("CanvasText"))
   end
 
+  it "keeps in the legend of a small chart the colours and the dashes of its lines", :aggregate_failures do
+    seed_asset_values(create(:etf, symbol: "SPY"), dates) { |_, i| { open: 100 + i, close: 100 + i, high: 101 + i, low: 99 + i } }
+    choose_contrast("dark")
+    visit "/overnight-returns"
+    keys = all(".growth-chart .small-chart-legend > span").drop(1)
+    lines = all(".growth-chart path").to_a
+
+    colors = keys.map { |key| style(key, "borderTopColor", "::before") }
+    expect(colors).to eq(lines.map { |line| style(line, "stroke") })
+    expect(colors.uniq.size).to eq(3)
+    expect(keys.map { |key| style(key, "borderTopStyle", "::before") }).to eq(%w[solid dashed solid])
+    expect(lines.map { |line| style(line, "strokeDasharray") == "none" }).to eq([true, false, true])
+  end
+
   it "follows a contrast theme switched on, changed and switched off while the page is open", :aggregate_failures do
     visit about_path
     { %w[active dark] => true, %w[active light] => false, %w[none dark] => false }.each do |(contrast, scheme), dark|

@@ -1,14 +1,13 @@
 # frozen_string_literal: true
 
 module OvernightReturnsHelper
-  STAKE = 100
   DAY_TRADING_STUDY = "https://ideas.repec.org/p/fgv/eesptd/525.html"
 
   def growth_percent(growth) = (growth - 1) * 100
 
   def day_trading_text(market)
     amounts = { stake: 1, session: market.total.session, after_costs: market.session_after_costs }
-              .transform_values { |growth| article_money(growth * STAKE, market.currency) }
+              .transform_values { |growth| article_money(growth * OvernightReturns::IndexPage::STAKE, market.currency) }
     t("overnight_returns.day_trading.market_html", name: market.name, date: l(market.first_date, format: :session),
                                                    cost: order_cost, **amounts)
   end
@@ -29,8 +28,15 @@ module OvernightReturnsHelper
   def split_total_text(market)
     total = market.total
     amounts = { stake: 1, night: total.night, session: total.session, whole: total.whole }
-              .transform_values { |growth| article_money(growth * STAKE, market.currency) }
+              .transform_values { |growth| article_money(growth * OvernightReturns::IndexPage::STAKE, market.currency) }
     t("overnight_returns.total_html", date: l(market.first_date, format: :session), **amounts)
+  end
+
+  def overnight_chart_words(market)
+    stake = article_money(OvernightReturns::IndexPage::STAKE, market.currency)
+    { title: growth_chart_title(stake),
+      label: t("overnight_returns.chart.label", name: market.name, stake: stake),
+      names: %w[night session whole].map { |part| t("overnight_returns.chart.#{part}") } }
   end
 
   def rising_shares_text(market)

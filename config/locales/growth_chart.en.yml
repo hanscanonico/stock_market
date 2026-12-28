@@ -1,0 +1,5 @@
+en:
+  growth_chart:
+    title_html: "What %{amount} became (%{scale})"
+    log_scale: "log scale"
+    scale: "The charts have a logarithmic scale: a rise of 10% has the same height anywhere on them, whatever the amount. The darker line across marks the sum at the start: below it, money was lost."

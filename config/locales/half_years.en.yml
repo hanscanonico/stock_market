@@ -15,6 +15,9 @@ en:
     halves_table: "%{name}: the two halves of the year"
     rises: "%{rises} of %{total}"
     all_year: "%{amount} kept in the index all year round, from the end of %{from} to the end of %{to}, became %{grown}."
+    chart:
+      label: "%{name}: what %{amount} became, invested from November to April, from May to October and all year round"
+      all_year: "All year round"
     years_title: "Every year"
     years_table: "%{name}: change from May to October and from November to April, year by year"
     columns:

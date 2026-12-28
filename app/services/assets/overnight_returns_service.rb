@@ -10,7 +10,8 @@ module Assets
       def whole = night * session
       def night_ahead? = night > session
     end
-    Result = Data.define(:first_date, :last_date, :days, :total, :years, :rising_nights, :rising_sessions)
+    # +months+ gives what 1 had become by the last session of each, from the first close on.
+    Result = Data.define(:first_date, :last_date, :days, :total, :years, :months, :rising_nights, :rising_sessions)
 
     def initialize(symbol:, from: nil)
       @symbol = symbol
@@ -32,7 +33,8 @@ module Assets
       days = split(closes, opens)
       Result.new(first_date: closes.first.first, last_date: closes.last.first,
                  days: days.size, total: compound(days.values),
-                 years: days.group_by { |date, _| date.year }.transform_values { |year| compound(year.map(&:last)) },
+                 years: grown_in_each_year(days),
+                 months: [[closes.first.first, compound([])], *grown_by_month(days)],
                  rising_nights: share(days.values, &:night), rising_sessions: share(days.values, &:session))
     end
 
@@ -44,7 +46,19 @@ module Assets
       end
     end
 
-    def compound(days) = Growth.new(night: days.map(&:night).inject(:*), session: days.map(&:session).inject(:*))
+    def grown_in_each_year(days)
+      days.group_by { |date, _| date.year }.transform_values { |year| compound(year.map(&:last)) }
+    end
+
+    def grown_by_month(days)
+      grown = compound([])
+      days.group_by { |date, _| date.beginning_of_month }.values.map do |month|
+        grown = compound([grown, *month.map(&:last)])
+        [month.last.first, grown]
+      end
+    end
+
+    def compound(days) = Growth.new(night: days.map(&:night).inject(1, :*), session: days.map(&:session).inject(1, :*))
     def share(days, &) = days.map(&).count { |growth| growth > 1 }.fdiv(days.size) * 100
   end
 end

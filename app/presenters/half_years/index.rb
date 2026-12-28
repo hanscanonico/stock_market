@@ -13,6 +13,16 @@ module HalfYears
     def ended = complete.last.last_month
     def grown_all_year(amount) = amount * complete.last.close / complete.first.before
 
+    # What +amount+ became by the end of each half: from November to April only, from May to October only, and all year.
+    def chart(amount)
+      grown = Assets::CalendarMonthsService::HALVES.values.index_with(1.0)
+      rows = complete.map do |half|
+        grown[half.last_month.month] *= 1 + (half.change / 100)
+        [half.last_month.end_of_month, [*grown.values, grown.values.inject(:*)].map { it * amount }]
+      end
+      Charts::Growth.new([[started.end_of_month, [amount] * 3], *rows])
+    end
+
     # Newest first, by the year of the summer; the winter is the one that follows it.
     def years
       by_year = result.halves.group_by { |half| (half.last_month << 6).year }

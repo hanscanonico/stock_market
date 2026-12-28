@@ -6,6 +6,7 @@ module OvernightReturns
     CAC40_FROM = Date.new(2001, 12, 28)
 
     ORDER_COST_PERCENT = 0.01
+    STAKE = 100
 
     Market = Data.define(:name, :symbol, :currency, :result) do
       delegate :first_date, :last_date, :days, :total, :rising_nights, :rising_sessions, to: :result
@@ -15,6 +16,14 @@ module OvernightReturns
       def recent_years = result.years.except(first_date.year).sort.reverse
       def full_years = recent_years.to_h.except(last_date.year).values
       def night_years = full_years.count(&:night_ahead?)
+
+      # What STAKE became overnight, in session and all the time.
+      def chart
+        Charts::Growth.new(result.months.map do |date, grown|
+          [date, [grown.night, grown.session, grown.whole].map { it * STAKE }]
+        end)
+      end
+
       def session_after_costs = total.session * ((1 - (ORDER_COST_PERCENT / 100))**(days * 2))
     end
 

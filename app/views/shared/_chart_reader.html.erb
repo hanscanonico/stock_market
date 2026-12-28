@@ -4,6 +4,6 @@
   <%= yield %>
   <span class="chart-reader-mark" data-chart-reading-target="mark"></span>
   <input type="range" class="chart-reader-slider" min="0" max="<%= readings.size - 1 %>" value="<%= readings.size - 1 %>"
-         aria-label="<%= label %>" aria-valuetext="<%= readings.last.last %>" data-chart-reading-target="slider"
+         aria-label="<%= label %>" aria-valuetext="<%= Array(readings.last.last).join(" · ") %>" data-chart-reading-target="slider"
          data-action="focus->chart-reading#slide input->chart-reading#slide blur->chart-reading#clear">
 </div>

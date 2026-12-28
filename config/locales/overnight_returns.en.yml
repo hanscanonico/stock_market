@@ -18,6 +18,11 @@ en:
     total_html: "Since %{date}, %{stake} invested only overnight has become <strong>%{night}</strong>, and %{stake} invested only during the session <strong>%{session}</strong>. Invested all the time: %{whole}."
     night_years: "The night did better than the session in %{ahead} of %{total} full years."
     rising: "%{nights} of nights and %{sessions} of sessions ended higher."
+    chart:
+      label: "%{name}: what %{stake} became overnight, during the session and all the time"
+      night: "Overnight"
+      session: "During the session"
+      whole: "All the time"
     table: "%{name}: overnight and session returns by year"
     columns:
       year: "Year"

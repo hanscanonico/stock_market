@@ -29,7 +29,7 @@
   gap: 0 var(--space-4);
 }
 
-.small-chart.is-read .small-chart-keys > .small-chart-legend {
+.small-chart.is-read .small-chart-legend:has(+ .chart-reading) {
   display: flex;
   visibility: hidden;
 }

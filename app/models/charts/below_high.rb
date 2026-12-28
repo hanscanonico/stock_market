@@ -6,12 +6,12 @@ module Charts
     SIZE = 100.0
     MOST_STEPS = 5
     MOST_READINGS = 200
-    MOST_YEARS = 7
-    YEAR_STEPS = [1, 2, 5, 10, 20].freeze
 
     Point = Data.define(:date, :fall, :across, :down)
 
     attr_reader :threshold
+
+    delegate :years, to: :axis
 
     # [[date, % from the high]], the oldest first. +threshold+ is a fall drawn across the box.
     def initialize(falls, threshold:)
@@ -21,7 +21,7 @@ module Charts
 
     def points
       @points ||= @falls.map do |date, fall|
-        Point.new(date: date, fall: fall, across: across(date), down: scale.height_of(fall))
+        Point.new(date: date, fall: fall, across: axis.across(date), down: scale.height_of(fall))
       end
     end
 
@@ -43,17 +43,9 @@ module Charts
       end
     end
 
-    def years
-      span = (dates.first.year + 1)..dates.last.year
-      step = YEAR_STEPS.find { |years| span.count <= years * MOST_YEARS } || YEAR_STEPS.last
-      span.select { |year| (year % step).zero? }.map { |year| [year, across(Date.new(year))] }
-    end
-
     private
 
-    def dates = @dates ||= @falls.map(&:first)
-    def across(date) = ((date - dates.first) * SIZE / [dates.last - dates.first, 1].max).to_f.round(1)
-
+    def axis = @axis ||= TimeAxis.new(@falls.first.first, @falls.last.first)
     def scale = @scale ||= Scale.new([0, @threshold, *@falls.map(&:last)].map(&:to_f), least: 0, height: SIZE)
   end
 end

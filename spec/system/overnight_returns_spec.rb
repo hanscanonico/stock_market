@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Overnight and session returns" do
+  include UnderTheNavbar
+
   # Each year has one night and one session that move, in percent, among days that don't.
   def seed(symbol, factory = :etf, **years)
     close = 100.0
@@ -23,6 +25,7 @@ RSpec.describe "Overnight and session returns" do
   end
 
   def summaries = all("h2 + ul:not(.see-also-links)").map { |list| list.all("li").map { |item| item.text.squish } }
+  def legend = first(".growth-chart .small-chart-legend").all("[data-chart-reading-target]").map(&:text)
 
   context "without JavaScript" do
     before { driven_by(:rack_test) }
@@ -79,16 +82,42 @@ RSpec.describe "Overnight and session returns" do
     end
   end
 
+  it "draws what a sum became, and says it month by month in the legend", :aggregate_failures, :js do
+    seed("SPY", 2024 => [10, -20], 2025 => [50, 0])
+    accept_cookie_consent
+    visit "/overnight-returns"
+    slider = first(".growth-chart .chart-reader-slider", visible: :all)
+
+    expect(legend).to eq(["Dec 2025", "Overnight $165", "During the session $80", "All the time $132"])
+    slider.send_keys(:home)
+    expect(legend).to eq(["Jan 2, 2024", "Overnight $100", "During the session $100", "All the time $100"])
+    slider.send_keys(:right)
+    expect(slider["aria-valuetext"]).to eq("Jan 2024 · Overnight $110 · During the session $80 · All the time $88")
+    first(".growth-chart svg").hover
+    expect(legend.first).to eq("Dec 2024")
+    find("h1").hover
+    expect(legend.first).to eq("Dec 2025")
+  end
+
   context "on a 320 px screen", :js do
     before { accept_cookie_consent }
     after { clear_emulated_width }
+
+    it "leads from the title of a chart to what its scale means, under the bar at the top" do
+      seed("SPY", 2024 => [10, -20], 2025 => [50, 0])
+      emulate_width(320)
+      visit "/overnight-returns"
+      click_link "log scale"
+
+      expect(space_under_the_bar("document.getElementById('log_scale')")).to be_between(0, 20)
+    end
 
     it "shows whole tables", :aggregate_failures do
       seed("SPY", 2024 => [45, -55], 2025 => [93, 28], 2026 => [44, -55])
       emulate_width(320)
       visit "/fr/overnight-returns"
 
-      expect(page).to have_css(".period-table-container")
+      expect(page).to have_css(".period-table-container").and have_css(".growth-chart")
       wide = "[...document.querySelectorAll('html, .period-table-container')].filter((e) => e.scrollWidth > e.clientWidth).length"
       expect(page.evaluate_script(wide)).to eq(0)
     end

@@ -38,6 +38,17 @@ RSpec.describe "Sell in May" do
       expect(tables.third.last).to eq("November to April | 0 of 2 | −15.0% | €7,200")
       expect(page).to have_text("$10,000 kept in the index all year round, from the end of October 2022 to the end of October 2024, " \
                                 "became $13,794.")
+      expect(small_chart).to eq(
+        label: "S&P 500: what $10,000 became, invested from November to April, from May to October and all year round",
+        legend: ["Oct 2024", "November to April $13,200", "May to October $10,450", "All year round $13,794"],
+        scale: ["$10,000"], names: %w[2023 2024],
+        readings: [["Oct 31, 2022", "November to April $10,000", "May to October $10,000", "All year round $10,000"],
+                   ["Apr 2023", "November to April $11,000", "May to October $10,000", "All year round $11,000"],
+                   ["Oct 2023", "November to April $11,000", "May to October $9,500", "All year round $10,450"],
+                   ["Apr 2024", "November to April $13,200", "May to October $9,500", "All year round $12,540"],
+                   ["Oct 2024", "November to April $13,200", "May to October $10,450", "All year round $13,794"]]
+      )
+      expect(page).to have_link("log scale", href: "#log_scale").and have_css("p#log_scale", text: "logarithmic scale")
       expect(page).to have_text("* Up to the close of Jan 15, 2025.", count: 2)
       expect(page.text.index("on Saturdays")).to be < page.text.index("French companies pay")
       expect(page).to have_no_text("Over the last 20 years")

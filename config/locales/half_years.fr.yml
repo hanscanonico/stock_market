@@ -15,6 +15,9 @@ fr:
     halves_table: "%{name} : les deux moitiés de l'année"
     rises: "%{rises} sur %{total}"
     all_year: "%{amount} laissés dans l'indice toute l'année, de fin %{from} à fin %{to}, sont devenus %{grown}."
+    chart:
+      label: "%{name} : ce que %{amount} sont devenus, investis de novembre à avril, de mai à octobre et toute l'année"
+      all_year: "Toute l'année"
     years_title: "Chaque année"
     years_table: "%{name} : variation de mai à octobre et de novembre à avril, année par année"
     columns:
