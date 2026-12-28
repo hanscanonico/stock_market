@@ -90,4 +90,32 @@ RSpec.describe LiveQuotes::Quote do
       expect(quote(at: closing + 1.day).local_time).to eq(closing + 1.day)
     end
   end
+
+  describe "#session_date" do
+    let(:today) { Date.new(2026, 12, 23) }
+
+    it "is the day of the price", :aggregate_failures do
+      expect([opening, closing - 1.minute, closing, closing + 75.minutes].map { |at| quote(at: at).session_date }).to all(eq(today))
+    end
+
+    it "is Monday for a price of a Sunday evening, the start of Monday's session" do
+      sunday = live_quote("GC=F", at: Time.utc(2026, 12, 27, 23), opens_at: Time.utc(2026, 12, 27, 23), closes_at: Time.utc(2026, 12, 29, 5))
+
+      expect(sunday.session_date).to eq(Date.new(2026, 12, 28))
+    end
+
+    it "keeps the day of a price that comes with the hours of another session", :aggregate_failures do
+      expect(quote(at: closing - 1.day).session_date).to eq(today - 1)
+      expect(quote(at: closing + 1.day).session_date).to eq(today + 1)
+    end
+
+    it "follows a coin over midnight", :aggregate_failures do
+      midnight = Time.utc(2026, 12, 24)
+      dates = [midnight - 1.second, midnight].map do |at|
+        live_quote("BTC-USD", at: at, zone: "UTC", opens_at: midnight - 1.day, closes_at: midnight).session_date
+      end
+
+      expect(dates).to eq([today, today + 1])
+    end
+  end
 end

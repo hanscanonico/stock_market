@@ -108,6 +108,23 @@ RSpec.describe CheckSessionAlertsJob do
     end
   end
 
+  it "announces once what gold crosses on a Sunday evening and is still past on Monday", :aggregate_failures do
+    gold = create(:commodity, symbol: "GC=F", currency: "USD")
+    seed_asset_values(gold, Array.new(40) { |i| Date.new(2026, 11, 2) + i }.select(&:on_weekday?)) { { close: 100 } }
+    alert = crossing(asset: gold)
+    check = lambda do |time, opening|
+      travel_to(time)
+      publish(live_quote("GC=F", price: 120.0, opens_at: opening, closes_at: Time.utc(2026, 12, 15, 5)))
+      described_class.perform_now
+    end
+
+    expect { check.call(Time.utc(2026, 12, 13, 23, 30), Time.utc(2026, 12, 13, 23)) }
+      .to have_enqueued_mail(IndicatorAlertMailer, :triggered).once
+    expect { check.call(Time.utc(2026, 12, 14, 23, 35), Time.utc(2026, 12, 14, 5)) }
+      .not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+    expect(alert.reload.last_triggered_bar_on).to eq(Date.new(2026, 12, 14))
+  end
+
   it "leaves the others to the daily closes", :aggregate_failures do
     crossing(during_session: false)
     crossing(active: false)

@@ -4,6 +4,8 @@ module PriceSources
   # What the source says of one symbol's current session, turned into our units and times.
   class YahooQuoteAnswer
     NEW_YORK = ActiveSupport::TimeZone["America/New_York"]
+    # The hour of New York when Monday's session starts, on Sunday.
+    WEEK_OPENINGS = { "CURRENCY" => 17, "FUTURE" => 18 }.freeze
     # [month, day] of the sessions that end early each year, and when. The source gives them their usual end, but knows
     # those of London, New York and Hong Kong.
     EVES = [[12, 24], [12, 31]].freeze
@@ -21,7 +23,6 @@ module PriceSources
     end
 
     def quote(symbol)
-      zone = ActiveSupport::TimeZone[@meta[:exchangeTimezoneName].to_s]
       return unless zone && prices.values.all? { |price| price&.positive? } && times.values.all?
 
       LiveQuotes::Quote.new(symbol: symbol, zone: zone.name, fetched_at: @now, points: points, extended: extended,
@@ -33,6 +34,8 @@ module PriceSources
     def week(symbol) = LiveQuotes::Week.new(symbol: symbol, points: trades, fetched_at: @now)
 
     private
+
+    def zone = ActiveSupport::TimeZone[@meta[:exchangeTimezoneName].to_s]
 
     def prices
       { price: in_units(@meta[:regularMarketPrice]), previous_close: in_units(previous_close) }
@@ -54,7 +57,7 @@ module PriceSources
     # A price stamped ahead of our clock would hold off every later one.
     def times
       opening, ending = session_bounds
-      ending = closing(opening, ending) if opening && ending
+      opening, ending = session_hours(opening, ending) if opening && ending
       { at: @meta[:regularMarketTime]&.clamp(..@now.to_i),
         opens_at: opening, closes_at: ending }.transform_values { it && Time.zone.at(it) }
     end
@@ -67,6 +70,20 @@ module PriceSources
       session&.values_at(:start, :end)
     end
 
+    # On Sunday evenings the source still gives currencies the hours of Friday, and futures those of Sunday.
+    def session_hours(opening, ending)
+      sunday = sunday_opening_after(opening)
+      reached = sunday && [ending, @meta[:regularMarketTime].to_i].max >= sunday.to_i
+      return [opening, closing(opening, ending)] unless reached
+
+      [sunday, sunday.in_time_zone(zone).midnight + 2.days]
+    end
+
+    def sunday_opening_after(opening)
+      hour = WEEK_OPENINGS[@meta[:instrumentType]]
+      zone.at(opening).to_date.end_of_week.in_time_zone(NEW_YORK).change(hour: hour) if hour
+    end
+
     # Coins, currencies and futures have sessions said to end at 23:59.
     def closing(opening, ending)
       ending += 60 if ending % 3600 == 59 * 60
@@ -77,7 +94,7 @@ module PriceSources
       days, time = EARLY_CLOSES[@meta[:exchangeTimezoneName]]
       return unless days
 
-      midnight = ActiveSupport::TimeZone[@meta[:exchangeTimezoneName]].at(opening).midnight
+      midnight = zone.at(opening).midnight
       (midnight + time).to_i if days.include?([midnight.month, midnight.day])
     end
 

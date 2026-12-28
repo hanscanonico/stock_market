@@ -239,6 +239,18 @@ RSpec.describe PriceAlerts::CheckService do
     end
   end
 
+  it "leaves out the close that the source dates a currency on Sundays, for an alert set that evening", :aggregate_failures do
+    pound = create(:foreign_exchange, symbol: "GBPUSD=X", current_price: 1.2796, current_price_date: Date.new(2026, 12, 27))
+    travel_to(Time.utc(2026, 12, 27, 23, 20))
+    evening = live_quote("GBPUSD=X", price: 1.2787, zone: "Europe/London", closes_at: Time.utc(2026, 12, 29))
+    alert = build(:price_alert, asset: pound, price: 1.2796)
+    alert.arm(LiveQuotes::InstrumentPrice.new(asset: pound, quote: evening))
+    alert.save!
+
+    expect(alert.closes_from).to eq(Date.new(2026, 12, 28))
+    expect(described_class.call).to be_empty
+  end
+
   it "doesn't set an alert off at a price it read before the alert changed", :aggregate_failures do
     alert = alert_on(apple, 110)
     source_gives(live_quote("AAPL", price: 112.0, at: 1.minute.ago))

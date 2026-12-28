@@ -37,7 +37,7 @@ module LiveQuotes
     def in(currency) = dup.tap { |price| price.chosen_currency = currency }
 
     # Once the nightly sync has stored the session, the daily close says as much.
-    def quoted? = @quote.present? && (asset.current_price_date.nil? || local_time.to_date > asset.current_price_date)
+    def quoted? = @quote.present? && (asset.current_price_date.nil? || @quote.session_date > asset.current_price_date)
 
     def without_quote? = @quote.nil?
 
@@ -50,10 +50,16 @@ module LiveQuotes
 
     # The trades around the session count, where the page shows them.
     def still_trading? = moving? || (@extended_hours && @quote.present? && @quote.extended_trading?(@now))
-    def today? = @quote.present? && date == @now.in_time_zone(zone).to_date
+    def today? = @quote.present? && traded_on == @now.in_time_zone(zone).to_date
     def closes_within?(time) = moving? && @quote.closes_at.between?(@now, @now + time)
-    def date = quoted? ? local_time.to_date : asset.current_price_date
+
+    # The day whose close the price counts in: Monday for a Sunday evening's trade of a currency or a future.
+    def date = quoted? ? @quote.session_date : asset.current_price_date
+    def traded_on = quoted? ? local_time.to_date : date
     def closed_on = (date unless moving?)
+
+    # On Sunday evenings the source still draws a currency's Friday, and counts its change from the close before.
+    def still_on_friday? = asset.category == "foreign_exchange" && traded_on != date
 
     def converted
       return @converted if defined?(@converted)
@@ -126,7 +132,7 @@ module LiveQuotes
       return false if chart || asset.retired?
       return true if period == :week
 
-      @quote&.drawn_at.nil? ? Board.expected?(asset.symbol) : @quote.just_opened?(@now)
+      @quote&.drawn_at.nil? ? Board.expected?(asset.symbol) : @quote.just_opened?(@now) && !still_on_friday?
     end
 
     # Those of the session, once they can't be the last one's any more. The source starts those of currencies, futures
@@ -225,7 +231,7 @@ module LiveQuotes
     end
 
     # The daily close takes over from the price once it is stored, and its session's chart stays.
-    def same_session? = quoted? || (@quote.present? && local_time.to_date == asset.current_price_date)
+    def same_session? = quoted? || (@quote.present? && @quote.session_date == asset.current_price_date)
 
     def until_the_opening
       wait = (@quote.opens_at - @now).ceil

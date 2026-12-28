@@ -69,6 +69,20 @@ RSpec.describe Watchlists::BigMovesService do
     expect(described_class.call).to be_empty
   end
 
+  it "waits for Monday to tell a currency's move, as the source counts Friday's in on Sunday evenings", :aggregate_failures do
+    gold = watch("GC=F", type: :commodity)
+    euro = watch("EURUSD=X", type: :foreign_exchange, moved_on: Date.new(2026, 12, 25))
+    quoted = lambda do |time, opening|
+      travel_to(time)
+      hours = { price: 106.0, opens_at: opening, closes_at: Time.utc(2026, 12, 29) }
+      source_gives(live_quote("GC=F", **hours), live_quote("EURUSD=X", zone: "Europe/London", **hours))
+      described_class.call.keys
+    end
+
+    expect(quoted.call(Time.utc(2026, 12, 27, 23, 30), Time.utc(2026, 12, 27, 23))).to eq([gold])
+    expect(quoted.call(Time.utc(2026, 12, 28, 0, 5), Time.utc(2026, 12, 28))).to eq([gold, euro])
+  end
+
   it "asks for nothing without a user who wants these emails" do
     watch("AAPL", by: create(:user))
     described_class.call

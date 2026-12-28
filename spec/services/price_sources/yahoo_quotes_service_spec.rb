@@ -358,6 +358,56 @@ RSpec.describe PriceSources::YahooQuotesService do
     end
   end
 
+  # As the source answered on December 27, 2026: currencies had Friday's hours until midnight in London, gold all of Sunday.
+  describe "a Sunday" do
+    def quoted(symbol, last:, now: last + 5.seconds, session: [2026, 12, 25])
+      type, zone = symbol == "GC=F" ? ["FUTURE", "America/New_York"] : ["CURRENCY", "Europe/London"]
+      opening = ActiveSupport::TimeZone[zone].local(*session)
+      travel_to now
+      answer(symbol => meta.merge("instrumentType" => type, "exchangeTimezoneName" => zone, "regularMarketTime" => last.to_i,
+                                  "currentTradingPeriod" => { "regular" => { "start" => opening.to_i, "end" => opening.to_i + 86_340 } }))
+      quotes(symbol).sole
+    end
+
+    {
+      "a currency" => ["EURUSD=X", [2026, 12, 25], Time.utc(2026, 12, 27, 22), Time.utc(2026, 12, 29)],
+      "a currency in summer" => ["EURUSD=X", [2026, 6, 12], Time.utc(2026, 6, 14, 21), Time.utc(2026, 6, 15, 23)],
+      "a currency on the day New York changes its clocks" =>
+        ["EURUSD=X", [2026, 3, 6], Time.utc(2026, 3, 8, 21), Time.utc(2026, 3, 10)],
+      "a currency on the day London changes its clocks" =>
+        ["EURUSD=X", [2026, 3, 27], Time.utc(2026, 3, 29, 21), Time.utc(2026, 3, 30, 23)],
+      "gold" => ["GC=F", [2026, 12, 27], Time.utc(2026, 12, 27, 23), Time.utc(2026, 12, 29, 5)],
+      "gold in summer" => ["GC=F", [2026, 6, 14], Time.utc(2026, 6, 14, 22), Time.utc(2026, 6, 16, 4)]
+    }.each do |instrument, (symbol, session, opening, closing)|
+      it "starts Monday's session in the evening for #{instrument}", :aggregate_failures do
+        first = quoted(symbol, last: opening, session: session)
+
+        expect(first).to have_attributes(opens_at: opening, closes_at: closing)
+        expect(first.status(Time.current)).to eq(:live)
+      end
+    end
+
+    it "leaves a currency the hours the source gives from Monday on" do
+      euro = quoted("EURUSD=X", last: Time.utc(2026, 12, 28, 10), session: [2026, 12, 28])
+
+      expect(euro).to have_attributes(opens_at: Time.utc(2026, 12, 28), closes_at: Time.utc(2026, 12, 29))
+    end
+
+    it "keeps a currency closed until its first price", :aggregate_failures do
+      euro = quoted("EURUSD=X", last: Time.utc(2026, 12, 25, 22, 29, 32), now: Time.utc(2026, 12, 27, 22, 0, 5))
+
+      expect(euro.closes_at).to eq(Time.utc(2026, 12, 25, 22, 30))
+      expect(euro).not_to be_trading(Time.current)
+    end
+
+    it "keeps gold closed until 6 p.m. in New York", :aggregate_failures do
+      gold = quoted("GC=F", last: Time.utc(2026, 12, 25, 21, 59, 59), now: Time.utc(2026, 12, 27, 17), session: [2026, 12, 27])
+
+      expect(gold).not_to be_trading(Time.utc(2026, 12, 27, 22, 59))
+      expect(gold.status(Time.utc(2026, 12, 27, 23, 1))).to eq(:closed)
+    end
+  end
+
   it "turns pence into pounds" do
     answer("SHEL.L" => meta.merge("currency" => "GBp", "regularMarketPrice" => 2754.5, "chartPreviousClose" => 2700.0))
 

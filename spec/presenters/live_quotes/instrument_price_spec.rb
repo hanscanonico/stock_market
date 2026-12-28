@@ -32,6 +32,37 @@ RSpec.describe LiveQuotes::InstrumentPrice do
     end
   end
 
+  context "with a price of a Sunday evening" do
+    before { travel_to(Time.utc(2026, 12, 27, 23, 20)) }
+
+    def sunday_price(category, last_close: Date.new(2026, 12, 25), **)
+      asset = create(category, current_price: 1.2796, current_price_date: last_close)
+      quote = live_quote(asset.symbol, price: 1.2787, at: 1.minute.ago, closes_at: Time.utc(2026, 12, 29), **)
+      described_class.new(asset: asset, quote: quote)
+    end
+
+    def currency_price(**) = sunday_price(:foreign_exchange, zone: "Europe/London", **)
+
+    it "shows it over the close that the source dates that Sunday for some currencies", :aggregate_failures do
+      pound = currency_price(last_close: Date.new(2026, 12, 27))
+
+      expect(pound).to have_attributes(price: 1.2787, status: :live)
+      expect(pound).to be_today
+    end
+
+    it "counts it in Monday, as neither currencies nor futures close on Sundays", :aggregate_failures do
+      prices = [currency_price, sunday_price(:commodity)]
+
+      expect(prices.map(&:date)).to all(eq(Date.new(2026, 12, 28)))
+      expect(prices.map { |price| price.day_in_progress.date }).to all(eq(Date.new(2026, 12, 28)))
+    end
+
+    it "promises no chart of a currency, as the source still draws its Friday", :aggregate_failures do
+      expect(currency_price(opens_at: 5.minutes.ago)).not_to be_chart_expected
+      expect(sunday_price(:commodity, opens_at: 5.minutes.ago)).to be_chart_expected
+    end
+  end
+
   describe "#low_and_high" do
     def low_and_high(category, opened: 10.minutes.ago, **)
       asset = create(category, current_price: 100, current_price_date: Date.yesterday)
