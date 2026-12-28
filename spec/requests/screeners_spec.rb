@@ -14,6 +14,14 @@ RSpec.describe "Screeners" do
         expect(response.body).to include(I18n.t("gates.screener_signup"))
       end
 
+      it "lists the ready-made screens in place of a scan someone shared", :aggregate_failures do
+        create(:stock_value, asset: create(:stock))
+        get screeners_path(indicator_kind: "rsi", period: 14, output: "value", comparator: "is_below", threshold: 30)
+
+        expect(response).to have_http_status(:ok)
+        expect(response.parsed_body.at_css("#oversold")).to be_present
+      end
+
       it "does not show the screener form" do
         get screeners_path
         expect(response.body).not_to include('name="indicator_kind"')
@@ -31,6 +39,19 @@ RSpec.describe "Screeners" do
       it "shows the screener form" do
         get screeners_path
         expect(response.body).to include('name="indicator_kind"')
+      end
+
+      it "lists the ready-made screens until something is asked for", :aggregate_failures do
+        free_user.watchlist_items.create!(asset: create(:stock))
+        lists = lambda do |**asked|
+          get screeners_path(asked)
+          response.parsed_body.at_css("#ready_screens")
+        end
+
+        expect(lists.call).to be_present
+        expect(lists.call(sort: "value", indicator_kind: "")).to be_present
+        expect(lists.call(category: "watchlist")).to be_nil
+        expect(lists.call(indicator_kind: "rsi", period: 14, output: "value", comparator: "is_below", threshold: 30)).to be_nil
       end
 
       it "shows the remaining scans counter" do

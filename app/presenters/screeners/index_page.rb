@@ -48,6 +48,8 @@ module Screeners
       @params[:indicator_kind].present?
     end
 
+    def nothing_asked? = !submitted? && @params[:category].blank?
+
     def alertable_configs
       IndicatorConfig::REGISTRY.values
     end
