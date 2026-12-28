@@ -120,6 +120,16 @@ RSpec.describe "Subscription upgrade" do
       end
     end
 
+    context "when signed in as a member who no longer pays" do
+      before { login_as(create(:user, :with_stripe, plan: :free, subscription_status: "canceled"), scope: :user) }
+
+      it "still leads to the page of their invoices", :aggregate_failures do
+        visit edit_user_registration_path
+        expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_free"))
+        expect(page).to have_button(I18n.t("devise.registrations.edit.manage_billing"))
+      end
+    end
+
     context "when signed in as a member to whom an admin gave Pro" do
       before { login_as(create(:user, :pro), scope: :user) }
 
@@ -164,6 +174,7 @@ RSpec.describe "Subscription upgrade" do
         visit edit_user_registration_path
         expect(page).to have_text(I18n.t("devise.registrations.edit.subscription_free"))
         expect(page).to have_link("Upgrade to Pro for €5/month", href: new_subscription_path)
+        expect(page).to have_no_button(I18n.t("devise.registrations.edit.manage_billing"))
       end
     end
   end

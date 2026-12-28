@@ -31,7 +31,10 @@
       <% else %>
         <p><%= t("devise.registrations.edit.subscription_free") %></p>
       <% end %>
-      <%= paywall_link_to upgrade_text, class: "btn btn-primary btn-sm" %>
+      <div class="flex flex-wrap gap-3">
+        <%= paywall_link_to upgrade_text, class: "btn btn-primary btn-sm" %>
+        <%= render "devise/registrations/billing_button" if current_user.stripe_customer_id? %>
+      </div>
     <% end %>
   <% end %>
 
