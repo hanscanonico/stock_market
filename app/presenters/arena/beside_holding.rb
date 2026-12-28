@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module Arena
-  # For what shows the stored +test+ of a strategy beside simply holding.
   module BesideHolding
     # The stake with its rules and simply held, at the end of each month.
     def chart

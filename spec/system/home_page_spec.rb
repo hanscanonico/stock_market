@@ -233,7 +233,7 @@ RSpec.describe "Home page" do
       visit root_path
 
       expect(page).to have_title("Test investing ideas and get stock alerts | VantageLedger", exact: true)
-      expect(page).to have_css("meta[name='description'][content*='ten years of real prices']", visible: :all)
+      expect(page).to have_css("meta[name='description'][content*='ten years of daily closing prices']", visible: :all)
       within(".site-footer") { expect(page).to have_text("Test investing ideas, find stocks, get email alerts") }
     end
 
@@ -241,7 +241,7 @@ RSpec.describe "Home page" do
       visit "/fr"
 
       expect(page).to have_title("Testez vos idées d'investissement en Bourse | VantageLedger", exact: true)
-      expect(page).to have_css("meta[name='description'][content*='dix ans de prix réels']", visible: :all)
+      expect(page).to have_css("meta[name='description'][content*='dix ans de cours de clôture quotidiens']", visible: :all)
       within(".site-footer") { expect(page).to have_text("Testez vos idées, trouvez des actions") }
     end
   end

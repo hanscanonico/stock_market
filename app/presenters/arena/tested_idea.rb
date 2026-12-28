@@ -42,7 +42,7 @@ module Arena
     private
 
     def tested(pairs)
-      stored = Backtest.single_asset_tests.pluck(:example_key, :example_symbol)
+      stored = Backtest.single_asset_tests.where.not(benchmark_return_pct: nil).pluck(:example_key, :example_symbol)
       (pairs & stored).map { |pair| Example.find(*pair) }
     end
   end

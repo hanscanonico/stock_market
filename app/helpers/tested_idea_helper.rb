@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 module TestedIdeaHelper
-  # Each test one step away, with the name of what it changes.
   def tested_idea_names(idea) = idea.ideas.index_with { |example| example.template.name }
 
   def tested_asset_names(idea)
@@ -10,7 +9,6 @@ module TestedIdeaHelper
     end
   end
 
-  # What the stake became with the idea, then simply held.
   def tested_idea_figures(idea)
     test = idea.test
     beat = test.beat_holding?

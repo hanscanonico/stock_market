@@ -16,8 +16,8 @@
     <% end %>
   </dl>
   <%= render "shared/growth_chart", chart: idea.chart, currency: "USD", **tested_idea_chart_words(idea) %>
+  <p class="tested-idea-stance"><%= arena_stance_sentence(idea.stance, on: idea.test.data_through) %></p>
   <div class="tested-idea-next">
-    <span><%= t("homepage.tested_idea.last_close", stance: arena_stance(idea.stance)) %></span>
     <%= button_to t("arena.follows.start"), new_arena_follow_path, method: :get, class: "btn btn-outline btn-sm arena-follow",
                                                                    form: { data: { turbo_frame: "_top" } },
                                                                    params: { strategy: idea.key, asset: idea.symbol } %>

@@ -69,6 +69,11 @@
 
 .tested-idea-figures > .is-better > .tested-idea-value { color: var(--accent); }
 
+.tested-idea-stance {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-sm);
+}
+
 .tested-idea-next {
   display: flex;
   flex-wrap: wrap;
@@ -88,10 +93,12 @@
 @media (max-width: 30em) {
   .tested-idea-choices > p { display: none; }
 
+  .tested-idea-choices { --choice: 8em; }
+
   .tested-idea-choices > ul {
     display: grid;
     flex: 1;
-    grid-template-columns: repeat(auto-fit, minmax(var(--choice, 8em), 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(var(--choice), 1fr));
   }
 
   .tested-idea-choices.is-asset { --choice: 4em; }

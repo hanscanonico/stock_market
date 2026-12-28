@@ -2,8 +2,10 @@
 
 module HomeHeroHelper
   def home_hero_free_plan
-    t("homepage.hero.free", tests: Entitlement::FREE_DAILY_BACKTESTS, alerts: Entitlement::FREE_ACTIVE_ALERTS,
-                            screens: Entitlement::FREE_SAVED_SCREENERS)
+    limits = { tests: Entitlement::FREE_DAILY_BACKTESTS, alerts: Entitlement::FREE_ACTIVE_ALERTS,
+               screens: Entitlement::FREE_SAVED_SCREENERS }
+    parts = limits.to_h { |name, count| [name, t(name, scope: "homepage.hero.free_parts", count: count)] }
+    t("homepage.hero.free", **parts)
   end
 
   def home_hero_steps

@@ -37,7 +37,7 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
 
   it "leaves the title of the home page to its introduction, which members don't see", :aggregate_failures do
     expect(headings("/").count { |level, _| level == "h1" }).to eq(1)
-    expect(headings("/").first.last).to start_with("Get an email")
+    expect(headings("/").first.last).to start_with("Test an investing idea")
     expect(headings("/")).to include(["h2", "The most traded stocks, ETFs and crypto"])
 
     login_as(create(:watchlist_item).user, scope: :user)

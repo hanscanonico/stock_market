@@ -16,6 +16,7 @@ RSpec.describe Arena::TestedIdea do
   it "opens on the first idea and asset, and offers the others of the page that have run, in order", :aggregate_failures do
     [%w[rsi_30_70 AAPL], %w[golden_cross AAPL], %w[dip_in_uptrend BTC-USD], %w[dip_in_uptrend AAPL],
      %w[200_day_average NVDA], %w[breakout AAPL], %w[dip_in_uptrend TSLA]].each { |pair| store(*pair) }
+    store("dip_in_uptrend", "NVDA", benchmark: [], benchmark_return_pct: nil)
     idea = described_class.build
 
     expect([idea.name, idea.symbol]).to eq(["Buy the dip", "AAPL"])

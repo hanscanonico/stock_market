@@ -12,7 +12,7 @@
       <p class="mt-3 text-sm text-muted"><%= home_hero_free_plan %></p>
       <ul class="home-hero-steps">
         <% home_hero_steps.each do |name, text, path| %>
-          <li><%= link_to name, path %> <%= text %></li>
+          <li><%= link_to name, path, data: { turbo_prefetch: false } %> <%= text %></li>
         <% end %>
       </ul>
     </div>
