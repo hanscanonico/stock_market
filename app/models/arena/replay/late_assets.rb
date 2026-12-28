@@ -26,6 +26,12 @@ module Arena
         late.sort_by { |symbol, since| [since ? 0 : 1, since, symbol] }
       end
 
+      # The first day on which it could fill its places, or hold its whole list. Nil if it never could, or has no list.
+      def enough_on
+        listed = @days.values_at(*@agent.listed_symbols)
+        listed.compact.sort[[@agent.strategy.top_n, listed.size].min - 1]
+      end
+
       private
 
       def priced_on(day, assets)

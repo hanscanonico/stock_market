@@ -29,7 +29,8 @@ module Arena
         late_walks.each { |start, late_walk| late_walk.visit(day) if day >= start }
       end
       Replay::Run.new(rounds: walk.rounds, skips: walk.skips, data_through: days.last,
-                      late_starts: late_walks.transform_values(&:final_value), late_assets: late_assets.to_a, **beside)
+                      late_starts: late_walks.transform_values(&:final_value), late_assets: late_assets.to_a,
+                      ready_on: late_assets.enough_on, **beside)
     end
 
     private

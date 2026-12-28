@@ -30,7 +30,8 @@ module Arena
       stops_at = SLICE.from_now
       shown_at = Time.current
       check.missing.each do |setting, step|
-        check.add(setting, step, final_value(check.backtest, setting, step))
+        run = replay(check.backtest, setting, step)
+        check.add(setting, step, run.equity.last.last, ready_on: run.ready_on)
         break if Time.current >= stops_at
         next if shown_at > SHOW_EVERY.ago
 
@@ -39,11 +40,11 @@ module Arena
       end
     end
 
-    def final_value(backtest, setting, step)
+    def replay(backtest, setting, step)
       agent = backtest.agent
       agent.config = setting.move_in(backtest.config, step) if setting
       ReplayService.call(agent: agent, starts_on: backtest.starts_on, ends_on: backtest.data_through,
-                         late_starts: false).equity.last.last
+                         late_starts: false)
     end
   end
 end

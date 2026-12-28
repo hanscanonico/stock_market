@@ -13,7 +13,7 @@ RSpec.describe Arena::SettingsCheckJob do
     allow(Arena::ReplayService).to receive(:call) do |agent:, **|
       agents << agent
       yield if block_given?
-      instance_double(Arena::Replay::Run, equity: [[Date.new(2025, 3, 28), 100_000 + ((agents.size - 1) * 1000)]])
+      instance_double(Arena::Replay::Run, equity: [[Date.new(2025, 3, 28), 100_000 + ((agents.size - 1) * 1000)]], ready_on: nil)
     end
   end
 
@@ -31,6 +31,36 @@ RSpec.describe Arena::SettingsCheckJob do
     expect(Arena::ReplayService).to have_received(:call)
       .with(hash_including(starts_on: check.backtest.starts_on, ends_on: check.backtest.data_through)).exactly(12).times
     expect(check.test).to have_attributes(total: 11, better: 11, lowest: 101_000, highest: 111_000)
+  end
+
+  context "with a rotation that started as soon as its list had enough prices" do
+    let(:weeks) { (Date.new(2019, 1, 4)..Date.new(2025, 3, 28)).select(&:friday?) }
+    let(:check) do
+      config = Arena::StrategyRegistry.config_for("rotation", { "symbols" => %w[FAST SLOW YOUNG], "top_n" => 1, "months" => 3, "refuge" => "cash" })
+      create(:arena_settings_check, backtest: create(:arena_backtest, :succeeded, strategy_key: "rotation", horizon: "continuous", config: config,
+                                                                                  starts_on: Date.new(2019, 4, 5), ends_on: weeks.last, data_through: weeks.last))
+    end
+
+    before do
+      { "FAST" => [weeks, 2], "SLOW" => [weeks, 1], "YOUNG" => [weeks.last(100), 0] }.each do |symbol, (dates, step)|
+        seed_asset_values(create(:etf, symbol: symbol), dates) { |_day, i| { close: 100 + (i * step), volume: 1_000 + i } }
+      end
+      described_class.perform_now(check)
+    end
+
+    it "compares what could start with it or soon after, and says how long it waited in cash", :aggregate_failures do
+      held, months = check.reload.test.settings
+
+      expect(check.runs.map { |run| run.values_at("field", "step", "ready_on") }).to eq(
+        [[nil, nil, "2019-04-05"], ["top_n", 10, "2019-04-05"], ["top_n", 20, "2023-08-11"], ["months", -20, "2019-04-05"],
+         ["months", -10, "2019-04-05"], ["months", 10, "2019-05-10"], ["months", 20, "2019-06-07"]]
+      )
+      expect(check.longest_wait).to eq(35)
+      expect(check.test).to have_attributes(total: 4, untried_steps?: true)
+      expect(check.test.tried?(held, 20) || check.test.tried?(months, 20)).to be(false)
+      expect(check.test.change(held, 10)).to be_negative # half of it in the slower one
+      expect(check.test.change(months, 10)).to be_negative # five weeks in cash
+    end
   end
 
   it "stops after a minute and leaves the rest to another job", :aggregate_failures do

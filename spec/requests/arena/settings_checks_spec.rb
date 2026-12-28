@@ -51,7 +51,7 @@ RSpec.describe "Arena::SettingsChecks" do
 
     expect(section.text.squish).to include(
       "turned $100,000 into $110,000. With one number changed, it ended between $90,000 and $130,000.",
-      "5 of the 11 versions did better.", "RSI, sell level 90 $90,000 with 72 (-18.18%)", "$120,000 with 99 (+9.09%) —", "A dash means"
+      "5 of the 11 versions did better.", "RSI, sell level 90 $90,000 with 72 (-18.18%)", "$120,000 with 99 (+9.09%) —", "A dash marks"
     )
     get arena_backtest_path(backtest), headers: { "Accept-Language" => "fr" }
     expect(section.text.squish).to include("RSI, seuil de vente 90", "avec 99 (+9,09 %)")
@@ -64,7 +64,7 @@ RSpec.describe "Arena::SettingsChecks" do
     get arena_backtest_path(backtest)
 
     expect(section.text.squish).to include("of the 12 versions did better", "with 84 (+18.18%)")
-    expect(section.text).not_to include("A dash means")
+    expect(section.text).not_to include("A dash marks", "older prices")
   end
 
   it "shows visitors nothing before there is a result, and no offer on a test without numbers", :aggregate_failures do
@@ -109,6 +109,34 @@ RSpec.describe "Arena::SettingsChecks" do
     )
     get arena_backtest_path(backtest), headers: { "Accept-Language" => "fr" }
     expect(section.css("tbody th").map(&:text)).to eq(["Actifs détenus, 2", "Mois comparés, 6"])
+  end
+
+  context "with versions that needed older prices than there were" do
+    # The test itself could start on its first day, and each version +waits+ days later.
+    def finished(waits)
+      backtest.update!(starts_on: Date.new(2023, 5, 1), data_through: Date.new(2025, 4, 30))
+      check = create(:arena_settings_check, backtest: backtest, status: "succeeded")
+      check.missing.each_with_index do |(setting, step), index|
+        wait = index.zero? ? 0 : waits[(index - 1) % waits.size]
+        check.add(setting, step, 100_000, ready_on: (backtest.starts_on + wait if wait))
+      end
+      get arena_backtest_path(backtest)
+    end
+
+    it "marks those left out, and says how long the others waited in cash", :aggregate_failures do
+      finished([15, 14, 0, nil])
+
+      expect(section.at_css("tbody tr").text.squish).to match(/\ARSI, 14 days — \$100,000 with 13 .* \$100,000 with 15 [^$]* —\z/)
+      expect(section.text.squish).to include("partly in cash for up to 14 days.", "A dash marks a version that can't be compared")
+    end
+
+    it "says so once none is left to compare, without offering the check again", :aggregate_failures do
+      sign_in owner
+      finished([15])
+
+      expect(section.text.squish).to include("No other number can be compared", "Start the test later")
+      expect(section.at_css("form, table")).to be_nil
+    end
   end
 
   it "names the limits in percent" do
