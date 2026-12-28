@@ -13,7 +13,7 @@ RSpec.describe Arena::SideBySide do
   let(:newer) { tested("Newer", [["2024-07-01", 99_950.0], ["2024-09-30", 80_000.0], ["2024-12-31", 110_000.0], ["2025-06-30", 130_000.0]]) }
   let(:together) { described_class.new([older, newer]) }
 
-  def figures(row) = [row.backtest&.name, row.value.round, row.max_drawdown]
+  def figures(row) = [row.backtest&.name, row.final_value.round, row.max_drawdown]
 
   it "counts each from one stake on the first day they share to the last one, the asset held among them", :aggregate_failures do
     expect(together).to have_attributes(starts_on: Date.new(2024, 7, 1), ends_on: Date.new(2025, 3, 31), shared?: true)

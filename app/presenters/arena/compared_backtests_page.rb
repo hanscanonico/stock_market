@@ -17,12 +17,20 @@ module Arena
     def choices = @choices ||= @saved.limit(MOST_OFFERED).to_a
     def chosen?(test) = chosen.include?(test)
 
-    # Nil with fewer than two.
-    def side_by_side
-      @side_by_side ||= (SideBySide.new(@saved.select(:equity, :benchmark).where(id: chosen).to_a) if chosen.many?)
+    # Nil unless two or more share some days: +missing+ says what to do then.
+    def side_by_side = (together if together&.shared?)
+
+    def missing
+      return :shared_day if together
+
+      choices.many? ? :tick : :save
     end
 
     private
+
+    def together
+      @together ||= (SideBySide.new(@saved.select(:equity, :benchmark).where(id: chosen).to_a) if chosen.many?)
+    end
 
     def chosen
       @chosen ||= choices.select { |test| @tokens.nil? || @tokens.include?(test.token) }.first(SideBySide::MOST)

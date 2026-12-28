@@ -7,13 +7,7 @@ module Arena
     COLORS = [*LineChart::STRATEGY_COLORS.values, LineChart::WINNER_COLOR].freeze # one for each test
     MOST_POINTS = 1_500 # no screen has room for more
 
-    # Without a +backtest+, the asset held.
-    Row = Data.define(:backtest, :points) do
-      def value = points.last.last
-      def return_pct = Backtest.return_pct(value)
-      def annual_return_pct = EquityCurve.annual_return_pct(points)
-      def max_drawdown = EquityCurve.max_drawdown_pct(points)
-    end
+    Row = Data.define(:backtest, :points) { include MeasuredCurve } # without a +backtest+, the asset held
 
     # +tests+ have a result, and their series with it.
     def initialize(tests)
@@ -25,20 +19,12 @@ module Arena
     def ends_on = Date.iso8601(last_day)
 
     # The one that made the most first, the asset held in its place among them.
-    def rows = @rows ||= [*tested, *held].sort_by { |row| -row.value }
+    def rows = @rows ||= [*tested, *held].sort_by { |row| -row.final_value }
     def tested = @tested ||= @tests.map { |test| Row.new(backtest: test, points: shared(test.equity)) }
 
-    # What most of the tests are compared with, or the S&P 500 if it is a draw.
-    def held_symbol
-      @held_symbol ||= compared.map(&:benchmark_symbol).tally
-                               .max_by { |symbol, count| [count, symbol == Benchmark::SYMBOL ? 1 : 0] }&.first
-    end
-
-    def held
-      test = compared.find { |candidate| candidate.benchmark_symbol == held_symbol } or return
-      @held ||= Row.new(backtest: nil, points: shared(test.benchmark))
-    end
-
+    # What most of the tests are compared with, or the S&P 500 if it is a draw. Nil if none is.
+    def held = @held ||= (Row.new(backtest: nil, points: shared(held_beside.benchmark)) if held_beside)
+    def held_symbol = held_beside&.benchmark_symbol
     def held_label = I18n.t("arena.backtests.summary.benchmark", symbol: held_symbol)
 
     def chart_data
@@ -51,7 +37,10 @@ module Arena
 
     private
 
-    def compared = @compared ||= @tests.select { |test| test.benchmark.any? }
+    def held_beside
+      @held_beside ||= @tests.select { |test| test.benchmark.any? }.group_by(&:benchmark_symbol)
+                             .max_by { |symbol, tests| [tests.size, symbol == Benchmark::SYMBOL ? 1 : 0] }&.last&.first
+    end
 
     # As ISO 8601 text, which sorts like the days.
     def first_day = @first_day ||= @tests.map { |test| test.equity.first.first }.max

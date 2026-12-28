@@ -4,12 +4,10 @@
   <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "back-link" %>
   <h1><%= t("arena.backtests.compare.title") %></h1>
 
-  <% if @page.side_by_side&.shared? %>
+  <% if @page.side_by_side %>
     <%= render "side_by_side", tests: @page.side_by_side %>
-  <% elsif @page.side_by_side %>
-    <p><%= t("arena.backtests.compare.no_shared_day") %></p>
   <% else %>
-    <p><%= t("arena.backtests.compare.#{@page.choices.many? ? 'tick_two' : 'save_two'}") %></p>
+    <p><%= t("arena.backtests.compare.missing.#{@page.missing}") %></p>
   <% end %>
 
   <% if @page.choices.many? %>

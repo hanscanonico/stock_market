@@ -19,7 +19,7 @@
       <%= render "arena/recipe", recipe: @page.recipe, in_rounds: !@page.continuous? %>
       <p class="text-sm text-muted mt-1">
         <%= render "arena/settings", settings: @page.settings %>
-        <% if @page.frictionless? %><span class="badge badge-warning"><%= t("arena.backtests.show.frictionless") %></span><% end %>
+        <%= arena_costs_badge(@page) %>
       </p>
     </div>
     <div class="flex gap-2 flex-wrap items-start arena-actions">

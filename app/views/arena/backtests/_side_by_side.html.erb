@@ -19,13 +19,13 @@
           <th scope="row">
             <% if row.backtest %>
               <%= link_to row.backtest.name, arena_backtest_path(row.backtest), class: "arena-own-name" %>
-              <% if row.backtest.frictionless? %><span class="badge badge-warning"><%= t("arena.backtests.show.frictionless") %></span><% end %>
+              <%= arena_costs_badge(row.backtest) %>
               <span class="block text-xs text-muted font-normal"><%= arena_backtest_line(row.backtest) %></span>
             <% else %>
               <%= tests.held_label %>
             <% end %>
           </th>
-          <td class="font-mono text-right"><%= arena_money(row.value) %></td>
+          <td class="font-mono text-right"><%= arena_money(row.final_value) %></td>
           <td class="font-mono text-right hidden-mobile"><%= arena_pct(row.annual_return_pct) %></td>
           <td class="font-mono text-right"><%= arena_pct(row.max_drawdown) %></td>
         <% end %>

@@ -17,7 +17,7 @@
         <tr class="asset-table-row">
           <td class="arena-backtest-name">
             <%= link_to backtest.name || backtest.strategy_label, arena_backtest_path(backtest) %>
-            <% if backtest.frictionless? %><span class="badge badge-warning"><%= t("arena.backtests.show.frictionless") %></span><% end %>
+            <%= arena_costs_badge(backtest) %>
             <% if (line = arena_backtest_line(backtest)) %>
               <span class="block text-xs text-muted"><%= line %></span>
             <% end %>

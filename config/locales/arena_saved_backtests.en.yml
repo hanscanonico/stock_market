@@ -11,9 +11,10 @@ en:
         shared: "These backtests share the days from %{from} to %{to}. Here is what %{stake} put into each on the first of those days became by the last."
         backtest: "Backtest"
         note: "An amount can differ from the one on a backtest's own page, which counts from its own first day. The best of several backtests looks better than it is: the more you try, the more likely one comes out on top by luck."
-        no_shared_day: "These backtests have no days in common, so there is nothing to compare. Choose others."
-        tick_two: "Tick at least two backtests to compare them."
-        save_two: "Save at least two finished backtests under a name to compare them here."
+        missing:
+          shared_day: "These backtests have no days in common, so there is nothing to compare. Choose others."
+          tick: "Tick at least two backtests to compare them."
+          save: "Save at least two finished backtests under a name to compare them here."
         choose: "Choose up to %{count} backtests"
         button: "Compare"
       saved:

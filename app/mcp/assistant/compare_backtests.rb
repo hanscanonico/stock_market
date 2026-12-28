@@ -15,7 +15,7 @@ module Assistant
 
     def answer(ids:)
       together = Arena::SideBySide.new(ids.map { |id| finished(id) })
-      raise Refusal, I18n.t("arena.backtests.compare.no_shared_day") unless together.shared?
+      raise Refusal, I18n.t("arena.backtests.compare.missing.shared_day") unless together.shared?
 
       { from: together.starts_on, to: together.ends_on, each_starts_with_usd: rounded(Arena::Backtest::STAKE),
         backtests: together.rows.select(&:backtest).map { |row| facts_of_row(row) }, holding: holding(together),
@@ -32,17 +32,12 @@ module Assistant
     end
 
     def facts_of_row(row)
-      { **facts_of_backtest(row.backtest).slice(:id, :name, :strategy, :does), **figures(row),
+      { **facts_of_backtest(row.backtest).slice(:id, :name, :strategy, :does), **figures_of(row),
         trading_costs_counted: !row.backtest.frictionless? }
     end
 
     def holding(together)
-      { symbol: together.held_symbol, **figures(together.held), trading_costs_counted: false } if together.held
-    end
-
-    def figures(row)
-      { ended_with_usd: rounded(row.value), return_percent: rounded(row.return_pct),
-        return_percent_a_year: rounded(row.annual_return_pct), largest_fall_percent: rounded(row.max_drawdown) }.compact
+      { symbol: together.held_symbol, **figures_of(together.held), trading_costs_counted: false } if together.held
     end
   end
 end

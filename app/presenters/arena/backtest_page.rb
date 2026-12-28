@@ -7,12 +7,7 @@ module Arena
     Year = Data.define(:year, :return_pct, :benchmark_return_pct) do
       def edge_pct = benchmark_return_pct && (return_pct - benchmark_return_pct)
     end
-    Untouched = Data.define(:points) do
-      def final_value = points.last.last
-      def return_pct = Backtest.return_pct(final_value)
-      def annual_return_pct = EquityCurve.annual_return_pct(points)
-      def max_drawdown = EquityCurve.max_drawdown_pct(points)
-    end
+    Untouched = Data.define(:points) { include MeasuredCurve }
 
     def self.for_example(backtest)
       new(backtest: backtest, viewer: nil, ability: nil, paginate: FIRST_PAGE)
