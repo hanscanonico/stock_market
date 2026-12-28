@@ -47,10 +47,13 @@ RSpec.describe Arena::Replay::LateAssets do
     expect(buying_above_its_average(category: "etf").ready_on).to be_nil
   end
 
-  it "takes an asset both listed and fallen back on from its first prices" do
+  it "takes an asset both listed and fallen back on from its first prices, though it can't fill a place by itself yet", :aggregate_failures do
     fund("BONDS", from: Date.new(2025, 3, 10))
+    runs = [1, 2].map { |places| replay("rotation", symbols: %w[BONDS OLD], top_n: places, months: 1, refuge: "BONDS") }
 
-    expect(replay("rotation", symbols: %w[BONDS OLD], top_n: 1, months: 1, refuge: "BONDS").late_assets).to eq([["BONDS", Date.new(2025, 3, 11)]])
+    expect(runs.map(&:late_assets)).to all(eq([["BONDS", Date.new(2025, 3, 11)]]))
+    expect(runs.map(&:ready_on)).to eq([first_day, Date.new(2025, 4, 10)])
+    expect(runs.last.rounds.sole.trades.find { |trade| trade.symbol == "BONDS" }.executed_on).to be >= Date.new(2025, 4, 10)
   end
 
   it "gives the day from which each buy rule can be told, which is the day it can be bought", :aggregate_failures do

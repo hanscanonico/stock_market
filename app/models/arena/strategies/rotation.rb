@@ -28,9 +28,11 @@ module Arena
 
       # What it falls back on only needs a price.
       def choosable(assets, market:, on:)
-        refuge, listed = assets.partition { |asset| asset.symbol == rotation.refuge_symbol }
-        refuge + changes(listed, market: market, on: on).keys
+        refuge, others = assets.partition { |asset| asset.symbol == rotation.refuge_symbol }
+        refuge + rankable(others, market: market, on: on)
       end
+
+      def rankable(assets, market:, on:) = changes(assets, market: market, on: on).keys
 
       private
 
