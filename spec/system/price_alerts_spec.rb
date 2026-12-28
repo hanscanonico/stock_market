@@ -110,7 +110,7 @@ RSpec.describe "Price alerts", :js do
   it "are followed by those on an indicator, whose row shows once that they went off", :aggregate_failures do
     alert = create(:indicator_alert, user: user, asset: apple, repeat: false)
     visit indicator_alerts_path
-    find_button("Pause").execute_script("this.focus()")
+    within("#indicator-alerts") { find_button("Pause").execute_script("this.focus()") }
 
     alert.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: Date.current, value: 72))
     come_back_to_the_page

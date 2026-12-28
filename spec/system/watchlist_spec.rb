@@ -196,10 +196,10 @@ RSpec.describe "Watchlist" do
         visit instruments_path
 
         find_button("Add to watchlist").send_keys(:enter)
-        expect(page).to have_css(".watchlist-toggle.active:focus[aria-label='Remove from watchlist']")
+        expect(page).to have_css(".watchlist-toggle.active:focus[aria-label='Remove from watchlist, AAPL']")
 
         find_button("Remove from watchlist").send_keys(:enter)
-        expect(page).to have_css(".watchlist-toggle:not(.active):focus[aria-label='Add to watchlist']")
+        expect(page).to have_css(".watchlist-toggle:not(.active):focus[aria-label='Add to watchlist, AAPL']")
       end
     end
   end

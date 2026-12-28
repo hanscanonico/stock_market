@@ -274,7 +274,7 @@ RSpec.describe "Price alerts" do
 
       alert.update_columns(active: false, reached_on: Date.current, reached_price: 350)
       get indicator_alerts_path
-      expect(response.parsed_body.at_css(next_alert).text).to eq("Wait for another price")
+      expect(response.parsed_body.at_css(next_alert).text).to eq("Wait for another price, AAPL, rises to $350.00")
 
       apple.update!(symbol: "GONE", current_price_date: 1.year.ago)
       get indicator_alerts_path
