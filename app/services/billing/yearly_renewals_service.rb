@@ -30,9 +30,8 @@ module Billing
     def plan(subscription) = subscription.items.data.first
 
     def renewal(subscription, user)
-      item = plan(subscription)
-      YearlyRenewal.new(subscription_id: subscription.id, user: user, at: Time.zone.at(item.current_period_end),
-                        cents: item.price.unit_amount, currency: item.price.currency.upcase)
+      renews_at = Time.zone.at(plan(subscription).current_period_end)
+      YearlyRenewal.new(subscription_id: subscription.id, user: user, at: renews_at)
     end
   end
 end

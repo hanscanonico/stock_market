@@ -16,8 +16,13 @@ class RenewalNoticesJob < ApplicationJob
 
   private
 
+  # The next invoice, as the price alone leaves out a coupon.
   def tell(renewal)
-    PlanMailer.renewal_notice(renewal.user, renewal.at, renewal.cents, renewal.currency).deliver_later
+    invoice = Stripe::Invoice.create_preview(subscription: renewal.subscription_id)
+    PlanMailer.renewal_notice(renewal.user, renewal.at, invoice.total, invoice.currency.upcase).deliver_later
+  rescue StandardError => e
+    Rails.logger.error("RenewalNoticesJob: user #{renewal.user.id} failed: #{e.message}")
+    Sentry.capture_exception(e, extra: { user_id: renewal.user.id }) if Sentry.initialized?
   end
 
   def report(overdue)

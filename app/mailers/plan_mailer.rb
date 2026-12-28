@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class PlanMailer < ApplicationMailer
-  after_deliver { @told&.update!(renewal_notice_sent_at: Time.current) }
+  after_deliver :mark_as_told, if: -> { @told }
 
   helper :alerts, :application, :indicator_alerts, :instrument_prices, :live_quotes, :price_alerts
 
@@ -31,6 +31,12 @@ class PlanMailer < ApplicationMailer
   end
 
   private
+
+  # Without validation: the email has left, and an account that failed it would get another each day.
+  def mark_as_told
+    @told.renewal_notice_sent_at = Time.current
+    @told.save!(validate: false)
+  end
 
   def paused
     { alerts: @alerts, agents: @agents }.reject { |_, list| list.empty? }

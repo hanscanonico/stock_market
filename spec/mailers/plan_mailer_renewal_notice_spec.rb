@@ -50,6 +50,16 @@ RSpec.describe PlanMailer, "#renewal_notice" do
     end
   end
 
+  context "with an account that is no longer valid" do
+    before { member.update_columns(watchlist_move_percent: 7) }
+
+    it "still counts as told" do
+      mail.deliver_now
+
+      expect(member.reload.renewal_notice_sent_at).to be_present
+    end
+  end
+
   context "with a mail server that refuses it" do
     before { allow(mail.message).to receive(:deliver).and_raise(Net::SMTPServerBusy, "451") }
 

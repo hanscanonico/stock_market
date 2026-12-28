@@ -12,8 +12,7 @@ RSpec.describe Billing::YearlyRenewalsService do
   include ActiveSupport::Testing::TimeHelpers
 
   def subscription(id, interval: "year", cancel_at: nil)
-    price = { unit_amount: 4000, currency: "eur", recurring: { interval: } }
-    { id:, object: "subscription", cancel_at:, items: { object: "list", data: [{ current_period_end: renews_at.to_i, price: }] } }
+    { id:, object: "subscription", cancel_at:, items: { object: "list", data: [{ current_period_end: renews_at.to_i, price: { recurring: { interval: } } }] } }
   end
 
   before do
@@ -21,8 +20,8 @@ RSpec.describe Billing::YearlyRenewalsService do
     allow(Stripe::Subscription).to receive(:list).and_return(page)
   end
 
-  it "gives each plan with its member, date and price" do
-    expect(renewals).to eq([YearlyRenewal.new(subscription_id: "sub_yearly", user: member, at: renews_at, cents: 4000, currency: "EUR")])
+  it "gives each plan with its member and date" do
+    expect(renewals).to eq([YearlyRenewal.new(subscription_id: "sub_yearly", user: member, at: renews_at)])
   end
 
   it "asks for the paid plans that renew from now to the given time" do

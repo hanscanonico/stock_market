@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-YearlyRenewal = Data.define(:subscription_id, :user, :at, :cents, :currency)
+YearlyRenewal = Data.define(:subscription_id, :user, :at)
 
 # When the law wants a member told that their yearly plan will renew by itself: docs/adr/0044-renewal-notices.md.
 class YearlyRenewal

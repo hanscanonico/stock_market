@@ -17,6 +17,7 @@ Stripe's own reminders can't be relied on for this: their text isn't ours, so no
 - **Every member with a yearly plan is told**, wherever they live: we don't know their country.
 - **`RenewalNoticesJob` asks Stripe each day** which yearly plans renew within two months. We keep no copy of the
   renewal dates, which could go stale: Stripe is the one that charges. A plan already canceled is left out.
+- **The price is that of the next invoice**, which Stripe previews: a coupon on the plan counts.
 - **`users.renewal_notice_sent_at` is written once the email has left**, not when it is queued. Until then the job
   queues it again each day, and the mailer sends nothing to a member already told. A crash between the two can
   send it twice, which is better than never. The column is also our record of when each member was told.

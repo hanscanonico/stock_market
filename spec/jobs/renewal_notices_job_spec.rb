@@ -9,12 +9,13 @@ RSpec.describe RenewalNoticesJob do
 
   let(:renews_at) { Time.zone.local(2027, 12, 28, 9, 4) }
   let(:member) { create(:user, :with_stripe) }
-  let(:renewal) do
-    YearlyRenewal.new(subscription_id: "sub_yearly", user: member, at: renews_at, cents: 4000, currency: "EUR")
-  end
+  let(:renewal) { YearlyRenewal.new(subscription_id: "sub_yearly", user: member, at: renews_at) }
+  let(:renewals) { [renewal] }
+  let(:invoice) { Stripe::Invoice.construct_from(total: 3600, currency: "eur") }
 
   before do
-    allow(Billing::YearlyRenewalsService).to receive(:call) { |before:| [renewal].select { it.at <= before } }
+    allow(Billing::YearlyRenewalsService).to receive(:call) { |before:| renewals.select { it.at <= before } }
+    allow(Stripe::Invoice).to receive(:create_preview).with(subscription: "sub_yearly").and_return(invoice)
     allow(Sentry).to receive(:initialized?).and_return(true)
     allow(Sentry).to receive(:capture_message)
     ActionMailer::Base.deliveries.clear
@@ -46,7 +47,7 @@ RSpec.describe RenewalNoticesJob do
     it "tries again each day" do
       2.times { |day| run(renews_at - 2.months + day.days) }
 
-      expect(PlanMailer).to have_received(:renewal_notice).with(member, renews_at, 4000, "EUR").twice
+      expect(PlanMailer).to have_received(:renewal_notice).with(member, renews_at, 3600, "EUR").twice
     end
 
     it "alerts two weeks before it is too late", :aggregate_failures do
@@ -58,6 +59,22 @@ RSpec.describe RenewalNoticesJob do
         "RenewalNoticesJob: yearly plans about to renew without their notice",
         level: :error, extra: { subscriptions: ["sub_yearly"] }
       )
+    end
+  end
+
+  context "with a plan whose price Stripe can't tell" do
+    let(:other) { create(:user, :with_stripe) }
+    let(:renewals) { [YearlyRenewal.new(subscription_id: "sub_broken", user: other, at: renews_at), renewal] }
+
+    before do
+      allow(Stripe::Invoice).to receive(:create_preview).with(subscription: "sub_broken").and_raise(Stripe::InvalidRequestError.new("no", nil))
+      allow(Sentry).to receive(:capture_exception)
+    end
+
+    it "reports it, and still tells the others", :aggregate_failures do
+      expect(run(renews_at - 2.months)).to eq(1)
+      expect(ActionMailer::Base.deliveries.last.to).to eq([member.email])
+      expect(Sentry).to have_received(:capture_exception).with(Stripe::InvalidRequestError, extra: { user_id: other.id })
     end
   end
 
