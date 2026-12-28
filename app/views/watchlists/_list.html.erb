@@ -1,0 +1,27 @@
+<%# locals: (page:) %>
+<div class="title-row">
+  <h1><%= t("watchlist.title") %></h1>
+  <% if page.started? %>
+    <%= link_to t("watchlist.scan"), screeners_path(category: Screeners::AssetScope::WATCHLIST), class: "btn btn-outline btn-sm" %>
+  <% else %>
+    <span id="watchlist_done" role="status"><%= render "watchlists/done", count: 0 %></span>
+  <% end %>
+</div>
+<% unless page.started? %>
+  <p><%= t("watchlist.ideas") %></p>
+<% end %>
+
+<% if page.rows.any? %>
+  <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(page.list)) do %>
+    <% shared = shared_state(page.list.prices) %>
+    <table class="assets-table">
+      <%= render "assets/asset_table_header", shared: shared %>
+      <tbody>
+        <% page.rows.each do |live, item_id| %>
+          <%= render "assets/asset_row", live: live, list: page.list, shared: shared, item_id: item_id %>
+        <% end %>
+      </tbody>
+    </table>
+  <% end %>
+  <p class="list-notes"><%= list_price_note(page.list) %> <%= t("assets.index.small_charts") %> <%= render "live_quotes/pause" %></p>
+<% end %>

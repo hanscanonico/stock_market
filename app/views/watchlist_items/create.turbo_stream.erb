@@ -1,3 +1,4 @@
 <%= turbo_stream.replace watchlist_frame_id(@asset) do %>
   <%= render "shared/watchlist_toggle", asset: @asset, item_id: @watchlist_item.id, autofocus: true %>
 <% end %>
+<%= turbo_stream.update "watchlist_done", partial: "watchlists/done", locals: { count: current_user.watchlist_items.count } %>

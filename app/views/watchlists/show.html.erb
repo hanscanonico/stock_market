@@ -1,31 +1,20 @@
 <% set_seo(title: t("watchlist.title"), description: t("watchlist.title"), canonical: watchlist_url, noindex: true) %>
 
 <div class="asset-dashboard container">
-  <div class="title-row">
-    <h1><%= t("watchlist.title") %></h1>
-    <% if @watchlist_items.any? %>
-      <%= link_to t("watchlist.scan"), screeners_path(category: Screeners::AssetScope::WATCHLIST), class: "btn btn-outline btn-sm" %>
-    <% end %>
-  </div>
+  <div id="watchlist"><%= render "watchlists/list", page: @page %></div>
 
-  <% if @watchlist_items.any? %>
-    <%= tag.div(class: "assets-table-container instrument-list", **live_list_attributes(@list)) do %>
-      <% shared = shared_state(@list.prices) %>
-      <table class="assets-table">
-        <%= render "assets/asset_table_header", shared: shared %>
-        <tbody>
-          <% @watchlist_items.zip(@list.prices) do |item, live| %>
-            <%= render "assets/asset_row", live: live, list: @list, shared: shared, item_id: item.id %>
-          <% end %>
-        </tbody>
-      </table>
-    <% end %>
-    <p class="list-notes"><%= list_price_note(@list) %> <%= t("assets.index.small_charts") %> <%= render "live_quotes/pause" %></p>
-    <section class="mt-8">
-      <h2><%= t("watchlist.moves.heading") %></h2>
-      <%= render "watchlists/move_emails", notifications: true %>
-    </section>
-  <% else %>
-    <%= render "watchlists/empty" %>
+  <%= picker_library_preload_tag %>
+  <%= form_with url: watchlist_items_path, class: "mt-6" do |form| %>
+    <%= form.hidden_field :origin, value: "watchlist", id: nil %>
+    <div class="field-and-button">
+      <%= render "watchlists/choice" %>
+      <%= form.submit t("watchlist.choice.add"), name: nil, class: "btn btn-outline" %>
+    </div>
+    <p class="text-muted text-sm mt-1" id="watchlist_added" role="status"></p>
   <% end %>
+
+  <section class="mt-8">
+    <h2><%= t("watchlist.moves.heading") %></h2>
+    <%= render "watchlists/move_emails", notifications: true %>
+  </section>
 </div>

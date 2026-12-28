@@ -157,7 +157,14 @@ fr:
 
   watchlist:
     title: "Mes favoris"
-    empty: "Votre liste est vide. Parcourez les actifs pour en ajouter."
+    ideas: "Appuyez sur l'étoile de ce que vous possédez ou suivez : cette page le garde, avec son cours."
+    done: "Terminé (%{count})"
+    choice:
+      label: "Ajouter un actif"
+      add: "Ajouter"
+      added: "%{name} est dans vos favoris."
+    empty: "Votre liste de favoris est vide : il n'y a rien à scanner."
+    start: "Choisir mes favoris"
     add: "Ajouter aux favoris"
     remove: "Retirer des favoris"
     scan: "Scanner mes favoris"

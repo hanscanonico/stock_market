@@ -1,9 +1,11 @@
 <%# locals: (notifications: false) %>
 <%= turbo_frame_tag "watchlist_moves", data: { controller: "keep-focus", action: "turbo:before-frame-render->keep-focus#keep" } do %>
-  <%= form_with url: watchlist_emails_path, method: :patch, class: "flex flex-wrap items-center gap-2" do |form| %>
-    <%= form.label :percent, t("watchlist.moves.label"), class: "text-sm" %>
-    <%= form.select :percent, options_for_select(watchlist_move_options, current_user.watchlist_move_percent), {}, class: "form-select watchlist-moves-select" %>
-    <%= form.submit t("watchlist.moves.save"), id: "save_watchlist_moves", class: "btn btn-outline btn-sm" %>
+  <%= form_with url: watchlist_emails_path, method: :patch, class: "field-and-button" do |form| %>
+    <div class="form-group">
+      <%= form.label :percent, t("watchlist.moves.label"), class: "form-label" %>
+      <%= form.select :percent, options_for_select(watchlist_move_options, current_user.watchlist_move_percent), {}, class: "form-select" %>
+    </div>
+    <%= form.submit t("watchlist.moves.save"), id: "save_watchlist_moves", class: "btn btn-outline" %>
   <% end %>
   <p class="text-muted text-sm mt-1"><%= t("watchlist.moves.how") %></p>
   <%= render "shared/flash_messages" if turbo_frame_request? %>

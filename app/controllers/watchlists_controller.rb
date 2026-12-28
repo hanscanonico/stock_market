@@ -6,8 +6,7 @@ class WatchlistsController < ApplicationController
   before_action :authenticate_user!
 
   def show
-    @watchlist_items = current_user.watchlist_items.includes(:asset)
-    @list = LiveQuotes::PriceList.new(@watchlist_items.map(&:asset), drawn: true, yearly: true)
-    ask_as_the_page_opens { ask_for_list(@list) }
+    @page = Watchlists::ShowPage.build(user: current_user)
+    ask_as_the_page_opens { ask_for_list(@page.list) }
   end
 end

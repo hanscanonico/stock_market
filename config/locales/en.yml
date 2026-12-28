@@ -119,7 +119,14 @@ en:
 
   watchlist:
     title: "My watchlist"
-    empty: "Your watchlist is empty. Browse assets to add some."
+    ideas: "Press the star of what you own or follow. It stays on this page, with its price."
+    done: "Done (%{count})"
+    choice:
+      label: "Add an asset"
+      add: "Add"
+      added: "%{name} is on your watchlist."
+    empty: "Your watchlist is empty, so there is nothing to scan."
+    start: "Start my watchlist"
     add: "Add to watchlist"
     remove: "Remove from watchlist"
     scan: "Scan my watchlist"
