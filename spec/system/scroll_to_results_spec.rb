@@ -104,13 +104,13 @@ RSpec.describe "Scrolling to results", :js do
     expect(scroll_position).to eq(0)
   end
 
-  context "with a guide's link to a simulation, on a phone" do
+  context "with a simulation asked for in a guide, on a phone" do
     before do
       emulate_width(390)
       bitcoin = create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
-      seed_asset_values(bitcoin, [Date.new(2020, 5, 11), Date.new(2024, 4, 15)]) { { close: 100.0 } }
+      seed_asset_values(bitcoin, Array.new(48) { |i| Date.new(2020, 5, 11) >> i }) { { close: 100.0 } }
       visit article_path("bitcoin-halving")
-      wait_for_turbo { click_link "Simulate monthly Bitcoin purchases" }
+      wait_for_turbo { within(".article-plan") { click_button "Calculate" } }
     end
 
     after { clear_emulated_width }
