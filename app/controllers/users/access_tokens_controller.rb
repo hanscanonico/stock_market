@@ -12,6 +12,7 @@ module Users
     def create
       token = current_user.access_tokens.build(params.expect(access_token: [:name]))
       if token.save
+        AccountMailer.assistant_connected(current_user, token.name).deliver_later
         flash[:access_token] = token.secret
         redirect_to users_access_tokens_path, status: :see_other
       else

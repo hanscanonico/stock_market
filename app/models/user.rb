@@ -41,12 +41,19 @@ class User < ApplicationRecord
   # The first confirmation only: a changed address is confirmed again (ADR 0039).
   before_save :start_welcome_emails, if: -> { will_save_change_to_confirmed_at?(from: nil) }
 
+  # A new password takes the account back, also from someone who asked for another address before it.
+  before_update :cancel_address_change, if: :will_save_change_to_encrypted_password?,
+                                        unless: :will_save_change_to_confirmation_token?
+
   after_update -> { KeepToPlanJob.perform_later(self) }, if: :saved_change_to_plan?
 
   # Devise sends them during the request: a mail server that didn't answer made a signup an error page.
   def send_devise_notification(notification, *)
     devise_mailer.public_send(notification, self, *).deliver_later
   end
+
+  # The old address is told what was asked, whatever became of it by the time the email leaves.
+  def send_email_changed_notification = send_devise_notification(:email_changed, unconfirmed_email, to: email)
 
   # An admin signs in again after two hours away, whatever they ticked and whenever they became one.
   def remember_me = (super unless admin?)
@@ -105,5 +112,9 @@ class User < ApplicationRecord
 
   def start_welcome_emails
     self.welcome_emails_from = confirmed_at.to_date
+  end
+
+  def cancel_address_change
+    assign_attributes(unconfirmed_email: nil, confirmation_token: nil) if pending_reconfirmation?
   end
 end

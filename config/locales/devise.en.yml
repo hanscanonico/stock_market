@@ -30,6 +30,26 @@ en:
           one: "The link works for %{count} hour."
           other: "The link works for %{count} hours."
         not_you: "If you didn't ask for this, ignore this email: nothing changes until the link is used."
+      password_change:
+        subject: "Your password was changed"
+        intro: "A new password was saved for the VantageLedger account of %{email}. Everyone else who was signed in to it is signed out."
+        not_you: "If it wasn't you, take the account back now:"
+      email_changed:
+        subject: "Your email address is about to change"
+        intro: "Someone signed in to your VantageLedger account asked to use %{new_email} instead of %{email}. The change is made once the link sent to the new address is opened."
+        not_you: "If it wasn't you, cancel it now, which also signs everyone out:"
+      google_connected:
+        subject: "Your account is connected to Google"
+        intro: "The VantageLedger account of %{email} now opens with the Google account %{google_email}, and no longer with a password."
+        not_you: "If it wasn't you, disconnect Google now, which also signs everyone out:"
+      assistant_connected:
+        subject: "An assistant can now use your account"
+        intro: "“%{name}” can now act for you in the VantageLedger account of %{email}."
+        assistants: "See your assistants, and stop one"
+        not_you: "If it wasn't you, stop it there, then sign everyone out:"
+      not_you:
+        new_password: "choose a new password"
+        contact_html: "If you can't get in any more, write to %{email}."
       unlock_instructions:
         subject: "Unlock your account"
         intro: "The VantageLedger account of %{email} has been locked after too many failed sign-in attempts."

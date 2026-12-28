@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Someone waits for these emails. Each holds a link that opens an account, so its arguments are sealed in the queue and
+# Someone waits for these emails. Many hold a link that opens an account, so their arguments are sealed in the queue and
 # left out of the logs.
 class AccountEmailJob < EmailDeliveryJob
   # A new link of these ends the one before it.
@@ -30,7 +30,7 @@ class AccountEmailJob < EmailDeliveryJob
 
   private
 
-  def ended?(email, user, token, *)
+  def ended?(email, user, token = nil, *)
     link = LINKS[email]
     link.present? && user[link] != Devise.token_generator.digest(User, link, token)
   end

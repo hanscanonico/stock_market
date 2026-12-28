@@ -13,6 +13,8 @@ Devise.setup do |config|
   config.stretches = Rails.env.test? ? 1 : 12
 
   config.reconfirmable = true
+  config.send_email_changed_notification = true
+  config.send_password_change_notification = true
   config.expire_all_remember_me_on_sign_out = true
   config.remember_for = 3.months # since the last visit, and said on the privacy page
   config.extend_remember_period = true
