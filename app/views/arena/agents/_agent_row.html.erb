@@ -36,7 +36,8 @@
   <td>
     <div class="flex justify-end gap-2">
       <% if row[:agent].paused? %>
-        <%= button_to t("arena.agents.index.resume"), resume_arena_agent_path(row[:agent]), class: "btn btn-outline btn-sm",
+        <%= button_to t("arena.agents.index.resume"), resume_arena_agent_path(row[:agent]),
+                      class: "btn btn-outline btn-sm",
                       "aria-label": t("arena.agents.index.resume_label", agent: row[:agent].name) %>
       <% end %>
       <%= button_to t("arena.agents.index.delete"), arena_agent_path(row[:agent]),
