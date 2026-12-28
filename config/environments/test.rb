@@ -24,6 +24,8 @@ Rails.application.configure do
     2,                    # Keep 2 old log files
     5 * 1024 * 1024       # Rotate when file reaches 5MB
   )
+  # RAILS_LOG_LEVEL=debug adds each query and rendered partial, for an eighth more work.
+  config.log_level = ENV.fetch("RAILS_LOG_LEVEL", "info")
 
   config.active_support.deprecation = :stderr
 
