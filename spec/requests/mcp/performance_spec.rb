@@ -18,7 +18,8 @@ RSpec.describe "A past period measured through MCP" do
 
   it "gives the closes at both ends, and what happened between them", :aggregate_failures do
     trade(create(:stock, symbol: "AAPL", name: "Apple Inc.", currency: "USD"),
-          "2021-12-31" => 100, "2022-01-31" => 120, "2022-06-30" => 60, "2022-12-30" => 80, "2023-12-29" => 130, "2026-12-22" => 200.12345)
+          "2021-12-31" => 100, "2022-01-31" => 120, "2022-02-01" => 108, "2022-06-30" => 60, "2022-12-30" => 80, "2023-12-29" => 130,
+          "2026-12-22" => 200.12345)
     answer = measure("aapl", from: "2021-12-31")
 
     expect(answer["assets"].sole).to eq(
@@ -26,9 +27,10 @@ RSpec.describe "A past period measured through MCP" do
       "from" => { "date" => "2021-12-31", "close" => 100.0 }, "to" => { "date" => "2026-12-22", "close" => 200.1235 },
       "change_percent" => 100.12, "change_percent_a_year" => 14.97,
       "highest" => { "date" => "2026-12-22", "close" => 200.1235 }, "lowest" => { "date" => "2022-06-30", "close" => 60.0 },
+      "best_day" => { "date" => "2022-01-31", "percent" => 20.0 }, "worst_day" => { "date" => "2022-02-01", "percent" => -10.0 },
       "largest_fall" => { "percent" => -50.0, "from" => "2022-01-31", "to" => "2022-06-30", "back_on" => "2023-12-29" },
       "by_year" => { "2022" => -20.0, "2023" => 62.5 },
-      "no_prices_between" => [%w[2022-01-31 2022-06-30], %w[2022-06-30 2022-12-30], %w[2022-12-30 2023-12-29], %w[2023-12-29 2026-12-22]]
+      "no_prices_between" => [%w[2022-02-01 2022-06-30], %w[2022-06-30 2022-12-30], %w[2022-12-30 2023-12-29], %w[2023-12-29 2026-12-22]]
     )
     expect(answer["note"]).to start_with("The closes of stocks and ETFs are adjusted for the splits and dividends since")
   end
@@ -48,6 +50,12 @@ RSpec.describe "A past period measured through MCP" do
                       "note" => "There are no two closes to compare in this period. Ours run from 2019-05-06 to 2019-05-07.")
     expect(answer).to include("unknown_symbols" => ["NOPE"])
     expect(answer).not_to have_key("note")
+  end
+
+  it "says so of an asset without any close yet" do
+    create(:crypto, symbol: "NEW-USD")
+
+    expect(measure("NEW-USD")["assets"].sole).to include("symbol" => "NEW-USD", "note" => "We have no close of this asset yet.")
   end
 
   it "speaks of points for a rate" do

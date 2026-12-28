@@ -53,8 +53,8 @@ RSpec.describe Assets::PastPerformanceService do
   it "gives a yearly rate from a year on", :aggregate_failures do
     seed("2020-01-02" => 100, "2020-12-31" => 200, "2021-01-04" => 150, "2024-01-02" => 1600)
 
-    expect(call(to: "2020-12-31").yearly).to be_nil
-    expect(call.yearly).to be_within(0.05).of(100)
+    expect(call(to: "2020-12-31").swings.yearly).to be_nil
+    expect(call.swings.yearly).to be_within(0.05).of(100)
   end
 
   describe "the highest, the lowest and the largest fall" do
@@ -63,14 +63,21 @@ RSpec.describe Assets::PastPerformanceService do
            "2023-01-10" => 100, "2023-01-11" => 130, "2023-01-12" => 110)
 
       expect(call).to have_attributes(highest: [day("2023-01-11"), 130], lowest: [day("2023-01-02"), 60])
-      expect(call.largest_fall).to have_attributes(change: -30, from: day("2023-01-03"), to: day("2023-01-06"), back_on: day("2023-01-10"))
-      expect(call(to: "2023-01-09").largest_fall).to have_attributes(change: -30, back_on: nil)
+      expect(call.swings.largest_fall).to have_attributes(change: -30, from: day("2023-01-03"), to: day("2023-01-06"), back_on: day("2023-01-10"))
+      expect(call(to: "2023-01-09").swings.largest_fall).to have_attributes(change: -30, back_on: nil)
+    end
+
+    it "come with the best and the worst day, but over a hole in the history", :aggregate_failures do
+      seed("2023-01-02" => 100, "2023-01-03" => 110, "2023-01-04" => 99, "2023-01-05" => 100, "2024-01-02" => 900, "2024-01-03" => 909)
+
+      expect(call.swings).to have_attributes(best_day: [day("2023-01-03"), 10], worst_day: [day("2023-01-04"), -10])
+      expect(call(from: "2023-01-03", to: "2023-01-03").swings).to have_attributes(best_day: nil, worst_day: nil)
     end
 
     it "have no fall while the price only rises" do
       seed("2023-01-02" => 60, "2023-01-03" => 60, "2023-01-04" => 80)
 
-      expect(call.largest_fall).to be_nil
+      expect(call.swings.largest_fall).to be_nil
     end
   end
 
@@ -84,22 +91,23 @@ RSpec.describe Assets::PastPerformanceService do
       daily = Math.log(1.01) * Math.sqrt(20.0 / 19) * 100
       [stock, crypto = create(:crypto)].each { |asset| swing(asset, days: 21) }
 
-      expect(call.volatility).to be_within(1e-9).of(daily * Math.sqrt(252))
-      expect(call(asset: crypto).volatility).to be_within(1e-9).of(daily * Math.sqrt(365))
+      expect(call.swings.volatility).to be_within(1e-9).of(daily * Math.sqrt(252))
+      expect(call(asset: crypto).swings.volatility).to be_within(1e-9).of(daily * Math.sqrt(365))
     end
 
     it "needs twenty changes" do
       swing(stock, days: 20)
 
-      expect(call.volatility).to be_nil
+      expect(call.swings.volatility).to be_nil
     end
 
     it "leaves out the change over a hole in the history", :aggregate_failures do
       swing(stock, days: 21)
-      without_hole = call.volatility
+      without_hole = call.swings.volatility
       seed("2024-01-02" => 900)
 
-      expect(call).to have_attributes(volatility: without_hole, holes: [[day("2023-01-22"), day("2024-01-02")]])
+      expect(call.swings.volatility).to eq(without_hole)
+      expect(call.holes).to eq([[day("2023-01-22"), day("2024-01-02")]])
     end
   end
 
@@ -154,6 +162,6 @@ RSpec.describe Assets::PastPerformanceService do
 
     expect(result.change).to be_within(1e-9).of(4.0)
     expect(result.years.sole.change).to be_within(1e-9).of(4.0)
-    expect(result).to have_attributes(yearly: nil, largest_fall: nil, volatility: nil, lowest: [day("2021-12-31"), -0.1])
+    expect(result).to have_attributes(swings: nil, lowest: [day("2021-12-31"), -0.1])
   end
 end

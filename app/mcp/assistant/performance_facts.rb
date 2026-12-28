@@ -12,8 +12,7 @@ module Assistant
 
     def to_h
       { dividends: AssetFacts.dividends(@asset), from: close(@past.first), to: close(@past.last), **change,
-        change_percent_a_year: rounded(@past.yearly), highest: close(@past.highest), lowest: close(@past.lowest),
-        largest_fall: largest_fall, volatility_percent: rounded(@past.volatility),
+        highest: close(@past.highest), lowest: close(@past.lowest), **swings,
         by_year: by("%Y", @past.years), by_month: by("%Y-%m", @past.months),
         no_prices_between: @past.holes.presence }.compact
     end
@@ -24,9 +23,16 @@ module Assistant
 
     def close((date, close)) = { date: date, close: AssetFacts.figure(close) }
 
-    def largest_fall
-      fall = @past.largest_fall or return
-      { percent: rounded(fall.change), from: fall.from, to: fall.to, back_on: fall.back_on }.compact
+    def swings
+      swings = @past.swings or return {}
+      { change_percent_a_year: rounded(swings.yearly), best_day: day(swings.best_day), worst_day: day(swings.worst_day),
+        largest_fall: fall(swings.largest_fall), volatility_percent: rounded(swings.volatility) }
+    end
+
+    def day(move) = ({ date: move.first, percent: rounded(move.last) } if move)
+
+    def fall(fall)
+      { percent: rounded(fall.change), from: fall.from, to: fall.to, back_on: fall.back_on }.compact if fall
     end
 
     # {"2025": 17.88, "2026 up to 2026-12-24": 12.31}

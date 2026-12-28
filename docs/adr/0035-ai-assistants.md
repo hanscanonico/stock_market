@@ -35,7 +35,8 @@ ChatGPT, accept nothing but a sign-in with OAuth.
   limits. It starts from the user of the
   token, never from an id that the assistant sends.
 - **Answers are computed results.** Daily closes go back one year at most, for one asset at a time, on Pro too. We don't
-  hand out the prices in bulk. Every price and indicator has its date or time.
+  hand out the prices in bulk: older periods are measured by `get_performance`, which gives the change between two dates,
+  the largest fall and each calendar year. Every price and indicator has its date or time.
 - **An agent is read as its page shows it.** `get_arena_agent` takes any public agent, Claude's with their reasons, and
   the user's private ones. The private agent of someone else is answered like one that doesn't exist.
 - **An assistant can also trade**, by choosing what an agent made for it holds: [ADR 0036](0036-picks-from-an-ai-assistant.md).
@@ -84,4 +85,7 @@ ChatGPT, accept nothing but a sign-in with OAuth.
   answer. Asked what $1,000 invested in the past had become, Claude Haiku found `run_simulation` 0 times out of 4,
   `simulate_investment` 7 times out of 12, and all 12 times once the instructions said that we work it out. The others
   guessed from memory, or searched the web.
+- A model trusts its memory for the past of a well-known asset, whatever the tools are called. On twelve questions such as
+  the S&P 500's worst year since 2000, Claude Haiku never used `get_performance`. It did 21 times out of 24 once the
+  instructions told it to take prices and returns from the tools rather than from memory or the web.
 - The answers go to the company behind the assistant. The privacy page says so.

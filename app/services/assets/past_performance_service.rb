@@ -10,14 +10,16 @@ module Assets
     # Fewer daily changes say little about how much a price swings.
     FEWEST_CHANGES = 20
     LONGEST_BY_MONTH = 2.years
+    FIRST_DAYS = { year: ->(date) { Date.new(date.year) }, month: ->(date) { Date.new(date.year, date.month) } }.freeze
 
+    # +first+, +last+, +highest+ and +lowest+ are [date, close]. A rate changes in points and has no +swings+.
+    Result = Data.define(:first, :last, :change, :highest, :lowest, :swings, :years, :months, :holes)
+    # +best_day+ and +worst_day+ are [date, change].
+    Swings = Data.define(:yearly, :best_day, :worst_day, :largest_fall, :volatility)
     # +back_on+ is the day that the close was at its high again.
     Fall = Data.define(:change, :from, :to, :back_on)
     # +up_to+ is the last close of a year or a month that isn't over.
     Span = Data.define(:first_day, :change, :up_to)
-    # +first+, +last+, +highest+ and +lowest+ are [date, close]. A rate changes in points, and only that.
-    Result = Data.define(:first, :last, :change, :yearly, :highest, :lowest, :largest_fall, :volatility, :years,
-                         :months, :holes)
 
     def initialize(asset:, from: nil, to: Date.current)
       @asset = asset
@@ -30,7 +32,7 @@ module Assets
 
       first, last = closes.values_at(0, -1)
       Result.new(first: first, last: last, change: change(first, last), highest: closes.max_by(&:last),
-                 lowest: closes.min_by(&:last), years: spans(:year), months: months, holes: holes, **swings)
+                 lowest: closes.min_by(&:last), swings: swings, years: spans(:year), months: months, holes: holes)
     end
 
     private
@@ -61,14 +63,20 @@ module Assets
     def change((_, before), (_, after)) = @asset.rate? ? after - before : change_percent(before, after)
 
     def swings
-      return { yearly: nil, largest_fall: nil, volatility: nil } if @asset.rate?
+      return if @asset.rate?
 
-      { yearly: yearly, largest_fall: largest_fall, volatility: volatility }
+      worst, best = extreme_days if days.many?
+      Swings.new(yearly: yearly, best_day: best, worst_day: worst, largest_fall: largest_fall, volatility: volatility)
     end
 
     def yearly
       (first, before), (last, after) = closes.values_at(0, -1)
       annualized_percent(after / before, first, last) if last >= first.next_year
+    end
+
+    def extreme_days
+      days.minmax_by { |(_, before), (_, after)| after / before }
+          .map { |before, after| [after.first, change(before, after)] }
     end
 
     def largest_fall
@@ -81,9 +89,9 @@ module Assets
 
     # The standard deviation of the daily log returns, as a yearly rate.
     def volatility
-      moves = contiguous_segments(closes).flat_map { |days| days.each_cons(2).map { |(_, a), (_, b)| Math.log(b / a) } }
-      return if moves.size < FEWEST_CHANGES
+      return if days.size < FEWEST_CHANGES
 
+      moves = days.map { |(_, before), (_, after)| Math.log(after / before) }
       mean = moves.sum / moves.size
       variance = moves.sum { |move| (move - mean)**2 } / (moves.size - 1)
       Math.sqrt(variance * sessions_per_year) * 100
@@ -92,12 +100,19 @@ module Assets
     # A cryptocurrency has a close every day.
     def sessions_per_year = @asset.category == "crypto" ? 365 : VolatilityService::SESSIONS_PER_YEAR
 
+    def segments = @segments ||= contiguous_segments(closes)
+
+    # Each close after the one before it.
+    def days = @days ||= segments.flat_map { |segment| segment.each_cons(2).to_a }
+
+    def holes = segments.each_cons(2).map { |before, after| [before.last.first, after.first.first] }
+
     def months = closes.last.first <= closes.first.first + LONGEST_BY_MONTH ? spans(:month) : []
 
     # Those that the period covers from their first session, each measured from the last close before it.
     def spans(unit)
-      days = bars.group_by { |date, _| date.public_send(:"beginning_of_#{unit}") }
-      days.each_cons(2).filter_map do |(_, before), (first_day, within)|
+      sessions = bars.group_by { |date, _| FIRST_DAYS.fetch(unit).call(date) }
+      sessions.each_cons(2).filter_map do |(_, before), (first_day, within)|
         next if @from && within.first.first < @from
         next if first_day - before.last.first > START_TOLERANCE_DAYS
 
@@ -113,10 +128,6 @@ module Assets
         return
       end
       Span.new(first_day: first_day, change: change(before, after), up_to: up_to)
-    end
-
-    def holes
-      closes.each_cons(2).filter_map { |(before, _), (after, _)| [before, after] if after - before > DATA_GAP_DAYS }
     end
   end
 end

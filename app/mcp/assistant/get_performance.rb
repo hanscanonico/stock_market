@@ -9,8 +9,8 @@ module Assistant
     tool_name "get_performance"
     title "How assets did over a past period"
     description "How one to five assets did between two dates, however old: change from the first close to the last, " \
-                "rate a year, largest fall, volatility, highest and lowest close, and the change of each calendar " \
-                "year, and of each month of up to two years. For a day alone, give it twice."
+                "rate a year, largest fall, volatility, highest and lowest close, best and worst day, and the change " \
+                "of each calendar year, and of each month of up to two years. For a day alone, give it twice."
     takes({ symbols: { type: "array", minItems: 1, maxItems: MOST, items: SYMBOL },
             from: { **DATE, description: "The change starts from the close of this day, or the last one before it: " \
                                          "for all of 2022, 2021-12-31. Our oldest close unless given" },
@@ -38,6 +38,8 @@ module Assistant
 
     def without_closes(asset)
       first, last = [asset.asset_values.minimum(:date), asset.asset_values.maximum(:date)].map { it&.iso8601 }
+      return I18n.t("assistant.no_closes") unless first
+
       I18n.t("assistant.no_closes_then", first: first, last: last)
     end
   end
