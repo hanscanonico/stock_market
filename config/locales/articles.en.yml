@@ -15,7 +15,6 @@ en:
       reading_time:
         one: "1 min read"
         other: "%{count} min read"
-      toc: "On this page"
       table: "Table"
       instruments: "Instruments in this article"
       related: "Keep reading"

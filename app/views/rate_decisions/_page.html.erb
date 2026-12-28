@@ -7,28 +7,30 @@
       <p class="mt-4"><%= t("rate_decisions.next", date: l(page.upcoming.first, format: :session)) %></p>
     <% end %>
 
-    <%= render "rate_decisions/groups", groups: page.groups, last_date: page.last_date, index_name: page.index_name %>
-    <%= render "rate_decisions/meetings", page: page %>
+    <%= render layout: "shared/sections" do %>
+      <%= render "rate_decisions/groups", groups: page.groups, last_date: page.last_date, index_name: page.index_name %>
+      <%= render "rate_decisions/meetings", page: page %>
 
-    <h2 class="mt-6"><%= t("rate_decisions.reading") %></h2>
-    <% t("#{bank}.reading").each_value do |note| %>
-      <p class="mt-2"><%= note %></p>
-    <% end %>
+      <%= section_title t("rate_decisions.reading") %>
+      <% t("#{bank}.reading").each_value do |note| %>
+        <p class="mt-2"><%= note %></p>
+      <% end %>
 
-    <% if page.upcoming.any? %>
-      <h2 class="mt-6"><%= t("rate_decisions.calendar") %></h2>
-      <p class="mt-2"><%= t("#{bank}.calendar_note") %></p>
-      <ul class="mt-2">
-        <% page.upcoming.each do |date| %>
-          <li class="mt-1"><%= l(date, format: :session) %></li>
-        <% end %>
-      </ul>
-      <p class="mt-2"><%= link_to t("market_dates.link"), market_dates_path %></p>
-    <% end %>
+      <% if page.upcoming.any? %>
+        <%= section_title t("rate_decisions.calendar") %>
+        <p class="mt-2"><%= t("#{bank}.calendar_note") %></p>
+        <ul class="mt-2">
+          <% page.upcoming.each do |date| %>
+            <li class="mt-1"><%= l(date, format: :session) %></li>
+          <% end %>
+        </ul>
+        <p class="mt-2"><%= link_to t("market_dates.link"), market_dates_path %></p>
+      <% end %>
 
-    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
-    <%= render layout: "shared/see_also", locals: { title: t("rate_decisions.more") } do %>
-      <%= yield %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also", locals: { title: t("rate_decisions.more") } do %>
+        <%= yield %>
+      <% end %>
     <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>

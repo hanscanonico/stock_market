@@ -1,0 +1,8 @@
+<% sections = yield %>
+<nav class="on-this-page study-contents" aria-labelledby="on-this-page-title">
+  <div class="on-this-page-box">
+    <p id="on-this-page-title" class="on-this-page-title"><%= t("shared.on_this_page") %></p>
+    <ul class="on-this-page-list" role="list"><%= content_for(:sections) %></ul>
+  </div>
+</nav>
+<%= sections %>

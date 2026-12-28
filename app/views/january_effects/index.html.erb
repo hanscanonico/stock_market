@@ -6,51 +6,53 @@
   <% if @page.any? %>
     <p class="mt-4"><strong><%= t("january_effects.answer", ahead: @page.january.ahead, total: @page.january.total, year: @page.first_year, gap: article_percent(@page.january.gap, precision: 2, unit: false)) %></strong></p>
     <p class="mt-4"><%= january_effect_months_text(@page) %></p>
-    <% @page.indexes.each do |index| %>
-      <h2 class="mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
-      <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
-    <% end %>
-
-    <h2 class="mt-6"><%= t("january_effects.months") %></h2>
-    <p class="mt-2"><%= t("january_effects.months_note", month: month_and_year(@page.last_month)) %></p>
-    <%= render layout: "table", locals: { label: t("january_effects.months"), first_column: t("january_effects.columns.month") } do %>
-      <% @page.averages.each do |month, average| %>
-        <tr>
-          <th scope="row"><%= calendar_month_name(month) %></th>
-          <% [average.small, average.large].each do |change| %>
-            <td class="<%= article_change_class(change, precision: 2) %>"><%= article_percent(change, precision: 2) %></td>
-          <% end %>
-          <td>
-            <span class="<%= article_change_class(average.gap, precision: 2) %>"><%= article_percent(average.gap, precision: 2, unit: false) %></span>
-            <span class="period-table-note"><%= whole_percent(average.ahead_share) %></span>
-          </td>
-        </tr>
+    <%= render layout: "shared/sections" do %>
+      <% @page.indexes.each do |index| %>
+        <%= section_title index.name, instrument_path(index.symbol) %>
+        <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
       <% end %>
-    <% end %>
 
-    <h2 class="mt-6"><%= t("january_effects.years") %></h2>
-    <%= render layout: "table", locals: { label: t("january_effects.years"), first_column: t("january_effects.columns.year") } do %>
-      <% @page.years.each do |january| %>
-        <tr>
-          <th scope="row"><%= january.first_day.year %></th>
-          <% [january.small, january.large].each do |change| %>
-            <td class="<%= article_change_class(change) %>"><%= article_percent(change) %></td>
-          <% end %>
-          <td class="<%= article_change_class(january.gap) %>"><%= article_percent(january.gap, unit: false) %></td>
-        </tr>
+      <%= section_title t("january_effects.months") %>
+      <p class="mt-2"><%= t("january_effects.months_note", month: month_and_year(@page.last_month)) %></p>
+      <%= render layout: "table", locals: { label: t("january_effects.months"), first_column: t("january_effects.columns.month") } do %>
+        <% @page.averages.each do |month, average| %>
+          <tr>
+            <th scope="row"><%= calendar_month_name(month) %></th>
+            <% [average.small, average.large].each do |change| %>
+              <td class="<%= article_change_class(change, precision: 2) %>"><%= article_percent(change, precision: 2) %></td>
+            <% end %>
+            <td>
+              <span class="<%= article_change_class(average.gap, precision: 2) %>"><%= article_percent(average.gap, precision: 2, unit: false) %></span>
+              <span class="period-table-note"><%= whole_percent(average.ahead_share) %></span>
+            </td>
+          </tr>
+        <% end %>
       <% end %>
-    <% end %>
 
-    <h2 class="mt-6"><%= t("january_effects.reading.title") %></h2>
-    <% %w[gap origin method].each do |note| %>
-      <p class="mt-2"><%= t("january_effects.reading.#{note}") %></p>
-    <% end %>
-    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
-    <%= render layout: "shared/see_also" do %>
-      <li><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
-      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li><%= link_to t("nav.markets"), markets_path %></li>
-      <li><%= link_to_article "stock-market-indexes-explained" %></li>
+      <%= section_title t("january_effects.years") %>
+      <%= render layout: "table", locals: { label: t("january_effects.years"), first_column: t("january_effects.columns.year") } do %>
+        <% @page.years.each do |january| %>
+          <tr>
+            <th scope="row"><%= january.first_day.year %></th>
+            <% [january.small, january.large].each do |change| %>
+              <td class="<%= article_change_class(change) %>"><%= article_percent(change) %></td>
+            <% end %>
+            <td class="<%= article_change_class(january.gap) %>"><%= article_percent(january.gap, unit: false) %></td>
+          </tr>
+        <% end %>
+      <% end %>
+
+      <%= section_title t("january_effects.reading.title") %>
+      <% %w[gap origin method].each do |note| %>
+        <p class="mt-2"><%= t("january_effects.reading.#{note}") %></p>
+      <% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
+        <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+        <li><%= link_to t("nav.markets"), markets_path %></li>
+        <li><%= link_to_article "stock-market-indexes-explained" %></li>
+      <% end %>
     <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>

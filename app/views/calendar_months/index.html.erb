@@ -4,24 +4,26 @@
   <h1><%= t("calendar_months.title") %></h1>
   <p class="mt-4"><%= t("calendar_months.intro") %></p>
   <% if @page.indexes.any? %>
-    <%= render partial: "index", collection: @page.indexes, as: :index %>
-    <%= render "rallies", indexes: @page.indexes, years: @page.rally_years %>
+    <%= render layout: "shared/sections" do %>
+      <%= render partial: "index", collection: @page.indexes, as: :index %>
+      <%= render "rallies", indexes: @page.indexes, years: @page.rally_years %>
 
-    <h2 class="mt-6"><%= t("calendar_months.reading.title") %></h2>
-    <% %w[tendency extremes dividends saturdays].each do |note| %>
-      <p class="mt-2"><%= t("calendar_months.reading.#{note}") %></p>
-    <% end %>
-    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
-    <%= render layout: "shared/see_also" do %>
-      <li><%= link_to t("half_years.nav"), half_years_path %></li>
-      <li><%= link_to t("quarters.nav"), quarters_path %></li>
-      <li><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
-      <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
-      <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
-      <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
-      <li><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
-      <% %w[time-in-the-market-vs-timing-the-market cac-40-historical-returns].each do |slug| %>
-        <li><%= link_to_article slug %></li>
+      <%= section_title t("calendar_months.reading.title") %>
+      <% %w[tendency extremes dividends saturdays].each do |note| %>
+        <p class="mt-2"><%= t("calendar_months.reading.#{note}") %></p>
+      <% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("half_years.nav"), half_years_path %></li>
+        <li><%= link_to t("quarters.nav"), quarters_path %></li>
+        <li><%= link_to t("january_barometers.nav"), january_barometers_path %></li>
+        <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
+        <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+        <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
+        <li><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
+        <% %w[time-in-the-market-vs-timing-the-market cac-40-historical-returns].each do |slug| %>
+          <li><%= link_to_article slug %></li>
+        <% end %>
       <% end %>
     <% end %>
   <% else %>

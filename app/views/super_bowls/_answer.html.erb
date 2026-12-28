@@ -1,0 +1,4 @@
+<p class="mt-4"><%= t("super_bowls.record_html", right: page.record.right, total: page.record.total, rises: page.record.rises) %></p>
+<% if page.recent %>
+  <p class="mt-2"><%= t("super_bowls.recent", right: page.recent.right, total: page.recent.total, rises: page.recent.rises) %></p>
+<% end %>

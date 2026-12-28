@@ -1,4 +1,4 @@
-<h2 class="mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<%= section_title index.name, instrument_path(index.symbol) %>
 <p class="text-muted text-sm mt-1"><%= t("purchase_days.basis.#{index.dividends}", date: l(index.last_date, format: :session)) %></p>
 <p class="mt-2"><strong><%= monthly_plans_headline(index) %></strong></p>
 <h3 class="mt-6"><%= t("monthly_plans.finished.title") %></h3>
