@@ -9,11 +9,11 @@ en:
         one: "%{count} test a day"
         other: "%{count} tests a day"
       alerts:
-        one: "%{count} alert"
-        other: "%{count} alerts"
+        one: "%{count}\u00a0alert"
+        other: "%{count}\u00a0alerts"
       screens:
-        one: "%{count} saved screen"
-        other: "%{count} saved screens"
+        one: "%{count}\u00a0saved screen"
+        other: "%{count}\u00a0saved screens"
     steps:
       test:
         name: "Test your own rules"

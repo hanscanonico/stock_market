@@ -29,7 +29,7 @@ RSpec.describe "Launch offer bar", :js do
     go_on_to_support
     find(".offer-bar").click_link("See the plans")
 
-    expect(page).to have_css("h1", text: "Never miss a move on the stocks you follow")
+    expect(page).to have_css("h1", text: "Free to use. Pro lifts the limits.")
     expect(page).to have_no_css(".offer-bar")
   end
 

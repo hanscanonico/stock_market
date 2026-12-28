@@ -9,11 +9,11 @@ module SitePitchHelper
     !user_signed_in? && AREAS_WITHOUT_PITCH.exclude?(controller_path.split("/").first) && !current_page?(root_path)
   end
 
-  def site_free_plan
-    limits = { tests: Entitlement::FREE_DAILY_BACKTESTS, alerts: Entitlement::FREE_ACTIVE_ALERTS,
-               screens: Entitlement::FREE_SAVED_SCREENERS }
-    parts = limits.to_h { |name, count| [name, t(name, scope: "site_pitch.free_parts", count: count)] }
-    t("site_pitch.free", **parts)
+  def site_free_plan = t("site_pitch.free", **free_plan_parts)
+
+  def free_plan_parts
+    { tests: Entitlement::FREE_DAILY_BACKTESTS, alerts: Entitlement::FREE_ACTIVE_ALERTS, screens: Entitlement::FREE_SAVED_SCREENERS }
+      .to_h { |name, count| [name, t(name, scope: "site_pitch.free_parts", count: count)] }
   end
 
   def site_steps

@@ -14,8 +14,8 @@ RSpec.describe "Subscriptions" do
       before { sign_out :user }
 
       it "shows both plans and the price, in either language, open to search engines" do
-        { "/pricing" => ["€0/month", "Launch price", "€5/month", "You keep this price for as long as you stay subscribed.", "Create a free account"],
-          "/fr/pricing" => ["0 €/mois", "Prix de lancement", "5 €/mois", "Vous gardez ce prix tant que dure votre abonnement.", "Créer un compte gratuit"] }.each do |path, texts|
+        { "/pricing" => ["€0/month", "Launch price", "€5/month", "Your price doesn't go up while you stay subscribed.", "Create a free account"],
+          "/fr/pricing" => ["0 €/mois", "Prix de lancement", "5 €/mois", "Votre prix n'augmente pas tant que dure votre abonnement.", "Créer un compte gratuit"] }.each do |path, texts|
           get path
 
           expect(response).to have_http_status(:ok)
@@ -44,15 +44,40 @@ RSpec.describe "Subscriptions" do
         end
       end
 
-      it "promises the money back beside the button, in either language", :aggregate_failures do
+      it "promises the money back beside the plans, in either language", :aggregate_failures do
         { "/pricing" => ["30-day money-back guarantee.", "within 30 days of your first payment"],
           "/fr/pricing" => ["Satisfait ou remboursé pendant 30 jours.", "dans les 30 jours qui suivent votre premier paiement"] }.each do |path, texts|
           get path
-          plan = response.parsed_body.at_css(".pricing-plan-pro")
+          promises = response.parsed_body.at_css(".pricing-plans .pricing-promises")
 
-          expect(plan.text.squish).to include(*texts)
-          expect(plan.at_css("a[href='mailto:support@vantage-ledger.com']")).to be_present
+          expect(promises.text.squish).to include(*texts)
+          expect(promises.at_css("a[href='mailto:support@vantage-ledger.com']")).to be_present
         end
+      end
+
+      it "says in each plan what it holds", :aggregate_failures do
+        { "/pricing" => ["10 tests a day, 1 alert and 1 saved screen.",
+                         "No limit* on tests, alerts and saved screens, and an email when your screens find new stocks."],
+          "/fr/pricing" => ["10 tests par jour, 1 alerte et 1 screener enregistré.",
+                            "Tests, alertes et screeners enregistrés sans limite*, et un e-mail quand vos screeners trouvent de nouvelles actions."] }
+          .each do |path, sums|
+          get path
+
+          expect(response.parsed_body.css(".pricing-plan-sum").map { it.text.tr("\u00a0", " ") }).to eq(sums)
+          expect(response.parsed_body.at_css(".pricing-plan-sum a[href='#fair_use']")).to be_present
+        end
+      end
+
+      it "gives each price in dollars to those who read the site in English", :aggregate_failures do
+        create(:foreign_exchange, symbol: "EURUSD=X", current_price: 1.1, current_price_date: Date.yesterday)
+
+        get "/pricing"
+        %w[monthly yearly].zip(%w[$5.50 $44.00]) do |billing, price|
+          expect(response.parsed_body.css(".pricing-plan-pro .pricing-dollars.pricing-#{billing}").map(&:text))
+            .to eq(["About #{price} at the current exchange rate"])
+        end
+        get "/fr/pricing"
+        expect(response.parsed_body.css(".pricing-dollars")).to be_empty
       end
 
       it "shows no email that the last close gives nothing to say in" do
