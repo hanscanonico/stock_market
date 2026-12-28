@@ -7,10 +7,10 @@ on:
   # For the pushes and merges of our own workflows: GitHub starts no run for them, or one that waits for a person.
   workflow_dispatch:
 
-# A new push to a pull request supersedes its running checks. Each master push
-# gets a group of its own, so none is cancelled and every merge deploys.
+# A new push to a pull request supersedes its running checks. On master a run always finishes, and of
+# those waiting behind it GitHub keeps the newest, which tests and deploys the merges before it too.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.sha }}
+  group: ci-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
