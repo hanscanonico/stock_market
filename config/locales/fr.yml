@@ -2,8 +2,8 @@ fr:
   seo:
     default_description: "Suivez les actions, ETF, crypto, forex, matières premières et taux d'intérêt. Simulez vos stratégies d'investissement avec VantageLedger."
     homepage:
-      title: "Alertes e-mail et screener pour les marchés financiers"
-      description: "Recevez un e-mail quand une action atteint votre prix, ou remplit une condition sur son RSI ou son MACD, aux cours de clôture quotidiens ou pendant la séance."
+      title: "Testez vos idées d'investissement en Bourse"
+      description: "Voyez ce qu'une idée d'investissement aurait donné sur dix ans de cours de clôture quotidiens, et recevez un e-mail quand une action atteint votre prix."
     instruments:
       title: "Cours des actions, ETF, cryptomonnaies et devises"
       description: "Parcourez actions, ETF, crypto, indices, forex, matières premières et taux d'intérêt, avec les prix actuels pendant l'ouverture des marchés."
@@ -731,9 +731,30 @@ fr:
 
   homepage:
     hero:
-      headline: "Recevez un e-mail quand une action remplit vos conditions"
-      subtitle: "Choisissez un prix à atteindre, ou une condition comme le RSI qui passe sous 30. Nous vérifions les prix toutes les cinq minutes, et les indicateurs après chaque clôture."
+      headline: "Testez vos idées d'investissement avant d'y mettre votre argent"
+      subtitle: "Voyez ce qu'elles auraient donné sur dix ans de prix réels, face à la simple conservation. Sans coder."
       cta: "Créer un compte gratuit"
+      free: "Gratuit : %{tests}, %{alerts} et %{screens}. Sans carte bancaire."
+      free_parts:
+        tests:
+          one: "%{count} test par jour"
+          other: "%{count} tests par jour"
+        alerts:
+          one: "%{count} alerte"
+          other: "%{count} alertes"
+        screens:
+          one: "%{count} screener enregistré"
+          other: "%{count} screeners enregistrés"
+      steps:
+        test:
+          name: "Testez vos propres règles"
+          text: "sur des actions, des fonds ou des cryptos."
+        find:
+          name: "Trouvez les actions"
+          text: "qui remplissent une condition aujourd'hui."
+        told:
+          name: "Recevez un e-mail"
+          text: "quand une action en remplit une, ou atteint votre prix."
       no_account: "Sans inscription"
       claude: "Avec de l'argent fictif, ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
       claude_waiting: "Ses modèles placent de l'argent fictif chaque jour de bourse. Leurs premières manches sont encore en cours."
@@ -743,6 +764,28 @@ fr:
       screener: "Les actions américaines dont le RSI est sous 30 ou au-dessus de 70, et vos propres conditions."
       industries: "Actions par secteur"
       industries_text: "Quels secteurs se portent bien, des puces et des banques au spatial et aux cryptos."
+    tested_idea:
+      title: "Est-ce que ça aurait marché ?"
+      idea: "Idée"
+      asset: "Actif"
+      rules:
+        dip_in_uptrend: "Acheter %{asset} après une forte baisse au sein d'une longue hausse. Revendre après le rebond."
+        golden_cross: "Détenir %{asset} seulement tant que sa moyenne à 50 jours dépasse sa moyenne à 200 jours."
+        200_day_average: "Détenir %{asset} seulement tant que son prix dépasse sa moyenne des 200 dernières séances."
+        rsi_30_70: "Acheter %{asset} quand son prix semble trop bas (RSI sous 30). Vendre quand il semble trop haut (RSI au-dessus de 70)."
+      verdicts:
+        beat: "Oui : elle a rapporté plus que de simplement conserver %{asset}."
+        behind: "Non : il aurait mieux valu simplement conserver %{asset}."
+        lost: "Non : elle a perdu de l'argent, et il aurait mieux valu simplement conserver %{asset}."
+      holding: "Simple conservation"
+      drop: "plus forte baisse %{drop}"
+      more: "Voir le test complet"
+      chart: "Ce que %{amount} sont devenus"
+      sp500: "S&P 500"
+      note: "%{dates}, frais compris. Sur le graphique, une même hauteur est une même hausse en pourcentage. Les performances passées ne préjugent pas des performances futures."
+    told:
+      headline: "Recevez un e-mail quand cela arrive"
+      text: "Choisissez un prix à atteindre, ou une condition comme le RSI qui passe sous 30. Nous vérifions les prix toutes les cinq minutes, et les indicateurs après chaque clôture."
 
   movers:
     title: "Palmarès des actions américaines"
@@ -779,7 +822,7 @@ fr:
           other: "%{count} actions ont clôturé à un nouveau plus bas, la plus forte baisse en tête."
 
   footer:
-    tagline: "Alertes e-mail et screener pour les marchés financiers"
+    tagline: "Testez vos idées, trouvez des actions, recevez des alertes e-mail"
     copyright: "© %{year} VantageLedger. Tous droits réservés."
     about: "À propos"
     support: "Support"

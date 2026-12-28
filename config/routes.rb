@@ -49,6 +49,9 @@ Rails.application.routes.draw do
     get "alpha-arena/last-years-best", to: "arena/last_years_bests#show", as: :arena_last_years_best
     get "alpha-arena/compare/:pair",  to: "arena/strategy_pairs#show", as: :arena_strategy_pair
     get "alpha-arena/strategies/:asset", to: "arena/asset_strategies#show", as: :arena_asset_strategies
+    # The home page shows the short version in a frame, whose links work without one too.
+    get "alpha-arena/examples/:slug/:asset", to: "arena/tested_ideas#show",
+                                             constraints: ->(request) { request.headers["Turbo-Frame"] == Arena::TestedIdea::FRAME }
     get "alpha-arena/examples/:slug(/:asset)", to: "arena/examples#show", as: :arena_example
     get "alpha-arena/portfolios",     to: "arena/portfolios#index", as: :arena_portfolios
     get "alpha-arena/portfolios/:slug", to: "arena/portfolios#show", as: :arena_portfolio

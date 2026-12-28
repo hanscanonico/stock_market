@@ -13,13 +13,13 @@ RSpec.describe "The example of a price alert" do
     end
   end
 
-  ["/", "/stock-alerts"].each do |path|
+  { "/" => "h3", "/stock-alerts" => "h2" }.each do |path, heading|
     it "takes a visitor from #{path} to a new account, where the alert waits", :aggregate_failures do
       driven_by(:rack_test)
       visit path
 
       within(".alert-example") do
-        expect(page).to have_css("h2", text: "An alert on TSLA, set on September 25").and have_text("Email on ")
+        expect(page).to have_css(heading, text: "An alert on TSLA, set on September 25").and have_text("Email on ")
         click_button "Set this alert now"
       end
 

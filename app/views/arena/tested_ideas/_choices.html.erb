@@ -1,0 +1,12 @@
+<%# locals: (kind:, choices:, chosen:) %>
+<div class="tested-idea-choices is-<%= kind %>" role="group" aria-labelledby="tested_<%= kind %>_label">
+  <p id="tested_<%= kind %>_label"><%= t("homepage.tested_idea.#{kind}") %></p>
+  <ul role="list">
+    <% choices.each do |example, name| %>
+      <% current = example.key == chosen.key %>
+      <li><%= link_to name, arena_example_path(**example.path_params),
+                      id: "tested_#{kind}_#{name.parameterize}", aria: { current: ("true" if current) },
+                      class: class_names("category-pill", "category-pill-active": current) %></li>
+    <% end %>
+  </ul>
+</div>

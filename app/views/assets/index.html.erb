@@ -1,6 +1,8 @@
 <% set_seo(**list_seo(@page)) %>
 <% provide(:searched, @page.query) %>
 
+<%= render "home_hero", hero: @hero if @hero %>
+
 <% if @markets&.any? %>
   <section class="market-strip" aria-label="<%= t("live_quotes.markets.title") %>">
     <%= tag.div(class: "container", **live_quotes_attributes("live_markets", live_markets_path)) do %>
@@ -9,7 +11,6 @@
   </section>
 <% end %>
 
-<%= render "home_hero", hero: @hero if @hero %>
 <%= render "first_steps" if @first_steps %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
