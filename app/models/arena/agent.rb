@@ -37,7 +37,8 @@ module Arena
 
     RESERVED_SLUGS = %w[agents assets backtests claude examples stop-loss take-profit indicator-settings
                         win-rate strategies market-falls last-years-best best-strategy signals trading-costs
-                        buy-and-hold skill-or-luck compare portfolios stock-picks follows feed results new edit].freeze
+                        buy-and-hold skill-or-luck compare portfolios rotations stock-picks follows feed results
+                        new edit].freeze
 
     def strategy
       @strategy ||= Arena::StrategyRegistry.build(self)
