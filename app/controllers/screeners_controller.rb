@@ -6,7 +6,7 @@ class ScreenersController < ApplicationController
 
   def index
     @screener = Screeners::IndexPage.build(params: screener_params, ability: current_ability, user: current_user)
-    return show_ready_screens unless @screener.accessible?
+    return show_ready_screens if !@screener.accessible? || @screener.nothing_asked?
     return unless @screener.submitted? && !@screener.empty_watchlist?
 
     if @screener.criteria.valid? && !screener_allowance.allows?(@screener.scan_fingerprint)

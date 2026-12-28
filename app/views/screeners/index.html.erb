@@ -2,14 +2,12 @@
 
 <div class="container mt-6">
   <div class="title-row">
-    <div>
-      <h1><%= t("screener.title") %></h1>
-      <p class="text-muted text-sm mt-1"><%= t("screener.subtitle") %></p>
-    </div>
+    <h1><%= t("screener.title") %></h1>
     <% if user_signed_in? %>
       <%= link_to t("saved_screeners.index.title"), saved_screeners_path, class: "btn btn-outline btn-sm" %>
     <% end %>
   </div>
+  <p class="text-muted text-sm mb-6"><%= t("screener.subtitle") %></p>
 
   <% if @screener.accessible? %>
     <div class="screener-layout" data-controller="chosen-order">
@@ -25,7 +23,11 @@
             <%= t("screener.scans_remaining", count: screener_scans_remaining) %>
           </p>
         <% end %>
-        <% if @screener.empty_watchlist? %>
+        <% if @previews %>
+          <%= turbo_frame_tag "ready_screens", target: "_top" do %>
+            <%= render "ready_screens/previews", previews: @previews %>
+          <% end %>
+        <% elsif @screener.empty_watchlist? %>
           <%= render "watchlists/empty" %>
           <%= render "save_form", screener: @screener if @screener.saved_screener %>
         <% elsif @screener.submitted? %>
@@ -38,19 +40,9 @@
       <% end %>
     </div>
   <% else %>
-    <div class="mb-4">
+    <div class="mb-6">
       <%= render "shared/gate_notice", type: :signup, message: t("gates.screener_signup") %>
     </div>
-    <% if @previews.session_date %>
-      <%= tag.div(class: "flex flex-col gap-6 mt-6", **live_list_attributes(@previews, url: live_ready_screens_path)) do %>
-        <%= render partial: "ready_screens/preview", collection: @previews.pages, as: :preview %>
-      <% end %>
-      <div class="list-notes">
-        <p><%= ready_screens_note(@previews.session_date, @previews, values_now: @previews) %></p>
-        <%= render "ready_screens/method" %>
-      </div>
-    <% else %>
-      <p class="text-muted mt-6"><%= t("movers.no_prices") %></p>
-    <% end %>
+    <%= render "ready_screens/previews", previews: @previews %>
   <% end %>
 </div>

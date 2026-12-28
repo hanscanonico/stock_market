@@ -1,14 +1,17 @@
 .screener-layout {
   display: grid;
-  grid-template-columns: var(--form-column) minmax(0, 1fr);
   gap: var(--space-6);
-  align-items: start;
 }
 
-@media (max-width: 48em) {
+@media (width >= 60em) {
   .screener-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: var(--form-column) minmax(0, 1fr);
+    align-items: start;
   }
+}
+
+@media (min-width: 37.5em) and (width < 60em) {
+  .screener-layout .form-group.is-wide { flex-basis: 45%; }
 }
 
 .screener-form-panel {
