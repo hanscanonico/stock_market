@@ -38,9 +38,13 @@ RSpec.describe "Libraries written by others", :js do
 
     def visit_with_answers
       visit about_path
-      page.execute_script(<<~JS, project)
-        const [project] = arguments
-        window.fetch = async (address) => new Response(JSON.stringify(/config/.test(address) ? project : {}))
+      page.execute_script(<<~JS, project, PosthogSettings.host)
+        const [project, posthog] = arguments, { fetch } = window
+        window.fetch = async (address, options) => {
+          if (!String(address).startsWith(posthog)) return fetch(address, options)
+
+          return new Response(JSON.stringify(/config/.test(address) ? project : {}))
+        }
       JS
     end
 
@@ -50,8 +54,12 @@ RSpec.describe "Libraries written by others", :js do
     end
 
     def refuse_cookies
-      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
+      reopen_the_banner
       click_button I18n.t("cookie_consent.decline")
+    end
+
+    def reopen_the_banner
+      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
     end
 
     # It would otherwise ignore everything that a browser driven by a test does.
@@ -72,6 +80,8 @@ RSpec.describe "Libraries written by others", :js do
     end
 
     def sent_name = page.evaluate_script("library.capture('a click')?.event")
+    def visitor = page.evaluate_script("library.get_distinct_id()")
+    def recorder = page.evaluate_script("library.sessionRecording.status")
 
     it "has it and its parts come from our own address alone, once cookies are accepted", :aggregate_failures do
       expect(scripts).not_to include(/posthog/)
@@ -85,6 +95,15 @@ RSpec.describe "Libraries written by others", :js do
       expect(scripts).not_to include(/sentry/)
     end
 
+    it "knows the visitor from one page to the next", :aggregate_failures do
+      accept_cookies
+      known = visitor
+      click_link I18n.t("footer.support")
+
+      expect(page).to have_css("h1", text: "Support")
+      expect(visitor).to eq(known)
+    end
+
     it "leaves nothing of it in the browser once they are refused again", :aggregate_failures do
       accept_cookies
       expect(stored).not_to be_empty
@@ -94,21 +113,41 @@ RSpec.describe "Libraries written by others", :js do
       wait_until_nothing_is_stored
     end
 
-    it "goes quiet in another tab too, and stores nothing there", :aggregate_failures do
-      other_tab = open_new_window
-      within_window(other_tab) { visit_with_answers }
-      accept_cookies
-      within_window(other_tab) do
-        wait_for_posthog
-        expect(sent_name).to eq("a click")
+    context "with a second tab" do
+      let(:second_tab) { open_new_window }
+
+      before do
+        within_window(second_tab) { visit_with_answers }
+        accept_cookies
+        within_window(second_tab) { wait_for_posthog }
       end
 
-      refuse_cookies
-      wait_until("!window.library")
-      within_window(other_tab) do
-        wait_until_nothing_is_stored
-        expect(sent_name).to be_nil
-        expect(stored).to be_empty
+      it "goes quiet there too, and stores nothing", :aggregate_failures do
+        within_window(second_tab) { expect(sent_name).to eq("a click") }
+
+        refuse_cookies
+        wait_until("!window.library")
+        within_window(second_tab) do
+          wait_until_nothing_is_stored
+          expect([sent_name, recorder]).to eq([nil, "disabled"])
+          expect(stored).to be_empty
+        end
+      end
+
+      it "takes a visitor who accepts later for somebody else there", :aggregate_failures do
+        known = within_window(second_tab) { visitor }
+        refuse_cookies
+        within_window(second_tab) { wait_until("library.config.disable_persistence") }
+        visit_with_answers
+        reopen_the_banner
+        accept_cookies
+
+        within_window(second_tab) do
+          wait_until("library.sessionRecording.status === 'active'")
+          expect(sent_name).to eq("a click")
+          expect(stored).not_to be_empty
+          expect(visitor).not_to eq(known)
+        end
       end
     end
   end

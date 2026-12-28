@@ -48,7 +48,7 @@ export default class extends Controller {
     this.loadPostHog()
   }
 
-  // Loaded trackers can't be unloaded, and write once more as the page closes. The next page drops what they stored.
+  // Loaded trackers can't be unloaded. The other tabs, where nobody just clicked, keep theirs asleep until their next page.
   refuse() {
     this.#choose("refused")
     if (this.#analyticsRunning()) location.reload()
@@ -115,7 +115,7 @@ export default class extends Controller {
 
   // Google Analytics sets _ga* on the parent domain; PostHog keeps ph_* in a cookie and in both storages.
   async #forgetTrackers() {
-    if (window.__posthogLoaded) (await this.#loadPosthog()).set_config({ disable_persistence: true })
+    if (window.__posthogLoaded) this.#switchPosthog(await this.#loadPosthog(), { asleep: true })
 
     const tracker = /^(_ga|ph_)/
     const parentDomain = location.hostname.split(".").slice(-2).join(".")
@@ -138,9 +138,17 @@ export default class extends Controller {
     }
   }
 
+  #switchPosthog(posthog, { asleep }) {
+    posthog.set_config({ disable_persistence: asleep, disable_session_recording: asleep })
+  }
+
   async loadPostHog() {
     // Signing in is a Turbo visit, not a page load, so a loaded PostHog still has to learn who this is.
-    if (window.__posthogLoaded) return this.#identify(await this.#loadPosthog())
+    if (window.__posthogLoaded) {
+      const posthog = await this.#loadPosthog()
+      if (posthog.config.disable_persistence) this.#startAnew(posthog)
+      return this.#identify(posthog)
+    }
 
     const key = document.querySelector('meta[name="posthog-key"]')?.content
     const host = document.querySelector('meta[name="posthog-host"]')?.content
@@ -166,6 +174,12 @@ export default class extends Controller {
     this.#captureTurboVisits(posthog)
 
     window.__posthogLoaded = true
+  }
+
+  // The visitor who refused was forgotten: accepting later makes them somebody else.
+  #startAnew(posthog) {
+    posthog.reset()
+    this.#switchPosthog(posthog, { asleep: false })
   }
 
   #identify(posthog) {
