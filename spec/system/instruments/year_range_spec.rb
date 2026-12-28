@@ -46,6 +46,13 @@ RSpec.describe "52-week range on an instrument page" do
     expect(year_range).to eq("52-week range (closes) 5,000.00 to 6,000.00 At the high")
   end
 
+  it "tells the ends apart for a price under a cent" do
+    seed_closes(360 => 0.007, 200 => 0.002868, 1 => 0.0035)
+    visit instrument_path("NKE")
+
+    expect(year_range).to eq("52-week range (adjusted closes) $0.002868 to $0.0070 50.00% below the high")
+  end
+
   it "stays silent for a stock with less than a year of closes" do
     seed_closes(100 => 40.0, 1 => 50.0)
     visit instrument_path("NKE")

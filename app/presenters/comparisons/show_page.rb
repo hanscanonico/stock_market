@@ -65,9 +65,7 @@ module Comparisons
     end
 
     def year_range_notes
-      year_range_gaps.map do |side|
-        [:"year_range_#{side.year_range}", { symbol: side.asset.symbol, date: session(end_date) }]
-      end
+      year_range_gaps.map { |side| [:year_range_short, { symbol: side.asset.symbol, date: session(end_date) }] }
     end
   end
 end

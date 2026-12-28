@@ -41,8 +41,9 @@ RSpec.describe Assets::YearRange do
     expect(described_class.for(stock)).to be_nil
   end
 
-  it "has none for an asset that closed under a cent" do
-    expect(range_for(360 => 0.02, 0 => 0.0099)).to be_nil
+  it "spans closes under a cent" do
+    expect(range_for(360 => 0.007, 100 => 0.002868, 0 => 0.0035))
+      .to have_attributes(low: 0.002868.to_d, high: 0.007.to_d, position: :between, percent_below_high: 50)
   end
 
   context "with an asset that stopped trading" do

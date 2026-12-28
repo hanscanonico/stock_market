@@ -109,7 +109,7 @@ RSpec.describe Comparisons::FiguresService do
       low, high = year_closes(etf, result.end_date).minmax
 
       expect(result.sides.first.year_range).to have_attributes(low: low, high: high)
-      expect(result.year_range_gaps).to contain_exactly(have_attributes(asset: stock, year_range: :short))
+      expect(result.year_range_gaps).to contain_exactly(have_attributes(asset: stock))
     end
   end
 
