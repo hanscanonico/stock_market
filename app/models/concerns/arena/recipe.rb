@@ -1,13 +1,15 @@
 # frozen_string_literal: true
 
 module Arena
-  # What users write to make a strategy of their own, a Rulebook or a Mix, kept in an agent's or a backtest's config.
+  # What users write to make a strategy of their own, a Rulebook, a Mix or a Rotation, kept in an agent's or a
+  # backtest's config.
   module Recipe
     extend ActiveSupport::Concern
 
     include ActiveModel::Validations
 
     MAX_SYMBOLS = 10
+    SPANS = { **Calendar::SPANS.slice("week", "month", "year"), "quarter" => Calendar::Span.new(:month, 3) }.freeze
 
     included do
       validate :symbols_can_be_traded
@@ -29,7 +31,18 @@ module Arena
       end
 
       def current(symbol) = SymbolsNames::Successors.current(symbol.to_s)
+
+      # In order, so the same list written in another one is the same test.
+      def chosen_symbols(submitted)
+        Array(submitted).map(&:to_s).compact_blank.map { |symbol| current(symbol) }.uniq.sort
+      end
     end
+
+    # What the user chose, all of its #symbols unless it says otherwise.
+    def listed = symbols
+
+    # The strategy's numbers that are part of it, and so given by its sentences.
+    def own_numbers = []
 
     # Among its #symbols.
     def untradeable_symbols = symbols - UniverseService.assets.where(symbol: symbols).pluck(:symbol)
@@ -38,7 +51,7 @@ module Arena
 
     def symbols_can_be_traded
       return if symbols.empty?
-      return errors.add(:base, :too_many_symbols, count: MAX_SYMBOLS) if symbols.size > MAX_SYMBOLS
+      return errors.add(:base, :too_many_symbols, count: MAX_SYMBOLS) if listed.size > MAX_SYMBOLS
 
       refused = untradeable_symbols
       errors.add(:base, :untradeable_symbols, symbols: refused.to_sentence) if refused.any?

@@ -10,7 +10,7 @@ module Arena
 
     # A strategy on a single asset is measured against holding that asset.
     def self.symbol_for(agent)
-      symbols = agent.universe_symbols
+      symbols = agent.listed_symbols
       return symbols.first if symbols.one?
 
       BY_CATEGORY.fetch(agent.universe_category || shared_category(symbols), SYMBOL)

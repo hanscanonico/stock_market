@@ -1113,6 +1113,8 @@ fr:
       avg_return: "Rendement moyen"
       fees: "Frais payés"
       trades: "Transactions"
+    recipe:
+      each_round: "Recommence à chaque manche"
     mix:
       name: "Répartition fixe"
       holds: "Détient %{parts}"
@@ -1634,7 +1636,7 @@ fr:
             base:
               run_in_progress: "Un backtest est déjà en cours. Attendez qu'il se termine."
               daily_limit: "Vous pouvez lancer au maximum %{count} backtests en 24 heures."
-              too_little_history: "Les actifs choisis n'ont pas assez d'historique de prix pour ces règles."
+              too_little_history: "Les actifs choisis n'ont pas assez d'historique de prix pour ces réglages. Essayez des périodes plus courtes, ou des actifs dont l'historique est plus long."
               book_never_fills: "Les actifs de cette stratégie n'ont jamais assez d'historique pour tenir %{count} positions. Choisissez moins de positions."
             starts_on:
               before_history: "est trop ancienne : les actifs de cette stratégie ont assez d'historique à partir du %{date}."
@@ -1710,6 +1712,9 @@ fr:
 
   activemodel:
     errors:
+      messages:
+        too_many_symbols: "Choisissez au plus %{count} actifs."
+        untradeable_symbols: "Une stratégie ne peut pas négocier %{symbols}."
       models:
         arena/rule:
           attributes:
@@ -1721,18 +1726,16 @@ fr:
           attributes:
             base:
               nothing_to_hold: "Choisissez au moins un actif et son pourcentage."
-              too_many_symbols: "Choisissez au plus %{count} actifs."
-              untradeable_symbols: "Une stratégie ne peut pas négocier %{symbols}."
               percent_without_asset: "Choisissez l'actif qui reçoit %{percent}\_%."
               percent_out_of_range: "Donnez à %{symbol} un pourcentage entre 1 et 100."
               asset_twice: "Il y a plus d'un pourcentage pour %{symbols}."
               over_the_whole: "Les pourcentages font %{total}\_% au total. Ils ne peuvent pas dépasser 100\_%."
+            rebalance:
+              inclusion: "doit être year, quarter, month ou never"
         arena/rulebook:
           attributes:
             base:
               no_buy_rule: "Ajoutez au moins une règle d'achat."
-              too_many_symbols: "Choisissez au plus %{count} actifs."
-              untradeable_symbols: "Une stratégie ne peut pas négocier %{symbols}."
               invalid_rule: "%{side} %{position} : %{problem}."
               crossing_without_sell_rule: "Ajoutez une règle de vente, un objectif de gain ou un stop suiveur : un croisement ne dure qu'un jour, la stratégie vendrait donc dès le lendemain."
               stop_loss_out_of_range: "Le stop-loss doit être un nombre entre 1 et 90."

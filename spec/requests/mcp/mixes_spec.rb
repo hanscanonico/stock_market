@@ -47,6 +47,8 @@ RSpec.describe "A fixed mix through MCP" do
     expect(refused.call({ symbol: "VTI", percent: 0.4 })).to end_with("Give VTI a percentage between 1 and 100.")
     expect(refused.call({ symbol: "EURUSD=X", percent: 50 })).to end_with("A strategy can't trade EURUSD=X.")
     expect(refusal_of("create_arena_agent", name: "Empty", strategy: "fixed_mix")).to end_with("Choose at least one asset and its percentage.")
+    expect(refusal_of("run_backtest", strategy: "fixed_mix", settings: { mix: [{ symbol: "VTI", percent: 60 }], rebalance: "week" }))
+      .to end_with("Rebalance must be year, quarter, month or never")
     expect(ask("run_backtest", strategy: "fixed_mix", settings: { mix: [{ symbol: "NOPE", percent: 50 }] })).to include('no asset with the symbol "NOPE"')
     expect(Arena::Backtest.count + Arena::Agent.count).to eq(0)
   end

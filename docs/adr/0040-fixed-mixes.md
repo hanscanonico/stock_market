@@ -37,6 +37,7 @@ answered for one pair of funds, in a table.
 - The engine agrees with `Articles::RebalancingService`, which was written apart from it. From 2003 and from 2010 to
   2025, 60% SPY and 40% IEF give the same return a year to within 0.06 of a point. The guide rebalances at the last
   close of a year and the Arena at the first one of the next.
-- Other strategies still never cut back a holding that grew.
+- Strategies that rank still never cut back a holding that grew. A rotation, which came next, does
+  ([ADR 0041](0041-rotations.md)).
 - An AI assistant sets a mix up as it does rules, through `run_backtest` and `create_arena_agent`.
 - This isn't the page for a user's real holdings that the site once had. It is fake money, like the rest of the Arena.

@@ -7,8 +7,7 @@ module Arena
     include Recipe
 
     PERCENTS = 1..100
-    SCHEDULE = { "year" => Calendar::SPANS.fetch("year"), "quarter" => Calendar::Span.new(:month, 3),
-                 "month" => Calendar::SPANS.fetch("month"), "never" => nil }.freeze
+    SCHEDULE = { **SPANS.slice("year", "quarter", "month"), "never" => nil }.freeze
     FIELDS = [:rebalance, { mix: %i[symbol percent] }].freeze
     # The one that the guide on rebalancing follows.
     EXAMPLE = { "mix" => [{ "symbol" => "VTI", "percent" => 60 }, { "symbol" => "BND", "percent" => 40 }] }.freeze

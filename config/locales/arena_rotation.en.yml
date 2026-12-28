@@ -1,0 +1,58 @@
+en:
+  arena:
+    agents:
+      form:
+        param_labels:
+          months: "Months to look back"
+    strategies:
+      rotation: "Holds the assets of its owner's list that rose the most in recent months, and chooses again on a schedule."
+    rotation:
+      name: "Rotation"
+      holds:
+        one: "Holds the asset that rose the most over the last %{months}, among %{symbols}"
+        other: "Holds in equal parts the %{count} assets that rose the most over the last %{months}, among %{symbols}"
+      holds_all: "Holds each of these that rose over the last %{months}, in equal parts: %{symbols}"
+      holds_single: "Holds %{symbols} if it rose over the last %{months}, and %{refuge} if it fell"
+      in_cash: "cash"
+      months:
+        one: "month"
+        other: "%{count} months"
+      chooses_again:
+        week: "Chooses again every week, counted from the day it starts"
+        month: "Chooses again every month, counted from the day it starts"
+        quarter: "Chooses again every three months, counted from the day it starts"
+        year: "Chooses again every year, counted from the day it starts"
+      instead:
+        none:
+          one: "Holds it even if it fell"
+          other: "Holds them even if they fell"
+        cash:
+          one: "Holds cash instead if it fell"
+          other: "Holds cash in place of any that fell"
+        asset:
+          one: "Holds %{symbol} instead if it fell"
+          other: "Holds %{symbol} in place of any that fell"
+      form:
+        symbols: "Assets to choose from"
+        symbols_hint: "Up to %{count}. It compares how much each one changed over the months you set, and holds the best in equal parts."
+        rebalance: "Choose again"
+        schedule:
+          week: "Every week"
+          month: "Every month"
+          quarter: "Every three months"
+          year: "Every year"
+        refuge: "In place of one that fell"
+        hold_anyway: "Nothing: hold it anyway"
+        cash: "Cash"
+        refuge_hint: "Many choose cash or a bond fund, for the times when even the best of the list has fallen."
+
+  activemodel:
+    errors:
+      models:
+        arena/rotation:
+          attributes:
+            base:
+              nothing_to_choose_from: "Give it assets to choose from."
+              always_the_same: "It would always hold everything on its list. Give it fewer places or more assets, or say what to hold in place of one that fell."
+            rebalance:
+              inclusion: "must be week, month, quarter or year"

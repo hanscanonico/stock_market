@@ -1,6 +1,7 @@
+<%# locals: (recipe:, in_rounds: false) %>
 <% if recipe %>
   <ul class="arena-rulebook">
-    <% arena_recipe_sentences(recipe).each do |sentence| %>
+    <% arena_recipe_sentences(recipe, in_rounds: in_rounds).each do |sentence| %>
       <li><%= sentence %></li>
     <% end %>
   </ul>

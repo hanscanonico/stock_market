@@ -3,7 +3,8 @@
 module Arena
   # One input group per strategy; the Stimulus controller toggles them by data-strategy.
   class AgentForm
-    RECIPE_FIELDS = { Rulebook => "arena/rules/fields", Mix => "arena/mixes/fields" }.freeze
+    RECIPE_FIELDS = { Rulebook => "arena/rules/fields", Mix => "arena/mixes/fields",
+                      Rotation => "arena/rotations/fields" }.freeze
     MIX_ROWS_SHOWN = 4
 
     def self.build(agent: nil, params: {}, can_publish: false, strategies: StrategyRegistry.user_selectable)
@@ -41,7 +42,7 @@ module Arena
     end
 
     def mix
-      @mix ||= Mix.build(mix_config)
+      @mix ||= Mix.build(config_for("fixed_mix"))
     end
 
     # As many rows as a mix may have, the unused ones empty: those to show at once, and the others.
@@ -55,9 +56,13 @@ module Arena
       @mix_assets ||= UniverseService.assets.where(symbol: mix.symbols).index_by(&:symbol)
     end
 
-    def chosen_assets
-      @chosen_assets ||= UniverseService.assets.where(symbol: rulebook.symbols).in_name_order
+    def rotation
+      @rotation ||= Rotation.build(config_for("rotation"))
     end
+
+    def chosen_assets = @chosen_assets ||= assets_named(rulebook.symbols)
+    def rotation_assets = @rotation_assets ||= assets_named(rotation.listed)
+    def refuge_assets = @refuge_assets ||= rotation.refuge_symbol ? assets_named(rotation.refuge_symbol) : []
 
     def horizon_options
       Arena::Agent::HORIZONS.map { |h| [I18n.t("arena.horizons.#{h}"), h] }
@@ -102,11 +107,17 @@ module Arena
 
     private
 
-    def config_for(strategy_key)
-      return rules_config if StrategyRegistry.ruled?(strategy_key)
+    def assets_named(symbols) = UniverseService.assets.where(symbol: symbols).in_name_order.to_a
 
-      StrategyRegistry.mixed?(strategy_key) ? mix_config : submitted_config
+    def config_for(strategy_key)
+      recipe = StrategyRegistry.recipe_of(strategy_key)
+      return submitted_config if recipe.nil?
+      return rules_config if recipe == Rulebook
+
+      written_for?(strategy_key) ? submitted_config : recipe::EXAMPLE
     end
+
+    def written_for?(strategy_key) = @params[:strategy_key] == strategy_key.to_s && submitted_config.any?
 
     def submitted_config
       @submitted_config ||= @params[:config].to_h.with_indifferent_access
@@ -118,8 +129,5 @@ module Arena
 
       (template || RuleTemplate.default).config.merge(submitted_config.slice(:symbols, *Rulebook::LIMITS.keys))
     end
-
-    # An example too, until the user has submitted a mix.
-    def mix_config = submitted_config.key?(:mix) ? submitted_config : Mix::EXAMPLE
   end
 end

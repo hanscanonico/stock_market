@@ -84,10 +84,6 @@ module Arena
       (template || portfolio)&.name || StrategyRegistry.label_for(strategy_key)
     end
 
-    def settings
-      StrategyRegistry.settings_for(strategy_key, config)
-    end
-
     def frictionless?
       config["frictionless"].present?
     end

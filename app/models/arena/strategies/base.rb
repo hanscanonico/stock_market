@@ -23,6 +23,10 @@ module Arena
       # the others, and sells their holdings whole.
       def scheduled? = false
 
+      # What an asset must have before it can be ranked: bars, and months since its first one.
+      def bars_needed = window_rows
+      def months_needed = 0
+
       # Whether an agent without a round can open one that day.
       def ready_on?(_date) = true
 

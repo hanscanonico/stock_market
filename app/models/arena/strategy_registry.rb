@@ -32,6 +32,8 @@ module Arena
     REGISTRY = {
       custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, params: { top_n: TOP_N }, recipe: Rulebook),
       fixed_mix: Entry.new(klass: Arena::Strategies::FixedMix, recipe: Mix),
+      rotation: Entry.new(klass: Arena::Strategies::Rotation, recipe: Rotation,
+                          params: { top_n: TOP_N.merge(default: 3), months: { min: 1, max: 12, default: 6 } }),
       assistant_picks: Entry.new(klass: Arena::Strategies::AssistantPicks, params: { top_n: TOP_N }, takes_picks: true),
       oversold_rsi: Entry.new(
         klass: Arena::Strategies::OversoldRsi, label: "Mean Reverter",
@@ -108,8 +110,10 @@ module Arena
     end
 
     def self.replayable?(key) = replayable.key?(key.to_s.to_sym)
-    def self.ruled?(key) = REGISTRY[key.to_s.to_sym]&.recipe == Rulebook
-    def self.mixed?(key) = REGISTRY[key.to_s.to_sym]&.recipe == Mix
+    # A class that includes Recipe, nil for the strategies that users don't write.
+    def self.recipe_of(key) = REGISTRY[key.to_s.to_sym]&.recipe
+    def self.ruled?(key) = recipe_of(key) == Rulebook
+    def self.mixed?(key) = recipe_of(key) == Mix
     def self.takes_picks?(key) = REGISTRY[key.to_s.to_sym]&.takes_picks || false
 
     # The strategies the house runs itself, on every horizon.
@@ -134,9 +138,9 @@ module Arena
       entries.flat_map { |entry| entry.params.keys }.uniq + entries.filter_map(&:recipe).uniq.flat_map { it::FIELDS }
     end
 
-    # A Rulebook or a Mix as +config+ has it, nil for the other strategies.
+    # A Rulebook, a Mix or a Rotation as +config+ has it, nil for the other strategies.
     def self.recipe_in(config, key:)
-      REGISTRY[key.to_s.to_sym]&.recipe&.build(config)
+      recipe_of(key)&.build(config)
     end
 
     def self.claude_models = claude_keys.map { |key| fetch(key).fixed.fetch(:model) }

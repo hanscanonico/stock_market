@@ -39,11 +39,7 @@ module Arena
       Arena::StrategyRegistry.description_for(@agent.strategy_key)
     end
 
-    delegate :recipe, to: :agent
-
-    def settings
-      Arena::StrategyRegistry.settings_for(@agent.strategy_key, @agent.config)
-    end
+    delegate :recipe, :settings, to: :agent
 
     def valued_on = @last_turn&.on
     def current_value = @standing&.value

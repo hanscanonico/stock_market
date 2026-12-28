@@ -25,21 +25,16 @@ RSpec.describe "An agent that holds a fixed mix" do
 
   def weekdays(from, to) = (from..to).select(&:on_weekday?)
   def store(asset, closes) = seed_asset_values(asset, closes.keys) { |day, i| { close: closes[day].to_f, volume: 1_000 + i } }
-  def run(*days) = days.each { |day| Arena::DailyJob.new.send(:advance, agent.reload, day) }
+  def run(*days) = run_days(agent, *days)
 
   def round = agent.current_round
 
-  # In percent of the whole.
-  def shares_of_the_whole(on:)
-    marks = Arena::Valuation.new(market: Arena::StoredMarket.new, on: on).marks(Arena::HoldingsService.call(round: round))
-    whole = Arena::Valuation.sum(marks, cash: round.cash_balance)
-    marks.to_h { |mark| [mark.position.asset.symbol, (mark.usd_value * 100 / whole).round(1)] }
-  end
+  def shares(on:) = shares_of_the_whole(round, on: on)
 
   it "buys the mix on its first day, and keeps the rest in cash", :aggregate_failures do
     run(first_day)
 
-    expect(shares_of_the_whole(on: first_day)).to eq("SPY" => 50.0, "IEF" => 30.0, "BTC-USD" => 10.0)
+    expect(shares(on: first_day)).to eq("SPY" => 50.0, "IEF" => 30.0, "BTC-USD" => 10.0)
     expect(round.cash_balance).to eq(10_000)
     expect(round.positions.pluck(:weight)).to contain_exactly(0.5, 0.3, 0.1)
   end
@@ -48,14 +43,14 @@ RSpec.describe "An agent that holds a fixed mix" do
     before { run(first_day, first_day + 1, new_year - 1) }
 
     it "lets the mix drift until then" do
-      expect(shares_of_the_whole(on: new_year - 1)).to include("SPY" => 66.7, "IEF" => 20.0)
+      expect(shares(on: new_year - 1)).to include("SPY" => 66.7, "IEF" => 20.0)
     end
 
     it "waits for the first day of the year that all of it trades, then goes back to its percentages", :aggregate_failures do
       expect { run(new_year) }.not_to change(Arena::Trade, :count)
 
       run(new_year + 1)
-      expect(shares_of_the_whole(on: new_year + 1)).to eq("SPY" => 50.0, "IEF" => 30.0, "BTC-USD" => 10.0)
+      expect(shares(on: new_year + 1)).to eq("SPY" => 50.0, "IEF" => 30.0, "BTC-USD" => 10.0)
       expect(round.trades.where(executed_on: new_year + 1).order(:id).map { |trade| [trade.asset.symbol, trade.side] })
         .to eq([%w[SPY sell], %w[IEF buy], %w[BTC-USD buy]])
     end
@@ -82,7 +77,7 @@ RSpec.describe "An agent that holds a fixed mix" do
 
       expect { run(new_year + 1, new_year + 4) }.not_to change(Arena::Trade, :count)
       run(new_year + 5)
-      expect(shares_of_the_whole(on: new_year + 5)).to include("SPY" => 50.0, "IEF" => 30.0)
+      expect(shares(on: new_year + 5)).to include("SPY" => 50.0, "IEF" => 30.0)
     end
   end
 
@@ -101,11 +96,11 @@ RSpec.describe "An agent that holds a fixed mix" do
 
     it "leaves its part in cash, and buys it at its first close", :aggregate_failures do
       run(first_day)
-      expect(shares_of_the_whole(on: first_day)).to eq("SPY" => 50.0, "BTC-USD" => 10.0)
+      expect(shares(on: first_day)).to eq("SPY" => 50.0, "BTC-USD" => 10.0)
       expect(round.cash_balance).to eq(40_000)
 
       run(first_day + 4)
-      expect(shares_of_the_whole(on: first_day + 4)).to eq("SPY" => 50.0, "IEF" => 30.0, "BTC-USD" => 10.0)
+      expect(shares(on: first_day + 4)).to eq("SPY" => 50.0, "IEF" => 30.0, "BTC-USD" => 10.0)
     end
   end
 
@@ -121,7 +116,7 @@ RSpec.describe "An agent that holds a fixed mix" do
 
     it "sells it though the mix has no other share, and goes on with the rest", :aggregate_failures do
       expect(round.trades.side_sell.find_by!(asset: gone)).to have_attributes(price: 20, fee: 0, executed_on: first_day + 11)
-      expect(shares_of_the_whole(on: new_year + 1)).to eq("SPY" => 60.0)
+      expect(shares(on: new_year + 1)).to eq("SPY" => 60.0)
     end
   end
 
@@ -133,7 +128,7 @@ RSpec.describe "An agent that holds a fixed mix" do
     end
 
     it "keeps what it was paid, and leaves that part in cash from then on", :aggregate_failures do
-      expect(shares_of_the_whole(on: new_year + 1)).to eq("SPY" => 50.0, "BTC-USD" => 10.0)
+      expect(shares(on: new_year + 1)).to eq("SPY" => 50.0, "BTC-USD" => 10.0)
       expect(round.trades.side_sell.find_by!(asset: bonds)).to have_attributes(price: 60, fee: 0)
     end
   end

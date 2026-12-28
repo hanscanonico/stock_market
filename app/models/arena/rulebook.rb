@@ -28,16 +28,11 @@ module Arena
     # +fields+ is a submitted form or a saved config; rows left empty are dropped.
     def self.build(fields)
       fields = fields.to_h.stringify_keys
-      new(category: fields["category"].presence, symbols: symbols(fields["symbols"]),
+      new(category: fields["category"].presence, symbols: chosen_symbols(fields["symbols"]),
           rank_by: fields["rank_by"].presence || RANKINGS.first,
           buy: rules(fields["buy"]), sell: rules(fields["sell"]),
           **LIMITS.keys.index_with { |limit| percent(fields[limit.to_s]) })
     end
-
-    def self.symbols(chosen)
-      Array(chosen).map(&:to_s).compact_blank.map { |symbol| current(symbol) }.uniq.sort
-    end
-    private_class_method :symbols
 
     def self.rules(submitted)
       rows_in(submitted).reject { |row| row["indicator_kind"].blank? }.map { |row| Rule.build(row) }

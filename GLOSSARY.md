@@ -33,7 +33,9 @@
 
 - **Benchmark**: what an agent is compared with, bought at its first close and held with no costs (`Arena::Benchmark`). SPY for the leaderboard and agent pages; a backtest of a commodity or crypto strategy uses gold or bitcoin. Not an agent, so it has no rank. See ADR-0019.
 - **Rulebook**: a user's own strategy: what to buy, when to sell, which assets and which matches first (`Arena::Rulebook`). Each of its **rules** is one indicator condition, the same as in alerts and the screener. See ADR-0020.
-- **Mix**: a user's own strategy without rules: assets held at set percentages and brought back to them on a schedule (`Arena::Mix`). A rulebook and a mix are the two kinds of **recipe** (`Arena::Recipe`). See ADR-0040.
+- **Mix**: a user's own strategy without rules: assets held at set percentages and brought back to them on a schedule (`Arena::Mix`). See ADR-0040.
+- **Rotation**: a user's own strategy that holds the assets of a list that rose the most over some months, and chooses again on a schedule (`Arena::Rotation`). Its **refuge** is what it holds in place of one that fell: an asset or cash. See ADR-0041.
+- **Recipe**: a strategy that users write themselves: a rulebook, a mix or a rotation (`Arena::Recipe`)
 - **Classic portfolio**: a well-known mix, such as the 60/40, that the site tests and renews for everyone to read (`Arena::ClassicPortfolio`, `config/arena_portfolios.yml`). All of them run from the same day. Never a user's own holdings
 - **Decision**: what an agent should hold from a day on, best first, made outside the engine (`Arena::Decision`): by Claude for the house's agents, for one day, or by the AI assistant of a member for theirs, where it is a **list** of **picks** that stands until the next one. See ADR-0005 and ADR-0036.
 - **Equal split**: the stake spread over every asset a strategy could have bought, again each year, at no cost (`Arena::Replay::EvenSplit`). Separates what the rules did from what the list did. See ADR-0020. Beside a mix stands the same one never rebalanced instead.

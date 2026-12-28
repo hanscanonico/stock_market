@@ -17,7 +17,7 @@
 <div class="form-fields on-one-line mt-4">
   <div class="fits-choices">
     <%= label_tag "config_rebalance", t("arena.mix.form.rebalance"), class: "form-label" %>
-    <%= select_tag "config[rebalance]", options_for_select(arena_rebalance_options, form.mix.rebalance),
+    <%= select_tag "config[rebalance]", options_for_select(arena_schedule_options(Arena::Mix), form.mix.rebalance),
                    id: "config_rebalance", class: "form-select", aria: { describedby: "config_rebalance_hint" } %>
   </div>
 </div>

@@ -25,17 +25,25 @@ module Arena
 
     private
 
-    # All or nothing: a price that isn't there yet, or can't be trusted, puts everything off to the next day.
     def follow_schedule(held)
       holdings = held.index_by(&:asset)
-      return unless @agent.strategy.due?(@ledger.rebalanced_on, on: @on, held: holdings.keys, universe: universe)
+      return unless @agent.strategy.due?(@ledger.rebalanced_on, on: @on, since: @ledger.round.started_on,
+                                                                held: holdings.keys, universe: universe)
 
-      targets = @agent.strategy.targets(universe)
-      quote_all(holdings.keys | targets.keys)
-      return unless (holdings.keys | targets.keys).all? { |asset| trades_today?(asset) }
+      targets = @agent.strategy.targets(universe, market: @market, on: @on)
+      return if targets.nil? || !settled_today?(holdings.keys | targets.keys)
 
       bring_back(holdings, targets)
       @ledger.rebalanced(@on)
+    end
+
+    # All or nothing: a price that isn't there yet, or can't be trusted, puts everything off to the next day. To stay in
+    # cash is a choice too, for a day on which something it could have bought trades.
+    def settled_today?(traded)
+      watched = traded.presence || @agent.choices(universe)
+      quote_all(watched)
+      trading, closed = watched.partition { |asset| trades_today?(asset) }
+      trading.any? && (traded.empty? || closed.empty?)
     end
 
     def bring_back(holdings, targets)

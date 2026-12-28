@@ -40,6 +40,20 @@ RSpec.describe Arena::Replay::EvenSplit do
     end
   end
 
+  context "with a rotation that falls back on another asset" do
+    let(:listed) { create_list(:stock, 2) }
+    let(:refuge) { create(:etf, symbol: "BND") }
+    let(:agent) { Arena::Agent.new(strategy_key: "rotation", horizon: "continuous", config: { "symbols" => listed.map(&:symbol), "refuge" => "BND" }) }
+
+    it "leaves that one out, as the rotation doesn't choose it", :aggregate_failures do
+      [*listed, refuge].zip([200, 100, 900]) { |asset, close| closes(asset, friday - 1 => 100, friday => 100, friday + 3 => close) }
+      split = split_through(friday + 3)
+
+      expect(split.points.last).to eq([friday + 3, 150_000.0])
+      expect(split.size).to eq(2)
+    end
+  end
+
   it "splits what it has again each year, over the assets listed since" do
     monday = Date.new(2026, 1, 5)
     closes(create(:stock), friday - 1 => 100, friday => 100, monday => 200, monday + 7 => 200)

@@ -30,7 +30,7 @@
 
   <%= form_with url: run_arena_backtest_path, method: :post, data: { controller: "arena-agent-form" } do |f| %>
     <%= hidden_field_tag :from, @form.origin.token, id: nil if @form.origin %>
-    <%= render "arena/agents/strategy_fields", f: f, form: @form %>
+    <%= render "arena/agents/strategy_fields", f: f, form: @form.strategy_fields %>
 
     <div class="form-fields on-one-line mb-2">
       <div>

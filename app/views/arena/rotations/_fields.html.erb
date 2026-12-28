@@ -1,0 +1,19 @@
+<%# locals: (form:) %>
+<%= render "arena/symbols_picker", id: "config_rotation_symbols", label: t("arena.rotation.form.symbols"),
+                                   hint: t("arena.rotation.form.symbols_hint", count: Arena::Rotation::MAX_SYMBOLS),
+                                   assets: form.rotation_assets, chosen: form.rotation.listed %>
+<div class="form-fields on-one-line">
+  <div class="fits-choices">
+    <%= label_tag "config_rotation_rebalance", t("arena.rotation.form.rebalance"), class: "form-label" %>
+    <%= select_tag "config[rebalance]", options_for_select(arena_schedule_options(Arena::Rotation), form.rotation.rebalance),
+                   id: "config_rotation_rebalance", class: "form-select" %>
+  </div>
+  <div>
+    <%= label_tag "config_refuge", t("arena.rotation.form.refuge"), class: "form-label" %>
+    <%= select_tag "config[refuge]", options_for_select(arena_refuge_options(form.refuge_assets), form.rotation.refuge),
+                   id: "config_refuge", class: "form-select", include_blank: t("arena.rotation.form.hold_anyway"),
+                   aria: { describedby: "config_refuge_hint" },
+                   data: asset_picker_data(tom_select_options_url_value: arena_assets_path(format: :json)) %>
+  </div>
+</div>
+<p id="config_refuge_hint" class="text-xs text-muted mt-1 mb-4"><%= t("arena.rotation.form.refuge_hint") %></p>

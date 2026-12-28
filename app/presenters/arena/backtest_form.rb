@@ -3,8 +3,8 @@
 module Arena
   # The strategy fields are the agent form's, so a backtest can become an agent with the same settings.
   class BacktestForm
-    delegate :strategy_options, :selected_strategy_key, :strategy_groups, :template, :rule_rows, :rulebook,
-             :chosen_assets, :mix, :mix_rows, :mix_assets, :frictionless_selected?, to: :@strategy_fields
+    delegate :selected_strategy_key, :template, :rulebook, :chosen_assets, :mix, :frictionless_selected?,
+             to: :strategy_fields
 
     def self.build(params:, viewer:, backtest: nil)
       new(params: params, viewer: viewer, backtest: backtest)
@@ -22,7 +22,7 @@ module Arena
                                          strategies: StrategyRegistry.replayable)
     end
 
-    attr_reader :backtest, :latest, :origin
+    attr_reader :backtest, :latest, :origin, :strategy_fields
 
     def errors
       @backtest.errors.full_messages
