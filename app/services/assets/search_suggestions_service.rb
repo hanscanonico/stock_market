@@ -11,7 +11,11 @@ module Assets
                       stock stocks share shares price action actions cours bourse prix].freeze
 
     Candidate = Data.define(:symbol, :words) do
-      def every_word?(others) = others.all? { |other| words.any? { |word| word.start_with?(other) } }
+      # The symbol counts as one or two: "LVMH MC.PA".
+      def every_word?(others)
+        of_symbol = symbol.downcase.scan(/[a-z0-9]+/)
+        others.all? { |other| of_symbol.include?(other) || words.any? { |word| word.start_with?(other) } }
+      end
 
       # Words are also joined with their neighbours: "cocacola", "dowjones".
       def slips(text, word_count)
@@ -37,12 +41,19 @@ module Assets
     def call
       return [] if @query.blank?
 
-      in_another_category.presence || Asset.in_symbol_order(similar.first(LIMIT).map(&:symbol))
+      in_another_category.presence || Asset.in_symbol_order(similar.first(LIMIT).map(&:symbol)).presence || in_capitals
     end
 
     private
 
     def in_another_category = Asset.search(@query).order(:symbol).first(LIMIT)
+
+    # "NVDA earnings", but not "LOW VOLATILITY ETF".
+    def in_capitals
+      return [] unless @query.match?(/[[:lower:]]/)
+
+      Asset.in_symbol_order(@query.scan(/\^?\b[A-Z][A-Z0-9.=-]+[A-Z0-9]\b/).uniq).first(LIMIT)
+    end
 
     def similar = LENGTHS.cover?(@text.length) ? with_every_word.presence || closest : []
 
