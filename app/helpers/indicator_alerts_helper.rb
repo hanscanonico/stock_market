@@ -113,6 +113,10 @@ module IndicatorAlertsHelper
     registry.to_json
   end
 
+  def alert_sketch_mark(sketch)
+    sketch.mark&.then { |across, down| tag.span(style: "--across: #{across}%; --down: #{down}%") }
+  end
+
   private
 
   # Four decimals tell an RSI of 29.9991 from the 30 it fell below; they are noise on a price in thousands.

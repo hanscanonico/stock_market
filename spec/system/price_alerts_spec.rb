@@ -88,7 +88,7 @@ RSpec.describe "Price alerts", :js do
   it "show on an open page that one went off, once, so that the focus stays", :aggregate_failures do
     alert = create(:price_alert, user: user, asset: apple, price: 346, armed_at: 1.hour.ago)
     visit indicator_alerts_path
-    expect(rows.sole).to have_text("rises to $346.00 (+0.14% to go)")
+    expect(rows.sole).to have_text("rises to $346.00\n+0.14% to go")
     within("#price-alerts") { find_button("Delete").execute_script("this.focus()") }
 
     newest = live_quote("AAPL", price: 347.0, previous_close: 341.0, at: 1.minute.from_now)
@@ -110,7 +110,6 @@ RSpec.describe "Price alerts", :js do
   it "are followed by those on an indicator, whose row shows once that they went off", :aggregate_failures do
     alert = create(:indicator_alert, user: user, asset: apple, repeat: false)
     visit indicator_alerts_path
-    expect(page).to have_css("#indicator-alerts .badge", text: "Active")
     find_button("Pause").execute_script("this.focus()")
 
     alert.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: Date.current, value: 72))
@@ -129,7 +128,7 @@ RSpec.describe "Price alerts", :js do
     alert = create(:price_alert, user: user, asset: apple, price: 345, armed_at: 1.hour.ago)
     block_requests("*/live-alerts*")
     visit indicator_alerts_path
-    expect(page).to have_css("#price-alerts .badge", text: "Active")
+    expect(rows.sole).to have_button("Pause")
     expect(alert.claim!(LiveQuotes::InstrumentPrice.build(asset: apple))).to be_truthy
     within("#price-alerts") { click_button "Pause" }
 

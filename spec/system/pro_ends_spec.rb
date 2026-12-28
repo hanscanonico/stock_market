@@ -27,7 +27,7 @@ RSpec.describe "A member whose Pro has ended" do
 
     within(row(kept)) { click_button "Pause" }
     within(row(paused)) { click_button "Resume" }
-    expect(row(paused)).to have_text("Active").and have_no_text("The free plan")
+    expect(row(paused)).to have_button("Pause").and have_no_text("The free plan")
     expect(row(kept)).to have_text("Paused").and have_no_text("The free plan")
   end
 

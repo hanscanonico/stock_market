@@ -1,16 +1,13 @@
-<div id="<%= dom_id(indicator_alert) %>" class="alert-row">
-  <div class="alert-row-left">
-    <%= link_to indicator_alert.asset.symbol, instrument_path(indicator_alert.asset), class: "font-semibold" %>
-    <span class="text-muted text-sm"><%= indicator_alert.asset.processed_name %></span>
-    <%= render "indicator_alerts/price", indicator_alert: indicator_alert, live: list.price_of(indicator_alert.asset) %>
-    <span class="alert-condition text-sm"><%= alert_condition_summary(indicator_alert) %></span>
+<%# locals: (indicator_alert:, page:) %>
+<div id="<%= dom_id(indicator_alert) %>" class="alert-row alert-watch">
+  <%= render "indicator_alerts/asset", asset: indicator_alert.asset %>
+  <%= render "indicator_alerts/price", indicator_alert: indicator_alert, live: page.list.price_of(indicator_alert.asset) %>
+  <p class="alert-condition"><span><%= alert_condition_summary(indicator_alert) %></span></p>
+  <%= render "indicator_alerts/sketch", sketch: page.sketches.of(indicator_alert) %>
+  <div class="alert-facts">
     <%= render "indicator_alerts/retired", asset: indicator_alert.asset %>
-    <% if indicator_alert.during_session? %>
-      <span class="text-sm"><%= t("alert_values.session.asked") %></span>
-    <% end %>
-    <span class="text-muted text-sm"><%= alert_current_values(current_values.for(indicator_alert)) %></span>
-    <span class="text-muted text-sm" id="<%= alert_live_id(indicator_alert, :values_now) %>"><%= alert_values_now(values_now.for(indicator_alert)) %></span>
+    <span><%= alert_current_values(page.current_values.for(indicator_alert)) %></span>
+    <span id="<%= alert_live_id(indicator_alert, :values_now) %>"><%= alert_values_now(page.values_now.for(indicator_alert)) %></span>
   </div>
-
   <%= render "indicator_alerts/actions", indicator_alert: indicator_alert %>
 </div>

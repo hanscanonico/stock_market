@@ -46,7 +46,7 @@ RSpec.describe "A member's alerts at the current price" do
 
     alert.claim_trigger!(Indicators::Answer.new(state: :holds, bar_date: today, value: 201))
     updates = update(address)
-    expect(updates["#{buttons}:not([data-gone-off-at='#{Time.current.to_i}'])"]).to match(/\Atriggered .* ago Paused Resume/)
+    expect(updates["#{buttons}:not([data-gone-off-at='#{Time.current.to_i}'])"]).to match(/\APaused .* triggered .* ago Resume/)
     expect(response.body).to include(%(data-gone-off-at="#{Time.current.to_i}"))
   end
 
@@ -76,10 +76,10 @@ RSpec.describe "A member's alerts at the current price" do
     it "say how far it is from the current price", :aggregate_failures do
       alert.destroy!
       get indicator_alerts_path
-      expect(distance).to eq("rises to $130.00 (+30.00% to go)")
+      expect(distance).to eq("rises to $130.00 +30.00% to go")
 
       publish(live_quote("AAPL", price: 125.0))
-      expect(update(followed)).to include(condition_id => "rises to $130.00 (+4.00% to go)")
+      expect(update(followed)).to include(condition_id => "rises to $130.00 +4.00% to go")
     end
 
     it "keep their figures while a new price is on its way", :aggregate_failures do
@@ -91,7 +91,7 @@ RSpec.describe "A member's alerts at the current price" do
     it "say it for a fall, and for a paused one too, in French", :aggregate_failures do
       price_alert.update_columns(direction: "fall", price: 90, active: false)
       get indicator_alerts_path, headers: { "Accept-Language" => "fr" }
-      expect(distance).to eq("descend à 90,00 $ (encore -10,00 %)")
+      expect(distance).to eq("descend à 90,00 $ encore -10,00 %")
     end
 
     { "at" => 130.0, "past" => 131.0, "a hair from" => 129.995 }.each do |place, price|
@@ -118,7 +118,7 @@ RSpec.describe "A member's alerts at the current price" do
       new_row = updates["#price_alert_#{price_alert.id}[data-waiting=true]"]
       expect(new_row).to include("rises to $130.00 Rose to $131.00", "Reached", "Wait for another price")
       expect(new_row).not_to include("to go")
-      expect(response.body).to include('data-waiting="false"')
+      expect(response.body).to include('data-waiting="false"', 'class="alert-sketch"')
     end
 
     it "leave out the alerts that went off days ago" do
@@ -132,7 +132,7 @@ RSpec.describe "A member's alerts at the current price" do
       publish(live_quote("AAPL", price: 120.0))
       get indicator_alerts_path
       price_alert.update_columns(price: 90, direction: "fall")
-      expect(update(followed)).to include(condition_id => "falls to $90.00 (-25.00% to go)")
+      expect(update(followed)).to include(condition_id => "falls to $90.00 -25.00% to go")
     end
 
     it "say nothing of a distance on the day of a split" do
@@ -158,7 +158,7 @@ RSpec.describe "A member's alerts at the current price" do
       rate = create(:interest_rate, symbol: "^TNX", current_price: 4.1, current_price_date: today - 1)
       price_alert.update_columns(asset_id: rate.id, price: 4.35)
       get indicator_alerts_path
-      expect(response.parsed_body.at_css("#price_alert_#{price_alert.id} .alert-condition").text.squish).to eq("rises to 4.35% (+0.25 pt to go)")
+      expect(response.parsed_body.at_css("#price_alert_#{price_alert.id} .alert-condition").text.squish).to eq("rises to 4.35% +0.25 pt to go")
     end
   end
 

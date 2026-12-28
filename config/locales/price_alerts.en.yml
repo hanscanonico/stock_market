@@ -9,7 +9,8 @@ en:
       action: "Set this alert now"
       chart: "The price of %{name}, from %{first} on %{start} to %{last} on %{finish}"
     heading: "Prices to reach"
-    how: "We look at the price every five minutes and email you once it is reached. A price reached only between two looks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
+    how: "We look at the price every five minutes and email you once it is reached."
+    between_looks: "A price reached only between two looks counts too for stocks, ETFs, indices and crypto, and can be missed for the others."
     reached: "Reached"
     another: "Wait for another price"
     new:
@@ -32,7 +33,7 @@ en:
     condition:
       rise: "rises to %{price}"
       fall: "falls to %{price}"
-    distance: "(%{change} to go)"
+    distance: "%{change} to go"
     outcome:
       rise: "Rose to %{price}"
       fall: "Fell to %{price}"

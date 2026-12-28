@@ -1447,6 +1447,7 @@ en:
       title: "My alerts"
       description: "Manage your indicator alerts."
       empty: "No alerts yet. Browse an asset and add your first alert."
+      sketches: "The small charts show the past year. The dashed line is what the alert waits for."
     new:
       title: "New indicator alert"
       lead: "We look at each daily close and email you once your condition comes true."

@@ -28,6 +28,158 @@
   display: none;
 }
 
+.alert-list {
+  background: var(--paper-soft);
+  border-block: var(--border-width-1) solid var(--ink);
+}
+
+.alert-list > .alert-row { padding-inline: var(--space-4); }
+
+.alert-watch {
+  display: grid;
+  grid-template:
+    "asset price"
+    "condition sketch"
+    "facts facts"
+    "actions actions" / minmax(0, 1fr) min(9.5rem, 50%);
+  align-items: start;
+  gap: 0 var(--space-4);
+  padding-block: var(--space-3) var(--space-1);
+}
+
+.alert-asset {
+  display: grid;
+  grid-area: asset;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.alert-asset:hover { color: var(--accent); }
+
+.alert-price {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: price;
+  align-items: baseline;
+  justify-content: flex-end;
+  column-gap: var(--space-2);
+  text-align: end;
+}
+
+.alert-price .asset-table-price { display: contents; }
+
+.alert-price .asset-table-price-date {
+  order: 1;
+  flex-basis: 100%;
+}
+
+.alert-watch .alert-condition {
+  display: grid;
+  grid-area: condition;
+  margin: var(--space-2) 0 0;
+  color: var(--ink);
+}
+
+.alert-sketch {
+  position: relative;
+  grid-area: sketch;
+  min-height: 2.75rem;
+  margin-top: var(--space-2);
+}
+
+.alert-sketch svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.alert-sketch :is(line, polyline) {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--border-width-1);
+  stroke-dasharray: 4 4;
+  vector-effect: non-scaling-stroke;
+}
+
+.alert-sketch polyline:first-of-type {
+  stroke: var(--ink);
+  stroke-dasharray: none;
+}
+
+.alert-sketch span {
+  position: absolute;
+  top: var(--down);
+  left: var(--across);
+  width: var(--space-2);
+  height: var(--space-2);
+  margin: calc(-0.5 * var(--space-2));
+  background: var(--ink);
+  border-radius: var(--radius-full);
+}
+
+.alert-facts,
+.alert-state {
+  color: var(--ink-faint);
+  font-size: var(--font-size-sm);
+}
+
+.alert-facts {
+  display: grid;
+  grid-area: facts;
+}
+
+.alert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  grid-area: actions;
+  column-gap: var(--space-1);
+  margin-inline: calc(-1 * var(--space-2));
+}
+
+.alert-actions .btn { padding-inline: var(--space-2); }
+
+.alert-condition > ::first-letter,
+.alert-state > ::first-letter { text-transform: uppercase; }
+
+.alert-state > * { margin-top: var(--space-1); }
+
+.alert-state {
+  display: flex;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-3);
+  padding-inline: var(--space-2);
+}
+
+/* Large text on a phone. */
+@media (max-width: 18em) {
+  .alert-watch { grid-template: "asset" "price" "condition" "sketch" "facts" "actions" / minmax(0, 1fr); }
+
+  .alert-price {
+    justify-content: flex-start;
+    text-align: start;
+  }
+}
+
+@media (min-width: 66em) {
+  .alert-watch {
+    grid-template:
+      "asset condition sketch price"
+      "asset facts sketch price"
+      "asset actions sketch price" / 11rem minmax(0, 7fr) minmax(0, 6fr) 9.5rem;
+    column-gap: var(--space-6);
+  }
+
+  .alert-watch .alert-condition { margin: 0; }
+
+  .alert-sketch {
+    align-self: stretch;
+    margin: var(--space-1) 0 var(--space-3);
+  }
+}
+
 .alert-form-part { padding: var(--panel-inset); }
 
 .alert-form-preview,

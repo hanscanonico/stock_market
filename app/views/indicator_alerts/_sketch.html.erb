@@ -1,0 +1,14 @@
+<%# locals: (sketch:) %>
+<% if sketch %>
+  <div class="alert-sketch" aria-hidden="true">
+    <svg viewBox="0 0 <%= IndicatorAlerts::Sketch::WIDTH %> <%= IndicatorAlerts::Sketch::HEIGHT %>" preserveAspectRatio="none">
+      <% if sketch.level %>
+        <line x1="0" x2="100%" y1="<%= sketch.level %>" y2="<%= sketch.level %>" />
+      <% end %>
+      <% sketch.lines.each do |points| %>
+        <polyline points="<%= points %>" />
+      <% end %>
+    </svg>
+    <%= alert_sketch_mark(sketch) %>
+  </div>
+<% end %>

@@ -1,29 +1,35 @@
-<%= tag.div id: dom_id(price_alert), class: "alert-row", data: { waiting: !price_alert.reached? } do %>
-  <div class="alert-row-left">
-    <%= link_to price_alert.asset.symbol, instrument_path(price_alert.asset), class: "font-semibold" %>
-    <span class="text-muted text-sm"><%= price_alert.asset.processed_name %></span>
-    <%= render "indicator_alerts/price", indicator_alert: price_alert, live: list.price_of(price_alert.asset) %>
-    <span class="alert-condition text-sm" id="<%= alert_live_id(price_alert, :condition) %>"><%= price_alert_waiting_for(price_alert, list.price_of(price_alert.asset)) %></span>
+<%# locals: (price_alert:, list:, sketches:) %>
+<% live = list.price_of(price_alert.asset) %>
+<%= tag.div id: dom_id(price_alert), class: "alert-row alert-watch", data: { waiting: !price_alert.reached? } do %>
+  <%= render "indicator_alerts/asset", asset: price_alert.asset %>
+  <%= render "indicator_alerts/price", indicator_alert: price_alert, live: live %>
+  <p class="alert-condition" id="<%= alert_live_id(price_alert, :condition) %>"><%= render "price_alerts/condition", price_alert: price_alert, live: live %></p>
+  <%= render "indicator_alerts/sketch", sketch: sketches.of(price_alert) %>
+  <div class="alert-facts">
     <% if price_alert.reached? %>
-      <span class="text-muted text-sm"><%= price_alert_outcome(price_alert) %>, <%= price_alert_moment(price_alert) %></span>
+      <span><%= price_alert_outcome(price_alert) %>, <%= price_alert_moment(price_alert) %></span>
     <% else %>
       <%= render "indicator_alerts/retired", asset: price_alert.asset %>
     <% end %>
   </div>
 
-  <div class="alert-row-right flex items-center gap-3">
-    <%= paused_by_plan_note(price_alert) %>
-    <span class="badge <%= price_alert.active? ? "badge-success" : "badge-info" %>"><%= price_alert_status(price_alert) %></span>
+  <div class="alert-actions">
+    <div class="alert-state">
+      <% unless price_alert.active? %>
+        <span class="badge badge-info"><%= price_alert_status(price_alert) %></span>
+      <% end %>
+      <%= paused_by_plan_note(price_alert) %>
+    </div>
 
     <% if price_alert.reached? %>
-      <%= link_to t("price_alerts.another"), new_price_alert_path(asset_id: price_alert.asset_id), class: "btn btn-outline btn-sm" unless price_alert.asset.retired? %>
+      <%= link_to t("price_alerts.another"), new_price_alert_path(asset_id: price_alert.asset_id), class: "btn btn-secondary btn-sm" unless price_alert.asset.retired? %>
     <% else %>
       <%= button_to price_alert.active? ? t("alerts.actions.pause") : t("alerts.actions.resume"),
-                    toggle_price_alert_path(price_alert), method: :patch, class: "btn btn-outline btn-sm" %>
-      <%= link_to t("alerts.actions.change"), edit_price_alert_path(price_alert), class: "btn btn-outline btn-sm" unless price_alert.asset.retired? %>
+                    toggle_price_alert_path(price_alert), method: :patch, class: "btn btn-secondary btn-sm" %>
+      <%= link_to t("alerts.actions.change"), edit_price_alert_path(price_alert), class: "btn btn-secondary btn-sm" unless price_alert.asset.retired? %>
     <% end %>
 
-    <%= button_to t("alerts.actions.delete"), price_alert_path(price_alert), method: :delete, class: "btn btn-outline btn-sm btn-danger",
+    <%= button_to t("alerts.actions.delete"), price_alert_path(price_alert), method: :delete, class: "btn btn-secondary btn-sm",
                                                                              data: { turbo_confirm: t("alerts.actions.confirm_delete") } %>
   </div>
 <% end %>

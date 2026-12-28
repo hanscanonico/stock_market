@@ -45,7 +45,7 @@ RSpec.describe "Another member's records" do
     create(:indicator_alert, user: user, asset: create(:stock, symbol: "MINE"))
     get indicator_alerts_path
 
-    expect(response.parsed_body.css(".alert-row a.font-semibold").map(&:text)).to eq(["MINE"])
+    expect(response.parsed_body.css(".alert-asset .font-semibold").map(&:text)).to eq(["MINE"])
   end
 
   it "says that the last alert of one's own is gone, whatever they have" do
