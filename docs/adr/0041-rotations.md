@@ -33,6 +33,9 @@ falls back on another asset, and a fixed mix chooses nothing.
   all read the list without it (`Arena::Ruled#listed_symbols`).
 - **The record of trades is left out**, as for a mix, since holdings are sold in part.
 - **Its number of assets and of months are told by the sentences** that describe it, and not repeated among its settings.
+- **Four well-known rotations are tested for everyone to read**, over the same days as the classic portfolios
+  (`Arena::ClassicRotation`). They are as close to their authors' versions as this recipe allows, and each page says what
+  differs. Their comparison shows what each made from later first days, as that can matter more than which one it is.
 
 ## Consequences
 

@@ -1,0 +1,13 @@
+en:
+  arena:
+    classics:
+      best: "%{name} made the most: %{stake} became %{value}, against %{market} in the S&P 500."
+      calmest: "%{name} fell the least from a high: %{drop}, against %{market}."
+      in_year: "In %{year}"
+      later: "Started later"
+      range: "%{low} to %{high}"
+      note:
+        drop: "Worst drop: the deepest fall from an earlier high."
+        years: "Per year: the average yearly return, compounded. %{years} were the two worst full years of the S&P 500 since the start."
+        later: "Started later: the least and the most it made from four later first days, the last one four weeks on."
+      seo_title: "%{name}: backtest, %{from}-%{to}"

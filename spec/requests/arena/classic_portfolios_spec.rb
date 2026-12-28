@@ -7,8 +7,8 @@ RSpec.describe "Arena classic portfolios" do
   let(:market) { [100_000.0, 104_000.0, 65_520.0, 262_080.0, 214_905.6, 268_632.0, 290_000.0] }
 
   def store(id, values, **)
-    create(:arena_backtest, :portfolio, example_key: id, equity: days.zip(values), benchmark: days.zip(market),
-                                        final_value: values.last, ends_on: Date.new(2024, 6, 28), **)
+    create(:arena_backtest, :classic, example_key: id, equity: days.zip(values), benchmark: days.zip(market),
+                                      final_value: values.last, ends_on: Date.new(2024, 6, 28), **)
   end
 
   def text(css) = response.parsed_body.at_css(css).text.squish
@@ -121,11 +121,11 @@ RSpec.describe "Arena classic portfolios" do
 
     def store_until(date, **)
       late = days[..-2] + [date.iso8601]
-      create(:arena_backtest, :portfolio, example_key: "permanent", data_through: date, equity: late.zip([100_000.0] * late.size), **)
+      create(:arena_backtest, :classic, example_key: "permanent", data_through: date, equity: late.zip([100_000.0] * late.size), **)
     end
 
     it "compares them all up to the last day they share", :aggregate_failures do
-      Arena::Backtest.portfolios.update_all(data_through: Date.new(2024, 6, 28))
+      Arena::Backtest.classics.update_all(data_through: Date.new(2024, 6, 28))
       store_until(Date.new(2024, 6, 27), benchmark: days.zip(market))
       get arena_portfolios_path
 
@@ -134,7 +134,7 @@ RSpec.describe "Arena classic portfolios" do
     end
 
     it "leaves out a result over a week old" do
-      Arena::Backtest.portfolios.update_all(data_through: Date.new(2024, 6, 28))
+      Arena::Backtest.classics.update_all(data_through: Date.new(2024, 6, 28))
       store("ivy", [100_000.0] * 7, data_through: Date.new(2024, 6, 28))
       store_until(Date.new(2024, 6, 20), benchmark: days.zip(market))
       get arena_portfolios_path
@@ -158,7 +158,7 @@ RSpec.describe "Arena classic portfolios" do
     store("permanent", [100_000.0] * 7)
     store("sixty_forty", [100_000.0, 102_000.0, 103_000.0, 104_000.0, 105_000.0, 106_000.0, 107_000.0])
 
-    expect(Arena::PortfoliosPage.build.chart_data[:datasets].pluck(:name)).to eq(["60/40 portfolio", "S&P 500"])
+    expect(Arena::ClassicsPage.build(Arena::ClassicPortfolio).chart_data[:datasets].pluck(:name)).to eq(["60/40 portfolio", "S&P 500"])
   end
 
   it "waits for two of them before it compares", :aggregate_failures do

@@ -11,6 +11,8 @@ module ArenaStudiesHelper
     public_send("arena_#{study.underscore}_answer", page)
   end
 
+  def arena_portfolios_answer(page) = arena_classics_answer(page)
+  def arena_rotations_answer(page) = arena_classics_answer(page)
   def arena_stop_loss_answer(page) = arena_limit_verdict("arena.stop_loss.verdict", page.shown)
   def arena_take_profit_answer(page) = arena_limit_verdict("arena.take_profit.verdict", page.shown)
 

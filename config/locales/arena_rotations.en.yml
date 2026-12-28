@@ -1,0 +1,64 @@
+en:
+  arena:
+    rotations:
+      headline: "Do rotation strategies beat the S&P 500?"
+      winners:
+        zero: "None of these %{total} well-known rotations has made more than the S&P 500 since %{since}."
+        one: "One of these %{total} well-known rotations has made more than the S&P 500 since %{since}."
+        other: "%{count} of these %{total} well-known rotations have made more than the S&P 500 since %{since}."
+      calmer:
+        zero: "None of them had a smaller worst drop."
+        one: "One of them had a smaller worst drop."
+        other: "%{count} of them had a smaller worst drop."
+      all_calmer: "All of them had a smaller worst drop."
+      luck: "The first day counts, as it sets the day of every choice that follows: started up to four weeks later, %{name} would have ended between %{low} and %{high}."
+      lead: "Each one started with %{stake} on %{from}, chose again every month, bought its funds at their real prices and paid trading costs. Prices run up to %{to}."
+      ranking: "The rotations next to the S&P 500"
+      column: "Rotation"
+      chart_note: "The rotation that made the most, the one that fell the least and the S&P 500."
+      back: "← All the rotation strategies"
+      title: "%{name}, tested on real prices"
+      holds: "%{parts}."
+      funds: "Its funds:"
+      others: "Other rotations"
+      see_all: "All the rotation strategies"
+      start_from: "Or from a well-known rotation:"
+      makeup:
+        best:
+          one: "The best of %{total} over %{months}"
+          other: "The best %{count} of %{total} over %{months}"
+        single: "%{symbol} while it is up over %{months}"
+        or: "%{choice}, or %{refuge}"
+        cash: "cash"
+        months:
+          one: "month"
+          other: "%{count} months"
+      offer:
+        heading: "Test a rotation of your own"
+        own: "Choose the assets, how many to hold and how many months to compare, and see what it would have made."
+        test: "Test a rotation"
+        change: "Change the funds, the months it compares, the start date or what it falls back on, and see what it would have made."
+        button: "Change this rotation"
+      llms_txt:
+        title: "Do rotation strategies beat the S&P 500?"
+        description: "Dual momentum, sector rotation, the Ivy rotation and a switch between the S&P 500 and bonds, on real fund prices since June 2007 and with trading costs: final amount, return per year, worst drop, and how much of it depends on the first day, next to the S&P 500."
+      seo:
+        title: "Rotation Strategies vs the S&P 500, Tested Since 2007"
+        detail: "Return per year and worst drop of dual momentum, sector rotation and others, costs included."
+      all:
+        dual_momentum:
+          name: "Dual momentum"
+          in_text: "dual momentum"
+          idea: "Gary Antonacci's Global Equities Momentum, from his book “Dual Momentum Investing”: US or foreign stocks, whichever rose the most over the last year, and US bonds in bad times. He moves to bonds once US stocks make less than Treasury bills. This test does so once the better of the two has fallen."
+        sector_rotation:
+          name: "Sector rotation"
+          in_text: "sector rotation"
+          idea: "Each month, the three sectors of the US stock market that rose the most. Meb Faber tested the idea from 1928 to 2009, over 1 to 12 months, in his paper “Relative Strength Strategies for Investing”: it beat buying and holding in about 70% of the years, before costs. This test compares six months."
+        ivy_rotation:
+          name: "Ivy rotation"
+          in_text: "the Ivy rotation"
+          idea: "The five kinds of assets of the Ivy portfolio (US stocks, foreign stocks, bonds, real estate and commodities), but only the three that rose the most, as Meb Faber and Eric Richardson propose in “The Ivy Portfolio”. They average the gains over 3, 6 and 12 months. This test compares six, and keeps cash in place of an asset that fell."
+        stocks_or_bonds:
+          name: "S&P 500 or bonds"
+          in_text: "the switch between the S&P 500 and bonds"
+          idea: "The simplest way to follow a trend: hold the S&P 500 while it is higher than a year ago, and US bonds when it isn't."

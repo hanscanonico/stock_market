@@ -10,7 +10,7 @@ RSpec.describe "Arena studies on the front page" do
   let(:tests) { %w[golden_cross rsi_30_70 breakout macd_crossover].product(%w[SPY QQQ GLD TLT AAPL]) }
 
   def store_everything
-    %w[sixty_forty permanent].each { |key| create(:arena_backtest, :portfolio, example_key: key) }
+    %w[sixty_forty permanent dual_momentum sector_rotation].each { |key| create(:arena_backtest, :classic, example_key: key) }
     tests.each_with_index do |(key, symbol), index|
       create(:arena_backtest, :example, :often_right, example_key: key, example_symbol: symbol, winning_trades_count: index % 10,
                                                       sides: { "2024-06-28" => "buy" }, random_beaten_pct: index * 5,
@@ -44,7 +44,7 @@ RSpec.describe "Arena studies on the front page" do
 
       answers = cards
       expect(answers.keys).to eq(Arena::Studies.pages.keys.map { |study| "#{language}/alpha-arena/#{study}" })
-      expect(answers.size).to eq(12)
+      expect(answers.size).to eq(13)
       answers.each do |path, answer|
         get path
         expect(response.parsed_body.at_css(".arena-lead").text.squish).to eq(answer)

@@ -1,0 +1,42 @@
+<% result = @page.result %>
+<% set_seo(title: @page.seo_title, description: "#{arena_example_line(result.backtest)} #{arena_classics_text(@page, :holds, parts: arena_makeup(@page.recipe))}",
+           canonical: arena_classic_url(@page.classic), noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, arena_classics_text(@page, :headline) => arena_classics_url(@page.section) }, @page.name) %>
+
+<div class="container mt-6">
+  <%= link_to arena_classics_text(@page, :back), arena_classics_path(@page.section), class: "back-link" %>
+  <header class="arena-header mb-6">
+    <h1><%= whole_words(arena_classics_text(@page, :title, name: @page.in_text).upcase_first) %></h1>
+    <p class="arena-lead"><%= @page.idea %></p>
+    <%= render "holdings", recipe: @page.recipe, funds: @page.funds %>
+    <p class="text-muted"><%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %></p>
+    <p class="text-sm text-muted"><%= arena_backtest_caveats.join(" ") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <%= render "arena/backtests/results", page: result %>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2><%= arena_classics_text(@page, "offer.heading") %></h2>
+      <p class="text-muted m-0"><%= arena_classics_text(@page, "offer.change") %></p>
+    </div>
+    <%= link_to arena_classics_text(@page, "offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
+  </section>
+
+  <% if @page.others.any? %>
+    <h2><%= arena_classics_text(@page, :others) %></h2>
+    <ul class="instrument-link-list mt-0 mb-6" role="list">
+      <% @page.others.each do |other| %>
+        <li><%= link_to other.name, arena_classic_path(other), class: "instrument-link" %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
+  <h2><%= t("arena.examples.more") %></h2>
+  <ul class="arena-rulebook">
+    <% @page.guides.each do |guide| %>
+      <li><%= link_to guide.headline, article_path(guide.slug) %></li>
+    <% end %>
+  </ul>
+</div>

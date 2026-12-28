@@ -112,11 +112,11 @@ RSpec.describe Arena::ExampleBacktestService do
   end
 
   context "with a classic portfolio" do
-    let(:portfolio) { Arena::ClassicPortfolio.find("sixty_forty") }
+    let(:portfolio) { Arena::Classic.find("sixty_forty") }
     let(:days) { (Date.new(2024, 12, 2)..Date.new(2025, 3, 31)).select(&:on_weekday?) }
 
     before do
-      stub_const("Arena::ClassicPortfolio::STARTS_ON", Date.new(2024, 12, 10))
+      stub_const("Arena::Classic::STARTS_ON", Date.new(2024, 12, 10))
       { "VTI" => 1, "BND" => 0, "SPY" => 1 }.each do |symbol, step|
         seed_asset_values(create(:etf, symbol: symbol), days) { |_day, i| { close: 100 + (i * step), volume: 1_000 + i } }
       end
@@ -130,6 +130,20 @@ RSpec.describe Arena::ExampleBacktestService do
                                                   benchmark_symbol: "SPY", untouched: be_present)
       expect(portfolio.result.rounds.sole.trades.pluck("executed_on").uniq).to eq(%w[2024-12-10 2025-01-01])
       expect(portfolio).not_to be_due
+    end
+
+    it "runs a rotation from the same day, with the months that it compares", :aggregate_failures do
+      rotation = Arena::Classic.find("stocks_or_bonds")
+      past = (Date.new(2023, 12, 4)...days.first).select(&:on_weekday?)
+      seed_asset_values(create(:etf, symbol: "AGG"), past + days) { |_day, i| { close: 100, volume: 1_000 + i } }
+      seed_asset_values(Asset.find_by_symbol("SPY"), past) { |_day, i| { close: 90 + (i * 0.01), volume: 1_000 + i } }
+
+      described_class.call(example: rotation)
+
+      expect(rotation.result).to have_attributes(strategy_label: "S&P 500 or bonds", starts_on: Date.new(2024, 12, 10),
+                                                 config: include("months" => 12, "top_n" => 1, "refuge" => "AGG"))
+      expect(rotation.result.rounds.sole.trades.pluck("symbol")).to eq(%w[SPY])
+      expect(rotation).not_to be_due
     end
 
     it "refuses to start it later than the others", :aggregate_failures do

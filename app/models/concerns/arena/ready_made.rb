@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # A test that the site runs and renews for everyone to read: an Example or a ClassicPortfolio. Its #key finds the one
-  # stored result, and its #form_params open the form on it.
+  # A test that the site runs and renews for everyone to read: an Example or a Classic. Its #key finds the one stored
+  # result, and its #form_params open the form on it.
   module ReadyMade
     extend ActiveSupport::Concern
 
@@ -23,8 +23,10 @@ module Arena
 
     def due?
       stored = result_without_series
-      stored.nil? || outdated?(stored) || stored.config != StrategyRegistry.config_for(strategy_key, config)
+      stored.nil? || outdated?(stored) || stored.config != full_config
     end
+
+    def full_config = StrategyRegistry.config_for(strategy_key, config)
 
     private
 

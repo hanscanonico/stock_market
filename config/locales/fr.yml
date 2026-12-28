@@ -1311,7 +1311,6 @@ fr:
         title: "Tester une stratégie sur le passé"
         intro: "Découvrez ce que seraient devenus 100 000\_$. Votre stratégie négocie jour après jour sur de vrais prix passés, paie les frais de l'Arena et ne voit jamais un prix postérieur au jour où elle négocie."
         templates: "Partir d'un exemple"
-        portfolios: "Ou d'un portefeuille classique\_:"
         chosen_assets: "Ce test porte seulement sur %{assets}."
         account_note:
           one: "Pour le lancer, il faut un compte gratuit, qui comprend %{count} backtest par jour."
