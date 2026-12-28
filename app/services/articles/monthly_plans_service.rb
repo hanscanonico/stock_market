@@ -1,10 +1,10 @@
 # frozen_string_literal: true
 
 module Articles
-  # The same monthly plan in each asset that is still quoted, valued at its own last close as the simulation does.
+  # The same monthly plan in a guide's asset, then in those beside it, each valued at its own last close as the
+  # simulation does. Empty without the first, and without any asset that is no longer quoted.
   class MonthlyPlansService
     include Callable
-    include ArticleDataQueries
 
     def initialize(symbols:, amount:, start_date:)
       @symbols = symbols
@@ -12,8 +12,14 @@ module Articles
     end
 
     def call
-      quoted = find_assets(@symbols).select(&:recently_priced?)
-      quoted.filter_map { DcaScenariosService.call(symbol: it.symbol, **@plan) }
+      plans = @symbols.map { plan(it) }
+      plans.first ? plans.compact : []
+    end
+
+    private
+
+    def plan(symbol)
+      DcaScenariosService.call(symbol: symbol, **@plan) if Asset.recently_priced.exists?(symbol: symbol)
     end
   end
 end

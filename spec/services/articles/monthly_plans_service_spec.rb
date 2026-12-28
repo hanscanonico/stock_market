@@ -32,11 +32,12 @@ RSpec.describe Articles::MonthlyPlansService do
       .to eq(simulation.sides.map { it.result.values_at(:total_invested, :final_value) })
   end
 
-  it "leaves out what has no prices from that date, and is empty without any", :aggregate_failures do
+  it "leaves out what has no prices from that date, and is empty without the first", :aggregate_failures do
     create(:stock, symbol: "NEW")
 
     expect(plans("FUND", "NEW").map { it.series.symbol }).to eq(["FUND"])
-    expect(plans("NEW", "UNKNOWN")).to eq([])
+    expect(plans("NEW", "FUND")).to eq([])
+    expect(plans("UNKNOWN")).to eq([])
   end
 
   it "leaves out what is no longer quoted, whose plan would be worth something else today" do
@@ -44,6 +45,6 @@ RSpec.describe Articles::MonthlyPlansService do
     seed_asset_values(Asset.find_by!(symbol: "FUND"), [Date.new(2024, 4, 8)]) { { close: 50 } }
     travel_to(Date.new(2024, 4, 12))
 
-    expect(plans("COIN-USD", "FUND").map { it.series.symbol }).to eq(["FUND"])
+    expect(plans("FUND", "COIN-USD").map { it.series.symbol }).to eq(["FUND"])
   end
 end
