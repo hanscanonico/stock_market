@@ -74,6 +74,12 @@ en:
         gain: "Gain"
         caption_html: "%{amount} invested in %{name} on the same day every month, valued at the close of %{date}. Before fees and taxes."
         simulate: "Run your own simulation"
+      plan:
+        title: "What %{plan} since %{month} is worth"
+        invested: "for %{amount} invested"
+        note_html: "At the close of %{date}, before fees and taxes."
+        without_dividends: "Dividends are left out for %{names}."
+        try: "Try your own"
       yearly_purchases:
         table: "What the same yearly sum became, by moment of purchase"
         moment: "Bought"

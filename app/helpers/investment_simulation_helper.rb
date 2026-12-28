@@ -14,6 +14,10 @@ module InvestmentSimulationHelper
     end)
   end
 
+  def simulation_frequencies
+    Investments::SimulationPage::FREQUENCIES.map { |frequency| [t("investment_simulations.form.#{frequency}"), frequency] }
+  end
+
   def simulation_error(sim)
     t("investment_simulations.errors.#{sim.error}",
       name: sim.unbuyable_asset&.processed_name, symbol: sim.unbuyable_asset&.symbol,

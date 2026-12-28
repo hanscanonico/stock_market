@@ -111,7 +111,7 @@ RSpec.describe Article do
 
     it "feed live tables only with instruments the app defines" do
       described_class.all.product(locales).each do |article, locale|
-        calls = source(article, locale).scan(/article_(?:trailing_returns|calendar_returns|dca_scenarios|missed_best_days|
+        calls = source(article, locale).scan(/article_(?:trailing_returns|calendar_returns|dca_scenarios|plan|missed_best_days|
                                                drawdowns|snapshot)\s*\(?\s*((?:"[^"]+",?\s*)+)/x).flatten
         symbols = calls.flat_map { |args| args.scan(/"([^"]+)"/).flatten }
 

@@ -1,0 +1,35 @@
+<%# locals: (result:, asked:) %>
+<section class="panel article-plan" aria-labelledby="article-plan-title">
+  <p id="article-plan-title" class="article-plan-title"><%= article_plan_title(result) %></p>
+  <dl class="big-figures">
+    <% result.each do |plan| %>
+      <div>
+        <dt><%= plan.series.name %></dt>
+        <dd class="big-figure"><%= article_money(plan.rows.first.value, plan.series.currency) %></dd>
+        <dd><%= t("articles.data.plan.invested", amount: article_money(plan.rows.first.invested, plan.series.currency)) %></dd>
+      </div>
+    <% end %>
+  </dl>
+  <p class="article-plan-note"><%= article_plan_note(result) %></p>
+  <%= form_with url: investment_simulations_path, method: :get, class: "form-fields",
+                html: { aria: { label: t("articles.data.plan.try") } } do |f| %>
+    <p class="article-plan-try is-wide"><%= t("articles.data.plan.try") %></p>
+    <% asked[:assets].each do |name, symbol| %>
+      <%= f.hidden_field name, value: symbol, id: nil %>
+    <% end %>
+    <div class="form-group">
+      <%= f.label :amount, t("investment_simulations.form.amount"), class: "form-label" %>
+      <%= f.number_field :amount, value: asked[:amount], class: "form-input", required: true,
+                                  min: 0.01, max: Investments::SimulationPage::MOST, step: "any" %>
+    </div>
+    <div class="form-group fits-choices">
+      <%= f.label :frequency, t("investment_simulations.form.frequency"), class: "form-label" %>
+      <%= f.select :frequency, simulation_frequencies, { selected: "monthly" }, { class: "form-select" } %>
+    </div>
+    <div class="form-group">
+      <%= f.label :start_date, t("investment_simulations.form.start_date"), class: "form-label" %>
+      <%= f.date_field :start_date, value: asked[:start_date], max: Date.current, class: "form-input", required: true %>
+    </div>
+    <%= f.button t("investment_simulations.form.calculate"), name: nil, class: "btn btn-primary" %>
+  <% end %>
+</section>
