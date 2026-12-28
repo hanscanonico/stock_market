@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Billing::SubscriptionHandlerService do
+  include ActiveSupport::Testing::TimeHelpers
+
   def build_event(type, object_attrs, id: "evt_#{SecureRandom.hex(6)}", created: Time.current)
     Stripe::Event.construct_from(
       id: id,
@@ -145,6 +147,13 @@ RSpec.describe Billing::SubscriptionHandlerService do
       user.reload
       expect(user.subscription_status).to eq("past_due")
       expect(user.plan).to eq("pro")
+    end
+
+    it "looks for a new card once Stripe has had the time to keep it" do
+      freeze_time
+      event = build_event("customer.subscription.updated", { id: user.stripe_subscription_id, status: "active" })
+
+      expect { described_class.call(event) }.to have_enqueued_job(UseNewCardJob).with(user).at(1.minute.from_now)
     end
 
     it "downgrades to free once the status leaves the grace window" do

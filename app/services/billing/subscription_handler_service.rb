@@ -63,6 +63,8 @@ module Billing
         user.update!(subscription_status: subscription.status, subscription_cancel_at: cancel_at(subscription))
         user.sync_plan_from_stripe! if status_changed
       end
+      # Stripe keeps the card that paid a renewal just after it sends this event.
+      UseNewCardJob.set(wait: 1.minute).perform_later(user)
     end
 
     def handle_subscription_deleted
