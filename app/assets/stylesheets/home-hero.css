@@ -18,18 +18,6 @@
   .home-hero-grid > .tested-idea { grid-area: auto; }
 }
 
-.home-hero-steps {
-  margin: var(--space-8) 0 0;
-  padding: 0;
-  list-style: none;
-  border-top: var(--border-width-1) solid var(--line);
-}
-
-.home-hero-steps > li {
-  padding: var(--space-3) 0;
-  border-bottom: var(--border-width-1) solid var(--line);
-}
-
 .home-part {
   padding: var(--space-10) 0;
 }

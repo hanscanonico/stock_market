@@ -1,0 +1,5 @@
+<ul class="site-steps">
+  <% site_steps.each do |name, text, path| %>
+    <li><%= link_to name, path, data: { turbo_prefetch: false } %> <%= text %></li>
+  <% end %>
+</ul>
