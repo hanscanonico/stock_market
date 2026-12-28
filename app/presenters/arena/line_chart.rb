@@ -12,6 +12,12 @@ module Arena
       "claude_opus" => "#0F7A4D", "claude_sonnet" => "#3572C6", "claude_haiku" => "#C27A12",
       "random_monkey" => "#9A4FA8"
     }.freeze
+    # What stands for each in a dark conversation (ADR 0042), checked in the same way on #191919 and #30302E.
+    DARK_COLORS = {
+      AGENT_COLOR => "#3DA679", EVEN_SPLIT_COLOR => "#C7821C", WINNER_COLOR => "#F5F5F5", BENCHMARK_COLOR => "#AAA7A2",
+      STRATEGY_COLORS["claude_opus"] => "#3DA679", STRATEGY_COLORS["claude_sonnet"] => "#5E9BEF",
+      STRATEGY_COLORS["random_monkey"] => "#BF75CD"
+    }.freeze
     MONEY = Charts::NumberFormat.money("USD", decimals: 0..0).freeze
 
     module_function
@@ -33,8 +39,11 @@ module Arena
     def thinned(payload, most:)
       days = payload[:labels].size
       kept = 0.step(days - 1, days.fdiv(most).ceil).to_a | [days - 1]
-      spans = kept.zip([-1, *kept]).map { |day, before| (before + 1)..day }
-      lines = payload[:datasets].map { |line| line.merge(data: spans.map { |span| line[:data][span].compact.last }) }
+      spans = [-1, *kept].each_cons(2).map { |before, day| (before + 1)..day }
+      lines = payload[:datasets].map do |line|
+        values = line[:data]
+        line.merge(data: spans.map { |span| values[span.last] || values[span].compact.last })
+      end
       { labels: payload[:labels].values_at(*kept), datasets: lines }
     end
 

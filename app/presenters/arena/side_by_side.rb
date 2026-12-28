@@ -7,14 +7,7 @@ module Arena
     COLORS = [*LineChart::STRATEGY_COLORS.values, LineChart::WINNER_COLOR].freeze # one for each test
     MOST_POINTS = 1_500 # no screen has room for more
 
-    # Without a +backtest+, the asset held.
-    Row = Data.define(:backtest, :points) do
-      include MeasuredCurve
-
-      # An assistant compares tests without a name too.
-      def name = backtest.name || ApplicationController.helpers.arena_backtest_line(backtest) || backtest.strategy_label
-      def values = points.map(&:last)
-    end
+    Row = Data.define(:backtest, :points) { include MeasuredCurve } # without a +backtest+, the asset held
 
     # +tests+ have a result, and their series with it.
     def initialize(tests)
@@ -35,7 +28,7 @@ module Arena
     def held_label = I18n.t("arena.backtests.summary.benchmark", symbol: held_symbol)
 
     def chart_data
-      lines = tested.zip(COLORS).map { |row, color| LineChart.line(row.name, row.values, color: color) }
+      lines = tested.zip(COLORS).map { |row, color| LineChart.line(name_of(row.backtest), row.values, color: color) }
       lines << LineChart.held(held_label, held.values, symbol: held_symbol) if held
       LineChart.thinned(LineChart.payload(days, lines), most: MOST_POINTS)
     end
@@ -59,6 +52,11 @@ module Arena
 
     def days
       @days ||= @tests.flat_map { |test| test.equity.map(&:first) }.grep(first_day..last_day).uniq.sort
+    end
+
+    # An assistant compares tests without a name too.
+    def name_of(test)
+      test.name || ApplicationController.helpers.arena_backtest_line(test) || test.strategy_label
     end
 
     # One that begins with those days keeps what its first purchases cost, an older one counts from its worth by then.

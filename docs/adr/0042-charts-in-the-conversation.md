@@ -20,7 +20,8 @@ in a frame that can reach nothing but the assistant. Claude shows them on the we
 - **No library.** The frame loads nothing from the network, so one would travel with each page: Chart.js is 220 KB, the
   page 13. The part of the protocol that it needs is a handful of messages, written out in it.
 - **The conversation's colours.** Inks, fonts and borders are the assistant's own. Each of our line colours has another for
-  the dark, checked in the same way for people who are colour-blind.
+  the dark (`Arena::LineChart::DARK_COLORS`), checked in the same way for people who are colour-blind.
+- **The answer holds data, never the page's own names**: days, amounts, colours, texts and the unit. The page draws it.
 - **Without anything to draw, the page takes no room**: a test that is still running, or a refusal.
 
 ## Consequences
@@ -28,7 +29,6 @@ in a frame that can reach nothing but the assistant. Claude shows them on the we
 - An assistant that shows no pages ignores all this: its answer is the same text.
 - A conversation opened again may show an old answer in today's page, or keep the page it had. Only add to what
   `Assistant::Chart#to_h` sends. Anything else needs another `KEY` and another `URI`.
-- A line in a new colour needs its dark one in `Assistant::Chart::COLORS`, or the tool fails.
 - `spec/system/assistant_chart_spec.rb` plays the assistant, with the frame and the security policy of the specification.
   How a real assistant frames the page can only be seen in it.
 - `run_backtest` answers before its test ends, so it has no chart.

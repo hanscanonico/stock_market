@@ -49,13 +49,13 @@
 <script>
   // An MCP App, without its SDK: docs/adr/0042-charts-in-the-conversation.md. Every text comes from the server, as text.
   const CHART = "com.vantage-ledger/chart" // keep in sync with Assistant::Chart::KEY
-  const TOP = 8, BOTTOM = 22, INLINE_HEIGHT = 220, TICKS = 5
-  const LAPSE = 10 * 86_400_000 // an older amount says nothing of a day, and no line crosses a longer gap
+  const TOP = 8, BOTTOM = 22, INLINE_HEIGHT = 220, TICKS = 5, DAY = 86_400_000
+  const LAPSE = 10 * DAY // an older amount says nothing of a day, and no line crosses a longer gap
   const host = window.parent, root = document.documentElement
-  const find = (selector) => document.querySelector(selector)
-  const [main, plot, when, list] = ["main", "#plot", ".when", "ul"].map(find)
-  const answers = new Map()
-  let chart, times, place, scale, asked = 0, told = "", drawnAt = "", whole = false
+  const [main, title, about, when, list, plot, note, link] =
+    ["main", "h1", ".about", ".when", "ul", "#plot", "footer span", "a"].map((selector) => document.querySelector(selector))
+  const pointer = svg("g"), answers = new Map()
+  let chart, times, place, scale, asked = 0, told = "", drawnAt = "", fullscreen = false
 
   const send = (message) => host.postMessage({ jsonrpc: "2.0", ...message }, "*")
   const ask = (method, params) => new Promise((resolve) => {
@@ -78,8 +78,8 @@
 
   function dress({ theme, styles, displayMode }) {
     if (theme) root.style.colorScheme = theme
-    if (displayMode) whole = displayMode === "fullscreen"
-    if (styles?.css?.fonts) find("#fonts").textContent = styles.css.fonts
+    if (displayMode) fullscreen = displayMode === "fullscreen"
+    if (styles?.css?.fonts) document.querySelector("#fonts").textContent = styles.css.fonts
     for (const [name, value] of Object.entries(styles?.variables ?? {})) if (value) root.style.setProperty(name, value)
     draw()
   }
@@ -90,21 +90,25 @@
     chart = given
     times = chart.days.map((day) => Date.parse(day))
     root.lang = chart.locale
-    find("h1").textContent = chart.title
-    find(".about").textContent = chart.about ?? ""
-    find("footer span").textContent = chart.note
+    title.textContent = chart.title
+    about.textContent = chart.about ?? ""
+    note.textContent = chart.note
+    link.textContent = chart.link.label
+    link.href = chart.link.url
     plot.ariaLabel = chart.by_day
     plot.ariaValueMax = times.length - 1
-    find("a").textContent = chart.link.label
-    find("a").href = chart.link.url
     list.replaceChildren(...chart.lines.map((line) => {
       const row = document.createElement("li"), key = svg("svg", { viewBox: "0 0 20 12", "aria-hidden": true })
       key.append(stroke(line, "M1 6H19"))
-      row.append(key, ...[line.name, "", ""].map((text) => Object.assign(document.createElement("span"), { textContent: text })))
+      row.append(key, span(line.name), span(), span())
       return row
     }))
     main.hidden = false
     draw()
+  }
+
+  function span(text = "") {
+    return Object.assign(document.createElement("span"), { textContent: text })
   }
 
   function svg(name, attributes = {}) {
@@ -113,37 +117,42 @@
     return element
   }
 
-  function stroke({ color, width, dashes }, d) {
-    const line = svg("path", { d, "stroke-width": width, "stroke-dasharray": dashes ?? "none" })
-    line.style.stroke = color
-    return line
+  function stroke(line, d) {
+    const path = svg("path", { d, "stroke-width": line.width, "stroke-dasharray": line.dashes ?? "none" })
+    path.style.stroke = hue(line)
+    return path
   }
+
+  const hue = ({ color, dark = color }) => `light-dark(${color}, ${dark})`
+  const tall = (element) => element.getBoundingClientRect().height
+  const amounts = (options) => new Intl.NumberFormat(chart.locale, { ...chart.format, currencyDisplay: "narrowSymbol", ...options })
+  const calendar = (options) => new Intl.DateTimeFormat(chart.locale, { timeZone: "UTC", ...options })
 
   function draw() {
     const width = plot.clientWidth
     if (!chart || !width) return
 
-    const height = whole ? Math.max(INLINE_HEIGHT, Math.floor(innerHeight - tall(main) + tall(plot))) : INLINE_HEIGHT
+    const height = fullscreen ? Math.max(INLINE_HEIGHT, Math.floor(innerHeight - tall(main) + tall(plot))) : INLINE_HEIGHT
     const values = chart.lines.flatMap((line) => line.values.filter((value) => value !== null))
     let low = Math.min(...values), high = Math.max(...values)
     if (low === high) [low, high] = [low - 1, high + 1]
-    const curved = chart.log && low > 0, bend = curved ? Math.log : Number
-    const levels = (curved && roundPowers(low, high)) || roundSteps(low, high)
+    const logarithmic = chart.log && low > 0, project = logarithmic ? Math.log : Number
+    const levels = (logarithmic && roundPowers(low, high)) || roundSteps(low, high)
     const money = amounts(levels[1] - levels[0] < 100 ? {} : { notation: "compact", maximumFractionDigits: 1 })
     const left = Math.max(...levels.map((level) => money.format(level).length)) * 7 + 8
     const first = times[0], span = times.at(-1) - first
 
     scale = {
-      left, height, day: (x) => first + (x - left) / (width - left) * span,
+      width, height, left, time: (x) => first + (x - left) / (width - left) * span,
       x: (time) => left + (time - first) / span * (width - left),
-      y: (value) => TOP + (bend(high) - bend(value)) / (bend(high) - bend(low)) * (height - TOP - BOTTOM)
+      y: (value) => TOP + (project(high) - project(value)) / (project(high) - project(low)) * (height - TOP - BOTTOM)
     }
     plot.setAttribute("height", height)
     plot.replaceChildren(
-      ...levels.flatMap((level) => rule(money.format(level), scale.y(level), width)), ...dates(width),
-      ...chart.lines.map((line) => stroke(line, course(line))), svg("g")
+      ...levels.flatMap((level) => rule(money.format(level), scale.y(level))), ...dates(),
+      ...chart.lines.map((line) => stroke(line, course(line))), pointer
     )
-    read(place)
+    showDay(place)
   }
 
   function course({ values }) {
@@ -157,102 +166,100 @@
     }).join("")
   }
 
-  function rule(label, y, width) {
-    const text = svg("text", { x: scale.left - 8, y: y + 4, "text-anchor": "end" })
-    text.textContent = label
-    return [svg("path", { d: `M${scale.left} ${y}H${width}`, class: "rule" }), text]
+  function rule(label, y) {
+    return [svg("path", { d: `M${scale.left} ${y}H${scale.width}`, class: "rule" }), text(label, scale.left - 8, y + 4, "end")]
   }
 
-  const tall = (element) => element.getBoundingClientRect().height
-  const amounts = (options) =>
-    new Intl.NumberFormat(chart.locale, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", ...options })
-  const calendar = (options) => new Intl.DateTimeFormat(chart.locale, { timeZone: "UTC", ...options })
+  function text(content, x, y, anchor) {
+    const element = svg("text", { x, y, "text-anchor": anchor })
+    element.textContent = content
+    return element
+  }
 
   // On a scale of powers, 1, 2 and 5 times each: fewer of them where they would crowd, none where only one would show.
   function roundPowers(low, high) {
     const powers = Array.from({ length: Math.ceil(Math.log10(high / low)) + 2 }, (_, at) => 10 ** (Math.floor(Math.log10(low)) + at))
-    const sets = [[1, 2, 5], [1, 3], [1]].map((steps) =>
-      powers.flatMap((power) => steps.map((step) => step * power)).filter((level) => level >= low && level <= high))
+    const sets = [[1, 2, 5], [1, 3], [1]].map((digits) =>
+      powers.flatMap((power) => digits.map((digit) => digit * power)).filter((level) => level >= low && level <= high))
     const levels = sets.find((set) => set.length <= TICKS) ?? sets.at(-1)
     return levels.length > 1 && levels
   }
 
   function roundSteps(low, high) {
     const rough = (high - low) / TICKS, power = 10 ** Math.floor(Math.log10(rough))
-    const step = [1, 2, 5, 10].map((times) => times * power).find((size) => size >= rough)
+    const step = [1, 2, 5, 10].map((digit) => digit * power).find((size) => size >= rough)
     const start = Math.ceil(low / step)
     return Array.from({ length: Math.floor(high / step) - start + 1 }, (_, at) => (start + at) * step)
   }
 
-  function dates(width) {
-    const [from, to] = [times[0], times.at(-1)], room = Math.max(2, Math.floor((width - scale.left) / 80))
-    const years = new Date(to).getUTCFullYear() - new Date(from).getUTCFullYear(), every = Math.ceil(years / room)
-    const months = (to - from) / 86_400_000 > 180
-    const format = calendar(years > 2 ? { year: "numeric" } : { month: "short", ...(months ? { year: "numeric" } : { day: "numeric" }) })
+  // Every so many years, or as many days as there is room for.
+  function dates() {
+    const first = times[0], last = times.at(-1), room = Math.max(2, Math.floor((scale.width - scale.left) / 80))
+    const year = new Date(first).getUTCFullYear(), years = new Date(last).getUTCFullYear() - year, every = Math.ceil(years / room)
     const marks = years > 2
-      ? Array.from({ length: years }, (_, at) => new Date(from).getUTCFullYear() + at + 1).filter((year) => year % every === 0)
-          .map((year) => Date.UTC(year, 0, 1))
-      : Array.from({ length: room }, (_, at) => from + (at + 0.5) * (to - from) / room)
-    return marks.map((time) => {
-      const text = svg("text", { x: scale.x(time), y: scale.height - 4, "text-anchor": "middle" })
-      text.textContent = format.format(time)
-      return text
-    })
+      ? Array.from({ length: years }, (_, at) => year + at + 1).filter((each) => each % every === 0).map((each) => Date.UTC(each, 0, 1))
+      : Array.from({ length: room }, (_, at) => first + (at + 0.5) * (last - first) / room)
+    const format = calendar(years > 2 ? { year: "numeric" } : { month: "short", [last - first > 180 * DAY ? "year" : "day"]: "numeric" })
+    return marks.map((time) => text(format.format(time), scale.x(time), scale.height - 4, "middle"))
   }
 
-  // The amounts on the day at +at+, or on the last one, with what each made since its first.
-  function read(at) {
+  // The amounts on the day at +at+, or on the last one, with what each line made since its first.
+  function showDay(at) {
     place = at
-    const day = calendar({ dateStyle: "medium" }), money = amounts({ maximumFractionDigits: 0 })
-    const change = new Intl.NumberFormat(chart.locale, { style: "percent", signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1 })
-    const last = at ?? times.length - 1, pointer = plot.lastChild
-    when.textContent = at === undefined ? day.formatRange(times[0], times.at(-1)) : day.format(times[at])
+    const last = at ?? times.length - 1, medium = calendar({ dateStyle: "medium" }), money = amounts()
+    const change = new Intl.NumberFormat(chart.locale,
+      { style: "percent", signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    when.textContent = at === undefined ? medium.formatRange(times[0], times.at(-1)) : medium.format(times[at])
     pointer.replaceChildren()
     if (at !== undefined) pointer.append(svg("path", { d: `M${scale.x(times[at])} ${TOP}V${scale.height - BOTTOM}`, class: "pointer" }))
-    chart.lines.forEach((line, index) => {
-      const newest = line.values.findLastIndex((known, day) => day <= last && known !== null)
+    const said = chart.lines.map((line, index) => {
+      const newest = line.values.findLastIndex((value, day) => day <= last && value !== null)
       const value = times[last] - times[newest] <= LAPSE ? line.values[newest] : undefined
-      const [, , amount, percent] = list.children[index].children
+      const [amount, percent] = [...list.children[index].children].slice(2)
       amount.textContent = value === undefined ? "–" : money.format(value)
-      percent.textContent = value === undefined ? "" : change.format(value / line.values.find((known) => known !== null) - 1)
-      if (at === undefined || value === undefined) return
-
-      const dot = svg("circle", { cx: scale.x(times[at]), cy: scale.y(value), r: 5 })
-      dot.style.fill = line.color
-      pointer.append(dot)
+      percent.textContent = value === undefined ? "" : change.format(value / line.values.find((first) => first !== null) - 1)
+      if (at !== undefined && value !== undefined) pointer.append(dot(line, times[at], value))
+      return `${line.name}: ${amount.textContent}`
     })
     plot.ariaValueNow = last
-    plot.ariaValueText = `${when.textContent}. ${Array.from(list.children, (row) => `${row.children[1].textContent}: ${row.children[2].textContent}`).join(", ")}`
+    plot.ariaValueText = `${when.textContent}. ${said.join(", ")}`
+  }
+
+  function dot(line, time, value) {
+    const circle = svg("circle", { cx: scale.x(time), cy: scale.y(value), r: 5 })
+    circle.style.fill = hue(line)
+    return circle
   }
 
   function follow({ clientX }) {
-    const time = scale.day(clientX - plot.getBoundingClientRect().left)
-    read(times.reduce((best, day, at) => Math.abs(day - time) < Math.abs(times[best] - time) ? at : best, 0))
+    const wanted = scale.time(clientX - plot.getBoundingClientRect().left)
+    showDay(times.reduce((best, time, at) => Math.abs(time - wanted) < Math.abs(times[best] - wanted) ? at : best, 0))
   }
 
   const steps = { ArrowLeft: -1, ArrowRight: 1, PageDown: -20, PageUp: 20, Home: -Infinity, End: Infinity }
 
   plot.addEventListener("pointermove", follow)
   plot.addEventListener("pointerdown", follow)
-  plot.addEventListener("pointerleave", ({ pointerType }) => pointerType === "mouse" && read())
-  plot.addEventListener("blur", () => read())
+  plot.addEventListener("pointerleave", ({ pointerType }) => pointerType === "mouse" && showDay())
+  plot.addEventListener("blur", () => showDay())
   plot.addEventListener("keydown", (event) => {
     if (!(event.key in steps)) return
 
     event.preventDefault()
-    read(Math.min(times.length - 1, Math.max(0, (place ?? times.length - 1) + steps[event.key])))
+    showDay(Math.min(times.length - 1, Math.max(0, (place ?? times.length - 1) + steps[event.key])))
   })
-  find("a").addEventListener("click", (event) => {
+  link.addEventListener("click", (event) => {
     event.preventDefault()
     ask("ui/open-link", { url: chart.link.url })
   })
 
   function fit() {
-    if (drawnAt !== `${innerWidth} ${innerHeight}`) draw()
-    drawnAt = `${innerWidth} ${innerHeight}`
-    const size = { width: innerWidth, height: Math.ceil(tall(root)) }
-    if (told !== JSON.stringify(size)) send({ method: "ui/notifications/size-changed", params: size })
-    told = JSON.stringify(size)
+    const frame = `${innerWidth} ${innerHeight}`
+    if (drawnAt !== frame) draw()
+    drawnAt = frame
+    const size = { width: innerWidth, height: Math.ceil(tall(root)) }, saying = JSON.stringify(size)
+    if (told !== saying) send({ method: "ui/notifications/size-changed", params: size })
+    told = saying
   }
 
   ask("ui/initialize", {
@@ -260,7 +267,7 @@
     appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] }, protocolVersion: "2026-01-26"
   }).then(({ hostContext, hostCapabilities }) => {
     dress(hostContext ?? {})
-    find("a").hidden = !hostCapabilities?.openLinks
+    link.hidden = !hostCapabilities?.openLinks
     send({ method: "ui/notifications/initialized" })
     new ResizeObserver(fit).observe(root)
     addEventListener("resize", fit)

@@ -15,7 +15,9 @@ module Assistant
 
     def answer(id:)
       backtest = backtest_with(id)
-      backtest_in_full(backtest).tap { |facts| draw_curve(backtest, facts[:page]) if backtest.status_succeeded? }
+      facts = backtest_in_full(backtest)
+      draw_curve(backtest, facts[:page]) if backtest.status_succeeded?
+      facts
     end
 
     private

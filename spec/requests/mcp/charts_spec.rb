@@ -34,10 +34,11 @@ RSpec.describe "The charts of the answers through MCP" do
     expect(chart).to include("title" => "RSI under 30", "about" => "Stocks. Buys when RSI (14) is below 30", "note" => "A hypothetical backtest on real past prices.",
                              "days" => %w[2024-01-01 2024-07-01 2025-07-31], "log" => true, "locale" => "en",
                              "link" => { "label" => "Open on VantageLedger", "url" => "http://www.example.com/alpha-arena/backtests/#{backtest.token}" })
-    expect(chart["lines"].map { |line| line.values_at("name", "values", "color", "dashes") })
-      .to eq([["Custom rules", [100_000, 210_000, 300_001], "light-dark(rgb(14, 92, 58), #3DA679)", nil],
-              ["SPY buy and hold (no fees)", [100_000, 110_000, 132_000], "var(--muted)", "6 4"],
-              ["Equal split of its list (4)", [100_000, nil, 120_000], "light-dark(#C27A12, #C7821C)", nil]])
+    expect(chart["format"]).to include("style" => "currency", "currency" => "USD", "maximumFractionDigits" => 0)
+    expect(chart["lines"])
+      .to eq([{ "name" => "Custom rules", "values" => [100_000, 210_000, 300_001], "color" => "rgb(14, 92, 58)", "dark" => "#3DA679", "width" => 2 },
+              { "name" => "SPY buy and hold (no fees)", "values" => [100_000, 110_000, 132_000], "color" => "rgb(90, 87, 82)", "dark" => "#AAA7A2", "width" => 1.5, "dashes" => "6 4" },
+              { "name" => "Equal split of its list (4)", "values" => [100_000, nil, 120_000], "color" => "#C27A12", "dark" => "#C7821C", "width" => 1.5 }])
     expect(call_tool("get_backtest", token: token, id: backtest.token)["content"].sole["text"]).not_to include("210000")
   end
 
@@ -75,7 +76,7 @@ RSpec.describe "The charts of the answers through MCP" do
       expect(chart).to include("title" => "Backtests over the days they share", "days" => %w[2024-07-01 2025-07-31], "log" => true)
       expect(chart["lines"].map { |line| line.values_at("name", "values") })
         .to eq([["RSI under 30", [100_000, 142_857]], [other.strategy_label, [100_000, 90_000]], ["SPY buy and hold (no fees)", [100_000, 120_000]]])
-      expect(chart["lines"].pluck("color").uniq.size).to eq(3)
+      expect(chart["lines"].pluck("color", "dark").flatten.uniq.size).to eq(6)
       expect(chart.dig("link", "url")).to eq("http://www.example.com/alpha-arena/backtests")
     end
 
