@@ -23,7 +23,7 @@
 }
 
 .container-narrow {
-  max-width: 600px;
+  max-width: 37.5rem;
   margin-inline: auto;
   padding-inline: var(--space-4);
 }

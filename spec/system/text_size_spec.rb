@@ -18,10 +18,6 @@ RSpec.describe "A larger text size chosen in the browser", :js do
     clear_emulated_width
   end
 
-  def choose_text_size(pixels)
-    page.driver.browser.execute_cdp("Page.setFontSizes", fontSizes: { standard: pixels })
-  end
-
   def sideways_overflow = evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
   def text_size(element) = element.evaluate_script("parseFloat(getComputedStyle(this).fontSize)")

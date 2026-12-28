@@ -36,12 +36,52 @@ RSpec.describe "Links to a section of the same page", :js do
 
   it "moves within a guide without loading it again, and Back returns to the contents", :aggregate_failures do
     open_at("/articles/what-is-an-etf", 300)
-    follow(all(".article-toc-list a")[2])
+    follow(all(".article-toc a")[2])
     expect(page).to have_css("body[data-kept=yes]")
 
     page.go_back
     wait_for_scroll_to(300)
     expect(page).to have_current_path(%r{/articles/what-is-an-etf\z}, url: true)
+  end
+
+  context "with a screen of a given width" do
+    # Selenium reuses one browser across examples, so neither the viewport nor the size must leak.
+    after do
+      clear_emulated_width
+      choose_text_size(16)
+    end
+
+    def edges(selector) = page.evaluate_script("document.querySelector('#{selector}').getBoundingClientRect().toJSON()")
+
+    def mark(link) = link.evaluate_script("getComputedStyle(this).borderLeftColor")
+
+    it "keeps the contents of a guide beside its text, and marks the section being read", :aggregate_failures do
+      emulate_width(1180)
+      open_at("/articles/what-is-an-etf", 0)
+      expect(edges(".on-this-page-box")).to include("left" => be >= 16, "right" => be < edges("article")["left"])
+
+      first, _, third = all(".article-toc a").to_a
+      follow(third)
+      expect(page).to have_css(".article-toc a:target-current", exact_text: third.text, count: 1)
+      expect(mark(third)).not_to eq(mark(first))
+      expect(edges(".on-this-page-box")["top"]).to be_between(edges(".navbar-bar")["bottom"], 100)
+    end
+
+    it "leaves room for them beside a text in small letters" do
+      choose_text_size(12)
+      emulate_width(885)
+      visit "/articles/what-is-an-etf"
+
+      expect(edges(".on-this-page-box")).to include("left" => be >= 12, "right" => be < edges("article")["left"])
+    end
+
+    it "puts them before the text where the margin is too narrow", :aggregate_failures do
+      emulate_width(1179)
+      open_at("/articles/what-is-an-etf", 300)
+
+      expect(edges(".article-toc")["bottom"]).to be <= edges(".article-toc + *")["top"]
+      follow(all(".article-toc a")[2])
+    end
   end
 
   it "moves to a topic without loading the list of guides again", :aggregate_failures do
