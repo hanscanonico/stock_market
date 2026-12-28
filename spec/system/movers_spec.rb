@@ -23,7 +23,7 @@ RSpec.describe "Market movers" do
 
     it "opens from the home page and ranks the session's moves", :aggregate_failures do
       visit root_path
-      within(".home-hero") { click_link "Market movers" }
+      within(".home-part") { click_link "Market movers" }
 
       expect(page).to have_current_path(movers_path)
       expect(page).to have_text("US stocks at the close of Dec 18, 2026")

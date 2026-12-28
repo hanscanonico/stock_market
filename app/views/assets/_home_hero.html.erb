@@ -1,13 +1,32 @@
 <%# locals: (hero:) %>
-<section class="home-hero">
+<section class="home-hero" data-controller="announcer">
+  <p class="visually-hidden" role="status" data-announcer-target="status"></p>
+  <div class="container home-hero-grid">
+    <div>
+      <h1 class="home-hero-headline"><%= t("homepage.hero.headline") %></h1>
+      <p class="home-hero-subtitle"><%= t("homepage.hero.subtitle") %></p>
+    </div>
+    <%= render "arena/tested_ideas/idea", idea: hero.idea if hero.idea %>
+    <div>
+      <%= link_to t("homepage.hero.cta"), new_user_registration_path, class: "btn btn-accent" %>
+      <p class="mt-3 text-sm text-muted"><%= home_hero_free_plan %></p>
+      <ul class="home-hero-steps">
+        <% home_hero_steps.each do |name, text, path| %>
+          <li><%= link_to name, path %> <%= text %></li>
+        <% end %>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="home-part">
   <div class="container">
     <div class="alert-promise">
       <div>
-        <h1 class="home-hero-headline"><%= t("homepage.hero.headline") %></h1>
-        <p class="home-hero-subtitle"><%= t("homepage.hero.subtitle") %></p>
-        <%= link_to t("homepage.hero.cta"), new_user_registration_path, class: "btn btn-accent mt-6" %>
+        <h2 class="home-part-title"><%= t("homepage.told.headline") %></h2>
+        <p class="home-hero-subtitle"><%= t("homepage.told.text") %></p>
       </div>
-      <%= render "price_alerts/example", example: hero.alert_example if hero.alert_example %>
+      <%= render "price_alerts/example", example: hero.alert_example, heading: :h3 if hero.alert_example %>
     </div>
     <h2 class="home-hero-no-account"><%= t("homepage.hero.no_account") %></h2>
     <%= render "home_entries", entries: home_hero_entries(hero) %>

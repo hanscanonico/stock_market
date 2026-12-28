@@ -6,8 +6,8 @@ en:
   seo:
     default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
     homepage:
-      title: "Email alerts and screens for US stocks"
-      description: "Get an email when a US stock reaches your price, or meets a condition on its RSI, MACD or moving averages, on daily closing prices or during the session."
+      title: "Test investing ideas and get stock alerts"
+      description: "See what an investing idea would have made over ten years of real prices, find the stocks that match it today, and get an email when it happens. Free to start."
     instruments:
       title: "Stock, ETF, crypto and forex prices"
       description: "Browse stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open."
@@ -692,9 +692,20 @@ en:
 
   homepage:
     hero:
-      headline: "Get an email when a US stock meets your conditions"
-      subtitle: "Choose a price to reach, or a condition such as the RSI falling below 30. We check prices every five minutes, and indicators after every close."
+      headline: "Test an investing idea before you put money on it"
+      subtitle: "See what it would have made over ten years of real prices, next to simply holding. No code."
       cta: "Create a free account"
+      free: "Free: %{tests} tests a day, %{alerts} alert and %{screens} saved screen. No card."
+      steps:
+        test:
+          name: "Test your own rules"
+          text: "on stocks, funds or coins."
+        find:
+          name: "Find the stocks"
+          text: "that match them today."
+        told:
+          name: "Get an email"
+          text: "when it happens, or when a stock reaches your price."
       no_account: "No account needed"
       claude: "Trading fake money, its models beat the index in %{beaten} of %{finished} rounds."
       claude_waiting: "Its models trade fake money every trading day. Their first rounds are still running."
@@ -704,6 +715,29 @@ en:
       screener: "The US stocks whose RSI is below 30 or above 70, and your own conditions."
       industries: "Stocks by industry"
       industries_text: "Which industries are doing well, from chips and banks to space and crypto."
+    tested_idea:
+      title: "Would it have worked?"
+      idea: "Idea"
+      asset: "On"
+      rules:
+        dip_in_uptrend: "Buy %{asset} after a sharp drop in a long rise. Sell once it has bounced back."
+        golden_cross: "Own %{asset} only while its 50-day average price is above its 200-day average."
+        200_day_average: "Own %{asset} only while its price is above its average of the last 200 days."
+        rsi_30_70: "Buy %{asset} when it looks oversold (RSI under 30). Sell when it looks overbought (RSI over 70)."
+      verdicts:
+        beat: "Yes: it did better than simply holding %{asset}."
+        behind: "No: simply holding %{asset} did better."
+        lost: "No: it lost money, and simply holding %{asset} did better."
+      holding: "Simply holding"
+      drop: "worst drop %{drop}"
+      more: "See the full test"
+      last_close: "At the last close: %{stance}."
+      chart: "What %{amount} became"
+      sp500: "S&P 500"
+      note: "%{dates}, trading costs included. On the chart, equal heights are equal growth in percent. Past results don't predict future ones."
+    told:
+      headline: "Get an email when it happens"
+      text: "Choose a price to reach, or a condition such as the RSI falling below 30. We check prices every five minutes, and indicators after every close."
 
   movers:
     title: "Market movers"
@@ -740,7 +774,7 @@ en:
           other: "%{count} stocks closed at a new low, biggest loss first."
 
   footer:
-    tagline: "Email alerts and screens for US stocks"
+    tagline: "Test investing ideas, find stocks, get email alerts"
     copyright: "© %{year} VantageLedger. All rights reserved."
     about: "About"
     support: "Support"
