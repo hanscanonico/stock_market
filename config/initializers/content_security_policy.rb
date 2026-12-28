@@ -2,9 +2,7 @@
 
 Rails.application.configure do
   config.content_security_policy do |policy|
-    policy.default_src :self, :https
-    policy.font_src    :self, :https, :data
-    policy.img_src     :self, :https, :data
+    policy.default_src :self
     policy.object_src  :none
     policy.base_uri    :none
     # Our own address, from which Cloudflare serves one too, then Google's by its path: its host also serves the scripts
@@ -12,9 +10,13 @@ Rails.application.configure do
     policy.script_src  :self, "https://www.googletagmanager.com/gtag/"
     # PostHog's session recording starts a worker from a blob.
     policy.worker_src  :self, :blob
-    # Styles only: views use inline style attributes and Turbo injects its progress-bar styles.
-    policy.style_src   :self, :https, "'unsafe-inline'"
-    policy.connect_src :self, :https, "wss:"
+    # Views use inline style attributes and Turbo injects its progress-bar styles.
+    policy.style_src   :self, "'unsafe-inline'"
+    policy.img_src     :self, :data, "https://www.googletagmanager.com"
+    # Our websocket by its address: Safari long left it out of 'self'.
+    policy.connect_src :self, "wss://vantage-ledger.com", "https://www.googletagmanager.com",
+                       "https://*.google-analytics.com", "https://*.analytics.google.com",
+                       -> { PosthogSettings.browser_hosts }, -> { SentrySettings.browser_host }
   end
 
   # Not from the session, which has no id on a first visit: an empty nonce allows no script.
