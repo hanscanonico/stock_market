@@ -15,7 +15,9 @@ Bundler.require(*Rails.groups)
 
 module StockMarket
   class Application < Rails::Application
-    config.load_defaults 8.0
+    config.load_defaults 8.1
+    # Without autocomplete="off", Firefox puts its old values back in hidden fields: bugzilla.mozilla.org/520561
+    config.action_view.remove_hidden_field_autocomplete = false
 
     config.autoload_lib(ignore: %w[assets tasks rubocop linters])
 
