@@ -14,6 +14,8 @@ if ENV["SENTRY_DSN"].present?
     config.send_default_pii = false
 
     config.release = ENV["GIT_COMMIT_SHA"].presence
+    # Knowing the release, Sentry would also count every request.
+    config.auto_session_tracking = false
 
     # The address of a request to a push service is a device's own (ADR 0033).
     config.before_breadcrumb = lambda do |breadcrumb, _hint|

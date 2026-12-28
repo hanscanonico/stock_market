@@ -18,7 +18,7 @@ if [ "${1:-}" != "--no-pull" ]; then
   git merge --ff-only "${DEPLOY_REF:-origin/master}"
 fi
 
-docker compose build app
+GIT_COMMIT_SHA=$(git rev-parse HEAD) docker compose build app
 docker compose run --rm app bin/rails db:migrate db:setup_solid
 docker compose up -d
 

@@ -22,7 +22,7 @@ RSpec.describe "config/initializers/sentry.rb" do
 
   before do
     Jobs::ThreadErrorReportService::REPORTED_AT.clear
-    stub_const("ENV", ENV.to_h.merge("SENTRY_DSN" => "http://public@sentry.invalid/1"))
+    stub_const("ENV", ENV.to_h.merge("SENTRY_DSN" => "http://public@sentry.invalid/1", "GIT_COMMIT_SHA" => "abc123"))
     allow(Sentry).to receive(:init).and_wrap_original do |init, &configure|
       init.call do |config|
         configure.call(config)
@@ -39,6 +39,13 @@ RSpec.describe "config/initializers/sentry.rb" do
 
     expect(events.size).to eq(1)
     expect(events.first.exception.values.last.type).to eq("ActiveRecord::ConnectionNotEstablished")
+  end
+
+  it "names the commit that an error comes from, and counts no request", :aggregate_failures do
+    Sentry.capture_message("Broken page")
+
+    expect(events.sole.release).to eq("abc123")
+    expect(Sentry.session_flusher).to be_nil
   end
 
   context "with a request to a push service and another one" do
