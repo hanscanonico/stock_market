@@ -22,7 +22,9 @@ module ArenaBacktestsHelper
   def arena_even_split_check(page)
     return unless page.even_split_verdict
 
-    t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value))
+    falls = page.even_split_falls.to_h.transform_values { |fall| arena_pct(fall) }
+    [t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value)),
+     t("arena.backtests.even_split.falls", **falls)].join(" ")
   end
 
   # Rebalancing is about the fall as much as the gain, and often costs some of the gain.

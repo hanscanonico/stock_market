@@ -56,7 +56,13 @@ module Assistant
       return unless page.even_split?
 
       { assets: @backtest.even_split_size, return_percent: rounded(page.even_split_return_pct),
-        return_percent_a_year: rounded(page.even_split_annual_return_pct) }.compact
+        return_percent_a_year: rounded(page.even_split_annual_return_pct),
+        largest_fall_percent_by_weekly_values: equal_split_falls }.compact
+    end
+
+    def equal_split_falls
+      falls = page.even_split_falls
+      { equal_split: rounded(falls.split), strategy: rounded(falls.strategy) }
     end
 
     # The same mix, at the same costs.

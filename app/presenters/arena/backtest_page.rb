@@ -13,6 +13,7 @@ module Arena
       def annual_return_pct = EquityCurve.annual_return_pct(points)
       def max_drawdown = EquityCurve.max_drawdown_pct(points)
     end
+    Falls = Data.define(:split, :strategy)
 
     def self.for_example(backtest)
       new(backtest: backtest, viewer: nil, ability: nil, paginate: FIRST_PAGE)
@@ -114,6 +115,14 @@ module Arena
     def even_split_return_pct = Backtest.return_pct(even_split_final_value)
     def even_split_annual_return_pct = EquityCurve.annual_return_pct(even_split_points)
     def even_split_label = I18n.t("arena.backtests.summary.even_split", count: @backtest.even_split_size)
+
+    # Over the split's own days: it has one value a week, and daily ones would show deeper falls for the strategy alone.
+    def even_split_falls
+      return unless even_split?
+
+      own = points.to_h.slice(*even_split_points.map(&:first)).to_a
+      Falls.new(split: EquityCurve.max_drawdown_pct(even_split_points), strategy: EquityCurve.max_drawdown_pct(own))
+    end
 
     def even_split_verdict
       return unless even_split? && lead

@@ -69,6 +69,16 @@ RSpec.describe Arena::BacktestPage do
       end
     end
 
+    it "is read once a week, so the falls of both are measured over its days", :aggregate_failures do
+      page = page_for(create(:arena_backtest, :succeeded,
+                             equity: [["2025-03-03", 100_000.0], ["2025-03-07", 60_000.0], ["2025-03-10", 90_000.0], ["2025-03-28", 112_000.0]],
+                             even_split_size: 4, even_split: [["2025-03-03", 100_000.0], ["2025-03-10", 75_000.0], ["2025-03-28", 110_000.0]]))
+
+      expect(page.max_drawdown).to eq(-40.0)
+      expect(page.even_split_falls).to have_attributes(strategy: -10.0, split: -25.0)
+      expect(page_for(create(:arena_backtest, :succeeded)).even_split_falls).to be_nil
+    end
+
     it "is a third line on the chart" do
       datasets = page_with(final_value: 112_000, even_split: 110_000.0).chart_data[:datasets]
 

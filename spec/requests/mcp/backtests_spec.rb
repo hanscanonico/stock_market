@@ -17,7 +17,7 @@ RSpec.describe "Reading backtests through MCP" do
                                         equity: [["2023-01-02", 100_000.0], ["2023-06-30", 80_000.0], ["2023-12-29", 125_000.0], ["2024-12-31", 200_000.0]],
                                         benchmark_symbol: "SPY", benchmark_return_pct: 50,
                                         benchmark: [["2023-01-02", 100_000.0], ["2023-12-29", 120_000.0], ["2024-12-31", 150_000.0]],
-                                        even_split_size: 4, even_split: [["2023-01-02", 100_000.0], ["2024-12-31", 260_000.0]],
+                                        even_split_size: 4, even_split: [["2023-01-02", 100_000.0], ["2023-12-29", 70_000.0], ["2024-12-31", 260_000.0]],
                                         late_starts: [["2023-01-09", 150_000.0], ["2023-01-30", 210_000.0]], **attributes)
   end
 
@@ -31,6 +31,7 @@ RSpec.describe "Reading backtests through MCP" do
 
     expect(verdict[0]).to eq("$100,000 became $200,000: $50,000 more than holding SPY, which became $150,000.")
     expect(verdict[1]).to start_with("But an equal split across every asset on its list, renewed each year, gave $260,000.")
+                      .and(end_with("Read once a week, the split's worst drop from a high was -30.00%, and the strategy's 0.00%."))
     expect(verdict[2]).to start_with("Started up to 28 days later, the same rules ended between $150,000 and $210,000.")
     expect(verdict).to eq(sentences_on_page(backtest))
   end
@@ -42,7 +43,8 @@ RSpec.describe "Reading backtests through MCP" do
                                         "ended_with_usd" => 200_000.0, "costs_paid_usd" => 1234.5, "trades_closed" => 5, "trades_won" => 4, "average_gain_percent" => 21.0, "average_loss_percent" => -3.0)
     expect(answer["result"]).not_to have_key("rounds")
     expect(answer["compared_with_holding"]).to eq("symbol" => "SPY", "return_percent" => 50.0, "return_percent_a_year" => 22.53, "largest_fall_percent" => 0.0)
-    expect(answer["compared_with_equal_split"]).to include("assets" => 4, "return_percent" => 160.0, "return_percent_a_year" => 61.4)
+    expect(answer["compared_with_equal_split"]).to eq("assets" => 4, "return_percent" => 160.0, "return_percent_a_year" => 61.4,
+                                                      "largest_fall_percent_by_weekly_values" => { "equal_split" => -30.0, "strategy" => 0.0 })
     expect(answer["years"]).to eq([{ "year" => 2024, "to" => "2024-12-31", "return_percent" => 60.0, "holding_percent" => 25.0 },
                                    { "year" => 2023, "from" => "2023-01-02", "return_percent" => 25.0, "holding_percent" => 20.0 }])
     expect(answer["keep_in_mind"].join(" ")).to include("Companies that went bust are missing", "money waiting in cash earns nothing")
