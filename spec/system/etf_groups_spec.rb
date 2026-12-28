@@ -48,7 +48,7 @@ RSpec.describe "US ETFs by type" do
 
       expect(page).to have_text("Since the start of 2026, in 1 of these 2 types, the median fund has beaten the S&P 500, which has returned +20.0%.")
       expect(rows.first(2)).to eq(["Value ETFs VTV, IWD, IVE and 4 more +50.0% — — —", "Dividend ETFs SCHD, VIG, VYM and 5 more +20.0% — — —"])
-      expect(rows).to include("Gold, commodity and bitcoin ETFs GLD, IAU, IBIT and 3 more — — — —")
+      expect(rows).to include("Gold, commodity and bitcoin ETFs GLD, IAU, IBIT and 4 more — — — —")
       expect(page).to have_text("A dash means that fewer than 5 funds of the type existed at the start.")
     end
 

@@ -118,6 +118,9 @@ LQD:
 HYG:
   name: iShares iBoxx High Yield Corporate Bond ETF
   currency: USD
+TIP:
+  name: iShares TIPS Bond ETF
+  currency: USD
 VCIT:
   name: Vanguard Intermediate-Term Corporate Bond ETF
   currency: USD
@@ -132,6 +135,9 @@ SLV:
   currency: USD
 USO:
   name: United States Oil Fund
+  currency: USD
+DBC:
+  name: Invesco DB Commodity Index Tracking Fund
   currency: USD
 ARKK:
   name: ARK Innovation ETF
