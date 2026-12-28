@@ -71,7 +71,31 @@ RSpec.describe "Subscription upgrade" do
       end
     end
 
-    context "with a visitor on a small phone, in French" do
+    context "when signed in as free user, in a browser" do
+      before do
+        driven_by(:selenium_chrome_headless)
+        accept_cookie_consent
+        login_as(create(:user), scope: :user)
+        allow(Stripe::Price).to receive(:list).and_return(double(data: [double(id: "price_forty_euros")]))
+        allow(Stripe::Checkout::Session).to receive(:create) { |params| double(url: params[:cancel_url]) }
+      end
+
+      it "shows the price of the plan chosen, and charges it", :aggregate_failures do
+        visit new_subscription_path
+
+        within(".pricing-plan-pro") do
+          expect(page).to have_text("Launch price").and have_text("€5/month").and have_no_text("€40/year")
+          choose "€40 a year"
+          expect(page).to have_text("€40/year").and have_no_text("€5/month").and have_no_text("Launch price")
+          click_button "Subscribe to Pro"
+        end
+
+        expect(page).to have_text("Checkout cancelled").and have_text("€40/year")
+        expect(Stripe::Checkout::Session).to have_received(:create).with(hash_including(line_items: [{ price: "price_forty_euros", quantity: 1 }]))
+      end
+    end
+
+    context "with a visitor on a small phone" do
       before do
         driven_by(:selenium_chrome_headless)
         accept_cookie_consent
@@ -82,13 +106,15 @@ RSpec.describe "Subscription upgrade" do
 
       def cut_cells = page.evaluate_script("[...document.querySelectorAll('table :is(th, td)')].filter((cell) => cell.scrollWidth > cell.clientWidth).length")
 
-      it "keeps the plans beside their rules", :aggregate_failures do
-        visit new_subscription_path(locale: "fr")
+      { "/pricing" => "Free Pro", "/fr/pricing" => "Gratuit Pro" }.each do |path, plans|
+        it "keeps the plans beside their rules (#{path})", :aggregate_failures do
+          visit path
 
-        expect(page).to have_css("thead", text: "Gratuit Pro", normalize_ws: true)
-        expect(find("thead th:last-child").evaluate_script("this.offsetWidth")).to be > 1
-        expect(page_overflow).to eq(0)
-        expect(cut_cells).to eq(0)
+          expect(page).to have_css("thead", text: plans, normalize_ws: true)
+          expect(find("thead th:last-child").evaluate_script("this.offsetWidth")).to be > 1
+          expect(page_overflow).to eq(0)
+          expect(cut_cells).to eq(0)
+        end
       end
     end
 

@@ -30,11 +30,15 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Je veux résilier Pro" } do %>
-    <p>Ouvrez <%= link_to "la page de votre compte", edit_user_registration_path %>, puis «&nbsp;<%= t("devise.registrations.edit.manage_billing") %>&nbsp;». Pro reste actif jusqu'à la fin du mois payé. Ensuite, rien n'est supprimé&nbsp;: les alertes et les agents de l'Arena au-delà des limites du plan gratuit sont mis en pause, et la plus ancienne alerte et le plus ancien agent restent actifs.</p>
+    <p>Ouvrez <%= link_to "la page de votre compte", edit_user_registration_path %>, puis «&nbsp;<%= t("devise.registrations.edit.manage_billing") %>&nbsp;». Pro reste actif jusqu'à la fin de la période payée. Ensuite, rien n'est supprimé&nbsp;: les alertes et les agents de l'Arena au-delà des limites du plan gratuit sont mis en pause, et la plus ancienne alerte et le plus ancien agent restent actifs.</p>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "J'ai besoin d'une facture" } do %>
     <p>Ouvrez <%= link_to "la page de votre compte", edit_user_registration_path %>, puis «&nbsp;<%= t("devise.registrations.edit.manage_billing") %>&nbsp;». Toutes vos factures y sont, même après la résiliation de Pro. Vous pouvez y changer le nom et l'adresse pour les prochaines.</p>
+  <% end %>
+
+  <%= render layout: "shared/section_row", locals: { title: "Je veux être remboursé" } do %>
+    <p>Dans les <%= ProPrice::GUARANTEE.in_days.to_i %>&nbsp;jours qui suivent votre premier paiement, <%= support_mail_to "écrivez-nous" %> depuis l'adresse de votre compte, et nous vous le remboursons en entier, sans justification.</p>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "Je veux supprimer mon compte" } do %>

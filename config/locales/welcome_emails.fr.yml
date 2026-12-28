@@ -31,7 +31,7 @@ fr:
         one: "%{count} scan par jour"
         other: "%{count} scans par jour"
       pro: "Avec Pro, les alertes et les scans sont illimités, vous pouvez enregistrer jusqu'à %{saved} screeners, et nous vous envoyons par e-mail les nouveaux résultats de chacun."
-      price: "Pro coûte %{price} par mois, et vous pouvez le résilier à tout moment depuis votre compte."
+      price: "Pro coûte %{month} par mois ou %{year} par an, et vous pouvez le résilier à tout moment depuis votre compte."
       trial: "Vous pouvez d'abord l'essayer gratuitement pendant %{days} jours, sans carte bancaire."
       link: "Voir ce que Pro ajoute"
   recurring_emails:

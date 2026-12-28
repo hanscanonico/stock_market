@@ -62,15 +62,12 @@ RSpec.describe "Launch offer" do
       end
     end
 
-    it "stays away from the pages that follow the checkout", :aggregate_failures do
+    it "stays away from the page that follows the checkout", :aggregate_failures do
       sign_in create(:user)
+      get success_subscription_path
 
-      [success_subscription_path, cancel_subscription_path].each do |path|
-        get path
-
-        expect(response).to have_http_status(:ok)
-        expect(bar).to be_nil, path
-      end
+      expect(response).to have_http_status(:ok)
+      expect(bar).to be_nil
     end
 
     it "stays closed for the browser that closed it, in a cookie that the server writes once for 30 days", :aggregate_failures do

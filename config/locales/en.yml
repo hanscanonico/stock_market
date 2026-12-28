@@ -156,6 +156,7 @@ en:
       free: "Free"
       pro: "Pro"
       per_month: "/month"
+      per_year: "/year"
       launch_price: "Launch price"
       old_price: "Old price:"
       current_price: "Current price:"
@@ -163,7 +164,12 @@ en:
       create_account: "Create a free account"
       current_plan: "Your current plan"
       subscribe: "Subscribe to Pro"
-      billing: "Billed monthly, managed from your account page"
+      billing: "Renews by itself. Cancel at any time from your account page."
+      billings:
+        legend: "How often you pay"
+        monthly: "%{price} a month"
+        yearly: "%{price} a year"
+        saving: "Save %{amount}"
       compare: "What each plan includes"
       no_limit: "Unlimited"
       fair_use_mark: "Within fair use"
@@ -206,7 +212,6 @@ en:
       confirmed: "Welcome to Pro! All features are now unlocked."
       back: "Go to the app"
     cancel:
-      title: "Checkout cancelled"
       message: "Checkout cancelled. You can upgrade anytime."
 
   categories:

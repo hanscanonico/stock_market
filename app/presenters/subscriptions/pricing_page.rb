@@ -16,7 +16,14 @@ module Subscriptions
 
     Row = Data.define(:name, :free, :pro, :fair_use)
 
-    def self.build = new
+    # How the visitor would pay: a key of ProPrice::BILLINGS.
+    attr_reader :billing
+
+    def self.build(...) = new(...)
+
+    def initialize(billing: "monthly")
+      @billing = billing
+    end
 
     def groups
       RULES.transform_values { |rules| rules.map { |rule| row(rule) } }

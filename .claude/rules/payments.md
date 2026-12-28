@@ -18,7 +18,7 @@ paths:
 ---
 
 # Payments (Stripe)
-- **Stripe Checkout** for subscription payments (monthly)
+- **Stripe Checkout** for subscription payments (monthly or yearly)
 - User model: `plan` enum (`free`/`pro`), `stripe_customer_id`, `stripe_subscription_id`, `subscription_status`, `stripe_event_at`
 - Webhook endpoint: `POST /stripe/webhooks` → `StripeWebhooksController` (inherits `ActionController::Base`, skips CSRF, verifies Stripe signature)
 - Webhook events handled: `checkout.session.completed`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.payment_failed`
@@ -27,4 +27,5 @@ paths:
 - Pricing page: `GET /pricing` (public; `new_subscription_path`), Billing portal: `POST /subscription/portal`
 - Launch price: Pro sells at `ProPrice::CURRENT`, the regular Stripe price less the coupon `launch-price` (€4 off, forever). The coupon must exist in each Stripe mode, or checkout fails. Once it is dropped from checkout, subscribers who have it keep it
 - The card is on the subscription, and the Stripe customer has none. A member who pays a refused renewal with another card gives it to the customer: `UseNewCardJob` moves it to the subscription, or Stripe would charge the refused one again the next month
+- Yearly plan: `ProPrice::YEARLY`, without coupon. Checkout finds its Stripe price by the lookup key `pro-yearly`, which must exist in each Stripe mode too. To change the amount, create a new Stripe price, move the lookup key to it and change `ProPrice::YEARLY` in the same deploy
 - Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal

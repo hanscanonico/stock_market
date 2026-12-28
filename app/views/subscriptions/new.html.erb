@@ -9,7 +9,7 @@
 
     <section class="pricing-plan">
       <h2><%= t("subscriptions.new.free") %></h2>
-      <p class="pricing-price"><%= monthly_price(0) %><span><%= t("subscriptions.new.per_month") %></span></p>
+      <p class="pricing-price"><%= plan_price(0) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <% if user_signed_in? %>
         <p class="pricing-plan-note"><%= free_plan_note %></p>
       <% else %>
@@ -18,12 +18,25 @@
     </section>
 
     <section class="pricing-plan pricing-plan-pro">
-      <h2><%= t("subscriptions.new.pro") %> <span class="badge badge-warning"><%= t("subscriptions.new.launch_price") %></span></h2>
-      <p class="pricing-price">
-        <s><span class="visually-hidden"><%= t("subscriptions.new.old_price") %></span> <%= monthly_price(ProPrice::REGULAR) %></s>
+      <h2><%= t("subscriptions.new.pro") %> <span class="badge badge-warning pricing-monthly"><%= t("subscriptions.new.launch_price") %></span></h2>
+      <p class="pricing-price pricing-monthly">
+        <s><span class="visually-hidden"><%= t("subscriptions.new.old_price") %></span> <%= plan_price(ProPrice::REGULAR) %></s>
         <span class="visually-hidden"><%= t("subscriptions.new.current_price") %></span>
-        <%= monthly_price(ProPrice::CURRENT) %><span><%= t("subscriptions.new.per_month") %></span></p>
+        <%= plan_price(ProPrice::CURRENT) %><span><%= t("subscriptions.new.per_month") %></span></p>
+      <p class="pricing-price pricing-yearly"><%= plan_price(ProPrice::YEARLY) %><span><%= t("subscriptions.new.per_year") %></span></p>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
+        <fieldset class="pricing-billings">
+          <legend class="visually-hidden"><%= t("subscriptions.new.billings.legend") %></legend>
+          <% ProPrice::BILLINGS.each do |billing, price| %>
+            <label>
+              <%= radio_button_tag :billing, billing, billing == @page.billing %>
+              <span><%= t("subscriptions.new.billings.#{billing}", price: plan_price(price)) %></span>
+              <% if billing == "yearly" %>
+                <span class="badge badge-success"><%= t("subscriptions.new.billings.saving", amount: plan_price(ProPrice::YEARLY_SAVING)) %></span>
+              <% end %>
+            </label>
+          <% end %>
+        </fieldset>
         <%= f.submit t("subscriptions.new.subscribe"), class: "btn btn-primary btn-block" %>
       <% end %>
       <% if pro_trial_offered? %>

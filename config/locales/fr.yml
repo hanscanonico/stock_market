@@ -195,6 +195,7 @@ fr:
       free: "Gratuit"
       pro: "Pro"
       per_month: "/mois"
+      per_year: "/an"
       launch_price: "Prix de lancement"
       old_price: "Ancien prix :"
       current_price: "Prix actuel :"
@@ -202,7 +203,12 @@ fr:
       create_account: "Créer un compte gratuit"
       current_plan: "Votre plan actuel"
       subscribe: "S'abonner à Pro"
-      billing: "Facturé chaque mois, géré depuis la page de votre compte"
+      billing: "Renouvelé automatiquement. Vous pouvez résilier à tout moment depuis la page de votre compte."
+      billings:
+        legend: "Fréquence de paiement"
+        monthly: "%{price} par mois"
+        yearly: "%{price} par an"
+        saving: "Économisez %{amount}"
       compare: "Ce que comprend chaque plan"
       no_limit: "Illimité"
       fair_use_mark: "Dans la limite d'un usage raisonnable"
@@ -245,7 +251,6 @@ fr:
       confirmed: "Bienvenue dans Pro ! Toutes les fonctionnalités sont maintenant débloquées."
       back: "Aller à l'application"
     cancel:
-      title: "Paiement annulé"
       message: "Paiement annulé. Vous pouvez passer à Pro à tout moment."
 
   categories:
