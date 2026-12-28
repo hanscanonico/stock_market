@@ -6,5 +6,11 @@ module Users
     def new
       super { |user| user.remember_me = true if user.remember_me.nil? }
     end
+
+    # Signing out ends the sign-ins kept in every browser. A session that expires in one says nothing of the others.
+    def destroy
+      current_user.update_columns(remember_created_at: nil)
+      super
+    end
   end
 end

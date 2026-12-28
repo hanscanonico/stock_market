@@ -6,7 +6,7 @@ Rails.application.routes.draw do
 
   devise_for :users, controllers: { registrations: "users/registrations", confirmations: "users/confirmations",
                                     passwords: "users/passwords", omniauth_callbacks: "users/omniauth_callbacks",
-                                    sessions: "users/sessions" }
+                                    sessions: "users/sessions" }, failure_app: "Users::RefusedRequest"
   namespace :users do
     resource :google_connection, only: :destroy
     resources :access_tokens, only: %i[index create destroy]

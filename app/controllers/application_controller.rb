@@ -4,6 +4,8 @@ class ApplicationController < ActionController::Base
   include Pagy::Method
   include AnalyticsConsent
   include ClosedLaunchOffer
+  include ExpiredSessions
+  include HoveredLinks
   include SignupAttribution
   include StaleForms
   include WantedProTrial

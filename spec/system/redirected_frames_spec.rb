@@ -37,15 +37,39 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
     expect(page).to have_current_path(instrument_path("AAPL"))
   end
 
-  it "tells a member back after hours away that the session has expired", :aggregate_failures do
-    login_as(create(:user), scope: :user)
-    visit instrument_path("AAPL")
-    wait_for_chart
-    travel 3.hours
-    find(".watchlist-toggle").click
+  context "with a member back after hours away" do
+    let(:watchlist_link) { find(".navbar a[href='#{watchlist_path}']") }
 
-    expect(page).to have_css(".alert-error", text: I18n.t("devise.failure.timeout"))
-    expect(page).to have_current_path(instrument_path("AAPL"))
+    before do
+      login_as(create(:user), scope: :user)
+      visit instrument_path("AAPL")
+      wait_for_chart
+      travel 3.hours
+    end
+
+    def hover_over_the_watchlist
+      watchlist_link.hover
+      eventually(be_positive) do
+        page.evaluate_script("performance.getEntriesByName(arguments[0]).length", watchlist_link[:href])
+      end
+    end
+
+    it "says that the session has expired, also after the page asked for prices and a link was hovered", :aggregate_failures do
+      page.evaluate_async_script("fetch(arguments[0]).then(() => arguments[1]())", live_header_path)
+      hover_over_the_watchlist
+      find(".watchlist-toggle").click
+
+      expect(page).to have_css(".alert-error", text: I18n.t("devise.failure.timeout"))
+      expect(page).to have_current_path(instrument_path("AAPL"))
+    end
+
+    it "says so on the page of a hovered link too, once it is clicked", :aggregate_failures do
+      hover_over_the_watchlist
+      watchlist_link.click
+
+      expect(page).to have_current_path(new_user_session_path)
+      expect(page).to have_css(".alert-error", text: I18n.t("devise.failure.timeout"))
+    end
   end
 
   it "opens the sign-in page for a visitor whose day's simulations ran out while the page was open", :aggregate_failures do

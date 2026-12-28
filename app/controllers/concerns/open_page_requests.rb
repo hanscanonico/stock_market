@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# Requests that an open page makes on its own are no sign of its reader: they don't extend the session, and find it
-# ended without a redirect, which would have the member sent to this address after signing in again.
+# Requests that an open page makes on its own are no sign of its reader. Their answers leave out the session's cookie:
+# a late one would undo a sign-in made meanwhile, and the first to find the session expired would use up the message.
 module OpenPageRequests
   extend ActiveSupport::Concern
   include CrawlerDetection
@@ -15,6 +15,8 @@ module OpenPageRequests
 
   def leave_the_session_alone
     request.env["devise.skip_trackable"] = true
+    request.session_options[:skip] = true
+    # Devise's redirect would have the member sent to this address after signing in again.
     catch(:warden) { user_signed_in? }
   end
 
