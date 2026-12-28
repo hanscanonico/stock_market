@@ -26,6 +26,12 @@ module Arena
             .tally.transform_values { |places| places.to_d / top_n }
       end
 
+      # What it falls back on only needs a price.
+      def choosable(assets, market:, on:)
+        refuge, listed = assets.partition { |asset| asset.symbol == rotation.refuge_symbol }
+        refuge + changes(listed, market: market, on: on).keys
+      end
+
       private
 
       def rotation = @rotation ||= Arena::Rotation.build(@config)
@@ -33,9 +39,11 @@ module Arena
 
       # [[asset, its change]], the one that rose the most first.
       def best(assets, market:, on:)
-        market.windows(assets, on: on, rows: window_rows)
-              .transform_values { |bars| change(bars, on: on) }.compact
-              .sort_by { |asset, change| [-change, asset.id] }.first(top_n)
+        changes(assets, market: market, on: on).sort_by { |asset, change| [-change, asset.id] }.first(top_n)
+      end
+
+      def changes(assets, market:, on:)
+        market.windows(assets, on: on, rows: window_rows).transform_values { |bars| change(bars, on: on) }.compact
       end
 
       # In step with Arena::EarliestBacktestStartService on what a month is. Searched by halves, as a replay asks for it

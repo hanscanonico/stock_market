@@ -1193,6 +1193,11 @@ en:
         skipped:
           one: "%{number} trade was skipped for a missing or implausible price."
           other: "%{number} trades were skipped for a missing or implausible price."
+      late_assets:
+        one: "The strategy had to do without one of its assets, for lack of past data: %{assets}."
+        other: "The strategy had to do without some of its assets, for lack of past data: %{assets}."
+      late_asset: "%{symbol} until %{date}"
+      missing_asset: "%{symbol} to the end"
       late_starts_alike: "Started up to %{days} days later, the same rules ended with %{amount} every time."
       late_starts: "Started up to %{days} days later, the same rules ended between %{low} and %{high}. The wider that range, the more the result owes to luck."
       untouched:

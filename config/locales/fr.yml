@@ -1372,6 +1372,11 @@ fr:
         skipped:
           one: "%{number} transaction a été ignorée faute de prix ou pour un prix invraisemblable."
           other: "%{number} transactions ont été ignorées faute de prix ou pour un prix invraisemblable."
+      late_assets:
+        one: "La stratégie a dû se passer d'un de ses actifs, faute de données\_: %{assets}."
+        other: "La stratégie a dû se passer de certains de ses actifs, faute de données\_: %{assets}."
+      late_asset: "%{symbol} jusqu'au %{date}"
+      missing_asset: "%{symbol} jusqu'à la fin"
       late_starts_alike: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent à chaque fois avec %{amount}."
       late_starts: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent entre %{low} et %{high}. Plus l'écart est grand, plus le résultat doit à la chance."
       untouched:

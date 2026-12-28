@@ -12,6 +12,20 @@ RSpec.describe ArenaBacktestsHelper do
     expect(helper.arena_untouched_check(page)).to start_with("Never rebalanced, the same mix would have become $370,059: $22,642 more.")
   end
 
+  it "says which assets the strategy had to do without, and for how long", :aggregate_failures do
+    one = [["VEU", Date.new(2008, 3, 10)]]
+    three = [["AGG", Date.new(2003, 9, 30)], *one, ["DBC", nil]]
+
+    expect(helper.arena_late_assets([])).to be_nil
+    expect(helper.arena_late_assets(one))
+      .to eq("The strategy had to do without one of its assets, for lack of past data: VEU until March 10, 2008.")
+    expect(helper.arena_late_assets(three)).to eq("The strategy had to do without some of its assets, for lack of past data: " \
+                                                  "AGG until September 30, 2003, VEU until March 10, 2008, and DBC to the end.")
+    expect(I18n.with_locale(:fr) { helper.arena_late_assets(three) }.tr("\u00a0", " "))
+      .to eq("La stratégie a dû se passer de certains de ses actifs, faute de données : " \
+             "AGG jusqu'au 30 septembre 2003, VEU jusqu'au 10 mars 2008 et DBC jusqu'à la fin.")
+  end
+
   describe "#arena_late_starts" do
     it "gives a range, or a single amount if every start ended with the same one", :aggregate_failures do
       expect(helper.arena_late_starts(low: 90_000, high: 130_000, days: 20)).to include("between $90,000 and $130,000")

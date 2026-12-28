@@ -60,6 +60,7 @@ module Arena
     def buys? = buy.all? { |rule| yield(rule) == :holds }
     def sells?(&) = sells_by_default? ? buy_ended?(&) : sell.any? { |rule| yield(rule) == :holds }
     def buy_ended? = buy.any? { |rule| yield(rule) == :does_not_hold }
+    def tells_buy? = buy.none? { |rule| yield(rule) == :cant_tell }
 
     def limits
       LIMITS.keys.index_with { |limit| public_send(limit) }.compact
