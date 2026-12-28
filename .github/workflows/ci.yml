@@ -102,16 +102,20 @@ jobs:
         ci_node: [1, 2, 3, 4, 5, 6, 7, 8]
     env:
       RAILS_ENV: test
-      DATABASE_USERNAME: postgres
+      DATABASE_USERNAME: vantageledger
       DATABASE_PASSWORD: postgres
       DATABASE_HOST: localhost
     steps:
-      # Not a service container: those pull and start before the first step,
-      # while this pull overlaps the setup steps below.
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The db of docker-compose.yml, so that an update of the server's is tested. Not a service container: those pull
+      # and start before the first step, while this pull overlaps the setup steps below.
       - name: Start Postgres
-        run: |
-          (docker run --detach --name postgres --publish 5432:5432 \
-             --env POSTGRES_USER=postgres --env POSTGRES_PASSWORD=postgres postgres:17 > /tmp/postgres.log 2>&1 &)
+        run: (docker compose up --detach db > /tmp/postgres.log 2>&1 &)
+        env:
+          POSTGRES_PASSWORD: ${{ env.DATABASE_PASSWORD }}
+          RAILS_MASTER_KEY: unused
 
       # The runner's disk starts cold: its first Chrome launch took 24s, the next
       # one 0.8s. Pay that in the background while the steps below set up.
@@ -119,9 +123,6 @@ jobs:
         run: |
           (cat /opt/google/chrome/chrome /opt/google/chrome/*.pak /opt/google/chrome/*.dat /opt/google/chrome/*.bin || true
            timeout 120 google-chrome --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>warm</p>') > /dev/null 2>&1 &
-
-      - name: Checkout code
-        uses: actions/checkout@v7
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -138,7 +139,7 @@ jobs:
 
       - name: Wait for Postgres
         run: |
-          timeout 120 bash -c 'until pg_isready -q -h localhost -U postgres; do sleep 0.5; done' \
+          timeout 120 bash -c 'until pg_isready -q -h localhost; do sleep 0.5; done' \
             || { cat /tmp/postgres.log; docker ps --all; exit 1; }
 
       - name: Prepare database
