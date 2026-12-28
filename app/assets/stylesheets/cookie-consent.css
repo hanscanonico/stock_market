@@ -51,6 +51,7 @@
   }
 
   .cookie-banner-text { line-height: var(--line-height-snug); }
+  .cookie-banner-actions { flex-wrap: wrap; }
   .cookie-banner-actions > .btn { flex: 1; }
 }
 
