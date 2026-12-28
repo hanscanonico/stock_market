@@ -19,6 +19,8 @@ en:
         stop_loss: "Stop-loss, %{value}"
         take_profit: "Profit target, %{value}"
         trailing_stop: "Trailing stop, %{value}"
+        top_n: "Assets held, %{value}"
+        months: "Months compared, %{value}"
       table:
         heading: "What changing each number did"
         legend: "Median change in the final amount over the %{assets} assets. Under each change, the number it was tested with."

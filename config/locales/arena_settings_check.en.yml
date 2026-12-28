@@ -1,7 +1,7 @@
 en:
   arena:
     settings_check:
-      offer: "We can run this test %{count} more times: once as it is, then with one number of your rules moved by 10 or 20% each time. If small changes ruin the result, it was probably luck."
+      offer: "We can run this test %{count} more times: once as it is, then with one number of your rules changed a little each time. If small changes ruin the result, it was probably luck."
       start: "Check my numbers"
       refused: "This check can't start now. If you have another one running, wait until it ends."
       running: "%{done} of %{total} runs done"

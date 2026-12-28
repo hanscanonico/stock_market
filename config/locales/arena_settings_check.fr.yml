@@ -1,7 +1,7 @@
 fr:
   arena:
     settings_check:
-      offer: "Nous pouvons relancer ce test %{count} fois : une fois tel quel, puis avec un seul nombre de vos règles changé de 10 ou 20\u00a0% à chaque fois. Si de petits changements ruinent le résultat, il était sans doute dû à la chance."
+      offer: "Nous pouvons relancer ce test %{count} fois : une fois tel quel, puis avec un seul nombre de vos règles un peu changé à chaque fois. Si de petits changements ruinent le résultat, il était sans doute dû à la chance."
       start: "Vérifier mes nombres"
       refused: "Cette vérification ne peut pas démarrer maintenant. Si une autre est en cours, attendez qu'elle se termine."
       running: "%{done} tests faits sur %{total}"

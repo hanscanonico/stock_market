@@ -65,8 +65,43 @@ RSpec.describe Arena::Setting do
       ["cci", "sell_level", 200] => [-20, -10, 10, 20], ["rsi", "period", 2] => [10, 20],
       ["sma", "period", 230] => [-20, -10], [nil, "trailing_stop", 80] => [-20, -10, 10],
       [nil, "stop_loss", 1] => [10, 20] }.each do |(indicator, field, value), steps|
-      expect(described_class.new(indicator: indicator, field: field, value: value).steps).to eq(steps)
+      expect(described_class.new(indicator: indicator, field: field, value: value).steps_in({})).to eq(steps)
     end
+  end
+
+  context "with a rotation" do
+    def rotation(**fields)
+      chosen = { symbols: %w[XLE XLF XLK XLU], top_n: 2, months: 6, refuge: "cash", **fields }
+      Arena::StrategyRegistry.config_for("rotation", chosen.deep_stringify_keys)
+    end
+
+    # { number => what it is moved to }
+    def versions(config)
+      described_class.versions_in(config).group_by { |setting, _step| setting.field }
+                     .transform_values { |moves| moves.map { |setting, step| setting.move_in(config, step)[setting.field] } }
+    end
+
+    it "moves the assets it holds and the months it compares, by one or two", :aggregate_failures do
+      expect(versions(rotation(months: 1))).to eq("top_n" => [1, 3, 4], "months" => [2, 3])
+      expect(versions(rotation(months: 7))).to include("months" => [5, 6, 8, 9])
+      expect(versions(rotation(months: 12))).to include("months" => [10, 11])
+    end
+
+    it "changes nothing else" do
+      months = described_class.new(indicator: nil, field: "months", value: 6)
+
+      expect(months.move_in(rotation, -20)).to eq(rotation(months: 4))
+    end
+
+    it "never holds the whole list without a refuge, as that would be no choice", :aggregate_failures do
+      expect(versions(rotation(refuge: nil))).to include("top_n" => [1, 3])
+      expect(versions(rotation(symbols: %w[SPY], top_n: 1)).keys).to eq(["months"])
+    end
+  end
+
+  it "has nothing to move in a mix, nor in the settings of the strategies that rank a whole market", :aggregate_failures do
+    expect(described_class.versions_in(mix_config("year", "VTI" => 60, "BND" => 40))).to be_empty
+    expect(described_class.versions_in("top_n" => 5, "lookback" => 20)).to be_empty
   end
 
   it "changes every number of the ready-made strategies at every step", :aggregate_failures do

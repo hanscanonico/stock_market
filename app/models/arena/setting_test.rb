@@ -36,6 +36,7 @@ module Arena
 
     def tried?(setting, step) = @moved.key?([setting, step])
     def untried_steps? = total < settings.size * SettingResult::STEPS.size
+    def of_rotation? = settings.all?(&:of_rotation?)
     def became(setting, step) = @moved.fetch([setting, step]).became
     def change(setting, step) = became(setting, step) - usual.became
     def change_pct(setting, step) = change(setting, step) * 100.0 / usual.became

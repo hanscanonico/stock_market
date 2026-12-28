@@ -96,6 +96,21 @@ RSpec.describe "Arena::SettingsChecks" do
     expect(section.text.squish).to include("buy level 0.0005", "with 0.00045", "with 0.00055")
   end
 
+  it "moves the numbers of a rotation by one or two, and says so in its columns", :aggregate_failures do
+    config = Arena::StrategyRegistry.config_for("rotation", { "symbols" => %w[XLE XLF XLK XLU], "top_n" => 2, "months" => 6, "refuge" => "cash" })
+    backtest.update!(strategy_key: "rotation", config: config)
+    create(:arena_settings_check, :succeeded, backtest: backtest)
+    get arena_backtest_path(backtest)
+
+    expect(section.css("thead th").map(&:text)).to eq(["Number in the rules", "-2", "-1", "+1", "+2"])
+    expect(section.css("tbody tr").map { |row| row.text.squish }).to match(
+      [/\AAssets held, 2 — \$100,000 with 1 .* \$120,000 with 3 .* \$130,000 with 4/,
+       /\AMonths compared, 6 \$90,000 with 4 .* \$100,000 with 5 .* \$120,000 with 7 .* \$130,000 with 8/]
+    )
+    get arena_backtest_path(backtest), headers: { "Accept-Language" => "fr" }
+    expect(section.css("tbody th").map(&:text)).to eq(["Actifs détenus, 2", "Mois comparés, 6"])
+  end
+
   it "names the limits in percent" do
     backtest.update!(config: backtest.config.merge("stop_loss" => 7.5))
     create(:arena_settings_check, :succeeded, backtest: backtest)

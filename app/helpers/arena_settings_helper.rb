@@ -10,7 +10,7 @@ module ArenaSettingsHelper
   # A rule's number in words, such as "RSI, 14 days".
   def arena_setting_name(setting)
     value = arena_setting_number(setting, setting.value)
-    return t("arena.indicator_settings.numbers.#{setting.field}", value: value) if setting.limit?
+    return t("arena.indicator_settings.numbers.#{setting.field}", value: value) unless setting.indicator
 
     indicator = t("arena.indicator_settings.indicators.#{setting.indicator}",
                   default: IndicatorConfig::REGISTRY.fetch(setting.indicator.to_sym).abbr)
@@ -22,7 +22,10 @@ module ArenaSettingsHelper
     setting.limit? ? t("arena.indicator_settings.percent", value: number) : number
   end
 
-  def arena_setting_step(step)
+  # In percent, but for the numbers of a rotation: they are so small that a step is one or two more or fewer.
+  def arena_setting_step(step, of_rotation: false)
+    return format("%+d", step / 10) if of_rotation
+
     t("arena.indicator_settings.step", sign: step.negative? ? "-" : "+", percent: step.abs)
   end
 

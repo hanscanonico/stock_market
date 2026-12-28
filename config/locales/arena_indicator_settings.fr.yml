@@ -19,6 +19,8 @@ fr:
         stop_loss: "Stop-loss, %{value}"
         take_profit: "Objectif de gain, %{value}"
         trailing_stop: "Stop suiveur, %{value}"
+        top_n: "Actifs détenus, %{value}"
+        months: "Mois comparés, %{value}"
       table:
         heading: "L'effet de chaque nombre"
         legend: "Variation médiane du montant final sur les %{assets} actifs. Sous chaque variation, le nombre testé."
