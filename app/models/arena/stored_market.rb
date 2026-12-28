@@ -16,6 +16,9 @@ module Arena
       Indicators::ConditionEvaluationService.answers(conditions.product(assets), as_of: on).transform_values(&:state)
     end
 
+    # { asset id => Quotes::Quote }
+    def quotes(assets, on:) = Quotes.new(market: self, on: on).for(assets)
+
     def execution_prices(asset_ids, on:)
       ExecutionPricesService.call(asset_ids: asset_ids, on: on)
     end

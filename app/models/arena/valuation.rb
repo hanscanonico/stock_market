@@ -26,7 +26,7 @@ module Arena
     end
 
     def marks(positions)
-      quotes = Quotes.new(market: @market, on: @on).for(positions.map(&:asset).uniq(&:id))
+      quotes = @market.quotes(positions.map(&:asset).uniq(&:id), on: @on)
       positions.map { |position| Mark.new(position: position, quote: quotes.fetch(position.asset_id)) }
     end
 
