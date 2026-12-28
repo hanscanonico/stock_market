@@ -1,11 +1,13 @@
 #!/bin/bash -e
 # Usage: bin/merge_update <branch> <commit>. Merges Dependabot's pull request on that branch, whose checks passed for
 # that commit, unless it changes a major version.
+set -o pipefail
 branch=$1
 commit=$2
 
-update=$(gh pr list --head "$branch" --author app/dependabot --json number,title,body --jq '.[0] // empty')
-[ -n "$update" ] || { echo "No open pull request of Dependabot's on $branch."; exit 0; }
+update=$(gh api -X GET "repos/$GH_REPO/pulls" -f head="${GH_REPO%/*}:$branch" |
+  jq --arg commit "$commit" '.[] | select(.user.login == "dependabot[bot]" and .head.sha == $commit)')
+[ -n "$update" ] || { echo "No open pull request of Dependabot's on $branch at $commit."; exit 0; }
 number=$(jq -r .number <<< "$update")
 title=$(jq -r .title <<< "$update")
 

@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [ master ]
-  # For the pushes and merges of our own workflows, which start no run by themselves.
+  # For the pushes and merges of our own workflows: GitHub starts no run for them, or one that waits for a person.
   workflow_dispatch:
 
 # A new push to a pull request supersedes its running checks. Each master push
@@ -244,15 +244,16 @@ jobs:
       pull-requests: write
       actions: write
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
+      # Master's script, and no action: with this token, its code could push to master, which deploys.
       - name: Merge a minor or patch update
-        run: bin/merge_update "$BRANCH" "$COMMIT"
+        run: |
+          gh api "repos/$GH_REPO/contents/bin/merge_update?ref=master" -H "Accept: application/vnd.github.raw" > merge_update
+          bash -e merge_update "$BRANCH" "$COMMIT"
         env:
           BRANCH: ${{ github.head_ref || github.ref_name }}
           # Of a pull request, github.sha is a trial merge.
           COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ github.token }}
 
   # Deploy lives in this workflow rather than its own so `needs` can gate it on
