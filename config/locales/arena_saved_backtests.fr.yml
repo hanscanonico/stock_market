@@ -12,7 +12,7 @@ fr:
         backtest: "Backtest"
         note: "Un montant peut différer de celui de la page du backtest, qui compte à partir de son propre premier jour. Le meilleur de plusieurs backtests paraît meilleur qu'il n'est : plus vous en essayez, plus l'un d'eux a de chances d'arriver en tête par hasard."
         missing:
-          shared_day: "Ces backtests n'ont aucun jour en commun : il n'y a rien à comparer. Choisissez-en d'autres."
+          shared_days: "Ces backtests ont moins de deux jours en commun : il n'y a rien à comparer. Choisissez-en d'autres."
           tick: "Cochez au moins deux backtests pour les comparer."
           save: "Enregistrez au moins deux backtests terminés sous un nom pour les comparer ici."
         choose: "Choisissez jusqu'à %{count} backtests"

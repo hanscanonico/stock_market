@@ -38,8 +38,12 @@ module Arena
     private
 
     def held_beside
-      @held_beside ||= @tests.select { |test| test.benchmark.any? }.group_by(&:benchmark_symbol)
-                             .max_by { |symbol, tests| [tests.size, symbol == Benchmark::SYMBOL ? 1 : 0] }&.last&.first
+      return @held_beside if defined?(@held_beside)
+
+      compared = @tests.select { |test| test.benchmark.any? }
+      votes = compared.map(&:benchmark_symbol).tally
+      symbol = votes.keys.max_by { |choice| [votes[choice], choice == Benchmark::SYMBOL ? 1 : 0, choice] }
+      @held_beside = compared.find { |test| test.benchmark_symbol == symbol }
     end
 
     # As ISO 8601 text, which sorts like the days.

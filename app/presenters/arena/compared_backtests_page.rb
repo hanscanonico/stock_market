@@ -3,8 +3,6 @@
 module Arena
   # A member's saved tests side by side: those they ticked, or else the newest.
   class ComparedBacktestsPage
-    MOST_OFFERED = 50
-
     def self.build(user:, tokens:)
       new(user: user, tokens: tokens)
     end
@@ -14,14 +12,14 @@ module Arena
       @tokens = tokens
     end
 
-    def choices = @choices ||= @saved.limit(MOST_OFFERED).to_a
+    def choices = @choices ||= @saved.to_a
     def chosen?(test) = chosen.include?(test)
 
     # Nil unless two or more share some days: +missing+ says what to do then.
     def side_by_side = (together if together&.shared?)
 
     def missing
-      return :shared_day if together
+      return :shared_days if together
 
       choices.many? ? :tick : :save
     end

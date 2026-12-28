@@ -27,7 +27,7 @@ RSpec.describe Arena::SideBySide do
     expect(described_class.new([older, newer]).tested.map(&:annual_return_pct)).to eq([38.47, 16.53])
   end
 
-  it "shares no day with tests that began after it ended" do
+  it "has nothing to compare with one that began on its last day" do
     expect(described_class.new([older, tested("Later", [["2025-03-31", 100_000.0], ["2025-04-30", 90_000.0]])])).not_to be_shared
   end
 
@@ -37,6 +37,9 @@ RSpec.describe Arena::SideBySide do
     expect(described_class.new([apple, older]).held_symbol).to eq("SPY")
     expect(described_class.new([apple, older, apple]).held_label).to eq("AAPL buy and hold (no fees)")
     expect(described_class.new([newer, newer])).to have_attributes(held: nil, held_symbol: nil)
+
+    bitcoin = tested("Bitcoin", older.equity, benchmark_symbol: "BTC-USD", benchmark: apple.benchmark)
+    expect([[apple, bitcoin], [bitcoin, apple]].map { |tests| described_class.new(tests).held_symbol }.uniq).to be_one
   end
 
   it "draws a value for every day, the one before on a day without a price", :aggregate_failures do

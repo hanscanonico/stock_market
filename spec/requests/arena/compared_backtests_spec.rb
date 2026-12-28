@@ -28,6 +28,7 @@ RSpec.describe "Saved backtests side by side" do
 
       expect(compared).to eq(%w[Six Five Four Three Two])
       expect(ticked).to eq(tests.last(5).reverse.map(&:token))
+      expect(response.parsed_body.css("input[type=checkbox]").pluck("value")).to eq(tests.reverse.map(&:token))
       expect(main_text).to include("These backtests share the days from Mar 10, 2025 to Mar 28, 2025.", "Buys when RSI (14) is below 30", "$130,000", "$112,000")
       expect(response.body).to include("The best of several backtests looks better than it is")
     end
@@ -65,12 +66,12 @@ RSpec.describe "Saved backtests side by side" do
       expect(ticked).to eq([one.token])
     end
 
-    it "says so if they share no day" do
+    it "says so if they share no more than a day" do
       saved("One")
-      saved("Two", equity: [["2025-06-02", 100_000.0], ["2025-06-30", 90_000.0]])
+      saved("Two", equity: [["2025-03-28", 100_000.0], ["2025-06-30", 90_000.0]])
       compare
 
-      expect(main_text).to include("These backtests have no days in common, so there is nothing to compare.")
+      expect(main_text).to include("These backtests have fewer than two days in common, so there is nothing to compare.")
     end
 
     it "is found from the list once two have a name", :aggregate_failures do

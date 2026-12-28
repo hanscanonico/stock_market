@@ -44,6 +44,10 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
     uncheck "Second", exact: false
     click_button "Compare"
     expect(page).to have_css("tbody tr", count: 2).and have_no_css("tbody", text: "Second").and have_unchecked_field("Second", exact: false)
+
+    %w[First Third].each { |name| uncheck name, exact: false }
+    click_button "Compare"
+    expect(page).to have_text("Tick at least two backtests to compare them.").and have_no_checked_field(visible: :all)
   end
 
   it "keep a name half typed while a check of their numbers goes on, and take it once sent", :aggregate_failures do

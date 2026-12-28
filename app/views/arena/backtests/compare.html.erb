@@ -14,6 +14,8 @@
     <section class="arena-panel">
       <h2><%= t("arena.backtests.compare.choose", count: Arena::SideBySide::MOST) %></h2>
       <%= form_with url: compare_arena_backtests_path, method: :get do |f| %>
+        <%# With no box ticked, nothing would be sent, and the newest would come back. %>
+        <%= hidden_field_tag "tests[]", "", id: nil %>
         <% @page.choices.each do |backtest| %>
           <div class="check-field mb-3">
             <%= check_box_tag "tests[]", backtest.token, @page.chosen?(backtest), id: "compare-#{backtest.token}", class: "form-checkbox" %>
