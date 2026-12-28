@@ -19,6 +19,8 @@ module RecordHighs
       def share = total * 100.0 / result.sessions
       def five_years_known? = horizons.fetch(60).after_record.total.positive?
 
+      def chart = Charts::Counts.new((counted_from.year..last_date.year).index_with { |year| [records_in(year)] })
+
       # Nil for a year its prices never reached.
       def records_in(year) = (result.by_year.fetch(year, 0) if year <= last_date.year)
     end

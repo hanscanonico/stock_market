@@ -13,6 +13,15 @@ module RecordHighsHelper
                             from: index.counted_from.year, share: whole_percent(index.share))
   end
 
+  def record_highs_chart_words(index)
+    counts = index.chart.values
+    year, most = counts.max_by(&:reverse)
+    { title: t("record_highs.chart.title"),
+      label: t("record_highs.chart.label", name: index.name, from: counts.keys.first, most: most.first, year: year),
+      texts: counts.map { |shown, (count)| [shown.to_s, t("record_highs.chart.records", count: count)] },
+      short_names: decade_names(counts.keys) }
+  end
+
   def record_answer_text(index)
     year, five_years = index.horizons.values_at(12, 60)
     t("record_highs.answer", name: index.name,

@@ -25,6 +25,17 @@ fr:
       one: "Avec cette variation, %{year} a sa première séance à %{size}. Les chiffres ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
       other: "Avec cette variation, %{year} compte %{count} séances à %{size}. Les chiffres ci-dessous en tiendront compte dans la nuit, une fois la clôture enregistrée."
     records: "Le plus de séances de %{size} en une année : %{most}, en %{most_year}. Le moins : %{fewest}, la dernière fois en %{fewest_year}."
+    chart:
+      title: "Séances de %{size} par année"
+      label: "%{name} : nombre de séances de %{size} par année depuis %{from}, les hausses au-dessus de la ligne et les baisses en dessous"
+      rises:
+        zero: "aucune hausse"
+        one: "1 hausse"
+        other: "%{count} hausses"
+      falls:
+        zero: "aucune baisse"
+        one: "1 baisse"
+        other: "%{count} baisses"
     tables:
       frequency: "%{name} : fréquence de ces séances"
       years: "%{name} : nombre de séances par année"

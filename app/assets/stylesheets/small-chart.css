@@ -29,6 +29,21 @@
   gap: 0 var(--space-4);
 }
 
+/* A key, then its text on top of the longest one it takes: nothing moves while the chart is read. */
+.small-chart-legend > [data-longest] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.small-chart-legend > [data-longest]::after {
+  content: attr(data-longest);
+  visibility: hidden;
+}
+
+.small-chart-legend > [data-longest]::after,
+.small-chart-legend > [data-longest] > * { grid-area: 1 / 2; }
+
 .small-chart.is-read .small-chart-legend:has(+ .chart-reading) {
   display: flex;
   visibility: hidden;
@@ -98,7 +113,7 @@
   .small-chart-names:has(> :nth-child(12):last-child) > :not(:nth-child(3n + 1)) { visibility: hidden; }
 }
 
-@container (14em <= width < 28em) {
+@container (14em <= width < 30em) {
   .small-chart-names:has(> :nth-child(8)):not(:has(> :nth-child(12))) > :nth-child(even) { visibility: hidden; }
 }
 
@@ -120,5 +135,5 @@
 
 /* The reading takes two lines here. */
 @media (max-width: 30em) {
-  .small-chart-legend { flex-direction: column; }
+  .small-chart-legend:has(+ .chart-reading) { flex-direction: column; }
 }

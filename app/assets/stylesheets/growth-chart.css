@@ -17,13 +17,6 @@
 
 .growth-chart path:nth-of-type(3) { stroke-width: var(--border-width-1); }
 
-/* The key of a line, then its text on top of the longest one it takes: nothing moves while the chart is read. */
-.growth-chart .small-chart-legend > * {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-}
-
 .growth-chart .small-chart-legend > :not(:first-child)::before {
   content: "";
   width: 1.5em;
@@ -34,15 +27,3 @@
 .growth-chart .small-chart-legend > :nth-child(3)::before { border-top-style: dashed; }
 
 .growth-chart .small-chart-legend > :nth-child(4)::before { border-top-width: var(--border-width-1); }
-
-.growth-chart .small-chart-legend > ::after {
-  content: attr(data-longest);
-  visibility: hidden;
-}
-
-.growth-chart .small-chart-legend > ::after,
-.growth-chart .small-chart-legend > * > * { grid-area: 1 / 2; }
-
-@media (max-width: 30em) {
-  .growth-chart .small-chart-legend { flex-direction: row; }
-}
