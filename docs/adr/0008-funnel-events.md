@@ -20,7 +20,7 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 - **All six events go through `Funnel::TrackService`.** It refuses names outside its list, so
   a typo cannot start a new event in PostHog. `FunnelEventJob` delivers them over PostHog's
   capture API, using `Net::HTTP` rather than a gem. `subscription_started` marks the start
-  only, so renewals are not reported and its `revenue` understates revenue after month one.
+  only: renewals are not reported, so its `revenue` is the first payment, of a month or of a year.
 - **Consent is mirrored, then stored.** `cookie_consent_controller.js` copies the browser's
   answer into a `cookie_consent` cookie, and removes it once `localStorage` no longer says yes.
   `AnalyticsConsent` stamps `users.analytics_consented_at` the first time a request from that

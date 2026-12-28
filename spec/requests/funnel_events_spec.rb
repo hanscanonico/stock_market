@@ -246,7 +246,16 @@ RSpec.describe "Funnel events" do
 
       post subscription_path
 
-      expect(funnel_events).to eq(["checkout_started"])
+      expect(funnel_jobs.sole).to include(event: "checkout_started", properties: include(billing: "monthly"))
+    end
+
+    it "tells the yearly plan from the monthly one" do
+      allow(Stripe::Price).to receive(:list).and_return(double(data: [double(id: "price_forty_euros")]))
+      allow(Stripe::Checkout::Session).to receive(:create).and_return(double(url: "https://checkout.stripe.com/x"))
+
+      post subscription_path, params: { billing: "yearly" }
+
+      expect(funnel_jobs.sole).to include(event: "checkout_started", properties: include(billing: "yearly"))
     end
 
     it "does not report a checkout Stripe refused" do

@@ -11,7 +11,7 @@ module SubscriptionsHelper
 
   def upgrade_text = t("gates.upgrade_link", price: ProPrice::CURRENT)
 
-  def monthly_price(amount) = format_asset_price(amount, ProPrice::CURRENCY, precision: 0)
+  def plan_price(amount) = format_asset_price(amount, ProPrice::CURRENCY, precision: 0)
 
   PLAN_RULE_PAGES = {
     alerts: :stock_alerts_path, screener: :screeners_path, assistants: :ai_assistants_path,

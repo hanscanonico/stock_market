@@ -158,8 +158,8 @@ RSpec.describe "Funnel events", :js do
       login_as(user, scope: :user)
       accept_cookies
 
-      visit cancel_subscription_path
-      link = find_link(I18n.t("subscriptions.new.subscribe"))
+      visit support_path
+      link = find(".footer-link", text: I18n.t("nav.pricing"))
       link.hover
       # Turbo prefetches after 100ms of hovering; give it the chance to.
       sleep 0.3

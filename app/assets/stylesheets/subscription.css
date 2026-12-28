@@ -1,5 +1,6 @@
 .pricing-page {
   --plan-width: 15rem;
+  --pro-width: var(--plan-width);
 
   max-width: 62rem;
   margin: 0 auto;
@@ -19,7 +20,7 @@
   font-size: var(--font-size-lg);
 }
 
-/* Each plan lines up with its column of the table, which takes the same width and the same tint. */
+/* On a computer, each plan lines up with its column of the table, which takes the same width and the same tint. */
 .pricing-plan { padding: calc(var(--space-4) + var(--border-width-2)) var(--space-4) var(--space-4); }
 
 .pricing-plan-pro {
@@ -61,6 +62,27 @@
   font-size: var(--font-size-sm);
 }
 
+/* The card shows the price that the button charges. */
+.pricing-plan-pro:has([value="yearly"]:checked) .pricing-monthly,
+.pricing-plan-pro:not(:has([value="yearly"]:checked)) .pricing-yearly { display: none; }
+
+.pricing-billings {
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  border: 0;
+}
+
+.pricing-billings label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding-block: var(--space-1);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
 .pricing-guarantee {
   margin: var(--space-3) 0 0;
   font-size: var(--font-size-sm);
@@ -81,10 +103,12 @@
   table-layout: fixed;
   border-collapse: collapse;
   border-block: var(--border-width-1) solid var(--line-rule);
-  background: linear-gradient(var(--accent-soft), var(--accent-soft)) right / var(--plan-width) 100% no-repeat;
+  background: linear-gradient(var(--accent-soft), var(--accent-soft)) right / var(--pro-width) 100% no-repeat;
 }
 
 .pricing-table-plan { width: var(--plan-width); }
+
+.pricing-table-plan:last-child { width: var(--pro-width); }
 
 .pricing-table :is(th, td) {
   padding: var(--space-2) var(--space-4);
@@ -141,6 +165,7 @@
 @media (max-width: 48em) {
   .pricing-page {
     --plan-width: 4.5rem;
+    --pro-width: 6rem;
 
     padding: var(--space-6) var(--space-4) var(--space-12);
   }
@@ -175,7 +200,7 @@
     padding-inline: 0;
   }
 
-  .pricing-plan > :nth-child(n + 3) { grid-column: 1 / -1; }
+  .pricing-plan > :not(h2, .pricing-price) { grid-column: 1 / -1; }
 
   .pricing-plan-pro { padding-inline: var(--space-4); }
 }

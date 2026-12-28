@@ -43,8 +43,7 @@ RSpec.describe "Page titles" do
 
     {
       "/users/edit" => "Your account",
-      "/subscription/success" => "Your Pro plan",
-      "/subscription/cancel" => "Checkout cancelled"
+      "/subscription/success" => "Your Pro plan"
     }.each do |path, title|
       it "names #{path}" do
         get path

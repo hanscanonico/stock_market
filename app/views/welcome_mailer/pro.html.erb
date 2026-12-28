@@ -5,7 +5,7 @@
   <li><%= t(".scans", count: Entitlement::FREE_DAILY_SCREENER_SCANS) %></li>
 </ul>
 <p><%= t(".pro", saved: Entitlement::MOST_SAVED_SCREENERS) %></p>
-<p><%= t(".price", price: monthly_price(ProPrice::CURRENT)) %></p>
+<p><%= t(".price", month: plan_price(ProPrice::CURRENT), year: plan_price(ProPrice::YEARLY)) %></p>
 <% if @user.pro_trial_available? %>
   <p><%= t(".trial", days: User::PRO_TRIAL_LENGTH.in_days.to_i) %></p>
 <% end %>

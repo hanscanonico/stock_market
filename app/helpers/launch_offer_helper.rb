@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module LaunchOfferHelper
-  PAGES_WITHOUT_BAR = %w[subscriptions#new subscriptions#success subscriptions#cancel
+  PAGES_WITHOUT_BAR = %w[subscriptions#new subscriptions#success
                          users/sessions#new users/registrations#new users/registrations#create].freeze
 
   def launch_offer_bar?

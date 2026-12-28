@@ -91,6 +91,16 @@ RSpec.describe "Subscriptions" do
         end
       end
 
+      it "offers to pay by the month or by the year, and says what the year saves", :aggregate_failures do
+        { "/pricing" => ["€5 a month", "€40 a year Save €20"], "/fr/pricing" => ["5 € par mois", "40 € par an Économisez 20 €"] }.each do |path, choices|
+          get path
+          labels = response.parsed_body.css(".pricing-billings label")
+
+          expect(labels.map { |label| label.text.tr("\u00a0", " ").squish }).to eq(choices)
+          expect(labels.css("input[checked]").map { |input| input["value"] }).to eq(["monthly"])
+        end
+      end
+
       it "names no current plan" do
         get new_subscription_path
 
@@ -147,6 +157,16 @@ RSpec.describe "Subscriptions" do
     end
   end
 
+  describe "GET /subscription/cancel, where Stripe's back link leads" do
+    it "goes back to the prices in the member's language, with the plan they had chosen", :aggregate_failures do
+      sign_in create(:user, locale: "fr")
+      get cancel_subscription_path(billing: "yearly")
+
+      expect(response).to redirect_to("/fr/pricing?billing=yearly")
+      expect(flash[:alert]).to eq("Paiement annulé. Vous pouvez passer à Pro à tout moment.")
+    end
+  end
+
   describe "POST /subscription" do
     describe "#create" do
       context "with a visitor who has no account" do
@@ -160,6 +180,15 @@ RSpec.describe "Subscriptions" do
 
           post user_session_path, params: { user: { email: user.email, password: user.password } }
           expect(response).to redirect_to(new_subscription_path)
+        end
+
+        it "brings them back to the yearly plan if they had chosen it" do
+          user = create(:user)
+          post subscription_path, params: { billing: "yearly" }
+          post user_session_path, params: { user: { email: user.email, password: user.password } }
+          follow_redirect!
+
+          expect(response.parsed_body.at_css(".pricing-billings input[checked]")["value"]).to eq("yearly")
         end
 
         it "keeps their language, whatever their browser prefers" do
@@ -196,6 +225,24 @@ RSpec.describe "Subscriptions" do
 
           expect(Stripe::Checkout::Session).to have_received(:create)
             .with(hash_including(line_items: [{ price: "price_nine_euros", quantity: 1 }], discounts: [{ coupon: "launch-price" }]))
+        end
+
+        it "charges the yearly price as it is, without the coupon", :aggregate_failures do
+          allow(Stripe::Price).to receive(:list).with(hash_including(lookup_keys: ["pro-yearly"])).and_return(double(data: [double(id: "price_forty_euros")]))
+          allow(Stripe::Checkout::Session).to receive(:create).and_return(double(url: "https://checkout.stripe.com/x"))
+
+          post subscription_path, params: { billing: "yearly" }
+
+          expect(Stripe::Checkout::Session).to have_received(:create).with(hash_including(line_items: [{ price: "price_forty_euros", quantity: 1 }]))
+          expect(Stripe::Checkout::Session).to have_received(:create).with(hash_excluding(:discounts))
+        end
+
+        it "charges by the month if asked for a plan that doesn't exist" do
+          allow(Stripe::Checkout::Session).to receive(:create).and_return(double(url: "https://checkout.stripe.com/x"))
+
+          post subscription_path, params: { billing: "weekly" }
+
+          expect(Stripe::Checkout::Session).to have_received(:create).with(hash_including(discounts: [{ coupon: "launch-price" }]))
         end
 
         it "pre-fills the checkout with the account email" do
@@ -293,9 +340,17 @@ RSpec.describe "Subscriptions" do
           allow(Sentry).to receive(:capture_exception)
         end
 
-        it "shows a generic message instead of Stripe's" do
+        it "shows a generic message instead of Stripe's, beside the prices" do
           post subscription_path
+
           expect(flash[:alert]).to eq(I18n.t("subscriptions.checkout_failed"))
+          expect(response).to redirect_to(new_subscription_path)
+        end
+
+        it "keeps the yearly plan chosen" do
+          allow(Stripe::Price).to receive(:list).and_raise(error)
+          post subscription_path, params: { billing: "yearly" }
+          expect(response).to redirect_to(new_subscription_path(billing: "yearly"))
         end
 
         it "reports the error to Sentry" do

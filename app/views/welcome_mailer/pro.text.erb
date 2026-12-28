@@ -5,7 +5,7 @@
 
 <%= t(".pro", saved: Entitlement::MOST_SAVED_SCREENERS) %>
 
-<%= t(".price", price: monthly_price(ProPrice::CURRENT)) %>
+<%= t(".price", month: plan_price(ProPrice::CURRENT), year: plan_price(ProPrice::YEARLY)) %>
 <% if @user.pro_trial_available? %>
 
 <%= t(".trial", days: User::PRO_TRIAL_LENGTH.in_days.to_i) %>

@@ -21,7 +21,7 @@ RSpec.describe WelcomeMailer do
   it "quotes the free plan and the price from where they are set" do
     expect(parts(described_class.pro(user))).to all(include(
       "#{Entitlement::FREE_ACTIVE_ALERTS} active alert", "#{Entitlement::FREE_SAVED_SCREENERS} saved screen",
-      "#{Entitlement::FREE_DAILY_SCREENER_SCANS} scans a day", "€#{ProPrice::CURRENT} a month"
+      "#{Entitlement::FREE_DAILY_SCREENER_SCANS} scans a day", "€5 a month or €40 a year"
     ))
   end
 
@@ -38,7 +38,7 @@ RSpec.describe WelcomeMailer do
 
     expect(subjects.map(&:subject)).to eq(["Créez votre première alerte", "Retrouvez vos actions dans vos favoris",
                                            "Trouvez les actions qui remplissent vos conditions", "Ce que Pro ajoute"])
-    expect(parts(subjects.last)).to all(include("/fr/pricing", "#{ProPrice::CURRENT}\u00A0€ par mois", "pendant 7 jours"))
+    expect(parts(subjects.last)).to all(include("/fr/pricing", "5\u00A0€ par mois ou 40\u00A0€ par an", "pendant 7 jours"))
   end
 
   it "sends nothing once the series is stopped" do

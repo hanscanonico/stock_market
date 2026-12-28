@@ -11,7 +11,7 @@ class SubscriptionsController < ApplicationController
     return redirect_to root_path, alert: t("subscriptions.already_pro") if current_user&.pro?
 
     track_paywall_view
-    @page = Subscriptions::PricingPage.build
+    @page = Subscriptions::PricingPage.build(billing: billing)
   end
 
   def create
@@ -25,24 +25,23 @@ class SubscriptionsController < ApplicationController
     session = Stripe::Checkout::Session.create(
       mode: "subscription",
       client_reference_id: current_user.id.to_s,
-      line_items: [{ price: Rails.application.credentials.stripe&.dig(:price_id_monthly), quantity: 1 }],
-      discounts: [{ coupon: ProPrice::COUPON }],
       success_url: success_subscription_url,
-      cancel_url: cancel_subscription_url,
+      cancel_url: cancel_subscription_url(**chosen_billing),
+      **checkout_price,
       **checkout_customer
     )
-    Funnel::TrackService.call(user: current_user, event: :checkout_started)
+    Funnel::TrackService.call(user: current_user, event: :checkout_started, properties: { billing: })
     redirect_to session.url, allow_other_host: true
   rescue Stripe::StripeError => e
     report_stripe_error(e)
-    redirect_back_or_to(new_subscription_path, alert: t("subscriptions.checkout_failed"))
+    redirect_to pricing_page, alert: t("subscriptions.checkout_failed")
   end
 
   def success
     @pending = current_user.free?
   end
 
-  def cancel; end
+  def cancel = redirect_to(pricing_page, alert: t(".message"))
 
   def portal
     session = Stripe::BillingPortal::Session.create(
@@ -58,7 +57,7 @@ class SubscriptionsController < ApplicationController
   private
 
   def ask_to_sign_up
-    store_location_for(:user, new_subscription_path)
+    store_location_for(:user, pricing_page)
     redirect_to new_user_registration_path, notice: t("gates.subscription_signup")
   end
 
@@ -68,6 +67,24 @@ class SubscriptionsController < ApplicationController
 
     Funnel::TrackService.call(user: current_user, event: :paywall_viewed)
   end
+
+  def yearly? = params[:billing] == "yearly"
+
+  def billing = yearly? ? "yearly" : "monthly"
+
+  def pricing_page = new_subscription_path(**chosen_billing)
+
+  def chosen_billing = yearly? ? { billing: } : {}
+
+  def checkout_price
+    return { line_items: [{ price: yearly_price_id, quantity: 1 }] } if yearly?
+
+    { line_items: [{ price: Rails.application.credentials.stripe&.dig(:price_id_monthly), quantity: 1 }],
+      discounts: [{ coupon: ProPrice::COUPON }] }
+  end
+
+  # Nil without that price in Stripe, which then refuses the checkout.
+  def yearly_price_id = Stripe::Price.list(lookup_keys: [ProPrice::YEARLY_KEY], active: true).data.first&.id
 
   # Stripe rejects customer and customer_email together.
   def checkout_customer
