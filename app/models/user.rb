@@ -42,8 +42,9 @@ class User < ApplicationRecord
   before_save :start_welcome_emails, if: -> { will_save_change_to_confirmed_at?(from: nil) }
 
   # A new password takes the account back, also from someone who asked for another address before it.
-  before_update :cancel_address_change, if: :will_save_change_to_encrypted_password?,
-                                        unless: :will_save_change_to_confirmation_token?
+  before_update :cancel_address_change,
+                if: %i[will_save_change_to_encrypted_password? pending_reconfirmation?],
+                unless: %i[will_save_change_to_confirmation_token? will_save_change_to_google_uid?]
 
   after_update -> { KeepToPlanJob.perform_later(self) }, if: :saved_change_to_plan?
 
@@ -115,6 +116,6 @@ class User < ApplicationRecord
   end
 
   def cancel_address_change
-    assign_attributes(unconfirmed_email: nil, confirmation_token: nil) if pending_reconfirmation?
+    assign_attributes(unconfirmed_email: nil, confirmation_token: nil)
   end
 end

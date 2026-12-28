@@ -14,8 +14,17 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
                       .tap { ActionMailer::Base.deliveries.clear }
   end
 
-  def links = Nokogiri::HTML5(ActionMailer::Base.deliveries.sole.body.decoded).css("a").pluck("href")
+  def links
+    perform_enqueued_jobs
+    Nokogiri::HTML5(ActionMailer::Base.deliveries.sole.body.decoded).css("a").pluck("href")
+  end
+
   def change_account(**fields) = patch(user_registration_path, params: { user: { current_password: "password123", **fields } })
+
+  def continue_with_google
+    post user_google_oauth2_omniauth_authorize_path
+    follow_redirect!
+  end
 
   def choose_password(token = user.send_reset_password_instructions)
     put user_password_path, params: { user: { reset_password_token: token, password: "another-pass-1" } }
@@ -25,7 +34,6 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
     it "go to the account's address, with the way to choose another one", :aggregate_failures do
       sign_in user
       change_account(password: "another-pass-1")
-      perform_enqueued_jobs
       expect(links).to eq(["http://example.com/users/password/new", "mailto:support@vantage-ledger.com"])
 
       expect(sent).to contain_exactly(["me@example.com", "Your password was changed", a_string_including("If it wasn't you")])
@@ -94,20 +102,17 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
 
     it "name the one that was connected, once", :aggregate_failures do
       sign_in user
-      post user_google_oauth2_omniauth_authorize_path
-      follow_redirect!
-      expect(user.reload).to be_google_connected
+      continue_with_google
 
+      expect(user.reload).to be_google_connected
       expect(sent).to contain_exactly(["me@example.com", "Your account is connected to Google",
                                        a_string_including("the Google account someone@example.com")])
     end
 
     it "are not sent to someone who signs up or comes back with it, also from a page opened before", :aggregate_failures do
-      3.times do |visit|
-        delete destroy_user_session_path if visit == 1
-        post user_google_oauth2_omniauth_authorize_path
-        follow_redirect!
-      end
+      continue_with_google
+      delete destroy_user_session_path
+      2.times { continue_with_google }
 
       expect(User.sole).to be_google_connected
       expect(sent).to be_empty
@@ -116,10 +121,17 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
     it "are not sent for an address nobody had confirmed yet" do
       user.update!(email: "someone@example.com", confirmed_at: nil)
       sent
-      post user_google_oauth2_omniauth_authorize_path
-      follow_redirect!
+      continue_with_google
 
       expect(sent).to be_empty
+    end
+
+    it "leave a change of address asked for before it as it was" do
+      sign_in user
+      change_account(email: "new@example.com")
+      continue_with_google
+
+      expect(user.reload.unconfirmed_email).to eq("new@example.com")
     end
   end
 
@@ -128,7 +140,6 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
 
     it "name a new access token, and lead to the page that stops it", :aggregate_failures do
       post users_access_tokens_path, params: { access_token: { name: "My laptop" } }
-      perform_enqueued_jobs
       expect(links.first).to eq("http://example.com/users/access_tokens")
 
       expect(sent).to contain_exactly(["me@example.com", "An assistant can now use your account", a_string_including("“My laptop”")])
@@ -148,12 +159,5 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
 
       expect(sent).to be_empty
     end
-  end
-
-  it "are written in the account's language" do
-    user.update!(locale: "fr")
-    user.update!(password: "another-pass-1")
-
-    expect(sent.sole.second).to eq("Votre mot de passe a changé")
   end
 end

@@ -12,7 +12,11 @@ RSpec.describe ApplicationMailer do
      SavedScreenerMailer.new_matches(user, [{ screener:, matches: [{ asset:, value: 27.4 }] }]),
      Devise.mailer.confirmation_instructions(user, "token"),
      Devise.mailer.reset_password_instructions(user, "token"),
-     Devise.mailer.unlock_instructions(user, "token")]
+     Devise.mailer.unlock_instructions(user, "token"),
+     Devise.mailer.password_change(user),
+     Devise.mailer.email_changed(user, "new@example.com"),
+     Devise.mailer.google_connected(user, "google@example.com"),
+     Devise.mailer.assistant_connected(user, "Helper")]
   end
 
   def subjects_for(locale)
@@ -23,8 +27,8 @@ RSpec.describe ApplicationMailer do
     english = I18n.with_locale(:fr) { subjects_for("en") }
     french = subjects_for("fr")
 
-    expect(english.last(3)).to eq(["Confirm your email address", "Choose a new password", "Unlock your account"])
-    expect(french.last(3))
+    expect(english[2, 3]).to eq(["Confirm your email address", "Choose a new password", "Unlock your account"])
+    expect(french[2, 3])
       .to eq(["Confirmez votre adresse e-mail", "Choisissez un nouveau mot de passe", "Débloquez votre compte"])
     expect(french & english).to be_empty
   end

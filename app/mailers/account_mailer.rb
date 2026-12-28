@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# The emails about signing in: the links Devise sends, and a notice each time an account can be opened in a new way.
+# A member hears of each new way to open their account: whatever adds one sends its notice from here.
 class AccountMailer < Devise::Mailer
   self.delivery_job = AccountEmailJob
   helper :contact
