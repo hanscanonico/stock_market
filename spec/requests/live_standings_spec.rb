@@ -31,7 +31,7 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
   { "winning-and-losing-streaks" => "streaks", "stock-market-corrections" => "corrections", "market-milestones" => "milestones",
     "intra-year-declines" => "yearly_falls", "record-highs" => "record_highs", "bear-markets" => "bear_markets" }.each do |page, study|
     it "asks for the price on /#{page}, and follows its own figures", :aggregate_failures do
-      seed(*Array.new(280, 900), 1000, 790, 1000, 990)
+      seed(*Array.new(480, 900), 1000, 790, 1000, 990)
       get "/#{page}", headers: { "Sec-Fetch-Dest" => "document" }
 
       expect(response.parsed_body.at_css("#live_indexes")["data-live-quotes-url-value"]).to eq("/live-indexes/#{study}")
@@ -328,7 +328,7 @@ RSpec.describe "Runs, falls and round numbers at the current prices" do
 
   describe "the highest close" do
     it "is the one of a session that ended above it, and not of one under way", :aggregate_failures do
-      seed(*Array.new(280, 900), 1000, 990)
+      seed(*Array.new(480, 900), 1000, 990)
       quote(1010.0, 990.0)
       expect(refreshed("record_highs")).to eq("Highest close: 1,000.00, on Dec 21, 2026.")
       expect(alerts).to be_empty
