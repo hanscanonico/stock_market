@@ -98,13 +98,16 @@ RSpec.describe Investments::SimulationCalculatorService do
         expect(result[:chart_data][:datasets].pluck(:data)).to eq([[100.0, 100.0], [100.0, 500.0]])
       end
 
-      it "buys at the close before a weekend, and at the first price of an asset that had none yet", :aggregate_failures do
-        expect(invest_once(Date.new(2023, 3, 4), Date.new(2026, 3, 9))).to include(average_price: 50.0, start_date: Date.new(2023, 3, 4))
+      it "buys at the close before a weekend, and at the next price where we have none so near", :aggregate_failures do
+        expect(invest_once(Date.new(2023, 3, 4), Date.new(2026, 3, 9))).to include(average_price: 50.0, start_date: Date.new(2023, 3, 3))
         expect(invest_once(Date.new(2001, 1, 1), Date.new(2026, 3, 9))).to include(average_price: 50.0, start_date: Date.new(2023, 3, 3))
+        expect(invest_once(Date.new(2023, 3, 16), Date.new(2026, 3, 9))).to include(average_price: 40.0, start_date: Date.new(2023, 3, 6))
+        expect(invest_once(Date.new(2023, 3, 17), Date.new(2026, 3, 9))).to include(average_price: 200.0, start_date: Date.new(2026, 3, 6))
       end
 
-      it "has no result before the first price" do
+      it "has no result before the first price, or once the asset is no longer quoted", :aggregate_failures do
         expect(invest_once(Date.new(2001, 1, 1), Date.new(2002, 1, 1))).to be_nil
+        expect(invest_once(Date.new(2026, 4, 1), Date.new(2026, 5, 1))).to be_nil
       end
     end
 

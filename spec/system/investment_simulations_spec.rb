@@ -207,9 +207,9 @@ RSpec.describe "Investment simulations" do
   it "says that an index leaves dividends out", :aggregate_failures do
     [create(:index, symbol: "^FCHI", name: "CAC 40 Index", currency: "EUR"), apple].each { |asset| trade(asset) }
     simulate(apple)
-    expect(page).to have_css(".simulation-outcome").and have_no_text("Dividends are left out")
+    expect(page).to have_css(".simulation-outcome").and have_no_text("dividends are left out")
     simulate(apple, comparison_asset_symbol: "^FCHI", locale: :fr)
-    expect(page).to have_text("Les dividendes ne sont pas comptés pour CAC 40")
+    expect(page).to have_text("CAC 40 : les dividendes ne sont pas pris en compte")
   end
 
   describe "a commodity" do

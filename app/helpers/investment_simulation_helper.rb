@@ -40,7 +40,7 @@ module InvestmentSimulationHelper
     indexes = sim.sides.map(&:asset).select(&:leaves_out_dividends?).map(&:common_name)
     [(t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
      (t("investment_simulations.notes.futures") if sim.futures?),
-     (t("investment_simulations.notes.index", names: indexes.to_sentence) if indexes.any?)].compact
+     (t("investment_simulations.notes.index", count: indexes.size, names: indexes.to_sentence) if indexes.any?)].compact
   end
 
   def simulation_price(asset, value)
@@ -70,9 +70,9 @@ module InvestmentSimulationHelper
   # "$200 a month since December 2016 would have returned 459.2% in Bitcoin and 115.0% in SPY."
   def outcome_of_two(sim)
     first, second = ranked = sim.ranked_sides
-    t("investment_simulations.outcome.compared_#{simulation_tense(sim)}_html",
-      plan: simulation_plan(sim, ranked),
-      start: simulation_moment(sim, ranked.map { it.result[:start_date] }.min),
+    start, other_start = ranked.map { simulation_moment(sim, it.result[:start_date]) }
+    t("investment_simulations.outcome.#{'apart_' if sim.starts_apart?}compared_#{simulation_tense(sim)}_html",
+      plan: simulation_plan(sim, ranked), start: start, other_start: other_start,
       end: simulation_moment(sim, sim.ended_on),
       first: simulation_asset_link(first.asset), best: simulation_return(first),
       second: simulation_asset_link(second.asset), other: simulation_return(second))
@@ -101,7 +101,7 @@ module InvestmentSimulationHelper
   def simulation_figure(row, side)
     result = side.result
     case row
-    when :start then simulation_start(result)
+    when :start then simulation_date(result[:start_date])
     when :invested then simulation_money(result[:total_invested], side.asset)
     when :value then simulation_money(result[:final_value], side.asset)
     when :gain then simulation_change(result[:gain_loss], simulation_signed_money(result[:gain_loss], side.asset))
@@ -111,10 +111,6 @@ module InvestmentSimulationHelper
     when :average_price then simulation_price(side.asset, result[:average_price])
     when :price then render("investment_simulations/price", side: side)
     end
-  end
-
-  def simulation_start(result)
-    result[:frequency] == :once ? simulation_date(result[:start_date]) : simulation_month(result[:start_date])
   end
 
   def simulation_change(value, text) = tag.span(text, class: change_direction(value))

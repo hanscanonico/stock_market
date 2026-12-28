@@ -67,6 +67,15 @@ RSpec.describe "A simulation at the current price" do
     )
   end
 
+  it "keeps the day of each of two single purchases that start apart" do
+    late = create(:stock, symbol: "LATE", currency: "USD")
+    seed_asset_values(late, [Date.new(2026, 11, 2), last_close]) { { close: 100 } }
+    simulate(frequency: "once", comparison_asset_symbol: "LATE")
+
+    expect([on_the_page, update(followed)].pluck("simulation_figures"))
+      .to all(start_with("Figure AAPLLATE Bought on October 1, 2026November 2, 2026 Invested"))
+  end
+
   it "marks its price for the colour of a change" do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate

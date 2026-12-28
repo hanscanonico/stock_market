@@ -68,7 +68,7 @@ RSpec.describe "An investment simulation through MCP" do
     seed_asset_values(create(:index, symbol: "^GSPC", name: "S&P 500"), [Date.new(2026, 9, 1), Date.new(2026, 11, 30)]) { { close: 100 } }
     note = ask(**plan, compare_with: "^GSPC")["note"]
 
-    expect(note).to eq("Dividends are left out for S&P 500, as in the index itself, so the amounts are lower than those of a fund that reinvests them.")
+    expect(note).to eq("S&P 500: dividends are left out, as in the index itself, so its amounts are lower than those of a fund that reinvests them.")
   end
 
   it "says what can't be simulated", :aggregate_failures do

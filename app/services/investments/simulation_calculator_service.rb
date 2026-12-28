@@ -7,6 +7,8 @@ module Investments
 
     Purchase = Data.define(:date, :shares)
     MONTHS_APART = { monthly: 1, yearly: 12 }.freeze
+    # Longer than any closure of an exchange: past it, the last close is that of an asset no longer quoted.
+    LONGEST_CLOSURE = 10.days
 
     # +current_price+ values a simulation that runs up to today, in place of its last close. +bars+ are those up to
     # the end date, oldest first, from a caller that has them.
@@ -49,7 +51,7 @@ module Investments
 
     def investment_dates
       return to_enum(:investment_dates) unless block_given?
-      return yield(only_date) if @frequency == :once
+      return [only_date].compact.each { yield it } if @frequency == :once
 
       months = MONTHS_APART.fetch(@frequency)
       (periods_before_prices(months)..).each do |period|
@@ -61,8 +63,12 @@ module Investments
       end
     end
 
-    # A single purchase asked for before the first price is made at that one.
-    def only_date = [@start_date, bars.first&.date].compact.max
+    # That of the close used: the day's, or the last one before it, or the next one when we have none so near.
+    def only_date
+      bar = bars.rfind { it.date.between?(@start_date - LONGEST_CLOSURE, @start_date) } ||
+            bars.find { it.date > @start_date }
+      bar&.date
+    end
 
     # A start centuries before the first price would otherwise try every month in between.
     def periods_before_prices(months)
