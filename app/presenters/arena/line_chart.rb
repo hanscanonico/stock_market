@@ -28,6 +28,16 @@ module Arena
       { labels: dates.map(&:to_s), datasets: lines }
     end
 
+    # Where there is no room for more than +most+ days: every nth and the last, each with the newest value since the
+    # one before, as an equal split may be priced once a week.
+    def thinned(payload, most:)
+      days = payload[:labels].size
+      kept = 0.step(days - 1, days.fdiv(most).ceil).to_a | [days - 1]
+      spans = kept.zip([-1, *kept]).map { |day, before| (before + 1)..day }
+      lines = payload[:datasets].map { |line| line.merge(data: spans.map { |span| line[:data][span].compact.last }) }
+      { labels: payload[:labels].values_at(*kept), datasets: lines }
+    end
+
     # The label is for the tooltip, the name for the end of the line: chart_line_names.js cuts a long one.
     def line(label, points, color: AGENT_COLOR, name: label)
       { label: label, name: name, data: points, borderColor: color, spanGaps: true }

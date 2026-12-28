@@ -3,6 +3,7 @@
 module Assistant
   class GetArenaAgent < Tool
     include AgentFacts
+    include Charted
 
     DECISIONS = 3
 
@@ -17,7 +18,9 @@ module Assistant
 
     def answer(id:)
       page = agent_page(clean(id))
-      facts_of_agent(page.agent).merge(standing(page)).merge(
+      facts = facts_of_agent(page.agent)
+      draw(page, title: page.agent.name, note: I18n.t("assistant.chart.agent_note"), page: facts[:page]) if page.chart?
+      facts.merge(standing(page)).merge(
         holdings: page.positions.map { |row| holding(row, page) },
         latest_trades: page.transactions.map { |trade| trade_facts(trade) }, finished_rounds: finished_rounds(page),
         decisions: page.decisions.first(DECISIONS).map { |decision| decision_facts(decision, page) }.presence

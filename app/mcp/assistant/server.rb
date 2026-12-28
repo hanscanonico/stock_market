@@ -22,7 +22,8 @@ module Assistant
 
     def transport_for(user, assistant_name:, request:)
       server = MCP::Server.new(name: "vantage-ledger", title: "VantageLedger", version: "1.0.0",
-                               instructions: INSTRUCTIONS, tools: TOOLS,
+                               instructions: INSTRUCTIONS, tools: TOOLS, resources: [Chart::VIEW],
+                               capabilities: { tools: {}, resources: {}, extensions: MCP::Apps.capability },
                                server_context: { user: user, assistant_name: assistant_name, site: request.base_url },
                                configuration: MCP::Configuration.new(exception_reporter: method(:report)))
       # Any origin will do, since no cookie counts: a request without a token never gets here.

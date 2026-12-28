@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>VantageLedger</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ink: var(--color-text-primary, light-dark(#0a0a0a, #f5f5f5));
+    --muted: var(--color-text-secondary, light-dark(#5a5752, #aaa7a2));
+    --rule: var(--color-border-tertiary, light-dark(#e3dfd8, #3d3b38));
+    --paper: var(--color-background-primary, light-dark(#ffffff, #262624));
+    --small: var(--font-text-xs-size, 12px);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: transparent; }
+  body { color: var(--ink); font: var(--font-text-sm-size, 14px) / 1.45 var(--font-sans, system-ui, sans-serif); }
+  main { display: grid; gap: 12px; padding: 16px; }
+  main[hidden] { display: none; }
+  h1 { font-size: var(--font-text-md-size, 16px); font-weight: 600; overflow-wrap: anywhere; }
+  header p, footer { color: var(--muted); font-size: var(--small); overflow-wrap: anywhere; }
+  ul { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 4px 8px; align-items: center; padding: 0; }
+  li { display: contents; }
+  li > * { overflow-wrap: anywhere; }
+  li > :nth-child(n + 3) { font-variant-numeric: tabular-nums; text-align: right; }
+  li > :last-child { color: var(--muted); }
+  svg { display: block; width: 100%; overflow: visible; }
+  svg text { fill: var(--muted); font-size: var(--small); }
+  #plot { touch-action: pan-y; cursor: crosshair; }
+  #plot:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+  #plot path, li path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+  .rule { stroke: var(--rule); }
+  .pointer { stroke: var(--muted); }
+  circle { stroke: var(--paper); stroke-width: 2; }
+  footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; }
+  a { color: var(--ink); }
+</style>
+<style id="fonts"></style>
+</head>
+<body>
+<main hidden>
+  <header><h1></h1><p class="about"></p><p class="when"></p></header>
+  <ul></ul>
+  <svg id="plot" role="slider" tabindex="0" aria-valuemin="0"></svg>
+  <footer><span></span><a hidden></a></footer>
+</main>
+<script>
+  // An MCP App, without its SDK: docs/adr/0042-charts-in-the-conversation.md. Every text comes from the server, as text.
+  const CHART = "com.vantage-ledger/chart" // keep in sync with Assistant::Chart::KEY
+  const TOP = 8, BOTTOM = 22, INLINE_HEIGHT = 220, TICKS = 5
+  const LAPSE = 10 * 86_400_000 // an older amount says nothing of a day, and no line crosses a longer gap
+  const host = window.parent, root = document.documentElement
+  const find = (selector) => document.querySelector(selector)
+  const [main, plot, when, list] = ["main", "#plot", ".when", "ul"].map(find)
+  const answers = new Map()
+  let chart, times, place, scale, asked = 0, told = "", drawnAt = "", whole = false
+
+  const send = (message) => host.postMessage({ jsonrpc: "2.0", ...message }, "*")
+  const ask = (method, params) => new Promise((resolve) => {
+    answers.set(asked += 1, resolve)
+    send({ id: asked, method, params })
+  })
+  const heard = {
+    "ui/notifications/tool-result": (result) => show(result._meta?.[CHART]),
+    "ui/notifications/host-context-changed": dress
+  }
+
+  addEventListener("message", ({ source, data }) => {
+    if (source !== host || data?.jsonrpc !== "2.0") return
+
+    if (!data.method) answers.get(data.id)?.(data.result ?? {})
+    else if (data.id === undefined) heard[data.method]?.(data.params ?? {})
+    else if (["ping", "ui/resource-teardown"].includes(data.method)) send({ id: data.id, result: {} })
+    else send({ id: data.id, error: { code: -32601, message: "Method not found" } })
+  })
+
+  function dress({ theme, styles, displayMode }) {
+    if (theme) root.style.colorScheme = theme
+    if (displayMode) whole = displayMode === "fullscreen"
+    if (styles?.css?.fonts) find("#fonts").textContent = styles.css.fonts
+    for (const [name, value] of Object.entries(styles?.variables ?? {})) if (value) root.style.setProperty(name, value)
+    draw()
+  }
+
+  function show(given) {
+    if (!given) return
+
+    chart = given
+    times = chart.days.map((day) => Date.parse(day))
+    root.lang = chart.locale
+    find("h1").textContent = chart.title
+    find(".about").textContent = chart.about ?? ""
+    find("footer span").textContent = chart.note
+    plot.ariaLabel = chart.by_day
+    plot.ariaValueMax = times.length - 1
+    find("a").textContent = chart.link.label
+    find("a").href = chart.link.url
+    list.replaceChildren(...chart.lines.map((line) => {
+      const row = document.createElement("li"), key = svg("svg", { viewBox: "0 0 20 12", "aria-hidden": true })
+      key.append(stroke(line, "M1 6H19"))
+      row.append(key, ...[line.name, "", ""].map((text) => Object.assign(document.createElement("span"), { textContent: text })))
+      return row
+    }))
+    main.hidden = false
+    draw()
+  }
+
+  function svg(name, attributes = {}) {
+    const element = document.createElementNS("http://www.w3.org/2000/svg", name)
+    for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value)
+    return element
+  }
+
+  function stroke({ color, width, dashes }, d) {
+    const line = svg("path", { d, "stroke-width": width, "stroke-dasharray": dashes ?? "none" })
+    line.style.stroke = color
+    return line
+  }
+
+  function draw() {
+    const width = plot.clientWidth
+    if (!chart || !width) return
+
+    const height = whole ? Math.max(INLINE_HEIGHT, Math.floor(innerHeight - tall(main) + tall(plot))) : INLINE_HEIGHT
+    const values = chart.lines.flatMap((line) => line.values.filter((value) => value !== null))
+    let low = Math.min(...values), high = Math.max(...values)
+    if (low === high) [low, high] = [low - 1, high + 1]
+    const curved = chart.log && low > 0, bend = curved ? Math.log : Number
+    const levels = (curved && roundPowers(low, high)) || roundSteps(low, high)
+    const money = amounts(levels[1] - levels[0] < 100 ? {} : { notation: "compact", maximumFractionDigits: 1 })
+    const left = Math.max(...levels.map((level) => money.format(level).length)) * 7 + 8
+    const first = times[0], span = times.at(-1) - first
+
+    scale = {
+      left, height, day: (x) => first + (x - left) / (width - left) * span,
+      x: (time) => left + (time - first) / span * (width - left),
+      y: (value) => TOP + (bend(high) - bend(value)) / (bend(high) - bend(low)) * (height - TOP - BOTTOM)
+    }
+    plot.setAttribute("height", height)
+    plot.replaceChildren(
+      ...levels.flatMap((level) => rule(money.format(level), scale.y(level), width)), ...dates(width),
+      ...chart.lines.map((line) => stroke(line, course(line))), svg("g")
+    )
+    read(place)
+  }
+
+  function course({ values }) {
+    let before
+    return values.map((value, at) => {
+      if (value === null) return ""
+
+      const apart = before === undefined || (at - before > 1 && times[at] - times[before] > LAPSE)
+      before = at
+      return `${apart ? "M" : "L"}${scale.x(times[at]).toFixed(1)} ${scale.y(value).toFixed(1)}`
+    }).join("")
+  }
+
+  function rule(label, y, width) {
+    const text = svg("text", { x: scale.left - 8, y: y + 4, "text-anchor": "end" })
+    text.textContent = label
+    return [svg("path", { d: `M${scale.left} ${y}H${width}`, class: "rule" }), text]
+  }
+
+  const tall = (element) => element.getBoundingClientRect().height
+  const amounts = (options) =>
+    new Intl.NumberFormat(chart.locale, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", ...options })
+  const calendar = (options) => new Intl.DateTimeFormat(chart.locale, { timeZone: "UTC", ...options })
+
+  // On a scale of powers, 1, 2 and 5 times each: fewer of them where they would crowd, none where only one would show.
+  function roundPowers(low, high) {
+    const powers = Array.from({ length: Math.ceil(Math.log10(high / low)) + 2 }, (_, at) => 10 ** (Math.floor(Math.log10(low)) + at))
+    const sets = [[1, 2, 5], [1, 3], [1]].map((steps) =>
+      powers.flatMap((power) => steps.map((step) => step * power)).filter((level) => level >= low && level <= high))
+    const levels = sets.find((set) => set.length <= TICKS) ?? sets.at(-1)
+    return levels.length > 1 && levels
+  }
+
+  function roundSteps(low, high) {
+    const rough = (high - low) / TICKS, power = 10 ** Math.floor(Math.log10(rough))
+    const step = [1, 2, 5, 10].map((times) => times * power).find((size) => size >= rough)
+    const start = Math.ceil(low / step)
+    return Array.from({ length: Math.floor(high / step) - start + 1 }, (_, at) => (start + at) * step)
+  }
+
+  function dates(width) {
+    const [from, to] = [times[0], times.at(-1)], room = Math.max(2, Math.floor((width - scale.left) / 80))
+    const years = new Date(to).getUTCFullYear() - new Date(from).getUTCFullYear(), every = Math.ceil(years / room)
+    const months = (to - from) / 86_400_000 > 180
+    const format = calendar(years > 2 ? { year: "numeric" } : { month: "short", ...(months ? { year: "numeric" } : { day: "numeric" }) })
+    const marks = years > 2
+      ? Array.from({ length: years }, (_, at) => new Date(from).getUTCFullYear() + at + 1).filter((year) => year % every === 0)
+          .map((year) => Date.UTC(year, 0, 1))
+      : Array.from({ length: room }, (_, at) => from + (at + 0.5) * (to - from) / room)
+    return marks.map((time) => {
+      const text = svg("text", { x: scale.x(time), y: scale.height - 4, "text-anchor": "middle" })
+      text.textContent = format.format(time)
+      return text
+    })
+  }
+
+  // The amounts on the day at +at+, or on the last one, with what each made since its first.
+  function read(at) {
+    place = at
+    const day = calendar({ dateStyle: "medium" }), money = amounts({ maximumFractionDigits: 0 })
+    const change = new Intl.NumberFormat(chart.locale, { style: "percent", signDisplay: "exceptZero", minimumFractionDigits: 1, maximumFractionDigits: 1 })
+    const last = at ?? times.length - 1, pointer = plot.lastChild
+    when.textContent = at === undefined ? day.formatRange(times[0], times.at(-1)) : day.format(times[at])
+    pointer.replaceChildren()
+    if (at !== undefined) pointer.append(svg("path", { d: `M${scale.x(times[at])} ${TOP}V${scale.height - BOTTOM}`, class: "pointer" }))
+    chart.lines.forEach((line, index) => {
+      const newest = line.values.findLastIndex((known, day) => day <= last && known !== null)
+      const value = times[last] - times[newest] <= LAPSE ? line.values[newest] : undefined
+      const [, , amount, percent] = list.children[index].children
+      amount.textContent = value === undefined ? "–" : money.format(value)
+      percent.textContent = value === undefined ? "" : change.format(value / line.values.find((known) => known !== null) - 1)
+      if (at === undefined || value === undefined) return
+
+      const dot = svg("circle", { cx: scale.x(times[at]), cy: scale.y(value), r: 5 })
+      dot.style.fill = line.color
+      pointer.append(dot)
+    })
+    plot.ariaValueNow = last
+    plot.ariaValueText = `${when.textContent}. ${Array.from(list.children, (row) => `${row.children[1].textContent}: ${row.children[2].textContent}`).join(", ")}`
+  }
+
+  function follow({ clientX }) {
+    const time = scale.day(clientX - plot.getBoundingClientRect().left)
+    read(times.reduce((best, day, at) => Math.abs(day - time) < Math.abs(times[best] - time) ? at : best, 0))
+  }
+
+  const steps = { ArrowLeft: -1, ArrowRight: 1, PageDown: -20, PageUp: 20, Home: -Infinity, End: Infinity }
+
+  plot.addEventListener("pointermove", follow)
+  plot.addEventListener("pointerdown", follow)
+  plot.addEventListener("pointerleave", ({ pointerType }) => pointerType === "mouse" && read())
+  plot.addEventListener("blur", () => read())
+  plot.addEventListener("keydown", (event) => {
+    if (!(event.key in steps)) return
+
+    event.preventDefault()
+    read(Math.min(times.length - 1, Math.max(0, (place ?? times.length - 1) + steps[event.key])))
+  })
+  find("a").addEventListener("click", (event) => {
+    event.preventDefault()
+    ask("ui/open-link", { url: chart.link.url })
+  })
+
+  function fit() {
+    if (drawnAt !== `${innerWidth} ${innerHeight}`) draw()
+    drawnAt = `${innerWidth} ${innerHeight}`
+    const size = { width: innerWidth, height: Math.ceil(tall(root)) }
+    if (told !== JSON.stringify(size)) send({ method: "ui/notifications/size-changed", params: size })
+    told = JSON.stringify(size)
+  }
+
+  ask("ui/initialize", {
+    appInfo: { name: "vantage-ledger-chart", version: "1.0.0" },
+    appCapabilities: { availableDisplayModes: ["inline", "fullscreen"] }, protocolVersion: "2026-01-26"
+  }).then(({ hostContext, hostCapabilities }) => {
+    dress(hostContext ?? {})
+    find("a").hidden = !hostCapabilities?.openLinks
+    send({ method: "ui/notifications/initialized" })
+    new ResizeObserver(fit).observe(root)
+    addEventListener("resize", fit)
+  })
+</script>
+</body>
+</html>

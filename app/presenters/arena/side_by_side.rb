@@ -7,7 +7,14 @@ module Arena
     COLORS = [*LineChart::STRATEGY_COLORS.values, LineChart::WINNER_COLOR].freeze # one for each test
     MOST_POINTS = 1_500 # no screen has room for more
 
-    Row = Data.define(:backtest, :points) { include MeasuredCurve } # without a +backtest+, the asset held
+    # Without a +backtest+, the asset held.
+    Row = Data.define(:backtest, :points) do
+      include MeasuredCurve
+
+      # An assistant compares tests without a name too.
+      def name = backtest.name || ApplicationController.helpers.arena_backtest_line(backtest) || backtest.strategy_label
+      def values = points.map(&:last)
+    end
 
     # +tests+ have a result, and their series with it.
     def initialize(tests)
@@ -28,9 +35,9 @@ module Arena
     def held_label = I18n.t("arena.backtests.summary.benchmark", symbol: held_symbol)
 
     def chart_data
-      lines = tested.zip(COLORS).map { |row, color| LineChart.line(row.backtest.name, drawn(row), color: color) }
-      lines << LineChart.held(held_label, drawn(held), symbol: held_symbol) if held
-      LineChart.payload(days.values_at(*drawn_places), lines)
+      lines = tested.zip(COLORS).map { |row, color| LineChart.line(row.name, row.values, color: color) }
+      lines << LineChart.held(held_label, held.values, symbol: held_symbol) if held
+      LineChart.thinned(LineChart.payload(days, lines), most: MOST_POINTS)
     end
 
     def chart_options = LineChart.options(LineChart::MONEY, y_axis: { type: "logarithmic" })
@@ -61,12 +68,6 @@ module Arena
       value = points.take_while { |day, _value| day <= first_day }.last.last
       growth = points.first.first == first_day ? 1 : Backtest::STAKE.to_f / value
       days.map { |day| [day, ((value = known.fetch(day, value)) * growth).round(2)] }
-    end
-
-    def drawn(row) = row.points.map(&:last).values_at(*drawn_places)
-
-    def drawn_places
-      @drawn_places ||= 0.step(days.size - 1, days.size.fdiv(MOST_POINTS).ceil).to_a | [days.size - 1]
     end
   end
 end

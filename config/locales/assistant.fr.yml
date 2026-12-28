@@ -35,6 +35,11 @@ fr:
     no_number_to_change: "Aucune vérification n'a été lancée : cette stratégie n'a aucun nombre que la vérification puisse changer. Elle fonctionne avec les règles et les rotations."
     other_check_running: "Aucune vérification n'a été lancée : un autre backtest de l'utilisateur est en cours de vérification. Réessayez quand elle sera terminée."
     versions_left_out: "Les changements absents de la liste ne peuvent pas être comparés : le nombre sortirait des valeurs possibles, ou demande des cours bien plus anciens que ceux du premier jour."
+    chart:
+      together: "Backtests sur la période qu'ils ont en commun"
+      agent_note: "Cet agent place de l'argent fictif aux cours réels."
+      by_day: "Montants jour par jour"
+      link: "Ouvrir sur VantageLedger"
     other_dates: "Ces backtests couvrent des dates différentes : leurs performances ne disent pas lequel a fait mieux. compare_backtests les compte sur la période qu'ils ont en commun."
     unknown_backtest: "L'utilisateur n'a aucun backtest avec l'identifiant « %{id} ». list_backtests donne les identifiants."
     limits:

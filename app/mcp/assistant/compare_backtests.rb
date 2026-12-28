@@ -3,6 +3,7 @@
 module Assistant
   class CompareBacktests < Tool
     include BacktestFacts
+    include Charted
 
     tool_name "compare_backtests"
     title "Compare backtests"
@@ -14,9 +15,12 @@ module Assistant
     annotations(**READS)
 
     def answer(ids:)
-      together = Arena::SideBySide.new(ids.map { |id| finished(id) })
+      tests = ids.map { |id| finished(id) }
+      together = Arena::SideBySide.new(tests)
       raise Refusal, I18n.t("arena.backtests.compare.missing.shared_days") unless together.shared?
 
+      draw(together, title: I18n.t("assistant.chart.together"), note: I18n.t("arena.backtests.show.shared_note"),
+                     page: page_of(tests))
       { from: together.starts_on, to: together.ends_on, each_starts_with_usd: rounded(Arena::Backtest::STAKE),
         backtests: together.rows.select(&:backtest).map { |row| facts_of_row(row) }, holding: holding(together),
         keep_in_mind: [I18n.t("arena.backtests.compare.note"), *helpers.arena_backtest_caveats] }.compact
@@ -29,6 +33,13 @@ module Assistant
       return backtest if backtest.status_succeeded?
 
       raise Refusal, "#{backtest.token}: #{outcome_of(backtest).fetch(:note)}"
+    end
+
+    # The site compares those that have a name.
+    def page_of(tests)
+      return address_of(:arena_backtests_path) unless tests.all?(&:name)
+
+      address_of(:compare_arena_backtests_path, tests: tests.map(&:token))
     end
 
     def facts_of_row(row)
