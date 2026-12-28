@@ -22,6 +22,15 @@ RSpec.describe CalendarMonths::IndexPage do
     expect(cac40.rally_over(page.rally_years)).to have_attributes(total: 9, average: 1.0)
   end
 
+  it "finds the best and the worst month among those with prices", :aggregate_failures do
+    averages = { 1 => [], 2 => [3.0], 3 => [-2.0] }
+    months = averages.transform_values { |changes| Assets::CalendarMonthsService::Row.new(all_years: ChangeSummary.of(changes), recent_years: nil) }
+    index = described_class::Index.new(name: "S&P 500", symbol: "^GSPC", result: instance_double(Assets::CalendarMonthsService::Result, months: months))
+
+    expect(index.best_month).to eq(2)
+    expect(index.worst_month).to eq(3)
+  end
+
   it "is dated by its newest close, not by its last finished month" do
     expect(page.last_date).to eq(Date.new(2021, 2, 12))
   end

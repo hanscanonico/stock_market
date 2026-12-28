@@ -21,6 +21,10 @@ RSpec.describe Charts::Ranges do
     expect(widths).to eq(%w[7.0 5.83 1.0])
   end
 
+  it "lets a few columns fill a narrow picture" do
+    expect(described_class.new({ a: [0, 1], b: [0, 2] }, widest_room: 25.0).above).to eq("M16.25,50.0h17.5V100.0h-17.5zM66.25,0.0h17.5V100.0h-17.5z")
+  end
+
   describe "the round values of its scale" do
     def scaled(*values) = described_class.new(values.index_with { [it, it] })
     def levels(...) = scaled(...).levels.map(&:value)

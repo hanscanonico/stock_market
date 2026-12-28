@@ -1,0 +1,9 @@
+<%# locals: (picture:) %>
+<%= link_to picture.path, class: "contents-picture" do %>
+  <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <%= render partial: picture.chart, as: :chart %>
+    <line class="small-chart-level is-marked" x1="0" x2="100" y1="<%= picture.zero.height %>" y2="<%= picture.zero.height %>" />
+  </svg>
+  <span class="contents-picture-title"><%= picture.title %></span>
+  <%= picture.caption %>
+<% end %>

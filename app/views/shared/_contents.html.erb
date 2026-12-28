@@ -15,6 +15,7 @@
       <div class="contents-theme">
         <h2><%= section.name %></h2>
         <%= tag.p(section.description, class: "contents-lead") if section.description %>
+        <%= render "shared/contents_picture", picture: section.picture if section.picture %>
       </div>
       <ul class="contents-list" role="list">
         <% section.entries.each do |entry| %>

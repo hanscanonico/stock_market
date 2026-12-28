@@ -15,10 +15,13 @@ module Charts
 
     attr_reader :values
 
+    def to_partial_path = "shared/columns"
+
     # What each column stands for => [low, high, value marked across], nil where there is no such value.
-    def initialize(values, most_steps: MOST_STEPS)
+    def initialize(values, most_steps: MOST_STEPS, widest_room: WIDEST_ROOM)
       @values = values
       @most_steps = most_steps
+      @widest_room = widest_room
     end
 
     def middles = @middles ||= rows.each_index.map { |index| ((index + 0.5) * room).round(2) }
@@ -54,7 +57,7 @@ module Charts
 
     def each_column = middles.zip(rows)
     def start(middle, size) = "M#{(middle - (size / 2)).round(2)}"
-    def width(share) = ([room, WIDEST_ROOM].min * share).round(2)
+    def width(share) = ([room, @widest_room].min * share).round(2)
     def room = SIZE / rows.size
     def step = @step ||= scale.round_step(@most_steps)
     def scale = @scale ||= Scale.new([0, *rows.flatten.compact].map(&:to_f), least: LEAST_RANGE, height: SIZE)

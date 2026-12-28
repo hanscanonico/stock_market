@@ -35,6 +35,17 @@ RSpec.describe "Market statistics" do
       expect(page).to have_current_path("/fr/bear-markets")
     end
 
+    it "draws a page of each group, and opens it from the drawing", :aggregate_failures do
+      seed_steady_closes(create(:index, symbol: "^GSPC"), Date.new(2019, 12, 2)..Date.new(2022, 1, 7), "2020-04-01" => 1.1, "2020-09-01" => 0.7, "2021-01-04" => 1.5)
+      visit "/market-statistics"
+
+      expect(all("main section").map { |section| section.all(".contents-picture").size }).to eq([0, 1, 1, 1, 1, 1])
+      expect(find("#calendar .contents-picture").text.squish).to eq("S&P 500: average change of each month Best: January, +25.0%")
+      expect(find("#calendar .column-chart-above")["d"]).to eq("M1.26,0.0h5.83V62.5h-5.83zM26.26,50.0h5.83V62.5h-5.83z")
+      click_link "S&P 500: how far below its last high"
+      expect(page).to have_current_path("/bear-markets")
+    end
+
     it "stays marked in the header on each page of figures, and on no other", :aggregate_failures do
       %w[/market-statistics /fr/bear-markets /cac-40-stocks].each do |path|
         visit path

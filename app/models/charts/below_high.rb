@@ -13,6 +13,8 @@ module Charts
 
     delegate :years, to: :axis
 
+    def to_partial_path = "shared/below_high"
+
     # [[date, % from the high]], the oldest first. +threshold+ is a fall drawn across the box.
     def initialize(falls, threshold:)
       @falls = falls
@@ -34,6 +36,9 @@ module Charts
       step = (points.size / MOST_READINGS.to_f).ceil
       [*earlier.each_slice(step).map { |months| months.min_by(&:fall) }, latest]
     end
+
+    # Enough for a small picture.
+    def thinned = self.class.new(readings.map { [it.date, it.fall] }, threshold: threshold)
 
     def deepest = points.min_by(&:fall)
 
