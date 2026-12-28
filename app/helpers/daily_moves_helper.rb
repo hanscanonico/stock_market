@@ -17,7 +17,7 @@ module DailyMovesHelper
       texts: counts.map do |year, (rises, falls)|
         [year.to_s, t("daily_moves.chart.rises", count: rises), t("daily_moves.chart.falls", count: falls)]
       end,
-      short_names: decade_names(counts.keys) }
+      short_names: year_names(counts.keys) }
   end
 
   def day_now_text(live, size, count)

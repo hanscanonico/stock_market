@@ -11,7 +11,7 @@ module CurrencyYearsHelper
     { title: t("currency_years.chart.title"), label: t("currency_years.chart.label", in: inside),
       series: [inside, t("currency_years.chart.dollars")],
       rows: returns.map { |year, values| [year, *values.map { article_percent(it) }] },
-      short_names: returns.keys.map { |year| year if (year % 5).zero? } }
+      short_names: year_names(returns.keys) }
   end
 
   def currency_years_link(currency)

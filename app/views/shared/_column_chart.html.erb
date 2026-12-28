@@ -1,4 +1,4 @@
-<%# locals: (chart:, title:, label:, series:, rows:, short_names:, keys: series, kind: nil) %>
+<%# locals: (chart:, title:, label:, rows:, short_names:, series: nil, keys: series, kind: nil) %>
 <%= render layout: "shared/small_chart", locals: {
       kind: class_names("column-chart", kind), style: "--columns: #{chart.middles.size}", title: title, label: label, keys: keys,
       levels: chart_levels(chart) { article_percent(it, precision: chart.precision) }, names: column_names(chart, short_names),

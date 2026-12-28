@@ -14,8 +14,8 @@ fr:
     effect: "Le dollar américain a monté %{against} sur %{raised} de ces %{count} années, ce qui a ajouté à la performance, et baissé sur %{lowered}, ce qui en a retiré."
     widest_gap: "L'écart le plus large date de %{year} : %{converted} %{in}, contre %{dollars} en dollars américains."
     chart:
-      title: "Performance de chaque année"
-      label: "S&P 500 : performance de chaque année %{in} et en dollars américains"
+      title: "Performances annuelles"
+      label: "S&P 500 : performances annuelles %{in} et en dollars américains"
       dollars: "en dollars américains"
     table: "S&P 500 : performance de chaque année %{in} et en dollars américains, et variation du dollar américain"
     columns:

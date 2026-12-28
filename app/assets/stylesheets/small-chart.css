@@ -1,4 +1,7 @@
-.small-chart { margin: var(--space-4) 0 0; }
+.small-chart {
+  margin: var(--space-4) 0 0;
+  line-height: var(--line-height-normal);
+}
 
 .small-chart-title {
   margin: 0;

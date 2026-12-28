@@ -1,6 +1,7 @@
 <figure class="article-data">
+  <%= render "shared/below_high_chart", chart: result.chart, name: result.series.name, high: "high" %>
   <div class="article-table-wrap">
-    <table class="article-table">
+    <table class="article-table article-table-compact">
       <thead>
         <tr>
           <th scope="col"><%= t("articles.data.drawdowns.peak") %></th>

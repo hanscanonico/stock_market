@@ -176,6 +176,10 @@
   margin: var(--space-8) 0;
 }
 
+.article-data > .small-chart { margin: 0 0 var(--space-4); }
+
+.article-content .small-chart-title { margin: 0; }
+
 .article-table-wrap {
   overflow-x: auto;
   border: var(--border-width-1) solid var(--table-border-color);

@@ -34,7 +34,7 @@ RSpec.describe "The S&P 500 in a currency, year by year" do
       expect(all("thead th").map(&:text)).to eq(["Year", "In pounds", "In US dollars", "US dollar"])
       expect(table_rows).to eq(["2025 +20.0% +50.0% −20.0%", "2024 +37.5% +10.0% +25.0%", "2023 −4.0% +20.0% −20.0%"])
       expect(small_chart).to eq(
-        label: "S&P 500: return of each year in pounds and in US dollars",
+        label: "S&P 500: annual returns in pounds and in US dollars",
         legend: ["in pounds", "in US dollars"], scale: %w[0% +20% +40%], names: ["2025"],
         readings: ["2023 · in pounds −4.0% · in US dollars +20.0%", "2024 · in pounds +37.5% · in US dollars +10.0%",
                    "2025 · in pounds +20.0% · in US dollars +50.0%"]
