@@ -64,6 +64,10 @@ RSpec.describe "bin/merge_update" do
     expect(calls_for(update(title: "Bump stripe from 21.1.0 to 21.2.0"))).to include("pr|merge|7|", "workflow|run|")
   end
 
+  it "merges a version that starts with the year, also into a new year" do
+    expect(calls_for(update(title: "Bump cloudflare/cloudflared from 2026.12.2 to 2027.1.0"))).to include("pr|merge|7|")
+  end
+
   it "leaves a major update for a person" do
     expect(calls_for(update(title: "Bump stripe from 21.1.0 to 22.0.0"))).to be_empty
   end

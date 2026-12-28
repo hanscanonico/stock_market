@@ -90,7 +90,7 @@ end
 
 ## Production (self-hosted, Docker Compose)
 - **App**: `https://vantage-ledger.com`, served from a home mini PC via Cloudflare Tunnel (no open ports; `cloudflared` runs in the compose stack)
-- **Stack**: `docker-compose.yml` at repo root — `app` (existing Dockerfile, Puma on 8080 with `SOLID_QUEUE_IN_PUMA=1`), `db` (postgres:17, four databases: primary + `_cache`/`_queue`/`_cable`, created by `deploy/initdb/create_databases.sql`), `cloudflared`
+- **Stack**: `docker-compose.yml` at repo root — `app` (existing Dockerfile, Puma on 8080 with `SOLID_QUEUE_IN_PUMA=1`), `db` (Postgres 17, four databases: primary + `_cache`/`_queue`/`_cable`, created by `deploy/initdb/create_databases.sql`), `cloudflared`. Dependabot raises the versions of the last two once a month, and CI runs the specs on that same `db`
 - **Deploy**: automatic — the CI `deploy` job runs `bin/deploy` on the mini PC after every green run on master, through a self-hosted GitHub Actions runner (`~/actions-runner`, label `vantage-prod`, systemd service `actions.runner.hanscanonico-stock_market.mini-pc`, installed with `bin/setup_runner`; it refuses every job but those of a run on master, `deploy/runner/only_deploys.sh`). `bin/deploy` does git fetch (authenticated with the job token via `GITHUB_TOKEN`, since the host's `gh` credential lives in a keyring that is locked without a desktop session) + fast-forward to `DEPLOY_REF`, build, `db:migrate db:setup_solid`, restart, health-check `/up`; run it by hand on the host as a manual fallback
 - **Logs**: `docker compose logs -f app`
 - **Console**: `docker compose exec app bin/rails console`

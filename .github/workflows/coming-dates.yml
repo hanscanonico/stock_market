@@ -24,21 +24,20 @@ jobs:
         node: [1, 2, 3, 4]
     env:
       RAILS_ENV: test
-      DATABASE_USERNAME: postgres
+      DATABASE_USERNAME: vantageledger
       DATABASE_PASSWORD: postgres
       DATABASE_HOST: localhost
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_USER: postgres
-          POSTGRES_PASSWORD: postgres
-        ports:
-          - 5432:5432
-        options: --health-cmd pg_isready --health-interval 2s --health-timeout 5s --health-retries 30
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      - name: Start the server's Postgres
+        run: |
+          docker compose up --detach db
+          timeout 60 bash -c 'until pg_isready -q -h localhost; do sleep 0.5; done'
+        env:
+          POSTGRES_PASSWORD: ${{ env.DATABASE_PASSWORD }}
+          RAILS_MASTER_KEY: unused
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
