@@ -47,10 +47,10 @@ module ArticleDataQueries
   # The source lacks the last session of some years, which OfficialYearEnds has.
   def closes_between(asset, from, to)
     closes = asset.asset_values.where(date: from..to).order(:date).pluck(:date, :close)
-                  .to_h { |date, close| [date, close.to_f] }
-    return [] if closes.empty?
+                  .map { |date, close| [date, close.to_f] }
+    return closes if closes.empty? || OfficialYearEnds.closes(asset.symbol).empty?
 
-    OfficialYearEnds.complete(asset.symbol, closes, Range.new(*closes.keys.minmax)).sort
+    OfficialYearEnds.complete(asset.symbol, closes.to_h, closes.first.first..closes.last.first).sort
   end
 
   # A change measured across missing sessions would pass for a single move.

@@ -16,6 +16,15 @@ module Assistant
       asset_with(typed) || raise(NotFound, unknown(typed))
     end
 
+    # The assets we have among +typed+, and the symbols that aren't one.
+    def assets_among(typed)
+      found = typed.index_with { |symbol| asset_with(symbol) }
+      missing = found.select { |_symbol, asset| asset.nil? }.keys
+      raise NotFound, unknown(missing.first) if missing.size == found.size
+
+      [found.values.compact.uniq, missing]
+    end
+
     def asset_with(typed)
       symbol = clean(typed)
       Asset.find_by_symbol(symbol) || Asset.find_by_symbol(SymbolsNames::Successors.current(symbol)) ||

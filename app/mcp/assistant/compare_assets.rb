@@ -12,9 +12,7 @@ module Assistant
     annotations(**READS)
 
     def answer(symbols:)
-      found = symbols.index_with { |symbol| asset_with(symbol) }
-      missing = found.select { |_symbol, asset| asset.nil? }.keys
-      assets = found.values.compact.uniq
+      assets, missing = assets_among(symbols)
       return { assets: facts_of(assets).map(&:full), unknown_symbols: missing.presence }.compact if assets.many?
 
       raise NotFound, missing.any? ? unknown(missing.first) : I18n.t("assistant.one_asset")

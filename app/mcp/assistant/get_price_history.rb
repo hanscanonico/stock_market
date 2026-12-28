@@ -11,7 +11,7 @@ module Assistant
     tool_name "get_price_history"
     title "Daily closes of an asset"
     description "The daily closes of one asset, as [date, close], over the last three months or between two dates. " \
-                "They go back one year at most: for longer periods, get_asset has the returns."
+                "They go back one year at most: get_performance measures older periods."
     takes({ symbol: SYMBOL, from: DATE, to: DATE }, required: ["symbol"])
     annotations(**READS)
 
@@ -19,7 +19,7 @@ module Assistant
       asset = asset_named(symbol)
       last = to ? date(to) : Date.current
       first = from ? date(from) : last - USUAL
-      raise Refusal, I18n.t("assistant.dates_reversed", from: first.iso8601, to: last.iso8601) if first > last
+      refuse_reversed(first, last)
       return too_old if last < oldest
 
       start = [first, oldest].max
