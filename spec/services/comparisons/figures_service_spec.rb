@@ -196,7 +196,7 @@ RSpec.describe Comparisons::FiguresService do
     end
 
     it "measures both columns of the other periods between the same two sessions" do
-      start = Date.new(2026, 5, 22)
+      start = Date.new(2026, 5, 15)
       expected = [stock, etf].map do |asset|
         from, to = [start, result.end_date].map { |date| asset.asset_values.find_by(date: date).close }
         ((to - from) / from) * 100

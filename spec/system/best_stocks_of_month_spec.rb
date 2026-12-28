@@ -55,7 +55,7 @@ RSpec.describe "Best and worst stocks of a finished month" do
     expect(page).to have_link("Novembre", href: "/fr/best-performing-stocks/2026/11")
   end
 
-  it "sends the running month to the page that ranks the last 30 days" do
+  it "sends the running month to the page that ranks the past month" do
     visit "/best-performing-stocks/2026/12"
 
     expect(page).to have_current_path("/best-performing-stocks")

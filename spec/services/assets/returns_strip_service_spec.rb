@@ -8,6 +8,12 @@ RSpec.describe Assets::ReturnsStripService do
   let(:asset) { create(:stock, symbol: "AAPL") }
   let(:today) { Date.new(2026, 5, 26) }
 
+  it "counts months and years by the calendar, over a February 29 too" do
+    starts = described_class::WINDOWS.to_h { |window| [window[:label], window[:anchor].call(Date.new(2028, 6, 26)).to_s] }
+    expect(starts).to include("1M" => "2028-05-26", "3M" => "2028-03-26", "6M" => "2027-12-26", "1Y" => "2027-06-26",
+                              "3Y" => "2025-06-26", "5Y" => "2023-06-26", "10Y" => "2018-06-26")
+  end
+
   describe "#call" do
     context "when the asset has no values" do
       it "returns nil" do
@@ -43,7 +49,7 @@ RSpec.describe Assets::ReturnsStripService do
 
       it "says which close each return counts from" do
         from = described_class.call(asset: asset, today: today).to_h { |cell| cell.values_at(:label, :from) }
-        expect(from).to include("1W" => Date.new(2026, 5, 19), "6M" => Date.new(2025, 11, 25),
+        expect(from).to include("1W" => Date.new(2026, 5, 19), "6M" => Date.new(2025, 11, 26),
                                 "YTD" => Date.new(2025, 12, 31), "1Y" => Date.new(2025, 5, 26))
       end
 
