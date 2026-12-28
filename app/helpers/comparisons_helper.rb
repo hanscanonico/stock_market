@@ -23,7 +23,7 @@ module ComparisonsHelper
   end
 
   def comparison_below_high(year_range)
-    return tag.span("—", class: "article-figure-missing") unless year_range.is_a?(Assets::YearRange)
+    return tag.span("—", class: "article-figure-missing") if year_range.nil?
     return t("compare.show.at_high") if year_range.position == :at_high
 
     tag.span(article_percent(year_range.percent_below_high, signed: false, precision: 2), class: "article-figure")

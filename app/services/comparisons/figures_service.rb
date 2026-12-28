@@ -45,16 +45,13 @@ module Comparisons
     # Same rule as Assets::YearRange, ending at the shared session instead of each asset's own last bar.
     def year_range(history)
       year = history.select { |date, _close| date.between?(end_date - Assets::YearRange::LOOKBACK_DAYS, end_date) }
-      closes = year.values
-      return :short if year.keys.first > end_date - Assets::YearRange::MIN_HISTORY_DAYS
-      return :low if closes.min < Assets::YearRange::MIN_CLOSE
+      return if year.keys.first > end_date - Assets::YearRange::MIN_HISTORY_DAYS
 
+      closes = year.values
       Assets::YearRange.new(low: closes.min, high: closes.max, close: closes.last)
     end
 
-    def year_range_gaps
-      sides.select { |side| side.year_range.is_a?(Symbol) }
-    end
+    def year_range_gaps = sides.reject(&:year_range)
 
     # The day that the table counts five years from, for the same change at the end of each line.
     def chart_start

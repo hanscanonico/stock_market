@@ -7,8 +7,6 @@ module Assets
     LOOKBACK_DAYS = 365
     # A newcomer's first weeks would all be "one-year" highs or lows.
     MIN_HISTORY_DAYS = 350
-    # The pages write four decimals: below a cent, both ends would often read the same.
-    MIN_CLOSE = 0.01
 
     attr_reader :low, :high, :close
 
@@ -19,7 +17,7 @@ module Assets
       bar = Value.arel_table
       first_date, low, high = asset.asset_values.where(date: (last_date - LOOKBACK_DAYS)..last_date)
                                    .pick(bar[:date].minimum, bar[:close].minimum, bar[:close].maximum)
-      return if first_date.nil? || first_date > last_date - MIN_HISTORY_DAYS || low < MIN_CLOSE
+      return if first_date.nil? || first_date > last_date - MIN_HISTORY_DAYS
 
       new(low: low, high: high, close: price || asset.current_price)
     end

@@ -140,7 +140,7 @@ RSpec.describe Comparisons::FiguresService do
     end
 
     it "names the one that leaves the 52-week distance blank" do
-      expect(figures(etf, stock).year_range_gaps).to contain_exactly(have_attributes(asset: stock, year_range: :short))
+      expect(figures(etf, stock).year_range_gaps).to contain_exactly(have_attributes(asset: stock))
     end
   end
 
@@ -149,14 +149,12 @@ RSpec.describe Comparisons::FiguresService do
       [stock, etf].each { |asset| seed_closes(asset, from: Date.new(2024, 1, 2), to: Date.new(2026, 12, 21)) }
     end
 
-    def year_range_gaps_with_a_close_of(close)
-      stock.asset_values.find_by!(date: Date.new(2026, 7, 10)).update!(close: close)
-      figures(etf, stock).year_range_gaps
-    end
+    it "counts that close in its 52-week range", :aggregate_failures do
+      stock.asset_values.find_by!(date: Date.new(2026, 7, 10)).update!(close: 0.002868)
+      result = figures(etf, stock)
 
-    it "names it for its 52-week distance, which its instrument page leaves out too", :aggregate_failures do
-      expect(year_range_gaps_with_a_close_of(0.0099)).to contain_exactly(have_attributes(asset: stock, year_range: :low))
-      expect(year_range_gaps_with_a_close_of(0.01)).to be_empty
+      expect(result.year_range_gaps).to be_empty
+      expect(result.sides.last.year_range.low).to eq(0.002868.to_d)
     end
   end
 

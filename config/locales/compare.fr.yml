@@ -61,4 +61,3 @@ fr:
       after_end: "Les périodes qui débutent à partir du %{date}, dernière séance commune aux deux, portent un tiret dans les deux colonnes."
       break: "Nous n'avons aucune séance avec un cours pour les deux entre le %{from} et le %{to} : les périodes qui débutent entre ces dates portent un tiret dans les deux colonnes."
       year_range_short: "Nos cours de %{symbol} ne couvrent pas toutes les 52 semaines jusqu'au %{date} : l'écart au plus haut sur 52 semaines porte un tiret dans les deux colonnes."
-      year_range_low: "%{symbol} a clôturé sous un cent au cours de l'année : l'écart au plus haut sur 52 semaines porte un tiret dans les deux colonnes."
