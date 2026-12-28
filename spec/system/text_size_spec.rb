@@ -113,6 +113,19 @@ RSpec.describe "A larger text size chosen in the browser", :js do
       expect_to_fit(%w[/watchlist /indicator_alerts /indicator_alerts/new /price_alerts/new /alpha-arena], [390, 360, 320])
     end
 
+    it "keeps the account menu on the screen, whatever the length of its names", :aggregate_failures do
+      login_as(create(:user), scope: :user)
+      [*phones, 320].product(%w[/ /fr]).each do |width, path|
+        emulate_width(width)
+        visit path
+        find(".navbar-dropdown-trigger").click
+        items = all(".navbar-dropdown-item", minimum: 7)
+
+        expect(find(".navbar-dropdown-menu").rect.x).to be_positive, "at #{width} on #{path}"
+        expect(items.map { |item| item.evaluate_script("this.scrollWidth - this.clientWidth") }).to all(be <= 0)
+      end
+    end
+
     it "gives each date of the chart a line of its own, inside its panel", :aggregate_failures do
       [*phones, 320].each do |width|
         emulate_width(width)

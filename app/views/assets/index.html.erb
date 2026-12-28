@@ -10,6 +10,7 @@
 <% end %>
 
 <%= render "home_hero", hero: @hero if @hero %>
+<%= render "first_steps" if @first_steps %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
   <%= turbo_frame_tag "assets_content", data: {
@@ -18,7 +19,7 @@
       } do %>
     <%= tag.div(class: "title-row",
                 data: { controller: "page-title", page_title_text_value: content_for(:title) }) do %>
-      <% if @hero %>
+      <% if @hero || @first_steps %>
         <h2><%= t("assets.index.most_traded") %></h2>
       <% else %>
         <h1><%= list_heading(@page) %></h1>

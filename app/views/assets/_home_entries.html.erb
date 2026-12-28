@@ -1,0 +1,11 @@
+<%# locals: (entries:) %>
+<ul class="home-hero-entries">
+  <% entries.each do |name, text, path| %>
+    <li>
+      <%= link_to path, class: "home-hero-entry" do %>
+        <span class="home-hero-entry-name"><%= name %></span>
+        <span class="home-hero-entry-text"><%= text %></span>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

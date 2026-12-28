@@ -70,13 +70,34 @@ RSpec.describe "Home page" do
     end
 
     context "with a signed-in user" do
-      before { login_as(create(:user), scope: :user) }
+      let(:user) { create(:user) }
 
-      it "goes straight to the listing" do
+      before { login_as(user, scope: :user) }
+
+      it "asks a new member where to start, above the listing", :aggregate_failures do
         visit root_path
 
+        expect(page).to have_css("h1", count: 1, text: "Where would you like to start?").and have_css("h2", text: "The most traded stocks")
         expect(page).to have_no_css(".home-hero")
-        expect(page).to have_css("h1", text: "Assets").and have_css(".category-pills")
+        { "Make a watchlist" => watchlist_path, "Get an email at your price" => indicator_alerts_path,
+          "Find stocks by indicator" => screeners_path, "Test a trading strategy" => arena_backtests_path }
+          .each { |step, address| expect(page).to have_link(step, href: address) }
+      end
+
+      it "goes straight to the listing once the member keeps something", :aggregate_failures do
+        create(:watchlist_item, user: user)
+        visit root_path
+
+        expect(page).to have_css("h1", text: "Assets", count: 1).and have_css(".category-pills")
+        expect(page).to have_no_link("Make a watchlist")
+      end
+
+      it "asks in the language of the address, on the home page alone", :aggregate_failures do
+        visit "/fr"
+        expect(page).to have_css("h1", text: "Par où commencer ?").and have_link("Créer une liste de favoris")
+
+        visit root_path(category: "stock")
+        expect(page).to have_no_link("Make a watchlist")
       end
     end
 

@@ -1,0 +1,10 @@
+fr:
+  assets:
+    first_steps:
+      title: "Par où commencer ?"
+      watchlist: "Créer une liste de favoris"
+      watchlist_text: "Les actions, ETF et cryptos que vous suivez, sur une seule page avec leurs cours."
+      alert: "Recevoir une alerte à votre prix"
+      alert_text: "Un e-mail quand le cours l'atteint, ou quand un indicateur remplit une condition."
+      screen: "Trouver des actions par indicateur"
+      strategy: "Tester une stratégie"

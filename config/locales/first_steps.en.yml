@@ -1,0 +1,10 @@
+en:
+  assets:
+    first_steps:
+      title: "Where would you like to start?"
+      watchlist: "Make a watchlist"
+      watchlist_text: "The stocks, ETFs and coins you follow, on one page with their prices."
+      alert: "Get an email at your price"
+      alert_text: "Or when an indicator meets a condition, such as the RSI falling below 30."
+      screen: "Find stocks by indicator"
+      strategy: "Test a trading strategy"
