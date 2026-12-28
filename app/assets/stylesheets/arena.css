@@ -165,7 +165,7 @@
   /* Beside its moving average on a phone. */
   .arena-rule .arena-rule-days {
     width: 4.75rem;
-    padding-right: var(--space-1);
+    padding-inline: var(--space-2) 0;
   }
 }
 

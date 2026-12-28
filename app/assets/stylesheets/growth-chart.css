@@ -1,9 +1,9 @@
-/* The first line and its name, then the second, then the one they are compared with. */
-.growth-chart :is(path:nth-of-type(1), .small-chart-legend > :nth-child(2)) { --line-color: var(--accent); }
+/* The first line and its name, then the one between them if any, then the one they are compared with. */
+.growth-chart :is(path, .small-chart-legend > *) { --line-color: var(--compared); }
 
-.growth-chart :is(path:nth-of-type(2), .small-chart-legend > :nth-child(3)) { --line-color: var(--compared); }
+.growth-chart :is(path:first-of-type, .small-chart-legend > :nth-child(2)) { --line-color: var(--accent); }
 
-.growth-chart :is(path:nth-of-type(3), .small-chart-legend > :nth-child(4)) { --line-color: var(--ink-muted); }
+.growth-chart :is(path:last-of-type, .small-chart-legend > :last-child) { --line-color: var(--ink-muted); }
 
 .growth-chart path {
   fill: none;
@@ -12,10 +12,10 @@
   stroke-linejoin: round;
 }
 
-/* The first two colors look the same in grey. */
-.growth-chart path:nth-of-type(2) { stroke-dasharray: 6 2; }
+/* The first two of three have colors that look the same in grey. */
+.growth-chart path:not(:first-of-type, :last-of-type) { stroke-dasharray: 6 2; }
 
-.growth-chart path:nth-of-type(3) { stroke-width: var(--border-width-1); }
+.growth-chart path:last-of-type { stroke-width: var(--border-width-1); }
 
 .growth-chart .small-chart-legend > :not(:first-child)::before {
   content: "";
@@ -24,6 +24,6 @@
   border-top: var(--border-width-2) solid var(--line-color);
 }
 
-.growth-chart .small-chart-legend > :nth-child(3)::before { border-top-style: dashed; }
+.growth-chart .small-chart-legend > :nth-child(n + 3):not(:last-child)::before { border-top-style: dashed; }
 
-.growth-chart .small-chart-legend > :nth-child(4)::before { border-top-width: var(--border-width-1); }
+.growth-chart .small-chart-legend > :last-child::before { border-top-width: var(--border-width-1); }

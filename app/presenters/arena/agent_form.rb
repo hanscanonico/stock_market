@@ -20,7 +20,7 @@ module Arena
 
     attr_reader :agent
 
-    def name = @params[:name]
+    def name = @params[:name] || RuleTemplate.find(@params[:template].to_s)&.name
 
     def strategy_options
       @strategies.keys.map { |key| [Arena::StrategyRegistry.label_for(key), key.to_s] }

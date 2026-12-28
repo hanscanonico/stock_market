@@ -1262,7 +1262,6 @@ fr:
       index:
         title: "Mes agents"
         new: "Nouvel agent"
-        empty: "Vous n'avez pas encore créé d'agent."
         visibility_public: "Public"
         visibility_private: "Privé"
         delete: "Supprimer"
@@ -1334,7 +1333,6 @@ fr:
       index:
         title: "Mes backtests"
         new: "Nouveau backtest"
-        empty: "Vous n'avez encore lancé aucun backtest."
         strategy: "Stratégie"
         window: "Période"
         final_value: "Ce que sont devenus 100 000\_$"

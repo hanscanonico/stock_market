@@ -1,0 +1,12 @@
+<%# locals: (points:, form:) %>
+<p><%= t("arena.starting_points.lead") %></p>
+<ul class="stock-alert-list grid grid-2" role="list">
+  <%= render partial: "arena/examples/starting_point", collection: points, as: :point, locals: { form: form } %>
+</ul>
+<p class="mt-6"><%= link_to t("arena.examples.all"), arena_examples_path %></p>
+<% if points.any?(&:test) %>
+  <div class="arena-notes text-xs text-muted">
+    <p id="log_scale"><%= t("growth_chart.scale") %></p>
+    <p><%= arena_backtest_caveats.join(" ") %></p>
+  </div>
+<% end %>

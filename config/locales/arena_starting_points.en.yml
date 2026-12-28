@@ -1,0 +1,9 @@
+en:
+  arena:
+    starting_points:
+      lead: "Write your own rules, or start from one of these strategies: the first four of our list, not the best ones. Here is what each did when we tested it on past prices."
+      facts: "%{dates}. Worst drop: %{drop}, against %{held_drop} for %{held}."
+      start: "Start with these rules"
+    agents:
+      index:
+        what: "An agent follows your rules with %{stake} of fake money. It trades once a day at real prices, and its page compares it with the S&P 500."
