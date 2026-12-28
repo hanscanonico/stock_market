@@ -10,6 +10,11 @@ RSpec.describe "Fonts shown until ours arrive" do
   end
   let(:stacks) { Rails.root.join("app/assets/stylesheets/00-tokens-brand.css").read.scan(/--font-(?:display|sans):\s*([^;]+);/).flatten }
 
+  def weights_by_style(faces)
+    faces.group_by { |face| face.fetch("font-style", "normal") }
+         .transform_values { |same| same.flat_map { |face| face["font-weight"].split.map(&:to_i) }.minmax }
+  end
+
   # The heights of our fonts, in hundredths of their size.
   { "Inter" => [96.9, 24.1], "Newsreader" => [73.5, 26.5] }.each do |font, heights|
     context "with #{font}" do
@@ -37,13 +42,10 @@ RSpec.describe "Fonts shown until ours arrive" do
         expect(stand_ins.pluck("unicode-range")).to all(eq(ours["unicode-range"]))
       end
 
-      it "covers every weight of ours" do
-        weights = faces.select { |face| face["font-family"] == %("#{font}") && face["font-style"] == "normal" }
-                       .map { |face| face["font-weight"].split.map(&:to_i).minmax }.uniq.sole
+      it "covers every weight of ours, in each of its styles" do
+        ours = weights_by_style(faces.select { |face| face["font-family"] == %("#{font}") })
 
-        stand_ins.group_by { |face| face["font-family"] }.each_value do |same|
-          expect(same.flat_map { |face| face["font-weight"].split.map(&:to_i) }.minmax).to eq(weights)
-        end
+        expect(stand_ins.group_by { |face| face["font-family"] }.values.map { |same| weights_by_style(same) }).to all(eq(ours))
       end
     end
   end
