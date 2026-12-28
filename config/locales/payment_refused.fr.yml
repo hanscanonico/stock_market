@@ -1,0 +1,13 @@
+fr:
+  payment_refused:
+    label: "Paiement refusé"
+    text: "Votre dernier paiement pour Pro n'est pas passé."
+    link: "Que faire ?"
+    account: "Votre dernier paiement n'est pas passé. Pro reste actif pour l'instant. Pour le garder, ouvrez « Gérer la facturation » et payez la facture, avec la même carte ou une autre."
+  plan_mailer:
+    payment_refused:
+      subject: "Votre paiement pour Pro n'est pas passé"
+      refused: "Votre dernier paiement pour VantageLedger Pro n'est pas passé."
+      meanwhile: "Pro reste actif pour l'instant. Si aucun paiement ne passe d'ici peu, votre compte repassera au plan gratuit. Les alertes et les agents de l'Arena au-delà des limites du plan gratuit seront alors mis en pause. Rien ne sera supprimé."
+      to_keep_pro: "Pour garder Pro, ouvrez « Gérer la facturation » sur la page de votre compte et payez la facture, avec la même carte ou une autre."
+      link: "Ouvrir la page de votre compte"

@@ -1,0 +1,13 @@
+en:
+  payment_refused:
+    label: "Refused payment"
+    text: "Your last payment for Pro didn't go through."
+    link: "See what to do"
+    account: "Your last payment didn't go through. Pro stays active for now. To keep it, open “Manage billing” and pay the invoice, with the same card or another."
+  plan_mailer:
+    payment_refused:
+      subject: "Your payment for Pro didn't go through"
+      refused: "Your last payment for VantageLedger Pro didn't go through."
+      meanwhile: "Pro stays active for now. If no payment goes through soon, your account goes back to the free plan. Alerts and Arena agents beyond the free plan's limits are then paused. Nothing is deleted."
+      to_keep_pro: "To keep Pro, open “Manage billing” on your account page and pay the invoice, with the same card or another."
+      link: "Open your account page"

@@ -12,6 +12,11 @@ class PlanMailer < ApplicationMailer
     mail(to: user.email, subject: default_i18n_subject(paused: paused)) if @kept_alerts && (@alerts + @agents).any?
   end
 
+  # Nothing if the payment went through since.
+  def payment_refused(user)
+    mail(to: user.email) if user.payment_refused?
+  end
+
   private
 
   def paused

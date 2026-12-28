@@ -1,5 +1,5 @@
-<%# locals: (title:) %>
-<section class="section-row">
+<%# locals: (title:, id: nil) %>
+<%= tag.section class: "section-row", id: do %>
   <h2><%= title %></h2>
   <div class="section-row-body"><%= yield %></div>
-</section>
+<% end %>

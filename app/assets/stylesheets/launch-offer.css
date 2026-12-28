@@ -7,6 +7,11 @@
   line-height: var(--line-height-snug);
 }
 
+.offer-bar-warning {
+  background: var(--negative-tint);
+  color: var(--negative-strong);
+}
+
 /* Its height on a phone, two lines, which the header's menus leave free. */
 .offer-bar:not([hidden]) ~ .navbar { --offer-bar-room: 3.5rem; }
 
@@ -17,6 +22,8 @@
   text-align: center;
   text-wrap: balance;
 }
+
+.offer-bar-warning .offer-bar-link { padding-inline-end: var(--space-4); }
 
 .offer-bar-close {
   align-self: stretch;

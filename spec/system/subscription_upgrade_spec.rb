@@ -120,6 +120,20 @@ RSpec.describe "Subscription upgrade" do
       end
     end
 
+    context "when signed in as a member whose payment was refused" do
+      before { login_as(create(:user, :with_stripe, subscription_status: "past_due"), scope: :user) }
+
+      it "leads from any page to what to do about it", :aggregate_failures do
+        visit support_path
+        click_link "See what to do"
+
+        within("#subscription") do
+          expect(page).to have_text("Pro stays active for now. To keep it, open “Manage billing” and pay the invoice")
+          expect(page).to have_button("Manage billing")
+        end
+      end
+    end
+
     context "when signed in as a member who no longer pays" do
       before { login_as(create(:user, :with_stripe, plan: :free, subscription_status: "canceled"), scope: :user) }
 

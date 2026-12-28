@@ -18,8 +18,11 @@
     <% end %>
   <% end %>
 
-  <%= render layout: "shared/section_row", locals: { title: t("devise.registrations.edit.subscription") } do %>
+  <%= render layout: "shared/section_row", locals: { title: t("devise.registrations.edit.subscription"), id: "subscription" } do %>
     <% if current_user.pro? %>
+      <% if current_user.payment_refused? %>
+        <div class="alert alert-error mb-4"><%= t("payment_refused.account") %></div>
+      <% end %>
       <p><%= t("devise.registrations.edit.subscription_active") %></p>
       <% if current_user.pro_ends_on %>
         <p><%= t("devise.registrations.edit.subscription_ends", date: l(current_user.pro_ends_on, format: :long)) %></p>
