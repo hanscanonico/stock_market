@@ -1,0 +1,17 @@
+en:
+  assets:
+    highlights:
+      tests:
+        label: "%{total} trading strategies, tested on it since %{year}"
+        result:
+          zero: "None beat simply holding it"
+          one: "%{count} beat simply holding it"
+          other: "%{count} beat simply holding it"
+      growth:
+        label:
+          one: "%{amount} invested a year ago"
+          other: "%{amount} invested %{count} years ago"
+        result: "About %{worth} today"
+      alert:
+        label: "Waiting for a price?"
+        result: "One email when it gets there"

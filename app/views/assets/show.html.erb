@@ -54,6 +54,10 @@
     <% end %>
   </div>
 
+  <% if !user_signed_in? && (highlights = @show.highlights) %>
+    <%= render "assets/highlights", highlights: highlights %>
+  <% end %>
+
   <%= turbo_frame_tag "asset_content", data: {
         turbo_action: "advance", controller: "keep-focus",
         action: "turbo:before-frame-render->keep-focus#keep"
@@ -79,6 +83,9 @@
     </div>
   <% end %>
 
+  <%= render "assets/strategy_tests", tests: @show.strategy_tests if @show.strategy_tests %>
+  <%= render "assets/claude_picks", picks: @show.claude_picks if @show.claude_picks %>
+
   <% if @show.about_paragraphs.any? %>
     <section class="asset-about" aria-labelledby="asset-about-title">
       <h2 id="asset-about-title"><%= @show.about_title %></h2>
@@ -90,9 +97,6 @@
       <p class="asset-about-disclaimer"><%= t("assets.show.about.disclaimer") %></p>
     </section>
   <% end %>
-
-  <%= render "assets/strategy_tests", tests: @show.strategy_tests if @show.strategy_tests %>
-  <%= render "assets/claude_picks", picks: @show.claude_picks if @show.claude_picks %>
 
   <% if @show.guides.any? || @show.record_days %>
     <section class="asset-guides" aria-labelledby="asset-guides-title">
