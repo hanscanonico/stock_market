@@ -105,6 +105,13 @@ RSpec.describe Investments::SimulationCalculatorService do
         expect(invest_once(Date.new(2023, 3, 17), Date.new(2026, 3, 9))).to include(average_price: 200.0, start_date: Date.new(2026, 3, 6))
       end
 
+      it "draws the day it was made on, before the weekend it was asked for" do
+        chart = invest_once(Date.new(2023, 3, 4), Date.new(2026, 3, 9))[:chart_data]
+
+        expect(chart[:labels].zip(*chart[:datasets].pluck(:data)))
+          .to eq([["2023-03-03", 100.0, 100.0], ["2023-03-06", 100.0, 80.0], ["2026-03-06", 100.0, 400.0]])
+      end
+
       it "has no result before the first price, or once the asset is no longer quoted", :aggregate_failures do
         expect(invest_once(Date.new(2001, 1, 1), Date.new(2002, 1, 1))).to be_nil
         expect(invest_once(Date.new(2026, 4, 1), Date.new(2026, 5, 1))).to be_nil

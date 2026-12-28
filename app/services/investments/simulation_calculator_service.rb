@@ -117,7 +117,8 @@ module Investments
     end
 
     def calculate_chart_data
-      drawn = bars.drop_while { |bar| bar.date < @start_date }
+      first_day = [@start_date, purchases.first.date].min
+      drawn = bars.drop_while { |bar| bar.date < first_day }
       return { labels: [], datasets: [] } if drawn.empty?
 
       build_chart_structure(running_totals(drawn))

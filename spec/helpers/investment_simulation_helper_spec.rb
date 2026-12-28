@@ -141,7 +141,7 @@ RSpec.describe InvestmentSimulationHelper do
     end
 
     it "gives the first purchase of each if one began later" do
-      expect(helper.simulation_rows(simulate(stock, late)).first).to eq(["First purchase", ["January 2, 2026", "February 2, 2026"]])
+      expect(helper.simulation_rows(simulate(stock, late)).first).to eq(["First purchase", ["January 2026", "February 2026"]])
     end
   end
 
