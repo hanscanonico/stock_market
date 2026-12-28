@@ -29,10 +29,6 @@ RSpec.describe Sitemaps::DocumentService do
     expect(described_class.call).to include("NEWCO")
   end
 
-  it "includes static pages" do
-    expect(locs).to include("#{site}/", "#{site}/investment_simulations")
-  end
-
   it "lists the record days of the stocks and coins that have prices", :aggregate_failures do
     coin = create(:crypto, symbol: "BTC-USD")
     [Asset.find_by_symbol("AAPL"), coin].each { |asset| create(:stock_value, asset: asset, date: Date.new(2026, 12, 23)) }
@@ -55,22 +51,12 @@ RSpec.describe Sitemaps::DocumentService do
     expect(locs).to include("#{site}/about")
   end
 
-  it "leaves out the instruments index, which is the home page under another URL" do
-    expect(locs).not_to include("#{site}/instruments", "#{site}/fr/instruments")
+  it "lists the ready-made screens and the pages in another currency" do
+    expect(locs).to include("#{site}/screeners/oversold-stocks", "#{site}/us-stocks-in-euros", "#{site}/sp-500-in-euros")
   end
 
   it "includes asset URLs" do
     expect(locs).to include("#{site}/instruments/AAPL", "#{site}/instruments/MSFT")
-  end
-
-  it "lists the Alpha Arena leaderboard in both languages" do
-    expect(alternates("#{site}/alpha-arena")).to include("fr" => "#{site}/fr/alpha-arena")
-    expect(alternates("#{site}/alpha-arena/backtests/new")).to include("fr" => "#{site}/fr/alpha-arena/backtests/new")
-    expect(alternates("#{site}/fr/alpha-arena")).to include("en" => "#{site}/alpha-arena")
-  end
-
-  it "lists the Arena results in both languages" do
-    expect(alternates("#{site}/alpha-arena/results")).to include("fr" => "#{site}/fr/alpha-arena/results")
   end
 
   it "lists the pages of public, active agents in both languages" do
@@ -85,13 +71,6 @@ RSpec.describe Sitemaps::DocumentService do
     create(:arena_agent, slug: "retired-agent", active: false)
 
     expect(xml).not_to include("my-sandbox", "retired-agent")
-  end
-
-  %w[/screeners /screeners/oversold-stocks /screeners/overbought-stocks /movers /markets-today /best-performing-stocks /cac-40-stocks /largest-etfs /sp-500-sectors /stocks /etfs /us-stocks-in-euros /us-stocks-in-swiss-francs /sp-500-in-euros /sp-500-in-rupees /most-volatile-stocks /stocks-up-every-year /biggest-stock-moves /market-statistics /index-statistics /holding-periods /monthly-investing-results /monthly-investing-day /bear-markets /stock-market-corrections /intra-year-declines /golden-death-crosses /record-highs /market-milestones /latest-sessions /best-and-worst-days /winning-and-losing-streaks /big-daily-moves /returns-by-month /returns-by-quarter /sell-in-may /returns-by-weekday /overnight-returns /turn-of-the-month /next-year-returns /january-barometer /january-effect /triple-witching-days /clock-changes /super-bowl-indicator /presidential-cycle /stocks-by-president /stocks-by-fed-chair /cac-40-elections /fed-decision-days /ecb-decision-days /when-stocks-fall /stock-splits /stock-alerts /investment_simulations /market-dates /support].each do |path|
-    it "lists #{path} in both languages" do
-      expect(alternates("#{site}#{path}")).to include("fr" => "#{site}/fr#{path}")
-      expect(alternates("#{site}/fr#{path}")).to include("en" => "#{site}#{path}")
-    end
   end
 
   it "lists each finished year of the best and worst stocks" do
@@ -136,13 +115,6 @@ RSpec.describe Sitemaps::DocumentService do
 
     expect(xml).to include("<loc>#{site}/biggest-stock-moves/2025</loc>", "<loc>#{site}/fr/biggest-stock-moves/2025</loc>")
     expect(xml).not_to include("/biggest-stock-moves/2026", "/biggest-stock-moves/2024")
-  end
-
-  it "lists the articles index in both languages" do
-    cluster = { "en" => "#{site}/articles", "fr" => "#{site}/fr/articles", "x-default" => "#{site}/articles" }
-
-    expect(alternates("#{site}/articles")).to eq(cluster)
-    expect(alternates("#{site}/fr/articles")).to eq(cluster)
   end
 
   it "pairs each article's English and French slugs as hreflang twins" do

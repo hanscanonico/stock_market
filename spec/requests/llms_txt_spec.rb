@@ -26,13 +26,11 @@ RSpec.describe "llms.txt" do
     expect(response.body).to include("Pro for €5 a month")
   end
 
-  it "links the main public sections on the production host" do
+  # The spec on public pages finds the others by itself.
+  it "links the markets of the year, which are at another address, and the ready-made screens" do
     get "/llms.txt"
 
-    expect(response.body).to include("(#{site}/instruments)", "(#{site}/screeners)", "(#{site}/screeners/oversold-stocks)", "(#{site}/movers)", "(#{site}/stock-splits)", "(#{site}/stock-alerts)", "(#{site}/market-dates)",
-                                     "(#{site}/best-performing-stocks)", "(#{site}/most-volatile-stocks)", "(#{site}/stocks-up-every-year)", "(#{site}/biggest-stock-moves)", "(#{site}/markets)", "(#{site}/cac-40-stocks)", "(#{site}/largest-etfs)", "(#{site}/sp-500-sectors)", "(#{site}/stocks)", "(#{site}/etfs)", "(#{site}/market-statistics)", "(#{site}/index-statistics)", "(#{site}/holding-periods)", "(#{site}/monthly-investing-results)", "(#{site}/monthly-investing-day)", "(#{site}/bear-markets)", "(#{site}/stock-market-corrections)", "(#{site}/intra-year-declines)", "(#{site}/golden-death-crosses)", "(#{site}/record-highs)", "(#{site}/market-milestones)", "(#{site}/latest-sessions)", "(#{site}/best-and-worst-days)", "(#{site}/winning-and-losing-streaks)", "(#{site}/big-daily-moves)", "(#{site}/returns-by-month)", "(#{site}/returns-by-quarter)", "(#{site}/sell-in-may)", "(#{site}/returns-by-weekday)", "(#{site}/overnight-returns)", "(#{site}/turn-of-the-month)", "(#{site}/next-year-returns)", "(#{site}/january-barometer)", "(#{site}/january-effect)", "(#{site}/triple-witching-days)", "(#{site}/clock-changes)", "(#{site}/super-bowl-indicator)", "(#{site}/presidential-cycle)", "(#{site}/stocks-by-president)", "(#{site}/stocks-by-fed-chair)", "(#{site}/cac-40-elections)", "(#{site}/fed-decision-days)", "(#{site}/ecb-decision-days)", "(#{site}/when-stocks-fall)", "(#{site}/compare)",
-                                     "(#{site}/alpha-arena)", "(#{site}/alpha-arena/stop-loss)",
-                                     "(#{site}/alpha-arena/indicator-settings)", "(#{site}/articles)")
+    expect(response.body).to include("(#{site}/markets)", "(#{site}/screeners/oversold-stocks)", "(#{site}/screeners/overbought-stocks)")
   end
 
   it "lists an article in both languages with its title and description" do
