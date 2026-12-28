@@ -935,7 +935,7 @@ fr:
         current_password_hint: "Nécessaire pour enregistrer vos modifications"
         forgot_password: "Oublié ? Recevoir un lien pour en choisir un nouveau"
         save_button: "Enregistrer"
-        pending_confirmation: "Nous avons envoyé un lien à %{email}. Ouvrez-le pour passer à cette adresse."
+        pending_confirmation: "Nous avons envoyé un lien à %{email}. Ouvrez-le pour passer à cette adresse. Un nouveau mot de passe annule le changement."
         delete_title: "Supprimer votre compte"
         delete_text: "Vos favoris, alertes, screeners enregistrés et agents de l'Arena sont supprimés avec lui. C'est définitif."
         confirm_delete: "Supprimer votre compte et tout ce qu'il contient ? C'est définitif."

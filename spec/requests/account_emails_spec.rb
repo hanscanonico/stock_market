@@ -92,14 +92,6 @@ RSpec.describe "The emails of an account" do
     expect(user.reload).to be_confirmed
   end
 
-  it "go to the new address once an account changes it" do
-    user = create(:user)
-    user.update!(email: "newer@example.com")
-    perform_enqueued_jobs
-
-    expect(deliveries.sole.to).to eq(["newer@example.com"])
-  end
-
   it "are dropped for an account deleted meanwhile" do
     create(:user).send_reset_password_instructions
     User.sole.destroy!

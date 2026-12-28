@@ -74,6 +74,12 @@ RSpec.describe Users::GoogleSignInService do
       expect(current_user.reload.valid_password?("password123")).to be(false)
     end
 
+    it "signs in an account that is already connected to it" do
+      current_user.update!(google_uid: "google-uid-1")
+
+      expect(result.outcome).to eq(:signed_in)
+    end
+
     context "with the Google account connected to someone else" do
       before { create(:user, google_uid: "google-uid-1") }
 

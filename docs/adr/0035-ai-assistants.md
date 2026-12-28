@@ -70,7 +70,8 @@ ChatGPT, accept nothing but a sign-in with OAuth.
   That holds a Puma thread, so two answers wait at most, and the others go without. Assistants also leave the pages ten
   of the 30 price requests a minute.
 - A connected assistant and a token outlive a change of password, as those of other services do, however long they stay
-  idle. The page of the assistants lists them all, with the day of their last use.
+  idle. An email tells the user of each new one, and the page of the assistants lists them all, with the day of their
+  last use.
 - A new tool goes in `Assistant::Server::TOOLS`. Its description is what the assistant chooses by, and counts in the
   tokens of every conversation, so it stays short.
 - The answers go to the company behind the assistant. The privacy page says so.

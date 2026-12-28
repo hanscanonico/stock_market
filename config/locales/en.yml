@@ -1402,7 +1402,7 @@ en:
         current_password_hint: "Needed to save your changes"
         forgot_password: "Forgot it? Email me a link to choose a new one"
         save_button: "Save changes"
-        pending_confirmation: "We sent a link to %{email}. Open it to switch to that address."
+        pending_confirmation: "We sent a link to %{email}. Open it to switch to that address. A new password cancels the change."
         delete_title: "Delete your account"
         delete_text: "Your watchlist, alerts, saved screens and Arena agents are deleted with it. This can't be undone."
         confirm_delete: "Delete your account and everything in it? This can't be undone."

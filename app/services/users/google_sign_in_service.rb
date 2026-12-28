@@ -34,9 +34,11 @@ module Users
     end
 
     def connect_current_user
+      return result(:signed_in, @current_user) if @current_user.google_uid == @uid
       return result(:uid_taken, @current_user) if User.where.not(id: @current_user.id).exists?(google_uid: @uid)
 
       become_google_account(@current_user)
+      AccountMailer.google_connected(@current_user, @email).deliver_later
       result(:connected, @current_user)
     end
 
@@ -51,6 +53,7 @@ module Users
 
     # An account signs in with Google or with a password, never both: the old password stops working.
     def become_google_account(user)
+      user.skip_password_change_notification!
       password = Devise.friendly_token(32)
       user.update!(google_uid: @uid, password:)
     end
