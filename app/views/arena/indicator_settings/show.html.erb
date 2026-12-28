@@ -38,7 +38,7 @@
             </th>
             <% Arena::SettingResult::STEPS.each do |step| %>
               <td class="font-mono text-right">
-                <% if row.tried?(step) %>
+                <% if row.steps.include?(step) %>
                   <% change = row.median_change_pct(step) %>
                   <span class="<%= arena_return_class(change) %>"><%= arena_pct(change) %></span>
                   <span class="block text-xs text-muted">

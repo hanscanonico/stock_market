@@ -5,9 +5,7 @@ module Arena
   class IndicatorSettingsPage
     # One number of one strategy, over the assets.
     Row = Data.define(:template, :setting, :tests) do
-      # The rules are the same on every asset, so what one test tried they all did.
-      def tried?(step) = tests.first.tried?(setting, step)
-      def steps = SettingResult::STEPS.select { |step| tried?(step) }
+      def steps = setting.steps_in(template.config)
       def total = tests.size * steps.size
       def better = steps.sum { |step| tests.count { |test| test.change(setting, step).positive? } }
 

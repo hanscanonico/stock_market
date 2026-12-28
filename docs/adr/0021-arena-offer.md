@@ -45,9 +45,9 @@ even to look at the form. Nothing brought a user back after their agent was crea
 - **Pro users can check the numbers of their own rules.** `Arena::SettingsCheckJob` runs a finished test
   again with each period, level and exit limit moved by 10 and 20% either way, one number at a time, as the
   public study of the ready-made strategies does. The two numbers of a rotation are too small for percentages:
-  it holds one or two assets more or fewer, or compares one or two months more or fewer. It works about a minute
-  at a time, so other users' tests go in between, and refuses a test whose versions would take over 30 minutes.
-  A shared result shows the check to everyone.
+  it holds one or two assets more or fewer, or compares one or two months more or fewer. The check works about
+  a minute at a time, so other users' tests go in between, and refuses a test whose versions would take over
+  30 minutes. A shared result shows the check to everyone.
 - **The stamp moves for everyone.** `arena_agents.trades_emailed_at` advances for free users and for
   switched-off agents too, so upgrading or switching on never sends a backlog. Agents older than the
   feature were stamped by its migration. The plan is checked at

@@ -46,11 +46,13 @@ module Arena
       SettingResult::STEPS.select { |step| scale.cover?(moved(step)) }
     end
 
-    # +step+ is in percent. A short period moves by at least one day for 10% and two for 20%, and so do the numbers of a
-    # rotation, by one or two.
+    # +step+ is in percent. A short period moves by at least one day for 10% and two for 20%, and the small numbers of a
+    # rotation by exactly one and two.
     def moved(step)
+      return value + (step / 10) if of_rotation?
+
       change = value * step / 100.0
-      return value + ((step <=> 0) * change.abs.round.clamp((step.abs / 10)..)) if field == "period" || of_rotation?
+      return value + ((step <=> 0) * change.abs.round.clamp((step.abs / 10)..)) if field == "period"
 
       number = value + change
       digits = number.abs >= 10 ? 0 : 2 - Math.log10(number.abs).floor # whole, or three significant digits
