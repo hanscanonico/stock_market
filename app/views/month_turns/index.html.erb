@@ -1,56 +1,58 @@
 <% set_seo(title: t("month_turns.seo.title"), description: t("month_turns.seo.description"), canonical: month_turns_path) %>
-<%= tag.div(class: "container-narrow py-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("month_turns.title") %></h1>
   <p class="mt-4"><%= t("month_turns.intro") %></p>
   <% if @page.indexes.any? %>
     <p class="mt-4"><strong><%= month_turns_answer(@page.indexes.first) %></strong></p>
     <p class="mt-4"><%= month_turns_latest(@page.indexes.first) %> <%= month_turns_total(@page.indexes.first) %></p>
 
-    <% @page.indexes.each do |index| %>
-      <h2 class="mt-6"><%= t("month_turns.decades.title", index: index.name) %></h2>
-      <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
-      <%= render "shared/column_chart", chart: index.chart, **month_turns_chart_words(index) %>
-      <p class="mt-4"><%= t("month_turns.decades.note", month: month_and_year(index.last_date)) %></p>
-      <%= render layout: "table", locals: { label: t("month_turns.decades.title", index: index.name), first_column: t("month_turns.columns.period"), note: t("month_turns.columns.average") } do %>
-        <% [*index.decades, index.overall].each do |period| %>
-          <tr>
-            <th scope="row"><%= month_turn_period(period) %></th>
-            <% [period.turns, period.others].each do |sessions| %>
-              <td>
-                <span class="<%= article_change_class(sessions.average, precision: 2) %>"><%= month_turn_average(sessions.average) %></span>
-                <span class="period-table-note"><%= whole_percent(sessions.rise_share) %></span>
-              </td>
-            <% end %>
-          </tr>
+    <%= render layout: "shared/sections" do %>
+      <% @page.indexes.each do |index| %>
+        <%= section_title t("month_turns.decades.title", index: index.name) %>
+        <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
+        <%= render "shared/column_chart", chart: index.chart, **month_turns_chart_words(index) %>
+        <p class="mt-4"><%= t("month_turns.decades.note", month: month_and_year(index.last_date)) %></p>
+        <%= render layout: "table", locals: { label: t("month_turns.decades.title", index: index.name), first_column: t("month_turns.columns.period"), note: t("month_turns.columns.average") } do %>
+          <% [*index.decades, index.overall].each do |period| %>
+            <tr>
+              <th scope="row"><%= month_turn_period(period) %></th>
+              <% [period.turns, period.others].each do |sessions| %>
+                <td>
+                  <span class="<%= article_change_class(sessions.average, precision: 2) %>"><%= month_turn_average(sessions.average) %></span>
+                  <span class="period-table-note"><%= whole_percent(sessions.rise_share) %></span>
+                </td>
+              <% end %>
+            </tr>
+          <% end %>
         <% end %>
       <% end %>
-    <% end %>
 
-    <% @page.indexes.each do |index| %>
-      <h2 class="mt-6"><%= t("month_turns.years.title", index: index.name) %></h2>
-      <p class="mt-2"><%= t("month_turns.years.note", month: month_and_year(index.last_date), ahead: index.years_ahead, total: index.years.size) %></p>
-      <%= render layout: "table", locals: { label: t("month_turns.years.title", index: index.name), first_column: t("month_turns.columns.year"), note: t("month_turns.columns.total") } do %>
-        <% index.years.each do |period| %>
-          <tr>
-            <th scope="row"><%= period.label %></th>
-            <% [period.turns, period.others].each do |sessions| %>
-              <td class="<%= article_change_class(sessions.total) %>"><%= article_percent(sessions.total) %></td>
-            <% end %>
-          </tr>
+      <% @page.indexes.each do |index| %>
+        <%= section_title t("month_turns.years.title", index: index.name) %>
+        <p class="mt-2"><%= t("month_turns.years.note", month: month_and_year(index.last_date), ahead: index.years_ahead, total: index.years.size) %></p>
+        <%= render layout: "table", locals: { label: t("month_turns.years.title", index: index.name), first_column: t("month_turns.columns.year"), note: t("month_turns.columns.total") } do %>
+          <% index.years.each do |period| %>
+            <tr>
+              <th scope="row"><%= period.label %></th>
+              <% [period.turns, period.others].each do |sessions| %>
+                <td class="<%= article_change_class(sessions.total) %>"><%= article_percent(sessions.total) %></td>
+              <% end %>
+            </tr>
+          <% end %>
         <% end %>
       <% end %>
-    <% end %>
 
-    <h2 class="mt-6"><%= t("month_turns.reading.title") %></h2>
-    <% %w[sessions origin costs method].each do |note| %>
-      <p class="mt-2"><%= t("month_turns.reading.#{note}") %></p>
-    <% end %>
-    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
-    <%= render layout: "shared/see_also" do %>
-      <li><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
-      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
-      <li><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+      <%= section_title t("month_turns.reading.title") %>
+      <% %w[sessions origin costs method].each do |note| %>
+        <p class="mt-2"><%= t("month_turns.reading.#{note}") %></p>
+      <% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("purchase_days.nav"), purchase_days_path %></li>
+        <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+        <li><%= link_to t("weekdays.nav"), weekdays_path %></li>
+        <li><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+      <% end %>
     <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>

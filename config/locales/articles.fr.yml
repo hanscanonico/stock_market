@@ -15,7 +15,6 @@ fr:
       reading_time:
         one: "1 min de lecture"
         other: "%{count} min de lecture"
-      toc: "Sommaire"
       table: "Tableau"
       instruments: "Instruments cités dans l'article"
       related: "À lire aussi"

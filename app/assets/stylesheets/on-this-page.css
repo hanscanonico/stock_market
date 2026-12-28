@@ -17,9 +17,30 @@
   text-decoration: none;
 }
 
+@media (width < 73.75em) {
+  .study-contents { margin-top: var(--space-5); }
+
+  .study-contents .on-this-page-title { display: none; }
+
+  .study-contents .on-this-page-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    list-style: none;
+  }
+
+  .study-contents a {
+    padding-inline: var(--space-3);
+    font-weight: var(--font-weight-medium);
+    border: var(--border-width-1) solid var(--line-strong);
+    border-radius: var(--radius-full);
+  }
+}
+
 /* Beside the text, which stays in the middle. */
 @media (width >= 73.75em) {
-  .article-page article { position: relative; }
+  :is(.container-narrow, .article-page article) { position: relative; }
 
   .on-this-page {
     position: absolute;
@@ -27,6 +48,9 @@
     right: calc(100% + var(--space-10));
     width: 14rem;
   }
+
+  /* As far from the text: its column has a padding. */
+  .study-contents { right: calc(100% + var(--space-10) - var(--space-4)); }
 
   .on-this-page-box {
     position: sticky;

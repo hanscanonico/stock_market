@@ -75,6 +75,20 @@ RSpec.describe "Links to a section of the same page", :js do
       expect(edges(".on-this-page-box")).to include("left" => be >= 12, "right" => be < edges("article")["left"])
     end
 
+    it "lists the sections of a page of statistics above them on a phone, beside them on a wide screen", :aggregate_failures do
+      { 320 => be_positive, 1180 => be_negative }.each do |width, right_of_the_text|
+        emulate_width(width)
+        open_at("/market-dates", 0)
+        links = all(".on-this-page-list a").to_a
+
+        expect(links.map(&:text)).to eq(all("h2[id]").map(&:text)).and have_attributes(size: 3)
+        expect(edges(".on-this-page-box")["right"] - edges("h1")["left"]).to right_of_the_text
+        expect(page_overflow).to eq(0)
+        follow(links.last)
+        expect(page).to have_css("body[data-kept=yes]")
+      end
+    end
+
     it "puts them before the text where the margin is too narrow", :aggregate_failures do
       emulate_width(1179)
       open_at("/articles/what-is-an-etf", 300)

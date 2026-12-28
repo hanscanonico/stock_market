@@ -1,4 +1,4 @@
-<h2 class="mt-6"><%= link_to market.name, instrument_path(market.symbol) %></h2>
+<%= section_title market.name, instrument_path(market.symbol) %>
 <ul class="mt-2">
   <li class="mt-1"><%= split_this_year_text(market) %></li>
   <li class="mt-1"><%= split_total_text(market) %></li>

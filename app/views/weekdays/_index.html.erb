@@ -1,4 +1,4 @@
-<h2 class="mt-6"><%= link_to index.name, instrument_path(index.symbol) %></h2>
+<%= section_title index.name, instrument_path(index.symbol) %>
 <p class="mt-2">
   <%= weekday_extremes_text(index.history, "history", year: index.first_date.year) %>
   <%= weekday_extremes_text(index.latest, "latest", count: Assets::WeekdaysService::RECENT_YEARS.last) %>

@@ -35,7 +35,7 @@
     <% if body.table_of_contents? %>
       <nav class="on-this-page article-toc" aria-labelledby="on-this-page-title">
         <div class="on-this-page-box">
-          <p id="on-this-page-title" class="on-this-page-title"><%= t("articles.show.toc") %></p>
+          <p id="on-this-page-title" class="on-this-page-title"><%= t("shared.on_this_page") %></p>
           <ol class="on-this-page-list">
             <% body.headings.each do |heading| %>
               <li><a href="#<%= heading.id %>" data-turbo="false"><%= heading.text %></a></li>

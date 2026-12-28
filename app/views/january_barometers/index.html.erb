@@ -4,23 +4,25 @@
   <h1><%= t("january_barometers.title") %></h1>
   <p class="mt-4"><%= t("january_barometers.intro") %></p>
   <% if @page.indexes.any? %>
-    <%= render partial: "record", collection: @page.indexes, as: :index %>
+    <%= render layout: "shared/sections" do %>
+      <%= render partial: "record", collection: @page.indexes, as: :index %>
 
-    <h2 class="mt-6"><%= t("january_barometers.reading.title") %></h2>
-    <% %w[rest base prices].each do |note| %>
-      <p class="mt-2"><%= t("january_barometers.reading.#{note}") %></p>
-    <% end %>
-    <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= section_title t("january_barometers.reading.title") %>
+      <% %w[rest base prices].each do |note| %>
+        <p class="mt-2"><%= t("january_barometers.reading.#{note}") %></p>
+      <% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
 
-    <%= render partial: "years", collection: @page.indexes, as: :index %>
+      <%= render partial: "years", collection: @page.indexes, as: :index %>
 
-    <%= render layout: "shared/see_also" do %>
-      <li><%= link_to t("january_effects.nav"), january_effects_path %></li>
-      <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
-      <li><%= link_to t("super_bowls.nav"), super_bowls_path %></li>
-      <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
-      <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
-      <li><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("january_effects.nav"), january_effects_path %></li>
+        <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>
+        <li><%= link_to t("super_bowls.nav"), super_bowls_path %></li>
+        <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+        <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
+        <li><%= link_to_article "time-in-the-market-vs-timing-the-market" %></li>
+      <% end %>
     <% end %>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
