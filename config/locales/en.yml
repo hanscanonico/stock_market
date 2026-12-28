@@ -692,30 +692,6 @@ en:
 
   homepage:
     hero:
-      headline: "Test an investing idea before you put money on it"
-      subtitle: "See what it would have made over ten years of real prices, next to simply holding. No code."
-      cta: "Create a free account"
-      free: "Free: %{tests}, %{alerts} and %{screens}. No card."
-      free_parts:
-        tests:
-          one: "%{count} test a day"
-          other: "%{count} tests a day"
-        alerts:
-          one: "%{count} alert"
-          other: "%{count} alerts"
-        screens:
-          one: "%{count} saved screen"
-          other: "%{count} saved screens"
-      steps:
-        test:
-          name: "Test your own rules"
-          text: "on stocks, funds or coins."
-        find:
-          name: "Find the stocks"
-          text: "that meet a condition today."
-        told:
-          name: "Get an email"
-          text: "when one does, or reaches your price."
       no_account: "No account needed"
       claude: "Trading fake money, its models beat the index in %{beaten} of %{finished} rounds."
       claude_waiting: "Its models trade fake money every trading day. Their first rounds are still running."

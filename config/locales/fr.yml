@@ -731,30 +731,6 @@ fr:
 
   homepage:
     hero:
-      headline: "Testez vos idées d'investissement avant d'y mettre votre argent"
-      subtitle: "Voyez ce qu'elles auraient donné sur dix ans de prix réels, face à la simple conservation. Sans coder."
-      cta: "Créer un compte gratuit"
-      free: "Gratuit : %{tests}, %{alerts} et %{screens}. Sans carte bancaire."
-      free_parts:
-        tests:
-          one: "%{count} test par jour"
-          other: "%{count} tests par jour"
-        alerts:
-          one: "%{count} alerte"
-          other: "%{count} alertes"
-        screens:
-          one: "%{count} screener enregistré"
-          other: "%{count} screeners enregistrés"
-      steps:
-        test:
-          name: "Testez vos propres règles"
-          text: "sur des actions, des fonds ou des cryptos."
-        find:
-          name: "Trouvez les actions"
-          text: "qui remplissent une condition aujourd'hui."
-        told:
-          name: "Recevez un e-mail"
-          text: "quand une action en remplit une, ou atteint votre prix."
       no_account: "Sans inscription"
       claude: "Avec de l'argent fictif, ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
       claude_waiting: "Ses modèles placent de l'argent fictif chaque jour de bourse. Leurs premières manches sont encore en cours."

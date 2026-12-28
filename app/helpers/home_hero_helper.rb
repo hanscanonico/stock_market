@@ -1,18 +1,6 @@
 # frozen_string_literal: true
 
 module HomeHeroHelper
-  def home_hero_free_plan
-    limits = { tests: Entitlement::FREE_DAILY_BACKTESTS, alerts: Entitlement::FREE_ACTIVE_ALERTS,
-               screens: Entitlement::FREE_SAVED_SCREENERS }
-    parts = limits.to_h { |name, count| [name, t(name, scope: "homepage.hero.free_parts", count: count)] }
-    t("homepage.hero.free", **parts)
-  end
-
-  def home_hero_steps
-    { test: new_arena_backtest_path, find: screeners_path, told: stock_alerts_path }
-      .map { |step, path| [*t(%i[name text], scope: [:homepage, :hero, :steps, step]), path] }
-  end
-
   def home_hero_entries(hero)
     [[t("nav.screener"), t("homepage.hero.screener"), screeners_path],
      [t("nav.movers"), t("homepage.hero.movers"), movers_path],

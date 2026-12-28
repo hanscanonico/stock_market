@@ -81,7 +81,7 @@ RSpec.describe "Links to a section of the same page", :js do
         open_at("/market-dates", 0)
         links = all(".on-this-page-list a").to_a
 
-        expect(links.map(&:text)).to eq(all("h2[id]").map(&:text)).and have_attributes(size: 3)
+        expect(links.map(&:text)).to eq(all("main h2[id]").map(&:text)).and have_attributes(size: 3)
         expect(edges(".on-this-page-box")["right"] - edges("h1")["left"]).to right_of_the_text
         expect(page_overflow).to eq(0)
         follow(links.last)
