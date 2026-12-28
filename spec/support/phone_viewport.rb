@@ -7,6 +7,9 @@ module PhoneViewport
     )
   end
 
+  # The size of the text chosen in the browser's settings: 16 unless changed.
+  def choose_text_size(pixels) = page.driver.browser.execute_cdp("Page.setFontSizes", fontSizes: { standard: pixels })
+
   def page_overflow = page.evaluate_script("document.documentElement.scrollWidth - document.documentElement.clientWidth")
 
   # The texts that a field has no room to show whole, beside what the browser keeps of it for itself, in ems.

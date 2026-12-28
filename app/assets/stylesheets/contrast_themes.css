@@ -10,6 +10,7 @@
     .pager-number[aria-current],
     .arena-template[aria-current],
     .quick-search-option[aria-selected="true"],
+    .on-this-page-list a:target-current,
     .ts-wrapper .ts-dropdown .option.active,
     .indicator-chip :checked + .indicator-chip-face
   ) {

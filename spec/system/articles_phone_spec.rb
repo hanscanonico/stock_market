@@ -19,9 +19,9 @@ RSpec.describe "Guides on a phone", :js do
     emulate_width(320)
     visit "/articles/how-to-invest-in-stocks"
 
-    heights = page.evaluate_script("[...document.querySelectorAll('.article-toc-list a')].map(e => e.getBoundingClientRect().height)")
+    heights = page.evaluate_script("[...document.querySelectorAll('.article-toc a')].map(e => e.getBoundingClientRect().height)")
     expect(heights.min).to be >= 24
-    expect(find(".article-toc-list li:first-child a").evaluate_script("this.offsetWidth === this.parentElement.clientWidth")).to be(true)
+    expect(find(".article-toc li:first-child a").evaluate_script("this.offsetWidth === this.parentElement.clientWidth")).to be(true)
 
     table = find(".article-table-wrap")
     table.execute_script("this.focus()")

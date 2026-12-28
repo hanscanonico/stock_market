@@ -33,13 +33,15 @@
     <% end %>
 
     <% if body.table_of_contents? %>
-      <nav class="article-toc" aria-labelledby="article-toc-title">
-        <p id="article-toc-title" class="article-toc-title"><%= t("articles.show.toc") %></p>
-        <ol class="article-toc-list">
-          <% body.headings.each do |heading| %>
-            <li><a href="#<%= heading.id %>" data-turbo="false"><%= heading.text %></a></li>
-          <% end %>
-        </ol>
+      <nav class="on-this-page article-toc" aria-labelledby="on-this-page-title">
+        <div class="on-this-page-box">
+          <p id="on-this-page-title" class="on-this-page-title"><%= t("articles.show.toc") %></p>
+          <ol class="on-this-page-list">
+            <% body.headings.each do |heading| %>
+              <li><a href="#<%= heading.id %>" data-turbo="false"><%= heading.text %></a></li>
+            <% end %>
+          </ol>
+        </div>
       </nav>
     <% end %>
 
