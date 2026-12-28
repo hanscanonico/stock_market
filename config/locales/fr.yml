@@ -57,7 +57,7 @@ fr:
       description: "Gérez vos screeners enregistrés et vos e-mails quotidiens de nouveaux résultats."
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
-      description: "Commencez gratuitement, ou passez à Pro pour %{price} € par mois : alertes, scans, backtests et agents Alpha Arena illimités, avec un e-mail à chaque transaction de vos agents."
+      description: "Commencez gratuitement, essayez Pro 7 jours sans carte, ou passez à Pro pour %{price} € par mois : alertes, scans, backtests et agents Alpha Arena illimités."
     share_cards:
       site: "Les marchés, au cours du jour : alertes e-mail, graphiques, screener et backtests"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
@@ -851,6 +851,7 @@ fr:
     arena_follow_signup: "Créez un compte gratuit pour recevoir ces e-mails. Vous reviendrez à cette stratégie pour les activer."
     arena_backtest_signup: "Créez un compte gratuit pour lancer votre backtest. Votre stratégie vous attendra."
     subscription_signup: "Créez d'abord un compte gratuit. Vous pourrez vous abonner à Pro dès votre connexion."
+    pro_trial_signup: "Créez un compte gratuit : vos 7 jours de Pro commencent dès que vous vous connectez. Sans carte bancaire."
     arena_backtest_signup_only: "Créez un compte gratuit pour lancer votre backtest."
     arena_public_agent: "Mettre votre agent au classement public est une fonctionnalité Pro."
     arena_backtest_limit: "Vous avez utilisé vos backtests gratuits des dernières 24 heures. Avec Pro, ils sont illimités."
@@ -922,7 +923,7 @@ fr:
     registrations:
       new:
         title: "Créer un compte gratuit"
-        subtitle: "Avec des favoris, des alertes par e-mail et des screeners enregistrés"
+        subtitle: "Avec des favoris, des alertes par e-mail et des screeners enregistrés, et 7 jours d'essai gratuit de Pro"
         sign_up_button: "S'inscrire"
         have_account: "Vous avez déjà un compte ?"
         sign_in: "Se connecter"

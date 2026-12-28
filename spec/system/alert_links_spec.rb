@@ -45,7 +45,7 @@ RSpec.describe "Alerts at the levels that the index pages name" do
       click_link "Get an alert at 2,000 points"
       click_button "Try Pro free for 7 days"
 
-      expect(page).to have_text("Your Pro trial has started.")
+      expect(page).to have_text("Your free Pro trial is on until")
       expect(page).to have_field("Price to reach", with: "2000")
     end
 

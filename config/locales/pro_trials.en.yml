@@ -7,5 +7,5 @@ en:
     plan_after: "Your plan after the trial"
     account: "Your free Pro trial runs until %{date}. Then your account goes back to the Free plan, unless you subscribe. Nothing you created is deleted: alerts beyond its limit are paused."
     create:
-      started: "Your Pro trial has started. It ends on %{date}, and nothing will be charged."
+      running: "Your free Pro trial is on until %{date}. Nothing will be charged."
       unavailable: "The free Pro trial is for accounts that have never had one, nor a Pro subscription."

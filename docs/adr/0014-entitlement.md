@@ -50,6 +50,9 @@ places, and each quota in two (STO-20).
   reads the date, so the trial ends by itself when the time passes, with no job or webhook. Any subscription
   status ends it for good, so a subscription taken during the trial and canceled later doesn't bring it back.
   At its end nothing is deleted: the member is held to the free limits exactly as after a canceled subscription.
+  A visitor is offered it too, on the pricing page, and it starts as they sign in (`WantedProTrial`). The session keeps
+  the wish for an hour, and an account created meanwhile keeps it itself (`users.pro_trial_wanted`): the link that
+  confirms it may open in another browser, and a mail scanner that opens it must not start the seven days.
 - **Alerts beyond the free limit are paused once Pro ends**, however it ends: a trial, a subscription or an admin.
   `KeepToPlanJob` does it as soon as the plan changes, and once a day for the trials, which end without any change to the
   account. `PlanMailer` tells the member which ones. The oldest stay on, and the member can choose others.
