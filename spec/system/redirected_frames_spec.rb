@@ -24,7 +24,7 @@ RSpec.describe "A part of the page whose request is sent elsewhere", :js do
     expect(page).to have_css(".watchlist-toggle")
     page.execute_script("window.sameDocument = true")
     wait_for_chart
-    logout(:user)
+    forget_session
     frame_errors
     find(".watchlist-toggle").click
 
