@@ -92,6 +92,16 @@ RSpec.describe "Cookie consent", :js do
         expect(page.evaluate_script("document.querySelector('.cookie-banner').getBoundingClientRect().bottom < window.innerHeight")).to be(true)
         expect(footer_links_under_the_banner).to be_empty
       end
+
+      it "leaves five sixths of the screen to the page, with both answers on one line", :aggregate_failures do
+        [root_path, "/fr"].each do |path|
+          visit path
+          refuse, accept = all(".cookie-banner button").map(&:rect)
+
+          expect(find(".cookie-banner").rect.height).to be <= 844 / 6, path
+          expect(refuse).to have_attributes(y: accept.y, width: be_within(1).of(accept.width))
+        end
+      end
     end
 
     it "loads no analytics and tells the server nothing", :aggregate_failures do
