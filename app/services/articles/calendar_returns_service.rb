@@ -12,6 +12,8 @@ module Articles
 
     Row = Data.define(:year, :change, :ytd)
     Result = Data.define(:as_of, :series, :rows) do
+      def chart = Charts::Columns.new(rows.index_with { |row| [row.change] })
+
       def full_years
         rows.reject(&:ytd)
       end

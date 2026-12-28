@@ -66,6 +66,16 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
+  it "show the whole table of falls on a 360 px screen, with the longer dates of French" do
+    closes = [100, *[110] * 11, 120, *[84] * 11, 126]
+    seed_asset_values(create(:etf, symbol: "GLD"), closes.each_index.map { |i| Date.new(2018, 12, 31) >> i }) { |_date, i| { close: closes[i] } }
+    emulate_width(360)
+    visit "/fr/articles/or-vs-actions"
+
+    table = find(".below-high-chart ~ .article-table-wrap", text: "31 déc. 2019")
+    expect(table.evaluate_script("this.scrollWidth - this.clientWidth")).to eq(0)
+  end
+
   it "show the whole table of what followed each signal of an indicator on a 320 px screen", :aggregate_failures do
     { "^NDX" => "NASDAQ 100", "^FCHI" => "CAC 40 Index" }.each do |symbol, name|
       seed_crosses(create(:index, symbol: symbol, name: name))

@@ -51,7 +51,7 @@ RSpec.describe "Days of 1%, 2% or more" do
 
       expect(small_chart).to eq(
         label: "S&P 500: number of days of 2% or more in each year since 2022, the rises above the line and the falls below it",
-        legend: ["2026", "1 rise", "no falls"], scale: %w[2 1 0 1 2], names: [],
+        legend: ["2026", "1 rise", "no falls"], scale: %w[2 1 0 1 2], names: ["2025"],
         readings: [["2022", "1 rise", "2 falls"], ["2023", "2 rises", "1 fall"], ["2024", "no rises", "no falls"],
                    ["2025", "no rises", "no falls"], ["2026", "1 rise", "no falls"]]
       )

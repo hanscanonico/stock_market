@@ -36,7 +36,7 @@ module YearlyFallsHelper
       rows: years.map do |year, (change, fall)|
         [yearly_fall_label(index, year), article_percent(change), article_gap(fall)]
       end,
-      short_names: decade_names(years.keys) }
+      short_names: year_names(years.keys) }
   end
 
   # The asterisk is explained under the table.

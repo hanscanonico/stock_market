@@ -1,8 +1,13 @@
 # frozen_string_literal: true
 
 module ColumnChartsHelper
-  # What to read on each column: its name, then its figures as the table writes them.
+  MOST_YEARS_BY_FIVE = 30
+
+  # What to read on each column: its name, then its figures as the table writes them. A single figure needs no key: its
+  # text is the legend.
   def column_texts(series:, rows:)
+    return rows.map { |row| [row.join(" · ")] } unless series
+
     rows.map { |name, *figures| [name, *series.zip(figures).map { it.join(" ") }].join(" · ") }
   end
 
@@ -12,5 +17,8 @@ module ColumnChartsHelper
   # A column without a short name stays without one.
   def column_names(chart, short_names) = short_names.zip(chart.middles).select(&:first)
 
-  def decade_names(years) = years.map { |year| year if (year % 10).zero? }
+  def year_names(years)
+    step = years.size > MOST_YEARS_BY_FIVE ? 10 : 5
+    years.map { |year| year if (year % step).zero? }
+  end
 end

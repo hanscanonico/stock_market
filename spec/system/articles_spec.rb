@@ -277,6 +277,37 @@ RSpec.describe "Articles" do
     end
   end
 
+  context "with a gold fund that gains 20% in a year, then loses 30% and regains it in the next" do
+    before do
+      closes = [100, *[110] * 11, 120, *[84] * 11, 126, 113.4]
+      seed_asset_values(create(:etf, symbol: "GLD", name: "Gold fund"), closes.each_index.map { |i| Date.new(2018, 12, 31) >> i }) do |_date, i|
+        { close: closes[i] }
+      end
+    end
+
+    it "draws each year above the list of years, in both languages", :aggregate_failures do
+      visit article_path("gold-vs-stocks")
+
+      expect(small_chart).to eq(
+        label: "Gold fund: annual returns", legend: ["2021 (YTD) · −10.0%"], scale: ["−10%", "0%", "+10%", "+20%"], names: ["2020"],
+        readings: [["2019 · +20.0%"], ["2020 · +5.0%"], ["2021 (YTD) · −10.0%"]]
+      )
+
+      visit "/fr/articles/or-vs-actions"
+      expect(small_chart).to include(label: "Gold fund\u00A0: performances annuelles", legend: ["2021 (en cours) · −10,0 %"])
+    end
+
+    it "draws the falls above their table" do
+      visit article_path("gold-vs-stocks")
+      falls = small_chart(1)
+
+      expect(falls).to include(
+        label: "Gold fund: how far below its last high, month by month. Deepest: 30.0%, on Jan 31, 2020.", legend: ["a fall of 20%"],
+        readings: start_with("Jan 31, 2019 · at a high").and(end_with("Jan 31, 2021 · 10.0% below the high"))
+      )
+    end
+  end
+
   it "shows how long the S&P 500 took to double by decade of start, in both languages", :aggregate_failures do
     months = Array.new(24) { |i| Date.new(2018, 12, 1) >> i }
     index = create(:index, symbol: "^SP500TR", name: "S&P 500 with dividends reinvested")

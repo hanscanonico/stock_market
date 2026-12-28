@@ -45,7 +45,7 @@ fr:
     data:
       format:
         long_date: "%-d %B %Y"
-        short_date: "%-d %B %Y"
+        short_date: "%-d\u00A0%b %Y"
         compact_date: "%d/%m/%Y"
       years:
         one: "1 an"
@@ -59,6 +59,9 @@ fr:
         ytd: "(en cours)"
         summary: "En hausse %{positive} années sur %{total} complètes. Meilleure : %{best_year} (%{best}). Pire : %{worst_year} (%{worst})."
         caption_html: "%{name} : variation d'une clôture de fin d'année à la suivante, jusqu'au %{date}. La dernière année est en cours. Les années incomplètes dans notre historique sont omises."
+        chart:
+          title: "Performances annuelles"
+          label: "%{name} : performances annuelles"
       euro_returns:
         year: "Année"
         dollars: "En dollars"

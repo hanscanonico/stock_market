@@ -59,6 +59,9 @@ en:
         ytd: "(YTD)"
         summary: "Up in %{positive} of %{total} full years. Best: %{best_year} (%{best}). Worst: %{worst_year} (%{worst})."
         caption_html: "%{name}: change from one year-end close to the next, through %{date}. The latest year is year-to-date. Years with incomplete data in our history are left out."
+        chart:
+          title: "Annual returns"
+          label: "%{name}: annual returns"
       euro_returns:
         year: "Year"
         dollars: "In dollars"

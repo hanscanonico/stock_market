@@ -88,13 +88,13 @@ RSpec.describe "Worst fall of each year" do
     end
   end
 
-  it "draws the change of each year with its worst fall, and names the decades", :aggregate_failures, :js do
+  it "draws the change of each year with its worst fall, and names every fifth year", :aggregate_failures, :js do
     years = (1999..2025).index_with { |_year| [100] }
     seed("^GSPC", **years, 2009 => [100, 60, 80], 2010 => [80, 72, 120], 2026 => [130, 99, 105.6])
     accept_cookie_consent
     visit "/intra-year-declines"
 
-    expect(find(".small-chart-names").text.split).to eq(%w[2000 2010 2020])
+    expect(find(".small-chart-names").text.split).to eq(%w[2000 2005 2010 2015 2020 2025])
     find(".chart-reader-slider", visible: :all).send_keys(:right)
     expect(page).to have_css(".chart-reading", text: "2026* · year's change +5.6% · worst fall within the year −23.8%")
     find(".chart-reader-slider", visible: :all).send_keys(*([:left] * 16))

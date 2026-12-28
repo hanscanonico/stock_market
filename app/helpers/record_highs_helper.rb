@@ -19,7 +19,7 @@ module RecordHighsHelper
     { title: t("record_highs.chart.title"),
       label: t("record_highs.chart.label", name: index.name, from: counts.keys.first, most: most.first, year: year),
       texts: counts.map { |shown, (count)| [shown.to_s, t("record_highs.chart.records", count: count)] },
-      short_names: decade_names(counts.keys) }
+      short_names: year_names(counts.keys) }
   end
 
   def record_answer_text(index)
