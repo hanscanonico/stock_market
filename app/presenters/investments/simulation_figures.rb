@@ -9,6 +9,7 @@ module Investments
     # From here up, amounts are written without cents.
     WHOLE_FROM = 1_000
 
+    def once? = frequency == "once"
     def compared? = result[:comparison].present?
     def two_currencies? = compared? && asset.currency_or_usd != comparison_asset.currency_or_usd
     def starts_apart? = compared? && result[:start_date] != result[:comparison][:start_date]

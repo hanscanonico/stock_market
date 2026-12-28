@@ -62,6 +62,46 @@ RSpec.describe InvestmentSimulationHelper do
     end
   end
 
+  describe "the sentence of a single purchase" do
+    let(:other) { trade(create(:stock, symbol: "MSFT", currency: "USD"), 100.0, 100.0, 50.0) }
+
+    it "gives its day", :aggregate_failures do
+      expect(text(helper.simulation_outcome(simulate(stock, frequency: "once"))))
+        .to eq("$100 in AAPL from January 2, 2026 would have been worth $200 on March 2, 2026.")
+      expect(text(helper.simulation_outcome(simulate(stock, frequency: "once", end_date: ""))))
+        .to eq("$100 in AAPL since January 2, 2026 would be worth $200 today.")
+      expect(text(helper.simulation_outcome(simulate(stock, other, frequency: "once"))))
+        .to eq("$100 from January 2, 2026 to March 2, 2026 would have returned 100.0% in AAPL and −50.0% in MSFT.")
+      expect(text(helper.simulation_outcome(simulate(stock, other, frequency: "once", end_date: ""))))
+        .to eq("$100 since January 2, 2026 would have returned 100.0% in AAPL and −50.0% in MSFT.")
+    end
+
+    it "is written in French the French way", :aggregate_failures do
+      I18n.with_locale(:fr) do
+        expect(text(helper.simulation_outcome(simulate(stock, frequency: "once"))))
+          .to eq("Avec 100 $ sur AAPL dès le 2 janvier 2026, vous auriez eu 200 $ le 2 mars 2026.")
+        expect(text(helper.simulation_outcome(simulate(stock, frequency: "once", end_date: ""))))
+          .to eq("Avec 100 $ sur AAPL depuis le 2 janvier 2026, vous auriez 200 $ aujourd'hui.")
+        expect(text(helper.simulation_outcome(simulate(stock, other, frequency: "once"))))
+          .to eq("Avec 100 $ entre le 2 janvier 2026 et le 2 mars 2026, le rendement aurait été de 100,0 % sur AAPL et de −50,0 % sur MSFT.")
+      end
+    end
+  end
+
+  describe "#simulation_notes" do
+    let(:sp500) { trade(create(:index, symbol: "^GSPC", name: "S&P 500", currency: "USD"), 100.0, 100.0, 100.0) }
+    let(:cac40) { trade(create(:index, symbol: "^FCHI", name: "CAC 40", currency: "EUR"), 100.0, 100.0, 100.0) }
+    let(:dax) { trade(create(:index, symbol: "^GDAXI", name: "DAX 40", currency: "EUR"), 100.0, 100.0, 100.0) }
+
+    it "names the indexes that leave dividends out, and only them", :aggregate_failures do
+      expect(helper.simulation_notes(simulate(sp500)))
+        .to eq(["Dividends are left out for S&P 500, as in the index itself, so the amounts are lower than those of a fund that reinvests them."])
+      expect(helper.simulation_notes(simulate(cac40, sp500)).last).to start_with("Dividends are left out for CAC 40 and S&P 500, as in")
+      expect(helper.simulation_notes(simulate(cac40, dax)).sole).to start_with("Dividends are left out for CAC 40, as in")
+      expect(helper.simulation_notes(simulate(stock))).to be_empty
+    end
+  end
+
   describe "#simulation_rows" do
     it "leaves the outcome of one asset to the sentence above, and repeats it beside another", :aggregate_failures do
       expect(helper.simulation_rows(simulate(stock)).map(&:first))
@@ -79,6 +119,14 @@ RSpec.describe InvestmentSimulationHelper do
       rows = helper.simulation_rows(simulate(asset, amount: "200", end_date: "2026-01-02")).to_h
 
       expect(rows.values_at("Average price paid", "Price on January 2, 2026").flatten.map { text(it) }).to eq(["$494.99"] * 2)
+    end
+
+    it "gives a purchase that isn't repeated its price and its day", :aggregate_failures do
+      expect(helper.simulation_rows(simulate(stock, frequency: "once")).map(&:first)).to eq(["Quantity held", "Price paid", "Price on March 2, 2026"])
+
+      late = create(:stock, symbol: "LATE")
+      seed_asset_values(late, [Date.new(2026, 2, 2), Date.new(2026, 3, 2)]) { { close: 10.0 } }
+      expect(helper.simulation_rows(simulate(stock, late, frequency: "once")).first).to eq(["Bought on", ["January 2, 2026", "February 2, 2026"]])
     end
 
     it "gives the first purchase of each if one began later" do

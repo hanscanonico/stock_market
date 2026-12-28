@@ -85,6 +85,7 @@ class Asset < ApplicationRecord
 
   def rate? = category == "interest_rate"
   def traded_by_ticker? = %w[stock etf].include?(category)
+  def leaves_out_dividends? = category == "index" && Assets::Index::WITH_DIVIDENDS.exclude?(symbol)
 
   def traded_on_an_exchange? = traded_by_ticker? || category == "index"
 

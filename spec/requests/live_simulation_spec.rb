@@ -55,6 +55,18 @@ RSpec.describe "A simulation at the current price" do
     end
   end
 
+  it "follows a single purchase too", :aggregate_failures do
+    publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
+    simulate(frequency: "once")
+    expect(on_the_page["simulation_outcome"]).to start_with("$100 in AAPL since October 1, 2026 would be worth $220 today.")
+
+    publish(live_quote("AAPL", price: 150.0, previous_close: 200.0, at: 1.second.from_now))
+    expect(update(followed)).to eq(
+      "simulation_outcome" => "$100 in AAPL since October 1, 2026 would be worth $150 today. +$50 (+50.0%) on $100 invested",
+      "simulation_figures" => "Quantity held 1 Price paid $100.00 Price today $150.00 Live"
+    )
+  end
+
   it "marks its price for the colour of a change" do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate

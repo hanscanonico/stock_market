@@ -66,9 +66,9 @@ RSpec.describe Investments::SimulationPage do
       expect(["", "0", "-5", "abc", "1e400", "1000000001"].map { |typed| build_page(amount: typed).amount }).to all(be_nil)
     end
 
-    it "buys every month unless it is every year", :aggregate_failures do
-      expect(build_page(frequency: "yearly").frequency).to eq("yearly")
-      expect(build_page(frequency: "weekly").frequency).to eq("monthly")
+    it "buys every month unless it is once or every year", :aggregate_failures do
+      expect(%w[once yearly weekly].map { |typed| build_page(frequency: typed).frequency }).to eq(%w[once yearly monthly])
+      expect(%w[once yearly weekly].map { |typed| build_page(frequency: typed).once? }).to eq([true, false, false])
     end
 
     it "gives a date, or none for one that can't be read", :aggregate_failures do
@@ -93,11 +93,11 @@ RSpec.describe Investments::SimulationPage do
     %w[AAPL MSFT].each { |symbol| create(:stock, symbol: symbol) }
     asked = { asset_symbol: "AAPL", amount: "200", start_date: "2024-03-01" }
     same = [asked.merge(frequency: "monthly", comparison_asset_symbol: ""), asked.merge(amount: "200.0", end_date: Date.current.to_s)]
-    others = [asked.merge(amount: "300"), asked.merge(frequency: "yearly"), asked.merge(comparison_asset_symbol: "MSFT"),
+    others = [asked.merge(amount: "300"), asked.merge(frequency: "yearly"), asked.merge(frequency: "once"), asked.merge(comparison_asset_symbol: "MSFT"),
               asked.merge(asset_symbol: "MSFT"), asked.merge(start_date: "2024-03-02"), asked.merge(end_date: "2024-06-03")]
 
     expect(same.map { |params| build_page(**params).fingerprint }).to all(eq(build_page(**asked).fingerprint))
-    expect([asked, *others].map { |params| build_page(**params).fingerprint }.uniq.size).to eq(7)
+    expect([asked, *others].map { |params| build_page(**params).fingerprint }.uniq.size).to eq(8)
   end
 
   describe "#error" do

@@ -7,7 +7,7 @@ module Investments
     include CachedRead
 
     PARAMS = %i[asset_symbol comparison_asset_symbol amount frequency start_date end_date].freeze
-    FREQUENCIES = %w[monthly yearly].freeze
+    FREQUENCIES = %w[once monthly yearly].freeze
     MOST = 1_000_000_000
 
     # What the page opens on. Each of these also stands in for a parameter that an address leaves out.

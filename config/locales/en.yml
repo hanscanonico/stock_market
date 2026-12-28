@@ -42,7 +42,7 @@ en:
         unpriced: "%{name} (%{symbol}): prices are on their way."
     investment_simulation:
       title: "Dollar-Cost Averaging Calculator: Stocks, ETFs and Crypto"
-      description: "What would $200 a month in a stock, an ETF or Bitcoin have returned? Work it out from past closing prices, dividends reinvested, and compare two assets."
+      description: "What would $200 a month, or $1,000 at once, in a stock, an ETF or Bitcoin have returned? Work it out from past closing prices, and compare two assets."
     alerts:
       description: "Get an email when an asset reaches your price, or when an indicator such as RSI, MACD or a moving average meets your condition."
     screener:

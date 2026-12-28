@@ -5,6 +5,9 @@ module InvestmentSimulationHelper
   SIMULATION_YEARS = [1, 5, 10, 20].freeze
   OUTCOME_ROWS = %i[invested value gain return].freeze
   DETAIL_ROWS = %i[purchases quantity average_price price].freeze
+  # What a single purchase has in place of the rows of a plan.
+  SINGLE_ROWS = { start: :bought_on, average_price: :price_paid }.freeze
+  MONEY_ROWS = { invested: :total_invested, value: :final_value }.freeze
 
   def simulation_period_buttons
     safe_join(SIMULATION_YEARS.map do |years|
@@ -30,7 +33,16 @@ module InvestmentSimulationHelper
   # Each row's title, then its figure for every asset. One asset alone has its outcome above the chart.
   def simulation_rows(sim)
     rows = [(:start if sim.starts_apart?), *(OUTCOME_ROWS if sim.compared?), *DETAIL_ROWS].compact
+    rows = rows.excluding(:purchases).map { |row| SINGLE_ROWS.fetch(row, row) } if sim.once?
     rows.map { |row| [simulation_row_title(row, sim), sim.sides.map { |side| simulation_figure(row, side) }] }
+  end
+
+  # What the figures don't say by themselves.
+  def simulation_notes(sim)
+    indexes = sim.sides.map(&:asset).select(&:leaves_out_dividends?).map(&:common_name)
+    [(t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
+     (t("investment_simulations.notes.futures") if sim.futures?),
+     (t("investment_simulations.notes.index", names: indexes.to_sentence) if indexes.any?)].compact
   end
 
   def simulation_price(asset, value)
@@ -53,7 +65,7 @@ module InvestmentSimulationHelper
     side = sim.sides.first
     t("investment_simulations.outcome.#{simulation_tense(sim)}_html",
       plan: simulation_plan(sim, [side]), asset: simulation_asset_link(side.asset),
-      start: simulation_month(side.result[:start_date]), date: simulation_date(sim.ended_on),
+      start: simulation_moment(sim, side.result[:start_date]), date: simulation_date(sim.ended_on),
       value: simulation_money(side.result[:final_value], side.asset))
   end
 
@@ -62,12 +74,20 @@ module InvestmentSimulationHelper
     first, second = ranked = sim.ranked_sides
     t("investment_simulations.outcome.compared_#{simulation_tense(sim)}_html",
       plan: simulation_plan(sim, ranked),
-      start: simulation_month(ranked.map { it.result[:start_date] }.min), end: simulation_month(sim.ended_on),
+      start: simulation_moment(sim, ranked.map { it.result[:start_date] }.min),
+      end: simulation_moment(sim, sim.ended_on),
       first: simulation_asset_link(first.asset), best: simulation_return(first),
       second: simulation_asset_link(second.asset), other: simulation_return(second))
   end
 
   def simulation_tense(sim) = sim.ended_on ? "past" : "today"
+
+  # A plan is told by its months, a single purchase by its day.
+  def simulation_moment(sim, date)
+    return simulation_month(date) unless sim.once? && date
+
+    t("investment_simulations.outcome.day", date: simulation_date(date))
+  end
 
   # "$200 a month", or "$200 or €200 a month" for two currencies.
   def simulation_plan(sim, sides)
@@ -86,13 +106,13 @@ module InvestmentSimulationHelper
     result = side.result
     case row
     when :start then simulation_month(result[:start_date])
-    when :invested then simulation_money(result[:total_invested], side.asset)
-    when :value then simulation_money(result[:final_value], side.asset)
+    when :bought_on then simulation_date(result[:start_date])
+    when *MONEY_ROWS.keys then simulation_money(result[MONEY_ROWS[row]], side.asset)
     when :gain then simulation_change(result[:gain_loss], simulation_signed_money(result[:gain_loss], side.asset))
     when :return then simulation_change(result[:gain_loss_percent], article_percent(result[:gain_loss_percent]))
     when :purchases then article_number(result[:investment_count], precision: 0)
     when :quantity then simulation_quantity(result[:total_shares])
-    when :average_price then simulation_price(side.asset, result[:average_price])
+    when :average_price, :price_paid then simulation_price(side.asset, result[:average_price])
     when :price then render("investment_simulations/price", side: side)
     end
   end

@@ -80,6 +80,34 @@ RSpec.describe Investments::SimulationCalculatorService do
       end
     end
 
+    context "with a single purchase" do
+      def invest_once(from, to) = described_class.call(asset: stock, amount: amount, start_date: from, end_date: to, frequency: :once)
+
+      before do
+        create(:stock_value, asset: stock, date: Date.new(2023, 3, 3), close: 50.0)
+        create(:stock_value, asset: stock, date: Date.new(2023, 3, 6), close: 40.0)
+        create(:stock_value, asset: stock, date: Date.new(2026, 3, 6), close: 200.0)
+      end
+
+      it "buys once, however long it is held", :aggregate_failures do
+        result = invest_once(Date.new(2023, 3, 6), Date.new(2026, 3, 9))
+
+        expect(result).to include(investment_count: 1, total_invested: 100.0, total_shares: 2.5, final_value: 500.0, gain_loss_percent: 400.0,
+                                  average_price: 40.0, start_date: Date.new(2023, 3, 6))
+        expect(result[:chart_data][:labels]).to eq(%w[2023-03-06 2026-03-06])
+        expect(result[:chart_data][:datasets].pluck(:data)).to eq([[100.0, 100.0], [100.0, 500.0]])
+      end
+
+      it "buys at the close before a weekend, and at the first price of an asset that had none yet", :aggregate_failures do
+        expect(invest_once(Date.new(2023, 3, 4), Date.new(2026, 3, 9))).to include(average_price: 50.0, start_date: Date.new(2023, 3, 4))
+        expect(invest_once(Date.new(2001, 1, 1), Date.new(2026, 3, 9))).to include(average_price: 50.0, start_date: Date.new(2023, 3, 3))
+      end
+
+      it "has no result before the first price" do
+        expect(invest_once(Date.new(2001, 1, 1), Date.new(2002, 1, 1))).to be_nil
+      end
+    end
+
     context "with a yearly purchase dated before the first bar" do
       before do
         create(:stock_value, asset: stock, date: Date.new(2023, 3, 1), close: 50.0)

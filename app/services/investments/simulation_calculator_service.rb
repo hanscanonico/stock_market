@@ -6,6 +6,7 @@ module Investments
     include ChartDatasetHelper
 
     Purchase = Data.define(:date, :shares)
+    MONTHS_APART = { monthly: 1, yearly: 12 }.freeze
 
     # +current_price+ values a simulation that runs up to today, in place of its last close. +bars+ are those up to
     # the end date, oldest first, from a caller that has them.
@@ -42,18 +43,15 @@ module Investments
         purchases.any?
     end
 
-    def monthly?
-      @frequency == :monthly
-    end
-
     def total_invested
       @total_invested ||= @amount * investment_count
     end
 
     def investment_dates
       return to_enum(:investment_dates) unless block_given?
+      return yield(only_date) if @frequency == :once
 
-      months = monthly? ? 1 : 12
+      months = MONTHS_APART.fetch(@frequency)
       (periods_before_prices(months)..).each do |period|
         # From the start, not the previous date, so a day a short month clamped comes back.
         date = @start_date >> (period * months)
@@ -62,6 +60,9 @@ module Investments
         yield date
       end
     end
+
+    # A single purchase asked for before the first price is made at that one.
+    def only_date = [@start_date, bars.first&.date].compact.max
 
     # A start centuries before the first price would otherwise try every month in between.
     def periods_before_prices(months)

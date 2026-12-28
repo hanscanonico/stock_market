@@ -1,6 +1,6 @@
 en:
   investment_simulations:
-    title: "What would regular investing have returned?"
+    title: "What would an investment have returned?"
     intro_html: "Every purchase is made at a past closing price. Dividends of stocks and ETFs are reinvested, fees and taxes are left out. %{guide}"
     guide: "How dollar-cost averaging works"
     form:
@@ -11,6 +11,7 @@ en:
       none: "None"
       amount: "Amount"
       frequency: "How often"
+      once: "Once"
       monthly: "Every month"
       yearly: "Every year"
       start_date: "From"
@@ -33,9 +34,11 @@ en:
       start_in_future: "The start date can't be in the future."
       no_data: "We have no prices for this asset in this period. Try other dates or another asset."
     outcome:
+      once: "%{amount}"
       monthly: "%{amount} a month"
       yearly: "%{amount} a year"
       either: " or "
+      day: "%{date}"
       today_html: "%{plan} in %{asset} since %{start} would be worth %{value} today."
       past_html: "%{plan} in %{asset} from %{start} would have been worth %{value} on %{date}."
       gain_html: "%{gain} (%{return}) on %{invested} invested"
@@ -49,6 +52,7 @@ en:
     figures:
       table: "The two investments side by side"
       start: "First purchase"
+      bought_on: "Bought on"
       invested: "Invested"
       value_today: "Worth today"
       value_past: "Worth on %{date}"
@@ -57,6 +61,7 @@ en:
       purchases: "Purchases"
       quantity: "Quantity held"
       average_price: "Average price paid"
+      price_paid: "Price paid"
       price_today: "Price today"
       price_past: "Price on %{date}"
     notes:
@@ -64,4 +69,5 @@ en:
       second_refused: "To compare, choose a second asset from the list, different from the first."
       two_currencies: "These two results are in different currencies. Each return is in its asset's own currency and leaves out exchange-rate changes."
       futures: "Commodity prices here are those of futures contracts, which expire. To stay invested, a holder replaces each contract with the next one, at another price, and can end up with more or less than this result, sometimes by a lot."
+      index: "Dividends are left out for %{names}, as in the index itself, so the amounts are lower than those of a fund that reinvests them."
     more: "More on investing the same amount every month"

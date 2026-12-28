@@ -1,23 +1,22 @@
 # frozen_string_literal: true
 
 module Assistant
-  class RunSimulation < Tool
+  class SimulateInvestment < Tool
     include Dates
 
-    tool_name "run_simulation"
-    title "Simulate a regular investment"
-    description "What investing the same amount each month or year in one asset would have become, between two " \
-                "dates, next to a second asset if asked. The amount is in the currency of each asset. Dividends of " \
-                "stocks and ETFs count as reinvested. Fees and taxes are left out."
+    tool_name "simulate_investment"
+    title "What an investment would be worth"
+    description "What money put in one asset on a past date would be worth today, or on a later date: invested once, " \
+                "or the same amount each month or year. Next to a second asset if asked. The amount is in the " \
+                "currency of each asset. Dividends of stocks and ETFs count as reinvested. Fees and taxes are left out."
     takes({ symbol: SYMBOL, amount: { type: "number", exclusiveMinimum: 0, description: "Invested each time" },
-            frequency: { type: "string", enum: Investments::SimulationPage::FREQUENCIES,
-                         description: "Monthly unless given" },
-            from: { **DATE, description: "Ten years before the end unless given" },
+            frequency: { type: "string", enum: Investments::SimulationPage::FREQUENCIES },
+            from: { **DATE, description: "Of the first purchase. Ten years before the end unless given" },
             to: { **DATE, description: "Today unless given" },
-            compare_with: SYMBOL }, required: %w[symbol amount])
+            compare_with: SYMBOL }, required: %w[symbol amount frequency])
     annotations(**READS)
 
-    def answer(symbol:, amount:, frequency: "monthly", from: nil, to: nil, compare_with: nil)
+    def answer(symbol:, amount:, frequency:, from: nil, to: nil, compare_with: nil)
       asked = { asset_symbol: asset_named(symbol).symbol, amount: amount, frequency: frequency,
                 comparison_asset_symbol: (asset_named(compare_with).symbol if compare_with),
                 start_date: (date(from).iso8601 if from), end_date: (date(to).iso8601 if to) }
@@ -26,12 +25,14 @@ module Assistant
 
       { amount: amount, frequency: simulation.frequency, from: simulation.start_date, to: simulation.end_date,
         results: simulation.ranked_sides.map { |side| row(side, simulation.end_date) },
-        note: (without_second(simulation) if compare_with) }.compact
+        note: notes_on(simulation).join(" ").presence }.compact
     end
 
     private
 
     # In the words of the page.
+    def notes_on(simulation) = [without_second(simulation), *helpers.simulation_notes(simulation)].compact
+
     def without_second(simulation)
       return I18n.t("investment_simulations.notes.second_refused") if simulation.second_refused?
 
@@ -44,7 +45,8 @@ module Assistant
       AssetFacts.identity(side.asset).merge(
         first_purchase: result[:start_date], purchases: result[:investment_count],
         total_invested: rounded(result[:total_invested]), final_value: rounded(result[:final_value]),
-        gain_percent: rounded(result[:gain_loss_percent]), price: AssetFacts.figure(result[:final_price]),
+        gain_percent: rounded(result[:gain_loss_percent]),
+        average_price_paid: AssetFacts.figure(result[:average_price]), price: AssetFacts.figure(result[:final_price]),
         as_of: side.live&.quoted? ? side.live.local_time.iso8601 : last_close_date(side.asset, last_day)
       )
     end
