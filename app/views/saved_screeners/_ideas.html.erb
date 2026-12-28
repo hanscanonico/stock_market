@@ -1,0 +1,3 @@
+<%# locals: (ideas:, focused: false) %>
+<%= tag.p t("saved_screeners.index.empty"), class: ("alert-gone" if focused), tabindex: (-1 if focused), autofocus: focused %>
+<ul class="stock-alert-list grid grid-2" role="list"><%= render partial: "saved_screeners/idea", collection: ideas %></ul>

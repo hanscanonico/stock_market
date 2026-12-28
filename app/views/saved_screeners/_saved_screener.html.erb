@@ -1,52 +1,38 @@
-<div id="<%= dom_id(saved_screener) %>" class="alert-row">
-  <div class="alert-row-left">
-    <span class="font-semibold"><%= saved_screener.name %></span>
-    <% if saved_screener.notify? %>
-      <span class="badge badge-warning"><%= t("saved_screeners.daily_email_badge") %></span>
-    <% end %>
-    <span class="badge"><%= category_display_name(saved_screener.category) %></span>
-    <span class="alert-condition text-sm"><%= alert_condition_summary(saved_screener) %></span>
-    <% if saved_screener.last_run_at %>
-      <span class="text-xs text-muted">
-        <%= t("saved_screeners.last_run", time: time_ago_in_words(saved_screener.last_run_at), count: saved_screener.last_match_count.to_i) %>
-      </span>
-    <% end %>
-  </div>
+<%# locals: (saved_screener:, pressed: nil) %>
+<div id="<%= dom_id(saved_screener) %>" class="alert-row saved-screen">
+  <h2><%= saved_screener.name %></h2>
+  <p class="alert-condition"><%= saved_screener_condition(saved_screener) %></p>
+  <div class="alert-facts"><%= saved_screener_last_run(saved_screener) %></div>
+  <div class="alert-actions">
+    <div class="alert-state">
+      <% unless saved_screener.active? %>
+        <span class="badge badge-info"><%= t("saved_screeners.status.paused") %></span>
+      <% end %>
+      <% if saved_screener.notify? && can?(:notify_saved_screener, :asset) %>
+        <span><%= t("saved_screeners.daily_email") %></span>
+      <% end %>
+    </div>
 
-  <div class="alert-row-right flex items-center gap-3">
+    <%= link_to words_on(saved_screener.name, t("saved_screeners.actions.run_now")), saved_screener_run_path(saved_screener), class: "btn btn-secondary btn-sm" %>
+
+    <%= button_to saved_screener_path(saved_screener), method: :patch, params: { saved_screener: { active: !saved_screener.active } },
+                                                       class: "btn btn-secondary btn-sm", data: { turbo_stream: "" }, autofocus: pressed == :active do %>
+      <%= words_on(saved_screener.name, t("saved_screeners.actions.#{saved_screener.active? ? 'pause' : 'resume'}")) %>
+    <% end %>
+
     <% if can?(:notify_saved_screener, :asset) %>
-      <%= button_to saved_screener_path(saved_screener), method: :patch,
-                                                         params: { saved_screener: { notify: !saved_screener.notify } },
-                                                         class: "btn btn-outline btn-sm", data: { turbo_stream: "" },
-                                                         autofocus: local_assigns[:pressed] == :notify do %>
-        <%= saved_screener.notify? ? t("saved_screeners.actions.disable_email") : t("saved_screeners.actions.enable_email") %>
+      <%= button_to saved_screener_path(saved_screener), method: :patch, params: { saved_screener: { notify: !saved_screener.notify } },
+                                                         class: "btn btn-secondary btn-sm", data: { turbo_stream: "" }, autofocus: pressed == :notify do %>
+        <%= words_on(saved_screener.name, t("saved_screeners.actions.#{saved_screener.notify? ? 'disable' : 'enable'}_email")) %>
       <% end %>
     <% else %>
-      <%= paywall_link_to t("saved_screeners.notify_pro_gate"),
-                          class: "text-accent text-sm",
-                          data: { turbo_frame: "_top",
-                                  controller: "analytics",
-                                  action: "analytics#track",
-                                  analytics_event_value: "saved_screener_notify_gate_clicked" } %>
+      <%= paywall_link_to words_on(saved_screener.name, t("saved_screeners.notify_pro_gate")),
+                          class: "btn btn-secondary btn-sm",
+                          data: { controller: "analytics", action: "analytics#track", analytics_event_value: "saved_screener_notify_gate_clicked" } %>
     <% end %>
 
-    <span class="badge <%= saved_screener.active? ? "badge-success" : "badge-info" %>">
-      <%= saved_screener.active? ? t("saved_screeners.status.active") : t("saved_screeners.status.paused") %>
-    </span>
-
-    <%= button_to saved_screener_path(saved_screener), method: :patch,
-                                                       params: { saved_screener: { active: !saved_screener.active } },
-                                                       class: "btn btn-outline btn-sm", data: { turbo_stream: "" },
-                                                       autofocus: local_assigns[:pressed] == :active do %>
-      <%= saved_screener.active? ? t("saved_screeners.actions.pause") : t("saved_screeners.actions.resume") %>
-    <% end %>
-
-    <%= link_to t("saved_screeners.actions.run_now"), saved_screener_run_path(saved_screener),
-                class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
-
-    <%= button_to saved_screener_path(saved_screener), method: :delete, class: "btn btn-outline btn-sm btn-danger",
-                                                       data: { turbo_confirm: t("saved_screeners.actions.confirm_delete"), turbo_stream: "" } do %>
-      <%= t("saved_screeners.actions.delete") %>
-    <% end %>
+    <%= button_to words_on(saved_screener.name, t("saved_screeners.actions.delete")), saved_screener_path(saved_screener),
+                  method: :delete, class: "btn btn-secondary btn-sm",
+                  data: { turbo_confirm: t("saved_screeners.actions.confirm_delete"), turbo_stream: "" } %>
   </div>
 </div>

@@ -6,6 +6,7 @@ class SavedScreenersController < ApplicationController
 
   def index
     @pagy, @saved_screeners = pagy(current_user.saved_screeners.order(created_at: :desc))
+    @ideas = SavedScreeners::Idea.all if @saved_screeners.empty?
   end
 
   def create
@@ -38,6 +39,7 @@ class SavedScreenersController < ApplicationController
     end
 
     @remaining = current_user.saved_screeners.exists?
+    @ideas = SavedScreeners::Idea.all unless @remaining
 
     respond_to do |format|
       format.turbo_stream

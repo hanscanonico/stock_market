@@ -13,10 +13,8 @@ module AlertLinksHelper
   # Without an alert left, the form offers the free trial of Pro.
   def alert_form_open? = pro_trial_offered? || alert_left?
 
-  # The same words on each example: its condition tells them apart for those who hear the page.
   def stock_alert_link(example)
-    condition = tag.span(", #{t("stock_alerts.examples.#{example.key}.title")}", class: "visually-hidden")
-    text = safe_join([t("stock_alerts.set"), condition])
+    text = words_on(t("stock_alerts.examples.#{example.key}.title"), t("stock_alerts.set"))
     alert_link(text, new_indicator_alert_path(example.prefill), class: "btn btn-outline btn-sm")
   end
 

@@ -5,19 +5,16 @@
     <h1><%= t("saved_screeners.index.title") %></h1>
     <%= link_to t("saved_screeners.index.new_screen"), screeners_path, class: "btn btn-primary btn-sm" %>
   </div>
-
-  <% unless can?(:notify_saved_screener, :asset) %>
-    <div class="mb-4">
-      <%= render "shared/gate_notice", type: :upgrade, message: t("gates.saved_screener_notify") %>
-    </div>
-  <% end %>
+  <p class="text-muted text-sm"><%= t("saved_screeners.index.how") %></p>
 
   <% if @saved_screeners.empty? %>
-    <p class="text-muted"><%= t("saved_screeners.index.empty") %></p>
+    <%= render "ideas", ideas: @ideas %>
   <% else %>
-    <div id="saved_screeners">
-      <%= render @saved_screeners %>
-    </div>
+    <div class="alert-list" id="saved_screeners"><%= render @saved_screeners %></div>
     <%= render "shared/pager", pagy: @pagy %>
+  <% end %>
+
+  <% unless can?(:notify_saved_screener, :asset) %>
+    <div class="mt-6"><%= render "shared/gate_notice", type: :upgrade, message: t("gates.saved_screener_notify") %></div>
   <% end %>
 </div>

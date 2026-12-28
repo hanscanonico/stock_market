@@ -1,0 +1,7 @@
+<%# locals: (matches:, hidden_count:) %>
+<% matches.each do |match| %>
+  <%= link_to match.symbol, instrument_path(match.symbol), title: match.name, class: "stock-alert-symbol" %>
+<% end %>
+<% if hidden_count.positive? %>
+  <span class="text-muted"><%= t("stock_alerts.more", count: hidden_count) %></span>
+<% end %>

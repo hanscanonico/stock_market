@@ -1288,7 +1288,8 @@ en:
     index:
       title: "Saved screens"
       new_screen: "New screen"
-      empty: "You haven't saved any screens yet. Configure one in the screener and save it."
+      how: "Each one runs again every day, on the last closes, unless you pause it."
+      empty: "You have no saved screen. Here are two to start from. Once saved, they scan European stocks too."
     form:
       name_placeholder: "Name this screen"
       save: "Save this screen"
@@ -1296,15 +1297,29 @@ en:
       saved_hint: "This screen is saved and runs every day. Rename or delete it here."
       free_hint: "Saved screens run every day. Upgrade to Pro to get new matches by email."
       quota_reached: "You've reached the limit of %{limit} saved screens. Delete one to save another."
-    daily_email_badge: "Daily email"
+    ideas:
+      oversold: "Oversold stocks"
+      overbought: "Overbought stocks"
+      list: "See the list"
+    found:
+      zero: "No US stock at the last close."
+      one: "%{count} US stock at the last close:"
+      other: "%{count} US stocks at the last close:"
+    all_assets: "All assets"
+    daily_email: "New matches by email, once a day"
     notify_pro_gate: "Email me new matches — Pro"
-    last_run: "last run %{time} ago · %{count} matches"
+    never_run:
+      expected: "Not run yet. The first run is within a day."
+      waiting: "Not run yet"
+    last_run:
+      zero: "No match on the last run, %{time} ago"
+      one: "%{count} match on the last run, %{time} ago"
+      other: "%{count} matches on the last run, %{time} ago"
     status:
-      active: "Active"
       paused: "Paused"
     actions:
-      enable_email: "Enable daily email"
-      disable_email: "Turn off daily email"
+      enable_email: "Email me new matches"
+      disable_email: "Stop the emails"
       pause: "Pause"
       resume: "Resume"
       run_now: "Run now"

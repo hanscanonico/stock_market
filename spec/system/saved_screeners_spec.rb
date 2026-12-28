@@ -15,7 +15,7 @@ RSpec.describe "Saved Screeners", :js do
   end
 
   describe "saving a screen from the results panel" do
-    it "creates the screen and lists it with the daily-email badge" do
+    it "creates the screen and lists it with its daily email" do
       visit screeners_path
 
       select I18n.t("assets.show.rsi.title"), from: "indicator_kind"
@@ -30,7 +30,7 @@ RSpec.describe "Saved Screeners", :js do
 
       expect(page).to have_current_path(saved_screeners_path)
       expect(page).to have_text("Momentum watch")
-      expect(page).to have_css(".badge-warning", text: /#{I18n.t('saved_screeners.daily_email_badge')}/i)
+      expect(page).to have_text("RSI (14) is above 1 · All assets").and have_text("New matches by email, once a day")
     end
   end
 
@@ -60,7 +60,7 @@ RSpec.describe "Saved Screeners", :js do
       fill_in "saved_screener[name]", with: "Momentum in my list"
       click_button I18n.t("saved_screeners.form.save")
 
-      expect(page).to have_css(".alert-row .badge", text: /#{I18n.t('categories.watchlist')}/i)
+      expect(page).to have_css(".saved-screen", text: "· My watchlist")
       expect(SavedScreener.sole.category).to eq("watchlist")
     end
   end
@@ -114,10 +114,9 @@ RSpec.describe "Saved Screeners", :js do
     it "toggles the email and active state, then deletes", :aggregate_failures do
       visit saved_screeners_path
 
-      expect(page).to have_css(".badge-warning", text: /#{I18n.t('saved_screeners.daily_email_badge')}/i)
-      click_button I18n.t("saved_screeners.actions.disable_email")
-      expect(page).to have_button(I18n.t("saved_screeners.actions.enable_email"))
-      expect(page).to have_no_css(".badge-warning", text: /#{I18n.t('saved_screeners.daily_email_badge')}/i)
+      expect(page).to have_text("New matches by email, once a day").and have_no_css(".badge-info")
+      click_button "Stop the emails"
+      expect(page).to have_button("Email me new matches").and have_no_text("New matches by email, once a day")
 
       click_button I18n.t("saved_screeners.actions.pause")
       expect(page).to have_css(".badge-info", text: /#{I18n.t('saved_screeners.status.paused')}/i)
@@ -144,6 +143,7 @@ RSpec.describe "Saved Screeners", :js do
 
       accept_confirm { within("#saved_screener_#{other.id}") { find_button("Delete").send_keys(:enter) } }
       expect(page).to have_css("p:focus", text: I18n.t("saved_screeners.index.empty"))
+      expect(page).to have_button("Save this screen", count: 2)
     end
   end
 
