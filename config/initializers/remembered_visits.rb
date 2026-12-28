@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
-# In place of Devise's extend_remember_period, which renews its cookie only as a session starts, though many browsers
-# keep one for months, and also for the requests that an open page makes on its own.
+# In place of Devise's extend_remember_period. That one takes the requests of an open page for visits, and misses those
+# of a browser that keeps its session for months.
 Warden::Manager.after_set_user(scope: :user) do |user, warden, _options|
   browser = Devise::Hooks::Proxy.new(warden)
   visit = !warden.env["devise.skip_trackable"]

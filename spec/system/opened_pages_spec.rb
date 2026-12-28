@@ -98,7 +98,7 @@ RSpec.describe "A page opened from another", :js do
     find(".navbar-dropdown-trigger").click
     wait_for_turbo { click_button "Sign out" }
 
-    expect(page).to have_css("#announcements", exact_text: "Signed out successfully. #{page.title}")
+    expect(page).to have_css("#announcements", exact_text: "You are signed out in every browser. #{page.title}")
     expect(heard.size).to eq(1)
   end
 

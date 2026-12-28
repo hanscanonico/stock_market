@@ -175,6 +175,14 @@ RSpec.describe User do
     end
   end
 
+  describe "#authenticatable_salt" do
+    it "is Devise's own until the first sign-out, so the sessions of before go on" do
+      member = build_stubbed(:user)
+
+      expect(member.authenticatable_salt).to eq(member.encrypted_password[0, 29])
+    end
+  end
+
   describe "watchlist" do
     it { is_expected.to have_many(:watchlist_items).dependent(:destroy) }
   end
