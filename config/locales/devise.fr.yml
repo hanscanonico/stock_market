@@ -30,23 +30,24 @@ fr:
         not_you: "Si vous n'avez rien demandé, ignorez cet e-mail\_: rien ne change tant que le lien n'est pas utilisé."
       password_change:
         subject: "Votre mot de passe a changé"
-        intro: "Un nouveau mot de passe a été enregistré pour le compte VantageLedger de %{email}. Toute autre personne connectée à ce compte est déconnectée."
-        not_you: "Si ce n'est pas vous, reprenez le compte maintenant :"
+        intro: "Un nouveau mot de passe a été enregistré pour le compte VantageLedger de %{email}."
+        not_you: "Si ce n'est pas vous, reprenez le compte maintenant\_:"
       email_changed:
         subject: "Votre adresse e-mail va changer"
         intro: "Une personne connectée à votre compte VantageLedger a demandé à utiliser %{new_email} à la place de %{email}. Le changement se fait dès que le lien envoyé à la nouvelle adresse est ouvert."
-        not_you: "Si ce n'est pas vous, annulez-le maintenant, ce qui déconnecte aussi tout le monde :"
+        not_you: "Si ce n'est pas vous, annulez-le maintenant\_:"
       google_connected:
         subject: "Votre compte est connecté à Google"
         intro: "Le compte VantageLedger de %{email} s'ouvre maintenant avec le compte Google %{google_email}, et non plus avec un mot de passe."
-        not_you: "Si ce n'est pas vous, déconnectez Google maintenant, ce qui déconnecte aussi tout le monde :"
+        not_you: "Si ce n'est pas vous, déconnectez Google maintenant\_:"
       assistant_connected:
         subject: "Un assistant peut maintenant utiliser votre compte"
         intro: "« %{name} » peut maintenant agir pour vous dans le compte VantageLedger de %{email}."
-        assistants: "Voir vos assistants, et en arrêter un"
-        not_you: "Si ce n'est pas vous, arrêtez-le sur cette page, puis déconnectez tout le monde :"
+        not_you: "Si ce n'est pas vous, reprenez le compte maintenant\_:"
       not_you:
         new_password: "choisir un nouveau mot de passe"
+        assistants: "Un nouveau mot de passe déconnecte tous les navigateurs, mais aucun assistant IA. Arrêtez ceux que vous ne connaissez pas\_:"
+        see_assistants: "voir vos assistants"
         contact_html: "Si vous ne pouvez plus vous connecter, écrivez à %{email}."
       unlock_instructions:
         subject: "Débloquez votre compte"

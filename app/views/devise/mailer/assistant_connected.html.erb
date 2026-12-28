@@ -1,3 +1,2 @@
 <p><%= t(".intro", email: @resource.email, name: @name) %></p>
-<p><%= link_to t(".assistants"), users_access_tokens_url %></p>
 <%= render "devise/mailer/not_you", not_you: t(".not_you") %>

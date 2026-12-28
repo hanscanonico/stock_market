@@ -9,6 +9,7 @@ class AccountEmailJob < EmailDeliveryJob
   queue_as :notifications
   queue_with_priority(-1)
   self.log_arguments = false
+  self.enqueue_after_transaction_commit = true
 
   def self.seal
     key = Rails.application.key_generator.generate_key("account emails", ActiveSupport::MessageEncryptor.key_len)

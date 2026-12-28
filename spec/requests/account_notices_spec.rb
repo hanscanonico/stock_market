@@ -31,10 +31,11 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
   end
 
   context "with a new password" do
-    it "go to the account's address, with the way to choose another one", :aggregate_failures do
+    it "go to the account's address, with the way to choose another one and what that leaves open", :aggregate_failures do
       sign_in user
       change_account(password: "another-pass-1")
-      expect(links).to eq(["http://example.com/users/password/new", "mailto:support@vantage-ledger.com"])
+      expect(links).to eq(%w[http://example.com/users/password/new http://example.com/users/access_tokens
+                             mailto:support@vantage-ledger.com])
 
       expect(sent).to contain_exactly(["me@example.com", "Your password was changed", a_string_including("If it wasn't you")])
     end
@@ -48,11 +49,30 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
       expect(sent.map(&:second)).to eq(["Your password was changed"])
     end
 
+    it "leave the link that confirms a new account as it was", :aggregate_failures do
+      newcomer = create(:user, :unconfirmed)
+      confirmation = newcomer.confirmation_token
+      choose_password(newcomer.send_reset_password_instructions)
+
+      expect(newcomer.reload).to be_valid_password("another-pass-1")
+      expect(newcomer.confirmation_token).to eq(confirmation)
+    end
+
     it "are not sent for one that was refused, nor for a new account", :aggregate_failures do
       sign_in user
       change_account(password: "another-pass-1", current_password: "wrong")
 
       expect(response).to have_http_status(:unprocessable_content)
+      expect(sent).to be_empty
+    end
+
+    it "are not sent for one that wasn't saved in the end" do
+      member = user
+      User.transaction do
+        member.update!(password: "another-pass-1")
+        raise ActiveRecord::Rollback
+      end
+
       expect(sent).to be_empty
     end
   end
@@ -88,6 +108,13 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
       end
     end
 
+    it "leave alone a change that waits while nobody chooses a password" do
+      change_account(email: "new@example.com")
+      user.reload.update!(locale: "fr")
+
+      expect(user.reload.unconfirmed_email).to eq("new@example.com")
+    end
+
     it "leave alone a change asked for with the new password, also for the second time" do
       change_account(email: "new@example.com")
       change_account(email: "new@example.com", password: "another-pass-1")
@@ -118,11 +145,12 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
       expect(sent).to be_empty
     end
 
-    it "are not sent for an address nobody had confirmed yet" do
-      user.update!(email: "someone@example.com", confirmed_at: nil)
+    it "are not sent for an address nobody had confirmed yet", :aggregate_failures do
+      unconfirmed = create(:user, :unconfirmed, email: "someone@example.com")
       sent
       continue_with_google
 
+      expect(unconfirmed.reload).to be_google_connected
       expect(sent).to be_empty
     end
 
@@ -138,9 +166,8 @@ RSpec.describe "The emails that say how an account can be opened has changed" do
   context "with an AI assistant", :assistant_sign_in do
     before { sign_in user }
 
-    it "name a new access token, and lead to the page that stops it", :aggregate_failures do
+    it "name a new access token" do
       post users_access_tokens_path, params: { access_token: { name: "My laptop" } }
-      expect(links.first).to eq("http://example.com/users/access_tokens")
 
       expect(sent).to contain_exactly(["me@example.com", "An assistant can now use your account", a_string_including("“My laptop”")])
     end
