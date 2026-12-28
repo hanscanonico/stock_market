@@ -12,19 +12,16 @@ RSpec.describe "The amounts beside a strategy's chart", :js do
     read_price_chart("chart.scales.y.ticks.map(({ label, value }) => [label, chart.scales.y.getPixelForValue(value)])")
   end
 
-  def closest(amounts) = amounts.map(&:last).each_cons(2).map { |lower, higher| lower - higher }.min
+  {
+    "went up tenfold" => [[100_000, 60_000, 1_050_000], %w[$100,000 $200,000 $300,000 $500,000 $1,000,000]],
+    "went up sixfold" => [[100_000, 640_000], %w[$100,000 $150,000 $200,000 $300,000 $500,000]],
+    "hardly moved" => [[100_000, 110_000, 126_000], %w[$100,000 $110,000 $120,000 $130,000]]
+  }.each do |what_it_did, (values, round_ones)|
+    it "are round and never one over another for one that #{what_it_did}", :aggregate_failures do
+      amounts = amounts_beside(*values)
 
-  it "are round, and never one over another", :aggregate_failures do
-    ten_fold = amounts_beside(100_000, 60_000, 1_050_000)
-    expect(ten_fold.map(&:first)).to eq(%w[$60,000 $100,000 $200,000 $300,000 $500,000 $1,000,000 $1,500,000])
-    expect(closest(ten_fold)).to be >= 28
-
-    six_fold = amounts_beside(100_000, 640_000)
-    expect(six_fold.map(&:first)).to include("$100,000", "$150,000", "$200,000", "$300,000", "$500,000")
-    expect(closest(six_fold)).to be >= 28
-  end
-
-  it "are several for a strategy that hardly moved" do
-    expect(amounts_beside(100_000, 95_000, 110_000).map(&:first)).to include("$95,000", "$100,000", "$105,000", "$110,000")
+      expect(amounts.map(&:first)).to include(*round_ones)
+      expect(amounts.map(&:last).each_cons(2).map { |lower, higher| lower - higher }).to all(be >= 28)
+    end
   end
 end

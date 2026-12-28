@@ -62,9 +62,12 @@ const fitted = {
   }
 }
 
-// What an amount begins with, the roundest last. Any other is less round still.
+// What an amount begins with, the roundest last. Any other is less round, the more so the longer it is.
 const ROUND = ["1.5", "3", "2", "5", "1"]
-const roundness = ({ value }) => ROUND.indexOf(value.toExponential().split("e")[0])
+const roundness = ({ value }) => {
+  const [digits] = value.toExponential().split("e")
+  return ROUND.includes(digits) ? ROUND.indexOf(digits) : -digits.length
+}
 
 // In pixels. Chart.js marks a logarithmic axis far closer, and names its highest marks one over another.
 const BETWEEN_MARKS = 28
