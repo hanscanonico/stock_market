@@ -38,7 +38,7 @@ fr:
         unpriced: "%{name} (%{symbol}) : ses cours arrivent."
     investment_simulation:
       title: "Simulateur d'investissement programmé (DCA) : actions, ETF, crypto"
-      description: "Combien auraient rapporté 200 € par mois investis en actions, en ETF ou en Bitcoin ? Calculez-le à partir des cours passés, dividendes réinvestis, et comparez deux actifs."
+      description: "Combien auraient rapporté 200 € par mois, ou 1 000 € en une fois, investis en actions, en ETF ou en Bitcoin ? Calculez-le à partir des cours passés, et comparez deux actifs."
     alerts:
       description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile remplit votre condition."
     screener:

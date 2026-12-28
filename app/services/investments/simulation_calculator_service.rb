@@ -6,6 +6,9 @@ module Investments
     include ChartDatasetHelper
 
     Purchase = Data.define(:date, :shares)
+    MONTHS_APART = { monthly: 1, yearly: 12 }.freeze
+    # Longer than any closure of an exchange: past it, the last close is that of an asset no longer quoted.
+    LONGEST_CLOSURE = 10.days
 
     # +current_price+ values a simulation that runs up to today, in place of its last close. +bars+ are those up to
     # the end date, oldest first, from a caller that has them.
@@ -42,18 +45,15 @@ module Investments
         purchases.any?
     end
 
-    def monthly?
-      @frequency == :monthly
-    end
-
     def total_invested
       @total_invested ||= @amount * investment_count
     end
 
     def investment_dates
       return to_enum(:investment_dates) unless block_given?
+      return [only_date].compact.each { yield it } if @frequency == :once
 
-      months = monthly? ? 1 : 12
+      months = MONTHS_APART.fetch(@frequency)
       (periods_before_prices(months)..).each do |period|
         # From the start, not the previous date, so a day a short month clamped comes back.
         date = @start_date >> (period * months)
@@ -61,6 +61,13 @@ module Investments
 
         yield date
       end
+    end
+
+    # That of the close used: the day's, or the last one before it, or the next one when we have none so near.
+    def only_date
+      bar = bars.rfind { it.date.between?(@start_date - LONGEST_CLOSURE, @start_date) } ||
+            bars.find { it.date > @start_date }
+      bar&.date
     end
 
     # A start centuries before the first price would otherwise try every month in between.
@@ -110,7 +117,8 @@ module Investments
     end
 
     def calculate_chart_data
-      drawn = bars.drop_while { |bar| bar.date < @start_date }
+      first_day = [@start_date, purchases.first.date].min
+      drawn = bars.drop_while { |bar| bar.date < first_day }
       return { labels: [], datasets: [] } if drawn.empty?
 
       build_chart_structure(running_totals(drawn))

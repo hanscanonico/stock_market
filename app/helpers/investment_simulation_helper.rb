@@ -29,8 +29,18 @@ module InvestmentSimulationHelper
 
   # Each row's title, then its figure for every asset. One asset alone has its outcome above the chart.
   def simulation_rows(sim)
-    rows = [(:start if sim.starts_apart?), *(OUTCOME_ROWS if sim.compared?), *DETAIL_ROWS].compact
-    rows.map { |row| [simulation_row_title(row, sim), sim.sides.map { |side| simulation_figure(row, side) }] }
+    rows = [*(OUTCOME_ROWS if sim.compared?), *DETAIL_ROWS]
+    rows -= [:purchases] if sim.once?
+    figures = rows.map { |row| [simulation_row_title(row, sim), sim.sides.map { |side| simulation_figure(row, side) }] }
+    [(simulation_start_row(sim) if sim.starts_apart?), *figures].compact
+  end
+
+  # What the figures don't say by themselves.
+  def simulation_notes(sim)
+    indexes = sim.sides.map(&:asset).select(&:leaves_out_dividends?).map(&:common_name)
+    [(t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
+     (t("investment_simulations.notes.futures") if sim.futures?),
+     (t("investment_simulations.notes.index", count: indexes.size, names: indexes.to_sentence) if indexes.any?)].compact
   end
 
   def simulation_price(asset, value)
@@ -53,21 +63,26 @@ module InvestmentSimulationHelper
     side = sim.sides.first
     t("investment_simulations.outcome.#{simulation_tense(sim)}_html",
       plan: simulation_plan(sim, [side]), asset: simulation_asset_link(side.asset),
-      start: simulation_month(side.result[:start_date]), date: simulation_date(sim.ended_on),
+      start: simulation_moment(sim, side.result[:start_date]), date: simulation_date(sim.ended_on),
       value: simulation_money(side.result[:final_value], side.asset))
   end
 
   # "$200 a month since December 2016 would have returned 459.2% in Bitcoin and 115.0% in SPY."
   def outcome_of_two(sim)
     first, second = ranked = sim.ranked_sides
-    t("investment_simulations.outcome.compared_#{simulation_tense(sim)}_html",
-      plan: simulation_plan(sim, ranked),
-      start: simulation_month(ranked.map { it.result[:start_date] }.min), end: simulation_month(sim.ended_on),
+    start, other_start = ranked.map { simulation_moment(sim, it.result[:start_date]) }
+    t("investment_simulations.outcome.#{'apart_' if sim.starts_apart?}compared_#{simulation_tense(sim)}_html",
+      plan: simulation_plan(sim, ranked), start: start, other_start: other_start,
+      end: simulation_moment(sim, sim.ended_on),
       first: simulation_asset_link(first.asset), best: simulation_return(first),
       second: simulation_asset_link(second.asset), other: simulation_return(second))
   end
 
   def simulation_tense(sim) = sim.ended_on ? "past" : "today"
+
+  # A plan is told by its months, a single purchase by its day.
+  def simulation_moment(sim, date) = sim.once? ? simulation_day(date) : simulation_month(date)
+  def simulation_day(date) = (t("investment_simulations.outcome.day", date: simulation_date(date)) if date)
 
   # "$200 a month", or "$200 or €200 a month" for two currencies.
   def simulation_plan(sim, sides)
@@ -76,7 +91,16 @@ module InvestmentSimulationHelper
       amount: amounts.to_sentence(two_words_connector: t("investment_simulations.outcome.either")))
   end
 
+  # A plan buys on the same day of each month, whether an exchange is open or not.
+  def simulation_start_row(sim)
+    dates = sim.sides.map { |side| side.result[:start_date] }
+    return [t("investment_simulations.figures.bought_on"), dates.map { simulation_date(it) }] if sim.once?
+
+    [t("investment_simulations.figures.start"), dates.map { simulation_month(it) }]
+  end
+
   def simulation_row_title(row, sim)
+    row = :price_paid if row == :average_price && sim.once?
     return t("investment_simulations.figures.#{row}") unless %i[value price].include?(row)
 
     t("investment_simulations.figures.#{row}_#{simulation_tense(sim)}", date: simulation_date(sim.ended_on))
@@ -85,7 +109,6 @@ module InvestmentSimulationHelper
   def simulation_figure(row, side)
     result = side.result
     case row
-    when :start then simulation_month(result[:start_date])
     when :invested then simulation_money(result[:total_invested], side.asset)
     when :value then simulation_money(result[:final_value], side.asset)
     when :gain then simulation_change(result[:gain_loss], simulation_signed_money(result[:gain_loss], side.asset))

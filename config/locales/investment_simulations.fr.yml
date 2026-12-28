@@ -1,6 +1,6 @@
 fr:
   investment_simulations:
-    title: "Qu'aurait rapporté un investissement régulier ?"
+    title: "Qu'aurait rapporté un investissement ?"
     intro_html: "Chaque achat se fait à un cours de clôture passé. Les dividendes des actions et des ETF sont réinvestis, sans frais ni impôts. %{guide}"
     guide: "Comment fonctionne l'investissement programmé"
     form:
@@ -11,6 +11,7 @@ fr:
       none: "Aucun"
       amount: "Somme"
       frequency: "Fréquence"
+      once: "En une fois"
       monthly: "Par mois"
       yearly: "Par an"
       start_date: "Du"
@@ -33,14 +34,18 @@ fr:
       start_in_future: "La date de début ne peut pas être dans le futur."
       no_data: "Nous n'avons aucun prix de cet actif pour cette période. Essayez d'autres dates ou un autre actif."
     outcome:
+      once: "%{amount}"
       monthly: "%{amount} par mois"
       yearly: "%{amount} par an"
       either: " ou "
+      day: "le %{date}"
       today_html: "Avec %{plan} sur %{asset} depuis %{start}, vous auriez %{value} aujourd'hui."
       past_html: "Avec %{plan} sur %{asset} dès %{start}, vous auriez eu %{value} le %{date}."
       gain_html: "%{gain} (%{return}) pour %{invested} investis"
       compared_today_html: "Avec %{plan} depuis %{start}, le rendement aurait été de %{best} sur %{first} et de %{other} sur %{second}."
       compared_past_html: "Avec %{plan} entre %{start} et %{end}, le rendement aurait été de %{best} sur %{first} et de %{other} sur %{second}."
+      apart_compared_today_html: "Avec %{plan}, le rendement aurait été de %{best} sur %{first} depuis %{start} et de %{other} sur %{second} depuis %{other_start}."
+      apart_compared_past_html: "Avec %{plan}, le rendement aurait été de %{best} sur %{first} entre %{start} et %{end}, et de %{other} sur %{second} entre %{other_start} et %{end}."
     chart:
       label: "Valeur au fil du temps de l'argent investi sur %{names}, à côté des sommes investies"
       unit: "%{name} en %{unit}"
@@ -49,6 +54,7 @@ fr:
     figures:
       table: "Les deux investissements côte à côte"
       start: "Premier achat"
+      bought_on: "Acheté le"
       invested: "Investi"
       value_today: "Valeur aujourd'hui"
       value_past: "Valeur le %{date}"
@@ -57,6 +63,7 @@ fr:
       purchases: "Achats"
       quantity: "Quantité détenue"
       average_price: "Prix d'achat moyen"
+      price_paid: "Prix d'achat"
       price_today: "Prix aujourd'hui"
       price_past: "Prix le %{date}"
     notes:
@@ -64,4 +71,7 @@ fr:
       second_refused: "Pour comparer, choisissez dans la liste un second actif différent du premier."
       two_currencies: "Ces deux résultats sont dans des devises différentes. Chaque rendement est dans la devise de l'actif, sans les variations de change."
       futures: "Les cours des matières premières affichés ici sont ceux de contrats à terme, qui arrivent à échéance. Pour rester investi, un détenteur remplace chaque contrat par le suivant, à un autre prix, et peut obtenir plus ou moins que ce résultat, parfois de beaucoup."
+      index:
+        one: "%{names} : les dividendes ne sont pas pris en compte, comme dans l'indice lui-même. Les montants sont donc inférieurs à ceux d'un fonds qui les réinvestit."
+        other: "%{names} : les dividendes ne sont pas pris en compte, comme dans les indices eux-mêmes. Les montants sont donc inférieurs à ceux de fonds qui les réinvestissent."
     more: "En savoir plus sur l'investissement régulier"

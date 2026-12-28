@@ -88,7 +88,17 @@ RSpec.describe "Investment simulations" do
       expect(page).to have_css("h2", text: "$250 a year in AAPL")
 
       simulate(apple, frequency: "weekly")
-      expect(page).to have_select("How often", selected: "Every month", options: ["Every month", "Every year"])
+      expect(page).to have_select("How often", selected: "Every month", options: ["Once", "Every month", "Every year"])
+    end
+
+    it "buys only once if asked to", :aggregate_failures do
+      simulate(apple)
+      select "Once", from: "How often"
+      click_button "Calculate"
+
+      expect(page).to have_css("h2", text: "$100 in AAPL since September 22, 2026 would be worth $200 today.")
+      expect(page).to have_text("+$100 (+100.0%) on $100 invested").and have_css("dt", text: "Price paid").and have_no_css("dt", text: "Purchases")
+      expect(page).to have_select("How often", selected: "Once")
     end
 
     it "has no chart for a period without a trading day, which buys at the close before it", :aggregate_failures do
@@ -192,6 +202,14 @@ RSpec.describe "Investment simulations" do
       visit investment_simulations_path(asset_symbol: "^VIX")
       expect(page).to have_css(".alert-error", text: "CBOE Volatility Index (^VIX) isn't a price anyone can buy at")
     end
+  end
+
+  it "says that an index leaves dividends out", :aggregate_failures do
+    [create(:index, symbol: "^FCHI", name: "CAC 40 Index", currency: "EUR"), apple].each { |asset| trade(asset) }
+    simulate(apple)
+    expect(page).to have_css(".simulation-outcome").and have_no_text("dividends are left out")
+    simulate(apple, comparison_asset_symbol: "^FCHI", locale: :fr)
+    expect(page).to have_text("CAC 40 : les dividendes ne sont pas pris en compte")
   end
 
   describe "a commodity" do

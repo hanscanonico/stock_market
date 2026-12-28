@@ -13,11 +13,8 @@
                                  caption: @sim.chart_units %>
     <% end %>
     <div id="simulation_figures"><%= render "figures", sim: @sim %></div>
-    <% if @sim.two_currencies? %>
-      <p class="text-sm text-muted"><%= t("investment_simulations.notes.two_currencies") %></p>
-    <% end %>
-    <% if @sim.futures? %>
-      <p class="text-sm text-muted"><%= t("investment_simulations.notes.futures") %></p>
+    <% simulation_notes(@sim).each do |note| %>
+      <p class="text-sm text-muted"><%= note %></p>
     <% end %>
   <% end %>
 <% end %>

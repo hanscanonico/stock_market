@@ -77,6 +77,11 @@ ChatGPT, accept nothing but a sign-in with OAuth.
 - A connected assistant and a token outlive a change of password, as those of other services do, however long they stay
   idle. An email tells the user of each new one, and the page of the assistants lists them all, with the day of their
   last use.
-- A new tool goes in `Assistant::Server::TOOLS`. Its description is what the assistant chooses by, and counts in the
-  tokens of every conversation, so it stays short.
+- A new tool goes in `Assistant::Server::TOOLS`. Its description counts in the tokens of every conversation, so it stays
+  short.
+- An assistant may see only the names of the tools and the server's instructions before it chooses one. So a name says
+  what the tool answers, and the first lines of `Assistant::Server::INSTRUCTIONS` name every kind of question the tools
+  answer. Asked what $1,000 invested in the past had become, Claude Haiku found `run_simulation` 0 times out of 4,
+  `simulate_investment` 7 times out of 12, and all 12 times once the instructions said that we work it out. The others
+  guessed from memory, or searched the web.
 - The answers go to the company behind the assistant. The privacy page says so.
