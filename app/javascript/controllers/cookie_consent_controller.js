@@ -25,6 +25,7 @@ export default class extends Controller {
       this.loadPostHog()
     } else if (choice === "refused") {
       this.#shareChoiceWithServer(choice)
+      this.#stopTrackers()
     } else {
       this.#clearChoiceForServer()
       this.reopen()
@@ -39,11 +40,7 @@ export default class extends Controller {
 
   refuse() {
     this.#choose("refused")
-    if (!this.#analyticsRunning()) return
-
-    // Loaded trackers cannot be unloaded, so withdrawing drops what they stored and starts the page over.
-    this.#forgetTrackers()
-    location.reload()
+    this.#stopTrackers()
   }
 
   reopen() {
@@ -98,11 +95,17 @@ export default class extends Controller {
     document.cookie = "cookie_consent=; path=/; max-age=0; samesite=lax"
   }
 
+  // Loaded trackers can't be unloaded, and write once more as the page closes: start it over, then drop what they stored.
+  #stopTrackers() {
+    if (this.#analyticsRunning()) location.reload()
+    else this.#forgetTrackers()
+  }
+
   #analyticsRunning() {
     return Boolean(window.__posthogLoaded || document.querySelector('script[src*="googletagmanager"]'))
   }
 
-  // Google Analytics sets _ga* on the parent domain; PostHog keeps ph_* in a cookie and in localStorage.
+  // Google Analytics sets _ga* on the parent domain; PostHog keeps ph_* in a cookie and in both storages.
   #forgetTrackers() {
     const tracker = /^(_ga|ph_)/
     const parentDomain = location.hostname.split(".").slice(-2).join(".")
@@ -110,7 +113,9 @@ export default class extends Controller {
       document.cookie = `${name}=; path=/; max-age=0`
       document.cookie = `${name}=; path=/; max-age=0; domain=.${parentDomain}`
     })
-    Object.keys(localStorage).filter((key) => tracker.test(key)).forEach((key) => localStorage.removeItem(key))
+    for (const storage of [localStorage, sessionStorage]) {
+      Object.keys(storage).filter((key) => tracker.test(key)).forEach((key) => storage.removeItem(key))
+    }
   }
 
   // Dynamic, so that a blocked file can't stop this controller from registering: the banner works without PostHog.

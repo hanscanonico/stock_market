@@ -30,24 +30,51 @@ RSpec.describe "Libraries written by others", :js do
 
   def sources = scripts.map { |script| script[%r{\Ahttps?://[^/]+}] }.uniq
 
-  it "has PostHog and its parts come from our own address alone, once cookies are accepted", :aggregate_failures do
-    allow(PosthogSettings).to receive_messages(key: "phc_test", host: "https://127.0.0.1:9")
-    visit about_path
-    page.execute_script(<<~JS, project)
-      const [project] = arguments
-      window.fetch = async (address) => new Response(JSON.stringify(/config/.test(address) ? project : {}))
-    JS
-    expect(scripts).not_to include(/posthog/)
+  context "with PostHog's answers played" do
+    before do
+      allow(PosthogSettings).to receive_messages(key: "phc_test", host: "https://127.0.0.1:9")
+      visit about_path
+      page.execute_script(<<~JS, project)
+        const [project] = arguments
+        window.fetch = async (address) => new Response(JSON.stringify(/config/.test(address) ? project : {}))
+      JS
+    end
 
-    click_button I18n.t("cookie_consent.accept")
-    run("import('posthog-js').then((library) => { window.library = library.default })")
-    wait_until("window.library?.sessionRecording.status === 'active'")
-    expect(scripts).to include(/recorder/, /web-vitals/, /dead-clicks/)
+    def accept_cookies
+      click_button I18n.t("cookie_consent.accept")
+      run("import('posthog-js').then((library) => { window.library = library.default })")
+      wait_until("window.library?.sessionRecording.status === 'active'")
+    end
 
-    run("__PosthogExtensions__.loadExternalDependency(library, 'toolbar', (refusal) => { window.refusal = refusal })")
-    wait_until("window.refusal")
-    expect(sources).to eq([here])
-    expect(scripts).not_to include(/sentry/)
+    def stored
+      page.evaluate_script(<<~JS).grep(/\Aph_/)
+        [...document.cookie.split("; "), ...Object.keys(localStorage), ...Object.keys(sessionStorage)]
+      JS
+    end
+
+    it "has it and its parts come from our own address alone, once cookies are accepted", :aggregate_failures do
+      expect(scripts).not_to include(/posthog/)
+
+      accept_cookies
+      expect(scripts).to include(/recorder/, /web-vitals/, /dead-clicks/)
+
+      run("__PosthogExtensions__.loadExternalDependency(library, 'toolbar', (refusal) => { window.refusal = refusal })")
+      wait_until("window.refusal")
+      expect(sources).to eq([here])
+      expect(scripts).not_to include(/sentry/)
+    end
+
+    it "leaves nothing of it in the browser once they are refused again", :aggregate_failures do
+      accept_cookies
+      expect(stored).not_to be_empty
+
+      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
+      click_button I18n.t("cookie_consent.decline")
+      wait_until("!window.library && document.readyState === 'complete'")
+      expect(page).to have_css(".cookie-banner[hidden]", visible: :hidden)
+
+      expect(stored).to be_empty
+    end
   end
 
   context "with the error reports on" do

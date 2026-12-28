@@ -176,6 +176,24 @@ RSpec.describe "Cookie consent", :js do
       expect_banner_hidden
       expect(browser_cookies).to include("cookie_consent=refused")
     end
+
+    it "stops analytics in another tab too, from its next page", :aggregate_failures do
+      visit root_path
+      click_button I18n.t("cookie_consent.accept")
+      wait_for_analytics
+      other_tab = open_new_window
+      within_window(other_tab) { visit(root_path) && wait_for_analytics }
+
+      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
+      within(".cookie-banner") { click_button I18n.t("cookie_consent.decline") }
+      wait_for_analytics_to_stop
+
+      within_window(other_tab) do
+        click_link I18n.t("footer.about")
+        wait_for_analytics_to_stop
+        expect(page).to have_current_path(about_path)
+      end
+    end
   end
 
   describe "counting the choices" do
