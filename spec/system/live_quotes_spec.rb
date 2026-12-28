@@ -262,6 +262,22 @@ RSpec.describe "Live quotes", :js do
       expect(page.evaluate_script("document.activeElement.innerText")).to start_with("Bitcoin")
     end
 
+    {
+      "to another link" => "document.querySelector('.market-strip-item[href$=\"BTC-USD\"]').focus()",
+      "out of a field" => "document.activeElement.blur()"
+    }.each do |where, move|
+      it "let the visitor move #{where} as they come", :aggregate_failures do
+        visit root_path
+        find_by_id("navbar-search-field").click
+        page.execute_script("document.addEventListener('turbo:before-stream-render', () => { #{move} }, { once: true })")
+        publish(live_quote("BTC-USD", price: 105_000.0))
+        come_back_to_the_page
+
+        expect(page).to have_css(".market-strip-item", text: "$105,000.00")
+        expect(page).to have_no_field("navbar-search-field", focused: true)
+      end
+    end
+
     %w[/ /fr].each do |path|
       it "fit a 320 px phone at #{path}", :aggregate_failures do
         publish(live_quote("^GSPC", price: 7_364.28, previous_close: 7_318.07))

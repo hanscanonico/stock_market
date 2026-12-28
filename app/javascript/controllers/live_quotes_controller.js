@@ -1,5 +1,4 @@
 import { Controller } from "@hotwired/stimulus"
-import { Turbo } from "@hotwired/turbo-rails"
 import { KEY, pricesPaused } from "controllers/live_pause_controller"
 
 const AFTER_A_FIRST_ERROR = 10
@@ -97,7 +96,9 @@ export default class extends Controller {
       if (!response.ok) return this.failed()
 
       this.failures = 0
-      if (this.element.isConnected) Turbo.renderStreamMessage(await response.text())
+      // Turbo.renderStreamMessage would also put the focus back where it was a frame before, even on a field that the
+      // visitor has just left: https://github.com/hotwired/turbo/pull/1574
+      if (this.element.isConnected) document.documentElement.insertAdjacentHTML("beforeend", await response.text())
       const seconds = Number(response.headers.get("X-Next-Update"))
       this.lastAnswered = seconds === 0
       return seconds
