@@ -39,7 +39,7 @@ RSpec.describe "The S&P 500 in a currency, year by year" do
         readings: ["2023 · in pounds −4.0% · in US dollars +20.0%", "2024 · in pounds +37.5% · in US dollars +10.0%",
                    "2025 · in pounds +20.0% · in US dollars +50.0%"]
       )
-      expect(page).to have_css("nav a[aria-current]", text: "Statistics")
+      expect(page).to have_css("nav a[aria-current]", text: "Market stats")
     end
 
     it "sums the years up, and gives the running one apart", :aggregate_failures do

@@ -180,10 +180,10 @@ RSpec.describe "The search box of the header", :js do
 
     it "is open alone, without the menu of links", :aggregate_failures do
       find("button[aria-controls='navbar-links']").click
-      expect(page).to have_link("Screener")
+      expect(page).to have_link("Trouver des actions")
 
       button.click
-      expect(page).to have_no_link("Screener")
+      expect(page).to have_no_link("Trouver des actions")
       expect(page).to have_field("navbar-search-field", focused: true)
     end
   end

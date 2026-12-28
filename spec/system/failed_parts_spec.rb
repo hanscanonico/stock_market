@@ -58,7 +58,7 @@ RSpec.describe "A part of the page that can't be loaded", :js do
     expect(page).to have_css(".indicator-chip:has(:checked)", text: "20")
     answers = hold_the_periods(refused: true)
     find(".indicator-chip", text: "50").click
-    within("#navbar-links") { click_link "Articles" }
+    within("#navbar-links") { click_link "Guides" }
     expect(page).to have_css("h1", text: "Investing guides")
 
     page.execute_script("addEventListener('turbo:frame-missing', () => document.body.classList.add('late-answer'))")

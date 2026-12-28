@@ -31,6 +31,6 @@ RSpec.describe "Top row of an instrument page", :js do
     expect(page).to have_names("Stratégie", "Alerte")
 
     visit_gold(769)
-    expect(page).to have_names("Tester une stratégie", "Ajouter une alerte")
+    expect(page).to have_names("Tester une stratégie dessus", "Ajouter une alerte")
   end
 end

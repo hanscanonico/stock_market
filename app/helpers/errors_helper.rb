@@ -2,7 +2,7 @@
 
 module ErrorsHelper
   def places_to_start
-    [[t("nav.assets"), instruments_path], [t("nav.movers"), movers_path], [t("nav.performers"), performers_path],
+    [[t("nav.all_prices"), instruments_path], [t("nav.movers"), movers_path], [t("nav.performers"), performers_path],
      [t("nav.markets"), markets_path], [t("compare.index.title"), comparisons_path], [t("nav.articles"), articles_path]]
   end
 

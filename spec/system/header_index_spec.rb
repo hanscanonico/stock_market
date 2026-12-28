@@ -27,7 +27,7 @@ RSpec.describe "The index in the header", :js do
 
     page.execute_script("document.querySelector('.navbar-index').dataset.first = 'yes'")
     publish(live_quote("^GSPC", price: 103.0, previous_close: 101.0, at: 1.minute.from_now))
-    within("#navbar-links") { click_link "Statistics" }
+    within("#navbar-links") { click_link "Market stats" }
     expect(page).to have_css("h1", text: I18n.t("market_statistics.title"))
     expect(page).to have_css(".navbar-index[data-first=yes] .navbar-index-price", text: "103.00")
 
@@ -50,7 +50,7 @@ RSpec.describe "The index in the header", :js do
       const later = window.setTimeout
       window.setTimeout = (run, wait) => wait === 60000 ? (window.askAgain = run) : later(run, wait)
     JS
-    within("#navbar-links") { click_link "Statistics" }
+    within("#navbar-links") { click_link "Market stats" }
     expect(page).to have_css(".navbar-index[complete]", visible: :all)
     expect(find(".navbar-index", visible: :all).text(:all)).to eq("")
 

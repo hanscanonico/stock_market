@@ -23,6 +23,15 @@ RSpec.describe "Arena::Backtests" do
       expect(response).to have_http_status(:ok)
     end
 
+    it "leads a visitor back to the tested strategies, and a member to their own tests", :aggregate_failures do
+      get new_arena_backtest_path
+      expect(response.parsed_body.at_css(".back-link")["href"]).to eq("/alpha-arena/examples")
+
+      sign_in user
+      get new_arena_backtest_path
+      expect(response.parsed_body.at_css(".back-link")["href"]).to eq("/alpha-arena/backtests")
+    end
+
     it "still renders for rules no form would send" do
       sign_in create(:user)
       rule = { indicator_kind: "rsi", period: "14", comparator: "is_below", threshold: "NaN" }
@@ -256,11 +265,12 @@ RSpec.describe "Arena::Backtests" do
     let(:user) { create(:user, :pro) }
     let(:backtest) { create(:arena_backtest, :succeeded, user: user) }
 
-    it "shows the run to anyone holding the link, unindexed" do
+    it "shows the run to anyone holding the link, unindexed, and leads them to the tested strategies", :aggregate_failures do
       get arena_backtest_path(backtest)
 
       expect(response).to have_http_status(:ok)
       expect(response.body).to include('name="robots" content="noindex')
+      expect(response.parsed_body.at_css(".back-link")["href"]).to eq("/alpha-arena/examples")
     end
 
     context "with rounds" do

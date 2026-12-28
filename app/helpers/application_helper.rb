@@ -16,10 +16,12 @@ module ApplicationHelper
 
   def alerts_nav_path = user_signed_in? ? indicator_alerts_path : stock_alerts_path
 
-  def nav_link_to(label, path, active:, **)
+  # +about+ is one line on what the page does, which the menu of a phone has room for.
+  def nav_link_to(label, about, path, active:, **)
     classes = ["navbar-link", ("active" if active)].compact.join(" ")
     aria = active ? { "aria-current": "page" } : {}
-    link_to(label, path, class: classes, **aria, **)
+    words = safe_join([tag.span(label), tag.span(about, class: "navbar-link-about")], " ")
+    link_to(words, path, class: classes, **aria, **)
   end
 
   def phone_label(label, short)

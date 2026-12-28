@@ -61,7 +61,7 @@ RSpec.describe "US stocks in a currency" do
 
     it "ranks over another period and leads to the other currencies", :aggregate_failures do
       visit "/us-stocks-in-canadian-dollars"
-      expect(page).to have_css("nav a[aria-current]", text: "Statistics")
+      expect(page).to have_css("nav a[aria-current]", text: "Market stats")
       click_link "1 year"
 
       expect(page).to have_current_path("/us-stocks-in-canadian-dollars?period=year")

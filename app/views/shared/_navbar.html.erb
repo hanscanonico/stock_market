@@ -66,15 +66,16 @@
   </header>
   <nav class="navbar-nav" id="navbar-links" aria-label="<%= t("nav.menu") %>">
     <div class="navbar-links container">
-      <%= nav_link_to t("nav.assets"), instruments_path, active: assets_section? %>
-      <%= nav_link_to t("market_statistics.nav"), market_statistics_path, active: statistics_section? %>
-      <%= nav_link_to t("nav.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
-      <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>
-      <%= nav_link_to t("nav.alerts"), alerts_nav_path, active: request.path.start_with?(alerts_nav_path), data: { turbo_prefetch: false } %>
-      <%= nav_link_to t("nav.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
-      <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.include?("/alpha-arena") %>
+      <%= nav_link_to t("nav.strategies"), t("nav.about.strategies"), strategies_nav_path, active: strategies_section? %>
+      <%= nav_link_to t("nav.screener"), t("nav.about.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
+      <%= nav_link_to t("nav.alerts"), t("nav.about.alerts"), alerts_nav_path, active: request.path.start_with?(alerts_nav_path), data: { turbo_prefetch: false } %>
+      <%= nav_link_to t("nav.investment_simulation"), t("nav.about.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
+      <%= nav_link_to t("nav.alpha_arena"), t("nav.about.alpha_arena"), alpha_arena_path, active: arena_section? %>
+      <%= nav_link_to t("nav.assets"), t("nav.about.assets"), instruments_path, active: assets_section? %>
+      <%= nav_link_to t("market_statistics.nav"), t("nav.about.market_statistics"), market_statistics_path, active: statistics_section? %>
+      <%= nav_link_to t("nav.articles"), t("nav.about.articles"), articles_path, active: request.path.start_with?(articles_path) %>
       <% unless user_signed_in? %>
-        <%= nav_link_to t("nav.pricing"), new_subscription_path, active: request.path == new_subscription_path %>
+        <%= nav_link_to t("nav.pricing"), t("nav.about.pricing", price: plan_price(ProPrice::CURRENT)), new_subscription_path, active: request.path == new_subscription_path %>
         <%= link_to t("nav.sign_in"), new_user_session_path, class: "navbar-link navbar-link-on-phones" %>
       <% end %>
       <%= turbo_frame_tag header_index_id, src: live_header_path, loading: "lazy", target: "_top", class: "navbar-index", data: { turbo_permanent: true } if header_index_shown? %>

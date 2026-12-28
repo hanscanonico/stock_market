@@ -61,7 +61,7 @@ RSpec.describe "A request over the limit", :js do
       refuse_requests(&:post?)
       find_button(I18n.t("watchlist.add")).click
       expect(page).to have_css(".toast", text: message)
-      within("#navbar-links") { click_link "Articles" }
+      within("#navbar-links") { click_link "Guides" }
       expect(page).to have_css("h1", text: "Investing guides")
       page.go_back
 

@@ -150,15 +150,27 @@ fr:
 
   nav:
     skip: "Aller au contenu"
-    assets: "Actifs"
-    investment_simulation: "Simulation"
-    articles: "Articles"
+    strategies: "Tester une stratégie"
+    assets: "Marchés"
+    all_prices: "Tous les cours"
+    investment_simulation: "Simulateur"
+    articles: "Guides"
     watchlist: "Favoris"
     alerts: "Alertes"
     movers: "Palmarès"
-    screener: "Screener"
+    screener: "Trouver des actions"
     alpha_arena: "Alpha Arena"
     pricing: "Tarifs"
+    about:
+      strategies: "Ce que vos règles auraient rapporté en dix ans"
+      screener: "Celles qui remplissent votre condition aujourd'hui"
+      alerts: "Un e-mail au prix que vous choisissez"
+      investment_simulation: "Ce que vaudrait un investissement mensuel"
+      alpha_arena: "Des IA face au S&P 500, avec de l'argent fictif"
+      assets: "Le cours des actions, des fonds, des cryptos et de l'or"
+      market_statistics: "Performances, records et baisses"
+      articles: "Investir, expliqué simplement"
+      pricing: "Gratuit, ou %{price} par mois sans limites"
     admin: "Admin"
     account: "Mon compte"
     sign_out: "Déconnexion"
@@ -280,7 +292,7 @@ fr:
     index:
       most_traded: "Les actions, ETF et cryptos les plus échangés"
       headings:
-        all: "Actifs"
+        all: "Cours des actions, ETF et cryptos"
         stock: "Cours des actions"
         index: "Indices boursiers"
         crypto: "Cours des cryptomonnaies"
@@ -540,7 +552,7 @@ fr:
       chart_settings:
         title: "Comparer ou choisir des dates"
         with_currency: "Comparer, choisir des dates ou changer de devise"
-      test_strategy: "Tester une stratégie"
+      test_strategy: "Tester une stratégie dessus"
       test_strategy_short: "Stratégie"
       claude_picks:
         title: "Les dernières notes de Claude sur %{name}"

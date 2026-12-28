@@ -39,7 +39,8 @@
 
 .navbar-links {
   display: flex;
-  gap: var(--space-6);
+  flex-wrap: wrap;
+  column-gap: var(--space-6);
 }
 
 .navbar-links .navbar-link {
@@ -48,7 +49,8 @@
   height: var(--navbar-links-height);
 }
 
-.navbar-links .navbar-link-on-phones { display: none; }
+.navbar-links .navbar-link-on-phones,
+.navbar-link-about { display: none; }
 
 .navbar-logo {
   display: inline-flex;
@@ -119,7 +121,7 @@
   margin-inline-start: auto;
 }
 
-@media (min-width: 68.75em) {
+@media (min-width: 79em) {
   .navbar-index { display: block; }
 }
 
@@ -268,6 +270,10 @@
   background-color: var(--paper-warm);
 }
 
+@media (max-width: 58em) {
+  .navbar-links { column-gap: var(--space-4); }
+}
+
 @media (max-width: 48em) {
   /* A box here, for the menu to open under the bar wherever the page has it. */
   .navbar {
@@ -302,14 +308,28 @@
   .navbar-nav.is-open { display: block; }
 
   .navbar-links {
-    flex-direction: column;
+    flex-flow: column;
     gap: 0;
     padding: 0;
   }
 
   .navbar-links .navbar-link {
-    padding: 0 var(--space-4);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    height: auto;
+    min-height: var(--navbar-links-height);
+    padding: var(--space-1) var(--space-4);
     border-left: var(--border-width-2) solid transparent;
+    color: var(--ink);
+  }
+
+  .navbar-link-about {
+    display: block;
+    color: var(--ink-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-normal);
+    white-space: normal;
   }
 
   /* The menu stays with the bar: the page would jump. */

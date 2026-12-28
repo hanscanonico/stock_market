@@ -95,7 +95,7 @@ RSpec.describe "The order of the instrument list" do
       expect(page).to have_css("h1", text: /1 résultat pour «.name.»/).and have_css("th[aria-sort='ascending']", text: "1 jour")
 
       click_link "Afficher tous les actifs"
-      expect(page).to have_css("h1", text: "Actifs").and have_css("#list-order-default[aria-current]", text: "Les plus échangés")
+      expect(page).to have_css("h1", text: "Cours des actions, ETF et cryptos").and have_css("#list-order-default[aria-current]", text: "Les plus échangés")
       expect(page).to have_current_path("/fr/instruments")
     end
 
@@ -143,7 +143,7 @@ RSpec.describe "The order of the instrument list" do
       find_link("ETFs").send_keys(:enter)
       expect(page).to have_css("#category-pill-etf.category-pill-active:focus")
       find_link("All").send_keys(:enter)
-      find_link("2").send_keys(:enter)
+      find(".pager-numbers a", text: "2").send_keys(:enter)
       expect(page).to have_css("tbody tr", count: 5).and have_css("#list-order-default:focus")
     end
 

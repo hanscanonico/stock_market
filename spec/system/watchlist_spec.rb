@@ -41,7 +41,7 @@ RSpec.describe "Watchlist" do
       click_link "Watchlist"
       expect(page).to have_css("h1", text: "My watchlist").and have_css("tbody tr", count: 1, text: "Apple Inc.")
       expect(page).to have_css(".category-pill[aria-current=true]", count: 1, text: "Watchlist")
-      expect(page).to have_css(".navbar-links .active", count: 1, text: "Assets")
+      expect(page).to have_css(".navbar-links .active", count: 1, text: "Markets")
 
       click_link "Crypto"
       expect(page).to have_css("h1", text: "Crypto").and have_css("tbody tr", count: 1, text: "Bitcoin")

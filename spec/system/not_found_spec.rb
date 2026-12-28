@@ -41,7 +41,7 @@ RSpec.describe "The page for a wrong address", :js do
     visit "/fr/nope"
     expect(page).to have_css("h1", text: "Cette page n'existe pas")
 
-    within("main") { click_link "Articles" }
+    within("main") { click_link "Guides" }
     expect(page).to have_current_path("/fr/articles")
   end
 end

@@ -24,7 +24,7 @@ class WebManifestsController < ActionController::API
   def manifest
     { id: "/", name: SeoHelper::SITE_NAME, lang: I18n.locale, scope: "/", display: "standalone",
       start_url: current_markets_path(from: "home-screen"), theme_color: NAVBAR, background_color: PAGE, icons: ICONS,
-      shortcuts: [shortcut("nav.movers", movers_path), shortcut("nav.assets", instruments_path)] }
+      shortcuts: [shortcut("nav.movers", movers_path), shortcut("nav.all_prices", instruments_path)] }
   end
 
   def shortcut(name, path) = { name: I18n.t(name), url: path }

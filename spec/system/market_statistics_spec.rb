@@ -12,7 +12,7 @@ RSpec.describe "Market statistics" do
 
     it "opens from the header and groups every page of figures", :aggregate_failures do
       visit "/support"
-      within(".navbar") { click_link "Statistics" }
+      within(".navbar") { click_link "Market stats" }
 
       expect(page).to have_current_path("/market-statistics")
       expect(page).to have_title(/\AStock Market Statistics: Returns, Records and Falls/)
@@ -49,11 +49,11 @@ RSpec.describe "Market statistics" do
     it "stays marked in the header on each page of figures, and on no other", :aggregate_failures do
       %w[/market-statistics /fr/bear-markets /cac-40-stocks].each do |path|
         visit path
-        expect(page).to have_css(".navbar-link.active", text: /\AStatisti/, count: 1)
+        expect(page).to have_css(".navbar-link.active", text: /\A(Market stats|Bourse en chiffres)/, count: 1)
       end
       %w[/articles /fr /stock-alerts].each do |path|
         visit path
-        expect(page).to have_no_css(".navbar-link.active", text: /\AStatisti/)
+        expect(page).to have_no_css(".navbar-link.active", text: /\A(Market stats|Bourse en chiffres)/)
       end
     end
   end
