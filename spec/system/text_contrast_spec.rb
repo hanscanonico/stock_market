@@ -56,7 +56,7 @@ RSpec.describe "Text contrast", :js do
     button = find(selector, match: :first)
     resting = button.style("background-color")
     button.hover
-    expect(page).to have_no_css(selector, style: resting)
+    expect(page).to have_css("#{selector}:hover").and have_no_css("#{selector}:hover", style: resting)
     button.execute_script("this.getAnimations().forEach((transition) => transition.finish())")
     button
   end

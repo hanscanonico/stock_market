@@ -1,4 +1,4 @@
-<%# locals: (hero:) %>
+<%# locals: (idea:) %>
 <section class="home-hero" data-controller="announcer">
   <p class="visually-hidden" role="status" data-announcer-target="status"></p>
   <div class="container home-hero-grid">
@@ -6,24 +6,10 @@
       <h1 class="home-hero-headline"><%= t("site_pitch.headline") %></h1>
       <p class="home-hero-subtitle"><%= t("site_pitch.subtitle") %></p>
     </div>
-    <%= render "arena/tested_ideas/idea", idea: hero.idea if hero.idea %>
+    <%= render "arena/tested_ideas/idea", idea: idea if idea %>
     <div>
       <%= render "shared/site_sign_up" %>
       <%= render "shared/site_steps" %>
     </div>
-  </div>
-</section>
-
-<section class="home-part">
-  <div class="container">
-    <div class="alert-promise">
-      <div>
-        <h2 class="home-part-title"><%= t("homepage.told.headline") %></h2>
-        <p class="home-hero-subtitle"><%= t("homepage.told.text") %></p>
-      </div>
-      <%= render "price_alerts/example", example: hero.alert_example, heading: :h3 if hero.alert_example %>
-    </div>
-    <h2 class="home-hero-no-account"><%= t("homepage.hero.no_account") %></h2>
-    <%= render "home_entries", entries: home_hero_entries(hero) %>
   </div>
 </section>

@@ -19,9 +19,11 @@
 
 .growth-chart .small-chart-legend > :not(:first-child)::before {
   content: "";
+  display: inline-block;
   width: 1.5em;
   margin-right: var(--space-1);
   border-top: var(--border-width-2) solid var(--line-color);
+  vertical-align: middle;
 }
 
 .growth-chart .small-chart-legend > :nth-child(n + 3):not(:last-child)::before { border-top-style: dashed; }

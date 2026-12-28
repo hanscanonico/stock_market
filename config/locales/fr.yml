@@ -294,6 +294,7 @@ fr:
         one: "%{count} résultat pour « %{query} »"
         other: "%{count} résultats pour « %{query} »"
       show_all: "Afficher tous les actifs"
+      whole_list: "Voir les %{count} actifs"
       price_note: "Les prix sont des clôtures quotidiennes, possiblement différées."
       order:
         label: "Ordre de la liste"
@@ -730,16 +731,36 @@ fr:
         empty: "Aucun résultat enregistré pour cette exécution."
 
   homepage:
-    hero:
-      no_account: "Sans inscription"
-      claude: "Avec de l'argent fictif, ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
-      claude_waiting: "Ses modèles placent de l'argent fictif chaque jour de bourse. Leurs premières manches sont encore en cours."
-      leaderboard: "Testez vos règles de trading sur dix ans de prix, puis faites-les tourner au jour le jour avec de l'argent fictif."
-      simulation: "Voyez ce qu'un investissement régulier aurait rapporté."
-      movers: "Les plus fortes hausses et baisses du jour à Wall Street, et les nouveaux plus hauts sur 52 semaines."
-      screener: "Les actions américaines dont le RSI est sous 30 ou au-dessus de 70, et vos propres conditions."
-      industries: "Actions par secteur"
-      industries_text: "Quels secteurs se portent bien, des puces et des banques au spatial et aux cryptos."
+    plan:
+      title: "Et si vous achetiez simplement tous les mois ?"
+      answer_html: "%{amount} par mois dans le S&P 500 depuis %{start} vaudraient <strong>%{value}</strong> aujourd'hui, pour %{invested} versés. Dividendes compris, avant frais et impôts."
+      months: "Mois par mois"
+      worth: "Ce que cela vaut"
+      paid: "Ce que vous avez versé"
+      more: "Changer le montant, l'actif ou les dates"
+    matches:
+      title: "Trouvez les actions qui remplissent votre condition"
+      oversold:
+        one: "%{count} action américaine a perdu bien plus qu'elle n'a gagné ces derniers temps : son RSI a clôturé sous 30, ce que les traders appellent une survente."
+        other: "%{count} actions américaines ont perdu bien plus qu'elles n'ont gagné ces derniers temps : leur RSI a clôturé sous 30, ce que les traders appellent une survente."
+      overbought:
+        one: "%{count} action américaine a gagné bien plus qu'elle n'a perdu ces derniers temps : son RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
+        other: "%{count} actions américaines ont gagné bien plus qu'elles n'ont perdu ces derniers temps : leur RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
+      more: "Choisir une autre condition"
+    claude:
+      title: "Une IA peut-elle battre le S&P 500 ?"
+      record: "Claude, l'IA d'Anthropic, place ici de l'argent fictif chaque jour de bourse. Ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
+      more: "Ce que Claude achète, et ses manches en cours"
+    figures:
+      title: "Ce que dit le passé"
+      more: "Les %{count} pages de chiffres"
+    closing:
+      title: "Tout ce qui précède se lit gratuitement"
+      text: "Avec un compte, lancez vos propres tests, enregistrez vos screeners et recevez vos alertes par e-mail."
+    maker:
+      title: "Qui est derrière"
+      text: "Un développeur indépendant. Aucune publicité, aucun conseil d'achat, et aucune entreprise ne paie pour apparaître ici."
+      more: "À propos de VantageLedger"
     tested_idea:
       title: "Est-ce que ça aurait marché ?"
       idea: "Idée"
@@ -780,6 +801,7 @@ fr:
     told:
       headline: "Recevez un e-mail quand cela arrive"
       text: "Choisissez un prix à atteindre, ou une condition comme le RSI qui passe sous 30. Nous vérifions les prix toutes les cinq minutes, et les indicateurs après chaque clôture."
+      more: "Toutes les alertes possibles"
 
   movers:
     title: "Palmarès des actions américaines"

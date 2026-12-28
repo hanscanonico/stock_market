@@ -24,6 +24,13 @@ RSpec.describe PriceAlerts::ExampleService do
     expect(described_class.call.bars).to have_attributes(size: 64, first: [days.first, 95, 105, 100])
   end
 
+  it "prefers a share that everyone knows among the most traded ones" do
+    share("SPCX", volume: 9_000)
+    tesla = share("TSLA", volume: 1_000)
+
+    expect(described_class.call.asset_id).to eq(tesla.id)
+  end
+
   it "leaves out those that have paid a dividend since, that are new or worth cents" do
     share("PAYER", volume: 9_000, dividend_on: days[10])
     share("CENTS", volume: 99_000).update!(current_price: 0.4)

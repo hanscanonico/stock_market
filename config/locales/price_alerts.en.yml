@@ -1,12 +1,13 @@
 en:
   price_alerts:
     example:
-      title: "An alert on %{symbol}, set on %{date}"
+      title: "An alert on %{name}, set on %{date}"
       day: "%B %-d"
       email: "Email on %{date}"
       waiting: "Not reached yet"
       price: "Your price"
       action: "Set this alert now"
+      note: "The grey band covers the prices of each day. Move the slider to try another price."
       chart: "The price of %{name}, from %{first} on %{start} to %{last} on %{finish}"
     heading: "Prices to reach"
     how: "We look at the price every five minutes and email you once it is reached."

@@ -1,0 +1,10 @@
+<%# locals: (screen:) %>
+<section class="home-answer">
+  <h2 class="home-answer-title"><%= t("homepage.matches.title") %></h2>
+  <p><%= t("homepage.matches.#{screen.key}", count: screen.total) %></p>
+  <%= render "ready_screens/matches", rows: screen.rows, screen: screen.screen, values_now: nil %>
+  <div class="home-answer-more">
+    <%= link_to t("ready_screens.see_all", count: screen.total), ready_screen_path(screen.screen) if screen.cut_short? %>
+    <%= link_to t("homepage.matches.more"), screeners_path %>
+  </div>
+</section>

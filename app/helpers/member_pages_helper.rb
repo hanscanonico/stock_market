@@ -12,7 +12,7 @@ module MemberPagesHelper
   def first_steps
     [[t("assets.first_steps.watchlist"), t("assets.first_steps.watchlist_text"), watchlist_path],
      [t("assets.first_steps.alert"), t("assets.first_steps.alert_text"), indicator_alerts_path],
-     [t("assets.first_steps.screen"), t("homepage.hero.screener"), screeners_path],
-     [t("assets.first_steps.strategy"), t("homepage.hero.leaderboard"), arena_backtests_path]]
+     [t("assets.first_steps.screen"), t("assets.first_steps.screen_text"), screeners_path],
+     [t("assets.first_steps.strategy"), t("assets.first_steps.strategy_text"), arena_backtests_path]]
   end
 end

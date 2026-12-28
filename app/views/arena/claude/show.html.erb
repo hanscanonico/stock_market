@@ -12,29 +12,7 @@
 
   <% if @page.finished? %>
     <h2><%= t("arena.claude.table.title") %></h2>
-    <div class="assets-table-container arena-compact">
-      <table class="assets-table arena-singles">
-        <thead>
-          <tr>
-            <th><%= t("arena.table.agent") %></th>
-            <th class="text-right"><%= t("arena.table.beaten") %></th>
-            <th class="text-right"><%= t("arena.claude.table.average_gap") %></th>
-          </tr>
-        </thead>
-        <tbody>
-          <% @page.tallies.each do |tally| %>
-            <tr>
-              <th scope="row">
-                <span class="block"><%= tally.name %></span>
-                <span class="arena-horizon-links"><%= arena_horizon_links(tally.agents) %></span>
-              </th>
-              <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: tally.beaten, count: tally.finished) %></td>
-              <td class="font-mono text-right nowrap <%= arena_return_class(tally.average_edge) %>"><%= arena_points(tally.average_edge) %></td>
-            </tr>
-          <% end %>
-        </tbody>
-      </table>
-    </div>
+    <%= render "arena/claude/record", tallies: @page.tallies, linked: true %>
     <div class="arena-notes text-xs text-muted mt-4 mb-6">
       <p><%= t("arena.claude.table.note") %></p>
     </div>

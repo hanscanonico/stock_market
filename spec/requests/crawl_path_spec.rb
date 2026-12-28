@@ -22,7 +22,7 @@ RSpec.describe "Crawl path to instruments" do
     response.parsed_body.css("a[href]").pluck("href")
   end
 
-  def crawl_from(start, instrument_prefix)
+  def crawl_from(start, list)
     queue = [start]
     visited = Set.new
     found = Set.new
@@ -32,8 +32,8 @@ RSpec.describe "Crawl path to instruments" do
 
       get url
       links = links_on_page.reject { |link| blocked_by_robots?(link) }
-      found.merge(links.filter_map { |link| link[%r{\A#{instrument_prefix}/([^/?]+)\z}, 1] })
-      queue.concat(links.grep(/\A#{Regexp.escape(start)}\?(.*&)?page=\d+/))
+      found.merge(links.filter_map { |link| link[%r{\A#{list}/([^/?]+)\z}, 1] })
+      queue.concat(links.grep(/\A#{list}(\?(.*&)?page=\d+)?\z/))
     end
     found
   end

@@ -1,7 +1,11 @@
 <% set_seo(**list_seo(@page)) %>
 <% provide(:searched, @page.query) %>
 
-<%= render "home_hero", hero: @hero if @hero %>
+<% if @home %>
+  <%= render "home_hero", idea: @home.idea %>
+  <%= render "home_answers", home: @home %>
+  <%= render "home_figures", pictures: @home.pictures if @home.pictures.any? %>
+<% end %>
 
 <% if @markets&.any? %>
   <section class="market-strip" aria-label="<%= t("live_quotes.markets.title") %>">
@@ -20,7 +24,7 @@
       } do %>
     <%= tag.div(class: "title-row",
                 data: { controller: "page-title", page_title_text_value: content_for(:title) }) do %>
-      <% if @hero || @first_steps %>
+      <% if @home || @first_steps %>
         <h2><%= t("assets.index.most_traded") %></h2>
       <% else %>
         <h1><%= list_heading(@page) %></h1>
@@ -72,6 +76,12 @@
       </div>
     <% end %>
 
-    <%= render "shared/pagination", pagy: @page.pagy, turbo_frame: "assets_content" %>
+    <% if @page.short? %>
+      <p class="mt-4"><%= link_to t("assets.index.whole_list", count: number_with_delimiter(@page.pagy.count)), instruments_path, class: "btn btn-outline", data: { turbo_frame: "_top" } %></p>
+    <% else %>
+      <%= render "shared/pagination", pagy: @page.pagy, turbo_frame: "assets_content" %>
+    <% end %>
   <% end %>
 </div>
+
+<%= render "home_closing" if @home %>

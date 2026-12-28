@@ -25,7 +25,7 @@ RSpec.describe "Arena Claude page" do
 
       expect(description).to eq(
         "So far, no. Since Nov 2, 2026, the Claude models have finished 1 round of trading with fake money and " \
-        "beaten the S&P 500 in 0. In the same rounds, an agent that picks at random beat it in 1 of 1."
+        "beaten the S&P 500 in 0. Over the same time, an agent that picks at random beat it in 1 of its 1."
       )
       expect(html.at("meta[name=robots]")&.[]("content").to_s).not_to include("noindex")
       expect(html.css("tbody th").map { |row| row.text.squish }).to eq(["Claude Opus 1 week", "Random Monkey 1 week"])

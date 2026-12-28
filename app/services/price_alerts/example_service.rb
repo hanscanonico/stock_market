@@ -18,7 +18,11 @@ module PriceAlerts
 
     private
 
-    def shares = Assets::UsSession.new.stocks.most_traded_first.limit(KNOWN)
+    # Those of the strategy tests first: everyone knows their names.
+    def shares
+      Assets::UsSession.new.stocks.most_traded_first.limit(KNOWN)
+                       .partition { |share| Arena::Example::ASSETS.include?(share.symbol) }.flatten
+    end
 
     # A dividend lowers the closes before it, so an older price isn't the one that an alert would have met.
     def example(share)

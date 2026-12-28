@@ -42,45 +42,6 @@ RSpec.describe "Home page" do
       expect(page).to have_current_path(new_user_registration_path)
     end
 
-    it "reaches the Alpha Arena leaderboard without an account" do
-      visit root_path
-
-      within(".home-part") { click_link "Alpha Arena" }
-
-      expect(page).to have_current_path(alpha_arena_path)
-    end
-
-    it "says whether Claude beats the S&P 500 so far, and leads to the details" do
-      opus = create(:arena_agent, strategy_key: "claude_opus", horizon: "week")
-      { 0 => 3, 7 => -2, 14 => -1 }.each do |days, made|
-        monday = Date.new(2026, 11, 2) + days
-        create(:arena_round, agent: opus, status: "settled", started_on: monday, ends_on: monday + 6,
-                             return_pct: made, benchmark_return_pct: 1)
-      end
-      visit root_path
-
-      within(".home-part") do
-        expect(page).to have_text("So far, no. Trading fake money, its models beat the index in 1 of 3 rounds.")
-        click_link "Can Claude beat the S&P 500?"
-      end
-
-      expect(page).to have_current_path(arena_claude_path)
-    end
-
-    it "gives no answer about Claude before its first finished round" do
-      visit root_path
-
-      expect(page).to have_css(".home-part", text: "Its models trade fake money every trading day. Their first rounds are still running.")
-    end
-
-    it "reaches the investment simulation without an account" do
-      visit root_path
-
-      within(".home-part") { click_link "Investment simulation" }
-
-      expect(page).to have_current_path(investment_simulations_path)
-    end
-
     it "cannot be dismissed" do
       visit root_path
 
@@ -100,6 +61,7 @@ RSpec.describe "Home page" do
         { "Make a watchlist" => watchlist_path, "Get an email at your price" => indicator_alerts_path,
           "Find stocks by indicator" => screeners_path, "Test a trading strategy" => arena_backtests_path }
           .each { |step, address| expect(page).to have_link(step, href: address) }
+        expect(page.find_link("Find stocks by indicator")).to have_text("The US stocks whose RSI is below 30 or above 70")
       end
 
       it "goes straight to the listing once the member keeps something", :aggregate_failures do
@@ -157,22 +119,107 @@ RSpec.describe "Home page" do
 
         expect(page).to have_current_path(new_user_registration_path)
       end
+    end
+  end
 
-      it "reaches the French leaderboard" do
-        visit "/fr"
+  describe "the answers below the introduction" do
+    include ActiveSupport::Testing::TimeHelpers
 
-        within(".home-part") { click_link "Alpha Arena" }
+    before { travel_to Time.utc(2026, 12, 23, 12) }
 
-        expect(page).to have_current_path("/fr/alpha-arena")
+    def answer(title) = page.find(".home-answer", text: title)
+
+    def drift(symbol, step)
+      days = Array.new(40) { |i| Date.new(2026, 12, 22) - (39 - i) }
+      seed_asset_values(create(:stock, symbol: symbol), days) { |_date, i| { close: 100.0 + (step * i) } }
+    end
+
+    it "tells what a monthly plan became, in both languages, and leads to the simulation", :aggregate_failures do
+      days = [Date.new(2026, 10, 23), Date.new(2026, 11, 23), Date.new(2026, 12, 22)]
+      seed_asset_values(create(:etf, symbol: "SPY"), days) { |_date, i| { close: [100, 200, 400][i] } }
+
+      visit "/fr"
+      expect(answer("Et si vous achetiez simplement tous les mois ?"))
+        .to have_text("200 $ par mois dans le S&P 500 depuis octobre 2026 vaudraient 1 200 $ aujourd'hui, pour 400 $ versés.", normalize_ws: true)
+
+      visit root_path
+      plan = answer("What if you just bought every month?")
+      expect(plan).to have_text("$200 a month in the S&P 500 since October 2026 would be worth $1,200 today, for $400 paid in.")
+      expect(plan).to have_text("What it is worth").and have_text("What you paid in").and have_css("svg")
+      plan.click_link "Change the amount, the asset or the dates"
+      expect(page).to have_current_path(investment_simulations_path)
+    end
+
+    it "lists the stocks past a condition, and leads to all of them", :aggregate_failures do
+      6.times { |i| drift("DOWN#{i}", -1.0) }
+      visit root_path
+
+      matches = answer("Find the stocks that meet your condition")
+      expect(matches).to have_text("6 US stocks have lost far more than they gained lately").and have_css("tbody tr", count: 5)
+      expect(matches).to have_link("Choose another condition", href: screeners_path)
+      matches.click_link "See all 6"
+      expect(page).to have_current_path("/screeners/oversold-stocks")
+    end
+
+    it "says whether Claude beats the S&P 500 so far, next to chance, and leads to the details", :aggregate_failures do
+      opus, monkey = %w[claude_opus random_monkey].map { create(:arena_agent, strategy_key: it, horizon: "week") }
+      { 0 => 3, 7 => -2, 14 => -1 }.each { |days, made| create(:arena_round, :on_record, agent: opus, day: Date.new(2026, 11, 2) + days, return_pct: made) }
+      create(:arena_round, :on_record, agent: monkey, day: Date.new(2026, 11, 2), return_pct: 2)
+      visit root_path
+
+      claude = answer("Can an AI beat the S&P 500?")
+      expect(claude).to have_text("So far, no. Claude, the AI made by Anthropic, invests fake money here every trading day. " \
+                                  "Its models have beaten the index in 1 of their 3 rounds. " \
+                                  "Over the same time, an agent that picks at random beat it in 1 of its 1.")
+      expect(claude).to have_css("tbody tr", count: 2)
+      claude.click_link "What Claude buys, and its rounds under way"
+      expect(page).to have_current_path(arena_claude_path)
+    end
+
+    it "draws what the pages of figures say, and leads to each and to all of them", :aggregate_failures do
+      visit root_path
+
+      figures = page.find(".home-figures")
+      expect(figures).to have_css("h2", text: "What the past says")
+      expect(figures).to have_css("a[href='/holding-periods'] svg")
+      figures.click_link "All #{MarketStatistics::PAGES.size} pages of figures"
+      expect(page).to have_current_path(market_statistics_path)
+    end
+
+    it "asks nothing that it can't answer yet", :aggregate_failures do
+      visit root_path
+
+      expect(page).to have_css(".home-hero")
+      expect(page).to have_no_css(".home-answer")
+    end
+
+    it "opens the list for a visitor, who finds the rest behind a link", :aggregate_failures do
+      stub_const("Assets::IndexPage::SHORT", 2)
+      create_list(:stock, 3)
+      visit root_path
+      expect(page).to have_css(".instrument-list tbody tr", count: 2)
+
+      visit root_path(page: 1)
+      expect(page).to have_css(".instrument-list tbody tr", count: 3)
+
+      visit "/fr"
+      click_link "Voir les 3 actifs"
+      expect(page).to have_current_path("/fr/instruments")
+    end
+
+    it "ends with what is free and who makes the site, for visitors alone", :aggregate_failures do
+      visit root_path
+      within(".site-pitch") do
+        expect(page).to have_css("h2", text: "Everything above is free to read").and have_link("Create a free account")
+        expect(page).to have_link("About VantageLedger", href: about_path)
       end
 
-      it "reaches the simulation" do
-        visit "/fr"
-
-        within(".home-part") { click_link "Simulation" }
-
-        expect(page).to have_current_path("/fr/investment_simulations")
-      end
+      stub_const("Assets::IndexPage::SHORT", 2)
+      create_list(:stock, 3)
+      login_as(create(:user), scope: :user)
+      visit root_path
+      expect(page).to have_no_css(".site-pitch")
+      expect(page).to have_css(".instrument-list tbody tr", count: 3)
     end
   end
 

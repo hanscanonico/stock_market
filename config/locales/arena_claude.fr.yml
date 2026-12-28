@@ -17,7 +17,7 @@ fr:
       record:
         one: "Depuis le %{date}, les modèles Claude ont terminé %{count} manche de trading avec de l'argent fictif, et ont fait mieux que le S&P 500 dans %{beaten} cas."
         other: "Depuis le %{date}, les modèles Claude ont terminé %{count} manches de trading avec de l'argent fictif, et ont fait mieux que le S&P 500 dans %{beaten} d'entre elles."
-      baseline: "Dans les mêmes manches, un agent qui choisit au hasard a fait mieux que l'indice %{beaten} fois sur %{finished}."
+      baseline: "Sur la même période, un agent qui choisit au hasard a fait mieux que l'indice %{beaten} fois sur %{finished}."
       waiting: "Des modèles Claude placent de l'argent fictif face au S&P 500. Leurs premières manches complètes sont encore en cours."
       table:
         title: "Le bilan à ce jour"

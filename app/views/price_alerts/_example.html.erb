@@ -3,8 +3,7 @@
 <%= form_with url: new_price_alert_path, method: :get, class: "alert-example",
               data: { controller: "price-alert-example", price_alert_example_levels_value: price_alert_example_levels(example) } do %>
   <%= hidden_field_tag :asset_id, example.asset.id, id: nil %>
-  <%= content_tag heading, t("price_alerts.example.title", symbol: example.asset.symbol, date: price_alert_example_day(example.start.date)),
-                  class: "alert-example-title" %>
+  <%= content_tag heading, price_alert_example_title(example), class: "alert-example-title" %>
   <div class="alert-example-chart" style="--down: <%= example.shown.down %>%; --across: <%= example.shown.across %>%" data-price-alert-example-target="chart">
     <p class="alert-example-email" data-price-alert-example-target="email"><%= email %></p>
     <div class="alert-example-plot">
@@ -21,6 +20,7 @@
       <span><%= price_alert_example_day(example.finish.date) %></span>
     </div>
   </div>
+  <p class="alert-example-note"><%= t("price_alerts.example.note") %></p>
   <div class="alert-example-controls">
     <label class="text-sm font-medium" for="example_price"><%= t("price_alerts.example.price") %></label>
     <%= range_field_tag :price, example.shown.price,

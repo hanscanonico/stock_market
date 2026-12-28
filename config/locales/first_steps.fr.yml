@@ -7,4 +7,6 @@ fr:
       alert: "Recevoir une alerte à votre prix"
       alert_text: "Un e-mail quand le cours l'atteint, ou quand un indicateur remplit une condition."
       screen: "Trouver des actions par indicateur"
+      screen_text: "Les actions américaines dont le RSI est sous 30 ou au-dessus de 70, et vos propres conditions."
       strategy: "Tester une stratégie"
+      strategy_text: "Testez vos règles de trading sur dix ans de prix, puis faites-les tourner au jour le jour avec de l'argent fictif."
