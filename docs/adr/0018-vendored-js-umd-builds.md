@@ -27,8 +27,9 @@ Vendor every library as one file that needs no other:
   server for: session recording, web vitals, dead clicks and surveys. `cookie_consent_controller.js`
   gives it our address for each.
 
-`package.json` pins the versions, and Dependabot bumps them there. `bin/vendor_js sync` downloads each
-pinned version into place, and `bin/vendor_js check` fails when a vendored file differs from its pin.
+`package.json` pins the versions. `bin/vendor_js sync` downloads each pinned version into place, and
+`bin/vendor_js check` fails when a vendored file differs from its pin. Once a month, Dependabot bumps the
+pins to releases that are at least a week old, and `vendor-sync.yml` adds their files to its pull request.
 
 ## Consequences
 
