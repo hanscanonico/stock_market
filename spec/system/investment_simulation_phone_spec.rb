@@ -38,6 +38,16 @@ RSpec.describe "The investment simulator on a phone", :js do
     end
   end
 
+  it "leaves no gap beside the three figures of a single purchase, here or on a computer", :aggregate_failures do
+    [390, 1100].each do |width|
+      emulate_width(width)
+      simulate(frequency: "once")
+
+      row, last = [find(".key-figures-list"), all(".key-figure", count: 3).last].map(&:rect)
+      expect(last.x + last.width).to be_within(1).of(row.x + row.width), "at #{width}"
+    end
+  end
+
   it "shows the whole growth chart inside its card, readable", :aggregate_failures do
     emulate_width(360)
     simulate
