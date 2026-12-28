@@ -42,7 +42,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
     month = create(:arena_round, :on_record, agent: create(:arena_agent, horizon: "month"), rank: 1)
     create(:arena_snapshot, round: month, date: month.ends_on)
     visit alpha_arena_path
-    expect(page).to have_text("in one-week rounds, the strategies have beaten it 55% of the time")
+    expect(page).to have_css("h1 + p", text: "So far, only one of the 2 strategies has beaten it in more than half of its one-week rounds.")
 
     click_link "Each strategy's record"
 

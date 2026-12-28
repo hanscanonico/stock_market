@@ -45,6 +45,23 @@ RSpec.describe "Alpha Arena" do
     end
   end
 
+  it "answers above the chart, then says who is ahead in the round under way", :aggregate_failures do
+    start = Date.current - 4
+    { "claude_opus" => 1000, "random_monkey" => -500 }.each do |key, daily|
+      round = create(:arena_round, agent: create(:arena_agent, horizon: "week", strategy_key: key, name: key.humanize), started_on: start)
+      5.times { |day| create(:arena_snapshot, round: round, date: start + day, total_value: 100_000 + (daily * day)) }
+    end
+    seed_asset_values(create(:etf, symbol: "SPY"), [start, Date.current]) { |_, index| { close: [500, 550][index] } }
+
+    visit alpha_arena_path
+
+    expect(page).to have_css("h2", text: "No Claude model has beaten the S&P 500 since #{I18n.l(start, format: :session)}")
+    expect(page).to have_css("h2 + p", exact_text: "Every Claude model did better than the monkey that picks at random. Each round's result rolls into the next.")
+    expect(page).to have_css("h2", text: "Who is ahead in the round that began #{I18n.l(start, format: :session)}")
+    expect(page).to have_css("nav[aria-label='Round length']", text: /Rounds of\s+1 week/)
+    expect(page).to have_link("What Claude holds now, and why", href: arena_stock_picks_path)
+  end
+
   it "says the results are hypothetical on an agent page" do
     agent = create(:arena_agent, horizon: "week", slug: "notice-agent")
 

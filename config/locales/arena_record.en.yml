@@ -9,7 +9,10 @@ en:
         other: "%{count} of the %{strategies} beat it in more than half of their rounds."
       random: "The one that picks at random beat it in %{beaten} of %{finished}."
       note: "The average gap is a strategy's return after trading costs minus the S&P 500's over the same days, held through SPY with dividends. Only rounds that a strategy played from their first day count, and it is listed once it has %{count} of them. A strategy that arrived later has played fewer rounds. Telling skill from luck takes years."
-      answer: "So far, in one-week rounds, the strategies have beaten it %{share} of the time."
+      answer:
+        zero: "So far, none of the %{strategies} strategies has beaten it in more than half of its one-week rounds."
+        one: "So far, only one of the %{strategies} strategies has beaten it in more than half of its one-week rounds."
+        other: "So far, %{count} of the %{strategies} strategies have beaten it in more than half of their one-week rounds."
       see: "Each strategy's record"
       whole_rounds: "An agent's record against the S&P 500 appears after its first full round. It counts only rounds that the agent played from their first day."
       partial: "Not a full round"

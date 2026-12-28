@@ -1,4 +1,5 @@
 <nav class="arena-tabs" aria-label="<%= t("arena.tabs_label") %>">
+  <span class="arena-tabs-label" aria-hidden="true"><%= t("arena.rounds_of") %></span>
   <% leaderboard.horizons.each do |horizon| %>
     <%= link_to t("arena.horizons.#{horizon}"), alpha_arena_path(horizon: horizon),
                 class: "tab-link", aria: { current: ("page" if horizon == leaderboard.selected_horizon) },
@@ -8,16 +9,18 @@
 
 <% if leaderboard.ai_chart %>
   <section class="arena-panel">
-    <h2><%= t("arena.ai_chart.title") %></h2>
-    <p class="text-sm text-muted m-0"><%= t("arena.ai_chart.subtitle", date: l(leaderboard.ai_chart.since, format: :session)) %></p>
+    <h2><%= arena_ai_chart_title(leaderboard.ai_chart) %></h2>
+    <p class="text-sm text-muted m-0"><%= arena_ai_chart_reading(leaderboard.ai_chart) %></p>
     <%= render "arena/line_chart", data: leaderboard.ai_chart.data, options: leaderboard.ai_chart.options,
-                                   label: t("arena.ai_chart.title") %>
+                                   label: arena_ai_chart_title(leaderboard.ai_chart) %>
     <p class="text-sm mt-3 mb-0">
-      <%= link_to t("arena.claude.nav"), arena_claude_path, data: { turbo_frame: "_top" } %>
-      · <%= link_to t("arena.stock_picks.nav"), arena_stock_picks_path, data: { turbo_frame: "_top" } %>
+      <%= link_to t("arena.ai_chart.holdings"), arena_stock_picks_path, data: { turbo_frame: "_top" } %>
+      · <%= link_to t("arena.ai_chart.record"), arena_claude_path, data: { turbo_frame: "_top" } %>
     </p>
   </section>
 <% end %>
+
+<p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
 
 <% if leaderboard.last_result %>
   <p class="text-sm mt-4 mb-4">
@@ -36,6 +39,9 @@
     <p class="text-muted"><%= t("arena.empty") %></p>
   </div>
 <% else %>
+  <% if leaderboard.board_start %>
+    <h2 class="mt-8"><%= t("arena.under_way", date: arena_date(leaderboard.board_start)) %></h2>
+  <% end %>
   <%= tag.div(**live_quotes_attributes("live_arena", live_arena_path(horizon: leaderboard.selected_horizon))) do %>
     <%= render "arena/standings", leaderboard: leaderboard %>
   <% end %>
