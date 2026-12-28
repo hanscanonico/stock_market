@@ -16,8 +16,9 @@ module Charts
     attr_reader :values
 
     # What each column stands for => [low, high, value marked across], nil where there is no such value.
-    def initialize(values)
+    def initialize(values, most_steps: MOST_STEPS)
       @values = values
+      @most_steps = most_steps
     end
 
     def middles = @middles ||= rows.each_index.map { |index| ((index + 0.5) * room).round(2) }
@@ -55,7 +56,7 @@ module Charts
     def start(middle, size) = "M#{(middle - (size / 2)).round(2)}"
     def width(share) = ([room, WIDEST_ROOM].min * share).round(2)
     def room = SIZE / rows.size
-    def step = @step ||= scale.round_step(MOST_STEPS)
+    def step = @step ||= scale.round_step(@most_steps)
     def scale = @scale ||= Scale.new([0, *rows.flatten.compact].map(&:to_f), least: LEAST_RANGE, height: SIZE)
   end
 end

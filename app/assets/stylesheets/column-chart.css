@@ -37,6 +37,11 @@
   stroke-width: calc(var(--border-width-2) * 3);
 }
 
+/* A long range leaves little height to the short ones, and to the mark across them. */
+.range-chart svg { height: 15rem; }
+
+.range-chart .column-chart-edges { stroke-width: calc(var(--border-width-2) * 2); }
+
 /* Forced colors take the band away and draw these borders. */
 .column-chart .chart-reader-mark {
   width: calc(100% / var(--columns));

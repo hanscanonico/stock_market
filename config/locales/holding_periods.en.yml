@@ -14,6 +14,13 @@ en:
       zero: "None of the %{total} periods of %{years} years ended in a loss. The worst started at the end of %{start}: %{worst} a year."
       one: "One of the %{total} periods of %{years} years ended in a loss. It started at the end of %{start}: %{worst} a year."
       other: "%{count} of the %{total} periods of %{years} years ended in a loss. The worst started at the end of %{start}: %{worst} a year."
+    chart:
+      title: "Return per year, by number of years held"
+      label: "%{name}: worst, median and best yearly return, by number of years held"
+      range: "from the worst to the best"
+      worst: "worst"
+      median: "median"
+      best: "best"
     table: "%{name}: yearly return by holding period"
     columns:
       held: "Held for"

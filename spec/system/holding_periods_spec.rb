@@ -30,12 +30,24 @@ RSpec.describe "Returns by holding period" do
       expect(page).to have_text("Up to the end of November 2015.")
     end
 
+    it "draws the returns of each length, from the worst to the best with the median across", :aggregate_failures do
+      visit "/holding-periods"
+
+      expect(small_chart).to eq(
+        label: "S&P 500: worst, median and best yearly return, by number of years held",
+        legend: ["from the worst to the best", "median"], scale: %w[−60% −40% −20% 0%], names: %w[1 5 10],
+        readings: ["1 year · worst −78.4% · median +7.2% · best +12.0%", "5 years · worst −22.9% · median +7.3% · best +9.9%",
+                   "10 years · worst −8.7% · median +7.6% · best +8.2%"]
+      )
+      expect(first(".column-chart-marks")["d"]).to eq("M12.17,5.3h9.0M45.5,5.2h9.0M78.83,4.9h9.0")
+    end
+
     it "puts the CAC 40 first in French", :aggregate_failures do
       import_fund
       visit "/fr/holding-periods"
 
       expect(names).to eq(["CAC 40", "S&P 500"])
-      expect(first("thead").all("th").map { |header| header.text.squish }).to eq(["Durée", "En perte", "Pire par an", "Médiane par an", "Meilleure par an"])
+      expect(first("thead").all("th").map { |header| header.text.squish }).to eq(["Durée", "En perte", "Pire par an", "Médiane par an", "Meilleur par an"])
       expect(table_rows.first).to eq("1 an | 30 % 98 sur 325 | −42,6 % | +13,5 % | +90,9 %")
       expect(page).to have_text("24 des 217 périodes de 10 ans ont fini en perte. La pire a commencé fin août 2000 : −3,2 % par an.")
     end

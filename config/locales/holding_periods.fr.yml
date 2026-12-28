@@ -14,13 +14,20 @@ fr:
       zero: "Aucune des %{total} périodes de %{years} ans n'a fini en perte. La pire a commencé fin %{start} : %{worst} par an."
       one: "Une seule des %{total} périodes de %{years} ans a fini en perte. Elle a commencé fin %{start} : %{worst} par an."
       other: "%{count} des %{total} périodes de %{years} ans ont fini en perte. La pire a commencé fin %{start} : %{worst} par an."
+    chart:
+      title: "Rendement par an selon la durée de détention"
+      label: "%{name} : pire, médian et meilleur rendement par an, selon la durée de détention"
+      range: "du pire au meilleur"
+      worst: "pire"
+      median: "médiane"
+      best: "meilleur"
     table: "%{name} : rendement par an selon la durée de détention"
     columns:
       held: "Durée"
       loss: "En perte"
       worst: "Pire"
       median: "Médiane"
-      best: "Meilleure"
+      best: "Meilleur"
       yearly: "par an"
     years:
       one: "%{count} an"
