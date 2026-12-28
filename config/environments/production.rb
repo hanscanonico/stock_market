@@ -17,8 +17,6 @@ Rails.application.configure do
   config.x.joined_stylesheet = "site"
   config.assets.paths << Rails.root.join("tmp/stylesheets")
 
-  config.active_storage.service = :local
-
   config.assume_ssl = true
 
   config.force_ssl = true

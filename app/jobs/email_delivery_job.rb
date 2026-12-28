@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "net/smtp"
+
 # Sends the emails of deliver_later, again for over an hour while the mail server can't be reached or turns them away.
 class EmailDeliveryJob < ActionMailer::MailDeliveryJob
   queue_as :notifications

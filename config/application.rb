@@ -2,7 +2,14 @@
 
 require_relative "boot"
 
-require "rails/all"
+require "rails"
+# In place of rails/all, which also opens the public routes of Active Storage, Action Mailbox and Action Text.
+require "active_record/railtie"
+require "action_controller/railtie"
+require "action_view/railtie"
+require "action_mailer/railtie"
+require "active_job/railtie"
+require "action_cable/engine"
 
 Bundler.require(*Rails.groups)
 

@@ -6,7 +6,7 @@ require "rails_helper"
 RSpec.describe "Odd parameters" do
   shapes = { "a list" => "%s[]=x", "a hash" => "%s[a]=x", "nothing" => "%s=", "a word" => "%s=zz%%27",
              "a huge number" => "%s=99999999999999999999999" }
-  elsewhere = %r{\A(?:rails/|devise|users/omniauth|doorkeeper|oauth/|mcp|active_storage|action_|turbo/)}
+  elsewhere = %r{\A(?:rails/|devise|users/omniauth|doorkeeper|oauth/|mcp|turbo/)}
   year = Date.current.last_year.year.to_s
   path_values = { symbol: "AAPL", pair: "AAPL-vs-MSFT", year: year, market_year: year, performer_year: year, month: "03",
                   day: (Date.new(year.to_i, 3, 3)..).find(&:on_weekday?).strftime("%d"), quarter: "q1", kind: "sma", currency: "euros", study: "corrections", group: "sp-500-sectors",
