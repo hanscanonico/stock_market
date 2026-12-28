@@ -182,6 +182,7 @@ class LiveQuotesController < ApplicationController
     price_alerts = current_user.price_alerts.includes(:asset).where(asset: assets)
     @waiting = price_alerts.waiting
     @gone_off = price_alerts.gone_off.where(updated_at: 1.day.ago..)
+    @sketches = IndicatorAlerts::Sketches.new(@gone_off, @list)
   end
 
   def group_page(name)

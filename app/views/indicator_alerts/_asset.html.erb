@@ -1,0 +1,5 @@
+<%# locals: (asset:) %>
+<%= link_to instrument_path(asset), class: "alert-asset" do %>
+  <span class="font-semibold"><%= asset.common_name %></span>
+  <span class="text-muted text-xs"><%= asset.other_name %></span>
+<% end %>

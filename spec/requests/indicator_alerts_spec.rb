@@ -100,7 +100,7 @@ RSpec.describe "IndicatorAlerts" do
         publish(live_quote("AAPL", price: 131.58, previous_close: 129.0))
         get indicator_alerts_path, headers: { "Sec-Fetch-Dest" => "document" }
 
-        prices = response.parsed_body.css(".alert-row .asset-table-price, .alert-row .asset-table-change")
+        prices = response.parsed_body.css(".alert-price > span")
         expect(prices.map { |price| price.text.squish }).to eq(["$131.58 Live", "▲ +2.00%"] * 2)
         expect(prices.pluck("id").uniq.size).to eq(4)
         expect(response.body).to include("Checked on daily closes. Those that say so are also checked during the session",
@@ -109,6 +109,20 @@ RSpec.describe "IndicatorAlerts" do
         # The average of the last 19 closes and of the price.
         expect(lines(now: true)).to all(eq("At the current price: SMA (20) at 120.579"))
       end
+    end
+
+    it "draws the past year in each row, and says once how to read it", :aggregate_failures do
+      travel_to(Date.new(2026, 12, 22))
+      seed(asset)
+      create(:indicator_alert, user: user, asset: asset, indicator_kind: "sma", period: 10, threshold: 200)
+      get indicator_alerts_path
+      expect(response.body.scan(I18n.t("alerts.index.sketches")).size).to eq(1)
+
+      create(:price_alert, user: user, asset: asset, price: 200)
+      get indicator_alerts_path
+      expect(response.body.scan(I18n.t("alerts.index.sketches")).size).to eq(1)
+      drawn = response.parsed_body.css(".alert-row").map { |row| row.css(".alert-sketch line, .alert-sketch polyline, .alert-sketch span").map(&:name) }
+      expect(drawn).to eq([%w[line polyline span]] * 2)
     end
 
     it "reads the prices of every alert at once" do

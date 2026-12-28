@@ -420,11 +420,10 @@ RSpec.describe "Indicator Alerts", :js do
       visit indicator_alerts_path
       expect(page).to have_text("On Dec 21, 2026: RSI (14) at 100")
 
-      # badge-success = active, badge-info = paused
-      expect(page).to have_css(".badge-success")
+      expect(page).to have_no_css(".alert-row .badge")
 
       click_button I18n.t("alerts.actions.pause")
-      expect(page).to have_css(".badge-info")
+      expect(page).to have_css(".alert-row .badge", text: "Paused")
       expect(page).to have_text("On Dec 21, 2026: RSI (14) at 100")
 
       accept_confirm do

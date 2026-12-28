@@ -18,7 +18,9 @@ RSpec.describe "Saved screens and alerts on a phone", :js do
 
   def sign_in_with_rows(user)
     create(:saved_screener, user: user, name: "x" * 60, notify: user.pro?)
-    create(:indicator_alert, user: user, asset: create(:stock, name: "Apple Inc."), last_triggered_at: 2.days.ago)
+    apple = create(:stock, name: "Apple Inc.")
+    seed_asset_values(apple, Array.new(40) { |i| i.days.ago.to_date }) { |_, i| { close: 1000 + i } }
+    create(:indicator_alert, user: user, asset: apple, last_triggered_at: 2.days.ago)
     login_as(user, scope: :user)
   end
 
@@ -30,8 +32,9 @@ RSpec.describe "Saved screens and alerts on a phone", :js do
       [saved_screeners_path, indicator_alerts_path].each do |path|
         visit path
 
-        expect(page).to have_css("html[lang=#{locale}] .alert-row-right .btn-danger")
+        expect(page).to have_css("html[lang=#{locale}] .alert-row button", text: I18n.t("alerts.actions.delete", locale: locale))
         expect(past_the_edge).to be_empty
+        expect(page).to have_css(".alert-sketch", visible: :visible) if path == indicator_alerts_path
       end
     end
   end

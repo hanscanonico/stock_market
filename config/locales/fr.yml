@@ -1493,6 +1493,7 @@ fr:
       title: "Mes alertes"
       description: "Gérez vos alertes d'indicateurs."
       empty: "Aucune alerte. Parcourez un actif pour créer votre première alerte."
+      sketches: "Les petits graphiques montrent l'année écoulée. Le trait pointillé est ce que l'alerte attend."
     new:
       title: "Nouvelle alerte sur indicateur"
       lead: "Nous regardons chaque clôture et vous écrivons dès que votre condition se réalise."

@@ -4,14 +4,17 @@
   <h1><%= t("alerts.index.title") %></h1>
   <%= render "push_subscriptions/device" %>
 
-  <%= tag.div(**live_alerts_attributes(@indicator_alerts, @list)) do %>
+  <%= tag.div(**live_alerts_attributes(@page.indicator_alerts, @page.list)) do %>
     <section class="mt-6" id="price-alerts">
       <div class="title-row">
         <h2><%= t("price_alerts.heading") %></h2>
         <%= link_to t("price_alerts.new.title"), new_price_alert_path, class: "btn btn-primary btn-sm" %>
       </div>
-      <p class="text-muted text-sm"><%= t("price_alerts.how") %> <%= list_price_note(@list) if @price_alerts.any? %></p>
-      <%= render @price_alerts, list: @list %>
+      <p class="text-muted text-sm"><%= t("price_alerts.how") %></p>
+      <% if @page.price_alerts.any? %>
+        <div class="alert-list"><%= render @page.price_alerts, list: @page.list, sketches: @page.sketches %></div>
+        <p class="list-notes"><%= t("alerts.index.sketches") %> <%= t("price_alerts.between_looks") %> <%= list_price_note(@page.list) %></p>
+      <% end %>
     </section>
 
     <section class="mt-8" id="indicator-alerts">
@@ -19,12 +22,15 @@
         <h2><%= t("alert_values.heading") %></h2>
         <%= link_to t("alert_values.new"), new_indicator_alert_path, class: "btn btn-primary btn-sm" %>
       </div>
-      <% if @indicator_alerts.empty? %>
+      <% if @page.indicator_alerts.empty? %>
         <p class="text-muted"><%= t("alerts.index.empty") %></p>
       <% else %>
         <div id="indicator_alerts">
-          <p class="text-muted text-sm"><%= t("alert_values.checked") %> <%= list_price_note(@list) if @price_alerts.empty? %></p>
-          <%= render @indicator_alerts, current_values: @current_values, values_now: @values_now, list: @list %>
+          <p class="text-muted text-sm"><%= t("alert_values.checked") %></p>
+          <div class="alert-list"><%= render @page.indicator_alerts, page: @page %></div>
+          <% if @page.price_alerts.empty? %>
+            <p class="list-notes"><%= t("alerts.index.sketches") %> <%= list_price_note(@page.list) %></p>
+          <% end %>
         </div>
       <% end %>
     </section>
@@ -36,7 +42,7 @@
     <%= render "watchlists/move_emails" %>
   </section>
 
-  <%= render "arena/follows/list", follows: @follows %>
+  <%= render "arena/follows/list", follows: @page.follows %>
 
   <section class="mt-8" id="claude-emails">
     <h2><%= link_to t("arena.claude_emails.heading"), arena_stock_picks_path %></h2>

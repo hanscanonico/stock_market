@@ -14,13 +14,9 @@ class IndicatorAlertsController < ApplicationController
   before_action -> { leave_retired_asset(@indicator_alert.asset) }, only: %i[edit update]
 
   def index
-    @pagy, @indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
-    @current_values = IndicatorAlerts::CurrentValues.build(alerts: @indicator_alerts)
-    @price_alerts = current_user.price_alerts.includes(:asset).newest_first
-    @list = LiveQuotes::PriceList.new([*@price_alerts, *@indicator_alerts].map(&:asset).uniq, extended_hours: false)
-    @values_now = IndicatorAlerts::ValuesNow.build(alerts: @indicator_alerts, list: @list)
-    @follows = current_user.arena_follows.current
-    ask_as_the_page_opens { ask_for_list(@list) }
+    @pagy, indicator_alerts = pagy(current_user.indicator_alerts.includes(:asset).order(created_at: :desc))
+    @page = IndicatorAlerts::IndexPage.build(user: current_user, indicator_alerts: indicator_alerts)
+    ask_as_the_page_opens { ask_for_list(@page.list) }
   end
 
   def new
