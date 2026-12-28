@@ -61,7 +61,7 @@ services:
 
   cloudflared:
     <<: *live-site
-    image: cloudflare/cloudflared:2026.8.3
+    image: cloudflare/cloudflared:2026.12.2
     mem_limit: 256m
     memswap_limit: 256m
     command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN:-}
