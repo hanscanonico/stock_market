@@ -8,8 +8,7 @@ x-live-site: &live-site
 services:
   db:
     <<: *live-site
-    # Not another Debian: its own sorting of text would leave the indexes out of order.
-    image: postgres:17.12-trixie
+    image: postgres:17
     environment:
       POSTGRES_USER: vantageledger
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
