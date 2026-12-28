@@ -30,10 +30,13 @@ module YearlyFallsHelper
   end
 
   def yearly_falls_chart_words(index)
-    years = index.drawn_years.map(&:first)
+    years = index.chart.values
     { title: t("yearly_falls.chart.title"), label: t("yearly_falls.chart.label", name: index.name),
       series: [t("yearly_falls.chart.change"), t("yearly_falls.chart.fall")],
-      names: years.map { |year| yearly_fall_label(index, year) }, short_names: years.map { it if (it % 10).zero? } }
+      rows: years.map do |year, (change, fall)|
+        [yearly_fall_label(index, year), article_percent(change), article_gap(fall)]
+      end,
+      short_names: years.keys.map { |year| year if (year % 10).zero? } }
   end
 
   # The asterisk is explained under the table.

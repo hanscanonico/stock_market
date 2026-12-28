@@ -8,7 +8,10 @@ module CalendarMonthsHelper
       t("calendar_months.columns.#{years}", count: Assets::CalendarMonthsService::RECENT_YEARS)
     end
     { title: t("calendar_months.chart.title"), label: t("calendar_months.chart.label", name: index.name),
-      series: series, names: index.months.keys.map { |month| calendar_month_name(month) },
+      series: series,
+      rows: index.chart.values.map do |month, averages|
+        [calendar_month_name(month), *averages.map { article_percent(it) }]
+      end,
       short_names: t("date.abbr_month_names").compact }
   end
 

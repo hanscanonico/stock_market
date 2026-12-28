@@ -4,7 +4,8 @@
   <%= weekday_extremes_text(index.latest, "latest", count: Assets::WeekdaysService::RECENT_YEARS.last) %>
 </p>
 <p class="mt-2"><strong><%= t("weekdays.scale", year: index.first_date.year, gap: weekday_average(index.history.gap, signed: false), move: weekday_average(index.usual_move, signed: false)) %></strong></p>
-<p class="mt-2"><%= t("weekdays.period", from: l(index.first_date, format: :session), to: l(index.last_date, format: :session)) %> <%= t("weekdays.rises") %></p>
+<%= render "shared/column_chart", chart: index.chart, **weekdays_chart_words(index) %>
+<p class="mt-4"><%= t("weekdays.period", from: l(index.first_date, format: :session), to: l(index.last_date, format: :session)) %> <%= t("weekdays.rises") %></p>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("weekdays.table", name: index.name) %>">
   <table class="period-table">
     <thead>

@@ -47,6 +47,11 @@ RSpec.describe "Turn of the month" do
       expect(page).to have_text("did better than another one in 2 of 2 years.")
       expect(table_rows(0)).to eq(["2020s +1.00% 100% −0.05% 0%", "All years +1.00% 100% −0.05% 0%"])
       expect(table_rows(2)).to eq(["2026 +54.9% −17.6%", "2025 +61.2% 0.0%"])
+      expect(small_chart).to eq(
+        label: "S&P 500: average change of a session around the turn of the month and of any other session, by decade",
+        legend: ["turn of the month", "other sessions"], scale: %w[0.0% +0.5% +1.0%], names: ["2020s"],
+        readings: ["2020s · turn of the month +1.00% · other sessions −0.05%"]
+      )
     end
 
     # In 2019 a turn session loses twice as much as another one, yet the few of them lose less in all.

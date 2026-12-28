@@ -20,9 +20,15 @@ fr:
     rises: "Depuis %{year}, l'indice a progressé lors de %{share} des trimestres complets."
     averages: "Le %{highest} trimestre a la moyenne la plus haute (%{high}), et le %{lowest} la plus basse (%{low})."
     extremes: "Meilleur trimestre : %{best} (%{best_change}). Pire : %{worst} (%{worst_change})."
+    recent_averages: "Sous chaque moyenne, celle des %{count} dernières années."
     seasons_table: "%{name} : hausses, moyenne, meilleur et pire de chaque trimestre"
     years_title: "Tous les trimestres depuis %{year}, en %"
     years_table: "%{name} : variation de chaque trimestre et de chaque année, en %"
+    chart:
+      title: "Variation moyenne de chaque trimestre"
+      label: "%{name} : variation moyenne de chaque trimestre, sur toutes les années et sur les 20 dernières"
+      all_years: "depuis %{year}"
+      recent_years: "%{count} dernières années"
     columns:
       quarter: "Trim."
       rises: "Hausses"

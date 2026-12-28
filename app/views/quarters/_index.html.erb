@@ -6,6 +6,8 @@
   <% end %>
 </ul>
 <% if index.seasons.any? %>
+  <%= render "shared/column_chart", chart: index.chart, **quarters_chart_words(index) %>
+  <p class="mt-4"><%= t("quarters.recent_averages", count: Quarters::IndexPage::RECENT_YEARS) %></p>
   <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("quarters.seasons_table", name: index.name) %>">
     <table class="period-table period-table-compact">
       <thead>
@@ -20,7 +22,7 @@
           <tr>
             <th scope="row"><%= t("quarters.short_name", number: season.number) %></th>
             <td><%= whole_percent(season.rise_share) %></td>
-            <td class="<%= article_change_class(season.average) %>"><%= article_percent(season.average) %></td>
+            <td class="<%= article_change_class(season.average) %>"><%= article_percent(season.average) %> <span class="period-table-note"><%= article_percent(season.recent_average) %></span></td>
             <% [season.best, season.worst].each do |quarter| %>
               <td class="<%= article_change_class(quarter.change) %>"><%= article_percent(quarter.change) %> <span class="period-table-note"><%= quarter.year %></span></td>
             <% end %>

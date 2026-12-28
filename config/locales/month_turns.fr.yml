@@ -22,6 +22,12 @@ fr:
     years:
       title: "%{index} année par année"
       note: "Ce qu'a fait chaque groupe de séances sur l'année, mises bout à bout, jusqu'à fin %{month}. En moyenne, une séance du changement de mois a fait mieux qu'une autre lors de %{ahead} années sur %{total}."
+    chart:
+      title: "Variation moyenne d'une séance, par décennie"
+      label: "%{name} : variation moyenne d'une séance au changement de mois et d'une autre séance, par décennie"
+      turns: "changement de mois"
+      others: "autres séances"
+      decade: "%{decade}"
     columns:
       period: "Période"
       year: "Année"

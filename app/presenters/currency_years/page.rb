@@ -27,6 +27,8 @@ module CurrencyYears
     # Newest first, without the running one.
     def years = @years ||= result ? result.full_years.reverse : []
 
+    def chart = Charts::Columns.new(years.reverse.to_h { [it.year, [it.converted, it.dollars]] })
+
     # On the figures as shown.
     def raised_by_dollar = years.count { |year| year.exchange.round(1).positive? }
     def lowered_by_dollar = years.count { |year| year.exchange.round(1).negative? }

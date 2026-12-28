@@ -17,6 +17,12 @@ en:
     names: [~, Monday, Tuesday, Wednesday, Thursday, Friday]
     all_days: "All days"
     rises: "Under each average, the share of sessions that ended higher."
+    short_names: [~, Mon, Tue, Wed, Thu, Fri]
+    chart:
+      title: "Average change of each weekday"
+      label: "%{name}: average change of each weekday, over the whole history and over the last 10 years"
+      history: "since %{year}"
+      latest: "last %{count} years"
     columns:
       day: "Day"
       history: "Since"

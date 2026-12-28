@@ -4,9 +4,12 @@ module Quarters
   class IndexPage
     STUDY = "quarters"
     NUMBERS = 1..4
+    RECENT_YEARS = 20
 
     Season = Data.define(:number, :quarters) do
       delegate :rise_share, :average, to: :summary
+
+      def recent_average = ChangeSummary.of(quarters.last(RECENT_YEARS).map(&:change)).average
 
       def best = quarters.max_by(&:change)
       def worst = quarters.min_by(&:change)
@@ -26,6 +29,7 @@ module Quarters
       def complete = quarters.select(&:complete)
       def rise_share = ChangeSummary.of(complete.map(&:change)).rise_share
       def seasons = complete.group_by(&:number).sort.map { |number, all| Season.new(number: number, quarters: all) }
+      def chart = Charts::Columns.new(seasons.to_h { [it.number, [it.average, it.recent_average]] })
 
       # Newest first, each with four quarters: nil where we have no change.
       def years

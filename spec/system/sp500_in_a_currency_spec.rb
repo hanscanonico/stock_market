@@ -33,6 +33,12 @@ RSpec.describe "The S&P 500 in a currency, year by year" do
       expect(page).to have_css("h1", exact_text: "The S&P 500 in pounds, year by year")
       expect(all("thead th").map(&:text)).to eq(["Year", "In pounds", "In US dollars", "US dollar"])
       expect(table_rows).to eq(["2025 +20.0% +50.0% −20.0%", "2024 +37.5% +10.0% +25.0%", "2023 −4.0% +20.0% −20.0%"])
+      expect(small_chart).to eq(
+        label: "S&P 500: return of each year in pounds and in US dollars",
+        legend: ["in pounds", "in US dollars"], scale: %w[0% +20% +40%], names: ["2025"],
+        readings: ["2023 · in pounds −4.0% · in US dollars +20.0%", "2024 · in pounds +37.5% · in US dollars +10.0%",
+                   "2025 · in pounds +20.0% · in US dollars +50.0%"]
+      )
       expect(page).to have_css("nav a[aria-current]", text: "Statistics")
     end
 
@@ -89,7 +95,7 @@ RSpec.describe "The S&P 500 in a currency, year by year" do
 
     expect(page).to have_css("th", text: "En dollars australiens")
     expect(page.evaluate_script(<<~JS)).to eq([0, 0])
-      [document.documentElement, document.querySelector(".article-table-wrap")].map(box => box.scrollWidth - box.clientWidth)
+      [document.documentElement, document.querySelector(".period-table-container")].map(box => box.scrollWidth - box.clientWidth)
     JS
   ensure
     clear_emulated_width

@@ -11,12 +11,13 @@ RSpec.describe "Returns by quarter" do
     seed_index("^FCHI", changes.map(&:-@))
   end
 
-  # Flat within a quarter, and stopped on January 15, 2025, in the ninth.
-  def seed_index(symbol, changes)
+  # Flat within a quarter, and stopped on the 15th day of the last one.
+  def seed_index(symbol, changes, from: 2023)
     levels = changes.reduce([100.0]) { |all, change| [*all, all.last * (1 + (change / 100.0))] }
-    dates = (Date.new(2022, 12, 1)..Date.new(2025, 1, 15)).select(&:on_weekday?)
+    last_quarter = Date.new(from, 1, 1) >> (3 * (changes.size - 1))
+    dates = (Date.new(from - 1, 12, 1)..(last_quarter + 14)).select(&:on_weekday?)
     seed_asset_values(create(:index, symbol: symbol), dates) do |date, _i|
-      { close: levels[((date.year - 2023) * 4) + date.quarter] }
+      { close: levels[((date.year - from) * 4) + date.quarter] }
     end
   end
 
@@ -35,12 +36,27 @@ RSpec.describe "Returns by quarter" do
       expect(page).to have_text("Since 2023, the index has risen in 63% of complete quarters. " \
                                 "The fourth quarter has the highest average (+14.0%), and the first the lowest (0.0%).")
       expect(page).to have_text("Best quarter: Q4 2023 (+20.0%). Worst: Q1 2024 (−10.0%).")
-      expect(tables.first).to eq(["Q1 | 50% | 0.0% | +10.0% 2023 | −10.0% 2024", "Q2 | 50% | 0.0% | +5.0% 2024 | −5.0% 2023",
-                                  "Q3 | 50% | +1.0% | +2.0% 2024 | 0.0% 2023", "Q4 | 100% | +14.0% | +20.0% 2023 | +8.0% 2024"])
+      expect(tables.first).to eq(["Q1 | 50% | 0.0% 0.0% | +10.0% 2023 | −10.0% 2024", "Q2 | 50% | 0.0% 0.0% | +5.0% 2024 | −5.0% 2023",
+                                  "Q3 | 50% | +1.0% +1.0% | +2.0% 2024 | 0.0% 2023", "Q4 | 100% | +14.0% +14.0% | +20.0% 2023 | +8.0% 2024"])
       expect(tables.second).to eq(["2025 | +4.0* | — | — | — | +4.0*", "2024 | −10.0 | +5.0 | +2.0 | +8.0 | +4.1",
                                    "2023 | +10.0 | −5.0 | 0.0 | +20.0 | +25.4"])
       expect(page).to have_text("* Up to the close of Jan 15, 2025.", count: 2)
       expect(page.text.index("90 stocks")).to be < page.text.index("CAC 40 closes start")
+    end
+
+    it "sets the last 20 years beside all of them, in the chart and in the table", :aggregate_failures do
+      Asset.destroy_all
+      seed_index("^GSPC", [21, -42, 0, 63, *([1, 2, 3, -4] * 20), 1], from: 2005)
+      visit "/returns-by-quarter"
+
+      expect(tables.first.map { |row| row.split(" | ").values_at(0, 2) }).to eq([["Q1", "+2.0% +1.0%"], ["Q2", "−0.1% +2.0%"],
+                                                                                 ["Q3", "+2.9% +3.0%"], ["Q4", "−0.8% −4.0%"]])
+      expect(small_chart).to eq(
+        label: "S&P 500: average change of each quarter, over all years and over the last 20",
+        legend: ["since 2005", "last 20 years"], scale: %w[−4% −2% 0% +2%], names: %w[Q1 Q2 Q3 Q4],
+        readings: ["Q1 · since 2005 +2.0% · last 20 years +1.0%", "Q2 · since 2005 −0.1% · last 20 years +2.0%",
+                   "Q3 · since 2005 +2.9% · last 20 years +3.0%", "Q4 · since 2005 −0.8% · last 20 years −4.0%"]
+      )
     end
 
     it "puts the CAC 40 first in French, and opens from its guide", :aggregate_failures do
@@ -59,7 +75,7 @@ RSpec.describe "Returns by quarter" do
       visit "/returns-by-quarter"
 
       expect(all("li", text: "quarter").map(&:text)).to include("Since 2024, the index has risen in 100% of complete quarters.")
-      expect(tables.first).to eq(["Q4 | 100% | +8.0% | +8.0% 2024 | +8.0% 2024"])
+      expect(tables.first).to eq(["Q4 | 100% | +8.0% +8.0% | +8.0% 2024 | +8.0% 2024"])
       expect(page).to have_no_text("Best quarter").and have_no_text("highest average").and have_no_text("Our CAC 40 closes")
     end
 

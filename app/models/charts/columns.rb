@@ -11,19 +11,21 @@ module Charts
     # Of the room of a column: the rest separates it from the next one.
     COLUMN_SHARE = 0.7
     MARK_SHARE = 0.9
-    WIDEST_ROOM = 7.0
+    WIDEST_ROOM = 10.0
 
     Column = Data.define(:value, :mark, :middle, :left, :top, :height)
 
-    # [[value, second value]]
+    attr_reader :values
+
+    # What each column stands for => [value, second value], nil where there is none.
     def initialize(values)
       @values = values
     end
 
     def columns
-      @columns ||= @values.each_with_index.map do |(value, mark), index|
+      @columns ||= values.each_value.with_index.map do |(value, mark), index|
         middle = (index + 0.5) * room
-        bottom, top = [value, 0].minmax.map { |edge| scale.height_of(edge) }
+        bottom, top = [value.to_f, 0].minmax.map { |edge| scale.height_of(edge) }
         Column.new(value: value, mark: mark, middle: middle.round(2), left: (middle - (column_width / 2)).round(2),
                    top: top, height: (bottom - top).round(1))
       end
@@ -45,9 +47,9 @@ module Charts
     private
 
     def width(share) = ([room, WIDEST_ROOM].min * share).round(2)
-    def room = SIZE / @values.size
+    def room = SIZE / values.size
     def step = @step ||= scale.round_step(MOST_STEPS)
 
-    def scale = @scale ||= Scale.new([0, *@values.flatten.compact].map(&:to_f), least: LEAST_RANGE, height: SIZE)
+    def scale = @scale ||= Scale.new([0, *values.values.flatten.compact].map(&:to_f), least: LEAST_RANGE, height: SIZE)
   end
 end

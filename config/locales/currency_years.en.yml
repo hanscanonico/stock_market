@@ -13,6 +13,11 @@ en:
     average: "From %{from} to %{to}, it returned %{converted} a year on average %{in}, and %{dollars} in US dollars, dividends included."
     effect: "The US dollar rose %{against} in %{raised} of these %{count} years, which added to the return, and fell in %{lowered}, which took from it."
     widest_gap: "The widest gap was in %{year}: %{converted} %{in}, against %{dollars} in US dollars."
+    chart:
+      title: "Return of each year"
+      label: "S&P 500: return of each year %{in} and in US dollars"
+      dollars: "in US dollars"
+    table: "S&P 500: return of each year %{in} and in US dollars, and change of the US dollar"
     columns:
       dollars: "In US dollars"
       exchange: "US dollar"

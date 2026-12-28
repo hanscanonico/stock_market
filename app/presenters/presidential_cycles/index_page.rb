@@ -38,6 +38,7 @@ module PresidentialCycles
     end
 
     def any_year = line(nil, finished)
+    def chart = Charts::Columns.new(lines.to_h { [it.position, [it.all_terms.average, it.recent_terms.average]] })
 
     def best(period)
       averages = lines.index_with { |line| line.public_send(period).average }.compact
