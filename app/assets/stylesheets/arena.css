@@ -224,15 +224,7 @@
   box-shadow: var(--shadow-md);
 }
 
-.arena-save-name {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  width: 100%;
-}
-
-.arena-save-name .form-input {
+.arena-save-panel .form-input {
   flex: 1 1 14rem;
 }
 

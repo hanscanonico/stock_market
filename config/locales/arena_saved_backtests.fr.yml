@@ -10,7 +10,6 @@ fr:
         others: "Tous les autres"
         hint: "Tous vos backtests restent dans votre liste. Ceux enregistrés sous un nom sont en haut."
         name: "Nom de ce backtest"
-        placeholder: "Nommez ce backtest"
         save: "Enregistrer"
         rename: "Renommer"
         remove: "Retirer le nom"

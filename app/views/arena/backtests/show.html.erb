@@ -1,4 +1,4 @@
-<% set_seo(title: t("arena.backtests.show.title", strategy: @page.strategy_label), description: arena_backtest_description(@page), noindex: true) %>
+<% set_seo(title: @page.title, description: arena_backtest_description(@page), noindex: true) %>
 <% turbo_refreshes_with method: :morph, scroll: :preserve %>
 <%= turbo_stream_from @page.backtest if @page.live_updates? %>
 
@@ -10,8 +10,8 @@
   <% end %>
   <div class="title-row">
     <div>
-      <h1><%= @page.name || t("arena.backtests.show.title", strategy: @page.strategy_label) %></h1>
-      <% if @page.name %><p class="mt-1"><%= t("arena.backtests.show.title", strategy: @page.strategy_label) %></p><% end %>
+      <h1><%= @page.heading %></h1>
+      <% if @page.name %><p class="mt-1"><%= @page.title %></p><% end %>
       <p class="text-muted mt-1">
         <% unless @page.continuous? %><span class="badge badge-info"><%= t("arena.horizons.#{@page.backtest.horizon}") %></span><% end %>
         <%= t("arena.backtests.show.window", from: l(@page.starts_on, format: :long), to: l(@page.ends_on, format: :long)) %>

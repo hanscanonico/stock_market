@@ -2,9 +2,9 @@
 <details class="arena-save">
   <summary class="btn btn-outline btn-sm"><%= t("arena.backtests.saved.#{backtest.name ? 'rename' : 'save'}") %></summary>
   <div class="arena-save-panel">
-    <%= form_with model: backtest, scope: :backtest, url: arena_backtest_path(backtest), method: :patch, class: "arena-save-name" do |f| %>
+    <%= form_with model: backtest, scope: :backtest, class: "flex flex-wrap items-center gap-2 w-full" do |f| %>
       <%= f.text_field :name, required: true, maxlength: Arena::Backtest::LONGEST_NAME, class: "form-input",
-                              placeholder: t("arena.backtests.saved.placeholder"), "aria-label": t("arena.backtests.saved.name") %>
+                              placeholder: t("arena.backtests.saved.name"), "aria-label": t("arena.backtests.saved.name") %>
       <%= f.submit t("arena.backtests.saved.save"), class: "btn btn-primary btn-sm" %>
     <% end %>
     <% if backtest.name %>

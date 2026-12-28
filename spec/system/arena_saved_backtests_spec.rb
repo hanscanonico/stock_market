@@ -16,11 +16,11 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
   it "are named from their result, found at the top of the list, then renamed", :aggregate_failures do
     visit arena_backtests_path
     click_link "Custom rules"
-    expect(page).to have_no_field(placeholder: "Name this backtest")
+    expect(page).to have_no_field("Name of this backtest")
     find("summary", text: "Save").click
-    find_field(placeholder: "Name this backtest").fill_in(with: "RSI under 30")
+    fill_in "Name of this backtest", with: "RSI under 30"
     click_button "Save"
-    expect(page).to have_css("h1", text: "RSI under 30").and have_no_field(placeholder: "Name this backtest")
+    expect(page).to have_css("h1", text: "RSI under 30").and have_no_field("Name of this backtest")
 
     click_link "My backtests"
     within(find("h2", text: "Saved under a name").find(:xpath, "following-sibling::*[1]")) do

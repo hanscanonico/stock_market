@@ -12,13 +12,15 @@ module Arena
     end
 
     def initialize(agent:, params:, can_publish:, strategies:)
-      @agent = agent || Arena::Agent.new(name: params[:name])
+      @agent = agent || Arena::Agent.new
       @params = params
       @can_publish = can_publish
       @strategies = strategies
     end
 
     attr_reader :agent
+
+    def name = @params[:name]
 
     def strategy_options
       @strategies.keys.map { |key| [Arena::StrategyRegistry.label_for(key), key.to_s] }

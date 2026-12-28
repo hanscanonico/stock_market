@@ -62,8 +62,12 @@ module Arena
       @viewer.present? && @viewer.id == @backtest.user_id
     end
 
+    # Only its owner sees the name they gave it: anyone may have been sent the link.
     def name = (@backtest.name if owner?)
     def savable? = owner? && status_succeeded?
+
+    def title = I18n.t("arena.backtests.show.title", strategy: strategy_label)
+    def heading = name || title
 
     def failed?
       @backtest.status_failed? || @backtest.stalled?

@@ -96,7 +96,7 @@ RSpec.describe "Reading backtests through MCP" do
       expect(answer).to include("status" => status, "note" => a_string_including(note))
       expect(answer.keys & %w[result verdict]).to be_empty
     end
-    expect(read(create(:arena_backtest, user: user, status: "running", updated_at: 1.day.ago))).to include("status" => "failed")
+    expect(read(create(:arena_backtest, user: user, status: "running", started_at: 1.day.ago))).to include("status" => "failed")
   end
 
   it "finds the user's own backtests alone", :aggregate_failures do

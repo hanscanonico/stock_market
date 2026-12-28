@@ -29,7 +29,10 @@ module Arena
     has_secure_token :token, length: 24
     enum :status, STATUSES.index_with { |status| status }, prefix: true
 
-    scope :in_progress, -> { where(status: %w[queued running], updated_at: STALLED_AFTER.ago..) }
+    scope :in_progress, lambda {
+      where(status: %w[queued running])
+        .where("COALESCE(arena_backtests.started_at, arena_backtests.created_at) >= ?", STALLED_AFTER.ago)
+    }
     scope :reusable, -> { status_succeeded.or(in_progress) }
     # One stored result per RuleTemplate, one per Classic, and one per Example on a single asset.
     scope :examples, -> { status_succeeded.where(example_key: RuleTemplate.all.map(&:key), example_symbol: nil) }
@@ -40,18 +43,17 @@ module Arena
     # Read with the row: a renewal between two queries would pair the old result with the new trade.
     scope :with_last_trade, -> { select(LAST_TRADE_SQL) }
     scope :created_since, ->(time) { where(created_at: time..) }
-    # A member keeps a test by naming it. Nobody else sees the name: they may have been sent the link.
-    scope :saved, -> { where.not(name: nil) }
-    scope :unsaved, -> { where(name: nil) }
+    scope :saved, -> { where.not(name: nil) } # under a name of its owner's
+    scope :saved_first, -> { order(Arel.sql("arena_backtests.name IS NULL"), created_at: :desc) }
 
     normalizes :name, with: ->(name) { name.squish.presence }
 
     validates :user, presence: true, unless: :example_key?
-    validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.replayable.keys.map(&:to_s) } }
-    validates :horizon, inclusion: { in: HORIZONS }
+    validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.replayable.keys.map(&:to_s) } }, on: :create
+    validates :horizon, inclusion: { in: HORIZONS }, on: :create
     validates :starts_on, :ends_on, :fingerprint, presence: true
     validates :name, length: { maximum: LONGEST_NAME }
-    validate :window_spans_a_round
+    validate :window_spans_a_round, on: :create
 
     STAKE = Round::STARTING_CASH
     USUAL_YEARS = 10
@@ -80,13 +82,7 @@ module Arena
     end
 
     def stalled?
-      !finished? && updated_at < STALLED_AFTER.ago
-    end
-
-    # Without a new updated_at, which tells a test that runs from one that stalled.
-    def keep_as(name)
-      self.name = name
-      save(touch: false)
+      !finished? && (started_at || created_at) < STALLED_AFTER.ago
     end
 
     def display_status

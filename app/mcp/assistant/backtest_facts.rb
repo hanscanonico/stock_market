@@ -9,9 +9,9 @@ module Assistant
 
     private
 
-    def backtest_with(id)
+    def backtest_with(id, among: user.arena_backtests)
       token = clean(id)
-      user.arena_backtests.find_by(token: token) || raise(NotFound, I18n.t("assistant.unknown_backtest", id: token))
+      among.find_by(token: token) || raise(NotFound, I18n.t("assistant.unknown_backtest", id: token))
     end
 
     def facts_of_backtest(backtest)

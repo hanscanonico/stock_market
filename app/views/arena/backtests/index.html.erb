@@ -12,14 +12,14 @@
   <% end %>
 
   <% if @page.others.any? %>
-    <% if @page.any_saved? %>
+    <% if @page.saved.any? %>
       <h2><%= t("arena.backtests.saved.others") %></h2>
     <% else %>
       <p class="text-sm text-muted"><%= t("arena.backtests.saved.hint") %></p>
     <% end %>
     <%= render "table", backtests: @page.others %>
-    <%= render "shared/pagination", pagy: @page.pagy %>
-  <% elsif !@page.any_saved? %>
+  <% elsif @page.saved.empty? %>
     <p class="text-muted"><%= t("arena.backtests.index.empty") %></p>
   <% end %>
+  <%= render "shared/pagination", pagy: @page.pagy %>
 </div>

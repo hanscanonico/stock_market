@@ -10,7 +10,6 @@ en:
         others: "All the others"
         hint: "Every backtest stays in your list. Those saved under a name are at the top."
         name: "Name of this backtest"
-        placeholder: "Name this backtest"
         save: "Save"
         rename: "Rename"
         remove: "Remove the name"

@@ -93,7 +93,7 @@ RSpec.describe Arena::BacktestCreationService do
 
     context "with a worker that died mid-run" do
       it "stops blocking once the run has stalled" do
-        described_class.call(user: user, params: params).update_columns(status: "running", updated_at: 4.hours.ago)
+        described_class.call(user: user, params: params).update_columns(status: "running", started_at: 4.hours.ago)
 
         expect(described_class.call(user: user, params: params.merge(horizon: "two_weeks"))).to be_persisted
       end

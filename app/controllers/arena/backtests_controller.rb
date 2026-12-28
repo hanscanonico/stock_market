@@ -38,7 +38,7 @@ module Arena
 
     def update
       backtest = current_user.arena_backtests.without_series.find_by!(token: params.expect(:token))
-      flash = if backtest.keep_as(params.expect(backtest: [:name])[:name].to_s)
+      flash = if backtest.update(params.expect(backtest: [:name]))
                 { notice: t("arena.backtests.saved.#{backtest.name ? 'kept' : 'removed'}") }
               else
                 { alert: backtest.errors.full_messages.to_sentence }

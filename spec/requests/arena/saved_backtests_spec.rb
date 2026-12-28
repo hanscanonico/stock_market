@@ -49,15 +49,15 @@ RSpec.describe "Backtests saved under a name" do
       expect(response.parsed_body.at_css("tbody td").text.squish).to start_with("Weekly test Momentum Rider")
     end
 
-    it "shows them on the first page alone, and pages the others", :aggregate_failures do
+    it "goes from one page to the next with them first, whatever their age", :aggregate_failures do
       create_list(:arena_backtest, 2, :succeeded, user: owner)
       save_as "RSI under 30"
 
-      get arena_backtests_path(items: 1)
-      expect(rows).to eq(["RSI under 30", "Momentum Rider"])
-      get arena_backtests_path(items: 1, page: 2)
-      expect(rows).to eq(["Momentum Rider"])
-      expect(headings).to eq(["All the others"])
+      pages = [1, 2].map do |page|
+        get arena_backtests_path(items: 2, page: page)
+        [headings, rows]
+      end
+      expect(pages).to eq([[["Saved under a name", "All the others"], ["RSI under 30", "Momentum Rider"]], [[], ["Momentum Rider"]]])
     end
 
     it "says nothing of others once every one has a name" do
@@ -115,7 +115,7 @@ RSpec.describe "Backtests saved under a name" do
   end
 
   it "keeps the name from anyone else with the link", :aggregate_failures do
-    backtest.keep_as("My secret plan")
+    backtest.update!(name: "My secret plan")
 
     [nil, create(:user)].each do |visitor|
       sign_in visitor if visitor
@@ -143,9 +143,17 @@ RSpec.describe "Backtests saved under a name" do
     expect(response.parsed_body.css("main a").pluck("href")).not_to include(arena_backtests_path)
   end
 
-  it "keeps a running test's clock, which tells it from one that stalled" do
-    running = travel_to(1.hour.ago) { create(:arena_backtest, user: owner, status: "running") }
+  it "takes a name for one that stopped halfway without taking it for one that runs", :aggregate_failures do
+    stopped = travel_to(4.hours.ago) { create(:arena_backtest, user: owner, status: "running", started_at: Time.current) }
 
-    expect { running.keep_as("Long one") }.not_to(change { running.reload.updated_at })
+    expect(stopped.update(name: "Long one")).to be(true)
+    expect(stopped.reload).to be_stalled
+    expect(Arena::Backtest.in_progress).to be_empty
+  end
+
+  it "takes one for a test that could no longer be started" do
+    backtest.update_columns(ends_on: backtest.starts_on + 1)
+
+    expect(backtest.reload.update(name: "Too short today")).to be(true)
   end
 end
