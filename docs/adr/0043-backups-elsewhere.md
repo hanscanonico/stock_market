@@ -40,8 +40,8 @@ The names and paths below are those of the backup's timer and of the deploy job.
 2. In that folder, copy `.env.example` to `.env` and fill it in: it says where each value comes from. Only
    `RAILS_MASTER_KEY` can't be made again. It opens the credentials, which hold Stripe's keys, and a developer's machine
    has it in `config/credentials/production.key`.
-3. Fetch the newest copy and restore it. The copies are named from `Mon` to `Sun`: `--head` in place of `--output …` tells
-   the date of one. `curl` asks for the secret. For another storage than R2, its region replaces `auto`.
+3. Fetch the newest copy and restore it. The copies are named from `Mon` to `Sun`: `--head` in place of `--output …`
+   tells the date of one. `curl` asks for the secret. For another storage than R2, its region replaces `auto`.
 
    ```sh
    curl --fail --aws-sigv4 aws:amz:auto:s3 --user '<key id>' \
