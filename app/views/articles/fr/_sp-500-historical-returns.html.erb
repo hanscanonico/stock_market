@@ -12,6 +12,8 @@
 
 <p>Les tableaux de cette page ne sont pas des captures figées : ils sont calculés à partir des cours de clôture quotidiens de VantageLedger et se mettent à jour à chaque nouvelle séance. Les rendements glissants, les performances annuelles et les baisses sont donc toujours à jour à la date indiquée sous chaque tableau.</p>
 
+<%= article_plan "^SP500TR", amount: 200, start_date: "2016-01-01" %>
+
 <h2>Qu'est-ce que le S&amp;P 500 ?</h2>
 
 <p>Sous sa forme actuelle à 500 valeurs, l'indice a été lancé par Standard &amp; Poor's le 4 mars 1957, en remplacement d'un indice plus étroit de 90 valeurs. Un comité de S&amp;P Dow Jones Indices sélectionne les membres selon des règles de taille, de liquidité, de flottant et de rentabilité : il faut être une grande entreprise, très échangée et bénéficiaire pour y entrer.</p>
@@ -113,8 +115,6 @@
 <%= article_dca_scenarios "^SP500TR", amount: 200, start_dates: %w[2000-01-01 2008-01-01 2016-01-01 2021-01-01] %>
 
 <p>Même l'investisseur parti du sommet de 2000, qui a ensuite traversé deux krachs d'environ 50 %, a fini avec plusieurs fois sa mise. C'est tout l'intérêt de <%= link_to_article "dollar-cost-averaging", "l'investissement programmé (DCA)" %> : acheter régulièrement transforme les krachs en périodes où chaque euro achète davantage de parts.</p>
-
-<%= article_plan "^SP500TR", amount: 200, start_date: "2016-01-01" %>
 
 <h2>Comment investir dans le S&amp;P 500</h2>
 

@@ -13,6 +13,8 @@
 
 <p>Si vous avez mis en place des versements programmés sur une assurance-vie ou un plan d'épargne salariale, vous faites déjà du DCA. Ce guide détaille le calcul avec des chiffres exacts, ce qu'a réellement donné un achat mensuel sur le S&amp;P 500 et le Bitcoin, les limites de la méthode et la façon de l'automatiser.</p>
 
+<%= article_plan "^SP500TR", amount: 500, start_date: "2000-01-01" %>
+
 <h2>Comment fonctionne le DCA ?</h2>
 
 <p>Prenons 100 € investis au début de chaque mois pendant cinq mois dans un fonds dont la part vaut successivement 100 €, 80 €, 50 €, 80 €, puis de nouveau 100 €.</p>
@@ -71,8 +73,6 @@
 <h3>Et avec le Bitcoin ?</h3>
 
 <p>Le DCA est souvent mis en avant pour le <%= link_to_instrument "BTC-USD", "Bitcoin" %>, justement parce que ses variations sont violentes. Le mécanisme est le même, la mise en garde aussi : acheter chaque mois un actif qui chute de 80 % vous laisse quand même lourdement dans le rouge pendant un temps. La <%= link_to_article "invest-100-a-month-in-bitcoin", "simulation de 100 $ par mois en Bitcoin" %> montre les résultats depuis les pires dates de départ, dont les sommets de 2017 et 2021.</p>
-
-<%= article_plan "^SP500TR", amount: 500, start_date: "2000-01-01" %>
 
 <h2>Quelles sont les limites du DCA ?</h2>
 

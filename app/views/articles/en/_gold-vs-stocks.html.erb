@@ -12,6 +12,8 @@
 
 <p>This page compares the two with daily-updated data from VantageLedger's daily closes. For gold we use <%= link_to_instrument "GLD", "SPDR Gold Shares (GLD)" %>, the largest gold ETF, whose history starts in November 2004. For stocks we use the S&amp;P 500, both with dividends reinvested and as a price index.</p>
 
+<%= article_plan "GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR" %>
+
 <h2>Gold vs the S&amp;P 500: returns over 1 to 20 years</h2>
 
 <p>The table below shows the annualized return and the total change of GLD, the <%= link_to_instrument "^SP500TR", "S&P 500 total-return index" %> (dividends reinvested) and the <%= link_to_instrument "^GSPC", "S&P 500 price index" %>, all to the latest close.</p>
@@ -102,10 +104,6 @@
 <%= article_gold_share stocks: "SPY", gold: "GLD" %>
 
 <p>Three limits to keep in mind. These starts are not separate tests: many share the same crash, such as that of early 2020. GLD's history includes gold's strong runs of 2005 to 2011 and 2024–25, which flatters the mix; from 1980 to the early 2000s, gold lost ground while stocks multiplied. And a tenth in gold softens a crash without preventing it: started in 2005, 2006 or 2007, the mix still lost about half of its value from its 2007 high to March 2009.</p>
-
-<p>To see how monthly purchases of gold would have compared with the S&amp;P 500 since 2005, run the comparison in the simulator.</p>
-
-<%= article_plan "GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR" %>
 
 <h2 id="faq">FAQ</h2>
 

@@ -12,6 +12,8 @@
 
 <p>If you hold only US stocks, the CAC 40 is still worth knowing: it is the main gauge of France, the home of some of the world's largest luxury, aerospace and consumer companies, and a useful case study in how much a single country's market can lag. The tables below are computed from VantageLedger's daily closes and update as new data arrives.</p>
 
+<%= article_plan "^FCHI", amount: 200, start_date: "2007-06-01", compare_with: "^GSPC" %>
+
 <h2>What is the CAC 40?</h2>
 
 <p>The <%= link_to_instrument "^FCHI", "CAC 40" %> (ticker ^FCHI) tracks 40 of the largest companies listed on Euronext Paris. The name comes from "Cotation Assistée en Continu", the electronic trading system Paris adopted in the 1980s. The index was set at a base of 1,000 points on December 31, 1987 and has been published since June 1988.</p>
@@ -107,9 +109,7 @@
   <li><strong>A broad international or global fund</strong> already holds the largest French companies, usually in small weights.</li>
 </ul>
 
-<p>Dividends from French companies are subject to French withholding tax. A US-France tax treaty reduces the rate and the IRS generally allows a foreign tax credit, but the paperwork varies by broker; check IRS guidance and your broker's documents. If you are new to funds, start with <%= link_to_article "what-is-an-etf" %>. To see how monthly investing in the CAC 40 would have played out from its 2007 peak, try the simulator.</p>
-
-<%= article_plan "^FCHI", amount: 200, start_date: "2007-06-01", compare_with: "^GSPC" %>
+<p>Dividends from French companies are subject to French withholding tax. A US-France tax treaty reduces the rate and the IRS generally allows a foreign tax credit, but the paperwork varies by broker; check IRS guidance and your broker's documents. If you are new to funds, start with <%= link_to_article "what-is-an-etf" %>.</p>
 
 <h2 id="faq">FAQ</h2>
 

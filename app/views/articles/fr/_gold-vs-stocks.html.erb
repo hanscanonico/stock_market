@@ -12,6 +12,8 @@
 
 <p>Cette page compare les deux avec des données actualisées issues des cours de clôture quotidiens de VantageLedger. Pour l'or, nous utilisons <%= link_to_instrument "GLD", "SPDR Gold Shares (GLD)" %>, le plus grand ETF or au monde, dont l'historique commence en novembre 2004. Pour les actions, le S&amp;P 500, dividendes réinvestis et en indice de prix. Tous les calculs sont en dollars.</p>
 
+<%= article_plan "GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR" %>
+
 <h2>Or contre S&amp;P 500 : rendements sur 1 à 20 ans</h2>
 
 <p>Le tableau ci-dessous donne le rendement annualisé et la variation totale de GLD, de l'<%= link_to_instrument "^SP500TR", "indice S&P 500 dividendes réinvestis" %> et de l'<%= link_to_instrument "^GSPC", "indice de prix du S&P 500" %>, jusqu'à la dernière clôture.</p>
@@ -101,10 +103,6 @@
 <%= article_gold_share stocks: "SPY", gold: "GLD" %>
 
 <p>Trois réserves. Ces départs ne sont pas autant d'essais distincts : beaucoup partagent le même krach, comme celui du début de 2020. L'historique de GLD comprend les fortes hausses de l'or de 2005 à 2011 et de 2024-2025, ce qui avantage la répartition ; de 1980 au début des années 2000, l'or a reculé pendant que les actions se multipliaient. Et un dixième d'or amortit un krach sans l'éviter : commencée en 2005, 2006 ou 2007, la répartition a tout de même perdu environ la moitié de sa valeur entre son sommet de 2007 et mars 2009.</p>
-
-<p>Pour comparer des achats mensuels d'or et de S&amp;P 500 depuis 2005, lancez la comparaison dans le simulateur.</p>
-
-<%= article_plan "GLD", amount: 200, start_date: "2005-01-01", compare_with: "^SP500TR" %>
 
 <h2 id="faq">Questions fréquentes</h2>
 
