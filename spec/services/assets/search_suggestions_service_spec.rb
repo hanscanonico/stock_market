@@ -27,6 +27,30 @@ RSpec.describe Assets::SearchSuggestionsService do
     expect(["euro/dollar", "dollar euro", "eur/usd"].map { |query| symbols(query) }).to all(eq(%w[EURUSD=X]))
   end
 
+  it "knows an asset by its symbol next to words of its name, as assistants type them", :aggregate_failures do
+    create(:etf, symbol: "TLT", name: "iShares 20+ Year Treasury Bond ETF")
+    create(:etf, symbol: "VXUS", name: "Vanguard Total International Stock Index Fund ETF")
+    create(:stock, symbol: "MC.PA", name: "LVMH Moët Hennessy Louis Vuitton")
+
+    { "TLT long treasury bond ETF" => %w[TLT], "Vanguard Total International Stock Market ETF (VXUS)" => %w[VXUS],
+      "coca cola ko" => %w[KO], "MC.PA moet" => %w[MC.PA], "nvda and jnj, nvidia and johnson" => %w[JNJ NVDA] }
+      .each { |query, expected| expect(symbols(query)).to match_array(expected) }
+  end
+
+  it "knows a symbol in capitals next to anything else, once nothing is closer", :aggregate_failures do
+    create(:index, symbol: "^VIX", name: "CBOE Volatility Index")
+
+    expect(["NVDA earnings", "S&P, NVDA. And KO?", "fear index ^VIX"].map { |query| symbols(query) }).to eq([%w[NVDA], %w[NVDA], %w[^VIX]])
+    expect(symbols("NVDA AAPL KO DELL")).to eq(%w[NVDA AAPL DELL])
+  end
+
+  it "doesn't take a word for a symbol", :aggregate_failures do
+    create(:stock, symbol: "ALL", name: "The Allstate Corporation")
+    create(:stock, symbol: "DOW", name: "Dow Inc.")
+
+    expect(["all world etf", "dow transport fund", "All World ETF"].map { |query| symbols(query) }).to all(be_empty)
+  end
+
   it "leaves out the words for a price or a share", :aggregate_failures do
     expect(["apple stock", "price of apple", "action apple", "cours de bourse d'apple"].map { |query| symbols(query) }).to all(eq(%w[AAPL]))
   end

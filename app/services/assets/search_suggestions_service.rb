@@ -13,6 +13,9 @@ module Assets
     Candidate = Data.define(:symbol, :words) do
       def every_word?(others) = others.all? { |other| words.any? { |word| word.start_with?(other) } }
 
+      # "TLT long treasury bond ETF". Alone, a symbol such as ALL or NOW may only be a word.
+      def symbol_and_name?(typed) = typed.include?(symbol.downcase) && words.intersect?(typed - [symbol.downcase])
+
       # Words are also joined with their neighbours: "cocacola", "dowjones".
       def slips(text, word_count)
         runs = (1..(word_count + 1)).flat_map { |size| words.each_cons(size).map(&:join) }
@@ -37,12 +40,24 @@ module Assets
     def call
       return [] if @query.blank?
 
-      in_another_category.presence || Asset.in_symbol_order(similar.first(LIMIT).map(&:symbol))
+      in_another_category.presence || Asset.in_symbol_order(closest_symbols).first(LIMIT)
     end
 
     private
 
     def in_another_category = Asset.search(@query).order(:symbol).first(LIMIT)
+
+    def closest_symbols
+      (with_symbol_and_name.presence || similar).first(LIMIT).map(&:symbol).presence || in_capitals
+    end
+
+    # "NVDA earnings"
+    def in_capitals = @query.scan(/\^?\b[A-Z][A-Z0-9.=-]+[A-Z0-9]\b/)
+
+    def with_symbol_and_name
+      typed = Asset.fold_name(@query).scan(/[a-z0-9^.=-]+/)
+      typed.many? ? candidates.select { |candidate| candidate.symbol_and_name?(typed) } : []
+    end
 
     def similar = LENGTHS.cover?(@text.length) ? with_every_word.presence || closest : []
 
