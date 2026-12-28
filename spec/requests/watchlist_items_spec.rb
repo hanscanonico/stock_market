@@ -35,6 +35,30 @@ RSpec.describe "Watchlist items" do
     expect(star.at_css("form")["action"]).to eq(watchlist_items_path)
   end
 
+  describe "from the field of the watchlist's page" do
+    let(:choice) { { symbol: "MSFT", origin: "watchlist" } }
+
+    it "draws the list again, whose prices follow the new row too", :aggregate_failures do
+      post watchlist_items_path, params: choice, as: :turbo_stream
+
+      list, _, added = response.parsed_body.css("turbo-stream").to_a
+      expect(list["target"]).to eq("watchlist")
+      expect(list.at_css("[data-live-quotes-url-value]")["data-live-quotes-url-value"]).to include("symbols=MSFT")
+      expect(added.text.strip).to eq("MSFT is on your watchlist.")
+    end
+
+    it "writes the name of an asset as text" do
+      create(:stock, symbol: "AIR.PA", custom_name: "<b>Bold</b>")
+      post watchlist_items_path, params: choice.merge(symbol: "AIR.PA"), as: :turbo_stream
+      expect(response.body).to include("&lt;b&gt;Bold&lt;/b&gt; is on your watchlist.")
+    end
+
+    it "goes back to the page without Turbo" do
+      post watchlist_items_path, params: choice, headers: { "Referer" => watchlist_url }
+      expect(response).to redirect_to(watchlist_url)
+    end
+  end
+
   describe "from a page opened before another tab changed the star" do
     let(:microsoft) { Asset.find_by_symbol("MSFT") }
     let(:mine) { WatchlistItem.where(user: user) }

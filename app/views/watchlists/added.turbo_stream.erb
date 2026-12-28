@@ -1,0 +1,5 @@
+<%= turbo_stream.update "watchlist", partial: "watchlists/list", locals: { page: @page } %>
+<%= turbo_stream.replace "watchlist_choice", partial: "watchlists/choice" %>
+<%= turbo_stream.update "watchlist_added" do %>
+  <span data-turbo-temporary><%= t("watchlist.choice.added", name: @asset.common_name) %></span>
+<% end %>

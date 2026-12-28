@@ -1,0 +1,3 @@
+<%# locals: (count:) %>
+<%= link_to t("watchlist.done", count: count), watchlist_path,
+            class: ["btn btn-primary btn-sm watchlist-done", ("is-empty" if count.zero?)] %>

@@ -1,0 +1,6 @@
+<div class="form-group" id="watchlist_choice">
+  <%= label_tag :watched_symbol, t("watchlist.choice.label"), class: "form-label" %>
+  <%= select_tag :symbol, nil,
+                 id: "watched_symbol", include_blank: t("alerts.form.choose_asset"), required: true, class: "form-select",
+                 data: asset_picker_data(tom_select_options_url_value: asset_options_instruments_path(format: :json)) %>
+</div>

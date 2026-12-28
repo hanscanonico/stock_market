@@ -38,10 +38,17 @@ RSpec.describe "Watchlist" do
 
     describe "watchlist page" do
       context "with an empty watchlist" do
-        it "shows empty state message" do
+        it "offers what many people follow, each with an empty star", :aggregate_failures do
+          stock
           visit watchlist_path
-          expect(page).to have_text(I18n.t("watchlist.empty"))
-          expect(page).to have_link(I18n.t("nav.assets"))
+          expect(page).to have_text("Press the star of what you own or follow.")
+          expect(page).to have_css("tbody tr", count: 1, text: "Apple Inc.").and have_css(".watchlist-toggle:not(.active)")
+          expect(page).to have_no_link("Scan my watchlist")
+        end
+
+        it "shows no table without any instrument to offer", :aggregate_failures do
+          visit watchlist_path
+          expect(page).to have_no_css("table").and have_select("Add an asset")
         end
       end
 

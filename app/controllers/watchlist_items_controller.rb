@@ -6,9 +6,10 @@ class WatchlistItemsController < ApplicationController
   def create
     @asset = asset_named
     @watchlist_item = Watchlists::AddService.call(user: current_user, asset: @asset)
+    @page = Watchlists::ShowPage.build(user: current_user) if params[:origin] == "watchlist"
 
     respond_to do |format|
-      format.turbo_stream
+      format.turbo_stream { render "watchlists/added" if @page }
       format.html { redirect_back_or_to(instruments_path) }
     end
   end
