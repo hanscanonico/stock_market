@@ -1,0 +1,37 @@
+# frozen_string_literal: true
+
+require "rails_helper"
+require "fugit"
+
+RSpec.describe MarketStatisticsPrewarmJob do
+  def reads_of_prices
+    queries = []
+    subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") { |*, payload| queries << payload[:sql] }
+    yield
+    queries.grep(/FROM "?asset_values/).size
+  ensure
+    ActiveSupport::Notifications.unsubscribe(subscriber)
+  end
+
+  it "leaves only the sectors to read, at their live prices, to the first visitor in either language", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    %w[^GSPC ^FCHI ^SP500TR].each do |symbol|
+      seed_steady_closes(create(:index, symbol: symbol, last_synced_at: Time.current), Date.new(2019, 12, 2)..Date.new(2022, 1, 7),
+                         "2020-09-01" => 0.7, "2021-01-04" => 1.5)
+    end
+
+    expect(reads_of_prices { described_class.perform_now }).to be > 1
+    I18n.available_locales.each do |locale|
+      expect(reads_of_prices { I18n.with_locale(locale) { MarketStatistics::IndexPage.build.sections } }).to eq(1), locale.to_s
+    end
+  end
+
+  it "runs soon after each sync that brings new closes" do
+    schedule = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml")).deep_symbolize_keys.fetch(:production)
+    runs, *syncs = schedule.values_at(:market_statistics_prewarm, :daily_asset_update_index, :daily_asset_update_etf, :catch_up_asset_update)
+                           .map { |options| Fugit::Cron.parse(options[:schedule]) }
+
+    waits = syncs.map { |sync| sync.next_time(Time.utc(2026, 12, 28)).then { |start| runs.next_time(start) - start } }
+    expect(waits).to all(be_between(5.minutes, 10.minutes))
+  end
+end

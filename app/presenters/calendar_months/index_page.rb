@@ -17,7 +17,7 @@ module CalendarMonths
 
       private
 
-      def averages = months.transform_values { |row| row.all_years.average }
+      def averages = months.transform_values { |row| row.all_years.average }.compact
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)

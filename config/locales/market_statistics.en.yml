@@ -18,6 +18,25 @@ en:
       events: "Central banks, elections and other events"
       falls: "Falls"
       records: "Records, trends and daily moves"
+    pictures:
+      rankings:
+        title: "S&P 500 sectors in %{year}"
+        caption: "Best: %{sector}, %{change}"
+      returns:
+        title: "%{name}: return per year, by years held"
+        caption: "Over %{held}: %{worst} to %{best}"
+      calendar:
+        title: "%{name}: average change of each month"
+        caption: "Best: %{month}, %{change}"
+      events:
+        title: "S&P 500: average change by year of a US president's term"
+        caption: "Best: the %{position} year, %{change}"
+      falls:
+        title: "%{name}: how far below its last high"
+        caption: "Deepest: %{fall}, in %{year}"
+      records:
+        title: "%{name}: record closes in each year"
+        caption: "Most: %{most}, in %{year}"
     pages:
       movers: "The day's biggest gains, biggest losses and most traded US stocks."
       performers: "US stocks that rose and fell the most this year, over a month and over a year."

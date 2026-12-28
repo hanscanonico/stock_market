@@ -20,9 +20,9 @@ RSpec.describe RecordHighsHelper do
              "Five years after, in 39%, against 72%.")
   end
 
-  it "names the latest of the years with the most records, and the decades under the chart", :aggregate_failures do
-    chart = Charts::Counts.new({ 1999 => [2], 2000 => [0], 2001 => [2] })
-    words = helper.record_highs_chart_words(instance_double(RecordHighs::IndexPage::Index, name: "S&P 500", chart: chart))
+  it "names the year with the most records, and the decades under the chart", :aggregate_failures do
+    chart = Charts::Counts.new({ 1999 => [1], 2000 => [0], 2001 => [2] })
+    words = helper.record_highs_chart_words(instance_double(RecordHighs::IndexPage::Index, name: "S&P 500", chart: chart, most_records: [2001, 2]))
 
     expect(words[:label]).to end_with("Most: 2, in 2001.")
     expect(words[:short_names]).to eq([nil, 2000, nil])

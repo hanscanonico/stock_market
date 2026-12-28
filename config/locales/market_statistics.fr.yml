@@ -18,6 +18,25 @@ fr:
       events: "Banques centrales, élections et autres événements"
       falls: "Baisses"
       records: "Records, tendances et séances"
+    pictures:
+      rankings:
+        title: "Les secteurs du S&P 500 en %{year}"
+        caption: "En tête : %{sector}, %{change}"
+      returns:
+        title: "%{name} : rendement par an selon la durée de détention"
+        caption: "Sur %{held} : de %{worst} à %{best}"
+      calendar:
+        title: "%{name} : variation moyenne de chaque mois"
+        caption: "Le meilleur : %{month}, %{change}"
+      events:
+        title: "S&P 500 : variation moyenne selon l'année du mandat présidentiel américain"
+        caption: "La meilleure : la %{position}, %{change}"
+      falls:
+        title: "%{name} : baisse depuis le dernier sommet"
+        caption: "Au plus bas : %{fall}, en %{year}"
+      records:
+        title: "%{name} : records de clôture par année"
+        caption: "Maximum : %{most}, en %{year}"
     pages:
       movers: "Les plus fortes hausses et baisses du jour et les actions américaines les plus échangées."
       performers: "Les actions américaines qui ont le plus monté ou baissé cette année, sur un mois et sur un an."

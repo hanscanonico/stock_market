@@ -21,6 +21,9 @@ module RecordHighs
 
       def chart = Charts::Counts.new((counted_from.year..last_date.year).index_with { |year| [records_in(year)] })
 
+      # The latest year that had the most.
+      def most_records = chart.values.max_by(&:reverse).flatten
+
       # Nil for a year its prices never reached.
       def records_in(year) = (result.by_year.fetch(year, 0) if year <= last_date.year)
     end

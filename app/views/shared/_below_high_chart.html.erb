@@ -3,6 +3,5 @@
       kind: "below-high-chart", levels: chart_levels(chart) { article_percent(it, precision: 0) }, names: chart.years, dot: true,
       **below_high_words(chart, name: name, high: high)
     } do %>
-  <path class="below-high-area" d="<%= chart.area %>" />
-  <path class="below-high-edge" d="<%= chart.edge %>" />
+  <%= render "shared/below_high", chart: chart %>
 <% end %>

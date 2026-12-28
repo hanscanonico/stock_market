@@ -15,9 +15,9 @@ module RecordHighsHelper
 
   def record_highs_chart_words(index)
     counts = index.chart.values
-    year, most = counts.max_by(&:reverse)
+    year, most = index.most_records
     { title: t("record_highs.chart.title"),
-      label: t("record_highs.chart.label", name: index.name, from: counts.keys.first, most: most.first, year: year),
+      label: t("record_highs.chart.label", name: index.name, from: counts.keys.first, most: most, year: year),
       texts: counts.map { |shown, (count)| [shown.to_s, t("record_highs.chart.records", count: count)] },
       short_names: year_names(counts.keys) }
   end

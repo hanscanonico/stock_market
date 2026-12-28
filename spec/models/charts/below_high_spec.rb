@@ -35,6 +35,14 @@ RSpec.describe Charts::BelowHigh do
     expect(chart({ "2020-01-01": -10.0 }).readings.map(&:fall)).to eq([-10.0])
   end
 
+  it "thins out for a small picture, with its deepest point and its scale", :aggregate_failures do
+    long = chart(monthly(1927, 2026).each_with_index.map { |(day, _), i| [day, i == 500 ? -80.0 : -1.0] })
+
+    expect(long.thinned.points.size).to eq(201)
+    expect(long.thinned.deepest.date).to eq(long.deepest.date)
+    expect(long.thinned.levels).to eq(long.levels)
+  end
+
   it "names the years from its first month to its last" do
     expect(chart(monthly(2023, 2026)).years.map(&:first)).to eq([2024, 2025, 2026])
   end
