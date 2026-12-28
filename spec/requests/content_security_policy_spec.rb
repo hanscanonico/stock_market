@@ -27,12 +27,12 @@ RSpec.describe "Content security policy" do
     expect(others).to eq(["https://www.googletagmanager.com/gtag/"])
   end
 
-  it "has everything else come from our own address, a Google image aside", :aggregate_failures do
+  it "has everything else come from our own address, an image of Google's tag aside", :aggregate_failures do
     get root_path
 
     expect(sources("default-src")).to eq(["'self'"])
     expect(sources("style-src")).to eq(["'self'", "'unsafe-inline'"])
-    expect(sources("img-src")).to eq(["'self'", "data:", "https://www.googletagmanager.com", "https://*.google-analytics.com"])
+    expect(sources("img-src")).to eq(["'self'", "data:", "https://www.googletagmanager.com"])
   end
 
   it "has data go to Google's analytics alone", :aggregate_failures do

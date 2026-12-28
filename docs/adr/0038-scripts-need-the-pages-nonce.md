@@ -19,7 +19,10 @@ over https, which is what an attacker would use.
   Cloudflare adds to a page to show the email addresses it has hidden there: people read "[email protected]" instead.
 - **Everything else comes from our own address, and data goes to the trackers alone** (2026-12-28; any https address was
   allowed at first). An injected style or image can no longer send what it reads in the page to somebody else's server.
-  PostHog's and Sentry's hosts come from their settings, Google's from its guide, without the hosts of its advertising.
+  PostHog's and Sentry's hosts come from their settings, Google's from
+  [its guide](https://developers.google.com/tag-platform/security/guides/csp), without those of its advertising. For
+  images, only the tag's own host is there: the analytics host takes data in the address of an image, for anybody's
+  account, and the tag only sends one if `fetch` fails.
 - **No `csp_meta_tag`.** Turbo reads the nonce there and gives it to every script in the HTML that it adds to a page, an
   injected one too.
 - **Error pages have the policy too.** Rails adds it further in than where it catches errors, so `exceptions_app` is

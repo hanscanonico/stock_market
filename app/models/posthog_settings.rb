@@ -25,5 +25,5 @@ module PosthogSettings
   end
 
   # https://posthog.com/docs/advanced/content-security-policy
-  def self.browser_hosts = key ? [host, "https://*.posthog.com"] : []
+  def self.browser_hosts = key ? [host[%r{\Ahttps?://[^/;\s]+}], "https://*.posthog.com"].compact : []
 end
