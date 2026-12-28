@@ -154,6 +154,7 @@ RSpec.describe "The preview of an indicator alert" do
     end
 
     it "follows the price" do
+      preview
       expect([85.0, 150.0].map { |price| [price, preview_state_at(price)] }).to eq([[85.0, ""], [150.0, already]])
     end
   end

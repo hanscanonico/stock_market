@@ -187,6 +187,7 @@ RSpec.describe "A member's alerts at the current price" do
     expect(update(address)).to be_empty
     expect(response).to have_http_status(:no_content)
     get watchlist_path
+    follow_redirect!
     expect(response).to redirect_to(new_user_session_path)
     expect(session["user_return_to"]).to eq("/watchlist")
   end

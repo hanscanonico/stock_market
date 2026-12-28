@@ -15,9 +15,9 @@ Devise.setup do |config|
   config.reconfirmable = true
   config.send_email_changed_notification = true
   config.send_password_change_notification = true
-  config.expire_all_remember_me_on_sign_out = true
+  config.expire_all_remember_me_on_sign_out = false # done by Users::SessionsController: this acts on expired sessions too
   config.remember_for = 3.months # since the last visit, and said on the privacy page
-  config.extend_remember_period = true
+  config.extend_remember_period = false # done by remembered_visits.rb
   config.password_length = 6..128
   config.email_regexp = /\A[^@\s]+@[^@\s]+\z/
   config.timeout_in = 2.hours

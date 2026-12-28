@@ -57,6 +57,15 @@ RSpec.describe "Staying signed in" do
     expect(signed_in?).to be(false)
   end
 
+  it "isn't renewed by the open pages of a browser that lost its session either" do
+    sign_in_with_google
+    come_back_after(80.days)
+    get live_header_path
+    travel(20.days)
+
+    expect(signed_in?).to be(false)
+  end
+
   it "does with a password too, unless the member unticks the box", :aggregate_failures do
     get new_user_session_path
     expect(box["checked"]).to be_present
@@ -115,6 +124,19 @@ RSpec.describe "Staying signed in" do
     get "/users/auth/google_oauth2/callback"
     come_back_after(3.hours)
 
+    expect(signed_in?).to be(true)
+  end
+
+  it "outlasts a session that ended by itself in another browser", :aggregate_failures do
+    sign_in_with_password(remember_me: "1")
+    remembered = cookies["remember_user_token"]
+    reset!
+    sign_in_with_password(remember_me: "0")
+    travel(3.hours)
+    expect(signed_in?).to be(false)
+
+    reset!
+    cookies["remember_user_token"] = remembered
     expect(signed_in?).to be(true)
   end
 

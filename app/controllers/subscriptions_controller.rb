@@ -64,7 +64,7 @@ class SubscriptionsController < ApplicationController
 
   # Backstop for a link not built with paywall_link_to: a hover alone must not count as a view.
   def track_paywall_view
-    return if !user_signed_in? || request.headers["X-Sec-Purpose"] == "prefetch"
+    return if !user_signed_in? || hovered?
 
     Funnel::TrackService.call(user: current_user, event: :paywall_viewed)
   end

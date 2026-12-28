@@ -224,6 +224,7 @@ RSpec.describe "Screens at current prices" do
     it "takes a crossing of the last close as its level", :aggregate_failures do
       criteria = ScreenerCriteria.new(oversold.merge(comparator: "crosses_below"))
       ScreenerUsage.record!(user, Screeners::Fingerprint.for(condition: criteria, category: "stock"))
+      get "/screeners"
       address = live_screen_path(**oversold, comparator: "crosses_below", category: "stock", symbols: "DOWN")
 
       publish(live_quote("DOWN", price: 60.0, previous_close: 61.0))
