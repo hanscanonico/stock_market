@@ -10,11 +10,13 @@ if [[ ! "${TEST_ENV_NUMBER:-}" =~ ^[0-9]{1,4}$ ]]; then
 fi
 
 lock="$(git rev-parse --path-format=absolute --git-common-dir)/gate.lock"
+times="${lock%.lock}.times"
 exec 9>> "$lock"
-if command -v lockf > /dev/null; then take=(lockf -s -t); else take=(flock -w); fi
-if ! "${take[@]}" 0 9; then
+if command -v lockf > /dev/null; then take=(lockf -s -t 0 9); else take=(flock -n 9); fi
+if ! "${take[@]}"; then
   echo "Waiting for the gate of $(cat "$lock.holder" 2> /dev/null)"
-  "${take[@]}" 86400 9 || exit 1
+  # Left to wait by itself, the lockf of macOS uses half a processor.
+  until "${take[@]}"; do sleep 5; done
 fi
 echo "$PWD, started at $(date '+%H:%M')" | tee "$lock.holder"
 
@@ -24,11 +26,11 @@ rm -f "$logs"/*
 export RAILS_ENV=test COVERAGE=false
 unset DATABASE_URL
 
-# The files that open a browser are dealt first, so that each part gets its share of the slow ones.
-{
-  find spec/system spec/features -name '*_spec.rb' | sort
-  find spec -name '*_spec.rb' -not -path 'spec/system/*' -not -path 'spec/features/*' | sort
-} | awk -v logs="$logs" '{ print > (logs "/part" (NR % 3 + 1) ".txt") }'
+# Each part gets as much to do, by the times of the last run. Until these cover two thirds of the files, by their size.
+bundle exec ruby -r parallel_tests/rspec/runner -e '
+  parts = ParallelTests::RSpec::Runner.tests_in_groups(["spec"], 3, runtime_log: ARGV[0], quiet: true)
+  parts.each.with_index(1) { |files, part| File.write("#{ARGV[1]}/part#{part}.txt", files.join("\n")) }
+' "$times" "$logs" || exit 1
 
 for part in 1 2 3; do
   if ! TEST_ENV_NUMBER="$TEST_ENV_NUMBER$part" bin/rails db:test:prepare >> "$logs/prepare.log" 2>&1; then
@@ -71,7 +73,8 @@ rspec=(bundle exec rspec)
 [[ -n "${CLOCK_AT:-}" ]] && rspec+=(-r ./spec/clock_at.rb)
 for part in 1 2 3; do
   # shellcheck disable=SC2046
-  start "rspec$part" env TEST_ENV_NUMBER="$TEST_ENV_NUMBER$part" "${rspec[@]}" $(cat "$logs/part$part.txt")
+  start "rspec$part" env TEST_ENV_NUMBER="$TEST_ENV_NUMBER$part" "${rspec[@]}" --format progress \
+    --format ParallelTests::RSpec::RuntimeLogger --out "$logs/times$part" $(cat "$logs/part$part.txt")
 done
 
 if [[ -z "${CLOCK_AT:-}" ]]; then
@@ -93,6 +96,9 @@ for i in "${!pids[@]}"; do
   echo "$result ${names[$i]} $(grep -hE '^[0-9]+ examples?,|files inspected' "$logs/${names[$i]}.log" | tail -1)"
 done
 
-grep -h '^rspec ./' "$logs"/rspec?.log | cut -c1-220
+[[ -s "$logs/times1" && -s "$logs/times2" && -s "$logs/times3" ]] && cat "$logs"/times? > "$times"
+
+# An example that shares its line with others (a loop, shared examples) is named by its id, in quotes.
+grep -hE "^rspec '?\./" "$logs"/rspec?.log | cut -c1-220
 [[ $failed -eq 0 ]] || echo "Logs: $PWD/$logs/<name>.log"
 exit $failed
