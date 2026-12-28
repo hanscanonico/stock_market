@@ -16,6 +16,7 @@ module Billing
       StripeEvent.transaction do
         apply if StripeEvent.claim(@event)
       end
+      PlanMailer.payment_refused(@newly_refused).deliver_later if @newly_refused
     end
 
     private
@@ -98,8 +99,10 @@ module Billing
       user.with_lock do
         next if superseded?(user)
 
+        already_told = user.payment_refused?
         yield
         user.update!(stripe_event_at: event_time)
+        @newly_refused = user if user.payment_refused? && !already_told
       end
     end
 

@@ -247,6 +247,39 @@ RSpec.describe Billing::SubscriptionHandlerService do
     end
   end
 
+  describe "the email about a refused payment" do
+    let(:user) { create(:user, :with_stripe) }
+
+    def refused(at: Time.current)
+      build_event("invoice.payment_failed", { subscription: user.stripe_subscription_id }, created: at)
+    end
+
+    def updated(status)
+      build_event("customer.subscription.updated", { id: user.stripe_subscription_id, status: status })
+    end
+
+    def send_email = have_enqueued_mail(PlanMailer, :payment_refused).with(user)
+
+    it "is sent once, whichever message comes first and however often Stripe tries" do
+      expect { [updated("past_due"), refused, refused].each { |event| described_class.call(event) } }.to send_email.once
+    end
+
+    it "is sent again for another month's refusal" do
+      expect { [refused, updated("past_due"), updated("active"), refused].each { |event| described_class.call(event) } }
+        .to send_email.twice
+    end
+
+    it "isn't sent for a refusal older than the payment that settled it" do
+      expect { [updated("active"), refused(at: 1.hour.ago)].each { |event| described_class.call(event) } }.not_to send_email
+    end
+
+    it "isn't sent for the other changes of a subscription" do
+      ended = build_event("customer.subscription.deleted", { id: user.stripe_subscription_id })
+
+      expect { [updated("active"), updated("unpaid"), ended].each { |event| described_class.call(event) } }.not_to send_email
+    end
+  end
+
   describe "invoice.payment_failed" do
     let(:user) { create(:user, :with_stripe) }
 

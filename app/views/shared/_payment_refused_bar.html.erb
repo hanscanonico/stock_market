@@ -1,0 +1,6 @@
+<aside class="offer-bar offer-bar-warning" aria-label="<%= t("payment_refused.label") %>">
+  <%= link_to edit_user_registration_path(anchor: "subscription"), class: "offer-bar-link" do %>
+    <%= t("payment_refused.text") %>
+    <span class="font-semibold underline nowrap"><%= t("payment_refused.link") %></span>
+  <% end %>
+</aside>
