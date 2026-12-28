@@ -45,8 +45,10 @@ module Arena
 
     # The well-known strategy that the one in the form is.
     def classic
-      written = StrategyRegistry.config_for(selected_strategy_key, selected_config)
-      Classic.all.find { |known| known.strategy_key == selected_strategy_key && known.full_config == written }
+      return @classic if defined?(@classic)
+
+      same_kind = Classic.all.select { |known| known.strategy_key == selected_strategy_key }
+      @classic = same_kind.find { |known| known.full_config == written_config }
     end
 
     def template_params(template)
@@ -85,11 +87,13 @@ module Arena
 
     private
 
+    def written_config = @written_config ||= StrategyRegistry.config_for(selected_strategy_key, selected_config)
+
     def first_runnable_day
       key = selected_strategy_key.to_s
       return unless StrategyRegistry.replayable?(key)
 
-      agent = Agent.new(strategy_key: key, config: StrategyRegistry.config_for(key, selected_config))
+      agent = Agent.new(strategy_key: key, config: written_config)
       EarliestBacktestStartService.call(agent: agent) unless agent.recipe&.invalid?
     end
 

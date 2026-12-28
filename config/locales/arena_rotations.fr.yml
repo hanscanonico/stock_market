@@ -29,7 +29,6 @@ fr:
           other: "Les %{count} meilleurs de %{total} sur %{months}"
         single: "%{symbol} tant qu'il monte sur %{months}"
         or: "%{choice}, ou %{refuge}"
-        cash: "des liquidités"
         months:
           one: "un mois"
           other: "%{count} mois"

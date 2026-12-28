@@ -3,18 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Arena classic portfolios" do
-  let(:days) { %w[2007-06-01 2007-12-31 2008-12-31 2021-12-31 2022-12-30 2023-12-29 2024-06-28] }
-  let(:market) { [100_000.0, 104_000.0, 65_520.0, 262_080.0, 214_905.6, 268_632.0, 290_000.0] }
-
-  def store(id, values, **)
-    create(:arena_backtest, :classic, example_key: id, equity: days.zip(values), benchmark: days.zip(market),
-                                      final_value: values.last, ends_on: Date.new(2024, 6, 28), **)
-  end
-
-  def text(css) = response.parsed_body.at_css(css).text.squish
-  def description = response.parsed_body.at_css("meta[name=description]")["content"]
-  def rows = response.parsed_body.css("tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
-  def form_fields = Rack::Utils.parse_nested_query(URI(response.parsed_body.at_css(".arena-offer a")["href"]).query)
+  include_context "with stored classics"
 
   context "with two of them tested" do
     before do

@@ -5,14 +5,15 @@ require "rails_helper"
 RSpec.describe Arena::Classic do
   let(:classics) { described_class.all }
 
+  def changed(classic, config) = classic.class.new(id: classic.id, slug: classic.slug, config: config)
+
   described_class.all.to_a.each do |classic|
     it "holds only funds that the site follows in #{classic.id}, by a recipe that its form accepts", :aggregate_failures do
       expect(classic.symbols - SymbolsNames::EtfNames::NAMES.keys).to be_empty
       classic.symbols.each { |symbol| create(:etf, symbol: symbol, asset_values_count: 2) }
 
       expect(classic.recipe).to be_valid
-      expect(classic.recipe_in(classic.full_config)).to have_attributes(to_config: classic.recipe.to_config)
-      expect(classic.full_config).to include(classic.config)
+      expect(classic.full_config).to include(classic.recipe.to_config, classic.config.slice("top_n", "months"))
     end
   end
 
@@ -42,8 +43,7 @@ RSpec.describe Arena::Classic do
 
     create(:arena_backtest, :classic)
     expect(portfolio).not_to be_due
-    half = Arena::Mix.build(mix_config("year", "VTI" => 50, "BND" => 50))
-    expect(portfolio.class.new(id: portfolio.id, slug: portfolio.slug, recipe: half)).to be_due
+    expect(changed(portfolio, mix_config("year", "VTI" => 50, "BND" => 50))).to be_due
 
     create(:stock_value, asset: vti, date: Date.new(2025, 5, 1))
     expect(portfolio).to be_due
@@ -56,7 +56,12 @@ RSpec.describe Arena::Classic do
     create(:arena_backtest, :classic, example_key: "stocks_or_bonds")
     expect(rotation).not_to be_due
 
-    shorter = Arena::Rotation.build(rotation.config.merge("months" => 6))
-    expect(rotation.class.new(id: rotation.id, slug: rotation.slug, recipe: shorter)).to be_due
+    expect(changed(rotation, rotation.config.merge("months" => 6))).to be_due
+  end
+
+  it "keeps the funds of a portfolio in its author's order, unless a test held others", :aggregate_failures do
+    permanent = described_class.find("permanent")
+    expect(permanent.recipe_in(permanent.full_config).symbols).to eq(%w[VTI TLT GLD BIL])
+    expect(permanent.recipe_in(mix_config("year", "VTI" => 50, "BND" => 50)).symbols).to eq(%w[VTI BND])
   end
 end

@@ -28,7 +28,7 @@
           </th>
           <td class="font-mono text-right"><%= arena_money(row.value) %></td>
           <% if page.luckiest %>
-            <td class="font-mono text-right hidden-mobile"><%= row.later ? t("arena.classics.range", low: arena_money(row.later.first), high: arena_money(row.later.last)) : "—" %></td>
+            <td class="font-mono text-right hidden-mobile"><%= arena_later_range(row) %></td>
           <% end %>
           <td class="font-mono text-right hidden-mobile"><%= arena_pct(row.annual_return_pct) %></td>
           <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>

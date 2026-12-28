@@ -7,14 +7,12 @@ module Arena
 
     SECTION = "portfolios"
     STRATEGY = "fixed_mix"
-    REBALANCE = "year"
     GUIDES = %w[portfolio-rebalancing asset-allocation-diversification].freeze
 
-    def self.recipe_of(fields)
-      rows = fields["parts"].map { |symbol, percent| { "symbol" => symbol, "percent" => percent } }
-      Mix.build("mix" => rows, "rebalance" => REBALANCE)
+    def self.config_of(fields)
+      parts = fields["parts"].map { |symbol, percent| { "symbol" => symbol, "percent" => percent } }
+      { "mix" => parts, "rebalance" => "year" }
     end
-
-    def config = recipe.to_config
+    private_class_method :config_of
   end
 end

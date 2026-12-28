@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-# Of the well-known strategies: the pages of Arena::Classic.
 module ArenaClassicsHelper
   def arena_classics_path(section) = public_send(:"arena_#{section}_path")
   def arena_classics_url(section) = public_send(:"arena_#{section}_url")
@@ -13,11 +12,9 @@ module ArenaClassicsHelper
   def arena_classics_answer(page)
     total = page.tested.size
     calmer = page.calmer.size
-    winners = arena_classics_text(page, :winners, count: page.winners.size, total: total,
-                                                  since: l(page.starts_on, format: "%B %Y"))
-    return "#{winners} #{arena_classics_text(page, :all_calmer)}" if calmer == total
-
-    "#{winners} #{arena_classics_text(page, :calmer, count: calmer)}"
+    since = l(page.starts_on, format: "%B %Y")
+    [arena_classics_text(page, :winners, count: page.winners.size, total: total, since: since),
+     arena_classics_text(page, calmer == total ? :all_calmer : :calmer, count: calmer)].join(" ")
   end
 
   # The one that made the most, then the one that fell the least.
@@ -33,6 +30,13 @@ module ArenaClassicsHelper
     row = page.luckiest or return
     low, high = row.later.map { |value| arena_money(value) }
     arena_classics_text(page, :luck, name: row.classic.in_text, low: low, high: high)
+  end
+
+  def arena_later_range(row)
+    return "—" unless row.later
+
+    low, high = row.later.map { |value| arena_money(value) }
+    t("arena.classics.range", low: low, high: high)
   end
 
   # From one stored result to all those of its kind.
@@ -57,7 +61,7 @@ module ArenaClassicsHelper
                months: t("arena.rotations.makeup.months", count: rotation.months))
     return choice unless rotation.refuge
 
-    t("arena.rotations.makeup.or", choice: choice, refuge: rotation.refuge_symbol || t("arena.rotations.makeup.cash"))
+    t("arena.rotations.makeup.or", choice: choice, refuge: rotation.refuge_symbol || t("arena.rotation.in_cash"))
   end
 
   def arena_fund_link(symbol, fund) = link_to(fund ? arena_asset_name(fund) : symbol, instrument_path(symbol))

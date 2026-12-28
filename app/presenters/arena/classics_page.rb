@@ -17,8 +17,6 @@ module Arena
 
     def self.build(kind) = new(kind).then { |page| page if page.tested.many? }
 
-    attr_reader :kind
-
     def initialize(kind)
       @kind = kind
       stored = Backtest.classics(kind)
@@ -26,27 +24,24 @@ module Arena
       @results = stored.where(data_through: (newest - MAX_DAYS_BEHIND if newest)..)
     end
 
-    delegate :guides, to: :kind
+    delegate :guides, :section, :strategy_key, to: :@kind
 
-    def section = kind::SECTION
-    def strategy_key = kind::STRATEGY
     def starts_on = Classic::STARTS_ON
 
     # The pages of the other kinds, once they have something to compare.
-    def other_studies = Studies.names & (Classic.kinds - [kind]).map { |other| other::SECTION }
+    def other_studies = (Classic.kinds - [@kind]).select { |other| ClassicsPage.build(other) }.map(&:section)
 
     # The last day they all have: they are renewed one after the other.
     def data_through = @data_through ||= @results.minimum(:data_through)
 
     # The highest final value first, the S&P 500 in its place among them.
     def rows
-      @rows ||= cache_read("arena/classics/#{section}", @results.renewal_fingerprint) do
-        tests = @results.order(:id).select(:id, :example_key, :config, :equity, :benchmark, :late_starts).to_a
-        market = tests.first(1).map { |test| row(test.benchmark) }
-        tested = tests.map do |test|
+      @rows ||= cache_read("arena/classics/#{section}", fingerprint) do
+        tested = @results.select(:id, :example_key, :config, :equity, :late_starts).map do |test|
           row(test.equity, id: test.example_key, config: test.config, late_starts: test.late_starts)
         end
-        [*tested, *market].sort_by { |row| -row.value }
+        index = @results.order(:id).pick(:benchmark)
+        [*tested, *(row(index) if index)].sort_by { |row| -row.value }
       end
     end
 
@@ -65,11 +60,11 @@ module Arena
     def hard_years = market.years.min_by(2, &:last).map(&:first).sort
 
     def chart_data
-      days = series(best).keys
-      lines = [best, calmest].uniq.zip([LineChart::AGENT_COLOR, LineChart::EVEN_SPLIT_COLOR]).map do |row, color|
-        LineChart.line(row.classic.name, series(row).values_at(*days), color: color)
+      days, market, *curves = chart_series
+      lines = drawn.zip(curves, [LineChart::AGENT_COLOR, LineChart::EVEN_SPLIT_COLOR]).map do |row, curve, color|
+        LineChart.line(row.classic.name, curve, color: color)
       end
-      LineChart.payload(days, [*lines, LineChart.market(series(best, :benchmark).values_at(*days))])
+      LineChart.payload(days, [*lines, LineChart.market(market)])
     end
 
     def chart_options = LineChart.options(LineChart::MONEY, y_axis: { type: "logarithmic" })
@@ -85,11 +80,18 @@ module Arena
 
     def shared(points) = points.take_while { |day, _value| day <= data_through.iso8601 }
 
-    def series(row, name = :equity) = shared(runs.fetch(row.id).public_send(name)).to_h
+    def fingerprint = @fingerprint ||= @results.renewal_fingerprint
+    def drawn = [best, calmest].uniq
 
-    def runs
-      @runs ||= @results.where(example_key: [best.id, calmest.id]).select(:id, :example_key, :equity, :benchmark)
-                        .index_by(&:example_key)
+    # The days, then a value for each: of the S&P 500 and of each row drawn. Kept, as the tests are long to read.
+    def chart_series
+      cache_read("arena/classics/#{section}/chart", fingerprint) do
+        tests = @results.where(example_key: drawn.map(&:id)).select(:id, :example_key, :equity, :benchmark)
+                        .index_by(&:example_key).values_at(*drawn.map(&:id))
+        lines = [tests.first.benchmark, *tests.map(&:equity)].map { |points| shared(points).to_h }
+        days = lines.second.keys
+        [days, *lines.map { |line| line.values_at(*days) }]
+      end
     end
   end
 end

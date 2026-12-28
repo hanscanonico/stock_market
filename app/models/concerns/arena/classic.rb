@@ -14,36 +14,42 @@ module Arena
     def self.find(id) = all.find { |classic| classic.id == id }
 
     included do
-      attr_reader :id, :slug, :recipe
+      attr_reader :id, :slug, :config, :recipe
 
+      delegate :section, :strategy_key, to: :class
       delegate :symbols, to: :recipe
     end
 
     class_methods do
+      def section = self::SECTION
+      def strategy_key = self::STRATEGY
+      def guides = self::GUIDES.map { |id| Article.find(id) }
+
       def all
-        @all ||= YAML.load_file(Rails.root.join("config/arena_#{self::SECTION}.yml")).map do |id, fields|
-          new(id: id, slug: fields["slug"], recipe: recipe_of(fields))
+        @all ||= YAML.load_file(Rails.root.join("config/arena_#{section}.yml")).map do |id, fields|
+          new(id: id, slug: fields["slug"], config: config_of(fields.except("slug")))
         end
       end
 
       def for_slug(slug) = all.find { |classic| classic.slug == slug }
-      def guides = self::GUIDES.map { |id| Article.find(id) }
+
+      private
+
+      def config_of(fields) = fields
     end
 
-    def initialize(id:, slug:, recipe:)
+    def initialize(id:, slug:, config:)
       @id = id
       @slug = slug
-      @recipe = recipe
+      @config = config
+      @recipe = StrategyRegistry.recipe_in(config, key: strategy_key)
     end
 
-    # Where its page is, and its texts.
-    def section = self.class::SECTION
-    def strategy_key = self.class::STRATEGY
     def name = text(:name)
     def in_text = text(:in_text)
     def idea = text(:idea)
 
-    # What a test with +tested+ held, should the file have changed since.
+    # What a test with +tested+ held: in its author's order, unless the file has changed since.
     def recipe_in(tested) = tested == full_config ? recipe : StrategyRegistry.recipe_in(tested, key: strategy_key)
 
     def key = { example_key: id, example_symbol: nil }

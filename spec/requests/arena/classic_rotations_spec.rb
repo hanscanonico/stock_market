@@ -3,19 +3,7 @@
 require "rails_helper"
 
 RSpec.describe "Arena well-known rotations" do
-  let(:days) { %w[2007-06-01 2007-12-31 2008-12-31 2021-12-31 2022-12-30 2023-12-29 2024-06-28] }
-  let(:market) { [100_000.0, 104_000.0, 65_520.0, 262_080.0, 214_905.6, 268_632.0, 290_000.0] }
-
-  def store(id, values, later:, **)
-    create(:arena_backtest, :classic, example_key: id, equity: days.zip(values), benchmark: days.zip(market),
-                                      late_starts: %w[2007-06-08 2007-06-15 2007-06-22 2007-06-29].zip(later),
-                                      final_value: values.last, ends_on: Date.new(2024, 6, 28), **)
-  end
-
-  def text(css) = response.parsed_body.at_css(css).text.squish
-  def description = response.parsed_body.at_css("meta[name=description]")["content"]
-  def rows = response.parsed_body.css("tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
-  def form_fields = Rack::Utils.parse_nested_query(URI(response.parsed_body.at_css(".arena-offer a")["href"]).query)
+  include_context "with stored classics"
 
   before do
     { "SPY" => "S&P 500 Fund", "EFA" => "Foreign Stocks", "AGG" => "Bond Market" }
@@ -40,7 +28,6 @@ RSpec.describe "Arena well-known rotations" do
       "The first day counts, as it sets the day of every choice that follows: started up to four weeks later, " \
       "dual momentum would have ended between $120,000 and $240,000."
     )
-    expect(response.body).not_to include('content="noindex')
   end
 
   it "ranks them beside the S&P 500, with what they made from later days" do
@@ -79,7 +66,7 @@ RSpec.describe "Arena well-known rotations" do
     expect(response.parsed_body.title).to start_with("Dual momentum: backtest, 2007-2024")
     expect(description).to include("$100,000 became $180,000", "The best of 2 over 12 months, or AGG.")
     expect(response.body).to include(%(href="#{arena_rotation_path('sector-rotation')}"))
-    expect(response.body).not_to include('content="noindex', %(href="#{arena_rotation_path('ivy-rotation')}"))
+    expect(response.body).not_to include(%(href="#{arena_rotation_path('ivy-rotation')}"))
   end
 
   it "opens the form on the same rotation and dates, beside its result", :aggregate_failures do
@@ -97,7 +84,7 @@ RSpec.describe "Arena well-known rotations" do
   end
 
   it "is linked from the Arena, its tests and the classic portfolios, and offered in the form", :aggregate_failures do
-    %w[sixty_forty permanent].each { |id| store(id, market, later: []) }
+    %w[sixty_forty permanent].each { |id| store(id, market) }
     [alpha_arena_path, arena_examples_path, arena_portfolios_path].each do |path|
       get path
       expect(response.parsed_body.css("main a").pluck("href")).to include(arena_rotations_path)

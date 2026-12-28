@@ -29,7 +29,6 @@ en:
           other: "The best %{count} of %{total} over %{months}"
         single: "%{symbol} while it is up over %{months}"
         or: "%{choice}, or %{refuge}"
-        cash: "cash"
         months:
           one: "month"
           other: "%{count} months"

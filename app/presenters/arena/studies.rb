@@ -9,7 +9,7 @@ module Arena
     WEEKLY_RESULTS = [StockResult, ExitLimitResult, SettingResult].freeze
 
     def self.pages(singles = SingleAssetResults.build)
-      { **Classic.kinds.to_h { |kind| [kind::SECTION, ClassicsPage.build(kind)] },
+      { **Classic.kinds.to_h { |kind| [kind.section, ClassicsPage.build(kind)] },
         "buy-and-hold" => BuyAndHoldPage.build,
         "best-strategy" => BestStrategyPage.build(singles),
         "skill-or-luck" => SkillOrLuckPage.build(singles),

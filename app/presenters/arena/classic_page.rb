@@ -5,7 +5,7 @@ module Arena
   class ClassicPage
     attr_reader :classic, :result
 
-    delegate :name, :in_text, :idea, :slug, :section, :form_params, to: :classic
+    delegate :name, :in_text, :idea, :section, :form_params, to: :classic
 
     def self.build(kind, slug:)
       classic = kind.for_slug(slug)
