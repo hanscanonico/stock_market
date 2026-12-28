@@ -36,7 +36,7 @@ RSpec.describe Arena::ClassicPortfolio do
 
     create(:arena_backtest, :portfolio)
     expect(portfolio).not_to be_due
-    half = Arena::Mix.build("mix" => %w[VTI BND].map { |symbol| { "symbol" => symbol, "percent" => 50 } }, "rebalance" => "year")
+    half = Arena::Mix.build(mix_config("year", "VTI" => 50, "BND" => 50))
     expect(described_class.new(id: portfolio.id, slug: portfolio.slug, mix: half)).to be_due
 
     create(:stock_value, asset: vti, date: Date.new(2025, 5, 1))

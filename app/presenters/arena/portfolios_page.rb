@@ -33,7 +33,7 @@ module Arena
 
     def winners = tested.select { |row| row.value > market.value }
     def calmer = tested.select { |row| row.drop > market.drop }
-    def best = tested.max_by(&:value)
+    def best = tested.first
     def calmest = tested.max_by(&:drop)
 
     # The S&P 500's two worst years since the start.

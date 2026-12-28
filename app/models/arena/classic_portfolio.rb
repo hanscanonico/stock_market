@@ -25,12 +25,6 @@ module Arena
 
     def self.guides = GUIDES.map { |id| Article.find(id) }
 
-    # Those with a stored result, each with the day its prices run up to.
-    def self.tested
-      dates = Backtest.portfolios.pluck(:example_key, :data_through).to_h
-      all.select { |portfolio| dates.key?(portfolio.id) }.index_with { |portfolio| dates[portfolio.id] }
-    end
-
     def initialize(id:, slug:, mix:)
       @id = id
       @slug = slug

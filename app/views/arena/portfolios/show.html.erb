@@ -10,10 +10,10 @@
     <p class="arena-lead"><%= @page.idea %></p>
     <ul class="arena-rulebook">
       <% @page.holdings.each do |part, fund| %>
-        <li><%= arena_portfolio_part(part) %><%= t("arena.colon") %><%= link_to "#{fund.symbol}, #{fund.processed_name}", instrument_path(fund.symbol) %></li>
+        <li><%= arena_portfolio_part(part) %><%= t("arena.colon") %><%= link_to arena_asset_name(fund), instrument_path(fund.symbol) %></li>
       <% end %>
+      <li><%= t("arena.mix.rebalances.#{@page.portfolio.mix.rebalance}") %></li>
     </ul>
-    <p><%= t("arena.portfolios.schedule") %></p>
     <p class="text-muted"><%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %></p>
     <p class="text-sm text-muted"><%= arena_backtest_caveats.join(" ") %></p>
     <%= render "shared/share_button" %>

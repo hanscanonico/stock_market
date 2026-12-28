@@ -28,18 +28,17 @@ module Arena
 
     # Moves once a result behind one of them is renewed: a weekly one is then written anew, with a new id.
     def self.renewals
-      [Backtest.single_asset_tests.renewal_fingerprint, Backtest.portfolios.renewal_fingerprint,
-       *WEEKLY_RESULTS.map { |kind| kind.maximum(:id) }].join("/")
+      daily = Backtest.single_asset_tests.or(Backtest.portfolios)
+      [daily.renewal_fingerprint, *WEEKLY_RESULTS.map { |kind| kind.maximum(:id) }].join("/")
     end
     private_class_method :renewals
 
-    # The last day behind each address, with each portfolio's own page and the pairs of strategies: those are drawn from
-    # the buy-and-hold study.
+    # The last day behind each address, with the pairs of strategies: they are drawn from the buy-and-hold study.
     def self.last_dates
       dates = pages.transform_values(&:data_through)
-      pairs = dates.key?("buy-and-hold") ? StrategyPair::ALL : []
-      dates.merge(ClassicPortfolio.tested.transform_keys { |portfolio| "portfolios/#{portfolio.slug}" },
-                  pairs.to_h { |pair| ["compare/#{pair.slug}", dates["buy-and-hold"]] })
+      return dates unless dates.key?("buy-and-hold")
+
+      dates.merge(StrategyPair::ALL.to_h { |pair| ["compare/#{pair.slug}", dates["buy-and-hold"]] })
     end
   end
 end

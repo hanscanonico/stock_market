@@ -34,7 +34,7 @@ module Arena
 
     # The stored result of the same strategy, if there is one. No template has a limit such as a stop-loss.
     def example
-      return @example ||= Backtest.portfolios.without_series.find_by(portfolio.key) if portfolio
+      return @example ||= portfolio.result_without_series if portfolio
       return if rulebook.symbols.many? || rulebook.limits.any?
 
       @example ||= template&.example(symbol: rulebook.symbols.first)

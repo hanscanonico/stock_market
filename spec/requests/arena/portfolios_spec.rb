@@ -64,7 +64,7 @@ RSpec.describe "Arena classic portfolios" do
 
       expect(text("h1")).to eq("The 60/40 portfolio, tested on real prices")
       expect(response.parsed_body.css(".arena-header .arena-rulebook li").map { |line| line.text.squish })
-        .to eq(["60% US stocks: VTI, Total Stock Market", "40% US bonds: BND, Total Bond Market"])
+        .to eq(["60% US stocks: Total Stock Market (VTI)", "40% US bonds: Total Bond Market (BND)", "Rebalances on the first trading day of each year"])
       expect(response.parsed_body.css(".arena-header .arena-rulebook a").pluck("href")).to eq(%w[/instruments/VTI /instruments/BND])
       expect(text(".arena-verdict")).to include("$100,000 became $200,000")
       expect(response.parsed_body.title).to start_with("60/40 portfolio: backtest, 2007-2024")

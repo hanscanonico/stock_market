@@ -26,7 +26,7 @@ module Arena
       portfolio.parts.index_with { |part| funds.fetch(part.symbol) }
     end
 
-    def others = ClassicPortfolio.tested.keys - [portfolio]
+    def others = @others ||= ClassicPortfolio.tested.keys - [portfolio]
 
     def seo_title
       I18n.t("arena.portfolios.seo.portfolio_title", name: name, from: result.starts_on.year, to: result.ends_on.year)

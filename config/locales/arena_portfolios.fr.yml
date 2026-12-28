@@ -3,7 +3,6 @@ fr:
     portfolios:
       nav: "Portefeuilles classiques"
       headline: "Les portefeuilles classiques battent-ils le S&P 500\_?"
-      month: "%B %Y"
       winners:
         zero: "Aucun de ces %{total} portefeuilles connus n'a fait mieux que le S&P 500 depuis %{since}."
         one: "Un seul de ces %{total} portefeuilles connus a fait mieux que le S&P 500 depuis %{since}."
@@ -18,7 +17,6 @@ fr:
       lead: "Chacun est parti de %{stake} le %{from}, a acheté ses fonds à leurs vrais prix, a payé des frais de transaction et est revenu à ses pourcentages au début de chaque année. Les prix vont jusqu'au %{to}."
       ranking: "Les portefeuilles face au S&P 500"
       portfolio: "Portefeuille"
-      market: "S&P 500 (SPY)"
       in_year: "En %{year}"
       note: "Par an\_: le rendement annuel moyen, composé. Plus forte baisse\_: la plus profonde depuis un sommet. %{years} sont les deux pires années complètes du S&P 500 depuis le départ."
       chart_note: "Le portefeuille qui a rapporté le plus, celui qui a le moins baissé et le S&P 500."
@@ -26,7 +24,6 @@ fr:
       title: "%{portfolio}, testé sur de vrais prix"
       part: "%{percent}\_%\_%{kind}"
       holds: "Il détient %{parts}."
-      schedule: "Il revient à ces pourcentages le premier jour de bourse de chaque année."
       others: "Les autres portefeuilles classiques"
       see_all: "Tous les portefeuilles classiques"
       offer:

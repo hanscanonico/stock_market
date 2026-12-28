@@ -3,7 +3,6 @@ en:
     portfolios:
       nav: "Classic portfolios"
       headline: "Do classic portfolios beat the S&P 500?"
-      month: "%B %Y"
       winners:
         zero: "None of these %{total} well-known portfolios has made more than the S&P 500 since %{since}."
         one: "One of these %{total} well-known portfolios has made more than the S&P 500 since %{since}."
@@ -18,7 +17,6 @@ en:
       lead: "Each one started with %{stake} on %{from}, bought its funds at their real prices, paid trading costs and went back to its percentages at the start of every year. Prices run up to %{to}."
       ranking: "The portfolios next to the S&P 500"
       portfolio: "Portfolio"
-      market: "S&P 500 (SPY)"
       in_year: "In %{year}"
       note: "Per year: the average yearly return, compounded. Worst drop: the deepest fall from an earlier high. %{years} were the two worst full years of the S&P 500 since the start."
       chart_note: "The portfolio that made the most, the one that fell the least and the S&P 500."
@@ -26,7 +24,6 @@ en:
       title: "%{portfolio}, tested on real prices"
       part: "%{percent}%\_%{kind}"
       holds: "It holds %{parts}."
-      schedule: "It goes back to these percentages on the first trading day of each year."
       others: "Other classic portfolios"
       see_all: "All the classic portfolios"
       offer:

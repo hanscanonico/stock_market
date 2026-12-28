@@ -4,7 +4,7 @@ module ArenaPortfoliosHelper
   def arena_portfolios_answer(page)
     total = page.tested.size
     calmer = page.calmer.size
-    since = l(page.starts_on, format: t("arena.portfolios.month"))
+    since = l(page.starts_on, format: "%B %Y")
     [t("arena.portfolios.winners", count: page.winners.size, total: total, since: since),
      calmer == total ? t("arena.portfolios.all_calmer") : t("arena.portfolios.calmer", count: calmer)].join(" ")
   end
