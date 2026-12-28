@@ -62,9 +62,26 @@ const fitted = {
   }
 }
 
-// Chart.js names some of the marks of a logarithmic axis: a line without a name helps nobody.
-const namedMarksOnly = ({ Ticks }) => function (...mark) {
-  return Ticks.formatters.logarithmic.apply(this, mark) ? axisLabel.apply(this, mark) : null
+// What an amount begins with, the roundest last. Any other is less round, the more so the longer it is.
+const ROUND = ["1.5", "3", "2", "5", "1"]
+const roundness = ({ value }) => {
+  const [digits] = value.toExponential().split("e")
+  return ROUND.includes(digits) ? ROUND.indexOf(digits) : -digits.length
+}
+
+// In pixels. Chart.js marks a logarithmic axis far closer, and names its highest marks one over another.
+const BETWEEN_MARKS = 28
+
+const spaced = {
+  afterBuildTicks(scale) {
+    const { min, max, height, ticks } = scale
+    const heightOf = ({ value }) => height * Math.log(value / min) / Math.log(max / min)
+    const kept = []
+    for (const tick of [...ticks].sort((one, other) => roundness(other) - roundness(one))) {
+      if (kept.every((mark) => Math.abs(heightOf(mark) - heightOf(tick)) >= BETWEEN_MARKS)) kept.push(tick)
+    }
+    scale.ticks = ticks.filter((tick) => kept.includes(tick))
+  }
 }
 
 // A series drawn in dots has dots beside its name too.
@@ -110,7 +127,7 @@ export function styleCharts(Chart) {
   defaults.set("elements.point", { radius: 0, borderWidth: 2, hoverRadius: 2, hoverBorderWidth: 4 })
   defaults.set("scales.category", dates)
   defaults.set("scales.linear", { ...amounts, ...fitted })
-  defaults.set("scales.logarithmic", { ...amounts, ticks: { ...amounts.ticks, callback: namedMarksOnly(Chart) } })
+  defaults.set("scales.logarithmic", { ...amounts, ...spaced })
   defaults.set("plugins.legend", {
     display: needsLegend,
     align: "start",
