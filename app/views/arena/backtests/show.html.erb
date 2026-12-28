@@ -10,7 +10,7 @@
   <% end %>
   <div class="title-row">
     <div>
-      <h1><%= @page.heading %></h1>
+      <h1 class="arena-own-name"><%= @page.heading %></h1>
       <% if @page.name %><p class="mt-1"><%= @page.title %></p><% end %>
       <p class="text-muted mt-1">
         <% unless @page.continuous? %><span class="badge badge-info"><%= t("arena.horizons.#{@page.backtest.horizon}") %></span><% end %>

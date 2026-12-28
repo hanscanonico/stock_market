@@ -85,11 +85,19 @@ RSpec.describe "Backtests saved under a name" do
       expect(backtest.reload.name).to eq("RSI under 30")
     end
 
-    it "gives its name to the agent it is run live as" do
+    it "takes a name that nobody could see for none" do
+      save_as "\u200B \u2060"
+
+      expect(backtest.reload.name).to be_nil
+    end
+
+    it "gives its name to the agent it is run live as, and keeps it out of the address", :aggregate_failures do
       save_as "RSI under 30"
       follow_redirect!
-      get response.parsed_body.at_css("a[href*='#{new_arena_agent_path}']")["href"]
+      address = response.parsed_body.at_css("a[href*='#{new_arena_agent_path}']")["href"]
+      get address
 
+      expect(CGI.unescape(address)).not_to include("RSI")
       expect(response.parsed_body.at_css("input[name=name]")["value"]).to eq("RSI under 30")
     end
 
@@ -109,7 +117,7 @@ RSpec.describe "Backtests saved under a name" do
       patch arena_backtest_path(backtest), params: { backtest: { name: "RSI sous 30" } }, headers: { "Accept-Language" => "fr" }
       get arena_backtests_path, headers: { "Accept-Language" => "fr" }
 
-      expect(response.body).to include("Enregistré. Il est maintenant en haut de vos backtests.")
+      expect(response.body).to include("Enregistré. Il est maintenant en haut de la liste de vos backtests.")
       expect(headings).to eq(["Enregistrés sous un nom"])
     end
   end
@@ -124,6 +132,8 @@ RSpec.describe "Backtests saved under a name" do
       expect(response.body).not_to include("My secret plan")
       expect(response.parsed_body.at_css(".arena-save")).to be_nil
     end
+    get new_arena_agent_path(from: backtest.token)
+    expect(response.parsed_body.at_css("input[name=name]")["value"]).to be_nil
   end
 
   it "names no one else's test, nor any without an account", :aggregate_failures do

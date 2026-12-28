@@ -1,5 +1,6 @@
 <%# locals: (backtest:) %>
-<details class="arena-save">
+<details class="arena-save" data-controller="stay-open"
+         data-action="turbo:before-morph-element->stay-open#keep submit->stay-open#close">
   <summary class="btn btn-outline btn-sm"><%= t("arena.backtests.saved.#{backtest.name ? 'rename' : 'save'}") %></summary>
   <div class="arena-save-panel">
     <%= form_with model: backtest, scope: :backtest, class: "flex flex-wrap items-center gap-2 w-full" do |f| %>

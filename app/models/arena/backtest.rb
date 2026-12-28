@@ -46,7 +46,7 @@ module Arena
     scope :saved, -> { where.not(name: nil) } # under a name of its owner's
     scope :saved_first, -> { order(Arel.sql("arena_backtests.name IS NULL"), created_at: :desc) }
 
-    normalizes :name, with: ->(name) { name.squish.presence }
+    normalizes :name, with: ->(name) { name.squish if name.match?(/[\p{L}\p{N}\p{P}\p{S}]/) }
 
     validates :user, presence: true, unless: :example_key?
     validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.replayable.keys.map(&:to_s) } }, on: :create

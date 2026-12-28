@@ -13,5 +13,5 @@ fr:
         save: "Enregistrer"
         rename: "Renommer"
         remove: "Retirer le nom"
-        kept: "Enregistré. Il est maintenant en haut de vos backtests."
+        kept: "Enregistré. Il est maintenant en haut de la liste de vos backtests."
         removed: "Le nom est retiré. Le backtest est toujours dans votre liste."

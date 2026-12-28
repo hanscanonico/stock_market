@@ -197,6 +197,10 @@
   white-space: normal;
 }
 
+.arena-own-name {
+  overflow-wrap: anywhere;
+}
+
 .arena-actions {
   position: relative;
 }

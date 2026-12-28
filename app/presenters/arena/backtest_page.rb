@@ -235,7 +235,7 @@ module Arena
       return unless enter_arena? && can_create_agent?
 
       listed = !continuous? && !frictionless? && @ability.can?(:publish, Agent)
-      agent_settings.merge(name: name, public: listed ? "1" : "0").compact
+      agent_settings.merge(public: listed ? "1" : "0", from: (@backtest.token if name)).compact
     end
 
     private
