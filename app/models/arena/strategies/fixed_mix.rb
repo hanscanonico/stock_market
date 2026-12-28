@@ -11,12 +11,12 @@ module Arena
       def window_rows = 2
 
       # Also as soon as a part that was missing has a price.
-      def due?(last, on:, held:, universe:)
+      def due?(last, on:, held:, universe:, **)
         mix.due?(last, on: on) || (universe - held).any?
       end
 
       # { asset => its part of the whole }. An asset that can't be traded any more leaves its part in cash.
-      def targets(universe)
+      def targets(universe, **)
         assets = universe.index_by(&:symbol)
         mix.parts.to_h { |part| [assets[part.symbol], part.size / 100] }.except(nil)
       end

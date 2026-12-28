@@ -196,6 +196,30 @@ RSpec.describe Arena::ReplayService do
     end
   end
 
+  context "with rotations" do
+    def create_rotations
+      user = create(:user, :pro)
+      listed = { "top_n" => 2, "months" => 2 }
+      { "continuous" => { **listed, "symbols" => %w[S0 S1 S7 COIN-USD], "rebalance" => "week", "refuge" => "GC=F" },
+        "year" => { **listed, "symbols" => %w[S2 S5 GONE LATE STALE], "rebalance" => "month", "refuge" => "cash" },
+        "two_months" => { **listed, "symbols" => %w[S0 S3 AIR.PA JUMP], "rebalance" => "week" } }.map do |horizon, config|
+        create(:arena_agent, strategy_key: "rotation", horizon: horizon, config: config, user: user, public: horizon != "continuous")
+      end
+    end
+
+    it "keeps the same books as the live engine, whatever chunk the closes were loaded in", :aggregate_failures do
+      stub_const("Arena::Replay::Market::CHUNK_DAYS", 25)
+      seed_market
+      agents = create_rotations
+      advance_live(agents)
+      runs = replay_each(agents)
+
+      expect_same_books(runs)
+      expect(runs.map { |_agent, run| run.rounds.sum(&:trades_count) }).to all(be >= 6)
+      expect(fee_free_sells("GONE").or(fee_free_sells("STALE"))).to exist
+    end
+  end
+
   context "with bars loaded in many small chunks and trimmed to a short tail" do
     before do
       stub_const("Arena::Replay::Market::CHUNK_DAYS", 9)

@@ -49,14 +49,11 @@ module Arena
       { untouched: walk_of(Agent.new(strategy_key: @agent.strategy_key, horizon: @agent.horizon, config: left_alone)) }
     end
 
-    # The same rules from a few later days, to show how much of the result is the luck of the start. Rounds restart
-    # anyway, and the house strategies would rank the whole market again for each one.
+    # The same choices from a few later days, to show how much of the result is the luck of the start. Rounds restart
+    # anyway, a mix makes no choice, and the house strategies would rank the whole market again for each one.
     def late_days
-      unless @agent.continuous? && StrategyRegistry.ruled?(@agent.strategy_key) && days.size >= LATE_STARTS_FROM
-        return []
-      end
-
-      days.values_at(*LATE_BY)
+      chooses = @agent.recipe && !@agent.mix
+      @agent.continuous? && chooses && days.size >= LATE_STARTS_FROM ? days.values_at(*LATE_BY) : []
     end
   end
 end

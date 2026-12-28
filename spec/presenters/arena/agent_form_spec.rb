@@ -93,6 +93,36 @@ RSpec.describe Arena::AgentForm do
     end
   end
 
+  describe "a rotation" do
+    before { %w[XLE XLK BND].each { |symbol| create(:etf, symbol: symbol, asset_values_count: 2) } }
+
+    def settings(form) = form.params_for("rotation").to_h { |row| [row[:key], row[:value]] }
+
+    it "opens on the sectors, with cash to fall back on", :aggregate_failures do
+      form = described_class.build
+
+      expect(form.rotation).to have_attributes(listed: Arena::Rotation::SECTORS, rebalance: "month", refuge: "cash")
+      expect(form.rotation_assets.map(&:symbol)).to match_array(%w[XLE XLK])
+      expect(form.refuge_assets).to be_empty
+      expect(settings(form)).to eq("top_n" => 3, "months" => 6)
+    end
+
+    it "opens on them beside the settings of another strategy, or without any", :aggregate_failures do
+      [{ strategy_key: "fixed_mix", config: { "rebalance" => "never" } }, { strategy_key: "rotation" }].each do |params|
+        expect(described_class.build(params: params).rotation).to have_attributes(listed: Arena::Rotation::SECTORS, rebalance: "month")
+      end
+    end
+
+    it "keeps what was submitted, without the sectors", :aggregate_failures do
+      submitted = { "symbols" => ["", "XLK"], "rebalance" => "week", "refuge" => "BND", "top_n" => "1", "months" => "" }
+      form = described_class.build(params: { strategy_key: "rotation", config: submitted })
+
+      expect(form.rotation).to have_attributes(listed: %w[XLK], rebalance: "week", refuge: "BND")
+      expect(form.refuge_assets.map(&:symbol)).to eq(%w[BND])
+      expect(settings(form)).to eq("top_n" => "1", "months" => 6)
+    end
+  end
+
   describe "#params_for" do
     it "returns each tunable knob with its default value and bounds" do
       rows = described_class.build.params_for("oversold_rsi")

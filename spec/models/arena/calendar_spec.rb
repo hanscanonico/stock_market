@@ -120,6 +120,24 @@ RSpec.describe Arena::Calendar do
     end
   end
 
+  describe ".spans_between" do
+    def between(unit, count, from, to)
+      described_class.spans_between(described_class::Span.new(unit, count), Date.iso8601(from), Date.iso8601(to))
+    end
+
+    it "counts whole months from day to day, a short one ending on its last day", :aggregate_failures do
+      expect(between(:month, 1, "2026-01-15", "2026-02-14")).to eq(0)
+      expect(between(:month, 1, "2026-01-15", "2026-02-15")).to eq(1)
+      expect(between(:month, 1, "2025-10-31", "2026-02-28")).to eq(4)
+      expect(between(:month, 3, "2025-10-31", "2026-04-29")).to eq(1)
+      expect(between(:month, 3, "2025-10-31", "2026-04-30")).to eq(2)
+    end
+
+    it "counts whole weeks" do
+      expect(%w[2026-01-20 2026-01-21 2026-01-28].map { |day| between(:week, 1, "2026-01-14", day) }).to eq([0, 1, 2])
+    end
+  end
+
   describe ".hysteresis_band" do
     it "is 0 for week and continuous (trade on any top_n change)" do
       expect(described_class.hysteresis_band(:week)).to eq(0)

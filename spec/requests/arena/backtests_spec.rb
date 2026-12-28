@@ -198,7 +198,7 @@ RSpec.describe "Arena::Backtests" do
       seed_asset_values(young, dates.last(5))
       post arena_backtests_path, params: written.deep_merge(config: { symbols: ["YOUNG"] })
 
-      expect(response.body).to include("The assets you chose don&#39;t have enough price history for these rules.")
+      expect(response.body).to include("The assets you chose don&#39;t have enough price history for these settings. Try shorter periods")
     end
 
     context "with the form as a browser sends it" do

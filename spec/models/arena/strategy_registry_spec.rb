@@ -14,13 +14,14 @@ RSpec.describe Arena::StrategyRegistry do
     { build_stubbed(:asset, symbol: "WAVE") => bars }
   end
 
-  it "registers twelve house strategies, and three whose trades come from their owners" do
+  it "registers twelve house strategies, and four that come from their owners" do
     expect(described_class.house_keys.size).to eq(12)
-    expect(described_class.keys - described_class.house_keys).to eq(%w[custom_rules fixed_mix assistant_picks])
+    expect(described_class.keys - described_class.house_keys).to eq(%w[custom_rules fixed_mix rotation assistant_picks])
   end
 
   it "names what users bring in the visitor's language, and every other strategy", :aggregate_failures do
-    expect(%w[custom_rules fixed_mix assistant_picks].map { |key| described_class.label_for(key) }).to eq(["Custom rules", "Fixed mix", "AI assistant's picks"])
+    expect(%w[custom_rules fixed_mix rotation assistant_picks].map { |key| described_class.label_for(key) })
+      .to eq(["Custom rules", "Fixed mix", "Rotation", "AI assistant's picks"])
     expect(I18n.with_locale(:fr) { described_class.label_for("custom_rules") }).to eq("Règles personnalisées")
     expect(described_class.house_keys.map { |key| described_class.label_for(key) }).to all(be_present)
   end

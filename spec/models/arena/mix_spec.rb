@@ -37,7 +37,7 @@ RSpec.describe Arena::Mix do
     end
     expect(errors_for(row("SPY", 30), row("SPY", 30))).to eq(["There is more than one percentage for SPY."])
     expect(errors_for(row("EURUSD=X", 50))).to eq(["A strategy can't trade EURUSD=X."])
-    expect(errors_for(row("SPY", 50), rebalance: "daily")).to eq(["Rebalance is not included in the list"])
+    expect(errors_for(row("SPY", 50), rebalance: "daily")).to eq(["Rebalance must be year, quarter, month or never"])
   end
 
   it "holds ten assets at most" do

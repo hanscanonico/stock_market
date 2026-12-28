@@ -1,0 +1,58 @@
+fr:
+  arena:
+    agents:
+      form:
+        param_labels:
+          months: "Nombre de mois comparés"
+    strategies:
+      rotation: "Détient les actifs de la liste de son propriétaire qui ont le plus monté ces derniers mois, et choisit de nouveau à intervalles réguliers."
+    rotation:
+      name: "Rotation"
+      holds:
+        one: "Détient l'actif qui a le plus monté au cours %{months}, parmi %{symbols}"
+        other: "Détient à parts égales les %{count} actifs qui ont le plus monté au cours %{months}, parmi %{symbols}"
+      holds_all: "Détient à parts égales ceux de ces actifs qui ont monté au cours %{months}\_: %{symbols}"
+      holds_single: "Détient %{symbols} s'il a monté au cours %{months}, et %{refuge} s'il a baissé"
+      in_cash: "des liquidités"
+      months:
+        one: "du dernier mois"
+        other: "des %{count} derniers mois"
+      chooses_again:
+        week: "Choisit de nouveau chaque semaine, à compter du premier jour"
+        month: "Choisit de nouveau chaque mois, à compter du premier jour"
+        quarter: "Choisit de nouveau tous les trois mois, à compter du premier jour"
+        year: "Choisit de nouveau chaque année, à compter du premier jour"
+      instead:
+        none:
+          one: "Le détient même s'il a baissé"
+          other: "Les détient même s'ils ont baissé"
+        cash:
+          one: "Détient des liquidités à sa place s'il a baissé"
+          other: "Détient des liquidités à la place de ceux qui ont baissé"
+        asset:
+          one: "Détient %{symbol} à sa place s'il a baissé"
+          other: "Détient %{symbol} à la place de ceux qui ont baissé"
+      form:
+        symbols: "Actifs parmi lesquels choisir"
+        symbols_hint: "Jusqu'à %{count}. La stratégie compare leur évolution sur le nombre de mois indiqué, et détient les meilleurs à parts égales."
+        rebalance: "Choisir de nouveau"
+        schedule:
+          week: "Chaque semaine"
+          month: "Chaque mois"
+          quarter: "Tous les trois mois"
+          year: "Chaque année"
+        refuge: "À la place d'un actif qui a baissé"
+        hold_anyway: "Rien\_: le détenir quand même"
+        cash: "Liquidités"
+        refuge_hint: "Beaucoup choisissent des liquidités ou un fonds d'obligations, pour les périodes où même le meilleur de la liste a baissé."
+
+  activemodel:
+    errors:
+      models:
+        arena/rotation:
+          attributes:
+            base:
+              nothing_to_choose_from: "Donnez-lui des actifs parmi lesquels choisir."
+              always_the_same: "Elle détiendrait toujours toute sa liste. Donnez-lui moins de positions ou plus d'actifs, ou dites quoi détenir à la place d'un actif qui a baissé."
+            rebalance:
+              inclusion: "doit être week, month, quarter ou year"

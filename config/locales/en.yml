@@ -936,6 +936,8 @@ en:
       avg_return: "Avg return"
       fees: "Fees paid"
       trades: "Trades"
+    recipe:
+      each_round: "Starts over with each round"
     mix:
       name: "Fixed mix"
       holds: "Holds %{parts}"
@@ -1553,6 +1555,9 @@ en:
 
   activemodel:
     errors:
+      messages:
+        too_many_symbols: "Choose at most %{count} assets."
+        untradeable_symbols: "A strategy can't trade %{symbols}."
       models:
         arena/rule:
           attributes:
@@ -1564,18 +1569,16 @@ en:
           attributes:
             base:
               nothing_to_hold: "Choose at least one asset and its percentage."
-              too_many_symbols: "Choose at most %{count} assets."
-              untradeable_symbols: "A strategy can't trade %{symbols}."
               percent_without_asset: "Choose the asset that gets %{percent}%."
               percent_out_of_range: "Give %{symbol} a percentage between 1 and 100."
               asset_twice: "There is more than one percentage for %{symbols}."
               over_the_whole: "The percentages add up to %{total}%. They can't go over 100%."
+            rebalance:
+              inclusion: "must be year, quarter, month or never"
         arena/rulebook:
           attributes:
             base:
               no_buy_rule: "Add at least one buy rule."
-              too_many_symbols: "Choose at most %{count} assets."
-              untradeable_symbols: "A strategy can't trade %{symbols}."
               invalid_rule: "%{side} %{position}: %{problem}."
               crossing_without_sell_rule: "Add a sell rule, a profit target or a trailing stop: a crossing lasts only one day, so this strategy would sell the next day."
               stop_loss_out_of_range: "The stop-loss must be a number between 1 and 90."
@@ -1619,7 +1622,7 @@ en:
             base:
               run_in_progress: "You already have a backtest running. Wait for it to finish."
               daily_limit: "You can run at most %{count} backtests in 24 hours."
-              too_little_history: "The assets you chose don't have enough price history for these rules."
+              too_little_history: "The assets you chose don't have enough price history for these settings. Try shorter periods, or assets with a longer history."
               book_never_fills: "This strategy's assets never have enough history to hold %{count} positions. Pick fewer holdings."
             starts_on:
               before_history: "is too early: this strategy's assets have enough history from %{date}."

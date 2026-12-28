@@ -37,7 +37,7 @@ module Arena
       end
 
       def split(day)
-        @prices = usd_closes(@market.universe(@agent, on: day), day)
+        @prices = usd_closes(@agent.choices(@market.universe(@agent, on: day)), day)
         @shares = @prices.transform_values { |price| @value / @prices.size / price }
       end
 

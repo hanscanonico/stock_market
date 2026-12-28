@@ -77,6 +77,14 @@ module Arena
       end
     end
 
+    # How many whole ones went by, such as the months from the 15th to the 15th. A month too short ends on its last day.
+    def spans_between(span, from, to)
+      return (to - from).to_i / (7 * span.count) if span.unit == :week
+
+      months = ((to.year - from.year) * 12) + to.month - from.month
+      (from >> months > to ? months - 1 : months) / span.count
+    end
+
     def block_after(span, date)
       span.unit == :week ? date + (7 * span.count) : date >> span.count
     end

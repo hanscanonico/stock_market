@@ -36,6 +36,16 @@ RSpec.describe Arena::Benchmark do
 
       expect(chosen).to eq(%w[NVDA BTC-USD SPY])
     end
+
+    it "benchmarks a rotation against what it chooses from, whatever it falls back on" do
+      %w[ETH-USD SOL-USD].each { |symbol| create(:crypto, symbol: symbol) }
+      create(:etf, symbol: "BND")
+      chosen = [%w[QQQ], %w[ETH-USD SOL-USD]].map do |symbols|
+        described_class.symbol_for(Arena::Agent.new(strategy_key: "rotation", config: { "symbols" => symbols, "refuge" => "BND" }))
+      end
+
+      expect(chosen).to eq(%w[QQQ BTC-USD])
+    end
   end
 
   describe ".series" do

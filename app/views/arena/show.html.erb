@@ -11,7 +11,7 @@
         <span class="badge badge-info"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
       <% end %>
       <p class="mt-3 mb-1"><%= @agent_page.strategy_description %></p>
-      <%= render "arena/recipe", recipe: @agent_page.recipe %>
+      <%= render "arena/recipe", recipe: @agent_page.recipe, in_rounds: !@agent_page.agent.continuous? %>
       <p class="text-sm text-muted"><%= render "arena/settings", settings: @agent_page.settings %></p>
       <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
     </header>
