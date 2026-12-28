@@ -23,4 +23,7 @@ module PosthogSettings
   def self.host
     ENV.fetch("POSTHOG_HOST", nil).presence || DEFAULT_HOST
   end
+
+  # https://posthog.com/docs/advanced/content-security-policy
+  def self.browser_hosts = key ? [host, "https://*.posthog.com"] : []
 end

@@ -10,7 +10,6 @@
       <meta name="description" content="<%= t("seo.default_description") %>">
     <% end %>
     <%= csrf_meta_tags %>
-    <%= csp_meta_tag %>
     <% if SentrySettings.browser_dsn %>
       <meta name="sentry-dsn" content="<%= SentrySettings.browser_dsn %>">
       <meta name="sentry-release" content="<%= SentrySettings.release %>">
