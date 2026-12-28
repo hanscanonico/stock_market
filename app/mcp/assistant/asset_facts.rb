@@ -11,7 +11,8 @@ module Assistant
         per: asset.unit&.tr("_", " ") }.compact
     end
 
-    # Whether its returns count them, which assistants got wrong when nothing said it. Nil where there are none.
+    # Whether its returns count them, which assistants got wrong when nothing said it. Nil if it has none, or if we
+    # don't know.
     def self.dividends(asset) = { reinvested: "reinvested", left_out: "left out" }[asset.dividends_in_returns]
 
     # Prices under a cent keep the digits that say something.

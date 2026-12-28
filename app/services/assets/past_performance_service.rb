@@ -91,8 +91,8 @@ module Assets
       Math.sqrt(variance * sessions_per_year) * 100
     end
 
-    # A cryptocurrency has a close every day.
-    def sessions_per_year = @asset.category == "crypto" ? 365 : VolatilityService::SESSIONS_PER_YEAR
+    def sessions_per_year = closes_every_day? ? 365 : VolatilityService::SESSIONS_PER_YEAR
+    def closes_every_day? = @asset.category == "crypto"
 
     def segments = @segments ||= contiguous_segments(closes)
 
@@ -119,8 +119,10 @@ module Assets
       newest = after == bars.last
       return if !newest && last_day - date > START_TOLERANCE_DAYS
 
-      up_to = date if newest && !ExchangeSession.last_close?(date, last_day)
+      up_to = date if newest && !last_close?(date, last_day)
       Span.new(first_day: first_day, change: change(before, after), up_to: up_to)
     end
+
+    def last_close?(date, last_day) = closes_every_day? ? date == last_day : ExchangeSession.last_close?(date, last_day)
   end
 end

@@ -31,8 +31,12 @@ module Assistant
 
     def day(move) = ({ date: move.first, percent: rounded(move.last) } if move)
 
+    # Without the end of the period, an assistant says that the price never came back.
     def fall(fall)
-      { percent: rounded(fall.change), from: fall.from, to: fall.to, back_on: fall.back_on }.compact if fall
+      return unless fall
+
+      { percent: rounded(fall.change), from: fall.from, to: fall.to,
+        back_on: fall.back_on || "not by #{@past.last.first}" }
     end
 
     # {"2025": 17.88, "2026 up to 2026-12-24": 12.31}

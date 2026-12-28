@@ -51,9 +51,10 @@ RSpec.describe Assets::PastPerformanceService do
   end
 
   it "gives a yearly rate from a year on", :aggregate_failures do
-    seed("2020-01-02" => 100, "2020-12-31" => 200, "2021-01-04" => 150, "2024-01-02" => 1600)
+    seed("2020-01-02" => 100, "2020-12-31" => 200, "2021-01-04" => 150, "2021-12-31" => 220, "2024-01-02" => 1600)
 
     expect(call(to: "2020-12-31").swings.yearly).to be_nil
+    expect(call(from: "2020-12-31", to: "2021-12-31").swings.yearly).to be_within(0.05).of(10)
     expect(call.swings.yearly).to be_within(0.05).of(100)
   end
 
@@ -95,6 +96,14 @@ RSpec.describe Assets::PastPerformanceService do
       expect(call(asset: crypto).swings.volatility).to be_within(1e-9).of(daily * Math.sqrt(365))
     end
 
+    it "is counted around the usual change" do
+      closes = Array.new(20) { it.even? ? 1.03 : 0.99 }.each_with_object([100.0]) { |change, days| days << (days.last * change) }
+      seed_asset_values(stock, Array.new(21) { day("2023-01-02") + it }) { |_date, i| { close: closes[i] } }
+
+      daily = (Math.log(1.03) - Math.log(0.99)) / 2 * Math.sqrt(20.0 / 19) * 100
+      expect(call.swings.volatility).to be_within(0.001).of(daily * Math.sqrt(252))
+    end
+
     it "needs twenty changes" do
       swing(stock, days: 20)
 
@@ -131,6 +140,7 @@ RSpec.describe Assets::PastPerformanceService do
       expect(years).to eq([[2022, -20, nil], [2023, 50, nil], [2024, -25, day("2024-06-28")]])
       expect(years(from: "2021-12-31", to: "2023-12-31")).to eq([[2022, -20, nil], [2023, 50, nil]])
       expect(years(from: "2022-01-01", to: "2022-12-30")).to eq([[2022, -20, nil]])
+      expect(years(from: "2022-01-03", to: "2022-12-30")).to eq([[2022, -20, nil]])
     end
 
     it "leave out a year that began before the period, or without a close at its end", :aggregate_failures do
@@ -146,7 +156,19 @@ RSpec.describe Assets::PastPerformanceService do
       expect(months(from: "2021-12-31", to: "2022-04-30", asset: other)).to eq([["2022-01", 10, nil], ["2022-04", 20, nil]])
       expect(months(from: "2021-12-31", to: "2022-02-28", asset: other)).to eq([["2022-01", 10, nil], ["2022-02", -54.545454545, day("2022-02-10")]])
       expect(months(from: "2021-12-31", to: "2023-12-31", asset: other).size).to eq(2)
-      expect(months(from: "2021-12-31", to: "2024-06-30")).to eq([])
+    end
+
+    it "stop at the year after two years to the day" do
+      seed({ "2021-12-31" => 100, "2022-01-31" => 110, "2023-12-31" => 120, "2024-01-01" => 130 }, other = create(:crypto))
+
+      expect([months(to: "2023-12-31", asset: other).size, months(asset: other).size]).to eq([1, 0])
+    end
+
+    it "count the weekend of a cryptocurrency, which trades every day", :aggregate_failures do
+      seed({ "2023-11-30" => 100, "2023-12-01" => 110, "2023-12-30" => 120, "2023-12-31" => 150 }, coin = create(:crypto))
+
+      expect(months(to: "2023-12-30", asset: coin)).to eq([["2023-12", 20, day("2023-12-30")]])
+      expect(months(asset: coin)).to eq([["2023-12", 50, nil]])
     end
 
     it "use the official last close of a year that the source lacks" do
