@@ -1,4 +1,4 @@
-<% set_seo(title: t("super_bowls.seo.title"), description: t("super_bowls.seo.description"), canonical: super_bowls_path) %>
+<% set_seo(title: t("super_bowls.seo.title"), description: t("super_bowls.seo.description"), canonical: super_bowls_path, share_card: "super_bowl") %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("super_bowls.title") %></h1>

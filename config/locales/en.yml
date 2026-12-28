@@ -74,6 +74,18 @@ en:
     share_cards:
       site: "US stocks, at today's prices: email alerts, charts, screens and backtests"
       arena: "Can any strategy beat the S&P 500? AI models and trading rules, scored daily with fake money"
+      overnight_returns: "What $100 in the S&P 500 became since 1993, held only overnight, only during the session, or all the time"
+      buy_and_hold: "Do trading strategies beat buy and hold? How often they made more, by what the stock did"
+      last_years_best: "What $100,000 became by moving to last year's best strategy every January, next to simply holding"
+      stock_alerts: "A stock's price over three months, and the day an alert by email went off"
+      stop_loss: "Do stop-losses work? How many backtests ended with more money, the same or less"
+      claude: "Can Claude beat the S&P 500? How many rounds each Claude model won with fake money, next to random picks"
+      simulator: "What $200 a month in the S&P 500 became over ten years, next to the money invested"
+      stock_falls: "What gold, Treasuries, the euro and bitcoin did in the months when US stocks fell 5% or more"
+      january_barometer: "How the S&P 500 did from February to December, after a January that rose and one that fell"
+      extremes: "The worst and best days of the S&P 500, with their dates"
+      ai_assistants: "Questions that an AI assistant can answer with VantageLedger"
+      super_bowl: "The Super Bowl indicator: each winner, the S&P 500 that year, and whether the rule was right"
     llms_txt:
       summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open, technical indicator charts on daily closes, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
       sections: "Main sections"

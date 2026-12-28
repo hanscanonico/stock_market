@@ -1,4 +1,4 @@
-<% set_seo(title: t("january_barometers.seo.title"), description: t("january_barometers.seo.description"), canonical: january_barometers_path) %>
+<% set_seo(title: t("january_barometers.seo.title"), description: t("january_barometers.seo.description"), canonical: january_barometers_path, share_card: "january_barometer") %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("january_barometers.title") %></h1>

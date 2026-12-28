@@ -1,7 +1,7 @@
 <% shown = @page.shown %>
 <% headline = t("arena.stop_loss.headline") %>
 <% set_seo(title: t("arena.stop_loss.seo.title", total: shown.total), canonical: arena_stop_loss_url, noindex: false,
-           description: arena_stop_loss_answer(@page)) %>
+           description: arena_stop_loss_answer(@page), share_card: "stop_loss") %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
 <div class="container mt-6">
