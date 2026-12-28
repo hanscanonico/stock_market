@@ -38,6 +38,7 @@
 - **Decision**: what an agent should hold from a day on, best first, made outside the engine (`Arena::Decision`): by Claude for the house's agents, for one day, or by the AI assistant of a member for theirs, where it is a **list** of **picks** that stands until the next one. See ADR-0005 and ADR-0036.
 - **Equal split**: the stake spread over every asset a strategy could have bought, again each year, at no cost (`Arena::Replay::EvenSplit`). Separates what the rules did from what the list did. See ADR-0020. Beside a mix stands the same one never rebalanced instead.
 - **Later starts**: the same rules begun a few days later, to show how much of a backtest is the luck of its start date. See ADR-0020.
+- **Paused agent**: one beyond the free plan's limit since its owner's Pro ended (`arena_agents.paused_at`). It keeps what it holds, still valued each day, and no longer trades. See ADR-0014.
 - **Edge**: an agent's return minus the benchmark's over the same days, in percentage points.
 - **Track record**: an agent's settled rounds, each with its return, the benchmark's and its rank.
 - **Equity curve**: an agent's value over time with each settled round's growth carried into the next, though every round restarts from fresh cash (`Arena::EquityCurve`).

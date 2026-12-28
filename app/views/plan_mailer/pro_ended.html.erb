@@ -1,16 +1,29 @@
-<p><%= t(".free", count: @kept) %></p>
+<p><%= t(".free") %></p>
 
-<ul style="padding-left: 20px;">
-  <% @alerts.each do |alert| %>
-    <li style="margin-bottom: 8px;">
-      <strong><%= link_to "#{alert.asset.processed_name} (#{alert.asset.symbol})", instrument_url(alert.asset.symbol) %></strong><br>
-      <%= alert_condition(alert) %>
-    </li>
-  <% end %>
-</ul>
+<% if @alerts.any? %>
+  <p><%= t(".alerts.kept", count: @kept_alerts) %></p>
+  <ul style="padding-left: 20px;">
+    <% @alerts.each do |alert| %>
+      <li style="margin-bottom: 8px;">
+        <strong><%= link_to "#{alert.asset.processed_name} (#{alert.asset.symbol})", instrument_url(alert.asset.symbol) %></strong><br>
+        <%= alert_condition(alert) %>
+      </li>
+    <% end %>
+  </ul>
+  <p><%= t(".alerts.choose") %><br>
+    <%= link_to t("indicator_alert_mailer.triggered.manage_link"), indicator_alerts_url(member: true) %></p>
+<% end %>
 
-<p><%= t(".choose") %></p>
-<p><%= link_to t("indicator_alert_mailer.triggered.manage_link"), indicator_alerts_url(member: true) %></p>
+<% if @agents.any? %>
+  <p><%= t(".agents.kept", count: @kept_agents) %></p>
+  <ul style="padding-left: 20px;">
+    <% @agents.each do |agent| %>
+      <li style="margin-bottom: 8px;"><strong><%= link_to agent.name, alpha_arena_agent_url(agent.slug, member: true) %></strong></li>
+    <% end %>
+  </ul>
+  <p><%= t(".agents.choose") %><br>
+    <%= link_to t(".agents.manage"), arena_agents_url %></p>
+<% end %>
 
 <p style="margin-top: 24px;"><%= t(".pro") %></p>
 <p><%= link_to t(".see_pro"), new_subscription_url(member: true) %></p>

@@ -58,3 +58,8 @@ places, and each quota in two (STO-20).
   account. `PlanMailer` tells the member which ones. The oldest stay on, and the member can choose others.
   `paused_by_plan` marks them, so that Pro turns the same ones on again and leaves off what the member paused. Switch an
   alert with its `pause` and `resume`, which keep the mark right: the database refuses one that is both on and marked.
+- **So are Arena agents beyond the free limit** (`Arena::KeepToPlanService`, `arena_agents.paused_at`). Not by `active`,
+  without which an agent's page is gone. The two services that trade refuse a paused agent, so it keeps what it holds,
+  shares bought out for cash included, is still valued each day, finishes its round and opens no other. The oldest goes
+  on, the member can choose another, and a deleted one leaves its place to the oldest that is paused. At the end of a
+  trial they all trade one last morning, which is the turn of the trial's last day.

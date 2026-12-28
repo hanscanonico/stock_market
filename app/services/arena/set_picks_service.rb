@@ -32,7 +32,9 @@ module Arena
 
     def check(list)
       places = @agent.strategy.top_n
-      if !@agent.takes_picks?
+      if @agent.paused?
+        list.errors.add(:base, :paused, agent: @agent.name, count: Entitlement::FREE_ARENA_AGENTS)
+      elsif !@agent.takes_picks?
         list.errors.add(:base, :takes_no_picks, agent: @agent.name)
       elsif @picks.size > places
         list.errors.add(:base, :more_picks_than_places, agent: @agent.name, picks: @picks.size, count: places)

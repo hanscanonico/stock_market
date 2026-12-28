@@ -20,6 +20,10 @@
     <% end %>
   </div>
 
+  <% if @agent_page.agent.paused? %>
+    <%= render "arena/agent_paused", agent_page: @agent_page %>
+  <% end %>
+
   <% if @agent_page.round %>
     <%= tag.div(**live_quotes_attributes("live_agent", live_arena_agent_path(@agent_page.agent.slug))) do %>
       <%= render "arena/agent_stats", agent_page: @agent_page %>

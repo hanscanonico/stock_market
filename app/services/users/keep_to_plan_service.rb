@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Users
-  # Once Pro ends, pauses the alerts that the free plan has no room for. Once it is back, resumes them.
+  # Once Pro ends, pauses the alerts and the Arena agents that the free plan has no room for. Once it is back, resumes
+  # them.
   class KeepToPlanService
     include Callable
 
@@ -9,15 +10,17 @@ module Users
       @user = user
     end
 
-    # Returns the alerts it has just paused.
+    # Returns what it has just paused.
     def call
-      @user.with_lock do
-        limit = Entitlement.active_alert_limit(@user)
-        limit ? pause_beyond(limit) : resume
-      end
+      @user.with_lock { keep_alerts + Arena::KeepToPlanService.call(@user) }
     end
 
     private
+
+    def keep_alerts
+      limit = Entitlement.active_alert_limit(@user)
+      limit ? pause_beyond(limit) : resume
+    end
 
     # The oldest stay on. Read under their own locks: one that is going off just now must not be marked as paused.
     def pause_beyond(limit)

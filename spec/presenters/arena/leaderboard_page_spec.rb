@@ -7,6 +7,15 @@ RSpec.describe Arena::LeaderboardPage do
     described_class.build(params: {}, viewer: user, ability: Ability.new(user))
   end
 
+  it "keeps a paused agent on the board until its round ends" do
+    trading, waiting, finishing, over = create_list(:arena_agent, 4, horizon: "week")
+    [trading, finishing].each { |agent| create(:arena_round, agent: agent) }
+    create(:arena_round, :settled, agent: over)
+    [finishing, over].each(&:pause)
+
+    expect(described_class.build(params: { horizon: "week" }).rows.pluck(:agent)).to contain_exactly(trading, waiting, finishing)
+  end
+
   describe "#selected_horizon" do
     def open_round(horizon, started_on, **agent)
       create(:arena_round, agent: create(:arena_agent, horizon: horizon, **agent), started_on: started_on)

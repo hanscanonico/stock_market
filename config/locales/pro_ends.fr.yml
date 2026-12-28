@@ -5,12 +5,24 @@ fr:
       other: "Le plan gratuit garde %{count} alertes actives"
   plan_mailer:
     pro_ended:
-      subject:
-        one: "%{count} alerte est en pause : le plan gratuit en permet %{kept} à la fois"
-        other: "%{count} alertes sont en pause : le plan gratuit en permet %{kept} à la fois"
-      free:
-        one: "Votre compte est maintenant au plan gratuit, qui garde %{count} alerte active. Parmi vos alertes actives, la plus ancienne le reste, et nous avons mis les autres en pause :"
-        other: "Votre compte est maintenant au plan gratuit, qui garde %{count} alertes actives. Parmi vos alertes actives, les plus anciennes le restent, et nous avons mis les autres en pause :"
-      choose: "Rien n'est supprimé. Pour utiliser l'une de celles-ci à la place, mettez en pause l'alerte active, puis réactivez celle que vous voulez."
-      pro: "Avec Pro, elles repartent toutes d'elles-mêmes."
+      subject: "En pause au plan gratuit : %{paused}"
+      free: "Votre compte est maintenant au plan gratuit. Rien n'est supprimé : nous avons mis en pause ce qui dépasse ses limites."
+      alerts:
+        paused:
+          one: "%{count} alerte"
+          other: "%{count} alertes"
+        kept:
+          one: "Le plan gratuit garde %{count} alerte active. La plus ancienne de vos alertes actives le reste, et celles-ci sont en pause :"
+          other: "Le plan gratuit garde %{count} alertes actives. Les plus anciennes de vos alertes actives le restent, et celles-ci sont en pause :"
+        choose: "Pour utiliser l'une d'elles à la place, mettez en pause l'alerte active, puis réactivez celle que vous voulez."
+      agents:
+        paused:
+          one: "%{count} agent de l'Arena"
+          other: "%{count} agents de l'Arena"
+        kept:
+          one: "Le plan gratuit fait tourner %{count} agent de l'Arena. Le plus ancien continue ses transactions. Ceux-ci sont en pause et gardent ce qu'ils détiennent :"
+          other: "Le plan gratuit fait tourner %{count} agents de l'Arena. Les plus anciens continuent leurs transactions. Ceux-ci sont en pause et gardent ce qu'ils détiennent :"
+        choose: "Pour faire tourner l'un d'eux à la place, choisissez-le sur la page de vos agents."
+        manage: "Gérer vos agents"
+      pro: "Avec Pro, ils repartent tous d'eux-mêmes."
       see_pro: "Voir ce que Pro ajoute"

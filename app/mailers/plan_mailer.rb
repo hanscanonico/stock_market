@@ -3,10 +3,20 @@
 class PlanMailer < ApplicationMailer
   helper :alerts, :application, :indicator_alerts, :instrument_prices, :live_quotes, :price_alerts
 
-  # Nothing if Pro is back since, or if no alert is paused any more.
+  # Nothing if Pro is back since, or if nothing is paused any more.
   def pro_ended(user)
-    @kept = Entitlement.active_alert_limit(user)
+    @kept_alerts = Entitlement.active_alert_limit(user)
+    @kept_agents = Entitlement.arena_agent_limit(user)
     @alerts = user.alerts_by_kind.flat_map { it.paused_by_plan.includes(:asset).to_a }.sort_by(&:created_at)
-    mail(to: user.email, subject: default_i18n_subject(count: @alerts.size, kept: @kept)) if @kept && @alerts.any?
+    @agents = user.arena_agents.paused.order(:created_at, :id).to_a
+    mail(to: user.email, subject: default_i18n_subject(paused: paused)) if @kept_alerts && (@alerts + @agents).any?
+  end
+
+  private
+
+  def paused
+    { alerts: @alerts, agents: @agents }.reject { |_, list| list.empty? }
+                                        .map { |kind, list| t(".#{kind}.paused", count: list.size) }
+                                        .to_sentence
   end
 end

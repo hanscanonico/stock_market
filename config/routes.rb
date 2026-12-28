@@ -59,6 +59,7 @@ Rails.application.routes.draw do
   namespace :arena, path: "alpha-arena" do
     resources :agents, only: %i[index new create update destroy] do
       get :live, on: :collection, to: "live_standings#mine", defaults: { format: :turbo_stream }
+      post :resume, on: :member
     end
     resources :backtests, only: %i[index show], param: :token do
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"

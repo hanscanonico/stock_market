@@ -9,6 +9,9 @@
     <% else %>
       <span class="badge badge-warning"><%= t("arena.agents.index.visibility_private") %></span>
     <% end %>
+    <% if row[:agent].paused? %>
+      <span class="badge badge-info"><%= t("arena.agents.index.paused") %></span>
+    <% end %>
   </td>
   <td class="font-mono text-sm text-right <%= arena_return_class(row[:current_return]) %>">
     <% if row[:current_return] %>
@@ -30,9 +33,16 @@
       <%= paywall_link_to t("arena.agents.index.emails_pro"), class: "badge badge-warning", title: t("gates.arena_trade_emails") %>
     <% end %>
   </td>
-  <td class="text-right">
-    <%= button_to t("arena.agents.index.delete"), arena_agent_path(row[:agent]),
-                  method: :delete, class: "btn btn-outline btn-sm btn-danger",
-                  data: { turbo_confirm: t("arena.agents.index.delete_confirm") } %>
+  <td>
+    <div class="flex justify-end gap-2">
+      <% if row[:agent].paused? %>
+        <%= button_to t("arena.agents.index.resume"), resume_arena_agent_path(row[:agent]),
+                      class: "btn btn-outline btn-sm",
+                      "aria-label": t("arena.agents.index.resume_label", agent: row[:agent].name) %>
+      <% end %>
+      <%= button_to t("arena.agents.index.delete"), arena_agent_path(row[:agent]),
+                    method: :delete, class: "btn btn-outline btn-sm btn-danger",
+                    data: { turbo_confirm: t("arena.agents.index.delete_confirm") } %>
+    </div>
   </td>
 </tr>

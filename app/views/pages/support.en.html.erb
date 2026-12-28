@@ -30,7 +30,7 @@
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "I want to cancel Pro" } do %>
-    <p>Open <%= link_to "your account page", edit_user_registration_path %>, then “<%= t("devise.registrations.edit.manage_billing") %>”. Pro stays active until the end of the month you paid for. After that, nothing is deleted: alerts beyond the free plan's limit are paused, and the oldest one stays on.</p>
+    <p>Open <%= link_to "your account page", edit_user_registration_path %>, then “<%= t("devise.registrations.edit.manage_billing") %>”. Pro stays active until the end of the month you paid for. After that, nothing is deleted: alerts and Arena agents beyond the free plan's limits are paused, and the oldest one of each stays on.</p>
   <% end %>
 
   <%= render layout: "shared/section_row", locals: { title: "I want to delete my account" } do %>

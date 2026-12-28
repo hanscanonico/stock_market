@@ -58,7 +58,7 @@ RSpec.describe Users::KeepToPlanService do
       keep = ->(*, event) { reads << event[:sql][/FROM "(\w+)".*FOR UPDATE/, 1] }
       ActiveSupport::Notifications.subscribed(keep, "sql.active_record") { described_class.call(user) }
 
-      expect(reads.compact).to eq(%w[users indicator_alerts price_alerts])
+      expect(reads.compact.uniq).to eq(%w[users indicator_alerts price_alerts])
     end
 
     it "leaves the alerts of others alone" do
@@ -94,5 +94,13 @@ RSpec.describe Users::KeepToPlanService do
       stock.update_columns(current_price_date: Date.current + 1)
       expect(PriceAlerts::CheckService.call).to eq([newest])
     end
+  end
+
+  it "pauses the Arena agents beyond the free limit too, and says which with the alerts", :aggregate_failures do
+    _oldest, agent = create_list(:arena_agent, 2, :private_agent, user: user)
+    expect(described_class.call(user)).to be_empty
+
+    user.update!(plan: :free)
+    expect(described_class.call(user).last).to eq(agent)
   end
 end

@@ -11,6 +11,8 @@ module Arena
     end
 
     def call
+      return if @agent.paused?
+
       # One locked transaction for closes, trades, buys and snapshot; no external I/O under the lock.
       # See docs/adr/0003-arena-execution-settlement.md.
       @round.with_lock do

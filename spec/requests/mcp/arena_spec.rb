@@ -24,7 +24,7 @@ RSpec.describe "The Alpha Arena through MCP" do
       create(:arena_agent, :private_agent, name: "Hidden")
       create(:arena_agent, :private_agent, user: user, name: "Mine")
 
-      expect(ask("list_arena_agents")).to include("total" => 1, "limit" => 1)
+      expect(ask("list_arena_agents")).to include("total" => 1, "running" => 1, "limit" => 1)
       expect(ask("list_arena_agents")["agents"].sole).to include("agent" => "Mine", "strategy" => "Momentum Rider", "public" => false)
     end
   end

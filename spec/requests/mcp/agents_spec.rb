@@ -33,6 +33,14 @@ RSpec.describe "Reading an Arena agent through MCP" do
         .to contain_exactly(["STDY", 148.0, "2026-12-23T12:00:00-05:00", 74.0], ["UNKN", 50.0, "2026-12-22", 25.0])
     end
 
+    it "says that somebody else's public agent is paused, and nothing of their plan", :aggregate_failures do
+      steady.agent.update_columns(user_id: create(:user).id, paused_at: Time.utc(2026, 12, 21, 14))
+      agent = read("steady")
+
+      expect(agent).to include("paused_since" => "2026-12-21", "value_usd" => 104_000.0)
+      expect(agent).not_to have_key("paused_because")
+    end
+
     it "says why a holding without a price of its own is still worth something", :aggregate_failures do
       steady_stock.asset_values.delete_all
       steady_stock.update!(current_price: nil, current_price_date: nil)

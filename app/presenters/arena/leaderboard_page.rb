@@ -132,7 +132,7 @@ module Arena
     end
 
     def agents
-      @agents ||= Arena::Agent.active.listed.where(horizon: selected_horizon).to_a
+      @agents ||= Arena::Agent.active.listed.competing.where(horizon: selected_horizon).to_a
     end
 
     # Every per-agent column is loaded in a fixed number of queries; the leaderboard is public and its agent

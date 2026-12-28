@@ -6,6 +6,7 @@ module Arena
 
     before_action :authenticate_user!
     before_action :require_agent_creation, only: %i[new create]
+    before_action :find_agent, only: %i[update resume destroy]
 
     def index
       @page = Arena::MyAgentsPage.build(user: current_user)
@@ -28,19 +29,27 @@ module Arena
     end
 
     def update
-      agent = current_user.arena_agents.find_by!(slug: params.expect(:id))
       wanted = ActiveModel::Type::Boolean.new.cast(params.expect(agent: [:email_trades])[:email_trades]) || false
-      agent.update_columns(email_trades: wanted) # an old config the registry no longer accepts must not block this
+      @agent.update_columns(email_trades: wanted) # an old config the registry no longer accepts must not block this
       redirect_to arena_agents_path, notice: t("arena.agents.flash.#{wanted ? 'emails_on' : 'emails_off'}")
     end
 
+    def resume
+      Arena::KeepToPlanService.call(current_user, chosen: @agent)
+      redirect_back_or_to arena_agents_path, notice: t("arena.agents.flash.resumed", agent: @agent.name)
+    end
+
     def destroy
-      agent = current_user.arena_agents.find_by!(slug: params.expect(:id))
-      agent.destroy!
+      @agent.destroy!
+      Arena::KeepToPlanService.call(current_user) # a paused agent takes its place
       redirect_to arena_agents_path, notice: t("arena.agents.flash.deleted")
     end
 
     private
+
+    def find_agent
+      @agent = current_user.arena_agents.find_by!(slug: params.expect(:id))
+    end
 
     def creation_of(agent)
       return "created_for_picks" if agent.takes_picks?

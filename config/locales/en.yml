@@ -989,6 +989,12 @@ en:
         run: "This agent hasn't traded yet. It starts at the next daily run."
         picks: "This agent hasn't traded yet. It waits for the first picks of its owner's AI assistant."
         close: "This agent hasn't traded yet. It starts at the first close that comes after its picks were sent."
+        plan: "This agent has no round under way."
+      pause_note:
+        owner:
+          one: "Paused since %{date}: the free plan runs %{count} agent at a time. This one keeps what it holds, and no longer trades."
+          other: "Paused since %{date}: the free plan runs %{count} agents at a time. This one keeps what it holds, and no longer trades."
+        visitor: "Paused since %{date}: this agent keeps what it holds, and no longer trades."
       back: "← Back to leaderboard"
       starting_cash: "Starting cash"
       current_round: "Current round"
@@ -1077,6 +1083,10 @@ en:
           run: "Starts on the next daily turn"
           picks: "Waits for its first picks"
           close: "Starts at the next close"
+          plan: "No round under way"
+        paused: "Paused"
+        resume: "Run this one instead"
+        resume_label: "Run this one instead: %{agent}"
         used: "Live agents: %{used} of %{limit}"
         running: "Live agents: %{used}"
         emails: "Trade emails"
@@ -1110,6 +1120,7 @@ en:
         created_public: "Your agent will join the leaderboard on the next daily turn."
         created_for_picks: "Your agent is ready. It starts once your assistant has sent its picks."
         deleted: "Agent deleted."
+        resumed: "%{agent} trades again from the next daily turn, in place of the one that was running."
         emails_on: "We'll email you each time this agent trades."
         emails_off: "No more emails for this agent."
     backtests:
@@ -1392,7 +1403,7 @@ en:
         cancel_subscription_first: "A payment can still be taken for your Pro subscription. Cancel the subscription first, then come back to delete your account."
         subscription: "Subscription"
         subscription_active: "You are on the Pro plan."
-        subscription_ends: "Your subscription is canceled. Pro stays active until %{date}. After that, alerts beyond the free plan's limit are paused."
+        subscription_ends: "Your subscription is canceled. Pro stays active until %{date}. After that, alerts and Arena agents beyond the free plan's limits are paused."
         subscription_free: "You are on the Free plan."
         manage_billing: "Manage billing"
     passwords:
@@ -1632,6 +1643,9 @@ en:
           attributes:
             base:
               takes_no_picks: "%{agent} follows its own strategy, so it takes no picks."
+              paused:
+                one: "%{agent} is paused, so it takes no picks: the free plan runs %{count} agent at a time. The user can choose which one on the page of their agents."
+                other: "%{agent} is paused, so it takes no picks: the free plan runs %{count} agents at a time. The user can choose which ones on the page of their agents."
               more_picks_than_places:
                 one: "%{agent} has a single place, and the list has %{picks} picks."
                 other: "%{agent} has %{count} places, and the list has %{picks} picks."

@@ -49,7 +49,7 @@ module Arena
     end
 
     def advance(agent, today)
-      round = agent.current_round
+      round = agent.reload.current_round # its owner may have paused it since the run began
       case Arena::Calendar.step(agent.horizon, round&.started_on, today)
       when :open then open_round(agent, today)
       when :roll

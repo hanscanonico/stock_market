@@ -5,7 +5,7 @@ en:
     running: "Pro trial until %{date}"
     before_the_end: "Your free trial runs until %{date}. If you subscribe before then, the first payment is taken right away."
     plan_after: "Your plan after the trial"
-    account: "Your free Pro trial runs until %{date}. Then your account goes back to the Free plan, unless you subscribe. Nothing you created is deleted: alerts beyond its limit are paused."
+    account: "Your free Pro trial runs until %{date}. Then your account goes back to the Free plan, unless you subscribe. Nothing you created is deleted: alerts and Arena agents beyond its limits are paused."
     create:
       running: "Your free Pro trial is on until %{date}. Nothing will be charged."
       unavailable: "The free Pro trial is for accounts that have never had one, nor a Pro subscription."
