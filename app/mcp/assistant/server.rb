@@ -7,7 +7,7 @@ module Assistant
              AddToWatchlist, RemoveFromWatchlist, ListPriceAlerts, CreatePriceAlert, ListIndicatorAlerts,
              CreateIndicatorAlert, ListSavedScreeners, CreateSavedScreener, RunSimulation, GetArenaStandings,
              ListArenaAgents, GetArenaAgent, CreateArenaAgent, GetArenaBrief, SetArenaPicks, ListBacktests,
-             GetBacktest, RunBacktest, SaveBacktest].freeze
+             GetBacktest, RunBacktest, SaveBacktest, CheckBacktestSettings].freeze
 
     INSTRUCTIONS = <<~TEXT
       VantageLedger holds daily prices, technical indicators and performance of stocks, ETFs, indexes, currencies,

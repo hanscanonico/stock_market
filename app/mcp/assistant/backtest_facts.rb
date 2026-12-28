@@ -22,7 +22,8 @@ module Assistant
 
     def backtest_in_full(backtest)
       page = address_of(:arena_backtest_path, token: backtest.token)
-      { **facts_of_backtest(backtest), page: page, **outcome_of(backtest) }
+      changed = SettingsCheckResult.of(backtest)&.facts
+      { **facts_of_backtest(backtest), page: page, **outcome_of(backtest), with_one_number_changed: changed }.compact
     end
 
     def outcome_of(backtest)

@@ -31,6 +31,10 @@ en:
     no_agent: "No agent was created: %{reason}"
     no_backtest: "No backtest was started: %{reason}"
     backtest_unfinished: "This backtest isn't finished. It takes from seconds to a few minutes. get_backtest then has the result."
+    check_takes_pro: "No check was started: it takes Pro (%{url})."
+    no_number_to_change: "No check was started: this strategy has no number that the check can change. It works with rules and rotations."
+    other_check_running: "No check was started: another of the user's backtests is being checked. Try again once that is done."
+    versions_left_out: "Changes that aren't listed can't be compared: the number would leave its possible range, or it needs much older prices than there were on the first day."
     unknown_backtest: 'The user has no backtest with the id "%{id}". list_backtests gives the ids.'
     limits:
       arena_agents:

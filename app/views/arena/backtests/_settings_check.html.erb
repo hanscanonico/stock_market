@@ -5,11 +5,7 @@
   <% when :done %>
     <p><%= arena_settings_check_line(panel.test) %></p>
     <%= render "arena/settings_table", test: panel.test, number_label: t("arena.settings_check.number") %>
-    <p class="text-sm text-muted m-0">
-      <%= t("arena.settings_check.note") %>
-      <%= t("arena.settings_check.waited", count: panel.longest_wait) if panel.longest_wait.positive? %>
-      <%= t("arena.settings_check.dash") if panel.test.untried_steps? %>
-    </p>
+    <p class="text-sm text-muted m-0"><%= arena_settings_check_caveats(panel).join(" ") %></p>
   <% when :running %>
     <div class="flex items-center gap-4" role="status">
       <span class="spinner"></span>
