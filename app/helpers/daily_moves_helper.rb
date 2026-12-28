@@ -9,6 +9,17 @@ module DailyMovesHelper
                                  date: l(index.last_date, format: :session), usual: index.usual(size)&.round)
   end
 
+  def daily_moves_chart_words(index)
+    counts = index.chart.values
+    size = daily_move_size(DailyMoves::IndexPage::DRAWN_SIZE)
+    { title: t("daily_moves.chart.title", size: size),
+      label: t("daily_moves.chart.label", name: index.name, size: size, from: counts.keys.first),
+      texts: counts.map do |year, (rises, falls)|
+        [year.to_s, t("daily_moves.chart.rises", count: rises), t("daily_moves.chart.falls", count: falls)]
+      end,
+      short_names: decade_names(counts.keys) }
+  end
+
   def day_now_text(live, size, count)
     t("daily_moves.today#{'_so_far' if live.moving?}", count: count, size: daily_move_size(size), year: live.date.year)
   end

@@ -16,6 +16,13 @@ fr:
       other: "Il a battu %{count} records de clôture en %{year}, et %{total} depuis %{from}, soit %{share} des séances."
     longest_wait: "Sa plus longue attente entre deux records a duré du %{from} au %{to}."
     answer: "Un an après un record, le %{name} était plus haut dans %{year} des cas, contre %{any_year} en partant de n'importe quel jour. Cinq ans après, dans %{five_years} des cas, contre %{any_five_years}."
+    chart:
+      title: "Records de clôture par année"
+      label: "%{name} : nombre de records de clôture par année depuis %{from}. Le plus : %{most}, en %{year}."
+      records:
+        zero: "aucun record de clôture"
+        one: "1 record de clôture"
+        other: "%{count} records de clôture"
     table: "%{name} : ce qui a suivi un record de clôture"
     columns:
       later: "Délai"

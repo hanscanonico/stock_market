@@ -33,6 +33,16 @@ RSpec.describe "Record highs" do
       expect(rows.last(10).first(2)).to eq(["2003 | 0 | 1", "2002 | 1 | 1"])
     end
 
+    it "draws the number of records of each year", :aggregate_failures do
+      visit "/record-highs"
+
+      expect(small_chart).to eq(
+        label: "S&P 500: number of record closes in each year since 2002. Most: 1, in 2002.",
+        legend: ["2003", "no record closes"], scale: %w[0 1], names: [],
+        readings: [["2002", "1 record close"], ["2003", "no record closes"]]
+      )
+    end
+
     it "puts the CAC 40 first in French, at a record on its last day", :aggregate_failures do
       visit "/fr/record-highs"
 

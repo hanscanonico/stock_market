@@ -3,11 +3,18 @@
 module DailyMoves
   class IndexPage
     STUDY = "daily_moves"
+    DRAWN_SIZE = 2
 
     Index = Data.define(:name, :symbol, :result) do
       delegate :first_date, :last_date, :sessions, :sizes, :years, to: :result
 
       def recent_years = years.sort.reverse
+
+      def chart
+        counts = years.sort.to_h.transform_values { |sizes| sizes.fetch(DRAWN_SIZE) }
+        Charts::Counts.new(counts.transform_values { [it.rises, it.falls] })
+      end
+
       def this_year(size) = years.fetch(last_date.year).fetch(size).total
       def usual(size) = (full_years(size).values.sum.fdiv(full_years(size).size) if full_years(size).any?)
       def most(size) = full_years(size).max_by { |year, count| [count, year] }

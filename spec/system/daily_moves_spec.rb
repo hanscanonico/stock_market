@@ -19,7 +19,7 @@ RSpec.describe "Days of 1%, 2% or more" do
     within("[aria-label='#{caption}']") { all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") } }
   end
 
-  def summaries = all("h2 ~ ul:has(+ p)").first(all("h2 a").size).map { |list| list.all("li").map { |item| item.text.squish } }
+  def summaries = all("h2 ~ ul:has(+ .small-chart)").first(all("h2 a").size).map { |list| list.all("li").map { |item| item.text.squish } }
 
   context "without JavaScript" do
     before do
@@ -43,6 +43,17 @@ RSpec.describe "Days of 1%, 2% or more" do
       expect(rows("S&P 500: number of days in each year")).to eq(
         ["2026 | 2 1 ↑ 1 ↓ | 1 1 ↑ 0 ↓ | 0", "2025 | 0 | 0 | 0", "2024 | 1 1 ↑ 0 ↓ | 0 | 0",
          "2023 | 4 3 ↑ 1 ↓ | 3 2 ↑ 1 ↓ | 1 1 ↑ 0 ↓", "2022 | 3 1 ↑ 2 ↓ | 3 1 ↑ 2 ↓ | 1 0 ↑ 1 ↓"]
+      )
+    end
+
+    it "draws the days of 2% or more of each year", :aggregate_failures do
+      visit "/big-daily-moves"
+
+      expect(small_chart).to eq(
+        label: "S&P 500: number of days of 2% or more in each year since 2022, the rises above the line and the falls below it",
+        legend: ["2026", "1 rise", "no falls"], scale: %w[2 1 0 1 2], names: [],
+        readings: [["2022", "1 rise", "2 falls"], ["2023", "2 rises", "1 fall"], ["2024", "no rises", "no falls"],
+                   ["2025", "no rises", "no falls"], ["2026", "1 rise", "no falls"]]
       )
     end
 

@@ -8,6 +8,7 @@
     <li class="mt-1"><%= move_records_text(index, 2) %></li>
   <% end %>
 </ul>
+<%= render "shared/count_chart", chart: index.chart, **daily_moves_chart_words(index) %>
 <p class="mt-4"><%= t("daily_moves.since", year: index.first_date.year) %></p>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("daily_moves.tables.frequency", name: index.name) %>">
   <table class="period-table period-table-compact">

@@ -68,8 +68,7 @@ RSpec.describe "Returns by month" do
     expect(all(".column-chart svg").pluck("aria-label")).to eq(labels)
     expect(all(".chart-reader-slider", visible: :all).pluck("aria-label")).to eq(labels)
     within(first(".column-chart")) do
-      expect(all("rect").pluck(:class).tally).to eq("is-positive" => 2, "is-negative" => 1)
-      find("rect.is-negative").hover
+      find(".column-chart-below").hover
       expect(page).to have_css(".chart-reading", text: "September · all years −5.0% · last 20 years −5.0%")
       find(".chart-reader-slider", visible: :all).send_keys(*([:right] * 2))
       expect(page).to have_css(".chart-reading", text: "November · all years 0.0% · last 20 years 0.0%")

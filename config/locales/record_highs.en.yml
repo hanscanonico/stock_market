@@ -16,6 +16,13 @@ en:
       other: "It closed at a record %{count} times in %{year}. Total since %{from}: %{total}, or %{share} of all sessions."
     longest_wait: "Its longest wait between two records lasted from %{from} to %{to}."
     answer: "One year after a record, the %{name} was higher in %{year} of cases, against %{any_year} after any day. Five years after, in %{five_years}, against %{any_five_years}."
+    chart:
+      title: "Record closes in each year"
+      label: "%{name}: number of record closes in each year since %{from}. Most: %{most}, in %{year}."
+      records:
+        zero: "no record closes"
+        one: "1 record close"
+        other: "%{count} record closes"
     table: "%{name}: what came after a record close"
     columns:
       later: "Time later"

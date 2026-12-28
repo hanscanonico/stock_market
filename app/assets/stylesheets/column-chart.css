@@ -1,24 +1,30 @@
-.column-chart .small-chart-legend > ::before {
+.column-chart .small-chart-legend > :is(:not([data-longest]), [data-longest] + *)::before {
   content: "";
-  display: inline-block;
   width: 0.75em;
   height: 0.75em;
   margin-right: var(--space-1);
+}
+
+/* Two values of each column: itself, then the line across it. */
+.column-chart .small-chart-legend > :not([data-longest])::before {
+  display: inline-block;
   background: linear-gradient(to right, var(--positive) 50%, var(--negative) 50%);
 }
 
-.column-chart .small-chart-legend > :not(:first-child)::before {
+.column-chart .small-chart-legend > :not([data-longest]) + ::before {
   width: 1em;
   height: var(--border-width-2);
   background: var(--ink);
   vertical-align: middle;
 }
 
-.column-chart rect { fill: var(--ink-muted); }
+.column-chart .small-chart-legend > [data-longest] + ::before { background: var(--positive); }
 
-.column-chart rect.is-positive { fill: var(--positive); }
+.column-chart .small-chart-legend > [data-longest] + [data-longest] + ::before { background: var(--negative); }
 
-.column-chart rect.is-negative { fill: var(--negative); }
+.column-chart-above { fill: var(--positive); }
+
+.column-chart-below { fill: var(--negative); }
 
 .column-chart-marks {
   stroke: var(--ink);
