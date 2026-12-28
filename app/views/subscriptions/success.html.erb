@@ -1,13 +1,16 @@
 <% page_title(t("subscriptions.success.title")) %>
-<div class="container container-narrow mt-6 mb-8 text-center">
-  <% if @pending %>
-    <div class="alert alert-info mb-6">
-      <%= t("subscriptions.success.pending") %>
-    </div>
-  <% else %>
-    <div class="alert alert-success mb-6">
-      <%= t("subscriptions.success.confirmed") %>
-    </div>
+<div class="container container-narrow mt-6 mb-8 text-center" data-controller="announcer">
+  <p class="visually-hidden" role="status" data-announcer-target="status"></p>
+  <%= turbo_frame_tag "payment", data: { controller: "look-again", action: "turbo:frame-load->look-again#later" } do %>
+    <% if @pending %>
+      <div class="alert alert-info mb-6" data-look-again-target="wait">
+        <%= t("subscriptions.success.pending") %>
+      </div>
+    <% else %>
+      <div class="alert alert-success mb-6" data-announcer-target="news">
+        <%= t("subscriptions.success.confirmed") %>
+      </div>
+    <% end %>
   <% end %>
   <%= link_to t("subscriptions.success.back"), root_path, class: "btn btn-primary" %>
 </div>
