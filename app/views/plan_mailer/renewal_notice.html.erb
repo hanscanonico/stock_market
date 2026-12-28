@@ -1,0 +1,6 @@
+<p><%= t(".renews", date: l(@renews_at.to_date, format: :long), amount: format_asset_price(@amount, @currency)) %></p>
+<p><%= t(".choice") %></p>
+<p style="border: 2px solid #111111; padding: 12px 16px;"><strong><%= t(".deadline", time: l(@renews_at, format: t(".time_format"))) %></strong></p>
+<p><%= t(".to_cancel") %><br>
+  <%= link_to t(".link"), edit_user_registration_url(anchor: "subscription") %></p>
+<p><%= t(".to_keep") %></p>

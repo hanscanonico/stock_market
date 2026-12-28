@@ -1,0 +1,12 @@
+en:
+  plan_mailer:
+    renewal_notice:
+      time_zone: "UTC"
+      time_format: "%B %-d, %Y at %H:%M UTC"
+      subject: "Your yearly Pro plan renews on %{date}"
+      renews: "Your yearly plan for VantageLedger Pro renews by itself on %{date}, for another year at %{amount}."
+      choice: "You can choose not to renew it."
+      deadline: "Last moment to cancel: %{time}"
+      to_cancel: "To cancel, open “Manage billing” on your account page. You keep Pro until that date, and you won't be charged again."
+      link: "Open your account page"
+      to_keep: "To keep Pro, you have nothing to do."

@@ -73,6 +73,9 @@ production:
   keep_to_plan:
     class: KeepToPlanJob
     schedule: "42 13 * * *"
+  renewal_notices:
+    class: RenewalNoticesJob
+    schedule: "20 13 * * *"
   check_price_alerts:
     class: CheckPriceAlertsJob
     schedule: "*/5 * * * *"

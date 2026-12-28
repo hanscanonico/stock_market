@@ -5,8 +5,10 @@ paths:
   - "**/app/controllers/subscriptions_controller.rb"
   - "**/app/jobs/stripe_webhook_job.rb"
   - "**/app/jobs/use_new_card_job.rb"
+  - "**/app/jobs/renewal_notices_job.rb"
   - "**/app/models/pro_price.rb"
   - "**/app/models/stripe_event.rb"
+  - "**/app/models/yearly_renewal.rb"
   - "**/app/models/user.rb"
   - "**/app/presenters/subscriptions/**/*"
   - "**/app/views/subscriptions/**/*"
@@ -28,4 +30,5 @@ paths:
 - Launch price: Pro sells at `ProPrice::CURRENT`, the regular Stripe price less the coupon `launch-price` (€4 off, forever). The coupon must exist in each Stripe mode, or checkout fails. Once it is dropped from checkout, subscribers who have it keep it
 - The card is on the subscription, and the Stripe customer has none. A member who pays a refused renewal with another card gives it to the customer: `UseNewCardJob` moves it to the subscription, or Stripe would charge the refused one again the next month
 - Yearly plan: `ProPrice::YEARLY`, without coupon. Checkout finds its Stripe price by the lookup key `pro-yearly`, which must exist in each Stripe mode too. To change the amount, create a new Stripe price, move the lookup key to it and change `ProPrice::YEARLY` in the same deploy
+- Before a yearly plan renews, French law wants its member told in a dedicated email, between three months and one month ahead: `RenewalNoticesJob`, `docs/adr/0044-renewal-notices.md`
 - Local testing: run `stripe listen --forward-to localhost:3000/stripe/webhooks` in a separate terminal

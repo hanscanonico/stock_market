@@ -97,6 +97,11 @@ class User < ApplicationRecord
     stripe_active? && (subscription_cancel_at.nil? || payment_refused?)
   end
 
+  # A notice for the renewal before this one is older.
+  def told_of_renewal?(at)
+    renewal_notice_sent_at.present? && renewal_notice_sent_at >= at - YearlyRenewal::EARLIEST_NOTICE
+  end
+
   def sync_plan_from_stripe!
     update!(plan: stripe_active? ? :pro : :free)
   end
