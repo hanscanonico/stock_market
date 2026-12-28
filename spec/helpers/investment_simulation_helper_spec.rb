@@ -41,6 +41,14 @@ RSpec.describe InvestmentSimulationHelper do
         .to eq("€100 or $100 a month from January 2026 to March 2026 would have returned 200.0% in LVMH and 50.0% in AAPL.")
     end
 
+    it "starts a comparison from the earlier of the two first purchases" do
+      late = create(:stock, symbol: "LATE")
+      seed_asset_values(late, [Date.new(2026, 2, 2), Date.new(2026, 3, 2)]) { |_date, i| { close: [10.0, 30.0][i] } }
+
+      expect(text(helper.simulation_outcome(simulate(stock, late))))
+        .to eq("$100 a month from January 2026 to March 2026 would have returned 200.0% in LATE and 50.0% in AAPL.")
+    end
+
     it "is written in French the French way", :aggregate_failures do
       other = trade(create(:stock, symbol: "MSFT", currency: "USD"), 100.0, 100.0, 50.0)
       I18n.with_locale(:fr) do
