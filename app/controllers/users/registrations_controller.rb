@@ -2,6 +2,8 @@
 
 module Users
   class RegistrationsController < Devise::RegistrationsController
+    include Devise::Controllers::Rememberable
+
     before_action :drop_bot_signup, only: :create
     helper_method :signup_form_stamp
 
@@ -13,6 +15,12 @@ module Users
         forget_signup_source
         Funnel::TrackService.call(user:, event: :signed_up)
       end
+    end
+
+    # A new password voids the cookies that keep its owner signed in. This browser gets another if it had one.
+    def update
+      remembered = remember_me_is_active?(current_user)
+      super { |user| remember_me(user) if remembered && user.errors.empty? }
     end
 
     # Stripe would go on charging for an account that no longer exists.

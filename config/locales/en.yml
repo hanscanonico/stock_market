@@ -1549,7 +1549,7 @@ en:
         current_password: "Current password"
         email: "Email"
         password: "Password"
-        remember_me: "Remember me"
+        remember_me: "Keep me signed in"
       indicator_alert:
         cooldown_hours: "The time between two alerts"
         repeat: "Repeat"

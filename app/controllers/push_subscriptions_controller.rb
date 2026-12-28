@@ -23,6 +23,6 @@ class PushSubscriptionsController < ApplicationController
   # Shows at once that they arrive.
   def first_notification
     { title: t("push_notifications.first.title"), body: t("push_notifications.first.body"),
-      path: indicator_alerts_path }
+      path: indicator_alerts_path(member: true) }
   end
 end

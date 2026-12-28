@@ -23,6 +23,7 @@ module Users
 
         user.update!(google_uid: nil) if user.google_connected?
         sign_out(resource_name)
+        user.remember_me = true
       end
     end
 

@@ -16,7 +16,7 @@ RSpec.describe "Notifications on a device" do
 
   it "are turned on, with a first one to show it", :aggregate_failures do
     expect { turn_on }.to have_enqueued_job(PushNotificationJob)
-      .with(PushSubscription, { title: "Notifications are on", body: "Your alerts will arrive here too.", path: "/indicator_alerts" })
+      .with(PushSubscription, { title: "Notifications are on", body: "Your alerts will arrive here too.", path: "/indicator_alerts?member=true" })
     expect(user.push_subscriptions.sole).to have_attributes(**keys)
 
     device = alerts_page.at_css("[data-controller=push-notifications]")

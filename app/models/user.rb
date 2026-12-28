@@ -48,6 +48,10 @@ class User < ApplicationRecord
     devise_mailer.public_send(notification, self, *).deliver_later
   end
 
+  # An admin signs in again after two hours away, whatever they ticked and whenever they became one.
+  def remember_me = (super unless admin?)
+  def remember_me?(*) = !admin? && super
+
   # Mail scanners open the link of an email before its reader, who then gets the same answer as the first time.
   def confirm(*) = (confirmed? && !pending_reconfirmation?) || super
 
