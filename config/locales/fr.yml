@@ -61,6 +61,18 @@ fr:
     share_cards:
       site: "Les marchés, au cours du jour : alertes e-mail, graphiques, screener et backtests"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
+      overnight_returns: "Ce que 100 € dans le CAC 40 sont devenus, investis la nuit seulement, en séance seulement ou en permanence"
+      buy_and_hold: "Les stratégies de trading battent-elles la simple conservation ? Leur part de réussite, selon le parcours de l'action"
+      last_years_best: "Ce que 100 000 $ sont devenus en passant chaque mois de janvier à la meilleure stratégie de l'an dernier, face à la simple conservation"
+      stock_alerts: "Le cours d'une action sur trois mois, et le jour où une alerte par e-mail est partie"
+      stop_loss: "Le stop-loss est-il efficace ? Combien de backtests ont fini avec plus d'argent, autant ou moins"
+      claude: "Claude peut-il battre le S&P 500 ? Les manches gagnées par chaque modèle avec de l'argent fictif, face à des choix au hasard"
+      simulator: "Ce que 200 $ par mois dans le S&P 500 sont devenus en dix ans, face à la somme investie"
+      stock_falls: "Ce que l'or, les obligations d'État, l'euro et le bitcoin ont fait les mois où les actions américaines ont perdu 5 % ou plus"
+      january_barometer: "Le CAC 40 de février à décembre, après un mois de janvier en hausse et après un mois en baisse"
+      extremes: "Les pires et les meilleures séances du CAC 40, avec leurs dates"
+      ai_assistants: "Des questions auxquelles un assistant IA peut répondre avec VantageLedger"
+      super_bowl: "L'indicateur du Super Bowl : chaque vainqueur, le S&P 500 cette année-là, et si la règle a eu raison"
     alpha_arena:
       title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
       agent_title: "%{name} : résultats face au S&P 500"

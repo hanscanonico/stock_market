@@ -1,4 +1,4 @@
-<% set_seo(title: t("arena.claude.seo.title"), description: arena_claude_record(@page), canonical: arena_claude_url, noindex: !@page.finished?) %>
+<% set_seo(title: t("arena.claude.seo.title"), description: arena_claude_record(@page), canonical: arena_claude_url, noindex: !@page.finished?, share_card: "claude") %>
 <% arena_feed_discovery %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.claude.headline")) %>
 

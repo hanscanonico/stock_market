@@ -28,6 +28,9 @@ module Investments
     # The example is no simulation of the visitor's: it counts in no limit.
     def asked? = @asked.any?
 
+    # The picture shows the example, not a simulation that somebody shares.
+    def share_card = ("simulator" unless asked?)
+
     # The same for every address that asks for the same simulation.
     def fingerprint
       Digest::SHA256.hexdigest([asset&.symbol, comparison_asset&.symbol, *terms.values].to_json).first(8)

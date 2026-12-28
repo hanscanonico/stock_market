@@ -7,6 +7,9 @@ RSpec.describe "Pictures of shared links" do
 
   {
     "/" => "site-en", "/fr" => "site-fr", "/alpha-arena" => "arena-en", "/fr/alpha-arena" => "arena-fr",
+    "/stock-alerts" => "stock_alerts-en", "/fr/when-stocks-fall" => "stock_falls-fr",
+    "/overnight-returns" => "overnight_returns-en", "/fr/ai-assistants" => "ai_assistants-fr",
+    "/investment_simulations?utm_source=x" => "simulator-en", "/investment_simulations?amount=100" => "site-en",
     "/articles/what-is-an-etf" => "site-en", "/articles/ai-trading-agents" => "arena-en", "/fr/articles/agents-ia-trading" => "arena-fr"
   }.each do |path, card|
     it "gives #{path} the picture #{card}, at the size it announces" do
@@ -19,6 +22,16 @@ RSpec.describe "Pictures of shared links" do
       expect([meta("og:image:width"), meta("og:image:height")].map(&:to_i)).to eq(size)
       expect(meta("og:image:alt")).to be_present
     end
+  end
+
+  it "has a picture and a description in every locale for each page that names its own" do
+    named = Rails.root.glob("app/{views,presenters}/**/*.{erb,rb}").flat_map { it.read.scan(/share_card(?:: | = \()"(\w+)"/) }.flatten.uniq
+    missing = named.product(I18n.available_locales).reject do |card, locale|
+      Rails.public_path.join("share/#{card}-#{locale}.png").exist? && I18n.exists?("seo.share_cards.#{card}", locale, fallback: false)
+    end
+
+    expect(named).to include("simulator", "super_bowl")
+    expect(missing).to be_empty
   end
 
   it "names the same picture in a guide's structured data" do
