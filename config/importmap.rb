@@ -4,6 +4,7 @@
 
 pin "application"
 pin "announce"
+pin "error_reports"
 pin "chart_js_loader"
 pin "chart_style"
 pin "chart_calendar"
@@ -21,5 +22,7 @@ pin_all_from "app/javascript/controllers", under: "controllers"
 pin "tom-select", preload: false # @2.7.0
 pin "chart.js", preload: false # @4.6.3
 pin "chartjs-plugin-zoom", preload: false # @3.0.2
-pin "@sentry/browser", to: "https://cdn.jsdelivr.net/npm/@sentry/browser@8.55.2/+esm", preload: false # after the page
-pin "posthog-js", to: "https://cdn.jsdelivr.net/npm/posthog-js@1/+esm", preload: false # only after consent
+# After the page, and only after consent.
+pin "@sentry/browser", to: "sentry.js", preload: false # @11.28.0
+pin "posthog-js", to: "posthog.js", preload: false # @1.467.2
+pin_all_from "vendor/javascript/posthog", under: "posthog-js", to: "posthog", preload: false

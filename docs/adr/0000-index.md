@@ -23,7 +23,7 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0015](0015-arena-quotes.md) | One Arena quote, carried and never zeroed | Accepted |
 | [0016](0016-cash-takeovers.md) | A cash takeover pays Arena holders the deal price | Accepted |
 | [0017](0017-stale-holdings-exit.md) | A stale holding is sold at its last close, and a frozen bar can't be bought | Accepted |
-| [0018](0018-vendored-js-umd-builds.md) | Front-end libraries are vendored as their self-contained UMD builds | Accepted |
+| [0018](0018-vendored-js-umd-builds.md) | Front-end libraries are vendored as self-contained builds | Accepted |
 | [0019](0019-arena-benchmark.md) | The Arena is scored against the S&P 500, held through SPY | Accepted |
 | [0020](0020-arena-rules.md) | A user's strategy is a rulebook, and its backtest shows what luck did | Accepted |
 | [0021](0021-arena-offer.md) | The first Arena agent is free, and Pro sells more agents and trade emails | Accepted |

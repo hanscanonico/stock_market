@@ -11,10 +11,9 @@
     <% end %>
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
-    <% if ENV["SENTRY_DSN"].present? %>
-      <meta name="sentry-dsn" content="<%= ENV.fetch("SENTRY_DSN", nil) %>">
-      <meta name="sentry-environment" content="<%= Rails.env %>">
-      <meta name="sentry-release" content="<%= ENV.fetch("GIT_COMMIT_SHA", nil) %>">
+    <% if SentrySettings.browser_dsn %>
+      <meta name="sentry-dsn" content="<%= SentrySettings.browser_dsn %>">
+      <meta name="sentry-release" content="<%= SentrySettings.release %>">
     <% end %>
     <% if PosthogSettings.key %>
       <meta name="posthog-key" content="<%= PosthogSettings.key %>">

@@ -115,6 +115,20 @@ RSpec.describe "Cookie consent", :js do
       visit root_path
       expect_banner_hidden
     end
+
+    it "asks Google for its tag, with the site's own id" do
+      allow(GoogleAnalyticsSettings).to receive(:measurement_id).and_return("G-TEST")
+      browser = page.driver.browser
+      browser.execute_cdp("Network.enable")
+      browser.execute_cdp("Network.setBlockedURLs", urls: ["*googletagmanager.com*"])
+      visit root_path
+      click_button I18n.t("cookie_consent.accept")
+
+      expect(page).to have_css("script[src='https://www.googletagmanager.com/gtag/js?id=G-TEST']", visible: :all)
+    ensure
+      browser.execute_cdp("Network.setBlockedURLs", urls: [])
+      browser.execute_cdp("Network.disable")
+    end
   end
 
   describe "refusing" do
