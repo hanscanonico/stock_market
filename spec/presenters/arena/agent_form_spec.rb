@@ -19,6 +19,14 @@ RSpec.describe Arena::AgentForm do
     end
   end
 
+  describe "#name" do
+    it "is that of the strategy it starts from until it gets its own", :aggregate_failures do
+      expect(described_class.build(params: { template: "golden_cross" }).name).to eq("Golden cross")
+      expect(described_class.build(params: { template: "golden_cross", name: "" }).name).to eq("")
+      expect(described_class.build.name).to be_nil
+    end
+  end
+
   describe "#horizon_options" do
     it "returns one localized pair per competitive horizon" do
       options = described_class.build.horizon_options

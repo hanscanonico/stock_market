@@ -1,0 +1,13 @@
+<%# locals: (point:, form:) %>
+<li class="stock-alert">
+  <h2><%= point.name %></h2>
+  <p class="text-secondary text-sm"><%= point.pitch %></p>
+  <% if point.test %>
+    <%= render "shared/growth_chart", chart: point.chart, currency: "USD", **arena_starting_chart_words(point) %>
+    <p class="text-sm text-muted mt-2"><%= arena_starting_facts(point.test) %></p>
+  <% end %>
+  <div class="flex flex-wrap items-center gap-4 text-sm">
+    <%= arena_start_link(point, form) %>
+    <%= link_to words_on(point.name, t("arena.examples.see")), arena_run_path(point.test) if point.test %>
+  </div>
+</li>

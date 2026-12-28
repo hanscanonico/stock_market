@@ -1,0 +1,9 @@
+fr:
+  arena:
+    starting_points:
+      lead: "Écrivez vos propres règles, ou partez de l'une de ces stratégies : les quatre premières de notre liste, pas les meilleures. Voici ce que chacune a donné quand nous l'avons testée sur les prix passés."
+      facts: "%{dates}. Plus forte baisse : %{drop}, contre %{held_drop} pour %{held}."
+      start: "Partir de ces règles"
+    agents:
+      index:
+        what: "Un agent suit vos règles avec %{stake} fictifs. Il achète et vend une fois par jour aux prix réels, et sa page le compare au S&P 500."

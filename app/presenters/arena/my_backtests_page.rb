@@ -13,5 +13,7 @@ module Arena
     end
 
     attr_reader :pagy, :saved, :others
+
+    def starting_points = StartingPoint.all
   end
 end

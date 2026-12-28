@@ -40,6 +40,8 @@ module Arena
       end
     end
 
+    def starting_points = StartingPoint.all
+
     def live = @live ||= LiveStandings.new(rounds.values.compact)
     def valued_on = last_turns.each_value.map(&:on).max
 

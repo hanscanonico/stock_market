@@ -49,6 +49,26 @@ module ArenaExamplesHelper
     arena_backtest_path(backtest, anchor: "rounds")
   end
 
+  def arena_start_link(point, form)
+    text, path = if form == :agent
+                   [t("arena.starting_points.start"), new_arena_agent_path(template: point.key)]
+                 else
+                   [t("arena.examples.offer.button"), new_arena_backtest_path(template: point.key)]
+                 end
+    link_to words_on(point.name, text), path, class: "btn btn-outline btn-sm"
+  end
+
+  def arena_starting_chart_words(point)
+    { title: growth_chart_title(arena_money(Arena::Backtest::STAKE)), label: arena_example_line(point.test),
+      names: [point.name, arena_asset_label(point.test.benchmark_symbol)] }
+  end
+
+  def arena_starting_facts(test)
+    t("arena.starting_points.facts", dates: arena_backtest_window(test), drop: arena_share(test.max_drawdown_pct),
+                                     held_drop: arena_share(test.benchmark_max_drawdown_pct),
+                                     held: t("arena.examples.assets.#{test.benchmark_symbol.downcase}.in_text"))
+  end
+
   private
 
   def arena_win_rate_sentence(record)

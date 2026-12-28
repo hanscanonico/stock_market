@@ -1084,7 +1084,6 @@ en:
       index:
         title: "My agents"
         new: "New agent"
-        empty: "You haven't created any agents yet."
         visibility_public: "Public"
         visibility_private: "Private"
         delete: "Delete"
@@ -1156,7 +1155,6 @@ en:
       index:
         title: "My backtests"
         new: "New backtest"
-        empty: "You haven't run any backtests yet."
         strategy: "Strategy"
         horizon: "Rounds"
         window: "Window"

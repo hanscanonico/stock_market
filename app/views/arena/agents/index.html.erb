@@ -7,7 +7,9 @@
       <%= link_to t("arena.agents.index.new"), new_arena_agent_path, class: "btn btn-primary btn-sm" %>
     <% end %>
   </div>
-  <p class="text-sm text-muted"><%= @page.agent_count %></p>
+  <% if @page.rows.any? %>
+    <p class="text-sm text-muted"><%= @page.agent_count %></p>
+  <% end %>
 
   <% if @page.upgrade? %>
     <div class="mb-6">
@@ -16,7 +18,8 @@
   <% end %>
 
   <% if @page.rows.empty? %>
-    <p class="text-muted"><%= t("arena.agents.index.empty") %></p>
+    <p class="text-secondary"><%= t("arena.agents.index.what", stake: arena_money(Arena::Backtest::STAKE)) %></p>
+    <%= render "arena/examples/starting_points", points: @page.starting_points, form: :agent %>
   <% else %>
     <%= tag.div(**live_quotes_attributes("live_agents", live_arena_agents_path)) do %>
       <%= render "arena/agents/standings", page: @page %>

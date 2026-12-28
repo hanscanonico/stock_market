@@ -22,7 +22,8 @@
     <% end %>
     <%= render "table", backtests: @page.others %>
   <% elsif @page.saved.empty? %>
-    <p class="text-muted"><%= t("arena.backtests.index.empty") %></p>
+    <p class="text-secondary"><%= t("arena.backtests.new.intro") %></p>
+    <%= render "arena/examples/starting_points", points: @page.starting_points, form: :backtest %>
   <% end %>
   <%= render "shared/pagination", pagy: @page.pagy %>
 </div>
