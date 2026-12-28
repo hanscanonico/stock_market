@@ -1649,7 +1649,7 @@ fr:
     close: "Fermer l'offre de lancement"
 
   cookie_consent:
-    message: "Nous utilisons des cookies analytiques (Google Analytics et PostHog, avec enregistrement de session, textes et saisies masqués) pour améliorer le site. En acceptant, vos données d'usage sont partagées avec ces services."
+    message: "Des cookies analytiques nous aident à améliorer le site : Google Analytics et PostHog reçoivent des données d'usage et des enregistrements de session, tous textes masqués."
     accept: "Accepter"
     decline: "Refuser"
     settings: "Gérer les cookies"

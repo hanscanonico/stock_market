@@ -10,8 +10,23 @@ RSpec.describe "Launch offer bar", :js do
 
   def close_the_bar = find("button[aria-label='Close the launch offer']").send_keys(:enter)
 
+  # The bar waits for a visitor's second page.
+  def go_on_to_support(from: about_path)
+    visit from
+    click_link "Support"
+    expect(page).to have_css("h1", text: "Support").and have_css(".offer-bar")
+  end
+
+  it "lets a visitor read a first page before it shows", :aggregate_failures do
+    visit about_path
+    expect(page).to have_no_css(".offer-bar", visible: :all)
+
+    click_link "Support"
+    expect(page).to have_css(".offer-bar", text: "Launch price")
+  end
+
   it "leads to the plans, where it no longer shows", :aggregate_failures do
-    visit support_path
+    go_on_to_support
     find(".offer-bar").click_link("See the plans")
 
     expect(page).to have_css("h1", text: "Never miss a move on the stocks you follow")
@@ -19,7 +34,7 @@ RSpec.describe "Launch offer bar", :js do
   end
 
   it "closes at once, and stays closed on the next pages for 30 days", :aggregate_failures do
-    visit support_path
+    go_on_to_support
     close_the_bar
     expect(page).to have_no_css(".offer-bar")
     cookie = page.driver.browser.manage.cookie_named(ClosedLaunchOffer::COOKIE.to_s)
@@ -32,7 +47,7 @@ RSpec.describe "Launch offer bar", :js do
   end
 
   it "stays closed on the way back to a page left with it open", :aggregate_failures do
-    visit support_path
+    go_on_to_support
     click_link "About"
     expect(page).to have_css("h1", text: "About VantageLedger")
     close_the_bar
@@ -43,7 +58,7 @@ RSpec.describe "Launch offer bar", :js do
   end
 
   it "leaves the keyboard at the header that follows it" do
-    visit support_path
+    go_on_to_support
     close_the_bar
     page.driver.browser.action.send_keys(:tab).perform
 
@@ -55,7 +70,7 @@ RSpec.describe "Launch offer bar", :js do
 
     it "leaves the end of the header's menu on the screen" do
       page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: 640, height: 320, deviceScaleFactor: 1, mobile: true)
-      visit support_path
+      go_on_to_support
       find("button[aria-controls='navbar-links']").click
 
       expect(find_by_id("navbar-links").rect.then { it.y + it.height }).to be <= 320
@@ -71,11 +86,11 @@ RSpec.describe "Launch offer bar", :js do
     it "fits above the header and leaves the cookie notice alone, in both languages", :aggregate_failures do
       page.execute_script("localStorage.removeItem('cookie_consent')")
 
-      ["/support", "/fr/support"].product([390, 320]).each do |path, width|
+      ["/about", "/fr/about"].product([390, 320]).each do |path, width|
         emulate_width(width)
-        visit path
+        go_on_to_support(from: path)
 
-        expect(page_overflow).to eq(0), "#{path} at #{width}"
+        expect(page_overflow).to eq(0), "after #{path} at #{width}"
         expect(bottom_of(".offer-bar")).to be <= top_of(".navbar-bar")
         expect(bottom_of(".offer-bar")).to be <= top_of(".cookie-banner")
         expect(find(".offer-bar-close").rect).to have_attributes(width: be >= 24, height: be >= 24)
@@ -95,7 +110,7 @@ RSpec.describe "Launch offer bar", :js do
 
     it "leaves the header's menu under the header, before and after the bar has scrolled away", :aggregate_failures do
       emulate_width(390)
-      visit support_path
+      go_on_to_support
 
       [0, 300].each do |scrolled|
         page.execute_script("window.scrollTo({ top: #{scrolled}, behavior: 'instant' })")
