@@ -1,0 +1,30 @@
+---
+# As close to their authors' versions as a rotation can be, in funds that have a year of prices before
+# Arena::Classic::STARTS_ON: EFA is here for VEU, and AGG for BND. Six months is the middle of what they compare.
+dual_momentum:
+  slug: dual-momentum
+  symbols: [SPY, EFA]
+  top_n: 1
+  months: 12
+  rebalance: month
+  refuge: AGG
+sector_rotation:
+  slug: sector-rotation
+  symbols: [XLB, XLE, XLF, XLI, XLK, XLP, XLU, XLV, XLY]
+  top_n: 3
+  months: 6
+  rebalance: month
+ivy_rotation:
+  slug: ivy-rotation
+  symbols: [VTI, EFA, AGG, VNQ, DBC]
+  top_n: 3
+  months: 6
+  rebalance: month
+  refuge: cash
+stocks_or_bonds:
+  slug: stocks-or-bonds
+  symbols: [SPY]
+  top_n: 1
+  months: 12
+  rebalance: month
+  refuge: AGG

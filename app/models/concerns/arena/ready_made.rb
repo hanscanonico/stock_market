@@ -1,15 +1,15 @@
 # frozen_string_literal: true
 
 module Arena
-  # A test that the site runs and renews for everyone to read: an Example or a ClassicPortfolio. Its #key finds the one
-  # stored result, and its #form_params open the form on it.
+  # A test that the site runs and renews for everyone to read: an Example or a Classic. Its #key finds the one stored
+  # result, and its #form_params open the form on it.
   module ReadyMade
     extend ActiveSupport::Concern
 
     class_methods do
       # Those with a stored result, each with the day its prices run up to.
       def tested
-        dates = Backtest.status_succeeded.where.not(example_key: nil)
+        dates = Backtest.status_succeeded.where(example_key: all.map { |test| test.key[:example_key] }.uniq)
                         .pluck(:example_key, :example_symbol, :data_through).to_h { |*key, date| [key, date] }
         all.select { |test| dates.key?(test.key.values) }.index_with { |test| dates[test.key.values] }
       end
@@ -23,8 +23,10 @@ module Arena
 
     def due?
       stored = result_without_series
-      stored.nil? || outdated?(stored) || stored.config != StrategyRegistry.config_for(strategy_key, config)
+      stored.nil? || outdated?(stored) || stored.config != full_config
     end
+
+    def full_config = StrategyRegistry.config_for(strategy_key, config)
 
     private
 

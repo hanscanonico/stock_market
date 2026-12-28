@@ -1,0 +1,7 @@
+<%# locals: (recipe:, funds:) %>
+<ul class="arena-rulebook">
+  <% recipe.parts.each do |part| %>
+    <li><%= arena_portfolio_part(part) %><%= t("arena.colon") %><%= arena_fund_link(part.symbol, funds[part.symbol]) %></li>
+  <% end %>
+  <li><%= t("arena.mix.rebalances.#{recipe.rebalance}") %></li>
+</ul>

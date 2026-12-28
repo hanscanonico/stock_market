@@ -1,12 +1,12 @@
 # frozen_string_literal: true
 
 module Arena
-  # Queues each example and classic portfolio that is missing, outdated or was changed, then the week's studies.
+  # Queues each example and classic strategy that is missing, outdated or was changed, then the week's studies.
   class ExampleBacktestsJob < ApplicationJob
     queue_as :maintenance
 
     def perform
-      due = [*Example.all, *ClassicPortfolio.all].select(&:due?)
+      due = [*Example.all, *Classic.all].select(&:due?)
       ActiveJob.perform_all_later(due.map { |example| ExampleBacktestJob.new(*example.key.values) })
       ActiveJob.perform_all_later(ExitLimitResult.due_examples.map { |test| ExitLimitStudyJob.new(*test.key.values) })
       ActiveJob.perform_all_later(SettingResult.due_examples.map { |test| SettingsStudyJob.new(*test.key.values) })

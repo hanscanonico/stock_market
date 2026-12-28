@@ -1,0 +1,63 @@
+fr:
+  arena:
+    rotations:
+      headline: "Les stratégies de rotation battent-elles le S&P 500\_?"
+      winners:
+        zero: "Aucune de ces %{total} rotations connues n'a fait mieux que le S&P 500 depuis %{since}."
+        one: "Une seule de ces %{total} rotations connues a fait mieux que le S&P 500 depuis %{since}."
+        other: "%{count} de ces %{total} rotations connues ont fait mieux que le S&P 500 depuis %{since}."
+      calmer:
+        zero: "Aucune n'a perdu moins que lui dans sa pire baisse."
+        one: "Une seule a perdu moins que lui dans sa pire baisse."
+        other: "%{count} ont perdu moins que lui dans leur pire baisse."
+      all_calmer: "Toutes ont perdu moins que lui dans leur pire baisse."
+      luck: "Le premier jour compte, car il fixe celui de tous les choix suivants\_: avec un départ jusqu'à quatre semaines plus tard, %{name} aurait fini entre %{low} et %{high}."
+      lead: "Chacune est partie de %{stake} le %{from}, a choisi de nouveau chaque mois, a acheté ses fonds à leurs vrais prix et a payé des frais de transaction. Les prix vont jusqu'au %{to}."
+      ranking: "Les rotations face au S&P 500"
+      column: "Rotation"
+      chart_note: "La rotation qui a rapporté le plus, celle qui a le moins baissé et le S&P 500."
+      back: "← Toutes les stratégies de rotation"
+      title: "%{name}\_: le test sur de vrais prix"
+      holds: "%{parts}."
+      funds: "Ses fonds\_:"
+      others: "Les autres rotations"
+      see_all: "Toutes les stratégies de rotation"
+      start_from: "Ou d'une rotation connue\_:"
+      makeup:
+        best:
+          one: "Le meilleur des %{total} sur %{months}"
+          other: "Les %{count} meilleurs des %{total} sur %{months}"
+        single: "%{symbol} tant qu'il monte sur %{months}"
+        or: "%{choice}, ou %{refuge}"
+        months:
+          one: "un mois"
+          other: "%{count} mois"
+      offer:
+        heading: "Tester votre propre rotation"
+        own: "Choisissez les actifs, combien en détenir et combien de mois comparer, et voyez ce qu'elle aurait rapporté."
+        test: "Tester une rotation"
+        change: "Changez les fonds, les mois comparés, la date de départ ou l'actif de repli, et voyez ce qu'elle aurait rapporté."
+        button: "Modifier cette rotation"
+      llms_txt:
+        title: "Les stratégies de rotation battent-elles le S&P 500\_?"
+        description: "Le dual momentum, la rotation sectorielle, la rotation Ivy et l'alternance entre le S&P 500 et les obligations, sur de vrais prix de fonds depuis juin 2007 et frais compris\_: montant final, rendement par an, plus forte baisse et part due au premier jour, face au S&P 500."
+      seo:
+        title: "Stratégies de rotation face au S&P 500, testées depuis 2007"
+        detail: "Rendement par an et plus forte baisse du dual momentum, de la rotation sectorielle et d'autres, frais compris."
+      all:
+        dual_momentum:
+          name: "Dual momentum"
+          in_text: "le dual momentum"
+          idea: "Le Global Equities Momentum de Gary Antonacci, tiré de son livre «\_Dual Momentum Investing\_»\_: les actions américaines ou étrangères, selon celles qui ont le plus monté en un an, et des obligations américaines dans les mauvais moments. Il passe aux obligations dès que les actions américaines rapportent moins que des bons du Trésor. Ce test y passe dès que la meilleure des deux catégories a baissé, et ses actions étrangères sont celles des seuls pays développés."
+        sector_rotation:
+          name: "Rotation sectorielle"
+          in_text: "la rotation sectorielle"
+          idea: "Chaque mois, les trois secteurs de la bourse américaine qui ont le plus monté. Meb Faber a testé l'idée de 1928 à 2009, sur 1 à 12 mois, dans son étude «\_Relative Strength Strategies for Investing\_»\_: elle a fait mieux qu'acheter et conserver environ 70\_% des années, hors frais. Ce test compare six mois, parmi neuf fonds sectoriels\_: les deux autres, l'immobilier et les services de communication, n'existent que depuis 2015 et 2018."
+        ivy_rotation:
+          name: "Rotation Ivy"
+          in_text: "la rotation Ivy"
+          idea: "Les cinq types d'actifs du portefeuille Ivy (actions américaines, actions étrangères, obligations, immobilier et matières premières), mais seulement les trois qui ont le plus monté, comme le proposent Meb Faber et Eric Richardson dans «\_The Ivy Portfolio\_». Ils font la moyenne des hausses sur 3, 6 et 12 mois. Ce test compare six mois, et garde des liquidités à la place d'un actif qui a baissé."
+        stocks_or_bonds:
+          name: "S&P 500 ou obligations"
+          in_text: "l'alternance entre le S&P 500 et les obligations"
+          idea: "La façon la plus simple de suivre une tendance\_: détenir le S&P 500 tant qu'il est plus haut qu'un an plus tôt, et des obligations américaines sinon."

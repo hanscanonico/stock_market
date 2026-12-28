@@ -30,9 +30,9 @@ module Arena
 
     scope :in_progress, -> { where(status: %w[queued running], updated_at: STALLED_AFTER.ago..) }
     scope :reusable, -> { status_succeeded.or(in_progress) }
-    # One stored result per RuleTemplate, one per ClassicPortfolio, and one per Example on a single asset.
+    # One stored result per RuleTemplate, one per Classic, and one per Example on a single asset.
     scope :examples, -> { status_succeeded.where(example_key: RuleTemplate.all.map(&:key), example_symbol: nil) }
-    scope :portfolios, -> { status_succeeded.where(example_key: ClassicPortfolio.all.map(&:id)) }
+    scope :classics, ->(kind = Classic) { status_succeeded.where(example_key: kind.all.map(&:id)) }
     scope :asset_examples, -> { status_succeeded.where.not(example_symbol: nil) }
     scope :single_asset_tests, -> { asset_examples.where(example_key: RuleTemplate.all.map(&:key), example_symbol: Example::ASSETS) }
     scope :without_series, -> { select(column_names - SERIES) }
@@ -81,7 +81,7 @@ module Arena
     end
 
     def strategy_label
-      (template || portfolio)&.name || StrategyRegistry.label_for(strategy_key)
+      (template || classic)&.name || StrategyRegistry.label_for(strategy_key)
     end
 
     def frictionless?
@@ -97,8 +97,8 @@ module Arena
       RuleTemplate.find(example_key) if example_key
     end
 
-    def portfolio
-      ClassicPortfolio.find(example_key) if example_key
+    def classic
+      Classic.find(example_key) if example_key
     end
 
     def beat_holding?

@@ -5,8 +5,8 @@ require "rails_helper"
 RSpec.describe Arena::ExampleBacktestsJob do
   include ActiveJob::TestHelper
 
-  it "queues one replay for each example and classic portfolio that is missing or old" do
-    create(:arena_backtest, :portfolio, example_key: "permanent")
+  it "queues one replay for each example and classic strategy that is missing or old" do
+    create(:arena_backtest, :classic, example_key: "permanent")
     create(:arena_backtest, :example, example_key: "golden_cross")
     create(:arena_backtest, :example, example_key: "breakout", finished_at: 8.days.ago)
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY")
@@ -16,7 +16,7 @@ RSpec.describe Arena::ExampleBacktestsJob do
     queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::ExampleBacktestJob" }
     expect(queued.pluck("arguments")).to match_array(
       Arena::RuleTemplate.all.map(&:key).product([nil, *Arena::Example::ASSETS]) - [["golden_cross", nil], %w[breakout SPY]] +
-        (Arena::ClassicPortfolio.all.map(&:id) - ["permanent"]).product([nil])
+        (Arena::Classic.all.map(&:id) - ["permanent"]).product([nil])
     )
     expect(queued.pluck("queue_name")).to all(eq("backtests"))
   end
@@ -57,7 +57,7 @@ RSpec.describe Arena::ExampleBacktestsJob do
     create(:arena_backtest, :example, example_key: "breakout", example_symbol: "SPY", finished_at: 8.days.ago)
     spy = Asset.find_by!(symbol: "SPY")
     allow(Arena::Example).to receive(:all).and_return([Arena::Example.find("breakout", "SPY")])
-    allow(Arena::ClassicPortfolio).to receive(:all).and_return([])
+    allow(Arena::Classic).to receive(:all).and_return([])
     spy.asset_values.where("date > ?", Date.new(2025, 4, 30)).delete_all
     expect { described_class.perform_now }.not_to have_enqueued_job(Arena::ExampleBacktestJob)
 

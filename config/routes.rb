@@ -52,6 +52,8 @@ Rails.application.routes.draw do
     get "alpha-arena/examples/:slug(/:asset)", to: "arena/examples#show", as: :arena_example
     get "alpha-arena/portfolios",     to: "arena/portfolios#index", as: :arena_portfolios
     get "alpha-arena/portfolios/:slug", to: "arena/portfolios#show", as: :arena_portfolio
+    get "alpha-arena/rotations",      to: "arena/rotations#index", as: :arena_rotations
+    get "alpha-arena/rotations/:slug", to: "arena/rotations#show", as: :arena_rotation
     resources :arena_follows, path: "alpha-arena/follows", controller: "arena/follows", only: %i[new create destroy]
     resource :arena_claude_emails, path: "alpha-arena/stock-picks/emails", controller: "arena/claude_emails",
                                    only: %i[new create destroy]

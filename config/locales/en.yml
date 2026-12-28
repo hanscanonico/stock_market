@@ -1133,7 +1133,6 @@ en:
         title: "Backtest a strategy"
         intro: "See what $100,000 would have become. Your strategy trades day by day over real past prices, pays the Arena's trading costs, and never sees a price from after the day it trades."
         templates: "Start from an example"
-        portfolios: "Or from a classic portfolio:"
         chosen_assets: "This test runs only on %{assets}."
         account_note:
           one: "Running it takes a free account, which includes %{count} backtest a day."

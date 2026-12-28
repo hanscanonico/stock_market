@@ -8,6 +8,8 @@ module ArenaStudiesHelper
 
   # What the study found, in the sentence that opens its page.
   def arena_study_answer(study, page)
+    return arena_classics_answer(page) if page.is_a?(Arena::ClassicsPage)
+
     public_send("arena_#{study.underscore}_answer", page)
   end
 

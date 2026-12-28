@@ -8,10 +8,12 @@
     <% end %>
   <% end %>
 </div>
-<p class="text-sm mb-4">
-  <%= t("arena.backtests.new.portfolios") %>
-  <%= safe_join(form.portfolios.map { |portfolio| link_to(portfolio.name, new_arena_backtest_path(portfolio.form_params), rel: "nofollow") }, " · ") %>
-</p>
+<% form.classics.each do |section, classics| %>
+  <p class="text-sm mb-4">
+    <%= t("arena.#{section}.start_from") %>
+    <%= safe_join(classics.map { |classic| link_to(classic.name, new_arena_backtest_path(classic.form_params), rel: "nofollow") }, " · ") %>
+  </p>
+<% end %>
 <% if form.chosen_assets.any? %>
   <p class="text-sm mb-6"><%= t("arena.backtests.new.chosen_assets", assets: form.chosen_assets.map { |asset| arena_asset_name(asset) }.to_sentence) %></p>
 <% end %>

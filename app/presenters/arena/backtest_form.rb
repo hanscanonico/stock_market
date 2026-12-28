@@ -3,7 +3,7 @@
 module Arena
   # The strategy fields are the agent form's, so a backtest can become an agent with the same settings.
   class BacktestForm
-    delegate :selected_strategy_key, :template, :rulebook, :chosen_assets, :mix, :frictionless_selected?,
+    delegate :selected_strategy_key, :selected_config, :template, :rulebook, :chosen_assets, :frictionless_selected?,
              to: :strategy_fields
 
     def self.build(params:, viewer:, backtest: nil)
@@ -34,17 +34,21 @@ module Arena
 
     # The stored result of the same strategy, if there is one. No template has a limit such as a stop-loss.
     def example
-      return @example ||= portfolio.result_without_series if portfolio
+      return @example ||= classic.result_without_series if classic
       return if rulebook.symbols.many? || rulebook.limits.any?
 
       @example ||= template&.example(symbol: rulebook.symbols.first)
     end
 
-    def portfolios = ClassicPortfolio.all
+    # { section => its well-known strategies }
+    def classics = Classic.all.group_by(&:section)
 
-    # The one that the mix in the form is.
-    def portfolio
-      portfolios.find { |known| known.config == mix.to_config } if StrategyRegistry.mixed?(selected_strategy_key)
+    # The well-known strategy that the one in the form is.
+    def classic
+      return @classic if defined?(@classic)
+
+      same_kind = Classic.all.select { |known| known.strategy_key == selected_strategy_key }
+      @classic = same_kind.find { |known| known.full_config == written_config }
     end
 
     def template_params(template)
@@ -83,11 +87,13 @@ module Arena
 
     private
 
+    def written_config = @written_config ||= StrategyRegistry.config_for(selected_strategy_key, selected_config)
+
     def first_runnable_day
       key = selected_strategy_key.to_s
       return unless StrategyRegistry.replayable?(key)
 
-      agent = Agent.new(strategy_key: key, config: StrategyRegistry.config_for(key, @strategy_fields.selected_config))
+      agent = Agent.new(strategy_key: key, config: written_config)
       EarliestBacktestStartService.call(agent: agent) unless agent.recipe&.invalid?
     end
 

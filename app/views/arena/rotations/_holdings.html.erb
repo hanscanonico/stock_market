@@ -1,0 +1,10 @@
+<%# locals: (recipe:, funds:) %>
+<ul class="arena-rulebook">
+  <% arena_recipe_sentences(recipe).each do |sentence| %>
+    <li><%= sentence %></li>
+  <% end %>
+</ul>
+<p>
+  <%= t("arena.rotations.funds") %>
+  <%= safe_join(recipe.symbols.map { |symbol| arena_fund_link(symbol, funds[symbol]) }, ", ") %>
+</p>

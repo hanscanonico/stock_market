@@ -6,11 +6,14 @@ RSpec.describe Arena::Studies do
   include ActiveSupport::Testing::TimeHelpers
 
   describe ".names" do
-    studies = %w[portfolios signals buy-and-hold stop-loss indicator-settings]
+    studies = %w[portfolios rotations signals buy-and-hold stop-loss indicator-settings]
+
+    def store_classics(*keys) = keys.each { |key| create(:arena_backtest, :classic, example_key: key) }
 
     def store(study)
       case study
-      when "portfolios" then %w[sixty_forty permanent].each { |key| create(:arena_backtest, :portfolio, example_key: key) }
+      when "portfolios" then store_classics("sixty_forty", "permanent")
+      when "rotations" then store_classics("dual_momentum", "stocks_or_bonds")
       when "signals"
         %w[SPY QQQ].each do |symbol|
           create(:arena_backtest, :example, example_symbol: symbol, sides: { "2025-03-10" => "buy" }, data_through: Date.new(2026, 12, 21))

@@ -6,7 +6,7 @@ RSpec.describe "Alpha Arena — classic portfolios", :js do
   before do
     days = [Date.new(2007, 5, 31), Date.new(2007, 6, 1), Date.new(2025, 4, 30)]
     %w[VTI BND TLT GLD BIL].each { |symbol| seed_asset_values(create(:etf, symbol: symbol, name: "Fund #{symbol}"), days) }
-    %w[sixty_forty permanent].each { |id| create(:arena_backtest, :portfolio, example_key: id) }
+    %w[sixty_forty permanent].each { |id| create(:arena_backtest, :classic, example_key: id) }
     driven_by(:selenium_chrome_headless)
     accept_cookie_consent
   end

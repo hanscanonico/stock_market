@@ -1,6 +1,6 @@
 ---
 # Percentages from their authors, in the funds with the longest history. Each fund needs prices from
-# Arena::ClassicPortfolio::STARTS_ON on: VEU is here for VXUS, which began in 2011, and EFA for VEA.
+# Arena::Classic::STARTS_ON on: VEU is here for VXUS, which began in 2011, and EFA for VEA.
 sixty_forty:
   slug: 60-40
   parts: { VTI: 60, BND: 40 }

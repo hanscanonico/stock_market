@@ -1,29 +1,35 @@
 <%# locals: (page:) %>
-<div class="assets-table-container arena-compact" role="region" tabindex="0" aria-label="<%= t("arena.portfolios.ranking") %>">
+<div class="assets-table-container arena-compact" role="region" tabindex="0" aria-label="<%= arena_classics_text(page, :ranking) %>">
   <table class="assets-table arena-singles">
     <thead>
       <tr>
-        <th scope="col"><%= t("arena.portfolios.portfolio") %></th>
+        <th scope="col"><%= arena_classics_text(page, :column) %></th>
         <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+        <% if page.luckiest %>
+          <th scope="col" class="text-right hidden-mobile"><%= t("arena.classics.later") %></th>
+        <% end %>
         <th scope="col" class="text-right hidden-mobile"><%= t("arena.backtests.summary.per_year") %></th>
         <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
         <% page.hard_years.each do |year| %>
-          <th scope="col" class="text-right hidden-mobile"><%= t("arena.portfolios.in_year", year: year) %></th>
+          <th scope="col" class="text-right hidden-mobile"><%= t("arena.classics.in_year", year: year) %></th>
         <% end %>
       </tr>
     </thead>
     <tbody>
       <% page.rows.each do |row| %>
-        <%= tag.tr class: ("arena-benchmark-row" unless row.portfolio) do %>
+        <%= tag.tr class: ("arena-benchmark-row" unless row.classic) do %>
           <th scope="row">
-            <% if row.portfolio %>
-              <%= link_to row.portfolio.name, arena_portfolio_path(row.portfolio.slug) %>
-              <span class="block text-xs text-muted font-normal"><%= arena_portfolio_makeup(row.parts) %></span>
+            <% if row.classic %>
+              <%= link_to row.classic.name, arena_classic_path(row.classic) %>
+              <span class="block text-xs text-muted font-normal"><%= arena_makeup(row.recipe) %></span>
             <% else %>
               <%= t("arena.benchmark.name") %>
             <% end %>
           </th>
           <td class="font-mono text-right"><%= arena_money(row.value) %></td>
+          <% if page.luckiest %>
+            <td class="font-mono text-right hidden-mobile"><%= arena_later_range(row) %></td>
+          <% end %>
           <td class="font-mono text-right hidden-mobile"><%= arena_pct(row.annual_return_pct) %></td>
           <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
           <% page.hard_years.each do |year| %>
@@ -34,4 +40,10 @@
     </tbody>
   </table>
 </div>
-<p class="arena-notes text-xs text-muted mt-4 mb-6"><%= t("arena.portfolios.note", years: page.hard_years.to_sentence) %></p>
+<p class="arena-notes text-xs text-muted mt-4 mb-6">
+  <%= t("arena.classics.note.drop") %>
+  <span class="hidden-mobile">
+    <%= t("arena.classics.note.years", years: page.hard_years.to_sentence) %>
+    <%= t("arena.classics.note.later") if page.luckiest %>
+  </span>
+</p>

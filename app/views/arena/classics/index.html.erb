@@ -1,0 +1,49 @@
+<% headline = arena_classics_text(@page, :headline) %>
+<% set_seo(title: arena_classics_text(@page, "seo.title"), description: "#{arena_classics_answer(@page)} #{arena_classics_text(@page, 'seo.detail')}",
+           canonical: arena_classics_url(@page.section), noindex: false) %>
+<%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, headline) %>
+
+<div class="container mt-6">
+  <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
+  <header class="arena-header mb-6">
+    <h1><%= whole_words(headline) %></h1>
+    <p class="arena-lead"><%= arena_classics_answer(@page) %></p>
+    <p><%= arena_classics_extremes(@page) %></p>
+    <% if @page.luckiest %>
+      <p><%= arena_classics_luck(@page) %></p>
+    <% end %>
+    <p class="text-muted">
+      <%= arena_classics_text(@page, :lead, stake: arena_money(Arena::Backtest::STAKE), from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>
+    </p>
+    <p class="text-sm text-muted"><%= arena_backtest_caveats.join(" ") %></p>
+    <%= render "shared/share_button" %>
+  </header>
+
+  <h2><%= arena_classics_text(@page, :ranking) %></h2>
+  <%= render "ranking", page: @page %>
+
+  <section class="arena-panel">
+    <h2><%= t("arena.backtests.show.equity") %></h2>
+    <p class="text-sm text-muted m-0"><%= arena_classics_text(@page, :chart_note) %></p>
+    <%= render "arena/line_chart", data: @page.chart_data, options: @page.chart_options, label: t("arena.backtests.show.equity") %>
+  </section>
+
+  <section class="arena-panel arena-offer">
+    <div>
+      <h2><%= arena_classics_text(@page, "offer.heading") %></h2>
+      <p class="text-muted m-0"><%= arena_classics_text(@page, "offer.own") %></p>
+    </div>
+    <%= link_to arena_classics_text(@page, "offer.test"), new_arena_backtest_path(strategy_key: @page.strategy_key), class: "btn btn-primary" %>
+  </section>
+
+  <h2><%= t("arena.examples.more") %></h2>
+  <ul class="arena-rulebook">
+    <% @page.other_studies.each do |study| %>
+      <li><%= arena_study_link(study) %></li>
+    <% end %>
+    <% @page.guides.each do |guide| %>
+      <li><%= link_to guide.headline, article_path(guide.slug) %></li>
+    <% end %>
+    <li><%= link_to t("arena.examples.headline"), arena_examples_path %></li>
+  </ul>
+</div>
