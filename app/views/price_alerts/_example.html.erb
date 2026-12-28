@@ -1,9 +1,10 @@
-<%# locals: (example:) %>
+<%# locals: (example:, heading: :h2) %>
 <% price, email = price_alert_example_words(example, example.shown) %>
 <%= form_with url: new_price_alert_path, method: :get, class: "alert-example",
               data: { controller: "price-alert-example", price_alert_example_levels_value: price_alert_example_levels(example) } do %>
   <%= hidden_field_tag :asset_id, example.asset.id, id: nil %>
-  <h2 class="alert-example-title"><%= t("price_alerts.example.title", symbol: example.asset.symbol, date: price_alert_example_day(example.start.date)) %></h2>
+  <%= content_tag heading, t("price_alerts.example.title", symbol: example.asset.symbol, date: price_alert_example_day(example.start.date)),
+                  class: "alert-example-title" %>
   <div class="alert-example-chart" style="--down: <%= example.shown.down %>%; --across: <%= example.shown.across %>%" data-price-alert-example-target="chart">
     <p class="alert-example-email" data-price-alert-example-target="email"><%= email %></p>
     <div class="alert-example-plot">

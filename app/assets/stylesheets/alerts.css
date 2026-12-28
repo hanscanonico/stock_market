@@ -11,6 +11,8 @@
   border-bottom: none;
 }
 
+.first-price-alert { max-width: var(--measure); }
+
 .alert-gone:focus-visible {
   outline: var(--border-width-2) solid var(--accent);
   outline-offset: var(--border-width-2);

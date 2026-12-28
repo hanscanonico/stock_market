@@ -4,6 +4,9 @@
   <% end %>
 <% else %>
   <%= turbo_stream.replace "indicator_alerts" do %>
-    <p class="alert-gone text-muted" tabindex="-1" autofocus><%= t("alerts.index.empty") %></p>
+    <%= render "classics", page: @page.examples, focused: true %>
+  <% end %>
+  <% if @page.price_example %>
+    <%= turbo_stream.append "price-alerts", partial: "indicator_alerts/first_price_alert", locals: { example: @page.price_example } %>
   <% end %>
 <% end %>

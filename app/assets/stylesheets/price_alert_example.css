@@ -58,11 +58,17 @@
   position: relative;
   left: var(--across);
   width: max-content;
+  max-width: 100%;
   margin: 0 0 var(--space-3);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   color: var(--accent);
   transform: translateX(calc(var(--across) * -1));
+}
+
+/* A phone with its text enlarged: room for two lines, so that the slider stays in its place. */
+@media (max-width: 14em) {
+  .alert-example-email { min-height: calc(2em * var(--line-height-normal)); }
 }
 
 .alert-example-level {

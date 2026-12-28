@@ -62,6 +62,7 @@ class IndicatorAlertsController < ApplicationController
   def destroy
     @indicator_alert.destroy!
     @remaining = current_user.indicator_alerts.exists?
+    @page = IndicatorAlerts::IndexPage.build(user: current_user, indicator_alerts: []) unless @remaining
 
     respond_to do |format|
       format.turbo_stream

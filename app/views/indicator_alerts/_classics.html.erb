@@ -1,0 +1,8 @@
+<%# locals: (page:, focused: false) %>
+<%= tag.p class: class_names("text-muted text-sm", "alert-gone": focused), tabindex: (-1 if focused), autofocus: focused do %>
+  <%= t("alerts.index.empty") %>
+  <%= t("stock_alerts.examples_intro", date: l(page.session_date, format: :session)) if page.session_date %>
+<% end %>
+<ul class="stock-alert-list grid grid-2" role="list">
+  <%= render partial: "stock_alerts/example", collection: page.examples, locals: { page: page } %>
+</ul>

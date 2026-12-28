@@ -18,5 +18,10 @@ module IndicatorAlerts
     def current_values = @current_values ||= CurrentValues.build(alerts: indicator_alerts)
     def values_now = @values_now ||= ValuesNow.build(alerts: indicator_alerts, list: list)
     def sketches = @sketches ||= Sketches.new([*price_alerts, *indicator_alerts], list)
+
+    def examples = @examples ||= StockAlerts::ShowPage.build
+
+    # It stands above the alerts on indicators: not for a member who has some.
+    def price_example = (examples.price_example if price_alerts.empty? && indicator_alerts.empty?)
   end
 end

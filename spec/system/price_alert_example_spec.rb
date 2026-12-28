@@ -19,7 +19,7 @@ RSpec.describe "The example of a price alert" do
       visit path
 
       within(".alert-example") do
-        expect(page).to have_text("An alert on TSLA, set on September 25").and have_text("Email on ")
+        expect(page).to have_css("h2", text: "An alert on TSLA, set on September 25").and have_text("Email on ")
         click_button "Set this alert now"
       end
 

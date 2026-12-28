@@ -17,7 +17,7 @@ fr:
       other: "Un compte gratuit a droit à %{count} alertes actives. Avec Pro, il n'y a pas de limite."
     pro: "Voir Pro"
     examples_title: "Quatre alertes classiques sur indicateur"
-    examples_intro: "Pour chacune, les actions américaines qui la remplissaient à la clôture du %{date}, et non à la précédente."
+    examples_intro: "Sous chacune, les actions américaines qui la remplissaient à la clôture du %{date}, et non à la précédente."
     fired:
       zero: "Aucune des actions que nous suivons ne la remplissait."
       one: "%{count} action la remplissait :"

@@ -1499,7 +1499,7 @@ fr:
     index:
       title: "Mes alertes"
       description: "Gérez vos alertes d'indicateurs."
-      empty: "Aucune alerte. Parcourez un actif pour créer votre première alerte."
+      empty: "Vous n'avez pas d'alerte sur indicateur. Voici quatre classiques."
       sketches: "Les petits graphiques montrent l'année écoulée. Le trait pointillé est ce que l'alerte attend."
     new:
       title: "Nouvelle alerte sur indicateur"

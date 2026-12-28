@@ -515,12 +515,14 @@ RSpec.describe "IndicatorAlerts" do
   describe "DELETE /indicator_alerts/:id" do
     before { sign_in user }
 
-    it "replaces the list with the empty message once the last alert is gone" do
+    it "replaces the list with four examples once the last alert is gone", :aggregate_failures do
       alert = create(:indicator_alert, user: user)
 
       delete indicator_alert_path(alert), as: :turbo_stream
 
-      expect(response.body).to include(I18n.t("alerts.index.empty"))
+      examples = Nokogiri::HTML5.fragment(response.parsed_body.at_css("[target=indicator_alerts] template").inner_html)
+      expect(examples.css(".stock-alert").size).to eq(4)
+      expect(examples.at_css("p[autofocus]").text).to include(I18n.t("alerts.index.empty"))
     end
 
     it "keeps the list intact while other alerts remain" do
