@@ -27,7 +27,9 @@ services:
 
   app:
     <<: *live-site
-    build: .
+    build:
+      context: .
+      args: [GIT_COMMIT_SHA]
     command: ["./bin/rails", "server"]
     environment:
       RAILS_ENV: production

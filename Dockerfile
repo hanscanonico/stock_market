@@ -65,6 +65,10 @@ RUN bundle exec ruby -e 'require "ethon_impersonate"; puts EthonImpersonate::Cur
 RUN chown -R rails:rails db log storage public
 USER 1000:1000
 
+# Named in every error report. After the layers that take time, since it changes with each deploy.
+ARG GIT_COMMIT_SHA
+ENV GIT_COMMIT_SHA=$GIT_COMMIT_SHA
+
 # Entrypoint prepares the database.
 ENTRYPOINT ["/rails/bin/docker-entrypoint"]
 
