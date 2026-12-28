@@ -200,6 +200,24 @@ RSpec.describe "Watchlist" do
       end
     end
 
+    describe "the pill inside the frame of the list", :js do
+      before do
+        driven_by(Capybara.javascript_driver)
+        login_as(user, scope: :user)
+      end
+
+      it "opens the watchlist as a whole page from a category, and goes back to it", :aggregate_failures do
+        create(:watchlist_item, user: user, asset: stock)
+        create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
+        visit instruments_path(category: "crypto")
+        wait_for_turbo { find_by_id("category-pill-watchlist").click }
+        expect(page).to have_css("h1", text: "My watchlist").and have_css("tbody tr", count: 1, text: "Apple Inc.")
+
+        wait_for_turbo { page.go_back }
+        expect(page).to have_css("h1", text: "Crypto").and have_css("tbody tr", count: 1, text: "Bitcoin")
+      end
+    end
+
     describe "the star from the keyboard", :js do
       before do
         driven_by(Capybara.javascript_driver)
