@@ -129,6 +129,12 @@
   color: var(--ink-faint);
 }
 
+.alert-example-note {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-xs);
+  color: var(--ink-muted);
+}
+
 .alert-example-controls {
   display: flex;
   flex-wrap: wrap;

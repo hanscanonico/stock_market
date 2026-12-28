@@ -1,0 +1,7 @@
+<%# locals: (page:) %>
+<section class="home-answer">
+  <h2 class="home-answer-title"><%= t("homepage.claude.title") %></h2>
+  <p><%= arena_claude_answer(page) %></p>
+  <%= render "arena/claude/record", tallies: page.tallies %>
+  <div class="home-answer-more"><%= link_to t("homepage.claude.more"), arena_claude_path %></div>
+</section>

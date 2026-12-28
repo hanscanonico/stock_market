@@ -86,7 +86,7 @@ RSpec.describe "A larger text size chosen in the browser", :js do
           const titles = [...document.querySelectorAll("main :is(h1, h2, h3)")]
           titles.forEach((title) => { title.style.overflowWrap = "normal" })
           const edge = (part) => Math.min(clientWidth, part.parentElement.getBoundingClientRect().right + 1)
-          const names = [...titles, ...document.querySelectorAll(".navbar-toggle, .chart-settings input, .home-hero-entry, .btn")]
+          const names = [...titles, ...document.querySelectorAll(".navbar-toggle, .chart-settings input, .first-step, .btn")]
             .filter((part) => part.getBoundingClientRect().right > edge(part) || part.scrollWidth > part.clientWidth)
             .map((part) => part.textContent.trim() || part.className)
           return scrollWidth > clientWidth ? [`${scrollWidth - clientWidth} pixels`, ...names] : names

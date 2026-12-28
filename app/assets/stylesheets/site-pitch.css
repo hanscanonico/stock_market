@@ -19,13 +19,13 @@
   border-top: var(--border-width-3) double var(--ink);
 }
 
+.site-main:has(> .site-pitch) + .site-footer,
 .site-pitch + .site-footer { margin-top: 0; }
 .site-pitch .btn { margin-top: var(--space-6); }
 
 .site-pitch-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  align-items: center;
   gap: var(--space-8) clamp(var(--space-8), 5vw, var(--space-16));
 }
 

@@ -1,0 +1,24 @@
+<%# locals: (tallies:, linked: false) %>
+<div class="assets-table-container arena-compact">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.table.agent") %></th>
+        <th scope="col" class="text-right"><%= t("arena.table.beaten") %></th>
+        <th scope="col" class="text-right"><%= t("arena.claude.table.average_gap") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% tallies.each do |tally| %>
+        <tr>
+          <th scope="row">
+            <span class="block"><%= tally.name %></span>
+            <%= tag.span(arena_horizon_links(tally.agents), class: "arena-horizon-links") if linked %>
+          </th>
+          <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: tally.beaten, count: tally.finished) %></td>
+          <td class="font-mono text-right nowrap <%= arena_return_class(tally.average_edge) %>"><%= arena_points(tally.average_edge) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

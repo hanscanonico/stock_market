@@ -1,0 +1,10 @@
+<%# locals: (pictures:) %>
+<section class="container home-figures">
+  <div class="title-row">
+    <h2 class="home-answer-title"><%= t("homepage.figures.title") %></h2>
+    <%= link_to t("homepage.figures.more", count: MarketStatistics::PAGES.size), market_statistics_path %>
+  </div>
+  <div class="home-figures-list">
+    <%= render partial: "shared/contents_picture", collection: pictures, as: :picture %>
+  </div>
+</section>

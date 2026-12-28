@@ -255,6 +255,7 @@ en:
         one: "%{count} result for “%{query}”"
         other: "%{count} results for “%{query}”"
       show_all: "Show all assets"
+      whole_list: "See all %{count} assets"
       price_note: "Prices are daily closes and may be delayed."
       order:
         label: "Order of the list"
@@ -691,16 +692,36 @@ en:
         empty: "No outcomes recorded for this run yet."
 
   homepage:
-    hero:
-      no_account: "No account needed"
-      claude: "Trading fake money, its models beat the index in %{beaten} of %{finished} rounds."
-      claude_waiting: "Its models trade fake money every trading day. Their first rounds are still running."
-      leaderboard: "Test your trading rules on ten years of prices, then run them live with fake money."
-      simulation: "See what a regular investment would have returned."
-      movers: "The day's biggest gains and losses in US stocks, and new 52-week highs."
-      screener: "The US stocks whose RSI is below 30 or above 70, and your own conditions."
-      industries: "Stocks by industry"
-      industries_text: "Which industries are doing well, from chips and banks to space and crypto."
+    plan:
+      title: "What if you just bought every month?"
+      answer_html: "%{amount} a month in the S&P 500 since %{start} would be worth <strong>%{value}</strong> today, for %{invested} paid in. Dividends included, before fees and taxes."
+      months: "Month by month"
+      worth: "What it is worth"
+      paid: "What you paid in"
+      more: "Change the amount, the asset or the dates"
+    matches:
+      title: "Find the stocks that meet your condition"
+      oversold:
+        one: "%{count} US stock has lost far more than it gained lately: its RSI closed below 30, which traders call oversold."
+        other: "%{count} US stocks have lost far more than they gained lately: their RSI closed below 30, which traders call oversold."
+      overbought:
+        one: "%{count} US stock has gained far more than it lost lately: its RSI closed above 70, which traders call overbought."
+        other: "%{count} US stocks have gained far more than they lost lately: their RSI closed above 70, which traders call overbought."
+      more: "Choose another condition"
+    claude:
+      title: "Can an AI beat the S&P 500?"
+      record: "Claude, the AI made by Anthropic, invests fake money here every trading day. Its models have beaten the index in %{beaten} of their %{finished} rounds."
+      more: "What Claude buys, and its rounds under way"
+    figures:
+      title: "What the past says"
+      more: "All %{count} pages of figures"
+    closing:
+      title: "Everything above is free to read"
+      text: "With an account, run your own tests, save your screens and get your alerts by email."
+    maker:
+      title: "Who makes it"
+      text: "One independent developer. No ads, no stock tips, and no company pays to appear here."
+      more: "About VantageLedger"
     tested_idea:
       title: "Would it have worked?"
       idea: "Idea"
@@ -741,6 +762,7 @@ en:
     told:
       headline: "Get an email when it happens"
       text: "Choose a price to reach, or a condition such as the RSI falling below 30. We check prices every five minutes, and indicators after every close."
+      more: "All the alerts you can set"
 
   movers:
     title: "Market movers"

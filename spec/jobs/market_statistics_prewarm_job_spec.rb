@@ -13,8 +13,9 @@ RSpec.describe MarketStatisticsPrewarmJob do
     ActiveSupport::Notifications.unsubscribe(subscriber)
   end
 
+  before { allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new) }
+
   it "leaves only the sectors to read, at their live prices, to the first visitor in either language", :aggregate_failures do
-    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
     %w[^GSPC ^FCHI ^SP500TR].each do |symbol|
       seed_steady_closes(create(:index, symbol: symbol, last_synced_at: Time.current), Date.new(2019, 12, 2)..Date.new(2022, 1, 7),
                          "2020-09-01" => 0.7, "2021-01-04" => 1.5)
@@ -23,6 +24,19 @@ RSpec.describe MarketStatisticsPrewarmJob do
     expect(reads_of_prices { described_class.perform_now }).to be > 1
     I18n.available_locales.each do |locale|
       expect(reads_of_prices { I18n.with_locale(locale) { MarketStatistics::IndexPage.build.sections } }).to eq(1), locale.to_s
+    end
+  end
+
+  it "leaves nothing of the monthly plan to work out to the first visitor of the home page in either language", :aggregate_failures do
+    seed_steady_closes(create(:etf, symbol: "SPY", last_synced_at: Time.current), Date.new(2025, 1, 2)..Date.yesterday, {})
+    expect(reads_of_prices { Assets::HomePage.build.plan }).to eq(1)
+    Rails.cache.clear
+
+    described_class.perform_now
+    I18n.available_locales.each do |locale|
+      plan = nil
+      expect(reads_of_prices { plan = I18n.with_locale(locale) { Assets::HomePage.build.plan } }).to eq(0), locale.to_s
+      expect(plan.invested).to be_positive
     end
   end
 

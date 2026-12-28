@@ -17,7 +17,7 @@ en:
       record:
         one: "Since %{date}, the Claude models have finished %{count} round of trading with fake money and beaten the S&P 500 in %{beaten}."
         other: "Since %{date}, the Claude models have finished %{count} rounds of trading with fake money and beaten the S&P 500 in %{beaten}."
-      baseline: "In the same rounds, an agent that picks at random beat it in %{beaten} of %{finished}."
+      baseline: "Over the same time, an agent that picks at random beat it in %{beaten} of its %{finished}."
       waiting: "Claude models trade fake money against the S&P 500. Their first whole rounds are still running."
       table:
         title: "The record so far"

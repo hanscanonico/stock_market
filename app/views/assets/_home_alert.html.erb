@@ -1,0 +1,7 @@
+<%# locals: (example:) %>
+<section class="home-answer">
+  <h2 class="home-answer-title"><%= t("homepage.told.headline") %></h2>
+  <p><%= t("homepage.told.text") %></p>
+  <%= render "price_alerts/example", example: example, heading: :h3 %>
+  <div class="home-answer-more"><%= link_to t("homepage.told.more"), stock_alerts_path, data: { turbo_prefetch: false } %></div>
+</section>

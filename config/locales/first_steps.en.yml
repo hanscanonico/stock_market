@@ -7,4 +7,6 @@ en:
       alert: "Get an email at your price"
       alert_text: "Or when an indicator meets a condition, such as the RSI falling below 30."
       screen: "Find stocks by indicator"
+      screen_text: "The US stocks whose RSI is below 30 or above 70, and your own conditions."
       strategy: "Test a trading strategy"
+      strategy_text: "Test your trading rules on ten years of prices, then run them live with fake money."

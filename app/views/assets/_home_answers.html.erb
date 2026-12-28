@@ -1,0 +1,7 @@
+<%# locals: (home:) %>
+<div class="container home-answers">
+  <%= render "home_plan", plan: home.plan if home.plan %>
+  <%= render "home_matches", screen: home.screen if home.screen %>
+  <%= render "home_alert", example: home.alert_example if home.alert_example %>
+  <%= render "home_claude", page: home.claude if home.claude.finished? %>
+</div>

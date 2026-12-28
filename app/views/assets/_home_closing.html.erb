@@ -1,0 +1,14 @@
+<section class="site-pitch">
+  <div class="container site-pitch-grid">
+    <div>
+      <h2 class="home-part-title"><%= t("homepage.closing.title") %></h2>
+      <p class="home-hero-subtitle"><%= t("homepage.closing.text") %></p>
+      <%= render "shared/site_sign_up" %>
+    </div>
+    <div>
+      <h2 class="home-answer-title"><%= t("homepage.maker.title") %></h2>
+      <p class="mt-3"><%= t("homepage.maker.text") %></p>
+      <p><%= link_to t("homepage.maker.more"), about_path %></p>
+    </div>
+  </div>
+</section>

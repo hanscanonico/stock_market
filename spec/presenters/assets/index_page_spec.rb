@@ -51,6 +51,19 @@ RSpec.describe Assets::IndexPage do
     expect(page(category: "index").money_traded).to be_nil
   end
 
+  it "is cut short on the home page alone", :aggregate_failures do
+    limits = [[true, {}], [false, {}], [true, { category: "stock" }]].map do |home, params|
+      asked = nil
+      described_class.build(params: params, home: home, short: true, paginate: lambda { |assets, limit: nil|
+        asked = limit
+        [nil, assets]
+      })
+      asked
+    end
+
+    expect(limits).to eq([10, nil, nil])
+  end
+
   it "keeps the order asked for in a search", :aggregate_failures do
     priced(:stock, "AGLD", "Golden Age")
     priced(:stock, "GOLD", "Barrick Gold")

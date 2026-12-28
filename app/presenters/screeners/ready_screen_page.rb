@@ -9,14 +9,16 @@ module Screeners
 
     attr_reader :screen
 
-    def self.build(screen:, result: ReadyScreensService.call, limit: nil)
-      new(screen: screen, result: result, limit: limit)
+    def self.build(screen:, result: ReadyScreensService.call, limit: nil, live: true)
+      new(screen: screen, result: result, limit: limit, live: live)
     end
 
-    def initialize(screen:, result:, limit:)
+    # Without +live+, the prices are those of the close that the matches come from.
+    def initialize(screen:, result:, limit:, live:)
       @screen = screen
       @result = result
       @limit = limit
+      @live = live
     end
 
     def matches = @limit ? all_matches.first(@limit) : all_matches
@@ -33,7 +35,8 @@ module Screeners
     def list
       @list ||= begin
         symbols = matches.map(&:symbol)
-        LiveQuotes::PriceList.new(Asset.where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact)
+        assets = Asset.where(symbol: symbols).index_by(&:symbol).values_at(*symbols).compact
+        LiveQuotes::PriceList.new(assets, live: @live)
       end
     end
 

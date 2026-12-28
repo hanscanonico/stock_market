@@ -3,6 +3,12 @@
 module PriceAlertExamplesHelper
   NO_CENTS = /[.,]00(?!\d)/
 
+  def price_alert_example_title(example)
+    symbol = example.asset.symbol
+    name = Arena::Example::ASSETS.include?(symbol) ? arena_asset_label(symbol) : symbol
+    t("price_alerts.example.title", name: name, date: price_alert_example_day(example.start.date))
+  end
+
   # In the order that price_alert_example_controller.js reads them.
   def price_alert_example_levels(example)
     example.levels.map { |level| [level.down, level.across, *price_alert_example_words(example, level)] }

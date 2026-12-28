@@ -1,6 +1,15 @@
 <section class="first-steps">
   <div class="container">
     <h1><%= t("assets.first_steps.title") %></h1>
-    <%= render "home_entries", entries: first_steps %>
+    <ul>
+      <% first_steps.each do |name, text, path| %>
+        <li>
+          <%= link_to path, class: "first-step" do %>
+            <span class="first-step-name"><%= name %></span>
+            <span class="first-step-text"><%= text %></span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
   </div>
 </section>

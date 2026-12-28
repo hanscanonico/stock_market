@@ -18,21 +18,21 @@ module ArenaClaudeHelper
   def arena_claude_record(page)
     return t("arena.claude.waiting") unless page.finished?
 
-    sentences = [t("arena.claude.verdict.#{page.verdict}"),
-                 t("arena.claude.record", date: l(page.since, format: :session), count: page.claude.finished,
-                                          beaten: page.claude.beaten)]
-    if page.baseline
-      sentences << t("arena.claude.baseline", beaten: page.baseline.beaten, finished: page.baseline.finished)
-    end
-    sentences.join(" ")
+    [t("arena.claude.verdict.#{page.verdict}"),
+     t("arena.claude.record", date: l(page.since, format: :session), count: page.claude.finished,
+                              beaten: page.claude.beaten),
+     (arena_claude_baseline(page.baseline) if page.baseline)].compact.join(" ")
   end
 
-  # The same answer in two short sentences, for the home page.
-  def arena_claude_answer(page)
-    return t("homepage.hero.claude_waiting") unless page.finished?
+  def arena_claude_baseline(random)
+    t("arena.claude.baseline", beaten: random.beaten, finished: random.finished)
+  end
 
-    "#{t("arena.claude.verdict.#{page.verdict}")} " \
-      "#{t('homepage.hero.claude', beaten: page.claude.beaten, finished: page.claude.finished)}"
+  # The same answer for a reader who may not know what Claude is, on the home page.
+  def arena_claude_answer(page)
+    [t("arena.claude.verdict.#{page.verdict}"),
+     t("homepage.claude.record", beaten: page.claude.beaten, finished: page.claude.finished),
+     (arena_claude_baseline(page.baseline) if page.baseline)].compact.join(" ")
   end
 
   def arena_purchases_summary(page)

@@ -32,8 +32,15 @@ RSpec.describe "What the site is for, at the end of a page" do
   end
 
   it "stays away from the pages that say it themselves, help, sell or sign in", :aggregate_failures do
-    %w[/ /fr /alpha-arena /alpha-arena/examples /stock-alerts /pricing /support /about /users/sign_up /users/sign_in].each do |path|
+    %w[/alpha-arena /alpha-arena/examples /stock-alerts /pricing /support /about /users/sign_up /users/sign_in].each do |path|
       expect(pitch_on(path)).to be_nil, path
+    end
+  end
+
+  it "gives way to the closing words of the home page, which has said it all", :aggregate_failures do
+    %w[/ /fr].each do |path|
+      expect(pitch_on(path)).to be_present, path
+      expect(response.parsed_body.at_css("#site-pitch-title")).to be_nil, path
     end
   end
 

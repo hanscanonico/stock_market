@@ -18,8 +18,8 @@ class AssetsController < ApplicationController
   def index
     return redirect_to_full_listing if unknown_category?
 
-    home = helpers.current_page?(root_path)
-    @page = Assets::IndexPage.build(params: index_params, paginate: method(:pagy), home: home)
+    @page = Assets::IndexPage.build(params: index_params, paginate: method(:pagy), short: short_list?,
+                                    home: helpers.current_page?(root_path))
     load_home_page if @page.home?
     ask_for_listed_prices
   end
@@ -52,9 +52,12 @@ class AssetsController < ApplicationController
 
   def load_home_page
     @markets = LiveQuotes::Markets.build
-    @hero = Assets::HomeHero.build unless user_signed_in?
+    @home = Assets::HomePage.build unless user_signed_in?
     @first_steps = current_user&.nothing_set_up?
   end
+
+  # A visitor's home page only opens the list, unless its address asks for more of it.
+  def short_list? = !user_signed_in? && params.values_at(:page, :items).none?
 
   def ask_for_listed_prices
     ask_as_the_page_opens { ask_for_list(*[@markets, @page.list].compact) }
