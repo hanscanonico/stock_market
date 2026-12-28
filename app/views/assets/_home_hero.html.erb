@@ -10,15 +10,6 @@
       <%= render "price_alerts/example", example: hero.alert_example if hero.alert_example %>
     </div>
     <h2 class="home-hero-no-account"><%= t("homepage.hero.no_account") %></h2>
-    <ul class="home-hero-entries">
-      <% home_hero_entries(hero).each do |name, text, path| %>
-        <li>
-          <%= link_to path, class: "home-hero-entry" do %>
-            <span class="home-hero-entry-name"><%= name %></span>
-            <span class="home-hero-entry-text"><%= text %></span>
-          <% end %>
-        </li>
-      <% end %>
-    </ul>
+    <%= render "home_entries", entries: home_hero_entries(hero) %>
   </div>
 </section>

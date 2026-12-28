@@ -53,6 +53,7 @@ class AssetsController < ApplicationController
   def load_home_page
     @markets = LiveQuotes::Markets.build
     @hero = Assets::HomeHero.build unless user_signed_in?
+    @first_steps = current_user&.nothing_set_up?
   end
 
   def ask_for_listed_prices

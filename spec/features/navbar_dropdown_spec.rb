@@ -23,6 +23,21 @@ RSpec.describe "Navbar Dropdown", :js do
     end
   end
 
+  it "leads to the member's own pages, and shows the open one", :aggregate_failures do
+    visit root_path
+    find(".navbar-dropdown-trigger").click
+    within(".navbar-dropdown-menu") do
+      expect(all("a.navbar-dropdown-item").map { |link| [link.text, URI(link[:href]).path] })
+        .to eq([["My watchlist", watchlist_path], ["My alerts", indicator_alerts_path], ["Saved screens", saved_screeners_path],
+                ["My agents", arena_agents_path], ["My backtests", arena_backtests_path], ["Account", edit_user_registration_path]])
+      click_link "Saved screens"
+    end
+
+    expect(page).to have_css("h1", text: "Saved screens")
+    find(".navbar-dropdown-trigger").click
+    expect(all(".navbar-dropdown-item[aria-current=page]").map(&:text)).to eq(["Saved screens"])
+  end
+
   describe "closing the menu" do
     before do
       visit root_path
@@ -56,7 +71,7 @@ RSpec.describe "Navbar Dropdown", :js do
 
     it "gives the focus back to the button from a link of the menu", :aggregate_failures do
       2.times { press(:tab) }
-      expect(page).to have_css(".navbar-dropdown-item:focus", text: I18n.t("nav.account"))
+      expect(page).to have_css(".navbar-dropdown-item:focus", text: "My watchlist")
 
       press(:escape)
       expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)

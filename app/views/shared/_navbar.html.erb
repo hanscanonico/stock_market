@@ -36,6 +36,10 @@
                 </div>
               <% end %>
               <div class="navbar-dropdown-divider"></div>
+              <% member_pages.each do |title, address| %>
+                <%= link_to title, address, class: "navbar-dropdown-item", "aria-current": ("page" if current_page?(address)) %>
+              <% end %>
+              <div class="navbar-dropdown-divider"></div>
               <%= link_to t("nav.account"), edit_user_registration_path, class: "navbar-dropdown-item" %>
               <% if current_user.admin? %>
                 <%= link_to t("nav.admin"), admin_instruments_path, class: "navbar-dropdown-item" %>

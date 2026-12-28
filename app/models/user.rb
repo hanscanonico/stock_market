@@ -74,6 +74,11 @@ class User < ApplicationRecord
 
   def alerts_by_kind = [indicator_alerts, price_alerts]
 
+  def nothing_set_up?
+    !claude_emails? &&
+      [watchlist_items, *alerts_by_kind, saved_screeners, arena_agents, arena_backtests, arena_follows].none?(&:exists?)
+  end
+
   # The date is the last day of trades already sent, or passed when the emails were switched on.
   def claude_emails? = claude_emails_through.present?
 

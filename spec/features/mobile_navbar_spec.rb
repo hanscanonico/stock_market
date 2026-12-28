@@ -9,9 +9,9 @@ RSpec.describe "Mobile navbar", :js do
 
   def emulate_phone(width) = emulate_screen(width, mobile: true)
 
-  def emulate_screen(width, mobile: false)
+  def emulate_screen(width, height: 800, mobile: false)
     page.driver.browser.execute_cdp("Emulation.setDeviceMetricsOverride",
-                                    width: width, height: 800, deviceScaleFactor: 1, mobile: mobile)
+                                    width: width, height: height, deviceScaleFactor: 1, mobile: mobile)
   end
 
   def focused_text = page.evaluate_script("document.activeElement.textContent.trim()")
@@ -173,6 +173,23 @@ RSpec.describe "Mobile navbar", :js do
       find(".navbar-dropdown-trigger").click
       expect(page).to have_link(I18n.t("nav.account"))
       expect(offscreen_navbar_controls).to be_empty
+    end
+  end
+
+  context "with a signed-in user on a phone held sideways" do
+    before do
+      login_as(create(:user, confirmed_at: Time.current), scope: :user)
+      emulate_screen(844, height: 390, mobile: true)
+      visit root_path
+    end
+
+    # The bar stays at the top as the page scrolls: the end of a longer menu would never come into view.
+    it "scrolls the account menu down to its last line" do
+      find(".navbar-dropdown-trigger").click
+      page.execute_script("document.querySelector('.navbar-dropdown-menu').scrollTo(0, 1000)")
+
+      last_line = page.evaluate_script("document.querySelector('.navbar-dropdown-item--danger').getBoundingClientRect().bottom")
+      expect(last_line).to be_between(100, 390)
     end
   end
 

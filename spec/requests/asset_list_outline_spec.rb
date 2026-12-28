@@ -40,7 +40,7 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
     expect(headings("/").first.last).to start_with("Get an email")
     expect(headings("/")).to include(["h2", "The most traded stocks, ETFs and crypto"])
 
-    login_as(create(:user), scope: :user)
+    login_as(create(:watchlist_item).user, scope: :user)
     expect(headings("/")).to include(%w[h1 Assets])
   end
 

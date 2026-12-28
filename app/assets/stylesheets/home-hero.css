@@ -103,3 +103,22 @@
 @media (max-width: 14.5em) {
   .home-hero-entries { grid-template-columns: minmax(0, 1fr); }
 }
+
+.first-steps {
+  background: var(--paper-soft);
+  border-bottom: var(--border-width-1) solid var(--line);
+  padding: var(--space-6) 0 var(--space-4);
+}
+
+.first-steps h1 { margin: 0 0 var(--space-3); }
+.first-steps .home-hero-entries { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 56em) {
+  .first-steps .home-hero-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 30em) {
+  .first-steps { padding-bottom: 0; }
+  .first-steps .home-hero-entries { grid-template-columns: minmax(0, 1fr); }
+  .first-steps li + li { border-top: var(--border-width-1) solid var(--line); }
+}

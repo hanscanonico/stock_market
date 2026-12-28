@@ -175,6 +175,18 @@ RSpec.describe User do
     end
   end
 
+  describe "#nothing_set_up?" do
+    let(:things) do
+      [*%i[watchlist_item indicator_alert price_alert saved_screener arena_backtest].map { |kind| create(kind) },
+       create(:arena_agent, :private_agent), create(:arena_follow, seen_through: Date.new(2025, 4, 30))]
+    end
+
+    it "ends with the first thing of any kind", :aggregate_failures do
+      expect(create(:user)).to be_nothing_set_up
+      expect([create(:user, claude_emails_through: Date.current), *things.map(&:user)].map(&:nothing_set_up?)).to all(be(false))
+    end
+  end
+
   describe "#authenticatable_salt" do
     it "is Devise's own until the first sign-out, so the sessions of before go on" do
       member = build_stubbed(:user)
