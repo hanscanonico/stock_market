@@ -59,7 +59,9 @@ went bust are missing from every past year.
 - The equal split of a category is priced once a week and on the last day, so its line is coarser
   than the others and no drawdown is shown for it. That of a few chosen assets is priced every day
   since 2026-12-28, as the strategy already reads their prices, and its worst drop is shown next to
-  the strategy's: timing often lowers the gain and is defended by the drop.
+  the strategy's. Those who defend timing the market often say that it falls less, even when it
+  earns less, and this answers them. Such a split starts each year on the first day with prices, and
+  that of a category on the first one it is priced on, up to a week later.
 - An agent on chosen assets that stop quoting keeps them at their last price: the exit for stale
   holdings (ADR 0017) needs another asset of the same category in the agent's list to tell a delisting
   from an outage.
