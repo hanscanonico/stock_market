@@ -39,5 +39,5 @@ falls back on another asset, and a fixed mix chooses nothing.
 - The engine agrees with a script written apart from it. Without costs, eight rotations over 12 to 33 years, on all four
   schedules, end within a dollar of it.
 - A list may name an asset that didn't exist on the first day of a test. It joins once it has its months of prices, as
-  with a rulebook, and the page doesn't say so yet.
+  with a rulebook, and the page says which and from when.
 - An AI assistant sets a rotation up through `run_backtest` and `create_arena_agent`.

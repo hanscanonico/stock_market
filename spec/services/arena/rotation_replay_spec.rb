@@ -34,6 +34,13 @@ RSpec.describe "A backtest of a rotation" do
     expect(backtest).to have_attributes(trade_record: nil, random_dates: nil, untouched: [])
   end
 
+  it "keeps the day from which it could compare an asset that is younger than the test" do
+    days = (Date.new(2025, 5, 1)..to).select(&:on_weekday?)
+    seed_asset_values(create(:etf, symbol: "NEW"), days) { |_day, i| { close: 50, volume: 1_000 + i } }
+
+    expect(test_of(symbols: %w[UP DOWN NEW]).late_assets).to eq([%w[NEW 2025-06-02]])
+  end
+
   it "begins again later only in a test of 250 days or more" do
     days = (from..to).select(&:on_weekday?)
 

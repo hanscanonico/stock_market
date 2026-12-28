@@ -145,6 +145,9 @@ module Arena
       { low: low, high: high, days: (starts.last.first.to_date - points.first.first.to_date).to_i }
     end
 
+    # [[symbol, the day the strategy could choose it from]], the day nil for one that it never could.
+    def late_assets = @backtest.late_assets.map { |symbol, day| [symbol, day&.to_date] }
+
     def verdict = lead&.positive? ? :ahead : :behind
 
     # What the strategy made beyond the benchmark, in dollars; nil without one.

@@ -30,6 +30,11 @@ module Arena
         kept + verdict.matches.reject { |asset| held_ids.include?(asset.id) }
       end
 
+      def choosable(assets, market:, on:)
+        states = market.signals(assets, rulebook.buy, on: on)
+        assets.select { |asset| rulebook.tells_buy? { |rule| states[[rule, asset]] } }
+      end
+
       delegate :limit_reached?, :trails?, to: :rulebook
 
       # Until a buy rule stops holding on a day it has a price, or they would buy it back the day after the sale.

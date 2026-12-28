@@ -6,9 +6,14 @@ module ArenaBacktestsHelper
 
   # All of them, in the order of the page.
   def arena_backtest_checks(page)
-    [arena_backtest_verdict(page), arena_even_split_check(page), arena_untouched_check(page),
-     arena_late_starts(page.late_starts), page.benchmark_note, arena_skipped_trades(page),
+    [arena_backtest_verdict(page), *arena_verdict_checks(page), page.benchmark_note, arena_skipped_trades(page),
      arena_random_dates_check(page.random_dates)].compact
+  end
+
+  # Those under the verdict on the page.
+  def arena_verdict_checks(page)
+    [arena_even_split_check(page), arena_untouched_check(page), arena_late_assets(page.late_assets),
+     arena_late_starts(page.late_starts)].compact
   end
 
   def arena_backtest_verdict(page)
@@ -36,6 +41,17 @@ module ArenaBacktestsHelper
       scope: "arena.backtests.untouched",
       value: arena_money(alone.final_value), gap: arena_gap(alone.final_value, page.final_value),
       fall: arena_pct(alone.max_drawdown), own_fall: arena_pct(page.max_drawdown))
+  end
+
+  def arena_late_assets(late)
+    return if late.empty?
+
+    assets = late.map do |symbol, day|
+      next t("arena.backtests.missing_asset", symbol: symbol) unless day
+
+      t("arena.backtests.late_asset", symbol: symbol, date: arena_date(day, format: :long))
+    end
+    t("arena.backtests.late_assets", count: late.size, assets: assets.to_sentence)
   end
 
   # Rules that bought nothing in their first weeks end with the same amount whatever the start.

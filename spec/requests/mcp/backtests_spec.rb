@@ -37,6 +37,13 @@ RSpec.describe "Reading backtests through MCP" do
     expect(verdict).to eq(sentences_on_page(backtest))
   end
 
+  it "says which of its assets the strategy had to do without at first, as the page does", :aggregate_failures do
+    verdict = read(backtest = mix(late_assets: [["NEWER", "2023-05-02"]]))["verdict"]
+
+    expect(verdict[2]).to end_with("NEWER until May 2, 2023.")
+    expect(verdict).to eq(sentences_on_page(backtest))
+  end
+
   it "puts the result next to holding the benchmark and to its own assets split equally, year by year", :aggregate_failures do
     answer = read(mix(closed_trades_count: 5, winning_trades_count: 4, average_win_pct: 21, average_loss_pct: -3))
 

@@ -51,7 +51,7 @@ module Arena
       untouched = @run.untouched&.points.to_a
       untouched = [] if untouched == @run.equity # the mix never had to be brought back
       { even_split: series_json(split&.points.to_a), even_split_size: split&.size, untouched: series_json(untouched),
-        late_starts: series_json(@run.late_starts) }
+        late_starts: series_json(@run.late_starts), late_assets: @run.late_assets }
     end
 
     def series_json(series)

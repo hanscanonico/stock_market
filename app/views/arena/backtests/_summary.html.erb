@@ -2,7 +2,7 @@
 <% if (verdict = arena_backtest_verdict(page)) %>
   <p class="arena-verdict"><%= verdict %></p>
 <% end %>
-<% [arena_even_split_check(page), arena_untouched_check(page), arena_late_starts(page.late_starts)].compact.each do |check| %>
+<% arena_verdict_checks(page).each do |check| %>
   <p class="arena-verdict-check"><%= check %></p>
 <% end %>
 

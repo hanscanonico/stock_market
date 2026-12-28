@@ -22,13 +22,14 @@ module Arena
     def call
       walk = walk_of(@agent)
       beside = comparisons
+      late_assets = Replay::LateAssets.new(agent: @agent, market: @market)
       late_walks = (@late_starts ? late_days : []).index_with { walk_of(@agent) }
       days.each do |day|
-        [walk, *beside.values].each { |pass| pass.visit(day) }
+        [walk, late_assets, *beside.values].each { |pass| pass.visit(day) }
         late_walks.each { |start, late_walk| late_walk.visit(day) if day >= start }
       end
       Replay::Run.new(rounds: walk.rounds, skips: walk.skips, data_through: days.last,
-                      late_starts: late_walks.transform_values(&:final_value), **beside)
+                      late_starts: late_walks.transform_values(&:final_value), late_assets: late_assets.to_a, **beside)
     end
 
     private

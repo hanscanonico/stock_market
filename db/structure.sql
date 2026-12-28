@@ -231,6 +231,7 @@ CREATE TABLE public.arena_backtests (
     random_median_value numeric,
     random_high_value numeric,
     untouched jsonb DEFAULT '[]'::jsonb NOT NULL,
+    late_assets jsonb DEFAULT '[]'::jsonb NOT NULL,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -3616,6 +3617,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228030000'),
 ('20261228012000'),
 ('20261228010500'),
 ('20261228001000'),

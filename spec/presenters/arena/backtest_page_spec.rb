@@ -98,6 +98,13 @@ RSpec.describe Arena::BacktestPage do
     end
   end
 
+  it "reads the days from which the strategy could choose its late assets, one of them never", :aggregate_failures do
+    stored = create(:arena_backtest, :succeeded, late_assets: [["VEU", "2008-03-10"], ["DBC", nil]])
+
+    expect(page_for(stored).late_assets).to eq([["VEU", Date.new(2008, 3, 10)], ["DBC", nil]])
+    expect(page_for(create(:arena_backtest, :succeeded)).late_assets).to be_empty
+  end
+
   describe "a run without rounds" do
     let(:backtest) do
       create(:arena_backtest, :succeeded, horizon: "continuous", starts_on: Date.new(2023, 7, 3), ends_on: Date.new(2025, 6, 30),

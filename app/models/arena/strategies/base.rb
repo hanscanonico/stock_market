@@ -23,9 +23,12 @@ module Arena
       # the others, and sells their holdings whole.
       def scheduled? = false
 
-      # What an asset must have before it can be ranked: bars, and months since its first one.
+      # What the earliest start of a test waits for in an asset: bars, with some to spare, and months since the first.
       def bars_needed = window_rows
       def months_needed = 0
+
+      # Those of +assets+, which all have a price, that it knows enough about to choose from that day.
+      def choosable(assets, **) = assets
 
       # Whether an agent without a round can open one that day.
       def ready_on?(_date) = true
