@@ -66,16 +66,14 @@
   </header>
   <nav class="navbar-nav" id="navbar-links" aria-label="<%= t("nav.menu") %>">
     <div class="navbar-links container">
-      <%= nav_link_to t("nav.assets"), instruments_path, active: request.path == instruments_path || request.path == root_path %>
+      <%= nav_link_to t("nav.assets"), instruments_path, active: assets_section? %>
       <%= nav_link_to t("market_statistics.nav"), market_statistics_path, active: statistics_section? %>
       <%= nav_link_to t("nav.investment_simulation"), investment_simulations_path, active: request.path == investment_simulations_path %>
       <%= nav_link_to t("nav.articles"), articles_path, active: request.path.start_with?(articles_path) %>
       <%= nav_link_to t("nav.alerts"), alerts_nav_path, active: request.path.start_with?(alerts_nav_path), data: { turbo_prefetch: false } %>
       <%= nav_link_to t("nav.screener"), screeners_path, active: request.path.start_with?(screeners_path) %>
       <%= nav_link_to t("nav.alpha_arena"), alpha_arena_path, active: request.path.include?("/alpha-arena") %>
-      <% if user_signed_in? %>
-        <%= nav_link_to t("nav.watchlist"), watchlist_path, active: request.path == watchlist_path %>
-      <% else %>
+      <% unless user_signed_in? %>
         <%= nav_link_to t("nav.pricing"), new_subscription_path, active: request.path == new_subscription_path %>
         <%= link_to t("nav.sign_in"), new_user_session_path, class: "navbar-link navbar-link-on-phones" %>
       <% end %>

@@ -34,7 +34,8 @@
                  categories: Asset::CATEGORIES,
                  selected_category: @page.category,
                  url_helper: ->(category) { list_path(@page, category: category) },
-                 turbo_frame: @page.frame %>
+                 turbo_frame: @page.frame,
+                 watchlist: user_signed_in? %>
       <% if @page.assets.any? %>
         <nav class="list-orders" aria-label="<%= t("assets.index.order.label") %>">
           <% Assets::ListOrder::CHOICES.each do |sort| %>

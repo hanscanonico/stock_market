@@ -6,6 +6,8 @@ module AssetListHelper
   # The column that each order follows, and which way.
   ARIA_SORTS = { "rises" => %w[day descending], "falls" => %w[day ascending], "name" => %w[name ascending] }.freeze
 
+  def assets_section? = [root_path, instruments_path, watchlist_path].include?(request.path)
+
   def list_seo(page)
     { title: list_title(page), description: list_description(page), canonical: list_canonical(page),
       noindex: page.query.present? || page.order.sort.present? }
@@ -44,8 +46,10 @@ module AssetListHelper
 
   def list_path(page, **changes)
     asked = { search: page.query, category: page.category, sort: page.order.sort, **changes }
-    instruments_path(asked.reject { |name, value| name == :category && value == "all" })
+    category_list_path(asked.delete(:category), **asked)
   end
+
+  def category_list_path(category, **) = instruments_path(category: (category unless category == "all"), **)
 
   # The +sort+ nil is the order that comes without asking for one.
   def list_order_link(page, sort)

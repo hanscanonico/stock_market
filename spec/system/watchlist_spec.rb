@@ -17,9 +17,9 @@ RSpec.describe "Watchlist" do
       expect(page).to have_no_css(".watchlist-toggle")
     end
 
-    it "does not see watchlist link in navbar" do
-      visit root_path
-      expect(page).to have_no_link(I18n.t("nav.watchlist"))
+    it "is offered no watchlist beside the categories", :aggregate_failures do
+      visit instruments_path
+      expect(page).to have_css(".category-pill", text: "All").and have_no_link(I18n.t("nav.watchlist"))
     end
 
     it "is redirected to sign-in page for /watchlist" do
@@ -31,9 +31,24 @@ RSpec.describe "Watchlist" do
   describe "signed-in user" do
     before { login_as(user, scope: :user) }
 
-    it "sees watchlist link in navbar" do
-      visit root_path
-      expect(page).to have_link(I18n.t("nav.watchlist"))
+    it "opens the watchlist from the asset list, and a category from the watchlist", :aggregate_failures do
+      create(:watchlist_item, user: user, asset: stock)
+      create(:crypto, symbol: "BTC-USD", name: "Bitcoin")
+      visit instruments_path
+      expect(page).to have_no_css(".navbar-links a[href='#{watchlist_path}']")
+      expect(first(".category-pill").text).to eq("★ Watchlist")
+
+      click_link "Watchlist"
+      expect(page).to have_css("h1", text: "My watchlist").and have_css("tbody tr", count: 1, text: "Apple Inc.")
+      expect(page).to have_css(".category-pill[aria-current=true]", count: 1, text: "Watchlist")
+      expect(page).to have_css(".navbar-links .active", count: 1, text: "Assets")
+
+      click_link "Crypto"
+      expect(page).to have_css("h1", text: "Crypto").and have_css("tbody tr", count: 1, text: "Bitcoin")
+      expect(page).to have_css(".category-pill[aria-current=true]", count: 1, text: "Crypto")
+
+      click_link "All"
+      expect(page).to have_css("tbody tr", count: 2).and have_current_path(instruments_path)
     end
 
     describe "watchlist page" do

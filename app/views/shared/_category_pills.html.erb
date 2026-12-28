@@ -1,4 +1,15 @@
+<%# locals: (categories:, selected_category:, url_helper:, turbo_frame:, watchlist: false) %>
 <div class="category-pills">
+  <% if watchlist %>
+    <%= link_to watchlist_path,
+                id: "category-pill-watchlist",
+                class: "category-pill #{'category-pill-active' if selected_category == 'watchlist'}",
+                aria: { current: ("true" if selected_category == "watchlist") },
+                data: { turbo_frame: "_top" } do %>
+      <span aria-hidden="true">★</span> <%= t("nav.watchlist") %>
+    <% end %>
+  <% end %>
+
   <%= link_to t("categories.all"),
               url_helper.call("all"),
               id: "category-pill-all",
