@@ -2,6 +2,7 @@
 DAX:
   name: DAX
   currency: USD
+  dividends: reinvested # its prices are those of the fund with this symbol
 "^AEX":
   name: AEX Index
   name_fr: AEX
@@ -26,6 +27,7 @@ DAX:
   name: Bovespa Index
   name_fr: Bovespa
   currency: BRL
+  dividends: reinvested
 "^DJI":
   name: Dow Jones Industrial Average
   name_fr: Dow Jones
@@ -42,6 +44,7 @@ DAX:
   name: DAX Performance Index
   name_fr: DAX 40
   currency: EUR
+  dividends: reinvested
 "^GSPC":
   name: S&P 500
   aka: SP500
@@ -88,6 +91,7 @@ DAX:
   name: S&P 500 with dividends reinvested
   name_fr: S&P 500 dividendes réinvestis
   currency: USD
+  dividends: reinvested
 "^STI":
   name: Straits Times Index
   name_fr: Straits Times
@@ -119,6 +123,7 @@ DAX:
 "^XAX":
   name: NYSE AMEX Composite
   currency: USD
+  dividends: unknown
 "^XNG":
   name: NYSE Arca Natural Gas Index
   currency: USD

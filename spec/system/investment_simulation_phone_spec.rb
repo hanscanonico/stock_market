@@ -38,13 +38,17 @@ RSpec.describe "The investment simulator on a phone", :js do
     end
   end
 
-  it "leaves no gap beside the three figures of a single purchase, here or on a computer", :aggregate_failures do
-    [390, 1100].each do |width|
-      emulate_width(width)
-      simulate(frequency: "once")
+  { "monthly" => { 320 => [2, 2], 960 => [4] }, "once" => { 320 => [2, 1], 960 => [3] } }.each do |frequency, layouts|
+    it "puts the #{layouts[960].sum} figures by pairs, and in one row on a computer", :aggregate_failures do
+      layouts.each do |width, rows|
+        emulate_width(width)
+        simulate(frequency: frequency)
 
-      row, last = [find(".key-figures-list"), all(".key-figure", count: 3).last].map(&:rect)
-      expect(last.x + last.width).to be_within(1).of(row.x + row.width), "at #{width}"
+        figures = all(".key-figure", count: rows.sum).map(&:rect).group_by(&:y).values
+        expect(figures.map(&:size)).to eq(rows), "at #{width}"
+        ends = find(".key-figures-list").rect.then { |list| list.x + list.width }
+        expect(figures.map { |row| row.last.x + row.last.width }).to all(be_within(1).of(ends)), "at #{width}"
+      end
     end
   end
 

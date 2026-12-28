@@ -53,11 +53,8 @@
   font-size: var(--font-size-lg);
 }
 
-.simulation-result .key-figures-list {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-}
+/* Up to four in a row, or two by two on a phone. Their padding comes on top. */
+.simulation-result .key-figure { flex-basis: 15%; }
 
 /* By pairs where three would share a line, and leave the fourth alone. */
 @media (min-width: 30em) and (width < 43em) {
@@ -78,8 +75,7 @@
 
 @media (width < 37.5em) {
   .simulation-result { --price-chart-height: 300px; }
-  .simulation-result .key-figures-list { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); }
-  .simulation-result .key-figure:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .simulation-result .key-figure { flex-basis: 30%; }
   .simulation-outcome { font-size: var(--font-size-2xl); }
   .simulation-gain { font-size: var(--font-size-base); }
 }

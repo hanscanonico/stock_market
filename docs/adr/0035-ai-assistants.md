@@ -80,7 +80,8 @@ ChatGPT, accept nothing but a sign-in with OAuth.
 - A new tool goes in `Assistant::Server::TOOLS`. Its description counts in the tokens of every conversation, so it stays
   short.
 - An assistant may see only the names of the tools and the server's instructions before it chooses one. So a name says
-  what the tool answers, and a question whose tool isn't found has a line in `Assistant::Server::INSTRUCTIONS`. Asked what
-  $1,000 invested in the past had become, Claude Haiku found `run_simulation` 0 times out of 4, `simulate_investment`
-  7 times out of 12, and all 12 times once the instructions named it. The others guessed from memory, or searched the web.
+  what the tool answers, and the first lines of `Assistant::Server::INSTRUCTIONS` name every kind of question the tools
+  answer. Asked what $1,000 invested in the past had become, Claude Haiku found `run_simulation` 0 times out of 4,
+  `simulate_investment` 7 times out of 12, and all 12 times once the instructions said that we work it out. The others
+  guessed from memory, or searched the web.
 - The answers go to the company behind the assistant. The privacy page says so.

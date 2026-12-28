@@ -5,9 +5,7 @@ module InvestmentSimulationHelper
   SIMULATION_YEARS = [1, 5, 10, 20].freeze
   OUTCOME_ROWS = %i[invested value gain return].freeze
   DETAIL_ROWS = %i[purchases quantity average_price price].freeze
-  # What a single purchase has in place of the rows of a plan.
-  SINGLE_ROWS = { start: :bought_on, average_price: :price_paid }.freeze
-  MONEY_ROWS = { invested: :total_invested, value: :final_value }.freeze
+  SINGLE_PURCHASE_TITLES = { start: :bought_on, average_price: :price_paid }.freeze
 
   def simulation_period_buttons
     safe_join(SIMULATION_YEARS.map do |years|
@@ -33,7 +31,7 @@ module InvestmentSimulationHelper
   # Each row's title, then its figure for every asset. One asset alone has its outcome above the chart.
   def simulation_rows(sim)
     rows = [(:start if sim.starts_apart?), *(OUTCOME_ROWS if sim.compared?), *DETAIL_ROWS].compact
-    rows = rows.excluding(:purchases).map { |row| SINGLE_ROWS.fetch(row, row) } if sim.once?
+    rows -= [:purchases] if sim.once?
     rows.map { |row| [simulation_row_title(row, sim), sim.sides.map { |side| simulation_figure(row, side) }] }
   end
 
@@ -83,11 +81,8 @@ module InvestmentSimulationHelper
   def simulation_tense(sim) = sim.ended_on ? "past" : "today"
 
   # A plan is told by its months, a single purchase by its day.
-  def simulation_moment(sim, date)
-    return simulation_month(date) unless sim.once? && date
-
-    t("investment_simulations.outcome.day", date: simulation_date(date))
-  end
+  def simulation_moment(sim, date) = sim.once? ? simulation_day(date) : simulation_month(date)
+  def simulation_day(date) = (t("investment_simulations.outcome.day", date: simulation_date(date)) if date)
 
   # "$200 a month", or "$200 or €200 a month" for two currencies.
   def simulation_plan(sim, sides)
@@ -97,6 +92,7 @@ module InvestmentSimulationHelper
   end
 
   def simulation_row_title(row, sim)
+    row = SINGLE_PURCHASE_TITLES.fetch(row, row) if sim.once?
     return t("investment_simulations.figures.#{row}") unless %i[value price].include?(row)
 
     t("investment_simulations.figures.#{row}_#{simulation_tense(sim)}", date: simulation_date(sim.ended_on))
@@ -105,16 +101,20 @@ module InvestmentSimulationHelper
   def simulation_figure(row, side)
     result = side.result
     case row
-    when :start then simulation_month(result[:start_date])
-    when :bought_on then simulation_date(result[:start_date])
-    when *MONEY_ROWS.keys then simulation_money(result[MONEY_ROWS[row]], side.asset)
+    when :start then simulation_start(result)
+    when :invested then simulation_money(result[:total_invested], side.asset)
+    when :value then simulation_money(result[:final_value], side.asset)
     when :gain then simulation_change(result[:gain_loss], simulation_signed_money(result[:gain_loss], side.asset))
     when :return then simulation_change(result[:gain_loss_percent], article_percent(result[:gain_loss_percent]))
     when :purchases then article_number(result[:investment_count], precision: 0)
     when :quantity then simulation_quantity(result[:total_shares])
-    when :average_price, :price_paid then simulation_price(side.asset, result[:average_price])
+    when :average_price then simulation_price(side.asset, result[:average_price])
     when :price then render("investment_simulations/price", side: side)
     end
+  end
+
+  def simulation_start(result)
+    result[:frequency] == :once ? simulation_date(result[:start_date]) : simulation_month(result[:start_date])
   end
 
   def simulation_change(value, text) = tag.span(text, class: change_direction(value))
