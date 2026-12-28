@@ -11,6 +11,11 @@ function fromOurAddress(script) {
   }
 }
 
+// Asked by each tracker before it sends: another tab may have refused since, or Back may have brought this page back.
+function accepted() {
+  return localStorage.getItem("cookie_consent") === "accepted"
+}
+
 export default class extends Controller {
   static targets = ["banner"]
 
@@ -25,11 +30,16 @@ export default class extends Controller {
       this.loadPostHog()
     } else if (choice === "refused") {
       this.#shareChoiceWithServer(choice)
-      this.#stopTrackers()
+      this.#forgetTrackers()
     } else {
       this.#clearChoiceForServer()
       this.reopen()
     }
+  }
+
+  // Another tab has an answer, or Back shows this page as it was before one.
+  catchUp({ key, persisted }) {
+    if (key === "cookie_consent" || persisted) this.connect()
   }
 
   accept() {
@@ -38,9 +48,11 @@ export default class extends Controller {
     this.loadPostHog()
   }
 
+  // Loaded trackers can't be unloaded, and write once more as the page closes. The next page drops what they stored.
   refuse() {
     this.#choose("refused")
-    this.#stopTrackers()
+    if (this.#analyticsRunning()) location.reload()
+    else this.#forgetTrackers()
   }
 
   reopen() {
@@ -52,6 +64,8 @@ export default class extends Controller {
 
     const measurementId = this.bannerTarget.dataset.measurementId
     if (!measurementId) return
+
+    Object.defineProperty(window, `ga-disable-${measurementId}`, { get: () => !accepted() })
 
     const script = document.createElement("script")
     script.async = true
@@ -95,18 +109,14 @@ export default class extends Controller {
     document.cookie = "cookie_consent=; path=/; max-age=0; samesite=lax"
   }
 
-  // Loaded trackers can't be unloaded, and write once more as the page closes: start it over, then drop what they stored.
-  #stopTrackers() {
-    if (this.#analyticsRunning()) location.reload()
-    else this.#forgetTrackers()
-  }
-
   #analyticsRunning() {
     return Boolean(window.__posthogLoaded || document.querySelector('script[src*="googletagmanager"]'))
   }
 
   // Google Analytics sets _ga* on the parent domain; PostHog keeps ph_* in a cookie and in both storages.
-  #forgetTrackers() {
+  async #forgetTrackers() {
+    if (window.__posthogLoaded) (await this.#loadPosthog()).set_config({ disable_persistence: true })
+
     const tracker = /^(_ga|ph_)/
     const parentDomain = location.hostname.split(".").slice(-2).join(".")
     document.cookie.split("; ").map((pair) => pair.split("=")[0]).filter((name) => tracker.test(name)).forEach((name) => {
@@ -138,12 +148,13 @@ export default class extends Controller {
 
     const posthog = await this.#loadPosthog()
     // A Turbo visit during the import reconnects this controller, so a second call gets here too.
-    if (!posthog || window.__posthogLoaded) return
+    if (!posthog || window.__posthogLoaded || !accepted()) return
 
     posthog.init(key, {
       api_host: host,
       person_profiles: "identified_only",
       prepare_external_dependency_script: fromOurAddress,
+      before_send: (event) => (accepted() ? event : null),
       session_recording: {
         maskAllInputs: true,
         maskTextSelector: "*"

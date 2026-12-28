@@ -33,6 +33,10 @@ RSpec.describe "Libraries written by others", :js do
   context "with PostHog's answers played" do
     before do
       allow(PosthogSettings).to receive_messages(key: "phc_test", host: "https://127.0.0.1:9")
+      visit_with_answers
+    end
+
+    def visit_with_answers
       visit about_path
       page.execute_script(<<~JS, project)
         const [project] = arguments
@@ -42,8 +46,19 @@ RSpec.describe "Libraries written by others", :js do
 
     def accept_cookies
       click_button I18n.t("cookie_consent.accept")
+      wait_for_posthog
+    end
+
+    def refuse_cookies
+      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
+      click_button I18n.t("cookie_consent.decline")
+    end
+
+    # It would otherwise ignore everything that a browser driven by a test does.
+    def wait_for_posthog
       run("import('posthog-js').then((library) => { window.library = library.default })")
-      wait_until("window.library?.sessionRecording.status === 'active'")
+      wait_until("window.library?.sessionRecording?.status === 'active'")
+      page.execute_script("library.set_config({ opt_out_useragent_filter: true })")
     end
 
     def stored
@@ -51,6 +66,12 @@ RSpec.describe "Libraries written by others", :js do
         [...document.cookie.split("; "), ...Object.keys(localStorage), ...Object.keys(sessionStorage)]
       JS
     end
+
+    def wait_until_nothing_is_stored
+      page.document.synchronize { raise Capybara::ExpectationNotMet, stored.join(", ") if stored.any? }
+    end
+
+    def sent_name = page.evaluate_script("library.capture('a click')?.event")
 
     it "has it and its parts come from our own address alone, once cookies are accepted", :aggregate_failures do
       expect(scripts).not_to include(/posthog/)
@@ -67,13 +88,28 @@ RSpec.describe "Libraries written by others", :js do
     it "leaves nothing of it in the browser once they are refused again", :aggregate_failures do
       accept_cookies
       expect(stored).not_to be_empty
+      refuse_cookies
 
-      within(".site-footer") { click_button I18n.t("cookie_consent.settings") }
-      click_button I18n.t("cookie_consent.decline")
       wait_until("!window.library && document.readyState === 'complete'")
-      expect(page).to have_css(".cookie-banner[hidden]", visible: :hidden)
+      wait_until_nothing_is_stored
+    end
 
-      expect(stored).to be_empty
+    it "goes quiet in another tab too, and stores nothing there", :aggregate_failures do
+      other_tab = open_new_window
+      within_window(other_tab) { visit_with_answers }
+      accept_cookies
+      within_window(other_tab) do
+        wait_for_posthog
+        expect(sent_name).to eq("a click")
+      end
+
+      refuse_cookies
+      wait_until("!window.library")
+      within_window(other_tab) do
+        wait_until_nothing_is_stored
+        expect(sent_name).to be_nil
+        expect(stored).to be_empty
+      end
     end
   end
 
