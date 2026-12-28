@@ -68,6 +68,8 @@
 
 <p>Les actions ont battu les obligations sur ces années : les alléger a donc coûté du rendement. Le risque plus faible, lui, a mis du temps à se voir. Pour les départs de 2005 à 2008, la version rééquilibrée a davantage baissé pendant la crise de 2008-2009 : elle avait racheté des actions fin 2008, avant leur creux de mars 2009. Rééquilibrer empêche les actions de prendre toute la place après des années de hausse, mais n'amortit pas chaque baisse.</p>
 
+<p>Pour une autre répartition, <%= link_to "testez la vôtre", new_arena_backtest_path(strategy_key: "fixed_mix") %> : choisissez les actifs, leurs pourcentages et le rythme du rééquilibrage. Nous avons aussi testé <%= link_to "les portefeuilles classiques", arena_portfolios_path %>, du 60/40 au portefeuille permanent, chacun à côté de la même répartition jamais rééquilibrée.</p>
+
 <h2>Rééquilibrer après un krach : acheter quand c'est le plus dur</h2>
 
 <p>La dérive joue aussi dans l'autre sens. Repartons de 60 000 € d'actions et 40 000 € d'obligations. Les actions chutent de 30 % et les obligations gagnent 5 % : vous détenez 42 000 € de chaque, soit un 50/50 de 84 000 €. Rééquilibrer revient à vendre 8 400 € d'obligations pour acheter 8 400 € d'actions, afin de revenir à 50 400 € et 33 600 €.</p>

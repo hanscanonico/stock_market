@@ -5,7 +5,7 @@ module Arena
   class ExamplePage
     attr_reader :example, :result
 
-    delegate :template, :symbol, to: :example
+    delegate :template, :symbol, :form_params, to: :example
     delegate :pitch, :slug, to: :template
 
     def self.build(slug:, asset: nil, viewer: nil)
@@ -48,10 +48,6 @@ module Arena
     def compared? = symbol.present? && SingleAssetResults.build(symbols: [symbol]).compared.any?
 
     def beat_holding? = result.lead&.positive?
-
-    def form_params
-      { template: template.key, config: ({ symbols: [symbol] } if symbol) }.compact
-    end
 
     # The same rules on each single asset.
     def singles

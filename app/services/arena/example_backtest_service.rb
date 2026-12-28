@@ -26,9 +26,10 @@ module Arena
     private
 
     def proposed_backtest
-      form = BacktestForm.build(params: { template: @example.template.key, config: @example.config }, viewer: nil)
+      asked = @example.form_params
+      form = BacktestForm.build(params: asked, viewer: nil)
       params = { strategy_key: form.selected_strategy_key, config: @example.config, horizon: form.selected_horizon,
-                 starts_on: form.starts_on, ends_on: form.ends_on }
+                 starts_on: asked.fetch(:starts_on, form.starts_on), ends_on: form.ends_on }
       proposed = BacktestCreationService.call(user: User.new, params: params)
       return proposed if proposed.errors.empty?
 

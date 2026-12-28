@@ -8,7 +8,7 @@ module Arena
     limits_concurrency key: "arena_backtests", group: "Arena::BacktestJob", duration: 2.hours
 
     def perform(key, symbol = nil)
-      example = Example.find(key, symbol)
+      example = Example.find(key, symbol) || ClassicPortfolio.find(key)
       ExampleBacktestService.call(example: example) if example&.due?
     end
   end

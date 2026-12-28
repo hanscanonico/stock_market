@@ -1,0 +1,93 @@
+en:
+  arena:
+    portfolios:
+      nav: "Classic portfolios"
+      headline: "Do classic portfolios beat the S&P 500?"
+      month: "%B %Y"
+      winners:
+        zero: "None of these %{total} well-known portfolios has made more than the S&P 500 since %{since}."
+        one: "One of these %{total} well-known portfolios has made more than the S&P 500 since %{since}."
+        other: "%{count} of these %{total} well-known portfolios have made more than the S&P 500 since %{since}."
+      calmer:
+        zero: "None of them had a smaller worst drop."
+        one: "One of them had a smaller worst drop."
+        other: "%{count} of them had a smaller worst drop."
+      all_calmer: "All of them had a smaller worst drop."
+      best: "%{portfolio} made the most: %{stake} became %{value}, against %{market} in the S&P 500."
+      calmest: "%{portfolio} fell the least from a high: %{drop}, against %{market}."
+      lead: "Each one started with %{stake} on %{from}, bought its funds at their real prices, paid trading costs and went back to its percentages at the start of every year. Prices run up to %{to}."
+      ranking: "The portfolios next to the S&P 500"
+      portfolio: "Portfolio"
+      market: "S&P 500 (SPY)"
+      in_year: "In %{year}"
+      note: "Per year: the average yearly return, compounded. Worst drop: the deepest fall from an earlier high. %{years} were the two worst full years of the S&P 500 since the start."
+      chart_note: "The portfolio that made the most, the one that fell the least and the S&P 500."
+      back: "← All the classic portfolios"
+      title: "%{portfolio}, tested on real prices"
+      part: "%{percent}%\_%{kind}"
+      holds: "It holds %{parts}."
+      schedule: "It goes back to these percentages on the first trading day of each year."
+      others: "Other classic portfolios"
+      see_all: "All the classic portfolios"
+      offer:
+        heading: "Test a mix of your own"
+        own: "Choose the assets and how much of the money each one gets, and see what it would have made."
+        test: "Test a mix"
+        change: "Change the funds, the percentages, the start date or how often it rebalances, and see what it would have made."
+        button: "Change this portfolio"
+      llms_txt:
+        title: "Do classic portfolios beat the S&P 500?"
+        description: "The 60/40, 90/10, three-fund, permanent, golden butterfly, all-weather, Ivy and Swensen portfolios on real fund prices since June 2007, rebalanced every year: final amount, return per year, worst drop and worst years, next to the S&P 500."
+      seo:
+        title: "Classic Portfolios vs the S&P 500, Tested Since 2007"
+        detail: "Return per year, worst drop and worst years of the 60/40, permanent, all-weather and other portfolios."
+        portfolio_title: "%{name}: backtest, %{from}-%{to}"
+      funds:
+        bil: "Treasury bills"
+        bnd: "US bonds"
+        dbc: "commodities"
+        efa: "stocks of other developed countries"
+        gld: "gold"
+        ief: "medium-term Treasuries"
+        shy: "short-term Treasuries"
+        spy: "S&P 500"
+        tip: "inflation-protected Treasuries"
+        tlt: "long-term Treasuries"
+        vbr: "small US value stocks"
+        veu: "stocks outside the US"
+        vnq: "US real estate"
+        vti: "US stocks"
+        vwo: "emerging-market stocks"
+      all:
+        sixty_forty:
+          name: "60/40 portfolio"
+          in_text: "the 60/40 portfolio"
+          idea: "The usual balanced portfolio: stocks to grow, bonds to soften the falls."
+        ninety_ten:
+          name: "90/10 portfolio"
+          in_text: "the 90/10 portfolio"
+          idea: "Warren Buffett's instructions for the money left to his wife, from his 2013 letter to shareholders: 90% in a very low-cost S&P 500 fund and 10% in short-term government bonds."
+        three_fund:
+          name: "Three-fund portfolio"
+          in_text: "the three-fund portfolio"
+          idea: "The whole stock market, at home and abroad, and bonds, in three cheap funds. The Bogleheads, who follow the ideas of Vanguard's founder John Bogle, made it popular. The split is up to each investor: this one has 80% in stocks, a fifth of them foreign."
+        permanent:
+          name: "Permanent portfolio"
+          in_text: "the permanent portfolio"
+          idea: "Harry Browne's four equal parts, one for each kind of economy: stocks for growth, long-term bonds for falling prices, gold for inflation and cash for recessions."
+        golden_butterfly:
+          name: "Golden butterfly portfolio"
+          in_text: "the golden butterfly portfolio"
+          idea: "The permanent portfolio with a fifth part, small US value stocks, to lean it towards growth. The site Portfolio Charts proposed it in 2015."
+        all_weather:
+          name: "All-weather portfolio"
+          in_text: "the all-weather portfolio"
+          idea: "The simple version of his firm's approach that Ray Dalio gave Tony Robbins for the book “Money: Master the Game”. More than half is in bonds, which swing less than stocks, so that no single part decides the result."
+        ivy:
+          name: "Ivy portfolio"
+          in_text: "the Ivy portfolio"
+          idea: "Five equal parts, after the way the endowments of Harvard and Yale invest. It comes from the book “The Ivy Portfolio” by Meb Faber and Eric Richardson."
+        swensen:
+          name: "Swensen portfolio"
+          in_text: "the Swensen portfolio"
+          idea: "What David Swensen, who ran Yale's endowment, proposed to individual investors in his book “Unconventional Success”. He didn't say how long the Treasuries should run: this test holds medium-term ones."

@@ -1,0 +1,93 @@
+fr:
+  arena:
+    portfolios:
+      nav: "Portefeuilles classiques"
+      headline: "Les portefeuilles classiques battent-ils le S&P 500\_?"
+      month: "%B %Y"
+      winners:
+        zero: "Aucun de ces %{total} portefeuilles connus n'a fait mieux que le S&P 500 depuis %{since}."
+        one: "Un seul de ces %{total} portefeuilles connus a fait mieux que le S&P 500 depuis %{since}."
+        other: "%{count} de ces %{total} portefeuilles connus ont fait mieux que le S&P 500 depuis %{since}."
+      calmer:
+        zero: "Aucun n'a perdu moins que lui dans sa pire baisse."
+        one: "Un seul a perdu moins que lui dans sa pire baisse."
+        other: "%{count} ont perdu moins que lui dans leur pire baisse."
+      all_calmer: "Tous ont perdu moins que lui dans leur pire baisse."
+      best: "%{portfolio} a rapporté le plus\_: %{stake} sont devenus %{value}, contre %{market} avec le S&P 500."
+      calmest: "%{portfolio} a le moins baissé depuis un sommet\_: %{drop}, contre %{market}."
+      lead: "Chacun est parti de %{stake} le %{from}, a acheté ses fonds à leurs vrais prix, a payé des frais de transaction et est revenu à ses pourcentages au début de chaque année. Les prix vont jusqu'au %{to}."
+      ranking: "Les portefeuilles face au S&P 500"
+      portfolio: "Portefeuille"
+      market: "S&P 500 (SPY)"
+      in_year: "En %{year}"
+      note: "Par an\_: le rendement annuel moyen, composé. Plus forte baisse\_: la plus profonde depuis un sommet. %{years} sont les deux pires années complètes du S&P 500 depuis le départ."
+      chart_note: "Le portefeuille qui a rapporté le plus, celui qui a le moins baissé et le S&P 500."
+      back: "← Tous les portefeuilles classiques"
+      title: "%{portfolio}, testé sur de vrais prix"
+      part: "%{percent}\_%\_%{kind}"
+      holds: "Il détient %{parts}."
+      schedule: "Il revient à ces pourcentages le premier jour de bourse de chaque année."
+      others: "Les autres portefeuilles classiques"
+      see_all: "Tous les portefeuilles classiques"
+      offer:
+        heading: "Tester votre propre répartition"
+        own: "Choisissez les actifs et la part de l'argent que chacun reçoit, et voyez ce qu'elle aurait donné."
+        test: "Tester une répartition"
+        change: "Changez les fonds, les pourcentages, la date de départ ou le rythme du rééquilibrage, et voyez ce que cela aurait donné."
+        button: "Modifier ce portefeuille"
+      llms_txt:
+        title: "Les portefeuilles classiques battent-ils le S&P 500\_?"
+        description: "Les portefeuilles 60/40, 90/10, à trois fonds, permanent, golden butterfly, «\_toutes saisons\_», Ivy et Swensen sur de vrais prix de fonds depuis juin 2007, rééquilibrés chaque année\_: montant final, rendement annuel, plus forte baisse et pires années, face au S&P 500."
+      seo:
+        title: "Portefeuilles classiques face au S&P 500 depuis 2007"
+        detail: "Rendement annuel, plus forte baisse et pires années des portefeuilles 60/40, permanent, «\_toutes saisons\_» et autres."
+        portfolio_title: "%{name}\_: backtest, %{from}-%{to}"
+      funds:
+        bil: "de bons du Trésor américain"
+        bnd: "d'obligations américaines"
+        dbc: "de matières premières"
+        efa: "d'actions des autres pays développés"
+        gld: "d'or"
+        ief: "d'obligations d'État américaines à moyen terme"
+        shy: "d'obligations d'État américaines à court terme"
+        spy: "de S&P 500"
+        tip: "d'obligations d'État américaines indexées sur l'inflation"
+        tlt: "d'obligations d'État américaines à long terme"
+        vbr: "de petites actions américaines décotées"
+        veu: "d'actions hors États-Unis"
+        vnq: "d'immobilier américain"
+        vti: "d'actions américaines"
+        vwo: "d'actions de pays émergents"
+      all:
+        sixty_forty:
+          name: "Portefeuille 60/40"
+          in_text: "le portefeuille 60/40"
+          idea: "Le portefeuille équilibré habituel\_: des actions pour la croissance, des obligations pour amortir les baisses."
+        ninety_ten:
+          name: "Portefeuille 90/10"
+          in_text: "le portefeuille 90/10"
+          idea: "Les instructions de Warren Buffett pour l'argent légué à sa femme, dans sa lettre aux actionnaires de 2013\_: 90\_% dans un fonds S&P 500 à frais très bas et 10\_% en obligations d'État à court terme."
+        three_fund:
+          name: "Portefeuille à trois fonds"
+          in_text: "le portefeuille à trois fonds"
+          idea: "Toute la bourse, américaine et étrangère, et des obligations, en trois fonds peu coûteux. Les Bogleheads, qui suivent les idées de John Bogle, le fondateur de Vanguard, l'ont rendu populaire. Chacun choisit sa répartition\_: celle-ci compte 80\_% d'actions, dont un cinquième d'étrangères."
+        permanent:
+          name: "Portefeuille permanent"
+          in_text: "le portefeuille permanent"
+          idea: "Les quatre parts égales de Harry Browne, une par type d'économie\_: les actions pour la croissance, les obligations à long terme pour la baisse des prix, l'or pour l'inflation et les liquidités pour les récessions."
+        golden_butterfly:
+          name: "Portefeuille golden butterfly"
+          in_text: "le portefeuille golden butterfly"
+          idea: "Le portefeuille permanent avec une cinquième part, de petites actions américaines décotées, pour le tourner davantage vers la croissance. Le site Portfolio Charts l'a proposé en 2015."
+        all_weather:
+          name: "Portefeuille «\_toutes saisons\_»"
+          in_text: "le portefeuille «\_toutes saisons\_»"
+          idea: "La version simple de l'approche de sa société que Ray Dalio a donnée à Tony Robbins pour le livre «\_Money: Master the Game\_». Plus de la moitié est en obligations, qui bougent moins que les actions, pour qu'aucune part ne décide seule du résultat."
+        ivy:
+          name: "Portefeuille Ivy"
+          in_text: "le portefeuille Ivy"
+          idea: "Cinq parts égales, inspirées de la façon dont les fonds de dotation de Harvard et de Yale investissent. Il vient du livre «\_The Ivy Portfolio\_» de Meb Faber et Eric Richardson."
+        swensen:
+          name: "Portefeuille Swensen"
+          in_text: "le portefeuille Swensen"
+          idea: "Ce que David Swensen, qui dirigeait le fonds de dotation de Yale, proposait aux particuliers dans son livre «\_Unconventional Success\_». Il ne précisait pas la durée des obligations d'État\_: ce test en prend à moyen terme."
