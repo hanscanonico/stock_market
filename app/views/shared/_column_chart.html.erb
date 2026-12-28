@@ -1,11 +1,11 @@
-<%# locals: (chart:, title:, label:, series:, names:, short_names:) %>
+<%# locals: (chart:, title:, label:, series:, rows:, short_names:) %>
 <%= render layout: "shared/small_chart", locals: {
       kind: "column-chart", style: "--columns: #{chart.columns.size}", title: title, label: label, keys: series,
       levels: chart_levels(chart) { article_percent(it, precision: chart.precision) }, names: column_chart_names(chart, short_names),
-      readings: column_chart_readings(chart, names: names, series: series)
+      readings: column_chart_readings(chart, series: series, rows: rows)
     } do %>
   <% chart.columns.each do |column| %>
-    <rect class="is-<%= change_direction(column.value) %>" x="<%= column.left %>" y="<%= column.top %>" width="<%= chart.column_width %>" height="<%= column.height %>" />
+    <rect class="is-<%= change_direction(column.value.to_f) %>" x="<%= column.left %>" y="<%= column.top %>" width="<%= chart.column_width %>" height="<%= column.height %>" />
   <% end %>
   <path class="column-chart-edges" d="<%= chart.marks %>" />
   <path class="column-chart-marks" d="<%= chart.marks %>" />

@@ -48,6 +48,7 @@ RSpec.describe "Worst fall of each year" do
 
       expect(summaries.first.first).to start_with("In 2026, up to Mar 4, 2026, the worst fall is −0.01%, from Jan 2 to Jan 5.")
       expect(rows("S&P 500: worst fall and change of each year").first).to eq("2026* | −0.01% Jan 2 – Jan 5 | +11.0%")
+      expect(small_chart[:readings]).to eq(["2026* · year's change +11.0% · worst fall within the year −0.01%"])
     end
 
     it "opens from the list of statistics on the CAC 40 in French, for a year without any fall yet", :aggregate_failures do
@@ -100,7 +101,7 @@ RSpec.describe "Worst fall of each year" do
     expect(page).to have_css(".chart-reading", text: "2010 · year's change +50.0% · worst fall within the year −10.0%")
   end
 
-  context "on a 320 px screen", :js do
+  context "on a phone", :js do
     before { accept_cookie_consent }
     after { clear_emulated_width }
 
@@ -114,14 +115,16 @@ RSpec.describe "Worst fall of each year" do
       expect(page.evaluate_script(wide)).to eq(0)
     end
 
-    it "names every other decade of a long history to a reader of larger text", :aggregate_failures do
-      seed("^GSPC", **(1957..2026).index_with { |_year| [100, 120] })
-      emulate_width(320)
+    it "names fewer decades of a long history to a reader of larger text", :aggregate_failures do
+      seed("^GSPC", **(1967..2026).index_with { |_year| [100, 120] })
+      emulate_width(390)
       visit "/intra-year-declines"
-      expect(find(".small-chart-names").text.split).to eq(%w[1960 1970 1980 1990 2000 2010 2020])
+      names = { "100%" => %w[1970 1980 1990 2000 2010 2020], "125%" => %w[1970 1990 2010], "200%" => %w[1970 2020] }
 
-      page.execute_script("document.documentElement.style.fontSize = '125%'")
-      expect(find(".small-chart-names").text.split).to eq(%w[1960 1980 2000 2020])
+      names.each do |size, decades|
+        page.execute_script("document.documentElement.style.fontSize = arguments[0]", size)
+        expect(find(".small-chart-names").text.split).to eq(decades), size
+      end
     end
   end
 end

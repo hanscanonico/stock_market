@@ -44,6 +44,13 @@ RSpec.describe "Returns by weekday" do
       expect(first("h2").text).to eq("S&P 500")
       expect(page).to have_text("Since 1957, its best day on average is Tuesday (+1.00%) and its worst is Monday (−5.00%).")
       expect(page).to have_text("Sessions from Mar 4, 1957 to Mar 11, 1957.")
+      expect(small_chart).to eq(
+        label: "S&P 500: average change of each weekday, over the whole history and over the last 10 years",
+        legend: ["since 1957", "last 10 years"], scale: %w[−4% −2% 0%], names: %w[Mon Tue Wed Thu Fri],
+        readings: ["Monday · since 1957 −5.00% · last 10 years −5.00%", "Tuesday · since 1957 +1.00% · last 10 years +1.00%",
+                   "Wednesday · since 1957 0.00% · last 10 years 0.00%", "Thursday · since 1957 0.00% · last 10 years 0.00%",
+                   "Friday · since 1957 0.00% · last 10 years 0.00%"]
+      )
     end
   end
 
@@ -61,6 +68,11 @@ RSpec.describe "Returns by weekday" do
                                 "Over the last 10 years, the best is Tuesday (+5.00%) and the worst is Wednesday (−4.76%).")
       expect(page).to have_css("strong", text: "Since 2014, the averages of the best and the worst weekday are about 7.38% apart. " \
                                                "On any one day, the index moves by 0.17% on average, up or down.")
+      expect(small_chart).to include(
+        readings: ["Monday · since 2014 +5.00% · last 10 years 0.00%", "Tuesday · since 2014 −2.05% · last 10 years +5.00%",
+                   "Wednesday · since 2014 −2.38% · last 10 years −4.76%", "Thursday · since 2014 0.00% · last 10 years 0.00%",
+                   "Friday · since 2014 0.00% · last 10 years 0.00%"]
+      )
     end
   end
 

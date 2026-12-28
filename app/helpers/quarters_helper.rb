@@ -11,6 +11,16 @@ module QuartersHelper
     facts
   end
 
+  def quarters_chart_words(index)
+    rows = index.chart.values.map do |number, averages|
+      [t("quarters.short_name", number: number), *averages.map { article_percent(it) }]
+    end
+    { title: t("quarters.chart.title"), label: t("quarters.chart.label", name: index.name),
+      series: [t("quarters.chart.all_years", year: index.complete.first.year),
+               t("quarters.chart.recent_years", count: Quarters::IndexPage::RECENT_YEARS)],
+      rows: rows, short_names: rows.map(&:first) }
+  end
+
   def quarter_so_far_text(so_far)
     t("quarters.latest_html", name: quarter_and_year(so_far.date), **so_far_texts(so_far))
   end

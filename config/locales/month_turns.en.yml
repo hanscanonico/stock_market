@@ -22,6 +22,12 @@ en:
     years:
       title: "%{index} year by year"
       note: "What each group of sessions made over the year, end to end, up to the end of %{month}. On average, a session around the turn did better than another one in %{ahead} of %{total} years."
+    chart:
+      title: "Average change of a session, by decade"
+      label: "%{name}: average change of a session around the turn of the month and of any other session, by decade"
+      turns: "turn of the month"
+      others: "other sessions"
+      decade: "%{decade}s"
     columns:
       period: "Years"
       year: "Year"

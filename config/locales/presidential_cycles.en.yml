@@ -24,6 +24,11 @@ en:
       "3": "3rd year"
       "4": "4th year, election"
       any: "Any year"
+    chart:
+      title: "Average change of each year of the term"
+      label: "S&P 500: average change of each year of the term, since 1929 and over the last 10 terms"
+      recent_terms: "last %{count} terms"
+      years: ["1st", "2nd", "3rd", "4th"]
     columns:
       position: "Year of the term"
       rises: "Years up"

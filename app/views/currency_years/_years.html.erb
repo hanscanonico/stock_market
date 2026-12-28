@@ -8,14 +8,15 @@
   <%= t("currency_years.widest_gap", year: gap.year, in: inside,
                                      converted: article_percent(gap.converted), dollars: article_percent(gap.dollars)) %>
 </p>
-<div class="article-table-wrap mt-4">
-  <table class="article-table">
+<%= render "shared/column_chart", chart: page.chart, **currency_years_chart_words(page) %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("currency_years.table", in: inside) %>">
+  <table class="period-table period-table-compact">
     <thead>
       <tr>
         <th scope="col"><%= t("articles.data.euro_returns.year") %></th>
-        <th scope="col"><%= inside.upcase_first %></th>
-        <th scope="col"><%= t("currency_years.columns.dollars") %></th>
-        <th scope="col"><%= t("currency_years.columns.exchange") %></th>
+        <% [inside.upcase_first, t("currency_years.columns.dollars"), t("currency_years.columns.exchange")].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= column %></span></th>
+        <% end %>
       </tr>
     </thead>
     <tbody>
@@ -23,7 +24,7 @@
         <tr>
           <th scope="row"><%= year.year %></th>
           <% [year.converted, year.dollars, year.exchange].each do |change| %>
-            <td><span class="article-figure <%= article_change_class(change) %>"><%= article_percent(change) %></span></td>
+            <td class="<%= article_change_class(change) %>"><%= article_percent(change) %></td>
           <% end %>
         </tr>
       <% end %>

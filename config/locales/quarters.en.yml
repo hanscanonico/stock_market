@@ -20,9 +20,15 @@ en:
     rises: "Since %{year}, the index has risen in %{share} of complete quarters."
     averages: "The %{highest} quarter has the highest average (%{high}), and the %{lowest} the lowest (%{low})."
     extremes: "Best quarter: %{best} (%{best_change}). Worst: %{worst} (%{worst_change})."
+    recent_averages: "Under each average, that of the last %{count} years."
     seasons_table: "%{name}: rises, average, best and worst of each quarter"
     years_title: "Every quarter since %{year}, in %"
     years_table: "%{name}: change of each quarter and year, in %"
+    chart:
+      title: "Average change of each quarter"
+      label: "%{name}: average change of each quarter, over all years and over the last 20"
+      all_years: "since %{year}"
+      recent_years: "last %{count} years"
     columns:
       quarter: "Quarter"
       rises: "Rises"

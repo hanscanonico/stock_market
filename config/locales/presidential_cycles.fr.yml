@@ -24,6 +24,11 @@ fr:
       "3": "3e année"
       "4": "4e année, élection"
       any: "N'importe quelle année"
+    chart:
+      title: "Variation moyenne de chaque année du mandat"
+      label: "S&P 500 : variation moyenne de chaque année du mandat, depuis 1929 et sur les 10 derniers mandats"
+      recent_terms: "%{count} derniers mandats"
+      years: ["1re", "2e", "3e", "4e"]
     columns:
       position: "Année du mandat"
       rises: "En hausse"

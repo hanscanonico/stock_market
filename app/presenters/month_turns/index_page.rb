@@ -10,6 +10,7 @@ module MonthTurns
 
       def first_year = result.years.first.label
       def years = result.years.reverse
+      def chart = Charts::Columns.new(decades.to_h { [it.label, [it.turns.average, it.others.average]] })
       # Counted per session: over a falling year, a few sessions lose less than many.
       def years_ahead = result.years.count { |year| year.turns.average > year.others.average }
 

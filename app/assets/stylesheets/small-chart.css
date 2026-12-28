@@ -85,19 +85,33 @@
   white-space: nowrap;
 }
 
+/* Centered on its place, or as near as it gets without leaving the chart. */
 .small-chart-names span {
   position: absolute;
-  left: var(--across);
-  transform: translateX(-50%);
+  left: calc(var(--across) * 1%);
+  transform: translateX(min(-50%, (100 - var(--across)) * 1cqw - 100%));
 }
 
-/* Twelve months need more room than a phone has, and the years more than larger text leaves. */
+/* Twelve months need more room than a phone has, and a list of years more than larger text leaves: one name in three,
+   one in two, then the first and the last. */
 @container (width < 34em) {
   .small-chart-names:has(> :nth-child(12):last-child) > :not(:nth-child(3n + 1)) { visibility: hidden; }
 }
 
-@container (width < 20em) {
-  .small-chart-names:not(:has(> :nth-child(12))) > :nth-child(even) { visibility: hidden; }
+@container (14em <= width < 28em) {
+  .small-chart-names:has(> :nth-child(8)):not(:has(> :nth-child(12))) > :nth-child(even) { visibility: hidden; }
+}
+
+@container (14em <= width < 22em) {
+  .small-chart-names:has(> :nth-child(6)):not(:has(> :nth-child(12))) > :nth-child(even) { visibility: hidden; }
+}
+
+@container (10em <= width < 17em) {
+  .small-chart-names:not(:has(> :nth-child(6))) > :nth-child(even) { visibility: hidden; }
+}
+
+@container (width < 14em) {
+  .small-chart-names:has(> :nth-child(6)):not(:has(> :nth-child(12))) > :not(:first-child, :last-child) { visibility: hidden; }
 }
 
 @container (width < 10em) {

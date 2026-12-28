@@ -38,6 +38,17 @@ RSpec.describe "Returns by month" do
       expect(rows.last(3)).to eq(["2020–2021 | +2.0% | 0.0%", "Winters up | 100% | 0%", "Average change | +2.0% | 0.0%"])
     end
 
+    # Each January loses 11% in 2001, then gains 10%.
+    it "sets the last 20 years beside all of them" do
+      Asset.destroy_all
+      closes = (2001..2021).reduce([100.0]) { |all, year| all + ([all.last * (year == 2001 ? 0.89 : 1.1)] * 12) }
+      month_ends = closes.each_index.map { |i| (Date.new(2000, 12, 1) >> i).end_of_month }
+      seed_asset_values(create(:index, symbol: "^GSPC"), month_ends) { |_date, i| { open: closes[i], close: closes[i] } }
+      visit "/returns-by-month"
+
+      expect(small_chart[:readings].first).to eq("January · all years +9.0% · last 20 years +10.0%")
+    end
+
     it "puts the CAC 40 first in French, and opens from its guide", :aggregate_failures do
       visit "/fr/articles/performance-cac-40-historique"
       click_link "le CAC 40 et le S&P 500 mois par mois"

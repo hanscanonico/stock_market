@@ -17,6 +17,12 @@ fr:
     names: [~, lundi, mardi, mercredi, jeudi, vendredi]
     all_days: "Ensemble"
     rises: "Sous chaque moyenne, la part des séances en hausse."
+    short_names: [~, lun., mar., mer., jeu., ven.]
+    chart:
+      title: "Variation moyenne de chaque jour de la semaine"
+      label: "%{name} : variation moyenne de chaque jour de la semaine, sur tout l'historique et sur les 10 dernières années"
+      history: "depuis %{year}"
+      latest: "%{count} dernières années"
     columns:
       day: "Jour"
       history: "Depuis"

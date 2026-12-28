@@ -8,6 +8,11 @@ module Weekdays
       def history = windows.first
       def latest = windows.last
 
+      def chart
+        weekdays = Assets::WeekdaysService::WEEKDAYS
+        Charts::Columns.new(weekdays.index_with { |weekday| [history.average(weekday), latest.average(weekday)] })
+      end
+
       def summaries(weekday) = windows.map { |window| window.weekdays.fetch(weekday) }
       def all_days = windows.map(&:all_days)
     end
