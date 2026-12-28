@@ -196,6 +196,9 @@ many requests could get the server refused.
 - **A page that gets no more answers says so.** Without a network, or after two failed requests in a row, "Live" and
   "Delayed" become "Not updating" until the next answer. One failure alone is usually a deploy: the page asks again
   after ten seconds. Only the newest request counts, so an older answer can't bring "Live" back.
+- **An answer leaves the focus where it is.** It morphs what can hold it, a link or a button, and replaces only what
+  can't. The page adds the streams itself, as `Turbo.renderStreamMessage` puts the focus back where it was a frame
+  before, even on a field that the visitor has just left.
 - **No switch.** The Flipper feature `live_quotes` could take it off every page until 2026-12-27. It was never needed:
   a refusal by the source pauses the requests by itself, and pages go back to the closes. Taking it off now needs a deploy.
 
