@@ -14,13 +14,13 @@ RSpec.describe Arena::StrategyRegistry do
     { build_stubbed(:asset, symbol: "WAVE") => bars }
   end
 
-  it "registers twelve house strategies, the users' own rules and what their assistants pick" do
+  it "registers twelve house strategies, and three whose trades come from their owners" do
     expect(described_class.house_keys.size).to eq(12)
-    expect(described_class.keys - described_class.house_keys).to eq(%w[custom_rules assistant_picks])
+    expect(described_class.keys - described_class.house_keys).to eq(%w[custom_rules fixed_mix assistant_picks])
   end
 
   it "names what users bring in the visitor's language, and every other strategy", :aggregate_failures do
-    expect(%w[custom_rules assistant_picks].map { |key| described_class.label_for(key) }).to eq(["Custom rules", "AI assistant's picks"])
+    expect(%w[custom_rules fixed_mix assistant_picks].map { |key| described_class.label_for(key) }).to eq(["Custom rules", "Fixed mix", "AI assistant's picks"])
     expect(I18n.with_locale(:fr) { described_class.label_for("custom_rules") }).to eq("Règles personnalisées")
     expect(described_class.house_keys.map { |key| described_class.label_for(key) }).to all(be_present)
   end
@@ -44,10 +44,10 @@ RSpec.describe Arena::StrategyRegistry do
       it "builds a strategy that reads every setting from its defaults" do
         strategy = entry.klass.new(config: entry.defaults)
 
-        expect(strategy.top_n).to eq(entry.defaults.fetch(:top_n))
+        expect(strategy.top_n).to eq(entry.defaults.fetch(:top_n, 0))
         if entry.house_only
           expect(strategy.model).to eq(entry.fixed.fetch(:model))
-        elsif !entry.ruled && !entry.takes_picks
+        elsif !entry.recipe && !entry.takes_picks
           expect { strategy.score(window.transform_values { it.last(strategy.window_rows) }, Date.new(2025, 12, 31)) }
             .not_to raise_error
         end

@@ -31,6 +31,8 @@ module Arena
         @ledger ? [*@closed, RoundResult.from(@ledger.round)] : @closed
       end
 
+      def points = EquityCurve.chain(rounds)
+
       def final_value
         @ledger.round.snapshots.last.total_value
       end

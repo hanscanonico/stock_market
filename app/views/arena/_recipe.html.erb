@@ -1,6 +1,6 @@
-<% if rulebook %>
+<% if recipe %>
   <ul class="arena-rulebook">
-    <% arena_rulebook_sentences(rulebook).each do |sentence| %>
+    <% arena_recipe_sentences(recipe).each do |sentence| %>
       <li><%= sentence %></li>
     <% end %>
   </ul>

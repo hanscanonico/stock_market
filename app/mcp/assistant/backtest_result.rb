@@ -12,7 +12,7 @@ module Assistant
 
     def facts
       { verdict: helpers.arena_backtest_checks(page), result: result, compared_with_holding: holding,
-        compared_with_equal_split: equal_split, years: years,
+        compared_with_equal_split: equal_split, compared_with_never_rebalancing: untouched, years: years,
         keep_in_mind: helpers.arena_backtest_caveats }.compact
     end
 
@@ -57,6 +57,13 @@ module Assistant
 
       { assets: @backtest.even_split_size, return_percent: rounded(page.even_split_return_pct),
         return_percent_a_year: rounded(page.even_split_annual_return_pct) }.compact
+    end
+
+    # The same mix, at the same costs.
+    def untouched
+      alone = page.untouched or return
+      { return_percent: rounded(alone.return_pct), return_percent_a_year: rounded(alone.annual_return_pct),
+        largest_fall_percent: rounded(alone.max_drawdown), ended_with_usd: rounded(alone.final_value) }.compact
     end
 
     # The first and the last one are rarely whole.

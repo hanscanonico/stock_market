@@ -27,8 +27,8 @@
             <tr class="asset-table-row">
               <td class="arena-backtest-name">
                 <%= link_to backtest.strategy_label, arena_backtest_path(backtest) %>
-                <% if (rulebook = backtest.rulebook) %>
-                  <span class="block text-xs text-muted"><%= arena_rulebook_universe(rulebook) %>. <%= arena_buy_sentence(rulebook) %></span>
+                <% if (recipe = backtest.recipe) %>
+                  <span class="block text-xs text-muted"><%= arena_recipe_summary(recipe) %></span>
                 <% end %>
                 <span class="hidden-desktop block text-xs text-muted mt-1">
                   <%= arena_backtest_window(backtest) %>

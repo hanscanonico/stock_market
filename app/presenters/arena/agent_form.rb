@@ -3,6 +3,9 @@
 module Arena
   # One input group per strategy; the Stimulus controller toggles them by data-strategy.
   class AgentForm
+    RECIPE_FIELDS = { Rulebook => "arena/rules/fields", Mix => "arena/mixes/fields" }.freeze
+    MIX_ROWS_SHOWN = 4
+
     def self.build(agent: nil, params: {}, can_publish: false, strategies: StrategyRegistry.user_selectable)
       new(agent: agent, params: params, can_publish: can_publish, strategies: strategies)
     end
@@ -37,6 +40,21 @@ module Arena
       @rulebook ||= Rulebook.build(rules_config)
     end
 
+    def mix
+      @mix ||= Mix.build(mix_config)
+    end
+
+    # As many rows as a mix may have, the unused ones empty: those to show at once, and the others.
+    def mix_rows
+      rows = Array.new(Mix::MAX_SYMBOLS) { |index| mix.parts[index] || Mix::Part.new(symbol: nil, percent: nil) }
+      shown = [mix.parts.size, MIX_ROWS_SHOWN].max
+      [rows.first(shown), rows.drop(shown)]
+    end
+
+    def mix_assets
+      @mix_assets ||= UniverseService.assets.where(symbol: mix.symbols).index_by(&:symbol)
+    end
+
     def chosen_assets
       @chosen_assets ||= UniverseService.assets.where(symbol: rulebook.symbols).in_name_order
     end
@@ -57,20 +75,19 @@ module Arena
 
     def params_for(strategy_key)
       entry = Arena::StrategyRegistry.fetch(strategy_key)
-      config = entry.ruled ? rules_config : submitted_config
+      config = config_for(strategy_key)
       entry.params.map do |key, bounds|
         value = config[key.to_s].presence || bounds[:default]
         { key: key.to_s, value: value, min: bounds[:min], max: bounds[:max] }
       end
     end
 
-    def selected_config
-      Arena::StrategyRegistry.ruled?(selected_strategy_key) ? rules_config : submitted_config
-    end
+    def selected_config = config_for(selected_strategy_key)
 
     def strategy_groups
       @strategies.map do |key, entry|
-        { key: key.to_s, params: params_for(key.to_s), ruled: entry.ruled, takes_picks: entry.takes_picks }
+        { key: key.to_s, params: params_for(key.to_s), recipe_fields: RECIPE_FIELDS[entry.recipe],
+          takes_picks: entry.takes_picks }
       end
     end
 
@@ -85,6 +102,12 @@ module Arena
 
     private
 
+    def config_for(strategy_key)
+      return rules_config if StrategyRegistry.ruled?(strategy_key)
+
+      StrategyRegistry.mixed?(strategy_key) ? mix_config : submitted_config
+    end
+
     def submitted_config
       @submitted_config ||= @params[:config].to_h.with_indifferent_access
     end
@@ -95,5 +118,8 @@ module Arena
 
       (template || RuleTemplate.default).config.merge(submitted_config.slice(:symbols, *Rulebook::LIMITS.keys))
     end
+
+    # An example too, until the user has submitted a mix.
+    def mix_config = submitted_config.key?(:mix) ? submitted_config : Mix::EXAMPLE
   end
 end

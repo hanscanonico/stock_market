@@ -1,0 +1,24 @@
+<%# locals: (form:) %>
+<div class="arena-mix" data-controller="mix-total" data-action="input->mix-total#add"
+     data-mix-total-whole-value="<%= t("arena.mix.form.whole") %>"
+     data-mix-total-short-value="<%= t("arena.mix.form.short") %>"
+     data-mix-total-over-value="<%= t("arena.mix.form.over") %>">
+  <p class="text-sm text-muted mt-0 mb-3"><%= t("arena.mix.form.hint", count: Arena::Mix::MAX_SYMBOLS) %></p>
+  <% shown, more = form.mix_rows %>
+  <%= render partial: "arena/mixes/part", collection: shown, locals: { form: form, from: 0 } %>
+  <% if more.any? %>
+    <details class="arena-rule-more" data-controller="open-on-invalid" data-action="invalid->open-on-invalid#open:capture">
+      <summary><%= t("arena.mix.form.more") %></summary>
+      <%= render partial: "arena/mixes/part", collection: more, locals: { form: form, from: shown.size } %>
+    </details>
+  <% end %>
+  <p class="text-sm mt-3 mb-0" data-mix-total-target="total" role="status"></p>
+</div>
+<div class="form-fields on-one-line mt-4">
+  <div class="fits-choices">
+    <%= label_tag "config_rebalance", t("arena.mix.form.rebalance"), class: "form-label" %>
+    <%= select_tag "config[rebalance]", options_for_select(arena_rebalance_options, form.mix.rebalance),
+                   id: "config_rebalance", class: "form-select", aria: { describedby: "config_rebalance_hint" } %>
+  </div>
+</div>
+<p id="config_rebalance_hint" class="text-xs text-muted mt-1 mb-4"><%= t("arena.mix.form.rebalance_hint") %></p>

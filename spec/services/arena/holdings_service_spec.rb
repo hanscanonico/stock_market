@@ -45,6 +45,35 @@ RSpec.describe Arena::HoldingsService do
     end
   end
 
+  context "with a second purchase, then a four-for-one split" do
+    let(:bought) { hold(stock, price: 400) }
+
+    before do
+      bought.add(30, price: 440.to_d, usd_price: 440.to_d, priced_on: monday + 2)
+      bought.save!
+      store(stock, ((monday - 10)..(monday + 1)).index_with { |_date| 100 }.merge(monday + 2 => 110, monday + 3 => 111))
+    end
+
+    it "counts all its shares from the last purchase, at a quarter of the average price", :aggregate_failures do
+      expect(bought.reload).to have_attributes(shares: 40, entry_price: 430, entry_usd_price: 430, restated_from: 440)
+      2.times do
+        expect(holding).to have_attributes(shares: 160, entry_price: 107.5, entry_usd_price: 107.5, restated_from: 110)
+      end
+    end
+
+    it "counts its highest close from that of the last purchase, not from the average" do
+      expect(Arena::Peak.at_purchase(holding)).to have_attributes(close: 110, on: monday + 2)
+    end
+
+    it "sells a part of the shares as they are counted now, and keeps the count", :aggregate_failures do
+      Arena::RoundLedger.new(round).sell(holding, shares: 60, price: 111, proceeds: 6_660, fee: 0, on: monday + 3)
+
+      expect(bought.reload).to have_attributes(status: "open", shares: 100, entry_price: 107.5, restated_from: 110)
+      expect(holding).not_to be_changed
+      expect(round.trades.sole).to have_attributes(side: "sell", shares: 60, cash_delta: 6_660)
+    end
+  end
+
   context "with a four-for-one split since, which divides the stored closes before it" do
     let(:bought) { hold(stock, price: 400) }
 

@@ -4,11 +4,10 @@ module Arena
   # A user's own strategy: buy while every buy rule holds, sell once any sell rule does or a limit is reached. It
   # trades a category, every asset, or only +symbols+. See docs/adr/0020-arena-rules.md and 0025-exit-limits.md.
   class Rulebook
-    include ActiveModel::Validations
+    include Recipe
 
     BUY_SLOTS = 3
     SELL_SLOTS = 2
-    MAX_SYMBOLS = 10
     CATEGORIES = UniverseService::TRADEABLE_CATEGORIES
     RANKINGS = %w[strongest weakest].freeze
     # In percent: of the price paid, or of the highest close since then for the trailing stop.
@@ -23,7 +22,6 @@ module Arena
     validates :sell, length: { maximum: SELL_SLOTS }
     validate :buys_something
     validate :rules_are_valid
-    validate :symbols_can_be_traded
     validate :crossing_has_a_sell_rule
     validate :limits_can_be_reached
 
@@ -36,21 +34,13 @@ module Arena
           **LIMITS.keys.index_with { |limit| percent(fields[limit.to_s]) })
     end
 
-    # What isn't a number stays as typed, for the form to show with its error.
-    def self.percent(value)
-      number = Float(value.to_s.tr(",", "."), exception: false)
-      number&.finite? ? number : value.presence
-    end
-    private_class_method :percent
-
     def self.symbols(chosen)
-      Array(chosen).map(&:to_s).compact_blank.map { |symbol| SymbolsNames::Successors.current(symbol) }.uniq.sort
+      Array(chosen).map(&:to_s).compact_blank.map { |symbol| current(symbol) }.uniq.sort
     end
     private_class_method :symbols
 
-    def self.rules(rows)
-      rows = rows.values if rows.respond_to?(:values)
-      Array(rows).grep(Hash).reject { |row| row.stringify_keys["indicator_kind"].blank? }.map { |row| Rule.build(row) }
+    def self.rules(submitted)
+      rows_in(submitted).reject { |row| row["indicator_kind"].blank? }.map { |row| Rule.build(row) }
     end
     private_class_method :rules
 
@@ -141,14 +131,6 @@ module Arena
                                            problem: rule.errors.full_messages.map(&:downcase_first).to_sentence)
         end
       end
-    end
-
-    def symbols_can_be_traded
-      return if symbols.empty?
-      return errors.add(:base, :too_many_symbols, count: MAX_SYMBOLS) if symbols.size > MAX_SYMBOLS
-
-      refused = symbols - UniverseService.assets.where(symbol: symbols).pluck(:symbol)
-      errors.add(:base, :untradeable_symbols, symbols: refused.to_sentence) if refused.any?
     end
 
     def limits_can_be_reached

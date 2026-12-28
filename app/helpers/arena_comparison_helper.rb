@@ -10,7 +10,8 @@ module ArenaComparisonHelper
   private
 
   def arena_backtest_settings(backtest)
-    rules = backtest.rulebook ? arena_rulebook_sentences(backtest.rulebook) : [backtest.strategy_label]
+    recipe = backtest.recipe
+    rules = recipe ? arena_recipe_sentences(recipe) : [backtest.strategy_label]
     settings = backtest.settings.map { |key, value| [t("arena.agents.form.param_labels.#{key}"), value] }
     settings << [t("arena.backtests.index.horizon"), t("arena.horizons.#{backtest.horizon}")]
     [*rules, *settings.map { |name, value| t("arena.comparison.setting", name: name, value: value) },

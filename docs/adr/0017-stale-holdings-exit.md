@@ -21,9 +21,10 @@ strategy favours a flat price, so it picked them.
 
 - **A stale holding is sold at its last close.** At each rebalance, before planning, a held position
   whose quote is `stale_price` is closed at that quote's close, with no fee, since no broker fills it.
-  This applies only while the agent's universe still has an asset of the same category on that day.
-  A whole category going quiet is a sync outage, not a delisting: those positions stay carried, as in
-  ADR 0015. A missing FX rate leaves the position for the next rebalance.
+  This applies only while the site still has prices for another asset of the same category and currency.
+  A whole market going quiet is a holiday or a sync outage, not a delisting: those positions stay carried,
+  as in ADR 0015. A missing FX rate leaves the position for the next rebalance. (Amended 2026-12-28: the
+  check read the agent's own universe, so the only stock of a short list was never sold.)
 - **Each exit is reported once** to Sentry ("Arena position exited at a stale close"). If the exit
   was a cash takeover, recording it (ADR 0016) still pays the deal price to rounds that haven't
   reached the exit yet.
@@ -39,8 +40,8 @@ strategy favours a flat price, so it picked them.
   sits within cents of the deal price.
 - A trading halt longer than `MAX_STALENESS_DAYS` sells the position at the close before the halt.
   This is fake money, and halts that long are rare.
-- An outage that hits one category, while the same agent still trades another, does not sell
-  anything: the check counts quoting assets per category.
+- An outage that hits one category does not sell anything: the check counts quoting assets per category
+  and currency. Taiwan's index is kept over the New Year holiday, eight days or more without a price.
 - A real session that closes unchanged on exactly the previous volume can't be bought that day.
   An index that reports no volume and closes unchanged can't be bought that day either.
 - Both engines run the rule (ADR 0013), so backtests sell stale holdings too.

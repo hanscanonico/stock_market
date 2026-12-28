@@ -52,6 +52,12 @@ module Arena
         !AssetTakeover.closed(asset.symbol, on: as_of)
     end
 
+    # Whether others of its kind and currency have recent prices. An asset without any was then delisted: when its
+    # whole market is silent, it's a holiday or an outage.
+    def self.market_quotes?(asset, as_of:)
+      new(as_of: as_of).tradeable.by_type(asset.category).exists?(currency: asset.currency)
+    end
+
     def initialize(as_of:, agent: nil)
       @agent = agent
       @as_of = as_of

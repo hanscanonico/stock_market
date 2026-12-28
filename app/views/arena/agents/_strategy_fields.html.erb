@@ -13,7 +13,7 @@
   <fieldset class="arena-strategy-group" data-arena-agent-form-target="paramGroup" data-strategy="<%= group[:key] %>"
             <%= "hidden disabled" unless group[:key] == form.selected_strategy_key %>>
     <legend class="form-label"><%= t("arena.agents.form.params") %></legend>
-    <%= render "arena/rules/fields", form: form if group[:ruled] %>
+    <%= render group[:recipe_fields], form: form if group[:recipe_fields] %>
     <% if group[:takes_picks] %>
       <p class="mt-0"><%= t("arena.picks.form_html", link: link_to(t("arena.picks.how"), ai_assistants_path)) %></p>
     <% end %>

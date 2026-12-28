@@ -2,7 +2,7 @@
 <% if (verdict = arena_backtest_verdict(page)) %>
   <p class="arena-verdict"><%= verdict %></p>
 <% end %>
-<% [arena_even_split_check(page), arena_late_starts(page.late_starts)].compact.each do |check| %>
+<% [arena_even_split_check(page), arena_untouched_check(page), arena_late_starts(page.late_starts)].compact.each do |check| %>
   <p class="arena-verdict-check"><%= check %></p>
 <% end %>
 
@@ -16,6 +16,10 @@
   <% if page.even_split? %>
     <%= render "arena/stat", label: page.even_split_label, value: arena_money(page.even_split_final_value),
                              note: arena_pct(page.even_split_return_pct) %>
+  <% end %>
+  <% if page.untouched %>
+    <%= render "arena/stat", label: t("arena.backtests.summary.untouched"), value: arena_money(page.untouched.final_value),
+                             note: arena_pct(page.untouched.return_pct) %>
   <% end %>
   <% if page.annual_return_pct %>
     <%= render "arena/stat", label: t("arena.backtests.summary.per_year"), value: arena_pct(page.annual_return_pct),

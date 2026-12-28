@@ -51,8 +51,8 @@ module Arena
 
     # In step with BacktestForm#starts_on. An end before the first prices is refused with the date they start.
     def usual_start(backtest)
-      years_ago = (backtest.ends_on || Date.current) << (12 * Backtest::USUAL_YEARS)
-      earliest = earliest_start(backtest) unless backtest.agent.rulebook&.invalid?
+      years_ago = backtest.ends_on << (12 * Backtest::USUAL_YEARS)
+      earliest = earliest_start(backtest) unless backtest.agent.recipe&.invalid?
       earliest&.before?(backtest.ends_on) ? [years_ago, earliest].max : years_ago
     end
 
@@ -68,9 +68,7 @@ module Arena
       newest = universe.newest_price_date
       requested = date_param(:ends_on)
       backtest.through_latest = newest.present? && (requested.nil? || requested >= newest)
-      backtest.ends_on = backtest.through_latest ? newest : requested
-      return if backtest.ends_on.nil?
-
+      backtest.ends_on = backtest.through_latest ? newest : (requested || Date.current)
       backtest.data_through = Assets::Value.where(asset_id: universe.select(:id))
                                            .where(date: (backtest.ends_on - 14)..backtest.ends_on).maximum(:date)
     end

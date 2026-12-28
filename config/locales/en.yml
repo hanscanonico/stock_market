@@ -819,6 +819,7 @@ en:
       market: "S&P 500"
       held: "Holding %{symbol}"
       even_split: "Equal split"
+      untouched: "Not rebalanced"
     ai_chart:
       title: "Can AI beat the S&P 500? Or a monkey?"
       subtitle: "Growth since %{date}. Each round's result rolls into the next."
@@ -901,6 +902,7 @@ en:
         pitch: "Funds priced above their 200-day average, sold once they fall below it."
     strategies:
       custom_rules: "Trades its owner's own buy and sell rules."
+      fixed_mix: "Holds its owner's mix of assets at set percentages, such as 60% stocks and 40% bonds, and can bring it back to them on a schedule."
       assistant_picks: "Holds what its owner's AI assistant picks, such as Claude or ChatGPT."
       oversold_rsi: "Buys the most oversold assets, betting that sharp drops reverse."
       momentum_5d: "Buys the strongest recent performers, betting that trends continue."
@@ -934,6 +936,32 @@ en:
       avg_return: "Avg return"
       fees: "Fees paid"
       trades: "Trades"
+    mix:
+      name: "Fixed mix"
+      holds: "Holds %{parts}"
+      part: "%{percent}% %{symbol}"
+      cash: "Keeps the other %{percent}% in cash"
+      rebalances:
+        year: "Rebalances on the first trading day of each year"
+        quarter: "Rebalances on the first trading day of each quarter"
+        month: "Rebalances on the first trading day of each month"
+        never: "Never rebalances: the percentages move with the prices"
+      form:
+        hint: "Choose up to %{count} assets and how much of the money each one gets. Whatever is left stays in cash."
+        asset: "Asset %{number}"
+        percent: "Percentage of asset %{number}"
+        choose: "Choose an asset"
+        more: "More assets"
+        whole: "Total: {total}%."
+        short: "Total: {total}%. The other {left}% stays in cash."
+        over: "Total: {total}%. It can't go over 100%."
+        rebalance: "Rebalance"
+        rebalance_hint: "On the first trading day of the period, it sells what grew over its percentage and buys what fell below it."
+        schedule:
+          year: "Every year"
+          quarter: "Every quarter"
+          month: "Every month"
+          never: "Never"
     picks:
       name: "AI assistant's picks"
       title: "Picks"
@@ -1139,6 +1167,7 @@ en:
         best: "Best round"
         worst: "Worst round"
         even_split: "Equal split of its list (%{count})"
+        untouched: "Same mix, never rebalanced"
         per_year: "Per year"
         costs: "Trading costs"
         trades:
@@ -1152,6 +1181,9 @@ en:
           other: "%{number} trades were skipped for a missing or implausible price."
       late_starts_alike: "Started up to %{days} days later, the same rules ended with %{amount} every time."
       late_starts: "Started up to %{days} days later, the same rules ended between %{low} and %{high}. The wider that range, the more the result owes to luck."
+      untouched:
+        more: "Never rebalanced, the same mix would have become %{value}: %{gap} more. Its worst drop from a high would have been %{fall}, instead of %{own_fall}."
+        less: "Never rebalanced, the same mix would have become %{value}: %{gap} less. Its worst drop from a high would have been %{fall}, instead of %{own_fall}."
       even_split:
         beaten: "It also beat an equal split across every asset on its list, renewed each year, which gave %{value}. That matters: the list holds only assets that survived to today, and both had that advantage."
         list_fell_short: "An equal split across every asset on its list, renewed each year, gave less still: %{value}. The rules helped, but the list held them back."
@@ -1514,6 +1546,16 @@ en:
               never_settles: "depends on the whole price history, so it can't be used in a strategy"
             base:
               price_needs_an_indicator: "compare the price with an indicator, such as a moving average, because one number can't fit every asset"
+        arena/mix:
+          attributes:
+            base:
+              nothing_to_hold: "Choose at least one asset and its percentage."
+              too_many_symbols: "Choose at most %{count} assets."
+              untradeable_symbols: "A strategy can't trade %{symbols}."
+              percent_without_asset: "Choose the asset that gets %{percent}%."
+              percent_out_of_range: "Give %{symbol} a percentage between 1 and 100."
+              asset_twice: "There is more than one percentage for %{symbols}."
+              over_the_whole: "The percentages add up to %{total}%. They can't go over 100%."
         arena/rulebook:
           attributes:
             base:

@@ -5,7 +5,7 @@ module Arena
   # corrected then counts as it stands, for the live engine as for a replay. See docs/adr/0025-exit-limits.md.
   Peak = Data.define(:close, :on) do
     def self.at_purchase(position)
-      new(close: position.entry_price, on: position.entry_priced_on || position.entry_date)
+      new(close: position.entry_close, on: position.entry_priced_on || position.entry_date)
     end
 
     # +bars+ are the asset's, oldest first, from the day already covered: that one only serves to judge the next.
