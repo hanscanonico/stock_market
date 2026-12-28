@@ -6,6 +6,18 @@ module HoldingPeriodsHelper
                                   start: month_name(row.worst.from), worst: article_percent(row.worst.yearly))
   end
 
+  def holding_periods_chart_words(index)
+    returns = index.chart.values
+    { kind: "range-chart",
+      title: t("holding_periods.chart.title"), label: t("holding_periods.chart.label", name: index.name),
+      keys: [t("holding_periods.chart.range"), t("holding_periods.chart.median")],
+      series: %w[worst median best].map { |figure| t("holding_periods.chart.#{figure}") },
+      rows: returns.map do |years, (worst, best, median)|
+        [t("holding_periods.years", count: years), *[worst, median, best].map { article_percent(it) }]
+      end,
+      short_names: returns.keys }
+  end
+
   def month_name(month) = l(month, format: "%B %Y")
 
   def yearly_return_cell(change)

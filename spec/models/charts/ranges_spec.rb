@@ -32,6 +32,12 @@ RSpec.describe Charts::Ranges do
       expect(levels(0, 0)).to include(0)
     end
 
+    it "takes more of them on request" do
+      values = { a: [-42.6, 90.9] }
+
+      expect([5, 7].map { |most| described_class.new(values, most_steps: most).levels.map(&:value) }).to eq([[0, 50], [-40, -20, 0, 20, 40, 60, 80]])
+    end
+
     it "gives the decimals that tell them apart", :aggregate_failures do
       expect(scaled(-49, 34).precision).to eq(0)
       expect(scaled(-0.021, 0.05).precision).to eq(2)

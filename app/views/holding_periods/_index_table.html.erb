@@ -3,6 +3,7 @@
 <% if index.headline %>
   <p class="mt-2"><%= holding_period_headline(index.headline) %></p>
 <% end %>
+<%= render "shared/column_chart", chart: index.chart, **holding_periods_chart_words(index) %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("holding_periods.table", name: index.name) %>">
   <table class="period-table">
     <thead>

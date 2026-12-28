@@ -6,11 +6,18 @@ module HoldingPeriods
     HEADLINE_YEARS = 10
     # Not C40.PA, a fund of the same house that follows the CAC 40 ESG, a filtered index.
     CAC40_FUND = "CAC.PA"
+    # The drawing is taller than that of the other charts.
+    MOST_STEPS = 7
 
     Index = Data.define(:name, :symbol, :result) do
       delegate :rows, to: :result
 
       def headline = rows.find { |row| row.years == HEADLINE_YEARS }
+
+      def chart
+        returns = rows.to_h { [it.years, [it.worst.yearly, it.best.yearly, it.median]] }
+        Charts::Ranges.new(returns, most_steps: MOST_STEPS)
+      end
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)
