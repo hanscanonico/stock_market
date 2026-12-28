@@ -60,7 +60,7 @@ fr:
         members: "Des fonds qui détiennent de la dette : obligations de l'État américain, d'entreprises, de villes et d'États américains ou d'autres pays, ou paquets de crédits immobiliers ou de prêts à des entreprises."
       treasuries:
         name: "ETF d'obligations d'État américaines"
-        members: "Des fonds qui ne détiennent que de la dette de l'État américain, des bons de quelques mois, SGOV et BIL, aux obligations de plus de 20 ans, TLT."
+        members: "Des fonds qui ne détiennent que de la dette de l'État américain, des bons de quelques mois, SGOV et BIL, aux obligations de plus de 20 ans, TLT. La valeur de celles de TIP suit l'inflation."
       gold_and_commodities:
         name: "ETF d'or, de matières premières et de bitcoin"
-        members: "Des fonds qui suivent le prix de l'or, de l'argent, du pétrole ou du bitcoin. Ils ne détiennent aucune entreprise et ne versent pas de dividende."
+        members: "Des fonds qui suivent le prix de l'or, de l'argent, du pétrole ou du bitcoin, ou celui d'un panier de matières premières, DBC. Ils ne détiennent aucune entreprise, et seul DBC verse quelque chose, une fois par an."

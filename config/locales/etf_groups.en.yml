@@ -60,7 +60,7 @@ en:
         members: "Funds that hold debt: bonds of the US government, of companies, of cities and states or of other countries, or packages of mortgages or company loans."
       treasuries:
         name: "Treasury ETFs"
-        members: "Funds that hold only debt of the US government, from bills of a few months, SGOV and BIL, to bonds of more than 20 years, TLT."
+        members: "Funds that hold only debt of the US government, from bills of a few months, SGOV and BIL, to bonds of more than 20 years, TLT. The value of those in TIP follows inflation."
       gold_and_commodities:
         name: "Gold, commodity and bitcoin ETFs"
-        members: "Funds that follow the price of gold, silver, oil or bitcoin. They hold no company and pay no dividend."
+        members: "Funds that follow the price of gold, silver, oil or bitcoin, or of a basket of raw materials, DBC. They hold no company, and only DBC pays anything out, once a year."

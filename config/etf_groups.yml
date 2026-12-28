@@ -9,6 +9,6 @@ groups:
   international: [VEA, IEFA, VXUS, IEMG, VWO, VT, EFA, SCHF, VEU, IXUS, SPDW, IDEV, ACWI, EFV, VGK, EEM]
   technology: [VGT, XLK, SMH, SOXX, ARKK, ARKW, ARKF, ARKG]
   bonds: [BND, AGG, SGOV, BNDX, VCIT, BIL, VTEB, MUB, TLT, IUSB, BSV, VCSH, IEF, VGIT, JPST, GOVT, VGSH, JAAA, LQD, MBB,
-          FBND, BIV, USHY, SHY, HYG]
-  treasuries: [SGOV, BIL, TLT, IEF, VGIT, GOVT, VGSH, SHY]
-  gold-and-commodities: [GLD, IAU, IBIT, GLDM, SLV, USO]
+          FBND, BIV, USHY, SHY, HYG, TIP]
+  treasuries: [SGOV, BIL, TLT, IEF, VGIT, GOVT, VGSH, SHY, TIP]
+  gold-and-commodities: [GLD, IAU, IBIT, GLDM, SLV, USO, DBC]
