@@ -42,7 +42,9 @@ module Assets
       @among.search(text).in_search_order.group_by { |asset| closeness(asset, typed) }.sort.to_h
     end
 
-    def guesses = @guesses ||= SearchSuggestionsService.call(query: @query)
+    def guesses
+      @guesses ||= SearchSuggestionsService.call(query: @query).then { |assets| assets & @among.where(id: assets) }
+    end
 
     # In step with closeness() in tom_select_controller.js, which ranks the assets of a form's list.
     def closeness(asset, typed)

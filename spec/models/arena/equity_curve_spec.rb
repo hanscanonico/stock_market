@@ -74,6 +74,14 @@ RSpec.describe Arena::EquityCurve do
     end
   end
 
+  describe ".month_end_values" do
+    it "keeps the last value of each month, whether the days are dates or text" do
+      days = { "2026-10-30" => 100.0, "2026-10-31" => 101.5, "2026-11-02" => 90.0, "2026-12-01" => 95.0, "2026-12-24" => 97.0 }
+
+      expect([days, days.transform_keys(&:to_date)].map { described_class.month_end_values(it.to_a) }).to all(eq([101.5, 90.0, 97.0]))
+    end
+  end
+
   describe ".max_drawdown_pct" do
     it "is the deepest fall from the highest value before it" do
       points = [100, 120, 90, 130, 110].each_with_index.map { |value, day| [monday + day, value.to_d] }

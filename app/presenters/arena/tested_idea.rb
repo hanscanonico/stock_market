@@ -8,19 +8,33 @@ module Arena
     IDEAS = %w[dip_in_uptrend golden_cross 200_day_average rsi_30_70].freeze
     ASSETS = %w[AAPL NVDA SPY BTC-USD].freeze
     FRAME = "tested_idea"
+    STOCKS_FRAME = "tested_stocks"
+
+    class << self
+      # Nil until that test has run, and for an idea that the page doesn't offer.
+      def build(example = Example.find(IDEAS.first, ASSETS.first))
+        return unless IDEAS.include?(example.template.key)
+
+        test = example.result || StockResult.charted.find_by(example.key)
+        new(example: example, test: test) if test&.benchmark_value
+      end
+
+      def find_by_path(slug:, asset:)
+        template = RuleTemplate.find(slug.underscore)
+        build(Example.new(template: template, symbol: asset.upcase)) if template
+      end
+
+      # What a visitor can look up: the stocks of the weekly tests, and the few assets tested after every close.
+      def searchable
+        weekly, daily = [StockResult.charted, Backtest.single_asset_tests].map { it.select(:example_symbol) }
+        Asset.where(symbol: weekly).or(Asset.where(symbol: daily))
+      end
+    end
 
     attr_reader :example, :test
 
-    delegate :symbol, :asset_in_text, :path_params, to: :example
-    delegate :key, :name, to: "example.template"
-
-    # Nil until that test has run, and for those that the page doesn't offer.
-    def self.build(example = Example.find(IDEAS.first, ASSETS.first))
-      return unless example && IDEAS.include?(example.template.key) && ASSETS.include?(example.symbol)
-
-      test = example.result
-      new(example: example, test: test) if test&.benchmark_value
-    end
+    delegate :symbol, :template, :path_params, :form_params, to: :example
+    delegate :key, :name, to: :template
 
     def initialize(example:, test:)
       @example = example
@@ -31,19 +45,37 @@ module Arena
     def ideas = tested(IDEAS.map { |key| [key, symbol] })
     def assets = tested(ASSETS.map { |symbol| [key, symbol] })
 
+    def stocks_count = @stocks_count ||= StockResult.charted_count
+
+    # The one looked up, nil for one of the page's own.
+    def looked_up = (example if ASSETS.exclude?(symbol))
+
+    def asset = @asset ||= Asset.find_by!(symbol: symbol)
+    def asset_in_text = own_page? ? example.asset_in_text : asset.processed_name
+
+    # Renewed after every close, with emails when it trades. The weekly tests of the stocks have neither.
+    def own_page? = test.is_a?(Backtest)
+
     def verdict
-      return :beat if test.beat_holding?
+      return test.lost? ? :lost_less : :beat if test.beat_holding?
 
       test.lost? ? :lost : :behind
     end
 
-    def stance = Stance.after(test.last_trade)
+    def stance = (Stance.after(test.last_trade) if own_page?)
 
     private
 
     def tested(pairs)
-      stored = Backtest.single_asset_tests.where.not(benchmark_return_pct: nil).pluck(:example_key, :example_symbol)
-      (pairs & stored).map { |pair| Example.find(*pair) }
+      (pairs & stored_tests).map { |key, symbol| Example.new(template: RuleTemplate.find(key), symbol: symbol) }
+    end
+
+    def stored_tests
+      @stored_tests ||= begin
+        daily = Backtest.single_asset_tests.where.not(benchmark_return_pct: nil)
+        weekly = StockResult.charted.where(example_symbol: symbol)
+        [daily, weekly].flat_map { it.pluck(:example_key, :example_symbol) }
+      end
     end
   end
 end

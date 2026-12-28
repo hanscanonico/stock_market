@@ -35,6 +35,46 @@
 
 .tested-idea-choices .category-pill { display: inline-block; }
 
+.tested-idea-assets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-2);
+}
+
+.tested-idea-search {
+  position: relative;
+  flex: 1 1 13rem;
+  margin-top: var(--space-2);
+}
+
+.tested-idea-search .search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  translate: 0 -50%;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+.tested-idea-stock {
+  padding-block: var(--space-2);
+  padding-left: var(--space-8);
+  font-size: var(--font-size-tight);
+  text-overflow: ellipsis;
+}
+
+.tested-idea-search .quick-search {
+  z-index: var(--z-dropdown);
+  top: calc(100% + var(--space-1));
+  border-width: var(--border-width-1);
+  border-radius: var(--radius-default);
+}
+
+.tested-idea-search .quick-search-option { grid-template-columns: minmax(0, 1fr) auto; }
+
+.tested-idea-search .quick-search-category { display: none; }
+
 .tested-idea-rule {
   margin: var(--space-5) 0 0;
   font-size: var(--font-size-base);
@@ -45,6 +85,36 @@
   font-family: var(--font-display);
   font-size: var(--font-size-2xl);
   line-height: var(--line-height-snug);
+}
+
+.tested-idea-became {
+  margin: var(--space-4) 0 0;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.tested-idea .big-figures { margin-top: var(--space-2); }
+
+.tested-idea .big-figures dt::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  margin-right: var(--space-1);
+  border-top: var(--border-width-2) solid var(--accent);
+  vertical-align: middle;
+}
+
+.tested-idea .big-figures > :last-child > dt::before { border-top: var(--border-width-1) solid var(--ink-muted); }
+
+.tested-idea-exact {
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.tested-idea-exact > ul {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .tested-idea-stance {
@@ -80,6 +150,10 @@
   }
 
   .tested-idea-choices.is-asset { --choice: 4em; }
+
+  .tested-idea-assets > * { flex: 1 1 100%; }
+
+  .tested-idea-stock { font-size: var(--font-size-base); }
 
   .tested-idea-choices .category-pill {
     display: block;

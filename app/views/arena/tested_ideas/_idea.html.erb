@@ -3,25 +3,39 @@
                                               data: { controller: "keep-focus", action: "turbo:before-frame-render->keep-focus#keep" } do %>
   <h2 class="tested-idea-title"><%= t("homepage.tested_idea.title") %></h2>
   <%= render "arena/tested_ideas/choices", kind: "idea", choices: tested_idea_names(idea), chosen: idea.example %>
-  <%= render "arena/tested_ideas/choices", kind: "asset", choices: tested_asset_names(idea), chosen: idea.example %>
+  <div class="tested-idea-assets">
+    <%= render "arena/tested_ideas/choices", kind: "asset", choices: tested_asset_names(idea), chosen: idea.example %>
+    <% if idea.stocks_count.positive? %>
+      <%= render "arena/tested_ideas/stock_search", idea: idea %>
+    <% end %>
+  </div>
   <p class="tested-idea-rule"><%= t("homepage.tested_idea.rules.#{idea.key}", asset: idea.asset_in_text) %></p>
   <p class="tested-idea-verdict" data-announcer-target="news"><%= t("homepage.tested_idea.verdicts.#{idea.verdict}", asset: idea.asset_in_text) %></p>
+  <p class="tested-idea-became"><%= t("homepage.tested_idea.became", amount: arena_money(Arena::Backtest::STAKE)) %></p>
   <dl class="big-figures">
-    <% tested_idea_figures(idea).each do |figure| %>
-      <div class="<%= class_names("is-better": figure[:better]) %>">
-        <dt><%= figure[:name] %></dt>
-        <dd class="big-figure"><%= arena_money(figure[:value]) %></dd>
-        <dd><%= t("homepage.tested_idea.drop", drop: arena_share(figure[:drop])) %></dd>
+    <% tested_idea_figures(idea).each do |name, value, notes| %>
+      <div>
+        <dt><%= name %></dt>
+        <dd class="big-figure"><%= arena_money(value) %></dd>
+        <% notes.each do |note| %>
+          <dd><%= note %></dd>
+        <% end %>
       </div>
     <% end %>
   </dl>
   <%= render "shared/growth_chart", chart: idea.chart, currency: "USD", **tested_idea_chart_words(idea) %>
-  <p class="tested-idea-stance"><%= arena_stance_sentence(idea.stance, on: idea.test.data_through) %></p>
-  <div class="tested-idea-next">
-    <%= button_to t("arena.follows.start"), new_arena_follow_path, method: :get, class: "btn btn-outline btn-sm arena-follow",
-                                                                   form: { data: { turbo_frame: "_top" } },
-                                                                   params: { strategy: idea.key, asset: idea.symbol } %>
-    <%= link_to t("homepage.tested_idea.more"), arena_example_path(**idea.path_params), data: { turbo_frame: "_top" } %>
-  </div>
-  <p class="tested-idea-note"><%= t("homepage.tested_idea.note", dates: arena_backtest_window(idea.test)) %></p>
+  <details class="tested-idea-exact">
+    <summary><%= t("homepage.tested_idea.exact") %></summary>
+    <ul role="list">
+      <% tested_idea_details(idea).each do |sentence| %>
+        <li><%= sentence %></li>
+      <% end %>
+    </ul>
+  </details>
+  <% if idea.own_page? %>
+    <%= render "arena/tested_ideas/follow", idea: idea %>
+  <% else %>
+    <%= render "arena/tested_ideas/own_rules", idea: idea %>
+  <% end %>
+  <p class="tested-idea-note"><%= t("homepage.tested_idea.note") %></p>
 <% end %>

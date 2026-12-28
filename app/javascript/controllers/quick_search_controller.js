@@ -41,6 +41,8 @@ export default class extends Controller {
     this.suggestionsTarget.hidden = false
     this.fieldTarget.setAttribute("aria-expanded", String(this.hasOptionTarget))
     if (!this.timer) this.highlight(this.optionTargets[0])
+    if (this.hurried === this.fieldTarget.value && !("guessed" in answer.dataset)) this.highlighted?.click()
+    this.hurried = null
   }
 
   next() {
@@ -60,6 +62,12 @@ export default class extends Controller {
     this.highlighted.click()
   }
 
+  // Enter came before the suggestions: the first one will do.
+  hurry() {
+    this.suggest()
+    this.hurried = this.fieldTarget.value
+  }
+
   dismiss(event) {
     // On a phone, the same key would also close the field.
     if (!this.suggestionsTarget.hidden) event.stopPropagation()
@@ -72,13 +80,19 @@ export default class extends Controller {
 
   close() {
     clearTimeout(this.timer)
-    this.timer = null
+    this.timer = this.hurried = null
     // Turbo drops a request still under way.
     this.suggestionsTarget.removeAttribute("src")
     this.suggestionsTarget.hidden = true
     this.fieldTarget.setAttribute("aria-expanded", "false")
     this.statusTarget.textContent = ""
     this.highlight(null)
+  }
+
+  // What was picked shows on this page: a phone's keyboard would stay in front of it.
+  pick() {
+    this.clear()
+    if (matchMedia("(pointer: coarse)").matches) this.fieldTarget.blur()
   }
 
   // Turbo also caches the page for a frame that changes the address, and this field then stays on screen.

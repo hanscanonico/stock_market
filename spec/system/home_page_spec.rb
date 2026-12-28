@@ -203,6 +203,71 @@ RSpec.describe "Home page" do
       expect(page).to have_current_path(root_path)
     end
 
+    context "with the weekly tests of the stocks" do
+      before do
+        { "KO" => "The Coca-Cola Company", "PEP" => "PepsiCo Inc." }.each do |symbol, name|
+          create(:stock, symbol: symbol, name: name)
+          create(:arena_stock_result, :charted, example_key: "dip_in_uptrend", example_symbol: symbol)
+          create(:arena_stock_result, :charted, example_key: "golden_cross", example_symbol: symbol, final_value: 210_000)
+        end
+      end
+
+      def field = find_by_id("tested_stock")
+      def verdict(text) = have_css(".tested-idea-verdict", text: text)
+
+      it "tests the idea on the stock that a visitor looks up, then another idea on it", :aggregate_failures do
+        visit root_path
+        expect(field["placeholder"]).to eq("Any of 2 US stocks")
+        field.send_keys("coca")
+        find("#tested_stocks [role=option]", text: "The Coca-Cola Company").click
+
+        expect(page).to verdict("No: simply holding The Coca-Cola Company did better.")
+        expect(page).to have_css("#tested_idea .is-asset [aria-current]", text: "KO", exact_text: true)
+        expect(page).to have_field("tested_stock", with: "", focused: false).and have_no_css("#tested_stocks [role=option]")
+
+        within("#tested_idea") { click_link "Golden cross" }
+        expect(page).to verdict("Yes: it did better than simply holding The Coca-Cola Company.")
+        expect(page).to have_current_path(root_path)
+
+        click_link "Change these rules"
+        expect(page).to have_css("h1", text: "Backtest a strategy")
+        page.go_back
+        expect(page).to verdict("Yes: it did better than simply holding The Coca-Cola Company.")
+      end
+
+      it "goes from stock to stock with the keyboard, even with an Enter that comes before the suggestions", :aggregate_failures do
+        visit root_path
+        field.send_keys("pepsi")
+        expect(page).to have_css("#tested_stocks [aria-selected=true]", text: "PepsiCo Inc.")
+        field.send_keys(:enter)
+        expect(page).to verdict("simply holding PepsiCo Inc. did better.")
+        expect(page).to have_field("tested_stock", with: "", focused: true)
+
+        field.send_keys("coca", :enter)
+        expect(page).to verdict("simply holding The Coca-Cola Company did better.")
+        expect(page).to have_current_path(root_path)
+      end
+
+      it "asks before it tests a stock whose name was misspelled", :aggregate_failures do
+        visit root_path
+        field.send_keys("pepsyco", :enter)
+        expect(page).to have_css("#tested_stocks", text: "Did you mean").and have_css("#tested_stocks [aria-selected=true]", text: "PepsiCo Inc.")
+        expect(page).to verdict("simply holding Apple did better.")
+
+        field.send_keys(:enter)
+        expect(page).to verdict("simply holding PepsiCo Inc. did better.")
+      end
+
+      it "says what is tested for a name that matches nothing, and stays on the page", :aggregate_failures do
+        visit root_path
+        field.send_keys("zzzz", :enter)
+
+        expect(page).to have_css("#tested_stocks", text: "No tested asset matches “zzzz”.")
+        expect(page).to have_css("[role=status]", text: "No tested asset matches “zzzz”.", visible: :all)
+        expect(page).to have_current_path(root_path)
+      end
+    end
+
     it "opens the whole test, and has a visitor sign up for its emails", :aggregate_failures do
       visit root_path
       click_link "See the full test"
@@ -211,6 +276,15 @@ RSpec.describe "Home page" do
       page.go_back
       click_button "Email me when it buys or sells"
       expect(page).to have_current_path(new_user_registration_path).and have_css("h1", text: "Create a free account")
+    end
+
+    it "gives both amounts of the month under the finger, in the place of the dates", :aggregate_failures do
+      visit root_path
+      expect(page).to have_css(".tested-idea .small-chart-keys", text: "Month by month, Mar 3 to Apr 30, 2025")
+      find(".tested-idea .chart-reader").hover
+
+      expect(page).to have_css(".tested-idea .chart-reading", text: "Mar 3, 2025 · Buy the dip $100,000 · Simply holding $100,000")
+      expect(page).to have_no_text("Month by month")
     end
 
     it "fits a phone with either size of text, in both languages", :aggregate_failures do

@@ -52,6 +52,7 @@ Rails.application.routes.draw do
     # The home page shows the short version in a frame, whose links work without one too.
     get "alpha-arena/examples/:slug/:asset", to: "arena/tested_ideas#show",
                                              constraints: ->(request) { request.headers["Turbo-Frame"] == Arena::TestedIdea::FRAME }
+    get "alpha-arena/examples/:slug/stocks", to: "arena/tested_ideas#stocks", as: :arena_tested_stocks
     get "alpha-arena/examples/:slug(/:asset)", to: "arena/examples#show", as: :arena_example
     get "alpha-arena/portfolios",     to: "arena/portfolios#index", as: :arena_portfolios
     get "alpha-arena/portfolios/:slug", to: "arena/portfolios#show", as: :arena_portfolio

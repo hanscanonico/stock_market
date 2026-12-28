@@ -13,7 +13,7 @@ RSpec.describe Assets::QuickSearch do
     create(type, symbol: symbol, name: name).tap { |asset| seed_asset_values(asset, [on]) { { close: close, volume: volume } } }
   end
 
-  def symbols(query) = described_class.new(query).assets.map(&:symbol)
+  def symbols(query, **) = described_class.new(query, **).assets.map(&:symbol)
 
   def answer(query) = described_class.new(query).answer&.symbol
 
@@ -26,6 +26,14 @@ RSpec.describe Assets::QuickSearch do
 
       expect(symbols("gold")).to eq(%w[GC=F GS GLD NG])
       expect(symbols("gs")).to eq(%w[GS])
+    end
+
+    it "keeps to the assets it is given, for a slip of the finger too" do
+      list(:stock, "KO", "The Coca-Cola Company")
+      list(:stock, "CCEP", "Coca-Cola Europacific Partners PLC")
+      tested = Asset.where(symbol: "KO")
+
+      expect([symbols("coca"), symbols("coca", among: tested), symbols("coca-coal", among: tested)]).to match([contain_exactly("KO", "CCEP"), ["KO"], ["KO"]])
     end
 
     it "knows the English name of what has a French one" do

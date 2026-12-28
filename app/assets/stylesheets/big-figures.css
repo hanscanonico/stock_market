@@ -19,8 +19,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.big-figures > .is-better > .big-figure { color: var(--accent); }
-
 @media (max-width: 30em) {
   .big-figures > div > .big-figure { font-size: var(--font-size-xl); }
 }
