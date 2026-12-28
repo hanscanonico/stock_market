@@ -5,12 +5,24 @@ en:
       other: "The free plan keeps %{count} alerts on"
   plan_mailer:
     pro_ended:
-      subject:
-        one: "%{count} alert is paused: the free plan keeps %{kept} on"
-        other: "%{count} alerts are paused: the free plan keeps %{kept} on"
-      free:
-        one: "Your account is now on the free plan, which keeps %{count} alert on. Of the alerts that were on, the oldest stays on, and we paused the rest:"
-        other: "Your account is now on the free plan, which keeps %{count} alerts on. Of the alerts that were on, the oldest stay on, and we paused the rest:"
-      choose: "Nothing is deleted. To use one of these instead, pause the alert that is on, then resume the one you want."
+      subject: "Paused on the free plan: %{paused}"
+      free: "Your account is now on the free plan. Nothing is deleted: we paused what goes beyond its limits."
+      alerts:
+        paused:
+          one: "%{count} alert"
+          other: "%{count} alerts"
+        kept:
+          one: "The free plan keeps %{count} alert on. The oldest of those that were on stays on, and these are paused:"
+          other: "The free plan keeps %{count} alerts on. The oldest of those that were on stay on, and these are paused:"
+        choose: "To use one of these instead, pause the alert that is on, then resume the one you want."
+      agents:
+        paused:
+          one: "%{count} Arena agent"
+          other: "%{count} Arena agents"
+        kept:
+          one: "The free plan runs %{count} Arena agent. The oldest goes on trading. These are paused, and keep what they hold:"
+          other: "The free plan runs %{count} Arena agents. The oldest go on trading. These are paused, and keep what they hold:"
+        choose: "To run one of these instead, choose it on the page of your agents."
+        manage: "Manage your agents"
       pro: "With Pro, they all start again by themselves."
       see_pro: "See what Pro adds"

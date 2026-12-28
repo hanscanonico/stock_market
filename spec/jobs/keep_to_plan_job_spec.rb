@@ -27,6 +27,17 @@ RSpec.describe KeepToPlanJob do
     end
   end
 
+  it "leaves Arena agents to trade until Pro ends, then tells their member once", :aggregate_failures do
+    agents = create_list(:arena_agent, 2, :private_agent, user: member)
+    expect(run).to be_empty
+
+    travel_to(member.pro_trial_ends_at + 14.hours) do
+      expect(run).to eq([[member.email]])
+      expect(run).to be_empty
+    end
+    expect(agents.map { |agent| agent.reload.paused? }).to eq([false, true])
+  end
+
   it "tells a member whose subscription ends, and turns the alerts on again once it is back", :aggregate_failures do
     subscriber = create(:user, :pro)
     stock = create(:stock, current_price: 100, current_price_date: Date.current)

@@ -143,6 +143,13 @@ module Arena
     end
 
     def awaits_picks? = own? && @agent.waits_for == :picks
+
+    # The plan of a public agent's owner is nobody else's business.
+    def pause_note
+      I18n.t("arena.agent.pause_note.#{own? ? 'owner' : 'visitor'}",
+             date: I18n.l(@agent.paused_at.to_date, format: :long), count: Entitlement::FREE_ARENA_AGENTS)
+    end
+
     def not_started = I18n.t("arena.agent.not_started.#{@agent.waits_for}")
 
     # What an assistant wrote is for its user alone: docs/adr/0036-picks-from-an-ai-assistant.md.

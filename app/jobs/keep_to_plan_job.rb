@@ -8,11 +8,14 @@ class KeepToPlanJob < ApplicationJob
   def perform(user = nil)
     return keep(user) if user
 
-    with_alerts = User.where(id: IndicatorAlert.select(:user_id)).or(User.where(id: PriceAlert.select(:user_id)))
-    with_alerts.find_each { |member| keep_or_report(member) }
+    members.find_each { |member| keep_or_report(member) }
   end
 
   private
+
+  def members
+    [IndicatorAlert, PriceAlert, Arena::Agent].map { User.where(id: it.select(:user_id)) }.reduce(:or)
+  end
 
   def keep(user)
     PlanMailer.pro_ended(user).deliver_later if Users::KeepToPlanService.call(user).any?

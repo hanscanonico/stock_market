@@ -9,9 +9,9 @@ module Arena
       @on = on
     end
 
-    # Nil for an agent that still waits for its picks.
+    # Nil for an agent that is paused, or still waits for its picks.
     def call
-      return unless @agent.strategy.ready_on?(@on)
+      return unless @agent.ready_on?(@on)
 
       # Atomic: if the initial allocation fails, roll back the round too rather
       # than leaving an empty open round that won't fill until the next turn.

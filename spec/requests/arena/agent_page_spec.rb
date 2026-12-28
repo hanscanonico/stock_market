@@ -81,6 +81,14 @@ RSpec.describe "Arena agent page" do
     expect(cells.count("143,827.0591")).to eq(2)
   end
 
+  it "tells a visitor that a public agent is paused, without a word about its owner's plan", :aggregate_failures do
+    agent.update!(user: create(:user, :pro), paused_at: Time.utc(2027, 1, 4, 14))
+    get "/alpha-arena/#{agent.slug}"
+
+    expect(html.at("main").text.squish).to include("Paused since January 4, 2027: this agent keeps what it holds, and no longer trades.")
+    expect(html.at("main").text).not_to include("free plan", "Run this one instead")
+  end
+
   it "gives the strategy alone before a first round" do
     get "/alpha-arena/#{agent.slug}"
 

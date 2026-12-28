@@ -12,7 +12,7 @@ module Assistant
 
     def answer
       page = Arena::MyAgentsPage.build(user: user)
-      { total: page.agents.size, limit: page.limit, as_of: valued_at(page),
+      { total: page.agents.size, running: page.running, limit: page.limit, as_of: valued_at(page),
         agents: page.rows.map { |row| row_of(row) } }.compact
     end
 

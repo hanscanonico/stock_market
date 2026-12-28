@@ -71,6 +71,14 @@ RSpec.describe Arena::HealthCheckJob do
     expect(Sentry).not_to have_received(:capture_message)
   end
 
+  it "counts a paused agent only while its last round runs", :aggregate_failures do
+    paused = create(:arena_agent, paused_at: 1.week.ago)
+    expect { described_class.perform_now }.not_to have_enqueued_job(Arena::DailyJob)
+
+    open_round(paused, started_on: today - 1, valued_on: today - 1)
+    expect { described_class.perform_now }.to have_enqueued_job(Arena::DailyJob).once
+  end
+
   it "counts one with a round under way, even if nothing on its new list has traded yet" do
     agent = create(:arena_agent, :private_agent, strategy_key: "assistant_picks")
     open_round(agent, started_on: today - 1, ends_on: nil, valued_on: today - 1)

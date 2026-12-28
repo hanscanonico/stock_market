@@ -19,22 +19,48 @@ RSpec.describe PlanMailer do
 
   it "names what the end of Pro paused, and nothing else", :aggregate_failures do
     expect(mail.to).to eq([user.email])
-    expect(mail.subject).to eq("2 alerts are paused: the free plan keeps 1 on")
-    expect(bodies).to all(include("which keeps 1 alert on", "Apple Inc. (AAPL)", "rises to $350.00", "RSI (14) crosses above 70",
-                                  "Nothing is deleted."))
-    expect(bodies.join).not_to include("MSFT", "NVDA")
+    expect(mail.subject).to eq("Paused on the free plan: 2 alerts")
+    expect(bodies).to all(include("The free plan keeps 1 alert on.", "Apple Inc. (AAPL)", "rises to $350.00", "RSI (14) crosses above 70",
+                                  "Nothing is deleted"))
+    expect(bodies.join).not_to include("MSFT", "NVDA", "agent")
   end
 
   it "leads to the alerts and to what Pro adds, for a reader who may have to sign in" do
     expect([mail.html_part.decoded, mail.text_part.decoded]).to all(include("/indicator_alerts?member=true", "/pricing?member=true"))
   end
 
+  context "with Arena agents beyond the plan" do
+    before do
+      user.update!(plan: :pro)
+      create(:arena_agent, :private_agent, user: user, name: "Dip Buyer")
+      %w[Nova Rider].each { |name| create(:arena_agent, :private_agent, user: user, name: name, slug: name.downcase, paused_at: 1.hour.ago) }
+      user.update!(plan: :free)
+    end
+
+    it "names those that no longer trade, with a link to each and to the page where another is chosen", :aggregate_failures do
+      expect(mail.subject).to eq("Paused on the free plan: 2 alerts and 2 Arena agents")
+      expect(bodies).to all(include("The free plan runs 1 Arena agent.", "Nova", "Rider"))
+      expect(bodies.join).not_to include("Dip Buyer")
+      expect([mail.html_part.decoded, mail.text_part.decoded])
+        .to all(include("/alpha-arena/nova?member=true", "/alpha-arena/rider?member=true", "/alpha-arena/agents"))
+    end
+
+    it "leaves out the alerts of a member who has none paused", :aggregate_failures do
+      user.alerts_by_kind.each(&:delete_all)
+
+      expect(mail.subject).to eq("Paused on the free plan: 2 Arena agents")
+      expect(bodies.join).not_to include("alert")
+    end
+  end
+
   context "with an account in French" do
     let(:locale) { "fr" }
 
     it "is in French", :aggregate_failures do
-      expect(mail.subject).to eq("2 alertes sont en pause\u00A0: le plan gratuit en permet 1 à la fois")
-      expect(bodies).to all(include("Rien n'est supprimé.", "RSI (14) passe au-dessus de 70"))
+      create(:arena_agent, :private_agent, user: user, paused_at: 1.hour.ago)
+
+      expect(mail.subject).to eq("En pause au plan gratuit\u00A0: 2 alertes et 1 agent de l'Arena")
+      expect(bodies).to all(include("Rien n'est supprimé", "RSI (14) passe au-dessus de 70", "Le plan gratuit fait tourner 1 agent de l'Arena"))
       expect(mail.html_part.decoded).to include("/fr/pricing")
     end
   end

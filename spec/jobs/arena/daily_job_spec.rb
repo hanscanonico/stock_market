@@ -136,6 +136,54 @@ RSpec.describe Arena::DailyJob do
     end
   end
 
+  context "with a paused agent" do
+    let(:day1) { Date.new(2026, 12, 17) }
+    let!(:stocks) { Array.new(3) { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 6.days) } }
+    let(:agent) { create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 1 }) }
+
+    def close_on(date, *closes)
+      stocks.zip(closes) { |stock, close| create(:stock_value, asset: stock, date: date, base_price: close) }
+      described_class.perform_now
+    end
+
+    before do
+      agent
+      described_class.perform_now
+      agent.pause
+    end
+
+    it "values what it holds each day without trading, then finishes its round and opens no other", :aggregate_failures do
+      round = agent.current_round
+      expect { close_on(day1, 150, 100, 90) }.to change { round.snapshots.count }.by(1)
+      expect(Arena::Trade.where(executed_on: day1)).to be_empty
+
+      close_on(day1 + 4, 160, 100, 90)
+      expect(round.reload).to be_status_settled
+      expect(agent.rounds.sole).to eq(round)
+      expect { close_on(day1 + 5, 170, 100, 90) }.not_to(change { [agent.rounds.count, Arena::Trade.count, Arena::Snapshot.count] })
+    end
+
+    it "opens no round for one that was paused while the day ran" do
+      late = create(:arena_agent, strategy_key: "momentum_5d", horizon: "week", config: { "top_n" => 1 })
+      allow(Arena::SnapshotService).to receive(:call).and_wrap_original do |value, **turn|
+        Arena::Agent.find(late.id).pause
+        value.call(**turn)
+      end
+      close_on(day1, 150, 100, 90)
+
+      expect(late.rounds).to be_empty
+    end
+
+    it "trades again from the first turn after its pause", :aggregate_failures do
+      close_on(day1 + 4, 160, 100, 90)
+      agent.resume
+      close_on(day1 + 5, 170, 100, 90)
+
+      expect(agent.current_round.started_on).to eq(day1 + 5)
+      expect(agent.current_round.positions.status_open.map(&:asset)).to eq([stocks.first])
+    end
+  end
+
   context "when an agent's turn raises" do
     it "reports the exception to Sentry with context and still processes other agents" do
       3.times { |n| stock_with_history("M#{n}", [100, 100, 100, 100, 100, 101 + n], day1 - 5.days) }

@@ -19,8 +19,10 @@ module Arena
       Entitlement.arena_agent_limit(@user)
     end
 
+    def running = agents.count { !it.paused? }
+
     def agent_count
-      I18n.t("arena.agents.index.#{limit ? 'used' : 'running'}", used: agents.size, limit: limit)
+      I18n.t("arena.agents.index.#{limit ? 'used' : 'running'}", used: running, limit: limit)
     end
 
     def full?

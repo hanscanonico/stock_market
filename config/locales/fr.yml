@@ -943,7 +943,7 @@ fr:
         cancel_subscription_first: "Un paiement peut encore être prélevé pour votre abonnement Pro. Annulez d'abord l'abonnement, puis revenez supprimer votre compte."
         subscription: "Abonnement"
         subscription_active: "Vous êtes sur le plan Pro."
-        subscription_ends: "Votre abonnement est annulé. Pro reste actif jusqu'au %{date}. Ensuite, les alertes au-delà de la limite du plan gratuit seront mises en pause."
+        subscription_ends: "Votre abonnement est annulé. Pro reste actif jusqu'au %{date}. Ensuite, les alertes et les agents de l'Arena au-delà des limites du plan gratuit seront mis en pause."
         subscription_free: "Vous êtes sur le plan Gratuit."
         manage_billing: "Gérer la facturation"
     passwords:
@@ -1165,6 +1165,12 @@ fr:
         run: "Cet agent n'a encore fait aucune transaction. Il commence au prochain passage quotidien."
         picks: "Cet agent n'a encore fait aucune transaction. Il attend les premiers choix de l'assistant IA de son propriétaire."
         close: "Cet agent n'a encore fait aucune transaction. Il commence à la première clôture qui suit l'envoi de ses choix."
+        plan: "Cet agent n'a pas de manche en cours."
+      pause_note:
+        owner:
+          one: "En pause depuis le %{date} : le plan gratuit fait tourner %{count} agent à la fois. Celui-ci garde ce qu'il détient et ne fait plus de transaction."
+          other: "En pause depuis le %{date} : le plan gratuit fait tourner %{count} agents à la fois. Celui-ci garde ce qu'il détient et ne fait plus de transaction."
+        visitor: "En pause depuis le %{date} : cet agent garde ce qu'il détient et ne fait plus de transaction."
       backtest: "Tester cet agent sur le passé"
       back: "← Retour au classement"
       starting_cash: "Capital de départ"
@@ -1255,6 +1261,10 @@ fr:
           run: "Démarre au prochain tour quotidien"
           picks: "Attend ses premiers choix"
           close: "Commence à la prochaine clôture"
+          plan: "Pas de manche en cours"
+        paused: "En pause"
+        resume: "Choisir celui-ci"
+        resume_label: "Choisir celui-ci : %{agent}"
         used: "Agents actifs : %{used} sur %{limit}"
         running: "Agents actifs : %{used}"
         emails: "E-mails de transactions"
@@ -1288,6 +1298,7 @@ fr:
         created_public: "Votre agent rejoindra le classement au prochain tour quotidien."
         created_for_picks: "Votre agent est prêt. Il commence dès que votre assistant a envoyé ses choix."
         deleted: "Agent supprimé."
+        resumed: "%{agent} reprend ses transactions au prochain tour quotidien, à la place de celui qui tournait."
         emails_on: "Vous recevrez un e-mail à chaque transaction de cet agent."
         emails_off: "Plus d'e-mails pour cet agent."
     backtests:
@@ -1676,6 +1687,9 @@ fr:
           attributes:
             base:
               takes_no_picks: "%{agent} suit sa propre stratégie et ne reçoit donc pas de choix."
+              paused:
+                one: "%{agent} est en pause et ne reçoit donc pas de choix : le plan gratuit fait tourner %{count} agent à la fois. L'utilisateur peut choisir lequel sur la page de ses agents."
+                other: "%{agent} est en pause et ne reçoit donc pas de choix : le plan gratuit fait tourner %{count} agents à la fois. L'utilisateur peut choisir lesquels sur la page de ses agents."
               more_picks_than_places:
                 one: "%{agent} n'a qu'une place, et la liste compte %{picks} choix."
                 other: "%{agent} a %{count} places, et la liste compte %{picks} choix."

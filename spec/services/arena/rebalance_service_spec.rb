@@ -32,6 +32,11 @@ RSpec.describe Arena::RebalanceService do
     expect(round.cash_balance).to be_within(1).of(0)
   end
 
+  it "trades nothing for a paused agent" do
+    agent.pause
+    expect { described_class.call(round: round, on: Date.current) }.not_to change(Arena::Trade, :count)
+  end
+
   it "logs one buy trade per opened position with a negative cash impact" do
     described_class.call(round: round, on: Date.current)
     round.reload

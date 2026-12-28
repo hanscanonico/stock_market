@@ -32,4 +32,11 @@ RSpec.describe Arena::RoundOpeningService do
     expect(round.ends_on).to be_nil
     expect(round.horizon).to eq("continuous")
   end
+
+  it "opens none for a paused agent", :aggregate_failures do
+    agent = create(:arena_agent, strategy_key: "momentum_5d", paused_at: Time.current)
+
+    expect(described_class.call(agent: agent, on: today)).to be_nil
+    expect(agent.rounds).to be_empty
+  end
 end

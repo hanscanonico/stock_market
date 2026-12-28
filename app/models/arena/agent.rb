@@ -20,6 +20,9 @@ module Arena
 
     scope :active, -> { where(active: true) }
     scope :listed, -> { where(public: true) }
+    scope :paused, -> { where.not(paused_at: nil) }
+    # A paused agent stays in the running until its round ends.
+    scope :competing, -> { where(paused_at: nil).or(where(id: Round.status_open.select(:arena_agent_id))) }
 
     validates :name, :slug, :strategy_key, :horizon, presence: true
     validates :slug, uniqueness: true
@@ -42,8 +45,17 @@ module Arena
 
     def takes_picks? = Arena::StrategyRegistry.takes_picks?(strategy_key)
 
-    # Before its first round.
+    # Beyond the free plan once Pro has ended (Arena::KeepToPlanService): it holds what it has, and trades no more.
+    def paused? = paused_at?
+    def ready_on?(date) = !paused? && strategy.ready_on?(date)
+
+    # Without validation: an old config that the registry no longer accepts must not block these two.
+    def pause = update_columns(paused_at: Time.current, updated_at: Time.current)
+    def resume = update_columns(paused_at: nil, updated_at: Time.current)
+
+    # Without a round.
     def waits_for
+      return :plan if paused?
       return :run unless takes_picks?
 
       decisions.none? ? :picks : :close

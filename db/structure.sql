@@ -115,7 +115,8 @@ CREATE TABLE public.arena_agents (
     updated_at timestamp(6) without time zone NOT NULL,
     public boolean DEFAULT false NOT NULL,
     email_trades boolean DEFAULT true NOT NULL,
-    trades_emailed_at timestamp(6) without time zone
+    trades_emailed_at timestamp(6) without time zone,
+    paused_at timestamp(6) without time zone
 );
 
 
@@ -3616,6 +3617,7 @@ SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
 ('20261228012000'),
+('20261228010500'),
 ('20261228001000'),
 ('20261227235000'),
 ('20261227233000'),

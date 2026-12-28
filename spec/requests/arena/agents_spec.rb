@@ -161,6 +161,45 @@ RSpec.describe "Arena::Agents" do
     end
   end
 
+  context "with an agent paused since Pro ended" do
+    let(:member) { create(:user, :pro) }
+    let!(:running) { create(:arena_agent, :private_agent, user: member, name: "Dip Buyer") }
+    let!(:paused) { create(:arena_agent, :private_agent, user: member, name: "Nova", paused_at: Time.utc(2027, 1, 4, 14)) }
+
+    def row(agent) = response.parsed_body.at_css("##{ActionView::RecordIdentifier.dom_id(agent)}")
+    def choose_buttons = response.parsed_body.css("form[action='#{resume_arena_agent_path(paused)}'] button")
+
+    before do
+      member.update!(plan: :free)
+      sign_in member
+    end
+
+    it "says so in the list and on its page, and offers to run it instead", :aggregate_failures do
+      get arena_agents_path
+      expect(response.parsed_body.text).to include("Live agents: 1 of 1")
+      expect(row(paused).text).to include("Paused", "No round under way")
+      expect(row(running).text).not_to include("Paused", "Run this one instead")
+      expect(choose_buttons.sole["aria-label"]).to eq("Run this one instead: Nova")
+
+      get alpha_arena_agent_path(paused)
+      expect(response.parsed_body.at_css(".gate-notice").text.squish)
+        .to include("Paused since January 4, 2027: the free plan runs 1 agent at a time.", "Upgrade to Pro")
+      expect(choose_buttons.sole.text).to eq("Run this one instead")
+    end
+
+    it "runs it once the other is deleted" do
+      expect { delete arena_agent_path(running) }.to change { paused.reload.paused? }.from(true).to(false)
+    end
+
+    it "lets nobody else choose", :aggregate_failures do
+      sign_in create(:user, :pro)
+      post resume_arena_agent_path(paused)
+
+      expect(response).to have_http_status(:not_found)
+      expect(paused.reload).to be_paused
+    end
+  end
+
   describe "DELETE /alpha-arena/agents/:id" do
     it "lets an owner delete their agent" do
       agent = create(:arena_agent, :private_agent, user: pro)

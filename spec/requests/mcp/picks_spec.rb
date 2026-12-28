@@ -39,6 +39,17 @@ RSpec.describe "Picking what an Arena agent holds through MCP" do
                                          "picks" => [{ "symbol" => "AAPL", "reason" => "Strong year" }, { "symbol" => "GLD" }])
   end
 
+  it "takes no list for an agent paused since Pro ended, and says why", :aggregate_failures do
+    nova.pause
+
+    list = ask("list_arena_agents")
+    expect(list).to include("total" => 1, "running" => 0)
+    expect(list["agents"].sole)
+      .to include("paused_since" => "2026-12-14", "paused_because" => "the free plan runs 1")
+    expect(ask("set_arena_picks", **pick("AAPL"))).to include("the free plan runs 1 agent at a time")
+    expect(nova.decisions).to be_empty
+  end
+
   it "says what a list changes for what the agent holds" do
     round = create(:arena_round, agent: nova)
     %w[AAPL GLD].each { |symbol| create(:arena_position, round: round, asset: Asset.find_by!(symbol: symbol)) }

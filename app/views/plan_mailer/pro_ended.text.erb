@@ -1,11 +1,26 @@
-<%= t(".free", count: @kept) %>
+<%= t(".free") %>
+<% if @alerts.any? %>
+
+<%= t(".alerts.kept", count: @kept_alerts) %>
 
 <% @alerts.each do |alert| %>
 - <%= alert.asset.processed_name %> (<%= alert.asset.symbol %>)<%= t("arena.colon") %><%= alert_condition(alert) %>
 <% end %>
 
-<%= t(".choose") %>
+<%= t(".alerts.choose") %>
 <%= t("indicator_alert_mailer.triggered.manage_link") %><%= t("arena.colon") %><%= indicator_alerts_url(member: true) %>
+<% end %>
+<% if @agents.any? %>
+
+<%= t(".agents.kept", count: @kept_agents) %>
+
+<% @agents.each do |agent| %>
+- <%= agent.name %><%= t("arena.colon") %><%= alpha_arena_agent_url(agent.slug, member: true) %>
+<% end %>
+
+<%= t(".agents.choose") %>
+<%= t(".agents.manage") %><%= t("arena.colon") %><%= arena_agents_url %>
+<% end %>
 
 <%= t(".pro") %>
 <%= t(".see_pro") %><%= t("arena.colon") %><%= new_subscription_url(member: true) %>

@@ -1,0 +1,9 @@
+<%# locals: (agent_page:) %>
+<% if agent_page.own? %>
+  <div class="flex flex-col items-start gap-3 mb-6">
+    <%= render "shared/gate_notice", type: :upgrade, message: agent_page.pause_note %>
+    <%= button_to t("arena.agents.index.resume"), resume_arena_agent_path(agent_page.agent), class: "btn btn-outline btn-sm" %>
+  </div>
+<% else %>
+  <p class="text-muted mb-6"><%= agent_page.pause_note %></p>
+<% end %>
