@@ -18,6 +18,18 @@ RSpec.describe Assets::RecordHighsService do
     expect(result.last_date).to eq(Date.new(2002, 6, 2))
   end
 
+  it "counts from a January, not from the last days of a year" do
+    closes(monthly(Date.new(2000, 12, 29), *([90.0] * 12), 100.0, 101.0))
+
+    expect([result.counted_from, result.by_year]).to eq([Date.new(2002, 1, 29), { 2002 => 1 }])
+  end
+
+  it "counts from the January after nine months of prices" do
+    closes(monthly(Date.new(2001, 3, 30), *([90.0] * 10), 100.0))
+
+    expect([result.counted_from, result.total]).to eq([Date.new(2002, 1, 30), 1])
+  end
+
   it "counts records by year and finds the longest wait between two of them", :aggregate_failures do
     closes(first_year(101.0, 102.0, *([80.0] * 9), 103.0, 104.0, 105.0))
 

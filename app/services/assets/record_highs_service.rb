@@ -8,8 +8,8 @@ module Assets
     include ClosesAhead
 
     MONTHS_AFTER = [6, 12, 36, 60].freeze
-    # The first year of prices only sets the level to beat: until then any rise would pass for a record.
-    BASE_MONTHS = 12
+    # The first prices only set the level to beat: until then any rise would pass for a record.
+    LEAST_BASE_MONTHS = 9
 
     Horizon = Data.define(:after_record, :after_any_day)
     Result = Data.define(:counted_from, :last_date, :record_on, :record_close, :total, :sessions, :by_year,
@@ -21,7 +21,7 @@ module Assets
 
     def call
       asset = find_assets([@symbol]).first
-      cached("record_highs", [asset], @symbol) { compute(asset) } if asset
+      cached("records_in_whole_years", [asset], @symbol) { compute(asset) } if asset
     end
 
     private
@@ -40,7 +40,8 @@ module Assets
 
     def counted_days
       @counted_days ||= begin
-        start = @dates.first >> BASE_MONTHS
+        # A year counted in part would seem to have fewer records than it had.
+        start = (@dates.first >> LEAST_BASE_MONTHS).next_year.beginning_of_year
         (@dates.bsearch_index { |date| date >= start } || @dates.size)...@dates.size
       end
     end

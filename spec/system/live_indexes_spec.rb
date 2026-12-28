@@ -13,8 +13,8 @@ RSpec.describe "An index at its current price", :js do
   end
 
   it "moves above its history while the page is open", :aggregate_failures do
-    dates = Array.new(20) { |i| Date.current - 1 - (i * 25) }.reverse
-    seed_asset_values(create(:index, symbol: "^GSPC", name: "S&P 500"), dates) { |_date, i| { close: i == 18 ? 200 : 100 + i } }
+    dates = Array.new(30) { |i| Date.current - 1 - (i * 25) }.reverse
+    seed_asset_values(create(:index, symbol: "^GSPC", name: "S&P 500"), dates) { |_date, i| { close: i == 28 ? 200 : 90 + i } }
     visit "/record-highs"
     expect(page).to have_css("[id^=index_now_]", text: "40.5% below the record close")
 
