@@ -21,6 +21,11 @@ RSpec.describe Arena::Classic do
     expect(Arena::ClassicPortfolio.all.map { |portfolio| portfolio.recipe.cash_percent }).to all(eq(0))
   end
 
+  it "starts again on four days over four weeks and chooses every month, as the pages say", :aggregate_failures do
+    expect(Arena::ReplayService::LATE_BY).to eq([5, 10, 15, 20])
+    expect(Arena::ClassicRotation.all.map { |rotation| rotation.recipe.rebalance }).to all(eq("month"))
+  end
+
   it "has words for each of them and for each fund of a portfolio, in both languages" do
     texts = classics.product(%w[name in_text idea]).map { |classic, part| "#{classic.section}.all.#{classic.id}.#{part}" }
     funds = Arena::ClassicPortfolio.all.flat_map(&:symbols).uniq.map { |symbol| "portfolios.funds.#{symbol.downcase}" }

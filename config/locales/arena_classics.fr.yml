@@ -9,5 +9,5 @@ fr:
       note:
         drop: "Plus forte baisse\_: la plus profonde depuis un sommet."
         years: "Par an\_: le rendement annuel moyen, composé. %{years} sont les deux pires années complètes du S&P 500 depuis le départ."
-        later: "Départ plus tard\_: le moins et le plus qu'elle aurait rapporté avec quatre premiers jours plus tardifs, le dernier quatre semaines après."
+        later: "Départ plus tard\_: le montant final le plus bas et le plus haut avec quatre premiers jours plus tardifs, le dernier quatre semaines après."
       seo_title: "%{name}\_: backtest, %{from}-%{to}"

@@ -64,7 +64,7 @@ module ArenaClassicsHelper
     t("arena.rotations.makeup.or", choice: choice, refuge: rotation.refuge_symbol || t("arena.rotation.in_cash"))
   end
 
-  def arena_fund_link(symbol, fund) = link_to(fund ? arena_asset_name(fund) : symbol, instrument_path(symbol))
+  def arena_fund_link(symbol, fund) = fund ? link_to(arena_asset_name(fund), instrument_path(symbol)) : symbol
 
   # Such as "60% US stocks".
   def arena_portfolio_part(part)

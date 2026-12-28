@@ -9,5 +9,5 @@ en:
       note:
         drop: "Worst drop: the deepest fall from an earlier high."
         years: "Per year: the average yearly return, compounded. %{years} were the two worst full years of the S&P 500 since the start."
-        later: "Started later: the least and the most it made from four later first days, the last one four weeks on."
+        later: "Started later: the lowest and the highest final amount from four later first days, the last one four weeks on."
       seo_title: "%{name}: backtest, %{from}-%{to}"

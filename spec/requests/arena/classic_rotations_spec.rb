@@ -45,8 +45,8 @@ RSpec.describe "Arena well-known rotations" do
     get arena_rotations_path(locale: :fr)
     expect(text(".arena-lead")).to eq("Aucune de ces 2 rotations connues n'a fait mieux que le S&P 500 depuis juin 2007. " \
                                       "Toutes ont perdu moins que lui dans leur pire baisse.")
-    expect(rows.map(&:first).last(2)).to eq(["Rotation sectorielle Les 3 meilleurs de 9 sur 6 mois",
-                                             "Dual momentum Le meilleur de 2 sur 12 mois, ou AGG"])
+    expect(rows.map(&:first).last(2)).to eq(["Rotation sectorielle Les 3 meilleurs des 9 sur 6 mois",
+                                             "Dual momentum Le meilleur des 2 sur 12 mois, ou AGG"])
 
     get arena_rotation_path("dual-momentum", locale: :fr)
     expect(text("h1")).to eq("Le dual momentum : le test sur de vrais prix")
@@ -90,7 +90,9 @@ RSpec.describe "Arena well-known rotations" do
       expect(response.parsed_body.css("main a").pluck("href")).to include(arena_rotations_path)
     end
     get arena_rotations_path
-    expect(response.parsed_body.css("main a").pluck("href")).to include(arena_portfolios_path)
+    links = response.parsed_body.css("main a").pluck("href")
+    expect(links).to include(arena_portfolios_path)
+    expect(links).not_to include(arena_rotations_path)
 
     get new_arena_backtest_path
     expect(text("main")).to include("Or from a well-known rotation: Dual momentum · Sector rotation · Ivy rotation · S&P 500 or bonds")

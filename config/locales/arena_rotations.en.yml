@@ -30,7 +30,7 @@ en:
         single: "%{symbol} while it is up over %{months}"
         or: "%{choice}, or %{refuge}"
         months:
-          one: "month"
+          one: "one month"
           other: "%{count} months"
       offer:
         heading: "Test a rotation of your own"
@@ -48,11 +48,11 @@ en:
         dual_momentum:
           name: "Dual momentum"
           in_text: "dual momentum"
-          idea: "Gary Antonacci's Global Equities Momentum, from his book “Dual Momentum Investing”: US or foreign stocks, whichever rose the most over the last year, and US bonds in bad times. He moves to bonds once US stocks make less than Treasury bills. This test does so once the better of the two has fallen."
+          idea: "Gary Antonacci's Global Equities Momentum, from his book “Dual Momentum Investing”: US or foreign stocks, whichever rose the most over the last year, and US bonds in bad times. He moves to bonds once US stocks make less than Treasury bills. This test does so once the better of the two has fallen, and its foreign stocks are those of developed countries only."
         sector_rotation:
           name: "Sector rotation"
           in_text: "sector rotation"
-          idea: "Each month, the three sectors of the US stock market that rose the most. Meb Faber tested the idea from 1928 to 2009, over 1 to 12 months, in his paper “Relative Strength Strategies for Investing”: it beat buying and holding in about 70% of the years, before costs. This test compares six months."
+          idea: "Each month, the three sectors of the US stock market that rose the most. Meb Faber tested the idea from 1928 to 2009, over 1 to 12 months, in his paper “Relative Strength Strategies for Investing”: it beat buying and holding in about 70% of the years, before costs. This test compares six months, among nine sector funds: the other two, real estate and communication services, have only existed since 2015 and 2018."
         ivy_rotation:
           name: "Ivy rotation"
           in_text: "the Ivy rotation"
