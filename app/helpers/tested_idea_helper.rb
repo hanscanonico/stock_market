@@ -3,22 +3,44 @@
 module TestedIdeaHelper
   def tested_idea_names(idea) = idea.ideas.index_with { |example| example.template.name }
 
+  # The four of the page, then the one that the visitor looked up.
   def tested_asset_names(idea)
-    idea.assets.index_with do |example|
+    names = idea.assets.index_with do |example|
       example.symbol == "SPY" ? t("homepage.tested_idea.sp500") : arena_asset_label(example.symbol)
     end
+    idea.looked_up ? names.merge(idea.looked_up => idea.asset.common_name) : names
   end
 
+  # [[name, final amount, notes]]
   def tested_idea_figures(idea)
     test = idea.test
-    beat = test.beat_holding?
-    [{ name: idea.name, value: test.final_value, drop: test.max_drawdown_pct, better: beat },
-     { name: t("homepage.tested_idea.holding"), value: test.benchmark_value, drop: test.benchmark_max_drawdown_pct,
-       better: !beat }]
+    share = test.trade_record&.days_invested_pct
+    invested = t("homepage.tested_idea.invested", share: arena_share(share)) if share
+    [[idea.name, test.final_value, [tested_idea_drop(test.max_drawdown_pct), invested].compact],
+     [t("homepage.tested_idea.holding"), test.benchmark_value,
+      [tested_idea_drop(test.benchmark_max_drawdown_pct), t("homepage.tested_idea.always_invested")]]]
   end
 
+  # What a trader asks next: the numbers behind the rule, and how often it traded.
+  def tested_idea_details(idea)
+    record = idea.test.trade_record
+    trades = record && arena_counted("homepage.tested_idea.trades", record.closed_trades_count,
+                                     won: arena_count(record.winning_trades_count))
+    [*arena_template_rules(idea.template), trades].compact
+  end
+
+  def tested_idea_stance(idea)
+    since = idea.stance.since
+    t(arena_stance_key(idea.stance), scope: "homepage.tested_idea.stances", asset: idea.asset_in_text,
+                                     on: arena_date(idea.test.data_through), since: since && arena_date(since))
+  end
+
+  def tested_idea_drop(pct) = t("homepage.tested_idea.drop", drop: arena_share(pct.abs))
+
+  # The figures above the chart are its legend.
   def tested_idea_chart_words(idea)
-    { title: t("homepage.tested_idea.chart", amount: arena_money(Arena::Backtest::STAKE)),
-      label: arena_example_line(idea.test), names: [idea.name, t("homepage.tested_idea.holding")] }
+    test = idea.test
+    { label: arena_example_line(test), names: [idea.name, t("homepage.tested_idea.holding")],
+      keys: [t("homepage.tested_idea.chart", dates: arena_dates(test.starts_on, test.ends_on))] }
   end
 end

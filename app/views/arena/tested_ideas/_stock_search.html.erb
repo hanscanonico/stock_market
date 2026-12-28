@@ -1,0 +1,8 @@
+<%# locals: (idea:) %>
+<% search = quick_search_data(arena_tested_stocks_path(idea.template.slug), submit: "submit->quick-search#hurry:prevent") %>
+<%= form_with url: search_path, method: :get, class: "tested-idea-search", data: { turbo_frame: "_top", **search } do |f| %>
+  <%= render "shared/quick_search_box", form: f, frame: Arena::TestedIdea::STOCKS_FRAME, target: Arena::TestedIdea::FRAME,
+                                        id: "tested_stock", field_class: "tested-idea-stock", icon_size: 16, picked: "pick",
+                                        label: t("homepage.tested_idea.search", count: idea.stocks_count),
+                                        placeholder: t("homepage.tested_idea.stocks", count: idea.stocks_count) %>
+<% end %>

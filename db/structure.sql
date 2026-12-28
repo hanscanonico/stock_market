@@ -580,7 +580,9 @@ CREATE TABLE public.arena_stock_results (
     winning_trades_count integer NOT NULL,
     holding_value numeric NOT NULL,
     holding_max_drawdown_pct numeric NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL
+    created_at timestamp(6) without time zone NOT NULL,
+    month_end_values integer[] DEFAULT '{}'::integer[] NOT NULL,
+    holding_month_end_values integer[] DEFAULT '{}'::integer[] NOT NULL
 );
 
 
@@ -2854,6 +2856,13 @@ CREATE UNIQUE INDEX index_arena_snapshots_on_arena_round_id_and_date ON public.a
 
 
 --
+-- Name: index_arena_stock_results_on_data_through; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_stock_results_on_data_through ON public.arena_stock_results USING btree (data_through);
+
+
+--
 -- Name: index_arena_stock_results_on_example_symbol_and_example_key; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -3621,6 +3630,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228220000'),
 ('20261228100000'),
 ('20261228080000'),
 ('20261228054500'),

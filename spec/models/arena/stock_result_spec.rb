@@ -6,7 +6,7 @@ RSpec.describe Arena::StockResult do
   let(:newest) { Date.new(2026, 12, 21) }
 
   def store(symbol, **)
-    Arena::StockResult.strategies.each { |key| create(:arena_stock_result, example_key: key, example_symbol: symbol, **) }
+    Arena::StockResult.strategies.each { |key| create(:arena_stock_result, example_key: key, example_symbol: symbol, month_end_values: [1], **) }
   end
 
   def add_stock(symbol, first: Date.new(2015, 12, 1), last: newest, **)
@@ -48,6 +48,14 @@ RSpec.describe Arena::StockResult do
     expect(described_class.due_symbols).to eq(%w[PEP MCD])
   end
 
+  it "renews at once a stock whose results lack the values of their chart" do
+    %w[KO PEP].each { |symbol| add_stock(symbol) }
+    store("KO")
+    store("PEP", month_end_values: [])
+
+    expect(described_class.due_symbols).to eq(["PEP"])
+  end
+
   it "waits for most of the stocks, and leaves out a stock without every strategy", :aggregate_failures do
     %w[KO PEP MCD PG].each { |symbol| add_stock(symbol) }
     %w[KO PEP].each { |symbol| store(symbol) }
@@ -72,6 +80,20 @@ RSpec.describe Arena::StockResult do
     results = [-30.03, -30.04, -30.05].map { |drop| build(:arena_stock_result, max_drawdown_pct: drop, holding_max_drawdown_pct: -30.04) }
 
     expect(results.map(&:fell_less?)).to eq([true, false, false])
+  end
+
+  it "dates the values it is drawn from at the end of each month, and the last at the end of the test", :aggregate_failures do
+    result = build_stubbed(:arena_stock_result, starts_on: Date.new(2026, 10, 14), data_through: Date.new(2026, 12, 21),
+                                                month_end_values: [101, 102, 103], holding_month_end_values: [99, 98, 97])
+
+    expect(result.equity).to eq([["2026-10-31", 101], ["2026-11-30", 102], ["2026-12-21", 103]])
+    expect(result.benchmark).to eq([["2026-10-31", 99], ["2026-11-30", 98], ["2026-12-21", 97]])
+  end
+
+  it "has no value for a month whose only day of the test had no session" do
+    result = build_stubbed(:arena_stock_result, starts_on: Date.new(2026, 10, 31), data_through: Date.new(2026, 12, 31), month_end_values: [101, 102])
+
+    expect(result.equity).to eq([["2026-11-30", 101], ["2026-12-31", 102]])
   end
 
   it "has nothing to test without prices", :aggregate_failures do

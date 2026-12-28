@@ -1,0 +1,15 @@
+<%# locals: (search:, frame:, none:) %>
+<%= turbo_frame_tag frame do %>
+  <%= tag.div data: { quick_search_target: "answer", status: quick_search_status(search, none: none), guessed: ("" if search.guessed?) } do %>
+    <% if search.guessed? %>
+      <p class="quick-search-note"><%= t("error_pages.not_found.suggestions") %></p>
+    <% end %>
+    <% if search.assets.any? %>
+      <div id="<%= frame %>_options" role="listbox" aria-label="<%= t("quick_search.suggestions") %>">
+        <%= yield %>
+      </div>
+    <% else %>
+      <p class="quick-search-note"><%= none %></p>
+    <% end %>
+  <% end %>
+<% end %>

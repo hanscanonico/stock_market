@@ -1,0 +1,7 @@
+<%# locals: (search:, slug:) %>
+<% frame = Arena::TestedIdea::STOCKS_FRAME %>
+<%= render layout: "searches/answer", locals: { search: search, frame: frame, none: t("homepage.tested_idea.not_tested", query: search.query) } do %>
+  <% search.assets.each do |asset| %>
+    <%= render "searches/asset", asset: asset, url: arena_example_path(slug: slug, asset: asset.symbol.downcase), frame: frame %>
+  <% end %>
+<% end %>

@@ -53,6 +53,8 @@ module Arena
       end
     end
 
+    def month_end_values(points) = points.to_h { |date, value| [date.to_s.first(7), value] }.values
+
     # The deepest fall from a previous high, as a negative percentage; nil without two points.
     def max_drawdown_pct(points)
       return if points.size < 2

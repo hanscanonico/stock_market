@@ -37,6 +37,17 @@ RSpec.describe Arena::StockStudyService do
     expect(trend).to have_attributes(closed_trades_count: 1, winning_trades_count: 0)
   end
 
+  it "keeps what each month left, to the dollar, to draw the strategy beside the stock", :aggregate_failures do
+    described_class.call(symbol: "KO", days: window)
+
+    trend = results["200_day_average"]
+    expect(trend.month_end_values.size).to eq(4)
+    expect(trend.month_end_values.last).to eq(trend.final_value.round)
+    expect(trend.holding_month_end_values.last).to eq(trend.holding_value.round)
+    january = Assets::Value.where(date: [window.first, Date.new(2025, 1, 31)]).order(:date).pluck(:close)
+    expect(trend.holding_month_end_values.first).to be_within(1).of(100_000 * january.last / january.first)
+  end
+
   it "takes the trading costs out of what a strategy made" do
     described_class.call(symbol: "KO", days: window)
     with_costs = results["200_day_average"].final_value

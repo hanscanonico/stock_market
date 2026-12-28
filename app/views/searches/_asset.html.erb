@@ -1,0 +1,6 @@
+<%# locals: (asset:, url:, frame:) %>
+<%= quick_search_option url, id: dom_id(asset, frame) do %>
+  <span class="quick-search-name truncate"><%= asset.processed_name %></span>
+  <span class="quick-search-category"><%= t("quick_search.categories.#{asset.category}") %></span>
+  <span class="quick-search-symbol"><%= asset.symbol %></span>
+<% end %>

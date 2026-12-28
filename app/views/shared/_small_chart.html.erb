@@ -3,7 +3,9 @@
                data: { controller: "chart-reading", chart_reading_points_value: readings,
                        action: "pointerdown@window->chart-reading#pressElsewhere" } do %>
   <figcaption>
-    <p class="small-chart-title"><%= title %></p>
+    <% if title %>
+      <p class="small-chart-title"><%= title %></p>
+    <% end %>
     <% if keys %>
       <div class="small-chart-keys" data-longest="<%= readings.map(&:last).max_by(&:length) %>">
         <div class="small-chart-legend">

@@ -23,4 +23,7 @@ module SmallChartsHelper
       [point.across, 0, [l(point.date, format: index.zero? ? :session : "%b %Y"), *amounts]]
     end
   end
+
+  # For a chart whose legend stays: the texts of a point take its place together.
+  def readings_in_one(readings) = readings.map { |*place, texts| [*place, texts.join(" · ")] }
 end
