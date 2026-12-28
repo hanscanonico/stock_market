@@ -128,7 +128,7 @@ module Arena
     def untouched
       return @untouched if defined?(@untouched)
 
-      @untouched = (Untouched.new(points: dated(@backtest.untouched)) if @backtest.untouched.any?)
+      @untouched = (Untouched.new(points: @backtest.untouched) if @backtest.untouched.any?)
     end
 
     # What the same rules made from a few later days: the lowest, the highest and how late the last one started.

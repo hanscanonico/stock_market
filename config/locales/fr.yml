@@ -1078,7 +1078,7 @@ fr:
         pitch: "Des fonds cotés au-dessus de leur moyenne à 200 jours, vendus quand ils passent dessous."
     strategies:
       custom_rules: "Applique les règles d'achat et de vente de son propriétaire."
-      fixed_mix: "Détient les actifs choisis par son propriétaire dans des proportions fixes, comme 60\_% d'actions et 40\_% d'obligations, et les rééquilibre à intervalles réguliers."
+      fixed_mix: "Détient les actifs choisis par son propriétaire dans des proportions fixes, comme 60\_% d'actions et 40\_% d'obligations, et peut les y ramener à intervalles réguliers."
       assistant_picks: "Détient ce que choisit l'assistant IA de son propriétaire, comme Claude ou ChatGPT."
       oversold_rsi: "Achète les actifs les plus survendus, en pariant sur un rebond après une forte baisse."
       momentum_5d: "Achète les meilleures performances récentes, en pariant que la tendance continue."

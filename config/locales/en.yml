@@ -902,7 +902,7 @@ en:
         pitch: "Funds priced above their 200-day average, sold once they fall below it."
     strategies:
       custom_rules: "Trades its owner's own buy and sell rules."
-      fixed_mix: "Holds its owner's mix of assets at set percentages, such as 60% stocks and 40% bonds, and rebalances it on a schedule."
+      fixed_mix: "Holds its owner's mix of assets at set percentages, such as 60% stocks and 40% bonds, and can bring it back to them on a schedule."
       assistant_picks: "Holds what its owner's AI assistant picks, such as Claude or ChatGPT."
       oversold_rsi: "Buys the most oversold assets, betting that sharp drops reverse."
       momentum_5d: "Buys the strongest recent performers, betting that trends continue."

@@ -49,7 +49,10 @@ RSpec.describe "A backtest of a fixed mix" do
   it "leaves the comparison out for a mix that nothing was done to", :aggregate_failures do
     expect(test_of("never").untouched).to be_empty
     expect(test_of("year", { "SPY" => 100 }).untouched).to be_empty
-    expect(test_of("year", horizon: "year").untouched).to be_empty
+  end
+
+  it "leaves it out of rounds of a fixed length, which each start from the percentages" do
+    expect(test_of("quarter", horizon: "year").untouched).to be_empty
   end
 
   it "compares a single asset beside cash too" do

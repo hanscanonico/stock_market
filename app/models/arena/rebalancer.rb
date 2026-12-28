@@ -100,17 +100,15 @@ module Arena
       end
     end
 
-    # Stale while its category still quotes: delisted, not an outage. No fee: docs/adr/0017-stale-holdings-exit.md.
+    # No fee: docs/adr/0017-stale-holdings-exit.md.
     def exit_stale(positions)
       return if positions.empty?
 
       quote_all(positions.map(&:asset))
-      stale = positions.select { |position| stale_with_price?(@quotes.fetch(position.asset_id)) }
-      return if stale.empty?
-
-      quoting = universe.to_set(&:category)
-      stale.select { |position| quoting.include?(position.asset.category) }.each do |position|
+      positions.each do |position|
         quote = @quotes.fetch(position.asset_id)
+        next unless stale_with_price?(quote) && UniverseService.market_quotes?(position.asset, as_of: @on)
+
         @ledger.sell(position, price: quote.close, proceeds: position.shares * quote.usd_close, fee: 0.to_d, on: @on)
         @on_stale_exit.call(StaleExit.new(asset: position.asset, quote: quote))
       end

@@ -59,6 +59,28 @@ RSpec.describe Arena::UniverseService do
     end
   end
 
+  describe ".market_quotes?" do
+    let(:taiwan) { create(:index, symbol: "^TWII", currency: "TWD") }
+
+    def quote(factory, **attributes)
+      asset = create(factory, **attributes)
+      [today - 1, today].each { |date| create(:stock_value, asset: asset, date: date) }
+    end
+
+    it "is true while others of its kind and currency have recent prices" do
+      quote(:index, symbol: "^TWOII", currency: "TWD")
+
+      expect(described_class.market_quotes?(taiwan, as_of: today)).to be(true)
+    end
+
+    it "is false during a holiday of its own market, whatever trades elsewhere" do
+      quote(:index, symbol: "^GSPC", currency: "USD")
+      quote(:stock, symbol: "TSMC", currency: "TWD")
+
+      expect(described_class.market_quotes?(taiwan, as_of: today)).to be(false)
+    end
+  end
+
   context "with a fund that trades only by name" do
     let(:cash_fund) { create(:etf, symbol: "CASHY") }
 

@@ -43,7 +43,7 @@ module Arena
     def comparisons
       mix = @agent.mix
       return { even_split: Replay::EvenSplit.new(market: @market, agent: @agent) } unless mix
-      return {} unless mix.rebalances?
+      return {} unless mix.rebalances? && @agent.continuous? # each round of a fixed length starts from the percentages
 
       left_alone = { **@agent.config, "rebalance" => "never" }
       { untouched: walk_of(Agent.new(strategy_key: @agent.strategy_key, horizon: @agent.horizon, config: left_alone)) }

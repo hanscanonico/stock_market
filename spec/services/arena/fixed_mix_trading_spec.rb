@@ -109,6 +109,22 @@ RSpec.describe "An agent that holds a fixed mix" do
     end
   end
 
+  context "with a part delisted while its market trades on" do
+    let(:agent) { agent_with("year", "SPY" => 60, "GONE" => 40) }
+    let(:gone) { create(:stock, symbol: "GONE") }
+
+    before do
+      store(gone, weekdays(first_day - 14, first_day + 2).index_with(20))
+      store(create(:stock, symbol: "KO"), weekdays(first_day - 14, new_year + 1).index_with(70))
+      run(first_day, first_day + 11, new_year + 1)
+    end
+
+    it "sells it though the mix has no other share, and goes on with the rest", :aggregate_failures do
+      expect(round.trades.side_sell.find_by!(asset: gone)).to have_attributes(price: 20, fee: 0, executed_on: first_day + 11)
+      expect(shares_of_the_whole(on: new_year + 1)).to eq("SPY" => 60.0)
+    end
+  end
+
   context "with a part that is bought out for cash" do
     before do
       stub_const("AssetTakeover::REGISTRY", { "IEF" => AssetTakeover.new(symbol: "IEF", closed_on: Date.new(2025, 12, 22),

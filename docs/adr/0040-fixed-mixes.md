@@ -19,16 +19,18 @@ answered for one pair of funds, in a table.
   pass 65%") would be one more number to explain, for a result that hardly differs.
 - **All of it on one day, or nothing.** That day is the first on which every asset has a close of its own that can be
   trusted. Selling stocks on a day when bonds can't be bought would leave the money out of both.
-- **An asset that can't be traded any more leaves its part in cash.** The others keep the percentages they were given.
-  A part without a price on the first day is bought as soon as it has one.
+- **An asset that can't be traded any more leaves its part in cash**, once it is sold at its last close
+  ([ADR 0017](0017-stale-holdings-exit.md)). The others keep the percentages they were given. A part without a price on
+  the first day is bought as soon as it has one.
 - **Sales come first**, then what they brought in is shared between the parts that fell short, after costs. An order
   under a dollar isn't made. `Arena::MixOrders` works them out, and knows nothing of prices or books.
 - **One holding for each asset, bought and sold in part.** Its entry price is the average paid. Holdings follow the bars
   ([ADR 0024](0024-holdings-follow-the-bars.md)) by comparing the price paid with today's version of the same close, and
   an average is the close of no day: `restated_from` keeps the close of the last purchase, that of `entry_priced_on`.
 - **A backtest shows it beside itself, never rebalanced**, at the same costs: what it became, and its worst drop from a
-  high, as people rebalance for the drop more than for the gain. The equal split, the later starts and the record of
-  trades are left out. They measure a choice among assets or the timing of whole trades, and a mix makes neither.
+  high, as people rebalance for the drop more than for the gain. Rounds of a fixed length go without: each one starts
+  from the percentages again. The equal split, the later starts and the record of trades are left out. They measure a
+  choice among assets or the timing of whole trades, and a mix makes neither.
 
 ## Consequences
 

@@ -40,4 +40,10 @@ RSpec.describe Arena::MixOrders do
     expect(close.purchases(cash: 0.to_d)).to be_empty
     expect(orders({ stocks: 60_001, bonds: 39_999 }, 0, { stocks: "0.6", bonds: "0.4" }).sales).to have_key(:stocks)
   end
+
+  it "makes no order under a dollar for a part that the cash can't top up" do
+    short = orders({ stocks: "49998.90", bonds: "25000.60", gold: "25000.50" }, 0, { stocks: "0.5", bonds: "0.25", gold: "0.25" })
+
+    expect(short.purchases(cash: "0.90".to_d)).to be_empty
+  end
 end

@@ -24,7 +24,7 @@ module Arena
 
       kept = @whole * (1 - @targets.values.sum)
       affordable = ((cash - kept) / missing.values.sum).clamp(0, 1)
-      missing.transform_values { |gap| (gap * affordable).floor(2) }
+      missing.transform_values { |gap| (gap * affordable).floor(2) }.select { |_asset, dollars| dollars >= SMALLEST }
     end
 
     private
