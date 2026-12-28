@@ -10,7 +10,6 @@ module Assets
     # Fewer daily changes say little about how much a price swings.
     FEWEST_CHANGES = 20
     LONGEST_BY_MONTH = 2.years
-    FIRST_DAYS = { year: ->(date) { Date.new(date.year) }, month: ->(date) { Date.new(date.year, date.month) } }.freeze
 
     # +first+, +last+, +highest+ and +lowest+ are [date, close]. A rate changes in points and has no +swings+.
     Result = Data.define(:first, :last, :change, :highest, :lowest, :swings, :years, :months, :holes)
@@ -32,7 +31,8 @@ module Assets
 
       first, last = closes.values_at(0, -1)
       Result.new(first: first, last: last, change: change(first, last), highest: closes.max_by(&:last),
-                 lowest: closes.min_by(&:last), swings: swings, years: spans(:year), months: months, holes: holes)
+                 lowest: closes.min_by(&:last), swings: (swings(first, last) unless @asset.rate?),
+                 years: spans(:year), months: months, holes: holes)
     end
 
     private
@@ -62,16 +62,10 @@ module Assets
 
     def change((_, before), (_, after)) = @asset.rate? ? after - before : change_percent(before, after)
 
-    def swings
-      return if @asset.rate?
-
+    def swings((first, before), (last, after))
+      yearly = annualized_percent(after / before, first, last) if last >= first.next_year
       worst, best = extreme_days if days.many?
       Swings.new(yearly: yearly, best_day: best, worst_day: worst, largest_fall: largest_fall, volatility: volatility)
-    end
-
-    def yearly
-      (first, before), (last, after) = closes.values_at(0, -1)
-      annualized_percent(after / before, first, last) if last >= first.next_year
     end
 
     def extreme_days
@@ -111,7 +105,7 @@ module Assets
 
     # Those that the period covers from their first session, each measured from the last close before it.
     def spans(unit)
-      sessions = bars.group_by { |date, _| FIRST_DAYS.fetch(unit).call(date) }
+      sessions = bars.group_by { |date, _| date.public_send(:"beginning_of_#{unit}") }
       sessions.each_cons(2).filter_map do |(_, before), (first_day, within)|
         next if @from && within.first.first < @from
         next if first_day - before.last.first > START_TOLERANCE_DAYS
@@ -122,11 +116,10 @@ module Assets
 
     def span(first_day, last_day, before, after)
       date, = after
-      if after == bars.last
-        up_to = date unless ExchangeSession.last_close?(date, last_day)
-      elsif last_day - date > START_TOLERANCE_DAYS
-        return
-      end
+      newest = after == bars.last
+      return if !newest && last_day - date > START_TOLERANCE_DAYS
+
+      up_to = date if newest && !ExchangeSession.last_close?(date, last_day)
       Span.new(first_day: first_day, change: change(before, after), up_to: up_to)
     end
   end

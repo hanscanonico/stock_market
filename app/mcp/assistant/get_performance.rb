@@ -37,10 +37,10 @@ module Assistant
     end
 
     def without_closes(asset)
-      first, last = [asset.asset_values.minimum(:date), asset.asset_values.maximum(:date)].map { it&.iso8601 }
+      first, last = asset.asset_values.pick(Arel.sql("MIN(date)"), Arel.sql("MAX(date)"))
       return I18n.t("assistant.no_closes") unless first
 
-      I18n.t("assistant.no_closes_then", first: first, last: last)
+      I18n.t("assistant.no_closes_then", first: first.iso8601, last: last.iso8601)
     end
   end
 end
