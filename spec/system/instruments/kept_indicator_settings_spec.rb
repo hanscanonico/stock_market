@@ -47,7 +47,6 @@ RSpec.describe "Indicator settings a member changes", :js do
     it "are drawn all the same", :aggregate_failures do
       visit instrument_path("AAPL")
       expect(page).to have_field("ichimoku_params[tenkan]", with: "9")
-      logout(:user)
       forget_session
       fill_in "ichimoku_params[tenkan]", with: "12\t"
 
