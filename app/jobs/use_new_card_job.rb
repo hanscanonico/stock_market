@@ -2,7 +2,6 @@
 
 class UseNewCardJob < ApplicationJob
   queue_as :default
-  self.enqueue_after_transaction_commit = true
 
   PASSING_ERRORS = [Stripe::APIConnectionError, Stripe::APIError, Stripe::RateLimitError].freeze
 
