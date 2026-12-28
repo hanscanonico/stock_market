@@ -1,0 +1,28 @@
+.saved-screen {
+  display: grid;
+  grid-template: "name" "condition" "facts" "actions" / minmax(0, 1fr);
+  gap: 0 var(--space-6);
+  padding-block: var(--space-3) var(--space-1);
+}
+
+.saved-screen > h2 {
+  grid-area: name;
+  margin: 0;
+  font-size: var(--font-size-lg);
+  overflow-wrap: anywhere;
+}
+
+.saved-screen > p { margin: 0; }
+
+.saved-screen > .alert-condition { grid-area: condition; }
+
+.saved-screen .btn { white-space: normal; }
+
+@media (min-width: 48em) {
+  .saved-screen {
+    grid-template:
+      "name condition"
+      "name facts"
+      "name actions" / minmax(0, 1fr) minmax(0, 2fr);
+  }
+}

@@ -26,6 +26,11 @@ module ApplicationHelper
     safe_join([tag.span(label, class: "hidden-mobile"), tag.span(short, class: "hidden-desktop")], " ")
   end
 
+  # The same words on each item of a list: +item+ tells them apart for those who hear the page.
+  def words_on(item, words)
+    safe_join([words, tag.span(", #{item}", class: "visually-hidden")])
+  end
+
   def line_of_links(label, links)
     tag.p(safe_join([label, safe_join(links, ", ")], " "), class: "text-muted text-sm mt-1")
   end

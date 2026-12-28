@@ -1468,7 +1468,8 @@ fr:
     index:
       title: "Screeners enregistrés"
       new_screen: "Nouveau screener"
-      empty: "Vous n'avez encore enregistré aucun screener. Réglez-en un sur la page Screener, puis enregistrez-le."
+      how: "Chacun est relancé tous les jours, sur les dernières clôtures, sauf si vous le mettez en pause."
+      empty: "Vous n'avez aucun screener enregistré. En voici deux pour commencer. Une fois enregistrés, ils parcourent aussi les actions européennes."
     form:
       name_placeholder: "Nommez ce screener"
       save: "Enregistrer ce screener"
@@ -1476,18 +1477,32 @@ fr:
       saved_hint: "Ce screener est enregistré et relancé chaque jour. Renommez-le ou supprimez-le ici."
       free_hint: "Les screeners enregistrés sont relancés chaque jour. Passez à Pro pour recevoir les nouveaux résultats par e-mail."
       quota_reached: "Vous avez atteint la limite de %{limit} screeners enregistrés. Supprimez-en un pour en enregistrer un autre."
-    daily_email_badge: "E-mail quotidien"
-    notify_pro_gate: "Recevoir les nouveaux résultats par e-mail — Pro"
-    last_run: "dernier scan il y a %{time} · %{count} résultats"
+    ideas:
+      oversold: "Actions survendues"
+      overbought: "Actions surachetées"
+      list: "Voir la liste"
+    found:
+      zero: "Aucune action américaine à la dernière clôture."
+      one: "%{count} action américaine à la dernière clôture :"
+      other: "%{count} actions américaines à la dernière clôture :"
+    all_assets: "Tous les actifs"
+    daily_email: "Nouveaux résultats par e-mail, une fois par jour"
+    notify_pro_gate: "Recevoir par e-mail — Pro"
+    never_run:
+      expected: "Pas encore lancé. Le premier scan a lieu sous 24 heures."
+      waiting: "Pas encore lancé"
+    last_run:
+      zero: "Aucun résultat au dernier scan, il y a %{time}"
+      one: "%{count} résultat au dernier scan, il y a %{time}"
+      other: "%{count} résultats au dernier scan, il y a %{time}"
     status:
-      active: "Actif"
       paused: "En pause"
     actions:
-      enable_email: "Activer l'e-mail quotidien"
-      disable_email: "Désactiver l'e-mail quotidien"
+      enable_email: "Recevoir par e-mail"
+      disable_email: "Arrêter les e-mails"
       pause: "Mettre en pause"
       resume: "Réactiver"
-      run_now: "Lancer maintenant"
+      run_now: "Relancer"
       delete: "Supprimer"
       confirm_delete: "Supprimer ce screener enregistré ?"
     flash:

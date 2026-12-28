@@ -4,6 +4,6 @@
   <% end %>
 <% else %>
   <%= turbo_stream.replace "saved_screeners" do %>
-    <p class="alert-gone text-muted" tabindex="-1" autofocus><%= t("saved_screeners.index.empty") %></p>
+    <%= render "ideas", ideas: @ideas, focused: true %>
   <% end %>
 <% end %>

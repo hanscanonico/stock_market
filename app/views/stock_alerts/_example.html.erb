@@ -4,12 +4,7 @@
   <% if page.session_date %>
     <p class="text-sm">
       <strong><%= t("stock_alerts.fired", count: example.total) %></strong>
-      <% example.shown.each do |match| %>
-        <%= link_to match.symbol, instrument_path(match.symbol), title: match.name, class: "stock-alert-symbol" %>
-      <% end %>
-      <% if example.hidden_count.positive? %>
-        <span class="text-muted"><%= t("stock_alerts.more", count: example.hidden_count) %></span>
-      <% end %>
+      <%= render "stock_alerts/symbols", matches: example.shown, hidden_count: example.hidden_count %>
     </p>
   <% end %>
   <div class="flex flex-wrap items-center gap-4 text-sm">

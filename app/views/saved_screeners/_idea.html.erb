@@ -1,0 +1,17 @@
+<%# locals: (idea:) %>
+<li class="stock-alert">
+  <h2><%= t("ready_screens.#{idea.screen.key}.title") %></h2>
+  <p class="text-secondary text-sm"><%= t("stock_alerts.examples.rsi_#{idea.screen.key}.meaning") %></p>
+  <% if idea.matches %>
+    <p class="text-sm">
+      <strong><%= t("saved_screeners.found", count: idea.total) %></strong>
+      <%= render "stock_alerts/symbols", matches: idea.shown, hidden_count: idea.hidden_count %>
+    </p>
+  <% end %>
+  <div class="flex flex-wrap items-center gap-4 text-sm">
+    <%= button_to words_on(idea.name, t("saved_screeners.form.save")), saved_screeners_path,
+                  params: { saved_screener: idea.attributes }, class: "btn btn-outline btn-sm",
+                  form: { data: { controller: "analytics", action: "submit->analytics#track", analytics_event_value: "saved_screener_created" } } %>
+    <%= link_to words_on(idea.name, t("saved_screeners.ideas.list")), ready_screen_path(idea.screen) %>
+  </div>
+</li>
