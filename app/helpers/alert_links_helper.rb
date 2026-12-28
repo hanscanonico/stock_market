@@ -39,6 +39,6 @@ module AlertLinksHelper
 
   # Counted once for all the links of a page.
   def alert_access
-    @alert_access ||= !user_signed_in? || Entitlement.alert_quota_left?(current_user) ? :open : :pro
+    @alert_access ||= Entitlement.alert_quota_left?(current_user) ? :open : :pro
   end
 end

@@ -6,6 +6,7 @@ class ApplicationController < ActionController::Base
   include ClosedLaunchOffer
   include SignupAttribution
   include StaleForms
+  include WantedProTrial
 
   # Safari 16.4 is the first with import maps. Chrome 109 and Firefox 115 are the last for Windows 7.
   allow_browser versions: { safari: 16.4, chrome: 109, firefox: 115, opera: 95, ie: false }, unless: :page_preview?

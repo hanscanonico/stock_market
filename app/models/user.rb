@@ -89,6 +89,9 @@ class User < ApplicationRecord
 
   def pro_trial_available? = free? && pro_trial_ends_at.nil? && never_subscribed?
 
+  # Asked for before the account existed (WantedProTrial).
+  def pro_trial_due? = pro_trial_wanted? && pro_trial_available?
+
   def pro_trial_running? = pro_trial_ends_at.present? && pro_trial_ends_at.future? && never_subscribed?
 
   def pro_ends_on

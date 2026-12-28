@@ -13,6 +13,7 @@ module Users
 
         record_analytics_consent(user)
         forget_signup_source
+        forget_wanted_pro_trial
         Funnel::TrackService.call(user:, event: :signed_up)
       end
     end
@@ -35,7 +36,8 @@ module Users
 
     def build_resource(hash = {})
       super
-      resource.assign_attributes(locale: I18n.locale, **signup_source.user_attributes)
+      resource.assign_attributes(locale: I18n.locale, pro_trial_wanted: pro_trial_wanted?,
+                                 **signup_source.user_attributes)
     end
 
     # The messages say where the link was sent, so that a mistyped address shows.

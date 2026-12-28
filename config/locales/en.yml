@@ -61,7 +61,7 @@ en:
       description: "Manage your saved screens and daily new-match emails."
     pricing:
       title: "Pricing: Free and Pro Plans"
-      description: "Start free, or get Pro for €%{price} a month: unlimited alerts, screener scans, strategy backtests and Alpha Arena agents, with an email when they trade."
+      description: "Start free, try Pro for 7 days without a card, or get Pro for €%{price} a month: unlimited alerts, screener scans, backtests and Alpha Arena agents."
     alpha_arena:
       title: "Can Any Strategy Beat the S&P 500? Alpha Arena"
       agent_title: "%{name}: Results vs the S&P 500"
@@ -1305,6 +1305,7 @@ en:
     arena_follow_signup: "Create a free account to get these emails. You'll come back to this strategy to switch them on."
     arena_backtest_signup: "Create a free account to run your backtest. Your strategy will be waiting for you."
     subscription_signup: "Create a free account first. You can subscribe to Pro as soon as you sign in."
+    pro_trial_signup: "Create a free account, and your 7 days of Pro start as soon as you sign in. No card needed."
     arena_backtest_signup_only: "Create a free account to run your backtest."
     arena_public_agent: "Putting your agent on the public leaderboard is a Pro feature."
     arena_backtest_limit: "You've used your free backtests for the last 24 hours. Pro has no daily limit."
@@ -1369,7 +1370,7 @@ en:
     registrations:
       new:
         title: "Create a free account"
-        subtitle: "With a watchlist, email alerts and saved screens"
+        subtitle: "With a watchlist, email alerts and saved screens, and Pro free to try for 7 days"
         sign_up_button: "Sign up"
         have_account: "Already have an account?"
         sign_in: "Sign in"

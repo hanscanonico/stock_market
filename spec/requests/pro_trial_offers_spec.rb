@@ -38,8 +38,13 @@ RSpec.describe "Pro trial offers" do
     expect(trial_form.at_css("[name=back_to]")["value"]).to eq(scan)
   end
 
-  it "is offered beside the price of Pro" do
+  it "is offered beside the price of Pro, to visitors too", :aggregate_failures do
     get new_subscription_path
+    expect(plan_card.at_css("form[action='#{pro_trial_path}'] button").text).to eq(offer)
+
+    sign_out user
+    get new_subscription_path
+    expect(plan_card.text).to include("No card needed")
     expect(plan_card.at_css("form[action='#{pro_trial_path}'] button").text).to eq(offer)
   end
 

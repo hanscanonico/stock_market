@@ -1856,7 +1856,8 @@ CREATE TABLE public.users (
     internal boolean DEFAULT false NOT NULL,
     pro_trial_ends_at timestamp(6) without time zone,
     welcome_emails_from date,
-    welcome_emails_step integer DEFAULT 0 NOT NULL
+    welcome_emails_step integer DEFAULT 0 NOT NULL,
+    pro_trial_wanted boolean DEFAULT false NOT NULL
 );
 
 
@@ -3614,6 +3615,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228012000'),
 ('20261228001000'),
 ('20261227235000'),
 ('20261227233000'),
