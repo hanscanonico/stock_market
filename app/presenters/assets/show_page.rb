@@ -150,6 +150,13 @@ module Assets
       @strategy_tests = StrategyTests.for(asset)
     end
 
+    # Nil too for an asset without a price of these days, or whose company is gone.
+    def highlights
+      return if asset.retired? || fate_notice || !asset.recently_priced?
+
+      Highlights.new(asset: asset, returns: newest_price.returns_strip, tests: strategy_tests).then { it if it.any? }
+    end
+
     def claude_picks
       return @claude_picks if defined?(@claude_picks)
 

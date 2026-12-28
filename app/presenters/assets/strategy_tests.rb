@@ -44,9 +44,9 @@ module Assets
     def starts_on = @runs.first.starts_on
     def ends_on = @runs.first.ends_on
 
-    def tally
-      I18n.t("assets.show.strategy_tests.tally", count: @runs.count(&:beat_holding?), total: @runs.size)
-    end
+    def total = @runs.size
+    def won = @runs.count(&:beat_holding?)
+    def tally = I18n.t("assets.show.strategy_tests.tally", count: won, total: total)
 
     # Nil unless other strategies were last tested over other days.
     def left_out_note
@@ -55,7 +55,7 @@ module Assets
 
     def holding_tally
       held = rows.count { |row| row.stance&.held }
-      I18n.t("assets.show.strategy_tests.holding_tally", count: held, total: @runs.size)
+      I18n.t("assets.show.strategy_tests.holding_tally", count: held, total: total)
     end
 
     def rows

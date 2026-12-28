@@ -1,0 +1,22 @@
+<%# locals: (highlights:) %>
+<dl class="asset-highlights">
+  <% if (tests = highlights.tests) %>
+    <div class="asset-highlight">
+      <dt><%= t("assets.highlights.tests.label", total: tests.total, year: tests.starts_on.year) %></dt>
+      <dd><%= link_to t("assets.highlights.tests.result", count: tests.won), "#asset-strategy-tests-title" %></dd>
+    </div>
+  <% end %>
+  <% if (growth = highlights.growth) %>
+    <div class="asset-highlight">
+      <dt><%= t("assets.highlights.growth.label", count: growth.years, amount: simulation_money(highlights.class::STAKE, highlights.asset)) %></dt>
+      <dd>
+        <%= link_to_simulation t("assets.highlights.growth.result", worth: simulation_money(growth.worth, highlights.asset)),
+                               highlights.asset.symbol, amount: highlights.class::STAKE, frequency: "once", start_date: growth.from, rel: "nofollow" %>
+      </dd>
+    </div>
+  <% end %>
+  <div class="asset-highlight">
+    <dt><%= t("assets.highlights.alert.label") %></dt>
+    <dd><%= alert_link t("assets.highlights.alert.result"), new_price_alert_path(asset_id: highlights.asset.id) %></dd>
+  </div>
+</dl>

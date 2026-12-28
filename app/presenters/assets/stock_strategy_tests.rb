@@ -25,9 +25,9 @@ module Assets
     def starts_on = @results.first.starts_on
     def ends_on = @results.first.data_through
 
-    def tally
-      I18n.t("assets.show.strategy_tests.tally", count: @results.count(&:beat_holding?), total: @results.size)
-    end
+    def total = @results.size
+    def won = @results.count(&:beat_holding?)
+    def tally = I18n.t("assets.show.strategy_tests.tally", count: won, total: total)
 
     # A weekly test can't say what a strategy holds today.
     def holding_tally = nil

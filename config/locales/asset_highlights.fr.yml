@@ -1,0 +1,17 @@
+fr:
+  assets:
+    highlights:
+      tests:
+        label: "%{total} stratégies de trading, testées depuis %{year}"
+        result:
+          zero: "Aucune ne fait mieux que la simple conservation"
+          one: "%{count} fait mieux que la simple conservation"
+          other: "%{count} font mieux que la simple conservation"
+      growth:
+        label:
+          one: "%{amount} investis il y a un an"
+          other: "%{amount} investis il y a %{count} ans"
+        result: "Environ %{worth} aujourd'hui"
+      alert:
+        label: "Vous attendez un prix ?"
+        result: "Un e-mail dès que le cours l'atteint"

@@ -20,8 +20,8 @@ module ArticlesHelper
   def link_to_alerts(text, **) = link_to(text, alerts_nav_path, data: { turbo_prefetch: false }, **)
 
   # Loaded on hover, the page would use up one of a guest's simulations of the day.
-  def link_to_simulation(text, symbol, amount:, start_date:, compare_with: nil, data: {}, **)
-    params = { asset_symbol: symbol, amount: amount, start_date: start_date, frequency: "monthly",
+  def link_to_simulation(text, symbol, amount:, start_date:, frequency: "monthly", compare_with: nil, data: {}, **)
+    params = { asset_symbol: symbol, amount: amount, start_date: start_date, frequency: frequency,
                comparison_asset_symbol: compare_with }
     link_to(text, investment_simulations_path(params.compact), data: { turbo_prefetch: false, **data }, **)
   end
