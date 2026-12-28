@@ -1,0 +1,12 @@
+<%= t(".renews", date: l(@renews_at.to_date, format: :long), amount: format_asset_price(@amount, @currency)) %>
+
+<%= t(".choice") %>
+
+----------------------------------------
+<%= t(".deadline", time: l(@renews_at, format: t(".time_format"))) %>
+----------------------------------------
+
+<%= t(".to_cancel") %>
+<%= t(".link") %><%= t("arena.colon") %><%= edit_user_registration_url(anchor: "subscription") %>
+
+<%= t(".to_keep") %>

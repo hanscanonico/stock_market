@@ -1,0 +1,12 @@
+fr:
+  plan_mailer:
+    renewal_notice:
+      time_zone: "Europe/Paris"
+      time_format: "%-d %B %Y à %Hh%M (heure de Paris)"
+      subject: "Votre plan Pro annuel se renouvelle le %{date}"
+      renews: "Votre plan annuel VantageLedger Pro se renouvelle automatiquement le %{date}, pour un an, au prix de %{amount}."
+      choice: "Vous pouvez choisir de ne pas le renouveler."
+      deadline: "Date limite pour ne pas renouveler\_: %{time}"
+      to_cancel: "Pour résilier, ouvrez « Gérer la facturation » sur la page de votre compte. Vous gardez Pro jusqu'à cette date, et plus rien ne sera prélevé."
+      link: "Ouvrir la page de votre compte"
+      to_keep: "Pour garder Pro, vous n'avez rien à faire."

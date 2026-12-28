@@ -1862,7 +1862,8 @@ CREATE TABLE public.users (
     welcome_emails_from date,
     welcome_emails_step integer DEFAULT 0 NOT NULL,
     pro_trial_wanted boolean DEFAULT false NOT NULL,
-    session_token character varying
+    session_token character varying,
+    renewal_notice_sent_at timestamp(6) without time zone
 );
 
 
@@ -3620,6 +3621,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228100000'),
 ('20261228080000'),
 ('20261228054500'),
 ('20261228041000'),
