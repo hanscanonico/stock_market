@@ -83,6 +83,11 @@ RSpec.configure do |config|
     Warden.asset_paths.push(%r{/manifest\.webmanifest\z})
   end
 
+  # In a browser, so would the prices that an open page asks for by itself. A request spec signs in to ask for them.
+  live_requests = %r{/live(-|\z)}
+  config.before(:each, :js) { Warden.asset_paths.push(live_requests) }
+  config.after(:each, :js) { Warden.asset_paths.delete(live_requests) }
+
   config.after(:each, type: :system) do
     Capybara.reset_sessions!
   end

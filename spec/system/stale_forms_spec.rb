@@ -28,7 +28,6 @@ RSpec.describe "A form left open while the session changed", :forgery_protection
     login_as(member, scope: :user)
     visit instrument_path("AAPL")
     follow
-    logout(:user)
     forget_session
     2.times do
       follow.click
