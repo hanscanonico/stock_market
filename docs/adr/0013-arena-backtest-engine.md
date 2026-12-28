@@ -64,6 +64,8 @@ from the live one without anyone noticing.
   broadcast before a short replay can end.
 - Every run is kept, with its trades: nothing deletes it. Its owner can give it a name (`arena_backtests.name`), which
   puts it at the top of their list. Only the owner sees the name, as a run's page opens to anyone with its link.
+- Two runs are compared over the days that both cover (`Arena::SideBySide`), each counted from one stake on the first of
+  them. Their own totals can't be: a run that began ten years earlier made more for that reason alone.
 - Each run is drawn against buy-and-hold of its strategy's benchmark (`Arena::Benchmark::BY_CATEGORY`,
   SPY by default): the stake bought at the first day's close, no fees. Stored closes
   are adjusted for splits and dividends, so both sides include them. A run that starts before the benchmark's first price says so

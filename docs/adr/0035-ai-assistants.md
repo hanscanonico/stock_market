@@ -52,6 +52,8 @@ ChatGPT, accept nothing but a sign-in with OAuth.
   random dates (ADR 0020, 0028), and its description asks the assistant to pass them on.
 - **An assistant can ask whether a result was luck.** `check_backtest_settings` starts the page's check of a test's
   numbers ([ADR 0021](0021-arena-offer.md)), with the same limits as its button, and `get_backtest` then has it.
+- **Backtests are compared by us, not by the assistant.** `list_backtests` gives returns over different dates, which it
+  would put side by side. `compare_backtests` counts each over the days that they share.
 - **A strategy is tested as asked, or refused.** The site's forms bring a number back into its strategy's range. A tool
   refuses it, and any setting that the strategy doesn't read, since the answer would be about another strategy.
 - **An answer repeats the rules as they were understood**, in sentences and in the shape that the tools take, so an

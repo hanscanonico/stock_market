@@ -5,6 +5,17 @@ fr:
         name: "Nom"
   arena:
     backtests:
+      compare:
+        link: "Les comparer"
+        title: "Vos backtests enregistrés, côte à côte"
+        shared: "Ces backtests ont en commun la période du %{from} au %{to}. Voici ce que sont devenus %{stake} placés dans chacun au premier jour de cette période."
+        backtest: "Backtest"
+        note: "Un montant peut différer de celui de la page du backtest, qui compte à partir de son propre premier jour. Le meilleur de plusieurs backtests paraît meilleur qu'il n'est : plus vous en essayez, plus l'un d'eux a de chances d'arriver en tête par hasard."
+        no_shared_day: "Ces backtests n'ont aucun jour en commun : il n'y a rien à comparer. Choisissez-en d'autres."
+        tick_two: "Cochez au moins deux backtests pour les comparer."
+        save_two: "Enregistrez au moins deux backtests terminés sous un nom pour les comparer ici."
+        choose: "Choisissez jusqu'à %{count} backtests"
+        button: "Comparer"
       saved:
         heading: "Enregistrés sous un nom"
         others: "Tous les autres"
