@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "Cookie consent", :js do
   fake_posthog = <<~JS
-    export default { init() {}, identify() {}, capture() {}, set_config() {} }
+    export default { config: {}, init() {}, identify() {}, capture() {}, set_config() {} }
   JS
 
   include_context "with posthog-js replaced", fake_posthog
