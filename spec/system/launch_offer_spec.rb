@@ -82,6 +82,17 @@ RSpec.describe "Launch offer bar", :js do
       end
     end
 
+    it "leaves the header's menus as much room under the notice of a refused payment", :aggregate_failures do
+      login_as(create(:user, :with_stripe, subscription_status: "past_due"), scope: :user)
+      emulate_width(320)
+
+      ["/support", "/fr/support"].each do |path|
+        visit path
+        expect(page_overflow).to eq(0)
+        expect(find(".offer-bar-warning").rect.height).to be <= 56
+      end
+    end
+
     it "leaves the header's menu under the header, before and after the bar has scrolled away", :aggregate_failures do
       emulate_width(390)
       visit support_path

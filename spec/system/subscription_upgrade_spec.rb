@@ -128,7 +128,7 @@ RSpec.describe "Subscription upgrade" do
         click_link "See what to do"
 
         within("#subscription") do
-          expect(page).to have_text("Pro stays on for now. To keep it, open “Manage billing” and pay the invoice")
+          expect(page).to have_text("Pro stays active for now. To keep it, open “Manage billing” and pay the invoice")
           expect(page).to have_button("Manage billing")
         end
       end

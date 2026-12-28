@@ -11,7 +11,7 @@ RSpec.describe "A refused payment" do
 
   it "shows on every page, in its language, and leads to the account", :aggregate_failures do
     { "/support" => "Your last payment for Pro didn't go through. See what to do",
-      "/fr/support" => "Votre dernier paiement pour Pro n'est pas passé. Voir que faire" }.each do |path, text|
+      "/fr/support" => "Votre dernier paiement pour Pro n'est pas passé. Que faire ?" }.each do |path, text|
       get path
 
       expect(bar.text.squish).to eq(text)

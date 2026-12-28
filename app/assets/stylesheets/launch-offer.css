@@ -23,6 +23,8 @@
   text-wrap: balance;
 }
 
+.offer-bar-warning .offer-bar-link { padding-inline-end: var(--space-4); }
+
 .offer-bar-close {
   align-self: stretch;
   min-width: var(--space-10);

@@ -260,7 +260,7 @@ RSpec.describe Billing::SubscriptionHandlerService do
 
     def send_email = have_enqueued_mail(PlanMailer, :payment_refused).with(user)
 
-    it "is sent once, whichever message comes first and however often Stripe tries" do
+    it "is sent once, however often Stripe tries" do
       expect { [updated("past_due"), refused, refused].each { |event| described_class.call(event) } }.to send_email.once
     end
 
