@@ -33,8 +33,8 @@ RSpec.describe "A page opened from another", :js do
     visit articles_path
     expect(page).to have_css("#announcements", exact_text: "")
     listen
-    open_from_the_menu("Statistics")
-    open_from_the_menu("Articles")
+    open_from_the_menu("Market stats")
+    open_from_the_menu("Guides")
     wait_for_turbo { page.go_back }
     expect(page).to have_css("#announcements", exact_text: page.title)
 
@@ -43,11 +43,11 @@ RSpec.describe "A page opened from another", :js do
 
   it "has its title read once after a copy of it" do
     visit articles_path
-    open_from_the_menu("Statistics")
+    open_from_the_menu("Market stats")
     listen
     answers = Queue.new
     refuse_requests { |request| request.path == articles_path && answers.pop && false }
-    within("#navbar-links") { click_link "Articles" }
+    within("#navbar-links") { click_link "Guides" }
     expect(page).to have_css("html[data-turbo-preview] h1", text: "Investing guides")
     stay
     wait_for_turbo { 2.times { answers.push(:now) } }
@@ -58,8 +58,8 @@ RSpec.describe "A page opened from another", :js do
 
   it "has only the title of the page one stops at read", :aggregate_failures do
     visit articles_path
-    open_from_the_menu("Statistics")
-    open_from_the_menu("Investment simulation")
+    open_from_the_menu("Market stats")
+    open_from_the_menu("What-if calculator")
     page.execute_script("history.back(); setTimeout(() => history.back(), 40)")
 
     expect(page).to have_css("h1", text: "Investing guides")
@@ -73,7 +73,7 @@ RSpec.describe "A page opened from another", :js do
     expect(page).to have_current_path(/#/, url: true)
     wait_for_turbo { page.go_back }
     stay
-    open_from_the_menu("Statistics")
+    open_from_the_menu("Market stats")
 
     expect(heard).to eq([page.title])
   end
@@ -86,7 +86,7 @@ RSpec.describe "A page opened from another", :js do
       Turbo.visit(location.href, { action: "replace" })
     JS
     stay
-    open_from_the_menu("Statistics")
+    open_from_the_menu("Market stats")
 
     expect(heard).to eq([page.title])
   end
@@ -104,7 +104,7 @@ RSpec.describe "A page opened from another", :js do
 
   it "lets the keyboard skip the header", :aggregate_failures do
     visit articles_path
-    open_from_the_menu("Statistics")
+    open_from_the_menu("Market stats")
     expect(page).to have_no_css(".skip-link")
 
     press(:tab)

@@ -102,7 +102,7 @@ RSpec.describe "Alpha Arena — backtests" do
   it "tests a strategy on the assets picked, starting from one asset's page", :aggregate_failures do
     open_browser
     visit instrument_path("S1")
-    click_link "Test a strategy"
+    click_link "Test a strategy on it"
     expect(page).to have_text("This test runs only on").and have_css(".ts-control .item", text: "S1 (")
 
     # Before the picker, which takes the focus back 0.3 s after its last letter, and with it the keys typed elsewhere.
@@ -128,7 +128,7 @@ RSpec.describe "Alpha Arena — backtests" do
   it "tests rules with a stop-loss, a profit target and a trailing stop, which the result states", :aggregate_failures do
     open_browser
     visit instrument_path("S1")
-    click_link "Test a strategy"
+    click_link "Test a strategy on it"
     fill_in "config[buy][0][compare_period]", with: "20"
     find("summary", text: "Add a stop-loss").click
     fill_in "Sell once it has lost (%)", with: "7.5"
@@ -145,7 +145,7 @@ RSpec.describe "Alpha Arena — backtests" do
   it "folds the limits away, but not one that the browser refuses", :aggregate_failures do
     open_browser
     visit instrument_path("S1")
-    click_link "Test a strategy"
+    click_link "Test a strategy on it"
     limits = find("summary", text: "Add a stop-loss")
     expect(page).to have_no_field("Sell once it has lost (%)")
 

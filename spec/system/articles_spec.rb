@@ -13,7 +13,7 @@ RSpec.describe "Articles" do
   it "reaches the articles from the navbar" do
     visit root_path
 
-    expect(page).to have_link("Articles", href: articles_path)
+    expect(page).to have_link("Guides", href: articles_path)
   end
 
   describe "article index" do

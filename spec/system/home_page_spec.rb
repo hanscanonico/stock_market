@@ -68,7 +68,7 @@ RSpec.describe "Home page" do
         create(:watchlist_item, user: user)
         visit root_path
 
-        expect(page).to have_css("h1", text: "Assets", count: 1).and have_css(".category-pills")
+        expect(page).to have_css("h1", text: "Stock, ETF and crypto prices", count: 1).and have_css(".category-pills")
         expect(page).to have_no_link("Make a watchlist")
       end
 
@@ -86,7 +86,7 @@ RSpec.describe "Home page" do
         visit instruments_path
 
         expect(page).to have_no_css(".home-hero")
-        expect(page).to have_css("h1", text: "Assets").and have_css(".category-pills")
+        expect(page).to have_css("h1", text: "Stock, ETF and crypto prices").and have_css(".category-pills")
       end
 
       it "stays out of search results" do

@@ -89,7 +89,7 @@ RSpec.describe "SEO Meta Tags" do
       json_ld_data = page.all('script[type="application/ld+json"]', visible: :all).map { |s| JSON.parse(s.text(:all)) }
       crumbs = json_ld_data.find { |schema| schema["@type"] == "BreadcrumbList" }.fetch("itemListElement")
 
-      expect(crumbs.first(2).pluck("name")).to eq(%w[VantageLedger Actifs])
+      expect(crumbs.first(2).pluck("name")).to eq(%w[VantageLedger Marchés])
     end
   end
 

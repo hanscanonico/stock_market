@@ -35,7 +35,7 @@ RSpec.describe "Indicator settings a member changes", :js do
     visit instrument_path("AAPL")
     fill_in "ichimoku_params[tenkan]", with: "12\t"
     page.go_back
-    expect(page).to have_css("h1", text: "Assets")
+    expect(page).to have_css("h1", text: "Stock, ETF and crypto prices")
     page.server.wait_for_pending_requests
     page.go_forward
 

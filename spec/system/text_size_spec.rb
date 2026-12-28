@@ -34,7 +34,7 @@ RSpec.describe "A larger text size chosen in the browser", :js do
     visit instrument_path("AAPL")
 
     expect(page).to have_css("button[aria-label='Menu']")
-    expect(page).to have_no_link("Screener")
+    expect(page).to have_no_link("Find stocks")
     expect(sideways_overflow).to eq(0)
   end
 

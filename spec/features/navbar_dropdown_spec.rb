@@ -108,7 +108,7 @@ RSpec.describe "Navbar Dropdown", :js do
     # The address changes before the page does, so only the heading tells which page is there.
     it "shows the menu closed", :aggregate_failures do
       visit root_path
-      click_link I18n.t("nav.screener")
+      within("#navbar-links") { click_link I18n.t("nav.screener") }
       expect(page).to have_css("h1", text: I18n.t("screener.title"))
       find(".navbar-dropdown-trigger").click
       find(".navbar-dropdown-menu:not([hidden])")

@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe "Mobile navbar", :js do
   let(:nav_links) do
-    %w[assets investment_simulation articles alerts screener alpha_arena].map { |key| I18n.t("nav.#{key}") }
+    %w[strategies screener alerts investment_simulation alpha_arena assets articles].map { |key| I18n.t("nav.#{key}") }
   end
 
   def emulate_phone(width) = emulate_screen(width, mobile: true)
@@ -99,7 +99,7 @@ RSpec.describe "Mobile navbar", :js do
 
     it "puts the opened links next in keyboard order and returns focus on Escape", :aggregate_failures do
       menu_toggle.send_keys(:tab)
-      expect(focused_text).to eq(I18n.t("nav.assets"))
+      expect(focused_text).to start_with("Test a strategy")
 
       find("body").send_keys(:escape)
       expect(page).to have_no_css("#navbar-links")
@@ -110,6 +110,12 @@ RSpec.describe "Mobile navbar", :js do
       within("#navbar-links") { click_link I18n.t("nav.screener") }
 
       expect(page).to have_current_path(screeners_path)
+    end
+
+    it "says under each name what the page does", :aggregate_failures do
+      expect(find("#navbar-links a", text: "Find stocks")).to have_text("Those that meet your condition today")
+      expect(find("#navbar-links a", text: "Pricing")).to have_text("Free, or €5 a month without limits")
+      expect(all("#navbar-links .navbar-link-about").map(&:text)).to all(be_present)
     end
   end
 
@@ -228,7 +234,7 @@ RSpec.describe "Mobile navbar", :js do
     it "shows every link without a menu control", :aggregate_failures do
       visit root_path
 
-      nav_links.each { |label| expect(page).to have_link(label) }
+      nav_links.each { |label| expect(page).to have_css("#navbar-links a", exact_text: label) }
       expect(page).to have_no_css("button[aria-controls='navbar-links']")
     end
   end

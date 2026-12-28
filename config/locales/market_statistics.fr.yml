@@ -1,6 +1,6 @@
 fr:
   market_statistics:
-    nav: "Statistiques"
+    nav: "Bourse en chiffres"
     all: "Toutes les statistiques"
     seo:
       title: "Statistiques de la Bourse : performances, records, baisses"

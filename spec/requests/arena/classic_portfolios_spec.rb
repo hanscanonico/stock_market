@@ -25,6 +25,7 @@ RSpec.describe "Arena classic portfolios" do
         "The permanent portfolio fell the least from a high: -13.00%, against -37.00%."
       )
       expect(response.body).not_to include('content="noindex')
+      expect(response.parsed_body.at_css(".back-link")["href"]).to eq("/alpha-arena/examples")
     end
 
     it "ranks them beside the S&P 500, with its two worst years" do

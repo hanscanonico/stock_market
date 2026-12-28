@@ -6,7 +6,8 @@ module AssetListHelper
   # The column that each order follows, and which way.
   ARIA_SORTS = { "rises" => %w[day descending], "falls" => %w[day ascending], "name" => %w[name ascending] }.freeze
 
-  def assets_section? = [root_path, instruments_path, watchlist_path].include?(request.path)
+  # A member's home page is the list; a visitor's says what the site does.
+  def assets_section? = [instruments_path, watchlist_path, (root_path if user_signed_in?)].include?(request.path)
 
   def list_seo(page)
     { title: list_title(page), description: list_description(page), canonical: list_canonical(page),

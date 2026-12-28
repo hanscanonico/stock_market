@@ -4,7 +4,7 @@
   <% if user_signed_in? %>
     <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "back-link" %>
   <% else %>
-    <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
+    <%= link_to t("arena.examples.back"), arena_examples_path, class: "back-link" %>
   <% end %>
   <h1><%= t("arena.backtests.new.title") %></h1>
   <p class="text-muted mb-6"><%= t("arena.backtests.new.intro") %></p>

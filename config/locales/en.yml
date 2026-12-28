@@ -112,15 +112,27 @@ en:
 
   nav:
     skip: "Skip to content"
-    assets: "Assets"
-    investment_simulation: "Investment simulation"
-    articles: "Articles"
+    strategies: "Test a strategy"
+    assets: "Markets"
+    all_prices: "All prices"
+    investment_simulation: "What-if calculator"
+    articles: "Guides"
     watchlist: "Watchlist"
     alerts: "Alerts"
     movers: "Market movers"
-    screener: "Screener"
+    screener: "Find stocks"
     alpha_arena: "Alpha Arena"
     pricing: "Pricing"
+    about:
+      strategies: "What your rules would have made in ten years"
+      screener: "Those that meet your condition today"
+      alerts: "An email at the price you choose"
+      investment_simulation: "What a monthly investment would be worth"
+      alpha_arena: "AI models against the S&P 500, with fake money"
+      assets: "Prices of stocks, funds, crypto, gold"
+      market_statistics: "Returns, records and falls since 1928"
+      articles: "Investing, explained in plain words"
+      pricing: "Free, or %{price} a month without limits"
     admin: "Admin"
     account: "Account"
     sign_out: "Sign out"
@@ -241,7 +253,7 @@ en:
     index:
       most_traded: "The most traded stocks, ETFs and crypto"
       headings:
-        all: "Assets"
+        all: "Stock, ETF and crypto prices"
         stock: "Stock prices"
         index: "Stock market indices"
         crypto: "Crypto prices"
@@ -501,7 +513,7 @@ en:
       chart_settings:
         title: "Compare or choose dates"
         with_currency: "Compare, choose dates or change currency"
-      test_strategy: "Test a strategy"
+      test_strategy: "Test a strategy on it"
       test_strategy_short: "Strategy"
       claude_picks:
         title: "What Claude last wrote about %{name}"

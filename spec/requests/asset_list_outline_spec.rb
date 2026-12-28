@@ -13,7 +13,7 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
   def current_category = response.parsed_body.css(".category-pill[aria-current=true]").map(&:text)
 
   it "tells more in the tab than in the heading of the whole list", :aggregate_failures do
-    expect(headings("/instruments")).to eq([%w[h1 Assets]])
+    expect(headings("/instruments")).to eq([["h1", "Stock, ETF and crypto prices"]])
     expect(response.parsed_body.at_css("title").text).to eq("Stock, ETF, crypto and forex prices | VantageLedger")
   end
 
@@ -41,7 +41,7 @@ RSpec.describe "The outline of the asset list, as a screen reader gives it" do
     expect(headings("/")).to include(["h2", "The most traded stocks, ETFs and crypto"])
 
     login_as(create(:watchlist_item).user, scope: :user)
-    expect(headings("/")).to include(%w[h1 Assets])
+    expect(headings("/")).to include(["h1", "Stock, ETF and crypto prices"])
   end
 
   it "says which category is shown", :aggregate_failures do

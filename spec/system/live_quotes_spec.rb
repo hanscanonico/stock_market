@@ -60,7 +60,7 @@ RSpec.describe "Live quotes", :js do
   it "stops asking once the page is left", :aggregate_failures do
     visit instrument_path("AAPL")
     expect(page).to have_css(".asset-price", text: "$100.00")
-    click_link "Articles", match: :first
+    click_link "Guides", match: :first
     expect(page).to have_no_css("#live_quote")
 
     expect(count_of_questions_during((LiveQuotes::InstrumentPrice::WHEN_AWAITED + 0.5).seconds)).to eq(0)
