@@ -82,5 +82,19 @@ FactoryBot.define do
                                 fees_paid: 0, trades_count: trades.size, trades: trades)
       end
     end
+
+    # The stored result of a well-known mix, belonging to nobody.
+    trait :portfolio do
+      example
+      example_key { "sixty_forty" }
+      strategy_key { "fixed_mix" }
+      starts_on { Arena::ClassicPortfolio::STARTS_ON }
+      config { Arena::StrategyRegistry.config_for("fixed_mix", Arena::ClassicPortfolio.find(example_key).config) }
+
+      after(:build) do |backtest|
+        symbols = Arena::ClassicPortfolio.find(backtest.example_key).symbols
+        (symbols - Asset.where(symbol: symbols).pluck(:symbol)).each { |symbol| create(:etf, symbol: symbol, asset_values_count: 2) }
+      end
+    end
   end
 end

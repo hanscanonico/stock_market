@@ -41,9 +41,10 @@ module ArenaExamplesHelper
                                 since: stance.since && arena_date(stance.since))
   end
 
-  # A run's own page: the public one for an example.
+  # A run's own page: the public one for an example or a classic portfolio.
   def arena_run_path(backtest)
     return arena_example_path(**backtest.example.path_params) if backtest.example
+    return arena_portfolio_path(backtest.portfolio.slug) if backtest.portfolio
 
     arena_backtest_path(backtest, anchor: "rounds")
   end

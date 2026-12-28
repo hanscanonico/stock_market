@@ -173,7 +173,8 @@ module Sitemaps
     end
 
     def add_arena_studies(builder)
-      Arena::Studies.last_dates.each do |path, date|
+      portfolios = Arena::ClassicPortfolio.tested.transform_keys { |portfolio| "portfolios/#{portfolio.slug}" }
+      Arena::Studies.last_dates.merge(portfolios).each do |path, date|
         add_localized_urls(builder, "/alpha-arena/#{path}", priority: "0.7", changefreq: "weekly", lastmod: date)
       end
     end

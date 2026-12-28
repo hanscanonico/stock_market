@@ -1,0 +1,27 @@
+---
+# Percentages from their authors, in the funds with the longest history. Each fund needs prices from
+# Arena::ClassicPortfolio::STARTS_ON on: VEU is here for VXUS, which began in 2011, and EFA for VEA.
+sixty_forty:
+  slug: 60-40
+  parts: { VTI: 60, BND: 40 }
+ninety_ten:
+  slug: 90-10
+  parts: { SPY: 90, SHY: 10 }
+three_fund:
+  slug: three-fund
+  parts: { VTI: 64, VEU: 16, BND: 20 }
+permanent:
+  slug: permanent
+  parts: { VTI: 25, TLT: 25, GLD: 25, BIL: 25 }
+golden_butterfly:
+  slug: golden-butterfly
+  parts: { VTI: 20, VBR: 20, TLT: 20, SHY: 20, GLD: 20 }
+all_weather:
+  slug: all-weather
+  parts: { VTI: 30, TLT: 40, IEF: 15, GLD: 7.5, DBC: 7.5 }
+ivy:
+  slug: ivy
+  parts: { VTI: 20, VEU: 20, BND: 20, VNQ: 20, DBC: 20 }
+swensen:
+  slug: swensen
+  parts: { VTI: 30, EFA: 15, VWO: 5, VNQ: 20, IEF: 15, TIP: 15 }

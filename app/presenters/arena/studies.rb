@@ -1,14 +1,16 @@
 # frozen_string_literal: true
 
 module Arena
-  # The pages that compare every single-asset test, by the last part of their address, without those not ready yet.
+  # The pages that compare every single-asset test, or every classic portfolio, by the last part of their address,
+  # without those not ready yet.
   module Studies
     extend CachedRead
 
     WEEKLY_RESULTS = [StockResult, ExitLimitResult, SettingResult].freeze
 
     def self.pages(singles = SingleAssetResults.build)
-      { "buy-and-hold" => BuyAndHoldPage.build,
+      { "portfolios" => PortfoliosPage.build,
+        "buy-and-hold" => BuyAndHoldPage.build,
         "best-strategy" => BestStrategyPage.build(singles),
         "skill-or-luck" => SkillOrLuckPage.build(singles),
         "signals" => SignalsPage.build(singles),
@@ -26,7 +28,8 @@ module Arena
 
     # Moves once a result behind one of them is renewed: a weekly one is then written anew, with a new id.
     def self.renewals
-      [Backtest.single_asset_tests.renewal_fingerprint, *WEEKLY_RESULTS.map { |kind| kind.maximum(:id) }].join("/")
+      daily = Backtest.single_asset_tests.or(Backtest.portfolios)
+      [daily.renewal_fingerprint, *WEEKLY_RESULTS.map { |kind| kind.maximum(:id) }].join("/")
     end
     private_class_method :renewals
 

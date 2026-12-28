@@ -3,8 +3,8 @@ en:
     studies:
       heading: "What all these tests show"
       front:
-        heading: "What ten years of tests show"
-        lead: "We tested well-known trading strategies over the past ten years, one asset at a time."
+        heading: "What the tests show"
+        lead: "We tested well-known trading strategies and portfolios on the real prices of the past."
         see: "See every test"
       download: "Download every result (CSV)"
       single-asset:

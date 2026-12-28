@@ -8,12 +8,16 @@
     <% end %>
   <% end %>
 </div>
+<p class="text-sm mb-4">
+  <%= t("arena.backtests.new.portfolios") %>
+  <%= safe_join(form.portfolios.map { |portfolio| link_to(portfolio.name, new_arena_backtest_path(portfolio.form_params), rel: "nofollow") }, " · ") %>
+</p>
 <% if form.chosen_assets.any? %>
   <p class="text-sm mb-6"><%= t("arena.backtests.new.chosen_assets", assets: form.chosen_assets.map { |asset| arena_asset_name(asset) }.to_sentence) %></p>
 <% end %>
 <% if form.example %>
   <p class="text-sm mb-6">
-    <strong><%= form.template.name %></strong><%= t("arena.colon") %><%= arena_example_line(form.example) %>
-    <%= link_to t("arena.examples.see"), arena_example_path(**form.example.example.path_params) %> · <%= link_to t("arena.examples.all"), arena_examples_path %>
+    <strong><%= form.example.strategy_label %></strong><%= t("arena.colon") %><%= arena_example_line(form.example) %>
+    <%= link_to t("arena.examples.see"), arena_run_path(form.example) %> · <%= arena_all_tests_link(form.example) %>
   </p>
 <% end %>

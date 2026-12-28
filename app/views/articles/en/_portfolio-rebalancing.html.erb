@@ -68,6 +68,8 @@
 
 <p>Stocks beat bonds over these years, so trimming them cost return. The lower risk took time to show, though. For starts from 2005 to 2008, the rebalanced mix fell further in the crisis of 2008–2009: it had bought stocks again at the end of 2008, before their low of March 2009. Rebalancing keeps stocks from taking over after years of gains; it doesn't soften every fall.</p>
 
+<p>For another mix, <%= link_to "backtest your own", new_arena_backtest_path(strategy_key: "fixed_mix") %>: choose the assets, their percentages and how often to rebalance. We also ran <%= link_to "the classic portfolios", arena_portfolios_path %>, from the 60/40 to the permanent portfolio, each next to the same mix never rebalanced.</p>
+
 <h2>Rebalancing after a crash: buying when it feels worst</h2>
 
 <p>Drift works in the other direction too. Start again at $60,000 in stocks and $40,000 in bonds. Stocks fall 30% and bonds gain 5%: you now hold $42,000 of each, a 50/50 portfolio worth $84,000. Rebalancing means selling $8,400 of bonds and buying $8,400 of stocks to get back to $50,400 and $33,600.</p>

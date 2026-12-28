@@ -23,6 +23,7 @@ module LlmsTxt
       "/alpha-arena/stock-picks" => "arena.stock_picks.seo",
       "/alpha-arena/results" => "arena.results.seo",
       "/alpha-arena/examples" => "arena.examples.seo",
+      "/alpha-arena/portfolios" => "arena.portfolios.llms_txt",
       "/alpha-arena/buy-and-hold" => "arena.buy_and_hold.llms_txt",
       "/alpha-arena/best-strategy" => "arena.best_strategy.llms_txt",
       "/alpha-arena/skill-or-luck" => "arena.skill_or_luck.llms_txt",

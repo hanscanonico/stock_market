@@ -110,4 +110,33 @@ RSpec.describe Arena::ExampleBacktestService do
     expect(on_bitcoin.result.max_drawdown_pct).to eq(Arena::BacktestPage.for_example(on_bitcoin.result).max_drawdown)
     expect(example.config).not_to include("symbols")
   end
+
+  context "with a classic portfolio" do
+    let(:portfolio) { Arena::ClassicPortfolio.find("sixty_forty") }
+    let(:days) { (Date.new(2024, 12, 2)..Date.new(2025, 3, 31)).select(&:on_weekday?) }
+
+    before do
+      stub_const("Arena::ClassicPortfolio::STARTS_ON", Date.new(2024, 12, 10))
+      { "VTI" => 1, "BND" => 0, "SPY" => 1 }.each do |symbol, step|
+        seed_asset_values(create(:etf, symbol: symbol), days) { |_day, i| { close: 100 + (i * step), volume: 1_000 + i } }
+      end
+    end
+
+    it "runs it from the day they all start on, beside the same mix never rebalanced", :aggregate_failures do
+      described_class.call(example: portfolio)
+
+      expect(portfolio.result).to have_attributes(user: nil, strategy_label: "60/40 portfolio", horizon: "continuous",
+                                                  starts_on: Date.new(2024, 12, 10), data_through: days.last,
+                                                  benchmark_symbol: "SPY", untouched: be_present)
+      expect(portfolio.result.rounds.sole.trades.pluck("executed_on").uniq).to eq(%w[2024-12-10 2025-01-01])
+      expect(portfolio).not_to be_due
+    end
+
+    it "refuses to start it later than the others", :aggregate_failures do
+      Asset.find_by_symbol("BND").asset_values.where(date: ...Date.new(2025, 1, 2)).delete_all
+
+      expect { described_class.call(example: portfolio) }.to raise_error(ArgumentError, /\Asixty_forty: /)
+      expect(Arena::Backtest.count).to eq(0)
+    end
+  end
 end
