@@ -19,7 +19,7 @@ module Articles
       asset = find_assets([@symbol]).first
       return unless asset
 
-      cached("dca_scenarios", [asset], @symbol, @amount, @start_dates) { compute(asset) }
+      cached("dca_scenarios", [asset], @symbol, @amount, @start_dates, Date.current) { compute(asset) }
     end
 
     private
@@ -45,7 +45,7 @@ module Articles
 
     def row(asset, bars, start)
       result = Investments::SimulationCalculatorService.call(asset: asset, amount: @amount, start_date: start,
-                                                             end_date: bars.last.date, bars: bars)
+                                                             bars: bars)
       Row.new(start_date: start, investments: result[:investment_count], invested: result[:total_invested],
               value: result[:final_value], gain_percent: result[:gain_loss_percent])
     end

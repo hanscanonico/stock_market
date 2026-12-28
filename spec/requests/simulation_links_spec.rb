@@ -16,6 +16,7 @@ RSpec.describe "The links that lead to a simulation" do
   end
 
   it "are not loaded on hover from a guide", :aggregate_failures do
+    seed_asset_values(create(:index, symbol: "^SP500TR"), Array.new(48) { |i| Date.new(2021, 1, 1) >> i }) { { close: 100 } }
     get article_path(slug: Article.find("dollar-cost-averaging").slug)
 
     expect(links).not_to be_empty

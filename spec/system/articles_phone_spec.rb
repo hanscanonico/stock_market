@@ -58,7 +58,7 @@ RSpec.describe "Guides on a phone", :js do
   it "fit a 320 px screen, even with the longest button", :aggregate_failures do
     emulate_width(320)
 
-    %w[/articles/nasdaq-100-historical-returns /fr/articles/performance-nasdaq-100-historique].each do |path|
+    %w[/articles/pattern-day-trader-rule /fr/articles/taux-d-interet-et-bourse].each do |path|
       visit path
 
       expect(page).to have_css(".article-cta .btn")

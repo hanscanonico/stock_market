@@ -1,7 +1,7 @@
 <div class="article-takeaways">
   <p class="article-takeaways-title">Key takeaways</p>
   <ul>
-    <li>The CAC 40 quoted every day is a price index: it leaves out dividends, which make up a large share of what French shares return.</li>
+    <li>To the end of 2025, the CAC 40 rose about 5.7% a year over 10 years and 5.0% a year over 30, against 12.9% and 8.4% for the S&amp;P 500, each in its own currency. That leaves out dividends, which make up a large share of what French shares return.</li>
     <li>Its September 2000 record of about 6,922 was not beaten on a closing basis until November 2, 2021, more than 21 years later, before dividends.</li>
     <li>Its two deepest falls since 1990 were about 65% from September 2000 to March 2003 and about 59% from June 2007 to March 2009.</li>
     <li>Its best calendar year since 1992 was 1999 (+51%) and its worst was 2008 (−43%).</li>
@@ -11,6 +11,8 @@
 <p>The <strong>CAC 40's historical performance</strong> tells a very different story from the S&amp;P 500's. Measured without dividends, the benchmark of the Paris stock exchange spent two full decades below its 2000 record. With dividends reinvested the picture is much less bleak, and that is what shareholders actually earned.</p>
 
 <p>If you hold only US stocks, the CAC 40 is still worth knowing: it is the main gauge of France, the home of some of the world's largest luxury, aerospace and consumer companies, and a useful case study in how much a single country's market can lag. The tables below are computed from VantageLedger's daily closes and update as new data arrives.</p>
+
+<%= article_plan "^FCHI", amount: 200, start_date: "2007-06-01", compare_with: "^GSPC" %>
 
 <h2>What is the CAC 40?</h2>
 
@@ -107,9 +109,7 @@
   <li><strong>A broad international or global fund</strong> already holds the largest French companies, usually in small weights.</li>
 </ul>
 
-<p>Dividends from French companies are subject to French withholding tax. A US-France tax treaty reduces the rate and the IRS generally allows a foreign tax credit, but the paperwork varies by broker; check IRS guidance and your broker's documents. If you are new to funds, start with <%= link_to_article "what-is-an-etf" %>. To see how monthly investing in the CAC 40 would have played out from its 2007 peak, try the simulator.</p>
-
-<p class="article-cta"><%= link_to_simulation "Simulate monthly investing in the CAC 40", "^FCHI", amount: 200, start_date: "2007-06-01", compare_with: "^GSPC", class: "btn btn-primary" %></p>
+<p>Dividends from French companies are subject to French withholding tax. A US-France tax treaty reduces the rate and the IRS generally allows a foreign tax credit, but the paperwork varies by broker; check IRS guidance and your broker's documents. If you are new to funds, start with <%= link_to_article "what-is-an-etf" %>.</p>
 
 <h2 id="faq">FAQ</h2>
 

@@ -6,11 +6,11 @@
   <%= render "arena/tested_ideas/choices", kind: "asset", choices: tested_asset_names(idea), chosen: idea.example %>
   <p class="tested-idea-rule"><%= t("homepage.tested_idea.rules.#{idea.key}", asset: idea.asset_in_text) %></p>
   <p class="tested-idea-verdict" data-announcer-target="news"><%= t("homepage.tested_idea.verdicts.#{idea.verdict}", asset: idea.asset_in_text) %></p>
-  <dl class="tested-idea-figures">
+  <dl class="big-figures">
     <% tested_idea_figures(idea).each do |figure| %>
       <div class="<%= class_names("is-better": figure[:better]) %>">
         <dt><%= figure[:name] %></dt>
-        <dd class="tested-idea-value"><%= arena_money(figure[:value]) %></dd>
+        <dd class="big-figure"><%= arena_money(figure[:value]) %></dd>
         <dd><%= t("homepage.tested_idea.drop", drop: arena_share(figure[:drop])) %></dd>
       </div>
     <% end %>

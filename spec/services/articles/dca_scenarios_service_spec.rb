@@ -16,10 +16,10 @@ RSpec.describe Articles::DcaScenariosService do
   it "invests the amount every month and values the shares at the last close" do
     row = described_class.call(symbol: "COIN-USD", amount: 100, start_dates: ["2024-01-01"]).rows.first
 
-    expect(row.investments).to eq(3)
-    expect(row.invested).to eq(300)
-    expect(row.value.to_f).to be_within(0.01).of(((100 / 10.0) + (100 / 20.0) + (100 / 30.0)) * 40)
-    expect(row.gain_percent.to_f).to be_within(0.01).of(144.44) # 733.33 for 300
+    expect(row.investments).to eq(4)
+    expect(row.invested).to eq(400)
+    expect(row.value.to_f).to be_within(0.01).of(((100 / 10.0) + (100 / 20.0) + (100 / 30.0) + (100 / 40.0)) * 40)
+    expect(row.gain_percent.to_f).to be_within(0.01).of(108.33) # 833.33 for 400
   end
 
   it "reads the prices once, however many start dates it is given" do

@@ -74,6 +74,15 @@ fr:
         gain: "Gain"
         caption_html: "%{amount} investis dans %{name} le même jour chaque mois, valorisés à la clôture du %{date}. Hors frais et impôts."
         simulate: "Lancer votre propre simulation"
+      plan:
+        title: "Ce que valent %{plan} depuis %{month}"
+        invested: "pour %{amount} investis"
+        note_html: "À la clôture du %{close}, hors frais et impôts."
+        close_html: "%{date} pour %{name}"
+        and_close: " et du "
+        two_currencies: "Chaque montant est dans sa devise, sans les variations de change."
+        without_dividends: "%{names} : dividendes non compris."
+        try: "Essayez avec vos chiffres"
       yearly_purchases:
         table: "Ce qu'est devenue la même somme annuelle selon le moment de l'achat"
         moment: "Achat"

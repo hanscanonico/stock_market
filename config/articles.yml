@@ -5,7 +5,7 @@ how-to-invest-in-stocks:
   category: getting_started
   slugs: { en: how-to-invest-in-stocks, fr: investir-en-bourse }
   published_on: 2026-03-18
-  updated_on: 2026-12-22
+  updated_on: 2026-12-28
   related: [what-is-an-etf, index-funds-vs-etfs-vs-mutual-funds, dollar-cost-averaging, stock-market-indexes-explained, asset-allocation-diversification]
   instruments: ["^GSPC", VOO, VTI, "^FCHI", IWDA.AS]
 
@@ -21,7 +21,7 @@ index-funds-vs-etfs-vs-mutual-funds:
   category: getting_started
   slugs: { en: index-funds-vs-etfs-vs-mutual-funds, fr: etf-fonds-indiciels-fonds-actifs }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-28
   related: [what-is-an-etf, stock-market-indexes-explained, how-to-invest-in-stocks]
   instruments: [VOO, VTI, ARKK, "^SP500TR"]
 
@@ -37,7 +37,7 @@ compound-interest-investing:
   category: getting_started
   slugs: { en: compound-interest-investing, fr: interets-composes-investissement }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [dollar-cost-averaging, dividend-investing, sp-500-historical-returns, time-in-the-market-vs-timing-the-market, index-funds-vs-etfs-vs-mutual-funds]
   instruments: ["^SP500TR", "^GSPC", VOO]
 
@@ -45,7 +45,7 @@ dividend-investing:
   category: getting_started
   slugs: { en: dividend-investing, fr: investir-dans-les-dividendes }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [compound-interest-investing, what-is-an-etf, sp-500-historical-returns]
   instruments: ["^SP500TR", "^GSPC", SCHD, VYM, VIG, DVY, JEPI, KO, JNJ, PG]
 
@@ -61,7 +61,7 @@ personal-finance-communities:
   category: getting_started
   slugs: { en: personal-finance-communities, fr: communautes-finance-personnelle }
   published_on: 2026-03-18
-  updated_on: 2026-11-04
+  updated_on: 2026-12-28
   related: [how-to-invest-in-stocks, dollar-cost-averaging, what-is-an-etf, time-in-the-market-vs-timing-the-market]
   instruments: []
 
@@ -69,7 +69,7 @@ dollar-cost-averaging:
   category: strategies
   slugs: { en: dollar-cost-averaging, fr: strategie-dca-investissement-programme }
   published_on: 2026-03-18
-  updated_on: 2026-12-22
+  updated_on: 2026-12-28
   related: [lump-sum-vs-dollar-cost-averaging, time-in-the-market-vs-timing-the-market, invest-100-a-month-in-bitcoin, sp-500-historical-returns]
   instruments: ["^GSPC", "^SP500TR", VOO, BTC-USD]
 
@@ -77,7 +77,7 @@ lump-sum-vs-dollar-cost-averaging:
   category: strategies
   slugs: { en: lump-sum-vs-dollar-cost-averaging, fr: investir-en-une-fois-ou-dca }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [dollar-cost-averaging, time-in-the-market-vs-timing-the-market, stock-market-crashes-history, sp-500-historical-returns]
   instruments: ["^SP500TR", "^FCHI", "^GSPC", VOO]
 
@@ -85,7 +85,7 @@ time-in-the-market-vs-timing-the-market:
   category: strategies
   slugs: { en: time-in-the-market-vs-timing-the-market, fr: rater-les-meilleurs-jours-en-bourse }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [dollar-cost-averaging, stock-market-crashes-history, lump-sum-vs-dollar-cost-averaging, vix-volatility-index]
   instruments: ["^GSPC", "^VIX"]
 
@@ -109,7 +109,7 @@ msci-world-vs-sp-500:
   category: strategies
   slugs: { en: msci-world-vs-sp-500, fr: msci-world-ou-sp-500 }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [what-is-an-etf, sp-500-historical-returns, stock-market-indexes-explained, asset-allocation-diversification, how-to-invest-in-stocks]
   instruments: ["^GSPC", SPY, VOO, VT, ACWI, EFA, IWDA.AS, SWRD.L, VWCE.DE, CSPX.L]
 
@@ -117,7 +117,7 @@ sp-500-historical-returns:
   category: market_history
   slugs: { en: sp-500-historical-returns, fr: performance-sp500-historique }
   published_on: 2026-03-18
-  updated_on: 2026-12-27
+  updated_on: 2026-12-28
   related: [nasdaq-100-historical-returns, stock-market-crashes-history, dollar-cost-averaging, compound-interest-investing]
   instruments: ["^GSPC", "^SP500TR", VOO, SPY, IVV]
 
@@ -125,7 +125,7 @@ nasdaq-100-historical-returns:
   category: market_history
   slugs: { en: nasdaq-100-historical-returns, fr: performance-nasdaq-100-historique }
   published_on: 2026-11-04
-  updated_on: 2026-12-27
+  updated_on: 2026-12-28
   related: [sp-500-historical-returns, stock-market-crashes-history, stock-market-indexes-explained]
   instruments: ["^NDX", "^IXIC", QQQ, TQQQ, EQQQ.L, AAPL, MSFT, NVDA, AMZN]
 
@@ -133,7 +133,7 @@ cac-40-historical-returns:
   category: market_history
   slugs: { en: cac-40-historical-returns, fr: performance-cac-40-historique }
   published_on: 2026-11-04
-  updated_on: 2026-12-22
+  updated_on: 2026-12-28
   related: [stock-market-indexes-explained, sp-500-historical-returns, msci-world-vs-sp-500, stock-market-crashes-history]
   instruments: ["^FCHI", MC.PA, OR.PA, AIR.PA, SAN.PA, SU.PA, BNP.PA]
 
@@ -141,7 +141,7 @@ stock-market-crashes-history:
   category: market_history
   slugs: { en: stock-market-crashes-history, fr: krachs-boursiers-historique }
   published_on: 2026-11-04
-  updated_on: 2026-12-22
+  updated_on: 2026-12-28
   related: [bull-vs-bear-market, time-in-the-market-vs-timing-the-market, vix-volatility-index, sp-500-historical-returns]
   instruments: ["^GSPC", "^DJI", "^NDX", "^VIX"]
 
@@ -157,7 +157,7 @@ gold-vs-stocks:
   category: market_history
   slugs: { en: gold-vs-stocks, fr: or-vs-actions }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [asset-allocation-diversification, interest-rates-and-the-stock-market, sp-500-historical-returns, stock-market-crashes-history]
   instruments: [GLD, IAU, "GC=F", "SI=F", "^SP500TR", "^GSPC"]
 
@@ -286,7 +286,7 @@ cryptocurrency-for-beginners:
   category: crypto
   slugs: { en: cryptocurrency-for-beginners, fr: guide-crypto-bitcoin }
   published_on: 2026-03-18
-  updated_on: 2026-11-04
+  updated_on: 2026-12-28
   related: [invest-100-a-month-in-bitcoin, bitcoin-halving, dollar-cost-averaging]
   instruments: [BTC-USD, ETH-USD, SOL-USD, XRP-USD]
 
@@ -294,7 +294,7 @@ invest-100-a-month-in-bitcoin:
   category: crypto
   slugs: { en: invest-100-a-month-in-bitcoin, fr: investir-100-euros-mois-bitcoin }
   published_on: 2026-03-18
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [dollar-cost-averaging, bitcoin-halving, cryptocurrency-for-beginners]
   instruments: [BTC-USD, ETH-USD, "^SP500TR"]
 
@@ -302,7 +302,7 @@ bitcoin-halving:
   category: crypto
   slugs: { en: bitcoin-halving, fr: halving-bitcoin }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-28
   related: [cryptocurrency-for-beginners, invest-100-a-month-in-bitcoin, bull-vs-bear-market]
   instruments: [BTC-USD]
 

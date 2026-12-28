@@ -14,6 +14,8 @@
 
 <p>Les tableaux, fondés sur le cours en dollars (<%= link_to_instrument "BTC-USD", "BTC-USD" %>), sont calculés à partir des cours de clôture quotidiens de VantageLedger, se mettent à jour à chaque nouvelle donnée et utilisent le même moteur que le simulateur : 100 $ investis le même jour chaque mois, conservés jusqu'à la dernière clôture, avant frais et impôts.</p>
 
+<%= article_plan "BTC-USD", amount: 100, start_date: "2017-12-16", compare_with: "^SP500TR" %>
+
 <h2>Ce que sont devenus 100 $ par mois en Bitcoin</h2>
 
 <p>Le tableau ci-dessous lance le plan à quatre dates : janvier 2015, au début de l'histoire boursière du Bitcoin ; le 16 décembre 2017, record de clôture de la première grande bulle ; janvier 2020, juste avant la pandémie ; et le 8 novembre 2021, record de clôture de la deuxième bulle.</p>
@@ -37,8 +39,6 @@
 <%= article_dca_scenarios "^SP500TR", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
 
 <p>Comparez les deux tableaux ligne par ligne. La réponse dépend du jour où l'on regarde. Le 23 octobre 2026, les plans en Bitcoin étaient devant pour les quatre dates de départ. Six semaines plus tard, à la clôture du 5 décembre, ceux de janvier 2020 et de novembre 2021 étaient derrière le S&amp;P 500. C'est l'historique, pas une prévision. La comparaison masque aussi ce qui compte le plus pour un investisseur réel : ce qu'il a fallu endurer. La pire baisse du S&amp;P 500 sur la période, environ 34 % début 2020, a été effacée en quelques mois. Les deux pires baisses du Bitcoin ont été plus de deux fois plus profondes, et il a fallu deux à trois ans pour les effacer. Pour l'historique de long terme de l'indice, lisez <%= link_to_article "sp-500-historical-returns" %>.</p>
-
-<p class="article-cta"><%= link_to_simulation "Comparer Bitcoin et S&P 500 dans le simulateur", "BTC-USD", amount: 100, start_date: "2017-12-16", compare_with: "^SP500TR", class: "btn btn-primary" %></p>
 
 <h2>Les krachs que vous auriez traversés</h2>
 

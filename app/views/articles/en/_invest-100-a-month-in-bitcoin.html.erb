@@ -14,6 +14,8 @@
 
 <p>The tables on this page are computed from VantageLedger's daily closing prices and refresh as new data arrives, so the figures are current to the date shown under each one. They use US dollars and the same engine as the simulator: $100 invested on the same day of each month, held to the latest close, before fees and taxes.</p>
 
+<%= article_plan "BTC-USD", amount: 100, start_date: "2017-12-16", compare_with: "^SP500TR" %>
+
 <h2>What $100 a month in Bitcoin became</h2>
 
 <p>The table below starts the plan on four dates: January 2015, early in Bitcoin's traded history; December 16, 2017, the record close of the first great bubble; January 2020, just before the pandemic; and November 8, 2021, the record close of the second bubble.</p>
@@ -31,8 +33,6 @@
 <%= article_dca_scenarios "^SP500TR", amount: 100, start_dates: %w[2015-01-01 2017-12-16 2020-01-01 2021-11-08] %>
 
 <p>Compare the two tables row by row. The answer depends on the day you look. On October 23, 2026, Bitcoin's plans were ahead from all four start dates. Six weeks later, at the close of December 5, the plans started in January 2020 and November 2021 were behind the S&amp;P 500. That is the historical record, not a forecast. The comparison also hides the difference that matters most for a real investor: how it felt along the way. The S&amp;P 500's worst decline in this period was about 34% in early 2020, recovered within months. Bitcoin's two deepest declines were more than twice as deep and took two to three years to recover. For the index's long-run record, see <%= link_to_article "sp-500-historical-returns" %>.</p>
-
-<p class="article-cta"><%= link_to_simulation "Compare Bitcoin and the S&P 500 in the simulator", "BTC-USD", amount: 100, start_date: "2017-12-16", compare_with: "^SP500TR", class: "btn btn-primary" %></p>
 
 <h2>The crashes you would have lived through</h2>
 
