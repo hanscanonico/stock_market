@@ -26,6 +26,20 @@ RSpec.describe Arena::Replay::EvenSplit do
     )
   end
 
+  context "with a strategy on a few chosen assets" do
+    let(:chosen) { create_list(:stock, 2) }
+    let(:agent) { Arena::Agent.new(strategy_key: "custom_rules", horizon: "continuous", config: { "symbols" => chosen.map(&:symbol) }) }
+
+    it "values them every day, and starts each year on its first session" do
+      new_year = Date.new(2026, 1, 2) # a Friday, in the same week as the last session of 2025
+      closes(chosen.first, friday - 1 => 100, friday => 100, new_year - 2 => 200, new_year => 200, new_year + 3 => 400)
+      closes(chosen.last, friday - 1 => 100, friday => 100, new_year - 2 => 100, new_year => 100, new_year + 3 => 100)
+
+      expect(split_through(new_year + 3).points)
+        .to eq([[friday, 100_000.0], [new_year - 2, 150_000.0], [new_year, 150_000.0], [new_year + 3, 225_000.0]])
+    end
+  end
+
   it "splits what it has again each year, over the assets listed since" do
     monday = Date.new(2026, 1, 5)
     closes(create(:stock), friday - 1 => 100, friday => 100, monday => 200, monday + 7 => 200)

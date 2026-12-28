@@ -69,14 +69,16 @@ RSpec.describe Arena::BacktestPage do
       end
     end
 
-    it "is read once a week, so the falls of both are measured over its days", :aggregate_failures do
-      page = page_for(create(:arena_backtest, :succeeded,
-                             equity: [["2025-03-03", 100_000.0], ["2025-03-07", 60_000.0], ["2025-03-10", 90_000.0], ["2025-03-28", 112_000.0]],
-                             even_split_size: 4, even_split: [["2025-03-03", 100_000.0], ["2025-03-10", 75_000.0], ["2025-03-28", 110_000.0]]))
+    it "gives its worst drop, unless it is priced on fewer days than the strategy", :aggregate_failures do
+      days = %w[2025-03-03 2025-03-07 2025-03-28]
+      daily, weekly = [days, days.values_at(0, 2)].map do |priced|
+        page_for(create(:arena_backtest, :succeeded, equity: days.zip([100_000.0, 60_000.0, 112_000.0]), even_split_size: 4,
+                                                     even_split: priced.zip([100_000.0, 75_000.0, 110_000.0])))
+      end
 
-      expect(page.max_drawdown).to eq(-40.0)
-      expect(page.even_split_falls).to have_attributes(strategy: -10.0, split: -25.0)
-      expect(page_for(create(:arena_backtest, :succeeded)).even_split_falls).to be_nil
+      expect(daily.even_split_max_drawdown).to eq(-25.0)
+      expect(weekly.even_split_max_drawdown).to be_nil
+      expect(page_for(create(:arena_backtest, :succeeded)).even_split_max_drawdown).to be_nil
     end
 
     it "is a third line on the chart" do

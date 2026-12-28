@@ -15,25 +15,27 @@ module ArenaBacktestsHelper
     return unless page.lead
 
     t(page.verdict, scope: "arena.backtests.verdict", stake: arena_money(Arena::Backtest::STAKE),
-                    value: arena_money(page.final_value), gap: arena_money(page.lead.abs),
+                    value: arena_money(page.final_value),
+                    gap: arena_gap(page.final_value, page.benchmark_final_value),
                     symbol: page.benchmark_symbol, benchmark: arena_money(page.benchmark_final_value))
   end
 
   def arena_even_split_check(page)
     return unless page.even_split_verdict
 
-    falls = page.even_split_falls.to_h.transform_values { |fall| arena_pct(fall) }
+    fall = page.even_split_max_drawdown
     [t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value)),
-     t("arena.backtests.even_split.falls", **falls)].join(" ")
+     (t("arena.backtests.even_split.fall", fall: arena_pct(fall), own_fall: arena_pct(page.max_drawdown)) if fall)]
+      .compact.join(" ")
   end
 
   # Rebalancing is about the fall as much as the gain, and often costs some of the gain.
   def arena_untouched_check(page)
     alone = page.untouched or return
-    gap = alone.final_value - page.final_value
-    t(gap.positive? ? :more : :less, scope: "arena.backtests.untouched",
-                                     value: arena_money(alone.final_value), gap: arena_money(gap.abs),
-                                     fall: arena_pct(alone.max_drawdown), own_fall: arena_pct(page.max_drawdown))
+    t(alone.final_value > page.final_value ? :more : :less,
+      scope: "arena.backtests.untouched",
+      value: arena_money(alone.final_value), gap: arena_gap(alone.final_value, page.final_value),
+      fall: arena_pct(alone.max_drawdown), own_fall: arena_pct(page.max_drawdown))
   end
 
   # Rules that bought nothing in their first weeks end with the same amount whatever the start.
@@ -57,4 +59,9 @@ module ArenaBacktestsHelper
   def arena_skipped_trades(page)
     arena_counted("arena.backtests.summary.skipped", page.skipped_trades) if page.skipped_trades.positive?
   end
+
+  private
+
+  # Between the amounts as they are shown, so that the sentence adds up to the dollar.
+  def arena_gap(one, other) = arena_money((one.round - other.round).abs)
 end

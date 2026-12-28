@@ -56,8 +56,10 @@ went bust are missing from every past year.
 - Dead companies stay missing. The page says so, and the equal split measures part of the effect.
 - Ten years over 585 stocks take 30 to 60 seconds and about 800 MB, later starts included. The
   strategy keeps each day's verdict, so the later starts only differ in what they hold.
-- The equal split is priced once a week and on the last day, so its line is coarser than the
-  others and no drawdown is shown for it.
+- The equal split of a category is priced once a week and on the last day, so its line is coarser
+  than the others and no drawdown is shown for it. That of a few chosen assets is priced every day
+  since 2026-12-28, as the strategy already reads their prices, and its worst drop is shown next to
+  the strategy's: timing often lowers the gain and is defended by the drop.
 - An agent on chosen assets that stop quoting keeps them at their last price: the exit for stale
   holdings (ADR 0017) needs another asset of the same category in the agent's list to tell a delisting
   from an outage.

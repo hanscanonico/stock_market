@@ -10,6 +10,7 @@ module Arena
       def initialize(market:, agent:, stake: Backtest::STAKE)
         @market = market
         @agent = agent
+        @daily = agent.universe_symbols.any?
         @value = stake.to_f
         @shares = {}
         @prices = {}
@@ -18,9 +19,8 @@ module Arena
 
       delegate :size, to: :@shares
 
-      # Once a week is enough for a line on a chart, and pricing the whole list every day would double a run's time.
       def visit(day)
-        return unless @points.empty? || day.cweek != @points.last.first.cweek || day == @market.trading_days.last
+        return unless due?(day)
 
         @prices.merge!(usd_closes(@shares.keys, day))
         @value = @shares.sum { |asset, shares| shares * @prices.fetch(asset) } if @shares.any?
@@ -29,6 +29,12 @@ module Arena
       end
 
       private
+
+      # A few chosen assets are priced every day, as the strategy is. That would double a run's time for a whole
+      # category, where once a week is enough for a line on a chart.
+      def due?(day)
+        @daily || @points.empty? || day.cweek != @points.last.first.cweek || day == @market.trading_days.last
+      end
 
       def split(day)
         @prices = usd_closes(@market.universe(@agent, on: day), day)

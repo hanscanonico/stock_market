@@ -17,7 +17,8 @@ RSpec.describe "Reading backtests through MCP" do
                                         equity: [["2023-01-02", 100_000.0], ["2023-06-30", 80_000.0], ["2023-12-29", 125_000.0], ["2024-12-31", 200_000.0]],
                                         benchmark_symbol: "SPY", benchmark_return_pct: 50,
                                         benchmark: [["2023-01-02", 100_000.0], ["2023-12-29", 120_000.0], ["2024-12-31", 150_000.0]],
-                                        even_split_size: 4, even_split: [["2023-01-02", 100_000.0], ["2023-12-29", 70_000.0], ["2024-12-31", 260_000.0]],
+                                        even_split_size: 4,
+                                        even_split: [["2023-01-02", 100_000.0], ["2023-06-30", 70_000.0], ["2023-12-29", 90_000.0], ["2024-12-31", 260_000.0]],
                                         late_starts: [["2023-01-09", 150_000.0], ["2023-01-30", 210_000.0]], **attributes)
   end
 
@@ -31,7 +32,7 @@ RSpec.describe "Reading backtests through MCP" do
 
     expect(verdict[0]).to eq("$100,000 became $200,000: $50,000 more than holding SPY, which became $150,000.")
     expect(verdict[1]).to start_with("But an equal split across every asset on its list, renewed each year, gave $260,000.")
-                      .and(end_with("Read once a week, the split's worst drop from a high was -30.00%, and the strategy's 0.00%."))
+                      .and(end_with("The split's worst drop from a high was -30.00%, against -20.00% for the strategy."))
     expect(verdict[2]).to start_with("Started up to 28 days later, the same rules ended between $150,000 and $210,000.")
     expect(verdict).to eq(sentences_on_page(backtest))
   end
@@ -43,8 +44,7 @@ RSpec.describe "Reading backtests through MCP" do
                                         "ended_with_usd" => 200_000.0, "costs_paid_usd" => 1234.5, "trades_closed" => 5, "trades_won" => 4, "average_gain_percent" => 21.0, "average_loss_percent" => -3.0)
     expect(answer["result"]).not_to have_key("rounds")
     expect(answer["compared_with_holding"]).to eq("symbol" => "SPY", "return_percent" => 50.0, "return_percent_a_year" => 22.53, "largest_fall_percent" => 0.0)
-    expect(answer["compared_with_equal_split"]).to eq("assets" => 4, "return_percent" => 160.0, "return_percent_a_year" => 61.4,
-                                                      "largest_fall_percent_by_weekly_values" => { "equal_split" => -30.0, "strategy" => 0.0 })
+    expect(answer["compared_with_equal_split"]).to eq("assets" => 4, "return_percent" => 160.0, "return_percent_a_year" => 61.4, "largest_fall_percent" => -30.0)
     expect(answer["years"]).to eq([{ "year" => 2024, "to" => "2024-12-31", "return_percent" => 60.0, "holding_percent" => 25.0 },
                                    { "year" => 2023, "from" => "2023-01-02", "return_percent" => 25.0, "holding_percent" => 20.0 }])
     expect(answer["keep_in_mind"].join(" ")).to include("Companies that went bust are missing", "money waiting in cash earns nothing")
@@ -117,6 +117,13 @@ RSpec.describe "Reading backtests through MCP" do
     expect(answer["backtests"].pluck("id")).to eq(tests.first(20).map(&:token))
   end
 
+  it "says nothing of the fall of a split that is priced once a week", :aggregate_failures do
+    answer = read(mix(even_split: [["2023-01-02", 100_000.0], ["2024-12-31", 260_000.0]]))
+
+    expect(answer["verdict"].join).to include("equal split").and(satisfy { |verdict| verdict.exclude?("The split's worst drop") })
+    expect(answer["compared_with_equal_split"]).not_to have_key("largest_fall_percent")
+  end
+
   it "says nothing of equal parts for a test that has none" do
     expect(read(mix(even_split: [], even_split_size: nil))["verdict"].join).not_to include("equal")
   end
@@ -125,7 +132,9 @@ RSpec.describe "Reading backtests through MCP" do
     user.update!(locale: "fr")
     answer = read(mix)
 
-    expect(answer["verdict"].first.gsub(/[[:space:]]/, " ")).to start_with("100 000 $ sont devenus 200 000 $ : 50 000 $ de plus")
+    first, second = answer["verdict"].map { |sentence| sentence.gsub(/[[:space:]]/, " ") }
+    expect(first).to start_with("100 000 $ sont devenus 200 000 $ : 50 000 $ de plus")
+    expect(second).to end_with("La plus forte baisse de cette répartition depuis un sommet est de -30,00 %, contre -20,00 % pour la stratégie.")
     expect(answer["keep_in_mind"].last).to include("l'argent en attente ne rapporte rien")
     expect(answer.to_json).not_to match(/&#?\w+;|translation missing/i)
   end
