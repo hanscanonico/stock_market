@@ -1,14 +1,13 @@
 # frozen_string_literal: true
 
 module Users
-  # What Devise answers to a visitor who asks for a member's page, and once to a member whose session has expired.
   class RefusedRequest < Devise::FailureApp
     include HoveredLinks
 
     SIGNED_OUT_PAGES = %w[/users/sign_in /users/sign_up /users/password].freeze
 
-    # Nobody reads the answer to a hovered link yet. Without content, Turbo asks again at the click, except for a part
-    # of the page.
+    # Nobody reads the answer to a hovered link yet. Without content, Turbo has the browser ask again at the click, but
+    # it would leave a part of the page as it is.
     def respond
       return super if !hovered? || request.headers["Turbo-Frame"].present?
 

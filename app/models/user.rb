@@ -56,6 +56,9 @@ class User < ApplicationRecord
   # The old address is told what was asked, whatever became of it by the time the email leaves.
   def send_email_changed_notification = send_devise_notification(:email_changed, unconfirmed_email, to: email)
 
+  # Every session and "Keep me signed in" cookie holds this, so signing out ends them all, copies included.
+  def authenticatable_salt = "#{super}#{session_token}"
+
   # An admin signs in again after two hours away, whatever they ticked and whenever they became one.
   def remember_me = (super unless admin?)
   def remember_me?(*) = !admin? && super

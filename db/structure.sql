@@ -1860,7 +1860,8 @@ CREATE TABLE public.users (
     pro_trial_ends_at timestamp(6) without time zone,
     welcome_emails_from date,
     welcome_emails_step integer DEFAULT 0 NOT NULL,
-    pro_trial_wanted boolean DEFAULT false NOT NULL
+    pro_trial_wanted boolean DEFAULT false NOT NULL,
+    session_token character varying
 );
 
 
@@ -3618,6 +3619,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228054500'),
 ('20261228041000'),
 ('20261228030000'),
 ('20261228012000'),

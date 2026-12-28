@@ -81,7 +81,7 @@ fr:
       updated_but_not_signed_in: "Votre compte a été mis à jour avec succès, mais comme votre mot de passe a été modifié, vous devez vous reconnecter."
     sessions:
       signed_in: "Connecté avec succès."
-      signed_out: "Déconnecté avec succès."
+      signed_out: "Déconnexion effectuée dans tous vos navigateurs."
       already_signed_out: "Déconnecté avec succès."
     unlocks:
       send_instructions: "Nous vous avons envoyé un lien pour débloquer votre compte. Si vous ne voyez pas l'e-mail, vérifiez votre dossier spam."

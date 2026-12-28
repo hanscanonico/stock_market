@@ -140,14 +140,19 @@ RSpec.describe "Staying signed in" do
     expect(signed_in?).to be(true)
   end
 
-  it "ends in every browser once the member signs out", :aggregate_failures do
-    sign_in_with_google
-    copied = cookies["remember_user_token"]
-    delete destroy_user_session_path
-    expect(signed_in?).to be(false)
+  %w[remember_user_token _stock_market_session].each do |cookie|
+    it "ends in every browser each time the member signs out, as does a copy of #{cookie}", :aggregate_failures do
+      2.times do
+        sign_in_with_google
+        expect(signed_in?).to be(true)
+        copied = cookies[cookie]
+        delete destroy_user_session_path
+        expect(signed_in?).to be(false)
 
-    cookies["remember_user_token"] = copied
-    expect(signed_in?).to be(false)
+        cookies[cookie] = copied
+        expect(signed_in?).to be(false)
+      end
+    end
   end
 
   it "ends after two idle hours for an admin, however they signed in", :aggregate_failures do
