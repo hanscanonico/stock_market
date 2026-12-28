@@ -1453,7 +1453,7 @@ en:
     index:
       title: "My alerts"
       description: "Manage your indicator alerts."
-      empty: "No alerts yet. Browse an asset and add your first alert."
+      empty: "You have no indicator alerts. Here are four classics."
       sketches: "The small charts show the past year. The dashed line is what the alert waits for."
     new:
       title: "New indicator alert"

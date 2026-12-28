@@ -14,6 +14,8 @@
       <% if @page.price_alerts.any? %>
         <div class="alert-list"><%= render @page.price_alerts, list: @page.list, sketches: @page.sketches %></div>
         <p class="list-notes"><%= t("alerts.index.sketches") %> <%= t("price_alerts.between_looks") %> <%= list_price_note(@page.list) %></p>
+      <% elsif @page.price_example %>
+        <%= render "first_price_alert", example: @page.price_example %>
       <% end %>
     </section>
 
@@ -23,7 +25,7 @@
         <%= link_to t("alert_values.new"), new_indicator_alert_path, class: "btn btn-primary btn-sm" %>
       </div>
       <% if @page.indicator_alerts.empty? %>
-        <p class="text-muted"><%= t("alerts.index.empty") %></p>
+        <%= render "classics", page: @page.examples %>
       <% else %>
         <div id="indicator_alerts">
           <p class="text-muted text-sm"><%= t("alert_values.checked") %></p>

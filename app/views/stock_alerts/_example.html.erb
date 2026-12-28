@@ -13,7 +13,7 @@
     </p>
   <% end %>
   <div class="flex flex-wrap items-center gap-4 text-sm">
-    <%= link_to t("stock_alerts.set"), new_indicator_alert_path(example.prefill), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
+    <%= stock_alert_link(example) %>
     <%= link_to t("stock_alerts.now.#{example.screen.key}"), ready_screen_path(example.screen) if example.screen %>
   </div>
 </li>

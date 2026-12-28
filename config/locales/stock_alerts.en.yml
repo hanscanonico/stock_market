@@ -17,7 +17,7 @@ en:
       other: "A free account has %{count} active alerts. Pro has no limit."
     pro: "See Pro"
     examples_title: "Four classic indicator alerts"
-    examples_intro: "With the US stocks that met each one at the close of %{date}, and not at the close before."
+    examples_intro: "Under each one are the US stocks that met it at the close of %{date}, and not at the close before."
     fired:
       zero: "No stock we follow met it."
       one: "%{count} stock met it:"
