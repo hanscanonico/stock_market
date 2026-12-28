@@ -3,7 +3,7 @@ en:
     headline: "Test an investing idea before you put money on it"
     subtitle: "See what it would have made over ten years of real prices, next to simply holding. No code."
     cta: "Create a free account"
-    free: "Free: %{tests}, %{alerts} and %{screens}. No card."
+    free: "Free: %{tests}, %{alerts} and %{screens}. No\u00a0card."
     free_parts:
       tests:
         one: "%{count} test a day"
