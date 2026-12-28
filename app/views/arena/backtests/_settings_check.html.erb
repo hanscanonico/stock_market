@@ -7,6 +7,7 @@
     <%= render "arena/settings_table", test: panel.test, number_label: t("arena.settings_check.number") %>
     <p class="text-sm text-muted m-0">
       <%= t("arena.settings_check.note") %>
+      <%= t("arena.settings_check.waited", count: panel.longest_wait) if panel.longest_wait.positive? %>
       <%= t("arena.settings_check.dash") if panel.test.untried_steps? %>
     </p>
   <% when :running %>
@@ -17,6 +18,8 @@
         <div class="text-sm text-muted"><%= t("arena.settings_check.running_hint") %></div>
       </div>
     </div>
+  <% when :nothing %>
+    <p class="text-muted m-0"><%= t("arena.settings_check.nothing") %></p>
   <% when :too_long %>
     <p class="text-muted m-0"><%= t("arena.settings_check.too_long", count: panel.versions_count) %></p>
   <% else %>

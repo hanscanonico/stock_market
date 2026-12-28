@@ -52,6 +52,25 @@ RSpec.describe "Alpha Arena — a rotation between assets", :js do
     expect(page).to have_css(".arena-rulebook li", text: "Chooses again every three months, counted from the day it starts")
   end
 
+  it "is run again with its two numbers moved, for a Pro member", :aggregate_failures do
+    user.update!(plan: "pro")
+    config = Arena::StrategyRegistry.config_for("rotation", { "symbols" => %w[SPY VEU GLD], "top_n" => 1, "months" => 3, "refuge" => "BND" })
+    test = create(:arena_backtest, :succeeded, user: user, strategy_key: "rotation", horizon: "continuous", config: config,
+                                               starts_on: Date.new(2025, 1, 2), ends_on: Date.new(2025, 6, 30))
+    visit arena_backtest_path(test)
+    expect(page).to have_text("We can run this test up to 7 more times")
+    click_button "Check my numbers"
+    expect(page).to have_text("0 of 7 runs done")
+
+    perform_enqueued_jobs
+    visit current_path
+    within("#numbers") do
+      expect(all("thead th").map(&:text)).to eq(["Number in the rules", "-2", "-1", "+1", "+2"])
+      expect(find("tr", text: "Assets held, 1")).to have_text(/— — \$1\d\d,\d{3}\s+with 2 .*with 3 /m)
+      expect(find("tr", text: "Months compared, 3")).to have_text(/with 1 .*with 2 .*with 4 .*with 5 /m)
+    end
+  end
+
   it "runs live, private to its owner" do
     visit new_arena_agent_path
     fill_in "Name", with: "Winners only"

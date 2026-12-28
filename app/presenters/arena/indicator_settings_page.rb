@@ -5,8 +5,9 @@ module Arena
   class IndicatorSettingsPage
     # One number of one strategy, over the assets.
     Row = Data.define(:template, :setting, :tests) do
-      def total = tests.size * setting.steps.size
-      def better = setting.steps.sum { |step| tests.count { |test| test.change(setting, step).positive? } }
+      def steps = setting.steps_in(template.config)
+      def total = tests.size * steps.size
+      def better = steps.sum { |step| tests.count { |test| test.change(setting, step).positive? } }
 
       def median_change_pct(step) = Median.of(tests.map { |test| test.change_pct(setting, step) })
     end

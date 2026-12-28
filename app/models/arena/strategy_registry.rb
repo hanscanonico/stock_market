@@ -33,7 +33,7 @@ module Arena
       custom_rules: Entry.new(klass: Arena::Strategies::CustomRules, params: { top_n: TOP_N }, recipe: Rulebook),
       fixed_mix: Entry.new(klass: Arena::Strategies::FixedMix, recipe: Mix),
       rotation: Entry.new(klass: Arena::Strategies::Rotation, recipe: Rotation,
-                          params: { top_n: TOP_N.merge(default: 3), months: { min: 1, max: 12, default: 6 } }),
+                          params: { top_n: TOP_N.merge(default: 3), months: Rotation::MONTHS }),
       assistant_picks: Entry.new(klass: Arena::Strategies::AssistantPicks, params: { top_n: TOP_N }, takes_picks: true),
       oversold_rsi: Entry.new(
         klass: Arena::Strategies::OversoldRsi, label: "Mean Reverter",

@@ -30,6 +30,9 @@ module Arena
       # Those of +assets+, which all have a price, that it knows enough about to choose from that day.
       def choosable(assets, **) = assets
 
+      # Those that can fill one of its places by themselves: what it falls back on takes that of an asset it chose.
+      def rankable(assets, **) = choosable(assets, **)
+
       # Whether an agent without a round can open one that day.
       def ready_on?(_date) = true
 

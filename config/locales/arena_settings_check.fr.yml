@@ -1,7 +1,7 @@
 fr:
   arena:
     settings_check:
-      offer: "Nous pouvons relancer ce test %{count} fois : une fois tel quel, puis avec un seul nombre de vos règles changé de 10 ou 20\u00a0% à chaque fois. Si de petits changements ruinent le résultat, il était sans doute dû à la chance."
+      offer: "Nous pouvons relancer ce test jusqu'à %{count} fois : une fois tel quel, puis avec un seul nombre de vos règles un peu changé à chaque fois. Si de petits changements ruinent le résultat, il était sans doute dû à la chance."
       start: "Vérifier mes nombres"
       refused: "Cette vérification ne peut pas démarrer maintenant. Si une autre est en cours, attendez qu'elle se termine."
       running: "%{done} tests faits sur %{total}"
@@ -11,4 +11,8 @@ fr:
       line: "Avec ses propres nombres, la stratégie a transformé %{stake} en %{usual}. Avec un seul nombre changé, elle a fini entre %{lowest} et %{highest}."
       number: "Nombre des règles"
       note: "Toutes les versions ont été relancées, l'original compris\u00a0: son montant peut donc différer un peu de celui du haut de la page. Ne passez pas simplement au meilleur nombre\u00a0: personne ne pouvait savoir lequel c'était avant la fin de la période."
-      dash: "Un tiret signale un nombre qui sortirait des valeurs possibles."
+      waited:
+        one: "Certaines versions avaient besoin de prix plus anciens que ceux du premier jour\u00a0: elles sont restées au moins en partie en liquidités pendant un jour."
+        other: "Certaines versions avaient besoin de prix plus anciens que ceux du premier jour\u00a0: elles sont restées au moins en partie en liquidités pendant %{count} jours au plus."
+      dash: "Un tiret signale une version qu'on ne peut pas comparer\u00a0: son nombre sortirait des valeurs possibles, ou il lui faudrait des prix bien plus anciens que ceux du premier jour."
+      nothing: "Aucun autre nombre ne peut être comparé\u00a0: chaque version a besoin de prix bien plus anciens que ceux du premier jour. Faites commencer le test plus tard pour le vérifier."

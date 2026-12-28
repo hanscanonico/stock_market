@@ -1,7 +1,7 @@
 en:
   arena:
     settings_check:
-      offer: "We can run this test %{count} more times: once as it is, then with one number of your rules moved by 10 or 20% each time. If small changes ruin the result, it was probably luck."
+      offer: "We can run this test up to %{count} more times: once as it is, then with one number of your rules changed a little each time. If small changes ruin the result, it was probably luck."
       start: "Check my numbers"
       refused: "This check can't start now. If you have another one running, wait until it ends."
       running: "%{done} of %{total} runs done"
@@ -11,4 +11,8 @@ en:
       line: "With its own numbers, the strategy turned %{stake} into %{usual}. With one number changed, it ended between %{lowest} and %{highest}."
       number: "Number in the rules"
       note: "Every version was run again, the original included, so its amount can differ a little from the one at the top of the page. Don't just switch to the best number: nobody could know which one it was before these years were over."
-      dash: "A dash means the number would leave its possible range."
+      waited:
+        one: "Some versions needed older prices than there were on the first day: they stayed at least partly in cash for a day."
+        other: "Some versions needed older prices than there were on the first day: they stayed at least partly in cash for up to %{count} days."
+      dash: "A dash marks a version that can't be compared: its number would leave the possible range, or it needs much older prices than there were on the first day."
+      nothing: "No other number can be compared: each version needs much older prices than there were on the first day. Start the test later to check it."

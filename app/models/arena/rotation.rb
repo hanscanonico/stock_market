@@ -7,6 +7,8 @@ module Arena
     include Recipe
 
     CASH = "cash"
+    MONTHS = { min: 1, max: 12, default: 6 }.freeze
+    NUMBERS = %w[top_n months].freeze
     SCHEDULE = SPANS.slice("week", "month", "quarter", "year").freeze
     USUAL_SCHEDULE = "month"
     SECTORS = %w[XLB XLE XLF XLI XLK XLP XLU XLV XLY].freeze
@@ -41,7 +43,9 @@ module Arena
     def refuge_symbol = (refuge unless refuge == CASH)
 
     def holds_all? = places.to_i >= listed.size
-    def own_numbers = %w[top_n months]
+    def own_numbers = NUMBERS
+    # From the least to the most each can be. To hold the whole list is no choice without a refuge.
+    def scales = { "top_n" => 1..(refuge ? listed.size : listed.size - 1), "months" => MONTHS[:min]..MONTHS[:max] }
 
     # Whether a new period, counted from +since+, began after +last+, the day it last chose.
     def due?(last, on:, since:)

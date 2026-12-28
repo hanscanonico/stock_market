@@ -16,6 +16,7 @@ module Arena
     def state
       if test then :done
       elsif check&.in_progress? then :running
+      elsif check&.nothing_to_compare? then :nothing
       elsif !SettingsCheck.fits?(@backtest) then :too_long
       else :offered
       end
@@ -33,6 +34,7 @@ module Arena
     end
 
     delegate :token, to: :@backtest
+    delegate :longest_wait, to: :check
     def versions_count = @versions_count ||= SettingsCheck.versions_of(@backtest).size
     def done_count = check.runs.size
 
