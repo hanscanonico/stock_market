@@ -22,6 +22,17 @@ en:
     points: "%{value} pts"
     other_years: "Other years"
     past: "These figures describe the past. They are not a forecast."
+    ranking:
+      title: "One market of each kind, best to worst"
+      note: "US stocks are the S&P 500. Dividends and interest are included."
+      names:
+        "^SP500TR": "US stocks"
+        EFA: "Other developed markets"
+        EEM: "Emerging markets"
+        AGG: "US bonds"
+        "GC=F": "Gold"
+        "CL=F": "Crude oil"
+        "BTC-USD": "Bitcoin"
     groups:
       us_stocks:
         title: "US stocks"

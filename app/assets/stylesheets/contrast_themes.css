@@ -45,6 +45,7 @@
 
   /* The colours that the lines and the columns of the chart keep. */
   :root .small-chart-legend > ::before,
+  :root .market-bar-room > span,
   :root .alert-sketch span { forced-color-adjust: none; }
 
   :root .btn-bare { color: LinkText; }
