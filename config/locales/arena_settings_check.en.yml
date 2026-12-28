@@ -10,7 +10,7 @@ en:
       too_long: "We could run this test %{count} more times with slightly different numbers, but it would take too long with this many assets. Try it with a few assets of your choice."
       line: "With its own numbers, the strategy turned %{stake} into %{usual}. With one number changed, it ended between %{lowest} and %{highest}."
       number: "Number in the rules"
-      note: "Every version was run again, the original included, so its amount can differ a little from the one at the top of the page. Don't just switch to the best number: nobody could know which one it was before these years were over."
+      note: "Every version was run again, the original included, so its amount can differ a little from the test's own result. Don't just switch to the best number: nobody could know which one it was before these years were over."
       waited:
         one: "Some versions needed older prices than there were on the first day: they stayed at least partly in cash for a day."
         other: "Some versions needed older prices than there were on the first day: they stayed at least partly in cash for up to %{count} days."

@@ -31,6 +31,10 @@ fr:
     no_agent: "Aucun agent n'a été créé : %{reason}"
     no_backtest: "Aucun backtest n'a été lancé : %{reason}"
     backtest_unfinished: "Ce backtest n'est pas terminé. Il prend de quelques secondes à quelques minutes. get_backtest donne ensuite le résultat."
+    check_takes_pro: "Aucune vérification n'a été lancée : elle est réservée à Pro (%{url})."
+    no_number_to_change: "Aucune vérification n'a été lancée : cette stratégie n'a aucun nombre que la vérification puisse changer. Elle fonctionne avec les règles et les rotations."
+    other_check_running: "Aucune vérification n'a été lancée : un autre backtest de l'utilisateur est en cours de vérification. Réessayez quand elle sera terminée."
+    versions_left_out: "Les changements absents de la liste ne peuvent pas être comparés : le nombre sortirait des valeurs possibles, ou demande des cours bien plus anciens que ceux du premier jour."
     unknown_backtest: "L'utilisateur n'a aucun backtest avec l'identifiant « %{id} ». list_backtests donne les identifiants."
     limits:
       arena_agents:

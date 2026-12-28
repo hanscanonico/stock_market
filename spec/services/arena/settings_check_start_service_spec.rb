@@ -14,6 +14,13 @@ RSpec.describe Arena::SettingsCheckStartService do
     expect(checks).to all(eq(backtest.reload.settings_check))
   end
 
+  it "gives the check that another request started since the test was read" do
+    expect(backtest.settings_check).to be_nil
+    started = start(Arena::Backtest.find(backtest.id))
+
+    expect(described_class.call(backtest: backtest)).to eq(started)
+  end
+
   it "waits for the user's other check, not for someone else's", :aggregate_failures do
     create(:arena_settings_check)
     create(:arena_settings_check, backtest: create(:arena_backtest, :own_rules, user: backtest.user))

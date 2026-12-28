@@ -17,6 +17,7 @@ module Arena
     # Serializes a user's requests, so a double click cannot queue two checks.
     def call
       queued = @user.with_lock do
+        @backtest.reload_settings_check # the caller may have read it before another request started one
         next existing if existing&.in_progress? || existing&.test
         next unless SettingsCheck.possible?(@backtest)
         next if SettingsCheck.in_progress.joins(:backtest).exists?(arena_backtests: { user_id: @user.id })

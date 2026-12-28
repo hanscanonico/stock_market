@@ -45,6 +45,14 @@ module ArenaSettingsHelper
      t("arena.indicator_settings.example.better", count: test.better, total: test.total)].join(" ")
   end
 
+  # What to keep in mind of a finished check. +left_out+ says why some versions have no amount.
+  def arena_settings_check_caveats(panel, left_out: t("arena.settings_check.dash"))
+    waited = panel.longest_wait
+    [t("arena.settings_check.note"),
+     (t("arena.settings_check.waited", count: waited) if waited.positive?),
+     (left_out if panel.test.untried_steps?)].compact
+  end
+
   private
 
   def arena_setting_amounts(test)
