@@ -35,6 +35,9 @@ module Arena
     def in_text = text(:in_text)
     def idea = text(:idea)
 
+    # What +test+ held, should the file have changed since.
+    def parts_in(test) = test.mix.to_config == config ? parts : test.mix.parts
+
     def key = { example_key: id, example_symbol: nil }
     def strategy_key = "fixed_mix"
     def config = mix.to_config

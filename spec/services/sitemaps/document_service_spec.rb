@@ -287,13 +287,13 @@ RSpec.describe Sitemaps::DocumentService do
         expect(locs).not_to include("#{site}/alpha-arena/strategies/spy")
       end
 
-      it "lists the classic portfolios that were tested", :aggregate_failures do
-        { "sixty_forty" => 29, "permanent" => 30 }.each do |key, day|
+      it "lists the classic portfolios that were tested, and dates the comparison by the last day they share", :aggregate_failures do
+        { "sixty_forty" => 30, "permanent" => 29 }.each do |key, day|
           create(:arena_backtest, :portfolio, example_key: key, data_through: Date.new(2026, 10, day))
         end
 
-        expect(lastmod("#{site}/fr/alpha-arena/portfolios")).to eq("2026-10-30")
-        expect(lastmod("#{site}/alpha-arena/portfolios/60-40")).to eq("2026-10-29")
+        expect(lastmod("#{site}/fr/alpha-arena/portfolios")).to eq("2026-10-29")
+        expect(lastmod("#{site}/alpha-arena/portfolios/60-40")).to eq("2026-10-30")
         expect(locs).not_to include("#{site}/alpha-arena/portfolios/ivy")
       end
 

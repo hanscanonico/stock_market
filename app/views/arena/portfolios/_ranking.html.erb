@@ -18,7 +18,7 @@
           <th scope="row">
             <% if row.portfolio %>
               <%= link_to row.portfolio.name, arena_portfolio_path(row.portfolio.slug) %>
-              <span class="block text-xs text-muted font-normal"><%= arena_portfolio_makeup(row.portfolio) %></span>
+              <span class="block text-xs text-muted font-normal"><%= arena_portfolio_makeup(row.parts) %></span>
             <% else %>
               <%= t("arena.benchmark.name") %>
             <% end %>

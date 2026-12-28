@@ -5,26 +5,33 @@ module Arena
   class PortfoliosPage
     include CachedRead
 
-    # +years+ are the returns of its full calendar years, in percent. The S&P 500's has no +id+.
-    Row = Data.define(:id, :value, :annual_return_pct, :drop, :years) do
+    MAX_DAYS_BEHIND = 7 # a renewal that keeps failing leaves an old result, no match for the others any more
+
+    # +parts+ are those of the mix as it was tested, +years+ the returns of its full calendar years, in percent. The
+    # S&P 500's has neither +id+ nor +parts+.
+    Row = Data.define(:id, :parts, :value, :annual_return_pct, :drop, :years) do
       def portfolio = ClassicPortfolio.find(id)
     end
 
     def self.build = new.then { |page| page if page.tested.many? }
 
     def initialize
-      @results = Backtest.portfolios
+      newest = Backtest.portfolios.maximum(:data_through)
+      @results = Backtest.portfolios.where(data_through: (newest - MAX_DAYS_BEHIND if newest)..)
     end
 
     def starts_on = ClassicPortfolio::STARTS_ON
-    def data_through = @data_through ||= @results.maximum(:data_through)
+
+    # The last day they all have: they are renewed one after the other.
+    def data_through = @data_through ||= @results.minimum(:data_through)
 
     # The highest final value first, the S&P 500 in its place among them.
     def rows
       @rows ||= cache_read("arena/portfolios", @results.renewal_fingerprint) do
-        tests = @results.order(:data_through, :id).select(:id, :example_key, :equity, :benchmark).to_a
-        market = tests.last(1).map { |test| row(nil, test.benchmark) }
-        [*tests.map { |test| row(test.example_key, test.equity) }, *market].sort_by { |row| -row.value }
+        tests = @results.order(:id).select(:id, :example_key, :strategy_key, :config, :equity, :benchmark).to_a
+        market = tests.first(1).map { |test| row(test.benchmark) }
+        tested = tests.map { |test| row(test.equity, id: test.example_key, parts: test.portfolio.parts_in(test)) }
+        [*tested, *market].sort_by { |row| -row.value }
       end
     end
 
@@ -51,12 +58,15 @@ module Arena
 
     private
 
-    def row(id, points)
-      Row.new(id: id, value: points.last.last, annual_return_pct: EquityCurve.annual_return_pct(points),
+    def row(points, id: nil, parts: nil)
+      points = shared(points)
+      Row.new(id: id, parts: parts, value: points.last.last, annual_return_pct: EquityCurve.annual_return_pct(points),
               drop: EquityCurve.max_drawdown_pct(points), years: EquityCurve.yearly_returns(points).to_a[1...-1].to_h)
     end
 
-    def series(row, name = :equity) = runs.fetch(row.id).public_send(name).to_h
+    def shared(points) = points.take_while { |day, _value| day <= data_through.iso8601 }
+
+    def series(row, name = :equity) = shared(runs.fetch(row.id).public_send(name)).to_h
 
     def runs
       @runs ||= @results.where(example_key: [best.id, calmest.id]).select(:id, :example_key, :equity, :benchmark)

@@ -20,10 +20,13 @@ module Arena
       @result = BacktestPage.for_example(backtest)
     end
 
+    def parts = portfolio.parts_in(result.backtest)
+    def rebalance = result.backtest.mix.rebalance
+
     # { part => its fund }
     def holdings
-      funds = Asset.where(symbol: portfolio.symbols).index_by(&:symbol)
-      portfolio.parts.index_with { |part| funds.fetch(part.symbol) }
+      funds = Asset.where(symbol: parts.map(&:symbol)).index_by(&:symbol)
+      parts.index_with { |part| funds[part.symbol] }.compact
     end
 
     def others = @others ||= ClassicPortfolio.tested.keys - [portfolio]

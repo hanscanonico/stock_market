@@ -116,6 +116,51 @@ RSpec.describe "Arena classic portfolios" do
     expect(rows.map(&:first)).to match([/\APermanent/, "S&P 500 (SPY)", %r{\A60/40}])
   end
 
+  context "with one that wasn't renewed with the others" do
+    before { store("sixty_forty", [100_000.0, 102_000.0, 81_600.0, 200_000.0, 166_000.0, 190_000.0, 200_000.0]) }
+
+    def store_until(date, **)
+      late = days[..-2] + [date.iso8601]
+      create(:arena_backtest, :portfolio, example_key: "permanent", data_through: date, equity: late.zip([100_000.0] * late.size), **)
+    end
+
+    it "compares them all up to the last day they share", :aggregate_failures do
+      Arena::Backtest.portfolios.update_all(data_through: Date.new(2024, 6, 28))
+      store_until(Date.new(2024, 6, 27), benchmark: days.zip(market))
+      get arena_portfolios_path
+
+      expect(text("main")).to include("Prices run up to Jun 27, 2024.")
+      expect(rows.map(&:second)).to eq(%w[$268,632 $190,000 $100,000])
+    end
+
+    it "leaves out a result over a week old" do
+      Arena::Backtest.portfolios.update_all(data_through: Date.new(2024, 6, 28))
+      store("ivy", [100_000.0] * 7, data_through: Date.new(2024, 6, 28))
+      store_until(Date.new(2024, 6, 20), benchmark: days.zip(market))
+      get arena_portfolios_path
+
+      expect(rows.map(&:first)).to match(["S&P 500 (SPY)", %r{\A60/40}, /\AIvy/])
+    end
+  end
+
+  it "lists what a result was made with, should the percentages have changed since", :aggregate_failures do
+    old = Arena::StrategyRegistry.config_for("fixed_mix", mix_config("year", "VTI" => 50, "BND" => 50))
+    store("permanent", [100_000.0] * 7)
+    store("sixty_forty", [100_000.0, 102_000.0, 81_600.0, 200_000.0, 166_000.0, 190_000.0, 200_000.0], config: old)
+
+    get arena_portfolios_path
+    expect(rows.second.first).to eq("60/40 portfolio 50% US bonds and 50% US stocks")
+    get arena_portfolio_path("60-40")
+    expect(description).to include("It holds 50%\u00A0US bonds and 50%\u00A0US stocks.")
+  end
+
+  it "draws two lines if the one that made the most also fell the least" do
+    store("permanent", [100_000.0] * 7)
+    store("sixty_forty", [100_000.0, 102_000.0, 103_000.0, 104_000.0, 105_000.0, 106_000.0, 107_000.0])
+
+    expect(Arena::PortfoliosPage.build.chart_data[:datasets].pluck(:name)).to eq(["60/40 portfolio", "S&P 500"])
+  end
+
   it "waits for two of them before it compares", :aggregate_failures do
     store("sixty_forty", [100_000.0, 102_000.0, 81_600.0, 200_000.0, 166_000.0, 190_000.0, 200_000.0])
     get arena_portfolios_path

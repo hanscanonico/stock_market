@@ -25,9 +25,7 @@ module ArenaPortfoliosHelper
     link_to t("arena.examples.all"), arena_examples_path
   end
 
-  def arena_portfolio_makeup(portfolio)
-    portfolio.parts.map { |part| arena_portfolio_part(part) }.to_sentence
-  end
+  def arena_portfolio_makeup(parts) = parts.map { |part| arena_portfolio_part(part) }.to_sentence
 
   # Such as "60% US stocks".
   def arena_portfolio_part(part)

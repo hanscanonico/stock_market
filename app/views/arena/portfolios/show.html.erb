@@ -1,5 +1,5 @@
 <% result = @page.result %>
-<% set_seo(title: @page.seo_title, description: "#{arena_example_line(result.backtest)} #{t('arena.portfolios.holds', parts: arena_portfolio_makeup(@page.portfolio))}",
+<% set_seo(title: @page.seo_title, description: "#{arena_example_line(result.backtest)} #{t('arena.portfolios.holds', parts: arena_portfolio_makeup(@page.parts))}",
            canonical: arena_portfolio_url(@page.slug), noindex: false) %>
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.portfolios.headline") => arena_portfolios_url }, @page.name) %>
 
@@ -12,7 +12,7 @@
       <% @page.holdings.each do |part, fund| %>
         <li><%= arena_portfolio_part(part) %><%= t("arena.colon") %><%= link_to arena_asset_name(fund), instrument_path(fund.symbol) %></li>
       <% end %>
-      <li><%= t("arena.mix.rebalances.#{@page.portfolio.mix.rebalance}") %></li>
+      <li><%= t("arena.mix.rebalances.#{@page.rebalance}") %></li>
     </ul>
     <p class="text-muted"><%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %></p>
     <p class="text-sm text-muted"><%= arena_backtest_caveats.join(" ") %></p>
