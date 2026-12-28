@@ -1,11 +1,13 @@
 version: 2
 updates:
-# Each PR costs a full CI run. dependabot-auto-merge.yml merges these groups by
-# name, so keep them limited to minor and patch updates.
+# Each PR costs a full CI run. bin/merge_update merges these groups by name, so keep them limited to minor and patch
+# updates. A harmful release is mostly found out within days, hence the cooldown; security updates don't wait for it.
 - package-ecosystem: bundler
   directory: "/"
   schedule:
     interval: daily
+  cooldown:
+    default-days: 7
   open-pull-requests-limit: 20
   groups:
     rubocop:
@@ -18,17 +20,24 @@ updates:
   directory: "/"
   schedule:
     interval: daily
+  cooldown:
+    default-days: 7
   open-pull-requests-limit: 20
   groups:
     minor-and-patch:
       patterns: ["*"]
       update-types: [minor, patch]
-# package.json is a version manifest for the self-hosted JS in vendor/javascript/
-# (nothing is npm-installed). Dependabot bumps the pins here; vendor-sync.yml then
-# re-downloads the matching files onto the PR. See bin/vendor_js.
+# package.json is a version manifest for the self-hosted JS in vendor/javascript/ (nothing is npm-installed): see
+# bin/vendor_js. vendor-sync.yml adds the files to the PR. Monthly, since PostHog releases several times a week.
 - package-ecosystem: npm
   directory: "/"
   schedule:
-    interval: weekly
+    interval: monthly
+  cooldown:
+    default-days: 7
   versioning-strategy: increase
   open-pull-requests-limit: 5
+  groups:
+    minor-and-patch:
+      patterns: ["*"]
+      update-types: [minor, patch]

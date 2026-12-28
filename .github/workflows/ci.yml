@@ -4,6 +4,8 @@ on:
   pull_request:
   push:
     branches: [ master ]
+  # For the pushes and merges of our own workflows, which start no run by themselves.
+  workflow_dispatch:
 
 # A new push to a pull request supersedes its running checks. Each master push
 # gets a group of its own, so none is cancelled and every merge deploys.
@@ -231,6 +233,28 @@ jobs:
           path: tmp/ci/rspec_runtimes.log
           key: rspec-runtimes-${{ github.sha }}
 
+  merge_update:
+    name: Merge Dependabot's update
+    runs-on: ubuntu-latest
+    needs: [checks, test, coverage]
+    if: startsWith(github.head_ref || github.ref_name, 'dependabot/')
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Merge a minor or patch update
+        run: bin/merge_update "$BRANCH" "$COMMIT"
+        env:
+          BRANCH: ${{ github.head_ref || github.ref_name }}
+          # Of a pull request, github.sha is a trial merge.
+          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          GH_TOKEN: ${{ github.token }}
+
   # Deploy lives in this workflow rather than its own so `needs` can gate it on
   # the checks above passing for this exact commit. It runs on the production
   # mini PC itself through a self-hosted runner (installed by bin/setup_runner),
@@ -239,7 +263,7 @@ jobs:
     name: Deploy app
     runs-on: [self-hosted, vantage-prod]
     needs: [checks, test, coverage]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     concurrency: deploy-group
     timeout-minutes: 30
     permissions:
