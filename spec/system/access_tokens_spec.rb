@@ -38,7 +38,7 @@ RSpec.describe "AI assistants page", :js do
     expect(page).to have_css(".new-token")
 
     click_link "Pricing", match: :first
-    expect(page).to have_css("h1", text: "Never miss a move on the stocks you follow")
+    expect(page).to have_css("h1", text: "Free to use. Pro lifts the limits.")
     page.go_back
     expect(page).to have_css("h1", text: "AI assistants")
     expect(page).to have_no_css(".new-token")

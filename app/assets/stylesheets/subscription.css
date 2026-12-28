@@ -1,5 +1,5 @@
 .pricing-page {
-  --plan-width: 15rem;
+  --plan-width: 17.5rem;
   --pro-width: var(--plan-width);
 
   max-width: 62rem;
@@ -9,10 +9,17 @@
 
 .pricing-plans {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--plan-width) var(--plan-width);
+  grid-template: auto 1fr / minmax(0, 1fr) var(--plan-width) var(--plan-width);
 }
 
 .pricing-header { padding: var(--space-4) var(--space-8) 0 0; }
+
+.pricing-promises {
+  grid-area: 2 / 1;
+  padding: var(--space-6) var(--space-8) var(--space-4) 0;
+}
+
+.pricing-promises p { margin: 0 0 var(--space-3); }
 
 .pricing-subtitle {
   margin: 0;
@@ -21,7 +28,10 @@
 }
 
 /* On a computer, each plan lines up with its column of the table, which takes the same width and the same tint. */
-.pricing-plan { padding: calc(var(--space-4) + var(--border-width-2)) var(--space-4) var(--space-4); }
+.pricing-plan {
+  grid-row: 1 / span 2;
+  padding: calc(var(--space-4) + var(--border-width-2)) var(--space-4) var(--space-4);
+}
 
 .pricing-plan-pro {
   padding-top: var(--space-4);
@@ -30,7 +40,7 @@
 }
 
 .pricing-price {
-  margin: var(--space-1) 0 var(--space-4);
+  margin: var(--space-1) 0 0;
   font-family: var(--font-mono);
   font-size: var(--font-size-3xl);
   font-weight: var(--font-weight-semibold);
@@ -55,6 +65,14 @@
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-normal);
 }
+
+.pricing-dollars {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+}
+
+.pricing-plan-sum { margin: var(--space-2) 0 var(--space-4); }
 
 .pricing-plan-note {
   margin: var(--space-2) 0 0;
@@ -81,11 +99,6 @@
   padding-block: var(--space-1);
   font-size: var(--font-size-sm);
   cursor: pointer;
-}
-
-.pricing-guarantee {
-  margin: var(--space-3) 0 0;
-  font-size: var(--font-size-sm);
 }
 
 .pricing-emails { margin-block: var(--space-10); }
@@ -141,6 +154,8 @@
   text-decoration: none;
 }
 
+.pricing-plan-sum .pricing-fair-use-mark { padding-inline: 0; }
+
 .pricing-fair-use {
   max-width: 42rem;
   margin: var(--space-4) 0 0;
@@ -162,6 +177,10 @@
   break-inside: avoid;
 }
 
+@media (max-width: 60em) {
+  .pricing-page { --plan-width: 14rem; }
+}
+
 @media (max-width: 48em) {
   .pricing-page {
     --plan-width: 4.5rem;
@@ -170,13 +189,19 @@
     padding: var(--space-6) var(--space-4) var(--space-12);
   }
 
-  .pricing-plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pricing-plans { grid-template: auto / minmax(0, 1fr) minmax(0, 1fr); }
 
-  .pricing-header {
-    grid-column: 1 / -1;
-    margin-bottom: var(--space-6);
+  .pricing-plan { grid-row: auto; }
+
+  .pricing-header,
+  .pricing-promises {
+    grid-area: auto / 1 / auto / -1;
     padding: 0;
   }
+
+  .pricing-header { margin-bottom: var(--space-6); }
+
+  .pricing-promises { margin-top: var(--space-6); }
 
   .pricing-subtitle { font-size: var(--font-size-base); }
 
@@ -191,7 +216,7 @@
 }
 
 @media (max-width: 30em) {
-  .pricing-plans { grid-template-columns: minmax(0, 1fr); }
+  .pricing-plans { grid-template: auto / minmax(0, 1fr); }
 
   .pricing-plan {
     display: grid;

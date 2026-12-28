@@ -19,7 +19,17 @@ RSpec.describe Subscriptions::PricingPage do
   it "marks what is unlimited within fair use" do
     marked = page.groups.values.flatten.select(&:fair_use).map(&:name)
 
-    expect(marked).to eq(%w[saved_screener_limit daily_assistant_call_limit arena_agent_limit daily_backtest_limit])
+    expect(marked).to eq(%w[daily_backtest_limit saved_screener_limit arena_agent_limit daily_assistant_call_limit])
+  end
+
+  it "gives the dollars at a rate of the last days alone", :aggregate_failures do
+    expect(page.dollars).to eq({})
+
+    euro = create(:foreign_exchange, symbol: "EURUSD=X", current_price: 1.1, current_price_date: Asset.stale_cutoff - 1)
+    expect(page.dollars).to eq({})
+
+    euro.update!(current_price_date: Asset.stale_cutoff)
+    expect(page.dollars.transform_values(&:to_f)).to eq("monthly" => 5.5, "yearly" => 44.0)
   end
 
   it "has a line for each rule, in both languages" do

@@ -1,5 +1,5 @@
 <% page_title(t("devise.registrations.new.title")) %>
-<%= render layout: "devise/shared/card", locals: { title: t("devise.registrations.new.title"), subtitle: t("devise.registrations.new.subtitle") } do %>
+<%= render layout: "devise/shared/card", locals: { title: t("devise.registrations.new.title"), subtitle: t("devise.registrations.new.subtitle", tests: Entitlement::FREE_DAILY_BACKTESTS) } do %>
   <% if google_sign_in_enabled? %>
     <%= render "devise/shared/google_button", label: t("account.google.sign_in") %>
     <p class="auth-divider"><span><%= t("account.google.divider") %></span></p>

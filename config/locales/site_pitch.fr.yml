@@ -9,11 +9,11 @@ fr:
         one: "%{count} test par jour"
         other: "%{count} tests par jour"
       alerts:
-        one: "%{count} alerte"
-        other: "%{count} alertes"
+        one: "%{count}\u00a0alerte"
+        other: "%{count}\u00a0alertes"
       screens:
-        one: "%{count} screener enregistré"
-        other: "%{count} screeners enregistrés"
+        one: "%{count}\u00a0screener enregistré"
+        other: "%{count}\u00a0screeners enregistrés"
     steps:
       test:
         name: "Testez vos propres règles"

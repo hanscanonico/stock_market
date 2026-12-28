@@ -22,6 +22,8 @@ module SubscriptionsHelper
     link_to t("subscriptions.new.groups.#{group}"), public_send(PLAN_RULE_PAGES.fetch(group))
   end
 
+  def pro_plan_sum = t("subscriptions.new.pro_sum_html", fair_use: fair_use_mark)
+
   def plan_value(value, fair_use: false)
     case value
     when nil then safe_join([t("subscriptions.new.no_limit"), (fair_use_mark if fair_use)].compact)

@@ -21,7 +21,7 @@ RSpec.describe "Subscription upgrade" do
         expect(plans("Calls a day from your AI assistants")).to eq(["50", "Unlimited*"])
         expect(plans("An email each time your agents trade")).to eq(["–Not included", "✓Included"])
         expect(page).to have_text("Your current plan").and have_text("In both plans")
-        expect(find_by_id("fair_use")).to have_text("30 calls a minute from your assistants, one backtest at a time, and at most 100 agents and 100 saved screens")
+        expect(find_by_id("fair_use")).to have_text("30 calls a minute from your assistants, one strategy test at a time, and at most 100 agents and 100 saved screens")
       end
 
       it "offers Pro at the launch price, beside the regular one", :aggregate_failures do
@@ -30,16 +30,17 @@ RSpec.describe "Subscription upgrade" do
         within(".pricing-plan-pro") do
           expect(page).to have_css("h2", text: "Pro Launch price")
           expect(page).to have_css("s", text: "€9")
-          expect(page).to have_text("€5/month").and have_text("You keep this price for as long as you stay subscribed.")
+          expect(page).to have_text("€5/month")
         end
+        expect(page).to have_text("Your price doesn't go up while you stay subscribed.")
       end
 
       it "leads from each group of rules to the page it speaks of" do
         visit new_subscription_path
 
         expect(all("table [scope=rowgroup] a").to_h { |link| [link.text, link[:href]] })
-          .to eq("Alerts" => "/stock-alerts", "Screener" => "/screeners", "AI assistants, through MCP" => "/ai-assistants", "Alpha Arena, with fake money" => "/alpha-arena",
-                 "Strategy backtests" => "/alpha-arena/backtests/new")
+          .to eq("Strategy tests, on past prices" => "/alpha-arena/backtests/new", "Stock screener" => "/screeners", "Alerts" => "/stock-alerts",
+                 "Alpha Arena, with fake money" => "/alpha-arena", "AI assistants, through MCP" => "/ai-assistants")
       end
 
       it "leads from an asterisk to its note without Turbo, which would ask for the page again" do

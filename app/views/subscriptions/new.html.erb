@@ -10,6 +10,7 @@
     <section class="pricing-plan">
       <h2><%= t("subscriptions.new.free") %></h2>
       <p class="pricing-price"><%= plan_price(0) %><span><%= t("subscriptions.new.per_month") %></span></p>
+      <p class="pricing-plan-sum"><%= t("subscriptions.new.free_sum", **free_plan_parts) %></p>
       <% if user_signed_in? %>
         <p class="pricing-plan-note"><%= free_plan_note %></p>
       <% else %>
@@ -24,6 +25,10 @@
         <span class="visually-hidden"><%= t("subscriptions.new.current_price") %></span>
         <%= plan_price(ProPrice::CURRENT) %><span><%= t("subscriptions.new.per_month") %></span></p>
       <p class="pricing-price pricing-yearly"><%= plan_price(ProPrice::YEARLY) %><span><%= t("subscriptions.new.per_year") %></span></p>
+      <% @page.dollars.each do |billing, price| %>
+        <p class="pricing-dollars pricing-<%= billing %>"><%= t("subscriptions.new.dollars", price: format_asset_price(price, "USD")) %></p>
+      <% end %>
+      <p class="pricing-plan-sum"><%= pro_plan_sum %></p>
       <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
         <fieldset class="pricing-billings">
           <legend class="visually-hidden"><%= t("subscriptions.new.billings.legend") %></legend>
@@ -45,14 +50,36 @@
       <% elsif pro_trial_ends_on %>
         <p class="pricing-plan-note"><%= t("pro_trials.before_the_end", date: pro_trial_ends_on) %></p>
       <% end %>
-      <p class="pricing-guarantee">
+      <p class="pricing-plan-note"><%= t("subscriptions.new.billing") %></p>
+    </section>
+
+    <div class="pricing-promises">
+      <p>
         <strong><%= t("subscriptions.new.guarantee.title", count: @page.guarantee_days) %></strong>
         <%= t("subscriptions.new.guarantee.text_html", count: @page.guarantee_days, email: support_mail_to) %>
       </p>
-      <p class="pricing-plan-note"><%= t("subscriptions.new.price_kept") %></p>
-      <p class="pricing-plan-note"><%= t("subscriptions.new.billing") %></p>
-    </section>
+      <p><%= t("subscriptions.new.price_kept") %></p>
+    </div>
   </div>
+
+  <table class="pricing-table">
+    <caption class="visually-hidden"><%= t("subscriptions.new.compare") %></caption>
+    <colgroup><col><col class="pricing-table-plan"><col class="pricing-table-plan"></colgroup>
+    <thead>
+      <tr>
+        <td></td>
+        <th scope="col"><%= t("subscriptions.new.free") %></th>
+        <th scope="col"><%= t("subscriptions.new.pro") %></th>
+      </tr>
+    </thead>
+    <% @page.groups.each do |group, rows| %>
+      <tbody>
+        <tr><th scope="rowgroup" colspan="3"><%= plan_rules_link(group) %></th></tr>
+        <%= render partial: "plan_row", collection: rows, as: :row %>
+      </tbody>
+    <% end %>
+  </table>
+  <p id="fair_use" class="pricing-fair-use"><%= t("subscriptions.new.fair_use", **@page.fair_use) %></p>
 
   <% if @page.alert_email || @page.screen_email %>
     <section class="pricing-emails">
@@ -74,25 +101,6 @@
       </div>
     </section>
   <% end %>
-
-  <table class="pricing-table">
-    <caption class="visually-hidden"><%= t("subscriptions.new.compare") %></caption>
-    <colgroup><col><col class="pricing-table-plan"><col class="pricing-table-plan"></colgroup>
-    <thead>
-      <tr>
-        <td></td>
-        <th scope="col"><%= t("subscriptions.new.free") %></th>
-        <th scope="col"><%= t("subscriptions.new.pro") %></th>
-      </tr>
-    </thead>
-    <% @page.groups.each do |group, rows| %>
-      <tbody>
-        <tr><th scope="rowgroup" colspan="3"><%= plan_rules_link(group) %></th></tr>
-        <%= render partial: "plan_row", collection: rows, as: :row %>
-      </tbody>
-    <% end %>
-  </table>
-  <p id="fair_use" class="pricing-fair-use"><%= t("subscriptions.new.fair_use", **@page.fair_use) %></p>
 
   <section class="pricing-both">
     <h2><%= t("subscriptions.new.both.title") %></h2>
