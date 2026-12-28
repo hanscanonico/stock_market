@@ -115,6 +115,11 @@ module Arena
     def even_split_annual_return_pct = EquityCurve.annual_return_pct(even_split_points)
     def even_split_label = I18n.t("arena.backtests.summary.even_split", count: @backtest.even_split_size)
 
+    # Nil for a split priced once a week, which would miss part of the fall: docs/adr/0020-arena-rules.md.
+    def even_split_max_drawdown
+      EquityCurve.max_drawdown_pct(even_split_points) if even_split? && even_split_points.size == points.size
+    end
+
     def even_split_verdict
       return unless even_split? && lead
 

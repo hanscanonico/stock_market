@@ -1369,6 +1369,7 @@ fr:
         list_fell_short: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne encore moins : %{value}. Les règles ont aidé, mais la liste les a freinées."
         list_did_it: "Mais une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}. La liste ne contient que des actifs encore cotés aujourd'hui, et cela explique mieux le gain que les règles."
         missed: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}."
+        fall: "La plus forte baisse de la répartition égale depuis un sommet est de %{fall}, contre %{own_fall} pour la stratégie."
       verdict:
         ahead: "%{stake} sont devenus %{value} : %{gap} de plus qu'en gardant %{symbol}, qui donne %{benchmark}."
         behind: "%{stake} sont devenus %{value} : %{gap} de moins qu'en gardant simplement %{symbol}, qui donne %{benchmark}."
