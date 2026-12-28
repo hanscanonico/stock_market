@@ -1040,7 +1040,8 @@ ALTER SEQUENCE public.cryptos_id_seq OWNED BY public.cryptos.id;
 CREATE TABLE public.database_backups (
     id bigint NOT NULL,
     name character varying NOT NULL,
-    created_at timestamp(6) without time zone NOT NULL
+    created_at timestamp(6) without time zone NOT NULL,
+    copied_at timestamp(6) without time zone
 );
 
 
@@ -3619,6 +3620,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261228080000'),
 ('20261228054500'),
 ('20261228041000'),
 ('20261228030000'),

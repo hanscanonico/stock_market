@@ -1,0 +1,26 @@
+#!/bin/bash
+# Puts a backup in the bucket that .env names, if any, as the copy of its day of the week (ADR 0043).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+FILE="${1:?usage: bin/copy_backup <file>}"
+
+setting() {
+  sed -nE "s/^$1=[\"']?([^[:space:]\"']*).*/\1/p" "${ENV_FILE:-.env}" 2> /dev/null | tail -1 || true
+}
+
+bucket=$(setting BACKUP_COPY_URL)
+[ -n "$bucket" ] || exit 0
+region=$(setting BACKUP_COPY_REGION)
+copy="${bucket%/}/vantageledger_$(LC_ALL=C date +%a).dump"
+
+# The key comes through --config, because the list of running commands shows every argument.
+curl --config - --aws-sigv4 "aws:amz:${region:-auto}:s3" --upload-file "$FILE" \
+  --header "Content-MD5: $(openssl dgst -md5 -binary "$FILE" | base64)" \
+  --fail-with-body --silent --show-error --retry 3 --retry-connrefused \
+  --limit-rate 10M --speed-limit 1000 --speed-time 60 \
+  "$copy" <<< "user = \"$(setting BACKUP_COPY_KEY_ID):$(setting BACKUP_COPY_SECRET)\""
+
+docker compose exec -T db psql -U vantageledger -v ON_ERROR_STOP=1 --quiet \
+  -c "UPDATE database_backups SET copied_at = now() AT TIME ZONE 'UTC' WHERE name = '$(basename "$FILE")'"
+echo "Copied to $copy"

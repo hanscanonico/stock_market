@@ -47,3 +47,5 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0039](0039-welcome-emails.md) | New members get four emails in their first two weeks, each once at most | Accepted |
 | [0040](0040-fixed-mixes.md) | A fixed mix holds set percentages, and trades in part to go back to them | Accepted |
 | [0041](0041-rotations.md) | A rotation holds what rose the most, and chooses again from the day it started | Accepted |
+| [0042](0042-charts-in-the-conversation.md) | A chart in the assistant's conversation | Accepted |
+| [0043](0043-backups-elsewhere.md) | A copy of each backup leaves the machine, and a new machine has its steps written | Accepted |

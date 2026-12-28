@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
-# Says when bin/backup_db stops leaving dumps that restore, whatever the reason (docs/adr/0037-restored-backups.md).
+# Says when bin/backup_db stops leaving dumps that restore, or copies of them in the bucket of .env (ADRs 0037 and
+# 0043).
 class DatabaseBackupCheckJob < ApplicationJob
   include HealthAlerting
 
@@ -10,8 +11,17 @@ class DatabaseBackupCheckJob < ApplicationJob
   WINDOW = 26.hours
 
   def perform
-    return if DatabaseBackup.exists?(created_at: WINDOW.ago..)
+    expect_one("database backup that restores", DatabaseBackup.all)
+    expect_one("copy of a backup in the bucket", DatabaseBackup.where.not(copied_at: nil)) if copies_wanted?
+  end
 
-    alert("no database backup that restores in #{WINDOW.inspect}", extra: { newest: DatabaseBackup.maximum(:name) })
+  private
+
+  def copies_wanted? = ENV["BACKUP_COPY_URL"].present?
+
+  def expect_one(what, backups)
+    return if backups.exists?(created_at: WINDOW.ago..)
+
+    alert("no #{what} in #{WINDOW.inspect}", extra: { newest: backups.maximum(:name) })
   end
 end

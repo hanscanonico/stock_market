@@ -32,4 +32,28 @@ RSpec.describe DatabaseBackupCheckJob do
 
     expect(Sentry).to have_received(:capture_message).once
   end
+
+  context "with a bucket for copies" do
+    before do
+      stub_const("ENV", ENV.to_h.merge("BACKUP_COPY_URL" => "https://bucket.invalid/copies"))
+      DatabaseBackup.create!(name: "vantageledger_2026-12-26_0115.dump", created_at: 30.hours.ago, copied_at: 30.hours.ago)
+    end
+
+    it "says nothing while last night's backup has its copy" do
+      DatabaseBackup.create!(name: "vantageledger_2026-12-27_0115.dump", created_at: 6.hours.ago, copied_at: 6.hours.ago)
+      described_class.perform_now
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+
+    it "names the last copy once a backup has none" do
+      DatabaseBackup.create!(name: "vantageledger_2026-12-27_0115.dump", created_at: 6.hours.ago)
+      described_class.perform_now
+
+      expect(Sentry).to have_received(:capture_message).once.with(
+        "DatabaseBackupCheckJob: no copy of a backup in the bucket in 26 hours",
+        level: :error, extra: { newest: "vantageledger_2026-12-26_0115.dump" }
+      )
+    end
+  end
 end

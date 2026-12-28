@@ -49,12 +49,12 @@ docker compose run --rm app bin/rails db:migrate db:setup_solid
 docker compose start app
 ```
 
-`vantageledger_before` stays until someone drops it. On a new machine, `docker compose up -d db` makes the empty
-databases: restore straight into `vantageledger`, then run `bin/deploy`.
+`vantageledger_before` stays until someone drops it. On a new machine, follow ADR 0043.
 
 ## Consequences
 
 - A backup takes a minute instead of half a minute, and writes the database's size to the disk once more.
-- The backups are on the same disk as the database: they undo a mistake, not the loss of the machine.
+- The backups are on the same disk as the database: they undo a mistake, not the loss of the machine. ADR 0043 sends
+  copies elsewhere.
 - Stripe and the email service don't go back in time with the database. After a restore, compare the paying members with
   Stripe's list of subscriptions.
