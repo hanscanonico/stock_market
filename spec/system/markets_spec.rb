@@ -46,6 +46,36 @@ RSpec.describe "How markets did in a year" do
     end
   end
 
+  it "ranks one market of each kind, best first", :aggregate_failures do
+    seed(:etf, "EFA", 80.0, 100.0, 106.04)
+    seed(:etf, "EEM", 50.0, 50.0, 49.98)
+    seed(:commodity, "CL=F", 70.0, 60.0, 90.0)
+    visit "/markets/2026"
+
+    expect(all("#ranked_markets li").map { it.text.squish }).to eq([
+      "Crude oil +50.0%", "US stocks +8.6%", "Other developed markets +6.0%", "Emerging markets 0.0%", "US bonds −0.6%", "Gold −16.2%",
+      "Bitcoin −47.0%"
+    ])
+    expect(all("#ranked_markets li").select { it.has_css?(".is-loss") }.pluck(:id)).to eq(%w[ranked_agg ranked_gc_f ranked_btc-usd])
+    within("#ranked_markets") { click_link "Gold" }
+    expect(page).to have_current_path("/instruments/GC=F")
+  end
+
+  it "draws losses to the left of the zero line and gains to its right", :aggregate_failures do
+    visit "/markets/2026"
+
+    expect(find("#ranked_markets ol")[:style]).to eq("--zero: 84.6%")
+    expect(find("#ranked_btc-usd .market-bar-room > span")[:style]).to eq("--start: 0.0%; --size: 84.6%")
+    expect(find("#ranked_sp500tr .market-bar-room > span")[:style]).to eq("--start: 84.6%; --size: 15.4%")
+  end
+
+  it "ranks nothing with a single market" do
+    Assets::Value.where(asset: Asset.where(symbol: %w[AGG GC=F BTC-USD])).delete_all
+    visit "/markets/2026"
+
+    expect(page).to have_css("#us_stocks").and have_no_css("#ranked_markets")
+  end
+
   it "shows each group with its own units and dates", :aggregate_failures do
     visit "/markets/2026"
 
@@ -102,7 +132,7 @@ RSpec.describe "How markets did in a year" do
 
     expect(page).to have_css("h1", text: "How markets did in 2025")
     expect(page).to have_text("gold +64.4%")
-    click_link "Gold"
+    within("#commodities") { click_link "Gold" }
     expect(page).to have_current_path("/instruments/GC=F")
   end
 
@@ -156,7 +186,7 @@ RSpec.describe "How markets did in a year" do
       visit "/fr/markets/2026"
 
       expect(page).to have_css("#crypto")
-      hidden = page.evaluate_script("[...document.querySelectorAll('.assets-table-container')].filter((el) => el.scrollWidth > el.clientWidth).length")
+      hidden = page.evaluate_script("[...document.querySelectorAll('.assets-table-container, .market-bar, .market-bar > span')].filter((el) => el.scrollWidth > el.clientWidth).length")
       expect(hidden).to eq(0)
       page.driver.browser.action.move_to(find("#bonds td.asset-table-change").native).click.perform
       expect(page).to have_current_path("/fr/instruments/AGG")

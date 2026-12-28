@@ -14,6 +14,75 @@
   }
 }
 
+.market-bars {
+  margin: 0;
+  padding: var(--space-2) 0;
+  border-block: var(--border-width-1) solid var(--line-rule);
+  list-style: none;
+}
+
+.market-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: var(--space-3);
+  min-height: 2.25rem;
+  color: var(--ink);
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-snug);
+  text-decoration: none;
+}
+
+.market-bar:hover { color: var(--accent); }
+
+.market-bar > .mono {
+  min-width: 7ch;
+  text-align: end;
+}
+
+/* The rows touch, so that their pieces of the zero line make one. */
+.market-bar-room {
+  position: relative;
+  align-self: stretch;
+}
+
+.market-bar-room::before,
+.market-bar-room > span {
+  position: absolute;
+  inset-block: 0;
+}
+
+.market-bar-room::before {
+  content: "";
+  left: var(--zero);
+  border-left: var(--border-width-1) solid var(--line-strong);
+}
+
+.market-bar-room > span {
+  left: var(--start);
+  width: var(--size);
+  margin-block: 0.625rem;
+  background: var(--positive);
+}
+
+.market-bar-room > .is-loss { background: var(--negative); }
+
+/* A small phone, or one with its text enlarged: each bar under its name. */
+@media (max-width: 22em) {
+  .market-bar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-block: var(--space-1);
+  }
+
+  .market-bar-room {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: var(--space-5);
+  }
+
+  .market-bar-room > span { margin-block: var(--space-1); }
+}
+
 .market-day {
   display: grid;
   grid-template-columns: 6.5rem auto;

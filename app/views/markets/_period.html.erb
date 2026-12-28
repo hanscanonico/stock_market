@@ -4,5 +4,8 @@
 <% end %>
 
 <%= tag.div(class: "market-groups mt-6", **live_period_attributes(page)) do %>
+  <% if (ranking = page.ranking) %>
+    <section id="ranked_markets"><%= render "markets/ranking", ranking: ranking %></section>
+  <% end %>
   <%= render partial: "markets/group", collection: page.groups, as: :group, locals: { page: page } %>
 <% end %>

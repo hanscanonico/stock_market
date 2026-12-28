@@ -46,9 +46,16 @@ module Markets
       figures if figures.values.all?
     end
 
+    # nil with a single market, which has nothing to stand beside.
+    def ranking
+      ranked = Ranking.new(groups)
+      ranked if ranked.rows.many?
+    end
+
     # What a refresh can replace.
     def known_groups = groups.select { |group| now.known?(group.rows.map(&:symbol)) }
     def known_headlines = (headlines if now.known?(HEADLINES.values))
+    def known_ranking = (ranking if now.known?(Ranking::SYMBOLS))
 
     private
 

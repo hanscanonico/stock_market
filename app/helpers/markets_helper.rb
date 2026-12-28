@@ -48,6 +48,12 @@ module MarketsHelper
     tag.span([arrow, figure].compact.join(" "), class: (colour unless yields))
   end
 
+  def market_bar(bars, change)
+    bar = tag.span(class: ("is-loss" if change.round(1).negative?),
+                   style: "--start: #{bars.start_of(change)}%; --size: #{bars.size_of(change)}%")
+    tag.span(bar, class: "market-bar-room", aria: { hidden: true })
+  end
+
   private
 
   def market_start(dates) = t("markets.since", first: l(dates[:first], format: :session))

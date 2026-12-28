@@ -59,8 +59,10 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(*symbols.map { |symbol| live_quote(symbol, price: Asset.find_by!(symbol: symbol).current_price * 1.1) })
     refresh
 
-    expect(refreshed.keys).to eq(["market_headlines", *%w[us_stocks sectors bonds commodities crypto yields].flat_map { ["#{it}_state", "#{it}_rows"] }])
+    expect(refreshed.keys).to eq(["market_headlines", "ranked_markets", *%w[us_stocks sectors bonds commodities crypto yields].flat_map { ["#{it}_state", "#{it}_rows"] }])
     expect(refreshed["market_headlines"]).to include("+21.0% with dividends", "bitcoin −34.0%")
+    expect(Nokogiri::HTML5.fragment(refreshed["ranked_markets"]).css("li").map { it.text.squish })
+      .to eq(["Gold +32.0%", "US stocks +21.0%", "US bonds +16.6%", "Bitcoin −34.0%"])
     expect(refreshed_state("bonds")).to eq("Live")
     expect(refreshed_rows("bonds")).to eq([["All investment-grade bonds AGG", "$116.60", "▲ +16.6%"]])
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
@@ -174,7 +176,7 @@ RSpec.describe "The markets of the period under way at current prices" do
     publish(live_quote("XLK", price: 244.8, previous_close: 240.0, at: Time.utc(2026, 12, 1, 21), opens_at: Time.utc(2026, 12, 1, 14, 30), closes_at: Time.utc(2026, 12, 1, 21)))
     get "/markets/2026/12"
 
-    expect(html.css("section h2").size).to eq(6)
+    expect(html.css("section table").size).to eq(6)
     expect(rows("us_stocks").sole.last).to eq("▲ +1.0%")
     expect(rows("sectors")).to eq([["Technology XLK", "$244.80 Close Dec 1", "▲ +2.0%"], ["Energy XLE", "$55.00 Close Nov 30", "0.0%"]])
     expect(html.at_css("#market_headlines").text).to include("gold 0.0%")

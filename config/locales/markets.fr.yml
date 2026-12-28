@@ -22,6 +22,17 @@ fr:
     points: "%{value} pt"
     other_years: "Autres années"
     past: "Ces chiffres décrivent le passé. Ils ne prédisent pas la suite."
+    ranking:
+      title: "Un marché de chaque sorte, du meilleur au pire"
+      note: "Les actions américaines sont celles du S&P 500. Dividendes et intérêts compris."
+      names:
+        "^SP500TR": "Actions américaines"
+        EFA: "Autres pays développés"
+        EEM: "Pays émergents"
+        AGG: "Obligations américaines"
+        "GC=F": "Or"
+        "CL=F": "Pétrole"
+        "BTC-USD": "Bitcoin"
     groups:
       us_stocks:
         title: "Actions américaines"
