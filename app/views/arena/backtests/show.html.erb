@@ -1,4 +1,4 @@
-<% set_seo(title: t("arena.backtests.show.title", strategy: @page.strategy_label), description: arena_backtest_description(@page), noindex: true) %>
+<% set_seo(title: @page.title, description: arena_backtest_description(@page), noindex: true) %>
 <% turbo_refreshes_with method: :morph, scroll: :preserve %>
 <%= turbo_stream_from @page.backtest if @page.live_updates? %>
 
@@ -10,7 +10,8 @@
   <% end %>
   <div class="title-row">
     <div>
-      <h1><%= t("arena.backtests.show.title", strategy: @page.strategy_label) %></h1>
+      <h1 class="arena-own-name"><%= @page.heading %></h1>
+      <% if @page.name %><p class="mt-1"><%= @page.title %></p><% end %>
       <p class="text-muted mt-1">
         <% unless @page.continuous? %><span class="badge badge-info"><%= t("arena.horizons.#{@page.backtest.horizon}") %></span><% end %>
         <%= t("arena.backtests.show.window", from: l(@page.starts_on, format: :long), to: l(@page.ends_on, format: :long)) %>
@@ -21,7 +22,7 @@
         <% if @page.frictionless? %><span class="badge badge-warning"><%= t("arena.backtests.show.frictionless") %></span><% end %>
       </p>
     </div>
-    <div class="flex gap-2 flex-wrap items-start">
+    <div class="flex gap-2 flex-wrap items-start arena-actions">
       <% if @page.enter_arena_params %>
         <%= link_to t("arena.backtests.show.enter_arena"), new_arena_agent_path(@page.enter_arena_params), class: "btn btn-primary btn-sm" %>
       <% elsif @page.upgrade_to_enter_arena? %>
@@ -36,6 +37,7 @@
         <%= button_to t("arena.backtests.show.rerun"), run_arena_backtest_path, params: @page.rerun_params, class: "btn btn-outline btn-sm" %>
       <% end %>
       <%= render "shared/share_button" if @page.status_succeeded? %>
+      <%= render "arena/backtests/save", backtest: @page.backtest if @page.savable? %>
     </div>
   </div>
 

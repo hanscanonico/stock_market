@@ -19,6 +19,9 @@
       <% if @leaderboard.show_my_agents? %>
         <%= link_to t("arena.cta.my_agents"), arena_agents_path, class: "btn btn-outline btn-sm" %>
       <% end %>
+      <% if @leaderboard.show_my_backtests? %>
+        <%= link_to t("arena.backtests.index.title"), arena_backtests_path, class: "btn btn-outline btn-sm" %>
+      <% end %>
       <% if @leaderboard.can_create_agent? %>
         <%= link_to t("arena.cta.button"), new_arena_agent_path, class: "btn btn-outline btn-sm" %>
       <% end %>

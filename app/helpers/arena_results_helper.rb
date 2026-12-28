@@ -15,6 +15,12 @@ module ArenaResultsHelper
 
   def arena_backtest_window(backtest) = arena_dates(backtest.starts_on, backtest.ends_on).upcase_first
 
+  # What tells a test from another under its name or its strategy.
+  def arena_backtest_line(backtest)
+    recipe = backtest.recipe
+    recipe ? arena_recipe_summary(recipe) : (backtest.strategy_label if backtest.name)
+  end
+
   def arena_backtest_status(backtest)
     tag.span(t("arena.backtests.statuses.#{backtest.display_status}"), class: "badge")
   end

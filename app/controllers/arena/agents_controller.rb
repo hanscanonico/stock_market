@@ -72,7 +72,13 @@ module Arena
     end
 
     def agent_form(agent = nil)
-      Arena::AgentForm.build(agent: agent, params: form_params, can_publish: can?(:publish, Arena::Agent))
+      Arena::AgentForm.build(agent: agent, params: form_params.with_defaults(name: tested_name),
+                             can_publish: can?(:publish, Arena::Agent))
+    end
+
+    # Read here, as analytics keep the addresses of pages: the name of a test is for its owner alone.
+    def tested_name
+      current_user.arena_backtests.where(token: params.permit(:from)[:from]).pick(:name)
     end
 
     def form_params

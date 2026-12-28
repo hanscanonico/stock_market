@@ -12,6 +12,7 @@ module Arena
     # A worker killed mid-run (deploy, OOM) leaves its row running: past this, it no longer blocks its owner.
     STALLED_AFTER = 3.hours
     MIN_CLOSED_TRADES = 5 # for a win rate and averages
+    LONGEST_NAME = 80
     LAST_TRADE_SQL = <<~SQL.squish
       (SELECT traded.trades -> -1 FROM arena_backtest_rounds traded
        WHERE traded.arena_backtest_id = arena_backtests.id AND jsonb_array_length(traded.trades) > 0
@@ -28,7 +29,10 @@ module Arena
     has_secure_token :token, length: 24
     enum :status, STATUSES.index_with { |status| status }, prefix: true
 
-    scope :in_progress, -> { where(status: %w[queued running], updated_at: STALLED_AFTER.ago..) }
+    scope :in_progress, lambda {
+      where(status: %w[queued running])
+        .where("COALESCE(arena_backtests.started_at, arena_backtests.created_at) >= ?", STALLED_AFTER.ago)
+    }
     scope :reusable, -> { status_succeeded.or(in_progress) }
     # One stored result per RuleTemplate, one per Classic, and one per Example on a single asset.
     scope :examples, -> { status_succeeded.where(example_key: RuleTemplate.all.map(&:key), example_symbol: nil) }
@@ -39,12 +43,17 @@ module Arena
     # Read with the row: a renewal between two queries would pair the old result with the new trade.
     scope :with_last_trade, -> { select(LAST_TRADE_SQL) }
     scope :created_since, ->(time) { where(created_at: time..) }
+    scope :saved, -> { where.not(name: nil) } # under a name of its owner's
+    scope :saved_first, -> { order(Arel.sql("arena_backtests.name IS NULL"), created_at: :desc) }
+
+    normalizes :name, with: ->(name) { name.squish if name.match?(/[\p{L}\p{N}\p{P}\p{S}]/) }
 
     validates :user, presence: true, unless: :example_key?
-    validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.replayable.keys.map(&:to_s) } }
-    validates :horizon, inclusion: { in: HORIZONS }
+    validates :strategy_key, inclusion: { in: ->(_) { StrategyRegistry.replayable.keys.map(&:to_s) } }, on: :create
+    validates :horizon, inclusion: { in: HORIZONS }, on: :create
     validates :starts_on, :ends_on, :fingerprint, presence: true
-    validate :window_spans_a_round
+    validates :name, length: { maximum: LONGEST_NAME }
+    validate :window_spans_a_round, on: :create
 
     STAKE = Round::STARTING_CASH
     USUAL_YEARS = 10
@@ -73,7 +82,7 @@ module Arena
     end
 
     def stalled?
-      !finished? && updated_at < STALLED_AFTER.ago
+      !finished? && (started_at || created_at) < STALLED_AFTER.ago
     end
 
     def display_status

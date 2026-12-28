@@ -62,6 +62,13 @@ module Arena
       @viewer.present? && @viewer.id == @backtest.user_id
     end
 
+    # Only its owner sees the name they gave it: anyone may have been sent the link.
+    def name = (@backtest.name if owner?)
+    def savable? = owner? && status_succeeded?
+
+    def title = I18n.t("arena.backtests.show.title", strategy: strategy_label)
+    def heading = name || title
+
     def failed?
       @backtest.status_failed? || @backtest.stalled?
     end
@@ -228,7 +235,7 @@ module Arena
       return unless enter_arena? && can_create_agent?
 
       listed = !continuous? && !frictionless? && @ability.can?(:publish, Agent)
-      agent_settings.merge(public: listed ? "1" : "0")
+      agent_settings.merge(public: listed ? "1" : "0", from: (@backtest.token if name)).compact
     end
 
     private

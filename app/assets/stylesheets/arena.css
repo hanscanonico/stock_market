@@ -197,6 +197,41 @@
   white-space: normal;
 }
 
+.arena-own-name {
+  overflow-wrap: anywhere;
+}
+
+.arena-actions {
+  position: relative;
+}
+
+.arena-save > summary {
+  list-style: none;
+}
+
+.arena-save > summary::-webkit-details-marker {
+  display: none;
+}
+
+.arena-save-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + var(--space-2));
+  z-index: var(--z-dropdown);
+  display: grid;
+  gap: var(--space-3);
+  justify-items: start;
+  padding: var(--space-4);
+  background: var(--paper-soft);
+  border: var(--border-width-1) solid var(--ink);
+  border-radius: var(--radius-default);
+  box-shadow: var(--shadow-md);
+}
+
+.arena-save-panel .form-input {
+  flex: 1 1 14rem;
+}
+
 .arena-rule-more {
   margin-top: var(--space-3);
 }

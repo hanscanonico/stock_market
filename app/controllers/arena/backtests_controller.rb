@@ -5,10 +5,10 @@ module Arena
   class BacktestsController < ApplicationController
     MAX_RETURN_PATH = 1500 # the session cookie holds 4 KB, and encryption doubles each character
 
-    before_action :authenticate_user!, only: :index
+    before_action :authenticate_user!, only: %i[index update]
 
     def index
-      @pagy, @backtests = pagy(current_user.arena_backtests.without_series.order(created_at: :desc))
+      @page = Arena::MyBacktestsPage.build(user: current_user, paginate: method(:pagy))
     end
 
     def show
@@ -34,6 +34,16 @@ module Arena
         @form = Arena::BacktestForm.build(params: form_params, viewer: current_user, backtest: backtest)
         render :new, status: :unprocessable_content, formats: :html
       end
+    end
+
+    def update
+      backtest = current_user.arena_backtests.without_series.find_by!(token: params.expect(:token))
+      flash = if backtest.update(params.expect(backtest: [:name]))
+                { notice: t("arena.backtests.saved.#{backtest.name ? 'kept' : 'removed'}") }
+              else
+                { alert: backtest.errors.full_messages.to_sentence }
+              end
+      redirect_to arena_backtest_path(backtest), flash
     end
 
     private

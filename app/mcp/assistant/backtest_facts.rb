@@ -4,11 +4,20 @@ module Assistant
   module BacktestFacts
     include StrategyTerms
 
+    BACKTEST_ID = { type: "string", minLength: 1, maxLength: 40,
+                    description: "As run_backtest and list_backtests give it" }.freeze
+
     private
 
+    def backtest_with(id, among: user.arena_backtests)
+      token = clean(id)
+      among.find_by(token: token) || raise(NotFound, I18n.t("assistant.unknown_backtest", id: token))
+    end
+
     def facts_of_backtest(backtest)
-      { id: backtest.token, status: backtest.display_status, **strategy_of(backtest), from: backtest.starts_on,
-        to: backtest.ends_on, rounds: backtest.horizon, asked_on: backtest.created_at.to_date }
+      { id: backtest.token, name: backtest.name, status: backtest.display_status, **strategy_of(backtest),
+        from: backtest.starts_on, to: backtest.ends_on, rounds: backtest.horizon,
+        asked_on: backtest.created_at.to_date }.compact
     end
 
     def backtest_in_full(backtest)

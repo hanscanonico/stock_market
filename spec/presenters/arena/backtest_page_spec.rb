@@ -200,7 +200,7 @@ RSpec.describe Arena::BacktestPage do
   describe "#failed?" do
     it "reports a run whose worker died mid-run as failed, not running" do
       backtest = create(:arena_backtest, status: "running")
-      backtest.update_columns(updated_at: 4.hours.ago)
+      backtest.update_columns(started_at: 4.hours.ago)
 
       expect(page_for(backtest)).to have_attributes(failed?: true, running?: false)
     end
