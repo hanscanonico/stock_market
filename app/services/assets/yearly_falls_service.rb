@@ -5,6 +5,7 @@ module Assets
   class YearlyFallsService
     include Callable
     include ArticleDataQueries
+    include BelowHighs
 
     Year = Data.define(:fall, :from, :to, :change)
     Result = Data.define(:first_date, :last_date, :years)
@@ -36,12 +37,7 @@ module Assets
     end
 
     def summarize(closes)
-      peak = closes.first
-      falls = closes.map do |date, close|
-        peak = [date, close] if close > peak.last
-        [change_percent(peak.last, close), peak.first, date]
-      end
-      fall, from, to = falls.min_by(&:first)
+      fall, (from,), (to,) = deepest_fall(closes)
       Year.new(fall: fall, from: from, to: to, change: change_percent(closes.first.last, closes.last.last))
     end
   end

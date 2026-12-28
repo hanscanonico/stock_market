@@ -191,6 +191,13 @@ RSpec.describe Asset do
     end
   end
 
+  describe "#dividends_in_returns" do
+    it "goes by the kind of asset, and by the entry of an index that counts them", :aggregate_failures do
+      expect([build(:stock), build(:etf), build(:crypto)].map(&:dividends_in_returns)).to eq([:reinvested, :reinvested, nil])
+      expect(%w[^GSPC ^SP500TR ^XAX].map { build(:index, symbol: it).dividends_in_returns }).to eq(%i[left_out reinvested unknown])
+    end
+  end
+
   describe "#cache_fingerprint" do
     let(:asset) { create(:asset) }
 

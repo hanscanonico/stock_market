@@ -50,6 +50,15 @@ RSpec.describe "Assets asked for through MCP" do
       expect(asset["returns"].pluck("period")).to eq(%w[1W 1M 3M 6M YTD 1Y])
     end
 
+    it "says whether its returns count dividends, for what pays some" do
+      given = [create(:index, symbol: "^GSPC"), create(:etf, symbol: "SPY"), create(:crypto, symbol: "BTC-USD")].map do |asset|
+        give_closes(asset, days: 10)
+        ask("get_asset", symbol: asset.symbol)["dividends"]
+      end
+
+      expect(given).to eq(["left out", "reinvested", nil])
+    end
+
     it "speaks of points for a rate, which has no currency", :aggregate_failures do
       rate = create(:interest_rate, symbol: "^TNX")
       seed_asset_values(rate, [Date.new(2026, 12, 21), Date.new(2026, 12, 22)]) { |_date, index| { close: 4.1 + (index / 10.0) } }
@@ -151,9 +160,9 @@ RSpec.describe "Assets asked for through MCP" do
 
       expect(history["from"]).to eq("2025-12-23")
       expect(history["closes"].first.first).to eq("2025-12-23")
-      expect(history["note"]).to eq("Daily closes go back one year at most, to 2025-12-23.")
+      expect(history["note"]).to eq("Daily closes go back one year at most, to 2025-12-23. get_performance measures older periods.")
       expect(ask("get_price_history", symbol: "AAPL", from: "2020-01-01", to: "2020-02-01"))
-        .to eq("Daily closes go back one year at most, to 2025-12-23.")
+        .to eq("Daily closes go back one year at most, to 2025-12-23. get_performance measures older periods.")
     end
 
     it "says which date it couldn't read", :aggregate_failures do

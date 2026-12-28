@@ -9,7 +9,10 @@ en:
       alone: 'VantageLedger has no asset with the symbol "%{symbol}". search_assets finds a symbol from a name.'
       with_closest: 'VantageLedger has no asset with the symbol "%{symbol}". The closest: %{closest}. search_assets finds a symbol from a name.'
     one_asset: "These symbols are all the same asset. Name at least two."
-    oldest_close: "Daily closes go back one year at most, to %{date}."
+    oldest_close: "Daily closes go back one year at most, to %{date}. get_performance measures older periods."
+    adjusted_closes: "The closes of stocks and ETFs are adjusted for the splits and dividends since, so an old one isn't the price quoted that day."
+    starts_late: "There is no close between the first day asked and %{date}, where these figures start."
+    no_closes_then: "There are no two closes to compare in this period. Ours run from %{first} to %{last}."
     not_a_date: '"%{typed}" is not a date such as %{example}.'
     dates_reversed: "The first day, %{from}, is after the last one, %{to}."
     period_out_of_range: "%{indicator} takes a period from %{min} to %{max}."

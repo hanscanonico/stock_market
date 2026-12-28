@@ -13,6 +13,16 @@ module BelowHighs
     end
   end
 
+  # The change from a high close to the lowest one before the next high, then these two bars.
+  def deepest_fall(bars)
+    high = bars.first
+    falls = bars.map do |bar|
+      high = bar if bar.last > high.last
+      [change_percent(high.last, bar.last), high, bar]
+    end
+    falls.min_by(&:first)
+  end
+
   def lowest_of_each_month(changes)
     changes.group_by { |date, _| date.beginning_of_month }.map { |_, month| month.min_by(&:last) }
   end

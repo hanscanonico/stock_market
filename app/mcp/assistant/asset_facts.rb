@@ -11,6 +11,9 @@ module Assistant
         per: asset.unit&.tr("_", " ") }.compact
     end
 
+    # Whether its returns count them, which assistants got wrong when nothing said it. Nil where there are none.
+    def self.dividends(asset) = { reinvested: "reinvested", left_out: "left out" }[asset.dividends_in_returns]
+
     # Prices under a cent keep the digits that say something.
     def self.figure(value) = value&.to_f&.round(SmallNumber.decimals(value))
 
@@ -26,7 +29,9 @@ module Assistant
       { **self.class.identity(@asset), **figures }.compact
     end
 
-    def full = { **brief, one_year_range: one_year_range, returns: returns }.compact
+    def full
+      { **brief, dividends: self.class.dividends(@asset), one_year_range: one_year_range, returns: returns }.compact
+    end
 
     private
 

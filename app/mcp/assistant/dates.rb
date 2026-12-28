@@ -13,5 +13,11 @@ module Assistant
     rescue Date::Error
       raise Refusal, I18n.t("assistant.not_a_date", typed: typed, example: Date.current.iso8601)
     end
+
+    def refuse_reversed(first, last)
+      return if first.nil? || first <= last
+
+      raise Refusal, I18n.t("assistant.dates_reversed", from: first.iso8601, to: last.iso8601)
+    end
   end
 end

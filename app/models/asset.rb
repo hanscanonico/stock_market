@@ -85,7 +85,15 @@ class Asset < ApplicationRecord
 
   def rate? = category == "interest_rate"
   def traded_by_ticker? = %w[stock etf].include?(category)
-  def leaves_out_dividends? = category == "index" && !SymbolsNames::IndexNames::NAMES.dig(symbol, :dividends)
+
+  # Nil for what pays none, and :unknown where nothing says.
+  def dividends_in_returns
+    return :reinvested if traded_by_ticker?
+
+    SymbolsNames::IndexNames::NAMES.dig(symbol, :dividends)&.to_sym || :left_out if category == "index"
+  end
+
+  def leaves_out_dividends? = dividends_in_returns == :left_out
 
   def traded_on_an_exchange? = traded_by_ticker? || category == "index"
 
