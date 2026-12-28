@@ -238,7 +238,7 @@ module Arena
     def reference_lines
       [(LineChart.held(benchmark_label, benchmark_points.map(&:last), symbol: benchmark_symbol) if benchmark?),
        (LineChart.even_split(even_split_label, even_split_points.to_h.values_at(*points.map(&:first))) if even_split?),
-       (LineChart.untouched(untouched.points.map(&:last)) if untouched)].compact
+       (LineChart.untouched(untouched.values) if untouched)].compact
     end
 
     def agent_settings

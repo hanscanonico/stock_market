@@ -15,7 +15,8 @@ module Assistant
         user, assistant_name, site = %i[user assistant_name site].map { |key| server_context[key] }
         tool = new(user, assistant_name: assistant_name, site: site)
         tool.spend_call
-        respond(tool.answer(**arguments))
+        answer = tool.answer(**arguments)
+        respond(answer, extras: tool.extras)
       rescue Refusal => e
         respond(e.message, error: e.error?)
       rescue StandardError => e
@@ -30,8 +31,9 @@ module Assistant
         input_schema(properties: properties, required: required, additionalProperties: false)
       end
 
-      def respond(answer, error: false)
-        MCP::Tool::Response.new([{ type: "text", text: answer.is_a?(String) ? answer : answer.to_json }], error: error)
+      def respond(answer, error: false, extras: nil)
+        text = answer.is_a?(String) ? answer : answer.to_json
+        MCP::Tool::Response.new([{ type: "text", text: text }], error: error, meta: extras)
       end
     end
 
@@ -43,6 +45,9 @@ module Assistant
     end
 
     def spend_call = CallAllowance.new(user, pricing_url: pricing_url).spend
+
+    # What goes with the answer without being read by the model.
+    def extras = nil
 
     private
 

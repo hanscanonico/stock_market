@@ -12,6 +12,12 @@ module Arena
       "claude_opus" => "#0F7A4D", "claude_sonnet" => "#3572C6", "claude_haiku" => "#C27A12",
       "random_monkey" => "#9A4FA8"
     }.freeze
+    # What stands for each in a dark conversation (ADR 0042), checked in the same way on #191919 and #30302E.
+    DARK_COLORS = {
+      AGENT_COLOR => "#3DA679", EVEN_SPLIT_COLOR => "#C7821C", WINNER_COLOR => "#F5F5F5", BENCHMARK_COLOR => "#AAA7A2",
+      STRATEGY_COLORS["claude_opus"] => "#3DA679", STRATEGY_COLORS["claude_sonnet"] => "#5E9BEF",
+      STRATEGY_COLORS["random_monkey"] => "#BF75CD"
+    }.freeze
     MONEY = Charts::NumberFormat.money("USD", decimals: 0..0).freeze
 
     module_function
@@ -26,6 +32,21 @@ module Arena
     # The dates may be ISO 8601 text, as a stored test has them.
     def payload(dates, lines)
       { labels: dates.map(&:to_s), datasets: lines }
+    end
+
+    # Where there is no room for more than +most+ days: every nth and the last, each with the newest value since the
+    # one before, as an equal split may be priced once a week.
+    def thinned(payload, most:)
+      last = payload[:labels].size - 1
+      return payload if last < most
+
+      kept = 0.step(last, last.fdiv(most - 1).ceil).to_a | [last]
+      spans = [-1, *kept].each_cons(2).map { |before, day| (before + 1)..day }
+      lines = payload[:datasets].map do |line|
+        values = line[:data]
+        line.merge(data: spans.map { |span| values[span.last] || values[span].compact.last })
+      end
+      { labels: payload[:labels].values_at(*kept), datasets: lines }
     end
 
     # The label is for the tooltip, the name for the end of the line: chart_line_names.js cuts a long one.

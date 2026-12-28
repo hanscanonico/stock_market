@@ -3,6 +3,7 @@
 module Assistant
   class GetBacktest < Tool
     include BacktestFacts
+    include Charted
 
     tool_name "get_backtest"
     title "Read one backtest"
@@ -12,6 +13,19 @@ module Assistant
     takes({ id: BACKTEST_ID }, required: ["id"])
     annotations(**READS)
 
-    def answer(id:) = backtest_in_full(backtest_with(id))
+    def answer(id:)
+      backtest = backtest_with(id)
+      facts = backtest_in_full(backtest)
+      draw_curve(backtest, facts[:page]) if backtest.status_succeeded?
+      facts
+    end
+
+    private
+
+    def draw_curve(backtest, page)
+      draw(Arena::BacktestPage.for_example(backtest),
+           title: backtest.name || backtest.strategy_label, about: helpers.arena_backtest_line(backtest),
+           note: I18n.t("arena.backtests.show.shared_note"), page: page)
+    end
   end
 end

@@ -3,6 +3,7 @@
 module Assistant
   class GetArenaAgent < Tool
     include AgentFacts
+    include Charted
 
     DECISIONS = 3
 
@@ -17,14 +18,23 @@ module Assistant
 
     def answer(id:)
       page = agent_page(clean(id))
-      facts_of_agent(page.agent).merge(standing(page)).merge(
+      facts = facts_of_agent(page.agent)
+      draw_curve(page, facts[:page]) if page.chart?
+      facts.merge(standing(page)).merge(
         holdings: page.positions.map { |row| holding(row, page) },
-        latest_trades: page.transactions.map { |trade| trade_facts(trade) }, finished_rounds: finished_rounds(page),
+        latest_trades: page.transactions.map { |trade| trade_facts(trade) },
+        finished_rounds: finished_rounds(page), over_all_rounds: over_all_rounds(page),
         decisions: page.decisions.first(DECISIONS).map { |decision| decision_facts(decision, page) }.presence
       ).compact
     end
 
     private
+
+    def draw_curve(page, address)
+      notes = [(I18n.t("arena.agent.equity_note") unless page.agent.continuous?),
+               (helpers.arena_outage_note(page.outage) if page.outage), I18n.t("assistant.chart.agent_note")]
+      draw(page, title: page.title, about: I18n.t("arena.agent.equity"), note: notes.compact.join(" "), page: address)
+    end
 
     def agent_page(slug)
       Arena::AgentPage.build(slug: slug, viewer: user, at_current_prices: true)
@@ -62,6 +72,15 @@ module Assistant
 
       { counted: page.settled_count, beat_sp500_in: page.beaten_count,
         latest: page.track_record.map { |round| round_facts(round, page.cohort_sizes[round.ends_on]) } }
+    end
+
+    # What the chart shows, the round under way included.
+    def over_all_rounds(page)
+      return if page.track_record.empty? || !page.chart?
+
+      { from: page.record.points.first.first, to: page.record.points.last.first, **figures_of(page.record),
+        sp500_return_percent: (rounded(page.market.return_pct) if page.market),
+        note: I18n.t("arena.agent.equity_note") }.compact
     end
 
     def round_facts(round, ranked)

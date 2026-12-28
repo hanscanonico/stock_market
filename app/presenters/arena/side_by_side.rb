@@ -28,9 +28,9 @@ module Arena
     def held_label = I18n.t("arena.backtests.summary.benchmark", symbol: held_symbol)
 
     def chart_data
-      lines = tested.zip(COLORS).map { |row, color| LineChart.line(row.backtest.name, drawn(row), color: color) }
-      lines << LineChart.held(held_label, drawn(held), symbol: held_symbol) if held
-      LineChart.payload(days.values_at(*drawn_places), lines)
+      lines = tested.zip(names, COLORS).map { |row, name, color| LineChart.line(name, row.values, color: color) }
+      lines << LineChart.held(held_label, held.values, symbol: held_symbol) if held
+      LineChart.thinned(LineChart.payload(days, lines), most: MOST_POINTS)
     end
 
     def chart_options = LineChart.options(LineChart::MONEY, y_axis: { type: "logarithmic" })
@@ -54,6 +54,14 @@ module Arena
       @days ||= @tests.flat_map { |test| test.equity.map(&:first) }.grep(first_day..last_day).uniq.sort
     end
 
+    # An assistant compares tests without a name too. Two that would say the same of themselves get their number.
+    def names
+      given = @tests.map do |test|
+        test.name || ApplicationController.helpers.arena_backtest_line(test) || test.strategy_label
+      end
+      given.each.with_index(1).map { |name, place| given.count(name) > 1 ? "#{name} (#{place})" : name }
+    end
+
     # One that begins with those days keeps what its first purchases cost, an older one counts from its worth by then.
     # A day without a price keeps the value before it: crypto trades on Sundays, stocks don't.
     def shared(points)
@@ -61,12 +69,6 @@ module Arena
       value = points.take_while { |day, _value| day <= first_day }.last.last
       growth = points.first.first == first_day ? 1 : Backtest::STAKE.to_f / value
       days.map { |day| [day, ((value = known.fetch(day, value)) * growth).round(2)] }
-    end
-
-    def drawn(row) = row.points.map(&:last).values_at(*drawn_places)
-
-    def drawn_places
-      @drawn_places ||= 0.step(days.size - 1, days.size.fdiv(MOST_POINTS).ceil).to_a | [days.size - 1]
     end
   end
 end
