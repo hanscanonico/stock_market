@@ -61,6 +61,33 @@ RSpec.describe "Cookie consent", :js do
       end
     end
 
+    it "leads to what each of them gets, without waiting for an answer", :aggregate_failures do
+      within(".cookie-banner") { click_link I18n.t("cookie_consent.details") }
+
+      expect(page).to have_css("h1", text: "Privacy policy")
+      expect(page).to have_css("h2#cookies", text: "Cookies")
+      expect(find_by_id("cookies").evaluate_script("this.getBoundingClientRect().top"))
+        .to be_between(find(".navbar-bar").rect.height, page.current_window.size.last / 2)
+      expect(page).to have_css(".cookie-banner:not([hidden])")
+    end
+
+    context "with a wide screen" do
+      before { create(:arena_backtest, :example, example_key: "dip_in_uptrend", example_symbol: "AAPL") }
+
+      after { clear_emulated_width }
+
+      it "stands beside the test that the home page shows, not over it", :aggregate_failures do
+        [1280, 1440].each do |width|
+          emulate_width(width)
+          visit root_path
+          banner = find(".cookie-banner").rect
+
+          expect(banner.x).to eq(find(".home-hero-headline").rect.x)
+          expect(banner.x + banner.width).to be < find_by_id("tested_idea").rect.x
+        end
+      end
+    end
+
     it "leaves the page readable and usable behind the banner", :aggregate_failures do
       click_link I18n.t("footer.about")
 
