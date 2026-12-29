@@ -122,8 +122,8 @@ RSpec.describe "The Alpha Arena through MCP" do
       asked = ask("run_backtest", strategy: "custom_rules", settings: { **oversold[:settings], buy: buy, top_n: 2, rank_by: "weakest", take_profit: 12.5 })["settings"]
 
       expect(asked).to include("symbols" => %w[S0 S1], "top_n" => 2, "rank_by" => "weakest", "stop_loss" => 10.0, "take_profit" => 12.5)
-      expect(asked["buy"]).to match([a_hash_including("indicator" => "roc", "period" => 9, "comparator" => "is_below", "threshold" => 30.0),
-                                     a_hash_including("indicator" => "price", "comparator" => "is_below", "compare_indicator" => "bollinger_bands", "compare_period" => 10, "compare_output" => "lower")])
+      expect(asked["buy"]).to match([a_hash_including("indicator" => "roc", "period" => 14, "comparator" => "is_below", "threshold" => 30.0),
+                                     a_hash_including("indicator" => "price", "comparator" => "is_below", "compare_indicator" => "bollinger_bands", "compare_period" => 20, "compare_output" => "lower")])
       expect(ask("run_backtest", strategy: "custom_rules", settings: asked)).to include("backtest" => "already asked for", "settings" => asked)
       expect(ask("create_arena_agent", name: "Same", strategy: "custom_rules", settings: asked)["settings"]).to eq(asked)
     end

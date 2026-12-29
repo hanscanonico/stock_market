@@ -15,6 +15,12 @@ RSpec.describe IndicatorConfig do
     end
   end
 
+  it "opens on their usual setting the indicators that no guide speaks of" do
+    usual = { donchian_channels: 20, trix: 14, dpo: 20, elder_ray: 13, standard_deviation: 20 }
+
+    expect(IndicatorConfig::REGISTRY.slice(*usual.keys).transform_values(&:default_period)).to eq(usual)
+  end
+
   describe ".grouped" do
     subject(:grouped) { described_class.grouped }
 

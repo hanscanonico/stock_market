@@ -19,10 +19,12 @@ places, and each quota in two (STO-20).
   currency and every indicator are not plan features. The gates, their partial branches, their locale
   keys and the chart abilities are deleted, not kept behind a switch. Gating the chart again would be a
   new product decision, built fresh.
-- **An indicator starts on `default_period`.** `pro_periods` became `periods`, the list everyone picks
-  from, and `free_periods` is gone. `default_period` holds what the picker already added (the explicit
-  default, else the first period), so adding an indicator looks the same. The registry contract holds
-  every period-taking indicator to a default from its own list.
+- **An indicator starts on `default_period`, its usual setting** (changed 2026-12-29). `pro_periods` became
+  `periods`, the list everyone picks from, and `free_periods` is gone. `default_period` first held what the picker
+  already added, often the shortest of the list, so our guides told their readers which period to tick and which to
+  untick. It is now the setting those guides describe: 14 for the RSI, 20 for Bollinger Bands, 50 for the moving
+  averages. A member's charts keep the periods they were saved with. The registry contract holds every period-taking
+  indicator to a default from its own list, and `article_chart_settings_spec` holds the guides to it.
 - **`Entitlement` (`app/models/entitlement.rb`) states every plan rule once**: the quotas as numbers
   (nil means unlimited, within the fair use of ADR 0035 where `MOST_*` sets a cap) and the yes/no rules (screener notify, Arena trade emails, public Arena agents). It is a plain
   module that takes a user, so models and jobs read it without building a CanCan `Ability`.

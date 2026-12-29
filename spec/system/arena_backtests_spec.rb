@@ -8,7 +8,7 @@ RSpec.describe "Alpha Arena — backtests" do
   let(:user) { create(:user) }
 
   before do
-    dates = (Date.new(2024, 11, 1)..Date.new(2025, 3, 28)).reject { |date| date.saturday? || date.sunday? }
+    dates = (Date.new(2024, 10, 1)..Date.new(2025, 3, 28)).reject { |date| date.saturday? || date.sunday? }
     3.times do |n|
       seed_asset_values(create(:stock, symbol: "S#{n}"), dates) do |_date, i|
         close = 100 + (i * (n + 1)) + (i.odd? ? n : -n)
@@ -252,7 +252,7 @@ RSpec.describe "Alpha Arena — backtests" do
       end
       within(row(:buy, 2)) do
         choose_option("alerts.form.indicator", I18n.t("assets.show.atr.title"))
-        expect(control("alerts.form.period").value).to eq("7") # its usual one
+        expect(control("alerts.form.period").value).to eq("14") # its usual one
         expect(control("alerts.form.threshold_value").value).to be_empty
         choose_option("alerts.form.comparator", I18n.t("alerts.comparators.is_above"))
         control("alerts.form.threshold_value").set(0)
@@ -269,8 +269,8 @@ RSpec.describe "Alpha Arena — backtests" do
       backtest = user.arena_backtests.sole
       aggregate_failures do
         expect(backtest).to have_attributes(horizon: "continuous", display_status: "succeeded")
-        expect(backtest.rulebook.buy.map { |rule| [rule.indicator_kind, rule.period] }).to eq([["sma", 13], ["atr", 7]])
-        expect(page).to have_text("Buys when the price is above its 13-day average and ATR (7) is above 0")
+        expect(backtest.rulebook.buy.map { |rule| [rule.indicator_kind, rule.period] }).to eq([["sma", 13], ["atr", 14]])
+        expect(page).to have_text("Buys when the price is above its 13-day average and ATR (14) is above 0")
         expect(page).to have_text(I18n.t("arena.backtests.years.title"))
         expect(page).to have_no_css("#rounds")
       end

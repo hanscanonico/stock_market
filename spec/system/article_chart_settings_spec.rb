@@ -6,6 +6,7 @@ RSpec.describe "Guides that say on which period the chart opens an indicator" do
   before { driven_by(:rack_test) }
 
   def opens_on(kind) = IndicatorConfig::REGISTRY.fetch(kind).default_period
+  def others_than(period, kind) = IndicatorConfig::REGISTRY.fetch(kind).periods - [period]
 
   def read(guide, locale)
     visit article_path(slug: Article.find(guide).slug(locale), locale: (:fr if locale == :fr))
@@ -13,106 +14,94 @@ RSpec.describe "Guides that say on which period the chart opens an indicator" do
 
   def expect_sentences(*sentences) = sentences.each { |sentence| expect(page).to have_text(sentence, normalize_ws: true) }
 
-  it "lists the periods to tick beside the table of the best indicators", :aggregate_failures do
-    [%i[sma ema], %i[stochastic], %i[atr], %i[williams_r roc mfi], %i[bollinger_bands cmf], %i[cci]]
-      .zip([20, 5, 7, 9, 10, 14]) { |kinds, period| expect(kinds.map { |kind| opens_on(kind) }.uniq).to eq([period]) }
+  rows = { "SMA, EMA" => %i[sma ema], "ADX" => %i[adx], "RSI" => %i[rsi], "Stochasti" => %i[stochastic], "CCI" => %i[cci], "Williams" => %i[williams_r],
+           "ROC" => %i[roc], "Bollinger" => %i[bollinger_bands], "ATR" => %i[atr], "MFI" => %i[mfi], "CMF" => %i[cmf] }
 
-    read("best-technical-indicators", :en)
-    expect(page).to have_css("th", text: "Usual setting")
-    expect_sentences("Moving averages: tick 50, untick 20.", "Stochastic: tick 14, untick 5.", "ATR: tick 14, untick 7.",
-                     "Williams %R, ROC and MFI: tick 14, untick 9.", "Bollinger Bands and CMF: tick 20, untick 10.", "CCI: tick 20, untick 14.")
+  { en: "Our charts open each of them on this setting.", fr: "Nos graphiques ouvrent chacun d'eux sur ce réglage." }.each do |locale, promise|
+    it "keep the promise beside the table of the best indicators (#{locale})", :aggregate_failures do
+      read("best-technical-indicators", locale)
+      expect_sentences(promise)
 
-    read("best-technical-indicators", :fr)
-    expect(page).to have_css("th", text: "Réglage habituel")
-    expect_sentences("Moyennes mobiles : cochez 50, décochez 20.", "Stochastique : cochez 14, décochez 5.", "ATR : cochez 14, décochez 7.",
-                     "Williams %R, ROC et MFI : cochez 14, décochez 9.", "Bandes de Bollinger et CMF : cochez 20, décochez 10.",
-                     "CCI : cochez 20, décochez 14.")
+      rows.each do |name, kinds|
+        usual = find("th[scope='row']", text: name).ancestor("tr").all("td")[2].text
+        expect(kinds.map { |kind| opens_on(kind).to_s }).to all(eq(usual[/\d+/])), "#{name}: #{usual}"
+      end
+    end
   end
 
-  it "says which period to tick for the ATR", :aggregate_failures do
-    atr = opens_on(:atr)
+  it "say which period the ATR opens on", :aggregate_failures do
+    expect([opens_on(:atr), *others_than(14, :atr)]).to eq([14, 7, 21, 28])
 
     read("average-true-range-atr", :en)
-    expect_sentences("The pane opens on #{atr} sessions: tick 14 and untick #{atr} to see",
-                     "The chart's ATR opens on #{atr} sessions, with Wilder's smoothing. Tick 14 and untick #{atr} for the usual setting.")
+    expect_sentences("with exactly this method, on 14 sessions, as in this article's figures.",
+                     "The chart's ATR opens on 14 sessions, the usual setting, with Wilder's smoothing. It also offers 7, 21 and 28.")
 
     read("average-true-range-atr", :fr)
-    expect_sentences("Le panneau s'ouvre sur #{atr} séances : cochez 14 et décochez #{atr} pour retrouver",
-                     "L'ATR du graphique s'ouvre sur #{atr} séances, avec le lissage de Wilder. Cochez 14 et décochez #{atr} pour le réglage habituel.")
+    expect_sentences("exactement selon cette méthode, sur 14 séances, comme dans les calculs de cet article.",
+                     "L'ATR du graphique s'ouvre sur 14 séances, le réglage habituel, avec le lissage de Wilder. Il propose aussi 7, 21 et 28.")
   end
 
-  it "says which period to tick for Bollinger Bands", :aggregate_failures do
-    bands = opens_on(:bollinger_bands)
+  it "say that Bollinger Bands open on their inventor's setting", :aggregate_failures do
+    expect([opens_on(:bollinger_bands), *others_than(20, :bollinger_bands)]).to eq([20, 10, 50])
 
     read("bollinger-bands", :en)
-    expect_sentences("Our chart opens the bands on #{bands} periods and also offers 20 and 50: tick 20 and untick #{bands} for Bollinger's setting.",
-                     "then tick 20 and untick #{bands}.")
+    expect_sentences("Bollinger's defaults of 20 periods and 2 standard deviations work on most daily charts, and our chart opens on them. It also offers 10 and 50 periods.")
 
     read("bollinger-bands", :fr)
-    expect_sentences("Notre graphique ouvre les bandes sur #{bands} périodes et propose aussi 20 et 50 : cochez 20 et décochez #{bands} pour le réglage de Bollinger.",
-                     "puis cochez 20 et décochez #{bands}.")
+    expect_sentences("Les réglages de Bollinger, 20 périodes et 2 écarts-types, conviennent à la plupart des graphiques quotidiens. " \
+                     "Notre graphique les utilise d'office, et propose aussi 10 et 50 périodes.")
   end
 
-  it "says which period to tick for the stochastic", :aggregate_failures do
-    stochastic = opens_on(:stochastic)
+  it "say that the stochastic opens on the standard", :aggregate_failures do
+    expect([opens_on(:stochastic), *others_than(14, :stochastic)]).to eq([14, 5, 9, 21])
 
     read("stochastic-oscillator", :en)
-    expect_sentences("It opens on a #{stochastic}-session lookback; tick 14 and untick #{stochastic} for the standard 14, 3, 3.",
-                     "To see it on our chart, tick 14 and untick #{stochastic}.",
-                     "On our chart, the stochastic opens on #{stochastic} and also offers 9, 14 and 21.")
+    expect_sentences("It opens on the standard 14, 3, 3.", "On our chart, the stochastic opens on 14 and also offers 5, 9 and 21.")
 
     read("stochastic-oscillator", :fr)
-    expect_sentences("Il s'ouvre sur une fenêtre de #{stochastic} séances ; cochez 14 et décochez #{stochastic} pour le standard 14, 3, 3.",
-                     "Pour le voir sur notre graphique, cochez 14 et décochez #{stochastic}.",
-                     "Sur notre graphique, le stochastique s'ouvre sur #{stochastic} et propose aussi 9, 14 et 21.")
+    expect_sentences("Il s'ouvre sur le standard 14, 3, 3.", "Sur notre graphique, le stochastique s'ouvre sur 14 et propose aussi 5, 9 et 21.")
   end
 
-  it "says which periods to tick for the volume indicators", :aggregate_failures do
-    mfi, cmf, force_index = %i[mfi cmf force_index].map { |kind| opens_on(kind) }
+  it "say on which periods the volume indicators open", :aggregate_failures do
+    expect(%i[mfi cmf force_index].map { |kind| opens_on(kind) }).to eq([14, 20, 13])
 
     read("volume-indicators-obv-mfi-cmf", :en)
     expect_sentences("The usual setting is 14 sessions, with lines at 80 and 20", "usually smoothed with a 13-period EMA",
-                     "tick 14 and untick #{mfi} for the MFI, tick 20 and untick #{cmf} for the CMF, " \
-                     "and tick 13 and untick #{force_index} for the Force Index.")
+                     "our chart opens the MFI on 14 sessions, the CMF on 20 and the Force Index on 13.")
 
     read("volume-indicators-obv-mfi-cmf", :fr)
     expect_sentences("Le réglage habituel est de 14 séances, avec des lignes à 80 et 20", "généralement lissé sur une moyenne exponentielle à 13",
-                     "cochez 14 et décochez #{mfi} pour le MFI, cochez 20 et décochez #{cmf} pour le CMF, " \
-                     "puis cochez 13 et décochez #{force_index} pour le Force Index.")
+                     "notre graphique ouvre le MFI sur 14 séances, le CMF sur 20 et le Force Index sur 13.")
   end
 
-  it "says which periods to tick for a golden cross", :aggregate_failures do
+  it "say which average to add to see a golden cross", :aggregate_failures do
+    expect(opens_on(:sma)).to eq(50)
+    expect(others_than(50, :sma)).to include(200)
+
     read("golden-cross-death-cross", :en)
-    expect_sentences("add the SMA from the indicator picker, tick 50 and 200, and untick #{opens_on(:sma)}.")
+    expect_sentences("add the SMA from the indicator picker. It opens on 50 days: tick 200 as well.")
 
     read("golden-cross-death-cross", :fr)
-    expect_sentences("ajoutez la SMA depuis le sélecteur d'indicateurs, cochez 50 et 200, puis décochez #{opens_on(:sma)}.")
+    expect_sentences("ajoutez la SMA depuis le sélecteur d'indicateurs. Elle s'ouvre sur 50 jours : cochez aussi 200.")
   end
 
-  it "says how to see the RSI on another period", :aggregate_failures do
-    rsi = opens_on(:rsi)
+  it "say how to see the RSI on another period", :aggregate_failures do
+    expect([opens_on(:rsi), *others_than(14, :rsi)]).to eq([14, 9, 21, 25])
 
     read("rsi-indicator", :en)
-    expect_sentences("It opens on #{rsi} sessions; to see it on 9, 21 or 25, tick that period and untick #{rsi}.")
+    expect_sentences("It opens on 14 sessions; to see it on 9, 21 or 25, tick that period and untick 14.")
 
     read("rsi-indicator", :fr)
-    expect_sentences("sur #{rsi} séances. Pour le voir sur 9, 21 ou 25, cochez cette période et décochez #{rsi}.")
+    expect_sentences("sur 14 séances. Pour le voir sur 9, 21 ou 25, cochez cette période et décochez 14.")
   end
 
-  it "says on which period the chart opens the Aroon", :aggregate_failures do
+  it "say on which period the chart opens the Aroon", :aggregate_failures do
+    expect(opens_on(:aroon)).to eq(25)
+
     read("adx-indicator", :en)
-    expect_sentences("(usually 25 sessions; our chart opens it on #{opens_on(:aroon)} and also offers 25)")
+    expect_sentences("(usually 25 sessions, as on our chart)")
 
     read("adx-indicator", :fr)
-    expect_sentences("(25 séances en général ; notre graphique l'ouvre sur #{opens_on(:aroon)} et propose aussi 25)")
-  end
-
-  it "tells the reader to tick only periods that the chart offers", :aggregate_failures do
-    { sma: 50, ema: 50, stochastic: 14, atr: 14, williams_r: 14, roc: 14, mfi: 14, bollinger_bands: 20, cmf: 20, cci: 20, aroon: 25, force_index: 13 }
-      .each { |kind, period| expect(IndicatorConfig::REGISTRY.fetch(kind).periods).to include(period), kind.to_s }
-    expect(IndicatorConfig::REGISTRY.fetch(:sma).periods).to include(200)
-    expect(IndicatorConfig::REGISTRY.fetch(:rsi).periods).to eq([9, 14, 21, 25])
-    expect(IndicatorConfig::REGISTRY.fetch(:stochastic).periods).to eq([5, 9, 14, 21])
-    expect(IndicatorConfig::REGISTRY.fetch(:bollinger_bands).periods).to eq([10, 20, 50])
+    expect_sentences("(25 séances en général, comme sur notre graphique)")
   end
 end
