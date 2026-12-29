@@ -197,7 +197,7 @@ RSpec.describe "Assets asked for through MCP" do
 
     it "reads the ones asked for, with their period or the usual one" do
       expect(ask("get_indicators", symbol: "AAPL", indicators: [{ kind: "sma", period: 20 }, { kind: "ema" }])["indicators"]
-        .map { |row| row.values_at("indicator", "name", "period") }).to eq([["sma", "SMA", 20], ["ema", "EMA", 20]])
+        .map { |row| row.values_at("indicator", "name", "period") }).to eq([["sma", "SMA", 20], ["ema", "EMA", 50]])
     end
 
     it "says which periods an indicator takes" do

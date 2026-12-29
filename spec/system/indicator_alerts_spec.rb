@@ -18,7 +18,7 @@ RSpec.describe "Indicator Alerts", :js do
       visit new_indicator_alert_path(asset_id: stock.id)
 
       select I18n.t("assets.show.ema.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_field("indicator_alert[period]", with: "20") # its usual one
+      expect(page).to have_field("indicator_alert[period]", with: "50") # its usual one
       fill_in "indicator_alert[period]", with: "9"
 
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
@@ -59,8 +59,8 @@ RSpec.describe "Indicator Alerts", :js do
     end
 
     def seed_closes_of(asset)
-      days = (0...400).map { |ago| Date.new(2026, 12, 22) - ago }.reverse
-      seed_asset_values(asset, days) { |_date, i| { close: i == 390 ? 130 : 90 } }
+      days = (0...450).map { |ago| Date.new(2026, 12, 22) - ago }.reverse
+      seed_asset_values(asset, days) { |_date, i| { close: i == 440 ? 130 : 90 } }
       asset.refresh_price_cache!
     end
 
@@ -71,14 +71,14 @@ RSpec.describe "Indicator Alerts", :js do
       expect(page).to have_css("#alert_preview", text: "Apple Inc.")
 
       select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_css("#alert_preview", text: "On Dec 22, 2026: SMA (20) at 92")
+      expect(page).to have_css("#alert_preview", text: "On Dec 22, 2026: SMA (50) at 90.8")
 
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
-      fill_in "indicator_alert[threshold]", with: "91"
+      fill_in "indicator_alert[threshold]", with: "90.5"
       expect(page).to have_css("#alert_preview", text: "At the closes of the past year, this condition came true once, on Dec 13, 2026.")
 
       find(".condition-chart .chart-reader").hover
-      expect(page).to have_css(".condition-chart .chart-reading", text: /2026 · \$90\.00 · SMA \(20\) 90\z/)
+      expect(page).to have_css(".condition-chart .chart-reading", text: /2026 · \$90\.00 · SMA \(50\) 90\z/)
 
       frame_address = find_by_id("alert_preview")["src"]
       fill_in "indicator_alert[cooldown_hours]", with: "48"
@@ -87,7 +87,7 @@ RSpec.describe "Indicator Alerts", :js do
 
       fill_in "indicator_alert[threshold]", with: ""
       expect(page).to have_no_css("#alert_preview", text: "came true once")
-      expect(page).to have_css("#alert_preview", text: "SMA (20) at 92").and have_css("#alert_preview", text: "Complete the condition")
+      expect(page).to have_css("#alert_preview", text: "SMA (50) at 90.8").and have_css("#alert_preview", text: "Complete the condition")
     end
 
     it "saves an alert that goes off once, whatever was left in the hours it hides", :aggregate_failures do
@@ -119,7 +119,7 @@ RSpec.describe "Indicator Alerts", :js do
       emulate_width(390)
       visit new_indicator_alert_path
       select I18n.t("assets.show.sma.title"), from: "indicator_alert[indicator_kind]"
-      expect(page).to have_css(".ts-control").and have_css("#alert_preview", text: "S&P 500").and have_css("#alert_preview", text: "SMA (20) at 92")
+      expect(page).to have_css(".ts-control").and have_css("#alert_preview", text: "S&P 500").and have_css("#alert_preview", text: "SMA (50) at 90.8")
       top = top_of_the_button
 
       find(".ts-control").click
@@ -128,7 +128,7 @@ RSpec.describe "Indicator Alerts", :js do
       expect(top_of_the_button).to eq(top)
 
       select I18n.t("alerts.comparators.crosses_above"), from: "indicator_alert[comparator]"
-      fill_in "indicator_alert[threshold]", with: "91"
+      fill_in "indicator_alert[threshold]", with: "90.5"
       expect(page).to have_css("#alert_preview", text: "came true once")
       expect(top_of_the_button).to eq(top)
 

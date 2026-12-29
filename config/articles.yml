@@ -230,7 +230,7 @@ golden-cross-death-cross:
   category: technical_analysis
   slugs: { en: golden-cross-death-cross, fr: golden-cross-et-death-cross }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [moving-averages-sma-vs-ema, macd-indicator, bull-vs-bear-market]
   instruments: ["^GSPC", "^NDX", BTC-USD]
 
@@ -238,7 +238,7 @@ bollinger-bands:
   category: technical_analysis
   slugs: { en: bollinger-bands, fr: bandes-de-bollinger }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [average-true-range-atr, rsi-indicator, moving-averages-sma-vs-ema, vix-volatility-index]
   instruments: [AAPL, TSLA, "^GSPC"]
 
@@ -246,7 +246,7 @@ stochastic-oscillator:
   category: technical_analysis
   slugs: { en: stochastic-oscillator, fr: oscillateur-stochastique }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [rsi-indicator, macd-indicator, best-technical-indicators]
   instruments: [AAPL, "^GSPC", BTC-USD]
 
@@ -254,7 +254,7 @@ average-true-range-atr:
   category: technical_analysis
   slugs: { en: average-true-range-atr, fr: indicateur-atr }
   published_on: 2026-11-04
-  updated_on: 2026-12-23
+  updated_on: 2026-12-29
   related: [bollinger-bands, adx-indicator, vix-volatility-index]
   instruments: [TSLA, AAPL, BTC-USD]
 
@@ -262,7 +262,7 @@ adx-indicator:
   category: technical_analysis
   slugs: { en: adx-indicator, fr: indicateur-adx }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [average-true-range-atr, moving-averages-sma-vs-ema, ichimoku-cloud, stochastic-oscillator]
   instruments: [NVDA, "^GSPC", BTC-USD]
 
@@ -278,7 +278,7 @@ volume-indicators-obv-mfi-cmf:
   category: technical_analysis
   slugs: { en: volume-indicators-obv-mfi-cmf, fr: indicateurs-de-volume-obv-mfi-cmf }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [how-to-read-stock-charts, rsi-indicator, best-technical-indicators, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, SPY]
 

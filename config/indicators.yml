@@ -10,7 +10,7 @@ sma:
   - 50
   - 100
   - 200
-  default_period: 20
+  default_period: 50
   palette:
     20: rgb(255, 165, 0)
     50: rgb(153, 102, 255)
@@ -29,7 +29,7 @@ ema:
   - 50
   - 100
   - 200
-  default_period: 20
+  default_period: 50
   palette:
     20: rgb(34, 197, 94)
     50: rgb(220, 38, 38)
@@ -123,7 +123,7 @@ bollinger_bands:
   - 10
   - 20
   - 50
-  default_period: 10
+  default_period: 20
   palette:
     10: rgb(20, 184, 166)
     20: rgb(245, 158, 11)
@@ -148,7 +148,7 @@ stochastic:
   - 9
   - 14
   - 21
-  default_period: 5
+  default_period: 14
   palette:
     5: rgb(239, 68, 68)
     9: rgb(14, 165, 233)
@@ -180,7 +180,7 @@ atr:
   - 14
   - 21
   - 28
-  default_period: 7
+  default_period: 14
   palette:
     7: rgb(16, 185, 129)
     14: rgb(234, 88, 12)
@@ -285,7 +285,7 @@ cci:
   - 14
   - 20
   - 50
-  default_period: 14
+  default_period: 20
   palette:
     14: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -322,7 +322,7 @@ mfi:
   - 9
   - 14
   - 21
-  default_period: 9
+  default_period: 14
   warmup_extra: 1
   palette:
     9: rgb(239, 68, 68)
@@ -356,7 +356,7 @@ williams_r:
   - 14
   - 21
   - 28
-  default_period: 9
+  default_period: 14
   palette:
     9: rgb(239, 68, 68)
     14: rgb(14, 165, 233)
@@ -430,7 +430,7 @@ aroon:
   - 14
   - 25
   - 50
-  default_period: 14
+  default_period: 25
   warmup_extra: 1
   palette:
     14: rgb(239, 68, 68)
@@ -526,7 +526,7 @@ donchian_channels:
   - 10
   - 20
   - 55
-  default_period: 10
+  default_period: 20
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -542,7 +542,7 @@ cmf:
   - 10
   - 20
   - 21
-  default_period: 10
+  default_period: 20
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -570,7 +570,7 @@ roc:
   - 9
   - 14
   - 25
-  default_period: 9
+  default_period: 14
   warmup_extra: 1
   palette:
     9: rgb(239, 68, 68)
@@ -684,7 +684,7 @@ trix:
   - 9
   - 14
   - 25
-  default_period: 9
+  default_period: 14
   palette:
     9: rgb(251, 130, 44)
     14: rgb(108, 117, 230)
@@ -735,7 +735,7 @@ dpo:
   - 10
   - 20
   - 50
-  default_period: 10
+  default_period: 20
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -824,7 +824,7 @@ force_index:
   - 9
   - 13
   - 21
-  default_period: 9
+  default_period: 13
   palette:
     9: rgb(239, 68, 68)
     13: rgb(14, 165, 233)
@@ -900,7 +900,7 @@ standard_deviation:
   - 10
   - 20
   - 50
-  default_period: 10
+  default_period: 20
   palette:
     10: rgb(239, 68, 68)
     20: rgb(14, 165, 233)
@@ -1082,7 +1082,7 @@ elder_ray:
   - 9
   - 13
   - 21
-  default_period: 9
+  default_period: 13
   palette:
     9: rgb(59, 130, 246)
     13: rgb(99, 102, 241)
