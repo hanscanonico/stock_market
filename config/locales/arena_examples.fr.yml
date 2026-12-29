@@ -10,6 +10,19 @@ fr:
         other: "%{count} sur %{total} ont fait mieux que simplement conserver."
       all_won: "Les %{total} ont fait mieux que simplement conserver."
       none_yet: "Les premiers résultats arrivent bientôt."
+      verdicts:
+        rarely: "Elles font rarement mieux."
+        sometimes: "Elles font parfois mieux."
+        often: "Elles font souvent mieux."
+      own_rules: "Écrire vos propres règles"
+      method:
+        heading: "Comment se passe un test"
+        rules:
+          - "Il part de %{stake} et décide une fois par jour, à la clôture."
+          - "Il paie %{cost} sur chaque ordre d'actions, et l'argent en attente ne rapporte rien."
+          - "Il ne voit jamais un prix postérieur au jour où il achète ou vend."
+      list_heading: "En choisissant parmi beaucoup d'actifs"
+      list_helped: "Elles ont choisi parmi des sociétés encore cotées aujourd'hui, ce qui les avantage : acheter toute la liste à parts égales a aussi fait mieux que le S&P 500."
       note: "Les stratégies sur actions et sur fonds sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. Ces résultats sont renouvelés chaque semaine."
       even_split_note: "« Parts égales » répartit la mise sur tous les actifs que la stratégie pouvait acheter, de nouveau chaque année."
       title: "%{name} : la stratégie à l'épreuve"

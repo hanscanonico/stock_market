@@ -49,6 +49,11 @@ module Arena
 
     def beat_holding? = result.lead&.positive?
 
+    def list_helped?
+      template.config["category"] == "stock" && result.even_split? &&
+        result.even_split_final_value > result.benchmark_final_value
+    end
+
     # The same rules on each single asset.
     def singles
       @singles ||= SingleAssetResults.build(templates: [template])

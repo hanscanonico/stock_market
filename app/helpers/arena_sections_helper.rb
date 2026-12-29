@@ -6,5 +6,5 @@ module ArenaSectionsHelper
 
   def arena_section? = AGENT_PAGES.include?(controller_path)
   def strategies_section? = controller_path.start_with?("arena/") && !arena_section?
-  def strategies_nav_path = user_signed_in? ? arena_backtests_path : new_arena_backtest_path
+  def strategies_nav_path = user_signed_in? ? arena_backtests_path : arena_examples_path
 end

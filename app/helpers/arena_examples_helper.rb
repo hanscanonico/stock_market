@@ -1,6 +1,17 @@
 # frozen_string_literal: true
 
 module ArenaExamplesHelper
+  def arena_examples_answer(page)
+    study = page.on_stocks
+    return t("arena.examples.lead", stake: arena_money(Arena::Backtest::STAKE)) unless study
+
+    "#{t(study.verdict, scope: 'arena.examples.verdicts')} #{arena_buy_and_hold_answer(study)}"
+  end
+
+  def arena_test_method
+    t("arena.examples.method.rules", stake: arena_money(Arena::Backtest::STAKE), cost: arena_charged("stock"))
+  end
+
   def arena_example_line(example)
     t(example.benchmark_value ? "arena.examples.line" : "arena.examples.line_alone",
       stake: arena_money(Arena::Backtest::STAKE), value: arena_money(example.final_value),

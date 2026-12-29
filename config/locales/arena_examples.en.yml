@@ -10,6 +10,19 @@ en:
         other: "%{count} of %{total} beat simply holding."
       all_won: "All %{total} beat simply holding."
       none_yet: "The first results are coming soon."
+      verdicts:
+        rarely: "Rarely."
+        sometimes: "Sometimes."
+        often: "Often."
+      own_rules: "Write your own rules"
+      method:
+        heading: "How a test works"
+        rules:
+          - "It starts with %{stake} and decides once a day, at the close."
+          - "It pays %{cost} on each stock order, and cash earns nothing."
+          - "It never sees a price from after the day it trades."
+      list_heading: "Choosing among many assets"
+      list_helped: "They picked from companies that still trade today, which flatters them: an equal split over the whole list beat the S&P 500 too."
       note: "Stock and fund strategies are compared with the S&P 500, held through the SPY fund, and the crypto strategy with Bitcoin. These results are renewed every week."
       even_split_note: "\"Equal split\" spreads the stake over every asset the strategy could buy, again each year."
       title: "%{name}: the strategy, tested"

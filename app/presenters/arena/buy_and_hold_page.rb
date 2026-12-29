@@ -6,6 +6,8 @@ module Arena
     # What holding left, in times the money put in.
     GROUPS = { lost: 0.0...1.0, gained: 1.0...2.0, doubled: 2.0...4.0, soared: 4.0.. }.freeze
     TOP_PCT = 10
+    # In percent of the tests that did better than holding.
+    VERDICTS = { rarely: 0...25, sometimes: 25...50, often: 50.. }.freeze
 
     Test = Data.define(:key, :symbol, :final_value, :drop, :invested_pct, :holding_value, :holding_drop) do
       # Both compared as shown.
@@ -40,6 +42,7 @@ module Arena
     def total = counts[0]
     def stocks = counts[1]
     def beat_pct = counts[2] * 100.0 / total
+    def verdict = VERDICTS.find { |_, share| share.cover?(beat_pct) }.first
     def strategies = RuleTemplate.all.size
     def pairs = StrategyPair::ALL
     def starts_on = period.first

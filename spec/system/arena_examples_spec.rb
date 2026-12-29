@@ -23,8 +23,8 @@ RSpec.describe "Alpha Arena — tested strategies" do
     click_link "Do popular trading strategies beat the market?"
 
     expect(page).to have_text("Only 1 of 2 beat simply holding.")
-    expect(all("tbody tr").map(&:text)).to match([/Golden cross.*\$112,000 \$105,000\s+SPY\s+—/m,
-                                                  /Breakout.*\$98,000 \$105,000\s+SPY\s+\$104,000/m])
+    expect(all("tbody tr").map(&:text)).to match([/Golden cross.*\$112,000 \$105,000\s+S&P 500\s+—/m,
+                                                  /Breakout.*\$98,000 \$105,000\s+S&P 500\s+\$104,000/m])
 
     click_link "Golden cross"
     expect(page).to have_css("h1", text: "Golden cross: the strategy, tested")
@@ -43,6 +43,22 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
     expect(page).to have_text("Golden cross: $100,000 became $112,000 from Mar 3, 2025 to Apr 30, 2025. Holding SPY gave $105,000.")
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross")
+  end
+
+  it "opens on a test to change, and leads to one's own", :aggregate_failures, :js do
+    %w[dip_in_uptrend golden_cross].each { |key| create(:arena_backtest, :example, example_key: key, example_symbol: "AAPL") }
+    visit alpha_arena_path
+    click_link "Test a strategy"
+
+    within(".tested-idea") do
+      expect(page).to have_text("Buy Apple after a sharp drop in a long rise.")
+      click_link "Golden cross"
+      expect(page).to have_text("Own Apple only while its 50-day average price is above its 200-day average.")
+    end
+    expect(page).to have_css("h1", text: "Do popular trading strategies beat the market?")
+
+    click_link "Write your own rules"
+    expect(page).to have_css("h1", text: "Backtest a strategy")
   end
 
   it "leads from the tests to what a stop-loss did to them, then to a form with one", :aggregate_failures do

@@ -27,4 +27,30 @@ RSpec.describe Arena::ExamplesPage do
   it "compares nothing while there is a single result" do
     expect(winners_line(98_000)).to be_nil
   end
+
+  describe "#list_helped?" do
+    def helped?(split, key: "golden_cross", **)
+      Arena::Backtest.examples.delete_all
+      create(:arena_backtest, :example, example_key: key, even_split: [["2025-03-03", 100_000.0], ["2025-04-30", split]], **)
+      described_class.build.list_helped?
+    end
+
+    it "is so once all the stocks a winner chose from did better than holding too", :aggregate_failures do
+      expect(helped?(105_001.0)).to be(true)
+      expect(helped?(105_000.0)).to be(false)
+      expect(helped?(105_001.0, final_value: 98_000)).to be(false)
+      expect(helped?(105_001.0, even_split_size: 1)).to be(false)
+    end
+
+    it "speaks of stocks alone" do
+      expect(helped?(105_001.0, key: "crypto_trend")).to be(false)
+    end
+
+    it "needs it of every winner" do
+      helped?(105_001.0)
+      create(:arena_backtest, :example, example_key: "breakout")
+
+      expect(described_class.build.list_helped?).to be(false)
+    end
+  end
 end

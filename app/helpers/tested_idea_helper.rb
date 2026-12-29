@@ -5,11 +5,11 @@ module TestedIdeaHelper
 
   # The four of the page, then the one that the visitor looked up.
   def tested_asset_names(idea)
-    names = idea.assets.index_with do |example|
-      example.symbol == "SPY" ? t("homepage.tested_idea.sp500") : arena_asset_label(example.symbol)
-    end
+    names = idea.assets.index_with { |example| tested_asset_name(example.symbol) }
     idea.looked_up ? names.merge(idea.looked_up => idea.asset.common_name) : names
   end
+
+  def tested_asset_name(symbol) = symbol == "SPY" ? t("homepage.tested_idea.sp500") : arena_asset_label(symbol)
 
   # [[name, final amount, notes]]
   def tested_idea_figures(idea)
