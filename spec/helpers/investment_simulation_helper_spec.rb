@@ -35,30 +35,30 @@ RSpec.describe InvestmentSimulationHelper do
   describe "the sentence above the chart" do
     it "says what was put in, from which month, and what it would have been worth", :aggregate_failures do
       expect(text(helper.simulation_outcome(simulate(stock))))
-        .to eq("$100 a month in AAPL from January 2026 would have been worth $300 on March 2, 2026.")
+        .to eq("$100 a month in Apple from January 2026 would have been worth $300 on March 2, 2026.")
       expect(text(helper.simulation_gain(simulate(stock).sides.first))).to eq("+$100 (+50.0%) on $200 invested")
       expect(text(helper.simulation_outcome(simulate(stock, frequency: "yearly", end_date: ""))))
-        .to eq("$100 a year in AAPL since January 2026 would be worth $200 today.")
+        .to eq("$100 a year in Apple since January 2026 would be worth $200 today.")
     end
 
     it "gives the better return first, and one amount for each currency", :aggregate_failures do
       other = trade(create(:stock, symbol: "MC.PA", name: "LVMH", currency: "EUR"), 100.0, 100.0, 300.0)
 
       expect(text(helper.simulation_outcome(simulate(stock, other))))
-        .to eq("€100 or $100 a month from January 2026 to March 2026 would have returned 200.0% in LVMH and 50.0% in AAPL.")
+        .to eq("€100 or $100 a month from January 2026 to March 2026 would have returned 200.0% in LVMH and 50.0% in Apple.")
     end
 
     it "gives the start of each if one began later", :aggregate_failures do
       expect(text(helper.simulation_outcome(simulate(stock, late))))
-        .to eq("$100 a month would have returned 200.0% in LATE from February 2026 to March 2026, and 50.0% in AAPL from January 2026 to March 2026.")
+        .to eq("$100 a month would have returned 200.0% in LATE from February 2026 to March 2026, and 50.0% in Apple from January 2026 to March 2026.")
       expect(text(helper.simulation_outcome(simulate(stock, late, frequency: "once", end_date: ""))))
-        .to eq("$100 would have returned 200.0% in LATE since February 2, 2026 and 100.0% in AAPL since January 2, 2026.")
+        .to eq("$100 would have returned 200.0% in LATE since February 2, 2026 and 100.0% in Apple since January 2, 2026.")
       I18n.with_locale(:fr) do
         expect(text(helper.simulation_outcome(simulate(stock, late, end_date: ""))))
-          .to eq("Avec 100 $ par mois, le rendement aurait été de 100,0 % sur LATE depuis février 2026 et de 33,3 % sur AAPL depuis janvier 2026.")
+          .to eq("Avec 100 $ par mois, le rendement aurait été de 100,0 % sur LATE depuis février 2026 et de 33,3 % sur Apple depuis janvier 2026.")
         expect(text(helper.simulation_outcome(simulate(stock, late, frequency: "once"))))
           .to eq("Avec 100 $, le rendement aurait été de 200,0 % sur LATE entre le 2 février 2026 et le 2 mars 2026, " \
-                 "et de 100,0 % sur AAPL entre le 2 janvier 2026 et le 2 mars 2026.")
+                 "et de 100,0 % sur Apple entre le 2 janvier 2026 et le 2 mars 2026.")
       end
     end
 
@@ -66,11 +66,24 @@ RSpec.describe InvestmentSimulationHelper do
       other = trade(create(:stock, symbol: "MSFT", currency: "USD"), 100.0, 100.0, 50.0)
       I18n.with_locale(:fr) do
         expect(text(helper.simulation_outcome(simulate(stock))))
-          .to eq("Avec 100 $ par mois sur AAPL dès janvier 2026, vous auriez eu 300 $ le 2 mars 2026.")
+          .to eq("Avec 100 $ par mois sur Apple dès janvier 2026, vous auriez eu 300 $ le 2 mars 2026.")
         expect(text(helper.simulation_outcome(simulate(stock, end_date: "")))).to match(/\AAvec 100 \$ par mois .+, vous auriez .+ aujourd'hui\.\z/)
         expect(text(helper.simulation_outcome(simulate(stock, other))))
-          .to eq("Avec 100 $ par mois entre janvier 2026 et mars 2026, le rendement aurait été de 50,0 % sur AAPL et de −50,0 % sur MSFT.")
+          .to eq("Avec 100 $ par mois entre janvier 2026 et mars 2026, le rendement aurait été de 50,0 % sur Apple et de −50,0 % sur Microsoft.")
         expect(text(helper.simulation_gain(simulate(stock).sides.first))).to eq("+100 $ (+50,0 %) pour 200 $ investis")
+      end
+    end
+  end
+
+  describe "the sentence of a fund" do
+    def fund(symbol) = trade(create(:etf, symbol: symbol, currency: "USD"), 100.0, 200.0, 200.0)
+
+    it "says what the fund holds, or gives its ticker if that has no name here", :aggregate_failures do
+      expect(text(helper.simulation_outcome(simulate(fund("SPY")))))
+        .to eq("$100 a month in the S&P 500 (SPY) from January 2026 would have been worth $300 on March 2, 2026.")
+      expect(text(helper.simulation_outcome(simulate(fund("VTI"))))).to start_with("$100 a month in VTI from January 2026")
+      I18n.with_locale(:fr) do
+        expect(text(helper.simulation_outcome(simulate(fund("IWDA.AS"))))).to start_with("Avec 100 $ par mois sur le MSCI World (IWDA.AS) dès")
       end
     end
   end
@@ -80,23 +93,23 @@ RSpec.describe InvestmentSimulationHelper do
 
     it "gives its day", :aggregate_failures do
       expect(text(helper.simulation_outcome(simulate(stock, frequency: "once"))))
-        .to eq("$100 in AAPL from January 2, 2026 would have been worth $200 on March 2, 2026.")
+        .to eq("$100 in Apple from January 2, 2026 would have been worth $200 on March 2, 2026.")
       expect(text(helper.simulation_outcome(simulate(stock, frequency: "once", end_date: ""))))
-        .to eq("$100 in AAPL since January 2, 2026 would be worth $200 today.")
+        .to eq("$100 in Apple since January 2, 2026 would be worth $200 today.")
       expect(text(helper.simulation_outcome(simulate(stock, other, frequency: "once"))))
-        .to eq("$100 from January 2, 2026 to March 2, 2026 would have returned 100.0% in AAPL and −50.0% in MSFT.")
+        .to eq("$100 from January 2, 2026 to March 2, 2026 would have returned 100.0% in Apple and −50.0% in Microsoft.")
       expect(text(helper.simulation_outcome(simulate(stock, other, frequency: "once", end_date: ""))))
-        .to eq("$100 since January 2, 2026 would have returned 100.0% in AAPL and −50.0% in MSFT.")
+        .to eq("$100 since January 2, 2026 would have returned 100.0% in Apple and −50.0% in Microsoft.")
     end
 
     it "is written in French the French way", :aggregate_failures do
       I18n.with_locale(:fr) do
         expect(text(helper.simulation_outcome(simulate(stock, frequency: "once"))))
-          .to eq("Avec 100 $ sur AAPL dès le 2 janvier 2026, vous auriez eu 200 $ le 2 mars 2026.")
+          .to eq("Avec 100 $ sur Apple dès le 2 janvier 2026, vous auriez eu 200 $ le 2 mars 2026.")
         expect(text(helper.simulation_outcome(simulate(stock, frequency: "once", end_date: ""))))
-          .to eq("Avec 100 $ sur AAPL depuis le 2 janvier 2026, vous auriez 200 $ aujourd'hui.")
+          .to eq("Avec 100 $ sur Apple depuis le 2 janvier 2026, vous auriez 200 $ aujourd'hui.")
         expect(text(helper.simulation_outcome(simulate(stock, other, frequency: "once"))))
-          .to eq("Avec 100 $ entre le 2 janvier 2026 et le 2 mars 2026, le rendement aurait été de 100,0 % sur AAPL et de −50,0 % sur MSFT.")
+          .to eq("Avec 100 $ entre le 2 janvier 2026 et le 2 mars 2026, le rendement aurait été de 100,0 % sur Apple et de −50,0 % sur Microsoft.")
       end
     end
   end

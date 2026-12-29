@@ -4,9 +4,9 @@ fr:
       tests:
         label: "%{total} stratégies de trading, testées depuis %{year}"
         result:
-          zero: "Aucune ne fait mieux que la simple conservation"
-          one: "%{count} fait mieux que la simple conservation"
-          other: "%{count} font mieux que la simple conservation"
+          zero: "Aucune ne fait mieux qu'acheter et conserver"
+          one: "%{count} fait mieux qu'acheter et conserver"
+          other: "%{count} font mieux qu'acheter et conserver"
       growth:
         label:
           one: "%{amount} investis il y a un an"

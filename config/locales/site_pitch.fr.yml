@@ -1,7 +1,7 @@
 fr:
   site_pitch:
     headline: "Testez vos idées d'investissement avant d'y mettre votre argent"
-    subtitle: "Voyez ce qu'elles auraient donné sur dix ans de prix réels, face à la simple conservation. Sans coder."
+    subtitle: "Voyez ce qu'elles auraient donné sur dix ans de prix réels, et si acheter et conserver aurait fait mieux. Sans coder."
     cta: "Créer un compte gratuit"
     free: "Gratuit : %{tests}, %{alerts} et %{screens}. Sans carte bancaire."
     free_parts:
@@ -20,7 +20,7 @@ fr:
         text: "sur des actions, des fonds ou des cryptos."
       find:
         name: "Trouvez les actions"
-        text: "qui remplissent une condition aujourd'hui."
+        text: "qui correspondent à vos critères aujourd'hui."
       told:
         name: "Recevez un e-mail"
-        text: "quand une action en remplit une, ou atteint votre prix."
+        text: "quand une action y correspond, ou atteint votre prix."

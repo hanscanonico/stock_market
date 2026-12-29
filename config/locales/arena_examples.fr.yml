@@ -57,34 +57,33 @@ fr:
         holding_now: "en\_position"
         legend: "Ce que sont devenus %{stake}, mis à jour après chaque clôture. En vert et en gras : plus qu'en conservant l'actif. « En position » : la stratégie détenait l'actif à la dernière clôture. Les autres étaient en liquidités."
         asset: "Actif"
-        holding: "Simple conservation"
+        holding: "Acheter et conserver"
         holding_drop: "Plus forte baisse en conservant"
         holding_drop_beside: "conservé\_: %{drop}"
       assets:
-        spy: { label: "S&P 500 (SPY)", in_text: "le S&P 500 (SPY)" }
-        qqq: { label: "Nasdaq-100 (QQQ)", in_text: "le Nasdaq-100 (QQQ)" }
-        iwm: { label: "Russell 2000 (IWM)", in_text: "le Russell 2000 (IWM)" }
-        gld: { label: "Or (GLD)", in_text: "l'or (GLD)" }
-        slv: { label: "Argent métal (SLV)", in_text: "l'argent métal (SLV)" }
-        tlt: { label: "Obligations d'État US (TLT)", in_text: "les obligations d'État américaines (TLT)" }
-        btc-usd: { label: "Bitcoin", in_text: "le Bitcoin" }
-        gc=f: { in_text: "l'or" }
-        aapl: { label: "Apple", in_text: "Apple" }
-        msft: { label: "Microsoft", in_text: "Microsoft" }
-        nvda: { label: "Nvidia", in_text: "Nvidia" }
-        amzn: { label: "Amazon", in_text: "Amazon" }
-        googl: { label: "Alphabet (Google)", in_text: "Alphabet (Google)" }
-        meta: { label: "Meta", in_text: "Meta" }
-        tsla: { label: "Tesla", in_text: "Tesla" }
-        amd: { label: "AMD", in_text: "AMD" }
-        intc: { label: "Intel", in_text: "Intel" }
+        spy: "S&P 500 (SPY)"
+        qqq: "Nasdaq-100 (QQQ)"
+        iwm: "Russell 2000 (IWM)"
+        gld: "Or (GLD)"
+        slv: "Argent métal (SLV)"
+        tlt: "Obligations d'État US (TLT)"
+        btc-usd: "Bitcoin"
+        aapl: "Apple"
+        msft: "Microsoft"
+        nvda: "Nvidia"
+        amzn: "Amazon"
+        googl: "Alphabet (Google)"
+        meta: "Meta"
+        tsla: "Tesla"
+        amd: "AMD"
+        intc: "Intel"
       offer:
         heading: "D'autres règles feraient-elles mieux ?"
         body: "Partez de cette stratégie, changez ses règles, sa liste ou ses dates, et lancez-la sur les mêmes prix."
         button: "Modifier ses règles"
       seo:
         title: "Stratégies de trading face au marché : les tests"
-        description: "Croix dorée, RSI, MACD, moyenne à 200 jours : des stratégies connues testées sur jusqu'à dix ans de prix réels, frais compris, face à la simple conservation."
-        answer: "Croix dorée, RSI, MACD et d'autres\_: sur %{total} tests d'un seul actif, jusqu'à dix ans de prix réels, %{won} battent la simple conservation et %{calmer} ont limité la plus forte baisse."
+        description: "Croix dorée, RSI, MACD, moyenne à 200 jours : des stratégies connues testées sur jusqu'à dix ans de prix réels, frais compris, face au buy and hold."
+        answer: "Croix dorée, RSI, MACD et d'autres\_: sur %{total} tests d'un seul actif, jusqu'à dix ans de prix réels, %{won} battent le buy and hold et %{calmer} ont limité la plus forte baisse."
         example_title: "%{name} : backtest de la stratégie, %{from}-%{to}"
         single_title: "%{name} : backtest, %{from}-%{to}"

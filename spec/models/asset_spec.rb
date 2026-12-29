@@ -180,6 +180,19 @@ RSpec.describe Asset do
     end
   end
 
+  describe "#name_in_text" do
+    it "has the article that a sentence needs, and is the common name of an asset without a name of its own here", :aggregate_failures do
+      fund = build(:etf, symbol: "IWDA.AS", name: "iShares Core MSCI World UCITS ETF")
+
+      expect(build(:stock, symbol: "AAPL", name: "Apple Inc.").name_in_text).to eq("Apple")
+      expect(fund.name_in_text).to eq("the MSCI World (IWDA.AS)")
+      expect(I18n.with_locale(:fr) { fund.name_in_text }).to eq("le MSCI World (IWDA.AS)")
+      expect([build(:index, symbol: "^FCHI"), build(:commodity, symbol: "CL=F")].map(&:name_in_text)).to eq(["the CAC 40", "crude oil (WTI)"])
+      expect(build(:etf, symbol: "VWCE.DE", name: "Vanguard FTSE All-World").name_in_text).to eq("VWCE.DE")
+      expect(build(:stock, symbol: "MC.PA", name: "LVMH").name_in_text).to eq("LVMH")
+    end
+  end
+
   describe "#currency_or_usd" do
     it "returns the asset's own currency" do
       expect(build(:asset, currency: "EUR").currency_or_usd).to eq("EUR")

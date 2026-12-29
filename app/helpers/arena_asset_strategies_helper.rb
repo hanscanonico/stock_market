@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module ArenaAssetStrategiesHelper
-  def arena_asset_label(symbol) = t("arena.examples.assets.#{symbol.downcase}.label")
+  def arena_asset_label(symbol) = t("arena.examples.assets.#{symbol.downcase}")
 
   # A column's asset, linked to its own page once it has one; +results+ knows which do.
   def arena_asset_heading(symbol, results)

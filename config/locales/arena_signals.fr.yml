@@ -55,7 +55,7 @@ fr:
         label: "%{state}\_: %{test}"
       worth:
         heading: "Que valent ces signaux\_?"
-        record: "Sur toute la durée des tests, %{won} sur %{total} ont rapporté plus que la simple conservation de l'actif, et pour %{calmer}, la plus forte baisse a été moins profonde."
+        record: "Sur toute la durée des tests, %{won} sur %{total} ont rapporté plus que de simplement conserver l'actif, et pour %{calmer}, la plus forte baisse a été moins profonde."
         late: "Une stratégie qui suit la tendance achète après une hausse et vend après une baisse. Ses signaux arrivent donc avec un peu de retard."
       method:
         trades: "Chaque test vérifie ses règles à chaque clôture et achète ou vend à cette clôture, frais de transaction compris."

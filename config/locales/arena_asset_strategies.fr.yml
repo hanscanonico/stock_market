@@ -3,12 +3,12 @@ fr:
     asset_strategies:
       headline: "Quelle stratégie de trading a le mieux marché sur %{asset}\_?"
       best:
-        ahead: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}\_: %{stake} sont devenus %{value}. La simple conservation donnait %{holding}."
-        behind: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}, mais ne bat pas la simple conservation\_: %{stake} sont devenus %{value}. Conserver donnait %{holding}."
+        ahead: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}\_: %{stake} sont devenus %{value}. Acheter et conserver donnait %{holding}."
+        behind: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}, mais il aurait mieux valu acheter et conserver\_: %{stake} sont devenus %{value}, au lieu de %{holding}."
       calmest: "Au pire, «\_%{calmest}\_» affiche %{drop} depuis un sommet, la baisse la plus faible du groupe, contre %{holding} en conservant."
       chart:
-        three: "La stratégie arrivée en tête, celle qui a le moins baissé et la simple conservation."
-        two: "La stratégie arrivée en tête, qui est aussi celle qui a le moins baissé, et la simple conservation."
+        three: "La stratégie arrivée en tête, celle qui a le moins baissé, et l'actif simplement conservé."
+        two: "La stratégie arrivée en tête, qui est aussi celle qui a le moins baissé, et l'actif simplement conservé."
       ranking: "Les stratégies, de la meilleure à la moins bonne"
       elsewhere:
         heading: "La gagnante gagne-t-elle aussi ailleurs\_?"

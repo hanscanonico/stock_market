@@ -25,7 +25,7 @@ module ArenaBacktestsHelper
   end
 
   # The name that a sentence can hold, for the assets that have one.
-  def arena_held_name(symbol) = t("arena.examples.assets.#{symbol.downcase}.in_text", default: symbol)
+  def arena_held_name(symbol) = Asset.name_in_text(symbol) || symbol
 
   def arena_even_split_check(page)
     return unless page.even_split_verdict

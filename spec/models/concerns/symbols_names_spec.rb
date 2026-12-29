@@ -148,17 +148,19 @@ RSpec.describe SymbolsNames do
   describe "constants" do
     it "defines StockNames::NAMES" do
       expect(SymbolsNames::StockNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::StockNames::NAMES["AAPL"]).to eq({ name: "Apple Inc.", currency: "USD" })
+      expect(SymbolsNames::StockNames::NAMES["AAPL"]).to eq({ name: "Apple Inc.", in_text: "Apple", currency: "USD" })
     end
 
     it "defines IndexNames::NAMES" do
       expect(SymbolsNames::IndexNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::IndexNames::NAMES["^GSPC"]).to eq({ name: "S&P 500", aka: "SP500", currency: "USD" })
+      expect(SymbolsNames::IndexNames::NAMES["^GSPC"]).to eq({
+        name: "S&P 500", in_text: "the S&P 500", in_text_fr: "le S&P 500", aka: "SP500", currency: "USD"
+      })
     end
 
     it "defines CryptoNames::NAMES" do
       expect(SymbolsNames::CryptoNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::CryptoNames::NAMES["BTC-USD"]).to eq({ name: "Bitcoin", currency: "USD" })
+      expect(SymbolsNames::CryptoNames::NAMES["BTC-USD"]).to eq({ name: "Bitcoin", in_text: "Bitcoin", in_text_fr: "le bitcoin", currency: "USD" })
     end
 
     it "defines ForeignExchangeNames::NAMES" do
@@ -170,7 +172,9 @@ RSpec.describe SymbolsNames do
 
     it "defines CommodityNames::NAMES" do
       expect(SymbolsNames::CommodityNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::CommodityNames::NAMES["GC=F"]).to eq({ name: "Gold", name_fr: "Or", currency: "USD", unit: "troy_ounce" })
+      expect(SymbolsNames::CommodityNames::NAMES["GC=F"]).to eq({
+        name: "Gold", name_fr: "Or", in_text: "gold", in_text_fr: "l'or", currency: "USD", unit: "troy_ounce"
+      })
     end
 
     it "says what the price of each commodity is for, in both languages", :aggregate_failures do
@@ -191,7 +195,15 @@ RSpec.describe SymbolsNames do
 
     it "defines EtfNames::NAMES" do
       expect(SymbolsNames::EtfNames::NAMES).to be_a(Hash)
-      expect(SymbolsNames::EtfNames::NAMES["SPY"]).to eq({ name: "State Street SPDR S&P 500 ETF Trust", currency: "USD" })
+      expect(SymbolsNames::EtfNames::NAMES["SPY"]).to eq({
+        name: "State Street SPDR S&P 500 ETF Trust", in_text: "the S&P 500 (SPY)", in_text_fr: "le S&P 500 (SPY)", currency: "USD"
+      })
+    end
+
+    it "has what a sentence calls every index and commodity, in both languages" do
+      names = SymbolsNames::IndexNames::NAMES.merge(SymbolsNames::CommodityNames::NAMES)
+
+      expect(names.reject { |_symbol, attrs| attrs[:in_text] && attrs[:in_text_fr] }).to be_empty
     end
   end
 

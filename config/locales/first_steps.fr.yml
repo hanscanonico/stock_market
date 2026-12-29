@@ -3,10 +3,10 @@ fr:
     first_steps:
       title: "Par où commencer ?"
       strategy: "Tester vos propres règles"
-      strategy_text: "Dites quand acheter et quand vendre. Voyez ce que cela aurait donné en dix ans, à côté de la simple conservation."
+      strategy_text: "Dites quand acheter et quand vendre. Voyez ce que cela aurait donné en dix ans, et si acheter et conserver aurait fait mieux."
       alert: "Recevoir une alerte à votre prix"
       alert_text: "Choisissez une action, un fonds ou une crypto, et un prix. Nous vous écrivons dès qu'il est atteint."
       screen: "Trouver des actions"
-      screen_text: "Celles qui viennent de beaucoup baisser ou monter, ou qui remplissent votre propre condition."
+      screen_text: "Celles qui viennent de beaucoup baisser ou monter, ou qui correspondent à vos propres critères."
       watchlist: "Créer une liste de favoris"
       watchlist_text: "Les actions, fonds et cryptos que vous suivez, sur une seule page avec leurs cours."

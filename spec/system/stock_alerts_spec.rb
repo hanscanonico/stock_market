@@ -37,7 +37,7 @@ RSpec.describe "The page about stock alerts" do
       visit "/fr/stock-alerts"
 
       expect(page).to have_css("h1", text: "Alertes bourse par e-mail")
-      expect(example("Le RSI passe sous 30")).to have_text("1 action la remplissait").and have_link("DROP", href: "/fr/instruments/DROP")
+      expect(example("Le RSI passe sous 30")).to have_text("1 action l'aurait déclenchée").and have_link("DROP", href: "/fr/instruments/DROP")
     end
 
     it "leads to the lists of stocks past each level of the RSI", :aggregate_failures do

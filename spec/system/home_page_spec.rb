@@ -134,17 +134,19 @@ RSpec.describe "Home page" do
     end
 
     it "tells what a monthly plan became, in both languages, and leads to the simulation", :aggregate_failures do
-      days = [Date.new(2026, 10, 23), Date.new(2026, 11, 23), Date.new(2026, 12, 22)]
-      seed_asset_values(create(:etf, symbol: "SPY"), days) { |_date, i| { close: [100, 200, 400][i] } }
+      bars = { Date.new(2026, 10, 23) => 100, Date.new(2026, 11, 23) => 200, Date.new(2026, 12, 22) => 400 }
+      [create(:etf, symbol: "SPY"), create(:etf, symbol: "IWDA.AS", currency: "EUR")].each do |fund|
+        seed_asset_values(fund, bars.keys) { |date, _i| { close: bars[date] } }
+      end
 
       visit "/fr"
       plan = answer("Et si vous aviez attendu une baisse ?")
-      expect(plan).to have_text("200 $ par mois dans le S&P 500 depuis octobre 2026 vaudraient 1 200 $ aujourd'hui, pour 400 $ versés.", normalize_ws: true)
-      expect(plan).to have_text("En attendant à chaque fois un prix 10 % sous le plus haut atteint, vous auriez 400 $.", normalize_ws: true)
+      expect(plan).to have_text("200 € par mois sur le MSCI World (IWDA.AS) depuis octobre 2026 vaudraient 1 200 € aujourd'hui, pour 400 € versés.", normalize_ws: true)
+      expect(plan).to have_text("En attendant à chaque fois un prix 10 % sous le plus haut atteint, vous auriez 400 €.", normalize_ws: true)
 
       visit root_path
       plan = answer("What if you had waited for a dip?")
-      expect(plan).to have_text("$200 a month in the S&P 500 since October 2026 would be worth $1,200 today, for $400 paid in.")
+      expect(plan).to have_text("$200 a month in the S&P 500 (SPY) since October 2026 would be worth $1,200 today, for $400 paid in.")
       expect(plan).to have_text("Waiting each time for a price 10% below the highest so far would have given $400.")
       expect(plan).to have_text("What it is worth").and have_text("What you paid in").and have_css("svg")
       plan.click_link "Change the amount, the asset or the dates"

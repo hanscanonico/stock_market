@@ -28,13 +28,13 @@ RSpec.describe "The monthly plan in a guide" do
     fill_in "Amount", with: "50"
     select "Once", from: "How often"
     click_button "Calculate"
-    expect(page).to have_css("h2", text: "$50 in S&P 500 with dividends reinvested since January 1, 2016 would be worth $100 today.")
+    expect(page).to have_css("h2", text: "$50 in the S&P 500 with dividends reinvested since January 1, 2016 would be worth $100 today.")
   end
 
   it "compares two assets, in the simulation too", :aggregate_failures do
     visit "/fr/articles/etf-fonds-indiciels-fonds-actifs"
 
-    expect(page).to have_css(".article-plan", text: "Ce que valent 200 $ par mois depuis janvier 2016")
+    expect(page).to have_css(".article-plan", text: "200 $ par mois depuis janvier 2016 : ce que vous auriez aujourd'hui")
     expect(figures).to eq(["ARK Innovation ETF 5 000 $ pour 2 600 $ investis", "Vanguard S&P 500 ETF 5 000 $ pour 2 600 $ investis"])
 
     click_button "Calculer"

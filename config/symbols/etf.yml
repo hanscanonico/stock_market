@@ -1,6 +1,8 @@
 ---
 SPY:
   name: State Street SPDR S&P 500 ETF Trust
+  in_text: the S&P 500 (SPY)
+  in_text_fr: le S&P 500 (SPY)
   currency: USD
 IVV:
   name: iShares Core S&P 500 ETF
@@ -10,6 +12,8 @@ VOO:
   currency: USD
 QQQ:
   name: Invesco QQQ Trust
+  in_text: the Nasdaq-100 (QQQ)
+  in_text_fr: le Nasdaq-100 (QQQ)
   currency: USD
 VTI:
   name: Vanguard Morningstar Total Stock Market ETF
@@ -17,6 +21,8 @@ VTI:
   currency: USD
 IWM:
   name: iShares Russell 2000 ETF
+  in_text: the Russell 2000 (IWM)
+  in_text_fr: le Russell 2000 (IWM)
   currency: USD
 DIA:
   name: State Street SPDR Dow Jones Industrial Average ETF Trust
@@ -105,6 +111,8 @@ BND:
   currency: USD
 TLT:
   name: iShares 20+ Year Treasury Bond ETF
+  in_text: US Treasuries (TLT)
+  in_text_fr: les obligations d'État américaines (TLT)
   currency: USD
 IEF:
   name: iShares 7-10 Year Treasury Bond ETF
@@ -126,12 +134,16 @@ VCIT:
   currency: USD
 GLD:
   name: SPDR Gold Shares
+  in_text: gold (GLD)
+  in_text_fr: l'or (GLD)
   currency: USD
 IAU:
   name: iShares Gold Trust
   currency: USD
 SLV:
   name: iShares Silver Trust
+  in_text: silver (SLV)
+  in_text_fr: l'argent métal (SLV)
   currency: USD
 USO:
   name: United States Oil Fund
@@ -387,6 +399,8 @@ TQQQ:
   arena: by_name
 IWDA.AS:
   name: iShares Core MSCI World UCITS ETF
+  in_text: the MSCI World (IWDA.AS)
+  in_text_fr: le MSCI World (IWDA.AS)
   currency: EUR
 CSPX.L:
   name: iShares Core S&P 500 UCITS ETF

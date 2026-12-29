@@ -17,7 +17,7 @@
         <% result = singles.result(template, symbol) %>
         <tr class="asset-table-row">
           <th scope="row">
-            <%= t("arena.examples.assets.#{symbol.downcase}.label") %>
+            <%= arena_asset_label(symbol) %>
             <span class="block text-xs text-muted font-normal"><%= arena_last_trade(singles.stance(result)) %></span>
           </th>
           <td class="font-mono text-right"><%= arena_single_result(result) %></td>

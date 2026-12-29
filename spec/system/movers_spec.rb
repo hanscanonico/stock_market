@@ -51,7 +51,7 @@ RSpec.describe "Market movers" do
     it "reads in French", :aggregate_failures do
       visit "/fr/movers"
 
-      expect(page).to have_css("h1", text: "Palmarès des actions américaines")
+      expect(page).to have_css("h1", text: "Hausses et baisses du jour")
       within("#losers") { expect(page).to have_text("1 action en baisse.") }
     end
   end

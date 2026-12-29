@@ -66,6 +66,9 @@ class Asset < ApplicationRecord
   def other_name = known_by_ticker? ? processed_name : symbol
   def known_by_ticker? = category == "etf" || (category == "stock" && self.class.us_ticker?(symbol))
 
+  # For a sentence, with the article that some need: Apple, the S&P 500 (SPY), gold.
+  def name_in_text = self.class.name_in_text(symbol) || common_name
+
   def currency_or_usd
     currency.presence || "USD"
   end

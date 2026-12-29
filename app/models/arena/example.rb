@@ -31,7 +31,7 @@ module Arena
       symbol ? I18n.t("arena.examples.single.name", name: template.name, asset: asset_in_text) : template.name
     end
 
-    def asset_in_text = I18n.t("arena.examples.assets.#{symbol.downcase}.in_text")
+    def asset_in_text = Asset.name_in_text(symbol)
     def rule = template.rule_on(asset_in_text)
 
     def path_params

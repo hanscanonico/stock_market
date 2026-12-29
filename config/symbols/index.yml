@@ -1,132 +1,204 @@
 ---
 DAX:
   name: DAX
+  in_text: the DAX fund
+  in_text_fr: le fonds DAX
   currency: USD
   dividends: reinvested # its prices are those of the fund with this symbol
 "^AEX":
   name: AEX Index
   name_fr: AEX
+  in_text: the AEX
+  in_text_fr: l'AEX
   currency: EUR
 "^ATX":
   name: ATX Index
   name_fr: ATX
+  in_text: the ATX
+  in_text_fr: l'ATX
   currency: EUR
 "^AXJO":
   name: S&P/ASX 200
+  in_text: the S&P/ASX 200
+  in_text_fr: le S&P/ASX 200
   currency: AUD
 "^BFX":
   name: BEL 20
+  in_text: the BEL 20
+  in_text_fr: le BEL 20
   currency: EUR
 "^BKX":
   name: KBW Bank Index
+  in_text: the KBW Bank Index
+  in_text_fr: le KBW Bank Index
   currency: USD
 "^BSESN":
   name: BSE Sensex
+  in_text: the BSE Sensex
+  in_text_fr: le BSE Sensex
   currency: INR
 "^BVSP":
   name: Bovespa Index
   name_fr: Bovespa
+  in_text: the Bovespa
+  in_text_fr: le Bovespa
   currency: BRL
   dividends: reinvested
 "^DJI":
   name: Dow Jones Industrial Average
   name_fr: Dow Jones
+  in_text: the Dow Jones
+  in_text_fr: le Dow Jones
   currency: USD
 "^FCHI":
   name: CAC 40 Index
   name_fr: CAC 40
+  in_text: the CAC 40
+  in_text_fr: le CAC 40
   currency: EUR
 "^FTSE":
   name: FTSE 100
+  in_text: the FTSE 100
+  in_text_fr: le FTSE 100
   aka: Footsie, UK 100
   currency: GBP
 "^GDAXI":
   name: DAX Performance Index
   name_fr: DAX 40
+  in_text: the DAX
+  in_text_fr: le DAX 40
   currency: EUR
   dividends: reinvested
 "^GSPC":
   name: S&P 500
+  in_text: the S&P 500
+  in_text_fr: le S&P 500
   aka: SP500
   currency: USD
 "^GSPTSE":
   name: S&P/TSX Composite Index
   name_fr: S&P/TSX
+  in_text: the S&P/TSX Composite
+  in_text_fr: le S&P/TSX
   aka: Toronto Stock Exchange
   currency: CAD
 "^HSI":
   name: Hang Seng Index
   name_fr: Hang Seng
+  in_text: the Hang Seng
+  in_text_fr: le Hang Seng
   currency: HKD
 "^IBEX":
   name: IBEX 35
+  in_text: the IBEX 35
+  in_text_fr: l'IBEX 35
   currency: EUR
 "^IXIC":
   name: NASDAQ Composite
+  in_text: the NASDAQ Composite
+  in_text_fr: le NASDAQ Composite
   currency: USD
 "^KS11":
   name: KOSPI Composite Index
   name_fr: KOSPI
+  in_text: the KOSPI
+  in_text_fr: le KOSPI
   currency: KRW
 "^MXX":
   name: IPC Mexico
+  in_text: the IPC Mexico
+  in_text_fr: l'IPC Mexico
   currency: MXN
 "^N225":
   name: Nikkei 225
+  in_text: the Nikkei 225
+  in_text_fr: le Nikkei 225
   aka: Japan 225
   currency: JPY
 "^NDX":
   name: NASDAQ 100
+  in_text: the NASDAQ 100
+  in_text_fr: le NASDAQ 100
   currency: USD
 "^NYA":
   name: NYSE Composite
+  in_text: the NYSE Composite
+  in_text_fr: le NYSE Composite
   currency: USD
 "^OMXSPI":
   name: OMX Stockholm All-Share
+  in_text: the OMX Stockholm All-Share
+  in_text_fr: l'OMX Stockholm All-Share
   currency: SEK
 "^RUT":
   name: Russell 2000
+  in_text: the Russell 2000
+  in_text_fr: le Russell 2000
   currency: USD
 "^SP500TR":
   name: S&P 500 with dividends reinvested
   name_fr: S&P 500 dividendes réinvestis
+  in_text: the S&P 500 with dividends reinvested
+  in_text_fr: le S&P 500 dividendes réinvestis
   currency: USD
   dividends: reinvested
 "^STI":
   name: Straits Times Index
   name_fr: Straits Times
+  in_text: the Straits Times Index
+  in_text_fr: le Straits Times
   currency: SGD
 "^STOXX50E":
   name: Euro Stoxx 50
+  in_text: the Euro Stoxx 50
+  in_text_fr: l'Euro Stoxx 50
   aka: Eurostoxx 50
   currency: EUR
 "^TRAN":
   name: Dow Jones Transportation Average
+  in_text: the Dow Jones Transportation Average
+  in_text_fr: le Dow Jones Transportation Average
   currency: USD
 "^TWII":
   name: Taiwan Weighted Index
   name_fr: TAIEX, Taïwan
+  in_text: the Taiwan Weighted Index
+  in_text_fr: le TAIEX
   currency: TWD
 "^VIX":
   name: CBOE Volatility Index
   name_fr: VIX, indice de volatilité
+  in_text: the VIX
+  in_text_fr: le VIX
   currency: USD
 "^W5000":
   name: Wilshire 5000 Total Market Index
+  in_text: the Wilshire 5000
+  in_text_fr: le Wilshire 5000
   currency: USD
 "^XAL":
   name: NYSE Arca Airline Index
+  in_text: the NYSE Arca Airline Index
+  in_text_fr: le NYSE Arca Airline Index
   currency: USD
 "^XAU":
   name: Philadelphia Gold and Silver Index
+  in_text: the Philadelphia Gold and Silver Index
+  in_text_fr: le Philadelphia Gold and Silver Index
   currency: USD
 "^XAX":
   name: NYSE AMEX Composite
+  in_text: the NYSE AMEX Composite
+  in_text_fr: le NYSE AMEX Composite
   currency: USD
   dividends: unknown
 "^XNG":
   name: NYSE Arca Natural Gas Index
+  in_text: the NYSE Arca Natural Gas Index
+  in_text_fr: le NYSE Arca Natural Gas Index
   currency: USD
 "^XOI":
   name: NYSE Arca Oil Index
+  in_text: the NYSE Arca Oil Index
+  in_text_fr: le NYSE Arca Oil Index
   currency: USD

@@ -2,7 +2,7 @@ fr:
   arena:
     buy_and_hold:
       headline: "Les stratégies de trading battent-elles le buy and hold\_?"
-      answer: "Sur %{stocks} actions américaines en dix ans, %{strategies} stratégies connues ont rapporté plus que la simple conservation dans %{beat} des %{total} tests."
+      answer: "Sur %{stocks} actions américaines en dix ans, %{strategies} stratégies connues ont rapporté plus qu'acheter et conserver dans %{beat} des %{total} tests."
       scope: "Une action à la fois, du %{from} au %{to}. Ce sont toutes les actions cotées aux États-Unis que nous suivons et qui ont au moins onze ans de cours."
       groups:
         heading: "Tout dépend de ce que l'action est devenue"
@@ -23,23 +23,23 @@ fr:
         invested: "Temps investi"
         note: "Ce que sont devenus %{stake} sur chaque action. Typique veut dire que la moitié des actions ont fini plus haut, et l'autre moitié plus bas. La moyenne est ce que seraient devenus %{stake} répartis à parts égales entre toutes les actions. Le temps investi est lui aussi le temps typique, et les autres colonnes sont des pourcentages des actions testées."
       why:
-        heading: "Pourquoi la conservation est difficile à battre"
-        few: "Quelques actions font une grande partie du gain. Les %{top} meilleures sur %{stocks} ont apporté %{share} de ce qu'a rapporté la conservation de toutes. Une stratégie qui vend en chemin manque souvent une partie d'une telle hausse."
+        heading: "Pourquoi acheter et conserver est difficile à battre"
+        few: "Quelques actions font une grande partie du gain. Les %{top} meilleures sur %{stocks} ont fait %{share} du gain obtenu en les conservant toutes. Une stratégie qui vend en chemin manque souvent une partie d'une telle hausse."
         cash: "Entre deux transactions, l'argent attend en liquidités. Pendant ce temps, la plupart des actions ont monté\_: %{rose} d'entre elles ont fini la période plus haut."
-        unbeaten: "Pour %{unbeaten} des %{stocks} actions, aucune des %{strategies} stratégies n'a rapporté plus que la conservation."
+        unbeaten: "Pour %{unbeaten} des %{stocks} actions, aucune des %{strategies} stratégies n'a rapporté plus que de simplement conserver l'action."
       calmer:
         heading: "Ce qu'une stratégie a fait de mieux"
-        body: "Elle a amorti les chutes. La baisse maximale a été plus faible qu'avec la simple conservation dans %{share} des tests. Dans %{paid} de ces tests, ce calme s'est payé par un montant final plus bas."
+        body: "Elle a amorti les chutes. La baisse maximale a été plus faible qu'en conservant l'action dans %{share} des tests. Dans %{paid} de ces tests, ce calme s'est payé par un montant final plus bas."
       method:
-        same: "Chaque test part de %{stake} sur une seule action et négocie à la clôture du jour, avec %{cost} de frais par ordre. La conservation achète le premier jour et ne paie rien."
-        missing: "Seules les actions encore cotées aujourd'hui sont testées, et la plupart de celles que nous suivons sont de grandes entreprises qui ont réussi. Celles qui ont fait faillite ou ont été rachetées manquent. La conservation paraît donc meilleure qu'elle ne l'a été."
+        same: "Chaque test part de %{stake} sur une seule action et négocie à la clôture du jour, avec %{cost} de frais par ordre. L'action simplement conservée est achetée le premier jour, sans frais."
+        missing: "Seules les actions encore cotées aujourd'hui sont testées, et la plupart de celles que nous suivons sont de grandes entreprises qui ont réussi. Celles qui ont fait faillite ou ont été rachetées manquent. Acheter et conserver paraît donc plus rentable que cela ne l'a été."
         crypto: "La stratégie «\_Tendance crypto\_» a été écrite pour les cryptomonnaies. Elle suit ici les mêmes règles."
         interest: "L'argent qui attend en liquidités ne rapporte rien. Avec des intérêts, les stratégies souvent hors du marché auraient fini plus haut."
-        interest_estimate: "L'argent qui attend en liquidités ne rapporte rien. Les taux courts américains ont été en moyenne de %{rate} par an sur la période. Avec ces intérêts, les stratégies auraient rapporté plus que la conservation dans environ %{beat} des tests, au lieu de %{now}. La stratégie qui attend le plus, «\_%{strategy}\_», aurait typiquement fini près de %{median} au lieu de %{without}."
+        interest_estimate: "L'argent qui attend en liquidités ne rapporte rien. Les taux courts américains ont été en moyenne de %{rate} par an sur la période. Avec ces intérêts, les stratégies auraient rapporté plus qu'acheter et conserver dans environ %{beat} des tests, au lieu de %{now}. La stratégie qui attend le plus, «\_%{strategy}\_», aurait typiquement fini près de %{median} au lieu de %{without}."
         taxes: "Les impôts ne sont pas comptés. Vendre souvent peut obliger à les payer plus tôt."
       strategy:
         heading: "Sur %{stocks} actions américaines, une à la fois"
-        answer: "En dix ans, «\_%{name}\_» a rapporté plus que la simple conservation sur %{beat} de ces actions. La stratégie a typiquement transformé %{stake} en %{median}, contre %{holding} pour la conservation. Sa baisse maximale a été plus faible sur %{calmer} d'entre elles."
+        answer: "En dix ans, «\_%{name}\_» a rapporté plus qu'acheter et conserver sur %{beat} de ces actions. La stratégie a typiquement transformé %{stake} en %{median}, contre %{holding} en conservant l'action. Sa baisse maximale a été plus faible sur %{calmer} d'entre elles."
         difference: "Dans le test ci-dessus, la stratégie pouvait déplacer son argent d'un actif à l'autre. Ici, elle n'a qu'une seule action, et l'argent attend en liquidités entre deux transactions."
         best: "Là où elle a le plus aidé"
         worst: "Là où elle a le plus coûté"
@@ -48,8 +48,8 @@ fr:
         all: "Voir toutes les stratégies face au buy and hold"
       offer:
         heading: "À quelle action pensez-vous\_?"
-        body: "Choisissez-la, prenez l'une de ces stratégies ou écrivez vos propres règles, et voyez ce qu'elles auraient rapporté à côté de la simple conservation."
+        body: "Choisissez-la, prenez l'une de ces stratégies ou écrivez vos propres règles, et voyez si elles auraient fait mieux que de simplement la conserver."
       seo_title: "Trading ou buy and hold\_? %{strategies} stratégies sur %{stocks} actions"
       llms_txt:
         title: "Les stratégies de trading battent-elles le buy and hold\_?"
-        description: "Des stratégies de trading connues testées pendant dix ans sur chaque action américaine qui a assez de cours\_: combien de fois chacune a rapporté plus que la simple conservation, le montant final typique et moyen, et la part des tests où la baisse maximale a été réduite."
+        description: "Des stratégies de trading connues testées pendant dix ans sur chaque action américaine qui a assez de cours\_: combien de fois chacune a rapporté plus que le buy and hold, le montant final typique et moyen, et la part des tests où la baisse maximale a été réduite."

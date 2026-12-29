@@ -47,7 +47,7 @@ RSpec.describe "A simulation at the current price" do
 
   # No close is 10% under a higher one: the $300 would have waited all along.
   def worth(value, gain, price, waiting = "40.0% less")
-    { "simulation_outcome" => "$100 a month in AAPL since October 2026 would be worth #{value} today. #{gain} on $300 invested " \
+    { "simulation_outcome" => "$100 a month in Apple since October 2026 would be worth #{value} today. #{gain} on $300 invested " \
                               "Waiting each time for a price 10% below the highest so far would have left you with #{waiting}.",
       "simulation_figures" => "Purchases 3 Quantity held 2.5 Average price paid $120.00 Price today #{price}" }
   end
@@ -67,11 +67,11 @@ RSpec.describe "A simulation at the current price" do
   it "follows a single purchase too", :aggregate_failures do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate(frequency: "once")
-    expect(on_the_page["simulation_outcome"]).to start_with("$100 in AAPL since October 1, 2026 would be worth $220 today.")
+    expect(on_the_page["simulation_outcome"]).to start_with("$100 in Apple since October 1, 2026 would be worth $220 today.")
 
     publish(live_quote("AAPL", price: 150.0, previous_close: 200.0, at: 1.second.from_now))
     expect(update(followed)).to eq(
-      "simulation_outcome" => "$100 in AAPL since October 1, 2026 would be worth $150 today. +$50 (+50.0%) on $100 invested",
+      "simulation_outcome" => "$100 in Apple since October 1, 2026 would be worth $150 today. +$50 (+50.0%) on $100 invested",
       "simulation_figures" => "Quantity held 1 Price paid $100.00 Price today $150.00 Live"
     )
   end
@@ -134,7 +134,7 @@ RSpec.describe "A simulation at the current price" do
     updated = update(followed)
 
     expect(updated["simulation_outcome"])
-      .to eq("$100 a month since October 2026 would have returned 83.3% in MSFT and 75.0% in AAPL.")
+      .to eq("$100 a month since October 2026 would have returned 83.3% in Microsoft and 75.0% in Apple.")
     expect(updated["simulation_figures"])
       .to start_with("Figure AAPLMSFT Invested $300$300 Worth today $525$550 Gain or loss +$225+$250 Return +75.0%+83.3%")
       .and end_with("Price today $210.00 Live $220.00 Live")

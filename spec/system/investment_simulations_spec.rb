@@ -34,16 +34,25 @@ RSpec.describe "Investment simulations" do
       trade(create(:etf, symbol: "SPY", name: "S&P 500 ETF"))
       visit investment_simulations_path
 
-      expect(page).to have_css("h2", text: "$200 a month in SPY since September 2026 would be worth $1,200 today.")
-      expect(page).to have_text("+$600 (+100.0%) on $600 invested").and have_link("SPY", href: instrument_path(symbol: "SPY"))
+      expect(page).to have_css("h2", text: "$200 a month in the S&P 500 (SPY) since September 2026 would be worth $1,200 today.")
+      expect(page).to have_text("+$600 (+100.0%) on $600 invested").and have_link("the S&P 500 (SPY)", href: instrument_path(symbol: "SPY"))
       expect(page).to have_text("Waiting each time for a price 10% below the highest so far would have left you with 50.0% less.")
       expect(page).to have_text("5 simulations left today.")
       expect(page).to have_field("Amount", with: "200").and have_field("From", with: "2016-12-23")
 
       fill_in "Amount", with: 100
       click_button "Calculate"
-      expect(page).to have_css("h2", text: "$100 a month in SPY since September 2026 would be worth $600 today.")
+      expect(page).to have_css("h2", text: "$100 a month in the S&P 500 (SPY) since September 2026 would be worth $600 today.")
       expect(page).to have_text("4 simulations left today.")
+    end
+
+    it "opens on a world fund, in euros, on the French page", :aggregate_failures do
+      trade(create(:etf, symbol: "IWDA.AS", name: "iShares Core MSCI World UCITS ETF", currency: "EUR"))
+      visit "/fr/investment_simulations"
+
+      expect(page).to have_css("h2", normalize_ws: true, text: "Avec 200 € par mois sur le MSCI World (IWDA.AS) depuis septembre 2026, " \
+                                                               "vous auriez 1 200 € aujourd'hui.")
+      expect(page).to have_field("Montant", with: "200")
     end
 
     it "shows the form alone without prices for the example", :aggregate_failures do
@@ -60,7 +69,7 @@ RSpec.describe "Investment simulations" do
     it "is a sentence, then the figures behind it", :aggregate_failures do
       simulate(apple, end_date: "2026-12-22")
 
-      expect(page).to have_css("h2", text: "$100 a month in AAPL from September 2026 would have been worth $600 on December 22, 2026.")
+      expect(page).to have_css("h2", text: "$100 a month in Apple from September 2026 would have been worth $600 on December 22, 2026.")
       expect(page).to have_text("+$300 (+100.0%) on $300 invested")
       figures = all(".key-figure").to_h { |figure| [figure.find("dt").text, figure.find("dd").text] }
       expect(figures).to eq("Purchases" => "3", "Quantity held" => "3", "Average price paid" => "$100.00",
@@ -83,10 +92,10 @@ RSpec.describe "Investment simulations" do
 
     it "buys every year for the next simulation too, and every month for a frequency nobody offers", :aggregate_failures do
       simulate(apple, frequency: "yearly")
-      expect(page).to have_css("h2", text: "$100 a year in AAPL").and have_text("on $100 invested")
+      expect(page).to have_css("h2", text: "$100 a year in Apple").and have_text("on $100 invested")
       fill_in "Amount", with: 250
       click_button "Calculate"
-      expect(page).to have_css("h2", text: "$250 a year in AAPL")
+      expect(page).to have_css("h2", text: "$250 a year in Apple")
 
       simulate(apple, frequency: "weekly")
       expect(page).to have_select("How often", selected: "Every month", options: ["Once", "Every month", "Every year"])
@@ -97,7 +106,7 @@ RSpec.describe "Investment simulations" do
       select "Once", from: "How often"
       click_button "Calculate"
 
-      expect(page).to have_css("h2", text: "$100 in AAPL since September 22, 2026 would be worth $200 today.")
+      expect(page).to have_css("h2", text: "$100 in Apple since September 22, 2026 would be worth $200 today.")
       expect(page).to have_text("+$100 (+100.0%) on $100 invested").and have_css("dt", text: "Price paid").and have_no_css("dt", text: "Purchases")
       expect(page).to have_select("How often", selected: "Once")
     end
@@ -105,7 +114,7 @@ RSpec.describe "Investment simulations" do
     it "has no chart for a period without a trading day, which buys at the close before it", :aggregate_failures do
       simulate(apple, start_date: "2026-10-24", end_date: "2026-10-25")
 
-      expect(page).to have_css("h2", text: "$100 a month in AAPL from October 2026 would have been worth $100 on October 25, 2026.")
+      expect(page).to have_css("h2", text: "$100 a month in Apple from October 2026 would have been worth $100 on October 25, 2026.")
       expect(page).to have_no_css("canvas")
       simulate(apple, start_date: "2026-10-22", end_date: "2026-10-25")
       expect(page).to have_css("canvas")
@@ -130,7 +139,7 @@ RSpec.describe "Investment simulations" do
       other.refresh_price_cache!
       simulate(apple, comparison_asset_symbol: "MSFT")
 
-      expect(page).to have_css("h2", text: "$100 a month since September 2026 would have returned 150.0% in MSFT and 75.0% in AAPL.")
+      expect(page).to have_css("h2", text: "$100 a month since September 2026 would have returned 150.0% in Microsoft and 75.0% in Apple.")
       expect(all(".compare-table thead th").map(&:text)).to eq(%w[Figure AAPL MSFT])
       expect(table_rows).to include("Invested" => ["$400", "$400"], "Worth today" => ["$700", "$1,000"],
                                     "Gain or loss" => ["+$300", "+$600"])
@@ -148,7 +157,7 @@ RSpec.describe "Investment simulations" do
     it "says how to compare if the second one is the first again, or unknown", :aggregate_failures do
       %w[AAPL NOPE].each do |symbol|
         simulate(apple, comparison_asset_symbol: symbol)
-        expect(page).to have_css("h2", text: "$100 a month in AAPL")
+        expect(page).to have_css("h2", text: "$100 a month in Apple")
         expect(page).to have_css(".alert-info", text: "To compare, choose a second asset from the list, different from the first.")
       end
       simulate(apple, comparison_asset_symbol: "")
@@ -159,8 +168,8 @@ RSpec.describe "Investment simulations" do
       other.asset_values.delete_all
       simulate(apple, comparison_asset_symbol: "MSFT")
 
-      expect(page).to have_css("h2", text: "$100 a month in AAPL")
-      expect(page).to have_css(".alert-info", text: "We have no prices of MSFT in this period, so there's nothing to compare with.")
+      expect(page).to have_css("h2", text: "$100 a month in Apple")
+      expect(page).to have_css(".alert-info", text: "We have no prices of Microsoft in this period, so there's nothing to compare with.")
     end
   end
 
@@ -284,7 +293,7 @@ RSpec.describe "Investment simulations" do
         ask_and_sign_in(amount: 150)
 
         expect(page).to have_current_path(%r{\A/fr/investment_simulations\?})
-        expect(page).to have_field("amount", with: "150").and have_css(".simulation-outcome", text: "AAPL")
+        expect(page).to have_field("amount", with: "150").and have_css(".simulation-outcome", text: "Apple")
       end
 
       it "opens the French simulator if the address was too long to keep" do

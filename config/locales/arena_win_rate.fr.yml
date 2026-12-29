@@ -3,21 +3,21 @@ fr:
     win_rate:
       headline: "Gagner plus souvent rapporte-t-il plus\_?"
       extremes: "Sur le S&P 500, «\_%{most}\_» gagne le plus souvent\_: %{most_share} de ses transactions. Cette stratégie a transformé %{stake} en %{most_value}. «\_%{least}\_» gagne le moins souvent, dans %{least_share} des cas, et finit avec %{least_value}."
-      often: "Sur les %{total} tests d'un seul actif qui gagnent plus d'une transaction sur deux, la simple conservation est battue %{won} fois."
-      seldom: "Sur les %{total} autres, elle est battue %{won} fois."
+      often: "Sur les %{total} tests d'un seul actif qui gagnent plus d'une transaction sur deux, %{won} font mieux qu'acheter et conserver."
+      seldom: "Sur les %{total} autres, %{won} font mieux."
       scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
       bands:
         heading: "Les résultats selon le taux de réussite"
-        answer: "Dans le groupe qui gagne le moins souvent, le montant final médian atteint %{least} de ce que donnait la conservation de l'actif. Dans le groupe qui gagne le plus souvent, il atteint %{most}."
+        answer: "Dans le groupe qui gagne le moins souvent, le montant final médian atteint %{least} de ce que donnait l'actif simplement conservé. Dans le groupe qui gagne le plus souvent, il atteint %{most}."
         lowest: "%{to} ou moins"
         middle: "Plus de %{from}, jusqu'à %{to}"
         highest: "Plus de %{from}"
         tests: "Tests"
         beat: "Mieux que conserver"
         kept: "Montant final / actif conservé"
-        note: "Le montant final et le temps investi sont des médianes, la valeur du milieu de chaque groupe. Un montant final de 50 % signifie que la stratégie finit avec la moitié de ce que donnait la simple conservation."
+        note: "Le montant final et le temps investi sont des médianes, la valeur du milieu de chaque groupe. Un montant final de 50 % signifie que la stratégie finit avec la moitié de ce que donnait l'actif simplement conservé."
       on_stocks:
-        answer: "Sur %{stocks} actions américaines, les stratégies rapportent plus que la simple conservation dans %{often} des tests où elles gagnent plus d'une transaction sur deux, et dans %{seldom} des autres."
+        answer: "Sur %{stocks} actions américaines, les stratégies rapportent plus qu'acheter et conserver dans %{often} des tests où elles gagnent plus d'une transaction sur deux, et dans %{seldom} des autres."
         scope: "%{strategies} stratégies connues, un actif à la fois\_: d'abord sur %{stocks} actions américaines, puis sur %{assets} actifs connus, comme le S&P 500, l'or et le bitcoin."
         lost: "%{often} des tests qui gagnent plus d'une transaction sur deux finissent en perte, contre %{seldom} des autres."
         note: "Le taux de réussite porte sur toutes les positions revendues sur ces actions. Le montant final typique est ce que sont devenus %{stake}\_: la moitié des actions finissent au-dessus, l'autre moitié en dessous."
@@ -27,7 +27,7 @@ fr:
         heading: "Les taux de réussite sur le S&P 500"
       every_test:
         heading: "Le taux de réussite de chaque test"
-        legend: "La part des positions revendues avec un gain. En vert et en gras\_: le test fait aussi mieux que la simple conservation de l'actif. Sous %{count} positions revendues, le compte remplace le taux."
+        legend: "La part des positions revendues avec un gain. En vert et en gras\_: le test fait aussi mieux qu'acheter et conserver l'actif. Sous %{count} positions revendues, le compte remplace le taux."
         winner: "%{result}, et mieux que conserver"
       why:
         heading: "Pourquoi un taux de réussite élevé ne suffit pas"
@@ -46,4 +46,4 @@ fr:
         title: "Taux de réussite en trading\_: %{total} tests comparés"
       llms_txt:
         title: "Gagner plus souvent rapporte-t-il plus\_?"
-        description: "Taux de réussite, gain et perte moyens et temps investi de stratégies de trading connues, chacune testée sur un actif à la fois pendant dix ans au plus, à côté de la simple conservation."
+        description: "Taux de réussite, gain et perte moyens et temps investi de stratégies de trading connues, chacune testée sur un actif à la fois pendant dix ans au plus, face au buy and hold."

@@ -4,7 +4,7 @@
   <%= tag.div(**live_simulation_attributes(@sim)) do %>
     <div id="simulation_outcome" data-announcer-target="news"><%= render "outcome", sim: @sim %></div>
     <% if @sim.left_out %>
-      <p class="alert alert-info"><%= t("investment_simulations.notes.left_out", name: @sim.left_out.common_name) %></p>
+      <p class="alert alert-info"><%= t("investment_simulations.notes.left_out", name: @sim.left_out.name_in_text) %></p>
     <% elsif @sim.second_refused? %>
       <p class="alert alert-info"><%= t("investment_simulations.notes.second_refused") %></p>
     <% end %>

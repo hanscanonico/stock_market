@@ -44,11 +44,35 @@ RSpec.describe Investments::SimulationPage do
       expect(Investments::SimulationCalculatorService).to have_received(:call).once
     end
 
-    it "is worked out again for another language and another day", :aggregate_failures do
+    it "is on a world fund in euros on French pages", :aggregate_failures do
+      world = create(:etf, symbol: "IWDA.AS", currency: "EUR")
+      seed_asset_values(world, [Date.new(2026, 11, 23), Date.new(2026, 12, 22)]) { |_date, i| { close: [50.0, 100.0][i] } }
+
+      I18n.with_locale(:fr) do
+        expect(build_page).to have_attributes(asked?: false, error: nil, asset: world, amount: 200.0, frequency: "monthly")
+        expect(build_page.result).to include(total_invested: 200.0, final_value: 400.0)
+        expect(build_page.chart_data[:datasets].first[:label]).to eq("Argent investi")
+      end
+      expect(build_page.asset).to eq(spy)
+    end
+
+    it "has an asset of the site for each language", :aggregate_failures do
+      expect(described_class::EXAMPLE_ASSETS.keys).to match_array(I18n.available_locales)
+      expect(Asset.all_defined_symbols.pluck(:symbol)).to include(*described_class::EXAMPLE_ASSETS.values)
+    end
+
+    it "is kept for each language, whose chart has its own words" do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      stub_const("#{described_class}::EXAMPLE_ASSETS", { en: "SPY", fr: "SPY" })
+      spy.update!(last_synced_at: Time.current)
+
+      labels = %i[en fr].map { |locale| I18n.with_locale(locale) { build_page.chart_data[:datasets].first[:label] } }
+      expect(labels).to eq(["Money invested", "Argent investi"])
+    end
+
+    it "is worked out again another day" do
       allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
       spy.update!(last_synced_at: Time.current)
-      english, french = %i[en fr].map { |locale| I18n.with_locale(locale) { build_page.chart_data[:datasets].first[:label] } }
-      expect([english, french]).to eq(["Money invested", "Argent investi"])
 
       expect { travel_to Time.utc(2026, 12, 24, 1) }
         .to change { build_page.result[:start_date] }.from(Date.new(2026, 9, 23)).to(Date.new(2026, 9, 24))

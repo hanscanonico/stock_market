@@ -64,7 +64,7 @@ RSpec.describe "Arena win rates" do
     it "is translated, and linked from the tests in the same language", :aggregate_failures do
       get "/fr/alpha-arena/win-rate"
       expect(text("h1")).to eq("Gagner plus souvent rapporte-t-il plus\u00a0?".squish)
-      expect(text(".arena-lead")).to include("la simple conservation est battue 0 fois. Sur les 2 autres, elle est battue 2 fois.")
+      expect(text(".arena-lead")).to include("0 font mieux qu'acheter et conserver. Sur les 2 autres, 2 font mieux.")
 
       %w[/fr/alpha-arena/examples /fr/alpha-arena/examples/golden-cross/spy].each do |path|
         get path
@@ -148,7 +148,7 @@ RSpec.describe "Arena win rates" do
     it "is translated", :aggregate_failures do
       get "/fr/alpha-arena/win-rate"
 
-      expect(text(".arena-lead")).to eq("Sur 4 actions américaines, les stratégies rapportent plus que la simple conservation dans " \
+      expect(text(".arena-lead")).to eq("Sur 4 actions américaines, les stratégies rapportent plus qu'acheter et conserver dans " \
                                         "33 % des tests où elles gagnent plus d'une transaction sur deux, et dans 50 % des autres.")
       expect(text("[aria-label='Les résultats selon le taux de réussite']")).to include("Ont perdu de l'argent")
     end

@@ -36,6 +36,12 @@ module SymbolsNames
       names_data_for_symbol(symbol)&.dig(:"name_#{I18n.locale}")
     end
 
+    # What a sentence calls it, with the article that some need: "the CAC 40", "l'or".
+    def name_in_text(symbol)
+      names = names_data_for_symbol(symbol) || {}
+      names[:"in_text_#{I18n.locale}"] || names[:in_text]
+    end
+
     def translated_names
       all_symbols_by_category.values.flatten.index_with { |symbol| translated_name(symbol) }.compact
     end
