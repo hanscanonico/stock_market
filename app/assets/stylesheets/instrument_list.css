@@ -156,6 +156,8 @@ td.asset-table-year > span {
 
   .instrument-list thead .screen-value ~ .asset-table-price data { min-height: calc(2 * var(--small-line)); }
 
+  .instrument-list .screen-value ~ .asset-table-price { white-space: normal; }
+
   .instrument-list .assets-table :is(th, td) {
     padding: var(--space-2) 0 var(--space-2) var(--space-2);
   }
