@@ -1,9 +1,9 @@
-<%# locals: (example:, heading: :h2) %>
+<%# locals: (example:, title: price_alert_example_title(example), heading: :h2, button: "btn-outline btn-sm") %>
 <% price, email = price_alert_example_words(example, example.shown) %>
 <%= form_with url: new_price_alert_path, method: :get, class: "alert-example",
               data: { controller: "price-alert-example", price_alert_example_levels_value: price_alert_example_levels(example) } do %>
   <%= hidden_field_tag :asset_id, example.asset.id, id: nil %>
-  <%= content_tag heading, price_alert_example_title(example), class: "alert-example-title" %>
+  <%= content_tag heading, title, class: "alert-example-title" %>
   <div class="alert-example-chart" style="--down: <%= example.shown.down %>%; --across: <%= example.shown.across %>%" data-price-alert-example-target="chart">
     <p class="alert-example-email" data-price-alert-example-target="email"><%= email %></p>
     <div class="alert-example-plot">
@@ -28,6 +28,6 @@
                         min: example.levels.first.price, max: example.levels.last.price,
                         aria: { valuetext: "#{price}, #{email}" },
                         data: { price_alert_example_target: "slider", action: "price-alert-example#show" } %>
-    <%= button_tag t("price_alerts.example.action"), name: nil, class: "btn btn-outline btn-sm" %>
+    <%= button_tag t("price_alerts.example.action"), name: nil, class: "btn #{button}" %>
   </div>
 <% end %>

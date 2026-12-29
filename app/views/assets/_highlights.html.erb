@@ -1,4 +1,4 @@
-<%# locals: (highlights:) %>
+<%# locals: (highlights:, alert_path:) %>
 <dl class="asset-highlights">
   <% if (tests = highlights.tests) %>
     <div class="asset-highlight">
@@ -17,6 +17,6 @@
   <% end %>
   <div class="asset-highlight">
     <dt><%= t("assets.highlights.alert.label") %></dt>
-    <dd><%= alert_link t("assets.highlights.alert.result"), new_price_alert_path(asset_id: highlights.asset.id) %></dd>
+    <dd><%= alert_link t("assets.highlights.alert.result"), alert_path %></dd>
   </div>
 </dl>

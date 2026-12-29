@@ -7,7 +7,8 @@ module Assets
     DECIMALS = 4
     SMALL_PRICE_DIGITS = 6
 
-    def self.round(price) = price.round(price.abs < 1 ? SMALL_PRICE_DIGITS - price.exponent : DECIMALS)
+    def self.round(price) = price.round(decimals(price))
+    def self.decimals(price) = price.abs < 1 ? SMALL_PRICE_DIGITS - price.exponent : DECIMALS
 
     def cast(value)
       price = super

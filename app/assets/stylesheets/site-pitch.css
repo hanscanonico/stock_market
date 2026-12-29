@@ -21,7 +21,7 @@
 
 .site-main:has(> .site-pitch) + .site-footer,
 .site-pitch + .site-footer { margin-top: 0; }
-.site-pitch .btn { margin-top: var(--space-6); }
+.site-pitch-grid > div > .btn { margin-top: var(--space-6); }
 
 .site-pitch-grid {
   display: grid;
@@ -29,6 +29,15 @@
   gap: var(--space-8) clamp(var(--space-8), 5vw, var(--space-16));
 }
 
+/* Beside the promise and the links under it, between the two on a phone. */
+.site-pitch-example {
+  grid-row: 1 / span 2;
+  grid-column: 2;
+}
+
+.site-pitch-grid:has(> .site-pitch-example) { grid-template-rows: auto 1fr; }
+
 @media (max-width: 48em) {
   .site-pitch-grid { grid-template-columns: minmax(0, 1fr); }
+  .site-pitch-example { grid-area: auto; }
 }

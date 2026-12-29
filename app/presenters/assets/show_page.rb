@@ -150,11 +150,16 @@ module Assets
       @strategy_tests = StrategyTests.for(asset)
     end
 
-    # Nil too for an asset without a price of these days, or whose company is gone.
     def highlights
-      return if asset.retired? || fate_notice || !asset.recently_priced?
+      return unless current?
 
       Highlights.new(asset: asset, returns: newest_price.returns_strip, tests: strategy_tests).then { it if it.any? }
+    end
+
+    def alert_example
+      return @alert_example if defined?(@alert_example)
+
+      @alert_example = (PriceAlerts::Example.on(asset) if current?)
     end
 
     def claude_picks
@@ -207,6 +212,8 @@ module Assets
     def chart_label = chart_name(:label)
 
     private
+
+    def current? = !asset.retired? && fate_notice.nil? && asset.recently_priced?
 
     def newest_price = @newest_price ||= LiveQuotes::InstrumentPrice.build(asset: asset)
 
