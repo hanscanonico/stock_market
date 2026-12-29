@@ -40,6 +40,14 @@ RSpec.describe Arena::Classic do
     expect(classics.map(&:slug)).to all(match(/\A[a-z0-9-]+\z/))
   end
 
+  it "is recognised in what a user wrote again, with or without trading costs", :aggregate_failures do
+    classics.product([false, true]).each do |classic, free|
+      expect(described_class.same_as(classic.strategy_key, classic.full_config.merge("frictionless" => free))).to eq(classic)
+    end
+    expect(described_class.same_as(described_class.find("sixty_forty").strategy_key, mix_config("year", "VTI" => 61, "BND" => 39))).to be_nil
+    expect(described_class.same_as("momentum_5d", {})).to be_nil
+  end
+
   it "is due without a result, once a newer close is stored, and once its percentages change", :aggregate_failures do
     portfolio = described_class.find("sixty_forty")
     vti, = %w[VTI BND].map { |symbol| create(:etf, symbol: symbol, asset_values_count: 2) }

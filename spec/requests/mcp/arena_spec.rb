@@ -29,6 +29,12 @@ RSpec.describe "The Alpha Arena through MCP" do
     end
   end
 
+  it "names the well-known strategy that an agent's rules are" do
+    create(:arena_agent, :private_agent, user: user, strategy_key: "custom_rules", config: Arena::RuleTemplate.find("golden_cross").config)
+
+    expect(ask("list_arena_agents")["agents"].sole).to include("strategy" => "Golden cross")
+  end
+
   context "with three stocks to trade" do
     let(:oversold) do
       { strategy: "custom_rules", settings: { symbols: %w[s0 S1], buy: [{ indicator: "rsi", comparator: "is_below", threshold: 30 }],
@@ -46,7 +52,7 @@ RSpec.describe "The Alpha Arena through MCP" do
 
       expect(created).to include("arena_agent" => "created", "agent" => "Dip buyer", "public" => false, "money" => "fake",
                                  "page" => "http://www.example.com/alpha-arena/dip-buyer")
-      expect(created["does"].join(" ")).to include("S0 and S1", "RSI (14) is below 30", "Price (close) is above SMA (20)", "10")
+      expect(created["does"].join(" ")).to include("S0 and S1", "its 14-day RSI is below 30", "the price is above its 20-day average", "10")
       sign_in user
       get arena_agents_path
       expect(main_text).to include("Dip buyer")
@@ -155,7 +161,7 @@ RSpec.describe "The Alpha Arena through MCP" do
         Arena::Backtest.where(user: user).delete_all
         create(:arena_backtest, user: user, status: status)
 
-        expect(refusal_of("run_backtest", **momentum)).to eq("No backtest was started: You already have a backtest running. Wait for it to finish.")
+        expect(refusal_of("run_backtest", **momentum)).to eq("No backtest was started: You already have a test running. Wait for it to finish.")
         expect(user.arena_backtests.count).to eq(1)
       end
     end

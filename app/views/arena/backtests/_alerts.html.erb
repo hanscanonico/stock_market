@@ -9,8 +9,7 @@
     <% alerts.each do |side, params| %>
       <li>
         <%= t("arena.alerts.#{side}") %>
-        <% condition = alert_condition_summary(ScreenerCriteria.new(params.except("asset_id"))) %>
-        <%= alert_link condition, new_indicator_alert_path(params), class: "btn btn-outline btn-sm" %>
+        <%= alert_link arena_alert_condition(params), new_indicator_alert_path(params), class: "btn btn-outline btn-sm" %>
       </li>
     <% end %>
   </ul>

@@ -56,6 +56,7 @@ RSpec.describe "Arena strategies on one asset" do
                  [a_string_starting_with("Buy Bitcoin when the price breaks above"), ""]])
     expect(chart["datasets"].map { |line| line.values_at("label", "data") })
       .to eq([["Golden cross", [100_000, 112_000]], ["Breakout", [100_000, 102_000]], ["Simply holding", [100_000, 105_000]]])
+    expect(chart["datasets"].last["name"]).to eq("Holding Bitcoin")
   end
 
   it "draws one line for a strategy that finished first and fell the least", :aggregate_failures do

@@ -49,7 +49,8 @@ module Arena
 
     def chart_data
       dates = series(best).map(&:first)
-      held = LineChart.held(holding.name, series(best, :benchmark).to_h.values_at(*dates), symbol: symbol)
+      held = LineChart.held(holding.name, series(best, :benchmark).to_h.values_at(*dates),
+                            asset: Asset.named(symbol).common_name)
       LineChart.payload(dates, [LineChart.line(best.name, series(best).map(&:last)), calmest_line(dates), held].compact)
     end
 

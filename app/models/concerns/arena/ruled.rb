@@ -17,6 +17,12 @@ module Arena
       rulebook&.category || StrategyRegistry.fetch(strategy_key).universe_category
     end
 
+    # A user's own strategy bears the name of the well-known one that it is.
+    def strategy_label
+      known = rulebook ? RuleTemplate.with_rules_of(rulebook) : Classic.same_as(strategy_key, config)
+      known&.name || StrategyRegistry.label_for(strategy_key)
+    end
+
     # What it was tuned with, besides what is part of its recipe.
     def settings = StrategyRegistry.settings_for(strategy_key, config).except(*recipe&.own_numbers)
 

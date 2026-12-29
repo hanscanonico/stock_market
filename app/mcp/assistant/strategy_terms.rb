@@ -133,7 +133,7 @@ module Assistant
              else [Arena::StrategyRegistry.description_for(record.strategy_key)]
              end
       own = recipe.is_a?(Arena::Rulebook) ? rules_of(recipe) : (recipe&.to_config || {})
-      { strategy: Arena::StrategyRegistry.label_for(record.strategy_key), does: does,
+      { strategy: record.strategy_label, does: does,
         settings: Arena::StrategyRegistry.settings_for(record.strategy_key, record.config).merge(own),
         trading_costs: (false if record.config["frictionless"]) }.compact
     end

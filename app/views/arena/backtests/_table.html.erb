@@ -4,12 +4,10 @@
     <thead>
       <tr>
         <th><%= t("arena.backtests.index.strategy") %></th>
-        <th class="hidden-mobile"><%= t("arena.backtests.index.horizon") %></th>
         <th class="hidden-mobile"><%= t("arena.backtests.index.window") %></th>
         <th class="text-right"><%= t("arena.backtests.index.final_value") %></th>
         <th class="text-right hidden-mobile"><%= t("arena.backtests.rounds.return") %></th>
         <th class="text-right"><%= t("arena.backtests.index.benchmark") %></th>
-        <th class="hidden-mobile"><%= t("arena.backtests.index.status") %></th>
       </tr>
     </thead>
     <tbody>
@@ -17,19 +15,16 @@
         <tr class="asset-table-row">
           <td class="arena-backtest-name">
             <%= link_to backtest.name || backtest.strategy_label, arena_backtest_path(backtest) %>
+            <%= arena_backtest_status(backtest) unless backtest.status_succeeded? %>
             <%= arena_costs_badge(backtest) %>
             <% if (line = arena_backtest_line(backtest)) %>
               <span class="block text-xs text-muted"><%= line %></span>
             <% end %>
-            <span class="hidden-desktop block text-xs text-muted mt-1">
-              <%= arena_backtest_window(backtest) %>
-              <% unless backtest.continuous? %>
-                <span class="block"><%= t("arena.backtests.index.horizon") %><%= t("arena.colon") %><%= t("arena.horizons.#{backtest.horizon}") %></span>
-              <% end %>
-              <%= arena_backtest_status(backtest) unless backtest.status_succeeded? %>
-            </span>
+            <% unless backtest.continuous? %>
+              <span class="block text-xs text-muted"><%= t("arena.backtests.index.horizon") %><%= t("arena.colon") %><%= t("arena.horizons.#{backtest.horizon}") %></span>
+            <% end %>
+            <span class="hidden-desktop block text-xs text-muted mt-1"><%= arena_backtest_window(backtest) %></span>
           </td>
-          <td class="hidden-mobile"><%= t("arena.horizons.#{backtest.horizon}") %></td>
           <td class="hidden-mobile text-sm"><%= arena_backtest_window(backtest) %></td>
           <td class="font-mono text-sm text-right">
             <%= arena_money(backtest.final_value) %>
@@ -42,8 +37,10 @@
           <td class="font-mono text-sm text-right hidden-mobile <%= arena_return_class(backtest.total_return_pct&.to_f) %>">
             <%= arena_pct(backtest.total_return_pct) %>
           </td>
-          <td class="font-mono text-sm text-right"><%= arena_pct(backtest.benchmark_return_pct) %></td>
-          <td class="hidden-mobile"><%= arena_backtest_status(backtest) %></td>
+          <td class="font-mono text-sm text-right">
+            <%= arena_pct(backtest.benchmark_return_pct) %>
+            <% if backtest.benchmark_return_pct %><span class="block text-xs text-muted"><%= arena_symbol_name(backtest.benchmark_symbol) %></span><% end %>
+          </td>
         </tr>
       <% end %>
     </tbody>

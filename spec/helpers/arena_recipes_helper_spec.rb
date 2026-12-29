@@ -14,6 +14,11 @@ RSpec.describe ArenaRecipesHelper do
     expect(helper.arena_recipe_summary(mix({ "SPY" => 60, "IEF" => 30 }))).to eq("Holds 60% SPY and 30% IEF")
   end
 
+  it "names an asset as people call it", :aggregate_failures do
+    expect(sentences({ "SPY" => 60, "GC=F" => 40 }).first).to eq("Holds 60% SPY and 40% Gold")
+    expect(I18n.with_locale(:fr) { sentences({ "SPY" => 60, "GC=F" => 40 }).first }.tr("\u00a0", " ")).to eq("Détient SPY (60 %) et Or (40 %)")
+  end
+
   it "says it in French" do
     french = I18n.with_locale(:fr) { sentences({ "SPY" => 60, "IEF" => 32.5 }, "quarter") }
 
@@ -40,6 +45,8 @@ RSpec.describe ArenaRecipesHelper do
       expect(sentences(symbols: %w[SPY], top_n: 1, months: 12, refuge: "BND", rebalance: "year"))
         .to eq(["Holds SPY if it rose over the last 12 months, and BND if it fell", "Chooses again every year, counted from the day it starts"])
       expect(sentences(symbols: %w[SPY], top_n: 1, refuge: "cash").first).to eq("Holds SPY if it rose over the last 6 months, and cash if it fell")
+      expect(sentences(symbols: %w[BTC-USD], top_n: 1, refuge: "GC=F").first).to eq("Holds Bitcoin if it rose over the last 6 months, and Gold if it fell")
+      expect(sentences(symbols: %w[SPY BTC-USD], top_n: 1, refuge: "GC=F").second).to eq("Holds Gold instead if it fell")
     end
 
     it "says it in French", :aggregate_failures do
@@ -65,10 +72,94 @@ RSpec.describe ArenaRecipesHelper do
     expect(helper.arena_schedule_options(Arena::Mix).map(&:last)).to eq(%w[year quarter month never])
   end
 
-  it "says what a user's rules do" do
-    rulebook = build(:arena_backtest, :own_rules).recipe
+  describe "a user's rules" do
+    let(:oversold) { { "indicator_kind" => "rsi", "period" => 14, "comparator" => "is_below", "threshold" => 30 } }
+    let(:cheap) { { "indicator_kind" => "price", "comparator" => "is_below", "compare_kind" => "sma", "compare_period" => 200 } }
 
-    expect(helper.arena_recipe_sentences(rulebook, in_rounds: true)).to eq(helper.arena_rulebook_sentences(rulebook))
-    expect(helper.arena_recipe_summary(rulebook)).to start_with("Stocks. Buys when")
+    def sentences(buy: [oversold], **) = helper.arena_rulebook_sentences(Arena::Rulebook.build({ buy: buy, ** }.deep_stringify_keys))
+    def orders_of(key) = helper.arena_rulebook_sentences(Arena::RuleTemplate.find(key).rulebook)[1, 2]
+
+    it "say what they trade, what makes them buy and sell, and what they take first", :aggregate_failures do
+      rulebook = build(:arena_backtest, :own_rules).recipe
+
+      expect(helper.arena_recipe_sentences(rulebook, in_rounds: true)).to eq(helper.arena_rulebook_sentences(rulebook))
+      expect(helper.arena_recipe_summary(rulebook)).to eq("Stocks. Buys when its 14-day RSI is below 30")
+      expect(sentences).to eq(["Can trade: Everything (stocks, ETFs, indices, crypto, commodities)", "Buys when its 14-day RSI is below 30",
+                               "Sells when that stops being true", "If more match than it can hold, takes those that did best over the past month"])
+      expect(sentences(symbols: %w[KO]).last).to eq("Sells when that stops being true")
+      expect(sentences(symbols: %w[KO MC.PA BTC-USD]).first).to eq("Can trade: Bitcoin, KO, and LVMH")
+    end
+
+    it "say at what loss and gain they sell, next to the default exit or in place of it", :aggregate_failures do
+      default = "Sells when that stops being true"
+      expect(sentences).to include(default).and have_attributes(size: 4)
+      expect(sentences(stop_loss: 7.5)).to include(default, "Sells at the first close 7.5% or more below the price paid")
+      expect(sentences(take_profit: 1000)).to include("Sells at the first close 1,000% or more above the price paid")
+      expect(sentences(take_profit: 20)).not_to include(default)
+      expect(sentences(stop_loss: 10, take_profit: 20))
+        .to include("Sells at the first close at least 10% below or 20% above the price paid")
+    end
+
+    it "say apart that a trailing stop follows the peak" do
+      expect(sentences(stop_loss: 10, trailing_stop: 12.5).last(3).first(2))
+        .to eq(["Sells at the first close 10% or more below the price paid",
+                "Sells at the first close 12.5% or more below its peak, the highest close since it was bought"])
+    end
+
+    it "join several conditions, any of which ends the holding", :aggregate_failures do
+      expect(sentences(buy: [oversold, cheap])[1, 2]).to eq(["Buys when its 14-day RSI is below 30 and the price is below its 200-day average",
+                                                             "Sells when one of these stops being true"])
+      expect(sentences(sell: [oversold, cheap])[2]).to eq("Sells when its 14-day RSI is below 30 or the price is below its 200-day average")
+      I18n.with_locale(:fr) do
+        expect(sentences(buy: [oversold, cheap])[1, 2])
+          .to eq(["Achète quand son RSI à 14 jours est en dessous de 30 et que le prix est en dessous de sa moyenne à 200 jours",
+                  "Vend quand l'une de ces conditions n'est plus vraie"])
+      end
+    end
+
+    it "name in everyday words what the well-known strategies read", :aggregate_failures do
+      expect(orders_of("golden_cross")).to eq(["Buys when its 50-day average is above its 200-day average", "Sells when that stops being true"])
+      expect(orders_of("breakout")).to eq(["Buys when the price is above its upper Bollinger band (20 days)", "Sells when the price is below its 20-day average"])
+      expect(orders_of("macd_crossover")).to eq(["Buys when its MACD crosses above its signal line", "Sells when its MACD is below its signal line"])
+      expect(orders_of("ema_9_21").first).to eq("Buys when its 9-day average (EMA) is above its 21-day average (EMA)")
+      I18n.with_locale(:fr) do
+        expect(orders_of("golden_cross")).to eq(["Achète quand sa moyenne à 50 jours est au-dessus de sa moyenne à 200 jours", "Vend quand ce n'est plus vrai"])
+      end
+    end
+
+    it "keep the usual name of the other indicators", :aggregate_failures do
+      strong = { "indicator_kind" => "adx", "output" => "adx", "period" => 14, "comparator" => "is_above", "threshold" => 25 }
+
+      expect(sentences(buy: [strong])[1]).to eq("Buys when ADX (14) is above 25")
+      expect(I18n.with_locale(:fr) { sentences(buy: [strong])[1] }).to eq("Achète quand ADX (14) est au-dessus de 25")
+    end
+
+    it "call a channel by the days before, unless something else than the price is compared with it", :aggregate_failures do
+      channel = { "compare_kind" => "donchian_channels", "compare_period" => 20, "compare_output" => "upper" }
+      breakout = { "indicator_kind" => "price", "comparator" => "is_above", **channel }
+
+      expect(sentences(buy: [breakout])[1]).to eq("Buys when the price is above its highest price of the 20 days before")
+      expect(I18n.with_locale(:fr) { sentences(buy: [breakout])[1] }).to eq("Achète quand le prix est au-dessus de son plus haut des 20 jours précédents")
+
+      average = breakout.merge("indicator_kind" => "sma", "period" => 50)
+      expect(sentences(buy: [average])[1]).to eq("Buys when its 50-day average is above its highest price of the last 20 days")
+      expect(I18n.with_locale(:fr) { sentences(buy: [average.merge("compare_output" => "middle")])[1] })
+        .to eq("Achète quand sa moyenne à 50 jours est au-dessus de son milieu de fourchette des 20 derniers jours")
+    end
+
+    it "say the same of an alert on one of them", :aggregate_failures do
+      params = { "asset_id" => 1, "indicator_kind" => "sma", "period" => 200, "output" => "value", "comparator" => "crosses_below", "compare_kind" => "price" }
+
+      expect(helper.arena_alert_condition(params)).to eq("The price crosses above its 200-day average")
+      expect(I18n.with_locale(:fr) { helper.arena_alert_condition(params) }).to eq("Le prix passe au-dessus de sa moyenne à 200 jours")
+    end
+
+    it "have a word for every line that a ready-made strategy reads, in both languages" do
+      rules = Arena::RuleTemplate.all.map(&:rulebook).flat_map { |rulebook| rulebook.buy + rulebook.sell }
+      specs = rules.map { Indicators::IndicatorSpec.left(it) } + rules.select { it.threshold.blank? }.map { Indicators::IndicatorSpec.compare(it) }
+      keys = specs.map { |spec| "arena.rulebook.series.#{spec.kind}.#{spec.output.presence || 'value'}" }.uniq
+
+      expect(%i[en fr].product(keys).reject { |locale, key| I18n.exists?(key, locale) }).to be_empty
+    end
   end
 end

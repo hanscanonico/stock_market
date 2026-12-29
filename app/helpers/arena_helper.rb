@@ -36,7 +36,7 @@ module ArenaHelper
   end
 
   def arena_benchmark_note(page, value)
-    [page.benchmark_symbol, arena_pct(value)].join(t("arena.colon")) if value
+    [page.benchmark_name, arena_pct(value)].join(t("arena.colon")) if value
   end
 
   def arena_category_options
@@ -58,25 +58,6 @@ module ArenaHelper
   # 10 and not 10.0; a text that isn't a number comes back as typed.
   def arena_plain_number(value)
     value.is_a?(Float) && value == value.to_i ? value.to_i : value
-  end
-
-  # "Trades stocks. Buys when ... and ..." for the pages that show a user's own strategy.
-  def arena_rulebook_sentences(rulebook)
-    [t("arena.rulebook.trades", universe: arena_rulebook_universe(rulebook)),
-     arena_buy_sentence(rulebook),
-     arena_sell_sentence(rulebook),
-     *arena_limit_sentences(rulebook),
-     (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?)].compact
-  end
-
-  def arena_rulebook_universe(rulebook)
-    return rulebook.symbols.to_sentence if rulebook.symbols.any?
-
-    rulebook.category ? category_display_name(rulebook.category) : t("arena.rulebook.any_category")
-  end
-
-  def arena_buy_sentence(rulebook)
-    t("arena.rulebook.buys", rules: arena_rule_list(rulebook.buy, "and"))
   end
 
   def arena_horizon_links(agents)
@@ -102,24 +83,5 @@ module ArenaHelper
               class: "font-mono font-semibold")
     end
     t("arena.agent.decisions.#{side}_html", assets: safe_join(links, ", "))
-  end
-
-  def arena_sell_sentence(rulebook)
-    return t("arena.rulebook.sells_by_default") if rulebook.sells_by_default?
-
-    t("arena.rulebook.sells", rules: arena_rule_list(rulebook.sell, "or")) if rulebook.sell.any?
-  end
-
-  # One for the limits measured from the price paid, one for the limit measured from the peak.
-  def arena_limit_sentences(rulebook)
-    limits = rulebook.limits.transform_values { |percent| arena_quantity(percent, precision: 2) }
-    [limits.except(:trailing_stop), limits.slice(:trailing_stop)].compact_blank.map do |group|
-      t("arena.rulebook.limits.#{group.keys.join('_and_')}", **group)
-    end
-  end
-
-  def arena_rule_list(rules, word)
-    joiner = " #{t("arena.rulebook.#{word}")} "
-    rules.map { |rule| alert_condition_summary(rule) }.join(joiner)
   end
 end

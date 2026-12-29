@@ -37,6 +37,14 @@ RSpec.describe Arena::MyAgentsPage do
       end
     end
 
+    it "names the well-known strategy that a member wrote again" do
+      %w[VTI BND].each { |symbol| create(:etf, symbol: symbol, asset_values_count: 2) }
+      { "custom_rules" => Arena::RuleTemplate.find("golden_cross"), "fixed_mix" => Arena::Classic.find("sixty_forty") }
+        .each { |key, known| create(:arena_agent, :owned, user: user, strategy_key: key, config: known.config) }
+
+      expect(described_class.build(user: user).rows.pluck(:label)).to contain_exactly("Golden cross", "60/40 portfolio")
+    end
+
     context "with an open round holding a position" do
       it "gives its value and return after its last turn" do
         agent = create(:arena_agent, :owned, user: user, strategy_key: "momentum_5d")

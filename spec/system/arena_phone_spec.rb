@@ -154,7 +154,7 @@ RSpec.describe "Alpha Arena on a phone", :js do
       it "fits the user's tests, their rounds and their trades", :aggregate_failures do
         visit arena_backtests_path
         expect(page).to have_css("tbody tr:last-child .badge, tbody tr:first-child .badge", text: locale ? "En cours" : "Running")
-        expect(page).to have_css("td", text: locale ? /Du 3 mars au 30 avril 2025\s*Manches.: 1 mois/ : /Mar 3 to Apr 30, 2025\s*Rounds: 1 month/)
+        expect(page).to have_css("td", text: locale ? /Manches.: 1 mois\s*Du 3 mars au 30 avril 2025/ : /Rounds: 1 month\s*Mar 3 to Apr 30, 2025/)
         expect(cut_off).to eq([0])
         expect(columns_shown).to eq([[3]])
 
@@ -171,7 +171,7 @@ RSpec.describe "Alpha Arena on a phone", :js do
       it "keeps their headers in step with their rows on a phone and on a wide screen" do
         paths = [arena_backtests_path, arena_backtest_path(backtest, anchor: "rounds"), arena_backtest_round_path(backtest, 1)]
 
-        expect(columns_by_width(paths).map { |tables| tables.map(&:last) }).to eq([[[3], [4], [3]], [[7], [5], [7]]])
+        expect(columns_by_width(paths).map { |tables| tables.map(&:last) }).to eq([[[3], [4], [3]], [[5], [5], [7]]])
       end
     end
 

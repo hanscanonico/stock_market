@@ -17,13 +17,13 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
   it "are named from their result, found at the top of the list, then renamed", :aggregate_failures do
     visit arena_backtests_path
     click_link "Custom rules"
-    expect(page).to have_no_field("Name of this backtest")
+    expect(page).to have_no_field("Name of this test")
     find("summary", text: "Save").click
-    fill_in "Name of this backtest", with: "RSI under 30"
+    fill_in "Name of this test", with: "RSI under 30"
     click_button "Save"
-    expect(page).to have_css("h1", text: "RSI under 30").and have_no_field("Name of this backtest")
+    expect(page).to have_css("h1", text: "RSI under 30").and have_no_field("Name of this test")
 
-    click_link "My backtests"
+    click_link "My tests"
     within(:xpath, "//h2[.='Saved under a name']/following::table[1]") do
       expect(page).to have_css("tbody tr", count: 1)
       click_link "RSI under 30"
@@ -32,7 +32,7 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
     expect(page).to have_css("h1", text: "RSI under 30").and have_no_css("html[data-turbo-preview]")
     find("summary", text: "Rename").click
     click_button "Remove the name"
-    expect(page).to have_css("h1", text: "Custom rules backtest").and have_css("summary", text: "Save")
+    expect(page).to have_css("h1", text: "Custom rules on stocks").and have_css("summary", text: "Save")
   end
 
   it "are compared side by side, then only those left ticked", :aggregate_failures do
@@ -47,7 +47,7 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
 
     %w[First Third].each { |name| uncheck name, exact: false }
     click_button "Compare"
-    expect(page).to have_text("Tick at least two backtests to compare them.").and have_no_checked_field(visible: :all)
+    expect(page).to have_text("Tick at least two tests to compare them.").and have_no_checked_field(visible: :all)
   end
 
   it "keep a name half typed while a check of their numbers goes on, and take it once sent", :aggregate_failures do
@@ -55,14 +55,14 @@ RSpec.describe "Alpha Arena — saved backtests", :js do
     visit arena_backtest_path(backtest)
     expect(page).to have_css("turbo-cable-stream-source[connected]", visible: :all).and have_text("0 of 12 runs done")
     find("summary", text: "Save").click
-    fill_in "Name of this backtest", with: "RSI under"
+    fill_in "Name of this test", with: "RSI under"
 
     check.add(nil, nil, 110_000)
     backtest.broadcast_refresh
     expect(page).to have_text("1 of 12 runs done")
-    find_field("Name of this backtest", with: "RSI under", focused: true).send_keys(" 30")
+    find_field("Name of this test", with: "RSI under", focused: true).send_keys(" 30")
     click_button "Save"
 
-    expect(page).to have_css("h1", text: "RSI under 30").and have_no_field("Name of this backtest")
+    expect(page).to have_css("h1", text: "RSI under 30").and have_no_field("Name of this test")
   end
 end

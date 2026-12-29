@@ -61,7 +61,11 @@ module Arena
     def name = (@backtest.name if owner?)
     def savable? = owner? && status_succeeded?
 
-    def title = I18n.t("arena.backtests.show.title", strategy: strategy_label)
+    # "Golden cross on Apple": rules are told apart by what they trade.
+    def title
+      rulebook ? I18n.t("arena.examples.single.name", name: strategy_label, asset: traded_in_text) : strategy_label
+    end
+
     def heading = name || title
 
     def failed?
@@ -172,14 +176,16 @@ module Arena
       @backtest.benchmark.any?
     end
 
+    def benchmark_name = Asset.named(benchmark_symbol).common_name
+
     def benchmark_label
-      I18n.t("arena.backtests.summary.benchmark", symbol: benchmark_symbol)
+      I18n.t("arena.backtests.summary.benchmark", asset: benchmark_name)
     end
 
     def benchmark_note
       return if benchmark? || benchmark_symbol.blank?
 
-      I18n.t("arena.backtests.summary.no_benchmark", symbol: benchmark_symbol, date: I18n.l(starts_on, format: :long))
+      I18n.t("arena.backtests.summary.no_benchmark", asset: benchmark_name, date: I18n.l(starts_on, format: :long))
     end
 
     def benchmark_final_value
@@ -235,8 +241,15 @@ module Arena
 
     private
 
+    def traded_in_text
+      symbols = rulebook.symbols
+      return Asset.named(symbols.first).name_in_text if symbols.one?
+
+      I18n.t("arena.rulebook.in_text.#{symbols.any? ? 'chosen' : rulebook.category || 'any'}", count: symbols.size)
+    end
+
     def reference_lines
-      [(LineChart.held(benchmark_label, benchmark_points.map(&:last), symbol: benchmark_symbol) if benchmark?),
+      [(LineChart.held(benchmark_label, benchmark_points.map(&:last), asset: benchmark_name) if benchmark?),
        (LineChart.even_split(even_split_label, even_split_points.to_h.values_at(*points.map(&:first))) if even_split?),
        (LineChart.untouched(untouched.values) if untouched)].compact
     end

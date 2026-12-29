@@ -124,7 +124,7 @@ RSpec.describe "Alpha Arena — backtests" do
     perform_enqueued_jobs
     visit current_path
     expect(page).to have_text(/(more|less) than (simply )?holding S2/).and have_no_text("Equal split")
-    expect(user.arena_backtests.last).to have_attributes(benchmark_symbol: "S2", settings: { "top_n" => 1 })
+    expect(user.arena_backtests.last).to have_attributes(benchmark_symbol: "S2", config: a_hash_including("top_n" => 1))
   end
 
   it "tests rules with a stop-loss, a profit target and a trailing stop, which the result states", :aggregate_failures do
@@ -270,7 +270,7 @@ RSpec.describe "Alpha Arena — backtests" do
       aggregate_failures do
         expect(backtest).to have_attributes(horizon: "continuous", display_status: "succeeded")
         expect(backtest.rulebook.buy.map { |rule| [rule.indicator_kind, rule.period] }).to eq([["sma", 13], ["atr", 7]])
-        expect(page).to have_text("Buys when Price")
+        expect(page).to have_text("Buys when the price is above its 13-day average and ATR (7) is above 0")
         expect(page).to have_text(I18n.t("arena.backtests.years.title"))
         expect(page).to have_no_css("#rounds")
       end
