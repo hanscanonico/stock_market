@@ -6,10 +6,13 @@ module SimulationTracking
   COOKIE_NAME = :investment_simulation_count
 
   included do
-    helper_method :simulation_limit_reached?, :remaining_simulations
+    helper_method :simulation_limit_reached?, :remaining_simulations, :simulations_counted?
   end
 
   def simulation_count = simulations_of_the_day.size
+
+  # A visitor hears of the limit once it has started to run.
+  def simulations_counted? = !user_signed_in? && simulation_count.positive?
 
   def simulation_limit_reached?
     !Entitlement.within_limit?(Entitlement.daily_simulation_limit(current_user), simulation_count)

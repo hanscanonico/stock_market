@@ -49,6 +49,22 @@ RSpec.describe SimulationTracking do
     end
   end
 
+  describe "#simulations_counted?" do
+    it "waits for a visitor's first simulation" do
+      get :index
+      expect(controller.simulations_counted?).to be(false)
+    end
+
+    it "is for visitors only", :aggregate_failures do
+      cookies[:investment_simulation_count] = simulations_cookie(1)
+      get :index
+      expect(controller.simulations_counted?).to be(true)
+
+      allow(controller).to receive(:user_signed_in?).and_return(true)
+      expect(controller.simulations_counted?).to be(false)
+    end
+  end
+
   describe "#simulation_limit_reached?" do
     context "when user is anonymous" do
       context "when count is below limit" do

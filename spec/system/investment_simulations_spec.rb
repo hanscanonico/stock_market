@@ -37,7 +37,7 @@ RSpec.describe "Investment simulations" do
       expect(page).to have_css("h2", text: "$200 a month in the S&P 500 (SPY) since September 2026 would be worth $1,200 today.")
       expect(page).to have_text("+$600 (+100.0%) on $600 invested").and have_link("the S&P 500 (SPY)", href: instrument_path(symbol: "SPY"))
       expect(page).to have_text("Waiting each time for a price 10% below the highest so far would have left you with 50.0% less.")
-      expect(page).to have_text("5 simulations left today.")
+      expect(page).to have_no_text("left today").and have_link("How dollar-cost averaging works", href: article_path("dollar-cost-averaging"))
       expect(page).to have_field("Amount", with: "200").and have_field("From", with: "2016-12-23")
 
       fill_in "Amount", with: 100
