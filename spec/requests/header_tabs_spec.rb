@@ -36,8 +36,9 @@ RSpec.describe "The header" do
     end
   end
 
-  it "marks no tab on a visitor's home page" do
+  it "opens a tested idea for a visitor, and marks no tab on their home page", :aggregate_failures do
     get "/"
+    expect(tabs.first["href"]).to eq("/alpha-arena/examples")
     expect(response.parsed_body.css("#navbar-links [aria-current]")).to be_empty
   end
 end

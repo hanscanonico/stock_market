@@ -2,14 +2,35 @@
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url }, t("arena.examples.headline")) %>
 
 <div class="container mt-6">
-  <header class="arena-header mb-6">
-    <h1><%= whole_words(t("arena.examples.headline")) %></h1>
-    <p class="arena-lead">
-      <%= t("arena.examples.lead", stake: arena_money(Arena::Backtest::STAKE)) %>
-      <%= @page.winners_line %>
-    </p>
-  </header>
+  <section class="home-hero-grid mb-8" data-controller="announcer">
+    <header class="arena-header">
+      <p class="visually-hidden" role="status" data-announcer-target="status"></p>
+      <h1><%= whole_words(t("arena.examples.headline")) %></h1>
+      <p class="arena-lead"><%= arena_examples_answer(@page) %></p>
+    </header>
+    <%= render "arena/tested_ideas/idea", idea: @page.idea if @page.idea %>
+    <div>
+      <div class="flex flex-wrap items-center gap-3">
+        <%= link_to t("arena.examples.own_rules"), new_arena_backtest_path, class: "btn btn-primary" %>
+        <%= link_to t("arena.backtests.index.title"), arena_backtests_path if user_signed_in? %>
+      </div>
+      <% unless user_signed_in? %>
+        <p class="mt-3 text-sm text-muted"><%= site_free_plan %></p>
+      <% end %>
+      <h2 class="mt-8"><%= t("arena.examples.method.heading") %></h2>
+      <ul class="site-steps">
+        <% arena_test_method.each do |rule| %>
+          <li><%= rule %></li>
+        <% end %>
+      </ul>
+    </div>
+  </section>
 
+  <h2><%= t("arena.examples.list_heading") %></h2>
+  <p>
+    <%= @page.winners_line %>
+    <%= t("arena.examples.list_helped") if @page.list_helped? %>
+  </p>
   <% if @page.examples.any? %>
     <div class="assets-table-container arena-compact">
       <table class="assets-table">

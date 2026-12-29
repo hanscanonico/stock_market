@@ -100,6 +100,46 @@ RSpec.describe "Arena::Examples" do
     end
   end
 
+  describe "the page of them all" do
+    def lead(path = nil)
+      get "#{path}/alpha-arena/examples"
+      response.parsed_body.at_css(".arena-lead").text.tr("\u00a0\u202f", " ")
+    end
+
+    it "answers its question with the tests on all the stocks, in both languages", :aggregate_failures do
+      templates = %w[dip_in_uptrend golden_cross].map { |key| Arena::RuleTemplate.find(key) }
+      allow(Arena::RuleTemplate).to receive(:all).and_return(templates)
+      allow(Arena::StockResult).to receive(:stocks).and_return(Asset.where(id: create(:stock)))
+      templates.zip([250_000, 150_000]) { |template, made| create(:arena_stock_result, example_key: template.key, final_value: made) }
+
+      expect(lead).to eq("Often. On 1 US stocks over ten years, 2 well-known strategies made more than simply holding in 50% of the 2 tests.")
+      expect(lead("/fr")).to start_with("Elles font souvent mieux. Sur 1 actions américaines")
+    end
+
+    it "says how its tests are made until those have run" do
+      expect(lead("/fr")).to start_with("Chaque stratégie est partie de 100 000 $")
+    end
+
+    it "shows a visitor what is free, and a member the tests they have run", :aggregate_failures do
+      visitor, member = [nil, create(:user)].map do |user|
+        sign_in user if user
+        get "/alpha-arena/examples"
+        main_text
+      end
+
+      expect([visitor, member]).to all(include("Write your own rules"))
+      expect([visitor, member].map { |text| [text.include?("Free: 10 tests a day"), text.include?("My backtests")] })
+        .to eq([[true, false], [false, true]])
+    end
+
+    it "says why strategies with a whole list to choose from do better than on one stock" do
+      Arena::Backtest.examples.first.update!(even_split: [["2025-03-03", 100_000.0], ["2025-04-30", 108_000.0]])
+      get "/alpha-arena/examples"
+
+      expect(main_text).to include("an equal split over the whole list beat the S&P 500 too")
+    end
+  end
+
   it "reads the asset from the address only" do
     get "/alpha-arena/examples/golden-cross?asset=btc-usd"
 

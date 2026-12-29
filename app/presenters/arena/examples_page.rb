@@ -23,6 +23,11 @@ module Arena
 
     def studies = @studies ||= Studies.pages(singles)
 
+    # The same strategies on every US stock; nil until that study has run.
+    def on_stocks = studies["buy-and-hold"]
+
+    def idea = @idea ||= TestedIdea.build
+
     def seo_description
       return I18n.t("arena.examples.seo.description") unless singles.many?
 
@@ -33,10 +38,16 @@ module Arena
       return I18n.t("arena.examples.none_yet") if examples.empty?
       return if examples.one?
 
-      winners = examples.count(&:beat_holding?)
-      return I18n.t("arena.examples.all_won", total: winners) if winners == examples.size
+      return I18n.t("arena.examples.all_won", total: winners.size) if winners.size == examples.size
 
-      I18n.t("arena.examples.winners", count: winners, total: examples.size)
+      I18n.t("arena.examples.winners", count: winners.size, total: examples.size)
     end
+
+    # The stocks that the winners chose from did better than holding all by themselves.
+    def list_helped? = winners.any? && winners.all?(&:list_helped?)
+
+    private
+
+    def winners = @winners ||= examples.select(&:beat_holding?)
   end
 end
