@@ -5,21 +5,23 @@ module Investments
   class LiveSimulation
     include SimulationFigures
 
-    Holding = Data.define(:symbol, :invested, :shares, :purchases, :started_on, :splits) do
+    Holding = Data.define(:symbol, :invested, :shares, :purchases, :started_on, :splits, :waiting) do
       def figures_at(price)
         { **Position.new(invested: invested.to_d, shares: shares.to_d, price: price).figures,
-          investment_count: purchases, start_date: Date.iso8601(started_on) }
+          investment_count: purchases, start_date: Date.iso8601(started_on),
+          waiting: (WaitingPlanService::Holding.new(*waiting.map(&:to_d)) if waiting) }
       end
     end
 
-    def self.verifier = Rails.application.message_verifier("simulation_holdings")
+    def self.verifier = Rails.application.message_verifier("simulated_holdings")
 
     # As floats, the numbers could round a cent away from the page's.
     def self.sign(page)
       holdings = page.sides.map do |side|
-        position, purchases, started_on = side.result.values_at(:position, :investment_count, :start_date)
-        [side.asset.symbol, position.invested.to_s, position.shares.to_s, purchases, started_on.iso8601,
-         side.asset.asset_values.splits.count]
+        position, waiting = side.result.values_at(:position, :waiting)
+        [side.asset.symbol, position.invested.to_s, position.shares.to_s, side.result[:investment_count],
+         side.result[:start_date].iso8601, side.asset.asset_values.splits.count,
+         ([waiting.shares, waiting.cash].map(&:to_s) if waiting)]
       end
       verifier.generate([page.amount.to_s, page.frequency, holdings])
     end

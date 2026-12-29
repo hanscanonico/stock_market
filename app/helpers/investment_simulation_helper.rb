@@ -31,6 +31,16 @@ module InvestmentSimulationHelper
     t("investment_simulations.outcome.gain_html", **%i[gain return invested].index_with { simulation_figure(it, side) })
   end
 
+  # "Waiting each time for a price 10% below the highest so far would have left you with 2.1% less."
+  def simulation_waiting(sim)
+    change = sim.waiting_change&.round(1) or return
+    key = { -1 => "less", 0 => "same", 1 => "more" }[change <=> 0]
+    t("investment_simulations.waiting.#{key}", fall: waiting_plan_fall,
+                                               change: article_percent(change.abs, signed: false))
+  end
+
+  def waiting_plan_fall = article_percent(Investments::WaitingPlanService::FALL_PERCENT, precision: 0, signed: false)
+
   # Each row's title, then its figure for every asset. One asset alone has its outcome above the chart.
   def simulation_rows(sim)
     rows = [*(OUTCOME_ROWS if sim.compared?), *DETAIL_ROWS]
@@ -42,7 +52,8 @@ module InvestmentSimulationHelper
   # What the figures don't say by themselves.
   def simulation_notes(sim)
     indexes = sim.sides.map(&:asset).select(&:leaves_out_dividends?).map(&:common_name)
-    [(t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
+    [(t("investment_simulations.notes.waiting") if sim.waiting_change),
+     (t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
      (t("investment_simulations.notes.futures") if sim.futures?),
      (t("investment_simulations.notes.index", count: indexes.size, names: indexes.to_sentence) if indexes.any?)].compact
   end

@@ -12,7 +12,8 @@ module Investments
 
     # +current_price+ values a simulation that runs up to today, in place of its last close. +bars+ are those up to
     # the end date, oldest first, from a caller that has them.
-    def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly, current_price: nil, bars: nil)
+    def initialize(asset:, amount:, start_date:, end_date: nil, frequency: :monthly, current_price: nil, bars: nil,
+                   with_waiting: false)
       @asset = asset
       @amount = amount.to_f
       @start_date = start_date
@@ -20,6 +21,7 @@ module Investments
       @frequency = frequency.to_sym
       @current_price = current_price
       @bars = bars
+      @with_waiting = with_waiting
     end
 
     def call
@@ -32,6 +34,7 @@ module Investments
         end_date: @end_date,
         frequency: @frequency,
         investment_count: investment_count,
+        waiting: (waiting if @with_waiting),
         chart_data: chart_data
       }
     end
@@ -110,6 +113,11 @@ module Investments
 
     def position
       @position ||= Position.new(invested: total_invested, shares: shares_held, price: final_price)
+    end
+
+    # Nil for a single purchase, which is no plan.
+    def waiting
+      WaitingPlanService.call(bars: bars, dates: purchases.map(&:date), amount: @amount) if purchases.many?
     end
 
     def chart_data

@@ -61,7 +61,12 @@ RSpec.describe "An investment simulation through MCP" do
 
     expect(ask(**plan, compare_with: "LATE")).to include("results" => [a_hash_including("symbol" => "AAPL")], "note" => a_string_including("no prices of LATE"))
     expect(ask(**plan, compare_with: "AAPL")["note"]).to include("different from the first")
-    expect(ask(**plan)).not_to have_key("note")
+    expect(ask(**plan)["note"]).not_to match(/no prices|different from/)
+  end
+
+  it "says what waiting for a fall would have changed" do
+    expect(ask(**plan)["note"]).to eq("Waiting each time for a price 10% below the highest so far would have left you with 25.0% less. " \
+                                      "The money that waits earns no interest here, and only closing prices count.")
   end
 
   it "passes on what the page says of the figures", :aggregate_failures do

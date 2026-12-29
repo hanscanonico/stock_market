@@ -38,8 +38,10 @@ RSpec.describe "A simulation at the current price" do
     response.parsed_body.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").text.squish] }
   end
 
-  def worth(value, gain, price)
-    { "simulation_outcome" => "$100 a month in AAPL since October 2026 would be worth #{value} today. #{gain} on $300 invested",
+  # No close is 10% under a higher one: the $300 would have waited all along.
+  def worth(value, gain, price, waiting = "40.0% less")
+    { "simulation_outcome" => "$100 a month in AAPL since October 2026 would be worth #{value} today. #{gain} on $300 invested " \
+                              "Waiting each time for a price 10% below the highest so far would have left you with #{waiting}.",
       "simulation_figures" => "Purchases 3 Quantity held 2.5 Average price paid $120.00 Price today #{price}" }
   end
 
@@ -47,10 +49,10 @@ RSpec.describe "A simulation at the current price" do
     it "ends at the current price, then follows it, #{end_date ? 'with today as its end' : 'without an end'}", :aggregate_failures do
       publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
       simulate(end_date: end_date)
-      expect(on_the_page).to eq(worth("$550", "+$250 (+83.3%)", "$220.00 Live"))
+      expect(on_the_page).to eq(worth("$550", "+$250 (+83.3%)", "$220.00 Live", "45.5% less"))
 
       publish(live_quote("AAPL", price: 100.0, previous_close: 200.0, at: 1.second.from_now))
-      expect(update(followed)).to eq(worth("$250", "−$50 (−16.7%)", "$100.00 Live"))
+      expect(update(followed)).to eq(worth("$250", "−$50 (−16.7%)", "$100.00 Live", "20.0% more"))
       expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     end
   end
@@ -159,7 +161,7 @@ RSpec.describe "A simulation at the current price" do
       simulate
       store(close: 220)
 
-      expect(update(followed)).to eq(worth("$550", "+$250 (+83.3%)", "$220.00 Close Dec 23"))
+      expect(update(followed)).to eq(worth("$550", "+$250 (+83.3%)", "$220.00 Close Dec 23", "45.5% less"))
     end
 
     it "stops after a split, as a share is no longer what it was", :aggregate_failures do
@@ -192,8 +194,10 @@ RSpec.describe "A simulation at the current price" do
   it "answers for nothing but the pages' own holdings", :aggregate_failures do
     simulate
     forged = followed.sub(/holdings=./, "holdings=x")
+    before_waiting = Rails.application.message_verifier("simulation_holdings")
+                          .generate(["100.0", "monthly", [["AAPL", "300.0", "2.5", 3, "2026-10-01", 0]]])
 
-    [forged, live_simulation_path(holdings: "nope"), "/live-simulation?holdings[]=1"].each do |url|
+    [forged, *["nope", before_waiting].map { live_simulation_path(holdings: it) }, "/live-simulation?holdings[]=1"].each do |url|
       expect(update(url)).to be_empty
     end
   end

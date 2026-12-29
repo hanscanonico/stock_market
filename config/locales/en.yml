@@ -708,8 +708,10 @@ en:
 
   homepage:
     plan:
-      title: "What if you just bought every month?"
-      answer_html: "%{amount} a month in the S&P 500 since %{start} would be worth <strong>%{value}</strong> today, for %{invested} paid in. Dividends included, before fees and taxes."
+      title: "What if you had waited for a dip?"
+      answer_html: "%{amount} a month in the S&P 500 since %{start} would be worth <strong>%{value}</strong> today, for %{invested} paid in."
+      waiting_html: "Waiting each time for a price %{fall} below the highest so far would have given <strong>%{value}</strong>."
+      terms: "Dividends included, before fees and taxes, and without interest on the money that waits."
       months: "Month by month"
       worth: "What it is worth"
       paid: "What you paid in"

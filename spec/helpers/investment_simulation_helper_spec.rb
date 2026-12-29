@@ -107,12 +107,32 @@ RSpec.describe InvestmentSimulationHelper do
     let(:dax) { trade(create(:index, symbol: "^GDAXI", name: "DAX 40", currency: "EUR"), 100.0, 100.0, 100.0) }
 
     it "names the indexes that leave dividends out, and only them", :aggregate_failures do
-      expect(helper.simulation_notes(simulate(sp500)))
+      expect(helper.simulation_notes(simulate(sp500, frequency: "once")))
         .to eq(["S&P 500: dividends are left out, as in the index itself, so its amounts are lower than those of a fund that reinvests them."])
       expect(helper.simulation_notes(simulate(cac40, sp500)).last)
         .to eq("CAC 40 and S&P 500: dividends are left out, as in the indexes themselves, so their amounts are lower than those of funds that reinvest them.")
       expect(helper.simulation_notes(simulate(cac40, dax)).sole).to start_with("CAC 40: dividends are left out, as in the index itself")
-      expect(helper.simulation_notes(simulate(stock))).to be_empty
+      expect(helper.simulation_notes(simulate(stock, frequency: "once"))).to be_empty
+    end
+
+    it "says how the payments that wait are counted, for a plan" do
+      expect(helper.simulation_notes(simulate(stock)))
+        .to eq(["The money that waits earns no interest here, and only closing prices count."])
+    end
+  end
+
+  describe "#simulation_waiting" do
+    def told(change) = helper.simulation_waiting(instance_double(Investments::SimulationPage, waiting_change: change))
+
+    it "says what waiting for a fall would have changed", :aggregate_failures do
+      waiting = "Waiting each time for a price 10% below the highest so far would have"
+
+      expect(told(-2.46)).to eq("#{waiting} left you with 2.5% less.")
+      expect(told(18.92)).to eq("#{waiting} left you with 18.9% more.")
+      expect([told(-0.04), told(0.04)]).to all(eq("#{waiting} made almost no difference."))
+      expect(I18n.with_locale(:fr) { text(told(-2.46)) })
+        .to eq("Attendre à chaque fois un prix 10 % sous le plus haut atteint vous aurait laissé 2,5 % de moins.")
+      expect(told(nil)).to be_nil
     end
   end
 

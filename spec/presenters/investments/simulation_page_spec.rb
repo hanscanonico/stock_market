@@ -40,6 +40,7 @@ RSpec.describe Investments::SimulationPage do
                                     opens_at: 1.hour.ago, closes_at: 1.hour.from_now, fetched_at: Time.current, points: [], drawn_at: Time.current)
       LiveQuotes::Board.write([quote], asked: ["SPY"])
       expect(build_page.result).to include(final_value: 900.0, gain_loss_percent: 50.0, final_price: 150.0)
+      expect(build_page.waiting_change).to be_within(0.001).of(((600 / 900r) - 1) * 100)
       expect(Investments::SimulationCalculatorService).to have_received(:call).once
     end
 
@@ -98,6 +99,35 @@ RSpec.describe Investments::SimulationPage do
 
     expect(same.map { |params| build_page(**params).fingerprint }).to all(eq(build_page(**asked).fingerprint))
     expect([asked, *others].map { |params| build_page(**params).fingerprint }.uniq.size).to eq(8)
+  end
+
+  describe "#waiting_change" do
+    let(:plan) { { amount: "90", start_date: "2026-01-02", end_date: "2026-04-02", frequency: "monthly" } }
+
+    before do
+      closes = { Date.new(2026, 1, 2) => 100, Date.new(2026, 2, 2) => 200, Date.new(2026, 3, 2) => 180, Date.new(2026, 4, 2) => 200 }
+      %w[AAPL MSFT].each { |symbol| seed_asset_values(create(:stock, symbol: symbol), closes.keys) { |date, _| { close: closes[date] } } }
+    end
+
+    def change_of(**params) = build_page(asset_symbol: "AAPL", **plan, **params).waiting_change
+
+    it "compares the plan with the same payments, all put in at the fall" do
+      bought_monthly = (0.9 + 0.45 + 0.5) * 200
+
+      expect(change_of).to be_within(0.001).of(((1.5 * 200 / bought_monthly) - 1) * 100)
+    end
+
+    it "has nothing to compare with a plan worth nothing" do
+      seed_asset_values(Asset.find_by_symbol("AAPL"), [Date.new(2026, 4, 3)]) { { close: 0 } }
+
+      expect(change_of(end_date: "2026-04-03")).to be_nil
+    end
+
+    it "is only for one asset bought several times", :aggregate_failures do
+      expect(change_of(comparison_asset_symbol: "MSFT")).to be_nil
+      expect(change_of(frequency: "once")).to be_nil
+      expect(change_of(end_date: "2026-01-20")).to be_nil
+    end
   end
 
   describe "#error" do
