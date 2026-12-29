@@ -19,6 +19,10 @@
                     aria: { label: t("indicator_picker.remove"), describedby: indicator_id(config, :name) } %>
     </div>
   </div>
+  <p class="indicator-meaning">
+    <%= t("#{config.i18n_namespace}.summary") %>
+    <%= link_to_article config.guide, t("indicator_picker.guide"), aria: { describedby: indicator_id(config, :name) } if config.guide %>
+  </p>
   <% if config.paned? %>
     <div class="indicator-plot" data-paned-indicator-chart-target="plot">
       <canvas data-paned-indicator-chart-target="canvas"></canvas>

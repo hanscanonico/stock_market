@@ -90,6 +90,13 @@ RSpec.describe "Indicator registry contract" do
     expect(IndicatorConfig::REGISTRY.size).to eq(48)
   end
 
+  it "says what each one shows, in both languages, and points only at guides that exist", :aggregate_failures do
+    summaries = IndicatorConfig::REGISTRY.values.map { |config| "#{config.i18n_namespace}.summary" }
+
+    expect(%i[en fr].product(summaries).reject { |locale, key| I18n.exists?(key, locale) }).to be_empty
+    expect(IndicatorConfig::REGISTRY.values.filter_map(&:guide) - Article.all.map(&:id)).to be_empty
+  end
+
   IndicatorConfig::REGISTRY.each_value.reject(&:period_free?).each do |config|
     it "colours every period #{config.kind} offers, and no other" do
       expect(config.palette.keys).to match_array(config.periods)

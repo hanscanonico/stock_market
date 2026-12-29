@@ -10,6 +10,7 @@ IndicatorConfig = Struct.new(
   :paned,
   :pane,
   :group,
+  :guide,
   :params,
   :calculator,
   :outputs,
@@ -131,8 +132,12 @@ IndicatorConfig = Struct.new(
 end
 
 class << IndicatorConfig
-  def grouped_configs
-    IndicatorConfig::REGISTRY.values.group_by(&:group)
+  # What a newcomer can begin with comes first, apart from its group.
+  STARTERS = %i[sma rsi macd bollinger_bands].freeze
+
+  def grouped(configs = IndicatorConfig::REGISTRY.values)
+    starters, others = configs.partition { |config| STARTERS.include?(config.kind) }
+    { starters: starters, **others.group_by(&:group) }.compact_blank
   end
 
   # warmup_extra values that depend on resolved params can't be expressed in
@@ -150,7 +155,7 @@ class << IndicatorConfig
   end
 
   VERBATIM_KEYS = %w[
-    abbr fixed_period full_window warmup_periods default_period periods paned pane day_so_far day_before
+    abbr guide fixed_period full_window warmup_periods default_period periods paned pane day_so_far day_before
   ].freeze
 
   def build_config(kind, attrs)

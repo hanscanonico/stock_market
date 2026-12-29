@@ -23,8 +23,8 @@ RSpec.describe "Searching the indicator picker", :js do
     visit "/fr/instruments/AAPL"
     click_button I18n.t("indicator_picker.add_indicator", locale: :fr)
 
-    { "ecart" => "Écart-Type", "Écart" => "Écart-Type", "ponderee" => "Moyenne Mobile Pondérée (WMA)",
-      "ligne d’accu" => "Ligne d'Accumulation/Distribution (ADL)" }.each do |typed, name|
+    { "ecart" => "Écart-type", "Écart" => "Écart-type", "ponderee" => "Moyenne mobile pondérée (WMA)",
+      "ligne d’accu" => "Ligne d'accumulation/distribution (ADL)" }.each do |typed, name|
       find("dialog[open]").find_field(type: "search").fill_in(with: typed)
       expect(page).to have_css(".indicator-picker-row", count: 1, text: name)
     end

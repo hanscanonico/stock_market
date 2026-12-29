@@ -17,6 +17,7 @@ sma:
     100: rgb(255, 99, 132)
     200: rgb(54, 162, 235)
   group: trend
+  guide: moving-averages-sma-vs-ema
 ema:
   abbr: EMA
   calculator: Indicators::EmaCalculatorService
@@ -36,6 +37,7 @@ ema:
     200: rgb(120, 53, 15)
   warmup_periods: 2.5
   group: trend
+  guide: moving-averages-sma-vs-ema
 rsi:
   abbr: RSI
   calculator: Indicators::RsiCalculatorService
@@ -68,6 +70,7 @@ rsi:
     - 70
     - 100
   group: momentum
+  guide: rsi-indicator
 macd:
   abbr: MACD
   calculator: Indicators::MacdCalculatorService
@@ -98,6 +101,7 @@ macd:
     type: bar
     zeroLine: true
   group: momentum
+  guide: macd-indicator
 bollinger_bands:
   abbr: BB
   calculator: Indicators::BollingerBandsCalculatorService
@@ -125,6 +129,7 @@ bollinger_bands:
     20: rgb(245, 158, 11)
     50: rgb(139, 92, 246)
   group: volatility
+  guide: bollinger-bands
 stochastic:
   abbr: Stoch
   day_so_far: range
@@ -164,6 +169,7 @@ stochastic:
     - 80
     - 100
   group: momentum
+  guide: stochastic-oscillator
 atr:
   abbr: ATR
   calculator: Indicators::AtrCalculatorService
@@ -183,6 +189,7 @@ atr:
   warmup_periods: 5
   paned: true
   group: volatility
+  guide: average-true-range-atr
 adx:
   abbr: ADX
   day_so_far: range
@@ -214,6 +221,7 @@ adx:
   warmup_periods: 7
   paned: true
   group: trend
+  guide: adx-indicator
 parabolic_sar:
   abbr: PSAR
   day_so_far: range
@@ -262,6 +270,7 @@ ichimoku:
   - chikou
   paned: false
   group: trend
+  guide: ichimoku-cloud
   params:
     tenkan: 9
     kijun: 26
@@ -303,6 +312,7 @@ obv:
   full_window: true
   paned: true
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 mfi:
   abbr: MFI
   calculator: Indicators::MfiCalculatorService
@@ -332,6 +342,7 @@ mfi:
     - 80
     - 100
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 williams_r:
   abbr: "%R"
   day_so_far: range
@@ -375,6 +386,7 @@ vwap:
   full_window: true
   paned: false
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 keltner_channels:
   abbr: KC
   calculator: Indicators::KeltnerChannelsCalculatorService
@@ -396,6 +408,7 @@ keltner_channels:
     style: { borderDash: [4, 4] }
   paned: false
   group: volatility
+  guide: bollinger-bands
   params:
     ema_period: 20
     atr_period: 10
@@ -437,6 +450,7 @@ aroon:
     - 75
     - 100
   group: trend
+  guide: adx-indicator
 stochastic_rsi:
   abbr: StochRSI
   calculator: Indicators::StochasticRsiCalculatorService
@@ -474,6 +488,7 @@ stochastic_rsi:
     - 80
     - 100
   group: momentum
+  guide: stochastic-oscillator
 supertrend:
   abbr: Supertrend
   day_so_far: range
@@ -485,6 +500,7 @@ supertrend:
     style: { borderWidth: 2 }
   paned: false
   group: trend
+  guide: average-true-range-atr
   params:
     atr_period: 10
     multiplier: 3.0
@@ -543,6 +559,7 @@ cmf:
     - 0.5
     - 1
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 roc:
   abbr: ROC
   calculator: Indicators::RocCalculatorService
@@ -596,6 +613,7 @@ wma:
     100: rgb(249, 115, 22)
     200: rgb(16, 185, 129)
   group: moving_average
+  guide: moving-averages-sma-vs-ema
 hma:
   abbr: HMA
   calculator: Indicators::HmaCalculatorService
@@ -615,6 +633,7 @@ hma:
     200: rgb(99, 102, 241)
   warmup_extra: 15
   group: moving_average
+  guide: moving-averages-sma-vs-ema
 dema:
   abbr: DEMA
   calculator: Indicators::DemaCalculatorService
@@ -634,6 +653,7 @@ dema:
     200: rgb(14, 165, 233)
   warmup_periods: 4
   group: moving_average
+  guide: moving-averages-sma-vs-ema
 tema:
   abbr: TEMA
   calculator: Indicators::TemaCalculatorService
@@ -653,6 +673,7 @@ tema:
     200: rgb(244, 63, 94)
   warmup_periods: 4
   group: moving_average
+  guide: moving-averages-sma-vs-ema
 trix:
   abbr: TRIX
   calculator: Indicators::TrixCalculatorService
@@ -703,6 +724,7 @@ ppo:
     type: bar
     zeroLine: true
   group: momentum
+  guide: macd-indicator
 dpo:
   abbr: DPO
   calculator: Indicators::DpoCalculatorService
@@ -792,6 +814,7 @@ adl:
   full_window: true
   paned: true
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 force_index:
   abbr: FI
   calculator: Indicators::ForceIndexCalculatorService
@@ -809,6 +832,7 @@ force_index:
   warmup_periods: 3
   paned: true
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 mass_index:
   abbr: MI
   calculator: Indicators::MassIndexCalculatorService
@@ -847,6 +871,7 @@ vortex:
   warmup_extra: 56
   paned: true
   group: trend
+  guide: adx-indicator
 klinger:
   abbr: KVO
   calculator: Indicators::KlingerCalculatorService
@@ -864,6 +889,7 @@ klinger:
   warmup_extra: 280
   paned: true
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 standard_deviation:
   abbr: StdDev
   calculator: Indicators::StandardDeviationCalculatorService
@@ -925,6 +951,7 @@ heikin_ashi:
   warmup_extra: 20
   paned: false
   group: price_representation
+  guide: how-to-read-stock-charts
 pivot_points:
   abbr: PP
   calculator: Indicators::PivotPointsCalculatorService
@@ -989,6 +1016,7 @@ kama:
   # In a sideways market the starting value fades by only 0.4% a day, whatever the period.
   warmup_extra: 100
   group: moving_average
+  guide: moving-averages-sma-vs-ema
 chande_momentum_oscillator:
   abbr: CMO
   calculator: Indicators::ChandeMomentumOscillatorCalculatorService
@@ -1035,6 +1063,7 @@ chaikin_oscillator:
   warmup_extra: 45
   paned: true
   group: volume
+  guide: volume-indicators-obv-mfi-cmf
 elder_ray:
   abbr: Elder Ray
   calculator: Indicators::ElderRayCalculatorService
