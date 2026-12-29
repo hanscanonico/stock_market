@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
 module Arena
-  # Part of the home page: one tested idea, at the address of the page that tells the whole test.
+  # Part of the home page and of the guides: one tested idea, at the address of the page that tells the whole test.
   class TestedIdeasController < ApplicationController
     def show
-      idea = TestedIdea.find_by_path(slug: params.expect(:slug), asset: params.expect(:asset))
+      slug, asset = params.expect(:slug, :asset)
+      idea = TestedIdea.find_by_path(slug: slug, asset: asset, frame: request.headers["Turbo-Frame"])
       raise ActiveRecord::RecordNotFound unless idea
 
       render partial: "idea", formats: :html, locals: { idea: idea }

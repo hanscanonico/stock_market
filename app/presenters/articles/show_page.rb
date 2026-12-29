@@ -34,10 +34,6 @@ module Articles
       @instruments ||= Asset.in_symbol_order(article.instrument_symbols)
     end
 
-    def tested_strategies
-      @tested_strategies ||= Arena::RuleTemplate.explained_by(article).filter_map(&:example)
-    end
-
     def article_schema
       {
         "@context" => "https://schema.org",

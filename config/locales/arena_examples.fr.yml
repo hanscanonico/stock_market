@@ -37,7 +37,6 @@ fr:
         heading: "Les autres stratégies testées"
         on_asset: "Les autres stratégies sur %{asset}"
       guide: "Le guide qui l'explique :"
-      in_article: "Testées sur de vrais prix"
       table:
         strategy: "Stratégie"
         held: "Conserver donnait"

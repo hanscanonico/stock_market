@@ -12,6 +12,9 @@ module Arena
                      "holding_worst_drop_pct" => :holding_max_drawdown_pct,
                      "holding_final_amount" => :holding_value }.freeze
 
+    # The share that beat_holding? is true of.
+    BEAT_PCT = Arel.sql("AVG((ROUND(final_value) > ROUND(holding_value))::int) * 100")
+
     # With the values of their chart, which rows stored by an older version lack.
     scope :drawn, -> { where.not(month_end_values: []) }
 

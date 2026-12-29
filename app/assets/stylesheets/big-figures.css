@@ -6,6 +6,14 @@
   margin: var(--space-4) 0 0;
 }
 
+/* Side by side, the amounts keep one height even if a name takes two lines. --lines: the most rows of a figure. */
+.big-figures > div {
+  display: grid;
+  grid-row: span var(--lines, 3);
+  grid-template-rows: subgrid;
+  row-gap: 0;
+}
+
 .big-figures :is(dt, dd) {
   margin: 0;
   color: var(--ink-muted);

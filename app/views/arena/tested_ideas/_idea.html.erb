@@ -1,8 +1,10 @@
 <%# locals: (idea:) %>
-<%= turbo_frame_tag Arena::TestedIdea::FRAME, class: "choice-card tested-idea",
-                                              data: { controller: "keep-focus", action: "turbo:before-frame-render->keep-focus#keep" } do %>
-  <h2 class="choice-card-title"><%= t("homepage.tested_idea.title") %></h2>
-  <%= render "arena/tested_ideas/choices", kind: "idea", choices: tested_idea_names(idea), chosen: idea.example %>
+<%= turbo_frame_tag idea.frame, class: "choice-card tested-idea",
+                                data: { controller: "keep-focus", action: "turbo:before-frame-render->keep-focus#keep" } do %>
+  <h2 class="choice-card-title" id="tested_idea_title"><%= tested_idea_title(idea) %></h2>
+  <% if idea.templates.many? %>
+    <%= render "arena/tested_ideas/choices", kind: "idea", choices: tested_idea_names(idea), chosen: idea.example %>
+  <% end %>
   <div class="tested-idea-assets">
     <%= render "arena/tested_ideas/choices", kind: "asset", choices: tested_asset_names(idea), chosen: idea.example %>
     <% if idea.stocks_count.positive? %>
@@ -24,6 +26,9 @@
     <% end %>
   </dl>
   <%= render "shared/growth_chart", chart: idea.chart, currency: "USD", **tested_idea_chart_words(idea) %>
+  <% if idea.in_guide? && idea.on_stocks %>
+    <p class="tested-idea-stocks"><%= tested_idea_on_stocks(idea) %></p>
+  <% end %>
   <details class="tested-idea-exact">
     <summary><%= t("homepage.tested_idea.exact") %></summary>
     <ul role="list">

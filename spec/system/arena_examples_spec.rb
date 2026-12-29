@@ -191,20 +191,6 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_link("The price crosses above its 200-day average Pro", href: new_subscription_path)
   end
 
-  it "is linked from the guide that explains the strategy" do
-    create(:arena_backtest, :example, example_key: "crypto_trend")
-    create(:arena_backtest, :example, example_key: "macd_crossover")
-    visit article_path(Article.find("macd-indicator").slug)
-    expect(page).to have_link("Crypto trend: the strategy, tested").and have_link("MACD crossover: the strategy, tested")
-
-    visit article_path(Article.find("golden-cross-death-cross").slug(:fr), locale: :fr)
-
-    click_link "Croix dorée\u00a0: la stratégie à l'épreuve"
-
-    expect(page).to have_current_path("/fr/alpha-arena/examples/golden-cross")
-    expect(page).to have_text("100 000 $ sont devenus 112 000 $", normalize_ws: true)
-  end
-
   it "stays out of search engines and promises results while there are none", :aggregate_failures do
     Arena::Backtest.delete_all
 

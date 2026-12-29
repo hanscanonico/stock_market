@@ -1,5 +1,5 @@
 <%# locals: (stocks:, name:) %>
-<h2><%= t("arena.buy_and_hold.strategy.heading", stocks: arena_count(stocks.total)) %></h2>
+<h2 id="on_stocks"><%= t("arena.buy_and_hold.strategy.heading", stocks: arena_count(stocks.total)) %></h2>
 <p class="mb-3"><%= arena_strategy_on_stocks(stocks, name) %></p>
 <p class="mb-3"><%= t("arena.buy_and_hold.strategy.difference") %></p>
 <div class="grid grid-2 gap-4 mb-3">

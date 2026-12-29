@@ -1,6 +1,11 @@
 # frozen_string_literal: true
 
 module TestedIdeaHelper
+  # A guide about a single strategy has no buttons to name it.
+  def tested_idea_title(idea)
+    idea.templates.many? ? t("homepage.tested_idea.title") : t("homepage.tested_idea.title_of", name: idea.name)
+  end
+
   def tested_idea_names(idea) = idea.ideas.index_with { |example| example.template.name }
 
   # The four of the page, then the one that the visitor looked up.
@@ -19,6 +24,12 @@ module TestedIdeaHelper
     [[idea.name, test.final_value, [tested_idea_drop(test.max_drawdown_pct), invested].compact],
      [t("homepage.tested_idea.holding"), test.benchmark_value,
       [tested_idea_drop(test.benchmark_max_drawdown_pct), t("homepage.tested_idea.always_invested")]]]
+  end
+
+  def tested_idea_on_stocks(idea)
+    stocks = link_to(arena_counted("homepage.tested_idea.us_stocks", idea.on_stocks.total),
+                     arena_example_path(idea.template.slug, anchor: "on_stocks"), data: { turbo_frame: "_top" })
+    t("homepage.tested_idea.on_stocks_html", share: arena_share(idea.on_stocks.beat_pct), stocks: stocks)
   end
 
   # What a trader asks next: the numbers behind the rule, and how often it traded.

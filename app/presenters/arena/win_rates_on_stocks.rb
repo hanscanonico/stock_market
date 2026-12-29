@@ -9,10 +9,8 @@ module Arena
     OFTEN_SQL = Arel.sql(<<~SQL.squish)
       CASE WHEN closed_trades_count >= #{Backtest::MIN_CLOSED_TRADES} THEN winning_trades_count * 2 > closed_trades_count END
     SQL
-    SIDE_SQL = [
-      OFTEN_SQL, "COUNT(*)", "AVG((ROUND(final_value) > ROUND(holding_value))::int) * 100",
-      "AVG((ROUND(final_value) < #{Backtest::STAKE})::int) * 100"
-    ].map { |sql| Arel.sql(sql) }.freeze
+    SIDE_SQL = [OFTEN_SQL, Arel.star.count, StockResult::BEAT_PCT,
+                Arel.sql("AVG((ROUND(final_value) < #{Backtest::STAKE})::int) * 100")].freeze
 
     # Nil until most of the stocks are tested, some tests winning often and others not.
     def self.build

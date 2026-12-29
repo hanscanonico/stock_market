@@ -758,6 +758,7 @@ en:
       more: "About VantageLedger"
     tested_idea:
       title: "Would it have worked?"
+      title_of: "%{name}: would it have worked?"
       idea: "Idea"
       asset: "Asset"
       verdicts:
@@ -771,6 +772,8 @@ en:
       invested: "invested %{share} of the time"
       always_invested: "always invested"
       chart: "Month by month, %{dates}"
+      on_stocks_html: "Tested on %{stocks} one at a time, it made more than simply holding on %{share} of them."
+      us_stocks: "%{number} US stocks"
       sp500: "S&P 500"
       search: "Test this idea on any of %{count} US stocks"
       stocks: "Any of %{count} US stocks"

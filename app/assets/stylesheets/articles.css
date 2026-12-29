@@ -82,13 +82,13 @@
   color: var(--ink-secondary);
 }
 
-.article-content a:not(.btn) {
+.article-content a:not(.btn, .category-pill, .quick-search-option) {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
 }
 
-.article-content a:not(.btn):hover {
+.article-content a:not(.btn, .category-pill, .quick-search-option):hover {
   color: var(--accent-hover);
 }
 
@@ -184,6 +184,21 @@
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
 }
+
+.article-test {
+  margin: var(--space-8) 0;
+  padding: var(--panel-inset);
+  font-size: var(--font-size-base);
+}
+
+.article-test > .choice-card {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.article-content .choice-card-title { margin-top: 0; }
+
+.article-content .article-test :is(p, ul, li) { margin-bottom: 0; }
 
 .article-data {
   margin: var(--space-8) 0;

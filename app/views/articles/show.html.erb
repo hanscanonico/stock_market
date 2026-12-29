@@ -49,18 +49,6 @@
       <%= body.to_html %>
     </div>
 
-    <% if @page.tested_strategies.any? %>
-      <section class="article-instruments" aria-labelledby="article-tested-title">
-        <h2 id="article-tested-title"><%= t("arena.examples.in_article") %></h2>
-        <% @page.tested_strategies.each do |example| %>
-          <p>
-            <%= link_to t("arena.examples.title", name: example.template.name), arena_example_path(example.template.slug) %>.
-            <%= arena_example_line(example) %>
-          </p>
-        <% end %>
-      </section>
-    <% end %>
-
     <p class="article-disclaimer"><%= t("articles.show.disclaimer") %></p>
 
     <% if @page.instruments.any? %>
