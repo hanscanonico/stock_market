@@ -10,12 +10,8 @@
     <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
   </header>
 
-  <nav class="arena-tabs" aria-label="<%= t("arena.tabs_label") %>">
-    <% @results.horizons.each do |horizon| %>
-      <%= link_to t("arena.horizons.#{horizon}"), arena_results_path(horizon: horizon),
-                  class: "tab-link", aria: { current: ("page" if horizon == @results.selected_horizon) } %>
-    <% end %>
-  </nav>
+  <%= render "arena/horizon_tabs", selected: @results.selected_horizon,
+                                   addresses: @results.horizons.index_with { |horizon| arena_results_path(horizon: horizon) } %>
 
   <% if @results.rounds.empty? %>
     <p class="text-muted text-center mt-6"><%= arena_no_result_text(@results) %></p>

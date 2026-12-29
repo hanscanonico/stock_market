@@ -2,8 +2,8 @@
 
 module Arena
   class AgentPage
-    DECISIONS_PER_PAGE = 10
-    DECISION_PAGE_SIZES = [10, 25, 50].freeze
+    DECISIONS_PER_PAGE = 5
+    DECISION_PAGE_SIZES = [5, 10, 25, 50].freeze
     TRADES_PER_PAGE = 25
     TRACK_RECORD_ROUNDS = 12
     FIRST_PAGE = ->(scope, limit:, **) { [nil, scope.limit(limit).to_a] }
@@ -40,8 +40,15 @@ module Arena
       Arena::StrategyRegistry.description_for(@agent.strategy_key)
     end
 
+    # { length of round => the slug of the agent that plays the same strategy over it }. Empty for a member's own.
+    def horizons
+      return {} if @agent.user_id?
+
+      @horizons ||= Agent.active.listed.where(user_id: nil, strategy_key: @agent.strategy_key)
+                         .pluck(:horizon, :slug).to_h.slice(*Agent::HORIZONS)
+    end
+
     delegate :recipe, :settings, to: :agent
-    delegate :max_drawdown, to: :record
 
     def valued_on = @last_turn&.on
     def current_value = @standing&.value
@@ -72,6 +79,9 @@ module Arena
     def chart?
       equity.size > 1
     end
+
+    # The chart then rolls the result of one round into the next.
+    def chained? = chart? && track_record.any?
 
     def outage
       return @outage if defined?(@outage)
@@ -137,6 +147,8 @@ module Arena
     def decision_log?
       @agent.strategy.is_a?(Arena::Strategies::Claude)
     end
+
+    def chosen_by_ai? = decision_log? || @agent.takes_picks?
 
     def awaits_picks? = own? && @agent.waits_for == :picks
 

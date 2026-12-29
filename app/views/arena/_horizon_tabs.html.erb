@@ -1,0 +1,8 @@
+<%# locals: (addresses:, selected:, frame: nil) %>
+<nav class="arena-tabs" aria-label="<%= t("arena.tabs_label") %>">
+  <span class="arena-tabs-label" aria-hidden="true"><%= t("arena.rounds_of") %></span>
+  <% addresses.each do |horizon, address| %>
+    <%= link_to t("arena.horizons.#{horizon}"), address,
+                class: "tab-link", data: { turbo_frame: frame }, aria: { current: ("page" if horizon == selected) } %>
+  <% end %>
+</nav>

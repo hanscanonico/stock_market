@@ -210,11 +210,22 @@ RSpec.describe "Alpha Arena" do
     aggregate_failures do
       expect(page).to have_text("Buys the strongest recent performers")
       expect(page).to have_text("Lookback (days): 5")
-      expect(page).to have_css(".arena-stat", text: /Current round\s*\+5\.00%/)
-      expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts\s*Beat it in 1 of 1 full round/)
+      expect(page).to have_css(".arena-stat", text: /Return\s*\+5\.00%/)
+      expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts/)
+      expect(page).to have_css("#track-record", text: "Full rounds that beat the S&P 500: 1 of 1.")
       expect(all("#track-record tbody tr").map(&:text))
         .to match([/\d{4} 2 of 2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/, /Not a full round/])
     end
+  end
+
+  it "leads from an agent to the same strategy over another length of round", :aggregate_failures do
+    %w[week year].each { |horizon| create(:arena_agent, horizon: horizon, strategy_key: "momentum_5d", slug: "chaser-#{horizon}") }
+
+    visit alpha_arena_agent_path("chaser-week")
+    within("nav[aria-label='Round length']") { click_link "1 year" }
+
+    expect(page).to have_current_path(alpha_arena_agent_path("chaser-year"))
+    expect(page).to have_css("nav[aria-label='Round length'] a[aria-current=page]", text: "1 year")
   end
 
   it "pages through a long transaction history" do
@@ -383,7 +394,7 @@ RSpec.describe "Alpha Arena" do
 
       expect(page).to have_text("Call 0.")
       expect(page).to have_no_text("Call 11.")
-      expect(page).to have_select("items", selected: "10")
+      expect(page).to have_select("items", selected: "5")
     end
 
     it "shows the page size in use, even one typed in the address", :aggregate_failures do
@@ -392,7 +403,7 @@ RSpec.describe "Alpha Arena" do
       visit alpha_arena_agent_path(agent.slug, items: 11)
 
       expect(page).to have_css("#decision-log article", count: 11)
-      expect(page).to have_select("items", selected: "11", options: %w[10 11 25 50])
+      expect(page).to have_select("items", selected: "11", options: %w[5 10 11 25 50])
     end
 
     it "pages apart from the trades: its page size leaves theirs alone" do

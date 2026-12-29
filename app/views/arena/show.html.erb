@@ -6,14 +6,13 @@
     <header class="arena-header">
       <h1><%= @agent_page.agent.name %></h1>
       <% if @agent_page.agent.continuous? %>
-        <span class="badge badge-warning"><%= t("arena.agent.private_badge") %></span>
-      <% else %>
-        <span class="badge badge-info"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span>
+        <p class="mb-3"><span class="badge badge-warning"><%= t("arena.agent.private_badge") %></span></p>
+      <% elsif @agent_page.horizons.empty? %>
+        <p class="mb-3"><span class="badge badge-info"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span></p>
       <% end %>
-      <p class="mt-3 mb-1"><%= @agent_page.strategy_description %></p>
+      <p class="arena-lead"><%= @agent_page.strategy_description %></p>
       <%= render "arena/recipe", recipe: @agent_page.recipe, in_rounds: !@agent_page.agent.continuous? %>
       <p class="text-sm text-muted"><%= render "arena/settings", settings: @agent_page.settings %></p>
-      <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
     </header>
     <% if @agent_page.can_backtest? %>
       <%= link_to t("arena.agent.backtest"), new_arena_backtest_path(agent: @agent_page.agent.slug), class: "btn btn-outline btn-sm" %>
@@ -24,87 +23,37 @@
     <%= render "arena/agent_paused", agent_page: @agent_page %>
   <% end %>
 
+  <% if @agent_page.horizons.any? %>
+    <%= render "arena/horizon_tabs", selected: @agent_page.agent.horizon,
+                                     addresses: @agent_page.horizons.transform_values { |slug| alpha_arena_agent_path(slug) } %>
+  <% end %>
+
+  <% if @agent_page.chart? %>
+    <section class="arena-panel">
+      <h2><%= arena_curve_title(@agent_page) %></h2>
+      <p class="text-sm text-muted m-0"><%= arena_curve_reading(@agent_page) %></p>
+      <%= render "arena/line_chart", data: @agent_page.chart_data, options: @agent_page.chart_options, label: t("arena.agent.equity") %>
+    </section>
+  <% end %>
+
+  <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
+
   <% if @agent_page.round %>
     <%= tag.div(**live_quotes_attributes("live_agent", live_arena_agent_path(@agent_page.agent.slug))) do %>
       <%= render "arena/agent_stats", agent_page: @agent_page %>
     <% end %>
 
-    <% if @agent_page.chart? %>
-      <section class="arena-panel">
-        <h2><%= t("arena.agent.equity") %></h2>
-        <p class="text-sm text-muted m-0">
-          <%= t("arena.agent.equity_note") %>
-          <% if @agent_page.outage %>
-            <%= arena_outage_note(@agent_page.outage) %>
-          <% end %>
-        </p>
-        <%= render "arena/line_chart", data: @agent_page.chart_data, options: @agent_page.chart_options, label: t("arena.agent.equity") %>
-      </section>
-    <% end %>
-
     <h2><%= t("arena.agent.positions") %></h2>
-
     <div id="live_agent_positions">
       <%= render "arena/agent_positions", agent_page: @agent_page %>
     </div>
-
-    <section id="transactions">
-      <h2 class="mt-6"><%= t("arena.agent.transactions") %></h2>
-
-      <% if @agent_page.transactions.empty? %>
-        <p class="text-muted"><%= t("arena.agent.no_transactions") %></p>
-      <% else %>
-        <div class="assets-table-container arena-compact">
-          <table class="assets-table">
-            <thead>
-              <tr>
-                <th><%= t("arena.agent.date") %></th>
-                <th class="hidden-mobile"><%= t("arena.agent.side") %></th>
-                <th><%= t("assets.index.table.symbol") %></th>
-                <th class="text-right hidden-mobile"><%= t("arena.agent.quantity") %></th>
-                <th class="text-right hidden-mobile"><%= t("arena.agent.price") %></th>
-                <th class="text-right hidden-mobile"><%= t("arena.agent.fees") %></th>
-                <th class="text-right"><%= t("arena.agent.cash_impact") %></th>
-              </tr>
-            </thead>
-            <tbody>
-              <% @agent_page.transactions.each do |trade| %>
-                <tr class="asset-table-row">
-                  <td class="font-mono text-sm"><%= arena_date(trade.executed_on) %></td>
-                  <td class="hidden-mobile">
-                    <span class="badge <%= trade.side_buy? ? "badge-success" : "badge-error" %>">
-                      <%= t("arena.agent.#{trade.side}") %>
-                    </span>
-                  </td>
-                  <td class="font-mono font-semibold">
-                    <%= link_to trade.asset.symbol, instrument_path(symbol: trade.asset.symbol) %>
-                    <span class="hidden-desktop block text-xs text-muted font-sans font-normal">
-                      <%= t("arena.agent.trade_line", side: t("arena.agent.#{trade.side}"), quantity: arena_quantity(trade.shares),
-                                                      price: format_asset_price(trade.price, trade.asset.currency_or_usd)) %>
-                    </span>
-                  </td>
-                  <td class="font-mono text-sm text-right hidden-mobile"><%= arena_quantity(trade.shares) %></td>
-                  <td class="font-mono text-sm text-right hidden-mobile"><%= format_asset_price(trade.price, trade.asset.currency_or_usd) %></td>
-                  <td class="font-mono text-sm text-right hidden-mobile"><%= arena_money(trade.fee, precision: 2) %></td>
-                  <td class="font-mono text-sm text-right <%= arena_return_class(trade.cash_delta.to_f) %>">
-                    <%= arena_money(trade.cash_delta, precision: 2) %>
-                  </td>
-                </tr>
-              <% end %>
-            </tbody>
-          </table>
-        </div>
-        <%= render "shared/pager", pagy: @agent_page.transactions_pagy, section: "transactions" %>
-      <% end %>
-    </section>
+    <% if @agent_page.decision_log? %>
+      <div class="flex flex-wrap items-center gap-2 mt-4"><%= render "arena/claude_emails/button" %></div>
+    <% end %>
   <% elsif @agent_page.awaits_picks? %>
     <%= render "arena/waiting_for_picks", agent: @agent_page.agent %>
   <% else %>
     <p class="text-muted"><%= @agent_page.not_started %></p>
-  <% end %>
-
-  <% if @agent_page.track_record.any? %>
-    <%= render "track_record", agent_page: @agent_page %>
   <% end %>
 
   <% if @agent_page.decision_log? %>
@@ -112,4 +61,12 @@
   <% elsif @agent_page.decisions.any? %>
     <%= render "pick_lists", agent_page: @agent_page %>
   <% end %>
+
+  <% if @agent_page.track_record.any? %>
+    <%= render "track_record", agent_page: @agent_page %>
+  <% end %>
+
+  <%= render "agent_trades", agent_page: @agent_page if @agent_page.round %>
+
+  <%= render(@agent_page.chosen_by_ai? ? "arena/ai_offer" : "arena/offer") unless @agent_page.own? %>
 </div>

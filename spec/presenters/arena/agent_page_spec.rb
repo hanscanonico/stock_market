@@ -174,7 +174,7 @@ RSpec.describe Arena::AgentPage do
     end
 
     context "with no FX rate for the position's currency" do
-      it "leaves the P&L unknown and says the position is valued at its entry price" do
+      it "leaves the P&L unknown and says the position is valued at the price paid" do
         agent = create(:arena_agent)
         stock = create(:stock, symbol: "EXOT", currency: "XYZ")
         create(:stock_value, asset: stock, date: Date.current, base_price: 50)
@@ -184,7 +184,7 @@ RSpec.describe Arena::AgentPage do
 
         row = described_class.build(slug: agent.slug).positions.first
 
-        expect(row).to include(current_price: 50, unrealized_pnl: nil, price_note: "Valued at entry price")
+        expect(row).to include(current_price: 50, unrealized_pnl: nil, price_note: "Valued at the purchase price")
       end
     end
 
@@ -243,7 +243,7 @@ RSpec.describe Arena::AgentPage do
         value_round(round)
 
         row = described_class.build(slug: agent.slug).positions.first
-        expect(row).to include(current_price: nil, unrealized_pnl: nil, price_note: "Valued at entry price")
+        expect(row).to include(current_price: nil, unrealized_pnl: nil, price_note: "Valued at the purchase price")
       end
     end
   end
