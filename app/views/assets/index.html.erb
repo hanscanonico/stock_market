@@ -7,6 +7,8 @@
   <%= render "home_figures", pictures: @home.pictures if @home.pictures.any? %>
 <% end %>
 
+<%= render "first_steps" if @first_steps %>
+
 <% if @markets&.any? %>
   <section class="market-strip" aria-label="<%= t("live_quotes.markets.title") %>">
     <%= tag.div(class: "container", **live_quotes_attributes("live_markets", live_markets_path)) do %>
@@ -14,8 +16,6 @@
     <% end %>
   </section>
 <% end %>
-
-<%= render "first_steps" if @first_steps %>
 
 <div id="assets-table-anchor" class="asset-dashboard container">
   <%= turbo_frame_tag "assets_content", data: {

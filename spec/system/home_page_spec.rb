@@ -24,14 +24,14 @@ RSpec.describe "Home page" do
         .each { |step, address| expect(page.find(".home-hero")).to have_link(step, href: address) }
     end
 
-    it "comes before the markets, which a member sees first", :aggregate_failures do
+    it "comes before the markets, as the first steps of a new member do", :aggregate_failures do
       seed_asset_values(create(:crypto, symbol: "BTC-USD", name: "Bitcoin"), [2.days.ago.to_date, Date.yesterday]) { { close: 100 } }
       visit root_path
       expect(page).to have_css(".home-hero ~ .market-strip")
 
       login_as(create(:user), scope: :user)
       visit root_path
-      expect(page).to have_css(".market-strip ~ .first-steps")
+      expect(page).to have_css(".first-steps ~ .market-strip")
     end
 
     it "takes a guest to sign up" do
@@ -58,10 +58,9 @@ RSpec.describe "Home page" do
 
         expect(page).to have_css("h1", count: 1, text: "Where would you like to start?").and have_css("h2", text: "The most traded stocks")
         expect(page).to have_no_css(".home-hero")
-        { "Make a watchlist" => watchlist_path, "Get an email at your price" => indicator_alerts_path,
-          "Find stocks by indicator" => screeners_path, "Test a trading strategy" => arena_backtests_path }
-          .each { |step, address| expect(page).to have_link(step, href: address) }
-        expect(page.find_link("Find stocks by indicator")).to have_text("The US stocks whose RSI is below 30 or above 70")
+        expect(page.all(".first-step").to_h { |step| [step.find(".first-step-name").text, step[:href]] }.to_a)
+          .to eq([["Test your own rules", new_arena_backtest_path], ["Get an email at your price", indicator_alerts_path],
+                  ["Find stocks", screeners_path], ["Make a watchlist", watchlist_path]])
       end
 
       it "goes straight to the listing once the member keeps something", :aggregate_failures do
