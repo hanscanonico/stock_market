@@ -23,7 +23,7 @@
     <div class="asset-topbar-actions">
       <%= render "shared/watchlist_toggle", asset: @show.asset %>
       <%= render "shared/share_button", icon_on_phone: true %>
-      <% if @show.testable? %>
+      <% if @show.strategy_test_params %>
         <%= link_to phone_label(t("assets.show.test_strategy"), t("assets.show.test_strategy_short")),
                     new_arena_backtest_path(@show.strategy_test_params), class: "btn btn-outline btn-sm", rel: "nofollow" %>
       <% end %>
@@ -83,17 +83,21 @@
     </div>
   <% end %>
 
-  <%= render "assets/strategy_tests", tests: @show.strategy_tests if @show.strategy_tests %>
+  <%= render "assets/strategy_tests", tests: @show.strategy_tests, own_test: @show.strategy_test_params if @show.strategy_tests %>
   <%= render "assets/claude_picks", picks: @show.claude_picks if @show.claude_picks %>
 
   <% if @show.about_paragraphs.any? %>
     <section class="asset-about" aria-labelledby="asset-about-title">
       <h2 id="asset-about-title"><%= @show.about_title %></h2>
-      <div class="asset-about-body">
-        <% @show.about_paragraphs.each do |paragraph| %>
-          <p><%= paragraph %></p>
-        <% end %>
-      </div>
+      <div class="asset-about-body"><p><%= @show.about_paragraphs.first %></p></div>
+      <% if @show.more_about.any? %>
+        <details class="asset-more mb-3">
+          <summary><%= t("assets.show.about.more") %></summary>
+          <div class="asset-about-body">
+            <% @show.more_about.each do |paragraph| %><p><%= paragraph %></p><% end %>
+          </div>
+        </details>
+      <% end %>
       <p class="asset-about-disclaimer"><%= t("assets.show.about.disclaimer") %></p>
     </section>
   <% end %>
@@ -105,19 +109,19 @@
         <% if (asset = @show.record_days) %>
           <li class="article-related-item">
             <%= link_to record_day_text(asset, "title"), record_day_path(asset.symbol), class: "article-related-link" %>
-            <p class="article-related-description"><%= t("record_days.about", market: asset.market_name) %></p>
+            <p class="article-related-description hidden-mobile"><%= t("record_days.about", market: asset.market_name) %></p>
           </li>
         <% end %>
         <% if (stock = @show.drawdowns) %>
           <li class="article-related-item">
             <%= link_to t("drawdowns.title", name: stock.name), drawdown_path(stock.symbol), class: "article-related-link" %>
-            <p class="article-related-description"><%= t("drawdowns.about") %></p>
+            <p class="article-related-description hidden-mobile"><%= t("drawdowns.about") %></p>
           </li>
         <% end %>
         <% @show.guides.each do |article| %>
           <li class="article-related-item">
             <%= link_to_article article.id, class: "article-related-link" %>
-            <p class="article-related-description"><%= article.description %></p>
+            <p class="article-related-description hidden-mobile"><%= article.description %></p>
           </li>
         <% end %>
       </ul>

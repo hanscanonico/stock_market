@@ -617,15 +617,21 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 
 .chart-settings { border-top: var(--border-width-1) solid var(--line); }
 
-.chart-settings > summary {
-  padding: var(--space-3) var(--panel-inset);
+.chart-settings > summary { padding: var(--space-3) var(--panel-inset); }
+
+.asset-more > summary { width: fit-content; }
+.asset-more[open] > summary { margin-bottom: var(--space-3); }
+
+.chart-settings > summary,
+.asset-more > summary {
   color: var(--accent);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   cursor: pointer;
 }
 
-.chart-settings > summary:hover { color: var(--accent-hover); }
+.chart-settings > summary:hover,
+.asset-more > summary:hover { color: var(--accent-hover); }
 
 .chart-settings > .form-fields { padding: var(--space-2) var(--panel-inset) var(--space-5); }
 

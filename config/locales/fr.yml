@@ -362,6 +362,7 @@ fr:
         title: "À propos de %{name}"
         title_elided: "À propos d'%{name}"
         title_unnamed: "À propos"
+        more: "Lire la suite"
         disclaimer: "Résumé généré par IA. Peut contenir des inexactitudes. Ne constitue pas un conseil en investissement."
       guides:
         title: "Guides associés"
@@ -588,10 +589,12 @@ fr:
           zero: "Aucune des %{total} ne fait mieux que la simple conservation."
           one: "%{count} sur %{total} fait mieux que la simple conservation."
           other: "%{count} sur %{total} font mieux que la simple conservation."
-        holding_tally:
-          zero: "Le dernier jour, aucune des %{total} n'était investie."
-          one: "Le dernier jour, %{count} sur %{total} était investie."
-          other: "Le dernier jour, %{count} sur %{total} étaient investies."
+        best: "Voici les %{count} meilleures."
+        others:
+          one: "L'autre stratégie"
+          other: "Les %{count} autres stratégies"
+        every: "Voir les %{count} stratégies"
+        own_rules: "Testez vos propres règles sur %{asset}"
         left_out:
           one: "%{count} autre stratégie est laissée de côté jusqu'à son prochain test, car le dernier porte sur d'autres jours."
           other: "%{count} autres stratégies sont laissées de côté jusqu'à leur prochain test, car le dernier porte sur d'autres jours."

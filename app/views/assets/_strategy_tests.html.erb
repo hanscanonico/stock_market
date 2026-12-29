@@ -1,43 +1,29 @@
-<%# locals: (tests:) %>
+<%# locals: (tests:, own_test:) %>
 <section class="asset-strategy-tests" aria-labelledby="asset-strategy-tests-title">
   <h2 id="asset-strategy-tests-title"><%= tests.title %></h2>
   <p class="mb-3">
     <%= t("assets.show.strategy_tests.lead", from: arena_date(tests.starts_on), to: arena_date(tests.ends_on)) %>
     <%= tests.tally %>
-    <%= tests.holding_tally %>
     <%= tests.left_out_note %>
+    <%= tests.best_note %>
   </p>
-  <div class="assets-table-container mb-3">
-    <table class="assets-table arena-singles">
-      <thead>
-        <tr>
-          <th scope="col"><%= t("arena.examples.table.strategy") %></th>
-          <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
-          <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
-        </tr>
-      </thead>
-      <tbody>
-        <% tests.rows.each do |row| %>
-          <%= tag.tr class: ("arena-benchmark-row" unless row.path_params) do %>
-            <th scope="row">
-              <%= link_to_if row.path_params, row.name, row.path_params && arena_example_path(**row.path_params) %>
-              <% if row.stance %>
-                <span class="block text-xs text-muted font-normal"><%= arena_last_trade(row.stance) %></span>
-              <% end %>
-            </th>
-            <td class="font-mono text-right"><%= arena_money(row.value) %></td>
-            <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
-          <% end %>
-        <% end %>
-      </tbody>
-    </table>
-  </div>
-  <p class="text-sm text-muted">
-    <%= t("assets.show.strategy_tests.caveat") %>
+  <%= render "assets/strategy_rows", rows: tests.shown_rows %>
+  <% if tests.folded_rows.any? %>
+    <details class="asset-more mb-3">
+      <summary><%= t("assets.show.strategy_tests.others", count: tests.folded_rows.size) %></summary>
+      <%= render "assets/strategy_rows", rows: tests.folded_rows %>
+    </details>
+  <% end %>
+  <p class="text-sm text-muted"><%= t("assets.show.strategy_tests.caveat") %></p>
+  <div class="choice-card-next">
+    <% if own_test %>
+      <%= link_to t("assets.show.strategy_tests.own_rules", asset: tests.asset_in_text), new_arena_backtest_path(own_test),
+                  class: "btn btn-outline btn-sm", rel: "nofollow" %>
+    <% end %>
     <% if tests.own_page? %>
-      <%= link_to t("arena.asset_strategies.see"), arena_asset_strategies_path(tests.symbol.downcase) %>
+      <%= link_to t("assets.show.strategy_tests.every", count: tests.total), arena_asset_strategies_path(tests.symbol.downcase) %>
     <% else %>
       <%= link_to t("assets.show.strategy_tests.every_stock"), arena_buy_and_hold_path %>
     <% end %>
-  </p>
+  </div>
 </section>

@@ -23,6 +23,15 @@ RSpec.describe Assets::StockStrategyTests do
     expect(tests.tally).to eq("1 of the #{Arena::StockResult.strategies.size} beat simply holding.")
   end
 
+  it "opens on simply holding and the three best, wherever holding ranks", :aggregate_failures do
+    store(breakout: 250_000, golden_cross: 240_000, "200_day_average": 230_000, macd_crossover: 220_000)
+
+    expect(tests.shown_rows.map(&:name)).to eq(["Breakout", "Golden cross", "200-day average", "Simply holding"])
+    expect(tests.shown_rows.first.rule).to start_with("Buy KO when the price breaks above its usual range.")
+    expect(tests.folded_rows.first.name).to eq("MACD crossover")
+    expect(tests.shown_rows.size + tests.folded_rows.size).to eq(tests.rows.size)
+  end
+
   it "gives the days of the tests and the stock's name", :aggregate_failures do
     store
 

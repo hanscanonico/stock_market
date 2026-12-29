@@ -3,11 +3,14 @@
 module Assets
   # The ready-made strategies tested on one asset, ranked with simply holding it.
   class StrategyTests
+    include ShortRanking
+
     Row = Data.define(:name, :example, :value, :drop, :stance, :record, :annual_return_pct) do
       # The share of days in the asset; nil until a run on it has stored one.
       def invested_pct = example ? record&.days_invested_pct : 100
 
       def path_params = example&.path_params
+      def rule = example&.rule
     end
 
     # Nil without results to compare.
@@ -36,7 +39,8 @@ module Assets
       @left_out = left_out
     end
 
-    def title = I18n.t("assets.show.strategy_tests.title", asset: example.asset_in_text)
+    def title = I18n.t("assets.show.strategy_tests.title", asset: asset_in_text)
+    delegate :asset_in_text, to: :example
 
     def symbol = @runs.first.example_symbol
     def own_page? = true
@@ -51,11 +55,6 @@ module Assets
     # Nil unless other strategies were last tested over other days.
     def left_out_note
       I18n.t("assets.show.strategy_tests.left_out", count: @left_out) if @left_out.positive?
-    end
-
-    def holding_tally
-      held = rows.count { |row| row.stance&.held }
-      I18n.t("assets.show.strategy_tests.holding_tally", count: held, total: total)
     end
 
     def rows

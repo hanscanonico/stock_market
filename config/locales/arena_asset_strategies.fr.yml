@@ -2,7 +2,6 @@ fr:
   arena:
     asset_strategies:
       headline: "Quelle stratégie de trading a le mieux marché sur %{asset}\_?"
-      see: "Voir la comparaison complète"
       best:
         ahead: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}\_: %{stake} sont devenus %{value}. La simple conservation donnait %{holding}."
         behind: "«\_%{best}\_» arrive en tête des %{total} stratégies comparées sur %{asset}, mais ne bat pas la simple conservation\_: %{stake} sont devenus %{value}. Conserver donnait %{holding}."
