@@ -6,11 +6,18 @@ module Arena
     SHOWN = 5
 
     Stock = Data.define(:symbol, :name, :value, :holding_value)
+    Tally = Data.define(:total, :beat_pct)
 
     # Nil until most of the stocks are tested.
     def self.build(template)
       results = StockResult.tests.where(example_key: template.key).to_a
       new(results) if results.any?
+    end
+
+    # Counted by the database, for the pages that only quote it. Nil as above.
+    def self.tally(template)
+      figures = StockResult.tests.where(example_key: template.key).pick(Arel.star.count, StockResult::BEAT_PCT)
+      Tally.new(*figures) if figures
     end
 
     # Without a stock that has changed its symbol since its test.

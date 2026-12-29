@@ -1,27 +1,27 @@
 # frozen_string_literal: true
 
 module Arena
-  # A trading idea most people have heard of, tested on an asset they know. On the home page, a visitor changes either.
+  # A trading idea most people have heard of, tested on an asset they know. A visitor changes either in place.
   class TestedIdea
     include BesideHolding
 
     IDEAS = %w[dip_in_uptrend golden_cross 200_day_average rsi_30_70].freeze
     ASSETS = %w[AAPL NVDA SPY BTC-USD].freeze
     FRAME = "tested_idea"
+    GUIDE_FRAME = "guide_idea"
+    FRAMES = [FRAME, GUIDE_FRAME].freeze
     STOCKS_FRAME = "tested_stocks"
 
     class << self
       # Nil until that test has run, and for an idea that the page doesn't offer.
-      def build(example = Example.find(IDEAS.first, ASSETS.first))
-        return unless IDEAS.include?(example.template.key)
-
-        test = example.result || StockResult.charted.find_by(example.key)
-        new(example: example, test: test) if test&.benchmark_value
+      def build(example = Example.find(IDEAS.first, ASSETS.first), frame: FRAME)
+        idea = new(example: example, test: example.result || StockResult.charted.find_by(example.key), frame: frame)
+        idea if idea.templates.include?(example.template) && idea.test&.benchmark_value
       end
 
-      def find_by_path(slug:, asset:)
+      def find_by_path(slug:, asset:, frame: FRAME)
         template = RuleTemplate.find(slug.underscore)
-        build(Example.new(template: template, symbol: asset.upcase)) if template
+        build(Example.new(template: template, symbol: asset.upcase), frame: frame) if template
       end
 
       # What a visitor can look up: the stocks of the weekly tests, and the few assets tested after every close.
@@ -31,18 +31,27 @@ module Arena
       end
     end
 
-    attr_reader :example, :test
+    attr_reader :example, :test, :frame
 
     delegate :symbol, :template, :path_params, :form_params, to: :example
     delegate :key, :name, to: :template
 
-    def initialize(example:, test:)
+    def initialize(example:, test:, frame: FRAME)
       @example = example
       @test = test
+      @frame = frame
     end
 
+    def in_guide? = frame == GUIDE_FRAME
+
+    # A guide offers the strategies that it explains.
+    def templates = in_guide? ? RuleTemplate.explained_by(template.article) : IDEAS.map { |key| RuleTemplate.find(key) }
+
+    # The same rules on every US stock of the weekly study. Nil until most are tested.
+    def on_stocks = @on_stocks ||= StrategyOnStocks.tally(template)
+
     # The tests one step away: another idea on the same asset, or the same idea on another asset.
-    def ideas = tested(IDEAS.map { |key| [key, symbol] })
+    def ideas = tested(templates.map { |template| [template.key, symbol] })
     def assets = tested(ASSETS.map { |symbol| [key, symbol] })
 
     def stocks_count = @stocks_count ||= StockResult.charted_count

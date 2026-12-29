@@ -5,7 +5,7 @@ require "rails_helper"
 RSpec.describe "Arena::TestedIdeas" do
   before { create(:arena_backtest, :example, example_key: "golden_cross", example_symbol: "AAPL", sides: { "2025-04-01" => "buy" }) }
 
-  def get_in_frame(path) = get(path, headers: { "Turbo-Frame" => "tested_idea" })
+  def get_in_frame(path, frame = "tested_idea") = get(path, headers: { "Turbo-Frame" => frame })
   def text = response.parsed_body.text.tr("\u00a0\u202f", " ").squish
   def links = response.parsed_body.css(".choice-card-next a").to_h { [it.text, it["href"]] }
 
@@ -59,6 +59,38 @@ RSpec.describe "Arena::TestedIdeas" do
 
       expect(response).to have_http_status(:not_found), test
     end
+  end
+
+  it "gives a guide the strategies that the guide explains, in its own frame", :aggregate_failures do
+    { "macd_crossover" => "AAPL", "crypto_trend" => "AAPL", "breakout" => "AAPL" }.each do |key, symbol|
+      create(:arena_backtest, :example, example_key: key, example_symbol: symbol)
+    end
+
+    get_in_frame "/alpha-arena/examples/macd-crossover/aapl", "guide_idea"
+    expect(response.parsed_body.css("turbo-frame#guide_idea .is-idea a").map(&:text)).to eq(["Crypto trend", "MACD crossover"])
+    expect(text).to include("Would it have worked?")
+
+    get_in_frame "/fr/alpha-arena/examples/breakout/aapl", "guide_idea"
+    expect(response.parsed_body.css("turbo-frame#guide_idea .is-idea")).to be_empty
+    expect(text).to include("Cassure : est-ce que ça aurait marché ?")
+  end
+
+  it "adds to a guide what the strategy did on every US stock of the weekly study", :aggregate_failures do
+    path = "/alpha-arena/examples/golden-cross/aapl"
+    get_in_frame path, "guide_idea"
+    expect(text).not_to include("one at a time")
+
+    store_screen_studies(Arena::TestedIdea::IDEAS.index_with(0).merge("golden_cross" => 1))
+    get_in_frame path, "guide_idea"
+    expect(text).to include("Tested on 4 US stocks one at a time, it made more than simply holding on 25% of them.")
+    expect(response.parsed_body.at_css(".tested-idea-stocks a").to_h)
+      .to include("href" => "/alpha-arena/examples/golden-cross#on_stocks", "data-turbo-frame" => "_top")
+
+    get_in_frame "/fr#{path}", "guide_idea"
+    expect(text).to include("Sur 4 actions américaines testées une à une, la stratégie a rapporté plus que de simplement conserver l'action dans 25 % des cas.")
+
+    get_in_frame path
+    expect(text).not_to include("one at a time")
   end
 
   it "has no search box while no stock can be looked up" do

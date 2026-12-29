@@ -37,7 +37,6 @@ en:
         heading: "Other tested strategies"
         on_asset: "Other strategies on %{asset}"
       guide: "The guide behind it:"
-      in_article: "Tested on real prices"
       table:
         strategy: "Strategy"
         held: "Holding gave"

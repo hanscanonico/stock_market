@@ -797,6 +797,7 @@ fr:
       more: "À propos de VantageLedger"
     tested_idea:
       title: "Est-ce que ça aurait marché ?"
+      title_of: "%{name} : est-ce que ça aurait marché ?"
       idea: "Idée"
       asset: "Actif"
       verdicts:
@@ -810,6 +811,8 @@ fr:
       invested: "investi %{share} du temps"
       always_invested: "toujours investi"
       chart: "Mois par mois, %{dates}"
+      on_stocks_html: "Sur %{stocks} testées une à une, la stratégie a rapporté plus que de simplement conserver l'action dans %{share} des cas."
+      us_stocks: "%{number} actions américaines"
       sp500: "S&P 500"
       search: "Tester cette idée sur une autre action, parmi %{count}"
       stocks: "Une autre action, parmi %{count}"

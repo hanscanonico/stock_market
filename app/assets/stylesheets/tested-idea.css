@@ -49,7 +49,10 @@
   font-weight: var(--font-weight-semibold);
 }
 
-.tested-idea .big-figures { margin-top: var(--space-2); }
+.tested-idea .big-figures {
+  --lines: 4;
+  margin-top: var(--space-2);
+}
 
 .tested-idea .big-figures dt::before {
   content: "";
@@ -73,7 +76,8 @@
   list-style: none;
 }
 
-.tested-idea-stance {
+.tested-idea-stance,
+.tested-idea-stocks {
   margin: var(--space-4) 0 0;
   font-size: var(--font-size-sm);
 }

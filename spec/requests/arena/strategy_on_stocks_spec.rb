@@ -30,12 +30,16 @@ RSpec.describe "Arena strategy on every US stock" do
   it "says how often the strategy made more than holding, and what it typically made", :aggregate_failures do
     get "/alpha-arena/examples/golden-cross"
 
-    expect(response.parsed_body.css("h2").map(&:text)).to include("On 4 US stocks, one at a time")
+    expect(response.parsed_body.at_css("h2#on_stocks").text).to eq("On 4 US stocks, one at a time")
     expect(response.parsed_body.css("p").map { |line| line.text.squish }).to include(
       "Over ten years, “Golden cross” made more than simply holding on 50% of these stocks. It typically turned $100,000 " \
       "into $135,000, against $190,000 for holding. Its worst drop was smaller on 100% of them."
     )
     expect(response.parsed_body.css("a").pluck("href")).to include("/alpha-arena/buy-and-hold", "/instruments/NVDA")
+  end
+
+  it "gives the same count to the pages that only quote it" do
+    expect(Arena::StrategyOnStocks.tally(Arena::RuleTemplate.find("golden_cross"))).to have_attributes(total: 4, beat_pct: 50)
   end
 
   it "lists the stocks where it helped and cost the most, by how many times holding's amount" do

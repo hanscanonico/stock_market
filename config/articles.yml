@@ -205,7 +205,7 @@ macd-indicator:
   category: technical_analysis
   slugs: { en: macd-indicator, fr: indicateur-macd }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [moving-averages-sma-vs-ema, rsi-indicator, golden-cross-death-cross, stock-screener-guide]
   instruments: [MSFT, AAPL, "^GSPC"]
 
@@ -270,7 +270,7 @@ ichimoku-cloud:
   category: technical_analysis
   slugs: { en: ichimoku-cloud, fr: nuage-ichimoku }
   published_on: 2026-11-04
-  updated_on: 2026-11-04
+  updated_on: 2026-12-29
   related: [moving-averages-sma-vs-ema, adx-indicator, technical-analysis-for-beginners]
   instruments: ["^GSPC", BTC-USD, "^FCHI"]
 
