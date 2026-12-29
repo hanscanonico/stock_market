@@ -33,7 +33,7 @@ RSpec.describe "Alpha Arena — a member without a strategy yet" do
     visit arena_backtests_path
     strategy("Golden cross").click_link("Change its rules")
 
-    expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
+    expect(page).to have_css(".category-pill[aria-current]", text: "Golden cross")
   end
 
   it "says nothing of what an untested one did", :aggregate_failures do

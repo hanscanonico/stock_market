@@ -29,11 +29,10 @@ RSpec.describe "Alpha Arena — a rotation between assets", :js do
   end
 
   it "is written, refused while it leaves nothing to choose, then tested", :aggregate_failures do
-    visit new_arena_backtest_path
-    select "Rotation", from: "Strategy"
+    visit new_arena_backtest_path(strategy_key: "rotation")
     %w[SPY VEU].each { |symbol| list_asset(symbol) }
     fall_back_on "Nothing: hold it anyway"
-    click_button "Run backtest"
+    click_button "Run the test"
     expect(page).to have_text("It would always hold everything on its list.")
 
     expect(page).to have_css("#config_rotation_symbols + .ts-wrapper .item", count: 2)
@@ -42,7 +41,7 @@ RSpec.describe "Alpha Arena — a rotation between assets", :js do
     fill_in "Maximum holdings", with: "1"
     fill_in "Months to look back", with: "3"
     fill_in "Start date", with: Date.new(2025, 1, 2)
-    click_button "Run backtest"
+    click_button "Run the test"
 
     expect(page).to have_text("Running your backtest")
     perform_enqueued_jobs

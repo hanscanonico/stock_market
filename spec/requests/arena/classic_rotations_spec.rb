@@ -75,9 +75,9 @@ RSpec.describe "Arena well-known rotations" do
     expect(fields).to include("strategy_key" => "rotation", "starts_on" => "2007-06-01")
 
     get new_arena_backtest_path(fields)
-    expect(text("main")).to include("Dual momentum: $100,000 became $180,000 from Jun 1, 2007 to Jun 28, 2024")
+    expect(text("#test_examples [aria-current]")).to eq("Dual momentum")
+    expect(text("main")).to include("$100,000 became $180,000 from Jun 1, 2007 to Jun 28, 2024")
     expect(response.parsed_body.at_css("a[href='#{arena_rotation_path('dual-momentum')}']").text).to eq("See the full result")
-    expect(response.parsed_body.at_css("a[href='#{arena_rotations_path}']").text).to eq("All the rotation strategies")
 
     get new_arena_backtest_path(fields.deep_merge("config" => { "months" => "6" }))
     expect(response.body).not_to include(arena_rotation_path("dual-momentum"))
@@ -95,7 +95,7 @@ RSpec.describe "Arena well-known rotations" do
     expect(links).not_to include(arena_rotations_path)
 
     get new_arena_backtest_path
-    expect(text("main")).to include("Or from a well-known rotation: Dual momentum · Sector rotation · Ivy rotation · S&P 500 or bonds")
+    expect(text("main")).to include("Rotations: Dual momentum · Sector rotation · Ivy rotation · S&P 500 or bonds")
   end
 
   it "keeps the two kinds apart", :aggregate_failures do

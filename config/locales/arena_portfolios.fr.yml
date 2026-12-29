@@ -21,8 +21,6 @@ fr:
       part: "%{percent}\_%\_%{kind}"
       holds: "Il détient %{parts}."
       others: "Les autres portefeuilles classiques"
-      see_all: "Tous les portefeuilles classiques"
-      start_from: "Ou d'un portefeuille classique\_:"
       offer:
         heading: "Tester votre propre répartition"
         own: "Choisissez les actifs et la part de l'argent que chacun reçoit, et voyez ce qu'elle aurait donné."

@@ -24,6 +24,9 @@ module Arena
 
     def new
       @form = Arena::BacktestForm.build(params: prefill_params, viewer: current_user)
+      return unless turbo_frame_request_id == Arena::FormExamples::FRAME
+
+      render partial: "examples", formats: :html, locals: { form: @form }
     end
 
     def create

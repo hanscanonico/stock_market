@@ -26,7 +26,8 @@ RSpec.describe "Alpha Arena — a mix of one's own", :js do
 
   it "starts from 60% stocks and 40% bonds, adds the percentages up as they change, and shows what the mix became", :aggregate_failures do
     visit new_arena_backtest_path
-    select "Fixed mix", from: "Strategy"
+    find("summary", text: "More examples").click
+    click_link "60/40 portfolio"
     expect(total).to have_text("Total: 100%.", exact: true)
 
     fill_in "Percentage of asset 1", with: "70"
@@ -39,7 +40,7 @@ RSpec.describe "Alpha Arena — a mix of one's own", :js do
     expect(total).to have_text("Total: 92.5%. The other 7.5% stays in cash.")
     select "Every month", from: "Rebalance"
     fill_in "Start date", with: Date.new(2025, 1, 2)
-    click_button "Run backtest"
+    click_button "Run the test"
 
     expect(page).to have_text("Running your backtest")
     perform_enqueued_jobs
@@ -53,7 +54,7 @@ RSpec.describe "Alpha Arena — a mix of one's own", :js do
   it "keeps a refused mix as it was written, on the way back too", :aggregate_failures do
     visit new_arena_backtest_path(strategy_key: "fixed_mix")
     fill_in "Percentage of asset 2", with: "50"
-    click_button "Run backtest"
+    click_button "Run the test"
 
     expect(page).to have_text("The percentages add up to 110%. They can't go over 100%.")
     expect(page).to have_field("Percentage of asset 2", with: "50")

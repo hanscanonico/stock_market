@@ -95,7 +95,7 @@ module Arena
     def template(position) = RuleTemplate.find(position.result.example_key)
 
     def rulebook(position)
-      @rulebooks ||= Hash.new { |books, template| books[template] = Rulebook.build(template.config) }
+      @rulebooks ||= Hash.new { |books, template| books[template] = template.rulebook }
       @rulebooks[template(position)]
     end
   end

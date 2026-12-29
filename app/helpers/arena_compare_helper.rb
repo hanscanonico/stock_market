@@ -23,7 +23,7 @@ module ArenaCompareHelper
 
   # When it buys and when it sells, without the list it can choose from.
   def arena_template_rules(template)
-    rulebook = Arena::Rulebook.build(template.config)
+    rulebook = template.rulebook
     [arena_buy_sentence(rulebook), arena_sell_sentence(rulebook)]
   end
 end

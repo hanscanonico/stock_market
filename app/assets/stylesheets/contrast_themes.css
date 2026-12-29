@@ -8,7 +8,6 @@
     .returns-cell[aria-current],
     .tab-link[aria-current],
     .pager-number[aria-current],
-    .arena-template[aria-current],
     .quick-search-option[aria-selected="true"],
     .on-this-page-list a:target-current,
     .ts-wrapper .ts-dropdown .option.active,
@@ -22,7 +21,7 @@
     outline-offset: calc(-2 * var(--border-width-2));
   }
 
-  :root :is(.returns-cell[aria-current], .arena-template[aria-current], .quick-search-option[aria-selected="true"]) * {
+  :root :is(.returns-cell[aria-current], .quick-search-option[aria-selected="true"]) * {
     color: inherit;
   }
 

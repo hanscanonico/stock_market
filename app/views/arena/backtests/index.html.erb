@@ -1,4 +1,4 @@
-<% set_seo(title: t("arena.backtests.index.title"), description: t("arena.backtests.new.intro"), noindex: true) %>
+<% set_seo(title: t("arena.backtests.index.title"), description: t("seo.alpha_arena.backtest_description"), noindex: true) %>
 
 <div class="container mt-6">
   <div class="title-row">
@@ -22,7 +22,7 @@
     <% end %>
     <%= render "table", backtests: @page.others %>
   <% elsif @page.saved.empty? %>
-    <p class="text-secondary"><%= t("arena.backtests.new.intro") %></p>
+    <p class="text-secondary"><%= t("arena.backtests.index.none") %></p>
     <%= render "arena/examples/starting_points", points: @page.starting_points, form: :backtest %>
   <% end %>
   <%= render "shared/pagination", pagy: @page.pagy %>

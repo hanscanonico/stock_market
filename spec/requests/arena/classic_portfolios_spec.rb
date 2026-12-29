@@ -70,7 +70,8 @@ RSpec.describe "Arena classic portfolios" do
       fields = form_fields
 
       get new_arena_backtest_path(fields)
-      expect(text("main")).to include("60/40 portfolio: $100,000 became $200,000 from Jun 1, 2007 to Jun 28, 2024")
+      expect(text("#test_examples [aria-current]")).to eq("60/40 portfolio")
+      expect(text("main")).to include("bonds to soften the falls. $100,000 became $200,000 from Jun 1, 2007 to Jun 28, 2024")
       expect(response.parsed_body.at_css("a[href='#{arena_portfolio_path('60-40')}']").text).to eq("See the full result")
 
       get new_arena_backtest_path(fields.deep_merge("config" => { "rebalance" => "month" }))
@@ -85,7 +86,7 @@ RSpec.describe "Arena classic portfolios" do
       end
 
       get new_arena_backtest_path
-      expect(text("main")).to include("Or from a classic portfolio: 60/40 portfolio · 90/10 portfolio · Three-fund portfolio")
+      expect(text("main")).to include("Classic portfolios: 60/40 portfolio · 90/10 portfolio · Three-fund portfolio")
     end
 
     it "has no page for one without a result, nor for an unknown one", :aggregate_failures do

@@ -3,7 +3,7 @@
 module Arena
   # The strategy fields are the agent form's, so a backtest can become an agent with the same settings.
   class BacktestForm
-    delegate :selected_strategy_key, :selected_config, :template, :rulebook, :chosen_assets, :frictionless_selected?,
+    delegate :selected_strategy_key, :selected_config, :rulebook, :chosen_assets, :frictionless_selected?,
              to: :strategy_fields
 
     def self.build(params:, viewer:, backtest: nil)
@@ -11,14 +11,14 @@ module Arena
     end
 
     def initialize(params:, viewer:, backtest:)
-      @params = params
+      @params = params = written_params(params)
       @viewer = viewer
       @backtest = backtest || Arena::Backtest.new
       @latest = Asset.newest_price_date || Date.current
       @origin = Arena::Backtest.without_series.find_by(token: params[:from]) if params[:from].present?
       @earlier = @origin if params[:strategy_key].blank? # what was just submitted wins over it
       @prefill = prefill_agent(params[:agent], viewer) || @earlier
-      @strategy_fields = AgentForm.build(params: params.to_h.symbolize_keys.merge(prefill_params),
+      @strategy_fields = AgentForm.build(params: params.merge(prefill_params),
                                          strategies: StrategyRegistry.replayable)
     end
 
@@ -32,16 +32,28 @@ module Arena
 
     def free_daily_limit = Entitlement::FREE_DAILY_BACKTESTS
 
-    # The stored result of the same strategy, if there is one. No template has a limit such as a stop-loss.
-    def example
-      return @example ||= classic.result_without_series if classic
-      return if rulebook.symbols.many? || rulebook.limits.any?
+    # "rules" for the visitor's own, the section of the classics of that kind, or "arena" for the site's own strategies.
+    def kind
+      return "rules" if StrategyRegistry.ruled?(selected_strategy_key)
 
-      @example ||= template&.example(symbol: rulebook.symbols.first)
+      Classic.kinds.find { |known| known.strategy_key == selected_strategy_key }&.section || "arena"
     end
 
-    # { section => its well-known strategies }
-    def classics = Classic.all.group_by(&:section)
+    def examples = @examples ||= FormExamples.new(self)
+
+    # The stored result of the strategy in the form, if there is one.
+    def example
+      return @example if defined?(@example)
+
+      @example = classic ? classic.result_without_series : (template_result if template)
+    end
+
+    # The ready-made strategy whose rules the form holds, whatever it trades there.
+    def template
+      return @template if defined?(@template)
+
+      @template = (RuleTemplate.with_rules_of(rulebook) if kind == "rules")
+    end
 
     # The well-known strategy that the one in the form is.
     def classic
@@ -51,21 +63,29 @@ module Arena
       @classic = same_kind.find { |known| known.full_config == written_config }
     end
 
-    def template_params(template)
-      kept = { symbols: rulebook.symbols, **rulebook.limits }
-      { template: template.key, config: kept.compact_blank.presence }.compact
+    # What another example keeps of the form: the limits, and the assets to trade unless they are this one's own list.
+    def template_params(other)
+      return { template: other.key } unless kind == "rules"
+
+      list = rulebook.category.to_s if rulebook.symbols.empty? && !own_list?
+      kept = { category: list, symbols: rulebook.symbols.presence, **rulebook.limits }.compact
+      { template: other.key, config: kept.presence }.compact
     end
+
+    # Whether the example in the form trades the list that it comes with.
+    def own_list? = template.present? && rulebook.symbols.empty? && rulebook.category == template.config["category"]
 
     # Chosen by the test or agent it starts from, and not traded any more.
     def lost_symbols = @prefill&.recipe&.untradeable_symbols.to_a
 
-    def templates
-      RuleTemplate.all
-    end
-
     def horizon_options
       [[I18n.t("arena.backtests.form.never"), Agent::CONTINUOUS], *@strategy_fields.horizon_options]
     end
+
+    def strategy_group = @strategy_fields.strategy_group(selected_strategy_key)
+
+    # Whether a setting that the form folds away isn't the usual one.
+    def unusual_run? = frictionless_selected? || selected_horizon != Agent::CONTINUOUS
 
     def selected_horizon
       horizon = @params[:horizon].presence || @prefill&.horizon
@@ -86,6 +106,27 @@ module Arena
     end
 
     private
+
+    # The home page's first test for an address that asks for nothing, the usual example for a strategy without a past.
+    def written_params(params)
+      params = params.to_h.symbolize_keys
+      return opening.merge(params) if params.values_at(:agent, :config, :from, :strategy_key, :template).all?(&:blank?)
+
+      StrategyRegistry.replayable?(params[:strategy_key]) ? params : params.except(:strategy_key)
+    end
+
+    def opening
+      first = Example.find(TestedIdea::IDEAS.first, TestedIdea::ASSETS.first)
+      first.result_without_series ? first.form_params : {}
+    end
+
+    # On its own list or on one asset: those that the site follows every day, or a stock of its weekly tests.
+    def template_result
+      same = Example.new(template: template, symbol: rulebook.symbols.first)
+      return unless same.full_config == written_config
+
+      same.result_without_series || (StockResult.recent.find_by(same.key) if same.symbol)
+    end
 
     def written_config = @written_config ||= StrategyRegistry.config_for(selected_strategy_key, selected_config)
 

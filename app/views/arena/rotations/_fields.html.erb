@@ -1,7 +1,11 @@
-<%# locals: (form:) %>
-<%= render "arena/symbols_picker", id: "config_rotation_symbols", label: t("arena.rotation.form.symbols"),
-                                   hint: t("arena.rotation.form.symbols_hint", count: Arena::Rotation::MAX_SYMBOLS),
-                                   assets: form.rotation_assets, chosen: form.rotation.listed %>
+<%# locals: (form:, group:) %>
+<div class="form-fields mb-4">
+  <div>
+    <%= render "arena/symbols_picker", id: "config_rotation_symbols", label: t("arena.rotation.form.symbols"),
+                                       hint: t("arena.rotation.form.symbols_hint", count: Arena::Rotation::MAX_SYMBOLS),
+                                       assets: form.rotation_assets, chosen: form.rotation.listed %>
+  </div>
+</div>
 <div class="form-fields on-one-line">
   <div class="fits-choices">
     <%= label_tag "config_rotation_rebalance", t("arena.rotation.form.rebalance"), class: "form-label" %>
@@ -17,3 +21,4 @@
   </div>
 </div>
 <p id="config_refuge_hint" class="text-xs text-muted mt-1 mb-4"><%= t("arena.rotation.form.refuge_hint") %></p>
+<div class="form-fields on-one-line items-end"><%= render "arena/agents/params", group: group %></div>

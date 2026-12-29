@@ -20,8 +20,8 @@ RSpec.describe "A rotation on the Arena's pages" do
     sign_in user
   end
 
-  def chosen(field) = response.parsed_body.css("fieldset:not([disabled]) [name='config[#{field}]']")
-  def options(field) = chosen(field).css("option[selected]").pluck("value")
+  def chosen(field) = response.parsed_body.css("[name='config[#{field}]']").reject { |input| input.ancestors("fieldset[disabled]").any? }
+  def options(field) = chosen(field).flat_map { |select| select.css("option[selected]").pluck("value") }
 
   it "says what it does once, in sentences, beside an equal split of its list", :aggregate_failures do
     get arena_backtest_path(backtest)

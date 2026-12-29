@@ -1,5 +1,5 @@
 <% round = @page.round %>
-<% set_seo(title: t("arena.backtests.round.title", position: round.position), description: t("arena.backtests.new.intro"), noindex: true) %>
+<% set_seo(title: t("arena.backtests.round.title", position: round.position), description: t("seo.alpha_arena.backtest_description"), noindex: true) %>
 
 <div class="container mt-6">
   <%= link_to t("arena.backtests.round.back"), arena_run_path(@page.backtest), class: "back-link" %>

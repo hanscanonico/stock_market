@@ -39,14 +39,6 @@ module ArenaClassicsHelper
     t("arena.classics.range", low: low, high: high)
   end
 
-  # From one stored result to all those of its kind.
-  def arena_all_tests_link(backtest)
-    return link_to t("arena.examples.all"), arena_examples_path unless backtest.classic
-
-    section = backtest.classic.section
-    link_to t("arena.#{section}.see_all"), arena_classics_path(section)
-  end
-
   # What it holds, in a few words.
   def arena_makeup(recipe)
     return arena_rotation_makeup(recipe) if recipe.is_a?(Arena::Rotation)
