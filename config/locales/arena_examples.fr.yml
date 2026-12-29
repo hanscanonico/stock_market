@@ -68,6 +68,7 @@ fr:
         slv: { label: "Argent métal (SLV)", in_text: "l'argent métal (SLV)" }
         tlt: { label: "Obligations d'État US (TLT)", in_text: "les obligations d'État américaines (TLT)" }
         btc-usd: { label: "Bitcoin", in_text: "le Bitcoin" }
+        gc=f: { in_text: "l'or" }
         aapl: { label: "Apple", in_text: "Apple" }
         msft: { label: "Microsoft", in_text: "Microsoft" }
         nvda: { label: "Nvidia", in_text: "Nvidia" }

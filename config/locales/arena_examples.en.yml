@@ -68,6 +68,7 @@ en:
         slv: { label: "Silver (SLV)", in_text: "silver (SLV)" }
         tlt: { label: "US Treasuries (TLT)", in_text: "US Treasuries (TLT)" }
         btc-usd: { label: "Bitcoin", in_text: "Bitcoin" }
+        gc=f: { in_text: "gold" }
         aapl: { label: "Apple", in_text: "Apple" }
         msft: { label: "Microsoft", in_text: "Microsoft" }
         nvda: { label: "Nvidia", in_text: "Nvidia" }

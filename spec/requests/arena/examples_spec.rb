@@ -50,10 +50,12 @@ RSpec.describe "Arena::Examples" do
     expect(response.parsed_body.at_css(".arena-lead").text)
       .to eq("Own the S&P 500 (SPY) only while the 50-day average price is above the 200-day average. " \
              "The money waits in cash the rest of the time.")
-    expect(response.parsed_body.css("main h1, main h2, main canvas, main .arena-stats").map { it.text.squish.presence || it.name }.first(6))
+    outline = response.parsed_body.css("main h1, main h2, main canvas, main .arena-stats, main p:contains('no real trades')")
+    expect(outline.map { it.text.squish.presence || it.name }.first(7))
       .to match(["Golden cross on the S&P 500 (SPY): the strategy, tested",
                  "$100,000 became $112,000: $7,000 more than holding the S&P 500 (SPY), which became $105,000.",
-                 "canvas", "Where it stands now", a_string_including("Worst drop"), a_string_including("Winning trades")])
+                 "canvas", a_string_starting_with("Hypothetical backtest"), "Where it stands now",
+                 a_string_including("Worst drop"), a_string_including("Winning trades")])
     expect(response.parsed_body.text.scan("Hypothetical backtest: no real trades.").size).to eq(1)
   end
 

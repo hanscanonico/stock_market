@@ -33,4 +33,8 @@ RSpec.describe ArenaBacktestsHelper do
         .to eq("Started up to 20 days later, the same rules ended with $64,655 every time.")
     end
   end
+
+  it "names what was held as a sentence would, and by its ticker without a better name" do
+    expect(["SPY", "GC=F", "KO"].map { helper.arena_held_name(it) }).to eq(["the S&P 500 (SPY)", "gold", "KO"])
+  end
 end

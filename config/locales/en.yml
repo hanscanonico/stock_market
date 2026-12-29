@@ -1001,12 +1001,12 @@ en:
         rule: "Own %{asset} only while the 50-day average price is above the 200-day average."
       breakout:
         name: "Breakout"
-        pitch: "Buys stocks that break out of their usual price range, and sells them once they fall back below its middle."
+        pitch: "Buys stocks that break above their usual price range, and sells them once they fall back below its middle."
         rule: "Buy %{asset} when the price breaks above its usual range. Sell once it falls back below the middle of that range, the 20-day average."
       crypto_trend:
         name: "Crypto trend"
         pitch: "Owns coins only while they rise and gain speed."
-        rule: "Own %{asset} only while the price is above its 50-day average and the rise gains speed, as the MACD measures it."
+        rule: "Own %{asset} only while the rise gains speed, as the MACD measures it, and the price is above its 50-day average, in which recent days weigh more."
       rsi_30_70:
         name: "RSI 30 to 70"
         pitch: "Buys oversold stocks, with an RSI under 30, and sells them once they are overbought, over 70."

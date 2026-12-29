@@ -1182,7 +1182,7 @@ fr:
       crypto_trend:
         name: "Tendance crypto"
         pitch: "Détient des cryptos seulement tant qu'elles montent et accélèrent."
-        rule: "Détenir %{asset} seulement tant que le prix dépasse sa moyenne à 50 jours et que la hausse accélère, selon le MACD."
+        rule: "Détenir %{asset} seulement tant que la hausse accélère, selon le MACD, et que le prix dépasse sa moyenne à 50 jours, où les jours récents pèsent plus."
       rsi_30_70:
         name: "RSI de 30 à 70"
         pitch: "Achète des actions survendues, au RSI sous 30, et les revend une fois surachetées, au-dessus de 70."
