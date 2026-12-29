@@ -10,7 +10,7 @@
     <% end %>
     <% if @sim.drawn? %>
       <%= render "shared/chart", chart_data: @sim.chart_data, chart_options: @sim.chart_options, chart_label: @sim.chart_label,
-                                 caption: @sim.chart_units %>
+                                 caption: @sim.chart_units, extra_controls: render("chart_end", sim: @sim) %>
     <% end %>
     <div id="simulation_figures"><%= render "figures", sim: @sim %></div>
     <% simulation_notes(@sim).each do |note| %>
