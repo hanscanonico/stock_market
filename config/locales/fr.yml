@@ -1,6 +1,6 @@
 fr:
   seo:
-    default_description: "Suivez les actions, ETF, crypto, forex, matières premières et taux d'intérêt. Simulez vos stratégies d'investissement avec VantageLedger."
+    default_description: "Testez une idée d'investissement sur les prix passés avant d'y mettre votre argent, trouvez les actions qui remplissent une condition et recevez un e-mail quand une action atteint votre prix."
     homepage:
       title: "Testez vos idées d'investissement en Bourse"
       description: "Voyez ce qu'une idée d'investissement aurait donné sur dix ans de cours de clôture quotidiens, et recevez un e-mail quand une action atteint votre prix."
@@ -63,9 +63,9 @@ fr:
       description: "Gérez vos recherches enregistrées et vos e-mails quotidiens de nouveaux résultats."
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
-      description: "Commencez gratuitement, essayez Pro 7 jours sans carte, ou passez à Pro pour %{price} € par mois : alertes, scans, backtests et agents Alpha Arena illimités."
+      description: "Commencez gratuitement, essayez Pro 7 jours sans carte, ou passez à Pro pour %{price} € par mois : tests d'idées, recherches d'actions, alertes et agents Alpha Arena illimités."
     share_cards:
-      site: "Les marchés, au cours du jour : alertes e-mail, graphiques, screener et backtests"
+      site: "Testez vos idées d'investissement avant d'y mettre votre argent : ce qu'elles auraient donné sur dix ans, face à la simple conservation"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
       overnight_returns: "Ce que 100 € dans le CAC 40 sont devenus, investis la nuit seulement, en séance seulement ou en permanence"
       buy_and_hold: "Les stratégies de trading battent-elles la simple conservation ? Leur part de réussite, selon le parcours de l'action"
@@ -887,7 +887,7 @@ fr:
   about:
     seo:
       title: "À propos"
-      description: "Qui gère VantageLedger, d'où viennent ses données de marché et comment signaler une correction."
+      description: "Ce que fait VantageLedger, qui le gère, ce qu'il vend, d'où viennent ses prix et comment signaler une erreur."
 
   support:
     array: # Rails' own words, used by to_sentence

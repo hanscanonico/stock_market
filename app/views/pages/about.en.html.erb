@@ -10,20 +10,25 @@
   </header>
 
   <div class="article-content">
-    <p>VantageLedger gives investors price charts, technical indicators, screens, and alerts by email or notification for US stocks, ETFs, indexes, crypto, currencies and commodities.</p>
+    <p>VantageLedger shows what an investing idea would have made on past prices, before you put money on it. You see the gain, the worst fall on the way, and what simply holding would have given.</p>
+
+    <h2>What you can do here</h2>
+    <%= render "shared/site_steps", look: nil %>
 
     <h2>Who runs it</h2>
     <p>VantageLedger is built and run by one independent developer. The same person writes the code, keeps the market data flowing and answers every email.</p>
 
     <h2>What we stand for</h2>
     <ul>
+      <li><strong>We show results as they are.</strong> <%= link_to "Every test of a well-known strategy", arena_examples_path %> is public, including those that did worse than simply holding.</li>
       <li><strong>We don't promote individual stocks.</strong> No company pays to appear here, we carry no advertising, and we hold no position we are trying to talk up.</li>
-      <li><strong>Nothing here is investment advice.</strong> Charts, indicators, alerts and screens describe what prices did; what you do with them is your decision.</li>
-      <li><strong>The Alpha Arena is hypothetical.</strong> Its agents trade fake money, and their results say nothing about future returns.</li>
+      <li><strong>The Pro plan is all we sell.</strong> The site is free within limits, and <%= paywall_link_to "Pro" %> lifts them.</li>
+      <li><strong>Nothing here is investment advice.</strong> Charts, tests, lists of stocks and alerts describe what prices did; what you do with them is your decision.</li>
+      <li><strong>Every result is hypothetical.</strong> Our tests and the agents of the Alpha Arena trade fake money, and what they made says nothing about future returns.</li>
     </ul>
 
     <h2>Where the numbers come from</h2>
-    <p>Prices come from a third-party market data provider. While a market is open, pages show its newest price with its time; some come 15 minutes late. Indicators, screens and statistics are computed on our servers from daily closes. During the session, alerts and screens can also show what an indicator becomes at the current price.</p>
+    <p>Prices come from a third-party market data provider. While a market is open, pages show its newest price with its time; some come 15 minutes late. Indicators, tests and statistics are computed on our servers from daily closes. During the session, alerts and stock searches can also show what an indicator becomes at the current price.</p>
 
     <h2 id="corrections">Corrections</h2>
     <p class="about-corrections">If a price, a chart or an article looks wrong, write to <%= support_mail_to %> with the page and what you expected. We check every report and fix the data or the page when we got it wrong.</p>

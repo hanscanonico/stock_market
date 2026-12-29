@@ -4,7 +4,7 @@ en:
       long: "%B %-d, %Y"
       session: "%b %-d, %Y"
   seo:
-    default_description: "Track stocks, ETFs, crypto, forex, commodities and interest rates. Simulate investment strategies with VantageLedger."
+    default_description: "Test an investing idea on past prices before you put money on it, find the stocks that meet a condition today, and get an email when one does."
     homepage:
       title: "Test investing ideas and get stock alerts"
       description: "See what an investing idea would have made on ten years of daily closing prices, find the stocks that meet a condition today, and get an email when one does."
@@ -67,7 +67,7 @@ en:
       description: "Manage your saved searches and daily new-match emails."
     pricing:
       title: "Pricing: Free and Pro Plans"
-      description: "Start free, try Pro for 7 days without a card, or get Pro for €%{price} a month: unlimited alerts, screener scans, backtests and Alpha Arena agents."
+      description: "Start free, try Pro for 7 days without a card, or get Pro for €%{price} a month: unlimited tests of your ideas, stock searches, alerts and Alpha Arena agents."
     alpha_arena:
       title: "Can Any Strategy Beat the S&P 500? Alpha Arena"
       agent_title: "%{name}: Results vs the S&P 500"
@@ -78,7 +78,7 @@ en:
       description: "AI models, rule-based agents and a monkey that picks at random trade fake money for one week to one year, scored against simply holding the S&P 500."
       answer: "AI models, fixed rules and random picks: in one-week rounds, the strategies have beaten the S&P 500 %{share} of the time so far, with fake money and after costs."
     share_cards:
-      site: "US stocks, at today's prices: email alerts, charts, screens and backtests"
+      site: "Test an investing idea before you put money on it: what it would have made over ten years, next to simply holding"
       arena: "Can any strategy beat the S&P 500? AI models and trading rules, scored daily with fake money"
       overnight_returns: "What $100 in the S&P 500 became since 1993, held only overnight, only during the session, or all the time"
       buy_and_hold: "Do trading strategies beat buy and hold? How often they made more, by what the stock did"
@@ -93,7 +93,7 @@ en:
       ai_assistants: "Questions that an AI assistant can answer with VantageLedger"
       super_bowl: "The Super Bowl indicator: each winner, the S&P 500 that year, and whether the rule was right"
     llms_txt:
-      summary: "VantageLedger tracks stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open, technical indicator charts on daily closes, screeners, email alerts, DCA simulations, a fake-money trading-agent leaderboard and free data-backed investing guides in English and French."
+      summary: "VantageLedger shows what an investing idea would have made on past prices, next to simply holding: a trading strategy, a sum invested once or an amount every month. It also finds the stocks that meet a condition today, sends email alerts, ranks AI models and trading rules that trade fake money, and publishes free investing guides and market statistics in English and French. It covers stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open and technical indicators on daily closes."
       sections: "Main sections"
       articles: "Investing guides"
       french_articles: "Investing guides in French"
@@ -848,7 +848,7 @@ en:
   about:
     seo:
       title: "About"
-      description: "Who runs VantageLedger, where its market data comes from, and how to report a correction."
+      description: "What VantageLedger does, who runs it, what it sells, where its prices come from, and how to report a mistake."
 
   support:
     seo:
