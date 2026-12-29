@@ -796,11 +796,6 @@ fr:
       title: "Est-ce que ça aurait marché ?"
       idea: "Idée"
       asset: "Actif"
-      rules:
-        dip_in_uptrend: "Acheter %{asset} après une forte baisse au sein d'une longue hausse. Revendre après le rebond."
-        golden_cross: "Détenir %{asset} seulement tant que sa moyenne à 50 jours dépasse sa moyenne à 200 jours."
-        200_day_average: "Détenir %{asset} seulement tant que son prix dépasse sa moyenne des 200 dernières séances."
-        rsi_30_70: "Acheter %{asset} quand son prix semble trop bas (RSI sous 30). Vendre quand il semble trop haut (RSI au-dessus de 70)."
       verdicts:
         beat: "Oui : elle a rapporté plus que de simplement conserver %{asset}."
         behind: "Non : il aurait mieux valu simplement conserver %{asset}."
@@ -1174,37 +1169,48 @@ fr:
     rule_templates:
       dip_in_uptrend:
         name: "Acheter le repli"
-        pitch: "Des actions en tendance haussière de fond qui viennent de chuter."
+        pitch: "Achète des actions en tendance haussière de fond qui viennent de chuter, et les revend après le rebond."
+        rule: "Acheter %{asset} après une forte baisse au sein d'une longue hausse. Revendre après le rebond."
       golden_cross:
         name: "Croix dorée"
-        pitch: "Des actions dont la moyenne à 50 jours dépasse la moyenne à 200 jours."
+        pitch: "Détient des actions seulement tant que leur moyenne à 50 jours dépasse leur moyenne à 200 jours."
+        rule: "Détenir %{asset} seulement tant que la moyenne à 50 jours dépasse la moyenne à 200 jours."
       breakout:
         name: "Cassure"
-        pitch: "Des actions qui sortent de leur fourchette de prix habituelle, vendues quand elles repassent sous son milieu."
+        pitch: "Achète des actions qui sortent par le haut de leur fourchette de prix habituelle, et les revend quand elles repassent sous son milieu."
+        rule: "Acheter %{asset} quand le prix sort par le haut de sa fourchette habituelle. Revendre quand il repasse sous le milieu de cette fourchette, la moyenne à 20 jours."
       crypto_trend:
         name: "Tendance crypto"
-        pitch: "Des cryptos qui montent et accélèrent. Du cash le reste du temps."
+        pitch: "Détient des cryptos seulement tant qu'elles montent et accélèrent."
+        rule: "Détenir %{asset} seulement tant que le prix dépasse sa moyenne à 50 jours et que la hausse accélère, selon le MACD."
       rsi_30_70:
         name: "RSI de 30 à 70"
-        pitch: "Des actions survendues, au RSI sous 30, vendues une fois surachetées, au-dessus de 70."
+        pitch: "Achète des actions survendues, au RSI sous 30, et les revend une fois surachetées, au-dessus de 70."
+        rule: "Acheter %{asset} quand le prix semble trop bas (RSI sous 30). Vendre quand il semble trop haut (RSI au-dessus de 70)."
       rsi_2:
         name: "RSI à 2 jours"
-        pitch: "Des actions en tendance haussière de fond qui viennent de baisser un jour ou deux, vendues dès qu'elles repassent leur moyenne à 5 jours."
+        pitch: "Achète des actions en tendance haussière de fond qui viennent de baisser un jour ou deux, et les revend dès qu'elles repassent leur moyenne à 5 jours."
+        rule: "Acheter %{asset} après un ou deux jours de baisse au sein d'une longue hausse. Revendre dès que le prix repasse sa moyenne à 5 jours."
       ema_9_21:
         name: "Croisement des EMA 9 et 21"
-        pitch: "Des actions dont la moyenne exponentielle à 9 jours dépasse celle à 21 jours."
+        pitch: "Détient des actions seulement tant que leur moyenne exponentielle à 9 jours dépasse celle à 21 jours."
+        rule: "Détenir %{asset} seulement tant que la moyenne à 9 jours dépasse la moyenne à 21 jours. Les deux donnent plus de poids aux jours récents."
       supertrend:
         name: "Supertrend"
-        pitch: "Des actions qui clôturent au-dessus de leur ligne Supertrend, vendues quand elles clôturent dessous."
+        pitch: "Achète des actions qui clôturent au-dessus de leur ligne Supertrend, et les revend quand elles clôturent dessous."
+        rule: "Détenir %{asset} seulement tant que le prix clôture au-dessus de la ligne Supertrend, qui le suit à une distance fixée par ses variations habituelles."
       ichimoku_cloud:
         name: "Nuage Ichimoku"
-        pitch: "Des actions qui clôturent au-dessus de leur nuage Ichimoku, vendues quand elles y retombent."
+        pitch: "Achète des actions qui clôturent au-dessus de leur nuage Ichimoku, et les revend quand elles y retombent."
+        rule: "Détenir %{asset} seulement tant que le prix clôture au-dessus du nuage Ichimoku, une bande tracée à partir des plus hauts et plus bas des derniers mois."
       macd_crossover:
         name: "Croisement du MACD"
-        pitch: "Des actions dont la ligne MACD passe au-dessus de sa ligne de signal, vendues quand elle repasse dessous."
+        pitch: "Achète des actions dont la ligne MACD passe au-dessus de sa ligne de signal, et les revend quand elle repasse dessous."
+        rule: "Acheter %{asset} quand le prix commence à accélérer : le MACD passe au-dessus de sa ligne de signal. Revendre quand il repasse dessous."
       200_day_average:
         name: "Moyenne à 200 jours"
-        pitch: "Des fonds cotés au-dessus de leur moyenne à 200 jours, vendus quand ils passent dessous."
+        pitch: "Détient des fonds seulement tant que leur prix dépasse leur moyenne à 200 jours."
+        rule: "Détenir %{asset} seulement tant que le prix dépasse la moyenne des 200 dernières séances."
     strategies:
       custom_rules: "Applique les règles d'achat et de vente de son propriétaire."
       fixed_mix: "Détient les actifs choisis par son propriétaire dans des proportions fixes, comme 60\_% d'actions et 40\_% d'obligations, et peut les y ramener à intervalles réguliers."
@@ -1471,7 +1477,6 @@ fr:
         failed: "Échec"
       show:
         title: "Backtest %{strategy}"
-        window: "du %{from} au %{to}"
         frictionless: "Sans frais"
         shared_note: "Backtest hypothétique, sur de vrais prix passés."
         enter_arena: "Le lancer au jour le jour, en argent fictif"
@@ -1480,7 +1485,6 @@ fr:
         running: "Backtest en cours…"
         running_hint: "Une longue période prend quelques minutes. Cette page se met à jour toute seule à la fin."
         equity: "Ce que sont devenus 100 000\_$"
-        prices_through: "Prix jusqu'au %{date}."
       summary:
         became: "Ce que sont devenus %{amount}"
         rounds: "Manches clôturées"
@@ -1519,8 +1523,8 @@ fr:
         missed: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}."
         fall: "La plus forte baisse de la répartition égale depuis un sommet est de %{fall}, contre %{own_fall} pour la stratégie."
       verdict:
-        ahead: "%{stake} sont devenus %{value} : %{gap} de plus qu'en gardant %{symbol}, qui donne %{benchmark}."
-        behind: "%{stake} sont devenus %{value} : %{gap} de moins qu'en gardant simplement %{symbol}, qui donne %{benchmark}."
+        ahead: "%{stake} sont devenus %{value} : %{gap} de plus que les %{benchmark} obtenus en gardant %{asset}."
+        behind: "%{stake} sont devenus %{value} : %{gap} de moins que les %{benchmark} obtenus en gardant simplement %{asset}."
       years:
         title: "Année par année"
         year: "Année"

@@ -22,7 +22,7 @@
             <th scope="row">
               <%= link_to_if row.path_params, row.name, row.path_params && arena_example_path(**row.path_params) %>
               <% if row.stance %>
-                <span class="block text-xs text-muted font-normal"><%= arena_stance(row.stance) %></span>
+                <span class="block text-xs text-muted font-normal"><%= arena_last_trade(row.stance) %></span>
               <% end %>
             </th>
             <td class="font-mono text-right"><%= arena_money(row.value) %></td>

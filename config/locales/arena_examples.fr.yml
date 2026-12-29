@@ -28,7 +28,7 @@ fr:
       title: "%{name} : la stratégie à l'épreuve"
       back: "← Toutes les stratégies testées"
       all: "Toutes les stratégies testées"
-      line: "%{stake} sont devenus %{value} du %{from} au %{to}. Conserver %{symbol} donnait %{benchmark}."
+      line: "%{stake} sont devenus %{value} du %{from} au %{to}. Conserver %{asset} donnait %{benchmark}."
       line_alone: "%{stake} sont devenus %{value} du %{from} au %{to}."
       see: "Voir le résultat complet"
       rules: "Les règles suivies"
@@ -46,7 +46,8 @@ fr:
       single:
         heading: "Les mêmes règles sur un seul actif"
         name: "%{name} sur %{asset}"
-        lead: "La stratégie « %{strategy} », sur %{asset} uniquement. Le reste du temps, l'argent attend en liquidités."
+        lead: "%{rule} Le reste du temps, l'argent attend en liquidités."
+        now: "Où elle en est"
         winner: "%{result}, mieux que conserver"
         tally: "%{total} tests portent sur un seul actif. Mieux que de le conserver\_: %{won}. Plus forte baisse moins profonde\_: %{calmer}."
         holding_tally:

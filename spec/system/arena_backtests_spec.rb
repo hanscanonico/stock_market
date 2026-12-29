@@ -48,8 +48,8 @@ RSpec.describe "Alpha Arena — backtests" do
 
     expect(page).to have_text("$100,000 became")
     expect(page).to have_text(I18n.t("arena.backtests.hypothetical"))
-    expect(page).to have_text("Prices through March 28, 2025")
-    expect(page).to have_text(/\$100,000 became \$[\d,]+: \$[\d,]+ (more|less) than (simply )?holding SPY/)
+    expect(page).to have_text("Mar 3 to Mar 28, 2025", count: 1)
+    expect(page).to have_text(/\$100,000 became \$[\d,]+: \$[\d,]+ (more|less) than (simply )?holding the S&P 500/)
     expect(page).to have_css("#rounds tbody tr", count: 4)
 
     within("#rounds") { click_link "1" }

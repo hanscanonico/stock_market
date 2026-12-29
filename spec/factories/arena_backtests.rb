@@ -24,6 +24,7 @@ FactoryBot.define do
       average_round_pct { 4 }
       fees_paid { 120 }
       equity { [["2025-03-03", 100_000.0], ["2025-03-28", 112_000.0]] }
+      benchmark_symbol { "SPY" if benchmark.any? || benchmark_return_pct }
     end
 
     # A user's own rules, tested in ten seconds: buy under an RSI of 30, sell above 90.

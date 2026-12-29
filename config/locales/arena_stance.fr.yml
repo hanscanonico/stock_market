@@ -5,6 +5,10 @@ fr:
         held: "investie depuis le %{since}"
         cash: "en liquidités depuis le %{since}"
         untraded: "en liquidités, aucun ordre passé"
+      last_trade:
+        held: "achat le %{since}"
+        cash: "vente le %{since}"
+        untraded: "aucun ordre passé"
       sentence:
         held: "À la clôture du %{on}, cette stratégie était investie, depuis un achat le %{since}."
         cash: "À la clôture du %{on}, cette stratégie était en liquidités, depuis une vente le %{since}."

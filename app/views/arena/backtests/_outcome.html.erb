@@ -1,0 +1,16 @@
+<%# locals: (page:) %>
+<section class="arena-panel" id="outcome">
+  <h2><%= arena_backtest_verdict(page) || t("arena.backtests.show.equity") %></h2>
+  <p class="text-sm text-muted m-0"><%= arena_backtest_window(page) %></p>
+  <% arena_verdict_checks(page).each do |check| %>
+    <p class="arena-verdict-check"><%= check %></p>
+  <% end %>
+  <%# Kept through the page's own updates, which would empty the chart. %>
+  <%= tag.div id: "equity-#{page.backtest.token}", data: { turbo_permanent: page.live_updates? || nil } do %>
+    <%= render "arena/line_chart", data: page.chart_data, options: page.chart_options, label: t("arena.backtests.show.equity") %>
+  <% end %>
+  <% if (starts = arena_late_starts(page.late_starts)) %>
+    <p class="arena-verdict-check"><%= starts %></p>
+  <% end %>
+</section>
+<p class="text-sm text-muted mb-6"><%= arena_backtest_caveats.join(" ") %></p>

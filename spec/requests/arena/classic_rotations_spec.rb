@@ -62,7 +62,7 @@ RSpec.describe "Arena well-known rotations" do
               "Chooses again every month, counted from the day it starts"])
     expect(text(".arena-header .arena-rulebook + p"))
       .to eq("Its funds: Foreign Stocks (EFA), S&P 500 Fund (SPY), Bond Market (AGG)")
-    expect(text(".arena-verdict")).to include("$100,000 became $180,000")
+    expect(text("#outcome h2")).to include("$100,000 became $180,000")
     expect(response.parsed_body.title).to start_with("Dual momentum: backtest, 2007-2024")
     expect(description).to include("$100,000 became $180,000", "The best of 2 over 12 months, or AGG.")
     expect(response.body).to include(%(href="#{arena_rotation_path('sector-rotation')}"))

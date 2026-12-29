@@ -27,6 +27,7 @@ module Arena
 
     def name = I18n.t("arena.rule_templates.#{key}.name")
     def pitch = I18n.t("arena.rule_templates.#{key}.pitch")
+    def rule_on(asset) = I18n.t("arena.rule_templates.#{key}.rule", asset: asset)
     def slug = key.dasherize
     def article = Article.find(guide)
 

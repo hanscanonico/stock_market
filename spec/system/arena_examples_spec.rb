@@ -28,7 +28,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
 
     click_link "Golden cross"
     expect(page).to have_css("h1", text: "Golden cross: the strategy, tested")
-    expect(page).to have_text("$100,000 became $112,000: $7,000 more than holding SPY, which became $105,000.")
+    expect(page).to have_text("$100,000 became $112,000: $7,000 more than holding the S&P 500 (SPY), which became $105,000.")
     expect(page).to have_text("Buys when SMA (50) is above SMA (200)")
     expect(page).to have_no_text("At the close of")
     expect(page).to have_link(Article.find("golden-cross-death-cross").headline)
@@ -41,7 +41,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
 
     click_link "Change its rules"
     expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
-    expect(page).to have_text("Golden cross: $100,000 became $112,000 from Mar 3, 2025 to Apr 30, 2025. Holding SPY gave $105,000.")
+    expect(page).to have_text("Golden cross: $100,000 became $112,000 from Mar 3, 2025 to Apr 30, 2025. Holding the S&P 500 (SPY) gave $105,000.")
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross")
   end
 
@@ -53,7 +53,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     within(".tested-idea") do
       expect(page).to have_text("Buy Apple after a sharp drop in a long rise.")
       click_link "Golden cross"
-      expect(page).to have_text("Own Apple only while its 50-day average price is above its 200-day average.")
+      expect(page).to have_text("Own Apple only while the 50-day average price is above the 200-day average.")
     end
     expect(page).to have_css("h1", text: "Do popular trading strategies beat the market?")
 
@@ -113,9 +113,9 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(find_link("$90,000")["aria-label"]).to eq("Golden cross on Bitcoin: $90,000")
     click_link "$90,000"
     expect(page).to have_css("h1", text: "Golden cross on Bitcoin: the strategy, tested")
-    expect(page).to have_text("trading only Bitcoin").and have_text("$15,000 less than simply holding BTC-USD")
+    expect(page).to have_text("Own Bitcoin only while").and have_text("$15,000 less than simply holding Bitcoin")
     expect(find(".arena-singles tr", text: "Bitcoin")).to have_no_link
-    expect(all(".arena-singles tbody th").map(&:text)).to match([/\(SPY\)\s+holding since Apr 1, 2025/, /Bitcoin\s+in cash, no trade yet/])
+    expect(all(".arena-singles tbody th").map(&:text)).to match([/\(SPY\)\s+bought on Apr 1, 2025/, /Bitcoin\s+no trade yet/])
     expect(page).to have_link("$112,000", href: "/alpha-arena/examples/golden-cross/spy")
     expect(page).to have_link("Golden cross: the strategy, tested").and have_no_text("Other strategies on")
 

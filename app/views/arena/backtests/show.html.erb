@@ -12,10 +12,12 @@
     <div>
       <h1 class="arena-own-name"><%= @page.heading %></h1>
       <% if @page.name %><p class="mt-1"><%= @page.title %></p><% end %>
-      <p class="text-muted mt-1">
-        <% unless @page.continuous? %><span class="badge badge-info"><%= t("arena.horizons.#{@page.backtest.horizon}") %></span><% end %>
-        <%= t("arena.backtests.show.window", from: l(@page.starts_on, format: :long), to: l(@page.ends_on, format: :long)) %>
-      </p>
+      <% unless @page.continuous? %>
+        <p class="mt-1"><span class="badge badge-info"><%= t("arena.horizons.#{@page.backtest.horizon}") %></span></p>
+      <% end %>
+      <% unless @page.status_succeeded? %>
+        <p class="text-muted mt-1"><%= arena_backtest_window(@page) %></p>
+      <% end %>
       <%= render "arena/recipe", recipe: @page.recipe, in_rounds: !@page.continuous? %>
       <p class="text-sm text-muted mt-1">
         <%= render "arena/settings", settings: @page.settings %>
@@ -41,8 +43,6 @@
     </div>
   </div>
 
-  <p class="text-sm text-muted mb-6"><%= arena_backtest_caveats.join(" ") %></p>
-
   <% if @page.failed? %>
     <div class="alert alert-error"><%= t("arena.backtests.show.failed") %></div>
   <% elsif @page.running? %>
@@ -54,7 +54,8 @@
       </div>
     </div>
   <% else %>
-    <%= render "arena/backtests/results", page: @page %>
+    <%= render "arena/backtests/outcome", page: @page %>
+    <%= render "arena/backtests/details", page: @page %>
     <%= render "arena/backtests/alerts", alerts: @page.alerts, limits: @page.rulebook.limits.any? if @page.alerts.any? %>
   <% end %>
 

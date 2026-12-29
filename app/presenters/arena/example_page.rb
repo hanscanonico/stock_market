@@ -25,7 +25,7 @@ module Arena
     delegate :name, to: :example
 
     def lead
-      symbol ? I18n.t("arena.examples.single.lead", strategy: template.name, asset: example.asset_in_text) : pitch
+      symbol ? I18n.t("arena.examples.single.lead", rule: example.rule) : pitch
     end
 
     def seo_title

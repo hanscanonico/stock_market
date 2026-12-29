@@ -757,11 +757,6 @@ en:
       title: "Would it have worked?"
       idea: "Idea"
       asset: "Asset"
-      rules:
-        dip_in_uptrend: "Buy %{asset} after a sharp drop in a long rise. Sell once it has bounced back."
-        golden_cross: "Own %{asset} only while its 50-day average price is above its 200-day average."
-        200_day_average: "Own %{asset} only while its price is above its average of the last 200 trading days."
-        rsi_30_70: "Buy %{asset} when it looks oversold (RSI under 30). Sell when it looks overbought (RSI over 70)."
       verdicts:
         beat: "Yes: it did better than simply holding %{asset}."
         behind: "No: simply holding %{asset} did better."
@@ -998,37 +993,48 @@ en:
     rule_templates:
       dip_in_uptrend:
         name: "Buy the dip"
-        pitch: "Stocks in a long-term uptrend that have just been sold off."
+        pitch: "Buys stocks in a long-term uptrend that have just been sold off, and sells them once they bounce back."
+        rule: "Buy %{asset} after a sharp drop in a long rise. Sell once the price has bounced back."
       golden_cross:
         name: "Golden cross"
-        pitch: "Stocks whose 50-day average is above their 200-day average."
+        pitch: "Owns stocks only while their 50-day average is above their 200-day average."
+        rule: "Own %{asset} only while the 50-day average price is above the 200-day average."
       breakout:
         name: "Breakout"
-        pitch: "Stocks breaking out of their usual price range, sold once they fall back below its middle."
+        pitch: "Buys stocks that break out of their usual price range, and sells them once they fall back below its middle."
+        rule: "Buy %{asset} when the price breaks above its usual range. Sell once it falls back below the middle of that range, the 20-day average."
       crypto_trend:
         name: "Crypto trend"
-        pitch: "Coins that are rising and gaining speed. Cash the rest of the time."
+        pitch: "Owns coins only while they rise and gain speed."
+        rule: "Own %{asset} only while the price is above its 50-day average and the rise gains speed, as the MACD measures it."
       rsi_30_70:
         name: "RSI 30 to 70"
-        pitch: "Oversold stocks, with an RSI under 30, sold once they are overbought, over 70."
+        pitch: "Buys oversold stocks, with an RSI under 30, and sells them once they are overbought, over 70."
+        rule: "Buy %{asset} when the price looks oversold (RSI under 30). Sell when it looks overbought (RSI over 70)."
       rsi_2:
         name: "2-day RSI"
-        pitch: "Stocks in a long-term uptrend that just fell for a day or two, sold once back above their 5-day average."
+        pitch: "Buys stocks in a long-term uptrend that just fell for a day or two, and sells them once they are back above their 5-day average."
+        rule: "Buy %{asset} when the price falls for a day or two in a long rise. Sell once it is back above its 5-day average."
       ema_9_21:
         name: "9/21 EMA crossover"
-        pitch: "Stocks whose 9-day exponential average is above their 21-day one."
+        pitch: "Owns stocks only while their 9-day exponential average is above their 21-day one."
+        rule: "Own %{asset} only while the 9-day average price is above the 21-day average. Both give recent days more weight."
       supertrend:
         name: "Supertrend"
-        pitch: "Stocks closing above their Supertrend line, sold once they close below it."
+        pitch: "Buys stocks that close above their Supertrend line, and sells them once they close below it."
+        rule: "Own %{asset} only while the price closes above the Supertrend line, which follows it at a distance set by its usual swings."
       ichimoku_cloud:
         name: "Ichimoku cloud"
-        pitch: "Stocks closing above their Ichimoku cloud, sold once they fall back into it."
+        pitch: "Buys stocks that close above their Ichimoku cloud, and sells them once they fall back into it."
+        rule: "Own %{asset} only while the price closes above the Ichimoku cloud, a band drawn from the highs and lows of the past months."
       macd_crossover:
         name: "MACD crossover"
-        pitch: "Stocks whose MACD line crosses above its signal line, sold once it falls back below."
+        pitch: "Buys stocks whose MACD line crosses above its signal line, and sells them once it falls back below."
+        rule: "Buy %{asset} when the price starts gaining speed: the MACD crosses above its signal line. Sell once the MACD is back below."
       200_day_average:
         name: "200-day average"
-        pitch: "Funds priced above their 200-day average, sold once they fall below it."
+        pitch: "Owns funds only while they are priced above their 200-day average."
+        rule: "Own %{asset} only while the price is above the average of the last 200 trading days."
     strategies:
       custom_rules: "Trades its owner's own buy and sell rules."
       fixed_mix: "Holds its owner's mix of assets at set percentages, such as 60% stocks and 40% bonds, and can bring it back to them on a schedule."
@@ -1295,7 +1301,6 @@ en:
         failed: "Failed"
       show:
         title: "%{strategy} backtest"
-        window: "%{from} to %{to}"
         frictionless: "No fees"
         shared_note: "A hypothetical backtest on real past prices."
         enter_arena: "Run it live with fake money"
@@ -1304,7 +1309,6 @@ en:
         running: "Running your backtest…"
         running_hint: "Long windows take a few minutes. This page updates by itself when the run finishes."
         equity: "What $100,000 became"
-        prices_through: "Prices through %{date}."
       summary:
         became: "%{amount} became"
         rounds: "Settled rounds"
@@ -1342,8 +1346,8 @@ en:
         missed: "An equal split across every asset on its list, renewed each year, gave %{value}."
         fall: "The equal split's worst drop from a high was %{fall}, against %{own_fall} for the strategy."
       verdict:
-        ahead: "%{stake} became %{value}: %{gap} more than holding %{symbol}, which became %{benchmark}."
-        behind: "%{stake} became %{value}: %{gap} less than simply holding %{symbol}, which became %{benchmark}."
+        ahead: "%{stake} became %{value}: %{gap} more than holding %{asset}, which became %{benchmark}."
+        behind: "%{stake} became %{value}: %{gap} less than simply holding %{asset}, which became %{benchmark}."
       years:
         title: "Year by year"
         year: "Year"

@@ -43,12 +43,26 @@ RSpec.describe "Arena::Examples" do
               [3, "Croix dorée sur le Bitcoin", nil]])
   end
 
+  it "says what the strategy does, what it made, then where it stands, before any detail", :aggregate_failures do
+    create(:arena_backtest, :example, :often_right, example_symbol: "SPY", sides: { "2025-04-01" => "buy" })
+    get "/alpha-arena/examples/golden-cross/spy"
+
+    expect(response.parsed_body.at_css(".arena-lead").text)
+      .to eq("Own the S&P 500 (SPY) only while the 50-day average price is above the 200-day average. " \
+             "The money waits in cash the rest of the time.")
+    expect(response.parsed_body.css("main h1, main h2, main canvas, main .arena-stats").map { it.text.squish.presence || it.name }.first(6))
+      .to match(["Golden cross on the S&P 500 (SPY): the strategy, tested",
+                 "$100,000 became $112,000: $7,000 more than holding the S&P 500 (SPY), which became $105,000.",
+                 "canvas", "Where it stands now", a_string_including("Worst drop"), a_string_including("Winning trades")])
+    expect(response.parsed_body.text.scan("Hypothetical backtest: no real trades.").size).to eq(1)
+  end
+
   it "adds to its description how often the strategy won, once it has sold enough", :aggregate_failures do
     create(:arena_backtest, :example, :often_right, example_key: "breakout", example_symbol: "SPY")
     create(:arena_backtest, :example, :often_right, example_key: "breakout", days_invested_pct: nil)
     create(:arena_backtest, :example, :often_right, example_key: "rsi_30_70", closed_trades_count: 4, winning_trades_count: 4)
-    ends = { "breakout/spy" => "Holding SPY gave $105,000. The strategy won 90% of its 10 closed trades and was invested 20% of the time.",
-             "breakout" => "Holding SPY gave $105,000. The strategy won 90% of its 10 closed trades.",
+    ends = { "breakout/spy" => "Holding the S&P 500 (SPY) gave $105,000. The strategy won 90% of its 10 closed trades and was invested 20% of the time.",
+             "breakout" => "Holding the S&P 500 (SPY) gave $105,000. The strategy won 90% of its 10 closed trades.",
              "rsi-30-70" => Arena::RuleTemplate.find("rsi_30_70").pitch }
 
     ends.each do |path, ending|

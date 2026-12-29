@@ -24,13 +24,13 @@ RSpec.describe "Reading backtests through MCP" do
 
   def sentences_on_page(backtest)
     get arena_backtest_path(token: backtest.token)
-    response.parsed_body.css(".arena-verdict, .arena-verdict-check, #luck h2 + p").map { |node| node.text.squish }
+    response.parsed_body.css("#outcome h2, .arena-verdict-check, #luck h2 + p").map { |node| node.text.squish }
   end
 
   it "says first what the result is worth, in the words of the page", :aggregate_failures do
     verdict = read(backtest = mix)["verdict"]
 
-    expect(verdict[0]).to eq("$100,000 became $200,000: $50,000 more than holding SPY, which became $150,000.")
+    expect(verdict[0]).to eq("$100,000 became $200,000: $50,000 more than holding the S&P 500 (SPY), which became $150,000.")
     expect(verdict[1]).to start_with("But an equal split across every asset on its list, renewed each year, gave $260,000.")
                       .and(end_with("The equal split's worst drop from a high was -30.00%, against -20.00% for the strategy."))
     expect(verdict[2]).to start_with("Started up to 28 days later, the same rules ended between $150,000 and $210,000.")

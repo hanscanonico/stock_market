@@ -16,7 +16,7 @@ RSpec.describe "Strategies tested on an asset" do
       expect(page).to have_css("h2", text: "Trading strategies tested on Apple")
       expect(page).to have_text("day by day from Mar 3, 2025 to Apr 30, 2025, trading costs included. 2 of the 2 beat simply holding.")
       expect(find("tr.arena-benchmark-row").text(normalize_ws: true)).to eq("Simply holding $105,000 -30.00%")
-      expect(find("tr", text: "Golden cross").text(normalize_ws: true)).to eq("Golden cross holding since Apr 1, 2025 $112,000 -20.00%")
+      expect(find("tr", text: "Golden cross").text(normalize_ws: true)).to eq("Golden cross bought on Apr 1, 2025 $112,000 -20.00%")
       click_link "Golden cross"
     end
     expect(page).to have_current_path("/alpha-arena/examples/golden-cross/aapl")
@@ -27,7 +27,7 @@ RSpec.describe "Strategies tested on an asset" do
     visit "/fr/instruments/AAPL"
     expect(page).to have_css("h2", text: "Stratégies de trading testées sur Apple")
     expect(page).to have_link("Croix dorée", href: "/fr/alpha-arena/examples/golden-cross/aapl")
-    expect(page).to have_text("investie depuis le 1er avril 2025")
+    expect(page).to have_text("achat le 1er avril 2025")
 
     create(:stock, symbol: "IBM")
     visit "/instruments/IBM"

@@ -8,7 +8,7 @@ RSpec.describe ArenaBacktestsHelper do
                                                 final_value: 347_417.4, benchmark_final_value: 688_156.8,
                                                 untouched: Arena::BacktestPage::Untouched.new(points: [["2007-06-01", 100_000], ["2026-12-24", 370_058.8]]))
 
-    expect(helper.arena_backtest_verdict(page)).to eq("$100,000 became $347,417: $340,740 less than simply holding SPY, which became $688,157.")
+    expect(helper.arena_backtest_verdict(page)).to eq("$100,000 became $347,417: $340,740 less than simply holding the S&P 500 (SPY), which became $688,157.")
     expect(helper.arena_untouched_check(page)).to start_with("Never rebalanced, the same mix would have become $370,059: $22,642 more.")
   end
 

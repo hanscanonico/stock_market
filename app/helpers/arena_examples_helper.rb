@@ -16,7 +16,8 @@ module ArenaExamplesHelper
     t(example.benchmark_value ? "arena.examples.line" : "arena.examples.line_alone",
       stake: arena_money(Arena::Backtest::STAKE), value: arena_money(example.final_value),
       from: arena_date(example.starts_on), to: arena_date(example.ends_on),
-      symbol: example.benchmark_symbol, benchmark: arena_money(example.benchmark_value))
+      asset: (arena_held_name(example.benchmark_symbol) if example.benchmark_value),
+      benchmark: arena_money(example.benchmark_value))
   end
 
   # The result, then how often the strategy was right, or what it is while a rate would mislead.
@@ -43,9 +44,10 @@ module ArenaExamplesHelper
     link_to value, path, class: shown, aria: { label: label }
   end
 
-  def arena_stance(stance)
-    t(arena_stance_key(stance), scope: "arena.stance.short", since: stance.since && arena_date(stance.since))
-  end
+  def arena_stance(stance) = arena_stance_words(stance, :short)
+
+  # Beside a test's figures, where "in cash" would leave open whose.
+  def arena_last_trade(stance) = arena_stance_words(stance, :last_trade)
 
   def arena_stance_sentence(stance, on:)
     t(arena_stance_key(stance), scope: "arena.stance.sentence", on: arena_date(on),
@@ -77,7 +79,7 @@ module ArenaExamplesHelper
   def arena_starting_facts(test)
     t("arena.starting_points.facts", dates: arena_backtest_window(test), drop: arena_share(test.max_drawdown_pct),
                                      held_drop: arena_share(test.benchmark_max_drawdown_pct),
-                                     held: t("arena.examples.assets.#{test.benchmark_symbol.downcase}.in_text"))
+                                     held: arena_held_name(test.benchmark_symbol))
   end
 
   private
@@ -89,6 +91,10 @@ module ArenaExamplesHelper
                                                     share: arena_share(record.win_rate_pct),
                                                     closed: arena_count(record.closed_trades_count),
                                                     invested: arena_share(record.days_invested_pct))
+  end
+
+  def arena_stance_words(stance, form)
+    t(arena_stance_key(stance), scope: ["arena.stance", form], since: stance.since && arena_date(stance.since))
   end
 
   def arena_stance_key(stance)

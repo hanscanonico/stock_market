@@ -18,7 +18,7 @@
         <tr class="asset-table-row">
           <th scope="row">
             <%= t("arena.examples.assets.#{symbol.downcase}.label") %>
-            <span class="block text-xs text-muted font-normal"><%= arena_stance(singles.stance(result)) %></span>
+            <span class="block text-xs text-muted font-normal"><%= arena_last_trade(singles.stance(result)) %></span>
           </th>
           <td class="font-mono text-right"><%= arena_single_result(result) %></td>
           <td class="font-mono text-right"><%= arena_money(result.benchmark_value) %></td>
