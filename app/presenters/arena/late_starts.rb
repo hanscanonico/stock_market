@@ -9,7 +9,7 @@ module Arena
       @days = starts.map(&:first)
       @values = starts.map(&:last)
       @first_day = first_day
-      @held = (@days.map { |day| held_from(day, benchmark) } if benchmark.any?)
+      @benchmark = benchmark
     end
 
     def low = @values.min
@@ -17,19 +17,26 @@ module Arena
     def count = @values.size
     def days = (@days.last.to_date - @first_day.to_date).to_i
 
-    # How many made more than holding; nil without a benchmark.
-    def ahead = @held&.zip(@values)&.count { |held, value| value.round > held.round }
+    # One each, against holding from the same day; nil without a benchmark.
+    def verdicts
+      last_day = @benchmark.last&.first&.to_date
+      held&.zip(@values, @days)&.map do |amount, value, day|
+        LevelWithHolding.compare(value, amount, days: (last_day - day.to_date).to_i)
+      end
+    end
 
     # Beside holding too, whose own result moves with the first day.
     def far_apart?
-      beside = @held&.zip(@values)&.map { |held, value| value.fdiv(held) }
+      beside = held&.zip(@values)&.map { |amount, value| value.fdiv(amount) }
       [@values, beside].compact.all? { |ends| ends.max > ends.min * FAR_APART }
     end
 
     private
 
-    def held_from(day, benchmark)
-      (Backtest::STAKE * benchmark.last.last).fdiv(benchmark.take_while { |date, _| date <= day }.last.last)
+    def held = @held ||= (@days.map { |day| held_from(day) } if @benchmark.any?)
+
+    def held_from(day)
+      (Backtest::STAKE * @benchmark.last.last).fdiv(@benchmark.take_while { |date, _| date <= day }.last.last)
     end
   end
 end

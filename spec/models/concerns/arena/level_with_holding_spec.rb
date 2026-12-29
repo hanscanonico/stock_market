@@ -18,4 +18,9 @@ RSpec.describe Arena::LevelWithHolding do
 
     expect(level).to eq([true, false, false])
   end
+
+  it "says which made more beyond that" do
+    expect([99_000, 99_600, 100_400, 101_000].map { described_class.compare(it, 100_000, days: 365) })
+      .to eq(%i[behind level level ahead])
+  end
 end

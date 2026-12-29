@@ -20,14 +20,14 @@ RSpec.describe ArenaBacktestsHelper do
   end
 
   it "says which of the two fell more on the way, as the falls are shown" do
-    said = [[-47.53, -66.34], [-20, 0], [-33.72, -34.4], [nil, nil]].map do |own, held|
+    said = [[-47.53, -66.34], [-20, 0], [-33.72, -34.4], [-0.3, -20], [nil, nil]].map do |own, held|
       page = instance_double(Arena::BacktestPage, max_drawdown: own, benchmark_max_drawdown: held, benchmark_symbol: "NVDA")
       helper.arena_fall_verdict(page)
     end
 
     expect(said).to eq(["It fell less on the way: down 48% from a high at worst, against 66% for holding Nvidia.",
                         "It fell more on the way: down 20% from a high at worst, against 0% for holding Nvidia.",
-                        "It fell as much on the way: down 34% from a high at worst, like holding Nvidia.", nil])
+                        "It fell as much on the way: down 34% from a high at worst, like holding Nvidia.", nil, nil])
   end
 
   it "says which assets the strategy had to do without, and for how long", :aggregate_failures do
@@ -46,28 +46,34 @@ RSpec.describe ArenaBacktestsHelper do
 
   describe "#arena_late_starts" do
     def late_starts(**given)
-      late = instance_double(Arena::LateStarts, low: 90_000, high: 130_000, days: 20, count: 4, ahead: 2, far_apart?: false, **given)
+      late = instance_double(Arena::LateStarts, low: 90_000, high: 130_000, days: 20, count: 4, verdicts: nil, far_apart?: false,
+                                                **given)
       helper.arena_late_starts(instance_double(Arena::BacktestPage, late_starts: late, benchmark_symbol: "NVDA"))
     end
 
     it "gives a range, or a single amount if every start ended with the same one", :aggregate_failures do
       expect(late_starts).to include("between $90,000 and $130,000")
-      expect(late_starts(low: 64_655.1, high: 64_655.3, ahead: nil))
+      expect(late_starts(low: 64_655.1, high: 64_655.3))
         .to eq("Started up to 20 days later, the same rules ended with $64,655 every time.")
     end
 
-    it "says how many of them made more than holding from the same day" do
-      said = [0, 1, 2, 4].map { |ahead| late_starts(ahead: ahead).split(". ").last }
+    it "says how often they made more than holding from the same day" do
+      said = [%i[behind behind behind behind], %i[level level level level], %i[level behind behind level],
+              %i[behind ahead level behind], %i[ahead ahead level behind], %i[ahead ahead ahead ahead]].map do |verdicts|
+        late_starts(verdicts: verdicts).split(". ").last
+      end
 
       expect(said).to eq(["Each time, that was less than holding Nvidia from the same day.",
+                          "Each time, that was about as much as holding Nvidia from the same day.",
+                          "Not once was that clearly more than holding Nvidia from the same day.",
                           "Once out of 4, that was more than holding Nvidia from the same day.",
                           "2 times out of 4, that was more than holding Nvidia from the same day.",
                           "Each time, that was more than holding Nvidia from the same day."])
     end
 
     it "calls it luck once a few days change the result by a lot" do
-      expect(late_starts(ahead: 4, far_apart?: true))
-        .to end_with("from the same day. A range that wide, for a few days' delay, shows how much luck is in the result.")
+      expect(late_starts(verdicts: %i[ahead ahead ahead ahead], far_apart?: true))
+        .to end_with("from the same day. A range that wide, for so small a change of dates, shows how much luck is in the result.")
     end
   end
 

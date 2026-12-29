@@ -31,7 +31,7 @@ module ArenaBacktestsHelper
   # What the final amounts hide, and what most rules change.
   def arena_fall_verdict(page)
     fall, held_fall = [page.max_drawdown, page.benchmark_max_drawdown].map { |pct| pct&.abs&.round }
-    return unless fall && held_fall
+    return unless fall&.positive? && held_fall
 
     outcome = { -1 => "smaller", 0 => "same", 1 => "larger" }.fetch(fall <=> held_fall)
     t(outcome, scope: "arena.backtests.fall", fall: arena_share(fall), held_fall: arena_share(held_fall),
@@ -43,8 +43,7 @@ module ArenaBacktestsHelper
 
     fall = page.even_split_max_drawdown
     [t(page.even_split_verdict, scope: "arena.backtests.even_split", value: arena_money(page.even_split_final_value)),
-     (t("arena.backtests.even_split.fall", fall: arena_pct(fall), own_fall: arena_pct(page.max_drawdown)) if fall)]
-      .compact.join(" ")
+     (t("arena.backtests.even_split.fall", fall: arena_share(fall.abs)) if fall)].compact.join(" ")
   end
 
   # Rebalancing is about the fall as much as the gain, and often costs some of the gain.
@@ -53,7 +52,7 @@ module ArenaBacktestsHelper
     t(alone.final_value > page.final_value ? :more : :less,
       scope: "arena.backtests.untouched",
       value: arena_money(alone.final_value), gap: arena_gap(alone.final_value, page.final_value),
-      fall: arena_pct(alone.max_drawdown), own_fall: arena_pct(page.max_drawdown))
+      fall: arena_share(alone.max_drawdown.abs))
   end
 
   def arena_late_assets(late)
@@ -91,9 +90,10 @@ module ArenaBacktestsHelper
   private
 
   def arena_late_starts_beside(late, symbol)
-    ahead = late.ahead or return
-    often = { 0 => "never", late.count => "always" }.fetch(ahead, "sometimes")
-    t(often, scope: "arena.backtests.late_starts", count: ahead, total: late.count, asset: arena_held_name(symbol))
+    verdicts = late.verdicts or return
+    key = verdicts.uniq.many? ? "sometimes" : verdicts.first
+    t(key, scope: "arena.backtests.late_starts", count: verdicts.count(:ahead), total: late.count,
+           asset: arena_held_name(symbol))
   end
 
   # Between the amounts as they are shown, so that the sentence adds up to the dollar.

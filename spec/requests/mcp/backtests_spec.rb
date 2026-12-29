@@ -32,11 +32,11 @@ RSpec.describe "Reading backtests through MCP" do
 
     expect(verdict[0]).to eq("$100,000 became $200,000: $50,000 more than holding the S&P 500 (SPY), which became $150,000.")
     expect(verdict[1]).to eq("It fell more on the way: down 20% from a high at worst, against 0% for holding the S&P 500 (SPY).")
-    expect(verdict[2]).to start_with("But an equal split across every asset on its list, renewed each year, gave $260,000.")
-                      .and(end_with("The equal split's worst drop from a high was -30.00%, against -20.00% for the strategy."))
+    expect(verdict[2]).to start_with("An equal split across every asset on its list, renewed each year, gave $260,000.")
+                      .and(end_with("The equal split's worst drop from a high was 30%."))
     expect(verdict[3]).to eq("Started up to 28 days later, the same rules ended between $150,000 and $210,000. " \
                              "Once out of 2, that was more than holding the S&P 500 (SPY) from the same day. " \
-                             "A range that wide, for a few days' delay, shows how much luck is in the result.")
+                             "A range that wide, for so small a change of dates, shows how much luck is in the result.")
     expect(verdict).to eq(sentences_on_page(backtest))
   end
 
@@ -166,7 +166,7 @@ RSpec.describe "Reading backtests through MCP" do
     first, fall, split = answer["verdict"].map { |sentence| sentence.gsub(/[[:space:]]/, " ") }
     expect(first).to start_with("100 000 $ sont devenus 200 000 $ : 50 000 $ de plus")
     expect(fall).to eq("En chemin, la baisse a été plus forte : 20 % au pire depuis un sommet, contre 0 % en gardant le S&P 500 (SPY).")
-    expect(split).to end_with("La plus forte baisse de la répartition égale depuis un sommet est de -30,00 %, contre -20,00 % pour la stratégie.")
+    expect(split).to end_with("La plus forte baisse de la répartition égale depuis un sommet est de 30 %.")
     expect(answer["keep_in_mind"].last).to include("l'argent en attente ne rapporte rien")
     expect(answer.to_json).not_to match(/&#?\w+;|translation missing/i)
   end

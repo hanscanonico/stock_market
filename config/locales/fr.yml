@@ -805,7 +805,8 @@ fr:
         behind: "Non : il aurait mieux valu simplement conserver %{asset}."
         lost: "Non : elle a perdu de l'argent, et il aurait mieux valu simplement conserver %{asset}."
         lost_less: "Non : elle a perdu de l'argent, mais moins qu'en conservant simplement %{asset}."
-        level: "À peine : elle a rapporté à peu près autant que de simplement conserver %{asset}."
+        level: "Pas vraiment : elle a rapporté à peu près autant qu'en conservant simplement %{asset}."
+        lost_level: "Non : elle a perdu de l'argent, à peu près autant qu'en conservant simplement %{asset}."
       became: "Ce que %{amount} sont devenus, frais compris"
       holding: "Acheter et conserver"
       drop: "jusqu'à %{drop} de baisse"
@@ -1553,7 +1554,7 @@ fr:
         trades:
           zero: "aucun achat ni vente"
           one: "%{number} achat"
-          other: "%{number} achats et ventes"
+          other: "%{number} achats ou ventes"
         benchmark: "%{asset} acheté et conservé (sans frais)"
         no_benchmark: "%{asset} n'a pas de prix le %{date} : ce test n'a donc pas de référence."
         average: "Manche moyenne"
@@ -1568,21 +1569,23 @@ fr:
       late_starts:
         alike: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent à chaque fois avec %{low}."
         range: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent entre %{low} et %{high}."
-        always: "C'est à chaque fois plus qu'en gardant %{asset} depuis le même jour."
-        never: "C'est à chaque fois moins qu'en gardant %{asset} depuis le même jour."
+        ahead: "À chaque fois, c'est plus qu'en gardant %{asset} depuis le même jour."
+        behind: "À chaque fois, c'est moins qu'en gardant %{asset} depuis le même jour."
+        level: "À chaque fois, c'est à peu près autant qu'en gardant %{asset} depuis le même jour."
         sometimes:
-          one: "C'est une fois sur %{total} plus qu'en gardant %{asset} depuis le même jour."
-          other: "C'est %{count} fois sur %{total} plus qu'en gardant %{asset} depuis le même jour."
-        far_apart: "Un tel écart entre ces montants, pour quelques jours de décalage, montre la part de chance dans le résultat."
+          zero: "Ce n'est jamais nettement plus qu'en gardant %{asset} depuis le même jour."
+          one: "Une fois sur %{total}, c'est plus qu'en gardant %{asset} depuis le même jour."
+          other: "%{count} fois sur %{total}, c'est plus qu'en gardant %{asset} depuis le même jour."
+        far_apart: "Un tel écart entre ces montants, pour un si petit décalage, montre la part de chance dans le résultat."
       untouched:
-        more: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de plus. Sa plus forte baisse depuis un sommet aurait été de %{fall}, au lieu de %{own_fall}."
-        less: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de moins. Sa plus forte baisse depuis un sommet aurait été de %{fall}, au lieu de %{own_fall}."
+        more: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de plus. Sa plus forte baisse depuis un sommet aurait été de %{fall}."
+        less: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de moins. Sa plus forte baisse depuis un sommet aurait été de %{fall}."
       even_split:
-        beaten: "Cette stratégie fait aussi mieux qu'une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, qui donne %{value}. C'est important : la liste ne contient que des actifs encore cotés aujourd'hui, et les deux ont eu cet avantage."
+        beaten: "Cette stratégie fait mieux qu'une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, qui donne %{value}. C'est important : la liste ne contient que des actifs encore cotés aujourd'hui, et les deux ont eu cet avantage."
         list_fell_short: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne encore moins : %{value}. Les règles ont aidé, mais la liste les a freinées."
-        list_did_it: "Mais une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}. La liste ne contient que des actifs encore cotés aujourd'hui, et cela explique mieux le gain que les règles."
+        list_did_it: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}. La liste ne contient que des actifs encore cotés aujourd'hui, et cela explique mieux le gain que les règles."
         missed: "Une répartition égale entre tous les actifs de sa liste, renouvelée chaque année, donne %{value}."
-        fall: "La plus forte baisse de la répartition égale depuis un sommet est de %{fall}, contre %{own_fall} pour la stratégie."
+        fall: "La plus forte baisse de la répartition égale depuis un sommet est de %{fall}."
       verdict:
         ahead: "%{stake} sont devenus %{value} : %{gap} de plus que les %{benchmark} obtenus en gardant %{asset}."
         behind: "%{stake} sont devenus %{value} : %{gap} de moins que les %{benchmark} obtenus en gardant simplement %{asset}."
@@ -1597,8 +1600,8 @@ fr:
         strategy: "Stratégie"
         gap: "Écart"
         trades:
-          one: "Voir sa transaction"
-          other: "Voir les %{number} transactions"
+          one: "Voir l'achat"
+          other: "Voir tous les achats et ventes"
       rounds:
         title: "Manches"
         final_value: "Valeur finale"

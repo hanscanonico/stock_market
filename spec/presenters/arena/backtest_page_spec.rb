@@ -148,16 +148,16 @@ RSpec.describe Arena::BacktestPage do
       backtest = create(:arena_backtest, :succeeded, late_starts: [["2025-03-08", 90_000.0], ["2025-03-13", 130_000.0],
                                                                    ["2025-03-23", 110_000.0]])
 
-      expect(page_for(backtest).late_starts).to have_attributes(low: 90_000, high: 130_000, days: 20, count: 3, ahead: nil)
+      expect(page_for(backtest).late_starts).to have_attributes(low: 90_000, high: 130_000, days: 20, count: 3, verdicts: nil)
       expect(page_for(create(:arena_backtest, :succeeded)).late_starts).to be_nil
     end
 
-    it "counts those that made more than holding from the same day, as the amounts are shown" do
+    it "compares each with holding from the same day, over the days left" do
       held = [["2025-03-03", 100_000.0], ["2025-03-08", 80_000.0], ["2025-03-13", 125_000.0], ["2025-03-28", 100_000.0]]
-      starts = [["2025-03-08", 125_000.4], ["2025-03-12", 125_001.0], ["2025-03-13", 80_001.0], ["2025-03-18", 79_000.0]]
+      starts = [["2025-03-08", 125_030.0], ["2025-03-12", 125_030.0], ["2025-03-13", 79_990.0], ["2025-03-18", 79_000.0]]
       backtest = create(:arena_backtest, :succeeded, benchmark: held, benchmark_return_pct: 0, late_starts: starts)
 
-      expect(page_for(backtest).late_starts).to have_attributes(count: 4, ahead: 2)
+      expect(page_for(backtest).late_starts.verdicts).to eq(%i[level ahead level behind])
     end
 
     it "calls them far apart from a quarter on, unless holding explains it" do

@@ -66,7 +66,6 @@ module Arena
       @stocks = (StrategyOnStocks.build(template) unless symbol)
     end
 
-    # On how many of them it made more, beside a single asset's test.
     def on_stocks = (StrategyOnStocks.tally(template) if symbol)
 
     # The pages that set it against another strategy, drawn from the same study.
