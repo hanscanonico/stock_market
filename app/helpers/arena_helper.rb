@@ -20,12 +20,6 @@ module ArenaHelper
 
   def arena_prices_note(page) = page.live.known? ? t("arena.valued.follows") : t("arena.valued.daily")
 
-  def arena_beaten_note(agent_page)
-    return if agent_page.settled_count.zero?
-
-    t("arena.agent.beaten", count: agent_page.beaten_count, settled: agent_page.settled_count)
-  end
-
   # What a search result says of an agent: its strategy, then its round against the S&P 500.
   def arena_agent_description(agent_page)
     if (figures = agent_page.result_at_the_close&.map { |figure| arena_pct(figure) })

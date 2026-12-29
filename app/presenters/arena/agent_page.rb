@@ -49,7 +49,6 @@ module Arena
     end
 
     delegate :recipe, :settings, to: :agent
-    delegate :max_drawdown, to: :record
 
     def valued_on = @last_turn&.on
     def current_value = @standing&.value
@@ -80,6 +79,9 @@ module Arena
     def chart?
       equity.size > 1
     end
+
+    # The chart then rolls the result of one round into the next.
+    def chained? = chart? && track_record.any?
 
     def outage
       return @outage if defined?(@outage)
@@ -145,6 +147,8 @@ module Arena
     def decision_log?
       @agent.strategy.is_a?(Arena::Strategies::Claude)
     end
+
+    def chosen_by_ai? = decision_log? || @agent.takes_picks?
 
     def awaits_picks? = own? && @agent.waits_for == :picks
 

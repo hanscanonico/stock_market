@@ -211,7 +211,8 @@ RSpec.describe "Alpha Arena" do
       expect(page).to have_text("Buys the strongest recent performers")
       expect(page).to have_text("Lookback (days): 5")
       expect(page).to have_css(".arena-stat", text: /Return\s*\+5\.00%/)
-      expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts\s*Beat it in 1 of 1 full round/)
+      expect(page).to have_css(".arena-stat", text: /vs S&P 500\s*\+3\.00 pts/)
+      expect(page).to have_css("#track-record", text: "Full rounds that beat the S&P 500: 1 of 1.")
       expect(all("#track-record tbody tr").map(&:text))
         .to match([/\d{4} 2 of 2\s*\+4\.00%\s*\+1\.50%\s*\+2\.50 pts/, /Not a full round/])
     end

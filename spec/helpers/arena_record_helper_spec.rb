@@ -75,12 +75,14 @@ RSpec.describe ArenaRecordHelper do
   end
 
   describe "an agent's curve" do
-    let(:agent) { instance_double(Arena::Agent, name: "Claude Opus", continuous?: false) }
-
-    def curve(last) = Arena::AgentPage::Curve.new(points: [[Date.new(2026, 10, 28), 100_000], [Date.new(2026, 12, 28), last]])
+    def curve(last)
+      days = [Date.new(2026, 10, 28), Date.new(2026, 12, 1), Date.new(2026, 12, 28)]
+      Arena::AgentPage::Curve.new(points: days.zip([100_000.to_d, 90_000.to_d, last.to_d]))
+    end
 
     def page(made, market: 96_490, outage: nil)
-      instance_double(Arena::AgentPage, agent: agent, record: curve(made), market: market && curve(market), outage: outage)
+      instance_double(Arena::AgentPage, agent: instance_double(Arena::Agent, name: "Claude Opus"), record: curve(made),
+                                        market: market && curve(market), outage: outage)
     end
 
     it "opens on who did better since the first day", :aggregate_failures do
@@ -92,23 +94,23 @@ RSpec.describe ArenaRecordHelper do
         .to eq("Depuis le 28 octobre 2026, Claude Opus a fait moins bien que le S&P 500")
     end
 
-    it "names no winner on a draw, or without the S&P 500's prices", :aggregate_failures do
-      expect(helper.arena_curve_title(page(96_490))).to eq("What $100,000 became")
+    it "names no winner on a draw in the amounts it shows, or without the S&P 500's prices", :aggregate_failures do
+      expect(helper.arena_curve_title(page(96_490.4))).to eq("What $100,000 became")
       expect(helper.arena_curve_title(page(95_126, market: nil))).to eq("What $100,000 became")
     end
 
-    it "gives both amounts, and how rounds add up", :aggregate_failures do
+    it "gives both amounts and both falls, on a day", :aggregate_failures do
       expect(helper.arena_curve_reading(page(95_126)))
-        .to eq("A fake $100,000 became $95,126. In the S&P 500 it would have become $96,490. Each round's result rolls into the next.")
+        .to eq("By Dec 28, 2026, a fake $100,000 had become $95,126. In the S&P 500 it would have become $96,490. " \
+               "Worst drop from a high: -10.00%, against -10.00% for the S&P 500.")
       expect(french { helper.arena_curve_reading(page(95_126)) })
-        .to eq("100 000 $ fictifs sont devenus 95 126 $. Dans le S&P 500, ils seraient devenus 96 490 $. " \
-               "Le résultat de chaque manche se reporte sur la suivante.")
+        .to eq("Au 28 décembre 2026, 100 000 $ fictifs étaient devenus 95 126 $. Dans le S&P 500, ils seraient devenus 96 490 $. " \
+               "Plus forte baisse depuis un sommet : -10,00 %, contre -10,00 % pour le S&P 500.")
     end
 
-    it "leaves out the S&P 500 without its prices, and the rounds of an agent that has none" do
-      allow(agent).to receive(:continuous?).and_return(true)
-
-      expect(helper.arena_curve_reading(page(95_126, market: nil))).to eq("A fake $100,000 became $95,126.")
+    it "leaves out the S&P 500 without its prices" do
+      expect(helper.arena_curve_reading(page(95_126, market: nil)))
+        .to eq("By Dec 28, 2026, a fake $100,000 had become $95,126. Worst drop from a high: -10.00%.")
     end
 
     it "adds the days the Arena was down" do

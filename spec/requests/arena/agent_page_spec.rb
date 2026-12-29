@@ -35,8 +35,19 @@ RSpec.describe "Arena agent page" do
       titles = html.css("main h2").map { |title| title.text.squish }
       expect(titles.first(3)).to eq(["Since Dec 1, 2026, Momentum Rider has done better than the S&P 500",
                                      "The round that began Dec 1, 2026", "What it holds now"])
-      expect(html.at("main").text.squish).to include("A fake $100,000 became $102,360. In the S&P 500 it would have become $99,000.",
-                                                     "Every round starts again with $100,000.")
+      expect(html.at("main").text.squish).to include("a fake $100,000 had become $102,360. In the S&P 500 it would have become $99,000.",
+                                                     "Each round begins with $100,000.")
+      expect(html.at("main").text).not_to include("The chart above carries")
+    end
+
+    it "says that the chart chains the rounds, once one is over" do
+      over = create(:arena_round, :on_record, agent: agent, day: Date.new(2026, 11, 30))
+      create(:arena_snapshot, round: over, date: over.ends_on, total_value: 104_000)
+      value_round(agent.current_round, on: Date.new(2026, 12, 1))
+      get "/alpha-arena/#{agent.slug}"
+
+      expect(html.at("main").text.squish)
+        .to include("Each round begins with $100,000. The chart above carries the result of one into the next.")
     end
 
     it "says it in French" do
@@ -126,12 +137,25 @@ RSpec.describe "Arena agent page" do
   end
 
   it "ends on an agent for one's own AI after Claude's, and on one's own rules after the others", :aggregate_failures do
-    last_titles = [create(:arena_agent, strategy_key: "claude_opus"), agent].map do |shown|
+    assistant = create(:arena_agent, strategy_key: "assistant_picks", user: create(:user, :pro))
+    last_titles = [create(:arena_agent, strategy_key: "claude_opus"), assistant, agent].map do |shown|
       get "/alpha-arena/#{shown.slug}"
       response.parsed_body.css("main h2").last.text
     end
 
-    expect(last_titles).to eq(["Would your own AI do better?", "Think your strategy beats the S&P 500?"])
+    expect(last_titles).to eq(["Would your own AI do better?", "Would your own AI do better?", "Think your strategy beats the S&P 500?"])
+  end
+
+  it "keeps showing what the money became after the last round of a paused agent", :aggregate_failures do
+    agent.update!(user: create(:user, :pro), paused_at: Time.utc(2027, 1, 4, 14))
+    round = create(:arena_round, :on_record, agent: agent, day: Date.new(2026, 12, 31))
+    { round.started_on => 100_000, round.ends_on => 104_000 }.each do |date, value|
+      create(:arena_snapshot, round: round, date: date, total_value: value)
+    end
+    get "/alpha-arena/#{agent.slug}"
+
+    expect(html.at("main").text.squish).to include("What $100,000 became", "a fake $100,000 had become $104,000.", "This agent has no round under way.")
+    expect(html.css("main h2").map(&:text)).not_to include("The round that began")
   end
 
   it "gives the strategy alone before a first round" do

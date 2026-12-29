@@ -28,7 +28,7 @@
                                      addresses: @agent_page.horizons.transform_values { |slug| alpha_arena_agent_path(slug) } %>
   <% end %>
 
-  <% if @agent_page.round && @agent_page.chart? %>
+  <% if @agent_page.chart? %>
     <section class="arena-panel">
       <h2><%= arena_curve_title(@agent_page) %></h2>
       <p class="text-sm text-muted m-0"><%= arena_curve_reading(@agent_page) %></p>
@@ -68,5 +68,5 @@
 
   <%= render "agent_trades", agent_page: @agent_page if @agent_page.round %>
 
-  <%= render(@agent_page.decision_log? ? "arena/ai_offer" : "arena/offer") unless @agent_page.own? %>
+  <%= render(@agent_page.chosen_by_ai? ? "arena/ai_offer" : "arena/offer") unless @agent_page.own? %>
 </div>

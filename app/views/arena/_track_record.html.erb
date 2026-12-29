@@ -1,5 +1,10 @@
 <section id="track-record" class="mt-6">
   <h2><%= t("arena.agent.track_record.title") %></h2>
+  <% if agent_page.settled_count.positive? %>
+    <p class="text-sm text-muted mb-3">
+      <%= t("arena.agent.beaten", beaten: agent_page.beaten_count, settled: agent_page.settled_count) %>
+    </p>
+  <% end %>
   <div class="assets-table-container arena-compact">
     <table class="assets-table">
       <thead>

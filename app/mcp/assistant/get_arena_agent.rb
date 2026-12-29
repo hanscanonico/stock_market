@@ -76,7 +76,7 @@ module Assistant
 
     # What the chart shows, the round under way included.
     def over_all_rounds(page)
-      return if page.track_record.empty? || !page.chart?
+      return unless page.chained?
 
       { from: page.record.points.first.first, to: page.record.points.last.first, **figures_of(page.record),
         sp500_return_percent: (rounded(page.market.return_pct) if page.market),
