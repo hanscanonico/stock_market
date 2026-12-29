@@ -1714,7 +1714,8 @@ en:
     close: "Close the launch offer"
 
   cookie_consent:
-    message: "Analytics cookies help us improve the site: Google Analytics and PostHog get usage data and session recordings, with all text masked."
+    message: "Cookies: may Google Analytics and PostHog record your visit, with all text hidden, to help us improve the site?"
+    details: "Details"
     accept: "Accept"
     decline: "Refuse"
     settings: "Cookie settings"
