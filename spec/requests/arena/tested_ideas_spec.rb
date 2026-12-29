@@ -46,7 +46,7 @@ RSpec.describe "Arena::TestedIdeas" do
   it "speaks French on the French address", :aggregate_failures do
     get_in_frame "/fr/alpha-arena/examples/golden-cross/aapl"
 
-    expect(text).to include("Oui : elle a rapporté plus que de simplement conserver Apple.", "Croix dorée 112 000 $ 20 % de baisse au pire")
+    expect(text).to include("Oui : elle a rapporté plus que de simplement conserver Apple.", "Croix dorée 112 000 $ jusqu'à 20 % de baisse")
     expect(response.parsed_body.at_css("a[aria-current]")["href"]).to eq("/fr/alpha-arena/examples/golden-cross/aapl")
   end
 

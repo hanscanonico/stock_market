@@ -34,7 +34,7 @@ RSpec.describe MarketDates::CalendarFileService do
     text = file(:fr)
 
     expect(text).to start_with("BEGIN:VCALENDAR\r\nVERSION:2.0\r\n").and end_with("END:VEVENT\r\nEND:VCALENDAR\r\n")
-    expect(text).to include("X-WR-CALNAME:Dates de marché (VantageLedger)\r\n")
+    expect(text).to include("X-WR-CALNAME:Calendrier boursier (VantageLedger)\r\n")
     expect(text.scan(/(?<!\r)\n/)).to be_empty
     expect(text.split("\r\n").map(&:bytesize).max).to eq(75)
     expect(text).to include("SUMMARY:Quatre sorcières\\, New York\r\n")

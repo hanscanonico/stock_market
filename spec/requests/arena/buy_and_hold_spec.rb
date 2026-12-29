@@ -105,7 +105,7 @@ RSpec.describe "Arena strategies next to buy and hold" do
     get "/fr/alpha-arena/buy-and-hold"
 
     expect(response.parsed_body.at_css(".arena-lead").text)
-      .to eq("Sur 4 actions américaines en dix ans, 2 stratégies connues ont rapporté plus que la simple conservation dans " \
+      .to eq("Sur 4 actions américaines en dix ans, 2 stratégies connues ont rapporté plus qu'acheter et conserver dans " \
              "25\u00a0% des 8 tests.")
   end
 

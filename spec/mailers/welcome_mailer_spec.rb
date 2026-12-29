@@ -37,7 +37,7 @@ RSpec.describe WelcomeMailer do
     subjects = %i[first_alert watchlist saved_screen pro].map { |step| described_class.public_send(step, user) }
 
     expect(subjects.map(&:subject)).to eq(["Créez votre première alerte", "Retrouvez vos actions dans vos favoris",
-                                           "Trouvez les actions qui remplissent vos conditions", "Ce que Pro ajoute"])
+                                           "Trouvez les actions qui correspondent à vos critères", "Ce que Pro ajoute"])
     expect(parts(subjects.last)).to all(include("/fr/pricing", "5\u00A0€ par mois ou 40\u00A0€ par an", "pendant 7 jours"))
   end
 

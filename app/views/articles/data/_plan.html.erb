@@ -27,7 +27,7 @@
       <%= f.select :frequency, simulation_frequencies, { selected: "monthly" }, { class: "form-select" } %>
     </div>
     <div class="form-group">
-      <%= f.label :start_date, t("investment_simulations.form.start_date"), class: "form-label" %>
+      <%= f.label :start_date, t("articles.data.plan.since"), class: "form-label" %>
       <%= f.date_field :start_date, value: asked[:start_date], max: Date.current, class: "form-input", required: true %>
     </div>
     <%= f.button t("investment_simulations.form.calculate"), name: nil, class: "btn btn-primary" %>

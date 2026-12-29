@@ -69,7 +69,7 @@ RSpec.describe "Arena last year's best" do
 
       expect(text(".arena-lead")).to eq("La meilleure stratégie d'une année sur un actif a encore fini première l'année suivante " \
                                         "dans 1 cas sur 4. Une stratégie tirée au sort y serait arrivée environ 2 fois.")
-      expect(CGI.unescapeHTML(response.body)).to include("a battu la simple conservation pour 1 actif sur 2.")
+      expect(CGI.unescapeHTML(response.body)).to include("a rapporté plus qu'acheter et conserver pour 1 actif sur 2.")
     end
 
     it "is linked from the tested strategies, each test and each asset", :aggregate_failures do

@@ -14,8 +14,8 @@ fr:
       moves: "Depuis cette page, vous pouvez aussi demander un e-mail quand l'une d'elles fait un grand mouvement dans la journée."
       link: "Parcourir les actions"
     saved_screen:
-      subject: "Trouvez les actions qui remplissent vos conditions"
-      text: "Le screener passe les actifs que nous suivons au crible de conditions sur leurs indicateurs, comme un RSI sous 30 ou un cours au-dessus de sa moyenne à 200 jours, et liste ceux qui les remplissent."
+      subject: "Trouvez les actions qui correspondent à vos critères"
+      text: "Le screener passe les actifs que nous suivons au crible de vos critères, comme un RSI sous 30 ou un cours au-dessus de sa moyenne à 200 jours, et liste ceux qui y répondent."
       save: "Quand une recherche vous convient, enregistrez-la pour la retrouver."
       link: "Ouvrir le screener"
     pro:

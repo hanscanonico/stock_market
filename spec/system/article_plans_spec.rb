@@ -34,7 +34,7 @@ RSpec.describe "The monthly plan in a guide" do
   it "compares two assets, in the simulation too", :aggregate_failures do
     visit "/fr/articles/etf-fonds-indiciels-fonds-actifs"
 
-    expect(page).to have_css(".article-plan", text: "Ce que valent 200 $ par mois depuis janvier 2016")
+    expect(page).to have_css(".article-plan", text: "200 $ par mois depuis janvier 2016 : ce que vous auriez aujourd'hui")
     expect(figures).to eq(["ARK Innovation ETF 5 000 $ pour 2 600 $ investis", "Vanguard S&P 500 ETF 5 000 $ pour 2 600 $ investis"])
 
     click_button "Calculer"

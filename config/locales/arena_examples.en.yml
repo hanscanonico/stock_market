@@ -69,6 +69,7 @@ en:
         tlt: { label: "US Treasuries (TLT)", in_text: "US Treasuries (TLT)" }
         btc-usd: { label: "Bitcoin", in_text: "Bitcoin" }
         gc=f: { in_text: "gold" }
+        iwda: { as: { in_text: "the MSCI World (IWDA.AS)" } } # IWDA.AS: a dot in a key goes one level down
         aapl: { label: "Apple", in_text: "Apple" }
         msft: { label: "Microsoft", in_text: "Microsoft" }
         nvda: { label: "Nvidia", in_text: "Nvidia" }

@@ -18,7 +18,7 @@ RSpec.describe "The site on a home screen" do
                                      start_url: "/markets-today?from=home-screen",
                                      shortcuts: [{ name: "Market movers", url: "/movers" }, { name: "All prices", url: "/instruments" }])
     expect(manifest("/fr")).to include(id: "/", lang: "fr", start_url: "/fr/markets-today?from=home-screen",
-                                       shortcuts: [{ name: "Palmarès", url: "/fr/movers" }, { name: "Tous les cours", url: "/fr/instruments" }])
+                                       shortcuts: [{ name: "Hausses et baisses du jour", url: "/fr/movers" }, { name: "Tous les cours", url: "/fr/instruments" }])
     expect(response.media_type).to eq("application/manifest+json")
     expect(response.headers["Cache-Control"]).to eq("max-age=3600, public")
   end

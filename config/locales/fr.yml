@@ -1,6 +1,6 @@
 fr:
   seo:
-    default_description: "Testez une idée d'investissement sur les prix passés avant d'y mettre votre argent, trouvez les actions qui remplissent une condition et recevez un e-mail quand une action atteint votre prix."
+    default_description: "Testez une idée d'investissement sur les prix passés avant d'y mettre votre argent, trouvez les actions qui correspondent à vos critères et recevez un e-mail quand une action atteint votre prix."
     homepage:
       title: "Testez vos idées d'investissement en Bourse"
       description: "Voyez ce qu'une idée d'investissement aurait donné sur dix ans de cours de clôture quotidiens, et recevez un e-mail quand une action atteint votre prix."
@@ -40,7 +40,7 @@ fr:
       title: "Simulateur d'investissement programmé (DCA) : actions, ETF, crypto"
       description: "Combien auraient rapporté 200 € par mois, ou 1 000 € en une fois, investis en actions, en ETF ou en Bitcoin ? Calculez-le à partir des cours passés, et comparez deux actifs."
     alerts:
-      description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile remplit votre condition."
+      description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile franchit votre seuil."
     screener:
       title: "Screener d'actions par indicateur technique"
       description: "Les actions américaines qui ont surtout baissé, surtout monté ou franchi leur moyenne à 200 jours, sans compte. Ou fixez votre propre condition."
@@ -65,15 +65,15 @@ fr:
       title: "Tarifs : plans Gratuit et Pro"
       description: "Commencez gratuitement, essayez Pro 7 jours sans carte, ou passez à Pro pour %{price} € par mois : tests d'idées, recherches d'actions, alertes et agents Alpha Arena illimités."
     share_cards:
-      site: "Testez vos idées d'investissement avant d'y mettre votre argent : ce qu'elles auraient donné sur dix ans, face à la simple conservation"
+      site: "Testez vos idées d'investissement avant d'y mettre votre argent : ce qu'elles auraient donné sur dix ans, et si acheter et conserver aurait fait mieux"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
       overnight_returns: "Ce que 100 € dans le CAC 40 sont devenus, investis la nuit seulement, en séance seulement ou en permanence"
-      buy_and_hold: "Les stratégies de trading battent-elles la simple conservation ? Leur part de réussite, selon le parcours de l'action"
-      last_years_best: "Ce que 100 000 $ sont devenus en passant chaque mois de janvier à la meilleure stratégie de l'an dernier, face à la simple conservation"
+      buy_and_hold: "Les stratégies de trading battent-elles le buy and hold ? Leur part de réussite, selon le parcours de l'action"
+      last_years_best: "Ce que 100 000 $ sont devenus en passant chaque mois de janvier à la meilleure stratégie de l'an dernier, face au buy and hold"
       stock_alerts: "Le cours d'une action sur trois mois, et le jour où une alerte par e-mail est partie"
       stop_loss: "Le stop-loss est-il efficace ? Combien de backtests ont fini avec plus d'argent, autant ou moins"
       claude: "Claude peut-il battre le S&P 500 ? Les manches gagnées par chaque modèle avec de l'argent fictif, face à des choix au hasard"
-      simulator: "Ce que 200 $ par mois dans le S&P 500 sont devenus en dix ans, face à la somme investie"
+      simulator: "Ce que 200 € par mois dans le MSCI World sont devenus en dix ans, face à la somme investie"
       stock_falls: "Ce que l'or, les obligations d'État, l'euro et le bitcoin ont fait les mois où les actions américaines ont perdu 5 % ou plus"
       january_barometer: "Le CAC 40 de février à décembre, après un mois de janvier en hausse et après un mois en baisse"
       extremes: "Les pires et les meilleures séances du CAC 40, avec leurs dates"
@@ -85,8 +85,8 @@ fr:
       agent_result: "Manche en cours : %{return} depuis le %{date}, contre %{benchmark} pour le S&P 500."
       agent_note: "Argent fictif, chaque transaction est affichée."
       backtest_title: "Outil de backtest gratuit pour vos stratégies de trading"
-      backtest_description: "Écrivez des règles d'achat et de vente sans coder, testez-les sur une action ou tout un marché, sur des années de cours réels, face à la simple conservation. Gratuit."
-      description: "Des modèles d'IA, des agents à règles fixes et un singe qui choisit au hasard investissent de l'argent fictif d'une semaine à un an, comparés à la simple détention du S&P 500."
+      backtest_description: "Écrivez des règles d'achat et de vente sans coder, testez-les sur une action ou tout un marché, sur des années de cours réels, face au buy and hold. Gratuit."
+      description: "Des modèles d'IA, des agents à règles fixes et un singe qui choisit au hasard investissent de l'argent fictif d'une semaine à un an, face au S&P 500."
       answer: "Modèles d'IA, règles fixes et choix au hasard\_: sur des manches d'une semaine, les stratégies ont battu le S&P 500 dans %{share} des cas, en argent fictif et frais compris."
 
   common:
@@ -163,13 +163,13 @@ fr:
     articles: "Guides"
     watchlist: "Favoris"
     alerts: "Alertes"
-    movers: "Palmarès"
+    movers: "Hausses et baisses du jour"
     screener: "Trouver des actions"
     alpha_arena: "Alpha Arena"
     pricing: "Tarifs"
     about:
       strategies: "Ce que vos règles auraient rapporté en dix ans"
-      screener: "Celles qui remplissent votre condition aujourd'hui"
+      screener: "Celles qui correspondent à vos critères aujourd'hui"
       alerts: "Un e-mail au prix que vous choisissez"
       investment_simulation: "Ce que vaudrait un investissement mensuel"
       alpha_arena: "Des IA face au S&P 500, avec de l'argent fictif"
@@ -586,9 +586,9 @@ fr:
         title: "Stratégies de trading testées sur %{asset}"
         lead: "Chaque stratégie a suivi ses règles jour après jour du %{from} au %{to}, frais compris."
         tally:
-          zero: "Aucune des %{total} ne fait mieux que la simple conservation."
-          one: "%{count} sur %{total} fait mieux que la simple conservation."
-          other: "%{count} sur %{total} font mieux que la simple conservation."
+          zero: "Aucune des %{total} ne fait mieux qu'acheter et conserver."
+          one: "%{count} sur %{total} fait mieux qu'acheter et conserver."
+          other: "%{count} sur %{total} font mieux qu'acheter et conserver."
         best: "Voici les %{count} meilleures."
         others:
           one: "L'autre stratégie"
@@ -759,7 +759,7 @@ fr:
   homepage:
     plan:
       title: "Et si vous aviez attendu une baisse ?"
-      answer_html: "%{amount} par mois dans le S&P 500 depuis %{start} vaudraient <strong>%{value}</strong> aujourd'hui, pour %{invested} versés."
+      answer_html: "%{amount} par mois dans le MSCI World depuis %{start} vaudraient <strong>%{value}</strong> aujourd'hui, pour %{invested} versés."
       waiting_html: "En attendant à chaque fois un prix %{fall} sous le plus haut atteint, vous auriez <strong>%{value}</strong>."
       terms: "Dividendes compris, avant frais et impôts, et sans intérêts sur l'argent en attente."
       months: "Mois par mois"
@@ -767,29 +767,29 @@ fr:
       paid: "Ce que vous avez versé"
       more: "Changer le montant, l'actif ou les dates"
     matches:
-      title: "Trouvez les actions qui remplissent votre condition"
+      title: "Trouvez les actions qui correspondent à vos critères"
       oversold:
-        one: "%{count} action américaine a perdu bien plus qu'elle n'a gagné ces derniers temps : son RSI a clôturé sous 30, ce que les traders appellent une survente."
-        other: "%{count} actions américaines ont perdu bien plus qu'elles n'ont gagné ces derniers temps : leur RSI a clôturé sous 30, ce que les traders appellent une survente."
+        one: "%{count} action américaine a surtout baissé ces dernières semaines : son RSI a clôturé sous 30, ce que les traders appellent une survente."
+        other: "%{count} actions américaines ont surtout baissé ces dernières semaines : leur RSI a clôturé sous 30, ce que les traders appellent une survente."
       overbought:
-        one: "%{count} action américaine a gagné bien plus qu'elle n'a perdu ces derniers temps : son RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
-        other: "%{count} actions américaines ont gagné bien plus qu'elles n'ont perdu ces derniers temps : leur RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
+        one: "%{count} action américaine a surtout monté ces dernières semaines : son RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
+        other: "%{count} actions américaines ont surtout monté ces dernières semaines : leur RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
       above_average:
         one: "%{count} action américaine vient de clôturer au-dessus de son prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
         other: "%{count} actions américaines viennent de clôturer au-dessus de leur prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
       below_average:
         one: "%{count} action américaine vient de clôturer sous son prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
         other: "%{count} actions américaines viennent de clôturer sous leur prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
-      more: "Choisir une autre condition"
+      more: "Choisir un autre critère"
     claude:
       title: "Une IA peut-elle battre le S&P 500 ?"
-      record: "Claude, l'IA d'Anthropic, place ici de l'argent fictif chaque jour de bourse. Ses modèles ont battu l'indice %{beaten} fois sur %{finished}."
+      record: "Claude, l'IA d'Anthropic, investit ici de l'argent fictif chaque jour de bourse. Sur %{finished} manches terminées, ses modèles ont battu l'indice %{beaten} fois."
       more: "Ce que Claude achète, et ses manches en cours"
     figures:
       title: "Ce que dit le passé"
-      more: "Les %{count} pages de chiffres"
+      more: "Les %{count} pages de statistiques"
     closing:
-      title: "Tout ce qui précède se lit gratuitement"
+      title: "Tout ce que vous venez de voir est gratuit"
       text: "Avec un compte, lancez vos propres tests, enregistrez vos recherches et recevez vos alertes par e-mail."
     maker:
       title: "Qui est derrière"
@@ -805,8 +805,8 @@ fr:
         lost: "Non : elle a perdu de l'argent, et il aurait mieux valu simplement conserver %{asset}."
         lost_less: "Non : elle a perdu de l'argent, mais moins qu'en conservant simplement %{asset}."
       became: "Ce que %{amount} sont devenus, frais compris"
-      holding: "Simple conservation"
-      drop: "%{drop} de baisse au pire"
+      holding: "Acheter et conserver"
+      drop: "jusqu'à %{drop} de baisse"
       invested: "investi %{share} du temps"
       always_invested: "toujours investi"
       chart: "Mois par mois, %{dates}"
@@ -816,17 +816,17 @@ fr:
       not_tested: "Aucun actif testé ne correspond à « %{query} ». Les tests portent sur les actions américaines cotées depuis plus de dix ans, quelques fonds et le bitcoin."
       exact: "Les règles exactes"
       trades:
-        zero: "Elle n'a encore bouclé aucune opération."
-        one: "Elle a acheté puis revendu une fois."
-        other: "Elle a acheté puis revendu %{number} fois, et %{won} de ces opérations ont été gagnantes."
+        zero: "La stratégie n'a encore bouclé aucune opération."
+        one: "La stratégie a acheté puis revendu une fois."
+        other: "La stratégie a acheté puis revendu %{number} fois, dont %{won} avec un gain."
       stances:
-        held: "À la clôture du %{on}, elle détenait %{asset}, après un achat le %{since}."
-        cash: "À la clôture du %{on}, elle attendait sa prochaine occasion d'acheter %{asset}, après une vente le %{since}."
-        untraded: "À la clôture du %{on}, elle n'avait pas encore acheté %{asset}."
+        held: "À la clôture du %{on}, la stratégie avait %{asset} en portefeuille depuis le %{since}."
+        cash: "À la clôture du %{on}, la stratégie attendait sa prochaine occasion d'acheter %{asset}, après une vente le %{since}."
+        untraded: "À la clôture du %{on}, la stratégie n'avait pas encore acheté %{asset}."
       more: "Voir le test complet"
       own_rules: "Modifier ces règles"
       every: "Les %{count} stratégies sur %{asset}"
-      note: "« Au pire » est la plus forte baisse depuis un plus haut. Sur le graphique, une même hauteur est une même hausse en pourcentage. Les performances passées ne préjugent pas des performances futures."
+      note: "La baisse donnée est la plus forte depuis un plus haut. Sur le graphique, deux hausses du même pourcentage ont la même hauteur. Les performances passées ne préjugent pas des performances futures."
     told:
       headline: "Recevez un e-mail quand cela arrive"
       text: "Choisissez un prix à atteindre, ou une condition comme le RSI qui passe sous 30. Nous vérifions les prix toutes les cinq minutes, et les indicateurs après chaque clôture."
@@ -1089,7 +1089,7 @@ fr:
 
   arena:
     title: "Alpha Arena"
-    subtitle: "Des agents à l'argent fictif s'affrontent pour choisir les meilleurs actifs — 100 000\_$ neufs à chaque manche."
+    subtitle: "Des agents investissent de l'argent fictif\_: 100 000\_$ au départ de chaque manche, et l'objectif de battre le S&P 500."
     headline: "Une stratégie peut-elle battre le S&P 500 ?"
     about: "Claude (l'IA d'Anthropic), des agents qui suivent des règles simples et un singe qui choisit au hasard gèrent chacun 100 000\_$ fictifs en actions, ETF, indices, cryptos et matières premières. Les frais sont comptés et toutes les transactions sont publiques."
     tabs_label: "Durée des manches"
@@ -1174,7 +1174,7 @@ fr:
         trailing_stop: "Vendre à partir d'une baisse depuis le sommet de (%)"
     rule_templates:
       dip_in_uptrend:
-        name: "Acheter le repli"
+        name: "Acheter la baisse"
         pitch: "Achète des actions en tendance haussière de fond qui viennent de chuter, et les revend après le rebond."
         rule: "Acheter %{asset} après une forte baisse au sein d'une longue hausse. Revendre après le rebond."
       golden_cross:
@@ -1758,7 +1758,7 @@ fr:
     close: "Fermer l'offre de lancement"
 
   cookie_consent:
-    message: "Cookies : Google Analytics et PostHog peuvent-ils enregistrer votre visite, tous textes masqués, pour améliorer le site ?"
+    message: "Cookies : Google Analytics et PostHog peuvent-ils enregistrer votre visite (textes masqués) pour améliorer le site ?"
     details: "Détails"
     accept: "Accepter"
     decline: "Refuser"

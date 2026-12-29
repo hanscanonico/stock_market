@@ -20,9 +20,7 @@ module PriceAlertExamplesHelper
   def price_alert_offer_title(asset)
     return t("price_alerts.offer.title.unnamed") unless %w[stock etf crypto].include?(asset.category)
 
-    known = Arena::Example::ASSETS.include?(asset.symbol)
-    name = known ? t("arena.examples.assets.#{asset.symbol.downcase}.in_text") : asset.common_name
-    t("price_alerts.offer.title.named", name: name)
+    t("price_alerts.offer.title.named", name: asset.name_in_text)
   end
 
   # In the order that price_alert_example_controller.js reads them.

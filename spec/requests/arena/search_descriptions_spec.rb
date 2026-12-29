@@ -45,6 +45,6 @@ RSpec.describe "What search engines show of the Arena" do
 
     expect(description("/alpha-arena/examples"))
       .to include("of 3 tests on a single asset").and include("2 beat simply holding it and 2 had a smaller worst drop")
-    expect(description("/fr/alpha-arena/examples")).to include("sur 3 tests d'un seul actif", "2 battent la simple conservation")
+    expect(description("/fr/alpha-arena/examples")).to include("sur 3 tests d'un seul actif", "2 battent le buy and hold")
   end
 end

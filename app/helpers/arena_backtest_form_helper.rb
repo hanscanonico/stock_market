@@ -20,7 +20,7 @@ module ArenaBacktestFormHelper
     return form.template.pitch if form.own_list?
 
     asset = form.chosen_assets.first if form.rulebook.symbols.one?
-    form.template.rule_on(asset ? arena_traded_name(asset) : t("arena.rulebook.form.an_asset"))
+    form.template.rule_on(asset ? asset.name_in_text : t("arena.rulebook.form.an_asset"))
   end
 
   def arena_example_link(example, **)
@@ -43,8 +43,4 @@ module ArenaBacktestFormHelper
       form_preview_url_value: new_arena_backtest_path,
       form_preview_left_out_value: %w[authenticity_token starts_on ends_on horizon frictionless] }
   end
-
-  private
-
-  def arena_traded_name(asset) = t("arena.examples.assets.#{asset.symbol.downcase}.in_text", default: asset.common_name)
 end

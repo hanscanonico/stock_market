@@ -37,7 +37,7 @@ fr:
         heading: "Comment lire ces chiffres"
         same: "Les dates au hasard gardent le même actif, le même nombre de positions, la durée de chacune et les frais. Seul le choix des jours change, et c'est justement à cela que servent les règles d'une stratégie."
         many: "Plus on fait de tests, plus il y en a qui paraissent bons par chance. Prenez 100 stratégies qui achètent et vendent des jours tirés au hasard\u00a0: environ cinq d'entre elles feront mieux que 95\u00a0% des dates au hasard."
-        holding: "Bien choisir ses jours ne suffit pas à battre l'actif. Une stratégie passe une partie de son temps en liquidités\u00a0: elle peut faire mieux que des dates au hasard et finir quand même derrière la simple conservation."
+        holding: "Bien choisir ses jours ne suffit pas à battre l'actif. Une stratégie passe une partie de son temps en liquidités\u00a0: elle peut faire mieux que des dates au hasard et finir quand même derrière l'actif simplement conservé."
       method:
         dates: "Les positions sont remises dans un ordre au hasard, à des moments tirés au hasard dans la même période, avec au moins un jour en liquidités entre deux d'entre elles. Une position encore ouverte le dernier jour compte comme une position gardée jusque-là."
         together: "Les tests ne sont pas indépendants\u00a0: les stratégies se ressemblent, et beaucoup d'actifs montent et baissent ensemble. Le nombre réel de tests chanceux peut donc s'éloigner davantage d'un sur vingt. La réponse en haut de la page en tient compte."

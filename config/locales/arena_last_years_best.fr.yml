@@ -3,7 +3,7 @@ fr:
     last_years_best:
       headline: "La meilleure stratégie de l'an dernier gagne-t-elle encore\_?"
       tally: "La meilleure stratégie d'une année sur un actif a encore fini première l'année suivante dans %{first} cas sur %{total}. Une stratégie tirée au sort y serait arrivée environ %{chance} fois."
-      beat: "Elle a fait mieux que la simple conservation de l'actif dans %{beat} cas sur %{total}, et a fini %{last_third} fois dans le dernier tiers du classement."
+      beat: "Elle a fait mieux qu'acheter et conserver l'actif dans %{beat} cas sur %{total}, et a fini %{last_third} fois dans le dernier tiers du classement."
       scope: "%{strategies} stratégies connues, testées sur %{assets} actifs pris un par un, pour les années complètes de %{from} à %{to}."
       places:
         heading: "Où a fini la meilleure de l'an dernier"
@@ -20,9 +20,9 @@ fr:
       switches:
         heading: "Et si on passait chaque mois de janvier à la meilleure de l'an dernier\_?"
         answer:
-          zero: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actif sur %{total}."
-          one: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actif sur %{total}."
-          other: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a battu la simple conservation pour %{count} actifs sur %{total}."
+          zero: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a rapporté plus qu'acheter et conserver pour %{count} actif sur %{total}."
+          one: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a rapporté plus qu'acheter et conserver pour %{count} actif sur %{total}."
+          other: "Placer l'argent chaque mois de janvier sur la stratégie qui venait de faire le mieux a rapporté plus qu'acheter et conserver pour %{count} actifs sur %{total}."
         moving: "Changer chaque mois de janvier"
         note: "Ce que sont devenus %{stake} du début de %{from} à la fin de %{to}. Changer de stratégie ne coûte rien ici, ce qui embellit le résultat."
       why:
@@ -37,8 +37,8 @@ fr:
         together: "Beaucoup de ces actifs évoluent ensemble\_: les cas ne sont donc pas indépendants."
       offer:
         heading: "Votre stratégie tient-elle d'une année à l'autre\_?"
-        body: "Écrivez vos règles, testez-les sur jusqu'à dix ans de prix, et comparez chaque année à la simple conservation."
+        body: "Écrivez vos règles, testez-les sur jusqu'à dix ans de prix, et voyez année par année si elles font mieux qu'acheter et conserver."
       seo_title: "La meilleure stratégie de trading gagne-t-elle deux ans de suite\_?"
       llms_txt:
         title: "La meilleure stratégie de trading de l'an dernier gagne-t-elle encore\_?"
-        description: "Combien de fois la meilleure stratégie d'une année sur un actif a encore fini première l'année suivante, où elle a fini sinon, et ce qu'aurait rapporté le passage à cette stratégie chaque mois de janvier, à côté de la simple conservation."
+        description: "Combien de fois la meilleure stratégie d'une année sur un actif a encore fini première l'année suivante, où elle a fini sinon, et ce qu'aurait rapporté le passage à cette stratégie chaque mois de janvier, face au buy and hold."

@@ -2,15 +2,15 @@ fr:
   arena:
     trading_costs:
       headline: "Que coûtent les frais de transaction à une stratégie\_?"
-      answer: "À %{cost} par ordre, les frais réduiraient la somme finale de %{lost} dans un test typique. Sans aucuns frais, %{free} tests sur %{total} battraient la simple conservation, contre %{beat} à %{cost}."
+      answer: "À %{cost} par ordre, les frais réduiraient la somme finale de %{lost} dans un test typique. Sans aucuns frais, %{free} tests sur %{total} feraient mieux qu'acheter et conserver, contre %{beat} à %{cost}."
       scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
       levels:
         heading: "Ce que prend chaque niveau de frais"
         table: "Résultats selon les frais par ordre"
         cost: "Frais par ordre"
         lost: "Somme finale perdue"
-        beat: "Battent la conservation"
-        note: "Un ordre est un achat ou une vente. La somme perdue est une médiane\_: la moitié des tests ont perdu davantage, l'autre moitié moins. La simple conservation ne paie qu'un ordre, son achat. Les tests des autres pages comptent %{shares} sur les actions et les fonds, %{crypto} sur le bitcoin et rien sur la conservation\_: %{won} sur %{total} la battent ainsi."
+        beat: "Mieux que conserver"
+        note: "Un ordre est un achat ou une vente. La somme perdue est une médiane\_: la moitié des tests ont perdu davantage, l'autre moitié moins. L'actif simplement conservé ne paie qu'un ordre, son achat. Les tests des autres pages comptent %{shares} sur les actions et les fonds, %{crypto} sur le bitcoin et rien sur l'actif conservé\_: %{won} sur %{total} font alors mieux que lui."
       by_strategy:
         heading: "Les stratégies qui passent le plus d'ordres perdent le plus"
         table: "Somme perdue en frais, par stratégie"
@@ -37,4 +37,4 @@ fr:
       seo_title: "Frais de transaction\_: combien coûtent-ils à une stratégie\_?"
       llms_txt:
         title: "Que coûtent les frais de transaction à une stratégie\_?"
-        description: "Ce que des stratégies de trading connues perdent sur dix ans avec des frais de 0,05\_% à 1\_% par ordre, combien battent encore la simple conservation, et un tableau pour votre propre nombre d'ordres."
+        description: "Ce que des stratégies de trading connues perdent sur dix ans avec des frais de 0,05\_% à 1\_% par ordre, combien font encore mieux que le buy and hold, et un tableau pour votre propre nombre d'ordres."

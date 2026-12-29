@@ -1,6 +1,6 @@
 fr:
   market_dates:
-    nav: "Dates de marché"
+    nav: "Calendrier boursier"
     seo:
       title: "Calendrier %{year} : réunions Fed, BCE et quatre sorcières"
       description: "Les prochaines décisions de la BCE et de la Fed et les journées des quatre sorcières de %{year}, avec l'heure de Paris, et un agenda à ajouter au téléphone."
@@ -33,7 +33,7 @@ fr:
       expiry_new_york: "Quatre sorcières, New York"
       expiry_paris: "Quatre sorcières, Paris"
     file:
-      name: "Dates de marché (VantageLedger)"
+      name: "Calendrier boursier (VantageLedger)"
       past: "Ce qui s'est passé lors des précédentes\u00a0: %{url}"
     about:
       title: "À propos de ces dates"

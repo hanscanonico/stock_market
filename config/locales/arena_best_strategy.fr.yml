@@ -4,9 +4,9 @@ fr:
       headline: "Quelle est la meilleure stratégie de trading\_?"
       answer: "«\_%{strategy}\_» arrive en tête de %{of} stratégies. Sa place moyenne est de %{place}, et elle a fini parmi les %{first} premières sur %{top} des %{total} actifs."
       holding:
-        zero: "Elle a aussi rapporté plus que la simple conservation sur chaque actif."
-        one: "La simple conservation a rapporté plus sur %{count} actif sur %{total}."
-        other: "La simple conservation a tout de même rapporté plus sur %{count} actifs sur %{total}."
+        zero: "Elle a aussi fait mieux qu'acheter et conserver, sur chaque actif."
+        one: "Acheter et conserver a rapporté plus sur %{count} actif sur %{total}."
+        other: "Acheter et conserver a tout de même rapporté plus sur %{count} actifs sur %{total}."
       scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
       ranking:
         heading: "Le classement"
@@ -25,7 +25,7 @@ fr:
       winners:
         heading: "La meilleure stratégie sur chaque actif"
         best: "Meilleure stratégie"
-        note: "Le rendement par an de la meilleure stratégie et de la simple conservation de l'actif. En vert et en gras\_: la stratégie a rapporté plus."
+        note: "Le rendement par an de la meilleure stratégie et celui de l'actif simplement conservé. En vert et en gras\_: la stratégie a rapporté plus."
       why:
         heading: "Pourquoi elles finissent dans cet ordre"
         trend: "Une stratégie qui suit la tendance achète tard et vend tard, mais elle reste investie pendant que le prix monte. La plupart de ces actifs ont beaucoup monté sur la période\_: c'est donc le temps passé sur le marché qui a le plus compté."
@@ -37,8 +37,8 @@ fr:
         together: "Beaucoup de ces actifs évoluent ensemble\_: quelques actifs de plus, ou d'autres, pourraient changer l'ordre."
       offer:
         heading: "Vos règles font-elles mieux\_?"
-        body: "Écrivez vos règles d'achat et de vente, choisissez vos actifs, et comparez-les à la simple conservation."
+        body: "Écrivez vos règles d'achat et de vente, choisissez vos actifs, et voyez si elles font mieux qu'acheter et conserver."
       seo_title: "Meilleure stratégie de trading\_: %{strategies} stratégies classées sur %{assets} actifs"
       llms_txt:
         title: "Quelle est la meilleure stratégie de trading\_?"
-        description: "Des stratégies de trading connues, classées sur les mêmes actifs et les mêmes années\_: place moyenne, rendement annuel, temps investi, taux de réussite et plus forte baisse, à côté de la simple conservation, et la meilleure stratégie sur chaque actif."
+        description: "Des stratégies de trading connues, classées sur les mêmes actifs et les mêmes années\_: place moyenne, rendement annuel, temps investi, taux de réussite et plus forte baisse, face au buy and hold, et la meilleure stratégie sur chaque actif."

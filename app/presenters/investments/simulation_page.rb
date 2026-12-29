@@ -11,7 +11,8 @@ module Investments
     MOST = 1_000_000_000
 
     # What the page opens on. Each of these also stands in for a parameter that an address leaves out.
-    EXAMPLE = { asset_symbol: "SPY", amount: "200", frequency: "monthly" }.freeze
+    EXAMPLE = { amount: "200", frequency: "monthly" }.freeze
+    EXAMPLE_ASSETS = { en: "SPY", fr: "IWDA.AS" }.freeze # a fund that readers can buy, in their currency
     EXAMPLE_LENGTH = 10.years
 
     def self.build(params:)
@@ -22,7 +23,7 @@ module Investments
 
     def initialize(params:)
       @asked = params.permit(*PARAMS).to_h.symbolize_keys
-      @params = EXAMPLE.merge(@asked)
+      @params = { asset_symbol: EXAMPLE_ASSETS.fetch(I18n.locale), **EXAMPLE, **@asked }
     end
 
     # The example is no simulation of the visitor's: it counts in no limit.

@@ -73,7 +73,7 @@ module InvestmentSimulationHelper
 
   private
 
-  # "$200 a month in SPY since December 2016 would be worth $51,592 today."
+  # "$200 a month in the S&P 500 (SPY) since December 2016 would be worth $51,592 today."
   def outcome_of_one(sim)
     side = sim.sides.first
     t("investment_simulations.outcome.#{simulation_tense(sim)}_html",
@@ -82,7 +82,7 @@ module InvestmentSimulationHelper
       value: simulation_money(side.result[:final_value], side.asset))
   end
 
-  # "$200 a month since December 2016 would have returned 459.2% in Bitcoin and 115.0% in SPY."
+  # "$200 a month since December 2016 would have returned 459.2% in Bitcoin and 122.4% in Apple."
   def outcome_of_two(sim)
     first, second = ranked = sim.ranked_sides
     start, other_start = ranked.map { simulation_moment(sim, it.result[:start_date]) }
@@ -153,7 +153,7 @@ module InvestmentSimulationHelper
   def simulation_quantity(value) = arena_quantity(value, precision: value >= 1_000 ? 0 : 4)
 
   def simulation_asset_link(asset)
-    link_to_instrument(asset.symbol, asset.common_name, data: { turbo_frame: "_top" })
+    link_to_instrument(asset.symbol, asset.name_in_text, data: { turbo_frame: "_top" })
   end
 
   def simulation_month(date) = (month_and_year(date) if date)

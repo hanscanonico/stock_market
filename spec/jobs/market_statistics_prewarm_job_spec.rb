@@ -28,7 +28,9 @@ RSpec.describe MarketStatisticsPrewarmJob do
   end
 
   it "leaves nothing of the monthly plan to work out to the first visitor of the home page in either language", :aggregate_failures do
-    seed_steady_closes(create(:etf, symbol: "SPY", last_synced_at: Time.current), Date.new(2025, 1, 2)..Date.yesterday, {})
+    Investments::SimulationPage::EXAMPLE_ASSETS.each_value do |symbol|
+      seed_steady_closes(create(:etf, symbol: symbol, last_synced_at: Time.current), Date.new(2025, 1, 2)..Date.yesterday, {})
+    end
     expect(reads_of_prices { Assets::HomePage.build.plan }).to eq(1)
     Rails.cache.clear
 
