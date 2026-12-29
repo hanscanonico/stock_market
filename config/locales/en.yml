@@ -323,6 +323,7 @@ en:
         title: "About %{name}"
         title_elided: "About %{name}"
         title_unnamed: "About"
+        more: "Read more"
         disclaimer: "AI-generated summary. May contain inaccuracies. Not investment advice."
       guides:
         title: "Related guides"
@@ -549,10 +550,12 @@ en:
           zero: "None of the %{total} beat simply holding."
           one: "%{count} of the %{total} beat simply holding."
           other: "%{count} of the %{total} beat simply holding."
-        holding_tally:
-          zero: "On the last day, none of the %{total} held it."
-          one: "On the last day, %{count} of the %{total} held it."
-          other: "On the last day, %{count} of the %{total} held it."
+        best: "Here are the %{count} that did best."
+        others:
+          one: "The other strategy"
+          other: "The %{count} other strategies"
+        every: "See all %{count} strategies"
+        own_rules: "Test your own rules on %{asset}"
         left_out:
           one: "%{count} other strategy is left out until its next test, because its last one covers other days."
           other: "%{count} other strategies are left out until their next test, because their last one covers other days."

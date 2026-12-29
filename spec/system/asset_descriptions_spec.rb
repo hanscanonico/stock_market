@@ -18,14 +18,16 @@ RSpec.describe "Asset AI descriptions" do
                                  body: "Apple conçoit des téléphones et des ordinateurs.")
     end
 
-    it "shows the About section with its paragraphs and disclaimer" do
+    it "opens the About section on its first paragraph, and gives the others in one click", :aggregate_failures do
       visit instrument_path(stock.symbol)
 
       within(".asset-about") do
         expect(page).to have_css("h2", text: "About Apple Inc.")
         expect(page).to have_css("p", text: "Apple designs phones and computers.")
-        expect(page).to have_css("p", text: "Its price follows product cycles.")
         expect(page).to have_text(I18n.t("assets.show.about.disclaimer"))
+        expect(page).to have_no_css("p", text: "Its price follows product cycles.")
+        find("summary", text: "Read more").click
+        expect(page).to have_css("p", text: "Its price follows product cycles.")
       end
     end
 
@@ -45,6 +47,7 @@ RSpec.describe "Asset AI descriptions" do
         expect(page).to have_text("Apple conçoit des téléphones et des ordinateurs.")
         expect(page).to have_text(I18n.t("assets.show.about.disclaimer", locale: :fr))
         expect(page).to have_no_text("Apple designs phones")
+        expect(page).to have_no_css("details")
       end
     end
 

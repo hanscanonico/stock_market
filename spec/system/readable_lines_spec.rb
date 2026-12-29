@@ -38,15 +38,16 @@ RSpec.describe "Lines of text on a wide screen", :js do
     end
   end
 
-  it "stand side by side for the paragraphs about an instrument, and one below the other on a phone", :aggregate_failures do
+  it "stand side by side for the folded paragraphs about an instrument, and one below the other on a phone", :aggregate_failures do
     create(:asset_description, asset: Asset.find_by_symbol("AAPL"), body: Array.new(3) { sentence * 5 }.join("\n\n"))
     visit instrument_path("AAPL")
 
-    expect(page).to have_css(".asset-about-body p", count: 3)
-    expect(tops_of(".asset-about-body p").uniq.size).to eq(1)
+    find(".asset-about summary").click
+    expect(page).to have_css(".asset-more p", count: 2)
+    expect(tops_of(".asset-more p").uniq.size).to eq(1)
 
     emulate_width(390)
-    expect(tops_of(".asset-about-body p").uniq.size).to eq(3)
+    expect(tops_of(".asset-more p").uniq.size).to eq(2)
   ensure
     clear_emulated_width
   end

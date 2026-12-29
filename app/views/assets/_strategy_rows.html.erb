@@ -1,0 +1,22 @@
+<%# locals: (rows:) %>
+<div class="assets-table-container mb-3">
+  <table class="assets-table arena-singles">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.examples.table.strategy") %></th>
+        <th scope="col" class="text-right"><%= t("arena.backtests.summary.became", amount: arena_money(Arena::Backtest::STAKE)) %></th>
+        <th scope="col" class="text-right"><%= t("arena.agent.max_drawdown") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% rows.each do |row| %>
+        <%= tag.tr class: ("arena-benchmark-row" unless row.rule) do %>
+          <th scope="row"><%= link_to_if row.rule, row.name, row.rule && arena_example_path(**row.path_params) %></th>
+          <td class="font-mono text-right"><%= arena_money(row.value) %></td>
+          <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
+        <% end %>
+        <% if row.rule %><tr class="arena-rule-row"><td colspan="3"><%= row.rule %></td></tr><% end %>
+      <% end %>
+    </tbody>
+  </table>
+</div>

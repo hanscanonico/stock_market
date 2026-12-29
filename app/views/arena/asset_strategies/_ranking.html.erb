@@ -16,7 +16,6 @@
         <%= tag.tr class: ("arena-benchmark-row" unless row.example) do %>
           <th scope="row">
             <%= link_to_if row.example, row.name, row.example && arena_example_path(**row.example.path_params) %>
-            <% if row.example %><div class="hidden-mobile font-normal"><%= row.example.rule %></div><% end %>
             <% if row.stance %><span class="block text-xs text-muted font-normal"><%= arena_last_trade(row.stance) %></span><% end %>
           </th>
           <td class="font-mono text-right"><%= arena_money(row.value) %></td>
@@ -24,6 +23,9 @@
           <td class="font-mono text-right"><%= arena_pct(row.drop) %></td>
           <td class="font-mono text-right nowrap hidden-mobile"><%= arena_row_win_rate(row) %></td>
           <td class="font-mono text-right hidden-mobile"><%= arena_share(row.invested_pct) || "—" %></td>
+        <% end %>
+        <% if row.rule %>
+          <tr class="arena-rule-row"><td colspan="3"><%= row.rule %></td><td colspan="3" class="hidden-mobile"></td></tr>
         <% end %>
       <% end %>
     </tbody>

@@ -2,7 +2,6 @@ en:
   arena:
     asset_strategies:
       headline: "Which trading strategy worked best on %{asset}?"
-      see: "See the full comparison"
       best:
         ahead: "“%{best}” finished first of the %{total} strategies compared on %{asset}. It turned %{stake} into %{value}. Simply holding made it %{holding}."
         behind: "“%{best}” finished first of the %{total} strategies compared on %{asset}, but didn't beat simply holding. It turned %{stake} into %{value}. Holding made it %{holding}."

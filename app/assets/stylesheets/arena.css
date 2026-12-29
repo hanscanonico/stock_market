@@ -374,6 +374,13 @@
   font-size: var(--font-size-sm);
 }
 
+.assets-table:has(.arena-rule-row) th:first-child { width: 50%; }
+.assets-table tr:has(+ .arena-rule-row) { border-bottom: 0; }
+.assets-table tr:has(+ .arena-rule-row) > * { padding-bottom: 0; }
+.assets-table .arena-rule-row td { padding-top: 0; }
+
+.assets-table tr:is(:has(+ .arena-rule-row), .arena-rule-row):hover { background: none; }
+
 .assets-table.arena-matrix th,
 .assets-table.arena-matrix td {
   padding-inline: var(--space-2);

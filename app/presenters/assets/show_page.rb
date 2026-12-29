@@ -125,6 +125,8 @@ module Assets
       about_text.to_s.split(/\n\s*\n/).map(&:strip).compact_blank
     end
 
+    def more_about = about_paragraphs.drop(1)
+
     def fate_notice
       fate = Asset.fate_for(asset.symbol)
       fate && I18n.t("assets.show.fate.#{fate.kind}", name: asset.name, year: fate.year)
@@ -137,12 +139,6 @@ module Assets
     def record_days = RecordDays.find(asset.symbol)
     def drawdowns = Drawdowns::ShowPage.find(asset.symbol)
     def alertable? = !asset.retired?
-
-    def testable?
-      return @testable if defined?(@testable)
-
-      @testable = Arena::UniverseService.assets.exists?(asset.id)
-    end
 
     def strategy_tests
       return @strategy_tests if defined?(@strategy_tests)
@@ -168,8 +164,15 @@ module Assets
       @claude_picks = ClaudePicks.for(asset)
     end
 
+    # Nil for an asset that no strategy can trade.
     def strategy_test_params
-      { template: Arena::RuleTemplate.for_one_asset.key, config: { symbols: [asset.symbol] } }
+      return @strategy_test_params if defined?(@strategy_test_params)
+
+      testable = Arena::UniverseService.assets.exists?(asset.id)
+      @strategy_test_params = (if testable
+                                 { template: Arena::RuleTemplate.for_one_asset.key,
+                                   config: { symbols: [asset.symbol] } }
+                               end)
     end
 
     def comparable?
