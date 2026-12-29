@@ -1,7 +1,7 @@
 en:
   investment_simulations:
     title: "What would an investment have returned?"
-    intro_html: "Every purchase is made at a past closing price. Dividends of stocks and ETFs are reinvested, fees and taxes are left out. %{guide}"
+    method: "Every purchase is made at a past closing price. Dividends of stocks and ETFs are reinvested, fees and taxes are left out."
     guide: "How dollar-cost averaging works"
     form:
       label: "Your simulation"

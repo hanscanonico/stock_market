@@ -21,6 +21,32 @@ RSpec.describe "The investment simulator on a phone", :js do
     expect(page).to have_css(".simulation-outcome")
   end
 
+  context "with the example that the page opens on" do
+    # The answer, the form and the chart, from the top of the page down.
+    def parts = %w[#simulation_outcome .simulation-form .chart-container].sort_by { |part| find(part).rect.y }
+
+    before { seed_asset_values(create(:etf, symbol: "SPY"), dates) { |_date, i| { close: 400.0 + i } } }
+
+    it "answers above the form, then under it once the visitor has asked", :aggregate_failures do
+      emulate_width(390)
+      visit investment_simulations_path
+      expect(parts).to eq(%w[#simulation_outcome .simulation-form .chart-container])
+
+      fill_in "Amount", with: 300
+      click_button "Calculate"
+      expect(page).to have_css(".simulation-outcome", text: "$300 a month")
+      expect(parts).to eq(%w[.simulation-form #simulation_outcome .chart-container])
+    end
+
+    it "answers beside the form on a computer" do
+      emulate_width(1200)
+      visit investment_simulations_path
+
+      answer, form = %w[#simulation_outcome .simulation-form].map { |part| find(part).rect }
+      expect(answer).to have_attributes(y: form.y, x: a_value > form.x + form.width)
+    end
+  end
+
   [{}, { comparison_asset_symbol: "BTC-USD" }].each do |compared|
     it "keeps #{compared.any? ? 'both assets' : 'the figures'} of a French result inside a small screen", :aggregate_failures do
       emulate_width(320)

@@ -36,6 +36,19 @@
 
 #simulation_outcome { margin-bottom: var(--space-5); }
 
+/* In one column, the example's answer comes before the form that changes it. */
+@media (width < 60em) {
+  .simulator:has(> .is-example) { gap: 0; }
+
+  .simulation-result.is-example,
+  .simulation-result.is-example > div { display: contents; }
+
+  .is-example #simulation_outcome {
+    order: -1;
+    margin-bottom: var(--space-2);
+  }
+}
+
 .simulation-outcome {
   margin: 0;
   font-size: var(--font-size-3xl);

@@ -38,7 +38,7 @@
   <%= f.button t("investment_simulations.form.calculate"), id: "calculate", name: nil, class: "btn btn-primary is-wide",
                                                            disabled: simulation_limit_reached?,
                                                            data: { turbo_submits_with: t("investment_simulations.form.calculating") } %>
-  <% unless user_signed_in? %>
+  <% if simulations_counted? %>
     <p class="panel-note is-wide">
       <% if simulation_limit_reached? %>
         <%= t("investment_simulations.form.limit_reached", limit: Entitlement::GUEST_DAILY_SIMULATIONS) %>
