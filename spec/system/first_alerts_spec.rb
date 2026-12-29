@@ -22,7 +22,7 @@ RSpec.describe "My alerts before the first one" do
       visit indicator_alerts_path
 
       within("#price-alerts .alert-example") do
-        expect(page).to have_css("h3", text: "An alert on Tesla, set on September 25")
+        expect(page).to have_css("h3", text: "If you had set an alert on Tesla on September 25")
         find_by_id("example_price").send_keys(:end, :arrow_left)
         expect(page).to have_text("Email on October 30")
         click_button "Set this alert now"

@@ -12,7 +12,7 @@ RSpec.describe "What the site is for, at the end of a page" do
     pitch
   end
 
-  before { create(:stock, symbol: "AAPL", name: "Apple", asset_values_count: 2) }
+  let!(:share) { create(:stock, symbol: "AAPL", name: "Apple", asset_values_count: 2) }
 
   it "tells a visitor who came for a price, a guide, a statistic or a tool", :aggregate_failures do
     %w[/instruments/AAPL /instruments /articles/rsi-indicator /returns-by-weekday /movers /screeners /investment_simulations].each do |path|
@@ -48,5 +48,36 @@ RSpec.describe "What the site is for, at the end of a page" do
     sign_in create(:user)
 
     expect(pitch_on("/instruments/AAPL")).to be_nil
+  end
+
+  context "with three months of prices on the page of a share" do
+    let(:share) { create(:stock, symbol: "AAPL", name: "Apple", current_price_date: Date.current) }
+
+    before do
+      dates = [400, *(1..PriceAlerts::Example::SESSIONS)].map { |days| days.days.ago.to_date }
+      seed_asset_values(share, dates) { |_, i| { close: 100 + i, high: 101 + i } }
+    end
+
+    def alert_links = response.parsed_body.css(".asset-detail a").select { it.text.match?(/alert|email/i) }.pluck("href")
+
+    it "is an alert on that share, which the links to one lead to", :aggregate_failures do
+      expect(pitch_on("/instruments/AAPL")["id"]).to eq("price-alert")
+      expect(words).to start_with("Get an email when Apple reaches your price")
+      expect(alert_links).to eq(["#price-alert"] * 2)
+    end
+
+    it "leaves a member the form alone", :aggregate_failures do
+      sign_in create(:user)
+
+      expect(pitch_on("/instruments/AAPL")).to be_nil
+      expect(alert_links).to eq([new_price_alert_path(asset_id: share.id)])
+    end
+
+    it "says nothing of a price that is no longer followed", :aggregate_failures do
+      share.update!(current_price_date: 2.months.ago)
+
+      expect(pitch_on("/instruments/AAPL")["id"]).to be_nil
+      expect(alert_links).to eq([new_price_alert_path(asset_id: share.id)])
+    end
   end
 end

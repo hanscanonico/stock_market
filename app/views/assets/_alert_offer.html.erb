@@ -1,0 +1,17 @@
+<%# locals: (example:) %>
+<aside id="price-alert" class="site-pitch" aria-labelledby="price-alert-title">
+  <div class="container site-pitch-grid">
+    <div>
+      <h2 id="price-alert-title" class="home-part-title"><%= whole_words(price_alert_offer_title(example.asset)) %></h2>
+      <p class="home-hero-subtitle"><%= t("price_alerts.offer.text") %></p>
+    </div>
+    <div class="site-pitch-example">
+      <%= render "price_alerts/example", example: example, heading: :h3, button: "btn-accent",
+                                         title: t("price_alerts.offer.example", date: price_alert_example_day(example.start.date)) %>
+    </div>
+    <div>
+      <p class="mb-4 text-sm text-muted"><%= site_free_plan %></p>
+      <%= render "shared/site_steps" %>
+    </div>
+  </div>
+</aside>

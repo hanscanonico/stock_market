@@ -1,7 +1,7 @@
 fr:
   price_alerts:
     example:
-      title: "Une alerte sur %{name}, créée le %{date}"
+      title: "Si vous aviez créé une alerte sur %{name} le %{date}"
       day: "%-d %B"
       email: "E-mail le %{date}"
       waiting: "Pas encore atteint"
@@ -9,6 +9,12 @@ fr:
       action: "Créer cette alerte"
       note: "La bande grise couvre les prix de chaque jour. Déplacez le curseur pour essayer un autre prix."
       chart: "Le prix de %{name}, de %{first} le %{start} à %{last} le %{finish}"
+    offer:
+      title:
+        named: "Recevez un e-mail quand %{name} atteint votre prix"
+        unnamed: "Recevez un e-mail quand le cours atteint votre prix"
+      text: "Nous regardons le cours toutes les cinq minutes à votre place, et nous vous écrivons dès qu'il est atteint."
+      example: "Si vous aviez créé une alerte le %{date}"
     heading: "Prix à atteindre"
     how: "Nous regardons le prix toutes les cinq minutes et vous écrivons dès qu'il est atteint."
     none: "Vous n'avez pas encore d'alerte de prix. Voici un exemple : déplacez le curseur pour voir quand nous vous aurions écrit."

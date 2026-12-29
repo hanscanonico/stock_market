@@ -9,7 +9,27 @@ RSpec.describe PriceAlertExamplesHelper do
   end
 
   it "names the shares that everyone knows, and gives the symbol of the others", :aggregate_failures do
-    expect(title("TSLA")).to eq("An alert on Tesla, set on September 25")
-    expect(title("SPCX")).to eq("An alert on SPCX, set on September 25")
+    expect(title("TSLA")).to eq("If you had set an alert on Tesla on September 25")
+    expect(title("SPCX")).to eq("If you had set an alert on SPCX on September 25")
+  end
+
+  describe "#price_alert_offer_title" do
+    def offers(category, symbol, name = "Its name")
+      asset = build_stubbed(category, symbol: symbol, name: name)
+      %i[en fr].map { |locale| I18n.with_locale(locale) { helper.price_alert_offer_title(asset) } }
+    end
+
+    it "calls the asset what people call it", :aggregate_failures do
+      expect(offers(:stock, "AAPL")).to eq(["Get an email when Apple reaches your price", "Recevez un e-mail quand Apple atteint votre prix"])
+      expect(offers(:crypto, "BTC-USD").last).to eq("Recevez un e-mail quand le Bitcoin atteint votre prix")
+      expect(offers(:stock, "KO").first).to eq("Get an email when KO reaches your price")
+      expect(offers(:stock, "MC.PA", "LVMH").first).to eq("Get an email when LVMH reaches your price")
+      expect(offers(:crypto, "SOL-USD", "Solana").first).to eq("Get an email when Solana reaches your price")
+    end
+
+    it "leaves out a name that can need an article" do
+      expect([offers(:index, "^FCHI"), offers(:foreign_exchange, "EURUSD=X"), offers(:commodity, "GC=F")])
+        .to all(eq(["Get an email when the price reaches yours", "Recevez un e-mail quand le cours atteint votre prix"]))
+    end
   end
 end

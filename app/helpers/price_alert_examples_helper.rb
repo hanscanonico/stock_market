@@ -9,6 +9,22 @@ module PriceAlertExamplesHelper
     t("price_alerts.example.title", name: name, date: price_alert_example_day(example.start.date))
   end
 
+  # A visitor sees what an alert does before the form asks for an account.
+  def asset_alert_path(show)
+    return "#price-alert" if !user_signed_in? && show.alert_example
+
+    new_price_alert_path(asset_id: show.asset.id)
+  end
+
+  # Without its name for an index, a currency or a commodity, which can need an article.
+  def price_alert_offer_title(asset)
+    return t("price_alerts.offer.title.unnamed") unless %w[stock etf crypto].include?(asset.category)
+
+    known = Arena::Example::ASSETS.include?(asset.symbol)
+    name = known ? t("arena.examples.assets.#{asset.symbol.downcase}.in_text") : asset.common_name
+    t("price_alerts.offer.title.named", name: name)
+  end
+
   # In the order that price_alert_example_controller.js reads them.
   def price_alert_example_levels(example)
     example.levels.map { |level| [level.down, level.across, *price_alert_example_words(example, level)] }

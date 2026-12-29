@@ -30,7 +30,7 @@
       <% if @show.alertable? %>
         <% if alert_form_open? %>
           <%= link_to phone_label(t("alerts.actions.add_alert"), t("alerts.actions.add_alert_short")),
-                      new_price_alert_path(asset_id: @show.asset.id), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
+                      asset_alert_path(@show), class: "btn btn-outline btn-sm", rel: "nofollow", data: { turbo_prefetch: false } %>
         <% else %>
           <%= paywall_link_to phone_label(t("alerts.actions.upgrade_for_alerts"), t("alerts.actions.upgrade_for_alerts_short")),
                               class: "btn btn-outline btn-sm" %>
@@ -55,7 +55,7 @@
   </div>
 
   <% if !user_signed_in? && (highlights = @show.highlights) %>
-    <%= render "assets/highlights", highlights: highlights %>
+    <%= render "assets/highlights", highlights: highlights, alert_path: asset_alert_path(@show) %>
   <% end %>
 
   <%= turbo_frame_tag "asset_content", data: {
@@ -148,3 +148,7 @@
     </section>
   <% end %>
 </div>
+
+<% if !user_signed_in? && @show.alert_example %>
+  <% content_for :pitch, render("assets/alert_offer", example: @show.alert_example) %>
+<% end %>
