@@ -28,7 +28,7 @@ RSpec.describe "A fixed mix on the Arena's pages" do
     get arena_backtest_path(backtest)
 
     expect(main_text).to include("Holds 60% SPY and 40% IEF", "Rebalances on the first trading day of each quarter", "Same mix, never rebalanced $121,500")
-    expect(main_text).to include("Never rebalanced, the same mix would have become $121,500: $3,500 more. Its worst drop from a high would have been -16.00%, instead of -10.00%.")
+    expect(main_text).to include("Never rebalanced, the same mix would have become $121,500: $3,500 more. Its worst drop from a high would have been 16%.")
     lines = JSON.parse(response.parsed_body.at_css("[data-stock-chart-data-value]")["data-stock-chart-data-value"])["datasets"]
     expect(lines.pluck("name")).to eq(["Fixed mix", "Not rebalanced"])
     expect(lines.last["data"]).to eq([100_000.0, 84_000.0, 121_500.0])

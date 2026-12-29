@@ -26,8 +26,8 @@
     <% end %>
   </dl>
   <%= render "shared/growth_chart", chart: idea.chart, currency: "USD", **tested_idea_chart_words(idea) %>
-  <% if idea.in_guide? && idea.on_stocks %>
-    <p class="tested-idea-stocks"><%= tested_idea_on_stocks(idea) %></p>
+  <% if idea.in_guide? && (on_stocks = tested_on_stocks(idea)) %>
+    <p class="tested-idea-stocks"><%= on_stocks %></p>
   <% end %>
   <details class="tested-idea-exact">
     <summary><%= t("homepage.tested_idea.exact") %></summary>

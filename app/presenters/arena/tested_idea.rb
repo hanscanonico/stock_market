@@ -66,6 +66,7 @@ module Arena
     def own_page? = test.is_a?(Backtest)
 
     def verdict
+      return test.lost? ? :lost_level : :level if test.level_with_holding?
       return test.lost? ? :lost_less : :beat if test.beat_holding?
 
       test.lost? ? :lost : :behind

@@ -322,6 +322,8 @@
   margin: 0 0 var(--space-6);
 }
 
+.arena-verdict-fall { margin: 0 0 var(--space-3); }
+
 .arena-verdict-check {
   margin: var(--space-3) 0 0;
   color: var(--ink-muted);

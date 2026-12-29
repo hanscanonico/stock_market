@@ -48,8 +48,13 @@ went bust are missing from every past year.
   - the **equal split**: the stake spread over every asset the strategy could have bought, again
     each year, at no cost (`Replay::EvenSplit`). It has the same hindsight as the strategy, so
     beating SPY but not the split means the list did the work;
-  - the **later starts**: the same rules begun 5, 10, 15 and 20 days later, as a range. They run
-    only for users' rules, in one long run of at least 250 days.
+  - the **later starts**: the same rules begun 5, 10, 15 and 20 days later, as a range, and how many
+    of them made more than holding the benchmark from the same day. They run only for users' rules, in
+    one long run of at least 250 days. Ends more than a quarter apart are called luck, unless holding
+    from those days explains the gap.
+- **A gap under half a percent a year is called a tie** (`LevelWithHolding`): the taxes on the sales
+  would often outweigh it. The worst fall of each is said right after, since it is what most rules
+  change. Counts over many tests, and the tables beside them, still go by the dollar.
 
 ## Consequences
 

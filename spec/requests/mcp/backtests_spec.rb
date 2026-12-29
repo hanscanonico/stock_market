@@ -24,23 +24,26 @@ RSpec.describe "Reading backtests through MCP" do
 
   def sentences_on_page(backtest)
     get arena_backtest_path(token: backtest.token)
-    response.parsed_body.css("#outcome h2, .arena-verdict-check, #luck h2 + p").map { |node| node.text.squish }
+    response.parsed_body.css("#outcome h2, .arena-verdict-fall, .arena-verdict-check, #luck h2 + p").map { |node| node.text.squish }
   end
 
   it "says first what the result is worth, in the words of the page", :aggregate_failures do
     verdict = read(backtest = mix)["verdict"]
 
     expect(verdict[0]).to eq("$100,000 became $200,000: $50,000 more than holding the S&P 500 (SPY), which became $150,000.")
-    expect(verdict[1]).to start_with("But an equal split across every asset on its list, renewed each year, gave $260,000.")
-                      .and(end_with("The equal split's worst drop from a high was -30.00%, against -20.00% for the strategy."))
-    expect(verdict[2]).to start_with("Started up to 28 days later, the same rules ended between $150,000 and $210,000.")
+    expect(verdict[1]).to eq("It fell more on the way: down 20% from a high at worst, against 0% for holding the S&P 500 (SPY).")
+    expect(verdict[2]).to start_with("An equal split across every asset on its list, renewed each year, gave $260,000.")
+                      .and(end_with("The equal split's worst drop from a high was 30%."))
+    expect(verdict[3]).to eq("Started up to 28 days later, the same rules ended between $150,000 and $210,000. " \
+                             "Once out of 2, that was more than holding the S&P 500 (SPY) from the same day. " \
+                             "A range that wide, for so small a change of dates, shows how much luck is in the result.")
     expect(verdict).to eq(sentences_on_page(backtest))
   end
 
   it "says which of its assets the strategy had to do without at first, as the page does", :aggregate_failures do
     verdict = read(backtest = mix(late_assets: [["NEWER", "2023-05-02"]]))["verdict"]
 
-    expect(verdict[2]).to end_with("NEWER until May 2, 2023.")
+    expect(verdict[3]).to end_with("NEWER until May 2, 2023.")
     expect(verdict).to eq(sentences_on_page(backtest))
   end
 
@@ -160,9 +163,10 @@ RSpec.describe "Reading backtests through MCP" do
     user.update!(locale: "fr")
     answer = read(mix)
 
-    first, second = answer["verdict"].map { |sentence| sentence.gsub(/[[:space:]]/, " ") }
+    first, fall, split = answer["verdict"].map { |sentence| sentence.gsub(/[[:space:]]/, " ") }
     expect(first).to start_with("100 000 $ sont devenus 200 000 $ : 50 000 $ de plus")
-    expect(second).to end_with("La plus forte baisse de la répartition égale depuis un sommet est de -30,00 %, contre -20,00 % pour la stratégie.")
+    expect(fall).to eq("En chemin, la baisse a été plus forte : 20 % au pire depuis un sommet, contre 0 % en gardant le S&P 500 (SPY).")
+    expect(split).to end_with("La plus forte baisse de la répartition égale depuis un sommet est de 30 %.")
     expect(answer["keep_in_mind"].last).to include("l'argent en attente ne rapporte rien")
     expect(answer.to_json).not_to match(/&#?\w+;|translation missing/i)
   end

@@ -40,9 +40,9 @@ RSpec.describe ArenaNumbersHelper do
     it "agrees with the count and separates its thousands, in each language" do
       key = "arena.backtests.summary.trades"
 
-      expect([1, 5290].map { |count| helper.arena_counted(key, count) }).to eq(["1 trade", "5,290 trades"])
+      expect([1, 5290].map { |count| helper.arena_counted(key, count) }).to eq(["1 purchase", "5,290 purchases or sales"])
       expect(french { [0, 5290].map { |count| helper.arena_counted(key, count) }.to_sentence })
-        .to eq("0 transaction et 5 290 transactions")
+        .to eq("aucun achat ni vente et 5 290 achats ou ventes")
     end
   end
 

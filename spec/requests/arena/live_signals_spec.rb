@@ -59,6 +59,7 @@ RSpec.describe "Arena signals at current prices" do
       price_of("SPY", 101.0)
       get "/alpha-arena/examples/rsi-30-70/spy"
       expect(followed.text.squish).to eq("At the newer price of $101.00, it would stay invested.")
+      expect(followed.previous_element.text).to match(/\AHolding since \w+ \d+, \d{4}\.\z/)
       expect(followed["data-live-quotes-url-value"]).to eq("/live-signals/spy/rsi-30-70")
 
       price_of("SPY", 120.0)
@@ -70,6 +71,7 @@ RSpec.describe "Arena signals at current prices" do
       price_of("SPY", 101.0)
       get "/fr/alpha-arena/examples/breakout/spy"
       expect(followed.text.squish).to eq("Au prix plus récent de 101,00 $, elle resterait en liquidités.")
+      expect(followed.previous_element.text).to eq("En liquidités, aucun ordre passé.")
 
       price_of("SPY", 120.0)
       ask "/live-signals/spy/breakout"

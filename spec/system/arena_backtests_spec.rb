@@ -123,7 +123,7 @@ RSpec.describe "Alpha Arena — backtests" do
 
     perform_enqueued_jobs
     visit current_path
-    expect(page).to have_text(/(more|less) than (simply )?holding S2/).and have_no_text("Equal split")
+    expect(page).to have_text(/((more|less) than (simply )?|as much as )holding S2/).and have_no_text("Equal split")
     expect(user.arena_backtests.last).to have_attributes(benchmark_symbol: "S2", config: a_hash_including("top_n" => 1))
   end
 

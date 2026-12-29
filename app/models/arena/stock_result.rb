@@ -3,6 +3,7 @@
 module Arena
   # What a ready-made strategy made on one US stock over ten years, next to holding the stock.
   class StockResult < ApplicationRecord
+    include LevelWithHolding
     include WeeklyResult
 
     YEARS = 10

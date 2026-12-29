@@ -66,6 +66,8 @@ module Arena
       @stocks = (StrategyOnStocks.build(template) unless symbol)
     end
 
+    def on_stocks = (StrategyOnStocks.tally(template) if symbol)
+
     # The pages that set it against another strategy, drawn from the same study.
     def pairs = stocks ? StrategyPair.with(template) : []
 

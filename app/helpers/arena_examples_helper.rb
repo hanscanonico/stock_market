@@ -49,6 +49,13 @@ module ArenaExamplesHelper
   # Beside a test's figures, where "in cash" would leave open whose.
   def arena_last_trade(stance) = arena_stance_words(stance, :last_trade)
 
+  # The day of the test says little beside an answer at a newer price.
+  def arena_stance_now(page)
+    return arena_stance_sentence(page.stance, on: page.result.data_through) unless page.now&.answer
+
+    "#{arena_stance(page.stance).upcase_first}."
+  end
+
   def arena_stance_sentence(stance, on:)
     t(arena_stance_key(stance), scope: "arena.stance.sentence", on: arena_date(on),
                                 since: stance.since && arena_date(stance.since))

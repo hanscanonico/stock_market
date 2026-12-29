@@ -26,10 +26,12 @@ module TestedIdeaHelper
       [tested_idea_drop(test.benchmark_max_drawdown_pct), t("homepage.tested_idea.always_invested")]]]
   end
 
-  def tested_idea_on_stocks(idea)
-    stocks = link_to(arena_counted("homepage.tested_idea.us_stocks", idea.on_stocks.total),
-                     arena_example_path(idea.template.slug, anchor: "on_stocks"), data: { turbo_frame: "_top" })
-    t("homepage.tested_idea.on_stocks_html", share: arena_share(idea.on_stocks.beat_pct), stocks: stocks)
+  # Of a card, or of the page of a test on a single asset.
+  def tested_on_stocks(tested)
+    counted = tested.on_stocks or return
+    stocks = link_to(arena_counted("homepage.tested_idea.us_stocks", counted.total),
+                     arena_example_path(tested.template.slug, anchor: "on_stocks"), data: { turbo_frame: "_top" })
+    t("homepage.tested_idea.on_stocks_html", share: arena_share(counted.beat_pct), stocks: stocks)
   end
 
   # What a trader asks next: the numbers behind the rule, and how often it traded.
