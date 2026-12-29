@@ -81,7 +81,7 @@ en:
       change: "%{change} from the close"
     listed_session:
       before: "Pre-market"
-      after: "After hours"
+      after: "After\u00a0hours"
       futures: "Futures"
     futures: "Futures"
     futures_note: "Futures trade almost around the clock and hint at where the index may open."

@@ -29,10 +29,14 @@ RSpec.describe "The matches of a screen at the current price", :js do
     end
   end
 
-  def price_moves_to(price)
-    publish(live_quote("DOWN", price: price, previous_close: 61.0))
+  def price_moves_to(price) = follow(live_quote("DOWN", price: price, previous_close: 61.0))
+
+  def follow(quote)
+    publish(quote)
     page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
   end
+
+  def table_overflow = find(".assets-table-container").evaluate_script("this.scrollWidth - this.clientWidth")
 
   it "follow the price on a ready-made screen", :aggregate_failures do
     visit "/screeners/oversold-stocks"
@@ -51,7 +55,19 @@ RSpec.describe "The matches of a screen at the current price", :js do
       price_moves_to(67.0)
 
       expect(match).to have_text(/31[.,]58, (no longer a match|hors critère)/)
-      expect(page.evaluate_script("(e => e.scrollWidth - e.clientWidth)(document.querySelector('.assets-table-container'))")).to eq(0)
+      expect(table_overflow).to eq(0)
+    end
+  end
+
+  [320, 360, 390].each do |width|
+    it "leave nothing of the table off a #{width} px phone after hours, in French", :aggregate_failures do
+      travel_to(Time.utc(2026, 12, 23, 23))
+      emulate_width(width)
+      visit "/fr/screeners"
+      follow(closing_quote("DOWN", price: 63.05, previous_close: 61.0, extended: extended_hours(:after, price: 64.1, at: 1.minute.ago)))
+
+      expect(match).to have_text(/13,62\s+63,05 \$\s+Hors séance\s+\+1,67 %/)
+      expect(table_overflow).to eq(0)
     end
   end
 

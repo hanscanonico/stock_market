@@ -80,8 +80,8 @@ fr:
       futures: "Contrats à terme"
       change: "%{change} depuis la clôture"
     listed_session:
-      before: "Hors séance"
-      after: "Hors séance"
+      before: "Hors\u00a0séance"
+      after: "Hors\u00a0séance"
       futures: "Futures"
     futures: "Futures"
     futures_note: "Les contrats à terme s'échangent presque jour et nuit et donnent une idée de l'ouverture de l'indice."
