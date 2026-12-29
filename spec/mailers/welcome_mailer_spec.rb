@@ -20,7 +20,7 @@ RSpec.describe WelcomeMailer do
 
   it "quotes the free plan and the price from where they are set" do
     expect(parts(described_class.pro(user))).to all(include(
-      "#{Entitlement::FREE_ACTIVE_ALERTS} active alert", "#{Entitlement::FREE_SAVED_SCREENERS} saved screen",
+      "#{Entitlement::FREE_ACTIVE_ALERTS} active alert", "#{Entitlement::FREE_SAVED_SCREENERS} saved search",
       "#{Entitlement::FREE_DAILY_SCREENER_SCANS} scans a day", "€5 a month or €40 a year"
     ))
   end

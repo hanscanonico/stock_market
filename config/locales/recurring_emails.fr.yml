@@ -8,9 +8,9 @@ fr:
       what: "Toutes vos alertes seront mises en pause. Vous les conservez et pourrez les réactiver une par une."
       again: "Revenir à vos alertes"
     saved_screeners:
-      question: "Arrêter les e-mails de vos screeners enregistrés ?"
-      what: "Vous gardez vos screeners enregistrés, sans e-mail quand ils trouvent de nouveaux résultats."
-      again: "Revenir à vos screeners enregistrés"
+      question: "Arrêter les e-mails de vos recherches enregistrées ?"
+      what: "Vous gardez vos recherches enregistrées, sans e-mail quand elles trouvent de nouveaux résultats."
+      again: "Revenir à vos recherches enregistrées"
     arena_follows:
       question: "Arrêter les e-mails des stratégies que vous suivez ?"
       what: "Vous ne suivrez plus aucune stratégie testée. Vous pourrez en suivre une de nouveau depuis sa page."

@@ -12,7 +12,7 @@ RSpec.describe "Home page" do
       expect(page).to have_css("h1", count: 1)
       within(".home-hero") do
         expect(page).to have_css("h1", text: "Test an investing idea before you put money on it")
-        expect(page).to have_text("Free: 10 tests a day, 1 alert and 1 saved screen. No card.")
+        expect(page).to have_text("Free: 10 tests a day, 1 alert and 1 saved search. No card.")
         expect(page).to have_no_text(/real.?time/i)
       end
     end

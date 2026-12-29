@@ -242,7 +242,7 @@ RSpec.describe "Screeners" do
       expect(response.body).not_to include(I18n.t("screener.results.empty"), I18n.t("saved_screeners.form.save"))
     end
 
-    it "still offers to rename or delete the saved screen that was run", :aggregate_failures do
+    it "still offers to rename or delete the saved search that was run", :aggregate_failures do
       saved = create(:saved_screener, user: free_user, name: "My dips", category: "watchlist")
 
       get screeners_path, params: { indicator_kind: "rsi", period: 14, output: "value", comparator: "is_below",

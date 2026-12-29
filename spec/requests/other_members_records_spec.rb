@@ -55,7 +55,7 @@ RSpec.describe "Another member's records" do
     expect(response.body).to include(I18n.t("alerts.index.empty"))
   end
 
-  it "says that the last saved screen of one's own is gone, whatever they have" do
+  it "says that the last saved search of one's own is gone, whatever they have" do
     create(:saved_screener)
     delete saved_screener_path(create(:saved_screener, user: user)), as: :turbo_stream
 

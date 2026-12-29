@@ -69,7 +69,7 @@ RSpec.describe WelcomeEmailsJob do
       expect(subjects([4])).to eq(["Keep the stocks you follow in one list"])
     end
 
-    it "skips the watchlist, the saved screen and Pro", :aggregate_failures do
+    it "skips the watchlist, the saved search and Pro", :aggregate_failures do
       create(:watchlist_item, user: user)
       create(:saved_screener, user: user)
       user.update!(plan: "pro")

@@ -86,7 +86,7 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
-  describe "running a saved screen that compares with an indicator" do
+  describe "running a saved search that compares with an indicator" do
     before { create(:saved_screener, :series_comparison, user: user, comparator: "is_above") }
 
     it "loads it into the form and scans only what is on show", :aggregate_failures do
@@ -108,7 +108,7 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
-  describe "managing saved screens" do
+  describe "managing saved searches" do
     let!(:screener) { create(:saved_screener, :notifying, user: user, name: "Oversold watch") }
 
     it "toggles the email and active state, then deletes", :aggregate_failures do
@@ -139,15 +139,15 @@ RSpec.describe "Saved Screeners", :js do
       expect(page).to have_css("#{row} button:focus", text: "Resume")
 
       accept_confirm { within(row) { find_button("Delete").send_keys(:enter) } }
-      expect(page).to have_css("p.alert-row:focus", text: "Saved screen deleted.")
+      expect(page).to have_css("p.alert-row:focus", text: "Saved search deleted.")
 
       accept_confirm { within("#saved_screener_#{other.id}") { find_button("Delete").send_keys(:enter) } }
       expect(page).to have_css("p:focus", text: I18n.t("saved_screeners.index.empty"))
-      expect(page).to have_button("Save this screen", count: 2)
+      expect(page).to have_button("Save this search", count: 2)
     end
   end
 
-  describe "running a saved screen" do
+  describe "running a saved search" do
     let!(:screener) do
       create(:saved_screener, user: user, name: "Oversold watch",
                               comparator: "is_above", threshold: 1)

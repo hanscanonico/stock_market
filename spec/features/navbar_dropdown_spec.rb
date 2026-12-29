@@ -28,14 +28,14 @@ RSpec.describe "Navbar Dropdown", :js do
     find(".navbar-dropdown-trigger").click
     within(".navbar-dropdown-menu") do
       expect(all("a.navbar-dropdown-item").map { |link| [link.text, URI(link[:href]).path] })
-        .to eq([["My watchlist", watchlist_path], ["My alerts", indicator_alerts_path], ["Saved screens", saved_screeners_path],
+        .to eq([["My watchlist", watchlist_path], ["My alerts", indicator_alerts_path], ["Saved searches", saved_screeners_path],
                 ["My agents", arena_agents_path], ["My backtests", arena_backtests_path], ["Account", edit_user_registration_path]])
-      click_link "Saved screens"
+      click_link "Saved searches"
     end
 
-    expect(page).to have_css("h1", text: "Saved screens")
+    expect(page).to have_css("h1", text: "Saved searches")
     find(".navbar-dropdown-trigger").click
-    expect(all(".navbar-dropdown-item[aria-current=page]").map(&:text)).to eq(["Saved screens"])
+    expect(all(".navbar-dropdown-item[aria-current=page]").map(&:text)).to eq(["Saved searches"])
   end
 
   describe "closing the menu" do

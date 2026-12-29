@@ -92,7 +92,7 @@ RSpec.describe Ability do
         create(:saved_screener, user: pro_user)
       end
 
-      it "refuses a free user another saved screen" do
+      it "refuses a free user another saved search" do
         expect(described_class.new(free_user)).not_to be_able_to(:create_saved_screener, :asset)
       end
 
@@ -101,13 +101,13 @@ RSpec.describe Ability do
       end
     end
 
-    context "with as many saved screens as fair use allows" do
+    context "with as many saved searches as fair use allows" do
       before do
         stub_const("Entitlement::MOST_SAVED_SCREENERS", 2)
         create_list(:saved_screener, 2, user: pro_user)
       end
 
-      it "refuses a pro user another saved screen" do
+      it "refuses a pro user another saved search" do
         expect(described_class.new(pro_user)).not_to be_able_to(:create_saved_screener, :asset)
       end
     end

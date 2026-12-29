@@ -84,7 +84,7 @@ RSpec.describe "Daily asset update schedule" do
       expect(start_of(again)).to be_between(start_of(catch_up) + 15.minutes, Time.utc(2026, 11, 21, 13))
     end
 
-    it "runs the saved screens, once a day, after the catch-up has brought the last closes" do
+    it "runs the saved searches, once a day, after the catch-up has brought the last closes" do
       catch_up = start_of(schedule.fetch(:catch_up_asset_update))
       screens = schedule.values.select { |options| options[:class] == "EvaluateSavedScreenersJob" }
 

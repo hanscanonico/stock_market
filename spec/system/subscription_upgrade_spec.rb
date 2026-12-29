@@ -17,11 +17,11 @@ RSpec.describe "Subscription upgrade" do
         visit new_subscription_path
 
         expect(plans("Active alerts, on a price or an indicator")).to eq(%w[1 Unlimited])
-        expect(plans("Saved screens")).to eq(["1", "Unlimited*"])
+        expect(plans("Saved searches")).to eq(["1", "Unlimited*"])
         expect(plans("Calls a day from your AI assistants")).to eq(["50", "Unlimited*"])
         expect(plans("An email each time your agents trade")).to eq(["–Not included", "✓Included"])
         expect(page).to have_text("Your current plan").and have_text("In both plans")
-        expect(find_by_id("fair_use")).to have_text("30 calls a minute from your assistants, one strategy test at a time, and at most 100 agents and 100 saved screens")
+        expect(find_by_id("fair_use")).to have_text("30 calls a minute from your assistants, one strategy test at a time, and at most 100 agents and 100 saved searches")
       end
 
       it "offers Pro at the launch price, beside the regular one", :aggregate_failures do

@@ -53,8 +53,8 @@ en:
       public_agents: "No agent was created: ranking an agent in public takes Pro (%{url}). Without public_round, it is private."
       backtests: "No backtest was started: you have used the %{count} backtests that the free plan allows in 24 hours, on the site and from your assistants. Each one counts for 24 hours. Pro has no daily limit: %{url}"
       saved_screeners:
-        one: "Nothing was saved: the free plan has %{count} saved screen, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
-        other: "Nothing was saved: the free plan has %{count} saved screens, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
+        one: "Nothing was saved: the free plan has %{count} saved search, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
+        other: "Nothing was saved: the free plan has %{count} saved searches, and there is no room left. Delete one at %{page}. Pro has no limit: %{url}"
       scans: "You have used the %{limit} screener scans a day of the free plan, which the site and your assistants share. They start again at 00:00 UTC. Pro has no daily limit: %{url}"
       alerts:
         one: "No alert was created: the free plan has %{count} active alert, on a price or an indicator, and there is no room left. Pause or delete one at %{page}. Pro has no limit: %{url}"

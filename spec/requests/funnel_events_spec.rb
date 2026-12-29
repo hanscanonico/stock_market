@@ -171,7 +171,7 @@ RSpec.describe "Funnel events" do
       expect(funnel_jobs.sole).to include(event: "activated", properties: include(via: "price_alert"))
     end
 
-    it "reports the first saved screen" do
+    it "reports the first saved search" do
       post saved_screeners_path, params: screener_params
 
       expect(funnel_jobs.sole).to include(event: "activated", properties: include(via: "saved_screener"))

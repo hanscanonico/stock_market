@@ -15,9 +15,9 @@ fr:
       link: "Parcourir les actions"
     saved_screen:
       subject: "Trouvez les actions qui remplissent vos conditions"
-      text: "Un screener passe les actifs que nous suivons au crible de conditions sur leurs indicateurs, comme un RSI sous 30 ou un cours au-dessus de sa moyenne à 200 jours, et liste ceux qui les remplissent."
-      save: "Quand un screener vous convient, enregistrez-le pour le retrouver."
-      link: "Lancer un screener"
+      text: "Le screener passe les actifs que nous suivons au crible de conditions sur leurs indicateurs, comme un RSI sous 30 ou un cours au-dessus de sa moyenne à 200 jours, et liste ceux qui les remplissent."
+      save: "Quand une recherche vous convient, enregistrez-la pour la retrouver."
+      link: "Ouvrir le screener"
     pro:
       subject: "Ce que Pro ajoute"
       free: "Votre compte gratuit comprend :"
@@ -25,12 +25,12 @@ fr:
         one: "%{count} alerte active"
         other: "%{count} alertes actives"
       saved:
-        one: "%{count} screener enregistré"
-        other: "%{count} screeners enregistrés"
+        one: "%{count} recherche enregistrée"
+        other: "%{count} recherches enregistrées"
       scans:
         one: "%{count} scan par jour"
         other: "%{count} scans par jour"
-      pro: "Avec Pro, les alertes et les scans sont illimités, vous pouvez enregistrer jusqu'à %{saved} screeners, et nous vous envoyons par e-mail les nouveaux résultats de chacun."
+      pro: "Avec Pro, les alertes et les scans sont illimités, vous pouvez enregistrer jusqu'à %{saved} recherches, et nous vous envoyons par e-mail les nouveaux résultats de chacune."
       price: "Pro coûte %{month} par mois ou %{year} par an, et vous pouvez le résilier à tout moment depuis votre compte."
       trial: "Vous pouvez d'abord l'essayer gratuitement pendant %{days} jours, sans carte bancaire."
       link: "Voir ce que Pro ajoute"

@@ -16,7 +16,7 @@ en:
         one: "1 min read"
         other: "%{count} min read"
       table: "Table"
-      instruments: "Instruments in this article"
+      instruments: "Named in this article"
       related: "Keep reading"
       disclaimer: "This article is for education only and is not investment advice. Past performance does not guarantee future results. Live figures are computed from daily closing prices and can lag the market by a day or more."
     categories:

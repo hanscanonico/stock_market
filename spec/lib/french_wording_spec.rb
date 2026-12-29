@@ -16,7 +16,7 @@ RSpec.describe "The words of the French texts" do
     texts(I18n.backend.translations.fetch(:fr)).to_h { |key, text| [key, text.gsub(/%\{\w+\}|\S+@\S+/, "")] }
   end
 
-  { /\bemails?\b/i => "e-mail", /\bscreens?\b/i => "screener enregistré" }.each do |word, chosen|
+  { /\bemails?\b/i => "e-mail", /\bscreens?\b/i => "recherche enregistrée" }.each do |word, chosen|
     it "say #{chosen.inspect} everywhere" do
       expect(french.select { |_key, text| text.match?(word) }).to be_empty
     end

@@ -23,7 +23,7 @@ RSpec.describe "What the site is for, at the end of a page" do
   it "makes the promise of the home page, in the page's language", :aggregate_failures do
     pitch_on "/articles"
     expect(words).to start_with("Test an investing idea before you put money on it")
-    expect(words).to include("Create a free account Free: 10 tests a day, 1 alert and 1 saved screen. No card.")
+    expect(words).to include("Create a free account Free: 10 tests a day, 1 alert and 1 saved search. No card.")
     expect(pitch.css("li a").pluck("href")).to eq(["/alpha-arena/backtests/new", "/screeners", "/stock-alerts"])
 
     pitch_on "/fr/articles"

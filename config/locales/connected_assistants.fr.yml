@@ -13,9 +13,9 @@ fr:
     confirm: "Déconnecter %{name} ? Il cessera aussitôt de fonctionner."
     disconnected: "%{name} est déconnecté."
   assistant_rights:
-    read: "Il peut lire les cours et les indicateurs, ainsi que vos favoris, vos alertes, vos screeners enregistrés, vos agents de l'Arena et vos backtests."
-    write: "Il peut modifier vos favoris, créer des alertes, des screeners enregistrés et des agents de l'Arena, lancer des backtests, vérifier leurs nombres et les enregistrer sous un nom, et choisir ce que détient un agent créé pour cela."
-    never: "Il ne peut ni supprimer une alerte, un screener enregistré ou un agent, ni modifier votre compte, ni voir votre adresse e-mail."
+    read: "Il peut lire les cours et les indicateurs, ainsi que vos favoris, vos alertes, vos recherches enregistrées, vos agents de l'Arena et vos backtests."
+    write: "Il peut modifier vos favoris, créer des alertes, des recherches enregistrées et des agents de l'Arena, lancer des backtests, vérifier leurs nombres et les enregistrer sous un nom, et choisir ce que détient un agent créé pour cela."
+    never: "Il ne peut ni supprimer une alerte, une recherche enregistrée ou un agent, ni modifier votre compte, ni voir votre adresse e-mail."
   assistant_consent:
     title:
       known: "Connecter %{name} ?"
