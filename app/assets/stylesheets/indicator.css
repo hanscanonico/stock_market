@@ -20,6 +20,13 @@
 
 .indicator-settings { flex: 1; }
 
+.indicator-meaning {
+  max-width: none;
+  margin: 0 var(--panel-inset) var(--space-3);
+  color: var(--ink-muted);
+  font-size: var(--font-size-sm);
+}
+
 .indicator-chip {
   position: relative;
   cursor: pointer;

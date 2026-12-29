@@ -337,160 +337,160 @@ en:
       reorder_block: "Drag to reorder"
       sma:
         title: "Moving Averages (SMA)"
-        summary: "Average closing prices over a period to identify trend direction."
+        summary: "The average close over a number of days. It shows the trend without the daily noise."
       ema:
         title: "Exponential Moving Averages (EMA)"
-        summary: "Like SMA but weights recent prices more heavily."
+        summary: "An average that gives recent days more weight, so it turns sooner than the simple one."
       rsi:
         title: "Relative Strength Index (RSI)"
-        summary: "Momentum oscillator measuring overbought/oversold conditions (0–100)."
+        summary: "Recent gains against recent losses, from 0 to 100. Above 70 is called overbought, below 30 oversold."
       macd:
         title: "MACD (12,26,9)"
-        summary: "Trend-following momentum indicator from two EMAs."
+        summary: "The gap between a fast and a slow average: is the rise or the fall speeding up?"
       bollinger_bands:
         title: "Bollinger Bands"
-        summary: "Volatility bands placed above and below a moving average."
+        summary: "Two lines around an average that move apart when the price swings more. Few closes fall outside them."
       stochastic:
         title: "Stochastic Oscillator (%K / %D)"
-        summary: "Compares closing price to price range over a period."
+        summary: "Where the close sits between the lowest and the highest price of recent days, from 0 to 100."
       atr:
         title: "Average True Range (ATR)"
-        summary: "Measures market volatility by averaging true price ranges."
+        summary: "How far the price usually moves in a day. It says nothing about the direction."
       adx:
         title: "Average Directional Index (ADX)"
-        summary: "Measures trend strength regardless of direction."
+        summary: "How strong the trend is, whether up or down. Above 25 is often called a trend."
       parabolic_sar:
         title: "Parabolic SAR"
-        summary: "Trailing stop-and-reverse dots for trend direction and reversals."
+        summary: "Dots below the price in a rise and above it in a fall. When they change sides, the trend may have turned."
         param_step: "Step"
         param_max: "Max"
       ichimoku:
         title: "Ichimoku Cloud"
-        summary: "All-in-one indicator for support, resistance, and momentum."
+        summary: "Five lines, two of which draw a cloud. A price above the cloud is read as a rise, below it as a fall."
         param_tenkan: "Tenkan"
         param_kijun: "Kijun"
         param_senkou_b: "Senkou B"
       cci:
         title: "Commodity Channel Index (CCI)"
-        summary: "Identifies cyclical price trends and overbought/oversold levels."
+        summary: "How far the price is from its recent average, compared with its usual distance."
       obv:
         title: "On-Balance Volume (OBV)"
-        summary: "Uses volume flow to predict price movement direction."
+        summary: "A running total of volume: added on days that rise, subtracted on days that fall."
       mfi:
         title: "Money Flow Index (MFI)"
-        summary: "Volume-weighted RSI measuring buying and selling pressure."
+        summary: "An RSI in which days with a high volume count more, from 0 to 100."
       williams_r:
         title: "Williams %R"
-        summary: "Momentum oscillator showing closing price relative to high-low range."
+        summary: "Where the close sits in the range of recent days, from −100 at the bottom to 0 at the top."
       vwap:
         title: "Volume Weighted Average Price (VWAP)"
-        summary: "Average price weighted by volume; used as a fair-value benchmark."
+        summary: "The average price since the start of the chart. Days with a high volume count more."
       keltner_channels:
         title: "Keltner Channels"
-        summary: "Volatility-based envelope around an EMA using ATR width."
+        summary: "Two lines around an average, set apart by how much the price usually moves in a day."
         param_ema_period: "EMA period"
         param_atr_period: "ATR period"
         param_multiplier: "Multiplier"
       aroon:
         title: "Aroon"
-        summary: "Indicates trend direction and strength via recent highs/lows timing."
+        summary: "How recent the highest and the lowest price of the period are. A recent high and an old low suggest a rise."
       stochastic_rsi:
         title: "Stochastic RSI"
-        summary: "Applies stochastic formula to RSI values for extra sensitivity."
+        summary: "Where the RSI sits between its own recent low and high. It turns faster than the RSI."
       supertrend:
         title: "Supertrend"
-        summary: "ATR-based trend-following overlay that flips on reversals."
+        summary: "A line below the price in a rise and above it in a fall. It changes sides when the trend turns."
         param_atr_period: "ATR period"
         param_multiplier: "Multiplier"
       donchian_channels:
         title: "Donchian Channels"
-        summary: "Upper/lower bands from highest high and lowest low over a period."
+        summary: "The highest and the lowest price of recent days. When the price sets a new one, traders call it a breakout."
       cmf:
         title: "Chaikin Money Flow (CMF)"
-        summary: "Measures buying/selling pressure using volume and price close position."
+        summary: "Do closes near the day's high come with more volume than closes near the low? Above zero, they do."
       roc:
         title: "Rate of Change (ROC)"
-        summary: "Percentage change in price over a specified number of periods."
+        summary: "How much the price changed over a number of days, in percent."
       awesome_oscillator:
         title: "Awesome Oscillator (AO)"
-        summary: "Difference of 5 and 34-period simple moving averages of midpoints."
+        summary: "The gap between a 5-day and a 34-day average, taken from the middle of each day's range."
       wma:
         title: "Weighted Moving Average (WMA)"
-        summary: "Moving average giving linearly greater weight to recent prices."
+        summary: "An average in which each day counts a little more than the day before."
       hma:
         title: "Hull Moving Average (HMA)"
-        summary: "Fast-reacting moving average that reduces lag almost entirely."
+        summary: "An average built to be smooth and still turn quickly."
       dema:
         title: "Double Exponential MA (DEMA)"
-        summary: "EMA of an EMA to reduce lag compared to a standard EMA."
+        summary: "An exponential average, corrected to stay closer to the price."
       tema:
         title: "Triple Exponential MA (TEMA)"
-        summary: "Triple smoothing of EMA for further lag reduction."
+        summary: "An exponential average corrected twice, which stays closer still."
       trix:
         title: "Triple Smoothed EMA (TRIX)"
-        summary: "Oscillator showing percentage rate of change of a triple EMA."
+        summary: "The daily change, in percent, of an average smoothed three times. Small moves disappear."
       ppo:
         title: "Percentage Price Oscillator (PPO 12,26,9)"
-        summary: "MACD as a percentage, making it comparable across assets."
+        summary: "The MACD in percent, to compare two assets with very different prices."
       dpo:
         title: "Detrended Price Oscillator (DPO)"
-        summary: "Removes trend from price to isolate shorter-term cycles."
+        summary: "The price without its trend, to see the shorter ups and downs."
       tsi:
         title: "True Strength Index (TSI)"
-        summary: "Double-smoothed momentum oscillator based on price change."
+        summary: "Recent gains against recent losses, smoothed twice, from −100 to 100."
       ultimate_oscillator:
         title: "Ultimate Oscillator (UO)"
-        summary: "Combines three timeframes to reduce false signals."
+        summary: "The buying pressure of the last 7, 14 and 28 days in one line, from 0 to 100."
       fisher_transform:
         title: "Fisher Transform"
-        summary: "Converts prices to a Gaussian normal distribution for reversals."
+        summary: "Where the price sits in its recent range, stretched so that the extremes stand out."
       adl:
         title: "Accumulation/Distribution Line (ADL)"
-        summary: "Cumulative volume indicator tracking money flow in and out."
+        summary: "A running total of volume: added when the close is near the day's high, subtracted when it is near the low."
       force_index:
         title: "Force Index"
-        summary: "Combines price change, direction, and volume to measure force."
+        summary: "The day's change multiplied by its volume, then smoothed: how much trading is behind a move."
       mass_index:
         title: "Mass Index"
-        summary: "Detects trend reversals by measuring high-low range expansion."
+        summary: "Is the gap between the day's high and low widening? That sometimes comes before a turn."
       vortex:
         title: "Vortex Indicator (VI+/VI−)"
-        summary: "Two oscillators identifying start of new trends via true range."
+        summary: "Two lines, one for moves up and one for moves down. The one on top says which way the trend goes."
       klinger:
         title: "Klinger Volume Oscillator (KVO)"
-        summary: "Combines volume and price to anticipate long-term trends."
+        summary: "Compares the volume of rising and falling days, over a short and a longer period."
       standard_deviation:
         title: "Standard Deviation"
-        summary: "Statistical measure of price dispersion from its average."
+        summary: "How far closes usually are from their average, in the price's currency."
       chaikin_volatility:
         title: "Chaikin Volatility"
-        summary: "Measures volatility by comparing the spread between high and low."
+        summary: "Is the gap between the day's high and low growing or shrinking? In percent."
         param_period: "Period"
         param_smooth: "Smooth"
       coppock_curve:
         title: "Coppock Curve"
-        summary: "Long-term monthly buy signal using weighted rate of change."
+        summary: "The changes over 11 and 14 days, added together and smoothed. It was first made for monthly prices."
       heikin_ashi:
         title: "Heikin-Ashi"
-        summary: "Smoothed candlesticks that filter noise and highlight trends."
+        summary: "A line through the average of each day's open, high, low and close. It is a little smoother than the closes."
       pivot_points:
         title: "Pivot Points (Classic)"
-        summary: "Key support and resistance levels derived from prior period's OHLC."
+        summary: "Levels worked out from the day before, where some traders expect the price to pause."
       kama:
         title: "Kaufman Adaptive Moving Average (KAMA)"
-        summary: "Adapts to market noise — fast in trends, slow in consolidation."
+        summary: "An average that stays close to the price in a trend and barely moves when there is none."
       chande_momentum_oscillator:
         title: "Chande Momentum Oscillator (CMO)"
-        summary: "Momentum oscillator measuring the ratio of up moves to total moves."
+        summary: "Recent gains minus recent losses, from −100 to 100."
       choppiness_index:
         title: "Choppiness Index (CHOP)"
-        summary: "Measures if the market is trending or moving sideways."
+        summary: "Is the price going somewhere? A high value means it goes sideways, a low one that it has a trend."
       chaikin_oscillator:
         title: "Chaikin Oscillator"
-        summary: "MACD applied to the Accumulation/Distribution Line."
+        summary: "The gap between a 3-day and a 10-day average of the accumulation/distribution line."
       elder_ray:
         title: "Elder Ray Index"
-        summary: "Bull and bear power relative to an EMA for market strength."
+        summary: "How far the day's high and low are from an average: the strength of buyers, and of sellers."
       caption:
         from_to: "From %{first} on %{first_date} to %{last} on %{last_date}."
         from_to_change: "From %{first} on %{first_date} to %{last} on %{last_date}: %{change}."
@@ -1507,6 +1507,7 @@ en:
     arena_settings_check: "Checking the numbers of your rules is a Pro feature."
 
   indicator_groups:
+    starters: "Good ones to start with"
     trend: "Trend"
     momentum: "Momentum"
     volatility: "Volatility"
@@ -1522,6 +1523,7 @@ en:
     no_volume: "We have little or no trading volume for this asset over this period, so these indicators can't be drawn."
     add: "Add"
     remove: "Remove"
+    guide: "Read the guide"
     edit_params: "Edit parameters"
     drag_to_reorder: "Drag to reorder"
     close: "Close"

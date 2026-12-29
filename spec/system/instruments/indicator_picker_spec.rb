@@ -71,10 +71,20 @@ RSpec.describe "Indicator picker" do
         find("[data-abbr='rsi']").click_button(I18n.t("indicator_picker.add"))
       end
       expect(page).to have_drawn_pane("rsi")
+      expect(find_by_id("indicator_rsi")).to have_text("Recent gains against recent losses").and have_link("Read the guide", href: "/articles/rsi-indicator")
+    end
+
+    it "explains an indicator that no guide covers, without a link", :aggregate_failures do
+      visit instrument_path(stock.symbol, parabolic_sar_enabled: 1)
+
+      within("#indicator_parabolic_sar") do
+        expect(page).to have_text("When they change sides, the trend may have turned.")
+        expect(page).to have_no_link("Read the guide")
+      end
     end
 
     context "with a French page in the English test browser" do
-      it "adds RSI with French controls" do
+      it "adds RSI with French controls, its explanation and its French guide" do
         visit "/fr/instruments/#{stock.symbol}"
         click_button I18n.t("indicator_picker.add_indicator", locale: :fr)
         within(".indicator-picker-dialog") do
@@ -84,6 +94,7 @@ RSpec.describe "Indicator picker" do
         within("#indicator_rsi") do
           french_title = I18n.t("assets.show.rsi.title", locale: :fr)
           expect(page).to have_css("h3", text: /#{Regexp.escape(french_title)}/i)
+          expect(page).to have_text("Les hausses récentes face aux baisses récentes").and have_link("Lire le guide", href: "/fr/articles/indicateur-rsi")
         end
       end
     end

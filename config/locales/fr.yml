@@ -375,161 +375,161 @@ fr:
       symbol_label: "Symbole :"
       reorder_block: "Glisser pour réordonner"
       sma:
-        title: "Moyennes Mobiles (SMA)"
-        summary: "Moyenne des prix de clôture sur une période pour identifier la tendance."
+        title: "Moyennes mobiles (SMA)"
+        summary: "Le prix de clôture moyen d'un certain nombre de jours : la tendance, sans le bruit quotidien."
       ema:
-        title: "Moyennes Mobiles Exponentielles (EMA)"
-        summary: "Comme la SMA mais pondère davantage les prix récents."
+        title: "Moyennes mobiles exponentielles (EMA)"
+        summary: "Une moyenne où les jours récents comptent plus : elle tourne plus tôt que la moyenne simple."
       rsi:
-        title: "Indice de Force Relative (RSI)"
-        summary: "Oscillateur de momentum mesurant les conditions de surachat/survente (0–100)."
+        title: "Indice de force relative (RSI)"
+        summary: "Les hausses récentes face aux baisses récentes, de 0 à 100. Au-dessus de 70, on parle de surachat, sous 30 de survente."
       macd:
         title: "MACD (12,26,9)"
-        summary: "Indicateur de momentum tendanciel issu de deux MME."
+        summary: "L'écart entre une moyenne rapide et une moyenne lente : la hausse ou la baisse accélère-t-elle ?"
       bollinger_bands:
         title: "Bandes de Bollinger"
-        summary: "Bandes de volatilité placées au-dessus et en dessous d'une moyenne mobile."
+        summary: "Deux lignes autour d'une moyenne, qui s'écartent quand le prix bouge plus. Peu de clôtures en sortent."
       stochastic:
-        title: "Oscillateur Stochastique (%K / %D)"
-        summary: "Compare le prix de clôture à la plage de prix sur une période."
+        title: "Oscillateur stochastique (%K / %D)"
+        summary: "Où se situe la clôture entre le plus bas et le plus haut des derniers jours, de 0 à 100."
       atr:
-        title: "Plage Vraie Moyenne (ATR)"
-        summary: "Mesure la volatilité du marché en moyennant les vraies plages de prix."
+        title: "Amplitude vraie moyenne (ATR)"
+        summary: "De combien le prix bouge d'habitude en une journée. L'ATR ne dit rien du sens."
       adx:
-        title: "Indice Directionnel Moyen (ADX)"
-        summary: "Mesure la force d'une tendance quelle que soit sa direction."
+        title: "Indice directionnel moyen (ADX)"
+        summary: "La force de la tendance, à la hausse comme à la baisse. Au-dessus de 25, on parle souvent de tendance."
       parabolic_sar:
-        title: "SAR Parabolique"
-        summary: "Points stop-et-retournement pour la direction et les retournements de tendance."
+        title: "SAR parabolique"
+        summary: "Des points sous le prix quand il monte, au-dessus quand il baisse. Quand ils changent de côté, la tendance s'est peut-être retournée."
         param_step: "Pas"
         param_max: "Max"
       ichimoku:
         title: "Nuage Ichimoku"
-        summary: "Indicateur tout-en-un pour le support, la résistance et le momentum."
+        summary: "Cinq lignes, dont deux dessinent un nuage. Au-dessus du nuage, la tendance est jugée haussière, en dessous baissière."
         param_tenkan: "Tenkan"
         param_kijun: "Kijun"
         param_senkou_b: "Senkou B"
       cci:
-        title: "Indice de Canal de Commodity (CCI)"
-        summary: "Identifie les tendances cycliques et les niveaux de surachat/survente."
+        title: "Commodity Channel Index (CCI)"
+        summary: "À quelle distance de sa moyenne récente se trouve le prix, par rapport à sa distance habituelle."
       obv:
-        title: "Volume On-Balance (OBV)"
-        summary: "Utilise le flux de volume pour prédire la direction des prix."
+        title: "On-Balance Volume (OBV)"
+        summary: "Un cumul des volumes : ajoutés les jours de hausse, retirés les jours de baisse."
       mfi:
-        title: "Indice de Flux Monétaire (MFI)"
-        summary: "RSI pondéré par le volume mesurant la pression achat/vente."
+        title: "Indice de flux monétaire (MFI)"
+        summary: "Un RSI où les jours de fort volume comptent plus, de 0 à 100."
       williams_r:
         title: "Williams %R"
-        summary: "Oscillateur de momentum montrant le prix de clôture par rapport à la plage haut-bas."
+        summary: "Où se situe la clôture dans la fourchette des derniers jours, de −100 en bas à 0 en haut."
       vwap:
-        title: "Prix Moyen Pondéré par le Volume (VWAP)"
-        summary: "Prix moyen pondéré par le volume ; utilisé comme référence de juste valeur."
+        title: "Prix moyen pondéré par les volumes (VWAP)"
+        summary: "Le prix moyen depuis le début du graphique. Les jours de fort volume comptent plus."
       keltner_channels:
         title: "Canaux de Keltner"
-        summary: "Enveloppe basée sur la volatilité autour d'une MME avec largeur ATR."
+        summary: "Deux lignes autour d'une moyenne, écartées selon ce que le prix bouge d'habitude en une journée."
         param_ema_period: "Période EMA"
         param_atr_period: "Période ATR"
         param_multiplier: "Multiplicateur"
       aroon:
         title: "Aroon"
-        summary: "Indique la direction et la force de la tendance via le timing des hauts/bas récents."
+        summary: "De quand datent le plus haut et le plus bas de la période. Un plus haut récent et un plus bas ancien suggèrent une hausse."
       stochastic_rsi:
-        title: "RSI Stochastique"
-        summary: "Applique la formule stochastique aux valeurs RSI pour plus de sensibilité."
+        title: "RSI stochastique"
+        summary: "Où se situe le RSI entre son plus bas et son plus haut récents. Il tourne plus vite que le RSI."
       supertrend:
         title: "Supertrend"
-        summary: "Superposition de suivi de tendance basée sur l'ATR qui se retourne sur les inversions."
+        summary: "Une ligne sous le prix quand il monte, au-dessus quand il baisse. Elle change de côté quand la tendance se retourne."
         param_atr_period: "Période ATR"
         param_multiplier: "Multiplicateur"
       donchian_channels:
-        title: "Canaux Donchian"
-        summary: "Bandes haute/basse du plus haut et plus bas sur une période."
+        title: "Canaux de Donchian"
+        summary: "Le plus haut et le plus bas des derniers jours. Quand le prix en marque un nouveau, on parle de cassure."
       cmf:
-        title: "Flux Monétaire Chaikin (CMF)"
-        summary: "Mesure la pression achat/vente par le volume et la position du prix de clôture."
+        title: "Chaikin Money Flow (CMF)"
+        summary: "Y a-t-il plus de volume quand la clôture est proche du plus haut du jour que du plus bas ? Au-dessus de zéro, oui."
       roc:
-        title: "Taux de Variation (ROC)"
-        summary: "Variation en pourcentage du prix sur un nombre de périodes défini."
+        title: "Taux de variation (ROC)"
+        summary: "La variation du prix sur un certain nombre de jours, en pourcentage."
       awesome_oscillator:
         title: "Awesome Oscillator (AO)"
-        summary: "Différence des moyennes mobiles simples sur 5 et 34 périodes des points médians."
+        summary: "L'écart entre deux moyennes, sur 5 et 34 jours, du milieu de chaque journée."
       wma:
-        title: "Moyenne Mobile Pondérée (WMA)"
-        summary: "Moyenne mobile accordant un poids linéaire plus grand aux prix récents."
+        title: "Moyenne mobile pondérée (WMA)"
+        summary: "Une moyenne où chaque jour compte un peu plus que la veille."
       hma:
-        title: "Moyenne Mobile Hull (HMA)"
-        summary: "Moyenne mobile à réaction rapide qui réduit presque entièrement le décalage."
+        title: "Moyenne mobile de Hull (HMA)"
+        summary: "Une moyenne conçue pour être lisse tout en tournant vite."
       dema:
-        title: "MM Exponentielle Double (DEMA)"
-        summary: "MME d'une MME pour réduire le décalage par rapport à une MME standard."
+        title: "Moyenne exponentielle double (DEMA)"
+        summary: "Une moyenne exponentielle, corrigée pour rester plus près du prix."
       tema:
-        title: "MM Exponentielle Triple (TEMA)"
-        summary: "Triple lissage de la MME pour une réduction supplémentaire du décalage."
+        title: "Moyenne exponentielle triple (TEMA)"
+        summary: "Une moyenne exponentielle corrigée deux fois, qui reste encore plus près du prix."
       trix:
-        title: "EMA Triple Lissée (TRIX)"
-        summary: "Oscillateur montrant le taux de variation en % d'une MME triple."
+        title: "Moyenne triplement lissée (TRIX)"
+        summary: "La variation quotidienne, en pourcentage, d'une moyenne lissée trois fois. Les petits mouvements disparaissent."
       ppo:
-        title: "Oscillateur de Prix en Pourcentage (PPO 12,26,9)"
-        summary: "MACD en pourcentage, comparable entre différents actifs."
+        title: "Oscillateur de prix en pourcentage (PPO 12,26,9)"
+        summary: "Le MACD en pourcentage, pour comparer deux actifs aux prix très différents."
       dpo:
-        title: "Oscillateur de Prix Détendancié (DPO)"
-        summary: "Supprime la tendance du prix pour isoler les cycles à court terme."
+        title: "Oscillateur de prix sans tendance (DPO)"
+        summary: "Le prix sans sa tendance, pour voir les hausses et les baisses plus courtes."
       tsi:
-        title: "Indice de Force Vraie (TSI)"
-        summary: "Oscillateur de momentum doublement lissé basé sur les variations de prix."
+        title: "Indice de force vraie (TSI)"
+        summary: "Les hausses récentes face aux baisses récentes, lissées deux fois, de −100 à 100."
       ultimate_oscillator:
         title: "Ultimate Oscillator (UO)"
-        summary: "Combine trois périodes pour réduire les faux signaux."
+        summary: "La pression acheteuse des 7, 14 et 28 derniers jours en une seule ligne, de 0 à 100."
       fisher_transform:
         title: "Transformée de Fisher"
-        summary: "Convertit les prix en distribution normale gaussienne pour identifier les retournements."
+        summary: "Où se situe le prix dans sa fourchette récente, étiré pour faire ressortir les extrêmes."
       adl:
-        title: "Ligne d'Accumulation/Distribution (ADL)"
-        summary: "Indicateur cumulatif de volume suivant les flux monétaires entrants et sortants."
+        title: "Ligne d'accumulation/distribution (ADL)"
+        summary: "Un cumul des volumes : ajoutés quand la clôture est proche du plus haut du jour, retirés quand elle est proche du plus bas."
       force_index:
-        title: "Indice de Force"
-        summary: "Combine la variation de prix, la direction et le volume pour mesurer la force."
+        title: "Indice de force"
+        summary: "La variation du jour multipliée par son volume, puis lissée : combien d'échanges portent le mouvement."
       mass_index:
-        title: "Indice de Masse"
-        summary: "Détecte les retournements de tendance en mesurant l'expansion de la plage haut-bas."
+        title: "Indice de masse"
+        summary: "L'écart entre le plus haut et le plus bas du jour s'élargit-il ? Cela précède parfois un retournement."
       vortex:
         title: "Indicateur Vortex (VI+/VI−)"
-        summary: "Deux oscillateurs identifiant le début de nouvelles tendances via la vraie plage."
+        summary: "Deux lignes, une pour les hausses, une pour les baisses. Celle du dessus donne le sens de la tendance."
       klinger:
-        title: "Oscillateur de Volume Klinger (KVO)"
-        summary: "Combine volume et prix pour anticiper les tendances à long terme."
+        title: "Oscillateur de volume de Klinger (KVO)"
+        summary: "Compare le volume des jours de hausse et des jours de baisse, sur une période courte et une plus longue."
       standard_deviation:
-        title: "Écart-Type"
-        summary: "Mesure statistique de la dispersion du prix par rapport à sa moyenne."
+        title: "Écart-type"
+        summary: "De combien les clôtures s'écartent d'habitude de leur moyenne, dans la même monnaie que le prix."
       chaikin_volatility:
-        title: "Volatilité Chaikin"
-        summary: "Mesure la volatilité en comparant l'écart entre le haut et le bas."
+        title: "Volatilité de Chaikin"
+        summary: "L'écart entre le plus haut et le plus bas du jour grandit-il ou se réduit-il ? En pourcentage."
         param_period: "Période"
         param_smooth: "Lissage"
       coppock_curve:
         title: "Courbe de Coppock"
-        summary: "Signal d'achat mensuel à long terme utilisant le taux de variation pondéré."
+        summary: "Les variations sur 11 et 14 jours, additionnées et lissées. Elle a d'abord été conçue pour des prix mensuels."
       heikin_ashi:
         title: "Heikin-Ashi"
-        summary: "Bougies lissées qui filtrent le bruit et mettent en évidence les tendances."
+        summary: "Une ligne qui passe par la moyenne de l'ouverture, du plus haut, du plus bas et de la clôture de chaque jour. Elle est un peu plus lisse que les clôtures."
       pivot_points:
-        title: "Points Pivots (Classique)"
-        summary: "Niveaux clés de support et résistance dérivés de l'OHLC de la période précédente."
+        title: "Points pivots (classiques)"
+        summary: "Des niveaux calculés à partir de la veille, où certains traders s'attendent à ce que le prix marque une pause."
       kama:
-        title: "Moyenne Mobile Adaptative de Kaufman (KAMA)"
-        summary: "S'adapte au bruit de marché — rapide en tendance, lente en consolidation."
+        title: "Moyenne mobile adaptative de Kaufman (KAMA)"
+        summary: "Une moyenne qui suit le prix de près dans une tendance et bouge à peine quand il n'y en a pas."
       chande_momentum_oscillator:
-        title: "Oscillateur de Momentum de Chande (CMO)"
-        summary: "Oscillateur de momentum mesurant le rapport des mouvements haussiers sur les mouvements totaux."
+        title: "Oscillateur de momentum de Chande (CMO)"
+        summary: "Les hausses récentes moins les baisses récentes, de −100 à 100."
       choppiness_index:
-        title: "Indice de Choppiness (CHOP)"
-        summary: "Mesure si le marché est en tendance ou se déplace latéralement."
+        title: "Choppiness Index (CHOP)"
+        summary: "Le prix va-t-il quelque part ? Une valeur haute veut dire qu'il piétine, une valeur basse qu'il suit une tendance."
       chaikin_oscillator:
         title: "Oscillateur de Chaikin"
-        summary: "MACD appliqué à la Ligne d'Accumulation/Distribution."
+        summary: "L'écart entre deux moyennes, sur 3 et 10 jours, de la ligne d'accumulation/distribution."
       elder_ray:
-        title: "Indice Elder Ray"
-        summary: "Puissance haussière et baissière relative à une MME pour la force du marché."
+        title: "Elder Ray"
+        summary: "À quelle distance d'une moyenne sont le plus haut et le plus bas du jour : la force des acheteurs, et celle des vendeurs."
       caption:
         from_to: "De %{first} le %{first_date} à %{last} le %{last_date}."
         from_to_change: "De %{first} le %{first_date} à %{last} le %{last_date} : %{change}."
@@ -978,12 +978,13 @@ fr:
     saved_screener_notify: "L'e-mail quotidien des nouveaux résultats est une fonctionnalité Pro."
 
   indicator_groups:
+    starters: "Pour commencer"
     trend: "Tendance"
     momentum: "Momentum"
     volatility: "Volatilité"
     volume: "Volume"
-    moving_average: "Moyennes Mobiles"
-    price_representation: "Représentation des Prix"
+    moving_average: "Moyennes mobiles"
+    price_representation: "Représentation des prix"
     levels: "Niveaux"
 
   indicator_picker:
@@ -993,6 +994,7 @@ fr:
     no_volume: "Nous n'avons pas ou presque pas de volume d'échanges pour cet actif sur cette période : ces indicateurs ne peuvent pas être tracés."
     add: "Ajouter"
     remove: "Supprimer"
+    guide: "Lire le guide"
     edit_params: "Modifier les paramètres"
     drag_to_reorder: "Glisser pour réordonner"
     close: "Fermer"

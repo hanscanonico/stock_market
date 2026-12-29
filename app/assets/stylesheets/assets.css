@@ -760,9 +760,6 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .indicator-picker-row-summary {
   font-size: var(--font-size-xs);
   color: var(--ink-muted);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .indicator-picker-add-btn {

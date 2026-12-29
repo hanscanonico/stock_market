@@ -98,7 +98,7 @@ module IndicatorAlertsHelper
   end
 
   def alert_indicator_options(alertable_configs, include_price: false)
-    groups = alertable_configs.group_by(&:group).map do |group, configs|
+    groups = IndicatorConfig.grouped(alertable_configs).map do |group, configs|
       [t("indicator_groups.#{group}"), configs.map { |c| [t("#{c.i18n_namespace}.title"), c.kind.to_s] }]
     end
     groups.unshift([t("alerts.series.price"), [[t("alerts.series.price"), "price"]]]) if include_price

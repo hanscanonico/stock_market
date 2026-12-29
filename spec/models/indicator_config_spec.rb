@@ -15,30 +15,39 @@ RSpec.describe IndicatorConfig do
     end
   end
 
-  describe ".grouped_configs" do
-    subject(:grouped) { described_class.grouped_configs }
+  describe ".grouped" do
+    subject(:grouped) { described_class.grouped }
 
-    it "returns exactly seven groups in the expected order" do
-      expect(grouped.keys).to eq(%i[trend momentum volatility volume moving_average price_representation levels])
+    it "starts with what a newcomer can begin with, then has seven groups in the expected order", :aggregate_failures do
+      expect(grouped.keys).to eq(%i[starters trend momentum volatility volume moving_average price_representation levels])
+      expect(grouped[:starters].map(&:kind)).to eq(%i[sma rsi macd bollinger_bands])
+      expect(grouped.values.flatten).to match_array(IndicatorConfig::REGISTRY.values)
     end
 
-    it "puts SMA, EMA, ADX, PSAR, Ichimoku, Aroon, Supertrend, Mass Index, and Vortex in the trend group" do
+    it "leaves out the groups that nothing given belongs to", :aggregate_failures do
+      rsi, atr = IndicatorConfig::REGISTRY.fetch_values(:rsi, :atr)
+
+      expect(described_class.grouped([rsi, atr])).to eq(starters: [rsi], volatility: [atr])
+      expect(described_class.grouped([atr])).to eq(volatility: [atr])
+    end
+
+    it "puts EMA, ADX, PSAR, Ichimoku, Aroon, Supertrend, Mass Index, and Vortex in the trend group" do
       expect(grouped[:trend].map(&:kind)).to contain_exactly(
-        :sma, :ema, :adx, :parabolic_sar, :ichimoku, :aroon, :supertrend, :mass_index, :vortex
+        :ema, :adx, :parabolic_sar, :ichimoku, :aroon, :supertrend, :mass_index, :vortex
       )
     end
 
     it "puts momentum oscillators in the momentum group" do
       expect(grouped[:momentum].map(&:kind)).to contain_exactly(
-        :rsi, :macd, :stochastic, :cci, :williams_r, :stochastic_rsi, :roc, :awesome_oscillator, :trix,
+        :stochastic, :cci, :williams_r, :stochastic_rsi, :roc, :awesome_oscillator, :trix,
         :ppo, :dpo, :tsi, :ultimate_oscillator, :fisher_transform, :coppock_curve,
         :chande_momentum_oscillator, :elder_ray
       )
     end
 
-    it "puts Bollinger Bands, ATR, Keltner Channels, Donchian Channels, Standard Deviation, Chaikin Volatility, and Choppiness Index in the volatility group" do
+    it "puts ATR, Keltner Channels, Donchian Channels, Standard Deviation, Chaikin Volatility, and Choppiness Index in the volatility group" do
       expect(grouped[:volatility].map(&:kind)).to contain_exactly(
-        :bollinger_bands, :atr, :keltner_channels, :donchian_channels, :standard_deviation, :chaikin_volatility,
+        :atr, :keltner_channels, :donchian_channels, :standard_deviation, :chaikin_volatility,
         :choppiness_index
       )
     end

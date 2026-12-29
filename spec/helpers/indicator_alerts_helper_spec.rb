@@ -9,6 +9,16 @@ RSpec.describe IndicatorAlertsHelper do
     expect(helper.alert_number(nil)).to be_nil
   end
 
+  describe "#alert_indicator_options" do
+    it "lists the price, then the indicators to start with, then the other groups" do
+      configs = IndicatorConfig::REGISTRY.fetch_values(:atr, :rsi)
+      groups = [["Good ones to start with", [["Relative Strength Index (RSI)", "rsi"]]], ["Volatility", [["Average True Range (ATR)", "atr"]]]]
+
+      expect([helper.alert_indicator_options(configs), helper.alert_indicator_options(configs, include_price: true)])
+        .to eq([groups, [["Price (close)", [["Price (close)", "price"]]], *groups]])
+    end
+  end
+
   describe "#alert_condition_summary" do
     def summary(**fields) = helper.alert_condition_summary(ScreenerCriteria.new(**fields.reverse_merge(output: "value")))
 

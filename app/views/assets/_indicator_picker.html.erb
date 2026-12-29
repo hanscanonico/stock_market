@@ -27,7 +27,7 @@
         <% @show.indicator_params.each do |name, value| %>
           <%= f.hidden_field name, value: value, id: nil %>
         <% end %>
-        <% IndicatorConfig.grouped_configs.each do |group, configs| %>
+        <% IndicatorConfig.grouped.each do |group, configs| %>
           <div class="indicator-picker-group" data-indicator-picker-target="group">
             <p class="indicator-picker-group-label"><%= t("indicator_groups.#{group}") %></p>
             <% if group == :volume && !@show.volume? %>

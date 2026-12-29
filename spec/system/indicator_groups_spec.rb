@@ -13,47 +13,25 @@ RSpec.describe "Indicator groups in the picker" do
     login_as(user, scope: :user)
   end
 
-  it "renders seven group labels in the picker" do
+  it "renders the label of each group in the picker, the first ones to try above" do
     visit instrument_path(symbol: stock.symbol)
 
-    expected = %i[trend momentum volatility volume moving_average price_representation levels]
+    expected = %i[starters trend momentum volatility volume moving_average price_representation levels]
                .map { |g| I18n.t("indicator_groups.#{g}") }
 
     headers = page.all(".indicator-picker-group-label").map(&:text)
     expect(headers).to eq(expected)
   end
 
-  it "places SMA and EMA rows inside the Trend group" do
+  it "places each indicator once, in the group of its label", :aggregate_failures do
     visit instrument_path(symbol: stock.symbol)
 
-    trend_label = I18n.t("indicator_groups.trend")
-    trend_group = page.find(".indicator-picker-group-label", text: trend_label).ancestor(".indicator-picker-group")
-    within(trend_group) do
-      expect(page).to have_css("[data-abbr='sma']")
-      expect(page).to have_css("[data-abbr='ema']")
+    { starters: %w[sma rsi macd bb], trend: %w[ema adx], momentum: %w[stoch], volatility: %w[atr] }.each do |group, abbreviations|
+      label = I18n.t("indicator_groups.#{group}")
+      within(find(".indicator-picker-group-label", text: label).ancestor(".indicator-picker-group")) do
+        abbreviations.each { |abbreviation| expect(page).to have_css("[data-abbr='#{abbreviation}']", count: 1) }
+      end
     end
-  end
-
-  it "places RSI, MACD, and Stochastic inside the Momentum group" do
-    visit instrument_path(symbol: stock.symbol)
-
-    momentum_label = I18n.t("indicator_groups.momentum")
-    momentum_group = page.find(".indicator-picker-group-label", text: momentum_label).ancestor(".indicator-picker-group")
-    within(momentum_group) do
-      expect(page).to have_css("[data-abbr='rsi']")
-      expect(page).to have_css("[data-abbr='macd']")
-      expect(page).to have_css("[data-abbr='stoch']")
-    end
-  end
-
-  it "places Bollinger Bands and ATR inside the Volatility group" do
-    visit instrument_path(symbol: stock.symbol)
-
-    vol_label = I18n.t("indicator_groups.volatility")
-    vol_group = page.find(".indicator-picker-group-label", text: vol_label).ancestor(".indicator-picker-group")
-    within(vol_group) do
-      expect(page).to have_css("[data-abbr='bb']")
-      expect(page).to have_css("[data-abbr='atr']")
-    end
+    expect(page).to have_css(".indicator-picker-row", count: IndicatorConfig::REGISTRY.size)
   end
 end
