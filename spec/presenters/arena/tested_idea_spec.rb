@@ -75,4 +75,13 @@ RSpec.describe Arena::TestedIdea do
 
     expect(verdicts).to eq(returns.values)
   end
+
+  it "calls them level if they ended too close to call, unless money was lost" do
+    verdicts = [[104_990, 4.99, 5], [99_990, -0.01, 0]].map do |value, made, held|
+      test = build_stubbed(:arena_backtest, :example, final_value: value, total_return_pct: made, benchmark_return_pct: held)
+      described_class.new(example: nil, test: test).verdict
+    end
+
+    expect(verdicts).to eq(%i[level lost])
+  end
 end

@@ -805,6 +805,7 @@ fr:
         behind: "Non : il aurait mieux valu simplement conserver %{asset}."
         lost: "Non : elle a perdu de l'argent, et il aurait mieux valu simplement conserver %{asset}."
         lost_less: "Non : elle a perdu de l'argent, mais moins qu'en conservant simplement %{asset}."
+        level: "À peine : elle a rapporté à peu près autant que de simplement conserver %{asset}."
       became: "Ce que %{amount} sont devenus, frais compris"
       holding: "Acheter et conserver"
       drop: "jusqu'à %{drop} de baisse"
@@ -1550,9 +1551,9 @@ fr:
         per_year: "Par an"
         costs: "Frais de transaction"
         trades:
-          zero: "%{number} transaction"
-          one: "%{number} transaction"
-          other: "%{number} transactions"
+          zero: "aucun achat ni vente"
+          one: "%{number} achat"
+          other: "%{number} achats et ventes"
         benchmark: "%{asset} acheté et conservé (sans frais)"
         no_benchmark: "%{asset} n'a pas de prix le %{date} : ce test n'a donc pas de référence."
         average: "Manche moyenne"
@@ -1564,8 +1565,15 @@ fr:
         other: "La stratégie a dû se passer de certains de ses actifs, faute de données\_: %{assets}."
       late_asset: "%{symbol} jusqu'au %{date}"
       missing_asset: "%{symbol} jusqu'à la fin"
-      late_starts_alike: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent à chaque fois avec %{amount}."
-      late_starts: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent entre %{low} et %{high}. Plus l'écart est grand, plus le résultat doit à la chance."
+      late_starts:
+        alike: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent à chaque fois avec %{low}."
+        range: "Avec un départ jusqu'à %{days} jours plus tard, les mêmes règles finissent entre %{low} et %{high}."
+        always: "C'est à chaque fois plus qu'en gardant %{asset} depuis le même jour."
+        never: "C'est à chaque fois moins qu'en gardant %{asset} depuis le même jour."
+        sometimes:
+          one: "C'est une fois sur %{total} plus qu'en gardant %{asset} depuis le même jour."
+          other: "C'est %{count} fois sur %{total} plus qu'en gardant %{asset} depuis le même jour."
+        far_apart: "Un tel écart entre ces montants, pour quelques jours de décalage, montre la part de chance dans le résultat."
       untouched:
         more: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de plus. Sa plus forte baisse depuis un sommet aurait été de %{fall}, au lieu de %{own_fall}."
         less: "Jamais rééquilibrée, la même répartition serait devenue %{value}\_: %{gap} de moins. Sa plus forte baisse depuis un sommet aurait été de %{fall}, au lieu de %{own_fall}."
@@ -1578,6 +1586,11 @@ fr:
       verdict:
         ahead: "%{stake} sont devenus %{value} : %{gap} de plus que les %{benchmark} obtenus en gardant %{asset}."
         behind: "%{stake} sont devenus %{value} : %{gap} de moins que les %{benchmark} obtenus en gardant simplement %{asset}."
+        level: "%{stake} sont devenus %{value}, à peu près autant que les %{benchmark} obtenus en gardant %{asset}."
+      fall:
+        smaller: "En chemin, la baisse a été moins forte : %{fall} au pire depuis un sommet, contre %{held_fall} en gardant %{asset}."
+        larger: "En chemin, la baisse a été plus forte : %{fall} au pire depuis un sommet, contre %{held_fall} en gardant %{asset}."
+        same: "En chemin, la baisse a été aussi forte : %{fall} au pire depuis un sommet, comme en gardant %{asset}."
       years:
         title: "Année par année"
         year: "Année"

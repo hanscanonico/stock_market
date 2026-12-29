@@ -142,19 +142,19 @@ module Arena
       @untouched = (Untouched.new(points: @backtest.untouched) if @backtest.untouched.any?)
     end
 
-    # What the same rules made from a few later days: the lowest, the highest and how late the last one started.
     def late_starts
       starts = @backtest.late_starts
-      return if starts.empty?
-
-      low, high = starts.map(&:last).minmax
-      { low: low, high: high, days: (starts.last.first.to_date - points.first.first.to_date).to_i }
+      LateStarts.new(starts: starts, first_day: points.first.first, benchmark: benchmark_points) if starts.any?
     end
 
     # [[symbol, the day the strategy could choose it from]], the day nil for one that it never could.
     def late_assets = @backtest.late_assets.map { |symbol, day| [symbol, day&.to_date] }
 
-    def verdict = lead&.positive? ? :ahead : :behind
+    def verdict
+      return :level if @backtest.level_with_holding?
+
+      lead&.positive? ? :ahead : :behind
+    end
 
     # What the strategy made beyond the benchmark, in dollars; nil without one.
     def lead

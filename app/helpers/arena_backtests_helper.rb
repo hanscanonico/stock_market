@@ -6,8 +6,9 @@ module ArenaBacktestsHelper
 
   # All of them, in the order of the page.
   def arena_backtest_checks(page)
-    [arena_backtest_verdict(page), *arena_verdict_checks(page), arena_late_starts(page.late_starts),
-     page.benchmark_note, arena_skipped_trades(page), arena_random_dates_check(page.random_dates)].compact
+    [arena_backtest_verdict(page), arena_fall_verdict(page), *arena_verdict_checks(page),
+     arena_late_starts(page), page.benchmark_note, arena_skipped_trades(page),
+     arena_random_dates_check(page.random_dates)].compact
   end
 
   # Those under the verdict on the page.
@@ -26,6 +27,16 @@ module ArenaBacktestsHelper
 
   # The name that a sentence can hold, for the assets that have one.
   def arena_held_name(symbol) = Asset.named(symbol).name_in_text
+
+  # What the final amounts hide, and what most rules change.
+  def arena_fall_verdict(page)
+    fall, held_fall = [page.max_drawdown, page.benchmark_max_drawdown].map { |pct| pct&.abs&.round }
+    return unless fall && held_fall
+
+    outcome = { -1 => "smaller", 0 => "same", 1 => "larger" }.fetch(fall <=> held_fall)
+    t(outcome, scope: "arena.backtests.fall", fall: arena_share(fall), held_fall: arena_share(held_fall),
+               asset: arena_held_name(page.benchmark_symbol))
+  end
 
   def arena_even_split_check(page)
     return unless page.even_split_verdict
@@ -57,13 +68,12 @@ module ArenaBacktestsHelper
   end
 
   # Rules that bought nothing in their first weeks end with the same amount whatever the start.
-  def arena_late_starts(late)
-    return unless late
-
-    low, high = late.values_at(:low, :high).map { |value| arena_money(value) }
-    return t("arena.backtests.late_starts_alike", days: late[:days], amount: low) if low == high
-
-    t("arena.backtests.late_starts", days: late[:days], low: low, high: high)
+  def arena_late_starts(page)
+    late = page.late_starts or return
+    low, high = [late.low, late.high].map { |value| arena_money(value) }
+    [t(low == high ? "alike" : "range", scope: "arena.backtests.late_starts", days: late.days, low: low, high: high),
+     arena_late_starts_beside(late, page.benchmark_symbol),
+     (t("arena.backtests.late_starts.far_apart") if late.far_apart?)].compact.join(" ")
   end
 
   def arena_random_dates_check(dates)
@@ -79,6 +89,12 @@ module ArenaBacktestsHelper
   end
 
   private
+
+  def arena_late_starts_beside(late, symbol)
+    ahead = late.ahead or return
+    often = { 0 => "never", late.count => "always" }.fetch(ahead, "sometimes")
+    t(often, scope: "arena.backtests.late_starts", count: ahead, total: late.count, asset: arena_held_name(symbol))
+  end
 
   # Between the amounts as they are shown, so that the sentence adds up to the dollar.
   def arena_gap(one, other) = arena_money((one.round - other.round).abs)

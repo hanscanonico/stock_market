@@ -766,6 +766,7 @@ en:
         behind: "No: simply holding %{asset} did better."
         lost: "No: it lost money, and simply holding %{asset} did better."
         lost_less: "No: it lost money, though less than simply holding %{asset}."
+        level: "Hardly: it made about as much as simply holding %{asset}."
       became: "What %{amount} became, trading costs included"
       holding: "Simply holding"
       drop: "down %{drop} at worst"
@@ -1372,8 +1373,9 @@ en:
         per_year: "Per year"
         costs: "Trading costs"
         trades:
-          one: "%{number} trade"
-          other: "%{number} trades"
+          zero: "no purchase or sale"
+          one: "%{number} purchase"
+          other: "%{number} purchases and sales"
         benchmark: "%{asset} buy and hold (no fees)"
         no_benchmark: "%{asset} has no price on %{date}, so this run has no benchmark."
         average: "Average round"
@@ -1385,8 +1387,15 @@ en:
         other: "The strategy had to do without some of its assets, for lack of past data: %{assets}."
       late_asset: "%{symbol} until %{date}"
       missing_asset: "%{symbol} to the end"
-      late_starts_alike: "Started up to %{days} days later, the same rules ended with %{amount} every time."
-      late_starts: "Started up to %{days} days later, the same rules ended between %{low} and %{high}. The wider that range, the more the result owes to luck."
+      late_starts:
+        alike: "Started up to %{days} days later, the same rules ended with %{low} every time."
+        range: "Started up to %{days} days later, the same rules ended between %{low} and %{high}."
+        always: "Each time, that was more than holding %{asset} from the same day."
+        never: "Each time, that was less than holding %{asset} from the same day."
+        sometimes:
+          one: "Once out of %{total}, that was more than holding %{asset} from the same day."
+          other: "%{count} times out of %{total}, that was more than holding %{asset} from the same day."
+        far_apart: "A range that wide, for a few days' delay, shows how much luck is in the result."
       untouched:
         more: "Never rebalanced, the same mix would have become %{value}: %{gap} more. Its worst drop from a high would have been %{fall}, instead of %{own_fall}."
         less: "Never rebalanced, the same mix would have become %{value}: %{gap} less. Its worst drop from a high would have been %{fall}, instead of %{own_fall}."
@@ -1399,6 +1408,11 @@ en:
       verdict:
         ahead: "%{stake} became %{value}: %{gap} more than holding %{asset}, which became %{benchmark}."
         behind: "%{stake} became %{value}: %{gap} less than simply holding %{asset}, which became %{benchmark}."
+        level: "%{stake} became %{value}, about as much as holding %{asset}, which became %{benchmark}."
+      fall:
+        smaller: "It fell less on the way: down %{fall} from a high at worst, against %{held_fall} for holding %{asset}."
+        larger: "It fell more on the way: down %{fall} from a high at worst, against %{held_fall} for holding %{asset}."
+        same: "It fell as much on the way: down %{fall} from a high at worst, like holding %{asset}."
       years:
         title: "Year by year"
         year: "Year"

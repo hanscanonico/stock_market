@@ -87,6 +87,14 @@ RSpec.describe Arena::BacktestPage do
       expect(page_for(backtest)).to have_attributes(benchmark_final_value: 108_000.0, benchmark_return_pct: 8.0)
     end
 
+    it "calls the strategy ahead, behind, or level with it" do
+      verdicts = [108_100, 107_990, 107_900].map do |value|
+        page_for(backtest.tap { |test| test.update!(final_value: value) }).verdict
+      end
+
+      expect(verdicts).to eq(%i[ahead level behind])
+    end
+
     context "with a benchmark that had no price on the first day" do
       it "draws the strategy alone and says why" do
         page = page_for(create(:arena_backtest, :succeeded, benchmark_symbol: "SPY", benchmark: []))
@@ -140,8 +148,26 @@ RSpec.describe Arena::BacktestPage do
       backtest = create(:arena_backtest, :succeeded, late_starts: [["2025-03-08", 90_000.0], ["2025-03-13", 130_000.0],
                                                                    ["2025-03-23", 110_000.0]])
 
-      expect(page_for(backtest).late_starts).to eq(low: 90_000, high: 130_000, days: 20)
+      expect(page_for(backtest).late_starts).to have_attributes(low: 90_000, high: 130_000, days: 20, count: 3, ahead: nil)
       expect(page_for(create(:arena_backtest, :succeeded)).late_starts).to be_nil
+    end
+
+    it "counts those that made more than holding from the same day, as the amounts are shown" do
+      held = [["2025-03-03", 100_000.0], ["2025-03-08", 80_000.0], ["2025-03-13", 125_000.0], ["2025-03-28", 100_000.0]]
+      starts = [["2025-03-08", 125_000.4], ["2025-03-12", 125_001.0], ["2025-03-13", 80_001.0], ["2025-03-18", 79_000.0]]
+      backtest = create(:arena_backtest, :succeeded, benchmark: held, benchmark_return_pct: 0, late_starts: starts)
+
+      expect(page_for(backtest).late_starts).to have_attributes(count: 4, ahead: 2)
+    end
+
+    it "calls them far apart from a quarter on, unless holding explains it" do
+      held = [["2025-03-03", 100_000.0], ["2025-03-08", 80_000.0], ["2025-03-13", 100_000.0], ["2025-03-28", 100_000.0]]
+      apart = [[125_000.0, []], [125_001.0, []], [125_001.0, held], [160_000.0, held], [90_000.0, held]].map do |first, benchmark|
+        starts = [["2025-03-08", first], ["2025-03-13", 100_000.0]]
+        page_for(create(:arena_backtest, :succeeded, benchmark: benchmark, late_starts: starts)).late_starts.far_apart?
+      end
+
+      expect(apart).to eq([false, true, false, true, false])
     end
   end
 

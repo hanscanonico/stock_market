@@ -4,6 +4,7 @@ module Arena
   # One replay of an agent's rules over a past window (docs/adr/0013-arena-backtest-engine.md), viewable by
   # anyone holding its token. A finished run is never recomputed: it keeps the prices it saw (data_through).
   class Backtest < ApplicationRecord
+    include LevelWithHolding
     include Ruled
 
     STATUSES = %w[queued running succeeded failed].freeze

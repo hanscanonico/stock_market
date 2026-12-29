@@ -166,7 +166,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     click_link "$102,000"
 
     expect(all(".arena-stat").map(&:text))
-      .to include(/winning trades\s+90%\s+9 of 10 closed trades/i, /average loss\s+-8\.00%/i, /time invested\s+20%/i)
+      .to include(/winning trades\s+90%\s+9 of 10, each a purchase and its sale/i, /average loss\s+-8\.00%/i, /time invested\s+20%/i)
   end
 
   it "turns the rules on one asset into an alert", :js do

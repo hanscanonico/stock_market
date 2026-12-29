@@ -2,11 +2,11 @@ en:
   arena:
     trade_record:
       won: "Winning trades"
-      won_of: "%{won} of %{closed} closed trades"
+      won_of: "%{won} of %{closed}, each a purchase and its sale"
       few: "%{won} of %{closed}"
       few_note:
-        one: "closed trade, too few for a rate"
-        other: "closed trades, too few for a rate"
+        one: "a purchase and its sale, too few for a rate"
+        other: "each a purchase and its sale, too few for a rate"
       average_win: "Average win"
       average_loss: "Average loss"
       after_costs: "after costs"

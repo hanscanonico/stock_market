@@ -57,6 +57,23 @@ RSpec.describe "Arena::Examples" do
                  "canvas", a_string_starting_with("Hypothetical backtest"), "Where it stands now",
                  a_string_including("Worst drop"), a_string_including("Winning trades")])
     expect(response.parsed_body.text.scan("Hypothetical backtest: no real trades.").size).to eq(1)
+    expect(response.parsed_body.at_css("h2:contains('Where it stands now') + p").text)
+      .to eq("At the close of Apr 30, 2025, this strategy was invested, after buying on Apr 1, 2025.")
+  end
+
+  it "says beside a single asset's result what the same rules did on the stocks of the weekly study", :aggregate_failures do
+    def outcome = response.parsed_body.at_css("#outcome").text.squish
+
+    create(:arena_backtest, :example, example_symbol: "SPY")
+    get "/alpha-arena/examples/golden-cross/spy"
+    expect(outcome).not_to include("one at a time")
+
+    store_screen_studies("golden_cross" => 1)
+    get "/alpha-arena/examples/golden-cross/spy"
+    expect(outcome).to end_with("Tested on 4 US stocks one at a time, it made more than simply holding on 25% of them.")
+
+    get "/alpha-arena/examples/golden-cross"
+    expect(outcome).not_to include("one at a time")
   end
 
   it "adds to its description how often the strategy won, once it has sold enough", :aggregate_failures do

@@ -10,12 +10,12 @@
     <p class="arena-lead"><%= @page.lead %></p>
   </header>
 
-  <%= render "arena/backtests/outcome", page: result %>
+  <%= render "arena/backtests/outcome", page: result, on_stocks: tested_on_stocks(@page) %>
 
   <% if @page.stance %>
     <section class="mb-6">
       <h2><%= t("arena.examples.single.now") %></h2>
-      <p><%= arena_stance_sentence(@page.stance, on: result.data_through) %></p>
+      <p><%= arena_stance_now(@page) %></p>
       <% if @page.now %>
         <%= tag.p(**live_quotes_attributes("live_signal", live_test_signal_path(@page.symbol.downcase, @page.slug))) do %>
           <%= arena_test_now(@page.now) %>
