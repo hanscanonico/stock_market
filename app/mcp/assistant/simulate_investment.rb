@@ -8,7 +8,8 @@ module Assistant
     title "What an investment would be worth"
     description "What money put in one asset on a past date would be worth today, or on a later date: invested once, " \
                 "or the same amount each month or year. Next to a second asset if asked. The amount is in the " \
-                "currency of each asset. Dividends of stocks and ETFs count as reinvested. Fees and taxes are left out."
+                "currency of each asset. Dividends of stocks and ETFs count as reinvested. Fees and taxes are left " \
+                "out. For a plan in one asset, also says if waiting for a dip before each purchase would have paid."
     takes({ symbol: SYMBOL, amount: { type: "number", exclusiveMinimum: 0, description: "Invested each time" },
             frequency: { type: "string", enum: Investments::SimulationPage::FREQUENCIES },
             from: { **DATE, description: "Of the first purchase. Ten years before the end unless given" },
@@ -31,7 +32,10 @@ module Assistant
     private
 
     # In the words of the page.
-    def notes_on(simulation) = [without_second(simulation), *helpers.simulation_notes(simulation)].compact
+    def notes_on(simulation)
+      waiting = helpers.simulation_waiting(simulation)
+      [without_second(simulation), waiting, *helpers.simulation_notes(simulation)].compact
+    end
 
     def without_second(simulation)
       return I18n.t("investment_simulations.notes.second_refused") if simulation.second_refused?

@@ -3,10 +3,10 @@
 module Investments
   # What the simulation opens on, told on the home page.
   class ExamplePlan
-    # Nil without prices.
+    # Nil without the prices of several months.
     def self.build
       simulation = SimulationPage.build(params: ActionController::Parameters.new)
-      new(simulation) if simulation.result && simulation.drawn?
+      new(simulation) if simulation.result&.dig(:waiting) && simulation.drawn?
     end
 
     def initialize(simulation)
@@ -17,6 +17,7 @@ module Investments
 
     def invested = result[:total_invested]
     def worth = result[:final_value]
+    def worth_waiting = result[:waiting].worth(result[:final_price])
     def start = result[:start_date]
 
     def chart = @chart ||= Charts::Savings.new(months)

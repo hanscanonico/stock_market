@@ -747,8 +747,10 @@ fr:
 
   homepage:
     plan:
-      title: "Et si vous achetiez simplement tous les mois ?"
-      answer_html: "%{amount} par mois dans le S&P 500 depuis %{start} vaudraient <strong>%{value}</strong> aujourd'hui, pour %{invested} versés. Dividendes compris, avant frais et impôts."
+      title: "Et si vous aviez attendu une baisse ?"
+      answer_html: "%{amount} par mois dans le S&P 500 depuis %{start} vaudraient <strong>%{value}</strong> aujourd'hui, pour %{invested} versés."
+      waiting_html: "En attendant à chaque fois un prix %{fall} sous le plus haut atteint, vous auriez <strong>%{value}</strong>."
+      terms: "Dividendes compris, avant frais et impôts, et sans intérêts sur l'argent en attente."
       months: "Mois par mois"
       worth: "Ce que cela vaut"
       paid: "Ce que vous avez versé"

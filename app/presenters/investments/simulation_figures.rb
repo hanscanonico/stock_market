@@ -18,6 +18,12 @@ module Investments
       @sides ||= [side(asset, result), (side(comparison_asset, result[:comparison]) if compared?)].compact
     end
 
+    # In percent, what waiting for a fall before each purchase of a plan would have changed.
+    def waiting_change
+      waiting, worth, price = result.values_at(:waiting, :final_value, :final_price)
+      ((waiting.worth(price) / worth) - 1) * 100 if waiting && worth.positive?
+    end
+
     def ranked_sides = sides.sort_by.with_index { |side, index| [-side.result[:gain_loss_percent], index] }
 
     private

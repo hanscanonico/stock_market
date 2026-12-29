@@ -1,7 +1,10 @@
 <%# locals: (plan:) %>
 <section class="home-answer">
   <h2 class="home-answer-title"><%= t("homepage.plan.title") %></h2>
-  <p><%= home_plan_answer(plan) %></p>
+  <div>
+    <p><%= home_plan_answer(plan) %> <%= home_plan_waiting(plan) %></p>
+    <p class="m-0 text-sm text-muted"><%= t("homepage.plan.terms") %></p>
+  </div>
   <%= render "shared/growth_chart", chart: plan.chart, currency: plan.asset.currency, **home_plan_chart_words(plan) %>
   <div class="home-answer-more"><%= link_to t("homepage.plan.more"), investment_simulations_path %></div>
 </section>

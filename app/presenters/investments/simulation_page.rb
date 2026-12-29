@@ -153,7 +153,7 @@ module Investments
 
     # The same for everybody until new prices are stored, except for the current price.
     def example
-      closes = cache_read("simulation_example", asset.cache_fingerprint, end_date, I18n.locale) { calculate(asset) }
+      closes = cache_read("example_plan", asset.cache_fingerprint, end_date, I18n.locale) { calculate(asset) }
       price = current_price_of(asset)
       return closes unless closes && price
 
@@ -170,7 +170,8 @@ module Investments
     end
 
     def calculate(simulated, current_price: nil)
-      SimulationCalculatorService.call(asset: simulated, **terms, current_price: current_price)
+      SimulationCalculatorService.call(asset: simulated, **terms, current_price: current_price,
+                                       with_waiting: comparison_asset.nil?)
     end
 
     def terms = { amount: amount, start_date: start_date, end_date: end_date, frequency: frequency }
