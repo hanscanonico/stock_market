@@ -1,5 +1,6 @@
-<ul class="site-steps">
+<%# locals: (look: "site-steps") %>
+<%= tag.ul class: look do %>
   <% site_steps.each do |name, text, path| %>
     <li><%= link_to name, path, data: { turbo_prefetch: false } %> <%= text %></li>
   <% end %>
-</ul>
+<% end %>

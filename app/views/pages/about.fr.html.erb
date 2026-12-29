@@ -10,20 +10,25 @@
   </header>
 
   <div class="article-content">
-    <p>VantageLedger propose aux investisseurs des graphiques de cours, des indicateurs techniques, un screener et des alertes par e-mail ou notification pour les actions américaines, les ETF, les indices, les cryptomonnaies, les devises et les matières premières.</p>
+    <p>VantageLedger montre ce qu'une idée d'investissement aurait donné sur les prix passés, avant que vous n'y mettiez votre argent. Vous voyez le gain, la pire baisse en chemin et ce qu'aurait donné la simple conservation.</p>
+
+    <h2>Ce que vous pouvez faire ici</h2>
+    <%= render "shared/site_steps", look: nil %>
 
     <h2>Qui est derrière</h2>
     <p>VantageLedger est conçu et géré par un développeur indépendant. La même personne écrit le code, veille aux données de marché et répond à chaque e-mail.</p>
 
     <h2>Nos principes</h2>
     <ul>
+      <li><strong>Nous montrons les résultats tels qu'ils sont.</strong> <%= link_to "Chaque test d'une stratégie connue", arena_examples_path %> est public, y compris ceux qui ont fait moins bien que la simple conservation.</li>
       <li><strong>Nous ne faisons la promotion d'aucune action.</strong> Aucune entreprise ne paie pour apparaître ici, le site n'affiche aucune publicité et nous ne cherchons à vanter aucune position.</li>
-      <li><strong>Rien ici n'est un conseil en investissement.</strong> Graphiques, indicateurs, alertes et screener décrivent l'évolution des cours ; ce que vous en faites relève de votre décision.</li>
-      <li><strong>L'Alpha Arena est hypothétique.</strong> Ses agents utilisent de l'argent fictif, et leurs résultats ne disent rien des rendements futurs.</li>
+      <li><strong>Nous ne vendons que le plan Pro.</strong> Le site est gratuit dans certaines limites, et <%= paywall_link_to "Pro" %> les lève.</li>
+      <li><strong>Rien ici n'est un conseil en investissement.</strong> Graphiques, tests, listes d'actions et alertes décrivent ce qu'ont fait les prix ; ce que vous en faites relève de votre décision.</li>
+      <li><strong>Tous les résultats sont hypothétiques.</strong> Nos tests et les agents de l'Alpha Arena utilisent de l'argent fictif, et leurs résultats ne disent rien des rendements futurs.</li>
     </ul>
 
     <h2>D'où viennent les chiffres</h2>
-    <p>Les prix proviennent d'un fournisseur tiers de données de marché. Quand un marché est ouvert, les pages affichent son dernier prix avec son heure ; certains arrivent avec 15 minutes de retard. Les indicateurs, les screeners et les statistiques sont calculés sur nos serveurs à partir des clôtures quotidiennes. Pendant la séance, les alertes et les screeners peuvent aussi montrer ce que devient un indicateur au prix actuel.</p>
+    <p>Les prix proviennent d'un fournisseur tiers de données de marché. Quand un marché est ouvert, les pages affichent son dernier prix avec son heure ; certains arrivent avec 15 minutes de retard. Les indicateurs, les tests et les statistiques sont calculés sur nos serveurs à partir des clôtures quotidiennes. Pendant la séance, les alertes et les recherches d'actions peuvent aussi montrer ce que devient un indicateur au prix actuel.</p>
 
     <h2 id="corrections">Corrections</h2>
     <p class="about-corrections">Si un cours, un graphique ou un article vous semble faux, écrivez à <%= support_mail_to %> en indiquant la page et ce que vous attendiez. Nous examinons chaque signalement et corrigeons les données ou la page lorsque nous nous sommes trompés.</p>

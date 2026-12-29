@@ -14,6 +14,17 @@ RSpec.describe "About page" do
     expect(page).to have_css("h1", text: "About VantageLedger")
   end
 
+  it "says what the site is for, and leads to its tools, its results and what it sells", :aggregate_failures do
+    visit about_path
+
+    within(".article-content") do
+      expect(first("p")).to have_text("what an investing idea would have made on past prices")
+      { "Test your own rules" => new_arena_backtest_path, "Find the stocks" => screeners_path, "Get an email" => stock_alerts_path,
+        "Every test of a well-known strategy" => arena_examples_path, "Pro" => new_subscription_path }
+        .each { |name, address| expect(page).to have_link(name, href: address) }
+    end
+  end
+
   it "says who runs the site" do
     visit about_path
 
@@ -41,6 +52,7 @@ RSpec.describe "About page" do
       visit about_path
 
       expect(page).to have_css("h1", text: "À propos de VantageLedger")
+      expect(page).to have_link("Trouvez les actions").and have_no_text("screener")
     end
   end
 
