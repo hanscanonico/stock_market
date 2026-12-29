@@ -28,6 +28,34 @@ RSpec.describe Arena::AiChart do
     end
   end
 
+  it "counts the Claude agents that end above the S&P 500, and those that end below the random one" do
+    { "claude_opus" => 103_000, "claude_sonnet" => 101_000, "claude_haiku" => 98_000, "random_monkey" => 99_000 }.each do |key, last|
+      record(key, key, from: today - 4, values: [100_000, 100_000, 100_000, 100_000, last])
+    end
+    spy = create(:etf, symbol: "SPY")
+    create(:stock_value, asset: spy, date: today - 4, base_price: 500)
+    create(:stock_value, asset: spy, date: today, base_price: 510)
+
+    expect(described_class.build(horizon: "week", on: today)).to have_attributes(models: 3, ahead: 1, behind_random: 1)
+  end
+
+  it "draws and counts every agent, also two that follow one strategy", :aggregate_failures do
+    record("claude_opus", "Claude Opus (Week)", from: today - 4, values: [100_000] * 5)
+    record("claude_opus", "Claude Opus, again (Week)", from: today - 4, values: [100_000, 100_000, 100_000, 100_000, 90_000])
+    record("random_monkey", "Random Monkey (Week)", from: today - 4, values: [100_000, 100_000, 100_000, 100_000, 95_000])
+
+    chart = described_class.build(horizon: "week", on: today)
+
+    expect(chart).to have_attributes(models: 2, behind_random: 1)
+    expect(chart.data[:datasets].pluck(:name)).to eq(["Claude Opus", "Claude Opus", "Random Monkey"])
+  end
+
+  it "counts none of them against a line that isn't there" do
+    record("claude_opus", "Claude Opus (Week)", from: today - 4, values: [100_000] * 5)
+
+    expect(described_class.build(horizon: "week", on: today)).to have_attributes(models: 1, ahead: nil, behind_random: nil)
+  end
+
   it "follows the S&P 500 over the closes that early runs traded at" do
     friday = Date.new(2026, 11, 20)
     record("claude_opus", "Claude Opus (Week)", from: friday, values: [100_000] * 5)

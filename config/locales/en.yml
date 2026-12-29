@@ -901,8 +901,10 @@ en:
     title: "Alpha Arena"
     subtitle: "Fake-money agents compete to pick the best assets — a fresh $100k each round."
     headline: "Can any strategy beat the S&P 500?"
-    lead: "AI models, rule-based agents and a monkey that picks at random each trade a fake $100,000 in stocks, ETFs, indexes, crypto and commodities. Costs are charged, trades and holdings are public, and every round is scored against simply holding the S&P 500."
+    about: "Claude (Anthropic's AI), agents that follow simple rules, and a monkey that picks at random each trade a fake $100,000 in stocks, ETFs, indexes, crypto and commodities. Costs are charged, and every trade is public."
     tabs_label: "Round length"
+    rounds_of: "Rounds of"
+    under_way: "Who is ahead in the round that began %{date}"
     points: "%{value} pts"
     colon: ": "
     empty: "No agents are competing in this contest yet. Check back soon."
@@ -922,6 +924,18 @@ en:
     ai_chart:
       title: "Can AI beat the S&P 500? Or a monkey?"
       subtitle: "Growth since %{date}. Each round's result rolls into the next."
+      all_ahead: "Every Claude model has beaten the S&P 500 since %{date}"
+      ahead:
+        zero: "No Claude model has beaten the S&P 500 since %{date}"
+        one: "One of the %{models} Claude models has beaten the S&P 500 since %{date}"
+        other: "%{count} of the %{models} Claude models have beaten the S&P 500 since %{date}"
+      behind_random:
+        zero: "Every Claude model did better than the monkey that picks at random."
+        one: "The monkey that picks at random did better than one Claude model."
+        other: "The monkey that picks at random did better than %{count} Claude models."
+      rolled: "Each round's result rolls into the next."
+      holdings: "What Claude holds now, and why"
+      record: "Claude's full record"
     rules:
       buy: "Buy rule"
       sell: "Sell rule"

@@ -107,6 +107,9 @@ module Arena
       @ai_chart = AiChart.build(horizon: selected_horizon, on: valued_on)
     end
 
+    # The first day of the round under way.
+    def board_start = @board_start ||= open_rounds.each_value.map(&:started_on).min
+
     # The day of the last turn, whose closes the charts end at.
     def valued_on
       @valued_on ||= standings_at_the_close.each_value.map(&:on).max
@@ -186,10 +189,6 @@ module Arena
         trades_count: round&.trades_count,
         **records.fetch(agent.id, NO_RECORD)
       }
-    end
-
-    def board_start
-      @board_start ||= open_rounds.each_value.map(&:started_on).min
     end
 
     def benchmark

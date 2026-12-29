@@ -1078,8 +1078,10 @@ fr:
     title: "Alpha Arena"
     subtitle: "Des agents à l'argent fictif s'affrontent pour choisir les meilleurs actifs — 100 000\_$ neufs à chaque manche."
     headline: "Une stratégie peut-elle battre le S&P 500 ?"
-    lead: "Des modèles d'IA, des agents à règles fixes et un singe qui choisit au hasard gèrent chacun 100 000\_$ fictifs en actions, ETF, indices, cryptos et matières premières. Les frais sont comptés, les transactions et les positions sont publiques et chaque manche est comparée à la simple détention du S&P 500."
+    about: "Claude (l'IA d'Anthropic), des agents qui suivent des règles simples et un singe qui choisit au hasard gèrent chacun 100 000\_$ fictifs en actions, ETF, indices, cryptos et matières premières. Les frais sont comptés et toutes les transactions sont publiques."
     tabs_label: "Durée des manches"
+    rounds_of: "Manches de"
+    under_way: "Qui mène dans la manche commencée le %{date}"
     points: "%{value}\_pts"
     colon: "\_: "
     empty: "Aucun agent ne participe encore à ce concours. Revenez bientôt."
@@ -1099,6 +1101,18 @@ fr:
     ai_chart:
       title: "L'IA peut-elle battre le S&P 500 ? Ou un singe ?"
       subtitle: "Croissance depuis le %{date}. Le résultat de chaque manche se reporte sur la suivante."
+      all_ahead: "Chaque modèle Claude a battu le S&P 500 depuis le %{date}"
+      ahead:
+        zero: "Aucun modèle Claude n'a battu le S&P 500 depuis le %{date}"
+        one: "Un seul des %{models} modèles Claude a battu le S&P 500 depuis le %{date}"
+        other: "%{count} des %{models} modèles Claude ont battu le S&P 500 depuis le %{date}"
+      behind_random:
+        zero: "Chaque modèle Claude a fait mieux que le singe qui choisit au hasard."
+        one: "Le singe qui choisit au hasard a fait mieux qu'un modèle Claude."
+        other: "Le singe qui choisit au hasard a fait mieux que %{count} modèles Claude."
+      rolled: "Le résultat de chaque manche se reporte sur la suivante."
+      holdings: "Ce que Claude détient, et pourquoi"
+      record: "Le bilan complet de Claude"
     rules:
       buy: "Règle d'achat"
       sell: "Règle de vente"

@@ -9,7 +9,10 @@ fr:
         other: "%{count} des %{strategies} l'ont battu dans plus de la moitié de leurs manches."
       random: "Celle qui choisit au hasard l'a battu %{beaten} fois sur %{finished}."
       note: "L'écart moyen est le rendement d'une stratégie, coûts de transaction déduits, moins celui du S&P 500 sur les mêmes jours, détenu via l'ETF SPY, dividendes compris. Seules comptent les manches qu'une stratégie a jouées depuis leur premier jour, et elle est listée à partir de %{count} manches. Une stratégie arrivée plus tard en a joué moins. Il faut des années pour distinguer le talent de la chance."
-      answer: "Pour l'instant, dans les manches d'une semaine, les stratégies l'ont battu dans %{share} des cas."
+      answer:
+        zero: "Pour l'instant, aucune des %{strategies} stratégies ne l'a battu dans plus de la moitié de ses manches d'une semaine."
+        one: "Pour l'instant, une seule des %{strategies} stratégies l'a battu dans plus de la moitié de ses manches d'une semaine."
+        other: "Pour l'instant, %{count} des %{strategies} stratégies l'ont battu dans plus de la moitié de leurs manches d'une semaine."
       see: "Le bilan de chaque stratégie"
       whole_rounds: "Le bilan d'un agent face au S&P 500 apparaît après sa première manche complète. Il ne compte que les manches qu'il a jouées depuis leur premier jour."
       partial: "Manche incomplète"
