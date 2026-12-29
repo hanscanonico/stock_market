@@ -50,8 +50,8 @@ RSpec.describe "Accessibility of the tool pages", :js do
     expect(native_select_name("indicator_alert_asset_id")).to eq(I18n.t("alerts.form.asset"))
   end
 
-  it "marks the sign-up link of the screener notice with more than its color" do
-    visit screeners_path
+  it "marks the sign-up link of a ready-made list with more than its color" do
+    visit "/screeners/oversold-stocks"
 
     link = find(".gate-notice a", text: I18n.t("gates.signup_link"))
     expect(link.style("text-decoration-line")).to eq("text-decoration-line" => "underline")

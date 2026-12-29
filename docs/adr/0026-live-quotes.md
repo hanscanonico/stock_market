@@ -148,9 +148,11 @@ many requests could get the server refused.
   current price is converted at the current rate, and one that stays on its close at the rate of that day.
 - **`/sp-500-in-<currency>` carries only its running year on.** The source doesn't quote the index with dividends during
   a session, so that year follows `^GSPC` from the last close: a dividend paid that day comes in with the close.
-- **The ready-made screens add the stocks that come to match during the session**, among the 100 whose RSI was nearest
-  to the threshold at the close. Over the 60 sessions before this decision, they held 91 to 94% of the stocks that
-  crossed it the next day. An open page asks for them every five minutes, twenty in each minute so that the other
+- **The ready-made screens add the stocks that come to match during the session**, among the 100 nearest at the close:
+  in points of the RSI for the two with a threshold, in usual daily moves (next point) for the two that wait for a price
+  to cross its 200-day average. Over 30 sessions up to December 2026, they held 95% of the stocks that fell below 30 the
+  next day and 97% of those that rose above 70, against 89 and 97% by usual moves, and 98 to 99% of those that crossed
+  their average. An open page asks for them every five minutes, twenty in each minute so that the other
   lists keep their requests, and for those it shows as often as for any list. Ten are asked for alone until they show
   that the session has started, and none once its last prices are in. `Screeners::NewMatches` reads them.
 - **A member's scan does the same for any indicator that can read a day in progress** (ADR 0032), among the 100 assets

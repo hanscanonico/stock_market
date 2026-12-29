@@ -5,11 +5,13 @@
   <%= heading_under t("ready_screens.back"), screeners_path, t("ready_screens.#{@page.key}.title") %>
 
   <% if @page.session_date %>
+    <p class="mt-3" id="ready_screens_question"><%= t("ready_screens.question") %></p>
+    <%= render "choices", page: @page %>
     <%= tag.div(**live_quotes_attributes("live_list", live_ready_screen_path(@page.screen))) do %>
       <% if @page.matches.empty? %>
-        <p class="mt-3"><%= t("ready_screens.#{@page.key}.none") %></p>
+        <p class="mt-6"><%= t("ready_screens.#{@page.key}.none") %></p>
       <% else %>
-        <p class="mt-3 mb-3">
+        <p class="mt-6 mb-3">
           <%= t("ready_screens.#{@page.key}.count", count: @page.total) %>
           <span id="new_matches_link"><%= new_matches_link(@page.new_matches) %></span>
         </p>
@@ -19,9 +21,10 @@
         <section class="screener-new-matches mt-6" id="new_matches"><%= render "new_matches", page: @page %></section>
       <% end %>
     <% end %>
+    <%= render "study", page: @page, heading: :h2 if @page.study %>
     <div class="list-notes">
-      <p><%= ready_screens_note(@page.session_date, @page.noted_list, values_now: @page.values_now) %></p>
-      <%= render "method" %>
+      <p><%= t("ready_screens.session", date: l(@page.session_date, format: :session)) %> <%= ready_screen_note(@page) %></p>
+      <%= render "method", screen: @page.screen %>
     </div>
   <% else %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
@@ -33,11 +36,5 @@
     <div class="mt-6">
       <%= render "shared/gate_notice", type: :signup, message: t("ready_screens.signup", count: Entitlement::FREE_DAILY_SCREENER_SCANS) %>
     </div>
-  <% end %>
-
-  <%= render layout: "shared/see_also" do %>
-    <% @page.other_screens.each do |screen| %>
-      <li><%= link_to t("ready_screens.#{screen.key}.title"), ready_screen_path(screen) %></li>
-    <% end %>
   <% end %>
 </div>

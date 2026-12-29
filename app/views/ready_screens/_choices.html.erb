@@ -1,0 +1,13 @@
+<%# locals: (page:, frame: nil) %>
+<div class="choice-card-choices" role="group" aria-labelledby="ready_screens_question">
+  <ul role="list">
+    <% page.choices.each do |screen, count| %>
+      <% current = screen == page.screen %>
+      <li><%= link_to ready_screen_path(screen), id: "ready_screen_#{screen.key}", aria: { current: ("true" if current) },
+                                                 class: class_names("category-pill", "category-pill-active": current),
+                                                 data: { turbo_frame: frame } do %>
+        <%= whole_words(t("ready_screens.#{screen.key}.choice")) %>&nbsp;<span class="choice-card-count"><%= count %></span>
+      <% end %></li>
+    <% end %>
+  </ul>
+</div>

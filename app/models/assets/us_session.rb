@@ -31,15 +31,14 @@ module Assets
     # { condition => [[stock, value]] } for the stocks each condition holds for.
     def matches(conditions)
       answers(conditions).transform_values do |found|
-        found.filter_map { |stock, answer| [stock, answer.value] if answer.holds? }
+        found.filter_map { |stock, answer, _| [stock, answer.value] if answer.holds? }
       end
     end
 
-    # { condition => [[stock, answer]] } for every stock, in one pass over their bars.
-    def answers(conditions)
-      candidates = stocks.to_a
-      answers = Indicators::ConditionEvaluationService.answers(conditions.product(candidates))
-      conditions.index_with { |condition| candidates.map { |stock| [stock, answers.fetch([condition, stock])] } }
+    # { condition => [[stock, answer, distance]] } for every stock, in one pass over their bars.
+    def answers(conditions, among: stocks.to_a)
+      answers = Indicators::ConditionEvaluationService.answers_with_distances(conditions.product(among))
+      conditions.index_with { |condition| among.map { |stock| [stock, *answers.fetch([condition, stock])] } }
     end
 
     def us_stocks

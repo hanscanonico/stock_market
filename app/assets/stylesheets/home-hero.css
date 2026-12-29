@@ -11,11 +11,11 @@
   gap: var(--space-6) clamp(var(--space-8), 5vw, var(--space-16));
 }
 
-.home-hero-grid > .tested-idea { grid-area: 1 / 2 / span 2; }
+.home-hero-grid > .choice-card { grid-area: 1 / 2 / span 2; }
 
 @media (max-width: 60em) {
   .home-hero-grid { grid-template: none / minmax(0, 1fr); }
-  .home-hero-grid > .tested-idea { grid-area: auto; }
+  .home-hero-grid > .choice-card { grid-area: auto; }
 }
 
 .home-part-title {

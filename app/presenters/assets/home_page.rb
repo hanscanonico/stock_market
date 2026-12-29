@@ -4,8 +4,6 @@ module Assets
   # What a visitor finds above the list: an answer from each tool, rather than its name.
   class HomePage
     MATCHES = 5
-    # Fewer make a poor example, so the other screen is looked at.
-    ENOUGH_MATCHES = 3
 
     def self.build = new
 
@@ -20,16 +18,11 @@ module Assets
 
     # Nil on a day when no stock matches.
     def screen
-      @screen ||= screens.find { it.total >= ENOUGH_MATCHES } || screens.find { it.total.positive? }
-    end
+      return @screen if defined?(@screen)
 
-    private
-
-    def screens
-      @screens ||= Screeners::ReadyScreensService.call.then do |result|
-        Screeners::ReadyScreen::ALL.map do |screen|
-          Screeners::ReadyScreenPage.build(screen: screen, result: result, limit: MATCHES, live: false)
-        end
+      found = Screeners::ReadyScreensService.call
+      @screen = found.example.try do |example|
+        Screeners::ReadyScreenPage.build(screen: example, result: found, limit: MATCHES, live: false)
       end
     end
   end

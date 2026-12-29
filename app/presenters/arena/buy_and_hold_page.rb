@@ -29,8 +29,8 @@ module Arena
     ].map { |sql| Arel.sql(sql) }.freeze
 
     # Nil until most of the stocks are tested.
-    def self.build
-      page = new(StockResult.tests)
+    def self.build(results = StockResult.tests)
+      page = new(results)
       page if page.total.positive?
     end
 

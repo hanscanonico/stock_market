@@ -10,7 +10,7 @@ RSpec.describe "Lines of text on a wide screen", :js do
     page.evaluate_script(<<~JS)
       (() => {
         const letter = document.createRange()
-        return Math.max(...[...document.querySelectorAll("main p")].flatMap((text) => {
+        return Math.max(...[...document.querySelectorAll("main p, .gate-notice > span")].flatMap((text) => {
           const lines = {}
           const nodes = document.createTreeWalker(text, NodeFilter.SHOW_TEXT)
           while (nodes.nextNode()) for (let at = 0; at < nodes.currentNode.length; at++) {
@@ -29,8 +29,8 @@ RSpec.describe "Lines of text on a wide screen", :js do
 
   before { create(:stock, symbol: "AAPL", name: "Apple") }
 
-  it "are short enough to be read, in small letters too", :aggregate_failures do
-    ["/screeners", "/compare"].each do |path|
+  it "are short enough to be read, in small letters and in a notice too", :aggregate_failures do
+    ["/screeners/oversold-stocks", "/compare"].each do |path|
       visit path
 
       expect(page).to have_css("main p")

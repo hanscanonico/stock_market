@@ -1,5 +1,5 @@
 <%# locals: (kind:, choices:, chosen:) %>
-<div class="tested-idea-choices is-<%= kind %>" role="group" aria-labelledby="tested_<%= kind %>_label">
+<div class="choice-card-choices is-<%= kind %>" role="group" aria-labelledby="tested_<%= kind %>_label">
   <p id="tested_<%= kind %>_label"><%= t("homepage.tested_idea.#{kind}") %></p>
   <ul role="list">
     <% choices.each do |example, name| %>

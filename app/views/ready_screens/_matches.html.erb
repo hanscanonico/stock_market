@@ -1,4 +1,4 @@
 <%# locals: (rows:, screen:, values_now:, header: nil) %>
-<%= render "screeners/matches", rows: rows, value_label: t("ready_screens.value"), header: header do |row| %>
+<%= render "screeners/matches", rows: rows, value_label: t("ready_screens.indicators.#{screen.indicator}.value"), header: header do |row| %>
   <%= value_past(screen.threshold, row.value) %> <%= screen_value_now_tag(row.live.asset, values_now) if values_now %>
 <% end %>

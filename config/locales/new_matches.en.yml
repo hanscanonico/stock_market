@@ -8,9 +8,11 @@ en:
     closed: "Shown while New York is open, and until its closes are in."
     oversold: "Stocks whose 14-day RSI is below 30 at the current price but wasn't at the last close."
     overbought: "Stocks whose 14-day RSI is above 70 at the current price but wasn't at the last close."
+    above_average: "Stocks above their 200-day average at the current price that closed below it."
+    below_average: "Stocks below their 200-day average at the current price that closed above it."
     watched:
-      one: "During the session, we check every five minutes the stock whose RSI was closest."
-      other: "During the session, we look for them every five minutes among the %{count} stocks whose RSI was closest."
+      one: "During the session, we check every five minutes the stock that was closest."
+      other: "During the session, we look for them every five minutes among the %{count} stocks that were closest."
     scan:
       title: "New since the last close"
       link:

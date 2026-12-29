@@ -31,3 +31,12 @@
   color: var(--accent);
   font-weight: var(--font-weight-semibold);
 }
+
+.ready-screen-study { margin-top: var(--space-6); }
+
+.ready-screen-study :is(h2, h3) { margin: 0; }
+
+.ready-screen-study > p {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+}

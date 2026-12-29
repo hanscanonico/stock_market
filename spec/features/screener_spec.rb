@@ -169,8 +169,8 @@ RSpec.describe "Stock screener", :js do
   describe "guest visitor" do
     before { visit screeners_path }
 
-    it "shows the signup CTA instead of the screener form", :aggregate_failures do
-      expect(page).to have_text(I18n.t("gates.screener_signup"))
+    it "shows what an account adds instead of the screener form", :aggregate_failures do
+      expect(page).to have_css("h2", text: "Set your own condition").and have_link("Sign up for free")
       expect(page).to have_no_css("select[name='indicator_kind']")
     end
   end

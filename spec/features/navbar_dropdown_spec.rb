@@ -109,13 +109,13 @@ RSpec.describe "Navbar Dropdown", :js do
     it "shows the menu closed", :aggregate_failures do
       visit root_path
       within("#navbar-links") { click_link I18n.t("nav.screener") }
-      expect(page).to have_css("h1", text: I18n.t("screener.title"))
+      expect(page).to have_css("h1", text: I18n.t("ready_screens.headline"))
       find(".navbar-dropdown-trigger").click
       find(".navbar-dropdown-menu:not([hidden])")
       page.go_back
-      expect(page).to have_no_css("h1", text: I18n.t("screener.title"))
+      expect(page).to have_no_css("h1", text: I18n.t("ready_screens.headline"))
       page.go_forward
-      expect(page).to have_css("h1", text: I18n.t("screener.title"))
+      expect(page).to have_css("h1", text: I18n.t("ready_screens.headline"))
 
       expect(page).to have_css(".navbar-dropdown-menu[hidden]", visible: :hidden)
       expect(page).to have_css(".navbar-dropdown-trigger[aria-expanded='false']")

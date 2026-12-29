@@ -106,9 +106,10 @@ Rails.application.routes.draw do
     get "live-alerts", to: "live_quotes#alerts", as: :live_alerts, defaults: { format: :turbo_stream }
     get "live-alerts/preview", to: "live_quotes#alert_preview", as: :live_alert_preview, defaults: { format: :turbo_stream }
     get "live-screen", to: "live_quotes#screen", as: :live_screen, defaults: { format: :turbo_stream }
-    get "live-screens", to: "live_quotes#ready_screens", as: :live_ready_screens, defaults: { format: :turbo_stream }
-    get "live-screen/:slug", to: "live_quotes#ready_screen", as: :live_ready_screen, defaults: { format: :turbo_stream },
-                             constraints: ->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }
+    constraints(->(req) { Screeners::ReadyScreen.find(req.params[:slug]).present? }) do
+      get "live-screen/:slug", to: "live_quotes#ready_screen", as: :live_ready_screen, defaults: { format: :turbo_stream }
+      get "live-screen/:slug/preview", to: "live_quotes#ready_preview", as: :live_ready_preview, defaults: { format: :turbo_stream }
+    end
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
     get "live-indexes/:study", to: "live_quotes#index_study", as: :live_index_study, defaults: { format: :turbo_stream },
                                constraints: { study: /averages|bear_markets|calendar_months|corrections|daily_moves|elections|extremes|fed_chairs|half_years|january_barometers|january_effects|milestones|month_turns|presidential_cycles|presidents|quarters|record_highs|streaks|super_bowls|yearly_falls/ }
