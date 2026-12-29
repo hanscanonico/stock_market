@@ -504,6 +504,16 @@ RSpec.describe "Arena::Backtests" do
         expect(submitted_config(response.parsed_body.at_css("form[action='#{arena_agents_path}']"))).to eq(config)
       end
 
+      it "says how many assets it can hold, unless it trades a single one", :aggregate_failures do
+        get arena_backtest_path(backtest)
+        expect(main_text).to include("Maximum holdings: 5")
+
+        backtest.update!(config: config.except("category").merge("symbols" => ["KO"]))
+        get arena_backtest_path(backtest)
+        expect(main_text).to include("Can trade: KO")
+        expect(main_text).not_to include("Maximum holdings")
+      end
+
       it "says that the alerts it offers leave the limits out", :aggregate_failures do
         create(:stock, symbol: "S1")
         rules = Arena::RuleTemplate.find("rsi_30_70").config.merge("symbols" => ["S1"])
@@ -552,7 +562,7 @@ RSpec.describe "Arena::Backtests" do
           .and include("The table stops on that day")
         expect(table).to eq([["", "Before", "This test"],
                              ["Settings", "—", "Sells at the first close 10% or more below the price paid"],
-                             ["Window", "Mar 3 to Mar 28, 2025", "Mar 3 to Apr 30, 2025"],
+                             ["Dates", "Mar 3 to Mar 28, 2025", "Mar 3 to Apr 30, 2025"],
                              ["$100,000 became", "$112,000", "$90,000"],
                              ["Worst drop from a high", "0.00%", "-20.00%"]])
       end
@@ -569,7 +579,7 @@ RSpec.describe "Arena::Backtests" do
         get arena_backtest_path(backtest)
 
         expect(response.body).to include("The two tests cover different dates")
-        expect(table).to include(["Window", "Feb 3 to Mar 28, 2025", "Mar 3 to Apr 30, 2025"])
+        expect(table).to include(["Dates", "Feb 3 to Mar 28, 2025", "Mar 3 to Apr 30, 2025"])
       end
 
       it "points to the returns per year between long tests that began on different days" do
@@ -591,7 +601,7 @@ RSpec.describe "Arena::Backtests" do
         expect(response.body).to include("both tests had the same amount")
         expect(response.body).not_to include("The table stops on that day")
         expect(table[1]).to eq(["Settings", "Rounds: No resetTrading costs paid", "Rounds: 1 monthNo trading costs"])
-        expect(table.map(&:first)).not_to include("Window")
+        expect(table.map(&:first)).not_to include("Dates")
       end
 
       it "compares nothing with a test that has no result, or is gone", :aggregate_failures do

@@ -127,6 +127,12 @@ class Asset < ApplicationRecord
       Date.current - STALE_AFTER_DAYS
     end
 
+    # Not saved: what the lists in config/symbols say is enough to name the asset of a symbol kept in settings.
+    def named(symbol)
+      new(symbol: symbol, name: names_data_for_symbol(symbol)&.fetch(:name) || symbol,
+          assetable_type: "Assets::#{category_for_symbol(symbol).classify}")
+    end
+
     # Yahoo adds a suffix to the codes of the other exchanges, and writes BRK.B as BRK-B.
     def us_ticker?(symbol) = symbol.exclude?(".")
 

@@ -9,10 +9,10 @@ fr:
     rotation:
       name: "Rotation"
       holds:
-        one: "Détient l'actif qui a le plus monté au cours %{months}, parmi %{symbols}"
-        other: "Détient à parts égales les %{count} actifs qui ont le plus monté au cours %{months}, parmi %{symbols}"
-      holds_all: "Détient à parts égales ceux de ces actifs qui ont monté au cours %{months}\_: %{symbols}"
-      holds_single: "Détient %{symbols} s'il a monté au cours %{months}, et %{refuge} s'il a baissé"
+        one: "Détient l'actif qui a le plus monté au cours %{months}, parmi %{assets}"
+        other: "Détient à parts égales les %{count} actifs qui ont le plus monté au cours %{months}, parmi %{assets}"
+      holds_all: "Détient à parts égales ceux de ces actifs qui ont monté au cours %{months}\_: %{assets}"
+      holds_single: "Détient %{assets} s'il a monté au cours %{months}, et %{refuge} s'il a baissé"
       in_cash: "des liquidités"
       months:
         one: "du dernier mois"
@@ -30,8 +30,8 @@ fr:
           one: "Détient des liquidités à sa place s'il a baissé"
           other: "Détient des liquidités à la place de ceux qui ont baissé"
         asset:
-          one: "Détient %{symbol} à sa place s'il a baissé"
-          other: "Détient %{symbol} à la place de ceux qui ont baissé"
+          one: "Détient %{asset} à sa place s'il a baissé"
+          other: "Détient %{asset} à la place de ceux qui ont baissé"
       form:
         symbols: "Actifs parmi lesquels choisir"
         symbols_hint: "Jusqu'à %{count}. La stratégie compare leur évolution sur le nombre de mois indiqué, et détient les meilleurs à parts égales."

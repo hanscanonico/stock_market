@@ -1,14 +1,16 @@
 # frozen_string_literal: true
 
 module IndicatorAlertsHelper
-  # A comparison with the price is stored with the price on the right, but reads better the other way round.
-  def alert_condition_summary(alert)
-    left = alert_left_label(alert)
+  # A comparison with the price is stored with the price on the right, but reads better the other way round. The block
+  # gives a series another name.
+  def alert_condition_summary(alert, &series_name)
+    series_name ||= method(:alert_series_label)
+    left = series_name.call(Indicators::IndicatorSpec.left(alert))
     comparator = alert.comparator
     right = if alert.threshold.present?
               alert_number(alert.threshold)
             else
-              alert_series_label(Indicators::IndicatorSpec.compare(alert))
+              series_name.call(Indicators::IndicatorSpec.compare(alert))
             end
     left, comparator, right = right, Indicators::Comparator.mirrored(comparator), left if alert.compare_kind == "price"
     "#{left} #{t("alerts.comparators.#{comparator}")} #{right}"

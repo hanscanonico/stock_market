@@ -144,7 +144,7 @@ RSpec.describe "Arena::Examples" do
       end
 
       expect([visitor, member]).to all(include("Write your own rules"))
-      expect([visitor, member].map { |text| [text.include?("Free: 10 tests a day"), text.include?("My backtests")] })
+      expect([visitor, member].map { |text| [text.include?("Free: 10 tests a day"), text.include?("My tests")] })
         .to eq([[true, false], [false, true]])
     end
 

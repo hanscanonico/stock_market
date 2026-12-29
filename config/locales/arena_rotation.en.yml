@@ -9,10 +9,10 @@ en:
     rotation:
       name: "Rotation"
       holds:
-        one: "Holds the asset that rose the most over the last %{months}, among %{symbols}"
-        other: "Holds in equal parts the %{count} assets that rose the most over the last %{months}, among %{symbols}"
-      holds_all: "Holds each of these that rose over the last %{months}, in equal parts: %{symbols}"
-      holds_single: "Holds %{symbols} if it rose over the last %{months}, and %{refuge} if it fell"
+        one: "Holds the asset that rose the most over the last %{months}, among %{assets}"
+        other: "Holds in equal parts the %{count} assets that rose the most over the last %{months}, among %{assets}"
+      holds_all: "Holds each of these that rose over the last %{months}, in equal parts: %{assets}"
+      holds_single: "Holds %{assets} if it rose over the last %{months}, and %{refuge} if it fell"
       in_cash: "cash"
       months:
         one: "month"
@@ -30,8 +30,8 @@ en:
           one: "Holds cash instead if it fell"
           other: "Holds cash in place of any that fell"
         asset:
-          one: "Holds %{symbol} instead if it fell"
-          other: "Holds %{symbol} in place of any that fell"
+          one: "Holds %{asset} instead if it fell"
+          other: "Holds %{asset} in place of any that fell"
       form:
         symbols: "Assets to choose from"
         symbols_hint: "Up to %{count}. It compares how much each one changed over the months you set, and holds the best in equal parts."

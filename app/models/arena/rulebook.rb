@@ -70,6 +70,9 @@ module Arena
 
     def trails? = trailing_stop.present?
 
+    # A single asset leaves no number to choose.
+    def own_numbers = symbols.one? ? %w[top_n] : []
+
     # +peak+ is the highest close since the purchase, which only a trailing stop reads.
     def limit_reached?(paid:, close:, peak: nil)
       fallen?(close, from: paid, by: stop_loss) || fallen?(close, from: peak, by: trailing_stop) ||
@@ -80,7 +83,8 @@ module Arena
       @rules ||= buy + sell
     end
 
-    def same_rules?(other) = [self, other].map { it.to_config.slice("buy", "sell") }.uniq.one?
+    # What makes it the same strategy as another, whatever each trades.
+    def written_rules = to_config.slice("buy", "sell")
 
     # Whether +bar+, that of a day in progress, holds what the rules read.
     def readable_from?(bar) = rules.all? { |rule| rule.readable_from?(bar) }

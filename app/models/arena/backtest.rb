@@ -89,9 +89,7 @@ module Arena
       stalled? ? "failed" : status
     end
 
-    def strategy_label
-      (template || classic)&.name || StrategyRegistry.label_for(strategy_key)
-    end
+    def strategy_label = (template || classic)&.name || super
 
     def frictionless?
       config["frictionless"].present?

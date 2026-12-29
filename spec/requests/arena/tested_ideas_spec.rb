@@ -39,7 +39,7 @@ RSpec.describe "Arena::TestedIdeas" do
     get_in_frame "/alpha-arena/examples/golden-cross/spy"
 
     expect(response.parsed_body.css(".tested-idea-exact li").map(&:text))
-      .to eq(["Buys when SMA (50) is above SMA (200)", "Sells when a buy rule stops being true",
+      .to eq(["Buys when its 50-day average is above its 200-day average", "Sells when that stops being true",
               "It bought and sold 10 times, and 9 of those trades made money."])
   end
 

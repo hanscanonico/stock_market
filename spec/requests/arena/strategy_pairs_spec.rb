@@ -98,7 +98,7 @@ RSpec.describe "Arena strategies against each other" do
     get path
 
     expect(response.parsed_body.css("li").map { |item| item.text.squish })
-      .to include("Buys when RSI (14) is below 30", "Buys when MACD line crosses above MACD Signal")
+      .to include("Buys when its 14-day RSI is below 30", "Buys when its MACD crosses above its signal line")
     expect(response.parsed_body.css("a").pluck("href"))
       .to include("/alpha-arena/buy-and-hold", "/alpha-arena/examples/rsi-30-70", "/alpha-arena/compare/macd-vs-ema-crossover")
   end

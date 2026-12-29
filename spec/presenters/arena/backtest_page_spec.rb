@@ -9,6 +9,53 @@ RSpec.describe Arena::BacktestPage do
     described_class.build(token: backtest.token, viewer: viewer, ability: Ability.new(viewer))
   end
 
+  describe "#title" do
+    def titles(strategy_key, config)
+      config = Arena::StrategyRegistry.config_for(strategy_key, config)
+      page = described_class.for_example(build(:arena_backtest, strategy_key: strategy_key, config: config))
+      %i[en fr].map { |locale| I18n.with_locale(locale) { page.title } }
+    end
+
+    def rules(key = "golden_cross", **changes) = Arena::RuleTemplate.find(key).config.merge(changes.stringify_keys)
+
+    it "is the well-known strategy that the rules are, and what they trade", :aggregate_failures do
+      expect(titles("custom_rules", rules(symbols: %w[AAPL]))).to eq(["Golden cross on Apple", "Croix dorée sur Apple"])
+      expect(titles("custom_rules", rules(symbols: %w[KO]))).to eq(["Golden cross on KO", "Croix dorée sur KO"])
+      expect(titles("custom_rules", rules(symbols: %w[ETH-USD]))).to eq(["Golden cross on Ethereum", "Croix dorée sur Ethereum"])
+      expect(titles("custom_rules", rules(symbols: %w[GC=F]))).to eq(["Golden cross on gold", "Croix dorée sur l'or"])
+      expect(titles("custom_rules", rules(symbols: %w[AAPL KO]))).to eq(["Golden cross on 2 assets", "Croix dorée sur 2 actifs"])
+      expect(titles("custom_rules", rules)).to eq(["Golden cross on stocks", "Croix dorée sur les actions"])
+      expect(titles("custom_rules", rules(category: nil))).to eq(["Golden cross on all assets", "Croix dorée sur tous les actifs"])
+    end
+
+    it "says so if the rules are nobody else's" do
+      sell = [{ "indicator_kind" => "rsi", "period" => 14, "comparator" => "is_above", "threshold" => 80 }]
+
+      expect(titles("custom_rules", rules(category: "etf", sell: sell))).to eq(["Custom rules on ETFs", "Règles personnalisées sur les ETF"])
+    end
+
+    it "is the name alone of a strategy that isn't made of rules", :aggregate_failures do
+      classic = Arena::Classic.find("sixty_forty")
+
+      expect(titles(classic.strategy_key, classic.config)).to eq(["60/40 portfolio", "Portefeuille 60/40"])
+      expect(titles("momentum_5d", {}).first).to eq("Momentum Rider")
+    end
+
+    it "is the name of the ready-made strategy it was made with, should its settings have changed since", :aggregate_failures do
+      { "golden_cross" => ["custom_rules", rules("breakout")], "sixty_forty" => ["fixed_mix", mix_config("year", "VTI" => 61, "BND" => 39)] }
+        .zip(["Golden cross on stocks", "60/40 portfolio"]).each do |(key, (strategy_key, config)), title|
+          result = build(:arena_backtest, strategy_key: strategy_key, config: config, example_key: key)
+          expect(described_class.for_example(result).title).to eq(title)
+        end
+    end
+
+    it "has words for every kind of asset that rules can trade, in both languages" do
+      keys = [*Arena::Rulebook::CATEGORIES, "any", "chosen"].map { |kind| "arena.rulebook.in_text.#{kind}" }
+
+      expect(%i[en fr].product(keys).reject { |locale, key| I18n.exists?(key, locale) }).to be_empty
+    end
+  end
+
   describe "#average_round_pct" do
     it "withholds the average under five settled rounds, as the leaderboard does" do
       backtest = create(:arena_backtest, :succeeded, rounds_count: 4, average_round_pct: 3)

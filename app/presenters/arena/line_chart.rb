@@ -66,8 +66,8 @@ module Arena
       benchmark(I18n.t("arena.benchmark.name"), points, name: I18n.t("arena.line_names.market"))
     end
 
-    def held(label, points, symbol:)
-      benchmark(label, points, name: I18n.t("arena.line_names.held", symbol: symbol))
+    def held(label, points, asset:)
+      benchmark(label, points, name: I18n.t("arena.line_names.held", asset: asset))
     end
 
     def even_split(label, points, name: I18n.t("arena.line_names.even_split"))

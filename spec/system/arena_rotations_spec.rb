@@ -43,7 +43,7 @@ RSpec.describe "Alpha Arena — a rotation between assets", :js do
     fill_in "Start date", with: Date.new(2025, 1, 2)
     click_button "Run the test"
 
-    expect(page).to have_text("Running your backtest")
+    expect(page).to have_text("Running your test")
     perform_enqueued_jobs
     visit current_path
     expect(page).to have_css(".arena-rulebook li", text: "Holds the asset that rose the most over the last 3 months, among SPY and VEU")

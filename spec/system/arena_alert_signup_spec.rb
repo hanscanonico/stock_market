@@ -7,7 +7,7 @@ RSpec.describe "A stranger setting an alert from a tested strategy" do
 
   let(:email) { "stranger@example.com" }
   let(:password) { "password123" }
-  let(:condition) { "Price (close) crosses above SMA (200)" }
+  let(:condition) { "The price crosses above its 200-day average" }
 
   before { driven_by(:rack_test) }
 
@@ -30,7 +30,7 @@ RSpec.describe "A stranger setting an alert from a tested strategy" do
     fill_in_credentials
     click_button I18n.t("devise.sessions.new.sign_in_button")
 
-    expect(page).to have_text("Filled in for you: #{condition}.")
+    expect(page).to have_text("Filled in for you: Price (close) crosses above SMA (200).")
     expect(page).to have_css("#indicator_alert_asset_id option[selected]", text: "SPY")
   end
 end

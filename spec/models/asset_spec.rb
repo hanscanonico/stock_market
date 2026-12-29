@@ -193,6 +193,21 @@ RSpec.describe Asset do
     end
   end
 
+  describe ".named" do
+    def names(symbol) = described_class.named(symbol).then { |asset| [asset.common_name, asset.name_in_text] }
+
+    it "names the asset of a symbol from the lists alone, as the stored one would be", :aggregate_failures do
+      expect(%w[GC=F MC.PA ETH-USD KO SPY].map { |symbol| names(symbol) })
+        .to eq([%w[Gold gold], %w[LVMH LVMH], %w[Ethereum Ethereum], %w[KO KO], ["SPY", "the S&P 500 (SPY)"]])
+      expect(I18n.with_locale(:fr) { names("GC=F") }).to eq(["Or", "l'or"])
+      expect(described_class.named("^GSPC")).to be_new_record.and have_attributes(category: "index")
+    end
+
+    it "keeps the symbol of an asset that left the lists" do
+      expect(%w[GONE GONE.PA].map { |symbol| names(symbol) }).to eq([%w[GONE GONE], %w[GONE.PA GONE.PA]])
+    end
+  end
+
   describe "#currency_or_usd" do
     it "returns the asset's own currency" do
       expect(build(:asset, currency: "EUR").currency_or_usd).to eq("EUR")

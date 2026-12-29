@@ -88,7 +88,7 @@ RSpec.describe Arena::BacktestCreationService do
       second = described_class.call(user: user, params: params.merge(horizon: "two_weeks"))
 
       expect(second).not_to be_persisted
-      expect(second.errors[:base]).to include(/already have a backtest running/)
+      expect(second.errors[:base]).to include(/already have a test running/)
     end
 
     context "with a worker that died mid-run" do
@@ -106,7 +106,7 @@ RSpec.describe Arena::BacktestCreationService do
 
       refused = described_class.call(user: user, params: params)
 
-      expect(refused.errors[:base]).to include(/at most #{Entitlement::FREE_DAILY_BACKTESTS} backtests in 24 hours/o)
+      expect(refused.errors[:base]).to include(/at most #{Entitlement::FREE_DAILY_BACKTESTS} tests in 24 hours/o)
     end
 
     it "lets a pro user run as many as they like, one at a time", :aggregate_failures do
@@ -115,7 +115,7 @@ RSpec.describe Arena::BacktestCreationService do
 
       expect(described_class.call(user: user, params: params)).to be_persisted
       waiting = described_class.call(user: user, params: params.merge(horizon: "two_weeks"))
-      expect(waiting.errors[:base]).to eq(["You already have a backtest running. Wait for it to finish."])
+      expect(waiting.errors[:base]).to eq(["You already have a test running. Wait for it to finish."])
     end
   end
 

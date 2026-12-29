@@ -117,6 +117,12 @@ RSpec.describe Arena::Rulebook do
     end
   end
 
+  it "leaves a single asset no number of holdings to choose", :aggregate_failures do
+    expect(described_class.build("symbols" => %w[KO], "buy" => [oversold]).own_numbers).to eq(%w[top_n])
+    expect(described_class.build("symbols" => %w[KO PEP], "buy" => [oversold]).own_numbers).to be_empty
+    expect(described_class.build("category" => "stock", "buy" => [oversold]).own_numbers).to be_empty
+  end
+
   describe "#alerts" do
     let(:overbought) { oversold.merge("comparator" => "is_above", "threshold" => 70) }
 

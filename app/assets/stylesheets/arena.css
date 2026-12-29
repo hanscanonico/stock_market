@@ -430,6 +430,8 @@
   margin: 0;
 }
 
+.arena-actions .btn,
 .arena-alert-links .btn {
+  line-height: var(--line-height-snug);
   white-space: normal;
 }

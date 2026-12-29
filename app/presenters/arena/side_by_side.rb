@@ -25,11 +25,12 @@ module Arena
     # What most of the tests are compared with, or the S&P 500 if it is a draw. Nil if none is.
     def held = @held ||= (Row.new(backtest: nil, points: shared(held_beside.benchmark)) if held_beside)
     def held_symbol = held_beside&.benchmark_symbol
-    def held_label = I18n.t("arena.backtests.summary.benchmark", symbol: held_symbol)
+    def held_name = Asset.named(held_symbol).common_name
+    def held_label = I18n.t("arena.backtests.summary.benchmark", asset: held_name)
 
     def chart_data
       lines = tested.zip(names, COLORS).map { |row, name, color| LineChart.line(name, row.values, color: color) }
-      lines << LineChart.held(held_label, held.values, symbol: held_symbol) if held
+      lines << LineChart.held(held_label, held.values, asset: held_name) if held
       LineChart.thinned(LineChart.payload(days, lines), most: MOST_POINTS)
     end
 

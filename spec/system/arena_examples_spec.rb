@@ -29,14 +29,14 @@ RSpec.describe "Alpha Arena — tested strategies" do
     click_link "Golden cross"
     expect(page).to have_css("h1", text: "Golden cross: the strategy, tested")
     expect(page).to have_text("$100,000 became $112,000: $7,000 more than holding the S&P 500 (SPY), which became $105,000.")
-    expect(page).to have_text("Buys when SMA (50) is above SMA (200)")
+    expect(page).to have_text("Buys when its 50-day average is above its 200-day average")
     expect(page).to have_no_text("At the close of")
     expect(page).to have_link(Article.find("golden-cross-death-cross").headline)
     expect(others("Other tested strategies")).to eq("Breakout" => "/alpha-arena/examples/breakout")
 
     click_link "See its 1 trade"
     expect(page).to have_text("AAPL")
-    click_link "← Back to the backtest"
+    click_link "← Back to the test"
     expect(page).to have_current_path("/alpha-arena/examples/golden-cross")
 
     click_link "Change its rules"
@@ -175,7 +175,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     login_as(user, scope: :user)
     accept_cookie_consent
     visit arena_example_path(**example.example.path_params)
-    click_link "Price (close) crosses above SMA (200)"
+    click_link "The price crosses above its 200-day average"
 
     expect(page).to have_text("Filled in for you: Price (close) crosses above SMA (200).")
     expect(find("select[name='indicator_alert[asset_id]']").value).to eq(Asset.find_by(symbol: "SPY").id.to_s)
@@ -188,7 +188,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
 
     user.update!(pro_trial_ends_at: 1.day.ago)
     visit arena_example_path(**example.example.path_params)
-    expect(page).to have_link("Price (close) crosses above SMA (200) Pro", href: new_subscription_path)
+    expect(page).to have_link("The price crosses above its 200-day average Pro", href: new_subscription_path)
   end
 
   it "is linked from the guide that explains the strategy" do

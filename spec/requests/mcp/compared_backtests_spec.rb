@@ -32,7 +32,7 @@ RSpec.describe "Comparing backtests through MCP" do
     later = create(:arena_backtest, :succeeded, user: user, equity: [["2026-01-05", 100_000.0], ["2026-01-30", 90_000.0]])
 
     expect(refusal(older, running)).to start_with("#{running.token}: This backtest isn't finished.")
-    expect(refusal(older, later)).to start_with("These backtests have fewer than two days in common")
+    expect(refusal(older, later)).to start_with("These tests have fewer than two days in common")
     expect(compare(older, create(:arena_backtest, :own_rules))).to start_with("The user has no backtest with the id")
   end
 

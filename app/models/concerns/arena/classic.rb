@@ -13,6 +13,14 @@ module Arena
     def self.all = kinds.flat_map(&:all)
     def self.find(id) = all.find { |classic| classic.id == id }
 
+    # The one that a user wrote again, with or without trading costs.
+    def self.same_as(strategy_key, config)
+      settings = StrategyRegistry.tunable_settings(config)
+      all.find do |classic|
+        classic.strategy_key == strategy_key.to_s && StrategyRegistry.tunable_settings(classic.full_config) == settings
+      end
+    end
+
     included do
       attr_reader :id, :slug, :config, :recipe
 

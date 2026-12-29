@@ -29,7 +29,7 @@ RSpec.describe "Navbar Dropdown", :js do
     within(".navbar-dropdown-menu") do
       expect(all("a.navbar-dropdown-item").map { |link| [link.text, URI(link[:href]).path] })
         .to eq([["My watchlist", watchlist_path], ["My alerts", indicator_alerts_path], ["Saved searches", saved_screeners_path],
-                ["My agents", arena_agents_path], ["My backtests", arena_backtests_path], ["Account", edit_user_registration_path]])
+                ["My agents", arena_agents_path], ["My tests", arena_backtests_path], ["Account", edit_user_registration_path]])
       click_link "Saved searches"
     end
 

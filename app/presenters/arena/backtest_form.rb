@@ -59,8 +59,7 @@ module Arena
     def classic
       return @classic if defined?(@classic)
 
-      same_kind = Classic.all.select { |known| known.strategy_key == selected_strategy_key }
-      @classic = same_kind.find { |known| known.full_config == written_config }
+      @classic = Classic.same_as(selected_strategy_key, written_config)
     end
 
     # What another example keeps of the form: the limits, and the assets to trade unless they are this one's own list.

@@ -23,7 +23,8 @@ module Arena
 
     # The one that buys and sells by the rules of +rulebook+, whatever each trades.
     def self.with_rules_of(rulebook)
-      all.find { |template| template.rulebook.same_rules?(rulebook) }
+      @by_rules ||= all.index_by { |template| template.rulebook.written_rules }
+      @by_rules[rulebook.written_rules]
     end
 
     def self.explained_by(article)

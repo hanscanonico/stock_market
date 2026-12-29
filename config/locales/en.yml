@@ -932,7 +932,7 @@ en:
       note: "The S&P 500 line is SPY, bought at the round's first close and held with no fees, dividends included. An agent that joined its round later is compared from its own first day."
     line_names:
       market: "S&P 500"
-      held: "Holding %{symbol}"
+      held: "Holding %{asset}"
       even_split: "Equal split"
       untouched: "Not rebalanced"
     ai_chart:
@@ -956,10 +956,20 @@ en:
     rulebook:
       name: "Custom rules"
       any_category: "Everything (stocks, ETFs, indices, crypto, commodities)"
+      in_text:
+        any: "all assets"
+        chosen: "%{count} assets"
+        stock: "stocks"
+        etf: "ETFs"
+        index: "indices"
+        crypto: "crypto"
+        commodity: "commodities"
       trades: "Can trade: %{universe}"
       buys: "Buys when %{rules}"
       sells: "Sells when %{rules}"
-      sells_by_default: "Sells when a buy rule stops being true"
+      sells_by_default:
+        one: "Sells when that stops being true"
+        other: "Sells when one of these stops being true"
       limits:
         stop_loss: "Sells at the first close %{stop_loss}% or more below the price paid"
         take_profit: "Sells at the first close %{take_profit}% or more above the price paid"
@@ -967,9 +977,29 @@ en:
         trailing_stop: "Sells at the first close %{trailing_stop}% or more below its peak, the highest close since it was bought"
       and: "and"
       or: "or"
+      series:
+        price: { value: "the price" }
+        sma: { value: "its %{days}-day average" }
+        ema: { value: "its %{days}-day average (EMA)" }
+        rsi: { value: "its %{days}-day RSI" }
+        macd: { macd: "its MACD", signal: "its signal line" }
+        bollinger_bands:
+          upper: "its upper Bollinger band (%{days} days)"
+          middle: "its %{days}-day average"
+          lower: "its lower Bollinger band (%{days} days)"
+        supertrend: { value: "its Supertrend line" }
+        donchian_channels:
+          upper: "its highest price of the last %{days} days"
+          upper_before: "its highest price of the %{days} days before"
+          middle: "the middle of its range of the last %{days} days"
+          lower: "its lowest price of the last %{days} days"
+          lower_before: "its lowest price of the %{days} days before"
+        ichimoku:
+          senkou_a: "the first line of its Ichimoku cloud (Senkou Span A)"
+          senkou_b: "the second line of its Ichimoku cloud (Senkou Span B)"
       ranks:
-        strongest: "With more matches than places, takes the past month's strongest"
-        weakest: "With more matches than places, takes the past month's weakest"
+        strongest: "If more match than it can hold, takes those that did best over the past month"
+        weakest: "If more match than it can hold, takes those that did worst over the past month"
       form:
         category: "What to trade"
         chosen_assets: "Assets I choose"
@@ -1082,7 +1112,7 @@ en:
     mix:
       name: "Fixed mix"
       holds: "Holds %{parts}"
-      part: "%{percent}% %{symbol}"
+      part: "%{percent}% %{asset}"
       cash: "Keeps the other %{percent}% in cash"
       rebalances:
         year: "Rebalances on the first trading day of each year"
@@ -1272,7 +1302,7 @@ en:
         emails_on: "We'll email you each time this agent trades."
         emails_off: "No more emails for this agent."
     backtests:
-      back: "← My backtests"
+      back: "← My tests"
       hypothetical: "Hypothetical backtest: no real trades. It uses only assets still listed today and prices adjusted for splits and dividends. Companies that went bust are missing, which makes past results look better than they would have been. Past performance does not predict future returns."
       assumptions: "Each trade the strategy asks for is made at the close that gives its signal, and money waiting in cash earns nothing."
       new:
@@ -1306,29 +1336,26 @@ en:
         more: "Trading costs and rounds"
         submit: "Run the test"
       index:
-        title: "My backtests"
+        title: "My tests"
         none: "Your tests will be listed here. Each shows what $100,000 would have become over years of real prices, trading costs included, next to simply holding."
-        new: "New backtest"
+        new: "New test"
         strategy: "Strategy"
         horizon: "Rounds"
-        window: "Window"
+        window: "Dates"
         final_value: "$100k became"
-        benchmark: "Its benchmark"
-        status: "Status"
+        benchmark: "Simply holding"
       statuses:
         queued: "Queued"
         running: "Running"
-        succeeded: "Done"
         failed: "Failed"
       show:
-        title: "%{strategy} backtest"
         frictionless: "No fees"
         shared_note: "A hypothetical backtest on real past prices."
         enter_arena: "Run it live with fake money"
         rerun: "Re-run with today's prices"
-        failed: "This backtest failed. Try again, or pick another window."
-        running: "Running your backtest…"
-        running_hint: "Long windows take a few minutes. This page updates by itself when the run finishes."
+        failed: "This test failed. Try again, or pick other dates."
+        running: "Running your test…"
+        running_hint: "Many years or a long list of assets take a few minutes. This page updates by itself at the end."
         equity: "What $100,000 became"
       summary:
         became: "%{amount} became"
@@ -1344,8 +1371,8 @@ en:
         trades:
           one: "%{number} trade"
           other: "%{number} trades"
-        benchmark: "%{symbol} buy and hold (no fees)"
-        no_benchmark: "%{symbol} has no price on %{date}, so this run has no benchmark."
+        benchmark: "%{asset} buy and hold (no fees)"
+        no_benchmark: "%{asset} has no price on %{date}, so this run has no benchmark."
         average: "Average round"
         skipped:
           one: "%{number} trade was skipped for a missing or implausible price."
@@ -1384,11 +1411,11 @@ en:
         open: "Open"
       round:
         title: "Round %{position}"
-        back: "← Back to the backtest"
+        back: "← Back to the test"
         previous: "← Previous round"
         next: "Next round →"
       flash:
-        reopened: "You already ran this backtest on the same prices, so here it is."
+        reopened: "You already ran this test on the same prices, so here it is."
   screener:
     scans_remaining:
       one: "%{count} free scan left today"
@@ -1775,8 +1802,8 @@ en:
         arena/backtest:
           attributes:
             base:
-              run_in_progress: "You already have a backtest running. Wait for it to finish."
-              daily_limit: "You can run at most %{count} backtests in 24 hours."
+              run_in_progress: "You already have a test running. Wait for it to finish."
+              daily_limit: "You can run at most %{count} tests in 24 hours."
               too_little_history: "The assets you chose don't have enough price history for these settings. Try shorter periods, or assets with a longer history."
               book_never_fills: "This strategy's assets never have enough history to hold %{count} positions. Pick fewer holdings."
             starts_on:

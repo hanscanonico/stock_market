@@ -90,7 +90,7 @@ RSpec.describe "Reading backtests through MCP" do
   end
 
   it "says that a run isn't finished, or that it failed, without a result", :aggregate_failures do
-    { "queued" => "isn't finished", "running" => "isn't finished", "failed" => "This backtest failed" }.each do |status, note|
+    { "queued" => "isn't finished", "running" => "isn't finished", "failed" => "This test failed" }.each do |status, note|
       answer = read(create(:arena_backtest, user: user, status: status))
 
       expect(answer).to include("status" => status, "note" => a_string_including(note))

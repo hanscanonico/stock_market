@@ -42,7 +42,7 @@ RSpec.describe "Alpha Arena — a mix of one's own", :js do
     fill_in "Start date", with: Date.new(2025, 1, 2)
     click_button "Run the test"
 
-    expect(page).to have_text("Running your backtest")
+    expect(page).to have_text("Running your test")
     perform_enqueued_jobs
     visit current_path
     expect(page).to have_css(".arena-rulebook li", text: "Holds 50% VTI, 30% BND, and 12.5% GLD")
@@ -61,8 +61,8 @@ RSpec.describe "Alpha Arena — a mix of one's own", :js do
     expect(total).to have_text("Total: 110%")
 
     fill_in "Percentage of asset 1", with: "45"
-    click_link "← My backtests"
-    expect(page).to have_css("h1", text: "My backtests")
+    click_link "← My tests"
+    expect(page).to have_css("h1", text: "My tests")
     page.go_back
     expect(page).to have_field("Percentage of asset 1", with: "45")
     expect(total).to have_text("Total: 95%")

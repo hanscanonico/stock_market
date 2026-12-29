@@ -60,7 +60,7 @@ module Arena
       {
         agent: agent,
         email_switch: (email_switch(agent) if Entitlement.email_arena_trades?(@user)),
-        label: Arena::StrategyRegistry.label_for(agent.strategy_key),
+        label: agent.strategy_label,
         current_value: standing&.value,
         current_return: standing&.return_pct,
         waits_for: (I18n.t("arena.agents.index.not_started.#{agent.waits_for}") unless standing)

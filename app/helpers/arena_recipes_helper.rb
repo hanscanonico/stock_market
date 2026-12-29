@@ -17,6 +17,17 @@ module ArenaRecipesHelper
     "#{arena_rulebook_universe(recipe)}. #{arena_buy_sentence(recipe)}"
   end
 
+  def arena_rulebook_sentences(rulebook)
+    [t("arena.rulebook.trades", universe: arena_rulebook_universe(rulebook)),
+     arena_buy_sentence(rulebook),
+     arena_sell_sentence(rulebook),
+     *arena_limit_sentences(rulebook),
+     (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?)].compact
+  end
+
+  # What an alert on a rule waits for. +params+ fill in the form of the alert.
+  def arena_alert_condition(params) = arena_rule_in_text(ScreenerCriteria.new(params.except("asset_id"))).upcase_first
+
   # +recipe+ is a class: Arena::Mix or Arena::Rotation.
   def arena_schedule_options(recipe)
     recipe::SCHEDULE.keys.map { |key| [t("arena.#{recipe.model_name.element}.form.schedule.#{key}"), key] }
@@ -26,11 +37,55 @@ module ArenaRecipesHelper
     [[t("arena.rotation.form.cash"), Arena::Rotation::CASH], *asset_picker_options(assets)]
   end
 
+  # What people call it: KO, LVMH, Gold.
+  def arena_symbol_name(symbol) = Asset.named(symbol).common_name
+
   private
+
+  def arena_symbol_names(symbols) = symbols.map { |symbol| arena_symbol_name(symbol) }.to_sentence
+  def arena_refuge_name(rotation) = rotation.refuge_symbol && arena_symbol_name(rotation.refuge_symbol)
+
+  def arena_rulebook_universe(rulebook)
+    return arena_symbol_names(rulebook.symbols) if rulebook.symbols.any?
+
+    rulebook.category ? category_display_name(rulebook.category) : t("arena.rulebook.any_category")
+  end
+
+  def arena_buy_sentence(rulebook)
+    t("arena.rulebook.buys", rules: arena_rule_list(rulebook.buy, "and"))
+  end
+
+  def arena_sell_sentence(rulebook)
+    return t("arena.rulebook.sells_by_default", count: rulebook.buy.size) if rulebook.sells_by_default?
+
+    t("arena.rulebook.sells", rules: arena_rule_list(rulebook.sell, "or")) if rulebook.sell.any?
+  end
+
+  # One for the limits measured from the price paid, one for the limit measured from the peak.
+  def arena_limit_sentences(rulebook)
+    limits = rulebook.limits.transform_values { |percent| arena_quantity(percent, precision: 2) }
+    [limits.except(:trailing_stop), limits.slice(:trailing_stop)].compact_blank.map do |group|
+      t("arena.rulebook.limits.#{group.keys.join('_and_')}", **group)
+    end
+  end
+
+  def arena_rule_list(rules, word)
+    rules.map { |rule| arena_rule_in_text(rule) }.join(" #{t("arena.rulebook.#{word}")} ")
+  end
+
+  def arena_rule_in_text(rule) = alert_condition_summary(rule) { |spec| arena_series_in_text(spec) }
+
+  # "its 50-day average" for the series that most rules read, and the usual "ADX (14)" for the others.
+  def arena_series_in_text(spec)
+    key = [spec.output.presence || "value", *("before" if spec.previous_bar?)].join("_")
+    t("arena.rulebook.series.#{spec.kind}.#{key}", days: spec.period, default: alert_series_label(spec))
+  end
 
   def arena_mix_sentences(mix)
     percent = ->(number) { arena_quantity(number, precision: 2) }
-    parts = mix.parts.map { |part| t("arena.mix.part", percent: percent.call(part.percent), symbol: part.symbol) }
+    parts = mix.parts.map do |part|
+      t("arena.mix.part", percent: percent.call(part.percent), asset: arena_symbol_name(part.symbol))
+    end
     [t("arena.mix.holds", parts: parts.to_sentence),
      (t("arena.mix.cash", percent: percent.call(mix.cash_percent)) if mix.cash_percent.positive?),
      (t("arena.mix.rebalances.#{mix.rebalance}") if mix.drifts?)].compact
@@ -46,13 +101,13 @@ module ArenaRecipesHelper
            elsif rotation.holds_all? then "holds_all"
            else "holds"
            end
-    t("arena.rotation.#{kind}", symbols: rotation.listed.to_sentence, count: rotation.places,
+    t("arena.rotation.#{kind}", assets: arena_symbol_names(rotation.listed), count: rotation.places,
                                 months: t("arena.rotation.months", count: rotation.months),
-                                refuge: rotation.refuge_symbol || t("arena.rotation.in_cash"))
+                                refuge: arena_refuge_name(rotation) || t("arena.rotation.in_cash"))
   end
 
   def arena_rotation_refuge(rotation)
     kind = rotation.refuge_symbol ? "asset" : (rotation.refuge || "none")
-    t("arena.rotation.instead.#{kind}", symbol: rotation.refuge_symbol, count: rotation.places)
+    t("arena.rotation.instead.#{kind}", asset: arena_refuge_name(rotation), count: rotation.places)
   end
 end
