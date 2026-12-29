@@ -25,7 +25,7 @@ fr:
         heading: "Pourquoi perdre moins ne suffit pas"
         late: "Une stratégie qui suit une moyenne mobile vend quand le prix baisse déjà depuis un moment, et rachète quand il monte déjà depuis un moment. Dans une chute rapide, elle peut vendre près du point bas et manquer le début de la remontée."
         cash: "Les stratégies rarement investies perdent moins surtout parce que leur argent attend en liquidités. Il y attend aussi pendant les hausses."
-        whole: "Sur toute la période, acheter et conserver est battu %{won} fois sur les %{total} tests d'un seul actif."
+        whole: "Sur toute la période, %{won} des %{total} tests d'un seul actif font mieux qu'acheter et conserver."
       method:
         fall: "Une chute va de la clôture la plus haute depuis le début du test à la plus basse avant que ce sommet soit retrouvé. Une chute encore en cours va jusqu'à sa clôture la plus basse à ce jour. Les dividendes sont inclus\_: un fonds retrouve donc son sommet plus tôt que ne le montre son seul prix."
         together: "Plusieurs actifs chutent souvent en même temps\_: ces cas ne sont donc pas indépendants."

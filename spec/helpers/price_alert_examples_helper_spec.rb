@@ -21,14 +21,19 @@ RSpec.describe PriceAlertExamplesHelper do
 
     it "calls the asset what people call it", :aggregate_failures do
       expect(offers(:stock, "AAPL")).to eq(["Get an email when Apple reaches your price", "Recevez un e-mail quand Apple atteint votre prix"])
-      expect(offers(:crypto, "BTC-USD").last).to eq("Recevez un e-mail quand le Bitcoin atteint votre prix")
+      expect(offers(:crypto, "BTC-USD").last).to eq("Recevez un e-mail quand le bitcoin atteint votre prix")
       expect(offers(:stock, "KO").first).to eq("Get an email when KO reaches your price")
       expect(offers(:stock, "MC.PA", "LVMH").first).to eq("Get an email when LVMH reaches your price")
       expect(offers(:crypto, "SOL-USD", "Solana").first).to eq("Get an email when Solana reaches your price")
     end
 
-    it "leaves out a name that can need an article" do
-      expect([offers(:index, "^FCHI"), offers(:foreign_exchange, "EURUSD=X"), offers(:commodity, "GC=F")])
+    it "gives an index and a commodity the article that they need", :aggregate_failures do
+      expect(offers(:index, "^FCHI")).to eq(["Get an email when the CAC 40 reaches your price", "Recevez un e-mail quand le CAC 40 atteint votre prix"])
+      expect(offers(:commodity, "GC=F")).to eq(["Get an email when gold reaches your price", "Recevez un e-mail quand l'or atteint votre prix"])
+    end
+
+    it "leaves out a name that fits no sentence" do
+      expect([offers(:foreign_exchange, "EURUSD=X"), offers(:interest_rate, "^TNX")])
         .to all(eq(["Get an email when the price reaches yours", "Recevez un e-mail quand le cours atteint votre prix"]))
     end
   end

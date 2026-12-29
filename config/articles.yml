@@ -173,7 +173,7 @@ technical-analysis-for-beginners:
   category: technical_analysis
   slugs: { en: technical-analysis-for-beginners, fr: analyse-technique-debutant }
   published_on: 2026-11-04
-  updated_on: 2026-12-27
+  updated_on: 2026-12-29
   related: [how-to-read-stock-charts, best-technical-indicators, moving-averages-sma-vs-ema, rsi-indicator, average-true-range-atr]
   instruments: [AAPL, "^GSPC", BTC-USD]
 
@@ -189,7 +189,7 @@ best-technical-indicators:
   category: technical_analysis
   slugs: { en: best-technical-indicators, fr: meilleurs-indicateurs-techniques }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [rsi-indicator, macd-indicator, moving-averages-sma-vs-ema, bollinger-bands, golden-cross-death-cross]
   instruments: [AAPL, NVDA, "^GSPC"]
 
@@ -197,7 +197,7 @@ rsi-indicator:
   category: technical_analysis
   slugs: { en: rsi-indicator, fr: indicateur-rsi }
   published_on: 2026-11-04
-  updated_on: 2026-12-25
+  updated_on: 2026-12-29
   related: [stochastic-oscillator, macd-indicator, stock-screener-guide, stock-alerts-technical-indicators]
   instruments: [AAPL, NVDA, TSLA, "^GSPC", BTC-USD]
 

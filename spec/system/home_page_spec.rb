@@ -141,12 +141,12 @@ RSpec.describe "Home page" do
 
       visit "/fr"
       plan = answer("Et si vous aviez attendu une baisse ?")
-      expect(plan).to have_text("200 € par mois dans le MSCI World depuis octobre 2026 vaudraient 1 200 € aujourd'hui, pour 400 € versés.", normalize_ws: true)
+      expect(plan).to have_text("200 € par mois sur le MSCI World (IWDA.AS) depuis octobre 2026 vaudraient 1 200 € aujourd'hui, pour 400 € versés.", normalize_ws: true)
       expect(plan).to have_text("En attendant à chaque fois un prix 10 % sous le plus haut atteint, vous auriez 400 €.", normalize_ws: true)
 
       visit root_path
       plan = answer("What if you had waited for a dip?")
-      expect(plan).to have_text("$200 a month in the S&P 500 since October 2026 would be worth $1,200 today, for $400 paid in.")
+      expect(plan).to have_text("$200 a month in the S&P 500 (SPY) since October 2026 would be worth $1,200 today, for $400 paid in.")
       expect(plan).to have_text("Waiting each time for a price 10% below the highest so far would have given $400.")
       expect(plan).to have_text("What it is worth").and have_text("What you paid in").and have_css("svg")
       plan.click_link "Change the amount, the asset or the dates"

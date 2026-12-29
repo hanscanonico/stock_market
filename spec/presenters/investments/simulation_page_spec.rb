@@ -61,6 +61,15 @@ RSpec.describe Investments::SimulationPage do
       expect(Asset.all_defined_symbols.pluck(:symbol)).to include(*described_class::EXAMPLE_ASSETS.values)
     end
 
+    it "is kept for each language, whose chart has its own words" do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      stub_const("#{described_class}::EXAMPLE_ASSETS", { en: "SPY", fr: "SPY" })
+      spy.update!(last_synced_at: Time.current)
+
+      labels = %i[en fr].map { |locale| I18n.with_locale(locale) { build_page.chart_data[:datasets].first[:label] } }
+      expect(labels).to eq(["Money invested", "Argent investi"])
+    end
+
     it "is worked out again another day" do
       allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
       spy.update!(last_synced_at: Time.current)

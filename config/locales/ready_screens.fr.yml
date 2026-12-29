@@ -26,7 +26,7 @@ fr:
       200_day_average: "Sur dix ans, ne détenir une action qu'au-dessus de sa moyenne à 200 jours a rapporté plus que de simplement la conserver sur %{share} des %{stocks} actions américaines testées."
       example: "Voir ce test sur %{asset}"
     own:
-      heading: "Fixez votre propre condition"
+      heading: "Fixez vos propres critères"
       points:
         - "%{indicators} indicateurs au choix, avec vos propres seuils"
         - "Actions américaines et européennes, fonds, cryptos, or et devises"

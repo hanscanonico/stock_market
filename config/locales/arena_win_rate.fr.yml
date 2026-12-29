@@ -3,8 +3,8 @@ fr:
     win_rate:
       headline: "Gagner plus souvent rapporte-t-il plus\_?"
       extremes: "Sur le S&P 500, «\_%{most}\_» gagne le plus souvent\_: %{most_share} de ses transactions. Cette stratégie a transformé %{stake} en %{most_value}. «\_%{least}\_» gagne le moins souvent, dans %{least_share} des cas, et finit avec %{least_value}."
-      often: "Sur les %{total} tests d'un seul actif qui gagnent plus d'une transaction sur deux, acheter et conserver est battu %{won} fois."
-      seldom: "Sur les %{total} autres, il l'est %{won} fois."
+      often: "Sur les %{total} tests d'un seul actif qui gagnent plus d'une transaction sur deux, %{won} font mieux qu'acheter et conserver."
+      seldom: "Sur les %{total} autres, %{won} font mieux."
       scope: "%{strategies} stratégies connues, sur %{assets} actifs pris un par un, du %{from} au %{to}."
       bands:
         heading: "Les résultats selon le taux de réussite"

@@ -14,6 +14,7 @@ AAP:
   currency: USD
 AAPL:
   name: Apple Inc.
+  in_text: Apple
   currency: USD
 ABBV:
   name: AbbVie Inc.
@@ -116,6 +117,7 @@ AMCR:
   currency: USD
 AMD:
   name: Advanced Micro Devices
+  in_text: AMD
   currency: USD
 AME:
   name: AMETEK Inc.
@@ -139,6 +141,7 @@ AMX:
   arena: by_name
 AMZN:
   name: Amazon.com Inc.
+  in_text: Amazon
   currency: USD
 ANET:
   name: Arista Networks Inc.
@@ -1064,6 +1067,7 @@ GOOG:
   currency: USD
 GOOGL:
   name: Alphabet Inc. Class A
+  in_text: Alphabet (Google)
   aka: Google
   currency: USD
 GPC:
@@ -1223,6 +1227,7 @@ ING:
   arena: by_name
 INTC:
   name: Intel Corporation
+  in_text: Intel
   currency: USD
 INTU:
   name: Intuit Inc.
@@ -1518,6 +1523,7 @@ MET:
   currency: USD
 META:
   name: Meta Platforms Inc.
+  in_text: Meta
   aka: Facebook
   currency: USD
 MFC:
@@ -1595,6 +1601,7 @@ MSCI:
   currency: USD
 MSFT:
   name: Microsoft Corporation
+  in_text: Microsoft
   currency: USD
 MSI:
   name: Motorola Solutions Inc.
@@ -1706,6 +1713,7 @@ NUE:
   currency: USD
 NVDA:
   name: NVIDIA Corporation
+  in_text: Nvidia
   currency: USD
 NVO:
   name: Novo Nordisk A/S
@@ -2341,6 +2349,7 @@ TSEM:
   arena: by_name
 TSLA:
   name: Tesla Inc.
+  in_text: Tesla
   currency: USD
 TSM:
   name: Taiwan Semiconductor Manufacturing Company

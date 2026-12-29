@@ -24,7 +24,7 @@ fr:
         note: "Ce que sont devenus %{stake} sur chaque action. Typique veut dire que la moitié des actions ont fini plus haut, et l'autre moitié plus bas. La moyenne est ce que seraient devenus %{stake} répartis à parts égales entre toutes les actions. Le temps investi est lui aussi le temps typique, et les autres colonnes sont des pourcentages des actions testées."
       why:
         heading: "Pourquoi acheter et conserver est difficile à battre"
-        few: "Quelques actions font une grande partie du gain. Les %{top} meilleures sur %{stocks} ont apporté %{share} de ce que rapportait le fait de les conserver toutes. Une stratégie qui vend en chemin manque souvent une partie d'une telle hausse."
+        few: "Quelques actions font une grande partie du gain. Les %{top} meilleures sur %{stocks} ont fait %{share} du gain obtenu en les conservant toutes. Une stratégie qui vend en chemin manque souvent une partie d'une telle hausse."
         cash: "Entre deux transactions, l'argent attend en liquidités. Pendant ce temps, la plupart des actions ont monté\_: %{rose} d'entre elles ont fini la période plus haut."
         unbeaten: "Pour %{unbeaten} des %{stocks} actions, aucune des %{strategies} stratégies n'a rapporté plus que de simplement conserver l'action."
       calmer:

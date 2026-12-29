@@ -97,8 +97,8 @@ RSpec.describe "Arena strategies on one asset" do
 
   it "is translated, and linked from the tests and the asset's own page", :aggregate_failures do
     get "/fr/alpha-arena/strategies/btc-usd"
-    expect(text("h1").tr("\u00a0", " ")).to eq("Quelle stratégie de trading a le mieux marché sur le Bitcoin ?")
-    expect(text("title").tr("\u00a0", " ")).to start_with("Stratégies de trading sur le Bitcoin : 2 tests comparés")
+    expect(text("h1").tr("\u00a0", " ")).to eq("Quelle stratégie de trading a le mieux marché sur le bitcoin ?")
+    expect(text("title").tr("\u00a0", " ")).to start_with("Stratégies de trading sur le bitcoin : 2 tests comparés")
 
     %w[/fr/alpha-arena/examples /fr/alpha-arena/examples/golden-cross/btc-usd /fr/instruments/BTC-USD].each do |path|
       get path

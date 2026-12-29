@@ -7,7 +7,7 @@ fr:
       description: "Alertes par e-mail sur le prix d'une action ou son RSI, vérifiés toutes les cinq minutes en séance, et sur %{count} indicateurs après chaque clôture. Une alerte est gratuite."
     llms_txt:
       title: "Alertes bourse par e-mail"
-      description: "Alertes par e-mail sur un prix à atteindre, vérifié toutes les cinq minutes, et sur des indicateurs techniques comme le RSI, le MACD et les bandes de Bollinger, vérifiés après chaque clôture et, pour la plupart, en séance, avec les actions américaines qui ont déclenché quatre alertes classiques à la dernière clôture."
+      description: "Alertes par e-mail sur un prix à atteindre, vérifié toutes les cinq minutes, et sur des indicateurs techniques comme le RSI, le MACD et les bandes de Bollinger, vérifiés après chaque clôture et, pour la plupart, en séance, avec, pour quatre alertes classiques, les actions américaines qui les auraient déclenchées à la dernière clôture."
     title: "Alertes bourse par e-mail"
     intro: "Choisissez une action et un prix, par exemple 200\_$, ou une condition sur un indicateur technique, par exemple le RSI qui passe sous 30. Nous vous envoyons un e-mail quand elle est remplie. Plus besoin d'ouvrir le graphique."
     create_price: "Créer une alerte de prix"

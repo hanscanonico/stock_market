@@ -25,6 +25,8 @@ BCH-USD:
   currency: USD
 BTC-USD:
   name: Bitcoin
+  in_text: Bitcoin
+  in_text_fr: le bitcoin
   currency: USD
 CEL-USD:
   name: Celsius Network

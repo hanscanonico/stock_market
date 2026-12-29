@@ -40,10 +40,10 @@ fr:
       title: "Simulateur d'investissement programmé (DCA) : actions, ETF, crypto"
       description: "Combien auraient rapporté 200 € par mois, ou 1 000 € en une fois, investis en actions, en ETF ou en Bitcoin ? Calculez-le à partir des cours passés, et comparez deux actifs."
     alerts:
-      description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile franchit votre seuil."
+      description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile donne le signal que vous avez choisi."
     screener:
       title: "Screener d'actions par indicateur technique"
-      description: "Les actions américaines qui ont surtout baissé, surtout monté ou franchi leur moyenne à 200 jours, sans compte. Ou fixez votre propre condition."
+      description: "Les actions américaines qui ont surtout baissé, surtout monté ou franchi leur moyenne à 200 jours, sans compte. Ou fixez vos propres critères."
     oversold:
       title: "Actions survendues : RSI sous 30"
       description: "Les actions américaines dont le RSI à 14 jours était sous 30 à la dernière clôture, au cours actuel, et celles qui passent dessous en séance. Gratuit, sans compte."
@@ -759,7 +759,7 @@ fr:
   homepage:
     plan:
       title: "Et si vous aviez attendu une baisse ?"
-      answer_html: "%{amount} par mois dans le MSCI World depuis %{start} vaudraient <strong>%{value}</strong> aujourd'hui, pour %{invested} versés."
+      answer_html: "%{amount} par mois sur %{asset} depuis %{start} vaudraient <strong>%{value}</strong> aujourd'hui, pour %{invested} versés."
       waiting_html: "En attendant à chaque fois un prix %{fall} sous le plus haut atteint, vous auriez <strong>%{value}</strong>."
       terms: "Dividendes compris, avant frais et impôts, et sans intérêts sur l'argent en attente."
       months: "Mois par mois"
@@ -789,7 +789,7 @@ fr:
       title: "Ce que dit le passé"
       more: "Les %{count} pages de statistiques"
     closing:
-      title: "Tout ce que vous venez de voir est gratuit"
+      title: "Tout ce que vous venez de voir se consulte gratuitement, sans compte"
       text: "Avec un compte, lancez vos propres tests, enregistrez vos recherches et recevez vos alertes par e-mail."
     maker:
       title: "Qui est derrière"
@@ -826,19 +826,19 @@ fr:
       more: "Voir le test complet"
       own_rules: "Modifier ces règles"
       every: "Les %{count} stratégies sur %{asset}"
-      note: "La baisse donnée est la plus forte depuis un plus haut. Sur le graphique, deux hausses du même pourcentage ont la même hauteur. Les performances passées ne préjugent pas des performances futures."
+      note: "La baisse indiquée est la plus forte chute depuis un sommet. Sur le graphique, deux hausses du même pourcentage ont la même hauteur. Les performances passées ne préjugent pas des performances futures."
     told:
       headline: "Recevez un e-mail quand cela arrive"
       text: "Choisissez un prix à atteindre, ou une condition comme le RSI qui passe sous 30. Nous vérifions les prix toutes les cinq minutes, et les indicateurs après chaque clôture."
       more: "Toutes les alertes possibles"
 
   movers:
-    title: "Palmarès des actions américaines"
+    title: "Hausses et baisses du jour"
     followed: "Les actions américaines que nous suivons, à la dernière clôture"
     session: "Cours à la clôture du %{date}, possiblement différés."
     first_shown: "Voici les %{count} premières."
     change: "Variation"
-    method: "Le palmarès porte sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché. La variation est mesurée depuis la clôture précédente. Un nouveau plus haut ou plus bas sur 52 semaines est une clôture au-dessus ou au-dessous de toutes les autres clôtures de l'année écoulée, ajustées des divisions d'actions et des dividendes."
+    method: "Ces listes portent sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché. La variation est mesurée depuis la clôture précédente. Un nouveau plus haut ou plus bas sur 52 semaines est une clôture au-dessus ou au-dessous de toutes les autres clôtures de l'année écoulée, ajustées des divisions d'actions et des dividendes."
     no_prices: "Pas encore de cours de clôture. Ils s'afficheront après la prochaine séance."
     lists:
       gainers:
@@ -1089,7 +1089,7 @@ fr:
 
   arena:
     title: "Alpha Arena"
-    subtitle: "Des agents investissent de l'argent fictif\_: 100 000\_$ au départ de chaque manche, et l'objectif de battre le S&P 500."
+    subtitle: "Des agents s'affrontent avec de l'argent fictif pour choisir les meilleurs actifs\_: 100 000\_$ au départ de chaque manche."
     headline: "Une stratégie peut-elle battre le S&P 500 ?"
     about: "Claude (l'IA d'Anthropic), des agents qui suivent des règles simples et un singe qui choisit au hasard gèrent chacun 100 000\_$ fictifs en actions, ETF, indices, cryptos et matières premières. Les frais sont comptés et toutes les transactions sont publiques."
     tabs_label: "Durée des manches"

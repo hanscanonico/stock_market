@@ -67,7 +67,7 @@ class Asset < ApplicationRecord
   def known_by_ticker? = category == "etf" || (category == "stock" && self.class.us_ticker?(symbol))
 
   # For a sentence, with the article that some need: Apple, the S&P 500 (SPY), gold.
-  def name_in_text = I18n.t("arena.examples.assets.#{symbol.downcase}.in_text", default: common_name)
+  def name_in_text = self.class.name_in_text(symbol) || common_name
 
   def currency_or_usd
     currency.presence || "USD"

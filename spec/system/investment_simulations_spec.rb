@@ -46,6 +46,15 @@ RSpec.describe "Investment simulations" do
       expect(page).to have_text("4 simulations left today.")
     end
 
+    it "opens on a world fund, in euros, on the French page", :aggregate_failures do
+      trade(create(:etf, symbol: "IWDA.AS", name: "iShares Core MSCI World UCITS ETF", currency: "EUR"))
+      visit "/fr/investment_simulations"
+
+      expect(page).to have_css("h2", normalize_ws: true, text: "Avec 200 € par mois sur le MSCI World (IWDA.AS) depuis septembre 2026, " \
+                                                               "vous auriez 1 200 € aujourd'hui.")
+      expect(page).to have_field("Montant", with: "200")
+    end
+
     it "shows the form alone without prices for the example", :aggregate_failures do
       visit investment_simulations_path
 
@@ -160,7 +169,7 @@ RSpec.describe "Investment simulations" do
       simulate(apple, comparison_asset_symbol: "MSFT")
 
       expect(page).to have_css("h2", text: "$100 a month in Apple")
-      expect(page).to have_css(".alert-info", text: "We have no prices of MSFT in this period, so there's nothing to compare with.")
+      expect(page).to have_css(".alert-info", text: "We have no prices of Microsoft in this period, so there's nothing to compare with.")
     end
   end
 

@@ -40,7 +40,7 @@ RSpec.describe "Arena::Examples" do
     expect(crumbs.map { |crumb| crumb.values_at("position", "name", "item") })
       .to eq([[1, "Alpha Arena", "http://www.example.com/fr/alpha-arena"],
               [2, I18n.t("arena.examples.headline", locale: :fr), "http://www.example.com/fr/alpha-arena/examples"],
-              [3, "Croix dorée sur le Bitcoin", nil]])
+              [3, "Croix dorée sur le bitcoin", nil]])
   end
 
   it "says what the strategy does, what it made, then where it stands, before any detail", :aggregate_failures do

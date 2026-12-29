@@ -16,9 +16,9 @@ module PriceAlertExamplesHelper
     new_price_alert_path(asset_id: show.asset.id)
   end
 
-  # Without its name for an index, a currency or a commodity, which can need an article.
+  # A currency pair or a rate has no name that fits a sentence.
   def price_alert_offer_title(asset)
-    return t("price_alerts.offer.title.unnamed") unless %w[stock etf crypto].include?(asset.category)
+    return t("price_alerts.offer.title.unnamed") if %w[foreign_exchange interest_rate].include?(asset.category)
 
     t("price_alerts.offer.title.named", name: asset.name_in_text)
   end

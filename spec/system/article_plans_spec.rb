@@ -28,7 +28,7 @@ RSpec.describe "The monthly plan in a guide" do
     fill_in "Amount", with: "50"
     select "Once", from: "How often"
     click_button "Calculate"
-    expect(page).to have_css("h2", text: "$50 in S&P 500 with dividends reinvested since January 1, 2016 would be worth $100 today.")
+    expect(page).to have_css("h2", text: "$50 in the S&P 500 with dividends reinvested since January 1, 2016 would be worth $100 today.")
   end
 
   it "compares two assets, in the simulation too", :aggregate_failures do
