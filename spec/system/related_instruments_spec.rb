@@ -16,7 +16,7 @@ RSpec.describe "Related instruments on instrument pages" do
     visit instrument_path("GLD")
 
     within(".asset-related") do
-      expect(page).to have_css("h2", text: "Related instruments")
+      expect(page).to have_css("h2", text: "See also")
       expect(page).to have_link("iShares Core US Aggregate Bond ETF", href: instrument_path("AGG"))
       expect(page).to have_link("Gold Explorers ETF", href: instrument_path("GLDX"))
       expect(page).to have_no_link(href: instrument_path("GLD"))
@@ -27,7 +27,7 @@ RSpec.describe "Related instruments on instrument pages" do
     visit "/fr/instruments/GLD"
 
     within(".asset-related") do
-      expect(page).to have_css("h2", text: "Instruments associés")
+      expect(page).to have_css("h2", text: "Voir aussi")
       expect(page).to have_link(href: "/fr/instruments/AGG")
     end
   end

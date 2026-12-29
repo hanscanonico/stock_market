@@ -15,9 +15,9 @@ en:
       link: "Browse the stocks"
     saved_screen:
       subject: "Find the stocks that meet your conditions"
-      text: "A screen checks the assets we follow against conditions on their indicators, such as an RSI below 30 or a price above its 200-day average, and lists those that meet them."
-      save: "Once you have a screen you like, save it to find it again."
-      link: "Run a screen"
+      text: "The screener checks the assets we follow against conditions on their indicators, such as an RSI below 30 or a price above its 200-day average, and lists those that meet them."
+      save: "Once you have a search you like, save it to find it again."
+      link: "Open the screener"
     pro:
       subject: "What Pro adds"
       free: "Your free account has:"
@@ -25,12 +25,12 @@ en:
         one: "%{count} active alert"
         other: "%{count} active alerts"
       saved:
-        one: "%{count} saved screen"
-        other: "%{count} saved screens"
+        one: "%{count} saved search"
+        other: "%{count} saved searches"
       scans:
         one: "%{count} scan a day"
         other: "%{count} scans a day"
-      pro: "With Pro, alerts and scans have no limit, you can save up to %{saved} screens, and we email you the new matches of each one."
+      pro: "With Pro, alerts and scans have no limit, you can save up to %{saved} searches, and we email you the new matches of each one."
       price: "Pro costs %{month} a month or %{year} a year, and you can cancel it at any time from your account."
       trial: "You can first try it free for %{days} days, without a card."
       link: "See what Pro adds"

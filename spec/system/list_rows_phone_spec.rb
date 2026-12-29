@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Saved screens and alerts on a phone", :js do
+RSpec.describe "Saved searches and alerts on a phone", :js do
   before { accept_cookie_consent }
 
   # Selenium reuses one browser across examples, so the viewport must not leak.

@@ -334,7 +334,7 @@ stock-screener-guide:
   category: tools
   slugs: { en: stock-screener-guide, fr: guide-screener-actions }
   published_on: 2026-11-04
-  updated_on: 2026-12-24
+  updated_on: 2026-12-29
   related: [rsi-indicator, stock-alerts-technical-indicators, best-technical-indicators]
   instruments: []
 

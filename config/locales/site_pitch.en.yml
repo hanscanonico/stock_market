@@ -1,7 +1,7 @@
 en:
   site_pitch:
     headline: "Test an investing idea before you put money on it"
-    subtitle: "See what it would have made over ten years of real prices, next to simply holding. No code."
+    subtitle: "See what it would have made over ten years of real prices, next to simply holding. No coding."
     cta: "Create a free account"
     free: "Free: %{tests}, %{alerts} and %{screens}. No\u00a0card."
     free_parts:
@@ -12,8 +12,8 @@ en:
         one: "%{count}\u00a0alert"
         other: "%{count}\u00a0alerts"
       screens:
-        one: "%{count}\u00a0saved screen"
-        other: "%{count}\u00a0saved screens"
+        one: "%{count}\u00a0saved search"
+        other: "%{count}\u00a0saved searches"
     steps:
       test:
         name: "Test your own rules"

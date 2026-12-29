@@ -27,7 +27,7 @@ RSpec.describe "Stopping an email from the email" do
     expect(theirs.reload).to be_active
   end
 
-  it "keeps the saved screens, without their emails", :aggregate_failures do
+  it "keeps the saved searches, without their emails", :aggregate_failures do
     mine, theirs = [user, other].map { |owner| create(:saved_screener, :notifying, user: owner) }
     one_click("saved_screeners")
 

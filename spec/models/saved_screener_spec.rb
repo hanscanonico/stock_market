@@ -54,7 +54,7 @@ RSpec.describe SavedScreener do
         screener = build(:saved_screener, user: user)
 
         expect(screener).not_to be_valid
-        expect(screener.errors[:base].sole).to start_with("The free plan has one saved screen, and yours is in use.")
+        expect(screener.errors[:base].sole).to start_with("The free plan has one saved search, and yours is in use.")
       end
     end
 
@@ -72,7 +72,7 @@ RSpec.describe SavedScreener do
         screener = build(:saved_screener, user: user)
 
         expect(screener).not_to be_valid
-        expect(screener.errors[:base].sole).to eq("You have 3 saved screens, as many as an account can have. Delete one to save another.")
+        expect(screener.errors[:base].sole).to eq("You have 3 saved searches, as many as an account can have. Delete one to save another.")
       end
     end
 

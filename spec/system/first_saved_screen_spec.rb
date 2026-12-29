@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Saved screens, from the first one" do
+RSpec.describe "Saved searches, from the first one" do
   let(:user) { create(:user) }
 
   before do
@@ -21,7 +21,7 @@ RSpec.describe "Saved screens, from the first one" do
     end
 
     it "offers the two ready-made ones, with what each finds", :aggregate_failures do
-      expect(page).to have_text("You have no saved screen. Here are two to start from.")
+      expect(page).to have_text("You have no saved search. Here are two to start from.")
       within("li", text: "Oversold stocks: RSI below 30") do
         expect(page).to have_text("14 US stocks at the last close:").and have_link("S11").and have_text("and 2 more")
         expect(page).to have_no_link("S12").and have_link("See the list", href: "/screeners/oversold-stocks")
@@ -32,7 +32,7 @@ RSpec.describe "Saved screens, from the first one" do
     end
 
     it "saves one at a press" do
-      within("li", text: "Overbought stocks") { click_button "Save this screen" }
+      within("li", text: "Overbought stocks") { click_button "Save this search" }
       expect(page).to have_css(".saved-screen", count: 1, text: /\AOverbought stocks\s+RSI \(14\) is above 70[[:space:]]· Stocks\s+Not run yet\. The first/)
     end
 
@@ -40,7 +40,7 @@ RSpec.describe "Saved screens, from the first one" do
       let(:session_date) { nil }
 
       it "says nothing about what they find" do
-        expect(page).to have_button("Save this screen", count: 2).and have_no_text("at the last close")
+        expect(page).to have_button("Save this search", count: 2).and have_no_text("at the last close")
       end
     end
   end

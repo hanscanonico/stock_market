@@ -7,7 +7,7 @@ RSpec.describe Entitlement do
   let(:pro_user) { build_stubbed(:user, :pro) }
 
   describe ".saved_screener_limit" do
-    it "allows a free user one saved screen" do
+    it "allows a free user one saved search" do
       expect(described_class.saved_screener_limit(free_user)).to eq(1)
     end
 
@@ -126,7 +126,7 @@ RSpec.describe Entitlement do
       expect(described_class.saved_screener_quota_left?(user)).to be(true)
     end
 
-    context "with the free limit of saved screens in use" do
+    context "with the free limit of saved searches in use" do
       before { create(:saved_screener, user: user) }
 
       it "is false for a free user" do

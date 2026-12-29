@@ -56,7 +56,7 @@ RSpec.describe "Ready-made screens" do
       login_as(create(:user), scope: :user)
       visit "/screeners/oversold-stocks"
       expect(page).to have_no_link("Sign up for free")
-      click_link "Open this screen in the screener"
+      click_link "Open this search in the screener"
 
       expect(page).to have_css(".screener-results tbody tr", count: 6)
     end

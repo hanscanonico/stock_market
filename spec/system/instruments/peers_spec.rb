@@ -23,7 +23,7 @@ RSpec.describe "Instruments that move like another" do
       expect(all("a").pluck(:href)).to eq(%w[/instruments/BAC /instruments/WFC])
       expect(page).to have_text("these had the daily changes closest to those of JPM over the past year: a correlation of 0.76 to 0.79, where 1 means always in step")
     end
-    expect(page).to have_no_text("Related instruments").and(have_no_text("Kingsoft Cloud"))
+    expect(page).to have_no_text("See also").and(have_no_text("Kingsoft Cloud"))
   end
 
   it "are said in French, and as the only one if there is one", :aggregate_failures do
@@ -64,6 +64,6 @@ RSpec.describe "Instruments that move like another" do
   it "leave the page its related instruments if there are none" do
     visit instrument_path(jpm.symbol)
 
-    expect(page).to have_css("h2", text: "Related instruments").and(have_link("Kingsoft Cloud")).and(have_no_text("What moves like"))
+    expect(page).to have_css("h2", text: "See also").and(have_link("Kingsoft Cloud")).and(have_no_text("What moves like"))
   end
 end

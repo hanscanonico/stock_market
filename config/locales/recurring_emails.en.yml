@@ -8,9 +8,9 @@ en:
       what: "All your alerts will be paused. You keep them, and can switch each one on again."
       again: "Back to your alerts"
     saved_screeners:
-      question: "Stop the emails about your saved screens?"
-      what: "You keep your saved screens, without an email when they find new matches."
-      again: "Back to your saved screens"
+      question: "Stop the emails about your saved searches?"
+      what: "You keep your saved searches, without an email when they find new matches."
+      again: "Back to your saved searches"
     arena_follows:
       question: "Stop the emails about the strategies you follow?"
       what: "You will no longer follow any tested strategy. You can follow one again from its page."

@@ -26,7 +26,7 @@ RSpec.describe "Pro trial offers" do
     expect(gate.at_css("a[href='#{new_subscription_path}']").text).to start_with("Upgrade to Pro")
   end
 
-  it "is also offered under the limit of saved screens' emails" do
+  it "is also offered under the limit of saved searches' emails" do
     get saved_screeners_path
     expect(trial_form).to be_present
   end

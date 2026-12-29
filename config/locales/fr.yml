@@ -54,7 +54,7 @@ fr:
       title: "Palmarès des actions américaines : hausses et baisses"
       description: "Les plus fortes hausses et baisses du jour et les actions américaines les plus échangées, suivies en séance, et les nouveaux plus hauts et plus bas sur 52 semaines."
     saved_screeners:
-      description: "Gérez vos screeners enregistrés et vos e-mails quotidiens de nouveaux résultats."
+      description: "Gérez vos recherches enregistrées et vos e-mails quotidiens de nouveaux résultats."
     pricing:
       title: "Tarifs : plans Gratuit et Pro"
       description: "Commencez gratuitement, essayez Pro 7 jours sans carte, ou passez à Pro pour %{price} € par mois : alertes, scans, backtests et agents Alpha Arena illimités."
@@ -203,16 +203,16 @@ fr:
       title: "L'essentiel est gratuit. Pro lève les limites."
       subtitle: "Testez vos idées d'investissement, trouvez des actions et recevez un e-mail à votre prix avec un compte gratuit. Passez à Pro pour le faire autant que vous voulez."
       free_sum: "%{tests}, %{alerts} et %{screens}."
-      pro_sum_html: "Tests, alertes et screeners enregistrés sans limite%{fair_use}, et un e-mail quand vos screeners trouvent de nouvelles actions."
+      pro_sum_html: "Tests, alertes et recherches enregistrées sans limite%{fair_use}, et un e-mail quand vos recherches trouvent de nouvelles actions."
       dollars: "Environ %{price} au taux de change actuel"
       guarantee:
         title: "Satisfait ou remboursé pendant %{count} jours."
         text_html: "Écrivez à %{email} dans les %{count} jours qui suivent votre premier paiement, et nous vous le remboursons en entier, sans justification."
       emails:
         title: "Les e-mails que vous recevez"
-        intro: "Rédigés par nos alertes et nos scans enregistrés à partir des prix de la dernière clôture."
+        intro: "Rédigés par nos alertes et nos recherches enregistrées à partir des prix de la dernière clôture."
         alert: "Quand une alerte se déclenche"
-        screen: "Quand un scan enregistré trouve de nouvelles actions, avec Pro"
+        screen: "Quand une recherche enregistrée trouve de nouvelles actions, avec Pro"
         screens:
           oversold: "Actions américaines survendues"
           overbought: "Actions américaines surachetées"
@@ -239,7 +239,7 @@ fr:
       compare: "Ce que comprend chaque plan"
       no_limit: "Illimité"
       fair_use_mark: "Dans la limite d'un usage raisonnable"
-      fair_use: "* Dans la limite d'un usage raisonnable : %{calls} appels par minute depuis vos assistants, un test de stratégie à la fois, et au plus %{agents} agents et %{screens} screeners enregistrés."
+      fair_use: "* Dans la limite d'un usage raisonnable : %{calls} appels par minute depuis vos assistants, un test de stratégie à la fois, et au plus %{agents} agents et %{screens} recherches enregistrées."
       included: "Inclus"
       not_included: "Non inclus"
       groups:
@@ -251,8 +251,8 @@ fr:
       rules:
         active_alert_limit: "Alertes actives, sur un prix ou un indicateur"
         daily_screener_scan_limit: "Scans du marché par jour"
-        saved_screener_limit: "Screeners enregistrés"
-        notify_saved_screener: "E-mail quotidien des nouveaux résultats d'un screener"
+        saved_screener_limit: "Recherches enregistrées"
+        notify_saved_screener: "E-mail quotidien des nouveaux résultats d'une recherche"
         daily_assistant_call_limit: "Appels par jour de vos assistants IA"
         arena_agent_limit: "Agents de l'Arena, selon vos règles ou les choix de votre IA"
         publish_arena_agent: "Vos agents au classement public"
@@ -362,7 +362,7 @@ fr:
         choose: "Comparer avec une autre action ou un autre ETF"
         group: "Classement : %{name}"
       related:
-        title: "Instruments associés"
+        title: "Voir aussi"
       symbol_label: "Symbole :"
       reorder_block: "Glisser pour réordonner"
       sma:
@@ -771,7 +771,7 @@ fr:
       more: "Les %{count} pages de chiffres"
     closing:
       title: "Tout ce qui précède se lit gratuitement"
-      text: "Avec un compte, lancez vos propres tests, enregistrez vos screeners et recevez vos alertes par e-mail."
+      text: "Avec un compte, lancez vos propres tests, enregistrez vos recherches et recevez vos alertes par e-mail."
     maker:
       title: "Qui est derrière"
       text: "Un développeur indépendant. Aucune publicité, aucun conseil d'achat, et aucune entreprise ne paie pour apparaître ici."
@@ -961,7 +961,7 @@ fr:
     alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
     screener_signup: "Créez un compte gratuit pour choisir vous-même la condition et les actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
-    saved_screener_limit: "Vous avez enregistré votre screener gratuit."
+    saved_screener_limit: "Vous avez enregistré votre recherche gratuite."
     saved_screener_notify: "L'e-mail quotidien des nouveaux résultats est une fonctionnalité Pro."
 
   indicator_groups:
@@ -1036,7 +1036,7 @@ fr:
         save_button: "Enregistrer"
         pending_confirmation: "Nous avons envoyé un lien à %{email}. Ouvrez-le pour passer à cette adresse. Un nouveau mot de passe annule le changement."
         delete_title: "Supprimer votre compte"
-        delete_text: "Vos favoris, alertes, screeners enregistrés et agents de l'Arena sont supprimés avec lui. C'est définitif."
+        delete_text: "Vos favoris, alertes, recherches enregistrées et agents de l'Arena sont supprimés avec lui. C'est définitif."
         confirm_delete: "Supprimer votre compte et tout ce qu'il contient ? C'est définitif."
         delete_button: "Supprimer mon compte"
         cancel_subscription_first: "Un paiement peut encore être prélevé pour votre abonnement Pro. Annulez d'abord l'abonnement, puis revenez supprimer votre compte."
@@ -1569,17 +1569,17 @@ fr:
 
   saved_screeners:
     index:
-      title: "Screeners enregistrés"
-      new_screen: "Nouveau screener"
-      how: "Chacun est relancé tous les jours, sur les dernières clôtures, sauf si vous le mettez en pause."
-      empty: "Vous n'avez aucun screener enregistré. En voici deux pour commencer. Une fois enregistrés, ils parcourent aussi les actions européennes."
+      title: "Recherches enregistrées"
+      new_screen: "Nouvelle recherche"
+      how: "Chacune est relancée tous les jours, sur les dernières clôtures, sauf si vous la mettez en pause."
+      empty: "Vous n'avez aucune recherche enregistrée. En voici deux pour commencer. Une fois enregistrées, elles parcourent aussi les actions européennes."
     form:
-      name_placeholder: "Nommez ce screener"
-      save: "Enregistrer ce screener"
+      name_placeholder: "Nommez cette recherche"
+      save: "Enregistrer cette recherche"
       rename: "Renommer"
-      saved_hint: "Ce screener est enregistré et relancé chaque jour. Renommez-le ou supprimez-le ici."
-      free_hint: "Les screeners enregistrés sont relancés chaque jour. Passez à Pro pour recevoir les nouveaux résultats par e-mail."
-      quota_reached: "Vous avez atteint la limite de %{limit} screeners enregistrés. Supprimez-en un pour en enregistrer un autre."
+      saved_hint: "Cette recherche est enregistrée et relancée chaque jour. Renommez-la ou supprimez-la ici."
+      free_hint: "Les recherches enregistrées sont relancées chaque jour. Passez à Pro pour recevoir les nouveaux résultats par e-mail."
+      quota_reached: "Vous avez atteint la limite de %{limit} recherches enregistrées. Supprimez-en une pour en enregistrer une autre."
     ideas:
       oversold: "Actions survendues"
       overbought: "Actions surachetées"
@@ -1607,11 +1607,11 @@ fr:
       resume: "Réactiver"
       run_now: "Relancer"
       delete: "Supprimer"
-      confirm_delete: "Supprimer ce screener enregistré ?"
+      confirm_delete: "Supprimer cette recherche enregistrée ?"
     flash:
-      created: "Screener enregistré. Il sera relancé chaque jour."
-      renamed: "Screener enregistré renommé."
-      deleted: "Screener enregistré supprimé."
+      created: "Recherche enregistrée. Elle sera relancée chaque jour."
+      renamed: "Recherche enregistrée renommée."
+      deleted: "Recherche enregistrée supprimée."
 
   alerts:
     index:
@@ -1721,14 +1721,14 @@ fr:
   saved_screener_mailer:
     new_matches:
       subject:
-        one: "1 nouveau résultat sur vos screeners enregistrés"
-        other: "%{count} nouveaux résultats sur vos screeners enregistrés"
-      intro: "Le scan du jour a trouvé de nouveaux résultats sur vos screeners enregistrés\_:"
+        one: "1 nouveau résultat sur vos recherches enregistrées"
+        other: "%{count} nouveaux résultats sur vos recherches enregistrées"
+      intro: "Le scan du jour a trouvé de nouveaux résultats sur vos recherches enregistrées\_:"
       section_title:
         one: "%{count} nouveau résultat sur «\_%{name}\_»"
         other: "%{count} nouveaux résultats sur «\_%{name}\_»"
       col_asset: "Actif"
-      manage_link: "Gérer les screeners enregistrés"
+      manage_link: "Gérer les recherches enregistrées"
 
   launch_offer:
     label: "Offre de lancement"
@@ -1816,8 +1816,8 @@ fr:
           attributes:
             base:
               saved_screener_quota_exceeded:
-                one: "L'offre gratuite comprend un screener enregistré, et le vôtre est utilisé. Supprimez-le ou passez à Pro pour en enregistrer davantage."
-                other: "Vous avez %{count} screeners enregistrés, le maximum pour un compte. Supprimez-en un pour en enregistrer un autre."
+                one: "L'offre gratuite comprend une recherche enregistrée, et la vôtre est utilisée. Supprimez-la ou passez à Pro pour en enregistrer davantage."
+                other: "Vous avez %{count} recherches enregistrées, le maximum pour un compte. Supprimez-en une pour en enregistrer une autre."
         arena/decision:
           attributes:
             base:

@@ -53,8 +53,8 @@ fr:
       public_agents: "Aucun agent n'a été créé : il faut Pro (%{url}) pour qu'un agent figure au classement public. Sans public_round, il est privé."
       backtests: "Aucun backtest n'a été lancé : vous avez utilisé les %{count} backtests que le plan gratuit permet en 24 heures, sur le site et depuis vos assistants. Chacun compte pendant 24 heures. Avec Pro, ils sont illimités : %{url}"
       saved_screeners:
-        one: "Rien n'a été enregistré : le plan gratuit comprend %{count} screener enregistré, et il n'y a plus de place. Supprimez-en un sur %{page}. Avec Pro, ils sont illimités : %{url}"
-        other: "Rien n'a été enregistré : le plan gratuit comprend %{count} screeners enregistrés, et il n'y a plus de place. Supprimez-en un sur %{page}. Avec Pro, ils sont illimités : %{url}"
+        one: "Rien n'a été enregistré : le plan gratuit comprend %{count} recherche enregistrée, et il n'y a plus de place. Supprimez-en une sur %{page}. Avec Pro, elles sont illimitées : %{url}"
+        other: "Rien n'a été enregistré : le plan gratuit comprend %{count} recherches enregistrées, et il n'y a plus de place. Supprimez-en une sur %{page}. Avec Pro, elles sont illimitées : %{url}"
       scans: "Vous avez utilisé les %{limit} scans par jour du plan gratuit, communs au site et à vos assistants. Le compteur repart de zéro à 00:00 UTC. Avec Pro, ils sont illimités : %{url}"
       alerts:
         one: "Aucune alerte n'a été créée : le plan gratuit comprend %{count} alerte active, sur un prix ou un indicateur, et il n'y a plus de place. Mettez-en une en pause ou supprimez-la sur %{page}. Avec Pro, elles sont illimitées : %{url}"

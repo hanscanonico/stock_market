@@ -58,7 +58,7 @@ en:
       title: "Stock Market Movers: Top Gainers and Losers"
       description: "The day's biggest gains, biggest losses and most traded stocks across the US market, updated during the session, plus new 52-week highs and lows."
     saved_screeners:
-      description: "Manage your saved screens and daily new-match emails."
+      description: "Manage your saved searches and daily new-match emails."
     pricing:
       title: "Pricing: Free and Pro Plans"
       description: "Start free, try Pro for 7 days without a card, or get Pro for €%{price} a month: unlimited alerts, screener scans, backtests and Alpha Arena agents."
@@ -164,16 +164,16 @@ en:
       title: "Free to use. Pro lifts the limits."
       subtitle: "Test investing ideas, find stocks and get an email at your price with a free account. Go Pro to do it as often as you like."
       free_sum: "%{tests}, %{alerts} and %{screens}."
-      pro_sum_html: "No limit%{fair_use} on tests, alerts and saved screens, and an email when your screens find new stocks."
+      pro_sum_html: "No limit%{fair_use} on tests, alerts and saved searches, and an email when your searches find new stocks."
       dollars: "About %{price} at the current exchange rate"
       guarantee:
         title: "%{count}-day money-back guarantee."
         text_html: "Write to %{email} within %{count} days of your first payment, and we refund it in full. No reason needed."
       emails:
         title: "The emails you get"
-        intro: "Written by our alerts and saved screens from the prices of the last close."
+        intro: "Written by our alerts and saved searches from the prices of the last close."
         alert: "When an alert goes off"
-        screen: "When a saved screen finds new stocks, with Pro"
+        screen: "When a saved search finds new stocks, with Pro"
         screens:
           oversold: "Oversold US stocks"
           overbought: "Overbought US stocks"
@@ -200,7 +200,7 @@ en:
       compare: "What each plan includes"
       no_limit: "Unlimited"
       fair_use_mark: "Within fair use"
-      fair_use: "* Within fair use: %{calls} calls a minute from your assistants, one strategy test at a time, and at most %{agents} agents and %{screens} saved screens."
+      fair_use: "* Within fair use: %{calls} calls a minute from your assistants, one strategy test at a time, and at most %{agents} agents and %{screens} saved searches."
       included: "Included"
       not_included: "Not included"
       groups:
@@ -212,8 +212,8 @@ en:
       rules:
         active_alert_limit: "Active alerts, on a price or an indicator"
         daily_screener_scan_limit: "Scans of the market a day"
-        saved_screener_limit: "Saved screens"
-        notify_saved_screener: "Daily email of a saved screen's new matches"
+        saved_screener_limit: "Saved searches"
+        notify_saved_screener: "Daily email of a saved search's new matches"
         daily_assistant_call_limit: "Calls a day from your AI assistants"
         arena_agent_limit: "Arena agents, on your rules or your AI's picks"
         publish_arena_agent: "Your agents on the public leaderboard"
@@ -323,7 +323,7 @@ en:
         choose: "Compare with another stock or ETF"
         group: "Ranking: %{name}"
       related:
-        title: "Related instruments"
+        title: "See also"
       symbol_label: "Symbol:"
       reorder_block: "Drag to reorder"
       sma:
@@ -732,7 +732,7 @@ en:
       more: "All %{count} pages of figures"
     closing:
       title: "Everything above is free to read"
-      text: "With an account, run your own tests, save your screens and get your alerts by email."
+      text: "With an account, run your own tests, save your searches and get your alerts by email."
     maker:
       title: "Who makes it"
       text: "One independent developer. No ads, no stock tips, and no company pays to appear here."
@@ -1369,7 +1369,7 @@ en:
     value: "RSI (14)"
     see_all: "See all %{count}"
     guide: "How the RSI works"
-    open: "Open this screen in the screener to change it"
+    open: "Open this search in the screener to change it"
     method: "The 14-day relative strength index (RSI) weighs recent gains against recent losses, from 0 to 100. Below 30 is often called oversold, and above 70 overbought. It describes past moves: a stock can stay there for weeks, and neither level says where the price goes next. Covers the US-listed stocks we follow that trade at $1 or more, not the whole market."
     signup:
       one: "Want another condition? A free account scans stocks, ETFs, crypto and more with any indicator, %{count} time a day."
@@ -1389,17 +1389,17 @@ en:
 
   saved_screeners:
     index:
-      title: "Saved screens"
-      new_screen: "New screen"
+      title: "Saved searches"
+      new_screen: "New search"
       how: "Each one runs again every day, on the last closes, unless you pause it."
-      empty: "You have no saved screen. Here are two to start from. Once saved, they scan European stocks too."
+      empty: "You have no saved search. Here are two to start from. Once saved, they scan European stocks too."
     form:
-      name_placeholder: "Name this screen"
-      save: "Save this screen"
+      name_placeholder: "Name this search"
+      save: "Save this search"
       rename: "Rename"
-      saved_hint: "This screen is saved and runs every day. Rename or delete it here."
-      free_hint: "Saved screens run every day. Upgrade to Pro to get new matches by email."
-      quota_reached: "You've reached the limit of %{limit} saved screens. Delete one to save another."
+      saved_hint: "This search is saved and runs every day. Rename or delete it here."
+      free_hint: "Saved searches run every day. Upgrade to Pro to get new matches by email."
+      quota_reached: "You've reached the limit of %{limit} saved searches. Delete one to save another."
     ideas:
       oversold: "Oversold stocks"
       overbought: "Overbought stocks"
@@ -1427,11 +1427,11 @@ en:
       resume: "Resume"
       run_now: "Run now"
       delete: "Delete"
-      confirm_delete: "Delete this saved screen?"
+      confirm_delete: "Delete this saved search?"
     flash:
-      created: "Screen saved. It will run every day."
-      renamed: "Saved screen renamed."
-      deleted: "Saved screen deleted."
+      created: "Search saved. It will run every day."
+      renamed: "Saved search renamed."
+      deleted: "Saved search deleted."
 
   gates:
     badge_pro: "Pro"
@@ -1442,7 +1442,7 @@ en:
     alert_waiting: "Create a free account to save this alert. It will be waiting for you."
     screener_signup: "Create a free account to choose the condition and the assets yourself."
     screener_limit: "You've used your %{limit} free scans for today."
-    saved_screener_limit: "You've saved your free screen."
+    saved_screener_limit: "You've saved your free search."
     saved_screener_notify: "Daily new-match emails are a Pro feature."
     arena_agent_limit:
       one: "Your free plan runs %{count} live agent. Pro has no limit, and emails you their trades."
@@ -1529,7 +1529,7 @@ en:
         save_button: "Save changes"
         pending_confirmation: "We sent a link to %{email}. Open it to switch to that address. A new password cancels the change."
         delete_title: "Delete your account"
-        delete_text: "Your watchlist, alerts, saved screens and Arena agents are deleted with it. This can't be undone."
+        delete_text: "Your watchlist, alerts, saved searches and Arena agents are deleted with it. This can't be undone."
         confirm_delete: "Delete your account and everything in it? This can't be undone."
         delete_button: "Delete my account"
         cancel_subscription_first: "A payment can still be taken for your Pro subscription. Cancel the subscription first, then come back to delete your account."
@@ -1675,14 +1675,14 @@ en:
   saved_screener_mailer:
     new_matches:
       subject:
-        one: "1 new match on your saved screens"
-        other: "%{count} new matches on your saved screens"
-      intro: "Today's scan found new matches on your saved screens:"
+        one: "1 new match on your saved searches"
+        other: "%{count} new matches on your saved searches"
+      intro: "Today's scan found new matches on your saved searches:"
       section_title:
         one: "%{count} new match on “%{name}”"
         other: "%{count} new matches on “%{name}”"
       col_asset: "Asset"
-      manage_link: "Manage saved screens"
+      manage_link: "Manage saved searches"
 
   activemodel:
     errors:
@@ -1771,8 +1771,8 @@ en:
           attributes:
             base:
               saved_screener_quota_exceeded:
-                one: "The free plan has one saved screen, and yours is in use. Delete it, or upgrade to Pro to save more."
-                other: "You have %{count} saved screens, as many as an account can have. Delete one to save another."
+                one: "The free plan has one saved search, and yours is in use. Delete it, or upgrade to Pro to save more."
+                other: "You have %{count} saved searches, as many as an account can have. Delete one to save another."
         arena/decision:
           attributes:
             base:

@@ -56,10 +56,10 @@ RSpec.describe "Subscriptions" do
       end
 
       it "says in each plan what it holds", :aggregate_failures do
-        { "/pricing" => ["10 tests a day, 1 alert and 1 saved screen.",
-                         "No limit* on tests, alerts and saved screens, and an email when your screens find new stocks."],
-          "/fr/pricing" => ["10 tests par jour, 1 alerte et 1 screener enregistré.",
-                            "Tests, alertes et screeners enregistrés sans limite*, et un e-mail quand vos screeners trouvent de nouvelles actions."] }
+        { "/pricing" => ["10 tests a day, 1 alert and 1 saved search.",
+                         "No limit* on tests, alerts and saved searches, and an email when your searches find new stocks."],
+          "/fr/pricing" => ["10 tests par jour, 1 alerte et 1 recherche enregistrée.",
+                            "Tests, alertes et recherches enregistrées sans limite*, et un e-mail quand vos recherches trouvent de nouvelles actions."] }
           .each do |path, sums|
           get path
 
@@ -98,7 +98,7 @@ RSpec.describe "Subscriptions" do
         end
 
         it "shows the alert email and the saved-screen email they lead to, in either language", :aggregate_failures do
-          { "/pricing" => ["DROP: RSI (14) crosses below 30", "2 new matches on your saved screens", "2 new matches on “Oversold US stocks”"],
+          { "/pricing" => ["DROP: RSI (14) crosses below 30", "2 new matches on your saved searches", "2 new matches on “Oversold US stocks”"],
             "/fr/pricing" => ["DROP", "Actions américaines survendues"] }.each do |path, texts|
             get path
             emails = response.parsed_body.css(".sample-email")

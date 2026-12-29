@@ -18,7 +18,7 @@ RSpec.describe SavedScreenerMailer do
     results.first[:matches] << { asset: create(:stock), value: 28.1 }
     results << { screener: create(:saved_screener, :notifying, user: user), matches: [{ asset: asset, value: 27.4 }] }
 
-    expect(mail.subject).to eq("3 new matches on your saved screens")
+    expect(mail.subject).to eq("3 new matches on your saved searches")
   end
 
   describe "HTML body" do

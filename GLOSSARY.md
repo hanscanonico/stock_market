@@ -9,7 +9,7 @@
 - **Warmup**: the extra history an indicator needs before its latest value settles, declared as `warmup_periods` (a multiple of its period) and `warmup_extra` (a fixed number of rows).
 - **Chart window**: what one asset chart shows (asset, date range, comparison, display currency) and its series converted into that currency, resolved once by `Assets::ChartWindow` for the asset page, the chart endpoint and the indicator endpoint. Unrelated to the full window.
 - **Full window**: the fixed history (`IndicatorConfig::FULL_WINDOW`) used by indicators that never settle.
-- **Condition**: a rule about an asset's series that an alert, a screen or a saved screen tests, such as "RSI(14) crosses above 30" or "EMA(50) is above EMA(200)". It compares an output with a threshold or with another series.
+- **Condition**: a rule about an asset's series that an alert, a scan or a saved search tests, such as "RSI(14) crosses above 30" or "EMA(50) is above EMA(200)". It compares an output with a threshold or with another series.
 - **Evaluated bar**: the asset's latest stored bar, the one a condition is tested on. Both sides are read on it, except a channel that the price is compared with, read on the bar before (`docs/adr/0006-indicator-definitions.md`), and a crossing compares it with the stored bar just before it. Each series is computed from its own warmup-sized history ending there, so every caller gets the same value for the same series on the same bar.
 - **Can't tell**: a condition's answer when a side has no value on the evaluated bar (or on the bar before, for a crossing), or when evaluating the asset failed. It is neither "holds" nor "doesn't hold".
 - **Price alert**: a price a user waits for on one asset, above the current one (a rise) or below it (a fall). It is checked every five minutes against the current price, and goes off once. See ADR-0030.
@@ -60,5 +60,5 @@
 ## Growth
 
 - **Funnel event**: one of the six steps a user takes from signup to subscription, sent to PostHog by the server through `Funnel::TrackService`, and only with their consent. See ADR-0008.
-- **Activation**: a user's first watchlist item, alert, saved screen, followed strategy or start of the emails about Claude, whichever comes first. This is an interim definition, to be tested against "portfolio saved and first digest opened" once a portfolio exists.
+- **Activation**: a user's first watchlist item, alert, saved search, followed strategy or start of the emails about Claude, whichever comes first. This is an interim definition, to be tested against "portfolio saved and first digest opened" once a portfolio exists.
 - **Paywall view**: a signed-in free user opening the pricing page, `/pricing`.
