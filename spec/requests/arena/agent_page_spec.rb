@@ -11,8 +11,8 @@ RSpec.describe "Arena agent page" do
   context "with a round under way" do
     before do
       spy = create(:etf, symbol: "SPY")
-      { Date.new(2026, 12, 1) => 100, Date.new(2026, 12, 18) => 99 }.each do |date, close|
-        create(:stock_value, asset: spy, date: date, base_price: close)
+      { 1 => 100, 10 => 101, 18 => 99 }.each do |day, close|
+        create(:stock_value, asset: spy, date: Date.new(2026, 12, day), base_price: close)
       end
       value_round(create(:arena_round, agent: agent, horizon: "month", started_on: Date.new(2026, 12, 1),
                                        starting_cash: 100_000, cash_balance: 102_360))
@@ -26,6 +26,17 @@ RSpec.describe "Arena agent page" do
         "Buys the strongest recent performers, betting that trends continue. This round: +2.36% since Dec 1, 2026, " \
         "against -1.00% for the S&P 500. Fake money, with every trade shown."
       )
+    end
+
+    it "opens on what its money became since the first day, then on what each round starts with", :aggregate_failures do
+      value_round(agent.current_round, on: Date.new(2026, 12, 1))
+      get "/alpha-arena/#{agent.slug}"
+
+      titles = html.css("main h2").map { |title| title.text.squish }
+      expect(titles.first(3)).to eq(["Since Dec 1, 2026, Momentum Rider has done better than the S&P 500",
+                                     "The round that began Dec 1, 2026", "What it holds now"])
+      expect(html.at("main").text.squish).to include("A fake $100,000 became $102,360. In the S&P 500 it would have become $99,000.",
+                                                     "Every round starts again with $100,000.")
     end
 
     it "says it in French" do
@@ -87,6 +98,40 @@ RSpec.describe "Arena agent page" do
 
     expect(html.at("main").text.squish).to include("Paused since January 4, 2027: this agent keeps what it holds, and no longer trades.")
     expect(html.at("main").text).not_to include("free plan", "Run this one instead")
+  end
+
+  describe "the other lengths of round" do
+    let(:tabs) { html.at("nav[aria-label='Round length']") }
+
+    it "leads to the agents that play the same strategy over them, shortest first", :aggregate_failures do
+      agent
+      week, _year = %w[week year].map { |horizon| create(:arena_agent, strategy_key: "momentum_5d", horizon: horizon) }
+      create(:arena_agent, strategy_key: "momentum_5d", horizon: "two_months", user: create(:user, :pro))
+      create(:arena_agent, strategy_key: "oversold_rsi", horizon: "two_weeks")
+      get "/alpha-arena/#{agent.slug}"
+
+      expect(tabs.css("a").map(&:text)).to eq(["1 week", "1 month", "1 year"])
+      expect(tabs.at("a[aria-current=page]").text).to eq("1 month")
+      expect(tabs.at("a")["href"]).to eq("/alpha-arena/#{week.slug}")
+    end
+
+    it "gives way to the length alone on a member's agent", :aggregate_failures do
+      create(:arena_agent, strategy_key: "momentum_5d", horizon: "week")
+      agent.update!(user: create(:user, :pro))
+      get "/alpha-arena/#{agent.slug}"
+
+      expect(tabs).to be_nil
+      expect(html.at("main .badge").text).to eq("1 month")
+    end
+  end
+
+  it "ends on an agent for one's own AI after Claude's, and on one's own rules after the others", :aggregate_failures do
+    last_titles = [create(:arena_agent, strategy_key: "claude_opus"), agent].map do |shown|
+      get "/alpha-arena/#{shown.slug}"
+      response.parsed_body.css("main h2").last.text
+    end
+
+    expect(last_titles).to eq(["Would your own AI do better?", "Think your strategy beats the S&P 500?"])
   end
 
   it "gives the strategy alone before a first round" do

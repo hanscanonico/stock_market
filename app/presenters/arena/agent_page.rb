@@ -2,8 +2,8 @@
 
 module Arena
   class AgentPage
-    DECISIONS_PER_PAGE = 10
-    DECISION_PAGE_SIZES = [10, 25, 50].freeze
+    DECISIONS_PER_PAGE = 5
+    DECISION_PAGE_SIZES = [5, 10, 25, 50].freeze
     TRADES_PER_PAGE = 25
     TRACK_RECORD_ROUNDS = 12
     FIRST_PAGE = ->(scope, limit:, **) { [nil, scope.limit(limit).to_a] }
@@ -38,6 +38,14 @@ module Arena
 
     def strategy_description
       Arena::StrategyRegistry.description_for(@agent.strategy_key)
+    end
+
+    # { length of round => the slug of the agent that plays the same strategy over it }. Empty for a member's own.
+    def horizons
+      return {} if @agent.user_id?
+
+      @horizons ||= Agent.active.listed.where(user_id: nil, strategy_key: @agent.strategy_key)
+                         .pluck(:horizon, :slug).to_h.slice(*Agent::HORIZONS)
     end
 
     delegate :recipe, :settings, to: :agent

@@ -36,6 +36,24 @@ module ArenaRecordHelper
     [behind, rolled].compact.join(" ")
   end
 
+  # A question without an answer yet: no price of the S&P 500, or an agent still in cash while it hasn't moved.
+  def arena_curve_title(page)
+    gap = page.market ? page.record.final_value - page.market.final_value : 0
+    return t("arena.agent.equity") if gap.zero?
+
+    t("arena.agent.curve.#{gap.positive? ? 'ahead' : 'behind'}", name: page.agent.name,
+                                                                 date: arena_date(page.record.points.first.first))
+  end
+
+  # "A fake $100,000 became $95,126. In the S&P 500 it would have become $96,490."
+  def arena_curve_reading(page)
+    became = t("arena.agent.curve.became", value: arena_money(page.record.final_value))
+    market = t("arena.agent.curve.market", value: arena_money(page.market.final_value)) if page.market
+    rolled = t("arena.agent.equity_note") unless page.agent.continuous?
+    outage = arena_outage_note(page.outage) if page.outage
+    [became, market, rolled, outage].compact.join(" ")
+  end
+
   # The figures so far, for search engines. A frame has no head to put them in.
   def arena_home_description(leaderboard)
     record = leaderboard.record unless turbo_frame_request?

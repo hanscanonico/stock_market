@@ -32,7 +32,7 @@ RSpec.describe "Arena agent detail page" do
       create(:stock_value, asset: stock, date: bought_on + 1, base_price: 110)
       create(:arena_position, round: agent.current_round, asset: stock, shares: 7, entry_price: 200,
                               entry_date: bought_on, entry_priced_on: bought_on)
-      note = "Quantities and entry prices are adjusted for splits"
+      note = "Quantities and purchase prices are adjusted for splits"
 
       visit alpha_arena_agent_path("momentum-rider")
 

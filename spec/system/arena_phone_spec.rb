@@ -115,7 +115,7 @@ RSpec.describe "Alpha Arena on a phone", :js do
         expect(page).to have_css("td", text: /PANW\s*Palo Alto Networks Inc.\s*#{paid}/)
         expect(page).to have_css("#transactions td", text: /PANW\s*#{trade}/)
         expect(cut_off).to eq([0, 0, 0])
-        expect(columns_shown).to eq([[3], [3], [4]])
+        expect(columns_shown).to eq([[3], [4], [3]])
       end
 
       it "fits the leaderboard and the finished rounds", :aggregate_failures do

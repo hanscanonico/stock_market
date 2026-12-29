@@ -1,6 +1,10 @@
 <%# locals: (agent_page:) %>
+<% unless agent_page.agent.continuous? %>
+  <h2 class="mt-8"><%= t("arena.agent.round", date: arena_date(agent_page.round.started_on)) %></h2>
+  <p class="text-sm text-muted mb-3"><%= t("arena.agent.round_note") %></p>
+<% end %>
 <div class="arena-stats">
-  <%= render "arena/stat", label: t("arena.agent.current_round"), value: arena_pct(agent_page.current_return),
+  <%= render "arena/stat", label: t("arena.agent.track_record.return"), value: arena_pct(agent_page.current_return),
                            tone: arena_return_class(agent_page.current_return),
                            note: t("arena.agent.since", date: l(agent_page.round.started_on, format: :session)) %>
   <%= render "arena/stat", label: t("arena.benchmark.name"), value: arena_pct(agent_page.benchmark_return),

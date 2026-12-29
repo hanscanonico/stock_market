@@ -1,11 +1,5 @@
-<nav class="arena-tabs" aria-label="<%= t("arena.tabs_label") %>">
-  <span class="arena-tabs-label" aria-hidden="true"><%= t("arena.rounds_of") %></span>
-  <% leaderboard.horizons.each do |horizon| %>
-    <%= link_to t("arena.horizons.#{horizon}"), alpha_arena_path(horizon: horizon),
-                class: "tab-link", aria: { current: ("page" if horizon == leaderboard.selected_horizon) },
-                data: { turbo_frame: "arena_leaderboard" } %>
-  <% end %>
-</nav>
+<%= render "arena/horizon_tabs", selected: leaderboard.selected_horizon, frame: "arena_leaderboard",
+                                 addresses: leaderboard.horizons.index_with { |horizon| alpha_arena_path(horizon: horizon) } %>
 
 <% if leaderboard.ai_chart %>
   <section class="arena-panel">
