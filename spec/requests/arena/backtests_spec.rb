@@ -5,6 +5,9 @@ require "rails_helper"
 RSpec.describe "Arena::Backtests" do
   let(:user) { create(:user) }
 
+  def example_links(param) = response.parsed_body.css("#test_examples a[href*='#{param}=']")
+  def traded = response.parsed_body.at_css("#config_category option[selected]")["value"]
+
   describe "GET /alpha-arena/backtests/new" do
     it "lets a guest write a strategy, in either language and from a search engine" do
       ["/alpha-arena/backtests/new", "/fr/alpha-arena/backtests/new"].each do |path|
@@ -53,18 +56,136 @@ RSpec.describe "Arena::Backtests" do
 
       form = response.parsed_body
       expect(form.css("select[name='config[symbols][]'] option[selected]").pluck("value")).to eq(["NVDA"])
-      expect(form.css(".arena-template").pluck("href")).to all(include("#{CGI.escape('config[symbols][]')}=NVDA"))
-      expect(form.css(".arena-template").pluck("rel")).to all(eq("nofollow"))
-      expect(form.text).to include("This test runs only on Nvidia (NVDA).")
-      expect(form.text).not_to include("See the full result")
+      expect(example_links("template").size).to eq(Arena::RuleTemplate.all.size)
+      expect(example_links("template").pluck("href")).to all(include("#{CGI.escape('config[symbols][]')}=NVDA"))
+      expect(form.css("#test_examples a[href*='backtests/new']").pluck("rel")).to all(eq("nofollow"))
+      expect(main_text).to include("Own Nvidia only while the 50-day average price is above the 200-day average.")
+      expect(main_text).not_to include("See the full result")
     end
 
-    it "joins the chosen assets the French way" do
-      %w[AAA BBB CCC].each { |symbol| create(:stock, symbol: symbol, name: symbol, asset_values_count: 2) }
+    context "with nothing asked for" do
+      before { create(:stock, symbol: "AAPL", name: "Apple Inc.", asset_values_count: 2) }
 
-      get "/fr/alpha-arena/backtests/new", params: { template: "golden_cross", config: { symbols: %w[AAA BBB CCC] } }
+      it "opens on the home page's first test, beside what it gave", :aggregate_failures do
+        create(:arena_backtest, :example, example_key: "dip_in_uptrend", example_symbol: "AAPL")
+        get new_arena_backtest_path
 
-      expect(response.body).to include("Ce test porte seulement sur AAA (AAA), BBB (BBB) et CCC (CCC).")
+        expect(traded).to eq("chosen")
+        expect(main_text).to include("Buy Apple after a sharp drop in a long rise. Sell once the price has bounced back. " \
+                                     "$100,000 became $112,000 from Mar 3, 2025 to Apr 30, 2025. Holding Apple gave $105,000. See the full result")
+        expect(response.parsed_body.css("#test_examples a").pluck("href")).to include(arena_example_path("dip-in-uptrend", "aapl"))
+      end
+
+      it "opens on the same rules over their own list while that test has no result", :aggregate_failures do
+        get new_arena_backtest_path
+
+        expect(traded).to eq("stock")
+        expect(main_text).to include("Buys stocks in a long-term uptrend that have just been sold off")
+      end
+    end
+
+    it "opens on rules for a strategy it doesn't know, or that has no past to test", :aggregate_failures do
+      %w[bogus assistant_picks].each do |key|
+        get new_arena_backtest_path(strategy_key: key)
+
+        expect(response.parsed_body.at_css("h1").text).to eq("Test your own rules")
+        expect(response.parsed_body.at_css("input[name=strategy_key]")["value"]).to eq("custom_rules")
+      end
+    end
+
+    it "shows what an example gave on any stock of the weekly tests, which has no page of its own", :aggregate_failures do
+      create(:stock, symbol: "KO", asset_values_count: 2)
+      create(:arena_stock_result, example_key: "golden_cross", example_symbol: "KO")
+      get new_arena_backtest_path(template: "golden_cross", config: { symbols: ["KO"] })
+
+      expect(main_text).to include("$100,000 became $150,000 from Dec 21, 2016 to Dec 21, 2026. Holding KO gave $200,000.")
+      expect(main_text).not_to include("See the full result")
+    end
+
+    it "shows an example's result on its own list alone, and keeps another list for the next example", :aggregate_failures do
+      create(:arena_backtest, :example, example_key: "golden_cross")
+      get new_arena_backtest_path(template: "golden_cross")
+      expect(main_text).to include("Owns stocks only while their 50-day average", "$100,000 became $112,000")
+      expect(example_links("template").pluck("href").join).not_to include("category")
+
+      { "crypto" => "crypto", "" => "", "stock" => nil }.each do |list, kept|
+        get new_arena_backtest_path(template: "golden_cross", config: { category: list })
+
+        expect(traded).to eq(list)
+        expect(main_text.include?("$100,000 became")).to be(kept.nil?)
+        expect(main_text.include?("Own an asset only while the 50-day average")).to be(!kept.nil?)
+        expect(example_links("template").first["href"][/category%5D=\w*/]).to eq(("category%5D=#{kept}" if kept))
+      end
+    end
+
+    context "with the rules of an example written in the form" do
+      let(:rules) { Arena::RuleTemplate.find("golden_cross").config }
+
+      before { create(:arena_backtest, :example, example_key: "golden_cross") }
+
+      def ask(changes = {})
+        get new_arena_backtest_path(strategy_key: "custom_rules", config: rules.merge(changes)),
+            headers: { "Turbo-Frame" => "test_examples" }
+        [response.parsed_body.at_css("[aria-current]")&.text, response.parsed_body.at_css("[data-announcer-target=news]").text.squish]
+      end
+
+      it "gives what it did, alone in its frame", :aggregate_failures do
+        expect(ask).to match(["Golden cross", start_with("Owns stocks only while their 50-day average").and(include("$100,000 became $112,000"))])
+        expect(response.parsed_body.css("h1, form")).to be_empty
+      end
+
+      it "has no result for other limits or holdings" do
+        [{ "stop_loss" => "10" }, { "top_n" => "9" }, { "rank_by" => "weakest" }].each do |change|
+          expect(ask(change)).to match(["Golden cross", end_with("200-day average. No result yet: run the test to see it.")]), change.to_s
+        end
+      end
+
+      it "is no example any more once a rule changes, and keeps the list for the next one", :aggregate_failures do
+        faster = rules.fetch("buy").sole.merge("period" => "20")
+
+        expect(ask("buy" => [faster], "category" => "crypto")).to eq([nil, "No result yet: run the test to see it."])
+        expect(example_links("template").pluck("href")).to all(include("#{CGI.escape('config[category]')}=crypto"))
+      end
+    end
+
+    it "offers the home page's ideas first, then the example in the form wherever it stands", :aggregate_failures do
+      ideas = ["Buy the dip", "Golden cross", "200-day average", "RSI 30 to 70"]
+      { "golden_cross" => ideas, "supertrend" => [*ideas, "Supertrend"] }.each do |key, names|
+        get new_arena_backtest_path(template: key)
+
+        pills = response.parsed_body.css("#test_examples .category-pill")
+        expect(pills.map(&:text)).to eq(names)
+        expect(pills.select { |pill| pill["aria-current"] }.map(&:text)).to eq([Arena::RuleTemplate.find(key).name])
+        expect(response.parsed_body.css("#test_examples details a").map(&:text)).not_to include(*names)
+      end
+    end
+
+    it "says what each kind of strategy is, in both languages", :aggregate_failures do
+      kinds = { "fixed_mix" => ["Test a mix of your own", "Your mix", "60/40 portfolio"],
+                "rotation" => ["Test a rotation of your own", "Your rotation", nil],
+                "random_monkey" => ["Test “Random Monkey”", "Its settings", "Random Monkey"] }
+      kinds.each do |key, (title, heading, example)|
+        get new_arena_backtest_path(strategy_key: key)
+
+        expect(response.parsed_body.at_css("h1").text).to eq(title)
+        expect(response.parsed_body.at_css(".arena-strategy-group h2").text).to eq(heading)
+        expect(response.parsed_body.at_css("#test_examples [aria-current]")&.text).to eq(example)
+        expect(example_links("template").pluck("href").join).not_to include("config")
+      end
+
+      get "/fr/alpha-arena/backtests/new", params: { strategy_key: "custom_rules" }
+      expect(main_text).to include("Tester vos propres règles", "Partir d'un exemple", "Vos règles", "Sur quels actifs")
+    end
+
+    it "folds the trading costs and the rounds away, unless they are not the usual ones", :aggregate_failures do
+      opened = lambda do |asked|
+        get new_arena_backtest_path(asked)
+        response.parsed_body.at_css("details:has([name=horizon])").key?("open")
+      end
+
+      expect(opened.call({})).to be(false)
+      expect(opened.call(horizon: "week")).to be(true)
+      expect(opened.call(frictionless: "1")).to be(true)
     end
 
     it "falls back to no rounds for a round length the list does not hold" do
@@ -104,6 +225,14 @@ RSpec.describe "Arena::Backtests" do
       fixed = response.parsed_body.at_css("#starts_on")["value"]
       post arena_backtests_path, params: written.merge(starts_on: fixed)
       expect(response).to redirect_to(new_user_registration_path)
+    end
+
+    it "asks for an asset, or a whole list, if none is chosen", :aggregate_failures do
+      post arena_backtests_path, params: written.deep_merge(config: { category: "chosen" })
+
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(response.parsed_body.at_css("[role=alert]").text.squish).to include("Choose at least one asset, or a whole list.")
+      expect(traded).to eq("chosen")
     end
 
     it "refuses a strategy it doesn't know, or none, without an error page" do
@@ -164,10 +293,11 @@ RSpec.describe "Arena::Backtests" do
       expect(user.arena_backtests.last.origin).to eq(origin)
     end
 
-    it "doesn't offer the picks of an assistant, which has no past to test" do
+    it "doesn't offer the picks of an assistant, which has no past to test", :aggregate_failures do
       get new_arena_backtest_path
 
-      expect(response.parsed_body.css("select[name=strategy_key] option").pluck("value")).not_to include("assistant_picks")
+      expect(example_links("strategy_key").pluck("href")).to include(end_with("strategy_key=momentum_5d"))
+      expect(example_links("strategy_key").pluck("href").join).not_to include("assistant_picks")
     end
 
     it "keeps what was just written over the test it started from, once refused", :aggregate_failures do
@@ -177,7 +307,7 @@ RSpec.describe "Arena::Backtests" do
 
       expect(response).to have_http_status(:unprocessable_content)
       form = response.parsed_body.at_css("form[action='#{arena_backtests_path}']")
-      expect(form.at_css("select[name=strategy_key] option[selected]")["value"]).to eq("custom_rules")
+      expect(form.at_css("input[name=strategy_key]")["value"]).to eq("custom_rules")
       expect(form.at_css("input[name=from]")["value"]).to eq(origin.token)
     end
 
@@ -318,7 +448,7 @@ RSpec.describe "Arena::Backtests" do
       expect(response.parsed_body.at("[data-controller=share]")).to be_present
 
       get arena_backtest_path(create(:arena_backtest, user: user))
-      expect(description.call).to start_with("See what $100,000 would have become.")
+      expect(description.call).to start_with("Write buy and sell rules without code, test them on one stock or a whole market")
       expect(response.parsed_body.at("[data-controller=share]")).to be_nil
     end
 
@@ -492,7 +622,7 @@ RSpec.describe "Arena::Backtests" do
 
       expect(response.parsed_body.at_css("input[name=ends_on]")["value"]).to eq("2025-04-30")
       expect(response.parsed_body.at_css("input[name=frictionless]")["checked"]).to be_present
-      expect(response.parsed_body.css(".arena-template")).to be_empty
+      expect(response.parsed_body.at_css("#test_examples, form[data-controller]")).to be_nil
     end
 
     it "names the chosen assets that can't be traded any more" do
@@ -511,7 +641,7 @@ RSpec.describe "Arena::Backtests" do
 
       form = response.parsed_body.at_css("form[action='#{arena_backtests_path}']")
       expect(form.at_css("input[name=from]")["value"]).to eq(backtest.token)
-      expect(form.at_css("select[name=strategy_key] option[selected]")["value"]).to eq("momentum_5d")
+      expect(form.at_css("input[name=strategy_key]")["value"]).to eq("momentum_5d")
       expect(form.at_css("#config_momentum_5d_top_n")["value"]).to eq("2")
       expect(form.at_css("select[name=horizon] option[selected]")["value"]).to eq("week")
       expect(%w[starts_on ends_on].map { |name| form.at_css("input[name=#{name}]")["value"] }).to eq(%w[2025-03-03 2025-03-28])

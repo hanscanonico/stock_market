@@ -1,13 +1,15 @@
 <% set_seo(title: t("seo.alpha_arena.backtest_title"), description: t("seo.alpha_arena.backtest_description"), canonical: new_arena_backtest_url) %>
+<% title, intro = arena_form_heading(@form) %>
 
-<div class="container-narrow mt-6 arena-lab">
+<div class="container-narrow mt-6 arena-lab" data-controller="announcer">
+  <p class="visually-hidden" role="status" data-announcer-target="status"></p>
   <% if user_signed_in? %>
     <%= link_to t("arena.backtests.back"), arena_backtests_path, class: "back-link" %>
   <% else %>
     <%= link_to t("arena.examples.back"), arena_examples_path, class: "back-link" %>
   <% end %>
-  <h1><%= t("arena.backtests.new.title") %></h1>
-  <p class="text-muted mb-6"><%= t("arena.backtests.new.intro") %></p>
+  <h1><%= title %></h1>
+  <p class="text-muted mb-6"><%= intro %></p>
 
   <%= render "shared/form_errors", messages: @form.errors %>
   <% if @form.upgrade_for_more? %>
@@ -16,51 +18,63 @@
     </div>
   <% end %>
 
-  <% if @form.origin %>
-    <p class="alert alert-info mb-4">
-      <%= t("arena.comparison.form_note_html", test: link_to(t("arena.comparison.your_start"), arena_backtest_path(@form.origin))) %>
-    </p>
-  <% else %>
-    <%= render "arena/backtests/templates", form: @form %>
-  <% end %>
-
-  <% if @form.lost_symbols.any? %>
-    <p class="alert alert-warning mb-4"><%= t("arena.comparison.lost_assets", symbols: @form.lost_symbols.to_sentence) %></p>
-  <% end %>
-
-  <%= form_with url: run_arena_backtest_path, method: :post, data: { controller: "arena-agent-form" } do |f| %>
-    <%= hidden_field_tag :from, @form.origin.token, id: nil if @form.origin %>
-    <%= render "arena/agents/strategy_fields", f: f, form: @form.strategy_fields %>
-
-    <div class="form-fields on-one-line mb-2">
-      <div>
-        <%= f.label :starts_on, t("arena.backtests.form.starts_on"), class: "form-label" %>
-        <%= f.date_field :starts_on, value: @form.starts_on, max: @form.latest, class: "form-input", required: true %>
-      </div>
-      <div>
-        <%= f.label :ends_on, t("arena.backtests.form.ends_on"), class: "form-label" %>
-        <%= f.date_field :ends_on, value: @form.ends_on, max: @form.latest, class: "form-input" %>
-      </div>
-      <div class="fits-choices">
-        <%= f.label :horizon, t("arena.backtests.form.horizon"), class: "form-label" %>
-        <%= f.select :horizon, @form.horizon_options, { selected: @form.selected_horizon },
-                     class: "form-select", aria: { describedby: "horizon_hint" } %>
-      </div>
-    </div>
-    <p id="horizon_hint" class="text-xs text-muted mb-4"><%= t("arena.backtests.form.horizon_hint") %></p>
-
-    <%= render "arena/agents/frictionless", form: @form %>
-
-    <p class="text-xs text-muted mb-4"><%= arena_backtest_caveats.join(" ") %></p>
-
-    <div class="form-fields on-one-line">
-      <%= f.submit t("arena.backtests.form.submit"), class: "btn btn-primary" %>
-    </div>
-    <% unless user_signed_in? %>
-      <p class="text-sm text-muted mt-2">
-        <%= t("arena.backtests.new.account_note", count: @form.free_daily_limit) %>
-        <%= paywall_link_to t("arena.backtests.new.see_plans") %>
+  <%= form_with url: run_arena_backtest_path, method: :post, data: arena_form_data(@form) do |f| %>
+    <%= hidden_field_tag :strategy_key, @form.selected_strategy_key, id: nil %>
+    <% if @form.origin %>
+      <%= hidden_field_tag :from, @form.origin.token, id: nil %>
+      <p class="alert alert-info mb-4">
+        <%= t("arena.comparison.form_note_html", test: link_to(t("arena.comparison.your_start"), arena_backtest_path(@form.origin))) %>
       </p>
+    <% else %>
+      <%= render "arena/backtests/examples", form: @form %>
     <% end %>
+
+    <% if @form.lost_symbols.any? %>
+      <p class="alert alert-warning mb-4"><%= t("arena.comparison.lost_assets", symbols: @form.lost_symbols.to_sentence) %></p>
+    <% end %>
+
+    <div class="arena-strategy-group">
+      <h2 class="mt-0 mb-4"><%= t("arena.backtests.new.yours.#{@form.kind}") %></h2>
+      <%= render "arena/agents/strategy_group", form: @form.strategy_fields, group: @form.strategy_group %>
+
+      <div class="arena-form-part">
+        <h3 class="m-0"><%= t("arena.backtests.form.dates") %></h3>
+        <div class="form-fields on-one-line mt-3">
+          <div>
+            <%= f.label :starts_on, t("arena.backtests.form.starts_on"), class: "form-label" %>
+            <%= f.date_field :starts_on, value: @form.starts_on, max: @form.latest, class: "form-input", required: true %>
+          </div>
+          <div>
+            <%= f.label :ends_on, t("arena.backtests.form.ends_on"), class: "form-label" %>
+            <%= f.date_field :ends_on, value: @form.ends_on, max: @form.latest, class: "form-input" %>
+          </div>
+        </div>
+        <%= tag.details class: "arena-more", open: @form.unusual_run? do %>
+          <summary><%= t("arena.backtests.form.more") %></summary>
+          <%= render "arena/agents/frictionless", form: @form %>
+          <div class="form-fields on-one-line">
+            <div class="fits-choices">
+              <%= f.label :horizon, t("arena.backtests.form.horizon"), class: "form-label" %>
+              <%= f.select :horizon, @form.horizon_options, { selected: @form.selected_horizon },
+                           class: "form-select", aria: { describedby: "horizon_hint" } %>
+            </div>
+          </div>
+          <p id="horizon_hint" class="text-xs text-muted mt-1 mb-0"><%= t("arena.backtests.form.horizon_hint") %></p>
+        <% end %>
+      </div>
+
+      <div class="arena-form-part">
+        <div class="form-fields on-one-line">
+          <%= f.submit t("arena.backtests.form.submit"), class: "btn btn-primary" %>
+        </div>
+        <% unless user_signed_in? %>
+          <p class="text-sm text-muted mt-3 mb-0">
+            <%= t("arena.backtests.new.account_note", count: @form.free_daily_limit) %>
+            <%= paywall_link_to t("arena.backtests.new.see_plans") %>
+          </p>
+        <% end %>
+      </div>
+    </div>
   <% end %>
+  <p class="text-xs text-muted mt-4 mb-6"><%= arena_backtest_caveats.join(" ") %></p>
 </div>

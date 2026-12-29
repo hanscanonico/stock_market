@@ -40,8 +40,8 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_current_path("/alpha-arena/examples/golden-cross")
 
     click_link "Change its rules"
-    expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
-    expect(page).to have_text("Golden cross: $100,000 became $112,000 from Mar 3, 2025 to Apr 30, 2025. Holding the S&P 500 (SPY) gave $105,000.")
+    expect(page).to have_css(".category-pill[aria-current]", text: "Golden cross")
+    expect(page).to have_text("$100,000 became $112,000 from Mar 3, 2025 to Apr 30, 2025. Holding the S&P 500 (SPY) gave $105,000.")
     expect(page).to have_link("See the full result", href: "/alpha-arena/examples/golden-cross")
   end
 
@@ -58,7 +58,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css("h1", text: "Do popular trading strategies beat the market?")
 
     click_link "Write your own rules"
-    expect(page).to have_css("h1", text: "Backtest a strategy")
+    expect(page).to have_css("h1", text: "Test your own rules")
   end
 
   it "leads from the tests to what a stop-loss did to them, then to a form with one", :aggregate_failures do
@@ -74,8 +74,9 @@ RSpec.describe "Alpha Arena — tested strategies" do
 
     click_link "Test a stop-loss"
     expect(page).to have_field("Sell once it has lost (%)", with: "10")
-    expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
+    expect(page).to have_css(".category-pill[aria-current]", text: "Golden cross")
     expect(page).to have_no_text("See the full result") # that one has no stop-loss
+    find("summary", text: "More examples").click
     click_link "Breakout"
     expect(page).to have_field("Sell once it has lost (%)", with: "10")
   end
@@ -90,7 +91,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css("tbody tr", text: /RSI, buy level 30\s+RSI 30 to 70\s+-50.00%\s+with 24/)
 
     click_link "Test other settings"
-    expect(page).to have_css(".arena-template[aria-current]", text: "RSI 30 to 70")
+    expect(page).to have_css(".category-pill[aria-current]", text: "RSI 30 to 70")
   end
 
   it "compares the same rules on one asset at a time, then opens one", :aggregate_failures do
@@ -140,7 +141,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css(".arena-chart canvas[style*='display: block']")
 
     click_link "Change its rules"
-    expect(page).to have_css(".arena-template[aria-current]", text: "Golden cross")
+    expect(page).to have_css(".category-pill[aria-current]", text: "Golden cross")
     expect(page).to have_css("option[value='SPY'][selected]", visible: :all)
   end
 
@@ -212,6 +213,7 @@ RSpec.describe "Alpha Arena — tested strategies" do
     expect(page).to have_css("meta[name=robots][content*=noindex]", visible: :all)
 
     visit new_arena_backtest_path
-    expect(page).to have_css(".arena-template", count: Arena::RuleTemplate.all.size).and have_no_link("See the full result")
+    expect(page).to have_css("#test_examples a[href*='template=']", count: Arena::RuleTemplate.all.size, visible: :all)
+    expect(page).to have_select("What to trade", selected: "Stocks").and have_no_link("See the full result")
   end
 end

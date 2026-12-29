@@ -21,6 +21,7 @@ RSpec.describe "Alpha Arena — backtests" do
   def run_backtest
     visit new_arena_backtest_path(strategy_key: "momentum_5d")
     fill_in "config_momentum_5d_top_n", with: "2"
+    find("summary", text: "Trading costs and rounds").click
     select I18n.t("arena.horizons.week"), from: I18n.t("arena.backtests.form.horizon")
     pick_window
     click_button I18n.t("arena.backtests.form.submit")
@@ -103,14 +104,15 @@ RSpec.describe "Alpha Arena — backtests" do
     open_browser
     visit instrument_path("S1")
     click_link "Test a strategy on it"
-    expect(page).to have_text("This test runs only on").and have_css(".ts-control .item", text: "S1 (")
+    expect(page).to have_text("Own S1 only while the price is above the average of the last 200 trading days.")
+      .and have_css(".ts-control .item", text: "S1 (")
 
     # Before the picker, which takes the focus back 0.3 s after its last letter, and with it the keys typed elsewhere.
     fill_in "config[buy][0][compare_period]", with: "20"
     pick_window(Date.new(2025, 2, 3))
 
     picker = find_by_id("config_symbols-ts-control")
-    expect(picker["aria-describedby"]).to eq(find("p", text: "Choose up to 10").native.dom_attribute("id"))
+    expect(picker["aria-describedby"]).to eq(find("p", text: "Up to 10 stocks").native.dom_attribute("id"))
     picker.send_keys("S2")
     find(".ts-dropdown .option", text: "S2 (").click
     expect(page).to have_css(".ts-control .item", count: 2)
@@ -220,7 +222,7 @@ RSpec.describe "Alpha Arena — backtests" do
     visit alpha_arena_agent_path(agent.slug)
     click_link I18n.t("arena.agent.backtest")
 
-    expect(page).to have_select(I18n.t("arena.agents.form.strategy"), selected: "Dog Catcher")
+    expect(page).to have_css("h1", text: "Test “Dog Catcher”")
     expect(page).to have_select(I18n.t("arena.backtests.form.horizon"), selected: I18n.t("arena.horizons.month"))
     expect(page).to have_field("config_dog_of_week_lookback", with: "7")
   end
@@ -286,7 +288,7 @@ RSpec.describe "Alpha Arena — backtests" do
         choose_option("alerts.form.indicator", I18n.t("assets.show.rsi.title"))
         control("alerts.form.period").set(112)
       end
-      find("details[open] > summary").click
+      find("summary", text: I18n.t("arena.rulebook.form.another_buy")).click
       expect(page).to have_no_css("[aria-label='Buy rule 3']")
       click_button I18n.t("arena.backtests.form.submit")
 
@@ -319,9 +321,11 @@ RSpec.describe "Alpha Arena — backtests" do
 
     it "starts from an example" do
       visit new_arena_backtest_path
+      expect(page).to have_no_link("Crypto trend")
+      find("summary", text: "More examples").click
       click_link "Crypto trend"
 
-      expect(page).to have_css(".arena-template[aria-current]", text: "Crypto trend")
+      expect(page).to have_css(".category-pill[aria-current]", text: "Crypto trend")
       within(row(:buy)) do
         expect(control("alerts.form.indicator").value).to eq("price")
         expect(control("alerts.form.compare_indicator").value).to eq("ema")
@@ -344,17 +348,14 @@ RSpec.describe "Alpha Arena — backtests" do
     end
   end
 
-  context "with JavaScript" do
-    it "shows only the chosen strategy's settings" do
-      driven_by(:selenium_chrome_headless)
-      login_as(user, scope: :user)
+  it "tests one of the Arena's agents with other settings, those of that one alone", :aggregate_failures do
+    visit new_arena_backtest_path
+    find("summary", text: "More examples").click
+    click_link "Mean Reverter"
 
-      visit new_arena_backtest_path
-      select "Mean Reverter", from: I18n.t("arena.agents.form.strategy")
-
-      expect(page).to have_field("config_oversold_rsi_max_rsi")
-      expect(page).to have_no_field("config_momentum_5d_lookback")
-    end
+    expect(page).to have_css("h1", text: "Test “Mean Reverter”").and have_text("Buys the most oversold assets")
+    expect(page).to have_field("config_oversold_rsi_max_rsi").and have_no_field("config_momentum_5d_lookback")
+    expect(page).to have_no_text("What to trade")
   end
 
   describe "the rules in French, whose names are the longest", :js do

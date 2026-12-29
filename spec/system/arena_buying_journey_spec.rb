@@ -21,7 +21,7 @@ RSpec.describe "A stranger buying Pro through the Alpha Arena" do
   def write_strategy
     visit alpha_arena_path
     click_link I18n.t("arena.cta.try"), match: :first
-    expect(page).to have_text("includes 10 backtests a day")
+    expect(page).to have_text("10 tests a day, no card")
     find("[name='config[buy][1][threshold]']").set(41)
     fill_in I18n.t("arena.backtests.form.starts_on"), with: Date.new(2025, 2, 24)
     fill_in I18n.t("arena.backtests.form.ends_on"), with: Date.new(2025, 3, 28)

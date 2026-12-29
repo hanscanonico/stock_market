@@ -48,12 +48,13 @@ RSpec.describe Arena::AgentForm do
 
     it "opens a new agent on the first example, its rules filled in" do
       form = described_class.build
+      shown, others = form.rule_rows(:buy)
 
       aggregate_failures do
         expect(form.selected_strategy_key).to eq("custom_rules")
         expect(form.template).to eq(Arena::RuleTemplate.default)
-        expect(form.rule_rows(:buy).map(&:indicator_kind)).to eq(["price", "rsi", nil])
-        expect(form.rule_rows(:buy).first).to have_attributes(compare_kind: "sma", compare_period: 200)
+        expect([shown, others].map { |rows| rows.map(&:indicator_kind) }).to eq([%w[price rsi], [nil]])
+        expect(shown.first).to have_attributes(compare_kind: "sma", compare_period: 200)
       end
     end
 
@@ -69,7 +70,16 @@ RSpec.describe Arena::AgentForm do
       form = described_class.build(params: { strategy_key: "custom_rules", config: { "buy" => { "0" => rule }, "sell" => {} } })
 
       expect(form.template).to be_nil
-      expect(form.rule_rows(:buy).first).to have_attributes(indicator_kind: "price", compare_kind: "sma", compare_period: 50)
+      expect(form.rule_rows(:buy).first).to contain_exactly(
+        have_attributes(indicator_kind: "price", compare_kind: "sma", compare_period: 50)
+      )
+    end
+
+    it "shows a first row to buy, but none to sell, for rules without any", :aggregate_failures do
+      form = described_class.build(params: { strategy_key: "custom_rules", config: { "buy" => {} } })
+
+      expect(form.rule_rows(:buy).map(&:size)).to eq([1, 2])
+      expect(form.rule_rows(:sell).map(&:size)).to eq([0, 2])
     end
   end
 

@@ -1,0 +1,31 @@
+<%# locals: (form:) %>
+<%= turbo_frame_tag Arena::FormExamples::FRAME, target: "_top", class: "arena-examples", data: {
+      form_preview_target: "frame", action: "turbo:frame-missing->form-preview#clear turbo:fetch-request-error->form-preview#clear"
+    } do %>
+  <h2><%= t("arena.backtests.new.templates") %></h2>
+  <div class="choice-card-choices">
+    <ul role="list">
+      <% form.examples.shown.each do |example| %>
+        <li><%= arena_example_link(example, class: class_names("category-pill", "category-pill-active": example.chosen),
+                                            aria: { current: ("true" if example.chosen) }) %></li>
+      <% end %>
+    </ul>
+  </div>
+  <div class="mt-4" data-announcer-target="news">
+    <% if (rule = arena_form_rule(form)) %>
+      <p class="mt-0 mb-2"><%= rule %></p>
+    <% end %>
+    <p class="text-sm m-0"><%= arena_form_result(form) %></p>
+  </div>
+  <% if form.template %>
+    <p class="text-sm mt-2 mb-0"><%= t("arena.examples.guide") %> <%= link_to form.template.article.headline, article_path(form.template.article.slug) %></p>
+  <% end %>
+  <details class="arena-more">
+    <summary><%= t("arena.backtests.new.more") %></summary>
+    <% form.examples.others.each do |kind, examples| %>
+      <p class="text-sm mt-0 mb-3">
+        <strong><%= t("arena.backtests.new.kinds.#{kind}") %></strong><%= t("arena.colon") %><%= safe_join(examples.map { |example| arena_example_link(example) }, " · ") %>
+      </p>
+    <% end %>
+  </details>
+<% end %>

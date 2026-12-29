@@ -45,7 +45,6 @@ RSpec.describe "A contrast theme of the system", :js do
       "a category" => '<button class="category-pill category-pill-active">Stocks</button>',
       "a tab" => '<a href="#" class="tab-link" aria-current="page">Results</a>',
       "a page of a list" => '<a href="#" class="pager-number" aria-current="page">2</a>',
-      "a ready strategy" => '<a href="#" class="arena-template" aria-current="true"><b>Dip</b></a>',
       "a search result" => '<a href="#" class="quick-search-option" aria-selected="true"><b>AAPL</b></a>',
       "an indicator" => '<label class="indicator-chip"><input type="checkbox" checked><span class="indicator-chip-face">RSI</span></label>',
       "a line of a picker" => '<div class="ts-wrapper"><div class="ts-dropdown"><a href="#" class="option active"><b>QQQ</b></a></div></div>'

@@ -1,7 +1,7 @@
 <%= render "shared/form_errors", messages: form.agent.errors.full_messages %>
 
 <%= form_with url: arena_agents_path, method: :post,
-              data: { controller: "arena-agent-form" } do |f| %>
+              data: { controller: "arena-agent-form option-fields" } do |f| %>
 
   <div class="form-fields on-one-line mb-4">
     <div class="is-wide">

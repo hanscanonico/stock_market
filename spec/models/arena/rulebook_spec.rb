@@ -94,6 +94,11 @@ RSpec.describe Arena::Rulebook do
       expect(book.to_config).not_to include("category")
     end
 
+    it "asks for one once the form says that they are to be chosen", :aggregate_failures do
+      expect(errors_for("category" => "chosen", "buy" => [oversold])).to eq(["Choose at least one asset, or a whole list."])
+      expect(errors_for("category" => "chosen", "symbols" => ["MSFT"], "buy" => [oversold])).to be_empty
+    end
+
     it "follows a symbol to its successor" do
       stub_const("SymbolsNames::Successors::SYMBOLS", { "OLD" => "NVDA" })
 
@@ -203,6 +208,14 @@ RSpec.describe Arena::Rulebook do
     templates.each do |key, template|
       it "offers a valid rulebook for #{key}" do
         expect(Arena::Rulebook.build(template.config).tap(&:validate).errors.full_messages).to be_empty
+      end
+
+      it "knows #{key} by its rules, which hold no period that the form wouldn't send", :aggregate_failures do
+        series = template.rulebook.rules.flat_map(&:indicator_specs)
+        without = series.reject { |spec| IndicatorConfig::REGISTRY[spec.kind.to_sym]&.takes_period? }
+
+        expect(described_class.with_rules_of(template.rulebook)).to eq(template)
+        expect(without.map(&:period)).to all(be_nil)
       end
 
       it "points #{key} to a guide" do

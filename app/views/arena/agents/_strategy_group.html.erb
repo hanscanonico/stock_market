@@ -1,0 +1,9 @@
+<%# locals: (form:, group:) %>
+<% if group[:recipe_fields] %>
+  <%= render group[:recipe_fields], form: form, group: group %>
+<% else %>
+  <% if group[:takes_picks] %>
+    <p class="mt-0"><%= t("arena.picks.form_html", link: link_to(t("arena.picks.how"), ai_assistants_path)) %></p>
+  <% end %>
+  <div class="form-fields on-one-line items-end"><%= render "arena/agents/params", group: group %></div>
+<% end %>

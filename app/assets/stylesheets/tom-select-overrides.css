@@ -76,6 +76,12 @@ body .ts-wrapper.single.dropdown-active .ts-control {
   box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
+/* As high as the other fields while its choices fit on one line. */
+.ts-wrapper.multi .ts-control {
+  align-items: center;
+  min-height: var(--input-height);
+}
+
 .ts-wrapper.multi .ts-control > .item {
   background: var(--paper-warm);
   border-radius: var(--radius-default);

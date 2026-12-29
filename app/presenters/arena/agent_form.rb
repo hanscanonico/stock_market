@@ -33,11 +33,18 @@ module Arena
       @template = RuleTemplate.find(@params[:template].to_s) || (RuleTemplate.default if from_scratch)
     end
 
-    # As many rows as a rulebook may have on each side, the unused ones empty.
+    # As many rows as a rulebook may have on each side, the unused ones empty: those to show at once, and the others. It
+    # can do without a sell rule.
     def rule_rows(side)
-      slots = side == :buy ? Rulebook::BUY_SLOTS : Rulebook::SELL_SLOTS
-      Array.new(slots) { |index| rulebook.public_send(side)[index]&.displayed || Rule.new }
+      written = rulebook.public_send(side)
+      slots, least = side == :buy ? [Rulebook::BUY_SLOTS, 1] : [Rulebook::SELL_SLOTS, 0]
+      rows = Array.new(slots) { |index| written[index]&.displayed || Rule.new }
+      shown = [written.size, least].max
+      [rows.first(shown), rows.drop(shown)]
     end
+
+    # The chosen option of the menu of lists, where an empty one stands for everything.
+    def traded = rulebook.symbols.any? ? Rulebook::CHOSEN : rulebook.category.to_s
 
     def rulebook
       @rulebook ||= Rulebook.build(rules_config)
@@ -91,11 +98,11 @@ module Arena
 
     def selected_config = config_for(selected_strategy_key)
 
-    def strategy_groups
-      @strategies.map do |key, entry|
-        { key: key.to_s, params: params_for(key.to_s), recipe_fields: RECIPE_FIELDS[entry.recipe],
-          takes_picks: entry.takes_picks }
-      end
+    def strategy_groups = @strategies.keys.map { |key| strategy_group(key.to_s) }
+
+    def strategy_group(key)
+      entry = StrategyRegistry.fetch(key)
+      { key: key, params: params_for(key), recipe_fields: RECIPE_FIELDS[entry.recipe], takes_picks: entry.takes_picks }
     end
 
     def public_selected?
@@ -129,7 +136,7 @@ module Arena
     def rules_config
       return submitted_config if template.nil? && submitted_config.key?(:buy)
 
-      (template || RuleTemplate.default).config.merge(submitted_config.slice(:symbols, *Rulebook::LIMITS.keys))
+      (template || RuleTemplate.default).config.merge(submitted_config.slice(:category, :symbols, *Rulebook::LIMITS.keys))
     end
   end
 end

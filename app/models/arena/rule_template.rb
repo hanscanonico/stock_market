@@ -21,6 +21,11 @@ module Arena
       all.find { |template| template.key == key }
     end
 
+    # The one that buys and sells by the rules of +rulebook+, whatever each trades.
+    def self.with_rules_of(rulebook)
+      all.find { |template| template.rulebook.same_rules?(rulebook) }
+    end
+
     def self.explained_by(article)
       all.select { |template| template.guide == article.id }
     end
@@ -30,10 +35,9 @@ module Arena
     def rule_on(asset) = I18n.t("arena.rule_templates.#{key}.rule", asset: asset)
     def slug = key.dasherize
     def article = Article.find(guide)
+    def rulebook = Rulebook.build(config)
 
-    # Its stored result, without the long series.
-    def example(symbol: nil)
-      Backtest.status_succeeded.without_series.find_by(example_key: key, example_symbol: symbol)
-    end
+    # Its stored result on its own list, without the long series.
+    def example = Example.new(template: self).result_without_series
   end
 end

@@ -9,6 +9,7 @@ module Arena
     BUY_SLOTS = 3
     SELL_SLOTS = 2
     CATEGORIES = UniverseService::TRADEABLE_CATEGORIES
+    CHOSEN = "chosen" # what a form sends for a category when +symbols+ are to be traded
     RANKINGS = %w[strongest weakest].freeze
     # In percent: of the price paid, or of the highest close since then for the trailing stop.
     LIMITS = { stop_loss: 1..90, take_profit: 1..1000, trailing_stop: 1..90 }.freeze
@@ -16,10 +17,11 @@ module Arena
 
     attr_reader :category, :symbols, :rank_by, :buy, :sell, *LIMITS.keys
 
-    validates :category, inclusion: { in: CATEGORIES }, allow_nil: true
+    validates :category, inclusion: { in: CATEGORIES }, allow_nil: true, unless: :assets_missing?
     validates :rank_by, inclusion: { in: RANKINGS }
     validates :buy, length: { maximum: BUY_SLOTS }
     validates :sell, length: { maximum: SELL_SLOTS }
+    validate :trades_something
     validate :buys_something
     validate :rules_are_valid
     validate :crossing_has_a_sell_rule
@@ -78,6 +80,8 @@ module Arena
       @rules ||= buy + sell
     end
 
+    def same_rules?(other) = [self, other].map { it.to_config.slice("buy", "sell") }.uniq.one?
+
     # Whether +bar+, that of a day in progress, holds what the rules read.
     def readable_from?(bar) = rules.all? { |rule| rule.readable_from?(bar) }
 
@@ -112,6 +116,12 @@ module Arena
 
     def starts_apart?(exit, entry)
       exit.excludes?(entry) || (exit.crosses? && entry.crosses?)
+    end
+
+    def assets_missing? = category == CHOSEN
+
+    def trades_something
+      errors.add(:base, :no_asset) if assets_missing?
     end
 
     def buys_something

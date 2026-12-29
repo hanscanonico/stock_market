@@ -21,8 +21,6 @@ en:
       part: "%{percent}%\_%{kind}"
       holds: "It holds %{parts}."
       others: "Other classic portfolios"
-      see_all: "All the classic portfolios"
-      start_from: "Or from a classic portfolio:"
       offer:
         heading: "Test a mix of your own"
         own: "Choose the assets and how much of the money each one gets, and see what it would have made."

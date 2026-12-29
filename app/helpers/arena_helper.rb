@@ -40,7 +40,7 @@ module ArenaHelper
   end
 
   def arena_category_options
-    [[t("arena.rulebook.form.any_category"), ""]] +
+    [[t("arena.rulebook.form.chosen_assets"), Arena::Rulebook::CHOSEN], [t("arena.rulebook.form.any_category"), ""]] +
       Arena::Rulebook::CATEGORIES.map { |category| [category_display_name(category), category] }
   end
 

@@ -132,6 +132,25 @@
   padding-top: var(--space-3);
 }
 
+.arena-examples {
+  display: block;
+  margin-bottom: var(--space-6);
+}
+
+/* One part of a strategy after the other in its card. */
+.arena-form-part:not(:first-child) {
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--border-width-1) solid var(--line);
+}
+
+.form-fields.on-one-line > .arena-picked {
+  flex: 1 1 20rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
 .arena-rule {
   display: flex;
   flex-wrap: wrap;
@@ -239,6 +258,7 @@
   flex: 1 1 14rem;
 }
 
+.arena-more,
 .arena-rule-more {
   margin-top: var(--space-3);
 }
@@ -247,6 +267,7 @@
   display: none;
 }
 
+.arena-more > summary,
 .arena-rule-more > summary,
 .arena-picks > summary {
   width: fit-content;
@@ -255,6 +276,7 @@
   cursor: pointer;
 }
 
+.arena-more[open] > summary,
 .arena-rule-more[open] > summary,
 .arena-picks[open] > summary {
   margin-bottom: var(--space-2);
@@ -281,39 +303,6 @@
 .arena-rulebook {
   margin: var(--space-3) 0;
   padding-left: var(--space-5);
-}
-
-.arena-templates {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: var(--space-3);
-}
-
-.arena-template {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-4);
-  background: var(--paper-soft);
-  border: var(--border-width-1) solid var(--line);
-  border-radius: var(--card-border-radius);
-  color: var(--ink);
-  text-decoration: none;
-}
-
-@media (max-width: 48em) {
-  .arena-templates {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 19em) {
-  .arena-templates { grid-template-columns: 1fr; }
-}
-
-.arena-template:hover,
-.arena-template[aria-current] {
-  border-color: var(--accent);
 }
 
 .arena-answers {

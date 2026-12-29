@@ -21,8 +21,6 @@ en:
       holds: "%{parts}."
       funds: "Its funds:"
       others: "Other rotations"
-      see_all: "All the rotation strategies"
-      start_from: "Or from a well-known rotation:"
       makeup:
         best:
           one: "The best of %{total} over %{months}"

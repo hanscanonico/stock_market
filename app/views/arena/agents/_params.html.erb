@@ -1,0 +1,8 @@
+<%# locals: (group:) %>
+<% group[:params].each do |param| %>
+  <div>
+    <%= label_tag "config_#{group[:key]}_#{param[:key]}", t("arena.agents.form.param_labels.#{param[:key]}"), class: "form-label" %>
+    <%= number_field_tag "config[#{param[:key]}]", param[:value], id: "config_#{group[:key]}_#{param[:key]}",
+                                                                  in: param[:min]..param[:max], step: 1, class: "form-input" %>
+  </div>
+<% end %>

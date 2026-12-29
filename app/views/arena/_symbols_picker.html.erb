@@ -1,12 +1,8 @@
-<%# locals: (id:, label:, hint:, assets:, chosen:) %>
-<div class="form-fields">
-  <div>
-    <%= label_tag id, label, class: "form-label" %>
-    <%= select_tag "config[symbols]", options_for_select(asset_picker_options(assets), chosen),
-                   id: id, class: "form-select", multiple: true, include_hidden: false, aria: { describedby: "#{id}_hint" },
-                   data: asset_picker_data(tom_select_options_url_value: arena_assets_path(format: :json),
-                                           tom_select_max_items_value: Arena::Recipe::MAX_SYMBOLS,
-                                           tom_select_remove_label_value: t("arena.rulebook.form.remove_symbol")) %>
-  </div>
-</div>
-<p id="<%= id %>_hint" class="text-xs text-muted mt-1 mb-4"><%= hint %></p>
+<%# locals: (id:, label:, hint:, assets:, chosen:, label_class: "form-label", required: false) %>
+<%= label_tag id, label, class: label_class %>
+<%= select_tag "config[symbols]", options_for_select(asset_picker_options(assets), chosen),
+               id: id, class: "form-select", multiple: true, include_hidden: false, required: required, aria: { describedby: "#{id}_hint" },
+               data: asset_picker_data(tom_select_options_url_value: arena_assets_path(format: :json),
+                                       tom_select_max_items_value: Arena::Recipe::MAX_SYMBOLS,
+                                       tom_select_remove_label_value: t("arena.rulebook.form.remove_symbol")) %>
+<p id="<%= id %>_hint" class="text-xs text-muted mt-1 mb-0"><%= hint %></p>

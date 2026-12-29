@@ -65,11 +65,9 @@ crypto_trend:
     compare_period: 50
     compare_output: value
   - indicator_kind: macd
-    period: 26
     output: macd
     comparator: is_above
     compare_kind: macd
-    compare_period: 26
     compare_output: signal
 rsi_30_70:
   guide: rsi-indicator
@@ -154,19 +152,15 @@ macd_crossover:
   top_n: 10
   buy:
   - indicator_kind: macd
-    period: 26
     output: macd
     comparator: crosses_above
     compare_kind: macd
-    compare_period: 26
     compare_output: signal
   sell:
   - indicator_kind: macd
-    period: 26
     output: macd
     comparator: is_below
     compare_kind: macd
-    compare_period: 26
     compare_output: signal
 200_day_average:
   guide: moving-averages-sma-vs-ema

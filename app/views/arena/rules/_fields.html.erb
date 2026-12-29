@@ -1,40 +1,54 @@
-<%# locals: (form:) %>
-<div class="form-fields on-one-line mb-4">
-  <div class="fits-choices">
-    <%= label_tag "config_category", t("arena.rulebook.form.category"), class: "form-label" %>
-    <%= select_tag "config[category]",
-                   options_for_select(arena_category_options, form.rulebook.category),
-                   id: "config_category", class: "form-select" %>
-  </div>
-  <div class="fits-choices">
-    <%= label_tag "config_rank_by", t("arena.rulebook.form.rank_by"), class: "form-label" %>
-    <%= select_tag "config[rank_by]",
-                   options_for_select(arena_ranking_options, form.rulebook.rank_by),
-                   id: "config_rank_by", class: "form-select" %>
-  </div>
-</div>
+<%# locals: (form:, group:) %>
 <%= picker_library_preload_tag %>
-<%= render "arena/symbols_picker", id: "config_symbols", label: t("arena.rulebook.form.symbols"),
-                                   hint: t("arena.rulebook.form.symbols_hint", count: Arena::Rulebook::MAX_SYMBOLS),
-                                   assets: form.chosen_assets, chosen: form.rulebook.symbols %>
-
 <%# Shared by every row's indicator-alert controller. %>
 <div data-registry="<%= alert_registry_json(Arena::Rule.configs) %>">
-  <%= render "arena/rules/side", form: form, side: :buy %>
-  <%= render "arena/rules/side", form: form, side: :sell %>
-</div>
-<%= tag.details class: "arena-rule-more mb-5", open: form.rulebook.limits.any?,
-                data: { controller: "open-on-invalid", action: "invalid->open-on-invalid#open:capture" } do %>
-  <summary><%= t("arena.rulebook.form.add_limits") %></summary>
-  <p id="config_limits_hint" class="text-sm text-muted mb-3"><%= t("arena.rulebook.form.limits_hint") %></p>
-  <div class="form-fields on-one-line items-end">
-    <% Arena::Rulebook::LIMITS.each do |limit, range| %>
-      <div>
-        <%= label_tag "config_#{limit}", t("arena.rulebook.form.#{limit}"), class: "form-label" %>
-        <%= number_field_tag "config[#{limit}]", arena_plain_number(form.rulebook.public_send(limit)),
-                             id: "config_#{limit}", in: range, step: "any", class: "form-input",
-                             aria: { describedby: "config_limits_hint" } %>
+  <div class="arena-form-part" data-controller="option-fields">
+    <h3 class="m-0"><%= label_tag "config_category", t("arena.rulebook.form.category") %></h3>
+    <div class="form-fields on-one-line mt-3">
+      <div class="fits-choices">
+        <%= select_tag "config[category]", options_for_select(arena_category_options, form.traded),
+                       id: "config_category", class: "form-select",
+                       data: { option_fields_target: "menu", action: "option-fields#show" } %>
+      </div>
+      <%= tag.fieldset class: "arena-picked", hidden: form.rulebook.symbols.empty?, disabled: form.rulebook.symbols.empty?,
+                       data: { option_fields_target: "fields", option: Arena::Rulebook::CHOSEN } do %>
+        <%= render "arena/symbols_picker", id: "config_symbols", label: t("arena.rulebook.form.symbols"), label_class: "visually-hidden",
+                                           hint: t("arena.rulebook.form.symbols_hint", count: Arena::Rulebook::MAX_SYMBOLS),
+                                           assets: form.chosen_assets, chosen: form.rulebook.symbols, required: true %>
+      <% end %>
+    </div>
+    <%= tag.details class: "arena-more", open: form.rulebook.symbols.empty?,
+                    data: { controller: "open-on-invalid", action: "invalid->open-on-invalid#open:capture" } do %>
+      <summary><%= t("arena.rulebook.form.several") %></summary>
+      <div class="form-fields on-one-line">
+        <%= render "arena/agents/params", group: group %>
+        <div class="fits-choices">
+          <%= label_tag "config_rank_by", t("arena.rulebook.form.rank_by"), class: "form-label" %>
+          <%= select_tag "config[rank_by]", options_for_select(arena_ranking_options, form.rulebook.rank_by),
+                         id: "config_rank_by", class: "form-select" %>
+        </div>
       </div>
     <% end %>
   </div>
-<% end %>
+
+  <div class="arena-form-part"><%= render "arena/rules/side", form: form, side: :buy %></div>
+
+  <div class="arena-form-part">
+    <%= render "arena/rules/side", form: form, side: :sell %>
+    <%= tag.details class: "arena-more", open: form.rulebook.limits.any?,
+                    data: { controller: "open-on-invalid", action: "invalid->open-on-invalid#open:capture" } do %>
+      <summary><%= t("arena.rulebook.form.add_limits") %></summary>
+      <p id="config_limits_hint" class="text-sm text-muted mb-3"><%= t("arena.rulebook.form.limits_hint") %></p>
+      <div class="form-fields on-one-line items-end">
+        <% Arena::Rulebook::LIMITS.each do |limit, range| %>
+          <div>
+            <%= label_tag "config_#{limit}", t("arena.rulebook.form.#{limit}"), class: "form-label" %>
+            <%= number_field_tag "config[#{limit}]", arena_plain_number(form.rulebook.public_send(limit)),
+                                 id: "config_#{limit}", in: range, step: "any", class: "form-input",
+                                 aria: { describedby: "config_limits_hint" } %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

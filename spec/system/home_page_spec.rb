@@ -278,7 +278,7 @@ RSpec.describe "Home page" do
         expect(page).to have_current_path(root_path)
 
         click_link "Change these rules"
-        expect(page).to have_css("h1", text: "Backtest a strategy")
+        expect(page).to have_css("h1", text: "Test your own rules")
         page.go_back
         expect(page).to verdict("Yes: it did better than simply holding The Coca-Cola Company.")
       end
