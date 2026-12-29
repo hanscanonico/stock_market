@@ -27,6 +27,20 @@ RSpec.describe "A simulation while the price moves", :js do
     expect(page).to have_css("#simulation_figures", text: "$150.00")
   end
 
+  it "ends its chart on the amounts written above it, at each price", :aggregate_failures do
+    chart_end = "[chart.data.labels.at(-1), ...chart.data.datasets.map(({ data }) => data.at(-1))]"
+    publish(live_quote("AAPL", price: 150.0))
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2026-09-22")
+    expect(page).to have_css("#simulation_outcome", text: "would be worth $600 today.")
+    expect(read_price_chart(chart_end)).to eq(["2026-12-23", 400, 600])
+    expect(read_price_chart("chart.data.labels")).to eq(%w[2026-09-22 2026-10-22 2026-11-22 2026-12-22 2026-12-23])
+
+    publish(live_quote("AAPL", price: 200.0, at: 1.second.from_now))
+    page.execute_script("document.dispatchEvent(new Event('visibilitychange'))")
+    expect(page).to have_css("#simulation_outcome", text: "would be worth $800 today.")
+    expect(read_price_chart(chart_end)).to eq(["2026-12-23", 400, 800])
+  end
+
   it "is read out by a screen reader with each answer of the form, not with each price", :aggregate_failures do
     read_out = "[role=status][data-announcer-target]"
     visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2026-09-22")

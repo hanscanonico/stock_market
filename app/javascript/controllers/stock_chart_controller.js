@@ -177,7 +177,9 @@ export default class extends Controller {
   // The daily closes stop at the last session stored: the price of the moment comes after them.
   #endWithLivePoint() {
     if (!this.hasLivePointTarget) return false
-    const { date, price, low, high, note } = this.livePointTarget.dataset
+    const { date, price, low, high, note, amounts } = this.livePointTarget.dataset
+    if (amounts) return this.#endLinesOn(date, JSON.parse(amounts))
+
     const { labels } = this.chart.data
     const closes = this.#closes
     const drawn = labels.at(-1) === date
@@ -192,6 +194,19 @@ export default class extends Controller {
     }
     const { rising, falling } = closes.trends
     Object.assign(closes, Number(price) < Number(closes.data[0]) ? falling : rising)
+    return true
+  }
+
+  // By the key of each line, for a chart of several amounts.
+  #endLinesOn(date, amounts) {
+    const { labels, datasets } = this.chart.data
+    if (labels.at(-1) > date) return false
+
+    if (labels.at(-1) !== date) labels.push(date)
+    const last = labels.length - 1
+    if (datasets.every(({ key, data }) => data[last] === amounts[key])) return false
+
+    datasets.forEach(({ key, data }) => { data[last] = amounts[key] })
     return true
   }
 

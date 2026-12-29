@@ -36,6 +36,13 @@ RSpec.describe "A simulation at the current price" do
     return {} if response.body.empty?
 
     response.parsed_body.css("turbo-stream").to_h { |stream| [stream["target"], stream.at_css("template").text.squish] }
+            .except("simulation_chart_end")
+  end
+
+  # The day and the amounts that the lines of the chart end on.
+  def chart_end
+    mark = response.parsed_body.at_css("#simulation_chart_end")
+    [mark["data-date"], *(JSON.parse(mark["data-amounts"]).values if mark["data-amounts"])]
   end
 
   # No close is 10% under a higher one: the $300 would have waited all along.
@@ -95,6 +102,26 @@ RSpec.describe "A simulation at the current price" do
     expect(update(followed)["simulation_figures"]).to end_with("$220.00 Close Dec 23")
   end
 
+  it "ends its chart on the amounts of the page, then on those of the new price", :aggregate_failures do
+    publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
+    simulate
+    expect(chart_end).to eq(["2026-12-23", 300.0, 550.0])
+
+    publish(live_quote("AAPL", price: 100.0, previous_close: 200.0, at: 1.second.from_now))
+    update(followed)
+    expect(chart_end).to eq(["2026-12-23", 300.0, 250.0])
+  end
+
+  it "ends the chart of two assets on the newest of their days", :aggregate_failures do
+    publish(live_quote("MSFT", price: 220.0, previous_close: 200.0))
+    simulate(comparison_asset_symbol: "MSFT")
+    expect(chart_end).to eq(["2026-12-23", 300.0, 500.0, 550.0])
+
+    Asset.find_by(symbol: "AAPL").update_columns(current_price_date: Date.new(2026, 12, 12))
+    simulate(comparison_asset_symbol: "MSFT")
+    expect(chart_end).to eq([nil])
+  end
+
   it "asks for the prices as a browser opens the page" do
     simulate(comparison_asset_symbol: "MSFT", headers: { "Sec-Fetch-Dest" => "document" })
 
@@ -126,7 +153,7 @@ RSpec.describe "A simulation at the current price" do
     simulate(end_date: "2026-12-22")
 
     expect(on_the_page["simulation_figures"]).to end_with("Price on December 22, 2026 $200.00")
-    expect(followed).to be_nil
+    expect([followed, *chart_end]).to eq([nil, nil])
   end
 
   it "keeps the last close on the day of a split, for the price as for the value", :aggregate_failures do
@@ -162,6 +189,7 @@ RSpec.describe "A simulation at the current price" do
       store(close: 220)
 
       expect(update(followed)).to eq(worth("$550", "+$250 (+83.3%)", "$220.00 Close Dec 23", "45.5% less"))
+      expect(chart_end).to eq(["2026-12-23", 300.0, 550.0])
     end
 
     it "stops after a split, as a share is no longer what it was", :aggregate_failures do

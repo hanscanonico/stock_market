@@ -26,6 +26,16 @@ module Investments
 
     def ranked_sides = sides.sort_by.with_index { |side, index| [-side.result[:gain_loss_percent], index] }
 
+    # The newest day, with the amounts written around the chart. One of two that is no longer quoted has no such day.
+    def chart_end
+      days = sides.filter_map { it.live&.date }
+      return {} if days.empty? || days.max > days.min + SimulationCalculatorService::LONGEST_CLOSURE
+
+      worth, compared = sides.map { it.result[:final_value].to_f }
+      amounts = { cumulative_invested: result[:total_invested].to_f, portfolio_value: worth, compared_value: compared }
+      { date: days.max.iso8601, amounts: amounts.compact }
+    end
+
     private
 
     # No live price on the day of a split: the shares keep their last close, on another scale than the current price.

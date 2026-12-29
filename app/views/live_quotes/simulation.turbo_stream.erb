@@ -1,2 +1,3 @@
 <%= turbo_stream.update "simulation_outcome", method: :morph, partial: "investment_simulations/outcome", locals: { sim: @simulation } %>
 <%= turbo_stream.update "simulation_figures", method: :morph, partial: "investment_simulations/figures", locals: { sim: @simulation } %>
+<%= turbo_stream.replace "simulation_chart_end", partial: "investment_simulations/chart_end", locals: { sim: @simulation } %>
