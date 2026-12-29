@@ -2,11 +2,11 @@ en:
   assets:
     first_steps:
       title: "Where would you like to start?"
-      watchlist: "Make a watchlist"
-      watchlist_text: "The stocks, ETFs and coins you follow, on one page with their prices."
+      strategy: "Test your own rules"
+      strategy_text: "Say when to buy and when to sell. See what it would have made over ten years, next to simply holding."
       alert: "Get an email at your price"
-      alert_text: "Or when an indicator meets a condition, such as the RSI falling below 30."
-      screen: "Find stocks by indicator"
-      screen_text: "The US stocks whose RSI is below 30 or above 70, and your own conditions."
-      strategy: "Test a trading strategy"
-      strategy_text: "Test your trading rules on ten years of prices, then run them live with fake money."
+      alert_text: "Choose a stock, a fund or a coin, and a price. We write to you once it is reached."
+      screen: "Find stocks"
+      screen_text: "Those that fell hard or rose fast lately, or that meet your own condition."
+      watchlist: "Make a watchlist"
+      watchlist_text: "The stocks, funds and coins you follow, on one page with their prices."

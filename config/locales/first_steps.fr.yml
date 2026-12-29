@@ -2,11 +2,11 @@ fr:
   assets:
     first_steps:
       title: "Par où commencer ?"
-      watchlist: "Créer une liste de favoris"
-      watchlist_text: "Les actions, ETF et cryptos que vous suivez, sur une seule page avec leurs cours."
+      strategy: "Tester vos propres règles"
+      strategy_text: "Dites quand acheter et quand vendre. Voyez ce que cela aurait donné en dix ans, à côté de la simple conservation."
       alert: "Recevoir une alerte à votre prix"
-      alert_text: "Un e-mail quand le cours l'atteint, ou quand un indicateur remplit une condition."
-      screen: "Trouver des actions par indicateur"
-      screen_text: "Les actions américaines dont le RSI est sous 30 ou au-dessus de 70, et vos propres conditions."
-      strategy: "Tester une stratégie"
-      strategy_text: "Testez vos règles de trading sur dix ans de prix, puis faites-les tourner au jour le jour avec de l'argent fictif."
+      alert_text: "Choisissez une action, un fonds ou une crypto, et un prix. Nous vous écrivons dès qu'il est atteint."
+      screen: "Trouver des actions"
+      screen_text: "Celles qui viennent de beaucoup baisser ou monter, ou qui remplissent votre propre condition."
+      watchlist: "Créer une liste de favoris"
+      watchlist_text: "Les actions, fonds et cryptos que vous suivez, sur une seule page avec leurs cours."

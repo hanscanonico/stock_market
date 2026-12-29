@@ -31,14 +31,11 @@
   display: block;
   font-family: var(--font-display);
   font-size: var(--font-size-lg);
-  color: var(--ink);
+  color: var(--accent);
   text-wrap: balance;
 }
 
-.first-step:hover .first-step-name {
-  color: var(--accent);
-  text-decoration: underline;
-}
+.first-step:hover .first-step-name { text-decoration: underline; }
 
 .first-step-text {
   display: block;
