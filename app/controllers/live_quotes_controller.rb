@@ -74,10 +74,10 @@ class LiveQuotesController < ApplicationController
     answer_with(@page)
   end
 
-  # The first matches of both, on the screener's front page.
-  def ready_screens
-    @previews = Screeners::ReadyPreviews.build
-    answer_with(@previews)
+  # Its first matches, on the screener's front page.
+  def ready_preview
+    @page = Screeners::ReadyScreenPage.preview(Screeners::ReadyScreen.find(params.expect(:slug)))
+    answer_with(@page)
   end
 
   # The matches of a member's scan, with what its indicator becomes at those prices, and those that joined them.

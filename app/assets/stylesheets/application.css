@@ -80,7 +80,7 @@ body {
   .flex, .text-center, .text-right, .alert, .form-notice,
   .alert-row, .article-disclaimer, .article-formula, .article-meta, .asset-delta,
   .auth-divider, .chart-missing, .chart-status, .returns-note
-)) {
+), .gate-notice > span) {
   max-width: var(--measure);
   text-wrap: pretty;
 }

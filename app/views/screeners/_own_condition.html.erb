@@ -1,0 +1,10 @@
+<section>
+  <h2><%= t("ready_screens.own.heading") %></h2>
+  <ul class="site-steps">
+    <% t("ready_screens.own.points", indicators: IndicatorConfig::REGISTRY.size).each do |point| %>
+      <li><%= point %></li>
+    <% end %>
+  </ul>
+  <%= link_to t("gates.signup_link"), new_user_registration_path, class: "btn btn-primary mt-6" %>
+  <p class="mt-3 text-sm text-muted"><%= ready_screens_free_plan %></p>
+</section>

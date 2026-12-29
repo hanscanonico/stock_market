@@ -143,7 +143,7 @@ RSpec.describe "Saved Screeners", :js do
 
       accept_confirm { within("#saved_screener_#{other.id}") { find_button("Delete").send_keys(:enter) } }
       expect(page).to have_css("p:focus", text: I18n.t("saved_screeners.index.empty"))
-      expect(page).to have_button("Save this search", count: 2)
+      expect(page).to have_button("Save this search", count: 4)
     end
   end
 

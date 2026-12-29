@@ -1,0 +1,10 @@
+<%# locals: (page:, heading:) %>
+<section class="ready-screen-study">
+  <%= content_tag heading, t("ready_screens.study.heading") %>
+  <p>
+    <%= ready_screen_study(page) %>
+    <% if (tested = page.tested_example) %>
+      <%= link_to t("ready_screens.study.example", asset: tested.asset_in_text), arena_example_path(**tested.path_params) %>
+    <% end %>
+  </p>
+</section>

@@ -20,14 +20,14 @@ RSpec.describe "Saved searches, from the first one" do
       visit saved_screeners_path
     end
 
-    it "offers the two ready-made ones, with what each finds", :aggregate_failures do
-      expect(page).to have_text("You have no saved search. Here are two to start from.")
+    it "offers the four ready-made ones, with what each finds", :aggregate_failures do
+      expect(page).to have_text("You have no saved search. Here are four to start from.")
       within("li", text: "Oversold stocks: RSI below 30") do
         expect(page).to have_text("14 US stocks at the last close:").and have_link("S11").and have_text("and 2 more")
         expect(page).to have_no_link("S12").and have_link("See the list", href: "/screeners/oversold-stocks")
       end
       expect(find("li", text: "Overbought stocks: RSI above 70")).to have_text("No US stock at the last close.")
-      expect(page).to have_css("form[data-analytics-event-value=saved_screener_created]", count: 2)
+      expect(page).to have_css("form[data-analytics-event-value=saved_screener_created]", count: 4)
       expect(page).to have_text("Daily new-match emails are a Pro feature.")
     end
 
@@ -36,11 +36,16 @@ RSpec.describe "Saved searches, from the first one" do
       expect(page).to have_css(".saved-screen", count: 1, text: /\AOverbought stocks\s+RSI \(14\) is above 70[[:space:]]· Stocks\s+Not run yet\. The first/)
     end
 
+    it "says a price that crosses its average from the side of the price" do
+      within("li", text: "Stocks that just rose above their 200-day average") { click_button "Save this search" }
+      expect(page).to have_css(".saved-screen", count: 1, text: /\AStocks that rose above their 200-day average\s+Price \(close\) crosses above SMA \(200\)/)
+    end
+
     context "before the first prices" do
       let(:session_date) { nil }
 
       it "says nothing about what they find" do
-        expect(page).to have_button("Save this search", count: 2).and have_no_text("at the last close")
+        expect(page).to have_button("Save this search", count: 4).and have_no_text("at the last close")
       end
     end
   end

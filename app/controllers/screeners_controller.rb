@@ -4,6 +4,10 @@ class ScreenersController < ApplicationController
   include ScreenerTracking
   include QuoteRequests
 
+  MAX_RETURN_PATH = 1500 # as in Arena::BacktestsController, for JSON, which writes each "&" as six characters
+
+  before_action -> { return_after_sign_in(return_page) }, unless: :user_signed_in?
+
   def index
     @screener = Screeners::IndexPage.build(params: screener_params, ability: current_ability, user: current_user)
     return show_ready_screens if !@screener.accessible? || @screener.nothing_asked?
@@ -18,9 +22,12 @@ class ScreenersController < ApplicationController
 
   private
 
+  # An email's link to a search leads there after signing in too.
+  def return_page = request.fullpath.to_json.size <= MAX_RETURN_PATH ? request.fullpath : screeners_path
+
   def show_ready_screens
-    @previews = Screeners::ReadyPreviews.build
-    ask_as_the_page_opens { ask_for_list(@previews) }
+    @preview = Screeners::ReadyScreenPage.preview
+    ask_as_the_page_opens { ask_for_list(@preview) }
   end
 
   def show_results

@@ -76,7 +76,7 @@ RSpec.describe "Screens at current prices" do
       last_close = undecided_stock("LATE").current_price
       get "/screeners/oversold-stocks"
       address = followed_address
-      expect(new_matches).to include("among the 2 stocks whose RSI was closest", "Shown while New York is open")
+      expect(new_matches).to include("among the 2 stocks that were closest", "Shown while New York is open")
       expect(response.body).not_to include("new ones since then", "new one since then")
 
       publish(live_quote("LATE", price: last_close, previous_close: last_close))
@@ -125,59 +125,93 @@ RSpec.describe "Screens at current prices" do
     end
 
     it "counts only the matches it can still show", :aggregate_failures do
-      gone = Screeners::ReadyScreensService::Match.new(symbol: "GONE", name: "Gone Inc.", value: 12.0)
-      result = Screeners::ReadyScreensService.call
-      matches = result.matches.merge("oversold-stocks" => [gone, *result.matches["oversold-stocks"]])
-      allow(Screeners::ReadyScreensService).to receive(:call).and_return(result.with(matches: matches))
+      create(:asset_sync_run, :completed, category: "stock", finished_at: 1.hour.ago)
+      drifting_stock("GONE", -1.0)
       get "/screeners/oversold-stocks"
+      expect(rows.map(&:first)).to eq(["DOWN DOWN Inc.", "GONE GONE Inc."])
 
+      Asset.find_by_symbol("GONE").destroy!
+      get "/screeners/oversold-stocks"
       expect(rows.map(&:first)).to eq(["DOWN DOWN Inc."])
       expect(response.body).to include("1 stock closed with a 14-day RSI below 30.")
     end
   end
 
+  describe "a screen of the 200-day average" do
+    let(:address) { "/screeners/stocks-crossing-above-200-day-moving-average" }
+
+    before do
+      { "ROSE" => [99, 104], "UNDER" => [98, 99] }.each do |symbol, (before, last)|
+        stock = create(:stock, symbol: symbol, name: "#{symbol} Inc.", currency: "USD")
+        seed_average_crossing(stock, before: before, last: last, on: session_date)
+        stock.refresh_price_cache!
+      end
+    end
+
+    it "says of a match only that its price has crossed back", :aggregate_failures do
+      publish(live_quote("ROSE", price: 103.0, previous_close: 104.0))
+      get address
+      expect(rows).to eq([["ROSE ROSE Inc.", "100.02", "$103.00", "▼ -0.96%"]])
+      expect(response.body).to include("During the session, “no longer a match” marks a stock whose price has crossed back.")
+
+      publish(live_quote("ROSE", price: 99.0, previous_close: 104.0))
+      expect(update(followed_address)).to include("live_price" => "$99.00", "value_now" => "no longer a match")
+    end
+
+    it "adds the stocks whose price crosses it during the session", :aggregate_failures do
+      get address
+      expect(new_matches).to include("Stocks above their 200-day average at the current price that closed below it.", "the stock that was closest")
+
+      publish(live_quote("UNDER", price: 101.0, previous_close: 99.0))
+      get followed_address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(new_matches).to include("UNDER UNDER Inc. 99.99 $101.00 ▲ +2.02%")
+    end
+  end
+
   describe "the screener's front page" do
-    it "asks for the prices of both ready-made screens together", :aggregate_failures do
+    before { drifting_stock("FALL", -0.5) }
+
+    it "asks for the prices of the list it opens on", :aggregate_failures do
       get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
 
-      expect(rows.map(&:first)).to eq(["DOWN DOWN Inc.", "UP UP Inc."])
-      expect(price_headers).to eq(["Price Close Dec 22"] * 2)
-      expect(CGI.unescape(followed_address)).to eq("/live-screens?shared[overbought_state]=2026-12-22&shared[oversold_state]=2026-12-22")
-      expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN UP]])
+      expect(rows.map(&:first)).to eq(["DOWN DOWN Inc.", "FALL FALL Inc."])
+      expect(price_headers).to eq(["Price Close Dec 22"])
+      expect(followed_address).to eq("/live-screen/oversold-stocks/preview?shared%5Blisted_state%5D=2026-12-22")
+      expect(enqueued_jobs.map { |job| job["arguments"].first }).to eq([%w[DOWN FALL]])
     end
 
-    it "gives the prices of each screen their own state, on the page and at each update", :aggregate_failures do
-      travel_to Time.utc(2026, 12, 23, 23)
-      publish(closing_quote("DOWN", price: 60.0, previous_close: 61.0), asked: %w[DOWN UP])
+    it "shows each RSI at the current price, and refreshes it", :aggregate_failures do
+      publish(live_quote("DOWN", price: 63.05, previous_close: 61.0), live_quote("FALL", price: 80.0, previous_close: 80.5))
       get "/screeners"
-      address = followed_address
-
-      expect(price_headers).to eq(["Price Close Dec 23", "Price Close Dec 22"])
-      expect(rows.map(&:third)).to eq(["$60.00", "$139.00"])
-      get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
-      expect(response.parsed_body.css("[target$=_state] template, [targets*=live_price] template").map { it.text.squish })
-        .to eq(["Close Dec 23", "$60.00", "Close Dec 22", "$139.00"])
-    end
-
-    it "shows each RSI at the current price, by its own screen's threshold", :aggregate_failures do
-      publish(live_quote("DOWN", price: 63.05, previous_close: 61.0), live_quote("UP", price: 133.0, previous_close: 139.0))
-      get "/screeners"
-
-      expect(rows.map(&:second)).to match(["0.00 Now 13.62", /\A100\.00 Now \d\d\.\d\d, no longer a match\z/])
+      expect(rows.map(&:second)).to eq(["0.00 Now 13.62", "0.00 Now 0.00"])
       expect(response.body).to include("During the session, the line under each RSI gives it at the current price.")
-    end
 
-    it "refreshes the prices and the RSI of both", :aggregate_failures do
-      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0), live_quote("UP", price: 140.0, previous_close: 139.0))
-      get "/fr/live-screens", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      publish(live_quote("DOWN", price: 67.0, previous_close: 61.0))
+      get followed_address.sub("/live-screen", "/fr/live-screen"), headers: { "Accept" => "text/vnd.turbo-stream.html" }
       texts = response.parsed_body.css("turbo-stream").map { |stream| stream.at_css("template").text.squish }
-
-      expect(texts).to include("67,00 $ En direct", "Actuel 31,58, hors critère", "140,00 $ En direct", "Actuel 100,00")
+      expect(texts).to include("67,00 $", "Actuel 31,58, hors critère", "80,00 $", "Actuel 0,00")
       expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     end
 
+    it "follows the list of another choice, and no more than it shows", :aggregate_failures do
+      stub_const("Screeners::ReadyScreenPage::PREVIEW", 1)
+      get "/screeners/overbought-stocks", headers: { "Turbo-Frame" => "ready_screen" }
+      expect(rows.map(&:first)).to eq(["UP UP Inc."])
+      expect(followed_address).to start_with("/live-screen/overbought-stocks/preview")
+
+      publish(live_quote("DOWN", price: 60.0, previous_close: 61.0), live_quote("FALL", price: 80.0, previous_close: 80.5))
+      get "/live-screen/oversold-stocks/preview", headers: { "Accept" => "text/vnd.turbo-stream.html" }
+      expect(response.body).to include("$60.00").and(satisfy { |body| body.exclude?("$80.00") })
+    end
+
+    it "has no list to follow for another screen" do
+      get "/live-screen/nothing/preview"
+
+      expect(response).to have_http_status(:not_found)
+    end
+
     it "asks for nothing without a match", :aggregate_failures do
-      Asset.where(symbol: %w[DOWN UP]).destroy_all
+      Asset.where(symbol: %w[DOWN FALL UP]).destroy_all
       get "/screeners", headers: { "Sec-Fetch-Dest" => "document" }
 
       expect(followed_address).to be_nil

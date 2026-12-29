@@ -1,4 +1,6 @@
+<%# locals: (screen:) %>
 <p>
-  <%= t("ready_screens.method") %>
-  <%= link_to_article "rsi-indicator", t("ready_screens.guide") %>
+  <%= t("ready_screens.indicators.#{screen.indicator}.method") %>
+  <%= t("ready_screens.coverage") %>
+  <%= link_to_article ScreenersHelper::READY_SCREEN_GUIDES.fetch(screen.indicator), t("ready_screens.indicators.#{screen.indicator}.guide") %>
 </p>

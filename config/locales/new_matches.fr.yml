@@ -8,9 +8,11 @@ fr:
     closed: "Affichées pendant l'ouverture de New York, et jusqu'à l'arrivée de ses clôtures."
     oversold: "Les actions dont le RSI à 14 jours est sous 30 au prix actuel, mais ne l'était pas à la dernière clôture."
     overbought: "Les actions dont le RSI à 14 jours dépasse 70 au prix actuel, mais pas à la dernière clôture."
+    above_average: "Les actions au-dessus de leur moyenne à 200 jours au prix actuel, mais en dessous à la dernière clôture."
+    below_average: "Les actions sous leur moyenne à 200 jours au prix actuel, mais au-dessus à la dernière clôture."
     watched:
-      one: "Pendant la séance, nous regardons toutes les cinq minutes l'action dont le RSI en était le plus proche."
-      other: "Pendant la séance, nous les cherchons toutes les cinq minutes parmi les %{count} actions dont le RSI en était le plus proche."
+      one: "Pendant la séance, nous regardons toutes les cinq minutes l'action qui en était la plus proche."
+      other: "Pendant la séance, nous les cherchons toutes les cinq minutes parmi les %{count} actions qui en étaient les plus proches."
     scan:
       title: "Nouveaux depuis la dernière clôture"
       link:

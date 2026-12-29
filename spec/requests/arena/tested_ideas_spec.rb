@@ -7,7 +7,7 @@ RSpec.describe "Arena::TestedIdeas" do
 
   def get_in_frame(path) = get(path, headers: { "Turbo-Frame" => "tested_idea" })
   def text = response.parsed_body.text.tr("\u00a0\u202f", " ").squish
-  def links = response.parsed_body.css(".tested-idea-next a").to_h { [it.text, it["href"]] }
+  def links = response.parsed_body.css(".choice-card-next a").to_h { [it.text, it["href"]] }
 
   it "gives the home page's frame the short version, and anyone else the whole test", :aggregate_failures do
     get_in_frame "/alpha-arena/examples/golden-cross/aapl"

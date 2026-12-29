@@ -19,6 +19,11 @@ module Screeners
     # Whether these values come and go with the session.
     def followed? = @followed
 
+    # The price that has crossed the indicator is in the next column: all there is to say is that it crossed back.
+    def price_crossing?
+      @criteria.compare_kind == "price" && Indicators::Comparator.fetch(@criteria.comparator).crossing?
+    end
+
     def for(asset)
       answer = answers[asset.id]
       return unless answer&.value

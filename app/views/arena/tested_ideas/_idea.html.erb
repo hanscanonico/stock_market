@@ -1,7 +1,7 @@
 <%# locals: (idea:) %>
-<%= turbo_frame_tag Arena::TestedIdea::FRAME, class: "tested-idea",
+<%= turbo_frame_tag Arena::TestedIdea::FRAME, class: "choice-card tested-idea",
                                               data: { controller: "keep-focus", action: "turbo:before-frame-render->keep-focus#keep" } do %>
-  <h2 class="tested-idea-title"><%= t("homepage.tested_idea.title") %></h2>
+  <h2 class="choice-card-title"><%= t("homepage.tested_idea.title") %></h2>
   <%= render "arena/tested_ideas/choices", kind: "idea", choices: tested_idea_names(idea), chosen: idea.example %>
   <div class="tested-idea-assets">
     <%= render "arena/tested_ideas/choices", kind: "asset", choices: tested_asset_names(idea), chosen: idea.example %>
@@ -10,7 +10,7 @@
     <% end %>
   </div>
   <p class="tested-idea-rule"><%= t("homepage.tested_idea.rules.#{idea.key}", asset: idea.asset_in_text) %></p>
-  <p class="tested-idea-verdict" data-announcer-target="news"><%= t("homepage.tested_idea.verdicts.#{idea.verdict}", asset: idea.asset_in_text) %></p>
+  <p class="choice-card-answer" data-announcer-target="news"><%= t("homepage.tested_idea.verdicts.#{idea.verdict}", asset: idea.asset_in_text) %></p>
   <p class="tested-idea-became"><%= t("homepage.tested_idea.became", amount: arena_money(Arena::Backtest::STAKE)) %></p>
   <dl class="big-figures">
     <% tested_idea_figures(idea).each do |name, value, notes| %>
@@ -37,5 +37,5 @@
   <% else %>
     <%= render "arena/tested_ideas/own_rules", idea: idea %>
   <% end %>
-  <p class="tested-idea-note"><%= t("homepage.tested_idea.note") %></p>
+  <p class="choice-card-note"><%= t("homepage.tested_idea.note") %></p>
 <% end %>

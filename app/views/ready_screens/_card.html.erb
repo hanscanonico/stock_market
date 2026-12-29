@@ -1,0 +1,22 @@
+<%# locals: (page:) %>
+<%= turbo_frame_tag Screeners::ReadyScreenPage::FRAME, target: "_top", class: "choice-card", data: {
+      controller: "keep-focus", action: "turbo:before-frame-render->keep-focus#keep"
+    } do %>
+  <h2 class="choice-card-title" id="ready_screens_question"><%= t("ready_screens.question") %></h2>
+  <%= render "ready_screens/choices", page: page, frame: Screeners::ReadyScreenPage::FRAME %>
+  <p class="choice-card-answer" data-announcer-target="news"><%= ready_screen_answer(page) %></p>
+  <p class="choice-card-meaning"><%= t("ready_screens.#{page.key}.meaning") %></p>
+  <% if page.rows.any? %>
+    <%= tag.div(class: "mt-4", **live_list_attributes(page.list, url: live_ready_preview_path(page.screen))) do %>
+      <%= render "ready_screens/matches", rows: page.rows, screen: page.screen, values_now: page.values_now, header: PriceStatesHelper::LIST_HEADER %>
+    <% end %>
+  <% end %>
+  <% if page.cut_short? || user_signed_in? %>
+    <div class="choice-card-next">
+      <%= link_to t("ready_screens.see_all", count: page.total), ready_screen_path(page.screen) if page.cut_short? %>
+      <%= link_to t("ready_screens.open"), screeners_path(category: "stock", **page.criteria_params) if user_signed_in? %>
+    </div>
+  <% end %>
+  <%= render "ready_screens/study", page: page, heading: :h3 if page.study %>
+  <p class="choice-card-note"><%= ready_screen_note(page) %> <%= t("ready_screens.coverage") %></p>
+<% end %>

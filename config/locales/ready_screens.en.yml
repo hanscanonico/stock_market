@@ -1,0 +1,78 @@
+en:
+  ready_screens:
+    headline: "Find stocks by what their price just did"
+    lead: "Choose what you are looking for. We check US stocks after every close, and list the ones that match."
+    member_lead: "Choose a condition and the assets to check, or start from a ready-made search."
+    question: "Which US stocks…"
+    answer:
+      zero: "None of the %{stocks} we check, at the close of %{date}."
+      one: "%{count} of the %{stocks} we check, at the close of %{date}."
+      other: "%{count} of the %{stocks} we check, at the close of %{date}."
+    back: "← Find stocks"
+    session: "US stocks at the close of %{date}."
+    see_all: "See all %{count}"
+    open: "Change this search"
+    signup:
+      one: "Want another condition? A free account scans stocks, ETFs, crypto and more with any indicator, %{count} time a day."
+      other: "Want another condition? A free account scans stocks, ETFs, crypto and more with any indicator, %{count} times a day."
+    coverage: "Covers the US-listed stocks we follow that trade at $1 or more, not the whole market."
+    study:
+      heading: "Would trading on it have worked?"
+      verdicts:
+        rarely: "Rarely."
+        sometimes: "Sometimes."
+        often: "Often."
+      rsi_30_70: "Over ten years, buying below 30 and selling above 70 made more than simply holding on %{share} of %{stocks} US stocks."
+      200_day_average: "Over ten years, owning a stock only above its 200-day average made more than simply holding on %{share} of %{stocks} US stocks."
+      example: "See that test on %{asset}"
+    own:
+      heading: "Set your own condition"
+      points:
+        - "Any of %{indicators} indicators, with your own numbers"
+        - "US and European stocks, funds, crypto, gold and currencies"
+        - "Saved searches, run again after every close"
+      free: "Free: %{searches} and %{saved}. No card."
+      searches:
+        one: "%{count} search a day"
+        other: "%{count} searches a day"
+    indicators:
+      rsi:
+        value: "RSI (14)"
+        guide: "How the RSI works"
+        method: "The 14-day relative strength index (RSI) weighs recent gains against recent losses, from 0 to 100. Below 30 is often called oversold, and above 70 overbought. It describes past moves: a stock can stay there for weeks, and neither level says where the price goes next."
+      sma:
+        value: "200-day average"
+        guide: "How moving averages work"
+        method: "The 200-day moving average is the mean of the last 200 closing prices. Many traders take a price above it for a long rise, and one below it for a long fall. It describes past prices: a stock can cross back the next day, and neither side says where the price goes next."
+    oversold:
+      choice: "kept falling"
+      meaning: "Recent losses far outweigh recent gains: an RSI below 30, which traders call oversold. It can last for weeks."
+      title: "Oversold stocks: RSI below 30"
+      none: "No stock closed with a 14-day RSI below 30."
+      count:
+        one: "%{count} stock closed with a 14-day RSI below 30."
+        other: "%{count} stocks closed with a 14-day RSI below 30, lowest first."
+    overbought:
+      choice: "kept rising"
+      meaning: "Recent gains far outweigh recent losses: an RSI above 70, which traders call overbought. It can last for weeks."
+      title: "Overbought stocks: RSI above 70"
+      none: "No stock closed with a 14-day RSI above 70."
+      count:
+        one: "%{count} stock closed with a 14-day RSI above 70."
+        other: "%{count} stocks closed with a 14-day RSI above 70, highest first."
+    above_average:
+      choice: "just rose above their 200-day average"
+      meaning: "A close above the average price of the last 200 days, after one below it the day before. Many traders watch that line to tell a long rise from a long fall."
+      title: "Stocks that just rose above their 200-day average"
+      none: "No stock closed above its 200-day average after a close below it the day before."
+      count:
+        one: "%{count} stock closed above its 200-day average after a close below it the day before."
+        other: "%{count} stocks closed above their 200-day average after a close below it the day before, the most traded first."
+    below_average:
+      choice: "just fell below their 200-day average"
+      meaning: "A close below the average price of the last 200 days, after one above it the day before. Many traders watch that line to tell a long rise from a long fall."
+      title: "Stocks that just fell below their 200-day average"
+      none: "No stock closed below its 200-day average after a close above it the day before."
+      count:
+        one: "%{count} stock closed below its 200-day average after a close above it the day before."
+        other: "%{count} stocks closed below their 200-day average after a close above it the day before, the most traded first."

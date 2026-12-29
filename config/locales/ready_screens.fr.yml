@@ -1,0 +1,78 @@
+fr:
+  ready_screens:
+    headline: "Trouvez des actions d'après ce que leur prix vient de faire"
+    lead: "Choisissez ce que vous cherchez. Nous examinons les actions américaines après chaque clôture, et listons celles qui correspondent."
+    member_lead: "Choisissez une condition et les actifs à examiner, ou partez d'une recherche toute prête."
+    question: "Quelles actions américaines…"
+    answer:
+      zero: "Aucune des %{stocks} que nous suivons, à la clôture du %{date}."
+      one: "%{count} sur les %{stocks} que nous suivons, à la clôture du %{date}."
+      other: "%{count} sur les %{stocks} que nous suivons, à la clôture du %{date}."
+    back: "← Trouver des actions"
+    session: "Actions américaines à la clôture du %{date}."
+    see_all: "Voir les %{count}"
+    open: "Modifier cette recherche"
+    signup:
+      one: "Une autre condition ? Un compte gratuit passe en revue actions, ETF, cryptos et plus encore avec l'indicateur de votre choix, %{count} fois par jour."
+      other: "Une autre condition ? Un compte gratuit passe en revue actions, ETF, cryptos et plus encore avec l'indicateur de votre choix, %{count} fois par jour."
+    coverage: "La liste porte sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché."
+    study:
+      heading: "Suivre ce signal aurait-il rapporté ?"
+      verdicts:
+        rarely: "Rarement."
+        sometimes: "Parfois."
+        often: "Souvent."
+      rsi_30_70: "Sur dix ans, acheter sous 30 et vendre au-dessus de 70 a rapporté plus que la simple conservation sur %{share} des %{stocks} actions américaines testées."
+      200_day_average: "Sur dix ans, ne détenir une action qu'au-dessus de sa moyenne à 200 jours a rapporté plus que la simple conservation sur %{share} des %{stocks} actions américaines testées."
+      example: "Voir ce test sur %{asset}"
+    own:
+      heading: "Fixez votre propre condition"
+      points:
+        - "%{indicators} indicateurs au choix, avec vos propres seuils"
+        - "Actions américaines et européennes, fonds, cryptos, or et devises"
+        - "Des recherches enregistrées, relancées après chaque clôture"
+      free: "Gratuit : %{searches} et %{saved}. Sans carte bancaire."
+      searches:
+        one: "%{count} recherche par jour"
+        other: "%{count} recherches par jour"
+    indicators:
+      rsi:
+        value: "RSI (14)"
+        guide: "Comprendre le RSI"
+        method: "L'indice de force relative (RSI) à 14 jours compare les hausses et les baisses récentes, de 0 à 100. Sous 30, on parle souvent d'action survendue, et au-dessus de 70 d'action surachetée. Il décrit des mouvements passés : une action peut y rester des semaines, et aucun des deux niveaux ne dit où ira le prix."
+      sma:
+        value: "Moyenne à 200 jours"
+        guide: "Comprendre les moyennes mobiles"
+        method: "La moyenne mobile à 200 jours est celle des 200 dernières clôtures. Beaucoup de traders voient une longue hausse dans un prix au-dessus d'elle, et une longue baisse dans un prix en dessous. Elle décrit des prix passés : une action peut la franchir dans l'autre sens dès le lendemain, et aucun des deux côtés ne dit où ira le prix."
+    oversold:
+      choice: "ont surtout baissé"
+      meaning: "Les pertes récentes dépassent de loin les gains : c'est un RSI sous 30, que les traders appellent une survente. Elle peut durer des semaines."
+      title: "Actions survendues : RSI sous 30"
+      none: "Aucune action n'a clôturé avec un RSI à 14 jours sous 30."
+      count:
+        one: "%{count} action a clôturé avec un RSI à 14 jours sous 30."
+        other: "%{count} actions ont clôturé avec un RSI à 14 jours sous 30, du plus bas au plus haut."
+    overbought:
+      choice: "ont surtout monté"
+      meaning: "Les gains récents dépassent de loin les pertes : c'est un RSI au-dessus de 70, que les traders appellent un surachat. Il peut durer des semaines."
+      title: "Actions surachetées : RSI au-dessus de 70"
+      none: "Aucune action n'a clôturé avec un RSI à 14 jours au-dessus de 70."
+      count:
+        one: "%{count} action a clôturé avec un RSI à 14 jours au-dessus de 70."
+        other: "%{count} actions ont clôturé avec un RSI à 14 jours au-dessus de 70, du plus haut au plus bas."
+    above_average:
+      choice: "viennent de dépasser leur moyenne à 200 jours"
+      meaning: "Une clôture au-dessus du prix moyen des 200 derniers jours, après une clôture en dessous la veille. Beaucoup de traders suivent cette ligne pour distinguer une longue hausse d'une longue baisse."
+      title: "Actions qui viennent de dépasser leur moyenne à 200 jours"
+      none: "Aucune action n'a clôturé au-dessus de sa moyenne à 200 jours après une clôture en dessous la veille."
+      count:
+        one: "%{count} action a clôturé au-dessus de sa moyenne à 200 jours après une clôture en dessous la veille."
+        other: "%{count} actions ont clôturé au-dessus de leur moyenne à 200 jours après une clôture en dessous la veille, les plus échangées d'abord."
+    below_average:
+      choice: "viennent de passer sous leur moyenne à 200 jours"
+      meaning: "Une clôture sous le prix moyen des 200 derniers jours, après une clôture au-dessus la veille. Beaucoup de traders suivent cette ligne pour distinguer une longue hausse d'une longue baisse."
+      title: "Actions qui viennent de passer sous leur moyenne à 200 jours"
+      none: "Aucune action n'a clôturé sous sa moyenne à 200 jours après une clôture au-dessus la veille."
+      count:
+        one: "%{count} action a clôturé sous sa moyenne à 200 jours après une clôture au-dessus la veille."
+        other: "%{count} actions ont clôturé sous leur moyenne à 200 jours après une clôture au-dessus la veille, les plus échangées d'abord."

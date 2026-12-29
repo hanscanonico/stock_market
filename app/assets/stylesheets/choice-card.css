@@ -1,0 +1,93 @@
+.choice-card {
+  display: block;
+  padding-top: var(--space-3);
+  border-top: var(--border-width-1) solid var(--ink);
+}
+
+.choice-card-title {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-normal);
+}
+
+.choice-card-choices {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.choice-card-choices > p {
+  flex: 0 0 2.5rem;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: var(--font-size-sm);
+}
+
+.choice-card-choices > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choice-card-choices .category-pill { display: inline-block; }
+
+.choice-card-count {
+  margin-left: var(--space-1);
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.category-pill-active .choice-card-count { color: inherit; }
+
+.choice-card-answer {
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-size: var(--font-size-2xl);
+  line-height: var(--line-height-snug);
+}
+
+.choice-card-choices + .choice-card-answer { margin-top: var(--space-5); }
+
+.choice-card-meaning {
+  margin: var(--space-2) 0 0;
+  font-size: var(--font-size-sm);
+}
+
+.choice-card-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  margin-top: var(--space-4);
+  font-size: var(--font-size-sm);
+}
+
+.choice-card-note {
+  margin: var(--space-4) 0 0;
+  color: var(--ink-muted);
+  font-size: var(--font-size-xs);
+}
+
+/* Buttons of one size, two or four to a line. */
+@media (max-width: 30em) {
+  .choice-card-choices > p { display: none; }
+
+  .choice-card-choices { --choice: 8em; }
+
+  .choice-card-choices > ul {
+    display: grid;
+    flex: 1;
+    grid-template-columns: repeat(auto-fit, minmax(var(--choice), 1fr));
+  }
+
+  .choice-card-choices .category-pill {
+    display: block;
+    padding-inline: var(--space-1);
+    text-align: center;
+    white-space: normal;
+  }
+}

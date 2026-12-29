@@ -30,9 +30,50 @@ RSpec.describe Screeners::ReadyScreensService do
   it "names the stocks that could come to match, the nearest to the threshold first", :aggregate_failures do
     { "FALL9" => 9, "FALL4" => 4, "FALL3" => 3, "CALM" => 2 }.each { |symbol, against| stock_drifting(symbol, step: -1.0, against: against) }
 
-    expect(described_class.call.near).to eq("oversold-stocks" => %w[FALL3 CALM], "overbought-stocks" => %w[CALM FALL3 FALL4 FALL9])
+    expect(described_class.call.near).to include("oversold-stocks" => %w[FALL3 CALM], "overbought-stocks" => %w[CALM FALL3 FALL4 FALL9])
     stub_const("Screeners::ReadyScreensService::NEAR", 1)
-    expect(described_class.call.near).to eq("oversold-stocks" => %w[FALL3], "overbought-stocks" => %w[CALM])
+    expect(described_class.call.near).to include("oversold-stocks" => %w[FALL3], "overbought-stocks" => %w[CALM])
+  end
+
+  context "with prices around their 200-day average" do
+    let(:above) { "stocks-crossing-above-200-day-moving-average" }
+    let(:below) { "stocks-crossing-below-200-day-moving-average" }
+
+    before do
+      { "ROSE" => [98, 104], "ROSEMORE" => [99, 130], "FELL" => [101, 97], "UNDER" => [98, 99], "FARUNDER" => [90, 91], "OVER" => [103, 102] }
+        .each { |symbol, (before, last)| seed_average_crossing(create(:stock, symbol: symbol), before: before, last: last, on: session_date) }
+      seed_average_crossing(create(:stock, symbol: "TRADED"), before: 99, last: 101, on: session_date, volume: 9_000_000)
+    end
+
+    it "lists those that have just crossed it, the most traded first, with the average", :aggregate_failures do
+      expect([above, below].map { symbols(it) }).to eq([%w[TRADED ROSEMORE ROSE], %w[FELL]])
+      expect(described_class.call.matches[below].sole.value).to be_within(0.001).of(((198 * 100) + 101 + 97) / 200.0)
+    end
+
+    it "names those that could cross it next, the nearest in their usual moves first" do
+      expect(described_class.call.near.slice(above, below)).to eq(above => %w[UNDER FELL FARUNDER], below => %w[TRADED OVER ROSE ROSEMORE])
+    end
+  end
+
+  it "counts the stocks it looked at, and lists none that has gone since", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    create(:asset_sync_run, category: "stock", status: :completed, finished_at: 1.hour.ago)
+    stock_drifting("FALL5", step: -1.0, against: 5)
+    stock_drifting("FALL9", step: -1.0, against: 9)
+    stock_drifting("CALM", step: 1.0, against: 2)
+
+    expect(described_class.call).to have_attributes(stocks_count: 3)
+    Asset.find_by_symbol("FALL9").destroy!
+    expect(symbols("oversold-stocks")).to eq(%w[FALL5])
+  end
+
+  it "gives as an example the first screen with a few matches, or else with any" do
+    match = described_class::Match.new(symbol: "KO", name: "Coca-Cola", value: 50.0)
+    examples = [{ "oversold-stocks" => 2, "overbought-stocks" => 3 }, { "overbought-stocks" => 2, "oversold-stocks" => 0 }, {}].map do |counts|
+      described_class::Result.new(session_date: session_date, matches: counts.transform_values { |count| [match] * count }).example&.slug
+    end
+
+    expect(examples).to eq(["overbought-stocks", "overbought-stocks", nil])
   end
 
   it "gives the value the chart's indicator has over a longer history" do

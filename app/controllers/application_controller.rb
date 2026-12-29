@@ -65,6 +65,17 @@ class ApplicationController < ActionController::Base
     redirect_to url_for(**request.path_parameters, params: query)
   end
 
+  # Signing in from here opens +page+, unless one that needed an account is waiting.
+  def return_after_sign_in(page)
+    waiting = session[stored_location_key_for(:user)]
+    return if hovered? || (waiting && return_mark(waiting) != session[:suggested_return])
+
+    session[:suggested_return] = return_mark(store_location_for(:user, page))
+  end
+
+  # The session cookie has no room for a page written twice.
+  def return_mark(page) = Digest::SHA256.hexdigest(page).first(8)
+
   def set_sentry_user
     return unless Sentry.initialized?
 

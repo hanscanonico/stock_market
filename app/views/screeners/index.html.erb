@@ -1,15 +1,14 @@
 <% set_seo(title: t("seo.screener.title"), description: t("seo.screener.description"), canonical: screeners_url, noindex: false) %>
 
-<div class="container mt-6">
-  <div class="title-row">
-    <h1><%= t("screener.title") %></h1>
-    <% if user_signed_in? %>
-      <%= link_to t("saved_screeners.index.title"), saved_screeners_path, class: "btn btn-outline btn-sm" %>
-    <% end %>
-  </div>
-  <p class="text-muted text-sm mb-6"><%= t("screener.subtitle") %></p>
+<div class="container mt-6" data-controller="announcer">
+  <p class="visually-hidden" role="status" data-announcer-target="status"></p>
 
   <% if @screener.accessible? %>
+    <div class="title-row">
+      <h1><%= t("ready_screens.headline") %></h1>
+      <%= link_to t("saved_screeners.index.title"), saved_screeners_path, class: "btn btn-outline btn-sm" %>
+    </div>
+    <p class="text-muted text-sm mb-6"><%= t("ready_screens.member_lead") %></p>
     <div class="screener-layout" data-controller="chosen-order">
       <div class="panel screener-form-panel">
         <%= render "form", screener: @screener %>
@@ -23,10 +22,8 @@
             <%= t("screener.scans_remaining", count: screener_scans_remaining) %>
           </p>
         <% end %>
-        <% if @previews %>
-          <%= turbo_frame_tag "ready_screens", target: "_top" do %>
-            <%= render "ready_screens/previews", previews: @previews %>
-          <% end %>
+        <% if @preview %>
+          <%= render "preview", page: @preview %>
         <% elsif @screener.empty_watchlist? %>
           <%= render "watchlists/empty" %>
           <%= render "save_form", screener: @screener if @screener.saved_screener %>
@@ -40,9 +37,13 @@
       <% end %>
     </div>
   <% else %>
-    <div class="mb-6">
-      <%= render "shared/gate_notice", type: :signup, message: t("gates.screener_signup") %>
+    <div class="home-hero-grid mb-8">
+      <header class="arena-header">
+        <h1><%= whole_words(t("ready_screens.headline")) %></h1>
+        <p class="arena-lead"><%= t("ready_screens.lead") %></p>
+      </header>
+      <%= render "preview", page: @preview %>
+      <%= render "own_condition" %>
     </div>
-    <%= render "ready_screens/previews", previews: @previews %>
   <% end %>
 </div>

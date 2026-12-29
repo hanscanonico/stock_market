@@ -111,7 +111,7 @@ td.asset-table-year > span {
 
 /* The arrow stands for the word that .visually-hidden-mobile hides. The smallest phones have no room for it. */
 @media (min-width: 22.5em) and (max-width: 48em) {
-  .screen-value .asset-table-price-date:not(:empty)::before {
+  .screen-value .asset-table-price-date:has(.visually-hidden-mobile)::before {
     content: "→\a0";
     content: "→\a0" / "";
   }
@@ -148,6 +148,7 @@ td.asset-table-year > span {
     display: none;
   }
 
+  .instrument-list thead .screen-value,
   .screen-value .asset-table-price-date,
   thead .screen-value ~ .asset-table-price .asset-table-price-date {
     white-space: normal;

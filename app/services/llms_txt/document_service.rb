@@ -17,6 +17,8 @@ module LlmsTxt
       "/screeners" => "seo.screener",
       "/screeners/oversold-stocks" => "seo.oversold",
       "/screeners/overbought-stocks" => "seo.overbought",
+      "/screeners/stocks-crossing-above-200-day-moving-average" => "seo.above_average",
+      "/screeners/stocks-crossing-below-200-day-moving-average" => "seo.below_average",
       "/investment_simulations" => "seo.investment_simulation",
       "/alpha-arena" => "seo.alpha_arena",
       "/alpha-arena/claude" => "arena.claude.seo",

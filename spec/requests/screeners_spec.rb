@@ -8,18 +8,51 @@ RSpec.describe "Screeners" do
 
   describe "GET /screeners" do
     context "when not signed in" do
-      it "returns 200 and shows the signup gate" do
+      it "says what an account adds, and what is free", :aggregate_failures do
         get screeners_path
         expect(response).to have_http_status(:ok)
-        expect(response.body).to include(I18n.t("gates.screener_signup"))
+        expect(response.parsed_body.at_css("main").text.squish)
+          .to include("Set your own condition Any of #{IndicatorConfig::REGISTRY.size} indicators, with your own numbers",
+                      "Sign up for free Free: 5 searches a day and 1 saved search. No card.")
       end
 
-      it "lists the ready-made screens in place of a scan someone shared", :aggregate_failures do
+      it "shows a ready-made list in place of a scan someone shared, which signing in opens", :aggregate_failures do
         create(:stock_value, asset: create(:stock))
-        get screeners_path(indicator_kind: "rsi", period: 14, output: "value", comparator: "is_below", threshold: 30)
+        shared = screeners_path(indicator_kind: "rsi", period: 14, output: "value", comparator: "is_below", threshold: 30)
+        get shared
 
         expect(response).to have_http_status(:ok)
-        expect(response.parsed_body.at_css("#oversold")).to be_present
+        expect(response.parsed_body.at_css("#ready_screen")).to be_present
+        expect(session["user_return_to"]).to eq(shared)
+      end
+
+      it "keeps an address that the session can hold", :aggregate_failures do
+        long = screeners_path(indicator_kind: "x" * 1450)
+        ["/screeners?indicator_kind=#{'x' * 1500}", "/screeners?period=14#{'&period=14' * 130}", long].each { |address| get address }
+
+        expect(response).to have_http_status(:ok)
+        expect(session["user_return_to"]).to eq(long)
+      end
+
+      it "returns to the page itself from an address too long for the session", :aggregate_failures do
+        ["/screeners?indicator_kind=#{'x' * 1500}", "/screeners?period=14#{'&period=14' * 130}"].each do |address|
+          get address
+          expect(session["user_return_to"]).to eq("/screeners")
+        end
+      end
+
+      it "is where signing in leads, unless another page came after it or needed an account", :aggregate_failures do
+        returns = lambda do |page, **headers|
+          get page, headers: headers
+          session["user_return_to"]
+        end
+
+        expect(returns.call("/stock-alerts")).to eq("/indicator_alerts")
+        expect(returns.call("/fr/screeners", "X-Sec-Purpose" => "prefetch")).to eq("/indicator_alerts")
+        expect(returns.call("/fr/screeners")).to eq("/fr/screeners")
+        expect(returns.call("/screeners/oversold-stocks")).to eq("/screeners")
+        expect(returns.call("/watchlist")).to eq("/watchlist")
+        expect(returns.call("/screeners")).to eq("/watchlist")
       end
 
       it "does not show the screener form" do
@@ -42,10 +75,10 @@ RSpec.describe "Screeners" do
       end
 
       it "lists the ready-made screens until something is asked for", :aggregate_failures do
-        free_user.watchlist_items.create!(asset: create(:stock))
+        free_user.watchlist_items.create!(asset: create(:stock_value).asset)
         lists = lambda do |**asked|
           get screeners_path(asked)
-          response.parsed_body.at_css("#ready_screens")
+          response.parsed_body.at_css("#ready_screen")
         end
 
         expect(lists.call).to be_present
@@ -314,6 +347,46 @@ RSpec.describe "Screeners" do
       expect(response).to have_http_status(:ok)
       expect(response.body).to include("<title>Overbought Stocks: RSI Above 70").and include('hreflang="fr"')
       expect(response.body).not_to include("noindex")
+    end
+
+    it "gives the front page's frame the card alone, whose choices are links that work without it", :aggregate_failures do
+      seed_average_crossing(create(:stock, symbol: "ROSE"), before: 99, last: 104, on: Date.new(2026, 12, 18))
+      get "/fr/screeners/stocks-crossing-above-200-day-moving-average", headers: { "Turbo-Frame" => "ready_screen" }
+
+      expect(response.parsed_body.css("h1")).to be_empty
+      card = response.parsed_body.at_css("turbo-frame#ready_screen")
+      expect(card.css("tbody tr").map { |row| row.at_css("th").text.squish }).to match([/\AROSE/])
+      expect(card.at_css("[aria-current]").text.squish).to eq("viennent de dépasser leur moyenne à 200 jours 1")
+      titles = card.css(".choice-card-choices a").map do |choice|
+        get choice["href"]
+        expect(response.parsed_body.at_css("[aria-current=true]").text).to eq(choice.text)
+        response.parsed_body.at_css("h1").text.tr("\u00a0", " ")
+      end
+      expect(titles).to eq(["Actions survendues : RSI sous 30", "Actions surachetées : RSI au-dessus de 70",
+                            "Actions qui viennent de dépasser leur moyenne à 200 jours", "Actions qui viennent de passer sous leur moyenne à 200 jours"])
+    end
+
+    it "answers that frame before any price is stored" do
+      get "/screeners/oversold-stocks", headers: { "Turbo-Frame" => "ready_screen" }
+
+      expect(response.parsed_body.text.squish).to eq(I18n.t("movers.no_prices"))
+    end
+
+    it "says how often trading on it beat holding, only once that is known", :aggregate_failures do
+      seed_average_crossing(create(:stock, symbol: "ROSE"), before: 99, last: 104, on: Date.new(2026, 12, 18))
+      get "/screeners/oversold-stocks"
+      expect(response.body).not_to include("Would trading on it have worked?")
+
+      store_screen_studies("rsi_30_70" => 0, "200_day_average" => 2)
+      create(:arena_backtest, :example, example_key: "200_day_average", example_symbol: "AAPL")
+      answers = %w[oversold-stocks stocks-crossing-below-200-day-moving-average].map do |slug|
+        get "/screeners/#{slug}"
+        response.parsed_body.at_css(".ready-screen-study p").text.squish
+      end
+
+      expect(answers).to eq(["Rarely. Over ten years, buying below 30 and selling above 70 made more than simply holding on 0% of 4 US stocks.",
+                             "Often. Over ten years, owning a stock only above its 200-day average made more than simply holding " \
+                             "on 50% of 4 US stocks. See that test on Apple"])
     end
 
     it "never shows a listed RSI as sitting on the threshold", :aggregate_failures do

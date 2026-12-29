@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module ScreenersHelper
+  READY_SCREEN_GUIDES = { "rsi" => "rsi-indicator", "sma" => "moving-averages-sma-vs-ema" }.freeze
+
   def sort_header_link(label, sort_key, screener)
     is_active = screener.sort == sort_key
     link_to label,
@@ -16,9 +18,26 @@ module ScreenersHelper
     tag.th(scope: "col", aria: { sort: ("ascending" if sort_keys.include?(screener.sort)) }, **, &)
   end
 
-  def ready_screens_note(session_date, list, values_now: nil)
-    [t("ready_screens.session", date: l(session_date, format: :session)), list_price_note(list),
-     (t("screen_values.rsi_note") if values_now&.followed?)].compact.join(" ")
+  def ready_screen_answer(page)
+    date = l(page.session_date, format: :session)
+    t("ready_screens.answer", count: page.total, stocks: page.stocks_count, date: date)
+  end
+
+  def ready_screen_note(page)
+    [list_price_note(page.noted_list),
+     (t("screen_values.ready_notes.#{page.screen.indicator}") if page.values_now.followed?)].compact.join(" ")
+  end
+
+  def ready_screen_study(page)
+    study = page.study
+    [t(study.verdict, scope: "ready_screens.study.verdicts"),
+     t("ready_screens.study.#{page.screen.strategy}", share: arena_share(study.beat_pct),
+                                                      stocks: arena_count(study.stocks))].join(" ")
+  end
+
+  def ready_screens_free_plan
+    searches = t("ready_screens.own.searches", count: Entitlement::FREE_DAILY_SCREENER_SCANS)
+    t("ready_screens.own.free", searches: searches, saved: free_plan_parts[:screens])
   end
 
   def new_matches_link(new_matches, text: "new_matches.link")
@@ -30,7 +49,8 @@ module ScreenersHelper
   def no_new_matches(new_matches) = t(new_matches.started? ? "new_matches.none" : "new_matches.closed")
 
   def screen_results_note(results, list, values_now)
-    note = values_now.followed? ? "screen_values.note" : "screener.results.at_the_close"
+    note = "screener.results.at_the_close"
+    note = values_now.price_crossing? ? "screen_values.crossing_note" : "screen_values.note" if values_now.followed?
     [list_price_note(list), t(note, date: l(results.pluck(:bar_date).max, format: :session))].join(" ")
   end
 
@@ -61,11 +81,13 @@ module ScreenersHelper
 
   # Kept empty until there is a value, for the refreshes to fill.
   def screen_value_now_tag(asset, values_now)
-    tag.span(screen_value_now(values_now.for(asset)), id: dom_id(asset, :value_now), class: "asset-table-price-date")
+    tag.span(screen_value_now(values_now, asset), id: dom_id(asset, :value_now), class: "asset-table-price-date")
   end
 
-  def screen_value_now(now)
+  def screen_value_now(values_now, asset)
+    now = values_now&.for(asset)
     return if now.nil?
+    return (t("screen_values.lost") unless now.holds) if values_now.price_crossing?
 
     value = screen_value(now)
     value = t("screen_values.no_longer", value: value) unless now.holds

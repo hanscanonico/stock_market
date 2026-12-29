@@ -1,7 +1,7 @@
 <%# locals: (idea:) %>
 <li class="stock-alert">
   <h2><%= t("ready_screens.#{idea.screen.key}.title") %></h2>
-  <p class="text-secondary text-sm"><%= t("stock_alerts.examples.rsi_#{idea.screen.key}.meaning") %></p>
+  <p class="text-secondary text-sm"><%= t("ready_screens.#{idea.screen.key}.meaning") %></p>
   <% if idea.matches %>
     <p class="text-sm">
       <strong><%= t("saved_screeners.found", count: idea.total) %></strong>

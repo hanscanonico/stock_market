@@ -1,0 +1,6 @@
+<%# locals: (page:) %>
+<% if page.session_date %>
+  <%= render "ready_screens/card", page: page %>
+<% else %>
+  <p class="text-muted"><%= t("movers.no_prices") %></p>
+<% end %>

@@ -43,13 +43,19 @@ fr:
       description: "Recevez un e-mail quand un actif atteint votre prix, ou quand un indicateur comme le RSI, le MACD ou une moyenne mobile remplit votre condition."
     screener:
       title: "Screener d'actions par indicateur technique"
-      description: "Trouvez les actions, ETF et cryptos dont le RSI, le MACD ou les moyennes mobiles remplissent votre condition. Actions survendues et surachetées sans compte."
+      description: "Les actions américaines qui ont surtout baissé, surtout monté ou franchi leur moyenne à 200 jours, sans compte. Ou fixez votre propre condition."
     oversold:
       title: "Actions survendues : RSI sous 30"
       description: "Les actions américaines dont le RSI à 14 jours était sous 30 à la dernière clôture, au cours actuel, et celles qui passent dessous en séance. Gratuit, sans compte."
     overbought:
       title: "Actions surachetées : RSI au-dessus de 70"
       description: "Les actions américaines dont le RSI à 14 jours dépassait 70 à la dernière clôture, au cours actuel, et celles qui passent au-dessus en séance. Gratuit, sans compte."
+    above_average:
+      title: "Actions passées au-dessus de leur moyenne à 200 jours"
+      description: "Les actions américaines qui viennent de clôturer au-dessus de leur moyenne mobile à 200 jours, au cours actuel, et celles qui la franchissent en séance."
+    below_average:
+      title: "Actions passées sous leur moyenne à 200 jours"
+      description: "Les actions américaines qui viennent de clôturer sous leur moyenne mobile à 200 jours, au cours actuel, et celles qui la franchissent en séance."
     movers:
       title: "Palmarès des actions américaines : hausses et baisses"
       description: "Les plus fortes hausses et baisses du jour et les actions américaines les plus échangées, suivies en séance, et les nouveaux plus hauts et plus bas sur 52 semaines."
@@ -216,6 +222,8 @@ fr:
         screens:
           oversold: "Actions américaines survendues"
           overbought: "Actions américaines surachetées"
+          above_average: "Actions américaines passées au-dessus de leur moyenne à 200 jours"
+          below_average: "Actions américaines passées sous leur moyenne à 200 jours"
         more:
           one: "et %{count} autre"
           other: "et %{count} autres"
@@ -763,6 +771,12 @@ fr:
       overbought:
         one: "%{count} action américaine a gagné bien plus qu'elle n'a perdu ces derniers temps : son RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
         other: "%{count} actions américaines ont gagné bien plus qu'elles n'ont perdu ces derniers temps : leur RSI a clôturé au-dessus de 70, ce que les traders appellent un surachat."
+      above_average:
+        one: "%{count} action américaine vient de clôturer au-dessus de son prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
+        other: "%{count} actions américaines viennent de clôturer au-dessus de leur prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
+      below_average:
+        one: "%{count} action américaine vient de clôturer sous son prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
+        other: "%{count} actions américaines viennent de clôturer sous leur prix moyen des 200 derniers jours, une ligne que beaucoup de traders suivent."
       more: "Choisir une autre condition"
     claude:
       title: "Une IA peut-elle battre le S&P 500 ?"
@@ -961,7 +975,6 @@ fr:
     alerts_signup: "Créez un compte gratuit pour configurer des alertes."
     alert_in_use_html: "L'offre gratuite comprend une alerte active, et la vôtre est utilisée. Mettez-la en pause ou supprimez-la dans %{alerts} pour en enregistrer une autre."
     alert_waiting: "Créez un compte gratuit pour enregistrer cette alerte. Elle vous attendra."
-    screener_signup: "Créez un compte gratuit pour choisir vous-même la condition et les actifs."
     screener_limit: "Vous avez utilisé vos %{limit} scans gratuits pour aujourd'hui."
     saved_screener_limit: "Vous avez enregistré votre recherche gratuite."
     saved_screener_notify: "L'e-mail quotidien des nouveaux résultats est une fonctionnalité Pro."
@@ -1524,8 +1537,6 @@ fr:
       flash:
         reopened: "Vous avez déjà lancé ce backtest sur les mêmes prix : le voici."
   screener:
-    title: "Screener d'actions"
-    subtitle: "Trouvez les actions, ETF, cryptos et autres actifs qui remplissent une condition sur un indicateur technique, comme un RSI sous 30."
     scans_remaining:
       zero: "Aucun scan gratuit restant aujourd'hui"
       one: "%{count} scan gratuit restant aujourd'hui"
@@ -1545,36 +1556,12 @@ fr:
       empty: "Aucun actif ne correspond aux critères."
       invalid: "Veuillez corriger les erreurs du formulaire avant de lancer le scan."
 
-  ready_screens:
-    back: "← Screener"
-    session: "Actions américaines à la clôture du %{date}."
-    value: "RSI (14)"
-    see_all: "Voir les %{count}"
-    guide: "Comprendre le RSI"
-    open: "Ouvrir cette recherche dans le screener pour la modifier"
-    method: "L'indice de force relative (RSI) à 14 jours compare les hausses et les baisses récentes, de 0 à 100. Sous 30, on parle souvent d'action survendue, et au-dessus de 70 d'action surachetée. Il décrit des mouvements passés : une action peut y rester des semaines, et aucun des deux niveaux ne dit où ira le cours. La liste porte sur les actions cotées aux États-Unis que nous suivons et qui valent au moins 1 $, pas sur tout le marché."
-    signup:
-      one: "Une autre condition ? Un compte gratuit passe en revue actions, ETF, cryptos et plus encore avec l'indicateur de votre choix, %{count} fois par jour."
-      other: "Une autre condition ? Un compte gratuit passe en revue actions, ETF, cryptos et plus encore avec l'indicateur de votre choix, %{count} fois par jour."
-    oversold:
-      title: "Actions survendues : RSI sous 30"
-      none: "Aucune action n'a clôturé avec un RSI à 14 jours sous 30."
-      count:
-        one: "%{count} action a clôturé avec un RSI à 14 jours sous 30."
-        other: "%{count} actions ont clôturé avec un RSI à 14 jours sous 30, du plus bas au plus haut."
-    overbought:
-      title: "Actions surachetées : RSI au-dessus de 70"
-      none: "Aucune action n'a clôturé avec un RSI à 14 jours au-dessus de 70."
-      count:
-        one: "%{count} action a clôturé avec un RSI à 14 jours au-dessus de 70."
-        other: "%{count} actions ont clôturé avec un RSI à 14 jours au-dessus de 70, du plus haut au plus bas."
-
   saved_screeners:
     index:
       title: "Recherches enregistrées"
       new_screen: "Nouvelle recherche"
       how: "Chacune est relancée tous les jours, sur les dernières clôtures, sauf si vous la mettez en pause."
-      empty: "Vous n'avez aucune recherche enregistrée. En voici deux pour commencer. Une fois enregistrées, elles parcourent aussi les actions européennes."
+      empty: "Vous n'avez aucune recherche enregistrée. En voici quatre pour commencer. Une fois enregistrées, elles parcourent aussi les actions européennes."
     form:
       name_placeholder: "Nommez cette recherche"
       save: "Enregistrer cette recherche"
@@ -1585,6 +1572,8 @@ fr:
     ideas:
       oversold: "Actions survendues"
       overbought: "Actions surachetées"
+      above_average: "Actions passées au-dessus de leur moyenne à 200 jours"
+      below_average: "Actions passées sous leur moyenne à 200 jours"
       list: "Voir la liste"
     found:
       zero: "Aucune action américaine à la dernière clôture."

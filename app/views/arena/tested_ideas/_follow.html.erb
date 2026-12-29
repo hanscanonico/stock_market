@@ -1,6 +1,6 @@
 <%# locals: (idea:) %>
 <p class="tested-idea-stance"><%= tested_idea_stance(idea) %></p>
-<div class="tested-idea-next">
+<div class="choice-card-next">
   <%= button_to t("arena.follows.start"), new_arena_follow_path, method: :get, class: "btn btn-outline btn-sm arena-follow",
                                                                  form: { data: { turbo_frame: "_top" } },
                                                                  params: { strategy: idea.key, asset: idea.symbol } %>

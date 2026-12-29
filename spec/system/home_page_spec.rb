@@ -239,14 +239,14 @@ RSpec.describe "Home page" do
     it "changes for another idea or another asset without leaving the page, and says the answer aloud", :aggregate_failures do
       visit root_path
       expect(page).to have_css("#tested_idea", text: "Buy Apple after a sharp drop in a long rise.")
-      expect(page).to have_css(".tested-idea-verdict", text: "No: simply holding Apple did better.")
+      expect(page).to have_css(".choice-card-answer", text: "No: simply holding Apple did better.")
 
       click_link "Golden cross"
-      expect(page).to have_css(".tested-idea-verdict", text: "Yes: it did better than simply holding Apple.")
+      expect(page).to have_css(".choice-card-answer", text: "Yes: it did better than simply holding Apple.")
       expect(page).to have_css("[role=status]", text: "Yes: it did better than simply holding Apple.", visible: :all)
 
       within("#tested_idea") { click_link "Bitcoin" }
-      expect(page).to have_css(".tested-idea-verdict", text: "No: it lost money, and simply holding Bitcoin did better.")
+      expect(page).to have_css(".choice-card-answer", text: "No: it lost money, and simply holding Bitcoin did better.")
       expect(page.all("#tested_idea [aria-current]").map(&:text)).to eq(["Golden cross", "Bitcoin"])
       expect(focused_text).to eq("Bitcoin")
       expect(page).to have_current_path(root_path)
@@ -262,7 +262,7 @@ RSpec.describe "Home page" do
       end
 
       def field = find_by_id("tested_stock")
-      def verdict(text) = have_css(".tested-idea-verdict", text: text)
+      def verdict(text) = have_css(".choice-card-answer", text: text)
 
       it "tests the idea on the stock that a visitor looks up, then another idea on it", :aggregate_failures do
         visit root_path
