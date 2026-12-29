@@ -6,14 +6,13 @@ module ArenaBacktestsHelper
 
   # All of them, in the order of the page.
   def arena_backtest_checks(page)
-    [arena_backtest_verdict(page), *arena_verdict_checks(page), page.benchmark_note, arena_skipped_trades(page),
-     arena_random_dates_check(page.random_dates)].compact
+    [arena_backtest_verdict(page), *arena_verdict_checks(page), arena_late_starts(page.late_starts),
+     page.benchmark_note, arena_skipped_trades(page), arena_random_dates_check(page.random_dates)].compact
   end
 
   # Those under the verdict on the page.
   def arena_verdict_checks(page)
-    [arena_even_split_check(page), arena_untouched_check(page), arena_late_assets(page.late_assets),
-     arena_late_starts(page.late_starts)].compact
+    [arena_even_split_check(page), arena_untouched_check(page), arena_late_assets(page.late_assets)].compact
   end
 
   def arena_backtest_verdict(page)
@@ -22,8 +21,11 @@ module ArenaBacktestsHelper
     t(page.verdict, scope: "arena.backtests.verdict", stake: arena_money(Arena::Backtest::STAKE),
                     value: arena_money(page.final_value),
                     gap: arena_gap(page.final_value, page.benchmark_final_value),
-                    symbol: page.benchmark_symbol, benchmark: arena_money(page.benchmark_final_value))
+                    asset: arena_held_name(page.benchmark_symbol), benchmark: arena_money(page.benchmark_final_value))
   end
+
+  # The name that a sentence can hold, for the assets that have one.
+  def arena_held_name(symbol) = t("arena.examples.assets.#{symbol.downcase}.in_text", default: symbol)
 
   def arena_even_split_check(page)
     return unless page.even_split_verdict

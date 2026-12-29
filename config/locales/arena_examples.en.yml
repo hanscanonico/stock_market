@@ -28,7 +28,7 @@ en:
       title: "%{name}: the strategy, tested"
       back: "← All tested strategies"
       all: "All tested strategies"
-      line: "%{stake} became %{value} from %{from} to %{to}. Holding %{symbol} gave %{benchmark}."
+      line: "%{stake} became %{value} from %{from} to %{to}. Holding %{asset} gave %{benchmark}."
       line_alone: "%{stake} became %{value} from %{from} to %{to}."
       see: "See the full result"
       rules: "The rules it followed"
@@ -46,7 +46,8 @@ en:
       single:
         heading: "The same rules on a single asset"
         name: "%{name} on %{asset}"
-        lead: "The “%{strategy}” strategy, trading only %{asset}. The money waits in cash the rest of the time."
+        lead: "%{rule} The money waits in cash the rest of the time."
+        now: "Where it stands now"
         winner: "%{result}, more than holding"
         tally: "Of %{total} tests on a single asset, %{won} beat simply holding it and %{calmer} had a smaller worst drop."
         holding_tally:
@@ -67,6 +68,7 @@ en:
         slv: { label: "Silver (SLV)", in_text: "silver (SLV)" }
         tlt: { label: "US Treasuries (TLT)", in_text: "US Treasuries (TLT)" }
         btc-usd: { label: "Bitcoin", in_text: "Bitcoin" }
+        gc=f: { in_text: "gold" }
         aapl: { label: "Apple", in_text: "Apple" }
         msft: { label: "Microsoft", in_text: "Microsoft" }
         nvda: { label: "Nvidia", in_text: "Nvidia" }

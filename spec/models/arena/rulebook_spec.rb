@@ -217,6 +217,13 @@ RSpec.describe Arena::Rulebook do
         expect(pitches.uniq).to eq(pitches)
         expect(names.uniq).to eq(names) unless key == "supertrend" # the same word in French
       end
+
+      it "says what #{key} does with one asset, in both languages", :aggregate_failures do
+        rules = I18n.available_locales.map { |locale| I18n.with_locale(locale) { template.rule_on("Coca-Cola") } }
+
+        expect(rules).to all(include("Coca-Cola").and(end_with(".")))
+        expect(rules.uniq).to eq(rules)
+      end
     end
   end
 end

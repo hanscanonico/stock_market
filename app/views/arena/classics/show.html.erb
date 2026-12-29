@@ -4,17 +4,15 @@
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, arena_classics_text(@page, :headline) => arena_classics_url(@page.section) }, @page.name) %>
 
 <div class="container mt-6">
-  <%= link_to arena_classics_text(@page, :back), arena_classics_path(@page.section), class: "back-link" %>
+  <%= render "arena/topbar", back: arena_classics_text(@page, :back), path: arena_classics_path(@page.section) %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(arena_classics_text(@page, :title, name: @page.in_text).upcase_first) %></h1>
     <p class="arena-lead"><%= @page.idea %></p>
     <%= render "holdings", recipe: @page.recipe, funds: @page.funds %>
-    <p class="text-muted"><%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %></p>
-    <p class="text-sm text-muted"><%= arena_backtest_caveats.join(" ") %></p>
-    <%= render "shared/share_button" %>
   </header>
 
-  <%= render "arena/backtests/results", page: result %>
+  <%= render "arena/backtests/outcome", page: result %>
+  <%= render "arena/backtests/details", page: result %>
 
   <section class="arena-panel arena-offer">
     <div>

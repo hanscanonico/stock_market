@@ -4,41 +4,34 @@
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, @page.name) %>
 
 <div class="container mt-6">
-  <%= link_to t("arena.examples.back"), arena_examples_path, class: "back-link" %>
+  <%= render "arena/topbar", back: t("arena.examples.back"), path: arena_examples_path %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(t("arena.examples.title", name: @page.name)) %></h1>
     <p class="arena-lead"><%= @page.lead %></p>
-    <p class="text-muted">
-      <%= t("arena.backtests.show.window", from: arena_date(result.starts_on), to: arena_date(result.ends_on)) %>
-    </p>
-    <% if @page.stance %>
-      <p><%= arena_stance_sentence(@page.stance, on: result.data_through) %></p>
-    <% end %>
-    <% if @page.now %>
-      <%= tag.p(**live_quotes_attributes("live_signal", live_test_signal_path(@page.symbol.downcase, @page.slug))) do %>
-        <%= arena_test_now(@page.now) %>
-      <% end %>
-    <% end %>
-    <p class="text-sm text-muted"><%= arena_backtest_caveats.join(" ") %></p>
-    <div class="flex flex-wrap items-center gap-2">
-      <%= render "arena/follows/button", example: @page.example, follow: @page.follow if @page.stance %>
-      <%= render "shared/share_button" %>
-    </div>
   </header>
 
-  <%= render "arena/backtests/results", page: result %>
+  <%= render "arena/backtests/outcome", page: result %>
+
+  <% if @page.stance %>
+    <section class="mb-6">
+      <h2><%= t("arena.examples.single.now") %></h2>
+      <p><%= arena_stance_sentence(@page.stance, on: result.data_through) %></p>
+      <% if @page.now %>
+        <%= tag.p(**live_quotes_attributes("live_signal", live_test_signal_path(@page.symbol.downcase, @page.slug))) do %>
+          <%= arena_test_now(@page.now) %>
+        <% end %>
+      <% end %>
+      <div class="flex flex-wrap items-center gap-2">
+        <%= render "arena/follows/button", example: @page.example, follow: @page.follow %>
+      </div>
+    </section>
+  <% end %>
+
+  <%= render "arena/backtests/details", page: result %>
 
   <h2><%= t("arena.examples.rules") %></h2>
   <%= render "arena/recipe", recipe: result.recipe %>
   <p class="text-sm text-muted"><%= render "arena/settings", settings: result.settings %></p>
-
-  <%= render "arena/backtests/alerts", alerts: result.alerts if result.alerts.any? %>
-
-  <%= render "arena/examples/settings", test: @page.settings if @page.settings %>
-
-  <%= render "arena/examples/stocks", stocks: @page.stocks, name: @page.name if @page.stocks %>
-
-  <%= render "arena/examples/singles", singles: @page.singles, template: @page.template if @page.singles.many? %>
 
   <section class="arena-panel arena-offer">
     <div>
@@ -47,6 +40,14 @@
     </div>
     <%= link_to t("arena.examples.offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
   </section>
+
+  <%= render "arena/backtests/alerts", alerts: result.alerts if result.alerts.any? %>
+
+  <%= render "arena/examples/settings", test: @page.settings if @page.settings %>
+
+  <%= render "arena/examples/stocks", stocks: @page.stocks, name: @page.name if @page.stocks %>
+
+  <%= render "arena/examples/singles", singles: @page.singles, template: @page.template if @page.singles.many? %>
 
   <% if @page.others.any? %>
     <h2><%= @page.others_heading %></h2>

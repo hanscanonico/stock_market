@@ -5,6 +5,10 @@ en:
         held: "holding since %{since}"
         cash: "in cash since %{since}"
         untraded: "in cash, no trade yet"
+      last_trade:
+        held: "bought on %{since}"
+        cash: "sold on %{since}"
+        untraded: "no trade yet"
       sentence:
         held: "At the close of %{on}, this strategy was invested, after buying on %{since}."
         cash: "At the close of %{on}, this strategy was in cash, after selling on %{since}."

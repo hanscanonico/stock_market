@@ -9,7 +9,7 @@
       <%= render "arena/tested_ideas/stock_search", idea: idea %>
     <% end %>
   </div>
-  <p class="tested-idea-rule"><%= t("homepage.tested_idea.rules.#{idea.key}", asset: idea.asset_in_text) %></p>
+  <p class="tested-idea-rule"><%= idea.template.rule_on(idea.asset_in_text) %></p>
   <p class="choice-card-answer" data-announcer-target="news"><%= t("homepage.tested_idea.verdicts.#{idea.verdict}", asset: idea.asset_in_text) %></p>
   <p class="tested-idea-became"><%= t("homepage.tested_idea.became", amount: arena_money(Arena::Backtest::STAKE)) %></p>
   <dl class="big-figures">

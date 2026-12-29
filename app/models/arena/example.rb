@@ -32,6 +32,7 @@ module Arena
     end
 
     def asset_in_text = I18n.t("arena.examples.assets.#{symbol.downcase}.in_text")
+    def rule = template.rule_on(asset_in_text)
 
     def path_params
       { slug: template.slug, asset: symbol&.downcase }

@@ -12,7 +12,7 @@ RSpec.describe "Arena::TestedIdeas" do
   it "gives the home page's frame the short version, and anyone else the whole test", :aggregate_failures do
     get_in_frame "/alpha-arena/examples/golden-cross/aapl"
     expect(response.parsed_body.css("turbo-frame#tested_idea").size).to eq(1)
-    expect(text).to include("Own Apple only while its 50-day average price is above its 200-day average. Yes: it did better than simply holding Apple.",
+    expect(text).to include("Own Apple only while the 50-day average price is above the 200-day average. Yes: it did better than simply holding Apple.",
                             "What $100,000 became, trading costs included Golden cross $112,000 down 20% at worst",
                             "Simply holding $105,000 down 30% at worst always invested", "Month by month, Mar 3 to Apr 30, 2025",
                             "At the close of Apr 30, 2025, it held Apple, bought on Apr 1, 2025.")

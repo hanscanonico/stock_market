@@ -1,11 +1,4 @@
 <% stake = arena_money(Arena::Backtest::STAKE) %>
-<% if (verdict = arena_backtest_verdict(page)) %>
-  <p class="arena-verdict"><%= verdict %></p>
-<% end %>
-<% arena_verdict_checks(page).each do |check| %>
-  <p class="arena-verdict-check"><%= check %></p>
-<% end %>
-
 <div class="arena-stats">
   <%= render "arena/stat", label: t("arena.backtests.summary.became", amount: stake), value: arena_money(page.final_value),
                            note: arena_pct(page.total_return_pct), tone: arena_return_class(page.total_return_pct) %>

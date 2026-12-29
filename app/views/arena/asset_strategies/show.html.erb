@@ -4,18 +4,17 @@
 <%= breadcrumb_json_ld({ t("nav.alpha_arena") => alpha_arena_url, t("arena.examples.headline") => arena_examples_url }, headline) %>
 
 <div class="container mt-6">
-  <%= link_to t("arena.examples.back"), arena_examples_path, class: "back-link" %>
+  <%= render "arena/topbar", back: t("arena.examples.back"), path: arena_examples_path %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(headline) %></h1>
     <p class="arena-lead"><%= arena_best_strategy(@page) %></p>
     <p><%= @page.tests.tally %> <%= arena_calmest_strategy(@page) %> <%= @page.tests.left_out_note %></p>
     <p class="text-muted"><%= t("assets.show.strategy_tests.lead", from: arena_date(@page.starts_on), to: arena_date(@page.ends_on)) %></p>
-    <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
-    <%= render "shared/share_button" %>
   </header>
 
   <h2><%= t("arena.asset_strategies.ranking") %></h2>
   <%= render "ranking", rows: @page.rows %>
+  <p class="text-sm text-muted mb-6"><%= t("arena.backtests.hypothetical") %></p>
 
   <%= render "arena/signals/follow", now: @page.now, url: live_asset_signals_path(@page.symbol.downcase) if @page.now %>
 

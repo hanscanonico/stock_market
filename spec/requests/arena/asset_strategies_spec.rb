@@ -49,9 +49,10 @@ RSpec.describe "Arena strategies on one asset" do
     get "/alpha-arena/strategies/btc-usd"
 
     expect(rows("The strategies, from best to worst"))
-      .to eq([["Golden cross holding since Mar 10, 2025", "$120,000", "—", "-20.00%", "90%", "20%"],
-              ["Simply holding", "$105,000", "—", "-30.00%", "—", "100%"],
-              ["Breakout in cash, no trade yet", "$102,000", "—", "-12.00%", "90%", "20%"]])
+      .to match([["Golden cross Own Bitcoin only while the 50-day average price is above the 200-day average. bought on Mar 10, 2025",
+                  "$120,000", "—", "-20.00%", "90%", "20%"],
+                 ["Simply holding", "$105,000", "—", "-30.00%", "—", "100%"],
+                 [/\ABreakout Buy Bitcoin when .* no trade yet\z/, "$102,000", "—", "-12.00%", "90%", "20%"]])
     expect(chart["datasets"].map { |line| line.values_at("label", "data") })
       .to eq([["Golden cross", [100_000, 112_000]], ["Breakout", [100_000, 102_000]], ["Simply holding", [100_000, 105_000]]])
   end
