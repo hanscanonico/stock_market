@@ -4,5 +4,5 @@
   <p class="simulation-gain"><%= simulation_gain(sim.sides.first) %></p>
 <% end %>
 <% if (waiting = simulation_waiting(sim)) %>
-  <p><%= waiting %></p>
+  <p><%= waiting %> <span class="text-sm text-muted"><%= t("investment_simulations.waiting.basis") %></span></p>
 <% end %>

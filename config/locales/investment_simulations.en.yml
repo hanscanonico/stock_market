@@ -50,6 +50,7 @@ en:
       less: "Waiting each time for a price %{fall} below the highest so far would have left you with %{change} less."
       more: "Waiting each time for a price %{fall} below the highest so far would have left you with %{change} more."
       same: "Waiting each time for a price %{fall} below the highest so far would have made almost no difference."
+      basis: "The money that waits earns no interest here, and only closing prices count."
     chart:
       label: "Value over time of what was invested in %{names}, beside the money invested"
       unit: "%{name} in %{unit}"
@@ -71,7 +72,6 @@ en:
       price_today: "Price today"
       price_past: "Price on %{date}"
     notes:
-      waiting: "The money that waits earns no interest here, and only closing prices count."
       left_out: "We have no prices of %{name} in this period, so there's nothing to compare with."
       second_refused: "To compare, choose a second asset from the list, different from the first."
       two_currencies: "These two results are in different currencies. Each return is in its asset's own currency and leaves out exchange-rate changes."

@@ -34,7 +34,8 @@ module Assistant
     # In the words of the page.
     def notes_on(simulation)
       waiting = helpers.simulation_waiting(simulation)
-      [without_second(simulation), waiting, *helpers.simulation_notes(simulation)].compact
+      basis = I18n.t("investment_simulations.waiting.basis") if waiting
+      [without_second(simulation), waiting, basis, *helpers.simulation_notes(simulation)].compact
     end
 
     def without_second(simulation)

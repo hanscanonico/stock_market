@@ -127,11 +127,6 @@ RSpec.describe InvestmentSimulationHelper do
       expect(helper.simulation_notes(simulate(cac40, dax)).sole).to start_with("CAC 40: dividends are left out, as in the index itself")
       expect(helper.simulation_notes(simulate(stock, frequency: "once"))).to be_empty
     end
-
-    it "says how the payments that wait are counted, for a plan" do
-      expect(helper.simulation_notes(simulate(stock)))
-        .to eq(["The money that waits earns no interest here, and only closing prices count."])
-    end
   end
 
   describe "#simulation_waiting" do

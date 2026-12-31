@@ -48,7 +48,8 @@ RSpec.describe "A simulation at the current price" do
   # No close is 10% under a higher one: the $300 would have waited all along.
   def worth(value, gain, price, waiting = "40.0% less")
     { "simulation_outcome" => "$100 a month in Apple since October 2026 would be worth #{value} today. #{gain} on $300 invested " \
-                              "Waiting each time for a price 10% below the highest so far would have left you with #{waiting}.",
+                              "Waiting each time for a price 10% below the highest so far would have left you with #{waiting}. " \
+                              "The money that waits earns no interest here, and only closing prices count.",
       "simulation_figures" => "Purchases 3 Quantity held 2.5 Average price paid $120.00 Price today #{price}" }
   end
 
