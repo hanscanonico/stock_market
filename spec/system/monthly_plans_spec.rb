@@ -41,6 +41,16 @@ RSpec.describe "What $100 a month became" do
       expect(page.text.index("Dividends reinvested. Up to")).to be < page.text.index("Without dividends. Up to")
     end
 
+    it "draws what each starting year became, with what was paid in marked across it", :aggregate_failures do
+      visit "/monthly-investing-results"
+
+      expect(small_chart).to include(label: "S&P 500: what $100 a month has become, by the year it started", legend: ["Worth", "Paid in"])
+      expect(small_chart[:readings].flatten.values_at(0, -1)).to eq(["2010 · Worth $18,400 · Paid in $12,300", "2020 · Worth $400 · Paid in $300"])
+      expect(small_chart[:names].compact_blank).to eq(%w[2010 2015 2020])
+      expect(small_chart[:scale]).to include("$0", "$10K")
+      expect(small_chart(1)[:readings].flatten.last).to eq("2020 · Worth €200 · Paid in €300")
+    end
+
     it "puts the CAC 40 first in French, and opens from the guide", :aggregate_failures do
       visit "/fr/articles/strategie-dca-investissement-programme"
       click_link "ce que 100 € par mois sont devenus"
@@ -48,6 +58,9 @@ RSpec.describe "What $100 a month became" do
       expect(page).to have_current_path("/fr/monthly-investing-results")
       expect(names).to eq(["CAC 40", "S&P 500"])
       expect(page).to have_text("Sur les 3 déjà terminés, autant ont fini au-dessus de 10 200 € qu'en dessous, et 3 ont fini sous la somme versée. Le pire, de janvier 2010 à décembre 2019, a fini à 9 600 €.", normalize_ws: true)
+      expect(small_chart[:label].gsub(/[[:space:]]/, " ")).to eq("CAC 40 : ce que sont devenus 100 € par mois, selon l'année de départ")
+      expect(small_chart[:readings].flatten.last.gsub(/[[:space:]]/, " ")).to eq("2020 · Valeur 200 € · Versé 300 €")
+      expect(small_chart[:scale].map { it.gsub(/[[:space:]]/, " ") }).to include("0 €", "10 k €")
       expect(tables.first.first).to eq("Au pire | 9 600 € 2010–2019")
     end
 

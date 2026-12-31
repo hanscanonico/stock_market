@@ -22,6 +22,8 @@ fr:
       count: "%{count} sur %{total}"
     starts:
       title: "Selon l'année de départ, jusqu'au %{date}"
+      chart_label: "%{name} : ce que sont devenus %{amount} par mois, selon l'année de départ"
+      chart: "Ce que sont devenus %{amount} par mois, selon l'année de départ"
       table: "%{name} : valeur d'un plan mensuel selon l'année de départ"
       year: "Depuis janvier"
       paid: "Versé"
