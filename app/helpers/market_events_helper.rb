@@ -112,7 +112,7 @@ module MarketEventsHelper
   end
 
   def market_event_alert(page)
-    return unless page.alertable?
+    return unless page.still_priced?
 
     alert = page.alert
     return tag.p(t("market_events.show.alert.none"), class: "text-muted text-sm mt-2") unless alert

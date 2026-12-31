@@ -45,11 +45,11 @@ module MarketEvents
       Charts::Columns.new(shown_rows.to_h { |row| [row.sessions, [row.cases.change, row.any.change]] })
     end
 
-    def alertable? = !asset.retired? && asset.recently_priced?
+    def still_priced? = !asset.retired? && asset.recently_priced?
 
     # Nil for a streak, which no alert can follow, and for an asset no alert can be set on.
     def alert
-      return unless alertable?
+      return unless still_priced?
       return indicator_alert(Indicators::ReadyAlert.fetch(event.ready_alert)) if event.ready_alert
 
       case event.kind
