@@ -62,6 +62,7 @@ fr:
           title: "Performances annuelles"
           label: "%{name} : performances annuelles"
       euro_returns:
+        chart: "%{name} : performances annuelles, en euros et en dollars"
         year: "Année"
         dollars: "En dollars"
         euros: "En euros"
@@ -132,6 +133,7 @@ fr:
         year: "Année"
         fund: "%{symbol}, en %"
         multiplied: "Triple, en %"
+        tripled: "Triple de %{symbol}"
         caption: "Triple : la variation de QQQ sur l'année, multipliée par trois. Variation sur chaque année civile complète, en dollars, dividendes réinvestis."
         summary: "%{leveraged} a terminé sous le triple de %{plain} dans %{short} des %{total} années complètes depuis %{from}."
       yearly_duel:
@@ -139,6 +141,9 @@ fr:
         ahead: "En tête"
         us_and_world:
           table: "Les actions américaines et le reste du monde développé, année par année"
+          names:
+            first: "États-Unis"
+            second: "Reste du monde"
           first: "États-Unis, en %"
           second: "Reste du monde, en %"
           leaders:
@@ -148,6 +153,9 @@ fr:
           summary: "Le reste du monde développé a fait mieux dans %{ahead} des %{total} années complètes depuis %{from}."
         equal_weight:
           table: "Le S&P 500 et sa version équipondérée, année par année"
+          names:
+            first: "S&P 500"
+            second: "Équipondéré"
           first: "S&P 500, en %"
           second: "Équipondéré, en %"
           leaders:

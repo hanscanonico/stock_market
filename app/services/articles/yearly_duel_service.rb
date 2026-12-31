@@ -15,6 +15,7 @@ module Articles
     end
     Result = Data.define(:first, :second, :rows) do
       def second_ahead = rows.count { |row| row.leader == :second }
+      def chart = Charts::Columns.new(rows.to_h { |row| [row.year, [row.first, row.second]] })
     end
 
     def initialize(first:, second:)

@@ -62,6 +62,7 @@ en:
           title: "Annual returns"
           label: "%{name}: annual returns"
       euro_returns:
+        chart: "%{name}: annual returns, in euros and in dollars"
         year: "Year"
         dollars: "In dollars"
         euros: "In euros"
@@ -132,6 +133,7 @@ en:
         year: "Year"
         fund: "%{symbol}, %"
         multiplied: "Three times, %"
+        tripled: "Three times %{symbol}"
         caption: "Three times: QQQ's change over the year, multiplied by three. Change over each full calendar year, dividends reinvested."
         summary: "%{leveraged} ended below three times %{plain} in %{short} of the %{total} full years since %{from}."
       yearly_duel:
@@ -139,6 +141,9 @@ en:
         ahead: "Ahead"
         us_and_world:
           table: "US stocks and the rest of the developed world, year by year"
+          names:
+            first: "US"
+            second: "Rest of the world"
           first: "US, %"
           second: "Rest of the world, %"
           leaders:
@@ -148,6 +153,9 @@ en:
           summary: "The rest of the developed world was ahead in %{ahead} of the %{total} full years since %{from}."
         equal_weight:
           table: "The S&P 500 and its equal-weight version, year by year"
+          names:
+            first: "S&P 500"
+            second: "Equal weight"
           first: "S&P 500, %"
           second: "Equal weight, %"
           leaders:

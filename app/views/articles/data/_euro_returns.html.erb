@@ -6,7 +6,12 @@
             dollars: article_percent(result.average(:dollars)), euros: article_percent(result.average(:converted))) %>
     </p>
   <% end %>
-  <div class="article-table-wrap">
+  <% label = t("articles.data.euro_returns.chart", name: result.series.name) %>
+  <% names = [t("articles.data.euro_returns.euros"), t("articles.data.euro_returns.dollars")] %>
+  <% years = result.rows.map { article_year_label(it) } %>
+  <%= render "shared/column_chart", chart: result.chart,
+                                    **article_two_series_words(result.chart, label: label, series: names, years: years) %>
+  <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= label %>">
     <table class="article-table">
       <thead>
         <tr>

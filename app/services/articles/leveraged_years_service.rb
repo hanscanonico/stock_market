@@ -10,6 +10,7 @@ module Articles
     end
     Result = Data.define(:plain, :leveraged, :rows) do
       def short_count = rows.count(&:short?)
+      def chart = Charts::Columns.new(rows.to_h { |row| [row.year, [row.leveraged, row.multiplied]] })
     end
 
     def initialize(plain:, leveraged:, times:)
