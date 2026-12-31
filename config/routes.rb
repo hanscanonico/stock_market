@@ -211,6 +211,7 @@ Rails.application.routes.draw do
     get "market-dates.ics", to: "market_date_files#show", as: :market_date_file, format: false
     resources :market_dates, path: "market-dates", only: :index
     resources :super_bowls, path: "super-bowl-indicator", only: :index
+    get "dogs-of-the-dow", to: "dogs_of_the_dow#index", as: :dogs_of_the_dow
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
     resources :fed_chairs, path: "stocks-by-fed-chair", only: :index

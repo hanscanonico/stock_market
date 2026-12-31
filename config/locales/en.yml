@@ -92,6 +92,7 @@ en:
       extremes: "The worst and best days of the S&P 500, with their dates"
       ai_assistants: "Questions that an AI assistant can answer with VantageLedger"
       super_bowl: "The Super Bowl indicator: each winner, the S&P 500 that year, and whether the rule was right"
+      dogs_of_the_dow: "The Dogs of the Dow: the ten highest-yielding Dow stocks of each year next to a Dow fund, dividends included"
     llms_txt:
       summary: "VantageLedger shows what an investing idea would have made on past prices, next to simply holding: a trading strategy, a sum invested once or an amount every month. It also finds the stocks that meet a condition today, sends email alerts, ranks AI models and trading rules that trade fake money, and publishes free investing guides and market statistics in English and French. It covers stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open and technical indicators on daily closes."
       sections: "Main sections"

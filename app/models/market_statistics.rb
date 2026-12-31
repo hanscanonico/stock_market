@@ -24,7 +24,8 @@ module MarketStatistics
       "/holding-periods" => "holding_periods",
       "/monthly-investing-results" => "monthly_plans",
       "/monthly-investing-day" => "purchase_days",
-      "/next-year-returns" => "next_years"
+      "/next-year-returns" => "next_years",
+      "/dogs-of-the-dow" => "dogs_of_the_dow"
     },
     calendar: {
       "/returns-by-month" => "calendar_months",

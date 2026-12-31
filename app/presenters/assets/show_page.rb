@@ -138,6 +138,13 @@ module Assets
 
     def record_days = RecordDays.find(asset.symbol)
     def drawdowns = Drawdowns::ShowPage.find(asset.symbol)
+
+    def dogs_of_the_dow
+      return @dogs_of_the_dow if defined?(@dogs_of_the_dow)
+
+      @dogs_of_the_dow = DogsOfTheDow::IndexPage.year_of(asset.symbol)
+    end
+
     def alertable? = !asset.retired?
 
     def strategy_tests

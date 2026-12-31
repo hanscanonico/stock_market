@@ -31,6 +31,7 @@ module Sitemaps
       "/triple-witching-days" => [WitchingDays::IndexPage, "daily"],
       "/clock-changes" => [ClockChanges::IndexPage, "daily"],
       "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
+      "/dogs-of-the-dow" => [DogsOfTheDow::IndexPage, "daily"],
       "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
       "/stocks-by-president" => [Presidents::IndexPage, "daily"],
       "/stocks-by-fed-chair" => [FedChairs::IndexPage, "daily"],

@@ -79,6 +79,7 @@ fr:
       extremes: "Les pires et les meilleures séances du CAC 40, avec leurs dates"
       ai_assistants: "Des questions auxquelles un assistant IA peut répondre avec VantageLedger"
       super_bowl: "L'indicateur du Super Bowl : chaque vainqueur, le S&P 500 cette année-là, et si la règle a eu raison"
+      dogs_of_the_dow: "Les chiens du Dow : les dix actions du Dow au meilleur rendement de chaque année face à un fonds sur le Dow, dividendes compris"
     alpha_arena:
       title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
       agent_title: "%{name} : résultats face au S&P 500"
