@@ -17,6 +17,22 @@ RSpec.describe "What happened next" do
     within("[aria-label='#{caption}']") { all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish } } }
   end
 
+  it "opens the cases of a figure of the table, which fits a small phone", :aggregate_failures, :js do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    seed("NVDA")
+    MarketEvents::MonthLaterService.call(asset: Asset.find_by_symbol("NVDA").tap { it.update!(last_synced_at: Time.current) })
+    accept_cookie_consent
+    emulate_width(320)
+    visit "/fr/what-happened-next"
+
+    expect(page).to have_css("#market_event_questions td", text: /\d+ % sur 26\ncontre \d+ %\z/)
+    expect(page_overflow).to eq(0)
+    within("#market_event_questions") { first("td a").click }
+    expect(page).to have_current_path("/fr/what-happened-next/NVDA/falls-10-percent-in-a-week")
+  ensure
+    clear_emulated_width
+  end
+
   context "without JavaScript" do
     before { driven_by(:rack_test) }
 

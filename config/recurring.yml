@@ -59,10 +59,10 @@ production:
   database_prewarm:
     class: DatabasePrewarmJob
     schedule: "30 6 * * *"
-  # Soon after the syncs of the indexes, of the funds and of the assets behind.
+  # Soon after each sync, and after a deploy that empties what it keeps. It has nothing to work out in between.
   market_statistics_prewarm:
     class: MarketStatisticsPrewarmJob
-    schedule: "6,40 3,5,10 * * *"
+    schedule: "6,25,40,55 * * * *"
   evaluate_indicator_alerts:
     class: EvaluateIndicatorAlertsJob
     schedule: "0 7 * * *"

@@ -2,11 +2,11 @@
 
 module MarketEvents
   class IndexPage
-    # +month+ is a MonthLaterService::Result, nil until it is worked out.
-    Row = Data.define(:symbol, :name, :month) do
-      def cell(event) = month&.cells&.[](event.slug)
+    # +cells+ are those of MonthLaterService, nil until they are worked out.
+    Row = Data.define(:asset, :cells) do
+      def cell(event) = cells&.[](event.slug)
     end
-    Question = Data.define(:symbol, :name, :event)
+    Question = Data.define(:asset, :event)
 
     attr_reader :symbol, :event
 
@@ -26,18 +26,24 @@ module MarketEvents
       @asset ||= self.class.assets.find_by(symbol: symbol.to_s) || self.class.assets.find_by(symbol: symbol.to_s.upcase)
     end
 
-    def prepare = questioned.each { MonthLaterService.call(asset: it) }
+    # One asset that fails leaves the others to be worked out.
+    def prepare
+      questioned.each do |asset|
+        MonthLaterService.call(asset: asset)
+      rescue StandardError => e
+        Rails.logger.error("The past moves of #{asset.symbol} failed: #{e.class}: #{e.message}")
+        Sentry.capture_exception(e, extra: { symbol: asset.symbol }) if Sentry.initialized?
+      end
+    end
 
     def rows
-      @rows ||= questioned.map do |asset|
-        Row.new(symbol: asset.symbol, name: asset.processed_name, month: MonthLaterService.kept(asset: asset))
-      end
+      @rows ||= questioned.map { Row.new(asset: it, cells: MonthLaterService.kept(asset: it)) }
     end
 
     def more_questions
       questioned.flat_map do |found|
         (MarketEvent::INDEXED.fetch(found.symbol) - MarketEvent::COMPARED).map do |event|
-          Question.new(symbol: found.symbol, name: found.processed_name, event: event)
+          Question.new(asset: found, event: event)
         end
       end
     end

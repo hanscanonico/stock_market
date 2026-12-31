@@ -18,10 +18,11 @@ en:
       intro: "Pick an asset and a move. See every past time it happened and what followed, next to what followed any day."
       questions: "Questions people ask"
       question: "%{name} %{event}"
+      question_figure: "%{name} %{event}: "
       table:
-        legend: "How often each was higher a month later: after any day, then after each move. Under 20 cases, only their number. Each figure opens its cases."
-        label: "How often each asset was higher a month after a move"
-        any: "After any day"
+        legend: "How often each was higher a month after the move and, below it, a month after any day. Under 20 cases, only their number. Each figure opens its cases."
+        label: "How often each asset was higher a month after a move, against any day"
+        any: "vs\u00a0%{any}"
         cases:
           zero: "never"
           one: "1 case"

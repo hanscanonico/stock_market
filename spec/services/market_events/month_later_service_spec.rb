@@ -18,19 +18,26 @@ RSpec.describe MarketEvents::MonthLaterService do
     MarketEvents::AnswerService.call(asset: stock, event: MarketEvent.find(slug)).rows.find { it.horizon == :month }
   end
 
-  it "gives the share of the page of each move, beside any day's", :aggregate_failures do
+  it "gives the share of the page of each move, against that page's share after any day", :aggregate_failures do
     seed(closes)
-    result = described_class.call(asset: stock)
-    falls = month_after("falls-10-percent-in-a-week")
+    cells = described_class.call(asset: stock)
+    falls, crosses = %w[falls-10-percent-in-a-week death-cross].map { month_after(it) }
 
-    expect(result.any).to eq(falls.any.rise_share)
-    expect(result.cells["falls-10-percent-in-a-week"]).to have_attributes(count: 26, share: falls.cases.rise_share)
+    expect(cells["falls-10-percent-in-a-week"]).to have_attributes(count: 26, share: falls.cases.rise_share, any: falls.any.rise_share)
+    expect(cells["death-cross"]).to have_attributes(share: crosses.cases.rise_share, any: crosses.any.rise_share)
+    expect(crosses.any.rise_share).not_to eq(falls.any.rise_share)
   end
 
   it "gives no share under 20 cases, only how many there are" do
     seed(closes.first(330))
 
-    expect(described_class.call(asset: stock).cells["falls-10-percent-in-a-week"]).to have_attributes(count: 8, share: nil)
+    expect(described_class.call(asset: stock)["falls-10-percent-in-a-week"]).to have_attributes(count: 8, share: nil, any: nil)
+  end
+
+  it "counts a case less than a month old, but not towards a share" do
+    seed(closes.first(800))
+
+    expect(described_class.call(asset: stock)["falls-10-percent-in-a-week"]).to have_attributes(count: 20, share: nil)
   end
 
   it "keeps the result until the next sync, and never works it out to read it", :aggregate_failures do

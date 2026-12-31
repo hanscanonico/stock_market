@@ -4,7 +4,6 @@
     <thead>
       <tr>
         <th scope="col"><%= t("market_events.form.asset") %></th>
-        <th scope="col"><%= t("market_events.index.table.any") %></th>
         <% MarketEvent::COMPARED.each do |event| %>
           <th scope="col"><%= market_event_text(event, :label).upcase_first %></th>
         <% end %>
@@ -13,8 +12,7 @@
     <tbody>
       <% rows.each do |row| %>
         <tr>
-          <th scope="row"><%= row.name %></th>
-          <td><%= row.month ? whole_percent(row.month.any) : "—" %></td>
+          <th scope="row"><%= row.asset.processed_name %></th>
           <% MarketEvent::COMPARED.each do |event| %>
             <td><%= market_event_cell(row, event) %></td>
           <% end %>
