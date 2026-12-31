@@ -34,6 +34,12 @@ RSpec.describe Arena::BacktestPage do
       expect(titles("custom_rules", rules(category: "etf", sell: sell))).to eq(["Custom rules on ETFs", "Règles personnalisées sur les ETF"])
     end
 
+    it "is not the well-known strategy's once a limit can sell", :aggregate_failures do
+      { stop_loss: 5, take_profit: 20, trailing_stop: 10 }.each do |limit, percent|
+        expect(titles("custom_rules", rules(:symbols => %w[AAPL], limit => percent)).first).to eq("Custom rules on Apple")
+      end
+    end
+
     it "is the name alone of a strategy that isn't made of rules", :aggregate_failures do
       classic = Arena::Classic.find("sixty_forty")
 

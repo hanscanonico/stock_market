@@ -27,6 +27,12 @@ module Arena
       @by_rules[rulebook.written_rules]
     end
 
+    # The one that +rulebook+ is, whatever each trades: a limit makes it another strategy, with other results.
+    def self.same_as(rulebook)
+      template = with_rules_of(rulebook)
+      template if template&.rulebook&.limits == rulebook.limits
+    end
+
     def self.explained_by(article)
       all.select { |template| template.guide == article.id }
     end
