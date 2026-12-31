@@ -51,6 +51,11 @@ en:
       more: "Waiting each time for a price %{fall} below the highest so far would have left you with %{change} more."
       same: "Waiting each time for a price %{fall} below the highest so far would have made almost no difference."
       basis: "The money that waits earns no interest here, and only closing prices count."
+    after_inflation:
+      month_html: "In %{month} dollars: %{invested} put in, %{value} at the end, %{return} after inflation."
+      today_html: "In today's dollars: %{invested} put in, %{value} at the end, %{return} after inflation."
+      unpublished: "Consumer prices after %{month} aren't out yet, so the months since count as no inflation."
+      dollars_only: "Only amounts in dollars have a figure after inflation: no consumer price index of another currency is stored yet."
     chart:
       label: "Value over time of what was invested in %{names}, beside the money invested"
       unit: "%{name} in %{unit}"
@@ -71,6 +76,9 @@ en:
       price_paid: "Price paid"
       price_today: "Price today"
       price_past: "Price on %{date}"
+      real_invested_month: "Invested, in %{month} dollars"
+      real_invested_today: "Invested, in today's dollars"
+      real_return: "Return after inflation"
     notes:
       left_out: "We have no prices of %{name} in this period, so there's nothing to compare with."
       second_refused: "To compare, choose a second asset from the list, different from the first."

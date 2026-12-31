@@ -10,7 +10,10 @@
 
       <%= section_title t("holding_periods.reading.title") %>
       <% %w[median overlap costs source].each do |note| %>
-        <p class="mt-2"><%= t("holding_periods.reading.#{note}") %></p>
+        <p class="mt-2"><%= holding_periods_reading(note, @page) %></p>
+      <% end %>
+      <% if @page.deflated %>
+        <p class="text-muted text-sm mt-4"><%= consumer_prices_source(read_on: @page.deflated.prices.read_on, skipped: @page.skipped_months) %></p>
       <% end %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>
