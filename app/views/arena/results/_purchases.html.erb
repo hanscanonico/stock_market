@@ -1,0 +1,38 @@
+<%# locals: (decided:) %>
+<section class="mt-6" id="what-decided">
+  <h2><%= t("arena.what_decided.title") %></h2>
+  <p class="text-sm text-muted"><%= t("arena.what_decided.lead") %></p>
+  <div class="assets-table-container arena-compact">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th><%= t("arena.table.agent") %></th>
+          <th class="text-right"><%= t("arena.what_decided.best") %></th>
+          <th class="text-right"><%= t("arena.what_decided.worst") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.what_decided.without_best") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.what_decided.costs") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% decided.rows.each do |purchases| %>
+          <% without = arena_pct(purchases.return_without_best_pct) %>
+          <tr class="asset-table-row">
+            <td>
+              <span class="block font-semibold"><%= purchases.round.agent.name %></span>
+              <span class="block text-xs text-muted hidden-desktop"><%= t("arena.what_decided.without_best_short", return: without) %></span>
+            </td>
+            <% [purchases.best, purchases.worst].each do |purchase| %>
+              <td class="text-right">
+                <span class="block text-sm"><%= arena_purchase_name(purchase) %></span>
+                <span class="block font-mono nowrap <%= arena_return_class(purchase.result.round) %>"><%= arena_signed_money(purchase.result) %></span>
+              </td>
+            <% end %>
+            <td class="font-mono text-right nowrap hidden-mobile <%= arena_return_class(purchases.return_without_best_pct) %>"><%= without %></td>
+            <td class="font-mono text-right nowrap hidden-mobile"><%= arena_pct(-purchases.costs_pct) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-xs text-muted mt-2"><%= t("arena.what_decided.without_best_note") %></p>
+</section>

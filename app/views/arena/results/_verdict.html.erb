@@ -1,0 +1,6 @@
+<%# locals: (decided:) %>
+<% if decided.verdict %>
+  <p><%= arena_decided_sentence(decided.verdict) %></p>
+<% elsif decided.silence %>
+  <p><%= arena_decided_silence(decided) %></p>
+<% end %>

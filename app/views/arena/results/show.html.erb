@@ -8,6 +8,7 @@
     <span class="eyebrow"><%= t("arena.results.eyebrow", horizon: t("arena.horizons.#{@round.horizon}")) %></span>
     <h1><%= arena_period(@round).upcase_first %></h1>
     <p class="page-lead"><%= arena_result_summary(@round) %></p>
+    <%= render "arena/results/verdict", decided: @decided %>
     <% arena_round_remarks(@round, "notes").each do |note| %>
       <p class="text-sm"><%= note %></p>
     <% end %>
@@ -46,6 +47,12 @@
       </tbody>
     </table>
   </div>
+  <% if @decided.any? %>
+    <%= render "arena/results/purchases", decided: @decided %>
+  <% end %>
+  <% if @decided.unvalued.any? %>
+    <%= render "arena/results/unvalued", decided: @decided %>
+  <% end %>
   <div class="arena-notes text-xs text-muted mt-4">
     <p><%= t("arena.results.note") %></p>
     <p><%= t("arena.benchmark.note") %></p>

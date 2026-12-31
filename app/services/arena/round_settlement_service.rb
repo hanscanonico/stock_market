@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Arena
-  # Mark-to-market at +settle_on+ with no synthetic liquidation fee: real trades were already charged.
+  # Mark-to-market at +settle_on+ with no synthetic liquidation fee: real trades were already charged. Each holding
+  # keeps the value it was settled at, as no sale books it (docs/adr/0054-what-decided-a-round.md).
   class RoundSettlementService
     include Callable
 
@@ -18,6 +19,7 @@ module Arena
       @round.with_lock do
         @round.benchmark_return_pct = benchmark_return_pct
         @round.settle!(final_value: Valuation.sum(marks, cash: @round.cash_balance))
+        marks.each { |mark| mark.position.update_columns(settled_usd_value: mark.usd_value.round(2)) }
         SnapshotService.call(round: @round, on: @settle_on)
       end
       report_carried(marks.select(&:carried?))

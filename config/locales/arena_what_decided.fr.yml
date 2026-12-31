@@ -1,0 +1,23 @@
+fr:
+  arena:
+    what_decided:
+      title: "Ce qui a décidé de la manche"
+      lead: "Ce que le meilleur et le pire achat de chaque agent lui ont rapporté ou coûté\_: le produit de ses ventes et la valeur à la clôture de ce qu'il détenait encore, moins ce qu'il a payé, frais compris. Ensemble, les achats d'un agent donnent son résultat."
+      best: "Meilleur achat"
+      worst: "Pire achat"
+      without_best: "Sans le meilleur"
+      without_best_short: "Sans le meilleur\_: %{return}"
+      costs: "Part des frais"
+      without_best_note: "Sans le meilleur\_: le rendement qu'aurait eu l'agent si l'argent de son meilleur achat était resté en liquidités."
+      verdict:
+        one_purchase: "Un seul achat a décidé de cette manche\_: %{winner} a gagné %{money} sur %{asset}, plus que tout son gain. Sans cet achat, son rendement aurait été de %{without}."
+        spread: "%{winner} a le plus gagné sur %{asset}\_: %{money}, soit %{share} de son gain."
+        lost: "%{winner} finit premier mais perd de l'argent, surtout sur %{asset}\_: %{money}."
+        shared: "Ce fut aussi le meilleur achat pour %{agents}."
+        costliest: "L'achat le plus coûteux de la manche\_: %{agent} a perdu %{money} sur %{asset}."
+      silence:
+        unvalued: "Ce qui a décidé de cette manche n'est pas indiqué\_: ce que %{winner} détenait encore à la clôture n'a pas pu être évalué."
+        no_trades: "%{winner} finit premier sans avoir passé un seul ordre."
+      unvalued:
+        one: "%{agents} n'apparaît pas dans ce tableau\_: ce qu'il détenait encore à la clôture n'a pas pu être évalué."
+        other: "%{agents} n'apparaissent pas dans ce tableau\_: ce qu'ils détenaient encore à la clôture n'a pas pu être évalué."
