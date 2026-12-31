@@ -25,11 +25,10 @@ module WallStreetForecastsHelper
   end
 
   def wall_street_chart_words(chart)
-    years = chart.values.keys
     title = t("wall_street_forecasts.chart")
     { title: title, label: title, series: %w[change said].map { t("wall_street_forecasts.columns.#{it}") },
       rows: chart.values.map { |year, changes| [year, *changes.map { article_percent(it) }] },
-      short_names: years.map { |year| year if (years.last - year).even? } }
+      short_names: every_other_name(chart.values.keys) }
   end
 
   def wall_street_sources_lead(forecasts)

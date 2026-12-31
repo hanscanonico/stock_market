@@ -37,6 +37,7 @@ en:
     fund: "Dow fund (DIA)"
     to_date: "to %{date}"
     day: "%b %-d"
+    chart: "What the ten made in each full year, and what a Dow fund made"
     years_table: "Every year, with dividends"
     reading:
       title: "How it is counted"

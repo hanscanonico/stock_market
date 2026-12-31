@@ -24,4 +24,21 @@ RSpec.describe DogsOfTheDow::IndexPage do
       expect(described_class.new(years: [year(2024, 6.0, 5.0), year(2025, 4.0, 5.0)]).answer).to eq(:some)
     end
   end
+
+  describe "#chart" do
+    def chart_of(*years)
+      allow(DogsOfTheDow::YearsService).to receive(:call).and_return(years)
+      described_class.build.chart
+    end
+
+    it "keeps the place of a finished year that lacks a close, and leaves out the year under way" do
+      chart = chart_of(year(2023, 10.0, 5.0), year(2024, nil, 3.0), year(2025, -1.0, 4.0), year(2026, 2.0, 1.0).with(finished: false))
+
+      expect(chart.values).to eq(2023 => [10.0, 5.0], 2024 => [nil, 3.0], 2025 => [-1.0, 4.0])
+    end
+
+    it "draws nothing without a full year" do
+      expect(chart_of(year(2025, nil, 4.0), year(2026, 2.0, 1.0).with(finished: false))).to be_nil
+    end
+  end
 end
