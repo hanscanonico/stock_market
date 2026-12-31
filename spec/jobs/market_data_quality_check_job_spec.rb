@@ -289,6 +289,27 @@ RSpec.describe MarketDataQualityCheckJob do
       end
     end
 
+    context "with a takeover on record" do
+      def record_takeover(closed_on)
+        deal = AssetTakeover.new(symbol: "MSFT", closed_on: closed_on, cash_per_share: 100.to_d)
+        stub_const("AssetTakeover::REGISTRY", { "MSFT" => deal })
+      end
+
+      it "stays quiet from its closing day" do
+        record_takeover(yesterday)
+        store_idle_session
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+
+      it "still alerts about a session before it" do
+        record_takeover(yesterday + 1)
+        store_idle_session
+
+        expect_alert("no trades and no move, as after a buyout: MSFT #{yesterday}")
+      end
+    end
+
     context "with a currency pair, which never reports volume" do
       let(:asset) { create(:foreign_exchange, symbol: "EURUSD=X") }
 

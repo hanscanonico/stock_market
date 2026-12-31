@@ -76,7 +76,8 @@ class MarketDataQualityCheckJob < ApplicationJob
 
   # Yahoo can go on repeating the last close of a company bought out (ADR 0016), so its bars never look stale.
   def stopped_trading?(bar)
-    untraded?(bar) && bar.close == bar.previous_close && Asset.symbols_with_fate.exclude?(bar.symbol)
+    untraded?(bar) && bar.close == bar.previous_close && Asset.symbols_with_fate.exclude?(bar.symbol) &&
+      AssetTakeover.closed(bar.symbol, on: bar.date).nil?
   end
 
   def untraded?(bar)
