@@ -4,7 +4,7 @@
 module BothIndexes
   def indexes = @indexes ||= in_reading_order.select(&:result).to_a
 
-  # Works out no other index than the one it returns.
+  # Works out the second index only if the first has no result.
   def first_index = in_reading_order.find(&:result)
 
   private

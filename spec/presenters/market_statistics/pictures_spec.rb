@@ -53,15 +53,20 @@ RSpec.describe MarketStatistics::Pictures do
   end
 
   context "with prices for both indexes" do
-    before { ["^GSPC", "^FCHI"].each { |symbol| seed(:index, symbol, { "2020-03-02" => 0.7, "2021-01-04" => 1.5 }) } }
+    before do
+      changes = { "2020-03-02" => 0.7, "2021-01-04" => 1.5 }
+      ["^GSPC", "^FCHI"].each { |symbol| seed(:index, symbol, changes) }
+      seed(:index, "^SP500TR", changes, from: Date.new(2015, 12, 1))
+    end
 
     it "works out the figures of no other index than the one it shows", :aggregate_failures do
-      studies = { calendar: Assets::CalendarMonthsService, falls: Assets::BearMarketsService, records: Assets::RecordHighsService }
+      studies = { returns: [Assets::HoldingPeriodsService, "^SP500TR"], calendar: [Assets::CalendarMonthsService, "^GSPC"],
+                  falls: [Assets::BearMarketsService, "^GSPC"], records: [Assets::RecordHighsService, "^GSPC"] }
 
-      studies.each do |group, study|
+      studies.each do |group, (study, symbol)|
         allow(study).to receive(:call).and_call_original
         expect(described_class.of(group).title).to start_with("S&P 500")
-        expect(study).to have_received(:call).with(hash_including(symbol: "^GSPC"))
+        expect(study).to have_received(:call).with(hash_including(symbol: symbol))
         expect(study).to have_received(:call).once
       end
     end
