@@ -18,4 +18,10 @@ module SmallNumber
     usual = value.zero? || value.abs >= 1 ? 2 : decimals(value)
     (usual..MOST_DECIMALS).find { |digits| value.round(digits) != threshold } || usual
   end
+
+  # The fewest, from two, at which different values read differently.
+  def self.decimals_apart(values)
+    different = values.map(&:to_d).uniq
+    (2..MOST_DECIMALS).find { |digits| different.map { |value| value.round(digits) }.uniq.size == different.size } || 2
+  end
 end

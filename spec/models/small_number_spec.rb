@@ -29,4 +29,11 @@ RSpec.describe SmallNumber do
     expect(beside[0, 0.0502303, 0, 1, 1.0004]).to eq([5, 2, 2, 2])
     expect(beside[nil, 1234.5]).to eq([2])
   end
+
+  it "are two for values that differ by as much, and otherwise as many as it takes" do
+    apart = ->(*values) { described_class.decimals_apart(values) }
+
+    expect([apart[57.0653, 70], apart[29.9991, 30], apart[167.0165, 167.0198], apart[167.0151, 167.0249]]).to eq([2, 3, 3, 3])
+    expect([apart[30, 30], apart[], apart[1.2e-12, 0]]).to eq([2, 2, 2])
+  end
 end

@@ -4,7 +4,8 @@ module IndicatorAlerts
   # Where the series of each alert stand on its asset's evaluated bar (GLOSSARY.md).
   class CurrentValues
     Side = Data.define(:spec, :value)
-    Line = Data.define(:bar_date, :sides)
+    # +decimals+ tell the sides apart, and from the threshold: an RSI of 29.9991 from the 30 it fell below.
+    Line = Data.define(:asset, :bar_date, :sides, :decimals)
     PRICE = Indicators::IndicatorSpec.new(kind: "price", period: nil, params: {}, output: "value")
 
     # +with_price+ adds the close to the conditions that leave it out. +newest+ is that of ConditionEvaluationService.
@@ -23,7 +24,8 @@ module IndicatorAlerts
       specs = specs_for(alert)
       readings = specs.map { |spec| @readings.fetch([spec, alert.asset]) }
       sides = specs.zip(readings).map { |spec, reading| Side.new(spec: spec, value: reading.value) }
-      Line.new(bar_date: readings.first.bar_date, sides: sides)
+      Line.new(asset: alert.asset, bar_date: readings.first.bar_date, sides: sides,
+               decimals: SmallNumber.decimals_apart([*readings.map(&:value), alert.threshold].compact))
     end
 
     private

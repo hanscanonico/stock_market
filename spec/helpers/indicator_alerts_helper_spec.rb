@@ -9,6 +9,29 @@ RSpec.describe IndicatorAlertsHelper do
     expect(helper.alert_number(nil)).to be_nil
   end
 
+  describe "#alert_reading" do
+    def reading(asset, kind, value, decimals: 2)
+      spec = Indicators::IndicatorSpec.new(kind: kind, period: 14, params: {}, output: "value")
+      helper.alert_reading(asset, spec, value, decimals: decimals)
+    end
+
+    it "gives an average of prices the decimals of its asset's price", :aggregate_failures do
+      expect(reading(build(:stock), "sma", 495.1462)).to eq("495.15")
+      expect(reading(build(:foreign_exchange, currency: "MXN"), "sma", 17.12344)).to eq("17.1234")
+      expect(reading(build(:foreign_exchange, currency: "JPY"), "sma", 160.3512)).to eq("160.35")
+      expect(reading(build(:crypto), "sma", 0.00315733)).to eq("0.003157")
+    end
+
+    it "gives another indicator two decimals, and more under ten", :aggregate_failures do
+      expect(reading(build(:foreign_exchange, currency: "MXN"), "rsi", 57.0653)).to eq("57.07")
+      expect(reading(build(:stock), "atr", 1.08124)).to eq("1.0812")
+    end
+
+    it "takes the decimals that tell it from what it is compared with" do
+      expect(reading(build(:stock), "rsi", 29.9991, decimals: 3)).to eq("29.999")
+    end
+  end
+
   describe "#alert_indicator_options" do
     it "lists the price, then the indicators to start with, then the other groups" do
       configs = IndicatorConfig::REGISTRY.fetch_values(:atr, :rsi)

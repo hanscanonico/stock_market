@@ -63,7 +63,7 @@ RSpec.describe "A member's alerts at the current price" do
     publish(live_quote("AAPL", price: 120.5))
 
     expect(followed).to start_with("/fr/live-alerts?")
-    expect(update(followed).values).to include("Au prix actuel : SMA (20) à 101,025")
+    expect(update(followed).values).to include("Au prix actuel : SMA (20) à 101,03")
   end
 
   describe "waiting for a price" do
