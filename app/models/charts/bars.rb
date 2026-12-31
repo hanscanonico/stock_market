@@ -15,8 +15,6 @@ module Charts
     def start_of(value) = [place(value), zero].min
     def size_of(value) = (place(value) - zero).abs.round(1)
 
-    private
-
     # The scale counts down from its highest value.
     def place(value) = (ROOM - @scale.height_of(value)).round(1)
   end

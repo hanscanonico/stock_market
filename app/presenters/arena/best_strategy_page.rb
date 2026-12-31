@@ -53,6 +53,15 @@ module Arena
     def holding_annual_return_pct = Median.of(holdings.filter_map(&:annual_return_pct))
     def holding_drop_pct = Median.of(holdings.filter_map(&:drop))
 
+    # { template => return }, in the order of the ranking.
+    def annual_returns = rows.to_h { |row| [row.template, row.annual_return_pct] }
+
+    # Nil for tests of less than a year, which have no return per year.
+    def return_bars
+      returns = [holding_annual_return_pct, *annual_returns.values]
+      Charts::Bars.new(returns) if returns.all?
+    end
+
     # The time invested of the first three and of the last three; nil unless the first ones lead by far.
     def invested_shares
       return if rows.size < TOP * 2

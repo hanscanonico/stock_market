@@ -15,6 +15,8 @@ fr:
         annual: "Par an"
         beat: "Mieux que conserver"
         note: "Le rendement par an est la médiane, la valeur du milieu parmi les actifs, après frais de transaction."
+      returns:
+        title: "Rendement par an de chaque stratégie\_; le trait marque celui d'acheter et conserver"
       habits:
         heading: "Ce qui distingue les meilleures"
         answer: "Les %{count} premières étaient investies %{first} du temps. Pour les %{count} dernières, c'était %{last}."
