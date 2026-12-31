@@ -16,6 +16,16 @@ module ArticlePlansHelper
     t("articles.data.plan.title", plan: plan, month: month_and_year(plans.first.rows.first.start_date))
   end
 
+  # What the plan was worth at the end of each year, and is now, beside the money invested by then.
+  def article_plan_chart_words(plan)
+    title = t("articles.data.plan.chart", name: plan.series.name)
+    keys = [t("articles.data.plan.worth"), t("investment_simulations.chart.invested_end")]
+    years = plan.rows.first.years
+    rows = years.map { |year, amounts| [year, *amounts.map { article_money(it, plan.series.currency) }] }
+    { title: title, label: title, keys: keys, texts: column_texts(series: keys, rows: rows),
+      short_names: year_names(years.keys), currency: plan.series.currency }
+  end
+
   def article_plan_note(plans)
     left_out = Asset.in_symbol_order(plans.map { it.series.symbol }).select(&:leaves_out_dividends?).map(&:common_name)
     safe_join([t("articles.data.plan.note_html", close: article_plan_close(plans)),

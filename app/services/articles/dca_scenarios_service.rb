@@ -6,7 +6,13 @@ module Articles
     include Callable
     include ArticleDataQueries
 
-    Row = Data.define(:start_date, :investments, :invested, :value, :gain_percent)
+    # The axis names a year in five.
+    FEWEST_YEARS_DRAWN = 5
+
+    # +years+ are { year => [value, money paid in] } at the last close of each, and today for the current one.
+    Row = Data.define(:start_date, :investments, :invested, :value, :gain_percent, :years) do
+      def chart = (Charts::Columns.new(years) if years.size >= FEWEST_YEARS_DRAWN)
+    end
     Result = Data.define(:as_of, :series, :amount, :rows)
 
     def initialize(symbol:, amount:, start_dates:)
@@ -44,10 +50,32 @@ module Articles
     end
 
     def row(asset, bars, start)
-      result = Investments::SimulationCalculatorService.call(asset: asset, amount: @amount, start_date: start,
-                                                             bars: bars)
+      result = simulate(asset, bars, start, through: Date.current)
+      new_year = bars.last.date.end_of_year + 1
       Row.new(start_date: start, investments: result[:investment_count], invested: result[:total_invested],
-              value: result[:final_value], gain_percent: result[:gain_loss_percent])
+              value: result[:final_value], gain_percent: result[:gain_loss_percent],
+              years: years(result, new_year: new_year) { simulate(asset, bars, start, through: new_year) })
+    end
+
+    def simulate(asset, bars, start, through:)
+      Investments::SimulationCalculatorService.call(asset: asset, amount: @amount, start_date: start, end_date: through,
+                                                    bars: bars)
+    end
+
+    # Purchases made since +new_year+, the one after the last close, are not part of the year before.
+    def years(result, new_year:)
+      return year_ends(result) if Date.current <= new_year
+
+      before = yield
+      return year_ends(before) if before[:total_invested] == result[:total_invested]
+
+      year_ends(before).merge(Date.current.year => result.values_at(:final_value, :total_invested))
+    end
+
+    def year_ends(result)
+      lines = result[:chart_data][:datasets].to_h { it.values_at(:key, :data) }
+      paid, value = lines.values_at(:cumulative_invested, :portfolio_value)
+      result[:chart_data][:labels].zip(value, paid).to_h { |day, *amounts| [day[0, 4].to_i, amounts] }
     end
   end
 end

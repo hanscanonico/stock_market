@@ -79,6 +79,8 @@ fr:
       plan:
         title: "%{plan} depuis %{month} : ce que vous auriez aujourd'hui"
         invested: "pour %{amount} investis"
+        chart: "%{name} : valeur à la fin de chaque année, et aujourd'hui"
+        worth: "Valeur"
         note_html: "À la clôture du %{close}, hors frais et impôts."
         close_html: "%{date} pour %{name}"
         and_close: " et du "
