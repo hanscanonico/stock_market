@@ -29,7 +29,8 @@ RSpec.describe "bin/backup_db" do
     tools.each { |name, code| dir.join(name).write("#!/bin/bash\n#{code}\n") && dir.join(name).chmod(0o755) }
     older.zip([16, 13]).each do |name, days|
       backups.join(name).write("older")
-      File.utime(days.days.ago.to_time, days.days.ago.to_time, backups.join(name))
+      written = backups.join(name).mtime # by the system's clock, which the script reads: CLOCK_AT moves Ruby's alone
+      backups.join(name).utime(written - days.days, written - days.days)
     end
   end
 
@@ -48,7 +49,8 @@ RSpec.describe "bin/backup_db" do
   it "keeps a dump under its name once it is restored, notes it and drops those of over two weeks", :aggregate_failures do
     expect(run).to be_success
 
-    name = (files - [older.last]).sole
+    name = (files - older).sole
+    expect(files - [name]).to eq([older.last])
     expect(name).to match(/\Avantageledger_\d{4}-\d\d-\d\d_\d{4}\.dump\z/)
     expect(backups.join(name)).to have_attributes(read: "all the rows\n", stat: have_attributes(mode: 0o100600))
     expect(calls).to match(/^restored: all the rows$.*FROM users$.*INSERT INTO database_backups .*'#{name}'/m)
@@ -79,7 +81,7 @@ RSpec.describe "bin/backup_db" do
     it "sends the backup there last, once it counts", :aggregate_failures do
       expect(run).to be_success
 
-      name = (files - [older.last]).sole
+      name = (files - older).sole
       expect(calls).to match(%r{INSERT .*^curl .*--upload-file #{backups}/#{name} .*UPDATE .*'#{name}'}m)
     end
 
