@@ -46,6 +46,13 @@
   transition: all var(--transition-default);
 }
 
+/* Narrow enough for the nine of the lists to take two lines on most phones. */
+@media (max-width: 40em) {
+  .list-controls > .category-pills { column-gap: var(--space-1); }
+
+  .list-controls .category-pill { padding-inline: var(--space-2); }
+}
+
 .category-pill:hover {
   background: var(--paper-warm);
   border-color: var(--ink);

@@ -67,4 +67,15 @@ RSpec.describe "The watchlist during the day", :js do
     page.go_back
     expect(page).to have_css("#watchlist_day", text: "2 up, 1 down. Largest move: MSFT -7.00%")
   end
+
+  [["en", 375], ["fr", 390]].each do |language, width|
+    it "gives its categories two lines at #{width} px in #{language}", :aggregate_failures do
+      login_as(create(:user, locale: language), scope: :user)
+      emulate_width(width)
+      visit "/watchlist"
+
+      expect(all(".category-pill").map { |pill| pill.rect.y.round }.tally.values).to eq([5, 4])
+      expect(page_overflow).to eq(0)
+    end
+  end
 end
