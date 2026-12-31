@@ -43,7 +43,7 @@
     <%= render "shared/navbar" %>
     <main class="site-main" id="main">
       <%= render "shared/flash_messages" %>
-      <%= yield %>
+      <%= whole_index_names(yield) %>
     </main>
     <%= content_for(:pitch) || render("shared/site_pitch") if site_pitch? %>
     <%= render "shared/footer" %>
