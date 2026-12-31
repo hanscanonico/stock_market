@@ -40,8 +40,13 @@ en:
       on_date: "%{date}"
       headline: "%{sessions} sessions after %{newer_start}, %{newer_name} %{newer_move}. At the same point after %{older_start}, %{older_name} %{older_move}."
       headline_top: "Over the last %{sessions} sessions, up to %{date}, %{name} %{newer_move}. Over the %{sessions} sessions up to its top of %{top}, it %{older_move}."
-      peak: "The older rise went on for %{count} more sessions, to %{change} from its start on %{date}."
-      low: "After that, the older line was at its lowest on %{date}, %{sessions} sessions after its start: %{change}."
+      legs:
+        rise_first: "The older line kept rising for %{count} more sessions, without falling 20%%: on %{date}, it stood at %{change} from its start."
+        rise_later: "It then made up that fall and went higher: at its highest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
+        fall_first: "Next, the older line fell %{drop} from its high: at its lowest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
+        fall_later: "It then fell %{drop} from its high: at its lowest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
+        fall_open_first: "Next, the older line fell, and had not made up the fall where it stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below its high, at %{change} from its start."
+        fall_open_later: "It then fell, and had not made up the fall where it stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below its high, at %{change} from its start."
     moves:
       at:
         up: "was up %{change}"

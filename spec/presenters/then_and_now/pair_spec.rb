@@ -29,23 +29,44 @@ RSpec.describe ThenAndNow::Pair do
     expect([shown.newer_change, shown.older_change]).to match([be_within(1e-9).of(1_023), be_within(1e-9).of(2_046)])
   end
 
-  it "adds the peak of the older line after the newer one stops, and its low after the peak", :aggregate_failures do
-    older = [100.0, 110, 120, 150, 130, 90, 95]
-    shown = pair([100.0, 101, 102], older)
+  def legs(older) = pair([100.0, 101, 102], older).legs.map { [it.session, it.kind, it.drop&.round(6)] }
 
-    expect(shown.rows.last(2).map { [it.session, it.kind, it.newer] }).to eq([[3, :peak, nil], [5, :low, nil]])
-    expect(shown.peak.older).to be_within(1e-9).of(50)
+  it "tells how the older line went on, in order: its rise to a new high, then the low of a deep fall", :aggregate_failures do
+    shown = pair([100.0, 101, 102], [100.0, 110, 120, 150, 130, 90, 95])
+
+    expect(shown.legs.map { [it.session, it.kind, it.newer] }).to eq([[3, :peak, nil], [5, :low, nil]])
+    expect(shown.legs.first.older).to be_within(1e-9).of(50)
+    expect(shown.legs.last.drop).to be_within(1e-9).of(40)
+    expect(shown.rows.last(2)).to eq(shown.legs)
   end
 
-  it "has no peak where the older line never went higher, only its low", :aggregate_failures do
-    shown = pair([100.0, 101, 102], [100.0, 110, 120, 115, 80, 85])
-
-    expect(shown.peak).to be_nil
-    expect(shown.low).to have_attributes(session: 4, kind: :low)
+  it "tells a deep fall before a higher peak first, then the higher peak" do
+    expect(legs([100.0, 110, 120, 90, 80, 100, 121, 130, 125])).to eq([[4, :low, 33.333333], [7, :peak, nil]])
   end
 
-  it "has neither once the older line stops with the newer one" do
-    expect(pair([100.0, 101, 102], [100.0, 110, 120]).rows.map(&:kind)).to eq([nil])
+  it "counts a fall as deep from 20% below the highest close so far", :aggregate_failures do
+    expect(legs([100.0, 110, 120, 96, 130])).to eq([[3, :low, 20.0], [4, :peak, nil]])
+    expect(legs([100.0, 110, 120, 96.1, 130])).to eq([[4, :peak, nil]])
+  end
+
+  it "takes the low of each deep fall up to the session that makes up the loss" do
+    expect(legs([100.0, 110, 120, 90, 95, 85, 120, 88, 140])).to eq([[5, :low, 29.166667], [7, :low, 26.666667], [8, :peak, nil]])
+  end
+
+  it "keeps the deep fall that never made up its loss, and says so", :aggregate_failures do
+    shown = pair([100.0, 101, 102], [100.0, 110, 120, 70, 90, 60, 80])
+
+    expect(shown.legs.map { [it.session, it.kind, it.drop.round(6), it.made_up] }).to eq([[5, :low, 50.0, false]])
+    expect(pair([100.0, 101, 102], [100.0, 110, 120, 90, 125]).legs.first.made_up).to be(true)
+  end
+
+  it "counts the highs from the session reached, not from before it" do
+    expect(legs([200.0, 100, 50, 48, 70, 52])).to eq([[4, :peak, nil], [5, :low, 25.714286]])
+  end
+
+  it "tells nothing where the older line neither rose higher nor fell deeply, or stops with the newer one", :aggregate_failures do
+    expect(legs([100.0, 110, 120, 115, 100, 118])).to eq([])
+    expect(legs([100.0, 110, 120])).to eq([])
   end
 
   it "says whether enough spells have a year after them for a share", :aggregate_failures do

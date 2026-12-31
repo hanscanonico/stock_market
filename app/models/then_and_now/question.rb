@@ -9,9 +9,9 @@ module ThenAndNow
     attr_reader :symbol, :start, :other
 
     def initialize(symbol:, start:, other:)
-      @symbol = symbol.to_s.strip.first(30)
-      @start = start.to_s.strip.first(10)
-      @other = other.to_s.strip.first(10)
+      @symbol = typed(symbol, 30)
+      @start = typed(start, 10)
+      @other = typed(other, 10)
     end
 
     def asked? = [symbol, start, other].any?(&:present?)
@@ -37,6 +37,9 @@ module ThenAndNow
     def invalid_date? = days.any?(&:nil?)
     def future? = days.any?(&:future?)
     def same_day? = days.uniq.one?
+
+    # An array or a hash in the address is no answer, and is never shown back.
+    def typed(value, size) = value.is_a?(String) ? value.strip.first(size) : ""
 
     def days = @days ||= [start, other].map { |text| parse(text) }
 

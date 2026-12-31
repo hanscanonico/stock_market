@@ -14,6 +14,11 @@ often any other month looked as alike, what came next, and that likeness says no
 - **`/then-and-now` lays two stretches of one asset, or of two, over each other**, both from 0%, on one scale in
   percent, with an axis that counts sessions. The older line goes on, dashed and paler, for as long again as the
   newer one has run (at least 750 sessions), and never past the last close: there is no line into the future.
+- **What the older line did next is told in order**: each rise to a new high, and the low of each deep fall before
+  it made up the loss, at most three legs. A fall is deep from 20% below the highest close since the session reached,
+  as on the bear markets page; counting from older highs would call a line already far down "falling" at once.
+  "Kept rising" is said only when no deep fall came first, and a fall not made up where the line stops says so. The
+  table shows the same sessions.
 - **Four ready pairs** (`ThenAndNow::ReadyPair::ALL`) have their own address, words and share picture; only they and
   the index go in the sitemap. They are cached until the next sync and worked out by `MarketStatisticsPrewarmJob`.
 - **Anyone may draw their own pair without an account**, from a GET form whose address opens without JavaScript.

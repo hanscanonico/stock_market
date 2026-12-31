@@ -79,7 +79,9 @@ module Rack
 
     # A visitor's own pair is worked out from every month of the asset's closes, uncached.
     throttle("own_pairs/ip", limit: 30, period: 1.minute) do |req|
-      req.ip if req.reads?("/then-and-now") && ThenAndNow::Question::PARAMS.any? { |param| req.params.key?(param.to_s) }
+      if req.reads?("/then-and-now") && ThenAndNow::Question::PARAMS.any? { |param| req.params.key?(param.to_s) }
+        req.network
+      end
     end
 
     # Each one sends a confirmation.

@@ -124,9 +124,11 @@ RSpec.describe ThenAndNow::LineupService do
   it "starts a line on the first close after a hole, and stops it at the next one", :aggregate_failures do
     dates = seed(index, wave(600))
     after = seed(index, wave(300), from: dates.last + 60)
-    seed(index, wave(300), from: after.last + 60)
+    third = seed(index, wave(200), from: after.last + 60)
+    seed(index, wave(300), from: third.last + 60)
 
     expect(lineup(start.on("^IXIC", after.first), start.on("^IXIC", dates[0])).newer.dates.last).to eq(after.last)
+    expect(lineup(start.on("^IXIC", third.first), start.on("^IXIC", dates[0])).newer.dates.last).to eq(third.last)
   end
 
   it "stops the older line at a hole in its own asset's history" do
@@ -159,5 +161,15 @@ RSpec.describe ThenAndNow::LineupService do
 
     expect(count_queries { again = lineup(*pair, cache_as: "ready") }).to be <= 1
     expect(again).to eq(first)
+  end
+
+  it "works out a visitor's pair afresh each time", :aggregate_failures do
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    dates = seed(index, wave(1_200))
+    pair = [start.on("^IXIC", dates[900]), start.on("^IXIC", dates[0])]
+    lineup(*pair)
+
+    expect(count_queries { lineup(*pair) }).to be >= 2
+    expect(Rails.cache.instance_variable_get(:@data)).to be_empty
   end
 end

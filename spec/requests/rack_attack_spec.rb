@@ -148,6 +148,14 @@ RSpec.describe "Rack::Attack throttling" do
       expect(response).to have_http_status(:too_many_requests)
     end
 
+    it "counts the addresses of one IPv6 network together, and another network apart", :aggregate_failures do
+      31.times { |i| get "/then-and-now", params: pair, env: { "REMOTE_ADDR" => "2001:db8:1:2::#{i + 1}" } }
+      expect(response).to have_http_status(:too_many_requests)
+
+      get "/then-and-now", params: pair, env: { "REMOTE_ADDR" => "2001:db8:1:3::1" }
+      expect(response).to have_http_status(:ok)
+    end
+
     it "leaves the page without a pair, and the ready pairs, alone", :aggregate_failures do
       31.times { get "/then-and-now" }
       expect(response).to have_http_status(:ok)

@@ -634,6 +634,7 @@ CS.PA:
   currency: EUR
 CSCO:
   name: Cisco Systems Inc.
+  in_text: Cisco
   currency: USD
 CSGP:
   name: CoStar Group Inc.

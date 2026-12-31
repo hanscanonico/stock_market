@@ -40,8 +40,13 @@ fr:
       on_date: "le %{date}"
       headline: "%{sessions} séances après %{newer_start}, %{newer_name} %{newer_move}. Au même stade après %{older_start}, %{older_name} %{older_move}."
       headline_top: "Sur les %{sessions} dernières séances, jusqu'au %{date}, %{name} %{newer_move}. Sur les %{sessions} séances qui ont mené à son sommet du %{top}, il %{older_move}."
-      peak: "La hausse d'alors a duré %{count} séances de plus, jusqu'à %{change} depuis son départ, le %{date}."
-      low: "Ensuite, la courbe ancienne a touché son plus bas le %{date}, %{sessions} séances après son départ : %{change}."
+      legs:
+        rise_first: "La courbe ancienne a encore monté pendant %{count} séances, sans chuter de 20 %% : le %{date}, elle était à %{change} de son départ."
+        rise_later: "Elle a ensuite effacé cette chute et monté plus haut : à son plus haut, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
+        fall_first: "Ensuite, la courbe ancienne a chuté de %{drop} depuis son sommet : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
+        fall_later: "Elle a ensuite chuté de %{drop} depuis son sommet : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
+        fall_open_first: "Ensuite, la courbe ancienne a chuté, sans avoir effacé cette chute là où elle s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous son sommet, à %{change} de son départ."
+        fall_open_later: "Elle a ensuite chuté, sans avoir effacé cette chute là où elle s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous son sommet, à %{change} de son départ."
     moves:
       at:
         up: "était en hausse de %{change}"

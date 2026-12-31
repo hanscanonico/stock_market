@@ -27,7 +27,7 @@ module ThenAndNowHelper
 
     t("then_and_now.pair.headline",
       sessions: sessions_count(pair.compared),
-      newer_start: then_and_now_start(pair, :newer), newer_name: pair.newer_asset.name_in_text,
+      newer_start: then_and_now_start(pair, :newer), newer_name: then_and_now_name(pair.newer_asset),
       newer_move: then_and_now_move(pair.newer_change, :at),
       older_start: then_and_now_start(pair, :older), older_name: then_and_now_older_name(pair),
       older_move: then_and_now_move(pair.older_change, :at)).upcase_first
@@ -35,15 +35,12 @@ module ThenAndNowHelper
 
   # What the older line did after the session the newer one has reached.
   def then_and_now_after(pair)
-    texts = []
-    if (peak = pair.peak)
-      texts << t("then_and_now.pair.peak", count: sessions_count(peak.session - pair.compared),
-                                           date: sessions_day(peak.date),
-                                           change: article_percent(peak.older, precision: 0))
-    end
-    if (low = pair.low)
-      texts << t("then_and_now.pair.low", sessions: sessions_count(low.session), date: sessions_day(low.date),
-                                          change: article_percent(low.older, precision: 0))
+    texts = pair.legs.each_with_index.map do |leg, index|
+      kind = { peak: "rise", low: leg.made_up ? "fall" : "fall_open" }.fetch(leg.kind)
+      t("then_and_now.pair.legs.#{kind}_#{index.zero? ? 'first' : 'later'}",
+        count: sessions_count(leg.session - pair.compared), sessions: sessions_count(leg.session),
+        date: sessions_day(leg.date), change: article_percent(leg.older, precision: 0),
+        drop: leg.drop && article_percent(leg.drop, signed: false, precision: 0))
     end
     safe_join(texts, " ")
   end
@@ -113,7 +110,7 @@ module ThenAndNowHelper
     alike = pair.months.after_alike
     any = pair.months.after_any
     t("then_and_now.months.after",
-      name: pair.newer_asset.name_in_text, share: rise_share_text(alike), rises: alike.rises, total: alike.total,
+      name: then_and_now_name(pair.newer_asset), share: rise_share_text(alike), rises: alike.rises, total: alike.total,
       any_share: rise_share_text(any), any_rises: any.rises, any_total: any.total).upcase_first
   end
 
@@ -128,7 +125,7 @@ module ThenAndNowHelper
 
   def then_and_now_top_headline(pair)
     t("then_and_now.pair.headline_top", sessions: sessions_count(pair.compared), date: sessions_day(pair.last_date),
-                                        name: pair.newer_asset.name_in_text, top: sessions_day(pair.older_date),
+                                        name: then_and_now_name(pair.newer_asset), top: sessions_day(pair.older_date),
                                         newer_move: then_and_now_move(pair.newer_change, :over),
                                         older_move: then_and_now_move(pair.older_change, :over)).upcase_first
   end
@@ -141,9 +138,12 @@ module ThenAndNowHelper
 
   # A pronoun for the same asset where the language allows one.
   def then_and_now_older_name(pair)
-    name = pair.older_asset.name_in_text
+    name = then_and_now_name(pair.older_asset)
     pair.same_asset? ? t("then_and_now.pair.it", name: name) : name
   end
+
+  # A company's name rather than its ticker, where the symbol file gives no name for a sentence.
+  def then_and_now_name(asset) = Asset.name_in_text(asset.symbol) || asset.processed_name
 
   def sessions_count(value) = grouped_number(value, precision: 0)
   def rise_share_text(outcome) = article_percent(outcome.rise_share, signed: false, precision: 0)

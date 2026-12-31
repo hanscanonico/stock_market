@@ -38,6 +38,25 @@ RSpec.describe "Then and now" do
     expect(response.parsed_body.at_css(".form-error").text).to eq("We have no prices for “NOPE”.")
   end
 
+  it "never shows back a list or a set of fields given for a choice", :aggregate_failures do
+    get "/then-and-now", params: { symbol: ["NOPE"], start: { a: "1" }, other: "2018-03-01" }
+
+    expect(response.parsed_body.at_css(".form-error").text).to eq(I18n.t("then_and_now.problems.incomplete"))
+    expect(response.parsed_body.at_css("main").text).not_to include("NOPE")
+  end
+
+  it "names a company by its name, not its ticker, in its sentences", :aggregate_failures do
+    %w[CSCO CSGP].each { seed(it, factory: :stock) }
+
+    get "/then-and-now", params: { symbol: "CSCO", start: "2021-06-01", other: "2018-03-01" }
+    expect(response.parsed_body.at_css("#then_and_now_headline").text).to include(", Cisco was")
+
+    get "/then-and-now", params: { symbol: "CSGP", start: "2021-06-01", other: "2018-03-01" }
+    headline = response.parsed_body.at_css("#then_and_now_headline").text
+    expect(headline).to include(", #{Asset.find_by(symbol: 'CSGP').processed_name} was")
+    expect(headline).not_to include("CSGP")
+  end
+
   it "has no page for a pair it doesn't know" do
     get "/then-and-now/golden-cross"
 
