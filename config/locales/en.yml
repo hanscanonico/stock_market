@@ -94,6 +94,9 @@ en:
       ai_assistants: "Questions that an AI assistant can answer with VantageLedger"
       super_bowl: "The Super Bowl indicator: each winner, the S&P 500 that year, and whether the rule was right"
       wall_street_forecasts: "Wall Street's year-end S&P 500 forecasts beside what the index did, and a usual year"
+      average_crosses: "What the S&P 500 did 3, 6 and 12 months after a golden cross, a death cross and any day"
+      corrections: "How far the S&P 500 stood below its last high, month by month since 1950"
+      record_highs: "The number of record closes of the S&P 500 in each year, and what came a year after a record"
     llms_txt:
       summary: "VantageLedger shows what an investing idea would have made on past prices, next to simply holding: a trading strategy, a sum invested once or an amount every month. It also finds the stocks that meet a condition today, sends email alerts, ranks AI models and trading rules that trade fake money, and publishes free investing guides and market statistics in English and French. It covers stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open and technical indicators on daily closes."
       sections: "Main sections"

@@ -13,7 +13,7 @@ module Assets
 
     Horizon = Data.define(:after_record, :after_any_day)
     Result = Data.define(:counted_from, :last_date, :record_on, :record_close, :total, :sessions, :by_year,
-                         :longest_wait, :horizons)
+                         :longest_wait, :horizons, :record_dates)
 
     def initialize(symbol:)
       @symbol = symbol
@@ -35,7 +35,8 @@ module Assets
                  record_on: @dates[records.last], record_close: @closes[records.last], total: records.size,
                  sessions: counted_days.size, by_year: records.map { |index| @dates[index].year }.tally,
                  longest_wait: longest_wait(records),
-                 horizons: MONTHS_AFTER.index_with { |months| horizon(records, months) })
+                 horizons: MONTHS_AFTER.index_with { |months| horizon(records, months) },
+                 record_dates: @dates.values_at(*records))
     end
 
     def counted_days

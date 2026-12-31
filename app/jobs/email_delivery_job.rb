@@ -19,5 +19,6 @@ class EmailDeliveryJob < ActionMailer::MailDeliveryJob
   # The account, or what the email was about, is gone.
   discard_on ActiveJob::DeserializationError
 
-  def perform(*, params: nil, **) = super(*, params: params.to_h.merge(delivery_id: job_id), **)
+  # A sender's own key outlives a second job for the same email.
+  def perform(*, params: nil, **) = super(*, params: params.to_h.reverse_merge(delivery_id: job_id), **)
 end

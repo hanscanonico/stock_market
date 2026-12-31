@@ -10,7 +10,9 @@ RSpec.describe "Pictures of shared links" do
     "/stock-alerts" => "stock_alerts-en", "/fr/when-stocks-fall" => "stock_falls-fr",
     "/overnight-returns" => "overnight_returns-en", "/fr/ai-assistants" => "ai_assistants-fr",
     "/investment_simulations?utm_source=x" => "simulator-en", "/investment_simulations?amount=100" => "site-en",
-    "/articles/what-is-an-etf" => "site-en", "/articles/ai-trading-agents" => "arena-en", "/fr/articles/agents-ia-trading" => "arena-fr"
+    "/articles/what-is-an-etf" => "site-en", "/articles/ai-trading-agents" => "arena-en", "/fr/articles/agents-ia-trading" => "arena-fr",
+    "/golden-death-crosses" => "average_crosses-en", "/fr/stock-market-corrections" => "corrections-fr",
+    "/record-highs" => "record_highs-en"
   }.each do |path, card|
     it "gives #{path} the picture #{card}, at the size it announces" do
       get path

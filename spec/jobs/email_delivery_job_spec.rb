@@ -50,6 +50,15 @@ RSpec.describe EmailDeliveryJob do
     expect(keys(attempts).uniq.size).to eq(2)
   end
 
+  it "keeps the key its sender gave, so that a second job for the same email gets it too" do
+    attempts = mail_server_answers(nil)
+    perform_enqueued_jobs do
+      2.times { IndicatorAlertMailer.with(delivery_id: "same-email").triggered(user, [alert.id]).deliver_later }
+    end
+
+    expect(keys(attempts)).to eq(%w[same-email same-email])
+  end
+
   it "gives up after eight attempts, over more than an hour", :aggregate_failures do
     attempts = mail_server_answers(Net::SMTPServerBusy.new("451 try later"))
     waits = []

@@ -3,10 +3,7 @@
 <p class="text-muted text-sm mt-1">
   <%= t("bear_markets.closes", from: l(index.first_date, format: "%B %Y"), to: l(index.last_date, format: :session)) %>
 </p>
-<p class="mt-2">
-  <%= t("bear_markets.headline", name: index.name, rises: index.headline.rises, count: index.headline.total,
-                                 usual: article_percent(index.headline.usual_rise_share, signed: false, precision: 0)) %>
-</p>
+<p class="mt-2"><%= bear_market_headline_text(index) %></p>
 <%= render "shared/below_high_chart", chart: index.chart, name: index.name, high: "high" %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("bear_markets.table", name: index.name) %>">
   <table class="period-table">

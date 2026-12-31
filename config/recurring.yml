@@ -63,6 +63,13 @@ production:
   market_statistics_prewarm:
     class: MarketStatisticsPrewarmJob
     schedule: "6,25,40,55 * * * *"
+  # Once the funds and gold of the markets pages are in, then after the Arena's rounds settle.
+  notable_events:
+    class: NotableEventsJob
+    schedule: "50 5 * * *"
+  notable_events_after_arena:
+    class: NotableEventsJob
+    schedule: "20 11 * * *"
   evaluate_indicator_alerts:
     class: EvaluateIndicatorAlertsJob
     schedule: "0 7 * * *"

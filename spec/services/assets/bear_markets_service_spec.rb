@@ -15,6 +15,7 @@ RSpec.describe Assets::BearMarketsService do
 
     expect([first.entered_on, first.low_on, first.depth.round, first.over]).to eq([Date.new(2001, 3, 2), Date.new(2001, 4, 2), -40, true])
     expect([second.entered_on, second.low_on, second.depth.round, second.over]).to eq([Date.new(2001, 9, 2), Date.new(2001, 9, 2), -20, false])
+    expect([first.high_on, second.high_on]).to eq([Date.new(2001, 1, 2), Date.new(2001, 7, 2)])
     expect(result).to have_attributes(high: have_attributes(date: Date.new(2001, 7, 2), close: 90), last_close: 80, last_fall: second)
   end
 

@@ -1,0 +1,18 @@
+<p><%= t(".intro") %></p>
+
+<% @digest.stories.each do |story| %>
+  <h3 style="margin: 24px 0 4px;"><%= notable_event_title(story) %></h3>
+  <p style="margin: 0 0 8px;"><%= notable_event_fact(story) %></p>
+  <% if (followed = notable_event_followed(story)) %>
+    <p style="margin: 0 0 8px;"><%= followed %></p>
+  <% end %>
+  <p style="margin: 0 0 8px;"><%= link_to story.url, story.url %></p>
+  <p style="margin: 0 0 8px;"><%= image_tag story.card_url, alt: "", width: 480, style: "max-width: 100%; height: auto; border: 1px solid #E5E1D8;" %></p>
+  <p style="margin: 8px 0 4px; color: #5A5752; font-size: 14px;"><%= t(".draft") %></p>
+  <pre style="margin: 0 0 8px; padding: 12px; background: #F4F1EA; white-space: pre-wrap; font-family: Arial, Helvetica, sans-serif;"><%= notable_event_draft(story) %>
+
+<%= story.url %></pre>
+  <p style="margin: 0;"><%= link_to t(".search"), notable_event_search_url(story) %></p>
+<% end %>
+
+<p style="margin-top: 24px; color: #5A5752; font-size: 14px;"><%= t(".rules") %></p>

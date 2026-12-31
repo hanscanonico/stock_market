@@ -23,6 +23,8 @@ module RecordHighsHelper
   end
 
   def record_answer_text(index)
+    return unless index.five_years_known?
+
     year, five_years = index.horizons.values_at(12, 60)
     t("record_highs.answer", name: index.name,
                              year: whole_percent(year.after_record.rise_share),

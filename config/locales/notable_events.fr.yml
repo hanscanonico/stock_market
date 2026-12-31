@@ -1,0 +1,70 @@
+fr:
+  notable_events:
+    since: ", une première depuis le %{date}"
+    rank:
+      best: ", et l'une de ses 10 meilleures depuis %{year}"
+      worst: ", et l'une de ses 10 pires depuis %{year}"
+    rounds:
+      month: "manche d'un mois"
+      two_months: "manche de deux mois"
+      year: "manche d'un an"
+    titles:
+      cross:
+        golden: "%{name} : golden cross"
+        death: "%{name} : death cross"
+      correction:
+        entered: "%{name} : 10 % sous son sommet"
+      bear_market:
+        entered: "%{name} : 20 % sous son sommet"
+      record:
+        close: "%{name} : premier record en trois mois"
+      extreme_day:
+        best: "%{name} : meilleure séance en un an"
+        worst: "%{name} : pire séance en un an"
+      streak:
+        rises: "%{name} : 7 hausses d'affilée"
+        falls: "%{name} : 7 baisses d'affilée"
+      arena_round:
+        first: "Alpha Arena : Claude a fini premier"
+        last: "Alpha Arena : Claude a fini dernier"
+      period_end:
+        month: "Fin de %{period}"
+        month_elided: "Fin d'%{period}"
+        quarter: "Fin du %{period}"
+        year: "Fin de %{period}"
+    facts:
+      cross:
+        golden: "Le %{date}, %{name} a fait un golden cross : sa moyenne sur 50 jours est passée au-dessus de celle sur 200 jours%{since}."
+        death: "Le %{date}, %{name} a fait un death cross : sa moyenne sur 50 jours est passée sous celle sur 200 jours%{since}."
+      correction:
+        entered: "Le %{date}, %{name} a clôturé à 10 % ou plus sous son sommet du %{high}%{since}."
+      bear_market:
+        entered: "Le %{date}, %{name} a clôturé à 20 % ou plus sous son sommet du %{high} : un marché baissier%{since}."
+      record:
+        close: "Le %{date}, %{name} a clôturé à un record, le premier depuis le %{previous}."
+      extreme_day:
+        best: "Le %{date}, %{name} a pris %{change}, sa meilleure séance en 12 mois%{rank}."
+        worst: "Le %{date}, %{name} a perdu %{change}, sa pire séance en 12 mois%{rank}."
+      streak:
+        rises: "Le %{date}, %{name} a fini en hausse pour la 7e séance d'affilée%{since}."
+        falls: "Le %{date}, %{name} a fini en baisse pour la 7e séance d'affilée%{since}."
+      arena_round:
+        first: "%{model} a fini premier sur %{agents} agents de la %{round} de l'Alpha Arena terminée le %{date} : %{return}, contre %{benchmark} pour le S&P 500."
+        last: "%{model} a fini dernier sur %{agents} agents de la %{round} de l'Alpha Arena terminée le %{date} : %{return}, contre %{benchmark} pour le S&P 500."
+      period_end:
+        month: "La dernière séance de %{period} a eu lieu le %{date}."
+        month_elided: "La dernière séance d'%{period} a eu lieu le %{date}."
+        quarter: "La dernière séance du %{period} a eu lieu le %{date}."
+        year: "La dernière séance de %{period} a eu lieu le %{date}."
+    golden_year_after: "Environ un an après un golden cross, l'indice était plus haut dans %{golden} cas sur %{goldens}. Après un death cross, il l'était dans %{death} cas sur %{deaths}, et après n'importe quel jour, dans %{usual} des cas."
+  notable_event_mailer:
+    digest:
+      subject:
+        zero: "À publier : %{title}"
+        one: "À publier : %{title}, et 1 autre"
+        other: "À publier : %{title}, et %{count} autres"
+      intro: "Les marchés ont donné de quoi dire à ces pages. Rien n'a été publié : lisez, changez ce que vous voulez et publiez vous-même."
+      draft: "Brouillon de post, en anglais :"
+      picture: "Image du lien :"
+      search: "Ce qu'on en dit"
+      rules: "Cours de clôture, faits et chiffres passés seulement : aucune prévision, aucun conseil."
