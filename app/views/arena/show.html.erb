@@ -13,6 +13,9 @@
       <p class="page-lead"><%= @agent_page.strategy_description %></p>
       <%= render "arena/recipe", recipe: @agent_page.recipe, in_rounds: !@agent_page.agent.continuous? %>
       <p class="text-sm text-muted"><%= render "arena/settings", settings: @agent_page.settings %></p>
+      <% if @agent_page.daily_costs %>
+        <p class="text-sm"><%= arena_daily_costs(@agent_page.daily_costs) %></p>
+      <% end %>
     </header>
     <% if @agent_page.can_backtest? %>
       <%= link_to t("arena.agent.backtest"), new_arena_backtest_path(agent: @agent_page.agent.slug), class: "btn btn-outline btn-sm" %>

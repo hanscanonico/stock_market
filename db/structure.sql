@@ -373,6 +373,41 @@ ALTER SEQUENCE public.arena_follows_id_seq OWNED BY public.arena_follows.id;
 
 
 --
+-- Name: arena_monkey_bands; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_monkey_bands (
+    id bigint NOT NULL,
+    horizon character varying NOT NULL,
+    started_on date NOT NULL,
+    ends_on date NOT NULL,
+    lines jsonb DEFAULT '{}'::jsonb NOT NULL,
+    closed_on date,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_monkey_bands_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_monkey_bands_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_monkey_bands_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_monkey_bands_id_seq OWNED BY public.arena_monkey_bands.id;
+
+
+--
 -- Name: arena_positions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -436,7 +471,9 @@ CREATE TABLE public.arena_rounds (
     updated_at timestamp(6) without time zone NOT NULL,
     benchmark_return_pct numeric(12,4),
     resting_asset_ids bigint[] DEFAULT '{}'::bigint[] NOT NULL,
-    rebalanced_on date
+    rebalanced_on date,
+    monkeys_beaten integer,
+    CONSTRAINT arena_rounds_monkeys_beaten_range CHECK (((monkeys_beaten >= 0) AND (monkeys_beaten <= 1000)))
 );
 
 
@@ -2082,6 +2119,13 @@ ALTER TABLE ONLY public.arena_follows ALTER COLUMN id SET DEFAULT nextval('publi
 
 
 --
+-- Name: arena_monkey_bands id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_monkey_bands ALTER COLUMN id SET DEFAULT nextval('public.arena_monkey_bands_id_seq'::regclass);
+
+
+--
 -- Name: arena_positions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2466,6 +2510,14 @@ ALTER TABLE ONLY public.arena_exit_limit_results
 
 ALTER TABLE ONLY public.arena_follows
     ADD CONSTRAINT arena_follows_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_monkey_bands arena_monkey_bands_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_monkey_bands
+    ADD CONSTRAINT arena_monkey_bands_pkey PRIMARY KEY (id);
 
 
 --
@@ -2946,6 +2998,13 @@ CREATE UNIQUE INDEX index_arena_decisions_on_arena_agent_id_and_as_of ON public.
 --
 
 CREATE UNIQUE INDEX index_arena_exit_limit_results_on_test ON public.arena_exit_limit_results USING btree (example_key, example_symbol, stop_loss, trailing_stop, take_profit) NULLS NOT DISTINCT;
+
+
+--
+-- Name: index_arena_monkey_bands_on_horizon_and_started_on_and_ends_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_monkey_bands_on_horizon_and_started_on_and_ends_on ON public.arena_monkey_bands USING btree (horizon, started_on, ends_on);
 
 
 --
@@ -3830,6 +3889,8 @@ SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
 ('20261231213719'),
+('20261231211127'),
+('20261231210127'),
 ('20261231200000'),
 ('20261231150000'),
 ('20261231090000'),

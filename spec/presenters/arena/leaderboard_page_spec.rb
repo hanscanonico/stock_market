@@ -149,6 +149,21 @@ RSpec.describe Arena::LeaderboardPage do
         .to include(beaten_rounds: 2, settled_rounds: 3, wins: 0)
     end
 
+    it "places the round under way against its monkeys, with a column once one is placed", :aggregate_failures do
+      create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
+      placed = create(:arena_agent, horizon: "week", name: "Placed")
+      create(:arena_agent, horizon: "week", name: "Waiting")
+      round = create(:arena_round, agent: placed, monkeys_beaten: 973)
+      page = -> { described_class.build(params: { horizon: "week" }) }
+
+      expect(page.call.rows.to_h { |row| [row[:agent].name, row[:monkeys]] })
+        .to eq("Placed" => Arena::MonkeyPlace.new(beaten: 973), "Waiting" => nil)
+      expect(page.call).to have_attributes(monkeys?: true, blank_columns: 2)
+
+      round.update!(monkeys_beaten: nil)
+      expect(page.call).to have_attributes(monkeys?: false, blank_columns: 1)
+    end
+
     it "issues a constant number of queries regardless of agent count" do
       create(:stock_value, asset: create(:stock, symbol: "ANY"), date: Date.current)
 

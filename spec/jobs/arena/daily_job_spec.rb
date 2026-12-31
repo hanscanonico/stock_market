@@ -13,7 +13,18 @@ RSpec.describe Arena::DailyJob do
 
   let(:day1) { Date.current - 1 }
 
-  before { allow(Arena::TradeEmailsJob).to receive(:perform_later) } # enqueuing reads the Sentry client some examples stub
+  before do # enqueuing reads the Sentry client some examples stub
+    allow(Arena::TradeEmailsJob).to receive(:perform_later)
+    allow(Arena::MonkeysJob).to receive(:perform_later)
+  end
+
+  it "sets the rounds against their monkeys once every agent had its turn" do
+    allow(Arena::MonkeysJob).to receive(:perform_later).and_call_original
+    stock_with_history("M0", [100, 101], day1 - 1.day)
+    create(:arena_agent, strategy_key: "momentum_5d", horizon: "week")
+
+    expect { described_class.perform_now }.to have_enqueued_job(Arena::MonkeysJob).once
+  end
 
   it "sends the trade emails once every agent had its turn" do
     allow(Arena::TradeEmailsJob).to receive(:perform_later).and_call_original

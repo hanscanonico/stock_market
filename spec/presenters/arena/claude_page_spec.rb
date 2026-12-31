@@ -27,6 +27,17 @@ RSpec.describe Arena::ClaudePage do
     expect(page.since).to eq(Date.new(2026, 11, 1))
   end
 
+  it "averages the share of monkeys that the rounds beat, over those set against them", :aggregate_failures do
+    finished(opus, made: 3, index: 1).update!(monkeys_beaten: 800)
+    finished(opus, made: -2, index: 1, starts: monday + 7).update!(monkeys_beaten: 100)
+    finished(haiku, made: 0, index: 1, starts: Date.new(2026, 11, 1))
+    finished(monkey, made: 5, index: 1).update!(monkeys_beaten: 990)
+
+    expect(page.monkeys).to eq(Arena::MonkeyPlace.new(beaten: 450))
+    expect(page.tallies.to_h { |tally| [tally.name, tally.monkeys&.beaten] })
+      .to eq("Claude Haiku" => nil, "Claude Opus" => 450, "Random Monkey" => 990)
+  end
+
   it "leaves out a round that an agent joined after its first day" do
     finished(opus, made: 3, index: 1, joined: monday + 2)
     finished(opus, made: 3, index: 1, starts: monday + 7)

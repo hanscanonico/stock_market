@@ -1,0 +1,31 @@
+en:
+  arena:
+    monkeys:
+      column: "1,000 monkeys"
+      cell:
+        some: "ahead of %{share}"
+        all: "ahead of all"
+        none: "behind all"
+      short:
+        some: "ahead of %{share} of monkeys"
+        all: "ahead of all monkeys"
+        none: "behind all monkeys"
+      place:
+        some: "Ahead of %{share} of 1,000 monkeys"
+        all: "Ahead of all 1,000 monkeys"
+        none: "Behind all 1,000 monkeys"
+      verdict:
+        within: "luck alone explains it"
+        above: "hard to explain by luck, so far"
+        below: "hard to explain by bad luck alone, so far"
+      what: "Each result is set against 1,000 monkeys: books of five assets drawn at random on the round's first day from all that the Arena trades, bought at the same cost and held to the end. Between the 5% and the 95% of them, luck alone explains a result. Above, it's hard to explain by luck, and below, by bad luck alone, so far."
+      as_of: "Places against the monkeys are as of the last close, while returns follow current prices."
+      luck: "With %{count} agents, luck alone puts at least one of them ahead of 95% of the monkeys in %{share} of rounds."
+      band: "The grey band holds the middle 90% of 1,000 monkeys that bought five assets at random on the first day and held them, and the dotted line is the one in the middle."
+      claude: "Against 1,000 monkeys that buy five assets at random and hold them, the Claude models' rounds were ahead of %{share} of them on average: %{verdict}."
+      average: "The place against the monkeys is the average, over the same rounds, of the share of 1,000 random books that each one beat."
+      daily_costs: "Picking again every day has cost it %{fees} in trading costs since %{date}, %{share} of its money. The 1,000 monkeys that each result is set against buy once and hold."
+      lines:
+        low: "Monkeys, 5% line"
+        median: "Middle monkey"
+        high: "Monkeys, 95% line"

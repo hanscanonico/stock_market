@@ -1,4 +1,4 @@
-<%# locals: (tallies:, linked: false) %>
+<%# locals: (tallies:, monkeys:, linked: false) %>
 <div class="assets-table-container arena-compact">
   <table class="assets-table arena-singles">
     <thead>
@@ -6,6 +6,9 @@
         <th scope="col"><%= t("arena.table.agent") %></th>
         <th scope="col" class="text-right"><%= t("arena.table.beaten") %></th>
         <th scope="col" class="text-right"><%= t("arena.claude.table.average_gap") %></th>
+        <% if monkeys %>
+          <th scope="col" class="text-right hidden-mobile"><%= t("arena.monkeys.column") %></th>
+        <% end %>
       </tr>
     </thead>
     <tbody>
@@ -14,9 +17,15 @@
           <th scope="row">
             <span class="block"><%= tally.name %></span>
             <%= tag.span(arena_horizon_links(tally.agents), class: "arena-horizon-links") if linked %>
+            <% if tally.monkeys %>
+              <span class="hidden-desktop block text-xs text-muted font-normal"><%= arena_monkeys(tally.monkeys, as: :short) %></span>
+            <% end %>
           </th>
           <td class="font-mono text-right nowrap"><%= t("arena.table.beaten_of", beaten: tally.beaten, count: tally.finished) %></td>
           <td class="font-mono text-right nowrap <%= arena_return_class(tally.average_edge) %>"><%= arena_points(tally.average_edge) %></td>
+          <% if monkeys %>
+            <td class="text-right nowrap hidden-mobile"><%= arena_monkeys(tally.monkeys, as: :cell) %></td>
+          <% end %>
         </tr>
       <% end %>
     </tbody>

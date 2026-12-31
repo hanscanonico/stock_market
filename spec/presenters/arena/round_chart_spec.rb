@@ -79,4 +79,24 @@ RSpec.describe Arena::RoundChart do
     Arena::Snapshot.where(date: (first_day + 1)..(first_day + 4)).delete_all
     expect(chart).to be_nil
   end
+
+  describe "the band of 1,000 monkeys" do
+    before { settle("Dog Catcher", "dog_of_week", rank: 1, values: every_day(110_000)) }
+
+    it "fills from the 5% line to the 95% one, under a dotted middle line, on the days they were valued", :aggregate_failures do
+      create(:arena_monkey_band, started_on: first_day, ends_on: ends_on,
+                                 lines: { first_day.iso8601 => [-0.1, -0.05, 0.0], (first_day + 7).iso8601 => [-3.0, 1.0, 4.5] })
+
+      low, high, median = chart.data[:datasets].last(3)
+      expect([low, high, median].map { |line| line[:data].values_at(0, 3, 7) }).to eq([[-0.1, nil, -3.0], [0.0, nil, 4.5], [-0.05, nil, 1.0]])
+      expect(high).to include(fill: "-1", backgroundColor: Arena::LineChart::BAND_COLOR)
+      expect([low, high].pluck(:name)).to eq([nil, nil])
+      expect(median).to include(name: "Middle monkey", borderDash: [2, 3])
+      expect(chart).to be_monkeys
+    end
+
+    it "is absent before the rounds were set against them" do
+      expect(chart).not_to be_monkeys
+    end
+  end
 end

@@ -1,0 +1,31 @@
+fr:
+  arena:
+    monkeys:
+      column: "1\u00a0000 singes"
+      cell:
+        some: "devant %{share}"
+        all: "devant tous"
+        none: "derrière tous"
+      short:
+        some: "devant %{share} des singes"
+        all: "devant tous les singes"
+        none: "derrière tous les singes"
+      place:
+        some: "Devant %{share} des 1\u00a0000 singes"
+        all: "Devant les 1\u00a0000 singes"
+        none: "Derrière les 1\u00a0000 singes"
+      verdict:
+        within: "la chance suffit à l'expliquer"
+        above: "la chance l'explique mal, pour l'instant"
+        below: "la malchance seule l'explique mal, pour l'instant"
+      what: "Chaque résultat est comparé à 1\u00a0000 singes\u00a0: des portefeuilles de cinq actifs tirés au hasard le premier jour de la manche parmi tout ce que l'Arena négocie, achetés aux mêmes frais et gardés jusqu'au bout. Entre 5\u00a0% et 95\u00a0% d'entre eux, la chance suffit à expliquer un résultat. Au-delà, la chance l'explique mal, et en deçà, la malchance seule l'explique mal, pour l'instant."
+      as_of: "Les places face aux singes datent de la dernière clôture, alors que les rendements suivent les cours actuels."
+      luck: "Avec %{count} agents, la chance seule en place au moins un devant 95\u00a0% des singes dans %{share} des manches."
+      band: "La bande grise couvre les 90\u00a0% du milieu de 1\u00a0000 singes qui ont acheté cinq actifs au hasard le premier jour et les ont gardés, et la ligne pointillée est celui du milieu."
+      claude: "Face à 1\u00a0000 singes qui achètent cinq actifs au hasard et les gardent, les manches des modèles Claude en ont devancé %{share} en moyenne\u00a0: %{verdict}."
+      average: "La place face aux singes est la moyenne, sur les mêmes manches, de la part des 1\u00a0000 portefeuilles tirés au hasard que chacune a devancés."
+      daily_costs: "Choisir à nouveau chaque jour lui a coûté %{fees} de frais de transaction depuis le %{date}, soit %{share} de son argent. Les 1\u00a0000 singes auxquels chaque résultat est comparé achètent une fois et gardent."
+      lines:
+        low: "Singes, ligne des 5\u00a0%"
+        median: "Singe du milieu"
+        high: "Singes, ligne des 95\u00a0%"

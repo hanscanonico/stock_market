@@ -70,6 +70,8 @@ module Arena
 
     def whole? = started_on == due_on
 
+    def monkey_place = (MonkeyPlace.new(beaten: monkeys_beaten) if monkeys_beaten)
+
     def edge_pct
       return_pct - benchmark_return_pct if return_pct && benchmark_return_pct
     end

@@ -2,7 +2,7 @@
 
 module Arena
   # How a finished round went, day by day: its winner, its best Claude agent and the Random Monkey against the
-  # S&P 500. An agent that joined late is left out, because its return starts from another day.
+  # S&P 500 and the band of 1,000 monkeys. An agent that joined late is left out, as its return starts from another day.
   class RoundChart
     MIN_DAYS = 5
 
@@ -24,6 +24,7 @@ module Arena
       @values = Snapshot.where(arena_round_id: @entries.map(&:id)).order(:date)
                         .pluck(:arena_round_id, :date, :total_value).group_by(&:first)
                         .transform_values { |rows| rows.to_h { |_, date, value| [date, value] } }
+      @band = MonkeyBand.of(round)
     end
 
     def drawable? = @values.each_value.flat_map(&:keys).uniq.size >= MIN_DAYS
@@ -31,8 +32,10 @@ module Arena
     # The Claude agents joined the Arena months after the others.
     def claude? = @claude.present?
 
+    def monkeys? = @band.present?
+
     def data
-      LineChart.payload(@dates, [*@entries.map { |entry| line(entry) }, benchmark_line].compact)
+      LineChart.payload(@dates, [*@entries.map { |entry| line(entry) }, benchmark_line, *monkey_lines].compact)
     end
 
     def options = LineChart.options(Charts::NumberFormat::CHANGE)
@@ -50,6 +53,13 @@ module Arena
     def benchmark_line
       series = Benchmark.live_series(@dates).to_h
       LineChart.market(growth(series, series.values.first)) if series.any?
+    end
+
+    def monkey_lines
+      return [] unless monkeys?
+
+      low, median, high = @band.series(@dates)
+      LineChart.band(low:, median:, high:)
     end
 
     def growth(values, stake) = PriceChange.series(values.values_at(*@dates), from: stake)

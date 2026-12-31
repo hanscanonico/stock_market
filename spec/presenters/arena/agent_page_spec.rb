@@ -14,6 +14,20 @@ RSpec.describe Arena::AgentPage do
     end
   end
 
+  describe "#daily_costs" do
+    it "tells what picking again every day cost the Random Monkey in its round", :aggregate_failures do
+      monkey = create(:arena_agent, strategy_key: "random_monkey")
+      create(:arena_round, agent: monkey, started_on: Date.new(2026, 12, 1), fees_paid: 3_512.5)
+      other = create(:arena_agent, strategy_key: "momentum_5d")
+      create(:arena_round, agent: other, fees_paid: 900)
+
+      expect(described_class.new(agent: monkey).daily_costs)
+        .to have_attributes(fees: 3_512.5, since: Date.new(2026, 12, 1), share_pct: BigDecimal("3.5125"))
+      expect(described_class.new(agent: other).daily_costs).to be_nil
+      expect(described_class.new(agent: create(:arena_agent, strategy_key: "random_monkey")).daily_costs).to be_nil
+    end
+  end
+
   describe "#title" do
     it "tells apart the same agent on two horizons" do
       agent = create(:arena_agent, name: "Claude Opus", horizon: "two_weeks")

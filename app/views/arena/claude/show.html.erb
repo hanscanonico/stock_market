@@ -7,14 +7,20 @@
   <header class="arena-header mb-6">
     <h1><%= whole_words(t("arena.claude.headline")) %></h1>
     <p class="page-lead"><%= arena_claude_record(@page) %></p>
+    <% if @page.monkeys %>
+      <p><%= arena_claude_monkeys(@page.monkeys) %></p>
+    <% end %>
     <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
   </header>
 
   <% if @page.finished? %>
     <h2><%= t("arena.claude.table.title") %></h2>
-    <%= render "arena/claude/record", tallies: @page.tallies, linked: true %>
+    <%= render "arena/claude/record", tallies: @page.tallies, monkeys: @page.monkeys_column?, linked: true %>
     <div class="arena-notes text-xs text-muted mt-4 mb-6">
       <p><%= t("arena.claude.table.note") %></p>
+      <% if @page.monkeys %>
+        <p><%= t("arena.monkeys.average") %></p>
+      <% end %>
     </div>
   <% end %>
 

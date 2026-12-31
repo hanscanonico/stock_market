@@ -19,6 +19,9 @@ module Arena
       @claude ||= Tally.new(strategy_key: nil, agents: claude_agents, rounds: claude_rounds)
     end
 
+    def monkeys = @monkeys ||= claude.monkeys
+    def monkeys_column? = tallies.any?(&:monkeys)
+
     def baseline
       tallies.find { |tally| tally.strategy_key == BASELINE }
     end
