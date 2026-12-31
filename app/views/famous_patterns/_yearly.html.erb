@@ -1,0 +1,23 @@
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("famous_patterns.yearly.table") %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% %w[pattern right_before right_since rises_since left chance].each do |column| %>
+          <th scope="col"><span class="whitespace-normal"><%= t("famous_patterns.columns.#{column}") %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% outcomes.each do |outcome| %>
+        <tr>
+          <th scope="row"><%= famous_pattern_link(outcome) %></th>
+          <td><%= t("famous_patterns.yearly.right", right: outcome.before.right, total: outcome.before.total) %></td>
+          <td><%= t("famous_patterns.yearly.right", right: outcome.since.right, total: outcome.since.total) %></td>
+          <td><%= t("famous_patterns.yearly.right", right: outcome.since.rises, total: outcome.since.total) %></td>
+          <td><%= famous_pattern_left(outcome) %> <span class="period-table-note"><%= famous_pattern_verdict(outcome) %></span></td>
+          <td><%= famous_pattern_chance(outcome) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

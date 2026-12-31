@@ -35,6 +35,7 @@ module MarketStatistics
       "/returns-by-weekday" => "weekdays",
       "/overnight-returns" => "overnight_returns",
       "/turn-of-the-month" => "month_turns",
+      "/do-patterns-last" => "famous_patterns",
       "/january-barometer" => "january_barometers",
       "/january-effect" => "january_effects"
     },

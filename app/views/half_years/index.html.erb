@@ -12,6 +12,7 @@
         <p class="mt-2"><%= t("half_years.reading.#{note}") %></p>
       <% end %>
       <p id="log_scale" class="mt-2"><%= t("growth_chart.scale") %></p>
+      <%= render "famous_patterns/lines", outcomes: @page.famous_patterns %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>
         <li><%= link_to t("calendar_months.nav"), calendar_months_path %></li>

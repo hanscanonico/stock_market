@@ -16,14 +16,15 @@ module Assets
     # +last_date+ is that of the last finished month, and +as_of+ that of the newest close.
     Result = Data.define(:last_date, :overall, :decades, :years, :as_of, :next_turn, :under_way)
 
-    def initialize(symbol:, from: nil)
+    def initialize(symbol:, from: nil, to: nil)
       @symbol = symbol
       @from = from
+      @to = to
     end
 
     def call
       asset = find_assets([@symbol]).first
-      cached("month_turns", [asset], @symbol, @from) { compute(asset) } if asset
+      cached("month_turns", [asset], @symbol, @from, @to) { compute(asset) } if asset
     end
 
     private
@@ -51,7 +52,7 @@ module Assets
       changes = months.flatten(1).each_cons(2).map do |(_, before), (date, close)|
         [date, change_percent(before, close)]
       end
-      @from ? changes.select { |date, _| date >= @from } : changes
+      changes.select { |date, _| (@from..@to).cover?(date) }
     end
 
     def finished_months(asset)

@@ -1,0 +1,134 @@
+en:
+  famous_patterns:
+    nav: "Do famous patterns still work?"
+    seo:
+      title: "Do Famous Stock Market Patterns Still Work? Before and After Publication"
+      description: "Bad Mondays, the turn of the month, the Santa Claus rally, the January barometer: nine S&P 500 patterns measured until the year each was published and since, updated after each session."
+    llms_txt:
+      title: "Famous stock market patterns before and since they were published"
+      description: "Nine S&P 500 patterns since 1953, each split at the year a study or an almanac made it known: the extra change before and since, the share left, and whether what is left beats chance."
+    title: "Do famous stock market patterns still work?"
+    intro: "Bad Mondays, the turn of the month, the Santa Claus rally: here are nine of the best-known patterns of the S&P 500, each measured up to the year it was published and since. Updated after each session."
+    answer:
+      lead: "Of these %{total} patterns, %{verdicts}."
+      verdicts:
+        gone:
+          one: "%{count} is gone since it was published"
+          other: "%{count} are gone since they were published"
+        weaker:
+          one: "%{count} is weaker"
+          other: "%{count} are weaker"
+        still_there:
+          one: "%{count} is still there"
+          other: "%{count} are still there"
+      none_stronger: "None is as strong as it was."
+      stronger:
+        one: "Only %{names} is as strong as it was, or stronger."
+        other: "%{names} are as strong as they were, or stronger."
+      chance:
+        none: "What is left of each of them could be chance."
+        some: "What is left beats chance only for %{names}."
+        all: "What is left beats chance for each of them."
+    line:
+      gone: "%{pattern}: gone since it was published in %{year}."
+      weaker: "%{pattern}: weaker since it was published in %{year}."
+      still_there: "%{pattern}: still there since it was published in %{year}."
+      link: "Do famous patterns still work?"
+    bars:
+      title: "Before and since, pattern by pattern"
+      note: "Each pair of bars sets the extra since publication against the extra before it, drawn at full length."
+      described_html: "Described by %{source} in %{year}."
+      until: "To %{year}"
+      since: "Since %{year}"
+      left: "What's left: %{share}. %{verdict}."
+    patterns:
+      santa_claus:
+        name: "Santa Claus rally"
+        in_text: "the Santa Claus rally"
+        rule: "The last five sessions of December and the first two of January, against all other sessions."
+        source: "Yale Hirsch"
+      january_barometer:
+        name: "January barometer"
+        in_text: "the January barometer"
+        rule: "A January that rose says the rest of the year will rise, one that fell says it will fall."
+        source: "Yale Hirsch"
+      mondays:
+        name: "Weak Mondays"
+        in_text: "weak Mondays"
+        rule: "Monday sessions, against those of the other days."
+        source: "Frank Cross"
+      fridays:
+        name: "Strong Fridays"
+        in_text: "strong Fridays"
+        rule: "Friday sessions, against those of the other days."
+        source: "Frank Cross"
+      super_bowl:
+        name: "Super Bowl indicator"
+        in_text: "the Super Bowl indicator"
+        rule: "A win by an NFC club says the year will rise, a win by an AFC club says it will fall."
+        source: "Leonard Koppett"
+      month_turns:
+        name: "Turn of the month"
+        in_text: "the turn of the month"
+        rule: "The last session of each month and the first three of the next, against all other sessions."
+        source: "Lakonishok and Smidt"
+      holiday_eves:
+        name: "Day before a holiday"
+        in_text: "the day before a holiday"
+        rule: "The last session before a weekday without trading, against all other sessions."
+        source: "Robert Ariel"
+      above_average:
+        name: "Above the 200-day average"
+        in_text: "the 200-day average"
+        rule: "Sessions that follow a close above the average of the last 200 closes, against those that follow a close below it."
+        source: "Brock, Lakonishok and LeBaron"
+      november_to_april:
+        name: "November to April"
+        in_text: "November to April"
+        rule: "Sessions from November to April, against those from May to October."
+        source: "Bouman and Jacobsen"
+    verdicts:
+      gone: "Gone"
+      weaker: "Weaker"
+      still_there: "Still there"
+    none_left: "none"
+    chance:
+      "yes": "Yes"
+      "no": "Could be chance"
+    daily:
+      title: "Days of the week, of the month and of the year"
+      note: "The extra is the average daily change on the pattern's sessions, minus that of the other sessions, in percentage points."
+      table: "Famous daily patterns of the S&P 500, before and since they were published"
+    yearly:
+      title: "Two rules that call the whole year"
+      note: "Each rule says whether the year will rise. Saying that it will rise every year is the simplest rule there is, so each one is set against it."
+      table: "Two yearly rules, before and since they were published"
+      right: "%{right} of %{total}"
+    columns:
+      pattern: "Pattern"
+      before: "Extra before"
+      since: "Extra since"
+      left: "What's left"
+      chance: "Beats chance?"
+      right_before: "Right before"
+      right_since: "Right since"
+      rises_since: "Always saying “up”, since"
+      years_to: "to %{year}"
+      years_since: "since %{year}"
+    fading:
+      title: "Why a pattern can fade"
+      causes: "Three explanations fit, and these figures can't tell them apart. The pattern may have been luck in the years first studied: try enough rules on the same prices and some will look strong. Investors who read about it may have traded on it until little was left. Or the market itself changed, with cheaper and faster trading and new kinds of investors."
+      dates: "A publication date only splits the history in two. It doesn't show that the publication changed anything."
+      studies_html: "Studies found the same. Across %{mclean}, returns were 58% lower after publication. %{marquering} found that the weekend, holiday and January effects had disappeared after they were published, while the turn of the month seemed still present."
+      mclean: "97 ways of picking stocks"
+      marquering: "Marquering, Nisser and Valla"
+      presidential_html: "Not in these tables: the third year of a US presidential term, often the best one for stocks. We couldn't confirm the year it was first published, so we can't split its history. %{link} has every term."
+      presidential_link: "The presidential cycle page"
+    reading:
+      title: "How to read these figures"
+      split: "Each pattern is measured from January 1953 to the end of the year it was published, then from the next January to the last close, on %{date}. New York traded on Saturdays until 1952, and our prices lack those sessions. Dividends are left out."
+      extra: "For the two yearly rules, the extra is the average change of the years they said would rise, minus that of the others: over the whole year for the Super Bowl indicator, from the end of January to the end of the year for the January barometer. A January that ended level counts for neither side."
+      left: "What's left is the extra since, in percent of the extra before. Under a quarter, a pattern is called gone; up to three quarters, weaker; above, still there. These limits were set before the figures were worked out."
+      chance: "Changes vary so much that any group of days, or of years, picked at random also does better or worse than the others by some amount. How much, usually, follows from how much the changes vary and from the size of each group. What's left beats chance when it is more than twice that amount, on the side the pattern predicts. By luck alone, that happens less than once in 40."
+      holidays: "The day before a holiday is the last session before a weekday without trading. That includes the days the market closed for other reasons, such as the Wednesdays of the second half of 1968."
+      rules: "The Super Bowl indicator is counted the way Leonard Koppett described it in 1978, with the old NFL clubs that moved to the AFC on the NFC's side. Brock, Lakonishok and LeBaron tested several averages on the Dow Jones; here, a session counts when the close before it was above the average of the last 200 closes."

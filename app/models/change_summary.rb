@@ -8,4 +8,15 @@ ChangeSummary = Data.define(:total, :rise_share, :average) do
     new(total: changes.size, rise_share: changes.count(&:positive?) * 100.0 / changes.size,
         average: changes.sum / changes.size)
   end
+
+  # Of the changes that are not in +part+, which is a subset of these.
+  def without(part)
+    return self if part.total.zero?
+
+    rest = total - part.total
+    return ChangeSummary.of([]) if rest.zero?
+
+    ChangeSummary.new(total: rest, rise_share: ((rise_share * total) - (part.rise_share * part.total)) / rest,
+                      average: ((average * total) - (part.average * part.total)) / rest)
+  end
 end

@@ -65,6 +65,7 @@ en:
       weekdays: "How often each day of the week rises, and its average change."
       overnight_returns: "What the market gains while it is closed, what it gains while it is open, and what that means for day trading."
       month_turns: "The last session of each month and the first three of the next, against all others."
+      famous_patterns: "Nine famous patterns, up to the year each was published and since."
       january_barometers: "Does January set the tone for the rest of the year?"
       january_effects: "Do small companies do better than large ones in January?"
       market_dates: "The next Fed and ECB decisions and quarterly expiry days, with a calendar file."

@@ -22,20 +22,23 @@ module Assets
     # +windows+ starts with the whole history, then the last RECENT_YEARS. +usual_move+ ignores the direction.
     Result = Data.define(:first_date, :last_date, :windows, :usual_move)
 
-    def initialize(symbol:, from: nil)
+    # The first change is that of the session after +from+, and the last that of +to+.
+    def initialize(symbol:, from: nil, to: nil)
       @symbol = symbol
       @from = from
+      @to = to
     end
 
     def call
       asset = find_assets([@symbol]).first
-      cached("weekdays", [asset], @symbol, @from) { compute(asset) } if asset
+      cached("weekdays", [asset], @symbol, @from, @to) { compute(asset) } if asset
     end
 
     private
 
     def compute(asset)
       @bars = closes_since_last_hole(asset, from: @from)
+      @bars = @bars.take_while { |date, _| date <= @to } if @to
       windows = [moves, *RECENT_YEARS.map { |years| moves_over(years) }].map { |changes| window(changes) }
       return unless windows.all?
 

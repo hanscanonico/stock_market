@@ -10,4 +10,17 @@ RSpec.describe ChangeSummary do
   it "has no share and no average without a change" do
     expect(described_class.of([])).to eq(described_class.new(total: 0, rise_share: nil, average: nil))
   end
+
+  describe "#without" do
+    let(:all) { described_class.of([10.0, -4.0, 0.0, 2.0]) }
+
+    it "sums up the changes that are not in a part of them" do
+      expect(all.without(described_class.of([10.0]))).to eq(described_class.of([-4.0, 0.0, 2.0]))
+    end
+
+    it "keeps them all without a part, and none for all of them", :aggregate_failures do
+      expect(all.without(described_class.of([]))).to eq(all)
+      expect(all.without(all)).to eq(described_class.of([]))
+    end
+  end
 end

@@ -206,6 +206,7 @@ Rails.application.routes.draw do
     end
     resources :overnight_returns, path: "overnight-returns", only: :index
     resources :month_turns, path: "turn-of-the-month", only: :index
+    resources :famous_patterns, path: "do-patterns-last", only: :index
     resources :next_years, path: "next-year-returns", only: :index
     resources :wall_street_forecasts, path: "wall-street-forecasts", only: :index
     resources :january_barometers, path: "january-barometer", only: :index

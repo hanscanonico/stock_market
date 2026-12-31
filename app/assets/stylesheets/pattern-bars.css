@@ -1,0 +1,50 @@
+.pattern-bars {
+  display: grid;
+  gap: var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.pattern-bars-name {
+  margin: 0;
+  font-size: var(--font-size-lg);
+}
+
+.pattern-bars-pair {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-2) 0 0;
+}
+
+.pattern-bars-row { display: contents; }
+
+.pattern-bars-row dt {
+  font-size: var(--font-size-sm);
+  color: var(--ink-muted);
+}
+
+.pattern-bars-row dd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The figure beside it keeps its room on a narrow screen. */
+.pattern-bar {
+  flex: 0 1 calc(var(--size) * 0.8);
+  min-width: var(--border-width-2);
+  height: var(--space-3);
+  border-radius: var(--radius-sm);
+}
+
+.pattern-bar-before { background: var(--line-strong); }
+
+.pattern-bar-since { background: var(--compared); }
+
+@media (forced-colors: active) {
+  .pattern-bar { background: CanvasText; }
+}

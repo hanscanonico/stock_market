@@ -65,6 +65,7 @@ module AverageCrosses
     end
 
     def last_date = indexes.map(&:as_of).max
+    def famous_patterns = FamousPatterns::IndexPage.outcomes_of(:above_average)
 
     private
 
