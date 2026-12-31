@@ -1,0 +1,37 @@
+/* The furthest pale lines leave the box (Charts::Ages::KEPT). */
+.small-chart.ipo-chart svg {
+  height: 14rem;
+  overflow: hidden;
+}
+
+.ipo-chart path {
+  fill: none;
+  stroke: var(--line-color);
+  stroke-width: var(--border-width-2);
+  stroke-linejoin: round;
+}
+
+.ipo-chart :is(.ipo-chart-chosen, .small-chart-legend > :nth-child(2)) { --line-color: var(--accent); }
+
+.ipo-chart :is(.ipo-chart-middle, .small-chart-legend > :nth-child(3)) { --line-color: var(--compared); }
+
+.ipo-chart .ipo-chart-others {
+  --line-color: var(--ink-faint);
+  stroke-width: var(--border-width-1);
+  stroke-opacity: 0.25;
+}
+
+.ipo-chart .ipo-chart-middle { stroke-dasharray: 6 2; }
+
+.ipo-chart .small-chart-legend > :not(:first-child)::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  margin-right: var(--space-1);
+  border-top: var(--border-width-2) solid var(--line-color);
+  vertical-align: middle;
+}
+
+.ipo-chart .small-chart-legend > :nth-child(3)::before { border-top-style: dashed; }
+
+.ipo-list .sort-link--active { font-weight: var(--font-weight-semibold); }

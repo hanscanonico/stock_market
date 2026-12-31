@@ -1,0 +1,30 @@
+<%# locals: (page:) %>
+<%= section_title t("ipos.horizons.title") %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("ipos.horizons.table") %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <% %w[after count higher middle ahead].each do |column| %>
+          <th scope="col"><%= t("ipos.horizons.columns.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.horizons.each do |horizon| %>
+        <tr>
+          <th scope="row">
+            <%= t("ipos.horizons.names.#{horizon.sessions}") %>
+            <span class="period-table-note"><%= t("ipos.horizons.sessions", count: number_with_delimiter(horizon.sessions)) %></span>
+          </th>
+          <td><%= horizon.count %></td>
+          <td><%= article_share(horizon.higher) %></td>
+          <td class="<%= article_change_class(horizon.middle * 100) %>"><%= ipo_percent(horizon.middle) %></td>
+          <td><%= article_share(horizon.ahead) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-muted text-sm mt-2"><%= t("ipos.horizons.young") %></p>
+<p class="mt-4"><%= t("ipos.horizons.flattered_html") %></p>
+<p class="mt-2"><%= t("ipos.horizons.all_ipos_html", source: link_to(t("ipos.horizons.source"), IposHelper::RITTER_TABLES, rel: "noopener", target: "_blank")) %></p>

@@ -1,0 +1,31 @@
+<%# locals: (page:) %>
+<%= section_title t("ipos.list.title") %>
+<div id="list" class="period-table-container ipo-list mt-4" role="region" tabindex="0" aria-label="<%= t("ipos.list.table") %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <% Ipos::IndexPage::SORTS.each do |key| %>
+          <%= ipo_sorted_heading(page, key) { ipo_sort_link(page, key) } %>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rows.each do |listing| %>
+        <tr>
+          <th scope="row">
+            <%= link_to page.name_of(listing), instrument_path(listing.symbol) %>
+            <span class="period-table-note"><%= [listing.symbol, (t("ipos.list.listed_as", name: listing.listed_as) if listing.listed_as)].compact.join(" · ") %></span>
+          </th>
+          <td><%= l(listing.first_day, format: :session) %></td>
+          <td><%= listing.direct? ? t("ipos.list.direct") : ipo_price(listing.offer) %></td>
+          <td><%= ipo_price(listing.first_close) %></td>
+          <% Ipos::IndexPage::LISTED_HORIZONS.each do |sessions| %>
+            <%= render "change", growth: listing.at(sessions), index: listing.index_at(sessions) %>
+          <% end %>
+          <%= render "change", growth: listing.last_growth, index: listing.last_index_growth,
+                               stopped: page.stopped_on(listing) %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

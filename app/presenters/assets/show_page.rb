@@ -144,6 +144,12 @@ module Assets
       @dogs_of_the_dow = DogsOfTheDow::IndexPage.year_of(asset.symbol)
     end
 
+    def after_ipo
+      return @after_ipo if defined?(@after_ipo)
+
+      @after_ipo = Ipos::IndexPage.place_of(asset.symbol)
+    end
+
     def alertable? = !asset.retired?
 
     def strategy_tests

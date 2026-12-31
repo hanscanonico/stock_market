@@ -1,0 +1,84 @@
+en:
+  ipos:
+    nav: "After an IPO"
+    link: "%{name} since its first day on the market, beside other new stocks"
+    about: "Where it stands since the close of its first day on the market, next to earlier IPOs at the same age."
+    seo:
+      title: "What happens to a stock after its IPO? New stocks beside earlier ones, at the same age"
+      description: "Each new stock, such as SpaceX or Anthropic, set beside earlier IPOs at the same age: from the close of the first day, with dividends, next to an S&P 500 fund over the same days."
+    llms_txt:
+      title: "What happens to a stock after its IPO, at the same age"
+      description: "New stocks such as SpaceX and Anthropic beside earlier IPOs and direct listings since 2004, from the close of the first day, with dividends, next to SPY over the same days, after 1 month to 5 years."
+    title: "What happens to a stock after its IPO?"
+    intro: "Each new stock set beside %{count} earlier ones at the same age, counted from the close of its first day on the market, dividends included, next to an S&P 500 fund over the same days."
+    answer:
+      first_close_html: "<strong>%{name} closed its first day, %{date}, at %{price}.</strong>"
+      since: "After %{sessions}, at the close of %{last}, it stands at %{change} from that close, dividends included; an S&P 500 fund (SPY) stands at %{index} over the same days."
+      compared:
+        one: "Of 1 earlier stock, %{better} at that age."
+        other: "Of %{count} earlier stocks, %{better} at that age, and the middle one stood at %{middle}."
+      better:
+        one: "%{count} had done better"
+        other: "%{count} had done better"
+      none: "No earlier stock here is that old yet."
+      offer: "Offer price: %{price}, what buyers in the offering paid. Few could get it, so no figure here starts from it."
+      direct: "It came to the market by a direct listing: no shares were sold at an offer price."
+      lowest: "Lowest close so far: %{change} from the first close."
+    sessions:
+      one: "1 session"
+      other: "%{count} sessions"
+    choose:
+      label: "Set another new stock beside the earlier ones"
+      option: "%{name}, %{date}"
+      submit: "Show"
+    chart:
+      title: "%{name} and the earlier stocks, session by session"
+      label: "What %{name}, the middle one of the earlier stocks and each of them did after their first close, over %{sessions}"
+      session: "Session %{count}"
+      chosen: "%{name} %{change}"
+      middle: "Middle one %{change}"
+      note: "Each pale line is an earlier stock, from its first close. The scale is logarithmic: the same height is the same rise or fall. The furthest lines leave the box."
+      axis: "Sessions since the first close"
+    horizons:
+      title: "After 1 month, 6 months, 1 year, 3 years and 5 years"
+      table: "Earlier stocks after each period, from their first close"
+      columns:
+        after: "After"
+        count: "Stocks"
+        higher: "Higher"
+        middle: "Middle one"
+        ahead: "Ahead of SPY"
+      names:
+        "21": "1 month"
+        "126": "6 months"
+        "252": "1 year"
+        "756": "3 years"
+        "1260": "5 years"
+      sessions: "%{count} sessions"
+      young: "A stock too young for a period isn't counted in it."
+      flattered_html: "<strong>These are companies still known today, so these figures flatter.</strong> Those that failed or were bought before this site followed them aren't here, and they are many."
+      all_ipos_html: "Of all 9,195 US IPOs from 1975 to 2021 counted by Jay Ritter (University of Florida), <strong>60% were worth their first close or less three years later</strong>, dividends included, and the middle one had lost 26%. After five years: 61%, and the middle one had lost 32%. %{source}"
+      source: "His tables"
+    list:
+      title: "Every stock, from its first close"
+      table: "Every stock, from its first close, with an S&P 500 fund (SPY) over the same days"
+      columns:
+        name: "Stock"
+        first_day: "First day"
+        offer: "Offer price"
+        first_close: "First close"
+        "126": "6 months"
+        "252": "1 year"
+        "756": "3 years"
+        since: "Since"
+      direct: "direct listing"
+      listed_as: "listed as %{name}"
+      index: "SPY %{change}"
+      until: "to %{date}"
+    reading:
+      title: "How it is counted"
+      first_close: "Every change starts from the close of the first day of trading, a price anyone could get. The offer price that most articles quote is what buyers in the offering paid, often well below that close: it is shown, never used for a change."
+      dividends: "Dividends count, reinvested, for the stocks as for the S&P 500 fund, the SPDR S&P 500 ETF Trust (SPY), taken over the same days as each stock. A period is counted in sessions of the stock: 21 for a month, 252 for a year."
+      which: "The stocks are companies that sold shares to the public when they first listed on a US exchange, or that listed directly (%{direct} of them), since 2004. Spin-offs, mergers with blank-check companies (SPACs), relistings and foreign companies already listed elsewhere are left out. A company renamed since shows the name it listed under."
+      checked: "Each first day and offer price comes from a filing, a press release or a news report of the day. A stock joins the list on the day it joins this site."
+      groups: "The groups are small and the periods overlap: a year when many stocks listed weighs on every figure. They describe the past and say nothing of what comes next."

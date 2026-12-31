@@ -218,6 +218,7 @@ Rails.application.routes.draw do
     resources :market_dates, path: "market-dates", only: :index
     resources :super_bowls, path: "super-bowl-indicator", only: :index
     get "dogs-of-the-dow", to: "dogs_of_the_dow#index", as: :dogs_of_the_dow
+    get "after-an-ipo", to: "ipos#index", as: :ipos
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
     resources :fed_chairs, path: "stocks-by-fed-chair", only: :index
