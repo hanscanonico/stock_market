@@ -98,7 +98,7 @@ GEM
       smart_properties
     bigdecimal (4.1.4)
     bindex (0.8.1)
-    bootsnap (1.27.0)
+    bootsnap (1.27.1)
       msgpack (~> 1.5)
     brakeman (8.1.1)
       racc
@@ -120,8 +120,8 @@ GEM
     coderay (1.1.3)
     concurrent-ruby (1.3.8)
     connection_pool (3.0.3)
-    crass (1.0.9)
-    csv (3.3.8)
+    crass (1.0.10)
+    csv (3.3.9)
     database_consistency (3.1.4)
       activerecord (>= 3.2)
     date (3.6.0)
@@ -139,7 +139,7 @@ GEM
       rails (>= 3.0.0)
     doorkeeper (6.0.0)
       railties (>= 5)
-    drb (2.3.0)
+    drb (2.3.2)
     erb (6.1.0)
     erb_lint (0.9.0)
       activesupport
@@ -202,7 +202,7 @@ GEM
     hana (1.3.7)
     hashie (5.2.0)
       logger
-    highline (3.1.2)
+    highline (3.1.4)
       reline
     httparty (0.25.1)
       csv
@@ -210,7 +210,7 @@ GEM
       multi_xml (>= 0.5.2)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
-    i18n-tasks (1.2.1)
+    i18n-tasks (1.3.0)
       activesupport (>= 4.0.2)
       ast (>= 2.1.0)
       erubi
@@ -221,7 +221,7 @@ GEM
       rails-i18n
       rainbow (>= 2.2.2, < 4.0)
       ruby-progressbar (~> 1.8, >= 1.8.1)
-      terminal-table (>= 1.5.1)
+      unicode-display_width (>= 1.1, < 4)
     importmap-rails (2.2.3)
       actionpack (>= 6.0.0)
       activesupport (>= 6.0.0)
@@ -270,7 +270,7 @@ GEM
     minitest (6.1.0)
       drb (~> 2.0)
       prism (>= 1.5, < 3)
-    msgpack (1.8.7)
+    msgpack (1.8.8)
     multi_xml (0.9.1)
       bigdecimal (>= 3.1, < 5)
     net-http (0.10.0)
@@ -285,22 +285,22 @@ GEM
       timeout
     net-smtp (0.5.2)
       net-protocol
-    nio4r (2.7.5)
-    nokogiri (1.19.7-aarch64-linux-gnu)
+    nio4r (2.8.1)
+    nokogiri (1.20.0-aarch64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.7-aarch64-linux-musl)
+    nokogiri (1.20.0-aarch64-linux-musl)
       racc (~> 1.4)
-    nokogiri (1.19.7-arm-linux-gnu)
+    nokogiri (1.20.0-arm-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.7-arm-linux-musl)
+    nokogiri (1.20.0-arm-linux-musl)
       racc (~> 1.4)
-    nokogiri (1.19.7-arm64-darwin)
+    nokogiri (1.20.0-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-darwin)
+    nokogiri (1.20.0-x86_64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-gnu)
+    nokogiri (1.20.0-x86_64-linux-gnu)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-musl)
+    nokogiri (1.20.0-x86_64-linux-musl)
       racc (~> 1.4)
     oauth2 (2.1.0)
       anonymous_loader (~> 0.1, >= 0.1.5)
@@ -332,7 +332,7 @@ GEM
     opentelemetry-api (1.12.0)
       logger
     orm_adapter (0.5.0)
-    pagy (43.8.14)
+    pagy (43.8.15)
       json
       uri
       yaml
@@ -368,7 +368,7 @@ GEM
       pry (>= 0.13.0)
     pstore (0.3.0)
     public_suffix (6.0.2)
-    puma (8.2.0)
+    puma (8.2.1)
       nio4r (~> 2.0)
     raabro (1.5.0)
     racc (1.8.1)
@@ -425,7 +425,7 @@ GEM
       zeitwerk (~> 2.6)
     rainbow (3.1.1)
     rake (13.4.2)
-    rbs (4.4.0)
+    rbs (4.4.1)
       logger
       prism (>= 1.6.0)
       tsort
@@ -443,15 +443,15 @@ GEM
     responders (3.2.0)
       actionpack (>= 7.0)
       railties (>= 7.0)
-    rspec-core (3.13.7)
+    rspec-core (3.13.8)
       rspec-support (~> 3.13.0)
-    rspec-expectations (3.13.6)
+    rspec-expectations (3.13.7)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
-    rspec-mocks (3.13.9)
+    rspec-mocks (3.13.10)
       diff-lcs (>= 1.2.0, < 2.0)
       rspec-support (~> 3.13.0)
-    rspec-rails (8.1.0)
+    rspec-rails (8.1.1)
       actionpack (>= 7.2)
       activesupport (>= 7.2)
       railties (>= 7.2)
@@ -459,7 +459,7 @@ GEM
       rspec-expectations (>= 3.13.0, < 5.0.0)
       rspec-mocks (>= 3.13.0, < 5.0.0)
       rspec-support (>= 3.13.0, < 5.0.0)
-    rspec-support (3.13.8)
+    rspec-support (3.13.9)
     rubocop (1.93.0)
       json (>= 2.3)
       language_server-protocol (~> 3.17.0.2)
@@ -560,8 +560,6 @@ GEM
     stripe (22.0.0)
       bigdecimal
       logger
-    terminal-table (4.1.0)
-      unicode-display_width (>= 1.1.1, < 4)
     thor (1.5.0)
     thruster (0.1.30)
     thruster (0.1.30-aarch64-linux)
@@ -598,7 +596,7 @@ GEM
     xpath (3.2.0)
       nokogiri (~> 1.8)
     yaml (0.4.0)
-    zeitwerk (2.8.3)
+    zeitwerk (2.8.4)
 
 PLATFORMS
   aarch64-linux
