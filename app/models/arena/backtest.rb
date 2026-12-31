@@ -22,6 +22,7 @@ module Arena
 
     belongs_to :user, optional: true # an example has none
     belongs_to :origin, class_name: "Arena::Backtest", optional: true # the test this one was changed from
+    belongs_to :kept_for, class_name: "Arena::Backtest", optional: true # the test whose kept years this one shows
     has_many :rounds, -> { order(:position) }, class_name: "Arena::BacktestRound", foreign_key: :arena_backtest_id,
                                                inverse_of: :backtest, dependent: :delete_all
     has_one :settings_check, class_name: "Arena::SettingsCheck", foreign_key: :arena_backtest_id,
@@ -57,9 +58,11 @@ module Arena
     validates :starts_on, :ends_on, :fingerprint, presence: true
     validates :name, length: { maximum: LONGEST_NAME }
     validate :window_spans_a_round, on: :create
+    validate :tests_a_year_before_the_kept_ones, on: :create, if: :kept_until?
 
     STAKE = Round::STARTING_CASH
     USUAL_YEARS = 10
+    KEPT_YEARS = 3
 
     def self.return_pct(value, stake = STAKE)
       value && ((value - stake) / stake * 100).round(4)
@@ -157,6 +160,12 @@ module Arena
     def note_version
       self.traded_symbols = universe_symbols.sort.join(" ").presence
       self.rules_key = Versions.rules_key(strategy_key: strategy_key, horizon: horizon, config: config)
+    end
+
+    def tests_a_year_before_the_kept_ones
+      return if starts_on.blank? || ends_on.blank? || ends_on >= starts_on >> 12
+
+      errors.add(:base, :too_short_to_keep, years: KEPT_YEARS)
     end
 
     def window_spans_a_round

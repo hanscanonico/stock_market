@@ -24,8 +24,9 @@ module Assistant
       page = address_of(:arena_backtest_path, token: backtest.token)
       changed = SettingsCheckResult.of(backtest)&.facts
       tried = versions_tried(backtest.versions)
+      kept = helpers.arena_kept_years_line(Arena::KeptYears.of(backtest), owner: true)
       { **facts_of_backtest(backtest), page: page, **outcome_of(backtest), versions_tried: tried,
-                                       with_one_number_changed: changed }.compact
+                                       years_kept_for_the_end: kept, with_one_number_changed: changed }.compact
     end
 
     # The assistant acts for the test's author, who may have had it try many.

@@ -1,0 +1,23 @@
+fr:
+  arena:
+    kept_years:
+      heading: "Années gardées pour la fin"
+      waiting:
+        own: "Ce test s'arrête le %{end} et garde pour la fin les %{years} années suivantes, jusqu'au %{to}. Une fois les règles arrêtées, lancez-les sur ces années\u00a0: une seule fois."
+        other: "Ce test s'arrête le %{end} et garde pour la fin les %{years} années suivantes, jusqu'au %{to}. Son auteur n'a pas encore lancé les règles sur ces années."
+      shown:
+        own: "Vous avez lancé ces règles sur les %{years} années gardées pour la fin, jusqu'au %{to}, le %{date}."
+        other: "Son auteur a lancé ces règles sur les %{years} années gardées pour la fin, jusqu'au %{to}."
+      here:
+        own: "Voici les %{years} années qu'un test précédent de ces règles gardait pour la fin, du %{from} au %{to}."
+        other: "Ces %{years} années, du %{from} au %{to}, ont été gardées pour la fin pendant que les règles étaient arrêtées."
+      settled: "Les règles ont été arrêtées sans elles."
+      seen:
+        own: "Mais un test sur les mêmes actifs avait déjà couvert ces années le %{date}\u00a0: elles ne testent plus ces règles sur des cours jamais vus."
+        other: "Mais son auteur avait déjà vu ces actifs sur ces années\u00a0: elles ne testent plus ces règles sur des cours jamais vus."
+      run: "Lancer les règles sur les %{years} dernières années"
+      see: "Voir ce qu'elles ont donné"
+      kept_by: "Voir le test qui les gardait"
+      form:
+        keep: "Garder les %{years} dernières années pour la fin"
+        hint: "Le test s'arrête %{years} ans avant la date de fin. Une fois les règles arrêtées, un bouton les lance sur ces années, une seule fois."

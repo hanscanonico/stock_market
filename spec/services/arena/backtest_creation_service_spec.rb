@@ -184,4 +184,52 @@ RSpec.describe Arena::BacktestCreationService do
       expect(refused.map { |backtest| backtest.errors[:strategy_key] }).to all(be_present)
     end
   end
+
+  context "with the last years kept for the end" do
+    let(:kept_params) { params.merge(starts_on: "2021-02-01", keep_years: "1") }
+
+    before do
+      dates = (Date.new(2020, 6, 1)..Date.new(2025, 3, 28)).select(&:on_weekday?)
+      2.times { |n| seed_asset_values(create(:stock, symbol: "L#{n}"), dates) }
+    end
+
+    def kept = described_class.call(user: user, params: kept_params).tap { |test| test.update!(status: "succeeded") }
+
+    it "stops that many years before the end asked for, and keeps the rest", :aggregate_failures do
+      test = kept
+
+      expect(test).to have_attributes(starts_on: Date.new(2021, 2, 1), ends_on: Date.new(2022, 3, 28), kept_until: Date.new(2025, 3, 28),
+                                      through_latest: false, data_through: Date.new(2022, 3, 28))
+      expect(test.fingerprint).to eq(Arena::Backtest.fingerprint_for(**test.attributes.symbolize_keys.slice(:strategy_key, :horizon, :config, :starts_on, :ends_on, :data_through)))
+    end
+
+    it "keeps them apart from a run of the same years that kept none" do
+      test = kept
+
+      expect(described_class.call(user: user, params: kept_params.merge(keep_years: "0", ends_on: "2022-03-28"))).not_to eq(test)
+    end
+
+    it "refuses a test too short to leave a year before them" do
+      refused = described_class.call(user: user, params: kept_params.merge(starts_on: "2021-06-01"))
+
+      expect(refused.errors.full_messages).to eq(["Too short to keep the last 3 years for the end: start at least a year before them."])
+    end
+
+    it "runs the same rules on them once, beyond the daily limit, but not beside another run", :aggregate_failures do
+      test = kept
+      create_list(:arena_backtest, Entitlement::FREE_DAILY_BACKTESTS, :succeeded, user: user)
+      expect(described_class.call(user: user, params: params.merge(ends_on: "2025-03-21")).errors.full_messages.join).to include("at most 10 tests")
+
+      shown = described_class.call(user: user, params: {}, kept_for: test)
+      expect(shown).to have_attributes(kept_for: test, strategy_key: test.strategy_key, horizon: test.horizon, config: test.config,
+                                       starts_on: Date.new(2022, 3, 29), ends_on: Date.new(2025, 3, 28), kept_until: nil)
+      expect(described_class.call(user: user, params: {}, kept_for: test)).to eq(shown)
+
+      expect(described_class.call(user: user, params: params.merge(ends_on: "2025-03-21")).errors.full_messages).to eq(["You already have a test running. Wait for it to finish."])
+      shown.update!(status: "succeeded")
+      expect(Entitlement.daily_backtest_quota_left?(user)).to be(false)
+      another = create(:arena_backtest, :succeeded, user: user, starts_on: Date.new(2021, 2, 1), ends_on: Date.new(2022, 3, 28), kept_until: Date.new(2025, 3, 28))
+      expect(described_class.call(user: user, params: {}, kept_for: another)).to be_persisted
+    end
+  end
 end

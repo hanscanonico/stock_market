@@ -49,6 +49,12 @@
             <%= f.date_field :ends_on, value: @form.ends_on, max: @form.latest, class: "form-input" %>
           </div>
         </div>
+        <div class="check-field mt-3">
+          <%= hidden_field_tag "keep_years", "0", id: nil %>
+          <%= check_box_tag "keep_years", "1", @form.keeps_years?, class: "form-checkbox", aria: { describedby: "keep_years_hint" } %>
+          <%= label_tag "keep_years", t("arena.kept_years.form.keep", years: Arena::Backtest::KEPT_YEARS) %>
+        </div>
+        <p id="keep_years_hint" class="text-xs text-muted mt-1"><%= t("arena.kept_years.form.hint", years: Arena::Backtest::KEPT_YEARS) %></p>
         <%= tag.details class: "arena-more", open: @form.unusual_run? do %>
           <summary><%= t("arena.backtests.form.more") %></summary>
           <%= render "arena/agents/frictionless", form: @form %>

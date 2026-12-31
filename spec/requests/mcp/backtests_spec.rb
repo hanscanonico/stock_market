@@ -90,6 +90,13 @@ RSpec.describe "Reading backtests through MCP" do
       .and eq(sentences_on_page(backtest, "#versions").sole)
   end
 
+  it "says which years a test kept for the end, and shows nothing of them", :aggregate_failures do
+    answer = read(mix(kept_until: Date.new(2027, 12, 31)))
+
+    expect(answer).to include("to" => "2024-12-31", "years_kept_for_the_end" => start_with("This test stops on December 31, 2024, and keeps the 3 years after it"))
+    expect(answer["years"].pluck("year").max).to eq(2024)
+  end
+
   it "says why nothing is compared, and what was skipped", :aggregate_failures do
     answer = read(backtest = mix(benchmark: [], benchmark_return_pct: nil, late_starts: [], skips: { "stale_price" => 2 }))
     get arena_backtest_path(token: backtest.token)

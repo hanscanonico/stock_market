@@ -1,4 +1,4 @@
-# 0056 — A test says how many versions of it were tried, and what luck gives the best of that many
+# 0056 — A test says how many versions of it were tried, and can keep its last years for the end
 
 - Status: Accepted
 - Date: 2026-12-31
@@ -49,6 +49,39 @@ grows with the number of tries.
   a copy of the development database with 5,000 tests of one member, 1,000 of them on one asset, one test's count
   took 7 ms, and five tests' counts 46 ms.
 
+### Years kept for the end
+
+- **A box in the form keeps the last 3 years for the end.** The test stops 3 years before the end asked for
+  (`ends_on`), and `kept_until` holds that end. The start stays where it was asked, or 10 years before the end asked
+  for. A test must leave a year before the kept ones.
+- **A button runs the same rules on the kept years, from the day after the test stopped** (`kept_for` points back).
+  It uses the stored settings, not the form, so the rules are exactly those settled. While a run on them has not
+  failed, the button gives way to a link to it: once. A failed run brings the button back.
+- **Nothing shows the kept years before the button:** the test's own result stops before them, as do its settings
+  check, its peers and what assistants read (`years_kept_for_the_end` says which years are kept, no result). The run
+  on them is a test of its own, made only by the button, which assistants have no tool for. A copy of the test (the
+  "Change it" link) keeps the box ticked and the same end, so a new version keeps the same years. A kept test
+  doesn't run through the newest prices, so it never offers the button that runs it again on newer dates. The
+  ready-made tests are renewed, never members' tests.
+- **Seen is worked out, not stored:** the kept years count as seen once another of the author's finished tests on
+  the same assets covered any of their days before the button was pressed. The same assets are the same list
+  (`traded_symbols`); without a list, the same category (`universe_category`), every asset being one of its own. That covers a test of the full dates run before, the run of another version's kept years, and
+  a test of the full dates run while they wait. A new version that keeps the same years after they were shown is so
+  marked at once. The page and assistants say it ("they no longer test these rules on unseen prices"); the button
+  still works.
+- **Whoever was sent the link** reads that the years were kept, whether the rules have been run on them, and whether
+  they were seen first. Only the author reads when (the day of another test is the author's business) and gets the
+  links between the kept test and its run: a run's page doesn't lead others to the test that kept it, nor the
+  reverse.
+- **Plan limits:** the run on the kept years doesn't count against the free plan's 10 tests a day, nor make later
+  tests count more: there is at most one per kept test, and that one counted. It still waits for a test already
+  running, as every run does. Pro has no daily limit.
+- **Versions:** the run on kept years starts the day after the test, so their years don't overlap and it adds no
+  version to the test it shows. On its own page it counts the other tests that covered those years: none while
+  they were unseen.
+- **Fingerprints:** `Backtest.fingerprint_for` is unchanged, so saved tests keep theirs. A kept test and a test of the
+  same dates that kept none have the same fingerprint; a rerun is matched on `kept_until` and `kept_for` as well.
+
 ## Consequences
 
 - The count can grow on a page that has been shared, and drop when a running test fails.
@@ -56,3 +89,5 @@ grows with the number of tries.
 - Settings stored by older code can differ from those the form writes today for the same rules; such a pair counts
   as two versions.
 - A rule that ever reads the order of the buy or sell conditions must take them out of `Versions::UNORDERED`.
+- The kept years are those of the end asked for when the test was made: a copy made later keeps the same ones, not
+  the newest 3 years.

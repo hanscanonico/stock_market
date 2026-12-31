@@ -149,6 +149,83 @@ RSpec.describe "Alpha Arena — backtests" do
     end
   end
 
+  context "with the last years kept for the end" do
+    let(:rules) do
+      rule = { "indicator_kind" => "rsi", "period" => 14, "output" => "value" }
+      Arena::StrategyRegistry.config_for("custom_rules", { "symbols" => ["L0"], "buy" => [rule.merge("comparator" => "is_below", "threshold" => 30)] })
+    end
+    let(:kept) do
+      create(:arena_backtest, :own_rules, user: user, config: rules, starts_on: Date.new(2021, 3, 1), ends_on: Date.new(2022, 3, 28),
+                                          kept_until: Date.new(2025, 3, 28))
+    end
+
+    before { seed_asset_values(create(:stock, symbol: "L0"), (Date.new(2021, 1, 4)..Date.new(2025, 3, 28)).select(&:on_weekday?)) }
+
+    it "runs the rules on them once, from a button, and then gives the day it did", :aggregate_failures do
+      login_as(user, scope: :user)
+      visit arena_backtest_path(kept)
+      expect(page).to have_css("#kept", text: "This test stops on March 28, 2022, and keeps the 3 years after it, up to March 28, 2025, for the end.")
+
+      click_button "Run the rules on the last 3 years"
+      expect(page).to have_text(I18n.t("arena.backtests.show.running"))
+      shown = Arena::Backtest.find_by!(kept_for: kept)
+      expect(page).to have_current_path(arena_backtest_path(shown))
+      shown.update!(status: "succeeded", finished_at: Time.current, final_value: 120_000, total_return_pct: 20,
+                    equity: [["2022-03-29", 100_000.0], ["2025-03-28", 120_000.0]])
+      visit current_path
+      expect(page).to have_css("#kept", text: "These are the 3 years that an earlier test of these rules kept for the end, from March 29, 2022 to " \
+                                              "March 28, 2025. The rules were settled without them.")
+
+      click_link "See the test that kept them"
+      expect(page).to have_css("#kept", text: "You ran these rules on the 3 years kept for the end, up to March 28, 2025, on #{Date.current.strftime('%B %-d, %Y')}.")
+      expect(page).to have_no_button("Run the rules on the last 3 years")
+      expect(page).to have_link("See what they did", href: arena_backtest_path(shown))
+    end
+
+    it "tells whoever was sent the link, in French too, that they are not seen yet, or were seen first elsewhere", :aggregate_failures do
+      visit arena_backtest_path(kept)
+      expect(page).to have_css("#kept", text: "Its author hasn't run the rules on them yet.")
+      expect(page).to have_no_button("Run the rules on the last 3 years")
+
+      create(:arena_backtest, :own_rules, user: user, config: rules, starts_on: Date.new(2021, 3, 1), ends_on: Date.new(2025, 3, 28),
+                                          finished_at: Time.zone.local(2026, 5, 4))
+      login_as(create(:user, locale: "fr"), scope: :user)
+      visit arena_backtest_path(kept)
+      expect(page).to have_css("#kept p", exact_text: "Ce test s'arrête le 28 mars 2022 et garde pour la fin les 3 années " \
+                                                      "suivantes, jusqu'au 28 mars 2025. Son auteur n'a pas encore lancé les règles sur ces années. " \
+                                                      "Mais son auteur avait déjà vu ces actifs sur ces années : elles ne testent plus ces " \
+                                                      "règles sur des cours jamais vus.")
+    end
+
+    it "shows whoever was sent the link neither the day of the run on them nor the way between the two tests", :aggregate_failures do
+      shown = create(:arena_backtest, :own_rules, :succeeded, user: user, config: rules, kept_for: kept, starts_on: Date.new(2022, 3, 29),
+                                                              ends_on: Date.new(2025, 3, 28), created_at: Time.zone.local(2026, 6, 1))
+      visit arena_backtest_path(kept)
+      expect(page).to have_css("#kept p", exact_text: "Its author has run these rules on the 3 years kept for the end, up to March 28, 2025.")
+
+      visit arena_backtest_path(shown)
+      expect(page).to have_css("#kept p", exact_text: "These 3 years, from March 29, 2022 to March 28, 2025, were kept for the " \
+                                                      "end while the rules were settled.")
+      expect(page).to have_no_link(href: arena_backtest_path(kept))
+    end
+
+    it "keeps them for the end of a copy of the test, and refuses one too short to keep them", :aggregate_failures do
+      login_as(user, scope: :user)
+      visit arena_backtest_path(kept)
+      click_link "Change it and test again"
+      expect(page).to have_checked_field("Keep the last 3 years for the end")
+      expect(page).to have_field(I18n.t("arena.backtests.form.ends_on"), with: "2025-03-28")
+
+      visit new_arena_backtest_path(strategy_key: "momentum_5d")
+      expect(page).to have_unchecked_field("Keep the last 3 years for the end")
+      check "Keep the last 3 years for the end"
+      pick_window
+      click_button I18n.t("arena.backtests.form.submit")
+      expect(page).to have_text("Too short to keep the last 3 years for the end: start at least a year before them.")
+      expect(page).to have_checked_field("Keep the last 3 years for the end")
+    end
+  end
+
   it "tests a strategy on the assets picked, starting from one asset's page", :aggregate_failures do
     open_browser
     visit instrument_path("S1")

@@ -1,0 +1,23 @@
+en:
+  arena:
+    kept_years:
+      heading: "Years kept for the end"
+      waiting:
+        own: "This test stops on %{end}, and keeps the %{years} years after it, up to %{to}, for the end. Once you have settled the rules, run them on those years: you can do it once."
+        other: "This test stops on %{end}, and keeps the %{years} years after it, up to %{to}, for the end. Its author hasn't run the rules on them yet."
+      shown:
+        own: "You ran these rules on the %{years} years kept for the end, up to %{to}, on %{date}."
+        other: "Its author has run these rules on the %{years} years kept for the end, up to %{to}."
+      here:
+        own: "These are the %{years} years that an earlier test of these rules kept for the end, from %{from} to %{to}."
+        other: "These %{years} years, from %{from} to %{to}, were kept for the end while the rules were settled."
+      settled: "The rules were settled without them."
+      seen:
+        own: "But a test on the same assets had already covered those years on %{date}, so they no longer test these rules on unseen prices."
+        other: "But its author had already seen these assets over those years, so they no longer test these rules on unseen prices."
+      run: "Run the rules on the last %{years} years"
+      see: "See what they did"
+      kept_by: "See the test that kept them"
+      form:
+        keep: "Keep the last %{years} years for the end"
+        hint: "The test stops %{years} years before the end date. Once you have settled the rules, a button runs them on those years, once."

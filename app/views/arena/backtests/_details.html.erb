@@ -1,6 +1,7 @@
 <%# locals: (page:) %>
 <%= render "arena/backtests/comparison", comparison: page.comparison, versions: page.versions if page.comparison %>
 <%= render "arena/backtests/summary", page: page %>
+<%= render "arena/backtests/kept_years", page: page if page.kept_years %>
 <%= render "arena/backtests/peers", peers: page.peers if page.peers %>
 <%= render "arena/backtests/random_dates", dates: page.random_dates, versions: page.versions, owner: page.owner? if page.random_dates %>
 <%= render "arena/backtests/settings_check", panel: page.settings_check if page.settings_check %>

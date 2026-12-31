@@ -1835,6 +1835,7 @@ en:
               daily_limit: "You can run at most %{count} tests in 24 hours."
               too_little_history: "The assets you chose don't have enough price history for these settings. Try shorter periods, or assets with a longer history."
               book_never_fills: "This strategy's assets never have enough history to hold %{count} positions. Pick fewer holdings."
+              too_short_to_keep: "Too short to keep the last %{years} years for the end: start at least a year before them."
             starts_on:
               before_history: "is too early: this strategy's assets have enough history from %{date}."
             ends_on:
