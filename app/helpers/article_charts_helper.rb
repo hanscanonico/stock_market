@@ -1,6 +1,13 @@
 # frozen_string_literal: true
 
 module ArticleChartsHelper
+  def yearly_returns_summary(result)
+    t("articles.data.calendar_returns.summary",
+      positive: result.positive_count, total: result.full_years.size,
+      best_year: result.best.year, best: article_percent(result.best.change),
+      worst_year: result.worst.year, worst: article_percent(result.worst.change))
+  end
+
   def article_years_chart_words(result)
     years = result.chart.values
     { title: t("articles.data.calendar_returns.chart.title"),

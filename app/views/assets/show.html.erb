@@ -83,6 +83,7 @@
     </div>
   <% end %>
 
+  <%= render "assets/yearly_returns", returns: @show.yearly_returns if @show.yearly_returns %>
   <%= render "assets/strategy_tests", tests: @show.strategy_tests, own_test: @show.strategy_test_params if @show.strategy_tests %>
   <%= render "assets/claude_picks", picks: @show.claude_picks if @show.claude_picks %>
 

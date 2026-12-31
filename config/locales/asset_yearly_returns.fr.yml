@@ -1,0 +1,10 @@
+fr:
+  assets:
+    show:
+      yearly_returns:
+        title: "%{name} : performance année par année"
+        every_year: "Le chiffre de chaque année"
+        change:
+          with_dividends_html: "Variation d'une clôture de fin d'année à la suivante, dividendes compris, jusqu'au %{date}."
+          price_html: "Variation d'une clôture de fin d'année à la suivante, jusqu'au %{date}."
+        scale: "Sur cette échelle, une baisse de 50 % est aussi haute que la hausse de 100 % qui la compense."

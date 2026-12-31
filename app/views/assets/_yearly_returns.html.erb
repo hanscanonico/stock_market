@@ -1,0 +1,14 @@
+<%# locals: (returns:) %>
+<section class="asset-years" aria-labelledby="asset-years-title">
+  <h2 id="asset-years-title"><%= t("assets.show.yearly_returns.title", name: returns.asset.common_name) %></h2>
+  <p><%= yearly_returns_summary(returns) %></p>
+  <%= render "shared/column_chart", chart: returns.chart, **article_years_chart_words(returns), title: nil %>
+  <details class="asset-more">
+    <summary><%= t("assets.show.yearly_returns.every_year") %></summary>
+    <%= render "articles/data/years", rows: returns.rows %>
+  </details>
+  <p class="text-xs text-muted">
+    <%= t("assets.show.yearly_returns.change.#{returns.dividends? ? 'with_dividends' : 'price'}_html", date: article_date(returns.as_of)) %>
+    <%= t("assets.show.yearly_returns.scale") %>
+  </p>
+</section>

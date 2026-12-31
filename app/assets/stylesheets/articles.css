@@ -325,7 +325,7 @@
   content: " →";
 }
 
-.article-content .article-years {
+:is(.article-content, .asset-years) .article-years {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -334,7 +334,7 @@
   gap: var(--space-2);
 }
 
-.article-content .article-year {
+:is(.article-content, .asset-years) .article-year {
   display: flex;
   flex-direction: column;
   margin: 0;
