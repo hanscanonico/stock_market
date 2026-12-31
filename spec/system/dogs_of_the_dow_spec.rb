@@ -57,6 +57,16 @@ RSpec.describe "Dogs of the Dow" do
       expect(page).to have_link("Alpha Inc.", href: "/instruments/A")
     end
 
+    it "draws each full year of the ten, with what the fund made marked across it", :aggregate_failures do
+      travel_to(Time.utc(2027, 1, 5, 12))
+      seed(through: "2026-12-31", after: closes.transform_values { |prices| { "2027-01-04" => prices.last } })
+      visit "/dogs-of-the-dow"
+
+      expect(small_chart[:legend]).to eq(["The ten", "Dow fund"])
+      expect(small_chart[:readings].map { [*it].join }).to eq(["2025 · The ten +12.5% · Dow fund 0.0%", "2026 · The ten +37.5% · Dow fund +10.0%"])
+      expect(small_chart[:names].compact_blank).to eq(["2026"])
+    end
+
     it "sets the new ten once the last close of the year is stored, on the holiday", :aggregate_failures do
       travel_to(Time.utc(2027, 1, 1, 12))
       seed(through: "2026-12-31")

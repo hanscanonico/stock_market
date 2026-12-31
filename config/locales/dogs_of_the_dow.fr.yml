@@ -37,6 +37,7 @@ fr:
     fund: "Fonds sur le Dow (DIA)"
     day: "%-d %b"
     to_date: "au %{date}"
+    chart: "Ce qu'ont rapporté les dix sur chaque année complète, et ce qu'a rapporté un fonds sur le Dow"
     years_table: "Chaque année, dividendes compris"
     reading:
       title: "Comment c'est calculé"

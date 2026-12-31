@@ -17,6 +17,9 @@ module ColumnChartsHelper
   # A column without a short name stays without one.
   def column_names(chart, short_names) = short_names.zip(chart.middles).select(&:first)
 
+  # Down from the last one, which always has its name.
+  def every_other_name(names) = names.reverse.each_with_index.map { |name, index| name if index.even? }.reverse
+
   def year_names(years)
     step = years.size > MOST_YEARS_BY_FIVE ? 10 : 5
     years.map { |year| year if (year % step).zero? }
