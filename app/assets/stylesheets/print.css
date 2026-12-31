@@ -1,0 +1,11 @@
+@media print {
+  .site-body > :is(.skip-link, .cookie-banner, aside, #toast_container),
+  .site-body .navbar :is(.navbar-search, .navbar-auth, .navbar-toggle, .navbar-nav),
+  .site-body .site-footer .footer-inner,
+  .site-body .site-main :is(.share-button, .back-link, .on-this-page, .contents-topics, .see-also) { display: none; }
+
+  .site-body :is(h1, h2, h3, h4) { break-after: avoid; }
+  .site-body :is(tr, figure, li, .article-callout) { break-inside: avoid; }
+
+  .small-chart-legend > ::before { print-color-adjust: exact; }
+}
