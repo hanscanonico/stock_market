@@ -6,11 +6,12 @@ module Articles
     include Callable
     include ArticleDataQueries
 
+    MOST_ASSETS_ACROSS_A_PHONE = 4
+
     Cell = Data.define(:total, :annualized)
     Row = Data.define(:years, :cells)
     Result = Data.define(:as_of, :series, :rows) do
-      # One row per asset: a phone shows a few periods side by side, not six assets.
-      def by_asset? = series.size > rows.size
+      def by_asset? = series.size > MOST_ASSETS_ACROSS_A_PHONE
     end
 
     def initialize(symbols:, years:)

@@ -274,7 +274,7 @@ RSpec.describe "Guides on a phone", :js do
     end
   end
 
-  it "give each asset its row in a table of returns with more assets than periods", :aggregate_failures do
+  it "give each asset its row in a table of six returns", :aggregate_failures do
     ends = Date.new(2026, 12, 30)
     dates = [30, 20, 10, 5, 3, 1, 0].map { |years| ends.years_ago(years) }
     closes = [100, 400, 900, 1_500, 2_000, 2_600, 3_000]
@@ -289,7 +289,8 @@ RSpec.describe "Guides on a phone", :js do
 
       within(".article-table-small") do
         expect(page).to have_css("thead th", count: 5).and have_css("thead th:last-child", text: period)
-        expect(page).to have_css("tbody th", count: 6).and have_css("tbody tr:last-child td:last-child", text: /\A\+12[.,]0\s?%\s\+2.900\s?%\z/)
+        expect(page).to have_css("tbody th", count: 6).and have_css("tbody tr:last-child td:last-child", text: /\A\+12[.,]0\s?%\s\+2.900\s?%/)
+        expect(all("td .visually-hidden", text: "total").map { |total| total.native.size.width }.uniq).to eq([1])
       end
       expect(page.evaluate_script(<<~JS)).to eq(0), path
         (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-small").parentElement)
