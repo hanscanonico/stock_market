@@ -26,6 +26,22 @@ RSpec.describe "Instruments that move like another" do
     expect(page).to have_no_text("See also").and(have_no_text("Kingsoft Cloud"))
   end
 
+  it "show their closeness, their year and their last session", :aggregate_failures do
+    peer(jpm, "BAC", "Bank of America Corporation", 0.794)
+    bac = Asset.find_by(symbol: "BAC")
+    days = [1.year.ago.to_date - 1, 1.day.ago.to_date, Date.current]
+    seed_asset_values(bac, days) { |_, i| { close: [40, 50, 52][i] } }
+    bac.update!(current_price: 52, current_price_date: days.last)
+
+    visit "/instruments/JPM"
+    within("section", text: "What moves like JPM") do
+      expect(all("thead th").map(&:text)).to eq(["Name", "Correlation", "1 year", "Last session"])
+      expect(page).to have_css("tbody th a", text: "BAC").and(have_css(".peer-likeness", exact_text: "0.79"))
+      expect(page).to have_css("[style='--likeness: 0.79']").and(have_css(".asset-table-year", text: "+30.00%"))
+      expect(page).to have_css(".asset-table-change", text: "+4.00%")
+    end
+  end
+
   it "are said in French, and as the only one if there is one", :aggregate_failures do
     peer(create(:commodity, symbol: "GC=F", name: "Gold"), "SI=F", "Silver", 0.831, type: :commodity)
 

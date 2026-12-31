@@ -1,6 +1,27 @@
-<%# locals: (asset:, peers:) %>
+<%# locals: (asset:, peers:, prices:) %>
 <section class="asset-related" aria-labelledby="asset-related-title">
   <h2 id="asset-related-title"><%= peers_title(asset) %></h2>
   <p class="text-sm text-secondary mb-4"><%= peers_note(asset, peers) %></p>
-  <%= render "shared/instrument_links", assets: peers.map(&:peer) %>
+  <div class="assets-table-container instrument-list instrument-list-narrow peer-list">
+    <table class="assets-table">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("asset_peers.table.name") %></th>
+          <th scope="col" class="peer-likeness"><%= t("asset_peers.table.correlation") %></th>
+          <th scope="col" class="asset-table-year"><%= t("assets.index.table.year") %></th>
+          <th scope="col" class="asset-table-change"><%= t("asset_peers.table.session") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% peers.zip(prices.prices) do |peer, price| %>
+          <tr class="asset-table-row">
+            <%= render "shared/instrument_name", name: peer.peer.common_name, detail: peer.peer.other_name, href: instrument_path(peer.peer.symbol) %>
+            <td class="peer-likeness" style="--likeness: <%= peer.correlation.to_f.round(2) %>"><%= article_number(peer.correlation) %></td>
+            <td class="asset-table-year"><%= render "live_quotes/year", year: prices.year_chart(price) %></td>
+            <td class="asset-table-change"><%= render "live_quotes/row_change", live: price %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
 </section>

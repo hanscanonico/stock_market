@@ -195,6 +195,9 @@ module Assets
 
     def peers = @peers ||= asset.asset_peers.closest_first.includes(:peer).to_a
 
+    # At their last close, as the correlations are: nothing here follows the live prices.
+    def peer_prices = LiveQuotes::PriceList.new(peers.map(&:peer), live: false, yearly: true)
+
     def related_instruments
       @related_instruments ||= Assets::RelatedInstrumentsService.call(asset: asset)
     end

@@ -18,6 +18,33 @@
   width: 100%;
 }
 
+.peer-list { max-width: 56rem; }
+
+/* The bar is as long as the figure is close to 1. */
+.peer-list .peer-likeness {
+  text-align: right;
+  white-space: nowrap;
+}
+
+td.peer-likeness {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-sm);
+}
+
+td.peer-likeness::before {
+  content: "";
+  display: inline-block;
+  width: 5rem;
+  height: var(--space-2);
+  margin-inline-end: var(--space-3);
+  border-radius: var(--radius-full);
+  background: linear-gradient(to right, var(--accent) calc(var(--likeness) * 100%), var(--line) 0);
+}
+
+@media (width < 48em) {
+  td.peer-likeness::before { width: 2.5rem; }
+}
+
 /* What the figures of a list are, under it. */
 .list-notes {
   margin-top: var(--space-4);

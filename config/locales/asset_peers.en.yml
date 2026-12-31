@@ -4,6 +4,10 @@ en:
     title_without_ticker: "What moves the same way"
     this_one: "this one"
     range: "%{lowest} to %{highest}"
+    table:
+      name: "Name"
+      correlation: "Correlation"
+      session: "Last session"
     period:
       year: "over the past year"
       less: "over the past year, or since the younger of the two was listed"
