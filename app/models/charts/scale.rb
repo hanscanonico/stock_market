@@ -31,7 +31,7 @@ module Charts
       part = (@range.end - @range.begin) / most.to_f
       power = 10**Math.log10(part).floor
       place = ROUND_STEPS.index { |step| step * power >= part }
-      step, finer = ROUND_STEPS.values_at(place, [place - 1, 0].max).map { it * power }
+      step, finer = ROUND_STEPS.values_at(place, place - 1).map { it * power }
       round_values(step).size < FEWEST_VALUES && round_values(finer).size <= most + 1 ? finer : step
     end
   end

@@ -27,6 +27,11 @@ RSpec.describe Charts::Growth do
     expect(levels(700, 100).map(&:value)).to eq([100, 200, 500])
   end
 
+  it "takes the most it can under three, and the powers of ten over six", :aggregate_failures do
+    expect(chart({ "2020-01-01": [150, 150], "2026-01-01": [230, 140] }).levels.map(&:value)).to eq([150, 200])
+    expect(levels(1_000_000_000, 100).map(&:value)).to eq((2..9).map { |power| 10**power })
+  end
+
   it "marks the line of the first sum", :aggregate_failures do
     expect(levels(400, 25).map { |level| [level.value, level.height, level.marked] })
       .to eq([[50, 75.0, false], [100, 50.0, true], [200, 25.0, false]])

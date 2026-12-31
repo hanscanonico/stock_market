@@ -48,7 +48,7 @@ module Charts
       choices = ROUND_DIGITS.map do |digits|
         powers.product(digits).map { |power, digit| power * digit }.grep(lowest..highest).select { (it % 1).zero? }
       end
-      choices.find { LEVELS.cover?(it.size) } || choices.select { it.size <= LEVELS.max }.max_by(&:size) || choices.last
+      choices.find { LEVELS.cover?(it.size) } || choices.select { it.size < LEVELS.min }.max_by(&:size) || choices.last
     end
 
     def first_sum = @rows.first.last.first

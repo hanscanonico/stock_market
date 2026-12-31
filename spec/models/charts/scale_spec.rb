@@ -28,6 +28,7 @@ RSpec.describe Charts::Scale do
 
     expect(values.call(-98.0, 198.0)).to eq([-50, 0, 50, 100, 150])
     expect(values.call(0.0, 9_000.0, 4)).to eq([0, 2_000, 4_000, 6_000, 8_000])
+    expect(values.call(0.0, 50.0)).to eq([0, 10, 20, 30, 40, 50])
     expect(values.call(0.0, 101.0)).to eq([0, 50, 100])
     expect(values.call(-98.0, 198.0, 4)).to eq([-50, 0, 50, 100, 150])
     expect(values.call(-42.6, 90.9)).to eq([0, 50])
