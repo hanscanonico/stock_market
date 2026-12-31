@@ -16,6 +16,11 @@ module NextYears
     def finished = @finished ||= years.select(&:finished?)
     def best_to_worst = years.sort_by { |year| -year.change }
 
+    def chart
+      ranked = best_to_worst & finished
+      Charts::Columns.new(ranked.to_h { [it.year, [it.following.change, it.change]] }) if ranked.many?
+    end
+
     def any_year = Group.new(key: :any, years: finished)
     def kinds = groups(Year::KINDS.keys, &:kind)
     def gains = groups(1..Year::RUNS.max, &:run_group)

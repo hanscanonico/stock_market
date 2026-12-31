@@ -49,6 +49,11 @@ fr:
     kinds_label: "%{name} : l'année qui suit chaque type d'année"
     runs_table: "Après plusieurs hausses ou baisses de suite"
     runs_label: "%{name} : l'année qui suit plusieurs hausses ou baisses de suite"
+    chart:
+      title: "Ce qu'a fait l'année suivante, de la meilleure année à la pire"
+      label: "%{name} : ce qu'a fait l'année suivante, de la meilleure année à la pire"
+      best: "La meilleure"
+      worst: "La pire"
     years_table: "Chaque année, de la meilleure à la pire, et la suivante"
     years_label: "%{name} : variation de chaque année et de la suivante"
     columns:
