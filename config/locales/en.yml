@@ -78,6 +78,7 @@ en:
       description: "AI models, rule-based agents and a monkey that picks at random trade fake money for one week to one year, scored against simply holding the S&P 500."
       answer: "AI models, fixed rules and random picks: in one-week rounds, the strategies have beaten the S&P 500 %{share} of the time so far, with fake money and after costs."
     share_cards:
+      year: "%{year} in numbers: the S&P 500 with dividends, its record closes and deepest fall beside a usual year, and the best and worst market"
       site: "Test an investing idea before you put money on it: what it would have made over ten years, next to simply holding"
       arena: "Can any strategy beat the S&P 500? AI models and trading rules, scored daily with fake money"
       overnight_returns: "What $100 in the S&P 500 became since 1993, held only overnight, only during the session, or all the time"

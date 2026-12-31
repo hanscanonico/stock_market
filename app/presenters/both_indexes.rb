@@ -7,6 +7,9 @@ module BothIndexes
   # Works out the second index only if the first has no result.
   def first_index = in_reading_order.find(&:result)
 
+  # Without working out the CAC 40's.
+  def sp500_index = sp500.then { |index| index if index.result }
+
   private
 
   # A reader finds the index of their own market first.

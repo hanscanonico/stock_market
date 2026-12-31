@@ -28,6 +28,12 @@ module RecordHighs
 
       # Nil for a year its prices never reached.
       def records_in(year) = (result.by_year.fetch(year, 0) if year <= last_date.year)
+
+      # Over the years since +since+ that are over.
+      def average_records(since)
+        years = since...last_date.year
+        years.sum { |year| records_in(year) }.fdiv(years.count) if years.any?
+      end
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)

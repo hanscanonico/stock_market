@@ -31,6 +31,12 @@ module Arena
 
     delegate :since, to: :claude
 
+    # The rounds that ended in +year+, nil without one.
+    def claude_in(year)
+      rounds = claude.rounds.select { |round| round.ends_on&.year == year }
+      claude.with(rounds: rounds) if rounds.any?
+    end
+
     def verdict
       %w[level ahead behind][(claude.beaten * 2) <=> claude.finished]
     end

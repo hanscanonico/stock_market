@@ -24,7 +24,7 @@ module Assets
       end
     end
     # +rebounds+ counts the best days that came close to one of the worst, once both lists are full.
-    Result = Data.define(:first_date, :last_date, :periods, :past_year, :rebounds)
+    Result = Data.define(:first_date, :last_date, :periods, :past_year, :rebounds, :years)
 
     def initialize(symbol:, from: nil)
       @symbol = symbol
@@ -44,11 +44,11 @@ module Assets
 
       periods = PERIODS.keys.index_with { |period| extremes(moves(period)) }
       Result.new(first_date: @bars.first.first, last_date: @bars.last.first, periods: periods,
-                 past_year: past_year, rebounds: rebounds(periods[:day]))
+                 past_year: past_year, rebounds: rebounds(periods[:day]), years: years)
     end
 
     def moves(period)
-      period_closes(@bars, period).each_cons(2).map do |(_, before), (date, close)|
+      (@moves ||= {})[period] ||= period_closes(@bars, period).each_cons(2).map do |(_, before), (date, close)|
         Move.new(date: date, change: ((close / before) - 1) * 100)
       end
     end
@@ -61,6 +61,9 @@ module Assets
     def past_year
       extremes(moves(:day).select { |move| move.date > @bars.last.first << 12 })
     end
+
+    # The days of each calendar year.
+    def years = moves(:day).group_by { |move| move.date.year }.transform_values { |moves| extremes(moves) }
 
     def rebounds(days)
       return unless days.to_h.values.all? { |moves| moves.size == KEPT }

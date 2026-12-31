@@ -14,6 +14,7 @@ module Extremes
 
       def worst_day = result.past_year.worst.first
       def best_day = result.past_year.best.first
+      def days_of(year) = result.years[year]
 
       # The place that the day in progress takes in the list of days if it ends at its current price.
       def rank_now(live) = periods[:day].rank_of(live.change_in_progress)

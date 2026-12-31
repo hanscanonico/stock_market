@@ -65,6 +65,7 @@ fr:
       title: "Tarifs : plans Gratuit et Pro"
       description: "Commencez gratuitement, essayez Pro 7 jours sans carte, ou passez à Pro pour %{price} € par mois : tests d'idées, recherches d'actions, alertes et agents Alpha Arena illimités."
     share_cards:
+      year: "%{year} en chiffres : le S&P 500 dividendes compris, ses clôtures record et sa plus forte baisse face à une année ordinaire, et le meilleur et le pire marché"
       site: "Testez vos idées d'investissement avant d'y mettre votre argent : ce qu'elles auraient donné sur dix ans, et si acheter et conserver aurait fait mieux"
       arena: "Une stratégie peut-elle battre le S&P 500 ? Modèles d'IA et règles de trading, notés chaque jour en argent fictif"
       overnight_returns: "Ce que 100 € dans le CAC 40 sont devenus, investis la nuit seulement, en séance seulement ou en permanence"

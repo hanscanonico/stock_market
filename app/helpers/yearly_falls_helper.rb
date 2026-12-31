@@ -5,7 +5,7 @@ module YearlyFallsHelper
     year = index.this_year
     t("yearly_falls.#{year.fall.zero? ? 'no_fall' : 'this_year'}_html",
       year: index.last_date.year, date: l(index.last_date, format: :session), fall: article_gap(year.fall),
-      from: fall_day(year.from, year, "day"), to: fall_day(year.to, year, "day"))
+      from: fall_day(year.from, year.to.year), to: fall_day(year.to, year.to.year))
   end
 
   def this_year_change_text(so_far)
@@ -43,14 +43,12 @@ module YearlyFallsHelper
   def yearly_fall_label(index, year) = year == index.last_date.year ? "#{year}*" : year
 
   def fall_days(year)
-    [year.from, year.to].map { |date| fall_day(date, year, "short_day") }.join(" – ") unless year.fall.zero?
+    [year.from, year.to].map { |date| fall_day(date, year.to.year, "short_day") }.join(" – ") unless year.fall.zero?
   end
 
-  private
-
   # A fall can start on the last close of the year before, which reads backwards without its year.
-  def fall_day(date, year, format)
-    format = "#{format}_and_year" if date.year < year.to.year
+  def fall_day(date, year, format = "day")
+    format = "#{format}_and_year" if date.year < year
     l(date, format: t("yearly_falls.formats.#{format}"))
   end
 end

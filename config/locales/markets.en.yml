@@ -22,6 +22,42 @@ en:
     points: "%{value} pts"
     other_years: "Other years"
     past: "These figures describe the past. They are not a forecast."
+    numbers:
+      title: "%{year} in numbers"
+      title_so_far: "%{year} so far, in numbers"
+      dates: "The S&P 500 unless another market is named, to the New York close of %{date}. Each title leads to the page its figure comes from."
+      dividends: "The first figure counts the dividends of the S&P 500 as reinvested. Wall Street forecasts the index without them, the one quoted in the news."
+      with_dividends:
+        label: "S&P 500, with dividends"
+        usual: "Average year since %{since}: %{value}"
+      records:
+        label: "Record closes"
+        usual: "Average year since %{since}: %{value}"
+      fall:
+        label: "Deepest fall"
+        detail: "From the close of %{from} to that of %{to}"
+        usual: "Half the years since %{since} fell %{value} or more"
+      best_day:
+        label: "Best day"
+      worst_day:
+        label: "Worst day"
+      big_moves:
+        label: "Days that closed 1% or more up or down"
+        usual: "Average year since %{since}: %{value}"
+      markets:
+        label: "Best and worst market"
+      sectors:
+        label: "Best and worst sector"
+      forecast:
+        label: "Wall Street's forecast"
+        said: "Banks' average forecast"
+        change: "S&P 500, without dividends"
+      claude:
+        label: "Claude in the Arena"
+        figure: "%{beaten} of %{finished}"
+        detail:
+          one: "round of trading with fake money ahead of the S&P 500"
+          other: "rounds of trading with fake money ahead of the S&P 500"
     ranking:
       title: "One market of each kind, best to worst"
       note: "US stocks are the S&P 500. Dividends and interest are included."

@@ -1,0 +1,53 @@
+.year-numbers-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--border-width-1);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  border-block: var(--border-width-1) solid var(--line-rule);
+  background: var(--line);
+  list-style: none;
+}
+
+.year-number {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  background: var(--paper);
+}
+
+/* Two columns. A number alone on the last row spans it, at the width of the others. */
+@media (width > 40em) {
+  .year-numbers-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .year-number:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .year-number:last-child:nth-child(odd) > .year-number-figure { max-width: calc(50% - var(--space-8)); }
+}
+
+.year-number p { margin: 0; }
+
+.year-number-label {
+  display: inline-block;
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.year-number-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  color: var(--ink);
+  font-size: var(--font-size-xl);
+  font-variant-numeric: tabular-nums;
+}
+
+.year-number-name {
+  font-size: var(--font-size-sm);
+}
+
+.year-number-detail,
+.year-number-usual {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
+.year-number-usual { color: var(--ink-muted); }
