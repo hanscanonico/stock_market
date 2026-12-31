@@ -65,6 +65,13 @@ RSpec.describe WallStreetForecasts::IndexPage do
       expect(page.chart.values).to match(2025 => [be_within(1e-6).of(20), be_within(1e-9).of(5)])
     end
 
+    it "keeps the column of a year between two forecasts that has none itself" do
+      allow(WallStreetTargets).to receive(:forecasts).and_return([forecast(2023, 80), forecast(2025, 105)])
+
+      expect(page.chart.values.transform_values(&:last)).to match(2023 => be_a(Float), 2024 => nil, 2025 => be_a(Float))
+      expect(page.chart.values[2024].first).to be_within(1e-3).of(10)
+    end
+
     it "measures next year's targets from the newest close, and says which", :aggregate_failures do
       expect(page.outlook).to have_attributes(year: 2027, start: 132, as_of: Date.new(2026, 12, 30), level: 154)
       expect(page.outlook.said(132)).to eq(0)

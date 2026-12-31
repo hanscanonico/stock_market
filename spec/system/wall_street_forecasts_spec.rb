@@ -51,7 +51,7 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       expect(small_chart[:names].compact_blank).to eq(%w[2017 2019 2021 2023 2025])
       expect(small_chart[:legend]).to eq(["The S&P 500 did", "The banks said"])
       expect(small_chart[:readings].map { [*it].join(" · ") }.values_at(0, 2, -1)).to eq(
-        ["2016 · The S&P 500 did +9.5% · The banks said +8.4%", "2019 · The S&P 500 did +28.9% · The banks said +21.9%",
+        ["2016 · The S&P 500 did +9.5% · The banks said +8.4%", "2018 · The S&P 500 did −6.2% · The banks said —",
          "2025 · The S&P 500 did +16.4% · The banks said +12.5%"]
       )
     end
