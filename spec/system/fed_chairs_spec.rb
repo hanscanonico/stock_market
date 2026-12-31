@@ -35,12 +35,19 @@ RSpec.describe "Stocks by Fed chair" do
       expect(page).to have_text("Kevin Warsh, in office since May 22, 2026: +10.0%, at the close of Dec 1, 2026.")
       expect(page).to have_text("After 193 days in office, the index had done better in 1 of the 3 earlier terms that lasted as long.")
       expect(page).to have_text("The index ended higher in 3 of the 3 completed terms.")
-      expect(page).to have_text("Best change per year: Janet Yellen (+10.7%). Worst: Ben Bernanke (+2.8%).")
+      expect(page).to have_text("Best change per year of a completed term: Janet Yellen (+10.7%). Worst: Ben Bernanke (+2.8%).")
       expect(page).to have_text("The table starts on February 1, 1936", count: 1).and have_text("The European Central Bank was founded", count: 1)
       expect(page).to have_css("h3", text: "S&P 500 by Fed chair, in %").and have_css("h3", text: "CAC 40 by ECB president, in %")
       expect(tables.first).to eq(["Kevin Warsh since 2026, up to Dec 1, 2026 | +10.0 | — | 0.0 | +10.0",
                                   "Jerome Powell 2018–2026 | +100.0 | +8.7 | −20.0 | 0.0",
                                   "Janet Yellen 2014–2018 | +50.0 | +10.7 | 0.0 | +30.0", "Ben Bernanke 2006–2014 | +25.0 | +2.8 | 0.0 | 0.0"])
+    end
+
+    it "draws the change per year under each of them, but for a chair in their first year", :aggregate_failures do
+      visit "/stocks-by-fed-chair"
+
+      expect([small_chart[:label], small_chart(1)[:label]]).to match([a_string_including("under each Fed chair"), a_string_including("under each ECB president")])
+      expect(small_chart[:readings].flatten).to eq(["Ben Bernanke, 2006–2014 · +2.8%", "Janet Yellen, 2014–2018 · +10.7%", "Jerome Powell, 2018–2026 · +8.7%"])
     end
 
     it "puts the CAC 40 under each president of the ECB first in French, from the page by president", :aggregate_failures do
