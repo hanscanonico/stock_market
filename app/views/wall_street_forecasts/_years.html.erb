@@ -1,5 +1,6 @@
-<%# locals: (years:, last_date:) %>
+<%# locals: (years:, chart:, last_date:) %>
 <%= section_title t("wall_street_forecasts.years_table") %>
+<%= render "shared/column_chart", chart: chart, **wall_street_chart_words(chart) if chart %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("wall_street_forecasts.years_table") %>">
   <table class="period-table period-table-compact period-table-wrapping">
     <thead>

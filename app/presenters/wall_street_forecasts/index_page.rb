@@ -70,6 +70,14 @@ module WallStreetForecasts
 
     def record = (Record.new(years: full_years) if full_years.any?)
 
+    # Oldest first. A year without a forecast keeps its column, so that the years stay evenly spaced.
+    def chart
+      return if full_years.empty?
+
+      said = full_years.to_h { |year| [year.year, year.said] }
+      Charts::Columns.new((said.keys.min..said.keys.max).index_with { |year| [rows[year]&.change, said[year]] })
+    end
+
     def current = years.find(&:ytd)
 
     def outlook

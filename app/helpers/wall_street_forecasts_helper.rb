@@ -24,6 +24,14 @@ module WallStreetForecastsHelper
     t("wall_street_forecasts.record.#{record.comparison}_html", total: record.total, **misses)
   end
 
+  def wall_street_chart_words(chart)
+    years = chart.values.keys
+    title = t("wall_street_forecasts.chart")
+    { title: title, label: title, series: %w[change said].map { t("wall_street_forecasts.columns.#{it}") },
+      rows: chart.values.map { |year, changes| [year, *changes.map { article_percent(it) }] },
+      short_names: years.map { |year| year if (years.last - year).even? } }
+  end
+
   def wall_street_sources_lead(forecasts)
     years = forecasts.select(&:outlook).map(&:year).sort
     return t("wall_street_forecasts.sources.lead") if years.empty?
