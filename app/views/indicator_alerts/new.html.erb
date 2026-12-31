@@ -2,7 +2,7 @@
 
 <div class="container mt-6">
   <h1><%= t("alerts.new.title") %></h1>
-  <p class="text-muted text-sm mt-1 mb-4">
+  <p class="page-lead mb-4">
     <%= t("alerts.new.lead") %>
     <%= link_to t("alerts.new.price"), new_price_alert_path({ asset_id: @indicator_alert.asset_id }.compact) %>
   </p>

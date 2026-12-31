@@ -18,9 +18,9 @@ RSpec.describe "Arena classic portfolios" do
 
       answer = "None of these 2 well-known portfolios has made more than the S&P 500 since June 2007. " \
                "All of them had a smaller worst drop."
-      expect(text(".arena-lead")).to eq(answer)
+      expect(text(".page-lead")).to eq(answer)
       expect(description).to start_with(answer)
-      expect(text(".arena-lead + p")).to eq(
+      expect(text(".page-lead + p")).to eq(
         "The 60/40 portfolio made the most: $100,000 became $200,000, against $290,000 in the S&P 500. " \
         "The permanent portfolio fell the least from a high: -13.00%, against -37.00%."
       )
@@ -41,8 +41,8 @@ RSpec.describe "Arena classic portfolios" do
 
     it "speaks French", :aggregate_failures do
       get arena_portfolios_path(locale: :fr)
-      expect(text(".arena-lead")).to eq("Aucun de ces 2 portefeuilles connus n'a fait mieux que le S&P 500 depuis juin 2007. " \
-                                        "Tous ont perdu moins que lui dans leur pire baisse.")
+      expect(text(".page-lead")).to eq("Aucun de ces 2 portefeuilles connus n'a fait mieux que le S&P 500 depuis juin 2007. " \
+                                       "Tous ont perdu moins que lui dans leur pire baisse.")
       expect(rows.second.first).to eq("Portefeuille 60/40 60 % d'actions américaines et 40 % d'obligations américaines")
 
       get arena_portfolio_path("60-40", locale: :fr)
@@ -102,8 +102,8 @@ RSpec.describe "Arena classic portfolios" do
     store("sixty_forty", [100_000.0, 102_000.0, 81_600.0, 200_000.0, 166_000.0, 190_000.0, 200_000.0])
     get arena_portfolios_path
 
-    expect(text(".arena-lead")).to eq("One of these 2 well-known portfolios has made more than the S&P 500 since June 2007. " \
-                                      "One of them had a smaller worst drop.")
+    expect(text(".page-lead")).to eq("One of these 2 well-known portfolios has made more than the S&P 500 since June 2007. " \
+                                     "One of them had a smaller worst drop.")
     expect(rows.map(&:first)).to match([/\APermanent/, "S&P 500 (SPY)", %r{\A60/40}])
   end
 

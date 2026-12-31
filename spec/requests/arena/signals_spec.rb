@@ -33,7 +33,7 @@ RSpec.describe "Arena signals" do
       get arena_signals_path
 
       tally = "With prices up to Apr 30, 2025, 2 of the 4 tests are invested. The others are in cash."
-      expect(text(".arena-lead")).to eq(tally)
+      expect(text(".page-lead")).to eq(tally)
       expect(response.parsed_body.at_css("meta[name=description]")["content"])
         .to eq("#{tally} Tests that bought in the last 7 days: 1. Tests that sold: 1.")
       expect(response.body).to include("3 well-known strategies on 2 assets", "not advice to buy or sell")
@@ -71,8 +71,8 @@ RSpec.describe "Arena signals" do
     it "speaks French", :aggregate_failures do
       get arena_signals_path(locale: :fr)
 
-      expect(text(".arena-lead")).to eq("Avec les prix arrêtés au 30 avril 2025, 2 tests sur 4 sont investis. " \
-                                        "Les autres sont en liquidités.")
+      expect(text(".page-lead")).to eq("Avec les prix arrêtés au 30 avril 2025, 2 tests sur 4 sont investis. " \
+                                       "Les autres sont en liquidités.")
       expect(rows("Derniers signaux").first).to eq(["30 avr.", "Achat : Nasdaq-100 (QQQ)", "Cassure"])
     end
 

@@ -7,7 +7,7 @@
   <%= render "arena/topbar", back: arena_classics_text(@page, :back), path: arena_classics_path(@page.section) %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(arena_classics_text(@page, :title, name: @page.in_text).upcase_first) %></h1>
-    <p class="arena-lead"><%= @page.idea %></p>
+    <p class="page-lead"><%= @page.idea %></p>
     <%= render "holdings", recipe: @page.recipe, funds: @page.funds %>
   </header>
 

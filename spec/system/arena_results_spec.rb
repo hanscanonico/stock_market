@@ -165,7 +165,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
 
     lone.update!(benchmark_return_pct: nil)
     visit current_path
-    expect(page).to have_css(".arena-lead", text: "Dog Catcher came first with +4.00%.", exact_text: true)
+    expect(page).to have_css(".page-lead", text: "Dog Catcher came first with +4.00%.", exact_text: true)
   end
 
   it "doesn't link a settled round that has no rank yet, and marks standings that can still change", :aggregate_failures do

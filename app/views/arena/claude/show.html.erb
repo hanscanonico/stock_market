@@ -6,7 +6,7 @@
   <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(t("arena.claude.headline")) %></h1>
-    <p class="arena-lead"><%= arena_claude_record(@page) %></p>
+    <p class="page-lead"><%= arena_claude_record(@page) %></p>
     <p class="text-muted text-sm"><%= t("arena.hypothetical") %></p>
   </header>
 

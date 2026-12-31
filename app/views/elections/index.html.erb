@@ -2,7 +2,7 @@
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("elections.title") %></h1>
-  <p class="mt-4"><%= t("elections.intro") %></p>
+  <p class="page-lead"><%= t("elections.intro") %></p>
   <% if @page.last_date %>
     <% if @page.upcoming %>
       <p class="mt-4"><%= election_upcoming_text(@page.upcoming.election) %></p>

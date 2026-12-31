@@ -35,7 +35,7 @@ RSpec.describe "Arena last year's best" do
 
       tally = "In 1 of 4 cases, the strategy that did best on an asset one year came first again the next. " \
               "One picked at random would have managed about 2."
-      expect(text(".arena-lead")).to eq(tally)
+      expect(text(".page-lead")).to eq(tally)
       expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(tally)
       expect(response.body).to include("in 2 of the 4 cases, and finished in the last third of the ranking in 2.",
                                        "3 well-known strategies on 2 assets, one at a time, over the full years from 2023 to 2025.")
@@ -67,8 +67,8 @@ RSpec.describe "Arena last year's best" do
     it "speaks French", :aggregate_failures do
       get arena_last_years_best_path(locale: :fr)
 
-      expect(text(".arena-lead")).to eq("La meilleure stratégie d'une année sur un actif a encore fini première l'année suivante " \
-                                        "dans 1 cas sur 4. Une stratégie tirée au sort y serait arrivée environ 2 fois.")
+      expect(text(".page-lead")).to eq("La meilleure stratégie d'une année sur un actif a encore fini première l'année suivante " \
+                                       "dans 1 cas sur 4. Une stratégie tirée au sort y serait arrivée environ 2 fois.")
       expect(CGI.unescapeHTML(response.body)).to include("a rapporté plus qu'acheter et conserver pour 1 actif sur 2.")
     end
 
@@ -84,7 +84,7 @@ RSpec.describe "Arena last year's best" do
     %w[golden_cross breakout].each { |key| store(key, "SPY", [10, 5, 5, 0]) }
     get arena_last_years_best_path
 
-    expect(text(".arena-lead")).to start_with("In 2 of 2 cases").and end_with("about 2.")
+    expect(text(".page-lead")).to start_with("In 2 of 2 cases").and end_with("about 2.")
   end
 
   context "with two strategies tested over the same days" do

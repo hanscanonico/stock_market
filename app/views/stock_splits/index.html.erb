@@ -5,7 +5,7 @@
 <div class="container mt-6">
   <h1><%= t("stock_splits.title", first: @page.first_year, last: @page.last_year) %></h1>
   <% if @page.session_date %>
-    <p class="mt-3"><%= t("stock_splits.meaning") %></p>
+    <p class="page-lead"><%= t("stock_splits.meaning") %></p>
 
     <% @page.events_by_year.each do |year, events| %>
       <section class="mt-6">

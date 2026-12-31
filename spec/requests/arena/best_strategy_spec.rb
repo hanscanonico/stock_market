@@ -35,7 +35,7 @@ RSpec.describe "Arena best strategy" do
 
       answer = "“Golden cross” did best of 4 strategies. Its average place was 1.7, and it finished in the top 3 on 3 of 3 assets. " \
                "Simply holding the asset still made more on 2 of the 3."
-      expect(text(".arena-lead")).to eq(answer)
+      expect(text(".page-lead")).to eq(answer)
       expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
       expect(response.parsed_body.at_css("title").text).to start_with("Which Trading Strategy Works Best? 4 Ranked on 3 Assets")
       expect(response.body).to include("4 well-known strategies on 3 assets, one at a time, from Jan 1, 2025 to Jan 1, 2026.")
@@ -76,9 +76,9 @@ RSpec.describe "Arena best strategy" do
     it "speaks French", :aggregate_failures do
       get arena_best_strategy_path(locale: :fr)
 
-      expect(text(".arena-lead")).to eq("« Croix dorée » arrive en tête de 4 stratégies. Sa place moyenne est de 1,7, et elle a fini " \
-                                        "parmi les 3 premières sur 3 des 3 actifs. Acheter et conserver a tout de même " \
-                                        "rapporté plus sur 2 actifs sur 3.")
+      expect(text(".page-lead")).to eq("« Croix dorée » arrive en tête de 4 stratégies. Sa place moyenne est de 1,7, et elle a fini " \
+                                       "parmi les 3 premières sur 3 des 3 actifs. Acheter et conserver a tout de même " \
+                                       "rapporté plus sur 2 actifs sur 3.")
     end
 
     it "is linked from the tested strategies, each test and each asset", :aggregate_failures do
@@ -117,7 +117,7 @@ RSpec.describe "Arena best strategy" do
       store_all([70, 80, 60, 30, 20, 10], holding: -20)
       get arena_best_strategy_path
       expect(response.body).not_to include("climbed a lot")
-      expect(text(".arena-lead")).to end_with("It also made more than simply holding the asset on every asset.")
+      expect(text(".page-lead")).to end_with("It also made more than simply holding the asset on every asset.")
     end
   end
 
@@ -130,7 +130,7 @@ RSpec.describe "Arena best strategy" do
       store("rsi_2", "SPY", 50)
       get arena_best_strategy_path
 
-      expect(text(".arena-lead")).to start_with("“Golden cross” did best of 4 strategies. Its average place was 1.0")
+      expect(text(".page-lead")).to start_with("“Golden cross” did best of 4 strategies. Its average place was 1.0")
       expect(response.body).not_to include("2-day RSI")
     end
 

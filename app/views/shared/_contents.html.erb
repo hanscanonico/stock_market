@@ -2,7 +2,7 @@
 <div class="container contents-page">
   <header class="contents-header">
     <h1><%= title %></h1>
-    <p class="contents-intro"><%= intro %></p>
+    <p class="page-lead mb-6"><%= intro %></p>
     <nav class="contents-topics" aria-label="<%= topics %>">
       <% sections.each do |section| %>
         <%= link_to section.name, "##{section.id}", class: "contents-topic", data: { turbo: false } %>

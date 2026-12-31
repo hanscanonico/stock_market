@@ -7,7 +7,7 @@
   <header class="arena-header mb-6">
     <span class="eyebrow"><%= t("arena.results.eyebrow", horizon: t("arena.horizons.#{@round.horizon}")) %></span>
     <h1><%= arena_period(@round).upcase_first %></h1>
-    <p class="arena-lead"><%= arena_result_summary(@round) %></p>
+    <p class="page-lead"><%= arena_result_summary(@round) %></p>
     <% arena_round_remarks(@round, "notes").each do |note| %>
       <p class="text-sm"><%= note %></p>
     <% end %>

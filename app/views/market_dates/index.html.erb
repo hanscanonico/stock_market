@@ -1,7 +1,7 @@
 <% set_seo(title: t("market_dates.seo.title", year: @page.year), description: t("market_dates.seo.description", year: @page.year), canonical: market_dates_path) %>
 <div class="container container-narrow mt-6">
   <h1><%= t("market_dates.title") %></h1>
-  <p class="mt-4"><%= t("market_dates.intro") %></p>
+  <p class="page-lead"><%= t("market_dates.intro") %></p>
   <% if @page.next_event %>
     <p class="mt-4"><strong><%= next_market_date(@page.next_event) %></strong></p>
   <% end %>

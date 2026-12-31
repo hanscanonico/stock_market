@@ -31,7 +31,7 @@ RSpec.describe "Arena strategies next to buy and hold" do
     get arena_buy_and_hold_path
 
     answer = "On 4 US stocks over ten years, 2 well-known strategies made more than simply holding in 25% of the 8 tests."
-    expect(response.parsed_body.at_css(".arena-lead").text.squish).to eq(answer)
+    expect(response.parsed_body.at_css(".page-lead").text.squish).to eq(answer)
     expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
     expect(response.parsed_body.at_css("title").text).to start_with("Do Trading Strategies Beat Buy and Hold? 4 Stocks Tested")
     expect(response.body).not_to include('content="noindex')
@@ -104,7 +104,7 @@ RSpec.describe "Arena strategies next to buy and hold" do
   it "is in French too, with its figures" do
     get "/fr/alpha-arena/buy-and-hold"
 
-    expect(response.parsed_body.at_css(".arena-lead").text)
+    expect(response.parsed_body.at_css(".page-lead").text)
       .to eq("Sur 4 actions américaines en dix ans, 2 stratégies connues ont rapporté plus qu'acheter et conserver dans " \
              "25\u00a0% des 8 tests.")
   end

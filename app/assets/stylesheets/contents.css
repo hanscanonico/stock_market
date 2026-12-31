@@ -5,13 +5,6 @@
 
 .contents-header { margin-bottom: var(--space-10); }
 
-.contents-intro {
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-relaxed);
-  color: var(--ink-muted);
-  margin-bottom: var(--space-6);
-}
-
 .contents-topics {
   display: flex;
   flex-wrap: wrap;
@@ -170,8 +163,6 @@
 }
 
 @media (max-width: 48em) {
-  .contents-intro { font-size: var(--font-size-base); }
-
   .contents-theme:has(> .contents-picture),
   .contents-list { grid-template-columns: minmax(0, 1fr); }
 

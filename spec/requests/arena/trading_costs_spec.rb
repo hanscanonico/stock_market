@@ -11,7 +11,7 @@ RSpec.describe "Arena trading costs" do
                         trades_count: orders, trades: trades)
   end
 
-  def lead = response.parsed_body.at_css(".arena-lead").text.squish
+  def lead = response.parsed_body.at_css(".page-lead").text.squish
 
   def rows(label)
     response.parsed_body.css(%([aria-label="#{label}"] tbody tr)).map { |row| row.css("th, td").map { |cell| cell.text.squish } }

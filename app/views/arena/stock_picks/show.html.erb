@@ -5,7 +5,7 @@
   <%= link_to t("arena.agent.back"), alpha_arena_path, class: "back-link" %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(t("arena.stock_picks.headline")) %></h1>
-    <p class="arena-lead"><%= arena_stock_picks_lead(@page) %></p>
+    <p class="page-lead"><%= arena_stock_picks_lead(@page) %></p>
     <p>
       <%= arena_stock_picks_record(@page.record) %>
       <%= link_to t("arena.stock_picks.record.more"), arena_claude_path %>

@@ -5,7 +5,7 @@
     <h1><%= t("saved_screeners.index.title") %></h1>
     <%= link_to t("saved_screeners.index.new_screen"), screeners_path, class: "btn btn-primary btn-sm" %>
   </div>
-  <p class="text-muted text-sm"><%= t("saved_screeners.index.how") %></p>
+  <p class="page-lead"><%= t("saved_screeners.index.how") %></p>
 
   <% if @saved_screeners.empty? %>
     <%= render "ideas", ideas: @ideas %>

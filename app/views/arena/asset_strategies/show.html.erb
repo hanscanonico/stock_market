@@ -7,7 +7,7 @@
   <%= render "arena/topbar", back: t("arena.examples.back"), path: arena_examples_path %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(headline) %></h1>
-    <p class="arena-lead"><%= arena_best_strategy(@page) %></p>
+    <p class="page-lead"><%= arena_best_strategy(@page) %></p>
     <p><%= @page.tests.tally %> <%= arena_calmest_strategy(@page) %> <%= @page.tests.left_out_note %></p>
     <p class="text-muted"><%= t("assets.show.strategy_tests.lead", from: arena_date(@page.starts_on), to: arena_date(@page.ends_on)) %></p>
   </header>

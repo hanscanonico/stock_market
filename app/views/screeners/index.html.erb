@@ -8,7 +8,7 @@
       <h1><%= t("ready_screens.headline") %></h1>
       <%= link_to t("saved_screeners.index.title"), saved_screeners_path, class: "btn btn-outline btn-sm" %>
     </div>
-    <p class="text-muted text-sm mb-6"><%= t("ready_screens.member_lead") %></p>
+    <p class="page-lead mb-6"><%= t("ready_screens.member_lead") %></p>
     <div class="screener-layout" data-controller="chosen-order">
       <div class="panel screener-form-panel">
         <%= render "form", screener: @screener %>
@@ -40,7 +40,7 @@
     <div class="home-hero-grid mb-8">
       <header class="arena-header">
         <h1><%= whole_words(t("ready_screens.headline")) %></h1>
-        <p class="arena-lead"><%= t("ready_screens.lead") %></p>
+        <p class="page-lead"><%= t("ready_screens.lead") %></p>
       </header>
       <%= render "preview", page: @preview %>
       <%= render "own_condition" %>

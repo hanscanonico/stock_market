@@ -30,7 +30,7 @@ RSpec.describe "Arena market falls" do
 
       answer = "In falls of 20% or more, the strategies lost less than holding in 2 of 3 cases. " \
                "When the price was back at its old high, they were ahead of holding in 1 of 3."
-      expect(text(".arena-lead")).to eq(answer)
+      expect(text(".page-lead")).to eq(answer)
       expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
       expect(response.body).to include("2 well-known strategies on 2 assets", "Falls found: 2.")
       expect(response.body).not_to include('content="noindex')
@@ -57,9 +57,9 @@ RSpec.describe "Arena market falls" do
     it "speaks French" do
       get arena_market_falls_path(locale: :fr)
 
-      expect(text(".arena-lead")).to eq("Dans les chutes de 20 % ou plus, les stratégies ont moins perdu que l'actif simplement conservé " \
-                                        "dans 2 cas sur 3. Une fois le prix revenu à son ancien sommet, elles faisaient mieux " \
-                                        "que lui dans 1 cas sur 3.")
+      expect(text(".page-lead")).to eq("Dans les chutes de 20 % ou plus, les stratégies ont moins perdu que l'actif simplement conservé " \
+                                       "dans 2 cas sur 3. Une fois le prix revenu à son ancien sommet, elles faisaient mieux " \
+                                       "que lui dans 1 cas sur 3.")
     end
 
     it "is linked from the tested strategies, each test and each asset", :aggregate_failures do

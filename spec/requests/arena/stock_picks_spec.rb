@@ -67,7 +67,7 @@ RSpec.describe "Arena stock picks page" do
 
       lead = "On Nov 4, 2026, the Claude agents of the Alpha Arena held 2 different instruments, bought with fake " \
              "money. The most widely held was Palo Alto Networks (PANW), by 2 agents."
-      expect(text(".arena-lead")).to eq(lead)
+      expect(text(".page-lead")).to eq(lead)
       expect(html.at("meta[name=description]")["content"]).to eq(lead)
       expect(text(".assets-table-container + p")).to include("leaves out everything Claude has already sold")
       expect(text(".arena-header")).to include("33% of their purchases did better than the S&P 500 over the same days, out of 3")
@@ -117,7 +117,7 @@ RSpec.describe "Arena stock picks page" do
       get "/fr/alpha-arena/stock-picks"
 
       expect(text("h1")).to eq("Actions choisies par l'IA : ce que Claude détient, et pourquoi")
-      expect(text(".arena-lead")).to end_with("Le plus répandu : Palo Alto Networks (PANW), chez 2 agents.")
+      expect(text(".page-lead")).to end_with("Le plus répandu : Palo Alto Networks (PANW), chez 2 agents.")
       expect(rows.first).to eq(["PANW Palo Alto Networks", "2 sur 2 Haiku, Opus", "+10,00 %", "+1,00 %"])
     end
 
@@ -158,7 +158,7 @@ RSpec.describe "Arena stock picks page" do
       [opus, haiku].product([rising, falling]).each { |agent, asset| buy(agent, asset) }
       get "/alpha-arena/stock-picks"
 
-      expect(text(".arena-lead")).to end_with(
+      expect(text(".page-lead")).to end_with(
         "The most widely held were Cloudflare (NET) and Palo Alto Networks (PANW), each by 2 agents."
       )
     end
@@ -168,14 +168,14 @@ RSpec.describe "Arena stock picks page" do
       [opus, haiku].product(assets).each { |agent, asset| buy(agent, asset) }
       get "/alpha-arena/stock-picks"
 
-      expect(text(".arena-lead")).to end_with("held 4 different instruments, bought with fake money.")
+      expect(text(".page-lead")).to end_with("held 4 different instruments, bought with fake money.")
     end
 
     it "names none that a single agent holds" do
       buy(opus, rising)
       get "/alpha-arena/stock-picks"
 
-      expect(text(".arena-lead")).to end_with("held 1 instrument, bought with fake money.")
+      expect(text(".page-lead")).to end_with("held 1 instrument, bought with fake money.")
     end
   end
 
