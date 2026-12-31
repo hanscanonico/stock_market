@@ -24,7 +24,7 @@
     <p id="watchlist_day"><%= render "watchlists/day", day: day %></p>
   <% end %>
   <%= tag.div(class: "assets-table-container instrument-list",
-              **live_list_attributes(page.list, url: live_prices_path(price_list_options(page.list).merge(summed: true)))) do %>
+              **live_list_attributes(page.list, url: live_prices_path(price_list_options(page.list).merge(summed: page.day ? true : nil).compact))) do %>
     <% shared = shared_state(page.list.prices) %>
     <table class="assets-table">
       <%= render "assets/asset_table_header", shared: shared %>

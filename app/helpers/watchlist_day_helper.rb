@@ -6,6 +6,7 @@ module WatchlistDayHelper
       count = day.public_send(direction)
       t("watchlist.day.#{direction}", count: count) if count.positive?
     end
-    "#{counts.join(', ')}."
+    text = "#{counts.join(', ')}."
+    day.several_days? ? t("watchlist.day.several_days", counts: text) : text
   end
 end

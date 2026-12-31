@@ -4,4 +4,5 @@ fr:
       rising: "%{count} en hausse"
       falling: "%{count} en baisse"
       unchanged: "%{count} sans changement"
+      several_days: "Chacun à sa dernière séance : %{counts}"
       largest_html: "Plus forte variation : <strong>%{name}</strong> %{change}"

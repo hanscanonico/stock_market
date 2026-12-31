@@ -13,7 +13,7 @@ module LiveQuotes
       new(recent) if recent.size >= FEWEST
     end
 
-    def self.recent?(price) = !price.asset.retired? && price.date.present? && price.date >= Asset.stale_cutoff
+    def self.recent?(price) = price.date.present? && price.date >= Asset.stale_cutoff
     private_class_method :recent?
 
     def initialize(prices)
@@ -24,14 +24,17 @@ module LiveQuotes
     def falling = counts[-1]
     def unchanged = counts[0]
 
+    # Such as a coin's Saturday beside the Friday of stocks.
+    def several_days? = @prices.map(&:date).uniq.many?
+
     # Rates move in points, which don't compare with percentages.
     def largest
-      @largest ||= @prices.reject { |price| price.asset.rate? || price.change.round(2).zero? }
+      @largest ||= @prices.reject { |price| price.asset.rate? || price.change.zero? }
                           .max_by { |price| price.change.abs }
     end
 
     private
 
-    def counts = @counts ||= Hash.new(0).merge(@prices.map { |price| price.change.round(2) <=> 0 }.tally)
+    def counts = @counts ||= Hash.new(0).merge(@prices.map { |price| price.change <=> 0 }.tally)
   end
 end

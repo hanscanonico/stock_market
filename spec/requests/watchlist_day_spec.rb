@@ -33,7 +33,7 @@ RSpec.describe "The day of a watchlist in a sentence" do
   it "counts what went up and down, and names the largest move" do
     follow("AAPL", 1.5)
     follow("MSFT", -4.1)
-    follow("NVDA", 0.001)
+    follow("NVDA", 0)
     follow("TSLA", 2)
 
     expect(sentence).to eq("2 up, 1 down, 1 unchanged. Largest move: MSFT -4.10%")
@@ -61,11 +61,39 @@ RSpec.describe "The day of a watchlist in a sentence" do
     expect(sentence).to eq("3 unchanged.")
   end
 
-  it "leaves out the change of an old price" do
-    { "AAPL" => 1, "MSFT" => 2, "TSLA" => 3 }.each { |symbol, change| follow(symbol, change) }
-    follow("OLD", 40, date: Date.new(2026, 11, 2))
+  it "leaves out the change of a price older than the last one still current" do
+    { "AAPL" => 1, "MSFT" => 2 }.each { |symbol, change| follow(symbol, change) }
+    follow("TSLA", 3, date: Asset.stale_cutoff)
+    follow("NVDA", 40, date: Asset.stale_cutoff - 1)
 
-    expect(sentence).to eq("3 up. Largest move: TSLA +3.00%")
+    expect(sentence).to eq("Each in its latest session: 3 up. Largest move: TSLA +3.00%")
+  end
+
+  context "with stocks and a coin on a Saturday" do
+    before do
+      travel_to Time.utc(2026, 12, 26, 12)
+      follow("AAPL", 1.5, date: Date.new(2026, 12, 24))
+      follow("MSFT", -0.5, date: Date.new(2026, 12, 24))
+      follow("BTC-USD", 3, factory: :crypto, name: "Bitcoin", date: Date.new(2026, 12, 25))
+    end
+
+    it "says that their sessions differ" do
+      expect(sentence).to eq("Each in its latest session: 2 up, 1 down. Largest move: Bitcoin +3.00%")
+    end
+
+    it "says so in French" do
+      user.update!(locale: "fr")
+      expect(sentence.tr("\u00A0\u202F", "  "))
+        .to eq("Chacun à sa dernière séance : 2 en hausse, 1 en baisse. Plus forte variation : Bitcoin +3,00 %")
+    end
+  end
+
+  it "isn't asked for with the ideas of an empty watchlist", :aggregate_failures do
+    create(:stock, symbol: "AAPL", current_price: 100)
+    get "/watchlist"
+
+    expect(followed_address).to include("AAPL")
+    expect(followed_address).not_to include("summed")
   end
 
   it "waits for three assets", :aggregate_failures do
