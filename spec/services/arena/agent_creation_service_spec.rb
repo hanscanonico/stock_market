@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Arena::AgentCreationService do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:user) { create(:user, :pro) }
 
   it "creates a private continuous agent by default" do
@@ -49,6 +51,20 @@ RSpec.describe Arena::AgentCreationService do
       expect(agent).to be_persisted
       expect(agent.config).to include("top_n" => 2, "symbols" => %w[MSFT NVDA])
       expect(Arena::UniverseService.candidates(agent).pluck(:symbol)).to match_array(%w[MSFT NVDA])
+    end
+
+    it "refuses an asset that is no longer quoted, which a backtest may still replay", :aggregate_failures do
+      travel_to Time.utc(2026, 12, 24, 18)
+      { "MKTX" => "2026-12-21", "HOLX" => "2026-04-07", "NVDA" => "2026-12-23" }
+        .each { |symbol, date| create(:stock, symbol: symbol, asset_values_count: 2, current_price_date: date) }
+      config = { "symbols" => %w[MKTX NVDA HOLX], "buy" => { "0" => rule } }
+      agent = create_with(config)
+
+      expect(agent).not_to be_persisted
+      expect(agent.errors.full_messages).to eq(["HOLX and MKTX are no longer quoted, so an agent could never trade them. Choose other assets."])
+      expect(create_with(config.merge("symbols" => ["MKTX"])).errors.full_messages.sole).to start_with("MKTX is no longer quoted")
+      expect(Arena::Rulebook.build(config)).to be_valid
+      expect(create_with(config.merge("symbols" => ["NVDA"]))).to be_persisted
     end
 
     it "keeps the filled rows, wherever they sit in the form" do
