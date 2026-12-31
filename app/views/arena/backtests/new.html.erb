@@ -9,7 +9,7 @@
     <%= link_to t("arena.examples.back"), arena_examples_path, class: "back-link" %>
   <% end %>
   <h1><%= title %></h1>
-  <p class="page-lead"><%= intro %></p>
+  <p class="page-lead mb-6"><%= intro %></p>
 
   <%= render "shared/form_errors", messages: @form.errors %>
   <% if @form.upgrade_for_more? %>
