@@ -65,4 +65,20 @@ RSpec.describe Ipos::IndexPage do
     expect(described_class.place_of("OLD")).to eq({ anchor: "list" })
     expect(described_class.place_of("SPY")).to be_nil
   end
+
+  it "says why a stock asked for isn't shown", :aggregate_failures do
+    seed_ipo_market(also: { "NEWC" => { first_day: "2026-03-02", offer: "20" }, "AGED" => { first_day: "2020-01-02" } })
+    create(:stock, symbol: "NEWC", name: "Newco Inc.")
+
+    expect(described_class.build(stock: "NEWC").unshown).to eq(described_class::Unshown.new("Newco Inc. (NEWC)", :not_ready))
+    expect(described_class.build(stock: "AGED").unshown).to have_attributes(name: nil, reason: :old)
+    expect(described_class.build(stock: "ZZZ").unshown).to have_attributes(reason: :unlisted)
+    expect([described_class.build(stock: "ANT").unshown, described_class.build.unshown]).to eq([nil, nil])
+  end
+
+  it "names the young stocks in the menu by their short name, else by name and ticker" do
+    page = described_class.build
+
+    expect(page.followed.map { page.menu_name(it) }).to eq(["Anthropic", "SpaceX", "Mid Co (MID)", "Old Co (OLD)"])
+  end
 end

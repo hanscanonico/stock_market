@@ -22,6 +22,10 @@ module Ipos
       def middle = Median.of(changes)
     end
 
+    # A stock asked for that the page can't set beside the others: +reason+ is :not_ready (its first close isn't
+    # stored yet), :old (five years or more) or :unlisted.
+    Unshown = Data.define(:name, :reason)
+
     Horizon = Data.define(:sessions, :changes, :index_changes) do
       def count = changes.size
       def higher = EventOutcome.of(changes).rise_share
@@ -62,6 +66,19 @@ module Ipos
       @chosen ||= followed.find { it.symbol == @stock } || followed.find { it.symbol == FEATURED } || followed.first
     end
 
+    def unshown
+      return if @stock.blank? || chosen.nil? || chosen.symbol == @stock
+
+      asset = Asset.find_by(symbol: @stock)
+      @unshown ||= Unshown.new(name: asset && self.class.label(asset.symbol, asset.processed_name, asset.name_in_text),
+                               reason: unshown_reason)
+    end
+
+    def menu_name(listing) = self.class.label(listing.symbol, name_of(listing), called(listing))
+
+    # The short name where there is one (SpaceX), else the full one with the ticker.
+    def self.label(symbol, name, called) = called == symbol ? "#{name} (#{symbol})" : called
+
     def standing
       return unless chosen
 
@@ -94,6 +111,13 @@ module Ipos
     def returned_count = listings.count(&:returned)
 
     private
+
+    def unshown_reason
+      entry = IpoList::ENTRIES[@stock]
+      return :unlisted unless entry
+
+      entry.young? ? :not_ready : :old
+    end
 
     def value_of(listing)
       case sort

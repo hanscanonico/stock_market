@@ -24,6 +24,11 @@ en:
       offer: "Offer price: %{price}, what buyers in the offering paid. Few could get it, so no figure here starts from it."
       direct: "It came to the market by a direct listing: no shares were sold at an offer price."
       lowest: "Lowest close so far: %{change} from the first close."
+    unshown:
+      asked: "The stock asked for"
+      not_ready: "%{name} can't be set beside the others yet: its prices since its first day on the market aren't stored yet. Here is %{shown} instead."
+      old: "%{name} is five years old or more, so it isn't set beside the others any more: it is in the list below. Here is %{shown} instead."
+      unlisted: "%{name} isn't in this list of new stocks. Here is %{shown} instead."
     sessions:
       one: "1 session"
       other: "%{count} sessions"
@@ -61,7 +66,7 @@ en:
       sessions: "%{count} sessions"
       young: "A stock too young for a period isn't counted in it."
       flattered_html: "<strong>These are companies still known today, so these figures flatter.</strong> Those that failed or were bought before this site followed them aren't here, and they are many."
-      all_ipos_html: "Jay Ritter (University of Florida) counts US IPOs but for offers under $5 a share, units, foreign companies' shares (ADRs), REITs, closed-end funds, SPACs, partnerships, banks and small best-efforts offers. Of the 9,195 he counts from 1975 to 2021, <strong>60% were worth their first close or less three years later</strong>, dividends included, and the middle one had lost 26%. After five years: 61%, and the middle one had lost 32%. For the 4,110 companies with $100 million or more of yearly sales before their IPO, from 1980 to 2024, the closest to this list, the average three-year return from the first close was +36.4%, 3.2 points less than the whole market over the same years. %{source}"
+      all_ipos_html: "Jay Ritter (University of Florida) counts US IPOs but for offers under $5 a share, units, foreign companies' shares (ADRs), REITs, closed-end funds, SPACs, partnerships, banks and small best-efforts offers. Of the 9,195 he counts from 1975 to 2021, <strong>60% were worth their first close or less three years later</strong>, dividends included, and the middle one had lost 26%. After five years: 61%, and the middle one had lost 32%. For the 4,112 with $100 million or more of yearly sales before their IPO, the closest to this list, 48.8% were worth their first close or less three years later, and the middle one had gained 2.6%; after five years, 49.7%, and the middle one had lost 1.2%. %{source}"
       source: "His tables"
     list:
       title: "Every stock, from its first close"

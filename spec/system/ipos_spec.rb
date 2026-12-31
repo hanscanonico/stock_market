@@ -6,7 +6,7 @@ RSpec.describe "After an IPO" do
   include ActiveSupport::Testing::TimeHelpers
 
   before do
-    driven_by(:rack_test)
+    driven_by(:rack_test) unless RSpec.current_example.metadata[:js]
     travel_to(Time.utc(2026, 3, 2, 22))
   end
 
@@ -28,7 +28,9 @@ RSpec.describe "After an IPO" do
     expect(page).to have_text("At session 21, 0 earlier stocks stood above the pale band and 0 below it")
     expect(rows(0)).to eq(["1 month 21 sessions | 2 | 50% | +94.5% | 50%"])
     expect(page).to have_text("These are companies still known today, so these figures flatter.")
-    expect(page).to have_text("For the 4,110 companies with $100 million or more of yearly sales before their IPO")
+    expect(page).to have_text("For the 4,112 with $100 million or more of yearly sales before their IPO, the closest to " \
+                              "this list, 48.8% were worth their first close or less three years later, and the middle one " \
+                              "had gained 2.6%")
     expect(rows(1).first(2)).to eq(["Anthropic PBC ANT Feb 2, 2026 | Feb 2, 2026 | $83.00 | $50.00 | — | — | — | +32% SPY +3%",
                                     "Space Exploration Technologies Corp. SPCX Jan 12, 2026 | Jan 12, 2026 | $135.00 | $100.00 | — | — | — | " \
                                     "+19% SPY +18%"])
@@ -76,6 +78,42 @@ RSpec.describe "After an IPO" do
       visit "/after-an-ipo"
 
       expect(page).to have_text(I18n.t("movers.no_prices"))
+    end
+  end
+
+  it "names a stock asked for that it can't set beside the others yet, and shows the featured one", :aggregate_failures do
+    seed_ipo_market(also: { "NEWC" => { first_day: "2026-03-02", offer: "20" } })
+    create(:stock, symbol: "NEWC", name: "Newco Inc.")
+    visit "/after-an-ipo?stock=NEWC"
+
+    expect(page).to have_text("Newco Inc. (NEWC) can't be set beside the others yet: its prices since its first day " \
+                              "on the market aren't stored yet. Here is SpaceX instead.")
+    expect(page).to have_text("SpaceX closed its first day")
+    expect(page).to have_select(selected: "SpaceX, Jan 2026", with_options: ["Mid Co (MID), Jan 2026"])
+  end
+
+  context "in a browser", :js do
+    before do
+      seed
+      accept_cookie_consent
+    end
+
+    after { clear_emulated_width }
+
+    def list_overflow = page.evaluate_script("(l => l.scrollWidth - l.clientWidth)(document.getElementById('list'))")
+
+    it "shows each first day once, in its column on a desktop and under the name on a phone, and every column", :aggregate_failures do
+      emulate_width(1280)
+      visit "/after-an-ipo"
+      expect(page).to have_css("#list td", text: "Jan 12, 2026", count: 1)
+      expect(page).to have_no_css("#list .ipo-list-narrow", visible: :visible)
+      expect(list_overflow).to eq(0)
+
+      emulate_width(320)
+      visit "/fr/after-an-ipo"
+      expect(page).to have_css("#list th .ipo-list-narrow", text: "12 janvier 2026", visible: :visible)
+      expect(page).to have_no_css("#list td.ipo-list-wide", visible: :visible)
+      expect([list_overflow, page_overflow]).to eq([0, 0])
     end
   end
 end

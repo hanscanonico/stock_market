@@ -24,6 +24,11 @@ fr:
       offer: "Prix d'introduction : %{price}, payé par les acheteurs de l'offre. Peu y avaient accès, donc aucun chiffre ici n'en part."
       direct: "Elle est arrivée en Bourse par une cotation directe : aucune action n'a été vendue à un prix d'introduction."
       lowest: "Plus basse clôture jusqu'ici : %{change} depuis la première clôture."
+    unshown:
+      asked: "L'action demandée"
+      not_ready: "%{name} ne peut pas encore être comparée aux autres : ses cours depuis son premier jour en Bourse ne sont pas encore enregistrés. Voici %{shown} à la place."
+      old: "%{name} a cinq ans ou plus : elle n'est plus comparée aux autres, mais figure dans la liste plus bas. Voici %{shown} à la place."
+      unlisted: "%{name} ne fait pas partie de cette liste de nouvelles actions. Voici %{shown} à la place."
     sessions:
       one: "1 séance"
       other: "%{count} séances"
@@ -61,7 +66,7 @@ fr:
       sessions: "%{count} séances"
       young: "Une action trop jeune pour une durée n'y est pas comptée."
       flattered_html: "<strong>Ce sont des sociétés encore connues aujourd'hui : ces chiffres sont donc flatteurs.</strong> Celles qui ont fait faillite ou ont été rachetées avant que ce site les suive n'y sont pas, et elles sont nombreuses."
-      all_ipos_html: "Jay Ritter (université de Floride) compte les introductions en Bourse américaines, sauf les offres à moins de 5 $ par action, les unités, les actions de sociétés étrangères (ADR), les REIT, les fonds fermés, les SPAC, les sociétés en commandite, les banques et les petites offres sans garantie de placement. Sur les 9 195 qu'il compte de 1975 à 2021, <strong>60 % valaient leur première clôture ou moins trois ans plus tard</strong>, dividendes compris, et celle du milieu avait perdu 26 %. Après cinq ans : 61 %, et celle du milieu avait perdu 32 %. Pour les 4 110 sociétés qui réalisaient 100 millions de dollars de chiffre d'affaires annuel ou plus avant leur introduction, de 1980 à 2024, les plus proches de cette liste, le rendement moyen sur trois ans depuis la première clôture était de +36,4 %, 3,2 points de moins que l'ensemble du marché sur les mêmes années. %{source}"
+      all_ipos_html: "Jay Ritter (université de Floride) compte les introductions en Bourse américaines, sauf les offres à moins de 5 $ par action, les unités, les actions de sociétés étrangères (ADR), les REIT, les fonds fermés, les SPAC, les sociétés en commandite, les banques et les petites offres sans garantie de placement. Sur les 9 195 qu'il compte de 1975 à 2021, <strong>60 % valaient leur première clôture ou moins trois ans plus tard</strong>, dividendes compris, et celle du milieu avait perdu 26 %. Après cinq ans : 61 %, et celle du milieu avait perdu 32 %. Pour les 4 112 qui réalisaient 100 millions de dollars de chiffre d'affaires annuel ou plus avant leur introduction, les plus proches de cette liste, 48,8 % valaient leur première clôture ou moins trois ans plus tard, et celle du milieu avait gagné 2,6 % ; après cinq ans, 49,7 %, et celle du milieu avait perdu 1,2 %. %{source}"
       source: "Ses tableaux (en anglais)"
     list:
       title: "Chaque action, depuis sa première clôture"
@@ -69,7 +74,7 @@ fr:
       columns:
         name: "Action"
         first_day: "Premier jour"
-        offer: "Prix d'introduction"
+        offer: "Prix de l'offre"
         first_close: "Première clôture"
         "126": "6 mois"
         "252": "1 an"

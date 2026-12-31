@@ -1,5 +1,8 @@
 <%# locals: (page:, standing:) %>
 <% listing = standing.listing %>
+<% if page.unshown %>
+  <p class="mt-4" role="status"><%= ipo_unshown(page) %></p>
+<% end %>
 <p class="mt-4"><%= ipo_answer(page) %></p>
 <ul class="mt-2">
   <li class="mt-1"><%= listing.direct? ? t("ipos.answer.direct") : t("ipos.answer.offer", price: ipo_price(listing.offer)) %></li>

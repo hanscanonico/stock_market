@@ -211,7 +211,7 @@ APTV:
   listed_as: "Delphi Automotive"
   returned: bankruptcy
   source: https://money.cnn.com/2011/11/17/news/companies/delphi_ipo/index.htm
-  returned_source: https://www.mlive.com/auto/2011/11/delphi_stock_falling_after_ipo.html
+  returned_source: https://www.sec.gov/rules-regulations/exchange-delistings/securities-exchange-act-1934-release-no-52770
 EPAM:
   first_day: 2012-02-08
   offer: "12.00"
@@ -410,7 +410,9 @@ SPOT:
 EQH:
   first_day: 2018-05-10
   offer: "20.00"
+  returned: takeover
   source: https://www.axa.com/en/press/press-releases/axa-sa-announces-the-pricing-of-the-initial-public-offering-of-axa-equitable-holdings
+  returned_source: https://amp.insurancejournal.com/news/international/2000/01/04/12640.htm
 BE:
   first_day: 2018-07-25
   offer: "15.00"

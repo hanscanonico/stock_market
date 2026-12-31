@@ -18,8 +18,8 @@ Storage, FTAI, Venture Global), or grey-market days before the listing (Ally, VI
   a direct listing), the name it listed under when it has changed, and a source for both (a filing, a press release
   or a news report of the day). `IpoList` reads it. A stock is added on the day it joins the site.
 - **Kept**: companies that sold shares to the public as they listed in the US, carve-outs included, and direct
-  listings. 14 had been listed before and came back after a buyout, a takeover or a bankruptcy (Dollar General, HCA,
-  Hilton, Kinder Morgan, GM, Delphi...): `returned:` marks them, with a source, and the list says so. **Left out**: spin-offs, SPACs, relistings, foreign companies already
+  listings. 15 had been listed before and came back after a buyout, a takeover or a bankruptcy (Dollar General, HCA,
+  Hilton, Kinder Morgan, GM, Delphi, Equitable...): `returned:` marks them, with a source, and the list says so. **Left out**: spin-offs, SPACs, relistings, foreign companies already
   listed elsewhere (argenx, SK hynix), a listing that is another company's (T-Mobile US carries MetroPCS's), and
   stocks whose stored first close isn't the first day's or doesn't match the reported one (Builders FirstSource,
   Douglas Emmett, Extra Space, Kite Realty, Leidos, Safe Bulkers, Venture Global, Blackstone, Affirm).
@@ -35,7 +35,8 @@ Storage, FTAI, Venture Global), or grey-market days before the listing (Ally, VI
   the stocks listed before it that are at least as old.
 - **The figures flatter, and the page says so beside them**: the list holds names still known, so Jay Ritter's
   count over all 9,195 US IPOs of 1975 to 2021 (Table 16e, from the first close) sits under the table, with what
-  he leaves out and his average for companies with $100 million of sales or more (Table 16), the closest to this list.
+  he leaves out and his middle one for the 4,112 companies with $100 million of sales or more (Table 16e, Panel B),
+  the closest to this list: +2.6% after three years, 48.8% at or below their first close.
 - **The chart draws the earlier stocks as two bands** (the middle 80% and the middle half) sized to the pale band at
   the last session drawn, and says how many stocks stood above and below it there.
 

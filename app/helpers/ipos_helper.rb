@@ -27,6 +27,11 @@ module IposHelper
                               middle: ipo_percent(standing.middle))
   end
 
+  def ipo_unshown(page)
+    unshown = page.unshown
+    t("ipos.unshown.#{unshown.reason}", name: unshown.name || t("ipos.unshown.asked"), shown: page.called(page.chosen))
+  end
+
   def ipo_reading(reading, name)
     [t("ipos.chart.session", count: reading.session),
      t("ipos.chart.chosen", name: name, change: ipo_change(reading.chosen)),
@@ -34,7 +39,8 @@ module IposHelper
   end
 
   def ipo_option(page, listing)
-    [t("ipos.choose.option", name: page.called(listing), date: l(listing.first_day, format: "%b %Y")), listing.symbol]
+    [t("ipos.choose.option", name: page.menu_name(listing), date: l(listing.first_day, format: "%b %Y")),
+     listing.symbol]
   end
 
   def ipo_sort_link(page, key)

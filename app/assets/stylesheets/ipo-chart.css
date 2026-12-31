@@ -39,9 +39,20 @@
 
 .ipo-list .sort-link--active { font-weight: var(--font-weight-semibold); }
 
-.ipo-list-narrow { display: none; }
+/* Two classes, to win over .period-table-note's display wherever period_table.css loads. */
+.ipo-list .period-table-note.ipo-list-narrow, p.ipo-list-narrow { display: none; }
+
+.ipo-list td.ipo-list-wide { white-space: normal; }
+
+.ipo-list tbody th { hyphens: auto; }
 
 @media (max-width: 30em) {
   .ipo-list :is(th, td).ipo-list-wide { display: none; }
-  .ipo-list-narrow { display: block; }
+  .ipo-list .period-table-note.ipo-list-narrow, p.ipo-list-narrow { display: block; }
+}
+
+@media (max-width: 22em) {
+  .ipo-list tbody th { overflow-wrap: anywhere; }
+
+  .ipo-list .period-table td { padding-left: var(--space-1); }
 }
