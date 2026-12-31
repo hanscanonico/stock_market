@@ -15,8 +15,8 @@ fr:
       first_close_html: "<strong>%{name} a clôturé son premier jour, le %{date}, à %{price}.</strong>"
       since: "Après %{sessions}, à la clôture du %{last}, elle en est à %{change} depuis cette clôture, dividendes compris ; un fonds sur le S&P 500 (SPY) en est à %{index} sur les mêmes séances."
       compared:
-        one: "Sur 1 action précédente, %{better} à cet âge."
-        other: "Sur %{count} actions précédentes, %{better} à cet âge, et celle du milieu en était à %{middle}."
+        one: "Sur 1 action précédente (seulement des sociétés encore cotées quand ce site les a ajoutées), %{better} à cet âge."
+        other: "Sur %{count} actions précédentes (seulement des sociétés encore cotées quand ce site les a ajoutées), %{better} à cet âge, et celle du milieu en était à %{middle}."
       better:
         one: "%{count} avait fait mieux"
         other: "%{count} avaient fait mieux"
@@ -33,11 +33,15 @@ fr:
       submit: "Afficher"
     chart:
       title: "%{name} et les actions précédentes, séance par séance"
-      label: "Ce qu'ont fait %{name}, l'action du milieu parmi les précédentes et chacune d'elles après leur première clôture, sur %{sessions}"
+      label: "Ce qu'ont fait %{name}, l'action du milieu parmi les précédentes et l'écart entre les autres après leur première clôture, sur %{sessions}"
       session: "Séance %{count}"
       chosen: "%{name} %{change}"
       middle: "Celle du milieu %{change}"
-      note: "Chaque ligne pâle est une action précédente, depuis sa première clôture. L'échelle est logarithmique : la même hauteur correspond à la même hausse ou à la même baisse. Les lignes les plus éloignées sortent du cadre."
+      note: "La bande pâle contient les 80 % du milieu des actions précédentes à chaque séance, la bande plus foncée la moitié du milieu. L'échelle est logarithmique : la même hauteur correspond à la même hausse ou à la même baisse."
+      outside: "À la séance %{session}, %{above} au-dessus de la bande pâle et %{below} en dessous ; le cadre peut couper la bande à d'autres séances."
+      stocks:
+        one: "1 action précédente était"
+        other: "%{count} actions précédentes étaient"
       axis: "Séances depuis la première clôture"
     horizons:
       title: "Après 1 mois, 6 mois, 1 an, 3 ans et 5 ans"
@@ -57,7 +61,7 @@ fr:
       sessions: "%{count} séances"
       young: "Une action trop jeune pour une durée n'y est pas comptée."
       flattered_html: "<strong>Ce sont des sociétés encore connues aujourd'hui : ces chiffres sont donc flatteurs.</strong> Celles qui ont fait faillite ou ont été rachetées avant que ce site les suive n'y sont pas, et elles sont nombreuses."
-      all_ipos_html: "Sur les 9 195 introductions en Bourse américaines de 1975 à 2021 comptées par Jay Ritter (université de Floride), <strong>60 % valaient leur première clôture ou moins trois ans plus tard</strong>, dividendes compris, et celle du milieu avait perdu 26 %. Après cinq ans : 61 %, et celle du milieu avait perdu 32 %. %{source}"
+      all_ipos_html: "Jay Ritter (université de Floride) compte les introductions en Bourse américaines, sauf les offres à moins de 5 $ par action, les unités, les actions de sociétés étrangères (ADR), les REIT, les fonds fermés, les SPAC, les sociétés en commandite, les banques et les petites offres sans garantie de placement. Sur les 9 195 qu'il compte de 1975 à 2021, <strong>60 % valaient leur première clôture ou moins trois ans plus tard</strong>, dividendes compris, et celle du milieu avait perdu 26 %. Après cinq ans : 61 %, et celle du milieu avait perdu 32 %. Pour les 4 110 sociétés qui réalisaient 100 millions de dollars de chiffre d'affaires annuel ou plus avant leur introduction, de 1980 à 2024, les plus proches de cette liste, le rendement moyen sur trois ans depuis la première clôture était de +36,4 %, 3,2 points de moins que l'ensemble du marché sur les mêmes années. %{source}"
       source: "Ses tableaux (en anglais)"
     list:
       title: "Chaque action, depuis sa première clôture"
@@ -72,6 +76,11 @@ fr:
         "756": "3 ans"
         since: "Depuis"
       direct: "cotation directe"
+      returned:
+        buyout: "revenue après un rachat par LBO"
+        takeover: "revenue après un rachat"
+        bankruptcy: "revenue après une faillite"
+      narrow: "Sur un téléphone, le premier jour figure sous chaque nom ; le prix d'introduction et la première clôture s'affichent sur un écran plus large."
       listed_as: "cotée sous le nom %{name}"
       index: "SPY %{change}"
       until: "au %{date}"
@@ -79,6 +88,6 @@ fr:
       title: "Comment c'est calculé"
       first_close: "Chaque variation part de la clôture du premier jour de cotation, un prix accessible à tous. Le prix d'introduction que citent la plupart des articles est celui qu'ont payé les acheteurs de l'offre, souvent bien en dessous de cette clôture : il est affiché, jamais utilisé pour une variation."
       dividends: "Les dividendes comptent, réinvestis, pour les actions comme pour le fonds sur le S&P 500, le SPDR S&P 500 ETF Trust (SPY), pris sur les mêmes séances que chaque action. Une durée se compte en séances de l'action : 21 pour un mois, 252 pour un an."
-      which: "Les actions sont celles de sociétés qui ont vendu des titres au public à leur première cotation sur une Bourse américaine, ou qui y ont été cotées directement (%{direct} d'entre elles), depuis 2004. Les scissions, les fusions avec une société d'acquisition (SPAC), les retours en Bourse et les sociétés étrangères déjà cotées ailleurs en sont exclus. Une société renommée depuis porte le nom sous lequel elle a été cotée."
+      which: "Les actions sont celles de sociétés qui ont vendu des titres au public en entrant sur une Bourse américaine depuis 2004, ou qui y ont été cotées directement (%{direct} d'entre elles). %{returned} avaient déjà été cotées et sont revenues en Bourse après un rachat par LBO, un rachat ou une faillite : la liste l'indique. Les scissions, les fusions avec une société d'acquisition (SPAC), les retours en Bourse sans offre et les sociétés étrangères déjà cotées ailleurs en sont exclus. Une société renommée depuis porte le nom sous lequel elle a été cotée."
       checked: "Chaque premier jour et chaque prix d'introduction vient d'un document déposé, d'un communiqué ou d'un article du jour. Une action entre dans la liste le jour où elle arrive sur ce site."
       groups: "Les groupes sont petits et les durées se chevauchent : une année riche en introductions pèse sur chaque chiffre. Ces chiffres décrivent le passé et ne disent rien de la suite."

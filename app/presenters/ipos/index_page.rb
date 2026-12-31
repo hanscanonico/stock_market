@@ -5,9 +5,11 @@ module Ipos
     # The listing the page opens on, while it is young enough to be set beside the others.
     FEATURED = "SPCX"
     # Sessions: a month, six months, a year, three years and five.
-    HORIZONS = [21, 126, 252, 756, AgesService::LONGEST].freeze
+    HORIZONS = AgesService::POINTS
     LISTED_HORIZONS = [126, 252, 756].freeze
     SORTS = ["name", "first_day", "offer", "first_close", *LISTED_HORIZONS.map(&:to_s), "since"].freeze
+    # Columns left out on a phone, where the first day goes under the name.
+    WIDE_ONLY = %w[first_day offer first_close].freeze
 
     # Where +listing+ stands beside the +earlier+ ones at its own age.
     Standing = Data.define(:listing, :earlier) do
@@ -31,8 +33,8 @@ module Ipos
 
     # Where its page shows the stock of +symbol+: beside the others while young enough, else in the list.
     def self.place_of(symbol)
-      listing = AgesService.call.find { it.symbol == symbol } if IpoList::ENTRIES.key?(symbol)
-      listing && (listing.followed? ? { stock: symbol } : { anchor: "list" })
+      entry = IpoList::ENTRIES[symbol]
+      entry && (entry.young? ? { stock: symbol } : { anchor: "list" })
     end
 
     def initialize(stock:, sort:)
@@ -49,10 +51,12 @@ module Ipos
       listing.last_date if listing.last_date < last_date
     end
 
-    def name_of(listing) = names.fetch(listing.symbol, listing.symbol)
+    def name_of(listing) = names.dig(listing.symbol, :name) || listing.symbol
+    # As a sentence, a heading or a menu calls it: SpaceX.
+    def called(listing) = names.dig(listing.symbol, :called) || listing.symbol
 
     # The young ones that can be chosen, newest first.
-    def followed = listings.select(&:followed?).sort_by(&:first_day).reverse
+    def followed = listings.select(&:young?).sort_by(&:first_day).reverse
 
     def chosen
       @chosen ||= followed.find { it.symbol == @stock } || followed.find { it.symbol == FEATURED } || followed.first
@@ -75,8 +79,7 @@ module Ipos
     def chart
       return unless standing&.earlier&.any?
 
-      @chart ||= Charts::Ages.new(window: window, others: standing.earlier.map(&:growth), middle: middle_line,
-                                  chosen: chosen.growth)
+      @chart ||= Charts::Ages.new(window: window, others: standing.earlier.map(&:line), chosen: chosen.line)
     end
 
     def window = HORIZONS.find { it >= chosen.age } || AgesService::LONGEST
@@ -88,6 +91,7 @@ module Ipos
     end
 
     def direct_count = listings.count(&:direct?)
+    def returned_count = listings.count(&:returned)
 
     private
 
@@ -102,12 +106,10 @@ module Ipos
       end
     end
 
-    # What 1 became for the middle one of the earlier listings old enough, at each session up to the window.
-    def middle_line
-      (0..window).map { |session| standing.earlier.filter_map { it.at(session) } }
-                 .take_while(&:any?).map { Median.of(it) }
+    def names
+      @names ||= Asset.where(symbol: listings.map(&:symbol)).to_h do |asset|
+        [asset.symbol, { name: asset.processed_name, called: asset.name_in_text }]
+      end
     end
-
-    def names = @names ||= Asset.where(symbol: listings.map(&:symbol)).to_h { [it.symbol, it.processed_name] }
   end
 end

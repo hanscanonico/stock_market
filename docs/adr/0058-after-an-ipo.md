@@ -17,20 +17,27 @@ Storage, FTAI, Venture Global), or grey-market days before the listing (Ally, VI
 - **`config/ipos.yml` lists the stocks by hand**: the first regular day on a US exchange, the offer price (none for
   a direct listing), the name it listed under when it has changed, and a source for both (a filing, a press release
   or a news report of the day). `IpoList` reads it. A stock is added on the day it joins the site.
-- **Kept**: companies that sold shares to the public when they first listed in the US, carve-outs and re-IPOs after
-  a buyout included, and direct listings. **Left out**: spin-offs, SPACs, relistings, foreign companies already
+- **Kept**: companies that sold shares to the public as they listed in the US, carve-outs included, and direct
+  listings. 14 had been listed before and came back after a buyout, a takeover or a bankruptcy (Dollar General, HCA,
+  Hilton, Kinder Morgan, GM, Delphi...): `returned:` marks them, with a source, and the list says so. **Left out**: spin-offs, SPACs, relistings, foreign companies already
   listed elsewhere (argenx, SK hynix), a listing that is another company's (T-Mobile US carries MetroPCS's), and
   stocks whose stored first close isn't the first day's or doesn't match the reported one (Builders FirstSource,
   Douglas Emmett, Extra Space, Kite Realty, Leidos, Safe Bulkers, Venture Global, Blackstone, Affirm).
 - **Every return starts at the first close**, a price anyone could get. Stored closes take in dividends and splits
   (ADR 0009), so returns are ratios of stored closes, and the first close is shown at the price of its day: each
   later dividend multiplied the closes before it by 1 - dividend / the close before it, which
-  `Ipos::AgesService` undoes exactly, with the splits. The offer price is shown and never used for a return.
+  `QuotedClose` undoes exactly, with the splits. The offer price is shown and never used for a return.
+- **One query a sync**: `Ipos::AgesService` folds each stock into one row in SQL (growth up to 1,260 sessions, the
+  days of the periods, and only the bars the undo needs), and caches the growth as 4-byte floats. A stock's page
+  decides its link from `config/ipos.yml` alone: a stock is young while it is under five years old.
 - **Beside SPY over the same days**, never the index, which leaves dividends out. Periods are sessions of the stock
   (21, 126, 252, 756 and 1,260). A stock too young for a period isn't counted in it. The new stock is compared with
   the stocks listed before it that are at least as old.
 - **The figures flatter, and the page says so beside them**: the list holds names still known, so Jay Ritter's
-  count over all 9,195 US IPOs of 1975 to 2021 (Table 16e, from the first close) sits under the table.
+  count over all 9,195 US IPOs of 1975 to 2021 (Table 16e, from the first close) sits under the table, with what
+  he leaves out and his average for companies with $100 million of sales or more (Table 16), the closest to this list.
+- **The chart draws the earlier stocks as two bands** (the middle 80% and the middle half) sized to the pale band at
+  the last session drawn, and says how many stocks stood above and below it there.
 
 ## Consequences
 

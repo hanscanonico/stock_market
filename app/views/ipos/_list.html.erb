@@ -1,7 +1,7 @@
 <%# locals: (page:) %>
 <%= section_title t("ipos.list.title") %>
 <div id="list" class="period-table-container ipo-list mt-4" role="region" tabindex="0" aria-label="<%= t("ipos.list.table") %>">
-  <table class="period-table period-table-compact">
+  <table class="period-table period-table-compact period-table-wrapping">
     <thead>
       <tr>
         <% Ipos::IndexPage::SORTS.each do |key| %>
@@ -14,11 +14,12 @@
         <tr>
           <th scope="row">
             <%= link_to page.name_of(listing), instrument_path(listing.symbol) %>
-            <span class="period-table-note"><%= [listing.symbol, (t("ipos.list.listed_as", name: listing.listed_as) if listing.listed_as)].compact.join(" · ") %></span>
+            <span class="period-table-note"><%= ipo_listing_note(listing) %></span>
+            <span class="period-table-note ipo-list-narrow"><%= l(listing.first_day, format: :session) %></span>
           </th>
-          <td><%= l(listing.first_day, format: :session) %></td>
-          <td><%= listing.direct? ? t("ipos.list.direct") : ipo_price(listing.offer) %></td>
-          <td><%= ipo_price(listing.first_close) %></td>
+          <td class="ipo-list-wide"><%= l(listing.first_day, format: :session) %></td>
+          <td class="ipo-list-wide"><%= listing.direct? ? t("ipos.list.direct") : ipo_price(listing.offer) %></td>
+          <td class="ipo-list-wide"><%= ipo_price(listing.first_close) %></td>
           <% Ipos::IndexPage::LISTED_HORIZONS.each do |sessions| %>
             <%= render "change", growth: listing.at(sessions), index: listing.index_at(sessions) %>
           <% end %>
@@ -29,3 +30,4 @@
     </tbody>
   </table>
 </div>
+<p class="text-muted text-sm mt-2 ipo-list-narrow"><%= t("ipos.list.narrow") %></p>

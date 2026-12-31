@@ -152,6 +152,7 @@ ANF:
   arena: by_name
 ANT:
   name: Anthropic PBC
+  in_text: Anthropic
   currency: USD
   arena: by_name
 AON:
@@ -2179,6 +2180,7 @@ SONY:
 SPCX:
   name: Space Exploration Technologies Corp.
   aka: SpaceX
+  in_text: SpaceX
   currency: USD
   arena: by_name
 SPG:

@@ -1,4 +1,4 @@
-/* The furthest pale lines leave the box (Charts::Ages::KEPT). */
+/* The pale band at the last session sets the box (Charts::Ages#scale): earlier, it can leave it. */
 .small-chart.ipo-chart svg {
   height: 14rem;
   overflow: hidden;
@@ -15,11 +15,14 @@
 
 .ipo-chart :is(.ipo-chart-middle, .small-chart-legend > :nth-child(3)) { --line-color: var(--compared); }
 
-.ipo-chart .ipo-chart-others {
-  --line-color: var(--ink-faint);
-  stroke-width: var(--border-width-1);
-  stroke-opacity: 0.25;
+.ipo-chart :is(.ipo-chart-outer, .ipo-chart-inner) {
+  fill: var(--ink-faint);
+  stroke: none;
 }
+
+.ipo-chart .ipo-chart-outer { fill-opacity: 0.18; }
+
+.ipo-chart .ipo-chart-inner { fill-opacity: 0.32; }
 
 .ipo-chart .ipo-chart-middle { stroke-dasharray: 6 2; }
 
@@ -35,3 +38,10 @@
 .ipo-chart .small-chart-legend > :nth-child(3)::before { border-top-style: dashed; }
 
 .ipo-list .sort-link--active { font-weight: var(--font-weight-semibold); }
+
+.ipo-list-narrow { display: none; }
+
+@media (max-width: 30em) {
+  .ipo-list :is(th, td).ipo-list-wide { display: none; }
+  .ipo-list-narrow { display: block; }
+}

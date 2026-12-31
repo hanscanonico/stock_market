@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe IpoList do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:entries) { described_class::ENTRIES.values }
 
   it "gives each stock its first weekday on the market since 2004, oldest first", :aggregate_failures do
@@ -24,5 +26,19 @@ RSpec.describe IpoList do
 
   it "keeps out the listings checked and left out" do
     expect(described_class::ENTRIES.keys & %w[TMUS ARGX SKHY VICI VG BX AFRM BLDR DEI EXR KRG LDOS SB]).to be_empty
+  end
+
+  it "says how each company that came back to the market had left it, with a source" do
+    returned = YAML.load_file(described_class::FILE, permitted_classes: [Date]).values.select { it["returned"] }
+
+    expect(returned.map { it.values_at("returned", "returned_source") })
+      .to all(match([be_in(%w[buyout takeover bankruptcy]), start_with("https://")]))
+  end
+
+  it "holds a stock young for five years from its first day", :aggregate_failures do
+    entry = described_class::ENTRIES.fetch("SPCX")
+
+    travel_to(entry.first_day + 5.years - 1.day) { expect(entry).to be_young }
+    travel_to(entry.first_day + 5.years) { expect(entry).not_to be_young }
   end
 end

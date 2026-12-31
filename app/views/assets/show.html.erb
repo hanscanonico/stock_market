@@ -127,7 +127,7 @@
         <% end %>
         <% if (place = @show.after_ipo) %>
           <li class="article-related-item">
-            <%= link_to t("ipos.link", name: @show.asset.processed_name), ipos_path(**place), class: "article-related-link" %>
+            <%= link_to t("ipos.link", name: @show.asset.name_in_text), ipos_path(**place), class: "article-related-link" %>
             <p class="article-related-description hidden-mobile"><%= t("ipos.about") %></p>
           </li>
         <% end %>

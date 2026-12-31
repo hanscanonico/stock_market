@@ -15,7 +15,6 @@ RSpec.describe Assets::ShowPage do
 
   describe "#after_ipo" do
     it "points at the page on stocks after their IPO, for a stock in its list only", :aggregate_failures do
-      create(:stock_value, asset: create(:etf, symbol: "SPY"), date: 4.days.ago, close: 500)
       stub_ipo_list({ "AAPL" => { first_day: value1.date.to_s, offer: "10" } })
       expect(build.after_ipo).to eq({ stock: "AAPL" })
 

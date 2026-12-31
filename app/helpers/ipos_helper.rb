@@ -11,7 +11,7 @@ module IposHelper
   def ipo_answer(page)
     standing = page.standing
     listing = standing.listing
-    safe_join([t("ipos.answer.first_close_html", name: page.name_of(listing),
+    safe_join([t("ipos.answer.first_close_html", name: page.called(listing),
                                                  date: l(listing.first_day, format: :session),
                                                  price: ipo_price(listing.first_close)),
                t("ipos.answer.since", sessions: ipo_sessions(standing.age),
@@ -34,7 +34,7 @@ module IposHelper
   end
 
   def ipo_option(page, listing)
-    [t("ipos.choose.option", name: page.name_of(listing), date: l(listing.first_day, format: "%b %Y")), listing.symbol]
+    [t("ipos.choose.option", name: page.called(listing), date: l(listing.first_day, format: "%b %Y")), listing.symbol]
   end
 
   def ipo_sort_link(page, key)
@@ -45,6 +45,11 @@ module IposHelper
 
   def ipo_sorted_heading(page, key, &)
     order = (key == "name" ? "ascending" : "descending") if page.sort == key
-    tag.th(scope: "col", aria: { sort: order }, &)
+    tag.th(scope: "col", class: ("ipo-list-wide" if Ipos::IndexPage::WIDE_ONLY.include?(key)), aria: { sort: order }, &)
+  end
+
+  def ipo_listing_note(listing)
+    [listing.symbol, (t("ipos.list.listed_as", name: listing.listed_as) if listing.listed_as),
+     (t("ipos.list.returned.#{listing.returned}") if listing.returned)].compact.join(" · ")
   end
 end

@@ -1,5 +1,5 @@
-# Stocks whose first close here is that of their first day on a US exchange (ADR 0058), oldest first: add a stock on the
-# day it joins the site. offer is per share or ADS before later splits; a direct listing has none.
+# First days on a US exchange, oldest first (ADR 0058): add a stock the day it joins the site. offer: per share before
+# later splits, none for a direct listing. returned: how a company listed before left (buyout, takeover, bankruptcy).
 AIZ:
   first_day: 2004-02-05
   offer: "22.00"
@@ -8,7 +8,9 @@ CBRE:
   first_day: 2004-06-10
   offer: "19.00"
   listed_as: "CB Richard Ellis"
+  returned: buyout
   source: https://ir.cbre.com/shareholder-services/investor-faqs
+  returned_source: https://www.sec.gov/Archives/edgar/data/1138118/000119312506055100/d10k.htm
 CRM:
   first_day: 2004-06-23
   offer: "11.00"
@@ -41,11 +43,13 @@ LVS:
 CE:
   first_day: 2005-01-21
   offer: "16.00"
+  returned: buyout
   source: https://www.iposcoop.com/the-ipo-buzz-curtain-raisers/
+  returned_source: https://www.sec.gov/Archives/edgar/data/0001095442/000095012304010566/y01379exv99waw1wa.htm
 WTI:
   first_day: 2005-01-28
   offer: "19.00"
-  source: https://www.rigzone.com/news/oil_gas/a/19834/WT_Offshore_Prices_Initial_Public_Offering
+  source: https://www.sec.gov/Archives/edgar/data/1288403/000119312505045034/0001193125-05-045034.txt
 DXCM:
   first_day: 2005-04-14
   offer: "12.00"
@@ -113,7 +117,9 @@ V:
 AWK:
   first_day: 2008-04-23
   offer: "21.50"
+  returned: takeover
   source: https://www.sec.gov/Archives/edgar/data/0001410636/000119312508088989/d424b4.htm
+  returned_source: https://www.sec.gov/Archives/edgar/data/0001410636/000119312508014550/ds1a.htm
 AGNC:
   first_day: 2008-05-15
   offer: "20.00"
@@ -131,7 +137,9 @@ VRSK:
 DG:
   first_day: 2009-11-13
   offer: "21.00"
+  returned: buyout
   source: https://www.sec.gov/Archives/edgar/data/0000029534/000104746910003012/a2197652z10-k.htm
+  returned_source: https://www.sec.gov/Archives/edgar/data/0000029534/000104746910003012/a2197652z10-k.htm
 FTNT:
   first_day: 2009-11-18
   offer: "12.50"
@@ -155,7 +163,9 @@ NXPI:
 GM:
   first_day: 2010-11-18
   offer: "33.00"
+  returned: bankruptcy
   source: https://www.bloomberg.com/news/articles/2010-11-18/general-motors-returns-to-nyse-after-raising-20-billion-in-ipo
+  returned_source: https://www.pbs.org/newshour/economy/gm-worthless-to-record-breaking
 LPLA:
   first_day: 2010-11-18
   offer: "30.00"
@@ -167,7 +177,9 @@ TRGP:
 FRCB:
   first_day: 2010-12-09
   offer: "25.50"
+  returned: takeover
   source: https://www.americanbanker.com/news/first-republic-raises-281m-in-an-ipo
+  returned_source: https://fortune.com/2010/12/09/first-republic-flies-again/
 CPAY:
   first_day: 2010-12-15
   offer: "23.00"
@@ -176,11 +188,15 @@ CPAY:
 KMI:
   first_day: 2011-02-11
   offer: "30.00"
+  returned: buyout
   source: https://www.ibtimes.com/kinder-morgan-shares-rise-35-percent-debut-453158
+  returned_source: https://fortune.com/2011/02/11/kinder-morgan-is-a-huge-ipo-in-more-ways-than-one/
 HCA:
   first_day: 2011-03-10
   offer: "30.00"
+  returned: buyout
   source: https://investor.hcahealthcare.com/news/news-details/2011/HCA-Announces-Pricing-of-its-Initial-Public-Offering/default.aspx
+  returned_source: https://bassberry.com/experience/hca-from-public-company-to-private-company-and-back-again/
 APO:
   first_day: 2011-03-30
   offer: "19.00"
@@ -193,7 +209,9 @@ APTV:
   first_day: 2011-11-17
   offer: "22.00"
   listed_as: "Delphi Automotive"
+  returned: bankruptcy
   source: https://money.cnn.com/2011/11/17/news/companies/delphi_ipo/index.htm
+  returned_source: https://www.mlive.com/auto/2011/11/delphi_stock_falling_after_ipo.html
 EPAM:
   first_day: 2012-02-08
   offer: "12.00"
@@ -243,11 +261,15 @@ IQV:
   first_day: 2013-05-09
   offer: "40.00"
   listed_as: "Quintiles"
+  returned: buyout
   source: https://www.aol.com/2013/05/08/quintiles-announces-pricing-of-initial-public-offe/
+  returned_source: https://pharmatimes.com/news/quintiles_raises_us947-4_million_in_second_ipo_1005013/
 CDW:
   first_day: 2013-06-27
   offer: "17.00"
+  returned: buyout
   source: https://www.sec.gov/Archives/edgar/data/1402057/000119312513276420/d501911d424b4.htm
+  returned_source: https://www.sec.gov/Archives/edgar/data/1402057/000119312513276420/d501911d424b4.htm
 AAOI:
   first_day: 2013-09-26
   offer: "10.00"
@@ -259,7 +281,9 @@ VEEV:
 HLT:
   first_day: 2013-12-12
   offer: "20.00"
+  returned: buyout
   source: https://www.hotel-online.com/news/hilton-worldwide-prices-ipo-of-117640624-shares-of-common-stock-at-20-00-pe
+  returned_source: https://www.deseret.com/2013/12/12/20459884/hilton-shares-jump-in-market-debut/
 VRNS:
   first_day: 2014-02-28
   offer: "22.00"
@@ -283,7 +307,7 @@ JD:
 ANET:
   first_day: 2014-06-06
   offer: "43.00"
-  source: https://www.arista.com/en/company/news/press-release/940-pr-20140606-01
+  source: https://s21.q4cdn.com/861911615/files/doc_news/Arista-Announces-Pricing-of-Initial-Public-Offering.pdf
 SYF:
   first_day: 2014-07-31
   offer: "23.00"
@@ -363,7 +387,7 @@ SNAP:
 OKTA:
   first_day: 2017-04-07
   offer: "17.00"
-  source: https://okta.com/press-room/press-releases/okta-announces-pricing-of-initial-public-offering
+  source: https://venturebeat.com/business/okta-announces-pricing-of-initial-public-offering
 CVNA:
   first_day: 2017-04-28
   offer: "15.00"
@@ -372,7 +396,9 @@ IR:
   first_day: 2017-05-12
   offer: "20.00"
   listed_as: "Gardner Denver"
+  returned: buyout
   source: https://www.businesswire.com/news/home/20170511006552/en/Gardner-Denver-Announces-Pricing-Initial-Public-Offering
+  returned_source: https://www.cnbc.com/video/2017/05/12/gardner-denver-returns-to-public-trading.html
 ZS:
   first_day: 2018-03-16
   offer: "16.00"
@@ -550,7 +576,7 @@ IREN:
   first_day: 2021-11-17
   offer: "28.00"
   listed_as: "Iris Energy"
-  source: https://capital.com/iris-energy-iren-rallies-late-after-23-4-dip-trading-debut
+  source: https://www.sec.gov/Archives/edgar/data/1878848/000114036121038558/ny20000275x14_424b4.htm
 NU:
   first_day: 2021-12-09
   offer: "9.00"
@@ -570,7 +596,9 @@ CAVA:
 ARM:
   first_day: 2023-09-14
   offer: "51.00"
+  returned: takeover
   source: https://newsroom.arm.com/blog/arm-announces-closing-of-initial-public-offering
+  returned_source: https://fortune.com/2023/09/14/softbank-arm-ipo-goldman-semiconductors/
 HG:
   first_day: 2023-11-10
   offer: "15.00"

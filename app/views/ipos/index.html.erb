@@ -12,7 +12,7 @@
 
       <%= section_title t("ipos.reading.title") %>
       <% %w[first_close dividends which checked groups].each do |note| %>
-        <p class="mt-2"><%= t("ipos.reading.#{note}", direct: @page.direct_count) %></p>
+        <p class="mt-2"><%= t("ipos.reading.#{note}", direct: @page.direct_count, returned: @page.returned_count) %></p>
       <% end %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>

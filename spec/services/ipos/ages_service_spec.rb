@@ -15,18 +15,15 @@ RSpec.describe Ipos::AgesService do
     seed_sessions("NEW", "2026-06-02", [40, 49.5, 54.45, { close: 52.25, dividends: 0.55 }, { close: 53, stock_splits: 2 }])
 
     expect(listing.first_close).to eq(100.0)
-    expect(listing.growth).to match([1.0, be_within(1e-6).of(1.1), be_within(1e-6).of(52.25 / 49.5),
-                                     be_within(1e-6).of(53 / 49.5)])
+    expect(listing.line).to match([1.0, be_within(1e-6).of(1.1), be_within(1e-6).of(52.25 / 49.5), be_within(1e-6).of(53 / 49.5)])
     expect(listing).to have_attributes(first_day: Date.new(2026, 6, 3), age: 3, last_date: Date.new(2026, 6, 8),
-                                       last_growth: be_within(1e-6).of(53 / 49.5),
-                                       lowest: be_within(1e-6).of(52.25 / 49.5))
+                                       last_growth: be_within(1e-9).of(53 / 49.5), lowest: be_within(1e-9).of(52.25 / 49.5))
   end
 
   it "sets the index beside it over the same days, at its last close before a day it lacks" do
     seed_sessions("NEW", "2026-06-03", [10, 9, 12, 13, 14])
 
-    expect(listing.index_growth).to eq([1.0, 520 / 510.0, 530 / 510.0, 530 / 510.0, 530 / 510.0].map { it.round(6) })
-    expect(listing).to have_attributes(last_index_growth: 530 / 510.0, lowest: 0.9)
+    expect(listing).to have_attributes(last_index_growth: 530 / 510.0, lowest: 0.9, index_points: {})
   end
 
   it "leaves out a stock whose stored history doesn't start on its first day" do
@@ -42,17 +39,24 @@ RSpec.describe Ipos::AgesService do
     expect(listing).to be_nil
   end
 
-  it "keeps five years of sessions, and counts the rest in the age" do
-    stub_const("#{described_class}::LONGEST", 2)
-    seed_sessions("NEW", "2026-06-03", [10, 11, 12, 13])
+  context "with more than five years of sessions" do
+    before do
+      stub_ipo_list({ "NEW" => { first_day: "2026-06-03", offer: "40" } })
+      seed_sessions("SPY", "2026-06-08", Array.new(1_300) { 530 + it })
+      bars = Array.new(1_265) { |i| { close: 10 + (i * 0.01), dividends: (0.5 if i == 1_263) } }
+      seed_sessions("NEW", "2026-06-03", bars)
+    end
 
-    expect(listing).to have_attributes(growth: [1.0, 1.1, 1.2], age: 3, last_growth: 1.3, followed?: false)
-  end
+    it "keeps five years of sessions and the index at each period, and counts the rest in the age", :aggregate_failures do
+      expect(listing.line.size).to eq(1_261)
+      expect(listing).to have_attributes(age: 1_264, last_growth: be_within(1e-9).of(22.64 / 10))
+      expect([listing.at(1_260), listing.at(1_261)]).to match([be_within(1e-5).of(22.6 / 10), nil])
+      expect(listing.index_points.keys).to eq(described_class::POINTS)
+      expect(listing.index_at(21)).to eq((530 + 18) / 510.0)
+    end
 
-  it "stops following a stock on the day it is five years old" do
-    stub_const("#{described_class}::LONGEST", 2)
-    seed_sessions("NEW", "2026-06-03", [10, 11, 12])
-
-    expect(listing).to have_attributes(age: 2, followed?: false)
+    it "undoes a dividend paid after the five years" do
+      expect(listing.first_close).to eq((10 * (1 + (0.5 / 22.62))).round(2))
+    end
   end
 end
