@@ -373,6 +373,50 @@ ALTER SEQUENCE public.arena_follows_id_seq OWNED BY public.arena_follows.id;
 
 
 --
+-- Name: arena_letters; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_letters (
+    id bigint NOT NULL,
+    arena_round_id bigint NOT NULL,
+    model character varying NOT NULL,
+    status character varying NOT NULL,
+    facts jsonb DEFAULT '{}'::jsonb NOT NULL,
+    reasons_en text,
+    reasons_fr text,
+    mistakes_en text,
+    mistakes_fr text,
+    requests integer DEFAULT 0 NOT NULL,
+    input_tokens integer DEFAULT 0 NOT NULL,
+    output_tokens integer DEFAULT 0 NOT NULL,
+    error_message text,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT arena_letters_published_words CHECK ((((status)::text <> 'published'::text) OR ((reasons_en IS NOT NULL) AND (reasons_fr IS NOT NULL) AND (mistakes_en IS NOT NULL) AND (mistakes_fr IS NOT NULL)))),
+    CONSTRAINT arena_letters_status CHECK (((status)::text = ANY ((ARRAY['writing'::character varying, 'waiting'::character varying, 'published'::character varying, 'failed'::character varying])::text[])))
+);
+
+
+--
+-- Name: arena_letters_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_letters_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_letters_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_letters_id_seq OWNED BY public.arena_letters.id;
+
+
+--
 -- Name: arena_monkey_bands; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2330,6 +2374,13 @@ ALTER TABLE ONLY public.arena_follows ALTER COLUMN id SET DEFAULT nextval('publi
 
 
 --
+-- Name: arena_letters id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_letters ALTER COLUMN id SET DEFAULT nextval('public.arena_letters_id_seq'::regclass);
+
+
+--
 -- Name: arena_monkey_bands id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2763,6 +2814,14 @@ ALTER TABLE ONLY public.arena_exit_limit_results
 
 ALTER TABLE ONLY public.arena_follows
     ADD CONSTRAINT arena_follows_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_letters arena_letters_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_letters
+    ADD CONSTRAINT arena_letters_pkey PRIMARY KEY (id);
 
 
 --
@@ -3306,6 +3365,13 @@ CREATE UNIQUE INDEX index_arena_decisions_on_arena_agent_id_and_as_of ON public.
 --
 
 CREATE UNIQUE INDEX index_arena_exit_limit_results_on_test ON public.arena_exit_limit_results USING btree (example_key, example_symbol, stop_loss, trailing_stop, take_profit) NULLS NOT DISTINCT;
+
+
+--
+-- Name: index_arena_letters_on_arena_round_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_letters_on_arena_round_id ON public.arena_letters USING btree (arena_round_id);
 
 
 --
@@ -4252,6 +4318,14 @@ ALTER TABLE ONLY public.arena_follows
 
 
 --
+-- Name: arena_letters fk_rails_ebd9a7bec7; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_letters
+    ADD CONSTRAINT fk_rails_ebd9a7bec7 FOREIGN KEY (arena_round_id) REFERENCES public.arena_rounds(id) ON DELETE CASCADE;
+
+
+--
 -- Name: oauth_access_tokens fk_rails_ee63f25419; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4282,6 +4356,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101010141'),
 ('20270101010133'),
 ('20270101000141'),
 ('20261231230141'),

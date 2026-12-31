@@ -1,0 +1,26 @@
+fr:
+  arena:
+    letters:
+      back: "← La manche de ce mois"
+      eyebrow: "Alpha Arena, les lettres de Claude"
+      title: "Les lettres de Claude pour %{month}"
+      lead: "À la fin d'une manche d'un mois, le site résume le résultat de chaque modèle Claude. Puis le modèle dit avec ses propres mots pourquoi il a acheté son meilleur et son pire achat, et ce qu'il a mal jugé."
+      checked: "Chaque chiffre de cette page vient du site\_: Claude n'en écrit aucun. Un programme refuse ses mots s'ils contiennent un nombre, parlent de l'avenir, donnent un conseil, le comparent au S&P 500, ou citent une entreprise ou une cause que ses raisons d'alors ne donnaient pas. Des mots refusés deux fois sont laissés de côté, et la page dit qu'ils manquent."
+      link: "Lire ce que chaque modèle Claude a écrit sur cette manche"
+      fake_money: "L'argent est fictif, et une manche ne prouve rien."
+      own_words: "%{model}, avec ses propres mots\_:"
+      passages:
+        reasons: "Pourquoi il les a achetés."
+        mistakes: "Ce qu'il a mal jugé."
+      summary:
+        result: "%{agent} a obtenu %{return} en %{month}, contre %{sp500} pour le S&P 500."
+        result_alone: "%{agent} a obtenu %{return} en %{month}."
+        best: "Son meilleur achat a été %{name}\_: %{result}."
+        worst: "Son pire achat a été %{name}\_: %{result}."
+        without_best: "Sans son meilleur achat, son rendement aurait été de %{return}."
+      missing:
+        failed: "Les mots de %{model} manquent ce mois-ci."
+        pending: "Les mots de %{model} ne sont pas encore écrits."
+      seo:
+        title: "Les lettres de Claude sur ses résultats d'Alpha Arena, %{month}"
+        description: "La manche mensuelle de chaque modèle Claude dans l'Alpha Arena en %{month}\_: les chiffres du site, puis pourquoi le modèle a acheté son meilleur et son pire achat et ce qu'il a mal jugé, avec ses propres mots."

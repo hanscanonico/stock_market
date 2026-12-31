@@ -20,25 +20,13 @@ RSpec.describe Arena::ClaudeDecisionService do
     asset
   end
 
-  def reply(body, stop_reason: "end_turn")
-    Anthropic::Models::Message.new(
-      id: "msg_1", type: "message", role: "assistant", model: agent.strategy.model, stop_reason: stop_reason,
-      content: [{ type: "text", text: body.is_a?(String) ? body : body.to_json }],
-      usage: { input_tokens: 1500, output_tokens: 250 }
-    )
-  end
+  def reply(body, stop_reason: "end_turn") = anthropic_message(body, model: agent.strategy.model, stop_reason:)
 
   def stub_reply(body, stop_reason: "end_turn")
     allow(messages_api).to receive(:create) do |**params|
       sent << params
       reply(body, stop_reason: stop_reason)
     end
-  end
-
-  def api_status_error(status, type, message, error_code = nil)
-    error = { type: type, message: message, details: error_code && { error_code: error_code } }.compact
-    Anthropic::Errors::APIStatusError.for(url: URI("https://api.anthropic.com"), status: status, headers: {},
-                                          body: { type: "error", error: error }, request: nil, response: nil)
   end
 
   def candidate_symbols(decision)
@@ -175,7 +163,7 @@ RSpec.describe Arena::ClaudeDecisionService do
     end
 
     it "records a bad request that is not about the account as failed" do
-      allow(messages_api).to receive(:create).and_raise(api_status_error(400, "invalid_request_error", "bad field"))
+      allow(messages_api).to receive(:create).and_raise(anthropic_status_error(400, "invalid_request_error", "bad field"))
 
       expect(described_class.call(agent: agent, as_of: as_of, client: client)).to have_attributes(status: "failed")
     end
@@ -204,7 +192,7 @@ RSpec.describe Arena::ClaudeDecisionService do
       "a reached spend limit" => [400, "invalid_request_error", "limit", "enforced_spend_limit_reached"]
     }.each do |label, (status, type, message, code)|
       it "raises on #{label} and records no decision" do
-        allow(messages_api).to receive(:create).and_raise(api_status_error(status, type, message, code))
+        allow(messages_api).to receive(:create).and_raise(anthropic_status_error(status, type, message, code))
 
         expect_account_unavailable
       end
@@ -226,7 +214,7 @@ RSpec.describe Arena::ClaudeDecisionService do
 
     it "keeps the tokens of the first one if the second can't be sent" do
       replies = [broken]
-      allow(messages_api).to receive(:create) { replies.shift || raise(api_status_error(529, "overloaded_error", "overloaded")) }
+      allow(messages_api).to receive(:create) { replies.shift || raise(anthropic_status_error(529, "overloaded_error", "overloaded")) }
 
       expect(decision).to have_attributes(status: "failed", input_tokens: 1500, output_tokens: 250)
     end

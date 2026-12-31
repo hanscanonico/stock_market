@@ -394,6 +394,20 @@ RSpec.describe Sitemaps::DocumentService do
                                                   "#{site}/fr/alpha-arena/results/two-weeks/2026-10-11"])
       end
 
+      it "lists each month with a letter of Claude, its words missing or not", :aggregate_failures do
+        round = create(:arena_round, :settled, horizon: "month", ends_on: Date.new(2026, 12, 31), rank: 1)
+        create(:arena_letter, round: round, updated_at: Time.zone.local(2027, 1, 5, 6))
+        refused = create(:arena_round, :settled, horizon: "month", ends_on: Date.new(2027, 1, 31), rank: 1)
+        create(:arena_letter, round: refused, status: "failed", reasons_en: nil, mistakes_fr: nil,
+                              updated_at: Time.zone.local(2027, 2, 2, 6))
+
+        expect(locs.grep(%r{alpha-arena/letters/})).to match_array(%W[#{site}/alpha-arena/letters/2026-12
+                                                                      #{site}/fr/alpha-arena/letters/2026-12
+                                                                      #{site}/alpha-arena/letters/2027-01
+                                                                      #{site}/fr/alpha-arena/letters/2027-01])
+        expect(lastmod("#{site}/alpha-arena/letters/2026-12")).to eq("2027-01-05")
+      end
+
       it "leaves out a round that nobody was ranked in, since it has no page" do
         create(:arena_snapshot, round: create(:arena_round, :settled, rank: nil), date: Date.new(2026, 10, 12))
 

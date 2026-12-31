@@ -67,3 +67,7 @@ strategy that failed by returning nothing would liquidate on every outage.
   allowed to keep requests for its usual 30 days. They hold market data only.
 - No refusal fallback is configured: a fallback model would break the
   controlled comparison. A refusal is just another failed decision.
+- When a monthly round ends, each of the three models also writes its own words
+  for a letter on it: three more calls a month, at most two a day with a retry
+  and six in all, at the same effort and with no fallback either
+  ([ADR 0054](0054-what-decided-a-round.md)).

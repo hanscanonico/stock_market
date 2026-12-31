@@ -431,3 +431,14 @@
   line-height: var(--line-height-snug);
   white-space: normal;
 }
+
+.arena-letter-words {
+  margin: var(--space-4) 0;
+  padding: var(--space-4);
+  background: var(--paper-soft);
+  border-left: var(--border-width-3) solid var(--accent);
+  border-radius: var(--radius-default);
+}
+
+.arena-letter-words p { margin: 0 0 var(--space-3); }
+.arena-letter-words p:last-child { margin-bottom: 0; }

@@ -9,6 +9,9 @@
     <h1><%= arena_period(@round).upcase_first %></h1>
     <p class="page-lead"><%= arena_result_summary(@round) %></p>
     <%= render "arena/results/verdict", decided: @decided %>
+    <% if @letters %>
+      <%= render "arena/results/letters_link", ends_on: @round.ends_on %>
+    <% end %>
     <% arena_round_remarks(@round, "notes").each do |note| %>
       <p class="text-sm"><%= note %></p>
     <% end %>
