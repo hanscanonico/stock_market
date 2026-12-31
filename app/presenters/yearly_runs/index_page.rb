@@ -12,7 +12,7 @@ module YearlyRuns
       def span = result.spans.find { |span| span.years == from }
       def longest = result.rows.first&.years.to_i
       # Nil from the last closes of a year to the first ones of the next, which Paris reaches hours before New York.
-      def year_under_way = (result.date.year if rows.any?(&:so_far))
+      def year_under_way = (result.last_year + 1 if rows.any?(&:so_far))
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)
