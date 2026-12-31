@@ -33,7 +33,7 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       within("main") { click_link "Wall Street's S&P 500 forecasts" }
 
       expect(page).to have_text("Over the 9 full years below, the banks' figure missed the S&P 500's change by 13.6 percentage points " \
-                                "on average. Expecting a usual year missed it by 12.8, and came closer in 6 of the 9.")
+                                "on average: about as far off as simply expecting a usual year, which missed it by 12.8.")
       expect(page).to have_text("Their figure called for a rise in 9 of the 9 years. The S&P 500 rose in 8.")
       expect(rows(1)).to eq(["2026 | +10.4% 7,555 | +7.1% to Dec 30, 2026 | +10.4%", "2025 | +12.5% 6,614 closer | +16.4% | +10.3%",
                              "2024 | +1.7% 4,850, median | +23.3% | +10.1% closer", "2023 | +6.2% 4,078 | +24.2% | +9.9% closer",
@@ -53,9 +53,10 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       expect(find("[id^=study_now_]").text.squish).to start_with("The S&P 500 is at +7.1% for 2026, at the close of Dec 30, 2026. " \
                                                                  "The S&P 500 is below all 12 targets, at the close of Dec 30, 2026.")
       expect(rows(0).values_at(0, 1, -2, -1)).to eq(["BofA Global Research | 7,800 | +6.4% | +6.4%",
-                                                     "J.P. Morgan lowered to 7,700 on Dec 15, 2026 | 8,200 | +11.8% | +11.8%",
-                                                     "Average of the 12 | 8,533 | +16.4% | +16.4%", "A usual year | 8,092 | +10.4% | +10.4%"])
-      expect(page).to have_link("lowered to 7,700 on Dec 15, 2026", href: %r{\Ahttps://www\.bnnbloomberg\.ca/})
+                                                     "J.P. Morgan lowered to 7,700, per Reuters via BNN Bloomberg, Dec 15, 2026 | 8,200 | +11.8% | +11.8%",
+                                                     "Average of the 12 | 8,533 | +16.4% | +16.4%",
+                                                     "A usual year a yardstick, not a forecast | 8,092 | +10.4% | +10.4%"])
+      expect(page).to have_link("lowered to 7,700, per Reuters via BNN Bloomberg, Dec 15, 2026", href: %r{\Ahttps://www\.bnnbloomberg\.ca/})
     end
 
     it "counts the year that ended from New Year's Day, and the targets passed since", :aggregate_failures do
@@ -77,6 +78,7 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       links = all("h2#sources ~ ul li a")
       expect(links.size).to eq(WallStreetTargets.forecasts.size)
       expect(links.pluck(:href)).to all(start_with("https://"))
+      expect(page).to have_text("except for 2027: there, it is the average of the targets in a list of banks.")
       expect(page).to have_text("2024: 4,850, the median of the targets of 20 strategists tracked by Bloomberg. Yahoo Finance, Dec 30, 2023")
     end
 
@@ -85,9 +87,19 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       visit "/fr/wall-street-forecasts"
 
       expect(page).to have_text("Sur les 9 années complètes ci-dessous, le chiffre des banques s'est écarté de la variation du S&P 500 " \
-                                "de 13,6 points de pourcentage en moyenne.", normalize_ws: true)
+                                "de 13,6 points de pourcentage en moyenne : à peu près autant que le simple pari d'une année ordinaire", normalize_ws: true)
       expect(page).to have_text("Le S&P 500 est sous les 12 objectifs, à la clôture du 30 décembre 2026.", normalize_ws: true)
       expect(rows(1).second.tr("\u00A0\u202F", "  ")).to eq("2025 | +12,5 % 6 614 plus proche | +16,4 % | +10,3 %")
+    end
+
+    it "keeps the targets without the columns of a price, before one is known", :aggregate_failures do
+      seed(closes)
+      Asset.find_by!(symbol: "^GSPC").update_columns(current_price: nil)
+      visit "/wall-street-forecasts"
+
+      expect(page).to have_no_css("[id^=study_now_]").and have_text("Their average, 8,533")
+      expect(first("table").all("thead th").map(&:text)).to eq(["Bank", "Target", "For the year"])
+      expect(rows(0).last).to eq("A usual year a yardstick, not a forecast | 8,092 | +10.4%")
     end
 
     it "explains itself before the first prices arrive" do

@@ -21,13 +21,22 @@ module WallStreetForecasts
       def banks_closer? = full? && miss.round(1) < usual_miss.round(1)
     end
 
+    # Within a point, so few years can't tell the two guesses apart.
+    SAME_MISS = 1.0
+
     Record = Data.define(:years) do
       def total = years.size
       def miss = years.sum(&:miss) / total
       def usual_miss = years.sum(&:usual_miss) / total
-      def usual_closer = years.count(&:usual_closer?)
       def rises_said = years.count { |year| year.said.positive? }
       def rises = years.count { |year| year.change.positive? }
+
+      def comparison
+        gap = (miss.round(1) - usual_miss.round(1)).round(1)
+        return :similar if gap.abs < SAME_MISS
+
+        gap.positive? ? :further : :closer
+      end
     end
 
     # +start+ is the last close of the year before, or while it is under way its newest, of +as_of+.

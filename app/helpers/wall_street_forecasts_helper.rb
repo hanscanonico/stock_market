@@ -12,9 +12,23 @@ module WallStreetForecastsHelper
 
   def wall_street_revision_link(target)
     revision = target.revision
+    source = t("wall_street_forecasts.sources.link", publisher: revision.source.publisher,
+                                                     date: l(revision.source.published_on, format: :session))
     text = t("wall_street_forecasts.outlook.#{target.lowered? ? 'lowered' : 'raised'}",
-             level: wall_street_level(revision.level), date: l(revision.source.published_on, format: :session))
+             level: wall_street_level(revision.level), source: source)
     wall_street_source_link(revision.source, text)
+  end
+
+  def wall_street_record_text(record)
+    misses = { miss: wall_street_points(record.miss), usual_miss: wall_street_points(record.usual_miss) }
+    t("wall_street_forecasts.record.#{record.comparison}_html", total: record.total, **misses)
+  end
+
+  def wall_street_sources_lead(forecasts)
+    years = forecasts.select(&:outlook).map(&:year).sort
+    return t("wall_street_forecasts.sources.lead") if years.empty?
+
+    t("wall_street_forecasts.sources.lead_with_lists", years: years.map(&:to_s).to_sentence)
   end
 
   def wall_street_forecast_note(year)

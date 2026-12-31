@@ -13,8 +13,8 @@ press articles, not from a feed: no source we can read gives them every year in 
 
 - **`config/wall_street_forecasts.yml` holds every figure with the article it comes from:** its publisher, link and
   date. Each figure needs an article that we opened ourselves, not a search snippet. A figure that two articles give
-  differently, or that no readable article confirms, is left out, and the page says so (2018, and a bank that gave
-  a range).
+  differently, or that no readable article confirms, is left out, and the page says so (2018, and a bank whose
+  articles give different targets).
 - **One figure per year: the strategists' targets taken before the year began**, from one survey (Bloomberg's in
   every year so far), with its date and number of strategists when the article gives them. `measure` says whether it
   is an average or a median; the page says which.
@@ -23,7 +23,7 @@ press articles, not from a feed: no source we can read gives them every year in 
   counts the first target. Changes made during the year are not kept. Once a year has a survey figure, the table
   takes it over the outlook's average.
 - **Changes count from the last close of the year before**, as everywhere else on the site, though the banks set
-  their targets a few weeks earlier. While that close is not stored, the newest one stands in and the page names its
+  their targets a few weeks earlier (for 2019, a month before a fall of about 9%). While that close is not stored, the newest one stands in and the page names its
   date; nothing changes by hand at the turn of the year.
 - **A usual year is the average yearly change from 1950 to the year before**, from the closes we store.
 

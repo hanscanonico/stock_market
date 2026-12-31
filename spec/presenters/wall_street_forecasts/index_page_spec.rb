@@ -33,6 +33,15 @@ RSpec.describe WallStreetForecasts::IndexPage do
                                                  newest_outlook: outlook)
   end
 
+  describe WallStreetForecasts::IndexPage::Record do
+    def record(miss, usual_miss) = described_class.new(years: [Data.define(:miss, :usual_miss).new(miss, usual_miss)])
+
+    it "calls misses within a point, as shown, about the same" do
+      expect([record(13.5, 12.6), record(13.551, 12.6), record(13.6, 12.649), record(2.3, 1.3), record(12.6, 13.6)].map(&:comparison))
+        .to eq(%i[similar further further further closer])
+    end
+  end
+
   context "on December 31, before the year's last close" do
     before do
       travel_to(Date.new(2026, 12, 31))
@@ -49,7 +58,7 @@ RSpec.describe WallStreetForecasts::IndexPage do
 
     it "keeps the year under way out of the record" do
       expect(page.record).to have_attributes(total: 1, miss: be_within(1e-6).of(15), usual_miss: be_within(1e-6).of(10),
-                                             usual_closer: 1, rises_said: 1, rises: 1)
+                                             comparison: :further, rises_said: 1, rises: 1)
     end
 
     it "measures next year's targets from the newest close, and says which", :aggregate_failures do
@@ -70,7 +79,7 @@ RSpec.describe WallStreetForecasts::IndexPage do
     end
 
     it "counts the year that ended" do
-      expect(page.record).to have_attributes(total: 2, rises: 1)
+      expect(page.record).to have_attributes(total: 2, rises: 1, comparison: :similar)
     end
 
     it "measures next year's targets from that close, with a usual year that includes it", :aggregate_failures do
@@ -115,12 +124,12 @@ RSpec.describe WallStreetForecasts::IndexPage do
     expect(page.years.map { |year| [year.year, year.banks_closer?, year.usual_closer?] }).to eq([[2026, false, false], [2025, false, false]])
   end
 
-  it "calls the banks closer in a year they missed by less" do
+  it "calls the banks closer in a year they missed by less, and over the years" do
     travel_to(Date.new(2026, 12, 31))
     seed_history
     allow(WallStreetTargets).to receive(:forecasts).and_return([forecast(2025, 118)])
 
-    expect(page.years.sole).to be_banks_closer
+    expect([page.years.sole.banks_closer?, page.record.comparison]).to eq([true, :closer])
   end
 
   it "follows no targets before the close of the year before them" do
