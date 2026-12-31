@@ -32,7 +32,7 @@ module MonthTurns
     end
 
     def last_date = indexes.map { |index| index.result.as_of }.max
-    def famous_patterns = FamousPatterns::IndexPage.outcomes_of(:month_turns)
+    def famous_patterns = FamousPatterns::IndexPage.outcomes_on("month_turns")
 
     private
 

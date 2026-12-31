@@ -28,7 +28,5 @@ module FamousPatterns
     [:holiday_eves, 1990, 1, "https://doi.org/10.1111/j.1540-6261.1990.tb03731.x", nil, false],
     [:above_average, 1992, 1, "https://doi.org/10.1111/j.1540-6261.1992.tb04681.x", "average_crosses", false],
     [:november_to_april, 2002, 1, "https://doi.org/10.1257/000282802762024683", "half_years", false]
-  ].map do |key, year, direction, source, page, yearly|
-    Pattern.new(key: key, year: year, direction: direction, source: source, page: page, yearly: yearly)
-  end.freeze
+  ].map { Pattern.new(*it) }.freeze
 end

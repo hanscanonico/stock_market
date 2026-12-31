@@ -10,11 +10,6 @@ module Assets
     FIRST_YEAR = FamousPatterns::FIRST_YEAR
     # The 200-day average of the first sessions needs the closes of the year before.
     FIRST_CLOSE = Date.new(FIRST_YEAR - 1, 1, 1)
-    # Each tells whether a day is one of the pattern's, or nil while that can't be known yet.
-    DAILY_RULES = { santa_claus: :rally_side, holiday_eves: :holiday_side, above_average: :average_side,
-                    november_to_april: :winter_half? }.freeze
-    WEEKDAYS = { mondays: 1, fridays: 5 }.freeze
-
     # +session+ is the index of the day's bar.
     Day = Data.define(:session, :date, :change)
     Result = Data.define(:last_date, :outcomes)
@@ -49,15 +44,23 @@ module Assets
     end
 
     def era(key, dates)
-      if DAILY_RULES.key?(key) then daily_era(DAILY_RULES[key], dates)
-      elsif WEEKDAYS.key?(key) then weekday_era(WEEKDAYS[key], dates)
-      else send(:"#{key}_era", dates)
+      case key
+      when :mondays then weekday_era(1, dates)
+      when :fridays then weekday_era(5, dates)
+      when :month_turns then month_turns_era(dates)
+      when :super_bowl then super_bowl_era(dates)
+      when :january_barometer then january_barometer_era(dates)
+      when :santa_claus then daily_era(dates) { rally_side(it) }
+      when :holiday_eves then daily_era(dates) { holiday_side(it) }
+      when :above_average then daily_era(dates) { average_side(it) }
+      when :november_to_april then daily_era(dates) { winter_half?(it) }
       end
     end
 
-    def daily_era(rule, dates)
+    # The block tells whether a day is one of the pattern's, or nil while that can't be known yet.
+    def daily_era(dates)
       known = days_in(dates).filter_map do |day|
-        inside = send(rule, day)
+        inside = yield(day)
         [inside, day.change] unless inside.nil?
       end
       split_era(known)
@@ -94,8 +97,10 @@ module Assets
     # A January that ended level is neither sign.
     def january_barometer_era(dates)
       years = JanuaryBarometerService.call(symbol: @symbol, since: FIRST_YEAR)&.years || []
-      signs = years.filter_map { |year| year.january if dates.cover?(Date.new(year.year)) }
-      split_era(signs.select { |sign| sign.rest && !sign.change.zero? }.map { [it.change.positive?, it.rest] })
+      split_era(years.filter_map do |year|
+        sign = year.january
+        [sign.change.positive?, sign.rest] if sign&.rest && !sign.change.zero? && dates.cover?(Date.new(year.year))
+      end)
     end
 
     def split_era(flagged)
@@ -105,7 +110,7 @@ module Assets
       FamousPatterns::Era.new(pattern: pattern, others: others, spread: spread(flagged.map(&:last)))
     end
 
-    def days_in(dates) = @days.select { |day| dates.cover?(day.date) }
+    def days_in(dates) = (@days_in ||= {})[dates] ||= @days.select { |day| dates.cover?(day.date) }
 
     def spread(changes)
       mean = changes.sum / changes.size

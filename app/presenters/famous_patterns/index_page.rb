@@ -11,7 +11,7 @@ module FamousPatterns
     def self.build = new
 
     # For the line on each pattern's own page.
-    def self.outcomes_of(*keys) = build.outcomes.select { |outcome| keys.include?(outcome.key) }
+    def self.outcomes_on(page) = build.outcomes.select { |outcome| outcome.pattern.page == page }
 
     def last_date = result&.last_date
     def outcomes = result&.outcomes || []

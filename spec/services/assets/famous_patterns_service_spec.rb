@@ -36,11 +36,23 @@ RSpec.describe Assets::FamousPatternsService do
     days = sessions
     seed(days) { |date, _| date.monday? ? until_published(date, -1.0, -0.5) : 0.1 }
 
+    mondays, others = days.select { (2023..2024).cover?(it.year) }.partition(&:monday?).map(&:size)
+    spread = 0.6 * Math.sqrt(mondays * others) / (mondays + others)
+
     expect(outcome.before.pattern.total).to eq(count_in(days, 2020..2022, &:monday?))
-    expect(outcome.since.pattern.total).to eq(count_in(days, 2023..2024, &:monday?))
+    expect(outcome.before.others.total).to eq(count_in(days, 2020..2022) { !it.monday? })
+    expect(outcome.since.pattern.total).to eq(mondays)
     expect(outcome.before.extra).to be_within(1e-3).of(-1.1)
     expect(outcome.since.extra).to be_within(1e-3).of(-0.6)
+    expect(outcome.since.margin).to be_within(1e-4).of(spread * Math.sqrt((1.0 / mondays) + (1.0 / others)))
     expect(outcome).to have_attributes(share_left: 55, verdict: :weaker)
+  end
+
+  it "sets Fridays against the other days" do
+    only(:fridays)
+    seed(sessions) { |date, _| date.friday? ? 1.0 : 0.0 }
+
+    expect(outcome.before.extra).to be_within(1e-3).of(1.0)
   end
 
   it "sets the last session of each month and the first three of the next against the others", :aggregate_failures do
@@ -56,8 +68,8 @@ RSpec.describe Assets::FamousPatternsService do
 
   it "takes the day before a weekday without a session, and leaves out the newest one", :aggregate_failures do
     only(:holiday_eves)
-    days = sessions(skip: [Date.new(2021, 7, 5), Date.new(2023, 12, 25)])
-    seed(days) { |date, _| [Date.new(2021, 7, 2), Date.new(2023, 12, 22)].include?(date) ? 1.0 : 0.0 }
+    days = sessions(skip: [Date.new(2021, 11, 25), Date.new(2023, 12, 25)])
+    seed(days) { |date, _| [Date.new(2021, 11, 24), Date.new(2023, 12, 22)].include?(date) ? 1.0 : 0.0 }
 
     expect(outcome.before.pattern.total).to eq(1)
     expect(outcome.before.extra).to be_within(1e-3).of(1.0)
@@ -79,13 +91,14 @@ RSpec.describe Assets::FamousPatternsService do
     expect(outcome.since.extra).to be_within(1e-3).of(0.5)
   end
 
-  # Quarters keep the closes and their averages exact.
+  # Quarters keep the closes and their averages exact. Only the second jump follows a close above the average.
   it "takes the sessions after a close above the average of the last 200", :aggregate_failures do
     only(:above_average)
-    jumps = [Date.new(2021, 3, 1), Date.new(2023, 3, 1)]
+    jumps = [Date.new(2021, 3, 1), Date.new(2021, 3, 2), Date.new(2023, 3, 1), Date.new(2023, 3, 2)]
     seed(sessions) { |date, _| jumps.include?(date) ? 25.0 : 0.0 }
 
-    expect([outcome.before.pattern.total, outcome.since.pattern.total]).to eq([199, 199])
+    expect([outcome.before.pattern.total, outcome.since.pattern.total]).to eq([200, 200])
+    expect(outcome.before.pattern.average).to be_within(1e-3).of(25.0 / 200)
     expect(outcome.before.others.average).to be_positive
   end
 
@@ -114,25 +127,27 @@ RSpec.describe Assets::FamousPatternsService do
     only(:january_barometer, yearly: true)
     days = sessions(to: Date.new(2025, 12, 31))
     month_starts = days.group_by(&:beginning_of_month).values.map(&:first)
-    moves = { 1 => [2.0, -2.0], 2 => [10.0, -5.0] }
     seed(days) do |date, _|
-      up, down = moves[date.month] if month_starts.include?(date)
-      (date.year.even? ? up : down) || 0.0
+      next 0.0 if month_starts.exclude?(date) || date == month_starts.find { it.year == 2025 }
+
+      up, down = { 1 => [2.0, -2.0], 2 => until_published(date, [10.0, -5.0], [4.0, -2.0]) }.fetch(date.month, [0.0, 0.0])
+      date.year.even? ? up : down
     end
 
     expect(outcome.before).to have_attributes(right: 3, total: 3, extra: be_within(1e-3).of(15.0))
-    expect(outcome.since).to have_attributes(right: 3, total: 3)
+    expect(outcome.since).to have_attributes(right: 2, total: 2, extra: be_within(1e-3).of(6.0))
   end
 
   it "follows each new close", :aggregate_failures do
-    only(:mondays, direction: -1)
-    seed(sessions) { |date, _| date.monday? ? -1.0 : 0.0 }
-    before = outcome.since.extra
+    only(:november_to_april)
+    seed(sessions) { |date, _| date.month == 11 ? 1.0 : 0.0 }
+    before = outcome.since
 
     seed_asset_values(index, [Date.new(2025, 1, 6)]) { { close: index.asset_values.order(:date).last.close * 0.5 } }
     index.update!(last_synced_at: 1.minute.from_now)
 
-    expect(outcome.since.extra).to be < before
+    expect(outcome.since.pattern.total).to eq(before.pattern.total + 1)
+    expect(outcome.since.pattern.average).to be_negative
     expect(described_class.call(symbol: "^GSPC").last_date).to eq(Date.new(2025, 1, 6))
   end
 
@@ -140,7 +155,7 @@ RSpec.describe Assets::FamousPatternsService do
     expect(described_class.call(symbol: "^GSPC")).to be_nil
 
     only(:holiday_eves)
-    seed(sessions) { 0.0 }
+    seed(sessions(skip: [Date.new(2021, 11, 25)])) { 0.0 }
     expect(outcome).to be_nil
   end
 end
