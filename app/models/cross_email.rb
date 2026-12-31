@@ -13,7 +13,7 @@ class CrossEmail < ApplicationRecord
   normalizes :email, with: ->(email) { email.strip.downcase }
 
   validates :email, presence: true, length: { maximum: 254 }, format: { with: URI::MailTo::EMAIL_REGEXP }
-  validates :email, format: { with: /@[^@]+\.[a-z][a-z0-9-]+\z/ }
+  validates :email, format: { with: /\A[^@]+@[^@]+\.[a-z][a-z0-9-]+\z/ }
   validates :email, uniqueness: { scope: :asset_id }
   validates :golden, inclusion: { in: [true, false] }
   validates :after_date, presence: true

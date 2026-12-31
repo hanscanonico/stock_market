@@ -36,7 +36,7 @@ en:
       what: "We delete your address right away and send nothing more."
       stop: "Delete my address"
       done: "Done"
-      nothing: "Nothing more will be sent to this address, and we keep nothing of it."
+      nothing: "Nothing more will be sent to this address, and it is deleted."
     renewals:
       title: "One email at the next cross"
       question: "Send one more email to this address, the morning after the next golden or death cross on %{index}? As before: one email, then we delete your address."

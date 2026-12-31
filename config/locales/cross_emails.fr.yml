@@ -36,7 +36,7 @@ fr:
       what: "Nous effaçons votre adresse tout de suite et n'envoyons plus rien."
       stop: "Effacer mon adresse"
       done: "C'est fait"
-      nothing: "Plus rien ne sera envoyé à cette adresse, et nous n'en gardons rien."
+      nothing: "Plus rien ne sera envoyé à cette adresse, et elle est effacée."
     renewals:
       title: "Un e-mail au prochain croisement"
       question: "Envoyer encore un e-mail à cette adresse, le matin qui suit le prochain golden cross ou death cross sur %{index} ? Comme la première fois : un e-mail, puis nous effaçons votre adresse."
