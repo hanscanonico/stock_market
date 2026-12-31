@@ -10,7 +10,7 @@ RSpec.describe Indicators::ReadyAlert do
   end
 
   it "crosses the averages that the page of the golden and death crosses follows", :aggregate_failures do
-    periods = [Articles::AverageCrossesService::FAST, Articles::AverageCrossesService::SLOW]
+    periods = [AverageGaps::FAST, AverageGaps::SLOW]
     expect(described_class.fetch(:golden_cross).values_at(:period, :compare_period)).to eq(periods)
     expect(described_class.fetch(:death_cross).values_at(:period, :compare_period)).to eq(periods)
   end

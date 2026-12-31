@@ -183,6 +183,9 @@ Rails.application.routes.draw do
     resources :corrections, path: "stock-market-corrections", only: :index
     resources :yearly_falls, path: "intra-year-declines", only: :index
     resources :average_crosses, path: "golden-death-crosses", only: :index
+    get "what-happened-next", to: "market_events#index", as: :market_events
+    get "what-happened-next/:symbol/:event", to: "market_events#show", as: :market_event,
+                                             constraints: { symbol: %r{[^/]+}, event: /[a-z0-9-]+/ }
     resources :record_highs, path: "record-highs", only: :index
     resources :milestones, path: "market-milestones", only: :index
     resources :latest_sessions, path: "latest-sessions", only: :index

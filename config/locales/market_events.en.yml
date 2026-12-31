@@ -1,0 +1,126 @@
+en:
+  market_events:
+    nav: "What happened next?"
+    llms_txt:
+      title: "What usually happened next, after a fall, a cross or an RSI signal"
+      description: "For any stock, index, fund, coin or commodity and a move of its price, every past case and what followed a week, a month, three months and a year later, next to what followed any day, with a test against chance."
+    links:
+      crosses: "What followed each death cross, for any stock or index"
+      moves: "What followed a fall of 3% or more, for any stock or index"
+      streaks: "What followed 5 lower closes in a row, for any stock or index"
+    seo:
+      title: "What Usually Happened Next? Past Cases of a Move, Next to Any Day"
+      description: "Pick an asset and a move: a big fall or rise, closes in a row, an RSI signal, a year high, a cross of the 200-day average. See every past case and what followed, next to what followed any day."
+      show_title: "When %{name} %{event}: What Happened Next?"
+      show_description: "Every time %{name} %{event} since %{year}, and what followed a week, a month, three months and a year later, next to what followed any day."
+    index:
+      title: "What usually happened next?"
+      intro: "Pick an asset and a move. See every past time it happened and what followed, next to what followed any day."
+      questions: "Questions people ask"
+    form:
+      asset: "Asset"
+      event: "Move"
+      choose: "Choose an asset"
+      submit: "Show the past cases"
+    groups:
+      day: "In a day"
+      week: "In a week"
+      streak: "In a row"
+      year: "Year highs and lows"
+      average: "200-day average"
+      cross: "Moving average crosses"
+    events:
+      day:
+        fall: { label: "falls %{size}% or more in a day", past: "fell %{size}% or more in a day" }
+        rise: { label: "rises %{size}% or more in a day", past: "rose %{size}% or more in a day" }
+      week:
+        fall: { label: "falls %{size}% or more in a week", past: "fell %{size}% or more in a week" }
+        rise: { label: "rises %{size}% or more in a week", past: "rose %{size}% or more in a week" }
+      streak:
+        fall: { label: "closes lower %{size} sessions in a row", past: "closed lower %{size} sessions in a row" }
+        rise: { label: "closes higher %{size} sessions in a row", past: "closed higher %{size} sessions in a row" }
+      rsi:
+        fall: { label: "has its RSI go under 30", past: "saw its RSI go under 30" }
+        rise: { label: "has its RSI go over 70", past: "saw its RSI go over 70" }
+      year:
+        fall: { label: "closes at its lowest in a year", past: "closed at its lowest in a year" }
+        rise: { label: "closes at its highest in a year", past: "closed at its highest in a year" }
+      average:
+        fall: { label: "crosses below its 200-day average", past: "crossed below its 200-day average" }
+        rise: { label: "crosses above its 200-day average", past: "crossed above its 200-day average" }
+      cross:
+        fall: { label: "makes a death cross", past: "made a death cross" }
+        rise: { label: "makes a golden cross", past: "made a golden cross" }
+    show:
+      back: "← What happened next?"
+      title: "When %{name} %{event}, what happened next?"
+      since: "Closes from %{from} to %{to}."
+      no_history: "We don't hold enough closes of %{name} to look for this move."
+      never: "%{name} never %{event} in the closes we hold, since %{year}."
+      cases:
+        one: "Once since %{year}, %{name} %{event}."
+        other: "On %{count} separate occasions since %{year}, %{name} %{event}."
+      month_html: "A month later it was higher in <strong>%{share}</strong> of cases, against %{any} after any day."
+      month_unknown: "Too few of them are a month old yet to say how often it was higher a month later."
+      few: "That is too few to give a share or a verdict: here is each one."
+      chance:
+        title: "Is it chance?"
+        high: "We drew %{draws} groups of %{count} ordinary days at random. %{share} of them had a median change a month later at least as high as after these cases."
+        low: "We drew %{draws} groups of %{count} ordinary days at random. %{share} of them had a median change a month later at least as low as after these cases."
+        rare: "Chance rarely gives that much: the difference stands out, though it proves nothing."
+        common: "Chance gives that easily: nothing here sets these cases apart from ordinary days."
+      table:
+        title: "What followed"
+        label: "%{name}: what followed the cases, next to any day"
+        after: "Later"
+        cases: "After the cases"
+        any: "Any day"
+        chance: "Random groups as far out"
+        cases_note: "%{share} of %{count}"
+        sessions: "%{count} sessions"
+        legend: "The median change and, below it, how often the price was higher. The last column gives the share of random groups of ordinary days that went as far."
+        legend_few: "The median change and, below it, how often the price was higher. With under 20 cases, only the cases are listed, and any day stands beside them."
+        few: "too few"
+      short_horizons:
+        week: "Week"
+        month: "Month"
+        quarter: "3 months"
+        year: "Year"
+      chart:
+        title: "Median change after the cases, against any day"
+        label: "%{name}: median change after the cases and after any day, a week, a month, three months and a year later"
+        cases: "After the cases"
+        any: "Any day"
+      list:
+        title: "Every case"
+        label: "%{name}: every case and what followed"
+        date: "Date"
+        legend: "Under each date, the close of the day. A dash: that day hasn't come yet."
+      now:
+        title: "Where it stands today"
+        again: "It happened at the last close, on %{date}."
+        last:
+          one: "The last time was on %{date}, one session ago."
+          other: "The last time was on %{date}, %{count} sessions ago."
+      alert:
+        next: "Email me the next time it happens"
+        day:
+          fall: "Email me if it falls to %{price}, %{size}% under the last close"
+          rise: "Email me if it rises to %{price}, %{size}% over the last close"
+        year:
+          fall: "Email me if it falls under %{price}, its lowest close of the past year"
+          rise: "Email me if it rises over %{price}, its highest close of the past year"
+        none: "No alert follows closes in a row yet."
+        passed: "The price already stands at or beyond %{price}, so an alert at that level would wait for the way back. None is offered."
+      reading:
+        title: "How to read this"
+        changes: "Each change goes from the close of the day to the close a week, a month, three months and a year later, counted in sessions. The median is the middle one: half the changes are above it, half below. Dividends are left out."
+        episodes: "One case per episode: a day counts as a new case only a month after the last one."
+        crosses: "Every cross counts, as on our page of golden and death crosses: one only ever follows a cross of the other kind."
+        any: "Any day means every close from the first one that could have been a case."
+        chance: "The random groups take as many ordinary days as there are cases, %{draws} times. When %{rare} of them at most are as far out, on either side, we call the gap rare."
+        luck: "Ask 20 such questions and about one will look special by luck alone."
+        gone: "Most companies that disappeared aren't in our history: falls that ended in bankruptcy are missing, which flatters what followed."
+        past: "These figures say what happened, not what to do or what will happen."
+      another: "Ask another question"
+      instrument: "%{name}: price and chart"

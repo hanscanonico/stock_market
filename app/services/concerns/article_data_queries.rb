@@ -84,6 +84,11 @@ module ArticleDataQueries
     end
   end
 
+  # From every close that is followed by that many sessions.
+  def changes_over(closes, sessions)
+    closes.zip(closes.drop(sessions)).filter_map { |from, to| change_percent(from, to) if to }
+  end
+
   def annualized_percent(growth, from, to)
     years = (to - from) / 365.25
     return if years <= 0 || growth <= 0

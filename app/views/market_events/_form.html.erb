@@ -1,0 +1,15 @@
+<%# locals: (symbol: nil, event: nil) %>
+<%= picker_library_preload_tag %>
+<%= form_with url: market_events_path, method: :get, class: "form-fields on-one-line mt-4" do %>
+  <div class="form-group fits-names">
+    <%= label_tag :symbol, t("market_events.form.asset"), class: "form-label" %>
+    <%= select_tag :symbol, market_event_asset_options(symbol),
+                   include_blank: t("market_events.form.choose"), required: true, class: "form-select",
+                   data: asset_picker_data %>
+  </div>
+  <div class="form-group is-wide">
+    <%= label_tag :event, t("market_events.form.event"), class: "form-label" %>
+    <%= select_tag :event, market_event_options(event), required: true, class: "form-select" %>
+  </div>
+  <%= submit_tag t("market_events.form.submit"), name: nil, class: "btn btn-primary" %>
+<% end %>

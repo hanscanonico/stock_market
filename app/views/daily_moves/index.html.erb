@@ -18,6 +18,7 @@
       <p class="mt-2"><%= t("extremes.reading.cac40") %></p>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("market_events.links.moves"), market_event_path("^GSPC", "falls-3-percent-in-a-day") %></li>
         <li><%= link_to t("latest_sessions.nav"), latest_sessions_path %></li>
         <li><%= link_to t("extremes.nav"), extremes_path %></li>
         <li><%= link_to t("overnight_returns.nav"), overnight_returns_path %></li>

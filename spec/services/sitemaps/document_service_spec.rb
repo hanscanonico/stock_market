@@ -47,6 +47,21 @@ RSpec.describe Sitemaps::DocumentService do
     expect(locs).not_to include("#{site}/drawdowns/MSFT", "#{site}/drawdowns/BTC-USD")
   end
 
+  it "lists only the chosen questions of what happened next, for the assets with enough closes", :aggregate_failures do
+    days = (Date.new(2026, 1, 1)..Date.new(2026, 12, 23)).select(&:on_weekday?)
+    seed_asset_values(Asset.find_by_symbol("AAPL"), days.last(201))
+    seed_asset_values(create(:index, symbol: "^GSPC"), days.last(201).first(200))
+    seed_asset_values(Asset.find_by_symbol("MSFT"), days.last(200))
+    questions = locs.grep(%r{/what-happened-next/})
+
+    expect(locs).to include("#{site}/what-happened-next", "#{site}/fr/what-happened-next")
+    expect(questions).to include("#{site}/what-happened-next/AAPL/falls-10-percent-in-a-week",
+                                 "#{site}/fr/what-happened-next/AAPL/death-cross")
+    expect(questions.size).to eq(2 * MarketEvent::INDEXED["AAPL"].size)
+    expect(doc.at_xpath("//s:url[s:loc='#{site}/what-happened-next/AAPL/rsi-under-30']/s:lastmod", ns).text).to eq("2026-12-23")
+    expect(questions.grep(/MSFT|GSPC|rises-/)).to be_empty
+  end
+
   it "lists the about page" do
     expect(locs).to include("#{site}/about")
   end

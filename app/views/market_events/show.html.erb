@@ -1,0 +1,32 @@
+<% set_seo(**market_event_seo(@page), canonical: market_event_path(@page.asset.symbol, @page.event), noindex: !@page.listed?) %>
+
+<div class="container container-narrow mt-6 mb-6">
+  <%= heading_under t("market_events.show.back"), market_events_path, market_event_title(@page.asset, @page.event) %>
+  <% if @page.answered? %>
+    <p class="text-muted text-sm mt-1"><%= t("market_events.show.since", from: l(@page.first_date, format: :session), to: l(@page.as_of, format: :session)) %></p>
+    <p class="text-lg mt-4" id="market_event_answer"><%= market_event_answer(@page) %></p>
+    <%= render "answer", page: @page %>
+    <% if @page.cases.any? %>
+      <%= render "cases", page: @page %>
+      <h2 class="mt-6"><%= t("market_events.show.now.title") %></h2>
+      <p class="mt-2"><%= market_event_now(@page) %></p>
+    <% end %>
+    <%= market_event_alert(@page) %>
+    <%= render "reading", page: @page %>
+  <% else %>
+    <p class="mt-4"><%= t("market_events.show.no_history", name: @page.name) %></p>
+  <% end %>
+
+  <h2 class="mt-8"><%= t("market_events.show.another") %></h2>
+  <%= render "form", symbol: @page.asset.symbol, event: @page.event %>
+  <%= render layout: "shared/see_also" do %>
+    <% @page.indexed_events.each do |event| %>
+      <li><%= link_to market_event_title(@page.asset, event), market_event_path(@page.asset.symbol, event) %></li>
+    <% end %>
+    <li><%= link_to t("market_events.index.title"), market_events_path %></li>
+    <li><%= link_to t("average_crosses.nav"), average_crosses_path %></li>
+    <li><%= link_to t("daily_moves.nav"), daily_moves_path %></li>
+    <li><%= link_to t("streaks.nav"), streaks_path %></li>
+    <li><%= link_to t("market_events.show.instrument", name: @page.name), instrument_path(@page.asset.symbol) %></li>
+  <% end %>
+</div>
