@@ -11,7 +11,7 @@ RSpec.describe "Alpha Arena — what decided a finished round" do
                                            ends_on: ends_on, rank: rank, final_value: 100_000 + result,
                                            return_pct: result / 1_000.0, benchmark_return_pct: 1, fees_paid: 314)
     purchases.each do |asset, made|
-      create(:arena_trade, round: round, asset: asset, side: "buy", cash_delta: -20_000, fee: 20)
+      create(:arena_trade, round: round, asset: asset, side: "buy", cash_delta: -20_000, fee: 20, executed_on: ends_on - 6)
       create(:arena_position, round: round, asset: asset, settled_usd_value: 20_000 + made)
     end
     create(:arena_snapshot, round: round, date: ends_on + 1)
@@ -48,6 +48,33 @@ RSpec.describe "Alpha Arena — what decided a finished round" do
     within("#what-decided") { expect(page).to have_css("th", text: "Meilleur achat") }
   end
 
+  context "with an agent that traded after its first day" do
+    before do
+      rounds = Arena::Round.joins(:agent).index_by { |round| round.agent.name }
+      opus = rounds.fetch("Claude Opus")
+      create(:arena_trade, round: opus, asset: opus.trades.first.asset, side: "sell", cash_delta: 0, fee: 0,
+                           executed_on: ends_on - 3)
+      opus.update!(kept_value: 104_000)
+      rounds.fetch("Claude Haiku").update!(kept_value: rounds.fetch("Claude Haiku").final_value)
+    end
+
+    it "sets its result against its first purchases, left alone, and gives the others none", :aggregate_failures do
+      visit "/alpha-arena/results/week/2026-12-20"
+
+      within("#what-decided") do
+        expect(page).to have_css("th", text: "First purchases kept")
+        expect(all("tbody tr").map { |row| row.all("td").last.text }).to eq(["", "+4.00%", ""])
+      end
+      expect(page).to have_text("Left blank for an agent that traded only on its first day.")
+    end
+
+    it "says it in French, in the line a phone shows under the agent's name" do
+      visit "/fr/alpha-arena/results/week/2026-12-20"
+
+      within("#what-decided") { expect(page).to have_text(:all, /Premiers achats gardés[[:space:]]: \+4,00[[:space:]]%/) }
+    end
+  end
+
   context "with an agent whose holdings have no settled value" do
     before do
       round = Arena::Round.joins(:agent).find_by!(arena_agents: { name: "Claude Haiku" })
@@ -56,11 +83,12 @@ RSpec.describe "Alpha Arena — what decided a finished round" do
 
     it "names it under the table, in English and in French", :aggregate_failures do
       visit "/alpha-arena/results/week/2026-12-20"
-      expect(page).to have_text("Claude Haiku is left out of this table: what it still held at the close could not be valued.")
+      expect(page).to have_text("Claude Haiku is left out of this table, first purchases kept included: what it still held " \
+                                "at the close could not be valued.")
       expect(page).to have_css("#what-decided tbody tr", count: 2)
 
       visit "/fr/alpha-arena/results/week/2026-12-20"
-      expect(page).to have_text(/Claude Haiku n'apparaît pas dans ce tableau[[:space:]]: ce qu'il détenait encore/)
+      expect(page).to have_text(/Claude Haiku n'apparaît pas dans ce tableau, premiers achats gardés compris[[:space:]]: ce qu'il/)
     end
   end
 

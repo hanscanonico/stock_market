@@ -63,6 +63,8 @@ module Arena
       end
     end
 
+    def trading_helped = @trading_helped ||= TradingHelped.build(rounds: claude_rounds)
+
     def agreement
       @agreement ||= PurchaseAgreement.new(PurchaseAgreementService.call(round_ids: round_ids),
                                            models: StrategyRegistry.claude_keys.size)

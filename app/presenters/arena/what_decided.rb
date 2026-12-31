@@ -21,6 +21,8 @@ module Arena
 
     delegate :any?, to: :rows
 
+    def kept = @kept ||= FirstPurchases.of(@finished_round.entries)
+
     # The agents whose holdings have no settled value, whose purchases can't add up to their result.
     def unvalued = @unvalued ||= @finished_round.entries.reject { |entry| @by_round.key?(entry) }
 

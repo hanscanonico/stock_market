@@ -19,5 +19,5 @@ fr:
         unvalued: "Ce qui a décidé de cette manche n'est pas indiqué\_: ce que %{winner} détenait encore à la clôture n'a pas pu être évalué."
         no_trades: "%{winner} finit premier sans avoir passé un seul ordre."
       unvalued:
-        one: "%{agents} n'apparaît pas dans ce tableau\_: ce qu'il détenait encore à la clôture n'a pas pu être évalué."
-        other: "%{agents} n'apparaissent pas dans ce tableau\_: ce qu'ils détenaient encore à la clôture n'a pas pu être évalué."
+        one: "%{agents} n'apparaît pas dans ce tableau, premiers achats gardés compris\_: ce qu'il détenait encore à la clôture n'a pas pu être évalué."
+        other: "%{agents} n'apparaissent pas dans ce tableau, premiers achats gardés compris\_: ce qu'ils détenaient encore à la clôture n'a pas pu être évalué."

@@ -1,0 +1,36 @@
+fr:
+  arena:
+    what_decided:
+      kept: "Premiers achats gardés"
+      kept_short: "Premiers achats gardés\_: %{return}"
+      kept_note: "Premiers achats gardés\_: ce qu'aurait gagné l'agent s'il avait gardé ce qu'il détenait à la fin de son premier jour d'échanges, aux mêmes clôtures, avec les frais de ce jour-là et aucun à la fin. Vide pour un agent qui n'a passé d'ordres que le premier jour."
+    claude:
+      trading_helped:
+        title: "Ses ordres après le premier jour ont-ils aidé\_?"
+        lead: "Chaque manche terminée comptée plus haut, face à ses premiers achats laissés tels quels\_: ce qu'aurait gagné le modèle s'il avait gardé ce qu'il détenait à la fin de son premier jour d'échanges, aux mêmes clôtures, avec les frais de ce jour-là et aucun à la fin."
+        model: "Modèle"
+        later: "Ordres ensuite"
+        later_short: "Ordres ensuite\_: %{rounds}"
+        traded: "Tel que joué"
+        kept: "Premiers achats gardés"
+        helped: "Ordres utiles"
+        of: "%{count} sur %{total}"
+        together: "Ensemble"
+        too_early: "Trop tôt pour le dire"
+        note: "Ordres ensuite\_: les manches avec des ordres après leur premier jour. Tel que joué et Premiers achats gardés\_: le rendement moyen de ces manches, d'une façon et de l'autre. Ordres utiles\_: les manches où il a gagné plus que ne l'auraient fait ses premiers achats."
+        verdict:
+          too_early:
+            zero: "Trop tôt pour le dire\_: aucune manche terminée n'a encore d'ordres après son premier jour, et il en faut %{min} pour juger."
+            one: "Trop tôt pour le dire\_: une seule manche terminée a des ordres après son premier jour pour l'instant, et il en faut %{min} pour juger."
+            other: "Trop tôt pour le dire\_: %{count} manches terminées ont des ordres après leur premier jour pour l'instant, et il en faut %{min} pour juger."
+          cost: "Jusqu'ici, les modèles ont fait moins bien en passant des ordres après leur premier jour qu'en laissant leurs premiers achats tels quels. C'est probable, pas prouvé\_: en tirant de nouveau au sort les %{days} jours de départ, les ordres suivants ont ôté de %{low} à %{high} points à la manche moyenne dans 9 tirages sur 10."
+          helped: "Jusqu'ici, les modèles ont fait mieux en passant des ordres après leur premier jour qu'en laissant leurs premiers achats tels quels. C'est probable, pas prouvé\_: en tirant de nouveau au sort les %{days} jours de départ, les ordres suivants ont ajouté de %{low} à %{high} points à la manche moyenne dans 9 tirages sur 10."
+          unclear: "Impossible de dire si les ordres après le premier jour ont aidé\_: en tirant de nouveau au sort les %{days} jours de départ, ils ont changé la manche moyenne de %{low} à %{high} dans 9 tirages sur 10, d'un côté comme de l'autre de zéro."
+          median: "Dans la manche du milieu, ils ont changé son rendement de %{median}."
+          most:
+            one: "Une seule des %{rounds} manches fait plus de la moitié de l'écart."
+            other: "%{count} des %{rounds} manches font plus de la moitié de l'écart."
+          overlap: "Des manches qui partagent des jours montent et baissent ensemble\_: c'est pourquoi on tire de nouveau au sort les jours de départ plutôt que les manches."
+          too_new:
+            one: "%{models} n'y est pas compté\_: trop peu de manches encore, et un modèle plus récent peut passer ses ordres autrement."
+            other: "%{models} n'y sont pas comptés\_: trop peu de manches encore, et un modèle plus récent peut passer ses ordres autrement."

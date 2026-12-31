@@ -11,15 +11,21 @@
           <th class="text-right"><%= t("arena.what_decided.worst") %></th>
           <th class="text-right hidden-mobile"><%= t("arena.what_decided.without_best") %></th>
           <th class="text-right hidden-mobile"><%= t("arena.what_decided.costs") %></th>
+          <th class="text-right hidden-mobile"><%= t("arena.what_decided.kept") %></th>
         </tr>
       </thead>
       <tbody>
         <% decided.rows.each do |purchases| %>
           <% without = arena_pct(purchases.return_without_best_pct) %>
+          <% kept = decided.kept[purchases.round] %>
+          <% kept_pct = arena_pct(kept.return_pct) if kept %>
           <tr class="asset-table-row">
             <td>
               <span class="block font-semibold"><%= purchases.round.agent.name %></span>
               <span class="block text-xs text-muted hidden-desktop"><%= t("arena.what_decided.without_best_short", return: without) %></span>
+              <% if kept %>
+                <span class="block text-xs text-muted hidden-desktop"><%= t("arena.what_decided.kept_short", return: kept_pct) %></span>
+              <% end %>
             </td>
             <% [purchases.best, purchases.worst].each do |purchase| %>
               <td class="text-right">
@@ -29,10 +35,14 @@
             <% end %>
             <td class="font-mono text-right nowrap hidden-mobile <%= arena_return_class(purchases.return_without_best_pct) %>"><%= without %></td>
             <td class="font-mono text-right nowrap hidden-mobile"><%= arena_pct(-purchases.costs_pct) %></td>
+            <td class="font-mono text-right nowrap hidden-mobile <%= arena_return_class(kept&.return_pct) %>"><%= kept_pct %></td>
           </tr>
         <% end %>
       </tbody>
     </table>
   </div>
   <p class="text-xs text-muted mt-2"><%= t("arena.what_decided.without_best_note") %></p>
+  <% if decided.kept.any? %>
+    <p class="text-xs text-muted mt-2"><%= t("arena.what_decided.kept_note") %></p>
+  <% end %>
 </section>

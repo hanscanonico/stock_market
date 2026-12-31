@@ -79,6 +79,7 @@
     </section>
   <% end %>
 
+  <%= render "arena/claude/trading_helped", helped: @page.trading_helped if @page.trading_helped.any? %>
   <%= render "arena/claude/agreement", agreement: @page.agreement if @page.agreement.comparable? %>
   <%= render "arena/claude/choices", choices: @page.choices if @page.choices.any? %>
 

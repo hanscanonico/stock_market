@@ -1,0 +1,36 @@
+en:
+  arena:
+    what_decided:
+      kept: "First purchases kept"
+      kept_short: "First purchases kept: %{return}"
+      kept_note: "First purchases kept: what the agent would have made had it kept what it held at the end of its first trading day, at the same closes, with that day's costs and none at the end. Left blank for an agent that traded only on its first day."
+    claude:
+      trading_helped:
+        title: "Did trading help?"
+        lead: "Each finished round counted above, against its first purchases left alone: what the model would have made had it kept what it held at the end of its first trading day, at the same closes, with that day's costs and none at the end."
+        model: "Model"
+        later: "Traded later"
+        later_short: "Traded later: %{rounds}"
+        traded: "As it traded"
+        kept: "First purchases kept"
+        helped: "Trading helped"
+        of: "%{count} of %{total}"
+        together: "Together"
+        too_early: "Too early to tell"
+        note: "Traded later: the rounds with trades after their first day. As it traded and First purchases kept: the average return of those rounds, both ways. Trading helped: the rounds in which it made more than its first purchases would have."
+        verdict:
+          too_early:
+            zero: "Too early to tell: no finished round has trades after its first day yet, and it takes %{min} to tell."
+            one: "Too early to tell: one finished round has trades after its first day so far, and it takes %{min} to tell."
+            other: "Too early to tell: %{count} finished rounds have trades after their first day so far, and it takes %{min} to tell."
+          cost: "So far the models did worse by trading after their first day than they would have by leaving their first purchases alone. That is likely, not proven: redrawing the %{days} starting days at random, the later trades took %{low} to %{high} points off the average round in 9 draws out of 10."
+          helped: "So far the models did better by trading after their first day than they would have by leaving their first purchases alone. That is likely, not proven: redrawing the %{days} starting days at random, the later trades added %{low} to %{high} points to the average round in 9 draws out of 10."
+          unclear: "It isn't clear whether trading after the first day helped: redrawing the %{days} starting days at random, the later trades changed the average round by anything from %{low} to %{high} in 9 draws out of 10, on both sides of zero."
+          median: "In the middle round, they changed its return by %{median}."
+          most:
+            one: "One of the %{rounds} rounds makes more than half of the gap."
+            other: "%{count} of the %{rounds} rounds make more than half of the gap."
+          overlap: "Rounds that share days rise and fall together, which is why the starting days are redrawn rather than the rounds."
+          too_new:
+            one: "%{models} is left out of this: too few rounds yet, and a newer model may trade differently."
+            other: "%{models} are left out of this: too few rounds yet, and a newer model may trade differently."

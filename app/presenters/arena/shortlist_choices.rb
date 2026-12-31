@@ -26,7 +26,7 @@ module Arena
 
     # Model versions apart, as the rounds they opened: a newer one may choose differently.
     def models
-      @models ||= totals.map(&:model).sort_by { |model| [family_rank(model), version_of(model)] }
+      @models ||= totals.map(&:model).sort_by { |model| ClaudeModelOrder.of(model) }
     end
 
     def chosen_by(model) = total(model).chosen
@@ -64,14 +64,6 @@ module Arena
       end
       Rule.new(key: key, label: StrategyRegistry.fetch(key).label, chosen: offers.sum(&:chosen), shares: shares,
                outcome: outcomes.find { |row| row.analyst == key.to_s })
-    end
-
-    def family_of(model) = model.split("-")[1]
-    def version_of(model) = Gem::Version.new(model.split("-").drop(2).join("."))
-
-    def family_rank(model)
-      families = StrategyRegistry.claude_keys.map { |key| key.delete_prefix("claude_") }
-      families.index(family_of(model)) || families.size
     end
 
     def total(model) = totals.find { |total| total.model == model }
