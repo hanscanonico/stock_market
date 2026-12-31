@@ -30,7 +30,7 @@
   </div>
   <div class="form-group">
     <%= f.label :end_date, t("investment_simulations.form.end_date"), class: "form-label" %>
-    <%= f.date_field :end_date, value: @sim.end_date, max: Date.current, class: "form-input" %>
+    <%= f.date_field :end_date, value: @sim.asked_end_date, max: Date.current, class: "form-input" %>
   </div>
   <div class="simulation-periods is-wide" role="group" aria-label="<%= t("investment_simulations.form.periods") %>">
     <%= simulation_period_buttons %>

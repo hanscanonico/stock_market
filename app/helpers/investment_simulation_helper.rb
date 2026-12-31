@@ -52,7 +52,8 @@ module InvestmentSimulationHelper
   # What the figures don't say by themselves.
   def simulation_notes(sim)
     indexes = sim.sides.map(&:asset).select(&:leaves_out_dividends?).map(&:common_name)
-    [(t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
+    [*sim.stopped_by.map { retired_notice(it) },
+     (t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
      (t("investment_simulations.notes.futures") if sim.futures?),
      (t("investment_simulations.notes.index", count: indexes.size, names: indexes.to_sentence) if indexes.any?)].compact
   end

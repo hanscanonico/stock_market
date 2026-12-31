@@ -51,11 +51,19 @@ module Investments
     def start_date
       return @start_date if defined?(@start_date)
 
-      @start_date = @params.key?(:start_date) ? parse_date(@params[:start_date]) : end_date - EXAMPLE_LENGTH
+      @start_date = start_for(end_date)
     end
 
+    def asked_end_date
+      @asked_end_date ||= [parse_date(@params[:end_date]) || Date.current, Date.current].min
+    end
+
+    # A stock that is gone can't be bought after its last close, nor be worth anything "today".
     def end_date
-      @end_date ||= [parse_date(@params[:end_date]) || Date.current, Date.current].min
+      @end_date ||= begin
+        second_end = last_close_if_gone(comparison_asset) unless second_gone_before_start?
+        [first_end_date, second_end].compact.min
+      end
     end
 
     def ended_on = (end_date unless end_date == Date.current)
@@ -94,7 +102,7 @@ module Investments
 
     # Those of a simulation that runs up to today. An earlier end keeps its close.
     def live_prices
-      @live_prices ||= LiveQuotes::PriceList.new(ended_on ? [] : [asset, comparison_asset].compact,
+      @live_prices ||= LiveQuotes::PriceList.new(ended_on ? [] : [asset, comparison_asset].compact.reject(&:retired?),
                                                  extended_hours: false)
     end
 
@@ -131,6 +139,8 @@ module Investments
     # Chosen to compare with, but without a price in the period.
     def left_out = (comparison_asset unless compared?)
 
+    def stopped_by = sides.map(&:asset).select { end_date < asked_end_date && last_close_if_gone(it) == end_date }
+
     # Unknown, or the first asset again.
     def second_refused? = @params[:comparison_asset_symbol].present? && comparison_asset.nil?
 
@@ -149,7 +159,18 @@ module Investments
       return :no_start_date unless start_date
       return :start_in_future if start_date.future?
 
-      :start_after_end if start_date > end_date
+      :start_after_end if start_date > asked_end_date
+    end
+
+    def start_for(end_on) = @params.key?(:start_date) ? parse_date(@params[:start_date]) : end_on - EXAMPLE_LENGTH
+    def first_end_date = [asked_end_date, last_close_if_gone(asset)].compact.min
+    def last_close_if_gone(chosen) = (chosen.current_price_date if chosen&.retired?)
+
+    # A second asset gone before the start has no price in the period, not even its last close.
+    def second_gone_before_start?
+      last = last_close_if_gone(comparison_asset)
+      start = start_for(first_end_date)
+      last.present? && start.present? && last < start
     end
 
     # The same for everybody until new prices are stored, except for the current price.
@@ -164,7 +185,7 @@ module Investments
 
     def simulate
       main_result = calculate(asset, current_price: current_price_of(asset))
-      return main_result unless main_result && comparison_asset
+      return main_result unless main_result && comparison_asset && !second_gone_before_start?
 
       SimulationComparisonService.call(main_result: main_result, comparison_asset: comparison_asset, **terms,
                                        current_price: current_price_of(comparison_asset))
