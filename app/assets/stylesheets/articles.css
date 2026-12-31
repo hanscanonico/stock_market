@@ -449,6 +449,14 @@
     padding-inline: var(--space-1);
   }
 
+  .article-table-small {
+    font-size: var(--font-size-xs);
+  }
+
+  .article-table-small :is(th, td):not(:last-child) {
+    padding-right: 0;
+  }
+
   .article-table-long-labels tbody th {
     white-space: normal;
   }

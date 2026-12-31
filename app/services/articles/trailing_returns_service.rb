@@ -8,7 +8,10 @@ module Articles
 
     Cell = Data.define(:total, :annualized)
     Row = Data.define(:years, :cells)
-    Result = Data.define(:as_of, :series, :rows)
+    Result = Data.define(:as_of, :series, :rows) do
+      # One row per asset: a phone shows a few periods side by side, not six assets.
+      def by_asset? = series.size > rows.size
+    end
 
     def initialize(symbols:, years:)
       @symbols = Array(symbols)
