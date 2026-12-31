@@ -27,7 +27,7 @@ module Statistics
 
     def last_date = indexes.map(&:last_date).max
 
-    def standings(now) = Standings.new(locale: @locale).at(now)
+    def standings(now) = Standings.new(locale: @locale, streaks: pages[:streaks]).at(now)
 
     private
 

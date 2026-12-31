@@ -26,9 +26,14 @@ module LiveQuotes
 
     def levels(prices)
       prices.filter_map do |live|
-        record = Assets::RecordCloseService.call(asset: live.asset)
+        record = record_of(live.asset)
         Level.new(live: live, record: record) if record && live.price
       end
+    end
+
+    def record_of(asset)
+      @records ||= {}
+      @records[asset.symbol] ||= Assets::RecordCloseService.call(asset: asset)
     end
   end
 end

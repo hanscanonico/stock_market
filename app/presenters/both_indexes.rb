@@ -1,0 +1,14 @@
+# frozen_string_literal: true
+
+# For a page that defines +sp500+ and +cac40+, each with its result, nil without enough prices.
+module BothIndexes
+  # A reader finds the index of their own market first.
+  def indexes = @indexes ||= in_reading_order.select(&:result).to_a
+
+  # Works out no other index than the one it returns.
+  def first_index = in_reading_order.find(&:result)
+
+  private
+
+  def in_reading_order = (@locale == :fr ? %i[cac40 sp500] : %i[sp500 cac40]).lazy.map { |index| send(index) }
+end

@@ -26,7 +26,7 @@ module MarketStatistics
     end
 
     def returns
-      return unless (index = HoldingPeriods::IndexPage.build.indexes.first)
+      return unless (index = HoldingPeriods::IndexPage.build.first_index)
 
       ranges = index.rows.to_h { |row| [row.years, [row.worst.yearly, row.best.yearly]] }
       years, *extremes = ranges.max.flatten
@@ -36,7 +36,7 @@ module MarketStatistics
     end
 
     def calendar
-      return unless (index = CalendarMonths::IndexPage.build.indexes.first)
+      return unless (index = CalendarMonths::IndexPage.build.first_index)
 
       averages = index.months.transform_values { |row| [row.all_years.average] }
       best = index.best_month
@@ -55,7 +55,7 @@ module MarketStatistics
     end
 
     def falls
-      return unless (index = BearMarkets::IndexPage.build.indexes.first)
+      return unless (index = BearMarkets::IndexPage.build.first_index)
 
       chart = index.chart
       deepest = chart.deepest
@@ -64,7 +64,7 @@ module MarketStatistics
     end
 
     def records
-      return unless (index = RecordHighs::IndexPage.build.indexes.first)
+      return unless (index = RecordHighs::IndexPage.build.first_index)
 
       year, most = index.most_records
       picture(:records, "/record-highs", index.chart, name: index.name, most: most, year: year)
