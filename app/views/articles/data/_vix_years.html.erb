@@ -5,6 +5,7 @@
           followed: article_number(result.followed, precision: 1),
           share: article_percent(result.higher_share, signed: false, precision: 0)) %>
   </p>
+  <%= render "shared/count_chart", chart: result.chart, kind: "is-neutral", **article_vix_chart_words(result.chart) %>
   <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.vix_years.table") %>">
     <table class="article-table">
       <thead>

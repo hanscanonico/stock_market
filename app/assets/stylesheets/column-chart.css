@@ -22,7 +22,11 @@
 
 .column-chart .small-chart-legend > [data-longest] + [data-longest] + ::before { background: var(--negative); }
 
+.column-chart.is-neutral .small-chart-legend > :first-child::before { background: var(--compared); }
+
 .column-chart-above { fill: var(--positive); }
+
+.is-neutral .column-chart-above { fill: var(--compared); }
 
 .column-chart-below { fill: var(--negative); }
 

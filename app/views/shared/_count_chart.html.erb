@@ -1,6 +1,6 @@
-<%# locals: (chart:, title:, label:, texts:, short_names:) %>
+<%# locals: (chart:, title:, label:, texts:, short_names:, keys: nil, kind: nil) %>
 <%= render layout: "shared/small_chart", locals: {
-      kind: "column-chart", style: "--columns: #{chart.middles.size}", title: title, label: label,
+      kind: class_names("column-chart", kind), style: "--columns: #{chart.middles.size}", title: title, label: label, keys: keys,
       levels: chart_levels(chart) { article_number(it.abs, precision: 0) }, names: column_names(chart, short_names),
       readings: column_readings(chart, texts)
     } do %>

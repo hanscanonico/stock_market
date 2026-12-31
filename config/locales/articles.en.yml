@@ -302,6 +302,7 @@ en:
         today: "Latest close"
         caption_html: "%{yields}: daily closes from %{from} to %{date}. A level includes its lower limit. Higher a year later, and median change: the %{index} one year after each day, without dividends. Days less than a year old have no result yet."
       vix_years:
+        chart: "Average VIX, and the volatility that followed"
         summary: "Since %{from}, the VIX has averaged %{average}, and the S&P 500's volatility over the month that followed %{followed}. The VIX was the higher of the two on %{share} of days."
         table: "VIX and the volatility that followed, year by year"
         year: "Year"
