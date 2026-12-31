@@ -35,7 +35,7 @@ RSpec.describe "Guides on a phone", :js do
     emulate_width(390)
 
     visit "/articles/index-funds-vs-etfs-vs-mutual-funds"
-    expect(page.evaluate_script(<<~JS)).to be_between(0.25, 0.35)
+    expect(page.evaluate_script(<<~JS)).to be_between(0.2, 0.35)
       (frame => frame.querySelector("tbody th").offsetWidth / frame.clientWidth)(document.querySelector(".article-table-wrap"))
     JS
 
@@ -78,7 +78,7 @@ RSpec.describe "Guides on a phone", :js do
   end
 
   it "keep the title of a table whole while the table scrolls under it", :aggregate_failures do
-    emulate_width(320)
+    emulate_width(280)
     visit "/fr/articles/rater-les-meilleurs-jours-en-bourse"
     title = find(".article-table caption", match: :first)
 
@@ -266,10 +266,26 @@ RSpec.describe "Guides on a phone", :js do
     %w[/articles/dividend-investing /fr/articles/investir-dans-les-dividendes].each do |path|
       visit path
 
-      expect(page).to have_css(".article-table-compact:not(.article-table-small) tbody tr", count: 6)
+      expect(page).to have_css(".article-table-compact tbody tr", count: 6)
         .and have_css("thead tr:last-child th", text: /\A20\d\d(–2010)?\z/, count: 6)
       expect(page.evaluate_script(<<~JS)).to eq(0), path
-        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-compact:not(.article-table-small)").parentElement)
+        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-compact").parentElement)
+      JS
+    end
+  end
+
+  it "show the whole tables written in the guides on a 390 px screen", :aggregate_failures do
+    emulate_width(390)
+
+    %w[/articles/bitcoin-halving /fr/articles/halving-bitcoin
+       /articles/golden-cross-death-cross /fr/articles/golden-cross-et-death-cross
+       /articles/portfolio-rebalancing /fr/articles/reequilibrer-son-portefeuille
+       /articles/index-funds-vs-etfs-vs-mutual-funds /fr/articles/etf-fonds-indiciels-fonds-actifs].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-content > .article-table-wrap")
+      expect(page.evaluate_script(<<~JS)).to all(eq(0)), path
+        [...document.querySelectorAll(".article-content > .article-table-wrap")].map(wrap => wrap.scrollWidth - wrap.clientWidth)
       JS
     end
   end
@@ -287,13 +303,13 @@ RSpec.describe "Guides on a phone", :js do
     { "/articles/stock-market-indexes-explained" => "30 years", "/fr/articles/indices-boursiers-expliques" => "30 ans" }.each do |path, period|
       visit path
 
-      within(".article-table-small") do
+      within("table:has(td .visually-hidden)") do
         expect(page).to have_css("thead th", count: 5).and have_css("thead th:last-child", text: period)
         expect(page).to have_css("tbody th", count: 6).and have_css("tbody tr:last-child td:last-child", text: /\A\+12[.,]0\s?%\s\+2.900\s?%/)
         expect(all("td .visually-hidden", text: "total").map { |total| total.native.size.width }.uniq).to eq([1])
       end
       expect(page.evaluate_script(<<~JS)).to eq(0), path
-        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-small").parentElement)
+        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector("table:has(td .visually-hidden)").parentElement)
       JS
     end
   end

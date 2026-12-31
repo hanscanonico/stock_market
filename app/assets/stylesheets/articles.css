@@ -444,17 +444,17 @@
     padding: var(--space-2);
   }
 
-  .article-table-compact th,
-  .article-table-compact td {
+  .article-table-compact :is(th, td),
+  .article-content .article-table:has(:is(th, td):nth-child(3)) :is(th, td) {
     padding-inline: var(--space-1);
   }
 
-  .article-table-small {
+  .article-content .article-table:has(:is(th, td):nth-child(4)) {
     font-size: var(--font-size-xs);
   }
 
   /* French puts a space before the percent sign, a whole character wide in this font. */
-  .article-table-small td {
+  .article-content .article-table:has(:is(th, td):nth-child(4)) td:not(.article-cell-words) {
     word-spacing: -0.3em;
   }
 
