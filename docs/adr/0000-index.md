@@ -52,3 +52,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0044](0044-renewal-notices.md) | A member is told by email before their yearly plan renews | Accepted |
 | [0045](0045-what-happened-next.md) | What followed a move is set beside what followed any day, one case per episode | Accepted |
 | [0053](0053-famous-patterns-since.md) | Each famous pattern is split at the year it was published, with fixed words for what is left | Accepted |
+| [0057](0057-then-and-now.md) | Two stretches laid over each other are counted against every month, by spells | Accepted |

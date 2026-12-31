@@ -84,6 +84,10 @@ fr:
       average_crosses: "Ce que le CAC 40 a fait 3, 6 et 12 mois après un golden cross, un death cross et n'importe quelle séance"
       corrections: "La baisse du CAC 40 depuis son dernier sommet, mois par mois depuis 1990"
       record_highs: "Le nombre de records de clôture du CAC 40 chaque année, et ce qui a suivi un an après un record"
+      then_and_now_ai_boom: "Le Nasdaq depuis la sortie de ChatGPT, superposé au Nasdaq depuis le premier jour de Netscape en bourse en 1995, clôtures jusqu'au 30 décembre 2026"
+      then_and_now_nvidia_cisco: "Nvidia depuis la sortie de ChatGPT, superposé à Cisco depuis le premier jour de Netscape en bourse en 1995, clôtures jusqu'au 30 décembre 2026"
+      then_and_now_top_1929: "Le S&P 500 sur les 400 séances jusqu'au 30 décembre 2026, superposé aux 400 qui ont mené à son sommet de septembre 1929"
+      then_and_now_top_1987: "Le S&P 500 sur les 400 séances jusqu'au 30 décembre 2026, superposé aux 400 qui ont mené à son sommet d'août 1987"
     alpha_arena:
       title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
       agent_title: "%{name} : résultats face au S&P 500"

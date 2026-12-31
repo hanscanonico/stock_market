@@ -1,0 +1,20 @@
+<% set_seo(title: t("then_and_now.pairs.#{@page.ready.key}.seo_title"), description: t("then_and_now.pairs.#{@page.ready.key}.description"),
+           canonical: then_and_now_path(@page.ready), share_card: @page.ready.share_card) %>
+
+<div class="container container-narrow mt-6 mb-6">
+  <%= heading_under t("then_and_now.back"), then_and_now_index_path, t("then_and_now.pairs.#{@page.ready.key}.title") %>
+  <% if @page.pair %>
+    <%= render "pair", pair: @page.pair %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+  <%= render "reading" %>
+  <%= render layout: "shared/see_also" do %>
+    <% @page.others.each do |other| %>
+      <li><%= link_to t("then_and_now.pairs.#{other.key}.title"), then_and_now_path(other) %></li>
+    <% end %>
+    <li><%= link_to t("then_and_now.own.link"), then_and_now_index_path(anchor: "own_pair") %></li>
+    <li><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
+    <li><%= link_to t("market_events.index.title"), market_events_path %></li>
+  <% end %>
+</div>

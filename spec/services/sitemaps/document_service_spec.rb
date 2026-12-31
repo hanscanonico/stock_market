@@ -62,6 +62,16 @@ RSpec.describe Sitemaps::DocumentService do
     expect(questions.grep(/MSFT|GSPC|rises-/)).to be_empty
   end
 
+  it "lists the ready pairs laid over each other whose assets have prices, and never a visitor's own", :aggregate_failures do
+    create(:stock_value, asset: create(:index, symbol: "^GSPC"), date: Date.new(2026, 12, 23))
+    create(:stock_value, asset: create(:stock, symbol: "NVDA"), date: Date.new(2026, 12, 22))
+    pairs = locs.grep(%r{/then-and-now})
+
+    expect(pairs).to match_array(%w[/then-and-now /then-and-now/stock-market-vs-1929 /then-and-now/stock-market-vs-1987]
+                                       .flat_map { ["#{site}#{it}", "#{site}/fr#{it}"] })
+    expect(doc.at_xpath("//s:url[s:loc='#{site}/then-and-now/stock-market-vs-1929']/s:lastmod", ns).text).to eq("2026-12-23")
+  end
+
   it "lists the about page" do
     expect(locs).to include("#{site}/about")
   end
