@@ -12,12 +12,13 @@ module MonthlyPlansHelper
   end
 
   def monthly_plans_chart_words(index)
-    years = index.chart.values.keys
     series = %w[value paid].map { t("monthly_plans.starts.#{it}") }
     rows = index.chart.values.map { |year, amounts| [year, *amounts.map { article_money(it, index.currency) }] }
-    title = t("monthly_plans.starts.chart", amount: article_money(Assets::MonthlyPlansService::AMOUNT, index.currency))
-    { title: title, label: "#{index.name}, #{title}", keys: series, texts: column_texts(series: series, rows: rows),
-      short_names: year_names(years), currency: index.currency }
+    amount = article_money(Assets::MonthlyPlansService::AMOUNT, index.currency)
+    { title: t("monthly_plans.starts.chart", amount: amount),
+      label: t("monthly_plans.starts.chart_label", name: index.name, amount: amount),
+      keys: series, texts: column_texts(series: series, rows: rows),
+      short_names: year_names(index.chart.values.keys), currency: index.currency }
   end
 
   def monthly_plan_cell(plan, currency)
