@@ -5,5 +5,5 @@
   <%= f.select :asset_id, asset_picker_options([asset].compact, value: :id),
                { selected: asset&.id, include_blank: (t("alerts.form.choose_asset") unless asset) },
                { class: "form-select", required: asset.nil?,
-                 data: asset_picker_data(tom_select_options_url_value: asset_options_indicator_alerts_path(format: :json)) } %>
+                 data: asset_picker_data(tom_select_options_url_value: asset_options_indicator_alerts_path(format: :json, locale: I18n.locale)) } %>
 </div>
