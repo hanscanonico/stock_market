@@ -32,7 +32,7 @@ module MarketEvents
         MonthLaterService.call(asset: asset)
       rescue StandardError => e
         Rails.logger.error("The past moves of #{asset.symbol} failed: #{e.class}: #{e.message}")
-        Sentry.capture_exception(e, extra: { symbol: asset.symbol }) if Sentry.initialized?
+        Sentry.capture_exception(e, extra: { symbol: asset.symbol })
       end
     end
 

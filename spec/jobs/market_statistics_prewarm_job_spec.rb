@@ -55,8 +55,11 @@ RSpec.describe MarketStatisticsPrewarmJob do
     asked = []
     allow(MarketEvents::MonthLaterService).to receive(:call) { |asset:| (asked << asset) && asset == first && raise("bad history") }
 
+    allow(Sentry).to receive(:capture_exception)
+
     expect { described_class.perform_now }.not_to raise_error
     expect(asked).to eq([first, second])
+    expect(Sentry).to have_received(:capture_exception).with(an_instance_of(RuntimeError), extra: { symbol: "AAPL" })
   end
 
   it "runs soon after each sync that brings new closes" do
