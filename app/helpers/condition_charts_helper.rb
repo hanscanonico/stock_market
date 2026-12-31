@@ -17,16 +17,17 @@ module ConditionChartsHelper
 
   # Of each close: % across the chart, and what to read there.
   def condition_chart_readings(chart)
-    chart.days.map { |day| [day.across, 0, condition_chart_reading(chart.asset, day)] }
+    chart.days.map { |day| [day.across, 0, condition_chart_reading(chart, day)] }
   end
 
   private
 
-  def condition_chart_reading(asset, day)
+  def condition_chart_reading(chart, day)
+    decimals = SmallNumber.decimals_apart([day.close, *day.sides.values, chart.threshold].compact)
     sides = day.sides.compact.map do |spec, value|
-      "#{alert_series_label(spec)} #{alert_number(alert_reading(value))}"
+      "#{alert_series_label(spec)} #{alert_reading(chart.asset, spec, value, decimals: decimals)}"
     end
     met = t("alert_values.chart.met") if day.met
-    [l(day.date, format: :session), instrument_price(asset, day.close), *sides, met].compact.join(" · ")
+    [l(day.date, format: :session), instrument_price(chart.asset, day.close), *sides, met].compact.join(" · ")
   end
 end

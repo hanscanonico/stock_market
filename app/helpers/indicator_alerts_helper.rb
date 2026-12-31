@@ -52,13 +52,24 @@ module IndicatorAlertsHelper
   def alert_current_values(line)
     return t("alert_values.no_prices") if line.bar_date.nil?
 
-    sides = line.sides.map { |side| alert_side(side, line.decimals) }
+    sides = line.sides.map { |side| alert_side(line, side) }
     t("alert_values.line", date: l(line.bar_date, format: :session), sides: sides.join(", "))
   end
 
   # Of a price that is not a close yet. Nothing for an alert that needs more than a price.
   def alert_values_now(line)
     t("alert_values.now", sides: sides_beside_the_price(line)) if line
+  end
+
+  # In the unit of the price for an average of prices. +decimals+ are the fewest that tell it from what it is
+  # compared with.
+  def alert_reading(asset, spec, value, decimals:)
+    usual = if spec.paned?
+              value.abs < 10 ? SmallNumber.decimals(value) : 2
+            else
+              price_decimals(asset, value)
+            end
+    grouped_number(value, precision: [usual, decimals].max, strip_insignificant_zeros: true)
   end
 
   # A crossing lasts a day, a level any number of them.
@@ -121,28 +132,19 @@ module IndicatorAlertsHelper
 
   private
 
-  # Four decimals tell an RSI of 29.9991 from the 30 it fell below; they are noise on a price in thousands.
-  def alert_reading(value) = value&.abs.to_f >= 1000 ? value.round(2) : value
-
   # Only where an indicator draws several lines.
   def alert_output_name(config, output)
     t(config.outputs[output.to_s]) if config.outputs.size > 1 && config.outputs.key?(output.to_s)
   end
 
   def sides_beside_the_price(line)
-    line.sides.reject { |side| side.spec.kind == "price" }.map { |side| alert_side(side, line.decimals) }.join(", ")
+    line.sides.reject { |side| side.spec.kind == "price" }.map { |side| alert_side(line, side) }.join(", ")
   end
 
-  def alert_side(side, decimals)
+  def alert_side(line, side)
     name = alert_series_label(side.spec)
     return t("alert_values.missing", name: name) if side.value.nil?
 
-    t("alert_values.side", name: name, value: alert_side_value(side.value, decimals))
-  end
-
-  # Two decimals would cut a rate of 1.0812 short.
-  def alert_side_value(value, decimals)
-    usual = value.abs < 10 ? SmallNumber.decimals(value) : 2
-    grouped_number(value, precision: [usual, decimals].max, strip_insignificant_zeros: true)
+    t("alert_values.side", name: name, value: alert_reading(line.asset, side.spec, side.value, decimals: line.decimals))
   end
 end
