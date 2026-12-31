@@ -55,6 +55,32 @@ RSpec.describe "Guides on a phone", :js do
     JS
   end
 
+  it "leave a space between a table and the text after it", :aggregate_failures do
+    visit "/articles/compound-interest-investing"
+
+    expect(page).to have_css(".article-content > .article-table-wrap + p")
+    expect(page.evaluate_script(<<~JS)).to all(be >= 16)
+      [...document.querySelectorAll(".article-content > .article-table-wrap + p")]
+        .map(text => text.getBoundingClientRect().top - text.previousElementSibling.getBoundingClientRect().bottom)
+    JS
+  end
+
+  it "keep the title of a table whole while the table scrolls under it", :aggregate_failures do
+    emulate_width(320)
+    visit "/fr/articles/rater-les-meilleurs-jours-en-bourse"
+    title = find(".article-table caption", match: :first)
+
+    expect(title.evaluate_script("this.closest('.article-table-wrap').scrollWidth - this.closest('.article-table-wrap').clientWidth")).to be_positive
+    expect(title.evaluate_script(<<~JS)).to eq([true, true])
+      [0, 20].map(left => {
+        const wrap = this.closest(".article-table-wrap")
+        wrap.scrollLeft = left
+        const [text, frame] = [this, wrap].map(element => element.getBoundingClientRect())
+        return text.left >= frame.left && text.right <= frame.right
+      })
+    JS
+  end
+
   it "fit a 320 px screen, even with the longest button", :aggregate_failures do
     emulate_width(320)
 

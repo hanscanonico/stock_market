@@ -215,11 +215,27 @@
   background: var(--paper-soft);
 }
 
+.article-content > .article-table-wrap {
+  container-type: inline-size;
+  margin-bottom: var(--space-6);
+}
+
 .article-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
   line-height: var(--line-height-normal);
+}
+
+/* As wide as the frame, and still while a wider table scrolls under it. */
+.article-table caption {
+  position: sticky;
+  left: 0;
+  box-sizing: border-box;
+  max-width: 100cqi;
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
 }
 
 .article-table th,
@@ -414,6 +430,7 @@
     line-height: var(--line-height-snug);
   }
 
+  .article-table caption,
   .article-table th,
   .article-table td {
     padding: var(--space-2);
