@@ -20,7 +20,17 @@ module FamousPatternsHelper
           elsif beating.size == page.outcomes.size then :all
           else :some
           end
-    t("famous_patterns.answer.chance.#{key}", names: famous_pattern_names(beating))
+    text = t("famous_patterns.answer.chance.#{key}", names: famous_pattern_names(beating))
+    return text if beating.empty?
+
+    count = page.outcomes.size
+    "#{text} #{t('famous_patterns.answer.luck', count: count, odds: FamousPatterns.odds_of_luck(count))}"
+  end
+
+  def famous_patterns_reading(note, page)
+    count = page.outcomes.size
+    t("famous_patterns.reading.#{note}", points: FamousPatterns::NEAR_LIMIT, count: count,
+                                         single: FamousPatterns.odds_of_luck, odds: FamousPatterns.odds_of_luck(count))
   end
 
   def famous_patterns_studies_text
@@ -61,11 +71,32 @@ module FamousPatternsHelper
   end
 
   def famous_pattern_verdict(outcome) = outcome.verdict ? t("famous_patterns.verdicts.#{outcome.verdict}") : "—"
+
+  def famous_pattern_verdict_note(outcome)
+    verdict = famous_pattern_verdict(outcome)
+    outcome.near_limit ? "#{verdict}, #{t('famous_patterns.near_limit')}" : verdict
+  end
+
+  def famous_pattern_near(outcome)
+    limit = outcome.near_limit
+    t("famous_patterns.bars.near", points: FamousPatterns::NEAR_LIMIT, limit: whole_percent(limit)) if limit
+  end
+
+  def famous_pattern_against_up(outcome)
+    return unless outcome.yearly
+
+    since = outcome.since
+    comparison = { -1 => :fewer, 0 => :as_many, 1 => :more }.fetch(since.right <=> since.rises)
+    t("famous_patterns.bars.against_up.#{comparison}", year: outcome.pattern.first_year_since, right: since.right,
+                                                       total: since.total, rises: since.rises)
+  end
+
   def famous_pattern_chance(outcome) = t("famous_patterns.chance.#{outcome.beats_chance? ? 'yes' : 'no'}")
 
   def famous_pattern_lines(outcomes)
     lines = outcomes.select(&:verdict).map do |outcome|
-      t("famous_patterns.line.#{outcome.verdict}", pattern: famous_pattern_name(outcome), year: outcome.year)
+      line = t("famous_patterns.line.#{outcome.verdict}", pattern: famous_pattern_name(outcome), year: outcome.year)
+      outcome.near_limit ? "#{line} #{t('famous_patterns.line.near')}" : line
     end
     lines.join(" ")
   end

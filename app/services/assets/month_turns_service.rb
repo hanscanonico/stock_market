@@ -9,8 +9,8 @@ module Assets
 
     FIRST_SESSIONS = 3
 
-    # Daily changes in percent, and what they add up to once compounded.
-    Sessions = Data.define(:count, :average, :rise_share, :total)
+    # Daily changes in percent, how widely they spread, and what they add up to once compounded.
+    Sessions = Data.define(:count, :average, :rise_share, :spread, :total)
     # +label+ is a year, the first year of a decade, or nil for the whole history.
     Period = Data.define(:label, :turns, :others)
     # +last_date+ is that of the last finished month, and +as_of+ that of the newest close.
@@ -70,6 +70,7 @@ module Assets
     def sessions(changes)
       summary = ChangeSummary.of(changes)
       Sessions.new(count: summary.total, average: summary.average, rise_share: summary.rise_share,
+                   spread: ChangeSummary.spread(changes),
                    total: (changes.reduce(1.0) { |growth, change| growth * (1 + (change / 100)) } - 1) * 100)
     end
   end

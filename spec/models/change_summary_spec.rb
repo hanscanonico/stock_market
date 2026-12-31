@@ -11,6 +11,11 @@ RSpec.describe ChangeSummary do
     expect(described_class.of([])).to eq(described_class.new(total: 0, rise_share: nil, average: nil))
   end
 
+  it "spreads by the sample standard deviation, and not under two changes", :aggregate_failures do
+    expect(described_class.spread([2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0])).to be_within(1e-9).of(Math.sqrt(32 / 7.0))
+    expect(described_class.spread([3.0])).to be_nil
+  end
+
   describe "#without" do
     let(:all) { described_class.of([10.0, -4.0, 0.0, 2.0]) }
 

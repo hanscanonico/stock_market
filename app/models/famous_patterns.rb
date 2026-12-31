@@ -12,8 +12,16 @@ module FamousPatterns
   # Of the extra before, in percent: under the first is gone, up to the second is weaker, above is still there.
   GONE_BELOW = 25
   WEAKER_UP_TO = 75
+  # A share this many points from a limit or fewer may cross it with the coming closes.
+  NEAR_LIMIT = 3
   # What's left beats chance past this many standard errors of the gap.
   CHANCE_MARGINS = 2
+
+  # How often one pattern of pure luck passes the test, on the side it predicts: about 2.3%.
+  def self.lucky_pass = Math.erfc(CHANCE_MARGINS / Math.sqrt(2)) / 2
+
+  # N in "one time in N", for one pattern or for at least one of +count+.
+  def self.odds_of_luck(count = 1) = (1 / (1 - ((1 - lucky_pass)**count))).round
 
   CROSS = "https://doi.org/10.2469/faj.v29.n6.67"
   ALMANAC = "https://stocktradersalmanac.com/Alert/20241223_1.aspx"

@@ -23,16 +23,18 @@ en:
           other: "%{count} are still there"
       none_stronger: "None is as strong as it was."
       stronger:
-        one: "Only %{names} is as strong as it was, or stronger."
-        other: "%{names} are as strong as they were, or stronger."
+        one: "Only one is as strong as it was, or stronger: %{names}."
+        other: "%{count} are as strong as they were, or stronger: %{names}."
       chance:
         none: "What is left of each of them could be chance."
         some: "What is left beats chance only for %{names}."
         all: "What is left beats chance for each of them."
+      luck: "With %{count} patterns tested, about one time in %{odds} at least one of them passes this test by luck alone."
     line:
       gone: "%{pattern}: gone since it was published in %{year}."
       weaker: "%{pattern}: weaker since it was published in %{year}."
       still_there: "%{pattern}: still there since it was published in %{year}."
+      near: "That is close to a limit, so it may change with the coming closes."
       link: "Do famous patterns still work?"
     bars:
       title: "Before and since, pattern by pattern"
@@ -41,6 +43,11 @@ en:
       until: "To %{year}"
       since: "Since %{year}"
       left: "What's left: %{share}. %{verdict}."
+      near: "That is within %{points} points of the %{limit} limit, so the verdict may change with the coming closes."
+      against_up:
+        fewer: "Since %{year}, it was right %{right} years of %{total}: fewer than always saying “up”, right %{rises}."
+        as_many: "Since %{year}, it was right %{right} years of %{total}: as many as always saying “up”."
+        more: "Since %{year}, it was right %{right} years of %{total}: more than always saying “up”, right %{rises}."
     patterns:
       santa_claus:
         name: "Santa Claus rally"
@@ -92,6 +99,7 @@ en:
       weaker: "Weaker"
       still_there: "Still there"
     none_left: "none"
+    near_limit: "near a limit"
     chance:
       "yes": "Yes"
       "no": "Could be chance"
@@ -101,7 +109,7 @@ en:
       table: "Famous daily patterns of the S&P 500, before and since they were published"
     yearly:
       title: "Two rules that call the whole year"
-      note: "Each rule says whether the year will rise. Saying that it will rise every year is the simplest rule there is, so each one is set against it."
+      note: "Each rule says whether the year will rise. Saying that it will rise every year is the simplest rule there is, so each one is set against it. The extra is the average change of the years the rule called up, minus that of the others, in percentage points."
       table: "Two yearly rules, before and since they were published"
       right: "%{right} of %{total}"
     columns:
@@ -128,7 +136,7 @@ en:
       title: "How to read these figures"
       split: "Each pattern is measured from January 1953 to the end of the year it was published, then from the next January to the last close, on %{date}. New York traded on Saturdays until 1952, and our prices lack those sessions. Dividends are left out."
       extra: "For the two yearly rules, the extra is the average change of the years they said would rise, minus that of the others: over the whole year for the Super Bowl indicator, from the end of January to the end of the year for the January barometer. A January that ended level counts for neither side."
-      left: "What's left is the extra since, in percent of the extra before. Under a quarter, a pattern is called gone; up to three quarters, weaker; above, still there. These limits were set before the figures were worked out."
-      chance: "Changes vary so much that any group of days, or of years, picked at random also does better or worse than the others by some amount. How much, usually, follows from how much the changes vary and from the size of each group. What's left beats chance when it is more than twice that amount, on the side the pattern predicts. By luck alone, that happens less than once in 40."
-      holidays: "The day before a holiday is the last session before a weekday without trading. That includes the days the market closed for other reasons, such as the Wednesdays of the second half of 1968."
+      left: "What's left is the extra since, in percent of the extra before, rounded to a whole percent. Under a quarter, a pattern is called gone; up to three quarters, weaker; above, still there. A pattern within %{points} points of a limit is said to be close to it: the next closes may move it across."
+      chance: "Changes vary so much that any group of days, or of years, picked at random also does better or worse than the others by some amount. How much, usually, follows from how much the changes vary within each group and from the size of each group. What's left beats chance when it is more than twice that amount, on the side the pattern predicts. By luck alone, one pattern does so about once in %{single}. But with %{count} patterns tested, about one time in %{odds} at least one of them passes by luck."
+      holidays: "The day before a holiday is the last session before a weekday without trading. That includes the days the market closed for other reasons, such as the Wednesdays from June 12 to the end of 1968."
       rules: "The Super Bowl indicator is counted the way Leonard Koppett described it in 1978, with the old NFL clubs that moved to the AFC on the NFC's side. Brock, Lakonishok and LeBaron tested several averages on the Dow Jones; here, a session counts when the close before it was above the average of the last 200 closes."

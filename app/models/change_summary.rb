@@ -9,6 +9,14 @@ ChangeSummary = Data.define(:total, :rise_share, :average) do
         average: changes.sum / changes.size)
   end
 
+  # The sample standard deviation (÷ n − 1), nil under two changes.
+  def self.spread(changes)
+    return if changes.size < 2
+
+    mean = changes.sum / changes.size
+    Math.sqrt(changes.sum { |change| (change - mean)**2 } / (changes.size - 1))
+  end
+
   # Of the changes that are not in +part+, which is a subset of these.
   def without(part)
     return self if part.total.zero?

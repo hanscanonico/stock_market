@@ -28,7 +28,7 @@
       <%= section_title t("famous_patterns.reading.title") %>
       <p class="mt-2"><%= t("famous_patterns.reading.split", date: l(@page.last_date, format: :session)) %></p>
       <% %w[extra left chance holidays rules].each do |note| %>
-        <p class="mt-2"><%= t("famous_patterns.reading.#{note}") %></p>
+        <p class="mt-2"><%= famous_patterns_reading(note, @page) %></p>
       <% end %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>

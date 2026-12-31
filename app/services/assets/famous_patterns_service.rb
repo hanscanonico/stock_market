@@ -72,18 +72,19 @@ module Assets
       return unless window
 
       day = window.weekdays.fetch(weekday)
-      FamousPatterns::Era.new(pattern: day, others: window.all_days.without(day),
-                              spread: spread(days_in(dates).map(&:change)))
+      spreads = days_in(dates).partition { it.date.wday == weekday }.map { ChangeSummary.spread(it.map(&:change)) }
+      FamousPatterns::Era.new(pattern: day, others: window.all_days.without(day), spreads: spreads)
     end
 
     def month_turns_era(dates)
       overall = MonthTurnsService.call(symbol: @symbol, from: dates.begin, to: dates.end)&.overall
       return unless overall
 
-      turns, others = [overall.turns, overall.others].map do |sessions|
+      groups = [overall.turns, overall.others]
+      turns, others = groups.map do |sessions|
         ChangeSummary.new(total: sessions.count, rise_share: sessions.rise_share, average: sessions.average)
       end
-      FamousPatterns::Era.new(pattern: turns, others: others, spread: spread(days_in(dates).map(&:change)))
+      FamousPatterns::Era.new(pattern: turns, others: others, spreads: groups.map(&:spread))
     end
 
     # Koppett's own rule, which left the old NFL clubs that had moved to the AFC with the NFC.
@@ -104,18 +105,14 @@ module Assets
     end
 
     def split_era(flagged)
-      pattern, others = flagged.partition(&:first).map { |pairs| ChangeSummary.of(pairs.map(&:last)) }
-      return if pattern.total.zero? || others.total.zero?
+      groups = flagged.partition(&:first).map { |pairs| pairs.map(&:last) }
+      return if groups.any?(&:empty?)
 
-      FamousPatterns::Era.new(pattern: pattern, others: others, spread: spread(flagged.map(&:last)))
+      pattern, others = groups.map { ChangeSummary.of(it) }
+      FamousPatterns::Era.new(pattern: pattern, others: others, spreads: groups.map { ChangeSummary.spread(it) })
     end
 
     def days_in(dates) = (@days_in ||= {})[dates] ||= @days.select { |day| dates.cover?(day.date) }
-
-    def spread(changes)
-      mean = changes.sum / changes.size
-      Math.sqrt(changes.sum { |change| (change - mean)**2 } / changes.size)
-    end
 
     # The last sessions of December and the first of January. The newest December is unknown until it is over.
     def rally_side(day)

@@ -8,7 +8,7 @@
         <%= render "bar", outcome: outcome, era: outcome.before, length: bars.before, side: "before", label: t("famous_patterns.bars.until", year: outcome.year) %>
         <%= render "bar", outcome: outcome, era: outcome.since, length: bars.since, side: "since", label: t("famous_patterns.bars.since", year: outcome.pattern.first_year_since) %>
       </dl>
-      <p class="text-sm mt-1"><%= t("famous_patterns.bars.left", share: famous_pattern_left(outcome), verdict: famous_pattern_verdict(outcome)) %></p>
+      <p class="text-sm mt-1"><%= t("famous_patterns.bars.left", share: famous_pattern_left(outcome), verdict: famous_pattern_verdict(outcome)) %> <%= famous_pattern_near(outcome) %> <%= famous_pattern_against_up(outcome) %></p>
     </li>
   <% end %>
 </ol>

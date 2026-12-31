@@ -36,23 +36,25 @@ RSpec.describe Assets::FamousPatternsService do
     days = sessions
     seed(days) { |date, _| date.monday? ? until_published(date, -1.0, -0.5) : 0.1 }
 
-    mondays, others = days.select { (2023..2024).cover?(it.year) }.partition(&:monday?).map(&:size)
-    spread = 0.6 * Math.sqrt(mondays * others) / (mondays + others)
-
     expect(outcome.before.pattern.total).to eq(count_in(days, 2020..2022, &:monday?))
     expect(outcome.before.others.total).to eq(count_in(days, 2020..2022) { !it.monday? })
-    expect(outcome.since.pattern.total).to eq(mondays)
+    expect(outcome.since.pattern.total).to eq(count_in(days, 2023..2024, &:monday?))
     expect(outcome.before.extra).to be_within(1e-3).of(-1.1)
     expect(outcome.since.extra).to be_within(1e-3).of(-0.6)
-    expect(outcome.since.margin).to be_within(1e-4).of(spread * Math.sqrt((1.0 / mondays) + (1.0 / others)))
     expect(outcome).to have_attributes(share_left: 55, verdict: :weaker)
   end
 
-  it "sets Fridays against the other days" do
+  # The others hold the Mondays' falls, so only they spread.
+  it "sets Fridays against the other days, each with its own spread", :aggregate_failures do
     only(:fridays)
-    seed(sessions) { |date, _| date.friday? ? 1.0 : 0.0 }
+    days = sessions
+    seed(days) { |date, _| { 5 => 1.0, 1 => -1.0 }.fetch(date.wday, 0.0) }
+    mondays, rest = days.select { (2020..2022).cover?(it.year) }.reject(&:friday?).partition(&:monday?).map(&:size)
+    others = mondays + rest
 
-    expect(outcome.before.extra).to be_within(1e-3).of(1.0)
+    expect(outcome.before.extra).to be_within(1e-3).of(1.0 + (mondays.to_f / others))
+    expect(outcome.before.spreads.first).to be_within(1e-3).of(0.0)
+    expect(outcome.before.spreads.last).to be_within(1e-3).of(Math.sqrt(mondays * rest / (others * (others - 1.0))))
   end
 
   it "sets the last session of each month and the first three of the next against the others", :aggregate_failures do

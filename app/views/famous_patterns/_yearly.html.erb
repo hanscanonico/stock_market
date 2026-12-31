@@ -2,7 +2,7 @@
   <table class="period-table period-table-compact">
     <thead>
       <tr>
-        <% %w[pattern right_before right_since rises_since left chance].each do |column| %>
+        <% %w[pattern right_before right_since rises_since before since left chance].each do |column| %>
           <th scope="col"><span class="whitespace-normal"><%= t("famous_patterns.columns.#{column}") %></span></th>
         <% end %>
       </tr>
@@ -14,7 +14,9 @@
           <td><%= t("famous_patterns.yearly.right", right: outcome.before.right, total: outcome.before.total) %></td>
           <td><%= t("famous_patterns.yearly.right", right: outcome.since.right, total: outcome.since.total) %></td>
           <td><%= t("famous_patterns.yearly.right", right: outcome.since.rises, total: outcome.since.total) %></td>
-          <td><%= famous_pattern_left(outcome) %> <span class="period-table-note"><%= famous_pattern_verdict(outcome) %></span></td>
+          <%= render "extra", outcome: outcome, era: outcome.before, years: t("famous_patterns.columns.years_to", year: outcome.year) %>
+          <%= render "extra", outcome: outcome, era: outcome.since, years: t("famous_patterns.columns.years_since", year: outcome.pattern.first_year_since) %>
+          <td><%= famous_pattern_left(outcome) %> <span class="period-table-note"><%= famous_pattern_verdict_note(outcome) %></span></td>
           <td><%= famous_pattern_chance(outcome) %></td>
         </tr>
       <% end %>

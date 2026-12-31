@@ -21,7 +21,13 @@ module FamousPatterns
       end
     end
 
-    def beats_chance? = directed(since.extra) > CHANCE_MARGINS * since.margin
+    # The limit the share is close enough to that it may cross with the coming closes.
+    def near_limit = [GONE_BELOW, WEAKER_UP_TO].find { |limit| share_left && (share_left - limit).abs <= NEAR_LIMIT }
+
+    def beats_chance?
+      margin = since.margin
+      !margin.nil? && directed(since.extra) > CHANCE_MARGINS * margin
+    end
 
     private
 

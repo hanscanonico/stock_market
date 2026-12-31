@@ -43,6 +43,8 @@ RSpec.describe "Famous patterns before and since they were published" do
     expect(mondays).to match(/\AWeak Mondays \| −1\.2\d to 1973 \| \S+ since 1974 \| \S+ Gone \| Could be chance\z/)
     expect(rows(1).map { it.split(" | ").first }).to eq(["January barometer", "Super Bowl indicator"])
     expect(rows(1).first).to match(/\AJanuary barometer \| \d+ of 20 \| \d+ of 53 \| \d+ of 53 \|/)
+    expect(page).to have_text(/Since 1973, it was right \d+ years of 53: (fewer|more|as many)/)
+    expect(page).to have_text("But with 9 patterns tested, about one time in 5 at least one of them passes by luck.")
     expect(page).to have_link("Frank Cross", href: "https://doi.org/10.2469/faj.v29.n6.67")
     expect(page).to have_text("The presidential cycle page has every term.")
 
