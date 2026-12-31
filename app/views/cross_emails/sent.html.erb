@@ -1,0 +1,8 @@
+<% set_seo(title: t("cross_emails.sent.title"), description: t("cross_emails.sent.text"), noindex: true) %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("cross_emails.sent.title") %></h1>
+  <p class="page-lead"><%= t("cross_emails.sent.text") %></p>
+  <p class="mt-2"><%= t("cross_emails.sent.nothing_else", hours: CrossEmail::UNCONFIRMED_LIFE.in_hours.to_i) %></p>
+  <p class="mt-4"><%= link_to t("cross_emails.back"), average_crosses_path %></p>
+</div>

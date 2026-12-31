@@ -1,0 +1,9 @@
+<% set_seo(title: t("cross_emails.confirmations.done"), description: t("cross_emails.confirmations.done"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <% if @cross_email %>
+    <%= render "cross_emails/waiting", cross_email: @cross_email %>
+  <% else %>
+    <%= render "cross_emails/expired" %>
+  <% end %>
+</div>

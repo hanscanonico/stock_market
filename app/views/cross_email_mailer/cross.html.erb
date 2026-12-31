@@ -1,0 +1,36 @@
+<% asset = @cross_email.asset %>
+<p><%= t(".happened.#{@cross_email.cross}", index: asset.name_in_text.upcase_first, date: l(@cross.date, format: :session)) %></p>
+
+<p style="margin-top: 24px;"><%= t(".past.#{@cross_email.cross}") %></p>
+<table style="border-collapse: collapse; width: 100%;">
+  <thead>
+    <tr>
+      <th style="text-align: left; padding: 8px; border-bottom: 1px solid #ddd;"><%= t("average_crosses.after.since") %></th>
+      <% Articles::AverageCrossesService::HORIZONS.each do |sessions| %>
+        <th style="text-align: right; padding: 8px; border-bottom: 1px solid #ddd;"><%= t("average_crosses.after.s#{sessions}") %></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% @outcomes.each do |kind, outcomes| %>
+      <tr>
+        <td style="padding: 8px; border-bottom: 1px solid #eee;"><%= t("average_crosses.after.#{kind}") %></td>
+        <% outcomes.each do |outcome| %>
+          <td style="padding: 8px; border-bottom: 1px solid #eee; text-align: right;">
+            <%= article_percent(outcome.change) %><br>
+            <span style="color: #5A5752; font-size: 14px;"><%= cross_outcome_note(kind, outcome) %></span>
+          </td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+<p style="color: #5A5752; font-size: 14px;"><%= t(".legend") %></p>
+
+<p style="margin-top: 24px;"><%= link_to t(".page", index: asset.processed_name), average_crosses_url %></p>
+
+<p style="margin-top: 24px;"><%= t(".deleted") %></p>
+<p><strong><%= link_to t(".again"), @renewal_url %></strong></p>
+<p style="color: #5A5752; font-size: 14px;"><%= t(".again_note.#{@cross_email.cross}") %></p>
+
+<p style="margin-top: 24px;"><%= t(".account") %> <%= link_to t(".sign_up"), new_user_registration_url(utm_source: CrossEmail::SIGNUP_SOURCE, utm_medium: "email") %></p>

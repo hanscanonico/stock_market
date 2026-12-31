@@ -183,6 +183,9 @@ Rails.application.routes.draw do
     resources :corrections, path: "stock-market-corrections", only: :index
     resources :yearly_falls, path: "intra-year-declines", only: :index
     resources :average_crosses, path: "golden-death-crosses", only: :index
+    resources :cross_emails, path: "cross-emails", only: :create do
+      get :sent, on: :collection
+    end
     get "what-happened-next", to: "market_events#index", as: :market_events
     get "what-happened-next/:symbol/:event", to: "market_events#show", as: :market_event,
                                              constraints: { symbol: %r{[^/]+}, event: /[a-z0-9-]+/ }
@@ -278,6 +281,7 @@ Rails.application.routes.draw do
     resources :users, only: %i[index update destroy]
     resources :sync_runs, only: %i[index show]
     resources :consent_choices, only: :index
+    resources :cross_emails, only: :index
     root to: "assets#index"
   end
 
@@ -307,6 +311,11 @@ Rails.application.routes.draw do
   resources :consent_choices, only: :create
 
   resource :unsubscription, path: "unsubscribe/:kind/:token", only: %i[show create]
+  scope "cross-emails", module: "cross_emails", as: "cross_email" do
+    resource :confirmation, path: "confirm/:token", only: %i[show create]
+    resource :stop, path: "stop/:token", only: %i[show create]
+    resource :renewal, path: "again/:token", only: %i[show create]
+  end
 
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks
 

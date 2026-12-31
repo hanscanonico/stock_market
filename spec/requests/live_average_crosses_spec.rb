@@ -45,8 +45,9 @@ RSpec.describe "The golden cross page at the current prices" do
     expect(enqueued_jobs.sole["arguments"].first).to eq(["^GSPC"])
   end
 
-  it "says that the current price makes a death cross", :aggregate_failures do
+  it "says that the current price makes a death cross, and offers a member the alert of the next one", :aggregate_failures do
     seed(101)
+    sign_in create(:user)
     quote(89.9)
 
     expect(answer.values).to match([start_with("89.90 Live"),
@@ -54,6 +55,14 @@ RSpec.describe "The golden cross page at the current prices" do
                                     "a death cross if the session ends there."])
     expect(response.headers).to include("X-Next-Update" => "30", "X-Robots-Tag" => "noindex")
     expect(alert).to eq(["Get an alert at the next death cross", "crosses_below"])
+  end
+
+  it "offers a visitor no alert, which needs an account, as the form below the index waits for the cross", :aggregate_failures do
+    seed(101)
+    quote(89.9)
+
+    expect(crosses.sole).to end_with("a death cross if the session ends there.")
+    expect(response.parsed_body.css("template a[rel=nofollow]")).to be_empty
   end
 
   it "says how far apart a price leaves the averages without a cross", :aggregate_failures do
@@ -101,6 +110,7 @@ RSpec.describe "The golden cross page at the current prices" do
 
   it "dates the cross once the session is over", :aggregate_failures do
     seed(101)
+    sign_in create(:user)
     quote(89.9, opens_at: Time.utc(2026, 12, 23, 14, 30), closes_at: Time.utc(2026, 12, 23, 16))
 
     expect(crosses.sole).to start_with("Death cross on Dec 23, 2026: at that session's last price, the 50-day average fell below")

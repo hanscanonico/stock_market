@@ -1,0 +1,16 @@
+<% asset = @cross_email.asset %>
+<%= t(".happened.#{@cross_email.cross}", index: asset.name_in_text.upcase_first, date: l(@cross.date, format: :session)) %>
+
+<%= t(".past.#{@cross_email.cross}") %>
+<% @outcomes.each do |kind, outcomes| %>
+- <%= cross_outcomes_line(kind, outcomes) %>
+<% end %>
+<%= t(".legend_text") %>
+
+<%= t(".page", index: asset.processed_name) %><%= t("arena.colon") %><%= average_crosses_url %>
+
+<%= t(".deleted") %>
+<%= t(".again") %><%= t("arena.colon") %><%= @renewal_url %>
+<%= t(".again_note.#{@cross_email.cross}") %>
+
+<%= t(".account") %> <%= new_user_registration_url(utm_source: CrossEmail::SIGNUP_SOURCE, utm_medium: "email") %>

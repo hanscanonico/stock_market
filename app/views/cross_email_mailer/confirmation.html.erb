@@ -1,0 +1,7 @@
+<p><%= t(".asked.#{@cross_email.cross}", index: @cross_email.asset.name_in_text) %></p>
+
+<p style="margin-top: 24px;"><strong><%= link_to t(".confirm"), @confirm_url %></strong></p>
+
+<p style="margin-top: 24px;"><%= t(".promise") %></p>
+<p style="color: #5A5752; font-size: 14px;"><%= t(".ignore") %></p>
+<p style="margin-top: 24px; font-size: 14px;"><%= link_to t("cross_email_mailer.delete"), @delete_url %></p>

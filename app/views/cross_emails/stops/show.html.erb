@@ -1,0 +1,12 @@
+<% set_seo(title: t("cross_emails.stops.title"), description: t("cross_emails.stops.title"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <% if cross_email %>
+    <h1><%= t("cross_emails.stops.question.#{cross_email.cross}", index: cross_email.asset.name_in_text) %></h1>
+    <p class="mb-4"><%= t("cross_emails.stops.what") %></p>
+    <%= button_to t("cross_emails.stops.stop"), cross_email_stop_path(token: params[:token]), class: "btn btn-primary" %>
+  <% else %>
+    <h1><%= t("cross_emails.stops.done") %></h1>
+    <p><%= t("cross_emails.stops.nothing") %></p>
+  <% end %>
+</div>

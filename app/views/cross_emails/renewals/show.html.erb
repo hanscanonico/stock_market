@@ -1,0 +1,11 @@
+<% set_seo(title: t("cross_emails.renewals.title"), description: t("cross_emails.renewals.title"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <% if renewal&.asset %>
+    <h1><%= t("cross_emails.renewals.title") %></h1>
+    <p class="mb-4"><%= t("cross_emails.renewals.question", index: renewal.asset.name_in_text) %></p>
+    <%= button_to t("cross_emails.confirmations.confirm"), cross_email_renewal_path(token: params[:token]), class: "btn btn-primary" %>
+  <% else %>
+    <%= render "cross_emails/expired" %>
+  <% end %>
+</div>

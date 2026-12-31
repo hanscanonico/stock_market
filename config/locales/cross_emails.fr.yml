@@ -1,0 +1,91 @@
+fr:
+  cross_emails:
+    form:
+      lead:
+        golden: "Recevoir un seul e-mail, le matin qui suit le prochain golden cross sur %{index}. Un e-mail, puis nous effaçons votre adresse, ou au bout d'un an si aucun croisement n'arrive. Sans compte."
+        death: "Recevoir un seul e-mail, le matin qui suit le prochain death cross sur %{index}. Un e-mail, puis nous effaçons votre adresse, ou au bout d'un an si aucun croisement n'arrive. Sans compte."
+        any: "Recevoir un seul e-mail, le matin qui suit le prochain golden cross ou death cross sur l'indice de votre choix. Un e-mail, puis nous effaçons votre adresse, ou au bout d'un an si aucun croisement n'arrive. Sans compte."
+      index: "Indice"
+      submit: "Me prévenir"
+    sent:
+      title: "Consultez votre boîte de réception"
+      text: "Si cette adresse peut recevoir des e-mails, un message est en route. Cliquez sur son lien pour confirmer."
+      nothing_else: "Nous n'envoyons rien d'autre avant votre confirmation. Une adresse non confirmée est effacée au bout de %{hours} heures."
+    back: "Retour aux golden cross et death cross"
+    busy: "Nous avons envoyé tous les e-mails possibles aujourd'hui. Réessayez demain."
+    invalid: "Saisissez une adresse e-mail valide."
+    expired:
+      title: "Ce lien a expiré"
+      text: "Plus rien ne l'attend. Vous pouvez laisser à nouveau votre adresse sur la page des croisements."
+    confirmations:
+      title: "Confirmez votre adresse"
+      question:
+        golden: "Envoyer un seul e-mail à cette adresse, le matin qui suit le prochain golden cross sur %{index} ?"
+        death: "Envoyer un seul e-mail à cette adresse, le matin qui suit le prochain death cross sur %{index} ?"
+      confirm: "Oui, prévenez-moi"
+      done: "C'est confirmé"
+      promise:
+        golden: "Nous enverrons un seul e-mail le matin qui suit le prochain golden cross sur %{index}, puis nous effacerons votre adresse. S'il n'arrive pas d'ici un an, nous l'effacerons à ce moment-là."
+        death: "Nous enverrons un seul e-mail le matin qui suit le prochain death cross sur %{index}, puis nous effacerons votre adresse. S'il n'arrive pas d'ici un an, nous l'effacerons à ce moment-là."
+      stop: "Vous avez changé d'avis ? Effacer mon adresse maintenant"
+    stops:
+      title: "Effacer mon adresse"
+      question:
+        golden: "Annuler l'e-mail du prochain golden cross sur %{index} ?"
+        death: "Annuler l'e-mail du prochain death cross sur %{index} ?"
+      what: "Nous effaçons votre adresse tout de suite et n'envoyons plus rien."
+      stop: "Effacer mon adresse"
+      done: "C'est fait"
+      nothing: "Plus rien ne sera envoyé à cette adresse, et nous n'en gardons rien."
+    renewals:
+      title: "Un e-mail au prochain croisement"
+      question: "Envoyer encore un e-mail à cette adresse, le matin qui suit le prochain golden cross ou death cross sur %{index} ? Comme la première fois : un e-mail, puis nous effaçons votre adresse."
+  cross_email_mailer:
+    delete: "Effacer mon adresse maintenant"
+    confirmation:
+      subject:
+        golden: "Confirmez : un e-mail au prochain golden cross (%{index})"
+        death: "Confirmez : un e-mail au prochain death cross (%{index})"
+      asked:
+        golden: "Vous avez demandé un seul e-mail, le matin qui suit le prochain golden cross sur %{index}."
+        death: "Vous avez demandé un seul e-mail, le matin qui suit le prochain death cross sur %{index}."
+      confirm: "Confirmer mon adresse"
+      promise: "Une fois cet e-mail parti, nous effaçons votre adresse. Si aucun croisement n'arrive d'ici un an, nous l'effaçons à ce moment-là. Nous n'envoyons rien d'autre."
+      ignore: "Vous n'avez rien demandé ? Ignorez cet e-mail : rien ne sera envoyé, et l'adresse sera effacée d'ici deux jours."
+    cross:
+      subject:
+        golden: "%{index} : golden cross"
+        death: "%{index} : death cross"
+      happened:
+        golden: "%{index} a fait un golden cross à la clôture du %{date} : sa moyenne à 50 jours est passée au-dessus de sa moyenne à 200 jours."
+        death: "%{index} a fait un death cross à la clôture du %{date} : sa moyenne à 50 jours est passée sous sa moyenne à 200 jours."
+      past:
+        golden: "Ce qui a suivi les golden cross passés, à côté de n'importe quel jour :"
+        death: "Ce qui a suivi les death cross passés, à côté de n'importe quel jour :"
+      legend: "La variation médiane, et en dessous la part des cas où l'indice était plus haut. Les croisements sont peu nombreux : ces chiffres décrivent le passé, pas les chances cette fois-ci."
+      legend_text: "La variation médiane, et entre parenthèses la part des cas où l'indice était plus haut. Les croisements sont peu nombreux : ces chiffres décrivent le passé, pas les chances cette fois-ci."
+      page: "Tous les croisements du %{index} et ce qui a suivi"
+      deleted: "C'était le seul e-mail demandé : nous avons effacé votre adresse."
+      again: "Prévenez-moi aussi du suivant"
+      again_note:
+        golden: "Un e-mail au prochain death cross, si vous cliquez. Sans clic, plus rien n'arrive."
+        death: "Un e-mail au prochain golden cross, si vous cliquez. Sans clic, plus rien n'arrive."
+      account: "Un compte gratuit vous écrit quand les conditions de votre choix se produisent, sur n'importe quelle action, indice ou devise :"
+      sign_up: "créer un compte"
+  admin:
+    shared:
+      tabs:
+        cross_emails: "E-mails des croisements"
+    cross_emails:
+      index:
+        title: "Administration - E-mails au prochain croisement"
+        waiting: "Confirmées, en attente"
+        unconfirmed: "Pas encore confirmées"
+        accounts: "Comptes créés depuis l'e-mail"
+        empty: "Personne n'a laissé d'adresse sur cette période."
+        events:
+          requested: "Demandes"
+          confirmed: "Confirmations"
+          stopped: "Effacées sur demande"
+          sent: "E-mails envoyés"
+          renewed: "Nouvelles demandes"

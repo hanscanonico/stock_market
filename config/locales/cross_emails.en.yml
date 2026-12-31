@@ -1,0 +1,91 @@
+en:
+  cross_emails:
+    form:
+      lead:
+        golden: "Email me once, the morning after the next golden cross on %{index}. One email, then we delete your address, or after a year if no cross comes. No account needed."
+        death: "Email me once, the morning after the next death cross on %{index}. One email, then we delete your address, or after a year if no cross comes. No account needed."
+        any: "Email me once, the morning after the next golden or death cross on the index you pick. One email, then we delete your address, or after a year if no cross comes. No account needed."
+      index: "Index"
+      submit: "Email me"
+    sent:
+      title: "Check your inbox"
+      text: "If this address can receive email, a message is on its way. Click the link in it to confirm."
+      nothing_else: "We send nothing else before you confirm. An address that isn't confirmed is deleted after %{hours} hours."
+    back: "Back to the golden and death crosses"
+    busy: "We have sent all the emails we can today. Please try again tomorrow."
+    invalid: "Please enter a valid email address."
+    expired:
+      title: "This link has expired"
+      text: "Nothing waits for it any more. You can leave your address again on the page of the crosses."
+    confirmations:
+      title: "Confirm your address"
+      question:
+        golden: "Send one email to this address, the morning after the next golden cross on %{index}?"
+        death: "Send one email to this address, the morning after the next death cross on %{index}?"
+      confirm: "Yes, email me"
+      done: "Confirmed"
+      promise:
+        golden: "We'll send one email the morning after the next golden cross on %{index}, then delete your address. If none comes within a year, we delete it then."
+        death: "We'll send one email the morning after the next death cross on %{index}, then delete your address. If none comes within a year, we delete it then."
+      stop: "Changed your mind? Delete my address now"
+    stops:
+      title: "Delete my address"
+      question:
+        golden: "Cancel the email at the next golden cross on %{index}?"
+        death: "Cancel the email at the next death cross on %{index}?"
+      what: "We delete your address right away and send nothing more."
+      stop: "Delete my address"
+      done: "Done"
+      nothing: "Nothing more will be sent to this address, and we keep nothing of it."
+    renewals:
+      title: "One email at the next cross"
+      question: "Send one more email to this address, the morning after the next golden or death cross on %{index}? As before: one email, then we delete your address."
+  cross_email_mailer:
+    delete: "Delete my address now"
+    confirmation:
+      subject:
+        golden: "Confirm: one email at the next golden cross (%{index})"
+        death: "Confirm: one email at the next death cross (%{index})"
+      asked:
+        golden: "You asked for one email, the morning after the next golden cross on %{index}."
+        death: "You asked for one email, the morning after the next death cross on %{index}."
+      confirm: "Confirm my address"
+      promise: "Once that email has gone, we delete your address. If no cross comes within a year, we delete it then. We send nothing else."
+      ignore: "Didn't ask? Ignore this email: nothing will be sent, and the address is deleted within two days."
+    cross:
+      subject:
+        golden: "%{index}: golden cross"
+        death: "%{index}: death cross"
+      happened:
+        golden: "%{index} made a golden cross at the close of %{date}: its 50-day average rose above its 200-day average."
+        death: "%{index} made a death cross at the close of %{date}: its 50-day average fell below its 200-day average."
+      past:
+        golden: "What followed the past golden crosses, next to any day:"
+        death: "What followed the past death crosses, next to any day:"
+      legend: "The median change, and below it how often the index was higher. There are few crosses: these figures describe the past, not the odds this time."
+      legend_text: "The median change, and in brackets how often the index was higher. There are few crosses: these figures describe the past, not the odds this time."
+      page: "Every cross of the %{index} and what followed"
+      deleted: "This was the one email you asked for: we have deleted your address."
+      again: "Tell me about the next one too"
+      again_note:
+        golden: "One email at the next death cross, once you click. Without a click, nothing more comes."
+        death: "One email at the next golden cross, once you click. Without a click, nothing more comes."
+      account: "A free account emails you when the conditions you choose happen, on any stock, index or currency:"
+      sign_up: "create an account"
+  admin:
+    shared:
+      tabs:
+        cross_emails: "Cross emails"
+    cross_emails:
+      index:
+        title: "Admin Panel - Emails at the next cross"
+        waiting: "Confirmed and waiting"
+        unconfirmed: "Not confirmed yet"
+        accounts: "Accounts created from the email"
+        empty: "Nobody has left an address in this period."
+        events:
+          requested: "Asked"
+          confirmed: "Confirmed"
+          stopped: "Deleted on request"
+          sent: "Emailed"
+          renewed: "Asked again"

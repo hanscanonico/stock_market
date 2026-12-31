@@ -1,0 +1,13 @@
+<% set_seo(title: t("cross_emails.confirmations.title"), description: t("cross_emails.confirmations.title"), noindex: true) %>
+
+<div class="container-narrow mt-6">
+  <% if cross_email&.confirmed_at %>
+    <%= render "cross_emails/waiting", cross_email: cross_email %>
+  <% elsif cross_email %>
+    <h1><%= t("cross_emails.confirmations.title") %></h1>
+    <p class="mb-4"><%= t("cross_emails.confirmations.question.#{cross_email.cross}", index: cross_email.asset.name_in_text) %></p>
+    <%= button_to t("cross_emails.confirmations.confirm"), cross_email_confirmation_path(token: params[:token]), class: "btn btn-primary" %>
+  <% else %>
+    <%= render "cross_emails/expired" %>
+  <% end %>
+</div>

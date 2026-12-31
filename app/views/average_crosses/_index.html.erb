@@ -1,5 +1,6 @@
 <%= section_title index.name, instrument_path(index.symbol) %>
 <%= render "live_quotes/index_study", page: @page, index: index, now: @now %>
+<%= render "cross_emails/form", symbols: [index.symbol], cross: index.awaited_cross unless user_signed_in? %>
 <p class="mt-2"><%= cross_state_text(index) %></p>
 <ul class="mt-2">
   <% cross_summary_texts(index).each do |text| %>

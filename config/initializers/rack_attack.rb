@@ -16,6 +16,14 @@ module Rack
       def reads?(page) = (get? || head?) && page_path == page
 
       def posts_to?(page) = post? && page_path == page
+
+      # One IPv6 subscriber holds a whole /64, and can change address within it at will.
+      def network
+        address = IPAddr.new(ip)
+        address.ipv6? ? address.mask(64).to_s : ip
+      rescue IPAddr::InvalidAddressError
+        ip
+      end
     end
 
     throttle("logins/ip", limit: 20, period: 1.minute) do |req|
@@ -32,6 +40,11 @@ module Rack
 
     throttle("account_emails/ip", limit: 5, period: 1.minute) do |req|
       req.ip if %w[/users/password /users/confirmation /users/unlock].any? { |page| req.posts_to?(page) }
+    end
+
+    # Each one can email an address without an account (ADR 0047).
+    throttle("cross_emails/ip", limit: 5, period: 1.hour) do |req|
+      req.network if req.posts_to?("/cross-emails")
     end
 
     # Each one is kept for months.

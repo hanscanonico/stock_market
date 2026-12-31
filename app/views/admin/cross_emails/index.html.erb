@@ -1,0 +1,50 @@
+<% content_for :title, t("admin.cross_emails.index.title") %>
+<div class="admin-panel container-wide">
+  <div class="admin-header">
+    <h1><%= t("admin.consent_choices.index.heading") %></h1>
+  </div>
+  <%= render "admin/shared/admin_tabs" %>
+
+  <section class="grid grid-3 gap-4 mt-4">
+    <div class="card">
+      <div class="text-sm text-muted"><%= t("admin.cross_emails.index.waiting") %></div>
+      <div class="text-3xl font-bold" data-cross-emails="waiting"><%= @page.waiting_total %></div>
+      <div class="text-xs text-muted"><%= @page.waiting_detail %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted"><%= t("admin.cross_emails.index.unconfirmed") %></div>
+      <div class="text-3xl font-bold" data-cross-emails="unconfirmed"><%= @page.unconfirmed %></div>
+    </div>
+    <div class="card">
+      <div class="text-sm text-muted"><%= t("admin.cross_emails.index.accounts") %></div>
+      <div class="text-3xl font-bold" data-cross-emails="accounts"><%= @page.accounts %></div>
+    </div>
+  </section>
+
+  <h2 class="mt-6"><%= t("admin.consent_choices.index.daily_heading", count: @page.daily_window_days) %></h2>
+  <div class="admin-stocks-table">
+    <table>
+      <thead>
+        <tr>
+          <th><%= t("admin.consent_choices.index.day") %></th>
+          <% @page.events.each do |event| %>
+            <th><%= t("admin.cross_emails.index.events.#{event}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% @page.daily.each do |day, counts| %>
+          <tr>
+            <td><%= day.iso8601 %></td>
+            <% @page.events.each do |event| %>
+              <td><%= counts[event] %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    <% if @page.daily.empty? %>
+      <div class="empty-state text-center"><%= t("admin.cross_emails.index.empty") %></div>
+    <% end %>
+  </div>
+</div>

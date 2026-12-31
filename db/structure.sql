@@ -1006,6 +1006,108 @@ ALTER SEQUENCE public.consent_tallies_id_seq OWNED BY public.consent_tallies.id;
 
 
 --
+-- Name: cross_email_mailboxes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.cross_email_mailboxes (
+    id bigint NOT NULL,
+    digest character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: cross_email_mailboxes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.cross_email_mailboxes_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: cross_email_mailboxes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.cross_email_mailboxes_id_seq OWNED BY public.cross_email_mailboxes.id;
+
+
+--
+-- Name: cross_email_tallies; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.cross_email_tallies (
+    id bigint NOT NULL,
+    day date NOT NULL,
+    event character varying NOT NULL,
+    count integer DEFAULT 0 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: cross_email_tallies_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.cross_email_tallies_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: cross_email_tallies_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.cross_email_tallies_id_seq OWNED BY public.cross_email_tallies.id;
+
+
+--
+-- Name: cross_emails; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.cross_emails (
+    id bigint NOT NULL,
+    email character varying NOT NULL,
+    asset_id bigint NOT NULL,
+    golden boolean DEFAULT false NOT NULL,
+    after_date date NOT NULL,
+    locale character varying NOT NULL,
+    confirmed_at timestamp(6) without time zone,
+    renewal_token text,
+    refusals integer DEFAULT 0 NOT NULL,
+    first_refused_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: cross_emails_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.cross_emails_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: cross_emails_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.cross_emails_id_seq OWNED BY public.cross_emails.id;
+
+
+--
 -- Name: cryptos; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2099,6 +2201,27 @@ ALTER TABLE ONLY public.consent_tallies ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: cross_email_mailboxes id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cross_email_mailboxes ALTER COLUMN id SET DEFAULT nextval('public.cross_email_mailboxes_id_seq'::regclass);
+
+
+--
+-- Name: cross_email_tallies id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cross_email_tallies ALTER COLUMN id SET DEFAULT nextval('public.cross_email_tallies_id_seq'::regclass);
+
+
+--
+-- Name: cross_emails id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cross_emails ALTER COLUMN id SET DEFAULT nextval('public.cross_emails_id_seq'::regclass);
+
+
+--
 -- Name: cryptos id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2479,6 +2602,30 @@ ALTER TABLE ONLY public.commodities
 
 ALTER TABLE ONLY public.consent_tallies
     ADD CONSTRAINT consent_tallies_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: cross_email_mailboxes cross_email_mailboxes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cross_email_mailboxes
+    ADD CONSTRAINT cross_email_mailboxes_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: cross_email_tallies cross_email_tallies_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cross_email_tallies
+    ADD CONSTRAINT cross_email_tallies_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: cross_emails cross_emails_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cross_emails
+    ADD CONSTRAINT cross_emails_pkey PRIMARY KEY (id);
 
 
 --
@@ -3019,6 +3166,48 @@ CREATE UNIQUE INDEX index_consent_tallies_on_day_and_choice ON public.consent_ta
 
 
 --
+-- Name: index_cross_email_mailboxes_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_cross_email_mailboxes_on_created_at ON public.cross_email_mailboxes USING btree (created_at);
+
+
+--
+-- Name: index_cross_email_mailboxes_on_digest_and_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_cross_email_mailboxes_on_digest_and_created_at ON public.cross_email_mailboxes USING btree (digest, created_at);
+
+
+--
+-- Name: index_cross_email_tallies_on_day_and_event; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_cross_email_tallies_on_day_and_event ON public.cross_email_tallies USING btree (day, event);
+
+
+--
+-- Name: index_cross_emails_on_asset_id_and_confirmed_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_cross_emails_on_asset_id_and_confirmed_at ON public.cross_emails USING btree (asset_id, confirmed_at);
+
+
+--
+-- Name: index_cross_emails_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_cross_emails_on_created_at ON public.cross_emails USING btree (created_at);
+
+
+--
+-- Name: index_cross_emails_on_email_and_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_cross_emails_on_email_and_asset_id ON public.cross_emails USING btree (email, asset_id);
+
+
+--
 -- Name: index_flipper_features_on_key; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -3418,6 +3607,14 @@ ALTER TABLE ONLY public.arena_rounds
 
 
 --
+-- Name: cross_emails fk_rails_4f7ed1bea8; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.cross_emails
+    ADD CONSTRAINT fk_rails_4f7ed1bea8 FOREIGN KEY (asset_id) REFERENCES public.assets(id) ON DELETE CASCADE;
+
+
+--
 -- Name: asset_sync_attempts fk_rails_51327c7b91; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -3632,6 +3829,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231213719'),
 ('20261231200000'),
 ('20261231150000'),
 ('20261231090000'),
