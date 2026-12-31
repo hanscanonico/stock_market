@@ -3,12 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "The edge of a table wider than the page", :js do
+  let(:guide) { "/articles/index-funds-vs-etfs-vs-mutual-funds" }
   let(:table) { find(".article-table-wrap") }
 
   before do
     accept_cookie_consent
     emulate_width(390)
-    visit "/articles/index-funds-vs-etfs-vs-mutual-funds"
+    visit guide
+    widen(table, 150)
   end
 
   # Selenium reuses one browser across examples, so neither the viewport nor the paper must leak.
@@ -25,6 +27,10 @@ RSpec.describe "The edge of a table wider than the page", :js do
   end
 
   def have_whole_edge = match_style("mask-image" => "none")
+
+  def widen(table, hidden)
+    table.execute_script("this.firstElementChild.style.width = `${this.clientWidth + #{hidden}}px`")
+  end
 
   def scroll_to_share(share)
     table.execute_script("this.scrollLeft = (this.scrollWidth - this.clientWidth) * #{share}")
@@ -51,11 +57,11 @@ RSpec.describe "The edge of a table wider than the page", :js do
     table = find(".period-table-container")
     expect(table).to have_whole_edge
 
-    table.execute_script("this.firstElementChild.style.width = `${this.clientWidth + 1}px`")
+    widen(table, 1)
     expect(table.evaluate_script("this.scrollWidth - this.clientWidth")).to eq(1)
     expect(table).to have_whole_edge
 
-    table.execute_script("this.firstElementChild.style.width = `${this.clientWidth + 30}px`")
+    widen(table, 30)
     expect(table).to have_faded_edge
   end
 
@@ -67,10 +73,9 @@ RSpec.describe "The edge of a table wider than the page", :js do
   end
 
   context "with a link in its last column" do
+    let(:guide) { "/articles/asset-allocation-diversification" }
     let(:link) { find(".article-table-wrap a", text: "VTI", match: :first) }
     let(:table) { link.ancestor(".article-table-wrap") }
-
-    before { visit "/articles/asset-allocation-diversification" }
 
     it "doesn't fade while the link has the keyboard's focus", :aggregate_failures do
       expect(table).to have_faded_edge
