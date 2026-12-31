@@ -1912,6 +1912,9 @@ fr:
               agent_limit_reached:
                 one: "Votre plan fait tourner %{count} agent."
                 other: "Vous faites déjà tourner %{count} agents, le maximum pour un compte. Supprimez-en un pour faire de la place."
+              no_longer_quoted:
+                one: "%{symbols} n'est plus coté : un agent ne pourrait jamais le négocier. Choisissez un autre actif."
+                other: "%{symbols} ne sont plus cotés : un agent ne pourrait jamais les négocier. Choisissez d'autres actifs."
               public_needs_pro: "Les agents publics sont une fonctionnalité Pro. Rendez celui-ci privé."
               public_without_costs: "Un agent public doit payer des frais. Décochez « Sans frais de transaction » ou rendez-le privé."
             horizon:

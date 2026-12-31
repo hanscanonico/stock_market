@@ -1870,6 +1870,9 @@ en:
               agent_limit_reached:
                 one: "Your plan runs %{count} live agent."
                 other: "You already run %{count} agents, as many as an account can have. Delete one to make room."
+              no_longer_quoted:
+                one: "%{symbols} is no longer quoted, so an agent could never trade it. Choose another asset."
+                other: "%{symbols} are no longer quoted, so an agent could never trade them. Choose other assets."
               public_needs_pro: "Public agents are a Pro feature. Make this one private."
               public_without_costs: "A public agent has to pay trading costs. Untick \"No trading costs\" or make it private."
             horizon:

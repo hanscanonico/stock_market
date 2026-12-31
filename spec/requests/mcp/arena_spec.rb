@@ -4,6 +4,7 @@ require "rails_helper"
 
 RSpec.describe "The Alpha Arena through MCP" do
   include ActiveJob::TestHelper
+  include ActiveSupport::Testing::TimeHelpers
 
   let(:user) { create(:user) }
   let(:token) { token_of(user) }
@@ -52,6 +53,7 @@ RSpec.describe "The Alpha Arena through MCP" do
     let(:momentum) { { strategy: "momentum_5d", settings: { top_n: 2, lookback: 5 }, rounds: "week", from: "2025-03-03", to: "2025-03-28" } }
 
     before do
+      travel_to Time.utc(2025, 3, 31, 12)
       dates = (Date.new(2025, 1, 6)..Date.new(2025, 3, 28)).select(&:on_weekday?)
       3.times { |n| seed_asset_values(create(:stock, symbol: "S#{n}"), dates) { |_, index| { close: 100 + (index * (n + 1)) } } }
     end
@@ -156,6 +158,7 @@ RSpec.describe "The Alpha Arena through MCP" do
       created = ask("create_arena_agent", name: "Marché", strategy: "custom_rules", settings: oversold[:settings])
       backtest = ask("run_backtest", strategy: "market_baseline", settings: { top_n: 2 })
 
+      expect(created).to include("arena_agent" => "created")
       expect(backtest["does"]).to eq([I18n.t("arena.strategies.market_baseline", locale: :fr)])
       expect([created, backtest].to_json).not_to match(/&#?\w+;/)
     end

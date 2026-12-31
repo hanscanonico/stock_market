@@ -12,7 +12,8 @@ module Arena
 
     def call
       agent = build_agent
-      persist(agent)
+      gone = Asset.retired.where(symbol: agent.universe_symbols).order(:symbol).pluck(:symbol)
+      gone.any? ? refuse(agent, gone) : persist(agent)
 
       # Public agents join their cohort on the next Arena::DailyJob turn.
       Arena::OpenAgentRoundJob.perform_later(agent) if agent.persisted? && agent.continuous?
@@ -30,6 +31,12 @@ module Arena
         config: config,
         active: true
       )
+    end
+
+    # Not in Recipe, which a backtest shares: that one replays the days when they were quoted.
+    def refuse(agent, gone)
+      agent.validate
+      agent.errors.add(:base, :no_longer_quoted, symbols: gone.to_sentence, count: gone.size)
     end
 
     # Retries the slug race (two identical names both passing the uniqueness check); clearing the slug
