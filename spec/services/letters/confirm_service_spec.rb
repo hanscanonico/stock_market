@@ -14,6 +14,14 @@ RSpec.describe Letters::ConfirmService do
     expect(LetterTally.find_by(event: "confirmed").count).to eq(1)
   end
 
+  it "forgets the attempts to send the confirmation, which this click answers" do
+    letter = create(:letter, attempted_at: 1.hour.before(now), refusals: 1, first_refused_at: 1.hour.before(now))
+
+    described_class.call(letter, now: now)
+
+    expect(letter.reload).to have_attributes(attempted_at: nil, refusals: 0, first_refused_at: nil)
+  end
+
   it "changes nothing the second time" do
     letter = create(:letter, :confirmed)
 

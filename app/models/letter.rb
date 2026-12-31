@@ -13,6 +13,8 @@ class Letter < ApplicationRecord
   LINK_LIFE = REMINDER_EVERY + 1.month
   # How long a letter whose email may have gone without our knowing waits for the owner to look (ADR 0049).
   HELD_LIFE = 30.days
+  # Nothing tried yet for the email that comes next: what became of the one before says nothing of it.
+  UNTRIED = { attempted_at: nil, held_at: nil, refusals: 0, first_refused_at: nil }.freeze
 
   encrypts :body
   encrypts :email, deterministic: true
