@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "What happened next" do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:stock) { create(:stock, symbol: "NVDA", name: "NVIDIA Corporation") }
 
   def seed(asset, size = 300)
@@ -54,6 +56,26 @@ RSpec.describe "What happened next" do
       expect(rows.map(&:last)).to all(match(/\A[+\-−]?\d+\.\d%\s+\d+%\z/))
       expect(body.css("#market_event_summary thead th").map(&:text)).to eq(["Later", "After the cases", "Any day"])
       expect(body.at_css("#market_event_chance")).to be_nil
+    end
+
+    it "says where an asset stands today, and speaks of alerts, unless its prices have ended", :aggregate_failures do
+      travel_to Time.utc(2021, 2, 24, 23)
+      gone = create(:stock, symbol: "GONE")
+      allow(AssetTakeover).to receive(:closed).and_call_original
+      allow(AssetTakeover).to receive(:closed).with("GONE", on: Date.current).and_return(instance_double(AssetTakeover))
+      late = create(:stock, symbol: "LATE")
+      [[stock, 300], [gone, 300], [late, 270]].each do |asset, size|
+        seed(asset, size)
+        asset.refresh_price_cache!
+      end
+
+      shown = [stock, gone, late].map do |asset|
+        get "/what-happened-next/#{asset.symbol}/falls-3-percent-in-a-day"
+        expect(response.parsed_body.at_css("#market_event_cases")).to be_present
+        text = response.parsed_body.at_css("main").text
+        [text.include?("Where it stands today"), text.match?(/alert|Email me/i)]
+      end
+      expect(shown).to eq([[true, true], [false, false], [false, false]])
     end
 
     it "says that the move never happened, without a list", :aggregate_failures do

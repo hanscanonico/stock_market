@@ -8,8 +8,10 @@
     <%= render "answer", page: @page %>
     <% if @page.cases.any? %>
       <%= render "cases", page: @page %>
-      <h2 class="mt-6"><%= t("market_events.show.now.title") %></h2>
-      <p class="mt-2"><%= market_event_now(@page) %></p>
+      <% if @page.still_priced? %>
+        <h2 class="mt-6"><%= t("market_events.show.now.title") %></h2>
+        <p class="mt-2"><%= market_event_now(@page) %></p>
+      <% end %>
     <% end %>
     <%= market_event_alert(@page) %>
     <%= render "reading", page: @page %>
