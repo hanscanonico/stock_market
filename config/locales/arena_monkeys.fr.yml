@@ -23,7 +23,7 @@ fr:
       luck: "Avec %{count} agents, la chance seule en place au moins un devant 95\u00a0% des singes dans %{share} des manches."
       band: "La bande grise couvre les 90\u00a0% du milieu de 1\u00a0000 singes qui ont acheté cinq actifs au hasard le premier jour et les ont gardés, et la ligne pointillée est celui du milieu."
       claude: "Face à 1\u00a0000 singes qui achètent cinq actifs au hasard et les gardent, les manches des modèles Claude en ont devancé %{share} en moyenne\u00a0: %{verdict}."
-      average: "La colonne des singes est la moyenne, sur les mêmes manches, de la part des 1\u00a0000 portefeuilles tirés au hasard que chacune a devancés."
+      average: "La place face aux singes est la moyenne, sur les mêmes manches, de la part des 1\u00a0000 portefeuilles tirés au hasard que chacune a devancés."
       daily_costs: "Choisir à nouveau chaque jour lui a coûté %{fees} de frais de transaction depuis le %{date}, soit %{share} de son argent. Les 1\u00a0000 singes auxquels chaque résultat est comparé achètent une fois et gardent."
       lines:
         low: "Singes, ligne des 5\u00a0%"

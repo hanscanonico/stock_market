@@ -23,7 +23,7 @@ en:
       luck: "With %{count} agents, luck alone puts at least one of them ahead of 95% of the monkeys in %{share} of rounds."
       band: "The grey band holds the middle 90% of 1,000 monkeys that bought five assets at random on the first day and held them, and the dotted line is the one in the middle."
       claude: "Against 1,000 monkeys that buy five assets at random and hold them, the Claude models' rounds were ahead of %{share} of them on average: %{verdict}."
-      average: "The monkeys column is the average, over the same rounds, of the share of 1,000 random books that each one beat."
+      average: "The place against the monkeys is the average, over the same rounds, of the share of 1,000 random books that each one beat."
       daily_costs: "Picking again every day has cost it %{fees} in trading costs since %{date}, %{share} of its money. The 1,000 monkeys that each result is set against buy once and hold."
       lines:
         low: "Monkeys, 5% line"
