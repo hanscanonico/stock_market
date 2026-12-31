@@ -99,6 +99,20 @@ RSpec.describe "Asset options selects" do
       expect(response.parsed_body.pluck("text")).to eq(["ZZZ (Zoo Holdings)", "AAPL (Apple)", "Bitcoin (BTC)"])
       expect(response.parsed_body.last["value"]).to eq(crypto.id)
     end
+
+    it "has an address for each language, as browsers keep the names for an hour", :aggregate_failures do
+      create(:commodity, symbol: "GC=F", name: "Gold")
+
+      addresses = { "en" => "Gold (GC=F)", "fr" => "Or (GC=F)" }.map do |language, name|
+        post switch_locale_path(locale: language)
+        get new_indicator_alert_path
+        address = response.parsed_body.at_css("[data-tom-select-options-url-value]")["data-tom-select-options-url-value"]
+        get address
+        expect(response.parsed_body.pluck("text")).to include(name)
+        address
+      end
+      expect(addresses.uniq.size).to eq(2)
+    end
   end
 
   it "leaves out of the simulator's list what nobody can buy, and lists the most traded first" do
