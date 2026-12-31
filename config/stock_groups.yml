@@ -11,7 +11,7 @@ groups:
                     INCY, ONC, VTRS, ZTS]
   aerospace-and-defense: [BA, LMT, RTX, GE, NOC, GD, LHX, HWM, TDG, HII, HONA, TXT]
   space: [SPCX, RKLB, ASTS, PL, ECHO, VSAT]
-  cybersecurity: [CRWD, PANW, FTNT, NET, ZS, OKTA, S, CHKP, GEN, VRNS, NTSK]
+  cybersecurity: [CRWD, PANW, FTNT, NET, ZS, OKTA, S, CHKP, GEN, NTSK]
   crypto: [COIN, MSTR, CRCL, MARA, RIOT, BMNR, IREN, CIFR, WULF, HUT]
   gold-and-silver-miners: [NEM, AEM, B, WPM, HL, CDE]
   airlines-and-cruise-lines: [DAL, UAL, AAL, LUV, ALK, CCL, RCL, NCLH]
