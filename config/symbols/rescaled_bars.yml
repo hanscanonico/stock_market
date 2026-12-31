@@ -1,0 +1,107 @@
+# Bars the source keeps on a wrong scale, multiplied by `factor` while it still gives the move `jump` into `jump_on`
+# (ADR 0009). After adding a row here, rescale the stored bars in a migration.
+---
+# The Fortive spin-off counted twice, as a 1.319 split and as a 24.56 dividend. The 8937 leaves Danaher 76.2705%
+# of the value: factor = 0.762705 x 1.319 / (1 - 24.56 / 68.7712).
+DHR:
+  - through: 2016-07-01
+    factor: 1.564861
+    jump_on: 2016-07-05
+    jump: 1.612184
+    source: https://filecache.investorroom.com/mr5ir_danaher/330/Tax%20Basis%20Memo%20and%20Form%208937.pdf
+# The Care Capital Properties spin-off recorded as a 8757:10000 split, upside down. The 8937 leaves Ventas 87.05%
+# of the value: factor = 0.8705 x 0.8757.
+VTR:
+  - through: 2015-08-17
+    factor: 0.762297
+    jump_on: 2015-08-18
+    jump: 0.764258
+    source: https://s203.q4cdn.com/581756553/files/doc_downloads/Form8937/Form-8937-Ventas-Inc-2015-Tax-Free-Spin-Off-of-Care-Capital-Properties.pdf
+# The 2.793-for-one merger into Equity Residential (now VMRK) divided AvalonBay's last four weeks by 2.793.
+AVB:
+  - from: 2026-07-17
+    through: 2026-08-14
+    factor: 2.793
+    volume_factor: 0.358038
+    jump_on: 2026-07-17
+    jump: 0.359325
+    source: https://www.sec.gov/Archives/edgar/data/915912/000110465926097833/tm2623381d1_8k.htm
+# One Canal+, one Havas and one Louis Hachette share per Vivendi share from 2024-12-16, never recorded. Vivendi
+# kept 2.608 of the 8.57911956 the four closed at that day: factor = 2.608 / 8.57911956.
+VIV.PA:
+  - through: 2024-12-06
+    factor: 0.303994
+    jump_on: 2024-12-16
+    jump: 0.297991
+    source: https://www.vivendi.com/wp-content/uploads/2024/12/PR241216-Information-regarding-the-listings-of-Canal-Havas-and-Louis-Hachette-Group-.pdf and https://www.eurex.com/ex-en/trade/production-newsboard/XEUR-Adjustment-result-Vivendi-SE-Spin-off-adjustment-4229584
+# The Axcelis distribution counted twice, as a 10000:8677 split (Eaton kept 86.77% of the basis) and as a 2.616
+# dividend: factor = 1 / (1 - 2.616 / 16.31).
+ETN:
+  - through: 2000-12-29
+    factor: 1.191033
+    jump_on: 2001-01-02
+    jump: 1.228865
+    source: https://investor.axcelis.com/shareholder-services/investor-faqs
+# The Hospira spin-off counted twice, as a 10000:9356 split (Abbott kept 93.555% of the basis at the opening
+# prices) and as a 1.36551 dividend: factor = 1 / (1 - 1.36551 / 19.7606).
+ABT:
+  - through: 2004-04-30
+    factor: 1.074232
+    jump_on: 2004-05-03
+    jump: 1.103843
+    source: http://media.corporate-ir.net/media_files/irol/17/175550/reports/taxbasisletter.pdf
+# Each share became 0.6996 share and 33.03 in cash, which the source counts per new share instead of per old one:
+# factor = (1 - 33.03 / 0.6996 / 184.9485) / (1 - 33.03 / 184.9485).
+RIG:
+  - through: 2007-11-26
+    factor: 0.906643
+    jump_on: 2007-11-27
+    jump: 0.89357
+    source: https://www.sec.gov/Archives/edgar/data/1083269/000110465907086420/a07-30340_18k.htm
+# The 4.06 in cash was paid per share before the 1-for-2 reverse split, the source counts it per share after:
+# factor = (1 - 2 x 4.06 / 23.68) / (1 - 4.06 / 23.68).
+TMUS:
+  - through: 2013-04-30
+    factor: 0.793068
+    jump_on: 2013-05-01
+    jump: 0.841998
+    source: https://www.sec.gov/Archives/edgar/data/0001283699/000119312513193449/d527693dex991.htm
+# The 9.18 repaid per share alongside the 77-for-100 consolidation is missing: factor = 1 - 9.18 / 0.77 / 57.9221.
+ASML.AS:
+  - through: 2012-11-23
+    factor: 0.79417
+    jump_on: 2012-11-26
+    jump: 0.792012
+    source: https://www.sec.gov/Archives/edgar/data/0000937966/000119312512470856/d439738dex991.htm
+# Accor paid nothing early in 2004, yet the source rescales every earlier bar by 0.4258 that day: undone.
+AC.PA:
+  - through: 2004-01-21
+    factor: 2.348428
+    jump_on: 2004-01-22
+    jump: 2.335123
+    source: https://www.bnains.org/archives/communiques/Accor/20040408_Document_de_reference_2003_Accor.pdf
+# One Covidien and one Tyco Electronics share per four Tyco shares, then one new Tyco share for four. The source
+# counts the 10.691554 per old share against the new ones; Tyco kept 39.02%: factor = 0.3902 / (1 - 10.691554 / 70.354).
+JCI:
+  - through: 2007-06-29
+    factor: 0.460124
+    jump_on: 2007-07-02
+    jump: 0.465539
+    source: https://www.sec.gov/Archives/edgar/data/833444/000110465907052190/a07-17393_3ex99d1.htm
+# One new Expedia share for two, then one TripAdvisor share per new one. The source counts the 15.125 per old share
+# against the new ones; Expedia kept 49.15%: factor = 0.4915 / (1 - 15.125 / 57.1).
+EXPE:
+  - through: 2011-12-20
+    factor: 0.668604
+    jump_on: 2011-12-21
+    jump: 0.664442
+    source: https://s202.q4cdn.com/757635260/files/doc_downloads/u.s.irc_section/TripAdvisor-Spin-Off.pdf
+# The 84.375p special dividend went ex on 2017-05-22 with the 11-for-12 consolidation; the source dates it three
+# sessions early: factor = 0.52568 / 0.567304, the source's scale before the payout over the one after it.
+NGG:
+  - from: 2017-05-17
+    through: 2017-05-19
+    factor: 0.926628
+    jump_on: 2017-05-17
+    jump: 1.088271
+    source: https://www.sec.gov/Archives/edgar/data/0001004315/000130901417000323/exhibit1.htm

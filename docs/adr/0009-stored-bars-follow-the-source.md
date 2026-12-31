@@ -63,12 +63,31 @@ ticker: `SB` "Sugar" was Safe Bulkers, `CL` "Crude Oil" was Colgate-Palmolive.
   those rules guard other write paths), one-day moves over 50% with no split, moves
   over 10% on a stock or fund day with one price and no volume, and gaps over 31
   days, among bars stored in the last day and dated in the last 10 days, and on
-  configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`).
+  configured symbols with no bar for 10 days (`Asset::STALE_AFTER_DAYS`). Since STO-134 it also alerts on moves
+  over 8% on a split of an uneven ratio (a spin-off or a merger) or on a payout over 8% of the price, split or
+  not, where the source's adjustments go wrong: replayed on the stored bars since 2015, a handful of days in
+  twelve years. A bar counts as new when it is written or rewritten with other values, as when the source records
+  a split a day late.
   History already stored is audited with the read-only queries in STO-98.
 - **Misfiled bars** (added 2026-12-21). The source sometimes files another instrument's bars under a
   symbol, such as an older coin with the same ticker. `config/symbols/misfiled_bars.yml` lists those days and the
   sync never stores them. A holding carried across one of these jumps gained up to a million times its value in
-  an Arena backtest.
+  an Arena backtest. A symbol can list several ranges.
+- **Rescaled bars** (added 2026-12-31, STO-134). The source can also keep a whole stretch of a share's history on a
+  wrong scale, so that a year shows a gain nobody made (Danaher +73% in 2016, about +11% with the Fortive spin-off
+  counted once). It counts a spin-off twice, as a split and as a dividend, turns a split ratio upside down, applies
+  a cash payment to the shares after a reverse split instead of before, or leaves out a payout or a split in
+  several. Where stored bars stop following the source, `config/symbols/rescaled_bars.yml` multiplies the prices
+  (and volumes) of a range by a factor taken from a primary document: the company's Form 8937 for a US spin-off,
+  the exchange ratio of a merger, the amount and ratio in a press release. Every entry cites it. The sync applies
+  the factor in every mode, nightly and in `data:refresh_history`, while the source still gives the move the
+  entry corrects (`jump` into `jump_on`, a ratio between two closes that later dividends don't change). Once the
+  source mends its bars that move is gone and the entry stops applying, so nothing is rescaled twice. Bars on a
+  scale nothing published confirms go in `misfiled_bars.yml` instead. `checked_jumps.yml` keeps the verdict on
+  each day checked: corrected, real with its document, or open with what is missing. A migration applies new entries to the
+  stored bars. Arena holdings are restated from the close of their purchase day (ADR 0024), so a rescale of
+  earlier bars moves no open position; finished rounds and recorded trades keep their own prices; a backtest
+  replayed across a corrected day gives another result than before, which is the point.
 - **Successors.** `config/symbols/successors.yml` maps a symbol Yahoo stopped
   quoting to the one it quotes the same instrument under; old URLs redirect.
 

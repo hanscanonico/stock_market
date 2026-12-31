@@ -1,0 +1,108 @@
+# Big moves on a day of a split or payout, checked against primary documents (ADR 0009): corrected in
+# rescaled_bars.yml or misfiled_bars.yml, real as stored with the document that says so, or open with what is missing.
+---
+ABT:
+  2004-05-03: corrected
+AC.PA:
+  2004-01-22: corrected
+ACA.PA:
+  2008-05-27: { open: "1.066 paid on 15.43 and the close rose 1.8%: the payout's date and amount are unconfirmed" }
+ADI:
+  2000-03-16: { real: "https://www.sec.gov/Archives/edgar/data/0000006281/000095013500001363/0000950135-00-001363.txt" }
+AIG:
+  2009-07-01: { real: "https://www.crainsnewyork.com/article/20090701/FREE/907019975/aig-shares-fall-after-reverse-stock-split" }
+AJG:
+  2000-03-16: { real: "https://www.sec.gov/Archives/edgar/data/0000354190/000095013100003359/0000950131-00-003359.txt" }
+ARBK:
+  2025-12-12: { real: "https://www.sec.gov/Archives/edgar/data/1841675/000165495425013403/a6995i.htm" }
+ASML.AS:
+  2012-11-26: corrected
+AVB:
+  2026-07-17: corrected
+BHP:
+  2002-07-15: { open: "BHP Steel went out at 0.4 share per ADR, about 6% of the value, against a 19% payout here; only a secondary source gives the basis split" }
+BTI:
+  2000-03-15: { open: "0.3095 paid on 4.375, 7% of the price; not checked" }
+CNP:
+  2002-10-01: { open: "0.788603 Reliant Resources share per share went out on 2002-09-30; the basis split behind the 1000:843 ratio and 0.843 payout is unfound" }
+CRH:
+  2001-03-13: { open: "1.75 paid on 17.125 while the close barely moved; no source checked" }
+CS.PA:
+  2003-05-15: { open: &axa "AXA paid 0.34, 0.38, 0.61, 0.88 and 1.20 in 2003-2008 (axa.com), a third of the amounts here, before these dates, while the close stands still; the ex-dates are unfound" }
+  2004-05-17: { open: *axa }
+  2005-05-13: { open: *axa }
+  2006-05-15: { open: *axa }
+  2008-05-12: { open: *axa }
+DD:
+  2019-06-03: { open: "Corteva spin-off and 1-for-3 reverse split (8-K); the 8937's 74.13% is only seen in a snippet and still leaves +12%" }
+DHR:
+  2016-07-05: corrected
+EN.PA:
+  2005-01-07: { open: "The 5.00 went ex on 2005-01-07 (registration document) but the stored fall is on 01-06; the closes of 4 to 7 January are unfound" }
+ENGI.PA:
+  2008-11-24: { open: "0.80 paid on 31.63 and the close rose 6.1%; not checked" }
+EQIX:
+  2002-12-31: { real: "https://www.sec.gov/Archives/edgar/data/0001101239/000089843003002107/d10k.htm" }
+EQQQ.L:
+  2010-01-29: corrected
+ETN:
+  2001-01-02: corrected
+EXPE:
+  2011-12-21: corrected
+GLE.PA:
+  2000-04-25: { open: "6.20 per share before the 4-for-1 split of 2000-05-11 seems counted unsplit; only secondary sources give it" }
+GNRC:
+  2012-07-02: { open: "The 6.00 went ex that day (8-K), yet 24.06 to 20.77 implies +15% with it; the closes are unconfirmed" }
+HPQ:
+  2000-06-05: { real: "https://www.investor.agilent.com/faq/default.aspx" }
+HST:
+  2001-09-26: { real: "https://www.sec.gov/Archives/edgar/data/0001070750/000092838501502159/d10q.txt" }
+JCI:
+  2007-07-02: corrected
+KDP:
+  2018-07-10: { real: "https://news.keurigdrpepper.com/2018-06-26-Dr-Pepper-Snapple-Group-Sets-Record-Date-for-Special-Dividend-Contemplated-by-Keurig-Transaction-and-Provides-Estimated-Earnings-and-Profits" }
+KIM:
+  2009-04-02: { real: "https://www.sec.gov/Archives/edgar/data/0000879101/000115752309003205/a5952695ex99_1.htm" }
+LDOS:
+  2013-09-30: { open: "New SAIC spin-off and 1-for-4 reverse split (8-K); Leidos' 68.67% is only seen in a snippet and differs from the 405:1000 ratio" }
+MSTR:
+  2002-07-31: { real: "https://www.sec.gov/Archives/edgar/data/0001050446/000095016803000687/d10k.htm" }
+MT.AS:
+  2006-05-29: { open: "Arcelor paid 1.85 that day and Mittal Steel 0.125 later; 3.77 here matches neither" }
+NGG:
+  2017-05-17: corrected
+PBR:
+  2021-12-02: { open: &petrobras "The ex-date is right (6-K) but the dollar amount per ADR is unconfirmed, and the close barely fell" }
+  2022-08-12: { open: *petrobras }
+QXO:
+  2024-06-06: { real: "https://www.sec.gov/Archives/edgar/data/1236275/000121390024047779/ea0207079-8k_silversun.htm" }
+RIG:
+  2007-11-27: corrected
+SAF.PA:
+  2000-07-10: { open: "The 3-for-1 split is right, but newspaper tables give -7.1% that day; the stored 2000-07-07 bar looks wrong" }
+SB:
+  2008-11-19: { real: "https://www.sec.gov/Archives/edgar/data/1434754/000093041309003127/c57774_ex99-3.htm" }
+SNDK:
+  2026-11-20: { real: "https://kalkine.com/news/technology/why-sandisk-nasdaqsndk-sank-on-heavy-volume-on-its-first-day-after-an-8-for-1-split" }
+TMUS:
+  2013-05-01: corrected
+UDR:
+  2008-12-05: { real: "https://www.sec.gov/Archives/edgar/data/0000074208/000095013409003865/d66511e10vk.htm" }
+VIV.PA:
+  2005-05-04: { open: &vivendi "The source scales the closes before 2021-09-21 for the Universal Music distribution but not the payouts, so each is deducted about 2.6 times; Vivendi's split of the basis is unfound" }
+  2008-05-14: { open: *vivendi }
+  2009-05-12: { open: *vivendi }
+  2010-05-06: { open: *vivendi }
+  2011-05-05: { open: *vivendi }
+  2012-05-04: { open: *vivendi }
+  2013-05-14: { open: *vivendi }
+  2014-06-25: { open: *vivendi }
+  2015-06-25: { open: *vivendi }
+  2016-02-01: { open: *vivendi }
+  2016-04-26: { open: *vivendi }
+  2024-12-16: corrected
+VTR:
+  2015-08-18: corrected
+WULF:
+  2012-12-18: { open: "The 1.00 went ex that day (press release), yet 9.10 to 9.00 implies +10% with it; the closes are unconfirmed" }
+  2021-12-14: { real: "https://www.nasdaqtrader.com/TraderNews.aspx?id=ECA2021-279" }

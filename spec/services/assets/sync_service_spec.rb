@@ -173,6 +173,48 @@ RSpec.describe Assets::SyncService do
       end
     end
 
+    context "with bars the source keeps on a wrong scale" do
+      let(:symbol) { "DHR" }
+      let(:spin_off_days) { [Date.new(2016, 7, 1), Date.new(2016, 7, 5)] }
+
+      def source_rows(before_spin_off)
+        [price_row(Date.new(2016, 6, 30), close: 41.3246), price_row(spin_off_days.first, close: before_spin_off),
+         price_row(spin_off_days.last, close: 67.4936), price_row(Date.current - 3, close: 237.0)]
+      end
+
+      it "keeps them rescaled through a full refresh" do
+        store_bars(price_row(Date.current - 3, close: 237.0))
+        price_source.add_rows(symbol, source_rows(41.8647))
+
+        sync(history: :full)
+
+        expect(stored_bars.first(3)).to eq([[Date.new(2016, 6, 30), 64.6673], [spin_off_days.first, 65.5124],
+                                            [spin_off_days.last, 67.4936]])
+      end
+
+      it "takes them as given once the source has rescaled them itself" do
+        price_source.add_rows(symbol, source_rows(65.5))
+
+        sync(history: :full)
+
+        expect(stored_bars.first(2).map(&:last)).to eq([41.3246, 65.5])
+      end
+
+      it "re-reads rescaled bars without taking them for a revision" do
+        rescale = BarRescale.new(from: nil, through: Date.current - 6, factor: 2.to_d,
+                                 volume_factor: 1.to_d, jump_on: Date.current - 5, jump: 1.6.to_d)
+        stub_const("BarRescale::REGISTRY", { symbol => [rescale] })
+        store_bars(price_row(Date.current - 6, close: 100.0), price_row(Date.current - 5, close: 80.0))
+        price_source.add_rows(symbol, [price_row(Date.current - 6, close: 50.0), price_row(Date.current - 5, close: 80.0),
+                                       price_row(Date.current - 4, close: 81.0)])
+
+        sync
+
+        expect(price_source.requests.size).to eq(1)
+        expect(stored_bars.map(&:last)).to eq([100.0, 80.0, 81.0])
+      end
+    end
+
     it "takes the currency the source quotes it in" do
       store_price_on(Date.current - 3)
       price_source.add_rows(symbol, [price_row(Date.current - 2, currency: "USD")])
