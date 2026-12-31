@@ -14,6 +14,11 @@ module MarketEvents
 
     def self.assets = Asset.where.not(assetable_type: "Assets::InterestRate")
 
+    # As typed, or in capitals.
+    def self.find_asset(symbol)
+      assets.where(symbol: [symbol, symbol.upcase]).min_by { it.symbol == symbol ? 0 : 1 }
+    end
+
     def initialize(symbol:, event:)
       @symbol = symbol
       @event = MarketEvent.find(event)
@@ -23,7 +28,7 @@ module MarketEvents
     def asset
       return if symbol.blank?
 
-      @asset ||= self.class.assets.find_by(symbol: symbol.to_s) || self.class.assets.find_by(symbol: symbol.to_s.upcase)
+      @asset ||= self.class.find_asset(symbol.to_s)
     end
 
     # One asset that fails leaves the others to be worked out.

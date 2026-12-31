@@ -1,0 +1,19 @@
+<%# locals: (question:) %>
+<%= picker_library_preload_tag %>
+<%= form_with url: then_and_now_index_path(anchor: "then_and_now_result"), method: :get, class: "form-fields on-one-line mt-4" do %>
+  <div class="form-group fits-names">
+    <%= label_tag :symbol, t("then_and_now.own.asset"), class: "form-label" %>
+    <%= select_tag :symbol, market_event_asset_options(question.asset&.symbol || question.symbol),
+                   include_blank: t("market_events.form.choose"), required: true, class: "form-select",
+                   data: asset_picker_data %>
+  </div>
+  <div class="form-group">
+    <%= label_tag :start, t("then_and_now.own.start"), class: "form-label" %>
+    <%= date_field_tag :start, question.start, required: true, max: Date.current, class: "form-input" %>
+  </div>
+  <div class="form-group">
+    <%= label_tag :other, t("then_and_now.own.other"), class: "form-label" %>
+    <%= date_field_tag :other, question.other, required: true, max: Date.current, class: "form-input" %>
+  </div>
+  <%= submit_tag t("then_and_now.own.submit"), name: nil, class: "btn btn-primary" %>
+<% end %>

@@ -1,0 +1,88 @@
+<%# locals: (pair:) %>
+<% chart = pair.chart %>
+<% newer_name, older_name = %i[newer older].map { then_and_now_line_name(pair, it) } %>
+<p class="text-muted text-sm mt-1"><%= then_and_now_closes(pair) %></p>
+<p class="text-lg mt-4" id="then_and_now_headline"><%= then_and_now_headline(pair) %> <%= then_and_now_after(pair) %></p>
+
+<%= render layout: "shared/small_chart", locals: {
+      kind: "session-chart", title: nil, label: t("then_and_now.chart.label", newer: newer_name, older: older_name),
+      names: then_and_now_chart_names(chart), keys: [newer_name, older_name],
+      levels: chart_levels(chart) { then_and_now_level(it) }, readings: then_and_now_readings(pair, chart)
+    } do %>
+  <path class="session-chart-older" d="<%= chart.older_line %>" />
+  <% if chart.older_after %>
+    <path class="session-chart-after" d="<%= chart.older_after %>" />
+  <% end %>
+  <path class="session-chart-newer" d="<%= chart.newer_line %>" />
+<% end %>
+<p class="text-muted text-sm mt-2"><%= t("then_and_now.chart.axis") %></p>
+<% if chart.older_after %>
+  <p class="text-muted text-sm mt-1" id="then_and_now_after_note"><%= t("then_and_now.chart.after", date: l(pair.older_last_date, format: :long), today: l(pair.last_date, format: :long)) %></p>
+<% end %>
+
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("then_and_now.table.caption") %>">
+  <table class="period-table period-table-compact" id="then_and_now_table">
+    <caption class="visually-hidden"><%= t("then_and_now.table.caption") %></caption>
+    <thead>
+      <tr>
+        <th scope="col"><%= t("then_and_now.table.session") %></th>
+        <th scope="col"><%= newer_name %></th>
+        <th scope="col"><%= older_name %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% pair.rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= then_and_now_row_name(row) %></th>
+          <td class="<%= article_change_class(row.newer, precision: 0) %>"><%= article_percent(row.newer, precision: 0) if row.newer %></td>
+          <td class="<%= article_change_class(row.older, precision: 0) %>"><%= article_percent(row.older, precision: 0) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+
+<h2 class="mt-6"><%= t("then_and_now.likeness.title") %></h2>
+<% if pair.likeness %>
+  <p class="mt-2" id="then_and_now_likeness"><%= t("then_and_now.likeness.value", sessions: grouped_number(pair.compared, precision: 0), likeness: then_and_now_likeness(pair.likeness)) %></p>
+  <p class="mt-2"><%= then_and_now_size(pair) %></p>
+
+  <h2 class="mt-6"><%= t("then_and_now.months.title") %></h2>
+  <p class="mt-2" id="then_and_now_months"><%= then_and_now_months(pair) %></p>
+  <% if pair.months_state == :some %>
+    <% months = pair.months %>
+    <% if pair.enough_spells? %>
+      <p class="mt-2" id="then_and_now_year_later"><%= then_and_now_year_later(pair) %></p>
+    <% else %>
+      <p class="mt-2" id="then_and_now_year_later"><%= t("then_and_now.months.few", count: pair.followed_spells) %></p>
+    <% end %>
+    <% if pair.mostly_straight? %>
+      <p class="mt-2" id="then_and_now_straight"><%= t("then_and_now.months.straight", share: article_percent(months.straight_share, signed: false, precision: 0)) %></p>
+    <% end %>
+    <%= tag.details class: "mt-4", open: !pair.enough_spells? do %>
+      <summary><%= t("then_and_now.months.list") %></summary>
+      <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("then_and_now.months.list") %>">
+        <table class="period-table period-table-compact" id="then_and_now_spells">
+          <thead>
+            <tr>
+              <th scope="col"><%= t("then_and_now.months.spell") %></th>
+              <th scope="col"><%= t("then_and_now.months.months") %></th>
+              <th scope="col"><%= t("then_and_now.months.higher") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% months.spells.each do |spell| %>
+              <tr>
+                <th scope="row"><%= t("then_and_now.months.span", first: l(spell.first_date, format: "%b %Y"), last: l(spell.last_date, format: "%b %Y")) %></th>
+                <td><%= spell.months %></td>
+                <td><%= then_and_now_spell_after(spell) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  <% end %>
+<% else %>
+  <p class="mt-2" id="then_and_now_likeness"><%= then_and_now_without_likeness(pair) %></p>
+<% end %>

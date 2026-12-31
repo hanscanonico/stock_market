@@ -62,6 +62,17 @@ RSpec.describe MarketStatisticsPrewarmJob do
     expect(Sentry).to have_received(:capture_exception).with(an_instance_of(RuntimeError), extra: { symbol: "AAPL" })
   end
 
+  it "leaves no ready pair laid over each other to work out to its first visitor" do
+    index = create(:index, symbol: "^GSPC", last_synced_at: Time.current)
+    seed_steady_closes(index, Date.new(1985, 1, 2)..Date.new(2024, 12, 31), "1987-05-01" => 1.1, "2024-05-01" => 1.1)
+    described_class.perform_now
+
+    pair = nil
+
+    expect(reads_of_prices { pair = ThenAndNow::ShowPage.build(slug: "stock-market-vs-1987").pair }).to eq(0)
+    expect(pair.older_date).to eq(Date.new(1987, 8, 25))
+  end
+
   it "runs soon after each sync that brings new closes" do
     schedule = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml")).deep_symbolize_keys.fetch(:production)
     syncs = [:catch_up_asset_update, *Asset::CATEGORIES.map { :"daily_asset_update_#{it}" }]

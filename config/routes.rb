@@ -225,6 +225,8 @@ Rails.application.routes.draw do
     resources :fed_decisions, path: "fed-decision-days", only: :index
     resources :ecb_decisions, path: "ecb-decision-days", only: :index
     resources :stock_falls, path: "when-stocks-fall", only: :index
+    resources :then_and_now, path: "then-and-now", only: %i[index show], param: :slug,
+                             constraints: { slug: /[a-z0-9-]+/ }
     resources :performers, path: "best-performing-stocks", only: %i[index show], param: :year,
                            constraints: { year: /\d{4}/ } do
       resources :months, path: "", only: :show, param: :month, controller: "performer_months",

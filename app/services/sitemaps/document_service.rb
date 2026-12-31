@@ -107,7 +107,8 @@ module Sitemaps
     end
 
     def add_index_history(builder)
-      HistoryPages.entries(newest_bar_dates).merge(Questions.entries(newest_bar_dates)).each do |path, options|
+      entries = [HistoryPages, Questions, ThenAndNowPages].map { |pages| pages.entries(newest_bar_dates) }
+      entries.reduce(:merge).each do |path, options|
         add_localized_urls(builder, path, **options)
       end
     end

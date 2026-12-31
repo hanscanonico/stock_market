@@ -77,6 +77,13 @@ module Rack
       req.ip if req.reads?("/indicator_alerts/preview")
     end
 
+    # A visitor's own pair is worked out from every month of the asset's closes, uncached.
+    throttle("own_pairs/ip", limit: 30, period: 1.minute) do |req|
+      if req.reads?("/then-and-now") && ThenAndNow::Question::PARAMS.any? { |param| req.params.key?(param.to_s) }
+        req.network
+      end
+    end
+
     # Each one sends a confirmation.
     throttle("letters/ip", limit: 5, period: 1.hour) do |req|
       req.network if req.posts_to?("/letter-to-yourself")

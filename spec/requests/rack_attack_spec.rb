@@ -137,6 +137,34 @@ RSpec.describe "Rack::Attack throttling" do
     end
   end
 
+  describe "own pair throttle" do
+    let(:pair) { { symbol: "^GSPC", start: "2021-06-01", other: "2018-03-01" } }
+
+    it "answers 429 past 30 pairs a minute from one address", :aggregate_failures do
+      30.times { get "/then-and-now", params: pair }
+      expect(response).to have_http_status(:ok)
+
+      get "/fr/then-and-now", params: pair
+      expect(response).to have_http_status(:too_many_requests)
+    end
+
+    it "counts the addresses of one IPv6 network together, and another network apart", :aggregate_failures do
+      31.times { |i| get "/then-and-now", params: pair, env: { "REMOTE_ADDR" => "2001:db8:1:2::#{i + 1}" } }
+      expect(response).to have_http_status(:too_many_requests)
+
+      get "/then-and-now", params: pair, env: { "REMOTE_ADDR" => "2001:db8:1:3::1" }
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "leaves the page without a pair, and the ready pairs, alone", :aggregate_failures do
+      31.times { get "/then-and-now" }
+      expect(response).to have_http_status(:ok)
+
+      31.times { get "/then-and-now/stock-market-vs-1987" }
+      expect(response).to have_http_status(:ok)
+    end
+  end
+
   describe "one count per page, however its address is written" do
     endings = [".html", ".json", "/"]
 

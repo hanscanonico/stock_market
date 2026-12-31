@@ -1,0 +1,36 @@
+/* The newer line in front, the older one behind it, paler where it goes on after the newer one stops. */
+.session-chart path {
+  fill: none;
+  stroke-width: var(--border-width-2);
+  stroke-linejoin: round;
+}
+
+.session-chart .session-chart-newer { stroke: var(--accent); }
+
+.session-chart :is(.session-chart-older, .session-chart-after) { stroke: var(--compared); }
+
+.session-chart .session-chart-after {
+  stroke-dasharray: 4 3;
+  opacity: 0.45;
+}
+
+.session-chart .small-chart-legend > *::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  margin-right: var(--space-1);
+  border-top: var(--border-width-2) solid var(--accent);
+  vertical-align: middle;
+}
+
+.session-chart .small-chart-legend > :nth-child(2)::before { border-top-color: var(--compared); }
+
+.then-and-now-pairs {
+  display: grid;
+  gap: var(--space-3);
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.then-and-now-pair-link { font-weight: var(--font-weight-semibold); }

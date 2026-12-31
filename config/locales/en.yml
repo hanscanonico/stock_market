@@ -97,6 +97,10 @@ en:
       average_crosses: "What the S&P 500 did 3, 6 and 12 months after a golden cross, a death cross and any day"
       corrections: "How far the S&P 500 stood below its last high, month by month since 1950"
       record_highs: "The number of record closes of the S&P 500 in each year, and what came a year after a record"
+      then_and_now_ai_boom: "The Nasdaq since ChatGPT came out, laid over the Nasdaq since Netscape's first day on the market in 1995, with closes up to December 30, 2026"
+      then_and_now_nvidia_cisco: "Nvidia since ChatGPT came out, laid over Cisco since Netscape's first day on the market in 1995, with closes up to December 30, 2026"
+      then_and_now_top_1929: "The S&P 500 in the 400 sessions up to December 30, 2026, laid over the 400 up to its top of September 1929"
+      then_and_now_top_1987: "The S&P 500 in the 400 sessions up to December 30, 2026, laid over the 400 up to its top of August 1987"
     llms_txt:
       summary: "VantageLedger shows what an investing idea would have made on past prices, next to simply holding: a trading strategy, a sum invested once or an amount every month. It also finds the stocks that meet a condition today, sends email alerts, ranks AI models and trading rules that trade fake money, and publishes free investing guides and market statistics in English and French. It covers stocks, ETFs, crypto, indices, forex, commodities and interest rates, with current prices while markets are open and technical indicators on daily closes."
       sections: "Main sections"

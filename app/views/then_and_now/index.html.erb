@@ -1,0 +1,44 @@
+<% if @page.asked? %>
+  <% set_seo(title: @page.pair ? then_and_now_title(@page.pair) : t("then_and_now.own.title"),
+             description: t("then_and_now.seo.description"), canonical: then_and_now_index_path(@page.question.to_params), noindex: true) %>
+<% else %>
+  <% set_seo(title: t("then_and_now.seo.title"), description: t("then_and_now.seo.description"), canonical: then_and_now_index_path) %>
+<% end %>
+
+<div class="container container-narrow mt-6 mb-6">
+  <h1><%= t("then_and_now.title") %></h1>
+  <p class="page-lead"><%= t("then_and_now.intro") %></p>
+
+  <h2 class="mt-6"><%= t("then_and_now.ready.title") %></h2>
+  <ul class="then-and-now-pairs mt-2" role="list">
+    <% @page.ready_pairs.each do |ready| %>
+      <li>
+        <%= link_to t("then_and_now.pairs.#{ready.key}.title"), then_and_now_path(ready), class: "then-and-now-pair-link" %>
+        <p class="text-muted text-sm"><%= t("then_and_now.pairs.#{ready.key}.description") %></p>
+      </li>
+    <% end %>
+  </ul>
+
+  <h2 class="mt-6" id="own_pair"><%= t("then_and_now.own.title") %></h2>
+  <p class="mt-2"><%= t("then_and_now.own.text") %></p>
+  <%= render "form", question: @page.question %>
+
+  <% if @page.asked? %>
+    <section id="then_and_now_result" class="mt-6" aria-labelledby="then_and_now_result_title">
+      <% if @page.pair %>
+        <h2 id="then_and_now_result_title"><%= then_and_now_title(@page.pair) %></h2>
+        <%= render "pair", pair: @page.pair %>
+      <% else %>
+        <h2 id="then_and_now_result_title" class="visually-hidden"><%= t("then_and_now.own.title") %></h2>
+        <p class="form-error" role="alert"><%= then_and_now_problem(@page) %></p>
+      <% end %>
+    </section>
+  <% end %>
+
+  <%= render "reading" %>
+  <%= render layout: "shared/see_also" do %>
+    <li><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
+    <li><%= link_to t("market_events.index.title"), market_events_path %></li>
+    <li><%= link_to t("record_highs.nav"), record_highs_path %></li>
+  <% end %>
+</div>
