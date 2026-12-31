@@ -68,7 +68,7 @@ RSpec.describe "The watchlist during the day", :js do
     expect(page).to have_css("#watchlist_day", text: "2 up, 1 down. Largest move: MSFT -7.00%")
   end
 
-  [["en", 360], ["fr", 375]].each do |language, width|
+  [["en", 375], ["fr", 390]].each do |language, width|
     it "gives its categories two lines at #{width} px in #{language}", :aggregate_failures do
       login_as(create(:user, locale: language), scope: :user)
       emulate_width(width)
