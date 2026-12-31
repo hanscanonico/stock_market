@@ -1,0 +1,7 @@
+<%# locals: (column:, outcomes:) %>
+<tr>
+  <th scope="row"><%= t("famous_patterns.columns.#{column}") %></th>
+  <% outcomes.each do |outcome| %>
+    <%= yield outcome %>
+  <% end %>
+</tr>

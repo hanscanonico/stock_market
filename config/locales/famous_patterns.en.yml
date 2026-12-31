@@ -117,11 +117,11 @@ en:
       before: "Extra before"
       since: "Extra since"
       left: "What's left"
-      chance: "Beats chance?"
+      chance: "Beats chance"
       right_before: "Right before"
       right_since: "Right since"
       rises_since: "Always saying “up”, since"
-      years_to: "to %{year}"
+      years_before: "before %{year}"
       years_since: "since %{year}"
     fading:
       title: "Why a pattern can fade"

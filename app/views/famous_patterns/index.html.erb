@@ -14,9 +14,11 @@
       <p class="mt-2"><%= t("famous_patterns.daily.note") %></p>
       <%= render "daily", outcomes: @page.daily %>
 
-      <%= section_title t("famous_patterns.yearly.title") %>
-      <p class="mt-2"><%= t("famous_patterns.yearly.note") %></p>
-      <%= render "yearly", outcomes: @page.yearly %>
+      <% if @page.yearly.any? %>
+        <%= section_title t("famous_patterns.yearly.title") %>
+        <p class="mt-2"><%= t("famous_patterns.yearly.note") %></p>
+        <%= render "yearly", outcomes: @page.yearly %>
+      <% end %>
 
       <%= section_title t("famous_patterns.fading.title") %>
       <% %w[causes dates].each do |note| %>
