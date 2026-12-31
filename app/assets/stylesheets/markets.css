@@ -67,6 +67,35 @@
 
 .market-bar-room > .is-loss { background: var(--negative); }
 
+.strategy-bars {
+  max-width: 45rem;
+  margin-inline: 0;
+}
+
+.strategy-bars .market-bars { margin-top: var(--space-2); }
+.strategy-bars .market-bar { min-height: 1.75rem; }
+.strategy-bars .market-bar:hover { color: var(--ink); }
+.strategy-bars .market-bar > :first-child { padding-block: var(--space-1); }
+
+/* One width for every figure, or the pieces of the line across the bars come apart. */
+.strategy-bars .market-bar > .mono { min-width: 8ch; }
+
+.strategy-bars .market-bar-room > span {
+  height: var(--space-3);
+  margin-block: auto;
+}
+
+.strategy-bars .is-compared .market-bar-room > span { background: var(--compared); }
+
+.strategy-bars .market-bar-room::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: var(--at);
+  margin-left: calc(var(--border-width-2) * -1);
+  border-left: var(--border-width-2) solid var(--compared);
+}
+
 /* A small phone, or one with its text enlarged: each bar under its name. */
 @media (max-width: 22em) {
   .market-bar {

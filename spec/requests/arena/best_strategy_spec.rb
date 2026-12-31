@@ -53,6 +53,16 @@ RSpec.describe "Arena best strategy" do
                                           ["MACD crossover", "3.3", "0 of 3", "+1.00%", "1 of 3"]])
     end
 
+    it "draws what each one made a year, with a line at what holding made", :aggregate_failures do
+      get arena_best_strategy_path
+
+      bars = response.parsed_body.at_css(".strategy-bars")
+      expect(bars.css("li").map { |row| row.text.squish })
+        .to eq(["Simply holding +20.0%", "Golden cross +15.0%", "RSI 30 to 70 +6.0%", "Breakout +4.0%", "MACD crossover +1.0%"])
+      expect(bars.at_css("ol")["style"]).to eq("--zero: 0.0%; --at: 100.0%")
+      expect(bars.css("li")[1].at_css(".market-bar-room > span")["style"]).to eq("--start: 0.0%; --size: 75.0%")
+    end
+
     it "gives how each one trades, without a win rate over a handful of trades", :aggregate_failures do
       get arena_best_strategy_path
 

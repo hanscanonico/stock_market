@@ -15,6 +15,8 @@ en:
         annual: "Return per year"
         beat: "Beat holding"
         note: "The return per year is the median, the middle value over the assets, after trading costs."
+      returns:
+        title: "Return per year of each strategy; the line marks simply holding"
       habits:
         heading: "What sets the best apart"
         answer: "The top %{count} were invested %{first} of the time. For the last %{count}, it was %{last}."

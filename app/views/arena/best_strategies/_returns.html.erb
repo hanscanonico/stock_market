@@ -1,0 +1,19 @@
+<%# locals: (page:, bars:) %>
+<% holding = page.holding_annual_return_pct %>
+<figure class="strategy-bars mb-6">
+  <figcaption class="small-chart-title"><%= t("arena.best_strategy.returns.title") %></figcaption>
+  <ol class="market-bars" role="list" style="--zero: <%= bars.zero %>%; --at: <%= bars.place(holding) %>%">
+    <li class="market-bar is-compared">
+      <span><%= t("arena.examples.single.holding") %></span>
+      <%= market_bar(bars, holding) %>
+      <span class="mono"><%= article_percent(holding) %></span>
+    </li>
+    <% page.annual_returns.each do |template, annual_return| %>
+      <li class="market-bar">
+        <span><%= template.name %></span>
+        <%= market_bar(bars, annual_return) %>
+        <span class="mono"><%= article_percent(annual_return) %></span>
+      </li>
+    <% end %>
+  </ol>
+</figure>
