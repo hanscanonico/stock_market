@@ -1,0 +1,44 @@
+<% previous = @page.year - 1 %>
+<% set_seo(title: t("stock_picks_races.seo.title", year: @page.year), description: t("stock_picks_races.seo.description", year: @page.year, previous: previous), canonical: race_path(@page.year), share_card: "stock_picks_race") %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("stock_picks_races.title", year: @page.year) %> <span class="race-disclaimer"><%= t("stock_picks_races.disclaimer") %></span></h1>
+  <p class="page-lead"><%= t(@page.claude? ? "stock_picks_races.intro_claude" : "stock_picks_races.intro", year: @page.year, previous: previous) %></p>
+  <% if @page.begun? %>
+    <p class="race-answer"><%= race_results_text(@page) %> <%= race_leader_text(@page) %></p>
+    <% if @page.draws %><p class="race-answer"><%= race_luck_text(@page) %></p><% end %>
+  <% elsif @page.race %>
+    <p class="race-answer"><%= t("stock_picks_races.not_begun", year: @page.year, date: l(@page.first_session, format: :long)) %></p>
+    <% if StockPicksRaces.race?(previous) %><p class="mt-2"><%= link_to t("stock_picks_races.previous_race", year: previous), race_path(previous) %></p><% end %>
+  <% end %>
+  <% if @page.race %>
+    <%= render layout: "shared/sections" do %>
+      <% if @page.begun? %>
+        <%= render "ranking", page: @page %>
+        <% if (chart = @page.chart) %>
+          <%= section_title t("stock_picks_races.sections.chart") %>
+          <p class="text-muted text-sm mt-2"><%= t("stock_picks_races.chart_hint") %></p>
+          <div class="race-chart">
+            <%= render "arena/line_chart", data: chart[:data], options: chart[:options], label: t("stock_picks_races.chart_label", previous: previous) %>
+          </div>
+        <% end %>
+      <% end %>
+      <%= render "lineup", page: @page %>
+      <%= render "reading", page: @page %>
+      <% if @page.other_years.any? %>
+        <%= section_title t("stock_picks_races.sections.years") %>
+        <ul class="mt-2">
+          <% @page.other_years.each do |year| %><li><%= link_to t("stock_picks_races.title", year: year), race_path(year) %></li><% end %>
+        </ul>
+      <% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("dogs_of_the_dow.nav"), dogs_of_the_dow_path %></li>
+        <li><%= link_to t("wall_street_forecasts.nav"), wall_street_forecasts_path %></li>
+        <li><%= link_to t("arena.claude.nav"), arena_claude_path %></li>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

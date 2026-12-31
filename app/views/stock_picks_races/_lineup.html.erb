@@ -1,0 +1,14 @@
+<%# locals: (page:) %>
+<%= section_title t("stock_picks_races.sections.lineup") %>
+<%= race_ranked_note(page) unless page.begun? %>
+<dl class="race-lineup">
+  <% page.lines.each do |line| %>
+    <div>
+      <dt><%= page.line_name(line) %></dt>
+      <dd><%= race_source(line, page) %></dd>
+      <% if line.holdings.size > 1 %>
+        <dd class="text-muted"><%= safe_join(line.holdings.map { |holding| "#{page.name_of(holding.symbol)} (#{holding.symbol})" }, ", ") %></dd>
+      <% end %>
+    </div>
+  <% end %>
+</dl>

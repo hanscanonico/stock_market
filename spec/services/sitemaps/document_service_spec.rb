@@ -76,6 +76,13 @@ RSpec.describe Sitemaps::DocumentService do
     expect(locs).to include("#{site}/about")
   end
 
+  it "lists the stock picks race of the year under way once, and each other year at its own address", :aggregate_failures do
+    others = StockPicksRaces.years - [StockPicksRaces.current_year]
+
+    expect(locs).to include("#{site}/stock-picks-race", *others.map { "#{site}/stock-picks-race/#{it}" })
+    expect(locs).not_to include("#{site}/stock-picks-race/#{StockPicksRaces.current_year}")
+  end
+
   it "lists the ready-made screens and the pages in another currency" do
     expect(locs).to include("#{site}/screeners/oversold-stocks", "#{site}/us-stocks-in-euros", "#{site}/sp-500-in-euros")
   end

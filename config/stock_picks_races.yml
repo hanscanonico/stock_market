@@ -1,0 +1,121 @@
+# Lists published for a year, each bought at the last close of the year before (ADR 0060). chosen_by names the AI
+# that chose a list; read_at, where we read a list whose own page we couldn't.
+lists:
+  chatgpt_finbold_2026:
+    publisher: "Finbold"
+    author: "Jordan Major"
+    chosen_by: ChatGPT
+    published_on: 2025-12-26
+    year: 2026
+    url: https://finbold.com/chatgpt-builds-a-1000-stock-portfolio-for-2026/
+    # Shares of $1,000, in %.
+    weights: { MSFT: 25, NVDA: 20, AVGO: 15, CEG: 15, LMT: 15, LLY: 10 }
+  barrons_2027:
+    publisher: "Barron's"
+    published_on: 2026-12-11
+    year: 2027
+    url: https://www.barrons.com/articles/alphabet-amazon-netflix-favorite-stocks-2027-a0a44589
+    # Behind a paywall. Both name the same ten companies the day it came out; neither says which Alphabet share.
+    read_at:
+      - https://en.oninvest.com/article/barron-s-looks-past-ai-drama-with-its-10-stock-picks-for-2027
+      - https://www.borskollen.se/nyheter/27/slog-index-med-rage-i-ar-har-ar-finanstidningens-tio-aktier-for-2027
+    symbols: [AA, AB, GOOGL, AMZN, BA, FITB, NFLX, OXY, UBER, UHAL]
+  motley_fool_2027:
+    publisher: "The Motley Fool"
+    author: "Matt Frankel"
+    published_on: 2026-12-10
+    year: 2027
+    # A reprint that names the source, author and time. Under the same title on fool.com is another author's list.
+    url: https://longbridge.com/news/308349464
+    symbols: [BN, GOOGL, MELI, GM, ANT, SOFI, VICI, FPS, INTC, ORCL]
+  chatgpt_finbold_2027:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    published_on: 2026-12-27
+    year: 2027
+    url: https://finbold.com/chatgpt-picks-5-undervalued-stocks-to-watch-at-the-start-of-2027/
+    symbols: [GOOGL, AVGO, MRVL, ADBE, CRM]
+  kiplinger_2027:
+    publisher: "Kiplinger's"
+    author: "James K. Glassman"
+    published_on: 2026-12-28
+    year: 2027
+    url: https://www.kiplinger.com/investing/my-annual-top-stock-picks-2027
+    symbols: [SHOP, V, ILMN, MSFT, LLY, DAL, TLN, CICHY, CRBG, F]
+  forbes_2027:
+    publisher: "Forbes"
+    author: "Brandon Kochkodin"
+    # Two stocks from each of five fund managers.
+    published_on: 2026-12-28
+    year: 2027
+    url: https://www.forbes.com/sites/brandonkochkodin/2026/12/28/10-great-stocks-for-2027-and-only-one-is-a-mag-seven/
+    read_at:
+      - https://www.forbes.com.au/news/investing/10-great-us-stocks-for-2027/
+    symbols: [ASML, XPO, AVGO, HLI, AJG, BR, V, ETN, GOOGL, SYK]
+
+# The published lists in each year's race, in the order they came out.
+races:
+  2026: [chatgpt_finbold_2026]
+  2027: [motley_fool_2027, barrons_2027, chatgpt_finbold_2027, kiplinger_2027, forbes_2027]
+
+# The S&P 500's members at the last close of 2026, and the changes of 2026, newest first, that rebuild those of 2025.
+sp500:
+  source: https://en.wikipedia.org/w/index.php?title=List_of_S%26P_500_companies&oldid=1392937500
+  changes_source: https://en.wikipedia.org/w/index.php?title=Historical_components_of_the_S%26P_500&oldid=1391748949
+  at_the_end_of: 2026
+  members: [
+    A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE, ADI, ADM, ADP, ADSK, AEE, AEP, AFL, AIG, AIZ, AJG, AKAM, ALB,
+    ALGN, ALL, ALLE, AMAT, AMCR, AMD, AME, AMGN, AMP, AMT, AMZN, ANET, AON, AOS, APA, APD, APH, APO, APP, APTV,
+    ARES, ATO, AVGO, AVY, AWK, AXON, AXP, AZO, BA, BAC, BALL, BAX, BBY, BDX, BE, BEN, BF-B, BG, BIIB, BKNG, BKR,
+    BLK, BMY, BNY, BR, BRK-B, BRO, BSX, BX, BXP, C, CAH, CARR, CASY, CAT, CB, CBOE, CBRE, CCI, CCL, CDNS, CDW,
+    CEG, CF, CFG, CHD, CHRW, CHTR, CI, CIEN, CINF, CL, CLX, CMCSA, CME, CMG, CMI, CMS, CNC, CNP, COF, COHR,
+    COIN, COO, COP, COR, COST, CPAY, CPRT, CPT, CRH, CRL, CRM, CRWD, CSCO, CSGP, CSX, CTAS, CTSH, CVNA, CVS,
+    CVX, D, DAL, DASH, DD, DDOG, DE, DECK, DELL, DG, DGX, DHI, DHR, DIS, DLR, DLTR, DOC, DOV, DOW, DPZ, DRI,
+    DTE, DUK, DVA, DVN, DXCM, EBAY, ECHO, ECL, ED, EFX, EG, EIX, EL, ELV, EME, EMR, EOG, EQIX, EQT, ERIE, ES,
+    ESS, ETN, ETR, EVRG, EW, EXC, EXE, EXPD, EXPE, EXR, F, FANG, FAST, FCX, FDS, FDX, FDXF, FE, FERG, FFIV,
+    FICO, FIS, FISV, FITB, FIX, FLEX, FOX, FOXA, FRT, FSLR, FTNT, FTV, GD, GDDY, GE, GEHC, GEN, GEV, GILD, GIS,
+    GL, GLW, GM, GNRC, GOOG, GOOGL, GPC, GPN, GRMN, GS, GWW, HAL, HAS, HBAN, HCA, HD, HIG, HII, HLT, HON, HONA,
+    HOOD, HPE, HPQ, HRL, HSIC, HST, HSY, HUBB, HUM, HWM, IBKR, IBM, ICE, IDXX, IEX, IFF, ILMN, INCY, INTC, INTU,
+    INVH, IP, IQV, IR, IRM, ISRG, IT, ITW, IVZ, J, JBHT, JBL, JCI, JKHY, JNJ, JPM, KDP, KEY, KEYS, KHC, KIM,
+    KKR, KLAC, KMB, KMI, KO, KR, L, LDOS, LEN, LH, LHX, LII, LIN, LITE, LLY, LMT, LNG, LNT, LOW, LRCX, LULU,
+    LUV, LVS, LYB, LYV, MA, MAA, MAR, MAS, MCD, MCHP, MCK, MCO, MDLZ, MDT, MET, META, MGM, MKC, MLM, MMM, MNST,
+    MO, MPC, MPWR, MRK, MRNA, MRSH, MRVL, MS, MSCI, MSFT, MSI, MTB, MTD, MU, NCLH, NDAQ, NDSN, NEE, NEM, NFLX,
+    NI, NKE, NOC, NOW, NRG, NSC, NTAP, NTRS, NUE, NVDA, NVR, NWS, NWSA, NXPI, O, ODFL, OKE, OKTA, OMC, "ON", ORCL,
+    ORLY, OTIS, OXY, P, PANW, PAYX, PCAR, PCG, PEG, PEP, PFE, PFG, PG, PGR, PH, PHM, PKG, PLD, PLTR, PM, PNC,
+    PNR, PNW, PODD, PPG, PPL, PRU, PSA, PSX, PTC, PWR, PYPL, Q, QCOM, RCL, RDDT, REG, REGN, RF, RJF, RKT, RL,
+    RMD, ROIV, ROK, ROL, ROP, ROST, RSG, RTX, RVTY, SBAC, SBUX, SCHW, SHW, SJM, SKYD, SLB, SMCI, SN, SNA, SNDK,
+    SNPS, SO, SOLV, SPG, SPGI, SRE, STE, STLD, STT, STX, STZ, SW, SWK, SWKS, SYF, SYK, SYY, T, TDG, TDY, TEL,
+    TER, TFC, TGT, TJX, TKO, TMO, TMUS, TPL, TPR, TRGP, TRMB, TROW, TRV, TSCO, TSLA, TSN, TT, TTWO, TWLO, TXN,
+    TXT, TYL, UAL, UBER, UDR, UHS, ULTA, UNH, UNP, UPS, URI, USB, V, VEEV, VICI, VLO, VLTO, VMC, VMRK, VRSK,
+    VRSN, VRT, VRTX, VST, VTR, VTRS, VYLR, VZ, WAB, WAT, WDAY, WDC, WEC, WELL, WFC, WM, WMB, WMT, WRB, WSM, WST,
+    WTW, WY, WYNN, XEL, XOM, XYL, XYZ, YUM, ZBH, ZBRA, ZTS
+  ]
+  changes:
+    - { date: 2026-12-21, joined: LNG, left: ARE }
+    - { date: 2026-12-21, joined: ROIV, left: MOS }
+    - { date: 2026-12-04, joined: RKT, left: TECH }
+    - { date: 2026-12-02, joined: SN, left: AES }
+    - { date: 2026-10-30, joined: OKTA, left: KVUE }
+    - { date: 2026-10-06, joined: TWLO, left: WBD }
+    - { date: 2026-10-06, left: CTVA }
+    - { date: 2026-10-01, joined: VYLR }
+    - { date: 2026-09-21, joined: BE, left: TAP }
+    - { date: 2026-09-21, joined: P, left: TTD }
+    - { date: 2026-09-21, joined: ILMN, left: BLDR }
+    - { date: 2026-08-18, joined: RDDT, left: AVB }
+    - { date: 2026-08-05, joined: FERG, left: EA }
+    - { date: 2026-06-30, left: CAG }
+    - { date: 2026-06-29, joined: HONA }
+    - { date: 2026-06-22, joined: MRVL, left: POOL }
+    - { date: 2026-06-22, joined: FLEX, left: CPB }
+    - { date: 2026-06-02, left: EPAM }
+    - { date: 2026-06-01, joined: FDXF }
+    - { date: 2026-05-07, joined: VEEV, left: CTRA }
+    - { date: 2026-04-09, joined: CASY, left: HOLX }
+    - { date: 2026-03-23, joined: VRT, left: MTCH }
+    - { date: 2026-03-23, joined: LITE, left: MOH }
+    - { date: 2026-03-23, joined: COHR, left: LW }
+    # EchoStar joined as SATS; its symbol is ECHO now.
+    - { date: 2026-03-23, joined: ECHO, left: PAYC }
+    - { date: 2026-02-09, joined: CIEN, left: DAY }

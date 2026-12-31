@@ -1,0 +1,55 @@
+<%# locals: (page:) %>
+<% title = t("stock_picks_races.sections.ranking") %>
+<%= section_title title %>
+<%= race_ranked_note(page) %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= title %>">
+  <table class="period-table period-table-compact period-table-wrapping race-ranking">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("stock_picks_races.columns.place") %></th>
+        <th scope="col" class="race-line"><%= t("stock_picks_races.columns.line") %></th>
+        <th scope="col"><%= t("stock_picks_races.columns.change") %> <span class="period-table-note"><%= t("stock_picks_races.columns.change_note") %></span></th>
+        <th scope="col"><%= t("stock_picks_races.columns.gap") %> <span class="period-table-note"><%= t("stock_picks_races.columns.gap_note") %></span></th>
+        <th scope="col"><%= t("stock_picks_races.columns.beaten") %> <span class="period-table-note"><%= t("stock_picks_races.columns.beaten_note") %></span></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.ranking.each do |row| %>
+        <tr class="<%= "race-yardstick" if row.kind == :index %>">
+          <td><%= row.place %></td>
+          <th scope="row" class="race-line">
+            <% if row.line.holdings.size > 1 %>
+              <details class="race-stocks">
+                <summary><%= page.line_name(row.line) %></summary>
+                <p class="period-table-note"><%= t("stock_picks_races.stocks_best_first") %></p>
+                <ol class="race-stock-list">
+                  <% row.line.best_first.each do |holding| %>
+                    <li>
+                      <%= link_to_if page.listed?(holding.symbol), page.name_of(holding.symbol), instrument_path(holding.symbol) %>
+                      <span class="<%= article_change_class(holding.change) %>"><%= holding.change ? race_change(holding.change) : t("stock_picks_races.no_price") %></span>
+                    </li>
+                  <% end %>
+                </ol>
+              </details>
+            <% elsif row.kind == :claude %>
+              <%= link_to page.line_name(row.line), alpha_arena_agent_path(row.line.agent.slug) %>
+            <% else %>
+              <%= page.line_name(row.line) %>
+            <% end %>
+          </th>
+          <td class="<%= article_change_class(row.change) %>"><%= race_change(row.change) %></td>
+          <td class="<%= article_change_class(row.gap) %>"><%= row.kind == :index ? "" : race_change(row.gap) %></td>
+          <td><%= whole_percent(row.beaten_share) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<% if page.claude_valued_on %><p class="text-muted text-sm mt-2"><%= t("stock_picks_races.claude_note", date: race_date(page.claude_valued_on)) %></p><% end %>
+<% if page.forecast || page.draws %>
+  <h3 class="mt-4"><%= t("stock_picks_races.marks.title") %></h3>
+  <ul class="mt-2">
+    <% if page.forecast %><li><%= t("stock_picks_races.marks.forecast", year: page.year, previous: page.year - 1, change: race_change(page.forecast)) %></li><% end %>
+    <% if page.draws %><li><%= t("stock_picks_races.marks.middle", change: race_change(page.draws.middle)) %></li><% end %>
+  </ul>
+<% end %>
