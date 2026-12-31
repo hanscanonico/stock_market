@@ -66,6 +66,10 @@ class User < ApplicationRecord
   # Mail scanners open the link of an email before its reader, who then gets the same answer as the first time.
   def confirm(*) = (confirmed? && !pending_reconfirmation?) || super
 
+  def record_visit
+    update_columns(last_visited_on: Date.current) unless last_visited_on == Date.current
+  end
+
   def chart_preference_for(asset)
     chart_preferences.where(asset_id: [asset.id, nil])
                      .order(Arel.sql("asset_id NULLS LAST"))

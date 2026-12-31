@@ -617,6 +617,8 @@ en:
           analytics: "PostHog"
           confirmed: "Confirmed"
           created_at: "Joined"
+          last_visit: "Last visit"
+          no_visit: "–"
           confirmed_yes: "Yes"
           confirmed_no: "No"
           actions: "Actions"

@@ -39,6 +39,7 @@
     <% end %>
   </td>
   <td class="text-muted"><%= user.created_at.strftime("%d/%m/%Y") %></td>
+  <td class="text-muted"><%= user.last_visited_on&.strftime("%d/%m/%Y") || t("admin.users.index.table.no_visit") %></td>
   <td>
     <%= button_to t("admin.users.index.table.delete"), admin_user_path(user),
                   method: :delete,
