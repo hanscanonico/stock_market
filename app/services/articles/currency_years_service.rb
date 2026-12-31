@@ -12,7 +12,7 @@ module Articles
     # +as_of+ is the day of the last rate, which can be older than the last close, that of +session_date+.
     Result = Data.define(:as_of, :session_date, :series, :rows) do
       def full_years = rows.reject(&:ytd)
-      def chart = Charts::Columns.new(rows.to_h { |row| [row.year, [row.converted, row.dollars]] })
+      def chart = Charts::Columns.new(rows.to_h { |row| [row.year, [row.dollars, row.converted]] })
 
       def average(currency)
         growth = full_years.map { |row| 1 + (row.public_send(currency) / 100) }.inject(:*)

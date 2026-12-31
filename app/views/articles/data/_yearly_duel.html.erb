@@ -1,7 +1,7 @@
 <% names = [t("names.first", scope: texts), t("names.second", scope: texts)] %>
-<%= render "shared/column_chart", chart: result.chart,
-                                  **article_two_series_words(result.chart, label: t("table", scope: texts), series: names) %>
 <figure class="article-data">
+  <%= render "shared/column_chart", chart: result.chart,
+                                    **article_two_series_words(result.chart, title: t("chart", scope: texts), series: names) %>
   <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("table", scope: texts) %>">
     <table class="article-table article-table-compact">
       <thead>

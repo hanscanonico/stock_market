@@ -62,7 +62,8 @@ en:
           title: "Annual returns"
           label: "%{name}: annual returns"
       euro_returns:
-        chart: "%{name}: annual returns, in euros and in dollars"
+        chart: "Annual returns in dollars and in euros"
+        table: "%{name} in dollars and in euros, year by year"
         year: "Year"
         dollars: "In dollars"
         euros: "In euros"
@@ -129,6 +130,7 @@ en:
           upper: "Above the upper band"
         caption_html: "%{name}, closes from %{from} to %{to}, without dividends. Bands of 20 days and 2 standard deviations. A first close outside follows a close between the bands. Median: half of the cases did better, half did worse. Days are trading days, and the periods overlap."
       leveraged_years:
+        chart: "Annual returns of %{leveraged}, and three times %{plain}"
         table: "A Nasdaq 100 fund, three times its change, and a 3x fund, year by year"
         year: "Year"
         fund: "%{symbol}, %"
@@ -140,6 +142,7 @@ en:
         year: "Year"
         ahead: "Ahead"
         us_and_world:
+          chart: "Annual returns of US stocks and the rest of the world"
           table: "US stocks and the rest of the developed world, year by year"
           names:
             first: "US"
@@ -152,6 +155,7 @@ en:
           caption_html: "US: %{first}, an S&P 500 fund. Rest of the world: %{second}, developed markets outside the US and Canada. Change over each full calendar year, in dollars, dividends reinvested."
           summary: "The rest of the developed world was ahead in %{ahead} of the %{total} full years since %{from}."
         equal_weight:
+          chart: "Annual returns of the S&P 500, by size and equally weighted"
           table: "The S&P 500 and its equal-weight version, year by year"
           names:
             first: "S&P 500"

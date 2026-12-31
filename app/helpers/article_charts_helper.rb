@@ -17,8 +17,8 @@ module ArticleChartsHelper
   end
 
   # A column for the first of two series, and a mark across it for the second. +years+ are named as in the table.
-  def article_two_series_words(chart, label:, series:, years: chart.values.keys)
-    { title: t("articles.data.calendar_returns.chart.title"), label: label, series: series,
+  def article_two_series_words(chart, title:, series:, years: chart.values.keys)
+    { title: title, label: title, series: series,
       rows: years.zip(chart.values.values).map { |year, changes| [year, *changes.map { article_percent(it) }] },
       short_names: year_names(chart.values.keys) }
   end
