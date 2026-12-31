@@ -5,10 +5,10 @@ module Charts
   # the same height is the same growth, whatever the amount.
   class Growth
     SIZE = 100.0
-    MOST_LEVELS = 6
+    LEVELS = 3..6
     MOST_READINGS = 150
-    # Round amounts are these times a power of ten: the closest marks that stay within MOST_LEVELS.
-    ROUND_DIGITS = [[1, 2, 5], [1, 3], [1]].freeze
+    # Round amounts are these times a power of ten: the first that give LEVELS of them, or else the most below that.
+    ROUND_DIGITS = [[1, 2, 5], [1, 1.5r, 2, 3, 5, 7], [1, 3], [1]].freeze
 
     Reading = Data.define(:date, :amounts, :across)
 
@@ -46,9 +46,9 @@ module Charts
       lowest, highest = amounts.minmax
       powers = (Math.log10(lowest).floor..Math.log10(highest)).map { |power| 10**power }
       choices = ROUND_DIGITS.map do |digits|
-        powers.product(digits).map { |power, digit| power * digit }.grep(lowest..highest)
+        powers.product(digits).map { |power, digit| power * digit }.grep(lowest..highest).select { (it % 1).zero? }
       end
-      choices.find { |values| values.size <= MOST_LEVELS } || choices.last
+      choices.find { LEVELS.cover?(it.size) } || choices.select { it.size < LEVELS.min }.max_by(&:size) || choices.last
     end
 
     def first_sum = @rows.first.last.first
