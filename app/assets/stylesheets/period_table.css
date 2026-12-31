@@ -35,7 +35,7 @@
   text-align: left;
 }
 
-.period-table-compact tbody th {
+.period-table-compact :is(tbody, tfoot) th {
   white-space: normal;
 }
 

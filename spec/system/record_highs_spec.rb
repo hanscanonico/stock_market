@@ -80,13 +80,13 @@ RSpec.describe "Record highs" do
     # Selenium reuses one browser across examples, so the viewport must not leak.
     after { clear_emulated_width }
 
-    it "fits the page and scrolls the wide tables inside their frame", :aggregate_failures do
+    it "fits the page and its tables", :aggregate_failures do
       emulate_width(320)
       visit "/fr/record-highs"
 
       expect(page).to have_css(".period-table-container", count: 3)
       expect(page.evaluate_script("document.documentElement.scrollWidth")).to be <= 320
-      expect(page.evaluate_script("(e => e.scrollWidth > e.clientWidth)(document.querySelector('.period-table-container'))")).to be(true)
+      expect(page.evaluate_script("(e => e.scrollWidth > e.clientWidth)(document.querySelector('.period-table-container'))")).to be(false)
     end
   end
 end
