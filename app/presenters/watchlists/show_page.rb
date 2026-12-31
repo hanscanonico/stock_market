@@ -18,6 +18,9 @@ module Watchlists
 
     def list = @list ||= LiveQuotes::PriceList.new(assets, drawn: true, yearly: true)
 
+    # Nil for the ideas, which nobody follows yet.
+    def day = (LiveQuotes::DaySummary.of(list) if started?)
+
     # [[price, id of the item that follows it]]
     def rows = list.prices.zip(@items.map(&:id))
 

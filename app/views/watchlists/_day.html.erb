@@ -1,0 +1,6 @@
+<%# locals: (day:) %>
+<%= day_counts(day) %>
+<% if (largest = day.largest) %>
+  <%= t("watchlist.day.largest_html", name: largest.asset.common_name,
+                                      change: tag.span(signed_change(largest.change), class: change_direction(largest.change))) %>
+<% end %>

@@ -47,4 +47,24 @@ RSpec.describe "The watchlist during the day", :js do
     expect(badge["height"]).to be < 30
     expect(line["right"]).to be < badge["left"]
   end
+
+  it "sums up the day again at each price, and once the reader comes back", :aggregate_failures do
+    user = create(:user)
+    %w[AAPL MSFT TSLA].each do |symbol|
+      asset = create(:stock, symbol: symbol, currency: "USD", current_price: 100, daily_change_percent: 1, current_price_date: Date.new(2026, 12, 22))
+      create(:watchlist_item, user: user, asset: asset)
+    end
+    publish(*%w[AAPL MSFT TSLA].map { |symbol| live_quote(symbol, price: 101.0, points: nil, drawn_at: nil) })
+    login_as(user, scope: :user)
+    visit "/watchlist"
+    expect(page).to have_css("#watchlist_day", text: "3 up. Largest move: AAPL +1.00%")
+
+    publish(live_quote("AAPL", price: 101.0, points: points), live_quote("MSFT", price: 93.0, points: points), live_quote("TSLA", price: 102.0, points: points))
+    expect(page).to have_css("#watchlist_day", text: "2 up, 1 down. Largest move: MSFT -7.00%")
+
+    click_link "Scan my watchlist"
+    expect(page).to have_no_css("#watchlist_day")
+    page.go_back
+    expect(page).to have_css("#watchlist_day", text: "2 up, 1 down. Largest move: MSFT -7.00%")
+  end
 end

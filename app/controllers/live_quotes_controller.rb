@@ -44,6 +44,7 @@ class LiveQuotesController < ApplicationController
     @list = asked_list(extended_hours: params[:extended_hours] != "false", drawn: params[:drawn] == "true",
                        yearly: params[:yearly] == "true", compared: params[:compared] == "true")
     @levels_shown = params[:levels] == "true"
+    @day = LiveQuotes::DaySummary.of(@list) if params[:summed] == "true" && @list.complete?
     answer_with(@list)
   end
 

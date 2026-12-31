@@ -5,3 +5,6 @@
 <% if @levels_shown && (live = @list.known_prices.first) %>
   <%= turbo_stream.update "price_alert_levels", method: :morph, partial: "price_alerts/levels", locals: { live: live } %>
 <% end %>
+<% if @day %>
+  <%= turbo_stream.update "watchlist_day", method: :morph, partial: "watchlists/day", locals: { day: @day } %>
+<% end %>
