@@ -17,6 +17,19 @@ en:
       title: "What usually happened next?"
       intro: "Pick an asset and a move. See every past time it happened and what followed, next to what followed any day."
       questions: "Questions people ask"
+      question: "%{name} %{event}"
+      question_figure: "%{name} %{event}: "
+      table:
+        legend: "How often each was higher a month after the move and, below it, a month after any day. Under 20 cases, only their number. Each figure opens its cases."
+        label: "How often each asset was higher a month after a move, against any day"
+        any: "vs\u00a0%{any}"
+        after_any: "after any day"
+        cases:
+          zero: "never"
+          one: "1 case"
+          other: "%{count} cases"
+        of: "of\u00a0%{total}"
+        see: "See"
     form:
       asset: "Asset"
       event: "Move"

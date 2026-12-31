@@ -26,6 +26,10 @@ same calculation already existed for fixed assets on several pages (crosses, the
   question in twenty looks special by luck.
 - **Only a chosen set is indexed** (`config/market_events.yml`) and listed in the sitemap. Every other combination
   is noindex, so the thousands of pages a bot can reach don't dilute the site.
+- **The index sets the chosen questions side by side:** how often each asset was higher a month after each
+  move, against any day, under the same rule of 20 cases. The figures take many seconds to work out:
+  `MarketStatisticsPrewarmJob` does soon after each sync, and the page only reads what `MarketEvents::MonthLaterService`
+  kept. A figure that is not kept yet is a plain link.
 - **The alert button fills in the closest alert:** the ready alert of the same condition, the rate of change over a
   week for weekly moves, a price alert at the level a daily move or a new year high or low would reach. Closes in a
   row have no alert.

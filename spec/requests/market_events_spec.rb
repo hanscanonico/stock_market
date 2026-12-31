@@ -91,6 +91,45 @@ RSpec.describe "What happened next" do
     end
   end
 
+  describe "the questions people ask" do
+    def rows
+      get "/what-happened-next"
+      response.parsed_body.css("#market_event_questions tbody tr").map { |row| row.css("th, td").map { it.text.squish } }
+    end
+
+    before do
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      stock.update!(last_synced_at: Time.current)
+      create(:index, symbol: "^GSPC", name: "S&P 500")
+    end
+
+    it "sets each share against any day's, or a small number of cases alone, the S&P 500 first" do
+      cells = { "falls-10-percent-in-a-week" => [1_234, 61.4, 58.6], "rsi-under-30" => [7, nil, nil], "death-cross" => [0, nil, nil] }
+              .transform_values { |count, share, any| MarketEvents::MonthLaterService::Cell.new(count: count, share: share, any: any) }
+      allow(MarketEvents::MonthLaterService).to receive(:kept) { |asset:| cells if asset == stock }
+
+      expect(rows).to eq(
+        [["S&P 500", "The S&P 500 falls 10% or more in a week: See", "The S&P 500 has its RSI go under 30: See", "The S&P 500 makes a death cross: See"],
+         [stock.processed_name, "Nvidia falls 10% or more in a week: 61% of 1,234 vs 59% after any day", "Nvidia has its RSI go under 30: 7 cases", "Nvidia makes a death cross: never"]]
+      )
+    end
+
+    it "works out nothing for the visitor", :aggregate_failures do
+      allow(MarketEvents::AnswerService).to receive(:call).and_call_original
+
+      expect(rows.size).to eq(2)
+      expect(MarketEvents::AnswerService).not_to have_received(:call)
+    end
+
+    it "links the questions asked of one asset alone too" do
+      get "/what-happened-next"
+
+      expect(response.parsed_body.css(".instrument-link-list a").to_h { [it.text, it["href"]] })
+        .to eq("The S&P 500 falls 3% or more in a day" => "/what-happened-next/%5EGSPC/falls-3-percent-in-a-day",
+               "The S&P 500 closes lower 5 sessions in a row" => "/what-happened-next/%5EGSPC/5-lower-closes-in-a-row")
+    end
+  end
+
   describe "the form" do
     before { stock }
 

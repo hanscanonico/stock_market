@@ -42,10 +42,30 @@ RSpec.describe MarketStatisticsPrewarmJob do
     end
   end
 
+  it "keeps the figures of the questions about past moves" do
+    stock = create(:stock, symbol: "NVDA", last_synced_at: Time.current)
+    seed_steady_closes(stock, Date.new(2019, 12, 2)..Date.new(2022, 1, 7), "2020-09-01" => 0.7)
+    described_class.perform_now
+
+    expect(MarketEvents::MonthLaterService.kept(asset: stock)).to include("falls-10-percent-in-a-week")
+  end
+
+  it "goes on with the other assets once one has failed", :aggregate_failures do
+    first, second = %w[AAPL NVDA].map { |symbol| create(:stock, symbol: symbol) }
+    asked = []
+    allow(MarketEvents::MonthLaterService).to receive(:call) { |asset:| (asked << asset) && asset == first && raise("bad history") }
+
+    allow(Sentry).to receive(:capture_exception)
+
+    expect { described_class.perform_now }.not_to raise_error
+    expect(asked).to eq([first, second])
+    expect(Sentry).to have_received(:capture_exception).with(an_instance_of(RuntimeError), extra: { symbol: "AAPL" })
+  end
+
   it "runs soon after each sync that brings new closes" do
     schedule = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml")).deep_symbolize_keys.fetch(:production)
-    runs, *syncs = schedule.values_at(:market_statistics_prewarm, :daily_asset_update_index, :daily_asset_update_etf, :catch_up_asset_update)
-                           .map { |options| Fugit::Cron.parse(options[:schedule]) }
+    syncs = [:catch_up_asset_update, *Asset::CATEGORIES.map { :"daily_asset_update_#{it}" }]
+    runs, *syncs = schedule.values_at(:market_statistics_prewarm, *syncs).map { |options| Fugit::Cron.parse(options[:schedule]) }
 
     waits = syncs.map { |sync| sync.next_time(Time.utc(2026, 12, 28)).then { |start| runs.next_time(start) - start } }
     expect(waits).to all(be_between(5.minutes, 10.minutes))

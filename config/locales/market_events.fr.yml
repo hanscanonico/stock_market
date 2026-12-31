@@ -17,6 +17,19 @@ fr:
       title: "Que s'est-il passé ensuite, le plus souvent\u00a0?"
       intro: "Choisissez un actif et un mouvement. Voyez chaque fois où c'est arrivé et ce qui a suivi, à côté de ce qui a suivi n'importe quel jour."
       questions: "Les questions qu'on se pose"
+      question: "%{name} %{event}"
+      question_figure: "%{name} %{event}\u00a0: "
+      table:
+        legend: "À quelle fréquence chacun était plus haut un mois après le mouvement et, en dessous, un mois après n'importe quel jour. Sous 20\u00a0cas, seulement leur nombre. Chaque chiffre ouvre ses cas."
+        label: "À quelle fréquence chaque actif était plus haut un mois après un mouvement, contre n'importe quel jour"
+        any: "contre\u00a0%{any}"
+        after_any: "après n'importe quel jour"
+        cases:
+          zero: "jamais"
+          one: "1 cas"
+          other: "%{count} cas"
+        of: "sur\u00a0%{total}"
+        see: "Voir"
     form:
       asset: "Actif"
       event: "Mouvement"

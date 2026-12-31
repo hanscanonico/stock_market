@@ -20,6 +20,29 @@ module MarketEventsHelper
     options_for_select(options, symbol)
   end
 
+  def market_event_question(asset, event, key: :question)
+    t("market_events.index.#{key}", name: asset.name_in_text.upcase_first, event: market_event_text(event, :label))
+  end
+
+  # The share of cases beside that of any day, or only how many cases there are when they are too few for a share.
+  def market_event_cell(row, event)
+    cell = row.cell(event)
+    question = tag.span(market_event_question(row.asset, event, key: :question_figure), class: "visually-hidden")
+    link = link_to(question + market_event_figure(cell), market_event_path(row.asset.symbol, event), class: "underline")
+    return link unless cell&.share
+
+    total = t("market_events.index.table.of", total: number_with_delimiter(cell.count))
+    any = t("market_events.index.table.any", any: whole_percent(cell.any))
+    after = tag.span(t("market_events.index.table.after_any"), class: "visually-hidden")
+    safe_join([link, total, tag.span(safe_join([any, after], " "), class: "period-table-note")], " ")
+  end
+
+  def market_event_figure(cell)
+    return t("market_events.index.table.see") unless cell
+
+    cell.share ? whole_percent(cell.share) : t("market_events.index.table.cases", count: cell.count)
+  end
+
   def market_event_title(asset, event)
     t("market_events.show.title", name: asset.name_in_text, event: market_event_text(event, :past))
   end

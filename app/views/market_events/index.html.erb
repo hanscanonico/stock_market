@@ -6,13 +6,15 @@
   <%= render "form", symbol: @page.symbol, event: @page.event %>
 
   <h2 class="mt-8"><%= t("market_events.index.questions") %></h2>
-  <% @page.questions.each do |questions| %>
-    <h3 class="mt-4"><%= questions.name %></h3>
-    <ul class="instrument-link-list" role="list">
-      <% questions.events.each do |event| %>
-        <li><%= link_to market_event_text(event, :label).upcase_first, market_event_path(questions.symbol, event), class: "instrument-link" %></li>
+  <p class="mt-2"><%= t("market_events.index.table.legend") %></p>
+  <%= render "questions", rows: @page.rows %>
+  <% if @page.more_questions.any? %>
+    <ul class="instrument-link-list mt-4" role="list">
+      <% @page.more_questions.each do |question| %>
+        <li><%= link_to market_event_question(question.asset, question.event), market_event_path(question.asset.symbol, question.event), class: "instrument-link" %></li>
       <% end %>
     </ul>
   <% end %>
-  <p class="text-muted text-sm mt-6"><%= t("market_events.show.reading.past") %></p>
+  <p class="text-muted text-sm mt-4"><%= t("market_events.show.reading.luck") %> <%= t("market_events.show.reading.gone") %></p>
+  <p class="text-muted text-sm mt-2"><%= t("market_events.show.reading.past") %></p>
 </div>

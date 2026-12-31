@@ -1,4 +1,5 @@
 .period-table-container {
+  position: relative; /* it cuts the hidden texts of its cells too */
   overflow-x: auto;
   border-block: var(--border-width-1) solid var(--ink);
   background: var(--paper-soft);
