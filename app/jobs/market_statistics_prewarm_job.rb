@@ -8,6 +8,7 @@ class MarketStatisticsPrewarmJob < ApplicationJob
   def perform
     # Each language draws the index of its own market.
     I18n.available_locales.each { |locale| I18n.with_locale(locale) { prepare } }
+    MarketEvents::IndexPage.build.prepare
   end
 
   private

@@ -47,3 +47,6 @@ MarketEvent::INDEXED = YAML.load_file(Rails.root.join("config/market_events.yml"
     [symbol, slugs.map { |slug| MarketEvent.find(slug) }.freeze]
   end
 end.freeze
+
+# Those of every asset, side by side on the index.
+MarketEvent::COMPARED = MarketEvent::INDEXED.values.reduce(:&).freeze

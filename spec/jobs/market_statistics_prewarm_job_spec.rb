@@ -42,6 +42,14 @@ RSpec.describe MarketStatisticsPrewarmJob do
     end
   end
 
+  it "keeps the figures of the questions about past moves" do
+    stock = create(:stock, symbol: "NVDA", last_synced_at: Time.current)
+    seed_steady_closes(stock, Date.new(2019, 12, 2)..Date.new(2022, 1, 7), "2020-09-01" => 0.7)
+    described_class.perform_now
+
+    expect(MarketEvents::MonthLaterService.kept(asset: stock).cells).to include("falls-10-percent-in-a-week")
+  end
+
   it "runs soon after each sync that brings new closes" do
     schedule = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml")).deep_symbolize_keys.fetch(:production)
     runs, *syncs = schedule.values_at(:market_statistics_prewarm, :daily_asset_update_index, :daily_asset_update_etf, :catch_up_asset_update)
