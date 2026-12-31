@@ -168,6 +168,42 @@ RSpec.describe Assets::ReturnsStripService do
       end
     end
 
+    context "with an asset that is no longer quoted" do
+      let(:gone) { create(:stock, symbol: "GONE") }
+
+      before do
+        travel_to Time.utc(2026, 12, 23, 17)
+        closes = { Date.new(2025, 9, 18) => 50.0, Date.new(2025, 12, 31) => 80.0, Date.new(2026, 8, 18) => 100.0, Date.new(2026, 9, 18) => 110.0 }
+        seed_asset_values(gone, closes.keys) { |date, _i| { close: closes[date] } }
+      end
+
+      def returns(**) = described_class.call(asset: gone, **).select { |cell| cell[:available] }.to_h { |cell| [cell[:label], cell[:value].round(2).to_f] }
+
+      it "counts each period back from its last close" do
+        expect(returns).to eq("1W" => 10.0, "1M" => 10.0, "3M" => 37.5, "6M" => 37.5, "YTD" => 37.5, "1Y" => 120.0)
+      end
+
+      it "counts from the last close of a company bought out days ago too" do
+        travel_to Time.utc(2026, 9, 28, 17)
+        takeover = AssetTakeover.new(symbol: "GONE", closed_on: Date.new(2026, 9, 21), cash_per_share: 110.to_d)
+        stub_const("AssetTakeover::REGISTRY", { "GONE" => takeover })
+
+        expect(returns).to include("1W" => 10.0, "1M" => 10.0)
+      end
+
+      it "has no returns without a single close" do
+        stub_const("AssetTakeover::REGISTRY", { "NONE" => AssetTakeover.new(symbol: "NONE", closed_on: Date.new(2026, 9, 21), cash_per_share: 1.to_d) })
+
+        expect(described_class.call(asset: create(:stock, symbol: "NONE"))).to be_nil
+      end
+
+      it "names the year it ended in once that is over" do
+        travel_to Time.utc(2027, 2, 1, 17)
+
+        expect(described_class.call(asset: gone).to_h { |cell| cell.values_at(:label, :year) }.compact).to eq("YTD" => 2026)
+      end
+    end
+
     context "with a converted bar dated after today" do
       let(:fx_pair) { create(:foreign_exchange, base_currency: "EUR", quote_currency: "USD") }
 

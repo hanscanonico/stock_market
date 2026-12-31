@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Comparisons::SharedSessions do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:today) { Date.new(2026, 12, 24) }
   let(:days) { [Date.new(2025, 12, 24), Date.new(2026, 12, 17), Date.new(2026, 12, 23)] }
   let(:stock) { priced(create(:stock, currency: "USD"), 100, 120, 126) }
@@ -42,6 +44,18 @@ RSpec.describe Comparisons::SharedSessions do
 
     expect(cells(stock, etf, currency: "EUR")["1y"][:changes]).to eq([5, 0])
     expect(cells(stock, rate, currency: "EUR")["1y"][:changes]).to eq([5, 50])
+  end
+
+  it "counts back from the last close of a company bought out days ago", :aggregate_failures do
+    travel_to Time.utc(2026, 12, 30, 17)
+    takeover = AssetTakeover.new(symbol: stock.symbol, closed_on: days.last, cash_per_share: 126.to_d)
+    { stock => 105, etf => 250 }.each { |asset, close| seed_asset_values(asset, [Date.new(2026, 12, 16)]) { { close: close } } }
+    week = -> { described_class.new([stock, etf]).returns_strip.first }
+
+    expect(week.call).to include(available: false)
+    stub_const("AssetTakeover::REGISTRY", { stock.symbol => takeover })
+    expect(week.call).to include(changes: [20, -4], from: Date.new(2026, 12, 16))
+    expect(described_class.new([stock, etf], today: days.last - 1).returns_strip.first[:from]).to be_nil
   end
 
   it "has no date without a session in common" do

@@ -13,6 +13,7 @@ RSpec.describe Retirable do
     "a symbol that left the lists and has an old price" => ["HOLX", "2026-04-07", true],
     "a company bought for cash, from the day the deal closed" => ["MKTX", "2026-12-21", true],
     "a listed symbol during an outage" => ["AAPL", "2026-11-02", false],
+    "a symbol outside the lists whose last price is ten days old" => ["SYMX", "2026-12-14", false],
     "a symbol outside the lists with a recent price" => ["SYMX", "2026-12-23", false],
     "a symbol without a price yet" => ["SYMX", nil, false]
   }.each do |situation, (symbol, date, retired)|

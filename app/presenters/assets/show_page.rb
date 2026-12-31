@@ -100,7 +100,6 @@ module Assets
                          end
     end
 
-    # A stock that stopped trading long ago has none left to show.
     def returns? = Array(returns_strip).pluck(:available).any?
 
     # The live updates redraw the cells whose id starts with live_.

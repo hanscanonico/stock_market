@@ -46,6 +46,7 @@ module Assets
       @source_currency = source_currency || asset.currency
       @target_currency = target_currency || @source_currency
       @today = today
+      @counted_from = (asset.current_price_date if asset.retired?(on: today)) || today
     end
 
     def call
@@ -75,8 +76,8 @@ module Assets
 
     # An open page asks every 15 seconds. In the first days of January, the newest session may still be last year's.
     def compared_closes
-      starts = [@today, @today - Asset::STALE_AFTER_DAYS].product(WINDOWS).map do |session, window|
-        self.class.start_of(window, today: @today, session: session)
+      starts = [@counted_from, @counted_from - Asset::STALE_AFTER_DAYS].product(WINDOWS).map do |session, window|
+        self.class.start_of(window, today: @counted_from, session: session)
       end
       @asset.asset_values.where(COMPARED_SQL, asset_id: @asset.id, starts: starts.uniq)
             .order(:date).pluck(:date, :close)
@@ -84,13 +85,13 @@ module Assets
 
     # All of them: a day without an exchange rate leaves its place to the last one that has it.
     def values_since_first_start
-      earliest = WINDOWS.map { |window| window[:anchor].call(@today) }.min
+      earliest = WINDOWS.map { |window| window[:anchor].call(@counted_from) }.min
       first_needed = @asset.asset_values.where(date: ..earliest).maximum(:date) || earliest
       @asset.asset_values.where(date: first_needed..).order(date: :asc)
     end
 
     def build_cell(window, history, latest)
-      start = self.class.start_of(window, today: @today, session: latest.first)
+      start = self.class.start_of(window, today: @counted_from, session: latest.first)
       from, first_close = bar_with_a_later_one(history, start)
 
       cell = { key: window[:label].downcase, label: window[:label], until: latest.first }
