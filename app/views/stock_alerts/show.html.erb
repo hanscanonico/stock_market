@@ -5,7 +5,7 @@
   <div class="alert-promise">
     <div>
       <h1><%= t("stock_alerts.title") %></h1>
-      <p><%= t("stock_alerts.intro") %></p>
+      <p class="page-lead"><%= t("stock_alerts.intro") %></p>
       <p><%= render "action" %></p>
       <p class="text-muted text-sm"><%= t("stock_alerts.price", count: @page.free_alerts) %> <%= paywall_link_to t("stock_alerts.pro") %></p>
     </div>

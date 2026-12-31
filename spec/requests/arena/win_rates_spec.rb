@@ -27,7 +27,7 @@ RSpec.describe "Arena win rates" do
 
       answer = "Of the 2 tests on a single asset that won more than half of their trades, 0 beat simply holding it. " \
                "Of the 2 that won half or less, 2 did."
-      expect(text(".arena-lead")).to eq(answer)
+      expect(text(".page-lead")).to eq(answer)
       expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
       expect(response.parsed_body.at_css("title").text).to start_with("High Win Rate, More Profit? 4 Backtests Compared")
       expect(response.body).not_to include('content="noindex')
@@ -64,7 +64,7 @@ RSpec.describe "Arena win rates" do
     it "is translated, and linked from the tests in the same language", :aggregate_failures do
       get "/fr/alpha-arena/win-rate"
       expect(text("h1")).to eq("Gagner plus souvent rapporte-t-il plus\u00a0?".squish)
-      expect(text(".arena-lead")).to include("0 font mieux qu'acheter et conserver. Sur les 2 autres, 2 font mieux.")
+      expect(text(".page-lead")).to include("0 font mieux qu'acheter et conserver. Sur les 2 autres, 2 font mieux.")
 
       %w[/fr/alpha-arena/examples /fr/alpha-arena/examples/golden-cross/spy].each do |path|
         get path
@@ -100,9 +100,9 @@ RSpec.describe "Arena win rates" do
     it "opens with the stocks, compared to the dollar, without the tests that closed too few trades", :aggregate_failures do
       get arena_win_rate_path
 
-      expect(text(".arena-lead")).to eq("On 4 US stocks, strategies made more than simply holding in 33% of the tests where they " \
-                                        "won more than half of their trades, and in 50% of the others.")
-      expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(text(".arena-lead"))
+      expect(text(".page-lead")).to eq("On 4 US stocks, strategies made more than simply holding in 33% of the tests where they " \
+                                       "won more than half of their trades, and in 50% of the others.")
+      expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(text(".page-lead"))
       expect(response.parsed_body.at_css("title").text).to start_with("High Win Rate, More Profit? 7 Backtests Compared")
       expect(response.body).to include("33% of the tests that won more than half of their trades lost money, against 50% of the others.")
       expect(text(".arena-notes")).to include("in 7 of the 7 tests on US stocks").and include("not of the table by strategy")
@@ -142,14 +142,14 @@ RSpec.describe "Arena win rates" do
       Arena::StockResult.update_all(winning_trades_count: 9, closed_trades_count: 10)
       get arena_win_rate_path
 
-      expect(text(".arena-lead")).to start_with("Of the 2 tests on a single asset")
+      expect(text(".page-lead")).to start_with("Of the 2 tests on a single asset")
     end
 
     it "is translated", :aggregate_failures do
       get "/fr/alpha-arena/win-rate"
 
-      expect(text(".arena-lead")).to eq("Sur 4 actions américaines, les stratégies rapportent plus qu'acheter et conserver dans " \
-                                        "33 % des tests où elles gagnent plus d'une transaction sur deux, et dans 50 % des autres.")
+      expect(text(".page-lead")).to eq("Sur 4 actions américaines, les stratégies rapportent plus qu'acheter et conserver dans " \
+                                       "33 % des tests où elles gagnent plus d'une transaction sur deux, et dans 50 % des autres.")
       expect(text("[aria-label='Les résultats selon le taux de réussite']")).to include("Ont perdu de l'argent")
     end
   end

@@ -2,7 +2,7 @@
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("january_effects.title") %></h1>
-  <p class="mt-4"><%= t("january_effects.intro") %></p>
+  <p class="page-lead"><%= t("january_effects.intro") %></p>
   <% if @page.any? %>
     <p class="mt-4"><strong><%= t("january_effects.answer", ahead: @page.january.ahead, total: @page.january.total, year: @page.first_year, gap: article_percent(@page.january.gap, precision: 2, unit: false)) %></strong></p>
     <p class="mt-4"><%= january_effect_months_text(@page) %></p>

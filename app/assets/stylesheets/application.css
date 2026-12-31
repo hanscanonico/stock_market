@@ -17,6 +17,15 @@ body {
 
 .back-link:hover { color: var(--ink); }
 
+.page-lead {
+  color: var(--ink-secondary);
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 48em) {
+  .page-lead { font-size: var(--font-size-base); }
+}
+
 /* A title and its buttons, which go under it where there is no room beside. */
 .title-row {
   display: flex;

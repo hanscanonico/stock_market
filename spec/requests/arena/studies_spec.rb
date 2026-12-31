@@ -47,7 +47,7 @@ RSpec.describe "Arena studies on the front page" do
       expect(answers.size).to eq(13)
       answers.each do |path, answer|
         get path
-        expect(response.parsed_body.at_css(".arena-lead").text.squish).to eq(answer)
+        expect(response.parsed_body.at_css(".page-lead").text.squish).to eq(answer)
       end
     end
   end

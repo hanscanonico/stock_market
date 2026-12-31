@@ -1,7 +1,7 @@
 <% set_seo(title: t("witching_days.seo.title", year: @page.year), description: t("witching_days.seo.description", year: @page.year), canonical: witching_days_path) %>
 <div class="container container-narrow mt-6">
   <h1><%= t("witching_days.title") %></h1>
-  <p class="mt-4"><%= t("witching_days.intro") %></p>
+  <p class="page-lead"><%= t("witching_days.intro") %></p>
   <% if @page.markets.any? %>
     <p class="mt-4"><strong><%= witching_days_answer(@page.markets.first) %></strong></p>
     <p class="mt-4"><%= witching_days_latest(@page.markets.first) %></p>

@@ -2,7 +2,7 @@
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
   <h1><%= t("latest_sessions.title") %></h1>
-  <p class="mt-4"><%= t("latest_sessions.intro") %></p>
+  <p class="page-lead"><%= t("latest_sessions.intro") %></p>
   <% if @page.markets.any? %>
     <%= render layout: "shared/sections" do %>
       <%= render partial: "market", collection: @page.markets, as: :market %>

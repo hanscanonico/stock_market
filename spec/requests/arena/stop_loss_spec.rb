@@ -30,9 +30,9 @@ RSpec.describe "Arena stop-loss tests" do
   it "counts what each stop-loss did to the same tests", :aggregate_failures do
     get arena_stop_loss_path
 
-    expect(response.parsed_body.at_css(".arena-lead").text.squish)
+    expect(response.parsed_body.at_css(".page-lead").text.squish)
       .to eq("In 3 backtests, a 10% stop-loss left more money in 1, changed nothing in 0 and left less in 2.")
-    expect(response.parsed_body.at_css(".arena-lead + p").text).to include("from Dec 21, 2016 to Dec 21, 2026")
+    expect(response.parsed_body.at_css(".page-lead + p").text).to include("from Dec 21, 2016 to Dec 21, 2026")
     expect(table_rows(0)).to eq([["5%", "0", "1", "2", "1", "0", "-17.50%"],
                                  ["10%", "1", "0", "2", "1", "1", "-20.00%"],
                                  ["20%", "0", "3", "0", "0", "0", "—"]])
@@ -92,7 +92,7 @@ RSpec.describe "Arena stop-loss tests" do
       store_limits(:trailing_stop, "breakout", "SPY", [100_000, 100_000, 100_000])
       get arena_stop_loss_path
 
-      expect(response.parsed_body.at_css(".arena-lead").text).to include("a 10% stop-loss left more money in 1")
+      expect(response.parsed_body.at_css(".page-lead").text).to include("a 10% stop-loss left more money in 1")
       section = response.parsed_body.at_css("#trailing-stop + .arena-notes")
       expect(section.text.squish)
         .to include("In 3 backtests, a 10% trailing stop left more money in 1, changed nothing in 1 and left less in 1. " \

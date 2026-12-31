@@ -2,7 +2,7 @@
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("super_bowls.title") %></h1>
-  <p class="mt-4"><%= t("super_bowls.intro") %></p>
+  <p class="page-lead"><%= t("super_bowls.intro") %></p>
   <% if @page.last_date %>
     <%= render "answer", page: @page %>
     <%= render layout: "shared/sections" do %>

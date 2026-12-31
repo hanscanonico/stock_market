@@ -2,7 +2,7 @@
 
 <div class="container container-narrow mt-6">
   <h1><%= t("overnight_returns.title") %></h1>
-  <p class="mt-4"><%= t("overnight_returns.intro") %></p>
+  <p class="page-lead"><%= t("overnight_returns.intro") %></p>
   <% if @page.markets.any? %>
     <%= render layout: "shared/sections" do %>
       <%= section_title t("overnight_returns.day_trading.title") %>

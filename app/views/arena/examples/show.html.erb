@@ -7,7 +7,7 @@
   <%= render "arena/topbar", back: t("arena.examples.back"), path: arena_examples_path %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(t("arena.examples.title", name: @page.name)) %></h1>
-    <p class="arena-lead"><%= @page.lead %></p>
+    <p class="page-lead"><%= @page.lead %></p>
   </header>
 
   <%= render "arena/backtests/outcome", page: result, on_stocks: tested_on_stocks(@page) %>

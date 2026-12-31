@@ -2,12 +2,6 @@
   max-width: var(--measure);
 }
 
-.arena-lead {
-  font-size: var(--font-size-lg);
-  color: var(--ink-secondary);
-  margin: 0 0 var(--space-3);
-}
-
 .arena-tabs {
   display: flex;
   flex-wrap: wrap;

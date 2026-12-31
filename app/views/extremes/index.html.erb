@@ -2,7 +2,7 @@
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("extremes.title") %></h1>
-  <p class="mt-4"><%= t("extremes.intro") %></p>
+  <p class="page-lead"><%= t("extremes.intro") %></p>
   <% if @page.indexes.any? %>
     <%= render layout: "shared/sections" do %>
       <%= render partial: "index", collection: @page.indexes, as: :index %>

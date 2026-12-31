@@ -7,7 +7,7 @@
   <%= link_to t("arena.examples.back"), arena_examples_path, class: "back-link" %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(headline) %></h1>
-    <p class="arena-lead"><%= arena_best_strategy_answer(@page) %></p>
+    <p class="page-lead"><%= arena_best_strategy_answer(@page) %></p>
     <p class="text-muted">
       <%= t("arena.best_strategy.scope", strategies: @page.rows.size, assets: @page.assets_count,
                                          from: arena_date(@page.starts_on), to: arena_date(@page.data_through)) %>

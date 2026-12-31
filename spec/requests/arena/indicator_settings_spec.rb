@@ -22,7 +22,7 @@ RSpec.describe "Arena tests of indicator settings" do
   it "counts what every moved number did, and names the test that depends on them the most", :aggregate_failures do
     get arena_indicator_settings_path
 
-    lead = response.parsed_body.at_css(".arena-lead")
+    lead = response.parsed_body.at_css(".page-lead")
     expect(lead.text).to eq("We changed one number at a time in 2 well-known strategies. Of 16 versions, 4 ended with more " \
                             "money than the original, 11 with less and 1 with the same amount.")
     expect(lead.next_element.text).to include("200-day average on Apple ended at $100,000, and between $90,000 and $400,000")
@@ -55,7 +55,7 @@ RSpec.describe "Arena tests of indicator settings" do
   it "reads well in French" do
     get "/fr/alpha-arena/indicator-settings"
 
-    expect(response.parsed_body.at_css(".arena-lead").text)
+    expect(response.parsed_body.at_css(".page-lead").text)
       .to include("Sur 16 versions, 4 ont fini avec plus d'argent que l'original, 11 avec moins et 1 avec le même montant.")
     expect(response.body).not_to match(/translation missing/i)
   end

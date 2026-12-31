@@ -12,7 +12,7 @@ RSpec.describe "Arena strategies against each other" do
 
   def rows(table) = table.css("tbody tr").map { |row| row.css("th, td").map { |cell| cell.text.squish } }
   def tables = response.parsed_body.css("table")
-  def lead = response.parsed_body.at_css(".arena-lead").text.squish
+  def lead = response.parsed_body.at_css(".page-lead").text.squish
 
   before do
     templates = %w[rsi_30_70 macd_crossover].map { |key| Arena::RuleTemplate.find(key) }

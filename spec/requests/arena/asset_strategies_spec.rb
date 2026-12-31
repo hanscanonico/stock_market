@@ -31,7 +31,7 @@ RSpec.describe "Arena strategies on one asset" do
     answer = "“Golden cross” finished first of the 2 strategies compared on Bitcoin. It turned $100,000 into $120,000. " \
              "Simply holding made it $105,000."
     expect(text("h1")).to eq("Which trading strategy worked best on Bitcoin?")
-    expect(text(".arena-lead")).to eq(answer)
+    expect(text(".page-lead")).to eq(answer)
     expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
     expect(text("title")).to start_with("Bitcoin Trading Strategies: 2 Backtests Compared")
     expect(response.body).to include("No strategy fell less than “Breakout”: -12.00% at worst, against -30.00% when holding.")
@@ -41,8 +41,8 @@ RSpec.describe "Arena strategies on one asset" do
   it "says so if even the best one made less than holding" do
     get "/alpha-arena/strategies/spy"
 
-    expect(text(".arena-lead")).to eq("“Breakout” finished first of the 3 strategies compared on the S&P 500 (SPY), but didn't beat " \
-                                      "simply holding. It turned $100,000 into $103,000. Holding made it $105,000.")
+    expect(text(".page-lead")).to eq("“Breakout” finished first of the 3 strategies compared on the S&P 500 (SPY), but didn't beat " \
+                                     "simply holding. It turned $100,000 into $103,000. Holding made it $105,000.")
   end
 
   it "ranks the strategies with simply holding, and draws the first, the calmest and holding", :aggregate_failures do

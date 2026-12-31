@@ -1,7 +1,7 @@
 <% set_seo(title: t("clock_changes.seo.title", year: @page.gaps.first.end.year), description: t("clock_changes.seo.description"), canonical: clock_changes_path) %>
 <div class="container container-narrow mt-6">
   <h1><%= t("clock_changes.title") %></h1>
-  <p class="mt-4"><%= t("clock_changes.intro") %></p>
+  <p class="page-lead"><%= t("clock_changes.intro") %></p>
   <% if @page.markets.any? %>
     <p class="mt-4"><strong><%= clock_change_answer(@page.markets.first) %></strong></p>
     <p class="mt-4"><%= clock_change_worst(@page.markets.first) %></p>

@@ -33,7 +33,7 @@ RSpec.describe "Arena profit target tests" do
     get arena_take_profit_path
 
     answer = "In 3 backtests, selling at a 20% gain left more money in 1, changed nothing in 1 and left less in 1."
-    expect(response.parsed_body.at_css(".arena-lead").text.squish).to eq(answer)
+    expect(response.parsed_body.at_css(".page-lead").text.squish).to eq(answer)
     expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
     expect(response.parsed_body.at_css("thead th").text).to eq("Profit target")
     expect(table_rows(0)).to eq([["10%", "0", "1", "2", "1", "0", "-32.50%"], ["20%", "1", "1", "1", "1", "0", "-10.00%"],
@@ -75,7 +75,7 @@ RSpec.describe "Arena profit target tests" do
   it "is in French too, with its figures" do
     get "/fr/alpha-arena/take-profit"
 
-    expect(response.parsed_body.at_css(".arena-lead").text)
+    expect(response.parsed_body.at_css(".page-lead").text)
       .to eq("Sur 3 tests, vendre dès 20\u00a0% de gain a laissé plus d'argent dans 1 cas, n'a rien changé dans 1 et en a " \
              "laissé moins dans 1.")
   end

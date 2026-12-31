@@ -18,13 +18,13 @@ RSpec.describe "Arena well-known rotations" do
     get arena_rotations_path
 
     answer = "None of these 2 well-known rotations has made more than the S&P 500 since June 2007. All of them had a smaller worst drop."
-    expect(text(".arena-lead")).to eq(answer)
+    expect(text(".page-lead")).to eq(answer)
     expect(description).to start_with(answer)
-    expect(text(".arena-lead + p")).to eq(
+    expect(text(".page-lead + p")).to eq(
       "Sector rotation made the most: $100,000 became $200,000, against $290,000 in the S&P 500. " \
       "Dual momentum fell the least from a high: -13.00%, against -37.00%."
     )
-    expect(text(".arena-lead + p + p")).to eq(
+    expect(text(".page-lead + p + p")).to eq(
       "The first day counts, as it sets the day of every choice that follows: started up to four weeks later, " \
       "dual momentum would have ended between $120,000 and $240,000."
     )
@@ -43,8 +43,8 @@ RSpec.describe "Arena well-known rotations" do
 
   it "speaks French", :aggregate_failures do
     get arena_rotations_path(locale: :fr)
-    expect(text(".arena-lead")).to eq("Aucune de ces 2 rotations connues n'a fait mieux que le S&P 500 depuis juin 2007. " \
-                                      "Toutes ont perdu moins que lui dans leur pire baisse.")
+    expect(text(".page-lead")).to eq("Aucune de ces 2 rotations connues n'a fait mieux que le S&P 500 depuis juin 2007. " \
+                                     "Toutes ont perdu moins que lui dans leur pire baisse.")
     expect(rows.map(&:first).last(2)).to eq(["Rotation sectorielle Les 3 meilleurs des 9 sur 6 mois",
                                              "Dual momentum Le meilleur des 2 sur 12 mois, ou AGG"])
 
@@ -56,7 +56,7 @@ RSpec.describe "Arena well-known rotations" do
     get arena_rotation_path("dual-momentum")
 
     expect(text("h1")).to eq("Dual momentum, tested on real prices")
-    expect(text(".arena-lead")).to start_with("Gary Antonacci's Global Equities Momentum")
+    expect(text(".page-lead")).to start_with("Gary Antonacci's Global Equities Momentum")
     expect(response.parsed_body.css(".arena-header .arena-rulebook li").map { |line| line.text.squish })
       .to eq(["Holds the asset that rose the most over the last 12 months, among EFA and SPY", "Holds AGG instead if it fell",
               "Chooses again every month, counted from the day it starts"])

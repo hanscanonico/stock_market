@@ -3,7 +3,7 @@
 
 <div class="container container-narrow mt-6">
   <h1><%= t("purchase_days.title") %></h1>
-  <p class="mt-4"><%= t("purchase_days.intro") %></p>
+  <p class="page-lead"><%= t("purchase_days.intro") %></p>
   <% if @page.indexes.any? %>
     <%= render layout: "shared/sections" do %>
       <%= render partial: "index_table", collection: @page.indexes, as: :index %>

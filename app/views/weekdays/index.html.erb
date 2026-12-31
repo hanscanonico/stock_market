@@ -2,7 +2,7 @@
 
 <div class="container container-narrow mt-6">
   <h1><%= t("weekdays.title") %></h1>
-  <p class="mt-4"><%= t("weekdays.intro") %></p>
+  <p class="page-lead"><%= t("weekdays.intro") %></p>
   <% if @page.indexes.any? %>
     <%= render layout: "shared/sections" do %>
       <%= render partial: "index", collection: @page.indexes, as: :index %>

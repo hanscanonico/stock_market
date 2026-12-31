@@ -47,7 +47,7 @@ RSpec.describe "Arena::Examples" do
     create(:arena_backtest, :example, :often_right, example_symbol: "SPY", sides: { "2025-04-01" => "buy" })
     get "/alpha-arena/examples/golden-cross/spy"
 
-    expect(response.parsed_body.at_css(".arena-lead").text)
+    expect(response.parsed_body.at_css(".page-lead").text)
       .to eq("Own the S&P 500 (SPY) only while the 50-day average price is above the 200-day average. " \
              "The money waits in cash the rest of the time.")
     outline = response.parsed_body.css("main h1, main h2, main canvas, main .arena-stats, main p:contains('no real trades')")
@@ -136,7 +136,7 @@ RSpec.describe "Arena::Examples" do
   describe "the page of them all" do
     def lead(path = nil)
       get "#{path}/alpha-arena/examples"
-      response.parsed_body.at_css(".arena-lead").text.tr("\u00a0\u202f", " ")
+      response.parsed_body.at_css(".page-lead").text.tr("\u00a0\u202f", " ")
     end
 
     it "answers its question with the tests on all the stocks, in both languages", :aggregate_failures do

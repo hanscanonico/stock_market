@@ -1,7 +1,7 @@
 <% set_seo(title: t("month_turns.seo.title"), description: t("month_turns.seo.description"), canonical: month_turns_path) %>
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
   <h1><%= t("month_turns.title") %></h1>
-  <p class="mt-4"><%= t("month_turns.intro") %></p>
+  <p class="page-lead"><%= t("month_turns.intro") %></p>
   <% if @page.indexes.any? %>
     <p class="mt-4"><strong><%= month_turns_answer(@page.indexes.first) %></strong></p>
     <p class="mt-4"><%= month_turns_latest(@page.indexes.first) %> <%= month_turns_total(@page.indexes.first) %></p>

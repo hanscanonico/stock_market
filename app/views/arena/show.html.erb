@@ -10,7 +10,7 @@
       <% elsif @agent_page.horizons.empty? %>
         <p class="mb-3"><span class="badge badge-info"><%= t("arena.horizons.#{@agent_page.agent.horizon}") %></span></p>
       <% end %>
-      <p class="arena-lead"><%= @agent_page.strategy_description %></p>
+      <p class="page-lead"><%= @agent_page.strategy_description %></p>
       <%= render "arena/recipe", recipe: @agent_page.recipe, in_rounds: !@agent_page.agent.continuous? %>
       <p class="text-sm text-muted"><%= render "arena/settings", settings: @agent_page.settings %></p>
     </header>

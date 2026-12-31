@@ -28,7 +28,7 @@ RSpec.describe "Arena tests against random dates" do
 
       answer = "Of 20 tests on a single asset, 1 did better than 95% of the same trades made on random dates. Luck alone would " \
                "give about 1. Taken together, the tests don't show that these strategies pick better days than chance."
-      expect(text(".arena-lead")).to eq(answer)
+      expect(text(".page-lead")).to eq(answer)
       expect(response.parsed_body.at_css("meta[name=description]")["content"]).to eq(answer)
       expect(text("title")).to start_with("Skill or Luck? 20 Backtests Against Random Dates")
       expect(response.body).not_to include('content="noindex')
@@ -58,7 +58,7 @@ RSpec.describe "Arena tests against random dates" do
     it "speaks French", :aggregate_failures do
       get "/fr/alpha-arena/skill-or-luck"
 
-      expect(text(".arena-lead"))
+      expect(text(".page-lead"))
         .to eq("Sur 20 tests portant sur un seul actif, 1 a fait mieux que 95 % des mêmes achats et ventes à des dates tirées au " \
                "hasard. La chance seule en donnerait environ 1. Dans l'ensemble, les tests ne montrent pas que ces " \
                "stratégies choisissent mieux leurs jours que le hasard.")
@@ -97,10 +97,10 @@ RSpec.describe "Arena tests against random dates" do
 
     it "says why that proves nothing", :aggregate_failures do
       get "/alpha-arena/skill-or-luck"
-      expect(text(".arena-lead")).to include("8 did better than 95%").and include("many of them share an asset or a strategy")
+      expect(text(".page-lead")).to include("8 did better than 95%").and include("many of them share an asset or a strategy")
 
       get "/fr/alpha-arena/skill-or-luck"
-      expect(text(".arena-lead")).to include("8 ont fait mieux que 95 %").and include("beaucoup d'entre eux partagent un actif")
+      expect(text(".page-lead")).to include("8 ont fait mieux que 95 %").and include("beaucoup d'entre eux partagent un actif")
     end
   end
 
@@ -110,7 +110,7 @@ RSpec.describe "Arena tests against random dates" do
     it "agrees its French verbs", :aggregate_failures do
       get "/fr/alpha-arena/skill-or-luck"
 
-      expect(text(".arena-lead")).to include("aucun n'a fait mieux que 95 %")
+      expect(text(".page-lead")).to include("aucun n'a fait mieux que 95 %")
       expect(response.body).to include("et 1 de ses 5 tests a fait mieux que la moitié")
 
       Arena::Backtest.where(random_beaten_pct: 60).update!(random_beaten_pct: 45)

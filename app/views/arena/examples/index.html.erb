@@ -6,7 +6,7 @@
     <header class="arena-header">
       <p class="visually-hidden" role="status" data-announcer-target="status"></p>
       <h1><%= whole_words(t("arena.examples.headline")) %></h1>
-      <p class="arena-lead"><%= arena_examples_answer(@page) %></p>
+      <p class="page-lead"><%= arena_examples_answer(@page) %></p>
     </header>
     <%= render "arena/tested_ideas/idea", idea: @page.idea if @page.idea %>
     <div>

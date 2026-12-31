@@ -7,7 +7,7 @@
   <%= link_to t("arena.examples.back"), arena_examples_path, class: "back-link" %>
   <header class="arena-header mb-6">
     <h1><%= whole_words(headline) %></h1>
-    <p class="arena-lead"><%= arena_classics_answer(@page) %></p>
+    <p class="page-lead"><%= arena_classics_answer(@page) %></p>
     <p><%= arena_classics_extremes(@page) %></p>
     <% if @page.luckiest %>
       <p><%= arena_classics_luck(@page) %></p>
