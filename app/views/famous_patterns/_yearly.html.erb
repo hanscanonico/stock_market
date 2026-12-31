@@ -1,24 +1,34 @@
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("famous_patterns.yearly.table") %>">
-  <table class="period-table period-table-compact">
+  <table class="period-table period-table-compact period-table-wrapping">
     <thead>
       <tr>
-        <% %w[pattern right_before right_since rises_since before since left chance].each do |column| %>
-          <th scope="col"><span class="whitespace-normal"><%= t("famous_patterns.columns.#{column}") %></span></th>
+        <th scope="col"><%= t("famous_patterns.columns.pattern") %></th>
+        <% outcomes.each do |outcome| %>
+          <th scope="col"><%= famous_pattern_link(outcome) %></th>
         <% end %>
       </tr>
     </thead>
     <tbody>
-      <% outcomes.each do |outcome| %>
-        <tr>
-          <th scope="row"><%= famous_pattern_link(outcome) %></th>
-          <td><%= t("famous_patterns.yearly.right", right: outcome.before.right, total: outcome.before.total) %></td>
-          <td><%= t("famous_patterns.yearly.right", right: outcome.since.right, total: outcome.since.total) %></td>
-          <td><%= t("famous_patterns.yearly.right", right: outcome.since.rises, total: outcome.since.total) %></td>
-          <%= render "extra", outcome: outcome, era: outcome.before, years: t("famous_patterns.columns.years_to", year: outcome.year) %>
-          <%= render "extra", outcome: outcome, era: outcome.since, years: t("famous_patterns.columns.years_since", year: outcome.pattern.first_year_since) %>
-          <td><%= famous_pattern_left(outcome) %> <span class="period-table-note"><%= famous_pattern_verdict_note(outcome) %></span></td>
-          <td><%= famous_pattern_chance(outcome) %></td>
-        </tr>
+      <%= render layout: "yearly_row", locals: { column: "right_before", outcomes: outcomes } do |outcome| %>
+        <td><%= t("famous_patterns.yearly.right", right: outcome.before.right, total: outcome.before.total) %></td>
+      <% end %>
+      <%= render layout: "yearly_row", locals: { column: "right_since", outcomes: outcomes } do |outcome| %>
+        <td><%= t("famous_patterns.yearly.right", right: outcome.since.right, total: outcome.since.total) %></td>
+      <% end %>
+      <%= render layout: "yearly_row", locals: { column: "rises_since", outcomes: outcomes } do |outcome| %>
+        <td><%= t("famous_patterns.yearly.right", right: outcome.since.rises, total: outcome.since.total) %></td>
+      <% end %>
+      <%= render layout: "yearly_row", locals: { column: "before", outcomes: outcomes } do |outcome| %>
+        <%= render "extra", outcome: outcome, era: outcome.before, years: t("famous_patterns.columns.years_to", year: outcome.year) %>
+      <% end %>
+      <%= render layout: "yearly_row", locals: { column: "since", outcomes: outcomes } do |outcome| %>
+        <%= render "extra", outcome: outcome, era: outcome.since, years: t("famous_patterns.columns.years_since", year: outcome.pattern.first_year_since) %>
+      <% end %>
+      <%= render layout: "yearly_row", locals: { column: "left", outcomes: outcomes } do |outcome| %>
+        <td><%= famous_pattern_left(outcome) %> <span class="period-table-note font-sans"><%= famous_pattern_verdict_note(outcome) %></span></td>
+      <% end %>
+      <%= render layout: "yearly_row", locals: { column: "chance", outcomes: outcomes } do |outcome| %>
+        <td><span class="font-sans whitespace-normal"><%= famous_pattern_chance(outcome) %></span></td>
       <% end %>
     </tbody>
   </table>

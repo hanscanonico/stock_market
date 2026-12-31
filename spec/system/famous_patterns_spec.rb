@@ -25,7 +25,7 @@ RSpec.describe "Famous patterns before and since they were published" do
   def rows(table) = all("table")[table].all("tbody tr").map { |row| row.all("th, td").map { |cell| cell.text.squish }.join(" | ") }
 
   before do
-    driven_by(:rack_test)
+    driven_by(:rack_test) unless RSpec.current_example.metadata[:js]
     travel_to(Date.new(2026, 12, 2))
   end
 
@@ -41,8 +41,10 @@ RSpec.describe "Famous patterns before and since they were published" do
                                                          "Above the 200-day average", "November to April"])
     mondays = rows(0).find { it.start_with?("Weak Mondays") }
     expect(mondays).to match(/\AWeak Mondays \| −1\.2\d to 1973 \| \S+ since 1974 \| \S+ Gone \| Could be chance\z/)
-    expect(rows(1).map { it.split(" | ").first }).to eq(["January barometer", "Super Bowl indicator"])
-    expect(rows(1).first).to match(/\AJanuary barometer \| \d+ of 20 \| \d+ of 53 \| \d+ of 53 \|/)
+    expect(all("table")[1].all("thead th").map(&:text)).to eq(["Pattern", "January barometer", "Super Bowl indicator"])
+    expect(rows(1).map { it.split(" | ").first }).to eq(["Right before", "Right since", "Always saying “up”, since", "Extra before",
+                                                         "Extra since", "What's left", "Beats chance?"])
+    expect(rows(1).first(3)).to match([/ \| \d+ of 20 \| \d+ of \d+\z/, / \| \d+ of 53 \|/, / \| \d+ of 53 \|/])
     expect(page).to have_text(/Since 1973, it was right \d+ years of 53: (fewer|more|as many)/)
     expect(page).to have_text("But with 9 patterns tested, about one time in 5 at least one of them passes by luck.")
     expect(page).to have_link("Frank Cross", href: "https://doi.org/10.2469/faj.v29.n6.67")
@@ -58,6 +60,19 @@ RSpec.describe "Famous patterns before and since they were published" do
 
     expect(page).to have_css("h1", text: "Les règles célèbres de la Bourse marchent-elles encore ?")
     expect(rows(0).find { it.start_with?("Le lundi faible") }).to match(/−1,2\d jusqu'en 1973 .* Disparu/)
+  end
+
+  context "on a phone", :js do
+    after { clear_emulated_width }
+
+    it "shows what is left of each pattern without scrolling the tables" do
+      seed_history
+      emulate_width(390)
+      visit "/do-patterns-last"
+
+      hidden = "[...document.querySelectorAll('.period-table-container')].map((table) => table.scrollWidth - table.clientWidth)"
+      expect(page.evaluate_script(hidden)).to eq([0, 0])
+    end
   end
 
   # Published in 2020 and measured from 2015, so that a short history holds both sides.
