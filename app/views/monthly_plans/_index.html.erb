@@ -38,6 +38,7 @@
   </table>
 </div>
 <h3 class="mt-6"><%= t("monthly_plans.starts.title", date: l(index.last_date, format: :session)) %></h3>
+<%= render "shared/count_chart", chart: index.chart, kind: "is-neutral", **monthly_plans_chart_words(index) %>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("monthly_plans.starts.table", name: index.name) %>">
   <table class="period-table period-table-compact">
     <thead>

@@ -22,6 +22,7 @@ en:
       count: "%{count} of %{total}"
     starts:
       title: "By starting year, up to %{date}"
+      chart: "What %{amount} a month has become, by the year it started"
       table: "%{name}: value of a monthly plan by starting year"
       year: "Since January"
       paid: "Paid in"

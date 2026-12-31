@@ -7,6 +7,9 @@ module MonthlyPlans
 
       def shortest = periods.first
       def starts = result.starts.reverse
+
+      # Oldest first, with what was paid in marked across what it became.
+      def chart = Charts::Columns.new(result.starts.to_h { [it.year, [it.value, it.paid]] })
     end
 
     def self.build(locale: I18n.locale) = new(locale: locale)
