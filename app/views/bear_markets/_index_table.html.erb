@@ -6,7 +6,7 @@
 <p class="mt-2"><%= bear_market_headline_text(index) %></p>
 <%= render "shared/below_high_chart", chart: index.chart, name: index.name, high: "high" %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("bear_markets.table", name: index.name) %>">
-  <table class="period-table">
+  <table class="period-table period-table-compact period-table-wrapping">
     <thead>
       <tr>
         <th scope="col"><%= t("bear_markets.columns.entered") %></th>
@@ -22,8 +22,8 @@
           <th scope="row"><%= l(bear_market.entered_on, format: t("bear_markets.date")) %></th>
           <td>
             <%= article_percent(bear_market.depth) %>
-            <span class="period-table-note"><%= l(bear_market.low_on, format: t("bear_markets.date")) %></span>
-            <% unless bear_market.over %><span class="period-table-note"><%= t("bear_markets.as_of", date: l(index.last_date, format: t("bear_markets.date"))) %></span><% end %>
+            <span class="period-table-note font-sans"><%= l(bear_market.low_on, format: t("bear_markets.date")) %></span>
+            <% unless bear_market.over %><span class="period-table-note font-sans"><%= t("bear_markets.as_of", date: l(index.last_date, format: t("bear_markets.date"))) %></span><% end %>
           </td>
           <% bear_market.changes.each_value do |change| %>
             <td class="<%= article_change_class(change) %>"><%= article_percent(change) %></td>
@@ -36,7 +36,7 @@
         <th scope="row"><%= t("bear_markets.rises") %></th>
         <td></td>
         <% index.horizons.each_value do |horizon| %>
-          <td><%= t("holding_periods.losses", count: horizon.rises, total: horizon.total) %></td>
+          <td><span class="whitespace-normal"><%= t("holding_periods.losses", count: horizon.rises, total: horizon.total) %></span></td>
         <% end %>
       </tr>
       <tr>
