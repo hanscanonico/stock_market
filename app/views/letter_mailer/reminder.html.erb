@@ -1,0 +1,4 @@
+<p><%= t(".waiting", date: l(@letter.written_on, format: :long), fall: @letter.fall) %></p>
+<p><%= t(".manage") %><br>
+  <%= link_to t(".link"), my_letter_url(token: @letter.token) %></p>
+<p><%= t(".keep") %></p>

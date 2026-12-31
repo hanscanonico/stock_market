@@ -1,0 +1,78 @@
+<% set_seo(title: t("letters.seo.title"), description: t("letters.seo.description"), canonical: new_letter_url) %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("letters.new.title") %></h1>
+  <p class="page-lead"><%= t("letters.new.intro") %></p>
+
+  <% if @page.full? %>
+    <p class="form-notice form-notice-warning mb-4" role="alert"><%= t("letters.new.full") %></p>
+  <% end %>
+
+  <%= form_with_errors(model: @page.letter, url: letters_path) do |f| %>
+    <%= hidden_field_tag SignupBotTrap::STAMP_PARAM, SignupBotTrap.stamp %>
+    <div class="auth-honeypot" aria-hidden="true">
+      <%= label_tag SignupBotTrap::HONEYPOT_PARAM, "Website" %>
+      <%= text_field_tag SignupBotTrap::HONEYPOT_PARAM, nil, tabindex: -1, autocomplete: "off" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :body, class: "form-label" %>
+      <div class="letter-questions" id="letter_questions">
+        <p><%= t("letters.new.questions.title") %></p>
+        <ul>
+          <% %w[why plan not].each do |question| %>
+            <li><%= t("letters.new.questions.#{question}") %></li>
+          <% end %>
+        </ul>
+      </div>
+      <%= f.text_area :body, rows: 12, required: true, maxlength: Letter::MAX_LENGTH, class: "form-textarea form-textarea-lg",
+                             aria: { describedby: "letter_questions letter_body_hint" } %>
+      <p class="form-hint" id="letter_body_hint"><%= t("letters.new.body_hint", count: number_with_delimiter(Letter::MAX_LENGTH)) %></p>
+    </div>
+
+    <fieldset class="form-group letter-falls">
+      <legend class="form-label"><%= t("letters.new.fall_legend") %></legend>
+      <% @page.falls.each do |fall| %>
+        <div class="letter-fall">
+          <div class="form-group-radio">
+            <%= f.radio_button :fall, fall.size, class: "form-radio" %>
+            <%= f.label :fall, t("letters.new.fall_choice", fall: fall.size), value: fall.size, class: "form-radio-label" %>
+          </div>
+          <% if fall.under_way? %>
+            <p class="form-help"><%= t("letters.new.waiting", fall: fall.size, date: l(fall.entered_on, format: :session)) %></p>
+          <% elsif fall.line %>
+            <p class="form-help"><%= t("letters.new.line", line: article_number(fall.line)) %></p>
+          <% end %>
+        </div>
+      <% end %>
+    </fieldset>
+
+    <div class="form-group">
+      <%= f.label :email, class: "form-label" %>
+      <%= f.email_field :email, required: true, autocomplete: "email", class: "form-input", aria: { describedby: "letter_email_hint" } %>
+      <p class="form-hint" id="letter_email_hint"><%= t("letters.new.email_hint") %></p>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit t("letters.new.submit"), class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <% if @page.latest %>
+    <p class="mt-6"><%= t("letters.new.latest", close: article_number(@page.latest.last_close), date: l(@page.latest.last_date, format: :session)) %>
+      <%= t("letters.new.history", year: @page.since_year, ten: @page.counts.fetch(10), twenty: @page.counts.fetch(20)) %></p>
+  <% end %>
+
+  <h2 class="mt-6"><%= t("letters.new.private.title") %></h2>
+  <ul class="mt-2">
+    <% %w[encrypted once deleted].each do |point| %>
+      <li><%= t("letters.new.private.#{point}") %></li>
+    <% end %>
+  </ul>
+  <p class="mt-2"><%= t("letters.new.private.policy_html", policy: link_to(t("letters.new.private.policy"), privacy_path)) %></p>
+
+  <%= render layout: "shared/see_also" do %>
+    <li><%= link_to t("corrections.nav"), corrections_path %></li>
+    <li><%= link_to t("bear_markets.nav"), bear_markets_path %></li>
+  <% end %>
+</div>

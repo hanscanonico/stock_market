@@ -1,0 +1,82 @@
+en:
+  activerecord:
+    attributes:
+      letter:
+        body: "Your letter"
+        email: "Your email address"
+        fall: "The fall"
+  letters:
+    nav: "A letter to yourself for the next fall"
+    seo:
+      title: "Write Yourself a Letter for the Next Stock Market Fall"
+      description: "Write to yourself while the market is calm. We email it back the day the S&P 500 closes 10% or 20% below its high, once, then delete it. Free, no account."
+    new:
+      title: "A letter to yourself, for the day the market falls"
+      intro: "Write to yourself now, while things are calm. We send it back to you the day the S&P 500 closes 10% or 20% below its high, then delete it."
+      questions:
+        title: "Some questions you might answer"
+        why: "Why do I own what I own?"
+        plan: "What will I do if it falls 20%?"
+        not: "What will I not do?"
+      body_hint: "Up to %{count} characters. Write it for yourself, on a bad day."
+      fall_legend: "Send it when the S&P 500 has fallen"
+      fall_choice: "%{fall}% from its high"
+      line: "At its first close of %{line} or less."
+      waiting: "A fall of %{fall}% is under way since %{date}: the letter would wait for the next one."
+      email_hint: "We send a link to confirm it. No account needed."
+      submit: "Keep my letter until then"
+      full: "We've sent all the emails we can today. Please come back tomorrow: your letter is still in the box below, so you can copy it."
+      latest: "The S&P 500 closed at %{close} on %{date}."
+      history: "Since %{year}, it has closed 10% or more below its high %{ten} times, and 20% or more below it %{twenty} times. Nobody knows when the next one will come."
+      private:
+        title: "What happens to your letter"
+        encrypted: "It is encrypted in our database. Nobody reads it, and it is used for nothing else."
+        once: "It is sent once, after the first close past the fall you chose. A fall already under way doesn't count: the letter waits for the next one."
+        deleted: "Once sent, it is deleted. Until then, an email once a year reminds you that it is waiting, with a link to change or delete it."
+        policy_html: "Our %{policy} says what we keep and for how long."
+        policy: "privacy policy"
+    sent:
+      title: "Check your inbox"
+      body: "We've sent a link to the address you gave. Your letter waits for that click: until then we send nothing else, and a letter left unconfirmed is deleted after two days."
+      spam: "Nothing after a few minutes? Look in your spam folder."
+    mine:
+      seo_title: "Your letter"
+      description: "Your letter to yourself, kept until the next fall of the S&P 500."
+      confirm_title: "Confirm your letter"
+      confirm_question: "On %{date}, a letter was written on VantageLedger, to be sent to this address the day the S&P 500 has fallen %{fall}% from its high. Was it you?"
+      confirm: "Yes, keep my letter"
+      not_me: "It wasn't me: delete it"
+      title: "Your letter"
+      waiting: "It waits for the first close of the S&P 500 %{fall}% below its high after that of %{date}."
+      save: "Save the changes"
+      delete_title: "Delete it"
+      delete_warning: "It will be gone for good, and we won't write to you about it again."
+      delete: "Delete my letter"
+      confirmed: "Your letter is kept. It waits for the day the market falls."
+      changed: "Your changes are saved."
+      deleted: "Your letter is deleted."
+  letter_mailer:
+    confirmation:
+      subject: "Confirm your letter to yourself"
+      written: "Someone, probably you, wrote a letter on VantageLedger to be sent to this address the day the S&P 500 has fallen %{fall}% from its high."
+      ask: "Confirm it, and it will wait for that day:"
+      link: "Confirm my letter"
+      not_me: "If it wasn't you, you can ignore this email: the letter will be deleted in two days without being sent."
+    arrival:
+      subject: "The S&P 500 has fallen %{fall}%: here is your letter"
+      reason: "You're reading this because the S&P 500 has fallen %{fall}% from its high. Here is what you wrote on %{date}:"
+      entered: "On %{entered}, the S&P 500 closed %{fall}% or more below its high for the first time: %{high_close}, on %{high_date}. Its latest close, on %{date}, was %{close}: %{change} from that high."
+      entered_over: "On %{entered}, the S&P 500 closed %{fall}% or more below its high for the first time."
+      before:
+        one: "Since %{year}, it had fallen %{fall}% or more once before."
+        other: "Since %{year}, it had fallen %{fall}% or more %{count} times before."
+      back: "Half of those falls were back at their high within about %{duration}, counting from the high."
+      deleted: "Your letter is now deleted from our database."
+      again: "Write another one for the next time"
+      falls: "Every fall of 10% since 1950"
+    reminder:
+      subject: "Your letter is still waiting for a fall of %{fall}%"
+      waiting: "On %{date}, you wrote yourself a letter, to be sent the day the S&P 500 has fallen %{fall}% from its high. It is still waiting."
+      manage: "You can read it, change it or delete it here:"
+      link: "My letter"
+      keep: "If you do nothing, it keeps waiting, and we'll write again in a year."

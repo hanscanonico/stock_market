@@ -49,6 +49,9 @@ module Maintenance
       # Must run after the tokens and grants: an assistant is kept while it has one, to connect again under its name.
       "oauth_applications" => Policy.new(period: 90.days, expired: lambda { |cutoff|
         Doorkeeper::Application.where(created_at: ...cutoff).where.missing(:access_tokens, :access_grants)
+      }),
+      "unconfirmed_letters" => Policy.new(period: Letter::UNCONFIRMED_LIFE, expired: lambda { |cutoff|
+        Letter.unconfirmed.where(created_at: ...cutoff)
       })
     }.freeze
 

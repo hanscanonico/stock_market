@@ -1,0 +1,7 @@
+<p><%= t(".reason", fall: @arrival.size, date: l(@arrival.written_on, format: :long)) %></p>
+<div style="margin: 16px 0; padding: 4px 16px; border-left: 3px solid #111111;"><%= simple_format(h(@arrival.body)) %></div>
+<p><%= letter_arrival_entered(@arrival) %></p>
+<p><%= t(".before", year: @arrival.since_year, fall: @arrival.size, count: @arrival.earlier_count) %>
+  <% if @arrival.median_days_back %><%= t(".back", duration: correction_duration(@arrival.median_days_back)) %><% end %></p>
+<p><%= t(".deleted") %><br>
+  <%= link_to t(".again"), new_letter_url %> · <%= link_to t(".falls"), corrections_url %></p>

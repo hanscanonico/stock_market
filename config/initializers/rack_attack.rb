@@ -77,6 +77,11 @@ module Rack
       req.ip if req.reads?("/indicator_alerts/preview")
     end
 
+    # Each one sends a confirmation.
+    throttle("letters/ip", limit: 5, period: 1.hour) do |req|
+      req.ip if req.posts_to?("/letter-to-yourself")
+    end
+
     self.throttled_responder = lambda do |request|
       period, now = request.env["rack.attack.match_data"].values_at(:period, :epoch_time)
       request.env[ErrorPages::WAIT] = period - (now % period)

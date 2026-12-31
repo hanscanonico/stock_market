@@ -37,6 +37,8 @@ class User < ApplicationRecord
   has_many :arena_backtests, class_name: "Arena::Backtest", dependent: :destroy
   has_many :arena_follows, class_name: "Arena::Follow", dependent: :destroy
   has_one :layout_preference, class_name: "UserLayoutPreference", dependent: :destroy
+  # A letter belongs to its address, which a confirmed account takes along when it is deleted.
+  after_destroy { Letter.where(email: email).delete_all if confirmed? }
 
   # The first confirmation only: a changed address is confirmed again (ADR 0039).
   before_save :start_welcome_emails, if: -> { will_save_change_to_confirmed_at?(from: nil) }

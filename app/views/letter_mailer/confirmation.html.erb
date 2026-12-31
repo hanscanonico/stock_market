@@ -1,0 +1,4 @@
+<p><%= t(".written", fall: @letter.fall) %></p>
+<p><%= t(".ask") %><br>
+  <%= link_to t(".link"), my_letter_url(token: @letter.token) %></p>
+<p><%= t(".not_me") %></p>

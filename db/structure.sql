@@ -1480,6 +1480,78 @@ ALTER SEQUENCE public.interest_rates_id_seq OWNED BY public.interest_rates.id;
 
 
 --
+-- Name: letter_tallies; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.letter_tallies (
+    id bigint NOT NULL,
+    day date NOT NULL,
+    event character varying NOT NULL,
+    count integer DEFAULT 0 NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: letter_tallies_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.letter_tallies_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: letter_tallies_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.letter_tallies_id_seq OWNED BY public.letter_tallies.id;
+
+
+--
+-- Name: letters; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.letters (
+    id bigint NOT NULL,
+    email character varying NOT NULL,
+    body text NOT NULL,
+    fall integer NOT NULL,
+    locale character varying NOT NULL,
+    written_on date NOT NULL,
+    after_date date,
+    confirmed_at timestamp(6) without time zone,
+    reminded_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT letters_fall_check CHECK ((fall = ANY (ARRAY[10, 20])))
+);
+
+
+--
+-- Name: letters_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.letters_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: letters_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.letters_id_seq OWNED BY public.letters.id;
+
+
+--
 -- Name: notable_events; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2372,6 +2444,20 @@ ALTER TABLE ONLY public.interest_rates ALTER COLUMN id SET DEFAULT nextval('publ
 
 
 --
+-- Name: letter_tallies id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.letter_tallies ALTER COLUMN id SET DEFAULT nextval('public.letter_tallies_id_seq'::regclass);
+
+
+--
+-- Name: letters id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.letters ALTER COLUMN id SET DEFAULT nextval('public.letters_id_seq'::regclass);
+
+
+--
 -- Name: notable_events id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2801,6 +2887,22 @@ ALTER TABLE ONLY public.indicator_snapshots
 
 ALTER TABLE ONLY public.interest_rates
     ADD CONSTRAINT interest_rates_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: letter_tallies letter_tallies_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.letter_tallies
+    ADD CONSTRAINT letter_tallies_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: letters letters_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.letters
+    ADD CONSTRAINT letters_pkey PRIMARY KEY (id);
 
 
 --
@@ -3381,6 +3483,27 @@ CREATE UNIQUE INDEX index_indicator_snapshots_uniqueness ON public.indicator_sna
 
 
 --
+-- Name: index_letter_tallies_on_day_and_event; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_letter_tallies_on_day_and_event ON public.letter_tallies USING btree (day, event);
+
+
+--
+-- Name: index_letters_on_confirmed_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_letters_on_confirmed_at ON public.letters USING btree (confirmed_at);
+
+
+--
+-- Name: index_letters_on_email; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_letters_on_email ON public.letters USING btree (email);
+
+
+--
 -- Name: index_notable_events_on_emailed_on; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -3953,6 +4076,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231220136'),
 ('20261231220000'),
 ('20261231213719'),
 ('20261231211127'),

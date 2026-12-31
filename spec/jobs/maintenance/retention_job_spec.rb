@@ -291,7 +291,8 @@ RSpec.describe Maintenance::RetentionJob do
       expect(Rails.logger).to have_received(:info).with(
         "Retention sweep deleted stripe_events=0 outbox_events=2 asset_sync_attempts=3 " \
         "asset_sync_runs=1 screener_usages=1 assistant_usages=1 oauth_access_grants=0 oauth_access_tokens=0 " \
-        "unconfirmed_cross_emails=0 cross_emails=0 cross_email_mailboxes=0 oauth_applications=0 unconfirmed_users=0"
+        "unconfirmed_cross_emails=0 cross_emails=0 cross_email_mailboxes=0 oauth_applications=0 unconfirmed_letters=0 " \
+        "unconfirmed_users=0"
       )
     end
   end
