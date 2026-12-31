@@ -62,7 +62,8 @@ module MarketStatistics
       "/latest-sessions" => "latest_sessions",
       "/best-and-worst-days" => "extremes",
       "/winning-and-losing-streaks" => "streaks",
-      "/big-daily-moves" => "daily_moves"
+      "/big-daily-moves" => "daily_moves",
+      "/what-happened-next" => "market_events"
     }
   }.freeze
 

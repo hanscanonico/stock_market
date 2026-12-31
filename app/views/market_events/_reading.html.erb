@@ -1,0 +1,8 @@
+<%# locals: (page:) %>
+<h2 class="mt-6"><%= t("market_events.show.reading.title") %></h2>
+<p class="mt-2"><%= t("market_events.show.reading.changes") %></p>
+<p class="mt-2"><%= t(page.event.episodic? ? "market_events.show.reading.episodes" : "market_events.show.reading.crosses") %></p>
+<p class="mt-2"><%= t("market_events.show.reading.any") %></p>
+<p class="mt-2"><%= t("market_events.show.reading.chance", draws: number_with_delimiter(MarketEvents::Chance::DRAWS), rare: article_percent(MarketEvents::Chance::RARE_SHARE, signed: false)) %></p>
+<p class="mt-2"><%= t("market_events.show.reading.gone") %></p>
+<p class="text-muted text-sm mt-4"><%= t("market_events.show.reading.past") %></p>

@@ -6,19 +6,16 @@ module Articles
     include Callable
     include ArticleDataQueries
 
-    FAST = 50
-    SLOW = 200
+    LENGTHS = [AverageGaps::FAST, AverageGaps::SLOW].freeze
     # About 3, 6 and 12 months of sessions.
     HORIZONS = [63, 126, 252].freeze
 
     Cross = Data.define(:date, :golden, :close, :changes)
-    # What followed over one horizon: the median change, and how many times the asset was higher.
-    Outcome = Data.define(:change, :rises, :total)
     # +gap+ is how far the fast average stands from the slow one, in percent, and +kept+ the sums of the closes that
     # stay in each at the next close. +outcomes+ has one per horizon after a :golden cross, a :death cross and :any day.
     Result = Data.define(:first_date, :as_of, :series, :gap, :kept, :crosses, :outcomes) do
       def gap_at(next_close)
-        fast, slow = [FAST, SLOW].zip(kept).map { |length, sum| (sum + next_close) / length }
+        fast, slow = LENGTHS.zip(kept).map { |length, sum| (sum + next_close) / length }
         (((fast / slow) - 1) * 100).round(9)
       end
 
@@ -40,37 +37,22 @@ module Articles
     def compute(asset)
       bars = closes_since_last_hole(asset)
       closes = bars.map(&:last)
-      gaps = gaps(closes)
-      crosses = gaps.each_cons(2).with_index(SLOW).filter_map do |(before, after), session|
-        cross(bars, session, golden: after.positive?) if before.positive? != after.positive?
-      end
+      gaps = AverageGaps.of(closes)
+      crosses = AverageGaps.crosses(gaps).map { |session, golden| cross(bars, session, golden: golden) }
       return if crosses.empty?
 
-      Result.new(first_date: bars[SLOW - 1].first, as_of: bars.last.first, series: series_for(asset), gap: gaps.last,
-                 kept: [FAST, SLOW].map { |length| closes.last(length - 1).sum },
-                 crosses: crosses, outcomes: outcomes(crosses, closes.drop(SLOW - 1)))
+      Result.new(first_date: bars[AverageGaps::SLOW - 1].first, as_of: bars.last.first, series: series_for(asset),
+                 gap: gaps.last, kept: LENGTHS.map { |length| closes.last(length - 1).sum },
+                 crosses: crosses, outcomes: outcomes(crosses, closes.drop(AverageGaps::SLOW - 1)))
     end
 
     def outcomes(crosses, closes)
       golden, death = crosses.partition(&:golden).map do |found|
-        HORIZONS.each_index.map { |index| outcome(found.filter_map { |cross| cross.changes[index] }) }
+        HORIZONS.each_index.map { |index| EventOutcome.of(found.filter_map { |cross| cross.changes[index] }) }
       end
-      any = HORIZONS.map do |sessions|
-        outcome(closes.zip(closes.drop(sessions)).filter_map { |from, to| change_percent(from, to) if to })
-      end
+      any = HORIZONS.map { |sessions| EventOutcome.of(changes_over(closes, sessions)) }
       { golden: golden, death: death, any: any }
     end
-
-    def outcome(changes)
-      Outcome.new(change: Median.of(changes), rises: changes.count(&:positive?), total: changes.size)
-    end
-
-    def gaps(closes)
-      slow = averages(closes, SLOW)
-      slow.zip(averages(closes, FAST).last(slow.size)).map { |pair| change_percent(*pair) }
-    end
-
-    def averages(closes, length) = closes.each_cons(length).map { |window| window.sum / length }
 
     def cross(bars, session, golden:)
       date, close = bars[session]

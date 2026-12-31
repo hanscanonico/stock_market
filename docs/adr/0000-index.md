@@ -50,3 +50,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0042](0042-charts-in-the-conversation.md) | A chart in the assistant's conversation | Accepted |
 | [0043](0043-backups-elsewhere.md) | A copy of each backup leaves the machine, and a new machine has its steps written | Accepted |
 | [0044](0044-renewal-notices.md) | A member is told by email before their yearly plan renews | Accepted |
+| [0045](0045-what-happened-next.md) | What followed a move is set beside what followed any day, one case per episode | Accepted |

@@ -38,6 +38,10 @@
   white-space: normal;
 }
 
+.period-table-wrapping :is(thead th, .period-table-note) {
+  white-space: normal;
+}
+
 @media (max-width: 30em) {
   .period-table-compact :is(th, td) {
     padding-inline: var(--space-1);

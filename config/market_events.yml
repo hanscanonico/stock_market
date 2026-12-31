@@ -1,0 +1,7 @@
+# The questions of /what-happened-next that search engines may index and the sitemap lists. Every other one is noindex.
+symbols: ["^GSPC", "^NDX", BTC-USD, GC=F, AAPL, MSFT, NVDA, AMZN, GOOGL, META, TSLA, AVGO, JPM, V, WMT, KO, XOM, NFLX, AMD,
+          COST, DIS, BA, INTC, PLTR]
+events: [falls-10-percent-in-a-week, rsi-under-30, death-cross]
+# Asked by the pages on big moves and streaks too.
+more:
+  "^GSPC": [falls-3-percent-in-a-day, 5-lower-closes-in-a-row]

@@ -1,0 +1,126 @@
+fr:
+  market_events:
+    nav: "Et ensuite\u00a0?"
+    llms_txt:
+      title: "Ce qui a suivi, le plus souvent, une chute, un croisement ou un signal du RSI"
+      description: "Pour une action, un indice, un fonds, une crypto ou une matière première et un mouvement de son cours, chaque cas passé et ce qui a suivi une semaine, un mois, trois mois et un an plus tard, à côté de ce qui a suivi n'importe quel jour, avec un test contre le hasard."
+    links:
+      crosses: "Ce qui a suivi chaque death cross, pour n'importe quelle action ou indice"
+      moves: "Ce qui a suivi une baisse de 3\u00a0% ou plus, pour n'importe quelle action ou indice"
+      streaks: "Ce qui a suivi 5 séances de baisse de suite, pour n'importe quelle action ou indice"
+    seo:
+      title: "Et ensuite\u00a0? Les cas passés d'un mouvement, à côté de n'importe quel jour"
+      description: "Choisissez un actif et un mouvement\u00a0: une forte baisse ou hausse, des séances de suite, un signal du RSI, un plus haut d'un an, un croisement de la moyenne à 200 jours. Voyez chaque cas passé et ce qui a suivi, à côté de n'importe quel jour."
+      show_title: "Quand %{name} %{event}\u00a0: que s'est-il passé ensuite\u00a0?"
+      show_description: "Chaque fois que %{name} %{event} depuis %{year}, et ce qui a suivi une semaine, un mois, trois mois et un an plus tard, à côté de n'importe quel jour."
+    index:
+      title: "Que s'est-il passé ensuite, le plus souvent\u00a0?"
+      intro: "Choisissez un actif et un mouvement. Voyez chaque fois où c'est arrivé et ce qui a suivi, à côté de ce qui a suivi n'importe quel jour."
+      questions: "Les questions qu'on se pose"
+    form:
+      asset: "Actif"
+      event: "Mouvement"
+      choose: "Choisissez un actif"
+      submit: "Voir les cas passés"
+    groups:
+      day: "En une séance"
+      week: "En une semaine"
+      streak: "De suite"
+      year: "Plus hauts et plus bas d'un an"
+      average: "Moyenne à 200 jours"
+      cross: "Croisements de moyennes"
+    events:
+      day:
+        fall: { label: "perd %{size}\u00a0% ou plus en une séance", past: "a perdu %{size}\u00a0% ou plus en une séance" }
+        rise: { label: "gagne %{size}\u00a0% ou plus en une séance", past: "a gagné %{size}\u00a0% ou plus en une séance" }
+      week:
+        fall: { label: "perd %{size}\u00a0% ou plus en une semaine", past: "a perdu %{size}\u00a0% ou plus en une semaine" }
+        rise: { label: "gagne %{size}\u00a0% ou plus en une semaine", past: "a gagné %{size}\u00a0% ou plus en une semaine" }
+      streak:
+        fall: { label: "finit en baisse %{size} séances de suite", past: "a fini en baisse %{size} séances de suite" }
+        rise: { label: "finit en hausse %{size} séances de suite", past: "a fini en hausse %{size} séances de suite" }
+      rsi:
+        fall: { label: "voit son RSI passer sous 30", past: "a vu son RSI passer sous 30" }
+        rise: { label: "voit son RSI passer au-dessus de 70", past: "a vu son RSI passer au-dessus de 70" }
+      year:
+        fall: { label: "finit à son plus bas d'un an", past: "a fini à son plus bas d'un an" }
+        rise: { label: "finit à son plus haut d'un an", past: "a fini à son plus haut d'un an" }
+      average:
+        fall: { label: "franchit à la baisse sa moyenne à 200 jours", past: "a franchi à la baisse sa moyenne à 200 jours" }
+        rise: { label: "franchit à la hausse sa moyenne à 200 jours", past: "a franchi à la hausse sa moyenne à 200 jours" }
+      cross:
+        fall: { label: "fait un death cross", past: "a fait un death cross" }
+        rise: { label: "fait un golden cross", past: "a fait un golden cross" }
+    show:
+      back: "← Et ensuite\u00a0?"
+      title: "Quand %{name} %{event}, que s'est-il passé ensuite\u00a0?"
+      since: "Clôtures du %{from} au %{to}."
+      no_history: "Nous n'avons pas assez de clôtures pour chercher ce mouvement."
+      never: "Ce n'est jamais arrivé dans les clôtures dont nous disposons, depuis %{year}."
+      cases:
+        one: "Une seule fois depuis %{year}, %{name} %{event}."
+        other: "À %{count} reprises depuis %{year}, %{name} %{event}."
+      month_html: "Un mois plus tard, le cours était plus haut dans <strong>%{share}</strong> des cas, contre %{any} après n'importe quel jour."
+      month_unknown: "Trop peu de ces cas ont déjà un mois pour dire combien de fois le cours était plus haut un mois plus tard."
+      few: "C'est trop peu pour donner une proportion ou un verdict\u00a0: voici chacun d'eux."
+      chance:
+        title: "Est-ce le hasard\u00a0?"
+        high: "Nous avons tiré au hasard %{draws} groupes de %{count} jours ordinaires. %{share} d'entre eux ont eu une variation médiane à un mois au moins aussi haute qu'après ces cas."
+        low: "Nous avons tiré au hasard %{draws} groupes de %{count} jours ordinaires. %{share} d'entre eux ont eu une variation médiane à un mois au moins aussi basse qu'après ces cas."
+        rare: "Le hasard donne rarement un tel écart\u00a0: il se remarque, sans rien prouver."
+        common: "Le hasard donne facilement cela\u00a0: rien ici ne distingue ces cas des jours ordinaires."
+      table:
+        title: "Ce qui a suivi"
+        label: "%{name}\u00a0: ce qui a suivi les cas, à côté de n'importe quel jour"
+        after: "Plus tard"
+        cases: "Après les cas"
+        any: "N'importe quel jour"
+        chance: "Tirages au hasard aussi loin"
+        cases_note: "%{share} sur %{count}"
+        sessions: "%{count} séances"
+        legend: "La variation médiane et, en dessous, la fréquence à laquelle le cours était plus haut. La dernière colonne donne la part des groupes de jours ordinaires tirés au hasard qui sont allés aussi loin."
+        legend_few: "La variation médiane et, en dessous, la fréquence à laquelle le cours était plus haut. Sous 20\u00a0cas, les cas sont seulement listés, et n'importe quel jour figure à côté."
+        few: "trop peu"
+      short_horizons:
+        week: "Semaine"
+        month: "Mois"
+        quarter: "3 mois"
+        year: "An"
+      chart:
+        title: "Variation médiane après les cas, face à n'importe quel jour"
+        label: "%{name}\u00a0: variation médiane après les cas et après n'importe quel jour, une semaine, un mois, trois mois et un an plus tard"
+        cases: "Après les cas"
+        any: "N'importe quel jour"
+      list:
+        title: "Chaque cas"
+        label: "%{name}\u00a0: chaque cas et ce qui a suivi"
+        date: "Date"
+        legend: "Sous chaque date, la clôture du jour. Un tiret\u00a0: ce jour n'est pas encore arrivé."
+      now:
+        title: "Où en est-on aujourd'hui"
+        again: "C'est arrivé à la dernière clôture, le %{date}."
+        last:
+          one: "La dernière fois, c'était le %{date}, il y a une séance."
+          other: "La dernière fois, c'était le %{date}, il y a %{count} séances."
+      alert:
+        next: "Me prévenir par e-mail la prochaine fois"
+        day:
+          fall: "Me prévenir si le cours descend à %{price}, %{size}\u00a0% sous la dernière clôture"
+          rise: "Me prévenir si le cours monte à %{price}, %{size}\u00a0% au-dessus de la dernière clôture"
+        year:
+          fall: "Me prévenir si le cours passe sous %{price}, sa plus basse clôture de l'année écoulée"
+          rise: "Me prévenir si le cours passe au-dessus de %{price}, sa plus haute clôture de l'année écoulée"
+        none: "Aucune alerte ne suit encore les séances de suite."
+        passed: "Le cours est déjà à %{price} ou au-delà\u00a0: une alerte à ce niveau attendrait le chemin inverse. Aucune n'est proposée."
+      reading:
+        title: "Bien lire ces chiffres"
+        changes: "Chaque variation va de la clôture du jour à la clôture une semaine, un mois, trois mois et un an plus tard, comptés en séances. La médiane est la valeur du milieu\u00a0: la moitié des variations sont au-dessus, l'autre moitié en dessous. Les dividendes sont laissés de côté."
+        episodes: "Un cas par épisode\u00a0: un jour ne compte comme un nouveau cas qu'un mois après le précédent."
+        crosses: "Chaque croisement compte, comme sur notre page des golden cross et des death cross\u00a0: un croisement ne suit jamais qu'un croisement de l'autre sorte."
+        any: "N'importe quel jour veut dire chaque clôture à partir de la première qui aurait pu être un cas."
+        chance: "Les groupes tirés au hasard comptent autant de jours ordinaires que de cas, %{draws} fois. Quand %{rare} d'entre eux au plus vont aussi loin, d'un côté ou de l'autre, nous qualifions l'écart de rare."
+        luck: "Posez 20 questions de ce genre, et environ une semblera remarquable par pure chance."
+        gone: "La plupart des sociétés disparues ne figurent pas dans notre historique\u00a0: les chutes qui ont fini en faillite manquent, ce qui embellit ce qui a suivi."
+        past: "Ces chiffres disent ce qui s'est passé, pas quoi faire ni ce qui va se passer."
+      another: "Poser une autre question"
+      instrument: "%{name}\u00a0: cours et graphique"
