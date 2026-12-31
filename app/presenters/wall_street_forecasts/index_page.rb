@@ -70,6 +70,9 @@ module WallStreetForecasts
 
     def record = (Record.new(years: full_years) if full_years.any?)
 
+    # Oldest first, what the index did as a column and what the banks said marked across it.
+    def chart = (Charts::Columns.new(full_years.reverse.to_h { [it.year, [it.change, it.said]] }) if full_years.any?)
+
     def current = years.find(&:ytd)
 
     def outlook

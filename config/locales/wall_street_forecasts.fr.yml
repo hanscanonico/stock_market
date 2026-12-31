@@ -15,7 +15,8 @@ fr:
       closer_html: "Sur les %{total} années complètes ci-dessous, le chiffre des banques s'est écarté de la variation du S&P 500 de <strong>%{miss} points de pourcentage</strong> en moyenne, moins que le simple pari d'une année ordinaire, qui s'en écartait de %{usual_miss}."
     rises: "Leur chiffre annonçait une hausse %{said} années sur %{total}. Le S&P 500 a monté %{rises} fois."
     usual_year: "Une année ordinaire"
-    closer: "plus proche"
+    closer: "plus juste"
+    chart: "La variation du S&P 500 sur chaque année complète, et ce qu'annonçaient les banques"
     so_far: "au %{date}"
     years_table: "Ce qu'annonçaient les banques, et ce qu'a fait le S&P 500"
     columns:

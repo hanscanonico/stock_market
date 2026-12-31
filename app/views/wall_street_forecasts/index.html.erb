@@ -12,7 +12,7 @@
       <% if @page.outlook %>
         <%= render "outlook", page: @page, now: @now %>
       <% end %>
-      <%= render "years", years: @page.years, last_date: @page.last_date %>
+      <%= render "years", years: @page.years, chart: @page.chart, last_date: @page.last_date %>
       <%= render "sources", forecasts: @page.forecasts %>
 
       <%= section_title t("wall_street_forecasts.reading.title") %>

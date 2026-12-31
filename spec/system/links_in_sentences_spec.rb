@@ -25,4 +25,13 @@ RSpec.describe "A link inside a sentence", :js do
       expect(page.evaluate_script(told_by_colour_alone)).to be_empty
     end
   end
+
+  it "is told by more than its colour in the sources of the forecasts", :aggregate_failures do
+    index = create(:index, symbol: "^GSPC")
+    seed_asset_values(index, [Date.new(2025, 12, 31), Date.new(2026, 12, 31)]) { |_date, i| { close: 7_000 + i } }
+    visit "/wall-street-forecasts"
+
+    expect(page).to have_css("li a", text: "First Trust", minimum: 2)
+    expect(page.evaluate_script(told_by_colour_alone)).to be_empty
+  end
 end

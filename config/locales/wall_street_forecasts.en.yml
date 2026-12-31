@@ -15,7 +15,8 @@ en:
       closer_html: "Over the %{total} full years below, the banks' figure missed the S&P 500's change by <strong>%{miss} percentage points</strong> on average, closer than simply expecting a usual year, which missed it by %{usual_miss}."
     rises: "Their figure called for a rise in %{said} of the %{total} years. The S&P 500 rose in %{rises}."
     usual_year: "A usual year"
-    closer: "closer"
+    closer: "closer guess"
+    chart: "The S&P 500's change in each full year, and what the banks said"
     so_far: "to %{date}"
     years_table: "What the banks said, and what the S&P 500 did"
     columns:

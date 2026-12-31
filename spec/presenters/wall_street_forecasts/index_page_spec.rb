@@ -61,6 +61,10 @@ RSpec.describe WallStreetForecasts::IndexPage do
                                              comparison: :further, rises_said: 1, rises: 1)
     end
 
+    it "draws what the index did, and what the banks said, in the full years alone" do
+      expect(page.chart.values).to match(2025 => [be_within(1e-6).of(20), be_within(1e-9).of(5)])
+    end
+
     it "measures next year's targets from the newest close, and says which", :aggregate_failures do
       expect(page.outlook).to have_attributes(year: 2027, start: 132, as_of: Date.new(2026, 12, 30), level: 154)
       expect(page.outlook.said(132)).to eq(0)
@@ -152,6 +156,6 @@ RSpec.describe WallStreetForecasts::IndexPage do
     travel_to(Date.new(2027, 1, 1))
     seed_asset_values(index, [Date.new(2025, 12, 31), Date.new(2026, 12, 31)]) { |_date, i| { close: 100 + i } }
 
-    expect([page.years, page.record, page.outlook&.start]).to eq([[], nil, 101])
+    expect([page.years, page.record, page.chart, page.outlook&.start]).to eq([[], nil, nil, 101])
   end
 end

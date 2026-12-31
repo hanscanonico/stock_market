@@ -35,13 +35,24 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       expect(page).to have_text("Over the 9 full years below, the banks' figure missed the S&P 500's change by 13.6 percentage points " \
                                 "on average: about as far off as simply expecting a usual year, which missed it by 12.8.")
       expect(page).to have_text("Their figure called for a rise in 9 of the 9 years. The S&P 500 rose in 8.")
-      expect(rows(1)).to eq(["2026 | +10.4% 7,555 | +7.1% to Dec 30, 2026 | +10.4%", "2025 | +12.5% 6,614 closer | +16.4% | +10.3%",
-                             "2024 | +1.7% 4,850 | +23.3% | +10.1% closer", "2023 | +6.2% 4,078 | +24.2% | +9.9% closer",
-                             "2022 | +3.9% 4,950 closer | −19.4% | +10.3%", "2021 | +7.4% 4,035 | +26.9% | +10.1% closer",
-                             "2020 | +2.7% 3,318 | +16.3% | +10.0% closer", "2019 | +21.9% 3,056 closer | +28.9% | +9.7%",
-                             "2017 | +5.2% 2,356 | +19.4% | +9.8% closer", "2016 | +8.4% 2,216 | +9.5% | +9.8% closer"])
+      expect(rows(1)).to eq(["2026 | +10.4% 7,555 | +7.1% to Dec 30, 2026 | +10.4%", "2025 | +12.5% 6,614 closer guess | +16.4% | +10.3%",
+                             "2024 | +1.7% 4,850 | +23.3% | +10.1% closer guess", "2023 | +6.2% 4,078 | +24.2% | +9.9% closer guess",
+                             "2022 | +3.9% 4,950 closer guess | −19.4% | +10.3%", "2021 | +7.4% 4,035 | +26.9% | +10.1% closer guess",
+                             "2020 | +2.7% 3,318 | +16.3% | +10.0% closer guess", "2019 | +21.9% 3,056 closer guess | +28.9% | +9.7%",
+                             "2017 | +5.2% 2,356 | +19.4% | +9.8% closer guess", "2016 | +8.4% 2,216 | +9.5% | +9.8% closer guess"])
       within(all("table")[1]) { expect(page).to have_css(".article-down", text: "−19.4%", count: 1) }
       expect(page).to have_text("A usual year is the average yearly change of the S&P 500 from 1950 to the year before.")
+    end
+
+    it "draws each full year from the oldest, with what the banks said marked across it", :aggregate_failures do
+      seed(closes)
+      visit "/wall-street-forecasts"
+
+      expect(small_chart[:legend]).to eq(["The S&P 500 did", "The banks said"])
+      expect(small_chart[:readings].map { [*it].join(" · ") }.values_at(0, 2, -1)).to eq(
+        ["2016 · The S&P 500 did +9.5% · The banks said +8.4%", "2019 · The S&P 500 did +28.9% · The banks said +21.9%",
+         "2025 · The S&P 500 did +16.4% · The banks said +12.5%"]
+      )
     end
 
     it "follows next year's targets from the newest close until the year's last one is in", :aggregate_failures do
@@ -89,7 +100,7 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       expect(page).to have_text("Sur les 9 années complètes ci-dessous, le chiffre des banques s'est écarté de la variation du S&P 500 " \
                                 "de 13,6 points de pourcentage en moyenne : à peu près autant que le simple pari d'une année ordinaire", normalize_ws: true)
       expect(page).to have_text("Le S&P 500 est sous les 12 objectifs, à la clôture du 30 décembre 2026.", normalize_ws: true)
-      expect(rows(1).second.tr("\u00A0\u202F", "  ")).to eq("2025 | +12,5 % 6 614 plus proche | +16,4 % | +10,3 %")
+      expect(rows(1).second.tr("\u00A0\u202F", "  ")).to eq("2025 | +12,5 % 6 614 plus juste | +16,4 % | +10,3 %")
     end
 
     it "keeps the targets without the columns of a price, before one is known", :aggregate_failures do
