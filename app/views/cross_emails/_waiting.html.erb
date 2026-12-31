@@ -1,0 +1,4 @@
+<%# locals: (cross_email:) %>
+<h1><%= t("cross_emails.confirmations.done") %></h1>
+<p><%= t("cross_emails.confirmations.promise.#{cross_email.cross}", index: cross_email.asset.name_in_text) %></p>
+<p class="mt-2"><%= link_to t("cross_emails.confirmations.stop"), cross_email_stop_path(token: cross_email.stop_token) %></p>

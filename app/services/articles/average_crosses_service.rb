@@ -20,6 +20,7 @@ module Articles
       end
 
       def last_cross = crosses.last
+      def next_cross_golden? = !last_cross.golden
       def since(year) = crosses.select { |cross| cross.date.year >= year }
     end
 

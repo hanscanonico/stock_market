@@ -37,6 +37,15 @@ module Maintenance
       "oauth_access_tokens" => Policy.new(period: 90.days, expired: lambda { |cutoff|
         Doorkeeper::AccessToken.where(revoked_at: ...cutoff)
       }),
+      "unconfirmed_cross_emails" => Policy.new(period: CrossEmail::UNCONFIRMED_LIFE, expired: lambda { |cutoff|
+        CrossEmail.unconfirmed.where(created_at: ...cutoff)
+      }),
+      "cross_emails" => Policy.new(period: CrossEmail::CONFIRMED_LIFE, expired: lambda { |cutoff|
+        CrossEmail.where(confirmed_at: ...cutoff)
+      }),
+      "cross_email_mailboxes" => Policy.new(period: CrossEmailMailbox::MEMORY, expired: lambda { |cutoff|
+        CrossEmailMailbox.where(created_at: ...cutoff)
+      }),
       # Must run after the tokens and grants: an assistant is kept while it has one, to connect again under its name.
       "oauth_applications" => Policy.new(period: 90.days, expired: lambda { |cutoff|
         Doorkeeper::Application.where(created_at: ...cutoff).where.missing(:access_tokens, :access_grants)

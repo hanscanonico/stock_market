@@ -29,6 +29,22 @@ RSpec.describe "Rack::Attack throttling" do
     end
   end
 
+  describe "email at the next cross throttle" do
+    it "returns 429 after exceeding the hourly IP-based limit" do
+      6.times { post "/cross-emails", params: { email: "reader@example.com", symbol: "^GSPC" } }
+
+      expect(response).to have_http_status(:too_many_requests)
+    end
+
+    it "counts the addresses of one IPv6 network together, and another network apart", :aggregate_failures do
+      6.times { |i| post "/cross-emails", params: { email: "r@example.com" }, env: { "REMOTE_ADDR" => "2001:db8:1:2::#{i + 1}" } }
+      expect(response).to have_http_status(:too_many_requests)
+
+      post "/cross-emails", params: { email: "r@example.com" }, env: { "REMOTE_ADDR" => "2001:db8:1:3::1" }
+      expect(response).not_to have_http_status(:too_many_requests)
+    end
+  end
+
   describe "assistant registration throttle" do
     it "returns 429 after exceeding the hourly IP-based limit", :assistant_sign_in do
       21.times { register_assistant }

@@ -19,8 +19,7 @@ RSpec.describe "The alerts that the guides name" do
               .map { |uri| ApplicationController.helpers.alert_condition_summary(IndicatorAlert.new(settings(uri))) }
   end
 
-  { "golden-cross-death-cross" => ["SMA (50) crosses above SMA (200)", "SMA (50) crosses below SMA (200)"],
-    "bull-vs-bear-market" => ["Price (close) crosses below SMA (200)"],
+  { "bull-vs-bear-market" => ["Price (close) crosses below SMA (200)"],
     "bollinger-bands" => ["Price (close) crosses above BB (20) Upper band"],
     "rsi-indicator" => ["RSI (14) crosses below 30"],
     "moving-averages-sma-vs-ema" => ["SMA (50) crosses above SMA (200)"],
@@ -37,6 +36,17 @@ RSpec.describe "The alerts that the guides name" do
       expect(conditions(id, :en)).to eq(expected)
       expect(links(id, :fr).map { |uri| settings(uri) }).to eq(links(id, :en).map { |uri| settings(uri) })
     end
+  end
+
+  it "are filled in from golden-cross-death-cross for a member, in both languages, as a visitor gets the email at the next cross",
+     :aggregate_failures do
+    expect(conditions("golden-cross-death-cross", :en)).to be_empty
+    expect(response.parsed_body.at_css("#cross-email-any")).to be_present
+
+    login_as(create(:user), scope: :user)
+    expect(conditions("golden-cross-death-cross", :en)).to eq(["SMA (50) crosses above SMA (200)", "SMA (50) crosses below SMA (200)"])
+    expect(links("golden-cross-death-cross", :fr).map { |uri| settings(uri) })
+      .to eq(links("golden-cross-death-cross", :en).map { |uri| settings(uri) })
   end
 
   it "have the asset that the text names", :aggregate_failures do

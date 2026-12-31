@@ -16,7 +16,7 @@ module AverageCrosses
     end
 
     Index = Data.define(:name, :symbol, :result) do
-      delegate :first_date, :as_of, :last_cross, :outcomes, to: :result
+      delegate :first_date, :as_of, :last_cross, :outcomes, :next_cross_golden?, to: :result
 
       # Newest first.
       def spells
@@ -46,6 +46,9 @@ module AverageCrosses
         last_size = gap.moving? ? result.gap : gap.size
         last_size.positive? ? :death : :golden
       end
+
+      # The one that an email left for the next cross waits for: the closes of the day in progress don't count.
+      def awaited_cross = next_cross_golden? ? :golden : :death
 
       def count(golden:) = result.crosses.count { |cross| cross.golden == golden }
     end

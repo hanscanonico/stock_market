@@ -7,9 +7,9 @@ class ApplicationMailer < ActionMailer::Base
 
   after_action :name_delivery
 
-  # Every email takes the user it goes to first, and is written in the language of their account.
-  def process(_email, user, *, **)
-    I18n.with_locale(user.locale) { super }
+  # Every email takes who it goes to first, a user or an address without an account, and is written in their language.
+  def process(_email, recipient, *, **)
+    I18n.with_locale(recipient.locale) { super }
   end
 
   def default_url_options
@@ -27,7 +27,11 @@ class ApplicationMailer < ActionMailer::Base
   # button of their own (RFC 8058).
   def recurring_mail(kind, user, subject:)
     @stop_url = unsubscription_url(kind: kind, token: RecurringEmail.new(kind: kind, user: user).token)
-    headers("List-Unsubscribe" => "<#{@stop_url}>", "List-Unsubscribe-Post" => "List-Unsubscribe=One-Click")
+    one_click_stop(@stop_url)
     mail(to: user.email, subject: subject)
+  end
+
+  def one_click_stop(url)
+    headers("List-Unsubscribe" => "<#{url}>", "List-Unsubscribe-Post" => "List-Unsubscribe=One-Click")
   end
 end

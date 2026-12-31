@@ -1,0 +1,22 @@
+<%# locals: (symbols:, cross: nil) %>
+<% form_id = cross_email_form_id(symbols) %>
+<%= form_with url: cross_emails_path, id: form_id, class: "cross-email-form mt-2" do %>
+  <label class="cross-email-lead" for="<%= form_id %>-email"><%= cross_email_lead(symbols, cross) %></label>
+  <%= hidden_field_tag SignupBotTrap::STAMP_PARAM, SignupBotTrap.stamp, id: nil %>
+  <div class="auth-honeypot" aria-hidden="true">
+    <%= label_tag "#{form_id}-website", "Website" %>
+    <%= text_field_tag SignupBotTrap::HONEYPOT_PARAM, nil, id: "#{form_id}-website", tabindex: -1, autocomplete: "off" %>
+  </div>
+  <div class="cross-email-fields">
+    <% if symbols.one? %>
+      <%= hidden_field_tag :symbol, symbols.first, id: nil %>
+    <% else %>
+      <%= select_tag :symbol, options_for_select(cross_email_index_options(symbols)),
+                     id: "#{form_id}-symbol", class: "form-select form-select-sm", aria: { label: t("cross_emails.form.index") } %>
+    <% end %>
+    <%= email_field_tag :email, nil,
+                        id: "#{form_id}-email", required: true, autocomplete: "email",
+                        placeholder: t("devise.shared.placeholders.email"), class: "form-input form-input-sm" %>
+    <%= submit_tag t("cross_emails.form.submit"), name: nil, class: "btn btn-primary btn-sm" %>
+  </div>
+<% end %>

@@ -196,6 +196,55 @@ RSpec.describe Maintenance::RetentionJob do
     end
   end
 
+  describe "cross_email_mailboxes" do
+    before { freeze_time }
+
+    it "forgets a mailbox 30 days after its confirmation, and no sooner", :aggregate_failures do
+      kept = CrossEmailMailbox.create!(digest: "kept", created_at: 30.days.ago + 1.second)
+      CrossEmailMailbox.create!(digest: "gone", created_at: 30.days.ago - 1.second)
+
+      described_class.perform_now
+
+      expect(CrossEmailMailbox.all).to eq([kept])
+    end
+  end
+
+  describe "cross_emails" do
+    before { freeze_time }
+
+    it "keeps an unconfirmed address just under 2 days" do
+      row = create(:cross_email, created_at: 2.days.ago + 1.second)
+
+      described_class.perform_now
+
+      expect(CrossEmail.exists?(row.id)).to be(true)
+    end
+
+    it "deletes an unconfirmed address just over 2 days" do
+      row = create(:cross_email, created_at: 2.days.ago - 1.second)
+
+      described_class.perform_now
+
+      expect(CrossEmail.exists?(row.id)).to be(false)
+    end
+
+    it "keeps a confirmed address left long ago, until a year after its confirmation" do
+      row = create(:cross_email, created_at: 1.year.ago - 1.day, confirmed_at: 1.year.ago + 1.second)
+
+      described_class.perform_now
+
+      expect(CrossEmail.exists?(row.id)).to be(true)
+    end
+
+    it "deletes a confirmed address a year after its confirmation" do
+      row = create(:cross_email, created_at: 1.year.ago - 1.day, confirmed_at: 1.year.ago - 1.second)
+
+      described_class.perform_now
+
+      expect(CrossEmail.exists?(row.id)).to be(false)
+    end
+  end
+
   describe "assistants connected by signing in" do
     let(:assistant) { Assistants::RegistrationService.call(name: "Helper", redirect_uris: ["https://a.example/"]).assistant }
 
@@ -241,7 +290,8 @@ RSpec.describe Maintenance::RetentionJob do
 
       expect(Rails.logger).to have_received(:info).with(
         "Retention sweep deleted stripe_events=0 outbox_events=2 asset_sync_attempts=3 " \
-        "asset_sync_runs=1 screener_usages=1 assistant_usages=1 oauth_access_grants=0 oauth_access_tokens=0 oauth_applications=0 unconfirmed_users=0"
+        "asset_sync_runs=1 screener_usages=1 assistant_usages=1 oauth_access_grants=0 oauth_access_tokens=0 " \
+        "unconfirmed_cross_emails=0 cross_emails=0 cross_email_mailboxes=0 oauth_applications=0 unconfirmed_users=0"
       )
     end
   end

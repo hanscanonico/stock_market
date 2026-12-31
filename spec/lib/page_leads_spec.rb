@@ -6,7 +6,9 @@ RSpec.describe "Introductions of pages" do
   # Dates, short notices, and pages with a look of their own.
   let(:others) do
     %w[arena/backtest_rounds/show articles/show assets/_home_hero devise/shared/_card errors/_page
-       pages/privacy.en pages/privacy.fr subscriptions/new unsubscriptions/create unsubscriptions/show]
+       pages/privacy.en pages/privacy.fr subscriptions/new unsubscriptions/create unsubscriptions/show
+       cross_emails/_expired cross_emails/_waiting cross_emails/confirmations/show cross_emails/renewals/show
+       cross_emails/stops/create cross_emails/stops/show]
   end
 
   let(:after_titles) do

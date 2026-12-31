@@ -69,6 +69,13 @@ production:
   evaluate_indicator_alerts_after_catch_up:
     class: EvaluateIndicatorAlertsJob
     schedule: "50 10 * * *"
+  # After the indexes' syncs, then after the catch-up of those that failed: the morning after a cross.
+  cross_emails:
+    class: CrossEmailsJob
+    schedule: "10 7 * * *"
+  cross_emails_after_catch_up:
+    class: CrossEmailsJob
+    schedule: "5 11 * * *"
   # In New York's morning and the afternoon in Paris, as its email asks for a choice.
   keep_to_plan:
     class: KeepToPlanJob
