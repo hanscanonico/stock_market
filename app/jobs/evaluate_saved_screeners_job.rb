@@ -45,7 +45,8 @@ class EvaluateSavedScreenersJob < ApplicationJob
       upsert_matches(screener, results)
       # Bookkeeping stamp — must not be blocked by condition validations
       # (e.g. an indicator later removed from the registry).
-      screener.update_columns(last_run_at: Time.current, last_match_count: results.size)
+      screener.update_columns(last_run_at: Time.current, last_match_count: results.size,
+                              last_matched_asset_ids: results.pluck(:asset).sort_by(&:symbol).map(&:id))
     end
 
     return unless screener.notify? && Entitlement.notify_saved_screener?(screener.user) && new_entries.any?

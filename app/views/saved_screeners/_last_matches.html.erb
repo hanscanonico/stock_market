@@ -1,0 +1,9 @@
+<%# locals: (matches:) %>
+<p class="saved-screen-matches">
+  <% matches.shown.each do |asset| %>
+    <%= link_to asset.common_name, instrument_path(asset.symbol), title: asset.other_name, class: "stock-alert-symbol" %>
+  <% end %>
+  <% if matches.hidden_count.positive? %>
+    <span class="text-muted"><%= t("stock_alerts.more", count: matches.hidden_count) %></span>
+  <% end %>
+</p>

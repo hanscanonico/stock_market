@@ -6,6 +6,7 @@ class SavedScreenersController < ApplicationController
 
   def index
     @pagy, @saved_screeners = pagy(current_user.saved_screeners.order(created_at: :desc))
+    @last_matches = SavedScreeners::LastMatches.of(@saved_screeners)
     @ideas = SavedScreeners::Idea.all if @saved_screeners.empty?
   end
 
@@ -25,7 +26,10 @@ class SavedScreenersController < ApplicationController
     @saved_screener.update_columns(toggle_attributes) if toggle_attributes.any?
 
     respond_to do |format|
-      format.turbo_stream { @pressed = toggle_attributes.keys.first }
+      format.turbo_stream do
+        @pressed = toggle_attributes.keys.first
+        @last_matches = SavedScreeners::LastMatches.of([@saved_screener])
+      end
       format.html { redirect_to saved_screeners_path }
     end
   end

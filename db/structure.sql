@@ -1629,7 +1629,8 @@ CREATE TABLE public.saved_screeners (
     last_run_at timestamp(6) without time zone,
     last_match_count integer,
     created_at timestamp(6) without time zone NOT NULL,
-    updated_at timestamp(6) without time zone NOT NULL
+    updated_at timestamp(6) without time zone NOT NULL,
+    last_matched_asset_ids bigint[]
 );
 
 
@@ -3631,6 +3632,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231150000'),
 ('20261231090000'),
 ('20261228220000'),
 ('20261228100000'),
