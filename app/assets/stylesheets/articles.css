@@ -295,7 +295,11 @@
   min-width: 6em;
 }
 
-@media (width > 48em) {
+@media (width > 40em) {
+  .article-content > .article-table-wrap .article-name-wraps {
+    min-width: 8em;
+  }
+
   .article-table:has(th:nth-child(5)) :is(th, td) {
     padding-inline: var(--space-2);
   }
