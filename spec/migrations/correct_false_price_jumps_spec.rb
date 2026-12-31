@@ -40,7 +40,7 @@ RSpec.describe CorrectFalsePriceJumps do
   end
 
   it "puts AvalonBay's last weeks back on its own scale and drops the merged company's bars" do
-    avalonbay = create(:stock, symbol: "AVB")
+    avalonbay = create(:stock, symbol: "AVB", last_synced_at: Time.zone.local(2026, 10, 31, 2))
     store(avalonbay, [[Date.new(2026, 7, 10), 191.84], [Date.new(2026, 7, 17), 68.933, 2_793_000],
                       [Date.new(2026, 8, 14), 65.9005], [Date.new(2026, 8, 17), 63.66]])
 
@@ -50,6 +50,7 @@ RSpec.describe CorrectFalsePriceJumps do
     expect(avalonbay.asset_values.find_by(date: Date.new(2026, 7, 17)).volume).to eq(1_000_000)
     expect(avalonbay.reload).to have_attributes(current_price: 184.0601, current_price_date: Date.new(2026, 8, 14),
                                                 asset_values_count: 3)
+    expect(avalonbay.cache_fingerprint).to eq("#{avalonbay.id}-#{Time.zone.local(2026, 10, 31, 2, 0, 1).to_i}")
   end
 
   it "deletes the dollar prices filed among the fund's pounds" do

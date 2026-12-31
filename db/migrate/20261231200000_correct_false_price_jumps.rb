@@ -2,7 +2,7 @@
 
 # Applies config/symbols/misfiled_bars.yml and rescaled_bars.yml to the bars already stored for these symbols.
 class CorrectFalsePriceJumps < ActiveRecord::Migration[8.1]
-  SYMBOLS = %w[AVB DHR VTR VIV.PA ETN ABT RIG TMUS ASML.AS AC.PA EQQQ.L].freeze
+  SYMBOLS = %w[AVB DHR VTR VIV.PA ETN ABT RIG TMUS ASML.AS AC.PA JCI EXPE NGG EQQQ.L].freeze
   FIELDS = %i[date open high low close volume].freeze
 
   def up
@@ -14,6 +14,7 @@ class CorrectFalsePriceJumps < ActiveRecord::Migration[8.1]
       rescale(asset)
       asset.refresh_price_cache!
       Asset.reset_counters(asset.id, :asset_values)
+      move_cache_fingerprint(asset)
     end
   end
 
@@ -25,6 +26,11 @@ class CorrectFalsePriceJumps < ActiveRecord::Migration[8.1]
   def drop_misfiled(asset)
     dates = asset.asset_values.pluck(:date).select { |date| SymbolsNames::MisfiledBars.include?(asset.symbol, date) }
     asset.asset_values.where(date: dates).delete_all
+  end
+
+  # Asset#cache_fingerprint reads it, so the asset's cached readings go; AVB never syncs again to move it.
+  def move_cache_fingerprint(asset)
+    asset.update_column(:last_synced_at, asset.last_synced_at + 1.second) if asset.last_synced_at
   end
 
   def rescale(asset)
