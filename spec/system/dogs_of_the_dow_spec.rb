@@ -103,6 +103,7 @@ RSpec.describe "Dogs of the Dow" do
                                 "pour un fonds sur le Dow.", normalize_ws: true)
       expect(page).to have_text("La liste se fixe à la dernière clôture de 2026.")
       expect(rows(1)).to eq(["Bravo Corp B | 6,00 %", "Alpha Inc. A | 4,00 %"])
+      expect(small_chart[:readings].join.tr("\u00A0\u202F", "  ")).to eq("2025 · Les dix +12,5 % · Fonds Dow 0,0 %")
     end
 
     it "leads from the pages of the ten, and of no other stock", :aggregate_failures do

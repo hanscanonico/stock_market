@@ -37,8 +37,12 @@ module DogsOfTheDow
     def coming = years.find { !it.begun? }
     def record = (Record.new(years: full_years) if full_years.any?)
     def table = years.select(&:begun?).reverse
-    # What the ten made as a column, and what the fund made marked across it.
-    def chart = (Charts::Columns.new(full_years.to_h { [it.year, [it.average, it.fund]] }) if full_years.any?)
+
+    # A finished year that lacks a close keeps its place, so that the years stay evenly spaced.
+    def chart
+      Charts::Columns.new(years.select(&:finished).to_h { [it.year, [it.average, it.fund]] }) if full_years.any?
+    end
+
     def ranked = years.rfind(&:ranked_on)
 
     # Those of the year under way, or the next ten once their list is set.
