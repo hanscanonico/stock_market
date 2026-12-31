@@ -11,7 +11,11 @@ module Articles
     Score = Data.define(:ahead, :total) do
       def share = 100.0 * ahead / total
     end
-    Result = Data.define(:series, :first_start, :last_start, :overall, :decades, :median_lead)
+    # The average lead of the 12 starts of a year.
+    Year = Data.define(:year, :change, :ytd)
+    Result = Data.define(:series, :first_start, :last_start, :overall, :decades, :median_lead, :years) do
+      def chart = (Charts::Columns.new(years.to_h { [it.year, [it.change]] }) if years.any?)
+    end
 
     def initialize(symbol:)
       @symbol = symbol
@@ -29,7 +33,8 @@ module Articles
       return if leads.empty?
 
       Result.new(series: series_for(asset), first_start: leads.keys.first, last_start: leads.keys.last,
-                 overall: score(leads.values), decades: decades(leads), median_lead: Median.of(leads.values))
+                 overall: score(leads.values), decades: decades(leads), median_lead: Median.of(leads.values),
+                 years: years(leads))
     end
 
     # In percent of the sum, once the last part has been invested for a month.
@@ -39,6 +44,11 @@ module Articles
         shares = bought.map { |_, close| 1 / close }
         [window.first.first, (value * (shares.first - (shares.sum / PARTS)) * 100).round(9)]
       end
+    end
+
+    def years(leads)
+      leads.group_by { |date, _| date.year }.select { |_, starts| starts.size == 12 }
+           .map { |year, starts| Year.new(year: year, change: starts.sum(&:last) / starts.size, ytd: false) }
     end
 
     def score(leads) = Score.new(ahead: leads.count(&:positive?), total: leads.size)

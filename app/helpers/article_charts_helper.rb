@@ -16,6 +16,13 @@ module ArticleChartsHelper
       short_names: year_names(years.keys.map(&:year)) }
   end
 
+  def article_lump_sum_chart_words(result)
+    { title: t("articles.data.lump_sum_years.title"),
+      label: t("articles.data.lump_sum_years.label", name: result.series.name),
+      rows: result.years.map { |row| [row.year, article_percent(row.change)] },
+      short_names: year_names(result.years.map(&:year)) }
+  end
+
   def article_vix_chart_words(chart)
     keys = [t("articles.data.vix_years.average"), t("articles.data.vix_years.followed")]
     title = t("articles.data.vix_years.chart")

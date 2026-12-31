@@ -99,6 +99,11 @@ en:
           highest: "Highest close"
         caption_html: "%{name}: %{amount} a year from %{from} to %{to}, valued at the last close of %{to}."
         costs: "The S&P 500 includes its dividends, the CAC 40 doesn't. Monthly parts are bought on the first session of each month. Fees and taxes are not counted."
+      lump_sum_years:
+        title: "Average lead of the lump sum, by starting year"
+        label: "Average lead of a lump sum over 12 monthly parts by starting year, %{name}, in percent of the sum"
+        list: "Year by year"
+        caption_html: "%{name}, starts from %{from} to %{to}, in percent of the sum. Each column is the average of a year's 12 starting months, one month after the last part. Above zero, the lump sum was ahead on average. Below zero, the 12 monthly parts were. A few large wins can outweigh more frequent small losses, as in 2015. Waiting cash earns nothing. Fees and taxes are not counted."
       lump_sums:
         table: "How often a lump sum beat 12 monthly parts, by starting month"
         start: "Started in"

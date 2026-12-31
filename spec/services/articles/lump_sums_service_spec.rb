@@ -30,6 +30,15 @@ RSpec.describe Articles::LumpSumsService do
     expect(result.median_lead).to eq(0)
   end
 
+  it "averages the leads of the 12 starts of a year, and leaves out a year with fewer", :aggregate_failures do
+    # Half the price in June 2019 alone. That start gains 91.7, the five before it lose 8.3 each and the others tie.
+    seed(Array.new(36) { |i| i == 16 ? 50 : 100 }, from: Date.new(2018, 2, 1))
+
+    expect(result.years.map(&:year)).to eq([2019])
+    expect(result.years.first.change).to be_within(0.001).of(50 / 12.0)
+    expect(result.chart.values).to eq(2019 => [result.years.first.change])
+  end
+
   it "counts a flat index as a tie, whatever the rounding of its price" do
     seed([2.75] * 13)
 
