@@ -55,6 +55,16 @@ RSpec.describe "Guides on a phone", :js do
     JS
   end
 
+  it "leave a space between a table and the text after it", :aggregate_failures do
+    visit "/articles/compound-interest-investing"
+
+    expect(page).to have_css(".article-content > .article-table-wrap + p")
+    expect(page.evaluate_script(<<~JS)).to all(be >= 16)
+      [...document.querySelectorAll(".article-content > .article-table-wrap + p")]
+        .map(text => text.getBoundingClientRect().top - text.previousElementSibling.getBoundingClientRect().bottom)
+    JS
+  end
+
   it "fit a 320 px screen, even with the longest button", :aggregate_failures do
     emulate_width(320)
 

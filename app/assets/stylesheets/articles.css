@@ -215,11 +215,19 @@
   background: var(--paper-soft);
 }
 
+.article-content > .article-table-wrap { margin-bottom: var(--space-6); }
+
 .article-table {
   width: 100%;
   border-collapse: collapse;
   font-size: var(--font-size-sm);
   line-height: var(--line-height-normal);
+}
+
+.article-table caption {
+  padding: var(--table-cell-padding-y) var(--table-cell-padding-x);
+  font-weight: var(--font-weight-semibold);
+  text-align: left;
 }
 
 .article-table th,
@@ -414,6 +422,7 @@
     line-height: var(--line-height-snug);
   }
 
+  .article-table caption,
   .article-table th,
   .article-table td {
     padding: var(--space-2);
