@@ -408,6 +408,40 @@ ALTER SEQUENCE public.arena_monkey_bands_id_seq OWNED BY public.arena_monkey_ban
 
 
 --
+-- Name: arena_offers; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.arena_offers (
+    id bigint NOT NULL,
+    arena_decision_id bigint NOT NULL,
+    asset_id bigint NOT NULL,
+    analysts character varying[] DEFAULT '{}'::character varying[] NOT NULL,
+    chosen boolean DEFAULT false NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: arena_offers_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.arena_offers_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: arena_offers_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.arena_offers_id_seq OWNED BY public.arena_offers.id;
+
+
+--
 -- Name: arena_positions; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2303,6 +2337,13 @@ ALTER TABLE ONLY public.arena_monkey_bands ALTER COLUMN id SET DEFAULT nextval('
 
 
 --
+-- Name: arena_offers id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_offers ALTER COLUMN id SET DEFAULT nextval('public.arena_offers_id_seq'::regclass);
+
+
+--
 -- Name: arena_positions id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2730,6 +2771,14 @@ ALTER TABLE ONLY public.arena_follows
 
 ALTER TABLE ONLY public.arena_monkey_bands
     ADD CONSTRAINT arena_monkey_bands_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: arena_offers arena_offers_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_offers
+    ADD CONSTRAINT arena_offers_pkey PRIMARY KEY (id);
 
 
 --
@@ -3264,6 +3313,20 @@ CREATE UNIQUE INDEX index_arena_exit_limit_results_on_test ON public.arena_exit_
 --
 
 CREATE UNIQUE INDEX index_arena_monkey_bands_on_horizon_and_started_on_and_ends_on ON public.arena_monkey_bands USING btree (horizon, started_on, ends_on);
+
+
+--
+-- Name: index_arena_offers_on_arena_decision_id_and_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_arena_offers_on_arena_decision_id_and_asset_id ON public.arena_offers USING btree (arena_decision_id, asset_id);
+
+
+--
+-- Name: index_arena_offers_on_asset_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_offers_on_asset_id ON public.arena_offers USING btree (asset_id);
 
 
 --
@@ -4061,6 +4124,14 @@ ALTER TABLE ONLY public.assistant_usages
 
 
 --
+-- Name: arena_offers fk_rails_760b179ec9; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_offers
+    ADD CONSTRAINT fk_rails_760b179ec9 FOREIGN KEY (arena_decision_id) REFERENCES public.arena_decisions(id) ON DELETE CASCADE;
+
+
+--
 -- Name: arena_positions fk_rails_76100eedb9; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4130,6 +4201,14 @@ ALTER TABLE ONLY public.saved_screeners
 
 ALTER TABLE ONLY public.arena_backtests
     ADD CONSTRAINT fk_rails_c81649cff9 FOREIGN KEY (user_id) REFERENCES public.users(id);
+
+
+--
+-- Name: arena_offers fk_rails_c910e619df; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_offers
+    ADD CONSTRAINT fk_rails_c910e619df FOREIGN KEY (asset_id) REFERENCES public.assets(id) ON DELETE CASCADE;
 
 
 --
@@ -4203,6 +4282,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101010133'),
 ('20270101000141'),
 ('20261231230141'),
 ('20261231220150'),

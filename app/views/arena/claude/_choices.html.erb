@@ -1,0 +1,76 @@
+<%# locals: (choices:) %>
+<section id="choices" class="mb-6">
+  <h2><%= t("arena.claude.choices.title") %></h2>
+  <p><%= t("arena.claude.choices.lead") %></p>
+  <p id="choices-summary" class="mb-3"><%= arena_choices_summary(choices) %></p>
+  <% if choices.any_enough? %>
+    <h3><%= t("arena.claude.choices.shares.title") %></h3>
+    <div class="assets-table-container arena-compact">
+      <table id="choice-shares" class="assets-table arena-singles">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("arena.claude.choices.rule") %></th>
+            <% choices.models.each do |model| %>
+              <th scope="col" class="text-right nowrap"><%= arena_short_model_name(model) %></th>
+            <% end %>
+          </tr>
+        </thead>
+        <tbody>
+          <% choices.rules.each do |rule| %>
+            <tr>
+              <th scope="row">
+                <%= rule.label %>
+                <span class="block text-xs font-normal text-muted"><%= t("arena.claude.choices.proposes.#{rule.key}") %></span>
+              </th>
+              <% choices.models.each do |model| %>
+                <td class="font-mono text-right nowrap"><%= arena_choice_share(rule.shares.fetch(model)) %></td>
+              <% end %>
+            </tr>
+          <% end %>
+        </tbody>
+        <tfoot>
+          <tr>
+            <th scope="row"><%= t("arena.claude.choices.shares.chosen") %></th>
+            <% choices.models.each do |model| %>
+              <td class="font-mono text-right nowrap"><%= arena_count(choices.chosen_by(model)) %></td>
+            <% end %>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+    <p class="text-xs text-muted mt-3 mb-6"><%= t("arena.claude.choices.shares.note", count: Arena::ShortlistChoices::ENOUGH_DECISIONS) %></p>
+  <% end %>
+  <% if choices.measured_rules.any? %>
+    <h3><%= t("arena.claude.choices.outcomes.title") %></h3>
+    <div class="assets-table-container arena-compact">
+      <table id="choice-outcomes" class="assets-table arena-singles">
+        <thead>
+          <tr>
+            <th scope="col"><%= t("arena.claude.choices.rule") %></th>
+            <th scope="col" class="text-right"><%= t("arena.claude.agreement.cases") %></th>
+            <th scope="col" class="text-right"><%= t("arena.claude.agreement.beat") %></th>
+            <th scope="col" class="text-right"><%= t("arena.claude.purchases.change") %></th>
+            <th scope="col" class="text-right"><%= t("arena.claude.purchases.benchmark") %></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% choices.measured_rules.each do |rule| %>
+            <tr>
+              <th scope="row"><%= rule.label %></th>
+              <td class="font-mono text-right nowrap"><%= arena_count(rule.outcome.cases) %></td>
+              <td class="font-mono text-right nowrap"><%= arena_share(rule.outcome.beat_pct) %></td>
+              <td class="font-mono text-right nowrap <%= arena_return_class(rule.outcome.change) %>"><%= arena_pct(rule.outcome.change) %></td>
+              <td class="font-mono text-right nowrap <%= arena_return_class(rule.outcome.benchmark) %>"><%= arena_pct(rule.outcome.benchmark) %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+    <div class="text-xs text-muted mt-3">
+      <p><%= t("arena.claude.choices.outcomes.note") %></p>
+      <% arena_choices_outcome_counts(choices).each do |sentence| %>
+        <p><%= sentence %></p>
+      <% end %>
+    </div>
+  <% end %>
+</section>

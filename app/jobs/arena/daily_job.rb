@@ -12,6 +12,7 @@ module Arena
       return if today.nil?
 
       request_claude_decisions(today)
+      record_offers
       Arena::Agent.active.find_each { |agent| advance(agent, today) }
       rank_settled_cohorts
       MonkeysJob.perform_later
@@ -29,6 +30,14 @@ module Arena
       rescue StandardError => e
         report(e, agent, today)
       end
+    end
+
+    # A failure here leaves the decisions alone: the next run records what this one couldn't.
+    def record_offers
+      OfferRecordingService.call
+    rescue StandardError => e
+      Rails.logger.error("Arena::DailyJob offers failed: #{e.message}")
+      Sentry.capture_exception(e) if Sentry.initialized?
     end
 
     # Coins are under a fifth of their shortlist, and between two rounds nothing else trades on a weekend.
