@@ -7,6 +7,7 @@ module IposHelper
   def ipo_percent(change) = article_percent(change * 100)
   def ipo_sessions(count) = t("ipos.sessions", count: count)
   def ipo_price(price) = article_money(price, precision: 2)
+  def ipo_day(date) = l(date, format: t("ipos.list.day"))
 
   def ipo_answer(page)
     standing = page.standing
@@ -49,9 +50,10 @@ module IposHelper
             class: class_names("sort-link", "sort-link--active": active), aria: { current: active || nil }
   end
 
-  def ipo_sorted_heading(page, key, &)
-    order = (key == "name" ? "ascending" : "descending") if page.sort == key
-    tag.th(scope: "col", class: ("ipo-list-wide" if Ipos::IndexPage::WIDE_ONLY.include?(key)), aria: { sort: order }, &)
+  def ipo_sorted_heading(page, *keys, &)
+    order = (page.sort == "name" ? "ascending" : "descending") if keys.include?(page.sort)
+    wide = keys.intersect?(Ipos::IndexPage::WIDE_ONLY)
+    tag.th(scope: "col", class: ("ipo-list-wide" if wide), aria: { sort: order }, &)
   end
 
   def ipo_listing_note(listing)

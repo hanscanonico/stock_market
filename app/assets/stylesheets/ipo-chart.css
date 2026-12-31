@@ -39,8 +39,14 @@
 
 .ipo-list .sort-link--active { font-weight: var(--font-weight-semibold); }
 
-/* Two classes, to win over .period-table-note's display wherever period_table.css loads. */
-.ipo-list .period-table-note.ipo-list-narrow, p.ipo-list-narrow { display: none; }
+/* Classes enough to win over period_table.css wherever it loads. */
+.ipo-list .period-table-note:is(.ipo-list-day, .ipo-list-index), .ipo-list .period-table-note .ipo-list-date {
+  white-space: nowrap;
+}
+
+.ipo-list .ipo-list-date { font-family: var(--font-sans); }
+
+p.ipo-list-narrow { display: none; }
 
 .ipo-list td.ipo-list-wide { white-space: normal; }
 
@@ -48,11 +54,13 @@
 
 @media (max-width: 30em) {
   .ipo-list :is(th, td).ipo-list-wide { display: none; }
-  .ipo-list .period-table-note.ipo-list-narrow, p.ipo-list-narrow { display: block; }
+  .ipo-list .period-table :is(td, thead th:not(:first-child)) { padding-left: var(--space-0); }
+  .ipo-list .period-table-note.ipo-list-index { white-space: normal; }
+  p.ipo-list-narrow { display: block; }
 }
 
 @media (max-width: 22em) {
+  .ipo-list { margin-inline: calc(-1 * var(--space-2)); }
   .ipo-list tbody th { overflow-wrap: anywhere; }
-
-  .ipo-list .period-table td { padding-left: var(--space-1); }
+  .ipo-list .period-table { font-size: var(--font-size-2xs); }
 }

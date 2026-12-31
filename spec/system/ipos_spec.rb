@@ -31,11 +31,11 @@ RSpec.describe "After an IPO" do
     expect(page).to have_text("For the 4,112 with $100 million or more of yearly sales before their IPO, the closest to " \
                               "this list, 48.8% were worth their first close or less three years later, and the middle one " \
                               "had gained 2.6%")
-    expect(rows(1).first(2)).to eq(["Anthropic PBC ANT Feb 2, 2026 | Feb 2, 2026 | $83.00 | $50.00 | — | — | — | +32% SPY +3%",
-                                    "Space Exploration Technologies Corp. SPCX Jan 12, 2026 | Jan 12, 2026 | $135.00 | $100.00 | — | — | — | " \
+    expect(rows(1).first(2)).to eq(["Anthropic PBC ANT Feb 2, 2026 | $83.00 | $50.00 | — | — | — | +32% SPY +3%",
+                                    "Space Exploration Technologies Corp. SPCX Jan 12, 2026 | $135.00 | $100.00 | — | — | — | " \
                                     "+19% SPY +18%"])
-    expect(rows(1).last).to start_with("Old Co OLD · listed as Old Times · back after a buyout Jan 5, 2026 | Jan 5, 2026 | $10.00")
-    expect(rows(1)[2]).to start_with("Mid Co MID Jan 6, 2026 | Jan 6, 2026 | direct listing |")
+    expect(rows(1).last).to start_with("Old Co OLD · listed as Old Times · back after a buyout Jan 5, 2026 | $10.00")
+    expect(rows(1)[2]).to start_with("Mid Co MID Jan 6, 2026 | direct listing |")
     expect(page).to have_text("1 had been listed before and came back to the market after a buyout, a takeover or a bankruptcy")
   end
 
@@ -53,6 +53,11 @@ RSpec.describe "After an IPO" do
     expect(rows(1).map { it.split.first(2).join(" ") }).to eq(["Old Co", "Anthropic PBC", "Space Exploration", "Mid Co"])
     expect(page).to have_css("th[aria-sort=descending] a[aria-current]", text: "Since")
     expect(page).to have_text("Anthropic closed its first day")
+
+    click_link "First day"
+
+    expect(rows(1).map { it.split.first(2).join(" ") }).to eq(["Anthropic PBC", "Space Exploration", "Mid Co", "Old Co"])
+    expect(page).to have_css("th[aria-sort=descending] a[aria-current]", text: "First day")
   end
 
   it "is in French too" do
@@ -102,18 +107,32 @@ RSpec.describe "After an IPO" do
 
     def list_overflow = page.evaluate_script("(l => l.scrollWidth - l.clientWidth)(document.getElementById('list'))")
 
-    it "shows each first day once, in its column on a desktop and under the name on a phone, and every column", :aggregate_failures do
+    def broken_notes
+      page.evaluate_script(<<~JS)
+        [...document.querySelectorAll("#list :is(.ipo-list-day, .ipo-list-date, .ipo-list-index)")]
+          .filter(e => e.offsetParent && e.getBoundingClientRect().height > 1.5 * parseFloat(getComputedStyle(e).lineHeight))
+          .map(e => e.textContent.trim())
+      JS
+    end
+
+    def columns = all("#list thead th", visible: :visible).size
+
+    it "puts each first day under the stock's name, keeps dates and the index on one line on a desktop, and every column", :aggregate_failures do
       emulate_width(1280)
       visit "/after-an-ipo"
-      expect(page).to have_css("#list td", text: "Jan 12, 2026", count: 1)
-      expect(page).to have_no_css("#list .ipo-list-narrow", visible: :visible)
-      expect(list_overflow).to eq(0)
+      expect(page).to have_css("#list tbody th .ipo-list-day", text: "Jan 12, 2026", count: 1)
+      expect(page).to have_no_css("#list td", text: "Jan 12, 2026")
+      expect([columns, broken_notes, list_overflow]).to eq([7, [], 0])
+
+      emulate_width(390)
+      visit "/after-an-ipo"
+      expect([columns, list_overflow, page_overflow]).to eq([5, 0, 0])
 
       emulate_width(320)
       visit "/fr/after-an-ipo"
-      expect(page).to have_css("#list th .ipo-list-narrow", text: "12 janvier 2026", visible: :visible)
-      expect(page).to have_no_css("#list td.ipo-list-wide", visible: :visible)
-      expect([list_overflow, page_overflow]).to eq([0, 0])
+      expect(page).to have_css("#list tbody th .ipo-list-day", text: "12 janv. 2026", visible: :visible)
+      expect(broken_notes).to all(start_with("SPY"))
+      expect([columns, list_overflow, page_overflow]).to eq([5, 0, 0])
     end
   end
 end

@@ -4,7 +4,11 @@
   <table class="period-table period-table-compact period-table-wrapping">
     <thead>
       <tr>
-        <% Ipos::IndexPage::SORTS.each do |key| %>
+        <%= ipo_sorted_heading(page, "name", "first_day") do %>
+          <%= ipo_sort_link(page, "name") %>
+          <span class="period-table-note"><%= ipo_sort_link(page, "first_day") %></span>
+        <% end %>
+        <% Ipos::IndexPage::COLUMNS.each do |key| %>
           <%= ipo_sorted_heading(page, key) { ipo_sort_link(page, key) } %>
         <% end %>
       </tr>
@@ -15,9 +19,8 @@
           <th scope="row">
             <%= link_to page.name_of(listing), instrument_path(listing.symbol) %>
             <span class="period-table-note"><%= ipo_listing_note(listing) %></span>
-            <span class="period-table-note ipo-list-narrow"><%= l(listing.first_day, format: :session) %></span>
+            <span class="period-table-note ipo-list-day"><%= ipo_day(listing.first_day) %></span>
           </th>
-          <td class="ipo-list-wide"><%= l(listing.first_day, format: :session) %></td>
           <td class="ipo-list-wide"><%= listing.direct? ? t("ipos.list.direct") : ipo_price(listing.offer) %></td>
           <td class="ipo-list-wide"><%= ipo_price(listing.first_close) %></td>
           <% Ipos::IndexPage::LISTED_HORIZONS.each do |sessions| %>

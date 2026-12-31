@@ -80,15 +80,16 @@ en:
         "252": "1 year"
         "756": "3 years"
         since: "Since"
+      day: "%b %-d, %Y"
       direct: "direct listing"
       returned:
         buyout: "back after a buyout"
         takeover: "back after a takeover"
         bankruptcy: "back after a bankruptcy"
-      narrow: "On a phone, the first day goes under each name; the offer price and the first close show on a wider screen."
+      narrow: "The offer price and the first close show on a wider screen."
       listed_as: "listed as %{name}"
       index: "SPY %{change}"
-      until: "to %{date}"
+      until_html: "to %{date}"
     reading:
       title: "How it is counted"
       first_close: "Every change starts from the close of the first day of trading, a price anyone could get. The offer price that most articles quote is what buyers in the offering paid, often well below that close: it is shown, never used for a change."

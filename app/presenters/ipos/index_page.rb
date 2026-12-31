@@ -8,8 +8,10 @@ module Ipos
     HORIZONS = AgesService::POINTS
     LISTED_HORIZONS = [126, 252, 756].freeze
     SORTS = ["name", "first_day", "offer", "first_close", *LISTED_HORIZONS.map(&:to_s), "since"].freeze
-    # Columns left out on a phone, where the first day goes under the name.
-    WIDE_ONLY = %w[first_day offer first_close].freeze
+    # The first day goes under the name, its sort link under the name's.
+    COLUMNS = (SORTS - %w[name first_day]).freeze
+    # Columns left out on a phone.
+    WIDE_ONLY = %w[offer first_close].freeze
 
     # Where +listing+ stands beside the +earlier+ ones at its own age.
     Standing = Data.define(:listing, :earlier) do

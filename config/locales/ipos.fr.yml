@@ -80,15 +80,16 @@ fr:
         "252": "1 an"
         "756": "3 ans"
         since: "Depuis"
+      day: "%-d %b %Y"
       direct: "cotation directe"
       returned:
         buyout: "revenue après un rachat par LBO"
         takeover: "revenue après un rachat"
         bankruptcy: "revenue après une faillite"
-      narrow: "Sur un téléphone, le premier jour figure sous chaque nom ; le prix d'introduction et la première clôture s'affichent sur un écran plus large."
+      narrow: "Le prix d'introduction et la première clôture s'affichent sur un écran plus large."
       listed_as: "cotée sous le nom %{name}"
       index: "SPY %{change}"
-      until: "au %{date}"
+      until_html: "au %{date}"
     reading:
       title: "Comment c'est calculé"
       first_close: "Chaque variation part de la clôture du premier jour de cotation, un prix accessible à tous. Le prix d'introduction que citent la plupart des articles est celui qu'ont payé les acheteurs de l'offre, souvent bien en dessous de cette clôture : il est affiché, jamais utilisé pour une variation."
