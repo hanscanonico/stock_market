@@ -18,10 +18,10 @@ RSpec.describe MarketDataQualityCheckJob do
   end
 
   def store_bar(date, close:, open: close, high: close, low: close, volume: 1_000, stock_splits: 0.0,
-                stored_at: Time.current)
+                dividends: 0.0, stored_at: Time.current)
     travel_to(stored_at) do
       create(:stock_value, asset: asset, date: date, open: open, high: high, low: low, close: close, volume: volume,
-                           stock_splits: stock_splits)
+                           stock_splits: stock_splits, dividends: dividends)
     end
   end
 
@@ -101,6 +101,76 @@ RSpec.describe MarketDataQualityCheckJob do
     described_class.perform_now
 
     expect(Sentry).not_to have_received(:capture_message)
+  end
+
+  describe "a move on a spin-off or merger day" do
+    def store_split(ratio, close:)
+      store_bar(yesterday - 1, close: 100.0, stored_at: 2.days.ago)
+      store_bar(yesterday, close: close, stock_splits: ratio)
+      described_class.perform_now
+    end
+
+    [1.319, 0.8757, 2.793, 0.77, 1.25].each do |ratio|
+      it "alerts on a move over 15% with a split of #{ratio}" do
+        store_split(ratio, close: 161.0)
+
+        expect_alert("moves over 15% on an uneven split, as a spin-off or merger: AAPL #{yesterday} (+61.0%)")
+      end
+    end
+
+    [2.0, 0.05, 1.5, 0.125].each do |ratio|
+      it "accepts a big move with an ordinary split of #{ratio}" do
+        store_split(ratio, close: 78.0)
+
+        expect(Sentry).not_to have_received(:capture_message)
+      end
+    end
+
+    it "accepts a move of 15% with an uneven split" do
+      store_split(1.319, close: 115.0)
+
+      expect(Sentry).not_to have_received(:capture_message)
+    end
+  end
+
+  describe "a move on the day of a large payout" do
+    def store_payout(dividends, close:)
+      store_bar(yesterday - 1, close: 100.0, stored_at: 2.days.ago)
+      store_bar(yesterday, close: close, dividends: dividends)
+      described_class.perform_now
+    end
+
+    it "alerts on a move over 8% on a payout over 8% of the price" do
+      store_payout(24.56, close: 120.0)
+
+      expect_alert("moves over 8% on a payout over 8% of the price: AAPL #{yesterday} (+20.0%)")
+    end
+
+    it "alerts on a fall too" do
+      store_payout(10.0, close: 91.0)
+
+      expect_alert("moves over 8% on a payout over 8% of the price: AAPL #{yesterday} (-9.0%)")
+    end
+
+    {
+      "a move of 8%" => [10.0, 108.0],
+      "a payout of 8% of the price before it" => [8.69, 115.0],
+      "an ordinary payout" => [1.0, 115.0]
+    }.each do |condition, (dividends, close)|
+      context "with #{condition}" do
+        it "stays quiet" do
+          store_payout(dividends, close: close)
+
+          expect(Sentry).not_to have_received(:capture_message)
+        end
+      end
+    end
+
+    it "reports a move over 50% once, as a move with no split" do
+      store_payout(10.0, close: 160.0)
+
+      expect_alert("moves over 50% with no split: AAPL #{yesterday} (+60.0%)")
+    end
   end
 
   it "alerts on a new bar more than 31 days after the one before it" do

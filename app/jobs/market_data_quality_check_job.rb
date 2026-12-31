@@ -11,6 +11,9 @@ class MarketDataQualityCheckJob < ApplicationJob
   MAX_GAP_DAYS = 31
   MAX_DAILY_MOVE = BigDecimal("0.5")
   MAX_UNTRADED_MOVE = BigDecimal("0.1")
+  MAX_UNEVEN_SPLIT_MOVE = BigDecimal("0.15")
+  MAX_PAYOUT_MOVE = BigDecimal("0.08")
+  LARGE_PAYOUT = BigDecimal("0.08")
   UNTRADED_CHECKED_TYPES = %w[Assets::Stock Assets::Etf].freeze
   RANGE_TOLERANCE = 0.0001
   LISTED_PER_PROBLEM = 10
@@ -25,6 +28,10 @@ class MarketDataQualityCheckJob < ApplicationJob
     ["closes outside the day's range", :outside_range?, :day],
     ["moves over #{(MAX_DAILY_MOVE * 100).round}% with no split", :unexplained_move?, :day_and_move],
     ["moves over #{(MAX_UNTRADED_MOVE * 100).round}% on a day with no trades", :untraded_move?, :day_and_move],
+    ["moves over #{(MAX_UNEVEN_SPLIT_MOVE * 100).round}% on an uneven split, as a spin-off or merger",
+     :uneven_split_move?, :day_and_move],
+    ["moves over #{(MAX_PAYOUT_MOVE * 100).round}% on a payout over #{(LARGE_PAYOUT * 100).round}% of the price",
+     :payout_move?, :day_and_move],
     ["no trades and no move, as after a buyout", :stopped_trading?, :day],
     ["gaps over #{MAX_GAP_DAYS} days", :gap?, :gap]
   ].freeze
@@ -47,7 +54,7 @@ class MarketDataQualityCheckJob < ApplicationJob
                  .order("assets.symbol", :date)
                  .select("assets.symbol", "assets.assetable_type", "asset_values.date", "asset_values.open",
                          "asset_values.high", "asset_values.low", "asset_values.close", "asset_values.volume",
-                         "asset_values.stock_splits",
+                         "asset_values.stock_splits", "asset_values.dividends",
                          "previous.date AS previous_date", "previous.close AS previous_close")
   end
 
@@ -80,14 +87,27 @@ class MarketDataQualityCheckJob < ApplicationJob
       AssetTakeover.closed(bar.symbol, on: bar.date).nil?
   end
 
+  # A spin-off or a merger comes as a split of a ratio like 1.319: the source can count it twice, or upside down.
+  def uneven_split_move?(bar)
+    [0, 1].exclude?(bar.stock_splits) && Assets::StockSplit.from_ratio(bar.stock_splits).nil? &&
+      big_move?(bar, MAX_UNEVEN_SPLIT_MOVE)
+  end
+
+  # The previous close is already net of the payout, which the source deducts from every earlier bar.
+  def payout_move?(bar)
+    moved_over?(bar, MAX_PAYOUT_MOVE) && bar.dividends > LARGE_PAYOUT * (bar.previous_close + bar.dividends) &&
+      !unexplained_move?(bar)
+  end
+
   def untraded?(bar)
     UNTRADED_CHECKED_TYPES.include?(bar.assetable_type) && bar.volume.zero? && bar.high == bar.low
   end
 
+  def moved_over?(bar, limit) = bar.stock_splits.zero? && big_move?(bar, limit)
+
   # What is left of a bankrupt company trades at a fraction of a cent, where one tick can double the price.
-  def moved_over?(bar, limit)
-    bar.previous_close&.positive? && bar.stock_splits.zero? && move(bar).abs > limit &&
-      Asset.symbols_with_fate.exclude?(bar.symbol)
+  def big_move?(bar, limit)
+    bar.previous_close&.positive? && move(bar).abs > limit && Asset.symbols_with_fate.exclude?(bar.symbol)
   end
 
   def move(bar)
