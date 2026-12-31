@@ -23,24 +23,27 @@ module Investments
          side.result[:start_date].iso8601, side.asset.asset_values.splits.count,
          ([waiting.shares, waiting.cash].map(&:to_s) if waiting)]
       end
-      verifier.generate([page.amount.to_s, page.frequency, holdings])
+      verifier.generate([page.amount.to_s, page.frequency, holdings, page.after_inflations.any?])
     end
 
     # Nil once a split is stored, whatever its day: a share is no longer what it was.
     def self.build(signed)
-      amount, frequency, holdings = verifier.verified(signed)
+      amount, frequency, holdings, inflation_shown = verifier.verified(signed)
       return unless holdings
 
-      simulation = new(amount: amount.to_d, frequency: frequency, holdings: holdings.map { Holding.new(*it) })
+      simulation = new(amount: amount.to_d, frequency: frequency, holdings: holdings.map { Holding.new(*it) },
+                       inflation_shown: inflation_shown)
       simulation if simulation.still_held?
     end
 
     attr_reader :amount, :frequency, :live_prices
 
-    def initialize(amount:, frequency:, holdings:)
+    # +inflation_shown+ tells a page that has the notes of the figures after inflation, their source among them.
+    def initialize(amount:, frequency:, holdings:, inflation_shown: false)
       @amount = amount
       @frequency = frequency
       @holdings = holdings
+      @inflation_shown = inflation_shown
       @assets = Asset.where(symbol: holdings.map(&:symbol)).index_by(&:symbol).values_at(*holdings.map(&:symbol))
       @live_prices = LiveQuotes::PriceList.new(@assets.compact, extended_hours: false)
     end
@@ -59,6 +62,8 @@ module Investments
     def result = @result ||= figures(0).merge(comparison: (figures(1) if comparison_asset))
 
     private
+
+    def after_inflation(...) = (super if @inflation_shown)
 
     def figures(index)
       live = live_prices.price_of(@assets[index])

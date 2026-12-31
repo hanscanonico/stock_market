@@ -5,6 +5,8 @@ require "rails_helper"
 RSpec.describe PriceIndex do
   include ActiveSupport::Testing::TimeHelpers
 
+  before { travel_to(Time.zone.local(2026, 1, 14)) }
+
   it "has none for a currency without a series, nor before a month is stored", :aggregate_failures do
     expect(described_class.for("USD")).to be_nil
     store_us_prices(Date.new(2025, 9), [100])
@@ -30,15 +32,29 @@ RSpec.describe PriceIndex do
     expect(index.skipped_months).to eq([Date.new(2025, 10), Date.new(2025, 11)])
   end
 
-  it "is read on the day its newest figure was stored" do
-    travel_to(Time.zone.local(2026, 12, 1)) { create(:consumer_price, month: Date.new(2026, 9)) }
-    travel_to(Time.zone.local(2026, 12, 18)) { create(:consumer_price, month: Date.new(2026, 10)) }
+  it "has none while a month is missing, as in a first fill that stopped" do
+    store_us_prices(Date.new(2025, 8), [100])
+    store_us_prices(Date.new(2025, 10), [102])
 
-    expect(described_class.for("USD").read_on).to eq(Date.new(2026, 12, 18))
+    expect(described_class.for("USD")).to be_nil
+  end
+
+  it "has none once the newest month is more than four months old, as after a first fill up to 1956", :aggregate_failures do
+    store_us_prices(Date.new(2025, 9), [100])
+    expect(described_class.for("USD")).to be_present
+
+    travel_to(Time.zone.local(2026, 2, 1)) { expect(described_class.for("USD")).to be_nil }
+  end
+
+  it "is read on the day its newest figure was stored" do
+    travel_to(Time.zone.local(2025, 12, 1)) { create(:consumer_price, month: Date.new(2025, 9)) }
+    travel_to(Time.zone.local(2025, 12, 18)) { create(:consumer_price, month: Date.new(2025, 10)) }
+
+    expect(described_class.for("USD").read_on).to eq(Date.new(2025, 12, 18))
   end
 
   it "changes its fingerprint with any level" do
-    store_us_prices(Date.new(2026, 9), [100])
+    store_us_prices(Date.new(2025, 12), [100])
     before = described_class.for("USD").fingerprint
     ConsumerPrice.update_all(level: 100.5)
 

@@ -1050,7 +1050,7 @@ CREATE TABLE public.consumer_prices (
     id bigint NOT NULL,
     series_id character varying NOT NULL,
     month date NOT NULL,
-    level numeric(10,3) NOT NULL,
+    level numeric(10,3),
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );

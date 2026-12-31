@@ -65,6 +65,23 @@ RSpec.describe "A simulation at the current price" do
     end
   end
 
+  context "with US consumer prices" do
+    before { store_us_prices(Date.new(2026, 10), [100.0, 125.0]) }
+
+    it "sends the figures after inflation to a page that has their notes, and to none opened before them", :aggregate_failures do
+      simulate
+      url = followed
+      publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
+      expect(update(url)["simulation_outcome"]).to include("In today's dollars: $325 put in, $550 at the end, +69.2% after inflation.")
+
+      verifier = Investments::LiveSimulation.verifier
+      before_them = verifier.generate(verifier.verified(Rack::Utils.parse_query(URI(url).query)["holdings"]).first(3))
+      outcome = update(live_simulation_path(holdings: before_them))["simulation_outcome"]
+      expect(outcome).to include("$550")
+      expect(outcome).not_to include("inflation")
+    end
+  end
+
   it "follows a single purchase too", :aggregate_failures do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate(frequency: "once")

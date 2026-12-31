@@ -68,6 +68,7 @@ RSpec.describe Assets::HoldingPeriodsService do
     def real(years: [1]) = described_class.call(symbol: "^TEST", years: years, index: PriceIndex.for("USD"))
 
     before do
+      travel_to(Time.zone.local(2026, 1, 15))
       closes(Date.new(2024, 9, 30) => 100.0, Date.new(2024, 10, 31) => 100.0, Date.new(2025, 9, 30) => 103.0,
              Date.new(2025, 10, 31) => 105.0, Date.new(2025, 11, 28) => 106.0, Date.new(2025, 12, 31) => 107.0)
     end

@@ -19,7 +19,7 @@ RSpec.describe ConsumerPrices::RefreshService do
     end
   end
 
-  def stored = ConsumerPrice.order(:month).pluck(:month, :level).map { |date, level| [date.iso8601, level.to_f] }
+  def stored = ConsumerPrice.order(:month).pluck(:month, :level).map { |date, level| [date.iso8601, level&.to_f] }
 
   context "with months already stored" do
     before { store_us_prices(Date.new(2025, 9), [324.8]) }
@@ -29,12 +29,12 @@ RSpec.describe ConsumerPrices::RefreshService do
       data = [month(2025, 12, "324.054"), month(2025, 11, "324.122"), skipped, { year: "2025", period: "M13", value: "322.0" }]
 
       answering(answer(data)) do |request|
-        expect(described_class.call(today: today)).to eq(2)
+        expect(described_class.call(today: today)).to eq(3)
 
         expect(request[:line]).to start_with("POST /publicAPI/v1/timeseries/data/ ")
         expect(JSON.parse(request[:body])).to eq("seriesid" => ["CUUR0000SA0"], "startyear" => "2025", "endyear" => "2026")
       end
-      expect(stored).to eq([["2025-09-01", 324.8], ["2025-11-01", 324.122], ["2025-12-01", 324.054]])
+      expect(stored).to eq([["2025-09-01", 324.8], ["2025-10-01", nil], ["2025-11-01", 324.122], ["2025-12-01", 324.054]])
     end
 
     it "stores nothing from an answer past the daily limit", :aggregate_failures do

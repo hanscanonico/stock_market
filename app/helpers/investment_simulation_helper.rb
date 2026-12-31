@@ -4,7 +4,7 @@
 module InvestmentSimulationHelper
   SIMULATION_YEARS = [1, 5, 10, 20].freeze
   OUTCOME_ROWS = %i[invested value gain return].freeze
-  AFTER_INFLATION_ROWS = %i[real_value real_return].freeze
+  AFTER_INFLATION_ROWS = %i[real_invested real_return].freeze
   DETAIL_ROWS = %i[purchases quantity average_price price].freeze
 
   def simulation_period_buttons
@@ -46,8 +46,8 @@ module InvestmentSimulationHelper
   def simulation_after_inflation(sim)
     side = sim.sides.first
     real = side.after_inflation or return
-    t("investment_simulations.after_inflation.outcome_html",
-      month: simulation_dollars_month(sim), invested: simulation_money(real.invested, side.asset),
+    t("investment_simulations.after_inflation.#{simulation_dollars(real)}_html",
+      month: month_and_year(real.month), invested: simulation_money(real.invested, side.asset),
       value: simulation_money(real.value, side.asset), return: simulation_figure(:real_return, side))
   end
 
@@ -117,7 +117,8 @@ module InvestmentSimulationHelper
     [no_index, unpublished, source]
   end
 
-  def simulation_dollars_month(sim) = sim.after_inflations.first&.month&.then { month_and_year(it) }
+  # Those of the month valued, or of today past the last month published.
+  def simulation_dollars(real) = real.unpublished ? "today" : "month"
 
   def simulation_tense(sim) = sim.ended_on ? "past" : "today"
 
@@ -142,10 +143,14 @@ module InvestmentSimulationHelper
 
   def simulation_row_title(row, sim)
     row = :price_paid if row == :average_price && sim.once?
-    return t("investment_simulations.figures.real_value", month: simulation_dollars_month(sim)) if row == :real_value
+    return simulation_real_invested_title(sim.after_inflations.first) if row == :real_invested
     return t("investment_simulations.figures.#{row}") unless %i[value price].include?(row)
 
     t("investment_simulations.figures.#{row}_#{simulation_tense(sim)}", date: simulation_date(sim.ended_on))
+  end
+
+  def simulation_real_invested_title(real)
+    t("investment_simulations.figures.real_invested_#{simulation_dollars(real)}", month: month_and_year(real.month))
   end
 
   def simulation_figure(row, side)
@@ -159,14 +164,14 @@ module InvestmentSimulationHelper
     when :quantity then simulation_quantity(result[:total_shares])
     when :average_price then simulation_price(side.asset, result[:average_price])
     when :price then render("investment_simulations/price", side: side)
-    when :real_value, :real_return then simulation_real_figure(row, side)
+    when :real_invested, :real_return then simulation_real_figure(row, side)
     end
   end
 
   # The return is rounded as shown, so that its colour matches its sign.
   def simulation_real_figure(row, side)
     real = side.after_inflation or return "—"
-    return simulation_money(real.value, side.asset) if row == :real_value
+    return simulation_money(real.invested, side.asset) if row == :real_invested
 
     change = real.gain_percent.round(1)
     simulation_change(change, article_percent(change))

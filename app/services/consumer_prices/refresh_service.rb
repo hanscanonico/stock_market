@@ -71,11 +71,12 @@ module ConsumerPrices
       rows.size
     end
 
-    # A month never published, as October 2025 in the shutdown, has "-" for its value. M13 would be a yearly mean.
+    # A month never published, as October 2025 in the shutdown, has "-" for its value and is stored without a level.
+    # M13 would be a yearly mean.
     def row(entry)
       month = entry["period"].to_s[/\AM(0[1-9]|1[0-2])\z/, 1]
       level = BigDecimal(entry["value"].to_s, exception: false)
-      return unless month && level&.positive?
+      return unless month && (level&.positive? || entry["value"] == "-")
 
       { series_id: SERIES_ID, month: Date.new(entry["year"].to_i, month.to_i), level: level }
     end
