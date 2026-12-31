@@ -50,6 +50,7 @@ fr:
       less: "Attendre à chaque fois un prix %{fall} sous le plus haut atteint vous aurait laissé %{change} de moins."
       more: "Attendre à chaque fois un prix %{fall} sous le plus haut atteint vous aurait laissé %{change} de plus."
       same: "Attendre à chaque fois un prix %{fall} sous le plus haut atteint n'aurait presque rien changé."
+      basis: "L'argent en attente ne rapporte pas d'intérêts ici, et seuls les prix de clôture comptent."
     chart:
       label: "Valeur au fil du temps de l'argent investi sur %{names}, à côté des sommes investies"
       unit: "%{name} en %{unit}"
@@ -71,7 +72,6 @@ fr:
       price_today: "Prix aujourd'hui"
       price_past: "Prix le %{date}"
     notes:
-      waiting: "L'argent en attente ne rapporte pas d'intérêts ici, et seuls les prix de clôture comptent."
       left_out: "Nous n'avons aucun prix pour %{name} sur cette période : il n'y a rien à comparer."
       second_refused: "Pour comparer, choisissez dans la liste un second actif différent du premier."
       two_currencies: "Ces deux résultats sont dans des devises différentes. Chaque rendement est dans la devise de l'actif, sans les variations de change."
