@@ -19,7 +19,7 @@ module Arena
 
     # A user's own strategy bears the name of the well-known one that it is.
     def strategy_label
-      known = rulebook ? RuleTemplate.with_rules_of(rulebook) : Classic.same_as(strategy_key, config)
+      known = rulebook ? RuleTemplate.same_as(rulebook) : Classic.same_as(strategy_key, config)
       known&.name || StrategyRegistry.label_for(strategy_key)
     end
 
