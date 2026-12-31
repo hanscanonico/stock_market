@@ -29,6 +29,7 @@ module CalendarMonths
     end
 
     def last_date = indexes.map { |index| index.result.last_date }.max
+    def famous_patterns = FamousPatterns::IndexPage.outcomes_on("calendar_months")
 
     def rally_years
       indexes.flat_map { |index| index.result.rallies.keys }.uniq.max(Assets::CalendarMonthsService::WINTERS)

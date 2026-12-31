@@ -14,6 +14,7 @@
       <p class="mt-2"><%= t("average_crosses.reading.guide_html", guide: link_to_article("golden-cross-death-cross", t("average_crosses.reading.guide"))) %></p>
       <p class="mt-2"><%= t("bear_markets.reading.sp500") %></p>
       <p class="mt-2"><%= t("extremes.reading.cac40") %></p>
+      <%= render "famous_patterns/lines", outcomes: @page.famous_patterns %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>
         <li><%= link_to t("bear_markets.nav"), bear_markets_path %></li>

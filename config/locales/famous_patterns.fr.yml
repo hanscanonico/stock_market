@@ -1,0 +1,142 @@
+fr:
+  famous_patterns:
+    nav: "Les règles célèbres marchent-elles encore ?"
+    seo:
+      title: "Les règles célèbres de la Bourse marchent-elles encore ? Avant et après leur publication"
+      description: "Le lundi faible, le changement de mois, le rallye du père Noël, le baromètre de janvier : neuf règles du S&P 500 mesurées jusqu'à l'année de leur publication et depuis, mises à jour après chaque séance."
+    llms_txt:
+      title: "Les règles célèbres de la Bourse avant et depuis leur publication"
+      description: "Neuf règles du S&P 500 depuis 1953, chacune coupée à l'année où une étude ou un almanach l'a fait connaître : l'écart avant et depuis, la part qui reste, et si ce qui reste dépasse le hasard."
+    title: "Les règles célèbres de la Bourse marchent-elles encore ?"
+    intro: "Le lundi faible, le changement de mois, le rallye du père Noël : voici neuf des règles les plus connues du S&P 500, chacune mesurée jusqu'à l'année de sa publication, puis depuis. Mis à jour après chaque séance."
+    answer:
+      lead: "Sur ces %{total} règles, %{verdicts}."
+      verdicts:
+        gone:
+          one: "%{count} a disparu depuis sa publication"
+          other: "%{count} ont disparu depuis leur publication"
+        weaker:
+          one: "%{count} a faibli"
+          other: "%{count} ont faibli"
+        still_there:
+          one: "%{count} tient toujours"
+          other: "%{count} tiennent toujours"
+      none_stronger: "Aucune n'est aussi forte qu'avant."
+      stronger:
+        one: "Une seule est aussi forte qu'avant, ou plus : %{names}."
+        other: "%{count} sont aussi fortes qu'avant, ou plus : %{names}."
+      chance:
+        none: "Ce qui reste de chacune pourrait tenir au hasard."
+        some: "Ce qui reste ne dépasse le hasard que pour %{names}."
+        all: "Ce qui reste dépasse le hasard pour chacune."
+      luck: "Avec %{count} règles testées, environ une fois sur %{odds}, au moins l'une d'elles passe ce test par le seul hasard."
+    line:
+      gone: "%{pattern} : l'écart a disparu depuis sa publication en %{year}."
+      weaker: "%{pattern} : l'écart a faibli depuis sa publication en %{year}."
+      still_there: "%{pattern} : l'écart tient toujours depuis sa publication en %{year}."
+      near: "C'est près d'un seuil : cela peut changer avec les prochaines clôtures."
+      link: "Les règles célèbres marchent-elles encore ?"
+    bars:
+      title: "Avant et depuis, règle par règle"
+      note: "Chaque paire de barres compare l'écart depuis la publication à l'écart d'avant, tracé en entier."
+      described_html: "Décrite par %{source} en %{year}."
+      until: "Jusqu'en %{year}"
+      since: "Depuis %{year}"
+      left: "Ce qui reste : %{share}. %{verdict}."
+      near: "C'est à %{points} points ou moins du seuil de %{limit} : le verdict peut changer avec les prochaines clôtures."
+      against_up:
+        fewer: "Depuis %{year}, elle a vu juste %{right} années sur %{total} : moins qu'en disant toujours « hausse », juste %{rises} fois."
+        as_many: "Depuis %{year}, elle a vu juste %{right} années sur %{total} : autant qu'en disant toujours « hausse »."
+        more: "Depuis %{year}, elle a vu juste %{right} années sur %{total} : plus qu'en disant toujours « hausse », juste %{rises} fois."
+    patterns:
+      santa_claus:
+        name: "Rallye du père Noël"
+        in_text: "le rallye du père Noël"
+        rule: "Les cinq dernières séances de décembre et les deux premières de janvier, face à toutes les autres."
+        source: "Yale Hirsch"
+      january_barometer:
+        name: "Baromètre de janvier"
+        in_text: "le baromètre de janvier"
+        rule: "Un mois de janvier en hausse annonce la hausse du reste de l'année, un mois de janvier en baisse sa baisse."
+        source: "Yale Hirsch"
+      mondays:
+        name: "Le lundi faible"
+        in_text: "le lundi faible"
+        rule: "Les séances du lundi, face à celles des autres jours."
+        source: "Frank Cross"
+      fridays:
+        name: "Le vendredi fort"
+        in_text: "le vendredi fort"
+        rule: "Les séances du vendredi, face à celles des autres jours."
+        source: "Frank Cross"
+      super_bowl:
+        name: "Indicateur du Super Bowl"
+        in_text: "l'indicateur du Super Bowl"
+        rule: "La victoire d'un club de la NFC annonce une année en hausse, celle d'un club de l'AFC une année en baisse."
+        source: "Leonard Koppett"
+      month_turns:
+        name: "Changement de mois"
+        in_text: "le changement de mois"
+        rule: "La dernière séance de chaque mois et les trois premières du suivant, face à toutes les autres."
+        source: "Lakonishok et Smidt"
+      holiday_eves:
+        name: "Veille de jour férié"
+        in_text: "la veille des jours fériés"
+        rule: "La dernière séance avant un jour de semaine sans cotation, face à toutes les autres."
+        source: "Robert Ariel"
+      above_average:
+        name: "Au-dessus de la moyenne à 200 jours"
+        in_text: "la moyenne à 200 jours"
+        rule: "Les séances qui suivent une clôture au-dessus de la moyenne des 200 dernières, face à celles qui suivent une clôture en dessous."
+        source: "Brock, Lakonishok et LeBaron"
+      november_to_april:
+        name: "De novembre à avril"
+        in_text: "la saison de novembre à avril"
+        rule: "Les séances de novembre à avril, face à celles de mai à octobre."
+        source: "Bouman et Jacobsen"
+    verdicts:
+      gone: "Disparu"
+      weaker: "Plus faible"
+      still_there: "Toujours là"
+    none_left: "rien"
+    near_limit: "près d'un seuil"
+    chance:
+      "yes": "Oui"
+      "no": "Peut-être le hasard"
+    daily:
+      title: "Jours de la semaine, du mois et de l'année"
+      note: "L'écart est la variation moyenne d'une séance de la règle, moins celle des autres séances, en points de pourcentage."
+      table: "Règles quotidiennes célèbres du S&P 500, avant et depuis leur publication"
+    yearly:
+      title: "Deux règles qui annoncent toute l'année"
+      note: "Chaque règle dit si l'année montera. Dire qu'elle montera chaque année est la règle la plus simple qui soit : chacune lui est donc comparée. L'écart est la variation moyenne des années annoncées en hausse, moins celle des autres, en points de pourcentage."
+      table: "Deux règles annuelles, avant et depuis leur publication"
+      right: "%{right} sur %{total}"
+    columns:
+      pattern: "Règle"
+      before: "Écart avant"
+      since: "Écart depuis"
+      left: "Ce qui reste"
+      chance: "Plus que le hasard ?"
+      right_before: "Bonnes réponses avant"
+      right_since: "Bonnes réponses depuis"
+      rises_since: "En disant toujours « hausse », depuis"
+      years_to: "jusqu'en %{year}"
+      years_since: "depuis %{year}"
+    fading:
+      title: "Pourquoi une règle peut s'effacer"
+      causes: "Trois explications tiennent, et ces chiffres ne permettent pas de les départager. La règle a pu n'être que de la chance dans les années d'abord étudiées : à force d'essayer des règles sur les mêmes cours, certaines paraissent solides. Des investisseurs qui l'ont lue ont pu en profiter jusqu'à l'épuiser. Ou bien le marché lui-même a changé : des ordres moins chers et plus rapides, et de nouveaux types d'investisseurs."
+      dates: "La date de publication coupe seulement l'historique en deux. Elle ne prouve pas que la publication ait changé quoi que ce soit."
+      studies_html: "D'autres études vont dans le même sens. Sur %{mclean}, les rendements étaient inférieurs de 58 % après la publication. %{marquering} ont constaté que les effets du week-end, des jours fériés et de janvier avaient disparu après leur publication, tandis que le changement de mois semblait tenir encore."
+      mclean: "97 méthodes de sélection d'actions"
+      marquering: "Marquering, Nisser et Valla"
+      presidential_html: "Absente de ces tableaux : la troisième année d'un mandat présidentiel américain, souvent la meilleure pour les actions. Nous n'avons pas pu confirmer l'année de sa première publication, et ne pouvons donc pas couper son historique. %{link} reprend chaque mandat."
+      presidential_link: "La page du cycle présidentiel"
+    reading:
+      title: "Comment lire ces chiffres"
+      split: "Chaque règle est mesurée de janvier 1953 à la fin de l'année de sa publication, puis du mois de janvier suivant à la dernière clôture, celle du %{date}. New York cotait aussi le samedi jusqu'en 1952, et nos cours n'ont pas ces séances. Les dividendes ne sont pas comptés."
+      extra: "Pour les deux règles annuelles, l'écart est la variation moyenne des années qu'elles annonçaient en hausse, moins celle des autres : sur toute l'année pour l'indicateur du Super Bowl, de la fin janvier à la fin de l'année pour le baromètre de janvier. Un mois de janvier terminé à l'équilibre ne compte d'aucun côté."
+      left: "Ce qui reste est l'écart depuis la publication, en pourcentage de l'écart d'avant. Sous un quart, la règle a disparu ; jusqu'aux trois quarts, elle est plus faible ; au-delà, elle est toujours là. Le pourcentage est arrondi à l'unité. Une règle à %{points} points ou moins d'un seuil en est dite proche : les prochaines clôtures peuvent la faire passer de l'autre côté."
+      chance: "Les variations sont si irrégulières qu'un groupe de jours, ou d'années, tiré au hasard fait lui aussi mieux ou moins bien que les autres. De combien, d'ordinaire : cela dépend de l'irrégularité des variations dans chaque groupe et de la taille de chaque groupe. Ce qui reste dépasse le hasard quand il fait plus du double, du côté que la règle annonce. Pour une règle, le hasard seul y parvient environ une fois sur %{single}. Mais avec %{count} règles testées, environ une fois sur %{odds}, au moins l'une d'elles y parvient par hasard."
+      holidays: "La veille d'un jour férié est la dernière séance avant un jour de semaine sans cotation. Cela comprend les jours où la Bourse a fermé pour d'autres raisons, comme les mercredis du 12 juin à la fin de 1968."
+      rules: "L'indicateur du Super Bowl est compté comme Leonard Koppett l'a décrit en 1978, avec les anciens clubs de la NFL passés à l'AFC du côté de la NFC. Brock, Lakonishok et LeBaron ont essayé plusieurs moyennes sur le Dow Jones ; ici, une séance compte quand la clôture d'avant dépassait la moyenne des 200 dernières clôtures."

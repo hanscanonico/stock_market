@@ -42,6 +42,14 @@ RSpec.describe Assets::MonthTurnsService do
     expect(call(from: Date.new(2020, 1, 1)).overall.turns.count).to eq(4)
   end
 
+  it "ends on the date asked for", :aggregate_failures do
+    seed(Date.new(2019, 11, 1), Date.new(2020, 3, 4), turn: 1.01, other: 1.0)
+    ending = call(from: Date.new(2020, 1, 1), to: Date.new(2020, 1, 31))
+
+    expect(ending.years.map(&:label)).to eq([2020])
+    expect(ending.overall).to have_attributes(turns: have_attributes(count: 4), others: have_attributes(count: 19))
+  end
+
   it "waits for a finished month, and for the index", :aggregate_failures do
     expect(call).to be_nil
 

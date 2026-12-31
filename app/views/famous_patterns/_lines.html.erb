@@ -1,0 +1,4 @@
+<%# locals: (outcomes:) %>
+<% if outcomes.any? %>
+  <p class="mt-2"><%= famous_pattern_lines(outcomes) %> <%= link_to t("famous_patterns.line.link"), famous_patterns_path %></p>
+<% end %>

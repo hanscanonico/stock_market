@@ -26,6 +26,7 @@ module SuperBowls
     def self.build = new
 
     def last_date = returns&.as_of
+    def famous_patterns = FamousPatterns::IndexPage.outcomes_on("super_bowls")
 
     # Newest first.
     def years

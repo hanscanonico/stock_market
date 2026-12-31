@@ -12,6 +12,7 @@
       <% %w[tendency extremes dividends saturdays].each do |note| %>
         <p class="mt-2"><%= t("calendar_months.reading.#{note}") %></p>
       <% end %>
+      <%= render "famous_patterns/lines", outcomes: @page.famous_patterns %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>
         <li><%= link_to t("half_years.nav"), half_years_path %></li>

@@ -20,6 +20,7 @@ module HalfYears
     end
 
     def last_date = indexes.map(&:last_date).max
+    def famous_patterns = FamousPatterns::IndexPage.outcomes_on("half_years")
 
     private
 

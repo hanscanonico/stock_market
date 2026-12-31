@@ -1,0 +1,44 @@
+<% set_seo(title: t("famous_patterns.seo.title"), description: t("famous_patterns.seo.description"), canonical: famous_patterns_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("famous_patterns.title") %></h1>
+  <p class="page-lead"><%= t("famous_patterns.intro") %></p>
+  <% if @page.last_date %>
+    <p class="mt-4"><strong><%= famous_patterns_answer(@page) %></strong> <%= famous_patterns_strength_text(@page) %> <%= famous_patterns_chance_text(@page) %></p>
+    <%= render layout: "shared/sections" do %>
+      <%= section_title t("famous_patterns.bars.title") %>
+      <p class="mt-2"><%= t("famous_patterns.bars.note") %></p>
+      <%= render "bars", page: @page %>
+
+      <%= section_title t("famous_patterns.daily.title") %>
+      <p class="mt-2"><%= t("famous_patterns.daily.note") %></p>
+      <%= render "daily", outcomes: @page.daily %>
+
+      <%= section_title t("famous_patterns.yearly.title") %>
+      <p class="mt-2"><%= t("famous_patterns.yearly.note") %></p>
+      <%= render "yearly", outcomes: @page.yearly %>
+
+      <%= section_title t("famous_patterns.fading.title") %>
+      <% %w[causes dates].each do |note| %>
+        <p class="mt-2"><%= t("famous_patterns.fading.#{note}") %></p>
+      <% end %>
+      <p class="mt-2"><%= famous_patterns_studies_text %></p>
+      <p class="mt-2"><%= t("famous_patterns.fading.presidential_html", link: link_to(t("famous_patterns.fading.presidential_link"), presidential_cycles_path)) %></p>
+
+      <%= section_title t("famous_patterns.reading.title") %>
+      <p class="mt-2"><%= t("famous_patterns.reading.split", date: l(@page.last_date, format: :session)) %></p>
+      <% %w[extra left chance holidays rules].each do |note| %>
+        <p class="mt-2"><%= famous_patterns_reading(note, @page) %></p>
+      <% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <% @page.pages.each do |page| %>
+          <li><%= link_to t("#{page}.nav"), famous_pattern_page_path(page) %></li>
+        <% end %>
+        <li><%= link_to t("presidential_cycles.nav"), presidential_cycles_path %></li>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

@@ -12,7 +12,7 @@ RSpec.describe Assets::WeekdaysService do
     seed_asset_values(create(:index, symbol: "^GSPC"), closes.keys) { |date, _i| { open: closes[date], close: closes[date] } }
   end
 
-  def result(from: nil) = described_class.call(symbol: "^GSPC", from: from)
+  def result(from: nil, to: nil) = described_class.call(symbol: "^GSPC", from: from, to: to)
   def averages(window) = window.weekdays.transform_values { |changes| changes.average.round(2) }
 
   context "with a week in each period" do
@@ -52,6 +52,15 @@ RSpec.describe Assets::WeekdaysService do
     expect(first.first_date).to eq(Date.new(2026, 1, 5))
     expect(first.windows.first.weekdays[1]).to have_attributes(total: 1, average: be_within(0.001).of(5))
     expect(first.windows.first.all_days.total).to eq(9)
+  end
+
+  it "ends where it is told to", :aggregate_failures do
+    seed({ Date.new(2026, 1, 2) => 0 }.merge(week("2026-01-05", 9, 0, 0, 0, 0), week("2026-01-12", 5, 0, 0, 0, 0)))
+    first = result(to: Date.new(2026, 1, 12))
+
+    expect(first.last_date).to eq(Date.new(2026, 1, 12))
+    expect(first.windows.first.weekdays[1]).to have_attributes(total: 2, average: be_within(0.001).of(7))
+    expect(first.windows.first.all_days.total).to eq(6)
   end
 
   it "starts after the last hole in the history", :aggregate_failures do

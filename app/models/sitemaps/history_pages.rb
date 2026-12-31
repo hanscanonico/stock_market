@@ -25,6 +25,7 @@ module Sitemaps
       "/returns-by-weekday" => [Weekdays::IndexPage, "daily"],
       "/overnight-returns" => [OvernightReturns::IndexPage, "daily"],
       "/turn-of-the-month" => [MonthTurns::IndexPage, "daily"],
+      "/do-patterns-last" => [FamousPatterns::IndexPage, "daily"],
       "/next-year-returns" => [NextYears::IndexPage, "daily"],
       "/wall-street-forecasts" => [WallStreetForecasts::IndexPage, "daily"],
       "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
