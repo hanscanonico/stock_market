@@ -99,14 +99,21 @@ RSpec.describe "An email at the next cross, without an account" do
       expect(response.parsed_body.at_css("a[href='#{cross_email_stop_path(token: cross_email.stop_token)}']")).to be_present
     end
 
-    it "confirms from the page of the link, whose browser sends no origin", :aggregate_failures do
-      ActionController::Base.allow_forgery_protection = true
-      post path, headers: { "Origin" => "null" }
+    context "with the checks on forms that production makes", :forgery_protection do
+      it "confirms with the form of the page, which keeps its origin", :aggregate_failures do
+        get path
+        token = response.parsed_body.at_css("form[action='#{path}'] input[name=authenticity_token]")["value"]
+        post path, params: { authenticity_token: token }, headers: { "Origin" => "http://www.example.com" }
 
-      expect(response).to have_http_status(:ok)
-      expect(cross_email.reload.confirmed_at).to be_present
-    ensure
-      ActionController::Base.allow_forgery_protection = false
+        expect(response).to have_http_status(:ok)
+        expect(cross_email.reload.confirmed_at).to be_present
+      end
+
+      it "confirms nothing posted from elsewhere" do
+        post path, headers: { "Origin" => "null" }
+
+        expect(cross_email.reload.confirmed_at).to be_nil
+      end
     end
 
     context "when the link opens again" do
@@ -191,13 +198,13 @@ RSpec.describe "An email at the next cross, without an account" do
       expect(response.parsed_body.at_css("h1").text).to eq("Confirmed")
     end
 
-    it "accepts the click from the page of the link, whose browser sends no origin" do
-      ActionController::Base.allow_forgery_protection = true
-      post cross_email_renewal_path(token: token), headers: { "Origin" => "null" }
+    it "accepts the click from the form of the page, which keeps its origin", :forgery_protection do
+      path = cross_email_renewal_path(token: token)
+      get path
+      post path, params: { authenticity_token: response.parsed_body.at_css("form[action='#{path}'] input[name=authenticity_token]")["value"] },
+                 headers: { "Origin" => "http://www.example.com" }
 
       expect(CrossEmail.count).to eq(1)
-    ensure
-      ActionController::Base.allow_forgery_protection = false
     end
 
     it "refuses a token that was tampered with" do

@@ -34,14 +34,15 @@
       <legend class="form-label"><%= t("letters.new.fall_legend") %></legend>
       <% @page.falls.each do |fall| %>
         <div class="letter-fall">
+          <% help_id = "letter_fall_#{fall.size}_help" if fall.under_way? || fall.line %>
           <div class="form-group-radio">
-            <%= f.radio_button :fall, fall.size, class: "form-radio" %>
+            <%= f.radio_button :fall, fall.size, class: "form-radio", aria: { describedby: help_id } %>
             <%= f.label :fall, t("letters.new.fall_choice", fall: fall.size), value: fall.size, class: "form-radio-label" %>
           </div>
           <% if fall.under_way? %>
-            <p class="form-help"><%= t("letters.new.waiting", fall: fall.size, date: l(fall.entered_on, format: :session)) %></p>
+            <p class="form-help" id="<%= help_id %>"><%= t("letters.new.waiting", fall: fall.size, date: l(fall.entered_on, format: :session)) %></p>
           <% elsif fall.line %>
-            <p class="form-help"><%= t("letters.new.line", line: article_number(fall.line)) %></p>
+            <p class="form-help" id="<%= help_id %>"><%= t("letters.new.line", line: article_number(fall.line)) %></p>
           <% end %>
         </div>
       <% end %>

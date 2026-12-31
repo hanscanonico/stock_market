@@ -25,7 +25,7 @@ RSpec.describe Letters::DispatchService do
 
   it "queues the oldest confirmations first, within the emails left for the day" do
     _newer, older = [1.day.ago, 3.days.ago].map { |at| create(:letter, :confirmed, confirmed_at: at, after_date: dates[0]) }
-    LetterTally.upsert({ day: Date.current, event: "written", count: LetterTally::MAIL_PER_DAY - 1 }, unique_by: %i[day event])
+    LetterTally.upsert({ day: Date.current, event: "reminder", count: LetterTally::LETTERS_PER_DAY - 1 }, unique_by: %i[day event])
 
     described_class.call
 
@@ -35,7 +35,7 @@ RSpec.describe Letters::DispatchService do
   it "leaves the reminders for the next day once the letters use the emails left" do
     leaving = create(:letter, :confirmed, confirmed_at: 2.years.ago, after_date: dates[0])
     create(:letter, :confirmed, fall: 20, confirmed_at: 2.years.ago)
-    LetterTally.upsert({ day: Date.current, event: "written", count: LetterTally::MAIL_PER_DAY - 1 }, unique_by: %i[day event])
+    LetterTally.upsert({ day: Date.current, event: "reminder", count: LetterTally::LETTERS_PER_DAY - 1 }, unique_by: %i[day event])
 
     described_class.call
 

@@ -9,9 +9,14 @@ module Letters
     include Callable
 
     KINDS = %w[confirmation arrival reminder].freeze
+    # Resend sends once per idempotency key for 24 hours: an attempt older than this may have gone without our knowing.
+    KEY_LIFE = 20.hours
+    REFUSED_DAYS = 3.days
+    # Answers that say for sure that nothing left, so that a later attempt may send.
+    NOT_SENT = [EmailDeliveryJob::RefusedForNow, Net::SMTPServerBusy, SocketError, Errno::ECONNREFUSED].freeze
 
     class MailServerUnavailable < StandardError; end
-    class MailServerRefused < StandardError; end
+    class OutcomeUnknown < StandardError; end
 
     def initialize(letter_id, kind, now: Time.current)
       raise ArgumentError, "unknown letter email: #{kind.inspect}" unless KINDS.include?(kind)
@@ -22,18 +27,38 @@ module Letters
     end
 
     def call
-      Letter.transaction do
-        letter = Letter.lock.find_by(id: @letter_id)
-        deliver(letter) if letter && wanted?(letter)
-      end
-    # A mail server's answer can quote the address: only the class and code of the error reach the logs and Sentry.
+      return unless mark_attempt
+
+      locked { |letter| deliver(letter) }
+    rescue Net::SMTPFatalError, Net::SMTPSyntaxError => e
+      refused(e)
+    rescue *NOT_SENT => e
+      Letter.find_by(id: @letter_id)&.update!(attempted_at: nil)
+      raise MailServerUnavailable, e.class.name, cause: nil
     rescue *EmailDeliveryJob::PASSING_ERRORS => e
       raise MailServerUnavailable, e.class.name, cause: nil
     rescue Net::SMTPError => e
-      raise MailServerRefused, [e.class.name, e.response&.status].compact.join(" "), cause: nil
+      raise CrossEmails::HiddenAddress.refusal(e), cause: nil
     end
 
     private
+
+    # Committed before the email goes, so that a run long after a lost answer knows an attempt was made.
+    def mark_attempt
+      locked do |letter|
+        next presumed_sent(letter) if letter.attempted_at&.before?(KEY_LIFE.before(@now))
+
+        letter.update!(attempted_at: @now) unless letter.attempted_at
+        letter
+      end
+    end
+
+    def locked
+      Letter.transaction do
+        letter = Letter.lock.find_by(id: @letter_id)
+        yield letter if letter && wanted?(letter)
+      end
+    end
 
     def wanted?(letter)
       case @kind
@@ -45,15 +70,39 @@ module Letters
 
     def deliver(letter)
       LetterMailer.with(delivery_id: "letter-#{@kind}-#{letter.id}").public_send(@kind, letter).deliver_now
-      after_delivery(letter)
+      done(letter)
+      LetterTally.record(@kind) unless @kind == "confirmation"
     end
 
-    def after_delivery(letter)
+    # Never twice: rather than risk a second email, the attempt counts as sent, and the owner hears of it.
+    def presumed_sent(letter)
+      Rails.error.report(OutcomeUnknown.new("letter #{@kind} attempted at #{letter.attempted_at.iso8601}"),
+                         context: { letter_id: letter.id })
+      done(letter)
+      nil
+    end
+
+    def done(letter)
       case @kind
       when "arrival" then letter.destroy!
-      when "reminder" then letter.update!(reminded_at: @now)
+      when "reminder" then letter.update!(reminded_at: @now, attempted_at: nil, refusals: 0, first_refused_at: nil)
+      else letter.update!(attempted_at: nil)
       end
-      LetterTally.record(@kind) unless @kind == "confirmation"
+    end
+
+    # A refusal for good can be the mail account's rather than the address's: the letter goes only once refused for
+    # REFUSED_DAYS, and only the first refusal is reported.
+    def refused(error)
+      letter = Letter.find_by(id: @letter_id) or return
+      report(error) if letter.refusals.zero?
+      first = letter.first_refused_at || @now
+      return letter.destroy! if first <= REFUSED_DAYS.before(@now)
+
+      letter.update!(refusals: letter.refusals + 1, first_refused_at: first, attempted_at: nil)
+    end
+
+    def report(error)
+      Rails.error.report(CrossEmails::HiddenAddress.refusal(error), context: { letter_id: @letter_id })
     end
   end
 end

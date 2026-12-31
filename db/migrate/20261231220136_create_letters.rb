@@ -11,10 +11,15 @@ class CreateLetters < ActiveRecord::Migration[8.1]
       t.date :after_date
       t.datetime :confirmed_at
       t.datetime :reminded_at
+      t.string :link_secret, null: false
+      t.datetime :attempted_at
+      t.integer :refusals, null: false, default: 0
+      t.datetime :first_refused_at
       t.timestamps
     end
     add_index :letters, :email
     add_index :letters, :confirmed_at
+    add_index :letters, :link_secret, unique: true
     add_check_constraint :letters, "fall IN (10, 20)", name: "letters_fall_check"
 
     create_table :letter_tallies do |t|

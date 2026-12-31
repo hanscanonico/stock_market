@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Letters::DeliveryService do
+  include ActiveSupport::Testing::TimeHelpers
+
   let(:dates) { seed_sp500(Date.new(2026, 3, 2), 100, 95, 89, 92) }
   let(:deliveries) { ActionMailer::Base.deliveries }
 
@@ -29,6 +31,76 @@ RSpec.describe Letters::DeliveryService do
       described_class.call(letter.id, "arrival")
 
       expect(deliveries.sole.header["Resend-Idempotency-Key"].value).to eq("letter-arrival-#{letter.id}")
+    end
+
+    it "keeps the attempt after an answer that may have come too late, and forgets one the server turned away",
+       :aggregate_failures do
+      mail_server_answers(Net::ReadTimeout.new, Net::SMTPServerBusy.new(Net::SMTP::Response.parse("421 busy")))
+
+      expect { described_class.call(letter.id, "arrival") }.to raise_error(described_class::MailServerUnavailable)
+      expect(letter.reload.attempted_at).to be_within(1.second).of(Time.current)
+      expect { described_class.call(letter.id, "arrival") }.to raise_error(described_class::MailServerUnavailable)
+      expect(letter.reload.attempted_at).to be_nil
+    end
+
+    context "with an attempt older than Resend remembers its key" do
+      before { letter.update!(attempted_at: (described_class::KEY_LIFE + 1.minute).ago) }
+
+      it "counts it as sent rather than risk a second email, and says so", :aggregate_failures do
+        allow(Rails.error).to receive(:report)
+
+        described_class.call(letter.id, "arrival")
+
+        expect(deliveries).to be_empty
+        expect(Letter.exists?(letter.id)).to be(false)
+        expect(Rails.error).to have_received(:report).with(kind_of(described_class::OutcomeUnknown), context: { letter_id: letter.id })
+      end
+    end
+
+    context "with an attempt within the key's life" do
+      before { letter.update!(attempted_at: (described_class::KEY_LIFE - 1.minute).ago) }
+
+      it "sends it under the same key" do
+        described_class.call(letter.id, "arrival")
+
+        expect(deliveries.sole.header["Resend-Idempotency-Key"].value).to eq("letter-arrival-#{letter.id}")
+      end
+    end
+  end
+
+  describe "an address the mail server refuses for good" do
+    let(:refusal) { Net::SMTPFatalError.new(Net::SMTP::Response.parse("550 5.1.1 <someone@example.com> unknown")) }
+
+    before { allow(Rails.error).to receive(:report) }
+
+    %w[arrival reminder].each do |kind|
+      it "counts each #{kind} refused, reports the first only, then deletes the letter after three days",
+         :aggregate_failures do
+        letter = create(:letter, :confirmed, after_date: dates[1], confirmed_at: 13.months.ago)
+        mail_server_answers(refusal)
+
+        2.times { described_class.call(letter.id, kind) }
+        expect(letter.reload).to have_attributes(refusals: 2, first_refused_at: be_within(1.second).of(Time.current))
+        expect(Rails.error).to have_received(:report).once.with(
+          having_attributes(message: "SMTP 550"), context: { letter_id: letter.id }
+        )
+
+        travel described_class::REFUSED_DAYS - 1.minute
+        described_class.call(letter.id, kind)
+        expect(letter.reload.refusals).to eq(3)
+        travel 2.minutes
+        described_class.call(letter.id, kind)
+        expect(Letter.exists?(letter.id)).to be(false)
+        expect(LetterTally.count).to eq(0)
+      end
+    end
+
+    it "starts the count again once a reminder goes" do
+      letter = create(:letter, :confirmed, confirmed_at: 13.months.ago, refusals: 2, first_refused_at: 1.day.ago)
+
+      described_class.call(letter.id, "reminder")
+
+      expect(letter.reload).to have_attributes(refusals: 0, first_refused_at: nil, attempted_at: nil)
     end
   end
 

@@ -9,9 +9,15 @@ class Letter < ApplicationRecord
   REMINDER_EVERY = 1.year
   # Each one sends a confirmation: a stranger's address gets no more than this.
   PER_ADDRESS = 3
+  # Each email brings a new link, and the reminders come once a year.
+  LINK_LIFE = REMINDER_EVERY + 1.month
 
   encrypts :body
   encrypts :email, deterministic: true
+
+  has_secure_token :link_secret
+  # Tied to a secret of the row, so that a link dies with its letter even if a restored backup gives its id again.
+  generates_token_for(:letter, expires_in: LINK_LIFE) { link_secret }
 
   normalizes :email, with: ->(email) { email.strip.downcase }
 
@@ -34,9 +40,9 @@ class Letter < ApplicationRecord
     confirmed.where("COALESCE(reminded_at, confirmed_at) <= ?", REMINDER_EVERY.before(now))
   end
 
-  def self.from_token(token) = find_signed(token.to_s, purpose: :letter)
+  def self.from_token(token) = find_by_token_for(:letter, token.to_s)
 
-  def token = signed_id(purpose: :letter)
+  def token = generate_token_for(:letter)
   def confirmed? = confirmed_at.present?
   def due?(entered_on) = confirmed? && entered_on.present? && after_date < entered_on
   def reminder_due?(now = Time.current) = confirmed? && (reminded_at || confirmed_at) <= REMINDER_EVERY.before(now)

@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe Letter do
+  include ActiveSupport::Testing::TimeHelpers
+
   def stored(letter) = described_class.connection.select_one("SELECT email, body FROM letters WHERE id = #{letter.id}")
 
   it "keeps its text and address unreadable in the database", :aggregate_failures do
@@ -33,6 +35,26 @@ RSpec.describe Letter do
     expect(described_class.from_token(letter.token)).to eq(letter)
     expect(described_class.from_token(letter.id.to_s)).to be_nil
     expect(described_class.from_token(nil)).to be_nil
+  end
+
+  it "keeps a link alive from one yearly reminder to the next, and no longer", :aggregate_failures do
+    letter = create(:letter)
+    token = letter.token
+
+    travel described_class::REMINDER_EVERY + 1.week
+    expect(described_class.from_token(token)).to eq(letter)
+    travel described_class::LINK_LIFE
+    expect(described_class.from_token(token)).to be_nil
+  end
+
+  it "opens no other letter that a restored backup gives the same id" do
+    letter = create(:letter)
+    token = letter.token
+    letter.destroy!
+
+    create(:letter, id: letter.id)
+
+    expect(described_class.from_token(token)).to be_nil
   end
 
   describe ".due" do

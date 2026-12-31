@@ -8,8 +8,9 @@ RSpec.describe "Letters to oneself" do
 
   let(:fields) { { body: "Stay put.", fall: "10", email: "me@example.com" } }
 
-  def write(**extra)
-    post(letters_path, params: { "letter" => fields, SignupBotTrap::STAMP_PARAM => SignupBotTrap.stamp(now: 1.hour.ago), **extra })
+  def write(ip: "127.0.0.1", **extra)
+    post(letters_path, params: { "letter" => fields, SignupBotTrap::STAMP_PARAM => SignupBotTrap.stamp(now: 1.hour.ago), **extra },
+                       env: { "REMOTE_ADDR" => ip })
   end
 
   describe "the form" do
@@ -80,10 +81,20 @@ RSpec.describe "Letters to oneself" do
 
       expect(response).to have_http_status(:too_many_requests)
     end
+
+    it "counts the addresses of one IPv6 network together, and another network apart", :aggregate_failures do
+      travel_to(Time.current.beginning_of_hour) do
+        6.times { |n| write(ip: "2001:db8:1:2::#{n + 1}", **{ "letter" => fields.merge(email: "me#{n}@example.com") }) }
+        expect(response).to have_http_status(:too_many_requests)
+        write(ip: "2001:db8:1:3::1", **{ "letter" => fields.merge(email: "you@example.com") })
+        expect(response).not_to have_http_status(:too_many_requests)
+      end
+    end
   end
 
   describe "the link of its emails" do
     let(:letter) { create(:letter, body: "Remember <b>2008</b>.", fall: 20) }
+    let(:token) { letter.token }
 
     it "finds nothing without the letter's own token", :aggregate_failures do
       get my_letter_path
@@ -94,21 +105,21 @@ RSpec.describe "Letters to oneself" do
     end
 
     it "asks to confirm, without showing the letter, and with no analytics", :aggregate_failures do
-      get my_letter_path(token: letter.token)
+      get my_letter_path(token: token)
 
       expect(response.body).to include("Confirm your letter").and(include("has fallen 20%"))
       expect(response.body).not_to include("2008", "posthog", "googletagmanager")
     end
 
     it "confirms it", :aggregate_failures do
-      post confirm_my_letter_path, params: { token: letter.token }
+      post confirm_my_letter_path, params: { token: token }
 
-      expect(response).to redirect_to(my_letter_path(token: letter.token))
+      expect(response).to redirect_to(my_letter_path(token: token))
       expect(letter.reload).to be_confirmed
     end
 
     it "deletes it for an address that didn't write it", :aggregate_failures do
-      delete my_letter_path, params: { token: letter.token }
+      delete my_letter_path, params: { token: token }
 
       expect(response).to redirect_to(new_letter_path)
       expect(Letter.exists?(letter.id)).to be(false)
@@ -116,7 +127,7 @@ RSpec.describe "Letters to oneself" do
 
     it "speaks the letter's language" do
       letter.update!(locale: "fr")
-      get my_letter_path(token: letter.token)
+      get my_letter_path(token: token)
 
       expect(response.body).to include("Confirmez votre lettre")
     end
@@ -125,27 +136,27 @@ RSpec.describe "Letters to oneself" do
       before { letter.update!(confirmed_at: 1.day.ago, after_date: Date.yesterday) }
 
       it "shows it as text" do
-        get my_letter_path(token: letter.token)
+        get my_letter_path(token: token)
 
         expect(response.body).to include("Remember &lt;b&gt;2008&lt;/b&gt;.")
       end
 
       it "saves a change", :aggregate_failures do
-        patch my_letter_path, params: { token: letter.token, letter: { body: "Breathe.", fall: "10" } }
+        patch my_letter_path, params: { token: token, letter: { body: "Breathe.", fall: "10" } }
 
-        expect(response).to redirect_to(my_letter_path(token: letter.token))
+        expect(response).to redirect_to(my_letter_path(token: token))
         expect(letter.reload).to have_attributes(body: "Breathe.", fall: 10)
       end
 
       it "refuses an empty letter" do
-        patch my_letter_path, params: { token: letter.token, letter: { body: "", fall: "10" } }
+        patch my_letter_path, params: { token: token, letter: { body: "", fall: "10" } }
 
         expect(response).to have_http_status(:unprocessable_content)
       end
     end
 
     it "can't change a letter that isn't confirmed" do
-      patch my_letter_path, params: { token: letter.token, letter: { body: "Breathe.", fall: "10" } }
+      patch my_letter_path, params: { token: token, letter: { body: "Breathe.", fall: "10" } }
 
       expect(letter.reload.body).to eq("Remember <b>2008</b>.")
     end

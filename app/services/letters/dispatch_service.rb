@@ -7,7 +7,7 @@ module Letters
     include Callable
 
     def call
-      left = LetterTally.mail_left_today
+      left = LetterTally.letters_left_today
       arrivals = due.order(:confirmed_at, :id).limit(left).ids
       reminders = Letter.reminder_due.where.not(id: due).order(:confirmed_at, :id).limit(left - arrivals.size).ids
       jobs = arrivals.map { |id| LetterDeliveryJob.new(id, "arrival") }

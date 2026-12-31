@@ -7,6 +7,7 @@ RSpec.describe LetterMailer do
   let(:secret) { "Hold, <b>don't</b> sell & breathe." }
 
   def texts(mail) = [Nokogiri::HTML(mail.html_part.decoded).text, mail.text_part.decoded].map(&:squish)
+  def letter_linked_in(body) = Letter.from_token(CGI.unescape(body[%r{/my-letter\?token=([^"&\s]+)}, 1]))
 
   describe "#confirmation" do
     let(:letter) { create(:letter, body: secret, fall: 20, locale: locale) }
@@ -16,7 +17,7 @@ RSpec.describe LetterMailer do
       expect(mail.to).to eq([letter.email])
       expect(mail.subject).to eq("Confirm your letter to yourself")
       expect(texts(mail)).to all(include("has fallen 20% from its high"))
-      expect([mail.html_part.decoded, mail.text_part.decoded]).to all(include("/my-letter?token=#{letter.token}"))
+      expect([mail.html_part.decoded, mail.text_part.decoded].map { letter_linked_in(it) }).to eq([letter, letter])
       expect(mail.encoded).not_to include("Hold", "breathe")
     end
 
@@ -80,7 +81,7 @@ RSpec.describe LetterMailer do
     it "says the letter waits, with its link, and holds nothing of it", :aggregate_failures do
       expect(mail.subject).to eq("Your letter is still waiting for a fall of 10%")
       expect(texts(mail)).to all(include("On January 5, 2026, you wrote yourself a letter"))
-      expect(mail.text_part.decoded).to include("/my-letter?token=#{letter.token}")
+      expect(letter_linked_in(mail.text_part.decoded)).to eq(letter)
       expect(mail.encoded).not_to include("Hold", "breathe")
     end
   end

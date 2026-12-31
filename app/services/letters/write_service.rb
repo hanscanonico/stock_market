@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 
 module Letters
-  # Saves a letter and asks its address to confirm it. The answer is the same whether or not the address has letters.
+  # Saves a letter and asks its address to confirm it. The answer is the same whether or not the address has letters:
+  # the day's allowance is judged first, and only a mailbox with few confirmations gets one.
   class WriteService
     include Callable
 
@@ -16,16 +17,22 @@ module Letters
 
     def call
       return answer(:invalid) unless @letter.valid?
-      return answer(:full) unless LetterTally.mail_left_today.positive?
+      return answer(:full) unless LetterTally.confirmations_left_today.positive?
 
-      save if Letter.where(email: @letter.email).count < Letter::PER_ADDRESS
+      save if room?
       answer(:sent)
     end
 
     private
 
+    def room?
+      Letter.where(email: @letter.email).count < Letter::PER_ADDRESS &&
+        CrossEmailMailbox.confirmation_allowed?(@letter.email)
+    end
+
     def save
       @letter.save!
+      CrossEmailMailbox.record(@letter.email)
       LetterTally.record("written")
       LetterDeliveryJob.perform_later(@letter.id, "confirmation")
     end

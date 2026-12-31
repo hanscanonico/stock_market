@@ -16,7 +16,7 @@ fr:
       questions:
         title: "Quelques questions pour vous aider"
         why: "Pourquoi ai-je acheté ce que je possède ?"
-        plan: "Que ferai-je s'il baisse de 20 % ?"
+        plan: "Que ferai-je si la Bourse baisse de 20 % ?"
         not: "Que ne ferai-je pas ?"
       body_hint: "Jusqu'à %{count} caractères. Écrivez pour vous-même, un jour où tout va mal."
       fall_legend: "Me l'envoyer quand le S&P 500 aura baissé de"
@@ -30,7 +30,7 @@ fr:
       history: "Depuis %{year}, il a clôturé %{ten} fois 10 % ou plus sous son sommet, et %{twenty} fois 20 % ou plus. Personne ne sait quand viendra la prochaine."
       private:
         title: "Ce que devient votre lettre"
-        encrypted: "Elle est chiffrée dans notre base de données. Personne ne la lit, et elle ne sert à rien d'autre."
+        encrypted: "Elle est chiffrée dans notre base de données et ne sert à rien d'autre. L'e-mail qui vous la renvoie, lettre comprise, reste dans les journaux de notre service d'envoi d'e-mails aussi longtemps que ce service les garde."
         once: "Elle est envoyée une seule fois, après la première clôture au-delà de la baisse choisie. Une baisse déjà en cours ne compte pas : la lettre attend la suivante."
         deleted: "Une fois envoyée, elle est effacée. D'ici là, un e-mail par an vous rappelle qu'elle attend, avec un lien pour la modifier ou l'effacer."
         policy_html: "Notre %{policy} dit ce que nous gardons et pour combien de temps."

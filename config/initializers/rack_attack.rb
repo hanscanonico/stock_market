@@ -79,7 +79,7 @@ module Rack
 
     # Each one sends a confirmation.
     throttle("letters/ip", limit: 5, period: 1.hour) do |req|
-      req.ip if req.posts_to?("/letter-to-yourself")
+      req.network if req.posts_to?("/letter-to-yourself")
     end
 
     self.throttled_responder = lambda do |request|

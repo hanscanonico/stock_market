@@ -17,7 +17,8 @@ RSpec.describe "A letter to oneself, for the next fall", :forgery_protection do
     end
   end
 
-  it "is written, confirmed, changed and deleted without an account", :aggregate_failures do
+  # In a real browser, whose Origin header the forms' CSRF check reads.
+  it "is written, confirmed, changed and deleted without an account", :aggregate_failures, :js do
     visit new_letter_path
     expect(page).to have_text("Why do I own what I own?")
     write_letter("Don't sell. Remember 2020.", "me@example.com", fall: 20, submit: "Keep my letter until then",

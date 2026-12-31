@@ -1526,6 +1526,10 @@ CREATE TABLE public.letters (
     after_date date,
     confirmed_at timestamp(6) without time zone,
     reminded_at timestamp(6) without time zone,
+    link_secret character varying NOT NULL,
+    attempted_at timestamp(6) without time zone,
+    refusals integer DEFAULT 0 NOT NULL,
+    first_refused_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     CONSTRAINT letters_fall_check CHECK ((fall = ANY (ARRAY[10, 20])))
@@ -3501,6 +3505,13 @@ CREATE INDEX index_letters_on_confirmed_at ON public.letters USING btree (confir
 --
 
 CREATE INDEX index_letters_on_email ON public.letters USING btree (email);
+
+
+--
+-- Name: index_letters_on_link_secret; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_letters_on_link_secret ON public.letters USING btree (link_secret);
 
 
 --

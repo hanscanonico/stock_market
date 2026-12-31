@@ -1,8 +1,9 @@
 # frozen_string_literal: true
 
 module CrossEmails
-  # A mail app's own button posts here with no session (RFC 8058).
+  # A mail app's own button posts here with no session (RFC 8058): the token alone allows it.
   class StopsController < LinkController
+    skip_forgery_protection only: :create
     def show; end
 
     def create
