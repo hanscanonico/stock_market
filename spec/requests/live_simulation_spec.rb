@@ -82,6 +82,16 @@ RSpec.describe "A simulation at the current price" do
     end
   end
 
+  it "holds the name of an index together in the sentence that a live price replaces", :aggregate_failures do
+    seed_monthly(create(:index, symbol: "^GSPC", name: "S&P 500", currency: "USD"))
+    publish(live_quote("^GSPC", price: 210.0, previous_close: 200.0))
+    simulate(asset_symbol: "^GSPC")
+    update(followed)
+
+    expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+    expect(response.body).to include('<span class="nowrap">S&amp;P 500</span>')
+  end
+
   it "follows a single purchase too", :aggregate_failures do
     publish(live_quote("AAPL", price: 220.0, previous_close: 200.0))
     simulate(frequency: "once")
