@@ -39,6 +39,20 @@ module ChromeStorageReset
 end
 Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageReset)
 
+# Chrome 159 can answer so for an element whose page has just been replaced. As a stale element, Capybara finds it again.
+module ReplacedPageAsStaleElement
+  REPLACED = "does not belong to the document"
+
+  def execute(...)
+    super
+  rescue Selenium::WebDriver::Error::UnknownError => e
+    raise unless e.message.include?(REPLACED)
+
+    raise Selenium::WebDriver::Error::StaleElementReferenceError, e.message
+  end
+end
+Selenium::WebDriver::Remote::Bridge.prepend(ReplacedPageAsStaleElement)
+
 # A page is served before its scripts run: until then, a button that they drive does nothing.
 module VisitUntilControllersConnect
   CONNECTED = <<~JS
