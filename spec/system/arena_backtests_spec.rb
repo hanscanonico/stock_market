@@ -100,6 +100,55 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(page).to have_css("h2", text: "Skill or luck?").and have_text("did better in 96% of cases. Chance rarely does that well.")
   end
 
+  context "with ten other versions of the strategy on the same asset" do
+    let(:golden_cross) { Arena::Example.find("golden_cross", "SPY").config }
+    let(:lucky) { { random_beaten_pct: 96, random_low_value: 90_000, random_median_value: 101_000, random_high_value: 111_000 } }
+    let!(:origin) { version(10) }
+    let(:tried) { "This is one of 11 versions you tested on the S&P 500 (SPY) over some or all of the same years." }
+
+    def version(stop_loss, **attributes)
+      config = Arena::StrategyRegistry.config_for("custom_rules", golden_cross.merge("stop_loss" => stop_loss))
+      create(:arena_backtest, :own_rules, :often_right, user: user, config: config, **attributes)
+    end
+
+    def last_version(**attributes)
+      9.times { |n| version(11 + n) }
+      version(20, origin: origin, **attributes)
+    end
+
+    it "says how many were tried, and what luck alone gives the best of that many", :aggregate_failures do
+      login_as(user, scope: :user)
+      visit arena_backtest_path(last_version(**lucky))
+
+      luck = "It did better than 96% of random dates. With no skill at all, the best of 11 versions would do that up to 37% of the time."
+      expect(page).to have_css("#versions", text: "#{tried} #{luck}")
+      expect(page).to have_css("section:has(#comparison) p", text: "#{tried} #{luck}")
+      expect(page).to have_no_text("Among many versions tried on the same years")
+    end
+
+    it "tells whoever was sent the link, in French too", :aggregate_failures do
+      backtest = last_version(**lucky)
+      visit arena_backtest_path(backtest)
+      expect(page).to have_css("#versions", text: "This is one of 11 versions its author tested on the S&P 500 (SPY)")
+
+      login_as(create(:user, locale: "fr"), scope: :user)
+      visit arena_backtest_path(backtest)
+      expect(page).to have_css("#versions", text: "C'est l'une des 11 versions que son auteur a testées sur le S&P 500 (SPY), " \
+                                                  "sur tout ou partie des mêmes années. Elle a fait mieux que 96 % des dates " \
+                                                  "tirées au hasard. Sans aucun talent, la meilleure de 11 versions y " \
+                                                  "arriverait dans 37 % des cas au plus.")
+    end
+
+    it "gives a result that random dates usually matched only the count beside the comparison", :aggregate_failures do
+      login_as(user, scope: :user)
+      visit arena_backtest_path(last_version(**lucky, random_beaten_pct: 40))
+
+      expect(page).to have_css("#luck h2", text: "Skill or luck?")
+      expect(page).to have_no_css("#versions")
+      expect(page).to have_css("section:has(#comparison) p", text: "#{tried} Among many versions tried on the same years")
+    end
+  end
+
   it "tests a strategy on the assets picked, starting from one asset's page", :aggregate_failures do
     open_browser
     visit instrument_path("S1")

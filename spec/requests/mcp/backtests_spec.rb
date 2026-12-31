@@ -22,9 +22,9 @@ RSpec.describe "Reading backtests through MCP" do
                                         late_starts: [["2023-01-09", 150_000.0], ["2023-01-30", 210_000.0]], **attributes)
   end
 
-  def sentences_on_page(backtest)
+  def sentences_on_page(backtest, selector = "#outcome h2, .arena-verdict-fall, .arena-verdict-check, #luck h2 + p")
     get arena_backtest_path(token: backtest.token)
-    response.parsed_body.css("#outcome h2, .arena-verdict-fall, .arena-verdict-check, #luck h2 + p").map { |node| node.text.squish }
+    response.parsed_body.css(selector).map { |node| node.text.squish }
   end
 
   it "says first what the result is worth, in the words of the page", :aggregate_failures do
@@ -73,6 +73,21 @@ RSpec.describe "Reading backtests through MCP" do
     expect(answer["verdict"]).to eq(sentences_on_page(backtest))
     expect(answer["result"]).to include("days_invested_percent" => 62.5)
     expect(answer).not_to have_key("compared_with_equal_split")
+  end
+
+  it "says how many versions the user tried, and what luck alone gives the best of that many, as the page does", :aggregate_failures do
+    create(:etf, symbol: "SPY", asset_values_count: 2)
+    lucky = { closed_trades_count: 30, winning_trades_count: 9, random_beaten_pct: 96, random_low_value: 90_000,
+              random_median_value: 140_000, random_high_value: 230_000 }
+    config = ->(stop_loss) { Arena::StrategyRegistry.config_for("custom_rules", { "symbols" => ["SPY"], "stop_loss" => stop_loss, **Arena::Example.find("golden_cross", "SPY").config.slice("buy") }) }
+    mix(config: config.call(10))
+    backtest = mix(config: config.call(12), **lucky)
+
+    sign_in user
+    expect(read(backtest)["versions_tried"])
+      .to eq("This is one of 2 versions you tested on the S&P 500 (SPY) over some or all of the same years. " \
+             "It did better than 96% of random dates. With no skill at all, the best of 2 versions would do that up to 9% of the time.")
+      .and eq(sentences_on_page(backtest, "#versions").sole)
   end
 
   it "says why nothing is compared, and what was skipped", :aggregate_failures do

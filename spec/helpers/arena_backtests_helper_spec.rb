@@ -80,4 +80,39 @@ RSpec.describe ArenaBacktestsHelper do
   it "names what was held as a sentence would, and by its ticker without a better name" do
     expect(["SPY", "GC=F", "KO"].map { helper.arena_held_name(it) }).to eq(["the S&P 500 (SPY)", "gold", "KO"])
   end
+
+  describe "the versions tried" do
+    def versions(count, beaten: nil, symbols: ["NVDA"])
+      if beaten
+        dates = Arena::RandomDates.new(random_beaten_pct: beaten, random_low_value: 1, random_median_value: 2, random_high_value: 3)
+      end
+      Arena::Versions.new(count: count, random_dates: dates, symbols: symbols)
+    end
+
+    it "rounds the chance up, under 1% to the tenth of a point and the others to the point", :aggregate_failures do
+      expect(helper.arena_versions_line(versions(2, beaten: 100), owner: true)).to end_with("the best of 2 versions would do that up to 0.2% of the time.")
+      expect(helper.arena_versions_line(versions(9, beaten: 100), owner: true)).to end_with("up to 0.9% of the time.")
+      expect(helper.arena_versions_line(versions(11, beaten: 100), owner: true)).to end_with("up to 2% of the time.")
+      expect(helper.arena_versions_line(versions(12, beaten: 95), owner: false))
+        .to eq("This is one of 12 versions its author tested on Nvidia over some or all of the same years. It did better " \
+               "than 95% of random dates. With no skill at all, the best of 12 versions would do that up to 47% of the time.")
+    end
+
+    it "says almost always rather than up to 100%" do
+      expect(helper.arena_versions_line(versions(50, beaten: 60), owner: true))
+        .to end_with("the best of 50 versions would do that almost always.")
+    end
+
+    it "names a list by its size" do
+      expect(helper.arena_versions_line(versions(3, symbols: %w[AAPL NVDA]), owner: true))
+        .to eq("This is one of 3 versions you tested on these 2 assets over some or all of the same years.")
+    end
+
+    it "keeps the general warning under a comparison unless it can say what luck gives", :aggregate_failures do
+      general = "Among many versions tried on the same years, the best one is partly lucky."
+      expect(helper.arena_versions_comparison(nil)).to start_with(general)
+      expect(helper.arena_versions_comparison(versions(3, beaten: 40))).to start_with("This is one of 3 versions you tested").and include(general)
+      expect(helper.arena_versions_comparison(versions(3, beaten: 96))).to include("up to 12% of the time.").and(satisfy { |said| said.exclude?(general) })
+    end
+  end
 end

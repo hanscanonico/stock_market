@@ -83,11 +83,40 @@ module ArenaBacktestsHelper
       "#{t(dates.verdict, scope: 'arena.random_dates.verdict')}"
   end
 
+  # How many versions its author tried, and, for a result worth checking, what luck alone gives the best of them.
+  def arena_versions_line(versions, owner:)
+    return unless versions
+
+    tried = t(owner ? "own" : "other", scope: "arena.versions.tried", number: arena_count(versions.count),
+                                       asset: arena_versions_asset(versions.symbols))
+    [tried, arena_versions_luck(versions)].compact.join(" ")
+  end
+
+  # In place of the general warning under the comparison with the test it was changed from.
+  def arena_versions_comparison(versions)
+    return t("arena.comparison.luck") unless versions
+
+    [arena_versions_line(versions, owner: true), (t("arena.comparison.luck") unless versions.luck?)].compact.join(" ")
+  end
+
   def arena_skipped_trades(page)
     arena_counted("arena.backtests.summary.skipped", page.skipped_trades) if page.skipped_trades.positive?
   end
 
   private
+
+  # Rounded up, as an upper bound should be.
+  def arena_versions_luck(versions)
+    chance = versions.luck_pct&.ceil(1) or return
+    chance = chance.ceil if chance >= 1
+    t(chance >= 100 ? "almost_always" : "up_to", scope: "arena.versions.luck", number: arena_count(versions.count),
+                                                 share: arena_random_share(versions.random_dates.random_beaten_pct),
+                                                 chance: arena_share(chance, precision: chance < 1 ? 1 : 0))
+  end
+
+  def arena_versions_asset(symbols)
+    symbols.one? ? arena_held_name(symbols.first) : t("arena.versions.assets", number: arena_count(symbols.size))
+  end
 
   def arena_late_starts_beside(late, symbol)
     verdicts = late.verdicts or return

@@ -1,4 +1,4 @@
-<%# locals: (comparison:) %>
+<%# locals: (comparison:, versions:) %>
 <% sides = comparison.sides %>
 <% changes = arena_changed_settings(comparison) %>
 <section class="mb-6">
@@ -51,5 +51,5 @@
       </tbody>
     </table>
   </div>
-  <p class="text-sm text-muted mt-3"><%= t("arena.comparison.luck") %></p>
+  <p class="text-sm text-muted mt-3"><%= arena_versions_comparison(versions) %></p>
 </section>

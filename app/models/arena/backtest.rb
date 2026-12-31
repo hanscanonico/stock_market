@@ -47,6 +47,8 @@ module Arena
     scope :saved, -> { where.not(name: nil) } # under a name of its owner's
     scope :saved_first, -> { order(Arel.sql("arena_backtests.name IS NULL"), created_at: :desc) }
 
+    before_save :note_version, if: -> { new_record? || config_changed? }
+
     normalizes :name, with: ->(name) { name.squish if name.match?(/[\p{L}\p{N}\p{P}\p{S}]/) }
 
     validates :user, presence: true, unless: :example_key?
@@ -128,6 +130,9 @@ module Arena
       TradeRecord.new(**slice(*TradeRecord.members).symbolize_keys) if closed_trades_count
     end
 
+    # Nil for a test of nobody's, or of assets its author tried no other rules on over years that overlap it.
+    def versions = Versions.of(self)
+
     # Nil unless it's a run on one asset with enough trades.
     def random_dates
       RandomDates.new(**slice(*RandomDates.members).symbolize_keys) if random_beaten_pct
@@ -147,6 +152,12 @@ module Arena
     end
 
     private
+
+    # Kept in order, so that the same list written in another order is the same assets.
+    def note_version
+      self.traded_symbols = universe_symbols.sort.join(" ").presence
+      self.rules_key = Versions.rules_key(strategy_key: strategy_key, horizon: horizon, config: config)
+    end
 
     def window_spans_a_round
       return if starts_on.blank? || ends_on.blank? || HORIZONS.exclude?(horizon)

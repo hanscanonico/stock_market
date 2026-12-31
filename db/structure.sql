@@ -233,6 +233,8 @@ CREATE TABLE public.arena_backtests (
     untouched jsonb DEFAULT '[]'::jsonb NOT NULL,
     late_assets jsonb DEFAULT '[]'::jsonb NOT NULL,
     name character varying,
+    traded_symbols character varying,
+    rules_key character varying,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -3354,6 +3356,13 @@ CREATE INDEX index_arena_backtests_on_user_id_and_fingerprint ON public.arena_ba
 
 
 --
+-- Name: index_arena_backtests_on_user_id_and_traded_symbols; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_backtests_on_user_id_and_traded_symbols ON public.arena_backtests USING btree (user_id, traded_symbols);
+
+
+--
 -- Name: index_arena_decisions_on_arena_agent_id_and_as_of; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -4356,6 +4365,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101030170'),
 ('20270101010141'),
 ('20270101010133'),
 ('20270101000141'),

@@ -128,6 +128,30 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect(Arena::Backtest.count).to eq(0)
     end
 
+    it "says how many versions were tried on one asset, from the start of the second", :aggregate_failures do
+      seed_asset_values(create(:stock, symbol: "S9"), (Date.new(2024, 6, 3)..Date.new(2025, 3, 28)).select(&:on_weekday?)) { |_, index| { close: 100 + (index % 9) } }
+      rsi = { indicator: "rsi", period: 5 }
+      single = { strategy: "custom_rules", from: "2024-10-01", to: "2025-03-21",
+                 settings: { symbols: %w[S9], buy: [{ **rsi, comparator: "is_below", threshold: 30 }], sell: [{ **rsi, comparator: "is_above", threshold: 70 }] } }
+      expect(ask("run_backtest", **single)).not_to have_key("versions_tried")
+      perform_enqueued_jobs(only: Arena::BacktestJob)
+
+      tried = "This is one of 2 versions you tested on S9 over some or all of the same years."
+      second = ask("run_backtest", **single, settings: { **single[:settings], stop_loss: 12 })
+      expect(second).to include("backtest" => "started", "versions_tried" => tried)
+      perform_enqueued_jobs(only: Arena::BacktestJob)
+
+      ids = ask("list_backtests")["backtests"].pluck("id")
+      expect(ask("compare_backtests", ids: ids)["backtests"].pluck("versions_tried")).to all(start_with(tried))
+      expect(ask("run_backtest", **single, to: "2025-03-28")).to include("backtest" => "started", "versions_tried" => tried)
+    end
+
+    it "tells assistants where to read the versions tried" do
+      tools = mcp_request("tools/list", token: token)["result"]["tools"].select { |tool| tool["name"].end_with?("_backtest", "_backtests") }
+
+      expect(tools.select { |tool| tool["description"].include?("versions_tried") }.pluck("name")).to include("get_backtest", "compare_backtests")
+    end
+
     it "gives the settings back as it takes them, to ask again with one number changed", :aggregate_failures do
       buy = [{ indicator: "roc", comparator: "is_below", threshold: 30 }, { indicator: "price", comparator: "is_below", compare_indicator: "bollinger_bands", compare_output: "lower" }]
       asked = ask("run_backtest", strategy: "custom_rules", settings: { **oversold[:settings], buy: buy, top_n: 2, rank_by: "weakest", take_profit: 12.5 })["settings"]

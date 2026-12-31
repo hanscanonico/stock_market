@@ -46,6 +46,13 @@ module Arena
       @comparison = (BacktestComparison.build(@backtest) if owner?)
     end
 
+    # Also for whoever was sent the link, who wants to know how many tries the result was picked from.
+    def versions
+      return @versions if defined?(@versions)
+
+      @versions = @backtest.versions
+    end
+
     # Also for whoever was sent the link: the ready-made tests are public.
     def peers
       return @peers if defined?(@peers)
