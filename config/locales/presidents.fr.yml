@@ -12,7 +12,7 @@ fr:
     current_html: "<strong>%{name}, en fonction depuis le %{from} : %{change}</strong>, %{as_of}."
     same_day: "Après %{days} jours de mandat, l'indice avait fait mieux dans %{ahead} des %{count} présidences précédentes qui ont duré aussi longtemps."
     rises: "L'indice était plus haut à la fin de %{rises} des %{count} présidences achevées."
-    pace: "Meilleure variation par an : %{best} (%{best_change}). La pire : %{worst} (%{worst_change})."
+    pace: "Meilleure variation par an d'une présidence achevée : %{best} (%{best_change}). La pire : %{worst} (%{worst_change})."
     since: "depuis %{year}"
     up_to: "%{years}, jusqu'au %{date}"
     charts:

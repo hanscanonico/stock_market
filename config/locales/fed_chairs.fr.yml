@@ -11,6 +11,10 @@ fr:
     intro: "Ce qu'a fait le CAC 40 sous chaque président de la Banque centrale européenne depuis 1998, et le S&P 500 sous chaque président de la Réserve fédérale américaine depuis 1936, à partir de la dernière clôture avant leur arrivée."
     same_day: "Après %{days} jours de mandat, l'indice avait fait mieux dans %{ahead} des %{count} mandats précédents qui ont duré aussi longtemps."
     rises: "L'indice était plus haut à la fin de %{rises} des %{count} mandats achevés."
+    pace: "Meilleure variation par an d'un mandat achevé : %{best} (%{best_change}). Le pire : %{worst} (%{worst_change})."
+    charts:
+      sp500: "La variation par an du S&P 500 sous chaque président de la Fed, selon l'année de son entrée en fonction"
+      cac40: "La variation par an du CAC 40 sous chaque président de la BCE, selon l'année de son entrée en fonction"
     tables:
       sp500: "Le S&P 500 par président de la Fed, en %"
       cac40: "Le CAC 40 par président de la BCE, en %"

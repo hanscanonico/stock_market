@@ -10,7 +10,7 @@ module PresidentsHelper
   end
 
   def president_chart_words(index)
-    title = t("presidents.charts.#{index.key}")
+    title = t("#{index.scope}.charts.#{index.key}")
     { title: title, label: title,
       rows: index.paced.map { |term| [president_on_chart(index, term), article_percent(term.yearly)] },
       short_names: every_other_name(index.paced.map { it.from.year }) }
@@ -31,7 +31,7 @@ module PresidentsHelper
 
   private
 
-  # On one line of a phone: the table under the chart dates the last close.
+  # Short enough for one line of a phone: the table dates the last close of whoever is in office.
   def president_on_chart(index, term)
     years = term == index.current ? t("presidents.since", year: term.from.year) : president_years(index, term)
     "#{term.name}, #{years}"
@@ -43,7 +43,7 @@ module PresidentsHelper
 
   def president_pace_text(index)
     worst, best = index.worst_and_best
-    t("presidents.pace", best: best.name, best_change: article_percent(best.yearly),
-                         worst: worst.name, worst_change: article_percent(worst.yearly))
+    t("#{index.scope}.pace", best: best.name, best_change: article_percent(best.yearly),
+                             worst: worst.name, worst_change: article_percent(worst.yearly))
   end
 end
