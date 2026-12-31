@@ -82,6 +82,17 @@ RSpec.describe Assets::YearlyRunsService do
     expect(result.rows.sole).to have_attributes(years: 2, since: 2025, so_far: nil)
   end
 
+  it "takes every stock of a group at the newest session they have all closed", :aggregate_failures do
+    late = stock("LATE", 100, 110, 121, on: Date.new(2026, 12, 30))
+    ahead = stock("AHEAD", 100, 110, 200, on: Date.new(2027, 1, 4))
+    seed_asset_values(ahead, [Date.new(2026, 12, 30)]) { { close: 132 } }
+    result = described_class.call(session: Assets::GroupSession.new([late, ahead].map(&:symbol)))
+
+    expect(result).to have_attributes(last_year: 2025, date: Date.new(2026, 12, 30))
+    expect(result.rows.map { |row| [row.symbol, row.price, row.so_far.round(6)] })
+      .to eq([["AHEAD", 132.0, 20.0], ["LATE", 121.0, 10.0]])
+  end
+
   it "is nil without prices" do
     expect(result).to be_nil
   end

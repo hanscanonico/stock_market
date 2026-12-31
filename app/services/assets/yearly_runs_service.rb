@@ -29,7 +29,7 @@ module Assets
     def call
       return if last_year.nil? || stocks.empty?
 
-      cache_until_stock_sync("yearly_runs", @session.date, stocks.map(&:id).sort) do
+      cache_until_stock_sync("yearly_runs_at_session", @session.date, stocks.map(&:id).sort) do
         Result.new(last_year: last_year, date: @session.date, rows: rows, spans: spans, sequel: sequel)
       end
     end
@@ -45,19 +45,23 @@ module Assets
 
     def row(stock)
       years = run(stock.id)
-      return if years.zero?
+      price = prices[stock.id]
+      return if years.zero? || price.nil?
 
       since = last_year - years + 1
       weakest_year, weakest = changes_of(stock.id).slice(*since..last_year).min_by { |year, change| [change, year] }
       Row.new(symbol: stock.symbol, name: stock.processed_name, currency: stock.currency,
-              price: stock.current_price.to_f, years: years, since: since, weakest: weakest,
-              weakest_year: weakest_year, so_far: so_far(stock))
+              price: price.to_f, years: years, since: since, weakest: weakest,
+              weakest_year: weakest_year, so_far: so_far(stock.id, price))
     end
 
-    def so_far(stock)
-      return unless stock.current_price_date.year > last_year
+    def so_far(stock_id, price)
+      change(closes.dig(stock_id, last_year), price) if @session.date.year > last_year
+    end
 
-      change(closes.dig(stock.id, last_year), stock.current_price)
+    # A stock of a group can have left the session behind before the others.
+    def prices
+      @prices ||= Value.closes_at(@session.date, asset_ids: stocks.map(&:id), max_age: PerformersService::MAX_START_AGE)
     end
 
     def spans

@@ -106,15 +106,16 @@ RSpec.describe "Stocks up every year at current prices" do
     expect(html.css("#cac40 thead th").last.text).to eq("Weakest")
   end
 
-  it "heads the first closes of a year with that year while a stock is still on its last one", :aggregate_failures do
+  it "waits for the first close of every stock of Paris to begin a year", :aggregate_failures do
     travel_to Time.utc(2027, 1, 4, 20)
     seed("CS.PA", 130, on: Date.new(2026, 12, 31), currency: "EUR")
     seed("OR.PA", 143, on: Date.new(2027, 1, 4), currency: "EUR")
     seed_asset_values(Asset.find_by!(symbol: "OR.PA"), [Date.new(2026, 12, 31)]) { { close: 130 } }
     get "/stocks-up-every-year"
 
-    expect(html.css("#cac40 thead th").last.text).to eq("2027")
-    expect(html.css("#cac40 tbody tr").map { |row| row.css("td").last.text.squish }).to contain_exactly("+10.0%", "—")
+    expect(html.css("#cac40 thead th").last.text).to eq("Weakest")
+    expect(price_headers("#cac40")).to eq(["Price Close Dec 31"])
+    expect(html.css("#cac40 tbody td:first-of-type").map { it.text.squish }).to eq(["€130.00", "€130.00"])
   end
 
   it "has no column for a year without a close", :aggregate_failures do
