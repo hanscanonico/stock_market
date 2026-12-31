@@ -14,7 +14,7 @@ module Letters
     def call
       @letter.assign_attributes(@attributes)
       @letter.written_on = @now.to_date if @letter.body_changed?
-      @letter.after_date = Fall.last_close_on(@now) if @letter.fall_changed?
+      @letter.assign_attributes(after_date: Fall.last_close_on(@now), **Letter::UNTRIED) if @letter.fall_changed?
       return false unless @letter.save
 
       LetterTally.record("changed")

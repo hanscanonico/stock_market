@@ -40,7 +40,9 @@ column and no email that went to an address without an account (ADR 0047 adds on
   The job sends under the row's lock and deletes the row in the same transaction, with an idempotency key so that
   Resend drops a second attempt whose answer got lost. A retried job, a second run, a new import or a corrected price
   finds the row gone. Resend keeps a key 24 hours, so the time of the first attempt is saved before the email goes. An
-  answer or a failure that says nothing left (a 4xx, a connection, DNS or TLS handshake that failed) clears it.
+  answer or a failure that says nothing left (a 4xx, a connection, DNS or TLS handshake that failed) clears it,
+  unless an earlier attempt set it: that one may have gone. Confirming the letter clears it too,
+  as does giving it another fall, which also ends a hold: the email that comes next is another one.
 - **A letter whose email may have gone is held, never sent twice and never deleted at once.** An arrival attempted more
   than 20 hours earlier, with no outcome, gets `held_at` and is reported to Sentry by id. It leaves the runs and waits
   30 days: after a look at Resend's logs, the owner clears `held_at` and `attempted_at` in the console to send it the
@@ -62,10 +64,11 @@ column and no email that went to an address without an account (ADR 0047 adds on
 
 - A bounce after the mail server accepted an email reaches us only through Resend's webhooks, which the site doesn't
   receive yet. A refusal for good, as in ADR 0047, is counted and reported once with its code only, and the letter is
-  deleted once refused for three days: one refusal may be the mail account's rather than the address's.
+  deleted once refused for three days: one refusal may be the mail account's rather than the address's. An arrival
+  that may have gone before it was refused is held instead.
 - An attempt whose outcome is still unknown after 20 hours (a mail server that stopped answering mid-send for longer
   than the retries) waits for the owner rather than going twice. The emails at a cross (ADR 0047) delete nothing unsent:
-  their row stays until an email goes.
+  their row stays until an email goes. A reminder in that state holds back a fall that comes before the next day's run.
 - The email at the fall holds the letter: it stays in Resend's logs for as long as Resend keeps them. The page and the
   privacy policy say so.
 - With 17 a day, 170 letters at one fall take ten mornings. Above that, Resend's paid plan, or one shared count of the

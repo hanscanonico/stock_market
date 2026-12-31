@@ -13,7 +13,7 @@ module Letters
       @letter.with_lock do
         next if @letter.confirmed?
 
-        @letter.update!(confirmed_at: @now, after_date: Fall.last_close_on(@now))
+        @letter.update!(confirmed_at: @now, after_date: Fall.last_close_on(@now), **Letter::UNTRIED)
         LetterTally.record("confirmed")
       end
     end

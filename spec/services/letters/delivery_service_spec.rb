@@ -43,14 +43,41 @@ RSpec.describe Letters::DeliveryService do
       end
     end
 
-    it "keeps the attempt after an answer that may have come too late, and forgets one the server turned away",
-       :aggregate_failures do
-      mail_server_answers(Net::ReadTimeout.new, Net::SMTPServerBusy.new(Net::SMTP::Response.parse("421 busy")))
+    it "forgets an attempt the server turned away" do
+      mail_server_answers(Net::SMTPServerBusy.new(Net::SMTP::Response.parse("421 busy")))
+
+      expect { described_class.call(letter.id, "arrival") }.to raise_error(described_class::MailServerUnavailable)
+      expect(letter.reload.attempted_at).to be_nil
+    end
+
+    it "keeps an attempt whose answer may have come too late" do
+      mail_server_answers(Net::ReadTimeout.new)
 
       expect { described_class.call(letter.id, "arrival") }.to raise_error(described_class::MailServerUnavailable)
       expect(letter.reload.attempted_at).to be_within(1.second).of(Time.current)
-      expect { described_class.call(letter.id, "arrival") }.to raise_error(described_class::MailServerUnavailable)
-      expect(letter.reload.attempted_at).to be_nil
+    end
+
+    context "with an earlier attempt that may have gone" do
+      let(:first_attempt) { Time.current.floor }
+
+      before do
+        letter.update!(attempted_at: first_attempt)
+        travel_to first_attempt + 1.hour
+      end
+
+      it "keeps the attempt, even if the next one can't connect", :aggregate_failures do
+        mail_server_answers(Errno::ECONNREFUSED.new)
+
+        expect { described_class.call(letter.id, "arrival") }.to raise_error(described_class::MailServerUnavailable)
+        expect(letter.reload.attempted_at).to eq(first_attempt)
+      end
+
+      it "keeps the attempt, even if the next one is refused for good" do
+        mail_server_answers(Net::SMTPFatalError.new(Net::SMTP::Response.parse("550 unknown")))
+        described_class.call(letter.id, "arrival")
+
+        expect(letter.reload).to have_attributes(refusals: 1, attempted_at: first_attempt)
+      end
     end
 
     context "with an attempt older than Resend remembers its key" do

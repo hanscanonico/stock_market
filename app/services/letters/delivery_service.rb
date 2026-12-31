@@ -34,7 +34,7 @@ module Letters
     rescue Net::SMTPFatalError, Net::SMTPSyntaxError => e
       refused(e)
     rescue *NOT_SENT => e
-      Letter.find_by(id: @letter_id)&.update!(attempted_at: nil)
+      Letter.find_by(id: @letter_id)&.update!(forgotten_attempt)
       raise MailServerUnavailable, e.class.name, cause: nil
     rescue *EmailDeliveryJob::PASSING_ERRORS => e
       raise MailServerUnavailable, e.class.name, cause: nil
@@ -49,10 +49,14 @@ module Letters
       locked do |letter|
         next outcome_unknown(letter) if letter.attempted_at&.before?(KEY_LIFE.before(@now))
 
-        letter.update!(attempted_at: @now) unless letter.attempted_at
+        @marked_attempt = letter.attempted_at.nil?
+        letter.update!(attempted_at: @now) if @marked_attempt
         letter
       end
     end
+
+    # Nothing left this time, but an earlier attempt may still have gone: its time stays.
+    def forgotten_attempt = @marked_attempt ? { attempted_at: nil } : {}
 
     def locked
       Letter.transaction do
@@ -87,7 +91,7 @@ module Letters
     def done(letter)
       case @kind
       when "arrival" then letter.destroy!
-      when "reminder" then letter.update!(reminded_at: @now, attempted_at: nil, refusals: 0, first_refused_at: nil)
+      when "reminder" then letter.update!(reminded_at: @now, **Letter::UNTRIED)
       else letter.update!(attempted_at: nil)
       end
     end
@@ -100,7 +104,7 @@ module Letters
       first = letter.first_refused_at || @now
       return letter.destroy! if first <= REFUSED_DAYS.before(@now)
 
-      letter.update!(refusals: letter.refusals + 1, first_refused_at: first, attempted_at: nil)
+      letter.update!(refusals: letter.refusals + 1, first_refused_at: first, **forgotten_attempt)
     end
 
     def report(error)
