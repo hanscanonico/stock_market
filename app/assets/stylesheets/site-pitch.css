@@ -10,6 +10,11 @@
   border-bottom: var(--border-width-1) solid var(--line);
 }
 
+.site-steps a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .home-hero .site-steps { margin-top: var(--space-8); }
 
 .site-pitch {
