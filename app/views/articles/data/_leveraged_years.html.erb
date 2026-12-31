@@ -1,4 +1,8 @@
+<% names = [result.leveraged.symbol, t("articles.data.leveraged_years.tripled", symbol: result.plain.symbol)] %>
+<% title = t("articles.data.leveraged_years.chart", leveraged: result.leveraged.symbol, plain: result.plain.symbol) %>
 <figure class="article-data">
+  <%= render "shared/column_chart", chart: result.chart,
+                                    **article_two_series_words(result.chart, title: title, series: names) %>
   <div class="article-table-wrap" role="region" tabindex="0" aria-label="<%= t("articles.data.leveraged_years.table") %>">
     <table class="article-table article-table-compact">
       <thead>

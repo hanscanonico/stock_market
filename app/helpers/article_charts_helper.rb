@@ -15,4 +15,11 @@ module ArticleChartsHelper
       rows: years.map { |row, (change)| [article_year_label(row), article_percent(change)] },
       short_names: year_names(years.keys.map(&:year)) }
   end
+
+  # A column for the first of two series, and a mark across it for the second. +years+ are named as in the table.
+  def article_two_series_words(chart, title:, series:, years: chart.values.keys)
+    { title: title, label: title, series: series,
+      rows: years.zip(chart.values.values).map { |year, changes| [year, *changes.map { article_percent(it) }] },
+      short_names: year_names(chart.values.keys) }
+  end
 end
