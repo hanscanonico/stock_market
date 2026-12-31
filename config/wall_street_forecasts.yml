@@ -28,10 +28,10 @@ sources:
     publisher: "First Trust"
     url: "https://www.ftportfolios.com/Commentary/MarketCommentary/2023/1/4/a-recap-of-december-2022"
     published_on: 2023-01-04
-  yahoo_2023_12_30:
-    publisher: "Yahoo Finance"
-    url: "https://uk.finance.yahoo.com/news/stocks-closed-2023-near-record-highs-heres-what-wall-street-thinks-is-coming-in-2024-124134109.html"
-    published_on: 2023-12-30
+  fortune_2023_12_23:
+    publisher: "Fortune"
+    url: "https://fortune.com/2023/12/23/wall-streets-expecting-a-soft-landing-in-2024-but-that-doesnt-mean-stocks-will-soar/"
+    published_on: 2023-12-23
   first_trust_2025_03_24:
     publisher: "First Trust"
     url: "https://www.ftportfolios.com/Commentary/Insights/2025/3/24/monday,-march-24,-2025"
@@ -54,16 +54,16 @@ sources:
     published_on: 2026-12-18
 
 surveys:
-  2016: { level: 2216, measure: average, source: famag_2015_12_22 }
-  2017: { level: 2356, measure: average, as_of: 2016-12-21, source: fool_2016_12_31 }
-  2019: { level: 3056, measure: average, as_of: 2018-11-30, strategists: 14, source: first_trust_2018_12_07 }
-  2020: { level: 3318, measure: average, as_of: 2019-12-17, strategists: 21, source: first_trust_2020_01_07 }
-  2021: { level: 4035, measure: average, as_of: 2020-12-12, strategists: 17, source: first_trust_2021_01_05 }
-  2022: { level: 4950, measure: average, as_of: 2021-12-16, strategists: 19, source: first_trust_2022_01_04 }
-  2023: { level: 4078, measure: average, as_of: 2022-12-19, strategists: 22, source: first_trust_2023_01_04 }
-  2024: { level: 4850, measure: median, strategists: 20, source: yahoo_2023_12_30 }
-  2025: { level: 6614, measure: average, as_of: 2024-12-11, strategists: 19, source: first_trust_2025_03_24 }
-  2026: { level: 7555, measure: average, as_of: 2025-12-17, strategists: 21, source: first_trust_2026_01_08 }
+  2016: { level: 2216, source: famag_2015_12_22 }
+  2017: { level: 2356, as_of: 2016-12-21, source: fool_2016_12_31 }
+  2019: { level: 3056, as_of: 2018-11-30, strategists: 14, source: first_trust_2018_12_07 }
+  2020: { level: 3318, as_of: 2019-12-17, strategists: 21, source: first_trust_2020_01_07 }
+  2021: { level: 4035, as_of: 2020-12-12, strategists: 17, source: first_trust_2021_01_05 }
+  2022: { level: 4950, as_of: 2021-12-16, strategists: 19, source: first_trust_2022_01_04 }
+  2023: { level: 4078, as_of: 2022-12-19, strategists: 22, source: first_trust_2023_01_04 }
+  2024: { level: 4850, as_of: 2023-12-22, banks_by: Fortune, source: fortune_2023_12_23 }
+  2025: { level: 6614, as_of: 2024-12-11, strategists: 19, source: first_trust_2025_03_24 }
+  2026: { level: 7555, as_of: 2025-12-17, strategists: 21, source: first_trust_2026_01_08 }
 
 outlooks:
   2027:

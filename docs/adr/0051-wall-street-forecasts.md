@@ -15,9 +15,9 @@ press articles, not from a feed: no source we can read gives them every year in 
   date. Each figure needs an article that we opened ourselves, not a search snippet. A figure that two articles give
   differently, or that no readable article confirms, is left out, and the page says so (2018, and a bank whose
   articles give different targets).
-- **One figure per year: the strategists' targets taken before the year began**, from one survey (Bloomberg's in
-  every year so far), with its date and number of strategists when the article gives them. `measure` says whether it
-  is an average or a median; the page says which.
+- **One figure per year: the strategists' targets taken before the year began**, always an average, from Bloomberg's
+  survey with its date and number of strategists when the article gives them. For 2024 no article we could open gave
+  that survey's average, so the figure is Fortune's average of the investment banks' targets, named by `banks_by`.
 - **The newest year is followed bank by bank** under `outlooks:`, with each bank's first target, the one in its
   outlook. A later change goes under `revision:` with its own article: the page shows it under the bank's name, but
   counts the first target. Changes made during the year are not kept. Once a year has a survey figure, the table

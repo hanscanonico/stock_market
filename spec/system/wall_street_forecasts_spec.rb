@@ -36,7 +36,7 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
                                 "on average: about as far off as simply expecting a usual year, which missed it by 12.8.")
       expect(page).to have_text("Their figure called for a rise in 9 of the 9 years. The S&P 500 rose in 8.")
       expect(rows(1)).to eq(["2026 | +10.4% 7,555 | +7.1% to Dec 30, 2026 | +10.4%", "2025 | +12.5% 6,614 closer | +16.4% | +10.3%",
-                             "2024 | +1.7% 4,850, median | +23.3% | +10.1% closer", "2023 | +6.2% 4,078 | +24.2% | +9.9% closer",
+                             "2024 | +1.7% 4,850 | +23.3% | +10.1% closer", "2023 | +6.2% 4,078 | +24.2% | +9.9% closer",
                              "2022 | +3.9% 4,950 closer | −19.4% | +10.3%", "2021 | +7.4% 4,035 | +26.9% | +10.1% closer",
                              "2020 | +2.7% 3,318 | +16.3% | +10.0% closer", "2019 | +21.9% 3,056 closer | +28.9% | +9.7%",
                              "2017 | +5.2% 2,356 | +19.4% | +9.8% closer", "2016 | +8.4% 2,216 | +9.5% | +9.8% closer"])
@@ -79,7 +79,7 @@ RSpec.describe "Wall Street's S&P 500 forecasts" do
       expect(links.size).to eq(WallStreetTargets.forecasts.size)
       expect(links.pluck(:href)).to all(start_with("https://"))
       expect(page).to have_text("except for 2027: there, it is the average of the targets in a list of banks.")
-      expect(page).to have_text("2024: 4,850, the median of the targets of 20 strategists tracked by Bloomberg. Yahoo Finance, Dec 30, 2023")
+      expect(page).to have_text("2024: 4,850, the average of the investment banks' targets compiled by Fortune, on Dec 22, 2023. Fortune, Dec 23, 2023")
     end
 
     it "says it in French", :aggregate_failures do

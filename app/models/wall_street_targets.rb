@@ -7,16 +7,15 @@ module WallStreetTargets
     def lowered? = revision.level < level
   end
 
-  # +count+ is the number of strategists, or of banks for one made from an outlook.
-  Forecast = Data.define(:year, :level, :measure, :as_of, :count, :sources, :outlook) do
-    def median? = measure == :median
-  end
+  # Every figure is an average. +count+ is the number of strategists, or of banks for one made from an outlook;
+  # +banks_by+ names who averaged the investment banks' targets, when it isn't Bloomberg's survey of strategists.
+  Forecast = Data.define(:year, :level, :as_of, :count, :banks_by, :sources, :outlook)
 
   Outlook = Data.define(:year, :targets) do
     def level = targets.sum(&:level).fdiv(targets.size)
 
     def forecast
-      Forecast.new(year: year, level: level, measure: :average, as_of: nil, count: targets.size,
+      Forecast.new(year: year, level: level, as_of: nil, count: targets.size, banks_by: nil,
                    sources: targets.map(&:source).uniq, outlook: true)
     end
   end
@@ -36,8 +35,8 @@ module WallStreetTargets
   end.freeze
 
   SURVEYS = FILE.fetch("surveys").map do |year, survey|
-    Forecast.new(year: year, level: survey["level"], measure: survey["measure"].to_sym, as_of: survey["as_of"],
-                 count: survey["strategists"], sources: [SOURCES.fetch(survey["source"])], outlook: false)
+    Forecast.new(year: year, level: survey["level"], as_of: survey["as_of"], count: survey["strategists"],
+                 banks_by: survey["banks_by"], sources: [SOURCES.fetch(survey["source"])], outlook: false)
   end.freeze
 
   FORECASTS = merge(OUTLOOKS.map(&:forecast), SURVEYS).freeze

@@ -15,7 +15,7 @@
           <th scope="row"><%= year.year %></th>
           <td>
             <span class="<%= article_change_class(year.said) %>"><%= article_percent(year.said) %></span>
-            <span class="period-table-note"><%= wall_street_forecast_note(year) %></span>
+            <span class="period-table-note"><%= wall_street_level(year.level) %></span>
             <% if year.banks_closer? %>
               <span class="period-table-note"><%= t("wall_street_forecasts.closer") %></span>
             <% end %>

@@ -15,8 +15,8 @@ RSpec.describe WallStreetForecasts::IndexPage do
   end
   let(:index) { create(:index, symbol: "^GSPC") }
 
-  def forecast(year, level, measure: :average)
-    WallStreetTargets::Forecast.new(year: year, level: level, measure: measure, as_of: nil, count: 20, sources: [source], outlook: false)
+  def forecast(year, level)
+    WallStreetTargets::Forecast.new(year: year, level: level, as_of: nil, count: 20, banks_by: nil, sources: [source], outlook: false)
   end
 
   # 1949 doubles, then 10% a year to 2024 (close 100 at the end of 2024), 2025 rises 20%.

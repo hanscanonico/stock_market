@@ -24,8 +24,8 @@ RSpec.describe WallStreetTargets do
     expect(targets).to all(satisfy { |target| target.revision.source.published_on > target.source.published_on })
   end
 
-  it "says whether each figure is an average or a median" do
-    expect(described_class::SURVEYS.map(&:measure).uniq).to contain_exactly(:average, :median)
+  it "names who averaged the banks' targets for a figure that isn't Bloomberg's survey" do
+    expect(described_class::SURVEYS.filter_map(&:banks_by)).to eq(["Fortune"])
   end
 
   it "takes a year's survey over its outlook, oldest first" do
@@ -35,7 +35,7 @@ RSpec.describe WallStreetTargets do
   end
 
   def forecast(year, level, outlook: false)
-    described_class::Forecast.new(year: year, level: level, measure: :average, as_of: nil, count: nil, sources: [], outlook: outlook)
+    described_class::Forecast.new(year: year, level: level, as_of: nil, count: nil, banks_by: nil, sources: [], outlook: outlook)
   end
 
   def used_sources

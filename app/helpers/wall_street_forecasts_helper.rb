@@ -31,27 +31,23 @@ module WallStreetForecastsHelper
     t("wall_street_forecasts.sources.lead_with_lists", years: years.map(&:to_s).to_sentence)
   end
 
-  def wall_street_forecast_note(year)
-    level = wall_street_level(year.level)
-    year.forecast.median? ? t("wall_street_forecasts.median", level: level) : level
-  end
-
   def wall_street_forecast_text(forecast)
     level = wall_street_level(forecast.level)
     return t("wall_street_forecasts.sources.outlook", level: level, count: forecast.count) if forecast.outlook
 
-    targets = if forecast.count
-                t("wall_street_forecasts.sources.strategists",
-                  count: forecast.count)
-              else
-                t("wall_street_forecasts.sources.all")
-              end
-    text = t("wall_street_forecasts.sources.#{forecast.measure}", level: level, targets: targets)
-    if forecast.as_of
-      t("wall_street_forecasts.sources.dated", text: text,
-                                               date: l(forecast.as_of, format: :session))
+    text = t("wall_street_forecasts.sources.average", level: level, targets: wall_street_targets_text(forecast))
+    return text unless forecast.as_of
+
+    t("wall_street_forecasts.sources.dated", text: text, date: l(forecast.as_of, format: :session))
+  end
+
+  def wall_street_targets_text(forecast)
+    if forecast.banks_by
+      t("wall_street_forecasts.sources.banks", compiler: forecast.banks_by)
+    elsif forecast.count
+      t("wall_street_forecasts.sources.strategists", count: forecast.count)
     else
-      text
+      t("wall_street_forecasts.sources.all")
     end
   end
 
