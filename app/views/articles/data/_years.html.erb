@@ -1,0 +1,9 @@
+<%# locals: (rows:) %>
+<ul class="article-years">
+  <% rows.reverse_each do |row| %>
+    <li class="article-year">
+      <span class="article-year-label"><%= article_year_label(row) %></span>
+      <span class="article-figure <%= article_change_class(row.change) %>"><%= article_percent(row.change) %></span>
+    </li>
+  <% end %>
+</ul>

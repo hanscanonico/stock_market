@@ -152,6 +152,12 @@ module Assets
       Highlights.new(asset: asset, returns: newest_price.returns_strip, tests: strategy_tests).then { it if it.any? }
     end
 
+    def yearly_returns
+      return @yearly_returns if defined?(@yearly_returns)
+
+      @yearly_returns = YearlyReturns.for(asset)
+    end
+
     def alert_example
       return @alert_example if defined?(@alert_example)
 

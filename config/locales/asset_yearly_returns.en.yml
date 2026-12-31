@@ -1,0 +1,11 @@
+en:
+  assets:
+    show:
+      yearly_returns:
+        title: "%{name} returns by year"
+        every_year: "Every year's return"
+        change:
+          with_dividends_html: "Change from one year-end close to the next, dividends included, through %{date}."
+          price_html: "Change from one year-end close to the next, through %{date}."
+        currency: "Prices in %{currency}."
+        scale: "On this scale, a fall of 50% is as tall as the rise of 100% that makes up for it."

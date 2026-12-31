@@ -11,6 +11,8 @@ module Assets
 
     attr_reader :asset, :tests
 
+    def self.bought?(asset) = INVESTED_IN.include?(asset.category) && asset.symbol != Asset::VOLATILITY_INDEX
+
     # +returns+ are the cells of its strip, and +tests+ those of the strategies on it, if any.
     def initialize(asset:, returns:, tests:)
       @asset = asset
@@ -22,7 +24,7 @@ module Assets
 
     # Over the longest of the periods with a price at its start.
     def growth
-      return unless bought?
+      return unless self.class.bought?(asset)
 
       cells = Array(@returns).select { |cell| cell[:available] }.index_by { |cell| cell[:key] }
       key = YEARS.keys.find { |period| cells.key?(period) } or return
@@ -30,8 +32,6 @@ module Assets
     end
 
     private
-
-    def bought? = INVESTED_IN.include?(asset.category) && asset.symbol != Asset::VOLATILITY_INDEX
 
     # To three digits: the simulation it leads to stops at the last close.
     def rounded(amount) = amount < 100 ? amount.round : amount.round(2 - Math.log10(amount).floor)

@@ -620,6 +620,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .chart-settings > summary { padding: var(--space-3) var(--panel-inset); }
 
 .asset-more > summary { width: fit-content; }
+.asset-years > .asset-more { margin: var(--space-4) 0; }
 .asset-more[open] > summary { margin-bottom: var(--space-3); }
 
 .chart-settings > summary,
@@ -843,6 +844,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .badge-etf::before              { background: var(--accent-hover); }
 
 .asset-about,
+.asset-years,
 .asset-strategy-tests,
 .asset-claude-picks,
 .asset-guides,
