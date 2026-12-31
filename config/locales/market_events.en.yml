@@ -26,7 +26,7 @@ en:
           zero: "never"
           one: "1 case"
           other: "%{count} cases"
-        of: "of %{total}"
+        of: "of\u00a0%{total}"
         see: "See"
     form:
       asset: "Asset"
