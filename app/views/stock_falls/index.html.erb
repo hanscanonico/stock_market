@@ -5,7 +5,10 @@
   <p class="page-lead"><%= t("stock_falls.intro") %></p>
   <% if @page.any? %>
     <p class="mt-3"><%= t("stock_falls.headline", count: @page.falls.size, **rise_counts(@page.rises)) %></p>
-    <%= render "shared/column_chart", chart: @page.chart, **stock_falls_chart_words(@page.chart, @page.rises) %>
+    <%= render "shared/column_chart", chart: @page.chart, **stock_falls_chart_words(@page.chart, @page.rises) if @page.chart %>
+    <% if @page.bitcoin_later? %>
+      <p class="text-muted text-sm mt-2"><%= t("stock_falls.chart.bitcoin", count: @page.rises[:bitcoin].total, total: @page.falls.size) %></p>
+    <% end %>
 
     <h2 class="mt-6"><%= t("stock_falls.each") %></h2>
     <%= render "falls", page: @page %>

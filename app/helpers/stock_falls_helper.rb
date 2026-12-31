@@ -13,7 +13,7 @@ module StockFallsHelper
       [t("stock_falls.markets.#{market}"), article_percent(average), rose].compact
     end
     short_names = chart.values.keys.map { t("stock_falls.short_names.#{it}") }
-    { title: title, label: title, rows: rows, short_names: short_names }
+    { title: title, label: title, rows: rows, short_names: short_names, kind: "column-chart-wrapped" }
   end
 
   def correlation_figure(value)

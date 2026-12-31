@@ -12,11 +12,12 @@ en:
     headline:
       one: "This happened once. Gold rose in %{gold}, long US Treasuries in %{treasuries} and bitcoin, whose prices start in 2014, in %{bitcoin}."
       other: "This happened %{count} times. Gold rose in %{gold}, long US Treasuries in %{treasuries} and bitcoin, whose prices start in 2014, in %{bitcoin}."
-    table: "Months when US stocks fell 5% or more"
+    table: "Months when US stocks fell 5% or more, in %"
     each: "Each of those months, in %"
     chart:
       title: "Average change in the months when US stocks fell 5% or more"
       rose: "rose in %{count}"
+      bitcoin: "Bitcoin's average covers only %{count} of these %{total} months, as its prices start in 2014."
     short_names:
       stocks: "US stocks"
       treasuries: "Bonds"
@@ -27,7 +28,7 @@ en:
     month: "Month"
     markets:
       stocks: "US stocks"
-      treasuries: "Treasuries"
+      treasuries: "Bonds"
       gold: "Gold"
       euro: "Euro"
       bitcoin: "Bitcoin"
@@ -43,4 +44,4 @@ en:
       months: "Each change runs from the last close of one month to the last close of the next. A fall won back before the end of the month does not show."
       change: "These links change. Long US Treasuries rose in most of these months until 2020, then fell along with stocks in 2022, as interest rates climbed."
       currency: "Everything is in dollars, except the CAC 40, in euros. The euro column is the price of one euro in dollars: when it falls, the dollar gains."
-      funds: "US stocks, Treasuries of 20 years or more and gold are measured through the funds SPY, TLT and GLD, dividends reinvested. The CAC 40 leaves dividends out. A dash means that prices are missing: ours start in September 2014 for bitcoin."
+      funds: "US stocks, bonds (US Treasuries of 20 years or more) and gold are measured through the funds SPY, TLT and GLD, dividends reinvested. The CAC 40 leaves dividends out. A dash means that prices are missing: ours start in September 2014 for bitcoin."

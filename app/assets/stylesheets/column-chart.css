@@ -61,3 +61,18 @@
   background: var(--ink);
   opacity: 0.08;
 }
+
+/* Names that can't be guessed from their neighbours: all of them, on two lines where they need to. */
+@container (17em <= width < 30em) {
+  .small-chart.column-chart.column-chart-wrapped .small-chart-names > :nth-child(n) {
+    width: calc(100% / var(--columns));
+    line-height: var(--line-height-tight);
+    text-align: center;
+    white-space: normal;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 30em) {
+  .column-chart-wrapped .small-chart-names { height: calc(var(--font-size-xs) * var(--line-height-tight) * 2); }
+}

@@ -30,8 +30,12 @@ module StockFalls
       end
     end
 
+    def bitcoin_later? = rises[:bitcoin].total.between?(1, falls.size - 1)
+
     # The average change of each market over those months, but for a market without prices then.
     def chart
+      return if falls.empty?
+
       averages = columns.transform_values { |symbol| changes_of(symbol) }.compact_blank
       Charts::Columns.new(averages.transform_values { |changes| [(changes.sum / changes.size).round(1)] })
     end
