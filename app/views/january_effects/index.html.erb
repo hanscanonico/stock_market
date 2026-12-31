@@ -13,6 +13,7 @@
       <% end %>
 
       <%= section_title t("january_effects.months") %>
+      <%= render "shared/column_chart", chart: @page.months_chart, **january_effect_months_chart_words(@page.months_chart) %>
       <p class="mt-2"><%= t("january_effects.months_note", month: month_and_year(@page.last_month)) %></p>
       <%= render layout: "table", locals: { label: t("january_effects.months"), first_column: t("january_effects.columns.month") } do %>
         <% @page.averages.each do |month, average| %>
@@ -30,6 +31,7 @@
       <% end %>
 
       <%= section_title t("january_effects.years") %>
+      <%= render "shared/column_chart", chart: @page.years_chart, **january_effect_years_chart_words(@page.years_chart) if @page.years_chart %>
       <%= render layout: "table", locals: { label: t("january_effects.years"), first_column: t("january_effects.columns.year") } do %>
         <% @page.years.each do |january| %>
           <tr>

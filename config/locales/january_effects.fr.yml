@@ -14,6 +14,9 @@ fr:
     months: "Variation moyenne de chaque mois"
     months_note: "Jusqu'à fin %{month}. Sous chaque écart, la part des années où les petites entreprises ont fait mieux."
     years: "Tous les mois de janvier, du plus récent au plus ancien"
+    charts:
+      months: "Avance moyenne des petites entreprises sur les grandes, en points"
+      years: "Avance des petites entreprises sur les grandes chaque mois de janvier, en points"
     columns:
       month: "Mois"
       year: "Janvier"

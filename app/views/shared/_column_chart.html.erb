@@ -1,7 +1,7 @@
-<%# locals: (chart:, title:, label:, rows:, short_names:, series: nil, keys: series, kind: nil) %>
+<%# locals: (chart:, title:, label:, rows:, short_names:, series: nil, keys: series, kind: nil, unit: true) %>
 <%= render layout: "shared/small_chart", locals: {
       kind: class_names("column-chart", kind), style: "--columns: #{chart.middles.size}", title: title, label: label, keys: keys,
-      levels: chart_levels(chart) { article_percent(it, precision: chart.precision) }, names: column_names(chart, short_names),
+      levels: chart_levels(chart) { article_percent(it, precision: chart.precision, unit: unit) }, names: column_names(chart, short_names),
       readings: column_readings(chart, column_texts(series: series, rows: rows))
     } do %>
   <%= render "shared/columns", chart: chart %>

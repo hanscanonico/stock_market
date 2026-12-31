@@ -35,6 +35,27 @@ RSpec.describe "January effect" do
       expect(page).to have_no_css("#live_indexes, [id^=study_now_]")
     end
 
+    it "draws the gap of each month and of each January, in points", :aggregate_failures do
+      travel_to(Time.utc(2026, 12, 23, 9))
+      seed_prices(Date.new(2026, 11, 30))
+      visit "/january-effect"
+
+      months, years = [0, 1].map { small_chart(it) }
+      expect(months).to include(label: "Small companies' average lead over large ones, in points", names: Date::ABBR_MONTHNAMES.compact)
+      expect(months[:readings].flatten.values_at(0, 1, 5)).to eq(["January · +2.00", "February · 0.00", "June · −2.00"])
+      expect(years[:label]).to eq("Small companies' lead over large ones each January, in points")
+      expect(years).to include(names: ["2025"], readings: [["2024 · +2.0"], ["2025 · +2.0"], ["2026 · +2.0"]])
+      expect((months[:scale] + years[:scale]).join).not_to include("%")
+    end
+
+    it "draws no single January" do
+      travel_to(Time.utc(2024, 3, 5, 9))
+      seed_prices(Date.new(2024, 2, 29))
+      visit "/january-effect"
+
+      expect(page).to have_css(".small-chart", count: 1)
+    end
+
     it "follows the January under way, in French", :aggregate_failures do
       travel_to(Time.utc(2027, 1, 15, 9))
       seed_prices(Date.new(2026, 12, 31))
@@ -49,6 +70,7 @@ RSpec.describe "January effect" do
       expect(page).to have_text("Janvier 2027 : +1,0 %, à la clôture du 14 janvier 2027.", normalize_ws: true)
       expect(page).to have_text("Janvier 2027 : −1,0 %, à la clôture du 14 janvier 2027.", normalize_ws: true)
       expect(page).to have_text("les petites entreprises ont fait mieux lors de 3 mois de janvier sur 3")
+      expect(small_chart[:readings].flatten.first).to eq("Janvier · +2,00")
       expect(page.html).to include("fiscale\u00a0: les investisseurs")
     end
 
