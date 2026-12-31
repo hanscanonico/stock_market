@@ -20,7 +20,6 @@
 
 .peer-list { max-width: 56rem; }
 
-/* The bar is as long as the figure is close to 1. */
 .peer-list .peer-likeness {
   text-align: right;
   white-space: nowrap;
@@ -43,6 +42,8 @@ td.peer-likeness::before {
 
 @media (width < 48em) {
   td.peer-likeness::before { width: 2.5rem; }
+
+  .peer-list .asset-table-change .asset-table-price-date { padding-inline: 0; }
 }
 
 /* What the figures of a list are, under it. */

@@ -26,19 +26,43 @@ RSpec.describe "Instruments that move like another" do
     expect(page).to have_no_text("See also").and(have_no_text("Kingsoft Cloud"))
   end
 
-  it "show their closeness, their year and their last session", :aggregate_failures do
-    peer(jpm, "BAC", "Bank of America Corporation", 0.794)
-    bac = Asset.find_by(symbol: "BAC")
-    days = [1.year.ago.to_date - 1, 1.day.ago.to_date, Date.current]
-    seed_asset_values(bac, days) { |_, i| { close: [40, 50, 52][i] } }
-    bac.update!(current_price: 52, current_price_date: days.last)
+  describe "in a table" do
+    include ActiveSupport::Testing::TimeHelpers
 
-    visit "/instruments/JPM"
-    within("section", text: "What moves like JPM") do
-      expect(all("thead th").map(&:text)).to eq(["Name", "Correlation", "1 year", "Last session"])
-      expect(page).to have_css("tbody th a", text: "BAC").and(have_css(".peer-likeness", exact_text: "0.79"))
-      expect(page).to have_css("[style='--likeness: 0.79']").and(have_css(".asset-table-year", text: "+30.00%"))
-      expect(page).to have_css(".asset-table-change", text: "+4.00%")
+    before { travel_to Time.zone.local(2026, 12, 25, 12) }
+
+    def closes(symbol, days)
+      asset = Asset.find_by(symbol: symbol)
+      seed_asset_values(asset, days.keys) { |date, _| { close: days[date] } }
+      asset.update!(current_price: days.values.last, current_price_date: days.keys.last)
+    end
+
+    def rows = all("tbody tr").map { |row| row.text(normalize_ws: true) }
+
+    it "show their closeness, their year and their last session, with its day where it isn't that of the others", :aggregate_failures do
+      gspc = create(:index, symbol: "^GSPC", name: "S&P 500")
+      peer(gspc, "^GDAXI", "DAX", 0.53, type: :index)
+      peer(gspc, "^NEW", "New Index", 0.6, type: :index, since: Date.new(2026, 6, 1))
+      peer(gspc, "^DJI", "Dow Jones", 0.86, type: :index)
+      closes("^GDAXI", Date.new(2025, 12, 23) => 100, Date.new(2026, 12, 22) => 200, Date.new(2026, 12, 23) => 190)
+      closes("^NEW", Date.new(2026, 12, 23) => 10, Date.new(2026, 12, 24) => 11)
+      closes("^DJI", Date.new(2025, 12, 23) => 40, Date.new(2026, 12, 23) => 50, Date.new(2026, 12, 24) => 52)
+
+      visit "/instruments/%5EGSPC"
+      within("section", text: "What moves the same way") do
+        expect(all("thead th").map { |th| th.text(normalize_ws: true) }).to eq(["Name", "Correlation", "1 year", "Last session Close Dec 24"])
+        expect(rows).to eq(["Dow Jones ^DJI 0.86 +30.00% ▲ +4.00%",
+                            "New Index ^NEW 0.60 — ▲ +10.00%",
+                            "DAX ^GDAXI 0.53 +90.00% ▼ -5.00% Close Dec 23"])
+      end
+    end
+
+    it "count the changes of a rate in points" do
+      peer(create(:interest_rate, symbol: "^TNX", name: "10-Year"), "^FVX", "5-Year", 0.9, type: :interest_rate)
+      closes("^FVX", Date.new(2025, 12, 23) => 4.0, Date.new(2026, 12, 23) => 4.2, Date.new(2026, 12, 24) => 4.25)
+
+      visit "/instruments/%5ETNX"
+      expect(page).to have_css(".asset-related tbody tr", text: "+0.25 pt").and(have_css(".asset-table-change", text: "+0.05 pt"))
     end
   end
 
