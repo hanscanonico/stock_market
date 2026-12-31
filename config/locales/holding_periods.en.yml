@@ -29,6 +29,8 @@ en:
       median: "Median"
       best: "Best"
       yearly: "a year"
+      real: "After inflation"
+      real_loss: "in a loss"
     years:
       one: "%{count} year"
       other: "%{count} years"
@@ -38,5 +40,6 @@ en:
       median: "Each period runs from the end of one month to the end of the same month 1, 5, 10, 15 or 20 years later. Half of them did better than the median, half did worse."
       overlap: "Neighboring periods overlap: those of 20 years nearly all share the same years, so they are far fewer independent cases than their number suggests. A share of 0% describes what happened since 1988, not a rule."
       costs: "The S&P 500 is in dollars and the CAC 40 in euros. Inflation, taxes and dealing costs are not deducted, and the exchange rate is left out."
+      costs_after_inflation: "The S&P 500 is in dollars and the CAC 40 in euros. After inflation, each month-end close of the S&P 500 is divided by the US consumer price index of that month, up to the end of %{month}. The CAC 40 has no such column: no consumer price index in euros is stored yet. Taxes and dealing costs are not deducted, and the exchange rate is left out."
       source: "The CAC 40 figures use the index with dividends reinvested until November 2015, then a fund that tracks it, after its fees. Over the three years before, the fund fell behind the index by about 0.2% a year."
     simulate: "Simulate your own monthly investment"

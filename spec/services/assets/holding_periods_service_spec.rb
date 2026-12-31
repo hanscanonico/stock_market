@@ -63,4 +63,44 @@ RSpec.describe Assets::HoldingPeriodsService do
       expect(result(earlier: earlier).last_month).to eq(Date.new(2003, 12))
     end
   end
+
+  context "after inflation" do
+    def real(years: [1]) = described_class.call(symbol: "^TEST", years: years, after_inflation: true)
+
+    before do
+      closes(Date.new(2024, 9, 30) => 100.0, Date.new(2024, 10, 31) => 100.0, Date.new(2025, 9, 30) => 103.0,
+             Date.new(2025, 10, 31) => 105.0, Date.new(2025, 11, 28) => 106.0, Date.new(2025, 12, 31) => 107.0)
+    end
+
+    it "divides each month-end close by the consumer prices of its month", :aggregate_failures do
+      store_us_prices(Date.new(2024, 9), [100.0, 100.0, *Array.new(10, 101.0), 105.0, nil, 103.0])
+      row = real.rows.first
+
+      expect([row.total, row.losses]).to eq([2, 1])
+      expect([row.worst.from, row.worst.yearly.round(3)]).to eq([Date.new(2024, 9), -1.905])
+      expect([row.best.from, row.best.yearly.round(3)]).to eq([Date.new(2024, 10), 0.0])
+    end
+
+    it "ends with the last month of consumer prices, while the closes go on", :aggregate_failures do
+      store_us_prices(Date.new(2024, 9), [100.0, 100.0, *Array.new(10, 101.0), 105.0])
+
+      expect(real.last_month).to eq(Date.new(2025, 9))
+      expect(result.last_month).to eq(Date.new(2025, 12))
+    end
+
+    it "leaves the figures as quoted alone" do
+      as_quoted = result.rows
+      store_us_prices(Date.new(2024, 9), Array.new(15, 50.0))
+
+      expect(result.rows).to eq(as_quoted)
+    end
+
+    it "has none without consumer prices in the currency of the asset", :aggregate_failures do
+      expect(real).to be_nil
+      store_us_prices(Date.new(2024, 9), Array.new(15, 100.0))
+      asset.update!(currency: "EUR")
+
+      expect(real).to be_nil
+    end
+  end
 end

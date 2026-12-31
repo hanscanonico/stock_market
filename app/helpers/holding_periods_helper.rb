@@ -18,6 +18,21 @@ module HoldingPeriodsHelper
       short_names: returns.keys }
   end
 
+  def holding_period_losses(row)
+    return "—" unless row
+
+    count = tag.span(t("holding_periods.losses", count: row.losses, total: row.total), class: "period-table-note")
+    safe_join([article_percent(row.loss_share, signed: false, precision: 0), count], " ")
+  end
+
+  # Inflation is deducted where consumer prices of the index's currency are stored.
+  def holding_periods_reading(note, page)
+    real = page.after_inflation
+    return t("holding_periods.reading.#{note}") unless note == "costs" && real
+
+    t("holding_periods.reading.costs_after_inflation", month: month_name(real.last_month))
+  end
+
   def month_name(month) = l(month, format: "%B %Y")
 
   def yearly_return_cell(change)

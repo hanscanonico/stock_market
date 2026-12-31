@@ -1,0 +1,7 @@
+en:
+  consumer_prices:
+    source: "Inflation: the US consumer price index (CPI-U, all items) of the Bureau of Labor Statistics, read on %{date}."
+    skipped:
+      one: "No index was published for %{months}: that month takes the level of the one before."
+      other: "No index was published for %{months}: each of these months takes the level of the one before."
+    disclaimer_html: "BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov."

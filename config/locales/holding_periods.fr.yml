@@ -29,6 +29,8 @@ fr:
       median: "Médiane"
       best: "Meilleur"
       yearly: "par an"
+      real: "Après inflation"
+      real_loss: "en perte"
     years:
       one: "%{count} an"
       other: "%{count} ans"
@@ -38,5 +40,6 @@ fr:
       median: "Chaque période va de la fin d'un mois à la fin du même mois, 1, 5, 10, 15 ou 20 ans plus tard. La moitié d'entre elles ont fait mieux que la médiane, l'autre moitié moins bien."
       overlap: "Les périodes voisines se recouvrent : celles de 20 ans partagent presque toutes les mêmes années. Elles comptent donc pour bien moins de cas indépendants que leur nombre ne le laisse croire. Une part de 0 % décrit ce qui s'est passé depuis 1988, ce n'est pas une règle."
       costs: "Le CAC 40 est en euros et le S&P 500 en dollars. L'inflation, les impôts et les frais de courtage ne sont pas déduits, et le taux de change n'est pas pris en compte."
+      costs_after_inflation: "Le CAC 40 est en euros et le S&P 500 en dollars. Après inflation, chaque clôture de fin de mois du S&P 500 est divisée par l'indice des prix à la consommation américain du même mois, jusqu'à fin %{month}. Le CAC 40 n'a pas cette colonne : aucun indice des prix en euros n'est encore enregistré. Les impôts et les frais de courtage ne sont pas déduits, et le taux de change n'est pas pris en compte."
       source: "Pour le CAC 40, les chiffres viennent de l'indice dividendes réinvestis jusqu'en novembre 2015, puis d'un fonds qui le suit, frais déduits. Sur les trois années précédentes, ce fonds a pris environ 0,2 % de retard par an sur l'indice."
     simulate: "Simuler votre propre investissement mensuel"

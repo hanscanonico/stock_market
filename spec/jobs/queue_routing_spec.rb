@@ -9,7 +9,7 @@ RSpec.describe "Job queue routing" do
     "default" => [FunnelEventJob, UseNewCardJob],
     "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob, QueueLagWatchdogJob],
     "arena" => [Arena::DailyJob, Arena::MonkeysJob],
-    "imports" => [DailyAssetUpdateJob, CatchUpAssetUpdateJob, AssetSyncJob],
+    "imports" => [DailyAssetUpdateJob, CatchUpAssetUpdateJob, AssetSyncJob, ConsumerPricesRefreshJob],
     "notifications" => [EvaluateIndicatorAlertsJob, Arena::TradeEmailsJob, Arena::FollowEmailsJob,
                         Arena::ClaudeEmailsJob, EmailDeliveryJob, AccountEmailJob, PushNewsJob, PushAlertsJob,
                         PushNotificationJob, PushWatchlistMovesJob, Arena::PushUpcomingTradesJob, WelcomeEmailsJob,

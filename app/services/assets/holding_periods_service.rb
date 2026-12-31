@@ -16,21 +16,27 @@ module Assets
     Result = Data.define(:first_month, :last_month, :rows)
 
     # +earlier+ holds the closes of older months; the asset carries them on from the last of these months.
-    def initialize(symbol:, years:, earlier: {})
+    # +after_inflation+ deflates every close by the consumer prices of its currency, and gives nil without them.
+    def initialize(symbol:, years:, earlier: {}, after_inflation: false)
       @symbol = symbol
       @years = years
       @earlier = earlier
+      @after_inflation = after_inflation
     end
 
     def call
       assets = find_assets([@symbol])
-      cached("holding_periods", assets, @symbol, @years, @earlier) { compute(assets.first) }
+      index = PriceIndex.for(assets.first&.currency) if @after_inflation
+      return if @after_inflation && index.nil?
+
+      cached("holding_periods", assets, @symbol, @years, @earlier, *index&.fingerprint) { compute(assets.first, index) }
     end
 
     private
 
-    def compute(asset)
+    def compute(asset, index = nil)
       closes = carried_on(asset ? month_closes(asset) : {})
+      closes = deflated(closes, index) if index
       rows = @years.filter_map { |years| row(years, periods(closes, years)) }
       Result.new(first_month: closes.keys.first, last_month: closes.keys.last, rows: rows) if rows.any?
     end
@@ -39,6 +45,11 @@ module Assets
       bars = asset.asset_values.reorder(Arel.sql("DATE_TRUNC('month', date), date DESC"))
       closes = period_closes(bars.pluck(Arel.sql(MONTH_END_SQL), :close), :month)
       closes.to_h { |date, close| [date.beginning_of_month, close.to_f] }
+    end
+
+    # A month whose prices are not out yet has no close after inflation.
+    def deflated(closes, index)
+      closes.filter_map { |month, close| (level = index.level(month)) && [month, close / level] }.to_h
     end
 
     def carried_on(closes)

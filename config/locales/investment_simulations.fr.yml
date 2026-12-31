@@ -51,6 +51,10 @@ fr:
       more: "Attendre à chaque fois un prix %{fall} sous le plus haut atteint vous aurait laissé %{change} de plus."
       same: "Attendre à chaque fois un prix %{fall} sous le plus haut atteint n'aurait presque rien changé."
       basis: "L'argent en attente ne rapporte pas d'intérêts ici, et seuls les prix de clôture comptent."
+    after_inflation:
+      outcome_html: "En dollars de %{month} : %{invested} investis, %{value} à la fin, soit %{return} après inflation."
+      unpublished: "Les prix à la consommation après %{month} ne sont pas encore publiés : les montants des mois suivants sont comptés tels quels."
+      dollars_only: "Seuls les montants en dollars ont un chiffre après inflation : aucun indice des prix d'une autre monnaie n'est encore enregistré."
     chart:
       label: "Valeur au fil du temps de l'argent investi sur %{names}, à côté des sommes investies"
       unit: "%{name} en %{unit}"
@@ -71,6 +75,8 @@ fr:
       price_paid: "Prix d'achat"
       price_today: "Prix aujourd'hui"
       price_past: "Prix le %{date}"
+      real_value: "Valeur en dollars de %{month}"
+      real_return: "Rendement après inflation"
     notes:
       left_out: "Nous n'avons aucun prix pour %{name} sur cette période : il n'y a rien à comparer."
       second_refused: "Pour comparer, choisissez dans la liste un second actif différent du premier."

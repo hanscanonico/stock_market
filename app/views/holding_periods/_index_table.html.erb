@@ -9,6 +9,12 @@
     <thead>
       <tr>
         <% %w[held loss].each do |column| %><th scope="col"><%= t("holding_periods.columns.#{column}") %></th><% end %>
+        <% if index.real %>
+          <th scope="col">
+            <%= t("holding_periods.columns.real") %>
+            <span class="period-table-note"><%= t("holding_periods.columns.real_loss") %></span>
+          </th>
+        <% end %>
         <% %w[worst median best].each do |column| %>
           <th scope="col">
             <%= t("holding_periods.columns.#{column}") %>
@@ -21,10 +27,8 @@
       <% index.rows.each do |row| %>
         <tr>
           <th scope="row"><%= t("holding_periods.years", count: row.years) %></th>
-          <td>
-            <%= article_percent(row.loss_share, signed: false, precision: 0) %>
-            <span class="period-table-note"><%= t("holding_periods.losses", count: row.losses, total: row.total) %></span>
-          </td>
+          <td><%= holding_period_losses(row) %></td>
+          <% if index.real %><td><%= holding_period_losses(index.real_row(row)) %></td><% end %>
           <%= yearly_return_cell(row.worst.yearly) %><%= yearly_return_cell(row.median) %><%= yearly_return_cell(row.best.yearly) %>
         </tr>
       <% end %>

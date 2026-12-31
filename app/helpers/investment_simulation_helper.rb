@@ -4,6 +4,7 @@
 module InvestmentSimulationHelper
   SIMULATION_YEARS = [1, 5, 10, 20].freeze
   OUTCOME_ROWS = %i[invested value gain return].freeze
+  AFTER_INFLATION_ROWS = %i[real_value real_return].freeze
   DETAIL_ROWS = %i[purchases quantity average_price price].freeze
 
   def simulation_period_buttons
@@ -41,9 +42,19 @@ module InvestmentSimulationHelper
 
   def waiting_plan_fall = article_percent(Investments::WaitingPlanService::FALL_PERCENT, precision: 0, signed: false)
 
+  # "In November 2026 dollars: $26,312 put in, $51,592 at the end, +96.1% after inflation."
+  def simulation_after_inflation(sim)
+    side = sim.sides.first
+    real = side.after_inflation or return
+    t("investment_simulations.after_inflation.outcome_html",
+      month: simulation_dollars_month(sim), invested: simulation_money(real.invested, side.asset),
+      value: simulation_money(real.value, side.asset), return: simulation_figure(:real_return, side))
+  end
+
   # Each row's title, then its figure for every asset. One asset alone has its outcome above the chart.
   def simulation_rows(sim)
-    rows = [*(OUTCOME_ROWS if sim.compared?), *DETAIL_ROWS]
+    outcome = [*OUTCOME_ROWS, *(AFTER_INFLATION_ROWS if sim.after_inflation?)] if sim.compared?
+    rows = [*outcome, *DETAIL_ROWS]
     rows -= [:purchases] if sim.once?
     figures = rows.map { |row| [simulation_row_title(row, sim), sim.sides.map { |side| simulation_figure(row, side) }] }
     [(simulation_start_row(sim) if sim.starts_apart?), *figures].compact
@@ -55,7 +66,8 @@ module InvestmentSimulationHelper
     [*sim.stopped_by.map { retired_notice(it) },
      (t("investment_simulations.notes.two_currencies") if sim.two_currencies?),
      (t("investment_simulations.notes.futures") if sim.futures?),
-     (t("investment_simulations.notes.index", count: indexes.size, names: indexes.to_sentence) if indexes.any?)].compact
+     (t("investment_simulations.notes.index", count: indexes.size, names: indexes.to_sentence) if indexes.any?),
+     *simulation_inflation_notes(sim)].compact
   end
 
   def simulation_price(asset, value)
@@ -93,6 +105,20 @@ module InvestmentSimulationHelper
       second: simulation_asset_link(second.asset), other: simulation_return(second))
   end
 
+  def simulation_inflation_notes(sim)
+    real = sim.sides.filter_map(&:after_inflation)
+    no_index = t("investment_simulations.after_inflation.dollars_only") if sim.without_inflation.any?
+    return [no_index] if real.empty?
+
+    unpublished = real.find(&:unpublished)&.then do |late|
+      t("investment_simulations.after_inflation.unpublished", month: month_and_year(late.month))
+    end
+    source = consumer_prices_source(read_on: real.first.read_on, skipped: real.flat_map(&:skipped).uniq.sort)
+    [no_index, unpublished, source]
+  end
+
+  def simulation_dollars_month(sim) = sim.sides.filter_map(&:after_inflation).first&.month&.then { month_and_year(it) }
+
   def simulation_tense(sim) = sim.ended_on ? "past" : "today"
 
   # A plan is told by its months, a single purchase by its day.
@@ -116,6 +142,7 @@ module InvestmentSimulationHelper
 
   def simulation_row_title(row, sim)
     row = :price_paid if row == :average_price && sim.once?
+    return t("investment_simulations.figures.real_value", month: simulation_dollars_month(sim)) if row == :real_value
     return t("investment_simulations.figures.#{row}") unless %i[value price].include?(row)
 
     t("investment_simulations.figures.#{row}_#{simulation_tense(sim)}", date: simulation_date(sim.ended_on))
@@ -132,7 +159,17 @@ module InvestmentSimulationHelper
     when :quantity then simulation_quantity(result[:total_shares])
     when :average_price then simulation_price(side.asset, result[:average_price])
     when :price then render("investment_simulations/price", side: side)
+    when :real_value, :real_return then simulation_real_figure(row, side)
     end
+  end
+
+  # The return is rounded as shown, so that its colour matches its sign.
+  def simulation_real_figure(row, side)
+    real = side.after_inflation or return "—"
+    return simulation_money(real.value, side.asset) if row == :real_value
+
+    change = real.gain_percent.round(1)
+    simulation_change(change, article_percent(change))
   end
 
   def simulation_change(value, text) = tag.span(text, class: change_direction(value))

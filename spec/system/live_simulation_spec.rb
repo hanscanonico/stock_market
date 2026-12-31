@@ -27,6 +27,15 @@ RSpec.describe "A simulation while the price moves", :js do
     expect(page).to have_css("#simulation_figures", text: "$150.00")
   end
 
+  it "values the amount after inflation at each price too", :aggregate_failures do
+    store_us_prices(Date.new(2026, 9), [100.0, 125.0, 125.0])
+    visit investment_simulations_path(asset_symbol: "AAPL", amount: 100, start_date: "2026-09-22")
+    expect(page).to have_css("#simulation_outcome", text: "In November 2026 dollars: $425 put in, $400 at the end, −5.9% after inflation.")
+
+    publish(live_quote("AAPL", price: 150.0))
+    expect(page).to have_css("#simulation_outcome", text: "In November 2026 dollars: $425 put in, $600 at the end, +41.2% after inflation.")
+  end
+
   it "ends its chart on the amounts written above it, at each price", :aggregate_failures do
     chart_end = "[chart.data.labels.at(-1), ...chart.data.datasets.map(({ data }) => data.at(-1))]"
     publish(live_quote("AAPL", price: 150.0))

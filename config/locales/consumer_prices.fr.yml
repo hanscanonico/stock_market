@@ -1,0 +1,7 @@
+fr:
+  consumer_prices:
+    source: "Inflation : l'indice des prix à la consommation américain (CPI-U, ensemble des biens et services) du Bureau of Labor Statistics, lu le %{date}."
+    skipped:
+      one: "Aucun indice n'a été publié pour %{months} : ce mois prend le niveau du précédent."
+      other: "Aucun indice n'a été publié pour %{months} : chacun de ces mois prend le niveau du précédent."
+    disclaimer_html: "Le BLS demande de citer cette phrase : « <span lang=\"en\">BLS.gov cannot vouch for the data or analyses derived from these data after the data have been retrieved from BLS.gov.</span> » Il ne garantit ni ces chiffres ni les calculs qui en sont tirés une fois qu'ils ont quitté son site."

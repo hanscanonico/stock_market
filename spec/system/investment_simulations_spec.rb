@@ -173,6 +173,60 @@ RSpec.describe "Investment simulations" do
     end
   end
 
+  describe "after inflation" do
+    let(:other) { create(:stock, symbol: "MSFT", name: "Microsoft Corp.", currency: "EUR") }
+    let(:source) { "Inflation: the US consumer price index (CPI-U, all items) of the Bureau of Labor Statistics, read on December 18, 2026." }
+
+    before do
+      trade(apple)
+      travel_to(Time.zone.local(2026, 12, 18, 14)) { store_us_prices(Date.new(2026, 9), [100.0, 125.0, 125.0]) }
+    end
+
+    it "counts each amount in the dollars of the last month published, under the result as quoted", :aggregate_failures do
+      simulate(apple, end_date: "2026-11-25")
+
+      expect(page).to have_text("$0 (0.0%) on $300 invested")
+      expect(find_by_id("simulation_outcome")).to have_text("In November 2026 dollars: $325 put in, $300 at the end, −7.7% after inflation.")
+      expect(page).to have_css("#simulation_outcome .negative", text: "−7.7%")
+      expect(page).to have_text("#{source} BLS.gov cannot vouch for the data or analyses derived from these data")
+      expect(page).to have_no_text("not out yet")
+    end
+
+    it "takes the amounts of the months not published yet as they are, and says so", :aggregate_failures do
+      simulate(apple)
+
+      expect(page).to have_text("In November 2026 dollars: $425 put in, $700 at the end, +64.7% after inflation.")
+      expect(page).to have_text("Consumer prices after November 2026 are not out yet: amounts of the months since are counted as they are.")
+    end
+
+    it "is written the French way on the French page", :aggregate_failures do
+      simulate(apple, end_date: "2026-11-25", locale: :fr)
+
+      expect(page).to have_text("En dollars de novembre 2026 : 325 $ investis, 300 $ à la fin, soit −7,7 % après inflation.", normalize_ws: true)
+      expect(page).to have_text("lu le 18 décembre 2026. Le BLS demande de citer cette phrase : « BLS.gov cannot vouch", normalize_ws: true)
+    end
+
+    it "gives none for an amount in euros, and says why", :aggregate_failures do
+      trade(other)
+      simulate(other)
+      expect(page).to have_css(".simulation-outcome", text: "€700")
+      expect(page).to have_no_text("put in").and have_no_text("BLS.gov")
+      expect(page).to have_text("Only amounts in dollars have a figure after inflation: no consumer price index of another currency is stored yet.")
+
+      simulate(apple, comparison_asset_symbol: "MSFT")
+      expect(table_rows).to include("Worth in November 2026 dollars" => ["$700", "—"], "Return after inflation" => ["+64.7%", "—"])
+      expect(page).to have_text("Only amounts in dollars have a figure after inflation").and have_text(source)
+    end
+
+    it "gives none without consumer prices stored", :aggregate_failures do
+      ConsumerPrice.delete_all
+      simulate(apple)
+
+      expect(page).to have_css(".simulation-outcome").and have_no_text("after inflation")
+      expect(page).to have_no_text("Return after inflation").and have_no_text("BLS.gov")
+    end
+  end
+
   describe "what is wrong in the form" do
     before { trade(apple) }
 
