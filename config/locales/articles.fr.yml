@@ -130,7 +130,7 @@ fr:
           upper: "Au-dessus de la bande haute"
         caption_html: "%{name}, clôtures du %{from} au %{to}, hors dividendes. Bandes à 20 séances et 2 écarts-types. Une première clôture hors des bandes suit une clôture entre les deux. Médiane : la moitié des cas a fait mieux, l'autre moins bien. Les périodes se chevauchent."
       leveraged_years:
-        chart: "Performances annuelles de %{leveraged}, et triple de %{plain}"
+        chart: "Performances annuelles de %{leveraged} et triple de celles de %{plain}"
         table: "Un ETF Nasdaq 100, le triple de sa variation et un ETF x3, année par année"
         year: "Année"
         fund: "%{symbol}, en %"
@@ -302,7 +302,7 @@ fr:
         today: "Dernière clôture"
         caption_html: "%{yields} : clôtures quotidiennes du %{from} au %{date}. Un niveau comprend sa limite basse. Plus haut un an après et variation médiane : l'indice %{index} un an après chaque jour, sans les dividendes. Les jours de moins d'un an n'ont pas encore de résultat."
       vix_years:
-        chart: "VIX moyen, et volatilité qui a suivi"
+        chart: "Le VIX moyen et la volatilité qui a suivi"
         summary: "Depuis %{from}, le VIX s'est établi en moyenne à %{average}, et la volatilité du S&P 500 sur le mois qui a suivi à %{followed}. Le VIX était le plus élevé des deux dans %{share} des cas."
         table: "Le VIX et la volatilité qui a suivi, année par année"
         year: "Année"

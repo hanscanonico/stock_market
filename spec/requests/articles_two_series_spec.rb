@@ -61,13 +61,16 @@ RSpec.describe "Guides that compare two series year by year" do
   end
 
   it "draws the VIX beside the volatility that followed, and leaves out the mark of a year without any yet", :aggregate_failures do
-    sessions = [*(Date.new(2022, 11, 21)..Date.new(2022, 12, 30)), *(Date.new(2023, 1, 2)..Date.new(2023, 1, 10))].select(&:on_weekday?)
+    travel_to Time.utc(2026, 1, 14)
+    sessions = [*(Date.new(2025, 11, 21)..Date.new(2025, 12, 30)), *(Date.new(2026, 1, 2)..Date.new(2026, 1, 10))].select(&:on_weekday?)
     seed_asset_values(create(:index, symbol: "^VIX"), sessions) { { close: 20 } }
     seed_asset_values(create(:index, symbol: "^GSPC"), sessions) { |_date, i| { close: i.even? ? 100 : 101 } }
     drawn = chart("/articles/vix-volatility-index", "Average VIX, and the volatility that followed")
 
+    expect(drawn["class"].split).to include("is-neutral")
+    expect(drawn.css(".small-chart-names span").map(&:text)).to eq(["2025"])
     expect(keys(drawn)).to eq(["Average VIX", "Volatility that followed"])
-    expect(readings(drawn)).to eq(["2022 · Average VIX 20.0 · Volatility that followed 15.8", "2023 · Average VIX 20.0 · Volatility that followed —"])
+    expect(readings(drawn)).to eq(["2025 · Average VIX 20.0 · Volatility that followed 15.8", "2026 · Average VIX 20.0 · Volatility that followed —"])
     expect(drawn.at_css(".column-chart-marks")["d"].count("M")).to eq(1)
   end
 end
