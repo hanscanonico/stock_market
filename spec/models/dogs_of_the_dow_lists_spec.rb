@@ -5,6 +5,13 @@ require "rails_helper"
 RSpec.describe DogsOfTheDowLists do
   let(:lists) { described_class::LISTS.values }
 
+  it "has the list of the year under way, and of the next one from December 15" do
+    today = Time.zone.today
+    coming = (today.year + 1 if today >= Date.new(today.year, 12, 15))
+
+    expect(described_class::LISTS.keys).to include(*[today.year, coming].compact)
+  end
+
   it "has thirty members at the start of each year, and every change its source", :aggregate_failures do
     expect(lists.map { it.thirty.size }.uniq).to eq([30])
     expect(described_class::CONFIG.dig("members", "changes")).to all(include("source" => start_with("https://")))

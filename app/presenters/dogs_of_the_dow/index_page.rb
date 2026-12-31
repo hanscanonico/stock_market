@@ -40,7 +40,8 @@ module DogsOfTheDow
     def ranked = years.rfind(&:ranked_on)
 
     # Those of the year under way, or the next ten once their list is set.
-    def current = years.reject(&:provisional).last
+    def current = years.reject { it.provisional || it.finished }.last
+    def checked_on(year) = DogsOfTheDowLists::LISTS[year.year]&.checked_on
 
     def name_of(symbol) = names.fetch(symbol, symbol)
     def listed?(symbol) = assets.key?(symbol)

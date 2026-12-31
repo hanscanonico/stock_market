@@ -5,7 +5,7 @@ module DogsOfTheDowListsStub
   def stub_dogs_lists(lists, size:, unlisted: {})
     built = lists.to_h do |year, list|
       [year, DogsOfTheDowLists::List.new(year: year, thirty: list.fetch(:members), yields: list[:yields],
-                                         dividends: list[:dividends])]
+                                         dividends: list[:dividends], checked_on: list[:checked_on])]
     end
     stub_const("DogsOfTheDowLists::LISTS", built)
     stub_const("DogsOfTheDowLists::SIZE", size)

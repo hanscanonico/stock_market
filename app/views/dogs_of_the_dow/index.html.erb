@@ -8,13 +8,14 @@
     <%= render layout: "shared/sections" do %>
       <% if (year = @page.under_way) %>
         <%= section_title t("dogs_of_the_dow.ten_of", year: year.year) %>
-        <%= render "ten", year: year, page: @page %>
+        <%= render "ten", year: year, page: @page, title: t("dogs_of_the_dow.ten_of", year: year.year) %>
         <% if year.ranked_on %><p class="text-muted text-sm mt-2"><%= t("dogs_of_the_dow.set_on", date: dogs_date(year.ranked_on)) %></p><% end %>
       <% end %>
       <% if (year = @page.coming) %>
-        <%= section_title t("dogs_of_the_dow.#{year.provisional ? 'ranked_now' : 'ten_of'}", year: year.year) %>
+        <% title = t("dogs_of_the_dow.#{year.provisional ? 'ranked_now' : 'ten_of'}", year: year.year) %>
+        <%= section_title title %>
         <p class="mt-2"><%= dogs_coming_text(year) %></p>
-        <%= render "ten", year: year, page: @page %>
+        <%= render "ten", year: year, page: @page, title: title %>
       <% end %>
       <%= render "years", page: @page %>
 
@@ -22,7 +23,7 @@
       <% %w[dividends luck lists].each do |note| %>
         <p class="mt-2"><%= t("dogs_of_the_dow.reading.#{note}") %></p>
       <% end %>
-      <% if (ranked = @page.ranked) %><p class="mt-2"><%= t("dogs_of_the_dow.reading.ranked", year: ranked.year) %></p><% end %>
+      <% if (ranked = @page.ranked) %><p class="mt-2"><%= dogs_ranked_text(ranked, @page.checked_on(ranked)) %></p><% end %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>
         <li><%= link_to t("yearly_runs.nav"), yearly_runs_path %></li>

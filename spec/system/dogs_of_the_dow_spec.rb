@@ -42,16 +42,18 @@ RSpec.describe "Dogs of the Dow" do
 
       expect(page).to have_text("Every year so far. From 2025 to 2025, the ten did better than a Dow fund in 1 of 1 years, " \
                                 "and made +12.5% a year against 0.0%.")
-      expect(page).to have_text("In 2026, to Dec 30, 2026, they made +37.5% with dividends, against +10.0% for a Dow fund.")
+      expect(page).to have_text("From the last close of 2025 to Dec 30, 2026, they made +37.5% with dividends, against +10.0% for a Dow fund.")
       expect(all("main h2").map(&:text)).to eq(["The ten of 2026", "The ten for 2027, as they stand", "Every year, with dividends",
                                                 "How it is counted", "See also"])
       expect(rows(0)).to eq(["Alpha Inc. A | 4.10% | +25.0%", "Delta Ltd D | 3.20% | +50.0%",
                              "The ten, on average |  | +37.5%", "Dow fund (DIA) |  | +10.0%"])
       expect(page).to have_text("The list is set at the last close of 2026. At the close of Dec 30, 2026, these ten have the " \
                                 "highest yields: the last places can still change.")
+      expect(page).to have_css("[role=region][aria-label='The ten for 2027, as they stand']")
       expect(rows(1)).to eq(["Bravo Corp B | 6.00%", "Alpha Inc. A | 4.00%"])
-      expect(rows(2)).to match([/\A2026 to Dec 30, 2026 \| \+37\.5% \| \+10\.0% \| \d+%\z/, /\A2025 \| \+12\.5% \| 0\.0% \| \d+%\z/])
-      expect(page).to have_text("The list of 2027 isn't published yet.")
+      expect(rows(2)).to match([/\A2026 to Dec 30 \| \+37\.5% \| \+10\.0% \| \d+%\z/, /\A2025 \| \+12\.5% \| 0\.0% \| \d+%\z/])
+      expect(page).to have_text("The list of 2027 is worked out here: the regular dividend each member has declared for a " \
+                                "year, divided by its last close of 2026. It hasn't been compared with a published list yet.")
       expect(page).to have_link("Alpha Inc.", href: "/instruments/A")
     end
 
@@ -75,7 +77,7 @@ RSpec.describe "Dogs of the Dow" do
                                            "DIA" => { "2027-01-04" => 462 } })
       visit "/dogs-of-the-dow"
 
-      expect(page).to have_text("In 2027, to Jan 4, 2027, they made +17.5% with dividends, against +5.0% for a Dow fund.")
+      expect(page).to have_text("From the last close of 2026 to Jan 4, 2027, they made +17.5% with dividends, against +5.0% for a Dow fund.")
       expect(rows(0)).to eq(["Charlie Co. C | 5.00% | +25.0%", "Alpha Inc. A | 4.00% | +10.0%",
                              "The ten, on average |  | +17.5%", "Dow fund (DIA) |  | +5.0%"])
       expect(page).to have_text("Set at the close of Dec 31, 2026.")
@@ -87,7 +89,7 @@ RSpec.describe "Dogs of the Dow" do
       visit "/fr/dogs-of-the-dow"
 
       expect(page).to have_css("h1", text: "Les chiens du Dow : battent-ils le Dow ?", normalize_ws: true)
-      expect(page).to have_text("En 2026, au 30 décembre 2026, ils affichent +37,5 % dividendes compris, contre +10,0 % " \
+      expect(page).to have_text("Du dernier cours de clôture de 2025 au 30 décembre 2026, ils affichent +37,5 % dividendes compris, contre +10,0 % " \
                                 "pour un fonds sur le Dow.", normalize_ws: true)
       expect(page).to have_text("La liste se fixe à la dernière clôture de 2026.")
       expect(rows(1)).to eq(["Bravo Corp B | 6,00 %", "Alpha Inc. A | 4,00 %"])
@@ -102,6 +104,31 @@ RSpec.describe "Dogs of the Dow" do
       expect(page).to have_current_path("/dogs-of-the-dow")
       visit "/instruments/B"
       expect(page).to have_css("h1").and have_no_link("Dogs of the Dow 2027")
+    end
+
+    it "gives the day the worked-out list was compared with the published one" do
+      stub_dogs_lists({ 2026 => { members: %w[A B C D], yields: { "A" => 4.1, "D" => 3.2 } },
+                        2027 => { members: %w[A B C E], dividends: { "A" => 4, "B" => 3, "C" => 2, "E" => 0 },
+                                  checked_on: Date.new(2027, 1, 2) } }, size: 2)
+      travel_to(Time.utc(2027, 1, 5, 12))
+      seed(through: "2026-12-31")
+      visit "/dogs-of-the-dow"
+
+      expect(page).to have_text("It was compared with the list published by dogsofthedow.com on Jan 2, 2027: the ten are the same.")
+    end
+
+    it "keeps to the years it has once the next list is missing", :aggregate_failures do
+      travel_to(Time.utc(2028, 1, 5, 12))
+      seed(through: "2026-12-31", after: { "A" => { "2027-12-31" => 110 }, "B" => { "2027-12-31" => 80 },
+                                           "C" => { "2027-12-31" => 50 }, "E" => { "2027-12-31" => 100 },
+                                           "DIA" => { "2027-12-31" => 462 } })
+      visit "/dogs-of-the-dow"
+
+      expect(first("main h2").text).to eq("Every year, with dividends")
+      expect(rows(0).first).to match(/\A2027 \| \+17\.5% \| \+5\.0% \|/)
+      expect(page).to have_no_text("The ten of").and have_no_text("they made").and have_no_text("as they stand")
+      visit "/instruments/C"
+      expect(page).to have_css("h1").and have_no_link(text: "Dogs of the Dow")
     end
 
     it "explains itself before the first prices arrive" do

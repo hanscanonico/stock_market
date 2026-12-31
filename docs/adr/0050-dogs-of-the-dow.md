@@ -34,7 +34,9 @@ hours after it, on a holiday.
 ## Consequences
 
 - Each December, the coming year needs its members' dividends; once dogsofthedow.com publishes the list, its yields
-  can replace them. Without an entry, the page shows no coming list.
+  can replace them, or `checked:` can record the day the two were compared. Without an entry, the page shows no
+  coming list and the stock pages no link; `spec/models/dogs_of_the_dow_lists_spec.rb` fails from December 15, so the
+  Sunday runs on coming dates warn ahead.
 - Checked on 2026-12-31 against the published results without dividends (real closes, spin-offs left out, as the
   site counts them): 2016 to 2023 and 2025 all within 0.2 point.
 - Bars the source rescaled wrongly move a year's figures until fixed in the stored bars (ADR 0009). The day of

@@ -14,7 +14,7 @@
         <tr>
           <th scope="row">
             <%= year.year %>
-            <% unless year.finished %><span class="period-table-note"><%= t("dogs_of_the_dow.to_date", date: dogs_date(year.as_of)) %></span><% end %>
+            <% unless year.finished %><span class="period-table-note"><%= t("dogs_of_the_dow.to_date", date: dogs_day(year.as_of)) %></span><% end %>
           </th>
           <td class="<%= article_change_class(year.average) %>"><%= dogs_change(year.average) %></td>
           <td class="<%= article_change_class(year.fund) %>"><%= dogs_change(year.fund) %></td>

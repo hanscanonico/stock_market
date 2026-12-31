@@ -7,7 +7,7 @@ module DogsOfTheDowLists
   SIZE = 10
 
   # +yields+ ({ symbol => % }) of a published list, highest first; +dividends+ ({ symbol => a year's }) of one to rank.
-  List = Data.define(:year, :thirty, :yields, :dividends) do
+  List = Data.define(:year, :thirty, :yields, :dividends, :checked_on) do
     def published? = yields.present?
     def symbols = thirty | yields&.keys.to_a
   end
@@ -26,7 +26,7 @@ module DogsOfTheDowLists
                     .reduce(CONFIG.dig("members", "first")) { |held, change| held - change["left"] + change["joined"] }
     dividends = list["dividends"]&.transform_values { it.fetch("annual").to_d }
     [year, List.new(year: year, thirty: members.sort.freeze, yields: list["yields"]&.transform_values(&:to_d),
-                    dividends: dividends)]
+                    dividends: dividends, checked_on: list["checked"])]
   end.freeze
 
   UNLISTED = CONFIG.fetch("unlisted").to_h do |symbol, entry|

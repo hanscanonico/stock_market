@@ -69,6 +69,7 @@ lists:
   # Not published yet: ranked here at the last close of 2026, with each member's declared regular dividend for a year.
   # Amgen's is the one declared for 2027; Disney pays twice a year; Honeywell's follows its June 2026 split.
   2027:
+    # Add checked: <date> once compared with the published list.
     dividends:
       AAPL: { annual: 1.08, source: https://www.apple.com/newsroom/2026/11/apple-reports-fourth-quarter-results/ }
       AMGN: { annual: 10.56, source: https://investors.amgen.com/news-releases/news-release-details/amgen-announces-2027-first-quarter-dividend }
