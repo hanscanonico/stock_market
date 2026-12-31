@@ -1,6 +1,6 @@
 .saved-screen {
   display: grid;
-  grid-template: "name" "condition" "facts" "actions" / minmax(0, 1fr);
+  grid-template: "name" "condition" "facts" "matches" "actions" / minmax(0, 1fr);
   gap: 0 var(--space-6);
   padding-block: var(--space-3) var(--space-1);
 }
@@ -16,6 +16,12 @@
 
 .saved-screen > .alert-condition { grid-area: condition; }
 
+.saved-screen > .saved-screen-matches {
+  grid-area: matches;
+  margin-block: var(--space-1);
+  font-size: var(--font-size-sm);
+}
+
 .saved-screen .btn { white-space: normal; }
 
 @media (min-width: 48em) {
@@ -23,6 +29,7 @@
     grid-template:
       "name condition"
       "name facts"
+      "name matches"
       "name actions" / minmax(0, 1fr) minmax(0, 2fr);
   }
 }

@@ -88,6 +88,17 @@ RSpec.describe EvaluateSavedScreenersJob do
     end
   end
 
+  describe "what the last run found" do
+    it "leaves out what only an earlier run found" do
+      create_values(asset)
+      screener = matching_screener(last_matched_asset_ids: [create(:stock).id])
+      create(:saved_screener_match, saved_screener: screener, asset: create(:stock), last_matched_on: 3.days.ago.to_date)
+
+      described_class.perform_now
+      expect(screener.reload).to have_attributes(last_match_count: 1, last_matched_asset_ids: [asset.id])
+    end
+  end
+
   describe "fingerprint grouping" do
     it "scans once for identical screens saved by different users" do
       create_values(asset)
@@ -122,7 +133,7 @@ RSpec.describe EvaluateSavedScreenersJob do
       screener = matching_screener(category: "watchlist")
 
       expect { described_class.perform_now }.not_to have_enqueued_mail(SavedScreenerMailer, :new_matches)
-      expect(screener.reload).to have_attributes(last_match_count: 0, last_run_at: be_present)
+      expect(screener.reload).to have_attributes(last_match_count: 0, last_matched_asset_ids: [], last_run_at: be_present)
     end
   end
 

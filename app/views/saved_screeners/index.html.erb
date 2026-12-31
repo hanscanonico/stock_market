@@ -10,7 +10,9 @@
   <% if @saved_screeners.empty? %>
     <%= render "ideas", ideas: @ideas %>
   <% else %>
-    <div class="alert-list" id="saved_screeners"><%= render @saved_screeners %></div>
+    <div class="alert-list" id="saved_screeners">
+      <% @saved_screeners.each do |screener| %><%= render screener, matches: @last_matches[screener] %><% end %>
+    </div>
     <%= render "shared/pager", pagy: @pagy %>
   <% end %>
 

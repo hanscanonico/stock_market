@@ -34,6 +34,21 @@ RSpec.describe "Saved Screeners", :js do
     end
   end
 
+  describe "what the last run found" do
+    it "is named with links, and stays as the search is paused", :aggregate_failures do
+      gold = create(:commodity, symbol: "GC=F", name: "Gold")
+      create(:saved_screener, user: user, name: "Trend", last_run_at: 1.hour.ago, last_match_count: 2, last_matched_asset_ids: [stock.id, gold.id])
+      visit saved_screeners_path
+
+      within(".saved-screen") do
+        expect(page).to have_text("2 matches on the last run")
+        expect(page).to have_link("AAPL", href: "/instruments/AAPL").and(have_link("Gold", href: "/instruments/GC=F"))
+        click_button "Pause"
+        expect(page).to have_button("Resume").and(have_link("AAPL"))
+      end
+    end
+  end
+
   describe "scanning the watchlist" do
     let(:unwatched) { create(:stock, symbol: "MSFT", name: "Microsoft Corporation") }
 

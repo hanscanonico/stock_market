@@ -1,8 +1,9 @@
-<%# locals: (saved_screener:, pressed: nil) %>
+<%# locals: (saved_screener:, matches: nil, pressed: nil) %>
 <div id="<%= dom_id(saved_screener) %>" class="alert-row saved-screen">
   <h2><%= saved_screener.name %></h2>
   <p class="alert-condition"><%= saved_screener_condition(saved_screener) %></p>
   <div class="alert-facts"><%= saved_screener_last_run(saved_screener) %></div>
+  <%= render "saved_screeners/last_matches", matches: matches if matches %>
   <div class="alert-actions">
     <div class="alert-state">
       <% unless saved_screener.active? %>
