@@ -63,6 +63,14 @@ RSpec.describe "Arena best strategy" do
       expect(bars.css("li")[1].at_css(".market-bar-room > span")["style"]).to eq("--start: 0.0%; --size: 75.0%")
     end
 
+    it "draws nothing for tests of less than a year, which have no return per year", :aggregate_failures do
+      Arena::Backtest.update_all(ends_on: Date.new(2025, 10, 1))
+      get arena_best_strategy_path
+
+      expect(table("The ranking").pluck(3).uniq).to eq(["—"])
+      expect(response.parsed_body.at_css(".strategy-bars")).to be_nil
+    end
+
     it "gives how each one trades, without a win rate over a handful of trades", :aggregate_failures do
       get arena_best_strategy_path
 

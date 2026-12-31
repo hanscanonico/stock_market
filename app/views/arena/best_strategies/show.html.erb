@@ -17,7 +17,9 @@
   </header>
 
   <h2><%= t("arena.best_strategy.ranking.heading") %></h2>
-  <%= render "returns", page: @page, bars: @page.return_bars if @page.holding_annual_return_pct %>
+  <% if (bars = @page.return_bars) %>
+    <%= render "returns", page: @page, bars: bars %>
+  <% end %>
   <%= render "ranking", page: @page %>
 
   <h2><%= t("arena.best_strategy.habits.heading") %></h2>
