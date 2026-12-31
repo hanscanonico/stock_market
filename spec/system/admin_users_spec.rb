@@ -30,6 +30,15 @@ RSpec.describe "Admin users", :js do
     expect(page.evaluate_script("window.unreloaded")).to be(true)
   end
 
+  it "says in French which day each user last came" do
+    admin.update!(locale: "fr")
+    create(:user, email: "regular@example.com", last_visited_on: Date.new(2026, 12, 30))
+    visit admin_users_path
+
+    expect(page).to have_css("th", text: "Dernière connexion")
+    expect(page).to have_css("tr", text: "regular@example.com").and have_css("td", text: "30/12/2026")
+  end
+
   context "with a Pro user" do
     it "sets them back to Free from the plan dropdown" do
       subscriber = create(:user, :pro, email: "upgraded@example.com")
