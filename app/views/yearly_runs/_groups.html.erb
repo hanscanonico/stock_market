@@ -9,7 +9,7 @@
     <% if group.rows.any? %>
       <%= render "yearly_runs/table", group: group, page: page %>
     <% end %>
-    <% unless page.now %>
+    <% unless page.now && group.year_under_way %>
       <p class="text-muted text-sm mt-2"><%= t("group_returns.session", date: l(group.result.date, format: :session)) %></p>
     <% end %>
   </section>
