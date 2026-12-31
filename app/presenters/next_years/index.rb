@@ -16,7 +16,6 @@ module NextYears
     def finished = @finished ||= years.select(&:finished?)
     def best_to_worst = years.sort_by { |year| -year.change }
 
-    # What the next year did, with the year itself marked across it.
     def chart
       ranked = best_to_worst & finished
       Charts::Columns.new(ranked.to_h { [it.year, [it.following.change, it.change]] }) if ranked.many?

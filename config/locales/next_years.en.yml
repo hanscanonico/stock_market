@@ -52,8 +52,6 @@ en:
     chart:
       title: "What the next year did, from the best year to the worst"
       label: "%{name}: what the next year did, from the best year to the worst"
-      next: "The next year"
-      that: "The year itself"
       best: "Best year"
       worst: "Worst year"
     years_table: "Every year, from best to worst, and the next one"

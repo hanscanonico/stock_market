@@ -52,8 +52,6 @@ fr:
     chart:
       title: "Ce qu'a fait l'année suivante, de la meilleure année à la pire"
       label: "%{name} : ce qu'a fait l'année suivante, de la meilleure année à la pire"
-      next: "L'année suivante"
-      that: "L'année elle-même"
       best: "La meilleure"
       worst: "La pire"
     years_table: "Chaque année, de la meilleure à la pire, et la suivante"

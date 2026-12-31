@@ -125,7 +125,7 @@
 }
 
 @container (10em <= width < 17em) {
-  .small-chart-names:not(:has(> :nth-child(6))) > :nth-child(even) { visibility: hidden; }
+  .small-chart-names:has(> :nth-child(3)):not(:has(> :nth-child(6))) > :nth-child(even) { visibility: hidden; }
 }
 
 @container (width < 14em) {

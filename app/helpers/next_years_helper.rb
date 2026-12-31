@@ -13,8 +13,7 @@ module NextYearsHelper
   def next_years_chart_words(index)
     changes = index.chart.values
     { title: t("next_years.chart.title"), label: t("next_years.chart.label", name: index.name),
-      series: %w[next_year change].map { t("next_years.columns.#{it}") },
-      keys: %w[next that].map { t("next_years.chart.#{it}") },
+      series: %w[next_year that_year].map { t("next_years.columns.#{it}") },
       rows: changes.map { |year, figures| [year, *figures.map { article_percent(it) }] },
       short_names: [t("next_years.chart.best"), *([nil] * (changes.size - 2)), t("next_years.chart.worst")] }
   end

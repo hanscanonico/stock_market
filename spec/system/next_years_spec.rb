@@ -58,12 +58,13 @@ RSpec.describe "The year after a good or a bad year" do
       visit "/next-year-returns"
 
       expect(small_chart).to include(label: "S&P 500: what the next year did, from the best year to the worst",
-                                     legend: ["The next year", "The year itself"])
-      expect(small_chart[:readings].flatten).to eq(["2023 · Next year −6.0% · Change +30.0%", "2018 · Next year +4.0% · Change +25.0%",
-                                                    "2022 · Next year +30.0% · Change +6.0%", "2021 · Next year +6.0% · Change +5.0%",
-                                                    "2019 · Next year −20.0% · Change +4.0%", "2024 · Next year +8.0% · Change −6.0%",
-                                                    "2017 · Next year +25.0% · Change −10.0%", "2020 · Next year +5.0% · Change −20.0%"])
+                                     legend: ["Next year", "That year"])
+      expect(small_chart[:readings].flatten).to eq(["2023 · Next year −6.0% · That year +30.0%", "2018 · Next year +4.0% · That year +25.0%",
+                                                    "2022 · Next year +30.0% · That year +6.0%", "2021 · Next year +6.0% · That year +5.0%",
+                                                    "2019 · Next year −20.0% · That year +4.0%", "2024 · Next year +8.0% · That year −6.0%",
+                                                    "2017 · Next year +25.0% · That year −10.0%", "2020 · Next year +5.0% · That year −20.0%"])
       expect(small_chart[:names]).to eq(["Best year", "Worst year"])
+      expect(page).to have_css(".small-chart-title", text: "What the next year did, from the best year to the worst")
     end
 
     it "draws nothing with a single year to compare", :aggregate_failures do
@@ -84,7 +85,7 @@ RSpec.describe "The year after a good or a bad year" do
                            "Après les années passées entre 0 % et +10 %, l'indice a monté l'année suivante 2 fois sur 3. " \
                            "Après une année quelconque : 6 fois sur 8."])
       expect(small_chart[:label]).to eq("CAC 40\u00A0: ce qu'a fait l'année suivante, de la meilleure année à la pire")
-      expect(small_chart[:legend]).to eq(["L'année suivante", "L'année elle-même"])
+      expect(small_chart[:legend]).to eq(["Année d'après", "Cette année-là"])
       expect(rows(1).second).to eq("2 hausses de suite | 1 sur 2 | +5,0 % | −20,0 % 2020")
     end
 
@@ -128,6 +129,19 @@ RSpec.describe "The year after a good or a bad year" do
 
   context "with a narrow phone", :js do
     after { clear_emulated_width }
+
+    it "names both ends of the chart in larger text", :aggregate_failures do
+      sizes = %w[125% 200%]
+      emulate_width(320)
+      { "/next-year-returns" => ["Best year", "Worst year"],
+        "/fr/next-year-returns" => ["La meilleure", "La pire"] }.each do |path, ends|
+        visit path
+        sizes.each do |size|
+          page.execute_script("document.documentElement.style.fontSize = arguments[0]", size)
+          expect(first(".small-chart-names").all("span").map(&:text)).to eq(ends), "#{path} at #{size}"
+        end
+      end
+    end
 
     it "fits its tables in both languages", :aggregate_failures do
       emulate_width(320)
