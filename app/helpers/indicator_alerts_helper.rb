@@ -52,7 +52,7 @@ module IndicatorAlertsHelper
   def alert_current_values(line)
     return t("alert_values.no_prices") if line.bar_date.nil?
 
-    sides = line.sides.map { |side| alert_side(side) }
+    sides = line.sides.map { |side| alert_side(side, line.decimals) }
     t("alert_values.line", date: l(line.bar_date, format: :session), sides: sides.join(", "))
   end
 
@@ -130,13 +130,19 @@ module IndicatorAlertsHelper
   end
 
   def sides_beside_the_price(line)
-    line.sides.reject { |side| side.spec.kind == "price" }.map { |side| alert_side(side) }.join(", ")
+    line.sides.reject { |side| side.spec.kind == "price" }.map { |side| alert_side(side, line.decimals) }.join(", ")
   end
 
-  def alert_side(side)
+  def alert_side(side, decimals)
     name = alert_series_label(side.spec)
     return t("alert_values.missing", name: name) if side.value.nil?
 
-    t("alert_values.side", name: name, value: alert_number(alert_reading(side.value)))
+    t("alert_values.side", name: name, value: alert_side_value(side.value, decimals))
+  end
+
+  # Two decimals would cut a rate of 1.0812 short.
+  def alert_side_value(value, decimals)
+    usual = value.abs < 10 ? SmallNumber.decimals(value) : 2
+    grouped_number(value, precision: [usual, decimals].max, strip_insignificant_zeros: true)
   end
 end

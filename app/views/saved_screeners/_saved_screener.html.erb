@@ -16,16 +16,14 @@
 
     <%= link_to words_on(saved_screener.name, t("saved_screeners.actions.run_now")), saved_screener_run_path(saved_screener), class: "btn btn-secondary btn-sm" %>
 
-    <%= button_to saved_screener_path(saved_screener), method: :patch, params: { saved_screener: { active: !saved_screener.active } },
-                                                       class: "btn btn-secondary btn-sm", data: { turbo_stream: "" }, autofocus: pressed == :active do %>
-      <%= words_on(saved_screener.name, t("saved_screeners.actions.#{saved_screener.active? ? 'pause' : 'resume'}")) %>
-    <% end %>
+    <%= button_to words_on(saved_screener.name, t("saved_screeners.actions.#{saved_screener.active? ? 'pause' : 'resume'}")),
+                  saved_screener_path(saved_screener), method: :patch, params: { saved_screener: { active: !saved_screener.active } },
+                                                       class: "btn btn-secondary btn-sm", data: { turbo_stream: "" }, autofocus: pressed == :active %>
 
     <% if can?(:notify_saved_screener, :asset) %>
-      <%= button_to saved_screener_path(saved_screener), method: :patch, params: { saved_screener: { notify: !saved_screener.notify } },
-                                                         class: "btn btn-secondary btn-sm", data: { turbo_stream: "" }, autofocus: pressed == :notify do %>
-        <%= words_on(saved_screener.name, t("saved_screeners.actions.#{saved_screener.notify? ? 'disable' : 'enable'}_email")) %>
-      <% end %>
+      <%= button_to words_on(saved_screener.name, t("saved_screeners.actions.#{saved_screener.notify? ? 'disable' : 'enable'}_email")),
+                    saved_screener_path(saved_screener), method: :patch, params: { saved_screener: { notify: !saved_screener.notify } },
+                                                         class: "btn btn-secondary btn-sm", data: { turbo_stream: "" }, autofocus: pressed == :notify %>
     <% else %>
       <%= paywall_link_to words_on(saved_screener.name, t("saved_screeners.notify_pro_gate")),
                           class: "btn btn-secondary btn-sm",

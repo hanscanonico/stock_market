@@ -9,6 +9,28 @@ RSpec.describe IndicatorAlertsHelper do
     expect(helper.alert_number(nil)).to be_nil
   end
 
+  describe "#alert_current_values" do
+    def values(kind, *numbers, threshold: nil)
+      sides = numbers.map do |number|
+        spec = Indicators::IndicatorSpec.new(kind: kind, period: 14, params: {}, output: "value")
+        IndicatorAlerts::CurrentValues::Side.new(spec: spec, value: number)
+      end
+      decimals = SmallNumber.decimals_apart([*numbers, threshold].compact)
+      line = IndicatorAlerts::CurrentValues::Line.new(bar_date: Date.new(2026, 12, 24), sides: sides, decimals: decimals)
+      helper.alert_current_values(line).scan(/ at ([\d.,]+\d)/).flatten
+    end
+
+    it "gives two decimals, or those that tell a value from what it is compared with", :aggregate_failures do
+      expect(values("rsi", 57.0653, threshold: 70)).to eq(["57.07"])
+      expect(values("rsi", 29.9991, threshold: 30)).to eq(["29.999"])
+      expect(values("sma", 1167.0165, 1167.0198)).to eq(["1,167.017", "1,167.02"])
+    end
+
+    it "keeps the decimals of a small number" do
+      expect(values("sma", 1.08124, 0.00315733)).to eq(["1.0812", "0.003157"])
+    end
+  end
+
   describe "#alert_indicator_options" do
     it "lists the price, then the indicators to start with, then the other groups" do
       configs = IndicatorConfig::REGISTRY.fetch_values(:atr, :rsi)

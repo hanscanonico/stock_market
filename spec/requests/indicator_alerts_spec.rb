@@ -69,7 +69,7 @@ RSpec.describe "IndicatorAlerts" do
       get indicator_alerts_path
 
       # The average of the last 20 closes, 19.5 steps above 100.
-      expect(lines).to contain_exactly("On Dec 21, 2026: SMA (20) at 119.5", "On Dec 21, 2026: SMA (20) at 102.4063")
+      expect(lines).to contain_exactly("On Dec 21, 2026: SMA (20) at 119.5", "On Dec 21, 2026: SMA (20) at 102.41")
       expect(response.body).to include(%(href="#{instrument_path(asset)}"))
     end
 
@@ -107,7 +107,7 @@ RSpec.describe "IndicatorAlerts" do
                                          'data-live-quotes-url-value="/live-alerts?alerts=')
         expect(lines).to all(eq("On Dec 21, 2026: SMA (20) at 119.5"))
         # The average of the last 19 closes and of the price.
-        expect(lines(now: true)).to all(eq("At the current price: SMA (20) at 120.579"))
+        expect(lines(now: true)).to all(eq("At the current price: SMA (20) at 120.58"))
       end
     end
 
