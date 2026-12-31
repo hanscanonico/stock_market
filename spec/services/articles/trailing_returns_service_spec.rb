@@ -27,6 +27,13 @@ RSpec.describe Articles::TrailingReturnsService do
     expect(described_class.call(symbols: ["^TEST", "LAG"], years: [1]).as_of).to eq(as_of - 3)
   end
 
+  it "reads by asset from the fifth one", :aggregate_failures do
+    symbols = ["^TEST", "YNG"] + create_list(:stock, 3).map(&:symbol)
+
+    expect(described_class.call(symbols: symbols, years: [1])).to be_by_asset
+    expect(described_class.call(symbols: symbols.first(4), years: [1])).not_to be_by_asset
+  end
+
   it "reports the total and annualized change per period" do
     ten_years = described_class.call(symbols: ["^TEST"], years: [10]).rows.first.cells["^TEST"]
 

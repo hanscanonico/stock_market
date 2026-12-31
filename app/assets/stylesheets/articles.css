@@ -449,6 +449,15 @@
     padding-inline: var(--space-1);
   }
 
+  .article-table-small {
+    font-size: var(--font-size-xs);
+  }
+
+  /* French puts a space before the percent sign, a whole character wide in this font. */
+  .article-table-small td {
+    word-spacing: -0.3em;
+  }
+
   .article-table-long-labels tbody th {
     white-space: normal;
   }

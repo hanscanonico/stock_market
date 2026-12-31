@@ -266,10 +266,34 @@ RSpec.describe "Guides on a phone", :js do
     %w[/articles/dividend-investing /fr/articles/investir-dans-les-dividendes].each do |path|
       visit path
 
-      expect(page).to have_css(".article-table-compact tbody tr", count: 6)
+      expect(page).to have_css(".article-table-compact:not(.article-table-small) tbody tr", count: 6)
         .and have_css("thead tr:last-child th", text: /\A20\d\d(–2010)?\z/, count: 6)
       expect(page.evaluate_script(<<~JS)).to eq(0), path
-        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-compact").parentElement)
+        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-compact:not(.article-table-small)").parentElement)
+      JS
+    end
+  end
+
+  it "give each asset its row in a table of six returns", :aggregate_failures do
+    ends = Date.new(2026, 12, 30)
+    dates = [30, 20, 10, 5, 3, 1, 0].map { |years| ends.years_ago(years) }
+    closes = [100, 400, 900, 1_500, 2_000, 2_600, 3_000]
+    { "^GSPC" => "S&P 500", "^SP500TR" => "S&P 500 with dividends reinvested", "^DJI" => "Dow Jones Industrial Average",
+      "^IXIC" => "NASDAQ Composite", "^NDX" => "NASDAQ 100", "^RUT" => "Russell 2000" }.each do |symbol, name|
+      seed_asset_values(create(:index, symbol: symbol, name: name), dates) { |_date, i| { close: closes[i] } }
+    end
+    emulate_width(390)
+
+    { "/articles/stock-market-indexes-explained" => "30 years", "/fr/articles/indices-boursiers-expliques" => "30 ans" }.each do |path, period|
+      visit path
+
+      within(".article-table-small") do
+        expect(page).to have_css("thead th", count: 5).and have_css("thead th:last-child", text: period)
+        expect(page).to have_css("tbody th", count: 6).and have_css("tbody tr:last-child td:last-child", text: /\A\+12[.,]0\s?%\s\+2.900\s?%/)
+        expect(all("td .visually-hidden", text: "total").map { |total| total.native.size.width }.uniq).to eq([1])
+      end
+      expect(page.evaluate_script(<<~JS)).to eq(0), path
+        (wrap => wrap.scrollWidth - wrap.clientWidth)(document.querySelector(".article-table-small").parentElement)
       JS
     end
   end

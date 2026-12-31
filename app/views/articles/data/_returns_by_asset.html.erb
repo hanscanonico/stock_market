@@ -1,0 +1,20 @@
+<table class="article-table article-table-compact article-table-small">
+  <thead>
+    <tr>
+      <td></td>
+      <% result.rows.each do |row| %>
+        <th scope="col"><%= t("articles.data.years", count: row.years) %></th>
+      <% end %>
+    </tr>
+  </thead>
+  <tbody>
+    <% result.series.each do |series| %>
+      <tr>
+        <th scope="row" class="article-name-wraps"><%= link_to_instrument series.symbol, series.name %></th>
+        <% result.rows.each do |row| %>
+          <td><%= render "articles/data/return_cell", cell: row.cells[series.symbol], bare: true %></td>
+        <% end %>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
