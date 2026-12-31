@@ -124,8 +124,8 @@ class Asset < ApplicationRecord
   end
 
   class << self
-    def stale_cutoff
-      Date.current - STALE_AFTER_DAYS
+    def stale_cutoff(on: Date.current)
+      on - STALE_AFTER_DAYS
     end
 
     # Not saved: what the lists in config/symbols say is enough to name the asset of a symbol kept in settings.

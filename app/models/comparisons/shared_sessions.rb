@@ -87,8 +87,8 @@ module Comparisons
            .where(partner: { asset_id: second.id })
     end
 
-    # Like the instrument page, periods count back from today, unless the shared session is too old for that.
-    def anchor_base = stale? ? newest : @today
+    # Like the instrument page, periods count back from today, unless an asset is gone or the shared session too old.
+    def anchor_base = stale? || @assets.any? { it.retired?(on: @today) } ? newest : @today
 
     def gap(anchor)
       return :end if anchor >= end_date

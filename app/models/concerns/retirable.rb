@@ -13,10 +13,10 @@ module Retirable
     scope :still_quoted, -> { where.not(id: retired) }
   end
 
-  def takeover = AssetTakeover.closed(symbol, on: Date.current)
+  def takeover(on: Date.current) = AssetTakeover.closed(symbol, on: on)
 
-  def retired?
-    takeover.present? || (current_price_date.present? && current_price_date < self.class.stale_cutoff &&
-      !self.class.tracked_symbol?(symbol))
+  def retired?(on: Date.current)
+    takeover(on: on).present? || (current_price_date.present? &&
+      current_price_date < self.class.stale_cutoff(on: on) && !self.class.tracked_symbol?(symbol))
   end
 end
