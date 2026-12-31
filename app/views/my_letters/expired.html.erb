@@ -1,0 +1,8 @@
+<% set_seo(title: t("letters.mine.expired.title"), description: t("letters.mine.description"), noindex: true) %>
+
+<div class="container-narrow mt-6 mb-8">
+  <h1><%= t("letters.mine.expired.title") %></h1>
+  <p class="page-lead"><%= t("letters.mine.expired.body", months: Letter::LINK_LIFE.in_months.round) %></p>
+  <p><%= t("letters.mine.expired.next") %></p>
+  <p><%= link_to t("letters.mine.expired.write"), new_letter_path %></p>
+</div>

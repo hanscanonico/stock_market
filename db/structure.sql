@@ -1480,6 +1480,36 @@ ALTER SEQUENCE public.interest_rates_id_seq OWNED BY public.interest_rates.id;
 
 
 --
+-- Name: letter_mailboxes; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.letter_mailboxes (
+    id bigint NOT NULL,
+    digest character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: letter_mailboxes_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.letter_mailboxes_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: letter_mailboxes_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.letter_mailboxes_id_seq OWNED BY public.letter_mailboxes.id;
+
+
+--
 -- Name: letter_tallies; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -1528,6 +1558,7 @@ CREATE TABLE public.letters (
     reminded_at timestamp(6) without time zone,
     link_secret character varying NOT NULL,
     attempted_at timestamp(6) without time zone,
+    held_at timestamp(6) without time zone,
     refusals integer DEFAULT 0 NOT NULL,
     first_refused_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
@@ -2448,6 +2479,13 @@ ALTER TABLE ONLY public.interest_rates ALTER COLUMN id SET DEFAULT nextval('publ
 
 
 --
+-- Name: letter_mailboxes id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.letter_mailboxes ALTER COLUMN id SET DEFAULT nextval('public.letter_mailboxes_id_seq'::regclass);
+
+
+--
 -- Name: letter_tallies id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2891,6 +2929,14 @@ ALTER TABLE ONLY public.indicator_snapshots
 
 ALTER TABLE ONLY public.interest_rates
     ADD CONSTRAINT interest_rates_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: letter_mailboxes letter_mailboxes_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.letter_mailboxes
+    ADD CONSTRAINT letter_mailboxes_pkey PRIMARY KEY (id);
 
 
 --
@@ -3484,6 +3530,20 @@ CREATE INDEX index_indicator_snapshots_on_asset_id_and_spec_key_and_date ON publ
 --
 
 CREATE UNIQUE INDEX index_indicator_snapshots_uniqueness ON public.indicator_snapshots USING btree (asset_id, date, spec_key);
+
+
+--
+-- Name: index_letter_mailboxes_on_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_letter_mailboxes_on_created_at ON public.letter_mailboxes USING btree (created_at);
+
+
+--
+-- Name: index_letter_mailboxes_on_digest_and_created_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_letter_mailboxes_on_digest_and_created_at ON public.letter_mailboxes USING btree (digest, created_at);
 
 
 --

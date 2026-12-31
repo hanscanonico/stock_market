@@ -11,6 +11,8 @@ class Letter < ApplicationRecord
   PER_ADDRESS = 3
   # Each email brings a new link, and the reminders come once a year.
   LINK_LIFE = REMINDER_EVERY + 1.month
+  # How long a letter whose email may have gone without our knowing waits for the owner to look (ADR 0049).
+  HELD_LIFE = 30.days
 
   encrypts :body
   encrypts :email, deterministic: true
@@ -29,21 +31,23 @@ class Letter < ApplicationRecord
   validates :after_date, presence: true, if: :confirmed?
 
   scope :confirmed, -> { where.not(confirmed_at: nil) }
+  scope :waiting, -> { confirmed.where(held_at: nil) }
   scope :unconfirmed, -> { where(confirmed_at: nil) }
 
   # Those for a fall whose first close past the line came after the last close known when they were confirmed.
   def self.due(fall, entered_on)
-    entered_on ? confirmed.where(fall: fall, after_date: ...entered_on) : none
+    entered_on ? waiting.where(fall: fall, after_date: ...entered_on) : none
   end
 
   def self.reminder_due(now = Time.current)
-    confirmed.where("COALESCE(reminded_at, confirmed_at) <= ?", REMINDER_EVERY.before(now))
+    waiting.where("COALESCE(reminded_at, confirmed_at) <= ?", REMINDER_EVERY.before(now))
   end
 
   def self.from_token(token) = find_by_token_for(:letter, token.to_s)
 
   def token = generate_token_for(:letter)
   def confirmed? = confirmed_at.present?
-  def due?(entered_on) = confirmed? && entered_on.present? && after_date < entered_on
-  def reminder_due?(now = Time.current) = confirmed? && (reminded_at || confirmed_at) <= REMINDER_EVERY.before(now)
+  def waiting? = confirmed? && held_at.nil?
+  def due?(entered_on) = waiting? && entered_on.present? && after_date < entered_on
+  def reminder_due?(now = Time.current) = waiting? && (reminded_at || confirmed_at) <= REMINDER_EVERY.before(now)
 end

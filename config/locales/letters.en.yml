@@ -55,6 +55,11 @@ en:
       confirmed: "Your letter is kept. It waits for the day the market falls."
       changed: "Your changes are saved."
       deleted: "Your letter is deleted."
+      expired:
+        title: "This link has expired"
+        body: "The link of an email about a letter works for %{months} months, or until the letter is sent or deleted."
+        next: "While a letter waits, a reminder comes once a year with a new link."
+        write: "Write a new letter"
   letter_mailer:
     confirmation:
       subject: "Confirm your letter to yourself"

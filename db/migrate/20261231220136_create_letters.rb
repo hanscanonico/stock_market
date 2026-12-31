@@ -13,6 +13,7 @@ class CreateLetters < ActiveRecord::Migration[8.1]
       t.datetime :reminded_at
       t.string :link_secret, null: false
       t.datetime :attempted_at
+      t.datetime :held_at
       t.integer :refusals, null: false, default: 0
       t.datetime :first_refused_at
       t.timestamps
@@ -29,5 +30,12 @@ class CreateLetters < ActiveRecord::Migration[8.1]
       t.timestamps
     end
     add_index :letter_tallies, %i[day event], unique: true
+
+    create_table :letter_mailboxes do |t|
+      t.string :digest, null: false
+      t.datetime :created_at, null: false
+    end
+    add_index :letter_mailboxes, %i[digest created_at]
+    add_index :letter_mailboxes, :created_at
   end
 end

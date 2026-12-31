@@ -104,6 +104,27 @@ RSpec.describe "Letters to oneself" do
       expect(response).to have_http_status(:not_found)
     end
 
+    it "says an old link has expired and what brings a new one, as it says to a made-up one", :aggregate_failures do
+      old = token
+      travel Letter::LINK_LIFE + 1.day
+      pages = [old, "made-up"].map do |link|
+        get my_letter_path(token: link)
+        [response.status, response.parsed_body.at("main").text.squish]
+      end
+
+      expect(pages.uniq.size).to eq(1)
+      expect(pages.first[0]).to eq(404)
+      expect(pages.first[1]).to include("This link has expired", "works for 13 months", "a reminder comes once a year with a new link")
+      expect(pages.first[1]).not_to include(letter.email)
+    end
+
+    it "says so in the reader's language, to a post too", :aggregate_failures do
+      patch my_letter_path, params: { token: "made-up", letter: { body: "x", fall: "10" } }, headers: { "Accept-Language" => "fr" }
+
+      expect(response).to have_http_status(:not_found)
+      expect(response.parsed_body.at("h1").text).to eq("Ce lien a expiré")
+    end
+
     it "asks to confirm, without showing the letter, and with no analytics", :aggregate_failures do
       get my_letter_path(token: token)
 

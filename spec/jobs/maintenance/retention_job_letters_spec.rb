@@ -19,4 +19,27 @@ RSpec.describe Maintenance::RetentionJob do
       expect(Letter.exists?(expired.id)).to be(false)
     end
   end
+
+  describe "held_letters" do
+    it "deletes a letter held for 30 days, whose email may have gone, and keeps one held since", :aggregate_failures do
+      old = create(:letter, :confirmed, held_at: Letter::HELD_LIFE.ago - 1.second)
+      recent = create(:letter, :confirmed, held_at: Letter::HELD_LIFE.ago + 1.second)
+
+      described_class.perform_now
+
+      expect(Letter.ids).to eq([recent.id])
+      expect(Letter.exists?(old.id)).to be(false)
+    end
+  end
+
+  describe "letter_mailboxes" do
+    it "forgets a mailbox's confirmation after 30 days" do
+      LetterMailbox.create!(digest: "old", created_at: LetterMailbox::MEMORY.ago - 1.second)
+      LetterMailbox.create!(digest: "recent", created_at: LetterMailbox::MEMORY.ago + 1.second)
+
+      described_class.perform_now
+
+      expect(LetterMailbox.pluck(:digest)).to eq(["recent"])
+    end
+  end
 end

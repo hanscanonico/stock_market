@@ -27,7 +27,8 @@ class MyLettersController < ApplicationController
 
   private
 
-  def require_letter = letter || raise(ActiveRecord::RecordNotFound)
+  # The same page for a made-up token: it says nothing of whether a letter exists.
+  def require_letter = letter || render(:expired, status: :not_found, formats: :html)
 
   def letter
     return @letter if defined?(@letter)

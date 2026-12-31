@@ -46,7 +46,7 @@ RSpec.describe Letters::WriteService do
   end
 
   context "with a mailbox sent as many confirmations as it may have" do
-    before { CrossEmailMailbox::CONFIRMATIONS.times { CrossEmailMailbox.record("me@gmail.com") } }
+    before { LetterMailbox::CONFIRMATIONS.times { LetterMailbox.record("me@gmail.com") } }
 
     it "answers the same to another spelling of it, and sends nothing", :aggregate_failures do
       expect { expect(write(email: "M.E+letters@gmail.com")).to be_sent }.not_to have_enqueued_job(LetterDeliveryJob)
@@ -54,16 +54,22 @@ RSpec.describe Letters::WriteService do
     end
 
     it "sends one again once the oldest is past the mailbox's memory" do
-      travel CrossEmailMailbox::MEMORY + 1.minute
+      travel LetterMailbox::MEMORY + 1.minute
 
       expect { write(email: "me@gmail.com") }.to change(Letter, :count).by(1)
     end
   end
 
+  it "counts apart the confirmations of the emails at a cross" do
+    CrossEmailMailbox::CONFIRMATIONS.times { CrossEmailMailbox.record("me@example.com") }
+
+    expect { write }.to change(Letter, :count).by(1)
+  end
+
   it "remembers the mailbox of each confirmation, never its address" do
     write
 
-    expect(CrossEmailMailbox.sole.digest).to eq(Mailbox.digest("me@example.com"))
+    expect(LetterMailbox.sole.digest).to eq(Mailbox.digest("me@example.com"))
   end
 
   context "with as many letters as an address may have" do

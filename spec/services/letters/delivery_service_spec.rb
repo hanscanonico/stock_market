@@ -33,6 +33,16 @@ RSpec.describe Letters::DeliveryService do
       expect(deliveries.sole.header["Resend-Idempotency-Key"].value).to eq("letter-arrival-#{letter.id}")
     end
 
+    [Net::OpenTimeout.new, Errno::EHOSTUNREACH.new, Errno::ECONNREFUSED.new, SocketError.new("no such host"),
+     OpenSSL::SSL::SSLError.new("handshake")].each do |error|
+      it "forgets the attempt after #{error.class}, which leaves nothing on its way" do
+        mail_server_answers(error)
+
+        expect { described_class.call(letter.id, "arrival") }.to raise_error(described_class::MailServerUnavailable)
+        expect(letter.reload.attempted_at).to be_nil
+      end
+    end
+
     it "keeps the attempt after an answer that may have come too late, and forgets one the server turned away",
        :aggregate_failures do
       mail_server_answers(Net::ReadTimeout.new, Net::SMTPServerBusy.new(Net::SMTP::Response.parse("421 busy")))
@@ -46,14 +56,24 @@ RSpec.describe Letters::DeliveryService do
     context "with an attempt older than Resend remembers its key" do
       before { letter.update!(attempted_at: (described_class::KEY_LIFE + 1.minute).ago) }
 
-      it "counts it as sent rather than risk a second email, and says so", :aggregate_failures do
+      it "holds it, sent no more, rather than risk a second email or delete it, and says so", :aggregate_failures do
         allow(Rails.error).to receive(:report)
+
+        2.times { described_class.call(letter.id, "arrival") }
+
+        expect(deliveries).to be_empty
+        expect(letter.reload.held_at).to be_within(1.second).of(Time.current)
+        expect(Letter.due(10, Letters::Fall.new(10).entered_on)).to be_empty
+        expect(Rails.error).to have_received(:report).once.with(kind_of(described_class::OutcomeUnknown), context: { letter_id: letter.id })
+      end
+
+      it "sends it again once the owner clears the hold" do
+        described_class.call(letter.id, "arrival")
+        letter.reload.update!(held_at: nil, attempted_at: nil)
 
         described_class.call(letter.id, "arrival")
 
-        expect(deliveries).to be_empty
-        expect(Letter.exists?(letter.id)).to be(false)
-        expect(Rails.error).to have_received(:report).with(kind_of(described_class::OutcomeUnknown), context: { letter_id: letter.id })
+        expect(deliveries.size).to eq(1)
       end
     end
 

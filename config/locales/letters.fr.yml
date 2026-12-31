@@ -55,6 +55,11 @@ fr:
       confirmed: "Votre lettre est gardée. Elle attend le jour où la Bourse baissera."
       changed: "Vos modifications sont enregistrées."
       deleted: "Votre lettre est effacée."
+      expired:
+        title: "Ce lien a expiré"
+        body: "Le lien d'un e-mail sur une lettre fonctionne %{months} mois, ou jusqu'à ce que la lettre soit envoyée ou effacée."
+        next: "Tant qu'une lettre attend, un rappel arrive une fois par an avec un nouveau lien."
+        write: "Écrire une nouvelle lettre"
   letter_mailer:
     confirmation:
       subject: "Confirmez votre lettre à vous-même"

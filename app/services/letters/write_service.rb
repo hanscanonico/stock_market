@@ -27,12 +27,12 @@ module Letters
 
     def room?
       Letter.where(email: @letter.email).count < Letter::PER_ADDRESS &&
-        CrossEmailMailbox.confirmation_allowed?(@letter.email)
+        LetterMailbox.confirmation_allowed?(@letter.email)
     end
 
     def save
       @letter.save!
-      CrossEmailMailbox.record(@letter.email)
+      LetterMailbox.record(@letter.email)
       LetterTally.record("written")
       LetterDeliveryJob.perform_later(@letter.id, "confirmation")
     end

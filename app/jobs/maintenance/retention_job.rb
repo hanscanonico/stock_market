@@ -52,6 +52,10 @@ module Maintenance
       }),
       "unconfirmed_letters" => Policy.new(period: Letter::UNCONFIRMED_LIFE, expired: lambda { |cutoff|
         Letter.unconfirmed.where(created_at: ...cutoff)
+      }),
+      "held_letters" => Policy.new(period: Letter::HELD_LIFE, expired: ->(cutoff) { Letter.where(held_at: ...cutoff) }),
+      "letter_mailboxes" => Policy.new(period: LetterMailbox::MEMORY, expired: lambda { |cutoff|
+        LetterMailbox.where(created_at: ...cutoff)
       })
     }.freeze
 

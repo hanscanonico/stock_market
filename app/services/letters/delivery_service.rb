@@ -12,8 +12,9 @@ module Letters
     # Resend sends once per idempotency key for 24 hours: an attempt older than this may have gone without our knowing.
     KEY_LIFE = 20.hours
     REFUSED_DAYS = 3.days
-    # Answers that say for sure that nothing left, so that a later attempt may send.
-    NOT_SENT = [EmailDeliveryJob::RefusedForNow, Net::SMTPServerBusy, SocketError, Errno::ECONNREFUSED].freeze
+    # Answers, and failures to connect, that say for sure that nothing left, so that a later attempt may send.
+    NOT_SENT = [EmailDeliveryJob::RefusedForNow, Net::SMTPServerBusy, Net::OpenTimeout, SocketError, OpenSSL::SSL::SSLError,
+                Errno::ECONNREFUSED, Errno::EHOSTUNREACH, Errno::ENETUNREACH].freeze
 
     class MailServerUnavailable < StandardError; end
     class OutcomeUnknown < StandardError; end
@@ -46,7 +47,7 @@ module Letters
     # Committed before the email goes, so that a run long after a lost answer knows an attempt was made.
     def mark_attempt
       locked do |letter|
-        next presumed_sent(letter) if letter.attempted_at&.before?(KEY_LIFE.before(@now))
+        next outcome_unknown(letter) if letter.attempted_at&.before?(KEY_LIFE.before(@now))
 
         letter.update!(attempted_at: @now) unless letter.attempted_at
         letter
@@ -74,11 +75,12 @@ module Letters
       LetterTally.record(@kind) unless @kind == "confirmation"
     end
 
-    # Never twice: rather than risk a second email, the attempt counts as sent, and the owner hears of it.
-    def presumed_sent(letter)
+    # Never twice: rather than risk a second email, the letter is held, apart from the runs, until the owner sends it
+    # again or Maintenance::RetentionJob deletes it. A reminder or a confirmation counts as sent.
+    def outcome_unknown(letter)
       Rails.error.report(OutcomeUnknown.new("letter #{@kind} attempted at #{letter.attempted_at.iso8601}"),
                          context: { letter_id: letter.id })
-      done(letter)
+      @kind == "arrival" ? letter.update!(held_at: @now) : done(letter)
       nil
     end
 
