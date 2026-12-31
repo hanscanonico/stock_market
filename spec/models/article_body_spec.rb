@@ -73,19 +73,42 @@ RSpec.describe ArticleBody do
     end
   end
 
-  context "with columns of words, of figures and of both" do
-    let(:html) do
-      rows = [["MACD", "Trend", "12 and 26 days", "Fails in a range", "about 14.5 points"],
-              ["RSI", "Speed", "14 days", "Stays above 70 in a strong trend", "—"]]
-      cells = rows.map { |name, *others| "<tr><th>#{name}</th>#{others.map { "<td>#{it}</td>" }.join}</tr>" }.join
-      table = %(<div class="article-table-wrap"><table><tbody>#{cells}</tbody></table></div>)
-      %(#{table}<figure class="article-data">#{table}</figure>)
+  context "with tables of words and of figures" do
+    subject(:words) { Nokogiri::HTML5.fragment(described_class.new(html).to_html).css(".article-cell-words").map(&:text) }
+
+    let(:html) { table("Indicator", rows) }
+    let(:rows) do
+      [["MACD", "Trend", "about 14.5 points", "at most 2 days", "Fails in a range"],
+       ["RSI", "Speed", "about 3.25 points", "over the 3 months", "Stays above 70 in a trend"]]
     end
 
-    it "marks whole columns of words, except in the tables made of live data" do
-      words = Nokogiri::HTML5.fragment(body.to_html).css(".article-cell-words")
+    def table(corner, rows)
+      body = rows.map { |name, *cells| "<tr><th>#{name}</th>#{cells.map { "<td>#{it}</td>" }.join}</tr>" }.join
+      %(<div class="article-table-wrap"><table><thead><tr><th>#{corner}</th></tr></thead><tbody>#{body}</tbody></table></div>)
+    end
 
-      expect(words.map(&:text)).to eq(["Trend", "Fails in a range", "Speed", "Stays above 70 in a strong trend"])
+    it "marks the columns of words, and none of the figures that come with a unit" do
+      expect(words).to eq(["Trend", "Fails in a range", "Speed", "Stays above 70 in a trend"])
+    end
+
+    context "with things compared side by side" do
+      let(:html) { table("", [["Range", "80 / 20", "0 to 100"], ["Uses highs", "Yes", "No"]]) }
+
+      it "marks every cell, so that neighbours look alike" do
+        expect(words).to eq(["80 / 20", "0 to 100", "Yes", "No"])
+      end
+    end
+
+    context "with nothing but figures side by side" do
+      let(:html) { table("", [["Price", "$347.73", "$372.22"], ["Share", "60%", "65%"]]) }
+
+      it("marks none") { expect(words).to be_empty }
+    end
+
+    context "with a table made of live data" do
+      let(:html) { %(<figure class="article-data">#{table('Indicator', rows)}</figure>) }
+
+      it("marks none") { expect(words).to be_empty }
     end
   end
 

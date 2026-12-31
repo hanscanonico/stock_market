@@ -78,16 +78,25 @@ class ArticleBody
     end
   end
 
-  # By whole columns, so that none mixes the font of the text and that of the figures.
+  # Never cell by cell: neighbours of the same kind would mix the font of the text and that of the figures.
   def set_words_apart_from_figures
-    (@fragment.css(".article-table-wrap tbody") - @fragment.css(".article-data tbody")).each do |body|
-      columns = body.css("td").group_by { |cell| cell.xpath("count(preceding-sibling::*)") }.values
-      columns.select { |cells| words?(cells.map(&:text)) }.flatten.each { |cell| cell.add_class("article-cell-words") }
+    (@fragment.css(".article-table-wrap table") - @fragment.css(".article-data table")).each do |table|
+      cells = table.css("tbody td")
+      words = side_by_side?(table) ? cells_of_words(cells) : columns(cells).select { |column| words?(column) }.flatten
+      words.each { |cell| cell.add_class("article-cell-words") }
     end
   end
 
-  def words?(texts)
-    texts.none?(/\d/) || texts.sum { |text| text.scan(/\p{L}/).size } > MOST_LETTERS_BESIDE_A_FIGURE * texts.size
+  # Such a table names nothing in its corner: its columns are the things compared, all of one kind.
+  def side_by_side?(table) = table.at_css("thead tr > :first-child")&.text.blank?
+
+  def cells_of_words(cells) = cells.all? { |cell| figure?(cell) } ? [] : cells
+  def columns(cells) = cells.group_by { |cell| cell.xpath("count(preceding-sibling::*)") }.values
+  def figure?(cell) = cell.text.match?(/\d/)
+
+  def words?(column)
+    column.none? { |cell| figure?(cell) } ||
+      column.sum { |cell| cell.text.scan(/\p{L}/).size } > MOST_LETTERS_BESIDE_A_FIGURE * column.size
   end
 
   # The FAQ runs from h2#faq to the next h2: each h3 is a question, the elements up to the next h3 its answer.
