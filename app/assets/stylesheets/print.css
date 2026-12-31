@@ -4,8 +4,14 @@
   .site-body .site-footer .footer-inner,
   .site-body .site-main :is(.share-button, .back-link, .on-this-page, .contents-topics, .see-also) { display: none; }
 
+  .site-body .site-footer,
+  .site-body .site-footer .footer-copyright {
+    margin: 0;
+    padding: 0;
+  }
+
   .site-body :is(h1, h2, h3, h4) { break-after: avoid; }
-  .site-body :is(tr, figure, li, .article-callout) { break-inside: avoid; }
+  .site-body :is(tr, li, .small-chart, .strategy-bars, .article-callout) { break-inside: avoid; }
 
   .small-chart-legend > ::before { print-color-adjust: exact; }
 }
