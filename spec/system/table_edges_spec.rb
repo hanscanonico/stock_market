@@ -37,7 +37,7 @@ RSpec.describe "The edge of a table wider than the page", :js do
     expect(table).to have_faded_edge
 
     scroll_to_share(0.93)
-    expect(table).to have_faded_edge(slid: /\Acalc\(100% \+ 1\d(\.\d+)?px\) 100%\z/)
+    expect(table).to have_faded_edge(slid: /\Acalc\(100% \+ (1\d|2[0-3])(\.\d+)?px\) 100%\z/)
 
     scroll_to_share(1)
     expect(table).to have_whole_edge

@@ -73,6 +73,45 @@ RSpec.describe ArticleBody do
     end
   end
 
+  context "with tables of words and of figures" do
+    subject(:words) { Nokogiri::HTML5.fragment(described_class.new(html).to_html).css(".article-cell-words").map(&:text) }
+
+    let(:html) { table("Indicator", rows) }
+    let(:rows) do
+      [["MACD", "Trend", "about 14.5 points", "at most 2 days", "Fails in a range"],
+       ["RSI", "Speed", "about 3.25 points", "over the 3 months", "Stays above 70 in a trend"]]
+    end
+
+    def table(corner, rows)
+      body = rows.map { |name, *cells| "<tr><th>#{name}</th>#{cells.map { "<td>#{it}</td>" }.join}</tr>" }.join
+      %(<div class="article-table-wrap"><table><thead><tr><th>#{corner}</th></tr></thead><tbody>#{body}</tbody></table></div>)
+    end
+
+    it "marks the columns of words, and none of the figures that come with a unit" do
+      expect(words).to eq(["Trend", "Fails in a range", "Speed", "Stays above 70 in a trend"])
+    end
+
+    context "with things compared side by side" do
+      let(:html) { table("", [["Range", "80 / 20", "0 to 100"], ["Uses highs", "Yes", "No"]]) }
+
+      it "marks every cell, so that neighbours look alike" do
+        expect(words).to eq(["80 / 20", "0 to 100", "Yes", "No"])
+      end
+    end
+
+    context "with nothing but figures side by side" do
+      let(:html) { table("", [["Price", "$347.73", "$372.22"], ["Share", "60%", "65%"]]) }
+
+      it("marks none") { expect(words).to be_empty }
+    end
+
+    context "with a table made of live data" do
+      let(:html) { %(<figure class="article-data">#{table('Indicator', rows)}</figure>) }
+
+      it("marks none") { expect(words).to be_empty }
+    end
+  end
+
   it "wants a table of contents from three headings" do
     expect(body).to be_table_of_contents
     expect(described_class.new("<h2>One</h2><h2>Two</h2>")).not_to be_table_of_contents
