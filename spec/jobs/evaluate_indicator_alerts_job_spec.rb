@@ -51,6 +51,15 @@ RSpec.describe EvaluateIndicatorAlertsJob do
     end
   end
 
+  it "doesn't fire for a company whose takeover has closed" do
+    create_values(asset)
+    triggering_alert
+    takeover = AssetTakeover.new(symbol: asset.symbol, closed_on: Date.yesterday, cash_per_share: 80.to_d)
+    stub_const("AssetTakeover::REGISTRY", { asset.symbol => takeover })
+
+    expect { described_class.perform_now }.not_to have_enqueued_mail(IndicatorAlertMailer, :triggered)
+  end
+
   describe "an instrument without new prices, as in an outage" do
     let(:asset) { create(:stock, symbol: "AAPL") }
 

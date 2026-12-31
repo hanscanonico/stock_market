@@ -7,9 +7,9 @@ module Screeners
     WATCHLIST = "watchlist"
     CHOICES = ["all", WATCHLIST, *Asset::CATEGORIES].freeze
 
-    # recently_priced: a retired symbol's frozen bars would otherwise match the same screens forever.
+    # The last bars of a company bought out, or of a symbol whose prices stopped, would match the same screens forever.
     def self.for(category, user: nil)
-      scope = Asset.recently_priced.where(asset_values_count: 2..)
+      scope = Asset.still_quoted.recently_priced.where(asset_values_count: 2..)
       case category
       when "all"     then scope
       when WATCHLIST then scope.where(id: WatchlistItem.where(user: user).select(:asset_id))

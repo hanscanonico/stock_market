@@ -21,6 +21,17 @@ RSpec.describe Screeners::AssetScope do
     expect(described_class.for("all")).not_to include(retired)
   end
 
+  it "leaves out a company from the day its takeover closes", :aggregate_failures do
+    bought = asset_with_bars_until(Date.current)
+    takeover = ->(closed_on) { AssetTakeover.new(symbol: bought.symbol, closed_on: closed_on, cash_per_share: 50.to_d) }
+
+    stub_const("AssetTakeover::REGISTRY", { bought.symbol => takeover.call(Date.tomorrow) })
+    expect(described_class.for("all")).to include(bought)
+
+    stub_const("AssetTakeover::REGISTRY", { bought.symbol => takeover.call(Date.current) })
+    expect(described_class.for("all")).not_to include(bought)
+  end
+
   it "leaves out an asset with a single bar" do
     listed_today = create(:stock)
     create(:stock_value, asset: listed_today, date: Date.current)
