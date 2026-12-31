@@ -41,12 +41,23 @@ en:
       headline: "%{sessions} sessions after %{newer_start}, %{newer_name} %{newer_move}. At the same point after %{older_start}, %{older_name} %{older_move}."
       headline_top: "Over the last %{sessions} sessions, up to %{date}, %{name} %{newer_move}. Over the %{sessions} sessions up to its top of %{top}, it %{older_move}."
       legs:
-        rise_first: "The older line kept rising for %{count} more sessions, without falling 20%%: on %{date}, it stood at %{change} from its start."
+        high: "its high"
+        high_since: "its highest close since session %{session}"
+        rise_first:
+          one: "The older line kept rising for one more session: on %{date}, it stood at %{change} from its start."
+          other: "The older line kept rising for %{more} more sessions, without falling 20%%: on %{date}, it stood at %{change} from its start."
+        rise_first_below:
+          one: "The older line went higher the next session: on %{date}, it stood at %{change} from its start."
+          other: "The older line went higher over the next %{more} sessions, without falling 20%%: on %{date}, it stood at %{change} from its start."
         rise_later: "It then made up that fall and went higher: at its highest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
-        fall_first: "Next, the older line fell %{drop} from its high: at its lowest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
-        fall_later: "It then fell %{drop} from its high: at its lowest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
-        fall_open_first: "Next, the older line fell, and had not made up the fall where it stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below its high, at %{change} from its start."
-        fall_open_later: "It then fell, and had not made up the fall where it stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below its high, at %{change} from its start."
+        fall_first: "Next, the older line fell %{drop} from %{high}: at its lowest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
+        fall_later: "It then fell %{drop} from %{high}: at its lowest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
+        fall_open_first: "Next, the older line fell, and had not made up the fall where it stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below %{high}, at %{change} from its start."
+        fall_open_later: "It then fell, and had not made up the fall where it stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below %{high}, at %{change} from its start."
+        deepest: "Among other rises and falls, its deepest fall took the older line %{drop} below %{high}: at its lowest, on %{date}, %{sessions} sessions after its start, it stood at %{change} from its start."
+        deepest_open: "Among other rises and falls, its deepest fall had not been made up where the older line stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below %{high}, at %{change} from its start."
+        last_open: "Its last fall had not been made up where it stops: at its lowest, on %{date}, %{sessions} sessions after its start, it was %{drop} below %{high}, at %{change} from its start."
+        end: "Where it stops, on %{date}, %{sessions} sessions after its start, the older line stood at %{change} from its start."
     moves:
       at:
         up: "was up %{change}"
@@ -66,6 +77,7 @@ en:
       session: "Session"
       peak: "%{count}, the peak of %{date}"
       low: "%{count}, the low of %{date}"
+      end: "%{count}, where the line stops"
     likeness:
       title: "How alike are the two lines?"
       value: "Over their %{sessions} sessions side by side, the two lines have a likeness of %{likeness}. At 1.00 they would have the same shape, at 0 no likeness at all, and below 0 they go opposite ways."

@@ -37,7 +37,35 @@ RSpec.describe ThenAndNow::Pair do
     expect(shown.legs.map { [it.session, it.kind, it.newer] }).to eq([[3, :peak, nil], [5, :low, nil]])
     expect(shown.legs.first.older).to be_within(1e-9).of(50)
     expect(shown.legs.last.drop).to be_within(1e-9).of(40)
-    expect(shown.rows.last(2)).to eq(shown.legs)
+    expect(shown.rows.last(3)).to eq([*shown.legs, shown.end_row])
+    expect(shown.end_row).to have_attributes(session: 6, kind: :end)
+  end
+
+  it "keeps only the deepest fall and the last one not made up, past three legs, and still ends where the line stops",
+     :aggregate_failures do
+    shown = pair([100.0, 101, 102], [100.0, 101, 102, 70, 110, 80, 120, 90, 130, 95, 100])
+
+    expect(shown).to be_shortened
+    expect(shown.legs.map { [it.session, it.kind, it.made_up] }).to eq([[3, :low, true], [9, :low, false]])
+    expect(shown.rows.filter_map(&:kind)).to eq(%i[low low end])
+  end
+
+  it "tells all the legs up to three" do
+    expect(pair([100.0, 101, 102], [100.0, 101, 102, 70, 110, 80, 100]).legs.map(&:kind)).to eq(%i[low peak low])
+  end
+
+  context "when the line was below an earlier, higher close where a leg starts" do
+    it "says", :aggregate_failures do
+      below = pair([100.0, 101, 102], [100.0, 150, 120, 140, 100, 110])
+      above = pair([100.0, 101, 102], [100.0, 110, 120, 140, 100, 110])
+
+      expect(below.legs.map { [it.kind, it.below_top] }).to eq([[:peak, true], [:low, true]])
+      expect(above.legs.map { [it.kind, it.below_top] }).to eq([[:peak, false], [:low, false]])
+    end
+  end
+
+  it "tells no rise that would read as 0%" do
+    expect(legs([100.0, 101, 102, 102.4, 101])).to eq([])
   end
 
   it "tells a deep fall before a higher peak first, then the higher peak" do

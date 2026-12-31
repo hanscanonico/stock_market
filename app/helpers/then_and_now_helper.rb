@@ -35,13 +35,12 @@ module ThenAndNowHelper
 
   # What the older line did after the session the newer one has reached.
   def then_and_now_after(pair)
-    texts = pair.legs.each_with_index.map do |leg, index|
-      kind = { peak: "rise", low: leg.made_up ? "fall" : "fall_open" }.fetch(leg.kind)
-      t("then_and_now.pair.legs.#{kind}_#{index.zero? ? 'first' : 'later'}",
-        count: sessions_count(leg.session - pair.compared), sessions: sessions_count(leg.session),
-        date: sessions_day(leg.date), change: article_percent(leg.older, precision: 0),
-        drop: leg.drop && article_percent(leg.drop, signed: false, precision: 0))
+    legs = pair.legs
+    texts = legs.each_with_index.map do |leg, index|
+      key = pair.shortened? ? then_and_now_kept_leg(leg, legs) : then_and_now_leg(leg, index)
+      t("then_and_now.pair.legs.#{key}", **then_and_now_leg_values(pair, leg))
     end
+    texts << t("then_and_now.pair.legs.end", **then_and_now_leg_values(pair, pair.end_row)) if pair.end_row
     safe_join(texts, " ")
   end
 
@@ -122,6 +121,33 @@ module ThenAndNowHelper
   end
 
   private
+
+  def then_and_now_leg(leg, index)
+    return "rise_#{leg.below_top ? 'first_below' : 'first'}" if leg.kind == :peak && index.zero?
+    return "rise_later" if leg.kind == :peak
+
+    "#{leg.made_up ? 'fall' : 'fall_open'}_#{index.zero? ? 'first' : 'later'}"
+  end
+
+  # Past the legs told in full, the deepest fall and the last one not made up.
+  def then_and_now_kept_leg(leg, legs)
+    deepest = legs.max_by(&:drop)
+    return leg.made_up ? "deepest" : "deepest_open" if leg == deepest
+
+    "last_open"
+  end
+
+  def then_and_now_leg_values(pair, leg)
+    high = if leg.below_top
+             t("then_and_now.pair.legs.high_since", session: sessions_count(pair.compared))
+           else
+             t("then_and_now.pair.legs.high")
+           end
+    { count: leg.session - pair.compared, more: sessions_count(leg.session - pair.compared),
+      sessions: sessions_count(leg.session), date: sessions_day(leg.date), high: high,
+      change: article_percent(leg.older, precision: 0),
+      drop: leg.drop && article_percent(leg.drop, signed: false, precision: 0) }
+  end
 
   def then_and_now_top_headline(pair)
     t("then_and_now.pair.headline_top", sessions: sessions_count(pair.compared), date: sessions_day(pair.last_date),

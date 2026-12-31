@@ -41,12 +41,23 @@ fr:
       headline: "%{sessions} séances après %{newer_start}, %{newer_name} %{newer_move}. Au même stade après %{older_start}, %{older_name} %{older_move}."
       headline_top: "Sur les %{sessions} dernières séances, jusqu'au %{date}, %{name} %{newer_move}. Sur les %{sessions} séances qui ont mené à son sommet du %{top}, il %{older_move}."
       legs:
-        rise_first: "La courbe ancienne a encore monté pendant %{count} séances, sans chuter de 20 %% : le %{date}, elle était à %{change} de son départ."
+        high: "son sommet"
+        high_since: "sa plus haute clôture depuis la séance %{session}"
+        rise_first:
+          one: "La courbe ancienne a encore monté pendant une séance : le %{date}, elle était à %{change} de son départ."
+          other: "La courbe ancienne a encore monté pendant %{more} séances, sans chuter de 20 %% : le %{date}, elle était à %{change} de son départ."
+        rise_first_below:
+          one: "La courbe ancienne est remontée la séance suivante : le %{date}, elle était à %{change} de son départ."
+          other: "La courbe ancienne est remontée au cours des %{more} séances suivantes, sans chuter de 20 %% : le %{date}, elle était à %{change} de son départ."
         rise_later: "Elle a ensuite effacé cette chute et monté plus haut : à son plus haut, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
-        fall_first: "Ensuite, la courbe ancienne a chuté de %{drop} depuis son sommet : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
-        fall_later: "Elle a ensuite chuté de %{drop} depuis son sommet : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
-        fall_open_first: "Ensuite, la courbe ancienne a chuté, sans avoir effacé cette chute là où elle s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous son sommet, à %{change} de son départ."
-        fall_open_later: "Elle a ensuite chuté, sans avoir effacé cette chute là où elle s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous son sommet, à %{change} de son départ."
+        fall_first: "Ensuite, la courbe ancienne a chuté de %{drop} sous %{high} : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
+        fall_later: "Elle a ensuite chuté de %{drop} sous %{high} : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
+        fall_open_first: "Ensuite, la courbe ancienne a chuté, sans avoir effacé cette chute là où elle s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous %{high}, à %{change} de son départ."
+        fall_open_later: "Elle a ensuite chuté, sans avoir effacé cette chute là où elle s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous %{high}, à %{change} de son départ."
+        deepest: "Parmi d'autres hausses et chutes, sa plus forte chute a mené la courbe ancienne %{drop} sous %{high} : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était à %{change} de son départ."
+        deepest_open: "Parmi d'autres hausses et chutes, sa plus forte chute n'était pas effacée là où la courbe ancienne s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous %{high}, à %{change} de son départ."
+        last_open: "Sa dernière chute n'était pas effacée là où elle s'arrête : à son plus bas, le %{date}, %{sessions} séances après son départ, elle était %{drop} sous %{high}, à %{change} de son départ."
+        end: "Là où elle s'arrête, le %{date}, %{sessions} séances après son départ, la courbe ancienne était à %{change} de son départ."
     moves:
       at:
         up: "était en hausse de %{change}"
@@ -66,6 +77,7 @@ fr:
       session: "Séance"
       peak: "%{count}, le sommet du %{date}"
       low: "%{count}, le plus bas du %{date}"
+      end: "%{count}, là où la courbe s'arrête"
     likeness:
       title: "À quel point les deux courbes se ressemblent-elles ?"
       value: "Sur leurs %{sessions} séances côte à côte, les deux courbes ont une ressemblance de %{likeness}. À 1,00, elles auraient la même forme ; à 0, aucune ressemblance ; sous 0, elles vont en sens inverse."

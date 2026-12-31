@@ -15,9 +15,11 @@ often any other month looked as alike, what came next, and that likeness says no
   percent, with an axis that counts sessions. The older line goes on, dashed and paler, for as long again as the
   newer one has run (at least 750 sessions), and never past the last close: there is no line into the future.
 - **What the older line did next is told in order**: each rise to a new high, and the low of each deep fall before
-  it made up the loss, at most three legs. A fall is deep from 20% below the highest close since the session reached,
+  it made up the loss. Past three legs, only the deepest fall and the last one not made up, said to be among others;
+  the text always ends where the line stops. A fall is deep from 20% below the highest close since the session reached,
   as on the bear markets page; counting from older highs would call a line already far down "falling" at once.
-  "Kept rising" is said only when no deep fall came first, and a fall not made up where the line stops says so. The
+  "Kept rising" is said only when no deep fall came first and the line was at its highest so far ("went higher"
+  otherwise); a fall from below an earlier top names its high as the highest close since the session reached. The
   table shows the same sessions.
 - **Four ready pairs** (`ThenAndNow::ReadyPair::ALL`) have their own address, words and share picture; only they and
   the index go in the sitemap. They are cached until the next sync and worked out by `MarketStatisticsPrewarmJob`.
