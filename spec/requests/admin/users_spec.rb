@@ -24,6 +24,18 @@ RSpec.describe "Admin::Users" do
       expect(row.at_css("select[name='user[role]'] option[selected]").text).to eq(I18n.t("admin.users.roles.admin"))
       expect(row.css("select[selected]")).to be_empty
     end
+
+    it "shows the day of each user's last visit, and a dash until there is one" do
+      target.update!(last_visited_on: Date.new(2026, 12, 30))
+      newcomer = create(:user)
+
+      get admin_users_path
+
+      last_visits = [target, newcomer].map do |user|
+        response.parsed_body.at_css("#user_row_#{user.id} td:nth-last-child(2)").text
+      end
+      expect(last_visits).to eq(["30/12/2026", "–"])
+    end
   end
 
   describe "PATCH /admin/users/:id" do
