@@ -3,14 +3,14 @@
 require "rails_helper"
 
 RSpec.describe "A link inside a sentence", :js do
-  # Neither a line, nor a weight, nor a background. The mark of a footnote is a known sign.
+  # The mark of a footnote is a known sign.
   let(:told_by_colour_alone) do
     <<~JS
       [...document.querySelectorAll("main a, .site-pitch a")].filter((link) => {
         const beside = [...link.parentElement.childNodes].filter((node) => node.nodeType === Node.TEXT_NODE && node.data.trim())
         const [own, around] = [link, link.parentElement].map((element) => getComputedStyle(element))
         return link.checkVisibility() && link.textContent !== "*" && beside.length > 0 && !own.textDecorationLine.includes("underline") &&
-          own.fontWeight === around.fontWeight && own.backgroundColor === around.backgroundColor
+          own.fontWeight === around.fontWeight && own.backgroundColor === "rgba(0, 0, 0, 0)"
       }).map((link) => link.textContent)
     JS
   end
