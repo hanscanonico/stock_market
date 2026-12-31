@@ -30,6 +30,16 @@ RSpec.describe Articles::LumpSumsService do
     expect(result.median_lead).to eq(0)
   end
 
+  it "gives the median lead of the starts of each whole year", :aggregate_failures do
+    # Each start of 2019 is worth twice its price at the end of its parts. December 2018 and January 2020 stand alone.
+    seed([100, *([100] * 12), *([200] * 14)], from: Date.new(2018, 12, 1))
+    leads = (1..12).map { |parts| (100 * 2.0) - ((((13 - parts) * 200) + ((parts - 1) * 100)) / 12.0) }
+
+    expect(result.years.keys).to eq([2019])
+    expect(result.years[2019]).to be_within(0.001).of(leads.sort[5, 2].sum / 2)
+    expect(result.chart.values).to eq(2019 => [result.years[2019]])
+  end
+
   it "counts a flat index as a tie, whatever the rounding of its price" do
     seed([2.75] * 13)
 

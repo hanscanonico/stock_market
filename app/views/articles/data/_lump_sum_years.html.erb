@@ -1,0 +1,6 @@
+<figure class="article-data">
+  <%= render "shared/column_chart", chart: result.chart, **article_lump_sum_chart_words(result) %>
+  <figcaption class="article-data-caption">
+    <%= t("articles.data.lump_sum_years.caption_html", name: link_to_instrument(result.series.symbol, result.series.name)) %>
+  </figcaption>
+</figure>

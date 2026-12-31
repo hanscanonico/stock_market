@@ -37,6 +37,11 @@ module ArticleDataHelper
     article_data_block("lump_sums", indexes.presence)
   end
 
+  def article_lump_sum_years(symbol)
+    result = Articles::LumpSumsService.call(symbol: symbol)
+    article_data_block("lump_sum_years", result) if result&.chart
+  end
+
   # Each decade with the years it covers, since the first and the last one are not whole.
   def article_lump_sum_decades(indexes)
     first, last = indexes.flat_map { |index| [index.first_start.year, index.last_start.year] }.minmax
