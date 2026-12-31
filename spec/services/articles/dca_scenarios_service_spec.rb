@@ -36,14 +36,26 @@ RSpec.describe Articles::DcaScenariosService do
       expect(plan.chart.values).to eq(plan.years)
     end
 
-    it "leaves the purchase of January 1 out of the year before, whose last close pays for it", :aggregate_failures do
-      travel_to(Date.new(2023, 12, 29))
-      stock = create(:stock, symbol: "WEEK")
-      seed_asset_values(stock, (Date.new(2023, 1, 2)..Date.new(2023, 12, 29)).select(&:on_weekday?)) { { close: 10 } }
-      travel_to(Date.new(2024, 1, 2))
-      plan = described_class.call(symbol: "WEEK", amount: 100, start_dates: ["2023-02-01"]).rows.first
+    context "with a last close in the year before" do
+      before do
+        travel_to(Date.new(2023, 12, 29))
+        seed_asset_values(create(:stock, symbol: "WEEK"), (Date.new(2023, 1, 2)..Date.current).select(&:on_weekday?)) { { close: 10 } }
+      end
 
-      expect(plan.years).to eq(2023 => [1_100, 1_100], 2024 => [plan.value, 1_200])
+      def years_on(day, start: "2023-02-01")
+        travel_to(day)
+        described_class.call(symbol: "WEEK", amount: 100, start_dates: [start]).rows.first.years
+      end
+
+      it "gives the new year its own purchases, and no place before the first", :aggregate_failures do
+        expect(years_on(Date.new(2024, 1, 1))).to eq(2023 => [1_100, 1_100])
+        expect(years_on(Date.new(2024, 1, 2))).to eq(2023 => [1_100, 1_100], 2024 => [1_200, 1_200])
+        expect(years_on(Date.new(2024, 1, 2), start: "2023-02-15")).to eq(2023 => [1_100, 1_100])
+      end
+
+      it "keeps the purchase of December 31 in its year" do
+        expect(years_on(Date.new(2024, 1, 2), start: "2023-10-31")).to eq(2023 => [300, 300])
+      end
     end
 
     it "counts no purchase still to come" do

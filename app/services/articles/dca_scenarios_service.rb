@@ -51,10 +51,10 @@ module Articles
 
     def row(asset, bars, start)
       result = simulate(asset, bars, start, through: Date.current)
-      today = { Date.current.year => result.values_at(:final_value, :total_invested) }
+      new_year = bars.last.date.end_of_year + 1
       Row.new(start_date: start, investments: result[:investment_count], invested: result[:total_invested],
               value: result[:final_value], gain_percent: result[:gain_loss_percent],
-              years: years(asset, bars, start).merge(today))
+              years: years(result, new_year: new_year) { simulate(asset, bars, start, through: new_year) })
     end
 
     def simulate(asset, bars, start, through:)
@@ -62,12 +62,20 @@ module Articles
                                                     bars: bars)
     end
 
-    # Through the year of the last close: a purchase of January 1 is not part of the year before.
-    def years(asset, bars, start)
-      chart = simulate(asset, bars, start, through: [bars.last.date.end_of_year, Date.current].min)[:chart_data]
-      lines = chart[:datasets].to_h { it.values_at(:key, :data) }
+    # Purchases made since +new_year+, the one after the last close, are not part of the year before.
+    def years(result, new_year:)
+      return year_ends(result) if Date.current <= new_year
+
+      before = yield
+      return year_ends(before) if before[:total_invested] == result[:total_invested]
+
+      year_ends(before).merge(Date.current.year => result.values_at(:final_value, :total_invested))
+    end
+
+    def year_ends(result)
+      lines = result[:chart_data][:datasets].to_h { it.values_at(:key, :data) }
       paid, value = lines.values_at(:cumulative_invested, :portfolio_value)
-      chart[:labels].zip(value, paid).to_h { |day, *amounts| [day[0, 4].to_i, amounts] }
+      result[:chart_data][:labels].zip(value, paid).to_h { |day, *amounts| [day[0, 4].to_i, amounts] }
     end
   end
 end
