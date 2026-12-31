@@ -145,7 +145,7 @@
   <% end %>
 
   <% if @show.peers.any? %>
-    <%= render "assets/peers", asset: @show.asset, peers: @show.peers %>
+    <%= render "assets/peers", asset: @show.asset, peers: @show.peers, prices: @show.peer_prices %>
   <% elsif @show.related_instruments.any? %>
     <section class="asset-related" aria-labelledby="asset-related-title">
       <h2 id="asset-related-title"><%= t("assets.show.related.title") %></h2>

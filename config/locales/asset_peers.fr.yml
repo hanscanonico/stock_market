@@ -4,6 +4,10 @@ fr:
     title_without_ticker: "Ce qui évolue de la même façon"
     this_one: "celui-ci"
     range: "%{lowest} à %{highest}"
+    table:
+      name: "Nom"
+      correlation: "Corrélation"
+      session: "Dernière séance"
     period:
       year: "Sur un an"
       less: "Sur un an, ou depuis la cotation du plus récent des deux"
