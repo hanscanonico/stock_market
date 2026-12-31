@@ -11,7 +11,7 @@
       <% outcomes.each do |outcome| %>
         <tr>
           <th scope="row"><%= famous_pattern_link(outcome) %></th>
-          <%= render "extra", outcome: outcome, era: outcome.before, years: t("famous_patterns.columns.years_to", year: outcome.year) %>
+          <%= render "extra", outcome: outcome, era: outcome.before, years: t("famous_patterns.columns.years_before", year: outcome.pattern.first_year_since) %>
           <%= render "extra", outcome: outcome, era: outcome.since, years: t("famous_patterns.columns.years_since", year: outcome.pattern.first_year_since) %>
           <td><%= famous_pattern_left(outcome) %> <span class="period-table-note font-sans"><%= famous_pattern_verdict_note(outcome) %></span></td>
           <td><span class="font-sans whitespace-normal"><%= famous_pattern_chance(outcome) %></span></td>

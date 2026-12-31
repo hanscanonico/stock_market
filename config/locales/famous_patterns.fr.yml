@@ -117,11 +117,11 @@ fr:
       before: "Écart avant"
       since: "Écart depuis"
       left: "Ce qui reste"
-      chance: "Plus que le hasard ?"
+      chance: "Plus que le hasard"
       right_before: "Bonnes réponses avant"
       right_since: "Bonnes réponses depuis"
       rises_since: "En disant toujours « hausse », depuis"
-      years_to: "jusqu'en %{year}"
+      years_before: "avant %{year}"
       years_since: "depuis %{year}"
     fading:
       title: "Pourquoi une règle peut s'effacer"

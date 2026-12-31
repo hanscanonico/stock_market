@@ -2,7 +2,7 @@
   <table class="period-table period-table-compact period-table-wrapping">
     <thead>
       <tr>
-        <th scope="col"><%= t("famous_patterns.columns.pattern") %></th>
+        <td></td>
         <% outcomes.each do |outcome| %>
           <th scope="col"><%= famous_pattern_link(outcome) %></th>
         <% end %>
@@ -19,7 +19,7 @@
         <td><%= t("famous_patterns.yearly.right", right: outcome.since.rises, total: outcome.since.total) %></td>
       <% end %>
       <%= render layout: "yearly_row", locals: { column: "before", outcomes: outcomes } do |outcome| %>
-        <%= render "extra", outcome: outcome, era: outcome.before, years: t("famous_patterns.columns.years_to", year: outcome.year) %>
+        <%= render "extra", outcome: outcome, era: outcome.before, years: t("famous_patterns.columns.years_before", year: outcome.pattern.first_year_since) %>
       <% end %>
       <%= render layout: "yearly_row", locals: { column: "since", outcomes: outcomes } do |outcome| %>
         <%= render "extra", outcome: outcome, era: outcome.since, years: t("famous_patterns.columns.years_since", year: outcome.pattern.first_year_since) %>
