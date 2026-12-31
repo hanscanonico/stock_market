@@ -134,6 +134,17 @@ RSpec.describe "Arena::Backtests" do
         expect(response.parsed_body.css("h1, form")).to be_empty
       end
 
+      it "says how it sells once a limit replaces the exit of the example", :aggregate_failures do
+        buys = "Buys when its 50-day average is above its 200-day average. "
+
+        expect(ask("take_profit" => "20").last).to include("#{buys}Sells at the first close 20% or more above the price paid.")
+        expect(ask("trailing_stop" => "10").last).to include("#{buys}Sells at the first close 10% or more below its peak")
+      end
+
+      it "keeps the sentence of the example beside a limit that can't be tested" do
+        expect(ask("take_profit" => "a lot").last).to start_with("Owns stocks only while their 50-day average")
+      end
+
       it "has no result for other limits or holdings" do
         [{ "stop_loss" => "10" }, { "top_n" => "9" }, { "rank_by" => "weakest" }].each do |change|
           expect(ask(change)).to match(["Golden cross", end_with("200-day average. No result yet: run the test to see it.")]), change.to_s

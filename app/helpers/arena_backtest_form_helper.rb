@@ -17,6 +17,7 @@ module ArenaBacktestFormHelper
   # What the example in the form does with what it trades there.
   def arena_form_rule(form)
     return form.classic&.idea unless form.template
+    return arena_rulebook_sentences(form.rulebook).map { "#{it}." }.join(" ") if arena_exit_replaced?(form)
     return form.template.pitch if form.own_list?
 
     asset = form.chosen_assets.first if form.rulebook.symbols.one?
@@ -42,5 +43,12 @@ module ArenaBacktestFormHelper
     { controller: "form-preview", action: "change->form-preview#refresh",
       form_preview_url_value: new_arena_backtest_path,
       form_preview_left_out_value: %w[authenticity_token starts_on ends_on horizon frictionless] }
+  end
+
+  private
+
+  # A profit target or a trailing stop takes the place of the default exit: the example's own sentence would be false.
+  def arena_exit_replaced?(form)
+    form.template.rulebook.sells_by_default? && !form.rulebook.sells_by_default? && form.rulebook.valid?
   end
 end
