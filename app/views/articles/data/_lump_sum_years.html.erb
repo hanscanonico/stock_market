@@ -1,6 +1,12 @@
 <figure class="article-data">
   <%= render "shared/column_chart", chart: result.chart, **article_lump_sum_chart_words(result) %>
+  <details class="asset-more">
+    <summary><%= t("articles.data.lump_sum_years.list") %></summary>
+    <%= render "articles/data/years", rows: result.years %>
+  </details>
   <figcaption class="article-data-caption">
-    <%= t("articles.data.lump_sum_years.caption_html", name: link_to_instrument(result.series.symbol, result.series.name)) %>
+    <%= t("articles.data.lump_sum_years.caption_html",
+          name: link_to_instrument(result.series.symbol, result.series.name),
+          from: result.years.first.year, to: result.years.last.year) %>
   </figcaption>
 </figure>

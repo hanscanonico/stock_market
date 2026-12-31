@@ -100,9 +100,10 @@ fr:
         caption_html: "%{name} : %{amount} par an de %{from} à %{to}, à la dernière clôture de %{to}."
         costs: "Le S&P 500 compte ses dividendes, pas le CAC 40. Les parts mensuelles sont achetées à la première séance de chaque mois. Les frais et les impôts ne sont pas comptés."
       lump_sum_years:
-        title: "Avance médiane de l'investissement en une fois, par année de départ"
-        label: "Avance médiane de l'investissement en une fois sur 12 parts mensuelles, par année de départ, %{name}, en pourcentage de la somme"
-        caption_html: "%{name}, en pourcentage de la somme. Chaque colonne est le résultat du milieu parmi les 12 mois de départ d'une année. Au-dessus de zéro, l'investissement en une fois était devant un mois après la dernière part. En dessous, c'étaient les 12 parts mensuelles. L'argent en attente ne rapporte rien. Les frais et les impôts ne sont pas comptés."
+        title: "Avance moyenne de l'investissement en une fois, par année de départ"
+        label: "Avance moyenne de l'investissement en une fois sur 12 parts mensuelles, par année de départ, %{name}, en pourcentage de la somme"
+        list: "Année par année"
+        caption_html: "%{name}, départs de %{from} à %{to}, en pourcentage de la somme. Chaque colonne est la moyenne des 12 mois de départ d'une année, un mois après la dernière part. Au-dessus de zéro, l'investissement en une fois était devant. En dessous, c'étaient les 12 parts mensuelles. L'argent en attente ne rapporte rien. Les frais et les impôts ne sont pas comptés."
       lump_sums:
         table: "Part des départs où l'investissement en une fois a battu 12 parts mensuelles"
         start: "Départs"

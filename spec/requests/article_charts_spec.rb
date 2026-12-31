@@ -77,13 +77,15 @@ RSpec.describe "Charts of the guides, year by year" do
   it "draws the lead of a lump sum in each whole year of starts, over zero or under", :aggregate_failures do
     article = Article.find("lump-sum-vs-dollar-cost-averaging")
     months = Array.new(37) { |i| Date.new(2021, 1, 1) >> i }
-    seed_asset_values(create(:index, symbol: "^SP500TR"), months) { |date, _i| { close: date.year == 2022 ? 200 : 100 } }
+    seed_asset_values(create(:index, symbol: "^SP500TR"), months) { |date, _i| { close: date.month == 6 && date.year == 2022 ? 50 : 100 } }
 
-    drawn = chart("/articles/lump-sum-vs-dollar-cost-averaging", "Median lead of the lump sum, by starting year")
-    expect(readings(drawn)).to eq(["2021 · +45.8%", "2022 · −22.9%"])
+    drawn = chart("/articles/lump-sum-vs-dollar-cost-averaging", "Average lead of the lump sum, by starting year")
+    expect(readings(drawn)).to eq(["2021 · −4.2%", "2022 · +4.2%"])
+    expect(drawn.parent.css("details li").map { it.text.squish }).to eq(["2022 +4.2%", "2021 −4.2%"])
+    expect(drawn.parent.at_css("figcaption.article-data-caption").text).to include("starts from 2021 to 2022")
     expect([drawn.at_css(".column-chart-above"), drawn.at_css(".column-chart-below")].map { it["d"].count("M") }).to eq([1, 1])
 
-    drawn = chart(article.path(:fr), "Avance médiane de l'investissement en une fois, par année de départ")
-    expect(readings(drawn).first).to eq("2021 · +45,8 %")
+    drawn = chart(article.path(:fr), "Avance moyenne de l'investissement en une fois, par année de départ")
+    expect(readings(drawn).first).to eq("2021 · −4,2 %")
   end
 end

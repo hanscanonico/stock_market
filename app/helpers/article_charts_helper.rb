@@ -19,8 +19,8 @@ module ArticleChartsHelper
   def article_lump_sum_chart_words(result)
     { title: t("articles.data.lump_sum_years.title"),
       label: t("articles.data.lump_sum_years.label", name: result.series.name),
-      rows: result.years.map { |year, lead| [year, article_percent(lead)] },
-      short_names: year_names(result.years.keys) }
+      rows: result.years.map { |row| [row.year, article_percent(row.change)] },
+      short_names: year_names(result.years.map(&:year)) }
   end
 
   def article_vix_chart_words(chart)

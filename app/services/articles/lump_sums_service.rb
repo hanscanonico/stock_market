@@ -11,9 +11,10 @@ module Articles
     Score = Data.define(:ahead, :total) do
       def share = 100.0 * ahead / total
     end
-    # +years+ are the median leads of the starts of each whole year.
+    # The average lead of the 12 starts of a year.
+    Year = Data.define(:year, :change, :ytd)
     Result = Data.define(:series, :first_start, :last_start, :overall, :decades, :median_lead, :years) do
-      def chart = (Charts::Columns.new(years.transform_values { [it] }) if years.any?)
+      def chart = (Charts::Columns.new(years.to_h { [it.year, [it.change]] }) if years.any?)
     end
 
     def initialize(symbol:)
@@ -47,7 +48,7 @@ module Articles
 
     def years(leads)
       leads.group_by { |date, _| date.year }.select { |_, starts| starts.size == 12 }
-           .transform_values { |starts| Median.of(starts.map(&:last)) }
+           .map { |year, starts| Year.new(year: year, change: starts.sum(&:last) / starts.size, ytd: false) }
     end
 
     def score(leads) = Score.new(ahead: leads.count(&:positive?), total: leads.size)
