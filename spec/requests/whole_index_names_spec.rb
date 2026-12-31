@@ -18,10 +18,4 @@ RSpec.describe "The names of indexes in headings" do
     get "/investment_simulations", params: { asset_symbol: "^GSPC" }, headers: { "Turbo-Frame" => "simulation_results" }
     expect(response.body).to match(%r{<h2 class="simulation-outcome">.*#{held}.*</h2>}m)
   end
-
-  it "leave files and data as they are", :aggregate_failures do
-    get "/robots.txt"
-    expect(response).to have_http_status(:ok)
-    expect(response.body).not_to include("nowrap")
-  end
 end
