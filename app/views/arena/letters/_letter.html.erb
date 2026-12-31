@@ -1,0 +1,16 @@
+<%# locals: (letter:) %>
+<article class="arena-panel mb-6" id="<%= letter.round.agent.slug %>">
+  <h2><%= link_to arena_model_name(letter.model), alpha_arena_agent_path(letter.round.agent.slug) %></h2>
+  <p><%= arena_letter_summary(letter) %></p>
+  <% if letter.status_published? %>
+    <figure class="arena-letter-words">
+      <figcaption class="text-sm text-muted mb-2"><%= t("arena.letters.own_words", model: arena_model_name(letter.model)) %></figcaption>
+      <% Arena::Letter::PASSAGES.each do |passage| %>
+        <p><span class="font-semibold"><%= t("arena.letters.passages.#{passage}") %></span> <%= letter.words(passage) %></p>
+      <% end %>
+    </figure>
+  <% else %>
+    <p class="text-sm text-muted"><%= arena_letter_missing(letter) %></p>
+  <% end %>
+  <p class="text-sm text-muted"><%= t("arena.letters.fake_money") %></p>
+</article>

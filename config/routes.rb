@@ -245,6 +245,8 @@ Rails.application.routes.draw do
     get "alpha-arena/stock-picks", to: "arena/stock_picks#show", as: :arena_stock_picks
     get "alpha-arena/results", to: "arena/results#index", as: :arena_results
     get "alpha-arena/results/:horizon/:ends_on", to: "arena/results#show", as: :arena_result
+    get "alpha-arena/letters/:month", to: "arena/letters#show", as: :arena_letters,
+                                      constraints: { month: /\d{4}-(?:0[1-9]|1[0-2])/ }
     get "alpha-arena/:slug", to: "arena#show", as: :alpha_arena_agent
     get "pricing",           to: "subscriptions#new", as: :new_subscription
     post "subscription",     to: "subscriptions#create", as: :subscription

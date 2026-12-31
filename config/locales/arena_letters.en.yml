@@ -1,0 +1,26 @@
+en:
+  arena:
+    letters:
+      back: "← This month's round"
+      eyebrow: "Alpha Arena, Claude's letters"
+      title: "Claude's letters for %{month}"
+      lead: "When a monthly round ends, the site sums up each Claude model's result. Then the model says in its own words why it bought its best and its worst purchase, and what it got wrong."
+      checked: "Every figure on this page is the site's: Claude writes none. A program refuses its words if they hold a number, speak of the future, give advice, compare it with the S&P 500, or name a company or a cause its reasons at the time never gave. Words refused twice are left out, and the page says they are missing."
+      link: "Read what each Claude model wrote about this round"
+      fake_money: "The money is fake, and one round proves nothing."
+      own_words: "%{model}, in its own words:"
+      passages:
+        reasons: "Why it bought them."
+        mistakes: "What it got wrong."
+      summary:
+        result: "%{agent} returned %{return} in %{month}, against %{sp500} for the S&P 500."
+        result_alone: "%{agent} returned %{return} in %{month}."
+        best: "Its best purchase was %{name}: %{result}."
+        worst: "Its worst was %{name}: %{result}."
+        without_best: "Without its best purchase, its return would have been %{return}."
+      missing:
+        failed: "The words of %{model} are missing this month."
+        pending: "The words of %{model} are not written yet."
+      seo:
+        title: "Claude's letters on its Alpha Arena results, %{month}"
+        description: "Each Claude model's monthly round in the Alpha Arena in %{month}: the site's figures, then why the model bought its best and worst purchase and what it got wrong, in its own words."

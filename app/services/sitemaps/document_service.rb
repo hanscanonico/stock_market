@@ -147,9 +147,10 @@ module Sitemaps
     end
 
     def add_arena_rounds(builder)
-      Arena::FinishedRound.closing_dates.each do |(horizon, ends_on), date|
-        add_localized_urls(builder, "/alpha-arena/results/#{horizon.dasherize}/#{ends_on.iso8601}",
-                           priority: "0.5", changefreq: "yearly", lastmod: date)
+      pages = Arena::FinishedRound.closing_dates.transform_keys { |(horizon, on)| "results/#{horizon.dasherize}/#{on}" }
+      letters = Arena::Letter.months.transform_keys { "letters/#{Arena::Letter.month_param(it)}" }
+      pages.merge(letters).transform_keys { "/alpha-arena/#{it}" }.each do |path, date|
+        add_localized_urls(builder, path, priority: "0.5", changefreq: "yearly", lastmod: date)
       end
     end
 

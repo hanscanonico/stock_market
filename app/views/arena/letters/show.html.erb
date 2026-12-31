@@ -1,0 +1,17 @@
+<% month = month_and_year(@page.ends_on) %>
+<% set_seo(title: t("arena.letters.seo.title", month: month), description: t("arena.letters.seo.description", month: month),
+           noindex: false, canonical: arena_letters_url(@page.month_param)) %>
+
+<div class="container mt-6">
+  <%= link_to t("arena.letters.back"), arena_result_path("month", @page.ends_on.iso8601), class: "back-link" %>
+  <header class="arena-header mb-6">
+    <span class="eyebrow"><%= t("arena.letters.eyebrow") %></span>
+    <h1><%= t("arena.letters.title", month: month) %></h1>
+    <p class="page-lead"><%= t("arena.letters.lead") %></p>
+    <p class="text-muted text-sm"><%= t("arena.letters.checked") %></p>
+  </header>
+
+  <% @page.letters.each do |letter| %>
+    <%= render "arena/letters/letter", letter: letter %>
+  <% end %>
+</div>
