@@ -29,6 +29,8 @@ module JanuaryEffects
     end
 
     def january = averages.fetch(1)
+    def months_chart = Charts::Columns.new(averages.transform_values { [it.gap] })
+    def years_chart = (Charts::Columns.new(result.januaries.to_h { [it.first_day.year, [it.gap]] }) if years.many?)
 
     def best_month = averages.max_by { |_, average| average.gap }
     def worst_month = averages.min_by { |_, average| average.gap }

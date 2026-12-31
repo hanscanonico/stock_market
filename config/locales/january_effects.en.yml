@@ -14,6 +14,9 @@ en:
     months: "Average change in each month"
     months_note: "Up to the end of %{month}. Under each gap: the share of years when small companies did better."
     years: "Every January, newest first"
+    charts:
+      months: "Small companies' average lead over large ones, in points"
+      years: "Small companies' lead over large ones each January, in points"
     columns:
       month: "Month"
       year: "January"
