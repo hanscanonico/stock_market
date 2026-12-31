@@ -1,0 +1,65 @@
+fr:
+  wall_street_forecasts:
+    nav: "Prévisions de Wall Street pour le S&P 500"
+    seo:
+      title: "Prévisions de Wall Street pour le S&P 500 face à la réalité"
+      description: "Les objectifs de fin d'année des grandes banques pour le S&P 500 depuis 2016, ce qu'a fait l'indice et une année ordinaire, puis l'écart avec l'objectif de chaque banque pour 2027."
+    llms_txt:
+      title: "Les prévisions de Wall Street pour le S&P 500, face à ce qu'a fait l'indice"
+      description: "L'objectif moyen de fin d'année des stratèges de Wall Street pour chaque année depuis 2016, avec sa source, la variation du S&P 500 cette année-là, et une année ordinaire comme estimation simple. L'objectif de chaque banque pour 2027, et l'écart de l'indice avec lui."
+    title: "Les prévisions de Wall Street pour le S&P 500 : ce que les banques annonçaient, et ce qui s'est passé"
+    intro: "Chaque mois de décembre, les grandes banques disent où finira le S&P 500 l'année suivante. Voici ce qu'elles annonçaient, ce qu'a fait l'indice, et ce qu'aurait donné le simple pari d'une année ordinaire."
+    record:
+      similar_html: "Sur les %{total} années complètes ci-dessous, le chiffre des banques s'est écarté de la variation du S&P 500 de <strong>%{miss} points de pourcentage</strong> en moyenne : à peu près autant que le simple pari d'une année ordinaire, qui s'en écartait de %{usual_miss}."
+      further_html: "Sur les %{total} années complètes ci-dessous, le chiffre des banques s'est écarté de la variation du S&P 500 de <strong>%{miss} points de pourcentage</strong> en moyenne, davantage que le simple pari d'une année ordinaire, qui s'en écartait de %{usual_miss}."
+      closer_html: "Sur les %{total} années complètes ci-dessous, le chiffre des banques s'est écarté de la variation du S&P 500 de <strong>%{miss} points de pourcentage</strong> en moyenne, moins que le simple pari d'une année ordinaire, qui s'en écartait de %{usual_miss}."
+    rises: "Leur chiffre annonçait une hausse %{said} années sur %{total}. Le S&P 500 a monté %{rises} fois."
+    usual_year: "Une année ordinaire"
+    closer: "plus proche"
+    so_far: "au %{date}"
+    years_table: "Ce qu'annonçaient les banques, et ce qu'a fait le S&P 500"
+    columns:
+      year: "Année"
+      said: "Les banques annonçaient"
+      change: "Le S&P 500 a fait"
+      usual: "Une année ordinaire"
+    outlook:
+      title: "Les prévisions pour %{year}"
+      lead_html: "Les objectifs de fin d'année donnés par %{count} banques dans leurs perspectives pour %{year}. Source : %{source}."
+      start:
+        year_end: "Leur moyenne, %{level}, est à %{change} de la dernière clôture de %{year}."
+        close: "Leur moyenne, %{level}, est à %{change} de la clôture du %{date}, la plus récente de %{year}."
+      table: "L'objectif de chaque banque pour %{year}, et l'écart du S&P 500 avec lui"
+      columns:
+        bank: "Banque"
+        target: "Objectif"
+        said: "Sur l'année"
+        gap: "Écart actuel"
+      lowered: "abaissé à %{level}, selon %{source}"
+      raised: "relevé à %{level}, selon %{source}"
+      not_a_forecast: "un repère, pas une prévision"
+      average: "Moyenne des %{count}"
+      passed: "dépassé"
+      below_all: "Le S&P 500 est sous les %{total} objectifs, %{as_of}."
+      above: "Le S&P 500 atteint ou dépasse %{count} des %{total} objectifs, %{as_of}."
+    sources:
+      title: "Sources"
+      lead: "Le chiffre de chaque année vient d'une enquête sur les objectifs des stratèges, menée avant le début de l'année et rapportée par la presse. Les articles sont en anglais."
+      lead_with_lists: "Le chiffre de chaque année vient d'une enquête sur les objectifs des stratèges, menée avant le début de l'année, sauf pour %{years} : c'est alors la moyenne des objectifs d'une liste de banques. Les articles sont en anglais."
+      item_html: "%{year} : %{text}. %{links}"
+      link: "%{publisher}, %{date}"
+      average: "%{level}, la moyenne %{targets}"
+      banks: "des objectifs des banques d'investissement relevés par %{compiler}"
+      strategists:
+        one: "de l'objectif d'un stratège suivi par Bloomberg"
+        other: "des objectifs de %{count} stratèges suivis par Bloomberg"
+      all: "des objectifs suivis par Bloomberg"
+      dated: "%{text}, au %{date}"
+      outlook: "%{level}, la moyenne des objectifs de fin d'année de %{count} banques"
+    reading:
+      title: "D'où viennent les chiffres"
+      closes: "Les banques donnent un niveau pour l'indice quelques semaines avant le début de l'année, mais ici, chaque variation va de la dernière clôture de l'année précédente à celle de l'année, sans les dividendes. Cet écart peut peser lourd. L'enquête de Bloomberg pour 2019 date du 30 novembre 2018 : sa moyenne dépassait alors l'indice d'environ 11 %. L'indice a ensuite baissé en décembre, si bien que le même objectif se lit ici +21,9 %. Mesurées depuis la date de chaque enquête, deux années changeraient de camp, mais chaque pari verrait toujours plus juste autant d'années."
+      usual: "Une année ordinaire, c'est la variation annuelle moyenne du S&P 500 de %{since} à l'année précédente."
+      measures: "Pour 2024, le chiffre est la moyenne que Fortune a tirée des objectifs des banques d'investissement, et non celle de l'enquête de Bloomberg. Quand une banque a abaissé ou relevé son objectif après ses perspectives, le nouveau chiffre figure sous son nom, mais le tableau compte le premier."
+      missing: "2018 manque : les articles que nous avons pu lire donnent des moyennes différentes, et aucune ne date clairement d'avant le début de l'année. Une banque dont les articles donnent des chiffres différents pour son objectif est elle aussi laissée de côté."
+      few: "Si peu d'années ne suffisent pas à dire qui, des banques ou d'une année ordinaire, prévoit le mieux."

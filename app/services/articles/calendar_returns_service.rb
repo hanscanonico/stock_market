@@ -10,7 +10,8 @@ module Articles
     # The last trading day of a year can fall as early as the 24th around holidays.
     LAST_SESSION_DAY = 24
 
-    Row = Data.define(:year, :change, :ytd)
+    # +close+ is the year's last, or the newest of a year under way.
+    Row = Data.define(:year, :change, :ytd, :close)
     Result = Data.define(:as_of, :series, :rows) do
       def chart = Charts::Columns.new(rows.index_with { |row| [row.change] })
 
@@ -75,7 +76,8 @@ module Articles
     def row((previous_date, previous), (date, close), as_of)
       return if (@from_year && date.year < @from_year) || !comparable?(previous_date, date, as_of)
 
-      Row.new(year: date.year, change: change_percent(previous, close), ytd: date == as_of && unfinished?(date))
+      Row.new(year: date.year, change: change_percent(previous, close), ytd: date == as_of && unfinished?(date),
+              close: close)
     end
 
     # On January 1 some assets still wait for the last close of the year.

@@ -1,0 +1,8 @@
+<%# locals: (index:, live:) %>
+<% if index.year && (so_far = index.year.so_far(live)) %>
+  <p class="mt-2"><%= index_year_text(index.year, so_far) %></p>
+<% end %>
+<% if (outlook = index.outlook) %>
+  <p class="mt-2"><%= wall_street_passed_text(outlook, live) %></p>
+  <%= render "wall_street_forecasts/targets", outlook: outlook, live: live %>
+<% end %>

@@ -112,7 +112,7 @@ Rails.application.routes.draw do
     end
     get "live-indexes", to: "live_quotes#indexes", as: :live_indexes, defaults: { format: :turbo_stream }
     get "live-indexes/:study", to: "live_quotes#index_study", as: :live_index_study, defaults: { format: :turbo_stream },
-                               constraints: { study: /averages|bear_markets|calendar_months|corrections|daily_moves|elections|extremes|fed_chairs|half_years|january_barometers|january_effects|milestones|month_turns|presidential_cycles|presidents|quarters|record_highs|streaks|super_bowls|yearly_falls/ }
+                               constraints: { study: /averages|bear_markets|calendar_months|corrections|daily_moves|elections|extremes|fed_chairs|half_years|january_barometers|january_effects|milestones|month_turns|presidential_cycles|presidents|quarters|record_highs|streaks|super_bowls|wall_street_forecasts|yearly_falls/ }
     get "live-statistics", to: "live_quotes#statistics", as: :live_statistics, defaults: { format: :turbo_stream }
     get "live-record-days/:symbol", to: "live_quotes#record_days", as: :live_record_days, defaults: { format: :turbo_stream },
                                     constraints: { symbol: /[A-Z.-]+/ }
@@ -204,6 +204,7 @@ Rails.application.routes.draw do
     resources :overnight_returns, path: "overnight-returns", only: :index
     resources :month_turns, path: "turn-of-the-month", only: :index
     resources :next_years, path: "next-year-returns", only: :index
+    resources :wall_street_forecasts, path: "wall-street-forecasts", only: :index
     resources :january_barometers, path: "january-barometer", only: :index
     resources :january_effects, path: "january-effect", only: :index
     resources :witching_days, path: "triple-witching-days", only: :index

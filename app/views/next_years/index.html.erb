@@ -13,6 +13,7 @@
       <% end %>
       <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
       <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("wall_street_forecasts.nav"), wall_street_forecasts_path %></li>
         <li><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
         <li><%= link_to t("holding_periods.nav"), holding_periods_path %></li>
         <li><%= link_to t("quarters.nav"), quarters_path %></li>

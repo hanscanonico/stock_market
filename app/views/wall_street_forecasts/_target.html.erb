@@ -1,0 +1,10 @@
+<%# locals: (outlook:, level:, live:) %>
+<% said = outlook.said(level) %>
+<td><%= wall_street_level(level) %></td>
+<td class="<%= article_change_class(said) %>"><%= article_percent(said) %></td>
+<% if live %>
+  <td>
+    <%= article_gap(outlook.gap(level, live)) %>
+    <% if outlook.passed?(level, live) %><span class="period-table-note"><%= t("wall_street_forecasts.outlook.passed") %></span><% end %>
+  </td>
+<% end %>

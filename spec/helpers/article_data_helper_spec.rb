@@ -28,7 +28,7 @@ RSpec.describe ArticleDataHelper do
   describe "#article_year_label" do
     it "marks the year still under way" do
       labels = [true, false].map do |ytd|
-        helper.article_year_label(Articles::CalendarReturnsService::Row.new(year: 2026, change: 1.0, ytd: ytd))
+        helper.article_year_label(Articles::CalendarReturnsService::Row.new(year: 2026, change: 1.0, ytd: ytd, close: nil))
       end
 
       expect(labels).to eq(["2026 (YTD)", "2026"])

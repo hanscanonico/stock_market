@@ -57,6 +57,7 @@ en:
       monthly_plans: "Every period of 10, 20 and 30 years in the S&P 500 and the CAC 40."
       purchase_days: "What the same monthly amount became, by the day it was invested on."
       next_years: "What the S&P 500 and the CAC 40 did the year after."
+      wall_street_forecasts: "The banks' year-end targets for the S&P 500, beside what the index did."
       calendar_months: "How often each month rises, and its average change."
       quarters: "How often each quarter rises, with its average, its best and its worst."
       half_years: "May to October against November to April, in every year."
