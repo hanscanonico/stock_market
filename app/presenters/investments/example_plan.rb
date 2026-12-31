@@ -26,11 +26,20 @@ module Investments
 
     def result = @simulation.result
 
-    # [[date, [worth, paid in]]] at the last close of each month.
+    # [[date, [worth, paid in]]] at the last close of each month, then at the current price.
     def months
+      [*closes, *newest].slice_when { |(day, _), (next_day, _)| day.month != next_day.month }.map(&:last)
+    end
+
+    def closes
       days, (paid, worth) = result[:chart_data].then { |data| [data[:labels], data[:datasets].pluck(:data)] }
-      days.map(&:to_date).zip(worth.zip(paid)).slice_when { |(day, _), (next_day, _)| day.month != next_day.month }
-          .map(&:last)
+      days.map(&:to_date).zip(worth.zip(paid))
+    end
+
+    # Without a newer price, the last close again. Empty on the day of a split.
+    def newest
+      last = @simulation.chart_end
+      last.empty? ? [] : [[last[:date].to_date, last[:amounts].values_at(:portfolio_value, :cumulative_invested)]]
     end
   end
 end
