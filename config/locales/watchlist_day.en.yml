@@ -1,0 +1,7 @@
+en:
+  watchlist:
+    day:
+      rising: "%{count} up"
+      falling: "%{count} down"
+      unchanged: "%{count} unchanged"
+      largest_html: "Largest move: <strong>%{name}</strong> %{change}"

@@ -1,0 +1,7 @@
+fr:
+  watchlist:
+    day:
+      rising: "%{count} en hausse"
+      falling: "%{count} en baisse"
+      unchanged: "%{count} sans changement"
+      largest_html: "Plus forte variation : <strong>%{name}</strong> %{change}"
