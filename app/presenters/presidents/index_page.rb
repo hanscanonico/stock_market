@@ -2,6 +2,8 @@
 
 module Presidents
   class IndexPage
+    include BothIndexes
+
     STUDY = "presidents"
     LEADERS = { sp500: Presidencies::UNITED_STATES, cac40: Presidencies::FRANCE }.freeze
     # Below this many presidents who stayed as long, the comparison says nothing.
@@ -36,11 +38,6 @@ module Presidents
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def last_date = indexes.map(&:last_date).max

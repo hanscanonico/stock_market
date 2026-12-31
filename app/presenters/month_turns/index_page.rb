@@ -2,6 +2,8 @@
 
 module MonthTurns
   class IndexPage
+    include BothIndexes
+
     STUDY = "month_turns"
     SP500_SINCE = Date.new(1950, 1, 1)
 
@@ -27,11 +29,6 @@ module MonthTurns
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def last_date = indexes.map { |index| index.result.as_of }.max

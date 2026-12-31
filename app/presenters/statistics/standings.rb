@@ -12,8 +12,8 @@ module Statistics
       def year = this_year&.so_far(level.live)
     end
 
-    def initialize(locale: I18n.locale)
-      @indexes = Streaks::IndexPage.build(locale: locale).indexes
+    def initialize(locale: I18n.locale, streaks: Streaks::IndexPage.build(locale: locale))
+      @indexes = streaks.indexes
       @years = YearlyFalls::IndexPage.build(locale: locale).indexes.index_by(&:symbol)
     end
 

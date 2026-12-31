@@ -2,6 +2,8 @@
 
 module HoldingPeriods
   class IndexPage
+    include BothIndexes
+
     YEARS = [1, 5, 10, 15, 20].freeze
     HEADLINE_YEARS = 10
     # Not C40.PA, a fund of the same house that follows the CAC 40 ESG, a filtered index.
@@ -24,11 +26,6 @@ module HoldingPeriods
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def last_date = indexes.map { |index| index.result.last_month }.max&.end_of_month

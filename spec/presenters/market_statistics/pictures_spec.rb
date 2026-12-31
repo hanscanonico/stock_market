@@ -52,6 +52,26 @@ RSpec.describe MarketStatistics::Pictures do
     end
   end
 
+  context "with prices for both indexes" do
+    before do
+      changes = { "2020-03-02" => 0.7, "2021-01-04" => 1.5 }
+      ["^GSPC", "^FCHI"].each { |symbol| seed(:index, symbol, changes) }
+      seed(:index, "^SP500TR", changes, from: Date.new(2015, 12, 1))
+    end
+
+    it "works out the figures of no other index than the one it shows", :aggregate_failures do
+      studies = { returns: [Assets::HoldingPeriodsService, "^SP500TR"], calendar: [Assets::CalendarMonthsService, "^GSPC"],
+                  falls: [Assets::BearMarketsService, "^GSPC"], records: [Assets::RecordHighsService, "^GSPC"] }
+
+      studies.each do |group, (study, symbol)|
+        allow(study).to receive(:call).and_call_original
+        expect(described_class.of(group).title).to start_with("S&P 500")
+        expect(study).to have_received(:call).with(hash_including(symbol: symbol))
+        expect(study).to have_received(:call).once
+      end
+    end
+  end
+
   context "with sectors that passed others since the last closes" do
     it "ranks them at the current prices, in the order of their page if level, without the one that has no return yet", :aggregate_failures do
       returns = { "XLY" => -1.0, "XLC" => nil, "XLE" => 6.0, "XLK" => 4.0, "XLF" => 6.0, "XLB" => 4.0, "XLI" => 6.0, "XLP" => 4.0, "XLU" => 6.0, "XLV" => 4.0, "XLRE" => 6.0 }
@@ -69,7 +89,7 @@ RSpec.describe MarketStatistics::Pictures do
     it "draws some of them, the deepest included", :aggregate_failures do
       months = Array.new(1200) { |month| [Date.new(1927, 1, 1) >> month, month == 77 ? -61.8 : -(month % 9)] }
       index = BearMarkets::IndexPage::Index.new(name: "S&P 500", symbol: "^GSPC", result: instance_double(Articles::DrawdownsService::Result, lowest_months: months))
-      allow(BearMarkets::IndexPage).to receive(:build).and_return(instance_double(BearMarkets::IndexPage, indexes: [index]))
+      allow(BearMarkets::IndexPage).to receive(:build).and_return(instance_double(BearMarkets::IndexPage, first_index: index))
 
       picture = described_class.of(:falls)
       expect(picture.caption).to eq("Deepest: \u221261.8%, in 1933")

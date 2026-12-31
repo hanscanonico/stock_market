@@ -2,6 +2,8 @@
 
 module Corrections
   class IndexPage
+    include BothIndexes
+
     STUDY = "corrections"
     THRESHOLD = -10
     BEAR_MARKET = -20
@@ -33,11 +35,6 @@ module Corrections
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def last_date = indexes.map(&:last_date).max

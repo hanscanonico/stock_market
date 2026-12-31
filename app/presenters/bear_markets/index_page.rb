@@ -2,6 +2,8 @@
 
 module BearMarkets
   class IndexPage
+    include BothIndexes
+
     STUDY = "bear_markets"
     HEADLINE_MONTHS = 12
     THRESHOLD = -20
@@ -22,11 +24,6 @@ module BearMarkets
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def months = Assets::BearMarketsService::MONTHS_AFTER

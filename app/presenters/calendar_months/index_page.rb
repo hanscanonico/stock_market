@@ -2,6 +2,8 @@
 
 module CalendarMonths
   class IndexPage
+    include BothIndexes
+
     STUDY = "calendar_months"
     Index = Data.define(:name, :symbol, :result) do
       delegate :first_month, :last_month, :months, :halves, to: :result
@@ -24,11 +26,6 @@ module CalendarMonths
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def last_date = indexes.map { |index| index.result.last_date }.max
