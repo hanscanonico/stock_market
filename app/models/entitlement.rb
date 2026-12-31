@@ -71,7 +71,8 @@ module Entitlement
   end
 
   def daily_backtest_quota_left?(user)
-    within_limit?(daily_backtest_limit(user), user.arena_backtests.created_since(24.hours.ago).count)
+    within_limit?(daily_backtest_limit(user),
+                  user.arena_backtests.created_since(24.hours.ago).where(kept_for: nil).count)
   end
 
   def daily_assistant_call_limit(user)

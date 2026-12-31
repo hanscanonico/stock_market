@@ -71,6 +71,7 @@ Rails.application.routes.draw do
       get :compare, on: :collection
       resources :rounds, only: :show, param: :position, controller: "backtest_rounds"
       resource :settings_check, only: :create
+      resource :kept_years, only: :create, path: "kept-years"
     end
   end
 

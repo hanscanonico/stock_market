@@ -9,7 +9,8 @@ module Assistant
     title "Compare backtests"
     description "Two to five of the user's finished backtests over the days they all cover, each counted from the " \
                 "same amount on the first of those days, the best first, and the benchmark held next to them. Two " \
-                "returns from list_backtests say nothing about which did better unless their dates are the same."
+                "returns from list_backtests say nothing about which did better unless their dates are the same. " \
+                "versions_tried, when the user tried others on the same assets, says what a lead is worth."
     takes({ ids: { type: "array", items: BACKTEST_ID, uniqueItems: true,
                    minItems: 2, maxItems: Arena::SideBySide::MOST } }, required: ["ids"])
     annotations(**READS)
@@ -22,7 +23,7 @@ module Assistant
       draw(together, title: I18n.t("assistant.chart.together"), note: I18n.t("arena.backtests.show.shared_note"),
                      page: page_of(tests))
       { from: together.starts_on, to: together.ends_on, each_starts_with_usd: rounded(Arena::Backtest::STAKE),
-        backtests: together.rows.select(&:backtest).map { |row| facts_of_row(row) }, holding: holding(together),
+        backtests: rows_of(together, Arena::Versions.of_all(tests)), holding: holding(together),
         keep_in_mind: [I18n.t("arena.backtests.compare.note"), *helpers.arena_backtest_caveats] }.compact
     end
 
@@ -42,9 +43,12 @@ module Assistant
       address_of(:compare_arena_backtests_path, tests: tests.map(&:token))
     end
 
-    def facts_of_row(row)
-      { **facts_of_backtest(row.backtest).slice(:id, :name, :strategy, :does), **figures_of(row),
-        trading_costs: !row.backtest.frictionless? }
+    def rows_of(together, versions)
+      together.rows.select(&:backtest).map do |row|
+        backtest = row.backtest
+        { **facts_of_backtest(backtest).slice(:id, :name, :strategy, :does), **figures_of(row),
+          trading_costs: !backtest.frictionless?, versions_tried: versions_tried(versions[backtest.id]) }.compact
+      end
     end
 
     def holding(together)

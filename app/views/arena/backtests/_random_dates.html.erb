@@ -1,7 +1,10 @@
-<%# locals: (dates:) %>
+<%# locals: (dates:, versions:, owner:) %>
 <section class="arena-panel" id="luck">
   <h2><%= t("arena.random_dates.heading") %></h2>
   <p><%= arena_random_dates_check(dates) %></p>
+  <% if versions&.luck? %>
+    <p id="versions"><%= arena_versions_line(versions, owner: owner) %></p>
+  <% end %>
   <p>
     <%= t("arena.random_dates.range", median: arena_money(dates.random_median_value),
                                       low: arena_money(dates.random_low_value), high: arena_money(dates.random_high_value)) %>

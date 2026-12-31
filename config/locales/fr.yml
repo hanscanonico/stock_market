@@ -1846,6 +1846,7 @@ fr:
               daily_limit: "Vous pouvez lancer au maximum %{count} tests en 24 heures."
               too_little_history: "Les actifs choisis n'ont pas assez d'historique de prix pour ces réglages. Essayez des périodes plus courtes, ou des actifs dont l'historique est plus long."
               book_never_fills: "Les actifs de cette stratégie n'ont jamais assez d'historique pour tenir %{count} positions. Choisissez moins de positions."
+              too_short_to_keep: "Trop court pour garder les %{years} dernières années pour la fin : commencez au moins un an avant elles."
             starts_on:
               before_history: "est trop ancienne : les actifs de cette stratégie ont assez d'historique à partir du %{date}."
             ends_on:

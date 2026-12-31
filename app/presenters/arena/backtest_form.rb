@@ -101,10 +101,17 @@ module Arena
     end
 
     def ends_on
-      @params[:ends_on].presence || (@earlier unless @earlier&.through_latest)&.ends_on&.iso8601 || latest.iso8601
+      @params[:ends_on].presence || earlier_end&.iso8601 || latest.iso8601
     end
 
+    def keeps_years? = @params.key?(:keep_years) ? @params[:keep_years] == "1" : @earlier&.kept_until.present?
+
     private
+
+    # A test that kept years for the end was asked to end on the last of them.
+    def earlier_end
+      @earlier.kept_until || @earlier.ends_on unless @earlier.nil? || @earlier.through_latest
+    end
 
     # The home page's first test for an address that asks for nothing, the usual example for a strategy without a past.
     def written_params(params)

@@ -233,6 +233,10 @@ CREATE TABLE public.arena_backtests (
     untouched jsonb DEFAULT '[]'::jsonb NOT NULL,
     late_assets jsonb DEFAULT '[]'::jsonb NOT NULL,
     name character varying,
+    traded_symbols character varying,
+    rules_key character varying,
+    kept_until date,
+    kept_for_id bigint,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -3326,6 +3330,13 @@ CREATE UNIQUE INDEX index_arena_backtests_on_example_key_and_example_symbol ON p
 
 
 --
+-- Name: index_arena_backtests_on_kept_for_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_backtests_on_kept_for_id ON public.arena_backtests USING btree (kept_for_id);
+
+
+--
 -- Name: index_arena_backtests_on_origin_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -3351,6 +3362,13 @@ CREATE INDEX index_arena_backtests_on_user_id_and_created_at ON public.arena_bac
 --
 
 CREATE INDEX index_arena_backtests_on_user_id_and_fingerprint ON public.arena_backtests USING btree (user_id, fingerprint);
+
+
+--
+-- Name: index_arena_backtests_on_user_id_and_traded_symbols; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_arena_backtests_on_user_id_and_traded_symbols ON public.arena_backtests USING btree (user_id, traded_symbols);
 
 
 --
@@ -4230,6 +4248,14 @@ ALTER TABLE ONLY public.user_layout_preferences
 
 
 --
+-- Name: arena_backtests fk_rails_9490017147; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.arena_backtests
+    ADD CONSTRAINT fk_rails_9490017147 FOREIGN KEY (kept_for_id) REFERENCES public.arena_backtests(id) ON DELETE SET NULL;
+
+
+--
 -- Name: access_tokens fk_rails_96fc070778; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4356,6 +4382,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101040170'),
+('20270101030170'),
 ('20270101010141'),
 ('20270101010133'),
 ('20270101000141'),

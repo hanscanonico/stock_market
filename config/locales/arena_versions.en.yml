@@ -1,0 +1,10 @@
+en:
+  arena:
+    versions:
+      tried:
+        own: "This is one of %{number} versions you tested on %{asset} over some or all of the same years."
+        other: "This is one of %{number} versions its author tested on %{asset} over some or all of the same years."
+      assets: "these %{number} assets"
+      luck:
+        up_to: "It did better than %{share} of random dates. With no skill at all, the best of %{number} versions would do that up to %{chance} of the time."
+        almost_always: "It did better than %{share} of random dates. With no skill at all, the best of %{number} versions would do that almost always."

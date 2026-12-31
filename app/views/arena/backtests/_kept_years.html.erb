@@ -1,0 +1,12 @@
+<%# locals: (page:) %>
+<% kept_years = page.kept_years %>
+<section class="arena-panel" id="kept">
+  <h2><%= t("arena.kept_years.heading") %></h2>
+  <p><%= arena_kept_years_line(kept_years, owner: page.owner?) %></p>
+  <% if page.can_show_kept_years? %>
+    <%= button_to t("arena.kept_years.run", years: kept_years.years), arena_backtest_kept_years_path(page.backtest),
+                  class: "btn btn-primary btn-sm" %>
+  <% elsif page.owner? %>
+    <%= arena_kept_years_link(kept_years) %>
+  <% end %>
+</section>

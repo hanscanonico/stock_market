@@ -23,8 +23,14 @@ module Assistant
     def backtest_in_full(backtest)
       page = address_of(:arena_backtest_path, token: backtest.token)
       changed = SettingsCheckResult.of(backtest)&.facts
-      { **facts_of_backtest(backtest), page: page, **outcome_of(backtest), with_one_number_changed: changed }.compact
+      tried = versions_tried(backtest.versions)
+      kept = helpers.arena_kept_years_line(Arena::KeptYears.of(backtest), owner: true)
+      { **facts_of_backtest(backtest), page: page, **outcome_of(backtest), versions_tried: tried,
+                                       years_kept_for_the_end: kept, with_one_number_changed: changed }.compact
     end
+
+    # The assistant acts for the test's author, who may have had it try many.
+    def versions_tried(versions) = helpers.arena_versions_line(versions, owner: true)
 
     def outcome_of(backtest)
       case backtest.display_status
