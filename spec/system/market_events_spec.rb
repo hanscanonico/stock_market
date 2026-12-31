@@ -25,7 +25,7 @@ RSpec.describe "What happened next" do
     emulate_width(320)
     visit "/fr/what-happened-next"
 
-    expect(page).to have_css("#market_event_questions td", text: /\d+ % sur 26\ncontre \d+ %\z/)
+    expect(page).to have_css("#market_event_questions td", text: /\d+ % sur 26\ncontre \d+ %/)
     expect(page_overflow).to eq(0)
     within("#market_event_questions") { first("td a").click }
     expect(page).to have_current_path("/fr/what-happened-next/NVDA/falls-10-percent-in-a-week")

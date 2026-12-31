@@ -23,6 +23,7 @@ fr:
         legend: "À quelle fréquence chacun était plus haut un mois après le mouvement et, en dessous, un mois après n'importe quel jour. Sous 20\u00a0cas, seulement leur nombre. Chaque chiffre ouvre ses cas."
         label: "À quelle fréquence chaque actif était plus haut un mois après un mouvement, contre n'importe quel jour"
         any: "contre\u00a0%{any}"
+        after_any: "après n'importe quel jour"
         cases:
           zero: "jamais"
           one: "1 cas"

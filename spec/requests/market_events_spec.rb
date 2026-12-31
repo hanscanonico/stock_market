@@ -110,7 +110,7 @@ RSpec.describe "What happened next" do
 
       expect(rows).to eq(
         [["S&P 500", "The S&P 500 falls 10% or more in a week: See", "The S&P 500 has its RSI go under 30: See", "The S&P 500 makes a death cross: See"],
-         [stock.processed_name, "Nvidia falls 10% or more in a week: 61% of 1,234 vs 59%", "Nvidia has its RSI go under 30: 7 cases", "Nvidia makes a death cross: never"]]
+         [stock.processed_name, "Nvidia falls 10% or more in a week: 61% of 1,234 vs 59% after any day", "Nvidia has its RSI go under 30: 7 cases", "Nvidia makes a death cross: never"]]
       )
     end
 

@@ -33,7 +33,8 @@ module MarketEventsHelper
 
     total = t("market_events.index.table.of", total: number_with_delimiter(cell.count))
     any = t("market_events.index.table.any", any: whole_percent(cell.any))
-    safe_join([link, total, tag.span(any, class: "period-table-note")], " ")
+    after = tag.span(t("market_events.index.table.after_any"), class: "visually-hidden")
+    safe_join([link, total, tag.span(safe_join([any, after], " "), class: "period-table-note")], " ")
   end
 
   def market_event_figure(cell)
