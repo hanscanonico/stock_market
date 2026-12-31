@@ -79,9 +79,8 @@ en:
       plan:
         title: "What %{plan} since %{month} is worth"
         invested: "for %{amount} invested"
-        chart: "%{name}: worth at the end of each year"
+        chart: "%{name}: worth at the end of each year, and today"
         worth: "Worth"
-        paid: "Paid in"
         note_html: "At the close of %{close}, before fees and taxes."
         close_html: "%{date} for %{name}"
         and_close: " and of "

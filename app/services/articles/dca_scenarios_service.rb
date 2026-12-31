@@ -9,7 +9,7 @@ module Articles
     # The axis names a year in five.
     FEWEST_YEARS_DRAWN = 5
 
-    # +years+ are { year => [value, money paid in] } at the last close of each.
+    # +years+ are { year => [value, money paid in] } at the last close of each, and today for the current one.
     Row = Data.define(:start_date, :investments, :invested, :value, :gain_percent, :years) do
       def chart = (Charts::Columns.new(years) if years.size >= FEWEST_YEARS_DRAWN)
     end
@@ -50,17 +50,24 @@ module Articles
     end
 
     def row(asset, bars, start)
-      result = Investments::SimulationCalculatorService.call(asset: asset, amount: @amount, start_date: start,
-                                                             bars: bars)
+      result = simulate(asset, bars, start, through: Date.current)
+      today = { Date.current.year => result.values_at(:final_value, :total_invested) }
       Row.new(start_date: start, investments: result[:investment_count], invested: result[:total_invested],
               value: result[:final_value], gain_percent: result[:gain_loss_percent],
-              years: years(result[:chart_data]))
+              years: years(asset, bars, start).merge(today))
     end
 
-    def years(chart)
+    def simulate(asset, bars, start, through:)
+      Investments::SimulationCalculatorService.call(asset: asset, amount: @amount, start_date: start, end_date: through,
+                                                    bars: bars)
+    end
+
+    # Through the year of the last close: a purchase of January 1 is not part of the year before.
+    def years(asset, bars, start)
+      chart = simulate(asset, bars, start, through: [bars.last.date.end_of_year, Date.current].min)[:chart_data]
       lines = chart[:datasets].to_h { it.values_at(:key, :data) }
       paid, value = lines.values_at(:cumulative_invested, :portfolio_value)
-      chart[:labels].zip(value, paid).to_h { |day, *amounts| [day.to_date.year, amounts] }
+      chart[:labels].zip(value, paid).to_h { |day, *amounts| [day[0, 4].to_i, amounts] }
     end
   end
 end

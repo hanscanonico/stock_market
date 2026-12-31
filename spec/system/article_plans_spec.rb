@@ -67,7 +67,7 @@ RSpec.describe "The monthly plan in a guide" do
     before do
       travel_to(Date.new(2020, 3, 2))
       months = Array.new(38) { |i| Date.new(2017, 2, 1) >> i }
-      %w[ARKK VOO].each { |symbol| seed_asset_values(Asset.find_by_symbol(symbol), months) { { close: 200 } } }
+      %w[ARKK VOO ^SP500TR].each { |symbol| seed_asset_values(Asset.find_by_symbol(symbol), months) { { close: 200 } } }
     end
 
     def chart = find(".article-plan .small-chart")
@@ -75,12 +75,29 @@ RSpec.describe "The monthly plan in a guide" do
 
     it "draws what the guide's own asset was worth beside the money paid in", :aggregate_failures do
       visit "/articles/index-funds-vs-etfs-vs-mutual-funds"
-      expect(chart).to have_css(".small-chart-title", text: "ARK Innovation ETF: worth at the end of each year", exact_text: true)
-      expect(readings.size).to eq(5)
-      expect(readings.first).to include("2016", "Worth", "$2,400", "Paid in")
+      expect(chart).to have_css(".small-chart-title", text: "ARK Innovation ETF: worth at the end of each year, and today", exact_text: true)
+      expect(readings).to include("2016 · Worth $2,400 · Invested $2,400", "2017 · Worth $7,200 · Invested $4,800").and have_attributes(size: 5)
+      expect(all(".small-chart-scale span").map(&:text)).to start_with("$0", "$5K")
 
       visit "/fr/articles/etf-fonds-indiciels-fonds-actifs"
-      expect(chart).to have_css(".small-chart-title", text: "ARK Innovation ETF : valeur à la fin de chaque année", exact_text: true)
+      expect(all(".small-chart-scale span").map { it.text.squish }).to start_with("0 $", "5 k $")
+      expect(chart).to have_css(".small-chart-title", text: "ARK Innovation ETF : valeur à la fin de chaque année, et aujourd'hui", exact_text: true)
+    end
+
+    it "fits a phone with either size of text", :aggregate_failures, :js do
+      driven_by(:selenium_chrome_headless)
+      accept_cookie_consent
+      ["/articles/how-to-invest-in-stocks", "/fr/articles/etf-fonds-indiciels-fonds-actifs"].product([16, 32]).each do |path, size|
+        choose_text_size(size)
+        emulate_width(320)
+        visit path
+
+        expect(page).to have_css(".article-plan .small-chart")
+        expect(page_overflow).to eq(0), "#{path} with a text of #{size}"
+      end
+    ensure
+      choose_text_size(16)
+      clear_emulated_width
     end
   end
 
@@ -91,21 +108,5 @@ RSpec.describe "The monthly plan in a guide" do
     visit "/articles/nasdaq-100-historical-returns"
 
     expect(page).to have_css("h1").and have_no_css(".article-plan")
-  end
-
-  it "fits a phone with either size of text", :aggregate_failures, :js do
-    driven_by(:selenium_chrome_headless)
-    accept_cookie_consent
-    ["/articles/how-to-invest-in-stocks", "/fr/articles/etf-fonds-indiciels-fonds-actifs"].product([16, 32]).each do |path, size|
-      choose_text_size(size)
-      emulate_width(320)
-      visit path
-
-      expect(page).to have_css(".article-plan")
-      expect(page_overflow).to eq(0), "#{path} with a text of #{size}"
-    end
-  ensure
-    choose_text_size(16)
-    clear_emulated_width
   end
 end

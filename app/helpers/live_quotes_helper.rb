@@ -144,6 +144,13 @@ module LiveQuotesHelper
     t("number.currency.format.format").sub("%u", currency_unit(currency)).sub("%n", short_volume(amount))
   end
 
+  # "$800K" on the scale of a chart, where no figure needs to line up with another.
+  def short_level(amount, currency)
+    text = number_to_human(amount, units: :"live_quotes.movers.volume_units",
+                                   format: t("live_quotes.movers.volume_format"))
+    t("number.currency.format.format").sub("%u", currency_unit(currency)).sub("%n", text.sub(/[[:space:]]+\z/, ""))
+  end
+
   def figures_date(figures)
     date = l(figures.date, format: :session)
     figures.moving? ? t("live_quotes.figures.so_far", date: date) : date

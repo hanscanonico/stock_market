@@ -36,6 +36,20 @@ RSpec.describe Articles::DcaScenariosService do
       expect(plan.chart.values).to eq(plan.years)
     end
 
+    it "leaves the purchase of January 1 out of the year before, whose last close pays for it", :aggregate_failures do
+      travel_to(Date.new(2023, 12, 29))
+      stock = create(:stock, symbol: "WEEK")
+      seed_asset_values(stock, (Date.new(2023, 1, 2)..Date.new(2023, 12, 29)).select(&:on_weekday?)) { { close: 10 } }
+      travel_to(Date.new(2024, 1, 2))
+      plan = described_class.call(symbol: "WEEK", amount: 100, start_dates: ["2023-02-01"]).rows.first
+
+      expect(plan.years).to eq(2023 => [1_100, 1_100], 2024 => [plan.value, 1_200])
+    end
+
+    it "counts no purchase still to come" do
+      expect(row("2023-02-15").years.transform_values(&:last)).to eq(2023 => 1_100, 2024 => 1_400)
+    end
+
     it "draws five years at least", :aggregate_failures do
       expect(row("2020-02-01").chart.values.keys).to eq([*2020..2024])
       expect(row("2021-02-01").chart).to be_nil
