@@ -155,7 +155,7 @@ module Assets
     def yearly_returns
       return @yearly_returns if defined?(@yearly_returns)
 
-      @yearly_returns = YearlyReturns.for(asset, current: current?)
+      @yearly_returns = YearlyReturns.for(asset)
     end
 
     def alert_example

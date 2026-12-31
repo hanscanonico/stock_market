@@ -9,6 +9,7 @@
   </details>
   <p class="text-xs text-muted">
     <%= t("assets.show.yearly_returns.change.#{returns.dividends? ? 'with_dividends' : 'price'}_html", date: article_date(returns.as_of)) %>
+    <%= t("assets.show.yearly_returns.currency", currency: returns.currency) if returns.currency %>
     <%= t("assets.show.yearly_returns.scale") %>
   </p>
 </section>
