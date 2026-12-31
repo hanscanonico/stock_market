@@ -1,0 +1,40 @@
+en:
+  arena:
+    claude:
+      choices:
+        title: "Where Claude's choices come from"
+        lead: "Before each decision, six simple rules put forward up to five names each: shares, funds, coins or other assets that fit the rule that day. A model ranks those names with what it already holds, and buys from its first five when it has a place free."
+        rising: "Claude mostly picks what is already rising."
+        ranges:
+          one: "For %{model}, the only version with enough decisions, %{rising} of its new choices came from the two rules that look for rising prices, and %{falling} from the two that look for falling ones."
+          other: "For each version with enough decisions, %{rising} of its new choices came from the two rules that look for rising prices, and %{falling} from the two that look for falling ones."
+        range: "%{min} to %{max}"
+        too_new:
+          one: "%{models}, playing since %{date}, is too new to tell."
+          other: "%{models}, playing since %{date}, are too new to tell."
+        losers:
+          zero: "In all, the models were offered one of the week's biggest losers %{offered} times, and chose none."
+          one: "In all, the models were offered one of the week's biggest losers %{offered} times, and chose one."
+          other: "In all, the models were offered one of the week's biggest losers %{offered} times, and chose %{number}."
+        few: "Since %{date}, no version has made %{count} decisions yet: too early to say where its choices come from."
+        rule: "Rule"
+        proposes:
+          bollinger_breakout: "Just closed above its usual range"
+          momentum_5d: "Rose the most over the last five sessions"
+          all_weather: "Moved the least over the last six weeks"
+          market_baseline: "Traded the most on its last day"
+          oversold_rsi: "Fell the hardest over about three weeks, by its RSI"
+          dog_of_week: "Fell the most over the last five sessions"
+        shares:
+          title: "Share of each version's new choices that a rule offered"
+          chosen: "New choices"
+          note: "A new choice is a name that a version put among its first five without holding it yet. A name chosen on several days counts each time, and names already held are left out, since a model always sees them. A name can be on two rules' lists, so a column can add up to more than 100%. Being among the first five isn't always a purchase: a holding stays until it falls far enough down the ranking, so a new name may find no place free. A dash marks a version with fewer than %{count} decisions so far."
+        outcomes:
+          title: "What the names offered did four weeks later"
+          note: "A case is a name that a rule put forward from one day's close, chosen or not, measured to the last close four weeks later. Names a model already held are left out. A name is measured in its own currency and the S&P 500 in dollars, through SPY. Dividends from stocks and ETFs are included. Cases from nearby days overlap, so they aren't independent results, and a few months say little about which rule works best. Past changes don't say what a price will do next."
+          paid_out:
+            one: "%{number} case is a company bought out for cash within the four weeks: it counts at the deal's price, held as cash to the end, against the S&P 500 over the full four weeks."
+            other: "%{number} cases are companies bought out for cash within the four weeks: they count at the deal's price, held as cash to the end, against the S&P 500 over the full four weeks."
+          left_out:
+            one: "%{number} case, with no close near the end of the four weeks and no known deal, is left out."
+            other: "%{number} cases, with no close near the end of the four weeks and no known deal, are left out."

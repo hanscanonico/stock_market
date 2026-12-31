@@ -240,6 +240,26 @@ RSpec.describe Arena::DailyJob do
       expect(calls.count { |call| call.first == :decide }).to eq(1)
     end
 
+    it "records the names the decisions were offered, those of a day whose recording failed too" do
+      claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "week")
+      candidates = [offered("M0", "Momentum Rider"), offered("M1", "Dog Catcher")]
+      [day1 - 7, day1].each do |day|
+        create(:arena_decision, agent: claude, as_of: day, picks: [{ "symbol" => "M0" }],
+                                input_payload: { "portfolio" => { "top_n" => 5 }, "candidates" => candidates })
+      end
+
+      expect { described_class.perform_now }.to change(Arena::Offer, :count).from(0).to(4)
+    end
+
+    it "trades though the offers couldn't be recorded" do
+      allow(Arena::OfferRecordingService).to receive(:call).and_raise(RuntimeError, "boom")
+      claude = create(:arena_agent, strategy_key: "claude_sonnet", horizon: "week")
+
+      described_class.perform_now
+
+      expect(claude.reload.current_round).to be_present
+    end
+
     it "skips a Claude agent whose round neither opens nor rebalances today" do
       claude = create(:arena_agent, strategy_key: "claude_opus", horizon: "week")
       create(:arena_round, agent: claude, started_on: day1, ends_on: day1.end_of_week)

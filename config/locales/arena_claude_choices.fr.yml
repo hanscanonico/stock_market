@@ -1,0 +1,40 @@
+fr:
+  arena:
+    claude:
+      choices:
+        title: "D'où viennent les choix de Claude"
+        lead: "Avant chaque décision, six règles simples proposent chacune jusqu'à cinq actifs : des actions, des fonds, des cryptos ou d'autres actifs qui répondent à la règle ce jour-là. Le modèle les classe avec ce qu'il détient déjà, et achète parmi ses cinq premiers quand une place se libère."
+        rising: "Claude choisit surtout ce qui monte déjà."
+        ranges:
+          one: "Pour %{model}, la seule version qui a pris assez de décisions, %{rising} des nouveaux choix viennent des deux règles qui cherchent les prix en hausse, et %{falling} des deux qui cherchent les prix en baisse."
+          other: "Pour chaque version qui a pris assez de décisions, %{rising} des nouveaux choix viennent des deux règles qui cherchent les prix en hausse, et %{falling} des deux qui cherchent les prix en baisse."
+        range: "%{min_number} à %{max}"
+        too_new:
+          one: "%{models}, en lice depuis le %{date}, est trop récent pour en juger."
+          other: "%{models}, en lice depuis le %{date}, sont trop récents pour en juger."
+        losers:
+          zero: "En tout, les modèles se sont vu proposer %{offered} fois l'une des plus fortes baisses de la semaine, et n'en ont choisi aucune."
+          one: "En tout, les modèles se sont vu proposer %{offered} fois l'une des plus fortes baisses de la semaine, et en ont choisi une."
+          other: "En tout, les modèles se sont vu proposer %{offered} fois l'une des plus fortes baisses de la semaine, et en ont choisi %{number}."
+        few: "Depuis le %{date}, aucune version n'a encore pris %{count} décisions : trop tôt pour dire d'où viennent ses choix."
+        rule: "Règle"
+        proposes:
+          bollinger_breakout: "Vient de clôturer au-dessus de sa fourchette habituelle"
+          momentum_5d: "A le plus monté sur les cinq dernières séances"
+          all_weather: "A le moins bougé ces six dernières semaines"
+          market_baseline: "S'est le plus échangé lors de sa dernière séance"
+          oversold_rsi: "A le plus chuté sur environ trois semaines, selon son RSI"
+          dog_of_week: "A le plus baissé sur les cinq dernières séances"
+        shares:
+          title: "Part des nouveaux choix de chaque version proposée par chaque règle"
+          chosen: "Nouveaux choix"
+          note: "Un nouveau choix est un actif qu'une version a placé parmi ses cinq premiers sans le détenir encore. Un actif choisi plusieurs jours compte à chaque fois, et ceux déjà détenus sont écartés, puisque le modèle les voit toujours. Un actif peut figurer sur les listes de deux règles : une colonne peut donc dépasser 100 %. Figurer parmi les cinq premiers ne veut pas toujours dire être acheté : une position reste en portefeuille tant qu'elle ne recule pas assez dans le classement, si bien qu'un nouvel actif peut ne trouver aucune place libre. Un tiret signale une version qui compte moins de %{count} décisions pour l'instant."
+        outcomes:
+          title: "Ce qu'ont fait les actifs proposés quatre semaines plus tard"
+          note: "Un cas est un actif qu'une règle a proposé à partir de la clôture d'un jour, choisi ou non, mesuré jusqu'à la dernière clôture quatre semaines plus tard. Les actifs déjà détenus par un modèle sont écartés. Chaque actif est mesuré dans sa propre devise et le S&P 500 en dollars, au travers du SPY. Les dividendes des actions et des ETF sont inclus. Les cas de jours proches se chevauchent : ce ne sont pas des résultats indépendants, et quelques mois ne disent pas grand-chose de la meilleure règle. Les variations passées ne disent rien de l'évolution future d'un cours."
+          paid_out:
+            one: "%{number} cas concerne une société rachetée en numéraire pendant ces quatre semaines : il compte au prix de l'offre, gardé en liquidités jusqu'au bout, face au S&P 500 sur les quatre semaines entières."
+            other: "%{number} cas concernent des sociétés rachetées en numéraire pendant ces quatre semaines : ils comptent au prix de l'offre, gardé en liquidités jusqu'au bout, face au S&P 500 sur les quatre semaines entières."
+          left_out:
+            one: "%{number} cas, sans clôture proche de la fin des quatre semaines ni rachat connu, est écarté."
+            other: "%{number} cas, sans clôture proche de la fin des quatre semaines ni rachat connu, sont écartés."

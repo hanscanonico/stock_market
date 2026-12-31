@@ -7,6 +7,8 @@ module Arena
     STATUSES = %w[succeeded failed].freeze
 
     belongs_to :agent, class_name: "Arena::Agent", foreign_key: :arena_agent_id, inverse_of: :decisions
+    has_many :offers, class_name: "Arena::Offer", foreign_key: :arena_decision_id, inverse_of: :decision,
+                      dependent: :delete_all
 
     enum :status, STATUSES.index_with { |s| s }, prefix: true
 

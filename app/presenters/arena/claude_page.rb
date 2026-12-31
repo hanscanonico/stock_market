@@ -62,6 +62,10 @@ module Arena
                                            models: StrategyRegistry.claude_keys.size)
     end
 
+    def choices
+      @choices ||= ShortlistChoices.build(agent_ids: agents.reject { |agent| agent.strategy_key == BASELINE }.map(&:id))
+    end
+
     # The assets bought most often as [asset, row] pairs, with every one that ties for the last place.
     def favourites
       @favourites ||= begin
