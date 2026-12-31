@@ -81,6 +81,9 @@ fr:
       ai_assistants: "Des questions auxquelles un assistant IA peut répondre avec VantageLedger"
       super_bowl: "L'indicateur du Super Bowl : chaque vainqueur, le S&P 500 cette année-là, et si la règle a eu raison"
       wall_street_forecasts: "Les prévisions de fin d'année de Wall Street pour le S&P 500, face à ce qu'a fait l'indice et à une année ordinaire"
+      average_crosses: "Ce que le CAC 40 a fait 3, 6 et 12 mois après un golden cross, un death cross et n'importe quelle séance"
+      corrections: "La baisse du CAC 40 depuis son dernier sommet, mois par mois depuis 1990"
+      record_highs: "Le nombre de records de clôture du CAC 40 chaque année, et ce qui a suivi un an après un record"
     alpha_arena:
       title: "Une stratégie peut-elle battre le S&P 500 ? Alpha Arena"
       agent_title: "%{name} : résultats face au S&P 500"

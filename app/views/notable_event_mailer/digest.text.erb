@@ -1,0 +1,22 @@
+<%= t(".intro") %>
+<% @digest.stories.each do |story| %>
+
+== <%= notable_event_title(story) %>
+
+<%= notable_event_fact(story) %>
+<% if (followed = notable_event_followed(story)) %>
+<%= followed %>
+<% end %>
+<%= story.url %>
+<%= t(".picture") %> <%= story.card_url %>
+
+<%= t(".draft") %>
+---
+<%= notable_event_draft(story) %>
+
+<%= story.url %>
+---
+<%= t(".search") %> <%= notable_event_search_url(story) %>
+<% end %>
+
+<%= t(".rules") %>

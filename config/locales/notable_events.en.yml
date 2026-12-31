@@ -1,0 +1,70 @@
+en:
+  notable_events:
+    since: ", for the first time since %{date}"
+    rank:
+      best: ", and one of its 10 best since %{year}"
+      worst: ", and one of its 10 worst since %{year}"
+    rounds:
+      month: "monthly round"
+      two_months: "two-month round"
+      year: "yearly round"
+    titles:
+      cross:
+        golden: "%{name}: golden cross"
+        death: "%{name}: death cross"
+      correction:
+        entered: "%{name}: 10% below its high"
+      bear_market:
+        entered: "%{name}: 20% below its high"
+      record:
+        close: "%{name}: first record in three months"
+      extreme_day:
+        best: "%{name}: best day in a year"
+        worst: "%{name}: worst day in a year"
+      streak:
+        rises: "%{name}: 7 higher closes in a row"
+        falls: "%{name}: 7 lower closes in a row"
+      arena_round:
+        first: "Alpha Arena: Claude finished first"
+        last: "Alpha Arena: Claude finished last"
+      period_end:
+        month: "%{period} is over"
+        month_elided: "%{period} is over"
+        quarter: "%{period} is over"
+        year: "%{period} is over"
+    facts:
+      cross:
+        golden: "On %{date}, %{name} made a golden cross: its 50-day average rose above its 200-day average%{since}."
+        death: "On %{date}, %{name} made a death cross: its 50-day average fell below its 200-day average%{since}."
+      correction:
+        entered: "On %{date}, %{name} closed 10% or more below its high of %{high}%{since}."
+      bear_market:
+        entered: "On %{date}, %{name} closed 20% or more below its high of %{high}, which makes a bear market%{since}."
+      record:
+        close: "On %{date}, %{name} closed at a record, its first since %{previous}."
+      extreme_day:
+        best: "On %{date}, %{name} rose %{change}, its best day in 12 months%{rank}."
+        worst: "On %{date}, %{name} fell %{change}, its worst day in 12 months%{rank}."
+      streak:
+        rises: "On %{date}, %{name} closed higher for the 7th session in a row%{since}."
+        falls: "On %{date}, %{name} closed lower for the 7th session in a row%{since}."
+      arena_round:
+        first: "%{model} finished first of %{agents} agents in the Alpha Arena's %{round} that ended on %{date}: %{return}, against %{benchmark} for the S&P 500."
+        last: "%{model} finished last of %{agents} agents in the Alpha Arena's %{round} that ended on %{date}: %{return}, against %{benchmark} for the S&P 500."
+      period_end:
+        month: "The last session of %{period} was on %{date}."
+        month_elided: "The last session of %{period} was on %{date}."
+        quarter: "The last session of %{period} was on %{date}."
+        year: "The last session of %{period} was on %{date}."
+    golden_year_after: "About a year after a golden cross, the index was higher in %{golden} of %{goldens} cases. After a death cross, it was higher in %{death} of %{deaths}, and after any day, %{usual} of the time."
+  notable_event_mailer:
+    digest:
+      subject:
+        zero: "To post: %{title}"
+        one: "To post: %{title}, and 1 more"
+        other: "To post: %{title}, and %{count} more"
+      intro: "The markets gave these pages something to say. Nothing has been posted: read, change what you want and post it yourself."
+      draft: "Draft post, in English:"
+      picture: "Picture of the link:"
+      search: "What people say about it"
+      rules: "Closing prices, facts and past figures only: no forecast, no advice."

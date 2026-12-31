@@ -35,6 +35,8 @@ RSpec.describe Assets::RecordHighsService do
 
     expect(result.by_year).to eq(2002 => 3, 2003 => 2)
     expect(result.longest_wait).to eq([Date.new(2002, 2, 2), Date.new(2002, 12, 2)])
+    expect(result.record_dates).to eq([Date.new(2002, 1, 2), Date.new(2002, 2, 2), Date.new(2002, 12, 2),
+                                       Date.new(2003, 1, 2), Date.new(2003, 2, 2)])
   end
 
   it "compares what followed a record with what followed any day", :aggregate_failures do

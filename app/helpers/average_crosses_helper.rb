@@ -28,19 +28,19 @@ module AverageCrossesHelper
     t("average_crosses.after.cases", rises: outcome.rises, total: outcome.total)
   end
 
+  def cross_year_after_text(outcomes, key: "average_crosses.year_after")
+    golden, death, any = outcomes.values_at(:golden, :death, :any).map(&:last)
+    return if [golden, death].any? { |outcome| outcome.total.zero? }
+
+    t(key, death: death.rises, deaths: death.total,
+           golden: golden.rises, goldens: golden.total, usual: cross_rise_share(any))
+  end
+
   private
 
   # Often under 0.05% on the day of a cross, when "0.0% above" would say nothing.
   def cross_gap_text(gap)
     gap < 0.1 ? t("average_crosses.small_gap") : article_percent(gap, signed: false)
-  end
-
-  def cross_year_after_text(outcomes)
-    golden, death, any = outcomes.values_at(:golden, :death, :any).map(&:last)
-    return if [golden, death].any? { |outcome| outcome.total.zero? }
-
-    t("average_crosses.year_after", death: death.rises, deaths: death.total,
-                                    golden: golden.rises, goldens: golden.total, usual: cross_rise_share(any))
   end
 
   def cross_buy_back_text(index)

@@ -7,8 +7,8 @@
   </p>
 <% end %>
 <%= render "shared/count_chart", chart: index.chart, **record_highs_chart_words(index) %>
-<% if index.five_years_known? %>
-  <p class="mt-4"><%= record_answer_text(index) %></p>
+<% if (answer = record_answer_text(index)) %>
+  <p class="mt-4"><%= answer %></p>
 <% end %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("record_highs.table", name: index.name) %>">
   <table class="period-table">

@@ -1480,6 +1480,42 @@ ALTER SEQUENCE public.interest_rates_id_seq OWNED BY public.interest_rates.id;
 
 
 --
+-- Name: notable_events; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.notable_events (
+    id bigint NOT NULL,
+    kind character varying NOT NULL,
+    subject character varying NOT NULL,
+    variant character varying NOT NULL,
+    occurred_on date NOT NULL,
+    facts jsonb DEFAULT '{}'::jsonb NOT NULL,
+    emailed_on date,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: notable_events_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.notable_events_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: notable_events_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.notable_events_id_seq OWNED BY public.notable_events.id;
+
+
+--
 -- Name: oauth_access_grants; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2336,6 +2372,13 @@ ALTER TABLE ONLY public.interest_rates ALTER COLUMN id SET DEFAULT nextval('publ
 
 
 --
+-- Name: notable_events id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.notable_events ALTER COLUMN id SET DEFAULT nextval('public.notable_events_id_seq'::regclass);
+
+
+--
 -- Name: oauth_access_grants id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2761,6 +2804,14 @@ ALTER TABLE ONLY public.interest_rates
 
 
 --
+-- Name: notable_events notable_events_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.notable_events
+    ADD CONSTRAINT notable_events_pkey PRIMARY KEY (id);
+
+
+--
 -- Name: oauth_access_grants oauth_access_grants_pkey; Type: CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -2886,6 +2937,13 @@ ALTER TABLE ONLY public.users
 
 ALTER TABLE ONLY public.watchlist_items
     ADD CONSTRAINT watchlist_items_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: idx_on_kind_subject_variant_occurred_on_90001d2a45; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX idx_on_kind_subject_variant_occurred_on_90001d2a45 ON public.notable_events USING btree (kind, subject, variant, occurred_on);
 
 
 --
@@ -3320,6 +3378,13 @@ CREATE INDEX index_indicator_snapshots_on_asset_id_and_spec_key_and_date ON publ
 --
 
 CREATE UNIQUE INDEX index_indicator_snapshots_uniqueness ON public.indicator_snapshots USING btree (asset_id, date, spec_key);
+
+
+--
+-- Name: index_notable_events_on_emailed_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_notable_events_on_emailed_on ON public.notable_events USING btree (emailed_on);
 
 
 --
@@ -3888,6 +3953,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231220000'),
 ('20261231213719'),
 ('20261231211127'),
 ('20261231210127'),

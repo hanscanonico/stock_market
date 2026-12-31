@@ -11,7 +11,7 @@ module Assets
     MONTHS_AFTER = [6, 12, 36].freeze
     ENTRY = 0.8
 
-    BearMarket = Data.define(:entered_on, :low_on, :depth, :over, :changes)
+    BearMarket = Data.define(:high_on, :entered_on, :low_on, :depth, :over, :changes)
     Horizon = Data.define(:rises, :total, :usual_rise_share)
     Result = Data.define(:first_date, :last_date, :last_close, :bear_markets, :high, :lowest_months, :horizons) do
       def last_fall = bear_markets.last
@@ -42,8 +42,8 @@ module Assets
     end
 
     def bear_market(fall)
-      BearMarket.new(entered_on: @dates[fall.entry], low_on: @dates[fall.low], depth: change(fall.high, fall.low),
-                     over: fall.over.present?,
+      BearMarket.new(high_on: @dates[fall.high], entered_on: @dates[fall.entry], low_on: @dates[fall.low],
+                     depth: change(fall.high, fall.low), over: fall.over.present?,
                      changes: MONTHS_AFTER.index_with { |months| change_after(fall.entry, months) })
     end
 
