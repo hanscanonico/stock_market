@@ -10,7 +10,9 @@ module Articles
     SESSIONS = 21
 
     Row = Data.define(:year, :average, :highest, :followed)
-    Result = Data.define(:as_of, :series, :index, :rows, :average, :followed, :higher_share)
+    Result = Data.define(:as_of, :series, :index, :rows, :average, :followed, :higher_share) do
+      def chart = Charts::Columns.new(rows.to_h { |row| [row.year, [row.average, row.followed]] })
+    end
 
     def call
       vix, index = assets = find_assets(SYMBOLS)

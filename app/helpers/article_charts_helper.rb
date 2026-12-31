@@ -16,6 +16,14 @@ module ArticleChartsHelper
       short_names: year_names(years.keys.map(&:year)) }
   end
 
+  def article_vix_chart_words(chart)
+    keys = [t("articles.data.vix_years.average"), t("articles.data.vix_years.followed")]
+    title = t("articles.data.vix_years.chart")
+    rows = chart.values.map { |year, levels| [year, *levels.map { article_number(it, precision: 1) }] }
+    { title: title, label: title, keys: keys, texts: column_texts(series: keys, rows: rows),
+      short_names: year_names(chart.values.keys) }
+  end
+
   # A column for the first of two series, and a mark across it for the second. +years+ are named as in the table.
   def article_two_series_words(chart, title:, series:, years: chart.values.keys)
     { title: title, label: title, series: series,
