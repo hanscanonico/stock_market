@@ -6,7 +6,13 @@ module Articles
     include Callable
     include ArticleDataQueries
 
-    Row = Data.define(:start_date, :investments, :invested, :value, :gain_percent)
+    # The axis names a year in five.
+    FEWEST_YEARS_DRAWN = 5
+
+    # +years+ are { year => [value, money paid in] } at the last close of each.
+    Row = Data.define(:start_date, :investments, :invested, :value, :gain_percent, :years) do
+      def chart = (Charts::Columns.new(years) if years.size >= FEWEST_YEARS_DRAWN)
+    end
     Result = Data.define(:as_of, :series, :amount, :rows)
 
     def initialize(symbol:, amount:, start_dates:)
@@ -47,7 +53,14 @@ module Articles
       result = Investments::SimulationCalculatorService.call(asset: asset, amount: @amount, start_date: start,
                                                              bars: bars)
       Row.new(start_date: start, investments: result[:investment_count], invested: result[:total_invested],
-              value: result[:final_value], gain_percent: result[:gain_loss_percent])
+              value: result[:final_value], gain_percent: result[:gain_loss_percent],
+              years: years(result[:chart_data]))
+    end
+
+    def years(chart)
+      lines = chart[:datasets].to_h { it.values_at(:key, :data) }
+      paid, value = lines.values_at(:cumulative_invested, :portfolio_value)
+      chart[:labels].zip(value, paid).to_h { |day, *amounts| [day.to_date.year, amounts] }
     end
   end
 end

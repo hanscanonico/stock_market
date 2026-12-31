@@ -63,7 +63,31 @@ RSpec.describe "The monthly plan in a guide" do
     end
   end
 
-  it "has no card without prices" do
+  context "with five years of prices" do
+    before do
+      travel_to(Date.new(2020, 3, 2))
+      months = Array.new(38) { |i| Date.new(2017, 2, 1) >> i }
+      %w[ARKK VOO].each { |symbol| seed_asset_values(Asset.find_by_symbol(symbol), months) { { close: 200 } } }
+    end
+
+    def chart = find(".article-plan .small-chart")
+    def readings = JSON.parse(chart["data-chart-reading-points-value"]).map(&:last)
+
+    it "draws what the guide's own asset was worth beside the money paid in", :aggregate_failures do
+      visit "/articles/index-funds-vs-etfs-vs-mutual-funds"
+      expect(chart).to have_css(".small-chart-title", text: "ARK Innovation ETF: worth at the end of each year", exact_text: true)
+      expect(readings.size).to eq(5)
+      expect(readings.first).to include("2016", "Worth", "$2,400", "Paid in")
+
+      visit "/fr/articles/etf-fonds-indiciels-fonds-actifs"
+      expect(chart).to have_css(".small-chart-title", text: "ARK Innovation ETF : valeur à la fin de chaque année", exact_text: true)
+    end
+  end
+
+  it "draws no chart for a plan of two years, and has no card without prices", :aggregate_failures do
+    visit "/articles/how-to-invest-in-stocks"
+    expect(page).to have_css(".article-plan").and have_no_css(".article-plan .small-chart")
+
     visit "/articles/nasdaq-100-historical-returns"
 
     expect(page).to have_css("h1").and have_no_css(".article-plan")
