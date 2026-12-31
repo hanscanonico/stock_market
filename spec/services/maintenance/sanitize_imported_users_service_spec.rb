@@ -44,7 +44,7 @@ RSpec.describe Maintenance::SanitizeImportedUsersService do
                     confirmation_sent_at remember_created_at stripe_event_at analytics_consented_at activated_at locale
                     signup_source signup_medium signup_campaign signup_landing_path claude_emails_through
                     watchlist_move_percent internal pro_trial_ends_at pro_trial_wanted welcome_emails_from
-                    welcome_emails_step session_token renewal_notice_sent_at]
+                    welcome_emails_step session_token renewal_notice_sent_at last_visited_on]
       values = { string: "theirs", integer: 7, date: Date.current, datetime: Time.current.floor }
       theirs = User.columns.reject { |column| harmless.include?(column.name) }.to_h { |column| [column.name, values.fetch(column.type)] }
       member.update_columns(theirs)
