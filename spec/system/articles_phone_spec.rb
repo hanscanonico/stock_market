@@ -55,6 +55,17 @@ RSpec.describe "Guides on a phone", :js do
     JS
   end
 
+  it "show their widest tables whole on a computer", :aggregate_failures do
+    %w[/fr/articles/investir-en-une-fois-ou-dca /fr/articles/meilleurs-indicateurs-techniques].each do |path|
+      visit path
+
+      expect(page).to have_css(".article-content > .article-table-wrap")
+      expect(page.evaluate_script(<<~JS)).to all(eq(0)), path
+        [...document.querySelectorAll(".article-content > .article-table-wrap")].map(wrap => wrap.scrollWidth - wrap.clientWidth)
+      JS
+    end
+  end
+
   it "leave a space between a table and the text after it", :aggregate_failures do
     visit "/articles/compound-interest-investing"
 
