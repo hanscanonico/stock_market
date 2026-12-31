@@ -269,6 +269,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.article-table .article-cell-words {
+  font-family: inherit;
+}
+
 .article-content .article-table a {
   color: var(--ink);
 }

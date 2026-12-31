@@ -73,6 +73,22 @@ RSpec.describe ArticleBody do
     end
   end
 
+  context "with columns of words, of figures and of both" do
+    let(:html) do
+      rows = [["MACD", "Trend", "12 and 26 days", "Fails in a range", "about 14.5 points"],
+              ["RSI", "Speed", "14 days", "Stays above 70 in a strong trend", "—"]]
+      cells = rows.map { |name, *others| "<tr><th>#{name}</th>#{others.map { "<td>#{it}</td>" }.join}</tr>" }.join
+      table = %(<div class="article-table-wrap"><table><tbody>#{cells}</tbody></table></div>)
+      %(#{table}<figure class="article-data">#{table}</figure>)
+    end
+
+    it "marks whole columns of words, except in the tables made of live data" do
+      words = Nokogiri::HTML5.fragment(body.to_html).css(".article-cell-words")
+
+      expect(words.map(&:text)).to eq(["Trend", "Fails in a range", "Speed", "Stays above 70 in a strong trend"])
+    end
+  end
+
   it "wants a table of contents from three headings" do
     expect(body).to be_table_of_contents
     expect(described_class.new("<h2>One</h2><h2>Two</h2>")).not_to be_table_of_contents

@@ -6,6 +6,7 @@ class ArticleBody
   Question = Data.define(:question, :answer)
   TABLE_OF_CONTENTS_MINIMUM = 3
   LONGEST_NAME_ON_ONE_LINE = 12
+  MOST_LETTERS_BESIDE_A_FIGURE = 14
 
   attr_reader :headings, :faq
 
@@ -17,6 +18,7 @@ class ArticleBody
     @faq = faq_questions
     open_tables_to_the_keyboard
     wrap_long_names
+    set_words_apart_from_figures
     [@fragment, @takeaways].compact.each { |part| keep_french_spaces(part) }
   end
 
@@ -74,6 +76,18 @@ class ArticleBody
     (@fragment.css(".article-table-wrap tbody th") - @fragment.css(".article-data th")).each do |name|
       name.add_class("article-name-wraps") if name.text.squish.size > LONGEST_NAME_ON_ONE_LINE
     end
+  end
+
+  # By whole columns, so that none mixes the font of the text and that of the figures.
+  def set_words_apart_from_figures
+    (@fragment.css(".article-table-wrap tbody") - @fragment.css(".article-data tbody")).each do |body|
+      columns = body.css("td").group_by { |cell| cell.xpath("count(preceding-sibling::*)") }.values
+      columns.select { |cells| words?(cells.map(&:text)) }.flatten.each { |cell| cell.add_class("article-cell-words") }
+    end
+  end
+
+  def words?(texts)
+    texts.none?(/\d/) || texts.sum { |text| text.scan(/\p{L}/).size } > MOST_LETTERS_BESIDE_A_FIGURE * texts.size
   end
 
   # The FAQ runs from h2#faq to the next h2: each h3 is a question, the elements up to the next h3 its answer.
