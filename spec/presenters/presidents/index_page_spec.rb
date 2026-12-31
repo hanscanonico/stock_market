@@ -30,6 +30,16 @@ RSpec.describe Presidents::IndexPage do
     expect(index(0, 10, 20)).to have_attributes(ahead: 1, rises: 2)
   end
 
+  it "draws no president without a change per year, and nothing for a single one", :aggregate_failures do
+    terms = [4.0, -2.0, nil].map.with_index do |yearly, i|
+      index(5).result.terms.first.with(from: Date.new(2017 + (4 * i), 1, 20), yearly: yearly)
+    end
+    drawn = ->(some) { index(5).then { it.with(result: it.result.with(terms: some)) }.chart }
+
+    expect(drawn.call(terms).values.values).to eq([4.0, -2.0])
+    expect(drawn.call(terms.last(2))).to be_nil
+  end
+
   it "has nobody in office from the day the term ends, even if the prices stop before", :aggregate_failures do
     travel_to(Date.new(2029, 1, 20))
 

@@ -31,6 +31,10 @@ module Presidents
       def compared = current && days >= MIN_DAYS ? completed.filter_map(&:same_day) : []
       def compared? = compared.size >= MIN_COMPARED
       def columns = compared? ? [*COLUMNS, :same_day] : COLUMNS
+
+      # A president in office for less than a year has no change per year yet.
+      def paced = result.terms.select(&:yearly)
+      def chart = (Charts::Columns.new(paced.to_h { [it.from, it.yearly] }) if paced.many?)
       def ahead = compared.count { |change| change > current.change }
     end
 

@@ -15,6 +15,9 @@ en:
     pace: "Best change per year: %{best} (%{best_change}). Worst: %{worst} (%{worst_change})."
     since: "since %{year}"
     up_to: "%{years}, up to %{date}"
+    charts:
+      sp500: "The S&P 500's change per year under each president, by the year they took office"
+      cac40: "The CAC 40's change per year under each president, by the year they took office"
     tables:
       sp500: "S&P 500 by president, in %"
       cac40: "CAC 40 by president, in %"

@@ -15,6 +15,9 @@ fr:
     pace: "Meilleure variation par an : %{best} (%{best_change}). La pire : %{worst} (%{worst_change})."
     since: "depuis %{year}"
     up_to: "%{years}, jusqu'au %{date}"
+    charts:
+      sp500: "La variation par an du S&P 500 sous chaque président, selon l'année de son entrée en fonction"
+      cac40: "La variation par an du CAC 40 sous chaque président, selon l'année de son entrée en fonction"
     tables:
       sp500: "Le S&P 500 par président, en %"
       cac40: "Le CAC 40 par président, en %"

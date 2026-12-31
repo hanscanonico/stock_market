@@ -9,6 +9,13 @@ module PresidentsHelper
     facts
   end
 
+  def president_chart_words(index)
+    title = t("presidents.charts.#{index.key}")
+    { title: title, label: title,
+      rows: index.paced.map { |term| [president_on_chart(index, term), article_percent(term.yearly)] },
+      short_names: every_other_name(index.paced.map { it.from.year }) }
+  end
+
   def president_so_far_text(index, so_far)
     t("presidents.current_html", name: index.current.name, from: l(index.current.from, format: :session),
                                  **so_far_texts(so_far))
@@ -23,6 +30,12 @@ module PresidentsHelper
   end
 
   private
+
+  # On one line of a phone: the table under the chart dates the last close.
+  def president_on_chart(index, term)
+    years = term == index.current ? t("presidents.since", year: term.from.year) : president_years(index, term)
+    "#{term.name}, #{years}"
+  end
 
   def president_same_day_text(index)
     t("#{index.scope}.same_day", days: index.days, ahead: index.ahead, count: index.compared.size)

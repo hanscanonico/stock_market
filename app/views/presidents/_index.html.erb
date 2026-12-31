@@ -5,6 +5,7 @@
     <li class="mt-1"><%= fact %></li>
   <% end %>
 </ul>
+<%= render "shared/column_chart", chart: index.chart, **president_chart_words(index) if index.chart %>
 <h3 class="mt-6"><%= t("#{index.scope}.tables.#{index.key}") %></h3>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("#{index.scope}.tables.#{index.key}") %>">
   <table class="period-table period-table-compact">
