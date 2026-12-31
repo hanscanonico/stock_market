@@ -10,6 +10,15 @@ module NextYearsHelper
     group.key.is_a?(Integer) ? next_year_run_name(group.key) : t("next_years.kinds.#{group.key}")
   end
 
+  def next_years_chart_words(index)
+    changes = index.chart.values
+    { title: t("next_years.chart.title"), label: t("next_years.chart.label", name: index.name),
+      series: %w[next_year change].map { t("next_years.columns.#{it}") },
+      keys: %w[next that].map { t("next_years.chart.#{it}") },
+      rows: changes.map { |year, figures| [year, *figures.map { article_percent(it) }] },
+      short_names: [t("next_years.chart.best"), *([nil] * (changes.size - 2)), t("next_years.chart.worst")] }
+  end
+
   # The asterisk is explained under the table.
   def next_year_change_cell(year)
     text = article_percent(year&.change)

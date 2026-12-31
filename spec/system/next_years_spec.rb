@@ -54,6 +54,26 @@ RSpec.describe "The year after a good or a bad year" do
       expect(page).to have_text("may be chance").and have_text("without dividends")
     end
 
+    it "draws what the next year did from the best finished year to the worst", :aggregate_failures do
+      visit "/next-year-returns"
+
+      expect(small_chart).to include(label: "S&P 500: what the next year did, from the best year to the worst",
+                                     legend: ["The next year", "The year itself"])
+      expect(small_chart[:readings].flatten).to eq(["2023 · Next year −6.0% · Change +30.0%", "2018 · Next year +4.0% · Change +25.0%",
+                                                    "2022 · Next year +30.0% · Change +6.0%", "2021 · Next year +6.0% · Change +5.0%",
+                                                    "2019 · Next year −20.0% · Change +4.0%", "2024 · Next year +8.0% · Change −6.0%",
+                                                    "2017 · Next year +25.0% · Change −10.0%", "2020 · Next year +5.0% · Change −20.0%"])
+      expect(small_chart[:names]).to eq(["Best year", "Worst year"])
+    end
+
+    it "draws nothing with a single year to compare", :aggregate_failures do
+      Asset.destroy_all
+      seed_index("^GSPC", [-10, 25], last: Date.new(2018, 12, 31))
+      visit "/next-year-returns"
+
+      expect(page).to have_css("h2", text: "S&P 500").and have_no_css(".small-chart")
+    end
+
     it "puts the CAC 40 first in French, and opens from its guide", :aggregate_failures do
       visit "/fr/articles/performance-cac-40-historique"
       click_link "ce que la Bourse a fait après une bonne ou une mauvaise année"
@@ -63,6 +83,8 @@ RSpec.describe "The year after a good or a bad year" do
       expect(facts).to eq(["2025 : +8,0 %",
                            "Après les années passées entre 0 % et +10 %, l'indice a monté l'année suivante 2 fois sur 3. " \
                            "Après une année quelconque : 6 fois sur 8."])
+      expect(small_chart[:label]).to eq("CAC 40\u00A0: ce qu'a fait l'année suivante, de la meilleure année à la pire")
+      expect(small_chart[:legend]).to eq(["L'année suivante", "L'année elle-même"])
       expect(rows(1).second).to eq("2 hausses de suite | 1 sur 2 | +5,0 % | −20,0 % 2020")
     end
 

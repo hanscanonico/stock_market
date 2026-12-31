@@ -49,6 +49,13 @@ en:
     kinds_label: "%{name}: the year after each kind of year"
     runs_table: "After a run of gains or falls"
     runs_label: "%{name}: the year after a run of gains or falls"
+    chart:
+      title: "What the next year did, from the best year to the worst"
+      label: "%{name}: what the next year did, from the best year to the worst"
+      next: "The next year"
+      that: "The year itself"
+      best: "Best year"
+      worst: "Worst year"
     years_table: "Every year, from best to worst, and the next one"
     years_label: "%{name}: change of every year and of the next one"
     columns:

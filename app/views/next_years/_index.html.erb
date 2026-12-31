@@ -10,6 +10,7 @@
                      kind: "run", groups: index.runs %>
 <p class="mt-2"><%= t("next_years.first_run", year: index.years.first.year) %></p>
 <h3 class="mt-6"><%= t("next_years.years_table") %></h3>
+<%= render "shared/column_chart", chart: index.chart, **next_years_chart_words(index) if index.chart %>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("next_years.years_label", name: index.name) %>">
   <table class="period-table period-table-compact">
     <thead>
