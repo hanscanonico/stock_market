@@ -13,6 +13,17 @@ en:
       one: "This happened once. Gold rose in %{gold}, long US Treasuries in %{treasuries} and bitcoin, whose prices start in 2014, in %{bitcoin}."
       other: "This happened %{count} times. Gold rose in %{gold}, long US Treasuries in %{treasuries} and bitcoin, whose prices start in 2014, in %{bitcoin}."
     table: "Months when US stocks fell 5% or more"
+    each: "Each of those months, in %"
+    chart:
+      title: "Average change in the months when US stocks fell 5% or more"
+      rose: "rose in %{count}"
+    short_names:
+      stocks: "US stocks"
+      treasuries: "Bonds"
+      gold: "Gold"
+      euro: "Euro"
+      bitcoin: "Bitcoin"
+      cac40: "CAC 40"
     month: "Month"
     markets:
       stocks: "US stocks"

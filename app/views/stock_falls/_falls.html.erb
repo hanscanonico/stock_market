@@ -1,10 +1,10 @@
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("stock_falls.table") %>">
-  <table class="period-table">
+  <table class="period-table period-table-compact period-table-wrapping">
     <thead>
       <tr>
         <th scope="col"><%= t("stock_falls.month") %></th>
         <% page.columns.each_key do |market| %>
-          <th scope="col"><%= t("stock_falls.markets.#{market}") %></th>
+          <th scope="col"><%= t("stock_falls.short_names.#{market}") %></th>
         <% end %>
       </tr>
     </thead>
@@ -13,7 +13,7 @@
         <tr>
           <th scope="row"><%= l(fall.month, format: "%b %Y") %></th>
           <% page.columns.each_value do |symbol| %>
-            <td class="<%= article_change_class(fall.changes[symbol]) %>"><%= article_percent(fall.changes[symbol]) %></td>
+            <td class="<%= article_change_class(fall.changes[symbol]) %>"><%= article_percent(fall.changes[symbol], unit: false) %></td>
           <% end %>
         </tr>
       <% end %>
@@ -23,7 +23,7 @@
         <th scope="row"><%= t("stock_falls.rose") %></th>
         <td></td>
         <% rise_counts(page.rises).each_value do |count| %>
-          <td><%= count %></td>
+          <td><span class="whitespace-normal"><%= count %></span></td>
         <% end %>
       </tr>
     </tfoot>
