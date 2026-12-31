@@ -1,0 +1,23 @@
+en:
+  arena:
+    what_decided:
+      title: "What decided the round"
+      lead: "What each agent's best and worst purchase made or cost it: what its sales brought in and what it still held was worth at the close, less what it paid, trading costs included. An agent's purchases add up to its result."
+      best: "Best purchase"
+      worst: "Worst purchase"
+      without_best: "Without its best"
+      without_best_short: "Without its best: %{return}"
+      costs: "Costs took"
+      without_best_note: "Without its best: the return the agent would have had if the money of its best purchase had stayed in cash."
+      verdict:
+        one_purchase: "One purchase decided this round: %{winner} gained %{money} on %{asset}, more than its whole gain. Without it, its return would have been %{without}."
+        spread: "%{winner} gained the most on %{asset}: %{money}, %{share} of its gain."
+        lost: "%{winner} came first but lost money, most of all on %{asset}: %{money}."
+        shared: "It was also the best purchase of %{agents}."
+        costliest: "The round's costliest purchase: %{agent} lost %{money} on %{asset}."
+      silence:
+        unvalued: "What decided this round is not shown: what %{winner} still held at the close could not be valued."
+        no_trades: "%{winner} came first without making a single trade."
+      unvalued:
+        one: "%{agents} is left out of this table: what it still held at the close could not be valued."
+        other: "%{agents} are left out of this table: what they still held at the close could not be valued."

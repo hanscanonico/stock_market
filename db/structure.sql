@@ -426,7 +426,8 @@ CREATE TABLE public.arena_positions (
     updated_at timestamp(6) without time zone NOT NULL,
     entry_usd_price numeric(20,10),
     entry_priced_on date,
-    restated_from numeric
+    restated_from numeric,
+    settled_usd_value numeric(18,2)
 );
 
 
@@ -4202,6 +4203,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101000141'),
+('20261231230141'),
 ('20261231220150'),
 ('20261231220136'),
 ('20261231220000'),

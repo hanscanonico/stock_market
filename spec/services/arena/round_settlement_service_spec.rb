@@ -22,6 +22,12 @@ RSpec.describe Arena::RoundSettlementService do
     expect(Sentry).not_to have_received(:capture_message)
   end
 
+  it "keeps what each holding was settled at, as no sale books it" do
+    described_class.call(round: round, settle_on: settle_on)
+
+    expect(round.positions.sole).to have_attributes(status: "open", shares: 50, settled_usd_value: 5_000)
+  end
+
   it "stores what the S&P 500 returned over the round's days" do
     spy = create(:etf, symbol: "SPY")
     create(:stock_value, asset: spy, date: settle_on - 7, base_price: 500)

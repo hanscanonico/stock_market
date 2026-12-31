@@ -29,6 +29,14 @@ module ArenaNumbersHelper
     number_to_currency(value, precision: precision)
   end
 
+  # To the dollar, signed: "+$9,514" and "-$1,932", or "+9 514 $".
+  def arena_signed_money(value)
+    rounded = value&.round
+    return "—" if rounded.nil?
+
+    "#{'+' if rounded.positive?}#{number_to_currency(rounded, precision: 0)}"
+  end
+
   def arena_count(value) = number_with_delimiter(value)
 
   # A sentence that agrees with +count+ and writes it out as %{number}.
