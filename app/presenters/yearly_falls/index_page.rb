@@ -2,6 +2,8 @@
 
 module YearlyFalls
   class IndexPage
+    include BothIndexes
+
     STUDY = "yearly_falls"
     CORRECTION = 10
 
@@ -35,11 +37,6 @@ module YearlyFalls
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def last_date = indexes.map(&:last_date).max

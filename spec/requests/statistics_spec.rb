@@ -3,13 +3,10 @@
 require "rails_helper"
 
 RSpec.describe "Key figures of the indexes" do
-  def cache_reads
+  def cache_reads(&)
     keys = []
-    subscriber = ActiveSupport::Notifications.subscribe("cache_read.active_support") { |*, payload| keys << payload[:key] }
-    yield
+    ActiveSupport::Notifications.subscribed(->(*, payload) { keys << payload[:key] }, "cache_read.active_support", &)
     keys
-  ensure
-    ActiveSupport::Notifications.unsubscribe(subscriber)
   end
 
   it "reads each study once", :aggregate_failures do

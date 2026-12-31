@@ -2,6 +2,8 @@
 
 module JanuaryBarometers
   class IndexPage
+    include BothIndexes
+
     STUDY = "january_barometers"
     # New York traded on Saturdays until 1952, and our prices lack those sessions.
     SP500_SINCE = 1953
@@ -27,11 +29,6 @@ module JanuaryBarometers
 
     def initialize(locale:)
       @locale = locale
-    end
-
-    # A reader finds the index of their own market first.
-    def indexes
-      @indexes ||= (@locale == :fr ? [cac40, sp500] : [sp500, cac40]).select(&:result)
     end
 
     def last_date = indexes.map(&:last_date).max
