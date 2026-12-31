@@ -13,7 +13,8 @@ module Assistant
     takes({ symbol: SYMBOL, amount: { type: "number", exclusiveMinimum: 0, description: "Invested each time" },
             frequency: { type: "string", enum: Investments::SimulationPage::FREQUENCIES },
             from: { **DATE, description: "Of the first purchase. Ten years before the end unless given" },
-            to: { **DATE, description: "Today unless given" },
+            to: { **DATE, description: "Today unless given. A plan in an asset no longer quoted ends at its " \
+                                       "last close" },
             compare_with: SYMBOL }, required: %w[symbol amount frequency])
     annotations(**READS)
 

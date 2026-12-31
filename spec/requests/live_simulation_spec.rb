@@ -230,4 +230,16 @@ RSpec.describe "A simulation at the current price" do
       expect(update(url)).to be_empty
     end
   end
+
+  it "ends on the last close of a stock that is gone, and follows no price", :aggregate_failures do
+    gone = create(:stock, symbol: "GONE", currency: "USD")
+    seed_asset_values(gone, [Date.new(2026, 10, 1), Date.new(2026, 11, 13)]) { |_date, i| { close: 100 * (i + 1) } }
+    simulate(asset_symbol: "GONE")
+
+    expect(on_the_page["simulation_outcome"]).to include("would have been worth $400 on November 13, 2026")
+    expect(on_the_page.values.join).not_to include("today")
+    expect(followed).to be_nil
+    expect(response.parsed_body.at_css("input[name='end_date']")["value"]).to eq("2026-12-23")
+    expect(response.parsed_body.text.scan("The symbol GONE is no longer quoted").size).to eq(1)
+  end
 end

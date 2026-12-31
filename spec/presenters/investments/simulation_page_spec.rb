@@ -155,7 +155,7 @@ RSpec.describe Investments::SimulationPage do
   end
 
   describe "#error" do
-    let(:stock) { create(:stock, symbol: "ERR") }
+    let(:stock) { create(:stock, symbol: "MSFT") }
 
     before { create(:stock_value, asset: stock, date: Date.new(2026, 1, 2), close: 100.0) }
 
@@ -188,9 +188,9 @@ RSpec.describe Investments::SimulationPage do
       rate = create(:interest_rate, symbol: "^TNX")
       volatility = create(:index, symbol: "^VIX")
 
-      expect(build_page(asset_symbol: "^TNX", comparison_asset_symbol: "ERR"))
+      expect(build_page(asset_symbol: "^TNX", comparison_asset_symbol: "MSFT"))
         .to have_attributes(result: nil, error: :rate, unbuyable_asset: rate)
-      expect(build_page(asset_symbol: "ERR", comparison_asset_symbol: "^VIX"))
+      expect(build_page(asset_symbol: "MSFT", comparison_asset_symbol: "^VIX"))
         .to have_attributes(result: nil, error: :not_buyable, unbuyable_asset: volatility)
       expect(error_of(comparison_asset_symbol: create(:index, symbol: "^GSPC").symbol)).to be_nil
     end
@@ -251,6 +251,69 @@ RSpec.describe Investments::SimulationPage do
       expect(page_for(american, unpriced).chart_label)
         .to eq("Value over time of what was invested in AAPL, beside the money invested")
       expect(I18n.with_locale(:fr) { page_for(french, american).chart_label }).to include("LVMH et AAPL")
+    end
+  end
+
+  describe "a stock that is gone" do
+    let(:gone) { create(:stock, symbol: "GONE") }
+    let(:plan) { { asset_symbol: "GONE", amount: "100", frequency: "monthly", start_date: "2026-06-15" } }
+
+    before do
+      travel_to Time.utc(2026, 12, 23, 17)
+      closes = { gone => [Date.new(2026, 6, 15), Date.new(2026, 9, 18)], create(:stock, symbol: "HERE") => [Date.new(2026, 6, 15), Date.new(2026, 12, 22)] }
+      closes.each { |stock, (first, last)| seed_asset_values(stock, (first..last).select(&:on_weekday?)) { { close: 10 } } }
+    end
+
+    it "is bought, and valued, up to its last close", :aggregate_failures do
+      page = build_page(**plan)
+
+      expect(page).to have_attributes(end_date: Date.new(2026, 9, 18), ended_on: Date.new(2026, 9, 18), asked_end_date: Date.current, error: nil)
+      expect(page.result).to include(investment_count: 4, total_invested: 400.0)
+      expect(page.live_prices.symbols).to be_empty
+    end
+
+    it "ends the plan of the asset it is compared with, on either side", :aggregate_failures do
+      [%w[GONE HERE], %w[HERE GONE]].each do |first, second|
+        page = build_page(**plan, asset_symbol: first, comparison_asset_symbol: second)
+
+        expect(page.ended_on).to eq(Date.new(2026, 9, 18))
+        expect(page.sides.map { |side| side.result[:investment_count] }).to eq([4, 4])
+      end
+    end
+
+    it "ends a plan that starts on its last close, and is left out by one that starts after", :aggregate_failures do
+      expect(build_page(**plan, asset_symbol: "HERE", comparison_asset_symbol: "GONE", start_date: "2026-09-18"))
+        .to have_attributes(ended_on: Date.new(2026, 9, 18), compared?: true)
+
+      page = build_page(**plan, asset_symbol: "HERE", comparison_asset_symbol: "GONE", start_date: "2026-10-01")
+
+      expect(page).to have_attributes(error: nil, ended_on: nil, compared?: false, left_out: gone)
+      expect(page.result).to include(investment_count: 3)
+      expect(page.live_prices.symbols).to eq(%w[HERE])
+      expect(build_page(**plan, comparison_asset_symbol: "HERE", start_date: "2026-10-01").error).to eq(:no_data)
+    end
+
+    it "ends a plan that starts by default only if it was quoted ten years before the end", :aggregate_failures do
+      seed_asset_values(create(:stock, symbol: "OLD"), [Date.new(2015, 6, 15), Date.new(2015, 9, 18)]) { { close: 10 } }
+      unstarted = plan.except(:start_date).merge(asset_symbol: "HERE")
+
+      expect(build_page(**unstarted, comparison_asset_symbol: "GONE"))
+        .to have_attributes(start_date: Date.new(2016, 9, 18), ended_on: Date.new(2026, 9, 18), compared?: true)
+      expect(build_page(**unstarted, comparison_asset_symbol: "OLD"))
+        .to have_attributes(start_date: Date.new(2016, 12, 23), ended_on: nil, left_out: Asset.find_by_symbol("OLD"))
+    end
+
+    it "keeps an earlier end, and has no price for a plan that starts later", :aggregate_failures do
+      expect(build_page(**plan, end_date: "2026-08-20").end_date).to eq(Date.new(2026, 8, 20))
+      expect(build_page(**plan, start_date: "2026-10-01").error).to eq(:no_data)
+      expect(build_page(**plan, start_date: "2026-10-01", end_date: "2026-09-25").error).to eq(:start_after_end)
+    end
+
+    it "runs up to today while its prices are only late" do
+      late = create(:stock, symbol: "AAPL")
+      seed_asset_values(late, [Date.new(2026, 6, 15), Date.new(2026, 9, 18)]) { { close: 10 } }
+
+      expect(build_page(**plan, asset_symbol: "AAPL").ended_on).to be_nil
     end
   end
 

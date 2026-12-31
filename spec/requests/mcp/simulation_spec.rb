@@ -76,6 +76,13 @@ RSpec.describe "An investment simulation through MCP" do
     expect(note).to eq("S&P 500: dividends are left out, as in the index itself, so its amounts are lower than those of a fund that reinvests them.")
   end
 
+  it "ends at the last close of a stock that is gone, and says so", :aggregate_failures do
+    seed_asset_values(create(:stock, symbol: "GONE"), (Date.new(2026, 9, 1)..Date.new(2026, 10, 30)).select(&:on_weekday?))
+    answer = ask(**plan.except(:to), symbol: "GONE")
+
+    expect(answer).to include("to" => "2026-10-30", "note" => a_string_including("The symbol GONE is no longer quoted."))
+  end
+
   it "says what can't be simulated", :aggregate_failures do
     create(:interest_rate, symbol: "^TNX", name: "10-year yield")
     { { symbol: "^TNX" } => "10-year yield", { from: "2026-12-01" } => "The start date must be before the end date.", { from: "last year" } => "is not a date",

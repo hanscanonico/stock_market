@@ -127,6 +127,15 @@ RSpec.describe InvestmentSimulationHelper do
       expect(helper.simulation_notes(simulate(cac40, dax)).sole).to start_with("CAC 40: dividends are left out, as in the index itself")
       expect(helper.simulation_notes(simulate(stock, frequency: "once"))).to be_empty
     end
+
+    it "says that a stock is gone where its last close ends the plan before the end asked for", :aggregate_failures do
+      gone = trade(create(:stock, symbol: "GONE"), 100.0, 200.0)
+      notice = "The symbol GONE is no longer quoted. Its last price is from Feb 2, 2026."
+
+      expect([helper.simulation_notes(simulate(gone)), helper.simulation_notes(simulate(stock, gone))]).to eq([[notice], [notice]])
+      expect(I18n.with_locale(:fr) { helper.simulation_notes(simulate(gone)) }).to eq(["Le symbole GONE n'est plus coté. Son dernier prix date du 2 février 2026."])
+      expect(helper.simulation_notes(simulate(gone, end_date: "2026-02-02"))).to be_empty
+    end
   end
 
   describe "#simulation_waiting" do
