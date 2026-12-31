@@ -22,6 +22,7 @@ module MarketStatistics
       "/index-statistics" => "statistics",
       "/sp-500-in-euros" => "currency_years",
       "/holding-periods" => "holding_periods",
+      "/dogs-of-the-dow" => "dogs_of_the_dow",
       "/monthly-investing-results" => "monthly_plans",
       "/monthly-investing-day" => "purchase_days",
       "/next-year-returns" => "next_years",

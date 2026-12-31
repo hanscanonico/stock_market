@@ -1,0 +1,6 @@
+<% if (record = page.record) %>
+  <p class="mt-4"><strong><%= t("dogs_of_the_dow.answers.#{record.answer}") %></strong> <%= dogs_record_text(record) %></p>
+<% end %>
+<% if (year = page.under_way) && year.average && year.fund %>
+  <p class="mt-2"><%= t("dogs_of_the_dow.so_far", previous: year.year - 1, date: dogs_date(year.as_of), change: dogs_change(year.average), fund: dogs_change(year.fund)) %></p>
+<% end %>

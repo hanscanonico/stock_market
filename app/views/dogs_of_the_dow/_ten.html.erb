@@ -1,0 +1,43 @@
+<%# locals: (year:, page:, title:) %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= title %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("dogs_of_the_dow.columns.stock") %></th>
+        <th scope="col"><%= t("dogs_of_the_dow.columns.yield") %> <span class="period-table-note"><%= t("dogs_of_the_dow.columns.yield_note") %></span></th>
+        <% if year.begun? %>
+          <th scope="col">
+            <%= t("dogs_of_the_dow.columns.change") %>
+            <span class="period-table-note"><%= t("dogs_of_the_dow.columns.change_note") %></span>
+            <span class="period-table-note"><%= t("dogs_of_the_dow.to_date", date: dogs_date(year.as_of)) %></span>
+          </th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% year.dogs.each do |dog| %>
+        <tr>
+          <th scope="row">
+            <%= link_to_if page.listed?(dog.symbol), page.name_of(dog.symbol), instrument_path(dog.symbol) %>
+            <span class="period-table-note"><%= dog.symbol %></span>
+          </th>
+          <td><%= article_percent(dog.yield, signed: false, precision: 2) %></td>
+          <% if year.begun? %>
+            <td class="<%= article_change_class(dog.change) %>"><%= dogs_change(dog.change) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <% if year.begun? %>
+      <tfoot>
+        <% { average: year.average, fund: year.fund }.each do |line, change| %>
+          <tr>
+            <th scope="row"><%= t("dogs_of_the_dow.#{line}") %></th>
+            <td></td>
+            <td class="<%= article_change_class(change) %>"><%= dogs_change(change) %></td>
+          </tr>
+        <% end %>
+      </tfoot>
+    <% end %>
+  </table>
+</div>

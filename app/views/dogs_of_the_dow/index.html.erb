@@ -1,0 +1,38 @@
+<% set_seo(title: t("dogs_of_the_dow.seo.title"), description: t("dogs_of_the_dow.seo.description"), canonical: dogs_of_the_dow_path, share_card: "dogs_of_the_dow") %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("dogs_of_the_dow.title") %></h1>
+  <p class="page-lead"><%= t("dogs_of_the_dow.intro") %></p>
+  <% if @page.last_date %>
+    <%= render "answer", page: @page %>
+    <%= render layout: "shared/sections" do %>
+      <% if (year = @page.under_way) %>
+        <%= section_title t("dogs_of_the_dow.ten_of", year: year.year) %>
+        <%= render "ten", year: year, page: @page, title: t("dogs_of_the_dow.ten_of", year: year.year) %>
+        <% if year.ranked_on %><p class="text-muted text-sm mt-2"><%= t("dogs_of_the_dow.set_on", date: dogs_date(year.ranked_on)) %></p><% end %>
+      <% end %>
+      <% if (year = @page.coming) %>
+        <% title = t("dogs_of_the_dow.#{year.provisional ? 'ranked_now' : 'ten_of'}", year: year.year) %>
+        <%= section_title title %>
+        <p class="mt-2"><%= dogs_coming_text(year) %></p>
+        <%= render "ten", year: year, page: @page, title: title %>
+      <% end %>
+      <%= render "years", page: @page %>
+
+      <%= section_title t("dogs_of_the_dow.reading.title") %>
+      <% %w[dividends luck lists].each do |note| %>
+        <p class="mt-2"><%= t("dogs_of_the_dow.reading.#{note}") %></p>
+      <% end %>
+      <% if (ranked = @page.ranked) %><p class="mt-2"><%= dogs_ranked_text(ranked, @page.checked_on(ranked)) %></p><% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("yearly_runs.nav"), yearly_runs_path %></li>
+        <li><%= link_to t("next_years.nav"), next_years_path %></li>
+        <li><%= link_to t("january_effects.nav"), january_effects_path %></li>
+        <li><%= link_to t("super_bowls.nav"), super_bowls_path %></li>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>
