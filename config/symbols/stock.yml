@@ -2479,10 +2479,6 @@ VMC:
 VMRK:
   name: Vivmark Residential
   currency: USD
-VRNS:
-  name: Varonis Systems Inc.
-  currency: USD
-  arena: by_name
 VRSK:
   name: Verisk Analytics Inc.
   currency: USD
