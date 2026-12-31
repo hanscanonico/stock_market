@@ -19,4 +19,15 @@ RSpec.describe Charts::Scale do
 
     expect(scale.round_values(scale.round_step(5))).to eq([0, 0.1, 0.2, 0.3].map(&:rationalize))
   end
+
+  it "takes a finer step rather than two round values, unless it crowds the box", :aggregate_failures do
+    values = lambda do |low, high|
+      scale = described_class.new([low, high], least: 0, height: 100.0)
+      scale.round_values(scale.round_step(5))
+    end
+
+    expect(values.call(-98.0, 198.0)).to eq([-50, 0, 50, 100, 150])
+    expect(values.call(0.0, 101.0)).to eq([0, 50, 100])
+    expect(values.call(-42.6, 90.9)).to eq([0, 50])
+  end
 end

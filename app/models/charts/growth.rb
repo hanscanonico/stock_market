@@ -8,7 +8,7 @@ module Charts
     MOST_LEVELS = 6
     MOST_READINGS = 150
     # Round amounts are these times a power of ten: the closest marks that stay within MOST_LEVELS.
-    ROUND_DIGITS = [[1, 2, 5], [1, 3], [1]].freeze
+    ROUND_DIGITS = [[1, 1.5r, 2, 3, 5, 7], [1, 2, 5], [1, 3], [1]].freeze
 
     Reading = Data.define(:date, :amounts, :across)
 

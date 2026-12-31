@@ -18,6 +18,10 @@ RSpec.describe Charts::Growth do
     expect(levels(3_838_010, 54_671).map(&:value)).to eq([100, 1_000, 10_000, 100_000, 1_000_000])
   end
 
+  it "takes closer ones where the lines cover little" do
+    expect(levels(310, 98).map(&:value)).to eq([100, 150, 200, 300])
+  end
+
   it "marks the line of the first sum", :aggregate_failures do
     expect(levels(400, 25).map { |level| [level.value, level.height, level.marked] })
       .to eq([[50, 75.0, false], [100, 50.0, true], [200, 25.0, false]])
