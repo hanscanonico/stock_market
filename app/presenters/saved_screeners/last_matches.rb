@@ -10,13 +10,13 @@ module SavedScreeners
     # By saved search, without those whose last run found nothing or came before its assets were kept.
     def self.of(screeners)
       ids = screeners.index_with { |screener| Array(screener.last_matched_asset_ids) }.compact_blank
-      assets = Asset.where(id: ids.values.flat_map { |found| found.first(MOST) }).index_by(&:id)
-      ids.transform_values { |found| new(assets.values_at(*found.first(MOST)).compact, count: found.size) }
+      assets = Asset.where(id: ids.values.flatten).index_by(&:id)
+      ids.transform_values { |found| new(assets.values_at(*found).compact) }
     end
 
-    def initialize(shown, count:)
-      @shown = shown
-      @hidden_count = [count - MOST, 0].max
+    def initialize(assets)
+      @shown = assets.first(MOST)
+      @hidden_count = assets.size - @shown.size
     end
   end
 end

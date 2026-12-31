@@ -22,12 +22,13 @@ RSpec.describe SavedScreeners::LastMatches do
     expect(matches.hidden_count).to eq(3)
   end
 
-  it "leaves out an asset deleted since" do
-    kept, deleted = create_list(:stock, 2)
-    found = screener(deleted.id, kept.id)
+  it "names the next one in place of an asset deleted since" do
+    stub_const("#{described_class}::MOST", 2)
+    deleted, *kept = create_list(:stock, 4)
+    found = screener(deleted.id, *kept.map(&:id))
     deleted.destroy!
 
-    expect(described_class.of([found]).values.sole).to have_attributes(shown: [kept], hidden_count: 0)
+    expect(described_class.of([found]).values.sole).to have_attributes(shown: kept.first(2), hidden_count: 1)
   end
 
   it "has nothing for a run that found nothing, or that came before the assets were kept" do

@@ -99,6 +99,16 @@ RSpec.describe EvaluateSavedScreenersJob do
     end
   end
 
+  describe "the order of what the last run found" do
+    it "is that of the symbols" do
+      last, first = %w[ZZZ AAA].map { |symbol| create(:stock, symbol: symbol).tap { |stock| create_values(stock) } }
+      screener = matching_screener
+
+      described_class.perform_now
+      expect(screener.reload.last_matched_asset_ids).to eq([first.id, last.id])
+    end
+  end
+
   describe "fingerprint grouping" do
     it "scans once for identical screens saved by different users" do
       create_values(asset)
