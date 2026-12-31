@@ -150,6 +150,10 @@ production:
   asset_peers_refresh:
     class: AssetPeersRefreshJob
     schedule: "0 8 * * 0"
+  # After the catch-up, which stores the closes of New York that the first syncs missed.
+  letters:
+    class: LettersJob
+    schedule: "20 11 * * *"
   retention_sweep:
     class: Maintenance::RetentionJob
     schedule: "0 1 * * *"

@@ -1,0 +1,29 @@
+.letter-questions {
+  margin-bottom: var(--space-2);
+  color: var(--ink-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.letter-questions > p {
+  margin: 0;
+}
+
+.letter-questions > ul {
+  margin: var(--space-1) 0 0;
+  padding-left: var(--space-5);
+}
+
+.letter-falls {
+  border: 0;
+  margin-inline: 0;
+  margin-top: var(--space-4);
+  padding: 0;
+}
+
+.letter-fall + .letter-fall {
+  margin-top: var(--space-3);
+}
+
+.letter-fall .form-help {
+  margin-left: calc(var(--space-5) + var(--space-2));
+}

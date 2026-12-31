@@ -1,0 +1,13 @@
+<%= t(".reason", fall: @arrival.size, date: l(@arrival.written_on, format: :long)) %>
+
+----------------------------------------
+<%= @arrival.body %>
+----------------------------------------
+
+<%= letter_arrival_entered(@arrival) %>
+
+<%= t(".before", year: @arrival.since_year, fall: @arrival.size, count: @arrival.earlier_count) %><% if @arrival.median_days_back %> <%= t(".back", duration: correction_duration(@arrival.median_days_back)) %><% end %>
+
+<%= t(".deleted") %>
+<%= t(".again") %><%= t("arena.colon") %><%= new_letter_url %>
+<%= t(".falls") %><%= t("arena.colon") %><%= corrections_url %>

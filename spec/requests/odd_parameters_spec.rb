@@ -30,7 +30,7 @@ RSpec.describe "Odd parameters" do
     path = route.format(route.required_parts.index_with do |part|
       records[[controller, part]] || (slugs[controller] if %i[slug id].include?(part)) || path_values.fetch(part, "1")
     end)
-    [path, needed["#{controller}##{route.defaults[:action]}"]]
+    [path, needed["#{controller}##{route.defaults[:action]}"] || records[[controller, :query]]]
   end
 
   # The parameters that a page can read: those its controllers name, other actions aside, and the classes they call.
@@ -71,7 +71,8 @@ RSpec.describe "Odd parameters" do
     apple = Asset.find_by!(symbol: "AAPL")
     { ["indicator_alerts", :id] => create(:indicator_alert, user: member, asset: apple).id,
       ["price_alerts", :id] => create(:price_alert, user: member, asset: apple).id,
-      ["arena/backtests", :token] => create(:arena_backtest, user: member).token }
+      ["arena/backtests", :token] => create(:arena_backtest, user: member).token,
+      ["my_letters", :query] => "token=#{create(:letter).token}" }
   end
 
   before do

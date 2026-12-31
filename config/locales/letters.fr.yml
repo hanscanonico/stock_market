@@ -1,0 +1,87 @@
+fr:
+  activerecord:
+    attributes:
+      letter:
+        body: "Votre lettre"
+        email: "Votre adresse e-mail"
+        fall: "La baisse"
+  letters:
+    nav: "Une lettre à vous-même pour la prochaine baisse"
+    seo:
+      title: "Écrivez-vous une lettre pour la prochaine baisse de la Bourse"
+      description: "Écrivez-vous pendant que la Bourse est calme. Nous vous renvoyons votre lettre le jour où le S&P 500 clôture 10 % ou 20 % sous son sommet, une seule fois, puis nous l'effaçons. Gratuit, sans compte."
+    new:
+      title: "Une lettre à vous-même, pour le jour où la Bourse baisse"
+      intro: "Écrivez-vous maintenant, à tête reposée. Nous vous renvoyons votre lettre le jour où le S&P 500 clôture 10 % ou 20 % sous son sommet, puis nous l'effaçons."
+      questions:
+        title: "Quelques questions pour vous aider"
+        why: "Pourquoi ai-je acheté ce que je possède ?"
+        plan: "Que ferai-je si la Bourse baisse de 20 % ?"
+        not: "Que ne ferai-je pas ?"
+      body_hint: "Jusqu'à %{count} caractères. Écrivez pour vous-même, un jour où tout va mal."
+      fall_legend: "Me l'envoyer quand le S&P 500 aura baissé de"
+      fall_choice: "%{fall} % depuis son sommet"
+      line: "À sa première clôture à %{line} ou moins."
+      waiting: "Une baisse de %{fall} % est en cours depuis le %{date} : la lettre attendrait la suivante."
+      email_hint: "Nous envoyons un lien pour la confirmer. Pas besoin de compte."
+      submit: "Garder ma lettre jusque-là"
+      full: "Nous avons envoyé tous les e-mails possibles aujourd'hui. Revenez demain : votre lettre est toujours dans le cadre ci-dessous, vous pouvez la copier."
+      latest: "Le S&P 500 a clôturé à %{close} le %{date}."
+      history: "Depuis %{year}, il a clôturé %{ten} fois 10 % ou plus sous son sommet, et %{twenty} fois 20 % ou plus. Personne ne sait quand viendra la prochaine."
+      private:
+        title: "Ce que devient votre lettre"
+        encrypted: "Elle est chiffrée dans notre base de données et ne sert à rien d'autre. L'e-mail qui vous la renvoie, lettre comprise, reste dans les journaux de notre service d'envoi d'e-mails aussi longtemps que ce service les garde."
+        once: "Elle est envoyée une seule fois, après la première clôture au-delà de la baisse choisie. Une baisse déjà en cours ne compte pas : la lettre attend la suivante."
+        deleted: "Une fois envoyée, elle est effacée. D'ici là, un e-mail par an vous rappelle qu'elle attend, avec un lien pour la modifier ou l'effacer."
+        policy_html: "Notre %{policy} dit ce que nous gardons et pour combien de temps."
+        policy: "politique de confidentialité"
+    sent:
+      title: "Regardez votre boîte de réception"
+      body: "Nous avons envoyé un lien à l'adresse indiquée. Votre lettre attend ce clic : d'ici là, nous n'envoyons rien d'autre, et une lettre non confirmée est effacée au bout de deux jours."
+      spam: "Rien au bout de quelques minutes ? Regardez dans vos courriers indésirables."
+    mine:
+      seo_title: "Votre lettre"
+      description: "Votre lettre à vous-même, gardée jusqu'à la prochaine baisse du S&P 500."
+      confirm_title: "Confirmez votre lettre"
+      confirm_question: "Le %{date}, quelqu'un a écrit une lettre sur VantageLedger, à envoyer à cette adresse le jour où le S&P 500 aura baissé de %{fall} % depuis son sommet. Était-ce vous ?"
+      confirm: "Oui, gardez ma lettre"
+      not_me: "Ce n'était pas moi : l'effacer"
+      title: "Votre lettre"
+      waiting: "Elle attend la première clôture du S&P 500 %{fall} % sous son sommet après celle du %{date}."
+      save: "Enregistrer les modifications"
+      delete_title: "L'effacer"
+      delete_warning: "Elle disparaîtra pour de bon, et nous ne vous en reparlerons plus."
+      delete: "Effacer ma lettre"
+      confirmed: "Votre lettre est gardée. Elle attend le jour où la Bourse baissera."
+      changed: "Vos modifications sont enregistrées."
+      deleted: "Votre lettre est effacée."
+      expired:
+        title: "Ce lien a expiré"
+        body: "Le lien d'un e-mail sur une lettre fonctionne %{months} mois, ou jusqu'à ce que la lettre soit envoyée ou effacée."
+        next: "Tant qu'une lettre attend, un rappel arrive une fois par an avec un nouveau lien."
+        write: "Écrire une nouvelle lettre"
+  letter_mailer:
+    confirmation:
+      subject: "Confirmez votre lettre à vous-même"
+      written: "Quelqu'un, sans doute vous, a écrit une lettre sur VantageLedger, à envoyer à cette adresse le jour où le S&P 500 aura baissé de %{fall} % depuis son sommet."
+      ask: "Confirmez-la, et elle attendra ce jour-là :"
+      link: "Confirmer ma lettre"
+      not_me: "Si ce n'était pas vous, ignorez cet e-mail : la lettre sera effacée dans deux jours sans avoir été envoyée."
+    arrival:
+      subject: "Le S&P 500 a baissé de %{fall} % : voici votre lettre"
+      reason: "Vous lisez ceci parce que le S&P 500 a baissé de %{fall} % depuis son sommet. Voici ce que vous avez écrit le %{date} :"
+      entered: "Le %{entered}, le S&P 500 a clôturé pour la première fois %{fall} % ou plus sous son sommet : %{high_close}, le %{high_date}. Sa dernière clôture, le %{date}, était à %{close} : %{change} depuis ce sommet."
+      entered_over: "Le %{entered}, le S&P 500 a clôturé pour la première fois %{fall} % ou plus sous son sommet."
+      before:
+        one: "Depuis %{year}, il avait déjà baissé une fois de %{fall} % ou plus."
+        other: "Depuis %{year}, il avait déjà baissé %{count} fois de %{fall} % ou plus."
+      back: "La moitié de ces baisses étaient effacées en %{duration} environ, en comptant depuis le sommet."
+      deleted: "Votre lettre est désormais effacée de notre base de données."
+      again: "En écrire une autre pour la prochaine fois"
+      falls: "Chaque baisse de 10 % depuis 1950"
+    reminder:
+      subject: "Votre lettre attend toujours une baisse de %{fall} %"
+      waiting: "Le %{date}, vous vous êtes écrit une lettre, à envoyer le jour où le S&P 500 aura baissé de %{fall} % depuis son sommet. Elle attend toujours."
+      manage: "Vous pouvez la lire, la modifier ou l'effacer ici :"
+      link: "Ma lettre"
+      keep: "Si vous ne faites rien, elle continue d'attendre, et nous vous écrirons de nouveau dans un an."

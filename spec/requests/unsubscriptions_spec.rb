@@ -110,7 +110,7 @@ RSpec.describe "Stopping an email from the email" do
     get path("claude_trades")
 
     expect(response.parsed_body.css("script, meta[name^=posthog], meta[name^=sentry]")).to be_empty
-    expect(response.parsed_body.at("meta[name=referrer]")["content"]).to eq("no-referrer")
+    expect(response.parsed_body.at("meta[name=referrer]")["content"]).to eq("strict-origin")
   end
 
   it "leads back to what the emails were about" do

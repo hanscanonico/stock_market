@@ -3,7 +3,8 @@
   <head>
     <title><%= content_for(:title) || SeoHelper::SITE_NAME %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="referrer" content="no-referrer">
+    <%# The origin alone: the address holds a token, and a form's post needs an origin to pass the CSRF check. %>
+    <meta name="referrer" content="strict-origin">
     <%= yield :head %>
     <link rel="icon" href="<%= SeoHelper::LOGO_PATH %>" type="image/png">
     <%= stylesheet_link_tag site_stylesheet %>

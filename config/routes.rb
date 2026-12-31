@@ -201,6 +201,9 @@ Rails.application.routes.draw do
     resources :quarters, path: "returns-by-quarter", only: :index
     resources :half_years, path: "sell-in-may", only: :index
     resources :weekdays, path: "returns-by-weekday", only: :index
+    resources :letters, path: "letter-to-yourself", only: %i[new create], path_names: { new: "" } do
+      get :sent, on: :collection
+    end
     resources :overnight_returns, path: "overnight-returns", only: :index
     resources :month_turns, path: "turn-of-the-month", only: :index
     resources :next_years, path: "next-year-returns", only: :index
@@ -317,6 +320,9 @@ Rails.application.routes.draw do
     resource :confirmation, path: "confirm/:token", only: %i[show create]
     resource :stop, path: "stop/:token", only: %i[show create]
     resource :renewal, path: "again/:token", only: %i[show create]
+  end
+  resource :my_letter, path: "my-letter", only: %i[show update destroy] do
+    post :confirm
   end
 
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks

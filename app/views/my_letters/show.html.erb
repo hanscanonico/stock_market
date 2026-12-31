@@ -1,0 +1,40 @@
+<% set_seo(title: t("letters.mine.seo_title"), description: t("letters.mine.description"), noindex: true) %>
+
+<div class="container-narrow mt-6 mb-8">
+  <div class="mb-4"><%= render "shared/flash_messages" %></div>
+  <% if @letter.confirmed? %>
+    <h1><%= t("letters.mine.title") %></h1>
+    <p class="page-lead"><%= t("letters.mine.waiting", fall: @letter.fall_was, date: l(@letter.after_date_was, format: :session)) %></p>
+
+    <%= form_with_errors(model: @letter, url: my_letter_path, method: :patch) do |f| %>
+      <%= hidden_field_tag :token, params[:token] %>
+      <div class="form-group">
+        <%= f.label :body, class: "form-label" %>
+        <%= f.text_area :body, rows: 12, required: true, maxlength: Letter::MAX_LENGTH, class: "form-textarea form-textarea-lg" %>
+      </div>
+      <fieldset class="form-group letter-falls">
+        <legend class="form-label"><%= t("letters.new.fall_legend") %></legend>
+        <% Letter::FALLS.each do |fall| %>
+          <div class="form-group-radio">
+            <%= f.radio_button :fall, fall, class: "form-radio" %>
+            <%= f.label :fall, t("letters.new.fall_choice", fall: fall), value: fall, class: "form-radio-label" %>
+          </div>
+        <% end %>
+      </fieldset>
+      <div class="form-actions">
+        <%= f.submit t("letters.mine.save"), class: "btn btn-primary" %>
+      </div>
+    <% end %>
+
+    <h2 class="mt-8"><%= t("letters.mine.delete_title") %></h2>
+    <p class="mb-4"><%= t("letters.mine.delete_warning") %></p>
+    <%= button_to t("letters.mine.delete"), my_letter_path, method: :delete, params: { token: params[:token] }, class: "btn btn-danger" %>
+  <% else %>
+    <h1><%= t("letters.mine.confirm_title") %></h1>
+    <p class="page-lead"><%= t("letters.mine.confirm_question", date: l(@letter.written_on, format: :session), fall: @letter.fall) %></p>
+    <div class="flex flex-wrap gap-3">
+      <%= button_to t("letters.mine.confirm"), confirm_my_letter_path, params: { token: params[:token] }, class: "btn btn-primary" %>
+      <%= button_to t("letters.mine.not_me"), my_letter_path, method: :delete, params: { token: params[:token] }, class: "btn btn-secondary" %>
+    </div>
+  <% end %>
+</div>
