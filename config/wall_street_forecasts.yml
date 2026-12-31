@@ -1,0 +1,81 @@
+# What to keep and leave out, and how to add a year: docs/adr/0051-wall-street-forecasts.md
+sources:
+  famag_2015_12_22:
+    publisher: "Bloomberg News via Financial Advisor"
+    url: "https://www.fa-mag.com/news/beware-2016-forecasts--most-got-2015-wrong-24339.html"
+    published_on: 2015-12-22
+  fool_2016_12_31:
+    publisher: "The Motley Fool"
+    url: "https://www.fool.com/investing/2016/12/31/what-does-2017-hold-for-the-sp-500-heres-why-thats.aspx"
+    published_on: 2016-12-31
+  first_trust_2018_12_07:
+    publisher: "First Trust"
+    url: "https://www.ftportfolios.com/Commentary/MarketCommentary/2018/12/7/a-recap-of-november-2018"
+    published_on: 2018-12-07
+  first_trust_2020_01_07:
+    publisher: "First Trust"
+    url: "https://www.ftportfolios.com/Commentary/MarketCommentary/2020/1/7/a-recap-of-december-2019"
+    published_on: 2020-01-07
+  first_trust_2021_01_05:
+    publisher: "First Trust"
+    url: "https://www.ftportfolios.com/Commentary/MarketCommentary/2021/1/5/a-recap-of-december-2020"
+    published_on: 2021-01-05
+  first_trust_2022_01_04:
+    publisher: "First Trust"
+    url: "https://www.ftportfolios.com/Commentary/MarketCommentary/2022/1/4/a-recap-of-december-2021"
+    published_on: 2022-01-04
+  first_trust_2023_01_04:
+    publisher: "First Trust"
+    url: "https://www.ftportfolios.com/Commentary/MarketCommentary/2023/1/4/a-recap-of-december-2022"
+    published_on: 2023-01-04
+  yahoo_2023_12_30:
+    publisher: "Yahoo Finance"
+    url: "https://uk.finance.yahoo.com/news/stocks-closed-2023-near-record-highs-heres-what-wall-street-thinks-is-coming-in-2024-124134109.html"
+    published_on: 2023-12-30
+  first_trust_2025_03_24:
+    publisher: "First Trust"
+    url: "https://www.ftportfolios.com/Commentary/Insights/2025/3/24/monday,-march-24,-2025"
+    published_on: 2025-03-24
+  first_trust_2026_01_08:
+    publisher: "First Trust"
+    url: "https://www.ftportfolios.com/Commentary/MarketCommentary/2026/1/8/a-recap-of-december-2025"
+    published_on: 2026-01-08
+  reuters_2026_12_04:
+    publisher: "Reuters via Investing.com"
+    url: "https://www.investing.com/news/economy-news/factboxmajor-brokerages-expect-sp-500-index-to-extend-gains-in-2027-5066598"
+    published_on: 2026-12-04
+  reuters_2026_12_15:
+    publisher: "Reuters via BNN Bloomberg"
+    url: "https://www.bnnbloomberg.ca/markets/s-p-500/2026/12/15/jp-morgan-jefferies-lower-sp-500-targets-as-market-rally-loses-steam/"
+    published_on: 2026-12-15
+  finimize_2026_12_18:
+    publisher: "Finimize"
+    url: "https://finimize.com/content/ubs-trimmed-its-2027-sp-500-target-over-ai-risks"
+    published_on: 2026-12-18
+
+surveys:
+  2016: { level: 2216, measure: average, source: famag_2015_12_22 }
+  2017: { level: 2356, measure: average, as_of: 2016-12-21, source: fool_2016_12_31 }
+  2019: { level: 3056, measure: average, as_of: 2018-11-30, strategists: 14, source: first_trust_2018_12_07 }
+  2020: { level: 3318, measure: average, as_of: 2019-12-17, strategists: 21, source: first_trust_2020_01_07 }
+  2021: { level: 4035, measure: average, as_of: 2020-12-12, strategists: 17, source: first_trust_2021_01_05 }
+  2022: { level: 4950, measure: average, as_of: 2021-12-16, strategists: 19, source: first_trust_2022_01_04 }
+  2023: { level: 4078, measure: average, as_of: 2022-12-19, strategists: 22, source: first_trust_2023_01_04 }
+  2024: { level: 4850, measure: median, strategists: 20, source: yahoo_2023_12_30 }
+  2025: { level: 6614, measure: average, as_of: 2024-12-11, strategists: 19, source: first_trust_2025_03_24 }
+  2026: { level: 7555, measure: average, as_of: 2025-12-17, strategists: 21, source: first_trust_2026_01_08 }
+
+outlooks:
+  2027:
+    - { bank: "BofA Global Research", level: 7800, source: reuters_2026_12_04 }
+    - { bank: "J.P. Morgan", level: 8200, source: reuters_2026_12_04, revision: { level: 7700, source: reuters_2026_12_15 } }
+    - { bank: "UBS Global Wealth Management", level: 8200, source: reuters_2026_12_04, revision: { level: 7700, source: finimize_2026_12_18 } }
+    - { bank: "Citigroup", level: 8300, source: reuters_2026_12_04 }
+    - { bank: "Seaport Research Partners", level: 8400, source: reuters_2026_12_04 }
+    - { bank: "Societe Generale", level: 8500, source: reuters_2026_12_04 }
+    - { bank: "Goldman Sachs", level: 8700, source: reuters_2026_12_04 }
+    - { bank: "Morgan Stanley", level: 8700, source: reuters_2026_12_04 }
+    - { bank: "Barclays", level: 8700, source: reuters_2026_12_04 }
+    - { bank: "UBS Global Research", level: 8900, source: reuters_2026_12_04 }
+    - { bank: "Deutsche Bank", level: 9000, source: reuters_2026_12_04 }
+    - { bank: "Jefferies", level: 9000, source: reuters_2026_12_04, revision: { level: 8200, source: reuters_2026_12_15 } }

@@ -1,0 +1,61 @@
+en:
+  wall_street_forecasts:
+    nav: "Wall Street's S&P 500 forecasts"
+    seo:
+      title: "Wall Street's S&P 500 Forecasts vs. What Happened"
+      description: "The big banks' year-end S&P 500 targets since 2016 next to what the index did and a usual year, then how far the index is from each bank's target for 2027."
+    llms_txt:
+      title: "Wall Street's S&P 500 forecasts beside what the index did"
+      description: "The average year-end target of Wall Street strategists for each year since 2016, with its source, the change of the S&P 500 that year, and a usual year as the simple guess. Each bank's target for 2027, and how far the index is from it."
+    title: "Wall Street's S&P 500 forecasts: what the banks said each year, and what happened"
+    intro: "Each December, the big banks say where the S&P 500 will end the next year. Here is what they said, what the index did, and what simply expecting a usual year would have given."
+    record_html: "Over the %{total} full years below, the banks' figure missed the S&P 500's change by <strong>%{miss} percentage points</strong> on average. Expecting a usual year missed it by %{usual_miss}, and came closer in %{usual_closer} of the %{total}."
+    rises: "Their figure called for a rise in %{said} of the %{total} years. The S&P 500 rose in %{rises}."
+    usual_year: "A usual year"
+    median: "%{level}, median"
+    closer: "closer"
+    so_far: "to %{date}"
+    years_table: "What the banks said, and what the S&P 500 did"
+    columns:
+      year: "Year"
+      said: "The banks said"
+      change: "The S&P 500 did"
+      usual: "A usual year"
+    outlook:
+      title: "The forecasts for %{year}"
+      lead_html: "The year-end targets that %{count} banks gave in their outlooks for %{year}. Source: %{source}."
+      start:
+        year_end: "Their average, %{level}, is %{change} from the last close of %{year}."
+        close: "Their average, %{level}, is %{change} from the close of %{date}, the newest of %{year}."
+      table: "Each bank's target for %{year}, and how far the S&P 500 is from it"
+      columns:
+        bank: "Bank"
+        target: "Target"
+        said: "For the year"
+        gap: "From here"
+      lowered: "lowered to %{level} on %{date}"
+      raised: "raised to %{level} on %{date}"
+      average: "Average of the %{count}"
+      passed: "passed"
+      below_all: "The S&P 500 is below all %{total} targets, %{as_of}."
+      above: "The S&P 500 is at or above %{count} of the %{total} targets, %{as_of}."
+    sources:
+      title: "Sources"
+      lead: "Each year's figure comes from a survey of strategists' targets taken before the year began, as reported in the press. The articles are in English."
+      item_html: "%{year}: %{text}. %{links}"
+      link: "%{publisher}, %{date}"
+      average: "%{level}, the average of %{targets}"
+      median: "%{level}, the median of %{targets}"
+      strategists:
+        one: "the target of 1 strategist tracked by Bloomberg"
+        other: "the targets of %{count} strategists tracked by Bloomberg"
+      all: "the targets tracked by Bloomberg"
+      dated: "%{text}, on %{date}"
+      outlook: "%{level}, the average of %{count} banks' year-end targets"
+    reading:
+      title: "How the figures are made"
+      closes: "The banks give a level for the index a few weeks before the year begins. Each change here runs from the last close of the year before to the last close of the year, without dividends, so a forecast made while the index was higher or lower reads a little differently."
+      usual: "A usual year is the average yearly change of the S&P 500 from %{since} to the year before."
+      measures: "For 2024, the press gave only the median of the targets, the middle one, rather than their average. When a bank lowered or raised its target after its outlook, the new figure appears under its name, but the table counts the first one."
+      missing: "2018 is left out: the articles we could read give different averages for it, and none clearly dates from before the year began. A bank that gave its target as a range is left out too."
+      few: "So few years can't tell whether the banks or a usual year forecast better."

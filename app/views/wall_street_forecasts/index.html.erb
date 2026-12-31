@@ -1,0 +1,33 @@
+<% set_seo(title: t("wall_street_forecasts.seo.title"), description: t("wall_street_forecasts.seo.description"), canonical: wall_street_forecasts_path, share_card: "wall_street_forecasts") %>
+
+<%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now, url: live_index_study_path(@page.class::STUDY))) do %>
+  <h1><%= t("wall_street_forecasts.title") %></h1>
+  <p class="page-lead"><%= t("wall_street_forecasts.intro") %></p>
+  <% if @page.last_date %>
+    <% if (record = @page.record) %>
+      <p class="mt-4"><%= t("wall_street_forecasts.record_html", total: record.total, miss: wall_street_points(record.miss), usual_miss: wall_street_points(record.usual_miss), usual_closer: record.usual_closer) %></p>
+      <p class="mt-2"><%= t("wall_street_forecasts.rises", total: record.total, said: record.rises_said, rises: record.rises) %></p>
+    <% end %>
+    <%= render layout: "shared/sections" do %>
+      <% if @page.outlook %>
+        <%= render "outlook", page: @page, now: @now %>
+      <% end %>
+      <%= render "years", years: @page.years, last_date: @page.last_date %>
+      <%= render "sources", forecasts: @page.forecasts %>
+
+      <%= section_title t("wall_street_forecasts.reading.title") %>
+      <% %w[closes usual measures missing few].each do |note| %>
+        <p class="mt-2"><%= t("wall_street_forecasts.reading.#{note}", since: @page.class::USUAL_SINCE) %></p>
+      <% end %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("next_years.nav"), next_years_path %></li>
+        <li><%= link_to t("yearly_falls.nav"), yearly_falls_path %></li>
+        <li><%= link_to t("super_bowls.nav"), super_bowls_path %></li>
+        <li><%= link_to_article "sp-500-historical-returns" %></li>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+<% end %>

@@ -1,0 +1,43 @@
+<%# locals: (index:, live:) %>
+<% if index.year && (so_far = index.year.so_far(live)) %>
+  <p class="mt-2"><%= index_year_text(index.year, so_far) %></p>
+<% end %>
+<% if (outlook = index.outlook) %>
+  <p class="mt-2"><%= wall_street_passed_text(outlook, live) %></p>
+  <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("wall_street_forecasts.outlook.table", year: outlook.year) %>">
+    <table class="period-table period-table-compact period-table-wrapping">
+      <thead>
+        <tr>
+          <% %w[bank target said gap].each do |column| %>
+            <th scope="col"><%= t("wall_street_forecasts.outlook.columns.#{column}") %></th>
+          <% end %>
+        </tr>
+      </thead>
+      <tbody>
+        <% outlook.targets.each do |target| %>
+          <tr>
+            <th scope="row">
+              <%= target.bank %>
+              <% if target.revision %>
+                <span class="period-table-note"><%= wall_street_revision_link(target) %></span>
+              <% end %>
+            </th>
+            <%= render "wall_street_forecasts/target", outlook: outlook, level: target.level, live: live %>
+          </tr>
+        <% end %>
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row"><span class="whitespace-normal"><%= t("wall_street_forecasts.outlook.average", count: outlook.targets.size) %></span></th>
+          <%= render "wall_street_forecasts/target", outlook: outlook, level: outlook.level, live: live %>
+        </tr>
+        <% if outlook.usual %>
+          <tr>
+            <th scope="row"><span class="whitespace-normal"><%= t("wall_street_forecasts.usual_year") %></span></th>
+            <%= render "wall_street_forecasts/target", outlook: outlook, level: outlook.usual_level, live: live %>
+          </tr>
+        <% end %>
+      </tfoot>
+    </table>
+  </div>
+<% end %>

@@ -1,0 +1,39 @@
+<%# locals: (years:, last_date:) %>
+<%= section_title t("wall_street_forecasts.years_table") %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("wall_street_forecasts.years_table") %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <% %w[year said change usual].each do |column| %>
+          <th scope="col"><%= t("wall_street_forecasts.columns.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% years.each do |year| %>
+        <tr>
+          <th scope="row"><%= year.year %></th>
+          <td>
+            <span class="<%= article_change_class(year.said) %>"><%= article_percent(year.said) %></span>
+            <span class="period-table-note"><%= wall_street_forecast_note(year) %></span>
+            <% if year.banks_closer? %>
+              <span class="period-table-note"><%= t("wall_street_forecasts.closer") %></span>
+            <% end %>
+          </td>
+          <td>
+            <span class="<%= article_change_class(year.change) %>"><%= article_percent(year.change) %></span>
+            <% if year.ytd %>
+              <span class="period-table-note"><%= t("wall_street_forecasts.so_far", date: l(last_date, format: t("bear_markets.date"))) %></span>
+            <% end %>
+          </td>
+          <td>
+            <span class="<%= article_change_class(year.usual) %>"><%= article_percent(year.usual) %></span>
+            <% if year.usual_closer? %>
+              <span class="period-table-note"><%= t("wall_street_forecasts.closer") %></span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

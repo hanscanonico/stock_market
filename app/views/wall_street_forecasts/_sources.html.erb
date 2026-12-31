@@ -1,0 +1,8 @@
+<%# locals: (forecasts:) %>
+<%= section_title t("wall_street_forecasts.sources.title") %>
+<p class="mt-2"><%= t("wall_street_forecasts.sources.lead") %></p>
+<ul class="mt-2">
+  <% forecasts.each do |forecast| %>
+    <li><%= t("wall_street_forecasts.sources.item_html", year: forecast.year, text: wall_street_forecast_text(forecast), links: safe_join(forecast.sources.map { |source| wall_street_source_link(source) }, ", ")) %></li>
+  <% end %>
+</ul>

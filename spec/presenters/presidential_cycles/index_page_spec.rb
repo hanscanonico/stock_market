@@ -12,7 +12,7 @@ RSpec.describe PresidentialCycles::IndexPage do
   end
 
   def stub_returns(years, running: nil)
-    rows = years.map { |year| Articles::CalendarReturnsService::Row.new(year: year, change: change(year), ytd: year == running) }
+    rows = years.map { |year| Articles::CalendarReturnsService::Row.new(year: year, change: change(year), ytd: year == running, close: nil) }
     result = Articles::CalendarReturnsService::Result.new(as_of: Date.new(years.last, 12, 21), series: nil, rows: rows)
     allow(Articles::CalendarReturnsService).to receive(:call).with(symbol: "^GSPC", from_year: 1929).and_return(result)
   end
