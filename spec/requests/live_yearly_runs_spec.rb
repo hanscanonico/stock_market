@@ -81,6 +81,21 @@ RSpec.describe "Stocks up every year at current prices" do
     expect(rows.map(&:first)).to eq(["$120.00", "$95.00"])
   end
 
+  it "gives a stock of Paris its newer close while another is late, and New York ahead of both" do
+    Asset.find_each do |stock|
+      seed_asset_values(stock, [Date.new(2026, 12, 23)]) { { close: 120 } }
+      stock.refresh_price_cache!
+    end
+    travel_to Time.utc(2026, 12, 24, 8)
+    seed("OR.PA", 110, on: Date.new(2026, 12, 22), currency: "EUR")
+    seed("CS.PA", 121, on: Date.new(2026, 12, 23), currency: "EUR")
+    seed_asset_values(Asset.find_by!(symbol: "CS.PA"), [Date.new(2026, 12, 22)]) { { close: 110 } }
+    publish(asked: %w[CTAS TJX OR.PA CS.PA])
+    get "/stocks-up-every-year"
+
+    expect(html.css("#cac40 tbody tr").map { |row| row.css("td").last.text.squish }).to eq(["+21.0%", "+10.0%"])
+  end
+
   it "gives the close of Paris its own day while New York trades", :aggregate_failures do
     travel_to Time.utc(2026, 12, 23, 18)
     seed("OR.PA", 120, on: Date.new(2026, 12, 23), currency: "EUR")
@@ -116,6 +131,27 @@ RSpec.describe "Stocks up every year at current prices" do
     expect(html.css("#cac40 thead th").last.text).to eq("Weakest")
     expect(price_headers("#cac40")).to eq(["Price Close Dec 31"])
     expect(html.css("#cac40 tbody td:first-of-type").map { it.text.squish }).to eq(["€130.00", "€130.00"])
+  end
+
+  it "follows New York into a year that a stock of Paris is late for", :aggregate_failures do
+    travel_to Time.utc(2027, 1, 5, 16)
+    %w[CTAS TJX].each do |symbol|
+      stock = Asset.find_by!(symbol: symbol)
+      seed_asset_values(stock, [Date.new(2026, 12, 31), Date.new(2027, 1, 4)]) { |_date, i| { close: 120 + (6 * i) } }
+      stock.refresh_price_cache!
+    end
+    seed("OR.PA", 130, on: Date.new(2026, 12, 31), currency: "EUR")
+    seed("CS.PA", 143, on: Date.new(2027, 1, 4), currency: "EUR")
+    seed_asset_values(Asset.find_by!(symbol: "CS.PA"), [Date.new(2026, 12, 31)]) { { close: 130 } }
+    publish(live_quote("CTAS", price: 132.0, previous_close: 126.0), live_quote("TJX", price: 138.0, previous_close: 126.0),
+            live_quote("OR.PA", price: 150.0, previous_close: 130.0, zone: "Europe/Paris"))
+    get "/stocks-up-every-year"
+
+    expect(price_headers("#us")).to eq(["Price Live"])
+    expect(rows).to eq([["$132.00", "+10.0%"], ["$138.00", "+15.0%"]])
+    expect(price_headers("#cac40")).to eq(["Price Close Dec 31"])
+    expect(html.css("#cac40 tbody td:first-of-type").map { it.text.squish }).to eq(["€130.00", "€130.00"])
+    expect(%w[#us #cac40].map { html.at_css(it).text.include?("At the close of") }).to eq([false, true])
   end
 
   it "has no column for a year without a close", :aggregate_failures do

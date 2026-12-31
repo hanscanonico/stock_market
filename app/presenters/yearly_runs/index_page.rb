@@ -31,17 +31,17 @@ module YearlyRuns
     def last_date = closes.map { |group| group.result.date }.max
     def members_checked_on = Cac40::CHECKED_ON
 
-    # Nil if the page stays on the last closes.
+    # Nil if the page stays on the last closes. A group still on those of December follows no price, and holds no
+    # other group back.
     def now
       return @now if defined?(@now)
 
-      rows = closes.flat_map(&:rows)
-      @now = (GroupReturns::PricesNow.build(rows: rows, session_date: first_date) if closes.any?(&:year_under_way))
+      followed = closes.select(&:year_under_way)
+      @now = GroupReturns::PricesNow.build(rows: followed.flat_map(&:rows),
+                                           session_date: followed.map { |group| group.result.date }.min)
     end
 
     private
-
-    def first_date = closes.map { |group| group.result.date }.min
 
     def closes
       @closes ||= sessions.filter_map do |key, session|
