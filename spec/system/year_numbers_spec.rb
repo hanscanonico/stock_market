@@ -45,10 +45,11 @@ RSpec.describe "A year in numbers, at the top of its markets page" do
       expect(page).to have_text("Wall Street forecasts the index without them")
     end
     expect(numbers).to eq([
-      "S&P 500, with dividends +24.0% Average year since 2024: +17.6%", "Record closes 3 Average year since 2025: 3",
-      "Deepest fall −12.5% From the close of Mar 3 to that of Apr 7 Half the years since 2024 fell 6.3% or more",
+      "S&P 500, with dividends +24.0% Average year 2024–2025, from the first full year of the index with dividends: +17.6%",
+      "Record closes 3 Average year 2025: 3",
+      "Deepest fall −12.5% From the close of Mar 3 to that of Apr 7 In half the years 2024–2025, the deepest fall reached 6.3% or more",
       "Best day +10.1% Sep 2", "Worst day −12.5% Apr 7",
-      "Days that closed 1% or more up or down 6 Average year since 2024: 3",
+      "Days that closed 1% or more up or down 6 Average year 2024–2025: 3",
       "Best and worst market Crude oil +50.0% Bitcoin −50.0%",
       "Wall Street's forecast Banks' average forecast +6,514.0% S&P 500, without dividends +20.0%"
     ])
@@ -67,6 +68,7 @@ RSpec.describe "A year in numbers, at the top of its markets page" do
     stub_const("SeoHelper::SHARE_CARD_PATHS", SeoHelper::SHARE_CARD_PATHS.except("year_2025-fr"))
     visit "/fr/markets/2025"
     expect(page).to have_css("meta[property='og:image'][content*='/share/site-fr.png?v=']", visible: :all)
+    expect(page).to have_no_css("meta[property='og:image:alt'][content^='2025 en chiffres']", visible: :all)
   end
 
   it "says the same in French" do

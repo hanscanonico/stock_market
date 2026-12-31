@@ -10,8 +10,11 @@ module Markets
     # The first full year of the 500-stock index, the one the pages of falls and of daily moves start from.
     USUAL_SINCE = Extremes::IndexPage::SP500_FROM.year + 1
 
-    # The average or the middle of the full years since +since+, or Claude's place against the monkeys.
-    Usual = Data.define(:value, :since)
+    # Read from the rows the page shows, so at current prices in a year under way, like them.
+    LIVE_SYMBOLS = [*Ranking::SYMBOLS, *PeriodService::GROUPS[:sectors], "^GSPC", WITH_DIVIDENDS].uniq.freeze
+
+    # The average or the middle of the full +years+ (a Range), or Claude's place against the monkeys.
+    Usual = Data.define(:value, :years)
     # A Float in +figures+ is a change in %, an Integer a count, a String the symbol of a market.
     Number = Data.define(:key, :figures, :usual) do
       def initialize(usual: nil, **) = super
@@ -19,22 +22,30 @@ module Markets
 
     attr_reader :year, :last_date
 
-    # Nil for a year under way that hasn't reached February.
-    def self.build(year:, closes:, finished:)
-      us_stocks = closes.find { |group| group.key == :us_stocks }
+    # Nil for a year under way that hasn't reached February. +finished+ is the page's, +live+ its current prices.
+    def self.build(year:, groups:, finished:, live: false)
+      us_stocks = groups.find { |group| group.key == :us_stocks }
       return unless us_stocks && (finished || us_stocks.last_date.month >= FIRST_MONTH)
 
-      new(year: year, closes: closes, finished: finished, last_date: us_stocks.last_date)
+      new(year: year, groups: groups, finished: finished, live: live, last_date: us_stocks.last_date)
     end
 
-    def initialize(year:, closes:, finished:, last_date:)
+    def initialize(year:, groups:, finished:, live:, last_date:)
       @year = year
-      @closes = closes
-      @finished = finished
+      @groups = groups
+      @page_finished = finished
+      @live = live
       @last_date = last_date
     end
 
-    def finished? = @finished
+    # Once every market it ranks has the year's last close, not only most US stocks.
+    def finished?
+      return @finished if defined?(@finished)
+
+      @finished = @page_finished && rows_final?
+    end
+
+    def live? = @live
 
     def numbers
       @numbers ||= [with_dividends, records, fall, *days, big_moves, markets, sectors, forecast, claude].compact
@@ -43,13 +54,18 @@ module Markets
     private
 
     def with_dividends
-      returns = Articles::CalendarReturnsService.call(symbol: WITH_DIVIDENDS)
-      row = returns&.rows&.find { |found| found.year == year }
+      row = row(WITH_DIVIDENDS)
       return unless row
 
-      full = returns.full_years
-      Number.new(key: :with_dividends, figures: { change: row.change },
-                 usual: usual(ChangeSummary.of(full.map(&:change)).average, full.first&.year))
+      Number.new(key: :with_dividends, figures: { change: row.change }, usual: usual_with_dividends)
+    end
+
+    # Like the other usual years, without the newest one, which can be under way.
+    def usual_with_dividends
+      returns = Articles::CalendarReturnsService.call(symbol: WITH_DIVIDENDS) or return
+      newest = returns.rows.map(&:year).max
+      full = returns.full_years.reject { |found| found.year == newest }
+      usual(ChangeSummary.of(full.map(&:change)).average, Range.new(*full.map(&:year).minmax)) if full.any?
     end
 
     def records
@@ -58,7 +74,8 @@ module Markets
       return unless count
 
       since = [USUAL_SINCE, index.counted_from.year].max
-      Number.new(key: :records, figures: { count: count }, usual: usual(index.average_records(since)&.round, since))
+      Number.new(key: :records, figures: { count: count },
+                 usual: usual(index.average_records(since)&.round, since..(index.last_date.year - 1)))
     end
 
     def fall
@@ -67,7 +84,7 @@ module Markets
       return unless found&.from
 
       Number.new(key: :fall, figures: { change: found.fall, from: found.from, to: found.to },
-                 usual: usual(index.median_fall, index.full_years_since))
+                 usual: usual(index.median_fall, Range.new(*index.full_years.keys.minmax)))
     end
 
     def days
@@ -83,26 +100,23 @@ module Markets
       return unless sizes
 
       Number.new(key: :big_moves, figures: { count: sizes.fetch(BIG_MOVE).total },
-                 usual: usual(index.usual(BIG_MOVE)&.round, index.full_years_since))
+                 usual: usual(index.usual(BIG_MOVE)&.round, index.full_years_span))
     end
 
     def markets
-      rows = Ranking.new(@closes).rows
+      rows = Ranking.new(@groups).rows
       pair(:markets, rows.first, rows.last) if rows.many?
     end
 
-    # Only finished years have leaders, and a fund's last close of the year can come after the stocks'.
     def sectors
-      leaders = Sectors::IndexPage.build.history.years.find { |found| found.year == year } if finished?
-      return pair(:sectors, leaders.best, leaders.worst) if leaders
-
-      rows = @closes.find { |group| group.key == :sectors }&.rows || []
+      rows = rows_of(:sectors)
       pair(:sectors, rows.first, rows.last) if rows.many?
     end
 
     def forecast
       found = WallStreetForecasts::IndexPage.build.years.find { |row| row.year == year }
-      Number.new(key: :forecast, figures: { said: found.said, change: found.change }) if found
+      index = row("^GSPC")
+      Number.new(key: :forecast, figures: { said: found.said, change: index.change }) if found && index
     end
 
     def claude
@@ -118,6 +132,21 @@ module Markets
                                       worst_change: worst.change })
     end
 
-    def usual(value, since) = (Usual.new(value: value, since: since) if value)
+    def usual(value, years) = (Usual.new(value: value, years: years) if value)
+
+    def group(key) = @groups.find { |found| found.key == key }
+    def row(symbol) = @groups.flat_map(&:rows).find { |found| found.symbol == symbol }
+
+    # A market closed on the year's last session, or that stopped trading, is final once US stocks trade the next year.
+    def rows_final?
+      session = Assets::UsSession.new.date
+      return true if session.nil? || session.year > year
+
+      ranked = Ranking.new(@groups).rows + rows_of(:sectors)
+      coins = rows_of(:crypto).map(&:symbol)
+      ranked.all? { |row| row.last_date >= (coins.include?(row.symbol) ? Date.new(year).end_of_year : session) }
+    end
+
+    def rows_of(key) = group(key)&.rows || []
   end
 end

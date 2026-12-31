@@ -3,6 +3,7 @@
 module YearNumbersHelper
   # Nil until bin/year_pictures has drawn the year.
   def year_numbers_card(year) = "year_#{year}".then { |card| card if SeoHelper.share_card?(card) }
+  def year_numbers_card_alt(year) = (t("seo.share_cards.year", year: year) if year_numbers_card(year))
 
   def year_number_path(number)
     case number.key
@@ -58,5 +59,8 @@ module YearNumbersHelper
     %i[best worst].map { |side| [t(figures[side], scope: names), article_percent(figures[:"#{side}_change"])] }
   end
 
-  def year_number_usual_text(key, usual, value) = t("markets.numbers.#{key}.usual", value: value, since: usual.since)
+  def year_number_usual_text(key, usual, value)
+    years = usual.years.minmax.uniq.join("–")
+    t("markets.numbers.#{key}.usual", value: value, years: years)
+  end
 end

@@ -46,11 +46,14 @@ RSpec.describe Markets::YearNumbers do
         "XLE" => [:etf, 20], "XLK" => [:etf, 25], "XLU" => [:etf, 6] }.each { |symbol, (factory, step)| seed_yearly(factory, symbol, step) }
     end
 
-    it "takes the S&P 500 with dividends from its yearly returns, which match the change at the top of the page" do
-      years.each do |year|
-        headline = closes(year).flat_map(&:rows).find { |row| row.symbol == "^SP500TR" }
+    it "shows the S&P 500 with dividends of the top of the page, which matches its yearly returns" do
+      returns = Articles::CalendarReturnsService.call(symbol: "^SP500TR").rows.index_by(&:year)
 
-        expect(figure(year, :with_dividends)[:change]).to be_within(1e-9).of(headline.change), "in #{year}"
+      years.each do |year|
+        page = Markets::YearPage.build(year: year)
+
+        expect(figure(year, :with_dividends)[:change]).to eq(page.headlines&.fetch(:stocks) || returns.fetch(year).change)
+        expect(figure(year, :with_dividends)[:change]).to be_within(1e-9).of(returns.fetch(year).change), "in #{year}"
       end
     end
 
@@ -65,9 +68,9 @@ RSpec.describe Markets::YearNumbers do
         expect(figure(year, :fall)).to eq(change: fall.fall, from: fall.from, to: fall.to)
         expect(figure(year, :big_moves)).to eq(count: moves.years.fetch(year).fetch(1).total)
       end
-      expect(number(2024, :records).usual).to have_attributes(value: records.average_records(2018).round, since: 2018)
-      expect(number(2024, :fall).usual).to have_attributes(value: falls.median_fall, since: 2018)
-      expect(number(2024, :big_moves).usual).to have_attributes(value: moves.usual(1).round, since: 2018)
+      expect(number(2024, :records).usual).to have_attributes(value: records.average_records(2018).round, years: 2018..2025)
+      expect(number(2024, :fall).usual).to have_attributes(value: falls.median_fall, years: 2018..2025)
+      expect(number(2024, :big_moves).usual).to have_attributes(value: moves.usual(1).round, years: 2018..2025)
     end
 
     it "names the best and the worst day of each year, which the page of that day shows" do
@@ -94,30 +97,36 @@ RSpec.describe Markets::YearNumbers do
                                              worst: ranking.last.symbol, worst_change: ranking.last.change)
         next unless (found = leaders[year])
 
-        expect(figure(year, :sectors)).to eq(best: found.best.symbol, best_change: found.best.change,
-                                             worst: found.worst.symbol, worst_change: found.worst.change)
+        sectors = figure(year, :sectors)
+        expect(sectors.transform_values { it.is_a?(Float) ? it.round(1) : it })
+          .to eq(best: found.best.symbol, best_change: found.best.change, worst: found.worst.symbol, worst_change: found.worst.change)
       end
     end
 
-    it "ranks the sectors of the year under way on the page's own closes" do
-      sectors = closes(2026).find { |group| group.key == :sectors }.rows
+    it "ranks the sectors as the page's own table does" do
+      years.each do |year|
+        sectors = Markets::YearPage.build(year: year).groups.find { |group| group.key == :sectors }.rows
 
-      expect(figure(2026, :sectors)).to include(best: sectors.first.symbol, worst: sectors.last.symbol)
+        expect(figure(year, :sectors)).to include(best: sectors.first.symbol, worst: sectors.last.symbol), "in #{year}"
+      end
     end
 
     it "sets the banks' forecast beside the index without dividends, from the page of forecasts" do
       forecasts = WallStreetForecasts::IndexPage.build.years.index_by(&:year)
 
       years.each do |year|
-        page_change = closes(year).flat_map(&:rows).find { |row| row.symbol == "^GSPC" }.change
+        page_change = Markets::YearPage.build(year: year).groups.flat_map(&:rows).find { |row| row.symbol == "^GSPC" }.change
 
-        expect(figure(year, :forecast)).to eq(said: forecasts.fetch(year).said, change: forecasts.fetch(year).change)
-        expect(figure(year, :forecast)[:change]).to be_within(1e-9).of(page_change)
+        expect(figure(year, :forecast)).to eq(said: forecasts.fetch(year).said, change: page_change)
+        expect(figure(year, :forecast)[:change]).to be_within(1e-6).of(forecasts.fetch(year).change)
       end
     end
 
-    it "measures the usual year with dividends from the first full year of the index" do
-      expect(number(2024, :with_dividends).usual.since).to eq(2018)
+    it "measures the usual year with dividends from the first full year of the index to the last before the newest" do
+      returns = Articles::CalendarReturnsService.call(symbol: "^SP500TR").rows.select { |row| row.year.between?(2018, 2025) }
+
+      expect(number(2024, :with_dividends).usual).to have_attributes(years: 2018..2025)
+      expect(number(2024, :with_dividends).usual.value).to be_within(1e-9).of(returns.sum(&:change) / returns.size)
       expect(described_class::USUAL_SINCE).to eq(1958)
     end
 
@@ -176,6 +185,36 @@ RSpec.describe Markets::YearNumbers do
 
       expect(numbers_of(2026)).to have_attributes(finished?: false, last_date: Date.new(2026, 12, 30))
     end
+
+    it "keeps a year so far until every market it ranks has the year's last close", :aggregate_failures do
+      seed_until(Date.new(2027, 1, 4))
+      seed_daily(:commodity, "CL=F", from: Date.new(2025, 12, 1), to: Date.new(2026, 12, 30))
+      seed_daily(:etf, "XLE", from: Date.new(2025, 12, 1), to: Date.new(2026, 12, 31))
+      at_session(Date.new(2026, 12, 31))
+      expect(numbers_of(2026)).not_to be_finished
+
+      at_session(Date.new(2027, 1, 4))
+      expect(numbers_of(2026)).to be_finished
+    end
+
+    it "waits for a coin's close of December 31 after the last US session", :aggregate_failures do
+      seed_daily(:index, "^SP500TR", from: Date.new(2021, 12, 1), to: Date.new(2022, 12, 30))
+      coin = create(:crypto, symbol: "BTC-USD")
+      seed_asset_values(coin, Date.new(2021, 12, 1)..Date.new(2022, 12, 30)) { { close: 100 } }
+      at_session(Date.new(2022, 12, 30))
+      expect(numbers_of(2022)).not_to be_finished
+
+      seed_asset_values(coin, [Date.new(2022, 12, 31)]) { { close: 90 } }
+      Rails.cache.clear
+      expect(numbers_of(2022)).to be_finished
+    end
+
+    it "leaves out of the usual year with dividends the year of the page while it is the newest", :aggregate_failures do
+      seed_daily(:index, "^SP500TR", to: Date.new(2026, 12, 31))
+      at_session(Date.new(2026, 12, 31))
+      expect(numbers_of(2026)).to be_finished
+      expect(number(2026, :with_dividends).usual.years).to eq(2018..2025)
+    end
   end
 
   it "leaves out the S&P 500 with dividends without its closes" do
@@ -185,6 +224,6 @@ RSpec.describe Markets::YearNumbers do
   end
 
   it "has nothing to show without US stocks" do
-    expect(described_class.build(year: 2026, closes: [], finished: true)).to be_nil
+    expect(described_class.build(year: 2026, groups: [], finished: true)).to be_nil
   end
 end

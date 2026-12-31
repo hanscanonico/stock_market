@@ -26,24 +26,25 @@ en:
       title: "%{year} in numbers"
       title_so_far: "%{year} so far, in numbers"
       dates: "The S&P 500 unless another market is named, to the New York close of %{date}. Each title leads to the page its figure comes from."
+      dates_live: "The S&P 500 unless another market is named. The S&P 500 with dividends, the markets, the sectors and the index beside the forecast follow the markets while they are open, like the tables below. The other figures count the closes to that of New York on %{date}. Each title leads to the page its figure comes from."
       dividends: "The first figure counts the dividends of the S&P 500 as reinvested. Wall Street forecasts the index without them, the one quoted in the news."
       with_dividends:
         label: "S&P 500, with dividends"
-        usual: "Average year since %{since}: %{value}"
+        usual: "Average year %{years}, from the first full year of the index with dividends: %{value}"
       records:
         label: "Record closes"
-        usual: "Average year since %{since}: %{value}"
+        usual: "Average year %{years}: %{value}"
       fall:
         label: "Deepest fall"
         detail: "From the close of %{from} to that of %{to}"
-        usual: "Half the years since %{since} fell %{value} or more"
+        usual: "In half the years %{years}, the deepest fall reached %{value} or more"
       best_day:
         label: "Best day"
       worst_day:
         label: "Worst day"
       big_moves:
         label: "Days that closed 1% or more up or down"
-        usual: "Average year since %{since}: %{value}"
+        usual: "Average year %{years}: %{value}"
       markets:
         label: "Best and worst market"
       sectors:

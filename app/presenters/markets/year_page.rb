@@ -26,11 +26,10 @@ module Markets
 
     def other_years = years.reverse - [year]
 
-    # On the closes, not the current prices: the figures it sets beside them have none.
     def numbers
       return @numbers if defined?(@numbers)
 
-      @numbers = YearNumbers.build(year: year, closes: closes, finished: finished?)
+      @numbers = YearNumbers.build(year: year, groups: groups, finished: finished?, live: now.present?)
     end
 
     private
