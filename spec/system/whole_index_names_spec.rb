@@ -11,7 +11,7 @@ RSpec.describe "The names of indexes in headings", :js do
 
   it "stay on one line of a phone, on the pages of figures and in the guides", :aggregate_failures do
     pages = { "/winning-and-losing-streaks" => ["S&P 500", "CAC 40"], "/fr/bear-markets" => ["CAC 40", "S&P 500"],
-              "/articles/msci-world-vs-sp-500" => ["S&P 500"] }
+              "/articles/msci-world-vs-sp-500" => ["MSCI World", "S&P 500"] }
     [320, 390].each do |width|
       emulate_width(width)
       pages.each do |page_path, names|
