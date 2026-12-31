@@ -12,7 +12,19 @@ fr:
     headline:
       one: "C'est arrivé une seule fois. En hausse ce mois-là : l'or, %{gold} ; les obligations d'État américaines longues, %{treasuries} ; le bitcoin, dont les cours commencent en 2014, %{bitcoin}."
       other: "C'est arrivé %{count} fois. En hausse ces mois-là : l'or, %{gold} ; les obligations d'État américaines longues, %{treasuries} ; le bitcoin, dont les cours commencent en 2014, %{bitcoin}."
-    table: "Mois où les actions américaines ont perdu 5 % ou plus"
+    table: "Mois où les actions américaines ont perdu 5 % ou plus, en %"
+    each: "Chacun de ces mois, en %"
+    chart:
+      title: "Variation moyenne des mois où les actions américaines ont perdu 5 % ou plus"
+      rose: "en hausse %{count}"
+      bitcoin: "La moyenne du bitcoin ne porte que sur %{count} de ces %{total} mois, car ses cours commencent en 2014."
+    short_names:
+      stocks: "Actions US"
+      treasuries: "Oblig. US"
+      gold: "Or"
+      euro: "Euro"
+      bitcoin: "Bitcoin"
+      cac40: "CAC 40"
     month: "Mois"
     markets:
       stocks: "Actions US"

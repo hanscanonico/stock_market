@@ -25,12 +25,25 @@ module StockFalls
 
     def rises
       @rises ||= MARKETS.transform_values do |symbol|
-        changes = result.falls.filter_map { |fall| fall.changes[symbol]&.round(1) }
+        changes = changes_of(symbol)
         Rises.new(count: changes.count(&:positive?), total: changes.size)
       end
     end
 
+    def bitcoin_later? = rises[:bitcoin].total.between?(1, falls.size - 1)
+
+    # The average change of each market over those months, but for a market without prices then.
+    def chart
+      return if falls.empty?
+
+      averages = columns.transform_values { |symbol| changes_of(symbol) }.compact_blank
+      Charts::Columns.new(averages.transform_values { |changes| [(changes.sum / changes.size).round(1)] })
+    end
+
     private
+
+    # As the table shows them, so that a reader who counts or averages finds the same.
+    def changes_of(symbol) = result.falls.filter_map { |fall| fall.changes[symbol]&.round(1) }
 
     def result
       @result ||= Assets::FallingMonthsService.call(symbol: STOCKS, others: MARKETS.values, since: SINCE, years: YEARS)
