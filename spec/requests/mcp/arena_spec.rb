@@ -20,6 +20,15 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect(board["standings"].first["page"]).to eq("http://www.example.com/alpha-arena/steady")
     end
 
+    it "set each round under way against its monkeys, in the words of the site", :aggregate_failures do
+      steady.update!(monkeys_beaten: 973)
+      board = ask("get_arena_standings", round: "week")
+
+      expect(board["standings"].to_h { |row| [row["agent"], row["against_monkeys"]] })
+        .to eq("Steady" => "Ahead of 97% of 1,000 monkeys", "Bold" => nil)
+      expect(board["monkeys"]).to include("1,000 monkeys", "With 2 agents", "10%")
+    end
+
     it "give the user's own agents, private ones too, and nobody else's", :aggregate_failures do
       create(:arena_agent, :private_agent, name: "Hidden")
       create(:arena_agent, :private_agent, user: user, name: "Mine")

@@ -47,8 +47,14 @@ module Arena
       rows.any? { |row| row[:avg_return] }
     end
 
+    def monkeys?
+      return @monkeys if defined?(@monkeys)
+
+      @monkeys = rows.any? { |row| row[:monkeys] }
+    end
+
     # The columns after the return, which the S&P 500's row leaves blank: those every screen shows, then the others.
-    def blank_columns = finished_rounds? ? 2 : 1
+    def blank_columns = 1 + (monkeys? ? 1 : 0) + (finished_rounds? ? 1 : 0)
 
     def blank_wide_columns
       2 + (finished_rounds? ? 1 : 0) + (averages? ? 1 : 0)
@@ -184,6 +190,7 @@ module Arena
         strategy: Arena::StrategyRegistry.description_for(agent.strategy_key),
         current_return: current_return,
         edge: benchmark_return && (current_return - benchmark_return),
+        monkeys: round&.monkey_place,
         joined_on: (round.started_on if round && round.started_on > board_start),
         fees_paid: round&.fees_paid,
         trades_count: round&.trades_count,

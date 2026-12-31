@@ -67,6 +67,8 @@ module Arena
 
     def priced_a_session_back? = started_on < PricedDay::DATED_RIGHT_SINCE
 
+    def monkeys? = entries.any?(&:monkeys_beaten)
+
     def beaten_count
       entries.count { |entry| entry.edge_pct&.positive? }
     end

@@ -8,6 +8,9 @@
         <th><%= t("arena.table.agent") %></th>
         <th class="text-right"><%= t("arena.table.return") %></th>
         <th class="text-right"><%= t("arena.table.edge") %></th>
+        <% if leaderboard.monkeys? %>
+          <th class="text-right hidden-mobile"><%= t("arena.monkeys.column") %></th>
+        <% end %>
         <% if leaderboard.finished_rounds? %>
           <th class="text-right"><%= t("arena.table.beaten") %></th>
           <% if leaderboard.averages? %>
@@ -33,6 +36,10 @@
 <div class="arena-notes text-xs text-muted mt-4">
   <p><%= arena_prices_note(leaderboard) %></p>
   <p><%= t("arena.benchmark.note") %></p>
+  <% if leaderboard.monkeys? %>
+    <p><%= t("arena.monkeys.as_of") %></p>
+    <%= render "arena/monkeys_notes", agents: leaderboard.rows.size %>
+  <% end %>
   <p><%= t("arena.slippage", min: leaderboard.slippage_range_bps.first, max: leaderboard.slippage_range_bps.last) %></p>
   <p><%= t("arena.record.whole_rounds") %></p>
   <% if leaderboard.averages? %>

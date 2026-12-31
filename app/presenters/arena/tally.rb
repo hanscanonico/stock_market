@@ -9,5 +9,8 @@ module Arena
     def wins = rounds.count { |round| round.rank == 1 }
     def average_edge = (rounds.sum(&:edge_pct) / finished if rounds.any?)
     def since = rounds.map(&:started_on).min
+
+    # Over the rounds already set against their monkeys.
+    def monkeys = MonkeyPlace.average(rounds.filter_map(&:monkey_place))
   end
 end

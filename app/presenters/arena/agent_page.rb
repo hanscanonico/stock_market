@@ -8,6 +8,7 @@ module Arena
     TRACK_RECORD_ROUNDS = 12
     FIRST_PAGE = ->(scope, limit:, **) { [nil, scope.limit(limit).to_a] }
     Curve = Data.define(:points) { include MeasuredCurve }
+    DailyCosts = Data.define(:fees, :since, :share_pct)
 
     # Public agents are visible to everyone; private agents only to their owner. +paginate+ is the controller's
     # pagy, returning [pagy, records].
@@ -30,6 +31,14 @@ module Arena
     end
 
     attr_reader :agent, :round, :live
+
+    # The Random Monkey picks again every day, unlike the monkeys that results are set against.
+    def daily_costs
+      return unless @round && @agent.strategy_key == ClaudePage::BASELINE
+
+      DailyCosts.new(fees: @round.fees_paid, since: @round.started_on,
+                     share_pct: @round.fees_paid * 100 / @round.starting_cash)
+    end
 
     # An agent's name is the same on every horizon, so a page title needs both.
     def title

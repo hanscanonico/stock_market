@@ -8,7 +8,7 @@ RSpec.describe "Job queue routing" do
   lanes = {
     "default" => [FunnelEventJob, UseNewCardJob],
     "critical" => [StripeWebhookJob, Arena::OpenAgentRoundJob, QueueLagWatchdogJob],
-    "arena" => [Arena::DailyJob],
+    "arena" => [Arena::DailyJob, Arena::MonkeysJob],
     "imports" => [DailyAssetUpdateJob, CatchUpAssetUpdateJob, AssetSyncJob],
     "notifications" => [EvaluateIndicatorAlertsJob, Arena::TradeEmailsJob, Arena::FollowEmailsJob,
                         Arena::ClaudeEmailsJob, EmailDeliveryJob, AccountEmailJob, PushNewsJob, PushAlertsJob,

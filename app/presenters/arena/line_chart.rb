@@ -18,6 +18,7 @@ module Arena
       STRATEGY_COLORS["claude_opus"] => "#3DA679", STRATEGY_COLORS["claude_sonnet"] => "#5E9BEF",
       STRATEGY_COLORS["random_monkey"] => "#BF75CD"
     }.freeze
+    BAND_COLOR = BENCHMARK_COLOR.sub("rgb(", "rgba(").sub(")", ", 0.14)").freeze # faint enough to see every line
     MONEY = Charts::NumberFormat.money("USD", decimals: 0..0).freeze
 
     module_function
@@ -77,6 +78,15 @@ module Arena
     # Takes the place of the equal split: a result never has both.
     def untouched(points)
       even_split(I18n.t("arena.backtests.summary.untouched"), points, name: I18n.t("arena.line_names.untouched"))
+    end
+
+    # Drawn under the other lines, which come first: the 95% line fills down to the 5% one before it.
+    def band(low:, median:, high:)
+      edge = { borderColor: BENCHMARK_COLOR, borderWidth: 0, spanGaps: true }
+      [{ label: I18n.t("arena.monkeys.lines.low"), data: low, **edge },
+       { label: I18n.t("arena.monkeys.lines.high"), data: high, fill: "-1", backgroundColor: BAND_COLOR, **edge },
+       line(I18n.t("arena.monkeys.lines.median"), median, color: BENCHMARK_COLOR)
+         .merge(borderDash: [2, 3], borderWidth: 1.5)]
     end
 
     def options(format, y_axis: {})
