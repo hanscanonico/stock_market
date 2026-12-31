@@ -17,6 +17,12 @@ RSpec.describe Investments::AfterInflation do
     expect([real.unpublished, real.skipped, real.read_on]).to eq([false, [], Date.new(2026, 12, 18)])
   end
 
+  it "counts the amount of the last month published as it is" do
+    real = after_inflation([Date.new(2026, 3, 2)], valued_on: Date.new(2026, 3, 31), value: 150.0)
+
+    expect([real.invested, real.value, real.unpublished]).to eq([100.0, 150.0, false])
+  end
+
   it "takes the amounts of months not published yet as they are", :aggregate_failures do
     real = after_inflation([Date.new(2026, 3, 2), Date.new(2026, 4, 2)], valued_on: Date.new(2026, 4, 20), value: 250.0)
 

@@ -4,7 +4,7 @@
 module ConsumerPricesHelper
   def consumer_prices_source(read_on:, skipped:)
     months = skipped.map { month_and_year(it) }.to_sentence
-    safe_join([t("consumer_prices.source", date: l(read_on, format: t("articles.data.format.long_date"))),
+    safe_join([t("consumer_prices.source", date: market_day_date(read_on)),
                (t("consumer_prices.skipped", count: skipped.size, months: months) if skipped.any?),
                t("consumer_prices.disclaimer_html")].compact, " ")
   end

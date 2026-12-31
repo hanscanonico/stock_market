@@ -14,6 +14,7 @@ RSpec.describe ConsumerPricesRefreshJob do
   def store_newest(month, on:) = travel_to(on) { create(:consumer_price, month: month) }
 
   it "says nothing while the newest month came less than two months ago" do
+    store_newest(Date.new(2026, 10), on: Time.zone.local(2026, 1, 1))
     store_newest(Date.new(2026, 11), on: Time.zone.local(2026, 12, 10, 14))
     travel_to(Time.zone.local(2027, 2, 10, 13)) { described_class.perform_now }
 

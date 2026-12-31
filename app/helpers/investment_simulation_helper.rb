@@ -53,7 +53,7 @@ module InvestmentSimulationHelper
 
   # Each row's title, then its figure for every asset. One asset alone has its outcome above the chart.
   def simulation_rows(sim)
-    outcome = [*OUTCOME_ROWS, *(AFTER_INFLATION_ROWS if sim.after_inflation?)] if sim.compared?
+    outcome = [*OUTCOME_ROWS, *(AFTER_INFLATION_ROWS if sim.after_inflations.any?)] if sim.compared?
     rows = [*outcome, *DETAIL_ROWS]
     rows -= [:purchases] if sim.once?
     figures = rows.map { |row| [simulation_row_title(row, sim), sim.sides.map { |side| simulation_figure(row, side) }] }
@@ -106,7 +106,7 @@ module InvestmentSimulationHelper
   end
 
   def simulation_inflation_notes(sim)
-    real = sim.sides.filter_map(&:after_inflation)
+    real = sim.after_inflations
     no_index = t("investment_simulations.after_inflation.dollars_only") if sim.without_inflation.any?
     return [no_index] if real.empty?
 
@@ -117,7 +117,7 @@ module InvestmentSimulationHelper
     [no_index, unpublished, source]
   end
 
-  def simulation_dollars_month(sim) = sim.sides.filter_map(&:after_inflation).first&.month&.then { month_and_year(it) }
+  def simulation_dollars_month(sim) = sim.after_inflations.first&.month&.then { month_and_year(it) }
 
   def simulation_tense(sim) = sim.ended_on ? "past" : "today"
 

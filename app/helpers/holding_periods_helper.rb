@@ -25,12 +25,11 @@ module HoldingPeriodsHelper
     safe_join([article_percent(row.loss_share, signed: false, precision: 0), count], " ")
   end
 
-  # Inflation is deducted where consumer prices of the index's currency are stored.
   def holding_periods_reading(note, page)
-    real = page.after_inflation
-    return t("holding_periods.reading.#{note}") unless note == "costs" && real
+    deflated = page.deflated
+    return t("holding_periods.reading.#{note}") unless note == "costs" && deflated
 
-    t("holding_periods.reading.costs_after_inflation", month: month_name(real.last_month))
+    t("holding_periods.reading.costs_after_inflation", month: month_name(deflated.real.last_month))
   end
 
   def month_name(month) = l(month, format: "%B %Y")

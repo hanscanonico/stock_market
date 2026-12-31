@@ -4,7 +4,6 @@ module Investments
   # What the page of a simulation and its updates show alike.
   module SimulationFigures
     # One of the two assets, with what the same amounts became in it. +live+ is its price, if its value uses it.
-    # +after_inflation+ is nil in a currency without consumer prices.
     Side = Data.define(:asset, :result, :live, :after_inflation)
 
     # From here up, amounts are written without cents.
@@ -25,11 +24,13 @@ module Investments
       ((waiting.worth(price) / worth) - 1) * 100 if waiting && worth.positive?
     end
 
-    def after_inflation? = sides.any?(&:after_inflation)
+    def after_inflations = sides.filter_map(&:after_inflation)
 
-    # Those in a currency without consumer prices, once the dollar's are stored.
+    # Those in a currency without consumer prices, once another currency has them.
     def without_inflation
-      price_index("USD") ? sides.reject { PriceIndex::SERIES.key?(it.asset.currency) } : []
+      return [] if PriceIndex::SERIES.keys.none? { price_index(it) }
+
+      sides.reject { PriceIndex::SERIES.key?(it.asset.currency) }
     end
 
     def ranked_sides = sides.sort_by.with_index { |side, index| [-side.result[:gain_loss_percent], index] }

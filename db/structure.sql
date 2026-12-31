@@ -1043,6 +1043,39 @@ ALTER SEQUENCE public.consent_tallies_id_seq OWNED BY public.consent_tallies.id;
 
 
 --
+-- Name: consumer_prices; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.consumer_prices (
+    id bigint NOT NULL,
+    series_id character varying NOT NULL,
+    month date NOT NULL,
+    level numeric(10,3) NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: consumer_prices_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.consumer_prices_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: consumer_prices_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.consumer_prices_id_seq OWNED BY public.consumer_prices.id;
+
+
+--
 -- Name: cross_email_mailboxes; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2388,6 +2421,13 @@ ALTER TABLE ONLY public.consent_tallies ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: consumer_prices id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.consumer_prices ALTER COLUMN id SET DEFAULT nextval('public.consumer_prices_id_seq'::regclass);
+
+
+--
 -- Name: cross_email_mailboxes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2825,6 +2865,14 @@ ALTER TABLE ONLY public.commodities
 
 ALTER TABLE ONLY public.consent_tallies
     ADD CONSTRAINT consent_tallies_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: consumer_prices consumer_prices_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.consumer_prices
+    ADD CONSTRAINT consumer_prices_pkey PRIMARY KEY (id);
 
 
 --
@@ -3432,6 +3480,13 @@ CREATE UNIQUE INDEX index_assistant_usages_on_user_id_and_used_on ON public.assi
 --
 
 CREATE UNIQUE INDEX index_consent_tallies_on_day_and_choice ON public.consent_tallies USING btree (day, choice);
+
+
+--
+-- Name: index_consumer_prices_on_series_id_and_month; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_consumer_prices_on_series_id_and_month ON public.consumer_prices USING btree (series_id, month);
 
 
 --
@@ -4147,6 +4202,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20261231220150'),
 ('20261231220136'),
 ('20261231220000'),
 ('20261231213719'),

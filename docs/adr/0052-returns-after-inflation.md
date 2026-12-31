@@ -32,7 +32,8 @@ what it changed. Over long periods it changes more than anything else on those p
   its last day, as in the usual long series of real returns.
 - **Both figures are shown, never the one after inflation alone**: a column beside "Ended in a loss", a line under the
   calculator's result, two rows in its comparison. A switch would hide one, and few readers touch one.
-- **The index follows the currency of the asset** (`PriceIndex::SERIES`). Only the dollar has one, so the CAC 40 and the
+- **The index follows the currency of the asset** (`PriceIndex::SERIES`), or on the holding periods page that of
+  each index, written beside it in `HoldingPeriods::IndexPage::STUDIES`. Only the dollar has one, so the CAC 40 and the
   amounts in euros or any other currency get no figure after inflation, and the page says that none is stored for their
   currency. An asset without a currency gets none either, rather than the dollar's.
 - **The figures as quoted don't change**: their cache keys and their code are those of before.
