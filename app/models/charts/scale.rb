@@ -4,7 +4,7 @@ module Charts
   # Where values stand in a box, in +height+ units from its top. The box never covers less than +least+, so that a calm
   # line looks calm.
   class Scale
-    FINER_STEPS = { 1 => 0.5r, 2 => 1, 5 => 2, 10 => 5 }.freeze
+    ROUND_STEPS = [1, 2, 5, 10].freeze
     FEWEST_VALUES = 3
 
     def initialize(values, least:, height:)
@@ -26,11 +26,12 @@ module Charts
       (first.ceil..last.floor).map { |count| count * step }
     end
 
-    # Between round values that cut the range in +most+ parts or fewer. The next finer step if that leaves two of them.
+    # Between round values that cut the range in +most+ parts or fewer, or the next finer step where few are left.
     def round_step(most)
       part = (@range.end - @range.begin) / most.to_f
       power = 10**Math.log10(part).floor
-      step, finer = FINER_STEPS.find { |step, _| step * power >= part }.map { it * power }
+      place = ROUND_STEPS.index { |step| step * power >= part }
+      step, finer = ROUND_STEPS.values_at(place, [place - 1, 0].max).map { it * power }
       round_values(step).size < FEWEST_VALUES && round_values(finer).size <= most + 1 ? finer : step
     end
   end
