@@ -68,6 +68,16 @@ RSpec.describe AiStockPicks::ResultsService do
     expect(outcome("bust").moves.transform_values { it.stock.round(4) }).to eq(6 => 2.0, 12 => 1.0, 24 => 1.5, :now => 1.5)
   end
 
+  it "counts a stock not stored here at the closes in the file, and at what a deal in shares paid from its day" do
+    stub_const("AiStockPicks::LISTS", [ai_pick_list("outside", "2024-01-05", { "AAA" => 1, "OUT" => 1 })])
+    stub_const("AiStockPicks::CLOSES", { "OUT" => { Date.new(2024, 1, 8) => 10.to_d, Date.new(2024, 7, 8) => 12.to_d,
+                                                    Date.new(2025, 1, 8) => 15.to_d } })
+    stub_const("AiStockPicks::DEALS", { "OUT" => [Date.new(2025, 6, 2), 20.to_d] })
+
+    moves = outcome("outside").moves.transform_values { it.stock.round(4) }
+    expect(moves).to eq(6 => 1.6, 12 => 1.75, 24 => 2.5, :now => 2.5)
+  end
+
   it "waits for a first close" do
     Assets::Value.delete_all
 

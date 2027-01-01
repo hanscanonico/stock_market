@@ -55,7 +55,7 @@ RSpec.describe "The stock picks of ChatGPT and other AIs" do
     end
     expect(page).to have_link("Aaa Co", href: "/instruments/AAA")
     expect(rows("names").first(2)).to eq(["Bbb Co | 3", "Aaa Co | 2"])
-    expect(page).to have_text("3 of the 4 stocks named are priced here; each of the others is named in its list, with why")
+    expect(page).to have_text("3 of the 4 stocks named are priced here; each of the others is named in its list.")
     expect(page).to have_text("Last looked for on Jan 1, 2027.")
     expect(page).to have_text("We read the titles of every Finbold and Insider Monkey article since January 2023")
   end

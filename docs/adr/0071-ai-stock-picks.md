@@ -24,8 +24,8 @@ have before they reach Claude's own record in the Arena: has an AI ever been any
   3. the AI gave stocks to buy or hold, not to sell or avoid, and not a price forecast for one stock. A list of
      individual stocks only: one holding any fund, bond, commodity or crypto is out, whatever the fund holds, as are
      sectors without named stocks. (Until the second review this kept stock funds and left out gold and Treasuries, so
-     Finbold's list of June 2024 with SPY, EEM and VNQ was in; it leaves. It trailed the S&P 500, so its leaving
-     raises the lists' result a little;)
+     Finbold's list of June 2024 with SPY, EEM and VNQ was in; it leaves. It made +25% to January 1, 2027, against
+     +52% for the lists counted, so its leaving raises their result by about half a point;)
   4. it names at least five stocks;
   5. it is the first version: an article going back to a list already published, to update or check it, is no new
      list. A new question for a new period is a new list, even with the same stocks. Each model of a contest between
@@ -51,7 +51,7 @@ have before they reach Claude's own record in the Arena: has an AI ever been any
     as now (`named_as` says so): Volkswagen, BYD, Zomedica, Sunworks, Liquid Media, Cineverse for Cinedigm, Scienture
     for Trxade, COSCIENS for Aeterna Zentaris, and the listed ones, all added to `config/symbols/stock.yml` with
     `arena: by_name` (ADR 0022), so no strategy picks them unasked;
-  - what stays unknown is named in its list with its reason and the way leaving it out leans (`unpriced:`).
+  - a stock never stored here counts at closes from a public price history (`closes:`, below).
   Then a list counts only with at least 80% of its parts priced, as before. All three lists left out come back in.
 - **Three months old before it counts**: a list enters the averages, the recent ones and the ranking against random
   lists once three months have passed since its first close.
@@ -86,11 +86,32 @@ have before they reach Claude's own record in the Arena: has an AI ever been any
   the S&P 500 on the day its article came out (`Sp500.members_on`, ADR 0065) priced on its first session, in equal parts,
   to the newest session, with the list's key as seed (`StockPicksRaces::Draws`, which takes the size). Members gone
   since and not stored here are left out, as in the race.
-- **Still unknown on January 1, 2027**: Roku, of which the source holds one close (Nov 6, 2026, far above its
-  price when its list bought it); Sealed Air, bought for $42.15 cash on April 9, 2026, with no public close found for
-  its list's first day; Walgreens, taken private at $11.45 on August 28, 2025 (plus a right to up to $3 more, not
-  counted), where sources disagree on that first close, under $10. Each ended above its list's buying price, so leaving
-  them out lowers their lists.
+- **Closes from public price histories (changed at the third review)**: three stocks a list names were never stored
+  here and the source no longer gives their history. Their closes on the days the lists need are in `closes:`, with
+  their sources, each from financialcontent.com's daily history and checked in a second page where one was found:
+  | Stock | Day | Close | Checked in |
+  |---|---|---|---|
+  | Roku | 2023-12-26 | 94.90 | not found (a search excerpt of kurzy.cz gives the same closes on Dec 28 and 29) |
+  | Roku | 2024-06-26 | 57.16 | not found |
+  | Roku | 2024-12-26 | 79.48 | MarketBeat, as the close before Dec 27 (search excerpt) |
+  | Roku | 2025-12-26 | 112.08 | financecharts.com (search excerpt) |
+  | Sealed Air | 2024-07-03, 2025-01-03, 2025-07-03 | 34.62, 33.72, 32.46 | kurzy.cz |
+  | Walgreens | 2024-12-26 | 9.68 | kurzy.cz |
+  | Walgreens | 2025-06-26 | 11.38 | kurzy.cz, stockanalysis.com |
+  They are raw closes, so the dividends paid in between are left out: about 4% of Sealed Air's price and 2.6% of
+  Walgreens's, under half a point on each of their lists. Sealed Air and Walgreens count at their cash price after
+  their deals. Roku was bought by Fox on November 6, 2026 for $95.30 cash and 0.9799 Fox Class A share, which closed
+  at $66.64 that day ([Fox's release](https://www.sec.gov/Archives/edgar/data/0001754301/000119312526451888/d141597dex991.htm)):
+  it counts at their sum, $160.60, from that day on, as a cash buyout counts at its price, and Fox's moves since are
+  not counted. Before this, Walgreens was left out: at +18% it was below the rest of its list (+32.7%), so leaving
+  it out had raised the list.
+- **Splits the source missed**: COSCIENS's 1-for-150 consolidation and 50-for-1 split of July 3, 2026 (net one new
+  share per three) isn't in the source's history, which showed it at −31% where its holders lost 77%. It is put
+  right in `rescaled_bars.yml` (ADR 0009) at its first import, as it isn't stored yet, with
+  [its notice](https://www.streetinsider.com/Globe+Newswire/COSCIENS+Biopharma+Inc.+Completes+Share+Capital+Amendment/26730739.html).
+  Every small or renamed stock added was searched for one-day moves near a whole ratio (×2, ×3, ×1/10...) without a
+  recorded split: the others found trade at a fraction of a cent (Sunworks, Liquid Media), where a tick is such a
+  move, or came on many times the usual volume, as real news does.
 
 ## Consequences
 

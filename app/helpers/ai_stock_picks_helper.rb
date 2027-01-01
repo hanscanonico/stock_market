@@ -95,20 +95,29 @@ module AiStockPicksHelper
 
   def ai_pick_stock(page, holding, list)
     parts = [(t("ai_stock_picks.lists.weight", weight: ai_pick_weight(holding, list)) if list.weighted?)]
-    takeover = page.takeover(holding.symbol)
-    wiped_out = AiStockPicks::WIPED_OUT[holding.symbol]
-    parts << if takeover
-               t("ai_stock_picks.lists.bought_out.#{holding.growth ? 'priced' : 'no_price'}",
-                 date: ai_pick_date(takeover.closed_on))
-             elsif wiped_out then t("ai_stock_picks.lists.wiped_out", date: ai_pick_date(wiped_out))
-             end
-    parts << ai_pick_unpriced(holding.symbol) if holding.growth.nil?
+    parts << ai_pick_fate(page, holding)
+    parts << t("ai_stock_picks.lists.no_price") if holding.growth.nil?
     safe_join([parts.compact.join(", "), ai_pick_source(holding.symbol)].compact_blank, " ")
   end
 
-  def ai_pick_unpriced(symbol)
-    reason = AiStockPicks::UNPRICED.dig(symbol, I18n.locale.to_s)
-    reason ? t("ai_stock_picks.lists.no_price_because", reason: reason) : t("ai_stock_picks.lists.no_price")
+  def ai_pick_fate(page, holding)
+    takeover = page.takeover(holding.symbol)
+    deal_on, deal_value = AiStockPicks::DEALS[holding.symbol]
+    wiped_out = AiStockPicks::WIPED_OUT[holding.symbol]
+    if takeover
+      t("ai_stock_picks.lists.bought_out.#{holding.growth ? 'priced' : 'no_price'}",
+        date: ai_pick_date(takeover.closed_on))
+    elsif deal_on
+      t("ai_stock_picks.lists.bought_out.in_shares", date: ai_pick_date(deal_on),
+                                                     value: format_asset_price(deal_value, "USD"))
+    elsif wiped_out then t("ai_stock_picks.lists.wiped_out", date: ai_pick_date(wiped_out))
+    end
+  end
+
+  def ai_pick_counted(page)
+    priced = t("ai_stock_picks.reading.priced.#{page.missing.empty? ? 'all' : 'some'}",
+               priced: page.priced_count, count: page.symbol_count)
+    t("ai_stock_picks.reading.counted", priced: priced)
   end
 
   def ai_pick_source(symbol)

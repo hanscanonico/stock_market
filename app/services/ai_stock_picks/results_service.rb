@@ -23,7 +23,7 @@ module AiStockPicks
       def ahead_of_nasdaq? = stock > nasdaq
     end
 
-    # +growth+ is nil for a stock with no close on the list's first session.
+    # +growth+ is nil for a stock with no close on the list's first session, stored or in the file.
     Holding = Data.define(:symbol, :weight, :growth)
 
     # +moves+: { months or :now => Move }, each period over. +beaten_share+: the % of 1,000 random lists of as many
@@ -90,9 +90,13 @@ module AiStockPicks
     def growth(symbol, start, day)
       return 0.0 if AiStockPicks::WIPED_OUT[symbol]&.<=(day)
 
-      first = start_closes.dig(start, asset_ids[symbol])
-      last = AssetTakeover.closed(symbol, on: day)&.cash_per_share || end_close(day, asset_ids[symbol])
+      first = start_closes.dig(start, asset_ids[symbol]) || AiStockPicks.close(symbol, start)
+      last = paid(symbol, day) || end_close(day, asset_ids[symbol]) || AiStockPicks.close(symbol, day)
       (last.to_d / first).to_f if first && last
+    end
+
+    def paid(symbol, day)
+      AssetTakeover.closed(symbol, on: day)&.cash_per_share || AiStockPicks.deal_value(symbol, on: day)
     end
 
     def draws(list, start, holdings)

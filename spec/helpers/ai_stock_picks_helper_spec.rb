@@ -98,15 +98,27 @@ RSpec.describe AiStockPicksHelper do
       allow(page).to receive(:takeover).and_return(nil)
       stub_const("AiStockPicks::WIPED_OUT", { "BST" => Date.new(2024, 10, 1) })
       stub_const("AiStockPicks::CONFIG", { "wiped_out" => { "BST" => { "source" => "https://example.com/notice" } } })
-      stub_const("AiStockPicks::UNPRICED", { "UNK" => { "en" => "nobody knows, so leaving it out lowers the list" } })
+      stub_const("AiStockPicks::DEALS", { "SWP" => [Date.new(2026, 11, 6), BigDecimal("160.600536")] })
     end
 
-    it "says a stock was wiped out, with its source, and why another has no price", :aggregate_failures do
+    it "says a stock was wiped out, with its source, bought for cash and shares, or not priced", :aggregate_failures do
       wiped = helper.ai_pick_stock(page, holding.new("BST", 1.0, 0.0), list)
       expect(strip_tags(wiped)).to eq("shares cancelled on Oct 1, 2024, holders got nothing: counted at −100% since (source)")
       expect(wiped).to include('href="https://example.com/notice"')
-      expect(helper.ai_pick_stock(page, holding.new("UNK", 1.0, nil), list))
-        .to eq("not priced here: nobody knows, so leaving it out lowers the list")
+      expect(helper.ai_pick_stock(page, holding.new("SWP", 1.0, 1.7), list))
+        .to eq("bought out for cash and shares on Nov 6, 2026, counted since at what they were worth that day, $160.60")
+      expect(helper.ai_pick_stock(page, holding.new("UNK", 1.0, nil), list)).to eq("not priced here")
+    end
+  end
+
+  describe "#ai_pick_counted" do
+    it "says every stock is priced, or how many are", :aggregate_failures do
+      allow(page).to receive_messages(missing: [], priced_count: 90, symbol_count: 90)
+      expect(helper.ai_pick_counted(page)).to include("All 90 stocks named are priced. The few never stored here")
+
+      allow(page).to receive_messages(missing: %w[UNK], priced_count: 89)
+      expect(helper.ai_pick_counted(page))
+        .to include("89 of the 90 stocks named are priced here; each of the others is named in its list.")
     end
   end
 

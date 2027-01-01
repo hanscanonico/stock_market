@@ -44,6 +44,15 @@ RSpec.describe AiStockPicks do
     expect(described_class::NAMES.keys & stored).to be_empty
   end
 
+  it "keeps the closes of stocks not stored here with their sources, and Roku at what Fox paid", :aggregate_failures do
+    expect(described_class::CONFIG.fetch("closes").values.flat_map { it.fetch("sources") }).to all(start_with("https://"))
+    expect(described_class::CLOSES.keys & SymbolsNames::StockNames::NAMES.keys).to be_empty
+    expect(described_class.deal_value("ROKU", on: Date.new(2026, 11, 6))).to eq(BigDecimal("160.600536"))
+    expect(described_class.deal_value("ROKU", on: Date.new(2026, 11, 5))).to be_nil
+    expect(described_class.source("ROKU")).to start_with("https://www.sec.gov/")
+    expect(described_class.source("WBA")).to start_with("https://www.financialcontent.com/")
+  end
+
   it "counts two share classes of a company as one" do
     expect(%w[GOOG GOOGL AAPL].map { described_class.company(it) }).to eq(%w[GOOGL GOOGL AAPL])
   end

@@ -10,7 +10,13 @@ module AiStockPicks
   NAMES = CONFIG.fetch("names").freeze
   # Companies whose shares were cancelled with nothing for their holders, from that day on, with the source.
   WIPED_OUT = CONFIG.fetch("wiped_out").transform_values { it.fetch("since") }.freeze
-  UNPRICED = CONFIG.fetch("unpriced").freeze
+  # Closes of stocks not stored here, on the days the lists need: { symbol => { day => close } }.
+  CLOSES = CONFIG.fetch("closes").transform_values { |entry| entry.fetch("days").transform_values(&:to_d) }.freeze
+  # What a share bought out in cash and stock was worth on the day: { symbol => [day, value] }.
+  DEALS = CONFIG.fetch("closes").filter_map do |symbol, entry|
+    deal = entry["deal"] or next
+    [symbol, [deal.fetch("since"), deal.fetch("cash").to_d + (deal.fetch("shares").to_d * deal.fetch("close").to_d)]]
+  end.to_h.freeze
   # Two share classes of one company count as one name.
   SAME_COMPANY = { "GOOG" => "GOOGL" }.freeze
 
@@ -44,5 +50,16 @@ module AiStockPicks
 
   def self.symbols = LISTS.flat_map(&:symbols).uniq
   def self.company(symbol) = SAME_COMPANY.fetch(symbol, symbol)
-  def self.source(symbol) = CONFIG.dig("wiped_out", symbol, "source")
+
+  def self.source(symbol)
+    CONFIG.dig("wiped_out", symbol, "source") || CONFIG.dig("closes", symbol, "deal", "source") ||
+      CONFIG.dig("closes", symbol, "sources", 0)
+  end
+
+  def self.close(symbol, day) = CLOSES.dig(symbol, day)
+
+  def self.deal_value(symbol, on:)
+    since, value = DEALS[symbol]
+    value if since&.<=(on)
+  end
 end
