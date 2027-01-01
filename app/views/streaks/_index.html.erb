@@ -10,5 +10,6 @@
     <% end %>
   </ul>
 <% end %>
+<%= render "shared/count_chart", chart: index.chart, **streaks_chart_words(index) if index.years.many? %>
 <p class="mt-4"><%= t("streaks.longest") %></p>
 <%= render partial: "table", collection: index.units.to_a, as: :unit, locals: { name: index.name } %>

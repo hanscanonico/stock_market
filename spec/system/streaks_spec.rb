@@ -47,6 +47,20 @@ RSpec.describe "Winning and losing streaks" do
     end
   end
 
+  context "with runs in two years" do
+    before { driven_by(:rack_test) }
+
+    it "draws the longest of each year", :aggregate_failures do
+      seed("^GSPC", "2025-12-30" => 100, "2025-12-31" => 90, "2026-01-02" => 99, "2026-01-05" => 103, "2026-01-06" => 101)
+      visit "/winning-and-losing-streaks"
+
+      chart = find("figure", text: "Longest runs of days in each year")
+      columns = %w[above below].map { |side| chart.find("path.column-chart-#{side}", visible: :all)[:d].count("z") }
+      expect(columns).to eq([1, 2])
+      expect(chart).to have_text("2026").and have_text("2 rises in a row").and have_text("1 fall")
+    end
+  end
+
   context "with a run too small for one decimal" do
     before { driven_by(:rack_test) }
 

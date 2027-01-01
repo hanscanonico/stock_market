@@ -45,6 +45,13 @@ RSpec.describe Assets::StreaksService do
     expect(unit(:day).before(unit(:day).current)).to be_nil
   end
 
+  it "counts a run in the year that it ended in, and gives 0 to a year without one" do
+    seed({ "2024-12-27" => 100, "2024-12-30" => 110, "2024-12-31" => 90, "2025-01-02" => 80, "2025-01-03" => 70 }
+           .transform_keys { |date| Date.iso8601(date) })
+
+    expect(described_class.call(symbol: "^GSPC").years).to eq(2024 => [1, 0], 2025 => [0, 3])
+  end
+
   it "ends a run at an unchanged close", :aggregate_failures do
     seed_days(100, 110, 110, 120, 120, 120)
 

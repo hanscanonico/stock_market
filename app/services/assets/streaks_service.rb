@@ -22,7 +22,8 @@ module Assets
         earlier.find { |run| run.direction == streak.direction && run.length >= streak.length }
       end
     end
-    Result = Data.define(:first_date, :last_date, :units)
+    # +years+ has the lengths of the longest runs of days that ended in each: { 1987 => [rises, falls] }.
+    Result = Data.define(:first_date, :last_date, :units, :years)
 
     def initialize(symbol:, from: nil)
       @symbol = symbol
@@ -40,8 +41,15 @@ module Assets
       bars = closes_since_last_hole(asset, from: @from)
       return if bars.size < 2
 
+      runs = UNITS.index_with { |unit| streaks(period_closes(bars, unit)) }
       Result.new(first_date: bars.first.first, last_date: bars.last.first,
-                 units: UNITS.index_with { |unit| summarize(streaks(period_closes(bars, unit))) })
+                 units: runs.transform_values { |streaks| summarize(streaks) }, years: years(runs[:day]))
+    end
+
+    def years(streaks)
+      streaks.group_by { |streak| streak.last_date.year }.transform_values do |runs|
+        [1, -1].map { |direction| runs.select { |run| run.direction == direction }.map(&:length).max || 0 }
+      end
     end
 
     # Unchanged closes end a run and stay in the list with a direction of 0, which no reader counts.

@@ -39,6 +39,17 @@ en:
       month: "The last run at least as long: %{length} months, ended in %{date}."
       none: "The longest since %{year}."
     longest: "The 10 longest runs of rises and of falls, each with its length, its total change and the date it ended:"
+    chart:
+      title: "Longest runs of days in each year"
+      label: "%{name}: longest run of rising days and of falling days in each year since %{from}, the rises above the line and the falls below it"
+      rises:
+        zero: "no rises"
+        one: "1 rise"
+        other: "%{count} rises in a row"
+      falls:
+        zero: "no falls"
+        one: "1 fall"
+        other: "%{count} falls in a row"
     tables:
       day: "%{name}: longest runs of days"
       week: "%{name}: longest runs of weeks"
@@ -52,4 +63,4 @@ en:
     reading:
       title: "How to read these tables"
       closes: "A day rises when it closes above the day before. A week or a month rises when its last close is above that of the one before. A close without any change ends a run, and none is in progress until the next move. Dividends are not counted. Among runs of the same length, the latest comes first, so older runs as long as the tenth can be left out."
-      unfinished: "The current week and month are counted once they are over."
+      unfinished: "The current week and month are counted once they are over. The chart counts a run in the year it ended."
