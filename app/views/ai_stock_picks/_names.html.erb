@@ -1,0 +1,21 @@
+<%# locals: (page:) %>
+<%= section_title t("ai_stock_picks.names.title") %>
+<p class="mt-4"><%= t("ai_stock_picks.names.intro", count: page.list_count) %></p>
+<div id="names" class="period-table-container ai-picks-names mt-4" role="region" tabindex="0" aria-label="<%= t("ai_stock_picks.names.table") %>">
+  <table class="period-table period-table-compact">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("ai_stock_picks.names.columns.name") %></th>
+        <th scope="col"><%= t("ai_stock_picks.names.columns.count") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.top_names.each do |name| %>
+        <tr>
+          <th scope="row"><%= link_to_if page.listed?(name.symbol), page.name_of(name.symbol), instrument_path(name.symbol) %></th>
+          <td><%= name.count %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

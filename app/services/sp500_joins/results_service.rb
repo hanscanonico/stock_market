@@ -6,6 +6,7 @@ module Sp500Joins
   class ResultsService
     include Callable
     include CachedUntilStockSync
+    include IndexSessions
 
     # Its stored closes take in dividends, as those of the stocks do.
     INDEX = "SPY"
@@ -199,14 +200,6 @@ module Sp500Joins
     def index_close(day) = index_by_day.fetch(day)
     def index_by_day = @index_by_day ||= index_bars.to_h
     def sessions = @sessions ||= index_bars.map(&:first)
-
-    def session_before(day)
-      place = (sessions.bsearch_index { it >= day } || sessions.size) - 1
-      sessions[place] unless place.negative?
-    end
-
-    def session_on_or_before(day) = session_before(day + 1)
-    def session_after(day) = sessions.bsearch { it > day }
 
     def index_bars
       @index_bars ||= Assets::Value.where(asset_id: index_id, date: FIRST_DAY..)

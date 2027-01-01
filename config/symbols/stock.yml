@@ -195,6 +195,10 @@ APTV:
 ARBK:
   name: Argo Blockchain plc
   currency: USD
+ARDX:
+  name: Ardelyx Inc.
+  currency: USD
+  arena: by_name
 ARE:
   name: Alexandria Real Estate Equities Inc.
   currency: USD
@@ -320,6 +324,10 @@ BG:
 BHP:
   name: BHP Group Limited
   currency: USD
+BIDU:
+  name: Baidu Inc. ADR
+  currency: USD
+  arena: by_name
 BIGGQ:
   name: Big Lots Inc.
   currency: USD
@@ -460,6 +468,10 @@ CCEP:
 CCI:
   name: Crown Castle Inc.
   currency: USD
+CCJ:
+  name: Cameco Corporation
+  currency: USD
+  arena: by_name
 CCL:
   name: Carnival Corporation & plc
   currency: USD
@@ -1188,6 +1200,10 @@ HPE:
 HPQ:
   name: HP Inc.
   currency: USD
+HRB:
+  name: "H&R Block Inc."
+  currency: USD
+  arena: by_name
 HRL:
   name: Hormel Foods Corporation
   currency: USD
@@ -1256,6 +1272,10 @@ INTC:
   name: Intel Corporation
   in_text: Intel
   currency: USD
+INTR:
+  name: "Inter & Co Inc."
+  currency: USD
+  arena: by_name
 INTU:
   name: Intuit Inc.
   currency: USD
@@ -1564,6 +1584,10 @@ MFG:
 MGM:
   name: MGM Resorts International
   currency: USD
+MGNI:
+  name: Magnite Inc.
+  currency: USD
+  arena: by_name
 MHK:
   name: Mohawk Industries Inc.
   currency: USD
@@ -1648,6 +1672,10 @@ MTCH:
 MTD:
   name: Mettler-Toledo International Inc.
   currency: USD
+MTH:
+  name: Meritage Homes Corporation
+  currency: USD
+  arena: by_name
 MU:
   name: Micron Technology Inc.
   currency: USD
@@ -1716,6 +1744,10 @@ NRG:
 NSC:
   name: Norfolk Southern Corporation
   currency: USD
+NSRGY:
+  name: Nestlé S.A. ADR
+  currency: USD
+  arena: by_name
 NTAP:
   name: NetApp Inc.
   currency: USD
@@ -1879,6 +1911,10 @@ PG:
 PGR:
   name: The Progressive Corporation
   currency: USD
+PGY:
+  name: Pagaya Technologies Ltd.
+  currency: USD
+  arena: by_name
 PH:
   name: Parker-Hannifin Corporation
   currency: USD
@@ -2065,6 +2101,10 @@ ROP:
 ROST:
   name: Ross Stores Inc.
   currency: USD
+RPRX:
+  name: Royalty Pharma plc
+  currency: USD
+  arena: by_name
 RRC:
   name: Range Resources Corporation
   currency: USD
@@ -2164,6 +2204,10 @@ SMDS:
   arena: by_name
 SMFG:
   name: Sumitomo Mitsui Financial Group Inc.
+  currency: USD
+  arena: by_name
+SMG:
+  name: The Scotts Miracle-Gro Company
   currency: USD
   arena: by_name
 SN:
@@ -2327,6 +2371,10 @@ TLN:
 TM:
   name: Toyota Motor Corporation
   currency: USD
+TME:
+  name: Tencent Music Entertainment Group ADR
+  currency: USD
+  arena: by_name
 TMO:
   name: Thermo Fisher Scientific Inc.
   currency: USD
@@ -2430,6 +2478,10 @@ UBS:
 UDR:
   name: UDR Inc.
   currency: USD
+UGI:
+  name: UGI Corporation
+  currency: USD
+  arena: by_name
 UHAL:
   name: U-Haul Holding Company
   in_text: U-Haul

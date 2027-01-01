@@ -14,6 +14,9 @@ HOLX:
 MKTX:
   closed_on: "2026-12-18"
   cash_per_share: "167.00"
+SEE:
+  closed_on: "2026-04-09"
+  cash_per_share: "42.15"
 OGN:
   closed_on: "2026-12-11"
   cash_per_share: "14.00"

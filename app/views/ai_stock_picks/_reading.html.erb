@@ -1,0 +1,9 @@
+<%# locals: (page:) %>
+<%= section_title t("ai_stock_picks.reading.title") %>
+<p class="mt-2"><%= t("ai_stock_picks.reading.bought") %></p>
+<p class="mt-2"><%= t("ai_stock_picks.reading.parts") %></p>
+<p class="mt-2"><%= t("ai_stock_picks.reading.missing", priced: page.priced_count, count: page.symbol_count) %></p>
+<p class="mt-2"><%= t("ai_stock_picks.reading.random") %></p>
+<p class="mt-2"><%= t("ai_stock_picks.reading.complete", date: ai_pick_date(AiStockPicks::CHECKED_ON)) %></p>
+<p class="mt-2"><%= t("ai_stock_picks.reading.claude_html", link: link_to(t("ai_stock_picks.reading.claude_link"), arena_claude_path)) %></p>
+<p class="mt-2"><%= t("ai_stock_picks.reading.advice") %></p>

@@ -50,6 +50,7 @@ fr:
       cac40_stocks: "Les 40 actions du principal indice français et leur performance depuis janvier et sur 1, 5 et 10 ans."
       currency_returns: "Les 100 actions américaines les plus échangées, en euros et dans cinq autres devises."
       stock_picks_races: "Les actions choisies pour l'année par Barron's, Kiplinger's, Forbes et ChatGPT, face au S&P 500."
+      ai_stock_picks: "Chaque liste d'actions obtenue de ChatGPT, Grok ou Claude par des journalistes depuis 2023, face au S&P 500 et au Nasdaq 100."
       current_markets: "Indices, secteurs, taux américains, matières premières, devises et cryptomonnaies en ce moment."
       markets: "Actions, obligations, matières premières, cryptomonnaies et dollar, cette année et chaque année depuis 2019."
       statistics: "Où en est chaque indice, et les grands chiffres de son histoire."

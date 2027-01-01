@@ -1,0 +1,188 @@
+# Stock lists an AI chose for an article, each bought at the close of the first session after the day it came out and
+# left alone (ADR 0071). Every public, dated list found goes in, good or bad, and none leaves.
+checked_on: 2027-01-01
+lists:
+  investorplace_growth_2023:
+    publisher: "InvestorPlace"
+    author: "Thomas Yeung"
+    chosen_by: ChatGPT
+    published_on: 2023-02-17
+    url: https://investorplace.com/2023/02/i-tricked-chatgpt-into-picking-stocks-to-buy-heres-what-it-said/
+    about: { en: "growth stocks", fr: "valeurs de croissance" }
+    symbols: [AAPL, AMZN, META, GOOGL, MSFT, NFLX, NVDA, TSLA, PYPL, V]
+  investorplace_value_2023:
+    publisher: "InvestorPlace"
+    author: "Thomas Yeung"
+    chosen_by: ChatGPT
+    published_on: 2023-02-17
+    url: https://investorplace.com/2023/02/i-tricked-chatgpt-into-picking-stocks-to-buy-heres-what-it-said/
+    about: { en: "value stocks", fr: "actions de valeur" }
+    symbols: [ABT, BMY, CAT, DIS, HON, KO, MRK, NSC, PEP, TGT]
+  investorplace_ai_2023:
+    publisher: "InvestorPlace"
+    author: "Samuel O'Brient"
+    chosen_by: ChatGPT
+    published_on: 2023-03-02
+    url: https://investorplace.com/2023/03/i-asked-chatgpt-for-10-ai-stocks-to-buy-heres-what-it-recommended/
+    about: { en: "AI stocks", fr: "actions de l'IA" }
+    symbols: [GOOGL, NVDA, AMZN, IBM, MSFT, TSLA, BIDU, INTC, BABA, CRM]
+    of_two: [GOOGL]
+  finder_uk_2023:
+    publisher: "Finder UK"
+    author: "Matt McKenna"
+    chosen_by: ChatGPT
+    # The page came out on May 2, 2023; Finder counts its fund from March 3.
+    published_on: 2023-05-02
+    own_start: 2023-03-03
+    url: https://www.finder.com/uk/share-trading/share-trading-research/ai-investing
+    about: { en: "a fund of 38 stocks", fr: "un fonds de 38 actions" }
+    # The page names companies, not tickers.
+    symbols: [JNJ, PEP, INTU, ASML, MSFT, KO, ACN, TMO, V, NSRGY, CSCO, ILMN, HD, AMZN, TSM, DHR, GOOGL, META, INTC, UNH, MA,
+              NFLX, NVDA, JCI, MMM, ADBE, AMD, CI, HON, CRM, AMAT, BRK-B, LOW, WMT, LRCX, ELV, PG, ABBV]
+    assumed: [GOOGL, BRK-B]
+  insider_monkey_ten_years_2023:
+    publisher: "Insider Monkey"
+    author: "Fatima Farooq"
+    chosen_by: ChatGPT
+    published_on: 2023-03-16
+    url: https://www.insidermonkey.com/blog/10-stocks-chatgpt-says-will-make-me-rich-in-10-years-1130781/
+    about: { en: "to get rich in ten years", fr: "pour devenir riche en dix ans" }
+    symbols: [PG, JNJ, NVDA, BRK-B, AAPL, V, META, GOOGL, AMZN, MSFT]
+    named_as: { BRK-B: BRK.A }
+  investorplace_favorites_2023:
+    publisher: "InvestorPlace"
+    author: "Thomas Yeung"
+    chosen_by: ChatGPT
+    version: GPT-4
+    published_on: 2023-04-18
+    url: https://investorplace.com/2023/04/can-ai-pick-stocks-chatgpt-says-yes-and-gives-13-favorites/
+    about: { en: "13 favorites", fr: "13 favorites" }
+    symbols: [AMZN, ASML, ISRG, META, PANW, NOW, DVN, DUK, XOM, UGI, AXON, HRB, MTH]
+  finbold_2024:
+    publisher: "Finbold"
+    author: "Vahid Karaahmetovic"
+    chosen_by: ChatGPT
+    published_on: 2023-10-18
+    url: https://finbold.com/chatgpt-picks-top-5-stocks-to-buy-in-2024/
+    about: { en: "five stocks for 2024", fr: "cinq actions pour 2024" }
+    symbols: [NVDA, AMZN, META, TSLA, GOOGL]
+  insider_monkey_five_years_2023:
+    publisher: "Insider Monkey"
+    author: "Fahad Saleem"
+    chosen_by: ChatGPT
+    published_on: 2023-12-21
+    url: https://www.insidermonkey.com/blog/15-stocks-that-will-make-you-rich-in-5-years-according-to-chatgpt-1240873/
+    about: { en: "to get rich in five years", fr: "pour devenir riche en cinq ans" }
+    symbols: [TME, ZM, XYZ, SHOP, PYPL, TSLA, JNJ, NFLX, ADBE, CRM, AAPL, NVDA, GOOG, AMZN, MSFT]
+    named_as: { XYZ: SQ }
+  finbold_start_2024:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    published_on: 2023-12-25
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-start-of-2024/
+    about: { en: "five for the start of 2024", fr: "cinq pour le début de 2024" }
+    symbols: [MSFT, ZM, SHOP, NVDA, PFE]
+  finbold_spring_2024:
+    publisher: "Finbold"
+    author: "Ana Zirojevic"
+    chosen_by: ChatGPT
+    published_on: 2024-02-08
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-spring-of-2024/
+    about: { en: "five for the spring of 2024", fr: "cinq pour le printemps 2024" }
+    symbols: [MSFT, SMG, GOOGL, PYPL, HD]
+  finbold_end_2024:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    version: GPT-4o
+    published_on: 2024-07-02
+    url: https://finbold.com/chatgpt4-o-builds-a-1000-stock-portfolio-for-end-of-2024/
+    about: { en: "$1,000 for the end of 2024", fr: "1 000 $ pour la fin de 2024" }
+    # Dollars of $1,000.
+    weights: { NVDA: 200, MSFT: 150, ADBE: 100, ILMN: 100, SLB: 100, PYPL: 100, SEE: 100, O: 100, KHC: 50 }
+  finbold_q4_2024:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    version: GPT-4o
+    published_on: 2024-09-02
+    url: https://finbold.com/chatgpt-4o-builds-ideal-1000-stock-portfolio-for-q4-2024/
+    about: { en: "$1,000 for the last quarter of 2024", fr: "1 000 $ pour le dernier trimestre 2024" }
+    weights: { NVDA: 250, AVGO: 250, JNJ: 200, PG: 200, TSLA: 100 }
+  finbold_start_2025:
+    publisher: "Finbold"
+    author: "Mijuško Šibalić"
+    chosen_by: ChatGPT
+    version: GPT-4o
+    published_on: 2024-12-25
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-the-start-of-2025/
+    about: { en: "five for the start of 2025", fr: "cinq pour le début de 2025" }
+    symbols: [MSFT, META, RPRX, ASML, BG]
+  finbold_grok_2025:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: Grok
+    version: Grok 3
+    published_on: 2025-02-21
+    url: https://finbold.com/grok-3-makes-ideal-stock-portfolio-for-2025/
+    about: { en: "a portfolio for 2025", fr: "un portefeuille pour 2025" }
+    symbols: [NVDA, GOOG, LRCX, JPM, GS, LLY, UNH, CAT, NEE, WMT]
+  finbold_q2_2025:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    published_on: 2025-03-30
+    url: https://finbold.com/chatgpt-builds-ideal-stock-portfolio-for-q2-2025/
+    about: { en: "a portfolio for the second quarter of 2025", fr: "un portefeuille pour le deuxième trimestre 2025" }
+    # Shares in %.
+    weights: { XOM: 20, LLY: 25, NVDA: 30, AMZN: 25 }
+  finder_chatgpt_2025:
+    publisher: "Finder"
+    author: "Matt Miczulski"
+    chosen_by: ChatGPT
+    published_on: 2025-11-21
+    url: https://www.finder.com/investments/chatgpt-vs-grok-stock-picking-contest
+    about: { en: "a contest against Grok", fr: "un concours contre Grok" }
+    weights: { NVDA: 15, AVGO: 12, TSM: 10, SMCI: 8, MSFT: 10, AMZN: 10, ETN: 8, PWR: 7, LLY: 10, CCJ: 10 }
+  finder_grok_2025:
+    publisher: "Finder"
+    author: "Matt Miczulski"
+    chosen_by: Grok
+    published_on: 2025-11-21
+    url: https://www.finder.com/investments/chatgpt-vs-grok-stock-picking-contest
+    about: { en: "a contest against ChatGPT", fr: "un concours contre ChatGPT" }
+    weights: { NVDA: 25, PLTR: 20, AVGO: 15, LLY: 15, FSLR: 15, AMZN: 10 }
+    named_as: { AVGO: AVG, LLY: ELI }
+  chatgpt_finbold_2026:
+    # Publisher, author, date, link and shares are the stock picks race's (config/stock_picks_races.yml).
+    race: true
+    about: { en: "$1,000 for 2026", fr: "1 000 $ pour 2026" }
+  moneylion_2026:
+    publisher: "MoneyLion"
+    author: "Vance Cariaga"
+    chosen_by: ChatGPT
+    published_on: 2026-05-08
+    url: https://www.moneylion.com/trending/money/chatgpt-five-stocks-portfolio-managers-verdict
+    about: { en: "five stocks for 2026", fr: "cinq actions pour 2026" }
+    symbols: [NVDA, MSFT, AMZN, V, GEV]
+  insider_monkey_claude_2026:
+    publisher: "Insider Monkey"
+    author: "Fahad Saleem"
+    chosen_by: Claude
+    published_on: 2026-05-28
+    url: https://www.insidermonkey.com/blog/claude-stock-portfolio-top-10-stocks-to-buy-according-to-ai-chatbot-1765471/
+    continued_at: https://www.insidermonkey.com/blog/claude-stock-portfolio-top-5-stocks-to-buy-according-to-ai-chatbot-1765472/
+    about: { en: "a portfolio run by Claude", fr: "un portefeuille tenu par Claude" }
+    symbols: [INTR, ARDX, MGNI, PGY, ZETA, RDDT, VST, NOW, LLY, AVGO]
+  finbold_second_half_2026:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    published_on: 2026-06-29
+    url: https://finbold.com/chatgpt-builds-an-ideal-1000-stock-portfolio-for-the-second-half-of-2026/
+    about: { en: "$1,000 for the second half of 2026", fr: "1 000 $ pour le second semestre 2026" }
+    weights: { NVDA: 25, MSFT: 20, AVGO: 20, MU: 15, ORCL: 10, PLTR: 10 }
+  chatgpt_finbold_2027:
+    race: true
+    about: { en: "five undervalued stocks for 2027", fr: "cinq actions sous-évaluées pour 2027" }

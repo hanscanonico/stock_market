@@ -1,0 +1,52 @@
+<%# locals: (page:) %>
+<%= section_title t("ai_stock_picks.lists.title") %>
+<p class="mt-4"><%= t("ai_stock_picks.lists.intro") %></p>
+<div id="lists" class="period-table-container ai-picks-lists mt-4" role="region" tabindex="0" aria-label="<%= t("ai_stock_picks.lists.table", date: ai_pick_date(page.last_date)) %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <% %w[list stock index nasdaq beaten].each do |column| %>
+          <th scope="col"><%= t("ai_stock_picks.lists.columns.#{column}") %>
+            <% if (note = t("ai_stock_picks.lists.notes.#{column}", default: nil)) %><span class="period-table-note"><%= note %></span><% end %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.newest_first.each do |outcome| %>
+        <% list = outcome.list %>
+        <tr id="<%= list.key.dasherize %>">
+          <th scope="row">
+            <details class="race-stocks">
+              <summary><%= ai_pick_list_name(list) %></summary>
+              <% if outcome.start %>
+                <p class="period-table-note"><%= t("ai_stock_picks.lists.stocks", date: ai_pick_date(outcome.start)) %></p>
+              <% end %>
+              <ol class="race-stock-list">
+                <% outcome.holdings.sort_by { [-(it.growth || -Float::INFINITY), it.symbol] }.each do |holding| %>
+                  <li>
+                    <%= link_to_if page.listed?(holding.symbol), page.name_of(holding.symbol), instrument_path(holding.symbol) %>
+                    <% if holding.growth %><span class="<%= article_change_class(growth_percent(holding.growth)) %>"><%= ai_pick_change(holding.growth, precision: 1) %></span><% end %>
+                    <% if (about = ai_pick_stock(page, holding, list)).present? %><span class="period-table-note"><%= about %></span><% end %>
+                  </li>
+                <% end %>
+              </ol>
+              <% ai_pick_notes(outcome).each do |note| %>
+                <p class="period-table-note"><%= note %></p>
+              <% end %>
+              <p class="period-table-note"><%= ai_pick_article(list) %></p>
+            </details>
+            <span class="period-table-note"><%= ai_pick_model(list) %></span>
+          </th>
+          <% if (now = outcome.now) %>
+            <td class="<%= article_change_class(growth_percent(now.stock), precision: 0) %>"><%= ai_pick_change(now.stock) %></td>
+            <td><%= ai_pick_change(now.index) %></td>
+            <td><%= ai_pick_change(now.nasdaq) %></td>
+            <td><%= whole_percent(outcome.beaten_share) %></td>
+          <% else %>
+            <td colspan="4" class="ai-picks-waiting"><%= t("ai_stock_picks.lists.waiting") %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

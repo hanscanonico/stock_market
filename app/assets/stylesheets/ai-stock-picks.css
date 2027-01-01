@@ -1,0 +1,24 @@
+.ai-picks-lists tbody th { text-align: left; hyphens: auto; }
+.ai-picks-lists .race-stock-list .period-table-note { display: inline; margin-left: var(--space-1); }
+
+.ai-picks-lists td.ai-picks-waiting {
+  color: var(--ink-muted);
+  white-space: normal;
+  text-align: left;
+}
+
+.ai-picks-names { max-width: 32rem; }
+.ai-picks-names tbody th { text-align: left; }
+
+@media (max-width: 30em) {
+  :is(.ai-picks-summary, .ai-picks-lists) .period-table :is(td, thead th:not(:first-child)) {
+    padding-left: var(--space-0);
+  }
+}
+
+@media (max-width: 22em) {
+  .ai-picks-summary, .ai-picks-lists { margin-inline: calc(-1 * var(--space-2)); }
+  .ai-picks-lists tbody th { overflow-wrap: anywhere; }
+  .ai-picks-summary .period-table, .ai-picks-lists .period-table { font-size: var(--font-size-2xs); }
+  .ai-picks-summary .period-table :is(th, td) { padding-right: var(--space-1); }
+}

@@ -1,0 +1,106 @@
+en:
+  ai_stock_picks:
+    nav: "ChatGPT's stock picks"
+    seo:
+      title: "ChatGPT, Grok and Claude Stock Picks: What the Lists in the Press Did Next"
+      description: "Every stock list journalists got from ChatGPT, Grok or Claude since 2023, bought after its article came out and left alone, beside the S&P 500, the Nasdaq 100 and 1,000 random lists, dividends included."
+    llms_txt:
+      title: "What the stock picks of ChatGPT, Grok and Claude did next"
+      description: "Each stock list an AI gave a journalist since 2023, bought at the close of the first session after its article and left alone, beside SPY and QQQ over the same days and beside 1,000 random lists of S&P 500 members of that day, dividends included."
+    title: "What did the stock picks of ChatGPT, Grok and Claude do next?"
+    disclaimer: "Not our picks and not advice"
+    intro: "Since 2023, journalists have asked ChatGPT, Grok and Claude which stocks to buy, and published the answer. Here each list is bought at the close of the first session after the day its article came out, in equal parts or in the parts the AI gave, then left alone, dividends included."
+    answer:
+      year:
+        ahead_html: "<strong>At first, they beat the S&P 500.</strong> The %{lists} at least a year old made %{stock} on average in their first year, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100. %{ahead} of them beat the S&P 500, and %{ahead_of_nasdaq} the Nasdaq 100."
+        level_html: "<strong>At first, they did about as well as the S&P 500.</strong> The %{lists} at least a year old made %{stock} on average in their first year, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100. %{ahead} of them beat the S&P 500, and %{ahead_of_nasdaq} the Nasdaq 100."
+        behind_html: "<strong>At first, they trailed the S&P 500.</strong> The %{lists} at least a year old made %{stock} on average in their first year, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100. %{ahead} of them beat the S&P 500, and %{ahead_of_nasdaq} the Nasdaq 100."
+      now:
+        text_html: "<strong>They mostly held the large technology stocks everybody knew.</strong> %{name} is on %{named} of the %{total} lists. Kept until now, the lists made %{stock} on average, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100."
+        ahead: "A Nasdaq 100 fund, the largest technology companies in one fund, did less well."
+        level: "A Nasdaq 100 fund, the largest technology companies in one fund, did about as well."
+        behind: "A Nasdaq 100 fund, the largest technology companies in one fund, did better."
+      recent:
+        fewer_html: "<strong>Lately, fewer are ahead.</strong> Of the %{lists} bought in the last twelve months, %{ahead} of the S&P 500 so far, and %{ahead_of_nasdaq} of the Nasdaq 100."
+        as_many_html: "<strong>Lately, as many are ahead.</strong> Of the %{lists} bought in the last twelve months, %{ahead} of the S&P 500 so far, and %{ahead_of_nasdaq} of the Nasdaq 100."
+        ahead:
+          zero: "none is ahead"
+          one: "%{count} is ahead"
+          other: "%{count} are ahead"
+        ahead_of_nasdaq:
+          zero: "none"
+          one: "%{count}"
+          other: "%{count}"
+      lists:
+        one: "%{count} list"
+        other: "%{count} lists"
+      proof: "That proves little. These %{count} lists are not %{count} separate tries: many hold the same stocks and were bought within months of each other. Beside 1,000 random lists of as many stocks from the S&P 500 of the same day, %{beat} of %{ranked} did better than half."
+    none: "No list has a close after its article yet."
+    summary:
+      title: "All the lists, period by period"
+      table: "The lists' average beside the S&P 500 and the Nasdaq 100, by period"
+      columns:
+        period: "After"
+        count: "Lists"
+        stock: "The lists"
+        index: "S&P 500"
+        nasdaq: "Nasdaq 100"
+        ahead: "Beat the S&P 500"
+        ahead_of_nasdaq: "Beat the Nasdaq 100"
+      notes:
+        stock: "on average"
+      rules: "Each period starts at a list's first close and counts once it is over; until now runs to the close of %{date}. The S&P 500 and the Nasdaq 100 are their funds, SPY and QQQ, over the same sessions as each list, dividends included."
+    horizons:
+      "6": "6 months"
+      "12": "1 year"
+      "24": "2 years"
+      now: "Until now"
+    lists:
+      title: "Every list, newest first"
+      intro: "Open a list to see its stocks, how each did, and the article."
+      table: "Each list from its first close to the close of %{date}, beside the S&P 500 and the Nasdaq 100"
+      columns:
+        list: "List"
+        stock: "The list"
+        index: "S&P 500"
+        nasdaq: "Nasdaq 100"
+        beaten: "Better than"
+      notes:
+        beaten: "random lists"
+      name: "%{publisher}: %{about}"
+      model: "%{model}, %{date}"
+      model_version: "%{model} (%{version}), %{date}"
+      waiting: "Bought at the next close"
+      stocks: "Its stocks, best first, from the close of %{date}"
+      weight: "%{weight} of the list"
+      no_price: "not priced here"
+      bought_out:
+        priced: "bought out for cash on %{date}, counted at the deal's price since"
+        no_price: "bought out for cash on %{date}, not priced here"
+      article_html: "%{link} by %{author}"
+      article: "Read the article"
+      continued_html: "It goes on in %{link}."
+      continued: "a second article"
+      own_start: "%{publisher} counts its list from %{date}, before the article came out; here it starts after."
+      priced: "%{priced} of its %{count} stocks are priced here, and the list is counted with them alone."
+      named_as: "%{ours} counted for %{theirs}, as the article wrote it."
+      assumed: "The article names no share class: %{symbols} chosen here."
+      of_two: "The article names two share classes: %{symbols} chosen here."
+    names:
+      title: "The names that come back"
+      intro: "The companies on the most lists, out of %{count}. Two share classes of one company count once."
+      table: "The companies named on the most lists"
+      columns:
+        name: "Company"
+        count: "Lists"
+    reading:
+      title: "How it is counted"
+      bought: "Each list is bought at the close of the first session after the day its article came out, never before, even when the article came out before that day's close. It is then left alone: no trades, no costs, dividends counted through the closes."
+      parts: "In equal parts, unless the AI gave amounts or shares, as some Finbold and Finder lists did: then in those."
+      missing: "%{priced} of the %{count} stocks named are priced here. A list is counted with those it has: the missing ones are named in each list."
+      random: "The random lists are drawn from the companies in the S&P 500 on the day each article came out and priced here on its first close, in equal parts, with as many stocks as the list has priced. Companies that have gone since and aren't priced here are left out of the draws."
+      complete: "A list counts if its article is public, dated and says that an AI chose the stocks. Every one we found goes in, good or bad, and none leaves; lists behind a paywall and on some sites we can't read aren't here, so the list of lists isn't complete. Last looked for on %{date}."
+      claude_html: "Claude also picks stocks on this site every day, with fake money and its losses shown: %{link}."
+      claude_link: "its record in the Alpha Arena"
+      advice: "These are the AIs' picks as the press published them, not ours, and not advice."
+    claude_link: "What the stock lists journalists got from ChatGPT, Grok and Claude did next"
