@@ -25,7 +25,13 @@
     padding-left: var(--space-1);
   }
 
-  .sector-years :is(th, td):is(:first-child, :last-child) {
+  .sector-years :first-child:is(th, td) {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 23em) {
+  .sector-years :last-child:is(th, td) {
     padding-right: 0;
   }
 }

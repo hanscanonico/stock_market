@@ -18,6 +18,7 @@
   <% if @page.history_any? %>
     <h2 class="mt-6"><%= t("sectors.history.title") %></h2>
     <p class="mt-2"><%= sectors_history_text(@page.history) %></p>
+    <%= render "shared/column_chart", chart: @page.history.chart, kind: "sector-years", **sectors_chart_words(@page.history) if @page.history.followed.many? %>
     <div class="period-table-container sector-years mt-4" role="region" tabindex="0" aria-label="<%= t("sectors.history.title") %>">
       <table class="period-table period-table-compact">
         <thead>

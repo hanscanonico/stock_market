@@ -28,6 +28,9 @@ fr:
         one: "Le meilleur secteur est resté premier une fois."
         other: "Le meilleur secteur est resté premier %{count} fois."
       after: "puis %{change}"
+      chart:
+        title: "Le meilleur secteur de chaque année, l'année suivante\_: écart avec le S&P 500, en points"
+        gap: "%{gap} en %{year}"
       columns:
         year: "Année"
         best: "Meilleur"
