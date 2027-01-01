@@ -48,6 +48,21 @@ RSpec.describe Arena::ReplayService do
     end
   end
 
+  it "buys at Friday's close on a first Saturday only if the coin watched was already up by then" do
+    share = create(:stock, symbol: "AAPL", currency: "USD", asset_values_count: weekdays.size)
+    seed_asset_values(share, weekdays) { |_date, i| { open: 100 + i, close: 100 + i } }
+    jumps_on = Date.new(2025, 2, 14) # a Friday, hours after the share closes
+    coin = create(:crypto, symbol: "COIN-USD")
+    seed_asset_values(coin, history) { |date, _i| date < jumps_on ? { open: 50, close: 50 } : { open: 90, close: 90 } }
+    buy = { "indicator_kind" => "price", "comparator" => "is_above", "threshold" => 70, "watch" => "COIN-USD" }
+    agent = Arena::Agent.new(strategy_key: "custom_rules", horizon: "continuous",
+                             config: Arena::StrategyRegistry.config_for("custom_rules", { "symbols" => ["AAPL"], "buy" => [buy] }))
+
+    run = described_class.call(agent: agent, starts_on: jumps_on + 1, ends_on: ends_on, late_starts: false)
+
+    expect(trades(run)).to eq([[Date.new(2025, 2, 17), "buy"]])
+  end
+
   it "lets a coin that trades at weekends follow the VIX, which doesn't" do
     seed_vix
     coin = create(:crypto, symbol: "COIN-USD", asset_values_count: history.size)

@@ -50,6 +50,9 @@ VIX on a European trading day that is a US holiday.
   everything reads them so. The close of the day before is always known: every session's close of a date comes before
   any session's close of the next. SIX Zurich (17:30) is quoted by no instrument yet. `Arena::WatchedClose` holds the
   rule; `Arena::StoredMarket` passes the date to the SQL answers (`as_of`), `Arena::Replay::Market` steps back its bars.
+- **A round's first day counts from the close it trades at.** It buys at the last close, which can be days old
+  ([ADR 0023](0023-closed-markets.md)): a share bought on a Saturday, at Friday's close, reads what Friday's close could
+  know, not the coin's Friday close, set hours after the share's.
 - **The VIX counts as New York's session**, though its close is set at 16:15, a quarter of an hour after the shares'
   (Cboe's methodology ends its regular hours there). Replayed on production closes since March 1993, buying SPY
   above 30 and selling below 20 makes 5.42% a year with the VIX of the same day and 5.06% with the day before, a fall

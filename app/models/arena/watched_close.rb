@@ -13,13 +13,15 @@ module Arena
         (close_date.tomorrow..through).count(&:on_weekday?) <= Rebalancer::MAX_WEEKDAYS_WAITED
     end
 
-    # The block answers +condition+ on +watched+ through a date, as [state, date of the close it read]. +closed_on+
-    # names the traded assets with a close on +on+: the watched one owes one too where they share a calendar.
-    def self.signals(assets, condition, watched:, on:, closed_on:, &)
-      assets.group_by { |asset| watched && through(watched, asset, on) }.flat_map do |day, group|
+    # The block answers +condition+ on +watched+ through a date, as [state, date of the close it read]. +closes+ holds
+    # the date of each traded asset's last close: a round's first day trades at it, however old (ADR 0023).
+    def self.signals(assets, condition, watched:, on:, closes:, &)
+      days = assets.group_by { |asset| watched && through(watched, asset, closes.fetch(asset.id, on)) }
+      days.flat_map do |day, group|
         state, close_date = read(day, &)
-        missing = state == :cant_tell || close_date == on ? Set.new : missed(group, watched, closed_on)
-        group.map { |asset| [[condition, asset], missing.include?(asset.id) ? :cant_tell : state] }
+        group.map do |asset|
+          [[condition, asset], missed?(watched, asset, close_date, closes[asset.id]) ? :cant_tell : state]
+        end
       end.to_h
     end
 
@@ -28,10 +30,10 @@ module Arena
       [fresh?(close_date, day) ? state : :cant_tell, close_date]
     end
 
-    def self.missed(group, watched, closed_on)
-      sharing = group.select { |asset| Assets::CloseOrder.same_calendar?(watched, asset) }
-      sharing.any? ? closed_on.call(sharing).to_set : Set.new
+    # On a calendar they share, the watched instrument owes a close on the day of the traded asset's.
+    def self.missed?(watched, asset, watched_date, traded_date)
+      watched_date && traded_date && watched_date != traded_date && Assets::CloseOrder.same_calendar?(watched, asset)
     end
-    private_class_method :read, :missed
+    private_class_method :read, :missed?
   end
 end

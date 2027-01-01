@@ -110,6 +110,26 @@ RSpec.describe Arena::WatchedClose do
                             { "AAPL" => :holds, "AIR.PA" => :holds }])
     end
 
+    # A round's first day trades at the last close, so the coin's Friday close, set after the share's, must not decide
+    # a Saturday's purchase.
+    it "reads what the last close of an asset closed that day could know" do
+      seed_asset_values(us_share, (Date.new(2024, 12, 2)..Date.new(2025, 2, 28)).select(&:on_weekday?) - [us_holiday])
+      [coin, tokyo_share].each do |asset|
+        seed_asset_values(asset, (Date.new(2024, 12, 2)..Date.new(2025, 2, 28)).to_a) { |date, _i| { close: date.day, open: date.day } }
+      end
+      closes_read = [[Date.new(2025, 1, 17), "COIN-USD", 16], [Date.new(2025, 1, 18), "COIN-USD", 16],
+                     [us_holiday, "COIN-USD", 16], [us_holiday, "^N225", 17], [Date.new(2025, 1, 21), "COIN-USD", 20]]
+      markets = Hash.new { |built, watch| built[watch] = build_market(watch: watch) }
+
+      aggregate_failures do
+        closes_read.each do |day, watch, close|
+          conditions = [rule(close - 0.5, watch: watch), rule(close + 0.5, watch: watch)]
+          states = markets[watch].signals([us_share], conditions, on: day).values
+          expect(states).to eq(%i[holds does_not_hold]), "#{watch} on #{day}, not read at #{close}: #{states}"
+        end
+      end
+    end
+
     it "can't tell for an instrument that is gone" do
       seed_vix
       condition = rule(1, watch: "GONE")
