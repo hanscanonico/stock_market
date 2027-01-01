@@ -33,6 +33,12 @@ RSpec.describe SharePictures::DrawService do
     expect(pixels(described_class.call(card)).width).to eq(1200)
   end
 
+  it "leaves no font setting behind for a browser started later" do
+    SharePictures::Fonts.load
+
+    expect(ENV.values_at("FONTCONFIG_FILE", "PANGOCAIRO_BACKEND")).to eq([nil, nil])
+  end
+
   it "draws with each of our fonts, never one the system puts in their place" do
     expect(SharePictures::Fonts.wrong).to be_empty
   end

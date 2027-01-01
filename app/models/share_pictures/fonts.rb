@@ -13,13 +13,22 @@ module SharePictures
     # Any other face, DejaVu or one of ours, passes one of them by 5% at least: docs/adr/0070-share-pictures.md.
     MARGINS = [0.015, 0.05].freeze
 
-    # Must run before fontconfig starts, which reads its file once per process.
+    SETTINGS = {
+      "PANGOCAIRO_BACKEND" => "fc", # macOS' own lookup ignores fontconfig; Linux has no other
+      "FONTCONFIG_FILE" => File.join(DIR, "fonts.conf")
+    }.freeze
+
+    # Fontconfig reads its file once, on the first words drawn. Then the settings go: a browser started later by a spec
+    # would inherit them and see no other font.
     def self.load
       @load ||= begin
-        ENV["PANGOCAIRO_BACKEND"] = "fc" # macOS' own lookup ignores fontconfig; Linux has no other
-        ENV["FONTCONFIG_FILE"] = File.join(DIR, "fonts.conf")
+        before = ENV.to_h.slice(*SETTINGS.keys)
+        ENV.update(SETTINGS)
         require "vips"
+        Vips::Image.text(PROBE, font: FACES.fetch(:sans)).width
         true
+      ensure
+        SETTINGS.each_key { |name| ENV[name] = before&.fetch(name, nil) }
       end
     end
 
