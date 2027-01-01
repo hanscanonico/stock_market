@@ -36,11 +36,12 @@ function rowsOf(chart, name) {
   const most = Math.min(LONGEST_NAME, width * MOST)
   const fits = (text) => ctx.measureText(text).width <= most
   setFont(chart, BOLD)
+  const last = mostRows(chart)
   const [start, ...words] = name.split(" ")
   const rows = [start]
   for (const word of words) {
     const longer = `${rows.at(-1)} ${word}`
-    if (rows.length === mostRows(chart) || fits(longer)) rows.splice(-1, 1, longer)
+    if (rows.length === last || fits(longer)) rows.splice(-1, 1, longer)
     else rows.push(word)
   }
   return rows.map((row) => cut(row, fits))

@@ -153,10 +153,12 @@ RSpec.describe "The names of a chart's lines", :js do
   it "take a third row on a chart of up to three lines, and are cut after the last", :aggregate_failures do
     open_comparison
     long = "Taiwan Semiconductor Manufacturing Company Limited Holdings"
-    read_price_chart("{ chart.data.datasets[0].name = '#{long}'; chart.update('none') }")
+    one_more_line = "{ chart.data.datasets.push({ ...chart.data.datasets[1] }); chart.update('none') }"
+    read_price_chart("chart.data.datasets[0].name = '#{long}'")
+    read_price_chart(one_more_line)
     expect(names.map(&:first)).to include(a_string_matching(/\ATaiwan\nSemiconductor\nManufacturing.*…\z/))
 
-    read_price_chart("{ chart.data.datasets.push(...chart.data.datasets.map((line) => ({ ...line }))); chart.update('none') }")
+    read_price_chart(one_more_line)
     expect(names.map(&:first)).to include(a_string_matching(/\ATaiwan\nSemiconductor.*…\z/))
     expect(past_the_edge).to be <= 0
   end
