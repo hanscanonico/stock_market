@@ -556,6 +556,7 @@ CREATE TABLE public.arena_rounds (
     resting_asset_ids bigint[] DEFAULT '{}'::bigint[] NOT NULL,
     rebalanced_on date,
     monkeys_beaten integer,
+    kept_value numeric(18,2),
     CONSTRAINT arena_rounds_monkeys_beaten_range CHECK (((monkeys_beaten >= 0) AND (monkeys_beaten <= 1000)))
 );
 
@@ -4382,6 +4383,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101070148'),
+('20270101060148'),
 ('20270101040170'),
 ('20270101030170'),
 ('20270101010141'),

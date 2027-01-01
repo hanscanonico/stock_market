@@ -15,6 +15,7 @@ module Arena
       record_offers
       Arena::Agent.active.find_each { |agent| advance(agent, today) }
       rank_settled_cohorts
+      KeptValuesJob.perform_later
       MonkeysJob.perform_later
       LettersJob.perform_later
       TradeEmailsJob.perform_later

@@ -19,5 +19,5 @@ en:
         unvalued: "What decided this round is not shown: what %{winner} still held at the close could not be valued."
         no_trades: "%{winner} came first without making a single trade."
       unvalued:
-        one: "%{agents} is left out of this table: what it still held at the close could not be valued."
-        other: "%{agents} are left out of this table: what they still held at the close could not be valued."
+        one: "%{agents} is left out of this table, first purchases kept included: what it still held at the close could not be valued."
+        other: "%{agents} are left out of this table, first purchases kept included: what they still held at the close could not be valued."

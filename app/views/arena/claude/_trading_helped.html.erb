@@ -1,0 +1,39 @@
+<%# locals: (helped:) %>
+<section id="trading-helped" class="mb-6">
+  <h2><%= t("arena.claude.trading_helped.title") %></h2>
+  <p><%= t("arena.claude.trading_helped.lead") %></p>
+  <p id="trading-helped-summary" class="mb-3"><%= arena_trading_helped_summary(helped) %></p>
+  <div class="assets-table-container arena-compact">
+    <table id="trading-helped-table" class="assets-table arena-singles">
+      <thead>
+        <tr>
+          <th scope="col"><%= t("arena.claude.trading_helped.model") %></th>
+          <th scope="col" class="text-right hidden-mobile"><%= t("arena.claude.trading_helped.later") %></th>
+          <th scope="col" class="text-right"><%= t("arena.claude.trading_helped.traded") %></th>
+          <th scope="col" class="text-right"><%= t("arena.claude.trading_helped.kept") %></th>
+          <th scope="col" class="text-right"><%= t("arena.claude.trading_helped.helped") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% [*helped.rows, *helped.total].each do |row| %>
+          <tr>
+            <% traded_later = t("arena.claude.trading_helped.of", count: arena_count(row.traded_later), total: arena_count(row.rounds.size)) %>
+            <th scope="row">
+              <span class="block nowrap"><%= arena_trading_helped_model(row) %></span>
+              <span class="block text-xs text-muted font-normal hidden-desktop"><%= t("arena.claude.trading_helped.later_short", rounds: traded_later) %></span>
+            </th>
+            <td class="font-mono text-right nowrap hidden-mobile"><%= traded_later %></td>
+            <% if row.enough? %>
+              <td class="font-mono text-right nowrap <%= arena_return_class(row.traded_pct) %>"><%= arena_pct(row.traded_pct) %></td>
+              <td class="font-mono text-right nowrap <%= arena_return_class(row.kept_pct) %>"><%= arena_pct(row.kept_pct) %></td>
+              <td class="font-mono text-right nowrap"><%= t("arena.claude.trading_helped.of", count: arena_count(row.helped), total: arena_count(row.traded_later)) %></td>
+            <% else %>
+              <td colspan="3" class="text-right text-muted"><%= t("arena.claude.trading_helped.too_early") %></td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <p class="text-xs text-muted mt-3"><%= t("arena.claude.trading_helped.note") %></p>
+</section>
