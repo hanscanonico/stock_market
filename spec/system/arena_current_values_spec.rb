@@ -22,6 +22,15 @@ RSpec.describe "The Arena at current prices", :js do
     expect(page.evaluate_script("document.activeElement.textContent")).to eq("Bold")
   end
 
+  it "leaves open the notes on how its figures are worked out", :aggregate_failures do
+    visit alpha_arena_path
+    expect(page).to have_no_text("Returns are net of trading costs.")
+    find("summary", text: "How the figures are worked out").click
+
+    publish_board
+    expect(page).to have_css("#live_arena td", text: "+20.00%").and have_text("Returns are net of trading costs.")
+  end
+
   it "follows another length of round once it is chosen", :aggregate_failures do
     create(:arena_round, agent: create(:arena_agent, horizon: "month", name: "Monthly"), started_on: monday, ends_on: monday + 9)
       .then { |round| value_round(round, on: tuesday) }

@@ -32,8 +32,9 @@ RSpec.describe "Alpha Arena — 1,000 monkeys" do
       expect(page).to have_css("th", text: "1,000 monkeys")
       expect(all("tbody tr.asset-table-row").map(&:text)).to match([/Steady.*ahead of all/m, /Bold.*behind all/m])
       expect(page).to have_text("Each result is set against 1,000 monkeys")
-      expect(page).to have_text("Places against the monkeys are as of the last close")
       expect(page).to have_text("With 2 agents, luck alone puts at least one of them ahead of 95% of the monkeys in 10% of rounds.")
+      find("summary", text: "How the figures are worked out").click
+      expect(page).to have_text("Places against the monkeys are as of the last close")
 
       visit alpha_arena_path(horizon: "week", locale: "fr")
       expect(page).to have_css("th", text: "1 000 singes")
