@@ -24,6 +24,14 @@ module AiStockPicks
     def shown? = result.present? && summary_of(:now).present?
 
     def newest_first = outcomes.sort_by { [-it.list.published_on.jd, it.list.key] }
+
+    # The counted lists by year of their article, newest first, then those not counted.
+    def list_groups
+      years = newest_first.select(&:counted?).group_by { it.list.published_on.year }.to_a
+      uncounted = newest_first.reject(&:counted?)
+      uncounted.any? ? years + [[:uncounted, uncounted]] : years
+    end
+
     def list_count = outcomes.size
     def counted = @counted ||= outcomes.select(&:counted?)
 

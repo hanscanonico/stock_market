@@ -40,6 +40,10 @@ AC.PA:
 ACA.PA:
   name: Crédit Agricole
   currency: EUR
+ACB:
+  name: Aurora Cannabis Inc.
+  currency: USD
+  arena: by_name
 ACGL:
   name: Arch Capital Group Ltd.
   currency: USD
@@ -314,6 +318,10 @@ BCS:
   name: Barclays PLC
   currency: USD
   arena: by_name
+BDRX:
+  name: Biodexa Pharmaceuticals plc ADR
+  currency: USD
+  arena: by_name
 BDX:
   name: Becton, Dickinson and Company
   currency: USD
@@ -429,6 +437,10 @@ BX:
 BXP:
   name: Boston Properties Inc.
   currency: USD
+BYDDY:
+  name: BYD Company Limited ADR
+  currency: USD
+  arena: by_name
 BYND:
   name: Beyond Meat Inc.
   currency: USD
@@ -594,6 +606,10 @@ CNQ:
   name: Canadian Natural Resources Limited
   currency: USD
   arena: by_name
+CNVS:
+  name: Cineverse Corp.
+  currency: USD
+  arena: by_name
 COF:
   name: Capital One Financial Corporation
   currency: USD
@@ -674,6 +690,10 @@ CRWV:
 CS.PA:
   name: AXA
   currency: EUR
+CSCIF:
+  name: COSCIENS Biopharma Inc.
+  currency: USD
+  arena: by_name
 CSCO:
   name: Cisco Systems Inc.
   in_text: Cisco
@@ -687,6 +707,10 @@ CSX:
 CTAS:
   name: Cintas Corporation
   currency: USD
+CTRM:
+  name: Castor Maritime Inc.
+  currency: USD
+  arena: by_name
 CTSH:
   name: Cognizant Technology Solutions Corporation
   currency: USD
@@ -1078,6 +1102,10 @@ GEN:
 GEV:
   name: GE Vernova Inc.
   currency: USD
+GEVO:
+  name: Gevo Inc.
+  currency: USD
+  arena: by_name
 GF:
   name: The New Germany Fund Inc.
   currency: USD
@@ -1741,6 +1769,10 @@ NLY:
   name: Annaly Capital Management Inc.
   currency: USD
   arena: by_name
+NNDM:
+  name: Nano Dimension Ltd. ADR
+  currency: USD
+  arena: by_name
 NOC:
   name: Northrop Grumman Corporation
   currency: USD
@@ -1817,6 +1849,10 @@ NXPI:
 O:
   name: Realty Income Corporation
   currency: USD
+OCGN:
+  name: Ocugen Inc.
+  currency: USD
+  arena: by_name
 ODFL:
   name: Old Dominion Freight Line Inc.
   currency: USD
@@ -1946,6 +1982,10 @@ PL:
 PLD:
   name: Prologis Inc.
   currency: USD
+PLSE:
+  name: Pulse Biosciences Inc.
+  currency: USD
+  arena: by_name
 PLTR:
   name: Palantir Technologies Inc.
   currency: USD
@@ -1983,6 +2023,10 @@ PR:
 PRGO:
   name: Perrigo Company plc
   currency: USD
+PRPO:
+  name: Precipio Inc.
+  currency: USD
+  arena: by_name
 PRU:
   name: Prudential Financial Inc.
   currency: USD
@@ -2178,9 +2222,17 @@ SCHW:
 SCI:
   name: Service Corporation International
   currency: USD
+SCNX:
+  name: Scienture Holdings Inc.
+  currency: USD
+  arena: by_name
 SEIC:
   name: SEI Investments Company
   currency: USD
+SENS:
+  name: Senseonics Holdings Inc.
+  currency: USD
+  arena: by_name
 SGO.PA:
   name: Saint-Gobain
   aka: Compagnie de Saint-Gobain
@@ -2195,6 +2247,10 @@ SHOP:
 SHW:
   name: The Sherwin-Williams Company
   currency: USD
+SINT:
+  name: SINTX Technologies Inc.
+  currency: USD
+  arena: by_name
 SIRI:
   name: Sirius XM Holdings Inc.
   currency: USD
@@ -2240,6 +2296,10 @@ SNAP:
 SNDK:
   name: Sandisk Corporation
   currency: USD
+SNDL:
+  name: SNDL Inc.
+  currency: USD
+  arena: by_name
 SNOW:
   name: Snowflake Inc.
   currency: USD
@@ -2320,6 +2380,10 @@ SU:
 SU.PA:
   name: Schneider Electric
   currency: EUR
+SUNWQ:
+  name: Sunworks Inc.
+  currency: USD
+  arena: by_name
 SW:
   name: Smurfit Westrock plc
   currency: USD
@@ -2408,6 +2472,10 @@ TMUS:
 TOL:
   name: Toll Brothers Inc.
   currency: USD
+TOON:
+  name: Kartoon Studios Inc.
+  currency: USD
+  arena: by_name
 TOST:
   name: Toast Inc.
   currency: USD
@@ -2612,6 +2680,14 @@ VTR:
 VTRS:
   name: Viatris Inc.
   currency: USD
+VWAGY:
+  name: Volkswagen AG ADR
+  currency: USD
+  arena: by_name
+VXRT:
+  name: Vaxart Inc.
+  currency: USD
+  arena: by_name
 VYLR:
   name: Vylor Inc.
   currency: USD
@@ -2718,6 +2794,10 @@ XYZ:
 YUM:
   name: Yum! Brands Inc.
   currency: USD
+YVRLF:
+  name: Liquid Media Group Ltd.
+  currency: USD
+  arena: by_name
 ZBH:
   name: Zimmer Biomet Holdings Inc.
   currency: USD
@@ -2734,6 +2814,10 @@ ZION:
 ZM:
   name: Zoom Video Communications Inc.
   currency: USD
+ZOMDF:
+  name: Zomedica Corp.
+  currency: USD
+  arena: by_name
 ZS:
   name: Zscaler Inc.
   currency: USD

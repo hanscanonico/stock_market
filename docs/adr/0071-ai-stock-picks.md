@@ -21,9 +21,11 @@ have before they reach Claude's own record in the Arena: has an AI ever been any
   2. the author or the publisher asked an AI model for stocks, and the article names the model: any model counts
      (ChatGPT, Grok, Claude, Bard, Gemini, DeepSeek...). A list someone else got and the article reports on is out, as
      is one a person picked and an AI only commented on;
-  3. the AI gave stocks to buy or hold, not to sell or avoid, and not a price forecast for one stock. A list of stocks
-     only: stock funds among them stay, but a mix with bonds, gold, commodities or crypto is out, as are sectors
-     without named stocks;
+  3. the AI gave stocks to buy or hold, not to sell or avoid, and not a price forecast for one stock. A list of
+     individual stocks only: one holding any fund, bond, commodity or crypto is out, whatever the fund holds, as are
+     sectors without named stocks. (Until the second review this kept stock funds and left out gold and Treasuries, so
+     Finbold's list of June 2024 with SPY, EEM and VNQ was in; it leaves. It trailed the S&P 500, so its leaving
+     raises the lists' result a little;)
   4. it names at least five stocks;
   5. it is the first version: an article going back to a list already published, to update or check it, is no new
      list. A new question for a new period is a new list, even with the same stocks. Each model of a contest between
@@ -33,15 +35,24 @@ have before they reach Claude's own record in the Arena: has an AI ever been any
 - **Where we looked**, on January 1, 2027, through the sites' WordPress APIs: the titles of every Finbold article since
   January 2023 (16,785) and of every Insider Monkey one (its search is closed, its archive by date isn't), and
   InvestorPlace's search for the models' names. Titles that name a model and stocks were read; 97 articles were read
-  in full against the rule: 50 are in, the 47 left out are in the table at the end. Finder's search doesn't reach its
+  in full against the rule: 49 are in, the 48 left out are in the table at the end. Finder's search doesn't reach its
   investing pages and MoneyLion has none, so their lists come from web searches, as would a list from any other site.
   The page says where we looked and that the list of lists isn't complete.
-- **Counted only with enough priced**: a list enters the figures when the stocks priced here make up at least 80% of
-  its parts, and it is shown otherwise with its stocks, not counted. A stock named is priced when it has a current US
-  listing (ADRs included); one is added to `config/symbols/stock.yml` only then. So the two lists of penny stocks
-  Insider Monkey got in 2023 and 2024, most of them since delisted, merged or traded over the counter, are shown and not
-  counted, as is InvestorPlace's first list of electric vehicle stocks (Volkswagen and BYD trade over the counter,
-  Fisker went bankrupt).
+- **Every stock named is looked for before a list can be left out** (changed at the second review, January 1, 2027).
+  At first a stock counted only when it had a current US listing, and a list only with 80% of it priced. That left out
+  the two lists of penny stocks Insider Monkey got in 2023 and 2024 and InvestorPlace's first list of electric vehicle
+  stocks, and it dropped Bed Bath & Beyond from the meme stocks: the stocks missing were mostly ones that collapsed, so
+  the rule flattered the lists. It was changed because of that lean, before any figure was worked out again, and it
+  would have been whatever the new figures said. Now, for each stock named and not stored here, what became of it:
+  - shares cancelled in bankruptcy with nothing for their holders count at nothing from that day, with the source
+    (`wiped_out:` in the file: Bed Bath & Beyond, Fisker, Ideanomics, each from FINRA's or the company's notice);
+  - a cash buyout counts at its price (`takeovers.yml`, ADR 0016);
+  - a stock that moved over the counter, changed its name or merged keeps its real closes, under the ticker it trades
+    as now (`named_as` says so): Volkswagen, BYD, Zomedica, Sunworks, Liquid Media, Cineverse for Cinedigm, Scienture
+    for Trxade, COSCIENS for Aeterna Zentaris, and the listed ones, all added to `config/symbols/stock.yml` with
+    `arena: by_name` (ADR 0022), so no strategy picks them unasked;
+  - what stays unknown is named in its list with its reason and the way leaving it out leans (`unpriced:`).
+  Then a list counts only with at least 80% of its parts priced, as before. All three lists left out come back in.
 - **Three months old before it counts**: a list enters the averages, the recent ones and the ranking against random
   lists once three months have passed since its first close.
 - **Each list was checked against its article**: the date against the page's publication time (the WordPress APIs of
@@ -75,22 +86,20 @@ have before they reach Claude's own record in the Arena: has an AI ever been any
   the S&P 500 on the day its article came out (`Sp500.members_on`, ADR 0065) priced on its first session, in equal parts,
   to the newest session, with the list's key as seed (`StockPicksRaces::Draws`, which takes the size). Members gone
   since and not stored here are left out, as in the race.
-- **Stocks not priced here**: the 20 named by a list that still have a US listing are added to
-  `config/symbols/stock.yml` with `arena: by_name` (ADR 0022), so no strategy picks them unasked; the daily sync fetches
-  their history. Sealed Air (April 9, 2026) and Walgreens (August 28, 2025, taken private at $11.45 a share plus a right
-  to up to $3 more, not counted) were bought for cash before they were stored here: their deals go in `takeovers.yml`
-  like any other, and their lists name them with the day of the deal, unpriced. Roku is left unpriced: the source holds
-  one bar of it. The others named and not priced (bankrupt, delisted or over the counter) are named in their lists. A
-  stock of a list taken over later says so beside its figure, counted at the deal's price.
+- **Still unknown on January 1, 2027**: Roku, of which the source holds one close (Nov 6, 2026, far above its
+  price when its list bought it); Sealed Air, bought for $42.15 cash on April 9, 2026, with no public close found for
+  its list's first day; Walgreens, taken private at $11.45 on August 28, 2025 (plus a right to up to $3 more, not
+  counted), where sources disagree on that first close, under $10. Each ended above its list's buying price, so leaving
+  them out lowers their lists.
 
 ## Consequences
 
 - A new list is one entry in the file, with `checked_on` moved to the day we last looked; the page follows by itself.
 - The page names no site it couldn't read: it says the list of lists isn't complete, with the day we last looked.
-- Until the 20 new stocks have their history, their lists are counted without them, as the page says; with it, the
-  figures were worked out on January 1, 2027 from production closes and the source's history of the new ones, by the
-  page and by a separate script, and matched.
-- Most lists come from one publisher (Finbold, 25 of the 49 counted on January 1, 2027), and many hold the same large
+- Until the stocks added have their history, their lists are counted without them; with it, the figures were worked
+  out on January 1, 2027 from production closes and the source's history of the new ones, by the page and by a separate
+  script, and matched.
+- Most lists come from one publisher (Finbold, 24 of the 51 counted on January 1, 2027), and many hold the same large
   companies: the page says how little that proves rather than hiding it.
 
 ## Articles read in full and left out
@@ -110,6 +119,7 @@ have before they reach Claude's own record in the Arena: has an AI ever been any
 | 2024-01-06 | [Finbold 147725](https://finbold.com/ai-picks-3-promising-sharding-blockchains-to-invest-in-2024/) | Rule 3: cryptocurrencies |
 | 2024-02-15 | [Finbold 155302](https://finbold.com/chatgpt-builds-a-portfolio-for-conservative-investors/) | Rule 3: asset-class allocation (mostly bonds), no named stocks |
 | 2024-04-02 | [Finbold 165605](https://finbold.com/ai-stocks-to-watch-right-now/) | Rule 2: Finbold's own stock list; no AI model was asked |
+| 2024-06-15 | [Finbold 183781](https://finbold.com/chatgpt-4o-builds-an-ideal-stock-portfolio-for-the-second-half-of-the-year/) | Rule 3 since the second review: holds three funds (SPY, EEM, VNQ) |
 | 2024-06-16 | [Finbold 183892](https://finbold.com/heres-chatgpt-4os-recession-proof-stock-and-crypto-portfolio/) | Rule 3: portfolio mixes stocks with crypto and a gold ETF |
 | 2024-07-30 | [Finbold 192601](https://finbold.com/chatgpt-4o-builds-ideal-ai-stock-portfolio-after-q2-earnings-seasons/) | Rule 4: four stocks |
 | 2024-08-08 | [Finbold 194174](https://finbold.com/chatgpt-4o-builds-ideal-winning-stock-and-crypto-portfolio-from-current-market-crash/) | Rule 3: portfolio mixes stocks with crypto (stock part is also only four) |

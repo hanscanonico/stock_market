@@ -61,6 +61,13 @@ RSpec.describe AiStockPicks::ResultsService do
     )
   end
 
+  it "counts a stock whose shares were cancelled at nothing from that day, with or without a close" do
+    stub_const("AiStockPicks::LISTS", [ai_pick_list("bust", "2024-01-05", { "AAA" => 1, "BST" => 1 })])
+    stub_const("AiStockPicks::WIPED_OUT", { "BST" => Date.new(2024, 10, 1) })
+
+    expect(outcome("bust").moves.transform_values { it.stock.round(4) }).to eq(6 => 2.0, 12 => 1.0, 24 => 1.5, :now => 1.5)
+  end
+
   it "waits for a first close" do
     Assets::Value.delete_all
 

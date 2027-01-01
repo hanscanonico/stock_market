@@ -39,8 +39,9 @@ RSpec.describe "The stock picks of ChatGPT and other AIs" do
   it "lists each AI list newest first, with its stocks, the ones not priced, and its article", :aggregate_failures do
     visit "/chatgpt-stock-picks"
 
-    expect(rows("lists").map { it.split(" | ").first(1).first[/\APub \w+/] }).to eq(["Pub waiting", "Pub young", "Pub weighted", "Pub old"])
-    within("#waiting") { expect(page).to have_text("Bought at the next close") }
+    expect(all("[id^=lists-] tbody tr", visible: :all).map { it.text(:all)[/\APub \w+/] }).to eq(["Pub young", "Pub weighted", "Pub old", "Pub waiting"])
+    expect(all("details.asset-more > summary").map(&:text)).to eq(["The list of 2024 counted", "The list not counted: too young, or too little of it priced"])
+    expect(find_by_id("waiting", visible: :all).text(:all).squish).to include("Bought at the next close")
     within("#weighted") do
       expect(page).to have_text("Aaa Co +50.0% 80% of the list")
       expect(page).to have_text("Gone Co 20% of the list, bought out for cash on Jun 2, 2025, not priced here")
@@ -54,7 +55,7 @@ RSpec.describe "The stock picks of ChatGPT and other AIs" do
     end
     expect(page).to have_link("Aaa Co", href: "/instruments/AAA")
     expect(rows("names").first(2)).to eq(["Bbb Co | 3", "Aaa Co | 2"])
-    expect(page).to have_text("3 of the 4 stocks named are priced here; the missing ones are named in each list.")
+    expect(page).to have_text("3 of the 4 stocks named are priced here; each of the others is named in its list, with why")
     expect(page).to have_text("Last looked for on Jan 1, 2027.")
     expect(page).to have_text("We read the titles of every Finbold and Insider Monkey article since January 2023")
   end

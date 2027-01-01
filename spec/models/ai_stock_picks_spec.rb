@@ -6,7 +6,7 @@ RSpec.describe AiStockPicks do
   let(:lists) { described_class::LISTS }
 
   it "keeps every list it found since 2023, oldest first", :aggregate_failures do
-    expect(lists.size).to be >= 55
+    expect(lists.size).to be >= 54
     expect(lists.map(&:key).uniq.size).to eq(lists.size)
     expect(lists.map(&:published_on)).to eq(lists.map(&:published_on).sort)
     expect(lists.first.published_on).to eq(Date.new(2023, 2, 17))

@@ -4,31 +4,26 @@
 checked_on: 2027-01-01
 # Stocks a list names that aren't stored here, by the name the article gave.
 names:
-  ACB: "Aurora Cannabis"
-  AEZS: "Aeterna Zentaris"
   BBBY: "Bed Bath & Beyond"
-  BDRX: "Biodexa Pharmaceuticals ADR"
-  BYDDY: "BYD Company ADR"
-  CIDM: "Cinedigm"
-  CTRM: "Castor Maritime"
   FSR: "Fisker"
-  GEVO: "Gevo"
   IDEX: "Ideanomics"
-  MEDS: "Trxade Health"
-  NNDM: "Nano Dimension ADR"
-  OCGN: "Ocugen"
-  PLSE: "Pulse Biosciences"
-  PRPO: "Precipio"
   ROKU: "Roku"
-  SENS: "Senseonics Holdings"
-  SINT: "Sintx Technologies"
-  SNDL: "Sundial Growers"
-  SUNW: "Sunworks"
-  TOON: "Kartoon Studios"
-  VWAGY: "Volkswagen ADR"
-  VXRT: "Vaxart"
-  YVRLF: "Liquid Media Group"
-  ZOM: "Zomedica"
+# Shares cancelled in bankruptcy with nothing for their holders: counted at nothing from that day (ADR 0071).
+wiped_out:
+  BBBY: { since: 2023-09-29, source: "https://www.sec.gov/Archives/edgar/data/886158/000119312523247428/d579010d8k.htm" }
+  FSR: { since: 2024-10-17, source: "https://www.finra.org/sites/default/files/2024-10/UPC-75-2024-FSRNQ.pdf" }
+  IDEX: { since: 2026-02-13, source: "https://www.finra.org/sites/default/files/2026-02/UPC-19-2026-IDEXQ.pdf" }
+# Why a stock still has no price, and which way leaving it out leans.
+unpriced:
+  ROKU:
+    en: "the price source holds only its close of Nov 6, 2026, far above its price when the list bought it, so leaving it out lowers the list"
+    fr: "la source des cours n'a que sa clôture du 6 nov. 2026, bien au-dessus de son prix à l'achat de la liste : l'écarter fait baisser la liste"
+  SEE:
+    en: "no public close on the list's first day was found; the deal's $42.15 was above its price in July 2024, so leaving it out lowers the list"
+    fr: "aucune clôture publique du premier jour de la liste n'a été trouvée ; les 42,15 $ de l'offre dépassaient son cours de juillet 2024 : l'écarter fait baisser la liste"
+  WBA:
+    en: "the sources disagree on its close on the list's first day, under $10; the deal's $11.45 was above it, so leaving it out lowers the list"
+    fr: "les sources ne s'accordent pas sur sa clôture du premier jour de la liste, sous 10 $ ; les 11,45 $ de l'offre la dépassaient : l'écarter fait baisser la liste"
 lists:
   investorplace_growth_2023:
     publisher: "InvestorPlace"
@@ -152,7 +147,8 @@ lists:
     published_on: 2023-08-31
     url: https://www.insidermonkey.com/blog/11-chatgpt-penny-stock-picks-1189801/
     about: { en: "11 penny stocks", fr: "11 actions à quelques dollars" }
-    symbols: [CIDM, YVRLF, ZOM, SNDL, SINT, PRPO, SUNW, CTRM, GEVO, VXRT, OCGN]
+    symbols: [CNVS, YVRLF, ZOMDF, SNDL, SINT, PRPO, SUNWQ, CTRM, GEVO, VXRT, OCGN]
+    named_as: { CNVS: CIDM, ZOMDF: ZOM, SUNWQ: SUNW }
   finbold_2024:
     publisher: "Finbold"
     author: "Vahid Karaahmetovic"
@@ -259,7 +255,8 @@ lists:
     published_on: 2024-04-28
     url: https://www.insidermonkey.com/blog/12-chatgpt-penny-stock-picks-right-now-1289318/
     about: { en: "12 penny stocks", fr: "12 actions à quelques dollars" }
-    symbols: [MEDS, AEZS, ZOM, CTRM, TOON, IDEX, BDRX, PLSE, ACB, OCGN, SENS, NNDM]
+    symbols: [SCNX, CSCIF, ZOMDF, CTRM, TOON, IDEX, BDRX, PLSE, ACB, OCGN, SENS, NNDM]
+    named_as: { SCNX: MEDS, CSCIF: AEZS, ZOMDF: ZOM }
   finbold_portfolio_may_2024:
     publisher: "Finbold"
     author: "Andreja Stojanovic"
@@ -269,15 +266,6 @@ lists:
     url: https://finbold.com/we-asked-chatgpt-4o-to-make-a-1000-stock-portfolio/
     about: { en: "$1,000 portfolio", fr: "portefeuille de 1 000 $" }
     weights: { MSFT: 200, JNJ: 150, AMZN: 150, NEE: 150, V: 150, PLD: 100, FCX: 100 }
-  finbold_second_half_2024:
-    publisher: "Finbold"
-    author: "Paul L."
-    chosen_by: ChatGPT
-    version: "GPT-4o"
-    published_on: 2024-06-15
-    url: https://finbold.com/chatgpt-4o-builds-an-ideal-stock-portfolio-for-the-second-half-of-the-year/
-    about: { en: "portfolio for the second half of 2024", fr: "portefeuille pour le second semestre 2024" }
-    symbols: [AAPL, MSFT, NVDA, JNJ, PFE, UNH, NEE, ENPH, FSLR, PG, KO, COST, JPM, GS, V, SPY, EEM, VNQ]
   finbold_election_2024:
     publisher: "Finbold"
     author: "Paul L."

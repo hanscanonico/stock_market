@@ -88,6 +88,8 @@ module AiStockPicks
     end
 
     def growth(symbol, start, day)
+      return 0.0 if AiStockPicks::WIPED_OUT[symbol]&.<=(day)
+
       first = start_closes.dig(start, asset_ids[symbol])
       last = AssetTakeover.closed(symbol, on: day)&.cash_per_share || end_close(day, asset_ids[symbol])
       (last.to_d / first).to_f if first && last

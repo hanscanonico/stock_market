@@ -90,6 +90,26 @@ RSpec.describe AiStockPicksHelper do
     end
   end
 
+  describe "#ai_pick_stock" do
+    let(:holding) { AiStockPicks::ResultsService::Holding }
+    let(:list) { ai_pick_list("a", "2024-01-05", { "BST" => 1, "UNK" => 1 }) }
+
+    before do
+      allow(page).to receive(:takeover).and_return(nil)
+      stub_const("AiStockPicks::WIPED_OUT", { "BST" => Date.new(2024, 10, 1) })
+      stub_const("AiStockPicks::CONFIG", { "wiped_out" => { "BST" => { "source" => "https://example.com/notice" } } })
+      stub_const("AiStockPicks::UNPRICED", { "UNK" => { "en" => "nobody knows, so leaving it out lowers the list" } })
+    end
+
+    it "says a stock was wiped out, with its source, and why another has no price", :aggregate_failures do
+      wiped = helper.ai_pick_stock(page, holding.new("BST", 1.0, 0.0), list)
+      expect(strip_tags(wiped)).to eq("shares cancelled on Oct 1, 2024, holders got nothing: counted at −100% since (source)")
+      expect(wiped).to include('href="https://example.com/notice"')
+      expect(helper.ai_pick_stock(page, holding.new("UNK", 1.0, nil), list))
+        .to eq("not priced here: nobody knows, so leaving it out lowers the list")
+    end
+  end
+
   describe "#ai_pick_rank" do
     let(:outcome) { Struct.new(:beaten_share, :uncounted, :counted_from) }
 

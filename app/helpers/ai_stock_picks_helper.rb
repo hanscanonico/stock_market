@@ -64,6 +64,11 @@ module AiStockPicksHelper
     end
   end
 
+  def ai_pick_group(group, count)
+    key = group == :uncounted ? "uncounted" : "year"
+    t("ai_stock_picks.lists.groups.#{key}", year: group, count: count)
+  end
+
   def ai_pick_intro(page)
     t("ai_stock_picks.intro", models: page.models.to_sentence)
   end
@@ -91,11 +96,24 @@ module AiStockPicksHelper
   def ai_pick_stock(page, holding, list)
     parts = [(t("ai_stock_picks.lists.weight", weight: ai_pick_weight(holding, list)) if list.weighted?)]
     takeover = page.takeover(holding.symbol)
-    priced = holding.growth ? "priced" : "no_price"
-    parts << if takeover then t("ai_stock_picks.lists.bought_out.#{priced}", date: ai_pick_date(takeover.closed_on))
-             elsif holding.growth.nil? then t("ai_stock_picks.lists.no_price")
+    wiped_out = AiStockPicks::WIPED_OUT[holding.symbol]
+    parts << if takeover
+               t("ai_stock_picks.lists.bought_out.#{holding.growth ? 'priced' : 'no_price'}",
+                 date: ai_pick_date(takeover.closed_on))
+             elsif wiped_out then t("ai_stock_picks.lists.wiped_out", date: ai_pick_date(wiped_out))
              end
-    parts.compact.join(", ")
+    parts << ai_pick_unpriced(holding.symbol) if holding.growth.nil?
+    safe_join([parts.compact.join(", "), ai_pick_source(holding.symbol)].compact_blank, " ")
+  end
+
+  def ai_pick_unpriced(symbol)
+    reason = AiStockPicks::UNPRICED.dig(symbol, I18n.locale.to_s)
+    reason ? t("ai_stock_picks.lists.no_price_because", reason: reason) : t("ai_stock_picks.lists.no_price")
+  end
+
+  def ai_pick_source(symbol)
+    url = AiStockPicks.source(symbol)
+    link_to(t("ai_stock_picks.lists.source"), url, rel: "nofollow noopener") if url
   end
 
   def ai_pick_weight(holding, list)

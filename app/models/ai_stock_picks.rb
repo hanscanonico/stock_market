@@ -8,6 +8,9 @@ module AiStockPicks
   DIGEST = Digest::SHA256.file(FILE).hexdigest.first(12)
   CHECKED_ON = CONFIG.fetch("checked_on")
   NAMES = CONFIG.fetch("names").freeze
+  # Companies whose shares were cancelled with nothing for their holders, from that day on, with the source.
+  WIPED_OUT = CONFIG.fetch("wiped_out").transform_values { it.fetch("since") }.freeze
+  UNPRICED = CONFIG.fetch("unpriced").freeze
   # Two share classes of one company count as one name.
   SAME_COMPANY = { "GOOG" => "GOOGL" }.freeze
 
@@ -41,4 +44,5 @@ module AiStockPicks
 
   def self.symbols = LISTS.flat_map(&:symbols).uniq
   def self.company(symbol) = SAME_COMPANY.fetch(symbol, symbol)
+  def self.source(symbol) = CONFIG.dig("wiped_out", symbol, "source")
 end
