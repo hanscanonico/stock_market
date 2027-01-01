@@ -1,5 +1,6 @@
 <% set_seo(title: t("markets.seo.title", period: @page.year), description: t("markets.seo.description", year: @page.year, before: @page.year - 1),
-           canonical: market_path(@page.year)) %>
+           canonical: market_path(@page.year), share_card: year_numbers_card(@page.year),
+           share_card_alt: year_numbers_card_alt(@page.year)) %>
 
 <div class="container mt-6">
   <h1><%= t(@page.title_key, period: @page.year) %></h1>

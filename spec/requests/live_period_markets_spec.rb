@@ -55,11 +55,54 @@ RSpec.describe "The markets of the period under way at current prices" do
       .to eq([["Name", "Price Live", "Change"], ["Name", "Price Delayed", "Change"], ["Name", "Price Close Dec 22", "Change"]])
   end
 
+  context "with a current price newer than the last close" do
+    def numbers(html) = html.css("#year_numbers li").to_h { |item| [item["id"], item.css(".year-number-figure").map { it.text.squish }] }
+
+    before do
+      publish(live_quote("^SP500TR", price: 121.0, previous_close: 110.0), live_quote("BTC-USD", price: 52_800.0, previous_close: 48_000.0),
+              live_quote("XLK", price: 204.0, previous_close: 240.0), live_quote("XLE", price: 56.0, previous_close: 55.0),
+              live_quote("AGG", price: 106.0, previous_close: 106.0), live_quote("GC=F", price: 3600.0, previous_close: 3600.0))
+    end
+
+    it "sets the year's numbers at the prices of the rows below, and says which figures count closes", :aggregate_failures do
+      get "/markets/2026"
+
+      expect(numbers(html)).to include("year_number_with_dividends" => ["+21.0%"],
+                                       "year_number_markets" => ["US stocks +21.0%", "Bitcoin −34.0%"],
+                                       "year_number_sectors" => ["Energy +12.0%", "Technology +2.0%"])
+      expect(html.at_css("#market_headlines").text).to include("+21.0% with dividends", "bitcoin −34.0%")
+      expect(html.at_css("#year_numbers").text.squish)
+        .to include("follow the markets while they are open", "The other figures count the closes to that of New York on December 22, 2026.")
+    end
+
+    it "refreshes them with the rows" do
+      refresh
+
+      expect(numbers(Nokogiri::HTML5.fragment(refreshed.fetch("year_numbers"))))
+        .to include("year_number_with_dividends" => ["+21.0%"], "year_number_markets" => ["US stocks +21.0%", "Bitcoin −34.0%"])
+    end
+  end
+
+  context "with a sector price still on its way" do
+    before do
+      publish(live_quote("^SP500TR", price: 121.0, previous_close: 110.0), live_quote("BTC-USD", price: 52_800.0, previous_close: 48_000.0),
+              live_quote("XLE", price: 56.0, previous_close: 55.0), live_quote("AGG", price: 106.0, previous_close: 106.0),
+              live_quote("GC=F", price: 3600.0, previous_close: 3600.0))
+    end
+
+    it "refreshes the year's numbers with the headline and the ranking" do
+      refresh
+
+      expect(refreshed.keys).to include("market_headlines", "year_numbers", "ranked_markets")
+      expect(refreshed["year_numbers"]).to include("+21.0%", "−34.0%")
+    end
+  end
+
   it "refreshes the figures and their summary", :aggregate_failures do
     publish(*symbols.map { |symbol| live_quote(symbol, price: Asset.find_by!(symbol: symbol).current_price * 1.1) })
     refresh
 
-    expect(refreshed.keys).to eq(["market_headlines", "ranked_markets", *%w[us_stocks sectors bonds commodities crypto yields].flat_map { ["#{it}_state", "#{it}_rows"] }])
+    expect(refreshed.keys).to eq(["market_headlines", "year_numbers", "ranked_markets", *%w[us_stocks sectors bonds commodities crypto yields].flat_map { ["#{it}_state", "#{it}_rows"] }])
     expect(refreshed["market_headlines"]).to include("+21.0% with dividends", "bitcoin −34.0%")
     expect(Nokogiri::HTML5.fragment(refreshed["ranked_markets"]).css("li").map { it.text.squish })
       .to eq(["Gold +32.0%", "US stocks +21.0%", "US bonds +16.6%", "Bitcoin −34.0%"])

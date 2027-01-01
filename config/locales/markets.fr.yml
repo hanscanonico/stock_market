@@ -22,6 +22,44 @@ fr:
     points: "%{value} pt"
     other_years: "Autres années"
     past: "Ces chiffres décrivent le passé. Ils ne prédisent pas la suite."
+    numbers:
+      title: "%{year} en chiffres"
+      title_so_far: "%{year} jusqu'ici, en chiffres"
+      dates: "Le S&P 500, sauf si un autre marché est nommé, jusqu'à la clôture de New York du %{date}. Chaque titre mène à la page d'où vient son chiffre."
+      dates_waiting: "Le S&P 500, sauf si un autre marché est nommé, jusqu'à la clôture de New York du %{date}. Un marché qui attend encore sa dernière clôture de l'année montre la précédente. Chaque titre mène à la page d'où vient son chiffre."
+      dates_live: "Le S&P 500, sauf si un autre marché est nommé. Le S&P 500 dividendes compris, les marchés, les secteurs et l'indice à côté de la prévision suivent les marchés pendant leur ouverture, comme les tableaux plus bas. Les autres chiffres comptent les clôtures jusqu'à celle de New York du %{date}. Chaque titre mène à la page d'où vient son chiffre."
+      dividends: "Le premier chiffre compte les dividendes du S&P 500 comme réinvestis. Les prévisions de Wall Street portent sur l'indice sans eux, celui que cite l'actualité."
+      with_dividends:
+        label: "S&P 500, dividendes compris"
+        usual: "Année moyenne de %{first} à %{last}, dès la première année complète de l'indice avec dividendes\u00a0: %{value}"
+      records:
+        label: "Clôtures record"
+        usual: "Année moyenne de %{first} à %{last}\u00a0: %{value}"
+      fall:
+        label: "Plus forte baisse"
+        detail: "De la clôture du %{from} à celle du %{to}"
+        usual: "De %{first} à %{last}, la plus forte baisse a atteint %{value} ou plus une année sur deux"
+      best_day:
+        label: "Meilleure séance"
+      worst_day:
+        label: "Pire séance"
+      big_moves:
+        label: "Séances finies en hausse ou en baisse de 1\u00a0% ou plus"
+        usual: "Année moyenne de %{first} à %{last}\u00a0: %{value}"
+      markets:
+        label: "Meilleur et pire marché"
+      sectors:
+        label: "Meilleur et pire secteur"
+      forecast:
+        label: "Prévision de Wall Street"
+        said: "Prévision moyenne des banques"
+        change: "S&P 500, sans les dividendes"
+      claude:
+        label: "Claude dans l'Arena"
+        figure: "%{beaten} sur %{finished}"
+        detail:
+          one: "manche de trading en argent fictif devant le S&P 500"
+          other: "manches de trading en argent fictif devant le S&P 500"
     ranking:
       title: "Un marché de chaque sorte, du meilleur au pire"
       note: "Les actions américaines sont celles du S&P 500. Dividendes et intérêts compris."

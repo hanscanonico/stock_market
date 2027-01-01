@@ -1,0 +1,70 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# The share pictures of finished years, drawn from the numbers on their pages: bin/year_pictures [--from URL] YEAR...
+# Run it once every last close of the year is in (docs/adr/0059-year-in-numbers.md), then commit what it writes.
+require "bundler/setup"
+require "selenium-webdriver"
+
+LOCALES = { "en" => "", "fr" => "/fr" }.freeze
+SHOWN = %w[with_dividends records fall markets].freeze
+SIZE = [1200, 630].freeze
+OUT = File.expand_path("../public/share", __dir__)
+SITE = "vantage-ledger.com"
+
+CARD = <<~JS
+  const section = document.querySelector("#year_numbers")
+  if (!section || section.dataset.finished !== "true") return null
+  const text = (item, selector) => item.querySelector(selector)?.textContent.trim() ?? ""
+  const items = arguments[0].map((key) => document.querySelector(`#year_number_${key}`)).filter(Boolean)
+  if (items.length !== arguments[0].length) return null
+  const cell = (item) => `<div class="cell"><div class="label">${text(item, ".year-number-label")}</div>
+    ${[...item.querySelectorAll(".year-number-figure")].map((line) => `<div class="figure">${line.innerHTML}</div>`).join("")}
+    <div class="note">${text(item, ".year-number-usual") || text(item, ".year-number-detail")}</div></div>`
+  document.body.innerHTML = `<main class="card"><div class="head"><div class="mark">Vantage<b>Ledger</b></div>
+    <div class="day">${section.dataset.lastClose}</div></div><h1>${text(section, "h2")}</h1>
+    <div class="grid">${items.map(cell).join("")}</div><div class="foot">${arguments[1]}${location.pathname}</div></main>`
+  const style = document.createElement("style")
+  style.textContent = `
+    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--paper) }
+    .card { box-sizing: border-box; width: 1200px; height: 630px; padding: 20px 52px 0; border-top: 12px solid var(--ink); background: var(--paper); color: var(--ink); font-family: var(--font-sans) }
+    .head { display: flex; justify-content: space-between; align-items: center }
+    .mark { font: 600 44px/1.1 var(--font-display); letter-spacing: -.02em } .mark b { color: var(--accent); font-weight: 600 }
+    .day { font-size: 24px; color: var(--ink-muted) }
+    h1 { font: 450 46px/1.15 var(--font-display); letter-spacing: -.02em; margin: 10px 0 18px }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); border-block: 2px solid var(--ink) }
+    .cell { background: var(--paper-soft); padding: 18px 24px 20px; min-height: 182px; box-sizing: border-box }
+    .label { font-size: 22px; font-weight: 600; color: var(--accent) }
+    .figure { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 22px; margin-top: 6px }
+    .figure .mono { font: 500 38px/1.15 var(--font-mono) } .figure .year-number-name { font-size: 24px }
+    .note { font-size: 20px; color: var(--ink-muted); margin-top: 6px }
+    .foot { margin-top: 16px; font-size: 20px; color: var(--ink-muted) }`
+  document.head.append(style)
+  return document.fonts.ready.then(() => [document.body.scrollWidth, document.body.scrollHeight])
+JS
+
+base = "https://vantage-ledger.com"
+years = ARGV.dup
+base = years.slice!(0, 2).last if years.first == "--from"
+abort "usage: bin/year_pictures [--from URL] YEAR..." if years.empty? || years.any? { !it.match?(/\A\d{4}\z/) }
+
+options = Selenium::WebDriver::Chrome::Options.new(args: %w[--headless --hide-scrollbars --force-device-scale-factor=1])
+browser = Selenium::WebDriver.for(:chrome, options: options)
+browser.execute_cdp("Emulation.setDeviceMetricsOverride", width: SIZE.first, height: SIZE.last, deviceScaleFactor: 1,
+                                                          mobile: false)
+begin
+  years.product(LOCALES.to_a).each do |year, (locale, prefix)|
+    browser.navigate.to("#{base}#{prefix}/markets/#{year}")
+    width, height = browser.execute_script(CARD, SHOWN, SITE)
+    abort "#{year} #{locale}: the page has no finished numbers to draw" unless width
+    abort "#{year} #{locale}: the card takes #{width}x#{height}, not #{SIZE.join('x')}" unless [width, height] == SIZE
+
+    file = File.join(OUT, "year_#{year}-#{locale}.png")
+    browser.save_screenshot(file)
+    drawn = File.binread(file, 24).byteslice(16, 8).unpack("N2")
+    abort "#{file}: #{drawn.join('x')} instead of #{SIZE.join('x')}" unless drawn == SIZE
+    puts file
+  end
+ensure
+  browser.quit
+end

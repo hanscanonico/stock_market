@@ -22,9 +22,22 @@ module Markets
       raise ActiveRecord::RecordNotFound if years.exclude?(year) || closes.empty?
     end
 
-    def title_key = finished? ? "markets.title" : "markets.title_so_far"
+    # Over once its numbers are, which wait for every market they rank, not only for most US stocks.
+    def title_key
+      if numbers ? numbers.finished? : finished?
+        "markets.title"
+      else
+        "markets.title_so_far"
+      end
+    end
 
     def other_years = years.reverse - [year]
+
+    def numbers
+      return @numbers if defined?(@numbers)
+
+      @numbers = YearNumbers.build(year: year, groups: groups, finished: finished?, live: now.present?)
+    end
 
     private
 

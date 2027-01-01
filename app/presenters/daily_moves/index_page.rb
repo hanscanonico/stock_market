@@ -21,6 +21,7 @@ module DailyMoves
       def usual(size) = (full_years(size).values.sum.fdiv(full_years(size).size) if full_years(size).any?)
       def most(size) = full_years(size).max_by { |year, count| [count, year] }
       def fewest(size) = full_years(size).min_by { |year, count| [count, -year] }
+      def full_years_span = Range.new(*full_years(DRAWN_SIZE).keys.minmax)
 
       # With the day in progress, if it ends at its current price: its size and the year's days of that size.
       def day_now(live)

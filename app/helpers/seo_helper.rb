@@ -19,6 +19,8 @@ module SeoHelper
     "#{SITE_URL}#{SHARE_CARD_PATHS.fetch("#{card}-#{I18n.locale}")}"
   end
 
+  def self.share_card?(card) = SHARE_CARD_PATHS.key?("#{card}-#{I18n.locale}")
+
   # For pages that search engines don't list. The others say more, through set_seo.
   def page_title(title)
     "#{title} | #{SITE_NAME}".tap { |full_title| content_for(:title, full_title) }
@@ -26,7 +28,8 @@ module SeoHelper
 
   # +alternates+ ({ hreflang => url }) is for pages whose twins differ by more than the /fr prefix, such as
   # articles with a slug per locale. +article+ ({ published_time:, modified_time:, section: }) marks an article.
-  def set_seo(title:, description:, canonical: nil, noindex: false, alternates: nil, article: nil, share_card: nil)
+  def set_seo(title:, description:, canonical: nil, noindex: false, alternates: nil, article: nil, share_card: nil,
+              share_card_alt: nil)
     full_title = page_title(title)
 
     canonical_url = absolute_canonical(canonical)
@@ -34,7 +37,7 @@ module SeoHelper
 
     content_for(:head) do
       tags = seo_meta_tags(full_title, description, canonical_url, og_type: article ? "article" : "website")
-      tags.concat(share_card_tags(share_card || section_share_card))
+      tags.concat(share_card_tags(share_card || section_share_card, share_card_alt))
       tags.concat(article_meta_tags(**article)) if article
       tags.concat(locale_alternate_tags(canonical_url, alternates)) if alternates || localized_route?
       tags << tag.meta(name: "robots", content: "noindex") if noindex
@@ -119,13 +122,13 @@ module SeoHelper
     controller_path.split("/").first == "arena" ? "arena" : "site"
   end
 
-  def share_card_tags(card)
+  def share_card_tags(card, alt)
     url = SeoHelper.share_card_url(card)
     [
       tag.meta(property: "og:image", content: url),
       tag.meta(property: "og:image:width", content: 1200),
       tag.meta(property: "og:image:height", content: 630),
-      tag.meta(property: "og:image:alt", content: t("seo.share_cards.#{card}")),
+      tag.meta(property: "og:image:alt", content: alt || t("seo.share_cards.#{card}")),
       tag.meta(name: "twitter:image", content: url)
     ]
   end

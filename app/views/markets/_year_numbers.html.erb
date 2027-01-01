@@ -1,0 +1,23 @@
+<%# locals: (numbers:) %>
+<%= tag.section(id: "year_numbers", class: "mt-6", aria: { labelledby: "year_numbers_title" },
+                data: { finished: numbers.finished?, last_close: l(numbers.last_date, format: :long) }) do %>
+  <h2 id="year_numbers_title"><%= t(numbers.finished? ? "markets.numbers.title" : "markets.numbers.title_so_far", year: numbers.year) %></h2>
+  <p class="text-muted text-sm mt-1"><%= year_numbers_dates(numbers) %></p>
+  <ol class="year-numbers-list">
+    <% numbers.numbers.each do |number| %>
+      <li class="year-number" id="year_number_<%= number.key %>">
+        <%= link_to t("markets.numbers.#{number.key}.label"), year_number_path(number), class: "year-number-label" %>
+        <% year_number_lines(number).each do |name, figure| %>
+          <div class="year-number-figure"><%= tag.span(name, class: "year-number-name") if name %> <span class="mono"><%= figure %></span></div>
+        <% end %>
+        <% if (detail = year_number_detail(number)) %>
+          <p class="year-number-detail"><%= detail %></p>
+        <% end %>
+        <% if (usual = year_number_usual(number)) %>
+          <p class="year-number-usual"><%= usual %></p>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+  <p class="text-muted text-xs mt-2"><%= t("markets.numbers.dividends") %></p>
+<% end %>

@@ -77,6 +77,15 @@ RSpec.describe Assets::ExtremesService do
     expect(result.past_year.to_h.transform_values { |moves| moves.first.date.iso8601 }).to eq(worst: "2025-02-05", best: "2025-02-20")
   end
 
+  it "ranks the days of each calendar year, the first measured from the year before's last close" do
+    seed(closes)
+
+    expect(result.years.transform_values { |days| days.to_h.transform_values { moves(it) } }).to eq(
+      2025 => { worst: [["2025-12-22", -20.0], ["2025-12-31", -10.0]], best: [["2025-12-26", 25.0], ["2025-12-19", 10.0]] },
+      2026 => { worst: [], best: [["2026-01-05", 10.0], ["2026-01-02", 5.0]] }
+    )
+  end
+
   it "starts after the last hole in the history" do
     seed(closes.merge(Date.new(2025, 10, 1) => 500, Date.new(2025, 11, 10) => 50))
 

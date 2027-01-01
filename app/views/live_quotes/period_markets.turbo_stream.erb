@@ -1,6 +1,9 @@
 <% if (headlines = @page.known_headlines) %>
   <%= turbo_stream.update "market_headlines", market_headlines(headlines) %>
 <% end %>
+<% if (numbers = @page.known_numbers) %>
+  <%= turbo_stream.replace "year_numbers", method: :morph, partial: "markets/year_numbers", locals: { numbers: numbers } %>
+<% end %>
 <% if (ranking = @page.known_ranking) %>
   <%= turbo_stream.update "ranked_markets", method: :morph, partial: "markets/ranking", locals: { ranking: ranking } %>
 <% end %>

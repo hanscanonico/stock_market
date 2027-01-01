@@ -4,6 +4,8 @@ require "rails_helper"
 require "fugit"
 
 RSpec.describe MarketStatisticsPrewarmJob do
+  include ActiveSupport::Testing::TimeHelpers
+
   def reads_of_prices
     queries = []
     subscriber = ActiveSupport::Notifications.subscribe("sql.active_record") { |*, payload| queries << payload[:sql] }
@@ -40,6 +42,18 @@ RSpec.describe MarketStatisticsPrewarmJob do
       expect(reads_of_prices { plan = I18n.with_locale(locale) { Assets::HomePage.build.plan } }).to eq(0), locale.to_s
       expect(plan.invested).to be_positive
     end
+  end
+
+  it "leaves no price to read for the numbers of a year to its first visitor" do
+    travel_to(Time.utc(2026, 6, 2, 9))
+    create(:stock, symbol: "KO", current_price: 80, current_price_date: Date.new(2026, 6, 1))
+    %w[^GSPC ^SP500TR].each do |symbol|
+      seed_steady_closes(create(:index, symbol: symbol, last_synced_at: Time.current), Date.new(2023, 1, 2)..Date.new(2026, 6, 1),
+                         "2025-09-01" => 1.02, "2026-03-02" => 0.97)
+    end
+    described_class.perform_now
+
+    expect(reads_of_prices { Markets::YearPage.build(year: 2026).numbers.numbers }).to eq(0)
   end
 
   it "keeps the figures of the questions about past moves" do
