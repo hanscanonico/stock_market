@@ -232,6 +232,7 @@ RSpec.describe "Mobile navbar", :js do
 
   context "on a desktop screen" do
     it "shows every link without a menu control", :aggregate_failures do
+      emulate_screen(1400)
       visit root_path
 
       nav_links.each { |label| expect(page).to have_css("#navbar-links a", exact_text: label) }
