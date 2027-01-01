@@ -29,7 +29,7 @@ RSpec.describe "When stocks fall" do
 
       expect(page).to have_text("Up to the end of March 2005.")
       expect(page).to have_text("This happened 2 times. Gold rose in 1 of 2, long US Treasuries in 1 of 2 and bitcoin, whose prices start in 2014, in 0 of 0.")
-      expect(rows(0)).to eq(["Feb 2005 | −8.0 | +0.0 | −2.0 | — | — | −1.0", "Dec 2004 | −6.0 | +3.0 | +1.0 | — | — | −1.0", "Rose |  | 1 of 2 | 1 of 2 | 0 of 0 | 0 of 0 | 0 of 2"])
+      expect(rows(0)).to eq(["Feb 2005 | −8.0 | 0.0 | −2.0 | — | — | −1.0", "Dec 2004 | −6.0 | +3.0 | +1.0 | — | — | −1.0", "Rose |  | 1 of 2 | 1 of 2 | 0 of 0 | 0 of 0 | 0 of 2"])
       expect(rows(1).first).to eq("Bonds | — | — | — | —")
     end
 
