@@ -100,4 +100,25 @@ RSpec.describe Sp500JoinsHelper do
       expect(lead(0.996)).to eq("Veeva leads it by 0 points")
     end
   end
+
+  describe "#sp500_join_class" do
+    def text(ahead)
+      latest = Sp500Joins::IndexPage::LatestClass.new(year: 2027, count: 3, ahead: ahead, best: nil, worst: nil)
+      helper.sp500_join_class(latest, Date.new(2027, 3, 31))
+    end
+
+    it "counts those ahead of the index", :aggregate_failures do
+      expect(text(0)).to include("3 are priced here, and none of them stands ahead of the index since")
+      expect(text(1)).to include("3 are priced here, and 1 of them stands ahead of the index since")
+      expect(text(2)).to include("3 are priced here, and 2 of them stand ahead of the index since")
+    end
+
+    it "counts them in French", :aggregate_failures do
+      I18n.with_locale(:fr) do
+        expect(text(0)).to include("3 sont suivies ici, et aucune d'entre elles n'est devant l'indice depuis")
+        expect(text(1)).to include("3 sont suivies ici, et 1 d'entre elles est devant l'indice depuis")
+        expect(text(2)).to include("3 sont suivies ici, et 2 d'entre elles sont devant l'indice depuis")
+      end
+    end
+  end
 end

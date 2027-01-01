@@ -40,6 +40,11 @@ module Sp500JoinsHelper
                t("sp500_joins.answer.chance.#{chance}", rest: rest)], " ")
   end
 
+  def sp500_join_class(latest, date)
+    t("sp500_joins.latest.text", year: latest.year, count: latest.count, date: l(date, format: :session),
+                                 standing: t("sp500_joins.latest.standing", count: latest.ahead))
+  end
+
   def sp500_join_lead(page, found)
     lead = found.so_far.lead * 100
     t("sp500_joins.latest.#{lead.round.negative? ? 'behind' : 'ahead'}",

@@ -28,6 +28,14 @@ RSpec.describe Sp500Joins::IndexPage do
     expect(page.name_of("NEXT")).to eq("Next Co")
   end
 
+  it "keeps a change among the next ones on its day, until the closes of that day are stored", :aggregate_failures do
+    travel_to(Time.utc(2026, 3, 9, 15))
+    expect(page.coming.map(&:joined)).to eq(["NEXT"])
+
+    create(:stock_value, asset: Asset.find_by(symbol: "SPY"), date: Date.new(2026, 3, 9), close: 110)
+    expect(described_class.build.coming).to be_empty
+  end
+
   it "gives no range from a single day of joining" do
     expect(page.gap_range).to be_nil
   end

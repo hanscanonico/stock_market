@@ -125,7 +125,7 @@ module Sp500Joins
     # The period shown in the list: a year, or the time since, for the newer ones.
     def year_after(found) = found.after[ANSWER] || found.so_far
 
-    def coming = @coming ||= Sp500.coming
+    def coming = @coming ||= Sp500.coming(result.newest)
 
     def name_of(symbol) = names[symbol] || Sp500.name_of(symbol) || symbol
     def priced?(symbol) = names.key?(symbol)
