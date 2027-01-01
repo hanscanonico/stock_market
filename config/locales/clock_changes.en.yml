@@ -36,6 +36,9 @@ en:
       any: "Any session"
     years:
       title: "%{index} after each clock change"
+      chart:
+        title: "Change on the first session after each clock change"
+        label: "%{index}: change on the first session after each clock change, in spring and in fall, oldest first"
       columns: ["Year", "Spring", "Fall"]
     reading:
       title: "How to read these tables"

@@ -45,6 +45,11 @@ RSpec.describe "Clock changes" do
       expect(table_rows(1)).to eq(["Spring, clocks go forward 2 sessions −1.00% 50% +1.00% Mar 9, 2025", "Fall, clocks go back 2 sessions −0.50% 50% +1.00% Nov 1, 2026", "Any session −0.01% 0% —"])
       expect(table_rows(3)).to eq(["2026 +1.00% Mar 8 −2.00% Nov 1", "2025 −3.00% Mar 9 +1.00% Nov 2"])
       expect(table_rows(4)).to eq(["2026 +4.00% Mar 29 0.00% Oct 25", "2025 +2.00% Mar 30 0.00% Oct 26"])
+
+      chart = first("figure", text: "Change on the first session after each clock change")
+      expect(JSON.parse(chart["data-chart-reading-points-value"]).map { |_, _, (text)| text })
+        .to eq(["Mar 9, 2025 · −3.00%", "Nov 2, 2025 · +1.00%", "Mar 8, 2026 · +1.00%", "Nov 1, 2026 · −2.00%"])
+      expect(chart.find(".small-chart-names", visible: :all).all("span", visible: :all).map(&:text)).to eq(["2025"])
     end
 
     it "starts with Paris in French, and with the hours of New York", :aggregate_failures do

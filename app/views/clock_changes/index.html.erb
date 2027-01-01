@@ -48,6 +48,7 @@
 
     <% @page.markets.each do |market| %>
       <%= section_title t("clock_changes.years.title", index: market.index_name) %>
+      <%= render "shared/column_chart", chart: market.chart, **clock_changes_chart_words(market) if market.days.many? %>
       <%= render layout: "table", locals: { label: t("clock_changes.years.title", index: market.index_name), columns: t("clock_changes.years.columns") } do %>
         <% market.years.each do |year, days| %>
           <tr>

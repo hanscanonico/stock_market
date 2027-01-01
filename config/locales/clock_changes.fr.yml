@@ -36,6 +36,9 @@ fr:
       any: "Toute séance"
     years:
       title: "%{index} après chaque changement d'heure"
+      chart:
+        title: "Variation lors de la première séance après chaque changement d'heure"
+        label: "%{index}\_: variation lors de la première séance après chaque changement d'heure, d'été et d'hiver, du plus ancien au plus récent"
       columns: ["Année", "Heure d'été", "Heure d'hiver"]
     reading:
       title: "Bien lire ces tableaux"
