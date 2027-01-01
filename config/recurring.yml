@@ -153,6 +153,9 @@ production:
   stock_picks_race_members_check:
     class: StockPicksRaceCheckJob
     schedule: "35 6 2-15 1 *"
+  hand_kept_lists_check:
+    class: HandKeptListsCheckJob
+    schedule: "45 6 * * *"
   # The BLS publishes at 08:30 in New York.
   consumer_prices_refresh:
     class: ConsumerPricesRefreshJob
