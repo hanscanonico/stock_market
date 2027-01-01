@@ -61,18 +61,20 @@ RSpec.describe "Alpha Arena — 1,000 monkeys" do
       visit alpha_arena_path(horizon: "week", locale: "fr")
 
       place = find(".arena-row-notes span", text: "devant tous les singes")
-      line, past_its_column, past_the_table = place.evaluate_script(<<~JS)
+      line, past_its_column, past_the_table, under_the_figures = place.evaluate_script(<<~JS)
         (() => {
           const text = document.createRange()
-          text.selectNodeContents(this)
-          const words = text.getBoundingClientRect()
+          const boxOf = (element) => { text.selectNodeContents(element); return text.getBoundingClientRect() }
+          const words = boxOf(this)
           return [words.height / parseFloat(getComputedStyle(this).lineHeight), words.right - this.closest("td").getBoundingClientRect().right,
-                  words.right - this.closest("table").getBoundingClientRect().right]
+                  words.right - this.closest("table").getBoundingClientRect().right,
+                  words.top - boxOf(this.closest("td").nextElementSibling).bottom]
         })()
       JS
       expect(line).to be < 1.5
       expect(past_its_column).to be > 0
       expect(past_the_table).to be < 0
+      expect(under_the_figures).to be >= 0
     ensure
       clear_emulated_width
     end
