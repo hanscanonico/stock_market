@@ -14,15 +14,21 @@ module ArenaRecipesHelper
   def arena_recipe_summary(recipe)
     return arena_recipe_sentences(recipe).first unless recipe.is_a?(Arena::Rulebook)
 
+    [arena_rulebook_universe(recipe), *arena_order_sentences(recipe),
+     (arena_rank_sentence(recipe) unless recipe.rank_by == Arena::Rulebook::RANKINGS.first)].compact.join(". ")
+  end
+
+  # Short enough for the name of a line on a chart.
+  def arena_recipe_label(recipe)
+    return arena_recipe_summary(recipe) unless recipe.is_a?(Arena::Rulebook)
+
     "#{arena_rulebook_universe(recipe)}. #{arena_buy_sentence(recipe)}"
   end
 
   def arena_rulebook_sentences(rulebook)
     [t("arena.rulebook.trades", universe: arena_rulebook_universe(rulebook)),
-     arena_buy_sentence(rulebook),
-     arena_sell_sentence(rulebook),
-     *arena_limit_sentences(rulebook),
-     (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?),
+     *arena_order_sentences(rulebook),
+     arena_rank_sentence(rulebook),
      *arena_unquoted_watch_sentences(rulebook)].compact
   end
 
@@ -50,6 +56,14 @@ module ArenaRecipesHelper
     return arena_symbol_names(rulebook.symbols) if rulebook.symbols.any?
 
     rulebook.category ? category_display_name(rulebook.category) : t("arena.rulebook.any_category")
+  end
+
+  def arena_order_sentences(rulebook)
+    [arena_buy_sentence(rulebook), arena_sell_sentence(rulebook), *arena_limit_sentences(rulebook)].compact
+  end
+
+  def arena_rank_sentence(rulebook)
+    t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?
   end
 
   def arena_buy_sentence(rulebook)

@@ -57,7 +57,7 @@ RSpec.describe "Backtests saved under a name" do
       running, finished = response.parsed_body.css("tbody tr").map { |row| row.css("td").map { |cell| cell.text.squish } }
       expect(response.parsed_body.css("thead th").map(&:text)).to eq(["Strategy", "Dates", "$100k became", "Return", "Simply holding"])
       expect(running.values_at(0, 2, 3, 4)).to eq(["Momentum Rider Running Rounds: 1 week Mar 3 to Mar 28, 2025", "—", "—", "—"])
-      expect(finished.values_at(0, 2, 3, 4)).to eq(["Custom rules Stocks. Buys when its 14-day RSI is below 30 Mar 3 to Apr 30, 2025",
+      expect(finished.values_at(0, 2, 3, 4)).to eq(["Custom rules Stocks. Buys when its 14-day RSI is below 30. Sells when its 14-day RSI is above 90 Mar 3 to Apr 30, 2025",
                                                     "$112,000 +12.00%", "+12.00%", "+5.00% SPY"])
     end
 
