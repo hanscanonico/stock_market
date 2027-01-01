@@ -38,6 +38,7 @@
   <body class="site-body" lang="<%= I18n.locale %>" data-controller="cookie-consent price-change" data-action="turbo:before-morph-element->price-change#tint storage@window->cookie-consent#catchUp pageshow@window->cookie-consent#catchUp">
     <p class="visually-hidden" role="status" id="announcements"></p>
     <%= link_to t("nav.skip"), "#main", class: "skip-link btn btn-primary", data: { turbo: false } %>
+    <%= render "shared/language_bar" if language_bar? %>
     <%= render "shared/launch_offer_bar" if launch_offer_bar? %>
     <%= render "shared/payment_refused_bar" if current_user&.payment_refused? %>
     <%= render "shared/navbar" %>

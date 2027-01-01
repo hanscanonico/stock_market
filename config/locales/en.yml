@@ -1834,6 +1834,10 @@ en:
               take_profit_out_of_range: "The profit target must be a number between 1 and 1,000."
               trailing_stop_out_of_range: "The trailing stop must be a number between 1 and 90."
 
+  language_bar:
+    label: "Language"
+    link: "Read this page in English"
+
   launch_offer:
     label: "Launch offer"
     text: "Launch price: Pro for €%{price} a month instead of €%{regular_price}."

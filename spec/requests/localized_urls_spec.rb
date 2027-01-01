@@ -73,10 +73,9 @@ RSpec.describe "Localized French URLs" do
         expect(html.at_css('meta[name="description"]')["content"]).to start_with("Exact Sciences Corp. stock price today")
       end
 
-      it "offers the French version" do
-        link = html.at_css('a[hreflang="fr"]')
-        expect(link["href"]).to eq("/fr/instruments/EXAS")
-        expect(link.text.strip).to eq("Version française")
+      it "offers the French version above the page and in the footer" do
+        links = html.css('a[hreflang="fr"]').map { [it["href"], it.text.strip] }
+        expect(links).to eq([["/fr/instruments/EXAS", "Lire cette page en français"], ["/fr/instruments/EXAS", "Version française"]])
       end
     end
 
