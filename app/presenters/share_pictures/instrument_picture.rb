@@ -36,11 +36,10 @@ module SharePictures
 
     private
 
-    # From the last close a year before the newest, or from the first one.
+    # From the last close a year before the newest, or from the first one (a beginless range).
     def year_of_closes
       last = asset.current_price_date
       start = asset.asset_values.where(date: ..last.years_ago(1)).maximum(:date)
-      start ||= asset.asset_values.minimum(:date)
       asset.asset_values.where(date: start..last).order(:date).pluck(:date, :close).map do |day, close|
         [day, close.to_f]
       end

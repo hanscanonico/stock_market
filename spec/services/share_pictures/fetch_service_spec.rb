@@ -32,9 +32,9 @@ RSpec.describe SharePictures::FetchService do
     expect(SharePicture.pluck(:locale)).to contain_exactly("en", "fr")
   end
 
-  context "with as many drawn in the last minute as it allows" do
+  context "with 20 drawn in the last minute" do
     before do
-      rows = Array.new(described_class::DRAWS_PER_MINUTE) do |i|
+      rows = Array.new(20) do |i|
         { kind: "instrument", subject: "S#{i}", locale: "en", version: "1", png: "x", created_at: 50.seconds.ago, updated_at: 50.seconds.ago }
       end
       SharePicture.insert_all(rows)

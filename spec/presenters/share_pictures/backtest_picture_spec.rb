@@ -19,11 +19,19 @@ RSpec.describe SharePictures::BacktestPicture do
     expect(card.subtitle).to eq("$100,000 became $80,000: $55,000 less than simply holding the S&P 500 (SPY), which became $135,000.")
     expect(card.dates).to eq("Mar 3, 2025 to Mar 28, 2025")
     expect(card.chart.lines.map { |line| line.points.last.last }).to eq([80_000.0, 135_000.0])
+    expect(card.figures.map(&:color)).to eq([Arena::LineChart::AGENT_COLOR, Arena::LineChart::BENCHMARK_COLOR])
+    expect(card.chart).to have_attributes(from: "Mar 3, 2025", to: "Mar 28, 2025", log: true, baseline: Arena::Backtest::STAKE)
     expect(card.to_h.values.flatten.join(" ")).not_to include("Sell")
   end
 
   it "writes it in French" do
     expect(card(locale: :fr).figures.map(&:label)).to eq(["La stratégie", "Conserver simplement le S&P 500 (SPY)"])
+  end
+
+  it "draws nothing from a single day" do
+    backtest.update!(equity: [["2025-03-03", 100_000.0]], benchmark: [["2025-03-03", 100_000.0]])
+
+    expect(card).to be_nil
   end
 
   it "keeps a test that is running or failed out" do

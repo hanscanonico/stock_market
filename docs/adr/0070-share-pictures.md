@@ -33,8 +33,8 @@ any address.
   that can't draw gets the page's previous picture, or its general card, with a cache of ten minutes, so that the
   next crawler can get the drawn one. An address for no page (a made-up symbol, pair, event or token) is a 404; a
   version other than the current one is a redirect, so no cache keeps a copy under an address that the page never
-  named. A failure or figures with nothing to draw leave an empty row: the general card goes out until the figures
-  move, without trying again, and the failure goes to Sentry.
+  named. A failure or figures with nothing to draw leave a row without a picture: the general card goes out until
+  the figures move, without trying again, and the failure goes to Sentry.
 - **Kept in `share_pictures`**, one row per kind, subject and locale, at most `SharePicture::KEPT` of each kind
   (8,000 in all, about 160 MB at 20 KB), the oldest drawn going first. Comparisons are the largest space, about 300,000
   pairs: they get 1,500. The nightly backup leaves the rows out (`--exclude-table-data`): they are drawn again.
