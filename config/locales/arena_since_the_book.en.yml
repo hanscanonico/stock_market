@@ -6,6 +6,11 @@ en:
       month_format: "%B %Y"
       short_month_format: "%b %Y"
       since:
+        too_soon: "It's too soon to tell how these famous strategies have done since the book, letter or article that made each one known: none has a year of prices since."
+        only:
+          ahead: "Since the book, letter or article that made it known, %{name}, the only one of these famous strategies with a year of prices since, has done better than the S&P 500."
+          level: "Since the book, letter or article that made it known, %{name}, the only one of these famous strategies with a year of prices since, has done about as well as the S&P 500."
+          behind: "Since the book, letter or article that made it known, %{name}, the only one of these famous strategies with a year of prices since, hasn't done as well as the S&P 500."
         none: "Since the book, letter or article that made each one known, none of these %{total} famous strategies has done better than the S&P 500%{level}."
         some:
           one: "Since the book, letter or article that made each one known, %{count} of these %{total} famous strategies has done better than the S&P 500%{level}."
@@ -15,6 +20,11 @@ en:
           one: ", and %{count} about as well"
           other: ", and %{count} about as well"
       before:
+        too_soon: "Before it, none had five years of prices or more, too few to tell."
+        only:
+          ahead: "Before it, %{name}, the only one with five years of prices or more, had done better."
+          level: "Before it, %{name}, the only one with five years of prices or more, had done about as well."
+          behind: "Before it, %{name}, the only one with five years of prices or more, hadn't done as well."
         none: "Before it, none of the %{total} with five years of prices or more had done better%{level}."
         some:
           one: "Before it, %{count} of the %{total} with five years of prices or more had done better%{level}."
@@ -46,7 +56,7 @@ en:
         too_recent: "Too recent to say"
         funds_after: "Its funds came later"
         no_mix: "—"
-        cash: "Money waiting outside the market earns nothing, in the strategies and in the mixes alike. A fund of Treasury bills or short-term bonds held as part of a portfolio, as in the permanent portfolio, Buffett's 90/10 and the golden butterfly, earns what it earned."
+        cash: "The mix's cash earns nothing, as in the site's other tests. A fund of Treasury bills or short-term bonds held as part of a portfolio, as in the permanent portfolio, Buffett's 90/10 and the golden butterfly, earns what it earned."
         note: "Under each figure, the S&P 500's over the same days. A year: the average yearly return, compounded, with dividends. Worst fall: the deepest drop from an earlier high. The mix holds that share of the S&P 500 and the rest in cash, and fell as much as the strategy since its text came out; a dash means the strategy fell as much as the index or more, so no such mix exists."
       parts:
         caption: "%{name} before and since its text, against the S&P 500"
@@ -95,9 +105,9 @@ en:
       books:
         permanent:
           name: "Permanent portfolio"
-          rule: "A quarter each in US stocks, long-term Treasury bonds, gold and cash (Treasury bills)."
-          differs: "Here it's brought back to a quarter each once a year."
-          date: "The book came out in November 1987, and a review of October 1987 already gives the four quarters; Harry Browne wrote of a permanent portfolio before, with other parts. Its funds start in 2007, so an earlier date would change no figure."
+          rule: "US stocks, long-term Treasury bonds, gold and cash (Treasury bills), about equally."
+          differs: "Here it's a quarter each, brought back to a quarter each once a year."
+          date: "Fairly sure: the book came out on November 10, 1987, and a review of it says it divides money about equally among stocks, bonds, gold and cash. Harry Browne wrote of a permanent portfolio before, with other parts. Its funds start in 2007, so an earlier date would change no figure."
         swensen:
           name: "Swensen's portfolio"
           rule: "30% US stocks, 15% stocks of other developed countries, 5% emerging markets, 20% real estate (REITs), 15% US Treasuries and 15% inflation-protected Treasuries, rebalanced regularly."
@@ -105,9 +115,9 @@ en:
           date: "Sure: the publisher's date."
         ivy:
           name: "Ivy portfolio"
-          rule: "A fifth each in US stocks, foreign stocks, 10-year Treasuries, real estate (REITs) and commodities: the buy-and-hold mix of this paper, which the book The Ivy Portfolio took up in 2009."
-          differs: "Here the bonds are the whole US bond market, and it's brought back to a fifth each once a year rather than each month."
-          date: "Fairly sure: the oldest version we read is dated July 2006, and an earlier one may exist. Its funds start in 2007, so the whole test counts as since, whatever the month."
+          rule: "A fifth each in US stocks, foreign stocks, 10-year Treasuries, real estate (REITs) and commodities: the equal mix that this paper sets beside its timing rule, and that the book The Ivy Portfolio took up in 2009."
+          differs: "Here the bonds are the whole US bond market, and it's brought back to a fifth each once a year."
+          date: "Fairly sure: the paper's later versions date its first one May 2006. The oldest version we could open, of July 2006, already gives the equal mix, rebalanced each month, and says once a year gives nearly the same. Its funds start in 2007, so the whole test counts as since, whatever the month."
         ninety_ten:
           name: "Buffett's 90/10"
           rule: "“Put 10% of the cash in short-term government bonds and 90% in a very low-cost S&P 500 index fund.”"

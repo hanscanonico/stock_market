@@ -5,16 +5,23 @@ module ArenaSinceTheBookHelper
 
   # How many did better than the S&P 500 since their text, then before it, as the counts stand.
   def arena_since_the_book_answer(page)
-    total = page.measured_since.size
-    since = arena_book_count("since", page.since_count(:ahead), total, level: page.since_count(:level))
-    measured = page.measured_before.size
-    return since if measured.zero?
+    since = arena_book_tally("since", page.measured_since, page.since_count(:ahead), page.since_count(:level))
+    measured = page.measured_before
+    return since if measured.empty?
 
-    "#{since} #{arena_book_count('before', page.before_count(:ahead), measured, level: page.before_count(:level))}"
+    "#{since} #{arena_book_tally('before', measured, page.before_count(:ahead), page.before_count(:level))}"
   end
 
-  # "none of the 8", "2 of the 8" or "all 8", then those about level with it, if any.
-  def arena_book_count(part, count, total, level:)
+  def arena_book_tally(part, rows, ahead, level)
+    arena_book_count(part, ahead, rows.size, level: level, only: rows.first&.book&.name)
+  end
+
+  # "none of the 8", "2 of the 8" or "all 8", then those about level with it, if any; too soon to tell with none
+  # measured, and the strategy named when it is the only one.
+  def arena_book_count(part, count, total, level:, only: nil)
+    return t("#{SCOPE}.#{part}.too_soon") if total.zero?
+    return arena_book_only(part, only, count, level) if total == 1
+
     kind = { 0 => "none", total => "all" }.fetch(count, "some")
     level_text = level.zero? ? "" : t("#{SCOPE}.#{part}.level", count: level)
     t("#{SCOPE}.#{part}.#{kind}", count: count, total: total, level: level_text)
@@ -29,6 +36,11 @@ module ArenaSinceTheBookHelper
     sentences = [ahead.any? ? arena_book_names("mixes.ahead", ahead) : t("#{SCOPE}.mixes.none")]
     sentences << arena_book_names("mixes.level", level) if level.any?
     safe_join(sentences, " ")
+  end
+
+  def arena_book_only(part, name, count, level)
+    verdict = { [1, 0] => "ahead", [0, 1] => "level" }.fetch([count, level], "behind")
+    t("#{SCOPE}.#{part}.only.#{verdict}", name: name)
   end
 
   def arena_book_names(key, names) = t("#{SCOPE}.#{key}", count: names.size, names: names.to_sentence)

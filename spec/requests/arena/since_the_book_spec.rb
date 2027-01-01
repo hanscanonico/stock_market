@@ -119,7 +119,9 @@ RSpec.describe "Arena famous strategies since their book" do
     it "says beside the table what cash earns, and how sure each date is", :aggregate_failures do
       get arena_since_the_book_path
 
-      expect(text("#since_the_book_cash")).to start_with("Money waiting outside the market earns nothing")
+      expect(text("#since_the_book_cash")).to start_with("The mix's cash earns nothing")
+      expect(text("#ivy")).to include("May 2006", "rebalanced each month")
+      expect(text("#permanent")).to include("November 10, 1987", "about equally")
       expect(text("#dual_momentum")).to include("Less sure.", "April 2012")
       expect(text(".container.mt-6")).to include("The 2-day RSI isn't here")
     end

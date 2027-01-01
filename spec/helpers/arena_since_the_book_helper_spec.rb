@@ -3,25 +3,62 @@
 require "rails_helper"
 
 RSpec.describe ArenaSinceTheBookHelper do
-  it "counts none, some or all of them, then those about level, as the figures stand", :aggregate_failures do
-    expect(helper.arena_book_count("since", 0, 8, level: 0))
-      .to eq("Since the book, letter or article that made each one known, none of these 8 famous strategies has done better than the S&P 500.")
-    expect(helper.arena_book_count("since", 2, 8, level: 1)).to include("2 of these 8 famous strategies have done better than the S&P 500, and 1 about as well.")
-    expect(helper.arena_book_count("since", 8, 8, level: 0)).to include("all 8 of these famous strategies have done better")
-    expect(helper.arena_book_count("before", 1, 5, level: 3))
-      .to eq("Before it, 1 of the 5 with five years of prices or more had done better, and 3 about as well.")
-    expect(helper.arena_book_count("before", 0, 5, level: 0)).to eq("Before it, none of the 5 with five years of prices or more had done better.")
-  end
+  describe "#arena_book_count" do
+    def count(part, *counts, level: 0) = CGI.unescapeHTML(helper.arena_book_count(part, *counts, level: level, only: "Ivy portfolio"))
 
-  it "counts in French", :aggregate_failures do
-    I18n.with_locale(:fr) do
-      expect(helper.arena_book_count("since", 0, 8, level: 0)).to include("aucune de ces 8 stratégies célèbres n'a fait mieux que le S&P 500.")
-      expect(helper.arena_book_count("since", 2, 8, level: 0)).to include("2 de ces 8 stratégies célèbres ont fait mieux")
+    it "counts none, some or all of them, then those about level, as the figures stand", :aggregate_failures do
+      expect(count("since", 0, 7))
+        .to eq("Since the book, letter or article that made each one known, none of these 7 famous strategies has done better than the S&P 500.")
+      expect(count("since", 2, 7, level: 1)).to include("2 of these 7 famous strategies have done better than the S&P 500, and 1 about as well.")
+      expect(count("since", 7, 7)).to include("all 7 of these famous strategies have done better")
+      expect(count("before", 1, 5, level: 3)).to eq("Before it, 1 of the 5 with five years of prices or more had done better, and 3 about as well.")
+      expect(count("before", 0, 5)).to eq("Before it, none of the 5 with five years of prices or more had done better.")
+      expect(count("before", 5, 5)).to eq("Before it, all 5 with five years of prices or more had done better.")
+    end
+
+    it "says it's too soon to tell with none measured" do
+      expect([count("since", 0, 0), count("before", 0, 0)])
+        .to eq(["It's too soon to tell how these famous strategies have done since the book, letter or article that made each one known: " \
+                "none has a year of prices since.", "Before it, none had five years of prices or more, too few to tell."])
+    end
+
+    it "names the only one measured, ahead, level or behind", :aggregate_failures do
+      expect(count("since", 1, 1)).to eq("Since the book, letter or article that made it known, Ivy portfolio, the only one of these famous " \
+                                         "strategies with a year of prices since, has done better than the S&P 500.")
+      expect(count("since", 0, 1, level: 1)).to end_with("has done about as well as the S&P 500.")
+      expect(count("since", 0, 1)).to end_with("hasn't done as well as the S&P 500.")
+      expect([count("before", 1, 1), count("before", 0, 1, level: 1), count("before", 0, 1)])
+        .to eq(["Before it, Ivy portfolio, the only one with five years of prices or more, had done better.",
+                "Before it, Ivy portfolio, the only one with five years of prices or more, had done about as well.",
+                "Before it, Ivy portfolio, the only one with five years of prices or more, hadn't done as well."])
+    end
+
+    it "counts in French, from none measured to all", :aggregate_failures do
+      I18n.with_locale(:fr) do
+        expect(count("since", 0, 0)).to start_with("Il est trop tôt pour dire comment ces stratégies célèbres ont fait")
+        expect(count("since", 0, 1)).to include("Ivy portfolio, la seule de ces stratégies célèbres à compter un an de cours depuis, a fait moins bien que le S&P 500.")
+        expect(count("since", 0, 7)).to include("aucune de ces 7 stratégies célèbres n'a fait mieux que le S&P 500.")
+        expect(count("since", 2, 7)).to include("2 de ces 7 stratégies célèbres ont fait mieux")
+        expect(count("since", 7, 7)).to include("chacune de ces 7 stratégies célèbres a fait mieux")
+        expect(count("before", 0, 0)).to eq("Avant, aucune n'avait au moins cinq ans de cours, trop peu pour le dire.")
+        expect(count("before", 0, 1, level: 1)).to eq("Avant, Ivy portfolio, la seule à compter au moins cinq ans de cours, avait fait à peu près aussi bien.")
+        expect(count("before", 1, 4)).to eq("Avant, 1 des 4 qui ont au moins cinq ans de cours avait fait mieux.")
+        expect(count("before", 4, 4)).to eq("Avant, les 4 qui ont au moins cinq ans de cours avaient toutes fait mieux.")
+      end
     end
   end
 
+  it "names the only strategy measured from the page's rows" do
+    page = instance_double(Arena::SinceTheBookPage, measured_since: [Arena::SinceTheBookPage::Row.new(book: Arena::Book.find("book_ninety_ten"), split: nil)],
+                                                    measured_before: [])
+    allow(page).to receive(:since_count).and_return(0)
+
+    expect(CGI.unescapeHTML(helper.arena_since_the_book_answer(page))).to include("Buffett's 90/10, the only one of these famous strategies")
+  end
+
   it "says only what happened since the texts while none has five years of prices before its own" do
-    page = instance_double(Arena::SinceTheBookPage, measured_since: [1, 2], measured_before: [])
+    rows = %w[ivy swensen].map { |id| Arena::SinceTheBookPage::Row.new(book: Arena::Book.find("book_#{id}"), split: nil) }
+    page = instance_double(Arena::SinceTheBookPage, measured_since: rows, measured_before: [])
     allow(page).to receive(:since_count).and_return(0)
 
     expect(helper.arena_since_the_book_answer(page))

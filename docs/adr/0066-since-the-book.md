@@ -23,15 +23,15 @@ whether the rule kept working once it was known, not only how it did since June 
   from the same series, so they multiply into the whole.
 - **Each strategy gets a test of its own**, stored like a classic's under the key `book_<id>`, from the first day all
   its funds have the prices its rule needs (a rotation then waits for the first of a month, as its own page does), to
-  the newest close. It pays **no trading costs**. Money waiting outside the market earns nothing, as in the site's
-  other tests, for the strategy and the mix alike; a fund of Treasury bills or short-term bonds held as part of a
+  the newest close. It pays **no trading costs**. The mix's cash earns nothing, as in the site's other tests; none of
+  the seven keeps money waiting outside the market, and a fund of Treasury bills or short-term bonds held as part of a
   portfolio (the permanent portfolio, the 90/10, the golden butterfly) earns what it earned. The page says both beside
   the table.
 - **Runs follow prices like the classics**: `ExampleBacktestsJob` queues a book's test when it is missing, older than
   the newest close, or should start on another day; `ExampleBacktestJob` runs it on the `backtests` lane behind members'
   tests, one at a time (a few seconds and under 300 MB each), then works out that test's split (`Book#renewed`), so that
   no visitor's request reads the series. `Book#first_day` is not kept on the object, since `Book.all` lives as long as the process.
-- **The page waits for every book's test**, so that its counts ("none of these 7…", "2 of the 5 with five years…") are
+- **The page waits for every book's test**, so that its counts ("none of these 7…", "2 of the 4 with five years…") are
   worked out from all of them and stay true as figures change. Each book's split is cached under its test's id and
   renewal time, so a renewal works out only its own.
 - **The last column is ADR 0062's plain mix of the S&P 500 and cash that fell as much**, over the part since the text,
@@ -47,9 +47,9 @@ whether the rule kept working once it was known, not only how it did since June 
 
 | Strategy | Text | Month | Checked |
 |---|---|---|---|
-| Permanent portfolio | Harry Browne, *Why the Best-Laid Investment Plans Usually Go Wrong* | 1987-11 | Review of October 1987 gives the four equal parts; the funds start in 2007, so the date moves no figure |
+| Permanent portfolio | Harry Browne, *Why the Best-Laid Investment Plans Usually Go Wrong* | 1987-11 | Published November 10, 1987; the Kirkus review says it divides money "about equally" among stocks, bonds, gold and cash. The funds start in 2007, so the date moves no figure |
 | Swensen's portfolio | *Unconventional Success* | 2005-08 | Publisher's page |
-| Ivy portfolio | Mebane Faber, "A Quantitative Approach to Tactical Asset Allocation" | 2006-07 | The working paper of July 2006 (SSRN 962461) gives the buy-and-hold mix of five equal parts, 10-year Treasuries as its bonds, rebalanced monthly; *The Ivy Portfolio* (2009) took it up. An earlier version may exist; the funds start in 2007, so any date before then moves no figure |
+| Ivy portfolio | Mebane Faber, "A Quantitative Approach to Tactical Asset Allocation" | 2006-05 | The headers of the paper's later versions (SSRN 962461) date its first one May 2006. The oldest version opened, of July 2006, gives the equal mix of five parts, with 10-year Treasuries as its bonds, as the benchmark of its timing rule; it rebalances that mix monthly and says yearly gives near identical results. *The Ivy Portfolio* (2009) took it up. The funds start in 2007, so any date before then moves no figure |
 | Buffett's 90/10 | Berkshire Hathaway's letter for 2013 | 2014-03 | The letter, posted March 1, 2014 |
 | All-weather portfolio | Tony Robbins, *Money: Master the Game* | 2014-11 | Publisher's catalogue; the book's simplified version of Ray Dalio's portfolio |
 | Dual momentum | Gary Antonacci, *Dual Momentum Investing* | 2014-11 | Publisher's page. Less sure: a blog post earlier in 2014 may give the rule. His paper of April 2012 gives a close rule (MSCI US against a foreign index that includes emerging markets, 12 months, Treasury bills as the hurdle and the refuge), not the site's bond refuge. Dated April 2012, it stays ahead before (about 11.0% against 5.8% a year) and behind since (9.1% against 13.9%) |
