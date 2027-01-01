@@ -8,11 +8,11 @@ RSpec.describe "Triple witching days" do
   before { travel_to(Time.utc(2026, 12, 22, 9)) }
 
   # The index gains 2% on +rise+, loses 1% on +fall+, and doubles its volume on both.
-  def seed_market(symbol, rise:, fall:, holidays: [])
+  def seed_market(symbol, rise:, fall:, holidays: [], later: {})
     close = 1000.0
     sessions = (Date.new(2026, 5, 1)..Date.new(2026, 12, 21)).select(&:on_weekday?) - holidays
     seed_asset_values(create(:index, symbol: symbol), sessions) do |date, _i|
-      close *= { rise => 1.02, fall => 0.99 }.fetch(date, 1)
+      close *= { rise => 1.02, fall => 0.99, **later }.fetch(date, 1)
       { close: close, volume: [rise, fall].include?(date) ? 200 : 100 }
     end
   end
@@ -42,6 +42,15 @@ RSpec.describe "Triple witching days" do
       expect(table_rows(0)).to eq(["2020s 3 days +0.33% 33% 0.00% 0% 2.0×", "Any session +0.01% 1% +0.03% 3% —"])
       expect(table_rows(2)).to eq(["2026", "Dec 18 0.00% — 1.0×", "Sep 18 −1.00% 0.00% 2.0×", "Jun 18 +2.00% 0.00% 2.0×"])
       expect(table_rows(3)).to eq(["2026", "Dec 18 +2.00% — 2.0×", "Sep 18 0.00% 0.00% 1.0×", "Jun 19 −1.00% 0.00% 2.0×"])
+    end
+
+    it "draws what followed each expiry day, once five sessions have passed", :aggregate_failures do
+      seed_market("^GSPC", rise: Date.new(2026, 6, 18), fall: Date.new(2026, 9, 18), later: { Date.new(2026, 9, 22) => 0.95 })
+      visit "/triple-witching-days"
+
+      chart = find("figure", text: "S&P 500 over the five sessions after each expiry day")
+      expect(JSON.parse(chart["data-chart-reading-points-value"]).map { |_, _, (text)| text })
+        .to eq(["Jun 18, 2026 · 0.00%", "Sep 18, 2026 · −5.00%"])
     end
 
     it "starts with Paris in French", :aggregate_failures do

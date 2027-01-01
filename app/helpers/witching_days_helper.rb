@@ -15,6 +15,14 @@ module WitchingDaysHelper
                               after: whole_percent(decade.after.rise_share))
   end
 
+  def witching_days_chart_words(market, chart)
+    days = chart.values.keys
+    { title: t("witching_days.list.chart.title", index: market.index_name),
+      label: t("witching_days.list.chart.label", index: market.index_name),
+      rows: days.map { [l(it.date, format: :session), article_percent(it.after, precision: 2)] },
+      short_names: first_of_each_year(days.map(&:date)) }
+  end
+
   def witching_dates(dates) = dates.map { |date| l(date, format: :day) }.to_sentence
 
   def witching_group_name(group)
