@@ -73,7 +73,7 @@ module ArenaExamplesHelper
     text, path = if form == :agent
                    [t("arena.starting_points.start"), new_arena_agent_path(template: point.key)]
                  else
-                   [t("arena.examples.offer.button"), new_arena_backtest_path(template: point.key)]
+                   [t("arena.examples.offer.button"), new_arena_backtest_path(template: point.key, anchor: "rules")]
                  end
     link_to words_on(point.name, text), path, class: "btn btn-outline btn-sm"
   end

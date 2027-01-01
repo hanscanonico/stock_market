@@ -1,6 +1,6 @@
 <%# locals: (idea:) %>
 <div class="choice-card-next">
-  <%= link_to t("homepage.tested_idea.own_rules"), new_arena_backtest_path(idea.form_params), class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
+  <%= link_to t("homepage.tested_idea.own_rules"), new_arena_backtest_path(idea.form_params.merge(anchor: "rules")), class: "btn btn-outline btn-sm", data: { turbo_frame: "_top" } %>
   <%= link_to t("homepage.tested_idea.every", count: Arena::RuleTemplate.all.size, asset: idea.asset.common_name),
               instrument_path(idea.symbol, anchor: "asset-strategy-tests-title"), data: { turbo_frame: "_top" } %>
 </div>

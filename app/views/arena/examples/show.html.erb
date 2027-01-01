@@ -38,7 +38,7 @@
       <h2><%= t("arena.examples.offer.heading") %></h2>
       <p class="text-muted m-0"><%= t("arena.examples.offer.body") %></p>
     </div>
-    <%= link_to t("arena.examples.offer.button"), new_arena_backtest_path(@page.form_params), class: "btn btn-primary" %>
+    <%= link_to t("arena.examples.offer.button"), new_arena_backtest_path(@page.form_params.merge(anchor: "rules")), class: "btn btn-primary" %>
   </section>
 
   <%= render "arena/backtests/alerts", alerts: result.alerts if result.alerts.any? %>

@@ -78,6 +78,17 @@ RSpec.describe "Alpha Arena on a phone", :js do
     expect(cut_off).to all(eq(0))
   end
 
+  it "opens the form at the rules to change", :aggregate_failures do
+    record_tests
+    emulate_width(390)
+    visit arena_example_path("golden-cross")
+    click_link "Change its rules"
+
+    expect(page).to have_css("h2#rules", text: "Your rules")
+    expect(page).to have_current_path(/#rules\z/, url: true)
+    expect(page.evaluate_script("document.querySelector('#rules').getBoundingClientRect().top")).to be_between(61, 120)
+  end
+
   # Under 16 pixels, an iPhone zooms in on the field that is tapped.
   it "writes the fields of the rules large enough for a phone" do
     emulate_width(390)

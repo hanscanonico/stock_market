@@ -113,7 +113,7 @@ RSpec.describe "Arena::TestedIdeas" do
                               "Month by month, Oct 21 to Dec 21, 2026", "It bought and sold 10 times, and 4 of those trades made money.")
       expect(text).not_to include("At the close of", "Email me")
       expect(response.parsed_body.css(".is-asset a").map { [it.text, it["aria-current"]] }).to eq([["Apple", nil], ["KO", "true"]])
-      expect(links).to eq("Change these rules" => new_arena_backtest_path(template: "golden_cross", config: { symbols: ["KO"] }),
+      expect(links).to eq("Change these rules" => new_arena_backtest_path(template: "golden_cross", config: { symbols: ["KO"] }, anchor: "rules"),
                           "All 11 strategies on KO" => instrument_path("KO", anchor: "asset-strategy-tests-title"))
     end
 

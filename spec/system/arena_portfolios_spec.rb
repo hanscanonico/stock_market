@@ -16,6 +16,7 @@ RSpec.describe "Alpha Arena — classic portfolios", :js do
     click_link "Permanent portfolio"
     expect(page).to have_css("h1", text: "The permanent portfolio, tested on real prices")
 
+    expect(find_link("Change this portfolio")[:href]).to end_with("#rules")
     click_link "Change this portfolio"
     expect(page).to have_field("Start date", with: "2007-06-01").and have_select("Rebalance", selected: "Every year")
     expect((1..4).map { |row| find_field("Percentage of asset #{row}").value }).to all(eq("25"))
