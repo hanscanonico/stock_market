@@ -58,7 +58,7 @@ module Arena
     # An assistant compares tests without a name too. Two that would say the same of themselves get their number.
     def names
       given = @tests.map do |test|
-        test.name || ApplicationController.helpers.arena_backtest_line(test) || test.strategy_label
+        test.name || (test.recipe ? ApplicationController.helpers.arena_recipe_label(test.recipe) : test.strategy_label)
       end
       given.each.with_index(1).map { |name, place| given.count(name) > 1 ? "#{name} (#{place})" : name }
     end

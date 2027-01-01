@@ -83,11 +83,21 @@ RSpec.describe ArenaRecipesHelper do
       rulebook = build(:arena_backtest, :own_rules).recipe
 
       expect(helper.arena_recipe_sentences(rulebook, in_rounds: true)).to eq(helper.arena_rulebook_sentences(rulebook))
-      expect(helper.arena_recipe_summary(rulebook)).to eq("Stocks. Buys when its 14-day RSI is below 30")
+      expect(helper.arena_recipe_label(rulebook)).to eq("Stocks. Buys when its 14-day RSI is below 30")
       expect(sentences).to eq(["Can trade: Everything (stocks, ETFs, indices, crypto, commodities)", "Buys when its 14-day RSI is below 30",
                                "Sells when that stops being true", "If more match than it can hold, takes those that did best over the past month"])
       expect(sentences(symbols: %w[KO]).last).to eq("Sells when that stops being true")
       expect(sentences(symbols: %w[KO MC.PA BTC-USD]).first).to eq("Can trade: Bitcoin, KO, and LVMH")
+    end
+
+    it "tell a test from another by all that was chosen, in one line", :aggregate_failures do
+      summary = ->(**rules) { helper.arena_recipe_summary(Arena::Rulebook.build({ symbols: %w[KO], buy: [oversold], **rules }.deep_stringify_keys)) }
+
+      expect(summary.call).to eq("KO. Buys when its 14-day RSI is below 30. Sells when that stops being true")
+      expect(summary.call(sell: [oversold.merge("comparator" => "is_above", "threshold" => 70)], stop_loss: 10))
+        .to eq("KO. Buys when its 14-day RSI is below 30. Sells when its 14-day RSI is above 70. Sells at the first close 10% or more below the price paid")
+      expect(summary.call(symbols: %w[KO SPY])).to end_with("Sells when that stops being true")
+      expect(summary.call(symbols: %w[KO SPY], rank_by: "weakest")).to end_with("takes those that did worst over the past month")
     end
 
     it "say at what loss and gain they sell, next to the default exit or in place of it", :aggregate_failures do

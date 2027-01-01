@@ -34,7 +34,7 @@ RSpec.describe "The charts of the answers through MCP" do
   it "draws a backtest as its page does, beside what the model reads", :aggregate_failures do
     chart = drawn("get_backtest", id: backtest.token)
 
-    expect(chart).to include("title" => "RSI under 30", "about" => "Stocks. Buys when its 14-day RSI is below 30", "note" => "A hypothetical backtest on real past prices.",
+    expect(chart).to include("title" => "RSI under 30", "about" => "Stocks. Buys when its 14-day RSI is below 30. Sells when its 14-day RSI is above 90", "note" => "A hypothetical backtest on real past prices.",
                              "days" => %w[2024-01-01 2024-07-01 2025-07-31], "stake" => 100_000, "log" => true, "locale" => "en",
                              "link" => { "label" => "Open on VantageLedger", "url" => "http://www.example.com/alpha-arena/backtests/#{backtest.token}" })
     expect(chart["format"]).to include("style" => "currency", "currency" => "USD", "maximumFractionDigits" => 0)
