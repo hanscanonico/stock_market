@@ -8,9 +8,10 @@ module SharePictures
     FACES = { serif: "Share Serif Medium", sans: "Share Sans", strong: "Share Sans SemiBold",
               mono: "Share Mono Medium" }.freeze
     PROBE = "Clôtures −69,4 %"
-    # [width, ink] of PROBE at 40 px. Any other face, DejaVu or ours, is 7% off on one of them at least.
-    EXPECTED = { serif: [301, 2255], sans: [326, 2484], strong: [333, 3274], mono: [382, 2970] }.freeze
-    MARGIN = 0.04 # libvips 8.14 to 8.18 and their Pango and FreeType: a pixel of width, a little antialiasing
+    # [width, ink] of PROBE at 40 px, between libvips 8.18 on macOS and 8.14.1 in the image: 1 px and 4% apart at most.
+    EXPECTED = { serif: [302, 2210], sans: [326, 2495], strong: [334, 3307], mono: [382, 2970] }.freeze
+    # Any other face, DejaVu or one of ours, passes one of them by 5% at least: docs/adr/0070-share-pictures.md.
+    MARGINS = [0.015, 0.05].freeze
 
     # Must run before fontconfig starts, which reads its file once per process.
     def self.load
@@ -31,7 +32,7 @@ module SharePictures
     def self.wrong
       FACES.keys.filter_map do |face|
         measured = measure(face)
-        off = measured.zip(EXPECTED.fetch(face)).any? { |got, want| (got - want).abs > want * MARGIN }
+        off = measured.zip(EXPECTED.fetch(face), MARGINS).any? { |got, want, margin| (got - want).abs > want * margin }
         "#{face}: #{measured.inspect}, not #{EXPECTED.fetch(face).inspect}" if off
       end
     end

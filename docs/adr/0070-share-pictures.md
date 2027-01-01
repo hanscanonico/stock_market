@@ -70,9 +70,12 @@ with names 1, 2, 3, 4 and 6 rewritten. `spec/services/share_pictures/draw_servic
   8.17.0). On macOS Pango's own lookup ignores fontconfig, so `PANGOCAIRO_BACKEND=fc`, which Linux uses anyway.
 - **Checked before an image replaces the running one**: the Dockerfile draws "Clôtures −69,4 %" at 40 px in each face
   and compares its width and ink with `SharePictures::Fonts::EXPECTED`, as the draw spec does in CI (Ubuntu's libvips
-  8.15). Any other face, DejaVu Sans, Serif, Mono or Bold, or one of ours in place of another, is at least 7% off on
-  one of the two; the margin is 4%, for a pixel of width and a little antialiasing between libvips, Pango and
-  FreeType versions, which leaves 3% between a real change and a false alarm. Without `fonts.conf`, all four fail.
+  8.15). Measured on 2027-01-01 with libvips 8.18 on macOS and 8.14.1 in the image built on GitHub: widths 1 px
+  apart at most, ink up to 4% (serif 2,255 against 2,164). `EXPECTED` is the middle of the two; the margins are 1.5%
+  of width and 5% of ink, which leaves both versions 1.2% of room at least. With either set of measures, any other
+  face is past a margin by 5% at least: DejaVu Sans for Share Sans by 5.2% of width, DejaVu Sans Mono for Share Mono
+  by 10% of ink, Share Sans for Share Serif by 7.4% of ink, Share Sans for Share Sans SemiBold by 19% of ink.
+  Without `fonts.conf`, all four fail.
 
 ## Consequences
 
@@ -80,5 +83,5 @@ with names 1, 2, 3, 4 and 6 rewritten. `spec/services/share_pictures/draw_servic
   page's `share_picture`. A change to the drawing raises `DRAWING`, which moves every address.
 - A stock's picture is drawn again after each close only if someone asks for it; until then its page names the new
   address and the first request draws it.
-- The Dockerfile's check is the first to draw on Debian's libvips 8.14: if its widths differ by more than 4%, the
-  build fails and the running image stays. Measure there, and set `EXPECTED` from it.
+- A newer libvips, Pango or FreeType in the image can move the ink: if the check fails, the running image stays;
+  measure again there and set `EXPECTED` to the middle of the old and new measures.
