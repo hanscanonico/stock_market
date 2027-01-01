@@ -1,5 +1,5 @@
 # The 100 largest US ETFs by assets, from stockanalysis.com/etf/ sorted by assets. Check the list
-# each January and July, and move the date with it.
+# every six months, and move the date with it.
 checked_on: 2026-12-23
 symbols:
   - VOO

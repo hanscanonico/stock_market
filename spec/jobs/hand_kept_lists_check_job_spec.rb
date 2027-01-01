@@ -22,14 +22,14 @@ RSpec.describe HandKeptListsCheckJob do
   end
 
   def alert(list, need, date, file)
-    [["#{list} needs #{need}", { date: date, file: "app/models/#{file}.rb" }]]
+    [["#{list} needs #{need}", { date: date, file: file }]]
   end
 
   it "stays quiet on 2027-01-01 with the lists as they are" do
     expect(alerts_on(Date.new(2027, 1, 1))).to be_empty
   end
 
-  { "FedMeetings" => "fed_meetings", "EcbMeetings" => "ecb_meetings" }.each do |bank, file|
+  { "FedMeetings" => "app/models/fed_meetings.rb", "EcbMeetings" => "app/models/ecb_meetings.rb" }.each do |bank, file|
     context "with #{bank}" do
       def decisions(days) = RateDecision.list({ 2030 => days }, before: 4.0)
 
@@ -56,8 +56,8 @@ RSpec.describe HandKeptListsCheckJob do
     end
   end
 
-  { "CentralBankers::FED" => "central_bankers", "CentralBankers::ECB" => "central_bankers",
-    "Presidencies::UNITED_STATES" => "presidencies", "Presidencies::FRANCE" => "presidencies" }.each do |list, file|
+  { "CentralBankers::FED" => "app/models/central_bankers.rb", "CentralBankers::ECB" => "app/models/central_bankers.rb",
+    "Presidencies::UNITED_STATES" => "app/models/presidencies.rb", "Presidencies::FRANCE" => "app/models/presidencies.rb" }.each do |list, file|
     it "asks #{list} for whoever takes office on the day the last term ends", :aggregate_failures do
       stub_const(list, Presidencies.list([["Someone", Date.new(2026, 5, 22)]], Date.new(2030, 5, 22)))
 
@@ -66,7 +66,7 @@ RSpec.describe HandKeptListsCheckJob do
     end
   end
 
-  { "NewYorkSession" => "new_york_session", "ParisSession" => "paris_session" }.each do |session, file|
+  { "NewYorkSession" => "app/models/new_york_session.rb", "ParisSession" => "app/models/paris_session.rb" }.each do |session, file|
     it "asks #{session} for the next calendar 30 days before the last day it knows", :aggregate_failures do
       stub_const("#{session}::LAST_KNOWN_DAY", Date.new(2030, 12, 31))
 
@@ -75,12 +75,42 @@ RSpec.describe HandKeptListsCheckJob do
     end
   end
 
+  {
+    "a check just before the review of March 2026" => %w[2026-03-22 2026-03-23 2026-03-24],
+    "a check on the day a review takes effect" => %w[2026-03-23 2026-06-22 2026-06-23],
+    "a check after the year's last review" => %w[2026-12-22 2027-03-22 2027-03-23]
+  }.each do |check, (checked, review, asked)|
+    it "asks for the CAC 40's members the day after the next review takes effect, from #{check}", :aggregate_failures do
+      stub_const("Cac40::CHECKED_ON", Date.iso8601(checked))
+
+      expect(alerts_on(Date.iso8601(review), "Cac40 ")).to be_empty
+      expect(alerts_on(Date.iso8601(asked), "Cac40 "))
+        .to eq(alert("Cac40", "its members after Euronext's review", review, "config/cac_40.yml"))
+    end
+  end
+
+  it "asks for the largest US funds six months after their last check", :aggregate_failures do
+    stub_const("LargestUsEtfs::CHECKED_ON", Date.new(2030, 1, 10))
+
+    expect(alerts_on(Date.new(2030, 7, 9), "LargestUsEtfs ")).to be_empty
+    expect(alerts_on(Date.new(2030, 7, 10), "LargestUsEtfs "))
+      .to eq(alert("LargestUsEtfs", "its funds checked again", "2030-01-10", "config/largest_us_etfs.yml"))
+  end
+
+  it "asks for the banks' next outlooks from December 15 of the year of the newest", :aggregate_failures do
+    allow(WallStreetTargets).to receive(:newest_outlook).and_return(WallStreetTargets::Outlook.new(year: 2030, targets: []))
+
+    expect(alerts_on(Date.new(2030, 12, 14), "WallStreetTargets ")).to be_empty
+    expect(alerts_on(Date.new(2030, 12, 15), "WallStreetTargets "))
+      .to eq(alert("WallStreetTargets", "the outlooks for the next year", "2030-12-15", "config/wall_street_forecasts.yml"))
+  end
+
   it "asks for the Super Bowl's winner and next game the day after the game", :aggregate_failures do
     stub_const("SuperBowlWinners::NEXT_GAME", Date.new(2030, 2, 10))
 
     expect(alerts_on(Date.new(2030, 2, 10), "SuperBowlWinners ")).to be_empty
     expect(alerts_on(Date.new(2030, 2, 11), "SuperBowlWinners "))
-      .to eq(alert("SuperBowlWinners", "the winner and the next game", "2030-02-10", "super_bowl_winners"))
+      .to eq(alert("SuperBowlWinners", "the winner and the next game", "2030-02-10", "app/models/super_bowl_winners.rb"))
   end
 
   it "runs every morning at 06:45 UTC" do
