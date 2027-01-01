@@ -22,13 +22,15 @@ module Milestones
     end
 
     # {year => where its January 1 stands}
-    def years
-      firsts = ((@days.begin.year + 1)..@days.end.year)
-      step = YEAR_STEPS.find { |size| firsts.count { (it % size).zero? } <= MOST_YEARS }
-      firsts.select { (it % step).zero? }.index_with { |year| place(Date.new(year)) }
-    end
+    def years = @years ||= named_years.index_with { |year| place(Date.new(year)) }
 
     private
+
+    def named_years
+      firsts = ((@days.begin.year + 1)..@days.end.year)
+      step = YEAR_STEPS.find { |size| firsts.count { (it % size).zero? } <= MOST_YEARS }
+      firsts.select { (it % step).zero? }
+    end
 
     def place(date) = ((date - @days.begin) * 100.0 / (@days.end - @days.begin)).round(1)
   end

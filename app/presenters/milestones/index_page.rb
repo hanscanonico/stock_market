@@ -15,7 +15,7 @@ module Milestones
         end.reverse
       end
 
-      def spans = (Spans.new(milestones, last_date: last_date) if milestones.many?)
+      def spans = (Spans.new(milestones, last_date: last_date) if milestones.map(&:reached_on).uniq.many?)
 
       # Above every close, that of the day before the price included: a coin's is stored ten hours late.
       def next_level(live)

@@ -42,6 +42,14 @@ RSpec.describe "Round-number milestones" do
                            ["--start: 50.0%; --size: 50.0%", "--start: 0.0%; --size: 0.0%"]])
     end
 
+    it "draws nothing for levels all reached on the same day" do
+      Asset.find_by(symbol: "^NDX").asset_values.find_by!(date: "2024-01-22").update!(close: 10_100)
+      visit "/market-milestones"
+
+      expect(tables.second.size).to eq(2)
+      expect(page).to have_css("figure", count: 2)
+    end
+
     it "never puts the next level 0.0% higher" do
       seed_asset_values(Asset.find_by(symbol: "^NDX"), [Date.new(2024, 2, 12)]) { { close: 9_998 } }
       visit "/market-milestones"
