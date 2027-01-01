@@ -34,7 +34,7 @@
     <% end %>
 
     <div class="arena-strategy-group">
-      <h2 class="mt-0 mb-4"><%= t("arena.backtests.new.yours.#{@form.kind}") %></h2>
+      <h2 class="mt-0 mb-4" id="rules"><%= t("arena.backtests.new.yours.#{@form.kind}") %></h2>
       <%= render "arena/agents/strategy_group", form: @form.strategy_fields, group: @form.strategy_group %>
 
       <div class="arena-form-part">
