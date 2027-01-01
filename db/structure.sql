@@ -1164,6 +1164,85 @@ ALTER SEQUENCE public.consumer_prices_id_seq OWNED BY public.consumer_prices.id;
 
 
 --
+-- Name: contest_players; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.contest_players (
+    id bigint NOT NULL,
+    contest_id bigint NOT NULL,
+    nickname character varying NOT NULL,
+    asset_ids bigint[] NOT NULL,
+    link_secret character varying NOT NULL,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT contest_players_five_picks CHECK ((cardinality(asset_ids) = 5)),
+    CONSTRAINT contest_players_nickname_length CHECK ((char_length((nickname)::text) <= 20))
+);
+
+
+--
+-- Name: contest_players_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.contest_players_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: contest_players_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.contest_players_id_seq OWNED BY public.contest_players.id;
+
+
+--
+-- Name: contests; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.contests (
+    id bigint NOT NULL,
+    name character varying NOT NULL,
+    months integer NOT NULL,
+    starts_on date NOT NULL,
+    ends_on date NOT NULL,
+    locale character varying DEFAULT 'en'::character varying NOT NULL,
+    join_secret character varying NOT NULL,
+    organiser_secret character varying NOT NULL,
+    monkey_asset_ids bigint[],
+    claude_asset_ids bigint[],
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL,
+    CONSTRAINT contests_dates_check CHECK ((ends_on > starts_on)),
+    CONSTRAINT contests_locale_check CHECK (((locale)::text = ANY ((ARRAY['en'::character varying, 'fr'::character varying])::text[]))),
+    CONSTRAINT contests_months_check CHECK ((months = ANY (ARRAY[1, 3, 12]))),
+    CONSTRAINT contests_name_length CHECK ((char_length((name)::text) <= 40))
+);
+
+
+--
+-- Name: contests_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.contests_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: contests_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.contests_id_seq OWNED BY public.contests.id;
+
+
+--
 -- Name: cross_email_mailboxes; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2530,6 +2609,20 @@ ALTER TABLE ONLY public.consumer_prices ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: contest_players id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contest_players ALTER COLUMN id SET DEFAULT nextval('public.contest_players_id_seq'::regclass);
+
+
+--
+-- Name: contests id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contests ALTER COLUMN id SET DEFAULT nextval('public.contests_id_seq'::regclass);
+
+
+--
 -- Name: cross_email_mailboxes id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -2991,6 +3084,22 @@ ALTER TABLE ONLY public.consent_tallies
 
 ALTER TABLE ONLY public.consumer_prices
     ADD CONSTRAINT consumer_prices_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: contest_players contest_players_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contest_players
+    ADD CONSTRAINT contest_players_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: contests contests_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contests
+    ADD CONSTRAINT contests_pkey PRIMARY KEY (id);
 
 
 --
@@ -3643,6 +3752,41 @@ CREATE UNIQUE INDEX index_consumer_prices_on_series_id_and_month ON public.consu
 
 
 --
+-- Name: index_contest_players_on_link_secret; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_contest_players_on_link_secret ON public.contest_players USING btree (link_secret);
+
+
+--
+-- Name: index_contest_players_on_nickname; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_contest_players_on_nickname ON public.contest_players USING btree (contest_id, lower((nickname)::text));
+
+
+--
+-- Name: index_contests_on_ends_on; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_contests_on_ends_on ON public.contests USING btree (ends_on);
+
+
+--
+-- Name: index_contests_on_join_secret; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_contests_on_join_secret ON public.contests USING btree (join_secret);
+
+
+--
+-- Name: index_contests_on_organiser_secret; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_contests_on_organiser_secret ON public.contests USING btree (organiser_secret);
+
+
+--
 -- Name: index_cross_email_mailboxes_on_created_at; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -4277,6 +4421,14 @@ ALTER TABLE ONLY public.arena_backtests
 
 
 --
+-- Name: contest_players fk_rails_a73346120a; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contest_players
+    ADD CONSTRAINT fk_rails_a73346120a FOREIGN KEY (contest_id) REFERENCES public.contests(id) ON DELETE CASCADE;
+
+
+--
 -- Name: oauth_access_grants fk_rails_b4b53e07b8; Type: FK CONSTRAINT; Schema: public; Owner: -
 --
 
@@ -4387,6 +4539,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101150179'),
 ('20270101090183'),
 ('20270101080183'),
 ('20270101070148'),

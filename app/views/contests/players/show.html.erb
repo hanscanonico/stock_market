@@ -1,0 +1,35 @@
+<% set_seo(title: t("contests.board.seo_title"), description: t("contests.seo.description"), noindex: true, share_card: "contest") %>
+<div class="container container-narrow mt-6">
+  <%= render "contests/head", page: @page %>
+  <p class="form-notice form-notice-warning mt-4"><%= t("contests.player.keep_link") %></p>
+  <%= render "contests/link", url: contest_player_url(token: params[:token]), id: "contest_player_link", label: t("contests.player.own_link"), button: t("contests.organiser.copy_own") %>
+
+  <% if @page.locked? %>
+    <h2 class="mt-6"><%= t("contests.player.as", nickname: @player.nickname_was) %></h2>
+    <ul class="mt-2">
+      <% picks(saved: true).each do |asset| %><li><%= contest_asset_name(asset) %></li><% end %>
+    </ul>
+  <% else %>
+    <p class="contest-lock"><%= t("contests.player.change_until", time: contest_lock_time(@page.contest)) %></p>
+    <h2 class="mt-6"><%= t("contests.player.as", nickname: @player.nickname_was) %></h2>
+    <%= form_with_errors(model: @player, url: contest_player_path(token: params[:token]), method: :patch) do |f| %>
+      <%= render "contests/picks_fields", form: f, player: @player, picked: picks %>
+      <div class="form-actions">
+        <%= f.submit t("contests.player.save"), class: "btn btn-primary" %>
+        <%= f.submit t("contests.join.pick_for_me"), name: "pick_for_me", class: "btn btn-outline", formnovalidate: true %>
+      </div>
+    <% end %>
+  <% end %>
+
+  <%= render "contests/players", page: @page %>
+
+  <p class="mt-6"><%= link_to t(@page.locked? ? "contests.player.see_ranking" : "contests.player.see_players"), contest_board_path(token: @player.contest.join_token) %></p>
+
+  <h2 class="mt-6"><%= t("contests.player.leave_title") %></h2>
+  <p class="mt-2"><%= t("contests.player.leave_text") %></p>
+  <details class="contest-confirm mt-2">
+    <summary><%= t("contests.player.leave") %></summary>
+    <p class="mt-2"><%= t("contests.player.leave_confirm") %></p>
+    <%= button_to t("contests.player.leave_for_good"), contest_player_path(token: params[:token]), method: :delete, class: "btn btn-outline btn-danger", form_class: "mt-2" %>
+  </details>
+</div>

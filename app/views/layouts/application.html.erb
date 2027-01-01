@@ -10,11 +10,15 @@
       <meta name="description" content="<%= t("seo.default_description") %>">
     <% end %>
     <%= csrf_meta_tags %>
-    <% if SentrySettings.browser_dsn %>
+    <% if private_link? %>
+      <%# The origin alone, which a form's post needs for the CSRF check; a visit to it always loads the page anew. %>
+      <meta name="referrer" content="strict-origin">
+      <meta name="turbo-visit-control" content="reload">
+    <% elsif SentrySettings.browser_dsn %>
       <meta name="sentry-dsn" content="<%= SentrySettings.browser_dsn %>">
       <meta name="sentry-release" content="<%= SentrySettings.release %>">
     <% end %>
-    <% if PosthogSettings.key %>
+    <% if PosthogSettings.key && !private_link? %>
       <meta name="posthog-key" content="<%= PosthogSettings.key %>">
       <meta name="posthog-host" content="<%= PosthogSettings.host %>">
       <% if user_signed_in? %>
@@ -35,7 +39,7 @@
     <%= stylesheet_link_tag site_stylesheet, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
   </head>
-  <body class="site-body" lang="<%= I18n.locale %>" data-controller="cookie-consent price-change" data-action="turbo:before-morph-element->price-change#tint storage@window->cookie-consent#catchUp pageshow@window->cookie-consent#catchUp">
+  <body class="site-body" lang="<%= I18n.locale %>" <%= "data-turbo=false" if private_link? %> data-controller="cookie-consent price-change" data-action="turbo:before-morph-element->price-change#tint storage@window->cookie-consent#catchUp pageshow@window->cookie-consent#catchUp">
     <p class="visually-hidden" role="status" id="announcements"></p>
     <%= link_to t("nav.skip"), "#main", class: "skip-link btn btn-primary", data: { turbo: false } %>
     <%= render "shared/language_bar" if language_bar? %>

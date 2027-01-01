@@ -19,6 +19,7 @@ module Arena
       WinnersAndLosersJob.perform_later
       MonkeysJob.perform_later
       LettersJob.perform_later
+      Contests::LineupJob.perform_later
       TradeEmailsJob.perform_later
     end
 

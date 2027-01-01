@@ -1,0 +1,6 @@
+<% set_seo(title: t("contests.board.seo_title"), description: t("contests.seo.description"), noindex: true, share_card: "contest") %>
+<div class="container container-narrow mt-6">
+  <h1><%= t("contests.gone.title") %></h1>
+  <p class="page-lead"><%= t("contests.gone.text", days: Contest::KEPT_AFTER_END.in_days.to_i) %></p>
+  <p class="mt-4"><%= link_to t("contests.new.start_own"), new_contest_path, class: "btn btn-primary" %></p>
+</div>

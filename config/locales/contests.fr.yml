@@ -1,0 +1,187 @@
+fr:
+  date:
+    formats:
+      contest_day: "%A %-d %B %Y"
+  time:
+    formats:
+      contest_time: "%-H h %M"
+  activerecord:
+    attributes:
+      contest:
+        name: "Nom du concours"
+        starts_on: "Premier jour"
+      contest_player:
+        nickname: "Votre pseudo"
+        asset_ids: "Vos choix"
+    errors:
+      models:
+        contest:
+          attributes:
+            name:
+              link: "ne peut pas contenir de lien"
+            starts_on:
+              inclusion: "doit être l'une des séances proposées"
+        contest_player:
+          attributes:
+            nickname:
+              link: "ne peut pas contenir de lien"
+              taken: "est déjà pris dans ce concours"
+            asset_ids:
+              count: "doivent être %{count} actions ou fonds américains différents"
+              inclusion: "doivent être des actions ou des fonds américains dont nous avons le cours"
+            base:
+              locked: "Les choix ont été fermés à l'ouverture de New York, le %{date}."
+              full: "Ce concours a déjà ses %{count} joueurs."
+  seo:
+    share_cards:
+      contest: "Un concours de Bourse entre amis : cinq actions chacun, face au S&P 500, à un singe et à Claude."
+  contests:
+    nav: "Un concours de Bourse entre amis"
+    with_friends: "Jouer entre amis"
+    seo:
+      title: "Un concours de Bourse entre amis, avec un seul lien"
+      description: "Lancez un concours de Bourse et envoyez un seul lien : chacun choisit cinq actions américaines, sans compte. Un classement jusqu'au bout, face au S&P 500, à un singe et à Claude. Gratuit."
+    lengths:
+      month: "Un mois"
+      three_months: "Trois mois"
+      year: "Un an"
+    lines:
+      sp500: "S&P 500"
+      monkey: "Le singe"
+      claude: "%{model}"
+    dates: "%{length}, de la clôture du %{first} à celle du %{last}."
+    lock_time: "le %{day} à %{new_york}, heure de New York (%{paris} à Paris)"
+    new:
+      title: "Un concours de Bourse entre amis"
+      intro: "Donnez-lui un nom et envoyez un seul lien à vos amis, à votre famille ou à vos collègues. Chacun choisit cinq actions ou fonds américains sous un pseudo, sans créer de compte. Les choix restent cachés jusqu'au premier jour, puis tout le monde est classé jusqu'au bout, face au S&P 500, à un singe et à Claude."
+      name_placeholder: "Le déjeuner du dimanche"
+      name_hint: "Jusqu'à %{count} caractères, visibles des joueurs. Pas de lien."
+      length: "Durée"
+      starts_on_hint: "Les choix se ferment à l'ouverture de New York ce jour-là, à 9 h 30 là-bas."
+      submit: "Lancer le concours"
+      start_own: "Lancer votre propre concours"
+    rules:
+      title: "Les règles"
+      picks: "Chaque joueur choisit cinq actions ou fonds américains et un pseudo : ni compte, ni e-mail."
+      lock: "Les choix se ferment à l'ouverture de New York le premier jour, pour que personne ne choisisse avec les nouvelles du jour en main. D'ici là, chacun peut changer les siens grâce à son propre lien."
+      equal: "Chaque ligne est achetée à parts égales à la clôture du premier jour, dividendes compris et sans frais, puis gardée jusqu'à la clôture du dernier jour."
+      hidden: "Personne ne voit les choix des autres avant le départ, pas même l'organisateur."
+      nickname: "Jusqu'à %{most} joueurs. L'organisateur peut renommer ou retirer un joueur, et un joueur peut partir."
+      prize: "Aucun prix, aucune mise. Les chiffres tirés des clôtures passées sont des informations, pas des conseils d'investissement."
+      claude: "%{model} joue avec les actions et fonds américains que son agent d'un mois de l'Alpha Arena détient à la clôture du premier jour, à parts égales, quel qu'en soit le nombre. Il laisse de côté tout le reste, et s'il n'en détient aucun, il ne joue pas ce concours."
+      late: "Une action qui n'est plus cotée compte à sa dernière clôture ; une action dont la clôture arrive en retard, à celle d'avant."
+      takeover: "Une société rachetée en numéraire compte au prix de l'offre à partir du jour où le rachat se conclut. Une division d'actions ne change rien, et une action qui change de symbole reste en jeu."
+    house:
+      title: "Trois lignes jouent toujours"
+      sp500: "Le S&P 500, à travers SPY, le fonds qui le suit, avec ses dividendes comme les choix des joueurs."
+      monkey: "Un singe : cinq actions américaines tirées au hasard parmi celles cotées le premier jour, toujours les cinq mêmes pour un même concours."
+      claude_html: "%{model}, avec ce que détient son %{agent} à la clôture du premier jour, puis laissé tel quel comme les autres."
+      agent: "agent d'un mois de l'Alpha Arena"
+      waiting:
+        monkey: "Le singe tire ses cinq actions le matin qui suit la clôture du premier jour."
+        claude: "%{model} prend sa place le matin qui suit la clôture du premier jour, une fois l'Alpha Arena passée."
+      sitting_out:
+        monkey: "Le singe n'avait pas assez d'actions où piocher le premier jour : il ne joue pas ce concours."
+        claude: "L'agent d'un mois de %{model} ne détenait aucune action ni aucun fonds américain à la clôture du premier jour : il ne joue pas ce concours."
+    luck:
+      title: "Il faut bien que quelqu'un gagne"
+      intro: "Sur un an, cinq actions américaines tirées au hasard ont battu le S&P 500 dans %{alone} des périodes depuis %{since}. À huit joueurs qui tirent au hasard, au moins un le bat dans %{eight} d'entre elles. Quelqu'un finira devant l'indice : la chance y suffit."
+      how: "Calculé sur les clôtures de fin de mois des actions américaines que suit ce site, dividendes compris, face à SPY, sur chaque période d'un mois, de trois mois et d'un an commençant à une fin de mois depuis décembre 2015. Les sociétés disparues depuis manquent, ce qui flatte un peu les tirages."
+      alone: "Avec cinq actions tirées au hasard, vous auriez battu le S&P 500 sur %{length} dans %{share} des périodes depuis %{since} : un seul résultat dit peu de chose du talent."
+      someone: "Il fallait bien que quelqu'un soit devant le S&P 500 : à %{count} joueurs tirant chacun cinq actions au hasard, au moins l'un de vous l'aurait battu sur %{length} dans %{share} des périodes depuis %{since}."
+      nobody: "Personne n'est devant le S&P 500. À %{count} joueurs tirant chacun cinq actions au hasard, c'est ce qui serait arrivé sur %{length} dans %{share} des périodes depuis %{since}."
+      almost_all: "presque toutes"
+      lengths:
+        month: "un mois"
+        three_months: "trois mois"
+        year: "un an"
+    private:
+      title: "Qui voit quoi"
+      links: "Qui a le lien du concours le voit, et personne d'autre. Chaque joueur reçoit aussi un lien à lui, pour changer ses choix ou partir, et l'organisateur un lien pour gérer le concours : ces deux-là sont à garder pour soi."
+      search: "Les pages des concours restent hors des moteurs de recherche et de nos statistiques de visite."
+      deleted: "Tout est effacé %{days} jours après le dernier jour."
+      policy_html: "Notre %{policy} dit ce que nous gardons et pour combien de temps."
+      policy: "politique de confidentialité"
+    board:
+      seo_title: "Un concours de Bourse entre amis"
+      eyebrow: "Concours de Bourse"
+      hidden_until: "Les choix restent cachés jusqu'à l'ouverture de New York, %{time}. Ils sont alors figés, et chacun voit ceux de tous."
+      players: "Joueurs (%{count})"
+      nobody_yet: "Personne ne s'est encore inscrit."
+      lineup: "Les choix de chacun"
+      nobody_played: "Personne ne s'est inscrit avant l'ouverture de New York le %{date} : il n'y a pas de classement à suivre."
+      again: "Rejouer"
+      again_hint: "Un nouveau concours du même nom et de la même durée, à partir de la séance suivante, avec de nouveaux liens."
+      started: "Les choix ont été fermés à l'ouverture de New York le %{date}. Le classement part de la clôture de ce jour-là, le lendemain matin."
+      private: "Seuls ceux qui ont le lien voient cette page. Tout est effacé %{days} jours après le dernier jour."
+    join:
+      title: "S'inscrire"
+      nickname_hint: "Jusqu'à %{count} caractères, visibles des autres. Pas de lien."
+      picks: "Vos cinq actions ou fonds"
+      picks_hint: "%{count} actions ou fonds américains : tapez un nom ou un symbole."
+      submit: "M'inscrire avec ces cinq-là"
+      pick_for_me: "Choisir pour moi"
+      no_account: "Ni compte, ni e-mail : vous recevez un lien à vous, pour changer vos choix jusqu'au départ."
+      full: "Ce concours a ses %{count} joueurs : personne d'autre ne peut s'inscrire."
+    ranking:
+      title: "Le classement"
+      final: "Le classement final"
+      as_of: "À la clôture du %{date}, dividendes compris."
+      place: "Place"
+      player: "Joueur"
+      change: "Variation"
+      change_note: "depuis la clôture du premier jour"
+      paid: "rachetée en numéraire : comptée au prix de l'offre"
+      stopped: "plus cotée : comptée à sa dernière clôture, le %{date}"
+      late: "comptée à sa clôture du %{date}, la plus récente que nous ayons"
+      no_price: "pas encore de cours"
+      waiting: "en attente d'un cours"
+      chart: "Jour après jour"
+      chart_hint: "Les %{count} meilleurs joueurs et les trois lignes qui jouent toujours sont tracés. Choisissez un nom dans la légende pour tracer une ligne ou la cacher."
+      chart_label: "La variation de chaque ligne depuis la clôture du premier jour, en %"
+    player:
+      changed: "Vos choix sont enregistrés."
+      left: "Vous avez quitté le concours."
+      keep_link: "Ce lien est le vôtre : qui l'a peut changer vos choix ou vous retirer. Gardez-le pour vous, et gardez-le tout court : sans lui, seul l'organisateur peut vous retirer pour que vous vous inscriviez à nouveau."
+      own_link: "Votre lien à vous"
+      as: "Vous jouez sous le nom de %{nickname}"
+      change_until: "Vous pouvez changer votre pseudo et vos choix jusqu'à l'ouverture de New York, %{time}."
+      save: "Enregistrer"
+      see_ranking: "Voir le classement"
+      see_players: "Voir qui s'est inscrit"
+      leave_title: "Quitter le concours"
+      leave_text: "Votre pseudo et vos choix sont effacés aussitôt."
+      leave: "Quitter ce concours"
+      leave_confirm: "Impossible de revenir en arrière."
+      leave_for_good: "Quitter pour de bon"
+    organiser:
+      renamed: "Le nom est changé."
+      deleted: "Le concours est effacé."
+      new_link: "Voici votre nouveau lien : le précédent n'ouvre plus rien."
+      player_renamed: "Le pseudo est changé."
+      removed: "Le joueur est retiré."
+      send_title: "Envoyez ce lien à vos amis"
+      send_text: "Ils s'inscrivent avec lui jusqu'à l'ouverture de New York, %{time}. Ensuite, il montre le classement."
+      join_link: "Lien pour s'inscrire"
+      open_join: "L'ouvrir pour vous inscrire vous-même"
+      keep_title: "Gardez celui-ci pour vous"
+      keep_text: "Il ouvre cette page, où vous pouvez renommer le concours, renommer ou retirer un joueur, ou tout effacer. Qui l'a peut en faire autant."
+      organiser_link: "Votre lien d'organisateur"
+      new_link_button: "Créer un nouveau lien d'organisateur"
+      new_link_confirm: "Le lien que vous avez cesse de marcher. C'est utile s'il est parti aux mauvaises personnes."
+      nickname_of: "Pseudo de %{nickname}"
+      rename: "Renommer"
+      remove: "Retirer"
+      remove_label: "Retirer %{nickname}"
+      remove_confirm: "Son pseudo et ses choix sont effacés aussitôt. Avant le départ, il peut s'inscrire à nouveau."
+      name_title: "Le nom du concours"
+      delete_title: "Effacer le concours"
+      delete_text: "Le concours, ses joueurs et leurs choix sont effacés aussitôt, et ses liens n'ouvrent plus rien."
+      delete: "Effacer le concours"
+      delete_confirm: "Impossible de revenir en arrière."
+      delete_for_good: "Effacer pour de bon"
+      copy: "Copier ou envoyer"
+      copy_own: "Copier votre lien"
+    gone:
+      title: "Ce lien n'ouvre rien"
+      text: "Son concours a peut-être été effacé par son organisateur, ou s'est terminé il y a plus de %{days} jours. Un lien coupé par une messagerie n'ouvre rien non plus : redemandez-le."

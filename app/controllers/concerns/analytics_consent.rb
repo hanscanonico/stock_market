@@ -15,6 +15,9 @@ module AnalyticsConsent
 
   private
 
+  # For an event raised by a visitor without an account.
+  def analytics_accepted? = cookies[COOKIE] == ACCEPTED
+
   def mirror_signed_in_user_analytics_consent
     return unless user_signed_in?
 

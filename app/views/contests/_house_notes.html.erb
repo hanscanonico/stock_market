@@ -1,0 +1,7 @@
+<%# locals: (page:) %>
+<% page.waiting_house.each do |kind| %>
+  <p class="text-muted text-sm mt-2"><%= t("contests.house.waiting.#{kind}", model: Arena::StrategyRegistry.label_for(Contests::Lineup::CLAUDE)) %></p>
+<% end %>
+<% page.sitting_out.each do |kind| %>
+  <p class="text-muted text-sm mt-2"><%= t("contests.house.sitting_out.#{kind}", model: Arena::StrategyRegistry.label_for(Contests::Lineup::CLAUDE)) %></p>
+<% end %>

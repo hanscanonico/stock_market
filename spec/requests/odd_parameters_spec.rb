@@ -67,12 +67,16 @@ RSpec.describe "Odd parameters" do
   end
 
   let(:member) { create(:user, :pro, role: :admin) }
+  let(:contest_player) { create(:contest_player) }
   let(:records) do
     apple = Asset.find_by!(symbol: "AAPL")
     { ["indicator_alerts", :id] => create(:indicator_alert, user: member, asset: apple).id,
       ["price_alerts", :id] => create(:price_alert, user: member, asset: apple).id,
       ["arena/backtests", :token] => create(:arena_backtest, user: member).token,
-      ["my_letters", :query] => "token=#{create(:letter).token}" }
+      ["my_letters", :query] => "token=#{create(:letter).token}",
+      ["contests/boards", :query] => "token=#{contest_player.contest.join_token}",
+      ["contests/organisers", :query] => "token=#{contest_player.contest.organiser_token}",
+      ["contests/players", :query] => "token=#{contest_player.token}" }
   end
 
   before do

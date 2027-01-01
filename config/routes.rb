@@ -207,6 +207,9 @@ Rails.application.routes.draw do
     resources :letters, path: "letter-to-yourself", only: %i[new create], path_names: { new: "" } do
       get :sent, on: :collection
     end
+    resources :contests, path: "stock-picking-contest", only: %i[new create], path_names: { new: "" } do
+      get :stocks, on: :collection, format: :json
+    end
     resources :overnight_returns, path: "overnight-returns", only: :index
     resources :month_turns, path: "turn-of-the-month", only: :index
     resources :famous_patterns, path: "do-patterns-last", only: :index
@@ -338,6 +341,17 @@ Rails.application.routes.draw do
   end
   resource :my_letter, path: "my-letter", only: %i[show update destroy] do
     post :confirm
+  end
+  # Each page takes the token of its link as a parameter (docs/adr/0069-contests-between-friends.md).
+  scope "contest", module: "contests", as: "contest" do
+    get "", to: "boards#show", as: :board
+    post "join", to: "entries#create", as: :entries
+    post "again", to: "replays#create", as: :replay
+    resource :player, path: "me", only: %i[show update destroy]
+    resource :organiser, only: %i[show update destroy] do
+      post :new_link, path: "new-link"
+      resources :players, only: %i[update destroy], controller: "organised_players"
+    end
   end
 
   post "stripe/webhooks", to: "stripe_webhooks#create", as: :stripe_webhooks

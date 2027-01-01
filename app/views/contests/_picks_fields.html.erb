@@ -1,0 +1,13 @@
+<%# locals: (form:, player:, picked:) %>
+<div class="form-group">
+  <%= form.label :nickname, class: "form-label" %>
+  <%= form.text_field :nickname, required: true, maxlength: ContestPlayer::NICKNAME_LENGTH, autocomplete: "nickname", class: "form-input",
+                                 aria: { describedby: "contest_player_nickname_hint" } %>
+  <p class="form-hint" id="contest_player_nickname_hint"><%= t("contests.join.nickname_hint", count: ContestPlayer::NICKNAME_LENGTH) %></p>
+</div>
+<div class="form-group">
+  <%= render "arena/symbols_picker", id: "contest_player_asset_ids", label: t("contests.join.picks"),
+                                     hint: t("contests.join.picks_hint", count: ContestPlayer::PICKS),
+                                     assets: picked, chosen: player.asset_ids, name: "contest_player[asset_ids]", value: :id,
+                                     options_url: stocks_contests_path(format: :json), max_items: ContestPlayer::PICKS, required: true %>
+</div>

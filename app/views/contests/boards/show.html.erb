@@ -1,0 +1,40 @@
+<% set_seo(title: t("contests.board.seo_title"), description: t("contests.seo.description"), noindex: true, share_card: "contest") %>
+<div class="container container-narrow mt-6">
+  <%= render "contests/head", page: @page %>
+
+  <% if !@page.locked? %>
+    <p class="contest-lock"><%= t("contests.board.hidden_until", time: contest_lock_time(@page.contest)) %></p>
+    <% if @page.full? %>
+      <p class="form-notice form-notice-warning mt-4" role="alert"><%= t("contests.join.full", count: Contest::MAX_PLAYERS) %></p>
+    <% else %>
+      <h2 class="mt-6"><%= t("contests.join.title") %></h2>
+      <%= form_with_errors(model: @player, url: contest_entries_path(token: params[:token])) do |f| %>
+        <%= hidden_field_tag SignupBotTrap::STAMP_PARAM, SignupBotTrap.stamp %>
+        <div class="auth-honeypot" aria-hidden="true">
+          <%= label_tag SignupBotTrap::HONEYPOT_PARAM, "Website" %>
+          <%= text_field_tag SignupBotTrap::HONEYPOT_PARAM, nil, tabindex: -1, autocomplete: "off" %>
+        </div>
+        <%= render "contests/picks_fields", form: f, player: @player, picked: picks %>
+        <div class="form-actions">
+          <%= f.submit t("contests.join.submit"), class: "btn btn-primary" %>
+          <%= f.submit t("contests.join.pick_for_me"), name: "pick_for_me", class: "btn btn-outline", formnovalidate: true %>
+        </div>
+        <p class="form-hint"><%= t("contests.join.no_account") %></p>
+      <% end %>
+    <% end %>
+    <%= render "contests/players", page: @page %>
+  <% elsif @page.players.none? %>
+    <p class="contest-lock"><%= t("contests.board.nobody_played", date: race_date(@page.starts_on)) %></p>
+    <%= render "contests/again" %>
+  <% elsif @page.begun? %>
+    <%= render "contests/ranking", page: @page %>
+    <% if @page.finished? %>
+      <%= render "contests/again" %>
+    <% end %>
+  <% else %>
+    <p class="contest-lock"><%= t("contests.board.started", date: race_date(@page.starts_on)) %></p>
+    <%= render "contests/lineup", page: @page %>
+  <% end %>
+
+  <%= render "contests/reading" %>
+</div>

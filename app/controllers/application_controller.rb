@@ -20,6 +20,8 @@ class ApplicationController < ActionController::Base
   default_form_builder ApplicationFormBuilder
   helper_method :visit_locale
 
+  helper_method :private_link?
+
   rescue_from Pagy::RangeError, with: :redirect_to_first_page
 
   prepend_before_action :refuse_null_bytes
@@ -37,6 +39,9 @@ class ApplicationController < ActionController::Base
   end
 
   private
+
+  # A page whose address stands for an account: no analytics, and no address given to the pages it links to.
+  def private_link? = false
 
   # What Apple Messages, Teams or Google fetch a page with, to show its title or icon, claims to be an old browser.
   def page_preview?

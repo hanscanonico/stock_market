@@ -89,6 +89,21 @@ module Rack
       req.network if req.posts_to?("/letter-to-yourself")
     end
 
+    # Each one is kept until 90 days after its end (ADR 0069).
+    throttle("contests/ip", limit: 5, period: 1.hour) do |req|
+      req.network if req.posts_to?("/stock-picking-contest") || req.posts_to?("/contest/again")
+    end
+
+    # A family on one connection joins from it, each on their own phone.
+    throttle("contest_joins/ip", limit: 30, period: 1.hour) do |req|
+      req.network if req.posts_to?("/contest/join")
+    end
+
+    # The forms' PATCH and DELETE arrive as such: Rack::MethodOverride runs first.
+    throttle("contest_changes/ip", limit: 60, period: 1.hour) do |req|
+      req.network if !req.get? && !req.head? && req.page_path.start_with?("/contest/") && !req.page_path.end_with?("/join", "/again")
+    end
+
     self.throttled_responder = lambda do |request|
       period, now = request.env["rack.attack.match_data"].values_at(:period, :epoch_time)
       request.env[ErrorPages::WAIT] = period - (now % period)

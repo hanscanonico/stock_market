@@ -84,3 +84,7 @@ Consent, however, lived only in the browser's `localStorage`, which the server c
 - **A ninth event, `pro_trial_started` (STO-120)**, fires once per account when a member starts the free Pro
   trial. It is not a subscription and never counts as `subscription_started`; its `plan` property still reads
   `free`.
+- **A tenth and an eleventh, `contest_started` and `contest_joined` (ADR 0069)**, are the first of a visitor without
+  an account. They are sent only if the browser accepted analytics (the consent cookie), under a random id and with
+  `$process_person_profile` false, so PostHog makes no person of them. They carry the length and the number of
+  players, never a name or a link.

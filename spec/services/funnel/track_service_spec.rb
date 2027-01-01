@@ -42,6 +42,22 @@ RSpec.describe Funnel::TrackService do
     end
   end
 
+  context "with a visitor without an account" do
+    it "counts the event of one who accepted analytics in this browser, as nobody", :aggregate_failures do
+      described_class.call(user: nil, consented: true, event: :contest_joined, properties: { players: 2 })
+
+      job = ActiveJob::Arguments.deserialize(enqueued_jobs.sole["arguments"]).first.symbolize_keys
+      expect(job[:distinct_id]).to match(/\A\h{8}-\h{4}-/)
+      expect(job[:properties].symbolize_keys).to eq(players: 2, "$process_person_profile": false)
+    end
+
+    it "counts nothing for one who did not" do
+      described_class.call(user: nil, event: :contest_started)
+
+      expect(enqueued_jobs).to be_empty
+    end
+  end
+
   context "with a user who never consented" do
     it "sends nothing" do
       user = create(:user, analytics_consented_at: nil)
