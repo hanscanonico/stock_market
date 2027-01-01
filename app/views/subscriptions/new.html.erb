@@ -128,5 +128,9 @@
         <%= link_to t("subscriptions.new.create_account"), new_user_registration_path, class: "btn btn-outline" %>
       <% end %>
     </div>
+    <p class="pricing-plan-note">
+      <%= t("subscriptions.new.pro_renews") %>
+      <%= t("subscriptions.new.trial_without_card") if pro_trial_offered? %>
+    </p>
   </section>
 </div>

@@ -223,6 +223,8 @@ en:
       current_plan: "Your current plan"
       subscribe: "Subscribe to Pro"
       choose: "Choose your plan"
+      pro_renews: "Pro renews by itself. Cancel at any time from your account page."
+      trial_without_card: "The trial needs no card."
       billing: "Renews by itself. Cancel at any time from your account page."
       billings:
         legend: "How often you pay"

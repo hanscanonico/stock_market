@@ -262,6 +262,8 @@ fr:
       current_plan: "Votre plan actuel"
       subscribe: "S'abonner à Pro"
       choose: "Choisissez votre plan"
+      pro_renews: "Pro se renouvelle automatiquement. Vous pouvez résilier à tout moment depuis la page de votre compte."
+      trial_without_card: "L'essai se fait sans carte bancaire."
       billing: "Renouvelé automatiquement. Vous pouvez résilier à tout moment depuis la page de votre compte."
       billings:
         legend: "Fréquence de paiement"
