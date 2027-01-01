@@ -56,6 +56,13 @@ RSpec.describe "Account page", :js do
         within("#emails") { click_link "My agents" }
         expect(page).to have_css("h1", text: "My agents")
       end
+
+      it "leaves out the emails of agents once there is none" do
+        user.arena_agents.destroy_all
+        visit edit_user_registration_path
+
+        expect(email_pages).to eq(["My alerts", "Saved searches"])
+      end
     end
   end
 
