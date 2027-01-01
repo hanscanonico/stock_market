@@ -1,0 +1,16 @@
+<%# locals: (page:) %>
+<%= section_title t("sp500_joins.coming.title") %>
+<% coming = page.coming %>
+<% if coming.any? %>
+  <ul class="mt-4">
+    <% coming.each do |change| %>
+      <li class="mt-1"><%= t("sp500_joins.coming.#{change.joined ? 'joins' : 'leaves'}_html",
+                             name: page.name_of(change.joined || change.left), date: l(change.date, format: :session),
+                             announced: l(change.announced, format: :session), why: t("sp500_joins.coming.why.#{change.why}")) %>
+        <%= link_to t("sp500_joins.coming.notice"), change.source, rel: "noopener", target: "_blank" %></li>
+    <% end %>
+  </ul>
+<% else %>
+  <p class="mt-4"><%= t("sp500_joins.coming.none") %></p>
+<% end %>
+<p class="text-muted text-sm mt-2"><%= t("sp500_joins.coming.not_guessed") %></p>

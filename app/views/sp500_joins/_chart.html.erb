@@ -1,0 +1,14 @@
+<%# locals: (page:) %>
+<% chart = page.chart %>
+<% readings = chart.points.map { [chart.across(it.months), 0, sp500_join_reading(it)] } %>
+<%= section_title t("sp500_joins.chart.title") %>
+<%= render layout: "shared/small_chart", locals: {
+      kind: "sp500-joins-chart", title: nil, label: t("sp500_joins.chart.label"),
+      names: chart.names.map { |months, across| [t("sp500_joins.chart.ticks.#{months}"), across] },
+      levels: chart_levels(chart) { article_percent(it, precision: 0) }, readings: readings
+    } do %>
+  <path class="sp500-joins-chart-band" d="<%= chart.band %>" />
+  <line class="sp500-joins-chart-join" x1="<%= chart.across(0) %>" x2="<%= chart.across(0) %>" y1="0" y2="100" />
+  <path class="sp500-joins-chart-middle" d="<%= chart.middle %>" />
+<% end %>
+<p class="text-muted text-sm mt-2"><%= t("sp500_joins.chart.note") %></p>

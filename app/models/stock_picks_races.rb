@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# The published lists of each year's stock picks race, and the S&P 500's members the rules rank (ADR 0060).
+# The published lists of each year's stock picks race (ADR 0060). The S&P 500's members the rules rank are Sp500's.
 module StockPicksRaces
   FILE = Rails.root.join("config/stock_picks_races.yml")
   CONFIG = YAML.load_file(FILE, permitted_classes: [Date]).freeze
@@ -24,19 +24,10 @@ module StockPicksRaces
 
   RACES = CONFIG.fetch("races").transform_values { |keys| keys.map { LISTS.fetch(it) }.freeze }.freeze
 
-  SP500 = CONFIG.fetch("sp500")
-
   def self.years = RACES.keys
   def self.lists_of(year) = RACES.fetch(year)
   def self.race?(year) = RACES.key?(year)
-  def self.members_year = SP500.fetch("at_the_end_of")
 
   # The latest race that has begun by +today+, or the first one.
   def self.current_year(today = Date.current) = years.select { it <= today.year }.max || years.min
-
-  # The members at the last close of +year+, rebuilt from the newest list by undoing the changes made since.
-  def self.members_at_end_of(year)
-    SP500.fetch("changes").select { it.fetch("date").year > year }
-         .reduce(SP500.fetch("members")) { |held, change| (held - [change["joined"]]) | [change["left"]].compact }
-  end
 end

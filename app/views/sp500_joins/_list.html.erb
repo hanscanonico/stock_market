@@ -1,0 +1,37 @@
+<%# locals: (page:) %>
+<%= section_title t("sp500_joins.list.title") %>
+<p class="mt-4"><%= t("sp500_joins.list.intro") %></p>
+<div id="list" class="period-table-container sp500-joins-list mt-4" role="region" tabindex="0" aria-label="<%= t("sp500_joins.list.table") %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <% %w[stock before news after].each do |column| %>
+          <th scope="col"><%= t("sp500_joins.list.columns.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <% page.years.each do |year, additions| %>
+      <tbody>
+        <tr class="sp500-joins-year"><th scope="colgroup" colspan="4"><%= year %></th></tr>
+        <% additions.each do |found| %>
+          <tr>
+            <th scope="row">
+              <%= sp500_join_name(page, found.symbol) %>
+              <span class="period-table-note"><%= sp500_join_day(found.change.date) %></span>
+              <% if (replaced = sp500_join_replaced(page, found.change)) %>
+                <span class="period-table-note"><%= replaced %></span>
+              <% end %>
+            </th>
+            <% if found.missing %>
+              <td colspan="3" class="sp500-joins-missing"><%= t("sp500_joins.list.missing.#{found.missing}") %></td>
+            <% else %>
+              <%= render "change", move: found.before %>
+              <%= render "change", move: found.news, precision: 1 %>
+              <%= render "change", move: page.year_after(found), so_far: page.so_far?(found) %>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    <% end %>
+  </table>
+</div>

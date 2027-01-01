@@ -1,0 +1,10 @@
+<%# locals: (move:, precision: 0, so_far: false) %>
+<% if move %>
+  <td class="<%= article_change_class(growth_percent(move.stock), precision: precision) %>">
+    <%= sp500_join_change(move.stock, precision: precision) %>
+    <span class="period-table-note sp500-joins-index"><%= t("sp500_joins.list.index", change: sp500_join_change(move.index, precision: precision)) %></span>
+    <% if so_far %><span class="period-table-note"><%= t("sp500_joins.list.so_far", date: sp500_join_day(move.to)) %></span><% end %>
+  </td>
+<% else %>
+  <td>—</td>
+<% end %>

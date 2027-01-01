@@ -154,6 +154,31 @@ RSpec.describe StockPicksRaces::RaceService do
     end
   end
 
+  context "with the index changed during 2026 and again in January 2027" do
+    # M2 joins in June 2026 and leaves on January 5: the rules rank and draw from the members at the end of 2026.
+    before do
+      stub_sp500(members: %w[A B C D M1 M2 NP], members_on: Date.new(2026, 12, 31), changes: [
+        { date: Date.new(2026, 6, 1), joined: "M2", left: "OLD", why: "size", source: "https://example.com/m2" },
+        { date: Date.new(2027, 1, 5), joined: "NEW", left: "M2", why: "size", source: "https://example.com/new" }
+      ])
+    end
+
+    it "waits for the close of a member at the end of 2026, and ranks it" do
+      travel_to(Time.utc(2027, 1, 1, 12))
+      seed(through: "2026-12-31", ends: { "M2" => "2026-12-30" })
+
+      expect(race).to have_attributes(provisional: true)
+      expect(race.line("worst_members").holdings.map(&:symbol)).to eq(%w[B M2])
+    end
+
+    it "draws the random lists from those members" do
+      travel_to(Time.utc(2027, 1, 13, 12))
+      seed(through: "2027-01-12", ends: { "TK" => "2027-01-04", "FL" => "2027-01-04" })
+
+      expect(race.draws.changes.minmax).to eq([-10.0, 15.0])
+    end
+  end
+
   it "works the race out again once the funds' sync has brought their closes" do
     travel_to(Time.utc(2027, 1, 1, 12))
     seed(through: "2026-12-31", ends: { "S1" => "2026-12-30" })

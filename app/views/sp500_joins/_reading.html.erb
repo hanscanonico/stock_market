@@ -1,0 +1,5 @@
+<%# locals: (page:) %>
+<%= section_title t("sp500_joins.reading.title") %>
+<% %w[clock dividends earlier chosen names file advice].each do |note| %>
+  <p class="mt-2"><%= t("sp500_joins.reading.#{note}", count: page.change_count) %></p>
+<% end %>
