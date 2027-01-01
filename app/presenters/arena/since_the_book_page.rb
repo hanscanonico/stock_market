@@ -34,10 +34,10 @@ module Arena
     end
     private_class_method :split_of
 
-    # The row of the strategy whose page is +test+, a Classic or an Example.
+    # The row of the strategy whose page is +test+, once it has a part since its text.
     def self.row_for(test)
       book = Book.of(test)
-      book && build&.rows&.find { |row| row.book == book }
+      book && build&.measured_since&.find { |row| row.book == book }
     end
 
     def initialize(stored)
@@ -46,11 +46,15 @@ module Arena
     end
 
     def measured_before = rows.select(&:before)
+    def measured_since = rows.select(&:since)
     def before_count(verdict) = measured_before.count { |row| row.before.verdict == verdict }
-    def since_count(verdict) = rows.count { |row| row.since.verdict == verdict }
+    def since_count(verdict) = measured_since.count { |row| row.since.verdict == verdict }
 
     # Those beside which the page sets a plain mix, by what it found.
-    def beside_mix(verdict) = rows.select { |row| row.since.mix_verdict == verdict }
-    def fell_less = rows.count { |row| row.since.max_drawdown_pct.round > row.since.held_max_drawdown_pct.round }
+    def beside_mix(verdict) = measured_since.select { |row| row.since.mix_verdict == verdict }
+
+    def fell_less
+      measured_since.count { |row| row.since.max_drawdown_pct.round > row.since.held_max_drawdown_pct.round }
+    end
   end
 end

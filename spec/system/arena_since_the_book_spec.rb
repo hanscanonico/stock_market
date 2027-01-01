@@ -16,8 +16,8 @@ RSpec.describe "Famous strategies before and since their book" do
       click_link "Famous strategies before and since their book"
 
       expect(page).to have_current_path("/alpha-arena/since-the-book")
-      expect(page).to have_text("none of these 8 famous strategies has done better than the S&P 500, and 1 about as well.")
-      expect(small_chart(5)[:label]).to start_with("All-weather portfolio against the S&P 500 from June 2004:")
+      expect(page).to have_text("none of these 7 famous strategies has done better than the S&P 500, and 1 about as well.")
+      expect(small_chart(4)[:label]).to start_with("All-weather portfolio against the S&P 500 from June 2004:")
       within("#all_weather") { click_link "All-weather portfolio" }
       expect(page).to have_current_path("/alpha-arena/portfolios/all-weather")
     end

@@ -17,7 +17,7 @@ RSpec.describe Arena::Book do
   end
 
   it "has a name, the rule as written and how the site's test differs, in both languages" do
-    keys = books.product(%w[name rule differs]).map { |book, part| "arena.since_the_book.books.#{book.id}.#{part}" }
+    keys = books.product(%w[name rule differs date]).map { |book, part| "arena.since_the_book.books.#{book.id}.#{part}" }
 
     expect(%i[en fr].product(keys).reject { |locale, key| I18n.exists?(key, locale) }).to be_empty
   end
@@ -29,11 +29,10 @@ RSpec.describe Arena::Book do
     expect(described_class.find("book_all_weather").test).to eq(Arena::Classic.find("all_weather"))
   end
 
-  it "is found from the strategy's own page, a portfolio, a rotation or a single-asset example", :aggregate_failures do
+  it "is found from the strategy's own page, a portfolio or a rotation", :aggregate_failures do
     expect(described_class.of(Arena::Classic.find("golden_butterfly")).id).to eq("golden_butterfly")
     expect(described_class.of(Arena::Classic.find("dual_momentum")).id).to eq("dual_momentum")
-    expect(described_class.of(Arena::Example.find("rsi_2", "SPY")).id).to eq("rsi_2")
-    expect([described_class.of(Arena::Classic.find("sixty_forty")), described_class.of(Arena::Example.find("rsi_2", "QQQ"))])
+    expect([described_class.of(Arena::Classic.find("sixty_forty")), described_class.of(Arena::Example.find("rsi_2", "SPY"))])
       .to eq([nil, nil])
   end
 
@@ -77,7 +76,7 @@ RSpec.describe Arena::Book do
       fund("SHY", Date.new(2002, 7, 30))
     end
 
-    def stored(starts_on) = create(:arena_backtest, :book, starts_on: starts_on, data_through: Date.new(2004, 12, 31))
+    def stored(starts_on, **) = create(:arena_backtest, :book, starts_on: starts_on, data_through: Date.new(2004, 12, 31), **)
 
     it "is due without a test, or with one that starts on another day", :aggregate_failures do
       expect(portfolio).to be_due
@@ -90,6 +89,18 @@ RSpec.describe Arena::Book do
       stored(Date.new(2002, 7, 31))
 
       expect(portfolio).not_to be_due
+    end
+
+    it "is due once a newer close comes in" do
+      stored(Date.new(2002, 7, 31), data_through: Date.new(2004, 12, 30))
+
+      expect(portfolio).to be_due
+    end
+
+    it "is due with a test of other settings, such as one that counted costs" do
+      stored(Date.new(2002, 7, 31), config: portfolio.full_config.merge("frictionless" => false))
+
+      expect(portfolio).to be_due
     end
   end
 

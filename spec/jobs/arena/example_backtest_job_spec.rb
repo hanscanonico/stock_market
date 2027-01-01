@@ -20,6 +20,16 @@ RSpec.describe Arena::ExampleBacktestJob do
     expect(Arena::SinceTheBookPage).to have_received(:build).once
   end
 
+  it "works out the page of a strategy whose text came after its last close" do
+    book = Arena::Book.find("book_ninety_ten")
+    allow(book).to receive(:splits_on).and_return(days.last.next_day)
+    (Arena::Book.all - [book]).each { |other| store_book_test(other) }
+
+    described_class.perform_now("book_ninety_ten")
+
+    expect(Arena::SinceTheBookPage.build.rows.find { |row| row.book == book }.split).to be_too_recent
+  end
+
   it "leaves the page alone after a classic strategy's own test" do
     stub_const("Arena::Classic::STARTS_ON", days.second)
     allow(Arena::SinceTheBookPage).to receive(:build)

@@ -6,6 +6,8 @@ module Arena
   class BookSplit
     # Of prices for every fund, before a part before the book says anything.
     BEFORE_YEARS = 5
+    # Of closes after it, before a part since the book does.
+    SINCE_YEARS = 1
 
     # Measured from the close of +first_on+, the day before +counted_from+. The mix is the plain mix of the benchmark
     # and cash that fell as much, only beside a part after the book.
@@ -26,7 +28,7 @@ module Arena
       @growth = rows.last[1] / rows.first[1]
       @early = cut.to_i.zero?
       @before = part(rows[..cut]) if !@early && (rows.first.first >> (12 * BEFORE_YEARS)) <= splits_on
-      @since = part(@early ? rows : rows[cut..], mix: true)
+      @since = since_of(@early ? rows : rows[cut..])
       @lead = lead_of(rows, (rows[cut].first unless @early))
     end
 
@@ -36,7 +38,12 @@ module Arena
     # Some years before the book, too few to say.
     def too_short? = !@early && @before.nil?
 
+    # Too little time since the book, or none yet.
+    def too_recent? = @since.nil?
+
     private
+
+    def since_of(rows) = (part(rows, mix: true) if (rows.first.first >> (12 * SINCE_YEARS)) <= rows.last.first)
 
     # Days when only coins trade carry Friday's values, and would cut a part two days short.
     def sessions(equity, benchmark)

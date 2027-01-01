@@ -5,7 +5,7 @@ module ArenaSinceTheBookHelper
 
   # How many did better than the S&P 500 since their text, then before it, as the counts stand.
   def arena_since_the_book_answer(page)
-    total = page.rows.size
+    total = page.measured_since.size
     since = arena_book_count("since", page.since_count(:ahead), total, level: page.since_count(:level))
     measured = page.measured_before.size
     return since if measured.zero?
@@ -50,10 +50,7 @@ module ArenaSinceTheBookHelper
     t("#{SCOPE}.parts.span", from: arena_book_month(part.counted_from), to: arena_book_month(part.last_on))
   end
 
-  def arena_book_test_path(book)
-    test = book.test
-    test.is_a?(Arena::Example) ? arena_example_path(**test.path_params) : arena_classic_path(test)
-  end
+  def arena_book_test_path(book) = arena_classic_path(book.test)
 
   # What a part made a year against the S&P 500, or why there is no such part.
   def arena_book_before(split)
@@ -61,6 +58,22 @@ module ArenaSinceTheBookHelper
     return tag.span(t("#{SCOPE}.table.too_short"), class: "font-sans") if split.too_short?
 
     arena_book_rates(split.before)
+  end
+
+  # Why a part has no figures: too few years before the text, funds that came later, or too little time since.
+  def arena_book_missing(name, split) = name == :before ? arena_book_before(split) : arena_book_since(split)
+
+  def arena_book_since(split)
+    return tag.span(t("#{SCOPE}.table.too_recent"), class: "font-sans") if split.too_recent?
+
+    arena_book_rates(split.since)
+  end
+
+  def arena_book_falls(part)
+    return t("#{SCOPE}.table.no_mix") if part.nil?
+
+    held = arena_book_held(arena_book_fall(part.held_max_drawdown_pct))
+    safe_join([arena_book_fall(part.max_drawdown_pct), held], " ")
   end
 
   def arena_book_rates(part)
@@ -76,7 +89,7 @@ module ArenaSinceTheBookHelper
 
   # Beside a strategy that made less than holding and fell less, in the words of a test's page.
   def arena_book_mix_cell(part)
-    return t("#{SCOPE}.table.no_mix") if part.mix_share_pct.nil?
+    return t("#{SCOPE}.table.no_mix") if part&.mix_share_pct.nil?
 
     safe_join([arena_book_rate(part.mix_annual_return_pct),
                tag.span(t("#{SCOPE}.table.mix_share", share: arena_share(part.mix_share_pct)),
@@ -84,7 +97,7 @@ module ArenaSinceTheBookHelper
   end
 
   def arena_book_mix_sentence(part)
-    return if part.mix_verdict.nil?
+    return if part&.mix_verdict.nil?
 
     t(part.mix_verdict, scope: "arena.backtests.same_fall.a_year", share: arena_share(part.mix_share_pct),
                         asset: arena_held_name(Arena::Benchmark::SYMBOL),

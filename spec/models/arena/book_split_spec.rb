@@ -51,6 +51,34 @@ RSpec.describe Arena::BookSplit do
     expect(late.lead.split_on).to be_nil
   end
 
+  context "with under a year of closes since the text" do
+    it "says nothing since it, a day short of a year", :aggregate_failures do
+      short = split(Date.new(2006, 2, 7), Date.new(2015, 11, 27))
+
+      expect([short.since, short.too_recent?, short.before.last_on]).to eq([nil, true, Date.new(2014, 11, 28)])
+    end
+
+    it "says it from the first close a year on, a Monday here" do
+      expect(split(Date.new(2006, 2, 7), Date.new(2015, 11, 30)).since.last_on).to eq(Date.new(2015, 11, 30))
+    end
+
+    it "says it on the very day a year on" do
+      equity, benchmark = curves(Date.new(2006, 2, 7), Date.new(2015, 12, 31))
+      since = described_class.new(equity: equity, benchmark: benchmark, splits_on: Date.new(2015, 1, 1)).since
+
+      expect([since.first_on, since.last_on]).to eq([Date.new(2014, 12, 31), Date.new(2015, 12, 31)])
+    end
+
+    it "says nothing since a text that came out after the last close, or the month of it", :aggregate_failures do
+      equity, benchmark = curves(Date.new(2006, 2, 7), Date.new(2026, 6, 30))
+      [Date.new(2026, 7, 1), Date.new(2030, 1, 1)].each do |later|
+        cut = described_class.new(equity: equity, benchmark: benchmark, splits_on: later)
+
+        expect([cut.too_recent?, cut.before.last_on, cut.lead.split_on]).to eq([true, Date.new(2026, 6, 30), Date.new(2026, 6, 30)])
+      end
+    end
+  end
+
   it "gives each year's return, the worst fall and the verdict against holding, rounded by the page alone", :aggregate_failures do
     since = split(Date.new(2006, 2, 7)).since
 

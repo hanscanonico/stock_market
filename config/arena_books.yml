@@ -13,19 +13,12 @@ swensen:
   title: Unconventional Success
   authors: David F. Swensen
   url: https://www.simonandschuster.com/books/Unconventional-Success/David-F-Swensen/9780743228381
-rsi_2:
-  example: rsi_2
-  asset: SPY
-  published: 2008-11
-  title: Short Term Trading Strategies That Work
-  authors: Larry Connors, Cesar Alvarez
-  url: https://tradingmarkets.com/?p=679104
 ivy:
   classic: ivy
-  published: 2009-03
-  title: The Ivy Portfolio
-  authors: Mebane T. Faber, Eric W. Richardson
-  url: https://www.wiley.com/en-us/The+Ivy+Portfolio%3A+How+to+Invest+Like+the+Top+Endowments+and+Avoid+Bear+Markets-p-9780470284896
+  published: 2006-07
+  title: A Quantitative Approach to Tactical Asset Allocation
+  authors: Mebane T. Faber
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=962461
 ninety_ten:
   classic: ninety_ten
   published: 2014-03

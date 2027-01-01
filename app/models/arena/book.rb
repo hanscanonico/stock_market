@@ -25,7 +25,7 @@ module Arena
 
     def initialize(id:, fields:)
       @id = id
-      @test = fields["classic"] ? Classic.find(fields["classic"]) : Example.find(fields["example"], fields["asset"])
+      @test = Classic.find(fields["classic"])
       @published_on = Date.iso8601("#{fields['published']}-01")
       @source = Source.new(title: fields["title"], authors: fields["authors"], url: fields["url"])
     end
@@ -51,6 +51,7 @@ module Arena
 
     def rule = I18n.t("arena.since_the_book.books.#{id}.rule")
     def differs = I18n.t("arena.since_the_book.books.#{id}.differs")
+    def date_note = I18n.t("arena.since_the_book.books.#{id}.date")
 
     # The first day on which each of its funds has the prices that its rule needs. A rotation chooses again each month
     # counted from its first day, so it starts on the first of a month, as on its own page. Not kept: Book.all lasts.

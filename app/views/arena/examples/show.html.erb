@@ -8,7 +8,6 @@
   <header class="arena-header mb-6">
     <h1><%= whole_words(t("arena.examples.title", name: @page.name)) %></h1>
     <p class="page-lead"><%= @page.lead %></p>
-    <%= render "arena/since_the_books/line", row: @page.since_the_book %>
   </header>
 
   <%= render "arena/backtests/outcome", page: result, on_stocks: tested_on_stocks(@page) %>

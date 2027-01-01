@@ -20,15 +20,13 @@
             <span class="block text-xs text-muted font-normal"><%= row.book.published_on.year %></span>
           </th>
           <td class="font-mono text-right"><%= arena_book_before(row.split) %></td>
-          <td class="font-mono text-right"><%= arena_book_rates(since) %></td>
-          <td class="font-mono text-right">
-            <%= arena_book_fall(since.max_drawdown_pct) %>
-            <%= arena_book_held(arena_book_fall(since.held_max_drawdown_pct)) %>
-          </td>
+          <td class="font-mono text-right"><%= arena_book_since(row.split) %></td>
+          <td class="font-mono text-right"><%= arena_book_falls(since) %></td>
           <td class="font-mono text-right"><%= arena_book_mix_cell(since) %></td>
         </tr>
       <% end %>
     </tbody>
   </table>
 </div>
-<p class="arena-notes text-xs text-muted mb-6"><%= t("arena.since_the_book.table.note") %></p>
+<p class="arena-notes text-xs text-muted mb-2"><%= t("arena.since_the_book.table.note") %></p>
+<p class="arena-notes text-xs text-muted mb-6" id="since_the_book_cash"><%= t("arena.since_the_book.table.cash") %></p>

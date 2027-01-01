@@ -4,6 +4,7 @@
 <section class="book-strategy mb-8" id="<%= book.id %>" aria-labelledby="<%= book.id %>_title">
   <h3 id="<%= book.id %>_title"><%= link_to book.name, arena_book_test_path(book) %></h3>
   <p class="text-sm m-0"><%= arena_book_source(book) %></p>
+  <p class="text-sm text-muted m-0"><%= book.date_note %></p>
   <p class="text-sm"><%= book.rule %> <%= book.differs %></p>
 
   <div class="assets-table-container arena-compact book-parts" role="region" tabindex="0" aria-label="<%= t("arena.since_the_book.parts.caption", name: book.name) %>">
@@ -24,7 +25,7 @@
             <th scope="row">
               <%= t("arena.since_the_book.parts.#{name}") %>
               <span class="block text-xs text-muted font-normal">
-                <%= part ? arena_book_span(part) : arena_book_before(split) %>
+                <%= part ? arena_book_span(part) : arena_book_missing(name, split) %>
               </span>
             </th>
             <% if part %>

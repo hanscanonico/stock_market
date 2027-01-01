@@ -23,7 +23,7 @@
     <h2><%= t("arena.since_the_book.why.heading") %></h2>
     <p><%= t("arena.since_the_book.why.cause") %></p>
     <p><%= t("arena.since_the_book.why.stretch") %></p>
-    <p><%= t("arena.since_the_book.why.aim", count: @page.fell_less, total: @page.rows.size) %></p>
+    <p><%= t("arena.since_the_book.why.aim", count: @page.fell_less, total: @page.measured_since.size) %></p>
     <p><%= t("arena.since_the_book.why.rule") %></p>
   </div>
 
@@ -42,6 +42,7 @@
       <li><%= t("arena.since_the_book.method.own_pages", month: arena_book_month(Arena::Classic::STARTS_ON)) %></li>
       <li><%= t("arena.since_the_book.method.sources") %></li>
       <li><%= t("arena.since_the_book.method.faber") %></li>
+      <li><%= t("arena.since_the_book.method.rsi_2") %></li>
     </ul>
     <p class="text-sm text-muted"><%= t("markets.past") %></p>
   </div>
