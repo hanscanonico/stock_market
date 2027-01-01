@@ -121,6 +121,10 @@ ALLY:
 AMAT:
   name: Applied Materials Inc.
   currency: USD
+AMC:
+  name: AMC Entertainment Holdings Inc.
+  currency: USD
+  arena: by_name
 AMCR:
   name: Amcor plc
   currency: USD
@@ -195,10 +199,6 @@ APTV:
 ARBK:
   name: Argo Blockchain plc
   currency: USD
-ARDX:
-  name: Ardelyx Inc.
-  currency: USD
-  arena: by_name
 ARE:
   name: Alexandria Real Estate Equities Inc.
   currency: USD
@@ -238,6 +238,10 @@ ATO:
 ATO.PA:
   name: Atos
   currency: EUR
+AVAV:
+  name: AeroVironment Inc.
+  currency: USD
+  arena: by_name
 AVGO:
   name: Broadcom Inc.
   currency: USD
@@ -278,6 +282,10 @@ BABA:
 BAC:
   name: Bank of America Corporation
   currency: USD
+BAH:
+  name: Booz Allen Hamilton Holding Corporation
+  currency: USD
+  arena: by_name
 BALL:
   name: Ball Corporation
   currency: USD
@@ -421,6 +429,10 @@ BX:
 BXP:
   name: Boston Properties Inc.
   currency: USD
+BYND:
+  name: Beyond Meat Inc.
+  currency: USD
+  arena: by_name
 C:
   name: Citigroup Inc.
   currency: USD
@@ -1038,6 +1050,10 @@ FTV:
 FUL:
   name: H.B. Fuller Company
   currency: USD
+FVRR:
+  name: Fiverr International Ltd.
+  currency: USD
+  arena: by_name
 FWRD:
   name: Forward Air Corporation
   currency: USD
@@ -1272,10 +1288,6 @@ INTC:
   name: Intel Corporation
   in_text: Intel
   currency: USD
-INTR:
-  name: "Inter & Co Inc."
-  currency: USD
-  arena: by_name
 INTU:
   name: Intuit Inc.
   currency: USD
@@ -1417,6 +1429,10 @@ LAMR:
 LBRT:
   name: Liberty Broadband Corporation
   currency: USD
+LCID:
+  name: Lucid Group Inc.
+  currency: USD
+  arena: by_name
 LDOS:
   name: Leidos Holdings Inc.
   currency: USD
@@ -1584,10 +1600,6 @@ MFG:
 MGM:
   name: MGM Resorts International
   currency: USD
-MGNI:
-  name: Magnite Inc.
-  currency: USD
-  arena: by_name
 MHK:
   name: Mohawk Industries Inc.
   currency: USD
@@ -1718,6 +1730,10 @@ NGG:
 NI:
   name: NiSource Inc.
   currency: USD
+NIO:
+  name: NIO Inc. ADR
+  currency: USD
+  arena: by_name
 NKE:
   name: Nike Inc.
   currency: USD
@@ -1911,10 +1927,6 @@ PG:
 PGR:
   name: The Progressive Corporation
   currency: USD
-PGY:
-  name: Pagaya Technologies Ltd.
-  currency: USD
-  arena: by_name
 PH:
   name: Parker-Hannifin Corporation
   currency: USD
@@ -2095,6 +2107,10 @@ ROK:
 ROL:
   name: Rollins Inc.
   currency: USD
+ROOT:
+  name: Root Inc.
+  currency: USD
+  arena: by_name
 ROP:
   name: Roper Technologies Inc.
   currency: USD
@@ -2246,6 +2262,10 @@ SOLV:
 SONY:
   name: Sony Group Corporation
   currency: USD
+SPCE:
+  name: Virgin Galactic Holdings Inc.
+  currency: USD
+  arena: by_name
 SPCX:
   name: Space Exploration Technologies Corp.
   aka: SpaceX
@@ -2261,6 +2281,10 @@ SPGI:
 SPOT:
   name: Spotify Technology S.A.
   currency: USD
+SQM:
+  name: Sociedad Química y Minera de Chile S.A. ADR
+  currency: USD
+  arena: by_name
 SRE:
   name: Sempra Energy
   currency: USD
@@ -2671,6 +2695,10 @@ XOM:
   currency: USD
 XP:
   name: XP Inc.
+  currency: USD
+  arena: by_name
+XPEV:
+  name: XPeng Inc. ADR
   currency: USD
   arena: by_name
 XPO:

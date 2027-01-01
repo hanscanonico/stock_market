@@ -7,13 +7,14 @@ module AiStockPicks
   CONFIG = YAML.load_file(FILE, permitted_classes: [Date]).freeze
   DIGEST = Digest::SHA256.file(FILE).hexdigest.first(12)
   CHECKED_ON = CONFIG.fetch("checked_on")
+  NAMES = CONFIG.fetch("names").freeze
   # Two share classes of one company count as one name.
   SAME_COMPANY = { "GOOG" => "GOOGL" }.freeze
 
   # +own_start+: the earlier day the publisher counts from. +named_as+: { symbol counted => ticker the article wrote }.
   # +assumed+ and +of_two+ are the share classes we chose where it names none or two.
   List = Data.define(:key, :publisher, :author, :chosen_by, :version, :published_on, :own_start, :url, :continued_at,
-                     :about, :weights, :assumed, :of_two, :named_as) do
+                     :about, :weights, :assumed, :of_two, :named_as, :note) do
     def symbols = weights.keys
     def weighted? = weights.values.uniq.size > 1
     def share(symbol) = weights.fetch(symbol) / weights.values.sum
@@ -26,7 +27,8 @@ module AiStockPicks
              chosen_by: entry.fetch("chosen_by"), version: entry["version"], published_on: entry.fetch("published_on"),
              own_start: entry["own_start"], url: entry.fetch("url"), continued_at: entry["continued_at"],
              about: entry.fetch("about").freeze, weights: weights.transform_values(&:to_d).freeze,
-             assumed: entry["assumed"].to_a, of_two: entry["of_two"].to_a, named_as: entry["named_as"].to_h)
+             assumed: entry["assumed"].to_a, of_two: entry["of_two"].to_a, named_as: entry["named_as"].to_h,
+             note: entry["note"])
   end
 
   def self.race_entry(key)

@@ -50,7 +50,7 @@ en:
       cac40_stocks: "The 40 stocks of France's main index and their returns this year and over 1, 5 and 10 years."
       currency_returns: "The 100 most traded US stocks in euros, pounds, rupees and three other currencies."
       stock_picks_races: "The stocks Barron's, Kiplinger's, Forbes and ChatGPT picked for the year, against the S&P 500."
-      ai_stock_picks: "Every stock list journalists got from ChatGPT, Grok or Claude since 2023, beside the S&P 500 and the Nasdaq 100."
+      ai_stock_picks: "Every stock list journalists got from ChatGPT or another AI since 2023, beside the S&P 500 and the Nasdaq 100."
       current_markets: "Indexes, sectors, Treasury yields, commodities, currencies and crypto right now."
       markets: "Stocks, bonds, commodities, crypto and the dollar, this year and each year since 2019."
       statistics: "Where each index stands, and the main figures of its history."

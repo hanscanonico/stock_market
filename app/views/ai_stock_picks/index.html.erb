@@ -3,7 +3,7 @@
 
 <div class="container container-narrow mt-6">
   <h1><%= t("ai_stock_picks.title") %> <span class="race-disclaimer"><%= t("ai_stock_picks.disclaimer") %></span></h1>
-  <p class="page-lead"><%= t("ai_stock_picks.intro") %></p>
+  <p class="page-lead"><%= ai_pick_intro(@page) %></p>
   <% if @page.result.nil? %>
     <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
   <% elsif !@page.shown? %>
@@ -14,9 +14,10 @@
         <p class="race-answer"><%= part %></p>
       <% end %>
     </div>
-    <p class="mt-4"><%= t("ai_stock_picks.answer.proof", count: @page.list_count, beat: @page.beat_most, ranked: @page.ranked.size) %></p>
+    <p class="mt-4"><%= ai_pick_proof(@page) %></p>
     <%= render layout: "shared/sections" do %>
       <%= render "summary", page: @page %>
+      <%= render "publishers", page: @page %>
       <%= render "lists", page: @page %>
       <%= render "names", page: @page %>
       <%= render "reading", page: @page %>

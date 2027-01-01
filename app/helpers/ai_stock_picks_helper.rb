@@ -12,31 +12,67 @@ module AiStockPicksHelper
 
   def ai_pick_year(page)
     year = page.summary_of(AiStockPicks::IndexPage::ANSWER)
-    return unless year
-
-    standing = AiStockPicks::IndexPage.standing(year.stock, year.index)
-    t("ai_stock_picks.answer.year.#{standing}_html", **ai_pick_figures(year))
+    t("ai_stock_picks.answer.year_html", **ai_pick_figures(year)) if year
   end
 
   def ai_pick_now(page)
     now = page.summary_of(:now)
     name = page.most_named
-    text = t("ai_stock_picks.answer.now.text_html", name: page.name_in_text(name.symbol), named: name.count,
-                                                    total: page.list_count, **ai_pick_figures(now))
-    safe_join([text, t("ai_stock_picks.answer.now.#{AiStockPicks::IndexPage.standing(now.stock, now.nasdaq)}")], " ")
+    safe_join([t("ai_stock_picks.answer.now_html", **ai_pick_figures(now)),
+               t("ai_stock_picks.answer.named", name: page.name_in_text(name.symbol), count: name.count,
+                                                total: page.list_count)], " ")
   end
 
   def ai_pick_recent(page)
-    recent = page.recent_summary
-    return unless recent && page.summary_of(AiStockPicks::IndexPage::ANSWER)
+    return unless (trend = page.trend)
 
-    t("ai_stock_picks.answer.recent.#{page.slowed? ? 'fewer' : 'as_many'}_html",
+    recent = page.recent_summary
+    year = page.summary_of(AiStockPicks::IndexPage::ANSWER)
+    t("ai_stock_picks.answer.recent.#{trend}_html",
       lists: ai_pick_lists(recent.count), ahead: t("ai_stock_picks.answer.recent.ahead", count: recent.ahead),
-      ahead_of_nasdaq: t("ai_stock_picks.answer.recent.ahead_of_nasdaq", count: recent.ahead_of_nasdaq))
+      ahead_of_nasdaq: t("ai_stock_picks.answer.recent.ahead_of_nasdaq", count: recent.ahead_of_nasdaq),
+      year_ahead: year.ahead, year_count: year.count)
+  end
+
+  # How little it proves: the lists share stocks and months, one publisher gives many, and the random bar is low.
+  def ai_pick_proof(page)
+    biggest = page.publishers.first
+    parts = [t("ai_stock_picks.answer.proof.shared", count: page.counted.size),
+             t("ai_stock_picks.answer.proof.publisher", publisher: biggest.key, count: biggest.count,
+                                                        total: page.counted.size)]
+    if page.ranked.any?
+      parts << t("ai_stock_picks.answer.proof.random", beat: page.beat_most, count: page.ranked.size)
+      parts << ai_pick_bar(page)
+    end
+    parts.join(" ")
+  end
+
+  def ai_pick_bar(page)
+    return if page.ranked.empty?
+
+    bar = page.random_behind * 2 > page.ranked.size ? "lower" : "not_lower"
+    t("ai_stock_picks.answer.proof.bar.#{bar}", behind: page.random_behind, count: page.ranked.size)
+  end
+
+  def ai_pick_rank(outcome)
+    return whole_percent(outcome.beaten_share) if outcome.beaten_share
+
+    case outcome.uncounted
+    when :young then t("ai_stock_picks.lists.young", date: ai_pick_date(outcome.counted_from))
+    when :few_priced then t("ai_stock_picks.lists.few_priced")
+    else "—"
+    end
+  end
+
+  def ai_pick_intro(page)
+    t("ai_stock_picks.intro", models: page.models.to_sentence)
   end
 
   def ai_pick_figures(summary)
-    { lists: ai_pick_lists(summary.count), stock: ai_pick_change(summary.stock), index: ai_pick_change(summary.index),
+    standing = AiStockPicks::IndexPage.method(:standing)
+    { vs_index: t("ai_stock_picks.answer.vs_index.#{standing.call(summary.stock, summary.index)}"),
+      vs_nasdaq: t("ai_stock_picks.answer.vs_index.#{standing.call(summary.stock, summary.nasdaq)}"),
+      lists: ai_pick_lists(summary.count), stock: ai_pick_change(summary.stock), index: ai_pick_change(summary.index),
       nasdaq: ai_pick_change(summary.nasdaq), ahead: summary.ahead, ahead_of_nasdaq: summary.ahead_of_nasdaq }
   end
 
@@ -88,9 +124,13 @@ module AiStockPicksHelper
       t("ai_stock_picks.lists.#{key}", symbols: symbols.to_sentence) if symbols.any?
     end
     notes << ai_pick_own_start(list) if list.own_start
-    if outcome.missing.any?
-      notes << t("ai_stock_picks.lists.priced", priced: outcome.priced.size, count: outcome.holdings.size)
-    end
+    notes << list.note.fetch(I18n.locale.to_s) if list.note
+    notes << ai_pick_priced(outcome) if outcome.missing.any?
     notes
+  end
+
+  def ai_pick_priced(outcome)
+    key = outcome.uncounted == :few_priced ? "priced_too_few" : "priced"
+    t("ai_stock_picks.lists.#{key}", priced: outcome.priced.size, count: outcome.holdings.size)
   end
 end

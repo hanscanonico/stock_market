@@ -7,6 +7,8 @@
   text-align: left;
 }
 
+.ai-picks-publishers tbody th { white-space: normal; text-align: left; hyphens: auto; }
+
 .ai-picks-names { max-width: 32rem; }
 .ai-picks-names tbody th { text-align: left; }
 
@@ -14,6 +16,8 @@
   :is(.ai-picks-summary, .ai-picks-lists) .period-table :is(td, thead th:not(:first-child)) {
     padding-left: var(--space-0);
   }
+
+  .ai-picks-publishers tbody th { overflow-wrap: anywhere; }
 }
 
 @media (max-width: 22em) {

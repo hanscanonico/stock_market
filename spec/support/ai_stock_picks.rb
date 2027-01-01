@@ -1,19 +1,20 @@
 # frozen_string_literal: true
 
-# Four AI lists in place of the real file, with closes every weekday to Friday, February 27, 2026. GON has no price,
-# TKO is bought for $15 cash on December 1, 2025, and the last list has no close after its article yet.
+# Four AI lists in place of the real file, closes every weekday to Friday, February 27, 2026. GON has no price (the
+# 80% left is just enough), TKO goes for $15 cash on December 1, 2025, and the last list has no close after its article.
 module AiStockPicksSeed
   def ai_pick_list(key, published_on, weights, **extra)
     AiStockPicks::List.new(key: key, publisher: "Pub #{key}", author: "Ann Writer", chosen_by: "ChatGPT", version: nil,
                            published_on: Date.parse(published_on), own_start: nil, url: "https://example.com/#{key}",
                            continued_at: nil, about: { "en" => "#{key} stocks", "fr" => "actions #{key}" },
-                           weights: weights.transform_values(&:to_d), assumed: [], of_two: [], named_as: {}, **extra)
+                           weights: weights.transform_values(&:to_d), assumed: [], of_two: [], named_as: {}, note: nil,
+                           **extra)
   end
 
   def seed_ai_stock_picks
     stub_const("AiStockPicks::LISTS", [
       ai_pick_list("old", "2024-01-05", { "AAA" => 1, "BBB" => 1 }),
-      ai_pick_list("weighted", "2025-01-04", { "AAA" => 3, "GON" => 1 }),
+      ai_pick_list("weighted", "2025-01-04", { "AAA" => 4, "GON" => 1 }),
       ai_pick_list("young", "2025-09-01", { "BBB" => 1, "TKO" => 1 }, named_as: { "TKO" => "TK" }),
       ai_pick_list("waiting", "2026-02-27", { "BBB" => 1 })
     ])

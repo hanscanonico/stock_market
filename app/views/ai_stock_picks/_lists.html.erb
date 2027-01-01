@@ -1,11 +1,11 @@
 <%# locals: (page:) %>
 <%= section_title t("ai_stock_picks.lists.title") %>
-<p class="mt-4"><%= t("ai_stock_picks.lists.intro") %></p>
+<p class="mt-4"><%= t("ai_stock_picks.lists.intro") %> <%= ai_pick_bar(page) %></p>
 <div id="lists" class="period-table-container ai-picks-lists mt-4" role="region" tabindex="0" aria-label="<%= t("ai_stock_picks.lists.table", date: ai_pick_date(page.last_date)) %>">
   <table class="period-table period-table-compact period-table-wrapping">
     <thead>
       <tr>
-        <% %w[list stock index nasdaq beaten].each do |column| %>
+        <% %w[list size stock index nasdaq beaten].each do |column| %>
           <th scope="col"><%= t("ai_stock_picks.lists.columns.#{column}") %>
             <% if (note = t("ai_stock_picks.lists.notes.#{column}", default: nil)) %><span class="period-table-note"><%= note %></span><% end %></th>
         <% end %>
@@ -37,11 +37,12 @@
             </details>
             <span class="period-table-note"><%= ai_pick_model(list) %></span>
           </th>
+          <td><%= list.symbols.size %></td>
           <% if (now = outcome.now) %>
             <td class="<%= article_change_class(growth_percent(now.stock), precision: 0) %>"><%= ai_pick_change(now.stock) %></td>
             <td><%= ai_pick_change(now.index) %></td>
             <td><%= ai_pick_change(now.nasdaq) %></td>
-            <td><%= whole_percent(outcome.beaten_share) %></td>
+            <td class="<%= "ai-picks-waiting" unless outcome.beaten_share %>"><%= ai_pick_rank(outcome) %></td>
           <% else %>
             <td colspan="4" class="ai-picks-waiting"><%= t("ai_stock_picks.lists.waiting") %></td>
           <% end %>

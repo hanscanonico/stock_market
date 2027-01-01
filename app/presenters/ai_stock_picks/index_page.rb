@@ -25,24 +25,38 @@ module AiStockPicks
 
     def newest_first = outcomes.sort_by { [-it.list.published_on.jd, it.list.key] }
     def list_count = outcomes.size
+    def counted = @counted ||= outcomes.select(&:counted?)
 
     def summaries
       @summaries ||= HORIZONS.filter_map do |key|
-        moves = outcomes.filter_map { it.moves[key] }
+        moves = counted.filter_map { it.moves[key] }
         summary(key, moves) if moves.any?
       end
     end
 
+    # One line per publisher, most lists first: a publisher with many lists weighs on every average.
+    def publishers
+      @publishers ||= counted.group_by { it.list.publisher }
+                             .map { |publisher, found| summary(publisher, found.map(&:now)) }
+                             .sort_by { [-it.count, it.key] }
+    end
+
+    def models = LISTS.map(&:chosen_by).tally.sort_by { |model, count| [-count, model] }.map(&:first)
+
     def summary_of(key) = summaries.find { it.key == key }
 
-    # The lists bought in the twelve months to the newest session, which have no first year yet.
-    def recent = @recent ||= outcomes.select { it.now && !it.moves.key?(ANSWER) }
+    # The lists counted that have no first year yet.
+    def recent = @recent ||= counted.reject { it.moves.key?(ANSWER) }
     def recent_summary = (summary(:recent, recent.map(&:now)) if recent.any?)
 
-    # Whether a smaller share of the recent lists is ahead of the index than of the older ones after a year.
-    def slowed?
+    TRENDS = { -1 => :fewer, 0 => :as_many, 1 => :more }.freeze
+
+    # Whether a smaller, equal or larger share of the recent lists is ahead of the index than of those a year old.
+    def trend
       year = summary_of(ANSWER)
-      recent_summary && year && (recent_summary.ahead * year.count < year.ahead * recent_summary.count)
+      return unless recent_summary && year
+
+      TRENDS.fetch((recent_summary.ahead * year.count) <=> (year.ahead * recent_summary.count))
     end
 
     def names
@@ -55,7 +69,9 @@ module AiStockPicks
 
     # The lists that beat more than half of their random lists, and how many have draws.
     def beat_most = ranked.count { it.beaten_share > 50 }
-    def ranked = @ranked ||= outcomes.select(&:beaten_share)
+    def ranked = @ranked ||= counted.select(&:beaten_share)
+    # How often the middle random list, in equal parts, made less than the S&P 500 over the same sessions.
+    def random_behind = ranked.count { it.random_middle < (it.now.index - 1) * 100 }
 
     def missing = @missing ||= outcomes.flat_map { it.missing.map(&:symbol) }.uniq.sort_by { name_of(it) }
     def symbol_count = AiStockPicks.symbols.size
@@ -63,7 +79,7 @@ module AiStockPicks
 
     def name_of(symbol)
       assets[symbol]&.processed_name || SymbolsNames::StockNames::NAMES.dig(symbol, :name) || Sp500.name_of(symbol) ||
-        symbol
+        AiStockPicks::NAMES.fetch(symbol, symbol)
     end
 
     def self.standing(stock, other)

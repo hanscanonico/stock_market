@@ -27,13 +27,30 @@ RSpec.describe AiStockPicks::IndexPage do
   it "sets apart the lists without a first year yet, and compares how many are ahead", :aggregate_failures do
     expect(page.recent.map { it.list.key }).to eq(%w[young])
     expect(rounded(page.recent_summary)).to include(count: 1, ahead: 1, ahead_of_nasdaq: 1)
-    expect(page).not_to be_slowed
+    expect(page.trend).to eq(:as_many)
   end
 
-  it "calls the recent lists slower once a smaller share of them is ahead" do
+  it "sees fewer recent lists ahead once a smaller share of them is" do
     Assets::Value.where(asset: Asset.find_by(symbol: "BBB")).where(date: Date.new(2026, 2, 27)).update_all(close: 10)
 
-    expect(page).to be_slowed
+    expect(page.trend).to eq(:fewer)
+  end
+
+  it "sees more recent lists ahead once a larger share of them is" do
+    Assets::Value.where(asset: Asset.find_by(symbol: "AAA"), date: Date.new(2025, 1, 6)..Date.new(2025, 1, 8))
+                 .update_all(close: 200)
+
+    expect([page.summary_of(12).ahead, page.trend]).to eq([1, :more])
+  end
+
+  it "counts a list from three months old and with 80% of it priced, and gives each publisher a line", :aggregate_failures do
+    stub_const("AiStockPicks::LISTS", AiStockPicks::LISTS + [ai_pick_list("fresh", "2026-01-15", { "AAA" => 1 }),
+                                                             ai_pick_list("unpriced", "2025-01-04", { "AAA" => 3, "GON" => 1 })])
+
+    expect(page.counted.map { it.list.key }).to eq(%w[old weighted young])
+    expect(page.outcomes.to_h { [it.list.key, it.uncounted] }).to include("fresh" => :young, "unpriced" => :few_priced)
+    expect(page.publishers.map { [it.key, it.count] }).to eq([["Pub old", 1], ["Pub weighted", 1], ["Pub young", 1]])
+    expect(page.random_behind).to eq(0)
   end
 
   it "lists newest first, and the names, stocks missing and chance", :aggregate_failures do

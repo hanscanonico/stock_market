@@ -2,27 +2,26 @@ en:
   ai_stock_picks:
     nav: "ChatGPT's stock picks"
     seo:
-      title: "ChatGPT, Grok and Claude Stock Picks: What the Lists in the Press Did Next"
-      description: "Every stock list journalists got from ChatGPT, Grok or Claude since 2023, bought after its article came out and left alone, beside the S&P 500, the Nasdaq 100 and 1,000 random lists, dividends included."
+      title: "ChatGPT Stock Picks: What the AI Lists in the Press Did Next"
+      description: "Every stock list journalists got from ChatGPT or another AI since 2023, bought after its article came out and left alone, beside the S&P 500, the Nasdaq 100 and 1,000 random lists, dividends included."
     llms_txt:
-      title: "What the stock picks of ChatGPT, Grok and Claude did next"
-      description: "Each stock list an AI gave a journalist since 2023, bought at the close of the first session after its article and left alone, beside SPY and QQQ over the same days and beside 1,000 random lists of S&P 500 members of that day, dividends included."
-    title: "What did the stock picks of ChatGPT, Grok and Claude do next?"
+      title: "What the stock picks of ChatGPT and other AIs did next"
+      description: "Each stock list an AI gave a journalist since 2023, found by a rule set before any result, bought at the close of the first session after its article and left alone, beside SPY and QQQ over the same days and beside 1,000 random lists of S&P 500 members of that day, dividends included, with a line per publisher."
+    title: "What did the stock picks of ChatGPT and other AIs do next?"
     disclaimer: "Not our picks and not advice"
-    intro: "Since 2023, journalists have asked ChatGPT, Grok and Claude which stocks to buy, and published the answer. Here each list is bought at the close of the first session after the day its article came out, in equal parts or in the parts the AI gave, then left alone, dividends included."
+    intro: "Since 2023, journalists have asked %{models} which stocks to buy, and published the answer. Here each list is bought at the close of the first session after the day its article came out, in equal parts or in the parts the AI gave, then left alone, dividends included."
     answer:
-      year:
-        ahead_html: "<strong>At first, they beat the S&P 500.</strong> The %{lists} at least a year old made %{stock} on average in their first year, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100. %{ahead} of them beat the S&P 500, and %{ahead_of_nasdaq} the Nasdaq 100."
-        level_html: "<strong>At first, they did about as well as the S&P 500.</strong> The %{lists} at least a year old made %{stock} on average in their first year, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100. %{ahead} of them beat the S&P 500, and %{ahead_of_nasdaq} the Nasdaq 100."
-        behind_html: "<strong>At first, they trailed the S&P 500.</strong> The %{lists} at least a year old made %{stock} on average in their first year, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100. %{ahead} of them beat the S&P 500, and %{ahead_of_nasdaq} the Nasdaq 100."
-      now:
-        text_html: "<strong>They mostly held the large technology stocks everybody knew.</strong> %{name} is on %{named} of the %{total} lists. Kept until now, the lists made %{stock} on average, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100."
-        ahead: "A Nasdaq 100 fund, the largest technology companies in one fund, did less well."
-        level: "A Nasdaq 100 fund, the largest technology companies in one fund, did about as well."
-        behind: "A Nasdaq 100 fund, the largest technology companies in one fund, did better."
+      vs_index:
+        ahead: "beat"
+        level: "did about as well as"
+        behind: "trailed"
+      year_html: "<strong>In their first year, on average, they %{vs_index} the S&P 500 and %{vs_nasdaq} the Nasdaq 100.</strong> The %{lists} at least a year old made %{stock} on average, against %{index} for the S&P 500 and %{nasdaq} for the Nasdaq 100. %{ahead} of them beat the S&P 500, and %{ahead_of_nasdaq} the Nasdaq 100."
+      now_html: "<strong>Kept until now, on average, they %{vs_index} the S&P 500 and %{vs_nasdaq} the Nasdaq 100.</strong> The %{lists} counted made %{stock} on average, against %{index} and %{nasdaq}. %{ahead} of them are ahead of the S&P 500, and %{ahead_of_nasdaq} of the Nasdaq 100."
+      named: "%{name} is on %{count} of the %{total} lists."
       recent:
-        fewer_html: "<strong>Lately, fewer are ahead.</strong> Of the %{lists} bought in the last twelve months, %{ahead} of the S&P 500 so far, and %{ahead_of_nasdaq} of the Nasdaq 100."
-        as_many_html: "<strong>Lately, as many are ahead.</strong> Of the %{lists} bought in the last twelve months, %{ahead} of the S&P 500 so far, and %{ahead_of_nasdaq} of the Nasdaq 100."
+        fewer_html: "<strong>Lately, fewer are ahead.</strong> Of the %{lists} bought three to twelve months ago, %{ahead} of the S&P 500 so far, and %{ahead_of_nasdaq} of the Nasdaq 100, against %{year_ahead} of %{year_count} after a first year."
+        as_many_html: "<strong>Lately, about as many are ahead.</strong> Of the %{lists} bought three to twelve months ago, %{ahead} of the S&P 500 so far, and %{ahead_of_nasdaq} of the Nasdaq 100, against %{year_ahead} of %{year_count} after a first year."
+        more_html: "<strong>Lately, more are ahead.</strong> Of the %{lists} bought three to twelve months ago, %{ahead} of the S&P 500 so far, and %{ahead_of_nasdaq} of the Nasdaq 100, against %{year_ahead} of %{year_count} after a first year."
         ahead:
           zero: "none is ahead"
           one: "%{count} is ahead"
@@ -34,7 +33,13 @@ en:
       lists:
         one: "%{count} list"
         other: "%{count} lists"
-      proof: "That proves little. These %{count} lists are not %{count} separate tries: many hold the same stocks and were bought within months of each other. Beside 1,000 random lists of as many stocks from the S&P 500 of the same day, %{beat} of %{ranked} did better than half."
+      proof:
+        shared: "That proves little. These %{count} lists are not %{count} separate tries: many hold the same stocks and were bought within months of each other."
+        publisher: "%{publisher} alone published %{count} of the %{total}: the table by publisher shows each one's part."
+        random: "Beside 1,000 random lists of as many S&P 500 stocks of the same day, %{beat} of the %{count} did better than half of theirs."
+        bar:
+          lower: "That bar is low: the random lists are in equal parts, and their middle one trailed the S&P 500 for %{behind} of the %{count} lists."
+          not_lower: "The random lists are in equal parts; their middle one trailed the S&P 500 for %{behind} of the %{count} lists."
     none: "No list has a close after its article yet."
     summary:
       title: "All the lists, period by period"
@@ -61,6 +66,7 @@ en:
       table: "Each list from its first close to the close of %{date}, beside the S&P 500 and the Nasdaq 100"
       columns:
         list: "List"
+        size: "Stocks"
         stock: "The list"
         index: "S&P 500"
         nasdaq: "Nasdaq 100"
@@ -71,6 +77,8 @@ en:
       model: "%{model}, %{date}"
       model_version: "%{model} (%{version}), %{date}"
       waiting: "Bought at the next close"
+      young: "Counted from %{date}"
+      few_priced: "Too few priced"
       stocks: "Its stocks, best first, from the close of %{date}"
       weight: "%{weight} of the list"
       no_price: "not priced here"
@@ -83,6 +91,7 @@ en:
       continued: "a second article"
       own_start: "%{publisher} counts its list from %{date}, before the article came out; here it starts after."
       priced: "%{priced} of its %{count} stocks are priced here, and the list is counted with them alone."
+      priced_too_few: "%{priced} of its %{count} stocks are priced here: less than 80% of the list, so it isn't counted."
       named_as: "%{ours} counted for %{theirs}, as the article wrote it."
       assumed: "The article names no share class: %{symbols} chosen here."
       of_two: "The article names two share classes: %{symbols} chosen here."
@@ -93,14 +102,21 @@ en:
       columns:
         name: "Company"
         count: "Lists"
+    publishers:
+      title: "By publisher"
+      intro: "A publisher with many lists weighs on every average above. Here are each one's lists until now."
+      table: "Each publisher's lists until now, beside the S&P 500 and the Nasdaq 100"
+      columns:
+        publisher: "Publisher"
     reading:
       title: "How it is counted"
+      rule: "A list goes in by a rule set before any result was worked out: its article is public and dated; its author or publisher asked a named AI, rather than reporting on someone else's AI portfolio; the stocks are to buy, stocks only and at least five; only the first version counts. Every list found that meets it goes in, good or bad, and none leaves."
+      searched: "We read the titles of every Finbold and Insider Monkey article since January 2023 and searched InvestorPlace's for the AIs' names; the Finder and MoneyLion lists were found by web search. Other sites can't be searched this way and paid articles can't be read, so the list of lists isn't complete. Last looked for on %{date}."
       bought: "Each list is bought at the close of the first session after the day its article came out, never before, even when the article came out before that day's close. It is then left alone: no trades, no costs, dividends counted through the closes."
-      parts: "In equal parts, unless the AI gave amounts or shares, as some Finbold and Finder lists did: then in those."
-      missing: "%{priced} of the %{count} stocks named are priced here. A list is counted with those it has: the missing ones are named in each list."
+      parts: "In equal parts, unless the AI gave amounts or shares: then in those. Where an article gives only some of the amounts, the list says how the rest is shared."
+      counted: "A list counts from three months after its first close, and only with at least 80% of it priced here: two rules also set before any result. %{priced} of the %{count} stocks named are priced here; the missing ones are named in each list."
       random: "The random lists are drawn from the companies in the S&P 500 on the day each article came out and priced here on its first close, in equal parts, with as many stocks as the list has priced. Companies that have gone since and aren't priced here are left out of the draws."
-      complete: "A list counts if its article is public, dated and says that an AI chose the stocks. Every one we found goes in, good or bad, and none leaves; lists behind a paywall and on some sites we can't read aren't here, so the list of lists isn't complete. Last looked for on %{date}."
       claude_html: "Claude also picks stocks on this site every day, with fake money and its losses shown: %{link}."
       claude_link: "its record in the Alpha Arena"
       advice: "These are the AIs' picks as the press published them, not ours, and not advice."
-    claude_link: "What the stock lists journalists got from ChatGPT, Grok and Claude did next"
+    claude_link: "What the stock lists journalists got from ChatGPT and other AIs did next"

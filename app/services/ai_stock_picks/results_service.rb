@@ -13,6 +13,9 @@ module AiStockPicks
     NASDAQ = "QQQ"
     # Months after the first close.
     PERIODS = [6, 12, 24].freeze
+    # Set before any figure (ADR 0071): a list counts from three months on, with at least 80% of its parts priced.
+    MIN_AGE = 3
+    MIN_PRICED = 0.8
 
     # Growths are what 1 became, from the list's first close to +to+, the period's last session.
     Move = Data.define(:to, :stock, :index, :nasdaq) do
@@ -23,12 +26,14 @@ module AiStockPicks
     # +growth+ is nil for a stock with no close on the list's first session.
     Holding = Data.define(:symbol, :weight, :growth)
 
-    # +start+ is nil until the first session after the article. +moves+: { months or :now => Move }, each period over.
-    # +beaten_share+: the % of 1,000 random lists of as many S&P 500 members of that day it beat, to now.
-    Outcome = Data.define(:list, :start, :holdings, :moves, :beaten_share) do
+    # +moves+: { months or :now => Move }, each period over. +beaten_share+: the % of 1,000 random lists of as many
+    # S&P 500 members of that day it beat, to now; +random_middle+: what the middle one made, in %.
+    Outcome = Data.define(:list, :start, :holdings, :moves, :uncounted, :beaten_share, :random_middle) do
       def priced = holdings.select(&:growth)
       def missing = holdings.reject(&:growth)
       def now = moves[:now]
+      def counted? = now.present? && uncounted.nil?
+      def counted_from = start&.>>(MIN_AGE)
     end
 
     Result = Data.define(:newest, :outcomes)
@@ -47,12 +52,23 @@ module AiStockPicks
 
     def outcome(list)
       start = session_after(list.published_on)
-      return Outcome.new(list: list, start: nil, holdings: [], moves: {}, beaten_share: nil) unless start
+      unless start
+        return Outcome.new(list: list, start: nil, holdings: [], moves: {}, uncounted: :young, beaten_share: nil,
+                           random_middle: nil)
+      end
 
       holdings = list.weights.map { |symbol, weight| Holding.new(symbol, weight.to_f, growth(symbol, start, newest)) }
       moves = ends(start).transform_values { move(holdings, start, it) }.compact
-      Outcome.new(list: list, start: start, holdings: holdings, moves: moves,
-                  beaten_share: moves[:now] && beaten_share(list, start, holdings, moves[:now]))
+      uncounted = uncounted(list, start, holdings)
+      draws = draws(list, start, holdings) if moves[:now] && uncounted.nil?
+      Outcome.new(list: list, start: start, holdings: holdings, moves: moves, uncounted: uncounted,
+                  beaten_share: draws&.beaten_share((moves[:now].stock - 1) * 100), random_middle: draws&.middle)
+    end
+
+    def uncounted(list, start, holdings)
+      return :young if start >> MIN_AGE > newest
+
+      :few_priced if holdings.select(&:growth).sum { list.share(it.symbol) } < MIN_PRICED
     end
 
     # The last session of each period over, and the newest one.
@@ -77,14 +93,11 @@ module AiStockPicks
       (last.to_d / first).to_f if first && last
     end
 
-    def beaten_share(list, start, holdings, now)
-      size = holdings.count(&:growth)
-      return if size.zero?
-
+    def draws(list, start, holdings)
       changes = members_on(list.published_on).filter_map do |symbol|
         growth(symbol, start, newest)&.then { [symbol, (it - 1) * 100] }
       end
-      StockPicksRaces::Draws.of(Zlib.crc32(list.key), changes.to_h, size: size)&.beaten_share((now.stock - 1) * 100)
+      StockPicksRaces::Draws.of(Zlib.crc32(list.key), changes.to_h, size: holdings.count(&:growth))
     end
 
     # { session => { asset id => close } }: a stock is priced only with a close on the first session itself.

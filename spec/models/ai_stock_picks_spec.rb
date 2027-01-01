@@ -6,7 +6,7 @@ RSpec.describe AiStockPicks do
   let(:lists) { described_class::LISTS }
 
   it "keeps every list it found since 2023, oldest first", :aggregate_failures do
-    expect(lists.size).to be >= 22
+    expect(lists.size).to be >= 55
     expect(lists.map(&:key).uniq.size).to eq(lists.size)
     expect(lists.map(&:published_on)).to eq(lists.map(&:published_on).sort)
     expect(lists.first.published_on).to eq(Date.new(2023, 2, 17))
@@ -17,7 +17,8 @@ RSpec.describe AiStockPicks do
     lists.each do |list|
       expect(list.url).to start_with("https://"), list.key
       expect([list.publisher, list.author]).to all(be_present), list.key
-      expect(list.chosen_by).to be_in(%w[ChatGPT Grok Claude]), list.key
+      expect(list.chosen_by).to be_present, list.key
+      expect(list.note.keys).to match_array(%w[en fr]), list.key if list.note
       expect(list.about.keys).to match_array(%w[en fr]), list.key
       expect(list.weights.values).to all(be_positive), list.key
       expect(list.assumed + list.of_two + list.named_as.keys - list.symbols).to be_empty, list.key
@@ -36,10 +37,11 @@ RSpec.describe AiStockPicks do
     expect(lists.find { it.key == "chatgpt_finbold_2027" }).not_to be_weighted
   end
 
-  it "knows every stock it names, or why it can't price it" do
-    known = SymbolsNames::StockNames::NAMES.keys + AssetTakeover::REGISTRY.keys
+  it "names every stock it can't price, and only those", :aggregate_failures do
+    stored = SymbolsNames::StockNames::NAMES.keys + SymbolsNames::EtfNames::NAMES.keys + AssetTakeover::REGISTRY.keys
 
-    expect(described_class.symbols - known).to be_empty
+    expect(described_class.symbols - stored).to match_array(described_class::NAMES.keys)
+    expect(described_class::NAMES.keys & stored).to be_empty
   end
 
   it "counts two share classes of a company as one" do

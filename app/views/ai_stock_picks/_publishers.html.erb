@@ -1,0 +1,27 @@
+<%# locals: (page:) %>
+<%= section_title t("ai_stock_picks.publishers.title") %>
+<p class="mt-4"><%= t("ai_stock_picks.publishers.intro") %></p>
+<div id="publishers" class="period-table-container ai-picks-summary ai-picks-publishers mt-4" role="region" tabindex="0" aria-label="<%= t("ai_stock_picks.publishers.table") %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <% %w[publisher count stock index nasdaq ahead ahead_of_nasdaq].each do |column| %>
+          <th scope="col"><%= t("ai_stock_picks.publishers.columns.#{column}", default: :"ai_stock_picks.summary.columns.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.publishers.each do |summary| %>
+        <tr>
+          <th scope="row"><%= summary.key %></th>
+          <td><%= summary.count %></td>
+          <td class="<%= article_change_class(growth_percent(summary.stock), precision: 0) %>"><%= ai_pick_change(summary.stock) %></td>
+          <td><%= ai_pick_change(summary.index) %></td>
+          <td><%= ai_pick_change(summary.nasdaq) %></td>
+          <td><%= summary.ahead %></td>
+          <td><%= summary.ahead_of_nasdaq %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
