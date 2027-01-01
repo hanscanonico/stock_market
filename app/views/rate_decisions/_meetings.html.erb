@@ -1,4 +1,7 @@
 <%= section_title t("rate_decisions.meetings") %>
+<% if (chart = page.chart) %>
+  <%= render "shared/column_chart", chart: chart, **rate_decisions_chart_words(chart, page) %>
+<% end %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("rate_decisions.meetings") %>">
   <table class="period-table period-table-compact">
     <thead>

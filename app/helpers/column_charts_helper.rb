@@ -26,4 +26,11 @@ module ColumnChartsHelper
     step = years.size > MOST_YEARS_BY_FIVE ? 10 : 5
     years.map { |year| year if (year % step).zero? }
   end
+
+  # Several columns a year: the first one carries its name.
+  def first_of_each_year(dates)
+    years = dates.map(&:year)
+    names = years.uniq.zip(year_names(years.uniq)).to_h
+    years.map { |year| names.delete(year) }
+  end
 end

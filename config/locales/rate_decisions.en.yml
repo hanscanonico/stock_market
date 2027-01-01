@@ -20,6 +20,9 @@ en:
         other: "%{number} sessions"
       up: "%{share} up"
     meetings: "Every decision, newest first"
+    chart:
+      title: "%{index} on each decision day"
+      label: "%{index}: change on each decision day, oldest first"
     decided:
       raised: "Raised to %{rate}"
       held: "Kept at %{rate}"
