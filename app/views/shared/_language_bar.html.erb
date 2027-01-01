@@ -1,0 +1,4 @@
+<aside class="offer-bar language-bar" lang="<%= alternate_locale %>" aria-label="<%= t("language_bar.label", locale: alternate_locale) %>">
+  <%= link_to t("language_bar.link", locale: alternate_locale), alternate_locale_path,
+              hreflang: alternate_locale, class: "offer-bar-link underline", data: { turbo_prefetch: false } %>
+</aside>

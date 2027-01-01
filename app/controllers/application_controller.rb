@@ -18,6 +18,7 @@ class ApplicationController < ActionController::Base
   ESCAPED_AMPERSANDS = /(?<=[?&])(?:amp(?:;|%3B))+/i
 
   default_form_builder ApplicationFormBuilder
+  helper_method :visit_locale
 
   rescue_from Pagy::RangeError, with: :redirect_to_first_page
 

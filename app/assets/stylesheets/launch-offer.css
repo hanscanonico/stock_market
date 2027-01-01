@@ -23,7 +23,7 @@
   text-wrap: balance;
 }
 
-.offer-bar-warning .offer-bar-link { padding-inline-end: var(--space-4); }
+:is(.offer-bar-warning, .language-bar) .offer-bar-link { padding-inline-end: var(--space-4); }
 
 .offer-bar-close {
   align-self: stretch;

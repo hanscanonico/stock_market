@@ -1845,6 +1845,10 @@ fr:
       col_asset: "Actif"
       manage_link: "Gérer les recherches enregistrées"
 
+  language_bar:
+    label: "Langue"
+    link: "Lire cette page en français"
+
   launch_offer:
     label: "Offre de lancement"
     text: "Prix de lancement : Pro à %{price} € par mois au lieu de %{regular_price} €."
