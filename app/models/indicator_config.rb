@@ -21,6 +21,7 @@ IndicatorConfig = Struct.new(
   :warmup_periods,
   :default_period,
   :day_so_far, :day_before,
+  :unitless,
   keyword_init: true
 ) do
   def warmup_extra(resolved_params)
@@ -31,6 +32,9 @@ IndicatorConfig = Struct.new(
   def paned?
     self[:paned] || false
   end
+
+  # Whether a value means the same on any asset, whatever its price, currency and volume.
+  def unitless? = self[:unitless] || false
 
   def pane
     self[:pane] || {}
@@ -156,6 +160,7 @@ class << IndicatorConfig
 
   VERBATIM_KEYS = %w[
     abbr guide fixed_period full_window warmup_periods default_period periods paned pane day_so_far day_before
+    unitless
   ].freeze
 
   def build_config(kind, attrs)

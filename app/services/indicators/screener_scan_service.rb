@@ -49,9 +49,10 @@ module Indicators
       ranked.min(NEAR).map(&:last)
     end
 
-    # By the gap a reader sees, not in usual daily moves. Beside another indicator, the value alone would not show it.
+    # By the gap a reader sees, not in usual daily moves. An indicator in yen or in shares traded would rank the
+    # assets by their size, and beside another indicator the value alone would not show the gap.
     def closest
-      return [] if @criteria.threshold.blank?
+      return [] unless @criteria.threshold && IndicatorConfig::REGISTRY[@criteria.indicator_kind.to_sym]&.unitless?
 
       misses = answers.filter_map { |(_, asset), (answer, _)| found(asset, answer) if short_of_it?(answer.value) }
       misses.min_by(CLOSEST) { |miss| [(miss[:value] - @criteria.threshold).abs, miss[:asset].symbol] }

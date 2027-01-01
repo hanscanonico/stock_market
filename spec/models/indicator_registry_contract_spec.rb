@@ -246,6 +246,19 @@ RSpec.describe "Indicator registry contract" do
         end
       end
 
+      it "is #{'not ' unless config.unitless?}the same at eight times the price and four times the volume" do
+        rows = histories.first.last(300)
+        scaled = rows.map do |row|
+          bar.new(**row.to_h, **row.to_h.slice(:open, :high, :low, :close, :adj_close).transform_values { it * 8 }, volume: row.volume * 4)
+        end
+        figures, others = [rows, scaled].map do |bars|
+          config.compute(asset_values: bars, period: periods_for.call(config).first).values.flatten.compact
+        end
+        drift = figures.zip(others).sum { |one, other| (one - other).abs } / figures.sum(&:abs)
+
+        expect(drift < 0.01).to be(config.unitless?), "drifts by #{drift}"
+      end
+
       it "returns its declared outputs for an empty history" do
         result = config.compute(asset_values: [], period: periods_for.call(config).first)
 
