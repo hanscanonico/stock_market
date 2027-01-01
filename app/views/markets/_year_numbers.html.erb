@@ -2,7 +2,7 @@
 <%= tag.section(id: "year_numbers", class: "mt-6", aria: { labelledby: "year_numbers_title" },
                 data: { finished: numbers.finished?, last_close: l(numbers.last_date, format: :long) }) do %>
   <h2 id="year_numbers_title"><%= t(numbers.finished? ? "markets.numbers.title" : "markets.numbers.title_so_far", year: numbers.year) %></h2>
-  <p class="text-muted text-sm mt-1"><%= t(numbers.live? ? "markets.numbers.dates_live" : "markets.numbers.dates", date: l(numbers.last_date, format: :long)) %></p>
+  <p class="text-muted text-sm mt-1"><%= year_numbers_dates(numbers) %></p>
   <ol class="year-numbers-list">
     <% numbers.numbers.each do |number| %>
       <li class="year-number" id="year_number_<%= number.key %>">

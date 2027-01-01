@@ -56,7 +56,7 @@ module Markets
     def numbers = nil
 
     # What a refresh can replace.
-    def known_numbers = (numbers if numbers && now.known?(YearNumbers::LIVE_SYMBOLS))
+    def known_numbers = (numbers if numbers && now.known?(Ranking::SYMBOLS))
     def known_groups = groups.select { |group| now.known?(group.rows.map(&:symbol)) }
     def known_headlines = (headlines if now.known?(HEADLINES.values))
     def known_ranking = (ranking if now.known?(Ranking::SYMBOLS))

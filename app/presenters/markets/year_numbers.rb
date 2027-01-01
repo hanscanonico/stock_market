@@ -10,9 +10,6 @@ module Markets
     # The first full year of the 500-stock index, the one the pages of falls and of daily moves start from.
     USUAL_SINCE = Extremes::IndexPage::SP500_FROM.year + 1
 
-    # Read from the rows the page shows, so at current prices in a year under way, like them.
-    LIVE_SYMBOLS = [*Ranking::SYMBOLS, *PeriodService::GROUPS[:sectors], "^GSPC", WITH_DIVIDENDS].uniq.freeze
-
     # The average or the middle of the full +years+ (a Range), or Claude's place against the monkeys.
     Usual = Data.define(:value, :years)
     # A Float in +figures+ is a change in %, an Integer a count, a String the symbol of a market.
@@ -46,6 +43,9 @@ module Markets
     end
 
     def live? = @live
+
+    # The year's last US session is in, but some market it ranks still waits for its last close.
+    def waiting? = @page_finished && !finished?
 
     def numbers
       @numbers ||= [with_dividends, records, fall, *days, big_moves, markets, sectors, forecast, claude].compact

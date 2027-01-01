@@ -26,6 +26,7 @@ en:
       title: "%{year} in numbers"
       title_so_far: "%{year} so far, in numbers"
       dates: "The S&P 500 unless another market is named, to the New York close of %{date}. Each title leads to the page its figure comes from."
+      dates_waiting: "The S&P 500 unless another market is named, to the New York close of %{date}. A market still waiting for its last close of the year shows the one before. Each title leads to the page its figure comes from."
       dates_live: "The S&P 500 unless another market is named. The S&P 500 with dividends, the markets, the sectors and the index beside the forecast follow the markets while they are open, like the tables below. The other figures count the closes to that of New York on %{date}. Each title leads to the page its figure comes from."
       dividends: "The first figure counts the dividends of the S&P 500 as reinvested. Wall Street forecasts the index without them, the one quoted in the news."
       with_dividends:

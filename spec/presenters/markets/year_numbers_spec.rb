@@ -191,10 +191,12 @@ RSpec.describe Markets::YearNumbers do
       seed_daily(:commodity, "CL=F", from: Date.new(2025, 12, 1), to: Date.new(2026, 12, 30))
       seed_daily(:etf, "XLE", from: Date.new(2025, 12, 1), to: Date.new(2026, 12, 31))
       at_session(Date.new(2026, 12, 31))
-      expect(numbers_of(2026)).not_to be_finished
+      expect(numbers_of(2026)).to have_attributes(finished?: false, waiting?: true)
+      expect(Markets::YearPage.build(year: 2026).title_key).to eq("markets.title_so_far")
 
       at_session(Date.new(2027, 1, 4))
-      expect(numbers_of(2026)).to be_finished
+      expect(numbers_of(2026)).to have_attributes(finished?: true, waiting?: false)
+      expect(Markets::YearPage.build(year: 2026).title_key).to eq("markets.title")
     end
 
     it "waits for a coin's close of December 31 after the last US session", :aggregate_failures do

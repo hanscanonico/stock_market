@@ -83,6 +83,21 @@ RSpec.describe "The markets of the period under way at current prices" do
     end
   end
 
+  context "with a sector price still on its way" do
+    before do
+      publish(live_quote("^SP500TR", price: 121.0, previous_close: 110.0), live_quote("BTC-USD", price: 52_800.0, previous_close: 48_000.0),
+              live_quote("XLE", price: 56.0, previous_close: 55.0), live_quote("AGG", price: 106.0, previous_close: 106.0),
+              live_quote("GC=F", price: 3600.0, previous_close: 3600.0))
+    end
+
+    it "refreshes the year's numbers with the headline and the ranking" do
+      refresh
+
+      expect(refreshed.keys).to include("market_headlines", "year_numbers", "ranked_markets")
+      expect(refreshed["year_numbers"]).to include("+21.0%", "−34.0%")
+    end
+  end
+
   it "refreshes the figures and their summary", :aggregate_failures do
     publish(*symbols.map { |symbol| live_quote(symbol, price: Asset.find_by!(symbol: symbol).current_price * 1.1) })
     refresh

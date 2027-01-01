@@ -5,6 +5,17 @@ module YearNumbersHelper
   def year_numbers_card(year) = "year_#{year}".then { |card| card if SeoHelper.share_card?(card) }
   def year_numbers_card_alt(year) = (t("seo.share_cards.year", year: year) if year_numbers_card(year))
 
+  def year_numbers_dates(numbers)
+    key = if numbers.live?
+            "dates_live"
+          elsif numbers.waiting?
+            "dates_waiting"
+          else
+            "dates"
+          end
+    t("markets.numbers.#{key}", date: l(numbers.last_date, format: :long))
+  end
+
   def year_number_path(number)
     case number.key
     when :with_dividends then instrument_path(symbol: Markets::YearNumbers::WITH_DIVIDENDS, anchor: "asset-years-title")
@@ -60,7 +71,7 @@ module YearNumbersHelper
   end
 
   def year_number_usual_text(key, usual, value)
-    years = usual.years.minmax.uniq.join("–")
-    t("markets.numbers.#{key}.usual", value: value, years: years)
+    first, last = usual.years.minmax
+    t("markets.numbers.#{key}.usual", value: value, years: [first, last].uniq.join("–"), first: first, last: last)
   end
 end
