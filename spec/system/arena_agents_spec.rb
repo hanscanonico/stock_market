@@ -226,12 +226,12 @@ RSpec.describe "Alpha Arena — user agents" do
     end
 
     it "keeps every button of an agent in view, a paused one's too", :aggregate_failures do
-      create(:arena_agent, :private_agent, user: pro, name: "Buys the dip on strong days")
+      create(:arena_agent, :private_agent, user: pro, name: "MomentumBreakoutTrader_aggressive_v2_MomentumBreakoutTrader")
       create(:arena_agent, :private_agent, user: pro, name: "Dip Buyer", paused_at: 1.day.ago)
       pro.update!(locale: "fr")
       login_as(pro, scope: :user)
 
-      [320, 390, 800].each do |width|
+      [320, 390, 800, 1000].each do |width|
         emulate_width(width)
         visit arena_agents_path
 

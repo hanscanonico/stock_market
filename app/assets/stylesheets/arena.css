@@ -329,7 +329,9 @@
   }
 }
 
-@media (max-width: 66em) {
+.arena-own-agents a { overflow-wrap: anywhere; }
+
+@media (max-width: 60em) {
   .arena-own-buttons { flex-wrap: wrap; }
 }
 
@@ -356,6 +358,13 @@
     align-items: center;
     gap: var(--space-1) var(--space-2);
   }
+}
+
+/* A phone with its text enlarged. */
+@media (max-width: 18em) {
+  .arena-own-agents tr { grid-template-columns: minmax(0, 1fr); }
+  .arena-own-agents td { text-align: start; }
+  .arena-own-buttons { justify-content: flex-start; }
 }
 
 @media (max-width: 30em) {
