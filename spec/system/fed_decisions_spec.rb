@@ -43,6 +43,16 @@ RSpec.describe "S&P 500 on Fed decision days" do
       expect(page).to have_no_text("Oct 27, 2027")
     end
 
+    it "draws the index on each decision day, oldest first", :aggregate_failures do
+      seed_prices(Date.new(2026, 12, 22))
+      visit "/fed-decision-days"
+
+      chart = find("figure", text: "S&P 500 on each decision day")
+      expect(JSON.parse(chart["data-chart-reading-points-value"]).map { |_, _, (text)| text.delete("\u2060") })
+        .to eq(["Sep 16, 2026 · Raised to 3.75–4.00% · −1.00%", "Oct 28, 2026 · Kept at 3.75–4.00% · 0.00%",
+                "Dec 9, 2026 · Raised to 4.00–4.25% · +2.00%"])
+    end
+
     it "reads in French", :aggregate_failures do
       seed_prices(Date.new(2026, 12, 11))
       visit "/fr/fed-decision-days"

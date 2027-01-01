@@ -20,6 +20,9 @@ fr:
         other: "%{number} séances"
       up: "%{share}"
     meetings: "Toutes les décisions, de la plus récente à la plus ancienne"
+    chart:
+      title: "%{index} lors de chaque jour de décision"
+      label: "%{index}\_: variation lors de chaque jour de décision, du plus ancien au plus récent"
     decided:
       raised: "Relevé à %{rate}"
       held: "Maintenu à %{rate}"

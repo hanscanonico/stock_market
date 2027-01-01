@@ -26,6 +26,12 @@ module RateDecisions
 
     # Newest first, by year.
     def years = meetings.reverse.group_by { |meeting| meeting.date.year }
+
+    def chart
+      moved = meetings.select(&:day)
+      Charts::Columns.new(moved.index_with { |meeting| [meeting.day] }) if moved.many?
+    end
+
     def first_year = meetings.first.date.year
     def record = summary(meetings, :day)
 

@@ -21,7 +21,7 @@ module ClockChangesHelper
     { title: t("clock_changes.years.chart.title"),
       label: t("clock_changes.years.chart.label", index: market.index_name),
       rows: market.days.map { |day| [l(day.date, format: :session), article_percent(day.move, precision: 2)] },
-      short_names: first_of_each_year(market.days) }
+      short_names: first_of_each_year(market.days.map(&:date)) }
   end
 
   # A change with a second line below it.
@@ -41,12 +41,6 @@ module ClockChangesHelper
   end
 
   private
-
-  def first_of_each_year(days)
-    years = days.map { |day| day.date.year }
-    names = years.uniq.zip(year_names(years.uniq)).to_h
-    years.map { |year| names.delete(year) }
-  end
 
   def worst_clock_change(season)
     t("clock_changes.worst_change", month: month_and_year(season.worst.date),

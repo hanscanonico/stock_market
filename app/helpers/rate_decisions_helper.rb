@@ -10,6 +10,20 @@ module RateDecisionsHelper
     t("rate_decisions.decided.#{decision.kind}", rate: rate)
   end
 
+  def rate_decisions_chart_words(chart, page)
+    meetings = chart.values.keys
+    { title: t("rate_decisions.chart.title", index: page.index_name),
+      label: t("rate_decisions.chart.label", index: page.index_name),
+      rows: meetings.map { rate_decision_reading(it, page.range_width) },
+      short_names: first_of_each_year(meetings.map(&:date)) }
+  end
+
   # Averages here are a few hundredths of a percent, which one decimal would hide.
   def rate_day_change(value, **) = article_percent(value&.round(2), precision: 2, **)
+
+  private
+
+  def rate_decision_reading(meeting, range_width)
+    [l(meeting.date, format: :session), rate_decision_text(meeting.decision, range_width), rate_day_change(meeting.day)]
+  end
 end
