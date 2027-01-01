@@ -72,6 +72,7 @@ fr:
       january_effects: "Les petites entreprises font-elles mieux que les grandes en janvier ?"
       market_dates: "Les prochaines décisions de la Fed et de la BCE et les échéances trimestrielles, avec un fichier d'agenda."
       fed_decisions: "Le S&P 500 à chaque décision de taux depuis 2015, et sur les cinq séances suivantes."
+      fed_rate_cycles: "Le S&P 500 après chaque première hausse et chaque première baisse du taux de la Fed depuis 1994, face à un jour quelconque."
       ecb_decisions: "Le CAC 40 à chaque décision de taux depuis 2015, et sur les cinq séances suivantes."
       witching_days: "Les prochaines échéances trimestrielles, et ce qu'ont fait les indices aux précédentes."
       clock_changes: "La première séance après chaque passage à l'heure d'été ou d'hiver depuis 1990."

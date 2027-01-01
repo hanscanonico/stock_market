@@ -1,0 +1,130 @@
+en:
+  fed_rate_cycles:
+    nav: "Stocks once the Fed turns"
+    seo:
+      title: "What do stocks do once the Fed starts raising or cutting rates? Every turn since %{year}"
+      description: "The S&P 500 after each first rate rise after cuts and each first cut after rises since %{year}, from the close of the day of the decision: a month, three months, six months, a year and two years later, beside any day."
+    llms_txt:
+      title: "The S&P 500 after each turn of the Fed, beside any day"
+      description: "Each first rise of the Fed's rate after cuts and each first cut after rises since 1994, from the close of the day of the decision: the S&P 500 a month, three months, six months, a year and two years later, beside any day since, with a test against random groups of ordinary days."
+    title: "What do stocks do once the Fed starts raising rates, or cutting them?"
+    intro: "Share prices only: what the S&P 500 did, without dividends, after each turn of the Federal Reserve since %{year}, the first rise after cuts and the first cut after rises, from the close of the day of the decision, beside what it did after any day since."
+    day: "%b %-d, %Y"
+    month: "%B %Y"
+    answer:
+      latest:
+        raised_html: "<strong>The Fed started raising rates again on %{date}.</strong>"
+        cut_html: "<strong>The Fed started cutting rates again on %{date}.</strong>"
+      at:
+        higher: "%{later}, the S&P 500 was %{change} higher."
+        lower: "%{later}, the S&P 500 was %{change} lower."
+      so_far:
+        higher: "%{sessions} later, the S&P 500 is %{change} higher."
+        lower: "%{sessions} later, the S&P 500 is %{change} lower."
+      alike:
+        raised:
+          higher: "It was higher %{after} after %{count} of the %{total} first rises since %{year}."
+          lower: "It was lower %{after} after %{count} of the %{total} first rises since %{year}."
+        cut:
+          higher: "It was higher %{after} after %{count} of the %{total} first cuts since %{year}."
+          lower: "It was lower %{after} after %{count} of the %{total} first cuts since %{year}."
+      any: "After any day since %{since}, that happened %{share} of the time."
+      later:
+        raised_html:
+          one: "<strong>%{after} after the first rise, it was higher in %{rises} case out of %{count}</strong>, against %{any} of the time after any day."
+          other: "<strong>%{after} after the first rise, it was higher in %{rises} cases out of %{count}</strong>, against %{any} of the time after any day."
+        cut_html:
+          one: "<strong>%{after} after the first cut, it was higher in %{rises} case out of %{count}</strong>, against %{any} of the time after any day."
+          other: "<strong>%{after} after the first cut, it was higher in %{rises} cases out of %{count}</strong>, against %{any} of the time after any day."
+      chance:
+        lower: "%{later}, %{share} of random groups of %{count} ordinary days were higher as seldom or less."
+        higher: "%{later}, %{share} of random groups of %{count} ordinary days were higher as often or more."
+        common: "Chance gives a gap that size easily."
+        rare: "Chance rarely gives a gap that size: it stands out."
+      few: "But %{count} cases prove nothing, and none of this says what stocks will do next."
+    later:
+      month: "A month later"
+      quarter: "Three months later"
+      half: "Six months later"
+      year: "A year later"
+      two_years: "Two years later"
+    after:
+      month: "a month"
+      quarter: "three months"
+      half: "six months"
+      year: "a year"
+      two_years: "two years"
+    horizons:
+      month: "1 month"
+      quarter: "3 months"
+      half: "6 months"
+      year: "1 year"
+      two_years: "2 years"
+    sessions:
+      one: "%{count} session"
+      other: "%{count} sessions"
+    kinds:
+      raised: "First rises"
+      cut: "First cuts"
+    now:
+      title: "Where we are now"
+      turn:
+        raised: "The last turn was the first rise of %{date}, to %{rate}."
+        cut: "The last turn was the first cut of %{date}, to %{rate}."
+      sessions: "Sessions since"
+      sessions_note: "To the close of %{date}"
+      index: "S&P 500 since"
+      index_note: "From the close of that day"
+      rate: "Fed rate"
+      rate_note: "Since %{date}"
+      missing:
+        one: "The decision of %{dates} isn't entered here yet."
+        other: "The decisions of %{dates} aren't entered here yet."
+    chart:
+      title: "Every turn, from the close of the day of the decision"
+      show: "Show"
+      of:
+        raised: "The S&P 500 after each first rise since %{year}"
+        cut: "The S&P 500 after each first cut since %{year}"
+      label:
+        raised: "Lines of the S&P 500 over two years after each first rise since %{year}, each from the close of the day of the decision. The line of %{name} stands out; the %{count} earlier ones are paler, each named by its year at its end. The table below gives every figure."
+        cut: "Lines of the S&P 500 over two years after each first cut since %{year}, each from the close of the day of the decision. The line of %{name} stands out; the %{count} earlier ones are paler, each named by its year at its end. The table below gives every figure."
+      session: "Session %{count}"
+      chosen: "%{name} %{change}"
+      middle: "Earlier ones, middle %{change}"
+      axis: "Sessions since the decision"
+      note: "Each pale line is an earlier turn, named by its year on the right. The scale is logarithmic: the same height is the same rise or fall."
+    turns:
+      title:
+        raised: "Every first rise since %{year}"
+        cut: "Every first cut since %{year}"
+      label:
+        raised: "The S&P 500 after each first rise of the Fed's rate"
+        cut: "The S&P 500 after each first cut of the Fed's rate"
+      legend: "From the close of the day of the decision. Any day is every close since %{since}, the first turn's. A dash: that period isn't over yet."
+      decision: "Decision"
+      rate: "To %{rate}"
+      middle: "Middle one"
+      middle_note: "and how many higher"
+      of: "%{rises} of %{count}"
+      any: "Any day"
+      any_note: "and how often higher"
+      recessions_html: "The %{nber} dates two recessions in these years: from March to November 2001, and from December 2007 to June 2009. The first cuts of January 2001 and September 2007 came a few months before them."
+    rule:
+      title: "What counts as a turn"
+      turn:
+        raised: "A turn is a change of the Fed's target that goes the other way from the change before it: the first rise after cuts, or the first cut after rises, however many follow. The first here, the rise of %{first}, counts because the change before it, on %{before}, was a cut."
+        cut: "A turn is a change of the Fed's target that goes the other way from the change before it: the first rise after cuts, or the first cut after rises, however many follow. The first here, the cut of %{first}, counts because the change before it, on %{before}, was a rise."
+      clock_html: "The clock starts at the close of the day of the decision, the first close once it was known, or at the close of the next session when New York was shut that day. The page on %{wars} starts at the last close before the news instead."
+      start: "The list starts in 1994: before February 1994, the Fed didn't announce its decisions on the day it took them."
+      target: "The target was a single rate until December 16, 2008, and a range since: this page takes the top of the range."
+      sources_html: "Every change comes from the Fed's own pages: %{lists}. They date each change since 2015 by the day it took effect, the one after the decision; this page dates each by the decision."
+      source_names: ["the list since 2003", "the one from 1990 to 2002"]
+      wars: "stocks after wars and attacks"
+      new: "A new turn joins the page once its decision is entered, and its line grows with each close."
+    reading:
+      title: "What %{count} turns can't tell"
+      few: "%{raised} first rises and %{cut} first cuts are far too few to prove anything: one more case can turn a count."
+      chance: "Random groups of ordinary days say how often luck alone goes as far, not why the index moved."
+      other_causes: "Over months, much else moves prices. These figures don't separate the Fed's decision from the rest of what happened in the same months."
+      prices_only: "These are share prices only, without dividends. They say nothing of what the Fed will decide next, or of what stocks will do after it."

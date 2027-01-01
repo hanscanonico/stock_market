@@ -57,3 +57,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0060](0060-stock-picks-race.md) | Published stock lists race from the year's start, beside rules and Claude, with the same draw of random lists all year | Accepted |
 | [0063](0063-wars-and-attacks.md) | Wars and attacks: the events two sets of data name, each from the last close before the news | Accepted |
 | [0066](0066-since-the-book.md) | Famous strategies are cut in two on the month the text that gave their rule came out | Accepted |
+| [0067](0067-fed-rate-cycles.md) | Fed rate cycles: every change since 1994 in FedMeetings, each turn from the close of its decision day | Accepted |

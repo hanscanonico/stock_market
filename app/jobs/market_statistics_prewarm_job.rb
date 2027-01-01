@@ -12,6 +12,7 @@ class MarketStatisticsPrewarmJob < ApplicationJob
     ThenAndNow::ReadyPair::ALL.each { |ready| ThenAndNow::ShowPage.new(ready: ready).prepare }
     Ipos::AgesService.call
     WarsAndAttacks::CasesService.call
+    FedRateCycles::TurnsService.call
     prepare_year_numbers
     StockPicksRaces.years.each { |year| StockPicksRaces::ShowPage.build(year: year).lines }
   end

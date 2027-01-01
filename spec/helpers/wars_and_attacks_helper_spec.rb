@@ -9,8 +9,8 @@ RSpec.describe WarsAndAttacksHelper do
 
   def page_with(month:, year:)
     rows = { month: month, year: year }.transform_values do |chance|
-      WarsAndAttacks::CasesService::Row.new(horizon: nil, sessions: nil, cases: outcome, any: outcome, chance: nil,
-                                            rise_chance: chance)
+      BesideAnyDay::Row.new(horizon: nil, sessions: nil, cases: outcome, any: outcome, chance: nil,
+                            rise_chance: chance)
     end
     instance_double(WarsAndAttacks::IndexPage, first_date: Date.new(1940, 5, 9), row: nil).tap do |page|
       rows.each { |horizon, row| allow(page).to receive(:row).with(horizon).and_return(row) }

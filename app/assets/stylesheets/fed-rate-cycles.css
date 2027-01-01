@@ -1,0 +1,22 @@
+.fed-turns-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  border: 0;
+}
+
+/* Without JavaScript too: the chart not chosen is hidden, and without :has both show. */
+.fed-turns-switch:has(#fed_turns_raised:checked) .fed-turns-chart[data-kind="cut"],
+.fed-turns-switch:has(#fed_turns_cut:checked) .fed-turns-chart[data-kind="raised"] { display: none; }
+
+.fed-turns-rate { display: block; }
+
+.fed-turns tbody tr:last-child th { font-weight: var(--font-weight-semibold); }
+
+.fed-turns tfoot th { font-weight: var(--font-weight-normal); }
+
+@media (max-width: 22em) {
+  .fed-turns :is(td, thead th:not(:first-child)) { padding-left: var(--space-1); }
+}

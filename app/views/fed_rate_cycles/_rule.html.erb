@@ -1,0 +1,8 @@
+<%# locals: (page:) %>
+<%= section_title t("fed_rate_cycles.rule.title") %>
+<p class="mt-2"><%= fed_turn_rule(page) %></p>
+<p class="mt-2"><%= t("fed_rate_cycles.rule.clock_html", wars: link_to(t("fed_rate_cycles.rule.wars"), wars_and_attacks_path)) %></p>
+<p class="mt-2"><%= t("fed_rate_cycles.rule.start") %></p>
+<p class="mt-2"><%= t("fed_rate_cycles.rule.target") %></p>
+<p class="mt-2"><%= fed_turn_sources(page) %></p>
+<p class="mt-2"><%= t("fed_rate_cycles.rule.new") %></p>

@@ -140,3 +140,27 @@
 @media (max-width: 30em) {
   .small-chart-legend:has(+ .chart-reading) { flex-direction: column; }
 }
+
+.small-chart-frame:has(> .small-chart-ends) { grid-template-columns: auto minmax(0, 1fr) auto; }
+
+/* The name of each line at its height on the last session, as the scale's values are placed. */
+.small-chart-ends {
+  display: grid;
+  color: var(--ink-muted);
+  font-size: var(--font-size-2xs);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--line-height-tight);
+}
+
+.small-chart-ends span {
+  position: relative;
+  top: var(--down);
+  grid-area: 1 / 1;
+  align-self: start;
+  transform: translateY(-50%);
+}
+
+.small-chart-ends .is-chosen {
+  color: var(--accent);
+  font-weight: var(--font-weight-semibold);
+}

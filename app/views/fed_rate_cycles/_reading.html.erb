@@ -1,0 +1,5 @@
+<%# locals: (page:) %>
+<%= section_title t("fed_rate_cycles.reading.title", count: page.result.turns.size) %>
+<% fed_turn_reading_notes(page).each do |note| %>
+  <p class="mt-2"><%= note %></p>
+<% end %>

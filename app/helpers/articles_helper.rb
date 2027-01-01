@@ -30,6 +30,8 @@ module ArticlesHelper
   def article_short_date(date) = article_time(date, "short_date")
   def article_compact_date(date) = article_time(date, "compact_date")
 
+  def article_growth(growth, precision: 1) = article_percent(growth && ((growth - 1) * 100), precision: precision)
+
   # +unit+ is false in a table whose header already says that its figures are percentages.
   def article_percent(value, signed: true, precision: 1, unit: true)
     return "—" if value.nil?
