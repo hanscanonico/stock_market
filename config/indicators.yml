@@ -69,6 +69,7 @@ rsi:
     - 50
     - 70
     - 100
+  unitless: true
   group: momentum
   guide: rsi-indicator
 macd:
@@ -168,6 +169,7 @@ stochastic:
     - 50
     - 80
     - 100
+  unitless: true
   group: momentum
   guide: stochastic-oscillator
 atr:
@@ -220,6 +222,7 @@ adx:
     28: rgb(139, 92, 246)
   warmup_periods: 7
   paned: true
+  unitless: true
   group: trend
   guide: adx-indicator
 parabolic_sar:
@@ -301,6 +304,7 @@ cci:
     - 0
     - 100
     - 200
+  unitless: true
   group: momentum
 obv:
   abbr: OBV
@@ -341,6 +345,7 @@ mfi:
     - 50
     - 80
     - 100
+  unitless: true
   group: volume
   guide: volume-indicators-obv-mfi-cmf
 williams_r:
@@ -375,6 +380,7 @@ williams_r:
     - -50
     - -20
     - 0
+  unitless: true
   group: momentum
 vwap:
   abbr: VWAP
@@ -449,6 +455,7 @@ aroon:
     - 50
     - 75
     - 100
+  unitless: true
   group: trend
   guide: adx-indicator
 stochastic_rsi:
@@ -487,6 +494,7 @@ stochastic_rsi:
     - 50
     - 80
     - 100
+  unitless: true
   group: momentum
   guide: stochastic-oscillator
 supertrend:
@@ -558,6 +566,7 @@ cmf:
     - 0
     - 0.5
     - 1
+  unitless: true
   group: volume
   guide: volume-indicators-obv-mfi-cmf
 roc:
@@ -579,6 +588,7 @@ roc:
   paned: true
   pane:
     zeroLine: true
+  unitless: true
   group: momentum
 awesome_oscillator:
   abbr: AO
@@ -693,6 +703,7 @@ trix:
   paned: true
   pane:
     zeroLine: true
+  unitless: true
   group: momentum
 ppo:
   abbr: PPO
@@ -723,6 +734,7 @@ ppo:
   pane:
     type: bar
     zeroLine: true
+  unitless: true
   group: momentum
   guide: macd-indicator
 dpo:
@@ -759,6 +771,7 @@ tsi:
   paned: true
   pane:
     zeroLine: true
+  unitless: true
   group: momentum
 ultimate_oscillator:
   abbr: UO
@@ -783,6 +796,7 @@ ultimate_oscillator:
     - 50
     - 70
     - 100
+  unitless: true
   group: momentum
 fisher_transform:
   abbr: Fisher
@@ -803,6 +817,7 @@ fisher_transform:
   paned: true
   pane:
     zeroLine: true
+  unitless: true
   group: momentum
 adl:
   abbr: ADL
@@ -843,6 +858,7 @@ mass_index:
     color: rgb(249, 115, 22)
   warmup_extra: 60
   paned: true
+  unitless: true
   group: trend
 vortex:
   abbr: Vortex
@@ -870,6 +886,7 @@ vortex:
     28: rgb(139, 92, 246)
   warmup_extra: 56
   paned: true
+  unitless: true
   group: trend
   guide: adx-indicator
 klinger:
@@ -918,6 +935,7 @@ chaikin_volatility:
   paned: true
   pane:
     zeroLine: true
+  unitless: true
   group: volatility
   params:
     period: 10
@@ -934,6 +952,7 @@ coppock_curve:
   paned: true
   pane:
     zeroLine: true
+  unitless: true
   group: momentum
 heikin_ashi:
   abbr: HA
@@ -1034,6 +1053,7 @@ chande_momentum_oscillator:
     14: rgb(234, 179, 8)
     20: rgb(161, 98, 7)
   paned: true
+  unitless: true
   group: momentum
 choppiness_index:
   abbr: CHOP
@@ -1051,6 +1071,7 @@ choppiness_index:
     20: rgb(139, 92, 246)
     50: rgb(109, 40, 217)
   paned: true
+  unitless: true
   group: volatility
 chaikin_oscillator:
   abbr: ChaikinOsc

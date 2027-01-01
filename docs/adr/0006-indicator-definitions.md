@@ -35,6 +35,9 @@ could disagree with the chart beside it or never match.
   one of them and the price reads its value on the previous bar, as breakout systems do, and its sentence says so. The
   chart still draws each day's own channel. The contract spec holds every line a price is compared with to being
   passed in both directions.
+- **Some values mean the same on any asset** (added 2027-01-01). `unitless` marks the indicators that don't change with
+  an asset's price, currency or volume, such as the RSI. Only those rank assets against a number, as the screener does
+  for what came closest. The contract spec multiplies prices and volumes to hold every entry to it, both ways.
 - **Warmup is a tested promise.** At `rows_needed`, every alert output must have a value within 1% of
   its full-history value, measured against the output's typical size because a share of the value
   itself explodes where a series crosses zero. Smoothed indicators settle over a multiple of their

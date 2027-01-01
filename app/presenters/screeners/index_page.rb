@@ -78,6 +78,9 @@ module Screeners
       @matches ||= compute_matches
     end
 
+    # The assets that came closest when none matches.
+    def closest = criteria.valid? ? scan.closest : []
+
     def scan_fingerprint
       @scan_fingerprint ||= Fingerprint.for(condition: criteria, category: selected_category, user: @user)
     end
@@ -98,7 +101,7 @@ module Screeners
     end
 
     def scan_cache_key
-      key = "screener/scan/v2/#{scan_fingerprint}"
+      key = "screener/scan/v3/#{scan_fingerprint}"
       return key unless selected_category == AssetScope::WATCHLIST
 
       "#{key}/#{watchlist_items.cache_key_with_version}"
