@@ -44,6 +44,17 @@ RSpec.describe "Super Bowl indicator" do
       end
     end
 
+    it "draws the years of each conference, from the best to the worst", :aggregate_failures do
+      seed(closes)
+      visit "/super-bowl-indicator"
+
+      chart = find("figure", text: "The S&P 500 in those years, from the best to the worst")
+      expect(JSON.parse(chart["data-chart-reading-points-value"]).map { |_, _, (text)| text })
+        .to eq(["2022 · Los Angeles Rams · NFC · +20.0%", "2025 · Philadelphia Eagles · NFC · −5.0%", "2024 · Kansas City Chiefs · AFC · +20.0%",
+                "2009 · Pittsburgh Steelers · AFC · +10.0%", "2023 · Kansas City Chiefs · AFC · −10.0%"])
+      expect(chart.find(".small-chart-names", visible: :all).text(:all).squish).to eq("NFC won AFC won")
+    end
+
     it "sets the last twenty full years apart in a long history" do
       seed((1966..2025).index_by { |year| "#{year}-12-31" })
       visit "/super-bowl-indicator"

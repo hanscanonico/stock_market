@@ -7,6 +7,9 @@
   <p class="mt-2"><%= t("super_bowls.next_game", date: l(page.next_game, format: :session)) %></p>
 <% end %>
 <%= section_title t("super_bowls.record_table") %>
+<% if (chart = page.chart) %>
+  <%= render "shared/column_chart", chart: chart, **super_bowls_chart_words(chart) %>
+<% end %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("super_bowls.record_table") %>">
   <table class="period-table period-table-compact">
     <thead>
