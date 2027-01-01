@@ -1,0 +1,20 @@
+<%# locals: (market:, spans:) %>
+<figure class="small-chart">
+  <figcaption><p class="small-chart-title"><%= t("milestones.spans") %></p></figcaption>
+  <div class="milestone-spans" aria-hidden="true">
+    <% spans.spans.each do |span| %>
+      <span class="milestone-spans-level"><%= milestone_level(market, span.level) %></span>
+      <div class="milestone-spans-room">
+        <% spans.years.each_value do |across| %>
+          <span class="milestone-spans-year" style="--start: <%= across %>%"></span>
+        <% end %>
+        <span class="milestone-span" style="--start: <%= span.start %>%; --size: <%= span.size %>%"></span>
+      </div>
+    <% end %>
+    <div class="small-chart-names">
+      <% spans.years.each do |year, across| %>
+        <span style="--across: <%= across %>"><%= year %></span>
+      <% end %>
+    </div>
+  </div>
+</figure>

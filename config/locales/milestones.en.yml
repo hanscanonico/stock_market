@@ -16,6 +16,7 @@ en:
       price_html: "It is above <strong>%{level}</strong> at the current price, and has never closed that high."
       close_html: "It closed above <strong>%{level}</strong> on %{date}, for the first time."
     table: "%{name}: first close above each level, and last close below"
+    spans: "From the first close above each level to the last close below it"
     columns:
       level: "Level"
       reached: "First close above"

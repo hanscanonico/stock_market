@@ -1,0 +1,41 @@
+.milestone-spans {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.milestone-spans-level {
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  text-align: end;
+}
+
+/* The rooms touch, so that their pieces of a year's line make one. */
+.milestone-spans-room { position: relative; }
+
+.milestone-spans-year,
+.milestone-span { position: absolute; }
+
+.milestone-spans-year {
+  inset-block: 0;
+  left: var(--start);
+  border-left: var(--border-width-1) solid var(--line);
+}
+
+/* A level never closed below keeps a mark on its day, inside the chart. */
+.milestone-span {
+  inset-block: var(--space-1);
+  left: min(var(--start), 100% - var(--space-1));
+  width: max(var(--size), var(--space-1));
+  background: var(--accent);
+}
+
+@media (forced-colors: active) {
+  .milestone-span { background: CanvasText; }
+}
+
+@media print {
+  .milestone-span { print-color-adjust: exact; }
+}
