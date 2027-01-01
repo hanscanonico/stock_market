@@ -81,6 +81,7 @@ en:
       elections: "The CAC 40 before and after each presidential election since 1995."
       super_bowls: "The winner of each Super Bowl, and what the S&P 500 did that year."
       stock_splits: "US stocks that split this year or in the two before, and their price change since."
+      wars_and_attacks: "The S&P 500 after each war or attack since 1939, beside any day."
       bear_markets: "Every fall of 20% or more, and what came next."
       corrections: "Every fall of 10% or more, and how long the index took to be back at its high."
       yearly_falls: "How far each index fell within each year, and how the year ended."

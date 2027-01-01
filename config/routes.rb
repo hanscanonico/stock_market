@@ -26,6 +26,7 @@ Rails.application.routes.draw do
   get ".well-known/oauth-protected-resource", to: "oauth/protected_resources#show"
 
   get "alpha-arena/claude/purchases.csv", to: "arena/claude_purchases#index", as: :arena_claude_purchases
+  get "stocks-after-wars-and-attacks.csv", to: "war_list_files#show", as: :war_list_file, format: false
   get "alpha-arena/:study.csv", to: "arena/study_files#show", as: :arena_study_file,
                                 study: /buy-and-hold|stop-loss|take-profit|indicator-settings|single-asset/
 
@@ -222,6 +223,7 @@ Rails.application.routes.draw do
     resources :super_bowls, path: "super-bowl-indicator", only: :index
     get "dogs-of-the-dow", to: "dogs_of_the_dow#index", as: :dogs_of_the_dow
     get "after-an-ipo", to: "ipos#index", as: :ipos
+    get "stocks-after-wars-and-attacks", to: "wars_and_attacks#index", as: :wars_and_attacks
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
     resources :fed_chairs, path: "stocks-by-fed-chair", only: :index

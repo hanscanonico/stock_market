@@ -1,0 +1,27 @@
+<%# locals: (page:) %>
+<%= section_title t("wars_and_attacks.summary.title") %>
+<p class="text-muted text-sm mt-1"><%= t("wars_and_attacks.summary.legend") %></p>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("wars_and_attacks.summary.label") %>">
+  <table class="period-table period-table-compact period-table-wrapping" id="war_summary">
+    <thead>
+      <tr>
+        <% %w[after cases any chance].each do |column| %>
+          <th scope="col"><%= t("wars_and_attacks.summary.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rows.each do |row| %>
+        <tr>
+          <th scope="row"><%= war_horizon(row) %> <span class="period-table-note"><%= war_sessions(row.sessions) %></span></th>
+          <td class="<%= article_change_class(row.cases.change) %>"><%= article_percent(row.cases.change) %>
+            <span class="period-table-note"><%= t("wars_and_attacks.summary.of", share: market_event_rises(row.cases), count: row.cases.total) %></span></td>
+          <td class="<%= article_change_class(row.any.change) %>"><%= article_percent(row.any.change) %>
+            <span class="period-table-note"><%= market_event_rises(row.any) %></span></td>
+          <td><%= war_share(row.chance) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-muted text-sm mt-2"><%= t("market_events.show.reading.luck") %></p>

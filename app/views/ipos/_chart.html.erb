@@ -2,18 +2,11 @@
 <% chart = page.chart %>
 <% name = page.called(standing.listing) %>
 <% outside = chart.outside %>
-<% readings = chart.readings.map { [it.across, 0, ipo_reading(it, name)] } %>
 <%= section_title t("ipos.chart.title", name: name) %>
-<%= render layout: "shared/small_chart", locals: {
-      kind: "ipo-chart", title: nil, label: t("ipos.chart.label", name: name, sessions: ipo_sessions(page.window)),
-      names: chart.names.map { |sessions, across| [number_with_delimiter(sessions), across] },
-      levels: chart_levels(chart) { ipo_change(it, precision: 0) }, readings: readings
-    } do %>
-  <path class="ipo-chart-outer" d="<%= chart.outer %>" />
-  <path class="ipo-chart-inner" d="<%= chart.inner %>" />
-  <path class="ipo-chart-middle" d="<%= chart.middle %>" />
-  <path class="ipo-chart-chosen" d="<%= chart.chosen %>" />
-<% end %>
+<%= render "shared/ages_chart", chart: chart,
+                                label: t("ipos.chart.label", name: name, sessions: ipo_sessions(page.window)),
+                                reading: ->(reading) { ipo_reading(reading, name) },
+                                level: ->(growth) { ipo_change(growth, precision: 0) } %>
 <p class="text-muted text-sm mt-2">
   <%= t("ipos.chart.axis") %>. <%= t("ipos.chart.note") %>
   <%= t("ipos.chart.outside", session: number_with_delimiter(outside.session), above: t("ipos.chart.stocks", count: outside.above), below: outside.below) %>

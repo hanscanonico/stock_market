@@ -52,7 +52,8 @@ module MarketStatistics
       "/stocks-by-fed-chair" => "fed_chairs",
       "/cac-40-elections" => "elections",
       "/super-bowl-indicator" => "super_bowls",
-      "/stock-splits" => "stock_splits"
+      "/stock-splits" => "stock_splits",
+      "/stocks-after-wars-and-attacks" => "wars_and_attacks"
     },
     falls: {
       "/bear-markets" => "bear_markets",

@@ -1,0 +1,30 @@
+<% set_seo(**war_seo(@page), canonical: wars_and_attacks_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("wars_and_attacks.title") %></h1>
+  <% if @page.result %>
+    <p class="page-lead"><%= t("wars_and_attacks.intro", year: @page.first_date.year, count: @page.cases.size) %></p>
+    <p class="text-lg mt-4" id="war_answer"><%= war_answer(@page) %></p>
+    <% war_chances(@page).each do |chance| %>
+      <p class="mt-2"><%= chance %></p>
+    <% end %>
+    <%= render layout: "shared/sections" do %>
+      <%= render "summary", page: @page %>
+      <%= render "year", page: @page %>
+      <%= render "chart", page: @page if @page.earlier.any? %>
+      <%= render "cases", page: @page %>
+      <%= render "falls", page: @page %>
+      <%= render "rule", page: @page %>
+      <%= render "reading", page: @page %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to MarketStatistics.name_of("bear_markets"), bear_markets_path %></li>
+        <li><%= link_to MarketStatistics.name_of("corrections"), corrections_path %></li>
+        <li><%= link_to MarketStatistics.name_of("market_events"), market_events_path %></li>
+        <li><%= link_to MarketStatistics.name_of("extremes"), extremes_path %></li>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

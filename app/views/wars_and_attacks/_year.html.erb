@@ -1,0 +1,27 @@
+<%# locals: (page:) %>
+<%= section_title t("wars_and_attacks.year.title") %>
+<div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("wars_and_attacks.year.label") %>">
+  <table class="period-table period-table-compact period-table-wrapping" id="war_year">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("wars_and_attacks.year.figure") %></th>
+        <% %w[cases any chance].each do |column| %>
+          <th scope="col"><%= t("wars_and_attacks.summary.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.figures.each do |figure| %>
+        <tr>
+          <th scope="row"><%= war_figure_name(figure) %></th>
+          <td class="<%= war_figure_class(figure, figure.cases) %>"><%= war_figure(figure, figure.cases) %>
+            <span class="period-table-note"><%= t("wars_and_attacks.year.count", count: figure.count) %></span></td>
+          <td class="<%= war_figure_class(figure, figure.any) %>"><%= war_figure(figure, figure.any) %></td>
+          <td><%= war_share(figure.chance) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="mt-2"><%= t("wars_and_attacks.year.back") %></p>
+<p class="text-muted text-sm mt-2"><%= t("wars_and_attacks.year.other_count") %></p>

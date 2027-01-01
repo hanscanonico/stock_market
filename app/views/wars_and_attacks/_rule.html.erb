@@ -1,0 +1,13 @@
+<%# locals: (page:) %>
+<%= section_title t("wars_and_attacks.rule.title") %>
+<p class="mt-2"><%= t("wars_and_attacks.rule.counted") %></p>
+<p class="mt-2"><%= t("wars_and_attacks.rule.clock") %></p>
+<h3 class="mt-4"><%= t("wars_and_attacks.rule.lists") %></h3>
+<ul class="mt-2">
+  <% page.lists.each do |list| %>
+    <li class="mt-1"><%= war_list_line(page, list) %></li>
+  <% end %>
+</ul>
+<p class="mt-2"><%= t("wars_and_attacks.rule.new") %></p>
+<p class="mt-2"><%= link_to t("wars_and_attacks.rule.download"), war_list_file_path %></p>
+<%= war_dataset(page) %>

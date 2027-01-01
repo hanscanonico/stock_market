@@ -36,6 +36,7 @@ module Sitemaps
       "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
       "/dogs-of-the-dow" => [DogsOfTheDow::IndexPage, "daily"],
       "/after-an-ipo" => [Ipos::IndexPage, "daily"],
+      "/stocks-after-wars-and-attacks" => [WarsAndAttacks::IndexPage, "daily"],
       "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
       "/stocks-by-president" => [Presidents::IndexPage, "daily"],
       "/stocks-by-fed-chair" => [FedChairs::IndexPage, "daily"],

@@ -11,6 +11,7 @@ class MarketStatisticsPrewarmJob < ApplicationJob
     MarketEvents::IndexPage.build.prepare
     ThenAndNow::ReadyPair::ALL.each { |ready| ThenAndNow::ShowPage.new(ready: ready).prepare }
     Ipos::AgesService.call
+    WarsAndAttacks::CasesService.call
     prepare_year_numbers
     StockPicksRaces.years.each { |year| StockPicksRaces::ShowPage.build(year: year).lines }
   end

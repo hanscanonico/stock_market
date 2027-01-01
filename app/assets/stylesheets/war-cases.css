@@ -1,0 +1,5 @@
+.war-cases tbody th { hyphens: auto; }
+
+@media (max-width: 22em) {
+  .war-cases :is(td, thead th:not(:first-child)) { padding-left: var(--space-1); }
+}

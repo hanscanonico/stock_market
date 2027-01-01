@@ -74,9 +74,7 @@ module MarketEvents
         changes = cases.filter_map { |found| found.changes[index] }
         ordinary = changes_over(ordinary_closes, sessions)
         after, any = [changes, ordinary].map { EventOutcome.of(it) }
-        if changes.size >= FEWEST_CASES
-          chance = Chance.of(changes, ordinary, random: random, median: after.change, ordinary_median: any.change)
-        end
+        chance = Chance.of(changes, ordinary, random: random) if changes.size >= FEWEST_CASES
         Row.new(horizon: horizon, sessions: sessions, cases: after, any: any, chance: chance)
       end
     end

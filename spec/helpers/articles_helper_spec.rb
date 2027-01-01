@@ -16,6 +16,7 @@ RSpec.describe ArticlesHelper do
     it "drops the sign on request and for values that round to zero" do
       expect(helper.article_percent(12.3, signed: false)).to eq("12.3%")
       expect(helper.article_percent(-0.004)).to eq("0.0%")
+      expect(helper.article_percent(0.004)).to eq("0.0%")
     end
 
     it "prints a dash for a missing value" do

@@ -1,0 +1,259 @@
+# The lists that name wars and attacks, and each event two of them name (docs/adr/0063-wars-and-attacks.md).
+# +news+ is New York's date of the first news, +after_close+ when it came after that day's close.
+lists:
+  rbc:
+    publisher: "RBC Wealth Management"
+    title: "Then and now: Market reactions to military conflicts and what they mean today"
+    url: "https://www.rbcwealthmanagement.com/en-us/insights/then-and-now-market-reactions-to-military-conflicts-and-what-they-mean-today"
+    published: 2026-03-05
+  lpl:
+    publisher: "LPL Research"
+    title: "Iran Escalation: How Markets Have Reacted to Geopolitical Events"
+    url: "https://www.lpl.com/research/blog/iran-escalation-how-markets-have-reacted-to-geopolitical-events.html"
+    published: 2026-03-04
+  carson:
+    publisher: "Carson Investment Research"
+    title: "What Happens If The US Attacks Iran?"
+    url: "https://www.carsongroup.com/insights/blog/what-happens-if-the-us-attacks-iran"
+    published: 2026-02-25
+  ycharts:
+    publisher: "YCharts"
+    title: "How Markets Absorb Geopolitical Uncertainty Over Time"
+    url: "https://get.ycharts.com/resources/blog/markets-geopolitical-uncertainty/"
+    published: 2026-03-09
+  first_trust:
+    publisher: "First Trust"
+    title: "Wars, Geopolitical Shocks & the Stock Market"
+    url: "https://www.ftportfolios.com/Commentary/Insights/2026/10/2/wars-geopolitical-shocks--the-stock-market-client-resource-kit---third-quarter-2026"
+    published: 2026-10-02
+  hartford:
+    publisher: "Hartford Funds, with Ned Davis Research"
+    title: "Military Conflicts May Rattle Markets, But Not for Long"
+    url: "https://www.hartfordfunds.com/dam/en/docs/pub/whitepapers/CCWP114.pdf"
+    published: 2026-03-01
+  deutsche_bank:
+    publisher: "Deutsche Bank Research, in a DWS paper"
+    title: "Is Mr. Market Apolitical? Not quite"
+    url: "https://download.dws.com/download/asset/inline/21fe3ff1-557f-448e-a274-814ea4c43627?tenant=Dwscom"
+    published: 2024-07-01
+  first_citizens:
+    publisher: "First Citizens Wealth"
+    title: "Navigating Uncertainty"
+    url: "https://www.firstcitizens.com/content/dam/firstcitizens/pdfs/wealth/market-outlook/2026/march-basis-points.pdf"
+    published: 2026-03-11
+events:
+  - key: czechoslovakia
+    kind: war
+    news: 1939-03-14
+    lists: [deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/German_occupation_of_Czechoslovakia"
+  - key: france
+    kind: war
+    news: 1940-05-09
+    after_close: true
+    lists: [lpl, carson, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Battle_of_France"
+  - key: pearl_harbor
+    kind: attack
+    news: 1941-12-07
+    lists: [lpl, carson, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"
+  - key: korea
+    kind: war
+    news: 1950-06-24
+    lists: [rbc, lpl, carson, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Korean_War"
+  - key: hungary
+    kind: war
+    news: 1956-10-23
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/Hungarian_Revolution_of_1956"
+  - key: suez
+    kind: war
+    news: 1956-10-29
+    lists: [lpl, carson, first_trust, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Suez_Crisis"
+  - key: cuba
+    kind: war
+    news: 1962-10-22
+    lists: [rbc, lpl, carson, ycharts, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+  - key: tonkin
+    kind: attack
+    news: 1964-08-02
+    lists: [rbc, lpl, carson, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Gulf_of_Tonkin_incident"
+  - key: six_day_war
+    kind: war
+    news: 1967-06-05
+    lists: [rbc, lpl, carson, first_trust, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Six-Day_War"
+  - key: tet
+    kind: war
+    news: 1968-01-29
+    lists: [rbc, lpl, carson, first_trust]
+    source: "https://en.wikipedia.org/wiki/Tet_Offensive"
+  - key: cambodia
+    kind: war
+    news: 1970-04-28
+    after_close: true
+    lists: [rbc, hartford]
+    source: "https://en.wikipedia.org/wiki/Cambodian_campaign"
+  - key: munich
+    kind: attack
+    news: 1972-09-04
+    after_close: true
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/Munich_massacre"
+  - key: yom_kippur
+    kind: war
+    news: 1973-10-06
+    lists: [rbc, lpl, carson, first_trust, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Yom_Kippur_War"
+  - key: tehran_embassy
+    kind: attack
+    news: 1979-11-04
+    lists: [hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Iran_hostage_crisis"
+  - key: afghanistan_1979
+    kind: war
+    news: 1979-12-26
+    lists: [rbc, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Soviet%E2%80%93Afghan_War"
+  - key: grenada
+    kind: war
+    news: 1983-10-25
+    lists: [rbc, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/United_States_invasion_of_Grenada"
+  - key: libya_1986
+    kind: attack
+    news: 1986-04-14
+    after_close: true
+    lists: [hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/1986_United_States_bombing_of_Libya"
+  - key: panama
+    kind: war
+    news: 1989-12-20
+    lists: [rbc, hartford]
+    source: "https://en.wikipedia.org/wiki/United_States_invasion_of_Panama"
+  - key: kuwait
+    kind: war
+    news: 1990-08-01
+    after_close: true
+    lists: [rbc, lpl, carson, ycharts, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Iraqi_invasion_of_Kuwait"
+  - key: desert_storm
+    kind: war
+    news: 1991-01-16
+    after_close: true
+    lists: [rbc, hartford]
+    source: "https://en.wikipedia.org/wiki/Gulf_War"
+  - key: wtc_1993
+    kind: attack
+    news: 1993-02-26
+    lists: [lpl, carson, hartford]
+    source: "https://en.wikipedia.org/wiki/1993_World_Trade_Center_bombing"
+  - key: kosovo
+    kind: war
+    news: 1999-03-24
+    lists: [rbc, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/NATO_bombing_of_Yugoslavia"
+  - key: uss_cole
+    kind: attack
+    news: 2000-10-12
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/USS_Cole_bombing"
+  - key: september_11
+    kind: attack
+    news: 2001-09-11
+    lists: [lpl, carson, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/September_11_attacks"
+  - key: afghanistan_2001
+    kind: war
+    news: 2001-10-07
+    lists: [rbc, first_trust]
+    source: "https://en.wikipedia.org/wiki/United_States_invasion_of_Afghanistan"
+  - key: iraq
+    kind: war
+    news: 2003-03-19
+    after_close: true
+    lists: [rbc, lpl, carson, ycharts, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/2003_invasion_of_Iraq"
+  - key: madrid
+    kind: attack
+    news: 2004-03-11
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/2004_Madrid_train_bombings"
+  - key: london
+    kind: attack
+    news: 2005-07-07
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/7_July_2005_London_bombings"
+  - key: libya_2011
+    kind: war
+    news: 2011-03-19
+    lists: [deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/2011_military_intervention_in_Libya"
+  - key: boston
+    kind: attack
+    news: 2013-04-15
+    lists: [lpl, carson, first_trust]
+    source: "https://en.wikipedia.org/wiki/Boston_Marathon_bombing"
+  - key: crimea
+    kind: war
+    news: 2014-02-26
+    after_close: true
+    lists: [lpl, carson, ycharts, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Annexation_of_Crimea_by_the_Russian_Federation"
+  - key: syria_2014
+    kind: war
+    news: 2014-09-22
+    after_close: true
+    lists: [deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/American-led_intervention_in_Syria"
+  - key: syria_2017
+    kind: attack
+    news: 2017-04-06
+    after_close: true
+    lists: [lpl, carson, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/2017_Shayrat_missile_strike"
+  - key: abqaiq
+    kind: attack
+    news: 2019-09-13
+    after_close: true
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/Abqaiq%E2%80%93Khurais_attack"
+  - key: soleimani
+    kind: attack
+    news: 2020-01-02
+    after_close: true
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/Assassination_of_Qasem_Soleimani"
+  - key: ukraine
+    kind: war
+    news: 2022-02-23
+    after_close: true
+    lists: [rbc, lpl, carson, ycharts, first_trust, hartford, deutsche_bank, first_citizens]
+    source: "https://en.wikipedia.org/wiki/Russian_invasion_of_Ukraine"
+  - key: hamas
+    kind: attack
+    news: 2023-10-06
+    after_close: true
+    lists: [lpl, carson, first_trust, hartford, deutsche_bank]
+    source: "https://en.wikipedia.org/wiki/7_October_attacks"
+  - key: iran_israel_2024
+    kind: attack
+    news: 2024-04-13
+    lists: [lpl, carson]
+    source: "https://en.wikipedia.org/wiki/April_2024_Iranian_strikes_on_Israel"
+  - key: twelve_day_war
+    kind: war
+    news: 2025-06-12
+    after_close: true
+    lists: [rbc, lpl, carson, hartford]
+    source: "https://en.wikipedia.org/wiki/Iran%E2%80%93Israel_war"
+  - key: iran_2026
+    kind: war
+    news: 2026-02-28
+    lists: [lpl, first_trust, hartford]
+    source: "https://en.wikipedia.org/wiki/2026_Iran_war"
