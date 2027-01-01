@@ -21,6 +21,9 @@ en:
       afc: "AFC"
     this_year: "The S&P 500 in %{year}"
     record_table: "The S&P 500 in the years that each conference won"
+    chart:
+      title: "The S&P 500 in those years, from the best to the worst"
+      label: "Change of the S&P 500 in the years that an NFC team won, from the best to the worst, then in those that an AFC team won"
     sides:
       nfc: "NFC won"
       afc: "AFC won"

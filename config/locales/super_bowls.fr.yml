@@ -21,6 +21,9 @@ fr:
       afc: "AFC"
     this_year: "Le S&P 500 en %{year}"
     record_table: "Le S&P 500 les années où chaque conférence a gagné"
+    chart:
+      title: "Le S&P 500 ces années-là, de la meilleure à la pire"
+      label: "Variation du S&P 500 les années où une équipe de la NFC a gagné, de la meilleure à la pire, puis celles où une équipe de l'AFC a gagné"
     sides:
       nfc: "Victoire NFC"
       afc: "Victoire AFC"

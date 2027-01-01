@@ -52,6 +52,12 @@ module SuperBowls
       { nfc: Tally.new(years: sides.fetch(:nfc, [])), afc: Tally.new(years: sides.fetch(:afc, [])), all: record }
     end
 
+    # The years of each conference side by side, each from the best to the worst.
+    def chart
+      ranked = by_winner.values_at(:nfc, :afc).flat_map { |tally| tally.years.sort_by { -it.change } }
+      Charts::Columns.new(ranked.index_with { |year| [year.change] }) if ranked.many?
+    end
+
     def next_game = (SuperBowlWinners::NEXT_GAME if Date.current <= SuperBowlWinners::NEXT_GAME)
 
     private
