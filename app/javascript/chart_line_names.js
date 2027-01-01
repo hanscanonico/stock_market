@@ -27,16 +27,23 @@ function cut(text, fits) {
   return `${letters.join("").trimEnd()}…`
 }
 
-// On two rows once too long for one.
+// The names of up to three lines have room for a third row.
+const mostRows = (chart) => namedLines(chart).length > 3 ? 2 : 3
+
+// On several rows once too long for one.
 function rowsOf(chart, name) {
   const { ctx, width } = chart
   const most = Math.min(LONGEST_NAME, width * MOST)
   const fits = (text) => ctx.measureText(text).width <= most
   setFont(chart, BOLD)
-  const words = name.split(" ")
-  let first = words.shift()
-  while (words.length > 0 && fits(`${first} ${words[0]}`)) first += ` ${words.shift()}`
-  return (words.length > 0 ? [first, words.join(" ")] : [first]).map((row) => cut(row, fits))
+  const [start, ...words] = name.split(" ")
+  const rows = [start]
+  for (const word of words) {
+    const longer = `${rows.at(-1)} ${word}`
+    if (rows.length === mostRows(chart) || fits(longer)) rows.splice(-1, 1, longer)
+    else rows.push(word)
+  }
+  return rows.map((row) => cut(row, fits))
 }
 
 function extremes(values) {

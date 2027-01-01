@@ -17,7 +17,7 @@ RSpec.describe "The names of a chart's lines", :js do
     price_chart_id
   end
 
-  # Of each line: its name, on one row or two, the figure under it, and the height between the first and the last.
+  # Of each line: its name, on one row to three, the figure under it, and the height between the first and the last.
   def names
     beside_the_plot.slice_after { |text, *| text.match?(/\A[+-]?[$€]?[\d,.]+[%M]?\z/) }.map do |*rows, figure|
       [rows.map(&:first).join("\n"), figure.first, (rows.first.last + figure.last) / 2]
@@ -150,6 +150,17 @@ RSpec.describe "The names of a chart's lines", :js do
     end
   end
 
+  it "take a third row on a chart of up to three lines, and are cut after the last", :aggregate_failures do
+    open_comparison
+    long = "Taiwan Semiconductor Manufacturing Company Limited Holdings"
+    read_price_chart("{ chart.data.datasets[0].name = '#{long}'; chart.update('none') }")
+    expect(names.map(&:first)).to include(a_string_matching(/\ATaiwan\nSemiconductor\nManufacturing.*…\z/))
+
+    read_price_chart("{ chart.data.datasets.push(...chart.data.datasets.map((line) => ({ ...line }))); chart.update('none') }")
+    expect(names.map(&:first)).to include(a_string_matching(/\ATaiwan\nSemiconductor.*…\z/))
+    expect(past_the_edge).to be <= 0
+  end
+
   context "with a gain of thousands of percent" do
     let(:growing) { { "AAPL" => 60.0, "MSFT" => 0.1 } }
 
@@ -183,7 +194,7 @@ RSpec.describe "The names of a chart's lines", :js do
       simulate(asset_symbol: "^DJI")
       plot, width = plot_and_canvas
 
-      expect(names.map(&:first)).to contain_exactly("Invested", a_string_matching(/\ADow Jones\nIndustrial.*…\z/))
+      expect(names.map(&:first)).to contain_exactly("Invested", "Dow Jones\nIndustrial\nAverage")
       expect(plot).to be > width * 0.65
     end
 
