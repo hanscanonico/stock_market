@@ -181,13 +181,14 @@ RSpec.describe Arena::ReplayService do
       { "indicator_kind" => "price", "comparator" => comparator, "threshold" => threshold, "watch" => symbol }
     end
 
-    # A fear gauge closed on US holidays and silent for four weekdays, when its rules can't tell, and an Asian index.
+    # A fear gauge closed on US holidays and silent for four weekdays, when its rules can't tell, an Asian index, a coin.
     def seed_watched
       weekdays_all = weekdays(history_from, ends_on)
       seed_walk(create(:asset, symbol: "^VIX", currency: "USD", assetable: build(:assets_index)),
                 weekdays_all - us_holidays - us_silent, seed: 90, start: 20.0)
       seed_walk(create(:asset, symbol: "^N225", currency: "JPY", assetable: build(:assets_index)),
                 weekdays_all - [Date.new(2025, 2, 11)], seed: 91, start: 38_000.0)
+      seed_walk(create(:crypto, symbol: "BTC-USD"), (history_from..ends_on).to_a, seed: 92)
     end
 
     it "keeps the same books as the live engine, across markets that close at other hours and on other days" do
@@ -200,6 +201,12 @@ RSpec.describe Arena::ReplayService do
                                        "buy" => [watched("is_above", 14.8)], "sell" => [watched("is_below", 14.4)] }),
         create(:arena_agent, strategy_key: "custom_rules", horizon: "month",
                              config: { "symbols" => ["AIR.PA"], "buy" => [watched("is_above", 14.6)] }),
+        # Its rounds of February and March open on a Saturday, a day the coin has a close and the shares don't.
+        create(:arena_agent, strategy_key: "custom_rules", horizon: "month",
+                             config: { "symbols" => %w[S5 S6],
+                                       "buy" => [watched("is_above", 100, "BTC-USD")
+                                                 .merge("compare_kind" => "sma", "compare_period" => 5,
+                                                        "compare_output" => "value").except("threshold")] }),
         create(:arena_agent, strategy_key: "custom_rules", horizon: "continuous", public: false, user: create(:user),
                              config: { "category" => "stock", "top_n" => 3, "rank_by" => "strongest",
                                        "buy" => [{ "indicator_kind" => "price", "comparator" => "is_above",
