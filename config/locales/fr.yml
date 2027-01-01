@@ -109,7 +109,7 @@ fr:
   account:
     emails:
       title: "E-mails"
-      text: "Vous activez et désactivez vos e-mails sur ces pages."
+      text: "Chaque e-mail régulier se termine par un lien qui arrête ceux du même type. Vous pouvez aussi les activer et les désactiver ici\_:"
       colon: "\_:"
       alerts: "vos alertes, les fortes variations de vos favoris, les stratégies que vous suivez et les transactions de Claude."
       searches: "les nouveaux résultats de chaque recherche."

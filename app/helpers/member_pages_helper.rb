@@ -10,9 +10,13 @@ module MemberPagesHelper
   end
 
   def email_pages
-    pages = { alerts: [t("alerts.index.title"), indicator_alerts_path],
-              searches: [t("saved_screeners.index.title"), saved_screeners_path] }
-    pages[:agents] = [t("arena.agents.index.title"), arena_agents_path] if current_user.arena_agents.exists?
+    pages = { alerts: [t("alerts.index.title"), indicator_alerts_path] }
+    if Entitlement.notify_saved_screener?(current_user)
+      pages[:searches] = [t("saved_screeners.index.title"), saved_screeners_path]
+    end
+    if Entitlement.email_arena_trades?(current_user) && current_user.arena_agents.exists?
+      pages[:agents] = [t("arena.agents.index.title"), arena_agents_path]
+    end
     pages.map { |kind, (title, address)| [title, address, t("account.emails.#{kind}")] }
   end
 
