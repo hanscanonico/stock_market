@@ -46,6 +46,11 @@ module Arena
     scope :with_last_trade, -> { select(LAST_TRADE_SQL) }
     scope :created_since, ->(time) { where(created_at: time..) }
     scope :saved, -> { where.not(name: nil) } # under a name of its owner's
+    # Stored before the mix that fell as much was: docs/adr/0062-a-mix-that-fell-as-much.md.
+    scope :same_fall_due, lambda {
+      status_succeeded.where(same_fall_share_pct: nil)
+                      .where("benchmark_max_drawdown_pct < 0 AND max_drawdown_pct > benchmark_max_drawdown_pct")
+    }
     scope :saved_first, -> { order(Arel.sql("arena_backtests.name IS NULL"), created_at: :desc) }
 
     before_save :note_version, if: -> { new_record? || config_changed? }
@@ -123,6 +128,24 @@ module Arena
     end
 
     def lost? = total_return_pct.negative?
+
+    # Drawn again from the stored share, beside a test that made less than holding and fell less.
+    def same_fall
+      return @same_fall if defined?(@same_fall)
+
+      @same_fall = (SameFall.mix(benchmark, share_pct: same_fall_share_pct) if same_fall_verdict)
+    end
+
+    # Left for Arena::SameFallJob, as in the scope of the same name.
+    def same_fall_due?
+      same_fall_share_pct.nil? && benchmark_max_drawdown_pct&.negative? && fell_less?
+    end
+
+    def same_fall_verdict
+      SameFall.verdict(value: final_value, held_value: benchmark_value, fall_pct: max_drawdown_pct,
+                       held_fall_pct: benchmark_max_drawdown_pct, mix_value: same_fall_value,
+                       days: (ends_on - starts_on).to_i)
+    end
 
     def benchmark_value
       benchmark_return_pct && (STAKE * (1 + (benchmark_return_pct / 100)))

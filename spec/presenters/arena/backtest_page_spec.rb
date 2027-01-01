@@ -149,6 +149,28 @@ RSpec.describe Arena::BacktestPage do
     end
   end
 
+  describe "the mix that fell as much" do
+    it "draws it off at first, in the share stored with the test", :aggregate_failures do
+      line = described_class.for_example(build(:arena_backtest, :calmer)).chart_data[:datasets].last
+
+      expect(line).to include(label: "40% in SPY, the rest in cash", name: "40% and cash", hidden: true,
+                              toggle: Arena::LineChart::SAME_FALL)
+      expect(line[:data].map(&:round)).to eq([100_000, 80_000, 100_000, 108_400])
+    end
+
+    it "is drawn from the test's own days alone, so a test that keeps its last years for the end tells nothing of them" do
+      kept = build(:arena_backtest, :calmer, kept_until: Date.new(2029, 1, 2))
+
+      expect(described_class.for_example(kept).same_fall.points.map(&:first)).to eq(kept.equity.map(&:first))
+    end
+
+    it "leaves it out beside a test that made more than holding" do
+      made_more = build(:arena_backtest, :calmer, equity: [["2024-01-02", 100_000.0], ["2024-07-01", 80_000.0], ["2026-01-02", 130_000.0]])
+
+      expect(described_class.for_example(made_more).chart_data[:datasets].pluck(:toggle)).to all(be_nil)
+    end
+  end
+
   describe "#late_starts" do
     it "gives the range the same rules ended in, and how late the last start was" do
       backtest = create(:arena_backtest, :succeeded, late_starts: [["2025-03-08", 90_000.0], ["2025-03-13", 130_000.0],

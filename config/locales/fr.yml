@@ -1132,6 +1132,7 @@ fr:
       held: "%{asset} conservé"
       even_split: "Parts égales"
       untouched: "Sans rééquilibrage"
+      same_fall: "%{share} et liquidités"
     ai_chart:
       title: "L'IA peut-elle battre le S&P 500 ? Ou un singe ?"
       subtitle: "Croissance depuis le %{date}. Le résultat de chaque manche se reporte sur la suivante."
@@ -1608,6 +1609,18 @@ fr:
         smaller: "En chemin, la baisse a été moins forte : %{fall} au pire depuis un sommet, contre %{held_fall} en gardant %{asset}."
         larger: "En chemin, la baisse a été plus forte : %{fall} au pire depuis un sommet, contre %{held_fall} en gardant %{asset}."
         same: "En chemin, la baisse a été aussi forte : %{fall} au pire depuis un sommet, comme en gardant %{asset}."
+      same_fall:
+        a_year:
+          behind: "Avec %{share} dans %{asset} et le reste en liquidités, la baisse aurait été la même et le rendement de %{mix} par an, contre %{own} pour cette stratégie : ce simple mélange a fait mieux."
+          ahead: "Avec %{share} dans %{asset} et le reste en liquidités, la baisse aurait été la même et le rendement de %{mix} par an, contre %{own} pour cette stratégie, qui a fait mieux."
+          level: "Avec %{share} dans %{asset} et le reste en liquidités, la baisse aurait été la même et le rendement de %{mix} par an, à peu près autant que les %{own} de cette stratégie."
+        in_all:
+          behind: "Avec %{share} dans %{asset} et le reste en liquidités, la baisse aurait été la même et le rendement de %{mix} sur cette période, contre %{own} pour cette stratégie : ce simple mélange a fait mieux."
+          ahead: "Avec %{share} dans %{asset} et le reste en liquidités, la baisse aurait été la même et le rendement de %{mix} sur cette période, contre %{own} pour cette stratégie, qui a fait mieux."
+          level: "Avec %{share} dans %{asset} et le reste en liquidités, la baisse aurait été la même et le rendement de %{mix} sur cette période, à peu près autant que les %{own} de cette stratégie."
+        chosen_after: "Cette part est choisie après coup, une fois la baisse connue : un repère, pas un conseil."
+        line: "%{share} dans %{asset}, le reste en liquidités"
+        show: "Tracer ce mélange"
       years:
         title: "Année par année"
         year: "Année"

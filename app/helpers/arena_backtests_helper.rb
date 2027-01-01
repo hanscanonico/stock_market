@@ -6,7 +6,7 @@ module ArenaBacktestsHelper
 
   # All of them, in the order of the page.
   def arena_backtest_checks(page)
-    [arena_backtest_verdict(page), arena_fall_verdict(page), *arena_verdict_checks(page),
+    [arena_backtest_verdict(page), arena_fall_verdict(page), arena_same_fall_check(page), *arena_verdict_checks(page),
      arena_late_starts(page), page.benchmark_note, arena_skipped_trades(page),
      arena_random_dates_check(page.random_dates)].compact
   end
@@ -36,6 +36,18 @@ module ArenaBacktestsHelper
     outcome = { -1 => "smaller", 0 => "same", 1 => "larger" }.fetch(fall <=> held_fall)
     t(outcome, scope: "arena.backtests.fall", fall: arena_share(fall), held_fall: arena_share(held_fall),
                asset: arena_held_name(page.benchmark_symbol))
+  end
+
+  # Falling less is easy with less money in: docs/adr/0062-a-mix-that-fell-as-much.md.
+  def arena_same_fall_check(page)
+    verdict = page.same_fall_verdict or return
+    mix = page.same_fall
+    yearly = [mix.annual_return_pct, page.annual_return_pct]
+    span, rates = yearly.all? ? ["a_year", yearly] : ["in_all", [mix.return_pct, page.total_return_pct]]
+    mix_rate, own_rate = rates.map { |rate| arena_share(arena_rounded(rate.to_f, precision: 1), precision: 1) }
+    [t(verdict, scope: "arena.backtests.same_fall.#{span}", share: arena_share(mix.shown_share_pct),
+                asset: arena_held_name(page.benchmark_symbol), mix: mix_rate, own: own_rate),
+     t("arena.backtests.same_fall.chosen_after")].join(" ")
   end
 
   def arena_even_split_check(page)

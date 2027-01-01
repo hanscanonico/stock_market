@@ -51,6 +51,27 @@ FactoryBot.define do
       days_invested_pct { 20 }
     end
 
+    # Less than holding the S&P 500, with a smaller fall, beside the mix that fell as much: worked out by hand in
+    # spec/models/arena/same_fall_spec.rb. The S&P 500 halves, comes back, then gains 21%.
+    trait :calmer do
+      succeeded
+      starts_on { Date.new(2024, 1, 2) }
+      ends_on { Date.new(2026, 1, 2) }
+      benchmark_symbol { "SPY" }
+      benchmark { [["2024-01-02", 100_000.0], ["2024-07-01", 50_000.0], ["2025-01-02", 100_000.0], ["2026-01-02", 121_000.0]] }
+      equity { [["2024-01-02", 100_000.0], ["2024-07-01", 80_000.0], ["2025-01-02", 90_000.0], ["2026-01-02", 104_000.0]] }
+
+      after(:build) do |backtest|
+        curves = [backtest.equity, backtest.benchmark]
+        final_value, held_value = curves.map { |points| points.last.last }
+        fall, held_fall = curves.map { |points| Arena::EquityCurve.max_drawdown_pct(points) }
+        backtest.assign_attributes(final_value: final_value, total_return_pct: Arena::Backtest.return_pct(final_value),
+                                   benchmark_return_pct: Arena::Backtest.return_pct(held_value), max_drawdown_pct: fall,
+                                   benchmark_max_drawdown_pct: held_fall,
+                                   **Arena::SameFall.new(fall_pct: fall, benchmark: backtest.benchmark).columns)
+      end
+    end
+
     # The stored result of a ready-made strategy, belonging to nobody.
     trait :example do
       succeeded

@@ -29,7 +29,7 @@ module Arena
     delegate :status_succeeded?, :finished?, :starts_on, :ends_on, :data_through, :final_value, :total_return_pct,
              :rounds_count, :best_round_pct, :worst_round_pct, :fees_paid, :strategy_label, :frictionless?,
              :benchmark_symbol, :benchmark_return_pct, :settings, :recipe, :rulebook, :continuous?,
-             :trade_record, :random_dates, to: :@backtest
+             :trade_record, :random_dates, :same_fall_verdict, :same_fall, to: :@backtest
 
     # { buy: params, sell: params } for the alert form, on a test of one asset.
     def alerts
@@ -266,7 +266,8 @@ module Arena
     def reference_lines
       [(LineChart.held(benchmark_label, benchmark_points.map(&:last), asset: benchmark_name) if benchmark?),
        (LineChart.even_split(even_split_label, even_split_points.to_h.values_at(*points.map(&:first))) if even_split?),
-       (LineChart.untouched(untouched.values) if untouched)].compact
+       (LineChart.untouched(untouched.values) if untouched),
+       (LineChart.same_fall(same_fall, asset: benchmark_name) if same_fall)].compact
     end
 
     def agent_settings

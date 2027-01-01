@@ -43,6 +43,7 @@ export default class extends Controller {
   }
 
   #overlays = new Map()
+  #shownLines = new Map()
   #dataRequest = null
   #redrawnAt = -Infinity
   #asCandles = false
@@ -78,6 +79,7 @@ export default class extends Controller {
     if (request.signal.aborted || !this.element.isConnected) return
     this.createChart(data)
     this.#endWithLivePoint()
+    this.#showLines()
     this.#drawOverlays()
     this.#sayZoom()
     if (this.hasStatusTarget) this.statusTarget.hidden = true
@@ -267,6 +269,21 @@ export default class extends Controller {
 
     this.candleNoteTarget.hidden = !span
     if (span) this.candleSpanTarget.textContent = this.candleWordsValue[span]
+  }
+
+  // By the toggle of a line that starts hidden, drawn or taken off.
+  showLine(toggle, shown) {
+    this.#shownLines.set(toggle, shown)
+    if (!this.chart) return
+
+    this.#showLines()
+    this.chart.update()
+  }
+
+  #showLines() {
+    this.chart.data.datasets.forEach((dataset, index) => {
+      if (this.#shownLines.has(dataset.toggle)) this.chart.setDatasetVisibility(index, this.#shownLines.get(dataset.toggle))
+    })
   }
 
   replaceIndicatorDatasets(kind, datasets) {

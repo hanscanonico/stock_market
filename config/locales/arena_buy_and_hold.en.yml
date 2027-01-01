@@ -30,6 +30,7 @@ en:
       calmer:
         heading: "What a strategy did better"
         body: "It softened the falls. The worst drop was smaller than with simply holding in %{share} of the tests. In %{paid} of those, the price of that calm was a smaller final amount."
+        same_fall: "But holding less of the stock does that too. Of the tests that made less than holding with a smaller worst drop, %{share} did better than a mix of the stock and cash that fell as much, its share picked afterwards."
       method:
         same: "Each test starts with %{stake} on a single stock and trades at the daily close, at a cost of %{cost} an order. Holding buys on the first day and pays nothing."
         missing: "Only stocks that still trade today are tested, and most of those we follow are large companies that did well. Companies that went bankrupt or were bought are missing. This makes holding look better than it was."

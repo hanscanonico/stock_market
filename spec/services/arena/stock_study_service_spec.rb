@@ -37,6 +37,17 @@ RSpec.describe Arena::StockStudyService do
     expect(trend).to have_attributes(closed_trades_count: 1, winning_trades_count: 0)
   end
 
+  it "stores beside a strategy that fell less the mix of the stock and cash that fell as much", :aggregate_failures do
+    described_class.call(symbol: "KO", days: window)
+
+    trend = results["200_day_average"]
+    held = Arena::Benchmark.series(Arena::Replay::Market.trading_days(window).pluck(:date), symbol: "KO")
+    mix = Arena::SameFall.mix(held, share_pct: trend.same_fall_share_pct)
+    expect(mix.max_drawdown).to be_within(0.5).of(trend.max_drawdown_pct)
+    expect(trend.same_fall_value).to be_within(0.01).of(mix.final_value)
+    expect(Arena::StockResult.same_fall_due).to be_empty
+  end
+
   it "keeps what each month left, to the dollar, to draw the strategy beside the stock", :aggregate_failures do
     described_class.call(symbol: "KO", days: window)
 

@@ -41,6 +41,7 @@
             <th class="text-right"><%= t("arena.examples.table.held") %></th>
             <th class="text-right hidden-mobile"><%= t("arena.examples.table.even_split") %></th>
             <th class="text-right"><%= t("arena.agent.max_drawdown") %></th>
+            <th class="text-right hidden-mobile"><%= t("arena.examples.table.same_fall") %></th>
             <th class="text-right hidden-mobile"><%= t("arena.table.trades") %></th>
             <th class="text-right hidden-mobile"><%= t("arena.examples.table.since") %></th>
           </tr>
@@ -53,6 +54,7 @@
     <div class="arena-notes text-xs text-muted mt-4 mb-6">
       <p><%= t("arena.examples.note") %></p>
       <p class="hidden-mobile"><%= t("arena.examples.even_split_note") %></p>
+      <p class="hidden-mobile"><%= t("arena.examples.same_fall_note") %></p>
       <p><%= t("arena.backtests.hypothetical") %></p>
     </div>
   <% end %>

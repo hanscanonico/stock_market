@@ -28,10 +28,12 @@ module Arena
 
     def measure(template)
       run = replay(template.config.merge("symbols" => [@symbol]), starts_on: @days.first, ends_on: @days.last)
+      fall = EquityCurve.max_drawdown_pct(run.equity)
+      held = held(run.equity.map(&:first))
       { example_key: template.key, example_symbol: @symbol, starts_on: @days.first, data_through: run.data_through,
-        final_value: run.equity.last.last.round(2), max_drawdown_pct: EquityCurve.max_drawdown_pct(run.equity),
-        month_end_values: month_end_values(run.equity), **record(run), **holding(run.equity.map(&:first)),
-        created_at: Time.current }
+        final_value: run.equity.last.last.round(2), max_drawdown_pct: fall,
+        month_end_values: month_end_values(run.equity), **record(run), **holding(held),
+        **SameFall.new(fall_pct: fall, benchmark: held).columns, created_at: Time.current }
     end
 
     def record(run)
@@ -40,11 +42,11 @@ module Arena
     end
 
     # The same for every strategy, as they all trade on the stock's own days.
-    def holding(dates)
-      @holding ||= Benchmark.series(dates, symbol: @symbol).then do |series|
-        { holding_value: series.last.last.round(2), holding_max_drawdown_pct: EquityCurve.max_drawdown_pct(series),
-          holding_month_end_values: month_end_values(series) }
-      end
+    def held(dates) = @held ||= Benchmark.series(dates, symbol: @symbol)
+
+    def holding(series)
+      { holding_value: series.last.last.round(2), holding_max_drawdown_pct: EquityCurve.max_drawdown_pct(series),
+        holding_month_end_values: month_end_values(series) }
     end
 
     # To the dollar, by way of the cents, as the pages round the final amount.

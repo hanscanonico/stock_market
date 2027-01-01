@@ -25,6 +25,7 @@ en:
       list_helped: "They picked from companies that still trade today, which flatters them: an equal split over the whole list beat the S&P 500 too."
       note: "Stock and fund strategies are compared with the S&P 500, held through the SPY fund, and the crypto strategy with Bitcoin. These results are renewed every week."
       even_split_note: "\"Equal split\" spreads the stake over every asset the strategy could buy, again each year."
+      same_fall_note: "\"Same fall, with cash\" holds the benchmark and cash in the shares that fell as much as the strategy, back to them each year: shares picked afterwards, as a yardstick."
       title: "%{name}: the strategy, tested"
       back: "← All tested strategies"
       all: "All tested strategies"
@@ -41,6 +42,7 @@ en:
         strategy: "Strategy"
         held: "Holding gave"
         even_split: "Equal split"
+        same_fall: "Same fall, with cash"
         since: "Since"
       single:
         heading: "The same rules on a single asset"
@@ -49,6 +51,10 @@ en:
         now: "Where it stands now"
         winner: "%{result}, more than holding"
         tally: "Of %{total} tests on a single asset, %{won} beat simply holding it and %{calmer} had a smaller worst drop."
+        same_fall:
+          zero: "Of the %{total} that made less than holding with a smaller worst drop, none did better than a mix of their asset and cash that fell as much, picked afterwards, and %{level} did about as well."
+          one: "Of the %{total} that made less than holding with a smaller worst drop, %{count} did better than a mix of their asset and cash that fell as much, picked afterwards, and %{level} about as well."
+          other: "Of the %{total} that made less than holding with a smaller worst drop, %{count} did better than a mix of their asset and cash that fell as much, picked afterwards, and %{level} about as well."
         holding_tally:
           zero: "At the last close, none of them held its asset."
           one: "At the last close, %{count} of them held its asset."

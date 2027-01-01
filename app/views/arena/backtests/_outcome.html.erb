@@ -4,6 +4,9 @@
   <% if (fall = arena_fall_verdict(page)) %>
     <p class="arena-verdict-fall"><%= fall %></p>
   <% end %>
+  <% if (same_fall = arena_same_fall_check(page)) %>
+    <p class="arena-verdict-fall"><%= same_fall %></p>
+  <% end %>
   <p class="text-sm text-muted m-0"><%= arena_backtest_window(page) %></p>
   <% arena_verdict_checks(page).each do |check| %>
     <p class="arena-verdict-check"><%= check %></p>
@@ -11,6 +14,14 @@
   <%# Kept through the page's own updates, which would empty the chart. %>
   <%= tag.div id: "equity-#{page.backtest.token}", data: { turbo_permanent: page.live_updates? || nil } do %>
     <%= render "arena/line_chart", data: page.chart_data, options: page.chart_options, label: t("arena.backtests.show.equity") %>
+    <% if same_fall %>
+      <button type="button" class="btn btn-outline btn-sm mt-2" aria-pressed="false"
+              data-controller="chart-line-toggle" data-action="chart-line-toggle#toggle"
+              data-chart-line-toggle-line-value="<%= Arena::LineChart::SAME_FALL %>"
+              data-chart-line-toggle-stock-chart-outlet="#equity-<%= page.backtest.token %> [data-controller~='stock-chart']">
+        <%= t("arena.backtests.same_fall.show") %>
+      </button>
+    <% end %>
   <% end %>
   <% [arena_late_starts(page), on_stocks].compact.each do |check| %>
     <p class="arena-verdict-check"><%= check %></p>

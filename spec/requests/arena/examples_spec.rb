@@ -171,6 +171,15 @@ RSpec.describe "Arena::Examples" do
 
       expect(main_text).to include("an equal split over the whole list beat the S&P 500 too")
     end
+
+    it "gives beside each list what the mix of its benchmark and cash that fell as much became", :aggregate_failures do
+      Arena::Backtest.examples.first.update!(same_fall_share_pct: 60, same_fall_value: 103_456)
+      get "/alpha-arena/examples"
+
+      table = response.parsed_body.at_css("table")
+      expect(table.css("thead th").map { |cell| cell.text.squish }).to include("Same fall, with cash")
+      expect(table.css("tbody td").map { |cell| cell.text.squish }).to include("$103,456")
+    end
   end
 
   it "reads the asset from the address only" do

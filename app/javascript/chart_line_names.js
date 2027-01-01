@@ -14,6 +14,7 @@ export const BOLD = 600
 export const setFont = ({ ctx, options }, weight) => { ctx.font = `${weight} 12px ${options.font.family}` }
 export const widest = ({ ctx }, texts) => Math.max(0, ...texts.map((text) => ctx.measureText(text).width))
 
+// Hidden ones too, so that drawing one later keeps the chart's width.
 const namedLines = ({ data: { datasets } }) => (
   datasets.flatMap((dataset, index) => dataset.name ? [{ dataset, index }] : [])
 )
@@ -134,7 +135,8 @@ export const lineNames = {
 
     ctx.save()
     ctx.textBaseline = "middle"
-    const ends = namedLines(chart).flatMap((line) => endOf(chart, line))
+    const shown = namedLines(chart).filter(({ index }) => chart.isDatasetVisible(index))
+    const ends = shown.flatMap((line) => endOf(chart, line))
     for (const end of apart(ends, chartArea)) {
       const { dataset, rows, value, at } = end
       const firstRow = at - rows.length * LINE / 2
