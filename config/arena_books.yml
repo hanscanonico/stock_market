@@ -1,0 +1,45 @@
+---
+# The strategies of /alpha-arena/since-the-book, each with the first public text that gave its exact rule, the month it
+# came out and a page that shows it: docs/adr/0066-since-the-book.md says how each date was checked.
+permanent:
+  classic: permanent
+  published: 1987-11
+  title: Why the Best-Laid Investment Plans Usually Go Wrong
+  authors: Harry Browne
+  url: https://www.kirkusreviews.com/book-reviews/harry-browne-4/why-the-best-laid-investment-plans-usually-go-w/
+swensen:
+  classic: swensen
+  published: 2005-08
+  title: Unconventional Success
+  authors: David F. Swensen
+  url: https://www.simonandschuster.com/books/Unconventional-Success/David-F-Swensen/9780743228381
+ivy:
+  classic: ivy
+  published: 2006-05
+  title: A Quantitative Approach to Tactical Asset Allocation
+  authors: Mebane T. Faber
+  url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=962461
+ninety_ten:
+  classic: ninety_ten
+  published: 2014-03
+  title: Berkshire Hathaway's letter to shareholders for 2013
+  authors: Warren E. Buffett
+  url: https://www.berkshirehathaway.com/letters/2013ltr.pdf
+all_weather:
+  classic: all_weather
+  published: 2014-11
+  title: "Money: Master the Game"
+  authors: Tony Robbins
+  url: https://www.simonandschuster.com/books/MONEY-Master-the-Game/Tony-Robbins/9781476757803
+dual_momentum:
+  classic: dual_momentum
+  published: 2014-11
+  title: Dual Momentum Investing
+  authors: Gary Antonacci
+  url: https://www.mheducation.com/highered/mhp/product/dual-momentum-investing-innovative-strategy-higher-returns-lower-risk.html
+golden_butterfly:
+  classic: golden_butterfly
+  published: 2015-09
+  title: Catching a Golden Butterfly
+  authors: Portfolio Charts
+  url: https://portfoliocharts.com/2015/09/22/catching-a-golden-butterfly/

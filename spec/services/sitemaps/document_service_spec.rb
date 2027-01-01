@@ -364,6 +364,15 @@ RSpec.describe Sitemaps::DocumentService do
         expect(lastmod("#{site}/alpha-arena/last-years-best")).to eq("2026-10-30")
       end
 
+      it "has the famous strategies since their book once each has its test", :aggregate_failures do
+        books = Arena::Book.all
+        books.drop(1).each { |book| store_book_test(book, through: Date.new(2026, 10, 30)) }
+        expect(described_class.call).not_to include("since-the-book")
+
+        store_book_test(books.first, through: Date.new(2026, 10, 30))
+        expect(lastmod("#{site}/fr/alpha-arena/since-the-book")).to eq("2026-10-30")
+      end
+
       it "dates the tests of other settings by their newest price" do
         allow(Arena::SettingResult).to receive(:examples).and_return([Arena::Example.find("200_day_average", "SPY")])
         create(:arena_setting_result, :with_moves, data_through: Date.new(2026, 10, 30))

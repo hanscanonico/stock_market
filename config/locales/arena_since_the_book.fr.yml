@@ -1,0 +1,140 @@
+fr:
+  arena:
+    since_the_book:
+      headline: "Des stratégies célèbres, avant et après leur livre"
+      seo_title: "Stratégies d'investissement célèbres : avant et après leur livre"
+      month_format: "%B %Y"
+      short_month_format: "%b %Y"
+      since:
+        too_soon: "Il est trop tôt pour dire comment ces stratégies célèbres ont fait depuis le livre, la lettre ou l'article qui les a fait connaître : aucune ne compte un an de cours depuis."
+        only:
+          ahead: "Depuis le livre, la lettre ou l'article qui l'a fait connaître, %{name}, la seule de ces stratégies célèbres à compter un an de cours depuis, a fait mieux que le S&P 500."
+          level: "Depuis le livre, la lettre ou l'article qui l'a fait connaître, %{name}, la seule de ces stratégies célèbres à compter un an de cours depuis, a fait à peu près aussi bien que le S&P 500."
+          behind: "Depuis le livre, la lettre ou l'article qui l'a fait connaître, %{name}, la seule de ces stratégies célèbres à compter un an de cours depuis, a fait moins bien que le S&P 500."
+        none: "Depuis le livre, la lettre ou l'article qui l'a fait connaître, aucune de ces %{total} stratégies célèbres n'a fait mieux que le S&P 500%{level}."
+        some:
+          one: "Depuis le livre, la lettre ou l'article qui l'a fait connaître, %{count} de ces %{total} stratégies célèbres a fait mieux que le S&P 500%{level}."
+          other: "Depuis le livre, la lettre ou l'article qui l'a fait connaître, %{count} de ces %{total} stratégies célèbres ont fait mieux que le S&P 500%{level}."
+        all: "Depuis le livre, la lettre ou l'article qui l'a fait connaître, chacune de ces %{total} stratégies célèbres a fait mieux que le S&P 500%{level}."
+        level:
+          one: ", et %{count} à peu près autant"
+          other: ", et %{count} à peu près autant"
+      before:
+        too_soon: "Avant, aucune n'avait au moins cinq ans de cours, trop peu pour le dire."
+        only:
+          ahead: "Avant, %{name}, la seule à compter au moins cinq ans de cours, avait fait mieux."
+          level: "Avant, %{name}, la seule à compter au moins cinq ans de cours, avait fait à peu près aussi bien."
+          behind: "Avant, %{name}, la seule à compter au moins cinq ans de cours, avait fait moins bien."
+        none: "Avant, aucune des %{total} qui ont au moins cinq ans de cours n'avait fait mieux%{level}."
+        some:
+          one: "Avant, %{count} des %{total} qui ont au moins cinq ans de cours avait fait mieux%{level}."
+          other: "Avant, %{count} des %{total} qui ont au moins cinq ans de cours avaient fait mieux%{level}."
+        all: "Avant, les %{total} qui ont au moins cinq ans de cours avaient toutes fait mieux%{level}."
+        level:
+          one: ", et %{count} à peu près autant"
+          other: ", et %{count} à peu près autant"
+      mixes:
+        ahead:
+          one: "Depuis, une seule a fait mieux qu'un simple mélange de S&P 500 et de liquidités qui a baissé autant : %{names}."
+          other: "Depuis, %{count} ont fait mieux qu'un simple mélange de S&P 500 et de liquidités qui a baissé autant : %{names}."
+        none: "Depuis, aucune n'a fait mieux qu'un simple mélange de S&P 500 et de liquidités qui a baissé autant."
+        level:
+          one: "Une a fait à peu près autant qu'un tel mélange : %{names}."
+          other: "%{count} ont fait à peu près autant qu'un tel mélange : %{names}."
+      scope: "Chaque stratégie est testée à partir du premier jour où tous ses fonds avaient un cours, dividendes compris, jusqu'au %{date}."
+      source_html: "Connue depuis %{title}, %{authors}, %{month}."
+      table:
+        heading: "Avant et après, par an"
+        caption: "Chaque stratégie avant et après le texte qui l'a fait connaître, face au S&P 500"
+        strategy: "Stratégie"
+        before: "Avant"
+        since: "Depuis"
+        fall: "Pire baisse depuis"
+        mix: "Mélange qui a baissé autant"
+        mix_share: "%{share} en actions"
+        too_short: "Trop court pour le dire"
+        too_recent: "Trop récent pour le dire"
+        funds_after: "Ses fonds sont venus après"
+        no_mix: "—"
+        cash: "Les liquidités du mélange ne rapportent rien, comme dans les autres tests du site. Un fonds de bons du Trésor ou d'obligations à court terme détenu comme une part d'un portefeuille, comme dans le portefeuille permanent, le 90/10 de Buffett et le papillon doré, rapporte ce qu'il a rapporté."
+        note: "Sous chaque chiffre, celui du S&P 500 sur les mêmes jours. Par an : le rendement annuel moyen, composé, dividendes compris. Pire baisse : la plus forte chute depuis un sommet antérieur. Le mélange détient cette part de S&P 500 et le reste en liquidités, et a baissé autant que la stratégie depuis la parution de son texte ; un tiret signifie que la stratégie a baissé autant que l'indice ou plus, si bien qu'un tel mélange n'existe pas."
+      parts:
+        caption: "%{name} avant et après son texte, face au S&P 500"
+        period: "Période"
+        a_year: "Par an"
+        held: "S&P 500"
+        fall: "Pire baisse"
+        held_fall: "Celle du S&P 500"
+        before: "Avant"
+        since: "Depuis"
+        span: "%{from} à %{to}"
+      each:
+        heading: "Chaque stratégie"
+      chart:
+        axis: "Chaque graphique montre ce qu'est devenue la stratégie pour chaque dollar qu'est devenu le S&P 500, depuis son premier jour : au-dessus de 0 %, elle était en avance sur l'indice. La ligne pointillée marque la dernière clôture avant le mois qui a suivi la parution de son texte."
+        label: "%{name} face au S&P 500 depuis %{from} : %{last} le %{date}."
+        at_book: "À la parution de son texte : %{lead}."
+        ahead: "%{gap} d'avance sur le S&P 500"
+        behind: "%{gap} de retard sur le S&P 500"
+        level: "à égalité avec le S&P 500"
+      why:
+        heading: "Ce que cela ne montre pas"
+        cause: "La parution n'en est pas la cause. Les livres parlent de ce qui vient de marcher : une règle se fait souvent connaître après ses bonnes années."
+        stretch: "Les actions américaines ont connu l'une de leurs meilleures périodes après 2009, et ces années forment l'essentiel du temps écoulé depuis ces textes. Tout ce qui détenait des obligations, de l'or ou des liquidités a eu du mal à suivre."
+        aim: "Plusieurs de ces portefeuilles cherchent à moins baisser, pas à gagner plus : %{count} sur %{total} ont moins baissé que l'indice depuis leur texte. C'est pourquoi la dernière colonne met chacun face à un simple mélange de S&P 500 et de liquidités qui a baissé autant."
+        rule: "On juge ici une règle sur deux périodes, pas les personnes qui l'ont écrite. D'autres années, ou d'autres fonds, donneraient d'autres chiffres."
+      method:
+        heading: "Comment c'est mesuré"
+        split: "« Depuis » commence à la première séance du mois qui suit la parution du texte. « Avant » part du premier jour où chaque fonds avait un cours, et ne compte qu'à partir de %{years} ans."
+        costs: "Aucun frais de transaction n'est compté : la plupart de ces portefeuilles ne bougent qu'une fois par an."
+        mix: "Le simple mélange garde une part de S&P 500 et le reste en liquidités, ramené à cette part chaque mois de janvier. « À peu près autant » veut dire à moins d'un demi-point par an."
+        own_pages: "La page de chaque stratégie commence en %{month} et compte des frais de transaction. Sur les mêmes jours, les portefeuilles, qui ne bougent qu'une fois par an, y restent à quelques centièmes de point par an de ces chiffres ; le double momentum, qui échange plus souvent, y rapporte environ un cinquième de point par an de moins."
+        sources: "Chaque date est celle du premier livre, de la première lettre ou du premier article que nous avons trouvé qui donne la règle exacte."
+        rsi_2: "Le RSI à 2 jours n'y figure pas : nous n'avons trouvé aucun texte de l'époque qui donne la règle exacte que teste le site, un RSI sous 10 avec le filtre des 200 jours et la sortie sur 5 jours."
+        faber: "La moyenne sur dix mois de Faber n'y figure pas : le site teste une moyenne sur 200 jours vérifiée chaque jour, pas sa règle vérifiée à la fin de chaque mois."
+      line:
+        since_html: "Depuis la parution de %{title}, en %{month} : %{own} par an avant frais, contre %{held} pour le S&P 500. %{link}"
+        later_html: "%{title} a paru en %{month}, avant ses fonds. Depuis %{start} : %{own} par an avant frais, contre %{held} pour le S&P 500. %{link}"
+        link: "Des stratégies célèbres, avant et après leur livre"
+      offer:
+        heading: "Vos propres règles auraient-elles tenu ?"
+        body: "Écrivez vos règles d'achat et de vente, ou partez de l'une de celles-ci, et testez-les sur les années de votre choix."
+      llms_txt:
+        title: "Des stratégies célèbres, avant et après leur livre"
+        description: "Des portefeuilles et règles de trading connus, coupés en deux au mois de parution de leur livre, lettre ou article : ce qu'ils ont rapporté par an avant et après, face au S&P 500, avec la pire baisse et un simple mélange d'actions et de liquidités qui a baissé autant."
+      books:
+        permanent:
+          name: "Portefeuille permanent"
+          rule: "Actions américaines, obligations d'État à long terme, or et liquidités (bons du Trésor), à parts à peu près égales."
+          differs: "Ici, un quart chacun, ramené à un quart chacun une fois par an."
+          date: "Assez sûre : le livre a paru le 10 novembre 1987, et une critique dit qu'il répartit l'argent à parts à peu près égales entre actions, obligations, or et liquidités. Harry Browne avait parlé d'un portefeuille permanent avant, avec d'autres parts. Ses fonds commencent en 2007 : une date plus ancienne ne changerait aucun chiffre."
+        swensen:
+          name: "Portefeuille de Swensen"
+          rule: "30 % d'actions américaines, 15 % d'actions d'autres pays développés, 5 % de marchés émergents, 20 % d'immobilier coté, 15 % d'obligations d'État américaines et 15 % d'obligations d'État indexées sur l'inflation, rééquilibré régulièrement."
+          differs: "Ici, il est rééquilibré une fois par an."
+          date: "Sûre : la date de l'éditeur."
+        ivy:
+          name: "Portefeuille Ivy"
+          rule: "Un cinquième chacun en actions américaines, actions étrangères, obligations d'État à 10 ans, immobilier coté et matières premières : le mélange à parts égales que cet article met face à sa règle de timing, et que le livre The Ivy Portfolio a repris en 2009."
+          differs: "Ici, les obligations couvrent tout le marché obligataire américain, et il revient à un cinquième chacun une fois par an."
+          date: "Assez sûre : les versions suivantes de l'article datent la première de mai 2006. La plus ancienne version que nous avons pu ouvrir, de juillet 2006, donne déjà le mélange à parts égales, rééquilibré chaque mois, et dit qu'une fois par an donne presque le même résultat. Ses fonds commencent en 2007 : tout le test compte comme après, quel que soit le mois."
+        ninety_ten:
+          name: "Le 90/10 de Buffett"
+          rule: "« Placez 10 % de l'argent en obligations d'État à court terme et 90 % dans un fonds indiciel S&P 500 à très bas coût. »"
+          differs: "La lettre ne dit pas à quel rythme rééquilibrer ; ici, c'est une fois par an."
+          date: "Sûre : la lettre a été mise en ligne le 1er mars 2014."
+        all_weather:
+          name: "Portefeuille tous temps"
+          rule: "30 % d'actions, 40 % d'obligations d'État à long terme, 15 % à moyen terme, 7,5 % d'or et 7,5 % de matières premières : la version simplifiée du portefeuille de Ray Dalio que donne le livre."
+          differs: "Ici, il est rééquilibré une fois par an."
+          date: "Sûre : la date de l'éditeur. La société de Ray Dalio gérait ses propres fonds tous temps bien avant, mais le livre est le premier texte trouvé avec ces cinq pourcentages."
+        dual_momentum:
+          name: "Double momentum"
+          rule: "Chaque mois, détenir les actions américaines ou celles du reste du monde, selon ce qui a le plus monté sur 12 mois, ou des obligations quand les actions américaines ont moins rapporté que les bons du Trésor sur ces mois."
+          differs: "Ici, le meilleur des deux est comparé à zéro plutôt qu'aux bons du Trésor, et le reste du monde laisse de côté les marchés émergents."
+          date: "Moins sûre. Le livre a paru en novembre 2014, mais son auteur a peut-être donné la même règle sur son blog plus tôt cette année-là, et son article d'avril 2012 donnait une règle proche, qui passait aux bons du Trésor plutôt qu'aux obligations. Daté d'avril 2012, il aurait encore fait mieux que le S&P 500 avant, et moins bien après."
+        golden_butterfly:
+          name: "Papillon doré"
+          rule: "Un cinquième chacun en actions américaines, petites valeurs décotées, obligations d'État à long terme, à court terme et or."
+          differs: "Les actions de l'article sont celles des grandes sociétés américaines (Large Cap Blend) ; ici, tout le marché américain. Il revient à un cinquième chacun une fois par an."
+          date: "Assez sûre : l'article est daté du 22 septembre 2015, et nous n'avons trouvé aucun texte plus ancien avec ces cinq parts."

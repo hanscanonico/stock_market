@@ -28,6 +28,9 @@ module Arena
 
     def full_config = StrategyRegistry.config_for(strategy_key, config)
 
+    # What its renewal leaves to work out, in the job rather than for a visitor.
+    def renewed; end
+
     private
 
     # A few assets replay in seconds, so the result follows every close.

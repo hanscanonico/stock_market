@@ -48,6 +48,7 @@ Rails.application.routes.draw do
     get "alpha-arena/best-strategy", to: "arena/best_strategies#show", as: :arena_best_strategy
     get "alpha-arena/skill-or-luck",  to: "arena/skill_or_luck#show", as: :arena_skill_or_luck
     get "alpha-arena/last-years-best", to: "arena/last_years_bests#show", as: :arena_last_years_best
+    get "alpha-arena/since-the-book", to: "arena/since_the_books#show", as: :arena_since_the_book
     get "alpha-arena/compare/:pair",  to: "arena/strategy_pairs#show", as: :arena_strategy_pair
     get "alpha-arena/strategies/:asset", to: "arena/asset_strategies#show", as: :arena_asset_strategies
     # The home page and the guides show the short version in a frame, whose links work without one too.

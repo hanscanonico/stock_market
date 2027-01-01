@@ -18,6 +18,7 @@ module Arena
         "trading-costs" => TradingCostsPage.build(singles),
         "market-falls" => MarketFallsPage.build(singles),
         "last-years-best" => LastYearsBestPage.build(singles),
+        "since-the-book" => SinceTheBookPage.build,
         "stop-loss" => ExitLimitPage.build(:stop_loss),
         "take-profit" => ExitLimitPage.build(:take_profit),
         "indicator-settings" => IndicatorSettingsPage.build }.compact
@@ -28,7 +29,7 @@ module Arena
 
     # Moves once a result behind one of them is renewed: a weekly one is then written anew, with a new id.
     def self.renewals
-      daily = Backtest.single_asset_tests.or(Backtest.classics)
+      daily = Backtest.single_asset_tests.or(Backtest.classics).or(Backtest.books)
       [daily.renewal_fingerprint, *WEEKLY_RESULTS.map { |kind| kind.maximum(:id) }].join("/")
     end
     private_class_method :renewals

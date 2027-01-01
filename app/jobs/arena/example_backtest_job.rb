@@ -8,8 +8,11 @@ module Arena
     limits_concurrency key: "arena_backtests", group: "Arena::BacktestJob", duration: 2.hours
 
     def perform(key, symbol = nil)
-      example = Example.find(key, symbol) || Classic.find(key)
-      ExampleBacktestService.call(example: example) if example&.due?
+      example = Example.find(key, symbol) || Classic.find(key) || Book.find(key)
+      return unless example&.due?
+
+      ExampleBacktestService.call(example: example)
+      example.renewed
     end
   end
 end

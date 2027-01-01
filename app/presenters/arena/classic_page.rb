@@ -25,6 +25,8 @@ module Arena
     # Of those it can hold, by symbol.
     def funds = @funds ||= Asset.where(symbol: recipe.symbols).index_by(&:symbol)
 
+    def since_the_book = SinceTheBookPage.row_for(classic)
+
     def others = @others ||= classic.class.tested.keys - [classic]
     def guides = classic.class.guides
 

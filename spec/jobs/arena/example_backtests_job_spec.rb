@@ -21,6 +21,15 @@ RSpec.describe Arena::ExampleBacktestsJob do
     expect(queued.pluck("queue_name")).to all(eq("backtests"))
   end
 
+  it "queues the test of a famous strategy once all its funds have prices, and again once it should start elsewhere" do
+    %w[SPY SHY].each { |symbol| seed_asset_values(create(:etf, symbol: symbol), [Date.new(2025, 3, 3), Date.new(2025, 3, 4)]) }
+    create(:arena_backtest, :book, example_key: "book_ninety_ten", starts_on: Date.new(2025, 3, 3))
+
+    described_class.perform_now
+
+    expect(enqueued_jobs.pluck("arguments")).to include(["book_ninety_ten", nil])
+  end
+
   it "queues the stop-loss tests of single assets that are missing or a week old" do
     create(:arena_exit_limit_result, :with_limits, example_key: "golden_cross", created_at: 5.days.ago)
     create(:arena_exit_limit_result, :with_limits, example_key: "breakout", created_at: 7.days.ago)

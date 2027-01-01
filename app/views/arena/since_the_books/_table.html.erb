@@ -1,0 +1,32 @@
+<%# locals: (page:) %>
+<div class="assets-table-container arena-compact book-table mb-4" role="region" tabindex="0" aria-label="<%= t("arena.since_the_book.table.caption") %>">
+  <table class="assets-table" id="since_the_book_table">
+    <caption class="visually-hidden"><%= t("arena.since_the_book.table.caption") %></caption>
+    <thead>
+      <tr>
+        <th scope="col"><%= t("arena.since_the_book.table.strategy") %></th>
+        <th scope="col" class="text-right"><%= t("arena.since_the_book.table.before") %></th>
+        <th scope="col" class="text-right"><%= t("arena.since_the_book.table.since") %></th>
+        <th scope="col" class="text-right"><%= t("arena.since_the_book.table.fall") %></th>
+        <th scope="col" class="text-right"><%= t("arena.since_the_book.table.mix") %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rows.each do |row| %>
+        <% since = row.since %>
+        <tr id="since_the_book_<%= row.book.id %>_row">
+          <th scope="row">
+            <%= link_to row.book.name, "##{row.book.id}" %>
+            <span class="block text-xs text-muted font-normal"><%= row.book.published_on.year %></span>
+          </th>
+          <td class="font-mono text-right"><%= arena_book_before(row.split) %></td>
+          <td class="font-mono text-right"><%= arena_book_since(row.split) %></td>
+          <td class="font-mono text-right"><%= arena_book_falls(since) %></td>
+          <td class="font-mono text-right"><%= arena_book_mix_cell(since) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="arena-notes text-xs text-muted mb-2"><%= t("arena.since_the_book.table.note") %></p>
+<p class="arena-notes text-xs text-muted mb-6" id="since_the_book_cash"><%= t("arena.since_the_book.table.cash") %></p>
