@@ -1,4 +1,4 @@
 <div class="empty-state text-center">
-  <p><%= t("watchlist.empty") %></p>
+  <p data-announcer-target="news"><%= t("watchlist.empty") %></p>
   <%= link_to t("watchlist.start"), watchlist_path, class: "btn btn-primary", data: { turbo_frame: "_top" } %>
 </div>

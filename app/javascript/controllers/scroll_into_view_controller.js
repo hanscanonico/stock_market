@@ -6,6 +6,12 @@ export default class extends Controller {
     // Back and Forward return to the place the visitor left.
     if (Turbo.navigator.currentVisit?.action === "restore") return
 
+    const keeper = this.element.closest("[data-keeps-place]")
+    if (keeper) {
+      delete keeper.dataset.keepsPlace
+      return
+    }
+
     // Turbo scrolls a page opened by a link to its top right after connect.
     requestAnimationFrame(() => {
       const { top } = this.element.getBoundingClientRect()
