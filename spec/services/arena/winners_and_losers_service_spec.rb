@@ -108,6 +108,77 @@ RSpec.describe Arena::WinnersAndLosersService do
     expect(row("claude-opus-5-5")).to have_attributes(winners: 1, winners_sold: 0, losers: 2, losers_sold: 1)
   end
 
+  it "places a position kept with a range across the price paid in the table by size, by its close" do
+    sale_day(opus, { "SPAN" => [95, 103, 112], "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+    stub_const("Arena::WinnersAndLosers::ENOUGH_POSITIONS", 2)
+
+    expect([row("claude-opus-5-5").positions, sales.bands.map { |band| [band.from, band.positions, band.sold] }])
+      .to eq([2, [[-Float::INFINITY, 1, 1], [2, 1, 0], [5, 1, 0]]])
+  end
+
+  context "with a dividend paid after the day counted" do
+    # The source lowers every close before a dividend by its share of the close before it: 5 of 105 here.
+    def lowered(close) = (close * 100 / 105.0).round(4)
+
+    before do
+      sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+      paid = create(:stock, symbol: "PAID")
+      closes_of(paid, WinnersAndLosersRounds::MONDAY => lowered(100), tuesday => lowered(105))
+      Assets::Value.create!(asset: paid, date: tuesday + 1, open: 100, high: 100, low: 100, close: 100, volume: 1000,
+                            dividends: 5, stock_splits: 0)
+    end
+
+    [nil, WinnersAndLosersRounds::MONDAY].each do |priced_on|
+      it "sets the day's quote against the price paid, the dividend put back (close recorded: #{priced_on.present?})" do
+        create(:arena_position, round: Arena::Round.sole, asset: Asset.find_by!(symbol: "PAID"), entry_price: 100,
+                                entry_usd_price: 100, entry_date: WinnersAndLosersRounds::MONDAY, entry_priced_on: priced_on)
+
+        expect(row("claude-opus-5-5")).to have_attributes(winners: 2, losers: 1)
+      end
+    end
+  end
+
+  context "with a dividend paid between the purchase and the day counted" do
+    before do
+      sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+      paid = create(:stock, symbol: "PAID")
+      closes_of(paid, WinnersAndLosersRounds::MONDAY => 95)
+      Assets::Value.create!(asset: paid, date: tuesday, open: 99, high: 99, low: 99, close: 99, volume: 1000,
+                            dividends: 5, stock_splits: 0)
+    end
+
+    [nil, WinnersAndLosersRounds::MONDAY].each do |priced_on|
+      it "leaves the dividend out, as Odean did (close recorded: #{priced_on.present?})" do
+        create(:arena_position, round: Arena::Round.sole, asset: Asset.find_by!(symbol: "PAID"), entry_price: 100,
+                                entry_usd_price: 100, entry_date: WinnersAndLosersRounds::MONDAY, entry_priced_on: priced_on)
+
+        expect(row("claude-opus-5-5")).to have_attributes(winners: 1, losers: 2)
+      end
+    end
+  end
+
+  it "sets a purchase made before a split against the day's close at the split's scale" do
+    sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+    split = create(:stock, symbol: "SPLIT")
+    closes_of(split, WinnersAndLosersRounds::MONDAY => 50, tuesday => 52.5)
+    Assets::Value.create!(asset: split, date: tuesday + 1, open: 52, high: 52, low: 52, close: 52, volume: 1000,
+                          dividends: 0, stock_splits: 2)
+    create(:arena_position, round: Arena::Round.sole, asset: split, entry_price: 100, entry_usd_price: 100,
+                            entry_date: WinnersAndLosersRounds::MONDAY)
+
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 2, losers: 1)
+  end
+
+  it "sets a purchase made before purchases recorded their close against the close it was bought at" do
+    sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+    late = create(:stock, symbol: "LATE")
+    closes_of(late, (WinnersAndLosersRounds::MONDAY - 1) => 100, WinnersAndLosersRounds::MONDAY => 110)
+    create(:arena_position, round: Arena::Round.sole, asset: late, entry_price: 100, entry_usd_price: 100,
+                            entry_date: WinnersAndLosersRounds::MONDAY)
+
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 2, losers: 1)
+  end
+
   context "when its day has no range that holds the close" do
     it "judges a kept position by its close" do
       sale_day(opus, { "BROKEN" => [0, 110, 0], "LOSS" => 90 }, sold: %w[LOSS])

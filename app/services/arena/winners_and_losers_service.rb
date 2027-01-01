@@ -19,6 +19,7 @@ module Arena
     RULES = %w[bollinger_breakout dog_of_week].freeze
     DAYS = ShortlistOutcomesService::DAYS
     NEAR_DAYS = ShortlistOutcomesService::NEAR_DAYS
+    BOUGHT_NEAR = 5
 
     def self.refresh = new.refresh
 
@@ -37,24 +38,25 @@ module Arena
 
     def round_cases(round, positions)
       days_of(round).flat_map do |day, group|
-        book = positions.select { |position| position.entry_date < day && !position.exit_date&.before?(day) }
+        book = held_on(positions, day)
         sold = sales.fetch(round.id, {}).fetch(day, {})
         counted = book.size > 1 && !sold.values.all?(&:payout?)
-        book.filter_map { |position| held_case(round, position, day, group, sold, counted) }
+        book.reject { |position| sold[position.asset_id]&.payout? }
+            .filter_map { |position| held_case(round, position, day, group, sold[position.asset_id], counted) }
       end
     end
 
-    def held_case(round, position, day, group, sales, counted)
-      sale = sales[position.asset_id]
-      return if sale&.payout?
+    def held_on(positions, day)
+      positions.select { |position| position.entry_date < day && !position.exit_date&.before?(day) }
+    end
 
-      gain = gain(round.agent, position, day, sale)
-      return if gain.nil? || gain.zero?
+    def held_case(round, position, day, group, sale, counted)
+      gain, by_close = gains(round.agent, position, day, sale).map { |value| value unless value&.zero? }
+      return if gain.nil? && by_close.nil?
 
-      sold = !sale.nil?
-      after = after(position.asset, day) if counted && claude?(round) && gain.positive? != sold
-      WinnersAndLosers::Case.new(group: group, asset_id: position.asset_id, day: day, gain: gain, sold: sold,
-                                 counted: counted, after: after)
+      found = WinnersAndLosers::Case.new(group: group, asset_id: position.asset_id, day: day, gain: gain,
+                                         by_close: by_close, sold: !sale.nil?, counted: counted, after: nil)
+      claude?(round) && found.against_habit? ? found.with(after: after(position.asset, day)) : found
     end
 
     # [day, group]: a Claude agent's succeeded decisions in the round, by model; a rule's days with a sale.
@@ -66,18 +68,47 @@ module Arena
       end
     end
 
-    # In % of the price paid with its costs, as Odean counted: a sale by what it brought in against the price the ledger
-    # held then; a position kept by the day's low and high against the price restated to the bars (docs/adr/0064).
-    def gain(agent, position, day, sale)
+    # [as Odean counted, by the day's close], in % of the price paid with its costs, both on the basis of the day's
+    # quote (docs/adr/0064). Odean judged a sale by what it brought in, and a position kept by the day's low and high.
+    def gains(agent, position, day, sale)
       fees = agent.fee_schedule_for(position.asset.category)
-      return sold_gain(position, sale, fees) if sale
+      sold = sold_gain(position, sale, fees) if sale
+      bar, rate, price = priced(position, day)
+      return [sold, nil] if bar.nil?
 
+      paid = paid(price, fees)
+      close, low, high = bar.quoted.map { |quote| change(proceeds(quote * rate, fees), paid) }
+      [sale ? sold : (close if low.positive? || high.negative?), close]
+    end
+
+    # [the day's bar, the name's dollar rate, its price paid in dollars on the bars' basis], nil without a close since
+    # the purchase.
+    def priced(position, day)
       on = PricedDay.for(day)
-      close = bars.last(position.asset_id, on)
-      bought_on = position.entry_priced_on || bars.last(position.asset_id, PricedDay.for(position.entry_date))&.first
-      return if close.nil? || position.entry_usd_price.nil? || (bought_on && close.first <= bought_on)
+      bar = bars.bar(position.asset_id, on)
+      bought_on, price = bought(position)
+      return if bar.nil? || price.nil? || (bought_on && bar.date <= bought_on)
 
-      kept_gain(position, on, close.last, fees, paid(position.entry_usd_price, fees))
+      currency = position.asset.currency_or_usd
+      rate = fx.rates([currency], on: on).fetch(currency)
+      [bar, rate, price] if rate
+    end
+
+    # [the day of the close it was bought at, its price in dollars on the basis of the quoted bars] (docs/adr/0064).
+    def bought(position)
+      (@bought ||= {})[position.id] ||= position.entry_priced_on ? recorded(position) : unrecorded(position)
+    end
+
+    def recorded(position)
+      undo = bars.bar(position.asset_id, position.entry_priced_on)&.undo || 1
+      [position.entry_priced_on, position.entry_usd_price&.*(undo)]
+    end
+
+    # Bought before purchases recorded their close: the close its price matches within a few bars, else its day's.
+    def unrecorded(position)
+      found = bars.quoted_at(position.asset_id, position.entry_date, position.entry_price.to_f, near: BOUGHT_NEAR) ||
+              bars.bar(position.asset_id, PricedDay.for(position.entry_date))
+      [found&.date, position.entry_usd_price&./(found&.split || 1)]
     end
 
     def sold_gain(position, sale, fees)
@@ -86,18 +117,7 @@ module Arena
     end
 
     def paid(price, fees) = 1 / FeeSchedule.buy(cash: 1, close: price, fees: fees).shares
-
-    def kept_gain(position, on, close, fees, paid)
-      currency = position.asset.currency_or_usd
-      rate = fx.rates([currency], on: on).fetch(currency) or return
-      low, high = bars.range(position.asset_id, on).map do |price|
-        change(FeeSchedule.sell(shares: 1, close: price * rate, fees: fees).proceeds, paid)
-      end
-      return unless low.positive? || high.negative?
-
-      change(FeeSchedule.sell(shares: 1, close: close * rate, fees: fees).proceeds,
-             paid)
-    end
+    def proceeds(price, fees) = FeeSchedule.sell(shares: 1, close: price, fees: fees).proceeds
 
     def change(worth, paid) = ((worth / paid) - 1).to_f * 100
 
@@ -141,16 +161,18 @@ module Arena
 
     # As every reader of a holding sees it, restated from the close it was bought at (docs/adr/0024).
     def positions
-      @positions ||= begin
-        stored = Position.where(arena_round_id: rounds.map(&:id)).includes(:asset).to_a
+      @positions ||= HoldingsService.restate(stored_positions)
+    end
+
+    def stored_positions
+      @stored_positions ||= Position.where(arena_round_id: rounds.map(&:id)).includes(:asset).to_a.tap do |stored|
         @paid_then = stored.to_h { |position| [position.id, position.entry_usd_price] }
-        HoldingsService.restate(stored)
       end
     end
 
     # { position id => its price in dollars as the ledger holds it, the scale of the sales it made }
     def paid_then
-      positions
+      stored_positions
       @paid_then
     end
 
@@ -174,8 +196,8 @@ module Arena
     def claude_rounds = rounds.select { |round| claude?(round) }
 
     def bars
-      @bars ||= StoredCloses.new(asset_ids: [*positions.map(&:asset_id).uniq, benchmark_id],
-                                 from: positions.map(&:entry_date).min.to_date - 14, to: newest_benchmark_close)
+      @bars ||= StoredCloses.new(asset_ids: [*stored_positions.map(&:asset_id).uniq, benchmark_id],
+                                 from: stored_positions.map(&:entry_date).min.to_date - 14, to: newest_benchmark_close)
     end
 
     def fx

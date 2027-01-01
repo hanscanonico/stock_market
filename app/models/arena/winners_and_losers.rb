@@ -11,11 +11,14 @@ module Arena
     # The four weeks each day's outcome spans: days that close together share weeks, so they are redrawn in blocks.
     BLOCK_DAYS = 28
 
-    # A position held as a day's decision began: +gain+ since the purchase in %, costs included; +counted+ on a day
-    # with a sale in a book of two or more; +after+, for a winner kept or a loser sold then, see ADR 0064.
-    Case = Data.define(:group, :asset_id, :day, :gain, :sold, :counted, :after) do
-      # One version keeping or selling one name on one day makes one choice, however many rounds held it.
-      def choice = [group, asset_id, day, sold, gain.positive?]
+    # A position held as a day's decision began: +gain+ as Odean counted and +by_close+ at the day's close, in %, nil
+    # for neither; +counted+ on a day with a sale in a book of two or more; +after+, see ADR 0064.
+    Case = Data.define(:group, :asset_id, :day, :gain, :by_close, :sold, :counted, :after) do
+      # A version keeping or selling one name on one day counts once that day, however many rounds held it.
+      def choice(side = gain) = [group, asset_id, day, sold, side.positive?]
+      def in_rows? = counted && !gain.nil?
+      # A winner kept or a loser sold: what "Did it pay?" follows.
+      def against_habit? = in_rows? && gain.positive? != sold
     end
 
     Row = Data.define(:group, :winners, :winners_sold, :losers, :losers_sold) do
@@ -55,11 +58,11 @@ module Arena
 
     # +rules+: the strategy keys whose cases are rules' rather than a model version's, in the order shown.
     def self.from(cases, rules:)
-      versions, theirs = rows(cases.select(&:counted).uniq(&:choice)).partition { |row| rules.exclude?(row.group) }
+      versions, theirs = rows(cases.select(&:in_rows?).uniq(&:choice)).partition { |row| rules.exclude?(row.group) }
       versions = versions.sort_by { |row| ClaudeModelOrder.of(row.group) }
-      mine = of_ready(cases, versions).uniq(&:choice)
+      mine = of_ready(cases, versions)
       new(versions: versions, rules: theirs.sort_by { |row| rules.index(row.group) }, bands: bands(mine),
-          paid: paid(mine.select(&:after)))
+          paid: paid(mine.select(&:after).uniq(&:choice)))
     end
 
     def self.of_ready(cases, versions)
@@ -75,9 +78,11 @@ module Arena
       end
     end
 
+    # By the day's close, sales and positions kept alike.
     def self.bands(cases)
+      cases = cases.select(&:by_close).uniq { |one| one.choice(one.by_close) }
       BAND_STARTS.zip(BAND_STARTS.drop(1)).filter_map do |from, to|
-        found = cases.select { |one| in_band?(one.gain, from, to) }
+        found = cases.select { |one| in_band?(one.by_close, from, to) }
         Band.new(from: from, to: to, positions: found.size, sold: found.count(&:sold)) if found.any?
       end
     end

@@ -8,9 +8,9 @@ RSpec.describe Arena::WinnersAndLosers do
 
   let(:names) { (1..).each }
 
-  def held(group, gain, sold: false, counted: true, on: day, after: nil, asset_id: names.next)
-    Arena::WinnersAndLosers::Case.new(group: group, asset_id: asset_id, day: on, gain: gain, sold: sold,
-                                      counted: counted, after: after)
+  def held(group, gain, sold: false, counted: true, on: day, after: nil, asset_id: names.next, by_close: gain)
+    Arena::WinnersAndLosers::Case.new(group: group, asset_id: asset_id, day: on, gain: gain, by_close: by_close,
+                                      sold: sold, counted: counted, after: after)
   end
 
   # +winners+ and +losers+: [sold, kept].
@@ -35,7 +35,7 @@ RSpec.describe Arena::WinnersAndLosers do
     expect([row.winners_pct, row.losers_pct]).to eq([20.0, 80.0])
   end
 
-  it "counts one choice once, however many rounds held the name" do
+  it "counts a version keeping or selling a name once that day, however many rounds held it" do
     cases = positions("claude-opus-5-5", winners: [5, 20], losers: [20, 5])
 
     expect(tally(cases + cases.first(3)).versions.sole).to have_attributes(winners: 25, losers: 25)
@@ -82,6 +82,14 @@ RSpec.describe Arena::WinnersAndLosers do
     bands = tally(ready + edges).bands.to_h { |band| [band.from, band.positions] }
 
     expect(bands).to eq(-Float::INFINITY => 1, -10 => 26, -5 => 1, -2 => 1, 2 => 1, 5 => 26, 10 => 1)
+  end
+
+  it "sorts the bands by the day's close, with the positions that count as neither on Odean's terms" do
+    ready = positions("claude-opus-5-5", winners: [0, 25], losers: [0, 25])
+    neither = held("claude-opus-5-5", nil, by_close: 3)
+    found = tally(ready + [neither])
+
+    expect([found.versions.sole.positions, found.bands.find { |band| band.from == 2 }&.positions]).to eq([50, 1])
   end
 
   it "names each band by its edges", :aggregate_failures do
