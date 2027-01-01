@@ -44,7 +44,7 @@ module Ipos
     end
 
     def initialize(stock:, sort:)
-      @stock = stock
+      @stock = stock if stock.is_a?(String)
       @sort = SORTS.include?(sort) ? sort : "first_day"
     end
 
