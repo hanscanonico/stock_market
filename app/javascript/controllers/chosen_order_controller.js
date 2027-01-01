@@ -9,4 +9,8 @@ export default class extends Controller {
     // Read by scroll_into_view_controller.js: the heading pressed stays under the finger.
     this.element.dataset.keepsPlace = ""
   }
+
+  forget() {
+    delete this.element.dataset.keepsPlace
+  }
 }

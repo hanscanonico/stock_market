@@ -9,7 +9,7 @@
       <%= link_to t("saved_screeners.index.title"), saved_screeners_path, class: "btn btn-outline btn-sm" %>
     </div>
     <p class="page-lead mb-6"><%= t("ready_screens.member_lead") %></p>
-    <div class="screener-layout" data-controller="chosen-order">
+    <div class="screener-layout" data-controller="chosen-order" data-action="turbo:fetch-request-error->chosen-order#forget">
       <div class="panel screener-form-panel">
         <%= render "form", screener: @screener %>
       </div>
