@@ -2,7 +2,7 @@
 <% latest = page.latest_class %>
 <%= section_title t("sp500_joins.latest.title", year: latest.year) %>
 <p class="mt-4">
-  <%= t("sp500_joins.latest.text", year: latest.year, count: latest.count, ahead: latest.ahead, date: l(page.last_date, format: :session)) %>
+  <%= sp500_join_class(latest, page.last_date) %>
   <% if latest.count > 1 %>
     <%= t("sp500_joins.latest.ends", best: sp500_join_lead(page, latest.best), worst: sp500_join_lead(page, latest.worst)) %>
   <% end %>

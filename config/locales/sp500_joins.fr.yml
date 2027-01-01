@@ -120,7 +120,11 @@ fr:
       title: "La promotion %{year}"
       text:
         one: "Parmi les sociétés choisies par l'indice en %{year}, une seule est suivie ici pour l'instant, à la clôture du %{date} : la liste donne sa variation."
-        other: "Parmi les sociétés choisies par l'indice en %{year}, %{count} sont suivies ici, et %{ahead} d'entre elles sont devant l'indice depuis la dernière clôture avant leur entrée, à la clôture du %{date}."
+        other: "Parmi les sociétés choisies par l'indice en %{year}, %{count} sont suivies ici, et %{standing} devant l'indice depuis la dernière clôture avant leur entrée, à la clôture du %{date}."
+      standing:
+        zero: "aucune d'entre elles n'est"
+        one: "%{count} d'entre elles est"
+        other: "%{count} d'entre elles sont"
       ends: "%{best}, et %{worst}."
       ahead:
         one: "%{name} le devance de %{points} point"

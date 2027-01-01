@@ -37,11 +37,13 @@ RSpec.describe "Joining the S&P 500" do
     expect(page).to have_text("not advice, and not a signal to buy on the news")
   end
 
-  it "counts a change announced among the members on its day, and lists the next ones no more" do
-    travel_to(Time.utc(2026, 3, 9, 22))
+  it "moves a change from the next ones to the list with the close of its day", :aggregate_failures do
+    travel_to(Time.utc(2026, 3, 10, 4))
+    create(:stock_value, asset: Asset.find_by(symbol: "SPY"), date: Date.new(2026, 3, 9), close: 110)
     visit "/joining-the-sp-500"
 
     expect(page).to have_text("S&P has announced no change still to come.")
+    expect(rows(1).first(2)).to match(["2026", a_string_starting_with("Next Co Mar 9, 2026")])
   end
 
   it "is in French too", :aggregate_failures do

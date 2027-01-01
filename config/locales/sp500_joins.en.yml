@@ -120,7 +120,11 @@ en:
       title: "The class of %{year}"
       text:
         one: "Of the companies the index chose in %{year}, only %{count} is priced here for now, at the close of %{date}: the list gives its change."
-        other: "Of the companies the index chose in %{year}, %{count} are priced here, and %{ahead} of them stand ahead of the index since the last close before they joined, at the close of %{date}."
+        other: "Of the companies the index chose in %{year}, %{count} are priced here, and %{standing} ahead of the index since the last close before they joined, at the close of %{date}."
+      standing:
+        zero: "none of them stands"
+        one: "%{count} of them stands"
+        other: "%{count} of them stand"
       ends: "%{best}, and %{worst}."
       ahead:
         one: "%{name} leads it by %{points} point"
