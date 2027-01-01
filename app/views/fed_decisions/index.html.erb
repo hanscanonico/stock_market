@@ -1,6 +1,7 @@
 <% set_seo(title: t("fed_decisions.seo.title"), description: t("fed_decisions.seo.description"), canonical: fed_decisions_path) %>
 
 <%= render layout: "rate_decisions/page", locals: { page: @page, bank: "fed_decisions" } do %>
+  <li><%= link_to t("fed_rate_cycles.nav"), fed_rate_cycles_path %></li>
   <li><%= link_to t("ecb_decisions.nav"), ecb_decisions_path %></li>
   <li><%= link_to t("fed_chairs.nav"), fed_chairs_path %></li>
   <li><%= link_to_article "interest-rates-and-the-stock-market" %></li>

@@ -225,6 +225,7 @@ Rails.application.routes.draw do
     get "dogs-of-the-dow", to: "dogs_of_the_dow#index", as: :dogs_of_the_dow
     get "after-an-ipo", to: "ipos#index", as: :ipos
     get "stocks-after-wars-and-attacks", to: "wars_and_attacks#index", as: :wars_and_attacks
+    get "fed-rate-cycles", to: "fed_rate_cycles#index", as: :fed_rate_cycles
     resources :presidential_cycles, path: "presidential-cycle", only: :index
     resources :presidents, path: "stocks-by-president", only: :index
     resources :fed_chairs, path: "stocks-by-fed-chair", only: :index

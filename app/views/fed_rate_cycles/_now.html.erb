@@ -1,0 +1,15 @@
+<%# locals: (page:) %>
+<%= section_title t("fed_rate_cycles.now.title") %>
+<p class="mt-2"><%= fed_turn_last(page) %></p>
+<dl class="big-figures" id="fed_turn_now">
+  <% fed_turn_now(page).each do |name, figure, note, kind| %>
+    <div>
+      <dt><%= name %></dt>
+      <dd class="<%= class_names("big-figure", kind) %>"><%= figure %></dd>
+      <dd><%= note %></dd>
+    </div>
+  <% end %>
+</dl>
+<% if (missing = fed_turn_missing(page)) %>
+  <p class="mt-2"><%= missing %></p>
+<% end %>

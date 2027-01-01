@@ -5,9 +5,13 @@ module RateDecisionsHelper
   def rate_decision_text(decision, range_width)
     return t("rate_decisions.unknown") if decision.kind.nil?
 
-    rate = article_percent(decision.rate, signed: false, precision: 2)
-    rate = "#{article_number(decision.rate - range_width)}–\u2060#{rate}" if range_width
-    t("rate_decisions.decided.#{decision.kind}", rate: rate)
+    t("rate_decisions.decided.#{decision.kind}", rate: rate_text(decision.rate, range_width))
+  end
+
+  # A narrow column may break a range after its dash, with an empty +joiner+.
+  def rate_text(rate, range_width, joiner: "\u2060")
+    text = article_percent(rate, signed: false, precision: 2)
+    range_width ? "#{article_number(rate - range_width)}–#{joiner}#{text}" : text
   end
 
   def rate_decisions_chart_words(chart, page)

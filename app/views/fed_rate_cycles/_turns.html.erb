@@ -1,0 +1,48 @@
+<%# locals: (page:, kind:) %>
+<% turns = page.turns(kind) %>
+<% rows = page.rows(kind) %>
+<%= section_title t("fed_rate_cycles.turns.title.#{kind}", year: page.first_year(kind)) %>
+<p class="text-muted text-sm mt-1"><%= t("fed_rate_cycles.turns.legend", since: fed_turn_day(page.first_date)) %>
+  <%= fed_turn_under_way(page, kind) %></p>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("fed_rate_cycles.turns.label.#{kind}") %>">
+  <table class="period-table period-table-compact period-table-wrapping fed-turns" id="fed_turns_<%= kind %>_table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("fed_rate_cycles.turns.decision") %></th>
+        <% rows.each do |row| %>
+          <th scope="col"><%= fed_turn_horizon(row.horizon) %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% turns.each do |found| %>
+        <tr>
+          <th scope="row"><%= fed_turn_day(found.decision.date) %>
+            <span class="period-table-note fed-turns-rate"><%= t("fed_rate_cycles.turns.rate", rate: fed_turn_rate(found.decision, joiner: "")) %></span></th>
+          <% found.changes.each do |change| %>
+            <td class="<%= article_change_class(change, precision: 0) %>"><%= article_percent(change, precision: 0) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row"><%= t("fed_rate_cycles.turns.middle") %> <span class="period-table-note"><%= t("fed_rate_cycles.turns.middle_note") %></span></th>
+        <% rows.each do |row| %>
+          <td class="<%= article_change_class(row.cases.change, precision: 0) %>"><%= article_percent(row.cases.change, precision: 0) %>
+            <% if row.cases.total.positive? %><span class="period-table-note"><%= fed_turn_count(row.cases) %></span><% end %></td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row"><%= t("fed_rate_cycles.turns.any") %> <span class="period-table-note"><%= t("fed_rate_cycles.turns.any_note") %></span></th>
+        <% rows.each do |row| %>
+          <td class="<%= article_change_class(row.any.change, precision: 0) %>"><%= article_percent(row.any.change, precision: 0) %>
+            <span class="period-table-note"><%= market_event_rises(row.any) %></span></td>
+        <% end %>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+<% if (note = fed_turn_note(kind)) %>
+  <p class="mt-2"><%= note %></p>
+<% end %>

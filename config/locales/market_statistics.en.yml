@@ -72,6 +72,7 @@ en:
       january_effects: "Do small companies do better than large ones in January?"
       market_dates: "The next Fed and ECB decisions and quarterly expiry days, with a calendar file."
       fed_decisions: "The S&P 500 on each rate decision since 2015, and over the next five sessions."
+      fed_rate_cycles: "The S&P 500 after each first rise and first cut of the Fed's rate since 1994, beside any day."
       ecb_decisions: "The CAC 40 on each rate decision since 2015, and over the next five sessions."
       witching_days: "The next quarterly expiry days, and how the indexes moved on the past ones."
       clock_changes: "The first session after each change to or from daylight saving time since 1990."

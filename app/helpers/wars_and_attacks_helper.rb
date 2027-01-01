@@ -6,7 +6,7 @@ module WarsAndAttacksHelper
   def war_horizon(row) = t("wars_and_attacks.horizons.#{row.horizon}")
   def war_sessions(count) = t("wars_and_attacks.sessions", count: count)
   def war_day(date) = l(date, format: t("wars_and_attacks.cases.day"))
-  def war_growth(growth, precision: 1) = article_percent(growth && ((growth - 1) * 100), precision: precision)
+  def war_growth(growth, precision: 1) = article_growth(growth, precision: precision)
   def war_share(chance) = chance ? market_event_share(chance) : "—"
   def war_count(value) = value ? number_with_delimiter(value.round) : "—"
 

@@ -36,3 +36,16 @@
 }
 
 .ages-chart .small-chart-legend > :nth-child(3)::before { border-top-style: dashed; }
+
+.named-lines-chart .named-lines-other {
+  --line-color: var(--ink-faint);
+
+  stroke-width: var(--border-width-1);
+}
+
+.named-lines-chart .small-chart-legend > :nth-child(3) { --line-color: var(--ink-faint); }
+
+.named-lines-chart .small-chart-legend > :nth-child(3)::before {
+  border-top-width: var(--border-width-1);
+  border-top-style: solid;
+}

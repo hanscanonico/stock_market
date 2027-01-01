@@ -1,4 +1,4 @@
-<%# locals: (kind:, title:, label:, levels:, readings:, names:, keys: nil, dot: false, style: nil) %>
+<%# locals: (kind:, title:, label:, levels:, readings:, names:, keys: nil, dot: false, style: nil, ends: nil) %>
 <%= tag.figure class: "small-chart #{kind}", style: style,
                data: { controller: "chart-reading", chart_reading_points_value: readings,
                        action: "pointerdown@window->chart-reading#pressElsewhere" } do %>
@@ -38,6 +38,13 @@
         <% end %>
         <%= yield %>
       </svg>
+    <% end %>
+    <% if ends %>
+      <div class="small-chart-ends" aria-hidden="true">
+        <% ends.each do |named| %>
+          <span class="<%= class_names("is-chosen": named.chosen) %>" style="--down: <%= named.down %>%"><%= named.name %></span>
+        <% end %>
+      </div>
     <% end %>
     <div class="small-chart-names" aria-hidden="true">
       <% names.each do |name, across| %>

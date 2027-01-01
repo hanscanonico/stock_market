@@ -1,0 +1,13 @@
+<%# locals: (chart:, title:, label:, reading:, level:) %>
+<%= render layout: "shared/small_chart", locals: {
+      kind: "ages-chart named-lines-chart", title: title, label: label, ends: chart.ends,
+      names: chart.names.map { |sessions, across| [number_with_delimiter(sessions), across] },
+      levels: chart_levels(chart, &level), readings: chart.readings.map { [it.across, 0, reading.call(it)] }
+    } do %>
+  <% chart.others.each do |line| %>
+    <path class="named-lines-other" d="<%= line %>" />
+  <% end %>
+  <% if chart.chosen? %>
+    <path class="ages-chart-chosen" d="<%= chart.chosen %>" />
+  <% end %>
+<% end %>

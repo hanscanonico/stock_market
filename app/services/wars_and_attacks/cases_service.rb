@@ -6,6 +6,7 @@ module WarsAndAttacks
   class CasesService
     include Callable
     include ArticleDataQueries
+    include BesideAnyDay
 
     SYMBOL = "^GSPC"
     # In percent: a lowest close this far under the one before counts as a deep fall.
@@ -15,16 +16,12 @@ module WarsAndAttacks
     # +low+: the change to the lowest close of the year from +date+; +back+: sessions from +date+ to the first close at
     # its level after that low. Each is nil, as a change is, where the closes don't reach that far yet.
     Case = Data.define(:event, :date, :next_date, :changes, :low, :back, :line, :line_end)
-    # +chance+ tests the median change, +rise_chance+ the share higher: nil with too few cases.
-    Row = Data.define(:horizon, :sessions, :cases, :any, :chance, :rise_chance)
     # Over the year after: +cases+ and +any+ are the figure named by +name+, +count+ the cases with one.
     Figure = Data.define(:name, :cases, :count, :any, :chance)
     Result = Data.define(:first_date, :as_of, :cases, :rows, :figures)
 
-    RISE_SHARE = ->(changes) { changes.count(&:positive?) * 100.0 / changes.size }
     DEEP_SHARE = ->(lows) { lows.count { it <= DEEP_FALL } * 100.0 / lows.size }
-    MEDIAN = Median.method(:of)
-    private_constant :RISE_SHARE, :DEEP_SHARE, :MEDIAN
+    private_constant :DEEP_SHARE
 
     def initialize
       @asset = Asset.find_by(symbol: SYMBOL)
@@ -104,13 +101,7 @@ module WarsAndAttacks
     end
 
     def rows(cases, first)
-      ordinary_closes = @closes.drop(first)
-      @horizons.each_with_index.map do |(horizon, sessions), index|
-        changes = cases.filter_map { it.changes[index] }
-        ordinary = changes_over(ordinary_closes, sessions)
-        Row.new(horizon: horizon, sessions: sessions, cases: EventOutcome.of(changes), any: EventOutcome.of(ordinary),
-                chance: chance(changes, ordinary, MEDIAN), rise_chance: chance(changes, ordinary, RISE_SHARE))
-      end
+      rows_beside_any_day(cases.map(&:changes), @closes.drop(first), @horizons, fewest: FEWEST_CASES)
     end
 
     def figures(cases, first)
@@ -123,13 +114,7 @@ module WarsAndAttacks
 
     def figure(name, values, ordinary, measure)
       Figure.new(name: name, cases: measure.call(values), count: values.size, any: measure.call(ordinary),
-                 chance: chance(values, ordinary, measure))
-    end
-
-    def chance(values, ordinary, measure)
-      return if values.size < FEWEST_CASES
-
-      MarketEvents::Chance.of(values, ordinary, random: random, measure: measure)
+                 chance: chance(values, ordinary, measure, FEWEST_CASES))
     end
 
     def random = @random ||= Random.new(Zlib.crc32("#{SYMBOL}/wars-and-attacks"))

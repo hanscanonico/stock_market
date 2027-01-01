@@ -3,7 +3,7 @@
 module IposHelper
   RITTER_TABLES = "https://site.warrington.ufl.edu/ritter/files/IPOs-long-run-returns-on-IPOs.pdf"
 
-  def ipo_change(growth, precision: 1) = article_percent(growth && ((growth - 1) * 100), precision: precision)
+  def ipo_change(growth, precision: 1) = article_growth(growth, precision: precision)
   def ipo_percent(change) = article_percent(change * 100)
   def ipo_sessions(count) = t("ipos.sessions", count: count)
   def ipo_price(price) = article_money(price, precision: 2)

@@ -44,6 +44,7 @@ module MarketStatistics
     events: {
       "/market-dates" => "market_dates",
       "/fed-decision-days" => "fed_decisions",
+      "/fed-rate-cycles" => "fed_rate_cycles",
       "/ecb-decision-days" => "ecb_decisions",
       "/triple-witching-days" => "witching_days",
       "/clock-changes" => "clock_changes",

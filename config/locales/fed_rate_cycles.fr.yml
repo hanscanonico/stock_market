@@ -1,0 +1,152 @@
+fr:
+  fed_rate_cycles:
+    nav: "La Bourse quand la Fed change de cap"
+    seo:
+      title: "Que fait la Bourse quand la Fed se met à relever ou à baisser ses taux\u00a0? Chaque tournant depuis %{year}"
+      description: "Le S&P 500 après chaque première hausse de taux qui suit des baisses, et chaque première baisse qui suit des hausses, depuis %{year}, à partir de la clôture du jour de la décision\u00a0: un mois, trois mois, six mois, un an et deux ans plus tard, face à un jour quelconque."
+    llms_txt:
+      title: "Le S&P 500 après chaque tournant de la Fed, face à un jour quelconque"
+      description: "Chaque première hausse du taux de la Fed après des baisses et chaque première baisse après des hausses depuis 1994, à partir de la clôture du jour de la décision\u00a0: le S&P 500 un mois, trois mois, six mois, un an et deux ans plus tard, face à un jour quelconque depuis, avec un test contre des groupes de jours ordinaires tirés au hasard."
+    title: "Que fait la Bourse quand la Fed se met à relever ses taux, ou à les baisser\u00a0?"
+    intro: "Les cours seulement\u00a0: ce qu'a fait le S&P 500, hors dividendes, après chaque tournant de la Réserve fédérale depuis %{year}, la première hausse après des baisses et la première baisse après des hausses, à partir de la clôture du jour de la décision, face à ce qu'il a fait après un jour quelconque depuis."
+    day: "%-d %b %Y"
+    month: "%B %Y"
+    answer:
+      latest:
+        raised_html: "<strong>La Fed a recommencé à relever ses taux le %{date}.</strong>"
+        cut_html: "<strong>La Fed a recommencé à baisser ses taux le %{date}.</strong>"
+      pending: "La première clôture à partir de laquelle compter n'est pas encore là."
+      start: "L'horloge part de la clôture du %{date}, sans rien à mesurer encore."
+      so_far:
+        higher: "%{sessions} plus tard, le S&P 500 est %{change} plus haut."
+        lower: "%{sessions} plus tard, le S&P 500 est %{change} plus bas."
+        unchanged: "%{sessions} plus tard, le S&P 500 est à peu près inchangé."
+      earlier:
+        raised:
+          higher:
+            one: "%{after} après la seule première hausse précédente depuis %{year}, le S&P 500 était plus haut dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières hausses précédentes depuis %{year}, le S&P 500 était plus haut dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
+          lower:
+            one: "%{after} après la seule première hausse précédente depuis %{year}, le S&P 500 était plus bas dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières hausses précédentes depuis %{year}, le S&P 500 était plus bas dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
+        cut:
+          higher:
+            one: "%{after} après la seule première baisse précédente depuis %{year}, le S&P 500 était plus haut dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières baisses précédentes depuis %{year}, le S&P 500 était plus haut dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
+          lower:
+            one: "%{after} après la seule première baisse précédente depuis %{year}, le S&P 500 était plus bas dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières baisses précédentes depuis %{year}, le S&P 500 était plus bas dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
+      this_time:
+        higher: "Cette fois, il était %{change} plus haut."
+        higher_too: "Cette fois aussi, il était plus haut, de %{change}."
+        lower: "Cette fois, il était %{change} plus bas."
+        lower_too: "Cette fois aussi, il était plus bas, de %{change}."
+        unchanged: "Cette fois, il était à peu près inchangé."
+      later:
+        raised_html:
+          one: "<strong>%{after} après la première hausse précédente, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+          other: "<strong>%{after} après les premières hausses précédentes, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+        cut_html:
+          one: "<strong>%{after} après la première baisse précédente, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+          other: "<strong>%{after} après les premières baisses précédentes, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+      chance:
+        lower: "%{later}, %{share} des groupes de %{count} jours ordinaires tirés au hasard étaient plus hauts aussi rarement, ou moins."
+        higher: "%{later}, %{share} des groupes de %{count} jours ordinaires tirés au hasard étaient plus hauts aussi souvent, ou plus."
+        common: "Le hasard donne facilement un écart de cette taille."
+        rare_many: "Le hasard donne rarement un écart de cette taille\u00a0: il se remarque."
+        rare: "Le hasard donne rarement un écart de cette taille à une seule question."
+        rare_among: "Le hasard donne rarement un écart de cette taille à une seule question, mais cette page en pose %{questions}, une par sorte de tournant et par période, et sur l'ensemble, le hasard seul en donne un comme celui-ci environ %{luck} du temps."
+      under_one: "moins de 1\u00a0%"
+      few: "Mais %{count} cas ne prouvent rien, et rien de tout cela ne dit ce que fera la Bourse ensuite."
+    later:
+      month: "Un mois plus tard"
+      quarter: "Trois mois plus tard"
+      half: "Six mois plus tard"
+      year: "Un an plus tard"
+      two_years: "Deux ans plus tard"
+    after:
+      month: "un mois"
+      quarter: "trois mois"
+      half: "six mois"
+      year: "un an"
+      two_years: "deux ans"
+    horizons:
+      month: "1 mois"
+      quarter: "3 mois"
+      half: "6 mois"
+      year: "1 an"
+      two_years: "2 ans"
+    sessions:
+      one: "%{count} séance"
+      other: "%{count} séances"
+    kinds:
+      raised: "Premières hausses"
+      cut: "Premières baisses"
+    now:
+      title: "Où en est-on"
+      turn:
+        raised: "Le dernier tournant est la première hausse du %{date}, à %{rate}."
+        cut: "Le dernier tournant est la première baisse du %{date}, à %{rate}."
+      sessions: "Séances depuis"
+      sessions_note: "Jusqu'à la clôture du %{date}"
+      pending: "Sa première clôture n'est pas encore là"
+      index: "S&P 500 depuis"
+      index_note: "Depuis la clôture de ce jour-là"
+      rate: "Taux de la Fed"
+      rate_note: "Depuis le %{date}"
+      missing:
+        one: "La décision du %{dates} n'est pas encore saisie ici."
+        other: "Les décisions du %{dates} ne sont pas encore saisies ici."
+    chart:
+      title: "Chaque tournant, depuis la clôture du jour de la décision"
+      show: "Afficher"
+      of:
+        raised: "Le S&P 500 après chaque première hausse depuis %{year}"
+        cut: "Le S&P 500 après chaque première baisse depuis %{year}"
+      label:
+        raised: "Les courbes du S&P 500 sur deux ans après chaque première hausse depuis %{year}, chacune depuis la clôture du jour de la décision. Celle du %{name} ressort\u00a0; les %{count} précédentes sont plus pâles, chacune nommée par son année à son extrémité. Le tableau plus bas donne tous les chiffres."
+        cut: "Les courbes du S&P 500 sur deux ans après chaque première baisse depuis %{year}, chacune depuis la clôture du jour de la décision. Celle du %{name} ressort\u00a0; les %{count} précédentes sont plus pâles, chacune nommée par son année à son extrémité. Le tableau plus bas donne tous les chiffres."
+      awaited_label:
+        raised: "Les courbes du S&P 500 sur deux ans après chacune des %{count} premières hausses depuis %{year}, chacune depuis la clôture du jour de la décision et nommée par son année à son extrémité. Celle de la hausse du %{name} part de sa première clôture, qui n'est pas encore connue. Le tableau plus bas donne tous les chiffres."
+        cut: "Les courbes du S&P 500 sur deux ans après chacune des %{count} premières baisses depuis %{year}, chacune depuis la clôture du jour de la décision et nommée par son année à son extrémité. Celle de la baisse du %{name} part de sa première clôture, qui n'est pas encore connue. Le tableau plus bas donne tous les chiffres."
+      awaited: "%{name}\u00a0: sa courbe part de sa première clôture"
+      session: "Séance %{count}"
+      chosen: "%{name} %{change}"
+      middle: "Précédentes, au milieu %{change}"
+      axis: "Séances depuis la décision"
+      note: "Chaque courbe pâle est un tournant précédent, nommé par son année à droite. L'échelle est logarithmique\u00a0: une même hauteur représente une même hausse ou baisse."
+    turns:
+      title:
+        raised: "Chaque première hausse depuis %{year}"
+        cut: "Chaque première baisse depuis %{year}"
+      label:
+        raised: "Le S&P 500 après chaque première hausse du taux de la Fed"
+        cut: "Le S&P 500 après chaque première baisse du taux de la Fed"
+      legend: "Depuis la clôture du jour de la décision. Le jour quelconque, c'est chaque clôture depuis le %{since}, celle du premier tournant. Un tiret\u00a0: la période n'est pas encore écoulée."
+      decision: "Décision"
+      rate: "À %{rate}"
+      middle: "Cas du milieu"
+      middle_note: "et combien plus hauts"
+      of: "%{rises} sur %{count}"
+      any: "Jour quelconque"
+      any_note: "et à quelle fréquence plus haut"
+      under_way: "Le milieu et les comptes laissent de côté le tournant en cours, du %{date}."
+      recessions_html: "Le %{nber} date deux récessions sur ces années\u00a0: de mars à novembre 2001, et de décembre 2007 à juin 2009. Les premières baisses de janvier 2001 et de septembre 2007 les ont précédées de quelques mois."
+    rule:
+      title: "Ce qui compte comme un tournant"
+      turn:
+        raised: "Un tournant est un changement de l'objectif de la Fed dans le sens inverse du changement précédent\u00a0: la première hausse après des baisses, ou la première baisse après des hausses, quel que soit le nombre de celles qui suivent. Le premier ici, la hausse du %{first}, compte parce que le changement d'avant, le %{before}, était une baisse."
+        cut: "Un tournant est un changement de l'objectif de la Fed dans le sens inverse du changement précédent\u00a0: la première hausse après des baisses, ou la première baisse après des hausses, quel que soit le nombre de celles qui suivent. Le premier ici, la baisse du %{first}, compte parce que le changement d'avant, le %{before}, était une hausse."
+      clock_html: "Le compte part de la clôture du jour de la décision, la première clôture une fois celle-ci connue, ou de la clôture de la séance suivante quand New York était fermé ce jour-là. La page sur %{wars} part au contraire de la dernière clôture avant la nouvelle."
+      start: "La liste commence en 1994\u00a0: avant février 1994, la Fed n'annonçait pas ses décisions le jour même."
+      target: "L'objectif était un taux unique jusqu'au 16 décembre 2008, et une fourchette depuis\u00a0: cette page en retient le haut."
+      sources_html: "Chaque changement vient des pages de la Fed elle-même\u00a0: %{lists}. Elles datent chaque changement depuis 2015 du jour où il a pris effet, le lendemain de la décision\u00a0; cette page date chacun du jour de la décision."
+      source_names: ["la liste depuis 2003", "celle de 1990 à 2002"]
+      wars: "la Bourse après les guerres et les attaques"
+      new: "Un nouveau tournant entre dans la page dès que sa décision est saisie, et sa courbe s'allonge à chaque clôture."
+    reading:
+      title: "Ce que %{count} tournants ne disent pas"
+      few: "%{raised} premières hausses et %{cut} premières baisses, c'est bien trop peu pour prouver quoi que ce soit\u00a0: un cas de plus peut renverser un décompte."
+      chance: "Les groupes de jours ordinaires tirés au hasard disent à quelle fréquence la chance seule va aussi loin, pas pourquoi l'indice a bougé."
+      other_causes: "Sur plusieurs mois, bien d'autres choses font bouger les cours. Ces chiffres ne séparent pas la décision de la Fed du reste de ce qui s'est passé dans les mêmes mois."
+      prices_only: "Ce sont les cours seulement, hors dividendes. Ils ne disent rien de la prochaine décision de la Fed, ni de ce que fera la Bourse après."

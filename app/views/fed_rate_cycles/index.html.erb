@@ -1,0 +1,30 @@
+<% set_seo(**fed_turn_seo(@page), canonical: fed_rate_cycles_path) %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("fed_rate_cycles.title") %></h1>
+  <% if @page.result %>
+    <p class="page-lead"><%= t("fed_rate_cycles.intro", year: @page.first_date.year) %></p>
+    <p class="text-lg mt-4" id="fed_turn_answer"><%= fed_turn_answer(@page) %></p>
+    <% if (chance = fed_turn_chance(@page)) %>
+      <p class="mt-2"><%= chance %></p>
+    <% end %>
+    <%= render layout: "shared/sections" do %>
+      <%= render "now", page: @page %>
+      <%= render "chart", page: @page if @page.charted.any? %>
+      <% @page.kinds.each do |kind| %>
+        <%= render "turns", page: @page, kind: kind %>
+      <% end %>
+      <%= render "rule", page: @page %>
+      <%= render "reading", page: @page %>
+      <p class="text-muted text-sm mt-4"><%= t("markets.past") %></p>
+      <%= render layout: "shared/see_also" do %>
+        <li><%= link_to t("fed_decisions.nav"), fed_decisions_path %></li>
+        <li><%= link_to_article "interest-rates-and-the-stock-market" %></li>
+        <li><%= link_to t("fed_chairs.nav"), fed_chairs_path %></li>
+        <li><%= link_to t("wars_and_attacks.nav"), wars_and_attacks_path %></li>
+      <% end %>
+    <% end %>
+  <% else %>
+    <p class="text-muted mt-4"><%= t("movers.no_prices") %></p>
+  <% end %>
+</div>

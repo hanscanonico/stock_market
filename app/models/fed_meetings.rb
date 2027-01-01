@@ -1,9 +1,38 @@
 # frozen_string_literal: true
 
-# Every Federal Reserve decision on its policy rate since 2015, from the calendars on federalreserve.gov.
+# Every Federal Reserve decision on its policy rate since 2015, from the calendars on federalreserve.gov, and each
+# change before, from its lists of changes (SOURCES).
 module FedMeetings
   RANGE_WIDTH = 0.25
-  UPPER_BEFORE_2015 = 0.25
+  SOURCES = %w[https://www.federalreserve.gov/monetarypolicy/openmarket.htm
+               https://www.federalreserve.gov/monetarypolicy/openmarket_archive.htm].freeze
+
+  # The target after each change from 1994, one rate until December 16, 2008, then the top of the range. September
+  # 1992's cut, dated the day it took effect, is the change before the first (docs/adr/0067-fed-rate-cycles.md).
+  CHANGES_BEFORE_2015 = {
+    1992 => { "09-04" => 3.0 },
+    1994 => { "02-04" => 3.25, "03-22" => 3.5, "04-18" => 3.75, "05-17" => 4.25, "08-16" => 4.75, "11-15" => 5.5 },
+    1995 => { "02-01" => 6.0, "07-06" => 5.75, "12-19" => 5.5 },
+    1996 => { "01-31" => 5.25 },
+    1997 => { "03-25" => 5.5 },
+    1998 => { "09-29" => 5.25, "10-15" => 5.0, "11-17" => 4.75 },
+    1999 => { "06-30" => 5.0, "08-24" => 5.25, "11-16" => 5.5 },
+    2000 => { "02-02" => 5.75, "03-21" => 6.0, "05-16" => 6.5 },
+    2001 => { "01-03" => 6.0, "01-31" => 5.5, "03-20" => 5.0, "04-18" => 4.5, "05-15" => 4.0, "06-27" => 3.75,
+              "08-21" => 3.5, "09-17" => 3.0, "10-02" => 2.5, "11-06" => 2.0, "12-11" => 1.75 },
+    2002 => { "11-06" => 1.25 },
+    2003 => { "06-25" => 1.0 },
+    2004 => { "06-30" => 1.25, "08-10" => 1.5, "09-21" => 1.75, "11-10" => 2.0, "12-14" => 2.25 },
+    2005 => { "02-02" => 2.5, "03-22" => 2.75, "05-03" => 3.0, "06-30" => 3.25, "08-09" => 3.5, "09-20" => 3.75,
+              "11-01" => 4.0, "12-13" => 4.25 },
+    2006 => { "01-31" => 4.5, "03-28" => 4.75, "05-10" => 5.0, "06-29" => 5.25 },
+    2007 => { "09-18" => 4.75, "10-31" => 4.5, "12-11" => 4.25 },
+    2008 => { "01-22" => 3.5, "01-30" => 3.0, "03-18" => 2.25, "04-30" => 2.0, "10-08" => 1.5, "10-29" => 1.0,
+              "12-16" => 0.25 }
+  }.freeze
+  TARGET_BEFORE_CHANGES = 3.25
+  RANGE_SINCE = Date.new(2008, 12, 16)
+  UPPER_BEFORE_2015 = CHANGES_BEFORE_2015.values.last.values.last
 
   # The top of the range set on each day, in percent. Nil until the decision is known and entered here.
   # October 2027 is missing on purpose: the Fed lists that meeting as one on its strategy.
@@ -37,4 +66,15 @@ module FedMeetings
   }.freeze
 
   ALL = RateDecision.list(UPPER_BOUNDS, before: UPPER_BEFORE_2015)
+  EARLIER = RateDecision.list(CHANGES_BEFORE_2015, before: TARGET_BEFORE_CHANGES)
+
+  def self.range_width_on(date)
+    RANGE_WIDTH if date >= RANGE_SINCE
+  end
+
+  # Every rise and cut, the oldest first.
+  def self.changes = [*EARLIER, *ALL].select { |decision| %i[raised cut].include?(decision.kind) }
+
+  # The first rise after cuts and the first cut after rises.
+  def self.turns = changes.each_cons(2).filter_map { |before, change| change if change.kind != before.kind }
 end
