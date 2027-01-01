@@ -84,7 +84,7 @@ RSpec.describe "Alpha Arena — finished rounds" do
     expect(page).to have_text("The Arena was down from Jul 13, 2025 to Sep 6, 2025: no agent could trade")
 
     visit alpha_arena_path(horizon: "year")
-    expect(page).to have_text("The Arena was down from Jul 13, 2026 to Sep 6, 2026: no agent could trade")
+    expect(page).to have_text(/The Arena was down from Jul 13, 2026 to Sep 6, 2026: no agent could trade.*Who is ahead in the round/m)
 
     click_link "Year Agent"
     expect(page).to have_css(".arena-panel", text: "The Arena was down from")
