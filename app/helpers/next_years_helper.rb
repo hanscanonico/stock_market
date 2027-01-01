@@ -15,7 +15,7 @@ module NextYearsHelper
     { title: t("next_years.chart.title"), label: t("next_years.chart.label", name: index.name),
       series: %w[next_year that_year].map { t("next_years.columns.#{it}") },
       rows: changes.map { |year, figures| [year, *figures.map { article_percent(it) }] },
-      short_names: [t("next_years.chart.best"), *([nil] * (changes.size - 2)), t("next_years.chart.worst")] }
+      short_names: end_names(changes, *%w[best worst].map { t("next_years.chart.#{it}") }) }
   end
 
   # The asterisk is explained under the table.

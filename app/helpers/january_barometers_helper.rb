@@ -13,6 +13,13 @@ module JanuaryBarometersHelper
     t("january_barometers.start_so_far_html", year: period.last_day.year, from: from, to: to, **so_far_texts(so_far))
   end
 
+  def january_chart_words(index, chart)
+    { title: t("january_barometers.chart.title"), label: t("january_barometers.chart.label", name: index.name),
+      series: %w[rest january].map { t("january_barometers.columns.#{it}") },
+      rows: chart.values.map { |year, figures| [year, *figures.map { article_percent(it) }] },
+      short_names: end_names(chart.values, *%w[best worst].map { t("january_barometers.chart.#{it}") }) }
+  end
+
   def january_answer_text(index)
     shares = index.record(:january).to_h.transform_values { |summary| whole_percent(summary.rise_share) }
     t("january_barometers.answer", name: index.name, **shares)

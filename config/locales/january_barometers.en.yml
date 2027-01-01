@@ -18,6 +18,11 @@ en:
     start_so_far_html: "<strong>First five sessions of %{year}, from %{from} to %{to}: %{change}</strong>, %{as_of}."
     closes: "Closes up to %{date}."
     answer: "After a January that rose, the %{name} rose from February to December in %{up} of years. After a January that fell, in %{down}. Over all years: %{any}."
+    chart:
+      title: "What the rest of the year did, from the best January to the worst"
+      label: "%{name}: change from February to December, from the best January to the worst"
+      best: "Best January"
+      worst: "Worst January"
     record_table: "%{name}: what followed the start of the year"
     years_table: "%{name}, year by year"
     columns:
