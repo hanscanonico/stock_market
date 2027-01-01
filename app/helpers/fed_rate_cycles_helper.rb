@@ -81,8 +81,15 @@ module FedRateCyclesHelper
 
   def fed_turn_reading(reading, name)
     [t("fed_rate_cycles.chart.session", count: reading.session),
-     t("fed_rate_cycles.chart.chosen", name: name, change: article_growth(reading.chosen)),
+     fed_turn_reading_line(reading, name),
      t("fed_rate_cycles.chart.middle", change: article_growth(reading.middle))]
+  end
+
+  # "1/6" fits the narrowest column; a screen reader hears the words.
+  def fed_turn_count(cases)
+    words = t("fed_rate_cycles.turns.of", rises: cases.rises, count: cases.total)
+    fraction = "#{cases.rises}/#{cases.total}"
+    safe_join([tag.span(fraction, aria: { hidden: true }), tag.span(words, class: "visually-hidden")])
   end
 
   def fed_turn_rule(page)
@@ -113,6 +120,12 @@ module FedRateCyclesHelper
   end
 
   private
+
+  def fed_turn_reading_line(reading, name)
+    return t("fed_rate_cycles.chart.awaited", name: name) unless reading.chosen
+
+    t("fed_rate_cycles.chart.chosen", name: name, change: article_growth(reading.chosen))
+  end
 
   def fed_turn_sessions_figure(page)
     name = t("fed_rate_cycles.now.sessions")

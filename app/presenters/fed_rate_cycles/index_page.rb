@@ -18,8 +18,8 @@ module FedRateCycles
     def kinds = KINDS.select { turns(it).any? }
     def first_year(kind) = turns(kind).first.decision.date.year
     def last_decision(kind) = turns(kind).last.decision.date
-    # A chart needs an earlier turn beside the latest.
-    def charted = kinds.select { turns(it).many? }
+    # A chart needs an earlier turn beside the latest, or one before the first close of a new turn of its kind.
+    def charted = kinds.select { turns(it).many? || (pending? && it == kind) }
     def rows(kind) = result.rows.fetch(kind)
     def row(kind, horizon) = rows(kind).find { it.horizon == horizon }
 
@@ -58,14 +58,16 @@ module FedRateCycles
     # The switch opens on the kind of the turn under way.
     def opening_kind = charted.include?(kind) ? kind : charted.sole
 
+    # The latest line stands out, or none while the new turn of this kind has no close yet.
     def chart(kind)
       found = turns(kind)
       names = line_names(found)
-      Charts::NamedLines.new(window: horizons[:two_years], lines: found.zip(names).to_h do |turn, name|
-        [name, turn.line]
-      end,
-                             chosen: names.last)
+      lines = found.zip(names).to_h { |turn, name| [name, turn.line] }
+      Charts::NamedLines.new(window: horizons[:two_years], lines: lines, chosen: (names.last unless awaited?(kind)))
     end
+
+    def awaited?(kind) = pending? && kind == self.kind
+    def chart_day(kind) = awaited?(kind) ? current.date : last_decision(kind)
 
     def last_change = FedMeetings.changes.last
     # Decisions already taken whose rate isn't entered yet.

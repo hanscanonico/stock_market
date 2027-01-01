@@ -55,7 +55,7 @@ en:
         common: "Chance gives a gap that size easily."
         rare_many: "Chance rarely gives a gap that size: it stands out."
         rare: "Chance rarely gives a gap that size to one question."
-        rare_among: "Chance rarely gives a gap that size to one question. Yet this page asks %{questions}, one for each kind of turn and period, and across %{questions} questions, chance alone gives one like it about %{luck} of the time."
+        rare_among: "Chance rarely gives a gap that size to one question, but this page asks %{questions}, one for each kind of turn and period, and across them chance alone gives one like it about %{luck} of the time."
       under_one: "under 1%"
       few: "But %{count} cases prove nothing, and none of this says what stocks will do next."
     later:
@@ -106,6 +106,10 @@ en:
       label:
         raised: "Lines of the S&P 500 over two years after each first rise since %{year}, each from the close of the day of the decision. The line of %{name} stands out; the %{count} earlier ones are paler, each named by its year at its end. The table below gives every figure."
         cut: "Lines of the S&P 500 over two years after each first cut since %{year}, each from the close of the day of the decision. The line of %{name} stands out; the %{count} earlier ones are paler, each named by its year at its end. The table below gives every figure."
+      awaited_label:
+        raised: "Lines of the S&P 500 over two years after each of the %{count} first rises since %{year}, each from the close of the day of the decision and named by its year at its end. The line of the rise of %{name} starts at its first close, which isn't in yet. The table below gives every figure."
+        cut: "Lines of the S&P 500 over two years after each of the %{count} first cuts since %{year}, each from the close of the day of the decision and named by its year at its end. The line of the cut of %{name} starts at its first close, which isn't in yet. The table below gives every figure."
+      awaited: "%{name}: its line starts at its first close"
       session: "Session %{count}"
       chosen: "%{name} %{change}"
       middle: "Earlier ones, middle %{change}"

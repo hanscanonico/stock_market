@@ -30,7 +30,7 @@
         <th scope="row"><%= t("fed_rate_cycles.turns.middle") %> <span class="period-table-note"><%= t("fed_rate_cycles.turns.middle_note") %></span></th>
         <% rows.each do |row| %>
           <td class="<%= article_change_class(row.cases.change, precision: 0) %>"><%= article_percent(row.cases.change, precision: 0) %>
-            <% if row.cases.total.positive? %><span class="period-table-note"><%= t("fed_rate_cycles.turns.of", rises: row.cases.rises, count: row.cases.total) %></span><% end %></td>
+            <% if row.cases.total.positive? %><span class="period-table-note"><%= fed_turn_count(row.cases) %></span><% end %></td>
         <% end %>
       </tr>
       <tr>

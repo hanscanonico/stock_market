@@ -10,7 +10,8 @@ RSpec.describe "Stocks once the Fed turns" do
     travel_to(Time.utc(2022, 10, 21, 22))
   end
 
-  def rows(id) = all("##{id} tr").map { |row| row.all("th, td").map { it.text.squish }.join(" | ") }
+  def rows(id) = all("##{id} tr").map { |row| row.all("th, td").map { seen(it) }.join(" | ") }
+  def seen(cell) = cell.all(".visually-hidden").map(&:text).reduce(cell.text) { |text, words| text.sub(words, "") }.squish
   def day(date) = date.strftime("%b %-d, %Y")
 
   it "opens from the list of statistics on the answer, the latest turn, each turn and the rule", :aggregate_failures do
@@ -28,8 +29,9 @@ RSpec.describe "Stocks once the Fed turns" do
     expect(find_by_id("fed_turn_now")).to have_text("49")
     expect(find_by_id("fed_turn_now")).to have_text("−4.3%")
     expect(rows("fed_turns_raised_table")).to include("#{day(dates[650])} To 1.00–1.25% | −2% | — | — | — | —",
-                                                      "Middle one and how many higher | +3% 1 of 1 | +9% 1 of 1 | +18% 1 of 1 | " \
-                                                      "+36% 1 of 1 | —")
+                                                      "Middle one and how many higher | +3% 1/1 | +9% 1/1 | +18% 1/1 | " \
+                                                      "+36% 1/1 | —")
+    expect(page).to have_css("#fed_turns_raised_table tfoot .visually-hidden", text: "1 of 1", count: 4)
     expect(page).to have_text("The middle one and the counts leave out the turn under way, of #{day(dates[650])}.")
     expect(rows("fed_turns_cut_table").first(2)).to eq(["Decision | 1 month | 3 months | 6 months | 1 year | 2 years",
                                                         "#{day(dates[50])} To 1.00–1.25% | +4% | +11% | +23% | +46% | +92%"])
@@ -80,6 +82,13 @@ RSpec.describe "Stocks once the Fed turns" do
     expect(find_by_id("fed_turn_now")).to have_text("Its first close isn't in yet")
     expect(page).to have_text("The last turn was the first cut of #{(dates.last + 1).strftime('%B %-d, %Y')}")
     expect(find_by_id("fed_turns_cut", visible: :all)).to be_checked
+    within(".fed-turns-chart[data-kind='cut']") do
+      expect(page).to have_no_css("path.ages-chart-chosen, .small-chart-ends .is-chosen")
+      expect(page).to have_css("svg[aria-label*='The line of the cut of #{day(dates.last + 1)} starts at its first close']")
+      expect(page).to have_text("#{day(dates.last + 1)}: its line starts at its first close")
+      expect(page).to have_no_text("stands out")
+    end
+    expect(page).to have_css(".fed-turns-chart[data-kind='raised'] path.ages-chart-chosen")
 
     stub_fed_decisions([*earlier, [dates.last, 1.25]])
     visit "/fr/fed-rate-cycles"
@@ -87,6 +96,20 @@ RSpec.describe "Stocks once the Fed turns" do
                                                        "#{I18n.l(dates.last, format: :long, locale: :fr)}, sans rien à " \
                                                        "mesurer encore.")
     expect(page).to have_text("Le milieu et les comptes laissent de côté le tournant en cours")
+  end
+
+  it "opens the chart on a new rise before its first close, with no line standing out", :aggregate_failures do
+    dates = seed_fed_market
+    stub_fed_decisions([[dates[10], 1.5], [dates[50], 1.25], [dates[100], 1.5], [dates[150], 1.25], [dates[200], 1.5],
+                        [dates[250], 1.25], [dates.last + 1, 1.5]])
+    visit "/fr/fed-rate-cycles"
+
+    expect(find_by_id("fed_turns_raised", visible: :all)).to be_checked
+    within(".fed-turns-chart[data-kind='raised']") do
+      expect(page).to have_no_css("path.ages-chart-chosen, .small-chart-ends .is-chosen")
+      expect(page).to have_css("svg[aria-label*='Celle de la hausse du " \
+                               "#{I18n.l(dates.last + 1, format: '%-d %b %Y', locale: :fr)} part de sa première clôture']")
+    end
   end
 
   it "shows each turn without a chart while no kind has two" do
@@ -133,16 +156,22 @@ RSpec.describe "Stocks once the Fed turns" do
       expect(find(".fed-turns-chart[data-kind='cut'] figure")).to have_text("Session 0")
     end
 
-    it "shows every column of both tables on a phone, in both languages", :aggregate_failures do
-      emulate_width(390)
-      visit "/fed-rate-cycles"
-      expect(page).to have_css("#fed_turns_cut_table")
-      expect([cut_tables, page_overflow]).to eq([[], 0])
+    # The counts under the middle ones and any day that take more than one line.
+    def wrapped_counts
+      page.evaluate_async_script("document.fonts.ready.then(() => arguments[0]())")
+      page.evaluate_script(<<~JS)
+        [...document.querySelectorAll(".fed-turns tfoot td .period-table-note")].filter(e => e.getClientRects().length > 1 || e.offsetHeight > parseFloat(getComputedStyle(e).lineHeight) * 1.5).length
+      JS
+    end
 
-      emulate_width(320)
-      visit "/fr/fed-rate-cycles"
-      expect(page).to have_css("#fed_turns_cut_table")
-      expect([cut_tables, page_overflow]).to eq([[], 0])
+    it "shows every column of both tables on a phone, each count on one line, in both languages", :aggregate_failures do
+      [[390, "/fed-rate-cycles"], [320, "/fed-rate-cycles"], [390, "/fr/fed-rate-cycles"],
+       [320, "/fr/fed-rate-cycles"]].each do |width, address|
+        emulate_width(width)
+        visit address
+        expect(page).to have_css("#fed_turns_cut_table")
+        expect([wrapped_counts, cut_tables, page_overflow]).to eq([0, [], 0])
+      end
     end
   end
 end

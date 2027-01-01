@@ -14,12 +14,13 @@
   <% end %>
   <% page.charted.each do |kind| %>
     <% chart = page.chart(kind) %>
-    <% name = fed_turn_day(page.last_decision(kind)) %>
+    <% name = fed_turn_day(page.chart_day(kind)) %>
     <% year = page.first_year(kind) %>
     <div class="fed-turns-chart" data-kind="<%= kind %>">
       <%= render "shared/named_lines_chart", chart: chart,
                                              title: t("fed_rate_cycles.chart.of.#{kind}", year: year),
-                                             label: t("fed_rate_cycles.chart.label.#{kind}", year: year, name: name, count: chart.other_count),
+                                             label: t("fed_rate_cycles.chart.#{chart.chosen? ? :label : :awaited_label}.#{kind}",
+                                                      year: year, name: name, count: chart.other_count),
                                              reading: ->(reading) { fed_turn_reading(reading, name) },
                                              level: ->(growth) { article_growth(growth, precision: 0) } %>
     </div>

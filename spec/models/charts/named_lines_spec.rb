@@ -39,6 +39,17 @@ RSpec.describe Charts::NamedLines do
     expect(chart.ends.find(&:chosen).name).to eq("2026")
   end
 
+  context "without a line chosen" do
+    subject(:chart) { described_class.new(window: 4, lines: lines.except("2026")) }
+
+    it "draws every line alike and reads each session of the window", :aggregate_failures do
+      expect([chart.chosen?, chart.chosen, chart.other_count]).to eq([false, nil, 4])
+      expect(chart.ends.map(&:chosen).uniq).to eq([false])
+      expect(chart.readings.map { [it.session, it.chosen] }).to eq([[0, nil], [1, nil], [2, nil], [3, nil], [4, nil]])
+      expect(chart.readings.last.middle).to eq(1.2)
+    end
+  end
+
   it "names no line a session short of the end" do
     lines["2026"] = [1, 1, 1, 0.99]
 

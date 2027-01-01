@@ -9,15 +9,24 @@ module Charts
 
     End = Data.define(:name, :down, :chosen)
 
-    # +lines+: { name => what 1 became at each session }, +chosen+ one of the names.
-    def initialize(window:, lines:, chosen:)
+    # +lines+: { name => what 1 became at each session }, +chosen+ one of the names, or nil for none to stand out.
+    def initialize(window:, lines:, chosen: nil)
       @lines = lines.transform_values { it.first(window + 1) }
       @chosen_name = chosen
-      super(window: window, others: lines.except(chosen).values, chosen: lines.fetch(chosen))
+      super(window: window, others: lines.except(chosen).values, chosen: chosen ? lines.fetch(chosen) : [])
     end
 
     def others = @others.map { path(it) }
     def other_count = @others.size
+    def chosen? = !@chosen_name.nil?
+    def chosen = (super if chosen?)
+
+    # Without a chosen line, up to the last session of the others.
+    def readings
+      return super if chosen?
+
+      sessions(last).map { Reading.new(session: it, chosen: nil, middle: middle_line[it], across: across(it)) }
+    end
 
     # The names of the lines drawn to the last session, at their height there, moved apart as little as keeps them
     # from covering each other.

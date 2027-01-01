@@ -45,7 +45,8 @@ each count their own way (where the clock starts, which hikes count), and stop o
   rises; one that rounds to 0.0% reads "about unchanged", never "0.0% higher" or "0.0% lower".
 - **The opening is written from the data**, for each day of a turn:
   - the decision entered, its first close not in yet: the Fed turned on that date, the first close to count from isn't
-    in yet, then what followed the earlier turns of its kind a month and a year later;
+    in yet, then what followed the earlier turns of its kind a month and a year later; the chart opens on its kind with
+    no line standing out, and says the new line starts at its first close;
   - at that close: the clock starts there, with nothing to measure yet, then the same;
   - before a month: how far the index went in so many sessions ("about unchanged" included), then the same;
   - from a month: the earlier turns at the longest period reached, on this one's side, beside any day, then this one

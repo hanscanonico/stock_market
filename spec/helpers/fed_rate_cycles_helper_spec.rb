@@ -171,12 +171,12 @@ RSpec.describe FedRateCyclesHelper do
     it "sets a rare share beside how often the page's questions give one by luck", :aggregate_failures do
       expect(helper.fed_turn_chance(page_with(chance(16.7)))).to eq(
         "Three months later, under 1% of random groups of 6 ordinary days were higher as seldom or less. Chance " \
-        "rarely gives a gap that size to one question. Yet this page asks 10, one for each kind of turn and period, " \
-        "and across 10 questions, chance alone gives one like it about 12% of the time. But 6 cases prove nothing, " \
+        "rarely gives a gap that size to one question, but this page asks 10, one for each kind of turn and period, " \
+        "and across them chance alone gives one like it about 12% of the time. But 6 cases prove nothing, " \
         "and none of this says what stocks will do next."
       )
       expect(I18n.with_locale(:fr) { helper.fed_turn_chance(page_with(chance(16.7))) }).to include(
-        "moins de 1\u00a0% des groupes de 6", "Or cette page en pose 10", "environ 12\u00a0% du temps"
+        "moins de 1\u00a0% des groupes de 6", "mais cette page en pose 10", "environ 12\u00a0% du temps"
       )
     end
 

@@ -55,7 +55,7 @@ fr:
         common: "Le hasard donne facilement un écart de cette taille."
         rare_many: "Le hasard donne rarement un écart de cette taille\u00a0: il se remarque."
         rare: "Le hasard donne rarement un écart de cette taille à une seule question."
-        rare_among: "Le hasard donne rarement un écart de cette taille à une seule question. Or cette page en pose %{questions}, une par sorte de tournant et par période, et sur %{questions} questions, le hasard seul en donne une comme celle-ci environ %{luck} du temps."
+        rare_among: "Le hasard donne rarement un écart de cette taille à une seule question, mais cette page en pose %{questions}, une par sorte de tournant et par période, et sur l'ensemble, le hasard seul en donne un comme celui-ci environ %{luck} du temps."
       under_one: "moins de 1\u00a0%"
       few: "Mais %{count} cas ne prouvent rien, et rien de tout cela ne dit ce que fera la Bourse ensuite."
     later:
@@ -106,6 +106,10 @@ fr:
       label:
         raised: "Les courbes du S&P 500 sur deux ans après chaque première hausse depuis %{year}, chacune depuis la clôture du jour de la décision. Celle du %{name} ressort\u00a0; les %{count} précédentes sont plus pâles, chacune nommée par son année à son extrémité. Le tableau plus bas donne tous les chiffres."
         cut: "Les courbes du S&P 500 sur deux ans après chaque première baisse depuis %{year}, chacune depuis la clôture du jour de la décision. Celle du %{name} ressort\u00a0; les %{count} précédentes sont plus pâles, chacune nommée par son année à son extrémité. Le tableau plus bas donne tous les chiffres."
+      awaited_label:
+        raised: "Les courbes du S&P 500 sur deux ans après chacune des %{count} premières hausses depuis %{year}, chacune depuis la clôture du jour de la décision et nommée par son année à son extrémité. Celle de la hausse du %{name} part de sa première clôture, qui n'est pas encore connue. Le tableau plus bas donne tous les chiffres."
+        cut: "Les courbes du S&P 500 sur deux ans après chacune des %{count} premières baisses depuis %{year}, chacune depuis la clôture du jour de la décision et nommée par son année à son extrémité. Celle de la baisse du %{name} part de sa première clôture, qui n'est pas encore connue. Le tableau plus bas donne tous les chiffres."
+      awaited: "%{name}\u00a0: sa courbe part de sa première clôture"
       session: "Séance %{count}"
       chosen: "%{name} %{change}"
       middle: "Précédentes, au milieu %{change}"

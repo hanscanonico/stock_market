@@ -66,6 +66,32 @@ RSpec.describe FedRateCycles::IndexPage do
     expect(page.chart(:cut).ends.map { [it.name, it.chosen] }).to eq([[dates[50].year.to_s, false]])
   end
 
+  context "with a new turn before its first close" do
+    let(:earlier) { [[dates[10], 1.5], [dates[50], 1.25], [dates[100], 1.5], [dates[150], 1.25], [dates[200], 1.5]] }
+
+    it "draws a new cut's kind with no line standing out, dated by the new cut", :aggregate_failures do
+      stub_fed_decisions([*earlier, [dates.last + 1, 1.25]])
+
+      expect([page.opening_kind, page.chart(:cut).chosen?, page.chart(:cut).other_count]).to eq([:cut, false, 2])
+      expect([page.chart(:raised).chosen?, page.chart_day(:cut), page.chart_day(:raised)])
+        .to eq([true, dates.last + 1, dates[200]])
+    end
+
+    it "draws a new rise's kind with no line standing out, dated by the new rise", :aggregate_failures do
+      stub_fed_decisions([*earlier, [dates[250], 1.25], [dates.last + 1, 1.5]])
+
+      expect([page.opening_kind, page.chart(:raised).chosen?, page.chart(:raised).other_count]).to eq([:raised, false, 2])
+      expect([page.chart(:cut).chosen?, page.chart_day(:raised), page.chart_day(:cut)])
+        .to eq([true, dates.last + 1, dates[250]])
+    end
+
+    it "charts its kind beside a single earlier turn" do
+      stub_fed_decisions([[dates[10], 1.5], [dates[50], 1.25], [dates[100], 1.5], [dates.last + 1, 1.25]])
+
+      expect([page.charted, page.opening_kind]).to eq([%i[cut], :cut])
+    end
+  end
+
   it "names two lines of one year by their month too" do
     stub_fed_decisions([[dates[10], 1.5], [dates[50], 1.25], [dates[100], 1.5], [dates[150], 1.25], [dates[400], 1.5]])
 

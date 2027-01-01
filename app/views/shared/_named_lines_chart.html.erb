@@ -7,5 +7,7 @@
   <% chart.others.each do |line| %>
     <path class="named-lines-other" d="<%= line %>" />
   <% end %>
-  <path class="ages-chart-chosen" d="<%= chart.chosen %>" />
+  <% if chart.chosen? %>
+    <path class="ages-chart-chosen" d="<%= chart.chosen %>" />
+  <% end %>
 <% end %>
