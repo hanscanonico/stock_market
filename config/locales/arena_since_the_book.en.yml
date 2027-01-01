@@ -41,12 +41,11 @@ en:
         since: "Since"
         fall: "Worst fall since"
         mix: "Mix that fell as much"
-        held: "S&P 500 %{rate}"
         mix_share: "%{share} in stocks"
         too_short: "Too short to say"
         funds_after: "Its funds came later"
         no_mix: "—"
-        note: "A year: the average yearly return, compounded, with dividends. Worst fall: the deepest drop from an earlier high. The mix holds that share of the S&P 500 and the rest in cash, and fell as much as the strategy since its text came out; a dash means the strategy fell as much as the index or more, so no such mix exists."
+        note: "Under each figure, the S&P 500's over the same days. A year: the average yearly return, compounded, with dividends. Worst fall: the deepest drop from an earlier high. The mix holds that share of the S&P 500 and the rest in cash, and fell as much as the strategy since its text came out; a dash means the strategy fell as much as the index or more, so no such mix exists."
       parts:
         caption: "%{name} before and since its text, against the S&P 500"
         period: "Period"

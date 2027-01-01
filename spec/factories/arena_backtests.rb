@@ -105,6 +105,19 @@ FactoryBot.define do
       end
     end
 
+    # A famous strategy tested from the first day its funds allow, without costs, belonging to nobody.
+    trait :book do
+      example
+      example_key { "book_ninety_ten" }
+      strategy_key { Arena::Book.find(example_key).strategy_key }
+      config { Arena::Book.find(example_key).full_config }
+
+      after(:build) do |backtest|
+        symbols = Arena::Book.find(backtest.example_key).symbols
+        (symbols - Asset.where(symbol: symbols).pluck(:symbol)).each { |symbol| create(:etf, symbol: symbol, asset_values_count: 2) }
+      end
+    end
+
     # The stored result of a well-known strategy, a mix or a rotation, belonging to nobody.
     trait :classic do
       example

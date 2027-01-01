@@ -41,12 +41,11 @@ fr:
         since: "Depuis"
         fall: "Pire baisse depuis"
         mix: "Mélange qui a baissé autant"
-        held: "S&P 500 %{rate}"
         mix_share: "%{share} en actions"
         too_short: "Trop court pour le dire"
         funds_after: "Ses fonds sont venus après"
         no_mix: "—"
-        note: "Par an : le rendement annuel moyen, composé, dividendes compris. Pire baisse : la plus forte chute depuis un sommet antérieur. Le mélange détient cette part de S&P 500 et le reste en liquidités, et a baissé autant que la stratégie depuis la parution de son texte ; un tiret signifie que la stratégie a baissé autant que l'indice ou plus, si bien qu'un tel mélange n'existe pas."
+        note: "Sous chaque chiffre, celui du S&P 500 sur les mêmes jours. Par an : le rendement annuel moyen, composé, dividendes compris. Pire baisse : la plus forte chute depuis un sommet antérieur. Le mélange détient cette part de S&P 500 et le reste en liquidités, et a baissé autant que la stratégie depuis la parution de son texte ; un tiret signifie que la stratégie a baissé autant que l'indice ou plus, si bien qu'un tel mélange n'existe pas."
       parts:
         caption: "%{name} avant et après son texte, face au S&P 500"
         period: "Période"

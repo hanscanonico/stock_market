@@ -20,7 +20,7 @@
   vertical-align: middle;
 }
 
-.book-table th[scope="row"] a, .book-strategy h3 { overflow-wrap: anywhere; }
+.book-table th[scope="row"], .book-strategy h3 { hyphens: auto; }
 
 @media (max-width: 30em) {
   .book-table :is(th, td), .book-parts :is(th, td) { padding-inline: var(--space-1); }

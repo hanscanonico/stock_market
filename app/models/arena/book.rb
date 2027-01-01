@@ -38,16 +38,17 @@ module Arena
     def full_config = StrategyRegistry.config_for(strategy_key, config, frictionless: true)
     def form_params = test.form_params.merge(starts_on: first_day&.iso8601, frictionless: true)
 
-    def due? = first_day.present? && (super || result_without_series.starts_on != first_day)
+    def due?
+      day = first_day
+      day.present? && (super || result_without_series.starts_on != day)
+    end
 
     # The first day on which each of its funds has the prices that its rule needs. A rotation chooses again each month
-    # counted from its first day, so it starts on the first of a month, as on its own page.
+    # counted from its first day, so it starts on the first of a month, as on its own page. Not kept: Book.all lasts.
     def first_day
-      return @first_day if defined?(@first_day)
-
       firsts = Assets::Value.joins(:asset).where(assets: { symbol: symbols }).group("assets.symbol").minimum(:date)
       earliest = EarliestBacktestStartService.call(agent: agent) if firsts.size == symbols.size
-      @first_day = earliest && starting_month([earliest, *firsts.map { |symbol, first| ready_on(symbol, first) }].max)
+      earliest && starting_month([earliest, *firsts.map { |symbol, first| ready_on(symbol, first) }].max)
     end
 
     private

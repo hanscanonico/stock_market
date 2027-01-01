@@ -8,7 +8,9 @@
   <header class="arena-header mb-6">
     <h1><%= whole_words(headline) %></h1>
     <p class="page-lead" id="since_the_book_answer"><%= arena_since_the_book_answer(@page) %></p>
-    <p id="since_the_book_mixes"><%= arena_book_mixes(@page) %></p>
+    <% if (mixes = arena_book_mixes(@page)) %>
+      <p id="since_the_book_mixes"><%= mixes %></p>
+    <% end %>
     <p class="text-muted"><%= t("arena.since_the_book.scope", date: l(@page.data_through, format: :long)) %></p>
     <p class="text-sm text-muted"><%= t("arena.backtests.hypothetical") %></p>
     <%= render "shared/share_button" %>

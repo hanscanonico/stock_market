@@ -23,7 +23,7 @@
           <td class="font-mono text-right"><%= arena_book_rates(since) %></td>
           <td class="font-mono text-right">
             <%= arena_book_fall(since.max_drawdown_pct) %>
-            <span class="block text-xs text-muted"><%= t("arena.since_the_book.table.held", rate: arena_book_fall(since.held_max_drawdown_pct)) %></span>
+            <%= arena_book_held(arena_book_fall(since.held_max_drawdown_pct)) %>
           </td>
           <td class="font-mono text-right"><%= arena_book_mix_cell(since) %></td>
         </tr>

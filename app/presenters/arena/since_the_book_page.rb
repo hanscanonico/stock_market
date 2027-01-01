@@ -45,7 +45,6 @@ module Arena
 
     # Those beside which the page sets a plain mix, by what it found.
     def beside_mix(verdict) = rows.select { |row| row.since.mix_verdict == verdict }
-    def without_mix = rows.reject { |row| row.since.mix_verdict }
     def fell_less = rows.count { |row| row.since.max_drawdown_pct.round > row.since.held_max_drawdown_pct.round }
   end
 end

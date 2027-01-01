@@ -36,9 +36,9 @@ module Arena
     before_validation :assign_slug, on: :create, if: -> { slug.blank? && name.present? }
 
     RESERVED_SLUGS = %w[agents assets backtests claude examples stop-loss take-profit indicator-settings
-                        win-rate strategies market-falls last-years-best best-strategy signals trading-costs
-                        buy-and-hold skill-or-luck compare portfolios rotations stock-picks follows feed results
-                        letters new edit].freeze
+                        win-rate strategies market-falls last-years-best since-the-book best-strategy signals
+                        trading-costs buy-and-hold skill-or-luck compare portfolios rotations stock-picks follows feed
+                        results letters new edit].freeze
 
     def strategy
       @strategy ||= Arena::StrategyRegistry.build(self)

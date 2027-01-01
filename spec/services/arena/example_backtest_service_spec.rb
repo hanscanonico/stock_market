@@ -146,6 +146,17 @@ RSpec.describe Arena::ExampleBacktestService do
       expect(rotation).not_to be_due
     end
 
+    it "runs a famous strategy's own test from the first day of its funds, without trading costs", :aggregate_failures do
+      book = Arena::Book.find("book_ninety_ten")
+      seed_asset_values(create(:etf, symbol: "SHY"), days.drop(3)) { |_day, i| { close: 80 + i, volume: 1_000 + i } }
+
+      described_class.call(example: book)
+
+      expect(book.result).to have_attributes(user: nil, example_key: "book_ninety_ten", starts_on: days[4], fees_paid: 0,
+                                             config: include("frictionless" => true))
+      expect([book.due?, portfolio.result]).to eq([false, nil])
+    end
+
     it "refuses to start it later than the others", :aggregate_failures do
       Asset.find_by_symbol("BND").asset_values.where(date: ...Date.new(2025, 1, 2)).delete_all
 

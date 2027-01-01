@@ -20,9 +20,12 @@ module ArenaSinceTheBookHelper
     t("#{SCOPE}.#{part}.#{kind}", count: count, total: total, level: level_text)
   end
 
-  # Credit first: those that did better than a plain mix that fell as much, then those about level with one.
+  # Credit first: those that did better than a plain mix that fell as much, then those about level with one. Nil
+  # when none made less than the S&P 500 while falling less, the only ones that a mix is set beside.
   def arena_book_mixes(page)
-    ahead, level = %i[ahead level].map { |verdict| page.beside_mix(verdict).map { |row| row.book.name } }
+    ahead, level, behind = %i[ahead level behind].map { |verdict| page.beside_mix(verdict).map { |row| row.book.name } }
+    return if [ahead, level, behind].all?(&:empty?)
+
     sentences = [ahead.any? ? arena_book_names("mixes.ahead", ahead) : t("#{SCOPE}.mixes.none")]
     sentences << arena_book_names("mixes.level", level) if level.any?
     safe_join(sentences, " ")
@@ -49,31 +52,40 @@ module ArenaSinceTheBookHelper
   end
 
   def arena_book_span(part)
-    t("#{SCOPE}.parts.span", from: arena_book_month(part.counted_from),
-                             to: arena_book_month(part.last_on))
+    t("#{SCOPE}.parts.span", from: arena_book_month(part.counted_from), to: arena_book_month(part.last_on))
+  end
+
+  def arena_book_test_path(book)
+    test = book.test
+    test.is_a?(Arena::Example) ? arena_example_path(**test.path_params) : arena_classic_path(test)
   end
 
   # What a part made a year against the S&P 500, or why there is no such part.
   def arena_book_before(split)
-    return t("#{SCOPE}.table.funds_after") if split.funds_after_book?
-    return t("#{SCOPE}.table.too_short") if split.too_short?
+    return tag.span(t("#{SCOPE}.table.funds_after"), class: "font-sans") if split.funds_after_book?
+    return tag.span(t("#{SCOPE}.table.too_short"), class: "font-sans") if split.too_short?
 
     arena_book_rates(split.before)
   end
 
   def arena_book_rates(part)
     safe_join([tag.span(arena_book_rate(part.annual_return_pct), class: arena_return_class(part.annual_return_pct)),
-               tag.span(t("#{SCOPE}.table.held", rate: arena_book_rate(part.held_annual_return_pct)),
-                        class: "block text-xs text-muted")])
+               arena_book_held(arena_book_rate(part.held_annual_return_pct))], " ")
+  end
+
+  # The S&P 500's figure under the strategy's, named for a screen reader and in the table's note for the eye.
+  def arena_book_held(figure)
+    name = tag.span("#{t("#{SCOPE}.parts.held")} ", class: "visually-hidden")
+    tag.span(class: "block text-xs text-muted") { safe_join([name, figure]) }
   end
 
   # Beside a strategy that made less than holding and fell less, in the words of a test's page.
   def arena_book_mix_cell(part)
-    return t("#{SCOPE}.table.no_mix") if part.mix_verdict.nil?
+    return t("#{SCOPE}.table.no_mix") if part.mix_share_pct.nil?
 
     safe_join([arena_book_rate(part.mix_annual_return_pct),
                tag.span(t("#{SCOPE}.table.mix_share", share: arena_share(part.mix_share_pct)),
-                        class: "block text-xs text-muted")])
+                        class: "block text-xs text-muted")], " ")
   end
 
   def arena_book_mix_sentence(part)
