@@ -62,8 +62,8 @@ RSpec.describe "Alpha Arena — what decided a finished round" do
       visit "/alpha-arena/results/week/2026-12-20"
 
       within("#what-decided") do
-        expect(page).to have_css("th", text: "First purchases kept")
-        expect(all("tbody tr").map { |row| row.all("td").last.text }).to eq(["", "+4.00%", ""])
+        expect(page).to have_css("th", text: "Return, first purchases kept")
+        expect(all("tbody tr").map { |row| row.all("td").last.text.squish }).to eq(["", "+6.33% against +4.00% kept", ""])
       end
       expect(page).to have_text("Left blank for an agent that traded only on its first day.")
     end
@@ -71,7 +71,7 @@ RSpec.describe "Alpha Arena — what decided a finished round" do
     it "says it in French, in the line a phone shows under the agent's name" do
       visit "/fr/alpha-arena/results/week/2026-12-20"
 
-      within("#what-decided") { expect(page).to have_text(:all, /Premiers achats gardés[[:space:]]: \+4,00[[:space:]]%/) }
+      within("#what-decided") { expect(page).to have_text(:all, /Rendement \+6,33[[:space:]]%, contre \+4,00[[:space:]]% gardés/) }
     end
   end
 

@@ -22,7 +22,7 @@ RSpec.describe "Did trading help Claude?" do
         expect(table).to eq(["Haiku 5.5 6 of 6 -1.83% +0.33% 0 of 6", "Opus 5.5 5 of 6 -1.00% +0.60% 1 of 5",
                              "Together 11 of 12 -1.45% +0.45% 1 of 11"])
         expect(find_by_id("trading-helped-summary").text).to match(
-          /\ASo far the models did worse by trading after their first day than they would have by leaving their first purchases alone\. That is likely, not proven: redrawing the 6 starting days at random, the later trades took \d\.\d to \d\.\d points off the average round in 9 draws out of 10\. In the middle round, they changed its return by -2\.00 pts\. \d of the 11 rounds make more than half of the gap\. Rounds that share days rise and fall together/
+          /\ASo far, trading after the first day cost the models 1\.9 points a round on average, against keeping their first purchases\. That is likely, not proven: it holds with any one of the 6 starting days left out, and redrawing those days at random gives a cost of \d\.\d to \d\.\d points in 9 draws out of 10\. Only rounds played from their first day count here: 11 with trades after it, begun on 6 different days\.\z/
         )
       end
     end
@@ -32,7 +32,7 @@ RSpec.describe "Did trading help Claude?" do
 
       within("#trading-helped") do
         expect(table.last).to eq("Ensemble 11 sur 12 -1,45 % +0,45 % 1 sur 11")
-        expect(page).to have_text("Jusqu'ici, les modèles ont fait moins bien en passant des ordres après leur premier jour")
+        expect(page).to have_text("Jusqu'ici, passer des ordres après le premier jour a coûté aux modèles 1,9 points par manche")
       end
     end
   end

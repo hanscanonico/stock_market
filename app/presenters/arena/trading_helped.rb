@@ -23,8 +23,8 @@ module Arena
       def average(values) = (values.sum / values.size if values.any?)
     end
 
-    # +low+ and +high+ hold 9 draws in 10 of the average gap, in points. +most+ of the rounds make over half of it.
-    Verdict = Data.define(:kind, :low, :high, :days, :median, :most, :rounds)
+    # +mean+ is the average gap in points; +low+ and +high+ hold 9 draws in 10 of it.
+    Verdict = Data.define(:kind, :mean, :low, :high, :days, :rounds)
 
     # A round counts for the model that opened it, as on its agent's page.
     def self.build(rounds:)
@@ -64,8 +64,7 @@ module Arena
       @verdict ||= begin
         kept = ready.flat_map(&:kept)
         if kept.empty?
-          Verdict.new(kind: :too_early, low: nil, high: nil, days: 0, median: nil, most: nil,
-                      rounds: rows.sum(&:traded_later))
+          Verdict.new(kind: :too_early, mean: nil, low: nil, high: nil, days: 0, rounds: rows.sum(&:traded_later))
         else
           measured(kept)
         end
@@ -82,8 +81,8 @@ module Arena
       gaps = kept.map(&:gap)
       days = kept.group_by { |purchases| purchases.round.started_on }.values.map { |day| day.map(&:gap) }
       low, high = range(days)
-      Verdict.new(kind: kind(low, high), low: low, high: high, days: days.size, median: Median.of(gaps),
-                  most: most(gaps), rounds: gaps.size)
+      Verdict.new(kind: robust_kind(days, kind(low, high)), mean: gaps.sum / gaps.size, low: low, high: high,
+                  days: days.size, rounds: gaps.size)
     end
 
     def kind(low, high)
@@ -91,6 +90,15 @@ module Arena
       elsif low.round(1).positive? then :helped
       else :unclear
       end
+    end
+
+    # Likely only if it holds with any one starting day left out.
+    def robust_kind(days, found)
+      return found if found == :unclear
+      return :unclear if days.size < 2
+
+      held = days.each_index.all? { |out| kind(*range(days.reject.with_index { |_, i| i == out })) == found }
+      held ? found : :unclear
     end
 
     # Rounds that share days rise and fall together, so the days are redrawn with replacement, not the rounds.
@@ -102,15 +110,6 @@ module Arena
         drawn.sum(&:first) / drawn.sum(&:last)
       end.sort
       [draws[(DRAWS * TAIL).floor], draws[(DRAWS * (1 - TAIL)).ceil - 1]]
-    end
-
-    # The fewest rounds whose gaps, largest first on the side of the whole, make more than half of it.
-    def most(gaps)
-      whole = gaps.sum
-      return if whole.zero?
-
-      side = gaps.select { |gap| gap.positive? == whole.positive? }.sort_by { |gap| -gap.abs }
-      (1..side.size).find { |count| side.first(count).sum.abs > whole.abs / 2 }
     end
   end
 end

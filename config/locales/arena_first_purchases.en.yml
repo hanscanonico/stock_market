@@ -1,8 +1,9 @@
 en:
   arena:
     what_decided:
-      kept: "First purchases kept"
-      kept_short: "First purchases kept: %{return}"
+      kept: "Return, first purchases kept"
+      kept_line: "against %{return} kept"
+      kept_short: "Return %{real}, against %{return} kept"
       kept_note: "First purchases kept: what the agent would have made had it kept what it held at the end of its first trading day, at the same closes, with that day's costs and none at the end. Left blank for an agent that traded only on its first day."
     claude:
       trading_helped:
@@ -23,14 +24,15 @@ en:
             zero: "Too early to tell: no finished round has trades after its first day yet, and it takes %{min} to tell."
             one: "Too early to tell: one finished round has trades after its first day so far, and it takes %{min} to tell."
             other: "Too early to tell: %{count} finished rounds have trades after their first day so far, and it takes %{min} to tell."
-          cost: "So far the models did worse by trading after their first day than they would have by leaving their first purchases alone. That is likely, not proven: redrawing the %{days} starting days at random, the later trades took %{low} to %{high} points off the average round in 9 draws out of 10."
-          helped: "So far the models did better by trading after their first day than they would have by leaving their first purchases alone. That is likely, not proven: redrawing the %{days} starting days at random, the later trades added %{low} to %{high} points to the average round in 9 draws out of 10."
-          unclear: "It isn't clear whether trading after the first day helped: redrawing the %{days} starting days at random, the later trades changed the average round by anything from %{low} to %{high} in 9 draws out of 10, on both sides of zero."
-          median: "In the middle round, they changed its return by %{median}."
-          most:
-            one: "One of the %{rounds} rounds makes more than half of the gap."
-            other: "%{count} of the %{rounds} rounds make more than half of the gap."
-          overlap: "Rounds that share days rise and fall together, which is why the starting days are redrawn rather than the rounds."
+          cost: "So far, trading after the first day cost the models %{mean} points a round on average, against keeping their first purchases. That is likely, not proven: it holds with any one of the %{days} starting days left out, and redrawing those days at random gives a cost of %{low} to %{high} points in 9 draws out of 10."
+          helped: "So far, trading after the first day added %{mean} points a round on average for the models, against keeping their first purchases. That is likely, not proven: it holds with any one of the %{days} starting days left out, and redrawing those days at random gives %{low} to %{high} points more in 9 draws out of 10."
+          unclear:
+            cost: "It can't be told yet whether trading after the first day helped. So far the later trades cost %{mean} points a round on average, but a few starting days make the difference."
+            added: "It can't be told yet whether trading after the first day helped. So far the later trades added %{mean} points a round on average, but a few starting days make the difference."
+            none: "It can't be told yet whether trading after the first day helped: so far the later trades changed the average round by less than 0.1 points."
+          counted:
+            one: "Only rounds played from their first day count here: %{rounds} with trades after it, all begun on the same day."
+            other: "Only rounds played from their first day count here: %{rounds} with trades after it, begun on %{count} different days."
           too_new:
             one: "%{models} is left out of this: too few rounds yet, and a newer model may trade differently."
             other: "%{models} are left out of this: too few rounds yet, and a newer model may trade differently."

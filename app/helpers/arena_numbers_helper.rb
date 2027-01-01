@@ -19,8 +19,8 @@ module ArenaNumbersHelper
   end
 
   # The gap between two returns, in percentage points.
-  def arena_points(value, precision: 2)
-    arena_signed(value) { |rounded| t("arena.points", value: arena_decimal(rounded, precision)) }
+  def arena_points(value)
+    arena_signed(value) { |rounded| t("arena.points", value: arena_decimal(rounded, 2)) }
   end
 
   def arena_money(value, precision: 0)

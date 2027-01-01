@@ -19,9 +19,14 @@ RSpec.describe Arena::KeptValueService do
                          cash_balance: 10_000)
   end
 
-  def buy(round, asset, shares, price, on:)
+  def buy(round, asset, shares, price, on:, holding: nil)
     Arena::RoundLedger.new(round).buy(asset, shares: shares, price: price, usd_price: price, cost: (shares * price) + 5,
-                                             fee: 5, weight: 0.5, on: on, priced_on: on)
+                                             fee: 5, weight: 0.5, on: on, priced_on: on, holding: holding)
+  end
+
+  def top_up(round, asset, shares, price, on:)
+    holding = Arena::HoldingsService.call(round: round).find { |held| held.asset == asset }
+    buy(round, asset, shares, price, on: on, holding: holding)
   end
 
   def sell(round, asset, shares, price, on:, fee: 5)
@@ -127,9 +132,9 @@ RSpec.describe Arena::KeptValueService do
       expect(played(1.1)).to eq(10_000 - 5_505 + (50 * 120 * 1.2))
     end
 
-    context "when the stored one is far from it, as for a pair bought as dollars" do
-      it "keeps the rate the round traded it at" do
-        expect(played(1.6)).to eq(10_000 - 8_005 + (50 * 120 * 1.6))
+    context "when the round traded it as dollars, as pairs were before their currency was stored" do
+      it "keeps it in dollars" do
+        expect(played(1)).to eq(10_000 - 5_005 + (50 * 120))
       end
     end
   end
@@ -144,6 +149,32 @@ RSpec.describe Arena::KeptValueService do
     described_class.call(round: round)
 
     expect(round.reload.kept_value).to eq(left_alone.final_value)
+  end
+
+  context "with a first purchase topped up later" do
+    it "values the first day's shares at the close they were bought at" do
+      round = first_purchases(a_round)
+      top_up(round, kept, 20, 105, on: later_day)
+      settle(round)
+
+      described_class.call(round: round)
+
+      expect(round.reload.kept_value).to eq(left_alone.final_value)
+      expect(round.kept_value).to eq(10_000 - 9_010 + (40 * 110) + (50 * 120))
+    end
+
+    it "restates them from that close after a split" do
+      kept.asset_values.delete_all
+      bars(kept, first_day => 50, later_day => 52.5, settle_on => 55)
+      round = first_purchases(a_round)
+      top_up(round, kept, 40, 52.5, on: later_day)
+      settle(round)
+
+      described_class.call(round: round)
+
+      expect(round.reload.kept_value).to eq(left_alone.final_value)
+      expect(round.kept_value).to eq(10_000 - 9_010 + (80 * 55) + (50 * 120))
+    end
   end
 
   it "pays a first purchase bought out for cash the deal price, as the round would have" do

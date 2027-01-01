@@ -9,9 +9,8 @@ module ArenaTradingHelpedHelper
       return t(:too_early, scope: SCOPE, count: verdict.rounds, min: Arena::TradingHelped::ENOUGH_ROUNDS)
     end
 
-    [arena_trading_helped_range(verdict), t(:median, scope: SCOPE, median: arena_points(verdict.median)),
-     arena_trading_helped_most(verdict), t(:overlap, scope: SCOPE), arena_trading_helped_too_new(helped)]
-      .compact.join(" ")
+    [arena_trading_helped_finding(verdict), t(:counted, scope: SCOPE, count: verdict.days, rounds: verdict.rounds),
+     arena_trading_helped_too_new(helped)].compact.join(" ")
   end
 
   def arena_trading_helped_model(row)
@@ -20,19 +19,24 @@ module ArenaTradingHelpedHelper
 
   private
 
-  # A loss reads as points taken off, smallest first; an unclear range keeps its signs.
-  def arena_trading_helped_range(verdict)
-    ends = [verdict.low, verdict.high].map { |value| value.round(1) + 0 }
-    ends = case verdict.kind
-           when :cost then ends.reverse.map { |value| arena_decimal(value.abs, 1) }
-           when :unclear then ends.map { |value| arena_points(value, precision: 1) }
-           else ends.map { |value| arena_decimal(value, 1) }
-           end
-    t(verdict.kind, scope: SCOPE, days: verdict.days, low: ends.first, high: ends.last)
+  # A cost reads as points taken off, smallest first.
+  def arena_trading_helped_finding(verdict)
+    mean = arena_decimal(verdict.mean.round(1).abs, 1)
+    if verdict.kind == :unclear
+      return t(arena_trading_helped_direction(verdict.mean), scope: "#{SCOPE}.unclear", mean: mean)
+    end
+
+    ends = [verdict.low, verdict.high].map { |value| value.round(1).abs }
+    ends.reverse! if verdict.kind == :cost
+    t(verdict.kind, scope: SCOPE, mean: mean, days: verdict.days, low: arena_decimal(ends.first, 1),
+                    high: arena_decimal(ends.last, 1))
   end
 
-  def arena_trading_helped_most(verdict)
-    t(:most, scope: SCOPE, count: verdict.most, rounds: verdict.rounds) if verdict.most
+  def arena_trading_helped_direction(mean)
+    if mean.round(1).negative? then :cost
+    elsif mean.round(1).positive? then :added
+    else :none
+    end
   end
 
   def arena_trading_helped_too_new(helped)

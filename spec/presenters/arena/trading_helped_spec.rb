@@ -49,7 +49,7 @@ RSpec.describe Arena::TradingHelped do
 
   context "when every redrawing of the starting days says so" do
     it "finds that trading helped" do
-      expect(helped(play(opus, [1, 2, 0.5, 3, 1])).verdict).to have_attributes(kind: :helped, median: 1)
+      expect(helped(play(opus, [1, 2, 0.5, 3, 1])).verdict).to have_attributes(kind: :helped, mean: 1.5)
     end
   end
 
@@ -88,22 +88,30 @@ RSpec.describe Arena::TradingHelped do
     end
   end
 
-  context "with gaps that cancel out" do
-    it "names no rounds as making most of it" do
-      expect(helped(play(opus, [1, -1, 2, -2, 0.5, -0.5])).verdict.most).to be_nil
+  context "with a cost that turns on a single starting day" do
+    it "calls it unclear, with the average gap", :aggregate_failures do
+      verdict = helped(play(opus, [-1, -1, -1, -1, -6, 1])).verdict
+
+      expect(verdict).to have_attributes(kind: :unclear, mean: -1.5)
+      expect(verdict.high).to be < 0
     end
   end
 
-  it "counts the few rounds that make more than half of the gap" do
-    expect(helped(play(opus, [-6, -1, -1, -1, 1, -0.5])).verdict.most).to eq(1)
+  context "with a cost that holds with any starting day left out, though one day helped" do
+    it "finds it likely" do
+      expect(helped(play(opus, ([-1] * 6) + [-6, 1])).verdict.kind).to eq(:cost)
+    end
   end
 
-  it "needs a second round once the largest makes exactly half" do
-    expect(helped(play(opus, [-4, -2, -1, -1, 1, -1])).verdict.most).to eq(2)
-  end
+  context "with every round begun on the same day" do
+    it "calls it unclear, as no day can be left out" do
+      rounds = Array.new(5) do
+        round_with_first_purchases(create(:arena_agent, strategy_key: "claude_opus"), Date.new(2026, 11, 2), real: -1,
+                                                                                                             kept: 0)
+      end
 
-  it "takes the middle of an even number of rounds as the mean of the two in the middle" do
-    expect(helped(play(opus, [-4, -2, -1, 1, 3, 5])).verdict.median).to eq(0)
+      expect(helped(rounds).verdict).to have_attributes(kind: :unclear, days: 1, rounds: 5)
+    end
   end
 
   it "leaves out a round without a kept value" do

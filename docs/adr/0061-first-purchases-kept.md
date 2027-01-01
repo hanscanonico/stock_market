@@ -23,10 +23,11 @@ worked out that way would differ from the first even for an agent that never tra
   - One sold later is valued at the close of the day that settled the round (`PricedDay` of its closing snapshot),
     after `Arena::HoldingsService` restates it from the close it was bought at, as for any holding (ADR 0024). A split
     or a dividend then gets the same treatment in both results. A cash takeover pays the deal price, as its quote
-    does (ADR 0016).
-  - Its exchange rate is the day's, unless it is more than a quarter away from the one the round last traded it at:
-    some pairs were bought before their currency was stored, at a price taken as dollars, and the round's result
-    follows the rate it traded at.
+    does (ADR 0016). A top-up later moves the position's priced day to its own, so a first purchase topped up is
+    restated from the newest close stored for the first day instead.
+  - Its exchange rate is the day's, unless the round sold it at a rate of exactly 1 although it isn't quoted in
+    dollars: some pairs were traded before their currency was stored, at a price taken as dollars, and the round's
+    result follows that. Production has 16 such lots, all currency pairs.
 - **Settlement doesn't wait for it.** `Arena::DailyJob` queues `Arena::KeptValuesJob` on the `maintenance` lane once
   every agent had its turn; it fills every settled round still without a value. A failure leaves that round for the
   next run and is reported, and changes no result or ranking. A migration queued the job once, after the deploy, for
@@ -34,8 +35,9 @@ worked out that way would differ from the first even for an agent that never tra
 - **Only listed agents' rounds get one.** Members' private agents never do. A round whose holdings have no settled
   value (the three settled late after the outage of July to September 2026) gets none, and its page says it is left
   out of the table.
-- **On a round's page**, the table of what decided it gains a column, "First purchases kept", for each agent that
-  traded after its first day; it is left blank for the others. No third table.
+- **On a round's page**, the table of what decided it gains a column, "Return, first purchases kept": for each agent
+  that traded after its first day, its return as traded above the kept one; blank for the others. A takeover's cash
+  payment isn't a later trade. No third table.
 - **On Claude's page**, "Did trading help?" counts the rounds on record (as the record above it) by model version, a
   round counting for the model of its first decision. Each row gives the rounds with later trades, their average
   return as traded and kept, and in how many trading did better. A version with fewer than the Arena's minimum of
@@ -43,8 +45,9 @@ worked out that way would differ from the first even for an agent that never tra
   trade differently.
 - **How sure**: rounds that share days rise and fall together, so the verdict redraws the starting days, not the
   rounds: 2,000 draws with a fixed seed, and the range that holds 9 in 10 of the average gap. Under the minimum, too
-  early to tell. Wholly below or above zero, "likely, not proven"; across zero, not clear. The page adds the gap of the
-  middle round and how few rounds make more than half of it.
+  early to tell. "Likely, not proven" only if the range is wholly below or above zero, with all the starting days and
+  with each one left out in turn. Otherwise the page says it can't be told yet, with the average gap and that a few
+  starting days make the difference.
 
 ## Consequences
 

@@ -6,9 +6,9 @@ module Arena
   class KeptValueService
     include Callable
 
-    # Some pairs were bought before their currency was stored, at a price taken as dollars: a rate this far from the
-    # one the round traded at is the stored data's, not the round's.
-    SAME_RATE = (BigDecimal("0.8")..BigDecimal("1.25"))
+    # Some pairs were bought and sold before their currency was stored, at a price taken as dollars. A sale's cash is
+    # rounded to the cent, so its rate is 1 to within this.
+    AS_DOLLARS = BigDecimal("0.0001")
 
     def self.due
       Round.status_settled.where(kept_value: nil, arena_agent_id: Agent.listed.select(:id))
@@ -39,18 +39,28 @@ module Arena
     end
 
     def first_purchases(trades)
-      openings = @round.positions.where(entry_date: trades.first&.executed_on).order(:id).group_by(&:asset_id)
+      @first_day = trades.first&.executed_on
+      openings = @round.positions.where(entry_date: @first_day).order(:id).group_by(&:asset_id)
       lots = trades.group_by(&:asset).map { |asset, bought| lot(asset, bought, openings[asset.id]&.first) }
       HoldingsService.restate(lots)
       Valuation.new(market: StoredMarket.new, on: settled_on).marks(lots).sum(0.to_d) { |mark| value(mark) }
     end
 
-    # The shares and prices of the trades, restated from the close the opening position records it was bought at.
+    # The shares and prices of the trades, restated from the close they were bought at.
     def lot(asset, trades, opening)
       shares = trades.sum { |trade| trade.side_buy? ? trade.shares : -trade.shares }
       price = trades.sum { |trade| trade.shares * trade.price } / trades.sum(&:shares)
-      Position.new(asset: asset, shares: shares, entry_price: price, entry_priced_on: opening&.entry_priced_on,
+      Position.new(asset: asset, shares: shares, entry_price: price, entry_priced_on: priced_on(asset, opening),
                    entry_usd_price: usd_price(opening, price, trades), status: "open")
+    end
+
+    # A top-up moves the opening position's day to its own: the first day's purchase was then at the newest close
+    # stored for the day the run priced at.
+    def priced_on(asset, opening)
+      day = opening&.entry_priced_on
+      return day unless day&.after?(@first_day)
+
+      asset.asset_values.where(date: ..PricedDay.for(@first_day)).maximum(:date)
     end
 
     def usd_price(opening, price, trades)
@@ -64,20 +74,17 @@ module Arena
       held = held_at_end[mark.position.asset_id]
       return mark.position.shares * held.value / held.shares if held&.shares&.positive?
 
-      rate = traded_rate(mark.position.asset_id)
-      return mark.usd_value if rate.nil? || mark.quote.close.nil? || stored_rate_holds?(mark.quote, rate)
+      return mark.usd_value unless mark.quote.close && sold_as_dollars?(mark.position.asset)
 
-      mark.position.shares * mark.quote.close * rate
+      mark.position.shares * mark.quote.close
     end
 
-    def stored_rate_holds?(quote, rate)
-      quote.usd_close.present? && SAME_RATE.cover?(quote.usd_close / quote.close / rate)
-    end
+    # One no longer held was sold.
+    def sold_as_dollars?(asset)
+      sale = @trades.rfind { |trade| trade.asset_id == asset.id && trade.side_sell? }
+      return false if asset.currency_or_usd == "USD" || !sale&.price&.positive?
 
-    # USD per unit of the asset's currency, in the round's last sale of it: one no longer held was sold.
-    def traded_rate(asset_id)
-      sale = @trades.rfind { |trade| trade.asset_id == asset_id && trade.side_sell? }
-      (sale.cash_delta + sale.fee) / (sale.shares * sale.price) if sale&.price&.positive?
+      (((sale.cash_delta + sale.fee) / (sale.shares * sale.price)) - 1).abs < AS_DOLLARS
     end
 
     Held = Data.define(:shares, :value)
