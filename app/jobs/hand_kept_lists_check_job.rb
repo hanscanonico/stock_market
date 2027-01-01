@@ -17,8 +17,7 @@ class HandKeptListsCheckJob < ApplicationJob
   MEETINGS = [FedMeetings, EcbMeetings].freeze
   TERMS = { CentralBankers => %i[FED ECB], Presidencies => %i[UNITED_STATES FRANCE] }.freeze
   SESSIONS = [NewYorkSession, ParisSession].freeze
-  MEMBERS = { Cac40 => [3.months, "config/cac_40.yml"],
-              LargestUsEtfs => [6.months, "config/largest_us_etfs.yml"] }.freeze
+  FUNDS_CHECKED_EVERY = 6.months
   OUTLOOKS_PUBLISHED_BY = [12, 15].freeze
 
   def perform
@@ -31,7 +30,7 @@ class HandKeptListsCheckJob < ApplicationJob
   private
 
   def dues
-    [*MEETINGS.flat_map { meetings(it) }, *terms, *SESSIONS.map { session(it) }, *members, outlooks, super_bowl]
+    [*MEETINGS.flat_map { meetings(it) }, *terms, *SESSIONS.map { session(it) }, cac40, funds, outlooks, super_bowl]
   end
 
   def meetings(bank)
@@ -55,11 +54,18 @@ class HandKeptListsCheckJob < ApplicationJob
     Due.new(exchange, nil, "the next calendar", last, last - SESSIONS_NOTICE_DAYS)
   end
 
-  def members
-    MEMBERS.map do |owner, (reviewed_every, file)|
-      checked = owner::CHECKED_ON
-      Due.new(owner, nil, "its members checked again", checked, checked + reviewed_every, file)
-    end
+  # Euronext's reviews take effect on the Monday after a quarter's third Friday.
+  def cac40
+    checked = Cac40::CHECKED_ON
+    fridays = QuarterlyExpiries.dates(checked.year..(checked.year + 1), juneteenth: false)
+    review = fridays.map { it.next_occurring(:monday) }.find { it > checked }
+    Due.new(Cac40, nil, "its members after Euronext's review", review, review + 1, "config/cac_40.yml")
+  end
+
+  def funds
+    checked = LargestUsEtfs::CHECKED_ON
+    Due.new(LargestUsEtfs, nil, "its funds checked again", checked, checked + FUNDS_CHECKED_EVERY,
+            "config/largest_us_etfs.yml")
   end
 
   def outlooks
