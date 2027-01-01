@@ -334,6 +334,14 @@
     padding-inline: var(--space-1);
   }
 
+  /* The figures stand beside the name, which leaves the notes under it the whole row. */
+  .arena-compact tr:has(.arena-row-notes) td { vertical-align: baseline; }
+
+  .arena-row-notes {
+    width: 0;
+    white-space: nowrap;
+  }
+
   .arena-period {
     min-width: 6.5rem;
   }
