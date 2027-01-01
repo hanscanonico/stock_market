@@ -49,7 +49,7 @@ RSpec.describe PushSubscription do
     expect(http).to have_received(:request) do |request|
       expect(request.path).to eq(URI(device.endpoint).path)
       expect(request.to_hash).to include("content-encoding" => ["aes128gcm"], "ttl" => ["43200"], "urgency" => ["high"])
-      expect(request.body).not_to include("KO")
+      expect(request.body).not_to include("Rose to $70.00")
     end
   end
 

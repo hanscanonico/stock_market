@@ -35,6 +35,8 @@ RSpec.describe "Contests between friends", :js do
     accept_cookie_consent
   end
 
+  after { clear_emulated_width }
+
   it "starts a contest, which a friend joins on a phone with the link alone", :aggregate_failures do
     visit new_contest_path
     fill_in "Name of the contest", with: "Sunday lunch"
