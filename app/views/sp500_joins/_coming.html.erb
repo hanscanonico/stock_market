@@ -4,7 +4,7 @@
 <% if coming.any? %>
   <ul class="mt-4">
     <% coming.each do |change| %>
-      <li class="mt-1"><%= t("sp500_joins.coming.#{change.joined ? "joins" : "leaves"}_html",
+      <li class="mt-1"><%= t("sp500_joins.coming.#{change.joined ? 'joins' : 'leaves'}_html",
                              name: page.name_of(change.joined || change.left), date: l(change.date, format: :session),
                              announced: l(change.announced, format: :session), why: t("sp500_joins.coming.why.#{change.why}")) %>
         <%= link_to t("sp500_joins.coming.notice"), change.source, rel: "noopener", target: "_blank" %></li>
