@@ -14,7 +14,7 @@ module WarsAndAttacks
 
     # +low+: the change to the lowest close of the year from +date+; +back+: sessions from +date+ to the first close at
     # its level after that low. Each is nil, as a change is, where the closes don't reach that far yet.
-    Case = Data.define(:event, :date, :next_date, :changes, :low, :back, :line)
+    Case = Data.define(:event, :date, :next_date, :changes, :low, :back, :line, :line_end)
     # +chance+ tests the median change, +rise_chance+ the share higher: nil with too few cases.
     Row = Data.define(:horizon, :sessions, :cases, :any, :chance, :rise_chance)
     # Over the year after: +cases+ and +any+ are the figure named by +name+, +count+ the cases with one.
@@ -62,9 +62,10 @@ module WarsAndAttacks
     end
 
     def found(event, bars, session)
+      year = bars[session..(session + @horizons[:year])]
       Case.new(event: event, date: bars[session].first, next_date: bars[session + 1]&.first,
                changes: changes_after(bars, session, @horizons.values), low: low(session), back: back(session),
-               line: @closes[session..(session + @horizons[:year])].map { (it / @closes[session]).round(4) })
+               line: year.map { |_, close| (close / @closes[session]).round(4) }, line_end: year.last.first)
     end
 
     def low(session)

@@ -29,4 +29,14 @@ RSpec.describe WarsAndAttacksHelper do
       expect(helper.war_answer(page_with(month: nil, year: common))).not_to include("Both are about")
     end
   end
+
+  describe "#war_latest" do
+    it "dates the latest case's figure by the close it was taken at, once its year is over" do
+      dates = seed_war_market
+      stub_war_list(latest: { news: dates[101] })
+
+      expect(helper.war_latest(WarsAndAttacks::IndexPage.build))
+        .to include("At the close of #{helper.war_day(dates[352])}, 252 sessions later, the S&P 500 stood at +106.0%")
+    end
+  end
 end
