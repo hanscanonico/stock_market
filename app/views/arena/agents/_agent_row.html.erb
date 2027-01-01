@@ -1,4 +1,4 @@
-<tr class="asset-table-row" id="<%= dom_id(row[:agent]) %>">
+<%= tag.tr id: dom_id(row[:agent]), class: ["asset-table-row", { "is-paused": row[:agent].paused? }] do %>
   <td class="font-semibold">
     <%= link_to row[:agent].name, alpha_arena_agent_path(row[:agent].slug) %>
     <span class="text-muted text-sm">— <%= row[:label] %></span>
@@ -23,7 +23,8 @@
   <td class="font-mono text-sm text-right">
     <%= arena_money(row[:current_value], precision: 2) %>
   </td>
-  <td>
+  <td class="arena-own-emails">
+    <span class="hidden-desktop text-xs text-muted" aria-hidden="true"><%= t("arena.agents.index.emails") %></span>
     <% if row[:email_switch] %>
       <%= button_to t("arena.agents.index.emails_#{row[:email_switch][:action]}"), arena_agent_path(row[:agent]),
                     method: :patch, params: { agent: { email_trades: row[:email_switch][:email_trades] } },
@@ -34,7 +35,7 @@
     <% end %>
   </td>
   <td>
-    <div class="flex justify-end gap-2">
+    <div class="arena-own-buttons flex justify-end gap-2">
       <% if row[:agent].paused? %>
         <%= button_to t("arena.agents.index.resume"), resume_arena_agent_path(row[:agent]),
                       class: "btn btn-outline btn-sm",
@@ -45,4 +46,4 @@
                     data: { turbo_confirm: t("arena.agents.index.delete_confirm") } %>
     </div>
   </td>
-</tr>
+<% end %>
