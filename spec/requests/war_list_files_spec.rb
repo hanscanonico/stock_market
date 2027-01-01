@@ -15,6 +15,7 @@ RSpec.describe "The list of wars and attacks as a file" do
     get "/stocks-after-wars-and-attacks.csv"
 
     rows = CSV.parse(response.body, headers: true)
+    expect(CSV.parse(response.body).map(&:size).uniq).to eq([rows.headers.size])
     expect(response.media_type).to eq("text/csv")
     expect(response.headers["Cache-Control"]).to include("public")
     expect(rows.pluck("event")).to eq(["Al-Qaeda attacks the US", "US and Israel strike Iran", "Hamas attacks Israel"])

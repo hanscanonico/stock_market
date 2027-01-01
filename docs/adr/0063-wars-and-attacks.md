@@ -80,8 +80,9 @@ at prices, and its list in the open.
   | 10% or more under | 41% (11 of 27) | 32% | 46% (18 of 39) | 33% |
   | Sessions to come back | 101 | 83 | 127 | 85 |
 
-  With all 40, the next session and the year's low looked worse than any day (3.5% and 5.7% of random groups as
-  far out); with the 28, no gap is rarer than one random group in five. The page says the rule matters.
+  With all 40, the next session and the year's low looked worse than any day: the page's test found random groups
+  as far out 3.7% and 4.3% of the time. With the 28, no gap comes near rare (2.5% or less); the nearest, the month's
+  middle change, is at 20.5%. The page says the rule matters.
 - The cases overlap (September and October 2001, 1956, 1979), and random ordinary days don't cluster that way, so the
   real chance of a gap can be larger than the test shows: the page says so.
 - A new event joins the count only once lists built on two sets of data name it, and its periods fill in as closes
