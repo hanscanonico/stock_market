@@ -16,6 +16,10 @@ module Extremes
       def best_day = result.past_year.best.first
       def days_of(year) = result.years[year]
 
+      # { 1987 => [worst day, best day] }, nil for a year without a fall or without a rise.
+      def yearly_days = result.years.transform_values { |days| [days.worst.first, days.best.first] }
+      def chart = Charts::Ranges.new(yearly_days.transform_values { |days| days.map { |day| day ? day.change : 0 } })
+
       # The place that the day in progress takes in the list of days if it ends at its current price.
       def rank_now(live) = periods[:day].rank_of(live.change_in_progress)
     end

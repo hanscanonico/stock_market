@@ -21,6 +21,15 @@ fr:
       zero: "Aucune de ses 10 meilleures séances n'est tombée dans les 30 jours avant ou après l'une des pires."
       one: "Une seule de ses 10 meilleures séances est tombée dans les 30 jours avant ou après l'une des pires."
       other: "%{count} de ses 10 meilleures séances sont tombées dans les 30 jours avant ou après l'une des pires."
+    chart:
+      title: "Pire et meilleure séance de chaque année"
+      label: "%{name}\_: pire et meilleure séance de chaque année depuis %{from}, la plus forte hausse au-dessus de la ligne et la plus forte baisse en dessous"
+      worst: "baisse %{change} (%{date})"
+      best: "hausse %{change} (%{date})"
+      none:
+        worst: "aucune baisse"
+        best: "aucune hausse"
+      day: "%-d\_%b"
     tables:
       day: "%{name} : pires et meilleures séances"
       week: "%{name} : pires et meilleures semaines"
