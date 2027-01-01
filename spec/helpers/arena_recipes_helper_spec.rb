@@ -90,7 +90,7 @@ RSpec.describe ArenaRecipesHelper do
       expect(sentences(symbols: %w[KO MC.PA BTC-USD]).first).to eq("Can trade: Bitcoin, KO, and LVMH")
     end
 
-    it "tell a test from another by all that was chosen, in one line", :aggregate_failures do
+    it "sum up in one line what buys, what sells, the limits and a ranking other than the default", :aggregate_failures do
       summary = ->(**rules) { helper.arena_recipe_summary(Arena::Rulebook.build({ symbols: %w[KO], buy: [oversold], **rules }.deep_stringify_keys)) }
 
       expect(summary.call).to eq("KO. Buys when its 14-day RSI is below 30. Sells when that stops being true")
