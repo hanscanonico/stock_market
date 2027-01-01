@@ -212,6 +212,44 @@ RSpec.describe "Alpha Arena — user agents" do
     end
   end
 
+  describe "the list on a small screen", :js do
+    after { clear_emulated_width }
+
+    def buttons_past_the_table
+      evaluate_script(<<~JS)
+        (() => {
+          const table = document.querySelector(".assets-table-container")
+          const edge = table.getBoundingClientRect().right
+          return [table.scrollWidth - table.clientWidth, [...table.querySelectorAll("button")].filter((button) => button.getBoundingClientRect().right > edge).length]
+        })()
+      JS
+    end
+
+    it "keeps every button of an agent in view, a paused one's too", :aggregate_failures do
+      create(:arena_agent, :private_agent, user: pro, name: "Buys the dip on strong days")
+      create(:arena_agent, :private_agent, user: pro, name: "Dip Buyer", paused_at: 1.day.ago)
+      pro.update!(locale: "fr")
+      login_as(pro, scope: :user)
+
+      [320, 390, 800].each do |width|
+        emulate_width(width)
+        visit arena_agents_path
+
+        expect(page).to have_button("Supprimer", count: 2).and have_button("Choisir celui-ci")
+        expect(buttons_past_the_table).to eq([0, 0])
+      end
+    end
+
+    it "names the switch of the trade emails, whose column has no header there" do
+      create(:arena_agent, :private_agent, user: pro)
+      login_as(pro, scope: :user)
+      emulate_width(390)
+      visit arena_agents_path
+
+      expect(page).to have_css("tbody td", text: /Trade emails\s+Turn off/)
+    end
+  end
+
   describe "the strategy form", :js do
     before do
       login_as(pro, scope: :user)

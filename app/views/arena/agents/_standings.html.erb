@@ -1,8 +1,8 @@
 <%# locals: (page:) %>
 <p class="text-xs text-muted text-right mb-1"><%= arena_valued_on(page) %></p>
 <div class="assets-table-container arena-compact">
-  <table class="assets-table">
-    <thead>
+  <table class="assets-table arena-own-agents">
+    <thead class="visually-hidden-mobile">
       <tr>
         <th><%= t("arena.table.agent") %></th>
         <th><%= t("arena.agents.index.visibility_public") %>/<%= t("arena.agents.index.visibility_private") %></th>
