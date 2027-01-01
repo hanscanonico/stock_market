@@ -46,6 +46,15 @@
     <%= link_to t("access_tokens.account.link"), users_access_tokens_path, class: "btn btn-outline btn-sm" %>
   <% end %>
 
+  <%= render layout: "shared/section_row", locals: { title: t("account.emails.title"), id: "emails" } do %>
+    <p><%= t("account.emails.text") %></p>
+    <ul class="section-list">
+      <% email_pages.each do |title, address, emails| %>
+        <li><%= link_to title, address %><%= t("account.emails.colon") %> <%= emails %></li>
+      <% end %>
+    </ul>
+  <% end %>
+
   <%= render layout: "shared/section_row", locals: { title: t("account.locale.title") } do %>
     <p><%= t("account.locale.current") %></p>
     <%= button_to t("account.locale.switch"), switch_locale_path(locale: alternate_locale), class: "btn btn-outline btn-sm", lang: alternate_locale %>

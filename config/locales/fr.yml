@@ -107,6 +107,13 @@ fr:
     cancel: "Annuler"
 
   account:
+    emails:
+      title: "E-mails"
+      text: "Vous activez et désactivez vos e-mails sur ces pages."
+      colon: "\_:"
+      alerts: "vos alertes, les fortes variations de vos favoris, les stratégies que vous suivez et les transactions de Claude."
+      searches: "les nouveaux résultats de chaque recherche."
+      agents: "ce que chaque agent achète et vend."
     locale:
       title: "Langue"
       current: "Le site et vos e-mails sont en français."

@@ -116,6 +116,13 @@ en:
     cancel: "Cancel"
 
   account:
+    emails:
+      title: "Emails"
+      text: "You turn your emails on and off on these pages."
+      colon: ":"
+      alerts: "your alerts, big moves in your watchlist, the strategies you follow and Claude's trades."
+      searches: "the new matches of each search."
+      agents: "what each agent buys and sells."
     locale:
       title: "Language"
       current: "The site and your emails are in English."

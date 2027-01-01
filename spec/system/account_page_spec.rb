@@ -35,6 +35,16 @@ RSpec.describe "Account page", :js do
     expect(user.reload.valid_password?("new-password-1")).to be(true)
   end
 
+  it "says on which pages the emails are chosen, those of agents once the member has one", :aggregate_failures do
+    visit edit_user_registration_path
+    expect(all("#emails li").map(&:text)).to match([start_with("My alerts: your alerts, big moves"), start_with("Saved searches: the new matches")])
+
+    create(:arena_agent, :private_agent, user: user)
+    visit edit_user_registration_path
+    within("#emails") { click_link "My agents" }
+    expect(page).to have_css("h1", text: "My agents")
+  end
+
   it "names an address that waits for its confirmation, and fits a small phone in French", :aggregate_failures do
     user.update_columns(locale: "fr", unconfirmed_email: "a.rather.long.address.that.never.breaks@example.com")
     emulate_width(320)
