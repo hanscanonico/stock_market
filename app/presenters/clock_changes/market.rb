@@ -20,6 +20,7 @@ module ClockChanges
     end
 
     def first_year = days.first.date.year
+    def chart = Charts::Columns.new(days.index_with { |day| [day.move] })
 
     def seasons
       @seasons ||= days.group_by(&:season).sort_by { |name, _| name == :spring ? 0 : 1 }.map do |name, group|
