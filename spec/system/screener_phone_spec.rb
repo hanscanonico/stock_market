@@ -27,4 +27,40 @@ RSpec.describe "Screener on a phone", :js do
     expect(right_edge(".screener-results")).to be <= 320
     expect(right_edge(".screener-results tbody td:last-child")).to be <= 320
   end
+
+  context "with a scan asked from the form" do
+    def have_answer_on_top(text)
+      satisfy("have #{text} just under the bar") do |page|
+        page.has_css?("[role=status]", text: text, visible: :all) &&
+          page.document.synchronize(5, errors: [Capybara::ExpectationNotMet]) do
+            top = page.evaluate_script("document.querySelector('.screener-results').getBoundingClientRect().top")
+            bar = page.evaluate_script("document.querySelector('.navbar').getBoundingClientRect().bottom")
+            (top - bar).between?(0, 40) || raise(Capybara::ExpectationNotMet, "#{top} under a bar that ends at #{bar}")
+          end
+      end
+    end
+
+    def scan(threshold)
+      select "Relative Strength Index (RSI)", from: "indicator_kind"
+      select "is below", from: "comparator"
+      fill_in "threshold", with: threshold
+      click_button "Scan"
+    end
+
+    it "brings the matches under the bar, and says how many there are" do
+      emulate_width(390)
+      visit screeners_path
+      scan(30)
+
+      expect(page).to have_answer_on_top("Matches 1")
+    end
+
+    it "brings the answer under the bar too if nothing matches" do
+      emulate_width(390)
+      visit screeners_path
+      scan(-1)
+
+      expect(page).to have_answer_on_top("No assets matched the criteria.")
+    end
+  end
 end

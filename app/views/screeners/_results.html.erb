@@ -3,7 +3,7 @@
 <% else %>
   <%= tag.div(class: "screener-results mt-6", **live_scan_attributes(scan, screener.live_params)) do %>
     <% if results.any? %>
-      <h2>
+      <h2 data-announcer-target="news">
         <%= t("screener.results.title") %>
         <span class="badge badge-info ml-2"><%= pagy.count %></span>
       </h2>
@@ -44,7 +44,7 @@
       <%= render "shared/pagination", pagy: pagy, turbo_frame: "screener_results" %>
     <% else %>
       <div class="empty-state text-center">
-        <p class="text-muted"><%= t("screener.results.empty") %></p>
+        <p class="text-muted" data-announcer-target="news"><%= t("screener.results.empty") %></p>
       </div>
       <%= render "save_form", screener: screener %>
     <% end %>
