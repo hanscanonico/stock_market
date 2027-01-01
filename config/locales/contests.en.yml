@@ -69,21 +69,21 @@ en:
       hidden: "Nobody sees the others' picks before the start, not even the organiser."
       nickname: "Up to %{most} players. The organiser can rename or remove a player, and a player can leave."
       prize: "No prize, no entry fee. Figures from past closes are information, not investment advice."
-      claude: "%{model} plays with the US stocks and funds that its one-month agent in the Alpha Arena bought before the first day and still holds at its close, in equal parts however many there are. It leaves out anything else, and without any of them it sits the contest out: so it does when a contest starts on the first session of the agent's month, before its first buys."
+      claude: "%{model} plays with the US stocks and funds that its one-month agent in the Alpha Arena held at the last close before the first day, decided before anyone's picks closed, in equal parts however many there are. It leaves out anything else, and without any of them it sits the contest out."
       late: "A share that stops trading counts at its last close; one whose close comes late, at the one before."
       takeover: "A company bought for cash counts at the deal's price from the day it closes. A split changes nothing, and a share that changes its symbol stays in."
     house:
       title: "Three lines always play"
       sp500: "The S&P 500, through SPY, the fund that follows it, with its dividends like the picks."
       monkey: "A monkey: five US stocks drawn at random among those that traded on the first day, always the same five for the same contest."
-      claude_html: "%{model}, with what its %{agent} bought before the first day and holds at its close, then left alone like everyone else's."
+      claude_html: "%{model}, with what its %{agent} held at the last close before the first day, then left alone like everyone else's."
       agent: "one-month agent in the Alpha Arena"
       waiting:
         monkey: "The monkey draws its five the morning after the first day's close."
         claude: "%{model} takes its place the morning after the first day's close, once the Alpha Arena has run."
       sitting_out:
         monkey: "The monkey found too few stocks to draw from on the first day, so it sits this one out."
-        claude: "%{model}'s one-month agent held no US stock or fund bought before the first day, so it sits this one out."
+        claude: "%{model}'s one-month agent held no US stock or fund at the last close before the first day, so it sits this one out."
     luck:
       title: "Somebody has to win"
       intro: "Over a year, five US stocks drawn at random beat the S&P 500 in %{alone} of the periods since %{since}. With eight players drawing, at least one beats it in %{eight} of them. Somebody will be ahead of the index: luck is enough for that."

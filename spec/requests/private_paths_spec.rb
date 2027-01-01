@@ -29,6 +29,29 @@ RSpec.describe "Private paths" do
       .map { PrivatePath.match?(it) }).to all(be(false))
   end
 
+  it "knows them however the address is written, and leaves the public pages like them alone", :aggregate_failures do
+    expect(%w[/contest.html //contest /Contest /%63ontest /fr/contest /en/contest/me /MY-LETTER.json //my-letter
+              /fr/unsubscribe/news/abc /%75nsubscribe/news/abc /Cross-Emails/Stop/abc //cross-emails//confirm/abc]
+      .map { PrivatePath.match?(it) }).to all(be(true))
+    expect(%w[/stock-picking-contest /fr/stock-picking-contest /contests /contests/stocks.json /contest-rules
+              /contest-rules.html /fr/contest-rules /my-letters /cross-emails/sent]
+      .map { PrivatePath.match?(it) }).to all(be(false))
+  end
+
+  it "keeps the pages of a contest reached by another spelling private", :aggregate_failures do
+    token = create(:contest).join_token
+    ["/contest.html", "//contest", "/Contest", "/%63ontest", "/fr/contest"].each do |address|
+      get "#{address}?token=#{token}"
+      expect_private
+    end
+  end
+
+  it "keeps the answers of the private pages private whatever the address" do
+    allow(PrivatePath).to receive(:match?).and_return(false)
+    get contest_board_path(token: create(:contest).join_token)
+    expect_private
+  end
+
   it "keeps a contest's page private" do
     get contest_board_path(token: create(:contest).join_token)
     expect_private

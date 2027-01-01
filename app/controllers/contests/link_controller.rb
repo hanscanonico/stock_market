@@ -8,6 +8,9 @@ module Contests
 
     private
 
+    # Whatever the address it was reached at.
+    def private_link? = true
+
     # Its pages speak the language of the page that started the contest, whatever each browser asks for.
     def request_locale = link_contest&.locale&.to_sym || super
 

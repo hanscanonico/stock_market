@@ -101,6 +101,11 @@ module Rack
       req.network if req.posts_to?("/stock-picking-contest") || req.posts_to?("/contest/again")
     end
 
+    # However many links a connection holds. Checked first, so that past it a made-up token adds no counter.
+    throttle("contest_all/ip", limit: 1_000, period: 1.hour) do |req|
+      req.network if req.changes_a_contest? || req.posts_to?("/contest/join")
+    end
+
     # A class on one connection joins from it, each on their own phone: joins and changes count by link as well.
     throttle("contest_joins/ip", limit: 120, period: 1.hour) do |req|
       "#{req.network}:#{req.link}" if req.posts_to?("/contest/join")
@@ -109,11 +114,6 @@ module Rack
     # The forms' PATCH and DELETE arrive as such: Rack::MethodOverride runs first.
     throttle("contest_changes/ip", limit: 120, period: 1.hour) do |req|
       "#{req.network}:#{req.link}" if req.changes_a_contest?
-    end
-
-    # However many links a connection holds.
-    throttle("contest_all/ip", limit: 1_000, period: 1.hour) do |req|
-      req.network if req.changes_a_contest? || req.posts_to?("/contest/join")
     end
 
     self.throttled_responder = lambda do |request|

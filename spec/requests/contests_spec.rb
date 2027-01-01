@@ -404,6 +404,15 @@ RSpec.describe "Contests between friends" do
       expect(response).to have_http_status(:too_many_requests)
     end
 
+    it "counts nothing more for a connection past its limit over all links, whatever token it makes up", :aggregate_failures do
+      allow(Rack::Attack.throttles.fetch("contest_all/ip")).to receive(:limit).and_return(2)
+      travel_to(saturday.beginning_of_hour) do
+        3.times { |n| post contest_entries_path(token: "made-up-#{n}") }
+      end
+      expect(response).to have_http_status(:too_many_requests)
+      expect(Rack::Attack.cache.store.instance_variable_get(:@data).keys.grep(/contest_joins/).size).to eq(2)
+    end
+
     it "refuses a sixth contest in an hour from one connection" do
       travel_to(saturday.beginning_of_hour) { 6.times { |n| start(name: "Contest #{n}") } }
       expect(response).to have_http_status(:too_many_requests)

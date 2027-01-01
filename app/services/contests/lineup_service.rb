@@ -1,8 +1,8 @@
 # frozen_string_literal: true
 
 module Contests
-  # Once the Arena has run on a contest's first close: the monkey's five, and what Claude's one-month agent held then.
-  # Both are kept, so that no later change of the lists or of the agent draws them again (ADR 0069).
+  # Once the Arena has run on a contest's first close: the monkey's five, and Claude's. Both are kept, so that no later
+  # change of the lists or of the agent draws them again (ADR 0069).
   class LineupService
     include Callable
 
@@ -32,19 +32,22 @@ module Contests
       pool.size < ContestPlayer::PICKS ? [] : pool.sample(ContestPlayer::PICKS, random: Random.new(@contest.id))
     end
 
-    # Only what it bought before the first day, as the players picked before its open, and what a player could have
-    # picked too. An agent retired or holding none of it sits the contest out.
+    # What it held at the last close before the first day, decided before the players lock, of what a player could
+    # have picked too. An agent retired or holding none of it sits the contest out.
     def claude
       round = house_round or return []
-      held = round.positions.where(entry_date: ...first_day).where("exit_date IS NULL OR exit_date > ?", first_day)
+      held = round.positions.where(entry_date: ..day_before).where("exit_date IS NULL OR exit_date > ?", day_before)
       Universe.assets.where(id: held.select(:asset_id)).order(:id).pluck(:id)
     end
+
+    def day_before = NewYorkSession.last_trading_day(first_day - 1)
 
     def house_round
       agent = Arena::Agent.find_by(user_id: nil, strategy_key: Lineup::CLAUDE, horizon: "month")
       return unless agent
 
-      agent.rounds.where(started_on: ..first_day, ends_on: first_day..).order(started_on: :desc).first
+      agent.rounds.where(started_on: ..day_before).where("ends_on IS NULL OR ends_on >= ?", day_before)
+           .order(started_on: :desc).first
     end
   end
 end

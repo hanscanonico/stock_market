@@ -69,21 +69,21 @@ fr:
       hidden: "Personne ne voit les choix des autres avant le départ, pas même l'organisateur."
       nickname: "Jusqu'à %{most} joueurs. L'organisateur peut renommer ou retirer un joueur, et un joueur peut partir."
       prize: "Aucun prix, aucune mise. Les chiffres tirés des clôtures passées sont des informations, pas des conseils d'investissement."
-      claude: "%{model} joue avec les actions et fonds américains que son agent d'un mois de l'Alpha Arena a achetés avant le premier jour et détient encore à sa clôture, à parts égales, quel qu'en soit le nombre. Il laisse de côté tout le reste, et s'il n'en a aucun, il ne joue pas ce concours : c'est le cas d'un concours qui commence à la première séance du mois de l'agent, avant ses premiers achats."
+      claude: "%{model} joue avec les actions et fonds américains que son agent d'un mois de l'Alpha Arena détenait à la dernière clôture avant le premier jour, choisis avant que les choix de quiconque soient fermés, à parts égales, quel qu'en soit le nombre. Il laisse de côté tout le reste, et s'il n'en détenait aucun, il ne joue pas ce concours."
       late: "Une action qui n'est plus cotée compte à sa dernière clôture ; une action dont la clôture arrive en retard, à celle d'avant."
       takeover: "Une société rachetée en numéraire compte au prix de l'offre à partir du jour où le rachat se conclut. Une division d'actions ne change rien, et une action qui change de symbole reste en jeu."
     house:
       title: "Trois lignes jouent toujours"
       sp500: "Le S&P 500, à travers SPY, le fonds qui le suit, avec ses dividendes comme les choix des joueurs."
       monkey: "Un singe : cinq actions américaines tirées au hasard parmi celles cotées le premier jour, toujours les cinq mêmes pour un même concours."
-      claude_html: "%{model}, avec ce que son %{agent} a acheté avant le premier jour et détient à sa clôture, puis laissé tel quel comme les autres."
+      claude_html: "%{model}, avec ce que son %{agent} détenait à la dernière clôture avant le premier jour, puis laissé tel quel comme les autres."
       agent: "agent d'un mois de l'Alpha Arena"
       waiting:
         monkey: "Le singe tire ses cinq actions le matin qui suit la clôture du premier jour."
         claude: "%{model} prend sa place le matin qui suit la clôture du premier jour, une fois l'Alpha Arena passée."
       sitting_out:
         monkey: "Le singe n'avait pas assez d'actions où piocher le premier jour : il ne joue pas ce concours."
-        claude: "L'agent d'un mois de %{model} ne détenait aucune action ni aucun fonds américain acheté avant le premier jour : il ne joue pas ce concours."
+        claude: "L'agent d'un mois de %{model} ne détenait aucune action ni aucun fonds américain à la dernière clôture avant le premier jour : il ne joue pas ce concours."
     luck:
       title: "Il faut bien que quelqu'un gagne"
       intro: "Sur un an, cinq actions américaines tirées au hasard ont battu le S&P 500 dans %{alone} des périodes depuis %{since}. À huit joueurs qui tirent au hasard, au moins un le bat dans %{eight} d'entre elles. Quelqu'un finira devant l'indice : la chance y suffit."

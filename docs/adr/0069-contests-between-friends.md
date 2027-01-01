@@ -47,10 +47,11 @@ fee and no bet. It is not a portfolio: nobody enters amounts, trades or holdings
 - **Three lines always play.** The S&P 500 is SPY, with its dividends, like the picks (the index of the stock picks
   race). The monkey draws five of the US stocks the Arena's monkeys draw from on the first day (ADR 0046), with the
   contest's id as the seed. Claude plays with the US stocks and funds that the house's one-month Claude Opus agent
-  bought before the first day and still holds at its close, in equal parts however many, then leaves them alone: a buy
-  on the first day is decided after the players locked. It leaves out indexes, coins and other currencies, and with
-  none left it sits out, saying so. A contest that starts on the first session of the agent's month (January 4, 2027)
-  meets a round whose first buys come that day, so Claude sits it out. `Contests::LineupJob` draws both after the Arena's daily
+  held at the last close before the first day, from whichever of its rounds was open then, in equal parts however many,
+  then leaves them alone: it decided them before the players locked, and a contest that starts with a new round plays
+  the round before's holdings, not its first buys. It leaves out indexes, coins and other currencies, and with none
+  left it sits out, saying so. A contest starting on January 4, 2027 gets CHTR, FTNT, PANW, SHOP and WDC, the December
+  round's holdings at the close of December 31 in production. `Contests::LineupJob` draws both after the Arena's daily
   run for that close. Members' agents never play.
 - **Limits.** 30 players, counted under the contest's row lock so two joins at once can't make 31. Nicknames (20
   characters) and names (40) are one line of plain text without anything that looks like a link, without control

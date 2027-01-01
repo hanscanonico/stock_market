@@ -8,6 +8,9 @@ module CrossEmails
 
     private
 
+    # Whatever the address it was reached at.
+    def private_link? = true
+
     def request_locale = link_locale || super
 
     def page_preview? = true
