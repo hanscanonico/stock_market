@@ -14,8 +14,10 @@ module SharePictures
 
       pair = Comparisons::Pair.for(*symbols)
       assets = pair.assets.index_by(&:symbol).values_at(*pair.symbols)
-      new(pair: pair, assets: assets) if pair.slug == slug && assets.all? { it&.current_price_date }
+      self.for(pair: pair, assets: assets) if pair.slug == slug
     end
+
+    def self.for(pair:, assets:) = (new(pair: pair, assets: assets) if assets.all? { it&.current_price_date })
 
     def initialize(pair:, assets:)
       super()
@@ -24,8 +26,6 @@ module SharePictures
     end
 
     def kind = "comparison"
-    def subject = pair.slug
-    def route = :share_picture_comparison
     def path_params = { pair: pair.slug }
 
     def alt

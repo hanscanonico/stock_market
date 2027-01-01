@@ -4,7 +4,7 @@ require "rails_helper"
 
 RSpec.describe SharePictures::DrawService do
   # The characters kept in vendor/fonts: docs/adr/0070-share-pictures.md gives the command.
-  font_ranges = [0x20..0x7E, 0xA0..0x24F, 0x2000..0x206F, 0x20A0..0x20C0, 0x2122..0x2122, 0x2190..0x2193, 0x2212..0x2212]
+  font_ranges = [0x20..0x7E, 0xA0..0x24F, 0x2000..0x206F, 0x20A0..0x20C0, 0x2122..0x2122, 0x2190..0x2193, 0x2212..0x2212, 0x2248..0x2248, 0x2260..0x2260, 0x2264..0x2265]
 
   let(:line) { SharePictures::Card::Line.new(points: [[Date.new(2025, 12, 22), 100.0], [Date.new(2026, 12, 22), 80.0]], color: "#A93226") }
   let(:chart) { SharePictures::Card::Chart.new(lines: [line], baseline: 100.0, log: false, from: "Dec 22, 2025", to: "Dec 22, 2026") }

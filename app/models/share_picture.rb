@@ -8,7 +8,6 @@ class SharePicture < ApplicationRecord
 
   validates :kind, inclusion: { in: KEPT.keys }
   validates :subject, :locale, :version, presence: true
-  validates :png, exclusion: { in: [nil] } # empty for figures with nothing to draw
 
   scope :drawn_since, ->(time) { where(updated_at: time..) }
 

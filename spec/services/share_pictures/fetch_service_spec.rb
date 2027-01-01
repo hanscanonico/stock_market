@@ -71,7 +71,7 @@ RSpec.describe SharePictures::FetchService do
   it "marks figures with nothing to draw, and doesn't try them again", :aggregate_failures do
     2.times { expect(fetch(picture(drawn: nil))).to be_nil }
 
-    expect(SharePicture.sole.png).to eq("")
+    expect(SharePicture.sole.png).to be_nil
     expect(SharePictures::DrawService).not_to have_received(:call)
   end
 
@@ -82,6 +82,6 @@ RSpec.describe SharePictures::FetchService do
     2.times { expect(fetch).to be_nil }
 
     expect(Rails.error).to have_received(:report).with(an_instance_of(RuntimeError), hash_including(handled: true)).once
-    expect(SharePicture.sole.png).to eq("")
+    expect(SharePicture.sole.png).to be_nil
   end
 end

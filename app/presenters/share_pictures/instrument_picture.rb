@@ -8,10 +8,8 @@ module SharePictures
 
     attr_reader :asset
 
-    def self.find(symbol:)
-      asset = Asset.find_by(symbol: symbol.to_s)
-      new(asset: asset) if asset&.current_price_date
-    end
+    def self.find(symbol:) = self.for(Asset.find_by(symbol: symbol.to_s))
+    def self.for(asset) = (new(asset: asset) if asset&.current_price_date)
 
     def initialize(asset:)
       super()
@@ -19,8 +17,6 @@ module SharePictures
     end
 
     def kind = "instrument"
-    def subject = asset.symbol
-    def route = :share_picture_instrument
     def path_params = { symbol: asset.symbol }
     def alt = I18n.t("share_pictures.instrument.alt", name: asset.processed_name)
 
@@ -40,8 +36,6 @@ module SharePictures
 
     private
 
-    def stamps = [asset.current_price_date.strftime("%Y%m%d")]
-
     # From the last close a year before the newest, or from the first one.
     def year_of_closes
       last = asset.current_price_date
@@ -58,11 +52,11 @@ module SharePictures
               else
                 I18n.t("share_pictures.instrument.year")
               end
-      return figure(view, label, ((last_close / first_close) - 1) * 100) unless asset.rate?
+      change = PriceChange.new(first_price: first_close, last_price: last_close)
+      return figure(view, label, change.percent_change) unless asset.rate?
 
-      points = last_close - first_close
-      Card::Figure.new(label: label, value: view.signed_change(points, points: true),
-                       tone: view.change_direction(points), color: nil)
+      Card::Figure.new(label: label, value: view.signed_change(change.points, points: true),
+                       tone: view.change_direction(change.points), color: nil)
     end
   end
 end

@@ -27,9 +27,7 @@ module Comparisons
     def heading_values = pair.to_h
     def title = I18n.t("compare.show.title", **heading_values)
 
-    def share_picture
-      (SharePictures::ComparisonPicture.new(pair: pair, assets: assets) if assets.all?(&:current_price_date))
-    end
+    def share_picture = SharePictures::ComparisonPicture.for(pair: pair, assets: assets)
 
     def seo_values
       { **heading_values, first_name: assets.first.processed_name, second_name: assets.last.processed_name }

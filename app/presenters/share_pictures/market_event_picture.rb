@@ -5,10 +5,10 @@ module SharePictures
   class MarketEventPicture < Picture
     attr_reader :asset, :event
 
-    def self.find(symbol:, event:)
-      asset = Asset.find_by(symbol: symbol.to_s)
-      found = MarketEvent.find(event)
-      new(asset: asset, event: found) if asset&.current_price_date && !asset.rate? && found
+    def self.find(symbol:, event:) = self.for(asset: Asset.find_by(symbol: symbol.to_s), event: MarketEvent.find(event))
+
+    def self.for(asset:, event:)
+      new(asset: asset, event: event) if asset&.current_price_date && !asset.rate? && event
     end
 
     def initialize(asset:, event:)
@@ -18,8 +18,6 @@ module SharePictures
     end
 
     def kind = "market_event"
-    def subject = "#{asset.symbol}/#{event.to_param}"
-    def route = :share_picture_market_event
     def path_params = { symbol: asset.symbol, event: event.to_param }
     def alt = I18n.t("share_pictures.sentence.alt")
 

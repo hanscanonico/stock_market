@@ -5,9 +5,10 @@ module SharePictures
   class DrawdownPicture < Picture
     attr_reader :stock, :asset
 
-    def self.find(symbol:)
-      stock = Drawdowns::ShowPage.find(symbol.to_s)
-      asset = stock && Asset.find_by(symbol: stock.symbol)
+    def self.find(symbol:) = (stock = Drawdowns::ShowPage.find(symbol.to_s)) && self.for(stock)
+
+    def self.for(stock)
+      asset = Asset.find_by(symbol: stock.symbol)
       new(stock: stock, asset: asset) if asset&.current_price_date
     end
 
@@ -18,8 +19,6 @@ module SharePictures
     end
 
     def kind = "drawdown"
-    def subject = stock.symbol
-    def route = :share_picture_drawdown
     def path_params = { symbol: stock.symbol }
     def alt = I18n.t("share_pictures.sentence.alt")
 

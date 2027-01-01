@@ -51,7 +51,7 @@ Inter, Newsreader and IBM Plex Mono under the SIL Open Font License (`vendor/fon
 Share Serif and Share Mono as the licence asks of a modified font, and loaded by file (`fontfile`), never from the
 system. Made with fontTools from the Google Fonts files: `instancer.instantiateVariableFont` at Inter 400 and 600
 (opsz 14) and Newsreader 500 (opsz 48), U+202F mapped to the thin space where missing, then subset to
-`U+0020-007E,U+00A0-024F,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0308,U+0327,U+1E00-1EFF,U+2000-206F,U+20A0-20C0,U+2122,U+2190-2193,U+2212`
+`U+0020-007E,U+00A0-024F,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0308,U+0327,U+1E00-1EFF,U+2000-206F,U+20A0-20C0,U+2122,U+2190-2193,U+2212,U+2248,U+2260,U+2264-2265`
 with names 1, 2, 3, 4 and 6 rewritten. `spec/services/share_pictures/draw_service_spec.rb` holds every character of
 `config/symbols` and `config/locales` to those ranges. On macOS, Pango's own font lookup ignores the files handed to
 it, so the service sets `PANGOCAIRO_BACKEND=fc`, which Linux uses anyway. CI installs libvips (`libvips42t64`) to

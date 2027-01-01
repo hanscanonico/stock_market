@@ -16,8 +16,6 @@ module SharePictures
     end
 
     def kind = "backtest"
-    def subject = backtest.token
-    def route = :share_picture_backtest
     def path_params = { token: backtest.token }
     def fallback = "arena"
     def listed? = backtest.example_key?

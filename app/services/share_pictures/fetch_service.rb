@@ -35,21 +35,21 @@ module SharePictures
         next if SharePicture.drawn_since(1.minute.ago).count >= DRAWS_PER_MINUTE
 
         card = @picture.card(@view)
-        keep(card ? DrawService.call(card) : "")
+        keep(card && DrawService.call(card))
       end
     rescue StandardError, LoadError => e # a LoadError when libvips is missing
       Rails.error.report(e, handled: true, context: { share_picture: [@picture.kind, @picture.subject] })
-      keep("")
+      keep(nil)
     end
 
-    # An empty picture marks figures with nothing to draw, or that failed: they aren't tried again until they move.
+    # No picture marks figures with nothing to draw, or that failed: they aren't tried again until they move.
     def keep(png)
       now = Time.current
       SharePicture.upsert({ kind: @picture.kind, subject: @picture.subject, locale: I18n.locale.to_s,
                             version: @picture.version, png: png, created_at: now, updated_at: now },
                           unique_by: %i[kind subject locale])
       SharePicture.keep_the_newest(@picture.kind)
-      png.presence
+      png
     end
   end
 end

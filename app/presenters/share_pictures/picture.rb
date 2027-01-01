@@ -6,6 +6,8 @@ module SharePictures
     DRAWING = 1 # raise it when the drawing changes
 
     def version = [DRAWING, *stamps].join(".")
+    def route = :"share_picture_#{kind}"
+    def subject = path_params.values.join("/")
 
     def path
       locale = LocalizedPath.url_options[:path_params]
@@ -20,14 +22,15 @@ module SharePictures
 
     private
 
+    def stamps = [asset.current_price_date.strftime("%Y%m%d")]
     def session(view, date) = view.l(date, format: :session)
 
     # A sentence of the page as plain words: the drawing escapes them itself.
     def plain(html) = Nokogiri::HTML5.fragment(html.to_s).text
 
-    def figure(view, label, change, color: nil, precision: 1)
-      Card::Figure.new(label: label, value: view.article_percent(change, precision: precision),
-                       tone: view.change_direction(change.round(precision)), color: color)
+    def figure(view, label, change, color: nil)
+      Card::Figure.new(label: label, value: view.article_percent(change, precision: 1),
+                       tone: view.change_direction(change.round(1)), color: color)
     end
   end
 end

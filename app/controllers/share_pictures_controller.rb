@@ -3,8 +3,6 @@
 # Not ApplicationController: allow_browser would answer 406 to a crawler with an old-looking user agent, and a
 # cookie would keep Cloudflare from holding the picture.
 class SharePicturesController < ActionController::API
-  include ActionController::DataStreaming
-
   around_action :switch_locale
   rescue_from ActiveRecord::RecordNotFound, with: -> { head :not_found }
 
@@ -27,7 +25,8 @@ class SharePicturesController < ActionController::API
     return moved(picture) if params[:v] != picture.version
 
     served = fetch(picture)
-    expires_in(*(served&.current ? [1.year, { public: true, immutable: true }] : [10.minutes, { public: true }]))
+    current = served&.current == true
+    expires_in current ? 1.year : 10.minutes, public: true, immutable: current
     if served
       send_data served.png, type: "image/png", disposition: "inline"
     else
@@ -50,6 +49,6 @@ class SharePicturesController < ActionController::API
   end
 
   def switch_locale(&)
-    I18n.with_locale(params[:locale] || I18n.default_locale, &)
+    I18n.with_locale(request.path_parameters[:locale] || I18n.default_locale, &)
   end
 end

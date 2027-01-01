@@ -29,9 +29,7 @@ module MarketEvents
     def listed? = answered? && indexed?
     def name = asset.processed_name
 
-    def share_picture
-      (SharePictures::MarketEventPicture.new(asset: asset, event: event) if answered? && asset.current_price_date)
-    end
+    def share_picture = (SharePictures::MarketEventPicture.for(asset: asset, event: event) if answered?)
 
     def newest_first = cases.reverse
 
