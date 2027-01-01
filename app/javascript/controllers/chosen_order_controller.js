@@ -6,5 +6,7 @@ export default class extends Controller {
 
   choose({ params: { sort } }) {
     this.menuTarget.value = sort
+    // Read by scroll_into_view_controller.js: the heading pressed stays under the finger.
+    this.element.dataset.keepsPlace = ""
   }
 }

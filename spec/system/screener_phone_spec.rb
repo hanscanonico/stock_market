@@ -33,7 +33,7 @@ RSpec.describe "Screener on a phone", :js do
       satisfy("have #{text} just under the bar") do |page|
         page.has_css?("[role=status]", text: text, visible: :all) &&
           page.document.synchronize(5, errors: [Capybara::ExpectationNotMet]) do
-            top = page.evaluate_script("document.querySelector('.screener-results').getBoundingClientRect().top")
+            top = page.evaluate_script("document.querySelector('#screener_results [data-controller=scroll-into-view]').getBoundingClientRect().top")
             bar = page.evaluate_script("document.querySelector('.navbar').getBoundingClientRect().bottom")
             (top - bar).between?(0, 40) || raise(Capybara::ExpectationNotMet, "#{top} under a bar that ends at #{bar}")
           end
@@ -61,6 +61,31 @@ RSpec.describe "Screener on a phone", :js do
       scan(-1)
 
       expect(page).to have_answer_on_top("No assets matched the criteria.")
+    end
+
+    it "brings the word on an empty watchlist under the bar" do
+      emulate_width(390)
+      visit screeners_path
+      select "My watchlist", from: "category"
+      scan(30)
+
+      expect(page).to have_answer_on_top("Your watchlist is empty")
+    end
+
+    it "leaves the page in its place for a new order, and moves it for the next scan", :aggregate_failures do
+      emulate_width(390)
+      visit screeners_path
+      scan(30)
+      expect(page).to have_answer_on_top("Matches 1")
+
+      page.execute_script("scrollTo({ top: 300, behavior: 'instant' })")
+      page.execute_script("document.querySelector('#screener-order-current_price').click()")
+      expect(page).to have_css("#screener-order-current_price[aria-current=true]")
+      sleep 0.5 # long enough for a smooth scroll to have begun
+      expect(page.evaluate_script("scrollY")).to eq(300)
+
+      click_button "Scan"
+      expect(page).to have_answer_on_top("Matches 1")
     end
   end
 end
