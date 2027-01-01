@@ -3,6 +3,7 @@
 # Not ApplicationController: allow_browser would answer 406 to a crawler with an old-looking user agent, and a
 # cookie would keep Cloudflare from holding the picture.
 class SharePicturesController < ActionController::API
+  before_action -> { head :not_found if request.path_parameters.values.any? { it.include?("\0") } }
   around_action :switch_locale
   rescue_from ActiveRecord::RecordNotFound, with: -> { head :not_found }
 

@@ -2187,8 +2187,9 @@ CREATE TABLE public.share_pictures (
     kind character varying NOT NULL,
     subject character varying NOT NULL,
     locale character varying NOT NULL,
-    version character varying NOT NULL,
+    version character varying,
     png bytea,
+    failed_at timestamp(6) without time zone,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL
 );

@@ -33,6 +33,10 @@ RSpec.describe SharePictures::DrawService do
     expect(pixels(described_class.call(card)).width).to eq(1200)
   end
 
+  it "draws with each of our fonts, never one the system puts in their place" do
+    expect(SharePictures::Fonts.wrong).to be_empty
+  end
+
   it "has a glyph for every character of our names and copy" do
     text = Rails.root.glob("config/{symbols,locales}/*.yml").map(&:read).join
     missing = text.each_char.to_set.reject { |char| char.ord < 0x20 || font_ranges.any? { it.cover?(char.ord) } }

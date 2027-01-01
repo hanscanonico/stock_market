@@ -32,7 +32,7 @@ RSpec.describe SharePictures::FetchService do
     expect(SharePicture.pluck(:locale)).to contain_exactly("en", "fr")
   end
 
-  context "with 20 drawn in the last minute" do
+  context "with 20 stock pages drawn in the last minute" do
     before do
       rows = Array.new(20) do |i|
         { kind: "instrument", subject: "S#{i}", locale: "en", version: "1", png: "x", created_at: 50.seconds.ago, updated_at: 50.seconds.ago }
@@ -51,12 +51,79 @@ RSpec.describe SharePictures::FetchService do
     end
   end
 
-  it "sends the picture of older figures while another is being drawn, for a short while only" do
-    fetch
-    allow(SharePicture.connection).to receive(:select_value).and_call_original
-    allow(SharePicture.connection).to receive(:select_value).with(/pg_try_advisory_xact_lock/).and_return(false)
+  context "with another picture being drawn" do
+    let(:connection) { SharePicture.connection }
 
-    expect(fetch(picture(version: "1.20261223"))).to eq(described_class::Served.new(png: "drawn", current: false))
+    before do
+      allow(connection).to receive(:select_value).and_call_original
+      allow(connection).to receive(:select_value).with(/pg_try_advisory_xact_lock/).and_return(false)
+    end
+
+    it "waits up to 2 seconds for it, then sends what it drew", :aggregate_failures do
+      allow(connection).to receive(:select_value).with(/pg_advisory_xact_lock\(/) do
+        SharePicture.create!(kind: "instrument", subject: "NVDA", locale: "en", version: "1.20261222", png: "theirs")
+      end
+
+      expect(fetch).to eq(described_class::Served.new(png: "theirs", current: true))
+      expect(connection).to have_received(:select_value).with(/lock_timeout = '2s'/)
+      expect(SharePictures::DrawService).not_to have_received(:call)
+    end
+
+    it "sends the picture of older figures once the wait is over, for a short while only", :aggregate_failures do
+      SharePicture.create!(kind: "instrument", subject: "NVDA", locale: "en", version: "1.20261221", png: "older")
+      allow(connection).to receive(:select_value).with(/pg_advisory_xact_lock\(/).and_raise(ActiveRecord::LockWaitTimeout)
+      allow(Rails.error).to receive(:report)
+
+      expect(fetch).to eq(described_class::Served.new(png: "older", current: false))
+      expect(SharePicture.sole).to have_attributes(version: "1.20261221", failed_at: nil)
+      expect(Rails.error).not_to have_received(:report)
+    end
+
+    it "lets one request of a process wait, and answers the others at once", :aggregate_failures do
+      described_class::WAITING.acquire
+      expect(fetch).to be_nil
+      expect(connection).not_to have_received(:select_value).with(/pg_advisory_xact_lock\(/)
+    ensure
+      described_class::WAITING.release
+    end
+  end
+
+  it "lets a hung drawing hold the lock for 30 seconds at most" do
+    allow(SharePicture.connection).to receive(:select_value).and_call_original
+    fetch
+
+    expect(SharePicture.connection).to have_received(:select_value).with(/idle_in_transaction_session_timeout = '30s'/)
+  end
+
+  context "with stock pages drawn up to their share of the minute" do
+    before do
+      rows = Array.new(20) do |i|
+        { kind: "instrument", subject: "S#{i}", locale: "en", version: "1", png: "x", created_at: 10.seconds.ago, updated_at: 10.seconds.ago }
+      end
+      SharePicture.insert_all(rows)
+    end
+
+    it "still draws a test, whose share is its own" do
+      test = instance_double(SharePictures::BacktestPicture, kind: "backtest", subject: "abc", version: "1.1", card: card)
+
+      expect(fetch(test)&.png).to eq("drawn")
+    end
+  end
+
+  context "with 10 tests drawn in the last minute" do
+    before do
+      rows = Array.new(10) do |i|
+        { kind: "backtest", subject: "T#{i}", locale: "en", version: "1", png: "x", created_at: 10.seconds.ago, updated_at: 10.seconds.ago }
+      end
+      SharePicture.insert_all(rows)
+    end
+
+    it "draws no more tests, but still a stock", :aggregate_failures do
+      test = instance_double(SharePictures::BacktestPicture, kind: "backtest", subject: "abc", version: "1.1", card: card)
+
+      expect(fetch(test)).to be_nil
+      expect(fetch&.png).to eq("drawn")
+    end
   end
 
   it "keeps the newest of a kind, up to its limit" do
@@ -75,13 +142,26 @@ RSpec.describe SharePictures::FetchService do
     expect(SharePictures::DrawService).not_to have_received(:call)
   end
 
-  it "reports a failure, and doesn't try again until the figures move", :aggregate_failures do
-    allow(SharePictures::DrawService).to receive(:call).and_raise(RuntimeError, "no room")
-    allow(Rails.error).to receive(:report)
+  context "with a failure while drawing" do
+    before do
+      allow(SharePictures::DrawService).to receive(:call).and_raise(RuntimeError, "no room")
+      allow(Rails.error).to receive(:report)
+    end
 
-    2.times { expect(fetch).to be_nil }
+    it "reports it, and tries again an hour later", :aggregate_failures do
+      2.times { expect(fetch).to be_nil }
+      travel 61.minutes
+      fetch
 
-    expect(Rails.error).to have_received(:report).with(an_instance_of(RuntimeError), hash_including(handled: true)).once
-    expect(SharePicture.sole.png).to be_nil
+      expect(Rails.error).to have_received(:report).with(an_instance_of(RuntimeError), hash_including(handled: true)).twice
+    end
+
+    it "keeps the picture of older figures, and sends it meanwhile", :aggregate_failures do
+      SharePicture.create!(kind: "instrument", subject: "NVDA", locale: "en", version: "1.20261221", png: "older")
+
+      2.times { expect(fetch).to eq(described_class::Served.new(png: "older", current: false)) }
+      expect(SharePicture.sole).to have_attributes(version: "1.20261221", png: "older")
+      expect(SharePictures::DrawService).to have_received(:call).once
+    end
   end
 end

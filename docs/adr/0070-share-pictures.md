@@ -28,13 +28,21 @@ any address.
   already had; `ruby-vips` adds some Ruby files and nothing to the image. libvips is loaded on the first picture, so
   that a missing library costs a picture, never a boot. Words stay above 552 px, where X lays the page's title.
   Every word is escaped for Pango markup; text too long at the smallest size is cut, never drawn over the foot.
-- **Bounds** (`SharePictures::FetchService`): one drawing at a time in every Puma thread and process, through
-  `pg_try_advisory_xact_lock`, which never waits; at most 20 a minute; libvips on one thread with no cache. A request
-  that can't draw gets the page's previous picture, or its general card, with a cache of ten minutes, so that the
-  next crawler can get the drawn one. An address for no page (a made-up symbol, pair, event or token) is a 404; a
-  version other than the current one is a redirect, so no cache keeps a copy under an address that the page never
-  named. A failure or figures with nothing to draw leave a row without a picture: the general card goes out until
-  the figures move, without trying again, and the failure goes to Sentry.
+- **Bounds** (`SharePictures::FetchService`): one drawing at a time in every Puma thread and process, through an
+  advisory lock; libvips on one thread with no cache. The first request to find the lock taken waits for it up to
+  2 s (`lock_timeout`), then reads the row again, so that two crawlers asking at once both get the picture; a second
+  one in the same process doesn't wait, since Puma has 3 threads and one must stay free for pages. A drawing that
+  hangs holds the lock 30 s at most (`idle_in_transaction_session_timeout`). At most 20 drawings a minute for pages
+  and 10 more for tests, which people share by hand: a crawler walking the stock pages can't use the tests' share.
+  With 20 requests for new pictures at once, one draws, one waits and draws next, and the rest get the general card
+  at once, cached ten minutes so that a later crawler gets the picture. A request that can't draw gets the page's
+  previous picture, or its general card. An address for no page (a made-up symbol, pair, event or token, a null
+  byte) is a 404; a version other than the current one is a redirect, so no cache keeps a copy under an address that
+  the page never named. A page kept out of search engines keeps its picture out too (`X-Robots-Tag`).
+- **Failures**: figures with nothing to draw leave a row without a picture, not tried again until they move. A
+  failure goes to Sentry, keeps the previous picture, which goes out meanwhile, and is tried again an hour later, so
+  that a bad deploy blanks nothing for good. Tests aren't drawn ahead when they finish: up to 192 finish in a day,
+  most are never shared, and the wait above already gives the first crawler the picture.
 - **Kept in `share_pictures`**, one row per kind, subject and locale, at most `SharePicture::KEPT` of each kind
   (8,000 in all, about 160 MB at 20 KB), the oldest drawn going first. Comparisons are the largest space, about 300,000
   pairs: they get 1,500. The nightly backup leaves the rows out (`--exclude-table-data`): they are drawn again.
@@ -48,14 +56,23 @@ any address.
 ## The fonts
 
 Inter, Newsreader and IBM Plex Mono under the SIL Open Font License (`vendor/fonts/*-OFL.txt`), renamed Share Sans,
-Share Serif and Share Mono as the licence asks of a modified font, and loaded by file (`fontfile`), never from the
-system. Made with fontTools from the Google Fonts files: `instancer.instantiateVariableFont` at Inter 400 and 600
-(opsz 14) and Newsreader 500 (opsz 48), U+202F mapped to the thin space where missing, then subset to
+Share Serif and Share Mono as the licence asks of a modified font. Made with fontTools from the Google Fonts files:
+`instancer.instantiateVariableFont` at Inter 400 and 600 (opsz 14) and Newsreader 500 (opsz 48), U+202F mapped to the
+thin space where missing, then subset to
 `U+0020-007E,U+00A0-024F,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0308,U+0327,U+1E00-1EFF,U+2000-206F,U+20A0-20C0,U+2122,U+2190-2193,U+2212,U+2248,U+2260,U+2264-2265`
 with names 1, 2, 3, 4 and 6 rewritten. `spec/services/share_pictures/draw_service_spec.rb` holds every character of
-`config/symbols` and `config/locales` to those ranges. On macOS, Pango's own font lookup ignores the files handed to
-it, so the service sets `PANGOCAIRO_BACKEND=fc`, which Linux uses anyway. CI installs libvips (`libvips42t64`) to
-draw the specs' pictures on Linux.
+`config/symbols` and `config/locales` to those ranges.
+
+- **Found through `vendor/fonts/fonts.conf`** (`FONTCONFIG_FILE`, `SharePictures::Fonts`), which shows fontconfig our
+  four faces and no other, so no system font can stand in for one. Not through libvips' `fontfile`: in 8.14, the
+  Debian version, `vips_text` keys its table of added files by a string it frees, so a later call can miss it and add
+  the file to fontconfig again, clearing Pango's cache each time (upstream commit 125fff338, first released in
+  8.17.0). On macOS Pango's own lookup ignores fontconfig, so `PANGOCAIRO_BACKEND=fc`, which Linux uses anyway.
+- **Checked before an image replaces the running one**: the Dockerfile draws "Clôtures −69,4 %" at 40 px in each face
+  and compares its width and ink with `SharePictures::Fonts::EXPECTED`, as the draw spec does in CI (Ubuntu's libvips
+  8.15). Any other face, DejaVu Sans, Serif, Mono or Bold, or one of ours in place of another, is at least 7% off on
+  one of the two; the margin is 4%, for a pixel of width and a little antialiasing between libvips, Pango and
+  FreeType versions, which leaves 3% between a real change and a false alarm. Without `fonts.conf`, all four fail.
 
 ## Consequences
 
@@ -63,5 +80,5 @@ draw the specs' pictures on Linux.
   page's `share_picture`. A change to the drawing raises `DRAWING`, which moves every address.
 - A stock's picture is drawn again after each close only if someone asks for it; until then its page names the new
   address and the first request draws it.
-- Not checked before merging: the text on Debian's libvips 8.14 in the Docker image (checked on macOS with libvips
-  8.18 and, through CI, on Ubuntu's).
+- The Dockerfile's check is the first to draw on Debian's libvips 8.14: if its widths differ by more than 4%, the
+  build fails and the running image stays. Measure there, and set `EXPECTED` from it.

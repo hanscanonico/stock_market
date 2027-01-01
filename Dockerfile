@@ -61,6 +61,9 @@ COPY --from=build --chown=rails:rails /rails/tmp /rails/tmp
 # A native HTTP library that can't load fails the build, before bin/deploy replaces the running app (ADR 0010).
 RUN bundle exec ruby -e 'require "ethon_impersonate"; puts EthonImpersonate::Curl.version'
 
+# Share pictures in another font than ours fail the build too: fontconfig would put DejaVu in their place silently.
+RUN bundle exec ruby -r ./app/models/share_pictures/fonts -e 'SharePictures::Fonts.check!'
+
 # Run and own only the runtime files as a non-root user for security
 RUN chown -R rails:rails db log storage public
 USER 1000:1000

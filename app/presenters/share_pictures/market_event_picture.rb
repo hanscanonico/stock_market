@@ -19,6 +19,7 @@ module SharePictures
 
     def kind = "market_event"
     def path_params = { symbol: asset.symbol, event: event.to_param }
+    def listed? = MarketEvent::INDEXED.fetch(asset.symbol, []).include?(event)
     def alt = I18n.t("share_pictures.sentence.alt")
 
     def card(view)

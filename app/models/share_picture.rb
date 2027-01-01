@@ -7,11 +7,13 @@ class SharePicture < ApplicationRecord
            "drawdown" => 500 }.freeze
 
   validates :kind, inclusion: { in: KEPT.keys }
-  validates :subject, :locale, :version, presence: true
+  validates :subject, :locale, presence: true
 
   scope :drawn_since, ->(time) { where(updated_at: time..) }
 
   def self.for(picture) = find_by(kind: picture.kind, subject: picture.subject, locale: I18n.locale.to_s)
+
+  def failed_since?(time) = failed_at&.after?(time)
 
   # The oldest of a kind go first.
   def self.keep_the_newest(kind)

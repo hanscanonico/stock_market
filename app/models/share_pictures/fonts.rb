@@ -1,0 +1,43 @@
+# frozen_string_literal: true
+
+module SharePictures
+  # Our four faces, the only ones fontconfig is shown: no system font can take their place unnoticed.
+  # Plain Ruby, so that the Dockerfile can check them before a new image replaces the running one.
+  module Fonts
+    DIR = File.expand_path("../../../vendor/fonts", __dir__)
+    FACES = { serif: "Share Serif Medium", sans: "Share Sans", strong: "Share Sans SemiBold",
+              mono: "Share Mono Medium" }.freeze
+    PROBE = "Clôtures −69,4 %"
+    # [width, ink] of PROBE at 40 px. Any other face, DejaVu or ours, is 7% off on one of them at least.
+    EXPECTED = { serif: [301, 2255], sans: [326, 2484], strong: [333, 3274], mono: [382, 2970] }.freeze
+    MARGIN = 0.04 # libvips 8.14 to 8.18 and their Pango and FreeType: a pixel of width, a little antialiasing
+
+    # Must run before fontconfig starts, which reads its file once per process.
+    def self.load
+      @load ||= begin
+        ENV["PANGOCAIRO_BACKEND"] = "fc" # macOS' own lookup ignores fontconfig; Linux has no other
+        ENV["FONTCONFIG_FILE"] = File.join(DIR, "fonts.conf")
+        require "vips"
+        true
+      end
+    end
+
+    def self.measure(face)
+      load
+      image = Vips::Image.text(PROBE, font: "#{FACES.fetch(face)} 40", dpi: 72)
+      [image.width, (image.avg * image.width * image.height / 255).round]
+    end
+
+    def self.wrong
+      FACES.keys.filter_map do |face|
+        measured = measure(face)
+        off = measured.zip(EXPECTED.fetch(face)).any? { |got, want| (got - want).abs > want * MARGIN }
+        "#{face}: #{measured.inspect}, not #{EXPECTED.fetch(face).inspect}" if off
+      end
+    end
+
+    def self.check!
+      raise "Share picture fonts drawn wrong: #{wrong.join('; ')}" if wrong.any?
+    end
+  end
+end

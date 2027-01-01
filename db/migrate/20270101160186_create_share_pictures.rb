@@ -6,8 +6,9 @@ class CreateSharePictures < ActiveRecord::Migration[8.1]
       t.string :kind, null: false
       t.string :subject, null: false
       t.string :locale, null: false
-      t.string :version, null: false
+      t.string :version
       t.binary :png
+      t.datetime :failed_at
       t.timestamps
     end
     add_index :share_pictures, %i[kind subject locale], unique: true

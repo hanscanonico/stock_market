@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 module SharePictures
-  # Words through Pango with our own font files, lines through an SVG of numbers only, then a PNG of 1200 by 630.
+  # Words through Pango with our own fonts, lines through an SVG of numbers only, then a PNG of 1200 by 630.
   class DrawService
     include Callable
 
@@ -11,17 +11,12 @@ module SharePictures
     INNER = WIDTH - (2 * MARGIN)
     TEXT_FLOOR = 552 # X lays the page's title over the picture from 88% of its height
     MOST_POINTS = 600 # about two to a pixel of the chart's width
-    FONT_DIR = Rails.root.join("vendor/fonts")
-    FONTS = { serif: ["Share Serif Medium", "ShareSerif-Medium.ttf"], sans: ["Share Sans", "ShareSans-Regular.ttf"],
-              strong: ["Share Sans SemiBold", "ShareSans-SemiBold.ttf"],
-              mono: ["Share Mono Medium", "ShareMono-Medium.ttf"] }.freeze
     ADDRESS = URI(SeoHelper::SITE_URL).host
 
     # Loaded on the first picture, so that a missing libvips costs a picture, never a boot.
     def self.load_vips
       @load_vips ||= begin
-        ENV["PANGOCAIRO_BACKEND"] ||= "fc" # macOS' own font lookup ignores the files handed to it; Linux has no other
-        require "vips"
+        Fonts.load
         Vips.concurrency_set(1) # one thread a picture, and nothing kept between pictures: the server has other work
         Vips.cache_set_max(0)
         true
@@ -141,9 +136,9 @@ module SharePictures
     end
 
     def text(words, face, size, width: nil, color: :ink, escape: true)
-      family, file = FONTS.fetch(face)
       markup = span(escape ? CGI.escapeHTML(words.to_s) : words, color)
-      Vips::Image.text(markup, font: "#{family} #{size}", fontfile: FONT_DIR.join(file).to_s, rgba: true, dpi: 72,
+      # Never +fontfile+: libvips 8.14 adds the file again at every call (upstream 125fff338, fixed in 8.17).
+      Vips::Image.text(markup, font: "#{Fonts::FACES.fetch(face)} #{size}", rgba: true, dpi: 72,
                                **({ width: width } if width))
     end
 

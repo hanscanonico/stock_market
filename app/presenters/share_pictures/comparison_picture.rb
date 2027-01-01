@@ -27,6 +27,7 @@ module SharePictures
 
     def kind = "comparison"
     def path_params = { pair: pair.slug }
+    def listed? = pair.popular?
 
     def alt
       I18n.t("share_pictures.comparison.alt", first: assets.first.processed_name, second: assets.last.processed_name)
