@@ -1,0 +1,46 @@
+<%= section_title t("market_holidays.around.title") %>
+<p class="mt-2" id="market_holidays_answer"><%= market_holidays_answer(page) %></p>
+<% if (chance = market_holidays_chance(page)) %>
+  <p class="mt-2"><%= chance %></p>
+<% end %>
+<p class="mt-2"><%= market_holidays_middle(page) %></p>
+<div class="period-table-container market-holidays-wide mt-4" role="region" tabindex="0" aria-label="<%= t("market_holidays.around.label") %>">
+  <table class="period-table period-table-compact period-table-wrapping market-holidays-around" id="market_holidays_table">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("market_holidays.around.columns.holiday") %></th>
+        <% [[:before, page.first_year], [:before, page.split_year], [:after, page.first_year]].each do |side, year| %>
+          <th scope="col"><%= t("market_holidays.around.columns.#{side}") %> <span class="period-table-note"><%= t("market_holidays.around.since", year: year) %></span></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.rows.each do |row| %>
+        <tr id="<%= row.holiday.to_s.dasherize %>">
+          <th scope="row"><%= t("market_holidays.names.#{row.holiday}") %></th>
+          <% if page.counted?(row) %>
+            <% row.cells.each do |outcome| %>
+              <td><%= market_holidays_count(outcome) %></td>
+            <% end %>
+          <% else %>
+            <td colspan="3" class="market-holidays-few"><%= t("market_holidays.around.few", count: row.before.total, year: page.first_case(row.holiday).year) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+    <tfoot>
+      <tr>
+        <th scope="row"><%= t("market_holidays.around.total") %></th>
+        <% page.total.cells.each do |outcome| %>
+          <td><%= market_holidays_count(outcome) %> <span class="period-table-note"><%= whole_percent(outcome.rise_share) %></span></td>
+        <% end %>
+      </tr>
+      <tr>
+        <th scope="row"><%= t("market_holidays.around.any") %></th>
+        <% page.any.each do |outcome| %>
+          <td><%= whole_percent(outcome.rise_share) %></td>
+        <% end %>
+      </tr>
+    </tfoot>
+  </table>
+</div>

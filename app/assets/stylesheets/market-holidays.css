@@ -1,0 +1,44 @@
+/* period_table.css loads after this file. */
+.period-table.market-holidays-calendar td {
+  font-family: var(--font-sans);
+  white-space: normal;
+}
+
+.period-table tr.market-holidays-next :is(th, td) {
+  background: var(--accent-soft);
+  font-weight: var(--font-weight-semibold);
+}
+
+.market-holidays-calendar .badge {
+  margin-left: var(--space-1);
+}
+
+.period-table td.market-holidays-few {
+  font-family: var(--font-sans);
+  color: var(--ink-muted);
+  white-space: normal;
+}
+
+@media (max-width: 30em) {
+  .period-table.market-holidays-around :is(td, thead th:not(:first-child)) {
+    padding-left: var(--space-1);
+  }
+}
+
+@media (max-width: 22em) {
+  .market-holidays-wide {
+    margin-inline: calc(-1 * var(--space-2));
+  }
+
+  .period-table.market-holidays-around {
+    font-size: var(--font-size-2xs);
+  }
+
+  .period-table.market-holidays-around td {
+    font-family: var(--font-sans);
+  }
+
+  .period-table.market-holidays-around :is(th, td) {
+    padding-inline: var(--space-1);
+  }
+}

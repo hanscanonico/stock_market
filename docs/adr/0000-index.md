@@ -61,3 +61,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0067](0067-fed-rate-cycles.md) | Fed rate cycles: every change since 1994 in FedMeetings, each turn from the close of its decision day | Accepted |
 | [0068](0068-watched-instruments.md) | A rule can read another instrument, at its last close known on the day | Accepted |
 | [0070](0070-share-pictures.md) | Share pictures: drawn on the first request, one at a time, kept in a bounded table | Accepted |
+| [0072](0072-stock-market-holidays.md) | Stock market holidays: the published calendars ahead, the rules of each closing day behind | Accepted |

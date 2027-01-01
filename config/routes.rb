@@ -233,6 +233,7 @@ Rails.application.routes.draw do
     resources :clock_changes, path: "clock-changes", only: :index
     get "market-dates.ics", to: "market_date_files#show", as: :market_date_file, format: false
     resources :market_dates, path: "market-dates", only: :index
+    get "stock-market-holidays", to: "market_holidays#index", as: :market_holidays
     resources :super_bowls, path: "super-bowl-indicator", only: :index
     get "dogs-of-the-dow", to: "dogs_of_the_dow#index", as: :dogs_of_the_dow
     get "after-an-ipo", to: "ipos#index", as: :ipos

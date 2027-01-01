@@ -30,6 +30,24 @@ RSpec.describe MarketDates::CalendarFileService do
     expect(expiry).to include("DTSTART;VALUE=DATE" => "20270319", "SUMMARY" => "Triple witching")
   end
 
+  it "adds the closing days of both exchanges as whole-day events, leaving the others as they were", :aggregate_failures do
+    closed, others = events(file).partition { |event| event["UID"].start_with?("closed-") }
+    dates = MarketCalendar.since(Date.new(2025, 1, 1)).map { |event| "#{event.kind}-#{event.date.iso8601}@vantage-ledger.com" }
+
+    expect(closed.find { |event| event["UID"] == "closed-new-york-2027-01-18@vantage-ledger.com" }).to eq(
+      "UID" => "closed-new-york-2027-01-18@vantage-ledger.com", "DTSTAMP" => "20261223T000000Z",
+      "DTSTART;VALUE=DATE" => "20270118", "SUMMARY" => "New York closed: Martin Luther King Jr. Day",
+      "DESCRIPTION" => "Every closing day of this year and the next\\, and the S&P 500 around the past ones: " \
+                       "https://vantage-ledger.com/stock-market-holidays",
+      "URL" => "https://vantage-ledger.com/stock-market-holidays", "TRANSP" => "TRANSPARENT"
+    )
+    expect(closed.pluck("UID")).to include("closed-new-york-2026-12-25@vantage-ledger.com",
+                                           "closed-paris-2027-03-29@vantage-ledger.com")
+    expect(closed.size).to eq(NewYorkSession::HOLIDAYS.size + ParisSession::HOLIDAYS.size)
+    expect(others.pluck("UID")).to eq(dates)
+    expect(file(:fr)).to include("SUMMARY:Bourse de Paris fermée\u00a0: Lundi de Pâques\r\n")
+  end
+
   it "follows the format: one calendar, lines of 75 bytes, escaped commas, no identifier twice", :aggregate_failures do
     text = file(:fr)
 

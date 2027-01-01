@@ -1,0 +1,69 @@
+fr:
+  market_holidays:
+    nav: "Jours fériés de la Bourse"
+    link: "Tous les jours de fermeture"
+    seo:
+      title: "Jours fériés de la Bourse %{years}\u00a0: Paris et New York ouvertes aujourd'hui\u00a0?"
+      description: "Si les Bourses de Paris et de New York sont ouvertes en ce moment, leurs jours de fermeture et leurs séances écourtées de cette année et de la suivante, et la fréquence des hausses du S&P 500 la veille et le lendemain de chaque fermeture de New York depuis %{year}."
+    llms_txt:
+      title: "Les jours fériés de la Bourse, et le S&P 500 autour d'eux"
+      description: "Si les Bourses de Paris et de New York sont ouvertes en ce moment, leurs jours de fermeture et leurs séances écourtées de cette année et de la suivante d'après les calendriers qu'elles publient, et la fréquence des hausses du S&P 500 à la séance d'avant et à celle d'après chaque fermeture de New York depuis 1950, face à une séance quelconque."
+    title: "Jours fériés de la Bourse %{years}"
+    title_unknown: "Jours fériés de la Bourse"
+    intro: "Les jours où les Bourses de Paris et de New York sont fermées ou ferment plus tôt, d'après les calendriers qu'elles publient. Les heures sont celles de Paris."
+    names:
+      new_year: "Jour de l'An"
+      martin_luther_king: "Martin Luther King Day"
+      presidents: "Presidents' Day"
+      good_friday: "Vendredi saint"
+      easter_monday: "Lundi de Pâques"
+      memorial: "Memorial Day"
+      juneteenth: "Juneteenth"
+      independence: "Fête nationale américaine"
+      labor: "Labor Day"
+      thanksgiving: "Thanksgiving"
+      christmas: "Noël"
+    short_days:
+      day_after_thanksgiving: "Lendemain de Thanksgiving"
+      independence_eve: "Veille de la fête nationale"
+      christmas_eve: "Veille de Noël"
+      new_years_eve: "Saint-Sylvestre"
+    calendar:
+      title: "Jours de fermeture et séances écourtées"
+      caption: "%{city}, %{year}"
+      columns:
+        date: "Date"
+        name: "Jour"
+      closed: "Fermée toute la journée"
+      short: "Ferme à %{clock}"
+      next: "Prochain"
+      unpublished: "Les jours de fermeture de %{city} en %{years} ne sont pas encore publiés."
+      file: "Les jours de fermeture figurent dans le calendrier boursier, à côté des décisions de la Fed et de la BCE\u00a0:"
+    around:
+      title: "Que fait le marché autour de ces jours\u00a0?"
+      answer: "De %{first_year} à %{last_early}, le S&P 500 a monté à la séance précédant une fermeture de New York %{early_rises} fois sur %{early_total} (%{early_share}), contre %{early_any} de l'ensemble des séances. Depuis %{split}, %{late_rises} fois sur %{late_total} (%{late_share}), contre %{late_any}."
+      chance:
+        common: "Depuis %{split}, le hasard donne souvent une avance aussi large\u00a0: des groupes de %{count} séances tirées au sort parmi toutes ont monté aussi souvent dans %{share} des cas."
+        rare: "Depuis %{split}, des groupes de %{count} séances tirées au sort parmi toutes n'ont monté aussi souvent que dans %{share} des cas\u00a0: c'est rare, mais une question sur vingt paraît remarquable par hasard."
+      under_one: "moins de 1 %"
+      middle: "Depuis %{split}, la séance du milieu avant une fermeture a varié de %{change}, contre %{any} pour une séance quelconque. Un écart aussi mince ne justifie ni achat ni vente\u00a0: chaque opération a un coût."
+      label: "Fréquence des hausses du S&P 500 autour de chaque fermeture"
+      columns:
+        holiday: "Fermeture"
+        before: "Séance d'avant"
+        after: "Séance d'après"
+      since: "depuis %{year}"
+      count: "%{rises} sur %{total}"
+      few: "%{count} depuis %{year}, trop peu pour compter"
+      total: "Toutes"
+      any: "Séance quelconque"
+    reading:
+      title: "D'où viennent ces chiffres"
+      method: "La variation du S&P 500 d'une clôture à la suivante, hors dividendes. Le calendrier publié par la Bourse de New York ne couvre que les années à venir\u00a0: les fermetures passées sont donc les jours de semaine sans clôture à la date que donne la règle de chacune."
+      rules: "Le Vendredi saint se déduit de la date de Pâques. Le Martin Luther King Day compte depuis %{mlk}, le Presidents' Day depuis son passage au lundi en %{presidents}, le Juneteenth depuis %{juneteenth}. Les autres fermetures du passé, pour des élections, des obsèques, des tempêtes ou en septembre 2001, sont écartées."
+      new_year: "Le jour de l'An compte moins de cas\u00a0: quand le 1er janvier tombe un samedi, la Bourse reste ouverte le vendredi précédent, dernière séance de l'année."
+      left_out_day: "%{holiday} %{year}"
+      left_out:
+        one: "Écarté parce que la Bourse a aussi fermé le jour voisin\u00a0: %{days}."
+        other: "Écartés parce que la Bourse a aussi fermé le jour voisin\u00a0: %{days}."
+      proof: "Ces décomptes décrivent le passé. Ils ne disent rien de la prochaine séance, et parmi dix fermetures examinées une à une, le hasard suffit à en faire paraître une remarquable. Ce n'est pas une invitation à acheter ou à vendre."

@@ -1,0 +1,27 @@
+<% city = t("exchange_hours.cities.#{calendar.city}") %>
+<% label = t("market_holidays.calendar.caption", city: city, year: calendar.year) %>
+<% coming = page.next_day(calendar.exchange) %>
+<h3 class="mt-6"><%= label %></h3>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= label %>">
+  <table class="period-table period-table-compact market-holidays-calendar">
+    <thead>
+      <tr>
+        <% %w[date name].each do |column| %>
+          <th scope="col"><%= t("market_holidays.calendar.columns.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% calendar.days.each do |day| %>
+        <tr id="<%= calendar.anchor(day) %>" class="<%= "market-holidays-next" if day == coming %>">
+          <th scope="row"><%= l(day.date, format: t("exchange_hours.day")) %></th>
+          <td>
+            <%= market_holiday_name(day) %>
+            <% if day == coming %><span class="badge badge-info"><%= t("market_holidays.calendar.next") %></span><% end %>
+            <span class="period-table-note"><%= market_holiday_hours(day) %></span>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

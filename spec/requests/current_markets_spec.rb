@@ -77,20 +77,21 @@ RSpec.describe "Markets today" do
     end
 
     it "says after a close which day it opens again, past a holiday", :aggregate_failures do
-      expect(hours_at("2026-12-24 13:30")).to eq("New York is closed on Friday, December 25, for Christmas. The next regular session opens on Monday, December 28 at 9:30 AM.")
+      expect(hours_at("2026-12-24 13:30")).to eq("New York is closed on Friday, December 25, for Christmas. The next regular session opens on Monday, December 28 at 9:30 AM. Every closing day")
+      expect(html.at_css("#exchange_hours a")["href"]).to eq("/stock-market-holidays")
       expect(hours_at("2026-12-28 16:30")).to eq("The next regular session in New York opens on Tuesday, December 29 at 9:30 AM.")
     end
 
     it "gives French readers the hours of Paris, then those of New York in their time", :aggregate_failures do
       expect(hours_at("2026-12-24 13:30", "/fr/markets-today"))
         .to eq("La Bourse de Paris est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale ouvre le lundi 28 décembre à 09:00. " \
-               "La Bourse de New York est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale ouvre le lundi 28 décembre à 15:30, heure de Paris.")
+               "La Bourse de New York est fermée le vendredi 25 décembre pour Noël. La prochaine séance normale ouvre le lundi 28 décembre à 15:30, heure de Paris. Tous les jours de fermeture")
       expect(hours_at("2027-03-15 08:00", "/fr/markets-today")).to eq("La prochaine séance normale à New York ouvre le lundi 15 mars à 14:30, heure de Paris.")
       expect(hours_at("2026-12-28 12:00", "/fr/markets-today")).to eq("La prochaine séance normale à Paris ouvre le mardi 29 décembre à 09:00.")
     end
 
     it "says before a short day that it ends early", :aggregate_failures do
-      expect(hours_at("2027-11-25 18:00")).to eq("New York is closed on Thursday, November 25, for Thanksgiving. The next regular session opens on Friday, November 26 at 9:30 AM. It ends early, at 1:00 PM.")
+      expect(hours_at("2027-11-25 18:00")).to eq("New York is closed on Thursday, November 25, for Thanksgiving. The next regular session opens on Friday, November 26 at 9:30 AM. It ends early, at 1:00 PM. Every closing day")
       expect(hours_at("2027-11-26 08:00", "/fr/markets-today")).to eq("La prochaine séance normale à New York ouvre le vendredi 26 novembre à 15:30, heure de Paris. Elle se termine plus tôt, à 19:00.")
       expect(hours_at("2026-12-31 05:00", "/fr/markets-today")).to start_with("La Bourse de Paris ferme plus tôt aujourd'hui, à 14:05.")
     end

@@ -18,6 +18,17 @@ module ExchangeHoursHelper
      (session_time(session, closing, session.closes_at) if session.early_close?)].compact.join(" ")
   end
 
+  # Whether the exchange trades now, then until when, or why not and when it opens again.
+  def exchange_status(session)
+    return if session.nil?
+
+    return session_time(session, session.early_close? ? :open_early : :open, session.closes_at) if session.open?
+
+    shut_today = session.holiday == Time.current.in_time_zone(session.class.zone).to_date
+    [(t("exchange_hours.closed_now", city: t("exchange_hours.cities.#{session.city}")) unless shut_today),
+     exchange_hours(session)].compact.join(" ")
+  end
+
   private
 
   def exchange_holiday(session)

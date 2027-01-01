@@ -1,0 +1,69 @@
+en:
+  market_holidays:
+    nav: "Stock market holidays"
+    link: "Every closing day"
+    seo:
+      title: "Stock Market Holidays %{years}: Is the Market Open Today?"
+      description: "Whether the US stock market is open now, its closing days and early closes of this year and the next, and how often the S&P 500 rose the session before and after each since %{year}."
+    llms_txt:
+      title: "Stock market holidays, and the S&P 500 around them"
+      description: "Whether the New York Stock Exchange is open now, its closing days and early closes of this year and the next from the exchange's published calendar, and how often the S&P 500 rose on the session before and the session after each closing day since 1950, beside any session."
+    title: "Stock Market Holidays %{years}"
+    title_unknown: "Stock Market Holidays"
+    intro: "The days the New York Stock Exchange closes, or closes early, from the calendar it publishes. Hours are New York time."
+    names:
+      new_year: "New Year's Day"
+      martin_luther_king: "Martin Luther King Jr. Day"
+      presidents: "Presidents' Day"
+      good_friday: "Good Friday"
+      easter_monday: "Easter Monday"
+      memorial: "Memorial Day"
+      juneteenth: "Juneteenth"
+      independence: "Independence Day"
+      labor: "Labor Day"
+      thanksgiving: "Thanksgiving"
+      christmas: "Christmas"
+    short_days:
+      day_after_thanksgiving: "Day after Thanksgiving"
+      independence_eve: "Day before Independence Day"
+      christmas_eve: "Christmas Eve"
+      new_years_eve: "New Year's Eve"
+    calendar:
+      title: "Closing days and short days"
+      caption: "%{city}, %{year}"
+      columns:
+        date: "Date"
+        name: "Day"
+      closed: "Closed all day"
+      short: "Closes at %{clock}"
+      next: "Next"
+      unpublished: "The closing days of %{city} in %{years} aren't published yet."
+      file: "The closing days are in the calendar of market dates, beside the Fed and ECB decisions:"
+    around:
+      title: "What does the market do around them?"
+      answer: "From %{first_year} to %{last_early}, the S&P 500 rose on the session before a closing day %{early_rises} times out of %{early_total} (%{early_share}), against %{early_any} of all sessions. Since %{split}, %{late_rises} times out of %{late_total} (%{late_share}), against %{late_any}."
+      chance:
+        common: "Since %{split}, luck alone often gives a lead that large: groups of %{count} sessions drawn at random among all of them rose as often %{share} of the time."
+        rare: "Since %{split}, groups of %{count} sessions drawn at random among all of them rose as often only %{share} of the time: rare, though one question in twenty looks special by luck."
+      under_one: "under 1%"
+      middle: "Since %{split}, the middle session before a closing day moved %{change}, against %{any} for any session. A gap that small is no reason to buy or sell: trading has a cost."
+      label: "How often the S&P 500 rose around each closing day"
+      columns:
+        holiday: "Closing day"
+        before: "Session before"
+        after: "Session after"
+      since: "since %{year}"
+      count: "%{rises} of %{total}"
+      few: "%{count} since %{year}, too few to count"
+      total: "All"
+      any: "Any session"
+    reading:
+      title: "How these figures are found"
+      method: "The change of the S&P 500 from one close to the next, without dividends. The exchange's published calendar covers only the coming years, so the closing days of the past are the weekdays without a close on the date that the rule of each gives."
+      rules: "Good Friday comes from the date of Easter. Martin Luther King Jr. Day counts since %{mlk}, Presidents' Day since it moved to a Monday in %{presidents}, Juneteenth since %{juneteenth}. The exchange's other closings of the past, for elections, funerals, storms or September 2001, are left out."
+      new_year: "New Year's Day has fewer cases: when January 1 is a Saturday, the exchange doesn't close on the Friday before, the last session of the year."
+      left_out_day: "%{holiday} %{year}"
+      left_out:
+        one: "Left out because the exchange also closed the day next to it: %{days}."
+        other: "Left out because the exchange also closed the day next to them: %{days}."
+      proof: "These counts describe the past. They don't say what the next session will do, and among ten closing days looked at one by one, luck alone can make one look special. They are no invitation to trade."

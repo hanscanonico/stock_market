@@ -66,6 +66,7 @@ en:
       quarters: "How often each quarter rises, with its average, its best and its worst."
       half_years: "May to October against November to April, in every year."
       weekdays: "How often each day of the week rises, and its average change."
+      market_holidays: "Whether the US market is open, its closing days, and the S&P 500 the session before and after each since 1950."
       overnight_returns: "What the market gains while it is closed, what it gains while it is open, and what that means for day trading."
       month_turns: "The last session of each month and the first three of the next, against all others."
       famous_patterns: "Nine famous patterns, up to the year each was published and since."
