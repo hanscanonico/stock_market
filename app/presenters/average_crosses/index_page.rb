@@ -28,6 +28,7 @@ module AverageCrosses
 
       def finished = spells.select(&:finished?)
       def deepest = finished.min_by(&:change)
+      def chart = Charts::Columns.new(finished.reverse.index_with { |spell| [spell.change] })
 
       def gap_now(live)
         return Gap.new(size: result.gap, date: as_of, moving: false) unless live.day_in_progress

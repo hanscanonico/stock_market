@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 module AverageCrossesHelper
+  MOST_YEARS_BY_DECADE = 50
+
   def cross_state_text(index)
     t("average_crosses.state.#{index.last_cross.golden ? 'golden' : 'death'}_html",
       cross: l(index.last_cross.date, format: :session))
@@ -28,6 +30,13 @@ module AverageCrossesHelper
     t("average_crosses.after.cases", rises: outcome.rises, total: outcome.total)
   end
 
+  def crosses_chart_words(index)
+    spells = index.chart.values.keys
+    { title: t("average_crosses.chart.title"), label: t("average_crosses.chart.label", name: index.name),
+      rows: spells.map { |spell| [cross_spell_dates(spell), article_percent(spell.change)] },
+      short_names: cross_years(spells.map { |spell| spell.death.date.year }) }
+  end
+
   def cross_year_after_text(outcomes, key: "average_crosses.year_after")
     golden, death, any = outcomes.values_at(:golden, :death, :any).map(&:last)
     return if [golden, death].any? { |outcome| outcome.total.zero? }
@@ -37,6 +46,17 @@ module AverageCrossesHelper
   end
 
   private
+
+  def cross_spell_dates(spell)
+    t("average_crosses.chart.dates", death: l(spell.death.date, format: :session),
+                                     golden: l(spell.golden.date, format: :session))
+  end
+
+  # The crosses come at no fixed pace: only the first of each period has its year under it.
+  def cross_years(years)
+    period = years.last - years.first > MOST_YEARS_BY_DECADE ? 20 : 10
+    [nil, *years].each_cons(2).map { |before, year| year if before.nil? || before / period != year / period }
+  end
 
   # Often under 0.05% on the day of a cross, when "0.0% above" would say nothing.
   def cross_gap_text(gap)
