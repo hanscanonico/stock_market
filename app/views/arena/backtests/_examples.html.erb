@@ -1,6 +1,6 @@
 <%# locals: (form:) %>
 <%= turbo_frame_tag Arena::FormExamples::FRAME, target: "_top", class: "arena-examples", data: {
-      form_preview_target: "frame", action: "turbo:frame-missing->form-preview#clear turbo:fetch-request-error->form-preview#clear"
+      form_preview_target: "frame", action: "turbo:before-frame-render->form-preview#renderStill turbo:frame-missing->form-preview#clear turbo:fetch-request-error->form-preview#clear"
     } do %>
   <h2><%= t("arena.backtests.new.templates") %></h2>
   <div class="choice-card-choices">

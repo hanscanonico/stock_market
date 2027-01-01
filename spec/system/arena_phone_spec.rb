@@ -36,6 +36,13 @@ RSpec.describe "Alpha Arena on a phone", :js do
     end
   end
 
+  # Where the rules stand on the screen, and the height of the examples above them.
+  def rules_and_examples
+    page.evaluate_script(<<~JS)
+      [document.querySelector("#rules").getBoundingClientRect().top, document.querySelector(".arena-examples").offsetHeight]
+    JS
+  end
+
   def record_tests
     [nil, "SPY", "BTC-USD"].product(%w[golden_cross breakout]) do |symbol, key|
       create(:arena_backtest, :example, example_key: key, example_symbol: symbol)
@@ -87,6 +94,18 @@ RSpec.describe "Alpha Arena on a phone", :js do
     expect(page).to have_css("h2#rules", text: "Your rules")
     expect(page).to have_current_path(/#rules\z/, url: true)
     expect(page.evaluate_script("document.querySelector('#rules').getBoundingClientRect().top")).to be_between(61, 120)
+  end
+
+  it "keeps the rules in place while the examples above them change", :aggregate_failures do
+    record_tests
+    emulate_width(390)
+    visit new_arena_backtest_path(template: "golden_cross", anchor: "rules")
+    expect(page).to have_link("See the full result")
+    place, height = rules_and_examples
+
+    first(".arena-rule select").select("Relative Strength Index (RSI)")
+    expect(page).to have_no_link("See the full result")
+    expect(rules_and_examples).to match([be_within(1).of(place), be < height])
   end
 
   # Under 16 pixels, an iPhone zooms in on the field that is tapped.

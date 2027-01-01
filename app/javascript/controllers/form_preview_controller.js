@@ -21,7 +21,21 @@ export default class extends Controller {
   // Asked again at the next change, even back to the same values.
   clear() {
     this.shown = null
-    this.frameTarget.replaceChildren()
+    this.#holdStill(() => this.frameTarget.replaceChildren())
+  }
+
+  renderStill({ detail }) {
+    const { render } = detail
+    detail.render = (...elements) => this.#holdStill(() => render(...elements))
+  }
+
+  // What follows a frame that starts above the screen stays where the visitor reads it.
+  #holdStill(change) {
+    const following = this.frameTarget.nextElementSibling
+    const above = this.frameTarget.getBoundingClientRect().top < 0
+    const before = following?.getBoundingClientRect().top
+    change()
+    if (above && following) window.scrollBy({ top: following.getBoundingClientRect().top - before, behavior: "instant" })
   }
 
   #show() {
