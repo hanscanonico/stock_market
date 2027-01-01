@@ -110,7 +110,7 @@ RSpec.describe "How markets did in a year" do
 
     spans = all("#bonds .asset-table-change span, #yields .asset-table-change span").map { |span| [span.text, span[:class]] }
     expect(spans).to eq([
-      ["▲ +0.1%", "positive"], ["+0.0%", nil], ["0.0%", nil], ["▼ −0.1%", "negative"], ["▼ −0.6%", "negative"],
+      ["▲ +0.1%", "positive"], ["0.0%", nil], ["0.0%", nil], ["▼ −0.1%", "negative"], ["▼ −0.6%", "negative"],
       ["▼ −0.01 pts", nil], ["+0.00 pts", nil], ["▲ +0.85 pts", nil], ["+0.00 pts", nil]
     ])
   end

@@ -1,0 +1,5 @@
+<%# locals: (page:) %>
+<%= section_title t("wars_and_attacks.reading.title", count: page.cases.size) %>
+<% war_reading_notes(page).each do |note| %>
+  <p class="mt-2"><%= note %></p>
+<% end %>

@@ -29,6 +29,15 @@ RSpec.describe MarketEvents::Chance do
     expect(found).not_to be_rare
   end
 
+  context "with a measure of its own" do
+    it "compares that measure of the groups" do
+      share_up = ->(values) { values.count(&:positive?) * 100.0 / values.size }
+      found = described_class.of([1] * 20, [-1, 1] * 50, random: Random.new(1), measure: share_up)
+
+      expect(found).to have_attributes(higher?: true, share: 0.0)
+    end
+  end
+
   describe "the limit of what is called rare" do
     def with_share(share) = described_class.new(1, 0, Array.new(1_000) { |i| i < share * 10 ? 1 : 0 })
 

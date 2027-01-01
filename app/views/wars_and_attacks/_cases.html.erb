@@ -1,0 +1,25 @@
+<%# locals: (page:) %>
+<%= section_title t("wars_and_attacks.cases.title") %>
+<p class="text-muted text-sm mt-1"><%= t("wars_and_attacks.cases.legend") %></p>
+<div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("wars_and_attacks.cases.label") %>">
+  <table class="period-table period-table-compact period-table-wrapping war-cases" id="war_cases">
+    <thead>
+      <tr>
+        <th scope="col"><%= t("wars_and_attacks.cases.event") %></th>
+        <% page.listed_rows.each do |row| %>
+          <th scope="col"><%= war_horizon(row) %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.newest_first.each do |found| %>
+        <tr>
+          <th scope="row"><%= war_name(found.event) %> <span class="period-table-note"><%= war_case_note(found) %></span></th>
+          <% page.listed_changes(found).each do |change| %>
+            <td class="<%= article_change_class(change, precision: 0) %>"><%= article_percent(change, precision: 0) %></td>
+          <% end %>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>

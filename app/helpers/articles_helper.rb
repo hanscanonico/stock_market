@@ -36,8 +36,10 @@ module ArticlesHelper
 
     size = value.abs
     formatted = unit ? grouped_percent(size, precision: precision) : grouped_number(size, precision: precision)
-    sign = if value.negative? && formatted.match?(/[1-9]/) then MINUS
-           elsif signed && value.positive? then "+"
+    return formatted unless formatted.match?(/[1-9]/)
+
+    sign = if value.negative? then MINUS
+           elsif signed then "+"
            end
     "#{sign}#{formatted}"
   end

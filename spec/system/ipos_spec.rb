@@ -24,7 +24,7 @@ RSpec.describe "After an IPO" do
                               "stands at +#{format('%.1f', ((126.0 / 107) - 1) * 100)}% over the same days. Of 2 earlier stocks " \
                               "(only companies still quoted when this site took them in), 1 had done better at that age, and the middle one stood at +85.5%.")
     expect(page).to have_text("Offer price: $135.00, what buyers in the offering paid.")
-    expect(page).to have_css("figure.ipo-chart path.ipo-chart-outer")
+    expect(page).to have_css("figure.ages-chart path.ages-chart-outer")
     expect(page).to have_text("At session 21, 0 earlier stocks stood above the pale band and 0 below it")
     expect(rows(0)).to eq(["1 month 21 sessions | 2 | 50% | +94.5% | 50%"])
     expect(page).to have_text("These are companies still known today, so these figures flatter.")
