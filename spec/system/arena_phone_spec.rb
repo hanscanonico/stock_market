@@ -53,7 +53,7 @@ RSpec.describe "Alpha Arena on a phone", :js do
     paths = [arena_examples_path, arena_example_path("golden-cross"), arena_asset_strategies_path("spy"), arena_stop_loss_path]
 
     expect(columns_by_width(paths)).to eq([[[[4], [4]], [[4], [4]], [[3], [3]], [[6], [2]]],
-                                           [[[7], [4]], [[4], [5]], [[6], [3]], [[7], [2]]]])
+                                           [[[8], [4]], [[4], [5]], [[6], [3]], [[7], [2]]]])
   end
 
   it "names each line of a chart at its end, on an axis in thousands", :aggregate_failures do
