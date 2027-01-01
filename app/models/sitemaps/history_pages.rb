@@ -28,6 +28,7 @@ module Sitemaps
       "/do-patterns-last" => [FamousPatterns::IndexPage, "daily"],
       "/next-year-returns" => [NextYears::IndexPage, "daily"],
       "/wall-street-forecasts" => [WallStreetForecasts::IndexPage, "daily"],
+      "/stock-picks-race" => [StockPicksRaces::ShowPage, "daily"],
       "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
       "/january-effect" => [JanuaryEffects::IndexPage, "daily"],
       "/triple-witching-days" => [WitchingDays::IndexPage, "daily"],
@@ -51,7 +52,8 @@ module Sitemaps
                         asset_groups("/etfs", EtfGroup, newest_bar_dates),
                         currency_years(newest_bar_dates),
                         of_assets("best-and-worst-days", RecordDays.all, newest_bar_dates),
-                        of_assets("drawdowns", Drawdowns::ShowPage.stocks, newest_bar_dates))
+                        of_assets("drawdowns", Drawdowns::ShowPage.stocks, newest_bar_dates),
+                        other_races)
       end
 
       private
@@ -59,6 +61,13 @@ module Sitemaps
       def histories
         BY_PATH.transform_values do |(page, changefreq)|
           { priority: "0.8", changefreq: changefreq, lastmod: page.build.last_date }
+        end
+      end
+
+      def other_races
+        (StockPicksRaces.years - [StockPicksRaces.current_year]).to_h do |year|
+          ["/stock-picks-race/#{year}", { priority: "0.7", changefreq: "daily",
+                                          lastmod: StockPicksRaces::ShowPage.build(year: year).last_date }]
         end
       end
 

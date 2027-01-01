@@ -4,7 +4,7 @@ class MarketStatisticsPrewarmJob < ApplicationJob
   queue_as :maintenance
 
   # But for the sectors, at their live prices, the pictures take seconds to work out after a sync, then are cached.
-  # So are the home page's answers, the ready pairs and the year's numbers, whose first visitor would wait for them.
+  # So are the home page's answers, the ready pairs, the year's numbers and the stock picks races, lest a visitor wait.
   def perform
     # Each language draws the index of its own market.
     I18n.available_locales.each { |locale| I18n.with_locale(locale) { prepare } }
@@ -12,6 +12,7 @@ class MarketStatisticsPrewarmJob < ApplicationJob
     ThenAndNow::ReadyPair::ALL.each { |ready| ThenAndNow::ShowPage.new(ready: ready).prepare }
     Ipos::AgesService.call
     prepare_year_numbers
+    StockPicksRaces.years.each { |year| StockPicksRaces::ShowPage.build(year: year).lines }
   end
 
   private

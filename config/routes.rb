@@ -210,6 +210,9 @@ Rails.application.routes.draw do
     resources :famous_patterns, path: "do-patterns-last", only: :index
     resources :next_years, path: "next-year-returns", only: :index
     resources :wall_street_forecasts, path: "wall-street-forecasts", only: :index
+    get "stock-picks-race", to: "stock_picks_races#index", as: :stock_picks_race
+    get "stock-picks-race/:year", to: "stock_picks_races#show", as: :stock_picks_race_year,
+                                  constraints: { year: /\d{4}/ }
     resources :january_barometers, path: "january-barometer", only: :index
     resources :january_effects, path: "january-effect", only: :index
     resources :witching_days, path: "triple-witching-days", only: :index

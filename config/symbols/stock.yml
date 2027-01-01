@@ -2,6 +2,11 @@
 A:
   name: Agilent Technologies Inc.
   currency: USD
+AA:
+  name: Alcoa Corporation
+  in_text: Alcoa
+  currency: USD
+  arena: by_name
 AAL:
   name: American Airlines Group Inc.
   currency: USD
@@ -16,6 +21,10 @@ AAPL:
   name: Apple Inc.
   in_text: Apple
   currency: USD
+AB:
+  name: AllianceBernstein Holding L.P.
+  currency: USD
+  arena: by_name
 ABBV:
   name: AbbVie Inc.
   currency: USD
@@ -496,6 +505,10 @@ CHWY:
 CI:
   name: Cigna Corporation
   currency: USD
+CICHY:
+  name: China Construction Bank Corporation ADR
+  currency: USD
+  arena: by_name
 CIEN:
   name: Ciena Corporation
   currency: USD
@@ -606,6 +619,10 @@ CPRT:
 CPT:
   name: Camden Property Trust
   currency: USD
+CRBG:
+  name: Corebridge Financial Inc.
+  currency: USD
+  arena: by_name
 CRCL:
   name: Circle Internet Group Inc.
   currency: USD
@@ -973,6 +990,10 @@ FOX:
 FOXA:
   name: Fox Corporation Class A
   currency: USD
+FPS:
+  name: Forgent Power Solutions Inc.
+  currency: USD
+  arena: by_name
 FR.PA:
   name: Valeo
   currency: EUR
@@ -1133,6 +1154,10 @@ HIMS:
   arena: by_name
 HL:
   name: Hecla Mining Company
+  currency: USD
+  arena: by_name
+HLI:
+  name: Houlihan Lokey Inc.
   currency: USD
   arena: by_name
 HLN:
@@ -2405,6 +2430,11 @@ UBS:
 UDR:
   name: UDR Inc.
   currency: USD
+UHAL:
+  name: U-Haul Holding Company
+  in_text: U-Haul
+  currency: USD
+  arena: by_name
 UHS:
   name: Universal Health Services Inc.
   currency: USD
