@@ -41,6 +41,7 @@ module LlmsTxt
       "/alpha-arena/indicator-settings" => "arena.indicator_settings.llms_txt",
       "/ai-assistants" => "ai_assistants.seo",
       "/letter-to-yourself" => "letters.seo",
+      "/stock-picking-contest" => "contests.seo",
       "/pricing" => "seo.pricing",
       "/articles" => "articles.index"
     }.freeze

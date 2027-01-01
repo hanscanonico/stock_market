@@ -16,6 +16,9 @@ class UnsubscriptionsController < ApplicationController
 
   private
 
+  # Whatever the address it was reached at.
+  def private_link? = true
+
   def require_email
     @email = recurring_email or raise ActiveRecord::RecordNotFound
   end

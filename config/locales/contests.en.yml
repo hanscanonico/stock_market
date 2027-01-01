@@ -1,0 +1,191 @@
+en:
+  date:
+    formats:
+      contest_day: "%A, %B %-d, %Y"
+  time:
+    formats:
+      contest_time: "%-I:%M %p"
+  activerecord:
+    attributes:
+      contest:
+        name: "Name of the contest"
+        starts_on: "First day"
+      contest_player:
+        nickname: "Your nickname"
+        asset_ids: "Your picks"
+    errors:
+      models:
+        contest:
+          attributes:
+            name:
+              link: "can't hold a link"
+            starts_on:
+              inclusion: "must be one of the sessions on offer"
+        contest_player:
+          attributes:
+            nickname:
+              link: "can't hold a link"
+              taken: "is taken in this contest"
+            asset_ids:
+              count: "must be %{count} different US stocks or funds"
+              inclusion: "must be US stocks or funds priced here"
+            base:
+              locked: "Picks closed when New York opened on %{date}."
+              full: "This contest already has its %{count} players."
+  seo:
+    share_cards:
+      contest: "A stock-picking contest between friends: five picks each, beside the S&P 500, a monkey and Claude."
+  contests:
+    nav: "A stock-picking contest with friends"
+    with_friends: "Play with friends"
+    seo:
+      title: "A Stock-Picking Contest With Friends, From One Link"
+      description: "Start a stock-picking contest and send one link: each friend picks five US stocks, with no account. A ranking to the end, beside the S&P 500, a monkey and Claude. Free."
+    lengths:
+      month: "One month"
+      three_months: "Three months"
+      year: "One year"
+    lines:
+      sp500: "S&P 500"
+      monkey: "The monkey"
+      claude: "%{model}"
+    dates: "%{length}, from the close of %{first} to the close of %{last}."
+    lock_time: "%{day}, at %{new_york} New York time (%{paris} in Paris)"
+    new:
+      too_quick: "It arrived sooner than a person's form usually does, so nothing has started yet. Send it again."
+      title: "A stock-picking contest with friends"
+      intro: "Give it a name and send one link to your friends, family or colleagues. Each picks five US stocks or funds with a nickname, no account needed. The picks stay hidden until the first day, then everyone is ranked to the end, beside the S&P 500, a monkey and Claude."
+      name_placeholder: "Sunday lunch"
+      name_hint: "Up to %{count} characters, shown to the players. No link."
+      length: "How long"
+      starts_on_hint: "Picks close when New York opens that day, at 9:30 am there."
+      submit: "Start the contest"
+      start_own: "Start a contest of your own"
+    rules:
+      title: "The rules"
+      picks: "Each player picks five US stocks or funds and a nickname: no account, no email."
+      lock: "Picks close when New York opens on the first day, so that nobody picks with that day's news in hand. Until then, each player can change theirs through their own link."
+      equal: "Each line is bought in equal parts at the first day's close, dividends included and with no fees, then held to the last day's close."
+      hidden: "Nobody sees the others' picks before the start, not even the organiser."
+      nickname: "Up to %{most} players. The organiser can rename or remove a player, and a player can leave."
+      prize: "No prize, no entry fee. Figures from past closes are information, not investment advice."
+      claude: "%{model} plays with the US stocks and funds that its one-month agent in the Alpha Arena held at the last close before the first day, decided before anyone's picks closed, in equal parts however many there are. It leaves out anything else, and without any of them it sits the contest out."
+      late: "A share that stops trading counts at its last close; one whose close comes late, at the one before."
+      takeover: "A company bought for cash counts at the deal's price from the day it closes. A split changes nothing, and a share that changes its symbol stays in."
+    house:
+      title: "Three lines always play"
+      sp500: "The S&P 500, through SPY, the fund that follows it, with its dividends like the picks."
+      monkey: "A monkey: five US stocks drawn at random among those that traded on the first day, always the same five for the same contest."
+      claude_html: "%{model}, with what its %{agent} held at the last close before the first day, then left alone like everyone else's."
+      agent: "one-month agent in the Alpha Arena"
+      waiting:
+        monkey: "The monkey draws its five the morning after the first day's close."
+        claude: "%{model} takes its place the morning after the first day's close, once the Alpha Arena has run."
+      sitting_out:
+        monkey: "The monkey found too few stocks to draw from on the first day, so it sits this one out."
+        claude: "%{model}'s one-month agent held no US stock or fund at the last close before the first day, so it sits this one out."
+    luck:
+      title: "Somebody has to win"
+      intro: "Over a year, five US stocks drawn at random beat the S&P 500 in %{alone} of the periods since %{since}. With eight players drawing, at least one beats it in %{eight} of them. Somebody will be ahead of the index: luck is enough for that."
+      how: "Worked out from the month-end closes of the US stocks this site follows, dividends included, against SPY, over every month, three months and year starting at a month's end since December 2015. Companies that have disappeared since are missing, which flatters the draws a little."
+      alone: "Had you drawn five stocks at random, you would have beaten the S&P 500 over %{length} in %{share} of the periods since %{since}: one result says little about skill."
+      someone: "Somebody had to be ahead of the S&P 500: with %{count} players each drawing five stocks at random, at least one would have beaten it over %{length} in %{share} of the periods since %{since}."
+      nobody: "Nobody is ahead of the S&P 500. With %{count} players each drawing five stocks at random, that would have happened over %{length} in %{share} of the periods since %{since}."
+      almost_all: "nearly all"
+      lengths:
+        month: "a month"
+        three_months: "three months"
+        year: "a year"
+    private:
+      title: "Who sees what"
+      links: "Whoever has the contest's link sees it, and nobody else. Each player also gets a link of their own, to change their picks or leave, and the organiser one to manage the contest: those two are for keeping."
+      search: "Contest pages are kept out of search engines and out of our analytics."
+      deleted: "Everything is deleted %{days} days after the last day."
+      policy_html: "Our %{policy} says what we keep and for how long."
+      policy: "privacy policy"
+    board:
+      seo_title: "A stock-picking contest with friends"
+      eyebrow: "Stock-picking contest"
+      hidden_until: "Picks stay hidden until New York opens, %{time}. They are locked then, and everyone sees everyone's."
+      players: "Players (%{count})"
+      nobody_yet: "Nobody has joined yet."
+      lineup: "Everyone's picks"
+      nobody_played: "Nobody joined before New York opened on %{date}, so there is no ranking to follow."
+      again: "Play again"
+      again_hint: "A new contest with the same name and length, from the next session, under new links."
+      started: "Picks closed when New York opened on %{date}. The ranking starts from that day's close, the morning after."
+      private: "Only those with the link see this page. Everything is deleted %{days} days after the last day."
+    join:
+      title: "Join"
+      nickname_hint: "Up to %{count} characters, shown to the others. No link."
+      picks: "Your five stocks or funds"
+      picks_hint: "%{count} US stocks or funds: type a name or a symbol."
+      submit: "Join with these five"
+      pick_for_me: "Pick for me"
+      no_account: "No account and no email: you get a link of your own, to change your picks until the start."
+      full: "This contest has its %{count} players: nobody else can join."
+    ranking:
+      title: "The ranking"
+      final: "The final ranking"
+      as_of: "At the close of %{date}, dividends included."
+      place: "Place"
+      player: "Player"
+      change: "Change"
+      change_note: "since the first day's close"
+      paid: "bought for cash: counted at the deal's price"
+      stopped: "no longer traded: counted at its last close, %{date}"
+      late: "counted at its close of %{date}, the newest we have"
+      no_price: "no price yet"
+      waiting: "waiting for a price"
+      chart: "Day by day"
+      chart_hint: "The %{count} best players and the three lines that always play are drawn. Choose a name in the legend to draw a line or hide it."
+      chart_label: "Each line's change since the first day's close, in %"
+    player:
+      changed: "Your picks are saved."
+      left: "You have left the contest."
+      keep_link: "This link is yours: whoever has it can change your picks or take you out. Keep it to yourself, and keep it: without it, only the organiser can remove you so that you join again."
+      own_link: "Your own link"
+      as: "You play as %{nickname}"
+      change_until: "You can change your nickname and your picks until New York opens, %{time}."
+      save: "Save"
+      see_ranking: "See the ranking"
+      see_players: "See who has joined"
+      leave_title: "Leave the contest"
+      leave_text: "Your nickname and your picks are deleted at once."
+      leave: "Leave this contest"
+      leave_confirm: "This can't be undone."
+      leave_for_good: "Leave for good"
+    organiser:
+      renamed: "The name is changed."
+      deleted: "The contest is deleted."
+      new_link: "Here is your new link: the one before opens nothing any more."
+      new_join_link: "Here is a new link to join: the one before takes nobody any more. Players open the ranking with their own link."
+      new_join_link_button: "Make a new link to join"
+      new_join_link_confirm: "The link to join you sent stops working: send the new one to whoever hasn't joined yet. Those who joined open the ranking with their own link."
+      player_renamed: "The nickname is changed."
+      removed: "The player is removed."
+      send_title: "Send this link to your friends"
+      send_text: "They join with it until New York opens, %{time}. After that, it shows the ranking."
+      join_link: "Link to join"
+      open_join: "Open it to join yourself"
+      keep_title: "Keep this one for yourself"
+      keep_text: "It opens this page, where you can rename the contest, rename or remove a player, or delete it all. Whoever has it can do the same."
+      organiser_link: "Your organiser's link"
+      new_link_button: "Make a new organiser's link"
+      new_link_confirm: "The link you have now stops working. Use this if it went to the wrong people."
+      nickname_of: "Nickname of %{nickname}"
+      rename: "Rename"
+      remove: "Remove"
+      remove_label: "Remove %{nickname}"
+      remove_confirm: "Their nickname and picks are deleted at once. Before the start, they can join again."
+      name_title: "The contest's name"
+      delete_title: "Delete the contest"
+      delete_text: "The contest, its players and their picks are deleted at once, and its links open nothing any more."
+      delete: "Delete the contest"
+      delete_confirm: "This can't be undone."
+      delete_for_good: "Delete for good"
+      copy: "Copy or send"
+      copy_own: "Copy your link"
+    gone:
+      title: "This link opens nothing"
+      text: "Its contest may have been deleted by its organiser, or have ended more than %{days} days ago. A link to join replaced by its organiser opens nothing either: players open the ranking with their own link. A link cut short by a message also opens nothing: ask for it again."

@@ -15,6 +15,12 @@ module AnalyticsConsent
 
   private
 
+  # For an event raised by a visitor without an account.
+  def analytics_accepted? = cookies[COOKIE] == ACCEPTED
+
+  # For an event counted as nobody's, whoever raised it.
+  def analytics_consented? = current_user ? current_user.analytics_consented_at? : analytics_accepted?
+
   def mirror_signed_in_user_analytics_consent
     return unless user_signed_in?
 

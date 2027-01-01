@@ -27,6 +27,9 @@ class MyLettersController < ApplicationController
 
   private
 
+  # Whatever the address it was reached at.
+  def private_link? = true
+
   # The same page for a made-up token: it says nothing of whether a letter exists.
   def require_letter = letter || render(:expired, status: :not_found, formats: :html)
 

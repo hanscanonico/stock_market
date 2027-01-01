@@ -1,0 +1,7 @@
+<h2 class="mt-6"><%= t("contests.rules.title") %></h2>
+<ul class="mt-2">
+  <% %w[equal lock claude late takeover prize].each do |rule| %>
+    <li><%= t("contests.rules.#{rule}", most: Contest::MAX_PLAYERS, model: Arena::StrategyRegistry.label_for(Contests::Lineup::CLAUDE)) %></li>
+  <% end %>
+</ul>
+<p class="text-muted text-sm mt-4"><%= t("contests.board.private", days: Contest::KEPT_AFTER_END.in_days.to_i) %> <%= link_to t("contests.new.start_own"), new_contest_path %></p>

@@ -1,0 +1,11 @@
+<%# locals: (page:) %>
+<h2 class="mt-6"><%= t("contests.board.lineup") %></h2>
+<dl class="race-lineup">
+  <% page.lines.each do |line| %>
+    <div>
+      <dt><%= line.name %></dt>
+      <dd class="text-muted"><%= safe_join(line.asset_ids.map { |id| contest_asset_name(page.assets[id]) }, ", ") %></dd>
+    </div>
+  <% end %>
+</dl>
+<%= render "contests/house_notes", page: page %>

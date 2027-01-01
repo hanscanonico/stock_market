@@ -1,0 +1,59 @@
+<% set_seo(title: t("contests.board.seo_title"), description: t("contests.seo.description"), noindex: true, share_card: "contest") %>
+<div class="container container-narrow mt-6">
+  <%= render "contests/head", page: @page %>
+
+  <h2 class="mt-6"><%= t("contests.organiser.send_title") %></h2>
+  <p class="mt-2"><%= t("contests.organiser.send_text", time: contest_lock_time(@contest)) %></p>
+  <%= render "contests/link", url: contest_board_url(token: @contest.join_token), id: "contest_join_link", label: t("contests.organiser.join_link"), button: t("contests.organiser.copy") %>
+  <p class="mt-2"><%= link_to t("contests.organiser.open_join"), contest_board_path(token: @contest.join_token) %></p>
+  <details class="contest-confirm mt-2">
+    <summary><%= t("contests.organiser.new_join_link_button") %></summary>
+    <p class="mt-2"><%= t("contests.organiser.new_join_link_confirm") %></p>
+    <%= button_to t("contests.organiser.new_join_link_button"), new_join_link_contest_organiser_path(token: params[:token]), class: "btn btn-outline btn-sm", form_class: "mt-2" %>
+  </details>
+
+  <h2 class="mt-6"><%= t("contests.organiser.keep_title") %></h2>
+  <p class="mt-2"><%= t("contests.organiser.keep_text") %></p>
+  <%= render "contests/link", url: contest_organiser_url(token: params[:token]), id: "contest_organiser_link", label: t("contests.organiser.organiser_link"), button: t("contests.organiser.copy_own") %>
+  <details class="contest-confirm mt-2">
+    <summary><%= t("contests.organiser.new_link_button") %></summary>
+    <p class="mt-2"><%= t("contests.organiser.new_link_confirm") %></p>
+    <%= button_to t("contests.organiser.new_link_button"), new_link_contest_organiser_path(token: params[:token]), class: "btn btn-outline btn-sm", form_class: "mt-2" %>
+  </details>
+
+  <h2 class="mt-6"><%= t("contests.board.players", count: @page.player_count) %></h2>
+  <% if @page.players.none? %>
+    <p class="mt-2"><%= t("contests.board.nobody_yet") %></p>
+  <% end %>
+  <ul class="contest-organised mt-2">
+    <% @page.players.each do |player| %>
+      <li>
+        <%= form_with_errors(model: player, url: contest_organiser_player_path(player, token: params[:token]), method: :patch, class: "contest-rename") do |f| %>
+          <%= f.label :nickname, t("contests.organiser.nickname_of", nickname: player.nickname_was), class: "visually-hidden", for: "contest_player_#{player.id}_nickname" %>
+          <%= f.text_field :nickname, required: true, maxlength: ContestPlayer::NICKNAME_LENGTH, class: "form-input", id: "contest_player_#{player.id}_nickname" %>
+          <%= f.submit t("contests.organiser.rename"), class: "btn btn-outline btn-sm" %>
+        <% end %>
+        <details class="contest-confirm">
+          <summary><%= t("contests.organiser.remove_label", nickname: player.nickname_was) %></summary>
+          <p class="mt-2"><%= t("contests.organiser.remove_confirm") %></p>
+          <%= button_to t("contests.organiser.remove"), contest_organiser_player_path(player, token: params[:token]), method: :delete, class: "btn btn-outline btn-sm btn-danger", form_class: "mt-2" %>
+        </details>
+      </li>
+    <% end %>
+  </ul>
+
+  <h2 class="mt-6"><%= t("contests.organiser.name_title") %></h2>
+  <%= form_with_errors(model: @contest, url: contest_organiser_path(token: params[:token]), method: :patch, class: "contest-rename mt-2") do |f| %>
+    <%= f.label :name, class: "visually-hidden" %>
+    <%= f.text_field :name, required: true, maxlength: Contest::NAME_LENGTH, class: "form-input" %>
+    <%= f.submit t("contests.organiser.rename"), class: "btn btn-outline btn-sm" %>
+  <% end %>
+
+  <h2 class="mt-6"><%= t("contests.organiser.delete_title") %></h2>
+  <p class="mt-2"><%= t("contests.organiser.delete_text") %></p>
+  <details class="contest-confirm mt-2">
+    <summary><%= t("contests.organiser.delete") %></summary>
+    <p class="mt-2"><%= t("contests.organiser.delete_confirm") %></p>
+    <%= button_to t("contests.organiser.delete_for_good"), contest_organiser_path(token: params[:token]), method: :delete, class: "btn btn-outline btn-danger", form_class: "mt-2" %>
+  </details>
+</div>

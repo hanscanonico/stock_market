@@ -1,0 +1,6 @@
+<%# locals: (url:, id:, label:, button:) %>
+<div class="contest-link mt-2">
+  <%= label_tag id, label, class: "visually-hidden" %>
+  <%= text_field_tag id, url, readonly: true, class: "form-input" %>
+  <%= render "shared/share_button", url: url, label: button, look: "btn-primary" %>
+</div>

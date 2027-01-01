@@ -8,8 +8,6 @@ module Assistants
     MOST_REDIRECT_URIS = 10
     LONGEST_REDIRECT_URI = 500
     LONGEST_NAME = 60
-    # Control characters, line breaks and changes of writing direction, which could disguise a name.
-    UNDISPLAYABLE = /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/
 
     Result = Data.define(:assistant, :reason)
 
@@ -36,7 +34,7 @@ module Assistants
     end
 
     def displayed_name
-      name = @name.is_a?(String) ? @name.scrub("").gsub(UNDISPLAYABLE, " ").squish.first(LONGEST_NAME) : ""
+      name = @name.is_a?(String) ? PlainName.clean(@name).first(LONGEST_NAME) : ""
       name.presence || URI(@redirect_uris.first).host.presence || "?"
     rescue URI::InvalidURIError
       "?"

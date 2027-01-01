@@ -2,7 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { announce } from "announce"
 
 export default class extends Controller {
-  static values = { copied: String, text: String }
+  static values = { copied: String, text: String, url: String }
 
   // Turbo can bring back a copy of the page made while the button said "Copied!".
   connect() {
@@ -11,7 +11,7 @@ export default class extends Controller {
 
   // A phone has its own menu, with the apps that its owner sends links through.
   async share() {
-    const url = window.location.href
+    const url = this.urlValue || window.location.href
     if (navigator.share && matchMedia("(pointer: coarse)").matches) {
       try {
         return await navigator.share({ title: document.title, url })

@@ -56,6 +56,10 @@ module Maintenance
       "held_letters" => Policy.new(period: Letter::HELD_LIFE, expired: ->(cutoff) { Letter.where(held_at: ...cutoff) }),
       "letter_mailboxes" => Policy.new(period: LetterMailbox::MEMORY, expired: lambda { |cutoff|
         LetterMailbox.where(created_at: ...cutoff)
+      }),
+      # Their players go with them, through the foreign key.
+      "contests" => Policy.new(period: Contest::KEPT_AFTER_END, expired: lambda { |cutoff|
+        Contest.where(ends_on: ...cutoff.to_date)
       })
     }.freeze
 

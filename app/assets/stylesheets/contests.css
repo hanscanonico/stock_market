@@ -1,0 +1,83 @@
+/* The sentence about luck is read at the size of the ranking beside it. */
+.contest-luck {
+  color: var(--ink);
+  font-size: var(--font-size-base);
+}
+
+.contest-ranking { font-size: var(--font-size-base); }
+.contest-ranking .contest-line { text-align: left; }
+.contest-ranking .contest-house { background: var(--paper); }
+
+/* Outside the name, so that a long one breaks beside the triangle rather than under it. */
+.contest-ranking summary {
+  margin-left: var(--space-3);
+  list-style-position: outside;
+}
+
+.contest-name,
+.contest-ranking summary,
+.contest-players li,
+.race-lineup dt {
+  overflow-wrap: anywhere;
+}
+
+.contest-lock {
+  margin-top: var(--space-4);
+  color: var(--ink);
+  font-size: var(--font-size-lg);
+}
+
+@media (max-width: 48em) {
+  .contest-lock { font-size: var(--font-size-base); }
+}
+
+.contest-lengths {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.contest-players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.contest-players li {
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width-1) solid var(--line-strong);
+  border-radius: var(--radius-xs);
+}
+
+.contest-link,
+.contest-rename {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.contest-link .form-input,
+.contest-rename .form-input {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.contest-organised {
+  padding: 0;
+  list-style: none;
+}
+
+.contest-organised > li {
+  padding: var(--space-3) 0;
+  border-bottom: var(--border-width-1) solid var(--line);
+}
+
+.contest-confirm summary {
+  cursor: pointer;
+  color: var(--ink-secondary);
+}
+
+.contest-organised .contest-confirm { margin-top: var(--space-2); }

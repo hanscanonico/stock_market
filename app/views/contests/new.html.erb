@@ -1,0 +1,75 @@
+<% set_seo(title: t("contests.seo.title"), description: t("contests.seo.description"), canonical: new_contest_url, share_card: "contest") %>
+
+<div class="container container-narrow mt-6">
+  <h1><%= t("contests.new.title") %></h1>
+  <p class="page-lead"><%= t("contests.new.intro") %></p>
+
+  <%= form_with_errors(model: @page.contest, url: contests_path, data: { turbo: false }) do |f| %>
+    <%= hidden_field_tag SignupBotTrap::STAMP_PARAM, SignupBotTrap.stamp %>
+    <div class="auth-honeypot" aria-hidden="true">
+      <%= label_tag SignupBotTrap::HONEYPOT_PARAM, "Website" %>
+      <%= text_field_tag SignupBotTrap::HONEYPOT_PARAM, nil, tabindex: -1, autocomplete: "off" %>
+    </div>
+
+    <div class="form-group">
+      <%= f.label :name, class: "form-label" %>
+      <%= f.text_field :name, required: true, maxlength: Contest::NAME_LENGTH, autocomplete: "off", class: "form-input",
+                              placeholder: t("contests.new.name_placeholder"), aria: { describedby: "contest_name_hint" } %>
+      <p class="form-hint" id="contest_name_hint"><%= t("contests.new.name_hint", count: Contest::NAME_LENGTH) %></p>
+    </div>
+
+    <fieldset class="form-group">
+      <legend class="form-label"><%= t("contests.new.length") %></legend>
+      <div class="contest-lengths">
+        <% Contest::LENGTHS.each_key do |length| %>
+          <div class="form-group-radio">
+            <%= radio_button_tag "contest[length]", length, length == @page.chosen_length, id: "contest_length_#{length}", class: "form-radio" %>
+            <%= label_tag "contest_length_#{length}", t("contests.lengths.#{length}"), class: "form-radio-label" %>
+          </div>
+        <% end %>
+      </div>
+    </fieldset>
+
+    <div class="form-group">
+      <%= f.label :starts_on, class: "form-label" %>
+      <%= f.select :starts_on, contest_first_day_options(@page), {}, class: "form-select", aria: { describedby: "contest_starts_on_hint" } %>
+      <p class="form-hint" id="contest_starts_on_hint"><%= t("contests.new.starts_on_hint") %></p>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit t("contests.new.submit"), class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <h2 class="mt-6"><%= t("contests.rules.title") %></h2>
+  <ul class="mt-2">
+    <% %w[picks lock equal hidden nickname prize].each do |rule| %>
+      <li><%= t("contests.rules.#{rule}", most: Contest::MAX_PLAYERS) %></li>
+    <% end %>
+  </ul>
+
+  <h2 class="mt-6"><%= t("contests.house.title") %></h2>
+  <ul class="mt-2">
+    <li><%= t("contests.house.sp500") %></li>
+    <li><%= t("contests.house.monkey") %></li>
+    <li><%= t("contests.house.claude_html", model: Arena::StrategyRegistry.label_for(Contests::Lineup::CLAUDE), agent: link_to(t("contests.house.agent"), alpha_arena_agent_path("claude-opus-month"))) %></li>
+  </ul>
+
+  <h2 class="mt-6"><%= t("contests.luck.title") %></h2>
+  <p class="contest-luck"><%= t("contests.luck.intro", alone: whole_percent(@page.alone), eight: whole_percent(@page.one_of_eight), since: @page.luck_since) %></p>
+  <p class="text-muted text-sm mt-2"><%= t("contests.luck.how") %></p>
+
+  <h2 class="mt-6"><%= t("contests.private.title") %></h2>
+  <ul class="mt-2">
+    <% %w[links search deleted].each do |point| %>
+      <li><%= t("contests.private.#{point}", days: Contest::KEPT_AFTER_END.in_days.to_i) %></li>
+    <% end %>
+  </ul>
+  <p class="mt-2"><%= t("contests.private.policy_html", policy: link_to(t("contests.private.policy"), privacy_path)) %></p>
+
+  <%= render layout: "shared/see_also" do %>
+    <li><%= link_to t("stock_picks_races.nav"), stock_picks_race_path %></li>
+    <li><%= link_to t("arena.skill_or_luck.headline"), arena_skill_or_luck_path %></li>
+    <li><%= link_to t("arena.claude.nav"), arena_claude_path %></li>
+  <% end %>
+</div>

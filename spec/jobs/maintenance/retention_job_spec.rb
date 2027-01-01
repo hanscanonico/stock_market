@@ -245,6 +245,19 @@ RSpec.describe Maintenance::RetentionJob do
     end
   end
 
+  describe "contests" do
+    it "deletes a contest and its players 90 days after its last day" do
+      kept = create(:contest, starts_on: 120.days.ago.to_date, ends_on: 90.days.ago.to_date)
+      expired = create(:contest, starts_on: 121.days.ago.to_date, ends_on: 91.days.ago.to_date)
+      create(:contest_player, contest: expired, asset_ids: Array.new(5) { create(:stock).id })
+
+      described_class.perform_now
+
+      expect(Contest.all).to eq([kept])
+      expect(ContestPlayer.count).to eq(0)
+    end
+  end
+
   describe "assistants connected by signing in" do
     let(:assistant) { Assistants::RegistrationService.call(name: "Helper", redirect_uris: ["https://a.example/"]).assistant }
 
@@ -292,7 +305,7 @@ RSpec.describe Maintenance::RetentionJob do
         "Retention sweep deleted stripe_events=0 outbox_events=2 asset_sync_attempts=3 " \
         "asset_sync_runs=1 screener_usages=1 assistant_usages=1 oauth_access_grants=0 oauth_access_tokens=0 " \
         "unconfirmed_cross_emails=0 cross_emails=0 cross_email_mailboxes=0 oauth_applications=0 unconfirmed_letters=0 " \
-        "held_letters=0 letter_mailboxes=0 unconfirmed_users=0"
+        "held_letters=0 letter_mailboxes=0 contests=0 unconfirmed_users=0"
       )
     end
   end

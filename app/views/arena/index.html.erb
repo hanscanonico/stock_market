@@ -24,6 +24,7 @@
       <% if @leaderboard.can_create_agent? %>
         <%= link_to t("arena.cta.button"), new_arena_agent_path, class: "btn btn-outline btn-sm" %>
       <% end %>
+      <%= link_to t("contests.with_friends"), new_contest_path, class: "btn btn-outline btn-sm" %>
       <%= link_to t("arena.cta.try"), new_arena_backtest_path, class: "btn btn-primary btn-sm" %>
     </div>
   </div>

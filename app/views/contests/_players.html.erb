@@ -1,0 +1,9 @@
+<%# locals: (page:) %>
+<h2 class="mt-6"><%= t("contests.board.players", count: page.player_count) %></h2>
+<% if page.players.any? %>
+  <ul class="contest-players mt-2">
+    <% page.players.each do |player| %><li><%= player.nickname %></li><% end %>
+  </ul>
+<% else %>
+  <p class="mt-2"><%= t("contests.board.nobody_yet") %></p>
+<% end %>

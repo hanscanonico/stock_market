@@ -21,7 +21,7 @@ module LocaleHelper
 
   # On the page a visitor arrives on only: after it, they have seen the link and chose to read on.
   def language_bar?
-    return false if user_signed_in? || controller.url_from(request.referer)
+    return false if user_signed_in? || private_link? || controller.url_from(request.referer)
 
     visit_locale.to_s == alternate_locale.to_s
   end
