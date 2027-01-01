@@ -38,6 +38,24 @@ RSpec.describe StockPicksRacesHelper do
     expect(source(of_two: ["GOOGL"])).to end_with("It names two share classes of one company: we follow GOOGL.")
   end
 
+  describe "#race_results_text" do
+    def text(sessions, locale)
+      page = instance_double(StockPicksRaces::ShowPage, headline: [], finished?: false, sessions: sessions,
+                                                        as_of: Date.new(2027, 1, 4))
+      I18n.with_locale(locale) { helper.race_results_text(page) }
+    end
+
+    it "counts the race's first session in the singular", :aggregate_failures do
+      expect(text(1, :en)).to start_with("After 1 session, to the close of Jan 4, 2027")
+      expect(text(1, :fr)).to start_with("Après 1 séance, à la clôture du 4 janvier 2027")
+    end
+
+    it "counts the sessions after it in the plural", :aggregate_failures do
+      expect(text(2, :en)).to start_with("After 2 sessions, ")
+      expect(text(2, :fr)).to start_with("Après 2 séances, ")
+    end
+  end
+
   describe "#race_late_note" do
     let(:page) { instance_double(StockPicksRaces::ShowPage, name_of: "Alcoa") }
 
