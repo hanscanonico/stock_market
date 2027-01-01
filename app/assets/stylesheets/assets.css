@@ -743,6 +743,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 }
 
 .indicator-picker-row {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -751,7 +752,7 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   border-radius: var(--radius-default);
 }
 
-.indicator-picker-row:hover { background: var(--paper); }
+.indicator-picker-row:has(.btn:enabled):hover { background: var(--paper); }
 
 .indicator-picker-row-info {
   display: flex;
@@ -773,6 +774,12 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
 .indicator-picker-add-btn {
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+.indicator-picker-add-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
 .unchanged {
