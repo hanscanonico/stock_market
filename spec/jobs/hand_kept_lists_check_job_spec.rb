@@ -22,7 +22,7 @@ RSpec.describe HandKeptListsCheckJob do
   end
 
   def alert(list, need, date, file)
-    [["#{list} needs #{need}", { date: date, file: "app/models/#{file}.rb" }]]
+    [["#{list} needs #{need}", { date: date, file: file.include?("/") ? file : "app/models/#{file}.rb" }]]
   end
 
   it "stays quiet on 2027-01-01 with the lists as they are" do
@@ -73,6 +73,31 @@ RSpec.describe HandKeptListsCheckJob do
       expect(alerts_on(Date.new(2030, 11, 30), "#{session} ")).to be_empty
       expect(alerts_on(Date.new(2030, 12, 1), "#{session} ")).to eq(alert(session, "the next calendar", "2030-12-31", file))
     end
+  end
+
+  it "asks for the CAC 40's members three months after their last check, as Euronext reviews them each quarter",
+     :aggregate_failures do
+    stub_const("Cac40::CHECKED_ON", Date.new(2030, 3, 22))
+
+    expect(alerts_on(Date.new(2030, 6, 21), "Cac40 ")).to be_empty
+    expect(alerts_on(Date.new(2030, 6, 22), "Cac40 "))
+      .to eq(alert("Cac40", "its members checked again", "2030-03-22", "config/cac_40.yml"))
+  end
+
+  it "asks for the largest US funds six months after their last check", :aggregate_failures do
+    stub_const("LargestUsEtfs::CHECKED_ON", Date.new(2030, 1, 10))
+
+    expect(alerts_on(Date.new(2030, 7, 9), "LargestUsEtfs ")).to be_empty
+    expect(alerts_on(Date.new(2030, 7, 10), "LargestUsEtfs "))
+      .to eq(alert("LargestUsEtfs", "its members checked again", "2030-01-10", "config/largest_us_etfs.yml"))
+  end
+
+  it "asks for the banks' next outlooks from December 15 of the year of the newest", :aggregate_failures do
+    allow(WallStreetTargets).to receive(:newest_outlook).and_return(WallStreetTargets::Outlook.new(year: 2030, targets: []))
+
+    expect(alerts_on(Date.new(2030, 12, 14), "WallStreetTargets ")).to be_empty
+    expect(alerts_on(Date.new(2030, 12, 15), "WallStreetTargets "))
+      .to eq(alert("WallStreetTargets", "the outlooks for the next year", "2030-12-15", "config/wall_street_forecasts.yml"))
   end
 
   it "asks for the Super Bowl's winner and next game the day after the game", :aggregate_failures do

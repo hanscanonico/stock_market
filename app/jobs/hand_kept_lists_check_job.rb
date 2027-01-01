@@ -5,9 +5,10 @@ class HandKeptListsCheckJob < ApplicationJob
 
   queue_as :maintenance
 
-  Due = Data.define(:owner, :list, :need, :date, :from) do
+  Due = Data.define(:owner, :list, :need, :date, :from, :file) do
+    def initialize(owner:, list:, need:, date:, from:, file: "app/models/#{owner.name.underscore}.rb") = super
+
     def name = [owner.name, list].compact.join("::")
-    def file = "app/models/#{owner.name.underscore}.rb"
   end
 
   DECISION_DAYS_TO_ENTER = 2
@@ -16,6 +17,9 @@ class HandKeptListsCheckJob < ApplicationJob
   MEETINGS = [FedMeetings, EcbMeetings].freeze
   TERMS = { CentralBankers => %i[FED ECB], Presidencies => %i[UNITED_STATES FRANCE] }.freeze
   SESSIONS = [NewYorkSession, ParisSession].freeze
+  MEMBERS = { Cac40 => [3.months, "config/cac_40.yml"],
+              LargestUsEtfs => [6.months, "config/largest_us_etfs.yml"] }.freeze
+  OUTLOOKS_PUBLISHED_BY = [12, 15].freeze
 
   def perform
     today = Date.current
@@ -26,7 +30,9 @@ class HandKeptListsCheckJob < ApplicationJob
 
   private
 
-  def dues = [*MEETINGS.flat_map { meetings(it) }, *terms, *SESSIONS.map { session(it) }, super_bowl]
+  def dues
+    [*MEETINGS.flat_map { meetings(it) }, *terms, *SESSIONS.map { session(it) }, *members, outlooks, super_bowl]
+  end
 
   def meetings(bank)
     last = bank::ALL.last.date
@@ -47,6 +53,19 @@ class HandKeptListsCheckJob < ApplicationJob
   def session(exchange)
     last = exchange::LAST_KNOWN_DAY
     Due.new(exchange, nil, "the next calendar", last, last - SESSIONS_NOTICE_DAYS)
+  end
+
+  def members
+    MEMBERS.map do |owner, (reviewed_every, file)|
+      checked = owner::CHECKED_ON
+      Due.new(owner, nil, "its members checked again", checked, checked + reviewed_every, file)
+    end
+  end
+
+  def outlooks
+    published = Date.new(WallStreetTargets.newest_outlook.year, *OUTLOOKS_PUBLISHED_BY)
+    Due.new(WallStreetTargets, nil, "the outlooks for the next year", published, published,
+            "config/wall_street_forecasts.yml")
   end
 
   def super_bowl
