@@ -175,7 +175,8 @@ module Arena
 
       def watched_signals(assets, condition, on:)
         watched = @watched[condition.watch]
-        WatchedClose.signals(assets, condition, watched: watched, on: on) do |through|
+        closed_on = ->(traded) { traded.map(&:id).select { @series[it].last&.date == on } }
+        WatchedClose.signals(assets, condition, watched: watched, on: on, closed_on: closed_on) do |through|
           @series[watched.id].state_through(condition, through)
         end
       end

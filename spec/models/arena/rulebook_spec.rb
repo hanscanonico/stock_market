@@ -156,6 +156,18 @@ RSpec.describe Arena::Rulebook do
       expect(errors_for("symbols" => ["SPY"], "buy" => [fear.merge("threshold" => "827")])).to be_empty
     end
 
+    it "refuses a rate written as a fraction of one" do
+      rate = create(:asset, symbol: "^IRX", name: "US 3 Month Treasury", currency: "USD", assetable: build(:assets_interest_rate),
+                            asset_values_count: 2)
+      seed_asset_values(rate, [Date.new(2021, 6, 1), Date.new(2026, 12, 30)]) { |_date, i| { close: [0.01, 5.3][i] } }
+      level = ->(threshold) { [fear.merge("watch" => "^IRX", "threshold" => threshold)] }
+
+      expect(errors_for("symbols" => ["SPY"], "buy" => level.call("0.05")))
+        .to eq(["US 3 Month Treasury is in percent, so 0.05 means 0.05%. For 5%, write 5."])
+      expect(errors_for("symbols" => ["SPY"], "buy" => level.call("0.5"))).to be_empty
+      expect(errors_for("symbols" => ["SPY"], "buy" => level.call("4.5"))).to be_empty
+    end
+
     it "refuses an instrument without prices" do
       expect(errors_for("symbols" => ["SPY"], "buy" => [fear.merge("watch" => "NOPE")]))
         .to eq(["There are no prices to read for NOPE: choose another instrument."])

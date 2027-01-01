@@ -1196,14 +1196,15 @@ fr:
       watched:
         price: "%{asset} %{comparator} %{line}"
         indicator: "%{asset} a %{series} %{side} %{line}"
-        unquoted: "%{asset} n'est plus coté ici : les règles qui le lisent ne sont jamais remplies et ne passent aucun ordre"
+        unquoted: "%{asset} n'est plus coté ici : les règles qui le lisent ne sont jamais remplies"
         sides:
           is_above: "au-dessus de"
           is_below: "en dessous de"
           crosses_above: "qui passe au-dessus de"
           crosses_below: "qui passe en dessous de"
         percent: "%{number}\_%"
-        in_currency: "%{number}\_%{currency}"
+        rate: "le %{name}"
+        pair: "le cours %{pair}"
       series:
         price: { value: "le prix" }
         sma: { value: "sa moyenne à %{days} jours" }
@@ -2022,6 +2023,7 @@ fr:
               take_profit_out_of_range: "L'objectif de gain doit être un nombre entre 1 et 1 000."
               trailing_stop_out_of_range: "Le stop suiveur doit être un nombre entre 1 et 90."
               unwatchable: "Il n'y a pas de cours à lire pour %{symbols} : choisissez un autre instrument."
+              rate_as_a_fraction: "%{asset} s'écrit en pourcentage : %{number} veut dire %{number}\u00a0%. Pour %{percent}\u00a0%, écrivez %{percent}."
               number_in_another_unit: "Depuis son premier cours, %{asset} a clôturé entre %{low} et %{high} : %{number} est donc dans une autre unité. Écrivez le nombre comme son cours est affiché : en points pour un indice, dans sa devise pour une action."
 
   attributes:

@@ -1018,14 +1018,15 @@ en:
       watched:
         price: "%{asset} %{comparator} %{line}"
         indicator: "%{asset} has %{series} %{side} %{line}"
-        unquoted: "%{asset} is no longer quoted here, so the rules that read it are never met and make no trade"
+        unquoted: "%{asset} is no longer quoted here, so the rules that read it are never met"
         sides:
           is_above: "above"
           is_below: "below"
           crosses_above: "crossing above"
           crosses_below: "crossing below"
         percent: "%{number}%"
-        in_currency: "%{number} %{currency}"
+        rate: "the %{name} yield"
+        pair: "the %{pair} rate"
       series:
         price: { value: "the price" }
         sma: { value: "its %{days}-day average" }
@@ -1857,6 +1858,7 @@ en:
               take_profit_out_of_range: "The profit target must be a number between 1 and 1,000."
               trailing_stop_out_of_range: "The trailing stop must be a number between 1 and 90."
               unwatchable: "There are no prices to read for %{symbols}: choose another instrument."
+              rate_as_a_fraction: "%{asset} is in percent, so %{number} means %{number}%. For %{percent}%, write %{percent}."
               number_in_another_unit: "Since its first price, %{asset} has closed between %{low} and %{high}, so %{number} must be in another unit. Write the number as its price is shown: in points for an index, in its currency for a share."
 
   language_bar:

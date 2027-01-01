@@ -44,7 +44,8 @@ module Arena
 
     def watched_signals(assets, condition, on:)
       watched = watched_asset(condition.watch)
-      WatchedClose.signals(assets, condition, watched: watched, on: on) do |through|
+      closed_on = ->(traded) { Assets::Value.where(asset_id: traded.map(&:id), date: on).pluck(:asset_id) }
+      WatchedClose.signals(assets, condition, watched: watched, on: on, closed_on: closed_on) do |through|
         answer = Indicators::ConditionEvaluationService.answers([[condition, watched]], as_of: through)
                                                        .fetch([condition, watched])
         [answer.state, answer.bar_date]

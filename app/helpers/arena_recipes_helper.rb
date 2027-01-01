@@ -91,7 +91,7 @@ module ArenaRecipesHelper
 
   # "the VIX is above 30", "QQQ is above its 200-day average", "the VIX has its 14-day RSI below 30".
   def arena_watched_rule_in_text(rule)
-    asset = Asset.named(rule.watch).name_in_text
+    asset = arena_watched_name(Asset.named(rule.watch))
     line = if rule.threshold.present? then arena_watched_number(rule.threshold, rule.watch)
            else arena_series_in_text(Indicators::IndicatorSpec.compare(rule))
            end
@@ -102,13 +102,23 @@ module ArenaRecipesHelper
                                           side: t("arena.rulebook.watched.sides.#{rule.comparator}"), line:)
   end
 
+  # A rate and a pair have no name that a sentence can start with: "the US 10 Year Treasury yield", "the EUR/USD rate".
+  def arena_watched_name(asset)
+    case asset.category
+    when "interest_rate" then t("arena.rulebook.watched.rate", name: asset.processed_name.sub(/\A\p{Lu}(?=\p{Ll})/,
+                                                                                              &:downcase))
+    when "foreign_exchange" then t("arena.rulebook.watched.pair", pair: asset.symbol.delete_suffix("=X").insert(3, "/"))
+    else asset.name_in_text
+    end
+  end
+
   # In the instrument's own unit: an index has points, a rate percent, a share its currency.
   def arena_watched_number(number, symbol)
-    text = alert_number(number)
     case Asset.category_for_symbol(symbol)
-    when "index", "foreign_exchange" then text
-    when "interest_rate" then t("arena.rulebook.watched.percent", number: text)
-    else t("arena.rulebook.watched.in_currency", number: text, currency: Asset.currency_for_symbol(symbol)[:currency])
+    when "index", "foreign_exchange" then alert_number(number)
+    when "interest_rate" then t("arena.rulebook.watched.percent", number: alert_number(number))
+    else number_to_currency(number, unit: currency_unit(Asset.currency_for_symbol(symbol)[:currency]),
+                                    precision: 2, strip_insignificant_zeros: true)
     end
   end
 

@@ -183,10 +183,20 @@ module Arena
     # A number ten times away from every close the instrument ever had was written in another unit: percent as a
     # fraction, cents as dollars.
     def number_in_the_unit_of(asset, number, low, high)
-      return if number.nil? || high.nil? || (number <= high * 10 && (low <= 0 || number >= low / 10))
+      return if number.nil? || high.nil?
+      return rate_as_a_fraction(asset, number) if fraction_of_a_rate?(asset, number, low..high)
+      return if number <= high * 10 && (low <= 0 || number >= low / 10)
 
       errors.add(:base, :number_in_another_unit, asset: asset.name_in_text, number: rounded(number), low: rounded(low),
                                                  high: rounded(high))
+    end
+
+    # 0.05 reads as 0.05%, which only the years of zero rates saw, and more often meant 5%.
+    def fraction_of_a_rate?(asset, number, closes) = asset.rate? && number < 1 && closes.cover?(number * 100)
+
+    def rate_as_a_fraction(asset, number)
+      errors.add(:base, :rate_as_a_fraction, asset: asset.name_in_text, number: rounded(number),
+                                             percent: rounded(number * 100))
     end
 
     def rounded(number)
