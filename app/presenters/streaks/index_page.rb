@@ -6,7 +6,9 @@ module Streaks
 
     STUDY = "streaks"
     Index = Data.define(:name, :symbol, :result) do
-      delegate :first_date, :last_date, :units, to: :result
+      delegate :first_date, :last_date, :units, :years, to: :result
+
+      def chart = Charts::Counts.new(years)
 
       # The periods that are over. The days have the session under way.
       def finished_units = units.except(:day).select { |_, unit| unit.current }

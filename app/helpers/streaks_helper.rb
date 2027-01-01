@@ -24,6 +24,15 @@ module StreaksHelper
     t("streaks.previous.#{unit}", length: streak.length, date: written_streak_date(streak, unit))
   end
 
+  def streaks_chart_words(index)
+    years = index.years
+    { title: t("streaks.chart.title"), label: t("streaks.chart.label", name: index.name, from: years.keys.first),
+      texts: years.map do |year, (rises, falls)|
+        [year.to_s, t("streaks.chart.rises", count: rises), t("streaks.chart.falls", count: falls)]
+      end,
+      short_names: year_names(years.keys) }
+  end
+
   private
 
   def written_streak_date(streak, unit) = l(streak.last_date, format: unit == :month ? "%B %Y" : :session)
