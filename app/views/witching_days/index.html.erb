@@ -42,6 +42,9 @@
 
       <% @page.markets.each do |market| %>
         <%= section_title t("witching_days.list.title", index: market.index_name, year: WitchingDays::IndexPage::LISTED_SINCE) %>
+        <% if (chart = market.chart_since(WitchingDays::IndexPage::LISTED_SINCE)) %>
+          <%= render "shared/column_chart", chart: chart, **witching_days_chart_words(market, chart) %>
+        <% end %>
         <%= render layout: "table", locals: { label: t("witching_days.list.title", index: market.index_name, year: WitchingDays::IndexPage::LISTED_SINCE), first_column: t("witching_days.columns.date"), index_name: market.index_name } do %>
           <% market.years_since(WitchingDays::IndexPage::LISTED_SINCE).each do |year, days| %>
             <tr><th scope="rowgroup" colspan="4"><%= year %></th></tr>

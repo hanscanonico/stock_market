@@ -29,9 +29,16 @@ module WitchingDays
     def next_year = upcoming.first&.year
 
     # Newest first, by year.
-    def years_since(year) = days.select { |day| day.date.year >= year }.reverse.group_by { |day| day.date.year }
+    def years_since(year) = days_since(year).reverse.group_by { |day| day.date.year }
+
+    def chart_since(year)
+      followed = days_since(year).select(&:after)
+      Charts::Columns.new(followed.index_with { |day| [day.after] }) if followed.many?
+    end
 
     private
+
+    def days_since(year) = days.select { |day| day.date.year >= year }
 
     def summary(group, decade: nil)
       Group.new(decade: decade, day: ChangeSummary.of(group.map(&:change)),

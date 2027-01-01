@@ -27,6 +27,9 @@ en:
       any: "Any session"
     list:
       title: "%{index} on each expiry day since %{year}"
+      chart:
+        title: "%{index} over the five sessions after each expiry day"
+        label: "%{index}: change over the five sessions after each expiry day, oldest first"
     columns:
       years: "Years"
       date: "Date"

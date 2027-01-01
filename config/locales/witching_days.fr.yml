@@ -27,6 +27,9 @@ fr:
       any: "Toute séance"
     list:
       title: "%{index} à chaque échéance depuis %{year}"
+      chart:
+        title: "%{index} sur les cinq séances après chaque échéance"
+        label: "%{index}\_: variation sur les cinq séances après chaque échéance, de la plus ancienne à la plus récente"
     columns:
       years: "Période"
       date: "Date"
