@@ -57,6 +57,11 @@ module Arena
       { label: label, name: name, data: points, borderColor: color, spanGaps: true }
     end
 
+    # Days without a value, where chart_outage.js joins the two sides with dots.
+    def across(outage, dates, line)
+      outage ? line.merge(outage: [outage.from, outage.to].map { |date| dates.index(date) }) : line
+    end
+
     def winner(agent, points)
       line(agent.name, points, color: STRATEGY_COLORS.fetch(agent.strategy_key, WINNER_COLOR)).merge(borderWidth: 3)
     end

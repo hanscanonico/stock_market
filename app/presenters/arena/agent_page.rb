@@ -99,7 +99,7 @@ module Arena
     end
 
     def chart_data
-      lines = [LineChart.line(@agent.name, money(equity, days))]
+      lines = [LineChart.across(outage, days, LineChart.line(@agent.name, money(equity, days)))]
       lines << LineChart.market(money(benchmark_points, days)) if benchmark_points.any?
       LineChart.payload(days, lines)
     end
