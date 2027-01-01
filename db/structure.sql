@@ -2179,6 +2179,42 @@ ALTER SEQUENCE public.screener_usages_id_seq OWNED BY public.screener_usages.id;
 
 
 --
+-- Name: share_pictures; Type: TABLE; Schema: public; Owner: -
+--
+
+CREATE TABLE public.share_pictures (
+    id bigint NOT NULL,
+    kind character varying NOT NULL,
+    subject character varying NOT NULL,
+    locale character varying NOT NULL,
+    version character varying,
+    png bytea,
+    failed_at timestamp(6) without time zone,
+    created_at timestamp(6) without time zone NOT NULL,
+    updated_at timestamp(6) without time zone NOT NULL
+);
+
+
+--
+-- Name: share_pictures_id_seq; Type: SEQUENCE; Schema: public; Owner: -
+--
+
+CREATE SEQUENCE public.share_pictures_id_seq
+    START WITH 1
+    INCREMENT BY 1
+    NO MINVALUE
+    NO MAXVALUE
+    CACHE 1;
+
+
+--
+-- Name: share_pictures_id_seq; Type: SEQUENCE OWNED BY; Schema: public; Owner: -
+--
+
+ALTER SEQUENCE public.share_pictures_id_seq OWNED BY public.share_pictures.id;
+
+
+--
 -- Name: stocks; Type: TABLE; Schema: public; Owner: -
 --
 
@@ -2806,6 +2842,13 @@ ALTER TABLE ONLY public.screener_usages ALTER COLUMN id SET DEFAULT nextval('pub
 
 
 --
+-- Name: share_pictures id; Type: DEFAULT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.share_pictures ALTER COLUMN id SET DEFAULT nextval('public.share_pictures_id_seq'::regclass);
+
+
+--
 -- Name: stocks id; Type: DEFAULT; Schema: public; Owner: -
 --
 
@@ -3317,6 +3360,14 @@ ALTER TABLE ONLY public.schema_migrations
 
 ALTER TABLE ONLY public.screener_usages
     ADD CONSTRAINT screener_usages_pkey PRIMARY KEY (id);
+
+
+--
+-- Name: share_pictures share_pictures_pkey; Type: CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.share_pictures
+    ADD CONSTRAINT share_pictures_pkey PRIMARY KEY (id);
 
 
 --
@@ -4082,6 +4133,27 @@ CREATE UNIQUE INDEX index_screener_usages_on_user_id_and_scan_date_and_fingerpri
 
 
 --
+-- Name: index_share_pictures_on_kind_and_subject_and_locale; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_share_pictures_on_kind_and_subject_and_locale ON public.share_pictures USING btree (kind, subject, locale);
+
+
+--
+-- Name: index_share_pictures_on_kind_and_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_share_pictures_on_kind_and_updated_at ON public.share_pictures USING btree (kind, updated_at);
+
+
+--
+-- Name: index_share_pictures_on_updated_at; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE INDEX index_share_pictures_on_updated_at ON public.share_pictures USING btree (updated_at);
+
+
+--
 -- Name: index_stripe_events_on_stripe_event_id; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -4555,6 +4627,7 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101160186'),
 ('20270101150179'),
 ('20270101090183'),
 ('20270101080183'),

@@ -73,6 +73,8 @@ RSpec.describe "Odd parameters" do
     { ["indicator_alerts", :id] => create(:indicator_alert, user: member, asset: apple).id,
       ["price_alerts", :id] => create(:price_alert, user: member, asset: apple).id,
       ["arena/backtests", :token] => create(:arena_backtest, user: member).token,
+      ["share_pictures", :token] => create(:arena_backtest, :succeeded).token,
+      ["share_pictures", :pair] => "aapl-vs-msft", ["share_pictures", :event] => "falls-3-percent-in-a-day",
       ["my_letters", :query] => "token=#{create(:letter).token}",
       ["contests/boards", :query] => "token=#{contest_player.contest.join_token}",
       ["contests/organisers", :query] => "token=#{contest_player.contest.organiser_token}",

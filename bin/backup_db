@@ -44,7 +44,8 @@ free_gb=$(df -Pk "$BACKUP_DIR" | awk 'NR == 2 { print int($4 / 1024 / 1024) }')
 [ "$free_gb" -ge "$ROOM_GB" ] || fail "Only $free_gb GB free: the trial could fill the live database's disk."
 
 name="vantageledger_$(date +%Y-%m-%d_%H%M).dump"
-docker compose exec -T db pg_dump -U vantageledger --format=custom vantageledger > "$PARTIAL"
+# Share pictures are drawn again when asked for: docs/adr/0070-share-pictures.md.
+docker compose exec -T db pg_dump -U vantageledger --format=custom --exclude-table-data=share_pictures vantageledger > "$PARTIAL"
 restore_in_trial_server
 sync "$PARTIAL"
 mv "$PARTIAL" "$BACKUP_DIR/$name"

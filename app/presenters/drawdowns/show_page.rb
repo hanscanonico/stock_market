@@ -24,6 +24,8 @@ module Drawdowns
     def first_date = stock.records_from || result.first_date
     def falls = episodes.reverse
 
+    def share_picture = SharePictures::DrawdownPicture.for(stock)
+
     def chart
       Charts::BelowHigh.new(result.lowest_months.select { |date, _| date >= drawn_from }, threshold: -THRESHOLD)
     end

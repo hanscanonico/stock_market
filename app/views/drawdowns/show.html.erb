@@ -1,6 +1,6 @@
 <% set_seo(title: t("drawdowns.seo.title", name: @page.name, year: @page.first_date.year),
            description: t("drawdowns.seo.description", name: @page.name, symbol: @page.symbol, year: @page.first_date.year, market: @page.market_name),
-           canonical: drawdown_path(@page.symbol)) %>
+           canonical: drawdown_path(@page.symbol), share_picture: @page.share_picture) %>
 
 <%= tag.div(class: "container container-narrow mt-6", **live_indexes_attributes(@now)) do %>
   <%= heading_under t("drawdowns.back"), corrections_path, t("drawdowns.title", name: @page.name) %>

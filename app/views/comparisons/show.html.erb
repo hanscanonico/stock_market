@@ -1,6 +1,6 @@
 <% set_seo(title: t("compare.show.seo_title", **@page.heading_values),
            description: t("compare.show.seo_description", **@page.seo_values),
-           canonical: comparison_path(@page.pair), noindex: !@page.popular?) %>
+           canonical: comparison_path(@page.pair), noindex: !@page.popular?, share_picture: @page.share_picture) %>
 
 <div class="container mt-6 mb-6">
   <%= heading_under t("compare.show.back"), comparisons_path, @page.title %>

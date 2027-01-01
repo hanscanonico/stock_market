@@ -176,6 +176,27 @@ RSpec.describe SeoHelper do
       expect(head).not_to include("noindex")
     end
 
+    context "with a picture drawn for the page" do
+      let(:picture) do
+        instance_double(SharePictures::InstrumentPicture, path: "/share-pictures/instruments/NVDA.png?v=1.20261222", alt: "NVIDIA")
+      end
+
+      it "names it in place of the general card" do
+        helper.set_seo(title: "My Page", description: "A description", share_picture: picture)
+
+        expect(helper.content_for(:head)).to include(
+          '<meta property="og:image" content="https://vantage-ledger.com/share-pictures/instruments/NVDA.png?v=1.20261222">',
+          '<meta property="og:image:alt" content="NVIDIA">'
+        )
+      end
+
+      it "gives way to a card made by hand" do
+        helper.set_seo(title: "My Page", description: "A description", share_picture: picture, share_card: "arena")
+
+        expect(helper.content_for(:head)).to include(%(<meta name="twitter:image" content="#{described_class.share_card_url('arena')}">))
+      end
+    end
+
     context "with noindex: true" do
       it "renders the robots noindex meta tag" do
         helper.set_seo(title: "My Page", description: "A description", noindex: true)

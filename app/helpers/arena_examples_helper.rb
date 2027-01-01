@@ -33,6 +33,11 @@ module ArenaExamplesHelper
     "#{arena_example_line(page.backtest)} #{t('arena.backtests.show.shared_note')}"
   end
 
+  # Only beside simply holding: never a result alone.
+  def arena_backtest_share_picture(page)
+    SharePictures::BacktestPicture.new(backtest: page.backtest) if page.status_succeeded? && page.benchmark?
+  end
+
   def arena_single_result(result)
     value = arena_money(result.final_value)
     path = arena_example_path(**result.example.path_params)

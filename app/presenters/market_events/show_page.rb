@@ -29,6 +29,8 @@ module MarketEvents
     def listed? = answered? && indexed?
     def name = asset.processed_name
 
+    def share_picture = (SharePictures::MarketEventPicture.for(asset: asset, event: event) if answered?)
+
     def newest_first = cases.reverse
 
     # The month ahead, which the opening sentence and the comparison with chance are about.

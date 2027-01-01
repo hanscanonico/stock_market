@@ -30,6 +30,8 @@ module Assets
 
     def comparison_choices = [comparison_asset].compact
 
+    def share_picture = SharePictures::InstrumentPicture.for(asset)
+
     # A comparison without conversion leaves the display currency empty.
     def price_currency = display_currency || asset.currency
 
