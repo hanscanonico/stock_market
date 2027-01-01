@@ -26,3 +26,7 @@
   .book-table :is(th, td), .book-parts :is(th, td) { padding-inline: var(--space-1); }
   .book-table table, .book-parts table { font-size: var(--font-size-xs); }
 }
+
+@media (max-width: 22em) {
+  .book-table .assets-table :is(th, td) { padding-inline: calc(var(--space-1) / 2); }
+}

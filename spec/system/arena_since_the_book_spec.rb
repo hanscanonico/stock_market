@@ -39,8 +39,8 @@ RSpec.describe "Famous strategies before and since their book" do
         emulate_width(width)
         visit path
         expect(page).to have_css("#since_the_book_table")
-        # The font shown while Inter loads is wider, and the French table has 12 pixels to spare at 320.
-        page.evaluate_async_script("document.fonts.ready.then(() => arguments[0]())")
+        # Not every browser has the dictionary that splits "Portefeuille".
+        page.execute_script("document.head.append(Object.assign(document.createElement('style'), { textContent: '* { hyphens: manual !important }' }))")
         expect(page_overflow).to eq(0)
         expect(page.evaluate_script("[...document.querySelectorAll('.book-table, .book-parts')].map(e => e.scrollWidth - e.clientWidth)"))
           .to all(be <= 0)
