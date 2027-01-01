@@ -4,21 +4,27 @@ module Contests
   class StartService
     include Callable
 
-    # +consented+: whether a visitor without an account accepted analytics (ADR 0008).
-    def initialize(attributes:, user:, consented:)
+    # The contest the form describes, unsaved.
+    def self.draft(attributes) = new(attributes: attributes, consented: false).draft
+
+    # +consented+: whether this browser accepted analytics. A member's contest counts as nobody's too (ADR 0008).
+    def initialize(attributes:, consented:)
       @attributes = attributes
-      @user = user
       @consented = consented
     end
 
     def call
-      contest = Contest.new(name: @attributes[:name], months: Contest::LENGTHS[@attributes[:length]],
-                            starts_on: first_day, locale: I18n.locale)
+      contest = draft
       if contest.save
-        Funnel::TrackService.call(user: @user, consented: @consented, event: :contest_started,
+        Funnel::TrackService.call(user: nil, consented: @consented, event: :contest_started,
                                   properties: { length: contest.length })
       end
       contest
+    end
+
+    def draft
+      Contest.new(name: @attributes[:name], months: Contest::LENGTHS[@attributes[:length]], starts_on: first_day,
+                  locale: I18n.locale)
     end
 
     private

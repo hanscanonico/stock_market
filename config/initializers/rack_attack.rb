@@ -17,6 +17,13 @@ module Rack
 
       def posts_to?(page) = post? && page_path == page
 
+      def changes_a_contest?
+        !get? && !head? && page_path.start_with?("/contest/") && !page_path.end_with?("/join", "/again")
+      end
+
+      # A short digest of the token the address holds, never the token itself.
+      def link = Digest::SHA256.hexdigest(params["token"].to_s).first(16)
+
       # One IPv6 subscriber holds a whole /64, and can change address within it at will.
       def network
         address = IPAddr.new(ip)
@@ -94,14 +101,19 @@ module Rack
       req.network if req.posts_to?("/stock-picking-contest") || req.posts_to?("/contest/again")
     end
 
-    # A family on one connection joins from it, each on their own phone.
-    throttle("contest_joins/ip", limit: 30, period: 1.hour) do |req|
-      req.network if req.posts_to?("/contest/join")
+    # A class on one connection joins from it, each on their own phone: joins and changes count by link as well.
+    throttle("contest_joins/ip", limit: 120, period: 1.hour) do |req|
+      "#{req.network}:#{req.link}" if req.posts_to?("/contest/join")
     end
 
     # The forms' PATCH and DELETE arrive as such: Rack::MethodOverride runs first.
-    throttle("contest_changes/ip", limit: 60, period: 1.hour) do |req|
-      req.network if !req.get? && !req.head? && req.page_path.start_with?("/contest/") && !req.page_path.end_with?("/join", "/again")
+    throttle("contest_changes/ip", limit: 120, period: 1.hour) do |req|
+      "#{req.network}:#{req.link}" if req.changes_a_contest?
+    end
+
+    # However many links a connection holds.
+    throttle("contest_all/ip", limit: 1_000, period: 1.hour) do |req|
+      req.network if req.changes_a_contest? || req.posts_to?("/contest/join")
     end
 
     self.throttled_responder = lambda do |request|

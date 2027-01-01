@@ -19,11 +19,16 @@ fee and no bet. It is not a portfolio: nobody enters amounts, trades or holdings
   `generates_token_for` tokens signed with a random secret of their row (as ADR 0049), passed as `?token=`, which the logs
   and Sentry filter. The two contest tokens have different purposes, so one never opens the other's page. A made-up
   token, a deleted contest and the wrong kind of link get one page, with a 404. Forwarding the join link lets someone
-  join; forwarding the organiser's link gives its powers away, so the organiser can make a new one, which voids the old.
-  A player who loses their link asks the organiser to remove them, and joins again before the start.
-- **The pages behind those links are private.** `Contests::LinkController` sends `no-store` and `X-Robots-Tag:
-  noindex`; the layout then loads neither PostHog nor Sentry nor Google Analytics, asks for a `strict-origin` referrer,
-  turns Turbo off (no cached copy to bring back) and shows a general share card. Titles never hold the contest's name or
+  join; forwarding the organiser's link gives its powers away. The organiser can replace either: the old one then opens
+  the "gone" page, and players reach the ranking through their own link, which shows it. A player who loses their link
+  asks the organiser to remove them, and joins again before the start.
+- **The pages behind those links are private, decided by the address.** `PrivatePath` lists the paths whose token
+  stands for an account: a contest's, and also the letters' page (ADR 0049) and the emails' confirmation, stop and
+  unsubscribe links. Every answer on one, a 404, 429 or 500 from `ErrorsController` included, sends `no-store` and
+  `X-Robots-Tag: noindex`; the layout then loads neither PostHog nor Sentry nor Google Analytics nor the language bar,
+  asks for a `strict-origin` referrer, turns Turbo off (no cached copy to bring back) and shows a general share card.
+  Sentry's reports cut such an address to its first segment. Names, nicknames and picks are filtered from the logs and
+  from the records' descriptions. Titles never hold the contest's name or
   a nickname. The public page that explains and starts one is indexed, in the sitemap and in `llms.txt`.
 - **Picks stay hidden until the lock, at New York's open on the first day** (`NewYorkSession#opens_at`, in New York's
   zone, so a clock change is no matter). Before it, every page lists nicknames only; a player sees their own five. The
@@ -42,24 +47,30 @@ fee and no bet. It is not a portfolio: nobody enters amounts, trades or holdings
 - **Three lines always play.** The S&P 500 is SPY, with its dividends, like the picks (the index of the stock picks
   race). The monkey draws five of the US stocks the Arena's monkeys draw from on the first day (ADR 0046), with the
   contest's id as the seed. Claude plays with the US stocks and funds that the house's one-month Claude Opus agent
-  holds at the first day's close, in equal parts however many, then leaves them alone; it leaves out indexes, coins and
-  other currencies, and with none left it sits out, saying so. `Contests::LineupJob` draws both after the Arena's daily
+  bought before the first day and still holds at its close, in equal parts however many, then leaves them alone: a buy
+  on the first day is decided after the players locked. It leaves out indexes, coins and other currencies, and with
+  none left it sits out, saying so. A contest that starts on the first session of the agent's month (January 4, 2027)
+  meets a round whose first buys come that day, so Claude sits it out. `Contests::LineupJob` draws both after the Arena's daily
   run for that close. Members' agents never play.
 - **Limits.** 30 players, counted under the contest's row lock so two joins at once can't make 31. Nicknames (20
   characters) and names (40) are one line of plain text without anything that looks like a link, without control
   characters, and escaped everywhere; a nickname can't be a house line's. The organiser renames the contest or a player
-  and removes a player; a player leaves. Each network may start 5 contests an hour, join 30 times and make 60 other
-  changes; `SignupBotTrap` answers a bot as a person and keeps nothing.
+  and removes a player; a player leaves. A network may start 5 contests an hour. Through each link it may join 120 times
+  an hour and make 120 other changes, so a class behind one address can join, mistype and edit, with 1,000 an hour
+  over all its links. `SignupBotTrap`'s hidden field answers a bot as a person and keeps nothing; its timer holds back
+  a contest started too fast, with the form as typed and a word to send it again, and skips a join, whose link is proof
+  enough. "Play again" makes one new contest, under the old one's lock: the first to ask gets its organiser's link, the
+  others its link to join.
 - **Deleted 90 days after the last day** by `Maintenance::RetentionJob`, players through the foreign key. The privacy
   page says so.
 - **Luck is said as large as the ranking.** `config/contest_luck.yml` holds, for one to 30 players and each length, the
   chance that at least one of them, drawing five US stocks at random, beats SPY. It was worked out from the month-end
   closes of the US stocks this site follows (in dollars, without a dot in the symbol) and SPY, over every window
   starting at a month's end from December 2015 to November 2026, drawing 4,000 times a window. Companies that have
-  disappeared are missing, which flatters the draws a little. Over a year, one player beats SPY in 52% of windows, and
-  one of eight in 99%.
-- **Two funnel events**, `contest_started` (length) and `contest_joined` (number of players), sent for a visitor
-  without an account who accepted analytics in the browser, as nobody (ADR 0008).
+  disappeared are missing, which flatters the draws a little. Over a year, one player beats SPY in 52% of windows
+  (51.9%), and one of eight in 99% (99.1%), checked again on production closes on January 1, 2027, with the seed 179.
+- **Two funnel events**, `contest_started` (length) and `contest_joined` (number of players), sent as nobody, with no
+  account tied to them even for a member, when the browser (or a member's account) accepted analytics (ADR 0008).
 - **No feature flag**: nothing else changes, and the links are few.
 
 ## Consequences

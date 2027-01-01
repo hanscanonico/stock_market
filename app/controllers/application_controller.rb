@@ -26,6 +26,7 @@ class ApplicationController < ActionController::Base
 
   prepend_before_action :refuse_null_bytes
   before_action :redirect_www
+  before_action :keep_private, if: :private_link?
   before_action :redirect_escaped_ampersands
   before_action :set_sentry_user
   before_action :remember_visit_language
@@ -40,8 +41,14 @@ class ApplicationController < ActionController::Base
 
   private
 
-  # A page whose address stands for an account: no analytics, and no address given to the pages it links to.
-  def private_link? = false
+  # A page whose address stands for an account: no analytics, and no address given to the pages it links to. Read from
+  # the address asked for, which an error page keeps.
+  def private_link? = PrivatePath.match?(request.original_fullpath.split("?").first)
+
+  def keep_private
+    no_store
+    response.headers["X-Robots-Tag"] = "noindex"
+  end
 
   # What Apple Messages, Teams or Google fetch a page with, to show its title or icon, claims to be an old browser.
   def page_preview?

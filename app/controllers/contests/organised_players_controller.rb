@@ -27,7 +27,8 @@ module Contests
     def require_player
       @contest = link_contest or return gone
 
-      @player = @contest.players.find(params.expect(:id))
+      # From the list the page shows, so that it shows this player's errors.
+      @player = @contest.players.detect { it.id.to_s == params[:id].to_s } or return gone
     end
   end
 end

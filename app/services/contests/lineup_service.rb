@@ -32,10 +32,11 @@ module Contests
       pool.size < ContestPlayer::PICKS ? [] : pool.sample(ContestPlayer::PICKS, random: Random.new(@contest.id))
     end
 
-    # Only what a player could have picked too; an agent retired or holding none of it sits the contest out.
+    # Only what it bought before the first day, as the players picked before its open, and what a player could have
+    # picked too. An agent retired or holding none of it sits the contest out.
     def claude
       round = house_round or return []
-      held = round.positions.where(entry_date: ..first_day).where("exit_date IS NULL OR exit_date > ?", first_day)
+      held = round.positions.where(entry_date: ...first_day).where("exit_date IS NULL OR exit_date > ?", first_day)
       Universe.assets.where(id: held.select(:asset_id)).order(:id).pluck(:id)
     end
 

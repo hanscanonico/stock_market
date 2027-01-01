@@ -12,6 +12,7 @@ class CreateContests < ActiveRecord::Migration[8.1]
       t.string :organiser_secret, null: false
       t.bigint :monkey_asset_ids, array: true
       t.bigint :claude_asset_ids, array: true
+      t.references :next_contest, foreign_key: { to_table: :contests, on_delete: :nullify }, index: { unique: true }
       t.timestamps
     end
     add_index :contests, :ends_on

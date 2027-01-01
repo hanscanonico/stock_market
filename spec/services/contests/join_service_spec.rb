@@ -9,7 +9,7 @@ RSpec.describe Contests::JoinService do
 
   def join(contest, nickname)
     described_class.call(contest: contest, attributes: { nickname: nickname, asset_ids: picks },
-                         user: nil, consented: false)
+                         consented: false)
   end
 
   before { travel_to(Time.zone.local(2027, 1, 2, 12)) }

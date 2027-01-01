@@ -48,6 +48,33 @@ RSpec.describe "config/initializers/sentry.rb" do
     expect(Sentry.session_flusher).to be_nil
   end
 
+  def report_from(address, **)
+    Sentry.with_scope do |scope|
+      scope.set_rack_env(Rack::MockRequest.env_for(address, **))
+      Sentry.capture_message("Broken page")
+    end
+    events.sole.request
+  end
+
+  it "sends no address of a private path, which holds its token", :aggregate_failures do
+    expect(report_from("https://vantage-ledger.com/unsubscribe/news/the-token").url).to eq("https://vantage-ledger.com/unsubscribe")
+    expect(report_from("https://vantage-ledger.com/contest/me?token=the-token").to_h.to_s).not_to include("the-token")
+  end
+
+  it "keeps a private path out of the breadcrumbs" do
+    Sentry.add_breadcrumb(Sentry::Breadcrumb.new(category: "process_action.action_controller",
+                                                 data: { path: "/unsubscribe/news/the-token", status: 200 }))
+    Sentry.capture_message("Broken page")
+    expect(events.sole.breadcrumbs.to_h.to_s).not_to include("the-token")
+  end
+
+  it "sends neither a nickname, nor a contest's name, nor picks" do
+    form = "contest_player[nickname]=Grandma&contest_player[asset_ids][]=12&contest[name]=Sunday+lunch"
+    sent = { :method => "POST", :input => form, "CONTENT_TYPE" => "application/x-www-form-urlencoded" }
+    request = report_from("https://vantage-ledger.com/contest/join", **sent)
+    expect(request.to_h.to_s).not_to include("Grandma", "Sunday", "12")
+  end
+
   context "with a request to a push service and another one" do
     let(:server) { TCPServer.new("127.0.0.1", 0) }
 

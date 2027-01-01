@@ -25,6 +25,13 @@ module Contests
                                                                            status: :see_other
     end
 
+    # For a link to join that leaked: players keep their own link, which leads to the ranking.
+    def new_join_link
+      @contest.new_join_link!
+      redirect_to contest_organiser_path(token: token), notice: t("contests.organiser.new_join_link"),
+                                                        status: :see_other
+    end
+
     private
 
     def link_contest = @link_contest ||= Contest.from_organiser_token(token)

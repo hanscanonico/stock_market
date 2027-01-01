@@ -350,6 +350,7 @@ Rails.application.routes.draw do
     resource :player, path: "me", only: %i[show update destroy]
     resource :organiser, only: %i[show update destroy] do
       post :new_link, path: "new-link"
+      post :new_join_link, path: "new-join-link"
       resources :players, only: %i[update destroy], controller: "organised_players"
     end
   end

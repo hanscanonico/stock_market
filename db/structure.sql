@@ -1214,6 +1214,7 @@ CREATE TABLE public.contests (
     organiser_secret character varying NOT NULL,
     monkey_asset_ids bigint[],
     claude_asset_ids bigint[],
+    next_contest_id bigint,
     created_at timestamp(6) without time zone NOT NULL,
     updated_at timestamp(6) without time zone NOT NULL,
     CONSTRAINT contests_dates_check CHECK ((ends_on > starts_on)),
@@ -3780,6 +3781,13 @@ CREATE UNIQUE INDEX index_contests_on_join_secret ON public.contests USING btree
 
 
 --
+-- Name: index_contests_on_next_contest_id; Type: INDEX; Schema: public; Owner: -
+--
+
+CREATE UNIQUE INDEX index_contests_on_next_contest_id ON public.contests USING btree (next_contest_id);
+
+
+--
 -- Name: index_contests_on_organiser_secret; Type: INDEX; Schema: public; Owner: -
 --
 
@@ -4378,6 +4386,14 @@ ALTER TABLE ONLY public.arena_positions
 
 ALTER TABLE ONLY public.saved_screener_matches
     ADD CONSTRAINT fk_rails_7ae8cfdd87 FOREIGN KEY (asset_id) REFERENCES public.assets(id);
+
+
+--
+-- Name: contests fk_rails_7c7f717682; Type: FK CONSTRAINT; Schema: public; Owner: -
+--
+
+ALTER TABLE ONLY public.contests
+    ADD CONSTRAINT fk_rails_7c7f717682 FOREIGN KEY (next_contest_id) REFERENCES public.contests(id) ON DELETE SET NULL;
 
 
 --

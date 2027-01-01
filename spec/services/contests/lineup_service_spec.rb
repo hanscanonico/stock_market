@@ -56,15 +56,21 @@ RSpec.describe Contests::LineupService do
                               status: exit_date ? "closed" : "open")
     end
 
-    it "plays with the US stocks and funds its one-month agent holds at the first day's close" do
-      held = [listed, listed(:etf), listed]
+    it "plays with the US stocks and funds its agent bought before the first day and still held at its close" do
+      held = [listed, listed(:etf)]
       position(held[0], entry_date: Date.new(2027, 1, 1))
-      position(held[1], entry_date: first_day)
-      position(held[2], entry_date: Date.new(2027, 1, 1), exit_date: first_day + 2)
+      position(held[1], entry_date: Date.new(2027, 1, 1), exit_date: first_day + 2)
+      position(listed, entry_date: first_day)
       position(listed, entry_date: Date.new(2027, 1, 1), exit_date: first_day)
       position(listed, entry_date: first_day + 1)
       described_class.call(contest)
       expect(contest.reload.claude_asset_ids).to match_array(held.map(&:id))
+    end
+
+    it "sits out a contest that starts on the round's first session, whose buys come after the players lock" do
+      position(listed, entry_date: first_day)
+      described_class.call(contest)
+      expect(contest.reload.claude_asset_ids).to eq([])
     end
 
     it "leaves out an index, a coin or a share priced in another currency" do
@@ -91,7 +97,7 @@ RSpec.describe Contests::LineupService do
       before = create(:arena_round, :settled, agent: agent, started_on: Date.new(2026, 12, 1), ends_on: Date.new(2026, 12, 31))
       create(:arena_position, round: before, asset: listed, entry_date: Date.new(2026, 12, 1))
       kept = listed
-      position(kept, entry_date: first_day)
+      position(kept, entry_date: first_day - 3)
       described_class.call(contest)
       expect(contest.reload.claude_asset_ids).to eq([kept.id])
     end

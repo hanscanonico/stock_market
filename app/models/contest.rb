@@ -12,6 +12,9 @@ class Contest < ApplicationRecord
   DEFAULT_NOTICE = 12.hours
   LEAST_NOTICE = 1.hour
 
+  self.filter_attributes += %i[name]
+
+  belongs_to :next_contest, class_name: "Contest", optional: true
   has_many :players, -> { order(:id) }, class_name: "ContestPlayer", dependent: :delete_all, inverse_of: :contest
 
   has_secure_token :join_secret
@@ -58,6 +61,7 @@ class Contest < ApplicationRecord
   def locked?(now = Time.current) = now >= locks_at
   def full? = players.size >= MAX_PLAYERS
   def new_organiser_link! = regenerate_organiser_secret
+  def new_join_link! = regenerate_join_secret
 
   private
 

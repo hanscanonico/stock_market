@@ -19,12 +19,17 @@ if ENV["SENTRY_DSN"].present?
 
     # The address of a request to a push service is a device's own (ADR 0033).
     config.before_breadcrumb = lambda do |breadcrumb, _hint|
-      breadcrumb unless breadcrumb.data[:url].to_s.match?(PushSubscription::ADDRESS)
+      next if breadcrumb.data[:url].to_s.match?(PushSubscription::ADDRESS)
+
+      breadcrumb.data.delete(:path) if PrivatePath.match?(breadcrumb.data[:path])
+      breadcrumb
     end
     config.before_send_transaction = lambda do |transaction, _hint|
       transaction.spans.reject! { |span| span.dig(:data, "url").to_s.match?(PushSubscription::ADDRESS) }
+      PrivatePath.hide(transaction.request)
       transaction
     end
+    config.before_send = ->(event, _hint) { event.tap { PrivatePath.hide(it.request) } }
 
     config.excluded_exceptions += %w[
       ActionController::RoutingError

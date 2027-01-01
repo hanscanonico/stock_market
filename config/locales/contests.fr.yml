@@ -52,6 +52,7 @@ fr:
     dates: "%{length}, de la clôture du %{first} à celle du %{last}."
     lock_time: "le %{day} à %{new_york}, heure de New York (%{paris} à Paris)"
     new:
+      too_quick: "Il est arrivé plus vite que celui d'une personne, d'habitude : rien n'a encore commencé. Envoyez-le à nouveau."
       title: "Un concours de Bourse entre amis"
       intro: "Donnez-lui un nom et envoyez un seul lien à vos amis, à votre famille ou à vos collègues. Chacun choisit cinq actions ou fonds américains sous un pseudo, sans créer de compte. Les choix restent cachés jusqu'au premier jour, puis tout le monde est classé jusqu'au bout, face au S&P 500, à un singe et à Claude."
       name_placeholder: "Le déjeuner du dimanche"
@@ -68,21 +69,21 @@ fr:
       hidden: "Personne ne voit les choix des autres avant le départ, pas même l'organisateur."
       nickname: "Jusqu'à %{most} joueurs. L'organisateur peut renommer ou retirer un joueur, et un joueur peut partir."
       prize: "Aucun prix, aucune mise. Les chiffres tirés des clôtures passées sont des informations, pas des conseils d'investissement."
-      claude: "%{model} joue avec les actions et fonds américains que son agent d'un mois de l'Alpha Arena détient à la clôture du premier jour, à parts égales, quel qu'en soit le nombre. Il laisse de côté tout le reste, et s'il n'en détient aucun, il ne joue pas ce concours."
+      claude: "%{model} joue avec les actions et fonds américains que son agent d'un mois de l'Alpha Arena a achetés avant le premier jour et détient encore à sa clôture, à parts égales, quel qu'en soit le nombre. Il laisse de côté tout le reste, et s'il n'en a aucun, il ne joue pas ce concours : c'est le cas d'un concours qui commence à la première séance du mois de l'agent, avant ses premiers achats."
       late: "Une action qui n'est plus cotée compte à sa dernière clôture ; une action dont la clôture arrive en retard, à celle d'avant."
       takeover: "Une société rachetée en numéraire compte au prix de l'offre à partir du jour où le rachat se conclut. Une division d'actions ne change rien, et une action qui change de symbole reste en jeu."
     house:
       title: "Trois lignes jouent toujours"
       sp500: "Le S&P 500, à travers SPY, le fonds qui le suit, avec ses dividendes comme les choix des joueurs."
       monkey: "Un singe : cinq actions américaines tirées au hasard parmi celles cotées le premier jour, toujours les cinq mêmes pour un même concours."
-      claude_html: "%{model}, avec ce que détient son %{agent} à la clôture du premier jour, puis laissé tel quel comme les autres."
+      claude_html: "%{model}, avec ce que son %{agent} a acheté avant le premier jour et détient à sa clôture, puis laissé tel quel comme les autres."
       agent: "agent d'un mois de l'Alpha Arena"
       waiting:
         monkey: "Le singe tire ses cinq actions le matin qui suit la clôture du premier jour."
         claude: "%{model} prend sa place le matin qui suit la clôture du premier jour, une fois l'Alpha Arena passée."
       sitting_out:
         monkey: "Le singe n'avait pas assez d'actions où piocher le premier jour : il ne joue pas ce concours."
-        claude: "L'agent d'un mois de %{model} ne détenait aucune action ni aucun fonds américain à la clôture du premier jour : il ne joue pas ce concours."
+        claude: "L'agent d'un mois de %{model} ne détenait aucune action ni aucun fonds américain acheté avant le premier jour : il ne joue pas ce concours."
     luck:
       title: "Il faut bien que quelqu'un gagne"
       intro: "Sur un an, cinq actions américaines tirées au hasard ont battu le S&P 500 dans %{alone} des périodes depuis %{since}. À huit joueurs qui tirent au hasard, au moins un le bat dans %{eight} d'entre elles. Quelqu'un finira devant l'indice : la chance y suffit."
@@ -158,6 +159,9 @@ fr:
       renamed: "Le nom est changé."
       deleted: "Le concours est effacé."
       new_link: "Voici votre nouveau lien : le précédent n'ouvre plus rien."
+      new_join_link: "Voici un nouveau lien pour rejoindre : l'ancien n'accepte plus personne. Les joueurs ouvrent le classement avec leur propre lien."
+      new_join_link_button: "Créer un nouveau lien pour rejoindre"
+      new_join_link_confirm: "Le lien pour rejoindre que vous avez envoyé cesse de fonctionner : envoyez le nouveau à ceux qui n'ont pas encore rejoint. Ceux qui ont rejoint ouvrent le classement avec leur propre lien."
       player_renamed: "Le pseudo est changé."
       removed: "Le joueur est retiré."
       send_title: "Envoyez ce lien à vos amis"
@@ -184,4 +188,4 @@ fr:
       copy_own: "Copier votre lien"
     gone:
       title: "Ce lien n'ouvre rien"
-      text: "Son concours a peut-être été effacé par son organisateur, ou s'est terminé il y a plus de %{days} jours. Un lien coupé par une messagerie n'ouvre rien non plus : redemandez-le."
+      text: "Son concours a peut-être été effacé par son organisateur, ou s'est terminé il y a plus de %{days} jours. Un lien pour rejoindre remplacé par son organisateur n'ouvre rien non plus : les joueurs ouvrent le classement avec leur propre lien. Un lien coupé par une messagerie n'ouvre rien non plus : redemandez-le."

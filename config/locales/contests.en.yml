@@ -52,6 +52,7 @@ en:
     dates: "%{length}, from the close of %{first} to the close of %{last}."
     lock_time: "%{day}, at %{new_york} New York time (%{paris} in Paris)"
     new:
+      too_quick: "It arrived sooner than a person's form usually does, so nothing has started yet. Send it again."
       title: "A stock-picking contest with friends"
       intro: "Give it a name and send one link to your friends, family or colleagues. Each picks five US stocks or funds with a nickname, no account needed. The picks stay hidden until the first day, then everyone is ranked to the end, beside the S&P 500, a monkey and Claude."
       name_placeholder: "Sunday lunch"
@@ -68,21 +69,21 @@ en:
       hidden: "Nobody sees the others' picks before the start, not even the organiser."
       nickname: "Up to %{most} players. The organiser can rename or remove a player, and a player can leave."
       prize: "No prize, no entry fee. Figures from past closes are information, not investment advice."
-      claude: "%{model} plays with the US stocks and funds that its one-month agent in the Alpha Arena holds at the first day's close, in equal parts however many there are. It leaves out anything else the agent holds, and without any of them it sits the contest out."
+      claude: "%{model} plays with the US stocks and funds that its one-month agent in the Alpha Arena bought before the first day and still holds at its close, in equal parts however many there are. It leaves out anything else, and without any of them it sits the contest out: so it does when a contest starts on the first session of the agent's month, before its first buys."
       late: "A share that stops trading counts at its last close; one whose close comes late, at the one before."
       takeover: "A company bought for cash counts at the deal's price from the day it closes. A split changes nothing, and a share that changes its symbol stays in."
     house:
       title: "Three lines always play"
       sp500: "The S&P 500, through SPY, the fund that follows it, with its dividends like the picks."
       monkey: "A monkey: five US stocks drawn at random among those that traded on the first day, always the same five for the same contest."
-      claude_html: "%{model}, with what its %{agent} holds at the first day's close, then left alone like everyone else's."
+      claude_html: "%{model}, with what its %{agent} bought before the first day and holds at its close, then left alone like everyone else's."
       agent: "one-month agent in the Alpha Arena"
       waiting:
         monkey: "The monkey draws its five the morning after the first day's close."
         claude: "%{model} takes its place the morning after the first day's close, once the Alpha Arena has run."
       sitting_out:
         monkey: "The monkey found too few stocks to draw from on the first day, so it sits this one out."
-        claude: "%{model}'s one-month agent held no US stock or fund at the first day's close, so it sits this one out."
+        claude: "%{model}'s one-month agent held no US stock or fund bought before the first day, so it sits this one out."
     luck:
       title: "Somebody has to win"
       intro: "Over a year, five US stocks drawn at random beat the S&P 500 in %{alone} of the periods since %{since}. With eight players drawing, at least one beats it in %{eight} of them. Somebody will be ahead of the index: luck is enough for that."
@@ -158,6 +159,9 @@ en:
       renamed: "The name is changed."
       deleted: "The contest is deleted."
       new_link: "Here is your new link: the one before opens nothing any more."
+      new_join_link: "Here is a new link to join: the one before takes nobody any more. Players open the ranking with their own link."
+      new_join_link_button: "Make a new link to join"
+      new_join_link_confirm: "The link to join you sent stops working: send the new one to whoever hasn't joined yet. Those who joined open the ranking with their own link."
       player_renamed: "The nickname is changed."
       removed: "The player is removed."
       send_title: "Send this link to your friends"
@@ -184,4 +188,4 @@ en:
       copy_own: "Copy your link"
     gone:
       title: "This link opens nothing"
-      text: "Its contest may have been deleted by its organiser, or have ended more than %{days} days ago. A link cut short by a message also opens nothing: ask for it again."
+      text: "Its contest may have been deleted by its organiser, or have ended more than %{days} days ago. A link to join replaced by its organiser opens nothing either: players open the ranking with their own link. A link cut short by a message also opens nothing: ask for it again."

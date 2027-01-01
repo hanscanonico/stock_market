@@ -8,6 +8,8 @@ class ContestPlayer < ApplicationRecord
   # A player not yet saved stays out of the list of players the contest shows.
   belongs_to :contest, inverse_of: false
 
+  self.filter_attributes += %i[nickname asset_ids]
+
   has_secure_token :link_secret
   generates_token_for(:player) { link_secret }
 

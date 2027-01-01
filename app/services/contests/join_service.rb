@@ -5,10 +5,10 @@ module Contests
   class JoinService
     include Callable
 
-    def initialize(contest:, attributes:, user:, consented:)
+    # +consented+: whether this browser accepted analytics. A member's join counts as nobody's too (ADR 0008).
+    def initialize(contest:, attributes:, consented:)
       @contest = contest
       @attributes = attributes
-      @user = user
       @consented = consented
     end
 
@@ -26,7 +26,7 @@ module Contests
     private
 
     def track
-      Funnel::TrackService.call(user: @user, consented: @consented, event: :contest_joined,
+      Funnel::TrackService.call(user: nil, consented: @consented, event: :contest_joined,
                                 properties: { players: @contest.players.count })
     end
   end

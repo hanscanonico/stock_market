@@ -22,7 +22,25 @@ RSpec.describe "Contests between friends" do
 
   def body = response.parsed_body
 
+  def with_fill_time(seconds)
+    kept = Rails.configuration.x.signup_minimum_fill_seconds
+    Rails.configuration.x.signup_minimum_fill_seconds = seconds
+    yield
+  ensure
+    Rails.configuration.x.signup_minimum_fill_seconds = kept
+  end
+
   before { travel_to(saturday) }
+
+  it "keeps names, nicknames, picks and tokens out of the logs and of the records' descriptions", :aggregate_failures do
+    filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
+    sent = { "contest" => { "name" => "Sunday lunch", "length" => "year" },
+             "contest_player" => { "nickname" => "Grandma", "asset_ids" => %w[1 2] }, "token" => "abc" }
+    expect(filter.filter(sent).to_s).not_to include("Sunday", "Grandma", "\"1\"", "abc")
+    expect(filter.filter(sent).dig("contest", "length")).to eq("year")
+    player = build(:contest_player, nickname: "Grandma", contest: build(:contest, name: "Sunday lunch"))
+    expect([player.inspect, player.contest.inspect].join).not_to include("Grandma", "Sunday")
+  end
 
   describe "the page that starts one" do
     it "is for search engines, with its own share card", :aggregate_failures do
@@ -51,6 +69,17 @@ RSpec.describe "Contests between friends" do
       expect(body.at_css("html")["lang"]).to eq("en")
     end
 
+    it "keeps what was typed in a form sent too quickly, and asks to send it again", :aggregate_failures do
+      with_fill_time(3) do
+        post contests_path, params: { "contest" => { name: "Sunday lunch", length: "year", starts_on: "2027-01-04" },
+                                      SignupBotTrap::STAMP_PARAM => SignupBotTrap.stamp(now: 1.second.ago) }
+      end
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(body.at_css("#contest_name")["value"]).to eq("Sunday lunch")
+      expect(body.at_css("[role=alert]").text).to include("Send it again")
+      expect(Contest.count).to eq(0)
+    end
+
     it "answers a bot with the empty form, and keeps nothing", :aggregate_failures do
       start(SignupBotTrap::HONEYPOT_PARAM => "http://spam.example")
       expect(response).to redirect_to(new_contest_path)
@@ -61,6 +90,14 @@ RSpec.describe "Contests between friends" do
       start(name: "see spam.com")
       expect(response).to have_http_status(:unprocessable_content)
       expect(body.text).to include("can't hold a link")
+    end
+
+    it "counts a member's contest as nobody's" do
+      allow(PosthogSettings).to receive(:key).and_return("phc_test")
+      sign_in create(:user, analytics_consented_at: 1.day.ago)
+      expect { start }.to have_enqueued_job(FunnelEventJob).with(
+        hash_including(properties: { length: "three_months", "$process_person_profile": false })
+      )
     end
 
     it "counts a contest started, with its length only, once analytics are accepted", :aggregate_failures do
@@ -124,18 +161,44 @@ RSpec.describe "Contests between friends" do
       expect(body.at_css('meta[property="og:image"]')["content"]).to include("/share/contest-en.png")
     end
 
-    it "refuses a join once New York has opened", :aggregate_failures do
-      travel_to(contest.locks_at)
+    it "refuses a join once New York has opened, and says so", :aggregate_failures do
+      travel_to(contest.locks_at + 1.minute)
       join(contest, "Late", stocks.first(5))
-      expect(response).to have_http_status(:unprocessable_content)
       expect(ContestPlayer.count).to eq(0)
+      follow_redirect!
+      expect(body.at_css("[role=alert]").text).to include("Picks closed when New York opened on January 4, 2027")
+    end
+
+    it "takes a join sent within seconds of opening the link, which is proof enough" do
+      with_fill_time(3) do
+        post contest_entries_path(token: contest.join_token),
+             params: { "contest_player" => { nickname: "Quick", asset_ids: stocks.first(5).map(&:id) },
+                       SignupBotTrap::STAMP_PARAM => SignupBotTrap.stamp(now: 1.second.ago) }
+      end
+      expect(ContestPlayer.sole.nickname).to eq("Quick")
+    end
+
+    it "shows no bar that offers another language" do
+      get contest_board_path(token: contest.join_token), headers: { "Accept-Language" => "fr-FR,fr" }
+      expect(body.at_css(".language-bar")).to be_nil
+    end
+
+    it "builds the list of stocks to pick from once a day" do
+      stocks
+      allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+      get stocks_contests_path(format: :json)
+      listed = response.parsed_body
+      Asset.find(stocks.first.id).update!(name: "Renamed")
+      get stocks_contests_path(format: :json)
+      expect(response.parsed_body).to eq(listed)
     end
 
     it "refuses a 31st player", :aggregate_failures do
       create_list(:contest_player, Contest::MAX_PLAYERS, contest: contest, asset_ids: stocks.first(5).map(&:id))
       join(contest, "One too many", stocks.first(5))
-      expect(response).to have_http_status(:unprocessable_content)
       expect(contest.players.count).to eq(Contest::MAX_PLAYERS)
+      follow_redirect!
+      expect(body.at_css("[role=alert]").text).to eq("This contest already has its 30 players.")
     end
 
     it "refuses a nickname already taken, whatever its case, or one of the lines that always play", :aggregate_failures do
@@ -224,6 +287,24 @@ RSpec.describe "Contests between friends" do
       expect(contest.players.count).to eq(0)
     end
 
+    it "says why a nickname can't be taken, beside the field it names", :aggregate_failures do
+      create(:contest_player, contest: contest, nickname: "Alex", asset_ids: stocks.last(5).map(&:id))
+      patch contest_organiser_player_path(player, token: token), params: { contest_player: { nickname: "alex" } }
+      expect(response).to have_http_status(:unprocessable_content)
+      expect(body.text).to include("is taken in this contest")
+      body.css("form.contest-rename label").each { |label| expect(body.at_css("##{label['for']}")).to be_present }
+    end
+
+    it "makes a new link to join: the one before takes nobody, and players keep their way to the ranking", :aggregate_failures do
+      old = contest.join_token
+      post new_join_link_contest_organiser_path(token: token)
+      expect(contest.reload.join_token).not_to eq(old)
+      get contest_board_path(token: old)
+      expect(response).to have_http_status(:not_found)
+      get contest_player_path(token: player.token)
+      expect(body.at_css("a[href='#{contest_board_path(token: contest.join_token)}']")).to be_present
+    end
+
     it "renames a player after the start too" do
       travel_to(contest.locks_at + 1.day)
       patch contest_organiser_player_path(player, token: token), params: { contest_player: { nickname: "Anonymous" } }
@@ -267,6 +348,12 @@ RSpec.describe "Contests between friends" do
       expect(again).to have_attributes(name: "Office", months: 1, starts_on: Date.new(2027, 1, 4))
       expect(response).to redirect_to(contest_organiser_path(token: again.organiser_token))
     end
+
+    it "makes one new contest however many ask, and sends the others to join it", :aggregate_failures do
+      2.times { post contest_replay_path(token: contest.join_token) }
+      expect(Contest.count).to eq(2)
+      expect(response).to redirect_to(contest_board_path(token: Contest.order(:id).last.join_token))
+    end
   end
 
   describe "the throttle" do
@@ -283,11 +370,37 @@ RSpec.describe "Contests between friends" do
       Rack::Attack.cache.store = original_store
     end
 
-    it "refuses a 61st change in an hour from one connection, PATCH and DELETE included" do
+    it "bounds the changes made through one link from one connection, PATCH and DELETE included" do
       contest = create(:contest)
       travel_to(saturday.beginning_of_hour) do
-        61.times { patch contest_organiser_path(token: contest.organiser_token), params: { contest: { name: "Office" } } }
+        121.times { patch contest_organiser_path(token: contest.organiser_token), params: { contest: { name: "Office" } } }
       end
+      expect(response).to have_http_status(:too_many_requests)
+    end
+
+    it "lets a class of 30 join, mistype and change their picks from one connection within minutes", :aggregate_failures do
+      contest = create(:contest, starts_on: Date.new(2027, 1, 4))
+      statuses = []
+      travel_to(saturday.beginning_of_hour) do
+        30.times do |n|
+          join(contest, "", stocks.first(5))
+          statuses << response.status
+          join(contest, "Pupil #{n}", stocks.first(5))
+          statuses << response.status
+          token = ContestPlayer.find_by(nickname: "Pupil #{n}").token
+          2.times do
+            patch contest_player_path(token: token), params: { contest_player: { asset_ids: stocks.last(5).map(&:id) } }
+            statuses << response.status
+          end
+        end
+      end
+      expect(statuses).not_to include(429)
+      expect(contest.players.count).to eq(30)
+    end
+
+    it "bounds the joins of one connection to one contest" do
+      contest = create(:contest, starts_on: Date.new(2027, 1, 4))
+      travel_to(saturday.beginning_of_hour) { 121.times { join(contest, "", stocks.first(5)) } }
       expect(response).to have_http_status(:too_many_requests)
     end
 
