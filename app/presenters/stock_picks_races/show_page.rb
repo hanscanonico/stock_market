@@ -3,10 +3,12 @@
 module StockPicksRaces
   class ShowPage
     CLAUDE_HORIZON = "year"
-    # Drawn first, with the S&P 500: the lists the race is about. The others wait for a click on their name.
-    LIST_COLORS = [*Arena::LineChart::STRATEGY_COLORS.values, "#A93226"].freeze
-    OTHER_COLORS = [Arena::LineChart::WINNER_COLOR, "#2E8B8B", "#B5527A", "#6B6B2E", "#4B5DA8", "#8A5A2B", "#3DA679",
-                    "#5E9BEF", "#C7821C", "#BF75CD"].freeze
+    # Apart from each other and from Claude's for colour-blind readers, in both themes (ADR 0060); the dash tells a
+    # list from a rule of the same colour.
+    LIST_COLORS = %w[#001854 #540C00 #3C6000 #0C3CA8 #9C5484].freeze
+    RULE_COLORS = %w[#549054 #9C5484 #0C3CA8 #3C6000 #540C00 #001854].freeze
+    RULE_LINE = { borderDash: [5, 3], borderWidth: 1.5 }.freeze
+    CLAUDE_LINE = { borderDash: [2, 3] }.freeze
     ORDER = %i[list dogs best_members worst_members best_sector worst_sector sixty_forty claude index].freeze
 
     # One of Claude's year-long agents, in its round of the race's year: it trades, and pays costs.
@@ -109,10 +111,19 @@ module StockPicksRaces
     end
 
     def datasets
-      lists_drawn, others = lines.reject { it.kind == :index }.partition { it.kind == :list }
-      [*lists_drawn.each_with_index.map { |line, i| dataset(line, LIST_COLORS[i % LIST_COLORS.size]) },
-       *others.each_with_index.map { |line, i| dataset(line, OTHER_COLORS[i % OTHER_COLORS.size]).merge(hidden: true) },
+      by_kind = lines.group_by { %i[list claude index].include?(it.kind) ? it.kind : :rule }
+      [*colored(by_kind[:list], LIST_COLORS),
+       *colored(by_kind[:rule], RULE_COLORS).map { it.merge(RULE_LINE, hidden: true) },
+       *by_kind[:claude].to_a.map { claude_dataset(it) },
        sp500_dataset].compact.reject { it[:data].empty? }
+    end
+
+    def claude_dataset(line)
+      dataset(line, Arena::LineChart::STRATEGY_COLORS[line.key]).merge(CLAUDE_LINE, hidden: true)
+    end
+
+    def colored(lines, colors)
+      lines.to_a.each_with_index.map { |line, i| dataset(line, colors[i % colors.size]) }
     end
 
     def sp500_dataset
@@ -129,7 +140,8 @@ module StockPicksRaces
       agents = Arena::Agent.active.listed.where(user_id: nil, horizon: CLAUDE_HORIZON,
                                                 strategy_key: Arena::StrategyRegistry.claude_keys)
                            .sort_by { Arena::StrategyRegistry.claude_keys.index(it.strategy_key) }
-      rounds = Arena::Round.where(arena_agent_id: agents.map(&:id), started_on: Date.new(year, 1, 1))
+      rounds = Arena::Round.where(arena_agent_id: agents.map(&:id), horizon: CLAUDE_HORIZON,
+                                  ends_on: Date.new(year, 12, 31))
                            .index_by(&:arena_agent_id)
       standings = Arena::Standing.of(rounds.values)
       snapshots = claude_snapshots(rounds.values)

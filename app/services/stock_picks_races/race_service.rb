@@ -15,6 +15,8 @@ module StockPicksRaces
     DRAWS = 1_000
     # A year's last session can be a week before December 31.
     MAX_AGE = 7
+    # A symbol this far behind the race's session has stopped trading, as in Assets::GroupSession.
+    STOPPED_AFTER = Assets::GroupSession::MAX_LAG
 
     Holding = Data.define(:symbol, :weight, :change)
 
@@ -51,9 +53,9 @@ module StockPicksRaces
     def call
       return unless date
 
-      cache_until_stock_sync("stock_picks_race", @year, date, DIGEST, DogsOfTheDowLists::DIGEST) do
-        Race.new(as_of: as_of, finished: finished?(@year), ranked_on: ranked_on,
-                 provisional: !finished?(@year - 1), days: days, lines: lines, draws: draws, forecast: forecast)
+      cache_until_stock_sync("stock_picks_race", @year, date, funds_synced_at, DIGEST, DogsOfTheDowLists::DIGEST) do
+        Race.new(as_of: as_of, finished: settled?(@year), ranked_on: ranked_on,
+                 provisional: !settled?(@year - 1), days: days, lines: lines, draws: draws, forecast: forecast)
       end
     end
 
@@ -61,17 +63,32 @@ module StockPicksRaces
 
     def date = @session.date
     def last_finished_year = @last_finished_year ||= @session.last_finished_year
-    def finished?(year) = year <= last_finished_year
+    def closed?(year) = year <= last_finished_year
     def start = Date.new(@year - 1, 12, 31)
+
+    # The funds' closes come in a sync of their own.
+    def funds_synced_at = AssetSyncRun.status_completed.where(category: "etf").maximum(:finished_at)&.to_i
+
+    # Once every symbol the race holds or ranks has the year's last close; one still behind by then has stopped trading
+    # when the next year has had a session (ADR 0060).
+    def settled?(year)
+      closed?(year) && (date.year > year || tracked_dates.all? { |day| day >= date || day < date - STOPPED_AFTER })
+    end
+
+    def tracked_dates
+      symbols = [*StockPicksRaces.members_at_end_of(@year - 1), *SECTOR_FUNDS, INDEX, BONDS,
+                 *StockPicksRaces.lists_of(@year).flat_map(&:symbols), *DogsOfTheDowLists::LISTS[@year]&.symbols]
+      symbols.uniq.reject { AssetTakeover.closed(it, on: date) }.filter_map { assets.dig(it, 2) }
+    end
 
     def as_of
       return @as_of if defined?(@as_of)
 
-      @as_of = finished?(@year) ? Date.new(@year, 12, 31) : (date if date.year == @year)
+      @as_of = closed?(@year) ? Date.new(@year, 12, 31) : (date if date.year == @year)
     end
 
     def ranked_on
-      return Date.new(@year - 1, 12, 31) if finished?(@year - 1)
+      return Date.new(@year - 1, 12, 31) if closed?(@year - 1)
 
       date if date.year == @year - 1
     end
@@ -230,7 +247,7 @@ module StockPicksRaces
     # The banks' average target for the year's end, in % from the index's last close of the year before.
     def forecast
       level = WallStreetTargets.forecasts.find { it.year == @year }&.level
-      return unless level && finished?(@year - 1)
+      return unless level && closed?(@year - 1)
 
       close = Assets::Value.closes_at(start, asset_ids: ids_of([PRICE_INDEX]), max_age: MAX_AGE)[asset_ids[PRICE_INDEX]]
       WallStreetForecasts::IndexPage.change(level, close.to_f) if close
@@ -239,13 +256,14 @@ module StockPicksRaces
     def ids_of(symbols) = symbols.filter_map { asset_ids[it] }
 
     def asset_ids = @asset_ids ||= assets.transform_values(&:first)
-    def currencies = @currencies ||= assets.transform_values(&:last)
+    def currencies = @currencies ||= assets.transform_values(&:second)
 
     def assets
       @assets ||= begin
         symbols = [*StockPicksRaces.members_at_end_of(@year - 1), *SECTOR_FUNDS, INDEX, BONDS, PRICE_INDEX,
                    *StockPicksRaces.lists_of(@year).flat_map(&:symbols), *DogsOfTheDowLists.symbols]
-        Asset.where(symbol: symbols.uniq).pluck(:symbol, :id, :currency).to_h { |symbol, *rest| [symbol, rest] }
+        Asset.where(symbol: symbols.uniq).pluck(:symbol, :id, :currency, :current_price_date)
+             .to_h { |symbol, *rest| [symbol, rest] }
       end
     end
   end

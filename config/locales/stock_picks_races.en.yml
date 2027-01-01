@@ -53,6 +53,10 @@ en:
       list_by: "Published on %{date} by %{author}, %{publisher}."
       ai_list: "%{publisher} asked %{ai}; published on %{date}."
       read_at_html: "We read the list in %{links}."
+      paywalled_html: "The article is for subscribers: we read its names in %{links}."
+      article_html: "%{link}."
+      reprint_html: "%{link}, reprinted on %{site}."
+      assumed: "Where it names no share class, we follow %{symbols}."
       article: "The article"
     rules:
       index: "The yardstick: a fund that holds the S&P 500 and takes in its dividends."

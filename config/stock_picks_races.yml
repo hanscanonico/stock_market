@@ -15,11 +15,13 @@ lists:
     published_on: 2026-12-11
     year: 2027
     url: https://www.barrons.com/articles/alphabet-amazon-netflix-favorite-stocks-2027-a0a44589
-    # Behind a paywall. Both name the same ten companies the day it came out; neither says which Alphabet share.
+    # Both name the same ten companies the day it came out; they disagree on Alphabet's share, and neither names U-Haul's.
+    paywalled: true
     read_at:
       - https://en.oninvest.com/article/barron-s-looks-past-ai-drama-with-its-10-stock-picks-for-2027
       - https://www.borskollen.se/nyheter/27/slog-index-med-rage-i-ar-har-ar-finanstidningens-tio-aktier-for-2027
     symbols: [AA, AB, GOOGL, AMZN, BA, FITB, NFLX, OXY, UBER, UHAL]
+    assumed: [GOOGL, UHAL]
   motley_fool_2027:
     publisher: "The Motley Fool"
     author: "Matt Frankel"
@@ -27,7 +29,10 @@ lists:
     year: 2027
     # A reprint that names the source, author and time. Under the same title on fool.com is another author's list.
     url: https://longbridge.com/news/308349464
+    reprinted_on: Longbridge
+    # The Motley Fool names both Alphabet shares.
     symbols: [BN, GOOGL, MELI, GM, ANT, SOFI, VICI, FPS, INTC, ORCL]
+    assumed: [GOOGL]
   chatgpt_finbold_2027:
     publisher: "Finbold"
     author: "Paul L."

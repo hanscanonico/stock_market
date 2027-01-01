@@ -6,8 +6,9 @@ module StockPicksRaces
   CONFIG = YAML.load_file(FILE, permitted_classes: [Date]).freeze
   DIGEST = Digest::SHA256.file(FILE).hexdigest.first(12)
 
-  # +weights+ is { symbol => share }, equal unless the article gave amounts.
-  List = Data.define(:key, :publisher, :author, :chosen_by, :published_on, :year, :url, :read_at, :weights) do
+  # +weights+ is { symbol => share }, equal unless the article gave amounts. +assumed+: the share classes we chose.
+  List = Data.define(:key, :publisher, :author, :chosen_by, :published_on, :year, :url, :reprinted_on, :paywalled,
+                     :read_at, :assumed, :weights) do
     def symbols = weights.keys
   end
 
@@ -15,7 +16,9 @@ module StockPicksRaces
     weights = list["weights"] || list.fetch("symbols").index_with(1)
     [key, List.new(key: key, publisher: list.fetch("publisher"), author: list["author"], chosen_by: list["chosen_by"],
                    published_on: list.fetch("published_on"), year: list.fetch("year"), url: list.fetch("url"),
-                   read_at: list["read_at"].to_a, weights: weights.transform_values(&:to_d).freeze)]
+                   reprinted_on: list["reprinted_on"], paywalled: list["paywalled"] || false,
+                   read_at: list["read_at"].to_a, assumed: list["assumed"].to_a,
+                   weights: weights.transform_values(&:to_d).freeze)]
   end.freeze
 
   RACES = CONFIG.fetch("races").transform_values { |keys| keys.map { LISTS.fetch(it) }.freeze }.freeze

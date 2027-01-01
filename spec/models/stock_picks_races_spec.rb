@@ -5,11 +5,23 @@ require "rails_helper"
 RSpec.describe StockPicksRaces do
   let(:lists) { described_class::LISTS.values }
 
-  it "has the race of the year under way, and of the next one from December 15" do
-    today = Time.zone.today
-    coming = (today.year + 1 if today >= Date.new(today.year, 12, 15))
+  it "has a race for each year from the first, each with its lists", :aggregate_failures do
+    expect(described_class.years).to eq((described_class.years.min..described_class.years.max).to_a)
+    expect(described_class::RACES.values).to all(be_present)
+  end
 
-    expect(described_class.years).to include(*[today.year, coming].compact)
+  it "keeps showing the last race once its year is over, until the next one has lists" do
+    last = described_class.years.max
+
+    expect(described_class.current_year(Date.new(last + 1, 6, 1))).to eq(last)
+  end
+
+  it "says where a list was read, and which share class it left open", :aggregate_failures do
+    lists.each do |list|
+      expect(list.read_at).to be_present, list.key if list.paywalled
+      expect(list.assumed - list.symbols).to be_empty, list.key
+    end
+    expect(described_class::LISTS.fetch("motley_fool_2027").reprinted_on).to eq("Longbridge")
   end
 
   it "takes each list from an article published before its year began", :aggregate_failures do

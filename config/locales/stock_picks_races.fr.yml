@@ -53,6 +53,10 @@ fr:
       list_by: "Publiée le %{date} par %{author}, %{publisher}."
       ai_list: "%{publisher} a interrogé %{ai} ; publiée le %{date}."
       read_at_html: "Nous avons lu la liste sur %{links}."
+      paywalled_html: "L'article est réservé aux abonnés : nous en avons lu les noms sur %{links}."
+      article_html: "%{link}."
+      reprint_html: "%{link}, repris sur %{site}."
+      assumed: "Là où il ne précise pas la catégorie d'actions, nous suivons %{symbols}."
       article: "L'article"
     rules:
       index: "L'étalon : un fonds qui détient le S&P 500 et en touche les dividendes."

@@ -116,11 +116,72 @@ RSpec.describe StockPicksRaces::RaceService do
     expect(race.forecast.round(6)).to eq(10.0)
   end
 
+  context "with a member's last close of 2026 still to come" do
+    before do
+      travel_to(Time.utc(2027, 1, 1, 12))
+      seed(through: "2026-12-31", ends: { "M2" => "2026-12-30" })
+    end
+
+    it "keeps the rules provisional, then settles them once it comes", :aggregate_failures do
+      expect(race).to have_attributes(provisional: true, ranked_on: Date.new(2026, 12, 31))
+
+      create(:stock_value, asset: Asset.find_by(symbol: "M2"), date: Date.new(2026, 12, 31), close: 50)
+      Asset.find_by(symbol: "M2").refresh_price_cache!
+      create(:asset_sync_run, :completed, category: "stock", finished_at: Time.current)
+      again = described_class.call(year: 2027, session: session)
+
+      expect(again).to have_attributes(provisional: false)
+      expect(again.line("worst_members").holdings.map(&:symbol)).to eq(%w[M2 B])
+    end
+
+    it "lets a member that stopped trading weeks before wait no more" do
+      Assets::Value.where(asset: Asset.find_by(symbol: "M2"), date: Date.new(2026, 12, 1)..).delete_all
+      create(:stock_value, asset: Asset.find_by(symbol: "M2"), date: Date.new(2026, 12, 1), close: 50)
+      Asset.find_by(symbol: "M2").refresh_price_cache!
+
+      expect(race.provisional).to be(false)
+    end
+
+    it "settles them once 2027 has had a session, whatever is still missing" do
+      travel_to(Time.utc(2027, 1, 5, 12))
+      seed_dog("A", { "2027-01-04" => 150 })
+      seed_dog("B", { "2027-01-04" => 80 })
+      seed_dog("EU", { "2027-01-04" => 100 })
+      seed_dog("SPY", { "2027-01-04" => 440 }, factory: :etf)
+
+      expect(race).to have_attributes(provisional: false, begun?: true)
+    end
+  end
+
+  it "works the race out again once the funds' sync has brought their closes" do
+    travel_to(Time.utc(2027, 1, 1, 12))
+    seed(through: "2026-12-31", ends: { "S1" => "2026-12-30" })
+    create(:asset_sync_run, :completed, category: "stock", finished_at: 1.hour.ago)
+    allow(Rails).to receive(:cache).and_return(ActiveSupport::Cache::MemoryStore.new)
+    expect(race.provisional).to be(true)
+
+    create(:stock_value, asset: Asset.find_by(symbol: "S1"), date: Date.new(2026, 12, 31), close: 120)
+    Asset.find_by(symbol: "S1").refresh_price_cache!
+    create(:asset_sync_run, :completed, category: "etf", finished_at: Time.current)
+
+    expect(described_class.call(year: 2027, session: session).provisional).to be(false)
+  end
+
   context "with the year over" do
     before do
       stub_race(year: 2026, symbols: %w[A B], members: %w[A B])
       travel_to(Time.utc(2027, 1, 13, 12))
       seed(through: "2027-01-12")
+    end
+
+    it "calls it final only once every fund the rules hold has the year's last close", :aggregate_failures do
+      travel_to(Time.utc(2027, 1, 1, 12))
+      Assets::Value.where(date: Date.new(2027, 1, 1)..).delete_all
+      Assets::Value.where(asset: Asset.find_by(symbol: "S1"), date: Date.new(2026, 12, 31)).delete_all
+      Asset.find_each(&:refresh_price_cache!)
+      over = described_class.call(year: 2026, session: Assets::GroupSession.new(%w[A B SPY]))
+
+      expect(over).to have_attributes(finished: false, as_of: Date.new(2026, 12, 31))
     end
 
     it "stops every line at the year's last close", :aggregate_failures do

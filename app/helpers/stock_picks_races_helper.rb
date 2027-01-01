@@ -45,13 +45,21 @@ module StockPicksRacesHelper
            else
              t("stock_picks_races.sources.list", publisher: list.publisher, date: date)
            end
-    safe_join([text, " ", link_to(t("stock_picks_races.sources.article"), list.url, rel: "nofollow noopener"),
-               (race_read_at(list) if list.read_at.any?)].compact)
+    safe_join([text, " ", race_article_link(list), (race_read_at(list) if list.read_at.any?),
+               (" #{t('stock_picks_races.sources.assumed', symbols: list.assumed.to_sentence)}" if list.assumed.any?)]
+                .compact)
+  end
+
+  def race_article_link(list)
+    key = list.reprinted_on ? "reprint_html" : "article_html"
+    t("stock_picks_races.sources.#{key}", link: link_to(t("stock_picks_races.sources.article"), list.url,
+                                                        rel: "nofollow noopener"), site: list.reprinted_on)
   end
 
   def race_read_at(list)
     links = list.read_at.map { |url| link_to(URI(url).host.delete_prefix("www."), url, rel: "nofollow noopener") }
-    safe_join([" ", t("stock_picks_races.sources.read_at_html", links: safe_join(links, ", "))])
+    key = list.paywalled ? "paywalled_html" : "read_at_html"
+    safe_join([" ", t("stock_picks_races.sources.#{key}", links: safe_join(links, ", "))])
   end
 
   def race_path(year) = year == StockPicksRaces.current_year ? stock_picks_race_path : stock_picks_race_year_path(year)

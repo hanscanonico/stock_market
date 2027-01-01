@@ -87,6 +87,16 @@ RSpec.describe MarketStatisticsPrewarmJob do
     expect(pair.older_date).to eq(Date.new(1987, 8, 25))
   end
 
+  it "leaves nothing of either stock picks race to work out to its first visitor", :aggregate_failures do
+    create(:asset_sync_run, :completed, category: "stock", finished_at: 1.hour.ago)
+    seed_steady_closes(create(:etf, symbol: "SPY", last_synced_at: Time.current), Date.new(2025, 12, 1)..Date.yesterday, {})
+    described_class.perform_now
+
+    StockPicksRaces.years.each do |year|
+      expect(reads_of_prices { StockPicksRaces::ShowPage.build(year: year).lines }).to eq(0), year.to_s
+    end
+  end
+
   it "runs soon after each sync that brings new closes" do
     schedule = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml")).deep_symbolize_keys.fetch(:production)
     syncs = [:catch_up_asset_update, *Asset::CATEGORIES.map { :"daily_asset_update_#{it}" }]

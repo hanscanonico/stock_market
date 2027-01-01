@@ -41,6 +41,8 @@ RSpec.describe StockPicksRaces::ShowPage do
 
       expect(page).to have_attributes(claude?: true, claude_valued_on: Date.new(2027, 1, 6))
       expect(page.line_name(claude)).to eq(Arena::StrategyRegistry.label_for("claude_opus"))
+      expect(page.chart.dig(:data, :datasets).find { it[:label] == page.line_name(claude) })
+        .to include(borderColor: Arena::LineChart::STRATEGY_COLORS["claude_opus"], borderDash: [2, 3], hidden: true)
 
       expect(claude.change).to eq(Arena::AgentPage.new(agent: agent).current_return.to_f)
       expect(claude.change.round(4)).to eq(1.2346)
@@ -53,8 +55,14 @@ RSpec.describe StockPicksRaces::ShowPage do
       expect(page.lines.find { it.kind == :claude }.points.map { it&.round(2) }).to eq([nil, -1.0, 1.23])
     end
 
+    it "takes the year's round even if it opened after New Year's Day" do
+      Arena::Round.update_all(started_on: Date.new(2027, 1, 4))
+
+      expect(page.lines.map(&:kind)).to include(:claude)
+    end
+
     it "leaves out an agent's round of another year" do
-      Arena::Round.update_all(started_on: Date.new(2026, 10, 28))
+      Arena::Round.update_all(started_on: Date.new(2026, 1, 2), ends_on: Date.new(2026, 12, 31))
 
       expect(page.lines.map(&:kind)).not_to include(:claude)
     end
@@ -77,6 +85,8 @@ RSpec.describe StockPicksRaces::ShowPage do
       .to eq([["Pub", false], ["Dogs of the Dow", true], ["The S&P 500's ten best of 2026", true],
               ["The S&P 500's ten worst of 2026", true], ["S&P 500 (SPY)", false]])
     expect(datasets.last).to include(Charts::OptionsBuilderService::REFERENCE_LINE)
+    expect(datasets[1]).to include(described_class::RULE_LINE)
+    expect(datasets.first).not_to have_key(:borderDash)
     expect(page.chart.dig(:data, :labels)).to eq(days)
   end
 
