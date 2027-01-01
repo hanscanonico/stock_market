@@ -90,4 +90,26 @@ RSpec.describe "A year in numbers, at the top of its markets page" do
     visit "/markets/2025/q4"
     expect(page).to have_no_css("#year_numbers")
   end
+
+  context "with a phone", :js do
+    before do
+      driven_by(:selenium_chrome_headless)
+      accept_cookie_consent
+    end
+
+    # Selenium reuses one browser across examples, so the viewport must not leak.
+    after { clear_emulated_width }
+
+    it "puts each figure beside its title, all ending on the same line", :aggregate_failures do
+      emulate_width(390)
+      visit "/markets/2025"
+
+      figures = page.evaluate_script(<<~JS)
+        [...document.querySelectorAll(".year-number-figure .mono")].map((figure) => Math.round(figure.getBoundingClientRect().right))
+      JS
+      expect(figures.uniq.size).to eq(1)
+      title, figure = ["a", ".mono"].map { |css| find_by_id("year_number_records").find(css).native.rect }
+      expect(figure.y).to be < title.y + title.height
+    end
+  end
 end
