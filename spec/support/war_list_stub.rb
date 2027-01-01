@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
-# Events in place of config/wars_and_attacks.yml, each named by the first two lists: { key => { news:, after_close: } }.
+# Events in place of config/wars_and_attacks.yml, by default named by RBC and LPL:
+# { key => { news:, on:, after_close:, lists: } }.
 module WarListStub
   def stub_war_list(events)
-    lists = WarList::LISTS.values.first(WarList::FEWEST_LISTS)
     stub_const("WarList::EVENTS", events.map do |key, event|
-      WarList::Event.new(key: key.to_s, kind: "war", news_on: event.fetch(:news).to_date,
-                         after_close: event.fetch(:after_close, false), lists: lists, source: "https://example.com/#{key}")
+      news = event.fetch(:news).to_date
+      WarList::Event.new(key: key.to_s, kind: "war", on: event.fetch(:on, news), news_on: news,
+                         after_close: event.fetch(:after_close, false), source: "https://example.com/#{key}",
+                         lists: WarList::LISTS.values_at(*event.fetch(:lists, %w[rbc lpl])))
     end.sort_by(&:news_on))
   end
 

@@ -1,6 +1,7 @@
 <%# locals: (page:) %>
 <%= section_title t("wars_and_attacks.rule.title") %>
 <p class="mt-2"><%= t("wars_and_attacks.rule.counted") %></p>
+<p class="mt-2"><%= t("wars_and_attacks.rule.kind") %></p>
 <p class="mt-2"><%= t("wars_and_attacks.rule.clock") %></p>
 <h3 class="mt-4"><%= t("wars_and_attacks.rule.lists") %></h3>
 <ul class="mt-2">
@@ -8,6 +9,16 @@
     <li class="mt-1"><%= war_list_line(page, list) %></li>
   <% end %>
 </ul>
+<p class="mt-2"><%= t("wars_and_attacks.rule.families") %></p>
+<% if page.left_out.any? %>
+  <h3 class="mt-4"><%= t("wars_and_attacks.rule.left_out") %></h3>
+  <ul class="mt-2" id="war_left_out">
+    <% page.left_out.each do |event| %>
+      <li class="mt-1"><%= war_left_out_line(event) %></li>
+    <% end %>
+  </ul>
+  <p class="mt-2"><%= t("wars_and_attacks.rule.matters", count: page.left_out.size) %></p>
+<% end %>
 <p class="mt-2"><%= t("wars_and_attacks.rule.new") %></p>
 <p class="mt-2"><%= link_to t("wars_and_attacks.rule.download"), war_list_file_path %></p>
 <%= war_dataset(page) %>

@@ -28,7 +28,13 @@ module WarsAndAttacksHelper
       t("wars_and_attacks.answer.#{horizon}_html", rises: row.cases.rises, total: row.cases.total, year: year,
                                                    any: market_event_rises(row.any))
     end
-    safe_join(sentences, " ")
+    safe_join([*sentences, (t("wars_and_attacks.answer.alike") if war_alike?(page))].compact, " ")
+  end
+
+  # Whether chance gives easily the gaps of the answered horizons.
+  def war_alike?(page)
+    chances = WarsAndAttacks::IndexPage::ANSWERED.map { page.row(it).rise_chance }
+    chances.all? && chances.none?(&:rare?)
   end
 
   def war_chances(page) = WarsAndAttacks::IndexPage::ANSWERED.filter_map { war_chance(page, it) }
@@ -56,8 +62,13 @@ module WarsAndAttacksHelper
     [t("wars_and_attacks.reading.few", count: count, points: grouped_number(100.0 / count, precision: 1)),
      t("wars_and_attacks.reading.overlap", overlapping: page.overlapping),
      t("wars_and_attacks.reading.other_causes"), *war_calendar_notes(page),
-     *page.under_way.map { t("wars_and_attacks.reading.under_way", name: war_name(it.event)) },
+     *war_under_way_note(page),
      t("wars_and_attacks.reading.prices_only")]
+  end
+
+  def war_under_way_note(page)
+    under_way = page.under_way
+    t("wars_and_attacks.reading.under_way", count: under_way.size, names: war_names(under_way)) if under_way.any?
   end
 
   def war_calendar_notes(page)
@@ -75,7 +86,7 @@ module WarsAndAttacksHelper
   end
 
   def war_case_note(found)
-    t("wars_and_attacks.cases.note", news: war_day(found.event.news_on), start: war_day(found.date))
+    t("wars_and_attacks.cases.note", on: war_day(found.event.on), start: war_day(found.date))
   end
 
   def war_figure_name(figure)
@@ -96,6 +107,11 @@ module WarsAndAttacksHelper
     [t("wars_and_attacks.chart.session", count: reading.session),
      t("wars_and_attacks.chart.chosen", name: name, change: war_growth(reading.chosen)),
      t("wars_and_attacks.chart.middle", change: war_growth(reading.middle))]
+  end
+
+  def war_left_out_line(event)
+    t("wars_and_attacks.rule.left_out_line", name: war_name(event), on: war_day(event.on),
+                                             lists: event.lists.map(&:publisher).to_sentence)
   end
 
   def war_list_line(page, list)

@@ -31,13 +31,26 @@ RSpec.describe "Stocks after wars and attacks" do
     expect(rows("war_year")).to eq(["Lowest close, middle case | −5.0% 2 cases | 0.0% | —",
                                     "Closed 10% or more under its level | 50% 2 cases | 0% | —",
                                     "Sessions to come back, middle case | 20 2 cases | 0 | —"])
-    expect(rows("war_cases").first).to eq("US and Israeli strikes on Iran Dec 6, 2021 · close of Dec 3, 2021 | " \
+    expect(rows("war_cases").first).to eq("US and Israel strike Iran Dec 6, 2021 · close of Dec 3, 2021 | " \
                                           "0% | +4% | +11% | —")
-    expect(rows("war_falls").last).to eq("September 11 attacks May 26, 2020 · close of May 25, 2020 | −10% | 40")
+    expect(rows("war_falls").last).to eq("Al-Qaeda attacks the US May 26, 2020 · close of May 25, 2020 | −10% | 40")
     expect(page).to have_css("figure.ages-chart path.ages-chart-chosen")
-    expect(page).to have_text("One event (US and Israeli strikes on Iran) has periods not over yet: they are blank and out of the counts.")
+    expect(page).to have_text("One event (US and Israel strike Iran) has periods not over yet: they are blank and out of the counts.")
     expect(page).to have_link("RBC Wealth Management", href: WarList::LISTS.fetch("rbc").url)
     expect(page).to have_text("These are share prices only.")
+  end
+
+  it "names the events left out, and the cases under way, with their own date", :aggregate_failures do
+    dates = seed
+    stub_war_list("iran_2026" => { news: dates[500] }, "hamas" => { news: dates[450], on: dates[451], after_close: true },
+                  "soleimani" => { news: dates[200], lists: %w[lpl carson] })
+    visit "/stocks-after-wars-and-attacks"
+
+    expect(rows("war_cases").second).to start_with("Hamas attacks Israel #{dates[451].strftime('%b %-d, %Y')} · close of " \
+                                                   "#{dates[450].strftime('%b %-d, %Y')} |")
+    expect(page).to have_text("2 events (Hamas attacks Israel and US and Israel strike Iran) have periods not over yet")
+    expect(find_by_id("war_left_out")).to have_text("US strike kills Iranian general Qasem Soleimani, " \
+                                                    "#{dates[200].strftime('%b %-d, %Y')}: LPL Research and Carson Investment Research")
   end
 
   it "tests the gaps against chance once there are enough cases" do
@@ -53,7 +66,7 @@ RSpec.describe "Stocks after wars and attacks" do
     visit "/fr/stocks-after-wars-and-attacks"
 
     expect(page).to have_text("Un mois après une guerre ou une attaque, le S&P 500 était plus haut dans 2 cas sur 3")
-    expect(rows("war_falls").last).to eq("Attentats du 11 septembre 26 mai 2020 · clôture du 25 mai 2020 | −10 % | 40")
+    expect(rows("war_falls").last).to eq("Al-Qaïda attaque les États-Unis 26 mai 2020 · clôture du 25 mai 2020 | −10 % | 40")
   end
 
   context "without prices" do

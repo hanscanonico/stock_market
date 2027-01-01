@@ -20,6 +20,7 @@ module WarsAndAttacks
     def listed_changes(found) = found.changes.values_at(*listed_indexes)
     def listed_indexes = @listed_indexes ||= rows.each_index.select { LISTED.include?(rows[it].horizon) }
     def lists = WarList::LISTS.values
+    delegate :left_out, to: :WarList
 
     def named_by(list) = cases.count { it.event.lists.include?(list) }
 

@@ -38,7 +38,7 @@ module WarsAndAttacks
 
     def compute
       bars = closes_since_last_hole(@asset).select { |_, close| close.positive? }
-      starts = WarList::EVENTS.index_with { start_of(bars, it) }.compact
+      starts = WarList.counted.index_with { start_of(bars, it) }.compact
       return if starts.empty?
 
       @closes = bars.map(&:last)

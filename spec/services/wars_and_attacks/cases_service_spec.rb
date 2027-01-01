@@ -78,6 +78,17 @@ RSpec.describe WarsAndAttacks::CasesService do
     end
   end
 
+  context "with a close exactly back at the level" do
+    let(:dates) { seed_sp500(Date.new(2020, 1, 6), 100, 90, 100, 95, *(101..700)) }
+
+    before { stub_war_list(during: { news: dates[1] }, left_out: { news: dates[2], lists: %w[lpl carson] }) }
+
+    it "counts the sessions to that close, and leaves out an event one set of data names", :aggregate_failures do
+      expect(found("during")).to have_attributes(low: -10.0, back: 2)
+      expect(result.cases.size).to eq(1)
+    end
+  end
+
   it "answers nothing with no event within the closes" do
     stub_war_list(before_the_closes: { news: dates.first })
     expect(result).to be_nil
