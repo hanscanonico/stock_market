@@ -3,9 +3,11 @@
      data-name="<%= t("#{config.i18n_namespace}.title").downcase %>"
      data-abbr="<%= config.abbr.downcase %>">
   <div class="indicator-picker-row-info">
-    <span class="indicator-picker-row-name"><%= t("#{config.i18n_namespace}.title") %></span>
+    <span class="indicator-picker-row-name" id="picker_name_<%= config.kind %>"><%= t("#{config.i18n_namespace}.title") %></span>
     <span class="indicator-picker-row-summary text-sm text-muted"><%= t("#{config.i18n_namespace}.summary") %></span>
   </div>
   <%= button_tag t("indicator_picker.add"), name: "kind", value: config.kind, data: { "indicator-picker-target": "addBtn" },
+                                            id: "picker_add_#{config.kind}",
+                                            aria: { labelledby: "picker_add_#{config.kind} picker_name_#{config.kind}" },
                                             class: "btn btn-sm btn-primary indicator-picker-add-btn" %>
 </div>
