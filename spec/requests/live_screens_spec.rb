@@ -76,12 +76,12 @@ RSpec.describe "Screens at current prices" do
       last_close = undecided_stock("LATE").current_price
       get "/screeners/oversold-stocks"
       address = followed_address
-      expect(new_matches).to include("among the 2 stocks that were closest", "Shown while New York is open")
+      expect(new_matches).to eq("While New York is open, the new stocks that meet this condition appear here.")
       expect(response.body).not_to include("new ones since then", "new one since then")
 
       publish(live_quote("LATE", price: last_close, previous_close: last_close))
       get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
-      expect(new_matches).to include("None at the moment.")
+      expect(new_matches).to include("New since the last close", "among the 2 stocks that were closest", "None at the moment.")
 
       publish(live_quote("LATE", price: last_close - 15, previous_close: last_close))
       get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
@@ -113,7 +113,7 @@ RSpec.describe "Screens at current prices" do
       Asset.find_by_symbol("DOWN").destroy!
       get "/fr/screeners/oversold-stocks", headers: { "Sec-Fetch-Dest" => "document" }
 
-      expect(response.body).to include("Nouvelles depuis la dernière clôture", "Les prix suivent les marchés pendant leur ouverture.")
+      expect(response.body).to include("les nouvelles actions qui remplissent cette condition", "Les prix suivent les marchés pendant leur ouverture.")
       expect(followed_address).to eq("/fr/live-screen/oversold-stocks")
       expect(enqueued_jobs.sole["arguments"].first).to eq(%w[UP])
     end
@@ -160,11 +160,11 @@ RSpec.describe "Screens at current prices" do
 
     it "adds the stocks whose price crosses it during the session", :aggregate_failures do
       get address
-      expect(new_matches).to include("Stocks above their 200-day average at the current price that closed below it.", "the stock that was closest")
 
       publish(live_quote("UNDER", price: 101.0, previous_close: 99.0))
       get followed_address, headers: { "Accept" => "text/vnd.turbo-stream.html" }
-      expect(new_matches).to include("UNDER UNDER Inc. 99.99 $101.00 ▲ +2.02%")
+      expect(new_matches).to include("Stocks above their 200-day average at the current price that closed below it.",
+                                     "the stock that was closest", "UNDER UNDER Inc. 99.99 $101.00 ▲ +2.02%")
     end
   end
 
@@ -321,7 +321,7 @@ RSpec.describe "Screens at current prices" do
       address = followed_address
       expect(rows).to be_empty
       expect(Rack::Utils.parse_query(URI(address).query)).to include("near" => "LATE", "symbols" => "")
-      expect(new_matches).to include("New since the last close", "Shown while their markets are open")
+      expect(new_matches).to eq("While their markets are open, the new assets that meet your condition appear here.")
 
       publish(live_quote("LATE", price: last_close + 1, previous_close: last_close))
       get address, headers: { "Accept" => "text/vnd.turbo-stream.html" }

@@ -35,6 +35,7 @@ module Screeners
 
     # Whether a session has prices that the stored closes don't have yet.
     def started? = started.any?
+    def before_the_session? = rows.empty? && !started?
 
     def stale_symbols
       asked = due | unsettled(followed.select(&:stale?)) | (probes - started.flatten).select(&:stale?)
