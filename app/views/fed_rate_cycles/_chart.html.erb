@@ -4,9 +4,9 @@
   <% if page.charted.many? %>
     <fieldset class="fed-turns-choice">
       <legend class="visually-hidden"><%= t("fed_rate_cycles.chart.show") %></legend>
-      <% page.charted.each_with_index do |kind, index| %>
+      <% page.charted.each do |kind| %>
         <label class="indicator-chip">
-          <%= radio_button_tag "fed_turns", kind, index.zero?, id: "fed_turns_#{kind}", class: "visually-hidden" %>
+          <%= radio_button_tag "fed_turns", kind, kind == page.opening_kind, id: "fed_turns_#{kind}", class: "visually-hidden" %>
           <span class="indicator-chip-face"><%= t("fed_rate_cycles.kinds.#{kind}") %></span>
         </label>
       <% end %>

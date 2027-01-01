@@ -2,7 +2,8 @@
 <% turns = page.turns(kind) %>
 <% rows = page.rows(kind) %>
 <%= section_title t("fed_rate_cycles.turns.title.#{kind}", year: page.first_year(kind)) %>
-<p class="text-muted text-sm mt-1"><%= t("fed_rate_cycles.turns.legend", since: fed_turn_day(page.first_date)) %></p>
+<p class="text-muted text-sm mt-1"><%= t("fed_rate_cycles.turns.legend", since: fed_turn_day(page.first_date)) %>
+  <%= fed_turn_under_way(page, kind) %></p>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("fed_rate_cycles.turns.label.#{kind}") %>">
   <table class="period-table period-table-compact period-table-wrapping fed-turns" id="fed_turns_<%= kind %>_table">
     <thead>

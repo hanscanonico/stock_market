@@ -20,40 +20,47 @@ module FedRateCyclesHelper
   end
 
   def fed_turn_answer(page)
-    latest = page.latest
-    kind = latest.kind
-    sentences = [t("fed_rate_cycles.answer.latest.#{kind}_html", date: l(latest.decision.date, format: :long))]
-    sentences.concat(page.reached ? fed_turn_reached(page, page.reached) : [fed_turn_so_far(latest)])
+    sentences = [t("fed_rate_cycles.answer.latest.#{page.kind}_html", date: l(page.current.date, format: :long))]
+    if (horizon = page.reached)
+      sentences << fed_turn_earlier(page, horizon, lower: page.lower_at?(horizon)) << fed_turn_this_time(page, horizon)
+    else
+      sentences << fed_turn_so_far(page)
+      sentences << fed_turn_earlier(page, :month, lower: false) if page.row(page.kind, :month).cases.total.positive?
+    end
     sentences << fed_turn_later(page, page.later) if page.later
     safe_join(sentences, " ")
   end
 
-  # What chance gives for the share on the latest turn's side, at the longest horizon it reached.
+  # What chance gives for the earlier turns' share on the latest one's side, at the longest horizon it reached.
   def fed_turn_chance(page)
     horizon = page.reached or return
-    row = page.row(page.latest.kind, horizon)
+    row = page.row(page.kind, horizon)
     chance = row.rise_chance or return
 
     side = chance.higher? ? "higher" : "lower"
     [t("fed_rate_cycles.answer.chance.#{side}", later: fed_turn_later_words(horizon),
-                                                share: market_event_share(chance), count: row.cases.total),
-     t("fed_rate_cycles.answer.chance.#{chance.rare? ? 'rare' : 'common'}"),
-     t("fed_rate_cycles.answer.few", count: page.turns(page.latest.kind).size)].join(" ")
+                                                share: fed_turn_share(chance.share), count: row.cases.total),
+     fed_turn_verdict(page, chance, row.cases.total),
+     t("fed_rate_cycles.answer.few", count: row.cases.total)].join(" ")
+  end
+
+  # Shares of random groups in whole percents, or "under 1%": below that, one more close moves the tenths.
+  def fed_turn_share(share)
+    share < 1 ? t("fed_rate_cycles.answer.under_one") : whole_percent(share)
   end
 
   def fed_turn_last(page)
-    decision = page.latest.decision
+    decision = page.current
     t("fed_rate_cycles.now.turn.#{decision.kind}", date: l(decision.date, format: :long),
                                                    rate: fed_turn_rate(decision))
   end
 
   # [name, figure, what it rests on, class of the figure]
   def fed_turn_now(page)
-    latest = page.latest
-    [[t("fed_rate_cycles.now.sessions"), number_with_delimiter(latest.sessions),
-      t("fed_rate_cycles.now.sessions_note", date: fed_turn_day(page.as_of))],
-     [t("fed_rate_cycles.now.index"), article_percent(latest.since), t("fed_rate_cycles.now.index_note"),
-      article_change_class(latest.since)],
+    since = page.latest.since if page.started?
+    [fed_turn_sessions_figure(page),
+     [t("fed_rate_cycles.now.index"), article_percent(since), t("fed_rate_cycles.now.index_note"),
+      article_change_class(since)],
      [t("fed_rate_cycles.now.rate"), fed_turn_rate(page.last_change),
       t("fed_rate_cycles.now.rate_note", date: fed_turn_day(page.last_change.date))]]
   end
@@ -64,6 +71,10 @@ module FedRateCyclesHelper
 
     t("fed_rate_cycles.now.missing", count: missing.size,
                                      dates: missing.map { fed_turn_day(it.date) }.to_sentence)
+  end
+
+  def fed_turn_under_way(page, kind)
+    t("fed_rate_cycles.turns.under_way", date: fed_turn_day(page.current.date)) if kind == page.kind && !page.pending?
   end
 
   def fed_turn_sessions(count) = t("fed_rate_cycles.sessions", count: count)
@@ -103,33 +114,60 @@ module FedRateCyclesHelper
 
   private
 
-  def fed_turn_reached(page, horizon)
-    latest = page.latest
-    change = page.change_at(latest, horizon)
-    side = change.negative? ? "lower" : "higher"
-    row = page.row(latest.kind, horizon)
-    any = side == "lower" ? 100 - row.any.rise_share : row.any.rise_share
-    [t("fed_rate_cycles.answer.at.#{side}", later: fed_turn_later_words(horizon),
-                                            change: article_percent(change.abs, signed: false)),
-     t("fed_rate_cycles.answer.alike.#{latest.kind}.#{side}", after: t("fed_rate_cycles.after.#{horizon}"),
-                                                              count: page.alike(horizon), total: row.cases.total,
-                                                              year: page.first_date.year),
-     t("fed_rate_cycles.answer.any", since: l(page.first_date, format: t("fed_rate_cycles.month")),
-                                     share: whole_percent(any))]
+  def fed_turn_sessions_figure(page)
+    name = t("fed_rate_cycles.now.sessions")
+    return [name, "—", t("fed_rate_cycles.now.pending")] if page.pending?
+
+    [name, number_with_delimiter(page.latest.sessions),
+     t("fed_rate_cycles.now.sessions_note", date: fed_turn_day(page.as_of))]
   end
 
-  def fed_turn_so_far(latest)
-    side = latest.since.negative? ? "lower" : "higher"
-    t("fed_rate_cycles.answer.so_far.#{side}", sessions: fed_turn_sessions(latest.sessions),
-                                               change: article_percent(latest.since.abs, signed: false))
+  # The earlier turns of the kind after +horizon+, on the side given, beside any day.
+  def fed_turn_earlier(page, horizon, lower:)
+    row = page.row(page.kind, horizon)
+    side = lower ? "lower" : "higher"
+    t("fed_rate_cycles.answer.earlier.#{page.kind}.#{side}",
+      after: t("fed_rate_cycles.after.#{horizon}").upcase_first, count: row.cases.total, year: page.first_date.year,
+      alike: lower ? row.cases.total - row.cases.rises : row.cases.rises,
+      share: whole_percent(lower ? 100 - row.any.rise_share : row.any.rise_share),
+      since: l(page.first_date, format: t("fed_rate_cycles.month")))
+  end
+
+  def fed_turn_this_time(page, horizon)
+    change = page.change_at(page.latest, horizon)
+    return t("fed_rate_cycles.answer.this_time.unchanged") if change.round(1).zero?
+
+    side = change.negative? ? "lower" : "higher"
+    side += "_too" if page.alike(horizon).positive?
+    t("fed_rate_cycles.answer.this_time.#{side}", change: article_percent(change.abs, signed: false))
+  end
+
+  def fed_turn_so_far(page)
+    return t("fed_rate_cycles.answer.pending") if page.pending?
+    return t("fed_rate_cycles.answer.start", date: l(page.latest.date, format: :long)) unless page.started?
+
+    latest = page.latest
+    sessions = fed_turn_sessions(latest.sessions)
+    return t("fed_rate_cycles.answer.so_far.unchanged", sessions: sessions) if latest.since.round(1).zero?
+
+    t("fed_rate_cycles.answer.so_far.#{latest.since.negative? ? 'lower' : 'higher'}",
+      sessions: sessions, change: article_percent(latest.since.abs, signed: false))
+  end
+
+  # ADR 0045 calls nothing special under its 20 cases; a rare share here is set beside the page's other questions.
+  def fed_turn_verdict(page, chance, cases)
+    return t("fed_rate_cycles.answer.chance.common") unless chance.rare?
+    return t("fed_rate_cycles.answer.chance.rare_many") if cases >= MarketEvents::AnswerService::FEWEST_CASES
+    return t("fed_rate_cycles.answer.chance.rare") unless page.luck
+
+    t("fed_rate_cycles.answer.chance.rare_among", questions: page.questions, luck: whole_percent(page.luck))
   end
 
   def fed_turn_later(page, horizon)
-    kind = page.latest.kind
-    row = page.row(kind, horizon)
-    t("fed_rate_cycles.answer.later.#{kind}_html", after: t("fed_rate_cycles.after.#{horizon}").upcase_first,
-                                                   rises: row.cases.rises, count: row.cases.total,
-                                                   any: market_event_rises(row.any))
+    row = page.row(page.kind, horizon)
+    t("fed_rate_cycles.answer.later.#{page.kind}_html", after: t("fed_rate_cycles.after.#{horizon}").upcase_first,
+                                                        rises: row.cases.rises, count: row.cases.total,
+                                                        any: market_event_rises(row.any))
   end
 
   def fed_turn_later_words(horizon) = t("fed_rate_cycles.later.#{horizon}")

@@ -13,18 +13,19 @@ module BesideAnyDay
 
   # +changes+ holds, for each case, one change per horizon of +horizons+ ({ name => sessions }), nil where the closes
   # don't reach that far yet.
-  def rows_beside_any_day(changes, ordinary_closes, horizons, fewest:)
+  def rows_beside_any_day(changes, ordinary_closes, horizons, fewest:, draws: MarketEvents::Chance::DRAWS)
     horizons.each_with_index.map do |(horizon, sessions), index|
       known = changes.filter_map { it[index] }
       ordinary = changes_over(ordinary_closes, sessions)
       Row.new(horizon: horizon, sessions: sessions, cases: EventOutcome.of(known), any: EventOutcome.of(ordinary),
-              chance: chance(known, ordinary, MEDIAN, fewest), rise_chance: chance(known, ordinary, RISE_SHARE, fewest))
+              chance: chance(known, ordinary, MEDIAN, fewest, draws),
+              rise_chance: chance(known, ordinary, RISE_SHARE, fewest, draws))
     end
   end
 
-  def chance(values, ordinary, measure, fewest)
+  def chance(values, ordinary, measure, fewest, draws = MarketEvents::Chance::DRAWS)
     return if values.size < fewest
 
-    MarketEvents::Chance.of(values, ordinary, random: random, measure: measure)
+    MarketEvents::Chance.of(values, ordinary, random: random, measure: measure, draws: draws)
   end
 end

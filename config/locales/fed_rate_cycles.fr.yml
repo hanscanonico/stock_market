@@ -15,28 +15,48 @@ fr:
       latest:
         raised_html: "<strong>La Fed a recommencé à relever ses taux le %{date}.</strong>"
         cut_html: "<strong>La Fed a recommencé à baisser ses taux le %{date}.</strong>"
-      at:
-        higher: "%{later}, le S&P 500 était %{change} plus haut."
-        lower: "%{later}, le S&P 500 était %{change} plus bas."
+      pending: "La première clôture à partir de laquelle compter n'est pas encore là."
+      start: "L'horloge part de la clôture du %{date}, sans rien à mesurer encore."
       so_far:
         higher: "%{sessions} plus tard, le S&P 500 est %{change} plus haut."
         lower: "%{sessions} plus tard, le S&P 500 est %{change} plus bas."
-      alike:
+        unchanged: "%{sessions} plus tard, le S&P 500 est à peu près inchangé."
+      earlier:
         raised:
-          higher: "Il était plus haut %{after} après %{count} des %{total} premières hausses depuis %{year}."
-          lower: "Il était plus bas %{after} après %{count} des %{total} premières hausses depuis %{year}."
+          higher:
+            one: "%{after} après la seule première hausse précédente depuis %{year}, le S&P 500 était plus haut dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières hausses précédentes depuis %{year}, le S&P 500 était plus haut dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
+          lower:
+            one: "%{after} après la seule première hausse précédente depuis %{year}, le S&P 500 était plus bas dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières hausses précédentes depuis %{year}, le S&P 500 était plus bas dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
         cut:
-          higher: "Il était plus haut %{after} après %{count} des %{total} premières baisses depuis %{year}."
-          lower: "Il était plus bas %{after} après %{count} des %{total} premières baisses depuis %{year}."
-      any: "Après un jour quelconque depuis %{since}, c'est arrivé %{share} du temps."
+          higher:
+            one: "%{after} après la seule première baisse précédente depuis %{year}, le S&P 500 était plus haut dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières baisses précédentes depuis %{year}, le S&P 500 était plus haut dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
+          lower:
+            one: "%{after} après la seule première baisse précédente depuis %{year}, le S&P 500 était plus bas dans %{alike} cas sur 1, contre %{share} du temps après un jour quelconque depuis %{since}."
+            other: "%{after} après les %{count} premières baisses précédentes depuis %{year}, le S&P 500 était plus bas dans %{alike} cas, contre %{share} du temps après un jour quelconque depuis %{since}."
+      this_time:
+        higher: "Cette fois, il était %{change} plus haut."
+        higher_too: "Cette fois aussi, il était plus haut, de %{change}."
+        lower: "Cette fois, il était %{change} plus bas."
+        lower_too: "Cette fois aussi, il était plus bas, de %{change}."
+        unchanged: "Cette fois, il était à peu près inchangé."
       later:
-        raised_html: "<strong>%{after} après la première hausse, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
-        cut_html: "<strong>%{after} après la première baisse, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+        raised_html:
+          one: "<strong>%{after} après la première hausse précédente, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+          other: "<strong>%{after} après les premières hausses précédentes, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+        cut_html:
+          one: "<strong>%{after} après la première baisse précédente, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
+          other: "<strong>%{after} après les premières baisses précédentes, il était plus haut dans %{rises} cas sur %{count}</strong>, contre %{any} du temps après un jour quelconque."
       chance:
         lower: "%{later}, %{share} des groupes de %{count} jours ordinaires tirés au hasard étaient plus hauts aussi rarement, ou moins."
         higher: "%{later}, %{share} des groupes de %{count} jours ordinaires tirés au hasard étaient plus hauts aussi souvent, ou plus."
         common: "Le hasard donne facilement un écart de cette taille."
-        rare: "Le hasard donne rarement un écart de cette taille\u00a0: il se remarque."
+        rare_many: "Le hasard donne rarement un écart de cette taille\u00a0: il se remarque."
+        rare: "Le hasard donne rarement un écart de cette taille à une seule question."
+        rare_among: "Le hasard donne rarement un écart de cette taille à une seule question. Or cette page en pose %{questions}, une par sorte de tournant et par période, et sur %{questions} questions, le hasard seul en donne une comme celle-ci environ %{luck} du temps."
+      under_one: "moins de 1\u00a0%"
       few: "Mais %{count} cas ne prouvent rien, et rien de tout cela ne dit ce que fera la Bourse ensuite."
     later:
       month: "Un mois plus tard"
@@ -69,6 +89,7 @@ fr:
         cut: "Le dernier tournant est la première baisse du %{date}, à %{rate}."
       sessions: "Séances depuis"
       sessions_note: "Jusqu'à la clôture du %{date}"
+      pending: "Sa première clôture n'est pas encore là"
       index: "S&P 500 depuis"
       index_note: "Depuis la clôture de ce jour-là"
       rate: "Taux de la Fed"
@@ -105,6 +126,7 @@ fr:
       of: "%{rises} sur %{count}"
       any: "Jour quelconque"
       any_note: "et à quelle fréquence plus haut"
+      under_way: "Le milieu et les comptes laissent de côté le tournant en cours, du %{date}."
       recessions_html: "Le %{nber} date deux récessions sur ces années\u00a0: de mars à novembre 2001, et de décembre 2007 à juin 2009. Les premières baisses de janvier 2001 et de septembre 2007 les ont précédées de quelques mois."
     rule:
       title: "Ce qui compte comme un tournant"

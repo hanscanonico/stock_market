@@ -11,8 +11,8 @@ module MarketEvents
     attr_reader :share
 
     # +changes+ are those after the cases, +ordinary+ those after every day that could have been one.
-    def self.of(changes, ordinary, random:, measure: Median.method(:of))
-      drawn = Array.new(DRAWS) { measure.call(ordinary.sample(changes.size, random: random)) }
+    def self.of(changes, ordinary, random:, measure: Median.method(:of), draws: DRAWS)
+      drawn = Array.new(draws) { measure.call(ordinary.sample(changes.size, random: random)) }
       new(measure.call(changes), measure.call(ordinary), drawn)
     end
 

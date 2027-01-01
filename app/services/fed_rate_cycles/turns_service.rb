@@ -12,14 +12,17 @@ module FedRateCycles
     KINDS = %i[raised cut].freeze
     # Random groups say nothing of fewer turns than this.
     FEWEST_TURNS = 5
+    # Enough that the share of random groups shown stays put from one close to the next.
+    DRAWS = 10_000
 
     # +date+: the close the clock starts from; +changes+: one per horizon, nil where the closes don't reach that far;
     # +line+: what 1 became at each session up to the last horizon; +sessions+ and +since+ run to the last close.
     Turn = Data.define(:decision, :date, :changes, :line, :sessions, :since) do
       delegate :kind, to: :decision
     end
-    # +rows+: for each kind, one BesideAnyDay::Row per horizon.
-    Result = Data.define(:first_date, :as_of, :horizons, :turns, :rows)
+    # +rows+: for each kind, one BesideAnyDay::Row per horizon, of the turns before the last one, the turn under way;
+    # +luck+: in %, how often chance alone makes one of the +questions+ those rows test rare.
+    Result = Data.define(:first_date, :as_of, :horizons, :turns, :rows, :luck, :questions)
 
     def initialize(turns: FedMeetings.turns)
       @turns = turns
@@ -40,14 +43,30 @@ module FedRateCycles
       horizons = horizons_of(@asset)
       turns = starts.map { |decision, session| found(decision, bars, session, horizons.values) }
       first = starts.values.min
-      Result.new(first_date: bars[first].first, as_of: bars.last.first, horizons: horizons, turns: turns,
-                 rows: rows(turns, bars.drop(first).map(&:last), horizons))
+      ordinary = bars.drop(first).map(&:last)
+      rows = rows(turns.reject { it.decision == @turns.last }, ordinary, horizons)
+      Result.new(first_date: bars[first].first, as_of: bars.last.first, horizons: horizons, turns: turns, rows: rows,
+                 **luck(rows, ordinary, horizons))
     end
 
     def rows(turns, ordinary, horizons)
       KINDS.index_with do |kind|
-        rows_beside_any_day(turns.select { it.kind == kind }.map(&:changes), ordinary, horizons, fewest: FEWEST_TURNS)
+        rows_beside_any_day(turns.select { it.kind == kind }.map(&:changes), ordinary, horizons,
+                            fewest: FEWEST_TURNS, draws: DRAWS)
       end
+    end
+
+    def luck(rows, ordinary, horizons)
+      questions = questions(rows, ordinary, horizons)
+      { luck: (questions.share(random) if questions.count > 1), questions: questions.count }
+    end
+
+    # A question for each kind and horizon that the rows test against chance.
+    def questions(rows, ordinary, horizons)
+      sizes = rows.values.map { |kind| kind.select(&:rise_chance).to_h { |row| [row.horizon, row.cases.total] } }
+      rises = MarketEvents::ManyQuestions.rises(ordinary, horizons.slice(*sizes.flat_map(&:keys)))
+      MarketEvents::ManyQuestions.new(rises: rises, any: rows.fetch(:raised).to_h { [it.horizon, it.any.rise_share] },
+                                      sizes: sizes)
     end
 
     # The close of the day, or of the next session after days shut, but never the first of a history begun later.

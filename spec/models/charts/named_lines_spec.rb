@@ -39,6 +39,25 @@ RSpec.describe Charts::NamedLines do
     expect(chart.ends.find(&:chosen).name).to eq("2026")
   end
 
+  it "names no line a session short of the end" do
+    lines["2026"] = [1, 1, 1, 0.99]
+
+    expect(chart.ends.map(&:name)).not_to include("2026")
+  end
+
+  it "moves each of several names ending together down from the one above it", :aggregate_failures do
+    lines.merge!("2001" => [1, 1.1, 1.2, 1.3, 1.2], "2007" => [1, 1.1, 1.2, 1.3, 1.2], "2019" => [1, 1.1, 1.2, 1.3, 1.2])
+
+    expect(ends).to eq("1997" => 0.0, "1994" => 7.0, "2001" => 15.6, "2007" => 22.6, "2019" => 29.6, "2015" => 36.6,
+                       "1999" => 100.0)
+  end
+
+  it "moves several names ending at the bottom up from the one below it" do
+    lines.merge!("2001" => [1, 0.9, 0.8, 0.7, 0.5], "2007" => [1, 0.9, 0.8, 0.7, 0.5])
+
+    expect(chart.ends.last(3).map(&:down)).to eq([86.0, 93.0, 100.0])
+  end
+
   context "when the lowest end at its bottom" do
     it "keeps the names in the box", :aggregate_failures do
       lines["2015"] = [1, 0.6, 0.55, 0.52, 0.51]

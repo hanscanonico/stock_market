@@ -30,8 +30,9 @@ RSpec.describe FedRateCycles::TurnsService do
     expect(turn(dates[50]).line.size).to eq(505)
   end
 
-  it "sets any day since the first turn beside each kind", :aggregate_failures do
-    expect(row(:raised, :month).cases).to have_attributes(total: 2, rises: 1)
+  it "sets the turns before the one under way beside any day since the first turn", :aggregate_failures do
+    expect(row(:raised, :month).cases).to have_attributes(total: 1, rises: 1)
+    expect(row(:cut, :month).cases).to have_attributes(total: 2, rises: 2)
     expect(row(:cut, :two_years).cases).to have_attributes(total: 1, rises: 1)
     expect(row(:raised, :month).any).to eq(row(:cut, :month).any)
     expect(row(:raised, :month).any.total).to eq(700 - 50 - 21)
@@ -41,17 +42,41 @@ RSpec.describe FedRateCycles::TurnsService do
     expect(result.rows.values.flatten.map(&:rise_chance).uniq).to eq([nil])
   end
 
-  it "tests the gaps against chance from five turns" do
+  it "tests the gaps against chance from five turns", :aggregate_failures do
     stub_const("#{described_class}::FEWEST_TURNS", 2)
 
-    expect(row(:raised, :month).rise_chance.higher?).to be(false)
+    expect(row(:cut, :month).rise_chance.higher?).to be(true)
+    expect(row(:raised, :month).rise_chance).to be_nil
   end
 
-  it "tests a kind against chance with five turns of it, and not the other with four", :aggregate_failures do
-    stub_fed_decisions((0..9).map { |change| [dates[10 + (50 * change)], change.even? ? 1.5 : 1.25] })
+  it "tests a kind against chance with five earlier turns of it, and not the other with four", :aggregate_failures do
+    stub_fed_decisions((0..10).map { |change| [dates[10 + (50 * change)], change.even? ? 1.5 : 1.25] })
 
     expect(row(:cut, :month).rise_chance).to be_present
     expect(row(:raised, :month).rise_chance).to be_nil
+    expect(result.questions).to eq(3)
+  end
+
+  it "asks one question per kind and horizon with five earlier turns known, and says how often luck makes one rare",
+     :aggregate_failures do
+    stub_fed_decisions((0..11).map { |change| [dates[5 + (45 * change)], change.even? ? 1.5 : 1.25] })
+
+    expect(result.questions).to eq(4 + 3)
+    expect(result.luck).to be_between(0, 100)
+  end
+
+  it "says how often luck makes one of two questions rare" do
+    sessions = [*(1..9).map { it * 10 }, 600, 660]
+    stub_fed_decisions(sessions.each_with_index.map { |session, change| [dates[session], change.even? ? 1.5 : 1.25] })
+
+    expect([result.questions, result.luck]).to match([2, be_between(0, 100)])
+  end
+
+  it "says nothing of luck with a single question" do
+    sessions = [*(1..9).map { it * 10 }, 650, 660]
+    stub_fed_decisions(sessions.each_with_index.map { |session, change| [dates[session], change.even? ? 1.5 : 1.25] })
+
+    expect([result.questions, result.luck]).to eq([1, nil])
   end
 
   it "has nothing to show before the first turn has a close" do

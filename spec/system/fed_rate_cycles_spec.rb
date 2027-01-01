@@ -19,17 +19,18 @@ RSpec.describe "Stocks once the Fed turns" do
     within("main") { click_link "Stocks once the Fed turns" }
 
     expect(find_by_id("fed_turn_answer")).to have_text(
-      "The Fed started raising rates again on #{dates[650].strftime('%B %-d, %Y')}. A month later, the S&P 500 was " \
-      "1.8% lower. It was lower a month after 1 of the 2 first rises since 2020. After any day since March 2020, that " \
-      "happened 6% of the time. A year after the first rise, it was higher in 1 case out of 1, against 100% of the " \
-      "time after any day."
+      "The Fed started raising rates again on #{dates[650].strftime('%B %-d, %Y')}. A month after the only earlier " \
+      "first rise since 2020, the S&P 500 was lower in 0 case out of 1, against 6% of the time after any day since " \
+      "March 2020. This time, it was 1.8% lower. A year after the earlier first rise, it was higher in 1 case out of " \
+      "1, against 100% of the time after any day."
     )
     expect(page).to have_text("The last turn was the first rise of #{dates[650].strftime('%B %-d, %Y')}, to 1.00–\u20601.25%.")
     expect(find_by_id("fed_turn_now")).to have_text("49")
     expect(find_by_id("fed_turn_now")).to have_text("−4.3%")
     expect(rows("fed_turns_raised_table")).to include("#{day(dates[650])} To 1.00–1.25% | −2% | — | — | — | —",
-                                                      "Middle one and how many higher | +1% 1 of 2 | +9% 1 of 1 | +18% 1 of 1 | " \
+                                                      "Middle one and how many higher | +3% 1 of 1 | +9% 1 of 1 | +18% 1 of 1 | " \
                                                       "+36% 1 of 1 | —")
+    expect(page).to have_text("The middle one and the counts leave out the turn under way, of #{day(dates[650])}.")
     expect(rows("fed_turns_cut_table").first(2)).to eq(["Decision | 1 month | 3 months | 6 months | 1 year | 2 years",
                                                         "#{day(dates[50])} To 1.00–1.25% | +4% | +11% | +23% | +46% | +92%"])
     expect(page).to have_css("figure.named-lines-chart path.named-lines-other")
@@ -60,10 +61,32 @@ RSpec.describe "Stocks once the Fed turns" do
     visit "/fr/fed-rate-cycles"
 
     expect(find_by_id("fed_turn_answer")).to have_text(
-      "La Fed a recommencé à relever ses taux le #{I18n.l(dates[650], format: :long, locale: :fr)}. Un mois plus tard, " \
-      "le S&P 500 était 1,8 % plus bas."
+      "La Fed a recommencé à relever ses taux le #{I18n.l(dates[650], format: :long, locale: :fr)}. Un mois après la " \
+      "seule première hausse précédente depuis 2020"
     )
+    expect(find_by_id("fed_turn_answer")).to have_text("Cette fois, il était 1,8 % plus bas.")
     expect(page).to have_text("Chaque première baisse depuis 2020")
+  end
+
+  it "tells of a new cut before its first close and at it, and opens the chart on the cuts", :aggregate_failures do
+    dates = seed_fed_market
+    earlier = [[dates[10], 1.5], [dates[50], 1.25], [dates[100], 1.5], [dates[150], 1.25], [dates[200], 1.5]]
+    stub_fed_decisions([*earlier, [dates.last + 1, 1.25]])
+    visit "/fed-rate-cycles"
+
+    expect(find_by_id("fed_turn_answer")).to have_text("The Fed started cutting rates again on " \
+                                                       "#{(dates.last + 1).strftime('%B %-d, %Y')}. The first close to " \
+                                                       "count from isn't in yet. A month after the 2 earlier first cuts")
+    expect(find_by_id("fed_turn_now")).to have_text("Its first close isn't in yet")
+    expect(page).to have_text("The last turn was the first cut of #{(dates.last + 1).strftime('%B %-d, %Y')}")
+    expect(find_by_id("fed_turns_cut", visible: :all)).to be_checked
+
+    stub_fed_decisions([*earlier, [dates.last, 1.25]])
+    visit "/fr/fed-rate-cycles"
+    expect(find_by_id("fed_turn_answer")).to have_text("L'horloge part de la clôture du " \
+                                                       "#{I18n.l(dates.last, format: :long, locale: :fr)}, sans rien à " \
+                                                       "mesurer encore.")
+    expect(page).to have_text("Le milieu et les comptes laissent de côté le tournant en cours")
   end
 
   it "shows each turn without a chart while no kind has two" do

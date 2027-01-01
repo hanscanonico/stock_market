@@ -15,32 +15,48 @@ en:
       latest:
         raised_html: "<strong>The Fed started raising rates again on %{date}.</strong>"
         cut_html: "<strong>The Fed started cutting rates again on %{date}.</strong>"
-      at:
-        higher: "%{later}, the S&P 500 was %{change} higher."
-        lower: "%{later}, the S&P 500 was %{change} lower."
+      pending: "The first close to count from isn't in yet."
+      start: "The clock starts at the close of %{date}, with nothing to measure yet."
       so_far:
         higher: "%{sessions} later, the S&P 500 is %{change} higher."
         lower: "%{sessions} later, the S&P 500 is %{change} lower."
-      alike:
+        unchanged: "%{sessions} later, the S&P 500 is about unchanged."
+      earlier:
         raised:
-          higher: "It was higher %{after} after %{count} of the %{total} first rises since %{year}."
-          lower: "It was lower %{after} after %{count} of the %{total} first rises since %{year}."
+          higher:
+            one: "%{after} after the only earlier first rise since %{year}, the S&P 500 was higher in %{alike} case out of 1, against %{share} of the time after any day since %{since}."
+            other: "%{after} after the %{count} earlier first rises since %{year}, the S&P 500 was higher in %{alike} of them, against %{share} of the time after any day since %{since}."
+          lower:
+            one: "%{after} after the only earlier first rise since %{year}, the S&P 500 was lower in %{alike} case out of 1, against %{share} of the time after any day since %{since}."
+            other: "%{after} after the %{count} earlier first rises since %{year}, the S&P 500 was lower in %{alike} of them, against %{share} of the time after any day since %{since}."
         cut:
-          higher: "It was higher %{after} after %{count} of the %{total} first cuts since %{year}."
-          lower: "It was lower %{after} after %{count} of the %{total} first cuts since %{year}."
-      any: "After any day since %{since}, that happened %{share} of the time."
+          higher:
+            one: "%{after} after the only earlier first cut since %{year}, the S&P 500 was higher in %{alike} case out of 1, against %{share} of the time after any day since %{since}."
+            other: "%{after} after the %{count} earlier first cuts since %{year}, the S&P 500 was higher in %{alike} of them, against %{share} of the time after any day since %{since}."
+          lower:
+            one: "%{after} after the only earlier first cut since %{year}, the S&P 500 was lower in %{alike} case out of 1, against %{share} of the time after any day since %{since}."
+            other: "%{after} after the %{count} earlier first cuts since %{year}, the S&P 500 was lower in %{alike} of them, against %{share} of the time after any day since %{since}."
+      this_time:
+        higher: "This time, it was %{change} higher."
+        higher_too: "This time, it was %{change} higher too."
+        lower: "This time, it was %{change} lower."
+        lower_too: "This time, it was %{change} lower too."
+        unchanged: "This time, it was about unchanged."
       later:
         raised_html:
-          one: "<strong>%{after} after the first rise, it was higher in %{rises} case out of %{count}</strong>, against %{any} of the time after any day."
-          other: "<strong>%{after} after the first rise, it was higher in %{rises} cases out of %{count}</strong>, against %{any} of the time after any day."
+          one: "<strong>%{after} after the earlier first rise, it was higher in %{rises} case out of %{count}</strong>, against %{any} of the time after any day."
+          other: "<strong>%{after} after the earlier first rises, it was higher in %{rises} cases out of %{count}</strong>, against %{any} of the time after any day."
         cut_html:
-          one: "<strong>%{after} after the first cut, it was higher in %{rises} case out of %{count}</strong>, against %{any} of the time after any day."
-          other: "<strong>%{after} after the first cut, it was higher in %{rises} cases out of %{count}</strong>, against %{any} of the time after any day."
+          one: "<strong>%{after} after the earlier first cut, it was higher in %{rises} case out of %{count}</strong>, against %{any} of the time after any day."
+          other: "<strong>%{after} after the earlier first cuts, it was higher in %{rises} cases out of %{count}</strong>, against %{any} of the time after any day."
       chance:
         lower: "%{later}, %{share} of random groups of %{count} ordinary days were higher as seldom or less."
         higher: "%{later}, %{share} of random groups of %{count} ordinary days were higher as often or more."
         common: "Chance gives a gap that size easily."
-        rare: "Chance rarely gives a gap that size: it stands out."
+        rare_many: "Chance rarely gives a gap that size: it stands out."
+        rare: "Chance rarely gives a gap that size to one question."
+        rare_among: "Chance rarely gives a gap that size to one question. Yet this page asks %{questions}, one for each kind of turn and period, and across %{questions} questions, chance alone gives one like it about %{luck} of the time."
+      under_one: "under 1%"
       few: "But %{count} cases prove nothing, and none of this says what stocks will do next."
     later:
       month: "A month later"
@@ -73,6 +89,7 @@ en:
         cut: "The last turn was the first cut of %{date}, to %{rate}."
       sessions: "Sessions since"
       sessions_note: "To the close of %{date}"
+      pending: "Its first close isn't in yet"
       index: "S&P 500 since"
       index_note: "From the close of that day"
       rate: "Fed rate"
@@ -109,6 +126,7 @@ en:
       of: "%{rises} of %{count}"
       any: "Any day"
       any_note: "and how often higher"
+      under_way: "The middle one and the counts leave out the turn under way, of %{date}."
       recessions_html: "The %{nber} dates two recessions in these years: from March to November 2001, and from December 2007 to June 2009. The first cuts of January 2001 and September 2007 came a few months before them."
     rule:
       title: "What counts as a turn"

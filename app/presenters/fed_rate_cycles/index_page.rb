@@ -9,7 +9,7 @@ module FedRateCycles
 
     def self.build = new
 
-    delegate :first_date, :as_of, :horizons, to: :result, allow_nil: true
+    delegate :first_date, :as_of, :horizons, :luck, :questions, to: :result, allow_nil: true
 
     def result = @result ||= TurnsService.call
     def last_date = as_of
@@ -23,36 +23,48 @@ module FedRateCycles
     def rows(kind) = result.rows.fetch(kind)
     def row(kind, horizon) = rows(kind).find { it.horizon == horizon }
 
-    # The last turn of all, the one under way.
-    def latest = result.turns.last
+    # The decision of the last turn of all, the one under way, and its figures: nil until the close it starts from.
+    def current = FedMeetings.turns.last
+    def latest = result.turns.find { it.decision == current }
+    delegate :kind, to: :current
+    def pending? = latest.nil?
+    def started? = !pending? && latest.sessions.positive?
 
     # The longest horizon the latest turn has reached, nil before the first.
     def reached
-      known = latest.changes.rindex(&:itself)
+      known = latest&.changes&.rindex(&:itself)
       horizons.keys[known] if known
     end
 
     # The first of LATER beyond the horizon reached that earlier turns of the same kind have reached.
     def later
       LATER.find do |horizon|
-        horizons.keys.index(horizon) > horizons.keys.index(reached || :month) &&
-          row(latest.kind, horizon).cases.total.positive?
+        horizons.keys.index(horizon) > horizons.keys.index(reached || :month) && row(kind,
+                                                                                     horizon).cases.total.positive?
       end
     end
 
     def change_at(found, horizon) = found.changes[horizons.keys.index(horizon)]
 
-    # The turns of the latest one's kind that were on the same side of their start as it, after +horizon+.
+    # As EventOutcome counts: higher above zero, lower otherwise, however it rounds.
+    def lower_at?(horizon) = !change_at(latest, horizon).positive?
+
+    # The earlier turns of the latest one's kind on its side after +horizon+.
     def alike(horizon)
-      lower = change_at(latest, horizon).negative?
-      outcome = row(latest.kind, horizon).cases
-      lower ? outcome.total - outcome.rises : outcome.rises
+      outcome = row(kind, horizon).cases
+      lower_at?(horizon) ? outcome.total - outcome.rises : outcome.rises
     end
+
+    # The switch opens on the kind of the turn under way.
+    def opening_kind = charted.include?(kind) ? kind : charted.sole
 
     def chart(kind)
       found = turns(kind)
-      lines = found.to_h { [it.date.year.to_s, it.line] }
-      Charts::NamedLines.new(window: horizons[:two_years], lines: lines, chosen: found.last.date.year.to_s)
+      names = line_names(found)
+      Charts::NamedLines.new(window: horizons[:two_years], lines: found.zip(names).to_h do |turn, name|
+        [name, turn.line]
+      end,
+                             chosen: names.last)
     end
 
     def last_change = FedMeetings.changes.last
@@ -62,5 +74,13 @@ module FedRateCycles
     def first_change = FedMeetings.changes.first
     def first_turn = FedMeetings.turns.first
     def sources = FedMeetings::SOURCES
+
+    private
+
+    # Each line by its year, or by its month too where two turns of the kind share a year.
+    def line_names(found)
+      years = found.map { it.date.year }
+      found.map { |turn| years.count(turn.date.year) > 1 ? I18n.l(turn.date, format: "%b %Y") : turn.date.year.to_s }
+    end
   end
 end
