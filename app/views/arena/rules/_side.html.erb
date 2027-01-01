@@ -3,11 +3,11 @@
 <p class="text-sm text-muted mt-1 mb-3"><%= t("arena.rulebook.form.#{side}_hint") %></p>
 <% shown, others = form.rule_rows(side) %>
 <% shown.each_with_index do |rule, index| %>
-  <%= render "arena/rules/rule", rule: rule, side: side, index: index %>
+  <%= render "arena/rules/rule", rule: rule, side: side, index: index, watched: form.watched_assets %>
 <% end %>
 <% others.each.with_index(shown.size) do |rule, index| %>
   <details class="arena-rule-more" data-controller="open-on-invalid" data-action="invalid->open-on-invalid#open:capture">
     <summary><%= t("arena.rulebook.form.another_#{side}") %></summary>
-    <%= render "arena/rules/rule", rule: rule, side: side, index: index %>
+    <%= render "arena/rules/rule", rule: rule, side: side, index: index, watched: form.watched_assets %>
   </details>
 <% end %>

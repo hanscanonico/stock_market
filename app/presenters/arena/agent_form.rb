@@ -70,6 +70,7 @@ module Arena
     end
 
     def chosen_assets = @chosen_assets ||= assets_named(rulebook.symbols)
+    def watched_assets = @watched_assets ||= Asset.where(symbol: rulebook.watched_symbols).to_a
     def rotation_assets = @rotation_assets ||= assets_named(rotation.listed)
     def refuge_assets = @refuge_assets ||= rotation.refuge_symbol ? assets_named(rotation.refuge_symbol) : []
 

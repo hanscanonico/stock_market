@@ -956,7 +956,7 @@ fr:
       label: "Pages"
       previous: "Précédent"
       next: "Suivant"
-      place: "Page %{page}\u00a0sur\u00a0%{pages}"
+      place: "Page %{page}\_sur\_%{pages}"
       size: "Par page"
     chart:
       line: "Courbe"
@@ -1193,6 +1193,18 @@ fr:
         trailing_stop: "Vend à la première clôture inférieure d'au moins %{trailing_stop} % à son sommet, la plus haute clôture depuis l'achat"
       and: "et que"
       or: "ou que"
+      watched:
+        price: "%{asset} %{comparator} %{line}"
+        indicator: "%{asset} a %{series} %{side} %{line}"
+        unquoted: "%{asset} n'est plus coté ici : les règles qui le lisent ne sont jamais remplies"
+        sides:
+          is_above: "au-dessus de"
+          is_below: "en dessous de"
+          crosses_above: "qui passe au-dessus de"
+          crosses_below: "qui passe en dessous de"
+        percent: "%{number}\_%"
+        rate: "le %{name}"
+        pair: "le cours %{pair}"
       series:
         price: { value: "le prix" }
         sma: { value: "sa moyenne à %{days} jours" }
@@ -1230,9 +1242,11 @@ fr:
           strongest: "Les plus fortes hausses du mois"
           weakest: "Les plus fortes baisses du mois"
         choose: "Choisir un indicateur"
+        this_asset: "Cet actif"
+        watch: "Ce que lit la règle : l'actif acheté, ou un autre instrument"
         number: "Un nombre"
         buy: "Acheter quand"
-        buy_hint: "Toutes les règles doivent être vraies à la clôture du jour. Le nombre à côté d'un indicateur est sa durée en jours, à partir de 2."
+        buy_hint: "Toutes les règles doivent être vraies à la clôture du jour. Le nombre à côté d'un indicateur est sa durée en jours, à partir de 2. Une règle peut lire un autre instrument que celui qu'elle achète, comme le VIX : un nombre est alors dans l'unité de cet instrument, en points pour un indice."
         another_buy: "Ajouter une règle d'achat"
         sell: "Vendre quand"
         sell_hint: "Une seule règle suffit. Sans règle de vente, ni objectif de gain, ni stop suiveur, la vente a lieu quand une règle d'achat cesse d'être vraie."
@@ -1287,6 +1301,14 @@ fr:
         name: "Moyenne à 200 jours"
         pitch: "Détient des fonds seulement tant que leur prix dépasse leur moyenne à 200 jours."
         rule: "Détenir %{asset} seulement tant que le prix dépasse la moyenne des 200 dernières séances."
+      buy_on_fear:
+        name: "Acheter quand le VIX dépasse 30"
+        pitch: "Achète le fonds S&P 500 quand le VIX, la jauge de la peur des marchés, clôture au-dessus de 30, et le revend quand il repasse sous 20."
+        rule: "Acheter SPY quand le VIX clôture au-dessus de 30. Revendre quand il clôture sous 20."
+      tqqq_on_qqq_trend:
+        name: "TQQQ tant que QQQ dépasse sa moyenne à 200 jours"
+        pitch: "Détient TQQQ, un fonds qui bouge chaque jour trois fois plus que le Nasdaq-100, seulement tant que QQQ, le fonds Nasdaq-100 ordinaire, dépasse sa moyenne à 200 jours."
+        rule: "Détenir TQQQ seulement tant que le prix de QQQ dépasse la moyenne de ses 200 dernières séances."
     strategies:
       custom_rules: "Applique les règles d'achat et de vente de son propriétaire."
       fixed_mix: "Détient les actifs choisis par son propriétaire dans des proportions fixes, comme 60\_% d'actions et 40\_% d'obligations, et peut les y ramener à intervalles réguliers."
@@ -1892,6 +1914,7 @@ fr:
               too_short_to_keep: "Trop court pour garder les %{years} dernières années pour la fin : commencez au moins un an avant elles."
             starts_on:
               before_history: "est trop ancienne : les actifs de cette stratégie ont assez d'historique à partir du %{date}."
+              before_watched_history: "est trop ancienne : %{asset}, que lisent ses règles, a assez d'historique à partir du %{date}."
             ends_on:
               shorter_than_a_month: "doit être au moins un mois après la date de début."
               shorter_than_a_round: "doit laisser au moins une manche complète (%{horizon}) après la date de début."
@@ -1976,7 +1999,9 @@ fr:
             indicator_kind:
               never_settles: "dépend de tout l'historique des cours et ne peut pas servir dans une stratégie"
             base:
-              price_needs_an_indicator: "comparez le prix à un indicateur, comme une moyenne mobile, car un seul nombre ne convient pas à tous les actifs"
+              price_needs_an_indicator: "comparez le prix à un indicateur, comme une moyenne mobile, ou nommez l'instrument qu'elle lit, car un seul nombre ne convient pas à tous les actifs"
+            comparator:
+              crossing_elsewhere: "ne peut être que « est au-dessus de » ou « est en dessous de » sur un autre instrument, dont les clôtures ne tombent pas les mêmes jours"
         arena/mix:
           attributes:
             base:
@@ -1997,6 +2022,9 @@ fr:
               stop_loss_out_of_range: "Le stop-loss doit être un nombre entre 1 et 90."
               take_profit_out_of_range: "L'objectif de gain doit être un nombre entre 1 et 1 000."
               trailing_stop_out_of_range: "Le stop suiveur doit être un nombre entre 1 et 90."
+              unwatchable: "Il n'y a pas de cours à lire pour %{symbols} : choisissez un autre instrument."
+              rate_as_a_fraction: "%{asset} s'écrit en pourcentage : %{number} veut dire %{number}\u00a0%. Pour %{percent}\u00a0%, écrivez %{percent}."
+              number_in_another_unit: "Depuis son premier cours, %{asset} a clôturé entre %{low} et %{high} : %{number} est donc dans une autre unité. Écrivez le nombre comme son cours est affiché : en points pour un indice, dans sa devise pour une action."
 
   attributes:
     indicator_kind: "Indicateur"

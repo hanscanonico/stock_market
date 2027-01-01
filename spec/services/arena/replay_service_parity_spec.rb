@@ -173,6 +173,51 @@ RSpec.describe Arena::ReplayService do
     end
   end
 
+  context "with rules that watch another instrument" do
+    let(:us_holidays) { [Date.new(2025, 1, 20), Date.new(2025, 2, 17)] }
+    let(:us_silent) { (Date.new(2025, 3, 3)..Date.new(2025, 3, 6)).to_a }
+
+    def watched(comparator, threshold, symbol = "^VIX")
+      { "indicator_kind" => "price", "comparator" => comparator, "threshold" => threshold, "watch" => symbol }
+    end
+
+    # A fear gauge closed on US holidays and silent for four weekdays, when its rules can't tell, and an Asian index.
+    def seed_watched
+      weekdays_all = weekdays(history_from, ends_on)
+      seed_walk(create(:asset, symbol: "^VIX", currency: "USD", assetable: build(:assets_index)),
+                weekdays_all - us_holidays - us_silent, seed: 90, start: 20.0)
+      seed_walk(create(:asset, symbol: "^N225", currency: "JPY", assetable: build(:assets_index)),
+                weekdays_all - [Date.new(2025, 2, 11)], seed: 91, start: 38_000.0)
+    end
+
+    it "keeps the same books as the live engine, across markets that close at other hours and on other days" do
+      stub_const("Arena::Replay::Market::CHUNK_DAYS", 25)
+      seed_market
+      seed_watched
+      agents = [
+        create(:arena_agent, strategy_key: "custom_rules", horizon: "continuous", public: false, user: create(:user),
+                             config: { "category" => "crypto", "top_n" => 2,
+                                       "buy" => [watched("is_above", 14.8)], "sell" => [watched("is_below", 14.4)] }),
+        create(:arena_agent, strategy_key: "custom_rules", horizon: "month",
+                             config: { "symbols" => ["AIR.PA"], "buy" => [watched("is_above", 14.6)] }),
+        create(:arena_agent, strategy_key: "custom_rules", horizon: "continuous", public: false, user: create(:user),
+                             config: { "category" => "stock", "top_n" => 3, "rank_by" => "strongest",
+                                       "buy" => [{ "indicator_kind" => "price", "comparator" => "is_above",
+                                                   "compare_kind" => "sma", "compare_period" => 10,
+                                                   "compare_output" => "value", "watch" => "^N225" },
+                                                 { "indicator_kind" => "rsi", "period" => 9, "output" => "value",
+                                                   "comparator" => "is_below", "threshold" => 60 }] })
+      ]
+      advance_live(agents)
+      runs = replay_each(agents)
+
+      aggregate_failures do
+        expect_same_books(runs)
+        expect(runs.map { |_agent, run| run.rounds.sum(&:trades_count) }).to all(be > 4)
+      end
+    end
+  end
+
   context "with fixed mixes" do
     def create_mixes
       user = create(:user, :pro)

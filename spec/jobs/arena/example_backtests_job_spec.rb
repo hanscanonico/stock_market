@@ -16,7 +16,7 @@ RSpec.describe Arena::ExampleBacktestsJob do
     queued = enqueued_jobs.select { |job| job["job_class"] == "Arena::ExampleBacktestJob" }
     expect(queued.pluck("arguments")).to match_array(
       Arena::RuleTemplate.all.map(&:key).product([nil, *Arena::Example::ASSETS]) - [["golden_cross", nil], %w[breakout SPY]] +
-        (Arena::Classic.all.map(&:id) - ["permanent"]).product([nil])
+        Arena::RuleTemplate.every.select(&:fixed?).map(&:key).product([nil]) + (Arena::Classic.all.map(&:id) - ["permanent"]).product([nil])
     )
     expect(queued.pluck("queue_name")).to all(eq("backtests"))
   end

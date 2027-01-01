@@ -54,9 +54,13 @@ module Arena
 
         # Each side is computed once over the loaded chunk: no indicator reads a later bar
         # (spec/models/arena/rule_spec.rb), so the value on a day is the one that day would have seen.
-        def state(condition)
-          left, right = (@sides[condition] ||= sides_of(condition))
-          condition.state_for(on_the_day(left), on_the_day(right))
+        def state(condition) = state_at(condition, @visible)
+
+        # The state on its last bar dated on or before +through+, with that bar's date.
+        def state_through(condition, through)
+          seen = @visible
+          seen -= 1 while seen.positive? && @bars[seen - 1].date > through
+          seen.zero? ? [:cant_tell, nil] : [state_at(condition, seen), @bars[seen - 1].date]
         end
 
         private
@@ -80,9 +84,12 @@ module Arena
           spec.series(@float_bars)
         end
 
-        def on_the_day(series)
-          [(series[@visible - 2] if @visible > 1), (series[@visible - 1] if @visible.positive?)]
+        def state_at(condition, seen)
+          left, right = (@sides[condition] ||= sides_of(condition))
+          condition.state_for(at(left, seen), at(right, seen))
         end
+
+        def at(series, seen) = [(series[seen - 2] if seen > 1), (series[seen - 1] if seen.positive?)]
       end
 
       attr_reader :trading_days
@@ -94,7 +101,8 @@ module Arena
         @keep_rows = [KEEP_ROWS, agent.strategy.window_rows].max
         @columns = [:asset_id, :date, *agent.strategy.bar_columns]
         @candidates = UniverseService.candidates(agent).to_a
-        @series = @candidates.to_h { |asset| [asset.id, Series.new] }
+        @watched = Asset.where(symbol: agent.strategy.watched_symbols).index_by(&:symbol)
+        @series = [*@candidates, *@watched.values].to_h { |asset| [asset.id, Series.new] }
         @ends_on = ends_on
         @peaks = {}.compare_by_identity
         @trading_days = self.class.trading_days(starts_on..ends_on).pluck(:date)
@@ -121,7 +129,10 @@ module Arena
       # Arena::StoredMarket#signals over the bars in memory.
       def signals(assets, conditions, on:)
         seek(on)
-        conditions.product(assets).index_with { |condition, asset| @series[asset.id].state(condition) }
+        watched, own = conditions.partition(&:watched?)
+        answers = own.product(assets).index_with { |condition, asset| @series[asset.id].state(condition) }
+        watched.each { |condition| answers.merge!(watched_signals(assets, condition, on: on)) }
+        answers
       end
 
       # Kept for the day: every pass of a replay asks for the same ones, to trade and then to value what it holds.
@@ -161,6 +172,14 @@ module Arena
       end
 
       private
+
+      def watched_signals(assets, condition, on:)
+        watched = @watched[condition.watch]
+        closed_on = ->(traded) { traded.map(&:id).select { @series[it].last&.date == on } }
+        WatchedClose.signals(assets, condition, watched: watched, on: on, closed_on: closed_on) do |through|
+          @series[watched.id].state_through(condition, through)
+        end
+      end
 
       def seek(on)
         return if on == @on

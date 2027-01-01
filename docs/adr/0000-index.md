@@ -59,3 +59,4 @@ deliberately lightweight: context, the decision, and its consequences.
 | [0065](0065-joining-the-sp-500.md) | The S&P 500's members in one file, and each company it chose beside the members already in | Accepted |
 | [0066](0066-since-the-book.md) | Famous strategies are cut in two on the month the text that gave their rule came out | Accepted |
 | [0067](0067-fed-rate-cycles.md) | Fed rate cycles: every change since 1994 in FedMeetings, each turn from the close of its decision day | Accepted |
+| [0068](0068-watched-instruments.md) | A rule can read another instrument, at its last close known on the day | Accepted |

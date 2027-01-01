@@ -26,6 +26,7 @@ module Arena
     validate :rules_are_valid
     validate :crossing_has_a_sell_rule
     validate :limits_can_be_reached
+    validate :watched_instruments_priced
 
     # +fields+ is a submitted form or a saved config; rows left empty are dropped.
     def self.build(fields)
@@ -83,14 +84,18 @@ module Arena
       @rules ||= buy + sell
     end
 
+    # The other instruments its rules read.
+    def watched_symbols = rules.filter_map(&:watch).uniq
+    def rules_reading(symbol) = rules.select { |rule| rule.watch == symbol }
+
     # What makes it the same strategy as another, whatever each trades.
     def written_rules = to_config.slice("buy", "sell")
 
     # Whether +bar+, that of a day in progress, holds what the rules read.
     def readable_from?(bar) = rules.all? { |rule| rule.readable_from?(bar) }
 
-    def rows_needed
-      rules.flat_map(&:indicator_specs).map { |spec| Indicators::ConditionEvaluationService.window_for(spec) }.max || 0
+    def rows_needed(read = rules)
+      read.flat_map(&:indicator_specs).map { |spec| Indicators::ConditionEvaluationService.window_for(spec) }.max || 0
     end
 
     # The alerts that fire on every trade it makes: { buy: ..., sell: ... }. Empty with several buy rules, or an exit
@@ -98,7 +103,18 @@ module Arena
     def alerts
       return {} unless buy.one? && sell.all? { |rule| starts_apart?(rule, buy.first) }
 
-      { buy: buy.first.alert_when(starts: true), sell: exit_alert }.compact
+      # An indicator alert sets a price against another line only: a price level is a price alert's.
+      alerts = { buy: buy.first.alert_when(starts: true), sell: exit_alert }.compact
+      alerts.reject { |_side, condition| Rule.new(condition).price_level? }
+    end
+
+    # Each with the asset it is on, the instrument its rule reads; none on one no longer quoted.
+    def alert_forms
+      ids = Asset.still_quoted.where(symbol: [*watched_symbols, *symbols]).pluck(:symbol, :id).to_h
+      alerts.filter_map do |side, condition|
+        id = ids[condition["watch"] || symbols.first]
+        [side, condition.merge("asset_id" => id)] if id
+      end.to_h
     end
 
     def to_config
@@ -148,6 +164,44 @@ module Arena
         value = public_send(limit)
         errors.add(:base, :"#{limit}_out_of_range") unless value.nil? || (value.is_a?(Float) && range.cover?(value))
       end
+    end
+
+    def watched_instruments_priced
+      return if watched_symbols.empty?
+
+      assets = Asset.watchable.where(symbol: watched_symbols).index_by(&:symbol)
+      missing = watched_symbols - assets.keys
+      return errors.add(:base, :unwatchable, symbols: missing.to_sentence) if missing.any?
+
+      rules.select(&:price_level?).group_by(&:watch).each do |symbol, levels|
+        asset = assets.fetch(symbol)
+        range = asset.asset_values.pick(Arel.sql("MIN(close)"), Arel.sql("MAX(close)"))
+        levels.each { |rule| number_in_the_unit_of(asset, rule.finite_threshold, *range) }
+      end
+    end
+
+    # A number ten times away from every close the instrument ever had was written in another unit: percent as a
+    # fraction, cents as dollars.
+    def number_in_the_unit_of(asset, number, low, high)
+      return if number.nil? || high.nil?
+      return rate_as_a_fraction(asset, number) if fraction_of_a_rate?(asset, number, low..high)
+      return if number <= high * 10 && (low <= 0 || number >= low / 10)
+
+      errors.add(:base, :number_in_another_unit, asset: asset.name_in_text, number: rounded(number), low: rounded(low),
+                                                 high: rounded(high))
+    end
+
+    # 0.05 reads as 0.05%, which only the years of zero rates saw, and more often meant 5%.
+    def fraction_of_a_rate?(asset, number, closes) = asset.rate? && number < 1 && closes.cover?(number * 100)
+
+    def rate_as_a_fraction(asset, number)
+      errors.add(:base, :rate_as_a_fraction, asset: asset.name_in_text, number: rounded(number),
+                                             percent: rounded(number * 100))
+    end
+
+    def rounded(number)
+      ActiveSupport::NumberHelper.number_to_rounded(number, precision: 2, strip_insignificant_zeros: true,
+                                                            delimiter: I18n.t("number.format.delimiter"))
     end
 
     # A crossing holds for one day, so without a sell rule the next day would sell.

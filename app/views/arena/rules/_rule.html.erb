@@ -1,4 +1,4 @@
-<%# locals: (rule:, side:, index:) %>
+<%# locals: (rule:, side:, index:, watched:) %>
 <%= fields "config[#{side}][#{index}]" do |f| %>
   <div class="arena-rule" role="group" aria-label="<%= t("arena.rules.#{side}") %> <%= index + 1 %>"
        data-controller="indicator-alert"
@@ -6,6 +6,11 @@
        data-indicator-alert-saved-output-value="<%= rule.output %>"
        data-indicator-alert-saved-compare-period-value="<%= rule.compare_period %>"
        data-indicator-alert-saved-compare-output-value="<%= rule.compare_output %>">
+    <span class="arena-rule-watch">
+      <%= f.select :watch, arena_watch_options(rule, watched), { include_blank: t("arena.rulebook.form.this_asset"), selected: rule.watch },
+                   class: "form-select", "aria-label": t("arena.rulebook.form.watch"),
+                   data: asset_picker_data(tom_select_options_url_value: arena_assets_path(format: :json, watched: 1)) %>
+    </span>
     <%= f.select :indicator_kind, alert_indicator_options(Arena::Rule.configs, include_price: true),
                  { include_blank: t("arena.rulebook.form.choose"), selected: rule.indicator_kind },
                  class: "form-select", "aria-label": t("alerts.form.indicator"),

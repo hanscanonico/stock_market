@@ -11,9 +11,10 @@ module Arena
 
     attr_reader :template, :symbol
 
-    # The lists come first: they are what the overview opens on.
+    # The lists come first: they are what the overview opens on. A template that names its assets runs on them alone.
     def self.all
-      [nil, *ASSETS].flat_map { |symbol| RuleTemplate.all.map { |template| new(template: template, symbol: symbol) } }
+      RuleTemplate.every.map { |template| new(template: template) } +
+        ASSETS.flat_map { |symbol| RuleTemplate.all.map { |template| new(template: template, symbol: symbol) } }
     end
 
     def self.find(key, symbol = nil)
@@ -45,7 +46,7 @@ module Arena
     def strategy_key = "custom_rules"
 
     def form_params
-      { template: template.key, config: ({ symbols: symbols } if symbol) }.compact
+      { template: template.key, config: ({ symbols: symbols } if symbol), starts_on: template.starts_on }.compact
     end
 
     def key
@@ -54,9 +55,9 @@ module Arena
 
     private
 
-    def symbols = [symbol]
+    def symbols = symbol ? [symbol] : template.config["symbols"]
 
     # A whole list takes minutes.
-    def outdated?(stored) = symbol ? super : stored.finished_at < REFRESH_AFTER.ago
+    def outdated?(stored) = symbols ? super : stored.finished_at < REFRESH_AFTER.ago
   end
 end

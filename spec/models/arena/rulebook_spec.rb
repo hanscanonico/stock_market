@@ -123,6 +123,82 @@ RSpec.describe Arena::Rulebook do
     expect(described_class.build("category" => "stock", "buy" => [oversold]).own_numbers).to be_empty
   end
 
+  context "with a rule that watches another instrument" do
+    let(:fear) { { "indicator_kind" => "price", "comparator" => "is_above", "threshold" => "30", "watch" => "^VIX" } }
+    let(:calm) { fear.merge("comparator" => "is_below", "threshold" => "20") }
+
+    before do
+      vix = create(:asset, symbol: "^VIX", currency: "USD", assetable: build(:assets_index))
+      seed_asset_values(vix, [Date.new(2026, 12, 29), Date.new(2026, 12, 30)]) { |_date, i| { close: [9.5, 82.7][i] } }
+      vix.update_columns(asset_values_count: 2)
+      create(:etf, symbol: "SPY", asset_values_count: 2)
+    end
+
+    it "sets its price against a plain number, and keeps the instrument in its config" do
+      book = described_class.build("symbols" => ["SPY"], "buy" => [fear], "sell" => [calm])
+
+      expect(book.tap(&:validate).errors.full_messages).to be_empty
+      expect(book.to_config["buy"]).to eq([{ "indicator_kind" => "price", "comparator" => "is_above",
+                                             "threshold" => 30.0, "watch" => "^VIX" }])
+      expect(book.watched_symbols).to eq(["^VIX"])
+    end
+
+    it "still refuses a plain number for the price of the assets it trades" do
+      expect(errors_for("symbols" => ["SPY"], "buy" => [fear.except("watch")]).first)
+        .to include("one number can't fit every asset")
+    end
+
+    it "refuses a number in another unit than the instrument's prices" do
+      expect(errors_for("symbols" => ["SPY"], "buy" => [fear.merge("threshold" => "3000")]))
+        .to eq(["Since its first price, the VIX has closed between 9.5 and 82.7, so 3,000 must be in another unit. " \
+                "Write the number as its price is shown: in points for an index, in its currency for a share."])
+      expect(errors_for("symbols" => ["SPY"], "buy" => [fear.merge("threshold" => "0.9")])).to be_present
+      expect(errors_for("symbols" => ["SPY"], "buy" => [fear.merge("threshold" => "827")])).to be_empty
+    end
+
+    it "refuses a rate written as a fraction of one" do
+      rate = create(:asset, symbol: "^IRX", name: "US 3 Month Treasury", currency: "USD", assetable: build(:assets_interest_rate),
+                            asset_values_count: 2)
+      seed_asset_values(rate, [Date.new(2021, 6, 1), Date.new(2026, 12, 30)]) { |_date, i| { close: [0.01, 5.3][i] } }
+      level = ->(threshold) { [fear.merge("watch" => "^IRX", "threshold" => threshold)] }
+
+      expect(errors_for("symbols" => ["SPY"], "buy" => level.call("0.05")))
+        .to eq(["US 3 Month Treasury is in percent, so 0.05 means 0.05%. For 5%, write 5."])
+      expect(errors_for("symbols" => ["SPY"], "buy" => level.call("0.5"))).to be_empty
+      expect(errors_for("symbols" => ["SPY"], "buy" => level.call("4.5"))).to be_empty
+    end
+
+    it "refuses an instrument without prices" do
+      expect(errors_for("symbols" => ["SPY"], "buy" => [fear.merge("watch" => "NOPE")]))
+        .to eq(["There are no prices to read for NOPE: choose another instrument."])
+    end
+
+    it "refuses a crossing, which two markets' days can't agree on" do
+      expect(errors_for("symbols" => ["SPY"], "buy" => [fear.merge("comparator" => "crosses_above")]).first)
+        .to include("can only be “is above” or “is below” on another instrument")
+    end
+
+    it "offers alerts that carry the instrument they watch, but none on a price level, a price alert's" do
+      rsi = { "indicator_kind" => "rsi", "period" => "14", "output" => "value", "watch" => "^VIX" }
+      book = described_class.build("symbols" => ["SPY"], "buy" => [rsi.merge("comparator" => "is_above", "threshold" => "70")],
+                                   "sell" => [rsi.merge("comparator" => "is_below", "threshold" => "50")])
+
+      expect(book.alerts.transform_values { |alert| alert.values_at("comparator", "watch") })
+        .to eq(buy: %w[crosses_above ^VIX], sell: %w[crosses_below ^VIX])
+      expect(described_class.build("symbols" => ["SPY"], "buy" => [fear], "sell" => [calm]).alerts).to eq({})
+    end
+
+    it "never counts two rules on different instruments as exclusive" do
+      own = { "indicator_kind" => "price", "comparator" => "is_below", "compare_kind" => "sma",
+              "compare_period" => "200", "compare_output" => "value" }
+      watched = own.merge("comparator" => "is_above", "watch" => "QQQ")
+      rules = [own, watched].map { |fields| Arena::Rule.build(fields) }
+
+      expect(rules.first.excludes?(rules.last)).to be(false)
+      expect(rules.last.excludes?(Arena::Rule.build(own.merge("watch" => "QQQ")))).to be(true)
+    end
+  end
+
   describe "#alerts" do
     let(:overbought) { oversold.merge("comparator" => "is_above", "threshold" => 70) }
 

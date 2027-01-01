@@ -31,7 +31,7 @@ module Assistant
       shown = rule.displayed
       { indicator: shown.indicator_kind, period: shown.period, output: shown.output, comparator: shown.comparator,
         threshold: shown.finite_threshold, compare_indicator: shown.compare_kind, compare_period: shown.compare_period,
-        compare_output: shown.compare_output }.compact
+        compare_output: shown.compare_output, watch: shown.watch }.compact
     end
 
     # With the usual period, and the output of an indicator that has only one.

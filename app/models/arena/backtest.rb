@@ -37,7 +37,7 @@ module Arena
     }
     scope :reusable, -> { status_succeeded.or(in_progress) }
     # One stored result per RuleTemplate, one per Classic, and one per Example on a single asset.
-    scope :examples, -> { status_succeeded.where(example_key: RuleTemplate.all.map(&:key), example_symbol: nil) }
+    scope :examples, -> { status_succeeded.where(example_key: RuleTemplate.every.map(&:key), example_symbol: nil) }
     scope :classics, ->(kind = Classic) { status_succeeded.where(example_key: kind.all.map(&:id)) }
     scope :asset_examples, -> { status_succeeded.where.not(example_symbol: nil) }
     scope :books, -> { status_succeeded.where(example_key: Book.keys, example_symbol: nil) }

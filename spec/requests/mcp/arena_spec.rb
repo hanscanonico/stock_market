@@ -69,6 +69,19 @@ RSpec.describe "The Alpha Arena through MCP" do
       expect(main_text).to include("Dip buyer")
     end
 
+    it "creates rules that read another instrument, which it then gives back and the site words", :aggregate_failures do
+      create(:asset, symbol: "^VIX", name: "CBOE Volatility Index", currency: "USD", assetable: build(:assets_index), asset_values_count: 2)
+        .then { |vix| seed_asset_values(vix, [Date.new(2025, 3, 27), Date.new(2025, 3, 28)]) { |_, index| { close: 15 + index } } }
+      settings = { symbols: ["S0"], buy: [{ indicator: "price", comparator: "is_above", threshold: 30, watch: "^vix" }],
+                   sell: [{ indicator: "price", comparator: "is_below", threshold: 20, watch: "^VIX" }] }
+
+      created = ask("create_arena_agent", name: "Fear", strategy: "custom_rules", settings: settings)
+      expect(created["does"]).to include("Buys when the VIX is above 30", "Sells when the VIX is below 20")
+      expect(ask("get_arena_agent", id: created["id"])["settings"]["buy"]).to eq([{ "indicator" => "price", "comparator" => "is_above", "threshold" => 30, "watch" => "^VIX" }])
+      expect(refusal_of("run_backtest", strategy: "custom_rules", settings: settings.merge(buy: [{ indicator: "price", comparator: "crosses_above", threshold: 30, watch: "^VIX" }])))
+        .to include("“is above” or “is below” on another instrument")
+    end
+
     it "refuses a second agent on the free plan, naming the limit, and creates nothing", :aggregate_failures do
       create(:arena_agent, :private_agent, user: user)
 

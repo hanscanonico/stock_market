@@ -48,6 +48,9 @@ module Arena
       # Which of the assets sold at a limit may not be bought back yet.
       def resting_ids(_asset_ids, _universe, **) = []
 
+      # Instruments it reads without trading them, whose bars a replay loads too.
+      def watched_symbols = []
+
       # What a replay loads of each bar besides its date.
       def bar_columns
         %i[close volume]

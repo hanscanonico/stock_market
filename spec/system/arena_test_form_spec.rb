@@ -82,13 +82,13 @@ RSpec.describe "Alpha Arena — the form of a test", :js do
     expect(page).to have_css(".ts-control .item", text: "AAPL (Apple Inc.)")
 
     select "Crypto", from: "What to trade"
-    expect(page).to have_no_css(".ts-control").and have_text("Buy an asset after a sharp drop in a long rise.")
+    expect(page).to have_no_css("#config_symbols + .ts-wrapper").and have_text("Buy an asset after a sharp drop in a long rise.")
     expect(assets_sent).to be_empty
 
     click_link "← All tested strategies"
     expect(page).to have_css("h1", text: "Do popular trading strategies beat the market?")
     page.go_back
-    expect(page).to have_select("What to trade", selected: "Crypto").and have_no_css(".ts-control")
+    expect(page).to have_select("What to trade", selected: "Crypto").and have_no_css("#config_symbols + .ts-wrapper")
 
     select "Assets I choose", from: "What to trade"
     expect(page).to have_css(".ts-control .item", text: "AAPL (Apple Inc.)")

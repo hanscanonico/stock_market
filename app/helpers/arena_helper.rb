@@ -50,6 +50,9 @@ module ArenaHelper
     Arena::Rulebook::RANKINGS.map { |key| [t("arena.rulebook.form.rankings.#{key}"), key] }
   end
 
+  # The instrument a rule reads when it isn't the asset traded.
+  def arena_watch_options(rule, watched) = asset_picker_options(watched.select { |asset| asset.symbol == rule.watch })
+
   # For a number input, which reads neither a French comma nor a needless ".0" well.
   def arena_threshold_value(rule)
     arena_plain_number(rule.finite_threshold)

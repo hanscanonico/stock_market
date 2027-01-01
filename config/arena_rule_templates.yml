@@ -173,3 +173,29 @@ macd_crossover:
     compare_kind: sma
     compare_period: 200
     compare_output: value
+# These two name what they trade: each runs on its own asset only, from its first day with prices for every rule.
+buy_on_fear:
+  guide: vix-volatility-index
+  starts_on: "1993-03-01"
+  symbols: [SPY]
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    threshold: 30
+    watch: "^VIX"
+  sell:
+  - indicator_kind: price
+    comparator: is_below
+    threshold: 20
+    watch: "^VIX"
+tqqq_on_qqq_trend:
+  guide: nasdaq-100-historical-returns
+  starts_on: "2010-04-01"
+  symbols: [TQQQ]
+  buy:
+  - indicator_kind: price
+    comparator: is_above
+    compare_kind: sma
+    compare_period: 200
+    compare_output: value
+    watch: QQQ

@@ -460,3 +460,36 @@
 @media (forced-colors: active) {
   .sell-bar-winners, .sell-bar-losers { background: CanvasText; }
 }
+
+/* A quiet lead-in, so that a rule reading its own asset looks as it did: "This asset ▾ Price is above…". */
+.arena-rule-watch {
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 15rem;
+}
+
+/* Tom Select copies .form-select onto its wrapper: the field is its control. */
+.arena-rule .arena-rule-watch .ts-wrapper {
+  max-width: none;
+  padding: 0;
+  background-position: right 0 center;
+}
+
+.arena-rule .arena-rule-watch .ts-dropdown {
+  min-width: min(18rem, 80vw);
+}
+
+.arena-rule .arena-rule-watch .ts-wrapper.single .ts-control {
+  --ts-pr-min: var(--space-5);
+  padding-block: var(--space-2);
+  padding-left: 0;
+  border-color: transparent;
+  background-color: transparent;
+  font-size: var(--font-size-sm);
+}
+
+@media (max-width: 48em) {
+  .arena-rule .arena-rule-watch .ts-wrapper.single .ts-control {
+    font-size: var(--font-size-base);
+  }
+}

@@ -241,7 +241,7 @@ RSpec.describe "Alpha Arena — backtests" do
     expect(picker["aria-describedby"]).to eq(find("p", text: "Up to 10 stocks").native.dom_attribute("id"))
     picker.send_keys("S2")
     find(".ts-dropdown .option", text: "S2 (").click
-    expect(page).to have_css(".ts-control .item", count: 2)
+    expect(page).to have_css("#config_symbols + .ts-wrapper .item", count: 2)
     expect(picker.value).to be_empty
     find(".ts-control .item[data-value='S1'] .remove").click
     click_button I18n.t("arena.backtests.form.submit")
@@ -491,7 +491,8 @@ RSpec.describe "Alpha Arena — backtests" do
     def lines_per_rule(selector)
       page.evaluate_script(<<~JS)
         [...document.querySelectorAll("#{selector}")].filter((rule) => rule.checkVisibility()).map((rule) =>
-          new Set([...rule.querySelectorAll("select, input")].filter((el) => el.checkVisibility())
+          new Set([...rule.querySelectorAll("select:not(.ts-hidden-accessible), input:not(.ts-control input), .ts-control")]
+            .filter((el) => el.checkVisibility())
             .map((el) => Math.round(el.getBoundingClientRect().top))).size)
       JS
     end

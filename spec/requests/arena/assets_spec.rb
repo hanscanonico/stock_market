@@ -15,4 +15,14 @@ RSpec.describe "Arena::Assets" do
                                         { "value" => "ZED", "text" => "ZED (Zed)" }])
     expect(response.headers["Cache-Control"]).to eq("max-age=3600, private")
   end
+
+  it "lists what a rule may read, those no strategy trades too" do
+    create(:foreign_exchange, symbol: "EURUSD=X", name: "Euro", asset_values_count: 2)
+    create(:asset, symbol: "^VIX", name: "CBOE Volatility Index", assetable: build(:assets_index), asset_values_count: 2)
+    create(:asset, symbol: "^GONE", assetable: build(:assets_index), asset_values_count: 1)
+
+    get arena_assets_path(format: :json, watched: 1)
+
+    expect(response.parsed_body.pluck("value")).to contain_exactly("EURUSD=X", "^VIX")
+  end
 end
