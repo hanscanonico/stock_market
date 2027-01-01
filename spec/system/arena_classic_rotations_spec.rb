@@ -16,6 +16,7 @@ RSpec.describe "Alpha Arena — well-known rotations", :js do
     click_link "Dual momentum"
     expect(page).to have_css("h1", text: "Dual momentum, tested on real prices")
 
+    expect(find_link("Change this rotation")[:href]).to end_with("#rules")
     click_link "Change this rotation"
     expect(page).to have_field("Start date", with: "2007-06-01").and have_select("Choose again", selected: "Every month")
     expect(page).to have_field("Maximum holdings", with: "1").and have_field("Months to look back", with: "12")

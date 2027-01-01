@@ -78,7 +78,6 @@ RSpec.describe "Alpha Arena on a phone", :js do
     expect(cut_off).to all(eq(0))
   end
 
-  # Under 16 pixels, an iPhone zooms in on the field that is tapped.
   it "opens the form at the rules to change", :aggregate_failures do
     record_tests
     emulate_width(390)
@@ -90,6 +89,7 @@ RSpec.describe "Alpha Arena on a phone", :js do
     expect(page.evaluate_script("document.querySelector('#rules').getBoundingClientRect().top")).to be_between(61, 120)
   end
 
+  # Under 16 pixels, an iPhone zooms in on the field that is tapped.
   it "writes the fields of the rules large enough for a phone" do
     emulate_width(390)
     visit new_arena_backtest_path(template: "golden_cross")

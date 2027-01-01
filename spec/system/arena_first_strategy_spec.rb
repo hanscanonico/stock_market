@@ -29,8 +29,9 @@ RSpec.describe "Alpha Arena — a member without a strategy yet" do
     expect(page).to have_text("Live agents: 1 of 1").and have_no_link("Start with these rules")
   end
 
-  it "starts a test from one" do
+  it "starts a test from one", :aggregate_failures do
     visit arena_backtests_path
+    expect(strategy("Golden cross").find_link("Change its rules")[:href]).to end_with("#rules")
     strategy("Golden cross").click_link("Change its rules")
 
     expect(page).to have_css(".category-pill[aria-current]", text: "Golden cross")
