@@ -6,7 +6,7 @@ class Article
   WORDS_PER_MINUTE = 230
   ERB_TAG = /<%.*?%>/m
 
-  attr_reader :id, :category, :slugs, :published_on, :updated_on, :instrument_symbols, :share_card
+  attr_reader :id, :category, :slugs, :published_on, :instrument_symbols, :share_card
 
   class << self
     def all
@@ -49,7 +49,8 @@ class Article
     end
   end
 
-  def initialize(id:, category:, slugs:, published_on:, updated_on:, related: [], instruments: [], share_card: "site")
+  def initialize(id:, category:, slugs:, published_on:, updated_on:, related: [], instruments: [], share_card: "site",
+                 year_end_returns: nil)
     @id = id
     @category = category
     @slugs = slugs.transform_keys(&:to_s).freeze
@@ -58,6 +59,17 @@ class Article
     @related_ids = related.freeze
     @instrument_symbols = instruments.freeze
     @share_card = share_card
+    @year_end_periods = year_end_returns&.transform_keys(&:to_s).freeze
+  end
+
+  # Sentences that follow the last close of each year change the guide when the year ends, never after today.
+  def updated_on
+    year = year_end_returns&.year
+    year ? [@updated_on, Date.new(year).end_of_year.clamp(..Date.current)].max : @updated_on
+  end
+
+  def year_end_returns
+    Articles::YearEndReturnsService.call(periods: @year_end_periods) if @year_end_periods
   end
 
   def slug(locale = I18n.locale)

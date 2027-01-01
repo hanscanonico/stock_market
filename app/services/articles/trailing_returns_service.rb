@@ -14,22 +14,24 @@ module Articles
       def by_asset? = series.size > MOST_ASSETS_ACROSS_A_PHONE
     end
 
-    def initialize(symbols:, years:)
+    # +to+ ends every period on that day instead of the latest close.
+    def initialize(symbols:, years:, to: nil)
       @symbols = Array(symbols)
       @years = Array(years)
+      @to = to
     end
 
     def call
       assets = find_assets(@symbols)
       return if assets.empty?
 
-      cached("trailing_returns", assets, @symbols, @years) { compute(assets) }
+      cached("trailing_returns", assets, @symbols, @years, *@to) { compute(assets) }
     end
 
     private
 
     def compute(assets)
-      as_of = assets.filter_map { |asset| latest_close(asset)&.first }.min
+      as_of = @to || assets.filter_map { |asset| latest_close(asset)&.first }.min
       return if as_of.nil?
 
       rows = @years.map do |years|

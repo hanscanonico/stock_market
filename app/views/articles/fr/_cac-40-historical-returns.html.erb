@@ -1,7 +1,7 @@
 <div class="article-takeaways">
   <p class="article-takeaways-title">À retenir</p>
   <ul>
-    <li>Jusqu'à fin 2025, le CAC 40 a gagné environ 5,7 % par an sur 10 ans et 5,0 % par an sur 30 ans, contre 12,9 % et 8,4 % pour le S&amp;P 500, chacun dans sa devise. C'est sans les dividendes, qui représentent une part importante du rendement des actions françaises.</li>
+    <%= article_year_end_returns "cac-40-historical-returns" do |returns| %><li>Jusqu'à fin <%= returns.year %>, le rendement du CAC 40 a été d'environ <%= article_annual_rate(returns, "^FCHI", 10) %> par an sur 10 ans et <%= article_annual_rate(returns, "^FCHI", 30) %> par an sur 30 ans, contre <%= article_annual_rate(returns, "^GSPC", 10) %> et <%= article_annual_rate(returns, "^GSPC", 30) %> pour le S&amp;P 500, chacun dans sa devise. C'est sans les dividendes, qui représentent une part importante du rendement des actions françaises.</li><% end %>
     <li>Son record de septembre 2000, à environ 6 922 points, n'a été dépassé en clôture que le 2 novembre 2021 : plus de 21 ans sous l'ancien sommet, dividendes non compris.</li>
     <li>Ses deux plus grandes chutes depuis 1990 : environ 65 % entre septembre 2000 et mars 2003, puis environ 59 % entre juin 2007 et mars 2009.</li>
     <li>Sa meilleure année civile depuis 1992 est 1999 (+51 %), sa pire 2008 (−43 %).</li>

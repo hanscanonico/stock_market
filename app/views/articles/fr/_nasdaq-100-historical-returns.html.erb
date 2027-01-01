@@ -1,7 +1,7 @@
 <div class="article-takeaways">
   <p class="article-takeaways-title">À retenir</p>
   <ul>
-    <li>Jusqu'à fin 2025, le Nasdaq 100 a gagné environ 18,6 % par an sur 10 ans et 13,4 % par an sur 30 ans, contre 12,9 % et 8,4 % pour le S&amp;P 500, hors dividendes. L'écart vient surtout des entreprises technologiques à forte croissance sur lesquelles il est concentré.</li>
+    <%= article_year_end_returns "nasdaq-100-historical-returns" do |returns| %><li>Jusqu'à fin <%= returns.year %>, le rendement du Nasdaq 100 a été d'environ <%= article_annual_rate(returns, "^NDX", 10) %> par an sur 10 ans et <%= article_annual_rate(returns, "^NDX", 30) %> par an sur 30 ans, contre <%= article_annual_rate(returns, "^GSPC", 10) %> et <%= article_annual_rate(returns, "^GSPC", 30) %> pour le S&amp;P 500, hors dividendes. L'écart vient surtout des entreprises technologiques à forte croissance sur lesquelles il est concentré.</li><% end %>
     <li>Cette prime s'est payée par des krachs bien plus profonds : entre son sommet de mars 2000 et son creux d'octobre 2002, le Nasdaq 100 a perdu environ 83 % et n'a retrouvé son record qu'en novembre 2015, plus de 15 ans après.</li>
     <li>Il a aussi chuté d'environ 54 % en 2007-2008 et d'environ 36 % entre novembre 2021 et décembre 2022, contre environ 25 % pour le S&amp;P 500 en 2022.</li>
     <li>Sa meilleure année civile est 1999 (+102 %), sa pire 2008 (−42 %) : aucun grand indice diversifié ne connaît de tels écarts.</li>
@@ -33,7 +33,7 @@
 
 <%= article_trailing_returns "^NDX", "^GSPC", years: [1, 3, 5, 10, 15, 20, 30] %>
 
-<p>En années civiles entières jusqu'à fin 2025, le Nasdaq 100 a rapporté environ 18,6 % par an sur 10 ans, 17,6 % sur 15 ans, 14,6 % sur 20 ans et 13,4 % sur 30 ans. Le S&amp;P 500 a rapporté environ 12,9 %, 12,0 %, 8,9 % et 8,4 %. Dividendes réinvestis et frais déduits, le fonds <%= link_to_instrument "QQQ", "QQQ" %> a gagné environ 15,5 % par an sur ces 20 ans.</p>
+<%= article_year_end_returns "nasdaq-100-historical-returns" do |returns| %><p>En années civiles entières jusqu'à fin <%= returns.year %>, le rendement du Nasdaq 100 a été d'environ <%= article_annual_rate(returns, "^NDX", 10) %> par an sur 10 ans, <%= article_annual_rate(returns, "^NDX", 15) %> sur 15 ans, <%= article_annual_rate(returns, "^NDX", 20) %> sur 20 ans et <%= article_annual_rate(returns, "^NDX", 30) %> sur 30 ans. Celui du S&amp;P 500 a été d'environ <%= article_annual_rate(returns, "^GSPC", 10) %>, <%= article_annual_rate(returns, "^GSPC", 15) %>, <%= article_annual_rate(returns, "^GSPC", 20) %> et <%= article_annual_rate(returns, "^GSPC", 30) %>. Dividendes réinvestis et frais déduits, le fonds <%= link_to_instrument "QQQ", "QQQ" %> a eu un rendement d'environ <%= article_annual_rate(returns, "QQQ", 20) %> par an sur ces 20 ans.</p><% end %>
 
 <p>Sur la plupart des durées, le Nasdaq 100 l'emporte, souvent de plusieurs points par an, et cet écart se capitalise en résultats finaux très différents sur vingt ou trente ans. Trois nuances s'imposent toutefois :</p>
 
@@ -122,7 +122,7 @@
 <h2 id="faq">Questions fréquentes</h2>
 
 <h3>Quel est le rendement moyen du Nasdaq 100 par an ?</h3>
-<p>Tout dépend de la période. Jusqu'à fin 2025, hors dividendes, il était d'environ 18,6 % par an sur 10 ans, 17,6 % sur 15 ans, 14,6 % sur 20 ans et 13,4 % sur 30 ans. Le tableau des rendements glissants donne les chiffres jusqu'à la dernière clôture.</p>
+<p>Tout dépend de la période. <%= article_year_end_returns "nasdaq-100-historical-returns" do |returns| %>Jusqu'à fin <%= returns.year %>, hors dividendes, il était d'environ <%= article_annual_rate(returns, "^NDX", 10) %> par an sur 10 ans, <%= article_annual_rate(returns, "^NDX", 15) %> sur 15 ans, <%= article_annual_rate(returns, "^NDX", 20) %> sur 20 ans et <%= article_annual_rate(returns, "^NDX", 30) %> sur 30 ans. <% end %>Le tableau des rendements glissants donne les chiffres jusqu'à la dernière clôture.</p>
 
 <h3>Combien de temps le Nasdaq a-t-il mis à se remettre de la bulle internet ?</h3>
 <p>Le Nasdaq 100 a culminé le 27 mars 2000 et n'a clôturé au-dessus de ce niveau que le 3 novembre 2015, plus de 15 ans après. Le Nasdaq Composite a retrouvé son record de mars 2000 en avril 2015.</p>

@@ -3,6 +3,8 @@
 require "rails_helper"
 
 RSpec.describe "Articles" do
+  include ActiveSupport::Testing::TimeHelpers
+
   before do
     driven_by(:rack_test)
   end
@@ -391,6 +393,26 @@ RSpec.describe "Articles" do
     table = find("th", text: "Triple, en %").ancestor("table")
     expect(rows(table).last).to eq("2022 | −20,0 | −60,0 | −50,0")
     expect(page).to have_text("TQQQ a terminé sous le triple de QQQ dans 1 des 2 années complètes depuis 2022.")
+  end
+
+  it "moves the Nasdaq 100's whole years to the new year once its last close is in, in both languages",
+     :aggregate_failures do
+    travel_to Time.zone.local(2027, 1, 2, 9)
+    assets = { "^NDX" => 10, "^GSPC" => 5, "QQQ" => 12 }.to_h do |symbol, rate|
+      asset = create(symbol == "QQQ" ? :etf : :index, symbol: symbol)
+      seed_december_closes(asset, 1995..2025, rate: rate)
+      [symbol, asset]
+    end
+    visit article_path("nasdaq-100-historical-returns")
+    expect(page).to have_text("To the end of 2025, the Nasdaq 100 returned about 10.0% a year over 10 years")
+
+    assets.each_value { seed_last_close(it, change: 10) }
+    visit article_path("nasdaq-100-historical-returns")
+    expect(page).to have_text("To the end of 2026, the Nasdaq 100 returned about 10.0% a year over 10 years")
+      .and have_text("Updated December 31, 2026")
+
+    visit "/fr/articles/#{Article.find('nasdaq-100-historical-returns').slug(:fr)}"
+    expect(page).to have_text("Jusqu'à fin 2026, le rendement du Nasdaq 100 a été d'environ 10,0 % par an sur 10 ans")
   end
 
   it "counts what followed an ADX above 25 on each market, in both languages", :aggregate_failures do

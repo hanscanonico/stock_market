@@ -1,6 +1,8 @@
 # Read through Article. Bodies live in app/views/articles/<locale>/_<id>.html.erb, titles in config/locales/articles.*.yml.
 # updated_on is the visible "Updated" date, the JSON-LD dateModified and the sitemap lastmod: bump it on every text change.
 
+# year_end_returns: the figures of the sentences that follow each year's last close. Their year moves updated_on.
+
 how-to-invest-in-stocks:
   category: getting_started
   slugs: { en: how-to-invest-in-stocks, fr: investir-en-bourse }
@@ -120,6 +122,7 @@ sp-500-historical-returns:
   updated_on: 2026-12-28
   related: [nasdaq-100-historical-returns, stock-market-crashes-history, dollar-cost-averaging, compound-interest-investing]
   instruments: ["^GSPC", "^SP500TR", VOO, SPY, IVV]
+  year_end_returns: { "^SP500TR": [10, 15, 20, 30] }
 
 nasdaq-100-historical-returns:
   category: market_history
@@ -128,6 +131,7 @@ nasdaq-100-historical-returns:
   updated_on: 2026-12-28
   related: [sp-500-historical-returns, stock-market-crashes-history, stock-market-indexes-explained]
   instruments: ["^NDX", "^IXIC", QQQ, TQQQ, EQQQ.L, AAPL, MSFT, NVDA, AMZN]
+  year_end_returns: { "^NDX": [10, 15, 20, 30], "^GSPC": [10, 15, 20, 30], QQQ: [20] }
 
 cac-40-historical-returns:
   category: market_history
@@ -136,6 +140,7 @@ cac-40-historical-returns:
   updated_on: 2026-12-28
   related: [stock-market-indexes-explained, sp-500-historical-returns, msci-world-vs-sp-500, stock-market-crashes-history]
   instruments: ["^FCHI", MC.PA, OR.PA, AIR.PA, SAN.PA, SU.PA, BNP.PA]
+  year_end_returns: { "^FCHI": [10, 30], "^GSPC": [10, 30] }
 
 stock-market-crashes-history:
   category: market_history

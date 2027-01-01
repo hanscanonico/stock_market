@@ -155,4 +155,38 @@ RSpec.describe Article do
       expect(article.reading_minutes(:en)).to eq((words / 230.0).ceil)
     end
   end
+
+  describe "#updated_on" do
+    include ActiveSupport::Testing::TimeHelpers
+
+    let(:article) do
+      described_class.new(id: "yearly", category: "market_history", slugs: { en: "yearly", fr: "annuel" },
+                          published_on: Date.new(2026, 3, 1), updated_on: Date.new(2026, 6, 1),
+                          year_end_returns: { "^TEST": [1] })
+    end
+    let(:index) { create(:index, symbol: "^TEST") }
+
+    it "keeps the registry's date while the closes give no year after it" do
+      travel_to Time.zone.local(2027, 1, 2, 9)
+      seed_december_closes(index, 2024..2025, rate: 10)
+
+      expect(article.updated_on).to eq(Date.new(2026, 6, 1))
+    end
+
+    it "moves to the end of the year the sentences reach" do
+      travel_to Time.zone.local(2027, 1, 2, 9)
+      seed_december_closes(index, 2025..2026, rate: 10)
+
+      expect(article.updated_on).to eq(Date.new(2026, 12, 31))
+    end
+
+    context "with the year's last session before December 31" do
+      it "never dates the update after today" do
+        travel_to Time.zone.local(2028, 12, 29, 23)
+        seed_asset_values(index, [Date.new(2027, 12, 31), Date.new(2028, 12, 29)])
+
+        expect(article.updated_on).to eq(Date.new(2028, 12, 29))
+      end
+    end
+  end
 end

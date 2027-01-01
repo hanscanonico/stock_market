@@ -182,12 +182,10 @@ module Sitemaps
     end
 
     def add_articles(builder)
-      articles = Article.all
-      add_localized_urls(builder, "/articles", priority: "0.8", changefreq: "weekly",
-                                               lastmod: articles.map(&:updated_on).max)
-      articles.each do |article|
-        add_url_cluster(builder, article.alternate_urls, priority: "0.7", changefreq: "monthly",
-                                                         lastmod: article.updated_on)
+      dates = Article.all.index_with(&:updated_on)
+      add_localized_urls(builder, "/articles", priority: "0.8", changefreq: "weekly", lastmod: dates.values.max)
+      dates.each do |article, date|
+        add_url_cluster(builder, article.alternate_urls, priority: "0.7", changefreq: "monthly", lastmod: date)
       end
     end
 
