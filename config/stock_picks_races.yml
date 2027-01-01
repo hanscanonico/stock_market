@@ -15,7 +15,8 @@ lists:
     published_on: 2026-12-11
     year: 2027
     url: https://www.barrons.com/articles/alphabet-amazon-netflix-favorite-stocks-2027-a0a44589
-    # Both name the same ten companies the day it came out; they disagree on Alphabet's share, and neither names U-Haul's.
+    # Both name the same ten companies the day it came out, and neither says which share class; oninvest's stock tags
+    # show GOOG for Alphabet.
     paywalled: true
     read_at:
       - https://en.oninvest.com/article/barron-s-looks-past-ai-drama-with-its-10-stock-picks-for-2027
@@ -30,9 +31,8 @@ lists:
     # A reprint that names the source, author and time. Under the same title on fool.com is another author's list.
     url: https://longbridge.com/news/308349464
     reprinted_on: Longbridge
-    # The Motley Fool names both Alphabet shares.
     symbols: [BN, GOOGL, MELI, GM, ANT, SOFI, VICI, FPS, INTC, ORCL]
-    assumed: [GOOGL]
+    of_two: [GOOGL]
   chatgpt_finbold_2027:
     publisher: "Finbold"
     author: "Paul L."

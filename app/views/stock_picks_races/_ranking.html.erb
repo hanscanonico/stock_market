@@ -36,6 +36,7 @@
             <% else %>
               <%= page.line_name(row.line) %>
             <% end %>
+            <%= race_late_note(row.line, page) %>
           </th>
           <td class="<%= article_change_class(row.change) %>"><%= race_change(row.change) %></td>
           <td class="<%= article_change_class(row.gap) %>"><%= row.kind == :index ? "" : race_change(row.gap) %></td>

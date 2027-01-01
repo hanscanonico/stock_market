@@ -19,7 +19,7 @@ RSpec.describe StockPicksRaces do
   it "says where a list was read, and which share class it left open", :aggregate_failures do
     lists.each do |list|
       expect(list.read_at).to be_present, list.key if list.paywalled
-      expect(list.assumed - list.symbols).to be_empty, list.key
+      expect(list.assumed + list.of_two - list.symbols).to be_empty, list.key
     end
     expect(described_class::LISTS.fetch("motley_fool_2027").reprinted_on).to eq("Longbridge")
   end

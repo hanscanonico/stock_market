@@ -45,9 +45,15 @@ module StockPicksRacesHelper
            else
              t("stock_picks_races.sources.list", publisher: list.publisher, date: date)
            end
-    safe_join([text, " ", race_article_link(list), (race_read_at(list) if list.read_at.any?),
-               (" #{t('stock_picks_races.sources.assumed', symbols: list.assumed.to_sentence)}" if list.assumed.any?)]
+    safe_join([text, " ", race_article_link(list), (race_read_at(list) if list.read_at.any?), *race_classes(list)]
                 .compact)
+  end
+
+  def race_classes(list)
+    assumed = list.read_at.any? ? "assumed_read" : "assumed"
+    { assumed => list.assumed, "of_two" => list.of_two }.filter_map do |key, symbols|
+      " #{t("stock_picks_races.sources.#{key}", symbols: symbols.to_sentence)}" if symbols.any?
+    end
   end
 
   def race_article_link(list)
@@ -60,6 +66,15 @@ module StockPicksRacesHelper
     links = list.read_at.map { |url| link_to(URI(url).host.delete_prefix("www."), url, rel: "nofollow noopener") }
     key = list.paywalled ? "paywalled_html" : "read_at_html"
     safe_join([" ", t("stock_picks_races.sources.#{key}", links: safe_join(links, ", "))])
+  end
+
+  # The stocks a line counts at an older close, or can't value yet.
+  def race_late_note(line, page)
+    late = line.late.map { "#{page.name_of(it.symbol)} (#{race_date(it.late_on)})" }
+    waiting = line.waiting.map { page.name_of(it.symbol) }
+    notes = [(t("stock_picks_races.late", stocks: late.to_sentence) if late.any?),
+             (t("stock_picks_races.waiting", stocks: waiting.to_sentence) if waiting.any?)].compact
+    tag.p(notes.join(" "), class: "period-table-note") if notes.any?
   end
 
   def race_path(year) = year == StockPicksRaces.current_year ? stock_picks_race_path : stock_picks_race_year_path(year)

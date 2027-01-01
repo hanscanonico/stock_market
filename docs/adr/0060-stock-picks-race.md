@@ -16,7 +16,8 @@ other line must follow from the closes of the year before, which the app stores 
   author when there is one, the AI that chose it when one did (`chosen_by`, read by STO-178 too), and where we read
   it when we couldn't read the article's own page (`read_at`). A list we could not read in full is left out, and
   only names, the date and the link are shown, with where we read them when the article was reprinted or behind a
-  paywall, and the share class we chose when the article names none (`assumed`). `races:` names each year's lists.
+  paywall, and the share class we chose when the articles name none (`assumed`) or two (`of_two`). `races:` names
+  each year's lists.
 - **Every line is bought at the last close of the year before and held**: equal parts unless the article gave
   amounts, dividends included through the stored closes, no costs. A company bought for cash counts at the deal's
   price from its closing day (ADR 0016); one that stops trading, at its last close; a stock in another currency,
@@ -30,8 +31,11 @@ other line must follow from the closes of the year before, which the app stores 
   close; until then the page says "provisional" or "so far". Many stocks get their close only the next night, and the
   funds in a sync of their own, whose end also refreshes the cached race. A symbol more than five days behind has
   stopped trading, and once the next year has had a session nothing waits any more, as on the yearly pages.
-- **Claude's line is its own page's figure**: the year-long round of each Claude agent that ends on December 31,
-  at its last turn, or once settled the round's result. The agents trade and pay costs; the page says so.
+- **One late stock holds back only its own list.** The race stands at SPY's newest session once more than half the
+  lists have every stock still trading at it. A list with a stock behind counts it at its last close, and one with a
+  stock not priced yet waits; the ranking names both. Such a stock still keeps the year from being called final.
+- **Claude's line is its own page's figure**: the year-long round of each Claude agent that opens in the year's first
+  week (the first session can be January 4) and ends on December 31, at its last turn, or once settled the round's result. The agents trade and pay costs; the page says so.
 - **Luck is measured with one draw**: 1,000 lists of ten members of the S&P 500 at the start of the year, drawn with
   the year as the seed from the members priced at the start. As prices move only the results change. Each line
   gets the share of them it beats, and the page gives the 5% to 95% range in the same size as the results.
@@ -47,7 +51,8 @@ other line must follow from the closes of the year before, which the app stores 
 
 - Each December, the coming year needs its lists under `lists:` and `races:`, and the members at the year's end
   with the year's changes under `sp500:`, until STO-177 gives the site the index's members.
-  `StockPicksRaceCheckJob` alerts every day of December until the coming race is there.
+  `StockPicksRaceCheckJob` alerts every day from December 15, as the lists come out during the month, until both are
+  there.
 - Members not priced here (two in 2025, bought during 2026) are left out of the rankings and the draws.
 - While the Dogs' page and the race stand at different closes, for the hours a late close takes, their figures
   differ; at the same close they are equal (`spec/presenters/stock_picks_races/show_page_spec.rb`).

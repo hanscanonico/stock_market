@@ -12,13 +12,15 @@ module StockPicksRaces
     PRICE_INDEX = "^GSPC"
     SECTOR_FUNDS = Markets::PeriodService::GROUPS.fetch(:sectors)
     MEMBERS = 10
-    DRAWS = 1_000
     # A year's last session can be a week before December 31.
     MAX_AGE = 7
     # A symbol this far behind the race's session has stopped trading, as in Assets::GroupSession.
     STOPPED_AFTER = Assets::GroupSession::MAX_LAG
 
-    Holding = Data.define(:symbol, :weight, :change)
+    # +late_on+: the last close it is counted at, when that is before the race's last session.
+    Holding = Data.define(:symbol, :weight, :change, :late_on) do
+      def initialize(symbol:, weight:, change:, late_on: nil) = super
+    end
 
     # +points+ follow the race's days: the change in % at each close, nil before every holding has a price to start.
     Line = Data.define(:key, :kind, :list, :holdings, :points) do
@@ -29,14 +31,8 @@ module StockPicksRaces
       end
 
       def best_first = holdings.sort_by { [-(it.change || -Float::INFINITY), it.symbol] }
-    end
-
-    # What 1,000 lists of ten members drawn at random made, lowest first.
-    Draws = Data.define(:changes) do
-      def middle = Median.of(changes)
-      def low = changes[(changes.size * 0.05).floor]
-      def high = changes[(changes.size * 0.95).ceil - 1]
-      def beaten_share(change) = changes.count { it < change } * 100.0 / changes.size
+      def late = holdings.select(&:late_on)
+      def waiting = holdings.reject(&:change)
     end
 
     # +as_of+ is nil until the year's first close. Rules rank the year before at +ranked_on+, its last close if stored.
@@ -99,7 +95,9 @@ module StockPicksRaces
     end
 
     def line(key, kind, weights, list: nil, holdings: nil)
-      holdings ||= weights.map { |symbol, weight| Holding.new(symbol, weight.to_f, (changes[symbol]&.last if as_of)) }
+      holdings ||= weights.map do |symbol, weight|
+        Holding.new(symbol, weight.to_f, (changes[symbol]&.last if as_of), late_on(symbol))
+      end
       Line.new(key: key, kind: kind, list: list, holdings: holdings, points: points(weights))
     end
 
@@ -142,6 +140,13 @@ module StockPicksRaces
         [symbol, (last / first) - 1] if first && last
       end
       found.sort_by { |symbol, change| [-change, symbol] }.map(&:first)
+    end
+
+    def late_on(symbol)
+      return unless changes[symbol] && days.any? && !AssetTakeover.closed(symbol, on: days.last)
+
+      last = series[symbol].last.first
+      last if last < days.last
     end
 
     def days
@@ -211,21 +216,7 @@ module StockPicksRaces
       @fx_rates ||= Arena::Replay::FxRates.new(currencies.values.compact.uniq, ends_on: as_of || start)
     end
 
-    # What 1,000 lists of ten of the year's starting members made, from one draw the year seeds.
-    def draws
-      return unless as_of && member_changes.size >= MEMBERS
-
-      Draws.new(changes: draw_lists.map { |list| list.sum { member_changes[it] } / MEMBERS }.sort)
-    end
-
-    # The same lists at every close: only a member without a price at the start can change them.
-    def draw_lists
-      @draw_lists ||= begin
-        random = Random.new(@year)
-        symbols = member_changes.keys
-        Array.new(DRAWS) { symbols.sample(MEMBERS, random: random) }
-      end
-    end
+    def draws = (Draws.of(@year, member_changes) if as_of)
 
     def member_changes
       @member_changes ||= begin

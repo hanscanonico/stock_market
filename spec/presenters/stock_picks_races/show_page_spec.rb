@@ -61,6 +61,12 @@ RSpec.describe StockPicksRaces::ShowPage do
       expect(page.lines.map(&:kind)).to include(:claude)
     end
 
+    it "leaves out a round that ends with the year but opened after its first week" do
+      Arena::Round.update_all(started_on: Date.new(2027, 10, 28))
+
+      expect(page.lines.map(&:kind)).not_to include(:claude)
+    end
+
     it "leaves out an agent's round of another year" do
       Arena::Round.update_all(started_on: Date.new(2026, 1, 2), ends_on: Date.new(2026, 12, 31))
 

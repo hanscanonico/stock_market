@@ -37,6 +37,8 @@ en:
       beaten_note: "random lists"
     stocks_best_first: "Its stocks, best first"
     no_price: "no price yet"
+    late: "Counted at their last close: %{stocks}."
+    waiting: "Waiting for a first close: %{stocks}."
     ai_list: "%{ai}, asked by %{publisher}"
     lines:
       list: "%{list}"
@@ -56,7 +58,9 @@ en:
       paywalled_html: "The article is for subscribers: we read its names in %{links}."
       article_html: "%{link}."
       reprint_html: "%{link}, reprinted on %{site}."
-      assumed: "Where it names no share class, we follow %{symbols}."
+      assumed: "The article doesn't say which share class: we follow %{symbols}."
+      assumed_read: "The articles we read don't say which share class: we follow %{symbols}."
+      of_two: "It names two share classes of one company: we follow %{symbols}."
       article: "The article"
     rules:
       index: "The yardstick: a fund that holds the S&P 500 and takes in its dividends."

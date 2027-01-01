@@ -6,7 +6,7 @@ RSpec.describe StockPicksRacesHelper do
   def list(**changes)
     StockPicksRaces::List.new(key: "pub_2027", publisher: "Pub", author: "Ann Writer", chosen_by: nil,
                               published_on: Date.new(2026, 12, 10), year: 2027, url: "https://example.com/picks",
-                              reprinted_on: nil, paywalled: false, read_at: [], assumed: [],
+                              reprinted_on: nil, paywalled: false, read_at: [], assumed: [], of_two: [],
                               weights: { "GOOGL" => 1.to_d }, **changes)
   end
 
@@ -26,6 +26,28 @@ RSpec.describe StockPicksRacesHelper do
   end
 
   it "names the share class chosen where the article gives none" do
-    expect(source(assumed: ["GOOGL"])).to end_with("Where it names no share class, we follow GOOGL.")
+    expect(source(assumed: ["GOOGL"])).to end_with("The article doesn't say which share class: we follow GOOGL.")
+  end
+
+  it "says the articles read name no share class" do
+    expect(source(read_at: ["https://example.org/a"], paywalled: true, assumed: %w[GOOGL UHAL]))
+      .to end_with("The articles we read don't say which share class: we follow GOOGL and UHAL.")
+  end
+
+  it "names the share class chosen where the article gives two" do
+    expect(source(of_two: ["GOOGL"])).to end_with("It names two share classes of one company: we follow GOOGL.")
+  end
+
+  describe "#race_late_note" do
+    let(:page) { instance_double(StockPicksRaces::ShowPage, name_of: "Alcoa") }
+
+    it "names the stocks counted at an older close and those still unpriced" do
+      holdings = [StockPicksRaces::RaceService::Holding.new("AA", 1.0, 2.0, Date.new(2027, 1, 4)),
+                  StockPicksRaces::RaceService::Holding.new("AA", 1.0, nil)]
+      line = StockPicksRaces::RaceService::Line.new(key: "x", kind: :list, list: nil, holdings: holdings, points: [])
+
+      expect(Nokogiri::HTML.fragment(helper.race_late_note(line, page)).text)
+        .to eq("Counted at their last close: Alcoa (Jan 4, 2027). Waiting for a first close: Alcoa.")
+    end
   end
 end

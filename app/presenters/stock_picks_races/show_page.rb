@@ -3,6 +3,8 @@
 module StockPicksRaces
   class ShowPage
     CLAUDE_HORIZON = "year"
+    # A year round may open on the year's first session, as late as January 4; one opened later ran a shorter race.
+    FIRST_WEEK = 6
     # Apart from each other and from Claude's for colour-blind readers, in both themes (ADR 0060); the dash tells a
     # list from a rule of the same colour.
     LIST_COLORS = %w[#001854 #540C00 #3C6000 #0C3CA8 #9C5484].freeze
@@ -16,6 +18,8 @@ module StockPicksRaces
       def kind = :claude
       def list = nil
       def holdings = []
+      def late = []
+      def waiting = []
       def best_first = []
     end
 
@@ -140,15 +144,20 @@ module StockPicksRaces
       agents = Arena::Agent.active.listed.where(user_id: nil, horizon: CLAUDE_HORIZON,
                                                 strategy_key: Arena::StrategyRegistry.claude_keys)
                            .sort_by { Arena::StrategyRegistry.claude_keys.index(it.strategy_key) }
-      rounds = Arena::Round.where(arena_agent_id: agents.map(&:id), horizon: CLAUDE_HORIZON,
-                                  ends_on: Date.new(year, 12, 31))
-                           .index_by(&:arena_agent_id)
+      rounds = year_rounds(agents)
       standings = Arena::Standing.of(rounds.values)
       snapshots = claude_snapshots(rounds.values)
       agents.filter_map do |agent|
         round = rounds[agent.id]
         claude_line(agent, round, standings[round.id], snapshots[round.id]) if round
       end
+    end
+
+    def year_rounds(agents)
+      opened = Date.new(year, 1, 1)
+      Arena::Round.where(arena_agent_id: agents.map(&:id), horizon: CLAUDE_HORIZON,
+                         started_on: opened..(opened + FIRST_WEEK), ends_on: Date.new(year, 12, 31))
+                  .index_by(&:arena_agent_id)
     end
 
     # The figure its own page gives: the round's, once settled, or the one at its last turn.
@@ -180,8 +189,7 @@ module StockPicksRaces
     end
 
     def session
-      @session ||= Assets::GroupSession.new((lists.flat_map(&:symbols) | [RaceService::INDEX]) -
-                                            AssetTakeover.symbols_closed_by(Date.current))
+      @session ||= RaceSession.new(lists, index: RaceService::INDEX)
     end
   end
 end

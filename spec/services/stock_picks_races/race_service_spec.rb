@@ -15,6 +15,7 @@ RSpec.describe StockPicksRaces::RaceService do
     stub_race(year: 2027, symbols: %w[A B TK FL EU], members: %w[A B C D M1 M2 NP])
     stub_const("#{described_class}::SECTOR_FUNDS", %w[S1 S2])
     stub_const("#{described_class}::MEMBERS", 2)
+    stub_const("StockPicksRaces::Draws::SIZE", 2)
     stub_const("AssetTakeover::REGISTRY",
                { "TK" => AssetTakeover.new(symbol: "TK", closed_on: Date.new(2027, 1, 5), cash_per_share: 15) })
     stub_dogs_lists({ 2027 => { members: %w[A B C D], yields: { "A" => 4.0, "C" => 3.0 } } }, size: 2)
@@ -202,17 +203,41 @@ RSpec.describe StockPicksRaces::RaceService do
   end
 
   it "reads the spread of the random lists from their changes", :aggregate_failures do
-    draws = described_class::Draws.new(changes: (1..20).map(&:to_f))
+    draws = StockPicksRaces::Draws.new(changes: (1..20).map(&:to_f))
 
     expect([draws.low, draws.middle, draws.high]).to eq([2.0, 10.5, 19.0])
     expect(draws.beaten_share(5.0)).to eq(20.0)
   end
 
-  it "waits for a close that comes late" do
-    travel_to(Time.utc(2027, 1, 13, 12))
-    seed(through: "2027-01-12", ends: { "EU" => "2027-01-11", "TK" => "2027-01-04", "FL" => "2027-01-04" })
+  context "with a list's stock a close behind the others" do
+    let(:session) { Assets::GroupSession.new(%w[A B SPY]) }
 
-    expect(race.as_of).to eq(Date.new(2027, 1, 11))
+    before do
+      travel_to(Time.utc(2027, 1, 13, 12))
+      seed(through: "2027-01-12", ends: { "EU" => "2027-01-11", "TK" => "2027-01-04", "FL" => "2027-01-04" })
+    end
+
+    it "counts it at its last close and names it, without holding the race back", :aggregate_failures do
+      line = race.line("pub_2027")
+
+      expect(race.as_of).to eq(Date.new(2027, 1, 12))
+      expect(line.late.map { [it.symbol, it.late_on] }).to eq([["FL", Date.new(2027, 1, 4)], ["EU", Date.new(2027, 1, 11)]])
+      expect(line.holdings.find { it.symbol == "EU" }.change.round(2)).to eq(33.1)
+    end
+
+    it "settles nothing on it" do
+      travel_to(Time.utc(2028, 1, 1, 12))
+
+      expect(race.finished).to be(false)
+    end
+  end
+
+  it "names a list's stock that has no price to start from yet" do
+    travel_to(Time.utc(2027, 1, 13, 12))
+    seed(through: "2027-01-12", ends: { "TK" => "2027-01-04", "FL" => "2027-01-04" })
+    Assets::Value.where(asset: Asset.find_by(symbol: "FL")).delete_all
+
+    expect(race.line("pub_2027")).to have_attributes(change: nil, waiting: [have_attributes(symbol: "FL")])
   end
 
   context "with only the prices moved" do
@@ -220,13 +245,13 @@ RSpec.describe StockPicksRaces::RaceService do
       travel_to(Time.utc(2027, 1, 13, 12))
       seed(through: "2027-01-12", ends: { "TK" => "2027-01-04", "FL" => "2027-01-04" })
       before = described_class.new(year: 2027, session: session)
-      lists = before.send(:draw_lists)
+      lists = StockPicksRaces::Draws.lists(2027, before.send(:member_changes).keys)
       changes = before.send(:draws).changes
 
       Assets::Value.where(asset: Asset.find_by(symbol: "A"), date: Date.new(2027, 1, 12)).update_all(close: 181.5)
       again = described_class.new(year: 2027, session: session)
 
-      expect(again.send(:draw_lists)).to eq(lists)
+      expect(StockPicksRaces::Draws.lists(2027, again.send(:member_changes).keys)).to eq(lists)
       expect(again.send(:draws).changes.sum - changes.sum).to be_within(1e-6).of(lists.count { it.include?("A") } * 5.5)
     end
   end

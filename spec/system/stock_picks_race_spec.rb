@@ -12,6 +12,7 @@ RSpec.describe "Stock picks race" do
     stub_const("StockPicksRaces::RACES", StockPicksRaces::RACES.merge(2026 => []))
     stub_const("StockPicksRaces::RaceService::SECTOR_FUNDS", %w[XLE XLK])
     stub_const("StockPicksRaces::RaceService::MEMBERS", 2)
+    stub_const("StockPicksRaces::Draws::SIZE", 2)
     stub_dogs_lists({ 2027 => { members: %w[A B C D], yields: { "C" => 4.0, "D" => 3.0 } } }, size: 2)
     { "A" => "Alpha Inc.", "B" => "Bravo Corp", "C" => "Charlie Co.", "D" => "Delta Ltd" }.each do |symbol, name|
       create(:stock, symbol: symbol, name: name)

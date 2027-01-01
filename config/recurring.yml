@@ -149,7 +149,7 @@ production:
     schedule: "25 6 * * *"
   stock_picks_race_check:
     class: StockPicksRaceCheckJob
-    schedule: "35 6 * 12 *"
+    schedule: "35 6 15-31 12 *"
   # The BLS publishes at 08:30 in New York.
   consumer_prices_refresh:
     class: ConsumerPricesRefreshJob

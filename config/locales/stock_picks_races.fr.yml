@@ -37,6 +37,8 @@ fr:
       beaten_note: "les listes au hasard"
     stocks_best_first: "Ses actions, de la meilleure à la pire"
     no_price: "pas encore de cours"
+    late: "Comptées à leur dernière clôture : %{stocks}."
+    waiting: "En attente d'une première clôture : %{stocks}."
     ai_list: "%{ai}, interrogé par %{publisher}"
     lines:
       list: "%{list}"
@@ -56,7 +58,9 @@ fr:
       paywalled_html: "L'article est réservé aux abonnés : nous en avons lu les noms sur %{links}."
       article_html: "%{link}."
       reprint_html: "%{link}, repris sur %{site}."
-      assumed: "Là où il ne précise pas la catégorie d'actions, nous suivons %{symbols}."
+      assumed: "L'article ne précise pas la catégorie d'actions : nous suivons %{symbols}."
+      assumed_read: "Les articles que nous avons lus ne précisent pas la catégorie d'actions : nous suivons %{symbols}."
+      of_two: "Il cite deux catégories d'actions d'une même société : nous suivons %{symbols}."
       article: "L'article"
     rules:
       index: "L'étalon : un fonds qui détient le S&P 500 et en touche les dividendes."
