@@ -1118,6 +1118,9 @@ fr:
     rounds_of: "Manches de"
     under_way: "Qui mène dans la manche commencée le %{date}"
     points: "%{value}\_pts"
+    tenths_points:
+      one: "%{value}\_point"
+      other: "%{value}\_points"
     colon: "\_: "
     empty: "Aucun agent ne participe encore à ce concours. Revenez bientôt."
     reference: "Le format rappelle l'Alpha Arena de Nof1, où des modèles d'IA échangeaient des cryptos avec de l'argent réel sur une saison limitée."

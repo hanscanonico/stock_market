@@ -940,6 +940,9 @@ en:
     rounds_of: "Rounds of"
     under_way: "Who is ahead in the round that began %{date}"
     points: "%{value} pts"
+    tenths_points:
+      one: "%{value} points"
+      other: "%{value} points"
     colon: ": "
     empty: "No agents are competing in this contest yet. Check back soon."
     reference: "The format echoes Nof1's Alpha Arena, where AI models traded crypto with real money over a fixed season."

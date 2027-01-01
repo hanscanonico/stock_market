@@ -30,9 +30,6 @@ en:
             cost: "It can't be told yet whether trading after the first day helped. So far the later trades cost %{mean} a round on average, but a few starting days make the difference."
             added: "It can't be told yet whether trading after the first day helped. So far the later trades added %{mean} a round on average, but a few starting days make the difference."
             none: "It can't be told yet whether trading after the first day helped: so far the later trades changed the average round by less than 0.1 points."
-          points:
-            one: "%{value} points"
-            other: "%{value} points"
           counted:
             one: "Only rounds played from their first day count here: %{rounds} with trades after it, all begun on the same day."
             other: "Only rounds played from their first day count here: %{rounds} with trades after it, begun on %{count} different days."

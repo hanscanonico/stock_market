@@ -5,12 +5,7 @@ module Arena
   # from redrawing the days the rounds started on (docs/adr/0061-first-purchases-kept.md).
   class TradingHelped
     ENOUGH_ROUNDS = LeaderboardPage::MIN_SETTLED_ROUNDS
-    # Under it, leaving one day out leaves too few to test anything (docs/adr/0061-first-purchases-kept.md).
-    ENOUGH_DAYS = 6
-    DRAWS = 2_000
-    SEED = 1
-    # Of the draws, the share left out at each end of the range.
-    TAIL = 0.05
+    KINDS = { below: :cost, above: :helped, unclear: :unclear }.freeze
 
     # +rounds+ are those with a kept value, +kept+ the first purchases of those that traded after their first day.
     Row = Data.define(:model, :rounds, :kept) do
@@ -81,37 +76,12 @@ module Arena
     def measured(kept)
       kept = kept.sort_by { |purchases| [purchases.round.started_on, purchases.round.id] }
       gaps = kept.map(&:gap)
-      days = kept.group_by { |purchases| purchases.round.started_on }.values.map { |day| day.map(&:gap) }
-      low, high = range(days)
-      Verdict.new(kind: robust_kind(days, kind(low, high)), mean: gaps.sum / gaps.size, low: low, high: high,
-                  days: days.size, rounds: gaps.size)
-    end
-
-    def kind(low, high)
-      if high.round(1).negative? then :cost
-      elsif low.round(1).positive? then :helped
-      else :unclear
-      end
-    end
-
-    # Likely only if it holds with any one starting day left out.
-    def robust_kind(days, found)
-      return found if found == :unclear
-      return :unclear if days.size < ENOUGH_DAYS
-
-      held = days.each_index.all? { |out| kind(*range(days.reject.with_index { |_, i| i == out })) == found }
-      held ? found : :unclear
-    end
-
-    # Rounds that share days rise and fall together, so the days are redrawn with replacement, not the rounds.
-    def range(days)
-      random = Random.new(SEED)
-      totals = days.map { |gaps| [gaps.sum.to_f, gaps.size] }
-      draws = Array.new(DRAWS) do
-        drawn = Array.new(totals.size) { totals[random.rand(totals.size)] }
-        drawn.sum(&:first) / drawn.sum(&:last)
-      end.sort
-      [draws[(DRAWS * TAIL).floor], draws[(DRAWS * (1 - TAIL)).ceil - 1]]
+      days = kept.group_by { |purchases| purchases.round.started_on }.values
+                 .map { |day| [day.sum(&:gap).to_f, day.size] }
+      drawn = DrawnDays.new(days) { |sum, size| sum / size }
+      low, high = drawn.range
+      Verdict.new(kind: KINDS.fetch(drawn.side), mean: gaps.sum / gaps.size, low: low, high: high, days: days.size,
+                  rounds: gaps.size)
     end
   end
 end

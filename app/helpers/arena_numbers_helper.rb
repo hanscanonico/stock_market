@@ -55,6 +55,12 @@ module ArenaNumbersHelper
 
   private
 
+  # A gap to a tenth of a point. French puts "point" in the singular under 2 ("1,8 point"), which the app's I18n has no
+  # rule for.
+  def arena_tenths_points(value)
+    t("arena.tenths_points", count: value.abs.round(1) < 2 ? 1 : 2, value: arena_decimal(value.round(1), 1))
+  end
+
   def arena_decimal(value, precision, **) = grouped_number(value, precision: precision, **)
 
   def arena_signed(value)
