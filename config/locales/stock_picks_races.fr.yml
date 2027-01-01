@@ -4,6 +4,9 @@ fr:
     seo:
       title: "La course des sélections d'actions %{year} : Barron's, Kiplinger's, Forbes et ChatGPT face au S&P 500"
       description: "Les listes d'actions publiées pour %{year}, chacune achetée à la dernière clôture de %{previous} et gardée toute l'année dividendes compris, face au S&P 500, aux gagnants de l'an dernier, à Claude et à 1 000 listes tirées au hasard."
+    llms_txt:
+      title: "Les sélections d'actions publiées pour l'année, face au S&P 500"
+      description: "Les listes d'actions que Barron's, Kiplinger's, Forbes, The Motley Fool et ChatGPT ont données pour l'année, chacune achetée à la dernière clôture de l'année d'avant et gardée dividendes compris, face au S&P 500, à quelques règles simples, à Claude et à 1 000 listes tirées au hasard."
     title: "La course des sélections d'actions %{year}"
     disclaimer: "Ni nos choix, ni un conseil"
     intro: "Chaque mois de décembre, des magazines et leurs auteurs publient les actions qu'ils préfèrent pour l'année suivante. Ici, chaque liste est achetée à la dernière clôture de %{previous}, à parts égales, et gardée jusqu'à la dernière clôture de %{year}, dividendes compris. À côté courent le S&P 500, les gagnants et les perdants de l'an dernier, quelques règles simples et 1 000 listes de dix tirées au hasard."

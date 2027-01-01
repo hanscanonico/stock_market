@@ -4,6 +4,9 @@ en:
     seo:
       title: "The %{year} Stock Picks Race: Barron's, Kiplinger's, Forbes and ChatGPT Against the S&P 500"
       description: "The stock lists published for %{year}, each bought at the last close of %{previous} and held all year with dividends, beside the S&P 500, last year's winners, Claude and 1,000 lists drawn at random."
+    llms_txt:
+      title: "The year's published stock picks, against the S&P 500"
+      description: "The stock lists that Barron's, Kiplinger's, Forbes, The Motley Fool and ChatGPT gave for the year, each bought at the last close of the year before and held with dividends, beside the S&P 500, a few simple rules, Claude and 1,000 lists drawn at random."
     title: "The %{year} stock picks race"
     disclaimer: "Not our picks and not advice"
     intro: "Each December, magazines and their writers publish the stocks they like for the coming year. Here every list is bought at the last close of %{previous}, in equal parts, and held to the last close of %{year}, dividends included. Beside them run the S&P 500, last year's winners and losers, a few simple rules and 1,000 lists of ten drawn at random."
