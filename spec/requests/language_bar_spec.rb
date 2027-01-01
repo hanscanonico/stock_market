@@ -15,6 +15,10 @@ RSpec.describe "Link to the visitor's language above a page" do
     expect(bar("/articles/rsi-indicator", browser: "fr", from: "https://elsewhere.example/")).to eq(["Lire cette page en français", "/fr/articles/indicateur-rsi"])
   end
 
+  it "stays on the site from an address with a slash too many" do
+    expect(bar("/fr//pricing", browser: "en-US")).to eq(["Read this page in English", "/pricing"])
+  end
+
   it "is not there for a reader of the page's language, of a third one, or of none", :aggregate_failures do
     ["en-US,en;q=0.9,fr;q=0.8", "de-DE", nil].each { |browser| expect(bar("/pricing", browser:)).to be_nil }
     expect(bar("/fr/pricing", browser: "fr-FR")).to be_nil

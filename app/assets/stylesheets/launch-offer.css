@@ -25,6 +25,9 @@
 
 :is(.offer-bar-warning, .language-bar) .offer-bar-link { padding-inline-end: var(--space-4); }
 
+/* Turbo's copy of the first page stands in for a later one, which has no such bar. */
+[data-turbo-preview] .language-bar { display: none; }
+
 .offer-bar-close {
   align-self: stretch;
   min-width: var(--space-10);
