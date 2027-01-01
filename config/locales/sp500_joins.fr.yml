@@ -9,10 +9,26 @@ fr:
       description: "Chaque société entrée dans le S&P 500 depuis 2008 : l'année avant son entrée, la séance qui suit l'annonce de S&P, et de 1 mois à 5 ans après, face au SPY et aux membres déjà présents sur les mêmes jours, dividendes compris."
     title: "Que devient une action après son entrée dans le S&P 500 ?"
     answer:
-      before_html: "<strong>L'essentiel de la hausse vient avant.</strong> L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres a pris %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle a pris %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
-      plain_html: "L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres a pris %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle a pris %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
-      alike_close: "Les membres déjà présents qui avaient autant monté l'année d'avant ont fait presque pareil : %{alike} d'entre eux ont battu l'indice."
-      alike_apart: "Même à côté des membres déjà présents qui avaient autant monté l'année d'avant, dont %{alike} ont battu l'indice, les nouveaux membres ont fait moins bien."
+      before_html: "<strong>L'essentiel de la hausse vient avant.</strong> L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
+      plain_html: "L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
+      rose:
+        one: "a pris %{change}"
+        other: "ont pris %{change}"
+      fell:
+        one: "a perdu %{change}"
+        other: "ont perdu %{change}"
+      alike:
+        part: "Parmi les membres déjà présents qui avaient à peu près autant monté l'année d'avant, %{alike} l'ont battu : une partie de l'écart, pas tout."
+        all: "Parmi les membres déjà présents qui avaient à peu près autant monté l'année d'avant, %{alike} l'ont battu : tout l'écart."
+        none: "Parmi les membres déjà présents qui avaient à peu près autant monté l'année d'avant, %{alike} l'ont battu : rien de l'écart."
+        even: "Parmi les membres déjà présents qui avaient à peu près autant monté l'année d'avant, %{alike} l'ont battu."
+      chance:
+        within: "Avec ce nombre de sociétés, le hasard seul pourrait expliquer %{rest}."
+        edge: "Avec ce nombre de sociétés, le hasard pourrait expliquer l'essentiel de %{rest}."
+        beyond: "Le hasard seul peut difficilement expliquer %{rest}."
+      rest:
+        left: "ce qui reste"
+        difference: "la différence"
       none: "Trop peu de cours sont encore enregistrés pour compter les nouveaux membres."
     intro: "Chaque société choisie par le S&P 500 depuis 2008 et suivie ici, depuis la dernière clôture avant son entrée, dividendes compris, face à un fonds S&P 500 (SPY) et aux membres déjà présents, sur les mêmes jours."
     horizons:
@@ -37,7 +53,7 @@ fr:
       each_time: "≈%{count}"
       rules: "Une action ne compte pour une période qu'une fois la période entière écoulée, et seulement si elle est encore cotée ici à la fin : les effectifs baissent quand les périodes s'allongent. ≈ est le nombre moyen de membres déjà présents cotés aux deux bouts."
       chosen_html: "<strong>L'année avant a son propre point de comparaison.</strong> Une société est choisie parce qu'elle a grandi : %{ahead} des nouveaux membres avaient battu l'indice l'année précédant leur entrée, contre %{earlier} des membres déjà présents sur la même année."
-      alike_html: "<strong>À côté des actions qui avaient autant monté.</strong> Les nouveaux membres avaient bien plus monté que la plupart des membres l'année d'avant. À côté des membres déjà présents dont la hausse sur cette année se plaçait à moins de 10 rangs sur 100 de celle du nouveau membre, %{alike} de ceux-ci ont battu l'indice l'année d'après, contre %{ahead} des nouveaux membres. En tirant à nouveau les jours, cet écart pourrait se situer n'importe où entre %{low} et %{high} points. La taille n'est pas comparée : les nouveaux membres comptent parmi les plus petits de l'indice, et la taille des sociétés n'est pas gardée ici."
+      alike_html: "<strong>À côté des actions qui avaient autant monté.</strong> Les nouveaux membres avaient bien plus monté que la plupart des membres l'année d'avant. À côté des membres déjà présents dont la hausse sur cette année se plaçait à moins de 10 rangs sur 100 de celle du nouveau membre, %{alike} de ceux-ci ont battu l'indice l'année d'après, contre %{ahead} des nouveaux membres. En tirant à nouveau les jours, cet écart pourrait se situer n'importe où entre %{low} et %{high} points : quand cette fourchette contient 0, la réponse plus haut dit que le hasard seul pourrait expliquer la différence, quand elle s'arrête à 0 une fois arrondie, l'essentiel de celle-ci, et sinon que le hasard seul peut difficilement l'expliquer. La taille n'est pas comparée : les nouveaux membres comptent parmi les plus petits de l'indice, et la taille des sociétés n'est pas gardée ici."
       mean: "La moyenne après un an, %{mean}, est plus proche des %{index} de l'indice que ne l'est celle du milieu, parce que quelques actions ont très bien marché : %{name} a fini sa première année %{points} points devant l'indice."
       certainty: "Les %{count} nouveaux membres comptés après un an sont entrés en seulement %{days} jours différents, plusieurs à la fois lors des changements de chaque trimestre : le marché d'une même saison pèse sur beaucoup d'entre eux à la fois. En tirant à nouveau les jours plutôt que les actions, l'écart entre les parts des deux lignes devant l'indice après un an pourrait se situer n'importe où entre %{low} et %{high} points."
     missing:
@@ -95,7 +111,7 @@ fr:
       note: "0 est la dernière clôture avant le changement, et chaque point est l'avance d'une action sur le S&P 500 depuis ce jour, en %. Un point sous 0 avant le changement signifie que l'action était alors plus en retard sur l'indice : elle a monté plus vite jusqu'au changement. La bande contient la moitié centrale des nouveaux membres ; après le changement, chaque point ne compte que les actions assez anciennes pour lui."
     news:
       title: "Le jour de l'annonce"
-      text: "S&P annonce un changement après la clôture, quelques jours ou semaines à l'avance. À la séance suivante, les %{count} nouveaux membres comptés ici ont pris %{mean} en moyenne, et %{middle} pour celle du milieu, contre %{index} pour le S&P 500."
+      text: "S&P annonce un changement après la clôture, quelques jours ou semaines à l'avance. À la séance suivante, les %{count} nouveaux membres comptés ici %{mean} en moyenne, et celle du milieu %{middle}, contre %{index} pour le S&P 500."
       recent: "Depuis %{year} : %{mean} en moyenne sur %{count}, et %{middle} pour celle du milieu."
       study_html: "Robin Greenwood et Marco Sammon constatent que ce bond est passé de 7,6 % en moyenne dans les années 1990 à 0,8 % sur la décennie précédant leur étude de 2022. %{source}"
       source: "Leur étude"
@@ -105,7 +121,13 @@ fr:
       text:
         one: "Parmi les sociétés choisies par l'indice en %{year}, une seule est suivie ici pour l'instant, à la clôture du %{date} : la liste donne sa variation."
         other: "Parmi les sociétés choisies par l'indice en %{year}, %{count} sont suivies ici, et %{ahead} d'entre elles sont devant l'indice depuis la dernière clôture avant leur entrée, à la clôture du %{date}."
-      ends: "%{best} le devance de %{best_points} points, et %{worst} a %{worst_points} points de retard."
+      ends: "%{best}, et %{worst}."
+      ahead:
+        one: "%{name} le devance de %{points} point"
+        other: "%{name} le devance de %{points} points"
+      behind:
+        one: "%{name} a %{points} point de retard"
+        other: "%{name} a %{points} points de retard"
       little: "La promotion d'une année, c'est une poignée d'actions sur quelques mois : elle dit peu de la suivante."
     coming:
       title: "Les prochaines"

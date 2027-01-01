@@ -24,7 +24,11 @@ ask the same question.
   company it isn't, carries the year it left: `WM.2008` is Washington Mutual, `WM` Waste Management. Seventeen gone
   companies carry a year (AGN twice, BUD, CB, CC, CEG, DD, DELL, GAS twice, GM, JCI, Q, S, SNDK, TT, WM), found by laying
   each stored price history's name and first day beside the company and the dates of its membership. A company that
-  left and came back is one company. Names of companies the site doesn't price live under `names:`.
+  left and came back is one company. A failed company still quoted under the ticker it took after leaving goes by
+  that one: First Republic (FRCB), Big Lots (BIGGQ), Fannie Mae (FNMA) and Freddie Mac (FMCC), found by matching the
+  name of every company in the file against every stock stored in production. The others that failed (Lehman,
+  Washington Mutual, the old General Motors, SVB and Signature Bank) aren't stored, so only those two additions are
+  missing as failed. Names of companies the site doesn't price live under `names:`.
 - **A rename is no change**: a company that took a new name or merged into a holding of its own stays one member,
   with no row for the switch. Candidates came from two rules: every removal whose successor joined the same day with a
   name in common, and every successor whose stored prices start years before it joined. Willis Towers Watson (WLTW, WTW
@@ -62,12 +66,13 @@ ask the same question.
   before, so the page also sets each one beside the members already in whose rise over that year stood within 10
   places in 100 of its own, ranked among all the members priced on the three days (`Sp500Joins::AlikeService`), over
   its year after. Size isn't matched: new members are among the index's smallest, and company sizes aren't stored.
-  At the end of 2026, 41% of 246 new members beat SPY over the year after, against 48% of all the members already in
-  (gap −6.6 points, range −11.5 to −1.6) and 46% of those that had risen as much (gap −4.8). The Python script and the
-  review's own count give the same 45.8%. The range of that last gap depends on the draw: −9.8 to −0.1 with the page's
-  seed, −9.4 to +0.1 in the script, −9.2 to +0.1 in the review. So the answer doesn't turn on whether zero is in: it
-  says the members that had risen as much did nearly the same while the range ends within one point of zero
-  (`IndexPage::NEARLY`), and that the new members did less well once it ends further off.
+  At the end of 2026, 41% of 247 new members beat SPY over the year after, against 48% of all the members already in
+  (range of the gap −11 to −1 points) and 46% of those that had risen as much (range −9 to 0). The Python script gives
+  the same shares, and −9.4 to +0.2 for the last range with its own draws. The answer's words follow rules fixed
+  before the figures: the share of those that had risen as much explains all of the gap at or below the new members'
+  share, none of it at or above that of all the members, part of it in between, all in whole points as shown
+  (`IndexPage#alike_explains`). Chance alone could account for what is left when the last range holds 0, for most of
+  it when an end rounds to 0, and is unlikely to when it lies to one side (`IndexPage#alike_chance`).
 - **The year before has its own ordinary case**: the same line over that year, since a company is chosen because it
   grew.
 - **Additions cluster on the same days**, a few at each quarter's rebalancing, so the page draws the gap between the

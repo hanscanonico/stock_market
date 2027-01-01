@@ -2,8 +2,8 @@
 <% news = page.news %>
 <% if news %>
   <%= section_title t("sp500_joins.news.title") %>
-  <p class="mt-4"><%= t("sp500_joins.news.text", count: news.count, mean: sp500_join_change(news.mean, precision: 1),
-                                                 middle: sp500_join_change(news.middle, precision: 1),
+  <p class="mt-4"><%= t("sp500_joins.news.text", count: news.count, mean: sp500_join_rise(news.mean, precision: 1, count: news.count),
+                                                 middle: sp500_join_rise(news.middle, precision: 1),
                                                  index: sp500_join_change(news.index, precision: 1)) %>
     <% if (recent = page.recent_news) %>
       <%= t("sp500_joins.news.recent", year: Sp500Joins::IndexPage::NEWS_SINCE, count: recent.count,

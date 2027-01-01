@@ -3,7 +3,10 @@
 module Sp500JoinsHelper
   STUDY = "https://www.nber.org/papers/w30748"
 
-  def sp500_join_change(growth, precision: 0) = article_percent(growth && growth_percent(growth), precision: precision)
+  def sp500_join_change(growth, precision: 0, signed: true)
+    article_percent(growth && growth_percent(growth), precision: precision, signed: signed)
+  end
+
   def sp500_join_share(share) = article_share(share * 100)
   def sp500_join_points(points) = article_percent(points.round, precision: 0, unit: false)
   def sp500_join_distance(points) = article_number(points.abs.round, precision: 0)
@@ -15,18 +18,32 @@ module Sp500JoinsHelper
     return t("sp500_joins.answer.none") unless before && after
 
     key = before.line.middle > after.line.middle ? "before_html" : "plain_html"
-    answer = t("sp500_joins.answer.#{key}", count: before.line.count, before: sp500_join_change(before.line.middle),
-                                            before_index: sp500_join_change(before.index),
-                                            after: sp500_join_change(after.line.middle),
+    answer = t("sp500_joins.answer.#{key}", count: before.line.count, before: sp500_join_rise(before.line.middle),
+                                            before_index: sp500_join_change(before.index, signed: false),
+                                            after: sp500_join_rise(after.line.middle),
                                             ahead: sp500_join_share(after.line.ahead),
                                             earlier: sp500_join_share(after.earlier.ahead))
     safe_join([answer, sp500_join_alike(page)].compact, " ")
   end
 
-  def sp500_join_alike(page)
-    return unless (alike = page.alike)
+  def sp500_join_rise(growth, precision: 0, count: 1)
+    change = article_percent(growth_percent(growth).abs, signed: false, precision: precision)
+    t("sp500_joins.answer.#{growth < 1 ? 'fell' : 'rose'}", count: count, change: change)
+  end
 
-    t("sp500_joins.answer.#{page.alike_close? ? 'alike_close' : 'alike_apart'}", alike: sp500_join_share(alike.ahead))
+  def sp500_join_alike(page)
+    return unless page.alike && (chance = page.alike_chance)
+
+    explains = page.alike_explains
+    rest = t("sp500_joins.answer.rest.#{explains.in?(%i[part none]) ? 'left' : 'difference'}")
+    safe_join([t("sp500_joins.answer.alike.#{explains || :even}", alike: sp500_join_share(page.alike.ahead)),
+               t("sp500_joins.answer.chance.#{chance}", rest: rest)], " ")
+  end
+
+  def sp500_join_lead(page, found)
+    lead = found.so_far.lead * 100
+    t("sp500_joins.latest.#{lead.round.negative? ? 'behind' : 'ahead'}",
+      name: page.name_of(found.symbol), points: sp500_join_distance(lead), count: lead.abs.round)
   end
 
   def sp500_join_horizon(key) = t("sp500_joins.horizons.names.#{key}")

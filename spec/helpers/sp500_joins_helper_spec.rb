@@ -8,9 +8,10 @@ RSpec.describe Sp500JoinsHelper do
   let(:before) { horizon(1.4, 1.11) }
   let(:after) { horizon(1.1, 1.15) }
   let(:alike) { line.new(count: 240, rose: 0.6, middle: 1.12, ahead: 0.46) }
-  let(:close) { true }
+  let(:explains) { :part }
+  let(:chance) { :edge }
   let(:page) do
-    instance_double(Sp500Joins::IndexPage, alike: alike, alike_close?: close,
+    instance_double(Sp500Joins::IndexPage, alike: alike, alike_explains: explains, alike_chance: chance,
                                            horizon_of: nil).tap do |page|
       allow(page).to receive(:horizon_of).with(:before).and_return(before)
       allow(page).to receive(:horizon_of).with(Sp500Joins::IndexPage::ANSWER).and_return(after)
@@ -24,10 +25,35 @@ RSpec.describe Sp500JoinsHelper do
 
   def answer = strip_tags(helper.sp500_join_answer(page))
 
-  it "says the rise comes before, and that stocks that had risen as much did nearly the same", :aggregate_failures do
+  it "says the rise comes before, and what the stocks that had risen as much can tell", :aggregate_failures do
     expect(answer).to start_with("Most of the rise comes before. In the year before it joined, the middle one of 264 new")
-    expect(answer).to include("rose +40%, against +11%", "it rose +10%, and 41% of the new members beat the index, against 48%")
-    expect(answer).to end_with("had risen about as much in the year before did nearly the same: 46% of them beat the index.")
+    expect(answer).to include("rose 40%, against 11%", "it rose 10%, and 41% of the new members beat the index, against 48%")
+    expect(answer).to end_with("as much in the year before, 46% beat it: part of the gap, not all of it. With this many " \
+                               "companies, chance could account for most of what is left.")
+  end
+
+  {
+    %i[all within] => "46% beat it: all of the gap. With this many companies, chance alone could account for the difference.",
+    %i[none beyond] => "46% beat it: none of the gap. Chance alone is unlikely to account for what is left.",
+    [nil, :edge] => "46% beat it. With this many companies, chance could account for most of the difference."
+  }.each do |(share, reading), ending|
+    context "with #{share.inspect} of the gap shared and a range #{reading}" do
+      let(:explains) { share }
+      let(:chance) { reading }
+
+      it "says so by the rules set beforehand" do
+        expect(answer).to end_with(ending)
+      end
+    end
+  end
+
+  context "with middle ones that fell" do
+    let(:before) { horizon(0.8, 0.9) }
+    let(:after) { horizon(0.9, 0.95) }
+
+    it "says they fell, without a sign, and gives the index's fall its own" do
+      expect(answer).to include("new members fell 20%, against −10% on average", "it fell 10%, and")
+    end
   end
 
   context "with a year after that rose more than the year before" do
@@ -35,14 +61,6 @@ RSpec.describe Sp500JoinsHelper do
 
     it "leaves out that the rise comes before" do
       expect(answer).to start_with("In the year before it joined")
-    end
-  end
-
-  context "with the members that had risen as much too far ahead for chance" do
-    let(:close) { false }
-
-    it "says the new members did less well even beside them" do
-      expect(answer).to end_with("46% of which beat the index, the new members did less well.")
     end
   end
 
@@ -64,5 +82,22 @@ RSpec.describe Sp500JoinsHelper do
 
   it "gives a distance in points without a sign" do
     expect(helper.sp500_join_distance(372.4)).to eq("372")
+  end
+
+  describe "#sp500_join_lead" do
+    def lead(stock)
+      found = instance_double(Sp500Joins::ResultsService::Addition, symbol: "VEEV",
+                                                                    so_far: Sp500Joins::ResultsService::Move.new(
+                                                                      from: nil, to: nil, stock: stock, index: 1.0
+                                                                    ))
+      helper.sp500_join_lead(instance_double(Sp500Joins::IndexPage, name_of: "Veeva"), found)
+    end
+
+    it "says how far ahead or behind, in points without a sign", :aggregate_failures do
+      expect(lead(1.3)).to eq("Veeva leads it by 30 points")
+      expect(lead(0.53)).to eq("Veeva trails it by 47 points")
+      expect(lead(0.99)).to eq("Veeva trails it by 1 point")
+      expect(lead(0.996)).to eq("Veeva leads it by 0 points")
+    end
   end
 end

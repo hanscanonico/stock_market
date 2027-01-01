@@ -20,7 +20,7 @@ RSpec.describe "Joining the S&P 500" do
 
     expect(page).to have_css("h1", text: "What happens to a stock after it joins the S&P 500?")
     expect(page).to have_text("Most of the rise comes before. In the year before it joined, the middle one of 1 new " \
-                              "members rose +98%, against +2% on average for the S&P 500. In the year after, it rose " \
+                              "members rose 98%, against 2% on average for the S&P 500. In the year after, it rose " \
                               "0%, and 0% of the new members beat the index, against 50% of the members already in")
     expect(rows(0).first(2)).to eq(["The year before New members | 1 | 100% | +98% | +2% | 100%",
                                     "Members already in, same days | ≈3 | 0% | 0% | 0%"])
@@ -28,7 +28,7 @@ RSpec.describe "Joining the S&P 500" do
     expect(page).to have_text("1 of the 2 companies the index chose since 2008 are missing from the figures: 1 was bought " \
                               "since, and its prices aren't kept here.")
     expect(page).to have_css("figure.sp500-joins-chart path.sp500-joins-chart-middle")
-    expect(page).to have_text("At the next session, the 1 new members counted here rose +10.0% on average")
+    expect(page).to have_text("At the next session, the 1 new members counted here rose 10.0% on average, and the middle one rose 10.0%")
     expect(page).to have_text("Next Co joins the S&P 500 on Mar 9, 2026 (announced Feb 27, 2026), for its size.")
     expect(rows(1)).to eq(["2025", "ACQ Mar 3, 2025 | Bought since: not priced here",
                            "New Co Jan 6, 2025 in place of Left Co (for its size) | +98% S&P 500 +2% | +10.0% S&P 500 +2.0% | " \
@@ -49,7 +49,7 @@ RSpec.describe "Joining the S&P 500" do
 
     expect(page).to have_css("h1", text: "Que devient une action après son entrée dans le S&P 500 ?")
     expect(page).to have_text("L'essentiel de la hausse vient avant. L'année précédant son entrée, celle du milieu parmi " \
-                              "1 nouveaux membres a pris +98 %")
+                              "1 nouveaux membres a pris 98 %, contre 2 %")
     expect(rows(1).last).to eq("New Co 6 janv. 2025 à la place de Left Co (faute de taille) | +98 % S&P 500 +2 % | " \
                                "+10,0 % S&P 500 +2,0 % | 0 % S&P 500 +8 %")
     expect(page).to have_text("Next Co entre dans le S&P 500 le 9 mars 2026 (annoncé le 27 février 2026), faute de taille.")

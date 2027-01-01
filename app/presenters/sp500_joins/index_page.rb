@@ -11,8 +11,6 @@ module Sp500Joins
     DRAWS = 1_000
     # The gap between the two lines is drawn again from the days the additions came on, not from the additions.
     KEPT = (0.05..0.95)
-    # Points.
-    NEARLY = 1
 
     # A share is 0 to 1; +middle+ and +index+ are growths, what 1 became.
     Line = Data.define(:count, :rose, :middle, :ahead)
@@ -64,8 +62,32 @@ module Sp500Joins
       end
     end
 
-    # Chance alone could all but close the gap to the members that had risen as much: its range ends within NEARLY.
-    def alike_close? = gap_range(against: :alike)&.then { |_, high| high > -NEARLY }
+    # How much of the new members' gap to the members already in those that had risen as much share: nil with no gap.
+    # The rules were fixed before the figures were seen (ADR 0065).
+    def alike_explains
+      horizon = horizon_of(ANSWER)
+      self.class.explains(*[horizon.line, alike, horizon.earlier].map { (it.ahead * 100).round })
+    end
+
+    # Whether chance could account for what is left between the new members and those that had risen as much.
+    def alike_chance = gap_range(against: :alike)&.then { self.class.chance(*it.map(&:round)) }
+
+    # In whole points, as shown.
+    def self.explains(new, alike, earlier)
+      return if new >= earlier
+
+      if alike <= new then :all
+      elsif alike >= earlier then :none
+      else :part
+      end
+    end
+
+    # A range in whole points, as shown: holding 0, ending on it, or lying to one side.
+    def self.chance(low, high)
+      return :edge if low.zero? || high.zero?
+
+      low.negative? && high.positive? ? :within : :beyond
+    end
 
     def best(key = ANSWER) = counted.select { it.after[key] }.max_by { it.after[key].lead }
 

@@ -35,6 +35,8 @@ RSpec.describe Sp500Joins::IndexPage do
   it "measures the day of the news and the newest class", :aggregate_failures do
     expect(page.news).to have_attributes(count: 1, mean: be_within(1e-9).of(1.1))
     expect(page.recent_news).to have_attributes(count: 1)
+    stub_const("#{described_class}::NEWS_SINCE", 2025)
+    expect(described_class.build.recent_news).to have_attributes(count: 1)
     expect(page.latest_class).to have_attributes(year: 2025, count: 1, ahead: 0)
   end
 
@@ -86,16 +88,70 @@ RSpec.describe Sp500Joins::IndexPage do
       end
     end
 
-    it "calls the alike members close, with a gap chance could close" do
-      expect(page.alike_close?).to be(true)
+    it "reads the gap to the members that had risen as much by the rules fixed beforehand", :aggregate_failures do
+      expect([page.horizon_of(12).line.ahead, page.horizon_of(12).earlier.ahead].map { (it * 100).round }).to eq([42, 48])
+      expect([page.alike_explains, page.alike_chance]).to eq(%i[none within])
     end
 
-    context "with every alike member ahead and no new one" do
-      let(:days) { [[false, 0.5, 1.0], [false, 0.5, 1.0], [false, 0.4, 1.0], [false, 0.6, 1.0]] }
+    context "with those that had risen as much between the two lines" do
+      let(:days) { super().map { |ahead, earlier, _| [ahead, earlier, 0.45] } }
 
-      it "calls them apart" do
-        expect(page.alike_close?).to be(false)
+      it "says they share part of the gap" do
+        expect(page.alike_explains).to eq(:part)
       end
+    end
+
+    context "with those that had risen as much level with the members already in once rounded" do
+      let(:days) { super().map { |ahead, earlier, _| [ahead, earlier, 0.476] } }
+
+      it "says they share none of the gap" do
+        expect(page.alike_explains).to eq(:none)
+      end
+    end
+
+    context "with new members ahead of those already in" do
+      let(:days) { [[true, 0.5, 0.6], [true, 0.5, 0.2]] }
+
+      it "finds no gap to share" do
+        expect(page.alike_explains).to be_nil
+      end
+    end
+
+    context "with a single day" do
+      let(:days) { [[true, 0.5, 0.6]] }
+
+      it "gives chance no reading" do
+        expect(page.alike_chance).to be_nil
+      end
+    end
+  end
+
+  it "says how much of the gap those that had risen as much share, in whole points as shown" do
+    expect([[40, 42], [42, 42], [43, 42], [47, 42], [48, 42], [49, 42], [45, 50], [45, 48]].map { |alike, new| described_class.explains(new, alike, 48) })
+      .to eq([:all, :all, :part, :part, :none, :none, nil, nil])
+  end
+
+  it "reads a range in whole points as holding 0, ending on it, or lying to one side" do
+    expect([[-9, 1], [-9, 0], [0, 5], [-9, -1], [1, 5]].map { described_class.chance(*it) })
+      .to eq(%i[within edge edge beyond beyond])
+  end
+
+  context "with classes of three years" do
+    before do
+      additions = [2023, 2025, 2024].each_with_index.map do |year, i|
+        day = Date.new(year, 3, 18)
+        move = Sp500Joins::ResultsService::Move.new(from: day - 3, to: Date.new(2026, 2, 27), stock: 1.0 + i, index: 1.5)
+        Sp500Joins::ResultsService::Addition.new(change: Sp500::CHANGES.last.with(date: day), start: day - 3, missing: nil,
+                                                 before: nil, news: nil, after: {}, so_far: move, chart: {})
+      end
+      result = Sp500Joins::ResultsService::Result.new(additions: additions, newest: Date.new(2026, 2, 27), earlier: {},
+                                                      alike: {})
+      allow(Sp500Joins::ResultsService).to receive(:call).and_return(result)
+    end
+
+    it "takes the newest year as the latest class, wherever it lies in the list" do
+      expect(page.latest_class).to have_attributes(year: 2025, count: 1, ahead: 1,
+                                                   best: have_attributes(start: Date.new(2025, 3, 15)))
     end
   end
 end

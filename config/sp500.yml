@@ -1,6 +1,8 @@
 # The S&P 500's members and every change to them since 2008 (docs/adr/0065). Each company goes by its ticker of today,
 # or its last one once gone; a gone company whose ticker another took has the year it left after it (WM.2008).
-# Check with bin/rspec spec/models/sp500_spec.rb after each change S&P announces.
+
+# Add each change S&P announces, then run bin/rspec spec/models/sp500_spec.rb. Each January, restate members as they
+# stood on December 31 and members_on as that day: StockPicksRaceCheckJob alerts from January 2 until then.
 members_on: 2026-12-31
 members: [A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE, ADI, ADM, ADP, ADSK, AEE, AEP, AFL, AIG, AIZ, AJG, AKAM, ALB,
   ALGN, ALL, ALLE, AMAT, AMCR, AMD, AME, AMGN, AMP, AMT, AMZN, ANET, AON, AOS, APA, APD, APH, APO, APP, APTV, ARES,
@@ -107,7 +109,7 @@ changes:
   - { date: 2023-09-18, announced: 2023-09-01, joined: BX, left: LNC, why: size, source: "https://press.spglobal.com/2023-09-01-Blackstone-and-Airbnb-Set-to-Join-S-P-500-Others-to-Join-S-P-100,-S-P-MidCap-400-and-S-P-SmallCap-600" }
   - { date: 2023-08-25, announced: 2023-08-21, joined: KVUE, left: AAP, why: size, added_as: spin_off, source: "https://press.spglobal.com/2023-08-21-Kenvue-Set-to-Join-S-P-500-Advance-Auto-Parts-to-Join-S-P-SmallCap-600" }
   - { date: 2023-06-20, announced: 2023-06-02, joined: PANW, left: DISH, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230602-1464356/1464356_shufjun23.pdf" }
-  - { date: 2023-05-04, announced: 2023-05-01, joined: AXON, left: FRC, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230501-1463787/1463787_frc5.pdf" }
+  - { date: 2023-05-04, announced: 2023-05-01, joined: AXON, left: FRCB, left_then: FRC, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230501-1463787/1463787_frc5.pdf" }
   - { date: 2023-03-20, announced: 2023-03-03, joined: FICO, left: LUMN, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230303-1461866/1461866_shufflemarch2023.pdf" }
   - { date: 2023-03-15, announced: 2023-03-10, joined: PODD, left: SIVB, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230310-1461992/1461992_sivb-5.pdf" }
   - { date: 2023-03-15, announced: 2023-03-13, joined: BG, left: SBNY, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230313-1463166/1463166_5-sbny.pdf" }
@@ -195,7 +197,7 @@ changes:
   - { date: 2019-02-27, announced: 2019-02-21, joined: WAB, left: GT, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/878161_ge5wabtec4goodyear.pdf" }
   - { date: 2019-02-15, announced: 2019-02-08, joined: ATO, left: NFX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/870958_newfieldencana5.pdf" }
   - { date: 2019-01-18, announced: 2019-01-15, joined: TFX, left: PCG, why: failed, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/856358_pcg456.pdf" }
-  - { date: 2019-01-02, announced: 2018-12-27, joined: FRC, left: SCG, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/845559_firstrepscan5.pdf" }
+  - { date: 2019-01-02, announced: 2018-12-27, joined: FRCB, joined_then: FRC, left: SCG, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/845559_firstrepscan5.pdf" }
   - { date: 2018-12-24, announced: 2018-12-19, joined: CE, left: ESRX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/839558_celscript5.pdf" }
   - { date: 2018-12-03, announced: 2018-11-26, joined: FANG, left: SRCL, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/822558_5lambrockdiamondpebblecvs46.pdf" }
   - { date: 2018-12-03, announced: 2018-11-26, joined: LW, left: COL, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/822558_5lambrockdiamondpebblecvs46.pdf" }
@@ -342,7 +344,7 @@ changes:
   - { date: 2013-05-24, announced: 2013-05-16, joined: KSU, left: DF, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/11854_whitewavekansasdeanspin.pdf" }
   - { date: 2013-05-09, announced: 2013-05-03, joined: MAC, left: CVH, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/11700_3dmaccor546.pdf" }
   - { date: 2013-05-01, announced: 2013-04-24, joined: REGN, left: PCS, why: bought, source: "https://press.spglobal.com/2013-04-24-Regeneron-Set-to-Join-the-S-P-500-Eagle-Materials-CST-Brands-to-Join-the-S-P-MidCap-400-Francescas-Northern-Oil-Gas-to-Join-the-S-P-SmallCap-600" }
-  - { date: 2013-02-14, announced: 2013-02-07, joined: PVH, left: BIG, why: size, source: "https://press.spglobal.com/2013-02-07-PVH-Set-To-Join-S-P-500-Big-Lots-CommVault-Primerica-Set-to-Join-S-P-MidCap-400-Titan-International-to-Join-S-P-SmallCap-600" }
+  - { date: 2013-02-14, announced: 2013-02-07, joined: PVH, left: BIGGQ, left_then: BIG, why: size, source: "https://press.spglobal.com/2013-02-07-PVH-Set-To-Join-S-P-500-Big-Lots-CommVault-Primerica-Set-to-Join-S-P-MidCap-400-Titan-International-to-Join-S-P-SmallCap-600" }
   - { date: 2013-01-02, announced: 2012-12-20, joined: ABBV, left: FII, why: size, added_as: spin_off, source: "https://press.spglobal.com/2012-12-20-AbbVie-Set-to-Join-S-P-100-500-Federated-Investors-Set-to-Join-S-P-MidCap-400-ITT-Educational-Services-Procera-Networks-to-Join-S-P-SmallCap-600" }
   - { date: 2012-12-24, announced: 2012-12-18, joined: APTV, joined_then: DLPH, left: TIE, why: bought, source: "https://press.spglobal.com/2012-12-18-Delphi-Automotive-Set-to-Join-S-P-500" }
   - { date: 2012-12-12, announced: 2012-12-05, joined: GRMN, left: RRD, why: size, source: "https://press.spglobal.com/2012-12-05-Garmin-Set-to-Join-the-S-P-500-R-R-Donnelly-Sons-to-Join-S-P-MidCap-400" }
@@ -457,8 +459,8 @@ changes:
   - { date: 2008-09-17, announced: 2008-09-16, left: LEH, why: failed, source: "https://www.wsj.com/articles/SB122153819736141943" }
   - { date: 2008-09-15, announced: 2008-09-10, joined: CRM, why: size, source: "https://www.informationweek.com/software-services/salesforce-com-to-replace-freddie-mac-on-s-amp-p-500" }
   - { date: 2008-09-15, announced: 2008-09-10, joined: FAST, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
-  - { date: 2008-09-11, announced: 2008-09-10, left: FRE, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
-  - { date: 2008-09-11, announced: 2008-09-10, left: FNM, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
+  - { date: 2008-09-11, announced: 2008-09-10, left: FMCC, left_then: FRE, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
+  - { date: 2008-09-11, announced: 2008-09-10, left: FNMA, left_then: FNM, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
   - { date: 2008-08-27, joined: CF, left: EDS, why: bought, source: "https://www.cfindustries.com/globalassets/cf-industries/media/documents/reports/annual-reports/ar2008.pdf" }
   - { date: 2008-08-21, joined: IVZ, left: IACI, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
   - { date: 2008-07-31, joined: DVA, left: CCU, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
@@ -513,7 +515,6 @@ names:
   BDK: "The Black & Decker Corporation"
   BEAM: Beam Inc.
   BHF: Brighthouse Financial
-  BIG: Big Lots
   BJS: BJ Services
   BMC: BMC Software
   BMS: Bemis Company
@@ -598,10 +599,7 @@ names:
   FLIR: FLIR Systems
   FLR: Fluor Corporation
   FLS: Flowserve
-  FNM: Fannie Mae
   FOSL: Fossil Group
-  FRC: First Republic Bank
-  FRE: Freddie Mac
   FRX: Forest Laboratories
   FTI: TechnipFMC
   FTR: Frontier Communications

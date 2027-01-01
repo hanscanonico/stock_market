@@ -9,10 +9,26 @@ en:
       description: "Every company added to the S&P 500 since 2008: the year before it joined, the session after S&P's notice, and 1 month to 5 years after, beside SPY and beside the members already in over the same days, dividends included."
     title: "What happens to a stock after it joins the S&P 500?"
     answer:
-      before_html: "<strong>Most of the rise comes before.</strong> In the year before it joined, the middle one of %{count} new members rose %{before}, against %{before_index} on average for the S&P 500. In the year after, it rose %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
-      plain_html: "In the year before it joined, the middle one of %{count} new members rose %{before}, against %{before_index} on average for the S&P 500. In the year after, it rose %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
-      alike_close: "Members already in that had risen about as much in the year before did nearly the same: %{alike} of them beat the index."
-      alike_apart: "Even beside members already in that had risen about as much in the year before, %{alike} of which beat the index, the new members did less well."
+      before_html: "<strong>Most of the rise comes before.</strong> In the year before it joined, the middle one of %{count} new members %{before}, against %{before_index} on average for the S&P 500. In the year after, it %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
+      plain_html: "In the year before it joined, the middle one of %{count} new members %{before}, against %{before_index} on average for the S&P 500. In the year after, it %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
+      rose:
+        one: "rose %{change}"
+        other: "rose %{change}"
+      fell:
+        one: "fell %{change}"
+        other: "fell %{change}"
+      alike:
+        part: "Among members already in that had risen about as much in the year before, %{alike} beat it: part of the gap, not all of it."
+        all: "Among members already in that had risen about as much in the year before, %{alike} beat it: all of the gap."
+        none: "Among members already in that had risen about as much in the year before, %{alike} beat it: none of the gap."
+        even: "Among members already in that had risen about as much in the year before, %{alike} beat it."
+      chance:
+        within: "With this many companies, chance alone could account for %{rest}."
+        edge: "With this many companies, chance could account for most of %{rest}."
+        beyond: "Chance alone is unlikely to account for %{rest}."
+      rest:
+        left: "what is left"
+        difference: "the difference"
       none: "Not enough prices are stored yet to count the new members."
     intro: "Every company the S&P 500 chose since 2008 and priced here, from the last close before it joined, dividends included, beside an S&P 500 fund (SPY) and beside the members already in, over the same days."
     horizons:
@@ -37,7 +53,7 @@ en:
       each_time: "≈%{count}"
       rules: "A stock counts for a period only once the whole period has passed, and only if it is still priced at its end: the counts fall as the periods grow. ≈ is how many members already in were priced at both ends, on average."
       chosen_html: "<strong>The year before has its own ordinary case.</strong> Companies are chosen because they grew: %{ahead} of the new members had beaten the index in the year before they joined, against %{earlier} of the members already in over the same year."
-      alike_html: "<strong>Beside stocks that had risen as much.</strong> The new members had risen far more than most members in the year before. Set beside the members already in whose rise over that year stood within 10 places in 100 of the new member's, %{alike} of those beat the index over the year after, against %{ahead} of the new members. Drawn again day by day, that gap could lie anywhere from %{low} to %{high} points. Size isn't matched: new members are among the index's smallest, and company sizes aren't stored here."
+      alike_html: "<strong>Beside stocks that had risen as much.</strong> The new members had risen far more than most members in the year before. Set beside the members already in whose rise over that year stood within 10 places in 100 of the new member's, %{alike} of those beat the index over the year after, against %{ahead} of the new members. Drawn again day by day, that gap could lie anywhere from %{low} to %{high} points: when this range holds 0, the answer above says chance alone could account for the difference, when it ends on 0 once rounded, for most of it, and otherwise that chance alone is unlikely to. Size isn't matched: new members are among the index's smallest, and company sizes aren't stored here."
       mean: "The average after a year, %{mean}, is closer to the index's %{index} than the middle one is, because a few stocks did very well: %{name} finished its first year %{points} points ahead of the index."
       certainty: "The %{count} new members counted after a year joined on only %{days} different days, several at once in each quarter's changes, so the market of one season weighs on many of them at once. Drawn again day by day rather than stock by stock, the gap between the two lines' shares ahead of the index after a year could lie anywhere from %{low} to %{high} points."
     missing:
@@ -95,7 +111,7 @@ en:
       note: "0 is the last close before the change, and each point is a stock's lead on the S&P 500 from there, in %. A point below 0 before the change means the stock was further behind the index then: it rose faster up to the change. The band holds the middle half of the new members; after the change, each point counts only the stocks old enough for it."
     news:
       title: "The day of the news"
-      text: "S&P announces a change after the close, days or weeks ahead. At the next session, the %{count} new members counted here rose %{mean} on average, and the middle one %{middle}, against %{index} for the S&P 500."
+      text: "S&P announces a change after the close, days or weeks ahead. At the next session, the %{count} new members counted here %{mean} on average, and the middle one %{middle}, against %{index} for the S&P 500."
       recent: "Since %{year}: %{mean} on average over %{count}, and %{middle} for the middle one."
       study_html: "Robin Greenwood and Marco Sammon found that the jump fell from 7.6% on average in the 1990s to 0.8% over the decade before their 2022 paper. %{source}"
       source: "Their paper"
@@ -105,7 +121,13 @@ en:
       text:
         one: "Of the companies the index chose in %{year}, only %{count} is priced here for now, at the close of %{date}: the list gives its change."
         other: "Of the companies the index chose in %{year}, %{count} are priced here, and %{ahead} of them stand ahead of the index since the last close before they joined, at the close of %{date}."
-      ends: "%{best} leads it by %{best_points} points, and %{worst} trails it by %{worst_points}."
+      ends: "%{best}, and %{worst}."
+      ahead:
+        one: "%{name} leads it by %{points} point"
+        other: "%{name} leads it by %{points} points"
+      behind:
+        one: "%{name} trails it by %{points} point"
+        other: "%{name} trails it by %{points} points"
       little: "One year's class is a handful of stocks over a few months: it says little about the next one."
     coming:
       title: "The next ones"
