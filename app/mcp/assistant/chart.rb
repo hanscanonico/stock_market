@@ -24,7 +24,7 @@ module Assistant
 
     # Every line counts from the same stake, which is not its first amount: a purchase costs something on its day.
     def to_h
-      { days: data[:labels], lines: data[:datasets].map { |line| drawn(line) }, stake: Arena::Backtest::STAKE,
+      { days: data[:labels], lines: data[:datasets].reject { |line| line[:hidden] }.map { |line| drawn(line) }, stake: Arena::Backtest::STAKE,
         format: format, log: logarithmic?, locale: I18n.locale, by_day: I18n.t("assistant.chart.by_day"),
         link: link, **@texts }
     end

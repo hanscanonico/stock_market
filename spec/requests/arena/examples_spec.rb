@@ -172,13 +172,19 @@ RSpec.describe "Arena::Examples" do
       expect(main_text).to include("an equal split over the whole list beat the S&P 500 too")
     end
 
-    it "gives beside each list what the mix of its benchmark and cash that fell as much became", :aggregate_failures do
-      Arena::Backtest.examples.first.update!(same_fall_share_pct: 60, same_fall_value: 103_456)
+    it "gives what the mix of its benchmark and cash that fell as much became, beside a list whose page says it", :aggregate_failures do
+      example = Arena::Backtest.examples.first
+      example.update!(build(:arena_backtest, :calmer).slice(*%w[starts_on ends_on benchmark_symbol benchmark equity final_value
+                                                                total_return_pct benchmark_return_pct max_drawdown_pct
+                                                                benchmark_max_drawdown_pct same_fall_share_pct same_fall_value]))
       get "/alpha-arena/examples"
-
       table = response.parsed_body.at_css("table")
       expect(table.css("thead th").map { |cell| cell.text.squish }).to include("Same fall, with cash")
-      expect(table.css("tbody td").map { |cell| cell.text.squish }).to include("$103,456")
+      expect(table.css("tbody td").map { |cell| cell.text.squish }).to include("$108,400")
+
+      example.update!(final_value: 130_000, total_return_pct: 30)
+      get "/alpha-arena/examples"
+      expect(response.parsed_body.css("table tbody td").map { |cell| cell.text.squish }).not_to include("$108,400")
     end
   end
 

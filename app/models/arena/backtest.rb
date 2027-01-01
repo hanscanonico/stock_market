@@ -141,6 +141,9 @@ module Arena
       same_fall_share_pct.nil? && benchmark_max_drawdown_pct&.negative? && fell_less?
     end
 
+    # Only beside a test whose page compares it with the mix.
+    def shown_same_fall_value = (same_fall_value if same_fall_verdict)
+
     def same_fall_verdict
       SameFall.verdict(value: final_value, held_value: benchmark_value, fall_pct: max_drawdown_pct,
                        held_fall_pct: benchmark_max_drawdown_pct, mix_value: same_fall_value,

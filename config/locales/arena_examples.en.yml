@@ -52,9 +52,18 @@ en:
         winner: "%{result}, more than holding"
         tally: "Of %{total} tests on a single asset, %{won} beat simply holding it and %{calmer} had a smaller worst drop."
         same_fall:
-          zero: "Of the %{total} that made less than holding with a smaller worst drop, none did better than a mix of their asset and cash that fell as much, picked afterwards, and %{level} did about as well."
-          one: "Of the %{total} that made less than holding with a smaller worst drop, %{count} did better than a mix of their asset and cash that fell as much, picked afterwards, and %{level} about as well."
-          other: "Of the %{total} that made less than holding with a smaller worst drop, %{count} did better than a mix of their asset and cash that fell as much, picked afterwards, and %{level} about as well."
+          ahead:
+            zero: "Of the %{total} that made less than holding with a smaller worst drop, none did better than a mix of their asset and cash that fell as much, picked afterwards%{level}."
+            one: "Of the %{total} that made less than holding with a smaller worst drop, 1 did better than a mix of their asset and cash that fell as much, picked afterwards%{level}."
+            other: "Of the %{total} that made less than holding with a smaller worst drop, %{count} did better than a mix of their asset and cash that fell as much, picked afterwards%{level}."
+          level:
+            one: ", and 1 did about as well"
+            other: ", and %{count} did about as well"
+          alone:
+            ahead: "The one that made less than holding with a smaller worst drop did better than a mix of its asset and cash that fell as much, picked afterwards."
+            level: "The one that made less than holding with a smaller worst drop did about as well as a mix of its asset and cash that fell as much, picked afterwards."
+            behind: "The one that made less than holding with a smaller worst drop did worse than a mix of its asset and cash that fell as much, picked afterwards."
+          terms: "That cash earns nothing, and “about as well” means within half a point a year."
         holding_tally:
           zero: "At the last close, none of them held its asset."
           one: "At the last close, %{count} of them held its asset."

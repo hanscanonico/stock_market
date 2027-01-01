@@ -28,17 +28,23 @@ whether the rules did better than simply holding less of the same thing.
 - **Worked out with the test and stored** (`same_fall_share_pct`, `same_fall_value`) by `BacktestRecordingService`
   and `StockStudyService`, from the stored benchmark and worst fall. The page draws the mix again from the share. The
   lists count from the stored amount without reading any series. Members' tests get it too.
-- **`Arena::SameFall` takes a fall and a series**, not a stored test, so that other periods can reuse it.
+- **`Arena::SameFall` takes a fall and a series**, not a stored test, so that other periods can reuse it. The mix's
+  returns are measured from the series' own first value, which need not be a stake.
 - **Years kept for the end** (ADR 0056) never reach it: a kept test's benchmark stops where its result does, and the
   run on the kept years is a test of its own, with its own mix.
-- **Tests stored before**: `Arena::SameFallJob`, queued 15 minutes after the deploy by a migration, on the `backtests`
-  lane behind everyone's runs, one test at a time, finds only what is left on a second run. The weekly study's stock
-  results are measured again over the days the study traded on; a result whose holding no longer matches its own waits
-  for its weekly renewal. The lists say nothing until every test that fell less has its mix.
+- **Tests stored before**: `Arena::SameFallJob`, queued by a migration 15 minutes after the deploy, works on the
+  `backtests` lane's only thread in batches of about a second: ten tests, then the stock results of ten stocks. Each
+  batch queues the next at a lower priority than members' runs, so a test someone starts waits for one batch at most.
+  Each batch resumes after the last id or symbol, so the chain ends, and a second chain finds only what is left. A
+  stock result is measured again over the days its study traded on; one whose holding no longer matches its own waits
+  for its weekly renewal. The lists say nothing until every test that fell less has its mix. The check that a test
+  fell less uses the benchmark's fall rounded as stored, so every test the job picks gets a mix.
 - **Where**: a sentence after the fall on the test's page, the mix as a third line of its chart, off until a button
-  draws it; a column and a count on the page of tested strategies; a sentence in the buy-and-hold study's section on
-  calm; `compared_with_a_mix_that_fell_as_much` and the page's sentence for assistants, in `get_backtest`,
-  `run_backtest` and `compare_backtests`, over each test's own days.
+  draws it; a column and a count on the page of tested strategies, the column only beside a test whose page has the
+  sentence, the count with what its cash earns and what “about as well” means; a sentence in the buy-and-hold study's
+  section on calm; `compared_with_a_mix_that_fell_as_much` and the page's sentence for assistants, in `get_backtest`,
+  `run_backtest` and `compare_backtests`, over each test's own days; assistants' charts leave the mix out, as the page
+  does until asked.
 
 ## Consequences
 

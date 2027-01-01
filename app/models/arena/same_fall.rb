@@ -13,6 +13,10 @@ module Arena
 
       # Whole, and never all or nothing, which a sentence about holding some of it would contradict.
       def shown_share_pct = share_pct.round.clamp(1, 99)
+
+      # From the series' own first value, which need not be a test's stake.
+      def return_pct = Backtest.return_pct(final_value, points.first.last)
+      def annual_return_pct = EquityCurve.annual_return_pct(points, stake: points.first.last)
     end
 
     # A benchmark read once: its closes as floats, and the days after which a new year begins.
@@ -85,7 +89,8 @@ module Arena
     def comparable?
       return false if @fall_pct.nil? || @path.nil?
 
-      held_fall = deepest_fall(100)
+      # Rounded as the tests store it, so that a test the due scopes pick always gets its mix.
+      held_fall = deepest_fall(100).round(2)
       held_fall.negative? && @fall_pct > held_fall
     end
 

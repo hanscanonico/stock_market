@@ -45,6 +45,13 @@ RSpec.describe "The charts of the answers through MCP" do
     expect(call_tool("get_backtest", token: token, id: backtest.token)["content"].sole["text"]).not_to include("210000")
   end
 
+  it "leaves out a line the page draws only once asked", :aggregate_failures do
+    calmer = create(:arena_backtest, :calmer, user: user)
+
+    expect(Arena::BacktestPage.for_example(calmer).chart_data[:datasets].pluck(:label)).to include("40% in SPY, the rest in cash")
+    expect(drawn("get_backtest", id: calmer.token)["lines"].pluck("name")).to eq(["Momentum Rider", "SPY buy and hold (no fees)"])
+  end
+
   it "calls a backtest without a name by its strategy" do
     backtest.update!(name: nil)
 

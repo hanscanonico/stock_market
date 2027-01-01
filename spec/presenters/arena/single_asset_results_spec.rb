@@ -51,12 +51,40 @@ RSpec.describe Arena::SingleAssetResults do
       store("breakout", "SPY", traits: [:calmer], equity: [["2024-01-02", 100_000.0], ["2024-07-01", 80_000.0], ["2026-01-02", 115_000.0]])
     end
 
+    let(:terms) { "That cash earns nothing, and “about as well” means within half a point a year." }
+
     it "counts those that made less than holding and fell less, and did better than the mix that fell as much" do
       store("rsi_30_70", "SPY", same_fall_share_pct: 50, same_fall_value: 100_000)
 
       expect(described_class.build.same_fall_tally)
         .to eq("Of the 2 that made less than holding with a smaller worst drop, 1 did better than a mix of their asset and cash " \
-               "that fell as much, picked afterwards, and 0 about as well.")
+               "that fell as much, picked afterwards. #{terms}")
+    end
+
+    it "counts those that did about as well, in both languages", :aggregate_failures do
+      Arena::Backtest.where(example_key: "breakout").delete_all
+      store("rsi_30_70", "SPY", traits: [:calmer], equity: [["2024-01-02", 100_000.0], ["2024-07-01", 80_000.0], ["2026-01-02", 108_500.0]])
+
+      expect(described_class.build.same_fall_tally).to include("none did better than a mix of their asset and cash " \
+                                                               "that fell as much, picked afterwards, and 1 did about as well.")
+      expect(I18n.with_locale(:fr) { described_class.build.same_fall_tally })
+        .to include("aucun n'a fait mieux qu'un mélange de leur actif et de liquidités qui a autant baissé, choisi après coup, " \
+                    "et 1 a fait à peu près aussi bien. Ces liquidités ne rapportent rien")
+    end
+
+    it "speaks of a single test as one, in both languages", :aggregate_failures do
+      Arena::Backtest.where(example_key: "breakout").delete_all
+
+      expect(described_class.build.same_fall_tally)
+        .to eq("The one that made less than holding with a smaller worst drop did worse than a mix of its asset and cash " \
+               "that fell as much, picked afterwards. #{terms}")
+      expect(I18n.with_locale(:fr) { described_class.build.same_fall_tally }).to start_with("Le seul qui a rapporté moins")
+    end
+
+    it "writes one that did better in the singular, in French" do
+      store("rsi_30_70", "SPY", same_fall_share_pct: 50, same_fall_value: 100_000)
+
+      expect(I18n.with_locale(:fr) { described_class.build.same_fall_tally }).to include(", 1 a fait mieux qu'un mélange")
     end
 
     it "waits for every test that fell less to have its mix" do

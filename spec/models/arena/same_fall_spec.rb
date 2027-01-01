@@ -110,6 +110,14 @@ RSpec.describe Arena::SameFall do
       expect(falls).to eq(falls.sort.reverse)
     end
 
+    it "measures a return from the series' own first value, as over part of a period" do
+      benchmark = [["2024-01-02", 100_000], ["2024-07-01", 50_000], ["2026-01-02", 121_000]]
+      scaled = benchmark.map { |day, value| [day, value * 2.5] }
+
+      rates = [benchmark, scaled].map { |points| described_class.mix(points, share_pct: 40) }.map { [it.return_pct, it.annual_return_pct] }
+      expect(rates).to eq([[8.4, 4.11]] * 2) # 40% of 121,000 and 60,000 in cash, over two years
+    end
+
     it "measures a year from the dates, whatever the number of days between them", :aggregate_failures do
       sparse = [["2025-01-06", 100_000], ["2025-07-07", 80_000], ["2027-01-06", 121_000]]
       daily = series(*Array.new(731) { |day| 100_000 + (21_000 * day / 730.0) }, from: Date.new(2025, 1, 6))
