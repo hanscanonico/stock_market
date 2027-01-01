@@ -33,6 +33,23 @@ RSpec.describe "Round-number milestones" do
                             ["3,000 | Jan 22, 2024 | Feb 12, 2024"]])
     end
 
+    it "draws how long each level went back and forth, but not for a single level", :aggregate_failures do
+      visit "/market-milestones"
+
+      expect(page).to have_css("figure", text: "From the first close above each level to the last close below it", count: 2)
+      spans = all("figure").map { |chart| chart.all(".milestone-span", visible: :all).map { |span| span[:style] } }
+      expect(spans).to eq([["--start: 76.9%; --size: 0.0%", "--start: 0.0%; --size: 23.1%"],
+                           ["--start: 50.0%; --size: 50.0%", "--start: 0.0%; --size: 0.0%"]])
+    end
+
+    it "draws nothing for levels all reached on the same day" do
+      Asset.find_by(symbol: "^NDX").asset_values.find_by!(date: "2024-01-22").update!(close: 10_100)
+      visit "/market-milestones"
+
+      expect(tables.second.size).to eq(2)
+      expect(page).to have_css("figure", count: 2)
+    end
+
     it "never puts the next level 0.0% higher" do
       seed_asset_values(Asset.find_by(symbol: "^NDX"), [Date.new(2024, 2, 12)]) { { close: 9_998 } }
       visit "/market-milestones"

@@ -1,5 +1,8 @@
 <%= section_title market.name, instrument_path(market.symbol) %>
 <%= render "live_quotes/index_study", page: @page, index: market, now: @now %>
+<% if (spans = market.spans) %>
+  <%= render "milestones/spans", market: market, spans: spans %>
+<% end %>
 <div class="period-table-container mt-4" role="region" tabindex="0" aria-label="<%= t("milestones.table", name: market.name) %>">
   <table class="period-table period-table-compact">
     <thead>

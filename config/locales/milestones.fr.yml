@@ -16,6 +16,7 @@ fr:
       price_html: "Il est au-dessus de <strong>%{level}</strong> au cours actuel, et n'a jamais clôturé si haut."
       close_html: "Il a clôturé au-dessus de <strong>%{level}</strong> le %{date}, pour la première fois."
     table: "%{name} : première clôture au-dessus de chaque seuil, et dernière clôture en dessous"
+    spans: "De la première clôture au-dessus de chaque seuil à la dernière en dessous"
     columns:
       level: "Seuil"
       reached: "Première clôture au-dessus"
