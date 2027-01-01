@@ -6,7 +6,9 @@ RSpec.describe Arena::WinnersAndLosers do
   let(:day) { Date.new(2026, 11, 2) }
   let(:rules) { %w[bollinger_breakout dog_of_week] }
 
-  def held(group, gain, sold: false, counted: true, on: day, after: nil, asset_id: 1)
+  let(:names) { (1..).each }
+
+  def held(group, gain, sold: false, counted: true, on: day, after: nil, asset_id: names.next)
     Arena::WinnersAndLosers::Case.new(group: group, asset_id: asset_id, day: on, gain: gain, sold: sold,
                                       counted: counted, after: after)
   end
@@ -33,6 +35,12 @@ RSpec.describe Arena::WinnersAndLosers do
     expect([row.winners_pct, row.losers_pct]).to eq([20.0, 80.0])
   end
 
+  it "counts one choice once, however many rounds held the name" do
+    cases = positions("claude-opus-5-5", winners: [5, 20], losers: [20, 5])
+
+    expect(tally(cases + cases.first(3)).versions.sole).to have_attributes(winners: 25, losers: 25)
+  end
+
   it "keeps versions apart in the registry's order, rules after them in the order given", :aggregate_failures do
     cases = positions("dog_of_week", winners: [1, 0], losers: [0, 1]) + positions("claude-opus-5-5", winners: [1, 0], losers: [0, 1]) +
             positions("bollinger_breakout", winners: [1, 0], losers: [0, 1]) + positions("claude-haiku-5-5", winners: [1, 0], losers: [0, 1])
@@ -47,6 +55,10 @@ RSpec.describe Arena::WinnersAndLosers do
             positions("claude-opus-5-6", winners: [0, 25], losers: [0, 24])
 
     expect(tally(cases).ready.map(&:group)).to eq(%w[claude-opus-5-5])
+  end
+
+  it "needs winning and losing positions both before a version is ready" do
+    expect(tally(positions("claude-opus-5-5", winners: [0, 0], losers: [30, 30])).ready).to be_empty
   end
 
   it "adds up the ready versions together, and only them" do
@@ -102,8 +114,26 @@ RSpec.describe Arena::WinnersAndLosers do
         .to have_attributes(kind: :early, low: be > 0)
     end
 
+    it "takes the days in blocks of four weeks from the first" do
+      expect(tally(ready + measured([3, 4, 5, 6, 3], every: 7)).paid).to have_attributes(days: 5, blocks: 2)
+    end
+
+    it "says it is too early with fewer than six blocks, however long they span" do
+      spread = measured([3]) + measured([4]).map { |found| found.with(day: day >> 6) }
+
+      expect(tally(ready + spread).paid).to have_attributes(blocks: 2, kind: :early)
+    end
+
+    it "can call it likely from six months to the day" do
+      days = measured([3, 4, 5, 3, 4, 5], every: 31) + measured([4]).map { |found| found.with(day: day >> 6) }
+      a_day_short = days.map { |found| found.day == day >> 6 ? found.with(day: (day >> 6) - 1) : found }
+
+      expect([tally(ready + days).paid.kind, tally(ready + a_day_short).paid.kind]).to eq(%i[likely early])
+    end
+
     it "calls it likely once they cover six months and every draw, with any day left out, agrees" do
-      expect(tally(ready + measured([3, 4, 5, 3, 4, 5, 4], every: 31)).paid).to have_attributes(kind: :likely, days: 7)
+      expect(tally(ready + measured([3, 4, 5, 3, 4, 5, 4], every: 31)).paid)
+        .to have_attributes(kind: :likely, days: 7, blocks: 7)
     end
 
     it "finds the other way round too" do

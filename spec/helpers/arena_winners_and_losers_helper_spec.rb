@@ -5,9 +5,9 @@ require "rails_helper"
 RSpec.describe ArenaWinnersAndLosersHelper do
   let(:from) { Date.new(2026, 10, 29) }
 
-  def paid(kind, mean: 4.6, low: 2.4, high: 6.7, last_on: from + 34)
-    Arena::WinnersAndLosers::Paid.new(kind: kind, mean: mean, low: low, high: high, days: 27, kept: 147, sold: 167,
-                                      first_on: from, last_on: last_on)
+  def paid(kind, mean: 4.6, low: 2.4, high: 6.7, last_on: from + 34, blocks: 6)
+    Arena::WinnersAndLosers::Paid.new(kind: kind, mean: mean, low: low, high: high, days: 27, blocks: blocks, kept: 147,
+                                      sold: 167, first_on: from, last_on: last_on)
   end
 
   def row(group, winners_pct, losers_pct)
@@ -31,11 +31,18 @@ RSpec.describe ArenaWinnersAndLosersHelper do
       end
     end
 
+    it "says it is too early while the only version with 50 positions has no winning one" do
+      losers_only = Arena::WinnersAndLosers::Row.new(group: "claude-opus-5-5", winners: 0, winners_sold: 0, losers: 60,
+                                                     losers_sold: 30)
+
+      expect(helper.arena_sales_found(sales(losers_only))).to start_with("No Claude version has yet held 50 positions")
+    end
+
     it "says it is too early without a version ready" do
       too_new = Arena::WinnersAndLosers::Row.new(group: "claude-opus-5-6", winners: 1, winners_sold: 0, losers: 1,
                                                  losers_sold: 1)
 
-      expect(helper.arena_sales_found(sales(too_new))).to start_with("No Claude version has held 50 positions")
+      expect(helper.arena_sales_found(sales(too_new))).to start_with("No Claude version has yet held 50 positions")
     end
   end
 
@@ -59,25 +66,45 @@ RSpec.describe ArenaWinnersAndLosersHelper do
     end
   end
 
+  describe "#arena_sales_too_few" do
+    def one(winners, losers)
+      Arena::WinnersAndLosers::Row.new(group: "claude-opus-5-6", winners:, winners_sold: 0,
+                                       losers:, losers_sold: 0)
+    end
+
+    it "gives the count it takes, then the side that is missing", :aggregate_failures do
+      expect(helper.arena_sales_too_few(one(0, 10))).to eq("Too few positions yet: 10 of the 50 it takes.")
+      expect(helper.arena_sales_too_few(one(0, 60))).to eq("No winning position yet to set its losing ones against.")
+      expect(helper.arena_sales_too_few(one(60, 0))).to eq("No losing position yet to set its winning ones against.")
+    end
+  end
+
   describe "#arena_sales_paid" do
     it "says it is too early while the days measured cover under six months, with the gap and its range" do
       expect(helper.arena_sales_paid(paid(:early))).to eq(
         "Too early to say: the days measured run from October 29, 2026 to December 2, 2026 so far, and it takes six " \
-        "months. Over the four weeks after each day with a sale, the winning positions it kept did 4.6 points better " \
-        "against the S&P 500 than the losing ones it sold. Redrawing those 27 days at random gives 2.4 to 6.7 points " \
+        "months, in six four-week stretches or more. Over the four weeks after each day with a sale, the winning " \
+        "positions it kept did 4.6 points better against the S&P 500 than the losing ones it sold. Each day's outcome " \
+        "spans four weeks, so the 27 days are taken in the 6 four-week stretches they fall in. Drawing those stretches " \
+        "again at random, with repeats, shows how much the gap hangs on which weeks came: it gives 2.4 to 6.7 points " \
         "in 9 draws out of 10."
       )
     end
 
-    it "says a few days make the difference once they cover six months" do
+    it "gives no range under six four-week stretches" do
+      expect(helper.arena_sales_paid(paid(:early, blocks: 5))).to end_with("than the losing ones it sold.")
+    end
+
+    it "says a few four-week stretches make the difference once they cover six months" do
       expect(helper.arena_sales_paid(paid(:unclear, low: -1, last_on: from >> 6)))
-        .to start_with("Too early to say: a few days make the difference.").and include("gives -1.0 to 6.7 points")
+        .to start_with("Too early to say: a few four-week stretches make the difference.")
+        .and include("gives -1.0 to 6.7 points")
     end
 
     it "calls a gap held by every draw likely" do
       expect(helper.arena_sales_paid(paid(:likely, last_on: from >> 7)))
-        .to end_with("That is likely, not proven: it holds with any one of the 27 days left out, and redrawing those " \
-                     "days at random gives 2.4 to 6.7 points in 9 draws out of 10.")
+        .to end_with("That is likely, not proven: it holds with any one of the 6 four-week stretches left out, and " \
+                     "drawing those stretches again at random, with repeats, gives 2.4 to 6.7 points in 9 draws out of 10.")
     end
 
     it "says the winners kept did worse" do
@@ -104,6 +131,12 @@ RSpec.describe ArenaWinnersAndLosersHelper do
       it "puts it in the plural from 2 once rounded" do
         expect(helper.arena_sales_paid(paid(:early, mean: 1.96, low: -0.5, high: 1.94)))
           .to include("fait 2,0\u00A0points de mieux").and include("à 1,9\u00A0point dans")
+      end
+
+      it "rounds a range's end between 1.95 and 1.99 to 2,0 points" do
+        ends = [1.95, 1.97, 1.99].map { |high| helper.arena_sales_paid(paid(:early, high: high))[/à [\d,]+\u00A0points? dans/] }
+
+        expect(ends).to all(eq("à 2,0\u00A0points dans"))
       end
     end
   end

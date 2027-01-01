@@ -10,6 +10,10 @@ module Arena
     KEY = "#{CachedRead::CACHE_VERSION}/arena/winners_and_losers".freeze
     # Past the next daily run, so a visitor never waits for the figures unless the cache lost them.
     KEPT = 4.days
+    # A sale without costs is a takeover's payout or a feed that stopped (docs/adr/0016, 0017): no choice.
+    Sale = Data.define(:fee, :proceeds, :shares) do
+      def payout? = fee.zero?
+    end
 
     # A rule that buys what breaks out upwards and one that buys the week's biggest falls.
     RULES = %w[bollinger_breakout dog_of_week].freeze
@@ -35,19 +39,19 @@ module Arena
       days_of(round).flat_map do |day, group|
         book = positions.select { |position| position.entry_date < day && !position.exit_date&.before?(day) }
         sold = sales.fetch(round.id, {}).fetch(day, {})
-        counted = book.size > 1 && sold.values.any?(&:positive?)
+        counted = book.size > 1 && !sold.values.all?(&:payout?)
         book.filter_map { |position| held_case(round, position, day, group, sold, counted) }
       end
     end
 
-    # A sale without costs is a takeover's payout or a feed that stopped (docs/adr/0016, 0017): no choice.
     def held_case(round, position, day, group, sales, counted)
-      return if sales[position.asset_id]&.zero?
+      sale = sales[position.asset_id]
+      return if sale&.payout?
 
-      gain = gain(round.agent, position, day)
+      gain = gain(round.agent, position, day, sale)
       return if gain.nil? || gain.zero?
 
-      sold = sales.key?(position.asset_id)
+      sold = !sale.nil?
       after = after(position.asset, day) if counted && claude?(round) && gain.positive? != sold
       WinnersAndLosers::Case.new(group: group, asset_id: position.asset_id, day: day, gain: gain, sold: sold,
                                  counted: counted, after: after)
@@ -62,24 +66,40 @@ module Arena
       end
     end
 
-    # In dollars at the day's closes, costs of the purchase and of a sale included; nil without a close since the
-    # purchase.
-    def gain(agent, position, day)
+    # In % of the price paid with its costs, as Odean counted: a sale by what it brought in against the price the ledger
+    # held then; a position kept by the day's low and high against the price restated to the bars (docs/adr/0064).
+    def gain(agent, position, day, sale)
+      fees = agent.fee_schedule_for(position.asset.category)
+      return sold_gain(position, sale, fees) if sale
+
       on = PricedDay.for(day)
       close = bars.last(position.asset_id, on)
       bought_on = position.entry_priced_on || bars.last(position.asset_id, PricedDay.for(position.entry_date))&.first
       return if close.nil? || position.entry_usd_price.nil? || (bought_on && close.first <= bought_on)
 
-      currency = position.asset.currency_or_usd
-      rate = fx.rates([currency], on: on).fetch(currency)
-      with_costs(agent.fee_schedule_for(position.asset.category), close.last * rate, position.entry_usd_price) if rate
+      kept_gain(position, on, close.last, fees, paid(position.entry_usd_price, fees))
     end
 
-    def with_costs(fees, worth, paid)
-      worth = FeeSchedule.sell(shares: 1, close: worth, fees: fees).proceeds
-      paid = 1 / FeeSchedule.buy(cash: 1, close: paid, fees: fees).shares
-      ((worth / paid) - 1).to_f * 100
+    def sold_gain(position, sale, fees)
+      price = paid_then.fetch(position.id)
+      change(sale.proceeds / sale.shares, paid(price, fees)) if price
     end
+
+    def paid(price, fees) = 1 / FeeSchedule.buy(cash: 1, close: price, fees: fees).shares
+
+    def kept_gain(position, on, close, fees, paid)
+      currency = position.asset.currency_or_usd
+      rate = fx.rates([currency], on: on).fetch(currency) or return
+      low, high = bars.range(position.asset_id, on).map do |price|
+        change(FeeSchedule.sell(shares: 1, close: price * rate, fees: fees).proceeds, paid)
+      end
+      return unless low.positive? || high.negative?
+
+      change(FeeSchedule.sell(shares: 1, close: close * rate, fees: fees).proceeds,
+             paid)
+    end
+
+    def change(worth, paid) = ((worth / paid) - 1).to_f * 100
 
     # The name's change from the day's close to its last within four weeks, or to a takeover's cash, less the S&P
     # 500's between the same closes, as ShortlistOutcomesService measures it.
@@ -121,15 +141,26 @@ module Arena
 
     # As every reader of a holding sees it, restated from the close it was bought at (docs/adr/0024).
     def positions
-      @positions ||= HoldingsService.restate(Position.where(arena_round_id: rounds.map(&:id)).includes(:asset).to_a)
+      @positions ||= begin
+        stored = Position.where(arena_round_id: rounds.map(&:id)).includes(:asset).to_a
+        @paid_then = stored.to_h { |position| [position.id, position.entry_usd_price] }
+        HoldingsService.restate(stored)
+      end
     end
 
-    # { round id => { day => { asset id => costs of its sales that day } } }
+    # { position id => its price in dollars as the ledger holds it, the scale of the sales it made }
+    def paid_then
+      positions
+      @paid_then
+    end
+
+    # { round id => { day => { asset id => its sales that day, in dollars } } }
     def sales
       @sales ||= Trade.where(arena_round_id: rounds.map(&:id), side: "sell")
-                      .group(:arena_round_id, :executed_on, :asset_id).sum(:fee)
-                      .each_with_object({}) do |((id, day, asset_id), fee), found|
-                        ((found[id] ||= {})[day] ||= {})[asset_id] = fee
+                      .group(:arena_round_id, :executed_on, :asset_id)
+                      .pluck(:arena_round_id, :executed_on, :asset_id, "SUM(fee)", "SUM(cash_delta)", "SUM(shares)")
+                      .each_with_object({}) do |(id, day, asset_id, *sums), found|
+                        ((found[id] ||= {})[day] ||= {})[asset_id] = Sale.new(*sums)
                       end
     end
 

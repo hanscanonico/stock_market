@@ -11,8 +11,8 @@ module Arena
     # Of the draws, the share left out at each end of the range.
     TAIL = 0.05
 
-    # +days+: each day's totals, added up member by member over the days drawn; +figure+ turns those sums into the
-    # figure, or nil for a draw that has none.
+    # +days+: each day's or block's totals, added up member by member over those drawn; +figure+ turns their sums into
+    # the figure, or nil for a draw that has none.
     def initialize(days, &figure)
       @days = days
       @figure = figure
@@ -21,7 +21,9 @@ module Arena
     # The range that holds 9 draws in 10 of the figure.
     def range(days = @days)
       random = Random.new(SEED)
-      draws = Array.new(DRAWS) { @figure.call(draw(days, random)) }.compact.sort
+      draws = Array.new(DRAWS) do
+        @figure.call(Array.new(days.size) { days[random.rand(days.size)] }.transpose.map(&:sum))
+      end.compact.sort
       [draws[(draws.size * TAIL).floor], draws[(draws.size * (1 - TAIL)).ceil - 1]]
     end
 
@@ -36,12 +38,6 @@ module Arena
     end
 
     private
-
-    def draw(days, random)
-      sums = Array.new(days.first.size, 0)
-      days.size.times { days[random.rand(days.size)].each_with_index { |value, i| sums[i] += value } }
-      sums
-    end
 
     def side_of(low, high)
       return :unclear if low.nil?

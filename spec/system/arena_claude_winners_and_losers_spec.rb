@@ -40,6 +40,7 @@ RSpec.describe "What Claude sells and what it keeps" do
         .to eq("Too early to say: no day with a sale is four weeks old yet.")
 
       find("summary", text: "How it is counted").click
+      expect(page).to have_text("One kept is a gain if the day's high and low were both above the price paid")
       expect(all("#winners-and-losers-bands tbody tr").map { |row| row.text.squish })
         .to eq(["Loss of 10% or more 67% (2 of 3)", "Loss of 5% to 10% 0% (0 of 1)", "Gain of 5% to 10% 33% (1 of 3)"])
     end

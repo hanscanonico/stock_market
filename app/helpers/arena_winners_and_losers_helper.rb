@@ -44,7 +44,10 @@ module ArenaWinnersAndLosersHelper
   end
 
   def arena_sales_too_few(row)
-    t(:too_few, scope: WINNERS_SCOPE, count: arena_count(row.positions), min: Arena::WinnersAndLosers::ENOUGH_POSITIONS)
+    min = Arena::WinnersAndLosers::ENOUGH_POSITIONS
+    return t(:too_few, scope: WINNERS_SCOPE, count: arena_count(row.positions), min: min) if row.positions < min
+
+    t(row.winners.zero? ? :no_winners : :no_losers, scope: WINNERS_SCOPE)
   end
 
   def arena_sales_band(band)
@@ -55,18 +58,22 @@ module ArenaWinnersAndLosersHelper
   def arena_sales_paid(paid)
     return t("paid.none", scope: WINNERS_SCOPE) if paid.nil?
 
-    range = { days: arena_count(paid.days), low: arena_decimal(paid.low.round(1), 1),
+    range = { days: arena_count(paid.days), blocks: arena_count(paid.blocks), low: arena_decimal(paid.low.round(1), 1),
               high: arena_tenths_points(paid.high) }
     sentences = if paid.kind == :likely
                   [arena_sales_finding(paid), t("paid.likely", scope: WINNERS_SCOPE, **range)]
                 else
-                  [arena_sales_too_early(paid), arena_sales_finding(paid),
-                   t("paid.range", scope: WINNERS_SCOPE, **range)]
+                  [arena_sales_too_early(paid), arena_sales_finding(paid), arena_sales_drawn(paid, range)]
                 end
-    sentences.join(" ")
+    sentences.compact.join(" ")
   end
 
   private
+
+  # Under six blocks a range says nothing: too few to redraw.
+  def arena_sales_drawn(paid, range)
+    t("paid.range", scope: WINNERS_SCOPE, **range) if paid.blocks >= Arena::DrawnDays::ENOUGH
+  end
 
   def arena_sales_too_early(paid)
     t("paid.#{paid.kind}", scope: WINNERS_SCOPE, from: l(paid.first_on, format: :long),

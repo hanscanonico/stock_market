@@ -8,14 +8,19 @@ module Arena
     # Gains and losses since the purchase, in %, that open each band; the last one has no end.
     BAND_STARTS = [-Float::INFINITY, -10, -5, -2, 0, 2, 5, 10].freeze
     SURE_AFTER_MONTHS = 6
+    # The four weeks each day's outcome spans: days that close together share weeks, so they are redrawn in blocks.
+    BLOCK_DAYS = 28
 
     # A position held as a day's decision began: +gain+ since the purchase in %, costs included; +counted+ on a day
     # with a sale in a book of two or more; +after+, for a winner kept or a loser sold then, see ADR 0064.
-    Case = Data.define(:group, :asset_id, :day, :gain, :sold, :counted, :after)
+    Case = Data.define(:group, :asset_id, :day, :gain, :sold, :counted, :after) do
+      # One version keeping or selling one name on one day makes one choice, however many rounds held it.
+      def choice = [group, asset_id, day, sold, gain.positive?]
+    end
 
     Row = Data.define(:group, :winners, :winners_sold, :losers, :losers_sold) do
       def positions = winners + losers
-      def enough? = positions >= ENOUGH_POSITIONS
+      def enough? = positions >= ENOUGH_POSITIONS && winners.positive? && losers.positive?
       def winners_pct = share(winners_sold, winners)
       def losers_pct = share(losers_sold, losers)
 
@@ -40,8 +45,8 @@ module Arena
     end
 
     # +mean+: how many points more the winners kept did than the losers sold, against the S&P 500; +low+ and +high+
-    # hold 9 redrawings of the days in 10 of it. +kind+: :early under six months of days, else :likely or :unclear.
-    Paid = Data.define(:kind, :mean, :low, :high, :days, :kept, :sold, :first_on, :last_on)
+    # hold 9 redrawings of the four-week blocks in 10. +kind+: :early (ADR 0064), :likely or :unclear.
+    Paid = Data.define(:kind, :mean, :low, :high, :days, :blocks, :kept, :sold, :first_on, :last_on)
 
     SOURCE = "https://faculty.haas.berkeley.edu/odean/papers%20current%20versions/areinvestorsreluctant.pdf"
     # 10,000 accounts at a US discount broker, 1987 to 1993: Odean (1998), Table I.
@@ -50,9 +55,9 @@ module Arena
 
     # +rules+: the strategy keys whose cases are rules' rather than a model version's, in the order shown.
     def self.from(cases, rules:)
-      versions, theirs = rows(cases.select(&:counted)).partition { |row| rules.exclude?(row.group) }
+      versions, theirs = rows(cases.select(&:counted).uniq(&:choice)).partition { |row| rules.exclude?(row.group) }
       versions = versions.sort_by { |row| ClaudeModelOrder.of(row.group) }
-      mine = of_ready(cases, versions)
+      mine = of_ready(cases, versions).uniq(&:choice)
       new(versions: versions, rules: theirs.sort_by { |row| rules.index(row.group) }, bands: bands(mine),
           paid: paid(mine.select(&:after)))
     end
@@ -83,21 +88,20 @@ module Arena
       from <= gain && (to.nil? || gain < to)
     end
 
-    # One name kept or sold by one version on one day counts once, in however many rounds it was.
     def self.paid(cases)
-      cases = cases.uniq { |found| [found.group, found.asset_id, found.day, found.sold] }
-      days = cases.group_by(&:day).sort.map { |_, found| totals(found) }
-      mean = gap(days.transpose.map(&:sum)) if days.any?
-      drawn(cases, days, mean) unless mean.nil?
+      first_on = cases.map(&:day).min
+      blocks = cases.group_by { |found| (found.day - first_on).to_i / BLOCK_DAYS }.sort.map { |_, found| totals(found) }
+      mean = gap(blocks.transpose.map(&:sum)) if blocks.any?
+      drawn(cases, blocks, mean) unless mean.nil?
     end
 
-    def self.drawn(cases, days, mean)
-      drawn = DrawnDays.new(days) { |totals| gap(totals) }
+    def self.drawn(cases, blocks, mean)
+      drawn = DrawnDays.new(blocks) { |totals| gap(totals) }
       first_on, last_on = cases.map(&:day).minmax
       low, high = drawn.range
-      Paid.new(kind: kind(drawn, first_on, last_on), mean: mean, low: low, high: high, days: days.size,
-               kept: cases.count { |found| !found.sold }, sold: cases.count(&:sold), first_on: first_on,
-               last_on: last_on)
+      Paid.new(kind: kind(drawn, blocks.size, first_on, last_on), mean: mean, low: low, high: high,
+               days: cases.map(&:day).uniq.size, blocks: blocks.size, kept: cases.count { |found| !found.sold },
+               sold: cases.count(&:sold), first_on: first_on, last_on: last_on)
     end
 
     def self.totals(cases)
@@ -109,8 +113,9 @@ module Arena
       kept.fdiv(kept_count) - sold.fdiv(sold_count) if kept_count.positive? && sold_count.positive?
     end
 
-    def self.kind(drawn, first_on, last_on)
-      return :early if first_on >> SURE_AFTER_MONTHS > last_on
+    # Under DrawnDays::ENOUGH blocks, leaving one out leaves too few to test anything.
+    def self.kind(drawn, blocks, first_on, last_on)
+      return :early if first_on >> SURE_AFTER_MONTHS > last_on || blocks < DrawnDays::ENOUGH
 
       drawn.side == :unclear ? :unclear : :likely
     end

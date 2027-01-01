@@ -33,7 +33,7 @@ RSpec.describe Arena::WinnersAndLosersService do
     sales
 
     expect(Arena::WinnersAndLosers).to have_received(:from)
-      .with(contain_exactly(have_attributes(gain: be_within(0.005).of(9.89)), have_attributes(gain: be_within(0.005).of(-10.09))),
+      .with(contain_exactly(have_attributes(gain: be_within(0.005).of(9.89)), have_attributes(gain: be_within(0.005).of(-10.145))),
             rules: described_class::RULES)
   end
 
@@ -93,11 +93,58 @@ RSpec.describe Arena::WinnersAndLosersService do
     expect(sales.versions.map(&:group)).to eq(%w[claude-opus-5-6])
   end
 
-  it "counts a name held in two rounds in each" do
+  it "counts the same choice made in two rounds once" do
     sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
-    sale_day(create(:arena_agent, strategy_key: "claude_opus", horizon: "two_weeks"), { "GAIN" => 110, "LOSS" => 90 })
+    sale_day(create(:arena_agent, strategy_key: "claude_opus", horizon: "two_weeks"), { "GAIN" => 110, "LOSS" => 90 },
+             sold: %w[LOSS])
 
-    expect(row("claude-opus-5-5")).to have_attributes(winners: 1, losers: 1)
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 1, losers: 1, losers_sold: 1)
+  end
+
+  it "counts a position kept as a gain or a loss only if the day's low and high are on the same side of the price paid" do
+    sale_day(opus, { "SPAN" => [95, 110, 112], "ABOVE" => [101, 110, 112], "BELOW" => [85, 90, 98], "LOSS" => 90 },
+             sold: %w[LOSS])
+
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 1, winners_sold: 0, losers: 2, losers_sold: 1)
+  end
+
+  context "when its day has no range that holds the close" do
+    it "judges a kept position by its close" do
+      sale_day(opus, { "BROKEN" => [0, 110, 0], "LOSS" => 90 }, sold: %w[LOSS])
+
+      expect(row("claude-opus-5-5")).to have_attributes(winners: 1, losers: 1)
+    end
+  end
+
+  it "judges a sale by what it brought in, whatever the stored closes say now" do
+    sale_day(opus, { "GAIN" => 110, "SOLD" => 90 }, sold: %w[SOLD])
+    Arena::Trade.sole.update!(cash_delta: 1010)
+
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 2, winners_sold: 1, losers: 0)
+  end
+
+  it "sets a sale against the price the ledger held, not one restated to closes that moved since" do
+    sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+    Assets::Value.where(date: WinnersAndLosersRounds::MONDAY).update_all(close: 80, low: 80, high: 80)
+
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 1, losers: 1, losers_sold: 1)
+  end
+
+  it "counts a sale with no close since the purchase, by its price" do
+    sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+    Assets::Value.find_by!(asset: Asset.find_by!(symbol: "LOSS"), date: tuesday).destroy!
+
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 1, losers: 1, losers_sold: 1)
+  end
+
+  it "reads the closes of a position bought weeks before the others" do
+    sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
+    old = create(:stock, symbol: "OLD")
+    closes_of(old, (WinnersAndLosersRounds::MONDAY - 21) => 100, (WinnersAndLosersRounds::MONDAY - 20) => 110)
+    create(:arena_position, round: Arena::Round.sole, asset: old, entry_price: 100, entry_usd_price: 100,
+                            entry_date: WinnersAndLosersRounds::MONDAY - 21)
+
+    expect(row("claude-opus-5-5")).to have_attributes(winners: 2, losers: 1)
   end
 
   it "counts a rule in the rounds that a Claude agent played too", :aggregate_failures do
@@ -134,8 +181,8 @@ RSpec.describe Arena::WinnersAndLosersService do
     it "shows what the last run worked out until the next one works it out again", :aggregate_failures do
       sale_day(opus, { "GAIN" => 110, "LOSS" => 90 }, sold: %w[LOSS])
       described_class.refresh
-      sale_day(create(:arena_agent, strategy_key: "claude_opus", horizon: "two_weeks"), { "GAIN" => 110, "LOSS" => 90 },
-               sold: %w[LOSS])
+      sale_day(create(:arena_agent, strategy_key: "claude_opus", horizon: "two_weeks"), { "UP" => 110, "DOWN" => 90 },
+               sold: %w[DOWN])
 
       expect(row("claude-opus-5-5").positions).to eq(2)
       expect(described_class.refresh.versions.sole.positions).to eq(4)
