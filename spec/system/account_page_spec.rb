@@ -35,6 +35,37 @@ RSpec.describe "Account page", :js do
     expect(user.reload.valid_password?("new-password-1")).to be(true)
   end
 
+  context "with an agent" do
+    before { create(:arena_agent, :private_agent, user: user) }
+
+    def email_pages = all("#emails li a").map(&:text)
+
+    it "says where the emails are turned on and off, without those that come with Pro" do
+      visit edit_user_registration_path
+
+      expect(email_pages).to eq(["My alerts"])
+    end
+
+    context "with Pro" do
+      let(:user) { create(:user, :pro) }
+
+      it "adds the emails of saved searches and agents", :aggregate_failures do
+        visit edit_user_registration_path
+
+        expect(email_pages).to eq(["My alerts", "Saved searches", "My agents"])
+        within("#emails") { click_link "My agents" }
+        expect(page).to have_css("h1", text: "My agents")
+      end
+
+      it "leaves out the emails of agents once there is none" do
+        user.arena_agents.destroy_all
+        visit edit_user_registration_path
+
+        expect(email_pages).to eq(["My alerts", "Saved searches"])
+      end
+    end
+  end
+
   it "names an address that waits for its confirmation, and fits a small phone in French", :aggregate_failures do
     user.update_columns(locale: "fr", unconfirmed_email: "a.rather.long.address.that.never.breaks@example.com")
     emulate_width(320)

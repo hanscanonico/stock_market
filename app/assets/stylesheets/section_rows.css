@@ -20,7 +20,7 @@
   font-size: var(--font-size-sm);
 }
 
-.section-row-body > p:last-child { margin-bottom: 0; }
+.section-row-body > :is(p, .section-list):last-child { margin-bottom: 0; }
 
 .section-list {
   margin: 0 0 var(--space-4);
