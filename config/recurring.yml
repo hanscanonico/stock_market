@@ -156,6 +156,9 @@ production:
   hand_kept_lists_check:
     class: HandKeptListsCheckJob
     schedule: "45 6 * * *"
+  sp500_check:
+    class: Sp500CheckJob
+    schedule: "40 6 * * *"
   # The BLS publishes at 08:30 in New York.
   consumer_prices_refresh:
     class: ConsumerPricesRefreshJob

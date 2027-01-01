@@ -22,7 +22,7 @@ RSpec.describe StockPicksRaceCheckJob do
     messages.map { it.delete_prefix("StockPicksRaceCheckJob: the stock picks race needs ") }
   end
 
-  it "stays quiet today, with the lists and the members of the race under way" do
+  it "stays quiet today, with the lists of the race under way" do
     expect(alerts_on(Time.zone.today)).to be_empty
   end
 
@@ -36,18 +36,7 @@ RSpec.describe StockPicksRaceCheckJob do
     end
   end
 
-  context "without the members at the end of the year just over" do
-    before { allow(StockPicksRaces).to receive_messages(members_year: 2026, race?: true) }
-
-    it "asks for them from January 2 to 15, once the year is over", :aggregate_failures do
-      expect(alerts_on(Date.new(2027, 12, 31))).to be_empty
-      expect(alerts_on(Date.new(2028, 1, 1))).to be_empty
-      expect(alerts_on(Date.new(2028, 1, 2))).to eq(["the members at the end of 2027"])
-      expect(alerts_on(Date.new(2028, 1, 16))).to be_empty
-    end
-  end
-
-  it "runs from December 15 to 31 and from January 2 to 15", :aggregate_failures do
+  it "runs from December 15 to 31" do
     schedule = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml")).deep_symbolize_keys
     crons = schedule.fetch(:production).values.select { it[:class] == described_class.name }
                     .map { Fugit::Cron.parse(it[:schedule]) }
@@ -55,6 +44,6 @@ RSpec.describe StockPicksRaceCheckJob do
       crons.any? { it.match?(Time.utc(day.year, day.month, day.day, 6, 35)) }
     end
 
-    expect(runs).to eq([*Date.new(2027, 12, 15)..Date.new(2027, 12, 31), *Date.new(2028, 1, 2)..Date.new(2028, 1, 15)])
+    expect(runs).to eq([*Date.new(2027, 12, 15)..Date.new(2027, 12, 31)])
   end
 end

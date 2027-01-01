@@ -1,0 +1,161 @@
+en:
+  sp500_joins:
+    nav: "Joining the S&P 500"
+    seo:
+      title: "What happens to a stock after it joins the S&P 500? Every addition since 2008"
+      description: "Every company the S&P 500 chose since 2008: the year before it joined, the day of the news and up to five years after, beside the index and the members already in, dividends included."
+    llms_txt:
+      title: "What happens to a stock after it joins the S&P 500"
+      description: "Every company added to the S&P 500 since 2008: the year before it joined, the session after S&P's notice, and 1 month to 5 years after, beside SPY and beside the members already in over the same days, dividends included."
+    title: "What happens to a stock after it joins the S&P 500?"
+    answer:
+      before_html: "<strong>Most of the rise comes before.</strong> In the year before it joined, the middle one of %{count} new members rose %{before}, against %{before_index} on average for the S&P 500. In the year after, it rose %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
+      plain_html: "In the year before it joined, the middle one of %{count} new members rose %{before}, against %{before_index} on average for the S&P 500. In the year after, it rose %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
+      none: "Not enough prices are stored yet to count the new members."
+    intro: "Every company the S&P 500 chose since 2008 and priced here, from the last close before it joined, dividends included, beside an S&P 500 fund (SPY) and beside the members already in, over the same days."
+    horizons:
+      title: "Before and after joining"
+      table: "New members from the last close before they joined, beside the S&P 500 and the members already in"
+      columns:
+        period: "Period"
+        count: "Stocks"
+        rose: "Rose"
+        middle: "Middle one"
+        index: "S&P 500 on average"
+        ahead: "Ahead of the S&P 500"
+      names:
+        before: "The year before"
+        "1": "1 month after"
+        "6": "6 months after"
+        "12": "1 year after"
+        "36": "3 years after"
+        "60": "5 years after"
+      new: "New members"
+      earlier: "Members already in, same days"
+      each_time: "≈%{count}"
+      rules: "A stock counts for a period only once the whole period has passed, and only if it is still priced at its end: the counts fall as the periods grow. ≈ is how many members already in were priced at both ends, on average."
+      chosen_html: "<strong>The year before has its own ordinary case.</strong> Companies are chosen because they grew: %{ahead} of the new members had beaten the index in the year before they joined, against %{earlier} of the members already in over the same year."
+      mean: "The average after a year, %{mean}, is closer to the index's %{index} than the middle one is, because a few stocks did very well: %{name} finished its first year %{points} points ahead of the index."
+      certainty: "The %{count} new members counted after a year joined on only %{days} different days, several at once in each quarter's changes, so the market of one season weighs on many of them at once. Drawn again day by day rather than stock by stock, the gap between the two lines' shares ahead of the index after a year could lie anywhere from %{low} to %{high} points."
+    missing:
+      text: "%{count} of the %{total} companies the index chose since 2008 are missing from the figures: %{reasons}."
+      reasons:
+        bought:
+          one: "%{count} was bought since, and its prices aren't kept here"
+          other: "%{count} were bought since, and their prices aren't kept here"
+        size:
+          one: "%{count} left the index for its size and isn't priced here"
+          other: "%{count} left the index for their size and aren't priced here"
+        failed:
+          one: "%{count} failed"
+          other: "%{count} failed"
+        abroad:
+          one: "%{count} moved abroad and isn't priced here"
+          other: "%{count} moved abroad and aren't priced here"
+        share_class:
+          one: "%{count} is a share class no longer priced here"
+          other: "%{count} are share classes no longer priced here"
+        spin_off:
+          one: "%{count} was split up and isn't priced here"
+          other: "%{count} were split up and aren't priced here"
+        successor:
+          one: "%{count} merged into another member"
+          other: "%{count} merged into other members"
+        no_close:
+          one: "%{count} has no close here before it joined"
+          other: "%{count} have no close here before they joined"
+        unpriced:
+          one: "%{count} isn't priced here"
+          other: "%{count} aren't priced here"
+      spin_offs:
+        one: "Nor is the %{count} company spun off by a member, which joined on its first day of trading, with no close before."
+        other: "Nor are the %{count} companies spun off by members, which joined on their first day of trading, with no close before."
+      which_way: "A bought company often ends on a jump, a failed one near zero, and one that left for its size had mostly fallen, so their absence could flatter the figures or hurt them, and nothing here says by how much. The members already in miss the same kinds of companies."
+    chart:
+      title: "The middle new member beside the index, month by month"
+      label: "How far the middle new member stood ahead of or behind the S&P 500, from a year before it joined to three years after"
+      ticks:
+        "-12": "A year before"
+        "0": "Joined"
+        "12": "1 year after"
+        "24": "2 years"
+        "36": "3 years"
+      joined: "The last close before joining"
+      before:
+        one: "%{count} month before"
+        other: "%{count} months before"
+      after:
+        one: "%{count} month after"
+        other: "%{count} months after"
+      middle: "Middle one %{lead}"
+      band: "Middle half %{low} to %{high}"
+      note: "0 is the last close before the change, and each point is a stock's lead on the S&P 500 from there, in %. A point below 0 before the change means the stock was further behind the index then: it rose faster up to the change. The band holds the middle half of the new members; after the change, each point counts only the stocks old enough for it."
+    news:
+      title: "The day of the news"
+      text: "S&P announces a change after the close, days or weeks ahead. At the next session, the %{count} new members counted here rose %{mean} on average, and the middle one %{middle}, against %{index} for the S&P 500."
+      recent: "Since %{year}: %{mean} on average over %{count}, and %{middle} for the middle one."
+      study_html: "Robin Greenwood and Marco Sammon found that the jump fell from 7.6% on average in the 1990s to 0.8% over the decade before their 2022 paper. %{source}"
+      source: "Their paper"
+      clock: "The jump on the news falls in the year before: the periods after start at the last close before the change, once anyone could buy at the news."
+    latest:
+      title: "The class of %{year}"
+      text:
+        one: "Of the companies the index chose in %{year}, only %{count} is priced here for now, at the close of %{date}: the list gives its change."
+        other: "Of the companies the index chose in %{year}, %{count} are priced here, and %{ahead} of them stand ahead of the index since the last close before they joined, at the close of %{date}."
+      ends: "%{best} leads it by %{best_points} points, and %{worst} trails it by %{worst_points}."
+      little: "One year's class is a handful of stocks over a few months: it says little about the next one."
+    coming:
+      title: "The next ones"
+      joins_html: "<strong>%{name}</strong> joins the S&P 500 on %{date} (announced %{announced}), %{why}."
+      leaves_html: "<strong>%{name}</strong> leaves it on %{date} (announced %{announced}), %{why}."
+      why:
+        size: "for its size"
+        bought: "as it is bought"
+        failed: "as it fails"
+        abroad: "as it moves abroad"
+        spin_off: "as a company spun off by a member"
+        share_class: "as another share class"
+        successor: "in place of a member it merges with"
+      notice: "S&P's notice"
+      none: "S&P has announced no change still to come."
+      not_guessed: "Only the changes S&P has announced: this page doesn't guess who joins next. A change joins the members on its day."
+    list:
+      title: "Every company the index chose, by year"
+      intro: "The date is the first session as a member. Each change is from the last close before it, beside the S&P 500 fund over the same sessions; the day of the news is the session after S&P's notice. Spin-offs, added on their first day, aren't listed."
+      table: "Every company the S&P 500 chose since 2008: the year before, the day of the news and the year after, each beside the S&P 500"
+      columns:
+        stock: "Stock"
+        before: "Year before"
+        news: "Day of the news"
+        after: "Year after"
+      day: "%b %-d, %Y"
+      replaced_html: "in place of %{name} (%{why})"
+      why:
+        size: "for its size"
+        bought: "bought"
+        failed: "failed"
+        abroad: "moved abroad"
+        spin_off: "split up"
+        share_class: "a share class"
+        successor: "merged"
+      index: "S&P 500 %{change}"
+      so_far: "to %{date}"
+      missing:
+        bought: "Bought since: not priced here"
+        size: "Left for its size: not priced here"
+        failed: "Failed: not priced here"
+        abroad: "Moved abroad: not priced here"
+        share_class: "Not priced here"
+        spin_off: "Split up: not priced here"
+        successor: "Merged: not priced here"
+        no_close: "No close here before it joined"
+        unpriced: "Not priced here"
+    reading:
+      title: "How it is counted"
+      clock: "The clock starts at the last close before the change takes effect, the first price at which an index fund could have bought with the members already in, not on the day of the news. A month or a year is counted in calendar time, to the last close on or before the same date."
+      dividends: "Dividends count, reinvested, for the stocks as for the S&P 500 fund, the SPDR S&P 500 ETF Trust (SPY). A stock ahead of the S&P 500 did better than that fund over the same sessions."
+      earlier: "The members already in are the companies in the index at the same last close, priced here at both ends of the period. Each new member weighs the same: the line gives the share of those members that rose, and that beat the index, averaged over the new members, and the middle of their middle changes."
+      chosen: "Only the companies the index chose count: the others were spun off by a member, were a new share class, or took a member's place by merging with it."
+      names: "Each company goes by its ticker of today, or its last one once gone: EchoStar joined as SATS and is ECHO now. A ticker another company took later is never given that company's prices."
+      file: "The list of members holds %{count} changes since 2008, each with its date and S&P's notice where one could be read, and the members it rebuilds come to about 500 on every day."
+      advice: "These are past results of the stocks that joined, not advice, and not a signal to buy on the news."

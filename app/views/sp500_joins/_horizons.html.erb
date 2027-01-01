@@ -1,0 +1,52 @@
+<%# locals: (page:) %>
+<%= section_title t("sp500_joins.horizons.title") %>
+<div class="period-table-container sp500-joins-horizons mt-4" role="region" tabindex="0" aria-label="<%= t("sp500_joins.horizons.table") %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <% %w[period count rose middle index ahead].each do |column| %>
+          <th scope="col"><%= t("sp500_joins.horizons.columns.#{column}") %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <% page.horizons.each do |horizon| %>
+      <tbody>
+        <tr>
+          <th scope="row"><%= sp500_join_horizon(horizon.key) %>
+            <span class="period-table-note"><%= t("sp500_joins.horizons.new") %></span></th>
+          <td><%= horizon.line.count %></td>
+          <td><%= sp500_join_share(horizon.line.rose) %></td>
+          <td class="<%= article_change_class(growth_percent(horizon.line.middle), precision: 0) %>"><%= sp500_join_change(horizon.line.middle) %></td>
+          <td rowspan="2"><%= sp500_join_change(horizon.index) %></td>
+          <td><%= sp500_join_share(horizon.line.ahead) %></td>
+        </tr>
+        <tr class="sp500-joins-earlier">
+          <th scope="row"><span class="period-table-note"><%= t("sp500_joins.horizons.earlier") %></span></th>
+          <td><span class="period-table-note"><%= t("sp500_joins.horizons.each_time", count: horizon.earlier.count) %></span></td>
+          <td><%= sp500_join_share(horizon.earlier.rose) %></td>
+          <td class="<%= article_change_class(growth_percent(horizon.earlier.middle), precision: 0) %>"><%= sp500_join_change(horizon.earlier.middle) %></td>
+          <td><%= sp500_join_share(horizon.earlier.ahead) %></td>
+        </tr>
+      </tbody>
+    <% end %>
+  </table>
+</div>
+<% after = page.horizon_of(Sp500Joins::IndexPage::ANSWER) %>
+<p class="text-muted text-sm mt-2"><%= t("sp500_joins.horizons.rules") %></p>
+<p class="mt-4"><%= sp500_join_missing(page) %> <%= t("sp500_joins.missing.spin_offs", count: page.spin_off_count) %></p>
+<p class="mt-2"><%= t("sp500_joins.missing.which_way") %></p>
+<% if after %>
+  <% before = page.horizon_of(:before) %>
+  <% if before %>
+    <p class="mt-4"><%= t("sp500_joins.horizons.chosen_html", ahead: sp500_join_share(before.line.ahead), earlier: sp500_join_share(before.earlier.ahead)) %></p>
+  <% end %>
+  <% if (best = page.best) && after.skewed? %>
+    <p class="mt-2"><%= t("sp500_joins.horizons.mean", mean: sp500_join_change(after.mean), index: sp500_join_change(after.index),
+                                                       name: page.name_of(best.symbol),
+                                                       points: sp500_join_points(best.after[Sp500Joins::IndexPage::ANSWER].lead * 100)) %></p>
+  <% end %>
+  <% if (low, high = page.gap_range) %>
+    <p class="mt-2"><%= t("sp500_joins.horizons.certainty", days: after.days, count: after.line.count,
+                                                            low: sp500_join_points(low), high: sp500_join_points(high)) %></p>
+  <% end %>
+<% end %>

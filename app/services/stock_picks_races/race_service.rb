@@ -49,7 +49,8 @@ module StockPicksRaces
     def call
       return unless date
 
-      cache_until_stock_sync("stock_picks_race", @year, date, funds_synced_at, DIGEST, DogsOfTheDowLists::DIGEST) do
+      cache_until_stock_sync("stock_picks_race", @year, date, funds_synced_at, DIGEST, Sp500::DIGEST,
+                             DogsOfTheDowLists::DIGEST) do
         Race.new(as_of: as_of, finished: settled?(@year), ranked_on: ranked_on,
                  provisional: !settled?(@year - 1), days: days, lines: lines, draws: draws, forecast: forecast)
       end
@@ -72,7 +73,7 @@ module StockPicksRaces
     end
 
     def tracked_dates
-      symbols = [*StockPicksRaces.members_at_end_of(@year - 1), *SECTOR_FUNDS, INDEX, BONDS,
+      symbols = [*Sp500.members_at_end_of(@year - 1), *SECTOR_FUNDS, INDEX, BONDS,
                  *StockPicksRaces.lists_of(@year).flat_map(&:symbols), *DogsOfTheDowLists::LISTS[@year]&.symbols]
       symbols.uniq.reject { AssetTakeover.closed(it, on: date) }.filter_map { assets.dig(it, 2) }
     end
@@ -125,7 +126,7 @@ module StockPicksRaces
 
     def best_members = ranked_members.first(MEMBERS)
     def worst_members = ranked_members.last(MEMBERS).reverse
-    def ranked_members = @ranked_members ||= ranked(StockPicksRaces.members_at_end_of(@year - 1))
+    def ranked_members = @ranked_members ||= ranked(Sp500.members_at_end_of(@year - 1))
 
     def sectors
       @sectors ||= ranked(SECTOR_FUNDS).then { it.any? ? { best_sector: it.first, worst_sector: it.last } : {} }
@@ -220,7 +221,7 @@ module StockPicksRaces
 
     def member_changes
       @member_changes ||= begin
-        members = StockPicksRaces.members_at_end_of(@year - 1).sort
+        members = Sp500.members_at_end_of(@year - 1)
         first = closes_on(start, members, MAX_AGE)
         last = closes_on(as_of, members, (as_of - start).to_i)
         members.filter_map do |symbol|
@@ -251,7 +252,7 @@ module StockPicksRaces
 
     def assets
       @assets ||= begin
-        symbols = [*StockPicksRaces.members_at_end_of(@year - 1), *SECTOR_FUNDS, INDEX, BONDS, PRICE_INDEX,
+        symbols = [*Sp500.members_at_end_of(@year - 1), *SECTOR_FUNDS, INDEX, BONDS, PRICE_INDEX,
                    *StockPicksRaces.lists_of(@year).flat_map(&:symbols), *DogsOfTheDowLists.symbols]
         Asset.where(symbol: symbols.uniq).pluck(:symbol, :id, :currency, :current_price_date)
              .to_h { |symbol, *rest| [symbol, rest] }

@@ -1,0 +1,161 @@
+fr:
+  sp500_joins:
+    nav: "Entrer dans le S&P 500"
+    seo:
+      title: "Que devient une action après son entrée dans le S&P 500 ? Toutes les entrées depuis 2008"
+      description: "Chaque société choisie par le S&P 500 depuis 2008 : l'année avant son entrée, le jour de l'annonce et jusqu'à cinq ans après, face à l'indice et aux membres déjà présents, dividendes compris."
+    llms_txt:
+      title: "Que devient une action après son entrée dans le S&P 500"
+      description: "Chaque société entrée dans le S&P 500 depuis 2008 : l'année avant son entrée, la séance qui suit l'annonce de S&P, et de 1 mois à 5 ans après, face au SPY et aux membres déjà présents sur les mêmes jours, dividendes compris."
+    title: "Que devient une action après son entrée dans le S&P 500 ?"
+    answer:
+      before_html: "<strong>L'essentiel de la hausse vient avant.</strong> L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres a pris %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle a pris %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
+      plain_html: "L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres a pris %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle a pris %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
+      none: "Trop peu de cours sont encore enregistrés pour compter les nouveaux membres."
+    intro: "Chaque société choisie par le S&P 500 depuis 2008 et suivie ici, depuis la dernière clôture avant son entrée, dividendes compris, face à un fonds S&P 500 (SPY) et aux membres déjà présents, sur les mêmes jours."
+    horizons:
+      title: "Avant et après l'entrée"
+      table: "Les nouveaux membres depuis la dernière clôture avant leur entrée, face au S&P 500 et aux membres déjà présents"
+      columns:
+        period: "Période"
+        count: "Actions"
+        rose: "En hausse"
+        middle: "Celle du milieu"
+        index: "S&P 500 en moyenne"
+        ahead: "Devant le S&P 500"
+      names:
+        before: "L'année avant"
+        "1": "1 mois après"
+        "6": "6 mois après"
+        "12": "1 an après"
+        "36": "3 ans après"
+        "60": "5 ans après"
+      new: "Nouveaux membres"
+      earlier: "Membres déjà présents, mêmes jours"
+      each_time: "≈%{count}"
+      rules: "Une action ne compte pour une période qu'une fois la période entière écoulée, et seulement si elle est encore cotée ici à la fin : les effectifs baissent quand les périodes s'allongent. ≈ est le nombre moyen de membres déjà présents cotés aux deux bouts."
+      chosen_html: "<strong>L'année avant a son propre point de comparaison.</strong> Une société est choisie parce qu'elle a grandi : %{ahead} des nouveaux membres avaient battu l'indice l'année précédant leur entrée, contre %{earlier} des membres déjà présents sur la même année."
+      mean: "La moyenne après un an, %{mean}, est plus proche des %{index} de l'indice que ne l'est celle du milieu, parce que quelques actions ont très bien marché : %{name} a fini sa première année %{points} points devant l'indice."
+      certainty: "Les %{count} nouveaux membres comptés après un an sont entrés en seulement %{days} jours différents, plusieurs à la fois lors des changements de chaque trimestre : le marché d'une même saison pèse sur beaucoup d'entre eux à la fois. En tirant à nouveau les jours plutôt que les actions, l'écart entre les parts des deux lignes devant l'indice après un an pourrait se situer n'importe où entre %{low} et %{high} points."
+    missing:
+      text: "%{count} des %{total} sociétés choisies par l'indice depuis 2008 manquent aux chiffres : %{reasons}."
+      reasons:
+        bought:
+          one: "%{count} a été rachetée depuis, et ses cours ne sont pas conservés ici"
+          other: "%{count} ont été rachetées depuis, et leurs cours ne sont pas conservés ici"
+        size:
+          one: "%{count} a quitté l'indice faute de taille et n'est pas suivie ici"
+          other: "%{count} ont quitté l'indice faute de taille et ne sont pas suivies ici"
+        failed:
+          one: "%{count} a fait faillite"
+          other: "%{count} ont fait faillite"
+        abroad:
+          one: "%{count} s'est installée à l'étranger et n'est pas suivie ici"
+          other: "%{count} se sont installées à l'étranger et ne sont pas suivies ici"
+        share_class:
+          one: "%{count} est une catégorie d'actions qui n'est plus suivie ici"
+          other: "%{count} sont des catégories d'actions qui ne sont plus suivies ici"
+        spin_off:
+          one: "%{count} a été scindée et n'est pas suivie ici"
+          other: "%{count} ont été scindées et ne sont pas suivies ici"
+        successor:
+          one: "%{count} a fusionné avec un autre membre"
+          other: "%{count} ont fusionné avec d'autres membres"
+        no_close:
+          one: "%{count} n'a pas de clôture ici avant son entrée"
+          other: "%{count} n'ont pas de clôture ici avant leur entrée"
+        unpriced:
+          one: "%{count} n'est pas suivie ici"
+          other: "%{count} ne sont pas suivies ici"
+      spin_offs:
+        one: "La société détachée d'un membre, entrée dès son premier jour de cotation sans clôture antérieure, ne compte pas non plus."
+        other: "Les %{count} sociétés détachées de membres, entrées dès leur premier jour de cotation sans clôture antérieure, ne comptent pas non plus."
+      which_way: "Une société rachetée finit souvent sur un bond, une faillite près de zéro, et une société sortie faute de taille avait le plus souvent baissé : leur absence peut flatter les chiffres comme les desservir, et rien ici ne dit de combien. Les membres déjà présents manquent des mêmes sortes de sociétés."
+    chart:
+      title: "Le nouveau membre du milieu face à l'indice, mois par mois"
+      label: "L'avance ou le retard du nouveau membre du milieu sur le S&P 500, d'un an avant son entrée à trois ans après"
+      ticks:
+        "-12": "Un an avant"
+        "0": "Entrée"
+        "12": "1 an après"
+        "24": "2 ans"
+        "36": "3 ans"
+      joined: "La dernière clôture avant l'entrée"
+      before:
+        one: "%{count} mois avant"
+        other: "%{count} mois avant"
+      after:
+        one: "%{count} mois après"
+        other: "%{count} mois après"
+      middle: "Celle du milieu %{lead}"
+      band: "Moitié centrale de %{low} à %{high}"
+      note: "0 est la dernière clôture avant le changement, et chaque point est l'avance d'une action sur le S&P 500 depuis ce jour, en %. Un point sous 0 avant le changement signifie que l'action était alors plus en retard sur l'indice : elle a monté plus vite jusqu'au changement. La bande contient la moitié centrale des nouveaux membres ; après le changement, chaque point ne compte que les actions assez anciennes pour lui."
+    news:
+      title: "Le jour de l'annonce"
+      text: "S&P annonce un changement après la clôture, quelques jours ou semaines à l'avance. À la séance suivante, les %{count} nouveaux membres comptés ici ont pris %{mean} en moyenne, et %{middle} pour celle du milieu, contre %{index} pour le S&P 500."
+      recent: "Depuis %{year} : %{mean} en moyenne sur %{count}, et %{middle} pour celle du milieu."
+      study_html: "Robin Greenwood et Marco Sammon constatent que ce bond est passé de 7,6 % en moyenne dans les années 1990 à 0,8 % sur la décennie précédant leur étude de 2022. %{source}"
+      source: "Leur étude"
+      clock: "Le bond de l'annonce tombe dans l'année avant : les périodes d'après partent de la dernière clôture avant le changement, quand chacun pouvait acheter en connaissant la nouvelle."
+    latest:
+      title: "La promotion %{year}"
+      text:
+        one: "Parmi les sociétés choisies par l'indice en %{year}, une seule est suivie ici pour l'instant, à la clôture du %{date} : la liste donne sa variation."
+        other: "Parmi les sociétés choisies par l'indice en %{year}, %{count} sont suivies ici, et %{ahead} d'entre elles sont devant l'indice depuis la dernière clôture avant leur entrée, à la clôture du %{date}."
+      ends: "%{best} le devance de %{best_points} points, et %{worst} a %{worst_points} points de retard."
+      little: "La promotion d'une année, c'est une poignée d'actions sur quelques mois : elle dit peu de la suivante."
+    coming:
+      title: "Les prochaines"
+      joins_html: "<strong>%{name}</strong> entre dans le S&P 500 le %{date} (annoncé le %{announced}), %{why}."
+      leaves_html: "<strong>%{name}</strong> en sort le %{date} (annoncé le %{announced}), %{why}."
+      why:
+        size: "faute de taille"
+        bought: "car elle est rachetée"
+        failed: "car elle fait faillite"
+        abroad: "car elle s'installe à l'étranger"
+        spin_off: "comme société détachée d'un membre"
+        share_class: "comme nouvelle catégorie d'actions"
+        successor: "à la place d'un membre avec qui elle fusionne"
+      notice: "L'annonce de S&P"
+      none: "S&P n'a annoncé aucun changement à venir."
+      not_guessed: "Seuls les changements annoncés par S&P : cette page ne devine pas qui entre ensuite. Un changement rejoint les membres le jour venu."
+    list:
+      title: "Chaque société choisie par l'indice, année par année"
+      intro: "La date est la première séance comme membre. Chaque variation part de la dernière clôture qui la précède, face au fonds S&P 500 sur les mêmes séances ; le jour de l'annonce est la séance qui suit l'annonce de S&P. Les sociétés détachées d'un membre, entrées dès leur premier jour, ne figurent pas dans la liste."
+      table: "Chaque société choisie par le S&P 500 depuis 2008 : l'année avant, le jour de l'annonce et l'année après, chacun face au S&P 500"
+      columns:
+        stock: "Action"
+        before: "Année avant"
+        news: "Jour de l'annonce"
+        after: "Année après"
+      day: "%-d %b %Y"
+      replaced_html: "à la place de %{name} (%{why})"
+      why:
+        size: "faute de taille"
+        bought: "rachetée"
+        failed: "faillite"
+        abroad: "partie à l'étranger"
+        spin_off: "scindée"
+        share_class: "une catégorie d'actions"
+        successor: "fusionnée"
+      index: "S&P 500 %{change}"
+      so_far: "au %{date}"
+      missing:
+        bought: "Rachetée depuis : pas suivie ici"
+        size: "Sortie faute de taille : pas suivie ici"
+        failed: "Faillite : pas suivie ici"
+        abroad: "Partie à l'étranger : pas suivie ici"
+        share_class: "Pas suivie ici"
+        spin_off: "Scindée : pas suivie ici"
+        successor: "Fusionnée : pas suivie ici"
+        no_close: "Pas de clôture ici avant son entrée"
+        unpriced: "Pas suivie ici"
+    reading:
+      title: "Comment c'est compté"
+      clock: "Le compteur part de la dernière clôture avant l'entrée en vigueur du changement, le premier prix auquel un fonds indiciel pouvait acheter avec les membres déjà présents, et non du jour de l'annonce. Un mois ou un an se compte au calendrier, jusqu'à la dernière clôture au plus tard à la même date."
+      dividends: "Les dividendes comptent, réinvestis, pour les actions comme pour le fonds S&P 500, le SPDR S&P 500 ETF Trust (SPY). Une action devant le S&P 500 a fait mieux que ce fonds sur les mêmes séances."
+      earlier: "Les membres déjà présents sont les sociétés de l'indice à la même dernière clôture, cotées ici aux deux bouts de la période. Chaque nouveau membre pèse autant : la ligne donne la part de ces membres en hausse, et devant l'indice, en moyenne sur les nouveaux membres, et la variation du milieu de ces variations du milieu."
+      chosen: "Seules comptent les sociétés choisies par l'indice : les autres ont été détachées d'un membre, étaient une nouvelle catégorie d'actions, ou ont pris la place d'un membre en fusionnant avec lui."
+      names: "Chaque société figure sous son symbole d'aujourd'hui, ou sous le dernier une fois disparue : EchoStar est entrée sous SATS et s'appelle ECHO aujourd'hui. Un symbole repris plus tard par une autre société ne reçoit jamais les cours de celle-ci."
+      file: "La liste des membres compte %{count} changements depuis 2008, chacun avec sa date et l'annonce de S&P quand elle a pu être lue, et les membres qu'elle reconstitue sont environ 500 chaque jour."
+      advice: "Ce sont les résultats passés des actions entrées dans l'indice, pas un conseil, ni un signal pour acheter à l'annonce."

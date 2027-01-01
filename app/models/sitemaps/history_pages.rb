@@ -38,6 +38,7 @@ module Sitemaps
       "/after-an-ipo" => [Ipos::IndexPage, "daily"],
       "/stocks-after-wars-and-attacks" => [WarsAndAttacks::IndexPage, "daily"],
       "/fed-rate-cycles" => [FedRateCycles::IndexPage, "daily"],
+      "/joining-the-sp-500" => [Sp500Joins::IndexPage, "daily"],
       "/presidential-cycle" => [PresidentialCycles::IndexPage, "daily"],
       "/stocks-by-president" => [Presidents::IndexPage, "daily"],
       "/stocks-by-fed-chair" => [FedChairs::IndexPage, "daily"],

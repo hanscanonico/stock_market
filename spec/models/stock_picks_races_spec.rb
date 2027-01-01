@@ -41,26 +41,11 @@ RSpec.describe StockPicksRaces do
     defined = Asset.all_defined_symbols.pluck(:symbol)
 
     expect(defined).to include(*lists.flat_map(&:symbols))
-    expect(defined).to include(*described_class.members_at_end_of(2026))
+    expect(defined).to include(*Sp500.members_at_end_of(2026))
   end
 
   it "keeps the stocks added for the lists out of the agents' own picks" do
     expect(Asset.symbols_traded_by_name_only).to include("AA", "AB", "CICHY", "CRBG", "FPS", "HLI", "UHAL")
-  end
-
-  it "rebuilds the S&P 500 of a year's end from the changes since", :aggregate_failures do
-    expect(described_class.members_at_end_of(2026).size).to eq(503)
-    expect(described_class.members_at_end_of(2025)).to include("ARE", "MOS", "KVUE")
-    expect(described_class.members_at_end_of(2025)).not_to include("LNG", "ROIV", "HONA")
-    expect(described_class.members_at_end_of(2025).size).to eq(503)
-  end
-
-  it "names each change by the symbol its company has now", :aggregate_failures do
-    members = described_class::SP500.fetch("members")
-    changes = described_class::SP500.fetch("changes")
-
-    expect(changes.filter_map { it["joined"] }).to all(be_in(members))
-    expect(changes.filter_map { it["left"] } & members).to be_empty
   end
 
   it "holds lists chosen by an AI, with the AI named" do

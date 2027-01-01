@@ -1,0 +1,59 @@
+.small-chart.sp500-joins-chart svg {
+  height: 14rem;
+  overflow: hidden;
+}
+
+.sp500-joins-chart path {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.sp500-joins-chart .sp500-joins-chart-middle {
+  stroke: var(--accent);
+  stroke-width: var(--border-width-2);
+}
+
+.sp500-joins-chart .sp500-joins-chart-band {
+  fill: var(--ink-faint);
+  fill-opacity: 0.25;
+}
+
+.sp500-joins-chart .sp500-joins-chart-join {
+  stroke: var(--ink-faint);
+  stroke-dasharray: 2 2;
+}
+
+.sp500-joins-horizons .sp500-joins-earlier :is(th, td) {
+  color: var(--ink-muted);
+  border-top: none;
+}
+
+.sp500-joins-horizons td[rowspan] { vertical-align: middle; }
+
+.sp500-joins-list .sp500-joins-year th {
+  font-weight: var(--font-weight-semibold);
+  background: var(--paper-sunken);
+}
+
+.sp500-joins-list tbody th { hyphens: auto; }
+
+.sp500-joins-list .period-table-note.sp500-joins-index { white-space: nowrap; }
+
+.sp500-joins-list td.sp500-joins-missing {
+  color: var(--ink-muted);
+  white-space: normal;
+  text-align: left;
+}
+
+@media (max-width: 30em) {
+  :is(.sp500-joins-list, .sp500-joins-horizons) .period-table :is(td:not(.sp500-joins-missing), thead th:not(:first-child)) {
+    padding-left: var(--space-0);
+  }
+  .sp500-joins-list .period-table-note.sp500-joins-index { white-space: normal; }
+}
+
+@media (max-width: 22em) {
+  .sp500-joins-list, .sp500-joins-horizons { margin-inline: calc(-1 * var(--space-2)); }
+  .sp500-joins-list tbody th { overflow-wrap: anywhere; }
+  .sp500-joins-list .period-table, .sp500-joins-horizons .period-table { font-size: var(--font-size-2xs); }
+}

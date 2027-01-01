@@ -21,7 +21,7 @@ RSpec.describe "The stock picks race's first week" do
     lists = [list("first", %w[A B]), list("second", %w[C LATE]), list("third", %w[D NEVER])]
     stub_const("StockPicksRaces::LISTS", lists.index_by(&:key))
     stub_const("StockPicksRaces::RACES", { 2027 => lists })
-    stub_const("StockPicksRaces::SP500", { "members" => %w[A B C D], "changes" => [] })
+    stub_sp500(members: %w[A B C D])
     stub_const("StockPicksRaces::RaceService::SECTOR_FUNDS", [])
     stub_const("StockPicksRaces::RaceService::MEMBERS", 2)
     stub_const("StockPicksRaces::Draws::SIZE", 2)

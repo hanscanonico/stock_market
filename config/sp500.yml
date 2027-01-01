@@ -1,0 +1,822 @@
+# The S&P 500's members and every change to them since 2008 (docs/adr/0065). Each company goes by its ticker of today,
+# or its last one once gone; a gone company whose ticker another took has the year it left after it (WM.2008).
+# Check with bin/rspec spec/models/sp500_spec.rb after each change S&P announces.
+members_on: 2026-12-31
+members: [A, AAPL, ABBV, ABNB, ABT, ACGL, ACN, ADBE, ADI, ADM, ADP, ADSK, AEE, AEP, AFL, AIG, AIZ, AJG, AKAM, ALB,
+  ALGN, ALL, ALLE, AMAT, AMCR, AMD, AME, AMGN, AMP, AMT, AMZN, ANET, AON, AOS, APA, APD, APH, APO, APP, APTV, ARES,
+  ATO, AVGO, AVY, AWK, AXON, AXP, AZO, BA, BAC, BALL, BAX, BBY, BDX, BE, BEN, BF-B, BG, BIIB, BKNG, BKR, BLK, BMY,
+  BNY, BR, BRK-B, BRO, BSX, BX, BXP, C, CAH, CARR, CASY, CAT, CB, CBOE, CBRE, CCI, CCL, CDNS, CDW, CEG, CF, CFG, CHD,
+  CHRW, CHTR, CI, CIEN, CINF, CL, CLX, CMCSA, CME, CMG, CMI, CMS, CNC, CNP, COF, COHR, COIN, COO, COP, COR, COST,
+  CPAY, CPRT, CPT, CRH, CRL, CRM, CRWD, CSCO, CSGP, CSX, CTAS, CTSH, CVNA, CVS, CVX, D, DAL, DASH, DD, DDOG, DE,
+  DECK, DELL, DG, DGX, DHI, DHR, DIS, DLR, DLTR, DOC, DOV, DOW, DPZ, DRI, DTE, DUK, DVA, DVN, DXCM, EBAY, ECHO, ECL,
+  ED, EFX, EG, EIX, EL, ELV, EME, EMR, EOG, EQIX, EQT, ERIE, ES, ESS, ETN, ETR, EVRG, EW, EXC, EXE, EXPD, EXPE, EXR,
+  F, FANG, FAST, FCX, FDS, FDX, FDXF, FE, FERG, FFIV, FICO, FIS, FISV, FITB, FIX, FLEX, FOX, FOXA, FRT, FSLR, FTNT,
+  FTV, GD, GDDY, GE, GEHC, GEN, GEV, GILD, GIS, GL, GLW, GM, GNRC, GOOG, GOOGL, GPC, GPN, GRMN, GS, GWW, HAL, HAS,
+  HBAN, HCA, HD, HIG, HII, HLT, HON, HONA, HOOD, HPE, HPQ, HRL, HSIC, HST, HSY, HUBB, HUM, HWM, IBKR, IBM, ICE, IDXX,
+  IEX, IFF, ILMN, INCY, INTC, INTU, INVH, IP, IQV, IR, IRM, ISRG, IT, ITW, IVZ, J, JBHT, JBL, JCI, JKHY, JNJ, JPM,
+  KDP, KEY, KEYS, KHC, KIM, KKR, KLAC, KMB, KMI, KO, KR, L, LDOS, LEN, LH, LHX, LII, LIN, LITE, LLY, LMT, LNG, LNT,
+  LOW, LRCX, LULU, LUV, LVS, LYB, LYV, MA, MAA, MAR, MAS, MCD, MCHP, MCK, MCO, MDLZ, MDT, MET, META, MGM, MKC, MLM,
+  MMM, MNST, MO, MPC, MPWR, MRK, MRNA, MRSH, MRVL, MS, MSCI, MSFT, MSI, MTB, MTD, MU, NCLH, NDAQ, NDSN, NEE, NEM,
+  NFLX, NI, NKE, NOC, NOW, NRG, NSC, NTAP, NTRS, NUE, NVDA, NVR, NWS, NWSA, NXPI, O, ODFL, OKE, OKTA, OMC, "ON",
+  ORCL, ORLY, OTIS, OXY, P, PANW, PAYX, PCAR, PCG, PEG, PEP, PFE, PFG, PG, PGR, PH, PHM, PKG, PLD, PLTR, PM, PNC,
+  PNR, PNW, PODD, PPG, PPL, PRU, PSA, PSX, PTC, PWR, PYPL, Q, QCOM, RCL, RDDT, REG, REGN, RF, RJF, RKT, RL, RMD,
+  ROIV, ROK, ROL, ROP, ROST, RSG, RTX, RVTY, SBAC, SBUX, SCHW, SHW, SJM, SKYD, SLB, SMCI, SN, SNA, SNDK, SNPS, SO,
+  SOLV, SPG, SPGI, SRE, STE, STLD, STT, STX, STZ, SW, SWK, SWKS, SYF, SYK, SYY, T, TDG, TDY, TEL, TER, TFC, TGT, TJX,
+  TKO, TMO, TMUS, TPL, TPR, TRGP, TRMB, TROW, TRV, TSCO, TSLA, TSN, TT, TTWO, TWLO, TXN, TXT, TYL, UAL, UBER, UDR,
+  UHS, ULTA, UNH, UNP, UPS, URI, USB, V, VEEV, VICI, VLO, VLTO, VMC, VMRK, VRSK, VRSN, VRT, VRTX, VST, VTR, VTRS,
+  VYLR, VZ, WAB, WAT, WDAY, WDC, WEC, WELL, WFC, WM, WMB, WMT, WRB, WSM, WST, WTW, WY, WYNN, XEL, XOM, XYL, XYZ, YUM,
+  ZBH, ZBRA, ZTS]
+# Newest first. +date+ is the first session of the change, +announced+ the day of S&P's notice.
+changes:
+  - { date: 2027-01-05, announced: 2026-12-28, left: APTV, why: size, source: "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices" }
+  - { date: 2027-01-04, announced: 2026-12-28, joined: AXM, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2026-12-28-C-O-R-R-E-C-T-I-O-N-S-P-Dow-Jones-Indices" }
+  - { date: 2026-12-21, announced: 2026-12-04, joined: LNG, left: ARE, why: size, source: "https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2026-12-21, announced: 2026-12-04, joined: ROIV, left: MOS, why: size, source: "https://press.spglobal.com/2026-12-04-Cheniere-Energy-and-Roivant-Sciences-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2026-12-04, announced: 2026-12-01, joined: RKT, left: TECH, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261201-1485892/1485892_tech5.pdf" }
+  - { date: 2026-12-02, announced: 2026-11-23, joined: SN, left: AES, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20261123-1485689/1485689_aes54val6hzo.pdf" }
+  - { date: 2026-11-04, announced: 2026-10-30, joined: OKTA, left: KVUE, why: bought, source: "https://press.spglobal.com/2026-10-30-Okta-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2026-10-06, announced: 2026-10-01, joined: TWLO, left: WBD, why: bought, source: "https://press.spglobal.com/2026-10-01-Vylor-Added-to-the-S-P-500-Twilio-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2026-10-06, announced: 2026-10-01, left: CTVA, why: size, source: "https://press.spglobal.com/2026-10-01-Vylor-Added-to-the-S-P-500-Twilio-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2026-10-01, announced: 2026-10-01, joined: VYLR, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2026-10-01-Vylor-Added-to-the-S-P-500-Twilio-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2026-09-21, announced: 2026-09-04, joined: BE, left: TAP, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260904-1484999/1484999_shuffle5461-sept2026.pdf" }
+  - { date: 2026-09-21, announced: 2026-09-04, joined: P, left: TTD, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260904-1484999/1484999_shuffle5461-sept2026.pdf" }
+  - { date: 2026-09-21, announced: 2026-09-04, joined: ILMN, left: BLDR, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260904-1484999/1484999_shuffle5461-sept2026.pdf" }
+  - { date: 2026-08-18, announced: 2026-08-13, joined: RDDT, left: AVB, why: bought, source: "https://press.spglobal.com/2026-08-13-Reddit-Set-to-Join-S-P-500-and-Sun-Communities-to-Join-S-P-MidCap-400" }
+  - { date: 2026-08-05, announced: 2026-07-31, joined: FERG, left: EA, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260731-1484374/1484374_ea5-rezi6.pdf" }
+  - { date: 2026-06-30, announced: 2026-06-23, left: CAG, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260623-1484127/1484127_hon-jhg-bld-ari-1546.pdf" }
+  - { date: 2026-06-29, announced: 2026-06-23, joined: HONA, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260623-1484127/1484127_hon-jhg-bld-ari-1546.pdf" }
+  - { date: 2026-06-22, announced: 2026-06-05, joined: FLEX, left: CPB, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260605-1483743/1483743_shuffle546-june2026.pdf" }
+  - { date: 2026-06-22, announced: 2026-06-05, joined: MRVL, left: POOL, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260605-1483743/1483743_shuffle546-june2026.pdf" }
+  - { date: 2026-06-02, announced: 2026-05-27, left: EPAM, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260527-1483532/1483532_fdx-amwd-56.pdf" }
+  - { date: 2026-06-01, announced: 2026-05-27, joined: FDXF, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260527-1483532/1483532_fdx-amwd-56.pdf" }
+  - { date: 2026-05-07, announced: 2026-04-30, joined: VEEV, left: CTRA, why: bought, source: "https://press.spglobal.com/2026-04-30-Veeva-Systems-Set-to-Join-S-P-500" }
+  - { date: 2026-04-09, announced: 2026-04-06, joined: CASY, left: HOLX, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260406-1482697/1482697_5holx.pdf" }
+  - { date: 2026-03-23, announced: 2026-03-06, joined: ECHO, joined_then: SATS, left: PAYC, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260306-1482263/1482263_march2026rebalance1546.pdf" }
+  - { date: 2026-03-23, announced: 2026-03-06, joined: COHR, left: LW, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260306-1482263/1482263_march2026rebalance1546.pdf" }
+  - { date: 2026-03-23, announced: 2026-03-06, joined: LITE, left: MOH, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260306-1482263/1482263_march2026rebalance1546.pdf" }
+  - { date: 2026-03-23, announced: 2026-03-06, joined: VRT, left: MTCH, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260306-1482263/1482263_march2026rebalance1546.pdf" }
+  - { date: 2026-02-09, announced: 2026-02-04, joined: CIEN, left: DAY, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20260204-1482028/1482028_day5dvax6.pdf" }
+  - { date: 2025-12-22, announced: 2025-12-05, joined: FIX, left: MHK, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf" }
+  - { date: 2025-12-22, announced: 2025-12-05, joined: CVNA, left: SOLS, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf" }
+  - { date: 2025-12-22, announced: 2025-12-05, joined: CRH, left: LKQ, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251205-1480992/1480992_december2025rebalance.pdf" }
+  - { date: 2025-12-11, announced: 2025-12-08, joined: ARES, left: K, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20251208-1481001/1481001_56-k-hsii-vtle.pdf" }
+  - { date: 2025-11-28, announced: 2025-11-24, joined: SNDK, left: IPG, why: bought, source: "https://press.spglobal.com/2025-11-24-Sandisk-Set-to-Join-S-P-500-Upwork,-First-Interstate-BancSystem,-PTC-Therapeutics-to-Join-S-P-SmallCap-600" }
+  - { date: 2025-11-04, announced: 2025-10-27, left: EMN, why: size, source: "https://press.spglobal.com/2025-10-27-Solstice-Advance-Materials-and-Qnity-Electronics-Set-to-Join-S-P-500-Others-to-Join-S-P-SmallCap-600" }
+  - { date: 2025-11-03, announced: 2025-10-27, joined: Q, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2025-10-27-Solstice-Advance-Materials-and-Qnity-Electronics-Set-to-Join-S-P-500-Others-to-Join-S-P-SmallCap-600" }
+  - { date: 2025-10-31, announced: 2025-10-27, left: KMX, why: size, source: "https://press.spglobal.com/2025-10-27-Solstice-Advance-Materials-and-Qnity-Electronics-Set-to-Join-S-P-500-Others-to-Join-S-P-SmallCap-600" }
+  - { date: 2025-10-30, announced: 2025-10-27, joined: SOLS, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2025-10-27-Solstice-Advance-Materials-and-Qnity-Electronics-Set-to-Join-S-P-500-Others-to-Join-S-P-SmallCap-600" }
+  - { date: 2025-09-22, announced: 2025-09-05, joined: APP, left: MKTX, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250905-1479730/1479730_sept2025-1500rebalance.pdf" }
+  - { date: 2025-09-22, announced: 2025-09-05, joined: HOOD, left: CZR, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250905-1479730/1479730_sept2025-1500rebalance.pdf" }
+  - { date: 2025-09-22, announced: 2025-09-05, joined: EME, left: ENPH, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250905-1479730/1479730_sept2025-1500rebalance.pdf" }
+  - { date: 2025-08-28, announced: 2025-08-25, joined: IBKR, left: WBA, why: bought, source: "https://press.spglobal.com/2025-08-25-Interactive-Brokers-Group-Set-to-Join-S-P-500,-Talen-Energy-to-Join-S-P-MidCap-400-and-Kinetik-Holdings-to-Join-S-P-SmallCap-600" }
+  - { date: 2025-07-23, announced: 2025-07-18, joined: XYZ, left: HES, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250718-1478910/1478910_hes5.pdf" }
+  - { date: 2025-07-18, announced: 2025-07-14, joined: TTD, left: ANSS, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250714-1478894/1478894_5-anss.pdf" }
+  - { date: 2025-07-09, announced: 2025-07-02, joined: DDOG, left: JNPR, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250702-1478699/1478699_jnpr5.pdf" }
+  - { date: 2025-05-19, announced: 2025-05-12, joined: COIN, left: DFS, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250512-1478052/1478052_dfs5.pdf" }
+  - { date: 2025-03-24, announced: 2025-03-07, joined: EXE, left: FMC, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250307-1477251/1477251_march2025rebalance1500.pdf" }
+  - { date: 2025-03-24, announced: 2025-03-07, joined: WSM, left: CE, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250307-1477251/1477251_march2025rebalance1500.pdf" }
+  - { date: 2025-03-24, announced: 2025-03-07, joined: TKO, left: TFX, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250307-1477251/1477251_march2025rebalance1500.pdf" }
+  - { date: 2025-03-24, announced: 2025-03-07, joined: DASH, left: BWA, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20250307-1477251/1477251_march2025rebalance1500.pdf" }
+  - { date: 2024-12-23, announced: 2024-12-06, joined: APO, left: QRVO, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20241206-1475790/1475790_dec2024apowday.pdf" }
+  - { date: 2024-12-23, announced: 2024-12-06, joined: WDAY, left: AMTM, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20241206-1475790/1475790_dec2024apowday.pdf" }
+  - { date: 2024-12-23, announced: 2024-12-18, joined: LII, left: CTLT, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20241218-1475819/1475819_ctlt5.pdf" }
+  - { date: 2024-11-26, announced: 2024-11-21, joined: TPL, left: MRO, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20241121-1475569/1475569_5-mro.pdf" }
+  - { date: 2024-10-01, announced: 2024-09-24, left: BBWI, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240924-1474558/1474558_jacobs56.pdf" }
+  - { date: 2024-09-30, announced: 2024-09-24, joined: AMTM, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240924-1474558/1474558_jacobs56.pdf" }
+  - { date: 2024-09-23, announced: 2024-09-06, joined: ERIE, left: BIO, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240906-1474143/1474143_septembershuffle546.pdf" }
+  - { date: 2024-09-23, announced: 2024-09-06, joined: DELL, left: ETSY, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240906-1474143/1474143_septembershuffle546.pdf" }
+  - { date: 2024-09-23, announced: 2024-09-06, joined: PLTR, left: AAL, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240906-1474143/1474143_septembershuffle546.pdf" }
+  - { date: 2024-06-24, announced: 2024-06-07, joined: GDDY, left: ILMN, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240607-1472747/1472747_finaljuneshuffle546.pdf" }
+  - { date: 2024-06-24, announced: 2024-06-07, joined: CRWD, left: CMA, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240607-1472747/1472747_finaljuneshuffle546.pdf" }
+  - { date: 2024-06-24, announced: 2024-06-07, joined: KKR, left: RHI, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240607-1472747/1472747_finaljuneshuffle546.pdf" }
+  - { date: 2024-05-08, announced: 2024-05-03, joined: VST, left: PXD, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240503-1472096/1472096_5pxd.pdf" }
+  - { date: 2024-04-03, announced: 2024-03-27, left: VFC, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240327-1471355/1471355_5gemmm.pdf" }
+  - { date: 2024-04-03, announced: 2024-03-27, left: XRAY, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240327-1471355/1471355_5gemmm.pdf" }
+  - { date: 2024-04-02, announced: 2024-03-27, joined: GEV, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240327-1471355/1471355_5gemmm.pdf" }
+  - { date: 2024-04-01, announced: 2024-03-27, joined: SOLV, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240327-1471355/1471355_5gemmm.pdf" }
+  - { date: 2024-03-18, announced: 2024-03-01, joined: DECK, left: ZION, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240301-1470916/1470916_mar2024shuf.pdf" }
+  - { date: 2024-03-18, announced: 2024-03-01, joined: SMCI, left: WHR, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20240301-1470916/1470916_mar2024shuf.pdf" }
+  - { date: 2023-12-18, announced: 2023-12-01, joined: UBER, left: SEE, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20231201-1467851/1467851_dec2023shuf.pdf" }
+  - { date: 2023-12-18, announced: 2023-12-01, joined: JBL, left: ALK, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20231201-1467851/1467851_dec2023shuf.pdf" }
+  - { date: 2023-12-18, announced: 2023-12-01, joined: BLDR, left: SEDG, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20231201-1467851/1467851_dec2023shuf.pdf" }
+  - { date: 2023-10-18, announced: 2023-10-13, joined: LULU, left: ATVI, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20231013-1466909/1466909_5atvi.pdf" }
+  - { date: 2023-10-18, announced: 2023-10-13, joined: HUBB, left: OGN, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20231013-1466909/1466909_5atvi.pdf" }
+  - { date: 2023-10-03, announced: 2023-09-28, left: DXC, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230928-1466640/1466640_554-k-dhr-armk.pdf" }
+  - { date: 2023-10-02, announced: 2023-09-28, joined: VLTO, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230928-1466640/1466640_554-k-dhr-armk.pdf" }
+  - { date: 2023-09-18, announced: 2023-09-01, joined: ABNB, left: NWL, why: size, source: "https://press.spglobal.com/2023-09-01-Blackstone-and-Airbnb-Set-to-Join-S-P-500-Others-to-Join-S-P-100,-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2023-09-18, announced: 2023-09-01, joined: BX, left: LNC, why: size, source: "https://press.spglobal.com/2023-09-01-Blackstone-and-Airbnb-Set-to-Join-S-P-500-Others-to-Join-S-P-100,-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2023-08-25, announced: 2023-08-21, joined: KVUE, left: AAP, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230821-1465675/1465675_5jnj6.pdf" }
+  - { date: 2023-06-20, announced: 2023-06-02, joined: PANW, left: DISH, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230602-1464356/1464356_shufjun23.pdf" }
+  - { date: 2023-05-04, announced: 2023-05-01, joined: AXON, left: FRC, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230501-1463787/1463787_frc5.pdf" }
+  - { date: 2023-03-20, announced: 2023-03-03, joined: FICO, left: LUMN, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230303-1461866/1461866_shufflemarch2023.pdf" }
+  - { date: 2023-03-15, announced: 2023-03-10, joined: PODD, left: SIVB, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230310-1461992/1461992_sivb-5.pdf" }
+  - { date: 2023-03-15, announced: 2023-03-13, joined: BG, left: SBNY, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230313-1463166/1463166_5-sbny.pdf" }
+  - { date: 2023-01-05, announced: 2022-12-28, left: VNO, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221228-1460542/1460542_ge5spingehc.pdf" }
+  - { date: 2023-01-04, announced: 2022-12-28, joined: GEHC, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221228-1460542/1460542_ge5spingehc.pdf" }
+  - { date: 2022-12-22, announced: 2022-12-19, joined: STLD, left: ABMD, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221219-1460299/1460299_5abmd.pdf" }
+  - { date: 2022-12-19, announced: 2022-12-12, joined: FSLR, left: FBIN, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221212-1460145/1460145_5fbhs.pdf" }
+  - { date: 2022-12-19, announced: 2022-12-12, left: MBC, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221212-1460145/1460145_5fbhs.pdf" }
+  - { date: 2022-12-15, announced: 2022-12-12, joined: MBC, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221212-1460145/1460145_5fbhs.pdf" }
+  - { date: 2022-11-01, announced: 2022-10-27, joined: ACGL, left: TWTR, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221027-1457121/1457121_5twtr-4xpo.pdf" }
+  - { date: 2022-10-12, announced: 2022-10-06, joined: TRGP, left: NLSN, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20221006-1456477/1456477_5nlsn.pdf" }
+  - { date: 2022-10-03, announced: 2022-09-23, joined: EQT, left: DRE, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220923-1456105/1456105_6gcp6xper6abtx5ctxs5dre.pdf" }
+  - { date: 2022-10-03, announced: 2022-09-23, joined: PCG, left: CTXS, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220923-1456105/1456105_6gcp6xper6abtx5ctxs5dre.pdf" }
+  - { date: 2022-09-19, announced: 2022-09-02, joined: INVH, left: PENN, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220902-1455498/1455498_100amdshuffsept2022-546.pdf" }
+  - { date: 2022-09-19, announced: 2022-09-02, joined: CSGP, left: PVH, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220902-1455498/1455498_100amdshuffsept2022-546.pdf" }
+  - { date: 2022-06-21, announced: 2022-06-03, joined: "ON", left: IPGP, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220603-1453030/1453030_shufcernjune2022-546.pdf" }
+  - { date: 2022-06-21, announced: 2022-06-03, joined: KDP, left: UAA, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220603-1453030/1453030_shufcernjune2022-546.pdf" }
+  - { date: 2022-06-21, announced: 2022-06-03, left: UA, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220603-1453030/1453030_shufcernjune2022-546.pdf" }
+  - { date: 2022-06-08, announced: 2022-06-03, joined: VICI, left: CERN, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220603-1453030/1453030_shufcernjune2022-546.pdf" }
+  - { date: 2022-04-11, announced: 2022-04-07, joined: WBD, left: DISCA, why: bought, added_as: successor, source: "https://press.spglobal.com/2022-04-07-S-P-Dow-Jones-Indices-Announces-Treatment-of-AT-T-Transaction-with-Discovery" }
+  - { date: 2022-04-11, announced: 2022-04-07, left: DISCK, why: bought, source: "https://press.spglobal.com/2022-04-07-S-P-Dow-Jones-Indices-Announces-Treatment-of-AT-T-Transaction-with-Discovery" }
+  - { date: 2022-04-04, announced: 2022-03-29, joined: CPT, left: PBCT, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220329-451101/1451101_pbct5.pdf" }
+  - { date: 2022-03-02, announced: 2022-02-25, joined: MOH, left: INFO, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220225-1450148/1450148_info5.pdf" }
+  - { date: 2022-02-15, announced: 2022-02-10, joined: NDSN, left: XLNX, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220210-1449702/1449702_xlnx5.pdf" }
+  - { date: 2022-02-03, announced: 2022-01-26, left: GPS, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210527-1385972/1385972_5-mrk.pdf" }
+  - { date: 2022-02-02, announced: 2022-01-26, joined: CEG, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210527-1385972/1385972_5-mrk.pdf" }
+  - { date: 2022-01-10, announced: 2022-01-07, joined: WTW, left: WLTW, why: bought, source: "https://www.sec.gov/Archives/edgar/data/1140536/000119312522004045/d267396d8k.htm" }
+  - { date: 2021-12-20, announced: 2021-12-03, joined: SBNY, left: LEG, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20211203-1445690/1445690_5shuffle64pr.pdf" }
+  - { date: 2021-12-20, announced: 2021-12-03, joined: SEDG, left: HBI, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20211203-1445690/1445690_5shuffle64pr.pdf" }
+  - { date: 2021-12-20, announced: 2021-12-03, joined: FDS, left: WU, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20211203-1445690/1445690_5shuffle64pr.pdf" }
+  - { date: 2021-12-14, announced: 2021-12-07, joined: EPAM, left: KSU, why: bought, source: "https://www.spglobal.com/spdji/en/documents/index-news-and-announcements-lls/5ksu.pdf" }
+  - { date: 2021-09-20, announced: 2021-09-03, joined: BRO, left: NOV, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210903-1443045/1443045_sept2021-546-shuf-rebal.pdf" }
+  - { date: 2021-09-20, announced: 2021-09-03, joined: DAY, joined_then: CDAY, left: UNM, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210903-1443045/1443045_sept2021-546-shuf-rebal.pdf" }
+  - { date: 2021-09-20, announced: 2021-09-03, joined: MTCH, left: PRGO, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210903-1443045/1443045_sept2021-546-shuf-rebal.pdf" }
+  - { date: 2021-08-30, announced: 2021-08-24, joined: TECH, left: MXIM, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210824-1442797/1442797_5mxim6uscr6syke.pdf" }
+  - { date: 2021-07-21, announced: 2021-07-15, joined: MRNA, left: ALXN, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210715-1419561/1419561_5alxn.pdf" }
+  - { date: 2021-06-04, announced: 2021-05-27, left: HFC, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210527-1385972/1385972_5-mrk.pdf" }
+  - { date: 2021-06-03, announced: 2021-05-27, joined: OGN, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210527-1385972/1385972_5-mrk.pdf" }
+  - { date: 2021-05-14, announced: 2021-05-10, joined: CRL, left: FLIR, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210510-1372967/1372967_5flir-6aegn.pdf" }
+  - { date: 2021-04-20, announced: 2021-04-15, joined: PTC, left: VAR, why: bought, source: "https://www.spglobal.com/spdji/en//documents/indexnews/announcements/20210415-1358567/1358567_5var-6egov-pr.pdf" }
+  - { date: 2021-03-22, announced: 2021-03-12, joined: CZR, left: VNT, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210312-1336360/1336360_march2021-5146-shuf-pr.pdf" }
+  - { date: 2021-03-22, announced: 2021-03-12, joined: GNRC, left: XRX, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210312-1336360/1336360_march2021-5146-shuf-pr.pdf" }
+  - { date: 2021-03-22, announced: 2021-03-12, joined: PENN, left: SLG, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210312-1336360/1336360_march2021-5146-shuf-pr.pdf" }
+  - { date: 2021-03-22, announced: 2021-03-12, joined: NXPI, left: FLS, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210312-1336360/1336360_march2021-5146-shuf-pr.pdf" }
+  - { date: 2021-02-12, announced: 2021-02-08, joined: MPWR, left: FTI, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210208-1312961/1312961_technipfmc20210208.pdf" }
+  - { date: 2021-01-21, announced: 2021-01-15, joined: TRMB, left: CXO, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210115-1298164/1298164_6hilltop45trimbleyeti66.pdf" }
+  - { date: 2021-01-07, announced: 2020-12-30, joined: ENPH, left: TIF, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20201230-1289571/1289571_6enphase4brooks5elf5capri4.pdf" }
+  - { date: 2020-12-21, announced: 2020-11-16, joined: TSLA, left: AIV, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20201211-1277389/1277389_tes15aircaivspindnkn4.pdf" }
+  - { date: 2020-10-12, announced: 2020-10-05, left: NBL, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20201005-1233159/1233159_ftvspin5nbl.pdf" }
+  - { date: 2020-10-09, announced: 2020-10-05, joined: VNT, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20201005-1233159/1233159_ftvspin5nbl.pdf" }
+  - { date: 2020-10-07, announced: 2020-10-01, joined: POOL, left: ETFC, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20201001-1231161/1231161_dlph400etfc500.pdf" }
+  - { date: 2020-09-21, announced: 2020-09-04, joined: CTLT, left: KSS, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20200904-1214656/1214656_finalmigraseptetsyctltter30.pdf" }
+  - { date: 2020-09-21, announced: 2020-09-04, joined: TER, left: COTY, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20200904-1214656/1214656_finalmigraseptetsyctltter30.pdf" }
+  - { date: 2020-09-21, announced: 2020-09-04, joined: ETSY, left: HRB, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20200904-1214656/1214656_finalmigraseptetsyctltter30.pdf" }
+  - { date: 2020-06-22, announced: 2020-06-12, joined: TYL, left: JWN, why: size, source: "https://press.spglobal.com/2020-06-12-S-P-Dow-Jones-Indices-Announces-Tyler-Technologies-Bio-Rad-Laboratories-and-Teledyne-Technologies-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2020-06-22, announced: 2020-06-12, joined: TDY, left: HOG, why: size, source: "https://press.spglobal.com/2020-06-12-S-P-Dow-Jones-Indices-Announces-Tyler-Technologies-Bio-Rad-Laboratories-and-Teledyne-Technologies-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2020-06-22, announced: 2020-06-12, joined: BIO, left: ADS, why: size, source: "https://press.spglobal.com/2020-06-12-S-P-Dow-Jones-Indices-Announces-Tyler-Technologies-Bio-Rad-Laboratories-and-Teledyne-Technologies-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2020-05-22, announced: 2020-05-18, joined: WST, left: HP, why: size, source: "https://press.spglobal.com/2020-05-18-West-Pharmaceutical-Services-Set-to-Join-S-P-500-Physicians-Realty-Trust-to-Join-S-P-MidCap-400-Helmerich-Payne-to-Join-S-P-SmallCap-600" }
+  - { date: 2020-05-12, announced: 2020-05-06, joined: DXCM, left: AGN.2020, why: bought, source: "https://press.spglobal.com/2020-05-06-DexCom-Dominos-Pizza-Set-to-Join-S-P-500-Salesforce-com-to-Join-S-P-100-STORE-Capital-to-Join-S-P-MidCap-400-Capri-Holdings-to-Join-S-P-SmallCap-600" }
+  - { date: 2020-05-12, announced: 2020-05-06, joined: DPZ, left: CPRI, why: size, source: "https://press.spglobal.com/2020-05-06-DexCom-Dominos-Pizza-Set-to-Join-S-P-500-Salesforce-com-to-Join-S-P-100-STORE-Capital-to-Join-S-P-MidCap-400-Capri-Holdings-to-Join-S-P-SmallCap-600" }
+  - { date: 2020-04-06, announced: 2020-03-31, left: RTN, why: bought, source: "https://press.spglobal.com/2020-03-31-Otis-Worldwide-and-Carrier-Global-Set-to-Join-S-P-500-American-Tower-to-Join-S-P-100-and-Macys-to-Join-S-P-SmallCap-600" }
+  - { date: 2020-04-06, announced: 2020-03-31, left: M, why: size, source: "https://press.spglobal.com/2020-03-31-Otis-Worldwide-and-Carrier-Global-Set-to-Join-S-P-500-American-Tower-to-Join-S-P-100-and-Macys-to-Join-S-P-SmallCap-600" }
+  - { date: 2020-04-03, announced: 2020-03-31, joined: OTIS, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2020-03-31-Otis-Worldwide-and-Carrier-Global-Set-to-Join-S-P-500-American-Tower-to-Join-S-P-100-and-Macys-to-Join-S-P-SmallCap-600" }
+  - { date: 2020-04-03, announced: 2020-03-31, joined: CARR, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2020-03-31-Otis-Worldwide-and-Carrier-Global-Set-to-Join-S-P-500-American-Tower-to-Join-S-P-100-and-Macys-to-Join-S-P-SmallCap-600" }
+  - { date: 2020-03-03, announced: 2020-02-27, joined: IR, left: XEC, why: bought, source: "https://press.spglobal.com/2020-02-27-Gardner-Denver-Holdings-Set-to-Join-S-P-500-Cimarex-Energy-to-Join-S-P-MidCap-400" }
+  - { date: 2020-01-28, announced: 2020-01-22, joined: PAYC, left: WCG, why: bought, source: "https://press.spglobal.com/2020-01-22-Paycom-Software-Set-to-Join-S-P-500" }
+  - { date: 2019-12-23, announced: 2019-12-13, joined: STE, left: MAC, why: size, source: "https://press.spglobal.com/2019-12-13-Live-Nation-Entertainment-Zebra-Technologies-STERIS-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2019-12-23, announced: 2019-12-13, joined: ZBRA, left: TRIP, why: size, source: "https://press.spglobal.com/2019-12-13-Live-Nation-Entertainment-Zebra-Technologies-STERIS-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2019-12-23, announced: 2019-12-13, joined: LYV, left: AMG, why: size, source: "https://press.spglobal.com/2019-12-13-Live-Nation-Entertainment-Zebra-Technologies-STERIS-Set-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600" }
+  - { date: 2019-12-09, announced: 2019-12-02, joined: ODFL, left: STI, why: bought, source: "https://press.spglobal.com/2019-12-02-Old-Dominion-Freight-Line-Set-to-Join-S-P-500-Cabot-Microelectronics-to-Join-S-P-MidCap-400-Ready-Capital-and-Industrial-Logistics-Properties-Trust-to-Join-S-P-SmallCap-600" }
+  - { date: 2019-12-05, announced: 2019-11-27, joined: WRB, left: VIAB, why: bought, source: "https://press.spglobal.com/2019-11-27-W-R-Berkley-Set-to-Join-S-P-500-RLI-to-Join-S-P-MidCap-400-The-St-Joe-Company-to-Join-S-P-SmallCap-600" }
+  - { date: 2019-11-21, announced: 2019-11-19, joined: NOW, left: CELG, why: bought, source: "https://press.spglobal.com/2019-11-19-Thermo-Fisher-Scientific-Set-to-Join-S-P-100-ServiceNow-to-Join-S-P-500" }
+  - { date: 2019-10-03, announced: 2019-09-26, joined: LVS, left: NKTR, why: size, source: "https://press.spglobal.com/2019-09-26-Las-Vegas-Sands-Set-to-Join-S-P-500-Nektar-Therapeutics-to-Join-S-P-MidCap-400-The-Pennant-Group-to-Join-S-P-SmallCap-600" }
+  - { date: 2019-09-26, announced: 2019-09-20, joined: NVR, left: JEF, why: size, source: "https://press.spglobal.com/2019-09-20-NVR-Set-to-Join-S-P-500-Jefferies-Financial-Group-II-VI-to-Join-S-P-MidCap-400-Callon-Petroleum-PriceSmart-to-Join-S-P-SmallCap-600" }
+  - { date: 2019-09-23, announced: 2019-09-17, joined: CDW, left: TSS, why: bought, source: "https://press.spglobal.com/2019-09-17-CDW-Set-to-Join-S-P-500" }
+  - { date: 2019-08-09, announced: 2019-08-01, joined: IEX, left: FL, why: size, source: "https://press.spglobal.com/2019-08-01-Leidos-Holdings-IDEX-Set-to-Join-S-P-500-Grubhub-Foot-Locker-to-Join-S-P-MidCap-400-National-Beverage-to-Join-S-P-SmallCap-600" }
+  - { date: 2019-08-09, announced: 2019-08-01, joined: LDOS, left: APC, why: bought, source: "https://press.spglobal.com/2019-08-01-Leidos-Holdings-IDEX-Set-to-Join-S-P-500-Grubhub-Foot-Locker-to-Join-S-P-MidCap-400-National-Beverage-to-Join-S-P-SmallCap-600" }
+  - { date: 2019-07-15, announced: 2019-07-09, joined: TMUS, left: RHT, why: bought, source: "https://press.spglobal.com/2019-07-09-T-Mobile-US-Set-to-Join-S-P-500" }
+  - { date: 2019-07-01, announced: 2019-06-24, joined: MKTX, left: LLL, why: bought, source: "https://press.spglobal.com/2019-06-24-MarketAxess-Holdings-Set-to-Join-S-P-500-Axon-Enterprise-to-Join-S-P-MidCap-400-Others-to-Join-S-P-SmallCap-600" }
+  - { date: 2019-06-07, announced: 2019-06-03, joined: AMCR, joined_then: BMS, left: MAT, why: size, source: "https://press.spglobal.com/2019-06-03-Bemis-Set-to-Join-S-P-500-Mattel-to-Join-S-P-MidCap-400" }
+  - { date: 2019-06-03, announced: 2019-05-28, joined: CTVA, left: FLR, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/936758_correcteddwdpspin5blmn6.pdf" }
+  - { date: 2019-04-02, announced: 2019-03-26, joined: DOW, left: BHF, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/898958_1dowspin100trex400.pdf" }
+  - { date: 2019-03-20, announced: 2019-03-14, left: TFCFA, why: bought, source: "https://press.spglobal.com/2019-03-14-Fox-Set-to-Join-S-P-500-Adobe-to-Join-S-P-100" }
+  - { date: 2019-03-20, announced: 2019-03-14, left: TFCF, why: bought, source: "https://press.spglobal.com/2019-03-14-Fox-Set-to-Join-S-P-500-Adobe-to-Join-S-P-100" }
+  - { date: 2019-03-19, announced: 2019-03-14, joined: FOXA, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2019-03-14-Fox-Set-to-Join-S-P-500-Adobe-to-Join-S-P-100" }
+  - { date: 2019-03-19, announced: 2019-03-14, joined: FOX, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2019-03-14-Fox-Set-to-Join-S-P-500-Adobe-to-Join-S-P-100" }
+  - { date: 2019-02-27, announced: 2019-02-21, joined: WAB, left: GT, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/878161_ge5wabtec4goodyear.pdf" }
+  - { date: 2019-02-15, announced: 2019-02-08, joined: ATO, left: NFX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/870958_newfieldencana5.pdf" }
+  - { date: 2019-01-18, announced: 2019-01-15, joined: TFX, left: PCG, why: failed, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/856358_pcg456.pdf" }
+  - { date: 2019-01-02, announced: 2018-12-27, joined: FRC, left: SCG, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/845559_firstrepscan5.pdf" }
+  - { date: 2018-12-24, announced: 2018-12-19, joined: CE, left: ESRX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/839558_celscript5.pdf" }
+  - { date: 2018-12-03, announced: 2018-11-26, joined: FANG, left: SRCL, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/822558_5lambrockdiamondpebblecvs46.pdf" }
+  - { date: 2018-12-03, announced: 2018-11-26, joined: LW, left: COL, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/822558_5lambrockdiamondpebblecvs46.pdf" }
+  - { date: 2018-12-03, announced: 2018-11-26, joined: MXIM, left: AET, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/822558_5lambrockdiamondpebblecvs46.pdf" }
+  - { date: 2018-11-13, announced: 2018-11-07, joined: JKHY, left: EQT, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/813582_eqtspinb46superiorflotek.pdf" }
+  - { date: 2018-11-06, announced: 2018-10-30, joined: KEYS, left: CA, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/808381_acammilgndkeys-5426.pdf" }
+  - { date: 2018-11-06, joined: LIN, why: successor, added_as: successor, source: "https://www.linde.com/news-and-media/2018/business-combination-between-praxair-and-linde-ag-successfully-completed" }
+  - { date: 2018-10-31, left: PX, why: bought, source: "https://www.linde.com/news-and-media/2018/business-combination-between-praxair-and-linde-ag-successfully-completed" }
+  - { date: 2018-10-11, announced: 2018-10-04, joined: FTNT, left: EVHC, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20181004-794361/794361_pennchefftntasgnvbtx546vv.pdf" }
+  - { date: 2018-10-01, announced: 2018-09-25, joined: ROL, left: ANDV, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20180925-786958/786958_rollininvandamotion.pdf" }
+  - { date: 2018-09-17, announced: 2018-09-11, joined: WCG, left: XL, why: bought, source: "https://press.spglobal.com/2018-09-11-WellCare-Health-Plans-Set-to-Join-S-P-500-HealthEquity-to-Join-S-P-MidCap-400-Laredo-Petroleum-to-Join-S-P-SmallCap-600" }
+  - { date: 2018-08-28, announced: 2018-08-23, joined: ANET, left: GGP, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20180823-764552/764552_ichor5arista6micro.pdf" }
+  - { date: 2018-07-02, announced: 2018-06-25, joined: CPRT, left: DPS, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/731759_june25drpepperclarifications.pdf" }
+  - { date: 2018-06-20, announced: 2018-06-15, joined: CPAY, joined_then: FLT, left: TWX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/727360_time1fleet5nvid14.pdf" }
+  - { date: 2018-06-18, announced: 2018-06-08, joined: BR, left: RRC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/722756_1hollybroadshuf252426finl.pdf" }
+  - { date: 2018-06-18, announced: 2018-06-08, joined: HFC, left: AYI, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/722756_1hollybroadshuf252426finl.pdf" }
+  - { date: 2018-06-07, announced: 2018-06-04, joined: TWTR, left: MON, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/719152_nflx1twtr5rgnx6.pdf" }
+  - { date: 2018-06-05, announced: 2018-05-31, joined: EVRG, left: NAVI, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/717364_renav4inte6ambgreat.pdf" }
+  - { date: 2018-05-31, announced: 2018-05-25, joined: ABMD, left: WYN, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/714752_spinwyndxccmicro54.pdf" }
+  - { date: 2018-04-04, announced: 2018-03-28, joined: MSCI, left: CSRA, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/684554_mscs6genlum4energ5.pdf" }
+  - { date: 2018-03-19, announced: 2018-03-09, joined: NKTR, left: CHK, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/675150_idesshuf18nktr.pdf" }
+  - { date: 2018-03-19, announced: 2018-03-09, joined: SIVB, left: PDCO, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/675150_idesshuf18nktr.pdf" }
+  - { date: 2018-03-19, announced: 2018-03-09, joined: TTWO, left: SIG, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/675150_idesshuf18nktr.pdf" }
+  - { date: 2018-03-07, announced: 2018-03-02, joined: IPGP, left: SNI, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/671577_ipgalenymtgnl5466.pdf" }
+  - { date: 2018-01-03, announced: 2017-12-28, joined: HII, left: BCR, why: bought, source: "https://press.spglobal.com/2017-12-28-Huntington-Ingalls-Industries-Set-to-Join-S-P-500-Scientific-Games-to-Join-S-P-MidCap-400-and-Ultra-Clean-Holdings-to-Join-S-P-SmallCap-600" }
+  - { date: 2017-10-13, announced: 2017-10-04, joined: NCLH, left: LVLT, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/593950_cruise5century6pacific.pdf" }
+  - { date: 2017-09-18, announced: 2017-09-08, joined: CDNS, left: SPLS, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/580952_spls5cadencewoofbrinkwebrebal64.pdf" }
+  - { date: 2017-09-01, announced: 2017-08-24, joined: SBAC, left: DD.2017, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/572951_500dowdupont1chartsbacwfm.pdf" }
+  - { date: 2017-08-29, announced: 2017-08-24, joined: IQV, joined_then: Q, left: WFM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/572951_500dowdupont1chartsbacwfm.pdf" }
+  - { date: 2017-08-08, announced: 2017-07-31, left: AN, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/560953_spinmetnoganfcn546.pdf" }
+  - { date: 2017-08-07, announced: 2017-07-31, joined: BHF, why: spin_off, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/560953_spinmetnoganfcn546.pdf" }
+  - { date: 2017-07-26, announced: 2017-07-19, joined: MGM, left: RAI, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/555951_reynoldsamerican54shuffle.pdf" }
+  - { date: 2017-07-26, announced: 2017-07-19, joined: RMD, left: MNK, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/555951_reynoldsamerican54shuffle.pdf" }
+  - { date: 2017-07-26, announced: 2017-07-19, joined: PKG, left: MUR, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/555951_reynoldsamerican54shuffle.pdf" }
+  - { date: 2017-07-26, announced: 2017-07-19, joined: AOS, left: BBBY, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/555951_reynoldsamerican54shuffle.pdf" }
+  - { date: 2017-07-26, announced: 2017-07-19, joined: DRE, left: RIG, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/555951_reynoldsamerican54shuffle.pdf" }
+  - { date: 2017-06-19, announced: 2017-06-09, joined: HLT, left: YHOO, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/538160_yhoohlt5anssalgnrydertera.pdf" }
+  - { date: 2017-06-19, announced: 2017-06-09, joined: ALGN, left: TDC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/538160_yhoohlt5anssalgnrydertera.pdf" }
+  - { date: 2017-06-19, announced: 2017-06-09, joined: ANSS, left: R, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/538160_yhoohlt5anssalgnrydertera.pdf" }
+  - { date: 2017-06-19, announced: 2017-06-12, joined: EG, joined_then: RE, left: MJN, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/539353_everpinneast546.pdf" }
+  - { date: 2017-06-02, announced: 2017-05-24, joined: INFO, left: TGNA, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/530961_info5tgnacars4jcptime6.pdf" }
+  - { date: 2017-04-05, announced: 2017-03-29, joined: IT, left: DNB, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/505361_mentit5cebhskadnb46.pdf" }
+  - { date: 2017-04-04, announced: 2017-03-28, joined: DXC, left: SWN, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/504361_cscswn54.pdf" }
+  - { date: 2017-03-20, announced: 2017-03-10, joined: AMD, left: URBN, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/496757_mktcapupiposhuffspri17.pdf" }
+  - { date: 2017-03-20, announced: 2017-03-10, joined: RJF, left: FTR, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/496757_mktcapupiposhuffspri17.pdf" }
+  - { date: 2017-03-20, announced: 2017-03-10, joined: ARE, left: FSLR, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/496757_mktcapupiposhuffspri17.pdf" }
+  - { date: 2017-03-16, announced: 2017-03-13, joined: SNPS, left: HAR, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/497559_snpsgeocokeofix5466.pdf" }
+  - { date: 2017-03-13, announced: 2017-03-06, joined: DISH, left: LLTC, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/493956_lineardish5.pdf" }
+  - { date: 2017-03-02, announced: 2017-02-23, joined: REG, left: ENDP, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/489183_5specincycboebatsclareqydds4.pdf" }
+  - { date: 2017-03-01, announced: 2017-02-23, joined: CBOE, left: PBI, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/489183_5specincycboebatsclareqydds4.pdf" }
+  - { date: 2017-02-28, announced: 2017-02-23, joined: INCY, left: SE, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/489183_5specincycboebatsclareqydds4.pdf" }
+  - { date: 2017-01-05, announced: 2017-01-03, joined: IDXX, left: STJ, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/465757_idxx5cc4shak6.pdf" }
+  - { date: 2016-12-02, announced: 2016-11-29, joined: MAA, left: OI, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/444551_midamericaam5pzza4wing6.pdf" }
+  - { date: 2016-12-02, announced: 2016-11-29, joined: EVHC, left: LM, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/444551_midamericaam5pzza4wing6.pdf" }
+  - { date: 2016-10-03, announced: 2016-09-27, joined: COTY, left: DO, why: size, source: "https://press.spglobal.com/2016-09-27-Coty-Set-to-Join-the-S-P-500-Diamond-Offshore-Drilling-to-Join-S-P-MidCap-400-Tile-Shop-to-Join-S-P-SmallCap-600" }
+  - { date: 2016-09-23, announced: 2016-09-20, joined: COO, left: HOT, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/406345_hot5coopernorththermonuvafox.pdf" }
+  - { date: 2016-09-08, announced: 2016-08-31, joined: CHTR, left: EMC, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/396552_emc15.pdf" }
+  - { date: 2016-09-06, announced: 2016-08-25, joined: MTD, left: JCI.2016, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/393354_mtdmpwrwcicnls5466.pdf" }
+  - { date: 2016-07-06, announced: 2016-06-23, left: CPGX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/365754_tecocolumbiaspindhr.pdf" }
+  - { date: 2016-07-05, announced: 2016-06-23, joined: FTV, why: spin_off, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/365754_tecocolumbiaspindhr.pdf" }
+  - { date: 2016-07-01, announced: 2016-06-23, joined: ALB, left: TE, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/365754_tecocolumbiaspindhr.pdf" }
+  - { date: 2016-07-01, announced: 2016-06-29, joined: LNT, left: GAS.2016, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/369149_1lntswxsstk546.pdf" }
+  - { date: 2016-06-24, announced: 2016-06-21, joined: FBIN, joined_then: FBHS, left: CVC, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/364753_cablehorse45mi.pdf" }
+  - { date: 2016-06-03, announced: 2016-05-27, joined: TDG, left: BXLT, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/352950_tdgheletisibrcdmdc54466.pdf" }
+  - { date: 2016-05-31, announced: 2016-05-24, joined: AJG, left: CCE, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/351348_cceajgedraxl546.pdf" }
+  - { date: 2016-05-23, announced: 2016-05-18, joined: LKQ, left: ARG, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/348544_lkqairgas465.pdf" }
+  - { date: 2016-05-18, announced: 2016-05-13, joined: DLR, left: TWC, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/346753_ntdigitalcable5.pdf" }
+  - { date: 2016-05-13, announced: 2016-05-10, joined: ALK, left: SNDK.2016, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/345162_alaskatotexascavs.pdf" }
+  - { date: 2016-05-03, announced: 2016-04-26, joined: AYI, left: ADT, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/337754_ayivsatlablopb5466.pdf" }
+  - { date: 2016-04-25, announced: 2016-04-19, joined: GPN, left: GME, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/333750_globalpaykrispygame54622.pdf" }
+  - { date: 2016-04-18, announced: 2016-04-07, joined: ULTA, left: THC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/329544_ulta5tenet24jah.pdf" }
+  - { date: 2016-04-08, joined: UA, joined_then: UA-C, why: share_class, added_as: share_class, source: "https://www.sec.gov/Archives/edgar/data/0001336917/000133691717000017/ua-20161231x10k.htm" }
+  - { date: 2016-04-04, announced: 2016-03-28, joined: FL, left: CAM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/323362_footcam5dctindustrial4.pdf" }
+  - { date: 2016-03-30, announced: 2016-03-24, joined: HOLX, left: POM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/323162_healthnetfirsten524pom425holxmigr46.pdf" }
+  - { date: 2016-03-30, announced: 2016-03-24, joined: CNC, left: ESV, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/323162_healthnetfirsten524pom425holxmigr46.pdf" }
+  - { date: 2016-03-07, announced: 2016-03-03, joined: UDR, left: GMCR, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/313547_gmcrudrhr546prlb.pdf" }
+  - { date: 2016-03-04, announced: 2016-03-01, joined: AWK, left: CNX, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/312347_524slhcnxawk.pdf" }
+  - { date: 2016-02-22, announced: 2016-02-16, joined: CXO, left: PCL, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/305547_conch5plum.pdf" }
+  - { date: 2016-02-01, announced: 2016-01-26, joined: CFG, left: PCP, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/295550_precisioncfg5mdaszltq66peprmaxsoo.pdf" }
+  - { date: 2016-02-01, announced: 2016-01-22, joined: FRT, left: BRCM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/293975_soofrtbrcmcwcray5poolabg462ann.pdf" }
+  - { date: 2016-01-19, announced: 2016-01-13, joined: EXR, left: CB.2016, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/290355_chubbaceextraspacement5546epr.pdf" }
+  - { date: 2016-01-05, announced: 2015-12-28, joined: WLTW, left: FOSL, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/282746_williswatglobaladept4256domfloat.pdf" }
+  - { date: 2015-12-29, announced: 2015-12-22, joined: CHD, left: ALTR, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/280955_5churchsyngreen64.pdf" }
+  - { date: 2015-12-14, left: CMCSK, why: share_class, source: "https://www.sec.gov/Archives/edgar/data/1166691/000095010315009516/dp61838_8k.htm" }
+  - { date: 2015-12-01, announced: 2015-11-23, left: CSC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/265783_csracscspinzeropsem645.pdf" }
+  - { date: 2015-11-30, announced: 2015-11-23, joined: CSRA, why: spin_off, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/265783_csracscspinzeropsem645.pdf" }
+  - { date: 2015-11-19, announced: 2015-11-12, joined: ILMN, left: SIAL, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/261545_illumin5sigma.pdf" }
+  - { date: 2015-11-18, announced: 2015-11-09, joined: SYF, left: GNW, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/259953_split0ffsyf5ge4rovi4virginia.pdf" }
+  - { date: 2015-11-11, announced: 2015-11-02, left: FCPT, why: size, source: "https://press.spglobal.com/2015-11-02-Four-Corners-Property-Trust-Set-to-Join-the-S-P-SmallCap-600" }
+  - { date: 2015-11-10, announced: 2015-11-02, joined: FCPT, why: spin_off, added_as: spin_off, source: "https://press.spglobal.com/2015-11-02-Four-Corners-Property-Trust-Set-to-Join-the-S-P-SmallCap-600" }
+  - { date: 2015-11-03, announced: 2015-10-27, left: HCBK, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/253375_bbz2hpspinzerohudsonexterranspin6451.pdf" }
+  - { date: 2015-11-02, announced: 2015-10-27, joined: HPE, why: spin_off, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/253375_bbz2hpspinzerohudsonexterranspin6451.pdf" }
+  - { date: 2015-10-08, announced: 2015-09-30, joined: VRSK, left: JOY, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/242147_4thorverisk5.pdf" }
+  - { date: 2015-09-21, announced: 2015-08-10, joined: CMCSK, why: share_class, added_as: share_class, source: "https://press.spglobal.com/2015-08-10-S-P-U-S-Indices-Methodology-Update-and-Constituent-Additions" }
+  - { date: 2015-09-21, announced: 2015-08-10, joined: TFCF, joined_then: FOX, why: share_class, added_as: share_class, source: "https://press.spglobal.com/2015-08-10-S-P-U-S-Indices-Methodology-Update-and-Constituent-Additions" }
+  - { date: 2015-09-21, announced: 2015-08-10, joined: NWS, why: share_class, added_as: share_class, source: "https://press.spglobal.com/2015-08-10-S-P-U-S-Indices-Methodology-Update-and-Constituent-Additions" }
+  - { date: 2015-09-03, announced: 2015-08-27, joined: UAL, left: HSP, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/228146_airlinefreezing500.pdf" }
+  - { date: 2015-08-31, announced: 2015-08-27, joined: ATVI, left: PLL, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/228146_airlinefreezing500.pdf" }
+  - { date: 2015-07-29, announced: 2015-07-24, joined: SIG, left: DTV, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/212159_bookspinlitesusq64.pdf" }
+  - { date: 2015-07-20, announced: 2015-07-14, joined: PYPL, left: NE, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/206958_ebaypalswiftroserti654.pdf" }
+  - { date: 2015-07-09, announced: 2015-07-06, joined: AAP, left: FDO, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/204357_dollarjackcontact546.pdf" }
+  - { date: 2015-07-06, joined: KHC, left: KRFT, why: bought, added_as: successor, source: "https://news.kraftheinzcompany.com/press-releases-details/2015/The-Kraft-Heinz-Company-Announces-Successful-Completion-of-the-Merger-between-Kraft-Foods-Group-and-HJ-Heinz-Holding-Corporation/default.aspx" }
+  - { date: 2015-07-02, announced: 2015-06-24, joined: CPGX, left: ATI, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/197980_spingcimasaolghcddnienrsummer546.pdf" }
+  - { date: 2015-07-01, announced: 2015-06-26, joined: JBHT, left: TEG, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/200150_integrys5jbhtmohmyrg46.pdf" }
+  - { date: 2015-07-01, announced: 2015-06-19, joined: BXLT, left: QEP, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/196557_rockzep46.pdf" }
+  - { date: 2015-06-12, announced: 2015-06-09, joined: QRVO, left: LO, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/193151_qorvo5lowisdom4.pdf" }
+  - { date: 2015-04-07, announced: 2015-03-27, joined: O, left: WIN, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/161552_game4win500odeiecho6cjes.pdf" }
+  - { date: 2015-03-23, announced: 2015-03-16, joined: AAL, left: AGN.2015, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/155946_americanair1agn5.pdf" }
+  - { date: 2015-03-23, announced: 2015-03-13, joined: EQIX, left: DNR, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/155157_5100celgkmiactdnrnbravpeqixslghbi.pdf" }
+  - { date: 2015-03-23, announced: 2015-03-13, joined: SLG, left: NBR, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/155157_5100celgkmiactdnrnbravpeqixslghbi.pdf" }
+  - { date: 2015-03-23, announced: 2015-03-13, joined: HBI, left: AVP, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/155157_5100celgkmiactdnrnbravpeqixslghbi.pdf" }
+  - { date: 2015-03-18, announced: 2015-03-13, joined: HSIC, left: CFN, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/155157_5100celgkmiactdnrnbravpeqixslghbi.pdf" }
+  - { date: 2015-03-12, announced: 2015-03-09, joined: SWKS, left: PETM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/152351_petskyjet546.pdf" }
+  - { date: 2015-01-27, announced: 2015-01-21, joined: ENDP, left: COV, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/134545_endocovidienbrew546.pdf" }
+  - { date: 2015-01-27, announced: 2015-01-23, joined: HCA, left: SWY, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/135155_safeway1hca5.pdf" }
+  - { date: 2014-12-05, announced: 2014-12-01, joined: RCL, left: AMCR, left_then: BMS, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/123164_royalconcurtibco456.pdf" }
+  - { date: 2014-11-05, announced: 2014-10-29, joined: LVLT, left: JBL, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/118367_alevel3jbl54twtc.pdf" }
+  - { date: 2014-09-22, announced: 2014-09-12, joined: URI, left: GHC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/110952_fall4cgnx6wabc5uhs4btu5uri4ghc.pdf" }
+  - { date: 2014-09-22, announced: 2014-09-12, joined: UHS, left: BTU, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/110952_fall4cgnx6wabc5uhs4btu5uri4ghc.pdf" }
+  - { date: 2014-08-19, announced: 2014-08-14, joined: MNK, left: RDC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/106159_qcormallingulf546.pdf" }
+  - { date: 2014-08-07, announced: 2014-07-30, joined: DISCK, why: share_class, added_as: share_class, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/103766_multidiscovery1.pdf" }
+  - { date: 2014-07-02, announced: 2014-06-27, joined: MLM, left: X, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/98965_500martinxdepo.pdf" }
+  - { date: 2014-07-01, announced: 2014-06-24, joined: AMG, left: FRX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/98159_treesmanager3spintracker.pdf" }
+  - { date: 2014-06-23, announced: 2014-06-12, joined: XEC, left: IGT, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/96179_1gamexeclivearrisbrinkmasimo6menjoe.pdf" }
+  - { date: 2014-05-08, announced: 2014-05-05, joined: AVGO, left: LSI, why: bought, source: "https://press.spglobal.com/2014-05-05-Avago-Technologies-Set-to-Join-the-S-P-500" }
+  - { date: 2014-05-01, announced: 2014-04-24, joined: NAVI, left: SLM, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/88734_updatedspinsallie5beamunderpol6.pdf" }
+  - { date: 2014-05-01, announced: 2014-04-24, joined: UAA, joined_then: UA, left: BEAM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/88734_updatedspinsallie5beamunderpol6.pdf" }
+  - { date: 2014-04-03, announced: 2014-02-03, joined: GOOG, why: share_class, added_as: share_class, source: "https://press.spglobal.com/2014-02-03-Treatment-of-Google-Stock-Split-in-the-S-P-100-and-S-P-500" }
+  - { date: 2014-04-02, announced: 2014-03-26, joined: ESS, left: CLF, why: size, source: "https://press.spglobal.com/2014-03-26-Essex-Property-Set-to-Join-S-P-500-Cliff-Natural-Resources-FEI-to-Join-S-P-MidCap-400-Fabrinet-Albany-Molecular-Research-to-Join-S-P-SmallCap-600" }
+  - { date: 2014-03-24, announced: 2014-03-14, joined: GMCR, left: WPX, why: size, source: "https://press.spglobal.com/2014-03-14-Biogen-Idec-Set-to-Join-the-S-P-100-Keurig-Green-Mountain-to-Join-the-S-P-500-Changes-to-the-S-P-MidCap-400-and-the-S-P-SmallCap-600" }
+  - { date: 2014-01-24, announced: 2014-01-16, joined: TSCO, left: LIFE, why: bought, source: "https://press.spglobal.com/2014-01-16-Tractor-Supply-Set-to-Join-the-S-P-500-Align-Technology-to-Join-MidCap-400-Roadrunner-Transportation-and-Boise-Cascade-to-Join-S-P-SmallCap-600" }
+  - { date: 2013-12-23, announced: 2013-12-11, joined: META, joined_then: FB, left: TER, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/67155_fbshuf252426100.pdf" }
+  - { date: 2013-12-23, announced: 2013-12-11, joined: ADS, left: ANF, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/67155_fbshuf252426100.pdf" }
+  - { date: 2013-12-23, announced: 2013-12-11, joined: MHK, left: JDSU, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/67155_fbshuf252426100.pdf" }
+  - { date: 2013-12-10, announced: 2013-12-04, joined: GGP, left: MOLX, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/65942_genprop5molx.pdf" }
+  - { date: 2013-12-02, announced: 2013-11-22, joined: ALLE, left: JCP, why: size, added_as: spin_off, source: "https://press.spglobal.com/2013-11-22-Allegion-plc-Set-to-Join-the-S-P-500-J-C-Penney-to-Join-S-P-MidCap-400-Aeropostle-Anika-Therapeutics-to-Join-S-P-SmallCap-600" }
+  - { date: 2013-11-13, announced: 2013-11-08, joined: CPRI, joined_then: KORS, left: NYX, why: bought, source: "https://press.spglobal.com/2013-11-08-Previously-Announced-S-P-500-Addition-Michael-Kors-to-Join-Index-on-November-12" }
+  - { date: 2013-10-29, announced: 2013-10-21, joined: RIG, left: DELL.2013, why: bought, source: "http://www.prnewswire.com/news-releases/transocean-set-to-join-the-sp-500-228685521.html" }
+  - { date: 2013-09-23, announced: 2013-09-11, joined: VRTX, left: AMD, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/46135_aashufspinsept2013vrtxamesaiamd.pdf" }
+  - { date: 2013-09-23, announced: 2013-09-11, joined: AME, left: SAI, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/46135_aashufspinsept2013vrtxamesaiamd.pdf" }
+  - { date: 2013-09-11, announced: 2013-09-06, joined: DAL, left: BMC, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/43130_flybabyfly.pdf" }
+  - { date: 2013-07-09, announced: 2013-07-01, joined: NLSN, left: S.2013, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/12558_sprintniel.pdf" }
+  - { date: 2013-07-01, announced: 2013-06-20, joined: NWSA, left: APOL, why: size, added_as: spin_off, source: "http://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/12413_spinnewsrodt54.pdf" }
+  - { date: 2013-06-24, announced: 2013-06-14, joined: ZTS, left: FHN, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/12291_zoetissplitoff.pdf" }
+  - { date: 2013-06-07, announced: 2013-06-03, joined: GM, left: HNZ, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/12152_sp100heinzmotoraig.pdf" }
+  - { date: 2013-05-24, announced: 2013-05-16, joined: KSU, left: DF, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/11854_whitewavekansasdeanspin.pdf" }
+  - { date: 2013-05-09, announced: 2013-05-03, joined: MAC, left: CVH, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/11700_3dmaccor546.pdf" }
+  - { date: 2013-05-01, announced: 2013-04-24, joined: REGN, left: PCS, why: bought, source: "https://press.spglobal.com/2013-04-24-Regeneron-Set-to-Join-the-S-P-500-Eagle-Materials-CST-Brands-to-Join-the-S-P-MidCap-400-Francescas-Northern-Oil-Gas-to-Join-the-S-P-SmallCap-600" }
+  - { date: 2013-02-14, announced: 2013-02-07, joined: PVH, left: BIG, why: size, source: "https://press.spglobal.com/2013-02-07-PVH-Set-To-Join-S-P-500-Big-Lots-CommVault-Primerica-Set-to-Join-S-P-MidCap-400-Titan-International-to-Join-S-P-SmallCap-600" }
+  - { date: 2013-01-02, announced: 2012-12-20, joined: ABBV, left: FII, why: size, added_as: spin_off, source: "https://press.spglobal.com/2012-12-20-AbbVie-Set-to-Join-S-P-100-500-Federated-Investors-Set-to-Join-S-P-MidCap-400-ITT-Educational-Services-Procera-Networks-to-Join-S-P-SmallCap-600" }
+  - { date: 2012-12-24, announced: 2012-12-18, joined: APTV, joined_then: DLPH, left: TIE, why: bought, source: "https://press.spglobal.com/2012-12-18-Delphi-Automotive-Set-to-Join-S-P-500" }
+  - { date: 2012-12-12, announced: 2012-12-05, joined: GRMN, left: RRD, why: size, source: "https://press.spglobal.com/2012-12-05-Garmin-Set-to-Join-the-S-P-500-R-R-Donnelly-Sons-to-Join-S-P-MidCap-400" }
+  - { date: 2012-12-03, announced: 2012-11-26, joined: DG, left: CBE, why: bought, source: "https://press.spglobal.com/2012-11-26-Dollar-General-Set-to-Join-the-S-P-500" }
+  - { date: 2012-10-05, announced: 2012-10-01, joined: PETM, left: SUN, why: bought, source: "https://press.spglobal.com/2012-10-01-PetSmart-Set-to-Join-the-S-P-500-Cabelas-to-Join-the-S-P-MidCap-400-and-Acorda-Therapeutics-to-be-Added-to-the-S-P-SmallCap-600" }
+  - { date: 2012-10-02, announced: 2012-09-25, joined: KRFT, left: ANR, why: size, added_as: spin_off, source: "https://press.spglobal.com/2012-09-25-Kraft-Foods-Group-Set-to-Join-the-S-P-500-Alpha-Natural-Resources-InterDigital-Genesee-Wyoming-to-Join-the-S-P-MidCap-400-and-Korn-Ferry-to-Join-the-S-P-SmallCap-600" }
+  - { date: 2012-10-01, announced: 2012-09-24, joined: ADT, left: LXK, why: size, added_as: spin_off, source: "https://press.spglobal.com/2012-09-24-ADT-Pentair-Set-to-Join-the-S-P-500-Lexmark-DeVry-to-Join-the-S-P-MidCap-400-and-MarketAxess-to-Join-the-S-P-SmallCap-600" }
+  - { date: 2012-10-01, announced: 2012-09-24, joined: PNR, left: DV, why: size, source: "https://press.spglobal.com/2012-09-24-ADT-Pentair-Set-to-Join-the-S-P-500-Lexmark-DeVry-to-Join-the-S-P-MidCap-400-and-MarketAxess-to-Join-the-S-P-SmallCap-600" }
+  - { date: 2012-09-05, announced: 2012-08-29, joined: LYB, left: SHLD, why: size, source: "https://press.spglobal.com/2012-08-29-LyondellBasell-Industries-Set-to-Join-the-S-P-500" }
+  - { date: 2012-07-31, announced: 2012-07-26, joined: ESV, left: GR, why: bought, source: "https://press.spglobal.com/2012-07-26-Ensco-plc-Set-to-Join-the-S-P-500" }
+  - { date: 2012-07-02, announced: 2012-06-25, joined: STX, left: PGN, why: bought, source: "https://press.spglobal.com/2012-06-25-S-P-Indices-Announces-Change-to-U-S-Index" }
+  - { date: 2012-06-29, announced: 2012-06-21, joined: MNST, left: SLE, why: size, source: "https://press.spglobal.com/2012-06-21-S-P-Indices-Announces-Changes-to-U-S-Indices" }
+  - { date: 2012-06-05, announced: 2012-05-10, joined: LRCX, left: NVLS, why: bought, source: "https://press.spglobal.com/2012-05-10-S-P-Indices-Announces-Changes-to-U-S-Indices" }
+  - { date: 2012-05-25, announced: 2012-05-21, joined: ALXN, left: MMI, why: bought, source: "https://press.spglobal.com/2012-05-21-S-P-Indices-Announces-Change-to-U-S-Index" }
+  - { date: 2012-05-25, announced: 2012-05-17, joined: KMI, left: EP, why: bought, source: "https://press.spglobal.com/2012-05-17-S-P-Indices-Announces-Change-to-U-S-Index" }
+  - { date: 2012-05-01, announced: 2012-04-23, joined: PSX, left: SVU, why: size, added_as: spin_off, source: "https://press.spglobal.com/2012-04-23-S-P-Indices-Announces-Changes-to-U-S-Indices" }
+  - { date: 2012-04-04, announced: 2012-03-28, joined: FOSL, why: size, source: "https://press.spglobal.com/2012-03-28-S-P-Indices-Announces-Changes-to-U-S-Indices" }
+  - { date: 2012-04-02, announced: 2012-03-28, left: MHS, why: bought, source: "https://press.spglobal.com/2012-03-28-S-P-Indices-Announces-Changes-to-U-S-Indices" }
+  - { date: 2012-03-14, announced: 2012-03-07, joined: CCI, left: CEG.2012, why: bought, source: "https://press.spglobal.com/2012-03-07-S-P-Indices-Announces-Change-to-U-S-Index" }
+  - { date: 2012-01-03, announced: 2011-12-22, joined: WPX, left: CPWR, why: size, added_as: spin_off, source: "https://www.prnewswire.com/news-releases/sp-indices-announces-changes-to-us-indices-136108648.html" }
+  - { date: 2011-12-21, joined: TRIP, left: TLAB, why: size, added_as: spin_off, source: "http://www.standardandpoors.com/indices/articles/en/us/?articleType=PDF&assetID=1245325881852" }
+  - { date: 2011-12-19, joined: BWA, left: AKS, why: size, source: "http://www.standardandpoors.com/indices/articles/en/us/?articleType=PDF&assetID=1245325539523" }
+  - { date: 2011-12-19, joined: DLTR, left: MWW, why: size, source: "https://www.aol.com/2011-12-13-these-companies-will-make-big-moves-this-friday.html" }
+  - { date: 2011-12-19, joined: PRGO, left: WFR, why: size, source: "https://www.aol.com/2011-12-13-these-companies-will-make-big-moves-this-friday.html" }
+  - { date: 2011-12-13, announced: 2011-12-09, joined: GAS.2016, joined_then: AGL, left: GAS.2011, why: bought, source: "https://www.sec.gov/Archives/edgar/data/0001004155/000100415511000275/exhibit_99-1.htm" }
+  - { date: 2011-11-23, joined: CBE, left: JNS, why: size, source: "http://www.standardandpoors.com/indices/articles/en/us/?articleType=PDF&assetID=1245324449943" }
+  - { date: 2011-11-01, announced: 2011-10-25, joined: XYL, left: ITT, why: size, added_as: spin_off, source: "https://www.sec.gov/Archives/edgar/data/1524472/000095012311088754/y91930a5exv99w1.htm" }
+  - { date: 2011-10-17, announced: 2011-10-12, joined: TEL, why: size, source: "https://www.forbes.com/2011/10/12/te-connectivity-to-replace-cephalon-in-sp-500-marketnewsvideo.html" }
+  - { date: 2011-10-14, announced: 2011-10-12, left: CEPH, why: bought, source: "https://www.forbes.com/2011/10/12/te-connectivity-to-replace-cephalon-in-sp-500-marketnewsvideo.html" }
+  - { date: 2011-09-26, announced: 2011-09-22, joined: MOS, left: NSM, why: bought, source: "https://www.streetinsider.com/news_quotes.php?id=6803706" }
+  - { date: 2011-07-06, announced: 2011-06-27, joined: ACN, left: MI, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-124619098.html" }
+  - { date: 2011-07-01, joined: MPC, left: RSH, why: size, added_as: spin_off, source: "http://www.standardandpoors.com/indices/articles/en/us/?articleType=PDF&assetID=1245307628841" }
+  - { date: 2011-06-02, announced: 2011-05-24, joined: ANR, left: MEE, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-122534888.html" }
+  - { date: 2011-04-28, joined: CMG, left: NOVL, why: bought, source: "http://www.standardandpoors.com/indices/articles/en/us/?assetID=1245303080455" }
+  - { date: 2011-04-04, announced: 2011-03-29, joined: BLK, left: GENZ, why: bought, source: "https://www.prnewswire.com/news-releases/standard--poors-announces-change-to-us-index-118873854.html" }
+  - { date: 2011-04-01, announced: 2011-03-25, joined: EW, left: Q.2011, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-118612874.html" }
+  - { date: 2011-03-01, announced: 2011-01-26, joined: COV, left: MFE, why: bought, source: "https://www.streetinsider.com/entities/Standard+Poor's/MFE" }
+  - { date: 2011-02-28, announced: 2011-02-16, joined: JOY, joined_then: JOYG, left: AYE, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-update-to-the-us-market-cap-guidelines-and-changes-to-us-indices-116353604.html" }
+  - { date: 2011-01-18, joined: NE, left: QLGC, why: size, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-113309334.html" }
+  - { date: 2011-01-04, announced: 2010-12-23, joined: MMI, left: MDP, why: size, added_as: spin_off, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-112342634.html" }
+  - { date: 2010-12-20, announced: 2010-12-09, joined: CVC, left: KG, why: bought, source: "https://www.prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-111631204.html" }
+  - { date: 2010-12-20, announced: 2010-12-09, joined: FFIV, left: NYT, why: size, source: "https://www.prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-111631204.html" }
+  - { date: 2010-12-20, joined: NFLX, left: ODP, why: size, source: "https://www.prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-111631204.html" }
+  - { date: 2010-12-20, announced: 2010-12-09, joined: NFX, left: EK, why: size, source: "https://www.prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-111631204.html" }
+  - { date: 2010-11-17, announced: 2010-11-10, joined: TT, joined_then: IR, left: PTV, why: bought, source: "https://s2.q4cdn.com/950394465/files/doc_news/archive/110b6849-734a-4ca7-9336-b0c72c48075a.pdf" }
+  - { date: 2010-08-27, announced: 2010-08-19, joined: JCI, joined_then: TYC, left: SII, why: bought, source: "https://www.manufacturing.net/home/news/13081430/tyco-will-join-s-p-500-allscripts-joining-s-p-400" }
+  - { date: 2010-07-15, announced: 2010-07-08, joined: CB, joined_then: ACE, left: MIL, why: bought, source: "https://insurancenewsnet.com/oarticle/Standard-Poors-Announces-Change-to-US-Index-a-205945" }
+  - { date: 2010-07-01, announced: 2010-06-23, joined: QEP, left: STR, why: size, added_as: spin_off, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-97018119.html" }
+  - { date: 2010-06-28, announced: 2010-06-22, joined: KMX, left: XTO, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-96926229.html" }
+  - { date: 2010-04-30, announced: 2010-03-19, joined: CERN, why: size, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-88505197.html" }
+  - { date: 2010-04-29, announced: 2010-03-19, left: BJS, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-88505197.html" }
+  - { date: 2010-03-15, joined: OKE, left: BDK, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-86278127.html" }
+  - { date: 2010-03-01, joined: DISCA, left: PBG, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-change-to-us-indices-84516277.html" }
+  - { date: 2010-03-01, announced: 2010-02-22, joined: HP, left: RX, why: bought, source: "https://marketscreener.com/quote/stock/IMS-HEALTH-INC-14310/news/IMS-HEALTH-USD-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13329415" }
+  - { date: 2010-02-16, joined: BRK-B, left: BNI, why: bought, source: "https://www.cnbc.com/2010/02/12/berkshire-hathaway-goes-into-sp-500-with-trading-surge-at-the-close.html" }
+  - { date: 2010-02-08, joined: URBN, left: ACS, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-change-to-us-indices-83072882.html" }
+  - { date: 2010-01-29, joined: NRG, left: JAVA, why: bought, source: "https://hartfordbusiness.com/article/nrg-to-replace-sun-micro-in-sp-500/" }
+  - { date: 2009-12-23, joined: ROP, left: ESV, why: abroad, source: "https://www.sec.gov/Archives/edgar/data/0000882835/000119312509256380/d424b5.htm" }
+  - { date: 2009-12-21, announced: 2009-12-13, joined: CLF, left: KBH, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-13, joined: MJN, left: MBI, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-13, joined: ROST, left: DYN, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-13, joined: SAI, left: CVG, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-13, joined: V, left: CIEN, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-11-06, announced: 2009-10-30, joined: BKNG, joined_then: PCLN, why: size, source: "https://marketscreener.com/quote/stock/SCHERING-PLOUGH-14376/news/SCHERING-PLOUGH-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13270692" }
+  - { date: 2009-11-04, announced: 2009-10-30, left: SGP, why: bought, source: "https://marketscreener.com/quote/stock/SCHERING-PLOUGH-14376/news/SCHERING-PLOUGH-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13270692" }
+  - { date: 2009-10-16, joined: FSLR, left: WYE, why: bought, source: "https://investor.firstsolar.com/news/news-details/2009/First-Solar-Added-to-the-SP-500-Index/default.aspx" }
+  - { date: 2009-09-09, announced: 2009-08-29, joined: ARG, left: CBE, why: abroad, source: "https://airgasspecialtyproducts.com/airgas-added-to-sp-500-index/" }
+  - { date: 2009-09-01, joined: CFN, left: MTW, why: size, added_as: spin_off, source: "https://www.traderplanet.com/?p=154009" }
+  - { date: 2009-08-19, announced: 2009-08-11, joined: FMC, left: CTX, why: bought, source: "https://www.agribusinessglobal.com/agrochemicals/fmc-corp-joins-sp-500-raises-soda-ash-prices/" }
+  - { date: 2009-07-27, joined: RHT, left: CIT, why: size, source: "https://www.internetnews.com/blog/red-hat-joins-the-sp-500" }
+  - { date: 2009-07-01, joined: PWR, left: TT, left_then: IR, why: abroad, source: "https://www.bloomberg.com/news/articles/2009-06-04/quanta-to-replace-ingersoll-rand-in-s-p-500-index" }
+  - { date: 2009-07-01, joined: WDC, left: EQ, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2009-06-30, announced: 2009-06-22, joined: PCS, why: size, source: "https://ticker.com/marketu/viewMarketUpdate/8209" }
+  - { date: 2009-06-26, announced: 2009-06-22, left: TEL, why: abroad, source: "https://www.sec.gov/Archives/edgar/data/0001385157/000110465909040038/a09-16937_18k12g3.htm" }
+  - { date: 2009-06-09, joined: DV, why: size, source: "https://www.roic.ai/quote/ATGE/transcripts/2009-year/4-quarter" }
+  - { date: 2009-06-05, joined: FTI, left: COV, why: abroad, source: "https://www.biospace.com/covidien-ltd-completes-change-in-place-of-incorporation" }
+  - { date: 2009-06-03, left: GM.2009, why: failed, source: "https://www.nbcchicago.com/news/business/crain-devry-to-replace-gm-in-sp-500/1853252/" }
+  - { date: 2009-04-02, joined: DNR, left: ROH, why: bought, source: "https://in.marketscreener.com/quote/stock/ROHM-AND-HAAS-COMPANY-14276/news/ROHM-HAAS-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13150436" }
+  - { date: 2009-03-30, joined: TWC, left: DDR, why: size, added_as: spin_off, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2009-03-27, joined: ORLY, left: NE, why: abroad, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2009-03-17, joined: ES, joined_then: NU, left: JCI, left_then: TYC, why: abroad, source: "https://www.sec.gov/Archives/edgar/data/0000072741/000007274109000140/nupressrelease.htm" }
+  - { date: 2009-03-04, announced: 2009-02-24, joined: HRL, left: ACAS, why: size, source: "https://www.rttnews.com/864171/mcgraw-hill-division-standard-poor-s-announces-changes-to-u-s-indices-update.aspx" }
+  - { date: 2009-03-04, announced: 2009-02-24, joined: VTR, left: JNY, why: size, source: "https://www.rttnews.com/864171/mcgraw-hill-division-standard-poor-s-announces-changes-to-u-s-indices-update.aspx" }
+  - { date: 2009-02-26, joined: DO, left: WFT, why: abroad, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2009-01-30, joined: WELL, joined_then: HCN, left: SOV, why: bought, source: "https://www.sec.gov/Archives/edgar/data/0000766704/000095015209000783/l35313ae424b5.htm" }
+  - { date: 2009-01-06, joined: IRM, left: UST, why: bought, source: "https://www.sec.gov/Archives/edgar/data/0001020569/000090873709000002/imis_8k.htm" }
+  - { date: 2009-01-02, joined: FLIR, left: NCC, why: bought, source: "https://plansponsor.com/financial-services-shifts-shakes-up-sp-500" }
+  - { date: 2009-01-02, announced: 2008-12-25, joined: OI, left: WB, why: bought, source: "https://plansponsor.com/financial-services-shifts-shakes-up-sp-500" }
+  - { date: 2009-01-02, joined: SCG, left: MER, why: bought, source: "https://plansponsor.com/financial-services-shifts-shakes-up-sp-500" }
+  - { date: 2008-12-23, joined: MFE, left: BRL, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-12-19, joined: EQT, left: RIG, why: abroad, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-12-05, joined: RSG, left: AW, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-12-02, joined: DNB, left: LIZ, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-11-24, joined: LIFE, left: ABI, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-11-19, joined: SRCL, left: BUD.2008, why: bought, source: "https://www.marketscreener.com/quote/stock/STERICYCLE-INC-10932/news/STERICYCLE-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13077862/" }
+  - { date: 2008-11-17, joined: CEPH, why: size, source: "https://www.biospace.com/cephalon-inc-added-to-s-and-p-500-today" }
+  - { date: 2008-11-14, joined: WYNN, left: ASH, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-11-14, joined: XRAY, left: HPC, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-11-13, joined: PBCT, why: size, source: "https://www.globalcustodian.com/?p=27788" }
+  - { date: 2008-11-13, left: GGP, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-11-11, left: UIS, why: size, source: "https://www.globalcustodian.com/?p=27788" }
+  - { date: 2008-11-06, joined: SJM, left: TEX, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-10-31, joined: WEC, left: MTG, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-10-22, joined: NDAQ, left: DDS, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-10-07, joined: DPS, left: WWY, why: bought, source: "https://www.bevnet.com/?p=27163" }
+  - { date: 2008-10-02, joined: FLS, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-09-30, joined: APH, left: WM.2008, why: failed, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-09-30, left: WEN, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-09-24, joined: PXD, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-09-23, left: SAF, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-09-22, announced: 2008-09-16, joined: LHX, joined_then: HRS, why: size, source: "https://www.wsj.com/articles/SB122153819736141943" }
+  - { date: 2008-09-17, announced: 2008-09-16, left: LEH, why: failed, source: "https://www.wsj.com/articles/SB122153819736141943" }
+  - { date: 2008-09-15, announced: 2008-09-10, joined: CRM, why: size, source: "https://www.informationweek.com/software-services/salesforce-com-to-replace-freddie-mac-on-s-amp-p-500" }
+  - { date: 2008-09-15, announced: 2008-09-10, joined: FAST, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
+  - { date: 2008-09-11, announced: 2008-09-10, left: FRE, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
+  - { date: 2008-09-11, announced: 2008-09-10, left: FNM, why: size, source: "https://www.barrons.com/articles/BL-TB-8680" }
+  - { date: 2008-08-27, joined: CF, left: EDS, why: bought, source: "https://www.cfindustries.com/globalassets/cf-industries/media/documents/reports/annual-reports/ar2008.pdf" }
+  - { date: 2008-08-21, joined: IVZ, left: IACI, why: size, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-07-31, joined: DVA, left: CCU, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-07-18, joined: MA, left: CB, left_then: ACE, why: abroad, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-07-01, announced: 2008-06-26, joined: AKS, left: CFC, why: bought, source: "https://www.reuters.com/article/sandp-aksteel/ak-steel-to-replace-countrywide-on-sp-500-index-idUSWNAS944120080626/" }
+  - { date: 2008-07-01, joined: SNI, left: SSP, why: size, added_as: spin_off, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-06-23, announced: 2008-06-12, joined: CTRA, joined_then: COG, left: BC, why: size, source: "https://www.bloomberg.com/news/articles/2008-06-12/massey-energy-cabot-oil-gas-to-join-s-p-500-index-s-p-says" }
+  - { date: 2008-06-23, announced: 2008-06-12, joined: MEE, left: OMX, why: size, source: "https://www.bloomberg.com/news/articles/2008-06-12/massey-energy-cabot-oil-gas-to-join-s-p-500-index-s-p-says" }
+  - { date: 2008-06-11, announced: 2008-06-04, joined: LO, left: ABK, why: size, added_as: spin_off, source: "https://jp.reuters.com/article/lorillard-to-replace-ambac-in-sp-500-index-idUSN03417711/" }
+  - { date: 2008-06-06, joined: SWN, left: TT.2008, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-06-02, joined: ISRG, left: BSC, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-03-31, joined: DOC, joined_then: HCP, left: CBH, why: bought, source: "https://cogtrader.blogspot.com/2008/03/stocks-to-keep-your-eye-on-03242008.html" }
+  - { date: 2008-03-31, joined: PM, left: CC.2008, why: size, added_as: spin_off, source: "https://cogtrader.blogspot.com/2008/03/stocks-to-keep-your-eye-on-03242008.html" }
+  - { date: 2008-01-29, joined: CAM, left: HET, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
+  - { date: 2008-01-02, joined: TSS, left: SNV, why: size, added_as: spin_off, source: "https://sec.gov/Archives/edgar/data/721683/000095014407009581/g10118e8vk.htm" }
+# The companies the app doesn't price.
+names:
+  ABI: Applera
+  ABK: Ambac Financial Group
+  ABMD: Abiomed
+  ACAS: American Capital
+  ACS: Affiliated Computer Services
+  ADS: Alliance Data Systems
+  ADT: The ADT Corporation
+  AES: AES Corporation
+  AET: Aetna
+  AGN.2015: Allergan Inc.
+  AGN.2020: Allergan
+  AIV: Aimco
+  AKS: AK Steel
+  ALTR: Altera
+  ALXN: Alexion Pharmaceuticals
+  AMTM: Amentum
+  AN: AutoNation
+  ANDV: Andeavor
+  ANR: Alpha Natural Resources
+  ANSS: Ansys
+  APC: Anadarko Petroleum
+  APOL: Apollo Group
+  ARG: Airgas
+  ASH: Ashland
+  ATVI: Activision Blizzard
+  AVB: AvalonBay Communities
+  AVP: Avon Products
+  AW: Allied Waste Industries
+  AXM: Axiom Solutions International
+  AYE: Allegheny Energy
+  AYI: Acuity Brands
+  BBBY: "Bed Bath & Beyond"
+  BC: Brunswick Corporation
+  BCR: CR Bard
+  BDK: "The Black & Decker Corporation"
+  BEAM: Beam Inc.
+  BHF: Brighthouse Financial
+  BIG: Big Lots
+  BJS: BJ Services
+  BMC: BMC Software
+  BNI: Burlington Northern Santa Fe
+  BRCM: Broadcom Corp.
+  BRL: Barr Pharmaceuticals
+  BSC: Bear Stearns
+  BTU: Peabody Energy
+  BUD.2008: Anheuser-Busch
+  BXLT: Baxalta
+  CA: CA Technologies
+  CAM: Cameron International
+  CB.2016: The Chubb Corporation
+  CBE: Cooper Industries
+  CBH: Commerce Bancorp
+  CC.2008: Circuit City
+  CCE: Coca-Cola Enterprises
+  CCU: Clear Channel Communications
+  CEG.2012: Constellation Energy Group
+  CELG: Celgene
+  CEPH: Cephalon
+  CERN: Cerner
+  CFC: Countrywide Financial
+  CFN: CareFusion
+  CHK: Chesapeake Energy
+  CIT: CIT Group
+  CMA: Comerica
+  CMCSK: Comcast (Class A Special)
+  CNX: CONSOL Energy
+  COL: Rockwell Collins
+  COTY: Coty
+  COV: Covidien
+  CPGX: Columbia Pipeline Group
+  CPRI: Capri Holdings
+  CPWR: Compuware
+  CSC: Computer Sciences
+  CSRA: CSRA
+  CTLT: Catalent
+  CTRA: Coterra Energy
+  CTX: Centex
+  CTXS: Citrix Systems
+  CVC: Cablevision Systems
+  CVG: Convergys
+  CVH: Coventry Health Care
+  CXO: Concho Resources
+  DAY: Dayforce
+  DD.2017: DuPont
+  DDR: Developers Diversified Realty
+  DDS: "Dillard's"
+  DELL.2013: Dell
+  DF: Dean Foods
+  DFS: Discover Financial
+  DISCA: "Discovery, Inc."
+  DISCK: "Discovery, Inc."
+  DISH: Dish Network
+  DNB: "Dun & Bradstreet"
+  DNR: Denbury Resources
+  DO: Diamond Offshore Drilling
+  DPS: Dr Pepper Snapple Group
+  DRE: Duke Realty
+  DTV: DIRECTV
+  DV: DeVry
+  DXC: DXC Technology
+  DYN: Dynegy
+  EA: Electronic Arts
+  EDS: Electronic Data Systems
+  EK: Eastman Kodak
+  EMC: EMC Corporation
+  ENDP: Endo International
+  EP: El Paso Corporation
+  EQ: Embarq
+  ESRX: Express Scripts
+  ESV: Ensco
+  ETFC: E-Trade
+  ETSY: Etsy
+  EVHC: Envision Healthcare
+  FBIN: Fortune Brands Innovations
+  FCPT: Four Corners Property Trust
+  FDO: Family Dollar Stores
+  FHN: First Horizon National
+  FII: Federated Investors
+  FL: Foot Locker
+  FLIR: FLIR Systems
+  FLR: Fluor Corporation
+  FLS: Flowserve
+  FNM: Fannie Mae
+  FOSL: Fossil Group
+  FRC: First Republic Bank
+  FRE: Freddie Mac
+  FRX: Forest Laboratories
+  FTI: TechnipFMC
+  FTR: Frontier Communications
+  GAS.2011: Nicor
+  GAS.2016: AGL Resources
+  GENZ: Genzyme
+  GGP: GGP Inc.
+  GHC: Graham Holdings
+  GM.2009: General Motors
+  GMCR: Keurig Green Mountain
+  GNW: Genworth Financial
+  GPS: Gap
+  GR: Goodrich
+  GT: "The Goodyear Tire & Rubber Company"
+  HAR: Harman International Industries
+  HBI: Hanesbrands
+  HCBK: Hudson City Bancorp
+  HES: Hess Corporation
+  HET: "Harrah's Entertainment"
+  HFC: HollyFrontier
+  HNZ: H. J. Heinz
+  HOG: Harley-Davidson
+  HOLX: Hologic
+  HOT: "Starwood Hotels & Resorts Worldwide"
+  HP: "Helmerich & Payne"
+  HPC: Hercules
+  HRB: "H&R Block"
+  HSP: Hospira
+  IACI: IAC/InterActiveCorp
+  IGT: International Game Technology
+  INFO: IHS Markit
+  IPG: Interpublic Group
+  IPGP: IPG Photonics
+  ITT: ITT Corporation
+  JAVA: Sun Microsystems
+  JCI.2016: Johnson Controls Inc.
+  JCP: J. C. Penney
+  JDSU: JDS Uniphase
+  JEF: Jefferies Financial Group
+  JNPR: Juniper Networks
+  JNS: Janus Capital Group
+  JNY: Jones Apparel Group
+  JOY: Joy Global
+  JWN: Nordstrom
+  K: Kellanova
+  KBH: KB Home
+  KG: King Pharmaceuticals
+  KRFT: Kraft Foods Group
+  KSS: "Kohl's"
+  KSU: Kansas City Southern
+  KVUE: Kenvue
+  LEG: "Leggett & Platt"
+  LEH: Lehman Brothers
+  LIFE: Life Technologies
+  LIZ: Liz Claiborne
+  LLL: L3 Technologies
+  LLTC: Linear Technology
+  LM: Legg Mason
+  LO: Lorillard
+  LSI: LSI Corporation
+  LUMN: Lumen Technologies
+  LVLT: Level 3 Communications
+  LXK: Lexmark International
+  M: "Macy's"
+  MAC: Macerich
+  MBC: MasterBrand
+  MBI: MBIA
+  MDP: Meredith Corporation
+  MEE: Massey Energy
+  MER: Merrill Lynch
+  MFE: McAfee
+  MHS: Medco Health Solutions
+  MI: "Marshall & Ilsley"
+  MIL: Millipore
+  MJN: Mead Johnson Nutrition
+  MKTX: MarketAxess
+  MMI: Motorola Mobility
+  MNK: Mallinckrodt
+  MOLX: Molex
+  MON: Monsanto
+  MRO: Marathon Oil
+  MTG: MGIC Investment
+  MTW: The Manitowoc Company
+  MUR: Murphy Oil
+  MWW: Monster Worldwide
+  MXIM: Maxim Integrated
+  NAVI: Navient
+  NBL: Noble Energy
+  NBR: Nabors Industries
+  NCC: National City Corporation
+  NE: Noble Corporation
+  NFX: Newfield Exploration
+  NKTR: Nektar Therapeutics
+  NLSN: Nielsen Holdings
+  NOVL: Novell
+  NSM: National Semiconductor
+  NVLS: Novellus Systems
+  NWL: Newell Brands
+  NYT: The New York Times Company
+  NYX: NYSE Euronext
+  ODP: Office Depot
+  OGN: "Organon & Co."
+  OI: Owens-Illinois
+  OMX: OfficeMax
+  PBCT: "People's United Financial"
+  PBG: Pepsi Bottling Group
+  PBI: Pitney Bowes
+  PCL: Plum Creek Timber
+  PCP: Precision Castparts
+  PCS: MetroPCS Communications
+  PDCO: Patterson Companies
+  PETM: PetSmart
+  PGN: Progress Energy
+  PLL: Pall Corporation
+  POM: Pepco Holdings
+  PTV: Pactiv
+  PX: Praxair
+  PXD: Pioneer Natural Resources
+  Q.2011: Qwest Communications
+  QEP: QEP Resources
+  QLGC: QLogic
+  QRVO: Qorvo
+  R: Ryder System
+  RAI: Reynolds American
+  RDC: Rowan Companies
+  RHT: Red Hat
+  ROH: Rohm and Haas
+  RRD: R. R. Donnelley
+  RSH: RadioShack
+  RTN: Raytheon Company
+  RX: IMS Health
+  S.2013: Sprint Nextel
+  SAF: Safeco
+  SAI: SAIC
+  SBNY: Signature Bank
+  SCG: SCANA
+  SE: Spectra Energy
+  SEDG: SolarEdge
+  SEE: Sealed Air
+  SGP: Schering-Plough
+  SHLD: Sears Holdings
+  SIAL: Sigma-Aldrich
+  SIG: Signet Jewelers
+  SII: Smith International
+  SIVB: SVB Financial Group
+  SLE: Sara Lee
+  SLG: SL Green Realty
+  SLM: SLM Corporation
+  SNDK.2016: SanDisk
+  SNI: Scripps Networks Interactive
+  SNV: Synovus Financial
+  SOLS: Solstice Advanced Materials
+  SOV: Sovereign Bancorp
+  SPLS: Staples
+  SRCL: Stericycle
+  SSP: The E. W. Scripps Company
+  STI: SunTrust Banks
+  STJ: St. Jude Medical
+  STR: Questar
+  SUN: Sunoco
+  SVU: Supervalu
+  SWN: Southwestern Energy
+  SWY: Safeway
+  TDC: Teradata
+  TE: TECO Energy
+  TECH: Bio-Techne
+  TEG: Integrys Energy Group
+  TEX: Terex
+  TFCF: Twenty-First Century Fox (Class B)
+  TFCFA: Twenty-First Century Fox (Class A)
+  TGNA: TEGNA
+  THC: Tenet Healthcare
+  TIE: Titanium Metals
+  TIF: "Tiffany & Co"
+  TLAB: Tellabs
+  TRIP: TripAdvisor
+  TSS: TSYS
+  TT.2008: Trane
+  TWC: Time Warner Cable
+  TWTR: Twitter
+  TWX: Time Warner
+  UA: Under Armour (Class C)
+  UAA: Under Armour (Class A)
+  UIS: Unisys
+  UNM: Unum
+  URBN: Urban Outfitters
+  UST: UST Inc.
+  VAR: Varian Medical Systems
+  VIAB: Viacom
+  VNO: Vornado Realty Trust
+  VNT: Vontier
+  WB: Wachovia
+  WBA: Walgreens Boots Alliance
+  WBD: Warner Bros. Discovery
+  WCG: WellCare
+  WEN: "Wendy's International"
+  WFM: Whole Foods Market
+  WFR: MEMC Electronic Materials
+  WFT: Weatherford International
+  WIN: Windstream Holdings
+  WLTW: Willis Towers Watson
+  WM.2008: Washington Mutual
+  WPX: WPX Energy
+  WU: Western Union
+  WWY: Wm. Wrigley Jr. Company
+  WYE: Wyeth
+  WYN: Wyndham Worldwide
+  X: United States Steel
+  XEC: Cimarex Energy
+  XL: XL Group
+  XLNX: Xilinx
+  XRX: Xerox
+  XTO: XTO Energy
+  YHOO: "Yahoo!"

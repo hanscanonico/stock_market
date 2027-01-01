@@ -57,6 +57,7 @@ en:
       holding_periods: "How often 1 to 20 years in the market ended in a loss, and the worst and best results."
       dogs_of_the_dow: "The ten Dow stocks with the highest dividend yield, each year since 2016."
       ipos: "Each new stock beside earlier IPOs at the same age, from its first close."
+      sp500_joins: "Every addition to the S&P 500 since 2008, beside the index and beside the members already in."
       monthly_plans: "Every period of 10, 20 and 30 years in the S&P 500 and the CAC 40."
       purchase_days: "What the same monthly amount became, by the day it was invested on."
       next_years: "What the S&P 500 and the CAC 40 did the year after."

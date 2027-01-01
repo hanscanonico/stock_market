@@ -24,8 +24,8 @@ other line must follow from the closes of the year before, which the app stores 
   in dollars at each day's rate. The S&P 500 is SPY, never `^GSPC`, which leaves dividends out.
 - **Rules work themselves out from the closes**: the S&P 500's ten best and ten worst members of the year before,
   the best and worst of the eleven sector funds, 60% SPY and 40% AGG, and the Dogs of the Dow as their own page
-  counts them (ADR 0050). The site doesn't know the index's members, so the file holds them at the end of 2026, from
-  a dated Wikipedia revision, with the changes of 2026 that rebuild those of 2025.
+  counts them (ADR 0050). The members come from `Sp500.members_at_end_of` (ADR 0065), which replaced the list this
+  file held until January 2027 and gives the same members, rankings and draws.
 - **Nothing is settled on part of a close.** The rules rank at the year's last session, and the year is called final,
   only once every symbol the race holds or ranks (the lists, the members, the Dogs, the funds) has that session's
   close; until then the page says "provisional" or "so far". Many stocks get their close only the next night, and the
@@ -49,10 +49,9 @@ other line must follow from the closes of the year before, which the app stores 
 
 ## Consequences
 
-- Each December, the coming year needs its lists under `lists:` and `races:`; once the year is over, the members at
-  its end with its changes under `sp500:`, until STO-177 gives the site the index's members. `StockPicksRaceCheckJob`
-  asks for the lists every day from December 15, as they come out during the month, and for the members from
-  January 2 to 15.
+- Each December, the coming year needs its lists under `lists:` and `races:`. `StockPicksRaceCheckJob` asks for them
+  every day from December 15, as they come out during the month. The members are `config/sp500.yml`'s, which
+  `Sp500CheckJob` watches (ADR 0065).
 - Members not priced here (two in 2025, bought during 2026) are left out of the rankings and the draws.
 - While the Dogs' page and the race stand at different closes, for the hours a late close takes, their figures
   differ; at the same close they are equal (`spec/presenters/stock_picks_races/show_page_spec.rb`).

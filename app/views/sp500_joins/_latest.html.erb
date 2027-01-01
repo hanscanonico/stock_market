@@ -1,0 +1,11 @@
+<%# locals: (page:) %>
+<% latest = page.latest_class %>
+<%= section_title t("sp500_joins.latest.title", year: latest.year) %>
+<p class="mt-4">
+  <%= t("sp500_joins.latest.text", year: latest.year, count: latest.count, ahead: latest.ahead, date: l(page.last_date, format: :session)) %>
+  <% if latest.count > 1 %>
+    <%= t("sp500_joins.latest.ends", best: page.name_of(latest.best.symbol), best_points: sp500_join_points(latest.best.so_far.lead * 100),
+                                     worst: page.name_of(latest.worst.symbol), worst_points: sp500_join_points(latest.worst.so_far.lead * 100)) %>
+  <% end %>
+  <%= t("sp500_joins.latest.little") %>
+</p>

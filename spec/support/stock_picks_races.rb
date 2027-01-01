@@ -10,7 +10,7 @@ module StockPicksRacesStub
                                      weights: (weights || symbols.index_with(1)).transform_values(&:to_d))
     stub_const("StockPicksRaces::LISTS", { list.key => list })
     stub_const("StockPicksRaces::RACES", { year => [list] })
-    stub_const("StockPicksRaces::SP500", { "members" => members, "changes" => [] })
+    stub_sp500(members: members)
     list
   end
 end

@@ -28,6 +28,7 @@ module MarketStatistics
       "/monthly-investing-day" => "purchase_days",
       "/next-year-returns" => "next_years",
       "/after-an-ipo" => "ipos",
+      "/joining-the-sp-500" => "sp500_joins",
       "/wall-street-forecasts" => "wall_street_forecasts"
     },
     calendar: {
