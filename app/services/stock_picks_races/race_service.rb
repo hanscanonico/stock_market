@@ -105,7 +105,7 @@ module StockPicksRaces
       return unless dogs_year
 
       line("dogs", :dogs, dogs_year.dogs.to_h { [it.symbol, 1] },
-           holdings: dogs_year.dogs.map { Holding.new(it.symbol, 1.0, (it.change if as_of)) })
+           holdings: dogs_year.dogs.map { Holding.new(it.symbol, 1.0, (it.change if as_of), late_on(it.symbol)) })
     end
 
     def dogs_year

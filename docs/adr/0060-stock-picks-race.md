@@ -32,8 +32,8 @@ other line must follow from the closes of the year before, which the app stores 
   funds in a sync of their own, whose end also refreshes the cached race. A symbol more than five days behind has
   stopped trading, and once the next year has had a session nothing waits any more, as on the yearly pages.
 - **One late stock holds back only its own list.** The race stands at SPY's newest session once more than half the
-  lists have every stock still trading at it. A list with a stock behind counts it at its last close, and one with a
-  stock not priced yet waits; the ranking names both. Such a stock still keeps the year from being called final.
+  lists have every stock still trading at it. A list or a rule with a stock behind counts it at its last close, and
+  one with a stock not priced yet waits; the ranking names both. Such a stock still keeps the year from being called final.
 - **Claude's line is its own page's figure**: the year-long round of each Claude agent that opens in the year's first
   week (the first session can be January 4) and ends on December 31, at its last turn, or once settled the round's result. The agents trade and pay costs; the page says so.
 - **Luck is measured with one draw**: 1,000 lists of ten members of the S&P 500 at the start of the year, drawn with
@@ -49,10 +49,10 @@ other line must follow from the closes of the year before, which the app stores 
 
 ## Consequences
 
-- Each December, the coming year needs its lists under `lists:` and `races:`, and the members at the year's end
-  with the year's changes under `sp500:`, until STO-177 gives the site the index's members.
-  `StockPicksRaceCheckJob` alerts every day from December 15, as the lists come out during the month, until both are
-  there.
+- Each December, the coming year needs its lists under `lists:` and `races:`; once the year is over, the members at
+  its end with its changes under `sp500:`, until STO-177 gives the site the index's members. `StockPicksRaceCheckJob`
+  asks for the lists every day from December 15, as they come out during the month, and for the members from
+  January 2 to 15.
 - Members not priced here (two in 2025, bought during 2026) are left out of the rankings and the draws.
 - While the Dogs' page and the race stand at different closes, for the hours a late close takes, their figures
   differ; at the same close they are equal (`spec/presenters/stock_picks_races/show_page_spec.rb`).

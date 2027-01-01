@@ -8,44 +8,53 @@ RSpec.describe StockPicksRaceCheckJob do
 
   let(:last) { StockPicksRaces.years.max }
 
+  let(:messages) { [] }
+
   before do
     allow(Sentry).to receive(:initialized?).and_return(true)
-    allow(Sentry).to receive(:capture_message)
+    allow(Sentry).to receive(:capture_message) { |message, **| messages << message }
   end
 
-  def alert(message)
-    ["StockPicksRaceCheckJob: the stock picks race needs #{message}", { level: :error, extra: { file: "stock_picks_races.yml" } }]
-  end
-
-  it "says nothing once the coming year's race has its lists and members" do
-    travel_to(Date.new(StockPicksRaces.members_year, 12, 20))
-    allow(StockPicksRaces).to receive(:race?).and_return(true)
+  def alerts_on(day)
+    messages.clear
+    travel_to(day)
     described_class.perform_now
-
-    expect(Sentry).not_to have_received(:capture_message)
+    messages.map { it.delete_prefix("StockPicksRaceCheckJob: the stock picks race needs ") }
   end
 
-  it "asks for the coming year's lists while there are none" do
-    travel_to(Date.new(last, 12, 20))
-    allow(StockPicksRaces).to receive(:members_year).and_return(last)
-    described_class.perform_now
-
-    expect(Sentry).to have_received(:capture_message).once.with(*alert("the lists of #{last + 1}"))
+  it "stays quiet today, with the lists and the members of the race under way" do
+    expect(alerts_on(Time.zone.today)).to be_empty
   end
 
-  it "asks for the members at the year's end until they are brought up to date" do
-    travel_to(Date.new(last, 12, 20))
-    allow(StockPicksRaces).to receive_messages(race?: true, members_year: last - 1)
-    described_class.perform_now
+  context "without the coming year's lists" do
+    before { allow(StockPicksRaces).to receive(:race?).and_return(false) }
 
-    expect(Sentry).to have_received(:capture_message).once.with(*alert("the members at the end of #{last}"))
+    it "asks for them from December 15 to the year's end", :aggregate_failures do
+      expect(alerts_on(Date.new(2027, 12, 14))).to be_empty
+      expect(alerts_on(Date.new(2027, 12, 15))).to eq(["the lists of 2028"])
+      expect(alerts_on(Date.new(2027, 12, 31))).to eq(["the lists of 2028"])
+    end
   end
 
-  it "runs every day from December 15 only", :aggregate_failures do
+  context "without the members at the end of the year just over" do
+    before { allow(StockPicksRaces).to receive_messages(members_year: 2026, race?: true) }
+
+    it "asks for them from January 2 to 15, once the year is over", :aggregate_failures do
+      expect(alerts_on(Date.new(2027, 12, 31))).to be_empty
+      expect(alerts_on(Date.new(2028, 1, 1))).to be_empty
+      expect(alerts_on(Date.new(2028, 1, 2))).to eq(["the members at the end of 2027"])
+      expect(alerts_on(Date.new(2028, 1, 16))).to be_empty
+    end
+  end
+
+  it "runs from December 15 to 31 and from January 2 to 15", :aggregate_failures do
     schedule = ActiveSupport::ConfigurationFile.parse(Rails.root.join("config/recurring.yml")).deep_symbolize_keys
-    cron = Fugit::Cron.parse(schedule.dig(:production, :stock_picks_race_check, :schedule))
+    crons = schedule.fetch(:production).values.select { it[:class] == described_class.name }
+                    .map { Fugit::Cron.parse(it[:schedule]) }
+    runs = (Date.new(2027, 11, 1)..Date.new(2028, 2, 28)).select do |day|
+      crons.any? { it.match?(Time.utc(day.year, day.month, day.day, 6, 35)) }
+    end
 
-    expect(cron.next_time(Time.utc(2027, 6, 1)).to_utc_time.to_date).to eq(Date.new(2027, 12, 15))
-    expect(cron.next_time(Time.utc(2027, 12, 31, 12)).to_utc_time.to_date).to eq(Date.new(2028, 12, 15))
+    expect(runs).to eq([*Date.new(2027, 12, 15)..Date.new(2027, 12, 31), *Date.new(2028, 1, 2)..Date.new(2028, 1, 15)])
   end
 end
