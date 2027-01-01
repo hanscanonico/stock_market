@@ -1,0 +1,125 @@
+en:
+  arena:
+    since_the_book:
+      headline: "Famous strategies before and since their book"
+      seo_title: "Famous Investing Strategies Before and Since Their Book"
+      month_format: "%B %Y"
+      short_month_format: "%b %Y"
+      since:
+        none: "Since the book, letter or article that made each one known, none of these %{total} famous strategies has done better than the S&P 500%{level}."
+        some:
+          one: "Since the book, letter or article that made each one known, %{count} of these %{total} famous strategies has done better than the S&P 500%{level}."
+          other: "Since the book, letter or article that made each one known, %{count} of these %{total} famous strategies have done better than the S&P 500%{level}."
+        all: "Since the book, letter or article that made each one known, all %{total} of these famous strategies have done better than the S&P 500%{level}."
+        level:
+          one: ", and %{count} about as well"
+          other: ", and %{count} about as well"
+      before:
+        none: "Before it, none of the %{total} with five years of prices or more had%{level}."
+        some:
+          one: "Before it, %{count} of the %{total} with five years of prices or more had%{level}."
+          other: "Before it, %{count} of the %{total} with five years of prices or more had%{level}."
+        all: "Before it, all %{total} with five years of prices or more had%{level}."
+        level:
+          one: ", and %{count} had done about as well"
+          other: ", and %{count} had done about as well"
+      mixes:
+        ahead:
+          one: "Since then, one did better than a plain mix of the S&P 500 and cash that fell as much: %{names}."
+          other: "Since then, %{count} did better than a plain mix of the S&P 500 and cash that fell as much: %{names}."
+        none: "Since then, none did better than a plain mix of the S&P 500 and cash that fell as much."
+        level:
+          one: "One did about as well as such a mix: %{names}."
+          other: "%{count} did about as well as such a mix: %{names}."
+      scope: "Each strategy is tested from the first day all its funds had prices, with dividends, to %{date}."
+      source_html: "Known since %{title}, %{authors}, %{month}."
+      table:
+        heading: "Before and since, a year"
+        caption: "Each strategy before and since the text that made it known, against the S&P 500"
+        strategy: "Strategy"
+        before: "Before"
+        since: "Since"
+        fall: "Worst fall since"
+        mix: "Mix that fell as much"
+        held: "S&P 500 %{rate}"
+        mix_share: "%{share} in stocks"
+        too_short: "Too short to say"
+        funds_after: "Its funds came later"
+        no_mix: "—"
+        note: "A year: the average yearly return, compounded, with dividends. Worst fall: the deepest drop from an earlier high. The mix holds that share of the S&P 500 and the rest in cash, and fell as much as the strategy since its text came out; a dash means the strategy fell as much as the index or more, so no such mix exists."
+      parts:
+        caption: "%{name} before and since its text, against the S&P 500"
+        period: "Period"
+        a_year: "A year"
+        held: "S&P 500"
+        fall: "Worst fall"
+        held_fall: "S&P 500's"
+        before: "Before"
+        since: "Since"
+        span: "%{from} to %{to}"
+      each:
+        heading: "Each strategy"
+      chart:
+        axis: "Each chart shows what the strategy became for each dollar the S&P 500 became, from its first day: above 0%, it was ahead of the index. The dotted line is the last close before the month after its text came out."
+        label: "%{name} against the S&P 500 from %{from}: %{last} on %{date}."
+        at_book: "When its text came out: %{lead}."
+        ahead: "%{gap} ahead of the S&P 500"
+        behind: "%{gap} behind the S&P 500"
+        level: "level with the S&P 500"
+      why:
+        heading: "What this doesn't show"
+        cause: "Being published isn't the cause. Books are written about what has just worked, so a rule tends to become known after its good years."
+        stretch: "US stocks had one of their best stretches after 2009, and those years are most of the time since these texts came out. Anything that held bonds, gold or cash had a hard time keeping up with them."
+        aim: "Several of these portfolios aim to fall less, not to earn more: %{count} of the %{total} fell less than the index since their text. That's why the last column sets each beside a plain mix of the S&P 500 and cash that fell as much."
+        rule: "This judges a rule over two periods, not the people who wrote it. Other years, or other funds, would give other figures."
+      method:
+        heading: "How it's measured"
+        split: "“Since” starts on the first session of the month after the text came out. “Before” runs from the first day every fund had prices, and counts only with %{years} years or more."
+        costs: "No trading costs are counted: most of these portfolios trade once a year. Money waiting in cash earns nothing, in the strategies and in the mixes alike."
+        mix: "The plain mix holds one share of the S&P 500 and the rest in cash, brought back to that share each January. “About as well” means within half a point a year."
+        own_pages: "Each strategy's own page starts in %{month}, or ten years ago for the 2-day RSI, and counts trading costs. Over the same days, the portfolios, which trade once a year, come within a few hundredths of a point a year of these figures there; dual momentum and the 2-day RSI, which trade more often, make up to about a point a year less."
+        sources: "Each date is that of the first book, letter or article we found that gives the exact rule."
+        faber: "Faber's ten-month average isn't here: the site tests a 200-day average checked every day, not his rule checked at the end of each month."
+      line:
+        since_html: "Since %{title} came out, in %{month}: %{own} a year, against %{held} for the S&P 500. %{link}"
+        later_html: "%{title} came out in %{month}, before its funds did. Since %{start}: %{own} a year, against %{held} for the S&P 500. %{link}"
+        link: "Famous strategies before and since their book"
+      offer:
+        heading: "Would your own rules have lasted?"
+        body: "Write your buy and sell rules, or start from one of these, and test them on the years you choose."
+      llms_txt:
+        title: "Famous strategies before and since their book"
+        description: "Well-known portfolios and trading rules, each cut in two on the month its book, letter or article came out: what it made a year before and since, against the S&P 500, with the worst fall and a plain mix of stocks and cash that fell as much."
+      books:
+        permanent:
+          name: "Permanent portfolio"
+          rule: "A quarter each in US stocks, long-term Treasury bonds, gold and cash (Treasury bills)."
+          differs: "Here it's brought back to a quarter each once a year."
+        swensen:
+          name: "Swensen's portfolio"
+          rule: "30% US stocks, 15% stocks of other developed countries, 5% emerging markets, 20% real estate (REITs), 15% US Treasuries and 15% inflation-protected Treasuries, rebalanced regularly."
+          differs: "Here it's rebalanced once a year."
+        rsi_2:
+          name: "2-day RSI"
+          rule: "Buy the S&P 500 at the close when it's above its 200-day average and its 2-day RSI is under 10; sell once it closes above its 5-day average."
+          differs: "Here on the S&P 500 fund. The money waits in cash most of the time, earning nothing."
+        ivy:
+          name: "Ivy portfolio"
+          rule: "A fifth each in US stocks, foreign stocks, bonds, real estate (REITs) and commodities."
+          differs: "Here the bonds are the whole US bond market; the authors' own figures use 10-year Treasuries."
+        ninety_ten:
+          name: "Buffett's 90/10"
+          rule: "“Put 10% of the cash in short-term government bonds and 90% in a very low-cost S&P 500 index fund.”"
+          differs: "The letter doesn't say how often to rebalance; here it's once a year."
+        all_weather:
+          name: "All-weather portfolio"
+          rule: "30% stocks, 40% long-term Treasuries, 15% intermediate-term Treasuries, 7.5% gold and 7.5% commodities: the book's simplified version of Ray Dalio's portfolio."
+          differs: "Here it's rebalanced once a year."
+        dual_momentum:
+          name: "Dual momentum"
+          rule: "Each month, hold the better of US stocks and the rest of the world's stocks over the last 12 months, or bonds when US stocks made less than Treasury bills over those months."
+          differs: "Here the rest of the world is developed countries only, and bonds come in when the better of the two fell over 12 months."
+        golden_butterfly:
+          name: "Golden butterfly"
+          rule: "A fifth each in US stocks, small-company value stocks, long-term Treasuries, short-term Treasuries and gold."
+          differs: "Here it's rebalanced once a year."

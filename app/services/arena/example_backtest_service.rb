@@ -29,7 +29,8 @@ module Arena
       asked = @example.form_params
       form = BacktestForm.build(params: asked, viewer: nil)
       params = { strategy_key: form.selected_strategy_key, config: @example.config, horizon: form.selected_horizon,
-                 starts_on: asked.fetch(:starts_on, form.starts_on), ends_on: form.ends_on }
+                 starts_on: asked.fetch(:starts_on, form.starts_on), ends_on: form.ends_on,
+                 frictionless: asked[:frictionless] }
       proposed = BacktestCreationService.call(user: User.new, params: params)
       return proposed if proposed.errors.empty?
 

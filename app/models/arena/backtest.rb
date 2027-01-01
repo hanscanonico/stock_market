@@ -40,6 +40,7 @@ module Arena
     scope :examples, -> { status_succeeded.where(example_key: RuleTemplate.all.map(&:key), example_symbol: nil) }
     scope :classics, ->(kind = Classic) { status_succeeded.where(example_key: kind.all.map(&:id)) }
     scope :asset_examples, -> { status_succeeded.where.not(example_symbol: nil) }
+    scope :books, -> { status_succeeded.where(example_key: Book.keys, example_symbol: nil) }
     scope :single_asset_tests, -> { asset_examples.where(example_key: RuleTemplate.all.map(&:key), example_symbol: Example::ASSETS) }
     scope :without_series, -> { select(column_names - SERIES) }
     # Read with the row: a renewal between two queries would pair the old result with the new trade.

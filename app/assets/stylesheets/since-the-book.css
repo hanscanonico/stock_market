@@ -1,0 +1,28 @@
+.book-chart path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: var(--border-width-2);
+  stroke-linejoin: round;
+}
+
+.book-chart-mark {
+  stroke: var(--ink);
+  stroke-width: var(--border-width-1);
+  stroke-dasharray: 2 3;
+}
+
+.book-chart .small-chart-legend > :last-child::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  margin-right: var(--space-1);
+  border-top: var(--border-width-2) solid var(--accent);
+  vertical-align: middle;
+}
+
+.book-table th[scope="row"] a, .book-strategy h3 { overflow-wrap: anywhere; }
+
+@media (max-width: 30em) {
+  .book-table :is(th, td), .book-parts :is(th, td) { padding-inline: var(--space-1); }
+  .book-table table, .book-parts table { font-size: var(--font-size-xs); }
+}

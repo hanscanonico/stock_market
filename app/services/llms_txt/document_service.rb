@@ -36,6 +36,7 @@ module LlmsTxt
       "/alpha-arena/take-profit" => "arena.take_profit.llms_txt",
       "/alpha-arena/market-falls" => "arena.market_falls.llms_txt",
       "/alpha-arena/last-years-best" => "arena.last_years_best.llms_txt",
+      "/alpha-arena/since-the-book" => "arena.since_the_book.llms_txt",
       "/alpha-arena/stop-loss" => "arena.stop_loss.llms_txt",
       "/alpha-arena/indicator-settings" => "arena.indicator_settings.llms_txt",
       "/ai-assistants" => "ai_assistants.seo",

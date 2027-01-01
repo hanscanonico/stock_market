@@ -1,0 +1,51 @@
+<%# locals: (row:) %>
+<% book = row.book %>
+<% split = row.split %>
+<section class="book-strategy mb-8" id="<%= book.id %>" aria-labelledby="<%= book.id %>_title">
+  <h3 id="<%= book.id %>_title"><%= link_to book.name, book.test.is_a?(Arena::Example) ? arena_example_path(**book.test.path_params) : arena_classic_path(book.test) %></h3>
+  <p class="text-sm m-0"><%= arena_book_source(book) %></p>
+  <p class="text-sm"><%= t("arena.since_the_book.books.#{book.id}.rule") %>
+    <% if I18n.exists?("arena.since_the_book.books.#{book.id}.differs") %>
+      <%= t("arena.since_the_book.books.#{book.id}.differs") %>
+    <% end %>
+  </p>
+
+  <div class="assets-table-container arena-compact book-parts" role="region" tabindex="0" aria-label="<%= t("arena.since_the_book.parts.caption", name: book.name) %>">
+    <table class="assets-table">
+      <caption class="visually-hidden"><%= t("arena.since_the_book.parts.caption", name: book.name) %></caption>
+      <thead>
+        <tr>
+          <th scope="col"><%= t("arena.since_the_book.parts.period") %></th>
+          <th scope="col" class="text-right"><%= t("arena.since_the_book.parts.a_year") %></th>
+          <th scope="col" class="text-right"><%= t("arena.since_the_book.parts.held") %></th>
+          <th scope="col" class="text-right"><%= t("arena.since_the_book.parts.fall") %></th>
+          <th scope="col" class="text-right"><%= t("arena.since_the_book.parts.held_fall") %></th>
+        </tr>
+      </thead>
+      <tbody>
+        <% [[:before, split.before], [:since, split.since]].each do |name, part| %>
+          <tr>
+            <th scope="row">
+              <%= t("arena.since_the_book.parts.#{name}") %>
+              <span class="block text-xs text-muted font-normal">
+                <%= part ? arena_book_span(part) : arena_book_before(split) %>
+              </span>
+            </th>
+            <% if part %>
+              <td class="font-mono text-right <%= arena_return_class(part.annual_return_pct) %>"><%= arena_book_rate(part.annual_return_pct) %></td>
+              <td class="font-mono text-right"><%= arena_book_rate(part.held_annual_return_pct) %></td>
+              <td class="font-mono text-right"><%= arena_book_fall(part.max_drawdown_pct) %></td>
+              <td class="font-mono text-right"><%= arena_book_fall(part.held_max_drawdown_pct) %></td>
+            <% else %>
+              <td colspan="4" class="text-right text-muted">—</td>
+            <% end %>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <% if (sentence = arena_book_mix_sentence(split.since)) %>
+    <p class="text-sm mt-2" id="<%= book.id %>_mix"><%= sentence %></p>
+  <% end %>
+  <%= render "chart", row: row %>
+</section>

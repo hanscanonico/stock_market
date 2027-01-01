@@ -8,6 +8,9 @@
   <header class="arena-header mb-6">
     <h1><%= whole_words(arena_classics_text(@page, :title, name: @page.in_text).upcase_first) %></h1>
     <p class="page-lead"><%= @page.idea %></p>
+    <% if (book_row = @page.since_the_book) %>
+      <p class="text-sm" id="since_the_book_line"><%= arena_book_line(book_row) %></p>
+    <% end %>
     <%= render "holdings", recipe: @page.recipe, funds: @page.funds %>
   </header>
 

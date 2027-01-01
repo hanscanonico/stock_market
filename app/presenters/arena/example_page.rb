@@ -42,6 +42,8 @@ module Arena
     # The visitor's own, if they get the emails.
     def follow = @viewer&.arena_follows&.find_by(example.key)
 
+    def since_the_book = SinceTheBookPage.row_for(example)
+
     def guide = template.article
     def studies = Studies.names
 

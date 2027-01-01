@@ -1,0 +1,12 @@
+<%# locals: (row:) %>
+<% chart = Charts::Lead.new(row.split.lead.rows, marked_on: row.split.lead.split_on) %>
+<% words = arena_book_chart_words(row, chart) %>
+<%= render layout: "shared/small_chart", locals: {
+      kind: "book-chart", title: nil, label: words[:label], names: chart.years, levels: chart_levels(chart) { arena_book_level(it) },
+      readings: words[:readings]
+    } do %>
+  <% if chart.mark_across %>
+    <line class="book-chart-mark" x1="<%= chart.mark_across %>" x2="<%= chart.mark_across %>" y1="0" y2="100" />
+  <% end %>
+  <path d="<%= chart.line %>" />
+<% end %>
