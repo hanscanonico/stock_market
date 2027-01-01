@@ -43,10 +43,14 @@
   <% if (best = page.best) && after.skewed? %>
     <p class="mt-2"><%= t("sp500_joins.horizons.mean", mean: sp500_join_change(after.mean), index: sp500_join_change(after.index),
                                                        name: page.name_of(best.symbol),
-                                                       points: sp500_join_points(best.after[Sp500Joins::IndexPage::ANSWER].lead * 100)) %></p>
+                                                       points: sp500_join_distance(best.after[Sp500Joins::IndexPage::ANSWER].lead * 100)) %></p>
   <% end %>
   <% if (low, high = page.gap_range) %>
     <p class="mt-2"><%= t("sp500_joins.horizons.certainty", days: after.days, count: after.line.count,
                                                             low: sp500_join_points(low), high: sp500_join_points(high)) %></p>
+  <% end %>
+  <% if (alike = page.alike) && (low, high = page.gap_range(against: :alike)) %>
+    <p class="mt-2"><%= t("sp500_joins.horizons.alike_html", alike: sp500_join_share(alike.ahead), ahead: sp500_join_share(after.line.ahead),
+                                                             low: sp500_join_points(low), high: sp500_join_points(high)) %></p>
   <% end %>
 <% end %>

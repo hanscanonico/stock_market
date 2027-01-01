@@ -11,6 +11,8 @@ en:
     answer:
       before_html: "<strong>Most of the rise comes before.</strong> In the year before it joined, the middle one of %{count} new members rose %{before}, against %{before_index} on average for the S&P 500. In the year after, it rose %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
       plain_html: "In the year before it joined, the middle one of %{count} new members rose %{before}, against %{before_index} on average for the S&P 500. In the year after, it rose %{after}, and %{ahead} of the new members beat the index, against %{earlier} of the members already in over the same days."
+      alike_close: "Members already in that had risen about as much in the year before did nearly the same: %{alike} of them beat the index."
+      alike_apart: "Even beside members already in that had risen about as much in the year before, %{alike} of which beat the index, the new members did less well."
       none: "Not enough prices are stored yet to count the new members."
     intro: "Every company the S&P 500 chose since 2008 and priced here, from the last close before it joined, dividends included, beside an S&P 500 fund (SPY) and beside the members already in, over the same days."
     horizons:
@@ -35,6 +37,7 @@ en:
       each_time: "≈%{count}"
       rules: "A stock counts for a period only once the whole period has passed, and only if it is still priced at its end: the counts fall as the periods grow. ≈ is how many members already in were priced at both ends, on average."
       chosen_html: "<strong>The year before has its own ordinary case.</strong> Companies are chosen because they grew: %{ahead} of the new members had beaten the index in the year before they joined, against %{earlier} of the members already in over the same year."
+      alike_html: "<strong>Beside stocks that had risen as much.</strong> The new members had risen far more than most members in the year before. Set beside the members already in whose rise over that year stood within 10 places in 100 of the new member's, %{alike} of those beat the index over the year after, against %{ahead} of the new members. Drawn again day by day, that gap could lie anywhere from %{low} to %{high} points. Size isn't matched: new members are among the index's smallest, and company sizes aren't stored here."
       mean: "The average after a year, %{mean}, is closer to the index's %{index} than the middle one is, because a few stocks did very well: %{name} finished its first year %{points} points ahead of the index."
       certainty: "The %{count} new members counted after a year joined on only %{days} different days, several at once in each quarter's changes, so the market of one season weighs on many of them at once. Drawn again day by day rather than stock by stock, the gap between the two lines' shares ahead of the index after a year could lie anywhere from %{low} to %{high} points."
     missing:
@@ -68,8 +71,8 @@ en:
           one: "%{count} isn't priced here"
           other: "%{count} aren't priced here"
       spin_offs:
-        one: "Nor is the %{count} company spun off by a member, which joined on its first day of trading, with no close before."
-        other: "Nor are the %{count} companies spun off by members, which joined on their first day of trading, with no close before."
+        one: "Nor is the %{count} company spun off or split off by a member: the index took it in from its parent rather than choosing it, often within days of its first trade."
+        other: "Nor are the %{count} companies spun off or split off by members: the index took them in from their parent rather than choosing them, often within days of their first trade."
       which_way: "A bought company often ends on a jump, a failed one near zero, and one that left for its size had mostly fallen, so their absence could flatter the figures or hurt them, and nothing here says by how much. The members already in miss the same kinds of companies."
     chart:
       title: "The middle new member beside the index, month by month"
@@ -121,7 +124,7 @@ en:
       not_guessed: "Only the changes S&P has announced: this page doesn't guess who joins next. A change joins the members on its day."
     list:
       title: "Every company the index chose, by year"
-      intro: "The date is the first session as a member. Each change is from the last close before it, beside the S&P 500 fund over the same sessions; the day of the news is the session after S&P's notice. Spin-offs, added on their first day, aren't listed."
+      intro: "The date is the first session as a member. Each change is from the last close before it, beside the S&P 500 fund over the same sessions; the day of the news is the session after S&P's notice, and a dash there means no notice could be dated or no close is stored that day. Companies spun off or split off by a member aren't listed."
       table: "Every company the S&P 500 chose since 2008: the year before, the day of the news and the year after, each beside the S&P 500"
       columns:
         stock: "Stock"

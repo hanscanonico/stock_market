@@ -11,6 +11,8 @@ module Sp500Joins
     DRAWS = 1_000
     # The gap between the two lines is drawn again from the days the additions came on, not from the additions.
     KEPT = (0.05..0.95)
+    # Points.
+    NEARLY = 1
 
     # A share is 0 to 1; +middle+ and +index+ are growths, what 1 became.
     Line = Data.define(:count, :rose, :middle, :ahead)
@@ -41,15 +43,29 @@ module Sp500Joins
 
     def horizon_of(key) = horizons.find { it.key == key }
 
-    # [low, high] in points: how far apart the two lines' shares ahead of the index could be, given the days.
-    def gap_range(key = ANSWER)
-      days = clusters(key)
+    # [low, high] in points: how far apart the new members' share ahead of the index and that of the members +against+
+    # (:earlier, all those already in, or :alike, those that had risen about as much) could be, given the days.
+    def gap_range(key = ANSWER, against: :earlier)
+      days = clusters(key, against)
       return if days.size < 2
 
       random = Random.new(key)
       gaps = Array.new(DRAWS) { gap(Array.new(days.size) { days.sample(random: random) }) }.sort
       [gaps[(KEPT.begin * DRAWS).floor], gaps[(KEPT.end * DRAWS).ceil - 1]]
     end
+
+    # The members already in that had risen about as much as each new member in the year before, over its year after.
+    def alike
+      @alike ||= counted.filter_map { alike_of(it) }.then do |found|
+        if found.any?
+          Line.new(count: found.size, rose: mean(found.map(&:rose)), middle: Median.of(found.map(&:middle)),
+                   ahead: mean(found.map(&:ahead)))
+        end
+      end
+    end
+
+    # Chance alone could all but close the gap to the members that had risen as much: its range ends within NEARLY.
+    def alike_close? = gap_range(against: :alike)&.then { |_, high| high > -NEARLY }
 
     def best(key = ANSWER) = counted.select { it.after[key] }.max_by { it.after[key].lead }
 
@@ -99,16 +115,22 @@ module Sp500Joins
 
     private
 
-    # For each day new members joined: [how many beat the index, the sum of the members already in's shares ahead,
-    # how many new members].
-    def clusters(key)
-      counted.filter_map { it.after[key] }.group_by(&:from).values.filter_map do |moves|
-        pairs = moves.filter_map { |move| pair(move) }
+    # For each day new members joined: [how many beat the index, the sum of the members' shares ahead, how many new
+    # members].
+    def clusters(key, against)
+      counted.select { it.after[key] }.group_by(&:start).values.filter_map do |group|
+        pairs = group.filter_map { |found| pair(found, key, against) }
         [pairs.sum(&:first), pairs.sum(&:last), pairs.size] if pairs.any?
       end
     end
 
-    def pair(move) = earlier_of(move)&.then { [move.ahead? ? 1 : 0, it.ahead] }
+    def pair(found, key, against)
+      move = found.after[key]
+      members = against == :alike ? alike_of(found) : earlier_of(move)
+      [move.ahead? ? 1 : 0, members.ahead] if members
+    end
+
+    def alike_of(found) = result.alike[[found.symbol, found.start]]
 
     def gap(days) = (days.sum(&:first) - days.sum(&:second)) * 100.0 / days.sum(&:third)
 

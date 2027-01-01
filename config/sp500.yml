@@ -105,7 +105,7 @@ changes:
   - { date: 2023-10-02, announced: 2023-09-28, joined: VLTO, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230928-1466640/1466640_554-k-dhr-armk.pdf" }
   - { date: 2023-09-18, announced: 2023-09-01, joined: ABNB, left: NWL, why: size, source: "https://press.spglobal.com/2023-09-01-Blackstone-and-Airbnb-Set-to-Join-S-P-500-Others-to-Join-S-P-100,-S-P-MidCap-400-and-S-P-SmallCap-600" }
   - { date: 2023-09-18, announced: 2023-09-01, joined: BX, left: LNC, why: size, source: "https://press.spglobal.com/2023-09-01-Blackstone-and-Airbnb-Set-to-Join-S-P-500-Others-to-Join-S-P-100,-S-P-MidCap-400-and-S-P-SmallCap-600" }
-  - { date: 2023-08-25, announced: 2023-08-21, joined: KVUE, left: AAP, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230821-1465675/1465675_5jnj6.pdf" }
+  - { date: 2023-08-25, announced: 2023-08-21, joined: KVUE, left: AAP, why: size, added_as: spin_off, source: "https://press.spglobal.com/2023-08-21-Kenvue-Set-to-Join-S-P-500-Advance-Auto-Parts-to-Join-S-P-SmallCap-600" }
   - { date: 2023-06-20, announced: 2023-06-02, joined: PANW, left: DISH, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230602-1464356/1464356_shufjun23.pdf" }
   - { date: 2023-05-04, announced: 2023-05-01, joined: AXON, left: FRC, why: failed, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230501-1463787/1463787_frc5.pdf" }
   - { date: 2023-03-20, announced: 2023-03-03, joined: FICO, left: LUMN, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20230303-1461866/1461866_shufflemarch2023.pdf" }
@@ -127,14 +127,12 @@ changes:
   - { date: 2022-06-21, announced: 2022-06-03, joined: KDP, left: UAA, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220603-1453030/1453030_shufcernjune2022-546.pdf" }
   - { date: 2022-06-21, announced: 2022-06-03, left: UA, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220603-1453030/1453030_shufcernjune2022-546.pdf" }
   - { date: 2022-06-08, announced: 2022-06-03, joined: VICI, left: CERN, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220603-1453030/1453030_shufcernjune2022-546.pdf" }
-  - { date: 2022-04-11, announced: 2022-04-07, joined: WBD, left: DISCA, why: bought, added_as: successor, source: "https://press.spglobal.com/2022-04-07-S-P-Dow-Jones-Indices-Announces-Treatment-of-AT-T-Transaction-with-Discovery" }
-  - { date: 2022-04-11, announced: 2022-04-07, left: DISCK, why: bought, source: "https://press.spglobal.com/2022-04-07-S-P-Dow-Jones-Indices-Announces-Treatment-of-AT-T-Transaction-with-Discovery" }
+  - { date: 2022-04-11, announced: 2022-04-07, left: DISCK, why: share_class, source: "https://press.spglobal.com/2022-04-07-S-P-Dow-Jones-Indices-Announces-Treatment-of-AT-T-Transaction-with-Discovery" }
   - { date: 2022-04-04, announced: 2022-03-29, joined: CPT, left: PBCT, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220329-451101/1451101_pbct5.pdf" }
   - { date: 2022-03-02, announced: 2022-02-25, joined: MOH, left: INFO, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220225-1450148/1450148_info5.pdf" }
   - { date: 2022-02-15, announced: 2022-02-10, joined: NDSN, left: XLNX, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20220210-1449702/1449702_xlnx5.pdf" }
   - { date: 2022-02-03, announced: 2022-01-26, left: GPS, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210527-1385972/1385972_5-mrk.pdf" }
   - { date: 2022-02-02, announced: 2022-01-26, joined: CEG, why: spin_off, added_as: spin_off, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20210527-1385972/1385972_5-mrk.pdf" }
-  - { date: 2022-01-10, announced: 2022-01-07, joined: WTW, left: WLTW, why: bought, source: "https://www.sec.gov/Archives/edgar/data/1140536/000119312522004045/d267396d8k.htm" }
   - { date: 2021-12-20, announced: 2021-12-03, joined: SBNY, left: LEG, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20211203-1445690/1445690_5shuffle64pr.pdf" }
   - { date: 2021-12-20, announced: 2021-12-03, joined: SEDG, left: HBI, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20211203-1445690/1445690_5shuffle64pr.pdf" }
   - { date: 2021-12-20, announced: 2021-12-03, joined: FDS, left: WU, why: size, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20211203-1445690/1445690_5shuffle64pr.pdf" }
@@ -187,7 +185,7 @@ changes:
   - { date: 2019-08-09, announced: 2019-08-01, joined: LDOS, left: APC, why: bought, source: "https://press.spglobal.com/2019-08-01-Leidos-Holdings-IDEX-Set-to-Join-S-P-500-Grubhub-Foot-Locker-to-Join-S-P-MidCap-400-National-Beverage-to-Join-S-P-SmallCap-600" }
   - { date: 2019-07-15, announced: 2019-07-09, joined: TMUS, left: RHT, why: bought, source: "https://press.spglobal.com/2019-07-09-T-Mobile-US-Set-to-Join-S-P-500" }
   - { date: 2019-07-01, announced: 2019-06-24, joined: MKTX, left: LLL, why: bought, source: "https://press.spglobal.com/2019-06-24-MarketAxess-Holdings-Set-to-Join-S-P-500-Axon-Enterprise-to-Join-S-P-MidCap-400-Others-to-Join-S-P-SmallCap-600" }
-  - { date: 2019-06-07, announced: 2019-06-03, joined: AMCR, joined_then: BMS, left: MAT, why: size, source: "https://press.spglobal.com/2019-06-03-Bemis-Set-to-Join-S-P-500-Mattel-to-Join-S-P-MidCap-400" }
+  - { date: 2019-06-07, announced: 2019-06-03, joined: AMCR, joined_then: BMS, left: MAT, why: size, added_as: successor, source: "https://press.spglobal.com/2019-06-03-Bemis-Set-to-Join-S-P-500-Mattel-to-Join-S-P-MidCap-400" }
   - { date: 2019-06-03, announced: 2019-05-28, joined: CTVA, left: FLR, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/936758_correcteddwdpspin5blmn6.pdf" }
   - { date: 2019-04-02, announced: 2019-03-26, joined: DOW, left: BHF, why: size, added_as: spin_off, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/898958_1dowspin100trex400.pdf" }
   - { date: 2019-03-20, announced: 2019-03-14, left: TFCFA, why: bought, source: "https://press.spglobal.com/2019-03-14-Fox-Set-to-Join-S-P-500-Adobe-to-Join-S-P-100" }
@@ -204,8 +202,6 @@ changes:
   - { date: 2018-12-03, announced: 2018-11-26, joined: MXIM, left: AET, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/822558_5lambrockdiamondpebblecvs46.pdf" }
   - { date: 2018-11-13, announced: 2018-11-07, joined: JKHY, left: EQT, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/813582_eqtspinb46superiorflotek.pdf" }
   - { date: 2018-11-06, announced: 2018-10-30, joined: KEYS, left: CA, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/808381_acammilgndkeys-5426.pdf" }
-  - { date: 2018-11-06, joined: LIN, why: successor, added_as: successor, source: "https://www.linde.com/news-and-media/2018/business-combination-between-praxair-and-linde-ag-successfully-completed" }
-  - { date: 2018-10-31, left: PX, why: bought, source: "https://www.linde.com/news-and-media/2018/business-combination-between-praxair-and-linde-ag-successfully-completed" }
   - { date: 2018-10-11, announced: 2018-10-04, joined: FTNT, left: EVHC, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20181004-794361/794361_pennchefftntasgnvbtx546vv.pdf" }
   - { date: 2018-10-01, announced: 2018-09-25, joined: ROL, left: ANDV, why: bought, source: "https://www.spglobal.com/spdji/en/documents/indexnews/announcements/20180925-786958/786958_rollininvandamotion.pdf" }
   - { date: 2018-09-17, announced: 2018-09-11, joined: WCG, left: XL, why: bought, source: "https://press.spglobal.com/2018-09-11-WellCare-Health-Plans-Set-to-Join-S-P-500-HealthEquity-to-Join-S-P-MidCap-400-Laredo-Petroleum-to-Join-S-P-SmallCap-600" }
@@ -279,7 +275,7 @@ changes:
   - { date: 2016-02-01, announced: 2016-01-26, joined: CFG, left: PCP, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/295550_precisioncfg5mdaszltq66peprmaxsoo.pdf" }
   - { date: 2016-02-01, announced: 2016-01-22, joined: FRT, left: BRCM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/293975_soofrtbrcmcwcray5poolabg462ann.pdf" }
   - { date: 2016-01-19, announced: 2016-01-13, joined: EXR, left: CB.2016, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/290355_chubbaceextraspacement5546epr.pdf" }
-  - { date: 2016-01-05, announced: 2015-12-28, joined: WLTW, left: FOSL, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/282746_williswatglobaladept4256domfloat.pdf" }
+  - { date: 2016-01-05, announced: 2015-12-28, joined: WTW, joined_then: WLTW, left: FOSL, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/282746_williswatglobaladept4256domfloat.pdf" }
   - { date: 2015-12-29, announced: 2015-12-22, joined: CHD, left: ALTR, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/280955_5churchsyngreen64.pdf" }
   - { date: 2015-12-14, left: CMCSK, why: share_class, source: "https://www.sec.gov/Archives/edgar/data/1166691/000095010315009516/dp61838_8k.htm" }
   - { date: 2015-12-01, announced: 2015-11-23, left: CSC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/265783_csracscspinzeropsem645.pdf" }
@@ -313,7 +309,7 @@ changes:
   - { date: 2015-03-12, announced: 2015-03-09, joined: SWKS, left: PETM, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/152351_petskyjet546.pdf" }
   - { date: 2015-01-27, announced: 2015-01-21, joined: ENDP, left: COV, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/134545_endocovidienbrew546.pdf" }
   - { date: 2015-01-27, announced: 2015-01-23, joined: HCA, left: SWY, why: bought, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/135155_safeway1hca5.pdf" }
-  - { date: 2014-12-05, announced: 2014-12-01, joined: RCL, left: AMCR, left_then: BMS, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/123164_royalconcurtibco456.pdf" }
+  - { date: 2014-12-05, announced: 2014-12-01, joined: RCL, left: BMS, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/123164_royalconcurtibco456.pdf" }
   - { date: 2014-11-05, announced: 2014-10-29, joined: LVLT, left: JBL, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/118367_alevel3jbl54twtc.pdf" }
   - { date: 2014-09-22, announced: 2014-09-12, joined: URI, left: GHC, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/110952_fall4cgnx6wabc5uhs4btu5uri4ghc.pdf" }
   - { date: 2014-09-22, announced: 2014-09-12, joined: UHS, left: BTU, why: size, source: "https://www.spice-indices.com/idpfiles/spice-assets/resources/public/documents/110952_fall4cgnx6wabc5uhs4btu5uri4ghc.pdf" }
@@ -399,21 +395,21 @@ changes:
   - { date: 2010-04-30, announced: 2010-03-19, joined: CERN, why: size, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-88505197.html" }
   - { date: 2010-04-29, announced: 2010-03-19, left: BJS, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-88505197.html" }
   - { date: 2010-03-15, joined: OKE, left: BDK, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-changes-to-us-indices-86278127.html" }
-  - { date: 2010-03-01, joined: DISCA, left: PBG, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-change-to-us-indices-84516277.html" }
+  - { date: 2010-03-01, joined: WBD, joined_then: DISCA, left: PBG, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-change-to-us-indices-84516277.html" }
   - { date: 2010-03-01, announced: 2010-02-22, joined: HP, left: RX, why: bought, source: "https://marketscreener.com/quote/stock/IMS-HEALTH-INC-14310/news/IMS-HEALTH-USD-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13329415" }
   - { date: 2010-02-16, joined: BRK-B, left: BNI, why: bought, source: "https://www.cnbc.com/2010/02/12/berkshire-hathaway-goes-into-sp-500-with-trading-surge-at-the-close.html" }
   - { date: 2010-02-08, joined: URBN, left: ACS, why: bought, source: "https://prnewswire.com/news-releases/standard--poors-announces-change-to-us-indices-83072882.html" }
   - { date: 2010-01-29, joined: NRG, left: JAVA, why: bought, source: "https://hartfordbusiness.com/article/nrg-to-replace-sun-micro-in-sp-500/" }
   - { date: 2009-12-23, joined: ROP, left: ESV, why: abroad, source: "https://www.sec.gov/Archives/edgar/data/0000882835/000119312509256380/d424b5.htm" }
-  - { date: 2009-12-21, announced: 2009-12-13, joined: CLF, left: KBH, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
-  - { date: 2009-12-21, announced: 2009-12-13, joined: MJN, left: MBI, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
-  - { date: 2009-12-21, announced: 2009-12-13, joined: ROST, left: DYN, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
-  - { date: 2009-12-21, announced: 2009-12-13, joined: SAI, left: CVG, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
-  - { date: 2009-12-21, announced: 2009-12-13, joined: V, left: CIEN, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-11, joined: CLF, left: KBH, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-11, joined: MJN, left: MBI, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-11, joined: ROST, left: DYN, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-11, joined: SAI, left: CVG, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
+  - { date: 2009-12-21, announced: 2009-12-11, joined: V, left: CIEN, why: size, source: "https://biosciencetechnology.com/News/FeedsAP/2009/12/s-p-adding-visa-4-others-to-500-index" }
   - { date: 2009-11-06, announced: 2009-10-30, joined: BKNG, joined_then: PCLN, why: size, source: "https://marketscreener.com/quote/stock/SCHERING-PLOUGH-14376/news/SCHERING-PLOUGH-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13270692" }
   - { date: 2009-11-04, announced: 2009-10-30, left: SGP, why: bought, source: "https://marketscreener.com/quote/stock/SCHERING-PLOUGH-14376/news/SCHERING-PLOUGH-Standard-Poor-s-Announces-Changes-to-U-S-Indices-13270692" }
   - { date: 2009-10-16, joined: FSLR, left: WYE, why: bought, source: "https://investor.firstsolar.com/news/news-details/2009/First-Solar-Added-to-the-SP-500-Index/default.aspx" }
-  - { date: 2009-09-09, announced: 2009-08-29, joined: ARG, left: CBE, why: abroad, source: "https://airgasspecialtyproducts.com/airgas-added-to-sp-500-index/" }
+  - { date: 2009-09-09, announced: 2009-08-28, joined: ARG, left: CBE, why: abroad, source: "https://airgasspecialtyproducts.com/airgas-added-to-sp-500-index/" }
   - { date: 2009-09-01, joined: CFN, left: MTW, why: size, added_as: spin_off, source: "https://www.traderplanet.com/?p=154009" }
   - { date: 2009-08-19, announced: 2009-08-11, joined: FMC, left: CTX, why: bought, source: "https://www.agribusinessglobal.com/agrochemicals/fmc-corp-joins-sp-500-raises-soda-ash-prices/" }
   - { date: 2009-07-27, joined: RHT, left: CIT, why: size, source: "https://www.internetnews.com/blog/red-hat-joins-the-sp-500" }
@@ -434,7 +430,7 @@ changes:
   - { date: 2009-01-30, joined: WELL, joined_then: HCN, left: SOV, why: bought, source: "https://www.sec.gov/Archives/edgar/data/0000766704/000095015209000783/l35313ae424b5.htm" }
   - { date: 2009-01-06, joined: IRM, left: UST, why: bought, source: "https://www.sec.gov/Archives/edgar/data/0001020569/000090873709000002/imis_8k.htm" }
   - { date: 2009-01-02, joined: FLIR, left: NCC, why: bought, source: "https://plansponsor.com/financial-services-shifts-shakes-up-sp-500" }
-  - { date: 2009-01-02, announced: 2008-12-25, joined: OI, left: WB, why: bought, source: "https://plansponsor.com/financial-services-shifts-shakes-up-sp-500" }
+  - { date: 2009-01-02, joined: OI, left: WB, why: bought, source: "https://plansponsor.com/financial-services-shifts-shakes-up-sp-500" }
   - { date: 2009-01-02, joined: SCG, left: MER, why: bought, source: "https://plansponsor.com/financial-services-shifts-shakes-up-sp-500" }
   - { date: 2008-12-23, joined: MFE, left: BRL, why: bought, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
   - { date: 2008-12-19, joined: EQT, left: RIG, why: abroad, source: "https://github.com/fja05680/sp500/blob/821fbc6c397435a5b0cc0c512f792e214a95c294/inputs/sp500_changes.csv" }
@@ -520,6 +516,7 @@ names:
   BIG: Big Lots
   BJS: BJ Services
   BMC: BMC Software
+  BMS: Bemis Company
   BNI: Burlington Northern Santa Fe
   BRCM: Broadcom Corp.
   BRL: Barr Pharmaceuticals
@@ -569,7 +566,6 @@ names:
   DELL.2013: Dell
   DF: Dean Foods
   DFS: Discover Financial
-  DISCA: "Discovery, Inc."
   DISCK: "Discovery, Inc."
   DISH: Dish Network
   DNB: "Dun & Bradstreet"
@@ -722,7 +718,6 @@ names:
   PLL: Pall Corporation
   POM: Pepco Holdings
   PTV: Pactiv
-  PX: Praxair
   PXD: Pioneer Natural Resources
   Q.2011: Qwest Communications
   QEP: QEP Resources
@@ -806,7 +801,6 @@ names:
   WFR: MEMC Electronic Materials
   WFT: Weatherford International
   WIN: Windstream Holdings
-  WLTW: Willis Towers Watson
   WM.2008: Washington Mutual
   WPX: WPX Energy
   WU: Western Union

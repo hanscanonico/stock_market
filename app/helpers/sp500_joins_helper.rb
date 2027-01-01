@@ -6,6 +6,7 @@ module Sp500JoinsHelper
   def sp500_join_change(growth, precision: 0) = article_percent(growth && growth_percent(growth), precision: precision)
   def sp500_join_share(share) = article_share(share * 100)
   def sp500_join_points(points) = article_percent(points.round, precision: 0, unit: false)
+  def sp500_join_distance(points) = article_number(points.abs.round, precision: 0)
   def sp500_join_day(date) = l(date, format: t("sp500_joins.list.day"))
 
   def sp500_join_answer(page)
@@ -14,11 +15,18 @@ module Sp500JoinsHelper
     return t("sp500_joins.answer.none") unless before && after
 
     key = before.line.middle > after.line.middle ? "before_html" : "plain_html"
-    t("sp500_joins.answer.#{key}", count: before.line.count, before: sp500_join_change(before.line.middle),
-                                   before_index: sp500_join_change(before.index),
-                                   after: sp500_join_change(after.line.middle),
-                                   ahead: sp500_join_share(after.line.ahead),
-                                   earlier: sp500_join_share(after.earlier.ahead))
+    answer = t("sp500_joins.answer.#{key}", count: before.line.count, before: sp500_join_change(before.line.middle),
+                                            before_index: sp500_join_change(before.index),
+                                            after: sp500_join_change(after.line.middle),
+                                            ahead: sp500_join_share(after.line.ahead),
+                                            earlier: sp500_join_share(after.earlier.ahead))
+    safe_join([answer, sp500_join_alike(page)].compact, " ")
+  end
+
+  def sp500_join_alike(page)
+    return unless (alike = page.alike)
+
+    t("sp500_joins.answer.#{page.alike_close? ? 'alike_close' : 'alike_apart'}", alike: sp500_join_share(alike.ahead))
   end
 
   def sp500_join_horizon(key) = t("sp500_joins.horizons.names.#{key}")

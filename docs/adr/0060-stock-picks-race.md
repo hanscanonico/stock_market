@@ -50,8 +50,8 @@ other line must follow from the closes of the year before, which the app stores 
 ## Consequences
 
 - Each December, the coming year needs its lists under `lists:` and `races:`. `StockPicksRaceCheckJob` asks for them
-  every day from December 15, as they come out during the month. The members are `config/sp500.yml`'s, which
-  `Sp500CheckJob` watches (ADR 0065).
+  every day from December 15, as they come out during the month, and from January 2 to 15 for the S&P 500's members
+  at the end of the year just over, until `config/sp500.yml` states them (ADR 0065).
 - Members not priced here (two in 2025, bought during 2026) are left out of the rankings and the draws.
 - While the Dogs' page and the race stand at different closes, for the hours a late close takes, their figures
   differ; at the same close they are equal (`spec/presenters/stock_picks_races/show_page_spec.rb`).

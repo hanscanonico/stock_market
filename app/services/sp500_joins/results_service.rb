@@ -32,19 +32,25 @@ module Sp500Joins
     # index, and the middle growth.
     Earlier = Data.define(:count, :rose, :ahead, :middle)
 
-    # +earlier+ is { [first session, last session] => Earlier }.
-    Result = Data.define(:additions, :earlier, :newest)
+    # +earlier+ is { [first session, last session] => Earlier }, +alike+ { [symbol, start] => Earlier } of the members
+    # that had risen about as much as that new member in the year before it joined (AlikeService).
+    Result = Data.define(:additions, :earlier, :newest, :alike)
+
+    # Each member's spell, and its closes on the days asked for.
+    SPANS_AND_BARS = <<~SQL.squish
+      spans AS (
+        SELECT * FROM unnest(ARRAY[:span_assets]::bigint[], ARRAY[:joined]::date[], ARRAY[:left]::date[])
+                        AS s (asset_id, joined_on, left_on)),
+      bars AS MATERIALIZED (
+        SELECT asset_id, date, close::float8 AS close FROM asset_values
+        WHERE asset_id = ANY(ARRAY[:span_assets]::bigint[]) AND date = ANY(ARRAY[:days]::date[]))
+    SQL
 
     EARLIER = <<~SQL.squish
       WITH windows AS (
              SELECT * FROM unnest(ARRAY[:ids]::int[], ARRAY[:firsts]::date[], ARRAY[:lasts]::date[],
                                   ARRAY[:index_growths]::float8[]) AS w (id, first_day, last_day, index_growth)),
-           spans AS (
-             SELECT * FROM unnest(ARRAY[:span_assets]::bigint[], ARRAY[:joined]::date[], ARRAY[:left]::date[])
-                             AS s (asset_id, joined_on, left_on)),
-           bars AS MATERIALIZED (
-             SELECT asset_id, date, close::float8 AS close FROM asset_values
-             WHERE asset_id = ANY(ARRAY[:span_assets]::bigint[]) AND date = ANY(ARRAY[:days]::date[])),
+           #{SPANS_AND_BARS},
            growths AS (
              SELECT windows.id, windows.index_growth, last_bar.close / first_bar.close AS growth
              FROM windows
@@ -68,7 +74,8 @@ module Sp500Joins
 
       cache_until_stock_sync("sp500_joins", Sp500::DIGEST, last) do
         additions = Sp500.additions(newest).map { addition(it) }
-        Result.new(additions: additions, earlier: earlier(additions), newest: newest)
+        Result.new(additions: additions, earlier: earlier(additions), newest: newest,
+                   alike: AlikeService.call(additions, span_binds))
       end
     end
 

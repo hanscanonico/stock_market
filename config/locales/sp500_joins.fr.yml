@@ -11,6 +11,8 @@ fr:
     answer:
       before_html: "<strong>L'essentiel de la hausse vient avant.</strong> L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres a pris %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle a pris %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
       plain_html: "L'année précédant son entrée, celle du milieu parmi %{count} nouveaux membres a pris %{before}, contre %{before_index} en moyenne pour le S&P 500. L'année suivante, elle a pris %{after}, et %{ahead} des nouveaux membres ont battu l'indice, contre %{earlier} des membres déjà présents sur les mêmes jours."
+      alike_close: "Les membres déjà présents qui avaient autant monté l'année d'avant ont fait presque pareil : %{alike} d'entre eux ont battu l'indice."
+      alike_apart: "Même à côté des membres déjà présents qui avaient autant monté l'année d'avant, dont %{alike} ont battu l'indice, les nouveaux membres ont fait moins bien."
       none: "Trop peu de cours sont encore enregistrés pour compter les nouveaux membres."
     intro: "Chaque société choisie par le S&P 500 depuis 2008 et suivie ici, depuis la dernière clôture avant son entrée, dividendes compris, face à un fonds S&P 500 (SPY) et aux membres déjà présents, sur les mêmes jours."
     horizons:
@@ -35,6 +37,7 @@ fr:
       each_time: "≈%{count}"
       rules: "Une action ne compte pour une période qu'une fois la période entière écoulée, et seulement si elle est encore cotée ici à la fin : les effectifs baissent quand les périodes s'allongent. ≈ est le nombre moyen de membres déjà présents cotés aux deux bouts."
       chosen_html: "<strong>L'année avant a son propre point de comparaison.</strong> Une société est choisie parce qu'elle a grandi : %{ahead} des nouveaux membres avaient battu l'indice l'année précédant leur entrée, contre %{earlier} des membres déjà présents sur la même année."
+      alike_html: "<strong>À côté des actions qui avaient autant monté.</strong> Les nouveaux membres avaient bien plus monté que la plupart des membres l'année d'avant. À côté des membres déjà présents dont la hausse sur cette année se plaçait à moins de 10 rangs sur 100 de celle du nouveau membre, %{alike} de ceux-ci ont battu l'indice l'année d'après, contre %{ahead} des nouveaux membres. En tirant à nouveau les jours, cet écart pourrait se situer n'importe où entre %{low} et %{high} points. La taille n'est pas comparée : les nouveaux membres comptent parmi les plus petits de l'indice, et la taille des sociétés n'est pas gardée ici."
       mean: "La moyenne après un an, %{mean}, est plus proche des %{index} de l'indice que ne l'est celle du milieu, parce que quelques actions ont très bien marché : %{name} a fini sa première année %{points} points devant l'indice."
       certainty: "Les %{count} nouveaux membres comptés après un an sont entrés en seulement %{days} jours différents, plusieurs à la fois lors des changements de chaque trimestre : le marché d'une même saison pèse sur beaucoup d'entre eux à la fois. En tirant à nouveau les jours plutôt que les actions, l'écart entre les parts des deux lignes devant l'indice après un an pourrait se situer n'importe où entre %{low} et %{high} points."
     missing:
@@ -68,8 +71,8 @@ fr:
           one: "%{count} n'est pas suivie ici"
           other: "%{count} ne sont pas suivies ici"
       spin_offs:
-        one: "La société détachée d'un membre, entrée dès son premier jour de cotation sans clôture antérieure, ne compte pas non plus."
-        other: "Les %{count} sociétés détachées de membres, entrées dès leur premier jour de cotation sans clôture antérieure, ne comptent pas non plus."
+        one: "La société détachée d'un membre ne compte pas non plus : l'indice l'a reprise de sa maison mère plutôt que de la choisir, souvent à quelques jours de sa première cotation."
+        other: "Les %{count} sociétés détachées de membres ne comptent pas non plus : l'indice les a reprises de leur maison mère plutôt que de les choisir, souvent à quelques jours de leur première cotation."
       which_way: "Une société rachetée finit souvent sur un bond, une faillite près de zéro, et une société sortie faute de taille avait le plus souvent baissé : leur absence peut flatter les chiffres comme les desservir, et rien ici ne dit de combien. Les membres déjà présents manquent des mêmes sortes de sociétés."
     chart:
       title: "Le nouveau membre du milieu face à l'indice, mois par mois"
@@ -121,7 +124,7 @@ fr:
       not_guessed: "Seuls les changements annoncés par S&P : cette page ne devine pas qui entre ensuite. Un changement rejoint les membres le jour venu."
     list:
       title: "Chaque société choisie par l'indice, année par année"
-      intro: "La date est la première séance comme membre. Chaque variation part de la dernière clôture qui la précède, face au fonds S&P 500 sur les mêmes séances ; le jour de l'annonce est la séance qui suit l'annonce de S&P. Les sociétés détachées d'un membre, entrées dès leur premier jour, ne figurent pas dans la liste."
+      intro: "La date est la première séance comme membre. Chaque variation part de la dernière clôture qui la précède, face au fonds S&P 500 sur les mêmes séances ; le jour de l'annonce est la séance qui suit l'annonce de S&P, et un tiret y signifie qu'aucune annonce n'a pu être datée ou qu'aucune clôture n'est gardée ce jour-là. Les sociétés détachées d'un membre ne figurent pas dans la liste."
       table: "Chaque société choisie par le S&P 500 depuis 2008 : l'année avant, le jour de l'annonce et l'année après, chacun face au S&P 500"
       columns:
         stock: "Action"

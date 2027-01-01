@@ -18,8 +18,8 @@ RSpec.describe Sp500 do
     end
   end
 
-  context "when out and leaves when in" do
-    it "makes each change once: a company joins" do
+  context "with every change made in order" do
+    it "has a company join only while out and leave only while in" do
       held = described_class.members_on(described_class::KNOWN_FROM).to_set
       wrong = described_class::CHANGES.reverse.each_with_object([]) do |change, found|
         found << [change.date, change.joined] if change.joined && held.include?(change.joined)
@@ -95,6 +95,29 @@ RSpec.describe Sp500 do
       expect(described_class.spans.map(&:deconstruct))
         .to contain_exactly(["B", described_class::KNOWN_FROM, Date.new(2026, 6, 1)], ["A", described_class::KNOWN_FROM, nil],
                             ["C", Date.new(2026, 6, 1), nil])
+    end
+  end
+
+  context "with changes on both sides of the file's members" do
+    before do
+      stub_sp500(members: %w[A C E], members_on: Date.new(2026, 12, 31), changes: [
+        { date: Date.new(2026, 6, 1), joined: "C", left: "B", why: "size", source: "https://example.com/c" },
+        { date: Date.new(2026, 12, 31), joined: "E", left: "F", why: "size", source: "https://example.com/e" },
+        { date: Date.new(2027, 3, 1), joined: "D", left: "A", why: "size", source: "https://example.com/d" }
+      ])
+    end
+
+    it "counts a company in from its first day, and out from the day it leaves", :aggregate_failures do
+      expect(described_class.members_on(Date.new(2026, 5, 29))).to eq(%w[A B F])
+      expect(described_class.members_on(Date.new(2026, 6, 1))).to eq(%w[A C F])
+      expect(described_class.members_on(Date.new(2026, 12, 30))).to eq(%w[A C F])
+      expect(described_class.members_on(Date.new(2026, 12, 31))).to eq(%w[A C E])
+      expect(described_class.members_on(Date.new(2027, 2, 26))).to eq(%w[A C E])
+      expect(described_class.members_on(Date.new(2027, 3, 1))).to eq(%w[C D E])
+    end
+
+    it "counts a company among the additions from its first day" do
+      expect(described_class.additions(Date.new(2026, 6, 1)).map(&:joined)).to eq(["C"])
     end
   end
 end
