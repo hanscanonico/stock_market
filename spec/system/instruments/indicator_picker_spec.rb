@@ -84,6 +84,20 @@ RSpec.describe "Indicator picker" do
       expect(page).to have_drawn_pane("rsi").and have_no_css(".indicator-picker-dialog[open]")
     end
 
+    it "takes no second press while the first indicator is on its way", :aggregate_failures do
+      visit instrument_path(stock.symbol)
+      click_button I18n.t("indicator_picker.add_indicator")
+      page.execute_script(<<~JS)
+        const pressed = () => getComputedStyle(document.querySelector("#picker_add_macd")).pointerEvents
+        window.presses = [pressed()]
+        addEventListener("turbo:submit-start", () => window.presses.push(pressed()))
+      JS
+      find("[data-abbr='rsi'] button").click
+
+      expect(page).to have_drawn_pane("rsi")
+      expect(page.evaluate_script("window.presses")).to eq(%w[auto none])
+    end
+
     it "explains an indicator that no guide covers, without a link", :aggregate_failures do
       visit instrument_path(stock.symbol, parabolic_sar_enabled: 1)
 

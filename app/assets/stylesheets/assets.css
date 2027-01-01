@@ -782,6 +782,9 @@ a.returns-cell:focus-visible { outline-offset: calc(-1 * var(--border-width-2));
   inset: 0;
 }
 
+/* A second press would cancel the first, whose indicator would never come. */
+.indicator-picker-list[aria-busy="true"] .indicator-picker-row { pointer-events: none; }
+
 .unchanged {
   color: var(--ink-muted);
   font-weight: var(--font-weight-semibold);
