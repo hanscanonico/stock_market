@@ -20,6 +20,8 @@ module ColumnChartsHelper
   # Down from the last one, which always has its name.
   def every_other_name(names) = names.reverse.each_with_index.map { |name, index| name if index.even? }.reverse
 
+  def end_names(columns, first, last) = [first, *([nil] * (columns.size - 2)), last]
+
   def year_names(years)
     step = years.size > MOST_YEARS_BY_FIVE ? 10 : 5
     years.map { |year| year if (year % step).zero? }

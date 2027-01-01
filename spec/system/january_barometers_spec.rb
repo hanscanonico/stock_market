@@ -45,6 +45,23 @@ RSpec.describe "January barometer" do
                                                    "2020 | +10.0% | +20.0% | −10.0% | +8.0%"])
     end
 
+    it "draws what followed each January, from the best to the worst", :aggregate_failures do
+      seed_indexes(Date.new(2022, 1, 5))
+      visit "/january-barometer"
+
+      chart = first("figure", text: "What the rest of the year did, from the best January to the worst")
+      expect(JSON.parse(chart["data-chart-reading-points-value"]).map(&:last))
+        .to eq(["2020 · February to December −10.0% · January +20.0%", "2021 · February to December +20.0% · January −10.0%"])
+      expect(chart.find(".small-chart-names", visible: :all).text(:all).squish).to eq("Best January Worst January")
+    end
+
+    it "draws nothing before two years are complete" do
+      seed_indexes(Date.new(2021, 2, 1))
+      visit "/january-barometer"
+
+      expect(page).to have_css("h2", text: "S&P 500").and have_no_css("figure")
+    end
+
     it "puts the CAC 40 first in French, with January only", :aggregate_failures do
       seed_indexes(Date.new(2022, 1, 14))
       visit "/fr/january-barometer"

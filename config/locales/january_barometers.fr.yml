@@ -18,6 +18,11 @@ fr:
     start_so_far_html: "<strong>Cinq premières séances de %{year}, du %{from} au %{to} : %{change}</strong>, %{as_of}."
     closes: "Clôtures jusqu'au %{date}."
     answer: "Après un mois de janvier en hausse, le %{name} a monté de février à décembre dans %{up} des cas. Après un mois de janvier en baisse, dans %{down} des cas. Toutes années confondues : %{any}."
+    chart:
+      title: "Ce qu'a fait la suite de l'année, du meilleur mois de janvier au pire"
+      label: "%{name}\_: variation de février à décembre, du meilleur mois de janvier au pire"
+      best: "Meilleur janvier"
+      worst: "Pire janvier"
     record_table: "%{name} : ce qui a suivi le début de l'année"
     years_table: "%{name}, année par année"
     columns:

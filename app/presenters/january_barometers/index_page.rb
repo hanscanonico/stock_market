@@ -22,6 +22,13 @@ module JanuaryBarometers
       end
 
       def january_so_far(live) = LiveQuotes::PeriodSoFar.january_of(result.under_way[:january], live)
+
+      # {year => [change from February on, change in January]}, best January first.
+      def chart
+        full = result.years.select { it.january&.rest }.sort_by { -it.january.change }
+        Charts::Columns.new(full.to_h { [it.year, [it.january.rest, it.january.change]] }) if full.many?
+      end
+
       def answer? = [record(:january).up, record(:january).down].all? { |summary| summary.total.positive? }
     end
 
