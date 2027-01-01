@@ -83,7 +83,7 @@ RSpec.describe "The matches of a screen at the current price", :js do
     late = undecided_stock("LATE")
     emulate_width(320)
     visit "/fr/screeners/oversold-stocks"
-    expect(find_by_id("new_matches")).to have_text("Affichées pendant l'ouverture de New York").and have_no_text("LATE")
+    expect(find_by_id("new_matches")).to have_text("Pendant l'ouverture de New York, les nouvelles actions").and have_no_text("LATE")
 
     publish(live_quote("LATE", price: late.current_price - 15, previous_close: late.current_price))
     price_moves_to(63.05)
@@ -101,7 +101,7 @@ RSpec.describe "The matches of a screen at the current price", :js do
     visit screeners_path(locale: :fr, category: "stock", indicator_kind: "rsi", period: 14, output: "value",
                          comparator: "is_below", threshold: 30)
     expect(match).to have_text("61,00 $")
-    expect(find_by_id("new_matches")).to have_text("Affichés pendant l'ouverture de leurs marchés").and have_no_text("LATE")
+    expect(find_by_id("new_matches")).to have_text("Pendant l'ouverture de leurs marchés, les nouveaux actifs").and have_no_text("LATE")
 
     publish(live_quote("LATE", price: late.current_price - 15, previous_close: late.current_price))
     price_moves_to(63.05)

@@ -46,8 +46,6 @@ module ScreenersHelper
     link_to t(text, count: new_matches.rows.size), "#new_matches", data: { turbo: false }
   end
 
-  def no_new_matches(new_matches) = t(new_matches.started? ? "new_matches.none" : "new_matches.closed")
-
   def screen_results_note(results, list, values_now)
     note = "screener.results.at_the_close"
     note = values_now.price_crossing? ? "screen_values.crossing_note" : "screen_values.note" if values_now.followed?
