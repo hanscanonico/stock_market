@@ -18,6 +18,15 @@ RSpec.describe Arena::DailyJob do
     allow(Arena::MonkeysJob).to receive(:perform_later)
     allow(Arena::LettersJob).to receive(:perform_later)
     allow(Arena::KeptValuesJob).to receive(:perform_later)
+    allow(Arena::WinnersAndLosersJob).to receive(:perform_later)
+  end
+
+  it "works out what the Claude agents sold and kept once every agent had its turn" do
+    allow(Arena::WinnersAndLosersJob).to receive(:perform_later).and_call_original
+    stock_with_history("M0", [100, 101], day1 - 1.day)
+    create(:arena_agent, strategy_key: "momentum_5d", horizon: "week")
+
+    expect { described_class.perform_now }.to have_enqueued_job(Arena::WinnersAndLosersJob).once
   end
 
   it "values the settled rounds' first purchases once every agent had its turn" do

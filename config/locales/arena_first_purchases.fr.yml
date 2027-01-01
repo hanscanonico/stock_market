@@ -30,9 +30,6 @@ fr:
             cost: "Impossible de dire encore si les ordres après le premier jour ont aidé. Jusqu'ici, ils ont coûté %{mean} par manche en moyenne, mais quelques jours de départ font la différence."
             added: "Impossible de dire encore si les ordres après le premier jour ont aidé. Jusqu'ici, ils ont rapporté %{mean} par manche en moyenne, mais quelques jours de départ font la différence."
             none: "Impossible de dire encore si les ordres après le premier jour ont aidé\_: jusqu'ici, ils ont changé la manche moyenne de moins de 0,1 point."
-          points:
-            one: "%{value}\_point"
-            other: "%{value}\_points"
           counted:
             one: "Seules comptent ici les manches jouées dès leur premier jour\_: %{rounds} avec des ordres ensuite, toutes commencées le même jour."
             other: "Seules comptent ici les manches jouées dès leur premier jour\_: %{rounds} avec des ordres ensuite, commencées sur %{count} jours différents."

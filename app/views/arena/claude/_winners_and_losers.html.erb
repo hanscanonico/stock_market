@@ -1,0 +1,63 @@
+<%# locals: (sales:) %>
+<section id="winners-and-losers" class="mb-6">
+  <h2><%= t("arena.claude.winners_and_losers.title") %></h2>
+  <p><%= t("arena.claude.winners_and_losers.lead") %></p>
+  <p id="winners-and-losers-found" class="mb-3"><%= arena_sales_found(sales) %></p>
+  <ol id="winners-and-losers-bars" class="pattern-bars sell-bars" role="list">
+    <% arena_sales_rows(sales).each do |row| %>
+      <% name, about = arena_sales_name(sales, row) %>
+      <li>
+        <p class="pattern-bars-name text-base font-semibold"><%= name %><% if about %> <span class="text-muted text-xs font-normal"><%= about %></span><% end %></p>
+        <% if row.enough? %>
+          <dl class="pattern-bars-pair">
+            <% arena_sales_bars(row).each do |side, size, share| %>
+              <div class="pattern-bars-row">
+                <dt><%= t("arena.claude.winners_and_losers.#{side}") %></dt>
+                <dd class="text-sm">
+                  <span class="pattern-bar sell-bar-<%= side %>" style="--size: <%= size %>%"></span>
+                  <span class="nowrap"><%= share %></span>
+                </dd>
+              </div>
+            <% end %>
+          </dl>
+        <% else %>
+          <p class="text-sm text-muted m-0"><%= arena_sales_too_few(row) %></p>
+        <% end %>
+      </li>
+    <% end %>
+  </ol>
+  <p class="text-xs text-muted mt-3"><%= t("arena.claude.winners_and_losers.note") %> <%= link_to t("arena.claude.winners_and_losers.source"), Arena::WinnersAndLosers::SOURCE, rel: "noopener" %></p>
+  <details class="arena-more">
+    <summary><%= t("arena.claude.winners_and_losers.how.summary") %></summary>
+    <ul class="text-sm">
+      <% t("arena.claude.winners_and_losers.how.points").each do |point| %>
+        <li><%= point %></li>
+      <% end %>
+    </ul>
+    <% if sales.bands.any? %>
+      <h3><%= t("arena.claude.winners_and_losers.how.bands_title") %></h3>
+      <p class="text-sm text-muted"><%= t("arena.claude.winners_and_losers.how.bands_lead") %></p>
+      <div class="assets-table-container arena-compact">
+        <table id="winners-and-losers-bands" class="assets-table arena-singles">
+          <thead>
+            <tr>
+              <th scope="col"><%= t("arena.claude.winners_and_losers.how.band") %></th>
+              <th scope="col" class="text-right"><%= t("arena.claude.winners_and_losers.how.sold") %></th>
+            </tr>
+          </thead>
+          <tbody>
+            <% sales.bands.each do |band| %>
+              <tr>
+                <th scope="row"><%= arena_sales_band(band) %></th>
+                <td class="font-mono text-right nowrap"><%= arena_sales_share(band.sold_pct, band.sold, band.positions) %></td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% end %>
+  </details>
+  <h3 class="mt-6"><%= t("arena.claude.winners_and_losers.paid.title") %></h3>
+  <p id="winners-and-losers-paid"><%= arena_sales_paid(sales.paid) %></p>
+  <p class="text-xs text-muted"><%= t("arena.claude.winners_and_losers.paid.scope") %></p>
+</section>

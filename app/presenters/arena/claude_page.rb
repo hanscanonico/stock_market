@@ -64,6 +64,7 @@ module Arena
     end
 
     def trading_helped = @trading_helped ||= TradingHelped.build(rounds: claude_rounds)
+    def winners_and_losers = @winners_and_losers ||= WinnersAndLosersService.call
 
     def agreement
       @agreement ||= PurchaseAgreement.new(PurchaseAgreementService.call(round_ids: round_ids),
