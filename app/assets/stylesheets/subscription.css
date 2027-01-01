@@ -80,9 +80,9 @@
   font-size: var(--font-size-sm);
 }
 
-/* The card shows the price that the button charges. */
-.pricing-plan-pro:has([value="yearly"]:checked) .pricing-monthly,
-.pricing-plan-pro:not(:has([value="yearly"]:checked)) .pricing-yearly { display: none; }
+/* The page shows the price that its buttons charge. */
+.pricing-page:has([value="yearly"]:checked) .pricing-monthly,
+.pricing-page:not(:has([value="yearly"]:checked)) .pricing-yearly { display: none; }
 
 .pricing-billings {
   margin: 0 0 var(--space-3);
@@ -177,6 +177,16 @@
   break-inside: avoid;
 }
 
+.pricing-end { margin-top: var(--space-10); }
+
+.pricing-end-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.pricing-end-buttons .btn { white-space: normal; }
+
 @media (max-width: 60em) {
   .pricing-page { --plan-width: 14rem; }
 }
@@ -228,6 +238,10 @@
   .pricing-plan > :not(h2, .pricing-price) { grid-column: 1 / -1; }
 
   .pricing-plan-pro { padding-inline: var(--space-4); }
+
+  .pricing-end-buttons { flex-direction: column; }
+
+  .pricing-end-buttons .btn { width: 100%; }
 }
 
 /* A phone with its text enlarged: the name of a rule stands above its two values. */

@@ -222,6 +222,7 @@ en:
       create_account: "Create a free account"
       current_plan: "Your current plan"
       subscribe: "Subscribe to Pro"
+      choose: "Choose your plan"
       billing: "Renews by itself. Cancel at any time from your account page."
       billings:
         legend: "How often you pay"
