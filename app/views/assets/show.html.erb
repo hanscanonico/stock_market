@@ -1,7 +1,8 @@
 <% set_seo(
      title: @show.search_texts.title,
      description: @show.search_texts.description,
-     canonical: instrument_url(@show.asset.symbol)
+     canonical: instrument_url(@show.asset.symbol),
+     share_picture: @show.share_picture
    ) %>
 <%= json_ld({
       "@context" => "https://schema.org",

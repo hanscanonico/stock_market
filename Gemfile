@@ -26,6 +26,9 @@ gem "csv"
 # Pagination [https://github.com/ddnexus/pagy]
 gem "pagy", "~> 43.8"
 
+# Share pictures through the image's libvips, required where drawn: a missing library never stops a boot
+gem "ruby-vips", require: false
+
 # Authentication
 gem "devise"
 

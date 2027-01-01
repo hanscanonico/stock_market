@@ -1,0 +1,18 @@
+en:
+  share_pictures:
+    closes: "Closes from %{from} to %{to}"
+    instrument:
+      dates: "Close of %{date}"
+      year: "Over one year"
+      since: "Since %{date}"
+      alt: "%{name}: its closes over one year, with its change"
+    comparison:
+      subtitle: "Change from the same close"
+      alt: "%{first} and %{second}: their change from the same close"
+    backtest:
+      dates: "%{from} to %{to}"
+      strategy: "The strategy"
+      holding: "Simply holding %{asset}"
+      alt: "What the strategy made, beside simply holding, with the dates of the test"
+    sentence:
+      alt: "The page's answer in one sentence, with the dates of its closes"

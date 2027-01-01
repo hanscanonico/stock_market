@@ -124,6 +124,10 @@ jobs:
           (cat /opt/google/chrome/chrome /opt/google/chrome/*.pak /opt/google/chrome/*.dat /opt/google/chrome/*.bin || true
            timeout 120 google-chrome --headless --no-sandbox --disable-gpu --dump-dom 'data:text/html,<p>warm</p>') > /dev/null 2>&1 &
 
+      # Share pictures draw through libvips, as in the Docker image (docs/adr/0070-share-pictures.md).
+      - name: Install libvips
+        run: ( (sudo apt-get update -qq && sudo apt-get install --no-install-recommends -y libvips42t64); echo "$?" > /tmp/libvips.status ) > /tmp/libvips.log 2>&1 &
+
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
         with:
@@ -153,6 +157,11 @@ jobs:
       # Each matrix job has its own Postgres, and `--only-group` spawns a
       # single worker that parallel_tests always assigns TEST_ENV_NUMBER=''
       # — so every node uses the unsuffixed test database.
+      - name: Wait for libvips
+        run: |
+          timeout 300 bash -c 'until [ -s /tmp/libvips.status ]; do sleep 1; done'
+          [ "$(cat /tmp/libvips.status)" = 0 ] || { cat /tmp/libvips.log; exit 1; }
+
       - name: Run tests
         run: |
           group_by=()

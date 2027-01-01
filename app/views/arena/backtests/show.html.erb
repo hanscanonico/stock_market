@@ -1,4 +1,4 @@
-<% set_seo(title: @page.title, description: arena_backtest_description(@page), noindex: true) %>
+<% set_seo(title: @page.title, description: arena_backtest_description(@page), noindex: true, share_picture: arena_backtest_share_picture(@page)) %>
 <% turbo_refreshes_with method: :morph, scroll: :preserve %>
 <%= turbo_stream_from @page.backtest if @page.live_updates? %>
 

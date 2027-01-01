@@ -1,4 +1,4 @@
-<% set_seo(**market_event_seo(@page), canonical: market_event_path(@page.asset.symbol, @page.event), noindex: !@page.listed?) %>
+<% set_seo(**market_event_seo(@page), canonical: market_event_path(@page.asset.symbol, @page.event), noindex: !@page.listed?, share_picture: @page.share_picture) %>
 
 <div class="container container-narrow mt-6 mb-6">
   <%= heading_under t("market_events.show.back"), market_events_path, market_event_title(@page.asset, @page.event) %>

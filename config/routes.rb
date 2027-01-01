@@ -82,6 +82,15 @@ Rails.application.routes.draw do
   # English stays unprefixed, so /en is deliberately not a route.
   scope "(:locale)", locale: /fr/ do
     resource :search, only: :show
+    # Cloudflare keeps a file by the extension of its address.
+    scope "share-pictures", controller: :share_pictures, format: false, as: :share_picture do
+      get "instruments/:symbol.png", action: :instrument, as: :instrument, constraints: { symbol: %r{[^/]+} }
+      get "compare/:pair.png", action: :comparison, as: :comparison, constraints: { pair: %r{[^/]+} }
+      get "backtests/:token.png", action: :backtest, as: :backtest, constraints: { token: /[A-Za-z0-9]+/ }
+      get "what-happened-next/:symbol/:event.png", action: :market_event, as: :market_event,
+                                                   constraints: { symbol: %r{[^/]+}, event: /[a-z0-9-]+/ }
+      get "drawdowns/:symbol.png", action: :drawdown, as: :drawdown, constraints: { symbol: /[A-Z.-]+/ }
+    end
     # Use /instruments instead of /assets to avoid conflict with asset pipeline
     resources :instruments, controller: "assets", only: %i[index show], param: :symbol,
                             constraints: { symbol: %r{[^/]+} } do

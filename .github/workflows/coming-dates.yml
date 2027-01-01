@@ -45,6 +45,10 @@ jobs:
           ruby-version: .ruby-version
           bundler-cache: true
 
+      # Share pictures draw through libvips, as in the Docker image (docs/adr/0070-share-pictures.md).
+      - name: Install libvips
+        run: sudo apt-get update -qq && sudo apt-get install --no-install-recommends -y libvips42t64
+
       - name: Prepare database
         run: bin/rails db:test:prepare
 

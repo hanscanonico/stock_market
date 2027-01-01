@@ -1,0 +1,18 @@
+fr:
+  share_pictures:
+    closes: "Clôtures du %{from} au %{to}"
+    instrument:
+      dates: "Clôture du %{date}"
+      year: "Sur un an"
+      since: "Depuis le %{date}"
+      alt: "%{name} : ses cours de clôture sur un an, et leur évolution"
+    comparison:
+      subtitle: "Évolution depuis la même clôture"
+      alt: "%{first} et %{second} : leur évolution depuis la même clôture"
+    backtest:
+      dates: "Du %{from} au %{to}"
+      strategy: "La stratégie"
+      holding: "Conserver simplement %{asset}"
+      alt: "Ce qu'a donné la stratégie, à côté de la simple conservation, avec les dates du test"
+    sentence:
+      alt: "La réponse de la page en une phrase, avec les dates de ses cours"
