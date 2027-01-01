@@ -36,6 +36,18 @@ RSpec.describe "Golden and death crosses" do
       expect(rows("S&P 500: every death cross and the golden cross that followed").size).to eq(2)
     end
 
+    it "draws the change from each death cross to the next golden cross, oldest first", :aggregate_failures do
+      seed("^GSPC", cycle + ([60] * 160) + ([50] * 190) + ([55] * 90))
+      visit "/golden-death-crosses"
+
+      changes = all("[aria-label^='S&P 500: every death cross'] tbody tr").map { |row| row.all("td").last.text }
+      chart = find("figure", text: "Change from each death cross to the next golden cross")
+      drawn = JSON.parse(chart["data-chart-reading-points-value"]).map { |_, _, (text)| text }
+      expect(drawn.map { |text| text.split(" · ").last }).to eq(changes.grep_v("—").reverse)
+      expect(drawn.size).to eq(2)
+      expect(drawn.first).to match(/\A\w{3} \d+, \d{4} to \w{3} \d+, \d{4} · /)
+    end
+
     it "speaks French, with the CAC 40 first", :aggregate_failures do
       %w[^GSPC ^FCHI].each { |symbol| seed(symbol) }
       visit "/fr/golden-death-crosses"

@@ -35,6 +35,10 @@ en:
       any: "Any day"
       cases: "%{rises} of %{total}"
       legend: "The median change, and below it how often the index was higher."
+    chart:
+      title: "Change from each death cross to the next golden cross"
+      label: "%{name}: change from each death cross to the next golden cross, oldest first"
+      dates: "%{death} to %{golden}"
     table: "%{name}: every death cross and the golden cross that followed"
     columns:
       death: "Death cross"

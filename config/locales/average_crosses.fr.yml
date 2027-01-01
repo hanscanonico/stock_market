@@ -35,6 +35,10 @@ fr:
       any: "N'importe quel jour"
       cases: "%{rises}/%{total}"
       legend: "La variation médiane et, en dessous, la fréquence à laquelle l'indice était plus haut."
+    chart:
+      title: "Variation de chaque death cross au golden cross suivant"
+      label: "%{name}\_: variation de chaque death cross au golden cross suivant, du plus ancien au plus récent"
+      dates: "%{death} – %{golden}"
     table: "%{name}\_: chaque death cross et le golden cross qui l'a suivi"
     columns:
       death: "Death cross"

@@ -7,6 +7,7 @@
     <li class="mt-1"><%= text %></li>
   <% end %>
 </ul>
+<%= render "shared/column_chart", chart: index.chart, **crosses_chart_words(index) if index.finished.many? %>
 <p class="text-muted text-sm mt-4"><%= t("average_crosses.after.legend") %></p>
 <div class="period-table-container mt-2" role="region" tabindex="0" aria-label="<%= t("average_crosses.after.table", name: index.name) %>">
   <table class="period-table period-table-compact">
