@@ -236,13 +236,13 @@ RSpec.describe "Alpha Arena — user agents" do
     it "keeps the assets chosen for one's own rules while another strategy is looked at", :aggregate_failures do
       create(:stock, symbol: "AAPL", name: "Apple Inc.", asset_values_count: 2)
       visit new_arena_agent_path
-      expect(page).to have_no_css(".ts-control")
+      expect(page).to have_no_css("#config_symbols + .ts-wrapper")
 
       select "Assets I choose", from: "What to trade"
       find_by_id("config_symbols-ts-control").send_keys("AAPL")
       find(".ts-dropdown .option", text: "AAPL (").click
       select "Momentum Rider", from: I18n.t("arena.agents.form.strategy")
-      expect(page).to have_no_css(".ts-control").and have_no_select("What to trade")
+      expect(page).to have_no_css("#config_symbols + .ts-wrapper").and have_no_select("What to trade")
 
       select I18n.t("arena.rulebook.name"), from: I18n.t("arena.agents.form.strategy")
       expect(page).to have_css(".ts-control .item", text: "AAPL (Apple Inc.)")

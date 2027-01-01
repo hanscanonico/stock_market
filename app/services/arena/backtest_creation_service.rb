@@ -75,7 +75,8 @@ module Arena
       earliest&.before?(backtest.ends_on) ? [years_ago, earliest].max : years_ago
     end
 
-    def earliest_start(backtest) = @earliest_start ||= EarliestBacktestStartService.call(agent: backtest.agent)
+    def earliest_start(backtest) = @earliest_start ||= earliest_service(backtest).call
+    def earliest_service(backtest) = @earliest_service ||= EarliestBacktestStartService.new(agent: backtest.agent)
 
     def origin
       Backtest.without_series.find_by(token: @params[:from].to_s) if @params[:from].present?
@@ -108,7 +109,9 @@ module Arena
         reason = backtest.universe_symbols.any? ? :too_little_history : :book_never_fills
         backtest.errors.add(:base, reason, count: backtest.agent.strategy.top_n)
       elsif backtest.starts_on < earliest
-        backtest.errors.add(:starts_on, :before_history, date: I18n.l(earliest))
+        watched = earliest_service(backtest).watched_starts.key(earliest)
+        backtest.errors.add(:starts_on, watched ? :before_watched_history : :before_history,
+                            date: I18n.l(earliest), asset: watched && Asset.named(watched).name_in_text)
       end
       backtest.errors.empty?
     end

@@ -36,8 +36,10 @@ module Arena
     def limit? = Rulebook::LIMITS.key?(field.to_sym)
     def of_rotation? = Rotation::NUMBERS.include?(field)
 
+    # A price has no scale to move a level along: it is set against a number only in a rule that reads another
+    # instrument, in that instrument's unit.
     def movable?
-      value.present? && value.nonzero? && (field != "period" || indicator_config.takes_period?)
+      value.present? && value.nonzero? && indicator != "price" && (field != "period" || indicator_config.takes_period?)
     end
 
     # An RSI is never above 100: a level moved past the end of the scale would never be reached.

@@ -49,4 +49,27 @@ RSpec.describe Arena::EarliestBacktestStartService do
       expect(held).to match([%w[SPY], contain_exactly("SPY", "VEU")])
     end
   end
+
+  context "with a rule that reads another instrument" do
+    def on_qqq(period)
+      { "symbols" => ["TQQQ"], "buy" => [{ "indicator_kind" => "price", "comparator" => "is_above", "compare_kind" => "sma",
+                                           "compare_period" => period, "compare_output" => "value", "watch" => "QQQ" }] }
+    end
+
+    it "waits for the instrument's own history, and for the asset's only as long as the asset's own rules need", :aggregate_failures do
+      fund("TQQQ", first_day)
+      fund("QQQ", Date.new(2024, 6, 3))
+      expect(start_of("custom_rules", on_qqq(100))).to eq(Date.new(2025, 2, 3)) # the asset's month of ranking
+
+      Asset.find_by(symbol: "QQQ").asset_values.where(date: ...Date.new(2025, 2, 10)).delete_all
+      expect(start_of("custom_rules", on_qqq(20))).to eq(Date.new(2025, 3, 14))
+    end
+
+    it "has none while the instrument has no prices" do
+      fund("TQQQ", first_day)
+      create(:etf, symbol: "QQQ")
+
+      expect(start_of("custom_rules", on_qqq(2))).to be_nil
+    end
+  end
 end

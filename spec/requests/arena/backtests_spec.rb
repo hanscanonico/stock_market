@@ -537,6 +537,31 @@ RSpec.describe "Arena::Backtests" do
         end
       end
 
+      it "offers the alerts on the instrument its rules read, but none on a price level", :aggregate_failures do
+        vix = create(:asset, symbol: "^VIX", name: "CBOE Volatility Index", assetable: build(:assets_index), asset_values_count: 2)
+        create(:etf, symbol: "SPY", asset_values_count: 2)
+        on_vix = ->(buy) { Arena::StrategyRegistry.config_for("custom_rules", { "symbols" => ["SPY"], "buy" => [buy.merge("watch" => "^VIX")] }) }
+
+        backtest.update!(config: on_vix.call("indicator_kind" => "rsi", "period" => 14, "output" => "value", "comparator" => "is_below", "threshold" => 30))
+        get arena_backtest_path(backtest)
+        links = response.parsed_body.css(".arena-alert-links a")
+        expect(links.map { |link| link.text.squish }).to eq(["The VIX has its 14-day RSI crossing below 30", "The VIX has its 14-day RSI crossing above 30"])
+        expect(links.map { |link| Rack::Utils.parse_query(URI(link["href"]).query)["asset_id"] }.uniq).to eq([vix.id.to_s])
+
+        backtest.update!(config: on_vix.call("indicator_kind" => "price", "comparator" => "is_above", "threshold" => 30))
+        get arena_backtest_path(backtest)
+        expect(response.parsed_body.css(".arena-alert-links a").map { |link| link.text.squish }).to eq([])
+      end
+
+      it "says that an instrument its rules read is no longer quoted" do
+        create(:asset, symbol: "^GONE", assetable: build(:assets_index), asset_values_count: 2, current_price_date: 1.year.ago)
+        rule = { "indicator_kind" => "price", "comparator" => "is_above", "threshold" => 30, "watch" => "^GONE" }
+        backtest.update!(config: Arena::StrategyRegistry.config_for("custom_rules", { "symbols" => ["KO"], "buy" => [rule] }))
+        get arena_backtest_path(backtest)
+
+        expect(main_text).to include("Buys when ^GONE is above 30", "^GONE is no longer quoted here, so the rules that read it are never met")
+      end
+
       it "sends every rule again to run it over newer prices" do
         seed_asset_values(create(:stock), [Date.new(2025, 3, 31), Date.new(2025, 4, 1)])
         get arena_backtest_path(backtest)

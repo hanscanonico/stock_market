@@ -154,6 +154,30 @@ RSpec.describe ArenaRecipesHelper do
       expect(I18n.with_locale(:fr) { helper.arena_alert_condition(params) }).to eq("Le prix passe au-dessus de sa moyenne à 200 jours")
     end
 
+    it "name the instrument that a rule watches, in its own unit", :aggregate_failures do
+      fear = { indicator_kind: "price", comparator: "is_above", threshold: 30, watch: "^VIX" }
+      trend = { indicator_kind: "price", comparator: "is_above", compare_kind: "sma", compare_period: 200,
+                compare_output: "value", watch: "QQQ" }
+      calm = { indicator_kind: "rsi", period: 14, comparator: "is_below", threshold: 30, watch: "^VIX" }
+      french = ->(buy) { I18n.with_locale(:fr) { sentences(buy: buy)[1] }.tr("\u00a0", " ") }
+
+      expect(sentences(buy: [fear])[1]).to eq("Buys when the VIX is above 30")
+      expect(french.call([fear])).to eq("Achète quand le VIX est au-dessus de 30")
+      expect(sentences(buy: [trend])[1]).to eq("Buys when the Nasdaq-100 (QQQ) is above its 200-day average")
+      expect(french.call([trend])).to eq("Achète quand le Nasdaq-100 (QQQ) est au-dessus de sa moyenne à 200 jours")
+      expect(sentences(buy: [calm])[1]).to eq("Buys when the VIX has its 14-day RSI below 30")
+      expect(french.call([calm])).to eq("Achète quand le VIX a son RSI à 14 jours en dessous de 30")
+      expect(sentences(buy: [fear.merge(watch: "MC.PA", threshold: 600)])[1]).to eq("Buys when LVMH is above 600 EUR")
+      expect(french.call([fear.merge(watch: "^TNX", threshold: 4.5)])).to eq("Achète quand Taux américain à 10 ans est au-dessus de 4,5 %")
+    end
+
+    it "name the instrument that an alert on a watched rule waits for", :aggregate_failures do
+      params = { "asset_id" => 1, "indicator_kind" => "price", "comparator" => "crosses_above", "threshold" => 30.0, "watch" => "^VIX" }
+
+      expect(helper.arena_alert_condition(params)).to eq("The VIX crosses above 30")
+      expect(I18n.with_locale(:fr) { helper.arena_alert_condition(params) }).to eq("Le VIX passe au-dessus de 30")
+    end
+
     it "have a word for every line that a ready-made strategy reads, in both languages" do
       rules = Arena::RuleTemplate.all.map(&:rulebook).flat_map { |rulebook| rulebook.buy + rulebook.sell }
       specs = rules.map { Indicators::IndicatorSpec.left(it) } + rules.select { it.threshold.blank? }.map { Indicators::IndicatorSpec.compare(it) }

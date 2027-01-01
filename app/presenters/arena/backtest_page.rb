@@ -33,10 +33,7 @@ module Arena
 
     # { buy: params, sell: params } for the alert form, on a test of one asset.
     def alerts
-      return {} unless status_succeeded? && rulebook&.symbols&.one?
-
-      asset_id = Asset.still_quoted.where(symbol: rulebook.symbols).pick(:id)
-      asset_id ? rulebook.alerts.transform_values { |condition| condition.merge("asset_id" => asset_id) } : {}
+      status_succeeded? && rulebook&.symbols&.one? ? rulebook.alert_forms : {}
     end
 
     # For its owner only: the other test may never have been shared.

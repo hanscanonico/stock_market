@@ -9,7 +9,7 @@
     <% alerts.each do |side, params| %>
       <li>
         <%= t("arena.alerts.#{side}") %>
-        <%= alert_link arena_alert_condition(params), new_indicator_alert_path(params), class: "btn btn-outline btn-sm" %>
+        <%= alert_link arena_alert_condition(params), new_indicator_alert_path(params.except("watch")), class: "btn btn-outline btn-sm" %>
       </li>
     <% end %>
   </ul>

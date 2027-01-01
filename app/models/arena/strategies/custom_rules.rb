@@ -15,6 +15,10 @@ module Arena
         [rulebook.rows_needed, RANK_ROWS].max
       end
 
+      # Those of the assets traded, whose own rules and ranking read them; the rules of an instrument wait for its own.
+      def bars_needed = [rulebook.rows_needed(rulebook.rules_reading(nil)), RANK_ROWS].max
+      def watched_bars_needed(symbol) = rulebook.rows_needed(rulebook.rules_reading(symbol))
+
       def bar_columns
         %i[close volume open high low]
       end
@@ -35,7 +39,7 @@ module Arena
         assets.select { |asset| rulebook.tells_buy? { |rule| states[[rule, asset]] } }
       end
 
-      delegate :limit_reached?, :trails?, to: :rulebook
+      delegate :limit_reached?, :trails?, :watched_symbols, to: :rulebook
 
       # Until a buy rule stops holding on a day it has a price, or they would buy it back the day after the sale.
       def resting_ids(asset_ids, universe, market:, on:)

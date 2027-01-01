@@ -30,9 +30,17 @@ module Assistant
         description: NUMBERS_IN_WORDS.fetch(name) { ranges.join(". ") } }
     end.freeze
     RULE_INDICATORS = ["price", *Arena::Rule.configs.map { |config| config.kind.to_s }].freeze
+    WATCH = {
+      type: "string", maxLength: 40,
+      description: "The symbol of another instrument that this rule reads instead of the asset it trades, such as " \
+                   "^VIX or QQQ; the asset traded unless given. Its price can then be set against a threshold, in " \
+                   "that instrument's own unit: points for an index, its currency for a share. Only is_above and " \
+                   "is_below, as the two markets don't close on the same days. On a day the asset traded has a " \
+                   "close, the rule reads the instrument's last close known by then"
+    }.freeze
     RULE = {
       type: "object", required: NEEDED, additionalProperties: false,
-      properties: { **CONDITION, indicator: { type: "string", enum: RULE_INDICATORS } }
+      properties: { **CONDITION, indicator: { type: "string", enum: RULE_INDICATORS }, watch: WATCH }
     }.freeze
     PERCENT = { type: "number", description: "In percent, for custom_rules" }.freeze
     SYMBOL = { type: "string", maxLength: 40 }.freeze
@@ -113,12 +121,16 @@ module Assistant
     end
 
     def config_of(settings)
-      sides = settings.slice(:buy, :sell).transform_values { |rules| rules.map { |rule| condition_of(**rule) } }
+      sides = settings.slice(:buy, :sell).transform_values { |rules| rules.map { |rule| rule_of(**rule) } }
       symbols = settings.slice(:symbols).transform_values { |named| named.map { |symbol| asset_named(symbol).symbol } }
       mix = settings.slice(:mix).transform_values do |parts|
         parts.map { |part| { **part, symbol: asset_named(part[:symbol]).symbol } }
       end
       { **settings, **sides, **symbols, **mix, **refuge_in(settings) }.deep_stringify_keys
+    end
+
+    def rule_of(watch: nil, **condition)
+      { **condition_of(**condition), watch: (asset_named(watch).symbol if watch) }.compact
     end
 
     def refuge_in(settings)

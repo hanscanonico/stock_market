@@ -6,7 +6,7 @@ module Arena
 
     def self.build
       stored = Backtest.examples.index_by(&:example_key)
-      new(examples: RuleTemplate.all.filter_map do |template|
+      new(examples: RuleTemplate.every.filter_map do |template|
         next unless stored.key?(template.key)
 
         ExamplePage.new(example: Example.new(template: template), backtest: stored[template.key])

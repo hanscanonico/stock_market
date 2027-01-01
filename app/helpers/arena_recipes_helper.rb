@@ -22,11 +22,12 @@ module ArenaRecipesHelper
      arena_buy_sentence(rulebook),
      arena_sell_sentence(rulebook),
      *arena_limit_sentences(rulebook),
-     (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?)].compact
+     (t("arena.rulebook.ranks.#{rulebook.rank_by}") unless rulebook.symbols.one?),
+     *arena_unquoted_watch_sentences(rulebook)].compact
   end
 
   # What an alert on a rule waits for. +params+ fill in the form of the alert.
-  def arena_alert_condition(params) = arena_rule_in_text(ScreenerCriteria.new(params.except("asset_id"))).upcase_first
+  def arena_alert_condition(params) = arena_rule_in_text(Arena::Rule.new(params.except("asset_id"))).upcase_first
 
   # +recipe+ is a class: Arena::Mix or Arena::Rotation.
   def arena_schedule_options(recipe)
@@ -69,11 +70,47 @@ module ArenaRecipesHelper
     end
   end
 
+  def arena_unquoted_watch_sentences(rulebook)
+    watched = rulebook.watched_symbols
+    return [] if watched.empty?
+
+    (watched - Asset.still_quoted.where(symbol: watched).pluck(:symbol)).map do |symbol|
+      t("arena.rulebook.watched.unquoted", asset: arena_symbol_name(symbol))
+    end
+  end
+
   def arena_rule_list(rules, word)
     rules.map { |rule| arena_rule_in_text(rule) }.join(" #{t("arena.rulebook.#{word}")} ")
   end
 
-  def arena_rule_in_text(rule) = alert_condition_summary(rule) { |spec| arena_series_in_text(spec) }
+  def arena_rule_in_text(rule)
+    return arena_watched_rule_in_text(rule.displayed) if rule.watched?
+
+    alert_condition_summary(rule) { |spec| arena_series_in_text(spec) }
+  end
+
+  # "the VIX is above 30", "QQQ is above its 200-day average", "the VIX has its 14-day RSI below 30".
+  def arena_watched_rule_in_text(rule)
+    asset = Asset.named(rule.watch).name_in_text
+    line = if rule.threshold.present? then arena_watched_number(rule.threshold, rule.watch)
+           else arena_series_in_text(Indicators::IndicatorSpec.compare(rule))
+           end
+    return t("arena.rulebook.watched.price", asset:, comparator: t("alerts.comparators.#{rule.comparator}"), line:) if
+      rule.indicator_kind == "price"
+
+    t("arena.rulebook.watched.indicator", asset:, series: arena_series_in_text(Indicators::IndicatorSpec.left(rule)),
+                                          side: t("arena.rulebook.watched.sides.#{rule.comparator}"), line:)
+  end
+
+  # In the instrument's own unit: an index has points, a rate percent, a share its currency.
+  def arena_watched_number(number, symbol)
+    text = alert_number(number)
+    case Asset.category_for_symbol(symbol)
+    when "index", "foreign_exchange" then text
+    when "interest_rate" then t("arena.rulebook.watched.percent", number: text)
+    else t("arena.rulebook.watched.in_currency", number: text, currency: Asset.currency_for_symbol(symbol)[:currency])
+    end
+  end
 
   # "its 50-day average" for the series that most rules read, and the usual "ADX (14)" for the others.
   def arena_series_in_text(spec)

@@ -22,13 +22,28 @@ module Arena
     end
 
     def call
-      strategy = @agent.strategy
       asset_ids = @agent.choices(UniverseService.candidates(@agent)).pluck(:id)
       return if asset_ids.empty?
 
+      traded = nth_date(asset_ids, book_offset: strategy.top_n - 1)
+      [traded, *watched_starts.values].max unless traded.nil? || watched_starts.value?(nil)
+    end
+
+    # { symbol => its first day with the bars the rules need } for each instrument they read without trading it.
+    def watched_starts
+      @watched_starts ||= Asset.where(symbol: strategy.watched_symbols).to_h do |asset|
+        [asset.symbol, nth_date([asset.id], book_offset: 0, bars: strategy.watched_bars_needed(asset.symbol))]
+      end
+    end
+
+    private
+
+    def strategy = @agent.strategy
+
+    def nth_date(asset_ids, book_offset:, bars: strategy.bars_needed)
       Assets::Value.find_by_sql(
-        [NTH_BAR_SQL, { asset_ids: asset_ids, months: strategy.months_needed, bar_offset: strategy.bars_needed - 1,
-                        book_offset: strategy.top_n - 1 }]
+        [NTH_BAR_SQL, { asset_ids: asset_ids, months: strategy.months_needed, bar_offset: bars - 1,
+                        book_offset: book_offset }]
       ).first&.date
     end
   end

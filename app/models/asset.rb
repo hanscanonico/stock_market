@@ -46,6 +46,8 @@ class Asset < ApplicationRecord
   scope :stale, -> { where(current_price_date: ...stale_cutoff) }
   # An asset that has left the category lists in config/symbols/ keeps its page but is no longer synced.
   scope :tracked, -> { where(symbol: all_symbols_by_category.values.flatten) }
+  # What an Arena rule may read without trading it.
+  scope :watchable, -> { where(asset_values_count: 2..).still_quoted }
 
   def category
     assetable_type.demodulize.underscore

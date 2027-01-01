@@ -13,7 +13,10 @@ module Arena
 
     # { [condition, asset] => :holds | :does_not_hold | :cant_tell }
     def signals(assets, conditions, on:)
-      Indicators::ConditionEvaluationService.answers(conditions.product(assets), as_of: on).transform_values(&:state)
+      watched, own = conditions.partition(&:watched?)
+      answers = Indicators::ConditionEvaluationService.answers(own.product(assets), as_of: on).transform_values(&:state)
+      watched.each { |condition| answers.merge!(watched_signals(assets, condition, on: on)) }
+      answers
     end
 
     # { asset id => Quotes::Quote }
@@ -38,6 +41,20 @@ module Arena
     end
 
     private
+
+    def watched_signals(assets, condition, on:)
+      watched = watched_asset(condition.watch)
+      WatchedClose.signals(assets, condition, watched: watched, on: on) do |through|
+        answer = Indicators::ConditionEvaluationService.answers([[condition, watched]], as_of: through)
+                                                       .fetch([condition, watched])
+        [answer.state, answer.bar_date]
+      end
+    end
+
+    def watched_asset(symbol)
+      @watched ||= Hash.new { |assets, wanted| assets[wanted] = Asset.find_by_symbol(wanted) }
+      @watched[symbol]
+    end
 
     def bars_since(from, asset_ids, on:)
       Assets::Value.where(asset_id: asset_ids, date: from..on).order(:date)

@@ -103,7 +103,7 @@ RSpec.describe "Alpha Arena on a phone", :js do
     expect(page).to have_link("See the full result")
     place, height = rules_and_examples
 
-    first(".arena-rule select").select("Relative Strength Index (RSI)")
+    first(".arena-rule select[name$='[indicator_kind]']").select("Relative Strength Index (RSI)")
     expect(page).to have_no_link("See the full result")
     expect(rules_and_examples).to match([be_within(1).of(place), be < height])
   end
