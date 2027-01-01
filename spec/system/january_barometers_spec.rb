@@ -45,14 +45,19 @@ RSpec.describe "January barometer" do
                                                    "2020 | +10.0% | +20.0% | −10.0% | +8.0%"])
     end
 
-    it "draws what followed each January, from the best to the worst", :aggregate_failures do
-      seed_indexes(Date.new(2022, 1, 5))
-      visit "/january-barometer"
+    context "with the best January in the last year" do
+      let(:moves) { super().merge(Date.new(2022, 1, 20) => 145.8, Date.new(2022, 3, 1) => 131.22) }
 
-      chart = first("figure", text: "What the rest of the year did, from the best January to the worst")
-      expect(JSON.parse(chart["data-chart-reading-points-value"]).map(&:last))
-        .to eq(["2020 · February to December −10.0% · January +20.0%", "2021 · February to December +20.0% · January −10.0%"])
-      expect(chart.find(".small-chart-names", visible: :all).text(:all).squish).to eq("Best January Worst January")
+      it "draws what followed each January, from the best to the worst", :aggregate_failures do
+        seed_indexes(Date.new(2023, 1, 5))
+        visit "/january-barometer"
+
+        chart = first("figure", text: "What the rest of the year did, from the best January to the worst")
+        expect(JSON.parse(chart["data-chart-reading-points-value"]).map(&:last))
+          .to eq(["2022 · February to December −10.0% · January +25.0%", "2020 · February to December −10.0% · January +20.0%",
+                  "2021 · February to December +20.0% · January −10.0%"])
+        expect(chart.find(".small-chart-names", visible: :all).text(:all).squish).to eq("Best January Worst January")
+      end
     end
 
     it "draws nothing before two years are complete" do
