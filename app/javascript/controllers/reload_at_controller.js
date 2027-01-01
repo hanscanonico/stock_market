@@ -4,13 +4,21 @@ import { Controller } from "@hotwired/stimulus"
 // or shown again from the history stops saying what is no longer true.
 export default class extends Controller {
   static targets = ["until"]
+  // A device clock running fast gets the same time back: it asks again later, a bounded number of times.
+  static values = { retryAfter: { type: Number, default: 30000 }, tries: { type: Number, default: 20 } }
 
   untilTargetConnected(element) {
     clearTimeout(this.timer)
     const at = Date.parse(element.dataset.at)
-    if (Number.isNaN(at) || at === this.reloadedFor) return
+    if (Number.isNaN(at)) return
 
-    this.timer = setTimeout(() => this.reload(at), Math.max(0, at - Date.now()))
+    if (at !== this.reloadedFor) {
+      this.retries = 0
+      this.timer = setTimeout(() => this.reload(at), Math.max(0, at - Date.now()))
+    } else if (this.retries < this.triesValue) {
+      this.retries += 1
+      this.timer = setTimeout(() => this.reload(at), this.retryAfterValue * (1 + Math.random()))
+    }
   }
 
   disconnect() {

@@ -37,6 +37,13 @@ RSpec.describe MarketHolidays::IndexPage do
     expect(page(:fr).calendars.map(&:city)).to eq([:new_york])
   end
 
+  it "keeps a short day as the next one until it closes", :aggregate_failures do
+    travel_to(new_york("2027-11-26 12:59"))
+    expect(page.next_day(NewYorkSession).date).to eq(Date.new(2027, 11, 26))
+    travel_to(new_york("2027-11-26 13:00"))
+    expect(page.next_day(NewYorkSession).date).to eq(Date.new(2027, 12, 24))
+  end
+
   it "knows the time the top line stops being true: the next close or opening of the exchanges shown", :aggregate_failures do
     travel_to(new_york("2027-01-15 11:00"))
     expect(page.changes_at).to eq(new_york("2027-01-15 16:00"))

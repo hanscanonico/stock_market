@@ -20,28 +20,28 @@ RSpec.describe "Stock market holidays" do
         "Tuesday, January 19 at 9:30 AM."
       )
       expect(status_at("2027-01-15 16:00")).to eq(
-        "New York is closed now. New York is closed on Monday, January 18, for Martin Luther King Jr. Day. The next " \
+        "New York is closed now, and on Monday, January 18, for Martin Luther King Jr. Day. The next " \
         "regular session opens on Tuesday, January 19 at 9:30 AM."
       )
     end
 
     it "names the next session on a weekend, and on a closing day beside one", :aggregate_failures do
       expect(status_at("2027-01-09 12:00")).to eq(
-        "New York is closed now. The next regular session in New York opens on Monday, January 11 at 9:30 AM."
+        "New York is closed now. The next regular session opens on Monday, January 11 at 9:30 AM."
       )
       expect(status_at("2027-01-01 12:00")).to eq(
         "New York is closed on Friday, January 1, for New Year's Day. The next regular session opens on Monday, " \
         "January 4 at 9:30 AM."
       )
-      expect(status_at("2027-01-02 12:00")).to start_with("New York is closed now. The next regular session in New York " \
-                                                          "opens on Monday, January 4")
+      expect(status_at("2027-01-02 12:00")).to start_with("New York is closed now. The next regular session opens on " \
+                                                          "Monday, January 4")
     end
 
     it "gives the end of a session under way, and of a short one", :aggregate_failures do
       expect(status_at("2027-01-19 09:30")).to eq("New York is open today until 4:00 PM.")
       expect(status_at("2027-11-26 12:59")).to eq("New York is open today until 1:00 PM, an early close.")
       expect(status_at("2027-11-26 13:00")).to eq(
-        "New York is closed now. The next regular session in New York opens on Monday, November 29 at 9:30 AM."
+        "New York is closed now. The next regular session opens on Monday, November 29 at 9:30 AM."
       )
       expect(status_at("2027-01-19 09:29")).to start_with("New York is closed now.")
     end
@@ -53,7 +53,7 @@ RSpec.describe "Stock market holidays" do
         "La Bourse de New York est ouverte aujourd'hui jusqu'à 21:00, heure de Paris."
       )
       expect(status_at("2027-03-15 08:00", "/fr/stock-market-holidays")).to end_with(
-        "La prochaine séance normale à New York ouvre le lundi 15 mars à 14:30, heure de Paris."
+        "La prochaine séance normale ouvre le lundi 15 mars à 14:30, heure de Paris."
       )
       expect(status_at("2027-03-26 10:00", "/fr/stock-market-holidays")).to eq(
         "La Bourse de Paris est fermée le vendredi 26 mars pour le Vendredi saint. La prochaine séance normale ouvre " \
@@ -69,7 +69,7 @@ RSpec.describe "Stock market holidays" do
       expect(html.at_css("#market_holidays_table")).to be_nil
 
       status_at("2029-02-01 11:00")
-      expect(html.at_css("#market_status").text.squish).to eq("")
+      expect(html.at_css("#market_status").element_children).to be_empty
       expect(html.at_css("h1").text).to eq("Stock Market Holidays")
     end
   end

@@ -24,9 +24,10 @@ module ExchangeHoursHelper
 
     return session_time(session, session.early_close? ? :open_early : :open, session.closes_at) if session.open?
 
-    shut_today = session.holiday == Time.current.in_time_zone(session.class.zone).to_date
-    [(t("exchange_hours.closed_now", city: t("exchange_hours.cities.#{session.city}")) unless shut_today),
-     exchange_hours(session)].compact.join(" ")
+    return exchange_hours(session) if session.holiday == Time.current.in_time_zone(session.class.zone).to_date
+
+    now = session.holiday ? t("exchange_hours.closed_now_and", **holiday_words(session)) : closed_now(session)
+    [now, next_session_hours(session, opening: :opens)].join(" ")
   end
 
   private
@@ -34,10 +35,16 @@ module ExchangeHoursHelper
   def exchange_holiday(session)
     return if session.holiday.nil?
 
-    t("exchange_hours.closed", city: t("exchange_hours.cities.#{session.city}"),
-                               date: l(session.holiday, format: t("exchange_hours.day")),
-                               holiday: t("exchange_hours.holidays.#{session.holiday_name}"))
+    t("exchange_hours.closed", **holiday_words(session))
   end
+
+  def holiday_words(session)
+    { city: city_name(session), date: l(session.holiday, format: t("exchange_hours.day")),
+      holiday: t("exchange_hours.holidays.#{session.holiday_name}") }
+  end
+
+  def city_name(session) = t("exchange_hours.cities.#{session.city}")
+  def closed_now(session) = t("exchange_hours.closed_now", city: city_name(session))
 
   def session_time(session, event, time)
     local = time.in_time_zone(MarketCalendar::ZONES.fetch(I18n.locale == :fr ? :paris : session.city))

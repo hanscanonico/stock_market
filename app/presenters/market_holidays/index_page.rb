@@ -52,7 +52,9 @@ module MarketHolidays
 
     # The first day of the exchange's calendars from today on, which the page sets apart.
     def next_day(exchange)
-      calendars.select { it.exchange == exchange }.flat_map(&:days).find { it.date >= today(exchange) }
+      calendars.select { it.exchange == exchange }.flat_map(&:days).find do |day|
+        day.date > today(exchange) || (day.date == today(exchange) && !(day.short? && day.closes_at <= Time.current))
+      end
     end
 
     def around = @around ||= AroundService.call

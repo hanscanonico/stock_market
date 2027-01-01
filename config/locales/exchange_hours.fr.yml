@@ -10,6 +10,7 @@ fr:
     open: "La Bourse de %{city} est ouverte aujourd'hui jusqu'à %{time}."
     open_early: "La Bourse de %{city} est ouverte aujourd'hui jusqu'à %{time}\u00a0: elle ferme plus tôt."
     closed_now: "La Bourse de %{city} est fermée en ce moment."
+    closed_now_and: "La Bourse de %{city} est fermée en ce moment, et le %{date} pour %{holiday}."
     cities:
       new_york: "New York"
       paris: "Paris"

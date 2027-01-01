@@ -27,7 +27,7 @@ RSpec.describe "Stock market holidays" do
     within("main") { click_link "Stock market holidays" }
 
     expect(page).to have_css("h1", text: "Stock Market Holidays 2027 and 2028")
-    expect(find_by_id("market_status")).to have_text("New York is closed now. New York is closed on Monday, January 18, " \
+    expect(find_by_id("market_status")).to have_text("New York is closed now, and on Monday, January 18, " \
                                                      "for Martin Luther King Jr. Day.")
     expect(find_by_id("martin-luther-king-2027")).to have_text("Martin Luther King Jr. Day Next Closed all day")
     expect(page).to have_css(".market-holidays-next", count: 1)
@@ -96,5 +96,26 @@ RSpec.describe "Stock market holidays" do
     sleep 3
     page.go_back
     expect(find_by_id("market_status")).to have_text("New York is open today until 4:00 PM.", wait: 10)
+  end
+
+  it "asks again a few times, later, while the answer still gives the time already past", :js do
+    soon = Time.zone.at(Process.clock_gettime(Process::CLOCK_REALTIME)) + 3.seconds
+    allow(MarketHolidays::IndexPage).to receive(:build).and_wrap_original do |build, **options|
+      build.call(**options).tap { |built| allow(built).to receive(:changes_at).and_return(soon) }
+    end
+    travel_to(new_york("2027-01-19 11:00"))
+    visit "/stock-market-holidays"
+    page.execute_script(<<~JS)
+      window.frameLoads = 0
+      const frame = document.getElementById("market_status")
+      frame.addEventListener("turbo:frame-load", () => window.frameLoads++)
+      frame.dataset.reloadAtRetryAfterValue = "100"
+      frame.dataset.reloadAtTriesValue = "3"
+    JS
+
+    expect(page).to have_css("#market_status[complete]", wait: 10)
+    Timeout.timeout(10) { sleep 0.1 until page.evaluate_script("window.frameLoads") == 4 }
+    sleep 1
+    expect(page.evaluate_script("window.frameLoads")).to eq(4)
   end
 end

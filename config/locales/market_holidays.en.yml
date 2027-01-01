@@ -43,7 +43,7 @@ en:
       title: "What does the market do around them?"
       answer: "From %{first_year} to %{last_early}, the S&P 500 rose on the session before a closing day %{early_rises} times out of %{early_total} (%{early_share}), against %{early_any} of all sessions. Since %{split}, %{late_rises} times out of %{late_total} (%{late_share}), against %{late_any}."
       chance:
-        common: "Since %{split}, luck alone often gives a lead that large: groups of %{count} sessions drawn at random among all of them rose as often %{share} of the time."
+        common: "Since %{split}, luck alone gives a lead that large about one time in %{times}: groups of %{count} sessions drawn at random among all of them rose as often %{share} of the time."
         rare: "Since %{split}, groups of %{count} sessions drawn at random among all of them rose as often only %{share} of the time: rare, though one question in twenty looks special by luck."
       under_one: "under 1%"
       middle: "Since %{split}, the middle session before a closing day moved %{change}, against %{any} for any session. A gap that small is no reason to buy or sell: trading has a cost."

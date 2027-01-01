@@ -1,7 +1,9 @@
 <%= turbo_frame_tag "market_status", data: { controller: "reload-at" } do %>
-  <div class="mt-4" data-reload-at-target="until" data-at="<%= page.changes_at&.iso8601 %>">
-    <% page.sessions.each do |session| %>
-      <p class="text-lg mt-2"><%= exchange_status(session) %></p>
-    <% end %>
-  </div>
+  <% if page.sessions.any? %>
+    <div class="mt-4" data-reload-at-target="until" data-at="<%= page.changes_at.iso8601 %>">
+      <% page.sessions.each do |session| %>
+        <p class="text-lg mt-2"><%= exchange_status(session) %></p>
+      <% end %>
+    </div>
+  <% end %>
 <% end %>

@@ -46,7 +46,8 @@ module MarketHolidaysHelper
 
     share = chance.share < 1 ? t("market_holidays.around.under_one") : whole_percent(chance.share)
     t("market_holidays.around.chance.#{chance.rare? ? :rare : :common}", split: page.split_year,
-                                                                         count: page.late.total, share: share)
+                                                                         count: page.late.total, share: share,
+                                                                         times: (100 / chance.share).round)
   end
 
   def market_holidays_middle(page)

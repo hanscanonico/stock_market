@@ -43,7 +43,7 @@ fr:
       title: "Que fait le marché autour de ces jours\u00a0?"
       answer: "De %{first_year} à %{last_early}, le S&P 500 a monté à la séance précédant une fermeture de New York %{early_rises} fois sur %{early_total} (%{early_share}), contre %{early_any} de l'ensemble des séances. Depuis %{split}, %{late_rises} fois sur %{late_total} (%{late_share}), contre %{late_any}."
       chance:
-        common: "Depuis %{split}, le hasard donne souvent une avance aussi large\u00a0: des groupes de %{count} séances tirées au sort parmi toutes ont monté aussi souvent dans %{share} des cas."
+        common: "Depuis %{split}, le hasard seul donne une avance aussi large environ une fois sur %{times}\u00a0: des groupes de %{count} séances tirées au sort parmi toutes ont monté aussi souvent dans %{share} des cas."
         rare: "Depuis %{split}, des groupes de %{count} séances tirées au sort parmi toutes n'ont monté aussi souvent que dans %{share} des cas\u00a0: c'est rare, mais une question sur vingt paraît remarquable par hasard."
       under_one: "moins de 1 %"
       middle: "Depuis %{split}, la séance du milieu avant une fermeture a varié de %{change}, contre %{any} pour une séance quelconque. Un écart aussi mince ne justifie ni achat ni vente\u00a0: chaque opération a un coût."
