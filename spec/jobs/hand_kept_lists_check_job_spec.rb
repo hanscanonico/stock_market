@@ -67,8 +67,7 @@ RSpec.describe HandKeptListsCheckJob do
   end
 
   { "NewYorkSession" => "new_york_session", "ParisSession" => "paris_session" }.each do |session, file|
-    it "asks #{session} for the next calendar from December 1, once Euronext has published it in November",
-       :aggregate_failures do
+    it "asks #{session} for the next calendar 30 days before the last day it knows", :aggregate_failures do
       stub_const("#{session}::LAST_KNOWN_DAY", Date.new(2030, 12, 31))
 
       expect(alerts_on(Date.new(2030, 11, 30), "#{session} ")).to be_empty

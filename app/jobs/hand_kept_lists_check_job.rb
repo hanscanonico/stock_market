@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-# The lists typed in by hand that pages read, once one of them has fallen behind the calendar.
 class HandKeptListsCheckJob < ApplicationJob
   include HealthAlerting
 
