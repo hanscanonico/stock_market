@@ -1,0 +1,28 @@
+<%# locals: (page:) %>
+<%= section_title t("ai_stock_picks.summary.title") %>
+<div id="summary" class="period-table-container ai-picks-summary mt-4" role="region" tabindex="0" aria-label="<%= t("ai_stock_picks.summary.table") %>">
+  <table class="period-table period-table-compact period-table-wrapping">
+    <thead>
+      <tr>
+        <% %w[period count stock index nasdaq ahead ahead_of_nasdaq].each do |column| %>
+          <th scope="col"><%= t("ai_stock_picks.summary.columns.#{column}") %>
+            <% if (note = t("ai_stock_picks.summary.notes.#{column}", default: nil)) %><span class="period-table-note"><%= note %></span><% end %></th>
+        <% end %>
+      </tr>
+    </thead>
+    <tbody>
+      <% page.summaries.each do |summary| %>
+        <tr>
+          <th scope="row"><%= ai_pick_horizon(summary.key) %></th>
+          <td><%= summary.count %></td>
+          <td class="<%= article_change_class(growth_percent(summary.stock), precision: 0) %>"><%= ai_pick_change(summary.stock) %></td>
+          <td><%= ai_pick_change(summary.index) %></td>
+          <td><%= ai_pick_change(summary.nasdaq) %></td>
+          <td><%= summary.ahead %></td>
+          <td><%= summary.ahead_of_nasdaq %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+</div>
+<p class="text-muted text-sm mt-2"><%= t("ai_stock_picks.summary.rules", date: ai_pick_date(page.last_date)) %></p>

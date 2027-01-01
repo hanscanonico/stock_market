@@ -1,0 +1,499 @@
+# Stock lists an AI chose for an article, each bought at the close of the first session after the day it came out and
+# left alone. A list goes in by the rule of ADR 0071, set before any figure: public and dated, asked of a named AI by the
+# author or publisher, stocks to buy, at least five, first version only. Every one found goes in, and none leaves.
+checked_on: 2027-01-01
+# Stocks a list names that aren't stored here, by the name the article gave.
+names:
+  BBBY: "Bed Bath & Beyond"
+  FSR: "Fisker"
+  IDEX: "Ideanomics"
+  ROKU: "Roku"
+# Shares cancelled in bankruptcy with nothing for their holders: counted at nothing from that day (ADR 0071).
+wiped_out:
+  BBBY: { since: 2023-09-29, source: "https://www.sec.gov/Archives/edgar/data/886158/000119312523247428/d579010d8k.htm" }
+  FSR: { since: 2024-10-17, source: "https://www.finra.org/sites/default/files/2024-10/UPC-75-2024-FSRNQ.pdf" }
+  IDEX: { since: 2026-02-13, source: "https://www.finra.org/sites/default/files/2026-02/UPC-19-2026-IDEXQ.pdf" }
+# Closes of stocks not stored here, from a public price history with every session, checked in a second where one was
+# found. Raw closes: the dividends paid in between are left out (ADR 0071).
+closes:
+  ROKU:
+    sources: ["https://www.financialcontent.com/quote/NQ:ROKU/historical"]
+    days: { 2023-12-26: "94.90", 2024-06-26: "57.16", 2024-12-26: "79.48", 2025-12-26: "112.08" }
+    # Each share got $95.30 and 0.9799 Fox Class A share, which closed at $66.64 that day: counted at their sum since.
+    deal:
+      since: 2026-11-06
+      cash: "95.30"
+      shares: "0.9799"
+      close: "66.64"
+      source: "https://www.sec.gov/Archives/edgar/data/0001754301/000119312526451888/d141597dex991.htm"
+  SEE:
+    sources:
+      - "https://www.financialcontent.com/quote/NY:SEE/historical"
+      - "https://www.kurzy.cz/akcie-svet/index.asp?obj=7188&CP_name=sealed-air&country=akcie-usa&noredir=1&MAXROWS=700"
+    days: { 2024-07-03: "34.62", 2025-01-03: "33.72", 2025-07-03: "32.46" }
+  WBA:
+    sources:
+      - "https://www.financialcontent.com/quote/NQ:WBA/historical"
+      - "https://www.kurzy.cz/akcie-svet/index.asp?obj=7974&CP_name=walgreens-boots-alliance&country=akcie-usa&noredir=1&MAXROWS=500"
+      - "https://stockanalysis.com/stocks/wba/history/"
+    days: { 2024-12-26: "9.68", 2025-06-26: "11.38" }
+lists:
+  investorplace_growth_2023:
+    publisher: "InvestorPlace"
+    author: "Thomas Yeung"
+    chosen_by: ChatGPT
+    published_on: 2023-02-17
+    url: https://investorplace.com/2023/02/i-tricked-chatgpt-into-picking-stocks-to-buy-heres-what-it-said/
+    about: { en: "growth stocks", fr: "valeurs de croissance" }
+    symbols: [AAPL, AMZN, META, GOOGL, MSFT, NFLX, NVDA, TSLA, PYPL, V]
+  investorplace_value_2023:
+    publisher: "InvestorPlace"
+    author: "Thomas Yeung"
+    chosen_by: ChatGPT
+    published_on: 2023-02-17
+    url: https://investorplace.com/2023/02/i-tricked-chatgpt-into-picking-stocks-to-buy-heres-what-it-said/
+    about: { en: "value stocks", fr: "actions de valeur" }
+    symbols: [ABT, BMY, CAT, DIS, HON, KO, MRK, NSC, PEP, TGT]
+  investorplace_ev_2023:
+    publisher: "InvestorPlace"
+    author: "Samuel O'Brient"
+    chosen_by: ChatGPT
+    published_on: 2023-02-27
+    url: https://investorplace.com/2023/02/i-asked-chatgpt-for-10-ev-stocks-to-buy-heres-what-it-recommended/
+    about: { en: "ten electric vehicle stocks", fr: "dix valeurs de la voiture électrique" }
+    symbols: [TSLA, NIO, GM, F, LI, VWAGY, BYDDY, XPEV, FSR, LCID]
+  investorplace_ai_2023:
+    publisher: "InvestorPlace"
+    author: "Samuel O'Brient"
+    chosen_by: ChatGPT
+    published_on: 2023-03-02
+    url: https://investorplace.com/2023/03/i-asked-chatgpt-for-10-ai-stocks-to-buy-heres-what-it-recommended/
+    about: { en: "AI stocks", fr: "actions de l'IA" }
+    symbols: [GOOGL, NVDA, AMZN, IBM, MSFT, TSLA, BIDU, INTC, BABA, CRM]
+    of_two: [GOOGL]
+  investorplace_meme_2023:
+    publisher: "InvestorPlace"
+    author: "Brenden Rearick"
+    chosen_by: ChatGPT
+    published_on: 2023-03-02
+    url: https://investorplace.com/2023/03/i-asked-chatgpt-for-10-meme-stocks-to-buy-heres-what-it-recommended/
+    about: { en: "ten meme stocks", fr: "dix actions « mèmes »" }
+    symbols: [GME, AMC, BB, NOK, BBBY, TSLA, PLTR, SPCE, BYND, MRNA]
+  investorplace_twenty_years_2023:
+    publisher: "InvestorPlace"
+    author: "Julia Magas"
+    chosen_by: ChatGPT
+    published_on: 2023-03-06
+    url: https://investorplace.com/2023/03/5-growth-stocks-to-buy-according-to-chatgpt/
+    about: { en: "five to get rich in 20 years", fr: "cinq pour devenir riche en 20 ans" }
+    symbols: [AMZN, MSFT, GOOGL, V, TSLA]
+  investorplace_tech_2023:
+    publisher: "InvestorPlace"
+    author: "Shrey Dua"
+    chosen_by: ChatGPT
+    published_on: 2023-03-10
+    url: https://investorplace.com/2023/03/chatgpt-says-these-5-tech-stocks-can-make-you-rich-in-5-years/
+    about: { en: "five tech stocks for five years", fr: "cinq valeurs technologiques pour cinq ans" }
+    symbols: [AMZN, AAPL, GOOGL, NVDA, XYZ]
+    named_as: { XYZ: SQ }
+  investorplace_trillion_2023:
+    publisher: "InvestorPlace"
+    author: "Samuel O'Brient"
+    chosen_by: ChatGPT
+    published_on: 2023-03-15
+    url: https://investorplace.com/2023/03/chatgpt-says-these-7-stocks-could-be-the-next-trillion-dollar-companies/
+    about: { en: "seven future trillion-dollar companies", fr: "sept futures sociétés à 1 000 milliards" }
+    symbols: [AMZN, NEE, MRNA, NVDA, ILMN, TSLA, XYZ]
+    named_as: { XYZ: SQ }
+  insider_monkey_ten_years_2023:
+    publisher: "Insider Monkey"
+    author: "Fatima Farooq"
+    chosen_by: ChatGPT
+    published_on: 2023-03-16
+    url: https://www.insidermonkey.com/blog/10-stocks-chatgpt-says-will-make-me-rich-in-10-years-1130781/
+    about: { en: "to get rich in ten years", fr: "pour devenir riche en dix ans" }
+    symbols: [PG, JNJ, NVDA, BRK-B, AAPL, V, META, GOOGL, AMZN, MSFT]
+    named_as: { BRK-B: BRK.A }
+  investorplace_ev_five_2023:
+    publisher: "InvestorPlace"
+    author: "Samuel O'Brient"
+    chosen_by: ChatGPT
+    published_on: 2023-03-16
+    url: https://investorplace.com/2023/03/chatgpt-says-these-5-ev-stocks-can-make-you-rich-in-5-years/
+    about: { en: "five electric vehicle stocks for five years", fr: "cinq valeurs de la voiture électrique pour cinq ans" }
+    symbols: [TSLA, GM, NIO, VWAGY, XPEV]
+  investorplace_favorites_2023:
+    publisher: "InvestorPlace"
+    author: "Thomas Yeung"
+    chosen_by: ChatGPT
+    version: GPT-4
+    published_on: 2023-04-18
+    url: https://investorplace.com/2023/04/can-ai-pick-stocks-chatgpt-says-yes-and-gives-13-favorites/
+    about: { en: "13 favorites", fr: "13 favorites" }
+    symbols: [AMZN, ASML, ISRG, META, PANW, NOW, DVN, DUK, XOM, UGI, AXON, HRB, MTH]
+  finder_uk_2023:
+    publisher: "Finder UK"
+    author: "Matt McKenna"
+    chosen_by: ChatGPT
+    # The page came out on May 2, 2023; Finder counts its fund from March 3.
+    published_on: 2023-05-02
+    own_start: 2023-03-03
+    url: https://www.finder.com/uk/share-trading/share-trading-research/ai-investing
+    about: { en: "a fund of 38 stocks", fr: "un fonds de 38 actions" }
+    # The page names companies, not tickers.
+    symbols: [JNJ, PEP, INTU, ASML, MSFT, KO, ACN, TMO, V, NSRGY, CSCO, ILMN, HD, AMZN, TSM, DHR, GOOGL, META, INTC, UNH, MA,
+              NFLX, NVDA, JCI, MMM, ADBE, AMD, CI, HON, CRM, AMAT, BRK-B, LOW, WMT, LRCX, ELV, PG, ABBV]
+    assumed: [GOOGL, BRK-B]
+  finbold_bard_portfolio_2023:
+    publisher: "Finbold"
+    author: "Jordan Major"
+    chosen_by: Bard
+    published_on: 2023-08-07
+    url: https://finbold.com/we-asked-google-bard-to-make-a-1000-stocks-portfolio/
+    about: { en: "$1,000 portfolio", fr: "portefeuille de 1 000 $" }
+    weights: { AAPL: 250, MSFT: 275, AMZN: 275, GOOGL: 100, NFLX: 100 }
+    note: { en: "The article gives the amounts of Apple, Alphabet and Netflix; Microsoft and Amazon share the $550 left.", fr: "L'article donne les montants d'Apple, d'Alphabet et de Netflix ; Microsoft et Amazon se partagent les 550 $ restants." }
+  insider_monkey_penny_2023:
+    publisher: "Insider Monkey"
+    author: "Fahad Saleem"
+    chosen_by: ChatGPT
+    published_on: 2023-08-31
+    url: https://www.insidermonkey.com/blog/11-chatgpt-penny-stock-picks-1189801/
+    about: { en: "11 penny stocks", fr: "11 actions à quelques dollars" }
+    symbols: [CNVS, YVRLF, ZOMDF, SNDL, SINT, PRPO, SUNWQ, CTRM, GEVO, VXRT, OCGN]
+    named_as: { CNVS: CIDM, ZOMDF: ZOM, SUNWQ: SUNW }
+  finbold_2024:
+    publisher: "Finbold"
+    author: "Vahid Karaahmetovic"
+    chosen_by: ChatGPT
+    published_on: 2023-10-18
+    url: https://finbold.com/chatgpt-picks-top-5-stocks-to-buy-in-2024/
+    about: { en: "five stocks for 2024", fr: "cinq actions pour 2024" }
+    symbols: [NVDA, AMZN, META, TSLA, GOOGL]
+  insider_monkey_advice_2023:
+    publisher: "Insider Monkey"
+    author: "Fahad Saleem"
+    chosen_by: ChatGPT
+    published_on: 2023-10-19
+    url: https://www.insidermonkey.com/blog/chatgpt-stock-advice-15-recent-stock-recommendations-1207580/
+    continued_at: https://www.insidermonkey.com/blog/chatgpt-stock-advice-5-recent-stock-recommendations-1207582/
+    about: { en: "15 recent recommendations", fr: "15 recommandations récentes" }
+    symbols: [NVDA, HD, JCI, BRK-B, JPM, PG, JNJ, MA, V, TSLA, META, GOOG, MSFT, AMZN, AAPL]
+  finbold_bard_2024:
+    publisher: "Finbold"
+    author: "Ivan Zhelev"
+    chosen_by: Bard
+    published_on: 2023-10-21
+    url: https://finbold.com/google-bard-picks-top-5-stocks-to-buy-in-2024/
+    about: { en: "five stocks for 2024", fr: "cinq actions pour 2024" }
+    symbols: [NVDA, ADBE, DDOG, SQM, FVRR]
+  finbold_december_2023:
+    publisher: "Finbold"
+    author: "Ivan Zhelev"
+    chosen_by: ChatGPT
+    published_on: 2023-11-29
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-december/
+    about: { en: "five stocks for December 2023", fr: "cinq actions pour décembre 2023" }
+    symbols: [MSFT, AMZN, ADBE, COST, WMT]
+  finbold_bard_december_2024:
+    publisher: "Finbold"
+    author: "Elmaz Sabovic"
+    chosen_by: Bard
+    published_on: 2023-12-04
+    url: https://finbold.com/google-bard-picks-5-stocks-to-buy-in-2024/
+    about: { en: "five stocks for 2024, asked in December", fr: "cinq actions pour 2024, demandées en décembre" }
+    symbols: [AAPL, MSFT, JNJ, KO, PG]
+  insider_monkey_ten_years_december_2023:
+    publisher: "Insider Monkey"
+    author: "Fahad Saleem"
+    chosen_by: ChatGPT
+    published_on: 2023-12-07
+    url: https://www.insidermonkey.com/blog/15-stocks-chatgpt-says-will-make-me-rich-in-10-years-1234081/
+    continued_at: https://www.insidermonkey.com/blog/5-stocks-chatgpt-says-will-make-me-rich-in-10-years-2-1234077/
+    about: { en: "15 to get rich in ten years", fr: "15 pour devenir riche en dix ans" }
+    symbols: [PG, PYPL, TSLA, JNJ, DIS, UNP, NFLX, ADBE, CRM, AAPL, V, NVDA, GOOG, AMZN, MSFT]
+  insider_monkey_five_years_2023:
+    publisher: "Insider Monkey"
+    author: "Fahad Saleem"
+    chosen_by: ChatGPT
+    published_on: 2023-12-21
+    url: https://www.insidermonkey.com/blog/15-stocks-that-will-make-you-rich-in-5-years-according-to-chatgpt-1240873/
+    about: { en: "to get rich in five years", fr: "pour devenir riche en cinq ans" }
+    symbols: [TME, ZM, XYZ, SHOP, PYPL, TSLA, JNJ, NFLX, ADBE, CRM, AAPL, NVDA, GOOG, AMZN, MSFT]
+    named_as: { XYZ: SQ }
+  finbold_bard_start_2024:
+    publisher: "Finbold"
+    author: "Elmaz Sabovic"
+    chosen_by: Bard
+    published_on: 2023-12-25
+    url: https://finbold.com/google-bards-top-5-stocks-to-buy-for-start-of-2024/
+    about: { en: "five for the start of 2024", fr: "cinq pour le début de 2024" }
+    symbols: [GOOGL, AMZN, MELI, ONON, ROKU]
+  finbold_start_2024:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    published_on: 2023-12-25
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-start-of-2024/
+    about: { en: "five for the start of 2024", fr: "cinq pour le début de 2024" }
+    symbols: [MSFT, ZM, SHOP, NVDA, PFE]
+  finbold_undervalued_2024:
+    publisher: "Finbold"
+    author: "Justinas Baltrusaitis"
+    chosen_by: ChatGPT
+    published_on: 2024-01-01
+    url: https://finbold.com/chatgpt-picks-5-undervalued-stocks-to-watch-at-the-start-of-2024/
+    about: { en: "five undervalued stocks for 2024", fr: "cinq actions sous-évaluées pour 2024" }
+    symbols: [PYPL, VZ, ADM, NEE, ALB]
+  finbold_spring_2024:
+    publisher: "Finbold"
+    author: "Ana Zirojevic"
+    chosen_by: ChatGPT
+    published_on: 2024-02-08
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-spring-of-2024/
+    about: { en: "five for the spring of 2024", fr: "cinq pour le printemps 2024" }
+    symbols: [MSFT, SMG, GOOGL, PYPL, HD]
+  finbold_grok_ev_2024:
+    publisher: "Finbold"
+    author: "Vinicius Barbosa"
+    chosen_by: Grok
+    published_on: 2024-04-28
+    url: https://finbold.com/ai-builds-electric-vehicle-stock-portfolio-for-may-2024/
+    about: { en: "electric vehicles for May 2024", fr: "voitures électriques pour mai 2024" }
+    weights: { TSLA: 350, LI: 200, NIO: 200, GM: 150, F: 100 }
+  insider_monkey_penny_2024:
+    publisher: "Insider Monkey"
+    author: "Fahad Saleem"
+    chosen_by: ChatGPT
+    published_on: 2024-04-28
+    url: https://www.insidermonkey.com/blog/12-chatgpt-penny-stock-picks-right-now-1289318/
+    about: { en: "12 penny stocks", fr: "12 actions à quelques dollars" }
+    symbols: [SCNX, CSCIF, ZOMDF, CTRM, TOON, IDEX, BDRX, PLSE, ACB, OCGN, SENS, NNDM]
+    named_as: { SCNX: MEDS, CSCIF: AEZS, ZOMDF: ZOM }
+  finbold_portfolio_may_2024:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    version: "GPT-4o"
+    published_on: 2024-05-20
+    url: https://finbold.com/we-asked-chatgpt-4o-to-make-a-1000-stock-portfolio/
+    about: { en: "$1,000 portfolio", fr: "portefeuille de 1 000 $" }
+    weights: { MSFT: 200, JNJ: 150, AMZN: 150, NEE: 150, V: 150, PLD: 100, FCX: 100 }
+  finbold_election_2024:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    version: "GPT-4o"
+    published_on: 2024-06-29
+    url: https://finbold.com/chatgpt-4o-builds-ideal-stock-portfolio-for-u-s-presidential-election-season/
+    about: { en: "portfolio for the 2024 election", fr: "portefeuille pour l'élection de 2024" }
+    symbols: [AAPL, MSFT, UNH, MRNA, TSLA, NEE, JPM, GS, DIS, NKE]
+    note: { en: "The amounts are only in a picture: equal parts here.", fr: "Les montants ne sont que dans une image : parts égales ici." }
+  finbold_end_2024:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    version: GPT-4o
+    published_on: 2024-07-02
+    url: https://finbold.com/chatgpt4-o-builds-a-1000-stock-portfolio-for-end-of-2024/
+    about: { en: "$1,000 for the end of 2024", fr: "1 000 $ pour la fin de 2024" }
+    # Dollars of $1,000.
+    weights: { NVDA: 200, MSFT: 150, ADBE: 100, ILMN: 100, SLB: 100, PYPL: 100, SEE: 100, O: 100, KHC: 50 }
+  finbold_next_seven_2024:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    version: "GPT-4o"
+    published_on: 2024-07-06
+    url: https://finbold.com/chatgpt-4o-picks-the-next-magnificent-seven-stocks-for-2025/
+    about: { en: "the next Magnificent Seven", fr: "les prochains « Sept Magnifiques »" }
+    symbols: [AMD, ASML, TSM, CRM, NOW, ZM, SNOW]
+    named_as: { TSM: TSMC }
+  insider_monkey_advice_2024:
+    publisher: "Insider Monkey"
+    author: "Asra Isar"
+    chosen_by: ChatGPT
+    published_on: 2024-08-31
+    url: https://www.insidermonkey.com/blog/chatgpt-stock-advice-10-recent-stock-recommendations-1342890/
+    about: { en: "10 recent recommendations", fr: "10 recommandations récentes" }
+    symbols: [JNJ, TSLA, BRK-B, V, NVDA, AAPL, GOOG, META, MSFT, AMZN]
+  finbold_q4_2024:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    version: GPT-4o
+    published_on: 2024-09-02
+    url: https://finbold.com/chatgpt-4o-builds-ideal-1000-stock-portfolio-for-q4-2024/
+    about: { en: "$1,000 for the last quarter of 2024", fr: "1 000 $ pour le dernier trimestre 2024" }
+    weights: { NVDA: 250, AVGO: 250, JNJ: 200, PG: 200, TSLA: 100 }
+  finbold_first_half_2025:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    version: "GPT-4o"
+    published_on: 2024-12-09
+    url: https://finbold.com/chatgpt-4o-builds-an-ideal-1000-stock-portfolio-for-the-first-half-of-2025/
+    about: { en: "$1,000 for the first half of 2025", fr: "1 000 $ pour le premier semestre 2025" }
+    weights: { AAPL: 200, MSFT: 200, NVDA: 150, AMZN: 150, TSLA: 100, JNJ: 100, V: 100 }
+    note: { en: "The article gives no amount for Amazon: here the $150 left of the $1,000.", fr: "L'article ne donne pas le montant d'Amazon : ici les 150 $ restants sur 1 000 $." }
+  finbold_portfolio_2025:
+    publisher: "Finbold"
+    author: "Aneena Alex"
+    chosen_by: ChatGPT
+    version: "GPT-4o"
+    published_on: 2024-12-25
+    url: https://finbold.com/chatgpt-builds-a-1000-stock-portfolio-for-2025/
+    about: { en: "$1,000 for 2025", fr: "1 000 $ pour 2025" }
+    weights: { LLY: 150, NVDA: 150, TSLA: 100, SHOP: 100, KO: 200, WBA: 100, AMZN: 200 }
+  finbold_start_2025:
+    publisher: "Finbold"
+    author: "Mijuško Šibalić"
+    chosen_by: ChatGPT
+    version: GPT-4o
+    published_on: 2024-12-25
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-the-start-of-2025/
+    about: { en: "five for the start of 2025", fr: "cinq pour le début de 2025" }
+    symbols: [MSFT, META, RPRX, ASML, BG]
+  finbold_politicians_2025:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    version: "GPT-4o"
+    published_on: 2024-12-26
+    url: https://finbold.com/chatgpt-makes-u-s-politician-stock-portfolio-for-2025/
+    about: { en: "politicians' favorites for 2025", fr: "les favorites des élus pour 2025" }
+    symbols: [LMT, MSFT, XOM, UNH, CAT]
+  finbold_undervalued_2025:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    version: "GPT-4o"
+    published_on: 2025-01-01
+    url: https://finbold.com/chatgpt-picks-5-undervalued-stocks-to-watch-at-the-start-of-2025/
+    about: { en: "five undervalued stocks for 2025", fr: "cinq actions sous-évaluées pour 2025" }
+    symbols: [INTC, BABA, T, F, PFE]
+  insider_monkey_wealthy_2025:
+    publisher: "Insider Monkey"
+    author: "Ashar Jawad"
+    chosen_by: ChatGPT
+    published_on: 2025-01-24
+    url: https://www.insidermonkey.com/blog/15-stocks-chatgpt-predicts-could-make-you-wealthy-in-10-years-1431390/
+    about: { en: "15 to get wealthy in ten years", fr: "15 pour s'enrichir en dix ans" }
+    symbols: [MA, JPM, PG, HD, UNH, V, JNJ, BRK-B, TSLA, NVDA, META, GOOG, AMZN, MSFT, AAPL]
+  finbold_grok_2025:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: Grok
+    version: Grok 3
+    published_on: 2025-02-21
+    url: https://finbold.com/grok-3-makes-ideal-stock-portfolio-for-2025/
+    about: { en: "a portfolio for 2025", fr: "un portefeuille pour 2025" }
+    symbols: [NVDA, GOOG, LRCX, JPM, GS, LLY, UNH, CAT, NEE, WMT]
+  insider_monkey_advice_2025:
+    publisher: "Insider Monkey"
+    author: "Ashar Jawad"
+    chosen_by: ChatGPT
+    published_on: 2025-05-05
+    url: https://www.insidermonkey.com/blog/chatgpt-stock-advice-top-12-stock-recommendations-1524456/
+    about: { en: "12 top recommendations", fr: "12 recommandations phares" }
+    symbols: [ADBE, ABBV, TSLA, PG, BRK-B, JNJ, V, NVDA, AMZN, GOOGL, AAPL, MSFT]
+  insider_monkey_grok_2025:
+    publisher: "Insider Monkey"
+    author: "Ali Hassan"
+    chosen_by: Grok
+    published_on: 2025-08-05
+    url: https://www.insidermonkey.com/blog/grok-stock-advice-top-12-stock-recommendations-1583686/
+    about: { en: "12 top recommendations", fr: "12 recommandations phares" }
+    symbols: [BDX, MELI, FTNT, CLX, ROK, STZ, ROOT, ASTS, SHOP, HOOD, PLTR, NVDA]
+  finbold_hold_2026:
+    publisher: "Finbold"
+    author: "Marko"
+    chosen_by: ChatGPT
+    version: "GPT-5"
+    published_on: 2025-09-08
+    url: https://finbold.com/chatgpt-5-picks-5-stocks-to-hold-through-2026/
+    about: { en: "five to hold through 2026", fr: "cinq à garder jusqu'à fin 2026" }
+    symbols: [MSFT, GOOGL, TSLA, NVDA, AMZN]
+  insider_monkey_five_years_2025:
+    publisher: "Insider Monkey"
+    author: "Ashar Jawad"
+    chosen_by: ChatGPT
+    published_on: 2025-09-16
+    url: https://www.insidermonkey.com/blog/15-stocks-chatgpt-predicts-could-make-you-wealthy-in-5-years-1609685/
+    about: { en: "15 to get wealthy in five years", fr: "15 pour s'enrichir en cinq ans" }
+    symbols: [SHOP, TSLA, MA, CRWD, SNOW, AMAT, LRCX, META, AAPL, AMZN, GOOGL, TSM, ASML, MSFT, NVDA]
+  insider_monkey_defense_2025:
+    publisher: "Insider Monkey"
+    author: "Ashar Jawad"
+    chosen_by: ChatGPT
+    published_on: 2025-11-04
+    url: https://www.insidermonkey.com/blog/chatgpt-stock-advice-top-8-defense-stocks-1638305/
+    about: { en: "eight defense stocks", fr: "huit valeurs de la défense" }
+    symbols: [AVAV, BAH, HII, LHX, GD, RTX, NOC, LMT]
+  finder_chatgpt_2025:
+    publisher: "Finder"
+    author: "Matt Miczulski"
+    chosen_by: ChatGPT
+    published_on: 2025-11-21
+    url: https://www.finder.com/investments/chatgpt-vs-grok-stock-picking-contest
+    about: { en: "a contest against Grok", fr: "un concours contre Grok" }
+    weights: { NVDA: 15, AVGO: 12, TSM: 10, SMCI: 8, MSFT: 10, AMZN: 10, ETN: 8, PWR: 7, LLY: 10, CCJ: 10 }
+    note: { en: "The contest began about a week before the article: here it counts from the article.", fr: "Le concours a commencé environ une semaine avant l'article : ici, il compte depuis l'article." }
+  finder_grok_2025:
+    publisher: "Finder"
+    author: "Matt Miczulski"
+    chosen_by: Grok
+    published_on: 2025-11-21
+    url: https://www.finder.com/investments/chatgpt-vs-grok-stock-picking-contest
+    about: { en: "a contest against ChatGPT", fr: "un concours contre ChatGPT" }
+    weights: { NVDA: 25, PLTR: 20, AVGO: 15, LLY: 15, FSLR: 15, AMZN: 10 }
+    named_as: { AVGO: AVG, LLY: ELI }
+    note: { en: "The contest began about a week before the article: here it counts from the article.", fr: "Le concours a commencé environ une semaine avant l'article : ici, il compte depuis l'article." }
+  chatgpt_finbold_2026:
+    # Publisher, author, date, link and shares are the stock picks race's (config/stock_picks_races.yml).
+    race: true
+    about: { en: "$1,000 for 2026", fr: "1 000 $ pour 2026" }
+  moneylion_2026:
+    publisher: "MoneyLion"
+    author: "Vance Cariaga"
+    chosen_by: ChatGPT
+    published_on: 2026-05-08
+    url: https://www.moneylion.com/trending/money/chatgpt-five-stocks-portfolio-managers-verdict
+    about: { en: "five stocks for 2026", fr: "cinq actions pour 2026" }
+    symbols: [NVDA, MSFT, AMZN, V, GEV]
+  insider_monkey_three_years_2026:
+    publisher: "Insider Monkey"
+    author: "Ashar Jawad"
+    chosen_by: ChatGPT
+    published_on: 2026-06-15
+    url: https://www.insidermonkey.com/blog/10-stocks-chatgpt-predicts-could-make-you-wealthy-in-3-years-1781688/
+    about: { en: "10 to get wealthy in three years", fr: "10 pour s'enrichir en trois ans" }
+    symbols: [AAPL, META, AMZN, TSM, PLTR, CRDO, ASTS, RKLB, IONQ, NBIS]
+  finbold_second_half_2026:
+    publisher: "Finbold"
+    author: "Paul L."
+    chosen_by: ChatGPT
+    published_on: 2026-06-29
+    url: https://finbold.com/chatgpt-builds-an-ideal-1000-stock-portfolio-for-the-second-half-of-2026/
+    about: { en: "$1,000 for the second half of 2026", fr: "1 000 $ pour le second semestre 2026" }
+    weights: { NVDA: 25, MSFT: 20, AVGO: 20, MU: 15, ORCL: 10, PLTR: 10 }
+  chatgpt_finbold_2027:
+    race: true
+    about: { en: "five undervalued stocks for 2027", fr: "cinq actions sous-évaluées pour 2027" }
+  finbold_portfolio_2027:
+    publisher: "Finbold"
+    author: "Marko"
+    chosen_by: ChatGPT
+    published_on: 2026-12-30
+    url: https://finbold.com/chatgpt-builds-a-1000-stocks-portfolio-for-2027/
+    about: { en: "$1,000 for 2027", fr: "1 000 $ pour 2027" }
+    weights: { GOOGL: 150, MSFT: 125, NVDA: 100, LLY: 150, JNJ: 100, ETN: 125, JPM: 150, BRK-B: 100 }
+    assumed: [GOOGL, BRK-B]
+  finbold_start_2027:
+    publisher: "Finbold"
+    author: "Andreja Stojanovic"
+    chosen_by: ChatGPT
+    published_on: 2026-12-31
+    url: https://finbold.com/chatgpt-picks-5-stocks-to-buy-for-start-of-2027/
+    about: { en: "five for the start of 2027", fr: "cinq pour le début de 2027" }
+    symbols: [AVGO, MU, TSM, AMAT, BAC]

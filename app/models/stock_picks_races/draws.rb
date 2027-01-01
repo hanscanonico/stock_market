@@ -1,21 +1,21 @@
 # frozen_string_literal: true
 
 module StockPicksRaces
-  # What 1,000 lists of ten of the year's starting members made, lowest first.
+  # What 1,000 random lists of members made, lowest first: ten of the year's starting members for the race.
   class Draws < Data.define(:changes)
     COUNT = 1_000
     SIZE = 10
 
     # One draw the year seeds gives the same lists at every close; only a member unpriced at the start changes them.
-    def self.of(year, member_changes)
-      return if member_changes.size < SIZE
+    def self.of(seed, member_changes, size: SIZE)
+      return if member_changes.size < size
 
-      new(changes: lists(year, member_changes.keys).map { |list| list.sum { member_changes[it] } / SIZE }.sort)
+      new(changes: lists(seed, member_changes.keys, size:).map { |list| list.sum { member_changes[it] } / size }.sort)
     end
 
-    def self.lists(year, symbols)
-      random = Random.new(year)
-      Array.new(COUNT) { symbols.sample(SIZE, random: random) }
+    def self.lists(seed, symbols, size: SIZE)
+      random = Random.new(seed)
+      Array.new(COUNT) { symbols.sample(size, random: random) }
     end
 
     def middle = Median.of(changes)

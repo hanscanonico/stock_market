@@ -227,6 +227,7 @@ Rails.application.routes.draw do
     get "stock-picks-race", to: "stock_picks_races#index", as: :stock_picks_race
     get "stock-picks-race/:year", to: "stock_picks_races#show", as: :stock_picks_race_year,
                                   constraints: { year: /\d{4}/ }
+    get "chatgpt-stock-picks", to: "ai_stock_picks#index", as: :ai_stock_picks
     resources :january_barometers, path: "january-barometer", only: :index
     resources :january_effects, path: "january-effect", only: :index
     resources :witching_days, path: "triple-witching-days", only: :index

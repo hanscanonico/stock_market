@@ -1,0 +1,135 @@
+fr:
+  ai_stock_picks:
+    nav: "Les actions choisies par ChatGPT"
+    seo:
+      title: "Les actions choisies par ChatGPT : ce qu'ont donné les listes d'IA parues dans la presse"
+      description: "Chaque liste d'actions qu'un journaliste a obtenue de ChatGPT ou d'une autre IA depuis 2023, achetée après la parution de l'article puis conservée, face au S&P 500, au Nasdaq 100 et à 1 000 listes tirées au hasard, dividendes compris."
+    llms_txt:
+      title: "Ce qu'ont donné les actions choisies par ChatGPT et d'autres IA"
+      description: "Chaque liste d'actions qu'une IA a donnée à un journaliste depuis 2023, retenue selon une règle fixée avant tout résultat, achetée à la clôture de la première séance après l'article puis conservée, face à SPY et QQQ sur les mêmes jours et à 1 000 listes tirées parmi les membres du S&P 500 du jour, dividendes compris, avec une ligne par éditeur."
+    title: "Qu'ont donné les actions choisies par ChatGPT et d'autres IA ?"
+    disclaimer: "Ni nos choix, ni un conseil"
+    intro: "Depuis 2023, des journalistes demandent à %{models} quelles actions acheter, et publient la réponse. Ici, chaque liste est achetée à la clôture de la première séance qui suit le jour de parution de l'article, à parts égales ou selon les parts données par l'IA, puis conservée telle quelle, dividendes compris."
+    answer:
+      vs_index:
+        ahead: "battu"
+        level: "fait à peu près aussi bien que"
+        behind: "fait moins bien que"
+      year_html: "<strong>Sur leur première année, en moyenne, elles ont %{vs_index} le S&P 500 et %{vs_nasdaq} le Nasdaq 100.</strong> Les %{lists} qui ont au moins un an ont donné en moyenne %{stock}, contre %{index} pour le S&P 500 et %{nasdaq} pour le Nasdaq 100. Le S&P 500 a été battu par %{ahead} d'entre elles, le Nasdaq 100 par %{ahead_of_nasdaq}."
+      now_html: "<strong>Conservées jusqu'à aujourd'hui, en moyenne, elles ont %{vs_index} le S&P 500 et %{vs_nasdaq} le Nasdaq 100.</strong> Les %{lists} comptées ont donné en moyenne %{stock}, contre %{index} et %{nasdaq}. %{ahead} d'entre elles sont devant le S&P 500, %{ahead_of_nasdaq} devant le Nasdaq 100."
+      named: "%{name} figure dans %{count} des %{total} listes."
+      recent:
+        fewer_html: "<strong>Depuis peu, elles sont moins souvent devant.</strong> Sur les %{lists} achetées il y a trois à douze mois, %{ahead} le S&P 500 pour l'instant, et %{ahead_of_nasdaq} le Nasdaq 100, contre %{year_ahead} sur %{year_count} après une première année."
+        as_many_html: "<strong>Depuis peu, elles sont à peu près aussi souvent devant.</strong> Sur les %{lists} achetées il y a trois à douze mois, %{ahead} le S&P 500 pour l'instant, et %{ahead_of_nasdaq} le Nasdaq 100, contre %{year_ahead} sur %{year_count} après une première année."
+        more_html: "<strong>Depuis peu, elles sont plus souvent devant.</strong> Sur les %{lists} achetées il y a trois à douze mois, %{ahead} le S&P 500 pour l'instant, et %{ahead_of_nasdaq} le Nasdaq 100, contre %{year_ahead} sur %{year_count} après une première année."
+        ahead:
+          zero: "aucune n'est devant"
+          one: "%{count} est devant"
+          other: "%{count} sont devant"
+        ahead_of_nasdaq:
+          zero: "aucune devant"
+          one: "%{count} devant"
+          other: "%{count} devant"
+      lists:
+        one: "%{count} liste"
+        other: "%{count} listes"
+      proof:
+        shared: "Cela ne prouve pas grand-chose. Ces %{count} listes ne sont pas %{count} essais distincts : beaucoup ont les mêmes actions et ont été achetées à quelques mois d'écart."
+        publisher: "%{publisher} en a publié à lui seul %{count} sur %{total} : le tableau par éditeur montre la part de chacun."
+        random: "Face à 1 000 listes tirées au hasard, avec autant d'actions du S&P 500 du même jour, %{beat} des %{count} font mieux que la moitié des leurs."
+        bar:
+          lower: "La barre est basse : les listes au hasard sont à parts égales, et la liste médiane a fait moins bien que le S&P 500 pour %{behind} des %{count} listes."
+          not_lower: "Les listes au hasard sont à parts égales ; la liste médiane a fait moins bien que le S&P 500 pour %{behind} des %{count} listes."
+    none: "Aucune liste n'a encore de clôture après son article."
+    summary:
+      title: "Toutes les listes, période par période"
+      table: "La moyenne des listes face au S&P 500 et au Nasdaq 100, par période"
+      columns:
+        period: "Après"
+        count: "Listes"
+        stock: "Les listes"
+        index: "S&P 500"
+        nasdaq: "Nasdaq 100"
+        ahead: "Devant le S&P 500"
+        ahead_of_nasdaq: "Devant le Nasdaq 100"
+      notes:
+        stock: "en moyenne"
+      rules: "Chaque période part de la première clôture d'une liste et ne compte qu'une fois écoulée ; « à ce jour » court jusqu'à la clôture du %{date}. Le S&P 500 et le Nasdaq 100 sont leurs fonds, SPY et QQQ, sur les mêmes séances que chaque liste, dividendes compris."
+    horizons:
+      "6": "6 mois"
+      "12": "1 an"
+      "24": "2 ans"
+      now: "À ce jour"
+    lists:
+      title: "Chaque liste, de la plus récente à la plus ancienne"
+      intro: "Ouvrez une liste pour voir ses actions, ce que chacune a donné, et l'article."
+      table: "Chaque liste de sa première clôture à celle du %{date}, face au S&P 500 et au Nasdaq 100"
+      columns:
+        list: "Liste"
+        size: "Actions"
+        stock: "La liste"
+        index: "S&P 500"
+        nasdaq: "Nasdaq 100"
+        beaten: "Mieux que"
+      notes:
+        beaten: "des listes au hasard"
+      name: "%{publisher} : %{about}"
+      model: "%{model}, %{date}"
+      model_version: "%{model} (%{version}), %{date}"
+      groups:
+        year:
+          one: "La liste de %{year} comptée"
+          other: "Les %{count} listes de %{year} comptées"
+        uncounted:
+          one: "La liste non comptée : trop récente, ou trop peu de cours"
+          other: "Les %{count} listes non comptées : trop récentes, ou trop peu de cours"
+      waiting: "Achetée à la prochaine clôture"
+      young: "Comptée à partir du %{date}"
+      few_priced: "Trop peu de cours"
+      stocks: "Ses actions, de la meilleure à la moins bonne, depuis la clôture du %{date}"
+      weight: "%{weight} de la liste"
+      no_price: "sans cours ici"
+      wiped_out: "actions annulées le %{date}, sans rien pour leurs détenteurs : comptée à −100 % depuis"
+      source: "(source)"
+      bought_out:
+        priced: "rachetée en numéraire le %{date}, comptée depuis au prix de l'offre"
+        no_price: "rachetée en numéraire le %{date}"
+        in_shares: "rachetée contre du numéraire et des actions le %{date}, comptée depuis à leur valeur de ce jour, %{value}"
+      article_html: "%{link} de %{author}"
+      article: "Lire l'article"
+      continued_html: "La suite est dans %{link}."
+      continued: "un second article"
+      own_start: "%{publisher} fait partir sa liste du %{date}, avant la parution de l'article ; ici, elle part après."
+      priced: "%{priced} de ses %{count} actions ont un cours ici, et la liste est comptée avec elles seules."
+      priced_too_few: "%{priced} de ses %{count} actions ont un cours ici : moins de 80 % de la liste, qui n'est donc pas comptée."
+      named_as: "%{ours} pour %{theirs}, comme l'écrit l'article."
+      assumed: "L'article ne précise pas la catégorie d'actions : %{symbols} retenue ici."
+      of_two: "L'article cite deux catégories d'actions : %{symbols} retenue ici."
+    names:
+      title: "Les noms qui reviennent"
+      intro: "Les sociétés présentes dans le plus de listes, sur %{count}. Deux catégories d'actions d'une même société comptent une fois."
+      table: "Les sociétés citées dans le plus de listes"
+      columns:
+        name: "Société"
+        count: "Listes"
+    publishers:
+      title: "Par éditeur"
+      intro: "Un éditeur qui a publié beaucoup de listes pèse sur chaque moyenne ci-dessus. Voici les listes de chacun, à ce jour."
+      table: "Les listes de chaque éditeur à ce jour, face au S&P 500 et au Nasdaq 100"
+      columns:
+        publisher: "Éditeur"
+    reading:
+      title: "Comment c'est compté"
+      rule: "Une liste entre selon une règle fixée avant tout résultat : son article est public et daté ; son auteur ou son éditeur a interrogé une IA nommée, au lieu de rapporter le portefeuille d'IA de quelqu'un d'autre ; ce sont des actions à acheter, au moins cinq, et rien que des actions, sans fonds, obligation, matière première ni cryptomonnaie ; seule la première version compte. Toute liste trouvée qui la remplit entre, bonne ou mauvaise, et aucune n'en sort. La seule liste trouvée avec des fonds a fait moins bien que la moyenne des listes : l'écarter relève un peu le résultat."
+      searched: "Nous avons lu les titres de tous les articles de Finbold et d'Insider Monkey depuis janvier 2023 et cherché les noms des IA dans ceux d'InvestorPlace ; les listes de Finder et de MoneyLion ont été trouvées par une recherche sur le web. Les autres sites ne se parcourent pas ainsi et les articles payants ne se lisent pas, donc la liste n'est pas complète. Dernière recherche le %{date}."
+      bought: "Chaque liste est achetée à la clôture de la première séance qui suit le jour de parution de l'article, jamais avant, même si l'article est paru avant la clôture ce jour-là. Elle est ensuite conservée telle quelle : ni achat, ni vente, ni frais, et les dividendes sont pris en compte dans les cours."
+      parts: "À parts égales, sauf si l'IA a donné des montants ou des parts : elles sont alors respectées. Quand un article ne donne qu'une partie des montants, la liste dit comment le reste est réparti."
+      counted: "Chaque action citée est recherchée : celle dont les actions ont été annulées lors d'une faillite compte pour rien à partir de ce jour, un rachat en numéraire à son prix, un rachat en numéraire et en actions à ce qu'il valait le jour même, et celle passée hors cote ou renommée à ses vrais cours. %{priced} Une liste compte trois mois après sa première clôture, et seulement si au moins 80 % en ont un cours."
+      priced:
+        all: "Les %{count} actions citées ont toutes un cours. Les rares jamais suivies ici comptent aux clôtures d'un historique de cours public, en lien dans leur liste, sans les dividendes versés entre-temps."
+        some: "%{priced} des %{count} actions citées ont un cours ici ; chacune des autres est nommée dans sa liste."
+      random: "Les listes au hasard sont tirées parmi les sociétés du S&P 500 le jour de parution de chaque article et cotées ici à sa première clôture, à parts égales, avec autant d'actions que la liste en a de cotées. Les sociétés disparues depuis et sans cours ici sont exclues des tirages."
+      claude_html: "Claude choisit aussi des actions sur ce site chaque jour, avec de l'argent fictif et ses pertes affichées : %{link}."
+      claude_link: "son bilan dans l'Alpha Arena"
+      advice: "Ce sont les choix des IA tels que la presse les a publiés, pas les nôtres, et pas un conseil."
+    claude_link: "Ce qu'ont donné les listes d'actions obtenues de ChatGPT et d'autres IA par des journalistes"

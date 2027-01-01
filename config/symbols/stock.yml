@@ -40,6 +40,10 @@ AC.PA:
 ACA.PA:
   name: Crédit Agricole
   currency: EUR
+ACB:
+  name: Aurora Cannabis Inc.
+  currency: USD
+  arena: by_name
 ACGL:
   name: Arch Capital Group Ltd.
   currency: USD
@@ -121,6 +125,10 @@ ALLY:
 AMAT:
   name: Applied Materials Inc.
   currency: USD
+AMC:
+  name: AMC Entertainment Holdings Inc.
+  currency: USD
+  arena: by_name
 AMCR:
   name: Amcor plc
   currency: USD
@@ -234,6 +242,10 @@ ATO:
 ATO.PA:
   name: Atos
   currency: EUR
+AVAV:
+  name: AeroVironment Inc.
+  currency: USD
+  arena: by_name
 AVGO:
   name: Broadcom Inc.
   currency: USD
@@ -274,6 +286,10 @@ BABA:
 BAC:
   name: Bank of America Corporation
   currency: USD
+BAH:
+  name: Booz Allen Hamilton Holding Corporation
+  currency: USD
+  arena: by_name
 BALL:
   name: Ball Corporation
   currency: USD
@@ -302,6 +318,10 @@ BCS:
   name: Barclays PLC
   currency: USD
   arena: by_name
+BDRX:
+  name: Biodexa Pharmaceuticals plc ADR
+  currency: USD
+  arena: by_name
 BDX:
   name: Becton, Dickinson and Company
   currency: USD
@@ -320,6 +340,10 @@ BG:
 BHP:
   name: BHP Group Limited
   currency: USD
+BIDU:
+  name: Baidu Inc. ADR
+  currency: USD
+  arena: by_name
 BIGGQ:
   name: Big Lots Inc.
   currency: USD
@@ -413,6 +437,14 @@ BX:
 BXP:
   name: Boston Properties Inc.
   currency: USD
+BYDDY:
+  name: BYD Company Limited ADR
+  currency: USD
+  arena: by_name
+BYND:
+  name: Beyond Meat Inc.
+  currency: USD
+  arena: by_name
 C:
   name: Citigroup Inc.
   currency: USD
@@ -460,6 +492,10 @@ CCEP:
 CCI:
   name: Crown Castle Inc.
   currency: USD
+CCJ:
+  name: Cameco Corporation
+  currency: USD
+  arena: by_name
 CCL:
   name: Carnival Corporation & plc
   currency: USD
@@ -570,6 +606,10 @@ CNQ:
   name: Canadian Natural Resources Limited
   currency: USD
   arena: by_name
+CNVS:
+  name: Cineverse Corp.
+  currency: USD
+  arena: by_name
 COF:
   name: Capital One Financial Corporation
   currency: USD
@@ -650,6 +690,10 @@ CRWV:
 CS.PA:
   name: AXA
   currency: EUR
+CSCIF:
+  name: COSCIENS Biopharma Inc.
+  currency: USD
+  arena: by_name
 CSCO:
   name: Cisco Systems Inc.
   in_text: Cisco
@@ -663,6 +707,10 @@ CSX:
 CTAS:
   name: Cintas Corporation
   currency: USD
+CTRM:
+  name: Castor Maritime Inc.
+  currency: USD
+  arena: by_name
 CTSH:
   name: Cognizant Technology Solutions Corporation
   currency: USD
@@ -1026,6 +1074,10 @@ FTV:
 FUL:
   name: H.B. Fuller Company
   currency: USD
+FVRR:
+  name: Fiverr International Ltd.
+  currency: USD
+  arena: by_name
 FWRD:
   name: Forward Air Corporation
   currency: USD
@@ -1050,6 +1102,10 @@ GEN:
 GEV:
   name: GE Vernova Inc.
   currency: USD
+GEVO:
+  name: Gevo Inc.
+  currency: USD
+  arena: by_name
 GF:
   name: The New Germany Fund Inc.
   currency: USD
@@ -1188,6 +1244,10 @@ HPE:
 HPQ:
   name: HP Inc.
   currency: USD
+HRB:
+  name: "H&R Block Inc."
+  currency: USD
+  arena: by_name
 HRL:
   name: Hormel Foods Corporation
   currency: USD
@@ -1397,6 +1457,10 @@ LAMR:
 LBRT:
   name: Liberty Broadband Corporation
   currency: USD
+LCID:
+  name: Lucid Group Inc.
+  currency: USD
+  arena: by_name
 LDOS:
   name: Leidos Holdings Inc.
   currency: USD
@@ -1648,6 +1712,10 @@ MTCH:
 MTD:
   name: Mettler-Toledo International Inc.
   currency: USD
+MTH:
+  name: Meritage Homes Corporation
+  currency: USD
+  arena: by_name
 MU:
   name: Micron Technology Inc.
   currency: USD
@@ -1690,11 +1758,19 @@ NGG:
 NI:
   name: NiSource Inc.
   currency: USD
+NIO:
+  name: NIO Inc. ADR
+  currency: USD
+  arena: by_name
 NKE:
   name: Nike Inc.
   currency: USD
 NLY:
   name: Annaly Capital Management Inc.
+  currency: USD
+  arena: by_name
+NNDM:
+  name: Nano Dimension Ltd. ADR
   currency: USD
   arena: by_name
 NOC:
@@ -1716,6 +1792,10 @@ NRG:
 NSC:
   name: Norfolk Southern Corporation
   currency: USD
+NSRGY:
+  name: Nestlé S.A. ADR
+  currency: USD
+  arena: by_name
 NTAP:
   name: NetApp Inc.
   currency: USD
@@ -1769,6 +1849,10 @@ NXPI:
 O:
   name: Realty Income Corporation
   currency: USD
+OCGN:
+  name: Ocugen Inc.
+  currency: USD
+  arena: by_name
 ODFL:
   name: Old Dominion Freight Line Inc.
   currency: USD
@@ -1898,6 +1982,10 @@ PL:
 PLD:
   name: Prologis Inc.
   currency: USD
+PLSE:
+  name: Pulse Biosciences Inc.
+  currency: USD
+  arena: by_name
 PLTR:
   name: Palantir Technologies Inc.
   currency: USD
@@ -1935,6 +2023,10 @@ PR:
 PRGO:
   name: Perrigo Company plc
   currency: USD
+PRPO:
+  name: Precipio Inc.
+  currency: USD
+  arena: by_name
 PRU:
   name: Prudential Financial Inc.
   currency: USD
@@ -2059,12 +2151,20 @@ ROK:
 ROL:
   name: Rollins Inc.
   currency: USD
+ROOT:
+  name: Root Inc.
+  currency: USD
+  arena: by_name
 ROP:
   name: Roper Technologies Inc.
   currency: USD
 ROST:
   name: Ross Stores Inc.
   currency: USD
+RPRX:
+  name: Royalty Pharma plc
+  currency: USD
+  arena: by_name
 RRC:
   name: Range Resources Corporation
   currency: USD
@@ -2122,9 +2222,17 @@ SCHW:
 SCI:
   name: Service Corporation International
   currency: USD
+SCNX:
+  name: Scienture Holdings Inc.
+  currency: USD
+  arena: by_name
 SEIC:
   name: SEI Investments Company
   currency: USD
+SENS:
+  name: Senseonics Holdings Inc.
+  currency: USD
+  arena: by_name
 SGO.PA:
   name: Saint-Gobain
   aka: Compagnie de Saint-Gobain
@@ -2139,6 +2247,10 @@ SHOP:
 SHW:
   name: The Sherwin-Williams Company
   currency: USD
+SINT:
+  name: SINTX Technologies Inc.
+  currency: USD
+  arena: by_name
 SIRI:
   name: Sirius XM Holdings Inc.
   currency: USD
@@ -2166,6 +2278,10 @@ SMFG:
   name: Sumitomo Mitsui Financial Group Inc.
   currency: USD
   arena: by_name
+SMG:
+  name: The Scotts Miracle-Gro Company
+  currency: USD
+  arena: by_name
 SN:
   name: SharkNinja Inc.
   currency: USD
@@ -2180,6 +2296,10 @@ SNAP:
 SNDK:
   name: Sandisk Corporation
   currency: USD
+SNDL:
+  name: SNDL Inc.
+  currency: USD
+  arena: by_name
 SNOW:
   name: Snowflake Inc.
   currency: USD
@@ -2202,6 +2322,10 @@ SOLV:
 SONY:
   name: Sony Group Corporation
   currency: USD
+SPCE:
+  name: Virgin Galactic Holdings Inc.
+  currency: USD
+  arena: by_name
 SPCX:
   name: Space Exploration Technologies Corp.
   aka: SpaceX
@@ -2217,6 +2341,10 @@ SPGI:
 SPOT:
   name: Spotify Technology S.A.
   currency: USD
+SQM:
+  name: Sociedad Química y Minera de Chile S.A. ADR
+  currency: USD
+  arena: by_name
 SRE:
   name: Sempra Energy
   currency: USD
@@ -2252,6 +2380,10 @@ SU:
 SU.PA:
   name: Schneider Electric
   currency: EUR
+SUNWQ:
+  name: Sunworks Inc.
+  currency: USD
+  arena: by_name
 SW:
   name: Smurfit Westrock plc
   currency: USD
@@ -2327,6 +2459,10 @@ TLN:
 TM:
   name: Toyota Motor Corporation
   currency: USD
+TME:
+  name: Tencent Music Entertainment Group ADR
+  currency: USD
+  arena: by_name
 TMO:
   name: Thermo Fisher Scientific Inc.
   currency: USD
@@ -2336,6 +2472,10 @@ TMUS:
 TOL:
   name: Toll Brothers Inc.
   currency: USD
+TOON:
+  name: Kartoon Studios Inc.
+  currency: USD
+  arena: by_name
 TOST:
   name: Toast Inc.
   currency: USD
@@ -2430,6 +2570,10 @@ UBS:
 UDR:
   name: UDR Inc.
   currency: USD
+UGI:
+  name: UGI Corporation
+  currency: USD
+  arena: by_name
 UHAL:
   name: U-Haul Holding Company
   in_text: U-Haul
@@ -2536,6 +2680,14 @@ VTR:
 VTRS:
   name: Viatris Inc.
   currency: USD
+VWAGY:
+  name: Volkswagen AG ADR
+  currency: USD
+  arena: by_name
+VXRT:
+  name: Vaxart Inc.
+  currency: USD
+  arena: by_name
 VYLR:
   name: Vylor Inc.
   currency: USD
@@ -2621,6 +2773,10 @@ XP:
   name: XP Inc.
   currency: USD
   arena: by_name
+XPEV:
+  name: XPeng Inc. ADR
+  currency: USD
+  arena: by_name
 XPO:
   name: XPO Inc.
   currency: USD
@@ -2638,6 +2794,10 @@ XYZ:
 YUM:
   name: Yum! Brands Inc.
   currency: USD
+YVRLF:
+  name: Liquid Media Group Ltd.
+  currency: USD
+  arena: by_name
 ZBH:
   name: Zimmer Biomet Holdings Inc.
   currency: USD
@@ -2654,6 +2814,10 @@ ZION:
 ZM:
   name: Zoom Video Communications Inc.
   currency: USD
+ZOMDF:
+  name: Zomedica Corp.
+  currency: USD
+  arena: by_name
 ZS:
   name: Zscaler Inc.
   currency: USD

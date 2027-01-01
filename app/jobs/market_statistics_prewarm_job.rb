@@ -15,6 +15,7 @@ class MarketStatisticsPrewarmJob < ApplicationJob
     FedRateCycles::TurnsService.call
     MarketHolidays::AroundService.call
     Sp500Joins::ResultsService.call
+    AiStockPicks::ResultsService.call
     prepare_year_numbers
     StockPicksRaces.years.each { |year| StockPicksRaces::ShowPage.build(year: year).lines }
   end

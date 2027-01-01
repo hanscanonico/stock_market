@@ -33,6 +33,8 @@ CS.PA:
   2005-05-13: { open: *axa }
   2006-05-15: { open: *axa }
   2008-05-12: { open: *axa }
+CSCIF:
+  2026-07-07: corrected
 DD:
   2019-06-03: { open: "Corteva spin-off and 1-for-3 reverse split (8-K); the 8937's 74.13% is only seen in a snippet and still leaves +12%" }
 DHR:

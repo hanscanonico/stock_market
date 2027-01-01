@@ -17,12 +17,19 @@ MKTX:
 OGN:
   closed_on: "2026-12-11"
   cash_per_share: "14.00"
+SEE:
+  closed_on: "2026-04-09"
+  cash_per_share: "42.15"
 TECH:
   closed_on: "2026-12-02"
   cash_per_share: "73.00"
 VRNS:
   closed_on: "2026-12-28"
   cash_per_share: "49.75"
+WBA:
+  closed_on: "2025-08-28"
+  cash_per_share: "11.45"
+# Plus a right to up to $3 more from the sale of VillageMD, not counted: it may never pay.
 WBD:
   closed_on: "2026-10-06"
   cash_per_share: "31.01666668"

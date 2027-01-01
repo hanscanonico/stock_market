@@ -1,0 +1,14 @@
+<%# locals: (page:) %>
+<%= section_title t("ai_stock_picks.lists.title") %>
+<p class="mt-4"><%= t("ai_stock_picks.lists.intro") %> <%= ai_pick_bar(page) %></p>
+<% page.list_groups.each_with_index do |(group, outcomes), index| %>
+  <% if index.zero? %>
+    <p class="mt-4 font-medium"><%= ai_pick_group(group, outcomes.size) %></p>
+    <%= render "list_table", page: page, group: group, outcomes: outcomes %>
+  <% else %>
+    <details class="asset-more mt-4">
+      <summary><%= ai_pick_group(group, outcomes.size) %></summary>
+      <%= render "list_table", page: page, group: group, outcomes: outcomes %>
+    </details>
+  <% end %>
+<% end %>

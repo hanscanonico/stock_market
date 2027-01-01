@@ -29,6 +29,7 @@ module Sitemaps
       "/next-year-returns" => [NextYears::IndexPage, "daily"],
       "/wall-street-forecasts" => [WallStreetForecasts::IndexPage, "daily"],
       "/stock-picks-race" => [StockPicksRaces::ShowPage, "daily"],
+      "/chatgpt-stock-picks" => [AiStockPicks::IndexPage, "daily"],
       "/january-barometer" => [JanuaryBarometers::IndexPage, "daily"],
       "/january-effect" => [JanuaryEffects::IndexPage, "daily"],
       "/triple-witching-days" => [WitchingDays::IndexPage, "daily"],
