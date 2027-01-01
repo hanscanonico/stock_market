@@ -8,25 +8,31 @@ module Arena
 
     Row = Data.define(:book, :split) do
       delegate :before, :since, to: :split
+
+      def chart = Charts::Lead.new(split.lead.rows, marked_on: split.lead.split_on)
     end
+
+    # A test's split changes only when it is renewed, which its key follows.
+    SPLIT_TTL = 1.week
 
     attr_reader :rows, :data_through
 
     # Nil until every book has its test, so that the counts cover them all.
     def self.build
-      stored = cache_read("arena/since_the_book", Backtest.books.renewal_fingerprint) { splits }
+      stored = Backtest.books.without_series.to_h do |test|
+        [Book.find(test.example_key).id, [split_of(test), test.data_through]]
+      end
       new(stored) if stored.keys.sort == Book.all.map(&:id).sort
     end
 
-    # Each book's split, with the last close its test saw: { id => [BookSplit, date] }.
-    def self.splits
-      Backtest.books.select(:example_key, :equity, :benchmark, :data_through).to_h do |test|
-        book = Book.find(test.example_key)
-        [book.id, [BookSplit.new(equity: test.equity, benchmark: test.benchmark, splits_on: book.splits_on),
-                   test.data_through]]
+    # Each test's long series are read once per renewal, by the job that renewed it.
+    def self.split_of(test)
+      cache_read("arena/since_the_book", "#{test.id}-#{test.finished_at.to_i}", expires_in: SPLIT_TTL) do
+        series = Backtest.where(id: test.id).pick(:equity, :benchmark)
+        BookSplit.new(equity: series.first, benchmark: series.last, splits_on: Book.find(test.example_key).splits_on)
       end
     end
-    private_class_method :splits
+    private_class_method :split_of
 
     # The row of the strategy whose page is +test+, a Classic or an Example.
     def self.row_for(test)

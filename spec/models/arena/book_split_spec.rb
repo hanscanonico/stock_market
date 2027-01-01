@@ -21,6 +21,7 @@ RSpec.describe Arena::BookSplit do
 
     expect([cut.before.last_on, cut.since.first_on, cut.since.counted_from]).to eq([Date.new(2014, 11, 28), Date.new(2014, 11, 28), splits_on])
     expect(cut.before.growth * cut.since.growth).to be_within(1e-9).of(cut.growth)
+    expect(cut.growth).to be_within(1e-6).of(1.0003**(Date.new(2026, 6, 30) - Date.new(2006, 2, 7)).to_i)
   end
 
   Arena::Book.all.to_a.each do |book|
@@ -85,6 +86,7 @@ RSpec.describe Arena::BookSplit do
 
   it "follows the strategy in percent of the index from the first day, at each month's end and the last day", :aggregate_failures do
     equity, benchmark = curves(Date.new(2006, 2, 7), Date.new(2006, 4, 12))
+    benchmark = benchmark.map { |day, value| [day, value * 2] }
     lead = described_class.new(equity: equity, benchmark: benchmark, splits_on: Date.new(2006, 3, 1)).lead
 
     expect(lead.rows.map(&:first)).to eq([Date.new(2006, 2, 7), Date.new(2006, 2, 28), Date.new(2006, 3, 31), Date.new(2006, 4, 12)])

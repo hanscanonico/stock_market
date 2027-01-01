@@ -40,8 +40,17 @@ module Arena
 
     def due?
       day = first_day
-      day.present? && (super || result_without_series.starts_on != day)
+      return false if day.nil?
+
+      stored = result_without_series
+      stored.nil? || stored.starts_on != day || outdated?(stored) || stored.config != full_config
     end
+
+    # Its page reads each book's long series once per renewal.
+    def renewed = SinceTheBookPage.build
+
+    def rule = I18n.t("arena.since_the_book.books.#{id}.rule")
+    def differs = I18n.t("arena.since_the_book.books.#{id}.differs")
 
     # The first day on which each of its funds has the prices that its rule needs. A rotation chooses again each month
     # counted from its first day, so it starts on the first of a month, as on its own page. Not kept: Book.all lasts.

@@ -12,8 +12,7 @@ module Arena
       return unless example&.due?
 
       ExampleBacktestService.call(example: example)
-      # Its page reads every book's long series, so it is worked out here rather than for a visitor.
-      SinceTheBookPage.build if example.is_a?(Book)
+      example.renewed
     end
   end
 end

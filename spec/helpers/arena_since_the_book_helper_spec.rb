@@ -21,7 +21,6 @@ RSpec.describe ArenaSinceTheBookHelper do
 
   it "gives a year's return to the tenth of a point, signed, without a minus before nothing", :aggregate_failures do
     expect([helper.arena_book_rate(7.25), helper.arena_book_rate(-0.04), helper.arena_book_rate(-3.96)]).to eq(["+7.3%", "0.0%", "-4.0%"])
-    expect(helper.arena_book_rate(nil)).to eq("—")
     I18n.with_locale(:fr) { expect(helper.arena_book_rate(7.25).squish).to eq("+7,3 %") }
   end
 

@@ -1,5 +1,5 @@
 <%# locals: (row:) %>
-<% chart = Charts::Lead.new(row.split.lead.rows, marked_on: row.split.lead.split_on) %>
+<% chart = row.chart %>
 <% words = arena_book_chart_words(row, chart) %>
 <%= render layout: "shared/small_chart", locals: {
       kind: "book-chart", title: nil, label: words[:label], names: chart.years, levels: chart_levels(chart) { arena_book_level(it) },

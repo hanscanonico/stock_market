@@ -8,9 +8,7 @@
   <header class="arena-header mb-6">
     <h1><%= whole_words(t("arena.examples.title", name: @page.name)) %></h1>
     <p class="page-lead"><%= @page.lead %></p>
-    <% if (book_row = @page.since_the_book) %>
-      <p class="text-sm" id="since_the_book_line"><%= arena_book_line(book_row) %></p>
-    <% end %>
+    <%= render "arena/since_the_books/line", row: @page.since_the_book %>
   </header>
 
   <%= render "arena/backtests/outcome", page: result, on_stocks: tested_on_stocks(@page) %>

@@ -34,12 +34,7 @@ module ArenaSinceTheBookHelper
   def arena_book_names(key, names) = t("#{SCOPE}.#{key}", count: names.size, names: names.to_sentence)
 
   # A year, to the tenth of a point and signed: "+7.2%".
-  def arena_book_rate(pct)
-    rounded = arena_rounded(pct, precision: 1)
-    return "—" if rounded.nil?
-
-    "#{'+' if rounded.positive?}#{arena_book_share(rounded)}"
-  end
+  def arena_book_rate(pct) = signed_change(pct, precision: 1)
 
   def arena_book_share(pct) = arena_share(arena_rounded(pct, precision: 1), precision: 1)
   def arena_book_fall(pct) = arena_share(pct.round)

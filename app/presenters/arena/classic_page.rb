@@ -25,7 +25,6 @@ module Arena
     # Of those it can hold, by symbol.
     def funds = @funds ||= Asset.where(symbol: recipe.symbols).index_by(&:symbol)
 
-    # Its figures before and since the text that made it known, if it has one.
     def since_the_book = SinceTheBookPage.row_for(classic)
 
     def others = @others ||= classic.class.tested.keys - [classic]

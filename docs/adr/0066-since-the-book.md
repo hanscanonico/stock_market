@@ -24,10 +24,11 @@ whether the rule kept working once it was known, not only how it did since June 
   says both.
 - **Runs follow prices like the classics**: `ExampleBacktestsJob` queues a book's test when it is missing, older than
   the newest close, or should start on another day; `ExampleBacktestJob` runs it on the `backtests` lane behind members'
-  tests, one at a time (a few seconds and under 300 MB each), then works out the page once, so that no visitor's request
-  reads the series. `Book#first_day` is not kept on the object, since `Book.all` lives as long as the process.
+  tests, one at a time (a few seconds and under 300 MB each), then works out that test's split (`Book#renewed`), so that
+  no visitor's request reads the series. `Book#first_day` is not kept on the object, since `Book.all` lives as long as the process.
 - **The page waits for every book's test**, so that its counts ("none of these 8…", "2 of the 5 with five years…") are
-  worked out from all of them and stay true as figures change. It is cached on the tests' renewal fingerprint.
+  worked out from all of them and stay true as figures change. Each book's split is cached under its test's id and
+  renewal time, so a renewal works out only its own.
 - **The last column is ADR 0062's plain mix of the S&P 500 and cash that fell as much**, over the part since the text,
   with the same words and half-point rule. Its share is shown beside every strategy that fell less; the sentence that
   compares only beside one that made less than holding.

@@ -11,8 +11,6 @@ module Charts
 
     Point = Data.define(:date, :value, :across, :down)
 
-    attr_reader :marked_on
-
     delegate :years, to: :axis
 
     # [[date, percent of the other line]], the oldest first.
@@ -28,7 +26,7 @@ module Charts
     end
 
     def line = "M#{points.map { "#{it.across},#{it.down}" }.join(' ')}"
-    def mark_across = marked_on && axis.across(marked_on)
+    def mark_across = @marked_on && axis.across(@marked_on)
 
     # One point every few months, the marked day and the latest, since a pointer or an arrow key can't stop at each.
     def readings
@@ -37,7 +35,7 @@ module Charts
       kept.sort_by(&:date)
     end
 
-    def marked_point = marked_on && points.find { it.date == marked_on }
+    def marked_point = @marked_on && points.find { it.date == @marked_on }
 
     def levels
       (scale.round_values(scale.round_step(MOST_STEPS)) | [LEVEL]).sort.map do |value|
