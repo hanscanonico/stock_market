@@ -46,8 +46,10 @@ worked out that way would differ from the first even for an agent that never tra
 - **How sure**: rounds that share days rise and fall together, so the verdict redraws the starting days, not the
   rounds: 2,000 draws with a fixed seed, and the range that holds 9 in 10 of the average gap. Under the minimum, too
   early to tell. "Likely, not proven" only if the range is wholly below or above zero, with all the starting days and
-  with each one left out in turn. Otherwise the page says it can't be told yet, with the average gap and that a few
-  starting days make the difference.
+  with each one left out in turn, and only from 6 starting days on. With 2 or 3, the range is little more than those
+  days' own gaps (−3 and −0.3 would read as likely) and leaving one out leaves one or two; 6 is a floor chosen, not
+  derived, above the 5 rounds the Arena asks for. Otherwise the page says it can't be told yet, with the average gap
+  and that a few starting days make the difference.
 
 ## Consequences
 

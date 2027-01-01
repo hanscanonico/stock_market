@@ -5,6 +5,8 @@ module Arena
   # from redrawing the days the rounds started on (docs/adr/0061-first-purchases-kept.md).
   class TradingHelped
     ENOUGH_ROUNDS = LeaderboardPage::MIN_SETTLED_ROUNDS
+    # Under it, leaving one day out leaves too few to test anything (docs/adr/0061-first-purchases-kept.md).
+    ENOUGH_DAYS = 6
     DRAWS = 2_000
     SEED = 1
     # Of the draws, the share left out at each end of the range.
@@ -95,7 +97,7 @@ module Arena
     # Likely only if it holds with any one starting day left out.
     def robust_kind(days, found)
       return found if found == :unclear
-      return :unclear if days.size < 2
+      return :unclear if days.size < ENOUGH_DAYS
 
       held = days.each_index.all? { |out| kind(*range(days.reject.with_index { |_, i| i == out })) == found }
       held ? found : :unclear

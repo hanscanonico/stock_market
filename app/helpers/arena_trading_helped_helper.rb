@@ -21,7 +21,7 @@ module ArenaTradingHelpedHelper
 
   # A cost reads as points taken off, smallest first.
   def arena_trading_helped_finding(verdict)
-    mean = arena_decimal(verdict.mean.round(1).abs, 1)
+    mean = arena_trading_helped_points(verdict.mean.round(1).abs)
     if verdict.kind == :unclear
       return t(arena_trading_helped_direction(verdict.mean), scope: "#{SCOPE}.unclear", mean: mean)
     end
@@ -29,7 +29,12 @@ module ArenaTradingHelpedHelper
     ends = [verdict.low, verdict.high].map { |value| value.round(1).abs }
     ends.reverse! if verdict.kind == :cost
     t(verdict.kind, scope: SCOPE, mean: mean, days: verdict.days, low: arena_decimal(ends.first, 1),
-                    high: arena_decimal(ends.last, 1))
+                    high: arena_trading_helped_points(ends.last))
+  end
+
+  # French puts "point" in the singular under 2 ("1,8 point"); the app's I18n has no French plural rule.
+  def arena_trading_helped_points(value)
+    t(:points, scope: SCOPE, count: value < 2 ? 1 : 2, value: arena_decimal(value, 1))
   end
 
   def arena_trading_helped_direction(mean)

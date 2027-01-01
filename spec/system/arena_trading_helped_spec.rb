@@ -32,7 +32,7 @@ RSpec.describe "Did trading help Claude?" do
 
       within("#trading-helped") do
         expect(table.last).to eq("Ensemble 11 sur 12 -1,45 % +0,45 % 1 sur 11")
-        expect(page).to have_text("Jusqu'ici, passer des ordres après le premier jour a coûté aux modèles 1,9 points par manche")
+        expect(page).to have_text("Jusqu'ici, passer des ordres après le premier jour a coûté aux modèles 1,9 point par manche")
       end
     end
   end

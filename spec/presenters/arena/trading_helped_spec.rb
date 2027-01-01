@@ -25,14 +25,14 @@ RSpec.describe Arena::TradingHelped do
 
   it "keeps model versions apart, in the registry's order, and leaves out of the whole a version too new to tell",
      :aggregate_failures do
-    rounds = play(opus, [-1] * 5) + play(opus, [2], model: "claude-opus-5-6", from: 5) +
-             play(haiku, [-2] * 5, model: "claude-haiku-5-5")
+    rounds = play(opus, [-1] * 6) + play(opus, [2], model: "claude-opus-5-6", from: 6) +
+             play(haiku, [-2] * 6, model: "claude-haiku-5-5")
     helped = helped(rounds)
 
     expect(helped.rows.map(&:model)).to eq(%w[claude-haiku-5-5 claude-opus-5-5 claude-opus-5-6])
     expect(helped.too_new.map(&:model)).to eq(%w[claude-opus-5-6])
-    expect(helped.total).to have_attributes(traded_later: 10, traded_pct: -1.5)
-    expect(helped.verdict).to have_attributes(kind: :cost, rounds: 10, days: 5, low: -1.5, high: -1.5)
+    expect(helped.total).to have_attributes(traded_later: 12, traded_pct: -1.5)
+    expect(helped.verdict).to have_attributes(kind: :cost, rounds: 12, days: 6, low: -1.5, high: -1.5)
   end
 
   it "has no whole with a single version ready" do
@@ -43,13 +43,19 @@ RSpec.describe Arena::TradingHelped do
     expect(helped(play(opus, [-1, -2, -3, -4, nil])).verdict).to have_attributes(kind: :too_early, rounds: 4)
   end
 
-  it "tells at exactly that minimum" do
-    expect(helped(play(opus, [-1, -2, -3, -4, -5])).verdict.kind).to eq(:cost)
+  context "with the minimum of rounds, on fewer starting days than it takes to call it likely" do
+    it "tells, but calls it unclear" do
+      expect(helped(play(opus, [-1, -2, -3, -4, -5])).verdict).to have_attributes(kind: :unclear, days: 5)
+    end
+  end
+
+  it "calls it likely from that number of starting days" do
+    expect(helped(play(opus, [-1, -2, -3, -4, -5, -6])).verdict).to have_attributes(kind: :cost, days: 6)
   end
 
   context "when every redrawing of the starting days says so" do
     it "finds that trading helped" do
-      expect(helped(play(opus, [1, 2, 0.5, 3, 1])).verdict).to have_attributes(kind: :helped, mean: 1.5)
+      expect(helped(play(opus, [1, 2, 0.5, 3, 1, 1.5])).verdict).to have_attributes(kind: :helped, mean: 1.5)
     end
   end
 
