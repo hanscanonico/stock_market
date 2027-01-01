@@ -25,6 +25,19 @@ RSpec.describe "Subscriptions" do
         end
       end
 
+      it "ends on the ways to start, in either language", :aggregate_failures do
+        { "/pricing" => ["Subscribe to Pro", "Try Pro free for 7 days", "Create a free account",
+                         "Pro renews by itself. Cancel at any time from your account page. The trial needs no card."],
+          "/fr/pricing" => ["S'abonner à Pro", "Essai gratuit de 7 jours", "Créer un compte gratuit",
+                            "Vous pouvez résilier à tout moment depuis la page de votre compte. L'essai se fait sans carte bancaire."] }.each do |path, (*ways, terms)|
+          get path
+
+          ending = response.parsed_body.at_css(".pricing-page > :last-child")
+          expect(ending.css(".btn").map { it.text.squish }).to match(ways.map { start_with(it) })
+          expect(ending.text.squish).to end_with(terms)
+        end
+      end
+
       it "tells search engines the price of the page", :aggregate_failures do
         { "/pricing" => "Pro for €5 a month", "/fr/pricing" => "Pro pour 5 € par mois" }.each do |path, price|
           get path

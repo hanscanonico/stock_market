@@ -96,6 +96,28 @@ RSpec.describe "Subscription upgrade" do
       end
     end
 
+    context "with a member who read the page to its end" do
+      before do
+        driven_by(:selenium_chrome_headless)
+        accept_cookie_consent
+        login_as(create(:user), scope: :user)
+        allow(Stripe::Price).to receive(:list).and_return(double(data: [double(id: "price_forty_euros")]))
+        allow(Stripe::Checkout::Session).to receive(:create) { |params| double(url: params[:cancel_url]) }
+      end
+
+      it "sells there the plan chosen at the top", :aggregate_failures do
+        visit new_subscription_path
+        button = find(".pricing-end .btn-primary", text: /\ASubscribe to Pro,\s€5 a month\z/)
+        expect(page).to have_no_link("Create a free account")
+        choose "€40 a year"
+        expect(button).to have_text(/\ASubscribe to Pro,\s€40 a year\z/)
+        button.click
+
+        expect(page).to have_text("Checkout cancelled")
+        expect(Stripe::Checkout::Session).to have_received(:create).with(hash_including(line_items: [{ price: "price_forty_euros", quantity: 1 }]))
+      end
+    end
+
     context "with a visitor on a small phone" do
       before do
         driven_by(:selenium_chrome_headless)

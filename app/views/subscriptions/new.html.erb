@@ -29,7 +29,7 @@
         <p class="pricing-dollars pricing-<%= billing %>"><%= t("subscriptions.new.dollars", price: format_asset_price(price, "USD")) %></p>
       <% end %>
       <p class="pricing-plan-sum"><%= pro_plan_sum %></p>
-      <%= form_with url: subscription_path, method: :post, data: { turbo: false } do |f| %>
+      <%= form_with url: subscription_path, method: :post, id: "subscribe", data: { turbo: false } do |f| %>
         <fieldset class="pricing-billings">
           <legend class="visually-hidden"><%= t("subscriptions.new.billings.legend") %></legend>
           <% ProPrice::BILLINGS.each do |billing, price| %>
@@ -111,5 +111,26 @@
         <li><%= t("subscriptions.new.both.#{feature}") %></li>
       <% end %>
     </ul>
+  </section>
+
+  <section class="pricing-end">
+    <h2><%= t("subscriptions.new.choose") %></h2>
+    <div class="pricing-end-buttons">
+      <button type="submit" form="subscribe" class="btn btn-primary">
+        <span>
+          <%= t("subscriptions.new.subscribe") %>,
+          <span class="pricing-monthly"><%= t("subscriptions.new.billings.monthly", price: plan_price(ProPrice::CURRENT)) %></span>
+          <span class="pricing-yearly"><%= t("subscriptions.new.billings.yearly", price: plan_price(ProPrice::YEARLY)) %></span>
+        </span>
+      </button>
+      <%= pro_trial_button(class: "btn btn-outline") if pro_trial_offered? %>
+      <% unless user_signed_in? %>
+        <%= link_to t("subscriptions.new.create_account"), new_user_registration_path, class: "btn btn-outline" %>
+      <% end %>
+    </div>
+    <p class="pricing-plan-note">
+      <%= t("subscriptions.new.pro_renews") %>
+      <%= t("subscriptions.new.trial_without_card") if pro_trial_offered? %>
+    </p>
   </section>
 </div>
