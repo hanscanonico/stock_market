@@ -52,7 +52,7 @@ module WarsAndAttacksHelper
 
   def war_latest(page)
     latest = page.latest
-    t("wars_and_attacks.chart.latest", date: war_day(latest.date), as_of: war_day(page.as_of),
+    t("wars_and_attacks.chart.latest", date: war_day(latest.date), as_of: war_day(latest.line_end),
                                        sessions: war_sessions(page.latest_sessions),
                                        change: article_percent(page.latest_change * 100))
   end

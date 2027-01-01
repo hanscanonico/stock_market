@@ -32,6 +32,11 @@ RSpec.describe WarsAndAttacks::CasesService do
     expect(found("during").line.size).to eq(253)
   end
 
+  it "dates the end of each line: a year of sessions later, or the last close before that", :aggregate_failures do
+    expect(found("during").line_end).to eq(dates[352])
+    expect(found("weekend").line_end).to eq(dates.last)
+  end
+
   it "counts 0 sessions to come back for a case that never closed lower within a year" do
     expect(found("after_close")).to have_attributes(low: 0.0, back: 0)
   end
