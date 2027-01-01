@@ -39,6 +39,23 @@ RSpec.describe "Best and worst periods of an index" do
     end
   end
 
+  context "with closes in two years" do
+    before do
+      driven_by(:rack_test)
+      seed("^GSPC", "2024-12-30" => 100, "2024-12-31" => 90, "2025-01-02" => 99, "2025-01-03" => 103.95)
+    end
+
+    it "draws the worst and the best day of each, and nothing where a year has no fall", :aggregate_failures do
+      visit "/best-and-worst-days"
+
+      chart = find("figure", text: "Worst and best day of each year")
+      columns = %w[above below].map { |side| chart.find("path.column-chart-#{side}", visible: :all)[:d].count("z") }
+      expect(columns).to eq([1, 1])
+      expect(chart).to have_text("2025 · no fall · best +10.0% (Jan 2)")
+      expect(chart["data-chart-reading-points-value"]).to include("2024 · worst −10.0% (Dec\u00a031) · no rise")
+    end
+  end
+
   context "before the first prices arrive" do
     before { driven_by(:rack_test) }
 

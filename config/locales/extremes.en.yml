@@ -21,6 +21,15 @@ en:
       zero: "None of its 10 best days came in the 30 days before or after one of its worst."
       one: "One of its 10 best days came in the 30 days before or after one of its worst."
       other: "%{count} of its 10 best days came in the 30 days before or after one of its worst."
+    chart:
+      title: "Worst and best day of each year"
+      label: "%{name}: worst and best day of each year since %{from}, the largest rise above the line and the largest fall below it"
+      worst: "worst %{change} (%{date})"
+      best: "best %{change} (%{date})"
+      none:
+        worst: "no fall"
+        best: "no rise"
+      day: "%b\_%-d"
     tables:
       day: "%{name}: worst and best days"
       week: "%{name}: worst and best weeks"

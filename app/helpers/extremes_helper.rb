@@ -15,4 +15,19 @@ module ExtremesHelper
     t("extremes.past_year", **moves.transform_values { |move| article_percent(move.change) },
                             **moves.to_h { |side, move| [:"#{side}_date", l(move.date, format: :session)] })
   end
+
+  def extremes_chart_words(index)
+    years = index.yearly_days
+    { title: t("extremes.chart.title"), label: t("extremes.chart.label", name: index.name, from: years.keys.first),
+      rows: years.map { |year, (worst, best)| [year, year_day_text(:worst, worst), year_day_text(:best, best)] },
+      short_names: year_names(years.keys) }
+  end
+
+  private
+
+  def year_day_text(side, day)
+    return t("extremes.chart.none.#{side}") unless day
+
+    t("extremes.chart.#{side}", change: article_percent(day.change), date: l(day.date, format: t("extremes.chart.day")))
+  end
 end
