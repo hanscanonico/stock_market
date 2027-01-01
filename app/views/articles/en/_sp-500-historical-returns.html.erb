@@ -45,7 +45,7 @@
 
 <h2>The average return of the S&amp;P 500: what "10% a year" really means</h2>
 
-<p>Counted in whole calendar years to the end of 2025, with dividends reinvested, the S&amp;P 500 returned about 14.8% a year over 10 years, 14.1% over 15, 11.0% over 20 and 10.4% over 30. Over those 30 years, $100 became about $1,920.</p>
+<%= article_year_end_returns "sp-500-historical-returns" do |returns| %><p>Counted in whole calendar years to the end of <%= returns.year %>, with dividends reinvested, the S&amp;P 500 returned about <%= article_annual_rate(returns, "^SP500TR", 10) %> a year over 10 years, <%= article_annual_rate(returns, "^SP500TR", 15) %> over 15, <%= article_annual_rate(returns, "^SP500TR", 20) %> over 20 and <%= article_annual_rate(returns, "^SP500TR", 30) %> over 30. Over those 30 years, $100 became about <%= article_money(article_grown_amount(returns, "^SP500TR", 30, amount: 100)) %>.</p><% end %>
 
 <p>The often-quoted 10% average needs three qualifications before you plan around it.</p>
 
@@ -125,7 +125,7 @@
 <h2 id="faq">FAQ</h2>
 
 <h3>What is the average annual return of the S&amp;P 500?</h3>
-<p>Over long periods, about 10% a year with dividends reinvested and about 7% after inflation. To the end of 2025, it was about 11.0% a year over 20 years and 10.4% over 30. The trailing table above shows the exact figures to the latest close for 1 to 30 years.</p>
+<p>Over long periods, about 10% a year with dividends reinvested and about 7% after inflation. <%= article_year_end_returns "sp-500-historical-returns" do |returns| %>To the end of <%= returns.year %>, it was about <%= article_annual_rate(returns, "^SP500TR", 20) %> a year over 20 years and <%= article_annual_rate(returns, "^SP500TR", 30) %> over 30. <% end %>The trailing table above shows the exact figures to the latest close for 1 to 30 years.</p>
 
 <h3>Does the S&amp;P 500 include dividends?</h3>
 <p>The headline index (^GSPC) does not. The total-return version (^SP500TR) reinvests them and is the better measure of what an index fund earns before its small fee.</p>

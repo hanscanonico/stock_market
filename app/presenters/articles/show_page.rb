@@ -7,7 +7,7 @@ module Articles
 
     attr_reader :article
 
-    delegate :title, :headline, :description, :category, :category_name, :published_on, :updated_on,
+    delegate :title, :headline, :description, :category, :category_name, :published_on,
              :reading_minutes, :related, :alternate_urls, :share_card, to: :article
 
     def self.build(article:)
@@ -17,6 +17,8 @@ module Articles
     def initialize(article:)
       @article = article
     end
+
+    def updated_on = @updated_on ||= article.updated_on
 
     def canonical_url
       article.url

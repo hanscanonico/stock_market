@@ -49,7 +49,7 @@
 
 <h2>Rendement moyen du S&amp;P 500 : ce que signifie vraiment « 10 % par an »</h2>
 
-<p>En années civiles entières jusqu'à fin 2025, dividendes réinvestis et en dollars, le S&amp;P 500 a rapporté environ 14,8 % par an sur 10 ans, 14,1 % sur 15 ans, 11,0 % sur 20 ans et 10,4 % sur 30 ans. Sur ces 30 ans, 100 dollars sont devenus environ 1 920 dollars.</p>
+<%= article_year_end_returns "sp-500-historical-returns" do |returns| %><p>En années civiles entières jusqu'à fin <%= returns.year %>, dividendes réinvestis et en dollars, le rendement du S&amp;P 500 a été d'environ <%= article_annual_rate(returns, "^SP500TR", 10) %> par an sur 10 ans, <%= article_annual_rate(returns, "^SP500TR", 15) %> sur 15 ans, <%= article_annual_rate(returns, "^SP500TR", 20) %> sur 20 ans et <%= article_annual_rate(returns, "^SP500TR", 30) %> sur 30 ans. Sur ces 30 ans, 100 dollars sont devenus environ <%= article_number(article_grown_amount(returns, "^SP500TR", 30, amount: 100), precision: 0) %> dollars.</p><% end %>
 
 <p>La fameuse moyenne de 10 % mérite trois nuances avant de bâtir un plan dessus.</p>
 
@@ -131,7 +131,7 @@
 <h2 id="faq">FAQ</h2>
 
 <h3>Quel est le rendement moyen du S&amp;P 500 ?</h3>
-<p>Sur longue période, environ 10 % par an dividendes réinvestis, et environ 7 % après inflation, en dollars. Jusqu'à fin 2025, il était d'environ 11,0 % par an sur 20 ans et 10,4 % sur 30 ans. Le tableau des rendements glissants donne les chiffres exacts jusqu'à la dernière clôture, de 1 à 30 ans.</p>
+<p>Sur longue période, environ 10 % par an dividendes réinvestis, et environ 7 % après inflation, en dollars. <%= article_year_end_returns "sp-500-historical-returns" do |returns| %>Jusqu'à fin <%= returns.year %>, il était d'environ <%= article_annual_rate(returns, "^SP500TR", 20) %> par an sur 20 ans et <%= article_annual_rate(returns, "^SP500TR", 30) %> sur 30 ans. <% end %>Le tableau des rendements glissants donne les chiffres exacts jusqu'à la dernière clôture, de 1 à 30 ans.</p>
 
 <h3>Le S&amp;P 500 inclut-il les dividendes ?</h3>
 <p>L'indice principal (^GSPC) non. La version de rendement total (^SP500TR) les réinvestit et mesure mieux ce que rapporte un ETF, avant ses frais.</p>

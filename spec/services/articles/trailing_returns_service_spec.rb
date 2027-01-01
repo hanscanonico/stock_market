@@ -27,6 +27,13 @@ RSpec.describe Articles::TrailingReturnsService do
     expect(described_class.call(symbols: ["^TEST", "LAG"], years: [1]).as_of).to eq(as_of - 3)
   end
 
+  it "ends every period on the day asked for, at the close on or before it", :aggregate_failures do
+    result = described_class.call(symbols: ["^TEST"], years: [9], to: as_of.years_ago(1) + 3)
+
+    expect(result.as_of).to eq(as_of.years_ago(1) + 3)
+    expect(result.rows.first.cells["^TEST"].total).to be_within(0.001).of(220.0)
+  end
+
   it "reads by asset from the fifth one", :aggregate_failures do
     symbols = ["^TEST", "YNG"] + create_list(:stock, 3).map(&:symbol)
 
