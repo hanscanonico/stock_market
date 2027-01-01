@@ -9,7 +9,6 @@
   <%= render layout: "shared/sections" do %>
     <%= section_title t("market_dates.calendar.title") %>
     <p class="mt-2"><%= t("market_dates.calendar.text") %></p>
-    <p class="mt-2"><%= t("market_dates.calendar.closing_days") %> <%= link_to t("market_holidays.nav"), market_holidays_path %></p>
     <div class="flex flex-wrap gap-2 mt-4">
       <%= link_to t("market_dates.calendar.follow"), market_date_file_url(protocol: "webcal"), class: "btn btn-primary" %>
       <%= link_to t("market_dates.calendar.download"), market_date_file_path, class: "btn btn-outline", data: { turbo: false } %>
@@ -54,6 +53,7 @@
     <% %w[banks clocks expiries].each do |note| %>
       <p class="mt-2"><%= t("market_dates.about.#{note}") %></p>
     <% end %>
+    <p class="mt-2"><%= t("market_dates.calendar.closing_days") %> <%= link_to t("market_holidays.nav"), market_holidays_path %></p>
     <p class="mt-2"><%= link_to t("clock_changes.hours.title"), clock_changes_path %></p>
   <% end %>
 </div>
