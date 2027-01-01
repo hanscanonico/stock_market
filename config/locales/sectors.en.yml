@@ -28,6 +28,9 @@ en:
         one: "The best sector came first again once."
         other: "The best sector came first again %{count} times."
       after: "then %{change}"
+      chart:
+        title: "Each year's best sector, the year after: gap with the S&P 500, in points"
+        gap: "%{gap} in %{year}"
       columns:
         year: "Year"
         best: "Best"

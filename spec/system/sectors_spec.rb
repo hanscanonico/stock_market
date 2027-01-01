@@ -68,6 +68,8 @@ RSpec.describe "S&P 500 sectors" do
       expect(rows(1).map { |row| row[/\A\d+/] }).to eq(%w[2025 2024 2018 2017])
       expect(page).to have_link("2024").and have_no_link("2018")
       expect(page).to have_css(".sector-years[role=region][tabindex='0']")
+      drawn = JSON.parse(find("figure", text: "Each year's best sector, the year after")["data-chart-reading-points-value"])
+      expect(drawn.map { |_, _, (text)| text }).to eq(["2017 · Technology · −3.6 in 2018", "2024 · Technology · +10.0 in 2025"])
     end
 
     it "reads in French, and leads to the changes of the day and back", :aggregate_failures do

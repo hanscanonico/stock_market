@@ -6,6 +6,7 @@ module Sectors
     Sector = Data.define(:symbol, :change, :next_change, :next_benchmark, :next_best) do
       def followed? = !next_change.nil?
       def ahead_after? = followed? && next_change > next_benchmark
+      def next_gap = (next_change - next_benchmark).round(1)
       def best_again? = next_best == symbol
     end
     Year = Data.define(:year, :best, :worst, :benchmark)
@@ -21,6 +22,7 @@ module Sectors
     def followed = years.select { |year| year.best.followed? }
     def best_ahead_after = followed.count { |year| year.best.ahead_after? }
     def worst_ahead_after = followed.count { |year| year.worst.ahead_after? }
+    def chart = Charts::Columns.new(followed.reverse.to_h { |year| [year.year, [year.best.next_gap]] })
     def best_again = followed.count { |year| year.best.best_again? }
 
     private
