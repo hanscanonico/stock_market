@@ -23,6 +23,19 @@
 
 .year-number p { margin: 0; }
 
+/* A figure without a name stands at the right of its title, in line with the named ones. */
+@media (width <= 40em) {
+  .year-number:not(:has(.year-number-name)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    column-gap: var(--space-3);
+  }
+
+  .year-number > p { grid-column: 1 / -1; }
+  .year-number:not(:has(.year-number-name)) > .year-number-figure { display: block; }
+}
+
 .year-number-label {
   display: inline-block;
   margin-bottom: var(--space-1);
