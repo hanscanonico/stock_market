@@ -80,7 +80,7 @@ RSpec.describe "Alpha Arena" do
     visit alpha_arena_path
 
     aggregate_failures do
-      expect(page).to have_text("Returns are net of trading costs. These are commission plus slippage")
+      expect(page).to have_css("details", text: /How the figures are worked out.*Returns are net of trading costs\. These are commission plus slippage/m)
       expect(page).to have_css("tr", text: /S&P 500 \(SPY\).*\+2\.00%/m)
       expect(page).to have_css("tr", text: /Chaser.*\+5\.00%\s*\+3\.00 pts/m)
       expect(page).to have_css("td.text-success", text: "+3.00 pts")

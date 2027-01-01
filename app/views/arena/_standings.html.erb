@@ -36,6 +36,8 @@
 <div class="arena-notes text-xs text-muted mt-4">
   <p><%= arena_prices_note(leaderboard) %></p>
   <% if leaderboard.monkeys? %>
+    <p><%= t("arena.monkeys.as_of") %></p>
     <%= render "arena/monkeys_notes", agents: leaderboard.rows.size %>
   <% end %>
+  <p><%= t("arena.record.whole_rounds") %></p>
 </div>
