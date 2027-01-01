@@ -2,6 +2,7 @@ import { Controller } from "@hotwired/stimulus"
 import { fullDates } from "chart_calendar"
 import { candles, showCandles } from "chart_candles"
 import { loadChartJs } from "chart_js_loader"
+import { dotOutages } from "chart_outage"
 
 // Redrawing a century of daily closes keeps a phone busy for a third of a second.
 const LONG_HISTORY = 5000
@@ -140,6 +141,7 @@ export default class extends Controller {
     }
 
     if (this.candlesUrlValue) this.#drawType(options, data)
+    dotOutages(data)
     this.chart = new window.Chart(this.canvasTarget, { type: "line", data, options, plugins: [candles, this.#note] })
   }
 

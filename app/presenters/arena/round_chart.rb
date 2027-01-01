@@ -16,11 +16,11 @@ module Arena
 
     def initialize(round)
       @dates = (round.started_on..round.closed_on).to_a
-      @winner = round.winner
+      @round = round
       whole = round.entries.reject { |entry| round.joined_late?(entry) }
       @claude = whole.find { |entry| StrategyRegistry.claude_keys.include?(entry.agent.strategy_key) }
       monkey = whole.find { |entry| entry.agent.strategy_key == "random_monkey" }
-      @entries = [@winner, @claude, monkey].compact.uniq
+      @entries = [round.winner, @claude, monkey].compact.uniq
       @values = Snapshot.where(arena_round_id: @entries.map(&:id)).order(:date)
                         .pluck(:arena_round_id, :date, :total_value).group_by(&:first)
                         .transform_values { |rows| rows.to_h { |_, date, value| [date, value] } }
@@ -45,9 +45,12 @@ module Arena
     def line(entry)
       points = growth(@values.fetch(entry.id, {}), entry.starting_cash)
       agent = entry.agent
-      return LineChart.winner(agent, points) if entry == @winner
-
-      LineChart.line(agent.name, points, color: LineChart.color_for(agent.strategy_key))
+      drawn = if entry == @round.winner
+                LineChart.winner(agent, points)
+              else
+                LineChart.line(agent.name, points, color: LineChart.color_for(agent.strategy_key))
+              end
+      LineChart.across(@round.outage, @dates, drawn)
     end
 
     def benchmark_line

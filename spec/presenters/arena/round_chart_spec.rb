@@ -57,6 +57,13 @@ RSpec.describe Arena::RoundChart do
     end
   end
 
+  it "says between which places an outage left the agents without a value" do
+    allow(Arena::Outage).to receive(:longest_in).and_return(Arena::Outage.new(from: first_day + 2, to: first_day + 4))
+    settle("Dog Catcher", "dog_of_week", rank: 1, values: every_day(110_000).except(2, 3, 4))
+
+    expect(lines["Dog Catcher"]).to include(outage: [2, 4])
+  end
+
   it "keeps the place of the days without a turn", :aggregate_failures do
     settle("Dog Catcher", "dog_of_week", rank: 1, values: every_day(110_000).except(3, 4))
 

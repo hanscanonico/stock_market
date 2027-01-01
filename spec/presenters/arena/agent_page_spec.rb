@@ -57,6 +57,22 @@ RSpec.describe Arena::AgentPage do
     end
   end
 
+  describe "#chart_data over an outage of the Arena" do
+    def line(days)
+      round = create(:arena_round, started_on: Date.new(2026, 7, 9))
+      days.each { |day| create(:arena_snapshot, round: round, date: round.started_on + day, total_value: 100_000) }
+      described_class.build(slug: round.agent.slug).chart_data[:datasets].first
+    end
+
+    it "says between which places the agent has no value" do
+      expect(line([0, 1, 12, 13])).to include(outage: [2, 11])
+    end
+
+    it "says nothing of a weekend" do
+      expect(line([0, 1, 4, 5])).not_to include(:outage)
+    end
+  end
+
   describe "#cohort_sizes" do
     it "counts the settled rounds of the agent's horizon that ended with each of its own" do
       sunday = Date.current.beginning_of_week - 1
