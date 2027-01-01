@@ -32,6 +32,33 @@ RSpec.describe Indicators::ScreenerScanService do
     create(:stock_value, asset: stock_c, date: 1.day.ago)
   end
 
+  describe "what comes closest" do
+    def closest_to(**condition)
+      asked = ScreenerCriteria.new(indicator_kind: "sma", period: 2, output: "value", **condition)
+      described_class.call(criteria: asked, asset_scope: Asset.where(id: [stock_a.id, stock_b.id, stock_c.id])).closest
+    end
+
+    it "is the nearest value to the number asked first, without those that can't be read", :aggregate_failures do
+      expect(closest_to(comparator: "is_below", threshold: 100).pluck(:asset, :value)).to eq([[stock_a, 137.0], [stock_b, 163.0]])
+      expect(closest_to(comparator: "is_above", threshold: 200).pluck(:asset)).to eq([stock_b, stock_a])
+    end
+
+    it "leaves out what is past the number a crossing is asked of" do
+      expect(closest_to(comparator: "crosses_below", threshold: 150).pluck(:asset)).to eq([stock_b])
+    end
+
+    it "holds a few" do
+      stub_const("#{described_class}::CLOSEST", 1)
+
+      expect(closest_to(comparator: "is_below", threshold: 100).pluck(:asset)).to eq([stock_a])
+    end
+
+    it "is nothing beside a match, or for a condition between two indicators", :aggregate_failures do
+      expect(closest_to(comparator: "is_below", threshold: 150)).to be_empty
+      expect(closest_to(comparator: "crosses_above", compare_kind: "sma", compare_period: 5, compare_output: "value")).to be_empty
+    end
+  end
+
   describe ".call" do
     subject(:results) do
       described_class.call(criteria: criteria, asset_scope: Asset.where(id: [stock_a.id, stock_b.id, stock_c.id])).matches

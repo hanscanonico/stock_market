@@ -28,6 +28,16 @@ RSpec.describe "Screener on a phone", :js do
     expect(right_edge(".screener-results tbody td:last-child")).to be <= 320
   end
 
+  it "leads to what came closest if nothing matches, inside a 320 px screen in French", :aggregate_failures do
+    emulate_width(320)
+    visit screeners_path(locale: :fr, indicator_kind: "rsi", period: 14, output: "value", comparator: "is_above", threshold: 90)
+
+    expect(page).to have_css(".empty-state", text: "Les plus proches à la dernière clôture, par RSI (14)")
+    expect(page_overflow).to eq(0)
+    click_link "AAPL 0,00"
+    expect(page).to have_current_path("/fr/instruments/AAPL")
+  end
+
   context "with a scan asked from the form" do
     def have_answer_on_top(text)
       satisfy("have #{text} just under the bar") do |page|

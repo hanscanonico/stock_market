@@ -1493,6 +1493,7 @@ en:
         current_price: "Price"
       at_the_close: "Matches and values are those of the daily closes, up to %{date}."
       empty: "No assets matched the criteria."
+      closest: "The closest at the last close, by %{measure}:"
       invalid: "Please fix the form errors before scanning."
 
   saved_screeners:
