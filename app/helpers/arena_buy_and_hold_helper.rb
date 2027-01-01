@@ -18,7 +18,10 @@ module ArenaBuyAndHoldHelper
   def arena_buy_and_hold_calm(page)
     return unless page.calm_cost_pct
 
-    t("arena.buy_and_hold.calmer.body", share: arena_share(page.fell_less_pct), paid: arena_share(page.calm_cost_pct))
+    body = t("arena.buy_and_hold.calmer.body", share: arena_share(page.fell_less_pct),
+                                               paid: arena_share(page.calm_cost_pct))
+    beat = page.same_fall_beat_pct or return body
+    "#{body} #{t('arena.buy_and_hold.calmer.same_fall', share: arena_share(beat))}"
   end
 
   def arena_buy_and_hold_interest(page)

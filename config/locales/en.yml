@@ -954,6 +954,7 @@ en:
       held: "Holding %{asset}"
       even_split: "Equal split"
       untouched: "Not rebalanced"
+      same_fall: "%{share} and cash"
     ai_chart:
       title: "Can AI beat the S&P 500? Or a monkey?"
       subtitle: "Growth since %{date}. Each round's result rolls into the next."
@@ -1430,6 +1431,18 @@ en:
         smaller: "It fell less on the way: down %{fall} from a high at worst, against %{held_fall} for holding %{asset}."
         larger: "It fell more on the way: down %{fall} from a high at worst, against %{held_fall} for holding %{asset}."
         same: "It fell as much on the way: down %{fall} from a high at worst, like holding %{asset}."
+      same_fall:
+        a_year:
+          behind: "With %{share} in %{asset} and the rest in cash, the fall would have been the same and the return %{mix} a year, against %{own} for this strategy: that plain mix did better."
+          ahead: "With %{share} in %{asset} and the rest in cash, the fall would have been the same and the return %{mix} a year, against %{own} for this strategy, which did better."
+          level: "With %{share} in %{asset} and the rest in cash, the fall would have been the same and the return %{mix} a year, about as much as the %{own} of this strategy."
+        in_all:
+          behind: "With %{share} in %{asset} and the rest in cash, the fall would have been the same and the return %{mix} over these days, against %{own} for this strategy: that plain mix did better."
+          ahead: "With %{share} in %{asset} and the rest in cash, the fall would have been the same and the return %{mix} over these days, against %{own} for this strategy, which did better."
+          level: "With %{share} in %{asset} and the rest in cash, the fall would have been the same and the return %{mix} over these days, about as much as the %{own} of this strategy."
+        chosen_after: "That share is picked afterwards, once the fall is known: a yardstick, not advice."
+        line: "%{share} in %{asset}, the rest in cash"
+        show: "Draw that mix"
       years:
         title: "Year by year"
         year: "Year"

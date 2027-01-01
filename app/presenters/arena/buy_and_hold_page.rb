@@ -9,12 +9,19 @@ module Arena
     # In percent of the tests that did better than holding.
     VERDICTS = { rarely: 0...25, sometimes: 25...50, often: 50.. }.freeze
 
-    Test = Data.define(:key, :symbol, :final_value, :drop, :invested_pct, :holding_value, :holding_drop) do
+    Test = Data.define(:key, :symbol, :final_value, :drop, :invested_pct, :holding_value, :holding_drop,
+                       :same_fall_value, :days) do
       # Both compared as shown.
       def beat? = final_value.round > holding_value.round
       def fell_less? = drop > holding_drop
       def lost? = final_value.round < Backtest::STAKE
       def times_held = holding_value.round / Backtest::STAKE.to_f
+      def same_fall_due? = same_fall_value.nil? && holding_drop.negative? && fell_less?
+
+      def same_fall_verdict
+        SameFall.verdict(value: final_value, held_value: holding_value, fall_pct: drop, held_fall_pct: holding_drop,
+                         mix_value: same_fall_value, days: days)
+      end
     end
 
     Group = Data.define(:name, :stocks, :beat_pct)
@@ -27,6 +34,8 @@ module Arena
     COUNTS_SQL = [
       "COUNT(*)", "COUNT(DISTINCT example_symbol)", "COUNT(*) FILTER (WHERE ROUND(final_value) > ROUND(holding_value))"
     ].map { |sql| Arel.sql(sql) }.freeze
+
+    DAYS_SQL = Arel.sql("data_through - starts_on")
 
     # Nil until most of the stocks are tested.
     def self.build(results = StockResult.tests)
@@ -54,6 +63,15 @@ module Arena
     def calm_cost_pct
       calmer = tests.select(&:fell_less?)
       share(calmer) { |test| test.final_value.round < test.holding_value.round } if calmer.any?
+    end
+
+    # Of the tests that made less than holding and fell less, those that did better than the mix of the stock and cash
+    # that fell as much; nil until each has its mix.
+    def same_fall_beat_pct
+      return if tests.any?(&:same_fall_due?)
+
+      verdicts = tests.filter_map(&:same_fall_verdict)
+      share(verdicts) { |verdict| verdict == :ahead } if verdicts.any?
     end
 
     # The stocks that no strategy made more than holding.
@@ -112,7 +130,8 @@ module Arena
 
     def tests
       @tests ||= @results.pluck(:example_key, :example_symbol, :final_value, :max_drawdown_pct, :days_invested_pct,
-                                :holding_value, :holding_max_drawdown_pct).map { |values| Test.new(*values) }
+                                :holding_value, :holding_max_drawdown_pct, :same_fall_value, DAYS_SQL)
+                         .map { |values| Test.new(*values) }
     end
 
     # One test for each stock, for what holding it made.

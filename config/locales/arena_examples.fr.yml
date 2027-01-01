@@ -25,6 +25,7 @@ fr:
       list_helped: "Elles ont choisi parmi des sociétés encore cotées aujourd'hui, ce qui les avantage : acheter toute la liste à parts égales a aussi fait mieux que le S&P 500."
       note: "Les stratégies sur actions et sur fonds sont comparées au S&P 500, détenu via le fonds SPY, et la stratégie crypto au Bitcoin. Ces résultats sont renouvelés chaque semaine."
       even_split_note: "« Parts égales » répartit la mise sur tous les actifs que la stratégie pouvait acheter, de nouveau chaque année."
+      same_fall_note: "« Même baisse, avec liquidités » garde la référence et des liquidités dans les parts qui ont autant baissé que la stratégie, rétablies chaque année : des parts choisies après coup, comme repère."
       title: "%{name} : la stratégie à l'épreuve"
       back: "← Toutes les stratégies testées"
       all: "Toutes les stratégies testées"
@@ -41,6 +42,7 @@ fr:
         strategy: "Stratégie"
         held: "Conserver donnait"
         even_split: "Parts égales"
+        same_fall: "Même baisse, avec liquidités"
         since: "Depuis"
       single:
         heading: "Les mêmes règles sur un seul actif"
@@ -49,6 +51,19 @@ fr:
         now: "Où elle en est"
         winner: "%{result}, mieux que conserver"
         tally: "%{total} tests portent sur un seul actif. Mieux que de le conserver\_: %{won}. Plus forte baisse moins profonde\_: %{calmer}."
+        same_fall:
+          ahead:
+            zero: "Sur les %{total} qui ont rapporté moins que de le conserver avec une plus forte baisse moins profonde, aucun n'a fait mieux qu'un mélange de leur actif et de liquidités qui a autant baissé, choisi après coup%{level}."
+            one: "Sur les %{total} qui ont rapporté moins que de le conserver avec une plus forte baisse moins profonde, 1 a fait mieux qu'un mélange de leur actif et de liquidités qui a autant baissé, choisi après coup%{level}."
+            other: "Sur les %{total} qui ont rapporté moins que de le conserver avec une plus forte baisse moins profonde, %{count} ont fait mieux qu'un mélange de leur actif et de liquidités qui a autant baissé, choisi après coup%{level}."
+          level:
+            one: ", et 1 a fait à peu près aussi bien"
+            other: ", et %{count} ont fait à peu près aussi bien"
+          alone:
+            ahead: "Le seul qui a rapporté moins que de le conserver avec une plus forte baisse moins profonde a fait mieux qu'un mélange de son actif et de liquidités qui a autant baissé, choisi après coup."
+            level: "Le seul qui a rapporté moins que de le conserver avec une plus forte baisse moins profonde a fait à peu près aussi bien qu'un mélange de son actif et de liquidités qui a autant baissé, choisi après coup."
+            behind: "Le seul qui a rapporté moins que de le conserver avec une plus forte baisse moins profonde a fait moins bien qu'un mélange de son actif et de liquidités qui a autant baissé, choisi après coup."
+          terms: "Ces liquidités ne rapportent rien, et «\_à peu près aussi bien\_» veut dire à moins d'un demi-point par an."
         holding_tally:
           zero: "À la dernière clôture, aucun n'était en position."
           one: "À la dernière clôture, %{count} était en position."

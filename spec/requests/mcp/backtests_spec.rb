@@ -40,6 +40,20 @@ RSpec.describe "Reading backtests through MCP" do
     expect(verdict).to eq(sentences_on_page(backtest))
   end
 
+  it "sets a test that made less and fell less beside the mix that fell as much, in the figures and words of the page", :aggregate_failures do
+    backtest = create(:arena_backtest, :calmer, user: user)
+    answer = read(backtest)
+
+    said = answer["compared_with_a_mix_that_fell_as_much"]
+    expect(said.except("says")).to eq("percent_in_benchmark" => 40, "return_percent" => 8.4, "return_percent_a_year" => 4.11,
+                                      "largest_fall_percent" => -20.0, "ended_with_usd" => 108_400.0)
+    expect(said["says"]).to start_with("With 40% in the S&P 500 (SPY) and the rest in cash").and(end_with("a yardstick, not advice."))
+    expect(answer["verdict"]).to include(said["says"])
+    expect(answer["verdict"]).to eq(sentences_on_page(backtest))
+    expect(ask("compare_backtests", ids: [backtest.token, create(:arena_backtest, :calmer, user: user).token])["backtests"])
+      .to all(include("compared_with_a_mix_that_fell_as_much" => said))
+  end
+
   it "says which of its assets the strategy had to do without at first, as the page does", :aggregate_failures do
     verdict = read(backtest = mix(late_assets: [["NEWER", "2023-05-02"]]))["verdict"]
 

@@ -74,6 +74,25 @@ RSpec.describe "Arena strategies next to buy and hold" do
     )
   end
 
+  it "says how many of the calmer tests that made less did better than a mix of the stock and cash that fell as much" do
+    { "KO" => 85_000, "PEP" => 140_000, "MCD" => 110_000, "NVDA" => 500_000 }.each do |symbol, mix|
+      Arena::StockResult.where(example_key: "golden_cross", example_symbol: symbol).update_all(same_fall_value: mix)
+    end
+    Arena::StockResult.where(example_key: "breakout", example_symbol: "KO").update_all(max_drawdown_pct: -20, same_fall_value: 75_000)
+    get arena_buy_and_hold_path
+
+    expect(paragraphs).to include(a_string_ending_with("a smaller final amount. But holding less of the stock does that too. Of the " \
+                                                       "tests that made less than holding with a smaller worst drop, 33% did better " \
+                                                       "than a mix of the stock and cash that fell as much, its share picked afterwards and its cash earning nothing."))
+  end
+
+  it "waits for each calmer test's mix before counting them" do
+    Arena::StockResult.where(example_key: "golden_cross", example_symbol: "MCD").update_all(same_fall_value: 110_000)
+    get arena_buy_and_hold_path
+
+    expect(response.body).not_to include("holding less of the stock does that too")
+  end
+
   it "estimates what interest on the waiting cash would have changed", :aggregate_failures do
     Arena::StockResult.where(example_key: "breakout").update_all(days_invested_pct: 0)
     get arena_buy_and_hold_path

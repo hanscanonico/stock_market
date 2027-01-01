@@ -18,6 +18,10 @@ module Arena
 
     # With the values of their chart, which rows stored by an older version lack.
     scope :drawn, -> { where.not(month_end_values: []) }
+    scope :same_fall_due, lambda {
+      where(same_fall_share_pct: nil)
+        .where("holding_max_drawdown_pct < 0 AND max_drawdown_pct > holding_max_drawdown_pct")
+    }
 
     # Read like a Backtest on a single asset, whose series are the end of each month.
     alias_attribute :ends_on, :data_through

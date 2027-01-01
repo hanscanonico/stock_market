@@ -34,8 +34,10 @@ module Arena
     end
 
     def summary
-      { data_through: @run.data_through, skips: @run.skips, fees_paid: @run.rounds.sum(&:fees_paid) }
-        .merge(equity_summary, round_summary, benchmark_summary, reference_summary, trade_summary)
+      results = { data_through: @run.data_through, skips: @run.skips, fees_paid: @run.rounds.sum(&:fees_paid) }
+                .merge(equity_summary, round_summary, benchmark_summary, reference_summary, trade_summary)
+      # From the series as stored, which the page draws the mix from again.
+      results.merge(SameFall.new(fall_pct: results[:max_drawdown_pct], benchmark: results[:benchmark]).columns)
     end
 
     def benchmark_summary

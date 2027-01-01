@@ -123,6 +123,20 @@ RSpec.describe Arena::BacktestJob do
     expect(backtest.benchmark_return_pct).to eq(10)
   end
 
+  it "stores the mix of the benchmark and cash that fell as much, from the series it stores", :aggregate_failures do
+    spy = create(:etf, symbol: "SPY")
+    { Date.new(2025, 2, 28) => 400, Date.new(2025, 3, 14) => 100, Date.new(2025, 3, 28) => 440 }.each do |date, close|
+      create(:stock_value, asset: spy, date: date, base_price: close)
+    end
+
+    described_class.perform_now(backtest)
+    backtest.reload
+
+    expect(backtest.same_fall_share_pct).to be_between(0, 100)
+    expect(backtest.slice(:same_fall_share_pct, :same_fall_value).symbolize_keys)
+      .to eq(Arena::SameFall.new(fall_pct: backtest.max_drawdown_pct, benchmark: backtest.benchmark).columns)
+  end
+
   context "with a benchmark that has no price on the first day" do
     it "keeps its symbol and an empty series" do
       create(:stock_value, asset: create(:etf, symbol: "SPY"), date: Date.new(2025, 3, 10), base_price: 400)

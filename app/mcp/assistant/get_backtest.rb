@@ -10,7 +10,8 @@ module Assistant
     description "One backtest in full: the result, each year, and next to it what holding the benchmark would have " \
                 "made, or every asset on its list in equal parts, renewed each year, both without costs. Its " \
                 "verdict, and versions_tried when the user tried others, say what the result is worth: pass them " \
-                "on, the parts against the strategy too."
+                "on, the parts against the strategy too. A test that made less than holding and fell less is set " \
+                "beside the mix of the benchmark and cash that fell as much, in a share picked afterwards."
     takes({ id: BACKTEST_ID }, required: ["id"])
     annotations(**READS)
 

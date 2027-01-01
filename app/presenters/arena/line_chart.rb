@@ -19,6 +19,8 @@ module Arena
       STRATEGY_COLORS["random_monkey"] => "#BF75CD"
     }.freeze
     BAND_COLOR = BENCHMARK_COLOR.sub("rgb(", "rgba(").sub(")", ", 0.14)").freeze # faint enough to see every line
+    SAME_FALL = "same_fall"
+    SAME_FALL_COLOR = STRATEGY_COLORS["claude_sonnet"] # never on the same chart
     MONEY = Charts::NumberFormat.money("USD", decimals: 0..0).freeze
 
     module_function
@@ -78,6 +80,14 @@ module Arena
     # Takes the place of the equal split: a result never has both.
     def untouched(points)
       even_split(I18n.t("arena.backtests.summary.untouched"), points, name: I18n.t("arena.line_names.untouched"))
+    end
+
+    # Off until asked for, its share picked once the fall was known: docs/adr/0062-a-mix-that-fell-as-much.md.
+    def same_fall(mix, asset:)
+      share = ActiveSupport::NumberHelper.number_to_percentage(mix.shown_share_pct, precision: 0)
+      label = I18n.t("arena.backtests.same_fall.line", share: share, asset: asset)
+      line(label, mix.values, color: SAME_FALL_COLOR, name: I18n.t("arena.line_names.same_fall", share: share))
+        .merge(toggle: SAME_FALL, hidden: true, borderDash: [2, 3])
     end
 
     # Drawn under the other lines, which come first: the 95% line fills down to the 5% one before it.

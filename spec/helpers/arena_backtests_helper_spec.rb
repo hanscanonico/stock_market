@@ -115,4 +115,62 @@ RSpec.describe ArenaBacktestsHelper do
       expect(helper.arena_versions_comparison(versions(3, beaten: 96))).to include("up to 12% of the time.").and(satisfy { |said| said.exclude?(general) })
     end
   end
+
+  describe "#arena_same_fall_check" do
+    def said(**given)
+      backtest = build(:arena_backtest, :calmer, **given)
+      helper.arena_same_fall_check(Arena::BacktestPage.for_example(backtest))
+    end
+
+    # 40% of the S&P 500 falls 20% with it, comes back to 100,000, and makes 108,400 once it gains 21%.
+    it "gives the mix that fell as much, and which did better, in rates a year worked out by hand", :aggregate_failures do
+      behind = "With 40% in the S&P 500 (SPY) and the rest in cash, the fall would have been the same and the return 4.1% a year, " \
+               "against 2.0% for this strategy: that plain mix did better. That share is picked afterwards, once the fall " \
+               "is known: a yardstick, not advice."
+      expect(said).to eq(behind)
+      expect(said(equity: [["2024-01-02", 100_000.0], ["2024-07-01", 80_000.0], ["2026-01-02", 115_000.0]]))
+        .to start_with("With 40% in the S&P 500 (SPY) and the rest in cash, the fall would have been the same and the return 4.1% " \
+                       "a year, against 7.2% for this strategy, which did better.")
+    end
+
+    it "gives the returns over the days of a test shorter than a year, and calls half a point apart about the same" do
+      days = %w[2025-03-03 2025-05-01 2025-09-01]
+      test = { starts_on: Date.new(2025, 3, 3), ends_on: Date.new(2025, 9, 1),
+               benchmark: days.zip([100_000.0, 50_000.0, 120_000.0]), equity: days.zip([100_000.0, 80_000.0, 108_200.0]) }
+
+      expect(said(**test)).to start_with("With 40% in the S&P 500 (SPY) and the rest in cash, the fall would have been the same and " \
+                                         "the return 8.0% over these days, about as much as the 8.2% of this strategy.")
+    end
+
+    it "says it in French" do
+      expect(I18n.with_locale(:fr) { said }.tr("\u00a0", " "))
+        .to start_with("Avec 40 % dans le S&P 500 (SPY) et le reste en liquidités, la baisse aurait été la même et le rendement " \
+                       "de 4,1 % par an, contre 2,0 % pour cette stratégie : ce simple mélange a fait mieux.")
+    end
+
+    context "with nothing to compare" do
+      it "says nothing beside a test that made more than holding" do
+        expect(said(equity: [["2024-01-02", 100_000.0], ["2024-07-01", 80_000.0], ["2026-01-02", 130_000.0]])).to be_nil
+      end
+
+      it "says nothing beside a test that fell as much as holding or more" do
+        expect(said(equity: [["2024-01-02", 100_000.0], ["2024-07-01", 40_000.0], ["2026-01-02", 104_000.0]])).to be_nil
+      end
+
+      it "says nothing beside a test that never bought, which never fell" do
+        expect(said(equity: [["2024-01-02", 100_000.0], ["2026-01-02", 100_000.0]])).to be_nil
+      end
+
+      it "says nothing beside a benchmark that never fell" do
+        rising = [["2024-01-02", 100_000.0], ["2025-01-02", 110_000.0], ["2026-01-02", 121_000.0]]
+        expect(said(benchmark: rising, equity: [["2024-01-02", 100_000.0], ["2024-07-01", 90_000.0], ["2026-01-02", 104_000.0]])).to be_nil
+      end
+
+      it "says nothing before the mix is stored" do
+        backtest = build(:arena_backtest, :calmer).tap { |test| test.assign_attributes(same_fall_share_pct: nil, same_fall_value: nil) }
+
+        expect(helper.arena_same_fall_check(Arena::BacktestPage.for_example(backtest))).to be_nil
+      end
+    end
+  end
 end

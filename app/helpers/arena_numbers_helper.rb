@@ -65,7 +65,7 @@ module ArenaNumbersHelper
   end
 
   # Adding 0 turns a negative zero into a plain one.
-  def arena_rounded(value)
-    value && (value.round(2) + 0)
+  def arena_rounded(value, precision: 2)
+    value && (value.round(precision) + 0)
   end
 end

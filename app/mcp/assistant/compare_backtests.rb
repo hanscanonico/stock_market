@@ -10,7 +10,8 @@ module Assistant
     description "Two to five of the user's finished backtests over the days they all cover, each counted from the " \
                 "same amount on the first of those days, the best first, and the benchmark held next to them. Two " \
                 "returns from list_backtests say nothing about which did better unless their dates are the same. " \
-                "versions_tried, when the user tried others on the same assets, says what a lead is worth."
+                "versions_tried, when the user tried others on the same assets, says what a lead is worth. " \
+                "compared_with_a_mix_that_fell_as_much, as get_backtest gives it, covers each test's own days."
     takes({ ids: { type: "array", items: BACKTEST_ID, uniqueItems: true,
                    minItems: 2, maxItems: Arena::SideBySide::MOST } }, required: ["ids"])
     annotations(**READS)
@@ -47,7 +48,8 @@ module Assistant
       together.rows.select(&:backtest).map do |row|
         backtest = row.backtest
         { **facts_of_backtest(backtest).slice(:id, :name, :strategy, :does), **figures_of(row),
-          trading_costs: !backtest.frictionless?, versions_tried: versions_tried(versions[backtest.id]) }.compact
+          trading_costs: !backtest.frictionless?, versions_tried: versions_tried(versions[backtest.id]),
+          compared_with_a_mix_that_fell_as_much: BacktestResult.new(backtest).same_fall }.compact
       end
     end
 

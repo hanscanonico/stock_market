@@ -237,6 +237,8 @@ CREATE TABLE public.arena_backtests (
     rules_key character varying,
     kept_until date,
     kept_for_id bigint,
+    same_fall_share_pct numeric,
+    same_fall_value numeric,
     CONSTRAINT arena_backtests_owned_or_example CHECK (((user_id IS NOT NULL) OR (example_key IS NOT NULL)))
 );
 
@@ -703,7 +705,9 @@ CREATE TABLE public.arena_stock_results (
     holding_max_drawdown_pct numeric NOT NULL,
     created_at timestamp(6) without time zone NOT NULL,
     month_end_values integer[] DEFAULT '{}'::integer[] NOT NULL,
-    holding_month_end_values integer[] DEFAULT '{}'::integer[] NOT NULL
+    holding_month_end_values integer[] DEFAULT '{}'::integer[] NOT NULL,
+    same_fall_share_pct numeric,
+    same_fall_value numeric
 );
 
 
@@ -4383,6 +4387,8 @@ ALTER TABLE ONLY public.arena_trades
 SET search_path TO "$user", public;
 
 INSERT INTO "schema_migrations" (version) VALUES
+('20270101090183'),
+('20270101080183'),
 ('20270101070148'),
 ('20270101060148'),
 ('20270101040170'),

@@ -73,11 +73,31 @@ module Arena
 
     def tally = I18n.t("arena.examples.single.tally", **counts)
 
+    # Of the results that made less than holding and fell less; nil until each has its mix.
+    def same_fall_tally
+      results = @stored.values
+      return if results.any?(&:same_fall_due?)
+
+      verdicts = results.filter_map(&:same_fall_verdict)
+      return if verdicts.empty?
+
+      [same_fall_count(verdicts), I18n.t("arena.examples.single.same_fall.terms")].join(" ")
+    end
+
     def holding_tally
       I18n.t("arena.examples.single.holding_tally", count: @stored.values.count { |result| stance(result)&.held })
     end
 
     private
+
+    def same_fall_count(verdicts)
+      scope = "arena.examples.single.same_fall"
+      return I18n.t(verdicts.sole, scope: "#{scope}.alone") if verdicts.one?
+
+      level = verdicts.count(:level)
+      I18n.t("#{scope}.ahead", count: verdicts.count(:ahead), total: verdicts.size,
+                               level: (I18n.t("#{scope}.level", count: level) if level.positive?))
+    end
 
     def newest_days
       @newest_days ||= @stored.values.group_by(&:example_symbol)

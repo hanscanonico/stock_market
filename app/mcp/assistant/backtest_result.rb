@@ -12,8 +12,16 @@ module Assistant
 
     def facts
       { verdict: helpers.arena_backtest_checks(page), result: result, compared_with_holding: holding,
-        compared_with_equal_split: equal_split, compared_with_never_rebalancing: untouched, years: years,
+        compared_with_equal_split: equal_split, compared_with_never_rebalancing: untouched,
+        compared_with_a_mix_that_fell_as_much: same_fall, years: years,
         keep_in_mind: helpers.arena_backtest_caveats }.compact
+    end
+
+    # Over the test's own days, in the words of its page: docs/adr/0062-a-mix-that-fell-as-much.md.
+    def same_fall
+      mix = page.same_fall or return
+      { percent_in_benchmark: mix.shown_share_pct, **figures_of(mix),
+        says: helpers.arena_same_fall_check(page) }
     end
 
     private
