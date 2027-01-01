@@ -33,6 +33,7 @@ module Sitemaps
       "/january-effect" => [JanuaryEffects::IndexPage, "daily"],
       "/triple-witching-days" => [WitchingDays::IndexPage, "daily"],
       "/clock-changes" => [ClockChanges::IndexPage, "daily"],
+      "/stock-market-holidays" => [MarketHolidays::IndexPage, "daily"],
       "/super-bowl-indicator" => [SuperBowls::IndexPage, "daily"],
       "/dogs-of-the-dow" => [DogsOfTheDow::IndexPage, "daily"],
       "/after-an-ipo" => [Ipos::IndexPage, "daily"],

@@ -15,6 +15,7 @@ en:
     calendar:
       title: "Add them to your calendar"
       text: "Follow the calendar, and new dates are added to yours by themselves: the button opens the Calendar app of an iPhone, an iPad or a Mac. The file is a copy that any calendar can import, without later updates. Each date links to what the S&P 500 or the CAC 40 did on the past ones."
+      closing_days: "The calendar also has the days New York and Paris close:"
       follow: "Follow the calendar"
       download: "Download the file"
       google: "In Google Calendar on a computer, click the plus sign next to “Other calendars”, then “From URL”, and paste this address:"
@@ -32,9 +33,11 @@ en:
       expiry: "Triple witching"
       expiry_new_york: "Triple witching, New York"
       expiry_paris: "Triple witching, Paris"
+      closed: "%{city} closed: %{holiday}"
     file:
       name: "Market dates (VantageLedger)"
       past: "What happened on the past ones: %{url}"
+      closed: "Every closing day of this year and the next, and the S&P 500 around the past ones: %{url}"
     about:
       title: "About these dates"
       banks: "The dates of the decisions come from the calendars of the Fed and the ECB. The Fed confirms each of its dates at the meeting before. Meetings that it lists as being on its strategy, such as the one of October 2027, aren't here."

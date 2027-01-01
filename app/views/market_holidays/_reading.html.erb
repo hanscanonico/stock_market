@@ -1,0 +1,8 @@
+<%= section_title t("market_holidays.reading.title") %>
+<p class="mt-2"><%= t("market_holidays.reading.method") %></p>
+<p class="mt-2"><%= t("market_holidays.reading.rules", mlk: NewYorkHolidayRules::FIRST_YEARS[:martin_luther_king], presidents: NewYorkHolidayRules::FIRST_YEARS[:presidents], juneteenth: NewYorkHolidayRules::FIRST_YEARS[:juneteenth]) %></p>
+<p class="mt-2"><%= t("market_holidays.reading.new_year") %></p>
+<% if (left_out = market_holidays_left_out(page)) %>
+  <p class="mt-2"><%= left_out %></p>
+<% end %>
+<p class="mt-2"><%= t("market_holidays.reading.proof") %></p>

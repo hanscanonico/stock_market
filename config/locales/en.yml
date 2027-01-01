@@ -97,6 +97,7 @@ en:
       sp500_joins: "Every company the S&P 500 chose since 2008: the middle one's lead on the index from a year before it joined to three years after"
       extremes: "The worst and best days of the S&P 500, with their dates"
       fed_rate_cycles: "The S&P 500 after each first rise of the Fed's rate since 1994, from the close of the decision day, beside any day, with closes up to December 30, 2026"
+      market_holidays: "The closing days of New York in 2027, and how often the S&P 500 rose on the session before one: 74% of the time from 1950 to 1989 and 58% since 1990, against 53% and 54% of all sessions, with closes up to December 31, 2026"
       wars_and_attacks: "How often the S&P 500 was higher a session, a month and a year after 28 wars and attacks since 1940, beside any day, with closes up to December 30, 2026"
       ai_assistants: "Questions that an AI assistant can answer with VantageLedger"
       super_bowl: "The Super Bowl indicator: each winner, the S&P 500 that year, and whether the rule was right"

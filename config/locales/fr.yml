@@ -84,6 +84,7 @@ fr:
       sp500_joins: "Chaque société choisie par le S&P 500 depuis 2008 : l'avance de la médiane sur l'indice, d'un an avant son entrée à trois ans après"
       extremes: "Les pires et les meilleures séances du CAC 40, avec leurs dates"
       fed_rate_cycles: "Le S&P 500 après chaque première hausse du taux de la Fed depuis 1994, depuis la clôture du jour de la décision, face à un jour quelconque, clôtures jusqu'au 30 décembre 2026"
+      market_holidays: "Les jours de fermeture de Paris et de New York en 2027, et la fréquence des hausses du S&P 500 à la séance précédant une fermeture de New York : 74 % de 1950 à 1989 et 58 % depuis 1990, contre 53 % et 54 % de l'ensemble des séances, clôtures jusqu'au 31 décembre 2026"
       wars_and_attacks: "La part des cas où le S&P 500 était plus haut une séance, un mois et un an après 28 guerres et attaques depuis 1940, face à un jour quelconque, clôtures jusqu'au 30 décembre 2026"
       ai_assistants: "Des questions auxquelles un assistant IA peut répondre avec VantageLedger"
       super_bowl: "L'indicateur du Super Bowl : chaque vainqueur, le S&P 500 cette année-là, et si la règle a eu raison"

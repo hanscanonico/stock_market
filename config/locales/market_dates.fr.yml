@@ -15,6 +15,7 @@ fr:
     calendar:
       title: "Ajoutez-les à votre agenda"
       text: "Suivez l'agenda, et les nouvelles dates s'ajoutent d'elles-mêmes au vôtre\u00a0: le bouton ouvre l'app Calendrier d'un iPhone, d'un iPad ou d'un Mac. Le fichier est une copie que tout agenda peut importer, sans mise à jour ensuite. Chaque date renvoie à ce qu'a fait le CAC 40 ou le S&P 500 lors des précédentes."
+      closing_days: "L'agenda contient aussi les jours de fermeture de Paris et de New York\u00a0:"
       follow: "Suivre l'agenda"
       download: "Télécharger le fichier"
       google: "Dans Google Agenda, sur ordinateur, cliquez sur le signe plus à côté de «\u00a0Autres agendas\u00a0», puis sur «\u00a0À partir de l'URL\u00a0», et collez cette adresse\u00a0:"
@@ -32,9 +33,11 @@ fr:
       expiry: "Quatre sorcières"
       expiry_new_york: "Quatre sorcières, New York"
       expiry_paris: "Quatre sorcières, Paris"
+      closed: "Bourse de %{city} fermée\u00a0: %{holiday}"
     file:
       name: "Calendrier boursier (VantageLedger)"
       past: "Ce qui s'est passé lors des précédentes\u00a0: %{url}"
+      closed: "Les jours de fermeture de cette année et de la suivante, et le S&P 500 autour des précédents\u00a0: %{url}"
     about:
       title: "À propos de ces dates"
       banks: "Les dates des décisions viennent des calendriers de la Fed et de la BCE. La Fed confirme chacune des siennes à la réunion précédente. Les réunions qu'elle présente comme portant sur sa stratégie, comme celle d'octobre 2027, ne sont pas ici."

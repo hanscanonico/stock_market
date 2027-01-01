@@ -36,6 +36,7 @@ module MarketStatistics
       "/returns-by-quarter" => "quarters",
       "/sell-in-may" => "half_years",
       "/returns-by-weekday" => "weekdays",
+      "/stock-market-holidays" => "market_holidays",
       "/overnight-returns" => "overnight_returns",
       "/turn-of-the-month" => "month_turns",
       "/do-patterns-last" => "famous_patterns",

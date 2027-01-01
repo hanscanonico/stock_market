@@ -66,6 +66,7 @@ fr:
       quarters: "Combien de fois chaque trimestre a monté, avec sa moyenne, son meilleur et son pire résultat."
       half_years: "Mai-octobre face à novembre-avril, année par année."
       weekdays: "Combien de fois chaque jour de la semaine a monté, et sa variation moyenne."
+      market_holidays: "Si les Bourses sont ouvertes, leurs jours de fermeture, et le S&P 500 la veille et le lendemain de chacun depuis 1950."
       overnight_returns: "Ce que la bourse gagne quand elle est fermée, ce qu'elle gagne en séance, et ce que cela change pour le day trading."
       month_turns: "La dernière séance de chaque mois et les trois premières du suivant, face à toutes les autres."
       famous_patterns: "Neuf règles célèbres, jusqu'à l'année de leur publication et depuis."
