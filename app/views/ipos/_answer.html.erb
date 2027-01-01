@@ -1,0 +1,17 @@
+<%# locals: (page:, standing:) %>
+<% listing = standing.listing %>
+<% if page.unshown %>
+  <p class="mt-4" role="status"><%= ipo_unshown(page) %></p>
+<% end %>
+<p class="mt-4"><%= ipo_answer(page) %></p>
+<ul class="mt-2">
+  <li class="mt-1"><%= listing.direct? ? t("ipos.answer.direct") : t("ipos.answer.offer", price: ipo_price(listing.offer)) %></li>
+  <% if listing.lowest %><li class="mt-1"><%= t("ipos.answer.lowest", change: ipo_change(listing.lowest)) %></li><% end %>
+</ul>
+<%= form_with url: ipos_path, method: :get, class: "mt-4" do |form| %>
+  <%= form.label :stock, t("ipos.choose.label"), class: "form-label" %>
+  <div class="flex flex-wrap gap-2">
+    <%= form.select :stock, options_for_select(page.followed.map { ipo_option(page, it) }, listing.symbol), {}, class: "form-select" %>
+    <%= form.submit t("ipos.choose.submit"), name: nil, class: "btn btn-outline" %>
+  </div>
+<% end %>

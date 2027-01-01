@@ -55,6 +55,7 @@ fr:
       currency_years: "Sa performance de chaque année civile en euros et dans cinq autres devises."
       holding_periods: "Combien de fois 1 à 20 ans en Bourse ont fini en perte, avec le pire et le meilleur résultat."
       dogs_of_the_dow: "Les dix actions du Dow au meilleur rendement, chaque année depuis 2016."
+      ipos: "Chaque nouvelle action face aux introductions précédentes au même âge, depuis sa première clôture."
       monthly_plans: "Toutes les périodes de 10, 20 et 30 ans dans le CAC 40 et le S&P 500."
       purchase_days: "Ce qu'est devenu le même montant mensuel, selon le jour où il a été investi."
       next_years: "Ce qu'ont fait le CAC 40 et le S&P 500 l'année d'après."

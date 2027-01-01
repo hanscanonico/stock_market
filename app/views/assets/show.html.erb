@@ -103,7 +103,7 @@
     </section>
   <% end %>
 
-  <% if @show.guides.any? || @show.record_days || @show.dogs_of_the_dow %>
+  <% if @show.guides.any? || @show.record_days || @show.dogs_of_the_dow || @show.after_ipo %>
     <section class="asset-guides" aria-labelledby="asset-guides-title">
       <h2 id="asset-guides-title"><%= t("assets.show.guides.title") %></h2>
       <ul class="article-related-list">
@@ -123,6 +123,12 @@
           <li class="article-related-item">
             <%= link_to t("dogs_of_the_dow.link", year: year), dogs_of_the_dow_path, class: "article-related-link" %>
             <p class="article-related-description hidden-mobile"><%= t("dogs_of_the_dow.about", year: year) %></p>
+          </li>
+        <% end %>
+        <% if (place = @show.after_ipo) %>
+          <li class="article-related-item">
+            <%= link_to t("ipos.link", name: @show.asset.name_in_text), ipos_path(**place), class: "article-related-link" %>
+            <p class="article-related-description hidden-mobile"><%= t("ipos.about") %></p>
           </li>
         <% end %>
         <% @show.guides.each do |article| %>

@@ -102,20 +102,7 @@ module DogsOfTheDow
       Assets::Value.where(asset_id: ids, date: (on - MAX_AGE)..).order(date: :desc)
                    .pluck(:asset_id, :date, :close, :dividends, :stock_splits)
                    .map { |id, day, close, *events| [id, day, close.to_f, *events] }.group_by(&:first)
-                   .transform_values { quoted_close(it, on) }.compact
-    end
-
-    def quoted_close(bars, on)
-      undone = split = 1.0
-      paid = 0
-      bars.each do |_id, day, close, dividend, stock_split|
-        undone *= 1 + (paid / (close * undone)) if paid.positive?
-        return close * undone * split if day <= on
-
-        paid = dividend.to_f
-        split *= stock_split.to_f if stock_split.to_f.positive?
-      end
-      nil
+                   .transform_values { |bars| QuotedClose.on(bars.map { it.drop(1) }, on) }.compact
     end
 
     def closes

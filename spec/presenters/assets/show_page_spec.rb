@@ -13,6 +13,16 @@ RSpec.describe Assets::ShowPage do
     described_class.build(window: Assets::ChartWindow.resolve(params: window_params))
   end
 
+  describe "#after_ipo" do
+    it "points at the page on stocks after their IPO, for a stock in its list only", :aggregate_failures do
+      stub_ipo_list({ "AAPL" => { first_day: value1.date.to_s, offer: "10" } })
+      expect(build.after_ipo).to eq({ stock: "AAPL" })
+
+      stub_ipo_list({})
+      expect(build.after_ipo).to be_nil
+    end
+  end
+
   describe "presenter attributes" do
     it "returns an Assets::ShowPage instance" do
       expect(build).to be_a(described_class)

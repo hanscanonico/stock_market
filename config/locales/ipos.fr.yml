@@ -1,0 +1,99 @@
+fr:
+  ipos:
+    nav: "Après l'introduction en Bourse"
+    link: "%{name} depuis son premier jour en Bourse, face aux autres nouvelles actions"
+    about: "Où elle en est depuis la clôture de son premier jour de cotation, face aux introductions précédentes au même âge."
+    seo:
+      title: "Que devient une action après son introduction en Bourse ? Les nouvelles face aux précédentes, au même âge"
+      description: "Chaque nouvelle action, comme SpaceX ou Anthropic, face aux introductions en Bourse précédentes au même âge : depuis la clôture du premier jour, dividendes compris, à côté d'un fonds sur le S&P 500 sur les mêmes séances."
+    llms_txt:
+      title: "Que devient une action après son introduction en Bourse, au même âge"
+      description: "Les nouvelles actions comme SpaceX et Anthropic face aux introductions en Bourse et cotations directes américaines depuis 2004, depuis la clôture du premier jour, dividendes compris, à côté de SPY sur les mêmes séances, de 1 mois à 5 ans."
+    title: "Que devient une action après son introduction en Bourse ?"
+    intro: "Chaque nouvelle action face à %{count} précédentes au même âge, depuis la clôture de son premier jour de cotation, dividendes compris, à côté d'un fonds sur le S&P 500 sur les mêmes séances."
+    answer:
+      first_close_html: "<strong>%{name} a clôturé son premier jour, le %{date}, à %{price}.</strong>"
+      since: "Après %{sessions}, à la clôture du %{last}, elle en est à %{change} depuis cette clôture, dividendes compris ; un fonds sur le S&P 500 (SPY) en est à %{index} sur les mêmes séances."
+      compared:
+        one: "Sur 1 action précédente (seulement des sociétés encore cotées quand ce site les a ajoutées), %{better} à cet âge."
+        other: "Sur %{count} actions précédentes (seulement des sociétés encore cotées quand ce site les a ajoutées), %{better} à cet âge, et celle du milieu en était à %{middle}."
+      better:
+        one: "%{count} avait fait mieux"
+        other: "%{count} avaient fait mieux"
+      none: "Aucune action précédente n'a encore cet âge ici."
+      offer: "Prix d'introduction : %{price}, payé par les acheteurs de l'offre. Peu y avaient accès, donc aucun chiffre ici n'en part."
+      direct: "Elle est arrivée en Bourse par une cotation directe : aucune action n'a été vendue à un prix d'introduction."
+      lowest: "Plus basse clôture jusqu'ici : %{change} depuis la première clôture."
+    unshown:
+      asked: "L'action demandée"
+      not_ready: "%{name} ne peut pas encore être comparée aux autres : ses cours depuis son premier jour en Bourse ne sont pas encore enregistrés. Voici %{shown} à la place."
+      old: "%{name} a cinq ans ou plus : elle n'est plus comparée aux autres, mais figure dans la liste plus bas. Voici %{shown} à la place."
+      unlisted: "%{name} ne fait pas partie de cette liste de nouvelles actions. Voici %{shown} à la place."
+    sessions:
+      one: "1 séance"
+      other: "%{count} séances"
+    choose:
+      label: "Comparer une autre nouvelle action aux précédentes"
+      option: "%{name}, %{date}"
+      submit: "Afficher"
+    chart:
+      title: "%{name} et les actions précédentes, séance par séance"
+      label: "Ce qu'ont fait %{name}, l'action du milieu parmi les précédentes et l'écart entre les autres après leur première clôture, sur %{sessions}"
+      session: "Séance %{count}"
+      chosen: "%{name} %{change}"
+      middle: "Celle du milieu %{change}"
+      note: "La bande pâle contient les 80 % du milieu des actions précédentes à chaque séance, la bande plus foncée la moitié du milieu. L'échelle est logarithmique : la même hauteur correspond à la même hausse ou à la même baisse."
+      outside: "À la séance %{session}, %{above} au-dessus de la bande pâle et %{below} en dessous ; le cadre peut couper la bande à d'autres séances."
+      stocks:
+        one: "1 action précédente était"
+        other: "%{count} actions précédentes étaient"
+      axis: "Séances depuis la première clôture"
+    horizons:
+      title: "Après 1 mois, 6 mois, 1 an, 3 ans et 5 ans"
+      table: "Les actions précédentes après chaque durée, depuis leur première clôture"
+      columns:
+        after: "Après"
+        count: "Actions"
+        higher: "En hausse"
+        middle: "Celle du milieu"
+        ahead: "Mieux que SPY"
+      names:
+        "21": "1 mois"
+        "126": "6 mois"
+        "252": "1 an"
+        "756": "3 ans"
+        "1260": "5 ans"
+      sessions: "%{count} séances"
+      young: "Une action trop jeune pour une durée n'y est pas comptée."
+      flattered_html: "<strong>Ce sont des sociétés encore connues aujourd'hui : ces chiffres sont donc flatteurs.</strong> Celles qui ont fait faillite ou ont été rachetées avant que ce site les suive n'y sont pas, et elles sont nombreuses."
+      all_ipos_html: "Jay Ritter (université de Floride) compte les introductions en Bourse américaines, sauf les offres à moins de 5 $ par action, les unités, les actions de sociétés étrangères (ADR), les REIT, les fonds fermés, les SPAC, les sociétés en commandite, les banques et les petites offres sans garantie de placement. Sur les 9 195 qu'il compte de 1975 à 2021, <strong>60 % valaient leur première clôture ou moins trois ans plus tard</strong>, dividendes compris, et celle du milieu avait perdu 26 %. Après cinq ans : 61 %, et celle du milieu avait perdu 32 %. Pour les 4 112 qui réalisaient 100 millions de dollars de chiffre d'affaires annuel ou plus avant leur introduction, les plus proches de cette liste, 48,8 % valaient leur première clôture ou moins trois ans plus tard, et celle du milieu avait gagné 2,6 % ; après cinq ans, 49,7 %, et celle du milieu avait perdu 1,2 %. %{source}"
+      source: "Ses tableaux (en anglais)"
+    list:
+      title: "Chaque action, depuis sa première clôture"
+      table: "Chaque action, depuis sa première clôture, avec un fonds sur le S&P 500 (SPY) sur les mêmes séances"
+      columns:
+        name: "Action"
+        first_day: "Premier jour"
+        offer: "Prix de l'offre"
+        first_close: "Première clôture"
+        "126": "6 mois"
+        "252": "1 an"
+        "756": "3 ans"
+        since: "Depuis"
+      day: "%-d %b %Y"
+      direct: "cotation directe"
+      returned:
+        buyout: "revenue après un rachat par LBO"
+        takeover: "revenue après un rachat"
+        bankruptcy: "revenue après une faillite"
+      narrow: "Le prix d'introduction et la première clôture s'affichent sur un écran plus large."
+      listed_as: "cotée sous le nom %{name}"
+      index: "SPY %{change}"
+      until_html: "au %{date}"
+    reading:
+      title: "Comment c'est calculé"
+      first_close: "Chaque variation part de la clôture du premier jour de cotation, un prix accessible à tous. Le prix d'introduction que citent la plupart des articles est celui qu'ont payé les acheteurs de l'offre, souvent bien en dessous de cette clôture : il est affiché, jamais utilisé pour une variation."
+      dividends: "Les dividendes comptent, réinvestis, pour les actions comme pour le fonds sur le S&P 500, le SPDR S&P 500 ETF Trust (SPY), pris sur les mêmes séances que chaque action. Une durée se compte en séances de l'action : 21 pour un mois, 252 pour un an."
+      which: "Les actions sont celles de sociétés qui ont vendu des titres au public en entrant sur une Bourse américaine depuis 2004, ou qui y ont été cotées directement (%{direct} d'entre elles). %{returned} avaient déjà été cotées et sont revenues en Bourse après un rachat par LBO, un rachat ou une faillite : la liste l'indique. Les scissions, les fusions avec une société d'acquisition (SPAC), les retours en Bourse sans offre et les sociétés étrangères déjà cotées ailleurs en sont exclus. Une société renommée depuis porte le nom sous lequel elle a été cotée."
+      checked: "Chaque premier jour et chaque prix d'introduction vient d'un document déposé, d'un communiqué ou d'un article du jour. Une action entre dans la liste le jour où elle arrive sur ce site."
+      groups: "Les groupes sont petits et les durées se chevauchent : une année riche en introductions pèse sur chaque chiffre. Ces chiffres décrivent le passé et ne disent rien de la suite."

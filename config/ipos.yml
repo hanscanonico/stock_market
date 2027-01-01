@@ -1,0 +1,643 @@
+# First days on a US exchange, oldest first (ADR 0058): add a stock the day it joins the site. offer: per share before
+# later splits, none for a direct listing. returned: how a company listed before left (buyout, takeover, bankruptcy).
+AIZ:
+  first_day: 2004-02-05
+  offer: "22.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001267238/000095012305003934/y06975e10vk.htm
+CBRE:
+  first_day: 2004-06-10
+  offer: "19.00"
+  listed_as: "CB Richard Ellis"
+  returned: buyout
+  source: https://ir.cbre.com/shareholder-services/investor-faqs
+  returned_source: https://www.sec.gov/Archives/edgar/data/1138118/000119312506055100/d10k.htm
+CRM:
+  first_day: 2004-06-23
+  offer: "11.00"
+  source: https://www.eweek.com/enterprise-apps/salesforce-stocks-surge-in-ipo
+DPZ:
+  first_day: 2004-07-13
+  offer: "14.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001286681/000119312504117543/d424b4.htm
+GOOGL:
+  first_day: 2004-08-19
+  offer: "85.00"
+  listed_as: "Google"
+  source: https://www.washingtontimes.com/news/2004/aug/19/20040819-111614-7454r/
+DLR:
+  first_day: 2004-10-29
+  offer: "12.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001297996/000119312505067198/d10k.htm
+MKTX:
+  first_day: 2004-11-05
+  offer: "11.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001278021/000095012305003795/y06665e10vk.htm
+MPWR:
+  first_day: 2004-11-19
+  offer: "8.50"
+  source: https://www.sec.gov/Archives/edgar/data/0001280452/000119312504200312/d424b4.htm
+LVS:
+  first_day: 2004-12-15
+  offer: "29.00"
+  source: https://www.foxnews.com/story/las-vegas-sands-shares-surge-after-ipo.amp
+CE:
+  first_day: 2005-01-21
+  offer: "16.00"
+  returned: buyout
+  source: https://www.iposcoop.com/the-ipo-buzz-curtain-raisers/
+  returned_source: https://www.sec.gov/Archives/edgar/data/0001095442/000095012304010566/y01379exv99waw1wa.htm
+WTI:
+  first_day: 2005-01-28
+  offer: "19.00"
+  source: https://www.sec.gov/Archives/edgar/data/1288403/000119312505045034/0001193125-05-045034.txt
+DXCM:
+  first_day: 2005-04-14
+  offer: "12.00"
+  source: https://splitrock.com/?p=350
+CF:
+  first_day: 2005-08-11
+  offer: "16.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001324404/000110465905058210/a05-21009_1ex99d1.htm
+ICE:
+  first_day: 2005-11-16
+  offer: "26.00"
+  source: https://www.marketswiki.com/wiki/IntercontinentalExchange
+CMG:
+  first_day: 2006-01-26
+  offer: "22.00"
+  source: https://www.nbcnews.com/news/amp/wbna11047810
+TDG:
+  first_day: 2006-03-15
+  offer: "21.00"
+  source: https://www.willkie.com/news/2006/03/willkie-represents-transdigm-group-in-$230-milli__
+MA:
+  first_day: 2006-05-25
+  offer: "39.00"
+  source: https://investor.mastercard.com/investor-news/investor-news-details/2006/MasterCard-Incorporated-Prices-Initial-Public-Offering/default.aspx
+FSLR:
+  first_day: 2006-11-17
+  offer: "20.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001274494/000127449417000006/fslr10-k12x31x2016.htm
+SMCI:
+  first_day: 2007-03-29
+  offer: "8.00"
+  source: https://ir.supermicro.com/news/news-details/2007/Super-Micro-Computer-Inc-Announces-Pricing-of-Initial-Public-Offering/default.aspx
+IBKR:
+  first_day: 2007-05-04
+  offer: "30.01"
+  source: https://www.thetradenews.com/interactive-brokers-raises-1-2-billion-in-ipo/
+PODD:
+  first_day: 2007-05-15
+  offer: "15.00"
+  source: https://www.biospace.com/insulet-corporation-announces-pricing-of-initial-public-offering
+LULU:
+  first_day: 2007-07-27
+  offer: "18.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001397187/000095012307010402/y36921e424b4.htm
+G:
+  first_day: 2007-08-02
+  offer: "14.00"
+  source: https://www.renaissancecapital.com/IPO-Center/News/6085/BPO-services-firm-and-former-GE-unit-Genpact-prices-35mm-shares-at-$14
+MELI:
+  first_day: 2007-08-10
+  offer: "18.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001099590/000119312507178904/d424b1.htm
+ULTA:
+  first_day: 2007-10-25
+  offer: "18.00"
+  source: https://www.courtlistener.com/opinion/2421715/in-re-ulta-salon-cosmetics-fragrance-inc-securities-litigation/
+MSCI:
+  first_day: 2007-11-15
+  offer: "18.00"
+  source: https://ir.msci.com/node/8506
+V:
+  first_day: 2008-03-19
+  offer: "44.00"
+  source: https://usa.visa.com/about-visa/newsroom/press-releases.releaseId.1119995.html
+AWK:
+  first_day: 2008-04-23
+  offer: "21.50"
+  returned: takeover
+  source: https://www.sec.gov/Archives/edgar/data/0001410636/000119312508088989/d424b4.htm
+  returned_source: https://www.sec.gov/Archives/edgar/data/0001410636/000119312508014550/ds1a.htm
+AGNC:
+  first_day: 2008-05-15
+  offer: "20.00"
+  listed_as: "American Capital Agency"
+  source: https://ir.agnc.com/news-releases/news-release-details/american-capital-agency-corp-prices-initial-public-offering
+AVGO:
+  first_day: 2009-08-06
+  offer: "15.00"
+  listed_as: "Avago Technologies"
+  source: https://www.sec.gov/Archives/edgar/data/0001441634/000119312509253349/d10k.htm
+VRSK:
+  first_day: 2009-10-07
+  offer: "22.00"
+  source: https://www.verisk.com/company/newsroom/verisk-analytics-announces-pricing-of-initial-public-offering-and-commencement-of-trading-on-nasdaq
+DG:
+  first_day: 2009-11-13
+  offer: "21.00"
+  returned: buyout
+  source: https://www.sec.gov/Archives/edgar/data/0000029534/000104746910003012/a2197652z10-k.htm
+  returned_source: https://www.sec.gov/Archives/edgar/data/0000029534/000104746910003012/a2197652z10-k.htm
+FTNT:
+  first_day: 2009-11-18
+  offer: "12.50"
+  source: https://investor.fortinet.com/news-releases/news-release-details/fortinet-announces-pricing-initial-public-offering
+GNRC:
+  first_day: 2010-02-11
+  offer: "13.00"
+  source: https://investors.generac.com/node/6701
+CBOE:
+  first_day: 2010-06-15
+  offer: "29.00"
+  source: https://www.sec.gov/Archives/edgar/data/1374310/000104746910005926/a2199136z424b4.htm
+TSLA:
+  first_day: 2010-06-29
+  offer: "17.00"
+  source: https://ir.tesla.com/press-release/tesla-announces-pricing-initial-public-offering
+NXPI:
+  first_day: 2010-08-06
+  offer: "14.00"
+  source: https://www.nxp.com/company/about-nxp/investor-relations/investor-faqs:INVESTORS-FAQS
+GM:
+  first_day: 2010-11-18
+  offer: "33.00"
+  returned: bankruptcy
+  source: https://www.bloomberg.com/news/articles/2010-11-18/general-motors-returns-to-nyse-after-raising-20-billion-in-ipo
+  returned_source: https://www.pbs.org/newshour/economy/gm-worthless-to-record-breaking
+LPLA:
+  first_day: 2010-11-18
+  offer: "30.00"
+  source: https://investor.lpl.com/news-releases/news-release-details/lpl-investment-holdings-inc-announces-pricing-initial-public
+TRGP:
+  first_day: 2010-12-07
+  offer: "22.00"
+  source: https://www.targaresources.com/news-releases/news-release-details/targa-resources-corp-prices-initial-public-offering
+FRCB:
+  first_day: 2010-12-09
+  offer: "25.50"
+  returned: takeover
+  source: https://www.americanbanker.com/news/first-republic-raises-281m-in-an-ipo
+  returned_source: https://fortune.com/2010/12/09/first-republic-flies-again/
+CPAY:
+  first_day: 2010-12-15
+  offer: "23.00"
+  listed_as: "FleetCor Technologies"
+  source: https://www.sec.gov/Archives/edgar/data/0001175454/000119312511078175/d10k.htm
+KMI:
+  first_day: 2011-02-11
+  offer: "30.00"
+  returned: buyout
+  source: https://www.ibtimes.com/kinder-morgan-shares-rise-35-percent-debut-453158
+  returned_source: https://fortune.com/2011/02/11/kinder-morgan-is-a-huge-ipo-in-more-ways-than-one/
+HCA:
+  first_day: 2011-03-10
+  offer: "30.00"
+  returned: buyout
+  source: https://investor.hcahealthcare.com/news/news-details/2011/HCA-Announces-Pricing-of-its-Initial-Public-Offering/default.aspx
+  returned_source: https://bassberry.com/experience/hca-from-public-company-to-private-company-and-back-again/
+APO:
+  first_day: 2011-03-30
+  offer: "19.00"
+  source: https://fortune.com/2011/03/30/pe-firm-apollo-underwhelms-in-its-public-debut/
+UI:
+  first_day: 2011-10-14
+  offer: "15.00"
+  source: https://www.summitpartners.com/news/ubiquiti-networks-announces-pricing-of-initial-public-offering-of-common-stock
+APTV:
+  first_day: 2011-11-17
+  offer: "22.00"
+  listed_as: "Delphi Automotive"
+  returned: bankruptcy
+  source: https://money.cnn.com/2011/11/17/news/companies/delphi_ipo/index.htm
+  returned_source: https://www.sec.gov/rules-regulations/exchange-delistings/securities-exchange-act-1934-release-no-52770
+EPAM:
+  first_day: 2012-02-08
+  offer: "12.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001352010/000119312512049539/d192955d424b4.htm
+ENPH:
+  first_day: 2012-03-30
+  offer: "6.00"
+  source: https://newsroom.enphase.com/news-releases/news-release-details/enphase-energy-prices-initial-public-offering
+META:
+  first_day: 2012-05-18
+  offer: "38.00"
+  listed_as: "Facebook"
+  source: https://about.fb.com/news/2012/05/facebook-announces-pricing-of-initial-public-offering/
+NOW:
+  first_day: 2012-06-29
+  offer: "18.00"
+  source: https://www.businesswire.com/news/home/20120628006508/en/ServiceNow-Announces-Pricing-Initial-Public-Offering
+FIVE:
+  first_day: 2012-07-19
+  offer: "17.00"
+  source: https://www.renaissancecapital.com/IPO-Center/News/12118/five-below-flies-high-in-trading-debut
+PANW:
+  first_day: 2012-07-20
+  offer: "42.00"
+  source: https://investors.paloaltonetworks.com/news-releases/news-release-details/palo-alto-networks-announces-pricing-initial-public-offering
+FANG:
+  first_day: 2012-10-12
+  offer: "17.50"
+  source: https://ir.diamondbackenergy.com/news-releases/news-release-details/diamondback-energy-inc-prices-initial-public-offering-common
+WDAY:
+  first_day: 2012-10-12
+  offer: "28.00"
+  source: https://www.globenewswire.com/news-release/2012/10/11/1272071/0/en/Workday-Announces-Pricing-of-Initial-Public-Offering.html
+MPLX:
+  first_day: 2012-10-26
+  offer: "22.00"
+  source: https://www.cnbc.com/2012/10/26/marathon-petroleum-unit-rises-after-ipo.html
+NCLH:
+  first_day: 2013-01-18
+  offer: "19.00"
+  source: https://www.nclhltd.com/investors/news-events/press-releases/detail/249/norwegian-cruise-line-announces-pricing-of-initial-public
+ZTS:
+  first_day: 2013-02-01
+  offer: "26.00"
+  source: https://news.zoetis.com/press-releases/press-release-details/2013/Zoetis-Prices-Initial-Public-Offering/default.aspx
+IQV:
+  first_day: 2013-05-09
+  offer: "40.00"
+  listed_as: "Quintiles"
+  returned: buyout
+  source: https://www.aol.com/2013/05/08/quintiles-announces-pricing-of-initial-public-offe/
+  returned_source: https://pharmatimes.com/news/quintiles_raises_us947-4_million_in_second_ipo_1005013/
+CDW:
+  first_day: 2013-06-27
+  offer: "17.00"
+  returned: buyout
+  source: https://www.sec.gov/Archives/edgar/data/1402057/000119312513276420/d501911d424b4.htm
+  returned_source: https://www.sec.gov/Archives/edgar/data/1402057/000119312513276420/d501911d424b4.htm
+AAOI:
+  first_day: 2013-09-26
+  offer: "10.00"
+  source: https://investors.ao-inc.com/node/6221
+VEEV:
+  first_day: 2013-10-16
+  offer: "20.00"
+  source: https://www.veeva.com/resources/veeva-systems-announces-pricing-of-initial-public-offering
+HLT:
+  first_day: 2013-12-12
+  offer: "20.00"
+  returned: buyout
+  source: https://www.hotel-online.com/news/hilton-worldwide-prices-ipo-of-117640624-shares-of-common-stock-at-20-00-pe
+  returned_source: https://www.deseret.com/2013/12/12/20459884/hilton-shares-jump-in-market-debut/
+VRNS:
+  first_day: 2014-02-28
+  offer: "22.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001361113/000119312514078788/d587800d424b4.htm
+ALLY:
+  first_day: 2014-04-10
+  offer: "25.00"
+  source: https://www.sec.gov/Archives/edgar/data/0000040729/000119312514140209/d651440d424b4.htm
+PAYC:
+  first_day: 2014-04-15
+  offer: "15.00"
+  source: https://www.paycom.com/about/press-room/paycom-software-inc-prices-initial-public-offering/
+ARES:
+  first_day: 2014-05-02
+  offer: "19.00"
+  source: https://stockhouse.com/news/press-releases/2014/05/01/ares-management-l-p-prices-initial-public-offering-of-common-units
+JD:
+  first_day: 2014-05-22
+  offer: "19.00"
+  source: https://ir.jd.com/node/6531
+ANET:
+  first_day: 2014-06-06
+  offer: "43.00"
+  source: https://s21.q4cdn.com/861911615/files/doc_news/Arista-Announces-Pricing-of-Initial-Public-Offering.pdf
+SYF:
+  first_day: 2014-07-31
+  offer: "23.00"
+  source: https://wtop.com/news/2014/07/ge-spinoff-synchrony-flat-in-stock-market-debut
+BABA:
+  first_day: 2014-09-19
+  offer: "68.00"
+  source: https://www.alibabagroup.com/en-US/document-1490841477796855808
+CFG:
+  first_day: 2014-09-24
+  offer: "21.50"
+  source: https://investor.citizensbank.com/about-us/newsroom/latest-news/2014/2014-09-23.aspx
+GDDY:
+  first_day: 2015-04-01
+  offer: "20.00"
+  source: https://fortune.com/2015/03/31/go-daddy-ipo-20-share-pricing/
+FTAI:
+  first_day: 2015-05-15
+  offer: "17.00"
+  listed_as: "Fortress Transportation and Infrastructure"
+  source: https://ir.ftaiaviation.com/news-releases/news-release-details/fortress-transportation-and-infrastructure-investors-llc-prices
+SHOP:
+  first_day: 2015-05-21
+  offer: "17.00"
+  source: https://news.shopify.com/shopify-announces-pricing-of-initial-public-offering
+WING:
+  first_day: 2015-06-12
+  offer: "19.00"
+  source: https://www.globenewswire.com/news-release/2015/06/11/744053/35902/en/Wingstop-Inc-Announces-Pricing-of-Its-Initial-Public-Offering.html
+TRU:
+  first_day: 2015-06-25
+  offer: "22.50"
+  source: https://newsroom.transunion.com/transunion-announces-pricing-of-its-initial-public-offering/
+OLLI:
+  first_day: 2015-07-16
+  offer: "16.00"
+  source: https://investors.ollies.com/news-releases/news-release-details/ollies-bargain-outlet-holdings-inc-announces-pricing-initial
+P:
+  first_day: 2015-10-07
+  offer: "17.00"
+  listed_as: "Pure Storage"
+  source: https://investor.purestorage.com/news-and-events/press-releases/press-release-details/2015/Pure-Storage-Prices-Initial-Public-Offering/default.aspx
+RACE:
+  first_day: 2015-10-21
+  offer: "52.00"
+  source: https://ferrari.com/en-EN/corporate/stock-info
+XYZ:
+  first_day: 2015-11-19
+  offer: "9.00"
+  listed_as: "Square"
+  source: https://fortune.com/2015/11/19/square-close-ipo
+ONC:
+  first_day: 2016-02-03
+  offer: "24.00"
+  listed_as: "BeiGene"
+  source: https://www.fiercebiotech.com/biotech/beigene-announces-pricing-of-its-initial-public-offering
+USFD:
+  first_day: 2016-05-26
+  offer: "23.00"
+  source: https://s21.q4cdn.com/460693622/files/doc_news/2016/05/1/Pricing-Press-Release-FINAL.pdf
+TWLO:
+  first_day: 2016-06-23
+  offer: "15.00"
+  source: https://twilio.com/en-us/press/releases/twilio-announces-pricing-of-initial-public-offering
+TTD:
+  first_day: 2016-09-21
+  offer: "18.00"
+  source: https://www.sec.gov/Archives/edgar/data/0001671933/000110465916147546/a16-19212_1ex99d1.htm
+INVH:
+  first_day: 2017-02-01
+  offer: "20.00"
+  source: https://www.prnewswire.com/news-releases/invitation-homes-prices-initial-public-offering-300400008.html
+SNAP:
+  first_day: 2017-03-02
+  offer: "17.00"
+  source: https://investor.snap.com/news/news-details/2017/Snap-Inc-Announces-Pricing-of-Initial-Public-Offering/default.aspx
+OKTA:
+  first_day: 2017-04-07
+  offer: "17.00"
+  source: https://venturebeat.com/business/okta-announces-pricing-of-initial-public-offering
+CVNA:
+  first_day: 2017-04-28
+  offer: "15.00"
+  source: https://press.carvana.com/carvana-announces-pricing-of-initial-public-offering/
+IR:
+  first_day: 2017-05-12
+  offer: "20.00"
+  listed_as: "Gardner Denver"
+  returned: buyout
+  source: https://www.businesswire.com/news/home/20170511006552/en/Gardner-Denver-Announces-Pricing-Initial-Public-Offering
+  returned_source: https://www.cnbc.com/video/2017/05/12/gardner-denver-returns-to-public-trading.html
+ZS:
+  first_day: 2018-03-16
+  offer: "16.00"
+  source: https://ir.zscaler.com/node/6726
+SPOT:
+  first_day: 2018-04-03
+  direct: true
+  source: https://corpgov.law.harvard.edu/2018/07/05/spotify-case-study-structuring-and-executing-a-direct-listing/
+EQH:
+  first_day: 2018-05-10
+  offer: "20.00"
+  returned: takeover
+  source: https://www.axa.com/en/press/press-releases/axa-sa-announces-the-pricing-of-the-initial-public-offering-of-axa-equitable-holdings
+  returned_source: https://amp.insurancejournal.com/news/international/2000/01/04/12640.htm
+BE:
+  first_day: 2018-07-25
+  offer: "15.00"
+  source: https://www.bloomenergy.com/news/bloom-energy-corporation-announces-pricing-of-initial-public-offering/
+PDD:
+  first_day: 2018-07-26
+  offer: "19.00"
+  listed_as: "Pinduoduo"
+  source: https://www.caixinglobal.com/2018-07-27/pinduoduo-adrs-soar-in-wall-street-debut-101308955.html
+KOD:
+  first_day: 2018-10-04
+  offer: "10.00"
+  source: https://ir.kodiak.com/news-releases/news-release-details/kodiak-sciences-inc-announces-closing-initial-public-offering
+MRNA:
+  first_day: 2018-12-07
+  offer: "23.00"
+  source: https://s29.q4cdn.com/435878511/files/doc_news/2018/12/06/moderna-announces-pricing-initial-public-offering.pdf
+LYFT:
+  first_day: 2019-03-29
+  offer: "72.00"
+  source: https://techcrunch.com/2019/03/29/lyft-closes-up-on-first-day-of-trading
+PINS:
+  first_day: 2019-04-18
+  offer: "19.00"
+  source: https://www.bnnbloomberg.ca/pinterest-climbs-in-debut-after-second-biggest-u-s-ipo-of-2019-1.1246659
+ZM:
+  first_day: 2019-04-18
+  offer: "36.00"
+  source: https://amp.cnn.com/cnn/2019/04/18/tech/zoom-ipo-video-conference
+UBER:
+  first_day: 2019-05-10
+  offer: "45.00"
+  source: https://www.foxbusiness.com/features/ubers-hyped-up-ipo-hits-a-few-potholes-on-its-first-day
+LKNCY:
+  first_day: 2019-05-17
+  offer: "17.00"
+  source: https://investor.lkcoffee.com/news-releases/news-release-details/luckin-coffee-inc-announces-pricing-initial-public-offering
+CRWD:
+  first_day: 2019-06-12
+  offer: "34.00"
+  source: https://www.crowdstrike.com/en-us/press-releases/crowdstrike-announces-pricing-of-initial-public-offering/
+CHWY:
+  first_day: 2019-06-14
+  offer: "22.00"
+  source: https://www.sec.gov/Archives/edgar/data/1766502/000119312519175690/d766795dex991.htm
+DT:
+  first_day: 2019-08-01
+  offer: "16.00"
+  source: https://ir.dynatrace.com/news-events/press-releases/detail/144/dynatrace-announces-pricing-of-initial-public-offering
+NET:
+  first_day: 2019-09-13
+  offer: "15.00"
+  source: https://www.cloudflare.com/press-releases/2019/cloudflare-announces-pricing-of-initial-public-offering
+DDOG:
+  first_day: 2019-09-19
+  offer: "27.00"
+  source: https://www.cnbc.com/amp/2019/09/19/datadog-pops-50percent-in-nasdaq-debut-as-cloud-software-ipos-stay-hot.html
+PTON:
+  first_day: 2019-09-26
+  offer: "29.00"
+  source: https://www.cbc.ca/lite/story/1.5298732
+XP:
+  first_day: 2019-12-11
+  offer: "27.00"
+  source: https://brecorder.com/news/amp/553483
+BILL:
+  first_day: 2019-12-12
+  offer: "22.00"
+  source: https://www.bill.com/press-release/billcom-prices-initial-public-offering
+RVMD:
+  first_day: 2020-02-13
+  offer: "17.00"
+  source: https://www.biocentury.com/article/304447
+KC:
+  first_day: 2020-05-08
+  offer: "17.00"
+  source: https://www.globenewswire.com/news-release/2020/05/08/2030237/0/en/kingsoft-cloud-announces-pricing-of-initial-public-offering.html
+LI:
+  first_day: 2020-07-30
+  offer: "11.50"
+  source: https://ir.lixiang.com/news-releases/news-release-details/li-auto-inc-announces-pricing-initial-public-offering
+RKT:
+  first_day: 2020-08-06
+  offer: "18.00"
+  source: https://benzinga.com/z/16979394
+SNOW:
+  first_day: 2020-09-16
+  offer: "120.00"
+  source: https://www.snowflake.com/en/news/press-releases/snowflake-announces-pricing-of-initial-public-offering/
+U:
+  first_day: 2020-09-18
+  offer: "52.00"
+  source: https://techcrunch.com/2020/09/18/unity-software-has-strong-opening-gaining-31-after-pricing-above-its-raised-range
+PLTR:
+  first_day: 2020-09-30
+  direct: true
+  source: https://www.cnbc.com/2020/09/29/palantir-direct-listing-reference-price-7point25-says-nyse.html
+DASH:
+  first_day: 2020-12-09
+  offer: "102.00"
+  source: https://ir.doordash.com/news/news-details/2020/DoorDash-Announces-Pricing-of-Initial-Public-Offering
+ABNB:
+  first_day: 2020-12-10
+  offer: "68.00"
+  source: https://www.cbsnews.com/amp/sanfrancisco/news/airbnb-ipo-abnb-shares-more-than-double-nasdaq
+RBLX:
+  first_day: 2021-03-10
+  direct: true
+  source: https://www.renaissancecapital.com/IPO-Center/News/79113/Robloxs-NYSE-reference-price-is-set-at-$45-ahead-of-direct-listing
+CPNG:
+  first_day: 2021-03-11
+  offer: "35.00"
+  source: https://www.cnbc.com/2021/03/11/coupang-ipo-cpng-begins-trading-on-the-nyse.html
+DOCN:
+  first_day: 2021-03-24
+  offer: "47.00"
+  source: https://investors.digitalocean.com/news/news-details/2021/DigitalOcean-Announces-Pricing-of-Initial-Public-Offering/default.aspx
+COMP:
+  first_day: 2021-04-01
+  offer: "18.00"
+  source: https://prnewswire.com/news-releases/compass-announces-pricing-of-initial-public-offering-301260176.html
+COIN:
+  first_day: 2021-04-14
+  direct: true
+  source: https://www.cnbc.com/amp/2021/04/14/coinbase-to-debut-on-nasdaq-in-direct-listing.html
+APP:
+  first_day: 2021-04-15
+  offer: "80.00"
+  source: https://www.businesswire.com/news/home/20210414006011/en
+PATH:
+  first_day: 2021-04-21
+  offer: "56.00"
+  source: https://techcrunch.com/2021/04/21/as-uipath-closes-above-its-final-private-valuation-cfo-ashim-gupta-discusses-his-companys-path-to-market
+ZETA:
+  first_day: 2021-06-10
+  offer: "10.00"
+  source: https://investors.zetaglobal.com/news/news-details/2021/Zeta-Announces-Pricing-of-its-Initial-Public-Offering/
+DOCS:
+  first_day: 2021-06-24
+  offer: "26.00"
+  source: https://press.doximity.com/articles/doximity-announces-pricing-of-initial-public-offering-ca199fe2-e06e-417c-9302-46a5dad29f49
+S:
+  first_day: 2021-06-30
+  offer: "35.00"
+  source: https://www.sentinelone.com/press/sentinelone-announces-pricing-of-initial-public-offering/
+HOOD:
+  first_day: 2021-07-29
+  offer: "38.00"
+  source: https://www.thestar.com.my/tech/tech-news/2021/07/29/robinhood-set-to-rise-in-nasdaq-debut
+ONON:
+  first_day: 2021-09-15
+  offer: "24.00"
+  source: https://www.bloomberg.com/news/articles/2021-09-15/federer-backed-shoemaker-jumps-48-in-new-york-trading-debut
+TOST:
+  first_day: 2021-09-22
+  offer: "40.00"
+  source: https://pos.toasttab.com/news/toast-announces-pricing-of-initial-public-offering
+RIVN:
+  first_day: 2021-11-10
+  offer: "78.00"
+  source: https://fortune.com/2021/11/10/rivian-shares-surge-ipo-first-day-trading-electric-car-gm-ford/
+IREN:
+  first_day: 2021-11-17
+  offer: "28.00"
+  listed_as: "Iris Energy"
+  source: https://www.sec.gov/Archives/edgar/data/1878848/000114036121038558/ny20000275x14_424b4.htm
+NU:
+  first_day: 2021-12-09
+  offer: "9.00"
+  source: https://www.bloomberg.com/news/articles/2021-12-09/brazil-s-nubank-jumps-in-debut-after-raising-2-6-billion-in-ipo
+TPG:
+  first_day: 2022-01-13
+  offer: "29.50"
+  source: https://shareholders.tpg.com/node/6481/pdf
+CRDO:
+  first_day: 2022-01-27
+  offer: "10.00"
+  source: https://www.iposcoop.com/the-ipo-buzz-credo-cuts-ipo-prices-it-at-10-low-end-of-range/
+CAVA:
+  first_day: 2023-06-15
+  offer: "22.00"
+  source: https://www.nbcnews.com/business/business-news/mediterranean-restaurant-chain-cava-stock-soars-much-117-market-debut-rcna89609
+ARM:
+  first_day: 2023-09-14
+  offer: "51.00"
+  returned: takeover
+  source: https://newsroom.arm.com/blog/arm-announces-closing-of-initial-public-offering
+  returned_source: https://fortune.com/2023/09/14/softbank-arm-ipo-goldman-semiconductors/
+HG:
+  first_day: 2023-11-10
+  offer: "15.00"
+  source: https://www.iposcoop.com/?p=31906
+RDDT:
+  first_day: 2024-03-21
+  offer: "34.00"
+  source: https://fortune.com/2024/03/21/rddt-reddit-shares-soar-trading-ipo-market/
+CRWV:
+  first_day: 2025-03-28
+  offer: "40.00"
+  source: https://www.nasdaq.com/articles/coreweave-closes-flat-first-day-trading
+CRCL:
+  first_day: 2025-06-05
+  offer: "31.00"
+  source: https://fortune.com/2025/06/05/circle-ipo-share-price-opening-day/
+FIG:
+  first_day: 2025-07-31
+  offer: "33.00"
+  source: https://www.nbcnews.com/tech/tech-news/design-software-company-figma-triples-share-price-nyse-debut-rcna222433
+NTSK:
+  first_day: 2025-09-18
+  offer: "19.00"
+  source: https://convergedigest.com/netskope-prices-ipo-at-19-per-share-closes-first-day-at-22-49/
+MDLN:
+  first_day: 2025-12-17
+  offer: "29.00"
+  source: https://newsroom.medline.com/releases/medline-announces-pricing-upsized-ipo/
+FRVO:
+  first_day: 2026-05-13
+  offer: "27.00"
+  source: https://www.bloomberg.com/news/articles/2026-05-13/geothermal-energy-firm-fervo-rises-33-after-1-89-billion-ipo
+SPCX:
+  first_day: 2026-06-12
+  offer: "135.00"
+  source: https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk
+ANT:
+  first_day: 2026-11-19
+  offer: "83.00"
+  source: https://thenextweb.com/news/anthropic-shares-close-17-above-their-ipo-price-on-first-day-of-trading

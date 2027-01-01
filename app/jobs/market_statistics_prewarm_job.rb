@@ -10,6 +10,7 @@ class MarketStatisticsPrewarmJob < ApplicationJob
     I18n.available_locales.each { |locale| I18n.with_locale(locale) { prepare } }
     MarketEvents::IndexPage.build.prepare
     ThenAndNow::ReadyPair::ALL.each { |ready| ThenAndNow::ShowPage.new(ready: ready).prepare }
+    Ipos::AgesService.call
   end
 
   private

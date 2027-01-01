@@ -1,0 +1,10 @@
+<%# locals: (growth:, index:, stopped: nil) %>
+<% if growth %>
+  <td class="<%= article_change_class((growth - 1) * 100, precision: 0) %>">
+    <%= ipo_change(growth, precision: 0) %>
+    <span class="period-table-note ipo-list-index"><%= t("ipos.list.index", change: ipo_change(index, precision: 0)) %></span>
+    <% if stopped %><span class="period-table-note"><%= t("ipos.list.until_html", date: tag.span(ipo_day(stopped), class: "ipo-list-date")) %></span><% end %>
+  </td>
+<% else %>
+  <td>—</td>
+<% end %>

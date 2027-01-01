@@ -105,6 +105,7 @@ RSpec.describe "The largest moves of a stock at its current price" do
     create(:stock, symbol: "HOOD", currency: "USD", current_price: 200, current_price_date: Date.new(2026, 12, 22))
     get "/instruments/HOOD"
 
-    expect(response.parsed_body.css(".article-related-link").pluck("href")).to eq(["/best-and-worst-days/HOOD", "/drawdowns/HOOD"])
+    expect(response.parsed_body.css(".article-related-link").pluck("href")).to eq(["/best-and-worst-days/HOOD", "/drawdowns/HOOD",
+                                                                                   "/after-an-ipo#list"])
   end
 end
