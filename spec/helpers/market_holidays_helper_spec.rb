@@ -17,4 +17,8 @@ RSpec.describe MarketHolidaysHelper do
       expect(helper.market_holidays_chance(page(76))).to include("environ une fois sur 13\u00a0:")
     end
   end
+
+  it "calls rare a lead that no random group matches" do
+    expect(helper.market_holidays_chance(page(0))).to include("under 1% of the time: rare")
+  end
 end
